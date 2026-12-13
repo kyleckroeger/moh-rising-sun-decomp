@@ -404,9 +404,10 @@ the stack after the call. The latter field is re-read after the music call, pres
 the original dependency on current table state. Other fields remain unknown.
 
 `PathfinderSetLevel`, `PathfinderEvent` and `PathfinderSetLatency` each forward their
-first integer argument to the corresponding `MUSIC_*` routine. Those music routines
-and the table's initialization remain original context. `PathfinderFadeVolume`
-now has matching source in the [follow-up batch](#follow-up-wrappers-from-pr-31).
+first integer argument to the corresponding `MUSIC_*` routine. The
+[sound controls batch](research/sound-controls.md) provides matching source for
+those routines and `MUSIC_Fade`. The table's initialization remains original context.
+`PathfinderFadeVolume` has matching source in the [follow-up batch](#follow-up-wrappers-from-pr-31).
 Historical return-type spelling for ignored-return interfaces is not established
 by this reconstruction.
 

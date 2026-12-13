@@ -1,0 +1,47 @@
+{
+  "id": "sound_stream_update",
+  "source": "src/sound/StreamUpdate.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8015c204",
+      "size": 192
+    }
+  ],
+  "functions": [
+    {
+      "name": "UpdatePlayStatus__16SoundEntryStream",
+      "address": "0x8015c204",
+      "size": 192,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "SNDSTRM_status": "0x80220d84",
+    "SNDSTRM_requeststatus": "0x80220c28",
+    "g_SoundMan": "0x80330c60",
+    "BIG_locateentryz": "0x8020bb00",
+    "SNDSYS_leavecritical": "0x8021f988",
+    "SNDSTRM_queuefile": "0x80220738",
+    "SNDSYS_entercritical": "0x8021f948"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "SoundEntryStream.cpp",
+  "original_file_index": 1412,
+  "evidence": "docs/research/sound-controls.md"
+}

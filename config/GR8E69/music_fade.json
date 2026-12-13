@@ -1,0 +1,52 @@
+{
+  "id": "music_fade",
+  "source": "src/sound/MusicFade.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80159270",
+      "size": 96
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a9e24",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "MUSIC_Fade__Ffi",
+      "address": "0x80159270",
+      "size": 96,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_bDisableSound": "0x802c4de0",
+    "g_musicVolume": "0x802c4dd8",
+    "gMusicHandle": "0x802c4dc0",
+    "PATH_fade": "0x80038938"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "sound.cpp",
+  "original_file_index": 1378,
+  "local_externals": [
+    "g_musicVolume"
+  ],
+  "evidence": "docs/research/sound-controls.md"
+}

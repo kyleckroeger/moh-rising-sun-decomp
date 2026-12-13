@@ -1,0 +1,125 @@
+{
+  "id": "compare_mix_path_status",
+  "source": "src/sound/ea/pathx_play.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8015883c",
+      "size": 1748
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a9d50",
+      "size": 184
+    }
+  ],
+  "functions": [
+    {
+      "name": "PATHX_status",
+      "address": "0x8015883c",
+      "size": 392,
+      "binding": 1
+    },
+    {
+      "name": "PATHX_queuefile",
+      "address": "0x801589c4",
+      "size": 244,
+      "binding": 1
+    },
+    {
+      "name": "PATHX_modifyhold",
+      "address": "0x80158ab8",
+      "size": 68,
+      "binding": 1
+    },
+    {
+      "name": "PATHX_fade",
+      "address": "0x80158afc",
+      "size": 160,
+      "binding": 1
+    },
+    {
+      "name": "PATHX_volume",
+      "address": "0x80158b9c",
+      "size": 236,
+      "binding": 1
+    },
+    {
+      "name": "PATHX_pause",
+      "address": "0x80158c88",
+      "size": 172,
+      "binding": 1
+    },
+    {
+      "name": "PATHX_stop",
+      "address": "0x80158d34",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "music_Init__FPCci",
+      "address": "0x80158d9c",
+      "size": 372,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "pathxinfo": "0x803e0cec",
+    "SNDBANK_patchinfo": "0x8021a5d8",
+    "SNDSYS_entercritical": "0x8021f948",
+    "SNDtimeremaining": "0x80221f68",
+    "SNDSYS_leavecritical": "0x8021f988",
+    "SNDSTRM_status": "0x80220d84",
+    "SNDSTRM_requeststatus": "0x80220c28",
+    "SNDBANK_play": "0x8021a6bc",
+    "SNDSTRM_purge": "0x8022075c",
+    "SNDSTRM_queuefile": "0x80220738",
+    "SNDSTRM_modifyhold": "0x80220a04",
+    "SNDautovol": "0x802194b0",
+    "SNDSTRM_autovol": "0x80220894",
+    "SNDCTRL_getprogvol": "0x8021aaa8",
+    "SNDSTRM_getprogvol": "0x80220940",
+    "SNDvol": "0x80222804",
+    "SNDSTRM_vol": "0x80220e64",
+    "SNDpitchmult": "0x8021e924",
+    "SNDSTRM_pitchmult": "0x80220ba0",
+    "SNDstop": "0x80220a5c",
+    "g_bDisableSound": "0x802c4de0",
+    "g_pMpf": "0x802c4d98",
+    "gMusicProjectID": "0x802c4dc8",
+    "PATH_addmapfile": "0x80037624",
+    "err__FPce": "0x80159544",
+    "PATH_overheadtrack": "0x80037c0c",
+    "gMusicBuf": "0x802c4db4",
+    "gMusicBufSize": "0x802c4db8",
+    "DWI_alloc": "0x801a8670",
+    "gMusicOpts": "0x803e0cd0",
+    "SNDplaysetdef": "0x8021f44c",
+    "g_musicVolume": "0x802c4dd8",
+    "strncpy": "0x80266dd4",
+    "PATH_createtrack": "0x8003782c",
+    "gMusicHandle": "0x802c4dc0",
+    "msg__FPce": "0x801594f8",
+    "MUSIC_Stop__Fv": "0x80158f9c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "sound.cpp",
+  "original_file_index": 1378,
+  "local_externals": [
+    "g_pMpf",
+    "err__FPce",
+    "g_musicVolume",
+    "msg__FPce"
+  ],
+  "profile_from": "sound_pathx_service.json",
+  "context_units": [
+    "sound_pathx_play"
+  ],
+  "comparison_functions": [
+    "PATHX_status"
+  ],
+  "evidence": "docs/research/sound-controls.md"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "compare_sound_stream_fade",
+  "source": "src/sound/StreamFade.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8015c2d8",
+      "size": 116
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802aa190",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "SetFade__16SoundEntryStreamffb",
+      "address": "0x8015c2d8",
+      "size": 116,
+      "binding": 1
+    }
+  ],
+  "externals": {},
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "SoundEntryStream.cpp",
+  "original_file_index": 1412,
+  "profile_from": "sound_bank_copy.json",
+  "context_units": [],
+  "comparison_functions": [
+    "SetFade__16SoundEntryStreamffb"
+  ],
+  "evidence": "docs/research/sound-controls.md"
+}

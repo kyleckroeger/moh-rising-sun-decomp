@@ -1,0 +1,55 @@
+{
+  "id": "audio_gain",
+  "source": "src/sound/SoundGain.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801569ac",
+      "size": 164
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a9b64",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "SoundSetVolumes__Fff",
+      "address": "0x801569ac",
+      "size": 164,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_bDisableSound": "0x802c4de0",
+    "g_sfxVolume": "0x802c4dd4",
+    "g_SoundMan": "0x80330c60",
+    "SetSfxVol__9cSoundManf": "0x8015cbe0",
+    "g_musicVolume": "0x802c4dd8",
+    "MUSIC_SetVolume__Ff": "0x8015918c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "sound.cpp",
+  "original_file_index": 1378,
+  "local_externals": [
+    "g_sfxVolume",
+    "g_musicVolume"
+  ],
+  "evidence": "docs/research/sound-controls.md"
+}

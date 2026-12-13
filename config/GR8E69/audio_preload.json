@@ -1,0 +1,54 @@
+{
+  "id": "audio_preload",
+  "source": "src/sound/SoundPreload.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80156708",
+      "size": 212
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a9ae4",
+      "size": 64
+    }
+  ],
+  "functions": [
+    {
+      "name": "InitLevelSoundModules__Fii",
+      "address": "0x80156708",
+      "size": 212,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "TLT_ForceLoadFileNormalLocked__Fb": "0x801a9ab0",
+    "sprintf": "0x80263a3c",
+    "TLT_LoadFileNormal__FPCcPii": "0x801a9abc",
+    "g_pMpf": "0x802c4d98",
+    "g_pUbr": "0x802c4d94"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "sound.cpp",
+  "original_file_index": 1378,
+  "local_externals": [
+    "g_pMpf",
+    "g_pUbr"
+  ],
+  "evidence": "docs/research/sound-controls.md"
+}

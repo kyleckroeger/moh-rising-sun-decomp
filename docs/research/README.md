@@ -136,3 +136,7 @@ reference counts and object lifecycle, with 15 exact functions and six partials.
 The [card interface lifecycle and REAL follow-up](card-interface-lifecycle.md) adds
 20 functions for startup, message delivery, searches, device lifecycle and related
 platform helpers, with explicit static-storage verification and behavioral checks.
+
+The [sound controls investigation](sound-controls.md) connects the script music
+commands to playback and covers stream entries, one-shot banks and volume buses.
+It adds 41 exact functions and 14 partials with isolated PowerPC comparisons.

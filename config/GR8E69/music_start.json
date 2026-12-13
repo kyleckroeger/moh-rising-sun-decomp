@@ -1,0 +1,57 @@
+{
+  "id": "music_start",
+  "source": "src/sound/MusicStart.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80158f10",
+      "size": 140
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a9e08",
+      "size": 24
+    }
+  ],
+  "functions": [
+    {
+      "name": "MUSIC_Start__Fiii",
+      "address": "0x80158f10",
+      "size": 140,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_bDisableSound": "0x802c4de0",
+    "gMusicHandle": "0x802c4dc0",
+    "MUSIC_SetLevel__Fi": "0x801590d4",
+    "MUSIC_SetLatency__Fi": "0x80159130",
+    "g_musicVolume": "0x802c4dd8",
+    "MUSIC_SetVolume__Ff": "0x8015918c",
+    "PATH_jump": "0x80038274",
+    "err__FPce": "0x80159544"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "sound.cpp",
+  "original_file_index": 1378,
+  "local_externals": [
+    "g_musicVolume",
+    "err__FPce"
+  ],
+  "evidence": "docs/research/sound-controls.md"
+}

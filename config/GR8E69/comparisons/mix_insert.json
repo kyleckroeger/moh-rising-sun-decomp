@@ -1,0 +1,30 @@
+{
+  "id": "compare_mix_insert",
+  "source": "src/sound/soundbuss_insert.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8015e660",
+      "size": 100
+    }
+  ],
+  "functions": [
+    {
+      "name": "InsertSoundBus__10cSoundBussP9BussEventi",
+      "address": "0x8015e660",
+      "size": 100,
+      "binding": 1
+    }
+  ],
+  "externals": {},
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "profile_from": "soundbuss_clock.json",
+  "context_units": [],
+  "comparison_functions": [
+    "InsertSoundBus__10cSoundBussP9BussEventi"
+  ],
+  "evidence": "docs/research/sound-controls.md"
+}

@@ -173,6 +173,20 @@
     "comparisons/real_exit_callbacks.json",
     "comparisons/cpu_detect.json",
     "comparisons/ipad_restore.json",
-    "comparisons/gc_interface_find.json"
+    "comparisons/gc_interface_find.json",
+    "comparisons/audio_restart.json",
+    "comparisons/audio_poll.json",
+    "comparisons/audio_load.json",
+    "comparisons/mix_path_status.json",
+    "comparisons/mix_userdata.json",
+    "comparisons/sound_stream_fade.json",
+    "comparisons/mix_row.json",
+    "comparisons/mix_update_entry.json",
+    "comparisons/mix_retrofit.json",
+    "comparisons/mix_insert.json",
+    "comparisons/mix_activate_by_crc.json",
+    "comparisons/mix_inactive.json",
+    "comparisons/mix_voices.json",
+    "comparisons/mix_init.json"
   ]
 }

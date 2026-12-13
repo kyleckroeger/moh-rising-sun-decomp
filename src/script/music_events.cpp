@@ -1,7 +1,7 @@
 #include "ScriptBuiltins.h"
 
-void MUSIC_SetLevel(int);
-void MUSIC_SendEvent(int);
+int MUSIC_SetLevel(int);
+int MUSIC_SendEvent(int);
 
 void BIFunc_PathfinderSetLevel(int **stack, void *) {
     int *args = *stack - g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;

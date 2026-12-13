@@ -87,5 +87,5 @@ extern int g_bVerbose;
 extern CMemoryCardGC *g_pMCInstance;
 extern const char *COMPANY_CODE, *GAME_CODE;
 extern "C" { int TIMER_elapsedticks(); int TIMER_getfrequency(); void OSResetSystem(int, unsigned int, int); }
-void MUSIC_Pause(bool); void SOUND_PauseAll(bool); void DebugMsg(const char *, ...);
+bool MUSIC_Pause(bool); void SOUND_PauseAll(bool); void DebugMsg(const char *, ...);
 #endif

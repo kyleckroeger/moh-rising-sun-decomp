@@ -1,0 +1,35 @@
+{
+  "id": "compare_mix_update_entry",
+  "source": "src/sound/soundbuss_update_entry.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8015e3f4",
+      "size": 328
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802aa438",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "UpdateBussEntry__10cSoundBussP10SoundEntry",
+      "address": "0x8015e3f4",
+      "size": 328,
+      "binding": 1
+    }
+  ],
+  "externals": {},
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "profile_from": "soundbuss_clock.json",
+  "context_units": [],
+  "comparison_functions": [
+    "UpdateBussEntry__10cSoundBussP10SoundEntry"
+  ],
+  "evidence": "docs/research/sound-controls.md"
+}
