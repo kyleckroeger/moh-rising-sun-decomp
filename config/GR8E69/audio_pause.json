@@ -1,0 +1,74 @@
+{
+  "id": "audio_pause",
+  "source": "src/sound/SoundPause.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80156648",
+      "size": 192
+    }
+  ],
+  "functions": [
+    {
+      "name": "SoundDisable__Fb",
+      "address": "0x80156648",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "IsSoundDisabled__Fv",
+      "address": "0x80156654",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "SOUND_PauseAll__Fb",
+      "address": "0x80156660",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "SOUND_SfxPause__Fb",
+      "address": "0x8015669c",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "SOUND_StreamPause__Fb",
+      "address": "0x801566dc",
+      "size": 44,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_bDisableSound": "0x802c4de0",
+    "MUSIC_Pause__Fb": "0x80158fdc",
+    "g_SoundMan": "0x80330c60",
+    "PauseBankSounds__9cSoundManb": "0x8015dcb4",
+    "Pause__14Moh3SoundEventb": "0x80160224",
+    "gAmbientTrackEvent": "0x80339360",
+    "Pause__23AmbientStreamSoundEventb": "0x80165328"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "sound.cpp",
+  "original_file_index": 1378,
+  "local_externals": [
+    "gAmbientTrackEvent"
+  ],
+  "evidence": "docs/research/sound-controls.md"
+}

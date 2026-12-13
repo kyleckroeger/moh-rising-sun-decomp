@@ -3,12 +3,14 @@
 // AI-assisted runtime view of the sound buss; see docs/Sound.md. Class and method names come from the
 // symbol table; member names are inferred from use. The 216-byte record size comes from the free list.
 class SoundEntry;
+struct ColumnMap;
 struct BussEvent {
     int time;          // +0: compared with the clock.
     short timeValue;   // +4: copied into time on insertion.
-    unsigned char unknown_6[6];
+    unsigned short minTime, maxTime;
+    unsigned char unknown_0a[2];
     float target;      // +12: becomes the volume when the buss stops on this event.
-    unsigned char unknown_10[8];
+    float minTarget, maxTarget;
 };
 class cSoundBuss {
   public:
@@ -24,8 +26,10 @@ class cSoundBuss {
     bool ActivateBuss();
     void IncrementClock(float);
     void DeactivateBuss();
-    void RetroFit(SoundEntry *);
-    void UpdateBussEntry(SoundEntry *);
+    int SetSoundBuss(unsigned int, unsigned char *, ColumnMap *, int);
+    void InsertSoundBus(BussEvent *, int);
+    int RetroFit(SoundEntry *);
+    int UpdateBussEntry(SoundEntry *);
 };
 void ShutdownSoundBussMan();
 cSoundBuss *GetFreeSoundBuss();

@@ -5,7 +5,7 @@ extern "C" float cosf(float);
 extern "C" float atan2f(float, float);
 extern int g_bInMultiplayerMode;
 extern int g_bCoopMultiplayer;
-void SoundSetMasterVolume(int);
+int SoundSetMasterVolume(int);
 void CPlayerObject::StartDeathSequence() {
     if (field_dc0 != 0.0f) return;
     collisionId = (EClsnId)25;

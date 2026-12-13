@@ -422,9 +422,10 @@ without `-fno-strength-reduce`: `PATHX_igetslot` and `PATHX_initservice` have st
 loops. A slot is 64 bytes: stream or bank `+0`, sound handle `+4`, stream request `+8`,
 patch `+12`, node count `+16`, requested volume `+20`, saved pitch `+24`, sound flag `+26`,
 name `+27`, bank data `+36`, play settings `+40`. Those offsets are verified; the member names are
-inferred. `PATHX_status` is not reconstructed: it matches, but its `.rodata` run (two doubles
-and a float, 20 bytes) is directly followed by another function's string, so a fragment cannot
-be verified alone.
+inferred. The [sound controls comparison](research/sound-controls.md) now measures
+`PATHX_status` together with the exact playback helpers and `music_Init`. This accounts
+for its 20 bytes of constants and the string that follows them. Only `PATHX_status`
+is partial in that unit.
 
 The music path player (`PATH_*`, `PATHI_*`) is one stretch of code from `0x800356a0` with no
 file evidence. Its units use the game's flags, without `-fno-strength-reduce`: loops such as
@@ -500,15 +501,23 @@ largest float. `GetFilterDef` returns the soldier's lip-sync filter. The destruc
 `cSoundBuss` records are 216 bytes: the free list threads `g_AllBusses` (32 records) through `+0`,
 with eight 24-byte events from `+4`. The clock at `+208` advances on each update, and when it passes
 the current event's time the buss moves on or stops and takes that event's level as its volume. Member
-names in [`SoundBuss.h`](../include/game/SoundBuss.h) are inferred from use. `InsertSoundBus`,
-`SetSoundBuss`, `UpdateBussEntry` and `RetroFit` are not reconstructed.
+names in [`SoundBuss.h`](../include/game/SoundBuss.h) are inferred from use. The
+[sound controls batch](research/sound-controls.md) measures `InsertSoundBus`,
+`SetSoundBuss`, `UpdateBussEntry` and `RetroFit` as partials.
 
 `cSoundBussMan` is 76 bytes, bounded by `soundZone` after the schedule in `g_SoundMan`: an active count at `+4`,
 a buss list linked through `next` at `+8`, and the `dwi::list`s of inactive (`+0xc`) and active (`+0x2c`) busses.
 A new sound takes the inactive busses it names by CRC in `bussCRCs` and then each active buss's retrofit.
-Member names are inferred. `Update`, `FindBuss`, `RetroFitNewSound` and `ApplyActiveBusses` are reconstructed;
-the constructor, `Init`, `Shutdown`, `AddBuss`, `ActivateBuss`, `AddInactiveRetroFit`, `ApplyInactiveBusses` and
-`AddActiveBusses` are not.
+Member names are inferred. `Update`, `FindBuss`, `RetroFitNewSound`, `ApplyActiveBusses` and
+`AddBuss` have matching source. `ActivateBuss` and `ApplyInactiveBusses` have measured partials.
+The constructor, `Init`, `Shutdown`, `AddInactiveRetroFit` and `AddActiveBusses` remain open.
+
+## Music and stream controls
+
+The [sound controls notes](research/sound-controls.md) cover sound startup and shutdown,
+level and one-shot loading, music commands, and the 240-byte `SoundEntryStream` view.
+All fourteen stream methods have source. Thirteen match exactly and `SetFade` remains
+a measured partial. The checks isolate individual calls and do not exercise audio hardware.
 
 ## Sound manager
 
@@ -537,8 +546,9 @@ Not reconstructed: `SetSfxVol`, `ServiceStreams` and `PauseBankSounds` (they own
 `Snd::System` and `Snd::Memory` (`ssys.cpp`) wrap the `SNDSYS_getopts` and `SNDSYS_setopts` record:
 each setter copies the 212-byte record out, changes one field and writes it back. `SetHeap` keeps the
 main heap in `Snd::pheap` and `Snd::heapsize` and the fast heap in the record. The record's field names
-are inferred from these setters. `SetVoices` and `System::Init` are not reconstructed: both set `r3` for
-`SNDSYS_setopts` before their switch, which no plain form tried reproduces.
+are inferred from these setters. [`SndOptions.h`](../include/game/SndOptions.h) now shares
+this view across the heap and option setters and the two measured partials for `SetVoices`
+and `System::Init`. Both originals set up `r3` for `SNDSYS_setopts` before their switch.
 
 `Snd::CMTBLKDecf` (`mtdecf.cpp`) derives from `UTALKSTATE_CODA`, whose layout is verified: bit reader
 at `+0`, a first-bit flag at `+0xc`, shift at `+0x10`, a 64-entry gain table at `+0x14`, reflection and

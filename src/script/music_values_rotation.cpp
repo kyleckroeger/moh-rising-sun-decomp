@@ -4,7 +4,7 @@
 #include "SceneNode.h"
 
 void MUSIC_Fade(float, int);
-void MUSIC_SetLatency(int);
+int MUSIC_SetLatency(int);
 
 void BIFunc_PathfinderFadeVolume(int **stack, void *) {
     int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;

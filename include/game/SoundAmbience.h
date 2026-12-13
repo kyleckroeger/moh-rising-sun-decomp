@@ -18,6 +18,7 @@ class AmbientStreamSoundEvent {
     unsigned char unknown_40[0x44 - 0x40];
     int selectedTrack;       // AmbientTrack_Select
     int currentTrack;        // SoundGetAmbientTrackEvent
+    void Pause(bool);
     int SendEvent();
     int UpdateEvent(unsigned int, int);
 };

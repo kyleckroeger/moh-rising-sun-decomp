@@ -1,0 +1,48 @@
+{
+  "id": "sound_stream_copy",
+  "source": "src/sound/StreamCopy.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8015c060",
+      "size": 152
+    }
+  ],
+  "functions": [
+    {
+      "name": "__16SoundEntryStreamRC16SoundEntryStream",
+      "address": "0x8015c060",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "Clone__C16SoundEntryStreamP10SoundEntry",
+      "address": "0x8015c0c8",
+      "size": 48,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__10SoundEntryRC10SoundEntry": "0x8015b420",
+    "_vt.16SoundEntryStream": "0x802eaa00"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "SoundEntryStream.cpp",
+  "original_file_index": 1412,
+  "evidence": "docs/research/sound-controls.md"
+}

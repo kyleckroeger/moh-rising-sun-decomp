@@ -18,7 +18,7 @@ struct BussEvent;
 // Member names are inferred. The size is bounded by soundZone, which follows the schedule in cSoundMan.
 class cSoundBussMan {
   public:
-    unsigned char unknown_0[4];
+    int bussCount;
     int activeCount;                     // +4
     cSoundBuss *busses;                  // +8; singly linked through the buss's next.
     dwi::list<cSoundBuss *> inactive;    // +0xc; at most three retrofits.
@@ -27,6 +27,7 @@ class cSoundBussMan {
     void RetroFitNewSound(SoundEntry *);
     void Update(float);
     cSoundBuss *FindBuss(unsigned int);
+    void AddBuss(unsigned int, unsigned char *, ColumnMap *, int);
     int ActivateBuss(unsigned int);
     void AddInactiveRetroFit(cSoundBuss *);
     void ApplyInactiveBusses(SoundEntry *);
@@ -46,6 +47,8 @@ class SoundSchedule {
     void ActivateBuss(unsigned int);
     void RemoveSound(unsigned int);
     SoundSchedule();
+    void Shutdown();
+    void Init();
     void InitBuss();
     void Update(float);
     void AddBuss(unsigned int, unsigned char *, ColumnMap *, int);
@@ -69,7 +72,9 @@ class SoundEntry {
     float distance;
     int azimuth;
     unsigned int emitterStorage[7]; // +0x5c through +0x77; scene emitter uses +0x74.
-    unsigned int eventID, field_7c, field_80; // eventID at +0x78.
+    unsigned int eventID; // +0x78
+    float bussStep;
+    int bussStepReady;
     int field_84, field_88; // Callback address and event mask; preserved raw-word ABI.
     unsigned char unknown_8c[4];
     int params[3];
@@ -78,12 +83,18 @@ class SoundEntry {
     unsigned char unknown_a2[2];
     int handle;
     short patch; // +0xa8
-    unsigned char unknown_aa[0xc4 - 0xaa];
+    unsigned char unknown_aa[0xb0 - 0xaa];
+    float fadeTarget, fadeStart;
+    int stopAfterFade, fading;
+    short fadeInSteps, fadeOutSteps;
     float currentVolume;
     signed char slotMode; // +0xc8; ResolveSlotNum maps values above 1.
     unsigned char unknown_c9[3];
     float field_cc;
     int filterEnabled; // +0xd0; gates the optional playback filter.
+    // Descriptive views of the inline dirty-bit setters used by streams.
+    void SetVolume(float value) { volume = value; updates |= 1; }
+    void SetPitch(int value) { pitch = value; updates |= 8; }
     void SetEmitter(const SoundEmitter *);
     void DoNotifyCallback(SoundCBEventCode);
     void SetSoundEntry(unsigned char *, ColumnMap *, int);
@@ -164,6 +175,11 @@ class BankMan {
   public:
     unsigned char unknown_0[0x118];
     BankMan();
+    int AddSoundBank(unsigned char *);
+    void RemoveSoundBank(int);
+    int GetAsyncLoadStatus();
+    int LoadAsyncSoundBank(int, char *, void *, int, void *(*)(int));
+    int LoadAsyncSoundBank(int, char *, void *(*)(int));
     void RemoveSoundBanks();
     int GetBankHandle(SoundEntryBank &);
 };
@@ -230,10 +246,20 @@ class cSoundMan {
     void ShutdownStreams();
     void PurgeStreams();
     void ServiceStreams();
+    void PauseBankSounds(bool);
+    void SetSfxVol(float);
     int GetFreeStream();
     void VerifyLevelBanks();
     void RemoveSoundBanks();
     // Descriptive inline accessor; retains the observed base-plus-offset access.
+    BankMan &GetBankManager() { return bankMan; }
+    char *GetStreamName() { return levelStreamName; }
+    void SetMusicGain(float gain) {
+        if (!(gain >= 0.0f)) gain = 0.0f;
+        if (!(gain <= 1.0f)) gain = 1.0f;
+        field_80b4 = gain;
+    }
+    void ClearPause() { paused = 0; }
     SoundSchedule &GetSchedule() { return schedule; }
 };
 typedef char cSoundManSizeCheck[sizeof(cSoundMan) == 0x8700 ? 1 : -1];

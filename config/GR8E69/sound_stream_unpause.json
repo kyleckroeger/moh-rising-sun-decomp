@@ -1,0 +1,47 @@
+{
+  "id": "sound_stream_unpause",
+  "source": "src/sound/StreamUnpause.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8015c468",
+      "size": 188
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802aa1a0",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "SetUnPauseVolumes__16SoundEntryStreamf",
+      "address": "0x8015c468",
+      "size": 188,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "SNDstop": "0x80220a5c",
+    "SNDSTRM_purge": "0x8022075c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "SoundEntryStream.cpp",
+  "original_file_index": 1412,
+  "evidence": "docs/research/sound-controls.md"
+}

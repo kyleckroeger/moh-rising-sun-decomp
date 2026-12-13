@@ -1,0 +1,49 @@
+{
+  "id": "mix_add",
+  "source": "src/sound/soundbuss_add.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8015f614",
+      "size": 228
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802aa51c",
+      "size": 248
+    }
+  ],
+  "functions": [
+    {
+      "name": "AddBuss__13cSoundBussManUiPUcP9ColumnMapi",
+      "address": "0x8015f614",
+      "size": 228,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "FindBuss__13cSoundBussManUi": "0x8015f7c4",
+    "GetFreeSoundBuss__Fv": "0x8015e7e4",
+    "DebugMsg__FPCce": "0x80279094",
+    "SetSoundBuss__10cSoundBussUiPUcP9ColumnMapi": "0x8015e1fc"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "evidence": "docs/research/sound-controls.md"
+}

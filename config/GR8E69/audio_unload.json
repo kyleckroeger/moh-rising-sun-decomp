@@ -1,0 +1,58 @@
+{
+  "id": "audio_unload",
+  "source": "src/sound/OneShotUnload.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80156aac",
+      "size": 180
+    }
+  ],
+  "functions": [
+    {
+      "name": "SoundSync__Fv",
+      "address": "0x80156aac",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "UnLoadOneShotSound__Fv",
+      "address": "0x80156adc",
+      "size": 132,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_bDisableSound": "0x802c4de0",
+    "UpdateOneShotSoundStatus__Fv": "0x80156b60",
+    "g_OneShotBankHandle": "0x802c4dac",
+    "g_OneShotLoadState": "0x802c4da4",
+    "g_SoundMan": "0x80330c60",
+    "RemoveSoundBank__7BankMani": "0x8015fdc8",
+    "g_OneShotBankID": "0x802c4da8",
+    "g_OneShotMemOffset": "0x802c4da0"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "sound.cpp",
+  "original_file_index": 1378,
+  "local_externals": [
+    "g_OneShotBankID",
+    "g_OneShotMemOffset"
+  ],
+  "evidence": "docs/research/sound-controls.md"
+}

@@ -8,8 +8,8 @@ extern "C" int DVDConvertPathToEntrynum(const char *);
 void TLT_LoadFile_Async_Start(const char *, int);
 bool TLT_LoadFile_Async_Load(char **, int *);
 void TLT_CloseFile(void *);
-bool IsSoundDisabled();
-void SoundLoadBank(unsigned char *);
+int IsSoundDisabled();
+int SoundLoadBank(unsigned char *);
 void LoadOneShotSoundMem(int, char *);
 
 struct SSaveData {

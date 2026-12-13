@@ -1,0 +1,50 @@
+{
+  "id": "music_settings",
+  "source": "src/sound/MusicSettings.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801590d4",
+      "size": 184
+    }
+  ],
+  "functions": [
+    {
+      "name": "MUSIC_SetLevel__Fi",
+      "address": "0x801590d4",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "MUSIC_SetLatency__Fi",
+      "address": "0x80159130",
+      "size": 92,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_bDisableSound": "0x802c4de0",
+    "gMusicHandle": "0x802c4dc0",
+    "PATH_control": "0x80037ca8",
+    "PATH_latency": "0x80037c64"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "sound.cpp",
+  "original_file_index": 1378,
+  "evidence": "docs/research/sound-controls.md"
+}

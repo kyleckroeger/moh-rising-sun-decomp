@@ -1,0 +1,51 @@
+{
+  "id": "music_transport",
+  "source": "src/sound/MusicTransport.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80158f9c",
+      "size": 180
+    }
+  ],
+  "functions": [
+    {
+      "name": "MUSIC_Stop__Fv",
+      "address": "0x80158f9c",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "MUSIC_Pause__Fb",
+      "address": "0x80158fdc",
+      "size": 116,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_bDisableSound": "0x802c4de0",
+    "gMusicHandle": "0x802c4dc0",
+    "PATH_stop": "0x800386dc",
+    "PATH_pause": "0x800385b4",
+    "MusicPaused": "0x802c4d90"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "sound.cpp",
+  "original_file_index": 1378,
+  "evidence": "docs/research/sound-controls.md"
+}
