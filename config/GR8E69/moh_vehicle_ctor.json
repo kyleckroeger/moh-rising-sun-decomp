@@ -1,0 +1,53 @@
+{
+  "id": "moh_vehicle_ctor",
+  "source": "src/sound/VehicleCtor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80165738",
+      "size": 296
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802ab698",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "__21VehicleMvmtSoundEventPC25AEMS_VEHICLEMOVEMENTEVENT",
+      "address": "0x80165738",
+      "size": 296,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.10SoundEvent": "0x802e4ce8",
+    "_vt.14Moh3SoundEvent": "0x802ead28",
+    "_vt.21VehicleMvmtSoundEvent": "0x802eaaa8",
+    "_vt.21SceneNodeSoundEmitter": "0x802eadf0",
+    "_vt.9IObserver": "0x802e9aa0",
+    "_vt.t7WeakPtr2Z10ISceneNodei8": "0x802e48b0"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Moh3SoundEvent.cpp",
+  "original_file_index": 1427,
+  "evidence": "docs/research/audio-scheduling.md"
+}

@@ -1,0 +1,47 @@
+{
+  "id": "schedule_collect",
+  "source": "src/sound/ScheduleCollect.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8015a378",
+      "size": 400
+    }
+  ],
+  "functions": [
+    {
+      "name": "GetAllStreams__13SoundScheduleRQ23dwit4list1ZP16SoundEntryStream",
+      "address": "0x8015a378",
+      "size": 200,
+      "binding": 1
+    },
+    {
+      "name": "GetAllBankSounds__13SoundScheduleRQ23dwit4list1ZP14SoundEntryBank",
+      "address": "0x8015a440",
+      "size": 200,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_bDisableSound": "0x802c4de0"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "soundschedule.cpp",
+  "original_file_index": 1406,
+  "evidence": "docs/research/audio-scheduling.md"
+}

@@ -2229,7 +2229,7 @@
       "src/script/register_target_search.cpp": "e83239ff00553b3ba88f7e5479d2ad65445762aa84c9c572b611210d30158882",
       "src/script/register_timer_event.cpp": "7bf5a00bf1632bb4dc0badd4570c18a309fe069eb2d710c98c958e7c5e28b06c",
       "src/script/remove_triggered_hint.cpp": "dc4e5a686e71a6cd5b78daf6db2f46eb8fcb2b41b24fc92f3f7d4b986d8cd8ef",
-      "src/script/remove_vocal.cpp": "9fb02b261a5426d863ecc63cc4c9b504dbd43723bd2935c4dd40603688831e18",
+      "src/script/remove_vocal.cpp": "8ca9c2305844c3269ae3485cc91b038fd4a1a38606dd6cf9a247536c7134158c",
       "src/script/reset_animated_texture.cpp": "83053943052379bbc662125699e36a499b9c4912c41c548bd8507a83703f770f",
       "src/script/reset_mmg.cpp": "8645de0ad6202024400717e15ade3042fb297a6c02c2654ddf49ab38723d7247",
       "src/script/resume_motion_playback.cpp": "70e626c796baf444df650d6de5621166d49f16e0e7d644dc74a421f797650575",
@@ -2390,10 +2390,16 @@
       "src/shell/static_start.cpp": "8246bcb7633028ddd795f6a7c7325be940d93f81e7cb797c8a98e39fb6e5366d",
       "src/shell/static_stop.cpp": "4e0f45cbe22baf974c621e4d2147515a09781c89af3a03e63f31231b92badd01",
       "src/shell/static_text.cpp": "5a4217333e2ae2759f0c67cfd72be2f4b00390a47c31c6fba360be1bff988ae8",
+      "src/sound/AiVoiceFinish.cpp": "f8dc524063745cea88a374bfca3ba74699210b502899664bdbdda1c2e9d05a5f",
+      "src/sound/AiVoiceLookup.cpp": "2ef3864f50cfddc0609a0a63ff7db8b3196aa1f2a2c3e392ea18e16bbdc939d1",
       "src/sound/AmbientTrack.cpp": "806bc651699acac158151883251a45c29078a06e4fd195081a3d1d7443a56e52",
       "src/sound/AmbientTrackLocation.cpp": "933b8b3e8cf005a72f8374effa77b8128854c80a1ad55a34b724e440a079ee4e",
       "src/sound/BankMan.cpp": "05e282374695107b99eda3867d919887062f2d04c846c3f053afc4946d7d9a68",
-      "src/sound/Moh3SoundEventPause.cpp": "bff04644009c44738926b4ca22cd8449d7933f8f808414001b22824864b8e9db",
+      "src/sound/DialogCtor.cpp": "eb4fefcdbe4d7922260b0c2c95a50c50405554ce2a5a76a517d3706e1d5de815",
+      "src/sound/DialogNotify.cpp": "b25e61bc08a660172847a18903eb8598da9d0ec77f4196126b409125aeacd50e",
+      "src/sound/DialogSend.cpp": "4ae044f541fdd2568f17fab7a82b79c8e73573cf74d576c19644d3e3d3b5b69d",
+      "src/sound/Moh3SoundEventPause.cpp": "3753d31b5ee82b030e99a79e5e77301944905c91275e84551629bc77dd3f3eee",
+      "src/sound/Moh3SoundTables.cpp": "5d70ae7a8718f986bebe753c4e834c9b1a78531c9a8d58e6d5bf49d04d8caa29",
       "src/sound/MusicCleanup.cpp": "19b07d88d751a76a52e089cb257805e0785fe1e0929e1e7a7a9e7c47936c31b6",
       "src/sound/MusicEvent.cpp": "dd6a733fa74665fc04b748674f0eb9b56552d2d757d275649f8d835ef588d1cf",
       "src/sound/MusicFade.cpp": "ed0c1527b8c5e3244bfa05153532960b9f3c5a54bd04d053ae6de0702cd60d65",
@@ -2409,13 +2415,29 @@
       "src/sound/PositionSoundEmitterDefaults.cpp": "0ec29ce3a9210d78894ad14064f130697aba351cf6d858b563e6d6110039e377",
       "src/sound/SceneNodeSoundEmitter.cpp": "f53d4250898f82834c5d0421d37f5d26a9763fd790266deddc348c3e66a5e01c",
       "src/sound/SceneNodeSoundEmitterTail.cpp": "688cebc55169c0598c1230ab379c3b173fccc643424ea2dc60036187e232ee12",
+      "src/sound/ScheduleBusses.cpp": "9f4872d8874cd9b39046c808bce3deb65c696ea06459970c82c59f6a73722384",
+      "src/sound/ScheduleCleanup.cpp": "34a2d3849af1241e5eda5a5cbab7d880f67b78eb26bb31d33a1daf721e41d220",
+      "src/sound/ScheduleCollect.cpp": "817016183a90015077e00a126c6894e4efee6ddd7783a11e11b63abf9257b73f",
+      "src/sound/ScheduleCommit.cpp": "b8988b993764ecadf75eabe47a658f59967a0a48957c93184e49ae03d4f69b05",
+      "src/sound/ScheduleFind.cpp": "14dc619e66857219b68440c2fdd996c9da3108837008b6768c4d0a212c801a96",
+      "src/sound/ScheduleInsert.cpp": "4e93c9d0f82a85ac520f73aaf7fbe7ef1774c8066e65ad9012591059cb97ecdd",
+      "src/sound/ScheduleRemove.cpp": "dbf8ab58853d1334d1e5e360d6e55143bd15415da5b79c5bfe9e10b4412c132f",
+      "src/sound/ScheduleStop.cpp": "c4090e1973d88d36fe4cf3937b254e78659ec8919c33033effe5c85c1a310bb8",
+      "src/sound/ScheduleUpdate.cpp": "09e4df12e9d226818cafaacf54f4d3d4f0ee3e711eb37113bb3fccb21a64c687",
+      "src/sound/ScriptAliasCtor.cpp": "2a17e67657028450d35b59e8767f5716e40be6fcf2e449543e18a93d36f9be69",
+      "src/sound/ScriptAliasDispatch.cpp": "a43d53ab22315c57b181b0e90aae53e5796b3af5750f8736e7664efb3ee88e15",
+      "src/sound/ScriptAliasFinish.cpp": "914740386bec4992c3688cd4b54c473a8ce962865115935907f246536b72528f",
+      "src/sound/ScriptAliasNotify.cpp": "d250a268505a89e676242be851dcf9268ca4901430cbee279a92dab8b0842af6",
+      "src/sound/ScriptAliasSend.cpp": "d3ddfaccf149bdb37c5de00660d0d03f6da1f8eafd09688a6ff2d12577fe84a7",
       "src/sound/SoundAliasDestructor.cpp": "b3325933ec4e146e60906ee80afb2bc497a9451a15f118b30d00a8199b9c7a55",
+      "src/sound/SoundAliasSearch.cpp": "a42bd2683d26af9a2caed237539e864a56212e90e75fa98b074c7eff21079d46",
       "src/sound/SoundAliasSend.cpp": "17e924894b59330d1c03e1b8864fe104e22863b6dd034473219b6e09b4b834ce",
       "src/sound/SoundBankCopy.cpp": "a6d0acbc66106319fb94dfbfa289214641be75ee262ecb51adf0d24284372ff1",
       "src/sound/SoundBankDefaults.cpp": "0c18751b04f2a494eb19872493c7083cfcac75aca3a34ba9ee6757fcc707e709",
       "src/sound/SoundBankParameters.cpp": "66abd85dbcdf7fcb7450c3ab738eebcfc166ad8f58e09334c7f49d0752d9dcc2",
       "src/sound/SoundBankPlay.cpp": "b8400bfd93e4005ac23bd9bcde7d677e3bcfd8dfab4ac663d49304a82de40434",
       "src/sound/SoundBankStatus.cpp": "c6488fcb70ea68c96d3d6ad30910e7d50dbf222057b17594daa7bf1d67224183",
+      "src/sound/SoundBusTable.cpp": "3b0a4137a1b3612be1be36d04b538fd11df1bbb5158d657d884b5ad260c395a7",
       "src/sound/SoundClose.cpp": "f0c64cf741cd5107eab1a637280b564f5b7a4774e654e1459436dc043f51c402",
       "src/sound/SoundEmitterDefaults.cpp": "9b2f1bc76e225f518b10fe98d65508a2164fad1c64f6c8e02882e52a1db55731",
       "src/sound/SoundEntryAttach.cpp": "5b46030d32137c72d37b4586003262637f9c69c91676415af1da256da585730e",
@@ -2425,6 +2447,7 @@
       "src/sound/SoundEntrySpatial.cpp": "9975d40315b40c5154bbec1ee91bdeb00e425521fa3d23d8fcdd8a3eebe94d74",
       "src/sound/SoundEntryUpdate.cpp": "11cfd3f7f9fd98e53b56df463fcfbfc6a1d5c81b7afd34528b12b883de97053b",
       "src/sound/SoundEntryVolume.cpp": "6cd7dbe976102632d4b0dfae8824acf0e4ccc4100ea265bca4e3bf769aed738b",
+      "src/sound/SoundEventAssignment.cpp": "9248f1df5bea11a981f78137a6f52875431ecb6f3a06ab109ba17ab4751ce096",
       "src/sound/SoundEventDefaults.cpp": "f44c6f9090c82a3aeb65d008ffed7a66796eedebd6b821e0a39740d3e312f9ca",
       "src/sound/SoundGain.cpp": "b3cbf0b37287e36adf6ed56e4770c6f169e815c17d55f89b9593ff2fb8bd5a6d",
       "src/sound/SoundGetters.cpp": "e45a78805eeb00887fc9f92e3208fc185d1fce6f4b9bf8f763955e7161b1ecf3",
@@ -2455,6 +2478,28 @@
       "src/sound/StreamUnpause.cpp": "bab9ede775bf6e9c09ab0464c506adb6baeb6a8f8a0e3018008d8cf461368bab",
       "src/sound/StreamUpdate.cpp": "2079b62a0a5faa94ced6a07c010fa347c154ab4f6f79865b9619917f8361759b",
       "src/sound/StreamVolume.cpp": "3161faef74548011fe9b9ac0a1df76d0e01969fd619a0594297eca2ee7b227bd",
+      "src/sound/VehicleAdd.cpp": "299c64cb548e7aeaa51ccdf6dea48271dce995216da3cd22dc17ae40082822f0",
+      "src/sound/VehicleAssign.cpp": "0e37948fcb12f1bebec09c715260fe898e63857b5dd46489410dac25c95a74f1",
+      "src/sound/VehicleCopy.cpp": "d3cc0f8763b4f70a3eb8443bc2a6c62e090c4cc27b622a10aae73d6f9feb28a4",
+      "src/sound/VehicleCtor.cpp": "df83e0f1a0e11752db9b2a885714675f9fb2891e9c5f2693981e88e7dea8ed92",
+      "src/sound/VehicleEnd.cpp": "39488f876b3cc7ee8b0bf2b6e984ebf7d0dc31e6ebd32c32fccd2ed60e57a40f",
+      "src/sound/VehicleFind.cpp": "cfb8d730d4a6fe2358687317bd5c996be06c1a8bd92cc5ed7214f81b84399de8",
+      "src/sound/VehiclePitch.cpp": "b1f83af5f7e292eb3c3e00a83ab4d76e11a5bd648a5bca1eacdeb5073d1c9df8",
+      "src/sound/VehicleRefresh.cpp": "66962036375e5dcf5a20c85d4d3b268199861091a27c5eef086be1d9bfa76407",
+      "src/sound/VehicleSchedule.cpp": "d07908d86a0a63ad0fcd90467b3ac29ff6e8b71f5b2fd8720de693de869e8891",
+      "src/sound/VehicleSend.cpp": "e3d767b3107f794ec6d97da262a75945818038c50cddbdd24b01ddc487935d6b",
+      "src/sound/VehicleSpeed.cpp": "c2bf2843b940f8a2a0f14e2de0a44910eb18de95d3a01823b987b810038e4d5c",
+      "src/sound/VehicleUpdate.cpp": "50e50961b23cc081c80e661e246c950853bb3361f02d983782288e2b42cdde40",
+      "src/sound/VehicleValidate.cpp": "dd66bb95bd5323e0beb3da0eb0f10b96cf1d1341032deda2483c5b2a9b67579a",
+      "src/sound/VocalCopy.cpp": "2773411d4d65dc9415f17c0d3471bd2bcd6c455c9ea31191fe6be247f49f45e6",
+      "src/sound/VocalGate.cpp": "e32aa49d9326956d6d95b5f4d9fde4f11503273f01a4d999824c1c958892771f",
+      "src/sound/VocalMask.cpp": "b71041b4b1c4b45cd7006c57a037dd3600b52d090178f7a53c48ed3c24c71a5a",
+      "src/sound/VocalPlaying.cpp": "44f6c56f47f3ab30925aba5be10e286ced8681c1477d8213bee9400ea194e9af",
+      "src/sound/VocalRecent.cpp": "b47957ca73a3f80096e4203d0a480aad3042f7423ae5ab75557c8e6b06b45590",
+      "src/sound/VocalRemoveHandle.cpp": "862d284d2c94a88bf1bbe55674293ac201c492baec9c5a0699cefb1c8ea3a69b",
+      "src/sound/VocalRemoveObject.cpp": "09534fecf746d7a8cec33537a63de0dc1aa8a76f3a980141bea51e217f732bc9",
+      "src/sound/VocalReplace.cpp": "e3ecbb81616e651aa5767e26ac8be37487d743bc7cab47db153ff37250d6af7e",
+      "src/sound/VocalUpdate.cpp": "b7cdf36927ef6723d575d4ff8ac1e75234aff4e32a173117fa8c6299ff7abd90",
       "src/sound/ea/SNDI_cos.cpp": "11f5f9540580bab4272f185f5c0a86474507ccbe94676ee3eeea8dbf28546276",
       "src/sound/ea/SNDI_mult16.cpp": "4f89d97881a128095f971693bc70d7667fff3f4d9616ce2bb4c5d82d0287e3d4",
       "src/sound/ea/SNDI_root1x.cpp": "b8cb81975aae1629cfe4bb3b1a1724aa93700d217933dfd624cb97348a2b951d",
@@ -3251,7 +3296,9 @@
       "include/game/MemoryCardDeviceLifecycle.h": "5dadef9b27e876163b5e1e4bfe7f89f0eadb9bffc544acfc404ab19d85673718",
       "include/game/MemoryCardFlow.h": "f5aff086db2a60b9e01dfb89f5ce372f28aeb8f906db61b113484a068c795302",
       "include/game/MemoryCardGC.h": "eeb0c7fd8efcc8b7d0098864f380202d3404c8c796f139a594b2dc841470c48f",
+      "include/game/Moh3SoundEvents.h": "130d860a619a6acf235520748a03451fa7b828c7fbd7aef20a021301f69353f5",
       "include/game/MohLoader.h": "9149e28d430ae8e1c9ccab1b19b1b46307c3ac0c50ac5120675eeb2980bd10b4",
+      "include/game/NPCVocal.h": "8dac81d8b18a9391607542752c90733f4a775d85b02d3c4bdedd9337552e4ba1",
       "include/game/ObjCreate.h": "b6f8edb8c9b6eb61022293941d32ba7f9dea42d9ce5e7a29a0d3a8537d522db3",
       "include/game/Objectives.h": "54f9ed5dd4be862a546640fa7e495b07c0ac78788f6027aedba7a6c25034b5d5",
       "include/game/ObserverTypes.h": "687dfc07deb4adc23a1d0247270d6ab04c34b758bd88846bf5e4b6ef33e7cc1f",
@@ -3306,16 +3353,18 @@
       "include/game/SndMicroTalk.h": "47d54f16635c2a64944419af8564ee38901f410b5dc9d139ed973fb87d8ff937",
       "include/game/SndOptions.h": "e95e195cb0b5008b08b6ba4002668701f7d67227b6db7a42df6fd83b5c215f2b",
       "include/game/SndSystem.h": "7766ae7c6fbd1228ce2c309bb0f61588c2862828adbeea8e059134e149bacb6f",
-      "include/game/SoundAmbience.h": "28c0e0886691fbc8825decbe5b014829437ae448ce69c2f2f4fd7b6cbb3a50f0",
+      "include/game/SoundAmbience.h": "432eaad1c1320dbc69a5e2ccf5f347feb488d851bdc5250558c418d05d8906a4",
       "include/game/SoundBuss.h": "b2d5c0603da4c5c4f2bbfe43201ab9e99b2d38120e6ba18bf381e7a4b49b9ad1",
-      "include/game/SoundControls.h": "b64c2402b95bfb6a46e1de2b216abbd35ab6f0368a45c06019a65d06fa12185d",
+      "include/game/SoundControls.h": "bd516ddbf1065be9392aa365e35a817bac950db3d39c275dd6dd66794c5f519c",
       "include/game/SoundEntryPool.h": "3766b906852ceb49985a2e376f46077c2e739f8dc17ca0f16a47b60b79eb0d59",
-      "include/game/SoundEntryStream.h": "d316cb03fa2ffe6786c47d380365d76c41ef222ac07bbd51b20495254ad31f7a",
-      "include/game/SoundEvents.h": "d20e7b3d30760633777ae0551fa0af9a18a358637d8ab674e20c4494961f05ed",
+      "include/game/SoundEntryStream.h": "7da70cb2a5bcb394670d4dd92061a8fff020ee8cd57a2b43a6543aad17040df4",
+      "include/game/SoundEventInit.h": "494efe122106885df099387213e2b69127f2d43dd5ad347e2d1a659fa61defd4",
+      "include/game/SoundEvents.h": "4629db1f4ef4a2822c8e58ce02287352f2dff2080497cd18702d53152f0c27f2",
       "include/game/SoundGlobals.h": "4a5636157b8b056e91d9701d0b5c2a82294d372e9b2a3c7f436fa15e3ace5c27",
-      "include/game/SoundManager.h": "6de3eb25c9b8d491cb6f9be7f1909bd1b3fcfcf03a8c8986e23cb72a0c549f40",
+      "include/game/SoundManager.h": "1a36cf1d6df3058c954cb3c0099273fb5c74ed89a543a82f1f88683111dc144c",
       "include/game/SoundMixerView.h": "787617bfe14ec7a736949ac46528a91cfe30e6899acd0a9e811d83bf9364059c",
       "include/game/SoundPlayOptions.h": "270f5edef5fadf459bd2a9cb074a56226fa6bfde36e98d08a858e8a68c1d5ad8",
+      "include/game/SoundQueue.h": "fb4a4d7b0f06e87459449aafd0d53522668feec6a775a055853fb7a487383af1",
       "include/game/Sphere.h": "4fb7f91c288e5b711e495765718b14847cbb478030509f25cbb7defcbc4a182f",
       "include/game/StaticMesh.h": "8f91c14d08b123dc7bee9bef599788735b5ec88a60834b0a4b02a1fc6edace2b",
       "include/game/StringCRC.h": "3940d0af2ade9e671b10c5bb1ef12705a7322101b231aae92cfd2aab4a07fa31",
@@ -4090,10 +4139,32 @@
       "config/GR8E69/comparisons/mix_update_entry.json": "d53bfd16f908db18e20a63650e83930b702f4bdf9a1cb750ab5dfc96cd2b3393",
       "config/GR8E69/comparisons/mix_userdata.json": "2e6f4bb92b2550659e513eac07eabac345e000494245da5ba50bd4be3b3f2822",
       "config/GR8E69/comparisons/mix_voices.json": "6aeeba165168acf1459f73d9ed4ed834df085033c96b6f9937ab489bdd76f693",
+      "config/GR8E69/comparisons/moh_ai_voice_lookup.json": "cda3a9c891452f6e7c2bb36f82b278603487a7cb11c2adf1447c8d41c2e66119",
+      "config/GR8E69/comparisons/moh_dialog_send.json": "cb26b5a9dc570fe3bde8cf16951dfb9491a68f6eaca6dd213be1d8710b50412a",
+      "config/GR8E69/comparisons/moh_script_alias_dispatch.json": "a4c4b2baff45086f742536148832b3ab118701e9cf2a72ab8edb9581c8c083a0",
+      "config/GR8E69/comparisons/moh_vehicle_add.json": "ef1d3e3887c031bbb75413bca589cb783e368f2abbbe29c9379204f6c7b5ef30",
+      "config/GR8E69/comparisons/moh_vehicle_copy.json": "7b94e1cff9857fbdd2eeea2712541dc94733d7914496c89800525e81205c17c7",
+      "config/GR8E69/comparisons/moh_vehicle_end.json": "7d99c036868cb1e9747dee4a0a2a8c015a3f0733375a56983b487e0f1fa4dcbe",
+      "config/GR8E69/comparisons/moh_vehicle_find.json": "6c3b3dc77baa27bc4d36b6edbf41b75f434bae4773c8d46c4b82ecceb7447424",
+      "config/GR8E69/comparisons/moh_vehicle_pitch.json": "112be18e269680a52299843d23c63eb6a4e1cf11c4f9c3e32065447e5f7bc583",
+      "config/GR8E69/comparisons/moh_vehicle_refresh.json": "140efa2f51f8e9561dde62832b86803be418bd96731ce3bd46ff99970cadc235",
+      "config/GR8E69/comparisons/moh_vehicle_schedule.json": "94e3ac17ce0fa27c17acea03a188b2e12a5defdc167601673554aff6194bd0e5",
+      "config/GR8E69/comparisons/moh_vehicle_send.json": "fa1762133aae307760ea67a62f08d25ce271a0845e3edcbf161f104964bfb7e0",
+      "config/GR8E69/comparisons/moh_vehicle_update.json": "ee22cbd05d3554f2dace16a0a09f4890a463d27eb61b938bc1af850dcd3e3c96",
+      "config/GR8E69/comparisons/moh_vocal_playing.json": "dc9faab3bb322acdafe313bb348457b310b4134e29d3cf01b6f17bbf4e63f605",
+      "config/GR8E69/comparisons/moh_vocal_remove_handle.json": "71efb7e57d4aef582861dfab89547546fa802d8812f32886c5cdeb2a1b6ae8d5",
+      "config/GR8E69/comparisons/moh_vocal_remove_object.json": "d3d534ec7da1d6335313cdcbe8d683cbef2e895802ab65b2e0e888843e1b6c39",
+      "config/GR8E69/comparisons/moh_vocal_replace.json": "65ff72d4fa3da384a2ad8a247e169b1e8983961ffe1add4f1488256b7bb3ed12",
+      "config/GR8E69/comparisons/moh_vocal_update.json": "842f4bd2a8f43f202fdee1923edeffebb1f952e78578a41c6512498eaa60df05",
       "config/GR8E69/comparisons/real_exit_callbacks.json": "526f99164bfefa516fd489c06ac048a7f0ceb49cca6bd93015a21543eaec601b",
       "config/GR8E69/comparisons/savepopup_draw.json": "9d92bf96bc79f5499a6c0443289f3519afd18bf7857c4e049b045a5ccd5a7f00",
       "config/GR8E69/comparisons/savepopup_setstring.json": "d50733793014ce3cf4240bb1350eb045ef2bc4b883456e9b610203df0df2efcf",
       "config/GR8E69/comparisons/savepopup_wait.json": "48a13e0edff891acaf055954cc6ca5ef47f63e0e69ffa3805f4ac326ca4fd86c",
+      "config/GR8E69/comparisons/schedule_cleanup.json": "f1ae8f368a91609c61d167a848b6ed7b7e00867d1957c9b70055c4b18b72f678",
+      "config/GR8E69/comparisons/schedule_commit.json": "10cf7334b223ad65ae45b7e102e84cb596e149bab9571723d9ac78c692896735",
+      "config/GR8E69/comparisons/schedule_insert.json": "db4b54e3cd6ac01c9ace7181181226339b1436de75550058190cffd61c36254e",
+      "config/GR8E69/comparisons/schedule_remove.json": "a3ca52e867057628138db92d11ac7ab73939a6084e8b42ff2f6308e08e294eaa",
+      "config/GR8E69/comparisons/schedule_update.json": "2ee8f8e048d124340ba5c977470e492d57e13f1ef3ce6753438602db40c32464",
       "config/GR8E69/comparisons/script_alias_looping.json": "0cf51d2e00ca9947870b0518c8616336c3cfd116f16a915b5b4519860e114bb2",
       "config/GR8E69/comparisons/script_set_expression.json": "97fd308b7df015ce312fd7dfe1efd94500afe8884437180db10f8e6c78847a70",
       "config/GR8E69/comparisons/script_soldier_obj_info.json": "e31311cf4c9cd6891e88509449b080cd5e38e68e580d90e336ab5a528a140c43",
@@ -4109,11 +4180,13 @@
       "config/GR8E69/comparisons/shell_start_mp.json": "48ba33971b08796cfb4f3cfeab5c1f5183361c48bf8354b9477b4c54c68ff3ec",
       "config/GR8E69/comparisons/slider_initialize.json": "6fa1b33fab4f14ce0bf4a50f1f1f4fd7e22c16d0e7f796fd6f4c9434ec99f1f9",
       "config/GR8E69/comparisons/slider_value.json": "a6c26cb93442bf63a0e54a99a746b3468be3a768bdaa49936f7db8570d361e9b",
+      "config/GR8E69/comparisons/sound_alias_search.json": "fcbd2b0411e247e086e1ab73fa4a346cb6cadfeae173cf39f1bd470563d1d0d5",
+      "config/GR8E69/comparisons/sound_bus_table.json": "a0dc55c2f7597dc7e5522243b4ba2796067dfea4c65e12d03153565029a2607a",
       "config/GR8E69/comparisons/sound_stream_fade.json": "7cb4054b727e80d65edf0e7edb01a9eb6fdc1594f820213174c5474eba177938",
       "config/GR8E69/comparisons/sphere_visibility.json": "2293c09db6d2ed5ef7b02055a6ae53de114dc74a2e9d1c26c35e5ae332c2367e",
       "config/GR8E69/comparisons/thrown_bullet_commit.json": "5fbd1600a50b8e5e43e5b699dab2b0a975a23afe9beb36ce13c250c837f27e66",
       "config/GR8E69/comparisons/triangle_nearest.json": "1db65edb247e6e751b7dbe2d2e1d1945077ce757d9eaf20f4c8353f3b1eb8c51",
-      "config/GR8E69/comparisons.json": "f82acc3a48c57cf3bd1ade9c96639f2431ff4aa29dac2f0a47cf5360ac748898",
+      "config/GR8E69/comparisons.json": "651733e4242aded330060fdbf24f846a984499b3ba42768d7adc77b6828092ee",
       "config/GR8E69/compartment_draw_enabled.json": "730b38a0998449f373a9662e21aca81719a2c97d3343655dd4bdbf108cf66b4e",
       "config/GR8E69/compartment_init.json": "c81d407c5a80e7637234adc8c653bb20d536159d7c6b2a164ec1cc43f40f1a7c",
       "config/GR8E69/compartment_instance_loaders.json": "823865f150f0812ae043dcb98a095dea11de008524e96be32931e73f394fa31c",
@@ -4851,12 +4924,28 @@
       "config/GR8E69/message_slot.json": "a8ba1218245b59dc4904a54697a958568cf499fa613350711a5d6ae84bf4184f",
       "config/GR8E69/mix_add.json": "ca6013976bd939e574328380dcb4e2dea0c5357b11fdf1e236afb43c8ce89880",
       "config/GR8E69/moh3soundevent_pause.json": "0ebc189f833e8b651073c8461e8c357e4b0bcb5fc1e332c89f78ecd1cc8e9175",
+      "config/GR8E69/moh_ai_voice_finish.json": "940a8a259de5fc4dd0a286854bd5d7b053fa77140aeca242794770e7e835a60a",
       "config/GR8E69/moh_boot.json": "2775340b4b22670a410b07b1668f0b326bbf529254223c83ce0e65a2102660f1",
+      "config/GR8E69/moh_dialog_ctor.json": "f109011f0420c4629c871bad4d0ef5dd06d6a9dc0a7b3beecae0a3dcee6aa818",
+      "config/GR8E69/moh_dialog_notify.json": "10d0f2b336b287b6f721670bb9cb829778fe9bb103635ae160741f7e16d630b6",
+      "config/GR8E69/moh_event_tables.json": "8ef2e4c4de17572572e394288b68bb6a0e2d5538126ee23c1349ee547a68ed7b",
       "config/GR8E69/moh_ld.json": "32a76032d8d9ae6095f28c2abe6cdcbb4b07aff805698b97085e7b9b5b14158f",
       "config/GR8E69/moh_loader.json": "624fb3e655c8afa065ed00c994061d5c1f2571935873f5104e35b0dbe2437f3c",
       "config/GR8E69/moh_ls.json": "df518ec1946785af8f6b28533a8b46a4ad8727a7531b27fc320dac22643e6a3f",
       "config/GR8E69/moh_rest.json": "ef1ace94246dc22844c29b32e59ae82150d6bc75ef84595aff731085dcb3fa5a",
       "config/GR8E69/moh_scan.json": "b834df270873a8290f0d84a7db5cea044d7b3fc434267dd77e87e68234fbdba5",
+      "config/GR8E69/moh_script_alias_ctor.json": "28479265bb138d628a8703432702f732c8672db4c6ea8455d2aff9a7ec7931a2",
+      "config/GR8E69/moh_script_alias_finish.json": "7ebbca921dc8ffa319fe9de833f1fb18ac94952c6a7222424c5030affbf991f9",
+      "config/GR8E69/moh_script_alias_notify.json": "5a3aa58b1e4bf4385a042c483268de22680216cc75adb5b6a72b1509088b6338",
+      "config/GR8E69/moh_script_alias_send.json": "918283bd86f39f2791a43d83bee8c23ad85ffd211b855f6e815149fbb920041a",
+      "config/GR8E69/moh_vehicle_assign.json": "cfdd8a1a10cf330f4cb9dbec53db11babfedf6599e6e43ce6acca03462afa97a",
+      "config/GR8E69/moh_vehicle_ctor.json": "a2ab12332982765bcb21f682f4625a477f97f46280ef93536424ef3a7afa72cf",
+      "config/GR8E69/moh_vehicle_speed.json": "5cd4e57733706c1c317917ddfe9dcaf4ba6ac9160db7a06ca867aa309fd0de42",
+      "config/GR8E69/moh_vehicle_validate.json": "389cf4343dfc6f6b800cc2a1a2f6ba26a75e793a73a3d7a3409ce732bc739a6e",
+      "config/GR8E69/moh_vocal_copy.json": "aab96340f8bf421f8796cfd39f921c1237e2c9444db0c9b5ea157b4deb0ce9b5",
+      "config/GR8E69/moh_vocal_gate.json": "e6e7d7554e9e3f057e3406d36a59037bef610179903bb0085d99d4f08e768b7e",
+      "config/GR8E69/moh_vocal_mask.json": "b7174c0992594f82060963d7c6a89d7c15d6b2393435d3218e20cc8dedfbb14a",
+      "config/GR8E69/moh_vocal_recent.json": "90fabd5da18549f2444e9f93f008de15be755076e32940bb02ea79211f7b7671",
       "config/GR8E69/mohlua_calls.json": "ad031f1aed6411fdcd560457ca37470a422e3e2850c64a064cb779a10d9d08ab",
       "config/GR8E69/mohlua_choice.json": "3b362b0303945eb91942f3ad7f7a409fc5432bceb4fa2128577df7a50fcad2f0",
       "config/GR8E69/mohlua_init.json": "217528a369fcc28954fccb398a3d336d73728c1f7a0f451b51f745f6dd8c7ec8",
@@ -5120,7 +5209,7 @@
       "config/GR8E69/popup_message_dtor.json": "ad615c2d02ccd9d8fdee2dcbab40f5598d04222fc26509841431b89f6c5c011b",
       "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
       "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
-      "config/GR8E69/project.json": "ad5e267a7990f000a28f70842d10d42e77b55945a88e830f6a137a0cf808994f",
+      "config/GR8E69/project.json": "ea33a4d61e506589d45fed2bc188b658ef20e1dde7db6e6742cbd36d37a5225f",
       "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
       "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
       "config/GR8E69/projectile_collision_id.json": "f5218fa896d09cc78c143f20c86bf74f21af1c0b47093737d74acd284b8c5bf5",
@@ -5363,6 +5452,10 @@
       "config/GR8E69/scene_reset.json": "b847597a440ee735f053b018c8aad2c1e268d3fa008387db2d47bb6e5b5942f5",
       "config/GR8E69/scene_shutdown.json": "a1364fca272f96ac3ba531dc4bb30b449c6ec3827a43f75a6f24dd4b497919e0",
       "config/GR8E69/scene_visitors.json": "d5b7c643392a4e320013a653ada43150e3e03c9078ba61495167051431eaae20",
+      "config/GR8E69/schedule_busses.json": "02405e3baa8995e1dfb427686914d75d89bc21a75d655fbdd0970739f3f0caf6",
+      "config/GR8E69/schedule_collect.json": "61f902c7f202cde3da6520dc448c732df51e4773005f324e736ee2f04a638dfe",
+      "config/GR8E69/schedule_find.json": "20f77658b32ed5ac36b1fff1d229103c6a14da474ae990d6336f3fbb26792aa0",
+      "config/GR8E69/schedule_stop.json": "d767920bf85401e3867b1f90261c83cfa81092315a5e0c37e0a0afef08c3e683",
       "config/GR8E69/screen_init.json": "d9813c5c9815481620914964960023e486d08e4364511abf12d855b7b45653d7",
       "config/GR8E69/screen_setclear.json": "46ca774bdf8c70194dfa53edd839b09e577e801b883c59a087e566db19f006ed",
       "config/GR8E69/screen_tail.json": "f422bb0b62cbd6c7e595245779717a1bdc2ed1732d7e1470b556f1206d5a462a",
@@ -5847,6 +5940,7 @@
       "config/GR8E69/sound_entry_spatial.json": "dabd9f8f5378e40c2759c5763067f8bbad57b6497bfeeb301d7ea22be07dca83",
       "config/GR8E69/sound_entry_update.json": "efc7243942a0e7b9427bfdd31b9a3332c56020f20c2bb638be6a5cc8aa01d28b",
       "config/GR8E69/sound_entry_volume.json": "701bcaa33ef24e790f62e4da2f3f421867bc4f1024755bd35df0c27925667e6c",
+      "config/GR8E69/sound_event_assignment.json": "2081b8e9069fc1b96d339f58450e95062d71a0d046ffe35abe6449bfa338455b",
       "config/GR8E69/sound_event_defaults.json": "15e7dd13b990944c9046b1119cd652d61f4e8fafc19d8fab203473c7ec63da12",
       "config/GR8E69/sound_getters.json": "8383c1475babb703fa21c8d7d0af5c5f4d30a34856a855c40c8d91557df51c51",
       "config/GR8E69/sound_isnd64.json": "4df57a788f8434f2ef337a85f19898745132bcf91159a66dc4639217f30d322b",
@@ -12246,6 +12340,596 @@
         "target_object_sha256": "662691dbec348df8871f483c985c1aa9e75a3439cf142b05f2bbebb7cd2904b6",
         "diff_object_sha256": "f160a3d48441aff484b23fe3cb1b1db8c883dd62c2cfc396c02b7aad83b903ba",
         "diff_sha256": "e70dad603a9edc0a02abf949c415dff740db9a766d8a7d0272347e5ea1bffac6"
+      },
+      {
+        "id": "compare_schedule_update",
+        "functions": [
+          {
+            "name": "Update__13SoundSchedulef",
+            "address": "0x8015a6d4",
+            "size": 300,
+            "binding": 1,
+            "compiled_address": "0x8015a6d4",
+            "compiled_size": 292,
+            "target_sha256": "c948203edd9403d319ca84d1ef01c3c609d5b486f381463b343d76a18777fb5c",
+            "compiled_sha256": "b39b1f28a1026d1006ef11ce5db16e4e5dcd6037c161a8acb3748367d5e8e81e",
+            "differing_bytes": 134,
+            "status": "partial",
+            "objdiff_percent": 91.58667,
+            "fuzzy_match_percent": 91.58667
+          }
+        ],
+        "object_sha256": "1a4d3f4484d2b61b76e00fcdd03980f4423d048a555f5338746e5b965b5d1abd",
+        "linked_sha256": "f0f6da7c9da97b574d9fe24fb5d0ac6495e0932b46dc198ece0583788a959d32",
+        "target_object_sha256": "cc992acb4808b637db190753a47d9b678beba31d5eaea1005e688167b7d3f311",
+        "diff_object_sha256": "99aeecd3e8d822617568aee74cc905e385a105c856847eb49a7ba56188065be0",
+        "diff_sha256": "1b96658fea06ce637c50aa93b2cc7ca6566678fd7f0ce1910bc5d2172b072e65"
+      },
+      {
+        "id": "compare_schedule_commit",
+        "functions": [
+          {
+            "name": "CommitSNDSounds__13SoundSchedulef",
+            "address": "0x8015a800",
+            "size": 624,
+            "binding": 1,
+            "compiled_address": "0x8015a800",
+            "compiled_size": 600,
+            "target_sha256": "a2af49d5843225039665680b0a801e94edd76c9a7b6a90eba572b2a6e2958c65",
+            "compiled_sha256": "a44358f94525c1de3d214e78c1359f05d926895e7e552e10ab046af5fa769b05",
+            "differing_bytes": 363,
+            "status": "partial",
+            "objdiff_percent": 90.69231,
+            "fuzzy_match_percent": 90.69231
+          }
+        ],
+        "object_sha256": "01b4d87fba21dbac9dbe1f45a088baacc11b504d55af110ed3ea32e7353d6321",
+        "linked_sha256": "b2644fe4e0bfd2ec014de7b68aefaac0d5b2c4ef715a27ed4a85be797bf537af",
+        "target_object_sha256": "2a9cfb64f6d0e4bece8a215bbb82655f802ec96aeb087663c0eba099dfc87902",
+        "diff_object_sha256": "37a4799fae1760aa35a148f347a64d51b3405326631109ac7c6852ac513459e6",
+        "diff_sha256": "182fb214e9cad61f23d3b632c5be946dc96c69b8514f5e71f47da42b8aa97709"
+      },
+      {
+        "id": "compare_schedule_cleanup",
+        "functions": [
+          {
+            "name": "CleanListandCallBackObj__13SoundSchedule",
+            "address": "0x8015aa70",
+            "size": 476,
+            "binding": 1,
+            "compiled_address": "0x8015aa70",
+            "compiled_size": 440,
+            "target_sha256": "990a04aba3dc4aba36d07ce7d9831bfbe0eae8dfc761b1f81c57a67236cff05a",
+            "compiled_sha256": "d6e54715bd8433f17bf00442b24bcc54949173d29843a21d529dfae10c0c41a3",
+            "differing_bytes": 361,
+            "status": "partial",
+            "objdiff_percent": 75.85714,
+            "fuzzy_match_percent": 75.85714
+          }
+        ],
+        "object_sha256": "0398c98b354acb9b548b45705392de1df8e96292f94af133f7484c5a297270ce",
+        "linked_sha256": "e5ef6c7957874e7baf84b180509f971926377deacc4b80962eb816e43ba2daa7",
+        "target_object_sha256": "09685d69505d5c4f295b2290fdaa3fcebc8b1e5175fa0e64216111ed88c10e04",
+        "diff_object_sha256": "7c154f57690a12bbf7c2047784ec97d1e69cfe68c0947b12ffbe90cf810d92bd",
+        "diff_sha256": "bb21c85ecdde30201cfe0eb2972bf551e661fb736cbbfb0e1c161148d442928c"
+      },
+      {
+        "id": "compare_schedule_insert",
+        "functions": [
+          {
+            "name": "Add__13SoundScheduleP10SoundEntry",
+            "address": "0x8015ace8",
+            "size": 392,
+            "binding": 1,
+            "compiled_address": "0x8015ace8",
+            "compiled_size": 368,
+            "target_sha256": "d346b02b4b3cca66a2b314d3854e6c733823a497bbdd132046940a8c75e8414e",
+            "compiled_sha256": "0ba50f35a6e9a955eeaab70701227fe405ab436f50007472f280b80fc9a15e34",
+            "differing_bytes": 290,
+            "status": "partial",
+            "objdiff_percent": 83.0102,
+            "fuzzy_match_percent": 83.0102
+          }
+        ],
+        "object_sha256": "a75d6dd125c633c8480c2dffbb70b61756e2a7ddd1a4a0f50500c13195885b29",
+        "linked_sha256": "4e6cf664465ac4da960d702fb7d4970f1e31b8f33ce3c70e93230463ac52cf42",
+        "target_object_sha256": "38071d66bb5d4e120ad534ab874ae504f344ad310eeda48d15d76e840e261e27",
+        "diff_object_sha256": "ad3d400ab3e3693468b14d6c96ae8123750fec641ba94b103a399d9398b89960",
+        "diff_sha256": "a5185f2ca93f978be05df5eeb7b0e28b91216a808cd1d8e8ce1b6df07685f520"
+      },
+      {
+        "id": "compare_schedule_remove",
+        "functions": [
+          {
+            "name": "Remove__13SoundScheduleGQ23dwit9list_iter1ZP10SoundEntry",
+            "address": "0x8015ae70",
+            "size": 552,
+            "binding": 1,
+            "compiled_address": "0x8015ae70",
+            "compiled_size": 552,
+            "target_sha256": "c8d119fa78af9a788d1d7cd684cbade0b2986a6688560889257b06d09302fb9a",
+            "compiled_sha256": "94c8e1d462fa4db474145b37a5507d56ffa7f8e47de32958332fac73cad76d37",
+            "differing_bytes": 105,
+            "status": "partial",
+            "objdiff_percent": 88.73913,
+            "fuzzy_match_percent": 88.73913
+          }
+        ],
+        "object_sha256": "090137976f82c3fc1932618fa08320a872a51978b84b2c3bbc687f0aefefb947",
+        "linked_sha256": "9f647d9306a71ff0a15963118cce3d135635809e5d9da7bd5e9312e4ca7782a7",
+        "target_object_sha256": "a155574f64b4958022ee2b87dc83d9b46221875b4bdd24ce77e66ec3f784e5cf",
+        "diff_object_sha256": "5e386f03021ac1492db448bb384c418769073229988c9a65a81c6176848c0b3b",
+        "diff_sha256": "7f119f42ba6b8651f1e44f90db7935a450bbdff4f1d9329cf82497d320303922"
+      },
+      {
+        "id": "compare_sound_bus_table",
+        "functions": [
+          {
+            "name": "LoadLevelBus__9cSoundManP14UberFileHeader",
+            "address": "0x8015c938",
+            "size": 168,
+            "binding": 1,
+            "compiled_address": "0x8015c938",
+            "compiled_size": 168,
+            "target_sha256": "a95195ab533dd15facc55390865723c694e7c4dde7a2d027ac8356f9cb5803ee",
+            "compiled_sha256": "a4843c6fea8a399023d0c436e04b08481234d06a52918a0ac4f39173bd0a4305",
+            "differing_bytes": 13,
+            "status": "partial",
+            "objdiff_percent": 94.833336,
+            "fuzzy_match_percent": 94.833336
+          }
+        ],
+        "object_sha256": "2cb3105ced73c3cc1afeb1f031ee297c82707f3d602cb691ea61bf3bc5df84a4",
+        "linked_sha256": "5eda030246709b3f228495dd7297627b2b53ccd271e73216c990fabda9b2c31f",
+        "target_object_sha256": "1d8896a897fe2e3b008a4f99d68ef22a51966cae8324516e248389b8f1e0c600",
+        "diff_object_sha256": "26a901fb2a719ccf0cc9704e8be5e2c4c94348c450191328013425681e785dd8",
+        "diff_sha256": "e9475e3a0b28ec0c498df1f1f59dc446326edd994bb5c62baf18c67424f5dea5"
+      },
+      {
+        "id": "compare_sound_alias_search",
+        "functions": [
+          {
+            "name": "SearchForAlias__9cSoundManUi",
+            "address": "0x8015cfc0",
+            "size": 140,
+            "binding": 1,
+            "compiled_address": "0x8015cfc0",
+            "compiled_size": 140,
+            "target_sha256": "02d9ae2d749e2f0da2c4df7d84405a06a7f350ce7b90f4031955d0a821b1661b",
+            "compiled_sha256": "bf5f5c44527ea44b7eeb3bd3cb5ffdeb0a04b08f1232ef9808d8cd8c8a10a738",
+            "differing_bytes": 7,
+            "status": "partial",
+            "objdiff_percent": 97.71429,
+            "fuzzy_match_percent": 97.71429
+          }
+        ],
+        "object_sha256": "17d92bab26fffd78eeb1a2a1247836a017013650daebbc25247e0536c66d98d2",
+        "linked_sha256": "a40ed4b268c491904d30c6d3afa2240c8287f8914549a994cf118b3c2389db1f",
+        "target_object_sha256": "e5034cbedd7a69f6d83f0211f9fe3464d80d3419ba1947f96d89573801eb0def",
+        "diff_object_sha256": "4341a4d956ce33b9d345462cf8c7d4ec0e854b11c1aafecad68726bb7c28d4f9",
+        "diff_sha256": "94792fd1b6b9ab4529b7e61786431a95343d0615a89f1345d9da78ba0aa277ae"
+      },
+      {
+        "id": "compare_moh_script_alias_dispatch",
+        "functions": [
+          {
+            "name": "DoScriptCallback__21ScriptSoundAliasEventUi",
+            "address": "0x80160610",
+            "size": 252,
+            "binding": 1,
+            "compiled_address": "0x80160610",
+            "compiled_size": 248,
+            "target_sha256": "b5dc7544c144ce7a44c98789e5318283d702be1cb5cf5b23d221a5f7e4d89a25",
+            "compiled_sha256": "8b2863d4d9de31fdb1a96ffdc209eae9db9edf2be046a075ff67ac02caf1d46c",
+            "differing_bytes": 92,
+            "status": "partial",
+            "objdiff_percent": 82.15873,
+            "fuzzy_match_percent": 82.15873
+          }
+        ],
+        "object_sha256": "812deaa85764f5ae991a04cd8102bb67ef42dbd72258e31f6739e96eda79fd63",
+        "linked_sha256": "9acd9f38731fbdb3c4544592f5ec518d9b757dcfb33c41a1457a86f2d24e22be",
+        "target_object_sha256": "d3d1cf78418e163e710a92081a349aefb9a66d52ec040c5a89f314361ec6bdcf",
+        "diff_object_sha256": "0143fcaf5091d3a688866dee2f6bb13f490ba8757120f6d3fe5e0a37340e9dee",
+        "diff_sha256": "bea8e4220b8c32058f476196fb45e38f0d080991960b2ad3939087981a53bd3d"
+      },
+      {
+        "id": "compare_moh_vocal_playing",
+        "functions": [
+          {
+            "name": "GetVocalTypePlaying__C11NPCVocalManPCv",
+            "address": "0x80161068",
+            "size": 120,
+            "binding": 1,
+            "compiled_address": "0x80161068",
+            "compiled_size": 120,
+            "target_sha256": "0575d9cb346783846cd78aa65a772b7aa13e9cb6c1de0d4f8f987b180fa8c369",
+            "compiled_sha256": "6929037a1b3814c2fbe78fa10f5fd2a55f04cf4d64f2dc9c4a34cca5a3e73135",
+            "differing_bytes": 2,
+            "status": "partial",
+            "objdiff_percent": 99.666664,
+            "fuzzy_match_percent": 99.666664
+          }
+        ],
+        "object_sha256": "adf3d4a877d4b997defeec408cb01708e208c10ff29dada9374514ff678f8ef6",
+        "linked_sha256": "5c31b231886b820e2bfe32b8356ccfeaa33b3d8eb859903fc8227b6003c6f24d",
+        "target_object_sha256": "151ee22baa62aad8ef7bdf41af02b0a04332ba89cbc26ae6f93d2d7331c37607",
+        "diff_object_sha256": "d1fcbca627c5e317f3cf596941edbb7deb2ffc538aa8b3503c6f1bf97b507374",
+        "diff_sha256": "acba13fb1d5857c385adb3518a6569b75bc3bb7a533893443b9d4563f625e468"
+      },
+      {
+        "id": "compare_moh_vocal_replace",
+        "functions": [
+          {
+            "name": "AddOrReplaceVocal__11NPCVocalManRC12NPCVocalDataP17RecentSoundRecord",
+            "address": "0x80161194",
+            "size": 468,
+            "binding": 1,
+            "compiled_address": "0x80161194",
+            "compiled_size": 460,
+            "target_sha256": "4d5a6e6a23b74926c2c086878dc4797062274173e646e4651fe94bee9a4cb670",
+            "compiled_sha256": "6a495d049c091639b6a4839d8a0ec9f9457cfdbe8cadccc03c8ea10cdde9144f",
+            "differing_bytes": 93,
+            "status": "partial",
+            "objdiff_percent": 92.71795,
+            "fuzzy_match_percent": 92.71795
+          }
+        ],
+        "object_sha256": "a1f6232162c1348f09421c9095dbbc20c04fcb0119aed0fddb550b2e61ce359f",
+        "linked_sha256": "fc6fff89feff54c2f9f1da439aaf16330d8d9737dd98cb695ce8a3406d34b0df",
+        "target_object_sha256": "75cd04e4524e037d396226a18249043804352c8c85053c4464be591a3cdf4cb2",
+        "diff_object_sha256": "7140cb1102c9f7c010130f5b0ac1790ec1840fba4e4ed1034e658654b3350342",
+        "diff_sha256": "b24159d57f8595020ac9e851c30fcb87f30370e8697c945bfb1aaae1a1b08390"
+      },
+      {
+        "id": "compare_moh_vocal_remove_handle",
+        "functions": [
+          {
+            "name": "RemoveVocal__11NPCVocalManUii",
+            "address": "0x80161368",
+            "size": 220,
+            "binding": 1,
+            "compiled_address": "0x80161368",
+            "compiled_size": 224,
+            "target_sha256": "32590ab7ea5ea4a885ff9e4653792f8b4eaa65f6cc58c02cce38017f2fbf724f",
+            "compiled_sha256": "639be514219ea1ad73fee860a423e45763aff495e351976a9149eaf7ac9d5258",
+            "differing_bytes": 149,
+            "status": "partial",
+            "objdiff_percent": 88.8,
+            "fuzzy_match_percent": 88.8
+          }
+        ],
+        "object_sha256": "90a908113210abdab50df0c1a50e8a8b439772c35f04edbd413752b5b0cbcd4a",
+        "linked_sha256": "b9cc92ee47dcda8f578c4ebdb897d5438905492782a9085d94a3b474e804822b",
+        "target_object_sha256": "bd12976cbd2429c19b78a16258dbd4be475ae22f1e4124bf1d77ba0df23e224f",
+        "diff_object_sha256": "1be7123645c65078cab8a14f4a88587762c89e1dfbb040bcea07534bcbe3d0de",
+        "diff_sha256": "4a7595b92deace8e5b2a4a5a5c8af262dad2980e8cf9562afc828f555d81c684"
+      },
+      {
+        "id": "compare_moh_vocal_remove_object",
+        "functions": [
+          {
+            "name": "RemoveVocal__11NPCVocalManPvi",
+            "address": "0x80161444",
+            "size": 240,
+            "binding": 1,
+            "compiled_address": "0x80161444",
+            "compiled_size": 240,
+            "target_sha256": "3d297c2e4f5041a6f4e77e77efef5aca2c26c148301f58f1ad6073f1997e204b",
+            "compiled_sha256": "d8b137e523e86aaa7849a1d98daa0f2733c9438484c835cf7cc3ce5b6799d076",
+            "differing_bytes": 22,
+            "status": "partial",
+            "objdiff_percent": 92.75,
+            "fuzzy_match_percent": 92.75
+          }
+        ],
+        "object_sha256": "c8bea851772be08b5909f70e8e0c707020118265f4708196249934275e640653",
+        "linked_sha256": "12447eaf0e65da1042e1026da67bb5938e46dbad7a3fb31eb5364a45dc994a84",
+        "target_object_sha256": "cbd397e06e6d74aa27488f042d7da86ad5a9d6a56a931481e8f5414efba40740",
+        "diff_object_sha256": "6427bc8f9dea61270ea9fb694047c9a578102f140279a7e102404ee858a74347",
+        "diff_sha256": "cfa6995348869ffdc3009a0a744c3c08981be0e036a6a3228292dca8802f8b00"
+      },
+      {
+        "id": "compare_moh_vocal_update",
+        "functions": [
+          {
+            "name": "Update__11NPCVocalManf",
+            "address": "0x80161534",
+            "size": 476,
+            "binding": 1,
+            "compiled_address": "0x80161534",
+            "compiled_size": 488,
+            "target_sha256": "ad7d83d549f1bdfb289d5db065c06eaae9d92df2878f6978417b2c05a8ef8bf2",
+            "compiled_sha256": "08f73b9e82957ba47d7e264cbbe500700425b3add0ee03f2efbe176938795eb2",
+            "differing_bytes": 207,
+            "status": "partial",
+            "objdiff_percent": 81.68908,
+            "fuzzy_match_percent": 81.68908
+          }
+        ],
+        "object_sha256": "4b501e639922b2bc1f0222fb3880a5bbe547aa69acf387196478be8b143620f7",
+        "linked_sha256": "9ee9a475615773463470262df0148cc728f7468af6b345f1ba49a5f87123a1a7",
+        "target_object_sha256": "fd501a89d992922c114b2216a37c7c41459770a7ad52646d472f5bce3b410232",
+        "diff_object_sha256": "619891a6c3ce17da648f9c6720a135e5a7c46ffeecd9a002d7ea07e7d655dd8d",
+        "diff_sha256": "0bf9ee5bcce31c0a577c86832063dbca24cc2552e101cf158c5182a3467c124c"
+      },
+      {
+        "id": "compare_moh_dialog_send",
+        "functions": [
+          {
+            "name": "SendEvent__27ScriptDialogSoundAliasEvent",
+            "address": "0x80161ac4",
+            "size": 548,
+            "binding": 1,
+            "compiled_address": "0x80161ac4",
+            "compiled_size": 548,
+            "target_sha256": "15052019c163dc0a6be4dab3623a4a31d15a3fbb9f5137e15e99ec287d3b4416",
+            "compiled_sha256": "e871bce411376c12d822b5d21da3b8a076274ed81adf8daf35f1aa0d2160f555",
+            "differing_bytes": 71,
+            "status": "partial",
+            "objdiff_percent": 88.70073,
+            "fuzzy_match_percent": 88.70073
+          }
+        ],
+        "object_sha256": "af9c7212f4c7d880e22d34b6036373f3a1a648afba164b521e117078d8488058",
+        "linked_sha256": "7af66e3cb95daab68c93befd13e2f423175a0f07c08a047c6006e4accf342d27",
+        "target_object_sha256": "ababa31d4afe118cb6ff9c9c651dab461f02d41e863278a8e6515c26cdda424b",
+        "diff_object_sha256": "1a20e261b1fa90b74450ff9f0c66bf77b143581c2e59937bbf74715226a3b8ad",
+        "diff_sha256": "6895e4001cb0bbd2d4f8b31a9cd4c8cc8d650887093a512e39b7454147f468f6"
+      },
+      {
+        "id": "compare_moh_ai_voice_lookup",
+        "functions": [
+          {
+            "name": "GetSoundEntries__18AiVocalsSoundEventRb",
+            "address": "0x8016428c",
+            "size": 212,
+            "binding": 1,
+            "compiled_address": "0x8016428c",
+            "compiled_size": 224,
+            "target_sha256": "f3e5ca070d01c57550556abc004f68e730a752802c14fb55a419f110ff858a05",
+            "compiled_sha256": "120014cf01e88f6888770384f3aab39cc90af447fc85b39d2355fa2dc5b3c70f",
+            "differing_bytes": 93,
+            "status": "partial",
+            "objdiff_percent": 92.603775,
+            "fuzzy_match_percent": 92.603775
+          }
+        ],
+        "object_sha256": "1af4358d3dcfc746478e55415ee70ecce232660ef03c4167bb8847ed094aac8c",
+        "linked_sha256": "cd592111a38e2d91d0d7ba9d317a4548c2763326984796150e091da2f7255eec",
+        "target_object_sha256": "943a47d9625ea779cedb7624990b95fc47f958523d65e33236e2feeebe3a4490",
+        "diff_object_sha256": "1854f53fe3ac51374cc76f5d3a002ce56a3b18de32f5ca4a52daadbdbcb98b2f",
+        "diff_sha256": "131841227efc3ae3bc1a9c725d240d293362dd816c524183a75fa559f115f595"
+      },
+      {
+        "id": "compare_moh_vehicle_copy",
+        "functions": [
+          {
+            "name": "__21VehicleMvmtSoundEventRC21VehicleMvmtSoundEvent",
+            "address": "0x80165860",
+            "size": 304,
+            "binding": 1,
+            "compiled_address": "0x80165860",
+            "compiled_size": 304,
+            "target_sha256": "5a2d3b36024a7f46c60d27a9207792b41f096ac32b79c898ad67c667172a7cab",
+            "compiled_sha256": "8766fb25e3e7c7cecf8b64b4e184f0927ae6c6a018d12a7f4c47fa440281c0c9",
+            "differing_bytes": 2,
+            "status": "partial",
+            "objdiff_percent": 99.97369,
+            "fuzzy_match_percent": 99.97369
+          }
+        ],
+        "object_sha256": "ca83ab21f7c18706cf2a81e783bd84fb7659597ef986c36879a0d666dc8a98b1",
+        "linked_sha256": "ab4ea1dcab720efeb8e7a02a3ae2044bfb46f7c6c067f02791e9316297c1970a",
+        "target_object_sha256": "0c34b12ebf77cbe48cdc33617d5459947df051ad68f22b84636f5fa363f80dd6",
+        "diff_object_sha256": "c65121abded17fc66b8068b6b1283b1c73181c193a7c67d8e8188b189500d24d",
+        "diff_sha256": "2f27952a7dc9ec048f55b1cd732f12037197944c6cec743b92db6f82c3fa1d49"
+      },
+      {
+        "id": "compare_moh_vehicle_schedule",
+        "functions": [
+          {
+            "name": "AddSoundsToScheduler__C21VehicleMvmtSoundEventR14SoundEntryPool",
+            "address": "0x80165abc",
+            "size": 200,
+            "binding": 1,
+            "compiled_address": "0x80165abc",
+            "compiled_size": 208,
+            "target_sha256": "ba898ba0d844e8a6758072ce5eca090fb4a4df09c735a00da310252bcdf7cc3a",
+            "compiled_sha256": "bbd77225034bdc0d91f68e7d974690b2c25f437264fb07667a5984a999e688c1",
+            "differing_bytes": 119,
+            "status": "partial",
+            "objdiff_percent": 92.76,
+            "fuzzy_match_percent": 92.76
+          }
+        ],
+        "object_sha256": "9b76432fb2cc0892cfc558f85271e93feb6df8adbee9b7fda6f4deeacc2d4e0e",
+        "linked_sha256": "77f8894428c31045e1fe3fe8bb7612788cdf3857159232613aa76a41134b7de1",
+        "target_object_sha256": "0472eabd3da7154002c5e9795cfdf2018cc223b90b82f43d2a3e7d7552ebff3d",
+        "diff_object_sha256": "9240ecb518f57eee02e5d9561efc71d1f7f925f722fc074271747d38c4dc87ef",
+        "diff_sha256": "5f507d348417d7549fe0c828442dfedd9a523a29f4fc4b46a29f889a1860882c"
+      },
+      {
+        "id": "compare_moh_vehicle_pitch",
+        "functions": [
+          {
+            "name": "ComputePitch__21VehicleMvmtSoundEventf",
+            "address": "0x80165ca4",
+            "size": 256,
+            "binding": 1,
+            "compiled_address": "0x80165ca4",
+            "compiled_size": 256,
+            "target_sha256": "be0060e43a9130d6fcdf76bd741b2f15fab09800944864b549671d269d313dd5",
+            "compiled_sha256": "3b77afcedcab2d8ed382dd8de7177ea62fd13dc933186266c656800df983099d",
+            "differing_bytes": 46,
+            "status": "partial",
+            "objdiff_percent": 88.125,
+            "fuzzy_match_percent": 88.125
+          }
+        ],
+        "object_sha256": "4741e1250deef76309310ccf69545ed9a07e66f3c021c8a9f52e78b2e4b4c766",
+        "linked_sha256": "43698c393dba1b555e84913e4700d151f9de766b673e4e7d82847dacc00cac62",
+        "target_object_sha256": "7106a33880bad9f9eb40a5f1cd01edd411dc509e43e6953e8086ff3d6ca21f70",
+        "diff_object_sha256": "669394bcba28d5b80397026152f6c4fa36d3e01c4910444298b62a5b5638429f",
+        "diff_sha256": "ddf7e3490eb1dfaa03b708e6e633a4561b6ce53cb2492ef56828fb0cd83eff73"
+      },
+      {
+        "id": "compare_moh_vehicle_send",
+        "functions": [
+          {
+            "name": "SendEvent__21VehicleMvmtSoundEvent",
+            "address": "0x80165da4",
+            "size": 200,
+            "binding": 1,
+            "compiled_address": "0x80165da4",
+            "compiled_size": 192,
+            "target_sha256": "7b78fb21b69e89f50fd23221a32ebf1658d34002038ede3e66336b86e09c486f",
+            "compiled_sha256": "a6f988a80d06550a1858a7b1387535be5f847f62d2401c9ebd1c4bfea44588fb",
+            "differing_bytes": 110,
+            "status": "partial",
+            "objdiff_percent": 86.52,
+            "fuzzy_match_percent": 86.52
+          }
+        ],
+        "object_sha256": "6a89afd15688ed7fd5041519556cbe2ec4a8884856eef1cf342444f807ea66f9",
+        "linked_sha256": "436eed343ba59ebde967dfe9df885ea58148a6738c0e1effc4ced0b3d1bf3933",
+        "target_object_sha256": "6c7ceb87ba29b546cb1b63482c9ee91297cce6a93c341a90032502c7d24608da",
+        "diff_object_sha256": "c7be6d8f52d22c814fbab15439d4c9b3e4912ff7c4b4605c9ef6d3430c723b07",
+        "diff_sha256": "618f140a4a180514da4e7360b33b5a43f2e4928e55ec1d90fb7bf0d3e8600ce5"
+      },
+      {
+        "id": "compare_moh_vehicle_refresh",
+        "functions": [
+          {
+            "name": "UpdateVehicleSound__21VehicleMvmtSoundEventi",
+            "address": "0x80165e6c",
+            "size": 356,
+            "binding": 1,
+            "compiled_address": "0x80165e6c",
+            "compiled_size": 344,
+            "target_sha256": "a63c9a18277575f0ae20400dcbfca2339999b24b8887256155d14e15802a0ace",
+            "compiled_sha256": "f9dd74fa072fdcc808e927228c7033e382a342fe60ea19b04243f3e9c73a6847",
+            "differing_bytes": 159,
+            "status": "partial",
+            "objdiff_percent": 83.89888,
+            "fuzzy_match_percent": 83.89888
+          }
+        ],
+        "object_sha256": "89660e422e7d271ee015d446d83d66d51820851b50802c9895a24063e7045ccf",
+        "linked_sha256": "4c1f0051deeb7cc704e77839a6fe8f966089d5c64c218ca202386b3c2cd37eaf",
+        "target_object_sha256": "6287c118fe3e20f5de9a16dd5d38ae700ebbba0a391425551d8ced36951acf63",
+        "diff_object_sha256": "3961acfa01bdc1c80b3861a187476068a07c1361f94ded9f059d57ca206d6628",
+        "diff_sha256": "f157ba263b3e21da73c66662ce338fc47b4d1bccd068e3fc5d0b7508eec93b6f"
+      },
+      {
+        "id": "compare_moh_vehicle_update",
+        "functions": [
+          {
+            "name": "UpdateEvent__21VehicleMvmtSoundEventUi",
+            "address": "0x80165fd0",
+            "size": 660,
+            "binding": 1,
+            "compiled_address": "0x80165fd0",
+            "compiled_size": 652,
+            "target_sha256": "d0aa5b024049178fbe017165ae9651ab1a6cc7f4bb292af746543ced958deed7",
+            "compiled_sha256": "ae71b0a80d7198e1783c2e513a7e6ff3c053d7b45a5106a407566385e1bd252f",
+            "differing_bytes": 460,
+            "status": "partial",
+            "objdiff_percent": 71.393936,
+            "fuzzy_match_percent": 71.393936
+          }
+        ],
+        "object_sha256": "0c4fdfc38516799e74be06f057e3535c9c2fee0300ac47e8fb6bc68a829faf61",
+        "linked_sha256": "05d672077cadb0f62ded7671e040beecb369f2bd5b256a91faaf1aa66948ff54",
+        "target_object_sha256": "7cfcf8114310b130b3ed218862a8a9b4083862c23c0592817dfffc239bbf89f5",
+        "diff_object_sha256": "7bc4718735af8f5f7e2c671d443c033f21b8bf367800b6c0ec2708b71450d0f8",
+        "diff_sha256": "3da06200512752776e54dc2d70c1f30f118295448275c6ab98ea6a752f8033e4"
+      },
+      {
+        "id": "compare_moh_vehicle_end",
+        "functions": [
+          {
+            "name": "EndEvent__21VehicleMvmtSoundEventUi",
+            "address": "0x8016645c",
+            "size": 248,
+            "binding": 1,
+            "compiled_address": "0x8016645c",
+            "compiled_size": 244,
+            "target_sha256": "cf1c8364d20d07ad67fa668a31c142086bad3016e733b8d6113a19f533c994e7",
+            "compiled_sha256": "11697ad52a0c6c1dfacf8cdf85cc245bec0d4a0c1408eed08de8237203f732c1",
+            "differing_bytes": 126,
+            "status": "partial",
+            "objdiff_percent": 86.09677,
+            "fuzzy_match_percent": 86.09677
+          }
+        ],
+        "object_sha256": "50f68b15ab36f2a3a63c4e4ec74500cca68ac8ff1462a544157b875956e07085",
+        "linked_sha256": "ee59220465b62d4c5879c93127a81fdf99011bf4a16efa96d82053cfffc39a81",
+        "target_object_sha256": "aed6edbd80ee0a4a53361aeac796e4d6222cbe14d3c68398c20eead0a895781e",
+        "diff_object_sha256": "2aa2e77283a520792b0100679f7d955cdbbbc703be737dbbbad6a06969db4d1c",
+        "diff_sha256": "83df98c43ce2358dbbc0740968f845261a8e3da913517210744792f1671c96f4"
+      },
+      {
+        "id": "compare_moh_vehicle_find",
+        "functions": [
+          {
+            "name": "FindVehicleMvmtSound__19VehicleMvmtSoundManUi",
+            "address": "0x80166b24",
+            "size": 108,
+            "binding": 1,
+            "compiled_address": "0x80166b24",
+            "compiled_size": 96,
+            "target_sha256": "f37f1982ec39da18186b76f80fc44062bfcc3f256c083ee1db0097a90891a9b5",
+            "compiled_sha256": "870a87964c2c7954f2f0c07a31ca0e55d34029a400a43119c29f81be03c53ff4",
+            "differing_bytes": 74,
+            "status": "partial",
+            "objdiff_percent": 78.296295,
+            "fuzzy_match_percent": 78.296295
+          },
+          {
+            "name": "FindVehicleMvmtSoundBySoundHandle__19VehicleMvmtSoundManUi",
+            "address": "0x80166b90",
+            "size": 108,
+            "binding": 1,
+            "compiled_address": "0x80166b84",
+            "compiled_size": 96,
+            "target_sha256": "2a5b3ca3752c4ea618973918ca2186a60561727f3b2f537f1d1f92fa1e353297",
+            "compiled_sha256": "ed7a56fb2b831443960d8c520e79c26d20680e00d0745fa80c92376741745c82",
+            "differing_bytes": 74,
+            "status": "partial",
+            "objdiff_percent": 78.296295,
+            "fuzzy_match_percent": 78.296295
+          }
+        ],
+        "object_sha256": "398b94eaff9e51e254192f67bf94268064e14032a5b731d8e6757af6492835fe",
+        "linked_sha256": "1e76c415debff8a7597dd5811e8ac95959687e3b23786be1c70a3067b5d7260b",
+        "target_object_sha256": "78b1b914837744be8306897e29d255516765694ea73ec6e6f2ca177fd5bca86e",
+        "diff_object_sha256": "c752da5bd228bfc37f3a537755e64c3b0473707a80703047f7e0942af179decf",
+        "diff_sha256": "cd76e6782d99e693fceece2b2fa352f33414dc7649e1f8c9c0223574592adf3c"
+      },
+      {
+        "id": "compare_moh_vehicle_add",
+        "functions": [
+          {
+            "name": "AddVehicleMvmtSound__19VehicleMvmtSoundManR21VehicleMvmtSoundEvent",
+            "address": "0x80166bfc",
+            "size": 116,
+            "binding": 1,
+            "compiled_address": "0x80166bfc",
+            "compiled_size": 108,
+            "target_sha256": "7b9d5ae01cd155ae9f723252ffb2d666ac2937af835a4b3d94e7ef4bb4ef648b",
+            "compiled_sha256": "9bf79d45f2da666baed093b7cc5a5f972a5beee057d6b8fe0df0580a167c4194",
+            "differing_bytes": 69,
+            "status": "partial",
+            "objdiff_percent": 80.89655,
+            "fuzzy_match_percent": 80.89655
+          }
+        ],
+        "object_sha256": "6f4203c19108cb256d9643893c67e2f87b9b6442a501628cc43cb28ced413dae",
+        "linked_sha256": "a7a19aa2f1dcbe64747991aa12b4efbbbd6c9d15d145320918c1c6f5c411196f",
+        "target_object_sha256": "67316e30a9cdf47bb2249726de8e95c2cc6f6a0526d197a55b37d7a2de3a3865",
+        "diff_object_sha256": "21e322992708b4d6191fc59da2507e6f6faa853a7c90b020a7b7f31dfcec4bd8",
+        "diff_sha256": "a2b2df6d7bb460777b12c67df133c999656e33a9784678325f00f37e186ca987"
       }
     ]
   },
@@ -12255,14 +12939,14 @@
   "dol_sha1": "6abed07aefb9be8cb2cd3c4e0fa53a1fde8db04d",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1353328,
+    "matching_code_bytes": 1357164,
     "total_executable_code_bytes": 2492032,
-    "percent": 54.30620473573373,
+    "percent": 54.460135343366375,
     "categories": {
-      "reconstructed_game": 961112,
+      "reconstructed_game": 964948,
       "restored_library": 392216
     },
-    "matching_functions": 7164
+    "matching_functions": 7205
   },
   "input_sha256": {
     "config/GR8E69/AX.json": "24ff5b9f21cad950ae286f1789b084b0c66a95faa490b40bcf692a96c0f4328b",
@@ -12872,10 +13556,32 @@
     "config/GR8E69/comparisons/mix_update_entry.json": "d53bfd16f908db18e20a63650e83930b702f4bdf9a1cb750ab5dfc96cd2b3393",
     "config/GR8E69/comparisons/mix_userdata.json": "2e6f4bb92b2550659e513eac07eabac345e000494245da5ba50bd4be3b3f2822",
     "config/GR8E69/comparisons/mix_voices.json": "6aeeba165168acf1459f73d9ed4ed834df085033c96b6f9937ab489bdd76f693",
+    "config/GR8E69/comparisons/moh_ai_voice_lookup.json": "cda3a9c891452f6e7c2bb36f82b278603487a7cb11c2adf1447c8d41c2e66119",
+    "config/GR8E69/comparisons/moh_dialog_send.json": "cb26b5a9dc570fe3bde8cf16951dfb9491a68f6eaca6dd213be1d8710b50412a",
+    "config/GR8E69/comparisons/moh_script_alias_dispatch.json": "a4c4b2baff45086f742536148832b3ab118701e9cf2a72ab8edb9581c8c083a0",
+    "config/GR8E69/comparisons/moh_vehicle_add.json": "ef1d3e3887c031bbb75413bca589cb783e368f2abbbe29c9379204f6c7b5ef30",
+    "config/GR8E69/comparisons/moh_vehicle_copy.json": "7b94e1cff9857fbdd2eeea2712541dc94733d7914496c89800525e81205c17c7",
+    "config/GR8E69/comparisons/moh_vehicle_end.json": "7d99c036868cb1e9747dee4a0a2a8c015a3f0733375a56983b487e0f1fa4dcbe",
+    "config/GR8E69/comparisons/moh_vehicle_find.json": "6c3b3dc77baa27bc4d36b6edbf41b75f434bae4773c8d46c4b82ecceb7447424",
+    "config/GR8E69/comparisons/moh_vehicle_pitch.json": "112be18e269680a52299843d23c63eb6a4e1cf11c4f9c3e32065447e5f7bc583",
+    "config/GR8E69/comparisons/moh_vehicle_refresh.json": "140efa2f51f8e9561dde62832b86803be418bd96731ce3bd46ff99970cadc235",
+    "config/GR8E69/comparisons/moh_vehicle_schedule.json": "94e3ac17ce0fa27c17acea03a188b2e12a5defdc167601673554aff6194bd0e5",
+    "config/GR8E69/comparisons/moh_vehicle_send.json": "fa1762133aae307760ea67a62f08d25ce271a0845e3edcbf161f104964bfb7e0",
+    "config/GR8E69/comparisons/moh_vehicle_update.json": "ee22cbd05d3554f2dace16a0a09f4890a463d27eb61b938bc1af850dcd3e3c96",
+    "config/GR8E69/comparisons/moh_vocal_playing.json": "dc9faab3bb322acdafe313bb348457b310b4134e29d3cf01b6f17bbf4e63f605",
+    "config/GR8E69/comparisons/moh_vocal_remove_handle.json": "71efb7e57d4aef582861dfab89547546fa802d8812f32886c5cdeb2a1b6ae8d5",
+    "config/GR8E69/comparisons/moh_vocal_remove_object.json": "d3d534ec7da1d6335313cdcbe8d683cbef2e895802ab65b2e0e888843e1b6c39",
+    "config/GR8E69/comparisons/moh_vocal_replace.json": "65ff72d4fa3da384a2ad8a247e169b1e8983961ffe1add4f1488256b7bb3ed12",
+    "config/GR8E69/comparisons/moh_vocal_update.json": "842f4bd2a8f43f202fdee1923edeffebb1f952e78578a41c6512498eaa60df05",
     "config/GR8E69/comparisons/real_exit_callbacks.json": "526f99164bfefa516fd489c06ac048a7f0ceb49cca6bd93015a21543eaec601b",
     "config/GR8E69/comparisons/savepopup_draw.json": "9d92bf96bc79f5499a6c0443289f3519afd18bf7857c4e049b045a5ccd5a7f00",
     "config/GR8E69/comparisons/savepopup_setstring.json": "d50733793014ce3cf4240bb1350eb045ef2bc4b883456e9b610203df0df2efcf",
     "config/GR8E69/comparisons/savepopup_wait.json": "48a13e0edff891acaf055954cc6ca5ef47f63e0e69ffa3805f4ac326ca4fd86c",
+    "config/GR8E69/comparisons/schedule_cleanup.json": "f1ae8f368a91609c61d167a848b6ed7b7e00867d1957c9b70055c4b18b72f678",
+    "config/GR8E69/comparisons/schedule_commit.json": "10cf7334b223ad65ae45b7e102e84cb596e149bab9571723d9ac78c692896735",
+    "config/GR8E69/comparisons/schedule_insert.json": "db4b54e3cd6ac01c9ace7181181226339b1436de75550058190cffd61c36254e",
+    "config/GR8E69/comparisons/schedule_remove.json": "a3ca52e867057628138db92d11ac7ab73939a6084e8b42ff2f6308e08e294eaa",
+    "config/GR8E69/comparisons/schedule_update.json": "2ee8f8e048d124340ba5c977470e492d57e13f1ef3ce6753438602db40c32464",
     "config/GR8E69/comparisons/script_alias_looping.json": "0cf51d2e00ca9947870b0518c8616336c3cfd116f16a915b5b4519860e114bb2",
     "config/GR8E69/comparisons/script_set_expression.json": "97fd308b7df015ce312fd7dfe1efd94500afe8884437180db10f8e6c78847a70",
     "config/GR8E69/comparisons/script_soldier_obj_info.json": "e31311cf4c9cd6891e88509449b080cd5e38e68e580d90e336ab5a528a140c43",
@@ -12891,11 +13597,13 @@
     "config/GR8E69/comparisons/shell_start_mp.json": "48ba33971b08796cfb4f3cfeab5c1f5183361c48bf8354b9477b4c54c68ff3ec",
     "config/GR8E69/comparisons/slider_initialize.json": "6fa1b33fab4f14ce0bf4a50f1f1f4fd7e22c16d0e7f796fd6f4c9434ec99f1f9",
     "config/GR8E69/comparisons/slider_value.json": "a6c26cb93442bf63a0e54a99a746b3468be3a768bdaa49936f7db8570d361e9b",
+    "config/GR8E69/comparisons/sound_alias_search.json": "fcbd2b0411e247e086e1ab73fa4a346cb6cadfeae173cf39f1bd470563d1d0d5",
+    "config/GR8E69/comparisons/sound_bus_table.json": "a0dc55c2f7597dc7e5522243b4ba2796067dfea4c65e12d03153565029a2607a",
     "config/GR8E69/comparisons/sound_stream_fade.json": "7cb4054b727e80d65edf0e7edb01a9eb6fdc1594f820213174c5474eba177938",
     "config/GR8E69/comparisons/sphere_visibility.json": "2293c09db6d2ed5ef7b02055a6ae53de114dc74a2e9d1c26c35e5ae332c2367e",
     "config/GR8E69/comparisons/thrown_bullet_commit.json": "5fbd1600a50b8e5e43e5b699dab2b0a975a23afe9beb36ce13c250c837f27e66",
     "config/GR8E69/comparisons/triangle_nearest.json": "1db65edb247e6e751b7dbe2d2e1d1945077ce757d9eaf20f4c8353f3b1eb8c51",
-    "config/GR8E69/comparisons.json": "f82acc3a48c57cf3bd1ade9c96639f2431ff4aa29dac2f0a47cf5360ac748898",
+    "config/GR8E69/comparisons.json": "651733e4242aded330060fdbf24f846a984499b3ba42768d7adc77b6828092ee",
     "config/GR8E69/compartment_draw_enabled.json": "730b38a0998449f373a9662e21aca81719a2c97d3343655dd4bdbf108cf66b4e",
     "config/GR8E69/compartment_init.json": "c81d407c5a80e7637234adc8c653bb20d536159d7c6b2a164ec1cc43f40f1a7c",
     "config/GR8E69/compartment_instance_loaders.json": "823865f150f0812ae043dcb98a095dea11de008524e96be32931e73f394fa31c",
@@ -13633,12 +14341,28 @@
     "config/GR8E69/message_slot.json": "a8ba1218245b59dc4904a54697a958568cf499fa613350711a5d6ae84bf4184f",
     "config/GR8E69/mix_add.json": "ca6013976bd939e574328380dcb4e2dea0c5357b11fdf1e236afb43c8ce89880",
     "config/GR8E69/moh3soundevent_pause.json": "0ebc189f833e8b651073c8461e8c357e4b0bcb5fc1e332c89f78ecd1cc8e9175",
+    "config/GR8E69/moh_ai_voice_finish.json": "940a8a259de5fc4dd0a286854bd5d7b053fa77140aeca242794770e7e835a60a",
     "config/GR8E69/moh_boot.json": "2775340b4b22670a410b07b1668f0b326bbf529254223c83ce0e65a2102660f1",
+    "config/GR8E69/moh_dialog_ctor.json": "f109011f0420c4629c871bad4d0ef5dd06d6a9dc0a7b3beecae0a3dcee6aa818",
+    "config/GR8E69/moh_dialog_notify.json": "10d0f2b336b287b6f721670bb9cb829778fe9bb103635ae160741f7e16d630b6",
+    "config/GR8E69/moh_event_tables.json": "8ef2e4c4de17572572e394288b68bb6a0e2d5538126ee23c1349ee547a68ed7b",
     "config/GR8E69/moh_ld.json": "32a76032d8d9ae6095f28c2abe6cdcbb4b07aff805698b97085e7b9b5b14158f",
     "config/GR8E69/moh_loader.json": "624fb3e655c8afa065ed00c994061d5c1f2571935873f5104e35b0dbe2437f3c",
     "config/GR8E69/moh_ls.json": "df518ec1946785af8f6b28533a8b46a4ad8727a7531b27fc320dac22643e6a3f",
     "config/GR8E69/moh_rest.json": "ef1ace94246dc22844c29b32e59ae82150d6bc75ef84595aff731085dcb3fa5a",
     "config/GR8E69/moh_scan.json": "b834df270873a8290f0d84a7db5cea044d7b3fc434267dd77e87e68234fbdba5",
+    "config/GR8E69/moh_script_alias_ctor.json": "28479265bb138d628a8703432702f732c8672db4c6ea8455d2aff9a7ec7931a2",
+    "config/GR8E69/moh_script_alias_finish.json": "7ebbca921dc8ffa319fe9de833f1fb18ac94952c6a7222424c5030affbf991f9",
+    "config/GR8E69/moh_script_alias_notify.json": "5a3aa58b1e4bf4385a042c483268de22680216cc75adb5b6a72b1509088b6338",
+    "config/GR8E69/moh_script_alias_send.json": "918283bd86f39f2791a43d83bee8c23ad85ffd211b855f6e815149fbb920041a",
+    "config/GR8E69/moh_vehicle_assign.json": "cfdd8a1a10cf330f4cb9dbec53db11babfedf6599e6e43ce6acca03462afa97a",
+    "config/GR8E69/moh_vehicle_ctor.json": "a2ab12332982765bcb21f682f4625a477f97f46280ef93536424ef3a7afa72cf",
+    "config/GR8E69/moh_vehicle_speed.json": "5cd4e57733706c1c317917ddfe9dcaf4ba6ac9160db7a06ca867aa309fd0de42",
+    "config/GR8E69/moh_vehicle_validate.json": "389cf4343dfc6f6b800cc2a1a2f6ba26a75e793a73a3d7a3409ce732bc739a6e",
+    "config/GR8E69/moh_vocal_copy.json": "aab96340f8bf421f8796cfd39f921c1237e2c9444db0c9b5ea157b4deb0ce9b5",
+    "config/GR8E69/moh_vocal_gate.json": "e6e7d7554e9e3f057e3406d36a59037bef610179903bb0085d99d4f08e768b7e",
+    "config/GR8E69/moh_vocal_mask.json": "b7174c0992594f82060963d7c6a89d7c15d6b2393435d3218e20cc8dedfbb14a",
+    "config/GR8E69/moh_vocal_recent.json": "90fabd5da18549f2444e9f93f008de15be755076e32940bb02ea79211f7b7671",
     "config/GR8E69/mohlua_calls.json": "ad031f1aed6411fdcd560457ca37470a422e3e2850c64a064cb779a10d9d08ab",
     "config/GR8E69/mohlua_choice.json": "3b362b0303945eb91942f3ad7f7a409fc5432bceb4fa2128577df7a50fcad2f0",
     "config/GR8E69/mohlua_init.json": "217528a369fcc28954fccb398a3d336d73728c1f7a0f451b51f745f6dd8c7ec8",
@@ -13902,7 +14626,7 @@
     "config/GR8E69/popup_message_dtor.json": "ad615c2d02ccd9d8fdee2dcbab40f5598d04222fc26509841431b89f6c5c011b",
     "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
     "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
-    "config/GR8E69/project.json": "ad5e267a7990f000a28f70842d10d42e77b55945a88e830f6a137a0cf808994f",
+    "config/GR8E69/project.json": "ea33a4d61e506589d45fed2bc188b658ef20e1dde7db6e6742cbd36d37a5225f",
     "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
     "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
     "config/GR8E69/projectile_collision_id.json": "f5218fa896d09cc78c143f20c86bf74f21af1c0b47093737d74acd284b8c5bf5",
@@ -14145,6 +14869,10 @@
     "config/GR8E69/scene_reset.json": "b847597a440ee735f053b018c8aad2c1e268d3fa008387db2d47bb6e5b5942f5",
     "config/GR8E69/scene_shutdown.json": "a1364fca272f96ac3ba531dc4bb30b449c6ec3827a43f75a6f24dd4b497919e0",
     "config/GR8E69/scene_visitors.json": "d5b7c643392a4e320013a653ada43150e3e03c9078ba61495167051431eaae20",
+    "config/GR8E69/schedule_busses.json": "02405e3baa8995e1dfb427686914d75d89bc21a75d655fbdd0970739f3f0caf6",
+    "config/GR8E69/schedule_collect.json": "61f902c7f202cde3da6520dc448c732df51e4773005f324e736ee2f04a638dfe",
+    "config/GR8E69/schedule_find.json": "20f77658b32ed5ac36b1fff1d229103c6a14da474ae990d6336f3fbb26792aa0",
+    "config/GR8E69/schedule_stop.json": "d767920bf85401e3867b1f90261c83cfa81092315a5e0c37e0a0afef08c3e683",
     "config/GR8E69/screen_init.json": "d9813c5c9815481620914964960023e486d08e4364511abf12d855b7b45653d7",
     "config/GR8E69/screen_setclear.json": "46ca774bdf8c70194dfa53edd839b09e577e801b883c59a087e566db19f006ed",
     "config/GR8E69/screen_tail.json": "f422bb0b62cbd6c7e595245779717a1bdc2ed1732d7e1470b556f1206d5a462a",
@@ -14629,6 +15357,7 @@
     "config/GR8E69/sound_entry_spatial.json": "dabd9f8f5378e40c2759c5763067f8bbad57b6497bfeeb301d7ea22be07dca83",
     "config/GR8E69/sound_entry_update.json": "efc7243942a0e7b9427bfdd31b9a3332c56020f20c2bb638be6a5cc8aa01d28b",
     "config/GR8E69/sound_entry_volume.json": "701bcaa33ef24e790f62e4da2f3f421867bc4f1024755bd35df0c27925667e6c",
+    "config/GR8E69/sound_event_assignment.json": "2081b8e9069fc1b96d339f58450e95062d71a0d046ffe35abe6449bfa338455b",
     "config/GR8E69/sound_event_defaults.json": "15e7dd13b990944c9046b1119cd652d61f4e8fafc19d8fab203473c7ec63da12",
     "config/GR8E69/sound_getters.json": "8383c1475babb703fa21c8d7d0af5c5f4d30a34856a855c40c8d91557df51c51",
     "config/GR8E69/sound_isnd64.json": "4df57a788f8434f2ef337a85f19898745132bcf91159a66dc4639217f30d322b",
@@ -15455,7 +16184,9 @@
     "include/game/MemoryCardDeviceLifecycle.h": "5dadef9b27e876163b5e1e4bfe7f89f0eadb9bffc544acfc404ab19d85673718",
     "include/game/MemoryCardFlow.h": "f5aff086db2a60b9e01dfb89f5ce372f28aeb8f906db61b113484a068c795302",
     "include/game/MemoryCardGC.h": "eeb0c7fd8efcc8b7d0098864f380202d3404c8c796f139a594b2dc841470c48f",
+    "include/game/Moh3SoundEvents.h": "130d860a619a6acf235520748a03451fa7b828c7fbd7aef20a021301f69353f5",
     "include/game/MohLoader.h": "9149e28d430ae8e1c9ccab1b19b1b46307c3ac0c50ac5120675eeb2980bd10b4",
+    "include/game/NPCVocal.h": "8dac81d8b18a9391607542752c90733f4a775d85b02d3c4bdedd9337552e4ba1",
     "include/game/ObjCreate.h": "b6f8edb8c9b6eb61022293941d32ba7f9dea42d9ce5e7a29a0d3a8537d522db3",
     "include/game/Objectives.h": "54f9ed5dd4be862a546640fa7e495b07c0ac78788f6027aedba7a6c25034b5d5",
     "include/game/ObserverTypes.h": "687dfc07deb4adc23a1d0247270d6ab04c34b758bd88846bf5e4b6ef33e7cc1f",
@@ -15510,16 +16241,18 @@
     "include/game/SndMicroTalk.h": "47d54f16635c2a64944419af8564ee38901f410b5dc9d139ed973fb87d8ff937",
     "include/game/SndOptions.h": "e95e195cb0b5008b08b6ba4002668701f7d67227b6db7a42df6fd83b5c215f2b",
     "include/game/SndSystem.h": "7766ae7c6fbd1228ce2c309bb0f61588c2862828adbeea8e059134e149bacb6f",
-    "include/game/SoundAmbience.h": "28c0e0886691fbc8825decbe5b014829437ae448ce69c2f2f4fd7b6cbb3a50f0",
+    "include/game/SoundAmbience.h": "432eaad1c1320dbc69a5e2ccf5f347feb488d851bdc5250558c418d05d8906a4",
     "include/game/SoundBuss.h": "b2d5c0603da4c5c4f2bbfe43201ab9e99b2d38120e6ba18bf381e7a4b49b9ad1",
-    "include/game/SoundControls.h": "b64c2402b95bfb6a46e1de2b216abbd35ab6f0368a45c06019a65d06fa12185d",
+    "include/game/SoundControls.h": "bd516ddbf1065be9392aa365e35a817bac950db3d39c275dd6dd66794c5f519c",
     "include/game/SoundEntryPool.h": "3766b906852ceb49985a2e376f46077c2e739f8dc17ca0f16a47b60b79eb0d59",
-    "include/game/SoundEntryStream.h": "d316cb03fa2ffe6786c47d380365d76c41ef222ac07bbd51b20495254ad31f7a",
-    "include/game/SoundEvents.h": "d20e7b3d30760633777ae0551fa0af9a18a358637d8ab674e20c4494961f05ed",
+    "include/game/SoundEntryStream.h": "7da70cb2a5bcb394670d4dd92061a8fff020ee8cd57a2b43a6543aad17040df4",
+    "include/game/SoundEventInit.h": "494efe122106885df099387213e2b69127f2d43dd5ad347e2d1a659fa61defd4",
+    "include/game/SoundEvents.h": "4629db1f4ef4a2822c8e58ce02287352f2dff2080497cd18702d53152f0c27f2",
     "include/game/SoundGlobals.h": "4a5636157b8b056e91d9701d0b5c2a82294d372e9b2a3c7f436fa15e3ace5c27",
-    "include/game/SoundManager.h": "6de3eb25c9b8d491cb6f9be7f1909bd1b3fcfcf03a8c8986e23cb72a0c549f40",
+    "include/game/SoundManager.h": "1a36cf1d6df3058c954cb3c0099273fb5c74ed89a543a82f1f88683111dc144c",
     "include/game/SoundMixerView.h": "787617bfe14ec7a736949ac46528a91cfe30e6899acd0a9e811d83bf9364059c",
     "include/game/SoundPlayOptions.h": "270f5edef5fadf459bd2a9cb074a56226fa6bfde36e98d08a858e8a68c1d5ad8",
+    "include/game/SoundQueue.h": "fb4a4d7b0f06e87459449aafd0d53522668feec6a775a055853fb7a487383af1",
     "include/game/Sphere.h": "4fb7f91c288e5b711e495765718b14847cbb478030509f25cbb7defcbc4a182f",
     "include/game/StaticMesh.h": "8f91c14d08b123dc7bee9bef599788735b5ec88a60834b0a4b02a1fc6edace2b",
     "include/game/StringCRC.h": "3940d0af2ade9e671b10c5bb1ef12705a7322101b231aae92cfd2aab4a07fa31",
@@ -17912,7 +18645,7 @@
     "src/script/register_target_search.cpp": "e83239ff00553b3ba88f7e5479d2ad65445762aa84c9c572b611210d30158882",
     "src/script/register_timer_event.cpp": "7bf5a00bf1632bb4dc0badd4570c18a309fe069eb2d710c98c958e7c5e28b06c",
     "src/script/remove_triggered_hint.cpp": "dc4e5a686e71a6cd5b78daf6db2f46eb8fcb2b41b24fc92f3f7d4b986d8cd8ef",
-    "src/script/remove_vocal.cpp": "9fb02b261a5426d863ecc63cc4c9b504dbd43723bd2935c4dd40603688831e18",
+    "src/script/remove_vocal.cpp": "8ca9c2305844c3269ae3485cc91b038fd4a1a38606dd6cf9a247536c7134158c",
     "src/script/reset_animated_texture.cpp": "83053943052379bbc662125699e36a499b9c4912c41c548bd8507a83703f770f",
     "src/script/reset_mmg.cpp": "8645de0ad6202024400717e15ade3042fb297a6c02c2654ddf49ab38723d7247",
     "src/script/resume_motion_playback.cpp": "70e626c796baf444df650d6de5621166d49f16e0e7d644dc74a421f797650575",
@@ -18073,10 +18806,16 @@
     "src/shell/static_start.cpp": "8246bcb7633028ddd795f6a7c7325be940d93f81e7cb797c8a98e39fb6e5366d",
     "src/shell/static_stop.cpp": "4e0f45cbe22baf974c621e4d2147515a09781c89af3a03e63f31231b92badd01",
     "src/shell/static_text.cpp": "5a4217333e2ae2759f0c67cfd72be2f4b00390a47c31c6fba360be1bff988ae8",
+    "src/sound/AiVoiceFinish.cpp": "f8dc524063745cea88a374bfca3ba74699210b502899664bdbdda1c2e9d05a5f",
+    "src/sound/AiVoiceLookup.cpp": "2ef3864f50cfddc0609a0a63ff7db8b3196aa1f2a2c3e392ea18e16bbdc939d1",
     "src/sound/AmbientTrack.cpp": "806bc651699acac158151883251a45c29078a06e4fd195081a3d1d7443a56e52",
     "src/sound/AmbientTrackLocation.cpp": "933b8b3e8cf005a72f8374effa77b8128854c80a1ad55a34b724e440a079ee4e",
     "src/sound/BankMan.cpp": "05e282374695107b99eda3867d919887062f2d04c846c3f053afc4946d7d9a68",
-    "src/sound/Moh3SoundEventPause.cpp": "bff04644009c44738926b4ca22cd8449d7933f8f808414001b22824864b8e9db",
+    "src/sound/DialogCtor.cpp": "eb4fefcdbe4d7922260b0c2c95a50c50405554ce2a5a76a517d3706e1d5de815",
+    "src/sound/DialogNotify.cpp": "b25e61bc08a660172847a18903eb8598da9d0ec77f4196126b409125aeacd50e",
+    "src/sound/DialogSend.cpp": "4ae044f541fdd2568f17fab7a82b79c8e73573cf74d576c19644d3e3d3b5b69d",
+    "src/sound/Moh3SoundEventPause.cpp": "3753d31b5ee82b030e99a79e5e77301944905c91275e84551629bc77dd3f3eee",
+    "src/sound/Moh3SoundTables.cpp": "5d70ae7a8718f986bebe753c4e834c9b1a78531c9a8d58e6d5bf49d04d8caa29",
     "src/sound/MusicCleanup.cpp": "19b07d88d751a76a52e089cb257805e0785fe1e0929e1e7a7a9e7c47936c31b6",
     "src/sound/MusicEvent.cpp": "dd6a733fa74665fc04b748674f0eb9b56552d2d757d275649f8d835ef588d1cf",
     "src/sound/MusicFade.cpp": "ed0c1527b8c5e3244bfa05153532960b9f3c5a54bd04d053ae6de0702cd60d65",
@@ -18092,13 +18831,29 @@
     "src/sound/PositionSoundEmitterDefaults.cpp": "0ec29ce3a9210d78894ad14064f130697aba351cf6d858b563e6d6110039e377",
     "src/sound/SceneNodeSoundEmitter.cpp": "f53d4250898f82834c5d0421d37f5d26a9763fd790266deddc348c3e66a5e01c",
     "src/sound/SceneNodeSoundEmitterTail.cpp": "688cebc55169c0598c1230ab379c3b173fccc643424ea2dc60036187e232ee12",
+    "src/sound/ScheduleBusses.cpp": "9f4872d8874cd9b39046c808bce3deb65c696ea06459970c82c59f6a73722384",
+    "src/sound/ScheduleCleanup.cpp": "34a2d3849af1241e5eda5a5cbab7d880f67b78eb26bb31d33a1daf721e41d220",
+    "src/sound/ScheduleCollect.cpp": "817016183a90015077e00a126c6894e4efee6ddd7783a11e11b63abf9257b73f",
+    "src/sound/ScheduleCommit.cpp": "b8988b993764ecadf75eabe47a658f59967a0a48957c93184e49ae03d4f69b05",
+    "src/sound/ScheduleFind.cpp": "14dc619e66857219b68440c2fdd996c9da3108837008b6768c4d0a212c801a96",
+    "src/sound/ScheduleInsert.cpp": "4e93c9d0f82a85ac520f73aaf7fbe7ef1774c8066e65ad9012591059cb97ecdd",
+    "src/sound/ScheduleRemove.cpp": "dbf8ab58853d1334d1e5e360d6e55143bd15415da5b79c5bfe9e10b4412c132f",
+    "src/sound/ScheduleStop.cpp": "c4090e1973d88d36fe4cf3937b254e78659ec8919c33033effe5c85c1a310bb8",
+    "src/sound/ScheduleUpdate.cpp": "09e4df12e9d226818cafaacf54f4d3d4f0ee3e711eb37113bb3fccb21a64c687",
+    "src/sound/ScriptAliasCtor.cpp": "2a17e67657028450d35b59e8767f5716e40be6fcf2e449543e18a93d36f9be69",
+    "src/sound/ScriptAliasDispatch.cpp": "a43d53ab22315c57b181b0e90aae53e5796b3af5750f8736e7664efb3ee88e15",
+    "src/sound/ScriptAliasFinish.cpp": "914740386bec4992c3688cd4b54c473a8ce962865115935907f246536b72528f",
+    "src/sound/ScriptAliasNotify.cpp": "d250a268505a89e676242be851dcf9268ca4901430cbee279a92dab8b0842af6",
+    "src/sound/ScriptAliasSend.cpp": "d3ddfaccf149bdb37c5de00660d0d03f6da1f8eafd09688a6ff2d12577fe84a7",
     "src/sound/SoundAliasDestructor.cpp": "b3325933ec4e146e60906ee80afb2bc497a9451a15f118b30d00a8199b9c7a55",
+    "src/sound/SoundAliasSearch.cpp": "a42bd2683d26af9a2caed237539e864a56212e90e75fa98b074c7eff21079d46",
     "src/sound/SoundAliasSend.cpp": "17e924894b59330d1c03e1b8864fe104e22863b6dd034473219b6e09b4b834ce",
     "src/sound/SoundBankCopy.cpp": "a6d0acbc66106319fb94dfbfa289214641be75ee262ecb51adf0d24284372ff1",
     "src/sound/SoundBankDefaults.cpp": "0c18751b04f2a494eb19872493c7083cfcac75aca3a34ba9ee6757fcc707e709",
     "src/sound/SoundBankParameters.cpp": "66abd85dbcdf7fcb7450c3ab738eebcfc166ad8f58e09334c7f49d0752d9dcc2",
     "src/sound/SoundBankPlay.cpp": "b8400bfd93e4005ac23bd9bcde7d677e3bcfd8dfab4ac663d49304a82de40434",
     "src/sound/SoundBankStatus.cpp": "c6488fcb70ea68c96d3d6ad30910e7d50dbf222057b17594daa7bf1d67224183",
+    "src/sound/SoundBusTable.cpp": "3b0a4137a1b3612be1be36d04b538fd11df1bbb5158d657d884b5ad260c395a7",
     "src/sound/SoundClose.cpp": "f0c64cf741cd5107eab1a637280b564f5b7a4774e654e1459436dc043f51c402",
     "src/sound/SoundEmitterDefaults.cpp": "9b2f1bc76e225f518b10fe98d65508a2164fad1c64f6c8e02882e52a1db55731",
     "src/sound/SoundEntryAttach.cpp": "5b46030d32137c72d37b4586003262637f9c69c91676415af1da256da585730e",
@@ -18108,6 +18863,7 @@
     "src/sound/SoundEntrySpatial.cpp": "9975d40315b40c5154bbec1ee91bdeb00e425521fa3d23d8fcdd8a3eebe94d74",
     "src/sound/SoundEntryUpdate.cpp": "11cfd3f7f9fd98e53b56df463fcfbfc6a1d5c81b7afd34528b12b883de97053b",
     "src/sound/SoundEntryVolume.cpp": "6cd7dbe976102632d4b0dfae8824acf0e4ccc4100ea265bca4e3bf769aed738b",
+    "src/sound/SoundEventAssignment.cpp": "9248f1df5bea11a981f78137a6f52875431ecb6f3a06ab109ba17ab4751ce096",
     "src/sound/SoundEventDefaults.cpp": "f44c6f9090c82a3aeb65d008ffed7a66796eedebd6b821e0a39740d3e312f9ca",
     "src/sound/SoundGain.cpp": "b3cbf0b37287e36adf6ed56e4770c6f169e815c17d55f89b9593ff2fb8bd5a6d",
     "src/sound/SoundGetters.cpp": "e45a78805eeb00887fc9f92e3208fc185d1fce6f4b9bf8f763955e7161b1ecf3",
@@ -18138,6 +18894,28 @@
     "src/sound/StreamUnpause.cpp": "bab9ede775bf6e9c09ab0464c506adb6baeb6a8f8a0e3018008d8cf461368bab",
     "src/sound/StreamUpdate.cpp": "2079b62a0a5faa94ced6a07c010fa347c154ab4f6f79865b9619917f8361759b",
     "src/sound/StreamVolume.cpp": "3161faef74548011fe9b9ac0a1df76d0e01969fd619a0594297eca2ee7b227bd",
+    "src/sound/VehicleAdd.cpp": "299c64cb548e7aeaa51ccdf6dea48271dce995216da3cd22dc17ae40082822f0",
+    "src/sound/VehicleAssign.cpp": "0e37948fcb12f1bebec09c715260fe898e63857b5dd46489410dac25c95a74f1",
+    "src/sound/VehicleCopy.cpp": "d3cc0f8763b4f70a3eb8443bc2a6c62e090c4cc27b622a10aae73d6f9feb28a4",
+    "src/sound/VehicleCtor.cpp": "df83e0f1a0e11752db9b2a885714675f9fb2891e9c5f2693981e88e7dea8ed92",
+    "src/sound/VehicleEnd.cpp": "39488f876b3cc7ee8b0bf2b6e984ebf7d0dc31e6ebd32c32fccd2ed60e57a40f",
+    "src/sound/VehicleFind.cpp": "cfb8d730d4a6fe2358687317bd5c996be06c1a8bd92cc5ed7214f81b84399de8",
+    "src/sound/VehiclePitch.cpp": "b1f83af5f7e292eb3c3e00a83ab4d76e11a5bd648a5bca1eacdeb5073d1c9df8",
+    "src/sound/VehicleRefresh.cpp": "66962036375e5dcf5a20c85d4d3b268199861091a27c5eef086be1d9bfa76407",
+    "src/sound/VehicleSchedule.cpp": "d07908d86a0a63ad0fcd90467b3ac29ff6e8b71f5b2fd8720de693de869e8891",
+    "src/sound/VehicleSend.cpp": "e3d767b3107f794ec6d97da262a75945818038c50cddbdd24b01ddc487935d6b",
+    "src/sound/VehicleSpeed.cpp": "c2bf2843b940f8a2a0f14e2de0a44910eb18de95d3a01823b987b810038e4d5c",
+    "src/sound/VehicleUpdate.cpp": "50e50961b23cc081c80e661e246c950853bb3361f02d983782288e2b42cdde40",
+    "src/sound/VehicleValidate.cpp": "dd66bb95bd5323e0beb3da0eb0f10b96cf1d1341032deda2483c5b2a9b67579a",
+    "src/sound/VocalCopy.cpp": "2773411d4d65dc9415f17c0d3471bd2bcd6c455c9ea31191fe6be247f49f45e6",
+    "src/sound/VocalGate.cpp": "e32aa49d9326956d6d95b5f4d9fde4f11503273f01a4d999824c1c958892771f",
+    "src/sound/VocalMask.cpp": "b71041b4b1c4b45cd7006c57a037dd3600b52d090178f7a53c48ed3c24c71a5a",
+    "src/sound/VocalPlaying.cpp": "44f6c56f47f3ab30925aba5be10e286ced8681c1477d8213bee9400ea194e9af",
+    "src/sound/VocalRecent.cpp": "b47957ca73a3f80096e4203d0a480aad3042f7423ae5ab75557c8e6b06b45590",
+    "src/sound/VocalRemoveHandle.cpp": "862d284d2c94a88bf1bbe55674293ac201c492baec9c5a0699cefb1c8ea3a69b",
+    "src/sound/VocalRemoveObject.cpp": "09534fecf746d7a8cec33537a63de0dc1aa8a76f3a980141bea51e217f732bc9",
+    "src/sound/VocalReplace.cpp": "e3ecbb81616e651aa5767e26ac8be37487d743bc7cab47db153ff37250d6af7e",
+    "src/sound/VocalUpdate.cpp": "b7cdf36927ef6723d575d4ff8ac1e75234aff4e32a173117fa8c6299ff7abd90",
     "src/sound/ea/SNDI_cos.cpp": "11f5f9540580bab4272f185f5c0a86474507ccbe94676ee3eeea8dbf28546276",
     "src/sound/ea/SNDI_mult16.cpp": "4f89d97881a128095f971693bc70d7667fff3f4d9616ce2bb4c5d82d0287e3d4",
     "src/sound/ea/SNDI_root1x.cpp": "b8cb81975aae1629cfe4bb3b1a1724aa93700d217933dfd624cb97348a2b951d",
@@ -70611,6 +71389,384 @@
       "discarded_functions": [],
       "object_sha256": "eab35b4c3aef6844f0e8419ac5f1e99eadee2d3774df24af17c54f1c47a4ed01",
       "linked_sha256": "cb27d2b7af7bdc6c08a8f988ed06e4bd6b4a34392c7c500cc57bb3040bace74c"
+    },
+    {
+      "id": "schedule_collect",
+      "category": "reconstructed_game",
+      "functions": 2,
+      "code_bytes": 400,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "be23588560e045b6a139d6c4311b0637856b8d6d823e26bd09c41c4e296e4fbb",
+      "linked_sha256": "ca95a975eabce642c2caecc5dd106d512152217bde14ea0cf7a92fb2ee1f9057"
+    },
+    {
+      "id": "schedule_stop",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 196,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "5b2ab12577aad0c33603bddc9ace338a3cf30584f1106ec0734ea7efd71d687b",
+      "linked_sha256": "c8a23c95d29ef5ae6a3afd6424bdd7c9d712e6cc33508375cd7e5efb9fc8b547"
+    },
+    {
+      "id": "schedule_find",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 264,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "41d90e15a511327e3639ad9c4d077448f14dadee43c1f1ad0fffbe67f9791643",
+      "linked_sha256": "0579621f671bf78c12ded6f18b3f8621249ac1ce283c87e0c6a9804e85af5986"
+    },
+    {
+      "id": "schedule_busses",
+      "category": "reconstructed_game",
+      "functions": 3,
+      "code_bytes": 156,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "05babe38682226128034d0e60dff452b4225262a9d0e1ecba47fbf89c2045680",
+      "linked_sha256": "73eb5b406c84da572a25b6cfd821aa93a124993a358dd7b22c743aab88aa106a"
+    },
+    {
+      "id": "moh_script_alias_ctor",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 124,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "99964d15faf3d25a5be82ac1e2a9a3b7800b2b2fbe7623c7ecc605c8fee9551a",
+      "linked_sha256": "7daf7c2acdbdce8c6b890d85b270444d275cf543844d3cb4366c9c6798d318aa"
+    },
+    {
+      "id": "moh_script_alias_send",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 40,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "654e3519a7561fd3d0afbe96f192300bc0980d1e684d3eb964541f0241dfa068",
+      "linked_sha256": "85017159bfae8182079b5340000f5af18c3370a179de6f311037438f610e3700"
+    },
+    {
+      "id": "moh_script_alias_finish",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 48,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "305771b0e4d171d2ce705b960a9ebf7ef4292d503033a9178a26c9658dc9445b",
+      "linked_sha256": "e92da842d2dc8c37653d1ea905123860238f4ecbfc498ef7ddfadcc7ee001821"
+    },
+    {
+      "id": "moh_script_alias_notify",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 192,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "1ebfbc9191df5ec2adf9990b3bd12952da13101d753a069234208a68cf61e922",
+      "linked_sha256": "5823649fb5036e0161304e37079ffa6381059e0f88b63fd8db9ea37435f0257e"
+    },
+    {
+      "id": "moh_vocal_copy",
+      "category": "reconstructed_game",
+      "functions": 3,
+      "code_bytes": 276,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "c3ea4bd2b858f9da463dde3fceed3c47a49cb36523470707cafecf36c7e21ec7",
+      "linked_sha256": "5c2fa2eaa9c5c099efbc539bd3326210c90614024db973d75a950d789be7c20a"
+    },
+    {
+      "id": "moh_vocal_mask",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 132,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "fd09850e55c521af0c7c94af22e253542896cf6fa9f15ed29c4cd3a0b26fd698",
+      "linked_sha256": "ab3d3cf709f7b518cd4067a6a2bd1a35e8b2074748b1e8ec0e26a38b667109bb"
+    },
+    {
+      "id": "moh_vocal_recent",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 180,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "a2a25de943053d19935c4f51eddbee3823e1969d50dfd24e55a745391e4404c7",
+      "linked_sha256": "cab17fad1f6569017848908eb49babfc72f9cea51267a0cbd273bfe9fd498e7e"
+    },
+    {
+      "id": "moh_vocal_gate",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 100,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "8ffcfdff660dc308ce1ec63b328b29b11f1bf557d701554bde68bdec50983238",
+      "linked_sha256": "a964bf88bd1b2a1782df41a9ac30addb33d1c722b13781ffd07424a7bf0b8219"
+    },
+    {
+      "id": "moh_dialog_ctor",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 80,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "79e61ad66ccc4381d09627ffdecc424e0560848611baeeefbe46e16a9acc82f6",
+      "linked_sha256": "d271d7998221b7175dbf9c4411a9b654b826e9488a52247259af050d02409f0d"
+    },
+    {
+      "id": "moh_dialog_notify",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 84,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "17d678b4b83559f8409c11d5055ea07dd3f3de6e4522d7f2d6486cc8afd47185",
+      "linked_sha256": "8833cbf384bb38d66ca1fa59ed35321d221b11177c1fea5023f1ef9bfc6b6813"
+    },
+    {
+      "id": "moh_ai_voice_finish",
+      "category": "reconstructed_game",
+      "functions": 2,
+      "code_bytes": 100,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "b6c7448effbde165b2aa4492ec9a4c36562f635febc69da5d94dcd8b0fec3dd9",
+      "linked_sha256": "b9d56d08ddd224dde8f285f88867e92bdc538375f0ffb075007c20c8ce875b3e"
+    },
+    {
+      "id": "moh_vehicle_ctor",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 296,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "ad4a945d34ebe9b1e73150bce82f17d318e7e99a04a520a6a8310fe786948677",
+      "linked_sha256": "41bac9da8c36a33f95b5e4b1e72c12dd53cb419c666a1817b92dee2d236e9f44"
+    },
+    {
+      "id": "moh_vehicle_assign",
+      "category": "reconstructed_game",
+      "functions": 2,
+      "code_bytes": 192,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "5ebfa5ca176453cfcc651a349581a73dae9f9ebab4a5d5db5492b4cceb34b9a9",
+      "linked_sha256": "6e61a7c5c6013c6f4f229e3e5c38f139c1f1805121370a73f5f9de8e392064ed"
+    },
+    {
+      "id": "moh_vehicle_validate",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 108,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "1f9b9663f77251dee35dc3049f56cef06d9bf86a62573867b5b65e91579a55e5",
+      "linked_sha256": "de84f2a72ce5eb98e0008c12439ea6822864ce7acfe0e12c578f39394bfbe1d4"
+    },
+    {
+      "id": "moh_vehicle_speed",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 72,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "ad6c35fd5cd0f2818f3c5f1731d6512c2cb53cc1f71b2d9c255998527fa16474",
+      "linked_sha256": "cd1d2819a59c39bd97df4679749c390c9922bf0432ad7ce2c0cec5a28d3ff835"
+    },
+    {
+      "id": "moh_event_tables",
+      "category": "reconstructed_game",
+      "functions": 14,
+      "code_bytes": 708,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "05a9273cad17c188d4077054c914444f87a73d567e389960619100597b3e19f5",
+      "linked_sha256": "8c8a9efcbc40fe526bfdf7f42f5fdbd14e5d1056fe20597ddece70cc4dbe0c2c"
+    },
+    {
+      "id": "sound_event_assignment",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 88,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "82d75bb00f3734b3a8f991ca00884dd86def9be2e5c72e405276c4ebdc21eb5b",
+      "linked_sha256": "f8b20603120d63d5e3cf53f5bd1affe64c03f6585071c0120cf70ac34c0eb012"
     }
   ],
   "code_map": {
@@ -80809,34 +81965,6 @@
             "evidence": "adjacent-compiler-markers"
           },
           {
-            "address": "0x8015a378",
-            "size": 200,
-            "kind": "function",
-            "name": "GetAllStreams__13SoundScheduleRQ23dwit4list1ZP16SoundEntryStream",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x8015a440",
-            "size": 200,
-            "kind": "function",
-            "name": "GetAllBankSounds__13SoundScheduleRQ23dwit4list1ZP14SoundEntryBank",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x8015a508",
-            "size": 196,
-            "kind": "function",
-            "name": "RemoveSound__13SoundScheduleUi",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x8015a5cc",
-            "size": 264,
-            "kind": "function",
-            "name": "GetSoundEntries__13SoundScheduleUiRQ23dwit4list1ZP10SoundEntry",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
             "address": "0x8015a6d4",
             "size": 300,
             "kind": "function",
@@ -80855,27 +81983,6 @@
             "size": 476,
             "kind": "function",
             "name": "CleanListandCallBackObj__13SoundSchedule",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x8015ac4c",
-            "size": 52,
-            "kind": "function",
-            "name": "ActivateBuss__13SoundScheduleUi",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x8015ac80",
-            "size": 52,
-            "kind": "function",
-            "name": "InitBuss__13SoundSchedule",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x8015acb4",
-            "size": 52,
-            "kind": "function",
-            "name": "AddBuss__13SoundScheduleUiPUcP9ColumnMapi",
             "evidence": "adjacent-compiler-markers"
           },
           {
@@ -81138,13 +82245,6 @@
             "evidence": "adjacent-compiler-markers"
           },
           {
-            "address": "0x8016026c",
-            "size": 124,
-            "kind": "function",
-            "name": "__21ScriptSoundAliasEvent",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
             "address": "0x801602e8",
             "size": 768,
             "kind": "function",
@@ -81152,59 +82252,10 @@
             "evidence": "adjacent-compiler-markers"
           },
           {
-            "address": "0x801605e8",
-            "size": 40,
-            "kind": "function",
-            "name": "SendEvent__21ScriptSoundAliasEvent",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
             "address": "0x80160610",
             "size": 252,
             "kind": "function",
             "name": "DoScriptCallback__21ScriptSoundAliasEventUi",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x8016070c",
-            "size": 48,
-            "kind": "function",
-            "name": "EndEvent__21ScriptSoundAliasEventUi",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x8016073c",
-            "size": 192,
-            "kind": "function",
-            "name": "NotifyScriptCallback__21ScriptSoundAliasEventP10SoundEntry16SoundCBEventCode",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x801607fc",
-            "size": 100,
-            "kind": "function",
-            "name": "__12NPCVocalDataRC12NPCVocalData",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x80160860",
-            "size": 160,
-            "kind": "function",
-            "name": "__as__12NPCVocalDataRC12NPCVocalData",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x80160900",
-            "size": 16,
-            "kind": "function",
-            "name": "DecrementObjGate__12NPCVocalDataf",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x80160910",
-            "size": 132,
-            "kind": "function",
-            "name": "ResolveBankMask__FRi",
             "evidence": "adjacent-compiler-markers"
           },
           {
@@ -81219,13 +82270,6 @@
             "size": 120,
             "kind": "function",
             "name": "GetVocalTypePlaying__C11NPCVocalManPCv",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x801610e0",
-            "size": 180,
-            "kind": "function",
-            "name": "HasVocalPlayedRecently__11NPCVocalManii",
             "evidence": "adjacent-compiler-markers"
           },
           {
@@ -81257,20 +82301,6 @@
             "evidence": "adjacent-compiler-markers"
           },
           {
-            "address": "0x80161710",
-            "size": 100,
-            "kind": "function",
-            "name": "StartGateCountdown__11NPCVocalManUi",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x80161774",
-            "size": 80,
-            "kind": "function",
-            "name": "__27ScriptDialogSoundAliasEvent",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
             "address": "0x801617c4",
             "size": 768,
             "kind": "function",
@@ -81282,13 +82312,6 @@
             "size": 548,
             "kind": "function",
             "name": "SendEvent__27ScriptDialogSoundAliasEvent",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x80161ce8",
-            "size": 84,
-            "kind": "function",
-            "name": "NotifyScriptCallback__27ScriptDialogSoundAliasEventP10SoundEntry16SoundCBEventCode",
             "evidence": "adjacent-compiler-markers"
           },
           {
@@ -81439,20 +82462,6 @@
             "evidence": "adjacent-compiler-markers"
           },
           {
-            "address": "0x8016476c",
-            "size": 48,
-            "kind": "function",
-            "name": "EndEvent__18AiVocalsSoundEventUi",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x8016479c",
-            "size": 52,
-            "kind": "function",
-            "name": "NotifyCallback__18AiVocalsSoundEventP10SoundEntry16SoundCBEventCode",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
             "address": "0x801647d0",
             "size": 1500,
             "kind": "function",
@@ -81481,38 +82490,10 @@
             "evidence": "adjacent-compiler-markers"
           },
           {
-            "address": "0x80165738",
-            "size": 296,
-            "kind": "function",
-            "name": "__21VehicleMvmtSoundEventPC25AEMS_VEHICLEMOVEMENTEVENT",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
             "address": "0x80165860",
             "size": 304,
             "kind": "function",
             "name": "__21VehicleMvmtSoundEventRC21VehicleMvmtSoundEvent",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x80165990",
-            "size": 144,
-            "kind": "function",
-            "name": "__as__21VehicleMvmtSoundEventRC21VehicleMvmtSoundEvent",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x80165a20",
-            "size": 48,
-            "kind": "function",
-            "name": "SetEmitter__21VehicleMvmtSoundEventP12SoundEmitter",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x80165a50",
-            "size": 108,
-            "kind": "function",
-            "name": "CheckValidInputs__21VehicleMvmtSoundEvent",
             "evidence": "adjacent-compiler-markers"
           },
           {
@@ -81572,13 +82553,6 @@
             "evidence": "adjacent-compiler-markers"
           },
           {
-            "address": "0x80166554",
-            "size": 72,
-            "kind": "function",
-            "name": "GetObjSpeed__C21VehicleMvmtSoundEvent",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
             "address": "0x8016659c",
             "size": 648,
             "kind": "function",
@@ -81626,104 +82600,6 @@
             "kind": "function",
             "name": "__static_initialization_and_destruction_0",
             "evidence": "local-file-symbol"
-          },
-          {
-            "address": "0x801676c0",
-            "size": 52,
-            "kind": "function",
-            "name": "_._14Moh3SoundEvent",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x801676f4",
-            "size": 8,
-            "kind": "function",
-            "name": "UpdateEvent__14Moh3SoundEventUi",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x801676fc",
-            "size": 52,
-            "kind": "function",
-            "name": "_._21ScriptSoundAliasEvent",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x80167730",
-            "size": 52,
-            "kind": "function",
-            "name": "_._27ScriptDialogSoundAliasEvent",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x80167764",
-            "size": 52,
-            "kind": "function",
-            "name": "_._17GunshotSoundEvent",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x80167798",
-            "size": 52,
-            "kind": "function",
-            "name": "_._20ProjImpactSoundEvent",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x801677cc",
-            "size": 52,
-            "kind": "function",
-            "name": "_._17OpCodesSoundEvent",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x80167800",
-            "size": 52,
-            "kind": "function",
-            "name": "_._16WhizBySoundEvent",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x80167834",
-            "size": 52,
-            "kind": "function",
-            "name": "_._16ReloadSoundEvent",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x80167868",
-            "size": 52,
-            "kind": "function",
-            "name": "_._18AiVocalsSoundEvent",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x8016789c",
-            "size": 52,
-            "kind": "function",
-            "name": "_._23AmbientStreamSoundEvent",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x801678d0",
-            "size": 8,
-            "kind": "function",
-            "name": "EndEvent__23AmbientStreamSoundEventUi",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x801678d8",
-            "size": 120,
-            "kind": "function",
-            "name": "_._21VehicleMvmtSoundEvent",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x80167950",
-            "size": 52,
-            "kind": "function",
-            "name": "_._22ChangeWeaponSoundEvent",
-            "evidence": "adjacent-compiler-markers"
           },
           {
             "address": "0x80167984",
@@ -93951,18 +94827,6 @@
             "size": 32,
             "kind": "function",
             "name": "_._t7WeakPtr2Z10ISceneNodei12",
-            "evidence": "unknown-file"
-          }
-        ]
-      },
-      {
-        "name": "Unknown file/.text @ 8028b8a8",
-        "ranges": [
-          {
-            "address": "0x8028b8a8",
-            "size": 88,
-            "kind": "function",
-            "name": "__as__10SoundEventRC10SoundEvent",
             "evidence": "unknown-file"
           }
         ]

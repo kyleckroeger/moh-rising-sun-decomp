@@ -1,0 +1,39 @@
+{
+  "id": "compare_moh_vehicle_find",
+  "source": "src/sound/VehicleFind.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80166b24",
+      "size": 216
+    }
+  ],
+  "functions": [
+    {
+      "name": "FindVehicleMvmtSound__19VehicleMvmtSoundManUi",
+      "address": "0x80166b24",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "FindVehicleMvmtSoundBySoundHandle__19VehicleMvmtSoundManUi",
+      "address": "0x80166b90",
+      "size": 108,
+      "binding": 1
+    }
+  ],
+  "externals": {},
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Moh3SoundEvent.cpp",
+  "original_file_index": 1427,
+  "profile_from": "moh3soundevent_pause.json",
+  "context_units": [],
+  "comparison_functions": [
+    "FindVehicleMvmtSound__19VehicleMvmtSoundManUi",
+    "FindVehicleMvmtSoundBySoundHandle__19VehicleMvmtSoundManUi"
+  ],
+  "evidence": "docs/research/audio-scheduling.md"
+}

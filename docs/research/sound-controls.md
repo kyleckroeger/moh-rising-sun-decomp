@@ -94,7 +94,7 @@ similarity. The byte difference column counts unequal positions and length delta
 ### Streams and one-shot banks
 
 - The `SoundEntryStream.cpp` record at index 1412 and stream virtual table at
-  `0x802eaa00` support the method identities. The [240-byte view](../../include/game/SoundEntryStream.h)
+  `0x802eaa00` support the method identities. The [240-byte view](../../include/game/SoundManager.h)
   extends the base through the stream index at +0xd8, request state, remaining
   time, file offset, next handle and an unknown final word. The default constructor
   sets the last word to -1. The copy constructor leaves it untouched.

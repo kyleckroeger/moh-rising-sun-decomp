@@ -140,3 +140,7 @@ platform helpers, with explicit static-storage verification and behavioral check
 The [sound controls investigation](sound-controls.md) connects the script music
 commands to playback and covers stream entries, one-shot banks and volume buses.
 It adds 41 exact functions and 14 partials with isolated PowerPC comparisons.
+
+The [audio scheduling follow-up](audio-scheduling.md) covers the sound queues,
+NPC voice reuse, script callbacks, subtitles and vehicle audio. It verifies twelve
+event tables and measures 66 functions against the GameCube executable.

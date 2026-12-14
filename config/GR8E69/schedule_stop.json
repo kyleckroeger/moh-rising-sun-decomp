@@ -1,0 +1,42 @@
+{
+  "id": "schedule_stop",
+  "source": "src/sound/ScheduleStop.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8015a508",
+      "size": 196
+    }
+  ],
+  "functions": [
+    {
+      "name": "RemoveSound__13SoundScheduleUi",
+      "address": "0x8015a508",
+      "size": 196,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_bDisableSound": "0x802c4de0",
+    "Remove__13SoundScheduleGQ23dwit9list_iter1ZP10SoundEntry": "0x8015ae70"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "soundschedule.cpp",
+  "original_file_index": 1406,
+  "evidence": "docs/research/audio-scheduling.md"
+}

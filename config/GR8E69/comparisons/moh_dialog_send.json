@@ -1,0 +1,49 @@
+{
+  "id": "compare_moh_dialog_send",
+  "source": "src/sound/DialogSend.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80161ac4",
+      "size": 548
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802ab3b8",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "SendEvent__27ScriptDialogSoundAliasEvent",
+      "address": "0x80161ac4",
+      "size": 548,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GetSubtitleIndexFromCRC__FUi": "0x8017ae30",
+    "SendEvent__15SoundAliasEvent": "0x801679b0",
+    "_27ScriptDialogSoundAliasEvent.s_entries": "0x803e5504",
+    "g_SoundMan": "0x80330c60",
+    "GetSoundEntries__13SoundScheduleUiRQ23dwit4list1ZP10SoundEntry": "0x8015a5cc",
+    "_vt.9IObserver": "0x802e9aa0",
+    "_vt.t7WeakPtr2Z10ISceneNodei8": "0x802e48b0",
+    "AddObserver__8ISubjectP9IObserver": "0x8014ae44",
+    "g_npcVocalMan": "0x803e2e00",
+    "AddOrReplaceVocal__11NPCVocalManRC12NPCVocalDataP17RecentSoundRecord": "0x80161194",
+    "_._9IObserver": "0x8014ad64"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Moh3SoundEvent.cpp",
+  "original_file_index": 1427,
+  "profile_from": "moh3soundevent_pause.json",
+  "context_units": [],
+  "comparison_functions": [
+    "SendEvent__27ScriptDialogSoundAliasEvent"
+  ],
+  "evidence": "docs/research/audio-scheduling.md"
+}

@@ -1,0 +1,42 @@
+{
+  "id": "compare_schedule_commit",
+  "source": "src/sound/ScheduleCommit.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8015a800",
+      "size": 624
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a9ef8",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "CommitSNDSounds__13SoundSchedulef",
+      "address": "0x8015a800",
+      "size": 624,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_bDisableSound": "0x802c4de0",
+    "g_SoundMan": "0x80330c60",
+    "DoNotifyCallback__10SoundEntry16SoundCBEventCode": "0x8015b940",
+    "UpDateSoundParams__10SoundEntry": "0x8015bb70"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "soundschedule.cpp",
+  "original_file_index": 1406,
+  "profile_from": "sound_schedule_add.json",
+  "context_units": [],
+  "comparison_functions": [
+    "CommitSNDSounds__13SoundSchedulef"
+  ],
+  "evidence": "docs/research/audio-scheduling.md"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "compare_sound_alias_search",
+  "source": "src/sound/SoundAliasSearch.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8015cfc0",
+      "size": 140
+    }
+  ],
+  "functions": [
+    {
+      "name": "SearchForAlias__9cSoundManUi",
+      "address": "0x8015cfc0",
+      "size": 140,
+      "binding": 1
+    }
+  ],
+  "externals": {},
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "SoundMan.cpp",
+  "original_file_index": 1414,
+  "profile_from": "sound_schedule_add.json",
+  "context_units": [],
+  "comparison_functions": [
+    "SearchForAlias__9cSoundManUi"
+  ],
+  "evidence": "docs/research/audio-scheduling.md"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "compare_moh_vehicle_schedule",
+  "source": "src/sound/VehicleSchedule.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80165abc",
+      "size": 200
+    }
+  ],
+  "functions": [
+    {
+      "name": "AddSoundsToScheduler__C21VehicleMvmtSoundEventR14SoundEntryPool",
+      "address": "0x80165abc",
+      "size": 200,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GetSoundEntries__C21VehicleMvmtSoundEventR14SoundEntryPool": "0x80165b84",
+    "NotifyCallback__21VehicleMvmtSoundEventP10SoundEntry16SoundCBEventCode": "0x8016659c",
+    "SetEmitter__10SoundEntryPC12SoundEmitter": "0x8015b8f4",
+    "g_SoundMan": "0x80330c60",
+    "AddSounds__13SoundScheduleRC14SoundEntryPool": "0x8015a284"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Moh3SoundEvent.cpp",
+  "original_file_index": 1427,
+  "profile_from": "moh3soundevent_pause.json",
+  "context_units": [],
+  "comparison_functions": [
+    "AddSoundsToScheduler__C21VehicleMvmtSoundEventR14SoundEntryPool"
+  ],
+  "evidence": "docs/research/audio-scheduling.md"
+}

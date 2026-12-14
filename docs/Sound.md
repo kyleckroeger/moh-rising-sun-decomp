@@ -75,8 +75,10 @@ An empty list returns zero. Otherwise it sets each entry's emitter; when the
 event's word at `+8` is nonzero, it also copies that word, `+0x1c` and the three
 words at `+0x10` to entry offsets `+0x84`, `+0x88` and `+0x90` respectively.
 It then schedules the list and returns the schedule result. The words retain their offset names. The entry-lifecycle reconstruction below
-identifies the first two as a callback address and event mask; the three copied
-parameter words still have unknown higher-level meanings.
+identifies the first two as a callback address and event mask. For scripted audio,
+the [scheduler and dialogue work](research/audio-scheduling.md) identifies the other
+three as a script object pointer, an event number and a subtitle index. Other event
+types can interpret these parameters differently.
 The listener and float at `+0x0c` are not read by this function.
 
 The initial `SoundEntryPool` view exposed its first 32 bytes, a
@@ -85,7 +87,8 @@ the free-entry link at `+0x12e0`. The original private `s_entries` at `0x803e587
 is 4,840 bytes; its storage and initialization stay original context. Its
 manifest dependency is explicitly scoped to original file record 1455.
 `Clear`, `SoundEntry::SetEmitter` and `SoundSchedule::AddSounds` are now
-reconstructed separately below. Alias lookup remains an external body. `GetEntries`, `GetSchedule` and `SetFields` are descriptive inline
+reconstructed separately below. Alias search has a measured partial. `GetEntries`,
+`GetSchedule` and `SetFields` are descriptive inline
 reconstruction helpers, not recovered original names or source boundaries.
 The iterator's postfix increment preserves the observed old-iterator copies;
 the existing prefix operation is unchanged.
@@ -225,10 +228,10 @@ A negative `Add` result returns zero immediately. Earlier entries and the consum
 ID are not rolled back, and later entries are untouched. A successfully processed
 list returns its ID; an empty list returns zero without incrementing the counter.
 
-The schedule remains a prefix view, and `cSoundBussMan` is method-only. Expanding
-the schedule prefix preserves its position at sound manager `+0x837c` and the
-sound-zone field at `+0x85f4`. Neither a prefix size nor a call establishes the
-complete allocation of those objects. Sound-entry virtual slots are confirmed
+The [scheduler follow-up](research/audio-scheduling.md) identifies lists of
+bank entries, stream entries and active pointers before the event ID. The
+schedule still starts at sound manager `+0x837c`, with the sound-zone field at
+`+0x85f4`. These offsets bound the embedded layout. Sound-entry virtual slots are confirmed
 by both original bank and stream tables, including signed `this` adjustments.
 Unused external return types remain provisional where the accepted callers do
 not consume them.
@@ -250,8 +253,9 @@ the repository validation suite and the captured progress snapshot are separate
 checks; existing matched function records must remain unchanged.
 
 `SoundEntry::GetOpts` was left as research in that batch; it is now matched in
-the bank-playback work below. The pool constructor, scheduler's `Add`, full buss
-processing and alias lookup remain external work. Neither batch promotes the
+the bank-playback work below. The scheduler's `Add` and the manager's
+`SearchForAlias` now have partial source. The pool constructor and parts of bus
+processing remain open. Neither batch promotes the
 explosion/update drafts documented in
 [the previous research](research/explosion-grenade-updates.md).
 
@@ -539,7 +543,8 @@ Observed quirks, kept as they are: `RemoveLevelStreamFile` passes the stream han
 `FILESYS_delbigsync` takes a name, and `VerifyLevelBanks` builds its bank file names and never uses them.
 Not reconstructed: `SetSfxVol`, `ServiceStreams` and `PauseBankSounds` (they own the
 `source/tl/dwi_memory.h:56` literal in this file's shared header strings), `GetMultSettings` and
-`GetSoundEntries` (inlined `SoundEntryBank` destructor), `LoadLevelBus` and `SearchForAlias`.
+`GetSoundEntries` (inlined `SoundEntryBank` destructor). `LoadLevelBus` and
+`SearchForAlias` have [measured partials](research/audio-scheduling.md).
 
 ## Sound system front end and block decoders
 
@@ -561,5 +566,7 @@ Member names are inferred. `readsamples` and `decodemut` are not reconstructed; 
 -fno-strength-reduce`, like the other new units in this library.
 
 `Moh3SoundEvent::Pause` stores its argument in the static `s_paused` and in `g_npcVocalMan` at `+0x44`;
-`EndEvent` removes the event's sound from the schedule. The class is a method-only view so far: its table
-and its data members are not reconstructed, and the `+0x44` member name is inferred.
+`EndEvent` removes the event's sound from the schedule. The
+[scheduler and dialogue batch](research/audio-scheduling.md) verifies twelve event
+tables, including `Moh3SoundEvent` itself. It also recovers the embedded observer
+and the two lists in the 112-byte NPC vocal manager. Member names are inferred.
