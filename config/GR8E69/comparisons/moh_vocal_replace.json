@@ -1,0 +1,39 @@
+{
+  "id": "compare_moh_vocal_replace",
+  "source": "src/sound/VocalReplace.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80161194",
+      "size": 468
+    }
+  ],
+  "functions": [
+    {
+      "name": "AddOrReplaceVocal__11NPCVocalManRC12NPCVocalDataP17RecentSoundRecord",
+      "address": "0x80161194",
+      "size": 468,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_SoundMan": "0x80330c60",
+    "DoScriptCallback__21ScriptSoundAliasEventUi": "0x80160610",
+    "RemoveSound__13SoundScheduleUi": "0x8015a508",
+    "_._9IObserver": "0x8014ad64",
+    "ResolveBankMask__FRi": "0x80160910",
+    "__12NPCVocalDataRC12NPCVocalData": "0x801607fc"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Moh3SoundEvent.cpp",
+  "original_file_index": 1427,
+  "profile_from": "moh3soundevent_pause.json",
+  "context_units": [],
+  "comparison_functions": [
+    "AddOrReplaceVocal__11NPCVocalManRC12NPCVocalDataP17RecentSoundRecord"
+  ],
+  "evidence": "docs/research/audio-scheduling.md"
+}

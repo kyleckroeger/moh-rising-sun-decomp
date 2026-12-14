@@ -1,0 +1,36 @@
+{
+  "id": "compare_schedule_remove",
+  "source": "src/sound/ScheduleRemove.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8015ae70",
+      "size": 552
+    }
+  ],
+  "functions": [
+    {
+      "name": "Remove__13SoundScheduleGQ23dwit9list_iter1ZP10SoundEntry",
+      "address": "0x8015ae70",
+      "size": 552,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.14SoundEntryBank": "0x802ea998",
+    "_._10SoundEntry": "0x8015b1cc",
+    "_vt.16SoundEntryStream": "0x802eaa00"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "soundschedule.cpp",
+  "original_file_index": 1406,
+  "profile_from": "sound_schedule_add.json",
+  "context_units": [],
+  "comparison_functions": [
+    "Remove__13SoundScheduleGQ23dwit9list_iter1ZP10SoundEntry"
+  ],
+  "evidence": "docs/research/audio-scheduling.md"
+}

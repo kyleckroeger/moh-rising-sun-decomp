@@ -1,0 +1,45 @@
+{
+  "id": "compare_moh_ai_voice_lookup",
+  "source": "src/sound/AiVoiceLookup.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8016428c",
+      "size": 212
+    }
+  ],
+  "functions": [
+    {
+      "name": "GetSoundEntries__18AiVocalsSoundEventRb",
+      "address": "0x8016428c",
+      "size": 212,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "s_soundEntries": "0x803e2f14",
+    "s_szAliasStr": "0x803e5774",
+    "g_SoundMan": "0x80330c60",
+    "g_npcVocalMan": "0x803e2e00",
+    "Clear__14SoundEntryPool": "0x80168720",
+    "GetStringCRC__FPCc": "0x801acb98",
+    "GetSoundEntries__9cSoundManR14SoundEntryPoolUi": "0x8015d204",
+    "HasVocalPlayedRecently__11NPCVocalManii": "0x801610e0"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Moh3SoundEvent.cpp",
+  "original_file_index": 1427,
+  "local_externals": [
+    "s_soundEntries",
+    "s_szAliasStr"
+  ],
+  "profile_from": "moh3soundevent_pause.json",
+  "context_units": [],
+  "comparison_functions": [
+    "GetSoundEntries__18AiVocalsSoundEventRb"
+  ],
+  "evidence": "docs/research/audio-scheduling.md"
+}

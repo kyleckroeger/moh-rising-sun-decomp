@@ -2,7 +2,7 @@
 #include "ScriptBuiltins.h"
 #include "ScriptRuntime.h"
 #include "SceneNode.h"
-#include "SoundManager.h"
+#include "NPCVocal.h"
 
 void BIFunc_RemoveVocal(int **stack, void *object) {
     ISceneNode *node = (ISceneNode *)object;

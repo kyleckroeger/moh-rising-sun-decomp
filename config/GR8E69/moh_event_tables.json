@@ -1,0 +1,219 @@
+{
+  "id": "moh_event_tables",
+  "source": "src/sound/Moh3SoundTables.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801676c0",
+      "size": 708
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.22ChangeWeaponSoundEvent",
+      "address": "0x802eaa68",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.21VehicleMvmtSoundEvent",
+      "address": "0x802eaaa8",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.23AmbientStreamSoundEvent",
+      "address": "0x802eaae8",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.18AiVocalsSoundEvent",
+      "address": "0x802eab28",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.16ReloadSoundEvent",
+      "address": "0x802eab68",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.16WhizBySoundEvent",
+      "address": "0x802eaba8",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.17OpCodesSoundEvent",
+      "address": "0x802eabe8",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.20ProjImpactSoundEvent",
+      "address": "0x802eac28",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.17GunshotSoundEvent",
+      "address": "0x802eac68",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.27ScriptDialogSoundAliasEvent",
+      "address": "0x802eaca8",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.21ScriptSoundAliasEvent",
+      "address": "0x802eace8",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.14Moh3SoundEvent",
+      "address": "0x802ead28",
+      "size": 64,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._14Moh3SoundEvent",
+      "address": "0x801676c0",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "UpdateEvent__14Moh3SoundEventUi",
+      "address": "0x801676f4",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "_._21ScriptSoundAliasEvent",
+      "address": "0x801676fc",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "_._27ScriptDialogSoundAliasEvent",
+      "address": "0x80167730",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "_._17GunshotSoundEvent",
+      "address": "0x80167764",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "_._20ProjImpactSoundEvent",
+      "address": "0x80167798",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "_._17OpCodesSoundEvent",
+      "address": "0x801677cc",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "_._16WhizBySoundEvent",
+      "address": "0x80167800",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "_._16ReloadSoundEvent",
+      "address": "0x80167834",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "_._18AiVocalsSoundEvent",
+      "address": "0x80167868",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "_._23AmbientStreamSoundEvent",
+      "address": "0x8016789c",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "EndEvent__23AmbientStreamSoundEventUi",
+      "address": "0x801678d0",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "_._21VehicleMvmtSoundEvent",
+      "address": "0x801678d8",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "_._22ChangeWeaponSoundEvent",
+      "address": "0x80167950",
+      "size": 52,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "SendEvent__22ChangeWeaponSoundEvent": "0x80166c70",
+    "EndEvent__14Moh3SoundEventUi": "0x80160238",
+    "SetEmitter__10SoundEventP12SoundEmitter": "0x80283628",
+    "SetListener__10SoundEventP8Listener": "0x80283630",
+    "SendEvent__21VehicleMvmtSoundEvent": "0x80165da4",
+    "UpdateEvent__21VehicleMvmtSoundEventUi": "0x80165fd0",
+    "EndEvent__21VehicleMvmtSoundEventUi": "0x8016645c",
+    "SetEmitter__21VehicleMvmtSoundEventP12SoundEmitter": "0x80165a20",
+    "SendEvent__23AmbientStreamSoundEvent": "0x80164dac",
+    "SendEvent__18AiVocalsSoundEvent": "0x80164360",
+    "EndEvent__18AiVocalsSoundEventUi": "0x8016476c",
+    "SendEvent__16ReloadSoundEvent": "0x80163fc8",
+    "SendEvent__16WhizBySoundEvent": "0x80163528",
+    "SendEvent__17OpCodesSoundEvent": "0x80163184",
+    "SendEvent__20ProjImpactSoundEvent": "0x80162d40",
+    "SendEvent__17GunshotSoundEvent": "0x8016240c",
+    "EndEvent__17GunshotSoundEventUi": "0x8016278c",
+    "SendEvent__27ScriptDialogSoundAliasEvent": "0x80161ac4",
+    "UpdateEvent__10SoundEventUi": "0x80283618",
+    "EndEvent__21ScriptSoundAliasEventUi": "0x8016070c",
+    "SendEvent__21ScriptSoundAliasEvent": "0x801605e8",
+    "__pure_virtual": "0x8026c80c",
+    "_vt.10SoundEvent": "0x802e4ce8",
+    "__builtin_delete": "0x801a8990",
+    "_vt.21SceneNodeSoundEmitter": "0x802eadf0",
+    "_._9IObserver": "0x8014ad64",
+    "_vt.12SoundEmitter": "0x802e4ca0"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Moh3SoundEvent.cpp",
+  "original_file_index": 1427,
+  "evidence": "docs/research/audio-scheduling.md"
+}

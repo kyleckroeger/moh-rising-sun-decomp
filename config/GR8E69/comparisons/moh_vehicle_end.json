@@ -1,0 +1,45 @@
+{
+  "id": "compare_moh_vehicle_end",
+  "source": "src/sound/VehicleEnd.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8016645c",
+      "size": 248
+    }
+  ],
+  "functions": [
+    {
+      "name": "EndEvent__21VehicleMvmtSoundEventUi",
+      "address": "0x8016645c",
+      "size": 248,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "s_vehSoundMan": "0x803e2e70",
+    "FindVehicleMvmtSound__19VehicleMvmtSoundManUi": "0x80166b24",
+    "g_SoundMan": "0x80330c60",
+    "RemoveSound__13SoundScheduleUi": "0x8015a508",
+    "_vt.21VehicleMvmtSoundEvent": "0x802eaaa8",
+    "_vt.21SceneNodeSoundEmitter": "0x802eadf0",
+    "_._9IObserver": "0x8014ad64",
+    "_vt.12SoundEmitter": "0x802e4ca0",
+    "_vt.10SoundEvent": "0x802e4ce8"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Moh3SoundEvent.cpp",
+  "original_file_index": 1427,
+  "local_externals": [
+    "s_vehSoundMan"
+  ],
+  "profile_from": "moh3soundevent_pause.json",
+  "context_units": [],
+  "comparison_functions": [
+    "EndEvent__21VehicleMvmtSoundEventUi"
+  ],
+  "evidence": "docs/research/audio-scheduling.md"
+}

@@ -42,7 +42,9 @@ class SoundEvent {
     int field_1c;
     // The compiler places the table pointer at +0x20. Names of the unknown
     // fields describe offsets, not recovered parameter meanings.
-    SoundEvent(); // No accepted default-constructor body yet.
+    SoundEvent();
+    SoundEvent(const SoundEvent &);
+    SoundEvent &operator=(const SoundEvent &);
     virtual ~SoundEvent() {}
     virtual int SendEvent() = 0;
     virtual int UpdateEvent(unsigned int);
@@ -54,7 +56,7 @@ class SoundEvent {
 class SoundAliasEvent : public SoundEvent {
   public:
     unsigned int alias; // +0x24; passed to cSoundMan::GetSoundEntries.
-    SoundAliasEvent(); // No accepted default-constructor body yet.
+    SoundAliasEvent();
     virtual ~SoundAliasEvent();
     virtual int SendEvent();
 };

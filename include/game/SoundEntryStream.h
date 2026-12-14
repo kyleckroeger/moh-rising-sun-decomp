@@ -4,29 +4,6 @@
 #pragma interface
 #include "SoundManager.h"
 
-class SoundEntryStream : public SoundEntry {
-  public:
-    int stream;
-    unsigned int requestState, remainingMs;
-    int fileOffset, nextHandle, field_ec;
-
-    SoundEntryStream();
-    SoundEntryStream(const SoundEntryStream &);
-    virtual ~SoundEntryStream();
-    virtual int GetTypeID() const;
-    virtual int Play();
-    virtual void Clone(SoundEntry *) const;
-    virtual void UpdatePlayStatus();
-    virtual int IsFinished();
-    virtual void SetFade(float, float, bool);
-    virtual int CheckFade();
-    virtual int Stop();
-    virtual void SetNormSndVol(float);
-    virtual void SetSndPitch(int);
-    void SetUnPauseVolumes(float);
-};
-typedef char StreamEntryViewSize[sizeof(SoundEntryStream) == 0xf0 ? 1 : -1];
-
 extern "C" {
 void *BIG_locateentryz(void *, const char *, int, int *, int *);
 int SNDSTRM_queuefile(int, int, char *, int);

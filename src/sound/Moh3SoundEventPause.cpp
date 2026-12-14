@@ -1,12 +1,6 @@
 // AI-assisted reconstruction of the sound event base's pause flag and end; see docs/Sound.md.
-#include "SoundManager.h"
-// Method-only view of the class; its table and data members are not reconstructed here.
-class Moh3SoundEvent {
-  public:
-    static int s_paused;
-    static void Pause(bool);
-    int EndEvent(unsigned int);
-};
+#include "Moh3SoundEvents.h"
+#include "NPCVocal.h"
 
 void Moh3SoundEvent::Pause(bool paused) {
     s_paused = paused;

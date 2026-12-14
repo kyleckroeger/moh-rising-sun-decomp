@@ -4,11 +4,6 @@
 #include "SoundManager.h"
 #include "SoundAmbience.h"
 
-class Moh3SoundEvent {
-  public:
-    static void InitStaticData();
-    static void Pause(bool);
-};
 extern int g_bDisableSound, SoundHasBeenInitialized, g_bInMultiplayerMode;
 extern int g_hAmbientTrack;
 extern AmbientStreamSoundEvent gAmbientTrackEvent;

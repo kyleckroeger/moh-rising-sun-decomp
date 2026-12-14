@@ -24,6 +24,7 @@ class cSoundBussMan {
     dwi::list<cSoundBuss *> inactive;    // +0xc; at most three retrofits.
     dwi::list<cSoundBuss *> active;      // +0x2c
     static void InitSoundBussFreeList();
+    void Init();
     void RetroFitNewSound(SoundEntry *);
     void Update(float);
     cSoundBuss *FindBuss(unsigned int);
@@ -34,26 +35,6 @@ class cSoundBussMan {
     void AddActiveBusses(cSoundBuss *);
     void ApplyActiveBusses(SoundEntry *);
 };
-// Scoped prefix of the embedded sound schedule.
-class SoundSchedule {
-  public:
-    unsigned char unknown_0[0x228];
-    unsigned int nextEventID;
-    cSoundBussMan busses;
-    // Descriptive inline helper; no historical name is claimed.
-    unsigned int AllocateEventID() { return nextEventID++; }
-    int Add(SoundEntry *);
-    unsigned int AddSounds(const SoundEntryPool &);
-    void ActivateBuss(unsigned int);
-    void RemoveSound(unsigned int);
-    SoundSchedule();
-    void Shutdown();
-    void Init();
-    void InitBuss();
-    void Update(float);
-    void AddBuss(unsigned int, unsigned char *, ColumnMap *, int);
-};
-
 // Scoped view of a sound entry: data through +0xd4, then the table pointer.
 class SoundEntry {
   public:
@@ -65,7 +46,7 @@ class SoundEntry {
     short pitch;
     unsigned char unknown_1a[2];
     float volume, volumeLimit, attenuation; // +0x1c, +0x20, +0x24; names descriptive.
-    unsigned char unknown_28[4];
+    float delay; // +0x28, decremented before playback while the manager is running.
     unsigned int bussCRCs[8]; // +0x2c; the busses this entry answers to.
     int field_4c; // Set to 1 for a looping entry with a missing scene emitter.
     SoundEmitter *emitter;
@@ -76,14 +57,15 @@ class SoundEntry {
     float bussStep;
     int bussStepReady;
     int field_84, field_88; // Callback address and event mask; preserved raw-word ABI.
-    unsigned char unknown_8c[4];
+    float callbackDelta;
     int params[3];
-    unsigned char unknown_9c[4];
+    unsigned int subtitleCRC;
     unsigned short updates; // +0xa0; dirty bits for playback parameters.
     unsigned char unknown_a2[2];
     int handle;
     short patch; // +0xa8
-    unsigned char unknown_aa[0xb0 - 0xaa];
+    unsigned char unknown_aa[2];
+    int bankMask;
     float fadeTarget, fadeStart;
     int stopAfterFade, fading;
     short fadeInSteps, fadeOutSteps;
@@ -95,6 +77,7 @@ class SoundEntry {
     // Descriptive views of the inline dirty-bit setters used by streams.
     void SetVolume(float value) { volume = value; updates |= 1; }
     void SetPitch(int value) { pitch = value; updates |= 8; }
+    bool WantsCallback(int mask) const { return field_84 && (field_88 & mask); }
     void SetEmitter(const SoundEmitter *);
     void DoNotifyCallback(SoundCBEventCode);
     void SetSoundEntry(unsigned char *, ColumnMap *, int);
@@ -120,7 +103,6 @@ class SoundEntry {
     virtual void SetSndPitch(int) = 0;
 };
 typedef char SoundEntrySizeCheck[sizeof(SoundEntry) == 0xd8 ? 1 : -1];
-typedef char SoundSchedulePrefixSizeCheck[sizeof(SoundSchedule) == 0x278 ? 1 : -1];
 
 // Bank-backed entry; the original constructor and destructor are inline.
 class SoundEntryBank : public SoundEntry {
@@ -144,6 +126,59 @@ class SoundEntryBank : public SoundEntry {
 };
 
 typedef char SoundEntryBankSizeCheck[sizeof(SoundEntryBank) == 0xe0 ? 1 : -1];
+
+class SoundEntryStream : public SoundEntry {
+  public:
+    int stream;
+    unsigned int requestState, remainingMs;
+    int fileOffset, nextHandle, field_ec;
+
+    SoundEntryStream();
+    SoundEntryStream(const SoundEntryStream &);
+    virtual ~SoundEntryStream();
+    virtual int GetTypeID() const;
+    virtual int Play();
+    virtual void Clone(SoundEntry *) const;
+    virtual void UpdatePlayStatus();
+    virtual int IsFinished();
+    virtual void SetFade(float, float, bool);
+    virtual int CheckFade();
+    virtual int Stop();
+    virtual void SetNormSndVol(float);
+    virtual void SetSndPitch(int);
+    void SetUnPauseVolumes(float);
+};
+typedef char StreamEntryViewSize[sizeof(SoundEntryStream) == 0xf0 ? 1 : -1];
+
+// The two value lists own copies. The third list indexes the same entries by pointer.
+class SoundSchedule {
+  public:
+    dwi::list<SoundEntryBank> banks;       // +0
+    dwi::list<SoundEntryStream> streams;   // +0xfc
+    dwi::list<SoundEntry *> entries;       // +0x208
+    unsigned int nextEventID;
+    cSoundBussMan busses;
+    // Descriptive inline helper; no historical name is claimed.
+    unsigned int AllocateEventID() { return nextEventID++; }
+    int GetAllStreams(dwi::list<SoundEntryStream *> &);
+    int GetAllBankSounds(dwi::list<SoundEntryBank *> &);
+    void GetSoundEntries(unsigned int, dwi::list<SoundEntry *> &);
+    void CommitSNDSounds(float);
+    void CleanListandCallBackObj();
+    dwi::list_iter<SoundEntry *> Remove(dwi::list_iter<SoundEntry *>);
+    int Add(SoundEntry *);
+    unsigned int AddSounds(const SoundEntryPool &);
+    void ActivateBuss(unsigned int);
+    void RemoveSound(unsigned int);
+    SoundSchedule();
+    void Shutdown();
+    void Init();
+    void InitBuss();
+    void Update(float);
+    void AddBuss(unsigned int, unsigned char *, ColumnMap *, int);
+};
+
+typedef char SoundSchedulePrefixSizeCheck[sizeof(SoundSchedule) == 0x278 ? 1 : -1];
 
 // A bank or stream row is reached through the file's column map. Field names are
 // inferred from what the loaders do with them.
@@ -171,6 +206,7 @@ struct SoundRowEntry {
 struct SoundBankTable {
     int banks[33];
 };
+enum EUberBankTypes { UberBankUnknown };
 class BankMan {
   public:
     unsigned char unknown_0[0x118];
@@ -178,6 +214,7 @@ class BankMan {
     int AddSoundBank(unsigned char *);
     void RemoveSoundBank(int);
     int GetAsyncLoadStatus();
+    int GetAsyncIsLoaded(EUberBankTypes);
     int LoadAsyncSoundBank(int, char *, void *, int, void *(*)(int));
     int LoadAsyncSoundBank(int, char *, void *(*)(int));
     void RemoveSoundBanks();
@@ -265,15 +302,6 @@ class cSoundMan {
 typedef char cSoundManSizeCheck[sizeof(cSoundMan) == 0x8700 ? 1 : -1];
 typedef cSoundMan SoundManagerView;
 extern cSoundMan g_SoundMan;
-
-// Method-only view of the NPC vocal manager singleton.
-class NPCVocalMan {
-  public:
-    unsigned char unknown_0[0x44];
-    int paused; // 0x44; set by Moh3SoundEvent::Pause.
-    void RemoveVocal(void *, int);
-};
-extern NPCVocalMan g_npcVocalMan;
 
 class TriggerObject;
 class CVector3;
