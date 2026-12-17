@@ -1,16 +1,9 @@
 // AI-assisted reconstruction from GR8E69, with Medal of Honor: Frontline as a semantic reference.
-// Part of the file holding Toilet's loading functions; the image records no name for that file.
+// Loader fragments share the toilet.cpp file record. See docs/Loading.md.
 #include "Toilet.h"
 #include <string.h>
 
 void DebugMsg(const char *, ...);
-
-struct SystemFileEntry {
-    const char *name;
-    void *data;
-    int size;
-};
-extern SystemFileEntry g_systemFileData[];
 
 void *TLT_GetPauseBigFile() {
     return g_toilet.pauseBigFile;

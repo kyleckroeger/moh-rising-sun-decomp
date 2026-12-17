@@ -1,5 +1,5 @@
 // AI-assisted reconstruction from GR8E69, with Medal of Honor: Frontline as a semantic reference.
-// Part of the file holding Toilet's loading functions; the image records no name for that file.
+// Loader fragments share the toilet.cpp file record. See docs/Loading.md.
 #include "Toilet.h"
 
 extern "C" void *BIG_locateentryz(void *, const char *, int, int *, int *);
@@ -33,7 +33,7 @@ void *TLT_LoadFileFromBigFile(char *bigFile, const char *name, int *size) {
 }
 
 void TLT_UnLoadLevelRelocationFile() {
-    g_toilet.rtcFile.DeallocateArchiveBuffer();
+    ((CRtcFile *)g_toilet.rtcStorage)->DeallocateArchiveBuffer();
 }
 
 void *TLT_LoadFromRepository(const char *name, int *size, bool *inRepository) {

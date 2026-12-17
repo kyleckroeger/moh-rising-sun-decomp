@@ -1,0 +1,104 @@
+{
+  "id": "toilet_startup",
+  "source": "src/game/toilet_startup.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801aaff4",
+      "size": 108
+    },
+    {
+      "name": ".data",
+      "address": "0x802c7dd0",
+      "size": 80
+    },
+    {
+      "name": ".bss",
+      "address": "0x803f5360",
+      "size": 408,
+      "type": 8
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295af8",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x801aaff4",
+      "size": 64,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.g_ToiletLoadStates",
+      "address": "0x801ab034",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "TLT_Load_Begin__Fv": "0x801aa310",
+    "TLT_Load_StartRelo__Fv": "0x801aa318",
+    "TLT_Load_WaitRelo__Fv": "0x801aa374",
+    "TLT_Load_StartDebug__Fv": "0x801aa3f8",
+    "TLT_Load_WaitDebug__Fv": "0x801aa400",
+    "TLT_Load_StartAnimation__Fv": "0x801aa5a0",
+    "TLT_Load_WaitAnimation__Fv": "0x801aa5fc",
+    "TLT_Load_StartMVD__Fv": "0x801aa6bc",
+    "TLT_Load_WaitMVD__Fv": "0x801aa744",
+    "TLT_Load_StartSound__Fv": "0x801aa9a4",
+    "TLT_Load_StartSoundBank__Fv": "0x801aa9e0",
+    "TLT_Load_WaitSoundBank__Fv": "0x801aaa48",
+    "TLT_Load_SoundModules__Fv": "0x801aab64",
+    "TLT_Load_StartLevel__Fv": "0x801aa408",
+    "TLT_Load_WaitLevel__Fv": "0x801aa464",
+    "TLT_Load_StartPause__Fv": "0x801aa4b8",
+    "TLT_Load_WaitPause__Fv": "0x801aa54c",
+    "TLT_Load_InitContent__Fv": "0x801aabfc",
+    "TLT_Load_InitRepository__Fv": "0x801aadf4",
+    "TLT_Load_End__Fv": "0x801aafec",
+    "__6Toilet": "0x801a8eb8"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "toilet.cpp",
+  "original_file_index": 2188,
+  "local_externals": [
+    "TLT_Load_Begin__Fv",
+    "TLT_Load_StartRelo__Fv",
+    "TLT_Load_WaitRelo__Fv",
+    "TLT_Load_StartDebug__Fv",
+    "TLT_Load_WaitDebug__Fv",
+    "TLT_Load_StartAnimation__Fv",
+    "TLT_Load_WaitAnimation__Fv",
+    "TLT_Load_StartMVD__Fv",
+    "TLT_Load_WaitMVD__Fv",
+    "TLT_Load_StartSound__Fv",
+    "TLT_Load_StartSoundBank__Fv",
+    "TLT_Load_WaitSoundBank__Fv",
+    "TLT_Load_SoundModules__Fv",
+    "TLT_Load_StartLevel__Fv",
+    "TLT_Load_WaitLevel__Fv",
+    "TLT_Load_StartPause__Fv",
+    "TLT_Load_WaitPause__Fv",
+    "TLT_Load_InitContent__Fv",
+    "TLT_Load_InitRepository__Fv",
+    "TLT_Load_End__Fv"
+  ]
+}

@@ -21,18 +21,68 @@ struct SmallPool {
     bool Contains(void *p) const {
         return (char *)p >= memory && (char *)p < memory + count * elementWords * 4;
     }
+
+    // Search from the low bit of the first free word. A miss leaves this pool unchanged.
+    void *Allocate() {
+        for (int i = 0; i < freeWordCount; ++i) {
+            unsigned int *wordPtr = freeBits + i;
+            unsigned int &word = *wordPtr;
+            if (word) {
+                for (int bit = 0; bit < 32; ++bit) {
+                    unsigned int mask = 1u << bit;
+                    if (word & mask) {
+                        word &= ~mask;
+                        ++used;
+                        return memory + (32 * i + bit) * elementWords * 4;
+                    }
+                }
+            }
+        }
+        return 0;
+    }
+
+    bool Release(void *p) {
+        if ((char *)p >= memory && (char *)p < memory + count * elementWords * 4) {
+            int index = (int *)p - (int *)memory;
+            index /= elementWords;
+            int group = index / 32;
+            int bit = index % 32;
+            freeBits[group] |= 1u << bit;
+            --used;
+            return true;
+        }
+        return false;
+    }
 };
 
 extern SmallPool g_smallPool[];
 extern int g_numSmallPools;
 extern int g_maxSmallSize;
+
 extern const char *g_memLabel;
 extern int g_bMemInitialized;
 extern int g_classid;
 
-// The file's private pool allocator and release; not reconstructed in this fragment.
-void *allocSmall(const char *, int, int);
-int freeSmall(void *);
+static void *allocSmall(const char *, int size, int) {
+    if (size <= g_maxSmallSize) {
+        for (int i = 0; i < g_numSmallPools; ++i) {
+            if (g_smallPool[i].elementWords * 4 >= size) {
+                void *p = g_smallPool[i].Allocate();
+                if (p)
+                    return p;
+            }
+        }
+    }
+    return 0;
+}
+
+static int freeSmall(void *p) {
+    for (int i = 0; i < g_numSmallPools; ++i) {
+        if (g_smallPool[i].Release(p))
+            return 1;
+    }
+    return 0;
+}
 
 static int sizeSmall(void *p) {
     for (int i = 0; i < g_numSmallPools; i++) {

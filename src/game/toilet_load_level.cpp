@@ -25,8 +25,8 @@ static int TLT_Load_WaitRelo() {
     if (!TLT_LoadFile_Async_Load(&buffer, &size)) {
         g_toilet.relocationBufferSize = size;
         g_toilet.relocationBuffer = buffer;
-        g_toilet.rtcFile.SetArchiveBuffer(buffer, operator delete);
-        g_toilet.rtcFile.Dearchive();
+        ((CRtcFile *)g_toilet.rtcStorage)->SetArchiveBuffer(buffer, operator delete);
+        ((CRtcFile *)g_toilet.rtcStorage)->Dearchive();
         return 1;
     }
     return 0;

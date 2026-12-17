@@ -1,0 +1,92 @@
+{
+  "id": "toilet_system",
+  "source": "src/game/toilet_system.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801a8eb8",
+      "size": 1128
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b7a18",
+      "size": 160
+    }
+  ],
+  "functions": [
+    {
+      "name": "__6Toilet",
+      "address": "0x801a8eb8",
+      "size": 196,
+      "binding": 1
+    },
+    {
+      "name": "TLT_LoadFileNormal_UnLock__Fv",
+      "address": "0x801a8f7c",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "TLT_Async_StartSystem__Fv",
+      "address": "0x801a8f8c",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "TLT_Async_LoadSystem__Fv",
+      "address": "0x801a8f90",
+      "size": 276,
+      "binding": 1
+    },
+    {
+      "name": "TLT_InitLang__Fv",
+      "address": "0x801a90a4",
+      "size": 636,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_toilet": "0x803f5360",
+    "g_systemFileData": "0x803f54f8",
+    "szTLT_LocGlobalFile": "0x802c7e30",
+    "FILESYS_addbigsync": "0x80208c28",
+    "g_GameSettings": "0x802f80c8",
+    "sprintf": "0x80263a3c",
+    "strcasecmp": "0x8026680c",
+    "FILE_loadz": "0x8020b680",
+    "FILE_size": "0x8020b544",
+    "g_LanguageDir": "0x802c527c",
+    "memset": "0x80266778",
+    "szTLT_PromptFileDir": "0x802c7e38",
+    "strcpy": "0x80266a7c",
+    "strcat": "0x80266888",
+    "szTLT_PromptAliasFileName": "0x802c7e34",
+    "strcmp": "0x802669b4",
+    "DWI_free": "0x801a8894",
+    "__builtin_vec_delete": "0x801a89b0",
+    "DWI_alloc": "0x801a8670"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "toilet.cpp",
+  "original_file_index": 2188,
+  "local_externals": [
+    "szTLT_LocGlobalFile",
+    "szTLT_PromptFileDir",
+    "szTLT_PromptAliasFileName"
+  ]
+}

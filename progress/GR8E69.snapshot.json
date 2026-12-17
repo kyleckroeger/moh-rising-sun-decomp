@@ -1206,6 +1206,7 @@
       "src/game/mohlua_queries.cpp": "35a5e45c34b5cee6f1c22ed0ad42a5afd375957efb0b617d4d9b95d0b96064b8",
       "src/game/rtc_a.cpp": "d9e3685177a72199f1ac8856e4c91f6cea36b380183026e0086b9768eccf0d20",
       "src/game/rtc_b.cpp": "6e20861f9cade38aae290ff193781e71ba7739aa26a9d26f57fe1ea0420c4965",
+      "src/game/rtc_lookup.cpp": "75531a75cdf95dd005c01926638d829af86b244e90b9b43f029b1c33fbb4d070",
       "src/game/screen_init.cpp": "e0b48e8fa9140cb37b4791db75e8676370f877f67c8a9fe3b33c65350173e00d",
       "src/game/screen_setclear.cpp": "d1db021539edc57bb1519e4596aab8d380728cc7d63785d3446a80d48edfd416",
       "src/game/screen_tail.cpp": "f1a0401e50a6b75d185547ab60bcf96e3a4b68e64ef64a96c5cb4b579d3922ad",
@@ -1221,20 +1222,33 @@
       "src/game/sprite_stq.cpp": "187a75d079ce00d296bf09ff24258484d52c4372a06c922d655a2c7488032a09",
       "src/game/string_80277f18.cpp": "b6c79191f3a19d54855216cdbc6cf512f4fa474cc60d95837b45a4acec64016c",
       "src/game/surfacetype.cpp": "88645588850e3802162963971edbe8af8607679de8260f145fa4e8c30fb03399",
-      "src/game/sys_memory_dwi.cpp": "734d54b445abd8a9172e15bf85b8613c97a4b5f5ef97d730495ce2ae097eb9b2",
+      "src/game/sys_memory_dwi.cpp": "31ba4ea4a13cac5b6efc4aaef0e7ca27200951ed05738dc4946bb1223fa859d5",
       "src/game/thread.cpp": "12504beb69732fda1bfb8b88c3e1e6d0e9e7b3349f800bfd3e72e2bd4a42c9f1",
       "src/game/toilet_async.cpp": "7da9cce1c7a779eec8ee902b8669beed1c75965125d60eeca14a42131f5f6e53",
-      "src/game/toilet_big.cpp": "f21188f2ea40f582aa9492ba44e35e9da1d5bedee6ffefbc827c9627aceb2b18",
+      "src/game/toilet_big.cpp": "c18fffcd3004e50ceab944d2a4fee28d140394e83af1ef5eb64ca3dd8e0ab184",
       "src/game/toilet_compartment.cpp": "abd974c8962100fbdf12c35438078bf0a3a798a5c78cc150eaf6fa0757200bf0",
       "src/game/toilet_ext.cpp": "51b729995075201887057e97a15a66f3b2b9c65f4afc0bd73804944d1c86deda",
+      "src/game/toilet_find.cpp": "499e948a8261f0fd679a460a8437bc7e25c4d830d1e4d2d2afd0a754e76f3c83",
+      "src/game/toilet_find_mvd.cpp": "8e748b2abdfca4548da2c828c667525f1a4a2f60ab8e459d1e74f1f18d7ea930",
+      "src/game/toilet_find_value.cpp": "2d1378c205ad08357864fb79a80d3358ccf096a6933d462f78883a0de0ebd986",
       "src/game/toilet_init.cpp": "8e5911d3896f6a38f5d5d9b57a2a4e0fea1556ac65ca38b301d41b04ddf580a6",
-      "src/game/toilet_load_level.cpp": "f5679efb7f73b2a66d7c4ddc3ce5e90e1010a480360f1e75816bf8e7f219ff49",
+      "src/game/toilet_init_compartment.cpp": "786db175cdcee7cbaf33c4987f105e99cf7452b51422dd9b68219cb90624413b",
+      "src/game/toilet_init_repository.cpp": "b557b528cd8a1ee9d57f45764fd0de7be987c9fff0a34a43a7332869c15336c4",
+      "src/game/toilet_insert.cpp": "dbab3e4f28ce463c2e3419c5425dd74fe4af2b718d12c17fccf5b8139e8e3895",
+      "src/game/toilet_insert_mvd.cpp": "5f9a06cf5895a42717272b8733f6461a35db501ccc22c888c1e0d219ce3c4848",
+      "src/game/toilet_load_animation.cpp": "3d84b91ede900c70c2a54effa79d4dc940e5d55a77c05dfd788b11f8db0f5246",
+      "src/game/toilet_load_end.cpp": "0c087d89c6c05fab8b5c00346be64f1b80388ddd11800f2ffd45ef1086211f58",
+      "src/game/toilet_load_level.cpp": "21eaa80ddd159e5b5200b00c7434283db9034d151465119ee03841cf7ed980e1",
       "src/game/toilet_load_pause.cpp": "c00e276c08ef6f689aa5c35f93c95ed8f4b15763edcfa8674eff7d608872c8d4",
       "src/game/toilet_load_states.cpp": "e53097832b43c63afb4b9fbacd90dc612ffc23fcb69a6fa083c28f0bf73b9fcd",
-      "src/game/toilet_lookup.cpp": "873127e47497820facd9ea3b37b8313365c5e03f9165216d46dc28850014027f",
+      "src/game/toilet_lookup.cpp": "57a8352c8044912d9ac9651e8ac435195315ca674bf04ce13b2354d47720dc59",
       "src/game/toilet_mvd.cpp": "98bc3db6dddbb91b1816ddd44465dfd6e371699967780423226b5867a91a5691",
+      "src/game/toilet_normal.cpp": "916569f046a34b86b0627258e84cb31278f608f3673d4e881316b8213c91145e",
       "src/game/toilet_ready.cpp": "be118f233cf670737ae40a0a4bdcb3d960654cbd62c87da06c0331070f97f931",
+      "src/game/toilet_relocation.cpp": "9bd24fcc2d64404da3cd4737eaa0c398f70c5f31b621fd4322c8c354394746df",
       "src/game/toilet_shutdown.cpp": "6eb4e5d7e6b80967088b32d956b4db9e356e37c7675006446fbcf98fa23375f0",
+      "src/game/toilet_startup.cpp": "995e9ee9cee8b82cc9f40b641e04839376d0a9a2630c497d0467301fad08096d",
+      "src/game/toilet_system.cpp": "b13e52c1ad45fe24db00fd59fc856f10ef68c74a09cfcbf00f8e32094d4f1d45",
       "src/geometry/animated_volume_head.cpp": "23df314f9ced954f09dc466dd40c5733f234b699a9f5fb655a3c2e12ae551ba4",
       "src/geometry/animated_volume_tests.cpp": "f840db7fa1a281f301e273992e262605cdd17e463498259772e58a6746b88724",
       "src/geometry/box_box_axis.cpp": "3390c4096bc0b6ac3cf4626f56d5eadd2dc53c3064b7ff1f8f7cfd95737e0076",
@@ -3489,7 +3503,7 @@
       "include/game/TevStage.h": "47aaf3de5425dace0c30e2852896a9494f78ab4a4dcaad6be03d4aa4204d7466",
       "include/game/TevStageInlines.h": "03b19716c4d88b4eb2f3c74cdf2040ca0bb6c43e842d1eefc2c8bd148a278645",
       "include/game/Thrown.h": "62c70dfcb9ad0243eba5bdf633073bb2563d3fe2b4da6bdcae42452c547912db",
-      "include/game/Toilet.h": "6c2af65f77e0509cbcdc2b1955f0bacf23110cc840f93775ab933eb5f0f12d63",
+      "include/game/Toilet.h": "ed7dbae7190d3b2e25c80e372741fca6480d34c3be248c2c50cbdee776836d2c",
       "include/game/TriggerObject.h": "73e70d537a184c92ad5f8f0e10b773f5efe3306ce871a82852a3c41398f7418b",
       "include/game/VideoDriver.h": "dd21c14b75db031804f4dfd4afd30fcaf14e5211ed4c37079e3f6ff3e19ee668",
       "include/game/VolFrustum.h": "1578f0cdde5caf5f5f2640af9f68493e2a7cdd620962447c42a1bc241c9a6d0a",
@@ -4325,8 +4339,12 @@
       "config/GR8E69/comparisons/sound_stream_fade.json": "7cb4054b727e80d65edf0e7edb01a9eb6fdc1594f820213174c5474eba177938",
       "config/GR8E69/comparisons/sphere_visibility.json": "2293c09db6d2ed5ef7b02055a6ae53de114dc74a2e9d1c26c35e5ae332c2367e",
       "config/GR8E69/comparisons/thrown_bullet_commit.json": "5fbd1600a50b8e5e43e5b699dab2b0a975a23afe9beb36ce13c250c837f27e66",
+      "config/GR8E69/comparisons/toilet_find.json": "4897eeebb4dce8304865cd2d6b43fefea83716efc0ce0dfbbbaef4c2788b4368",
+      "config/GR8E69/comparisons/toilet_find_mvd.json": "3332a9e1ed4c47e467df4996ef1f7f71f0f2974ac22f75bfaa74c872886e14a8",
+      "config/GR8E69/comparisons/toilet_find_value.json": "06555063d93d01c8ed9d1190ea86826b06397bb4b3917aa0616512cf68e38798",
+      "config/GR8E69/comparisons/toilet_init_repository.json": "5bc629b9128c67002d0ebd266c3a38878f1f166f0b4c92793829294fb2b6b821",
       "config/GR8E69/comparisons/triangle_nearest.json": "1db65edb247e6e751b7dbe2d2e1d1945077ce757d9eaf20f4c8353f3b1eb8c51",
-      "config/GR8E69/comparisons.json": "4ffa55dbc4a04158e9d028857713f038fd39ac2ab5964e113c0f84bb457afd33",
+      "config/GR8E69/comparisons.json": "0e3f8bf82e480cabaf4f658ecffa646c5bd3314bd0f7a499c0d40ea87a55a646",
       "config/GR8E69/compartment_draw_enabled.json": "730b38a0998449f373a9662e21aca81719a2c97d3343655dd4bdbf108cf66b4e",
       "config/GR8E69/compartment_init.json": "c81d407c5a80e7637234adc8c653bb20d536159d7c6b2a164ec1cc43f40f1a7c",
       "config/GR8E69/compartment_instance_loaders.json": "823865f150f0812ae043dcb98a095dea11de008524e96be32931e73f394fa31c",
@@ -4829,7 +4847,7 @@
       "config/GR8E69/game_glare_static.json": "a7e30bb094c380ab94e99c596dc6f9513f2f2ffc3a0afa22a574cdf0c2b280d0",
       "config/GR8E69/game_locale.json": "660eadd84d9e49632c2a42595aef8ca6d557b198b51bef3d3a3bba9558e4514e",
       "config/GR8E69/game_sprite_stq.json": "c5facf20723a5853e16dfc0e1565a2aa3dd13f4481d0fdb344d87f2869c4b2e1",
-      "config/GR8E69/game_sys_memory_dwi.json": "af6b28229efc2adad9f987e767f2772ebe56093b9e8dedd5cc5b55c6da45b0e6",
+      "config/GR8E69/game_sys_memory_dwi.json": "9af4c282379bc213c404e1a5ce18716b4bba9397871a60e5a7e81f32c2f700a4",
       "config/GR8E69/gamesettings_activatecheatnamed_beatthelevel.json": "d2ed6ab790652c9734686b7676bd44d302055843906ad37f619f5cbfa03d56f7",
       "config/GR8E69/gamesettings_activatecheatnamed_hugearms.json": "1a5212cff62406bb097fded87a75d7cc51c850d33df8d4ca1e9da23d6c1ee059",
       "config/GR8E69/gamesettings_add_mpplayerkilled.json": "76df0d64ecbc985b50abb3e29969e0cd7c77822bf76de5dcf06e4d4745199fb6",
@@ -5408,7 +5426,7 @@
       "config/GR8E69/popup_message_dtor.json": "ad615c2d02ccd9d8fdee2dcbab40f5598d04222fc26509841431b89f6c5c011b",
       "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
       "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
-      "config/GR8E69/project.json": "891617a0d61788a1ab6bcf5c6f4faacae459dc2b8ec423f154244d69e0530419",
+      "config/GR8E69/project.json": "93a85988b3000ab4a09787c49c74755b0b2e3c86bccf626cea008b3b9c7eb219",
       "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
       "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
       "config/GR8E69/projectile_collision_id.json": "f5218fa896d09cc78c143f20c86bf74f21af1c0b47093737d74acd284b8c5bf5",
@@ -5467,6 +5485,7 @@
       "config/GR8E69/rcmpbase_frames.json": "7eb4ae5ee63989beb2efde76b17b9df632f9bfc0468991863024185d97fb480e",
       "config/GR8E69/rtc_a.json": "58b96c5751d8582fbe56c80a3b59f768803066e64cb987a784672bc856542275",
       "config/GR8E69/rtc_b.json": "915642aa662dc6ad4778b05f8af129943a6210010eede8db307450709dc768bd",
+      "config/GR8E69/rtc_lookup.json": "0955deb1daecbe1d5f8463a042972d5f77a9f23a32cb3c90cdfef4dce15c53b7",
       "config/GR8E69/savepopup_background.json": "fdae50b3376a4c38381cd65403ae40708c52595acb712678fc8ac1d564165c2a",
       "config/GR8E69/savepopup_callbacks.json": "83080d4776470690dcfa2635180d6d3000e4b7fae81a883f405365dd7bb3abb2",
       "config/GR8E69/savepopup_events.json": "2bf9842933e0c85d65c7e83fec3f35848ecea82dda221bcc542689b9f5d5c191",
@@ -6600,13 +6619,22 @@
       "config/GR8E69/toilet_compartment.json": "30512feb5d11d0305cd1c0d402890f3996e4481641ec26f089e4b21c1795b806",
       "config/GR8E69/toilet_ext.json": "91f2b9702ddfa82fc54db453a5b80abccfb18d0a26c24266a7655e00b5eeb89c",
       "config/GR8E69/toilet_init.json": "c60d5531a57452af49cfc6aded5f61112c2364c9f498bcae1e25fedbdc0e64f9",
+      "config/GR8E69/toilet_init_compartment.json": "4dc20212fb98adede524dc7521dcd670d4decf01d12e1880908e2ece6e912d47",
+      "config/GR8E69/toilet_insert.json": "415e4f1e1739e65155b916fe57c452569eac08c715a84b1465048d4aa30af316",
+      "config/GR8E69/toilet_insert_mvd.json": "774502af7de384fc2e125b7033e439290f649ac8c3d4bcb84d7c6f2fba477b13",
+      "config/GR8E69/toilet_load_animation.json": "569a963e773d6519856d62494b3e941ee0c41da86a9d60efadfa50df4c6c29e0",
+      "config/GR8E69/toilet_load_end.json": "152051ff4e5b015531ba7f38bcaa37debcb08e83ef654965ab3745284ea28d43",
       "config/GR8E69/toilet_load_level.json": "dd93118f89a85da5638474531a91f7440823835d594b7978e60488e66f10ee94",
       "config/GR8E69/toilet_load_pause.json": "11bdefd924fe5edeeba9b1c45e6dcdb7f1527e189abc7b84c7f7bc0e68808f85",
       "config/GR8E69/toilet_load_states.json": "6754820f5da78371285bb671db1f062504326abf2580b14ed2ece463e8e24ff9",
       "config/GR8E69/toilet_lookup.json": "40fbdcc55b300118939e724aa2454f9279186a895cf0ef1df626c76ae0e2a24f",
       "config/GR8E69/toilet_mvd.json": "a2624afbdf307ed9316122f58daefeaab035717199f4edf88d7548f6c9a0147e",
+      "config/GR8E69/toilet_normal.json": "a189f10d3d8ce3cd7589db4e9211a132193de6cc24742da9cb58d6e5f57e09c6",
       "config/GR8E69/toilet_ready.json": "4f11e7a0cea5701e57394dea8efb10e943225bb98160c5b9e604e74dfe8cfcc9",
+      "config/GR8E69/toilet_relocation.json": "b4de71e473535b67773e013862c61e1da79880754884c52791f52d7e2b668b49",
       "config/GR8E69/toilet_shutdown.json": "3b280217238f6167080f1bfbec3772fe42cb1b33c2b1a89c710ea4e87bebf454",
+      "config/GR8E69/toilet_startup.json": "cad7bd7c38512517b987cec13cbb03f46f44f9c5a142c2438a6dea560e32ce14",
+      "config/GR8E69/toilet_system.json": "8325bb32effa14420de007fa595c97f0cc5e21e82e8bb9283ddca09aaba9877a",
       "config/GR8E69/trigger_base_name.json": "720744b136f7bb7ac5c28e8625176cd5bcbf30d91d1d9b25b98d52aaf8a14bb9",
       "config/GR8E69/trigger_class_queries.json": "04f920434d465df34440d49bc465c126e67d17658789ebd75ad202457be41b17",
       "config/GR8E69/trigger_clear_machine_guns.json": "7d85e192fd50b647ac560e95dc0c8e35ad1eb48c3d0072dcc439779fae8c0136",
@@ -13754,6 +13782,102 @@
         "target_object_sha256": "9ffafa09042aafa7251f564f7626197576593c1c01716f7f7c292679923571f5",
         "diff_object_sha256": "3f0e646a417ef7245c9dba070c18652a71012732b7ad03c41d449d3d4ce04bb2",
         "diff_sha256": "840488e06e8b9fdcf468209d93ab6df393074fa7cf43044942e905b2116504a3"
+      },
+      {
+        "id": "compare_toilet_find",
+        "functions": [
+          {
+            "name": "TLT_IsFileInRepository__FPc",
+            "address": "0x801a9ce4",
+            "size": 216,
+            "binding": 1,
+            "compiled_address": "0x801a9ce4",
+            "compiled_size": 216,
+            "target_sha256": "fced1ffd27184761ff0677df84a2dd1deebbc66c1117713109587bc494e69ac6",
+            "compiled_sha256": "984d0dfc8ae8e8c70da308c45b43202b55b420d00e702593a25e90ab94476379",
+            "differing_bytes": 8,
+            "status": "partial",
+            "objdiff_percent": 99.25926,
+            "fuzzy_match_percent": 99.25926
+          }
+        ],
+        "object_sha256": "1f76077ea5c665ca328a0551dc40cadf5d7e2f32f9a916a32438cd712499f5d1",
+        "linked_sha256": "d5592b15cc554aff9af6815c3e2c45b7316ccaf416f21cf7989eccb71a90a42c",
+        "target_object_sha256": "cd6e333e2298d5057387e2d5bfa39e87e991158caaa84884244b4ed4ad606fd0",
+        "diff_object_sha256": "f5c81bbb46869640980a59c99a08fe733f3660e318a01051373c1d66301bb933",
+        "diff_sha256": "bb70d9ac1445264fdbbdf7848a2c0032de0448363234aa58802a4c5035f6e1f7"
+      },
+      {
+        "id": "compare_toilet_find_mvd",
+        "functions": [
+          {
+            "name": "TLT_IsFileInMVDRepository__FPc",
+            "address": "0x801a9ec8",
+            "size": 216,
+            "binding": 1,
+            "compiled_address": "0x801a9ec8",
+            "compiled_size": 216,
+            "target_sha256": "9e7322b63f11361a39d4126c8209fb220281b411753e95485657e8cd6dc9bc51",
+            "compiled_sha256": "a130852fd981c58979824fff04ce38d8d16360522c3c845e30f5ec479b8265bd",
+            "differing_bytes": 8,
+            "status": "partial",
+            "objdiff_percent": 99.25926,
+            "fuzzy_match_percent": 99.25926
+          }
+        ],
+        "object_sha256": "802895d8586a97914c10f7dd6499f2bca357a526904af49dfa114f384b9cf201",
+        "linked_sha256": "ccc9207b890eb26cddb2f291137e628c4c4676227abb8e12e550d837bda85e47",
+        "target_object_sha256": "d2d41ca66fe7aa7f15bdab5862b50f9628a10c9f21fd21c5837b98d03ef9b672",
+        "diff_object_sha256": "035d59ca5d82e5e364ed4332bd9eb8548100eb6c3af003b783fb3dae25c2b594",
+        "diff_sha256": "e28ed033897bafb596274c3d2025f117dbd878f749c32433220d23a4895da52c"
+      },
+      {
+        "id": "compare_toilet_init_repository",
+        "functions": [
+          {
+            "name": "TLT_Load_InitRepository__Fv",
+            "address": "0x801aadf4",
+            "size": 504,
+            "binding": 0,
+            "compiled_address": "0x801aadf4",
+            "compiled_size": 504,
+            "target_sha256": "a814fb3f0affaca0e6630351e1b45dc1c87d79b53a796de790a5f31d4a32599c",
+            "compiled_sha256": "ebb613e91d00e27acc1291d1d128fdc95ec943fa3871544a49698d83686f09ce",
+            "differing_bytes": 32,
+            "status": "partial",
+            "objdiff_percent": 94.77778,
+            "fuzzy_match_percent": 94.77778
+          }
+        ],
+        "object_sha256": "ef7316e4f59802eeaf0e26780272356cefecd9674029f918833ddc5716428b1b",
+        "linked_sha256": "3fe3488e3c25b4e8f27f95535fc0de4c1d04bb69e24d50e07accaca5ff632620",
+        "target_object_sha256": "9a4743e79b02962ab68666f79e869b77ed2970c7cad0430bb875d2a261b36d5a",
+        "diff_object_sha256": "7ff8e48f417ee6d80049d6fb726f1174f0d5d1cf067d337182aa5ac2e8345b2f",
+        "diff_sha256": "7b060afee2b1d45ac0fb9533c7bdd609f3019e52d833d83af58cc8a876219465"
+      },
+      {
+        "id": "compare_toilet_find_value",
+        "functions": [
+          {
+            "name": "TLT_FindNextResourceByTypeAndVal__F13TLTResourceIDiiP24LevelFileContentsStruct_",
+            "address": "0x801a96fc",
+            "size": 104,
+            "binding": 1,
+            "compiled_address": "0x801a96fc",
+            "compiled_size": 104,
+            "target_sha256": "566bf2e7fe72d82b1f74da0f3bff6946ed38a48e43ccac6d232b29e61cf30e7e",
+            "compiled_sha256": "d7485450bbb2438ce8ceae6bb8a6eef991cc263bda7856b5dbf55420658726a6",
+            "differing_bytes": 7,
+            "status": "partial",
+            "objdiff_percent": 98.84615,
+            "fuzzy_match_percent": 98.84615
+          }
+        ],
+        "object_sha256": "0ff3e48c9b464cc0ec436c1749bdc8dd2614bb00d367326f9c6b49f194b48d2e",
+        "linked_sha256": "13b59639b656e54aee23fef504da72e4aff6690a07cd74e21e169055a5e0e891",
+        "target_object_sha256": "2189186cce1496b4320bdb16f53faa6c96f309487879da7eb91081e726410507",
+        "diff_object_sha256": "5661df3853259eda869f6a716fe506add89d41fb897ee58b2ca4c201a8c7254c",
+        "diff_sha256": "e2a23c62c85cdfc0f8057123dfd2caa278979bf727183b1ff82cd18b71c2d988"
       }
     ]
   },
@@ -13763,14 +13887,14 @@
   "dol_sha1": "6abed07aefb9be8cb2cd3c4e0fa53a1fde8db04d",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1405732,
+    "matching_code_bytes": 1408408,
     "total_executable_code_bytes": 2492032,
-    "percent": 56.40906697827315,
+    "percent": 56.51644922697622,
     "categories": {
-      "reconstructed_game": 1012616,
+      "reconstructed_game": 1015292,
       "restored_library": 393116
     },
-    "matching_functions": 7457
+    "matching_functions": 7475
   },
   "input_sha256": {
     "config/GR8E69/AX.json": "24ff5b9f21cad950ae286f1789b084b0c66a95faa490b40bcf692a96c0f4328b",
@@ -14451,8 +14575,12 @@
     "config/GR8E69/comparisons/sound_stream_fade.json": "7cb4054b727e80d65edf0e7edb01a9eb6fdc1594f820213174c5474eba177938",
     "config/GR8E69/comparisons/sphere_visibility.json": "2293c09db6d2ed5ef7b02055a6ae53de114dc74a2e9d1c26c35e5ae332c2367e",
     "config/GR8E69/comparisons/thrown_bullet_commit.json": "5fbd1600a50b8e5e43e5b699dab2b0a975a23afe9beb36ce13c250c837f27e66",
+    "config/GR8E69/comparisons/toilet_find.json": "4897eeebb4dce8304865cd2d6b43fefea83716efc0ce0dfbbbaef4c2788b4368",
+    "config/GR8E69/comparisons/toilet_find_mvd.json": "3332a9e1ed4c47e467df4996ef1f7f71f0f2974ac22f75bfaa74c872886e14a8",
+    "config/GR8E69/comparisons/toilet_find_value.json": "06555063d93d01c8ed9d1190ea86826b06397bb4b3917aa0616512cf68e38798",
+    "config/GR8E69/comparisons/toilet_init_repository.json": "5bc629b9128c67002d0ebd266c3a38878f1f166f0b4c92793829294fb2b6b821",
     "config/GR8E69/comparisons/triangle_nearest.json": "1db65edb247e6e751b7dbe2d2e1d1945077ce757d9eaf20f4c8353f3b1eb8c51",
-    "config/GR8E69/comparisons.json": "4ffa55dbc4a04158e9d028857713f038fd39ac2ab5964e113c0f84bb457afd33",
+    "config/GR8E69/comparisons.json": "0e3f8bf82e480cabaf4f658ecffa646c5bd3314bd0f7a499c0d40ea87a55a646",
     "config/GR8E69/compartment_draw_enabled.json": "730b38a0998449f373a9662e21aca81719a2c97d3343655dd4bdbf108cf66b4e",
     "config/GR8E69/compartment_init.json": "c81d407c5a80e7637234adc8c653bb20d536159d7c6b2a164ec1cc43f40f1a7c",
     "config/GR8E69/compartment_instance_loaders.json": "823865f150f0812ae043dcb98a095dea11de008524e96be32931e73f394fa31c",
@@ -14955,7 +15083,7 @@
     "config/GR8E69/game_glare_static.json": "a7e30bb094c380ab94e99c596dc6f9513f2f2ffc3a0afa22a574cdf0c2b280d0",
     "config/GR8E69/game_locale.json": "660eadd84d9e49632c2a42595aef8ca6d557b198b51bef3d3a3bba9558e4514e",
     "config/GR8E69/game_sprite_stq.json": "c5facf20723a5853e16dfc0e1565a2aa3dd13f4481d0fdb344d87f2869c4b2e1",
-    "config/GR8E69/game_sys_memory_dwi.json": "af6b28229efc2adad9f987e767f2772ebe56093b9e8dedd5cc5b55c6da45b0e6",
+    "config/GR8E69/game_sys_memory_dwi.json": "9af4c282379bc213c404e1a5ce18716b4bba9397871a60e5a7e81f32c2f700a4",
     "config/GR8E69/gamesettings_activatecheatnamed_beatthelevel.json": "d2ed6ab790652c9734686b7676bd44d302055843906ad37f619f5cbfa03d56f7",
     "config/GR8E69/gamesettings_activatecheatnamed_hugearms.json": "1a5212cff62406bb097fded87a75d7cc51c850d33df8d4ca1e9da23d6c1ee059",
     "config/GR8E69/gamesettings_add_mpplayerkilled.json": "76df0d64ecbc985b50abb3e29969e0cd7c77822bf76de5dcf06e4d4745199fb6",
@@ -15534,7 +15662,7 @@
     "config/GR8E69/popup_message_dtor.json": "ad615c2d02ccd9d8fdee2dcbab40f5598d04222fc26509841431b89f6c5c011b",
     "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
     "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
-    "config/GR8E69/project.json": "891617a0d61788a1ab6bcf5c6f4faacae459dc2b8ec423f154244d69e0530419",
+    "config/GR8E69/project.json": "93a85988b3000ab4a09787c49c74755b0b2e3c86bccf626cea008b3b9c7eb219",
     "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
     "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
     "config/GR8E69/projectile_collision_id.json": "f5218fa896d09cc78c143f20c86bf74f21af1c0b47093737d74acd284b8c5bf5",
@@ -15593,6 +15721,7 @@
     "config/GR8E69/rcmpbase_frames.json": "7eb4ae5ee63989beb2efde76b17b9df632f9bfc0468991863024185d97fb480e",
     "config/GR8E69/rtc_a.json": "58b96c5751d8582fbe56c80a3b59f768803066e64cb987a784672bc856542275",
     "config/GR8E69/rtc_b.json": "915642aa662dc6ad4778b05f8af129943a6210010eede8db307450709dc768bd",
+    "config/GR8E69/rtc_lookup.json": "0955deb1daecbe1d5f8463a042972d5f77a9f23a32cb3c90cdfef4dce15c53b7",
     "config/GR8E69/savepopup_background.json": "fdae50b3376a4c38381cd65403ae40708c52595acb712678fc8ac1d564165c2a",
     "config/GR8E69/savepopup_callbacks.json": "83080d4776470690dcfa2635180d6d3000e4b7fae81a883f405365dd7bb3abb2",
     "config/GR8E69/savepopup_events.json": "2bf9842933e0c85d65c7e83fec3f35848ecea82dda221bcc542689b9f5d5c191",
@@ -16726,13 +16855,22 @@
     "config/GR8E69/toilet_compartment.json": "30512feb5d11d0305cd1c0d402890f3996e4481641ec26f089e4b21c1795b806",
     "config/GR8E69/toilet_ext.json": "91f2b9702ddfa82fc54db453a5b80abccfb18d0a26c24266a7655e00b5eeb89c",
     "config/GR8E69/toilet_init.json": "c60d5531a57452af49cfc6aded5f61112c2364c9f498bcae1e25fedbdc0e64f9",
+    "config/GR8E69/toilet_init_compartment.json": "4dc20212fb98adede524dc7521dcd670d4decf01d12e1880908e2ece6e912d47",
+    "config/GR8E69/toilet_insert.json": "415e4f1e1739e65155b916fe57c452569eac08c715a84b1465048d4aa30af316",
+    "config/GR8E69/toilet_insert_mvd.json": "774502af7de384fc2e125b7033e439290f649ac8c3d4bcb84d7c6f2fba477b13",
+    "config/GR8E69/toilet_load_animation.json": "569a963e773d6519856d62494b3e941ee0c41da86a9d60efadfa50df4c6c29e0",
+    "config/GR8E69/toilet_load_end.json": "152051ff4e5b015531ba7f38bcaa37debcb08e83ef654965ab3745284ea28d43",
     "config/GR8E69/toilet_load_level.json": "dd93118f89a85da5638474531a91f7440823835d594b7978e60488e66f10ee94",
     "config/GR8E69/toilet_load_pause.json": "11bdefd924fe5edeeba9b1c45e6dcdb7f1527e189abc7b84c7f7bc0e68808f85",
     "config/GR8E69/toilet_load_states.json": "6754820f5da78371285bb671db1f062504326abf2580b14ed2ece463e8e24ff9",
     "config/GR8E69/toilet_lookup.json": "40fbdcc55b300118939e724aa2454f9279186a895cf0ef1df626c76ae0e2a24f",
     "config/GR8E69/toilet_mvd.json": "a2624afbdf307ed9316122f58daefeaab035717199f4edf88d7548f6c9a0147e",
+    "config/GR8E69/toilet_normal.json": "a189f10d3d8ce3cd7589db4e9211a132193de6cc24742da9cb58d6e5f57e09c6",
     "config/GR8E69/toilet_ready.json": "4f11e7a0cea5701e57394dea8efb10e943225bb98160c5b9e604e74dfe8cfcc9",
+    "config/GR8E69/toilet_relocation.json": "b4de71e473535b67773e013862c61e1da79880754884c52791f52d7e2b668b49",
     "config/GR8E69/toilet_shutdown.json": "3b280217238f6167080f1bfbec3772fe42cb1b33c2b1a89c710ea4e87bebf454",
+    "config/GR8E69/toilet_startup.json": "cad7bd7c38512517b987cec13cbb03f46f44f9c5a142c2438a6dea560e32ce14",
+    "config/GR8E69/toilet_system.json": "8325bb32effa14420de007fa595c97f0cc5e21e82e8bb9283ddca09aaba9877a",
     "config/GR8E69/trigger_base_name.json": "720744b136f7bb7ac5c28e8625176cd5bcbf30d91d1d9b25b98d52aaf8a14bb9",
     "config/GR8E69/trigger_class_queries.json": "04f920434d465df34440d49bc465c126e67d17658789ebd75ad202457be41b17",
     "config/GR8E69/trigger_clear_machine_guns.json": "7d85e192fd50b647ac560e95dc0c8e35ad1eb48c3d0072dcc439779fae8c0136",
@@ -17210,7 +17348,7 @@
     "include/game/TevStage.h": "47aaf3de5425dace0c30e2852896a9494f78ab4a4dcaad6be03d4aa4204d7466",
     "include/game/TevStageInlines.h": "03b19716c4d88b4eb2f3c74cdf2040ca0bb6c43e842d1eefc2c8bd148a278645",
     "include/game/Thrown.h": "62c70dfcb9ad0243eba5bdf633073bb2563d3fe2b4da6bdcae42452c547912db",
-    "include/game/Toilet.h": "6c2af65f77e0509cbcdc2b1955f0bacf23110cc840f93775ab933eb5f0f12d63",
+    "include/game/Toilet.h": "ed7dbae7190d3b2e25c80e372741fca6480d34c3be248c2c50cbdee776836d2c",
     "include/game/TriggerObject.h": "73e70d537a184c92ad5f8f0e10b773f5efe3306ce871a82852a3c41398f7418b",
     "include/game/VideoDriver.h": "dd21c14b75db031804f4dfd4afd30fcaf14e5211ed4c37079e3f6ff3e19ee668",
     "include/game/VolFrustum.h": "1578f0cdde5caf5f5f2640af9f68493e2a7cdd620962447c42a1bc241c9a6d0a",
@@ -18570,6 +18708,7 @@
     "src/game/mohlua_queries.cpp": "35a5e45c34b5cee6f1c22ed0ad42a5afd375957efb0b617d4d9b95d0b96064b8",
     "src/game/rtc_a.cpp": "d9e3685177a72199f1ac8856e4c91f6cea36b380183026e0086b9768eccf0d20",
     "src/game/rtc_b.cpp": "6e20861f9cade38aae290ff193781e71ba7739aa26a9d26f57fe1ea0420c4965",
+    "src/game/rtc_lookup.cpp": "75531a75cdf95dd005c01926638d829af86b244e90b9b43f029b1c33fbb4d070",
     "src/game/screen_init.cpp": "e0b48e8fa9140cb37b4791db75e8676370f877f67c8a9fe3b33c65350173e00d",
     "src/game/screen_setclear.cpp": "d1db021539edc57bb1519e4596aab8d380728cc7d63785d3446a80d48edfd416",
     "src/game/screen_tail.cpp": "f1a0401e50a6b75d185547ab60bcf96e3a4b68e64ef64a96c5cb4b579d3922ad",
@@ -18585,20 +18724,33 @@
     "src/game/sprite_stq.cpp": "187a75d079ce00d296bf09ff24258484d52c4372a06c922d655a2c7488032a09",
     "src/game/string_80277f18.cpp": "b6c79191f3a19d54855216cdbc6cf512f4fa474cc60d95837b45a4acec64016c",
     "src/game/surfacetype.cpp": "88645588850e3802162963971edbe8af8607679de8260f145fa4e8c30fb03399",
-    "src/game/sys_memory_dwi.cpp": "734d54b445abd8a9172e15bf85b8613c97a4b5f5ef97d730495ce2ae097eb9b2",
+    "src/game/sys_memory_dwi.cpp": "31ba4ea4a13cac5b6efc4aaef0e7ca27200951ed05738dc4946bb1223fa859d5",
     "src/game/thread.cpp": "12504beb69732fda1bfb8b88c3e1e6d0e9e7b3349f800bfd3e72e2bd4a42c9f1",
     "src/game/toilet_async.cpp": "7da9cce1c7a779eec8ee902b8669beed1c75965125d60eeca14a42131f5f6e53",
-    "src/game/toilet_big.cpp": "f21188f2ea40f582aa9492ba44e35e9da1d5bedee6ffefbc827c9627aceb2b18",
+    "src/game/toilet_big.cpp": "c18fffcd3004e50ceab944d2a4fee28d140394e83af1ef5eb64ca3dd8e0ab184",
     "src/game/toilet_compartment.cpp": "abd974c8962100fbdf12c35438078bf0a3a798a5c78cc150eaf6fa0757200bf0",
     "src/game/toilet_ext.cpp": "51b729995075201887057e97a15a66f3b2b9c65f4afc0bd73804944d1c86deda",
+    "src/game/toilet_find.cpp": "499e948a8261f0fd679a460a8437bc7e25c4d830d1e4d2d2afd0a754e76f3c83",
+    "src/game/toilet_find_mvd.cpp": "8e748b2abdfca4548da2c828c667525f1a4a2f60ab8e459d1e74f1f18d7ea930",
+    "src/game/toilet_find_value.cpp": "2d1378c205ad08357864fb79a80d3358ccf096a6933d462f78883a0de0ebd986",
     "src/game/toilet_init.cpp": "8e5911d3896f6a38f5d5d9b57a2a4e0fea1556ac65ca38b301d41b04ddf580a6",
-    "src/game/toilet_load_level.cpp": "f5679efb7f73b2a66d7c4ddc3ce5e90e1010a480360f1e75816bf8e7f219ff49",
+    "src/game/toilet_init_compartment.cpp": "786db175cdcee7cbaf33c4987f105e99cf7452b51422dd9b68219cb90624413b",
+    "src/game/toilet_init_repository.cpp": "b557b528cd8a1ee9d57f45764fd0de7be987c9fff0a34a43a7332869c15336c4",
+    "src/game/toilet_insert.cpp": "dbab3e4f28ce463c2e3419c5425dd74fe4af2b718d12c17fccf5b8139e8e3895",
+    "src/game/toilet_insert_mvd.cpp": "5f9a06cf5895a42717272b8733f6461a35db501ccc22c888c1e0d219ce3c4848",
+    "src/game/toilet_load_animation.cpp": "3d84b91ede900c70c2a54effa79d4dc940e5d55a77c05dfd788b11f8db0f5246",
+    "src/game/toilet_load_end.cpp": "0c087d89c6c05fab8b5c00346be64f1b80388ddd11800f2ffd45ef1086211f58",
+    "src/game/toilet_load_level.cpp": "21eaa80ddd159e5b5200b00c7434283db9034d151465119ee03841cf7ed980e1",
     "src/game/toilet_load_pause.cpp": "c00e276c08ef6f689aa5c35f93c95ed8f4b15763edcfa8674eff7d608872c8d4",
     "src/game/toilet_load_states.cpp": "e53097832b43c63afb4b9fbacd90dc612ffc23fcb69a6fa083c28f0bf73b9fcd",
-    "src/game/toilet_lookup.cpp": "873127e47497820facd9ea3b37b8313365c5e03f9165216d46dc28850014027f",
+    "src/game/toilet_lookup.cpp": "57a8352c8044912d9ac9651e8ac435195315ca674bf04ce13b2354d47720dc59",
     "src/game/toilet_mvd.cpp": "98bc3db6dddbb91b1816ddd44465dfd6e371699967780423226b5867a91a5691",
+    "src/game/toilet_normal.cpp": "916569f046a34b86b0627258e84cb31278f608f3673d4e881316b8213c91145e",
     "src/game/toilet_ready.cpp": "be118f233cf670737ae40a0a4bdcb3d960654cbd62c87da06c0331070f97f931",
+    "src/game/toilet_relocation.cpp": "9bd24fcc2d64404da3cd4737eaa0c398f70c5f31b621fd4322c8c354394746df",
     "src/game/toilet_shutdown.cpp": "6eb4e5d7e6b80967088b32d956b4db9e356e37c7675006446fbcf98fa23375f0",
+    "src/game/toilet_startup.cpp": "995e9ee9cee8b82cc9f40b641e04839376d0a9a2630c497d0467301fad08096d",
+    "src/game/toilet_system.cpp": "b13e52c1ad45fe24db00fd59fc856f10ef68c74a09cfcbf00f8e32094d4f1d45",
     "src/geometry/animated_volume_head.cpp": "23df314f9ced954f09dc466dd40c5733f234b699a9f5fb655a3c2e12ae551ba4",
     "src/geometry/animated_volume_tests.cpp": "f840db7fa1a281f301e273992e262605cdd17e463498259772e58a6746b88724",
     "src/geometry/box_box_axis.cpp": "3390c4096bc0b6ac3cf4626f56d5eadd2dc53c3064b7ff1f8f7cfd95737e0076",
@@ -66672,8 +66824,8 @@
     {
       "id": "game_sys_memory_dwi",
       "category": "reconstructed_game",
-      "functions": 10,
-      "code_bytes": 864,
+      "functions": 12,
+      "code_bytes": 1348,
       "compiler_family": "ProDG",
       "compiler_version": "3.8.1",
       "compiler_flags": [
@@ -66684,8 +66836,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "a170e8c07e612b1115c23641b7d8999ae0a5f68670824887483e41b6c19e5ee7",
-      "linked_sha256": "80ad425f5a12b4ff7c8f4bd97cd4a72c6ae00bb2fe5916afe2b57e212960c0d1"
+      "object_sha256": "6eeff12bfafb7979eacf65463b9a0bbf1852bf139b159660535070a8c321c58f",
+      "linked_sha256": "72dbc2f1a06a60f170b07f21f15d914c2bb65520814cbdbfc1ba29936c37626d"
     },
     {
       "id": "scene_StaticFactoryMeshData",
@@ -67858,8 +68010,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "03283e4110ec97581181a9e06d63cb0f5db1a420cb59a46408f6b33978dfe897",
-      "linked_sha256": "a81a6a84071d3bed34a9c55411fbf31d52afd029fb0680799e3c0c13168d2728"
+      "object_sha256": "1d658e8a32cbb39832178581d788750ce1cd549d19f4b9ada570edeabd1922de",
+      "linked_sha256": "fcc1453084f22559369a10c5a2e332ca56c1f68605c817a81a203c19800b4f48"
     },
     {
       "id": "meshparticle_init",
@@ -74229,6 +74381,186 @@
       "discarded_functions": [],
       "object_sha256": "c3ee54c046c797dd57864ef2abfceab67e5924478d39fc57a97ceae30cfcedc2",
       "linked_sha256": "bf03d4853709d9f7bcbdf4eed0fbd6a8595d6b3c676890e9aa6deed2b48e4b11"
+    },
+    {
+      "id": "toilet_startup",
+      "category": "reconstructed_game",
+      "functions": 2,
+      "code_bytes": 108,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "220df833d4c4a8729ee3eca73ae1bd87f65184be3813860bf4360c976c61d7d2",
+      "linked_sha256": "4c69f5d249f433900a29032f34b20e0e7e76fbf512bc2aa59d358d62b5beeb7b"
+    },
+    {
+      "id": "toilet_system",
+      "category": "reconstructed_game",
+      "functions": 5,
+      "code_bytes": 1128,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "a0dbe50e32f7014b8c97d8be06fbcc018f010e93b5052ea580ac35c33131b51a",
+      "linked_sha256": "fd967769457ffd8eed44d5818e6bdc0192b0d914c5a4caa848a6290193e851ef"
+    },
+    {
+      "id": "toilet_normal",
+      "category": "reconstructed_game",
+      "functions": 2,
+      "code_bytes": 232,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "4c7ddcf9155715f9763d4d68bd7cedd961368c1faa9628c888bafc18520b6bef",
+      "linked_sha256": "7eeb113de48e8cf20428d1e30b8f56395d3f8e8957df7d59a04643ff20fbc9df"
+    },
+    {
+      "id": "toilet_relocation",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 52,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "27a36fa6911bb0355cc77a025507155f2fb17d716de3e2dd4946fb696c519ad4",
+      "linked_sha256": "b426873c609ae8e0c321831607fabf6043cab8ea8918f75ab6a92e5599f4f55e"
+    },
+    {
+      "id": "rtc_lookup",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 172,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "8a007081617db170f43f72f412410dd3e77d6fa75394d61ddf1c46c398b20157",
+      "linked_sha256": "be688545bb2f092279cd600877ab6d597131141bb6b34273974626e0f6491067"
+    },
+    {
+      "id": "toilet_init_compartment",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 144,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "c1c691d9a25b50b9a7de246bdec09a3908720f8c10ae86647fb8c3a79135b6f7",
+      "linked_sha256": "5dca83f18d60ac0552671ae170ee3b2ef2cd81a7671f1195d2319a864be1cb8a"
+    },
+    {
+      "id": "toilet_load_animation",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 92,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "ebffd24effb3f3a220d82747710d81fafa4d6fc349766534a2c586914a6a3879",
+      "linked_sha256": "5f466e796effbd232241cdc8ec5ec583f482f4719408238765b3324a2ea70f7b"
+    },
+    {
+      "id": "toilet_insert",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 128,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "ba03e71091d903e938a32f4ad25a4c8fce8b3d32be53ad4bffe3499d7431f6f7",
+      "linked_sha256": "f50ba3c4f83375a7b618d3021feaab4f37d365d173767a83bb1777ae76cdf2b7"
+    },
+    {
+      "id": "toilet_insert_mvd",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 128,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "b180abf98d9cdb42cea8c5511141ab28b21bbc03c41e16c9ee2dd086c13bdc39",
+      "linked_sha256": "3e360de29b910e4daaf58af5948355f9f29be4bddb75b85bb8fa8bc3434bdca5"
+    },
+    {
+      "id": "toilet_load_end",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 8,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "12ac2166637ef2e8834ca29b21fdc4fa552be760f1def41b3d301948dc279238",
+      "linked_sha256": "da4ef0ff75f975940b37c2d7dd8641eb384767a28ad28113dd2eca48004de9e9"
     }
   ],
   "code_map": {
@@ -75756,18 +76088,6 @@
             "size": 104,
             "kind": "function",
             "name": "DeleteDrawContext__C11CScreenEAGLP12CDrawContext",
-            "evidence": "unknown-file"
-          }
-        ]
-      },
-      {
-        "name": "Unknown file/.text @ 8005cfdc",
-        "ranges": [
-          {
-            "address": "0x8005cfdc",
-            "size": 172,
-            "kind": "function",
-            "name": "GetRelocationTable__C8CRtcFileR15RelocationTable",
             "evidence": "unknown-file"
           }
         ]
@@ -87516,71 +87836,6 @@
         ]
       },
       {
-        "name": "Unmatched files/sys_memory.cpp [local symbols only]",
-        "file_record": 337,
-        "file_name": "sys_memory.cpp",
-        "ranges": [
-          {
-            "address": "0x801a83cc",
-            "size": 280,
-            "kind": "function",
-            "name": "allocSmall__FPCcii",
-            "evidence": "local-file-symbol"
-          },
-          {
-            "address": "0x801a84e4",
-            "size": 204,
-            "kind": "function",
-            "name": "freeSmall__FPv",
-            "evidence": "local-file-symbol"
-          }
-        ],
-        "marker_interval": [
-          "0x801a83cc",
-          "0x801a89d0"
-        ]
-      },
-      {
-        "name": "Unknown file/.text @ 801a8eb8",
-        "ranges": [
-          {
-            "address": "0x801a8eb8",
-            "size": 196,
-            "kind": "function",
-            "name": "__6Toilet",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x801a8f7c",
-            "size": 16,
-            "kind": "function",
-            "name": "TLT_LoadFileNormal_UnLock__Fv",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x801a8f8c",
-            "size": 4,
-            "kind": "function",
-            "name": "TLT_Async_StartSystem__Fv",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x801a8f90",
-            "size": 276,
-            "kind": "function",
-            "name": "TLT_Async_LoadSystem__Fv",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x801a90a4",
-            "size": 636,
-            "kind": "function",
-            "name": "TLT_InitLang__Fv",
-            "evidence": "unknown-file"
-          }
-        ]
-      },
-      {
         "name": "Unknown file/.text @ 801a96fc",
         "ranges": [
           {
@@ -87588,25 +87843,6 @@
             "size": 104,
             "kind": "function",
             "name": "TLT_FindNextResourceByTypeAndVal__F13TLTResourceIDiiP24LevelFileContentsStruct_",
-            "evidence": "unknown-file"
-          }
-        ]
-      },
-      {
-        "name": "Unknown file/.text @ 801a9ab0",
-        "ranges": [
-          {
-            "address": "0x801a9ab0",
-            "size": 12,
-            "kind": "function",
-            "name": "TLT_ForceLoadFileNormalLocked__Fb",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x801a9abc",
-            "size": 220,
-            "kind": "function",
-            "name": "TLT_LoadFileNormal__FPCcPii",
             "evidence": "unknown-file"
           }
         ]
@@ -87620,13 +87856,6 @@
             "kind": "function",
             "name": "TLT_IsFileInRepository__FPc",
             "evidence": "unknown-file"
-          },
-          {
-            "address": "0x801a9dbc",
-            "size": 128,
-            "kind": "function",
-            "name": "TLT_InsertFileInRepository__FPc",
-            "evidence": "unknown-file"
           }
         ]
       },
@@ -87638,32 +87867,6 @@
             "size": 216,
             "kind": "function",
             "name": "TLT_IsFileInMVDRepository__FPc",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x801a9fa0",
-            "size": 128,
-            "kind": "function",
-            "name": "TLT_InsertFileInMVDRepository__FPc",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x801aa020",
-            "size": 52,
-            "kind": "function",
-            "name": "TLT_GetRelocationTable__Fi",
-            "evidence": "unknown-file"
-          }
-        ]
-      },
-      {
-        "name": "Unknown file/.text @ 801aa264",
-        "ranges": [
-          {
-            "address": "0x801aa264",
-            "size": 144,
-            "kind": "function",
-            "name": "TLT_InitCompartment__Fv",
             "evidence": "unknown-file"
           }
         ]
@@ -87681,38 +87884,10 @@
             "evidence": "local-file-symbol"
           },
           {
-            "address": "0x801aa5a0",
-            "size": 92,
-            "kind": "function",
-            "name": "TLT_Load_StartAnimation__Fv",
-            "evidence": "local-file-symbol"
-          },
-          {
             "address": "0x801aadf4",
             "size": 504,
             "kind": "function",
             "name": "TLT_Load_InitRepository__Fv",
-            "evidence": "local-file-symbol"
-          },
-          {
-            "address": "0x801aafec",
-            "size": 8,
-            "kind": "function",
-            "name": "TLT_Load_End__Fv",
-            "evidence": "local-file-symbol"
-          },
-          {
-            "address": "0x801aaff4",
-            "size": 64,
-            "kind": "function",
-            "name": "__static_initialization_and_destruction_0",
-            "evidence": "local-file-symbol"
-          },
-          {
-            "address": "0x801ab034",
-            "size": 44,
-            "kind": "function",
-            "name": "_GLOBAL_.I.g_ToiletLoadStates",
             "evidence": "local-file-symbol"
           }
         ]

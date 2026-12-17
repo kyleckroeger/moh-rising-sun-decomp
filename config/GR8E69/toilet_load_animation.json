@@ -1,0 +1,52 @@
+{
+  "id": "toilet_load_animation",
+  "source": "src/game/toilet_load_animation.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801aa5a0",
+      "size": 92
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b7bb4",
+      "size": 20,
+      "shared_from": "toilet_load_level"
+    }
+  ],
+  "functions": [
+    {
+      "name": "TLT_Load_StartAnimation__Fv",
+      "address": "0x801aa5a0",
+      "size": 92,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "g_toilet": "0x803f5360",
+    "szTLT_AnimationBankFileName": "0x802c7e44",
+    "sprintf": "0x80263a3c",
+    "TLT_LoadFile_Async_Start__FPCci": "0x801a9464"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "toilet.cpp",
+  "original_file_index": 2188,
+  "local_externals": [
+    "szTLT_AnimationBankFileName"
+  ]
+}

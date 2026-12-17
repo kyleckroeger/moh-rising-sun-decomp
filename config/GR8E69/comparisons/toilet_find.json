@@ -1,0 +1,34 @@
+{
+  "id": "compare_toilet_find",
+  "source": "src/game/toilet_find.cpp",
+  "category": "reconstructed_game",
+  "profile_from": "toilet_system.json",
+  "evidence": "docs/Loading.md#file-repository-comparisons",
+  "strip_unused": false,
+  "comparison_functions": [
+    "TLT_IsFileInRepository__FPc"
+  ],
+  "context_units": [],
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801a9ce4",
+      "size": 216
+    }
+  ],
+  "functions": [
+    {
+      "name": "TLT_IsFileInRepository__FPc",
+      "address": "0x801a9ce4",
+      "size": 216,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_toilet": "0x803f5360"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "toilet.cpp",
+  "original_file_index": 2188
+}

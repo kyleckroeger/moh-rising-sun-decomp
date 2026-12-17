@@ -2774,7 +2774,17 @@
     "mainloop_world.json",
     "mainloop_shutdown.json",
     "mainloop_wait_screen.json",
-    "mainloop_timer.json"
+    "mainloop_timer.json",
+    "toilet_startup.json",
+    "toilet_system.json",
+    "toilet_normal.json",
+    "toilet_relocation.json",
+    "rtc_lookup.json",
+    "toilet_init_compartment.json",
+    "toilet_load_animation.json",
+    "toilet_insert.json",
+    "toilet_insert_mvd.json",
+    "toilet_load_end.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

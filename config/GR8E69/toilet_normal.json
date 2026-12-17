@@ -1,0 +1,60 @@
+{
+  "id": "toilet_normal",
+  "source": "src/game/toilet_normal.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801a9ab0",
+      "size": 232
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b7b88",
+      "size": 40
+    }
+  ],
+  "functions": [
+    {
+      "name": "TLT_ForceLoadFileNormalLocked__Fb",
+      "address": "0x801a9ab0",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "TLT_LoadFileNormal__FPCcPii",
+      "address": "0x801a9abc",
+      "size": 220,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "s_ignoreLoadFileNormalLocked": "0x802c7e50",
+    "g_toilet": "0x803f5360",
+    "DebugMsg__FPCce": "0x80279094",
+    "strchr": "0x80266918",
+    "sprintf": "0x80263a3c",
+    "FILE_sizez": "0x8020b584",
+    "FILE_loadz": "0x8020b680"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "toilet.cpp",
+  "original_file_index": 2188,
+  "local_externals": [
+    "s_ignoreLoadFileNormalLocked"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "toilet_relocation",
+  "source": "src/game/toilet_relocation.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801aa020",
+      "size": 52
+    }
+  ],
+  "functions": [
+    {
+      "name": "TLT_GetRelocationTable__Fi",
+      "address": "0x801aa020",
+      "size": 52,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_toilet": "0x803f5360",
+    "GetRelocationTable__C8CRtcFileR15RelocationTable": "0x8005cfdc"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "toilet.cpp",
+  "original_file_index": 2188
+}

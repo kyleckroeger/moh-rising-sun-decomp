@@ -18,8 +18,8 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x801a85b0",
-      "size": 864
+      "address": "0x801a83cc",
+      "size": 1348
     },
     {
       "name": ".rodata",
@@ -28,6 +28,18 @@
     }
   ],
   "functions": [
+    {
+      "name": "allocSmall__FPCcii",
+      "address": "0x801a83cc",
+      "size": 280,
+      "binding": 0
+    },
+    {
+      "name": "freeSmall__FPv",
+      "address": "0x801a84e4",
+      "size": 204,
+      "binding": 0
+    },
     {
       "name": "sizeSmall__FPv",
       "address": "0x801a85b0",
@@ -90,26 +102,23 @@
     }
   ],
   "externals": {
-    "MEM_allocalign": "0x8020d224",
-    "MEM_free": "0x8020d2a8",
-    "MEM_size": "0x8020d7c4",
-    "allocSmall__FPCcii": "0x801a83cc",
-    "freeSmall__FPv": "0x801a84e4",
-    "g_bMemInitialized": "0x802c7dc4",
-    "g_classid": "0x802c7dc8",
-    "g_memLabel": "0x802c7dc0",
+    "g_maxSmallSize": "0x802cc028",
     "g_numSmallPools": "0x802cc024",
     "g_smallPool": "0x803f557c",
+    "MEM_size": "0x8020d7c4",
+    "g_classid": "0x802c7dc8",
+    "g_memLabel": "0x802c7dc0",
+    "g_bMemInitialized": "0x802c7dc4",
     "mallocinit": "0x801acddc",
-    "memcpy": "0x802665e8",
+    "MEM_allocalign": "0x8020d224",
+    "printf": "0x8026374c",
     "memset": "0x80266778",
-    "printf": "0x8026374c"
+    "memcpy": "0x802665e8",
+    "MEM_free": "0x8020d2a8"
   },
   "local_externals": [
-    "allocSmall__FPCcii",
-    "freeSmall__FPv",
-    "g_bMemInitialized",
-    "g_classid"
+    "g_classid",
+    "g_bMemInitialized"
   ],
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

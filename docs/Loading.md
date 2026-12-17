@@ -64,9 +64,30 @@ The game's loading and destructor path has not been exercised in Dolphin.
 
 ## Toilet
 
-`Toilet` is the game's file loader, with one global instance, `g_toilet`. The image records no
-name for its source file. `include/game/Toilet.h` holds a view of the class: names of the class,
-functions and global come from the symbol table, and member names are inferred from use.
+`Toilet` is the game's file loader, with one global instance, `g_toilet`.
+The file record at symbol index 2188 names `toilet.cpp`. It owns the load
+callbacks, filename pointers, lock override, prime list and startup functions.
+The class, functions and global are named by symbols. The fields in
+[`Toilet.h`](../include/game/Toilet.h) are inferred from use. Codex assisted
+the loader and allocator work from the pinned GameCube executable.
+
+The initializer registers a 408-byte loader in BSS. Its constructor zeros
+the two file tables, the four archive words at +0x184 and six filename pointers.
+The three stores at +0x138 through +0x140 address the global even though
+the constructor has a receiver. The archive uses placement construction to
+preserve the observed startup without an extra global destructor.
+`TLT_UnLoadLevelRelocationFile` explicitly releases the archive.
+The 20 callback pointers in `g_ToiletLoadStates` and the constructor entry are
+verified separately from the executable code. They earn no progress credit.
+
+The language setup builds six paths in order, covering prompt offsets,
+strings and aliases followed by the equivalent level files. It preserves a
+cached entry when its path is unchanged. A changed path releases the loaded
+buffer and the old name separately. System loading mounts the global and
+mission archives when their handles are zero. It skips entries with no
+name, a populated data pointer or the case-insensitive name `none`.
+`TLT_LoadFileNormal` warns when locked unless the override is set. It still
+loads the portion after the first colon and ORs 0x400 into the file flags.
 
 `TLT_CloseFile` returns without freeing when the pointer lies inside the level big file or either
 of the two other big-file buffers at `+0x120` and `+0x128`, and otherwise passes it to `DWI_free`.
@@ -79,20 +100,53 @@ file. A missing compartment big file or entry makes the size queries return -1.
 `TLT_Async_Load` runs one of 20 state functions from `g_ToiletLoadStates` and adds its result to
 the state. Its progress denominator is 21 for missions 2 through 4 and 22 for the others.
 
-The local symbols of the load states name the file `toilet.cpp`. The load states read the relocation file, the level big file, the pause big file, the animation
+The load states read the relocation file, the level big file, the pause big file, the animation
 bank and the optional MVD file through the asynchronous file calls. The animation bank and MVD are
 copied up to `VMStartLoc`; the bank then advances it by the size rounded past the next 32-byte
 boundary. `+0x194` indexes the sound banks while they load and also feeds the progress percentage.
 `TLT_Sound_GetCurrentAbk` returns null past the second bank. `TLT_Load_InitContent` checks version 2
 and checksum 0xa5658, then rebases the entries and name tables of resource types 0 and 4; the types'
-meanings are inferred. `TLT_Load_StartPause`, `TLT_Load_StartAnimation` and `TLT_Load_InitRepository`
-share strings with code outside these units and remain unreconstructed.
+meanings are inferred. `TLT_InitCompartment` and `TLT_Load_StartAnimation`
+emit the same 20-byte literal pool as `toilet_load_level`. All three outputs
+are checked at the same address. `TLT_Load_StartPause` still uses original
+code. Its format string occupies only the tail of the normal-load pool.
+The extension search walks the level big file with `BIG_locateentry` and
+compares each entry name's tail case-insensitively.
 
-Not reconstructed: the class constructor and language and system-file setup,
-`TLT_FindNextResourceByTypeAndVal` (6 differences, all parameter registers), and the two functions
-that use the file-local `s_ignoreLoadFileNormalLocked` (`TLT_ForceLoadFileNormalLocked`,
-`TLT_LoadFileNormal`), plus the repository functions after them. The extension search walks the
-level big file with `BIG_locateentry` and compares each entry name's tail case-insensitively.
+`CRtcFile::GetRelocationTable` uses the [existing STLport lower bound](GameContainers.md)
+over 12-byte records after the 24-byte archive header. The first word is a
+signed search key. The second is the pointer rebased by `Dearchive`. The
+third word is copied but its meaning is unknown. If the archive is absent
+the method returns before clearing the output. The wrapper supplies the key
+and returns the pointer without checking the success flag.
+
+### File repository comparisons
+
+The tables at +0x16c and +0x178 each contain a base pointer, capacity and
+used count. Insertion stores the file address as both key and value.
+Collisions advance by one eight-byte entry and wrap at the end. The two
+insertions link exactly. The following functions remain comparison-only.
+Run `python3 tools/comparisons.py` to reproduce the measurements.
+
+| Function | Bytes | Differing bytes | objdiff similarity |
+| --- | ---: | ---: | ---: |
+| `TLT_IsFileInRepository` | 216 | 8 | 99.259260% |
+| `TLT_IsFileInMVDRepository` | 216 | 8 | 99.259260% |
+| `TLT_Load_InitRepository` | 504 | 32 | 94.777780% |
+| `TLT_FindNextResourceByTypeAndVal` | 104 | 7 | 98.846150% |
+
+The two file lookups and value search differ in register choices. The value
+search starts with a null previous entry even when passed a non-null fourth
+argument. The initializer picks a prime at least one larger than the archive
+entry count, capped at the final list element. It sets empty keys to -1 and
+both outer sentinels to -2. Scheduling and register use around the first
+pair of sentinels and the MVD flag still differ.
+
+[`test_loader_runtime.py`](../tests/test_loader_runtime.py) compares isolated
+PowerPC runs for both tables, capacity boundaries, relocation keys, resource
+values, language changes, file loading and small-object pools. External
+file operations and allocation calls are stubbed. Disc I/O and the full
+game have not been exercised.
 
 ## Small-object pools and the DWI allocator
 
@@ -102,8 +156,11 @@ free bits, its element count, the free-word count, a used count and the element 
 `DWI_alloc` tries the pools for sizes up to `g_maxSmallSize` before `MEM_allocalign` with 64-byte
 alignment and fills the result with zero. Sizes above 256 add flag 0x100 unless the caller's flag
 0x80 is set; that bit is removed before the call. `DWI_realloc` copies the smaller of the two sizes.
-Verified: the code. Inferred: the member names and the flags' meanings. Not reconstructed:
-`allocSmall` and `freeSmall`.
+The member names and flag meanings are inferred. `allocSmall` checks the
+maximum size, scans eligible pools and clears the lowest free bit in the
+first available word. If a pool is full the search continues with the next
+eligible pool. `freeSmall` uses the half-open memory range, converts the pointer to
+an element index, restores its bit and decrements the used count.
 
 `BitBuffer` is a 2048-byte store written least significant bit first. The reader and writer are
 file statics; `Load` sign-extends results of 2 to 31 bits.
