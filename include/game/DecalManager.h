@@ -16,6 +16,7 @@ class CDecalManager : public ISceneNode {
     unsigned char sets[12];
     unsigned char unknown_4c[4];
     static CDecalManager *GetSingleton();
+    static void ResetSingleton();
     static void ClearDecals();
     static void Reset();
     static void AddBulletDecal(const CCollision &, bool);

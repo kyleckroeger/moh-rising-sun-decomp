@@ -17,7 +17,7 @@ public:
     virtual void SetCurrent();
     virtual void PureSlot2() = 0;
     virtual int Flip();
-    virtual void Wait();
+    virtual int Wait();
     virtual void SetClear(bool clear);
     virtual void SetClearColor(const CColor &color);
     virtual int GetClear() const;
@@ -31,6 +31,8 @@ public:
     int depthFormat;
     unsigned char unknown1c[0x64 - 0x1c];
 
+    static void ResetTimer();
+    static float m_sTickValue;
     static CScreen *m_spScreen;
     static unsigned int m_sWidth;
     static int m_sHeight;

@@ -3,7 +3,7 @@
 #define GAME_WORLD_OBJECT_H
 
 #include "SceneNode.h"
-// Method-only view of the world (compartment) object held by CScene at +0x18.
+// Scoped view of the world (compartment) object held by CScene at +0x18.
 class CExplosion;
 class IVolume;
 class CCompartment;
@@ -35,6 +35,7 @@ class CWorldObject {
     };
     CompartmentIterator BeginCompartments() { return CompartmentIterator(compartments.next); }
     CompartmentIterator EndCompartments() { return CompartmentIterator(&compartments); }
+    CWorldObject();
     void Acquire(const SAcquireSet &, bool, bool);
     void *Borrow(int &);
     void Return();
@@ -82,7 +83,10 @@ class CWorldObject {
     unsigned char unknown_74[0xd0 - 0x74];
     unsigned char worldVolumeStorage[0x130 - 0xd0]; // +0xd0; a CWorldVolume, returned for every volume type.
     unsigned int drawEnabled; // +0x130
-    unsigned char unknown_134[0x148 - 0x134];
+    unsigned char unknown_134[4];
+    float progress;       // +0x138, numerator used by the foreground worker.
+    int compartmentCount; // +0x13c, scaled by three. Name inferred.
+    unsigned char unknown_140[8];
     void **borrowedBlocks[4]; // +0x148; what Borrow took, cleared by Return.
 };
 

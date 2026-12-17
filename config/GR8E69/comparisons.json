@@ -232,6 +232,8 @@
     "comparisons/sound_spktplay_start.json",
     "comparisons/sound_salloc_free.json",
     "comparisons/sound_sdrv_master.json",
-    "comparisons/sound_satospkr_table.json"
+    "comparisons/sound_satospkr_table.json",
+    "comparisons/mainloop_demo_update.json",
+    "comparisons/mainloop_intro_play.json"
   ]
 }

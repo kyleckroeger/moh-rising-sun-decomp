@@ -1,0 +1,90 @@
+# Level loading and shutdown
+
+The `mainloop_*` fragments in `src/game` reconstruct parts of the GR8E69
+`mainloop.cpp` file record (symbol index 1467). Codex assisted this work from
+the GameCube executable. Member names and enum values describe observed uses.
+The fragments share the ProDG 3.8.1 profile. This identifies a working build
+configuration only.
+
+## Loading sequence
+
+`Gameloop_LoadLevel` creates a draw context if needed, starts subtitles,
+configures controllers and allocates 352 bytes for the world. It clears the
+fixup index and worker state in `g_GameLoop` before entering the movie path.
+The label and progress persist until updated. `Gameloop_Progress` skips a
+zero fraction or a null label independently. The state queried by
+`Gameloop_QueryState` is a different word, `g_LoopState`.
+
+| Worker state | Foreground action |
+| --- | --- |
+| 0 or unknown | Select state 1 |
+| 1 | Start asynchronous loading |
+| 2 | Report file progress scaled by 0.6 and poll until the loader returns zero |
+| 3 | Dispatch any foreground fixup and report progress from 0.6 to 0.8 |
+| 4 | Update the world while streaming is positive and show compartment progress |
+| 5 | Leave state unchanged and let the background job exit |
+
+The 88-byte table at `0x802c5210` has eleven flag and function pointer pairs.
+All flags are one, so the background worker runs the callbacks, yielding 20
+ticks between checks. The order is 02, 03, 04, 05, 08, 09, 06, 07, 10,
+Animation, 11. Animation was reconstructed separately in
+[`AnimationBank.cpp`](../src/eala/AnimationBank.cpp). Phase 11 immediately
+returns. The table is verified data and contributes zero code bytes.
+
+The world update uses the virtual slot at +44, which resolves to
+`CWorldObject::BeginUpdate` in the world table. The worker divides the float
+at +0x138 by three times the word at +0x13c, using zero when the count is
+zero. Phase 08 passes the return value of `CSkyBox::CreateInstance` directly
+to `CScene::SetSkyBox`. Returning the stored singleton preserves the original
+factory bytes. `WaitScreen` also uses a return value, multiplying the signed
+tick count from `CScreenEAGL::Wait` by `CScreen::m_sTickValue`.
+
+## Players and teardown
+
+Phase 07 sets up seven 0x70-byte viewports in multiplayer. The first pair
+splits the screen horizontally. The next four are quadrants and the last
+uses the whole screen. The controller and player paths both index setup
+records at `SCoreGameSettings + 0x32024 + 20 * i`. The port is a signed
+byte at +15 and the view is the following byte. The co-op controller path
+uses two profile indices. The multiplayer path uses player order directly.
+
+The player allocation is 0x1f20 bytes here. The local view preserves the
+offsets in [the player notes](PlayerObject.md), including the view word
+at +0x10d8, player index at +0x10dc and embedded camera at +0x1150.
+The store of a self pointer at +0x1c50 does not establish its role.
+Camera setup uses the [half-angle convention](Camera.md) with
+`DEFAULT_FOV` and `CCamera::ASPECT_4x3`. This agrees with kyleckroeger's
+[Claude-assisted runtime research](research/ps2/runtime-rules.md#5-field-of-view).
+The GR8E69 loads read 35.0 and 0.75 respectively.
+
+The constructor installs the `BSGO_Player` table at +0x10e0. Shutdown calls
+its `Destroy` slot before deleting the player through the scene node table.
+Without a save point it clears each saved compartment ID and restores the
+four entries of `g_idSet` to their indices. With a save point both operations
+are skipped. Scoped allocation labels restore the previous DWI label on exit.
+
+## Movie comparisons
+
+Both bodies are guarded by `DECOMP_COMPARE`. Rebuild them with
+`python3 tools/comparisons.py`. Their original code remains in the verified
+image and neither contributes exact progress.
+
+| Function | Original and rebuilt size | Different bytes | objdiff similarity |
+| --- | ---: | ---: | ---: |
+| `PlayDemoMovie_Update` | 272 | 6 | 98.235290% |
+| `Gameloop_LoadLevelPlayIntroMovie` | 596 | 31 | 99.140940% |
+
+The demo update schedules the two `PlayMovie` argument loads in the opposite
+order. It also sets the flag at `g_GameFlow + 0xc` on the long timeout.
+The existing name `startingMP` is tentative. Intro playback differs in saved
+register use and frame size. The target retains the zero save-point result
+across calls and reuses it to disable skipping. The legal movie cases share
+that behavior. Borrowing can change the requested heap size, so the return
+decision uses the original request.
+
+[`test_game_loop.py`](../tests/test_game_loop.py) runs the original and
+rebuilt PowerPC routines in Unicorn with external calls stubbed. It checks
+the callback order, state transitions, controller mapping, player and camera
+setup, shutdown, input polling, idle demo thresholds and movie playback paths.
+These isolated checks do not exercise thread scheduling, video decoding,
+hardware or a running game.

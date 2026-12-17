@@ -2761,7 +2761,20 @@
     "sound_stagpat_key.json",
     "sound_sserver_timer.json",
     "sound_smixer_lowpass.json",
-    "sound_SNDI_findprime.json"
+    "sound_SNDI_findprime.json",
+    "mainloop_demo_reset.json",
+    "mainloop_progress.json",
+    "mainloop_callbacks.json",
+    "mainloop_workers.json",
+    "mainloop_wait.json",
+    "mainloop_intro_info.json",
+    "mainloop_controllers.json",
+    "mainloop_load.json",
+    "mainloop_players.json",
+    "mainloop_world.json",
+    "mainloop_shutdown.json",
+    "mainloop_wait_screen.json",
+    "mainloop_timer.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

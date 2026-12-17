@@ -1,0 +1,47 @@
+{
+  "id": "compare_mainloop_demo_update",
+  "source": "src/game/mainloop_demo_update.cpp",
+  "category": "reconstructed_game",
+  "profile_from": "mainloop_intro_info.json",
+  "evidence": "docs/GameLoop.md#movie-comparisons",
+  "strip_unused": false,
+  "comparison_functions": [
+    "PlayDemoMovie_Update__FfP13CStaticScreen"
+  ],
+  "context_units": [],
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80168904",
+      "size": 272
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802abc3c",
+      "size": 12
+    }
+  ],
+  "functions": [
+    {
+      "name": "PlayDemoMovie_Update__FfP13CStaticScreen",
+      "address": "0x80168904",
+      "size": 272,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_inputMgr": "0x803077c4",
+    "GetInputAnyDevice__C13CInputManager": "0x800d6f50",
+    "PlayDemoMovie_Reset__Fv": "0x801688bc",
+    "g_countTickPlayDemoMovie": "0x803e7574",
+    "g_autoPlayDemoMovie": "0x802c5274",
+    "g_GameFlow": "0x802f9ce0",
+    "g_Shell": "0x802f4420",
+    "PlayMovie__12ShellManagerP16_ShellMoviePathsb": "0x801813b8",
+    "Update__13CInputManagerf": "0x800d68fc"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "mainloop.cpp",
+  "original_file_index": 1467
+}

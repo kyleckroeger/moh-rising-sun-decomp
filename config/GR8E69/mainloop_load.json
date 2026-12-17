@@ -1,0 +1,60 @@
+{
+  "id": "mainloop_load",
+  "source": "src/game/mainloop_load.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801699a0",
+      "size": 220
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802abd18",
+      "size": 56
+    }
+  ],
+  "functions": [
+    {
+      "name": "Gameloop_LoadLevel__FP13CStaticScreen",
+      "address": "0x801699a0",
+      "size": 220,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_pDrawContext": "0x802c5268",
+    "DWI_getallocid": "0x801a8664",
+    "DWI_setallocid": "0x801a8658",
+    "g_screen": "0x802f9920",
+    "g_camera": "0x803e6f00",
+    "g_viewport": "0x803e71c0",
+    "NewDrawContext__C11CScreenEAGLRC7CCameraRC9CViewport": "0x8005ca68",
+    "StartupSubtitles__Fv": "0x8017a6d0",
+    "Gameloop_SetupControllers__Fv": "0x80169864",
+    "g_pWorld": "0x803e7564",
+    "DWI_alloc": "0x801a8670",
+    "__12CWorldObject": "0x800c3d34",
+    "g_GameLoop": "0x803e7540",
+    "Gameloop_LoadLevelPlayIntroMovie__FP13CStaticScreen": "0x80169610",
+    "BSSendMessage__FUsP8BSObjectP13TriggerObjectT1Pv": "0x800f76e8",
+    "g_logicalFrameNum": "0x802c526c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "mainloop.cpp",
+  "original_file_index": 1467
+}
