@@ -1,0 +1,242 @@
+{
+  "id": "ai_OperationRestore",
+  "source": "src/eala/OperationRestore.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8028113c",
+      "size": 832
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t20RegisterSerializable1ZQ34EALA9Character18AnimationOperation",
+      "address": "0x802e3b98",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t20RegisterSerializable1ZQ34EALA9Character16MessageOperation",
+      "address": "0x802e3b80",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t20RegisterSerializable1ZQ34EALA9Character19TransitionOperation",
+      "address": "0x802e3b68",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t20RegisterSerializable1ZQ34EALA9Character17CompoundOperation",
+      "address": "0x802e3b50",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t20RegisterSerializable1ZQ34EALA9Character16SequenceOperator",
+      "address": "0x802e3b38",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t20RegisterSerializable1ZQ34EALA9Character14RandomOperator",
+      "address": "0x802e3b20",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t20RegisterSerializable1ZQ34EALA9Character17SelectionOperator",
+      "address": "0x802e3b08",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t20RegisterSerializable1ZQ34EALA9Character19MatrixBlendOperator",
+      "address": "0x802e3af0",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t20RegisterSerializable1ZQ34EALA9Character19LinearBlendOperator",
+      "address": "0x802e3ad8",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t20RegisterSerializable1ZQ34EALA9Character12TurnOperator",
+      "address": "0x802e3ac0",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t20RegisterSerializable1ZQ34EALA9Character14ScriptOperator",
+      "address": "0x802e3aa8",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t20RegisterSerializable1ZQ34EALA9Character26AuthoredTransitionOperator",
+      "address": "0x802e3a90",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t20RegisterSerializable1ZQ34EALA9Character13SimpleOperand",
+      "address": "0x802e3a78",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t20RegisterSerializable1ZQ34EALA9Character15WeightedOperand",
+      "address": "0x802e3a60",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t20RegisterSerializable1ZQ34EALA9Character18MatrixBlendOperand",
+      "address": "0x802e3a48",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t20RegisterSerializable1ZQ34EALA9Character11TurnOperand",
+      "address": "0x802e3a30",
+      "size": 24,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "Restore__t20RegisterSerializable1ZQ34EALA9Character11TurnOperandP12Serializable",
+      "address": "0x8028113c",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Restore__t20RegisterSerializable1ZQ34EALA9Character18MatrixBlendOperandP12Serializable",
+      "address": "0x80281170",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Restore__t20RegisterSerializable1ZQ34EALA9Character15WeightedOperandP12Serializable",
+      "address": "0x802811a4",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Restore__t20RegisterSerializable1ZQ34EALA9Character13SimpleOperandP12Serializable",
+      "address": "0x802811d8",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Restore__t20RegisterSerializable1ZQ34EALA9Character26AuthoredTransitionOperatorP12Serializable",
+      "address": "0x8028120c",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Restore__t20RegisterSerializable1ZQ34EALA9Character14ScriptOperatorP12Serializable",
+      "address": "0x80281240",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Restore__t20RegisterSerializable1ZQ34EALA9Character12TurnOperatorP12Serializable",
+      "address": "0x80281274",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Restore__t20RegisterSerializable1ZQ34EALA9Character19LinearBlendOperatorP12Serializable",
+      "address": "0x802812a8",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Restore__t20RegisterSerializable1ZQ34EALA9Character19MatrixBlendOperatorP12Serializable",
+      "address": "0x802812dc",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Restore__t20RegisterSerializable1ZQ34EALA9Character17SelectionOperatorP12Serializable",
+      "address": "0x80281310",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Restore__t20RegisterSerializable1ZQ34EALA9Character14RandomOperatorP12Serializable",
+      "address": "0x80281344",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Restore__t20RegisterSerializable1ZQ34EALA9Character16SequenceOperatorP12Serializable",
+      "address": "0x80281378",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Restore__t20RegisterSerializable1ZQ34EALA9Character17CompoundOperationP12Serializable",
+      "address": "0x802813ac",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Restore__t20RegisterSerializable1ZQ34EALA9Character19TransitionOperationP12Serializable",
+      "address": "0x802813e0",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Restore__t20RegisterSerializable1ZQ34EALA9Character16MessageOperationP12Serializable",
+      "address": "0x80281414",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Restore__t20RegisterSerializable1ZQ34EALA9Character18AnimationOperationP12Serializable",
+      "address": "0x80281448",
+      "size": 52,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__Q34EALA9Character11TurnOperandRCQ212Serializable6NoInit": "0x8008dac8",
+    "__Q34EALA9Character18MatrixBlendOperandRCQ212Serializable6NoInit": "0x8008da9c",
+    "__Q34EALA9Character15WeightedOperandRCQ212Serializable6NoInit": "0x8008da70",
+    "__Q34EALA9Character13SimpleOperandRCQ212Serializable6NoInit": "0x8008da44",
+    "__Q34EALA9Character26AuthoredTransitionOperatorRCQ212Serializable6NoInit": "0x8008da1c",
+    "__Q34EALA9Character14ScriptOperatorRCQ212Serializable6NoInit": "0x8008d9f4",
+    "__Q34EALA9Character12TurnOperatorRCQ212Serializable6NoInit": "0x8008d9cc",
+    "__Q34EALA9Character19LinearBlendOperatorRCQ212Serializable6NoInit": "0x8008d988",
+    "__Q34EALA9Character19MatrixBlendOperatorRCQ212Serializable6NoInit": "0x8008d944",
+    "__Q34EALA9Character17SelectionOperatorRCQ212Serializable6NoInit": "0x8008d91c",
+    "__Q34EALA9Character14RandomOperatorRCQ212Serializable6NoInit": "0x8008d8f4",
+    "__Q34EALA9Character16SequenceOperatorRCQ212Serializable6NoInit": "0x8008d8cc",
+    "__Q34EALA9Character17CompoundOperationRCQ212Serializable6NoInit": "0x8008d888",
+    "__Q34EALA9Character19TransitionOperationRCQ212Serializable6NoInit": "0x8008d860",
+    "__Q34EALA9Character16MessageOperationRCQ212Serializable6NoInit": "0x8008d838",
+    "__Q34EALA9Character18AnimationOperationRCQ212Serializable6NoInit": "0x8008d7f4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

@@ -682,6 +682,24 @@ the script string and `GetTaskDuration`'s zero at `0x8029cae0`, has no reference
 
 `Animation` is a counted handle on one animation of a bank, on a list of live handles. `Gameloop_LoadLevel_Fixup_Animation` loads the level's bank and sorts a table of `AnimID`s (name hash, index) from the bank's `S_0x%08x` names, which `Alloc` searches when no bank is given. The first `GetRootTransform` overload is not reconstructed: its null test on the skeleton data allocates one register differently. `PoolAllocator` is a first-fit free list with its links in the free blocks; the strings after `Dump`'s at `0x8029c850` have no remaining reference and no unit owns them.
 
+## Restoring serialized operations
+
+[`OperationRestore.cpp`](../src/eala/OperationRestore.cpp) instantiates the
+sixteen `RegisterSerializable<T>::Restore` methods at `0x8028113c–0x8028147b`.
+Together they contribute 832 game-code bytes. Each 24-byte native registration
+table from `0x802e3a30` through `0x802e3baf` points to its own restore function at
+table offset 12. The complete tables are checked as data and earn no code credit.
+
+All sixteen functions test the supplied object for null. On a nonnull pointer
+they construct the corresponding operation, operator or operand in place.
+The calls target the existing `const Serializable::NoInit &` constructors.
+The original stores a zero word before passing its address, so the shared
+header now represents the tag with four bytes. The symbol and store establish
+the name and observed use. They leave the original declaration and member
+name unknown. The registration base models only the observed restore slot.
+The AI-assisted source was checked against GR8E69 with the existing operation
+compiler profile. Game runtime testing remains outstanding.
+
 ## SkeletonData name lookups
 
 `SkeletonData` keeps two `_STL::map<_STL::string, int>` in storage the shared view does not name: attach points at

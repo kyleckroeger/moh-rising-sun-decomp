@@ -2721,7 +2721,14 @@
     "eagl_draw_variable.json",
     "eagl_gouraud_lifetime.json",
     "eagl_textured_lifetime.json",
-    "eagl_textured_bind.json"
+    "eagl_textured_bind.json",
+    "stl_80279424.json",
+    "stl_802798e8.json",
+    "stl_8027a3d0.json",
+    "stl_8027e24c.json",
+    "stl_80285c88.json",
+    "world_subvolumes.json",
+    "ai_OperationRestore.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

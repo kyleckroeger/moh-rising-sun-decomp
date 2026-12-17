@@ -1,9 +1,16 @@
 // AI-assisted reconstruction from GR8E69; see docs/Rendering.md.
 #include "EAGLMaterial.h"
+#if defined(DECOMP_COMPARE)
+#include "EAGLPointLighting.h"
+#endif
 #include <dolphin/mtx.h>
 using namespace EAGL;
 using namespace EAGLInternal;
+#if defined(DECOMP_COMPARE)
+static void CompBlock004Moh3_Cpt_Texture1Envmap(PCodeData& data, StaticData& state) {
+#else
 static void CompBlock003Moh3_Cpt_Texture1Envmap(PCodeData& data, StaticData& state) {
+#endif
     state.state = (GeoPrimState*)data.parameters[8].value;
     float fog = ((float*)data.parameters[12].value)[0];
     bool fogEnabled;
@@ -35,6 +42,11 @@ static void CompBlock003Moh3_Cpt_Texture1Envmap(PCodeData& data, StaticData& sta
     Transform::Transpose(transform, transform);
     GXLoadPosMtxImm(transform.m, GX_PNMTX0);
     GXSetCurrentMtx(GX_PNMTX0);
+#if defined(DECOMP_COMPARE)
+    Transform normal = *(Transform*)data.parameters[1].value;
+    Transform::Transpose(normal, normal);
+    GXLoadNrmMtxImm(normal.m, GX_PNMTX0);
+#endif
     {
     Transform normals = *(Transform*)data.parameters[1].value;
     Transform::Transpose(normals, normals);
@@ -59,6 +71,12 @@ static void CompBlock003Moh3_Cpt_Texture1Envmap(PCodeData& data, StaticData& sta
     PSMTXConcat(translation, environmentMatrix, environmentMatrix);
     GXLoadTexMtxImm(environmentMatrix, GX_TEXMTX9, GX_MTX2x4);
     }
+#if defined(DECOMP_COMPARE)
+    PointLight *lights = (PointLight *)data.parameters[3].value;
+    int *indices = (int *)data.parameters[13].value;
+    Transform lightView = *(Transform *)data.parameters[2].value;
+    SetPointLights(lights, indices, lightView);
+#else
     if (state.vertexColours) {
         GXSetChanCtrl(GX_COLOR0A0, 0, GX_SRC_VTX, GX_SRC_VTX, 0, GX_DF_CLAMP, GX_AF_NONE);
         GXSetChanCtrl(GX_COLOR1A1, 0, GX_SRC_VTX, GX_SRC_VTX, 0, GX_DF_NONE, GX_AF_NONE);
@@ -67,6 +85,7 @@ static void CompBlock003Moh3_Cpt_Texture1Envmap(PCodeData& data, StaticData& sta
         GXSetChanCtrl(GX_COLOR0A0, 0, GX_SRC_REG, GX_SRC_REG, 0, GX_DF_CLAMP, GX_AF_NONE);
         GXSetChanCtrl(GX_COLOR1A1, 0, GX_SRC_REG, GX_SRC_REG, 0, GX_DF_NONE, GX_AF_NONE);
     }
+#endif
     TevStage::SetPS2StyleOverBright(true, false);
     ((GeoPrimStateExtension*)state.state)->Use();
     if (!state.preserveVertexFormat) GeoPrimStateExtension::SetCurrentVertex(state.vertexFormat, 3);

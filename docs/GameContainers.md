@@ -85,6 +85,23 @@ The filename and explicit constructor definition are project reconstruction
 choices. The original translation-unit boundary, and whether this constructor
 was explicitly written or compiler-synthesized, remain unconfirmed.
 
+## Further list, lookup and string operations
+
+Nine additional explicit instantiations contribute 900 restored-library
+bytes. The AI-assisted fragments use the same pinned STLport sources and
+compiler profile. The source files in [containers](../src/stlport/containers/)
+are named for their first function address.
+
+| First address | Code bytes | Native evidence |
+| --- | ---: | --- |
+| `0x80279424` | 84 | `__lower_bound` uses a twelve-byte `RelocationTable` stride and signed comparison of its first word. The remaining eight bytes are opaque. |
+| `0x802798e8`, `0x8027a3d0` | 208 | Both list clears free each visited node and restore the sentinel links. The mesh particle and decal storage views follow the existing 112-byte, 16-aligned particle and 56-byte decal models in `meshparticle_list.cpp` and `decal_clear.cpp`. The clears alone establish neither size. |
+| `0x80285c88` | 236 | List clear and `find` use the pathfinding volume record from `AStarVolumes.cpp`. Equality checks the network byte first and the trigger pointer at offset four second. |
+| `0x8027e24c` | 372 | Length error, block allocation, construction from a C string and copy construction. The error path loads the address `0x8029b624` for `puts` before calling `abort`, identifying which copy of the 16-byte `basic_string` pool to verify. |
+
+The scope of these declarations is limited to the named operations. No
+additional layout or ownership policy is inferred from template names.
+
 ## Verification
 
 The same strict object, dependency and whole-image checks apply as for the other

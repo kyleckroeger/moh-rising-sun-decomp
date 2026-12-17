@@ -12,7 +12,9 @@ class Any;
 // Serialized objects restore their tables through a NoInit constructor, so they have no constructing base.
 class Serializable {
   public:
-    class NoInit {};
+    // Restore passes a zero-initialized word by reference. Only that storage
+    // and the name NoInit are known, not the tag's historical declaration.
+    struct NoInit { unsigned int value; };
     virtual void Serialize(Serialize::Any &stream) = 0;
     virtual unsigned int SizeOf() const = 0;
     virtual const char *ClassName() const = 0;

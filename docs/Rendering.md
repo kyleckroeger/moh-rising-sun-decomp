@@ -217,9 +217,8 @@ This is static comparison evidence, **not an emulator or rendering test**.
 Investigate source expression/scheduling choices next; do not pin registers,
 patch instructions, or turn these near matches into exact credit.
 
-The CPT block-4 variants use a different indexed point-light path and paired-single
-stores. They are not registered by this change and must not be cloned from these
-mesh routines without independent reconstruction.
+The [CPT block-4 variants](#cpt-point-lights) use a different indexed
+point-light path and paired-single stores.
 
 ### Additional lightmap and envmap lighting blocks
 
@@ -264,6 +263,51 @@ static mesh-lighting tests now cover all eight partial functions, including full
 native output, target/frame sizes and independence of every reordered pair.
 No internal branch enters the middle of a pair. Runtime rendering remains untested;
 the remaining compiler-scheduling differences are still partial matches.
+
+## CPT point lights
+
+Eight block-4 partials share the established block-3 material source under
+`DECOMP_COMPARE`. The shared [point-light helper](../include/game/EAGLPointLighting.h)
+is an AI-assisted reconstruction from GR8E69. Each material has its own comparison
+manifest, original file symbol scope and constant pool. The eight functions span
+23,636 target bytes and receive zero exact or linked credit.
+
+| CPT material | Original entry | Index-list slot | Bytes | Objdiff |
+| --- | --- | ---: | ---: | ---: |
+| Color | `0x801b5f04` | 8 | 2,388 | 94.294810% |
+| Texture1 | `0x801b73c0` | 12 | 2,612 | 93.924965% |
+| Texture1Lightmap | `0x801b8c28` | 14 | 3,084 | 94.954605% |
+| Texture1Envmap | `0x801ba778` | 13 | 3,200 | 96.032500% |
+| Texture2 | `0x801bc22c` | 14 | 3,084 | 94.954605% |
+| Texture2Lightmap | `0x801bdff0` | 16 | 3,840 | 95.891670% |
+| Texture2Envmap | `0x801bfd30` | 14 | 2,816 | 94.281250% |
+| Falloff_Texture1Envmap | `0x801c4c5c` | 12 | 2,612 | 93.924965% |
+
+Parameter 3 supplies 32-byte light records. Three floats at the start supply
+the color channels, the float at `+12` supplies the radius factor and three
+floats at `+16` supply the position. The last four bytes are unknown. The loop
+consumes at most four signed indices, stopping early on -1. Their order sets
+the light bits, including when an index repeats. The position is transformed
+with w equal to one and passed to both the position and direction calls.
+Spot setup uses 360 degrees and flat falloff. Steep distance attenuation
+uses half the recorded radius and 0.25. Record names and helper boundaries
+are inferred. No bounds checks on other indices are implied.
+
+All eight original loops issue three single-element `psq_st` conversions with
+GQR2. The shared ProDG 3.8.1 profiles for these material units now enable
+`-mfast-cast` in both builds. All eight previously accepted block-3 functions
+and their complete data still match. The new functions reproduce the complete
+constant pools and direct-call sequences. The compiler uses a temporary and
+reloads the converted bytes while the original stores directly into the color.
+Register allocation, scheduling and some frame sizes also differ. No original
+flag set or SDK helper implementation has been identified conclusively.
+
+[`test_point_lighting.py`](../tests/test_point_lighting.py) compares the
+original and compiled functions in 32 isolated PowerPC cases. It exercises
+empty, terminated, repeated and full lists on the display-list path. External
+calls are stubbed, including an identity point transform. The fixture models
+the unsigned-byte conversion at scale zero for finite inputs. It does not
+establish actual GQR state, out-of-range behavior or in-game rendering.
 
 ## Render dispatch and state caching
 

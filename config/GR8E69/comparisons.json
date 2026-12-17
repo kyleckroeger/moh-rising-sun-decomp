@@ -212,6 +212,14 @@
     "comparisons/moh_vehicle_add.json",
     "comparisons/eagl_draw_primitive.json",
     "comparisons/eagl_gouraud_begin.json",
-    "comparisons/eagl_textured_begin.json"
+    "comparisons/eagl_textured_begin.json",
+    "comparisons/eagl_cpt_color_lit.json",
+    "comparisons/eagl_cpt_texture1_lit.json",
+    "comparisons/eagl_cpt_texture1_env_lit.json",
+    "comparisons/eagl_cpt_texture2_lit.json",
+    "comparisons/eagl_cpt_texture2_env_lit.json",
+    "comparisons/eagl_cpt_texture1_lightmap_lit.json",
+    "comparisons/eagl_cpt_texture2_lightmap_lit.json",
+    "comparisons/eagl_cpt_falloff_texture1_env_lit.json"
   ]
 }
