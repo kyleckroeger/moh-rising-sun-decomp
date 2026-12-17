@@ -2728,7 +2728,10 @@
     "stl_8027e24c.json",
     "stl_80285c88.json",
     "world_subvolumes.json",
-    "ai_OperationRestore.json"
+    "ai_OperationRestore.json",
+    "draw_context_matrices.json",
+    "matrix_startup.json",
+    "matrix_rotate.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

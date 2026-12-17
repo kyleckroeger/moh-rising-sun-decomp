@@ -666,9 +666,35 @@ instances; the project's STLport headers lack that class, so the source names a 
 queue with the same members. `ExecCommands` swaps bins 8 and 9 when
 `b_ReverseParticleVsTranslucentSorting` is set. `CDrawContextEAGL` keeps its viewport at
 `+0x234`. Verified: command queuing, the EAGL constructor, `BeginDraw`, `EndDraw`, class
-setup and shutdown. Inferred: member names and the small `Rebuild` helper. Not reconstructed:
-the two destructors, whose base body is emitted weak, `GetFogValue` (one `fmr` of a known
-zero not reproduced), `SetCamera` and `SetViewport`.
+setup and shutdown. Member names and the small `Rebuild` helper are inferred.
+The two destructors and `GetFogValue` remain outside the verified build.
+
+[`DrawContextMatrices.cpp`](../src/camera/DrawContextMatrices.cpp) adds two
+verified setters, reconstructed with AI assistance from GR8E69. `SetCamera`
+at `0x8012ded8` stores pointers to the camera and its matrices at offsets
+144 and 208 within the camera. It updates only the first cached product.
+`SetViewport` at `0x8012e230` obtains the clip-to-view matrix from the
+viewport, multiplies it by the screen matrix and updates the final product.
+The products at context offsets 0, 64 and 128 use the same sixteen ordered
+assignments as [matrix multiplication](Matrix.md#rotation-coordinate-conversion-and-startup).
+The setters contribute 856 and 1,704 code bytes.
+
+The constructor at `0x8012d400` obtains the screen matrix via the slot at
+`+80` of the table reached through `CScreen+100`. The original accessor
+returns the address of `CScreen+32`, and callers read its full matrix. The
+shared declaration models this as a const reference. The historical return
+spelling, the four initial factors at `+0xe0` and the meaning of `+0xfc` remain
+uncertain. Of the three visible-list pointers identified in `scene_draw.cpp`,
+only the first and third are zeroed during construction.
+
+The constructor is partial at 99.244960% similarity. It matches the 2,776-byte
+length and complete constant pool but differs by 59 bytes, primarily around
+the initial zero value and register assignment. Both setters are checked
+as exact context. Only the constructor is measured in the comparison.
+[`test_draw_context_matrices.py`](../tests/test_draw_context_matrices.py)
+checks both initialization states, the untouched pointer and the three
+products before and after each setter. The screen and viewport accessors
+are stubbed. No rendering or game runtime was exercised.
 
 ## Motion blur
 

@@ -273,7 +273,9 @@
       "src/camera/DrawContextBegin.cpp": "52f56c0aa24bc5f6d043a8bf1d84c5e881592d23f3be52598d5f14d82ab9543b",
       "src/camera/DrawContextCommands.cpp": "774dcc88e3cf297cf02b435dc4e86177545cdd06b71ae8458e8d2676ce0ad995",
       "src/camera/DrawContextInit.cpp": "d3c1465fc0a4b4221a107a801f54fb3f62e6b6659538d7bd6accbdf57e627e2d",
+      "src/camera/DrawContextMatrices.cpp": "28c6ebdb2177f187664a0456e4c932bcb57852f27e2a88c22729ba74837b7a8c",
       "src/camera/DrawContextShutdown.cpp": "f7b93cc3a13c34f32accd4680b045e1bf5f7d0ed58ebf1380c6346e8a2f54309",
+      "src/camera/angles.cpp": "6d897d899e05ed42c653cc1cb60d670d50de0bed3cc1081ac5ba15f68aee00d0",
       "src/camera/axes.cpp": "5f01c8b680d40e8507f99181b64e824f3fd5f74911193154807716a91603286a",
       "src/camera/camera_attempt.cpp": "ec48bbce4df6ed15b2befbfa4c0ea8598855d4866123ece8268cc5b3394cec48",
       "src/camera/camera_begin.cpp": "c9abdc74721c4613675b5075e1023f328b2b1a7d5d9ca228971cba9b33119a7c",
@@ -1387,9 +1389,11 @@
       "src/matrix/matrix_8007afe0.cpp": "3796abf65d6a895d4cc24f005ff934f778fe9dbc197a3ee14f86680834532925",
       "src/matrix/matrix_8007b0b4.cpp": "13a204e4da59d8affaa8f289a242a9f1cefebf2494b8e84be0cb81aecd3b83ff",
       "src/matrix/matrix_8007b290.cpp": "2f3b8b847f90e294688dfefe2ebea0802d37fb3c1eb819ec141597a8227ac00c",
-      "src/matrix/multiply.cpp": "83d29636e8cacd79a0c4666bec21713fbb8f8dfbc81fee54cf24b819806a3db3",
+      "src/matrix/multiply.cpp": "6f2dfc31a346e405b59eec9550687097621a8c23d5e084dcfa67b001f21e727b",
       "src/matrix/orthonormalize.cpp": "91420e320d34b674c17c85560131a5b52f2e1d3f478e13d7ce307c6023d59b8d",
+      "src/matrix/rotate.cpp": "5d02160934ebf0af7b3acab44606c89ff976fb27e3d65450274a1ca2929999ed",
       "src/matrix/rotations.cpp": "dd3271983b5ae5487680c727a03888eb321b4fa1fa595c45c4300f89c018686d",
+      "src/matrix/startup.cpp": "35fc2905d27b2293e5ad7b4bbf4a784f8eca9880bfc870c93bfb1454324ca1d2",
       "src/matrix/to_euler.cpp": "0fd24d8d4935927d133eb3aa2616f3514f1b7e55740b61d98778e18f668c0645",
       "src/matrix/translation.cpp": "6da9546bc9ea8c3135552f2a4e8ebdec0d66c977aece73c5335857ceb64728ed",
       "src/matrix/vector.cpp": "3b10137c31cbb0c367c98b151c79e6f730d8308a23f48e4e17fb7f802c995a5a",
@@ -3194,7 +3198,7 @@
       "include/game/CDBTriangle.h": "6d75862f619400ab3bd39c7a7701230797e3ff85aecea477c5ccb98ba79b847f",
       "include/game/CLine2.h": "bedd12a56a0605dbe022d8906d33b1d8fd3693c14ba666b55b997648e364039d",
       "include/game/CLine3.h": "4c8676c5ae08a83a28a1d568694577303cc159f03501888a06a795050e8ef5fe",
-      "include/game/CMatrix.h": "0a1cd7c02e0d72a241d00c861f92cf720b93960f3e96da8dea1f370ee8be27f9",
+      "include/game/CMatrix.h": "01c2f6418d058ad0a29e601ee1e133c432811e27bcf00b40224ae0f870ccee76",
       "include/game/CQuaternion.h": "9eabf871b57c327c2a0bf918a57ade2803a78442d8ff96068f6a87edc844c553",
       "include/game/CRC.h": "bcd5ed5667f902cc07c69d8d1b40e2e45f1f90b7d665c1ad3063fa61aadebbb6",
       "include/game/CSGVolume.h": "4e1b74888a25e46d47449afbc3081c2474e8104e59cfd1ee11c1e5e6b440cb23",
@@ -3331,6 +3335,7 @@
       "include/game/LocationTargetInfo.h": "75bd41dde997f0961c4b85aa90f04c2627e540a09034104b9070eec5922e8868",
       "include/game/MPWeaponSet.h": "86bcb747bbed525dbf73844a22a156b74e8da90bd482fb541bc707e66cddae2c",
       "include/game/MathFun.h": "d92b6bc49451fbf1b8a55fa0859336cc7b6c7290c687133dda85c3e96d14f5da",
+      "include/game/MatrixProduct.h": "1b8e90ec6b5f747d282291e9ff43ee19293218dd460c5337db96e7865ad7dd0c",
       "include/game/MemStack.h": "e96e48316cab4c90d5f0d26ae33db27bf681687e8f88544d20683150b4bb1606",
       "include/game/MemoryCard.h": "8e9fbe89c045e1aa30ce9c26aca94ba5d8780624cf03a52ba4d8623467d4a60a",
       "include/game/MemoryCardDevice.h": "b38b3add8ddef4e79c38501593b482bc213e509221a4dbc4c7f677320bffe507",
@@ -3374,7 +3379,7 @@
       "include/game/SceneCollisions.h": "2a1769143eeecf427cad1a013ebf02f6b0d2ee83e011b58e5c62cd141306cd64",
       "include/game/SceneNode.h": "e57802b8a891e60ae5642230d29fea224075a837267cac91413b2a7fae00a560",
       "include/game/SceneObjects.h": "1dd50e238fb947b5bb222de8a62c60e1a0a0fd063e07fae3975c5d7b3d0b11f5",
-      "include/game/Screen.h": "c12bbbf96b80d6f3f396f84d0b64a5b83c40b8bbc3f26f4ba2b7a75f732d218b",
+      "include/game/Screen.h": "17591694b7a385618e91b15375519f268076e39d542c44dbd0d9dbbda88cdd55",
       "include/game/ScriptBuiltins.h": "7bf62823ffe81928c077dca0a79052458d5e88693a1f6f0bd3ee3e2116ecac50",
       "include/game/ScriptEvents.h": "6f0e9842d783f7c80481cc6252f507ea76adc61a4ba7d68a8d0c80728461b9b9",
       "include/game/ScriptMachine.h": "ca23b124331e6be9f43fc9e17237cbdb7851ff2941192e76b4aa3f8086db44bb",
@@ -4034,6 +4039,7 @@
       "config/GR8E69/comparisons/box_plane_partial.json": "59e91ae6ab34122ad812bd075c659a9aca71b5772f3bb56675cdcb6f3abd9341",
       "config/GR8E69/comparisons/box_sphere.json": "c857f2adb6a610937c46a9c451def1fab56f1a44ffcd61cc398c075322949ba7",
       "config/GR8E69/comparisons/box_visibility.json": "4686304a9eda1d842d1b4531a2795a3919d6e5b2dc1ebd6cbf2ab7abed214eaa",
+      "config/GR8E69/comparisons/camera_angles.json": "992252527b1ba282a9c43cc773650cf7edf87fa0d4a931dea20c057fb7eddc7d",
       "config/GR8E69/comparisons/capsule_visibility.json": "365e54e674d10ef480abfe10d4a598fd7edf4d651d85bcb1c57201b45df1cf3c",
       "config/GR8E69/comparisons/card_device_invalidation.json": "73cc06da105bb8dd7910a76e03a392c0f424bb06d95c154622062f638b95ce23",
       "config/GR8E69/comparisons/cdb_box_ctor.json": "7a1ea51d65465e4113106cb848420b6aaa9af98beb6c3ce8ca1bfa95cfca7049",
@@ -4053,6 +4059,7 @@
       "config/GR8E69/comparisons/cpu_detect.json": "34711aecbb7ce6d9e0e6e41bb27b58376308fbaa30127f735e70faac910f0193",
       "config/GR8E69/comparisons/device_constructors.json": "3238ac260b34192e1bf28ba4df956156b26d9be31bd9153ec5919db31aa61403",
       "config/GR8E69/comparisons/device_init.json": "8818a2665e40e724ed045720b679336eda4b13aeea44641306da61ce9734bad8",
+      "config/GR8E69/comparisons/draw_context_constructor.json": "010d07383b8775b7d97138adf4e1ed166a7f722b0f86069e3aa73c23bcc4b7c3",
       "config/GR8E69/comparisons/eagl_cpt_color_lit.json": "c7d495101d3d09168d09ea2e12cce36ce46d6b8b1f133dfed23f0ba17ea85f6d",
       "config/GR8E69/comparisons/eagl_cpt_falloff_texture1_env_lit.json": "58f80bcce6f428de4f9d7ac38656a11bc52416f373f6068449afc4df6e8b9aa4",
       "config/GR8E69/comparisons/eagl_cpt_texture1_env_lit.json": "50811c57b7acc7336eb22d9bea3ee6a511af7c99caa1f2751d4220cda39025f0",
@@ -4238,7 +4245,7 @@
       "config/GR8E69/comparisons/sphere_visibility.json": "2293c09db6d2ed5ef7b02055a6ae53de114dc74a2e9d1c26c35e5ae332c2367e",
       "config/GR8E69/comparisons/thrown_bullet_commit.json": "5fbd1600a50b8e5e43e5b699dab2b0a975a23afe9beb36ce13c250c837f27e66",
       "config/GR8E69/comparisons/triangle_nearest.json": "1db65edb247e6e751b7dbe2d2e1d1945077ce757d9eaf20f4c8353f3b1eb8c51",
-      "config/GR8E69/comparisons.json": "63e35d5056e36a26407b2ce6eea292bd3841f5d20f136eb68a738c29589bb524",
+      "config/GR8E69/comparisons.json": "a34816d58d7fae3c65d75012b1d32ec4da9c5e99811576ff385495a72e0b9640",
       "config/GR8E69/compartment_draw_enabled.json": "730b38a0998449f373a9662e21aca81719a2c97d3343655dd4bdbf108cf66b4e",
       "config/GR8E69/compartment_init.json": "c81d407c5a80e7637234adc8c653bb20d536159d7c6b2a164ec1cc43f40f1a7c",
       "config/GR8E69/compartment_instance_loaders.json": "823865f150f0812ae043dcb98a095dea11de008524e96be32931e73f394fa31c",
@@ -4272,6 +4279,7 @@
       "config/GR8E69/draw_context_begin.json": "7a5504ad2d7092dd26700b1308345520ff30fba18f392171339756a881ff0eb3",
       "config/GR8E69/draw_context_commands.json": "47d833498fde3764f1415b668a90a6b4d7ffed4364c354c1eeeaccd2015c46ed",
       "config/GR8E69/draw_context_init.json": "f30f7a6ecc9fdf2c7980693c5adb54ce95b653b62d5e4b5fdc52615780e6167f",
+      "config/GR8E69/draw_context_matrices.json": "4b37708ac4d9adf154d5cf10775839197bbc1ce8ea7711c223046729cff6821a",
       "config/GR8E69/draw_context_shutdown.json": "0b7b72c30eff9ce1832758a91897aea9927b887837b564a4884efa2cbd3265da",
       "config/GR8E69/dsp.json": "bcc4a05a8ec25869e7675234c297eb8243e9a2e03983f64bf5e7040c7a897cd7",
       "config/GR8E69/dsp_debug.json": "2c0310fa0176274558e8b7835044c6eb9dc060213f74257a1f46cb54d1746654",
@@ -4927,7 +4935,9 @@
       "config/GR8E69/matrix_getslot.json": "d07d5d0d67c6a1b90a32de95b38943229a69a8ef541cb215876a812287f63851",
       "config/GR8E69/matrix_multiply.json": "64d9a2f6ff2c6b85fe51ce1d07d79c21d706733dbd641bf74cad4cf295e1075e",
       "config/GR8E69/matrix_orthonormalize.json": "7f7c9c47d45fa44a477d3b8aac1618300ac1c518d239abacddf09605bb808f2f",
+      "config/GR8E69/matrix_rotate.json": "1ee22aec75c83540a38db3be6ba582606ea77c1eed19b428a980d18704062022",
       "config/GR8E69/matrix_rotations.json": "d9316a52cb8420ec64a5caec9440f9717316a194bcecb7988afc6ef310f6676d",
+      "config/GR8E69/matrix_startup.json": "732b6ce09289dc58a357432e47e96eca8b95145ceabd133b62c65011f537aba2",
       "config/GR8E69/matrix_to_euler.json": "0e46e88b7d2f32f74912be15740abd056c3b2d3c6b6d351ba2038794abdf16aa",
       "config/GR8E69/matrix_translation.json": "622a8647279665d8f4caeb887a2966a8719838335416b658bdcb872ddba78fd5",
       "config/GR8E69/mc_a.json": "aacbd0b11cd7109e5d9866ff72e515203667a753e3b6349470ba4ddb3fc275be",
@@ -5286,7 +5296,7 @@
       "config/GR8E69/popup_message_dtor.json": "ad615c2d02ccd9d8fdee2dcbab40f5598d04222fc26509841431b89f6c5c011b",
       "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
       "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
-      "config/GR8E69/project.json": "087309975a22fc2932b089a09a468a0ab693518c563090da48dd46929f2739c8",
+      "config/GR8E69/project.json": "3cfba5618aad4dcf66c3b0fc0c89ab5535b8cacde3d295c0522062373413abf9",
       "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
       "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
       "config/GR8E69/projectile_collision_id.json": "f5218fa896d09cc78c143f20c86bf74f21af1c0b47093737d74acd284b8c5bf5",
@@ -13229,6 +13239,110 @@
         "target_object_sha256": "48878b0a80d72c1446a4ea43189b6b6a998220d4de0977a122b2fa2334f1854f",
         "diff_object_sha256": "56ddc75324495a15acd30baa83feb3325a5c5864faa5d0c064d3875358e50e5e",
         "diff_sha256": "00d50a526dcd508bf9bf3ed9afd97d8a08a02d427f04ac0896b4d54ead048e87"
+      },
+      {
+        "id": "compare_draw_context_constructor",
+        "functions": [
+          {
+            "name": "__12CDrawContextRC7CCameraRC9CViewportRC7CScreen",
+            "address": "0x8012d400",
+            "size": 2776,
+            "binding": 1,
+            "compiled_address": "0x8012d400",
+            "compiled_size": 2776,
+            "target_sha256": "450b9f996c3d20db40be614d7bd7246d0200f86bff30ce10ba923e20af408e72",
+            "compiled_sha256": "42a548bbd75110d7b1987d4bb3de83444fad822a07c6e1d3b18edf508b88a8eb",
+            "differing_bytes": 59,
+            "status": "partial",
+            "objdiff_percent": 99.24496,
+            "fuzzy_match_percent": 99.24496
+          },
+          {
+            "name": "SetCamera__12CDrawContextR7CCamera",
+            "address": "0x8012ded8",
+            "size": 856,
+            "binding": 1,
+            "compiled_address": "0x8012ded8",
+            "compiled_size": 856,
+            "target_sha256": "80593d63f95b088da1ad88134d8bc8afa7db83233ca05acdeff9668ae1897316",
+            "compiled_sha256": "80593d63f95b088da1ad88134d8bc8afa7db83233ca05acdeff9668ae1897316",
+            "differing_bytes": 0,
+            "status": "linked_context",
+            "objdiff_percent": 100.0,
+            "fuzzy_match_percent": 100
+          },
+          {
+            "name": "SetViewport__12CDrawContextR9CViewport",
+            "address": "0x8012e230",
+            "size": 1704,
+            "binding": 1,
+            "compiled_address": "0x8012e230",
+            "compiled_size": 1704,
+            "target_sha256": "20df5f24e571e755ccf336f6ae7e48d2990cd6f5de9a30fc23187b8f848ae37e",
+            "compiled_sha256": "20df5f24e571e755ccf336f6ae7e48d2990cd6f5de9a30fc23187b8f848ae37e",
+            "differing_bytes": 0,
+            "status": "linked_context",
+            "objdiff_percent": 100.0,
+            "fuzzy_match_percent": 100
+          }
+        ],
+        "object_sha256": "476906cd6fd00ed9c350a902ef33dadcaef6ba42acaffdfd359d3df77ace5d0f",
+        "linked_sha256": "564867f665e246f68f0f26891d698ed94ae6ce0c6769b9c13700aecf42e93fa0",
+        "target_object_sha256": "3db83e64711620b00262e9f44ce169741c636651984f45cf141a6ef169646190",
+        "diff_object_sha256": "3bf63870d5fd955a3572f491fd6d6149b37523697b15331236ee46a9995ac182",
+        "diff_sha256": "ea06dd6e72fc23fd74b9fb88def86e48a6b86b344cb48c209c3913ce870e0adf"
+      },
+      {
+        "id": "compare_camera_angles",
+        "functions": [
+          {
+            "name": "Pitch__7CCameraf",
+            "address": "0x8012c188",
+            "size": 264,
+            "binding": 1,
+            "compiled_address": "0x8012c188",
+            "compiled_size": 264,
+            "target_sha256": "431e1c75f4ef9f65ffd961d7f409d010b98ad6d380c1b28a6c5dad169406898a",
+            "compiled_sha256": "dd7fa9d5b44d6f8a735e477a115cfe60a5befda2cecd5ba218892f3749387765",
+            "differing_bytes": 163,
+            "status": "partial",
+            "objdiff_percent": 85.36364,
+            "fuzzy_match_percent": 85.36364
+          },
+          {
+            "name": "Roll__7CCameraf",
+            "address": "0x8012c290",
+            "size": 264,
+            "binding": 1,
+            "compiled_address": "0x8012c290",
+            "compiled_size": 264,
+            "target_sha256": "af34a06c079dd97c20531062b11b06ac6301f4bef1271f45379a88cf846d26f1",
+            "compiled_sha256": "15c7651c61bf82259ea7cc41617148c6025fa20f0e9c118fe4e28417eb2b4191",
+            "differing_bytes": 163,
+            "status": "partial",
+            "objdiff_percent": 85.36364,
+            "fuzzy_match_percent": 85.36364
+          },
+          {
+            "name": "Yaw__7CCameraf",
+            "address": "0x8012c398",
+            "size": 264,
+            "binding": 1,
+            "compiled_address": "0x8012c398",
+            "compiled_size": 264,
+            "target_sha256": "e5aa74669dbaf0340d78609890cb6dfac1acb0f681425c06e758305aeaede7b4",
+            "compiled_sha256": "3540bb449572309ba8ab9fb4b6acbfdf87cb0944d0f4ce84ab97a31b9d41e57c",
+            "differing_bytes": 163,
+            "status": "partial",
+            "objdiff_percent": 85.43939,
+            "fuzzy_match_percent": 85.43939
+          }
+        ],
+        "object_sha256": "8669644efb18f11c634089b4f5561bfce0448744488bd291cf8e549fcc8acdbe",
+        "linked_sha256": "97a8296410afc7043a617fb46360cd8a7cedadfcc44b7103e2865d5694e682d8",
+        "target_object_sha256": "1ed908377d3a0197906ebd3b7a38d428b15c5696288bd1f4f3c307f7d9941390",
+        "diff_object_sha256": "567e3f9ef9e5ff1a4e3ff292c05d7522cf7fecfd97e1ed94d8afadc8451c810f",
+        "diff_sha256": "09cfba12269478eb4c8ebc939bbe15da6511e7dfe993089c93c6b96ead83c806"
       }
     ]
   },
@@ -13238,14 +13352,14 @@
   "dol_sha1": "6abed07aefb9be8cb2cd3c4e0fa53a1fde8db04d",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1378476,
+    "matching_code_bytes": 1381412,
     "total_executable_code_bytes": 2492032,
-    "percent": 55.31534105501053,
+    "percent": 55.433156556577124,
     "categories": {
-      "reconstructed_game": 985360,
+      "reconstructed_game": 988296,
       "restored_library": 393116
     },
-    "matching_functions": 7326
+    "matching_functions": 7332
   },
   "input_sha256": {
     "config/GR8E69/AX.json": "24ff5b9f21cad950ae286f1789b084b0c66a95faa490b40bcf692a96c0f4328b",
@@ -13708,6 +13822,7 @@
     "config/GR8E69/comparisons/box_plane_partial.json": "59e91ae6ab34122ad812bd075c659a9aca71b5772f3bb56675cdcb6f3abd9341",
     "config/GR8E69/comparisons/box_sphere.json": "c857f2adb6a610937c46a9c451def1fab56f1a44ffcd61cc398c075322949ba7",
     "config/GR8E69/comparisons/box_visibility.json": "4686304a9eda1d842d1b4531a2795a3919d6e5b2dc1ebd6cbf2ab7abed214eaa",
+    "config/GR8E69/comparisons/camera_angles.json": "992252527b1ba282a9c43cc773650cf7edf87fa0d4a931dea20c057fb7eddc7d",
     "config/GR8E69/comparisons/capsule_visibility.json": "365e54e674d10ef480abfe10d4a598fd7edf4d651d85bcb1c57201b45df1cf3c",
     "config/GR8E69/comparisons/card_device_invalidation.json": "73cc06da105bb8dd7910a76e03a392c0f424bb06d95c154622062f638b95ce23",
     "config/GR8E69/comparisons/cdb_box_ctor.json": "7a1ea51d65465e4113106cb848420b6aaa9af98beb6c3ce8ca1bfa95cfca7049",
@@ -13727,6 +13842,7 @@
     "config/GR8E69/comparisons/cpu_detect.json": "34711aecbb7ce6d9e0e6e41bb27b58376308fbaa30127f735e70faac910f0193",
     "config/GR8E69/comparisons/device_constructors.json": "3238ac260b34192e1bf28ba4df956156b26d9be31bd9153ec5919db31aa61403",
     "config/GR8E69/comparisons/device_init.json": "8818a2665e40e724ed045720b679336eda4b13aeea44641306da61ce9734bad8",
+    "config/GR8E69/comparisons/draw_context_constructor.json": "010d07383b8775b7d97138adf4e1ed166a7f722b0f86069e3aa73c23bcc4b7c3",
     "config/GR8E69/comparisons/eagl_cpt_color_lit.json": "c7d495101d3d09168d09ea2e12cce36ce46d6b8b1f133dfed23f0ba17ea85f6d",
     "config/GR8E69/comparisons/eagl_cpt_falloff_texture1_env_lit.json": "58f80bcce6f428de4f9d7ac38656a11bc52416f373f6068449afc4df6e8b9aa4",
     "config/GR8E69/comparisons/eagl_cpt_texture1_env_lit.json": "50811c57b7acc7336eb22d9bea3ee6a511af7c99caa1f2751d4220cda39025f0",
@@ -13912,7 +14028,7 @@
     "config/GR8E69/comparisons/sphere_visibility.json": "2293c09db6d2ed5ef7b02055a6ae53de114dc74a2e9d1c26c35e5ae332c2367e",
     "config/GR8E69/comparisons/thrown_bullet_commit.json": "5fbd1600a50b8e5e43e5b699dab2b0a975a23afe9beb36ce13c250c837f27e66",
     "config/GR8E69/comparisons/triangle_nearest.json": "1db65edb247e6e751b7dbe2d2e1d1945077ce757d9eaf20f4c8353f3b1eb8c51",
-    "config/GR8E69/comparisons.json": "63e35d5056e36a26407b2ce6eea292bd3841f5d20f136eb68a738c29589bb524",
+    "config/GR8E69/comparisons.json": "a34816d58d7fae3c65d75012b1d32ec4da9c5e99811576ff385495a72e0b9640",
     "config/GR8E69/compartment_draw_enabled.json": "730b38a0998449f373a9662e21aca81719a2c97d3343655dd4bdbf108cf66b4e",
     "config/GR8E69/compartment_init.json": "c81d407c5a80e7637234adc8c653bb20d536159d7c6b2a164ec1cc43f40f1a7c",
     "config/GR8E69/compartment_instance_loaders.json": "823865f150f0812ae043dcb98a095dea11de008524e96be32931e73f394fa31c",
@@ -13946,6 +14062,7 @@
     "config/GR8E69/draw_context_begin.json": "7a5504ad2d7092dd26700b1308345520ff30fba18f392171339756a881ff0eb3",
     "config/GR8E69/draw_context_commands.json": "47d833498fde3764f1415b668a90a6b4d7ffed4364c354c1eeeaccd2015c46ed",
     "config/GR8E69/draw_context_init.json": "f30f7a6ecc9fdf2c7980693c5adb54ce95b653b62d5e4b5fdc52615780e6167f",
+    "config/GR8E69/draw_context_matrices.json": "4b37708ac4d9adf154d5cf10775839197bbc1ce8ea7711c223046729cff6821a",
     "config/GR8E69/draw_context_shutdown.json": "0b7b72c30eff9ce1832758a91897aea9927b887837b564a4884efa2cbd3265da",
     "config/GR8E69/dsp.json": "bcc4a05a8ec25869e7675234c297eb8243e9a2e03983f64bf5e7040c7a897cd7",
     "config/GR8E69/dsp_debug.json": "2c0310fa0176274558e8b7835044c6eb9dc060213f74257a1f46cb54d1746654",
@@ -14601,7 +14718,9 @@
     "config/GR8E69/matrix_getslot.json": "d07d5d0d67c6a1b90a32de95b38943229a69a8ef541cb215876a812287f63851",
     "config/GR8E69/matrix_multiply.json": "64d9a2f6ff2c6b85fe51ce1d07d79c21d706733dbd641bf74cad4cf295e1075e",
     "config/GR8E69/matrix_orthonormalize.json": "7f7c9c47d45fa44a477d3b8aac1618300ac1c518d239abacddf09605bb808f2f",
+    "config/GR8E69/matrix_rotate.json": "1ee22aec75c83540a38db3be6ba582606ea77c1eed19b428a980d18704062022",
     "config/GR8E69/matrix_rotations.json": "d9316a52cb8420ec64a5caec9440f9717316a194bcecb7988afc6ef310f6676d",
+    "config/GR8E69/matrix_startup.json": "732b6ce09289dc58a357432e47e96eca8b95145ceabd133b62c65011f537aba2",
     "config/GR8E69/matrix_to_euler.json": "0e46e88b7d2f32f74912be15740abd056c3b2d3c6b6d351ba2038794abdf16aa",
     "config/GR8E69/matrix_translation.json": "622a8647279665d8f4caeb887a2966a8719838335416b658bdcb872ddba78fd5",
     "config/GR8E69/mc_a.json": "aacbd0b11cd7109e5d9866ff72e515203667a753e3b6349470ba4ddb3fc275be",
@@ -14960,7 +15079,7 @@
     "config/GR8E69/popup_message_dtor.json": "ad615c2d02ccd9d8fdee2dcbab40f5598d04222fc26509841431b89f6c5c011b",
     "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
     "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
-    "config/GR8E69/project.json": "087309975a22fc2932b089a09a468a0ab693518c563090da48dd46929f2739c8",
+    "config/GR8E69/project.json": "3cfba5618aad4dcf66c3b0fc0c89ab5535b8cacde3d295c0522062373413abf9",
     "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
     "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
     "config/GR8E69/projectile_collision_id.json": "f5218fa896d09cc78c143f20c86bf74f21af1c0b47093737d74acd284b8c5bf5",
@@ -16389,7 +16508,7 @@
     "include/game/CDBTriangle.h": "6d75862f619400ab3bd39c7a7701230797e3ff85aecea477c5ccb98ba79b847f",
     "include/game/CLine2.h": "bedd12a56a0605dbe022d8906d33b1d8fd3693c14ba666b55b997648e364039d",
     "include/game/CLine3.h": "4c8676c5ae08a83a28a1d568694577303cc159f03501888a06a795050e8ef5fe",
-    "include/game/CMatrix.h": "0a1cd7c02e0d72a241d00c861f92cf720b93960f3e96da8dea1f370ee8be27f9",
+    "include/game/CMatrix.h": "01c2f6418d058ad0a29e601ee1e133c432811e27bcf00b40224ae0f870ccee76",
     "include/game/CQuaternion.h": "9eabf871b57c327c2a0bf918a57ade2803a78442d8ff96068f6a87edc844c553",
     "include/game/CRC.h": "bcd5ed5667f902cc07c69d8d1b40e2e45f1f90b7d665c1ad3063fa61aadebbb6",
     "include/game/CSGVolume.h": "4e1b74888a25e46d47449afbc3081c2474e8104e59cfd1ee11c1e5e6b440cb23",
@@ -16526,6 +16645,7 @@
     "include/game/LocationTargetInfo.h": "75bd41dde997f0961c4b85aa90f04c2627e540a09034104b9070eec5922e8868",
     "include/game/MPWeaponSet.h": "86bcb747bbed525dbf73844a22a156b74e8da90bd482fb541bc707e66cddae2c",
     "include/game/MathFun.h": "d92b6bc49451fbf1b8a55fa0859336cc7b6c7290c687133dda85c3e96d14f5da",
+    "include/game/MatrixProduct.h": "1b8e90ec6b5f747d282291e9ff43ee19293218dd460c5337db96e7865ad7dd0c",
     "include/game/MemStack.h": "e96e48316cab4c90d5f0d26ae33db27bf681687e8f88544d20683150b4bb1606",
     "include/game/MemoryCard.h": "8e9fbe89c045e1aa30ce9c26aca94ba5d8780624cf03a52ba4d8623467d4a60a",
     "include/game/MemoryCardDevice.h": "b38b3add8ddef4e79c38501593b482bc213e509221a4dbc4c7f677320bffe507",
@@ -16569,7 +16689,7 @@
     "include/game/SceneCollisions.h": "2a1769143eeecf427cad1a013ebf02f6b0d2ee83e011b58e5c62cd141306cd64",
     "include/game/SceneNode.h": "e57802b8a891e60ae5642230d29fea224075a837267cac91413b2a7fae00a560",
     "include/game/SceneObjects.h": "1dd50e238fb947b5bb222de8a62c60e1a0a0fd063e07fae3975c5d7b3d0b11f5",
-    "include/game/Screen.h": "c12bbbf96b80d6f3f396f84d0b64a5b83c40b8bbc3f26f4ba2b7a75f732d218b",
+    "include/game/Screen.h": "17591694b7a385618e91b15375519f268076e39d542c44dbd0d9dbbda88cdd55",
     "include/game/ScriptBuiltins.h": "7bf62823ffe81928c077dca0a79052458d5e88693a1f6f0bd3ee3e2116ecac50",
     "include/game/ScriptEvents.h": "6f0e9842d783f7c80481cc6252f507ea76adc61a4ba7d68a8d0c80728461b9b9",
     "include/game/ScriptMachine.h": "ca23b124331e6be9f43fc9e17237cbdb7851ff2941192e76b4aa3f8086db44bb",
@@ -17038,7 +17158,9 @@
     "src/camera/DrawContextBegin.cpp": "52f56c0aa24bc5f6d043a8bf1d84c5e881592d23f3be52598d5f14d82ab9543b",
     "src/camera/DrawContextCommands.cpp": "774dcc88e3cf297cf02b435dc4e86177545cdd06b71ae8458e8d2676ce0ad995",
     "src/camera/DrawContextInit.cpp": "d3c1465fc0a4b4221a107a801f54fb3f62e6b6659538d7bd6accbdf57e627e2d",
+    "src/camera/DrawContextMatrices.cpp": "28c6ebdb2177f187664a0456e4c932bcb57852f27e2a88c22729ba74837b7a8c",
     "src/camera/DrawContextShutdown.cpp": "f7b93cc3a13c34f32accd4680b045e1bf5f7d0ed58ebf1380c6346e8a2f54309",
+    "src/camera/angles.cpp": "6d897d899e05ed42c653cc1cb60d670d50de0bed3cc1081ac5ba15f68aee00d0",
     "src/camera/axes.cpp": "5f01c8b680d40e8507f99181b64e824f3fd5f74911193154807716a91603286a",
     "src/camera/camera_attempt.cpp": "ec48bbce4df6ed15b2befbfa4c0ea8598855d4866123ece8268cc5b3394cec48",
     "src/camera/camera_begin.cpp": "c9abdc74721c4613675b5075e1023f328b2b1a7d5d9ca228971cba9b33119a7c",
@@ -18152,9 +18274,11 @@
     "src/matrix/matrix_8007afe0.cpp": "3796abf65d6a895d4cc24f005ff934f778fe9dbc197a3ee14f86680834532925",
     "src/matrix/matrix_8007b0b4.cpp": "13a204e4da59d8affaa8f289a242a9f1cefebf2494b8e84be0cb81aecd3b83ff",
     "src/matrix/matrix_8007b290.cpp": "2f3b8b847f90e294688dfefe2ebea0802d37fb3c1eb819ec141597a8227ac00c",
-    "src/matrix/multiply.cpp": "83d29636e8cacd79a0c4666bec21713fbb8f8dfbc81fee54cf24b819806a3db3",
+    "src/matrix/multiply.cpp": "6f2dfc31a346e405b59eec9550687097621a8c23d5e084dcfa67b001f21e727b",
     "src/matrix/orthonormalize.cpp": "91420e320d34b674c17c85560131a5b52f2e1d3f478e13d7ce307c6023d59b8d",
+    "src/matrix/rotate.cpp": "5d02160934ebf0af7b3acab44606c89ff976fb27e3d65450274a1ca2929999ed",
     "src/matrix/rotations.cpp": "dd3271983b5ae5487680c727a03888eb321b4fa1fa595c45c4300f89c018686d",
+    "src/matrix/startup.cpp": "35fc2905d27b2293e5ad7b4bbf4a784f8eca9880bfc870c93bfb1454324ca1d2",
     "src/matrix/to_euler.cpp": "0fd24d8d4935927d133eb3aa2616f3514f1b7e55740b61d98778e18f668c0645",
     "src/matrix/translation.cpp": "6da9546bc9ea8c3135552f2a4e8ebdec0d66c977aece73c5335857ceb64728ed",
     "src/matrix/vector.cpp": "3b10137c31cbb0c367c98b151c79e6f730d8308a23f48e4e17fb7f802c995a5a",
@@ -72733,6 +72857,56 @@
       "discarded_functions": [],
       "object_sha256": "b399e3951826f892a43d63bf200f9977ce72c2933a56d4a85abeb432ae9953d3",
       "linked_sha256": "d717209055fdba4452f6ce019ade255b28c318727f6775e178ee65fbc2935a14"
+    },
+    {
+      "id": "draw_context_matrices",
+      "category": "reconstructed_game",
+      "functions": 2,
+      "code_bytes": 2560,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "2c264aceac118ccbed863e870bb8727b207b4fa856d5a564557ae2c79ba1d6b6",
+      "linked_sha256": "b7170f1b62f9ea73be5583489021c2a2ddf7b5748ba3fe0fedc028ad430f4394"
+    },
+    {
+      "id": "matrix_startup",
+      "category": "reconstructed_game",
+      "functions": 3,
+      "code_bytes": 248,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "1e4199915f39e167f912adf6bab01c93bf6b294242cddbfe5d0ed5c146e3a4b0",
+      "linked_sha256": "36d8f1aaaf02dd7b27702d626c6018ead83c5a2dde2084a33a85bf9eb2a8739d"
+    },
+    {
+      "id": "matrix_rotate",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 128,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "124bb3e5595761b7019d42f233ec0bf914ec299fec6d5cc2e6b861fc9bc27050",
+      "linked_sha256": "70a0fec197c4e37c961dea011f5b2a903f6853141db313b0886e3dfa6b129f03"
     }
   ],
   "code_map": {
@@ -75601,51 +75775,6 @@
         "marker_interval": [
           "0x8007a950",
           "0x8007a9b4"
-        ]
-      },
-      {
-        "name": "Unknown file/.text @ 8007af60",
-        "ranges": [
-          {
-            "address": "0x8007af60",
-            "size": 128,
-            "kind": "function",
-            "name": "Rotate__7CMatrixRC8CVector3f",
-            "evidence": "unknown-file"
-          }
-        ]
-      },
-      {
-        "name": "Unknown file/.text @ 8007b9a0",
-        "ranges": [
-          {
-            "address": "0x8007b9a0",
-            "size": 88,
-            "kind": "function",
-            "name": "TibToMOHFL__7CMatrix",
-            "evidence": "unknown-file"
-          }
-        ]
-      },
-      {
-        "name": "Unmatched files/matrix.cpp [local symbols only]",
-        "file_record": 88,
-        "file_name": "matrix.cpp",
-        "ranges": [
-          {
-            "address": "0x8007b9f8",
-            "size": 116,
-            "kind": "function",
-            "name": "__static_initialization_and_destruction_0",
-            "evidence": "local-file-symbol"
-          },
-          {
-            "address": "0x8007ba6c",
-            "size": 44,
-            "kind": "function",
-            "name": "_GLOBAL_.I._7CMatrix.s_ClassInit",
-            "evidence": "local-file-symbol"
-          }
         ]
       },
       {
@@ -81903,20 +82032,6 @@
             "size": 2776,
             "kind": "function",
             "name": "__12CDrawContextRC7CCameraRC9CViewportRC7CScreen",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x8012ded8",
-            "size": 856,
-            "kind": "function",
-            "name": "SetCamera__12CDrawContextR7CCamera",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x8012e230",
-            "size": 1704,
-            "kind": "function",
-            "name": "SetViewport__12CDrawContextR9CViewport",
             "evidence": "adjacent-compiler-markers"
           },
           {

@@ -3,6 +3,7 @@
 // A scoped view of CScreen. Method names come from the original symbols; the compiler
 // places the table pointer at +100, after these members.
 class CColor;
+class CMatrix;
 
 class CDrawContext;
 class CScreen {
@@ -21,7 +22,7 @@ public:
     virtual void SetClearColor(const CColor &color);
     virtual int GetClear() const;
     virtual const CColor &GetClearColor() const;
-    virtual int GetTMViewToScreen() const;
+    virtual const CMatrix &GetTMViewToScreen() const;
     virtual CDrawContext *GetOrthographicDrawContext() const = 0;
 
     int clear;

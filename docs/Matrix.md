@@ -1,7 +1,8 @@
 # CMatrix reconstruction evidence
 
-Twenty-three game-specific functions now compile to **4,876 matching code bytes**,
-with **100 generated read-only data bytes**, in twelve accepted fragments. They use
+Twenty-seven game-specific functions compile to **5,252 matching code bytes**
+in fourteen accepted fragments, with 100 read-only data bytes and the startup
+storage described below. They use
 ProDG 3.8.1 with `-O2 -G0`; the general inverse additionally requires
 `-ffast-math`. This does not identify the original compiler release. Reconstruction
 and verification used AI assistance; these functions were reconstructed from the
@@ -55,6 +56,8 @@ row reads (`GetRight`, `GetFront`, `GetUp`, `GetPos`) that return a row as a
 | `matrix_fast_inverse` | `0x8007b164` | 1 | 300 | 8 bytes at `0x8029afc8` |
 | `matrix_orthonormalize` | `0x8007b5a4` | 1 | 784 | 8 bytes at `0x8029afdc` |
 | `matrix_to_euler` | `0x8007b8b4` | 1 | 236 | 20 bytes at `0x8029afe4` |
+| `matrix_rotate` | `0x8007af60` | 1 | 128 | None |
+| `matrix_startup` | `0x8007b9a0` | 3 | 248 | 4 initialized bytes, 128 BSS bytes and a four-byte constructor entry |
 
 The core fragment contains `InitClass`, assignment and both `BuildScale`
 overloads. Translation contains `BuildTrans`, the four named setters,
@@ -72,20 +75,20 @@ are reconstruction fragments, not a claim about original translation-unit splits
 ## Behavior, constants and original context
 
 `InitClass` copies the 64-byte identity data into `_Mat_Unit` and writes 1 to
-`s_ClassInit`. The compiler expands the copy inline. These globals remain
-original context, with no source or data credit:
+`s_ClassInit`. The compiler expands the copy inline. The following storage
+earns no code credit.
 
 | Original symbol | Address | Bytes | Evidence |
 | --- | --- | ---: | --- |
-| `_7CMatrix.s_ClassInit` | `0x802c2100` | 4 | Global initialized object |
+| `_7CMatrix.s_ClassInit` | `0x802c2100` | 4 | Startup emits the initialized zero word |
 | `_Mat_Data` | `0x802c2104` | 64 | Private `matrix.cpp` identity data |
-| `_Mat_Unit` | `0x802fbf40` | 64 | Private `matrix.cpp` BSS object |
+| `_7CMatrix.s_TempMat` | `0x802fbf00` | 64 | Startup emits the scratch matrix in BSS |
+| `_Mat_Unit` | `0x802fbf40` | 64 | Startup emits the private `matrix.cpp` BSS object |
 
 The core manifest scopes both private dependencies to the original `matrix.cpp`
-file record. The separate temporary matrix and global-constructor routines also
-remain original context. Declaring private dependencies as external here is a
-linking boundary between accepted source and original storage, not a claim that
-the original source exported them.
+file record. Only the initialized identity data at `0x802c2104` remains original
+context among these objects. External declarations in the core fragment allow
+independent verification and make no claim about historical exports.
 
 `GetSlot` writes identity only for slot zero; other values leave the matrix
 unchanged. Its generated constants are the floats 1 and 0. Each axis rotation
@@ -235,13 +238,25 @@ retain separate, nonoverlapping source credit.
 
 The [camera fragments](Camera.md) reuse the same representation and declare the
 original shared `CMatrix::s_TempMat` (64 bytes at `0x802fbf00`) for pre- and
-post-transform operations. The header also exposes `Rotate(const CVector3 &,
-float)` as an external original method. Neither that method nor the temporary's
-storage earns new matrix-source credit. The camera transform wrappers pass vectors by reference; the new vector getters
+post-transform operations. The camera transform wrappers pass vectors by reference. The vector getters
 construct and assign the recovered row copies.
 
-Useful next work includes `Rotate` and the remaining matrix functions that take
-or build vectors. A research `TibToMOHFL`
-implementation has the expected 88-byte size but still differs in instruction
-scheduling/register allocation; it earns no credit. Extend the vector
-declaration only where emitted code requires it, and record the evidence.
+## Rotation, coordinate conversion and startup
+
+[`rotate.cpp`](../src/matrix/rotate.cpp) builds the rotation in a local matrix,
+copies the receiver to `s_TempMat` and multiplies that copy by the rotation.
+Binding the local by reference before checking class initialization reproduces
+the native stack address lifetime. [`MatrixProduct.h`](../include/game/MatrixProduct.h)
+shares the original sixteen direct assignments between `CMatrix::Multiply`
+and the [draw context](Rendering.md#draw-context). Both uses reproduce the
+observed arithmetic order.
+
+[`startup.cpp`](../src/matrix/startup.cpp) includes the 88-byte `TibToMOHFL`
+conversion. It negates the first row's xyz components and exchanges the second
+and third rows one component at a time, preserving every fourth component and
+the last row. The startup routine at `0x8007b9f8` checks class initialization
+for both matrices and calls `GetSlot(0)` on `_Mat_Unit`. Its wrapper at
+`0x8007ba6c` is referenced by the constructor entry at `0x802959e8`.
+The local constructor declarations reproduce these two initialization paths.
+Their historical signatures remain unknown. The verified storage does not
+establish initialization order relative to other game systems.
