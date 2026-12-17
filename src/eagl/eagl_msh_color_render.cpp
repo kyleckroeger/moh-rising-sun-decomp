@@ -71,3 +71,9 @@ static void RenderMoh3_Msh_Color(GeoPrim* primitive) {
         }
     }
 }
+
+int GeoPrim_Moh3_Msh_Color::gNumVolatiles = 0;
+extern char* Moh3_Msh_Color_FieldNames[];
+extern int Moh3_Msh_Color_FieldSizes[];
+RenderMethod rm_Moh3_Msh_Color(RenderMoh3_Msh_Color, Moh3_Msh_Color_FieldNames,
+    Moh3_Msh_Color_FieldSizes, "Moh3_Msh_Color");

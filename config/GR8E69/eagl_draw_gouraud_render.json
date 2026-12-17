@@ -21,7 +21,28 @@
     {
       "name": ".text",
       "address": "0x801d8040",
-      "size": 664
+      "size": 804
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bbab4",
+      "size": 20
+    },
+    {
+      "name": ".data",
+      "address": "0x802cd8d4",
+      "size": 4
+    },
+    {
+      "name": ".bss",
+      "address": "0x803ff0e8",
+      "size": 20,
+      "type": 8
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295b64",
+      "size": 4
     }
   ],
   "functions": [
@@ -30,10 +51,21 @@
       "address": "0x801d8040",
       "size": 664,
       "binding": 0
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x801d82d8",
+      "size": 96,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I._25GeoPrim_SingleDrawGouraud.gNumVolatiles",
+      "address": "0x801d8338",
+      "size": 44,
+      "binding": 0
     }
   ],
   "externals": {
-    "_25GeoPrim_SingleDrawGouraud.gNumVolatiles": "0x802cd8d4",
     "_25GeoPrim_SingleDrawGouraud.gIdentifier": "0x80452754",
     "_25GeoPrim_SingleDrawGouraud.gDefaultPCode": "0x802cd8d8",
     "_25GeoPrim_SingleDrawGouraud.gLastVolatileSource": "0x80452758",
@@ -54,7 +86,10 @@
     "SetCurrentVertex__Q24EAGL21GeoPrimStateExtensionUiUi": "0x801dee90",
     "SetArray__Q24EAGL12RenderMethod7_GXAttrPvUc": "0x801dd938",
     "CompBlock000SingleDrawGouraud__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData": "0x801d7910",
-    "_12EAGLInternal.CurrentVariation": "0x802cdae0"
+    "_12EAGLInternal.CurrentVariation": "0x802cdae0",
+    "SingleDrawGouraud_FieldNames": "0x802cd8a8",
+    "SingleDrawGouraud_FieldSizes": "0x802cd8c0",
+    "__Q24EAGL12RenderMethodPFPQ24EAGL7GeoPrim_vPPcPiPc": "0x801dd910"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
@@ -62,6 +97,8 @@
   "original_file": "SingleDrawGouraud.cpp",
   "local_externals": [
     "staticdata.1227",
-    "CompBlock000SingleDrawGouraud__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData"
+    "CompBlock000SingleDrawGouraud__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData",
+    "SingleDrawGouraud_FieldNames",
+    "SingleDrawGouraud_FieldSizes"
   ]
 }

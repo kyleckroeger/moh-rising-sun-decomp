@@ -52,6 +52,15 @@ categories. Accepted units may be fragments of an original translation unit.
 Their categories describe accepted ranges, so 100% within an accepted category
 does not mean all game code or all library code is done.
 
+Several fragments of one original ProDG file can emit the same literal pool.
+For example, the [sound initializers](Sound.md#event-pools-and-gunshots) all
+use one allocator label. The owner declares its complete `.rodata` section.
+Each other emitter adds `"shared_from": "moh_init_script"` to the identical
+section declaration. Both units must identify the same original file record,
+category, compiler, flags and include paths. Every compiled copy must match the
+original bytes. Only the owner's copy enters the image and data totals.
+Subranges, chains of owners, writable sections and code cannot use this rule.
+
 Unreconstructed code is represented by named file groups, explicitly unassigned
 function groups, shared entry-point groups, and unidentified code/padding ranges.
 See [the code map](CodeMap.md) for evidence and limitations. Unmeasured ranges are

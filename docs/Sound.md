@@ -570,3 +570,29 @@ Member names are inferred. `readsamples` and `decodemut` are not reconstructed; 
 [scheduler and dialogue batch](research/audio-scheduling.md) verifies twelve event
 tables, including `Moh3SoundEvent` itself. It also recovers the embedded observer
 and the two lists in the 112-byte NPC vocal manager. Member names are inferred.
+
+## Event pools and gunshots
+
+Six `InitStaticData` routines from `Moh3SoundEvent.cpp` (record 1427) add
+6,076 bytes of matching code. Script aliases, script dialogue, vehicle movement
+and ambient streams each clear and reserve 16 entry pointers. Ambient streams
+also reserve two active handles. Projectile impacts reserve three handles.
+Gunshots clear both NPC and player lists before reserving six handles each.
+All six units emit the same 28-byte allocator label at `0x802aa878`.
+The [shared-pool check](Progress.md#counting-rules) verifies each copy and
+keeps one in the image.
+
+The [gunshot handlers](../src/sound/GunshotEnd.cpp) remove the first matching
+NPC handle before searching player handles. `EndEvent` removes a scheduled
+sound only after finding its handle. Callback code 2 removes the handle alone.
+These three routines add 468 code bytes. Whiz-by construction and assignment
+add 292 bytes. Assignment copies just the 24 bytes starting at offset `0x3c`.
+Construction also copies the base through the same inline helpers as vehicle
+movement. The reload constructor adds 216 bytes and converts the signed word
+at parameter offset `0x0c` to a float at event offset `0x28`. The observed
+parameter prefix and event fields do not establish their gameplay names.
+
+Codex assisted the reconstruction from the pinned executable.
+[PowerPC checks](../tests/test_startup.py) exercise empty, populated, borrowed
+and reusable pools, handle priority, callback filtering, whiz-by copies and the
+signed conversion. Allocation and schedule removal use stubs. No audio is played.

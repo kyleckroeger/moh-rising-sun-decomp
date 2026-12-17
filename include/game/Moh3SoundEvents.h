@@ -26,6 +26,7 @@ class Moh3SoundEvent : public SoundEvent {
 
 class ScriptSoundAliasEvent : public SoundAliasEvent {
   public:
+    static void InitStaticData();
     static dwi::list<SoundEntry *> s_entries;
     static void NotifyScriptCallback(SoundEntry *, SoundCBEventCode);
     static void DoScriptCallback(unsigned int);
@@ -37,6 +38,7 @@ class ScriptSoundAliasEvent : public SoundAliasEvent {
 
 class ScriptDialogSoundAliasEvent : public ScriptSoundAliasEvent {
   public:
+    static void InitStaticData();
     static dwi::list<SoundEntry *> s_entries;
     static void NotifyScriptCallback(SoundEntry *, SoundCBEventCode);
     ScriptDialogSoundAliasEvent();
@@ -47,12 +49,19 @@ class ScriptDialogSoundAliasEvent : public ScriptSoundAliasEvent {
 // Only the slots needed for the original tables are established for these events.
 class GunshotSoundEvent : public Moh3SoundEvent {
   public:
+    static int RemoveEvent(unsigned int);
+    static void NotifyCallback(SoundEntry *, SoundCBEventCode);
+    static void InitStaticData();
+    static dwi::list<unsigned int> s_npcActiveGunshots;
+    static dwi::list<unsigned int> s_playerActiveGunshots;
     virtual ~GunshotSoundEvent() {}
     virtual int SendEvent();
     virtual int EndEvent(unsigned int);
 };
 class ProjImpactSoundEvent : public Moh3SoundEvent {
   public:
+    static void InitStaticData();
+    static dwi::list<unsigned int> s_activeProjImpacts;
     virtual ~ProjImpactSoundEvent() {}
     virtual int SendEvent();
 };
@@ -63,11 +72,19 @@ class OpCodesSoundEvent : public Moh3SoundEvent {
 };
 class WhizBySoundEvent : public Moh3SoundEvent {
   public:
+    int field_3c, field_40, field_44;
+    float field_48;
+    int field_4c;
+    float field_50;
+    WhizBySoundEvent(const WhizBySoundEvent &);
+    WhizBySoundEvent &operator=(const WhizBySoundEvent &);
     virtual ~WhizBySoundEvent() {}
     virtual int SendEvent();
 };
+struct AEMS_RELOADEVENT1;
 class ReloadSoundEvent : public Moh3SoundEvent {
   public:
+    ReloadSoundEvent(const AEMS_RELOADEVENT1 *);
     virtual ~ReloadSoundEvent() {}
     virtual int SendEvent();
 };
@@ -84,6 +101,9 @@ class AiVocalsSoundEvent : public Moh3SoundEvent {
 
 class AmbientStreamSoundEvent : public Moh3SoundEvent {
   public:
+    static void InitStaticData();
+    static dwi::list<SoundEntry *> s_entries;
+    static dwi::list<unsigned int> s_ActiveAmbiences;
     short field_3c, field_3e;
     unsigned char unknown_40[0x44 - 0x40];
     int selectedTrack, currentTrack;
@@ -100,6 +120,7 @@ struct VehiclePitchRange {
 };
 class VehicleMvmtSoundEvent : public Moh3SoundEvent {
   public:
+    static void InitStaticData();
     int state, vehicle, mode, oneShot, field_4c;
     int basePitch;
     float speed;

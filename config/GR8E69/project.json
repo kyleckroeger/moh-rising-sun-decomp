@@ -2696,7 +2696,21 @@
     "moh_vehicle_validate.json",
     "moh_vehicle_speed.json",
     "moh_event_tables.json",
-    "sound_event_assignment.json"
+    "sound_event_assignment.json",
+    "eagl_model_scale.json",
+    "eagl_increment_arrays.json",
+    "eagl_set_array.json",
+    "moh_init_script.json",
+    "moh_init_dialog.json",
+    "moh_init_gunshot.json",
+    "moh_init_impact.json",
+    "moh_init_ambient.json",
+    "moh_init_vehicle.json",
+    "moh_vehicle_copy.json",
+    "moh_vocal_playing.json",
+    "moh_whiz_copy.json",
+    "moh_reload_ctor.json",
+    "moh_gunshot_end.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

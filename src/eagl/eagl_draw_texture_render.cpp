@@ -69,3 +69,9 @@ static void RenderSingleDrawTexture(GeoPrim* primitive) {
         }
     }
 }
+
+int GeoPrim_SingleDrawTexture::gNumVolatiles = 3;
+extern char* SingleDrawTexture_FieldNames[];
+extern int SingleDrawTexture_FieldSizes[];
+RenderMethod rm_SingleDrawTexture(RenderSingleDrawTexture, SingleDrawTexture_FieldNames,
+    SingleDrawTexture_FieldSizes, "SingleDrawTexture");

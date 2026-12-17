@@ -20,8 +20,20 @@ public:
     RenderContext* GetCurrentRenderContext() const;
 };
 
+// The constructor prepends one 20-byte registration to the global method list.
 class RenderMethod {
 public:
+    typedef void (*Draw)(GeoPrim*);
+    Draw draw;
+    char** fieldNames;
+    int* fieldSizes;
+    char* name;
+    RenderMethod* next;
+
+    RenderMethod(Draw, char**, int*, char*);
+    static unsigned char* gVertexArrays[26];
+    static unsigned char gVertexStrides[26];
+    static void IncrementArray(GXAttr, int);
     static void IncrementArrays(int);
     static void SetArray(GXAttr,void*,unsigned char);
 };

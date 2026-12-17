@@ -97,13 +97,32 @@ def check_vtable_storage(elf, section, address, binding):
     return objects[0]
 
 
+def validate_shared_rodata(unit, section, by_id):
+    """Fragments of one original file may emit the same complete literal pool."""
+    owner_id = section["shared_from"]
+    owner = by_id.get(owner_id) if isinstance(owner_id, str) else None
+    if (not owner or owner is unit or section["name"] != ".rodata"
+            or set(section) != {"name", "address", "size", "shared_from"}
+            or not unit.get("original_file") or unit.get("original_file_index") is None
+            or unit.get("compiler_family", "ProDG") != "ProDG"
+            or owner.get("compiler_family", "ProDG") != "ProDG"
+            or any(unit.get(k) != owner.get(k) for k in (
+                "original_file", "original_file_index", "category", "compiler_version",
+                "compiler_flags", "include_dirs"))):
+        raise ValueError("Invalid shared read-only pool or source scope")
+    expected = {k: section[k] for k in ("name", "address", "size")}
+    if [s for s in owner["sections"] if s["name"] == ".rodata"] != [expected]:
+        raise ValueError("Shared read-only pool needs one complete, independent owner")
+
+
 def validate_units(original, units):
     """Pin ownership to original symbols and reject duplicate coverage."""
     symbols = list(original.symbols())
     original_functions = function_records(original)
     names = {s["name"] for s in symbols}
     intervals = []
-    if len({u["id"] for u in units}) != len(units):
+    by_id = {u["id"]: u for u in units}
+    if len(by_id) != len(units):
         raise ValueError("Duplicate unit identifier")
     for unit in units:
         file_index = unit.get("original_file_index")
@@ -129,6 +148,8 @@ def validate_units(original, units):
         if (not local_externals <= set(unit["externals"])
                 or (local_externals and not unit.get("original_file"))):
             raise ValueError("Private external dependency scope is missing")
+        if len({s["name"] for s in unit["sections"]}) != len(unit["sections"]):
+            raise ValueError("Duplicate source section")
         text = next(s for s in unit["sections"] if s["name"] == ".text")
         start, end = int(text["address"], 16), int(text["address"], 16) + text["size"]
         functions = manifest_functions(unit)
@@ -152,7 +173,12 @@ def validate_units(original, units):
                 obj = check_vtable_storage(original, section, address, (1, 2))
                 if obj["section"] != matches[0]["index"]:
                     raise ValueError("Native vtable belongs to another section")
-            intervals.append((address, address + size, unit["id"], section["name"]))
+            if "shared_from" in section:
+                validate_shared_rodata(unit, section, by_id)
+                if matches[0]["flags"] != 2 or matches[0]["type"] != 1:
+                    raise ValueError("Shared pool must be initialized read-only data")
+            else:
+                intervals.append((address, address + size, unit["id"], section["name"]))
         for name, address in unit["externals"].items():
             resolve_external(original, unit, name)
             if start <= int(address, 16) < end:
@@ -452,11 +478,16 @@ def build_project():
         compile_unit(unit, original, tools, compilers, work)
         generated = verify_unit(original, Elf32((work / "compiled.elf").read_bytes()), unit)
         for blob in generated:
+            # Every native copy has passed the byte comparison above. Emit the
+            # verified owner's copy only once in the complete image and totals.
+            if any(s["name"] == blob["source_section"] and "shared_from" in s
+                   for s in unit["sections"]):
+                continue
             data = blob.pop("data")
             if data is not None:
                 blob["path"] = str(work / (blob["source_section"][1:] + ".bin"))
                 Path(blob["path"]).write_bytes(data)
-        blobs.extend(generated)
+            blobs.append(blob)
         reports.append(dict(id=unit["id"], category=unit["category"],
                             functions=len(unit["functions"]), code_bytes=sum(f["size"] for f in unit["functions"]),
                             compiler_family=family, compiler_version=unit["compiler_version"], compiler_flags=unit["compiler_flags"],

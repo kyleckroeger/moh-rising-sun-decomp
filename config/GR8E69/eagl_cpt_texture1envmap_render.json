@@ -21,7 +21,28 @@
     {
       "name": ".text",
       "address": "0x801bb3f8",
-      "size": 956
+      "size": 1096
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b8fec",
+      "size": 24
+    },
+    {
+      "name": ".data",
+      "address": "0x802cc6a4",
+      "size": 4
+    },
+    {
+      "name": ".bss",
+      "address": "0x803fef6c",
+      "size": 20,
+      "type": 8
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295b18",
+      "size": 4
     }
   ],
   "functions": [
@@ -30,10 +51,21 @@
       "address": "0x801bb3f8",
       "size": 956,
       "binding": 0
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x801bb7b4",
+      "size": 96,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I._31GeoPrim_Moh3_Cpt_Texture1Envmap.gNumVolatiles",
+      "address": "0x801bb814",
+      "size": 44,
+      "binding": 0
     }
   ],
   "externals": {
-    "_31GeoPrim_Moh3_Cpt_Texture1Envmap.gNumVolatiles": "0x802cc6a4",
     "_31GeoPrim_Moh3_Cpt_Texture1Envmap.gIdentifier": "0x804525d8",
     "_31GeoPrim_Moh3_Cpt_Texture1Envmap.gDefaultPCode": "0x802cc6a8",
     "_31GeoPrim_Moh3_Cpt_Texture1Envmap.gLastVolatileSource": "0x804525dc",
@@ -56,7 +88,10 @@
     "SetArray__Q24EAGL12RenderMethod7_GXAttrPvUc": "0x801dd938",
     "CompBlock003Moh3_Cpt_Texture1Envmap__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData": "0x801b9d0c",
     "CompBlock004Moh3_Cpt_Texture1Envmap__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData": "0x801ba778",
-    "_12EAGLInternal.CurrentVariation": "0x802cdae0"
+    "_12EAGLInternal.CurrentVariation": "0x802cdae0",
+    "Moh3_Cpt_Texture1Envmap_FieldNames": "0x802cc620",
+    "Moh3_Cpt_Texture1Envmap_FieldSizes": "0x802cc664",
+    "__Q24EAGL12RenderMethodPFPQ24EAGL7GeoPrim_vPPcPiPc": "0x801dd910"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
@@ -65,6 +100,8 @@
   "local_externals": [
     "staticdata.1242",
     "CompBlock003Moh3_Cpt_Texture1Envmap__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData",
-    "CompBlock004Moh3_Cpt_Texture1Envmap__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData"
+    "CompBlock004Moh3_Cpt_Texture1Envmap__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData",
+    "Moh3_Cpt_Texture1Envmap_FieldNames",
+    "Moh3_Cpt_Texture1Envmap_FieldSizes"
   ]
 }

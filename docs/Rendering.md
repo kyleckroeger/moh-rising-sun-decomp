@@ -77,12 +77,37 @@ Texture1Envmap and Texture2Envmap variants; and both Falloff_Texture1Envmap
 variants. Names describe the original entry points, not a promise that every
 variant's rendering path is complete. Four Falloff_Texture1/Texture2 `CompBlock004` variants add 11,704 bytes.
 Their behavior matches the corresponding block 3 routines, verified independently
-at each original address. Other block 4 functions and startup routines remain original context in the
+at each original address. Other block 4 functions remain original context in the
 verified image. Eight mesh-lighting variants now have maintained partial source
 as described below.
 Twenty outer mesh/CPT `Render` fragments add another 20,280 bytes. Each retained local function is
 scoped to its original file record and binding. Each generated constant pool is
 compared in full; no pool is counted twice.
+
+### Material registration and vertex arrays
+
+The twenty mesh and CPT renderers plus skin, player skin, particle and the two
+single-draw renderers each declare a global `RenderMethod`. ProDG emits a 96-byte
+initializer and a 44-byte startup wrapper for each declaration, adding 3,500
+code bytes across 25 file records. Each unit also verifies its constructor
+table entry, method name, 20-byte BSS object and initial `gNumVolatiles`
+value. The field-name and size tables stay external and file-scoped.
+The original constructor at `0x801dd910` prepends the registration to
+`EAGLInternal::gpRenderMethodList`. The constructor itself remains original.
+
+Three [render-method helpers](../src/eagl/eagl_increment_arrays.cpp) from
+`rendermethod.cpp` (record 2624) add 888 code bytes. `SetArray` forwards
+the binding to GX and records its address and stride. `IncrementArrays`
+advances selected bases by the signed vertex count times each byte stride.
+It handles texture 0 before color 1. `ModelSetScale` writes all 16 floats
+in the named model transform, including the translation column.
+
+Codex assisted this reconstruction from GR8E69 and the
+[isolated PowerPC tests](../tests/test_startup.py). They check registration
+against an existing list head, array order with a stubbed GX call and matrix
+contents. The tests do not draw frames.
+
+### Texture coordinates and transforms
 
 Three texture-coordinate cache functions add 228 bytes. Their setters and reset
 loop establish eight texture generators, with type/source/matrix arrays at
@@ -254,8 +279,8 @@ no-work case 5. The comparison verifies every branch, including default behavior
 Private state is referenced through native symbol-name declarations such as
 `__asm__("staticdata.1302")`. These name external objects; they contain no assembly
 instructions or data definitions. Manifests bind each private state and drawing
-callee to its original file record. Original state storage and the class's global
-configuration variables remain uncredited binary context.
+callee to its original file record. Original state storage and configuration
+variables other than the reconstructed volatile count remain external.
 
 The falloff fragments configure a second color channel and light 7 at the origin,
 then use that channel in extra alpha-combining stages. Their shared white-color

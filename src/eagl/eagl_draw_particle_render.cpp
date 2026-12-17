@@ -68,3 +68,9 @@ static void RenderParticle(GeoPrim* primitive) {
         }
     }
 }
+
+int GeoPrim_Particle::gNumVolatiles = 0;
+extern char* Particle_FieldNames[];
+extern int Particle_FieldSizes[];
+RenderMethod rm_Particle(RenderParticle, Particle_FieldNames,
+    Particle_FieldSizes, "Particle");

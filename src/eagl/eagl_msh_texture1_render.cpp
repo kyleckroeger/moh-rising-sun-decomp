@@ -82,3 +82,9 @@ static void RenderMoh3_Msh_Texture1(GeoPrim* primitive) {
         }
     }
 }
+
+int GeoPrim_Moh3_Msh_Texture1::gNumVolatiles = 0;
+extern char* Moh3_Msh_Texture1_FieldNames[];
+extern int Moh3_Msh_Texture1_FieldSizes[];
+RenderMethod rm_Moh3_Msh_Texture1(RenderMoh3_Msh_Texture1, Moh3_Msh_Texture1_FieldNames,
+    Moh3_Msh_Texture1_FieldSizes, "Moh3_Msh_Texture1");
