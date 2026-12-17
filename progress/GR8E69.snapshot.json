@@ -541,12 +541,19 @@
       "src/eagl/eagl_cpt_texture2_render.cpp": "13b64133e2cec6c5e1a20b2eed8c8e68d09fe901d22bcf5e79694277986f0285",
       "src/eagl/eagl_cpt_texture2envmap_render.cpp": "b60791fd173c965ec4453886a7a31e16179559f87eb244680e935c4c24d8cffc",
       "src/eagl/eagl_cpt_texture2lightmap_render.cpp": "ccab8588bedf7dfc08790d88c135373177d14a219fb6b0fae538ccf5303b627b",
+      "src/eagl/eagl_draw_array.cpp": "2287417b8ec9578af07137d4024f703d64bf725e45ef1c9d92a8f8743ad7770e",
+      "src/eagl/eagl_draw_flush.cpp": "32abb64f0d86f3c2007876fc4e792cb2a9bd600b7df941172fff6f0cfcaea136",
       "src/eagl/eagl_draw_gouraud.cpp": "8e1b93f01602aa697a27e473fc5d456474e4a3e9a25335b2e9d073b2bc09eff0",
       "src/eagl/eagl_draw_gouraud_render.cpp": "a708cede497cef0a5b5743ac5c4cc163f9aa642090b81fd107176035bd8ff202",
+      "src/eagl/eagl_draw_parameters.cpp": "d35885f9cf35c84ec401632fdbae5e72aec4887b80b50daaec28f0d1ffb50e9f",
       "src/eagl/eagl_draw_particle.cpp": "6b4d5f18b3e12d0c6af89e4d765213a45246032bdaa752236716cf866f3b207d",
       "src/eagl/eagl_draw_particle_render.cpp": "9433b45d24e6b522bfdf2a8249e9ec14d061a56d18c4850225ea6e55f01bd3ae",
+      "src/eagl/eagl_draw_primitive.cpp": "1a9e65a37a7f31b7d2e7a259b22a14af8b5619ca961317200efa048a0f84adf0",
+      "src/eagl/eagl_draw_setup.cpp": "52a692970f1e79a985561c4d4e81f4112b57c86237e58e442fb61efea6328883",
       "src/eagl/eagl_draw_texture.cpp": "b2bf52f9327db0b86a9c5ec5592e5a0d2b00ec2c23280b55cd2d7eae4444c654",
       "src/eagl/eagl_draw_texture_render.cpp": "09440a16c6f3ee82265dee4e38ebfb2c03f7d24bc7a9a3a43fd749b7307c4aa8",
+      "src/eagl/eagl_gouraud_begin.cpp": "9ce8f0e44f3b9acde7e20fcf2f639189c59c0baf6aff1e11df89476b20045e6a",
+      "src/eagl/eagl_gouraud_vertices.cpp": "233777e7098e0e82d3d787443a1df55596739c3a6b896f0142de50ad9d18b6ec",
       "src/eagl/eagl_increment_arrays.cpp": "3eff94d47841ee03108c1c2e3e34ab678ceb5bd23a802631fd8677dea4991a30",
       "src/eagl/eagl_matrix4_mult.cpp": "fece47ce7b702ed67790a0656edfaa7eaef818703ca93b20f7ae018765959c98",
       "src/eagl/eagl_model_scale.cpp": "6cd75b88477283848da91f364b8557e147395be04d6389ddfe7b4e78624f7041",
@@ -644,6 +651,8 @@
       "src/eagl/eagl_tar_swap_clut.cpp": "f25c79b10c15c8078014f198a5b9b34d80855fe6bb8f3be8f634778a90cda8a2",
       "src/eagl/eagl_tar_swap_shape.cpp": "adfb4fec266b75e32fbef87866e1935cef6d030e0e4639a7b1e2cdf803a7b809",
       "src/eagl/eagl_tar_use.cpp": "7fdb069af665a701e2c7a0f7906ca304db8d78668fb516572d708f4dd9d44733",
+      "src/eagl/eagl_textured_begin.cpp": "2dd0d62d136d9c65b66fb3200996a6a92dec4ef405a896316fe56bc112eb883f",
+      "src/eagl/eagl_textured_vertices.cpp": "c2dc0c60fa59ec31e3956610453f9731013a1b3bde796e4639d934ba3c42659b",
       "src/eagl/eagl_transform_appendmatrix.cpp": "86fd468618de9ac98a941d9136f6eb5a612b31c24e6b9c0a852e68ff82658e33",
       "src/eagl/eagl_transform_appendtranslate.cpp": "21ec2ec9e8f9ecd4bea0f3b8543c71a5f489e10038e74bca782f9b12b26ffefd",
       "src/eagl/eagl_transform_buildmatrix.cpp": "521ce728bce2f2cc0a468ec5ebe82138ac131b8e10fdc6ebb7fbb4f50cc27c91",
@@ -3240,6 +3249,10 @@
       "include/game/EAGLAnim/Skeleton.h": "a73072e2401e9734284b148eaceca34f9aebd042c70e1418105fa43b3a9cf331",
       "include/game/EAGLAnim/StatelessF3.h": "c7ac057730a10534318b361af764ba4476dac16761a8ef97c84a4842316b8de9",
       "include/game/EAGLAnim/StatelessQ.h": "018b60a42ddab1b411d6db5317635855e53dda80ca4e2c7eb6bd578c077731db",
+      "include/game/EAGLDraw.h": "b2a4f5e5714b043dc39156457e4e67c787454d6f66c9b086dffabdda89ab519a",
+      "include/game/EAGLDrawEdit.h": "0c541f3757aea0aa2fec7128f4dce35584b7c1f73e556e16a95d657dd7e15b9b",
+      "include/game/EAGLDrawInline.h": "44ad0b09828533de8a9121e9871ec31f30e4257c59fc93fa97f73ff7594bdab8",
+      "include/game/EAGLDrawPrimitive.h": "2038e810170266498d2f26d988a2323832eda730c23a7d708516e97c8e4e2a08",
       "include/game/EAGLDynamicLoader.h": "cba549cae9f23e23046f6bda0bbdd904c3e18343d91500f117cd276c4bf263de",
       "include/game/EAGLGeoPrimState.h": "765381a4df0bc12e501732bc705954fc88f6c0ecf1ac4ae363c296e9e152d1ef",
       "include/game/EAGLLoading.h": "d705e7083a39bef71bdce0ba63dd163ef809ac37652454bb6cfef83d12428a99",
@@ -4023,6 +4036,8 @@
       "config/GR8E69/comparisons/cpu_detect.json": "34711aecbb7ce6d9e0e6e41bb27b58376308fbaa30127f735e70faac910f0193",
       "config/GR8E69/comparisons/device_constructors.json": "3238ac260b34192e1bf28ba4df956156b26d9be31bd9153ec5919db31aa61403",
       "config/GR8E69/comparisons/device_init.json": "8818a2665e40e724ed045720b679336eda4b13aeea44641306da61ce9734bad8",
+      "config/GR8E69/comparisons/eagl_draw_primitive.json": "e392b2232d59bec24bff00cfcb056f05e4bdff10a2d7f86496b306f14f17282a",
+      "config/GR8E69/comparisons/eagl_gouraud_begin.json": "e2dc1f3e5f0097ac5c68feda4e188e142b93b5ed1bebc8dd6d633aba7dc6710d",
       "config/GR8E69/comparisons/eagl_msh_color_slots_lit.json": "efbea08604a511d3d0fd08f2b9128f63bad78aac855390833397d7fde0c97e6b",
       "config/GR8E69/comparisons/eagl_msh_falloff_texture1_env_lit.json": "98e444029d756f782f3860030f1f0ef5860c299065e5e28960b9f3525db2b44a",
       "config/GR8E69/comparisons/eagl_msh_texture1_env_lit.json": "8e42857f508994a5a7d2ec4891615d9270eb4b59c946f067a90af02413c39ec0",
@@ -4031,6 +4046,7 @@
       "config/GR8E69/comparisons/eagl_msh_texture2_env_lit.json": "f36072dc51b0a9c918b22dcabb862133d0c9571d98562b12bf546d61620494f4",
       "config/GR8E69/comparisons/eagl_msh_texture2_lightmap_lit.json": "4a150ca850b23a064de709a87840a2abc959f1c14b7f9f301860b0c476ac8ca9",
       "config/GR8E69/comparisons/eagl_msh_texture2_lit.json": "74362db8006bf221394746fb59d77802bd62530fe7c765e33d6734b2d54b755a",
+      "config/GR8E69/comparisons/eagl_textured_begin.json": "2f442d26cf4bca925a44b11cc3873dbd632d97f4a5d27b87ad3f19d00ce7a391",
       "config/GR8E69/comparisons/explosion_height.json": "3dc9e536c4c5b769b5c7fc12dc3b5b925775a864a729abded221f0d58ac55525",
       "config/GR8E69/comparisons/explosion_obstructions.json": "7d9069f85be5c3958650a33e6d204db75a90f9015f923c9474f3f8616ad208f2",
       "config/GR8E69/comparisons/explosion_ray.json": "e57d501be95ac4b5387355dba12a25a96ac55533f14730ee5e961f3e2e486859",
@@ -4197,7 +4213,7 @@
       "config/GR8E69/comparisons/sphere_visibility.json": "2293c09db6d2ed5ef7b02055a6ae53de114dc74a2e9d1c26c35e5ae332c2367e",
       "config/GR8E69/comparisons/thrown_bullet_commit.json": "5fbd1600a50b8e5e43e5b699dab2b0a975a23afe9beb36ce13c250c837f27e66",
       "config/GR8E69/comparisons/triangle_nearest.json": "1db65edb247e6e751b7dbe2d2e1d1945077ce757d9eaf20f4c8353f3b1eb8c51",
-      "config/GR8E69/comparisons.json": "3de2f75e5d60440abe4cbbfc7875ccd7cb7e59863a028c9b83e7831fc6d845cc",
+      "config/GR8E69/comparisons.json": "dff985572efec40e0d5fea108911452992d97eea49937d8ec35569a9911daf3b",
       "config/GR8E69/compartment_draw_enabled.json": "730b38a0998449f373a9662e21aca81719a2c97d3343655dd4bdbf108cf66b4e",
       "config/GR8E69/compartment_init.json": "c81d407c5a80e7637234adc8c653bb20d536159d7c6b2a164ec1cc43f40f1a7c",
       "config/GR8E69/compartment_instance_loaders.json": "823865f150f0812ae043dcb98a095dea11de008524e96be32931e73f394fa31c",
@@ -4399,12 +4415,17 @@
       "config/GR8E69/eagl_cpt_texture2envmap_render.json": "a99b8497bfed5fda8494dce4b5a6ed603a4bce57b7026fef5378ad5c8fafc919",
       "config/GR8E69/eagl_cpt_texture2lightmap_render.json": "6f30e4d42d0062d02caf49bb7ff1b9a9a5187e15957005538b33bad2e77727e4",
       "config/GR8E69/eagl_device_cmn.json": "2460b553e202f8e3f7f0cc38100893534f7954966c2edef221857890caa0878e",
+      "config/GR8E69/eagl_draw_array.json": "341795da6231f42033a9f144cea7d4aa248b2ca4f1c2f1e318c075cfa2f8d3b2",
+      "config/GR8E69/eagl_draw_flush.json": "2176f0ec966c4c7de401439463c8f7e4b0a623da057ed002087fef95b04301aa",
       "config/GR8E69/eagl_draw_gouraud.json": "d6d6134f6e6e05988743cf3739cc5f652889575c8ca08f37f772d6bbbb717ca6",
       "config/GR8E69/eagl_draw_gouraud_render.json": "29779d6892881dd070a29ae9f9efc0ea92da5c87a49d4016812f8f74278d7b42",
+      "config/GR8E69/eagl_draw_parameters.json": "75c08235d49adb41b4053c474ac62075a5410a7ca049ae5c339cc5ffa4abb2a9",
       "config/GR8E69/eagl_draw_particle.json": "4d42a77e18547da4b068aec7bd705acb3ee1782058679fced67c573f78c96396",
       "config/GR8E69/eagl_draw_particle_render.json": "9cf870e7bcc2fc183832bb84a3280336f891b7dd41271ce4e274ac6426d42cba",
+      "config/GR8E69/eagl_draw_setup.json": "590ff6229302e1e78a0f78b5fc092cb6fee800afed720ed5482cae708000c113",
       "config/GR8E69/eagl_draw_texture.json": "8242eb7a2d47e386cddf1d54aa36079a65a49561297a2b06f70248b47e16e63d",
       "config/GR8E69/eagl_draw_texture_render.json": "cfc0a713975f47a4017ef3abc2bd9934ced801fff58c231d022497ac0ba0062f",
+      "config/GR8E69/eagl_gouraud_vertices.json": "e7eb5b1822534044399aff57c860dab3722e0418f074fae2161fd4a2e25e4da5",
       "config/GR8E69/eagl_increment_arrays.json": "e7efd85bc6c39d8dc9b8c6ac71935b7bc3f6a7ae75af931b6daf3a579780644d",
       "config/GR8E69/eagl_loading_constructor_pool.json": "4b6a7f0045eb840010919cb29dcc78fc60e607c279a3ee68ee2a0cb429c6e727",
       "config/GR8E69/eagl_loading_dlsym.json": "9651159f4692a45f1043a18a8603bf9ab5d74326f40682b69e16d757dc796040",
@@ -4505,6 +4526,7 @@
       "config/GR8E69/eagl_tar_swap_shape.json": "446183aa8457911cd6ae6cf93539277ea158d273a852ef403928a8cc259d779e",
       "config/GR8E69/eagl_tar_use.json": "147bec3db0cea116794438b100e10ff52306c9d4da862b0a472fafd9549399f9",
       "config/GR8E69/eagl_tevstage.json": "a74c5e045b9d6ba43fd2f567626f3f1d504ea60daa384a0befc3fcfcdfd55c01",
+      "config/GR8E69/eagl_textured_vertices.json": "6bafc439790d45b7eb8d29458d40c33338f80f03f799b757e23fec79c984ec31",
       "config/GR8E69/eagl_transform_appendmatrix.json": "9dfcd431cdee96bb464f24aa4584d67e8032b9c162951cd377cc486fe049962e",
       "config/GR8E69/eagl_transform_appendtranslate.json": "9c3d3d33bc88235a97306f178f58aefdb710d565e9eb702b05e03aec12a3cead",
       "config/GR8E69/eagl_transform_buildmatrix.json": "4cc8f5b6f988ea74602abd9834df238e5b1bc125ae5935cbb064d7c8bfa62d6f",
@@ -5234,7 +5256,7 @@
       "config/GR8E69/popup_message_dtor.json": "ad615c2d02ccd9d8fdee2dcbab40f5598d04222fc26509841431b89f6c5c011b",
       "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
       "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
-      "config/GR8E69/project.json": "b8a1db408d67073872552045ac876cd3b5a8dd5a94f03fcd01ef2f7ff5a79f1f",
+      "config/GR8E69/project.json": "059a1c24a8b3f480308a279e0d0990c8475ac9bb3f8c7f367b5674cd2c7e6e9f",
       "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
       "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
       "config/GR8E69/projectile_collision_id.json": "f5218fa896d09cc78c143f20c86bf74f21af1c0b47093737d74acd284b8c5bf5",
@@ -12907,6 +12929,78 @@
         "target_object_sha256": "67316e30a9cdf47bb2249726de8e95c2cc6f6a0526d197a55b37d7a2de3a3865",
         "diff_object_sha256": "21e322992708b4d6191fc59da2507e6f6faa853a7c90b020a7b7f31dfcec4bd8",
         "diff_sha256": "a2b2df6d7bb460777b12c67df133c999656e33a9784678325f00f37e186ca987"
+      },
+      {
+        "id": "compare_eagl_draw_primitive",
+        "functions": [
+          {
+            "name": "SetPrimitiveType__Q24EAGL9DrawArrayQ24EAGL13PrimitiveType",
+            "address": "0x801e7f98",
+            "size": 160,
+            "binding": 1,
+            "compiled_address": "0x801e7f98",
+            "compiled_size": 160,
+            "target_sha256": "e5b57d7a439598d241810e737607ed8f28d00e3817e1331a83c87ef3b289c20c",
+            "compiled_sha256": "d8d453428135ce101ad2e054f8ee8dabe84f7941fb997340621389e4c1ddb525",
+            "differing_bytes": 4,
+            "status": "partial",
+            "objdiff_percent": 98.375,
+            "fuzzy_match_percent": 98.375
+          }
+        ],
+        "object_sha256": "cbc68f67a6fa55128400c9d555b0afee927e1e1b4e0a43c7d7bf4a0148023c2b",
+        "linked_sha256": "8416c23812de000a1ba00b95d9b85d8c3f0f354b057f1a57202b4436eac74395",
+        "target_object_sha256": "92aedbbfab40525aa85cef017371aefb2c5687cfd988918a96ee572466f4ffef",
+        "diff_object_sha256": "3391b6cd625ce8f5d4cdb1ca72e7cf672d3ac87593365314dc9befc28c976b73",
+        "diff_sha256": "29fb60c5532f51926aac7c8e34cdab9cf12f5df85b2597d738d9e232d01ea98a"
+      },
+      {
+        "id": "compare_eagl_gouraud_begin",
+        "functions": [
+          {
+            "name": "Begin__Q24EAGL11DrawGouraudQ24EAGL13PrimitiveType",
+            "address": "0x801e67a4",
+            "size": 436,
+            "binding": 1,
+            "compiled_address": "0x801e67a4",
+            "compiled_size": 436,
+            "target_sha256": "eee226aec98bee3a0562f6a0ec99df7a75deb7cc312f4593b03dc4918f514a56",
+            "compiled_sha256": "e5efda55f424a7a35c9c921c2f207672a7648086ce16198bf12a8c3803f71c1b",
+            "differing_bytes": 59,
+            "status": "partial",
+            "objdiff_percent": 97.98165,
+            "fuzzy_match_percent": 97.98165
+          }
+        ],
+        "object_sha256": "c44c0ed784dd6bac2aa8e5b9ecd2afd34a36c6053fea1e5d6808e873d751c309",
+        "linked_sha256": "6cbca68fa658eba8209f5cd622d58b7524d379c0ea3b1c43b79cb8f577989ec1",
+        "target_object_sha256": "75578cb05442908aa1b51c8233458f8d4713055193705196c405fa40226d6450",
+        "diff_object_sha256": "5dcdce569726c945ae6a305434431a739fa39072743904e72cdaa1ea5a50c385",
+        "diff_sha256": "19db25a658096926a99b48282afb499557f8c9ee8b1c86ece1caf33ae401c018"
+      },
+      {
+        "id": "compare_eagl_textured_begin",
+        "functions": [
+          {
+            "name": "Begin__Q24EAGL12DrawTexturedQ24EAGL13PrimitiveType",
+            "address": "0x801e7578",
+            "size": 436,
+            "binding": 1,
+            "compiled_address": "0x801e7578",
+            "compiled_size": 436,
+            "target_sha256": "9c678a5fdcb789fff8d7bcd12c1f43cebbd4ebdd16a97b0b21c641ce60796dfe",
+            "compiled_sha256": "21fa3f7c80583c5515cfaa3f2561385cc440d69f1eea896997df886ba41ebb06",
+            "differing_bytes": 59,
+            "status": "partial",
+            "objdiff_percent": 97.98165,
+            "fuzzy_match_percent": 97.98165
+          }
+        ],
+        "object_sha256": "2c1cefc8ed0bfa3ba4da199bb038591d022d805170de76cf56cb91b93397c4c0",
+        "linked_sha256": "81337eca0880fbc062ffae5543c9216cea7b2b9d71c1c612900e33205d95be57",
+        "target_object_sha256": "2b19db21e5ecafc642e47e9ae0dad67cdfb4c62339a1e5f7b5138eb7f9bbd795",
+        "diff_object_sha256": "54dd0aef9e403621a339dd1ff98ac23b4ab0b88196899ce26ab5bd509a8ac18c",
+        "diff_sha256": "b210bdf86672ab375a712bcd501ec03d6e576b71d900201df3e23bcae62e856f"
       }
     ]
   },
@@ -12916,14 +13010,14 @@
   "dol_sha1": "6abed07aefb9be8cb2cd3c4e0fa53a1fde8db04d",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1369028,
+    "matching_code_bytes": 1373500,
     "total_executable_code_bytes": 2492032,
-    "percent": 54.936212697108225,
+    "percent": 55.115664646360884,
     "categories": {
-      "reconstructed_game": 976812,
+      "reconstructed_game": 981284,
       "restored_library": 392216
     },
-    "matching_functions": 7272
+    "matching_functions": 7290
   },
   "input_sha256": {
     "config/GR8E69/AX.json": "24ff5b9f21cad950ae286f1789b084b0c66a95faa490b40bcf692a96c0f4328b",
@@ -13404,6 +13498,8 @@
     "config/GR8E69/comparisons/cpu_detect.json": "34711aecbb7ce6d9e0e6e41bb27b58376308fbaa30127f735e70faac910f0193",
     "config/GR8E69/comparisons/device_constructors.json": "3238ac260b34192e1bf28ba4df956156b26d9be31bd9153ec5919db31aa61403",
     "config/GR8E69/comparisons/device_init.json": "8818a2665e40e724ed045720b679336eda4b13aeea44641306da61ce9734bad8",
+    "config/GR8E69/comparisons/eagl_draw_primitive.json": "e392b2232d59bec24bff00cfcb056f05e4bdff10a2d7f86496b306f14f17282a",
+    "config/GR8E69/comparisons/eagl_gouraud_begin.json": "e2dc1f3e5f0097ac5c68feda4e188e142b93b5ed1bebc8dd6d633aba7dc6710d",
     "config/GR8E69/comparisons/eagl_msh_color_slots_lit.json": "efbea08604a511d3d0fd08f2b9128f63bad78aac855390833397d7fde0c97e6b",
     "config/GR8E69/comparisons/eagl_msh_falloff_texture1_env_lit.json": "98e444029d756f782f3860030f1f0ef5860c299065e5e28960b9f3525db2b44a",
     "config/GR8E69/comparisons/eagl_msh_texture1_env_lit.json": "8e42857f508994a5a7d2ec4891615d9270eb4b59c946f067a90af02413c39ec0",
@@ -13412,6 +13508,7 @@
     "config/GR8E69/comparisons/eagl_msh_texture2_env_lit.json": "f36072dc51b0a9c918b22dcabb862133d0c9571d98562b12bf546d61620494f4",
     "config/GR8E69/comparisons/eagl_msh_texture2_lightmap_lit.json": "4a150ca850b23a064de709a87840a2abc959f1c14b7f9f301860b0c476ac8ca9",
     "config/GR8E69/comparisons/eagl_msh_texture2_lit.json": "74362db8006bf221394746fb59d77802bd62530fe7c765e33d6734b2d54b755a",
+    "config/GR8E69/comparisons/eagl_textured_begin.json": "2f442d26cf4bca925a44b11cc3873dbd632d97f4a5d27b87ad3f19d00ce7a391",
     "config/GR8E69/comparisons/explosion_height.json": "3dc9e536c4c5b769b5c7fc12dc3b5b925775a864a729abded221f0d58ac55525",
     "config/GR8E69/comparisons/explosion_obstructions.json": "7d9069f85be5c3958650a33e6d204db75a90f9015f923c9474f3f8616ad208f2",
     "config/GR8E69/comparisons/explosion_ray.json": "e57d501be95ac4b5387355dba12a25a96ac55533f14730ee5e961f3e2e486859",
@@ -13578,7 +13675,7 @@
     "config/GR8E69/comparisons/sphere_visibility.json": "2293c09db6d2ed5ef7b02055a6ae53de114dc74a2e9d1c26c35e5ae332c2367e",
     "config/GR8E69/comparisons/thrown_bullet_commit.json": "5fbd1600a50b8e5e43e5b699dab2b0a975a23afe9beb36ce13c250c837f27e66",
     "config/GR8E69/comparisons/triangle_nearest.json": "1db65edb247e6e751b7dbe2d2e1d1945077ce757d9eaf20f4c8353f3b1eb8c51",
-    "config/GR8E69/comparisons.json": "3de2f75e5d60440abe4cbbfc7875ccd7cb7e59863a028c9b83e7831fc6d845cc",
+    "config/GR8E69/comparisons.json": "dff985572efec40e0d5fea108911452992d97eea49937d8ec35569a9911daf3b",
     "config/GR8E69/compartment_draw_enabled.json": "730b38a0998449f373a9662e21aca81719a2c97d3343655dd4bdbf108cf66b4e",
     "config/GR8E69/compartment_init.json": "c81d407c5a80e7637234adc8c653bb20d536159d7c6b2a164ec1cc43f40f1a7c",
     "config/GR8E69/compartment_instance_loaders.json": "823865f150f0812ae043dcb98a095dea11de008524e96be32931e73f394fa31c",
@@ -13780,12 +13877,17 @@
     "config/GR8E69/eagl_cpt_texture2envmap_render.json": "a99b8497bfed5fda8494dce4b5a6ed603a4bce57b7026fef5378ad5c8fafc919",
     "config/GR8E69/eagl_cpt_texture2lightmap_render.json": "6f30e4d42d0062d02caf49bb7ff1b9a9a5187e15957005538b33bad2e77727e4",
     "config/GR8E69/eagl_device_cmn.json": "2460b553e202f8e3f7f0cc38100893534f7954966c2edef221857890caa0878e",
+    "config/GR8E69/eagl_draw_array.json": "341795da6231f42033a9f144cea7d4aa248b2ca4f1c2f1e318c075cfa2f8d3b2",
+    "config/GR8E69/eagl_draw_flush.json": "2176f0ec966c4c7de401439463c8f7e4b0a623da057ed002087fef95b04301aa",
     "config/GR8E69/eagl_draw_gouraud.json": "d6d6134f6e6e05988743cf3739cc5f652889575c8ca08f37f772d6bbbb717ca6",
     "config/GR8E69/eagl_draw_gouraud_render.json": "29779d6892881dd070a29ae9f9efc0ea92da5c87a49d4016812f8f74278d7b42",
+    "config/GR8E69/eagl_draw_parameters.json": "75c08235d49adb41b4053c474ac62075a5410a7ca049ae5c339cc5ffa4abb2a9",
     "config/GR8E69/eagl_draw_particle.json": "4d42a77e18547da4b068aec7bd705acb3ee1782058679fced67c573f78c96396",
     "config/GR8E69/eagl_draw_particle_render.json": "9cf870e7bcc2fc183832bb84a3280336f891b7dd41271ce4e274ac6426d42cba",
+    "config/GR8E69/eagl_draw_setup.json": "590ff6229302e1e78a0f78b5fc092cb6fee800afed720ed5482cae708000c113",
     "config/GR8E69/eagl_draw_texture.json": "8242eb7a2d47e386cddf1d54aa36079a65a49561297a2b06f70248b47e16e63d",
     "config/GR8E69/eagl_draw_texture_render.json": "cfc0a713975f47a4017ef3abc2bd9934ced801fff58c231d022497ac0ba0062f",
+    "config/GR8E69/eagl_gouraud_vertices.json": "e7eb5b1822534044399aff57c860dab3722e0418f074fae2161fd4a2e25e4da5",
     "config/GR8E69/eagl_increment_arrays.json": "e7efd85bc6c39d8dc9b8c6ac71935b7bc3f6a7ae75af931b6daf3a579780644d",
     "config/GR8E69/eagl_loading_constructor_pool.json": "4b6a7f0045eb840010919cb29dcc78fc60e607c279a3ee68ee2a0cb429c6e727",
     "config/GR8E69/eagl_loading_dlsym.json": "9651159f4692a45f1043a18a8603bf9ab5d74326f40682b69e16d757dc796040",
@@ -13886,6 +13988,7 @@
     "config/GR8E69/eagl_tar_swap_shape.json": "446183aa8457911cd6ae6cf93539277ea158d273a852ef403928a8cc259d779e",
     "config/GR8E69/eagl_tar_use.json": "147bec3db0cea116794438b100e10ff52306c9d4da862b0a472fafd9549399f9",
     "config/GR8E69/eagl_tevstage.json": "a74c5e045b9d6ba43fd2f567626f3f1d504ea60daa384a0befc3fcfcdfd55c01",
+    "config/GR8E69/eagl_textured_vertices.json": "6bafc439790d45b7eb8d29458d40c33338f80f03f799b757e23fec79c984ec31",
     "config/GR8E69/eagl_transform_appendmatrix.json": "9dfcd431cdee96bb464f24aa4584d67e8032b9c162951cd377cc486fe049962e",
     "config/GR8E69/eagl_transform_appendtranslate.json": "9c3d3d33bc88235a97306f178f58aefdb710d565e9eb702b05e03aec12a3cead",
     "config/GR8E69/eagl_transform_buildmatrix.json": "4cc8f5b6f988ea74602abd9834df238e5b1bc125ae5935cbb064d7c8bfa62d6f",
@@ -14615,7 +14718,7 @@
     "config/GR8E69/popup_message_dtor.json": "ad615c2d02ccd9d8fdee2dcbab40f5598d04222fc26509841431b89f6c5c011b",
     "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
     "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
-    "config/GR8E69/project.json": "b8a1db408d67073872552045ac876cd3b5a8dd5a94f03fcd01ef2f7ff5a79f1f",
+    "config/GR8E69/project.json": "059a1c24a8b3f480308a279e0d0990c8475ac9bb3f8c7f367b5674cd2c7e6e9f",
     "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
     "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
     "config/GR8E69/projectile_collision_id.json": "f5218fa896d09cc78c143f20c86bf74f21af1c0b47093737d74acd284b8c5bf5",
@@ -16105,6 +16208,10 @@
     "include/game/EAGLAnim/Skeleton.h": "a73072e2401e9734284b148eaceca34f9aebd042c70e1418105fa43b3a9cf331",
     "include/game/EAGLAnim/StatelessF3.h": "c7ac057730a10534318b361af764ba4476dac16761a8ef97c84a4842316b8de9",
     "include/game/EAGLAnim/StatelessQ.h": "018b60a42ddab1b411d6db5317635855e53dda80ca4e2c7eb6bd578c077731db",
+    "include/game/EAGLDraw.h": "b2a4f5e5714b043dc39156457e4e67c787454d6f66c9b086dffabdda89ab519a",
+    "include/game/EAGLDrawEdit.h": "0c541f3757aea0aa2fec7128f4dce35584b7c1f73e556e16a95d657dd7e15b9b",
+    "include/game/EAGLDrawInline.h": "44ad0b09828533de8a9121e9871ec31f30e4257c59fc93fa97f73ff7594bdab8",
+    "include/game/EAGLDrawPrimitive.h": "2038e810170266498d2f26d988a2323832eda730c23a7d708516e97c8e4e2a08",
     "include/game/EAGLDynamicLoader.h": "cba549cae9f23e23046f6bda0bbdd904c3e18343d91500f117cd276c4bf263de",
     "include/game/EAGLGeoPrimState.h": "765381a4df0bc12e501732bc705954fc88f6c0ecf1ac4ae363c296e9e152d1ef",
     "include/game/EAGLLoading.h": "d705e7083a39bef71bdce0ba63dd163ef809ac37652454bb6cfef83d12428a99",
@@ -16947,12 +17054,19 @@
     "src/eagl/eagl_cpt_texture2_render.cpp": "13b64133e2cec6c5e1a20b2eed8c8e68d09fe901d22bcf5e79694277986f0285",
     "src/eagl/eagl_cpt_texture2envmap_render.cpp": "b60791fd173c965ec4453886a7a31e16179559f87eb244680e935c4c24d8cffc",
     "src/eagl/eagl_cpt_texture2lightmap_render.cpp": "ccab8588bedf7dfc08790d88c135373177d14a219fb6b0fae538ccf5303b627b",
+    "src/eagl/eagl_draw_array.cpp": "2287417b8ec9578af07137d4024f703d64bf725e45ef1c9d92a8f8743ad7770e",
+    "src/eagl/eagl_draw_flush.cpp": "32abb64f0d86f3c2007876fc4e792cb2a9bd600b7df941172fff6f0cfcaea136",
     "src/eagl/eagl_draw_gouraud.cpp": "8e1b93f01602aa697a27e473fc5d456474e4a3e9a25335b2e9d073b2bc09eff0",
     "src/eagl/eagl_draw_gouraud_render.cpp": "a708cede497cef0a5b5743ac5c4cc163f9aa642090b81fd107176035bd8ff202",
+    "src/eagl/eagl_draw_parameters.cpp": "d35885f9cf35c84ec401632fdbae5e72aec4887b80b50daaec28f0d1ffb50e9f",
     "src/eagl/eagl_draw_particle.cpp": "6b4d5f18b3e12d0c6af89e4d765213a45246032bdaa752236716cf866f3b207d",
     "src/eagl/eagl_draw_particle_render.cpp": "9433b45d24e6b522bfdf2a8249e9ec14d061a56d18c4850225ea6e55f01bd3ae",
+    "src/eagl/eagl_draw_primitive.cpp": "1a9e65a37a7f31b7d2e7a259b22a14af8b5619ca961317200efa048a0f84adf0",
+    "src/eagl/eagl_draw_setup.cpp": "52a692970f1e79a985561c4d4e81f4112b57c86237e58e442fb61efea6328883",
     "src/eagl/eagl_draw_texture.cpp": "b2bf52f9327db0b86a9c5ec5592e5a0d2b00ec2c23280b55cd2d7eae4444c654",
     "src/eagl/eagl_draw_texture_render.cpp": "09440a16c6f3ee82265dee4e38ebfb2c03f7d24bc7a9a3a43fd749b7307c4aa8",
+    "src/eagl/eagl_gouraud_begin.cpp": "9ce8f0e44f3b9acde7e20fcf2f639189c59c0baf6aff1e11df89476b20045e6a",
+    "src/eagl/eagl_gouraud_vertices.cpp": "233777e7098e0e82d3d787443a1df55596739c3a6b896f0142de50ad9d18b6ec",
     "src/eagl/eagl_increment_arrays.cpp": "3eff94d47841ee03108c1c2e3e34ab678ceb5bd23a802631fd8677dea4991a30",
     "src/eagl/eagl_matrix4_mult.cpp": "fece47ce7b702ed67790a0656edfaa7eaef818703ca93b20f7ae018765959c98",
     "src/eagl/eagl_model_scale.cpp": "6cd75b88477283848da91f364b8557e147395be04d6389ddfe7b4e78624f7041",
@@ -17050,6 +17164,8 @@
     "src/eagl/eagl_tar_swap_clut.cpp": "f25c79b10c15c8078014f198a5b9b34d80855fe6bb8f3be8f634778a90cda8a2",
     "src/eagl/eagl_tar_swap_shape.cpp": "adfb4fec266b75e32fbef87866e1935cef6d030e0e4639a7b1e2cdf803a7b809",
     "src/eagl/eagl_tar_use.cpp": "7fdb069af665a701e2c7a0f7906ca304db8d78668fb516572d708f4dd9d44733",
+    "src/eagl/eagl_textured_begin.cpp": "2dd0d62d136d9c65b66fb3200996a6a92dec4ef405a896316fe56bc112eb883f",
+    "src/eagl/eagl_textured_vertices.cpp": "c2dc0c60fa59ec31e3956610453f9731013a1b3bde796e4639d934ba3c42659b",
     "src/eagl/eagl_transform_appendmatrix.cpp": "86fd468618de9ac98a941d9136f6eb5a612b31c24e6b9c0a852e68ff82658e33",
     "src/eagl/eagl_transform_appendtranslate.cpp": "21ec2ec9e8f9ecd4bea0f3b8543c71a5f489e10038e74bca782f9b12b26ffefd",
     "src/eagl/eagl_transform_buildmatrix.cpp": "521ce728bce2f2cc0a468ec5ebe82138ac131b8e10fdc6ebb7fbb4f50cc27c91",
@@ -72021,6 +72137,114 @@
       "discarded_functions": [],
       "object_sha256": "9db978def523fdd07a1f70d21cacaa8629ece8b8ae6b4b11cbfb30b3a9c48896",
       "linked_sha256": "c9014b4482253581948669a69c5ad9eb214e2657a6e3f027113a4502a835b51c"
+    },
+    {
+      "id": "eagl_draw_setup",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 236,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "2ddef8f9b20202cc71d319b351012654b9c46b8bd84f199463b99a5efe570741",
+      "linked_sha256": "da7be034d9e83be595d92a66df8eb609650f733da1c55aee992e2eec375cb528"
+    },
+    {
+      "id": "eagl_draw_array",
+      "category": "reconstructed_game",
+      "functions": 3,
+      "code_bytes": 592,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "b7a3897b7b01c46ea8f17e261a0052a863df750c0e19bbd9de723f0912ef193d",
+      "linked_sha256": "0b7114a2c353c02bc7849325788b807526c627488b7ddbb6c730b5b18faeb157"
+    },
+    {
+      "id": "eagl_draw_parameters",
+      "category": "reconstructed_game",
+      "functions": 3,
+      "code_bytes": 492,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "18d5feffa2165c090fe54ccc95a0dd587c098517756ea7a363f34dce33a0fc90",
+      "linked_sha256": "483059332bada915424a48abdb881f4e4598994cb82659d37efc8306ee499ad1"
+    },
+    {
+      "id": "eagl_draw_flush",
+      "category": "reconstructed_game",
+      "functions": 7,
+      "code_bytes": 772,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "659e75ac38ed0dc6f193086f6070ec73224897ec3d5e7878358604a0cd04368e",
+      "linked_sha256": "973b46f87095483471d3d003a840e0a9bd2aae895f0d2d5280a594b6e568cea6"
+    },
+    {
+      "id": "eagl_gouraud_vertices",
+      "category": "reconstructed_game",
+      "functions": 2,
+      "code_bytes": 1160,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "368d0d4f29bd915442057b6c62f8579b4d0113a33b5b9d320c27246b16a9e952",
+      "linked_sha256": "9b15db72d75e444350207cdd4c786757f4f80eb1887354c72970e5adc1a09de0"
+    },
+    {
+      "id": "eagl_textured_vertices",
+      "category": "reconstructed_game",
+      "functions": 2,
+      "code_bytes": 1220,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "15b227608f987d68dcce8468684d1c69ddbd5fea42c64f62364cf075616866b5",
+      "linked_sha256": "33ab5ab0fd4198d52bf4c9bedfa0224a2339f5b52802ad76c505c8033a2d92aa"
     }
   ],
   "code_map": {
@@ -87920,15 +88144,8 @@
         ]
       },
       {
-        "name": "Unknown file/.text @ 801e604c",
+        "name": "Unknown file/.text @ 801e6138",
         "ranges": [
-          {
-            "address": "0x801e604c",
-            "size": 236,
-            "kind": "function",
-            "name": "SetUpGeoPrim__Q24EAGL9DrawArrayi",
-            "evidence": "unknown-file"
-          },
           {
             "address": "0x801e6138",
             "size": 240,
@@ -87956,21 +88173,12 @@
             "kind": "function",
             "name": "Begin__Q24EAGL11DrawGouraudQ24EAGL13PrimitiveType",
             "evidence": "unknown-file"
-          },
-          {
-            "address": "0x801e6958",
-            "size": 584,
-            "kind": "function",
-            "name": "End__Q24EAGL11DrawGouraud",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x801e6ba0",
-            "size": 576,
-            "kind": "function",
-            "name": "AddVertex__Q24EAGL11DrawGouraudRC6COORD3RCQ24EAGL6Colour",
-            "evidence": "unknown-file"
-          },
+          }
+        ]
+      },
+      {
+        "name": "Unknown file/.text @ 801e6de0",
+        "ranges": [
           {
             "address": "0x801e6de0",
             "size": 248,
@@ -87998,124 +88206,29 @@
             "kind": "function",
             "name": "Begin__Q24EAGL12DrawTexturedQ24EAGL13PrimitiveType",
             "evidence": "unknown-file"
-          },
-          {
-            "address": "0x801e772c",
-            "size": 584,
-            "kind": "function",
-            "name": "End__Q24EAGL12DrawTextured",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x801e7974",
-            "size": 636,
-            "kind": "function",
-            "name": "AddVertex__Q24EAGL12DrawTexturedRC6COORD3RCQ24EAGL6ColourRC6COORD2",
-            "evidence": "unknown-file"
-          },
+          }
+        ]
+      },
+      {
+        "name": "Unknown file/.text @ 801e7bf0",
+        "ranges": [
           {
             "address": "0x801e7bf0",
             "size": 344,
             "kind": "function",
             "name": "SetTexture__Q24EAGL12DrawTexturedPQ24EAGL3TAR",
             "evidence": "unknown-file"
-          },
-          {
-            "address": "0x801e7d48",
-            "size": 168,
-            "kind": "function",
-            "name": "__Q24EAGL9DrawArray",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x801e7df0",
-            "size": 152,
-            "kind": "function",
-            "name": "_._Q24EAGL9DrawArray",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x801e7e88",
-            "size": 272,
-            "kind": "function",
-            "name": "SetGeoPrim__Q24EAGL9DrawArrayPQ24EAGL7GeoPrim",
-            "evidence": "unknown-file"
-          },
+          }
+        ]
+      },
+      {
+        "name": "Unknown file/.text @ 801e7f98",
+        "ranges": [
           {
             "address": "0x801e7f98",
             "size": 160,
             "kind": "function",
             "name": "SetPrimitiveType__Q24EAGL9DrawArrayQ24EAGL13PrimitiveType",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x801e8038",
-            "size": 136,
-            "kind": "function",
-            "name": "SetParamName__Q24EAGL9DrawArrayPCc",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x801e80c0",
-            "size": 152,
-            "kind": "function",
-            "name": "SetVar__Q24EAGL9DrawArrayPCcPvii",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x801e8158",
-            "size": 204,
-            "kind": "function",
-            "name": "SetVar__Q24EAGL9DrawArrayiPvii",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x801e8224",
-            "size": 216,
-            "kind": "function",
-            "name": "Draw__Q24EAGL9DrawArrayi",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x801e82fc",
-            "size": 40,
-            "kind": "function",
-            "name": "SetLocalMatrix__Q24EAGL9DrawArrayRC7MATRIX4",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x801e8324",
-            "size": 232,
-            "kind": "function",
-            "name": "InternalFlush__Q24EAGL11DrawGouraud",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x801e840c",
-            "size": 8,
-            "kind": "function",
-            "name": "GetState__Q24EAGL11DrawGouraud",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x801e8414",
-            "size": 232,
-            "kind": "function",
-            "name": "InternalFlush__Q24EAGL12DrawTextured",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x801e84fc",
-            "size": 8,
-            "kind": "function",
-            "name": "GetState__Q24EAGL12DrawTextured",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x801e8504",
-            "size": 36,
-            "kind": "function",
-            "name": "SetModelMatrix__Q24EAGL12DrawTexturedRC7MATRIX4",
             "evidence": "unknown-file"
           }
         ]

@@ -209,6 +209,9 @@
     "comparisons/moh_vehicle_update.json",
     "comparisons/moh_vehicle_end.json",
     "comparisons/moh_vehicle_find.json",
-    "comparisons/moh_vehicle_add.json"
+    "comparisons/moh_vehicle_add.json",
+    "comparisons/eagl_draw_primitive.json",
+    "comparisons/eagl_gouraud_begin.json",
+    "comparisons/eagl_textured_begin.json"
   ]
 }

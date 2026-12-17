@@ -1,0 +1,60 @@
+{
+  "id": "eagl_draw_parameters",
+  "source": "src/eagl/eagl_draw_parameters.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801e8038",
+      "size": 492
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bdb2c",
+      "size": 64
+    }
+  ],
+  "functions": [
+    {
+      "name": "SetParamName__Q24EAGL9DrawArrayPCc",
+      "address": "0x801e8038",
+      "size": 136,
+      "binding": 1
+    },
+    {
+      "name": "SetVar__Q24EAGL9DrawArrayPCcPvii",
+      "address": "0x801e80c0",
+      "size": 152,
+      "binding": 1
+    },
+    {
+      "name": "SetVar__Q24EAGL9DrawArrayiPvii",
+      "address": "0x801e8158",
+      "size": 204,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "strcmp": "0x802669b4",
+    "PrintMessage__4EAGLiPCce": "0x801e8890"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "singledraw.cpp",
+  "original_file_index": 2668
+}

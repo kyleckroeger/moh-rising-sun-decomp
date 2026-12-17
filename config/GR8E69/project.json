@@ -2710,7 +2710,13 @@
     "moh_vocal_playing.json",
     "moh_whiz_copy.json",
     "moh_reload_ctor.json",
-    "moh_gunshot_end.json"
+    "moh_gunshot_end.json",
+    "eagl_draw_setup.json",
+    "eagl_draw_array.json",
+    "eagl_draw_parameters.json",
+    "eagl_draw_flush.json",
+    "eagl_gouraud_vertices.json",
+    "eagl_textured_vertices.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

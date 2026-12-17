@@ -312,6 +312,58 @@ arrays, whose two/three-element declarations agree with their 8/12-byte symbols.
 Their default PCode arrays and last-source arrays are likewise bounded by the
 original named objects. These external objects earn no source credit.
 
+## Single-draw buffers
+
+The compiler marker for `singledraw.cpp` (file record 2668) starts at
+`0x801e604c`. Its local symbol `Elem_This.1698` identifies 16 bytes of
+storage at `0x803ff380`. The code reads and writes only the first word.
+Codex assisted this reconstruction from GR8E69. The
+[buffer declarations](../include/game/EAGLDraw.h) use descriptive member names
+and preserve unknown fields. Return types for the status methods are inferred
+from their zero and one results.
+
+| Linked fragment | Functions | Code bytes |
+| --- | ---: | ---: |
+| [Set up a batch](../src/eagl/eagl_draw_setup.cpp) | 1 | 236 |
+| [DrawArray construction, deletion and binding](../src/eagl/eagl_draw_array.cpp) | 3 | 592 |
+| [Parameter lookup and assignment](../src/eagl/eagl_draw_parameters.cpp) | 3 | 492 |
+| [Draw, flush, state and matrix access](../include/game/EAGLDrawInline.h) | 7 | 772 |
+| [Gouraud End and AddVertex](../src/eagl/eagl_gouraud_vertices.cpp) | 2 | 1,160 |
+| [Textured End and AddVertex](../src/eagl/eagl_textured_vertices.cpp) | 2 | 1,220 |
+
+The 60-byte `DrawArray` owns an 88-byte dynamic model and a 260-byte display
+list. Binding a geometry primitive walks the render method's null-terminated
+field-name table and allocates twelve bytes per variable plus a four-byte size
+prefix. Zero stride binds a single value immediately. For strided variables,
+each batch advances by the starting vertex times the stride. A length of -1
+uses the current batch length. The designated count slot points to the shared
+word in `Elem_This`. The complete allocation label, alignment warning and
+static storage are checked separately from the 4,472 code bytes.
+
+The Gouraud and textured paths place the array at offsets 12 and 16 and
+return the state at offsets 124 and 144. The buffers hold 192 vertices with
+12-byte positions, four-byte colors and optional eight-byte texture coordinates.
+At capacity they finish edits, flush and resume. Primitive 0x98 carries the last
+two vertices forward and 0xb0 carries the last one. The separate `End` paths
+retain a second flush for these types even though the first normally empties
+the buffer.
+
+Three comparisons retain the original primitive switch in the verified image.
+The [primitive setter](../include/game/EAGLDrawPrimitive.h) differs by four
+bytes out of 160 (98.375% objdiff). Both
+[Gouraud](../src/eagl/eagl_gouraud_begin.cpp) and
+[textured](../src/eagl/eagl_textured_begin.cpp) `Begin` differ by 59 bytes
+out of 436 (97.98165% each). The compiler places the zero-overlap assignment
+differently in the standalone and inlined switches. The observed 0xa0 case
+takes the default path. The setter rejects 0xb0 even though the vertex paths
+handle it. These 1,032 bytes earn no exact credit.
+
+[Isolated PowerPC tests](../tests/test_single_draw.py) compare the partial
+switches with the original across nine primitive values. They also check the
+allocation prefix, release sizes, parameter lookup, alignment warning, final
+short batch, display-list selection, cache calls and vertex carryover.
+Hardware and model draw calls are stubbed. Frame output remains untested.
+
 ## State-name lookup
 
 `StringToPlatformStateEnum` and `StringToCommonStateEnum` add 4,096 code bytes
