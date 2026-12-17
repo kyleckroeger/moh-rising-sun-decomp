@@ -33,14 +33,22 @@ class SingleDraw(unittest.TestCase):
             raise unittest.SkipTest(str(exc))
         ppc.symbols = {s['name']: s for s in ppc.original.symbols() if s['section']}
 
-    def linked(self, unit):
+    def linked(self, unit, *dependencies):
         path = native('eagl_' + unit)
         if not (path / 'compiled.elf').exists():
             self.skipTest('Build the draw units and comparisons first')
-        return Run(path)
+        r = Run(path)
+        for name in dependencies:
+            # Additional exact fragments retain their original entry points.
+            linked = ppc.Elf32((native('eagl_' + name) / 'compiled.elf').read_bytes())
+            for s in linked.sections:
+                if s['flags'] & 2 and s['size']:
+                    data = bytes(s['size']) if s['type'] == 8 else linked.contents(s)
+                    r.u.mem_write(s['address'], data)
+        return r
 
     def test_lifecycle(self):
-        r = self.linked('draw_array')
+        r = self.linked('draw_array', 'draw_geometry')
         array(r, OBJ)
         allocations = []
 
@@ -66,8 +74,72 @@ class SingleDraw(unittest.TestCase):
         self.assertEqual(r.trace[1:], [('free', VAR, 40), ('_._Q24EAGL12DynamicModel', MODEL, 3),
                                        ('free', LIST, 260), ('free', OBJ, 60)])
 
+    def test_single_draw_construction_and_deletion(self):
+        for kind, symbol, offset in KINDS:
+            with self.subTest(kind=kind):
+                r = self.linked(kind + '_lifetime')
+                base = OBJ + offset
+                textured = kind == 'textured'
+                size = 220 if textured else 200
+                state = OBJ + (144 if textured else 124)
+                method = 'rm_SingleDrawTexture' if textured else 'rm_SingleDrawGouraud'
+                blocks = iter([MODEL, LIST])
+
+                def allocate():
+                    r.tracecall('alloc', r.rr(3), r.rr(4))
+                    return next(blocks)
+
+                def matrix():
+                    r.tracecall('lookup', r.text(r.rr(3)))
+                    r.wr(r.rr(4), 1)
+                    return DATA
+
+                r.wr(addr('_12EAGLInternal.EAGLMalloc'), r.callback(0x80001900, allocate))
+                r.wr(addr('_12EAGLInternal.EAGLFree'),
+                     r.callback(0x80001904, lambda: r.tracecall('free', r.rr(3), r.rr(4))))
+                r.at('GetRegisteredVar__Q24EAGL13DynamicLoaderPCcRb', matrix)
+                r.at('__Q24EAGL12DynamicModel', lambda: r.rr(3))
+                r.at('__Q24EAGL12GeoPrimState', lambda: r.rr(3))
+                trace(r, '_._Q24EAGL12DynamicModel', 2)
+                trace(r, '_._Q24EAGL12GeoPrimState', 2)
+                r.u.mem_write(OBJ, b'\xa5' * size)
+                r.call('__Q24EAGL' + symbol, OBJ)
+                self.assertEqual(r.trace, [('alloc', 88, 0), ('alloc', 260, 0),
+                                           ('lookup', 'EAGL::ViewPort::gpModelViewMatrix')])
+                self.assertEqual(memory(r, OBJ, offset), bytes(offset))
+                self.assertEqual(r.rd(base + 60), 0x98 if textured else 0xb8)
+                self.assertEqual(r.rd(base + 64), addr(method))
+                self.assertEqual((r.rd(base + 80), r.rd(base + 84)), (1, DATA))
+                sizes = [2304, 768] + ([1536] if textured else [])
+                for i, length in enumerate(sizes):
+                    block = VAR + i * 4096
+                    r.wr(block, length)
+                    r.wr(OBJ + 4 * i, block + 4)
+                r.call('_._Q24EAGL' + symbol, OBJ, 1)
+                expected = [('free', VAR + i * 4096, length + 4) for i, length in enumerate(sizes)]
+                expected += [('_._Q24EAGL12GeoPrimState', state, 2),
+                             ('_._Q24EAGL12DynamicModel', MODEL, 3),
+                             ('free', LIST, 260), ('free', OBJ, size)]
+                self.assertEqual(r.trace[3:], expected)
+
+    def test_texture_flush_precedes_rebinding(self):
+        for count in (0, 3):
+            r = self.linked('textured_bind', 'draw_variable')
+            base = OBJ + 16
+            array(r, base)
+            r.wr(OBJ + 12, count)
+            r.cstring(DATA + 32, 'Texture')
+            r.string_stubs()
+            trace(r, SETUP, 2)
+            r.at(DRAW, lambda: r.tracecall('draw', r.rd(GEO + 20)))
+            r.wr(GEO + 20, 55)
+            r.call('SetTexture__Q24EAGL12DrawTexturedPQ24EAGL3TAR', OBJ, DATA + 1024)
+            self.assertEqual(r.trace, [(SETUP, base, 0), ('draw', 55)] if count else [])
+            self.assertEqual(r.rd(OBJ + 12), 0)
+            self.assertEqual((r.rd(GEO + 16), r.rd(GEO + 20)), (1, DATA + 1024))
+
     def test_binding_and_alignment(self):
-        r = self.linked('draw_parameters')
+        r = self.linked('draw_parameters', 'draw_variable')
         array(r, OBJ)
         r.at('strcmp', lambda: int(r.text(r.rr(3)) != r.text(r.rr(4))))
         r.at('PrintMessage__4EAGLiPCce', lambda: r.tracecall('alignment', r.text(r.rr(5)), r.rr(6)))

@@ -325,11 +325,14 @@ from their zero and one results.
 | Linked fragment | Functions | Code bytes |
 | --- | ---: | ---: |
 | [Set up a batch](../src/eagl/eagl_draw_setup.cpp) | 1 | 236 |
-| [DrawArray construction, deletion and binding](../src/eagl/eagl_draw_array.cpp) | 3 | 592 |
-| [Parameter lookup and assignment](../src/eagl/eagl_draw_parameters.cpp) | 3 | 492 |
+| [DrawArray construction and deletion](../include/game/EAGLDrawAllocation.h) and [geometry binding](../src/eagl/eagl_draw_geometry.cpp) | 3 | 592 |
+| [Parameter lookup](../include/game/EAGLDrawNames.h) and [assignment](../src/eagl/eagl_draw_variable.cpp) | 3 | 492 |
 | [Draw, flush, state and matrix access](../include/game/EAGLDrawInline.h) | 7 | 772 |
 | [Gouraud End and AddVertex](../src/eagl/eagl_gouraud_vertices.cpp) | 2 | 1,160 |
 | [Textured End and AddVertex](../src/eagl/eagl_textured_vertices.cpp) | 2 | 1,220 |
+| [Gouraud construction and deletion](../src/eagl/eagl_gouraud_lifetime.cpp) | 2 | 480 |
+| [Textured construction and deletion](../src/eagl/eagl_textured_lifetime.cpp) | 2 | 524 |
+| [Texture binding](../src/eagl/eagl_textured_bind.cpp) | 1 | 344 |
 
 The 60-byte `DrawArray` owns an 88-byte dynamic model and a 260-byte display
 list. Binding a geometry primitive walks the render method's null-terminated
@@ -338,7 +341,17 @@ prefix. Zero stride binds a single value immediately. For strided variables,
 each batch advances by the starting vertex times the stride. A length of -1
 uses the current batch length. The designated count slot points to the shared
 word in `Elem_This`. The complete allocation label, alignment warning and
-static storage are checked separately from the 4,472 code bytes.
+static storage are checked separately from the 5,820 code bytes.
+
+The deleting destructors pass 200 and 220 bytes to the free callback for
+Gouraud and textured objects respectively. Each constructor points the embedded
+primitive at its [registered method](#material-registration-and-vertex-arrays).
+The second parameter holds the model-view matrix returned by
+`DynamicLoader::GetRegisteredVar`. Both callers emit its 36-byte name at
+`0x802bdad8`. Each copy is verified and the Gouraud unit supplies the single
+linked copy. The loader implementation stays external to these fragments.
+`SetTexture` flushes queued vertices with the current binding before looking up
+the texture slot and storing the new pointer.
 
 The Gouraud and textured paths place the array at offsets 12 and 16 and
 return the state at offsets 124 and 144. The buffers hold 192 vertices with
@@ -360,8 +373,9 @@ handle it. These 1,032 bytes earn no exact credit.
 
 [Isolated PowerPC tests](../tests/test_single_draw.py) compare the partial
 switches with the original across nine primitive values. They also check the
-allocation prefix, release sizes, parameter lookup, alignment warning, final
-short batch, display-list selection, cache calls and vertex carryover.
+allocation prefix, release sizes, matrix lookup, parameter lookup, alignment
+warning, final short batch, display-list selection, cache calls, texture
+replacement order and vertex carryover.
 Hardware and model draw calls are stubbed. Frame output remains untested.
 
 ## State-name lookup
@@ -465,9 +479,12 @@ both parts' bounding spheres through a virtual slot of `CDrawContext`, whose tab
 
 ## CFader
 
-`CFader` owns a primitive that extends `EAGL::DrawGouraud` (240 bytes), adding a fade colour of
+`CFader` owns a 240-byte primitive that extends `EAGL::DrawGouraud`, adding a fade colour of
 four floats at `+0xd0`, a fade-in time at `+0xe0`, a fade-out time at `+0xe4` and the elapsed time
-at `+0xe8`. Its `Update` lerps the colour from black during the first interval, holds when the
+at `+0xe8`. The separate fader view reserves the full 208-byte prefix before
+the color. The [standalone destructor](#single-draw-buffers) establishes a
+200-byte draw object. The intervening eight bytes remain unidentified.
+Its `Update` lerps the colour from black during the first interval, holds when the
 second interval is the largest float, then lerps back. It doubles the colour, and draws a
 screen-covering quad when the result's alpha is positive, with channels clamped to 255. The unit
 compiles with `-ffast-math`, which folds subtractions and additions of the known zero red channel.

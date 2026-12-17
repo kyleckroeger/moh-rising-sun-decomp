@@ -21,12 +21,7 @@
     {
       "name": ".text",
       "address": "0x801e8038",
-      "size": 492
-    },
-    {
-      "name": ".rodata",
-      "address": "0x802bdb2c",
-      "size": 64
+      "size": 288
     }
   ],
   "functions": [
@@ -41,17 +36,11 @@
       "address": "0x801e80c0",
       "size": 152,
       "binding": 1
-    },
-    {
-      "name": "SetVar__Q24EAGL9DrawArrayiPvii",
-      "address": "0x801e8158",
-      "size": 204,
-      "binding": 1
     }
   ],
   "externals": {
     "strcmp": "0x802669b4",
-    "PrintMessage__4EAGLiPCce": "0x801e8890"
+    "SetVar__Q24EAGL9DrawArrayiPvii": "0x801e8158"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

@@ -1,6 +1,7 @@
 #ifndef GAME_EAGL_DRAW_H
 #define GAME_EAGL_DRAW_H
 #include "EAGLMaterial.h"
+extern "C" int strcmp(const char*, const char*);
 
 // Buffer views follow the original access widths. See docs/Rendering.md.
 struct COORD2 { float x, y; };
@@ -22,6 +23,13 @@ public:
     RenderMethod* method;
     int unknown_04;
     EAGLInternal::ParameterSlot parameters[1]; // Variable-length tail.
+};
+
+// Single-draw primitives bind the model-view matrix in slot one.
+class SingleDrawPrim : public GeoPrim {
+public:
+    EAGLInternal::ParameterSlot modelViewMatrix;
+    SingleDrawPrim(RenderMethod*);
 };
 
 class DrawArray {
@@ -70,8 +78,14 @@ public:
     int count;
     DrawArray array;
     PrimitiveType primitive;
-    unsigned char unknown_4c[48];
+    SingleDrawPrim geo;
+    EAGLInternal::ParameterSlot remaining[3];
     GeoPrimState state;
+    unsigned char unknownTail[16]; // Remaining storage from deleting destructor.
+
+    DrawGouraud();
+    ~DrawGouraud();
+    static void operator delete(void* p, unsigned int n) { EAGLInternal::EAGLFree(p, n); }
     void Begin(PrimitiveType);
     void End();
     void AddVertex(const COORD3&, const Colour&);
@@ -87,8 +101,15 @@ public:
     int count;
     DrawArray array;
     PrimitiveType primitive;
-    unsigned char unknown_50[64];
+    SingleDrawPrim geo;
+    EAGLInternal::ParameterSlot remaining[5];
     GeoPrimState state;
+    unsigned char unknownTail[16]; // Remaining storage from deleting destructor.
+
+    DrawTextured();
+    ~DrawTextured();
+    static void operator delete(void* p, unsigned int n) { EAGLInternal::EAGLFree(p, n); }
+    void SetTexture(TAR*);
     void Begin(PrimitiveType);
     void End();
     void AddVertex(const COORD3&, const Colour&, const COORD2&);
@@ -96,5 +117,16 @@ public:
     GeoPrimState* GetState();
     void SetModelMatrix(const MATRIX4&);
 };
+
+inline int DrawArray::FindParameter(const char* name) {
+    int found = -1;
+    for (int i = 0; i < parameterCount; ++i) {
+        if (!strcmp(name, geoPrim->method->fieldNames[i])) {
+            found = i;
+            break;
+        }
+    }
+    return found;
+}
 } // namespace EAGL
 #endif

@@ -34,10 +34,10 @@ class SourceVerification(unittest.TestCase):
         for unit in self.units:
             verify_unit(self.original, Elf32(self.linked(unit['id'])), unit)
         result = progress(self.original, self.units, self.project)
-        self.assertEqual(result['matching_code_bytes'], 1373500)
+        self.assertEqual(result['matching_code_bytes'], 1374848)
         self.assertEqual(result['total_executable_code_bytes'], 2492032)
         self.assertGreaterEqual(result['percent'], 25)
-        self.assertEqual(result['categories']['reconstructed_game'], 981284)
+        self.assertEqual(result['categories']['reconstructed_game'], 982632)
         self.assertEqual(result['categories']['restored_library'], 392216)
 
     def test_private_ppp_entry_point_requires_its_function_symbol(self):
@@ -176,12 +176,14 @@ class SourceVerification(unittest.TestCase):
 
     def test_shared_pool_is_verified_for_every_emitter_and_linked_once(self):
         report = json.loads((self.build / 'report.json').read_text())
-        copies = [(b['unit'], b['size']) for b in report['source_blobs']
-                  if b['address'] == 0x802AA878]
-        self.assertEqual(copies, [('moh_init_script', 28)])
+        for address, owner, size in [(0x802AA878, 'moh_init_script', 28),
+                                     (0x802BDAD8, 'eagl_gouraud_lifetime', 36)]:
+            copies = [(b['unit'], b['size']) for b in report['source_blobs']
+                      if b['address'] == address]
+            self.assertEqual(copies, [(owner, size)])
         for unit in self.units:
             for pool in unit['sections']:
-                if pool.get('shared_from') != 'moh_init_script':
+                if 'shared_from' not in pool:
                     continue
                 with self.subTest(unit=unit['id']):
                     damaged = bytearray(self.linked(unit['id']))

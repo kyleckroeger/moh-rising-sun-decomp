@@ -2716,7 +2716,12 @@
     "eagl_draw_parameters.json",
     "eagl_draw_flush.json",
     "eagl_gouraud_vertices.json",
-    "eagl_textured_vertices.json"
+    "eagl_textured_vertices.json",
+    "eagl_draw_geometry.json",
+    "eagl_draw_variable.json",
+    "eagl_gouraud_lifetime.json",
+    "eagl_textured_lifetime.json",
+    "eagl_textured_bind.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

@@ -21,12 +21,7 @@
     {
       "name": ".text",
       "address": "0x801e7d48",
-      "size": 592
-    },
-    {
-      "name": ".rodata",
-      "address": "0x802bdb1c",
-      "size": 16
+      "size": 320
     }
   ],
   "functions": [
@@ -41,20 +36,13 @@
       "address": "0x801e7df0",
       "size": 152,
       "binding": 1
-    },
-    {
-      "name": "SetGeoPrim__Q24EAGL9DrawArrayPQ24EAGL7GeoPrim",
-      "address": "0x801e7e88",
-      "size": 272,
-      "binding": 1
     }
   ],
   "externals": {
     "_12EAGLInternal.EAGLMalloc": "0x802d2e08",
     "__Q24EAGL12DynamicModel": "0x801da5a0",
     "_12EAGLInternal.EAGLFree": "0x802d2e0c",
-    "_._Q24EAGL12DynamicModel": "0x801dac38",
-    "AddGeoPrim__Q24EAGL12DynamicModelPQ24EAGL7GeoPrim": "0x801da610"
+    "_._Q24EAGL12DynamicModel": "0x801dac38"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
