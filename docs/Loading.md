@@ -160,9 +160,84 @@ record's member names and the state meanings. Not reconstructed yet: `StartNonAl
 
 `RCMP::AV_SUBTITLE_ARRAY` holds the parsed subtitles, 52 bytes each, and `RCMP::VD_SUBTITLE` draws them with one `TAR` per
 shape in the subtitle shape file. The display's loops are unreduced, so its fragments build with `-fno-strength-reduce`;
-that describes the code, not necessarily the original setting. Verified: the array's construction, destruction and lookup, a subtitle's defaults and setters, and the display's `Init`,
-`DeleteTars`, `CreateTars` and accessors. Inferred: member names. Not reconstructed: `FindSubtitle` (four instructions of
-order), the subtitle script parser (`AV_SUBTITLE_ARRAY::Init` and its helpers), `CreateWrappedStrings`, `Draw`.
+that describes the code, not necessarily the original setting. The array's construction, destruction, lookup and
+frame search match, as do the default subtitle settings, setters, display initialization, TAR management and
+accessors. The [shared declarations](../include/game/RcmpSubtitle.h) use inferred member names.
+The subtitle script parser (`AV_SUBTITLE_ARRAY::Init` and helpers) and display `Draw` remain open.
+
+### Subtitle text and wrapping
+
+This AI-assisted pass adds **19 matching functions and 6,408 executable bytes**.
+It builds on the font code already in this project, which used Frontline as
+a semantic reference. The GameCube symbols, instructions, pools and branch
+targets were checked against GR8E69.
+
+| Fragment | Entry | Functions added | Matching code bytes |
+| --- | --- | ---: | ---: |
+| [Font drawing and measurement](../src/ea/font_text.cpp) | `0x80293ebc` | 4 | 4,208 |
+| [Install driver extensions](../src/ea/fontdriver.cpp) | `0x802062f4` | 1 | 48 |
+| [Width tests, lengths and wrappers](../src/ea/wordwrap.cpp) | `0x801b4960` | 6 | 280 |
+| [Wrapping templates](../src/ea/wordwrap_text.cpp) | `0x80291ca0` | 6 | 1,656 |
+| [Frame search](../src/ea/subtitle_find.cpp) | `0x801b1350` | 1 | 148 |
+| [Coordinate helper](../src/ea/subtitle_coord.cpp) | `0x801b341c` | 1 | 68 |
+
+The old `fontdraw.cpp` fragment emitted the four entry points and `FONT_switchcase`.
+The drawing and measurement templates now have explicit instantiations for both
+unsigned character widths. The entry points forward to void templates and
+the known callers consume no return value. Their return declarations are
+inferred. The unchanged entry-point bytes receive no additional credit.
+
+The [font view](../include/game/Font.h) combines the glyph count at +10,
+flags at +12, line height bytes at +18 and +19, and table offset at +20
+with the existing scale, color and depth fields. Flag `0x40000` selects
+16-byte glyphs with a signed halfword advance at +14. Otherwise the stride
+is 12 and the advance is a signed byte at +8. Both text widths use the
+same two layouts. Slot lookup uses the original signed comparison against
+`code - 32` and then falls back to binary search. A missing newline resets
+horizontal position and kerning. Other misses try the opposite case and
+then character 127. The selected code carries into the next kerning call.
+The bounding box retains the target's unordered floating-point branches.
+
+The [driver views](../include/game/FontDriver.h) describe 20 bytes of callbacks
+and 28 bytes of extension storage. Installation copies the size supplied in
+the first word. The batched path sends up to 128 entries at a time and the
+user callback receives a first-batch flag. The font units use the existing
+`-G8 -fno-strength-reduce` profile. The complete 64-byte pool at `0x802bf2a8`
+matches, as do calls to the file-local case helper.
+
+Both RCMP wrappers require the width limit to be **strictly greater** than
+the measured width. A fitting string is borrowed unchanged. Otherwise the
+routine works on a stack copy, records space positions and replaces selected
+spaces with newlines. It inserts a line break inside a word when needed and
+advances the remaining space pointers after moving the suffix. The final copy
+uses the RCMP allocation callback. Its 24-byte label pool at `0x802b865c`
+matches. These fragments share the RCMP `-G0 -fno-strength-reduce` profile.
+The two length helpers preserve their local binding in `wordwrap.cpp`.
+
+`FindSubtitle` returns null for an empty array. Otherwise it finds the first
+frame greater than or equal to the query, then takes the preceding index,
+clamped to the available entries. A query at the exact start of the second
+subtitle therefore still selects the first. `Coord` returns four floats.
+The choice of `COORD4` follows the return storage and does not establish a
+historical type name.
+
+[CreateWrappedStrings](../src/ea/subtitle_wrap.cpp) remains a comparison.
+The shape index selects a texture, and two hotspots override the subtitle
+width with the difference of their horizontal coordinates. A valid locale
+index selects the narrow or wide wrapper according to the display mode.
+The record keeps the texture at +40, borrowed text at +44 and only an
+owned result at +48. The original converts the unsigned width before the
+shape test. The draft retains that value and performs the conversion on the
+fallback path. Constant loading, register use and the stack frame still
+differ. Both bodies are 496 bytes, with 167 differing bytes and 86.258064%
+initial objdiff similarity. The 16-byte pool at `0x802b85d8` matches.
+Only the original function is in the verified image. It earns no exact credit.
+
+[Isolated PowerPC tests](../tests/test_font_and_conversions.py) cover glyph
+fallback, newline spacing, 128+1 batching, frame boundaries, both text
+widths, wrapping and ownership. The partial is checked against the original
+with stubbed locale, shape and text services. These checks do not exercise
+the in-game renderer or original game assets.
 
 ## MAD movie codec
 

@@ -222,6 +222,7 @@
     "comparisons/eagl_cpt_texture2_lightmap_lit.json",
     "comparisons/eagl_cpt_falloff_texture1_env_lit.json",
     "comparisons/draw_context_constructor.json",
-    "comparisons/camera_angles.json"
+    "comparisons/camera_angles.json",
+    "comparisons/ea_subtitle_wrap.json"
   ]
 }

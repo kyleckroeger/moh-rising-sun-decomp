@@ -1,0 +1,46 @@
+{
+  "id": "compare_ea_subtitle_wrap",
+  "source": "src/ea/subtitle_wrap.cpp",
+  "category": "reconstructed_game",
+  "profile_from": "ea_subtitle_display.json",
+  "evidence": "docs/Loading.md#subtitle-text-and-wrapping",
+  "strip_unused": false,
+  "comparison_functions": [
+    "CreateWrappedStrings__Q24RCMP11VD_SUBTITLE"
+  ],
+  "context_units": [],
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801b36a4",
+      "size": 496
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b85d8",
+      "size": 16
+    }
+  ],
+  "functions": [
+    {
+      "name": "CreateWrappedStrings__Q24RCMP11VD_SUBTITLE",
+      "address": "0x801b36a4",
+      "size": 496,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GetSubtitle__Q24RCMP17AV_SUBTITLE_ARRAYUi": "0x801b132c",
+    "GetShape__CQ24EAGL3TAR": "0x801e0b64",
+    "SHAPE_hotspots": "0x80206af4",
+    "LOCALE_getstate": "0x802171e0",
+    "LOCALE_getstr": "0x80217378",
+    "WordWrapString__FP4FONTfPUsPPUsPb": "0x801b4a58",
+    "WordWrapString__FP4FONTfPcPPcPb": "0x801b4a38",
+    "GetNumberOfSubtitle__Q24RCMP17AV_SUBTITLE_ARRAY": "0x801b13e4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "subtitlevd.cpp",
+  "original_file_index": 2342
+}

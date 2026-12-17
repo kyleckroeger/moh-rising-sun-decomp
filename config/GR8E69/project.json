@@ -2731,7 +2731,22 @@
     "ai_OperationRestore.json",
     "draw_context_matrices.json",
     "matrix_startup.json",
-    "matrix_rotate.json"
+    "matrix_rotate.json",
+    "ea_font_text.json",
+    "ea_wordwrap.json",
+    "ea_wordwrap_text.json",
+    "ea_subtitle_find.json",
+    "ea_subtitle_coord.json",
+    "endian_unsigned_int.json",
+    "endian_unsigned_short.json",
+    "endian_prop_vector.json",
+    "endian_script_entries.json",
+    "endian_builtin_table.json",
+    "endian_void_pointer.json",
+    "endian_property_tables.json",
+    "offset_shape.json",
+    "offset_cdb.json",
+    "bpd_navigation_pointers.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

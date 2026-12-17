@@ -1,8 +1,7 @@
 #ifndef GAME_ENDIAN_H
 #define GAME_ENDIAN_H
 
-// Scoped original overload interface. Unsigned and template implementations
-// remain external; see docs/BPD.md for the accepted scalar wrappers.
+// Target-specific scalar and template conversions. See docs/BPD.md.
 void ChangeEndian(unsigned int &);
 void ChangeEndian(float &);
 void ChangeEndian(int &);

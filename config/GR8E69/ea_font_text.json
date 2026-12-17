@@ -1,0 +1,74 @@
+{
+  "id": "ea_font_text",
+  "source": "src/ea/font_text.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G8",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80293ebc",
+      "size": 4208
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bf2a8",
+      "size": 64
+    }
+  ],
+  "functions": [
+    {
+      "name": "FONT_drawtextx__H1ZUc_P4FONTffPCX01Pv_v",
+      "address": "0x80293ebc",
+      "size": 976,
+      "binding": 1
+    },
+    {
+      "name": "FONT_drawtextx__H1ZUs_P4FONTffPCX01Pv_v",
+      "address": "0x8029428c",
+      "size": 976,
+      "binding": 1
+    },
+    {
+      "name": "FONT_getrectx__H1ZUc_P4FONTPCX01PfN32_v",
+      "address": "0x8029465c",
+      "size": 1128,
+      "binding": 1
+    },
+    {
+      "name": "FONT_getrectx__H1ZUs_P4FONTPCX01PfN32_v",
+      "address": "0x80294ac4",
+      "size": 1128,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "FONTcurrentdriver": "0x80451220",
+    "FONT_bsearch": "0x802064bc",
+    "FONT_switchcase__Fi": "0x80206130",
+    "FONT_getkern": "0x80206424",
+    "FONTcurrentdriverext": "0x802d3318"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "fontdraw.cpp",
+  "original_file_index": 2771,
+  "local_externals": [
+    "FONT_switchcase__Fi"
+  ],
+  "sda_externals": [
+    "FONTcurrentdriver"
+  ]
+}
