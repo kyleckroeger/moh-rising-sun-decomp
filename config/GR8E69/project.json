@@ -2746,7 +2746,13 @@
     "endian_property_tables.json",
     "offset_shape.json",
     "offset_cdb.json",
-    "bpd_navigation_pointers.json"
+    "bpd_navigation_pointers.json",
+    "shell_loader.json",
+    "shell_render_contexts.json",
+    "fenginterface_images.json",
+    "fenginterface_string.json",
+    "shell_render_image.json",
+    "package_handler_dtor.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

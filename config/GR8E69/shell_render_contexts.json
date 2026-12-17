@@ -1,7 +1,19 @@
 {
-  "id": "compare_shell_render_contexts",
+  "id": "shell_render_contexts",
   "source": "src/frontend/shell_render_contexts.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -54,22 +66,12 @@
     "AppendTranslate__Q24EAGL9Transformfff": "0x801e23ac",
     "PostMult__Q24EAGL9TransformRCQ24EAGL9Transform": "0x801e20fc",
     "RenderImage__12ShellManagerP7FEImage": "0x80180664",
-    "RenderSimpleImage__12ShellManagerP13FESimpleImage": "0x80180e14",
     "printf": "0x8026374c",
-    "RenderString__12ShellManagerP8FEString": "0x80180aa0"
+    "RenderString__12ShellManagerP8FEString": "0x80180aa0",
+    "RenderSimpleImage__12ShellManagerP13FESimpleImage": "0x80180e14"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "shellManager.cpp",
-  "original_file_index": 1580,
-  "profile_from": "fecode_setcellcolor.json",
-  "comparison_functions": [
-    "GenerateXformMatrix__12ShellManagerPQ24EAGL9TransformP9FEObjDataUs",
-    "GenerateRenderContext__12ShellManagerUsP8FEObject",
-    "GetContextTransform__12ShellManagerUsR9FEMatrix4",
-    "RenderObjectList__12ShellManagerP17FEObjectListEntryUl",
-    "RenderObject__12ShellManagerP8FEObject"
-  ],
-  "context_units": [],
-  "evidence": "docs/research/frontend-popup-list.md"
+  "original_file_index": 1580
 }

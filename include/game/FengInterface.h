@@ -25,22 +25,32 @@ class CUIObjectSet {
 extern "C" void *DWI_alloc(const char *, int, int);
 struct ShapeFile;
 struct _spritepolyvert;
+struct COORD2;
+namespace EAGL { class Colour; }
 class CSprite {
   public:
     void *operator new(unsigned int size, const char *label) { return DWI_alloc(label, size, 1024); }
     enum EPolyPrimType { PolyPrimUnknown0 = 0 };
+    void DrawQuadNoTex(COORD4 *, EAGL::Colour *);
+    void DrawQuad(COORD4 *, EAGL::Colour *, COORD2 *);
+    static void DrawPolyNoTex(_spritepolyvert *, int, EPolyPrimType);
     void DrawPoly(_spritepolyvert *, int, EPolyPrimType);
-    enum ESpriteLoadType { SpriteLoadUnknown0 = 0 };
+    enum ESpriteLoadType { SpriteLoadUnknown0 = 0, SpriteLoadUnknown1 = 1 };
     CSprite(const char *, ESpriteLoadType);
     CSprite(ShapeFile *);
     ~CSprite();
     unsigned char unknown_0[36];
 };
+class CColor;
 class CFont {
   public:
     void *operator new(unsigned int size, const char *label) { return DWI_alloc(label, size, 1024); }
     CFont(char *);
     ~CFont();
+    void SetColor(CColor);
+    void SetScale(float, float);
+    void SetJustification(unsigned int);
+    void DrawText(float, float, const char *);
     unsigned char unknown_0[20];
 };
 class FEImage;
@@ -77,7 +87,8 @@ class CFengInterface : public FEGameInterface {
     void DebugMessageQueued(unsigned long, FEObject *, FEPackage *, FEObject *, unsigned long);
     void DebugMessageProcessed(unsigned long, FEObject *, FEObject *, FEPackage *, unsigned long);
     void GetMouseInfo(FEMouseInfo &);
-    unsigned char unknown_4[0x60 - 4];
+    unsigned char unknown_4[0x20 - 4];
+    EAGL::Transform viewTransform;    // +0x20
     SFengRenderContext contexts[64]; // +0x60
     char *bigFile;                   // +0x1860
     FEngine *engine;                 // +0x1864

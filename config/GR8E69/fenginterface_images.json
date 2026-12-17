@@ -1,0 +1,67 @@
+{
+  "id": "fenginterface_images",
+  "source": "src/frontend/fenginterface_images.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8017d2c8",
+      "size": 1532
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802ad850",
+      "size": 80
+    }
+  ],
+  "functions": [
+    {
+      "name": "GenerateXformMatrix__14CFengInterfacePQ24EAGL9TransformP9FEObjDataUs",
+      "address": "0x8017d2c8",
+      "size": 128,
+      "binding": 1
+    },
+    {
+      "name": "Render__14CFengInterfaceP13FESimpleImage",
+      "address": "0x8017d348",
+      "size": 320,
+      "binding": 1
+    },
+    {
+      "name": "RenderImage__14CFengInterfaceP7FEImage",
+      "address": "0x8017d488",
+      "size": 1084,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "BuildScale__Q24EAGL9Transformffff": "0x801e213c",
+    "AppendTranslate__Q24EAGL9Transformfff": "0x801e23ac",
+    "PostMult__Q24EAGL9TransformRCQ24EAGL9Transform": "0x801e20fc",
+    "TransformPoint__CQ24EAGL9TransformRC6COORD4R6COORD4": "0x801e1c0c",
+    "DrawPolyNoTex__7CSpriteP15_spritepolyvertiQ27CSprite13EPolyPrimType": "0x8005e2d4",
+    "printf": "0x8026374c",
+    "memset": "0x80266778",
+    "DrawQuad__7CSpriteP6COORD4PQ24EAGL6ColourP6COORD2": "0x8005dbb8"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "FengInterface.cpp",
+  "original_file_index": 1563
+}

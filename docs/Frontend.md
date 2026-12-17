@@ -217,10 +217,11 @@ ownership, controller masks, keyboard cursor access and isolated behavior tests.
 
 The [popup and list evidence](research/frontend-popup-list.md) records 24 further
 functions, complete data ownership and isolated original/native tests. Popup
-lifecycle, ticking, event forwarding and duplicate-favorite removal are exact;
-settings restoration/serialization, render contexts, notifications and menu paths
-are registered partials. The popup allocation establishes a CFengInterface extent
-of `0x18a0`; its previously unrepresented `0x1c`-byte tail remains unknown.
+lifecycle, ticking, event forwarding, duplicate-favorite removal and the five
+shell render-context functions are exact. Settings restoration/serialization,
+notifications and menu paths are registered partials. The popup allocation
+establishes a CFengInterface extent of `0x18a0`. The purpose of the last
+`0x1c` bytes remains unknown.
 
 The [save-flow and GameCube memory-card follow-up](research/save-flow.md) extends
 these popup interfaces into startup, save/load, CRC checks and card messages. It
@@ -231,3 +232,70 @@ The [save-popup and card-start batch](research/save-popups.md) adds 21 functions
 for text entry, language selection, card startup, visible scans, popup stacking
 and frame rendering. It records 13 exact functions, eight partials, static-guard
 ownership checks and isolated original/native PowerPC tests.
+
+## Shell resources and drawing
+
+This AI-assisted follow-up uses the GR8E69 symbols, code and data and the
+project's existing FEng and STLport declarations. The build uses the same
+ProDG 3.8.1 profile as the neighboring fragments. Source fragment boundaries
+and the names of fields and inline helpers are reconstruction choices.
+
+| Original entry | Verified functions | Newly linked code bytes |
+| --- | ---: | ---: |
+| `0x80182d5c` ShellLoader lifecycle, packages and resource caches | 11 | 3,124 |
+| `0x801801d0` ShellManager contexts, list traversal and object dispatch | 5 | 1,172 |
+| `0x80180664` ShellManager image rendering | 1 | 1,084 |
+| `0x8017d348` CFengInterface simple images, textured images and text | 3 | 1,812 |
+| `0x80187050` PackageHandler destructor | 1 | 52 |
+
+The [loader](../src/frontend/shell_loader.cpp) gets its big-file pointer from
+`TLT_GetPauseBigFile`. It removes the directory prefix through the last
+backslash, changes the extension at the first dot and uses the resulting name
+as the cache key. The two 16-byte maps start at offsets 4 and 20. Their erase
+and insertion symbols identify the string keys and the `CFont *` and
+`CSprite *` values. Shutdown deletes fonts first, then sprites, and clears
+both maps. Releasing one package's requests leaves the caches intact.
+The font loader writes a flag to the request's data word on both hits and
+misses. In video mode 1, the first eight bytes of the name must equal
+`FEFont12` to set it. The object receives the flag at `+0x28`. The integer
+return type of `LoadPackage` preserves the pointer bits observed by its caller.
+
+The [five previously partial functions](../src/frontend/shell_render_contexts.cpp)
+now match with the rotation copied out of the temporary before it is cleared
+for the identity translation. The list is drawn from the highest index to
+zero. Both image renderers transform the same four corners, modulate the
+integer BGRA channels by any parent context and submit packed RGBA colors.
+The two view transforms are at `+0x20` and `+0x60`. Textured image data adds
+four UV endpoints at `+0x44` through `+0x50`. The interfaces differ for
+untextured images. CFengInterface submits 24-byte vertices to `DrawPolyNoTex`
+without a sprite argument. ShellManager constructs a temporary sprite.
+The variadic call view of `memset` reflects the CR1 clear at these sites.
+
+`GenerateXformMatrix` moved from `fenginterface_files` into the following
+fragment with its four-byte constant. This keeps the aligned double in the
+image renderer's constant pool at the target address. Its 128 code bytes
+were already counted. The two fragments own adjacent data ranges starting at
+`0x802ad7a4` and `0x802ad850`. The text renderer's constants follow at
+`0x802ad8a0`. The destructor's complete 56-byte weak table at `0x802eb0f0`
+also matches. Data adds no executable progress.
+
+Two shell methods remain in comparison builds only. Both have the original
+length and matching data. The measurements below are from `tools/comparisons.py`.
+
+| Method | Address | Target bytes | Differing bytes | Objdiff similarity |
+| --- | --- | ---: | ---: | ---: |
+| RenderString | `0x80180aa0` | 884 | 234 | 77.502266% |
+| RenderSimpleImage | `0x80180e14` | 824 | 8 | 99.029130% |
+
+The text path still differs in the context-color loads, channel conversions
+and register allocation. It uses the input Z coordinate, clamps the tinted
+channels and consults the font flag before applying the width correction.
+CFengInterface starts at Z zero and always applies that correction in mode 1.
+The simple-image difference is the order of the first two argument setup
+instructions before `DrawQuadNoTex`.
+
+[Isolated PowerPC tests](../tests/test_shell_resources.py) compare the
+original and native fragments with stubbed services. They cover cache
+reuse and shutdown, both video modes, missing sprites, UV order, parent
+tint, text coordinates, justification and scale. They do not exercise the
+graphics hardware or verify an in-game frame.

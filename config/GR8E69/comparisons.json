@@ -128,7 +128,6 @@
     "comparisons/settings_restore_slot.json",
     "comparisons/settings_matrix_delta.json",
     "comparisons/fenginterface_notifications.json",
-    "comparisons/shell_render_contexts.json",
     "comparisons/shell_joypad_mask.json",
     "comparisons/bonusoptions_menu.json",
     "comparisons/memorycard_selections.json",
@@ -223,6 +222,11 @@
     "comparisons/eagl_cpt_falloff_texture1_env_lit.json",
     "comparisons/draw_context_constructor.json",
     "comparisons/camera_angles.json",
-    "comparisons/ea_subtitle_wrap.json"
+    "comparisons/ea_subtitle_wrap.json",
+    "comparisons/shell_render_string.json",
+    "comparisons/shell_render_simple_image.json",
+    "comparisons/particlesystem_attach.json",
+    "comparisons/meshparticle_attach.json",
+    "comparisons/projector_attach.json"
   ]
 }

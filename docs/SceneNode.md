@@ -169,3 +169,41 @@ them in units that also include the `new` header.
 `Draw` hands the camera, fog and the three visible-node vectors at `+0x60`, `+0x78` and `+0x90` to the draw
 context, fills the first with visible lights and the third with enabled visible projectors, then draws the
 sky box and every enabled visible node between `InitCommands` and `ExecCommands`.
+
+## Effect attachments
+
+Three AI-assisted `Attach` reconstructions share an
+[attachment lookup](../include/game/EffectAttachment.h). Each produces 720
+code bytes using the corresponding `Detach` profile. Each has 127 differing
+bytes and 96.450000% objdiff similarity in `tools/comparisons.py`. All three
+remain outside the verified image. The compiler places the zero initializers
+for the search and observer unlink in different registers and schedules them
+at different points.
+
+| Class | Entry | Relative matrix | Attachment pointer |
+| --- | --- | --- | --- |
+| CParticleSystem | `0x80061d68` | +256 | +324 |
+| MeshParticleSystem | `0x80065de0` | +128 | +220 |
+| CProjector | `0x80132e88` | +496 | +560 |
+
+The parent is queried through `AsStaticObject` at table offset 288. When
+the object and its model at +76 exist, the lookup reuses the attachable
+mesh view. The count is at +48 and the 80-byte records start at +80.
+The first matching ID at record offset 64 selects its matrix. The parent
+is queried again before resolving the index. A missing ID in an existing
+model leaves the pointer null. Only an absent static object or model leads
+to the `AsAnimObject` query at table offset 336. That path calls
+`Skeleton::FindJoint` on the member at +136 and uses a nonnegative index
+into the matrix array reached through +188.
+
+Each effect starts its relative matrix at slot zero, copies an optional
+offset, takes the parent's world transform, switches observers, then leaves
+and rejoins the scene under the parent. These steps still run after a lookup
+miss. The helper names and shared template describe common behavior. The
+observed accesses do not establish full mesh or animated-object layouts.
+
+[Isolated PowerPC tests](../tests/test_effect_attachment.py) compare all
+three methods across 42 original/native pairs. They cover duplicate IDs,
+empty tables, missing nodes and joints, animated fallback, parentless
+lookup results, optional offsets, unlinking and scene call order. The scene,
+matrix and observer services are stubbed.

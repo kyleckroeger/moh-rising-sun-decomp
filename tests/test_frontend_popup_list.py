@@ -14,7 +14,7 @@ from test_feng_animation_lists import copy_stubs
 
 ROOT = Path(__file__).resolve().parents[1]
 EXACT = {'savepopup_background', 'savepopup_update', 'savepopup_events',
-         'favorites_remove_duplicates', 'savepopup_lifecycle'}
+         'favorites_remove_duplicates', 'savepopup_lifecycle', 'shell_render_contexts'}
 
 
 def directory(unit):
@@ -225,7 +225,7 @@ def render(r, case):
     r.at('PostMult__Q24EAGL9TransformRCQ24EAGL9Transform',lambda:r.tracecall('parent',r.rr(3),r.rr(4)))
     if mode=='matrix':r.call('GenerateXformMatrix__12ShellManagerPQ24EAGL9TransformP9FEObjDataUs',OBJ,ENG,EXTRA,parent)
     elif mode=='color':
-        # Stub at the native entry too, as the earlier partial may change size.
+        # Isolate the context color calculation from matrix generation.
         name='GenerateXformMatrix__12ShellManagerPQ24EAGL9TransformP9FEObjDataUs';r.callback(r.entries[name]['address'],transform)
         r.call('GenerateRenderContext__12ShellManagerUsP8FEObject',OBJ,index,BUTTON)
     else:
