@@ -1,0 +1,46 @@
+{
+  "id": "sound_sserver_timer",
+  "source": "src/sound/ea/sserver_timer.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8021f63c",
+      "size": 108
+    },
+    {
+      "name": ".data",
+      "address": "0x802d54a0",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "SNDSYSI_variabletimerservice__Fv",
+      "address": "0x8021f63c",
+      "size": 108,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "sndgs": "0x804108fc"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "sserver.c",
+  "original_file_index": 3088
+}

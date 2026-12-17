@@ -19,22 +19,68 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x80218c4c",
-      "size": 148
+      "address": "0x802189a8",
+      "size": 996
     }
   ],
   "functions": [
+    {
+      "name": "PRINT_movedevice__F11PRINTDEVICEi",
+      "address": "0x802189a8",
+      "size": 32,
+      "binding": 0
+    },
+    {
+      "name": "PRINT_movechannel__F12PRINTCHANNELi",
+      "address": "0x802189c8",
+      "size": 200,
+      "binding": 0
+    },
+    {
+      "name": "PRINT_init",
+      "address": "0x80218a90",
+      "size": 256,
+      "binding": 1
+    },
+    {
+      "name": "PRINT_vstring",
+      "address": "0x80218b90",
+      "size": 188,
+      "binding": 1
+    },
     {
       "name": "PRINT_string",
       "address": "0x80218c4c",
       "size": 148,
       "binding": 1
+    },
+    {
+      "name": "PRINT_setdevicestate",
+      "address": "0x80218ce0",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "PRINT_setchannelstate",
+      "address": "0x80218d44",
+      "size": 72,
+      "binding": 1
     }
   ],
   "externals": {
-    "PRINT_vstring": "0x80218b90"
+    "PRINTdevicelist": "0x802d5420",
+    "PRINTchannellist": "0x802d5220",
+    "PRINTinitialized": "0x80451300",
+    "vsprintf": "0x80264dfc"
   },
-  "sda_externals": [],
+  "sda_externals": [
+    "PRINTinitialized"
+  ],
   "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "original_file": "printstr.cpp",
+  "original_file_index": 3015,
+  "local_externals": [
+    "PRINTchannellist"
+  ]
 }

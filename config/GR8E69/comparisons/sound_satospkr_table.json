@@ -1,0 +1,53 @@
+{
+  "id": "compare_sound_satospkr_table",
+  "source": "src/sound/ea/satospkr_table.cpp",
+  "category": "reconstructed_game",
+  "profile_from": "sound_satospkr_vol.json",
+  "evidence": "docs/Sound.md#voice-allocation-and-packet-playback",
+  "strip_unused": false,
+  "comparison_functions": [
+    "SNDI_equalpower__FP11SNDGAINPAIRiii",
+    "SNDI_precalcaztospkrvol__Fv"
+  ],
+  "context_units": [],
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80222c60",
+      "size": 1276
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bf9d0",
+      "size": 32
+    }
+  ],
+  "functions": [
+    {
+      "name": "SNDI_equalpower__FP11SNDGAINPAIRiii",
+      "address": "0x80222c60",
+      "size": 232,
+      "binding": 1
+    },
+    {
+      "name": "SNDI_precalcaztospkrvol__Fv",
+      "address": "0x80222d48",
+      "size": 1044,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "SNDI_sin__Ff": "0x80226a9c",
+    "SNDI_cos__Ff": "0x80226a04",
+    "SNDSYS_entercritical": "0x8021f948",
+    "sndaztospkr_buf": "0x8041d118",
+    "sndgs": "0x804108fc",
+    "SNDMEMI_allocz__Fi": "0x8021ae30",
+    "SNDSYS_leavecritical": "0x8021f988",
+    "sndaztospkr": "0x8041d11c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "satospkr.c",
+  "original_file_index": 3145
+}

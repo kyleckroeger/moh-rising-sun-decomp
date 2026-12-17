@@ -2,8 +2,7 @@
    player's platform overhead and creation (two 3 KB DSP buffers and three
    32-byte aligned staging areas in the caller's memory). snddrv is named by
    its symbol; its view and the packet player's platform record are
-   inferred. SNDDRV_getmastervoice and SNDDRV_getsamplechan before it are not
-   reconstructed (index addressing and a compare operand order differ). */
+   inferred. See sdrv_master.cpp and sdrv_samplechan.cpp for the preceding lookups. */
 extern "C" {
 void* memset(void*, int, unsigned long);
 }

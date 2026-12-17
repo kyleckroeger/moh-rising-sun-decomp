@@ -227,6 +227,11 @@
     "comparisons/shell_render_simple_image.json",
     "comparisons/particlesystem_attach.json",
     "comparisons/meshparticle_attach.json",
-    "comparisons/projector_attach.json"
+    "comparisons/projector_attach.json",
+    "comparisons/sound_spktplay_create.json",
+    "comparisons/sound_spktplay_start.json",
+    "comparisons/sound_salloc_free.json",
+    "comparisons/sound_sdrv_master.json",
+    "comparisons/sound_satospkr_table.json"
   ]
 }

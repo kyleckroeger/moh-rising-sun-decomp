@@ -1,3 +1,4 @@
+// AI-assisted reconstruction from GR8E69. See docs/Sound.md.
 /* SNDPLATFORM_outputcaps fills sndgs with the GameCube output parameters and
    SNDPLATFORM_outputset clamps the requested settings (a fragment of snddrv.c).
    sndgs is named by its symbol; its members and the settings record are
@@ -36,7 +37,7 @@ int SNDPLATFORM_outputcaps() {
     sndgs.field16 = 36;
     sndgs.outputcount = 2;
     sndgs.outputflags[0] = 544;
-    sndgs.field52 = 36;
+    sndgs.outputflags[1] = 36;
     sndgs.field2e = 8;
     sndgs.firstvoice = 48;
     sndgs.packetplayercount = 8;
@@ -46,16 +47,16 @@ int SNDPLATFORM_outputcaps() {
     base = ARGetBaseAddress() + 256;
     sndgs.arambase = base;
     sndgs.aramsize = 0x800000 - base;
-    sndgs.pan78 = 0;
-    sndgs.pan84 = 0x4000;
-    sndgs.pan86 = 0xc000;
-    sndgs.pan90 = 0x4000;
-    sndgs.pan92 = 0x8000;
-    sndgs.pan94 = 0xc000;
-    sndgs.pan9c = 0x2000;
-    sndgs.pan9e = 0x6000;
-    sndgs.pana0 = 0xa000;
-    sndgs.pana2 = 0xe000;
+    sndgs.pan[1][0] = 0;
+    sndgs.pan[2][0] = 0x4000;
+    sndgs.pan[2][1] = 0xc000;
+    sndgs.pan[3][0] = 0x4000;
+    sndgs.pan[3][1] = 0x8000;
+    sndgs.pan[3][2] = 0xc000;
+    sndgs.pan[4][0] = 0x2000;
+    sndgs.pan[4][1] = 0x6000;
+    sndgs.pan[4][2] = 0xa000;
+    sndgs.pan[4][3] = 0xe000;
     return 0;
 }
 

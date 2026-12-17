@@ -2752,7 +2752,16 @@
     "fenginterface_images.json",
     "fenginterface_string.json",
     "shell_render_image.json",
-    "package_handler_dtor.json"
+    "package_handler_dtor.json",
+    "ea_memcopy.json",
+    "sound_smemcpy.json",
+    "sound_salloc_alloc.json",
+    "sound_sprofiop.json",
+    "sound_srender.json",
+    "sound_stagpat_key.json",
+    "sound_sserver_timer.json",
+    "sound_smixer_lowpass.json",
+    "sound_SNDI_findprime.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

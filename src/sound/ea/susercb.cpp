@@ -1,10 +1,4 @@
-// User-data clients of the sound system: a callback list in sndgs; and
-// SNDI_validrendermode, which advances an index over the system's render
-// modes to the next one compatible with a patch's wanted mode flags (the
-// 0x71c and 0xe0 groups, and flag 0x80 only for headers whose byte at +3 is
-// 1). sndgs's layout is not known; the members used here are an inferred
-// view. The first group's else branch re-assigns the value already held: the
-// original keeps that (empty) block, giving its 'bne; b' branch pair.
+// Registered user-data clients. Render-mode selection is in srender.cpp.
 struct SNDGSVIEW {
     char field0[77];
     unsigned char rendermodes;
@@ -44,14 +38,3 @@ void SNDSYS_removeuserdataclient(void* client) {
     SNDSYS_leavecritical();
 }
 }
-
-// Inferred: the patch header's render-mode flags (+24) and a byte at +3 that
-// must be 1 for modes with flag 0x80.
-struct SNDIPATCHHEADER {
-    unsigned char unknown00[3];
-    signed char unknown03;
-    unsigned char unknown04[20];
-    unsigned short rendermode;
-};
-
-int SNDI_validrendermode(int* index, SNDIPATCHHEADER* header);

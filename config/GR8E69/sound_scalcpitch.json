@@ -20,7 +20,7 @@
     {
       "name": ".text",
       "address": "0x80223330",
-      "size": 140
+      "size": 352
     }
   ],
   "functions": [
@@ -29,10 +29,17 @@
       "address": "0x80223330",
       "size": 140,
       "binding": 1
+    },
+    {
+      "name": "iSNDcalcpitch__Fi",
+      "address": "0x802233bc",
+      "size": 212,
+      "binding": 1
     }
   ],
   "externals": {
-    "sndcents": "0x802d5504"
+    "sndcents": "0x802d5504",
+    "sndgs": "0x804108fc"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

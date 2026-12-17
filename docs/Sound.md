@@ -412,8 +412,8 @@ statics through `r13`, so its units use `-G8 -fno-strength-reduce`. The `SND*` c
 and its 4-byte globals such as `Snd::gMutexLockFn`, `MIXstopfn` and `everyother` sit
 outside `.sdata` and are reached with `lis`, so new units there use `-G0
 -fno-strength-reduce`. That is an inference from the instruction stream, not a recovered
-build setting. `SND*` units landed before this was established keep `-G8`; they match as landed and
-have not been migrated.
+build setting. Some earlier units still use `-G8`. The voice allocator and
+packet-player fragments now use the same `-G0` profile across each original file.
 
 Ownership of some small statics is not verified by the build: `g_thMain`,
 `MEM_allocfailcallback` and the timer statics are declared `extern` as original context,
@@ -489,6 +489,86 @@ with it. The name also belongs to a different function near `0x801b1448`.
 reconstructed here: `Init`, `GetFirstFrame` and `GetRCMPChunk`, which have small differences, and `GetFrame`, whose code
 matches but whose `.rodata` holds a second, unreferenced copy of the 2^31 literal at `0x802b8560`. `CHUNK` has an empty
 inline destructor: `delete chunk` tests for null, which it does not for a class without one.
+
+### Voice allocation and packet playback
+
+The AI-assisted GR8E69 reconstruction adds 20 linked functions and 3,956
+executable bytes across the sound and REAL libraries. The totals below
+exclude previously linked functions in the same fragments.
+
+| New linked code | Functions | Bytes |
+| --- | ---: | ---: |
+| `SNDVOICEI_isreserved`, `SNDVOICEI_alloc` | 2 | 1,024 |
+| `SNDBANKI_findfreekey`, `SNDSYSI_variabletimerservice` | 2 | 240 |
+| `SNDI_validrendermode`, `SNDPKTPLAYI_gethighchannel` | 2 | 292 |
+| `iSNDcalcpitch`, `SNDI_freespkrtable` | 2 | 276 |
+| `SNDI_cheapsqrt`, `SNDI_findprime` | 2 | 252 |
+| `SNDPROFILE_iopcpu`, `SNDMIX_setmasterlowpass` | 2 | 16 |
+| `MEM_copy`, `SNDI_memcpy` | 2 | 1,008 |
+| Print initialization, dispatch and four state helpers | 6 | 848 |
+
+The [allocator](../src/sound/ea/salloc_alloc.cpp) first reserves idle voices
+by oldest unsigned tick. It fills the remaining channels by priority and age.
+Priorities above 100 are protected. A nonzero byte at `sndgs+0x3c` allows a
+tie with the requested priority. Only a complete set is committed. The sorted
+first voice becomes the master, and the generation and master index form the
+handle. The six temporary halfwords at `sndvoicereserved` and the channel
+slots assume a valid request of one to six channels. The local generation
+counter at `0x802d5480` is in ordinary data. The patch-key byte at
+`0x802d54bc` skips zero and active keys. The timer at `0x802d54a0`
+records the last observed tick before dispatching the list at `sndgs+0x1b4`.
+
+The [packet-player view](../include/game/SoundPacket.h) uses a 124-byte
+prefix followed by 32-byte packets. The overhead includes one extra slot.
+The byte at player offset 98 belongs to the copied sample format. The
+selector checks mode groups `0x71c` and `0xe0` and rejects flag `0x80`
+for multichannel audio. Only the channel byte and mode flags of the inferred
+256-byte patch header are needed here. The packet path requests priority
+101 and releases each allocated channel before retrying a failed platform
+start. The voice field names in [SoundGlobals.h](../include/game/SoundGlobals.h)
+are inferred from the stores and the existing 100 Hz service.
+
+The pitch update sign-extends the wheel sample from either the table or the
+voice and subtracts 64 in both paths. A cached pitch skips modulation but
+still updates the scaled result. The prime-delay search uses successive
+squares and retries immediately on a divisor. Thanks to kyleckroeger for
+the [Frontline sound sources](https://github.com/kyleckroeger/moh-frontline-decomp/tree/b7b6fffaba0edd2989a8a8b02977c1236c72b68b/src/ea)
+under [CC0 1.0](https://github.com/kyleckroeger/moh-frontline-decomp/blob/b7b6fffaba0edd2989a8a8b02977c1236c72b68b/LICENSE).
+The prime retry, pitch and player creation were cross-checked against those
+examples. GR8E69 provides the record sizes, offsets, call targets and loop
+conditions used here.
+
+The platform CPU query loads zero from `0x802bf858`. The master low-pass
+setter at `0x80225964` consists of a single return instruction. The
+speaker cleanup tests the address of the pointer array before freeing the
+backing allocation. The output setup and table generator agree on six
+halfwords per layout at `sndgs+0x6c`, indexed by output count. GameCube
+initialization specifies one through four outputs.
+
+| Registered comparison | Target bytes | Differing bytes | Remaining difference |
+| --- | ---: | ---: | --- |
+| `SNDI_equalpower` | 232 | 0 | Exact, unlinked. It shares a 32-byte constant section with the table generator. |
+| `SNDI_precalcaztospkrvol` | 1,044 | 8 | Two independent instructions change order before the azimuth loop. |
+| `SNDDRV_getmastervoice` | 48 | 3 | Address addition and destination register. |
+| `SNDVOICEI_free` | 416 | 37 | Direct tick load in one branch shortens the routine by four bytes. |
+| `SNDPKTPLAY_create` | 244 | 84 | The compiler retains the player-table base across calls. The generated function is 232 bytes. |
+| `SNDPKTPLAY_start` | 792 | 19 | Channel-count setup and voice-index registers. |
+
+The [shared forward copy](../include/game/RealCopy.h) uses byte, halfword
+or word loads according to relative alignment. The two entry points have
+distinct original addresses. The [print dispatcher](../src/ea/printstr.cpp)
+initializes eight devices and 64 channels. Channel 0 controls the whole table
+and channel 1 controls entries with the group bit. It formats once into an
+8 KiB stack buffer before invoking enabled devices. The channel table and
+initialization flag remain original storage.
+
+[Isolated PowerPC checks](../tests/test_ea_audio_runtime.py) exercise both
+copy entry points across all alignment pairs, channel filtering, handle and
+key wrap, allocation failure, grouped release, signed modulation, timer
+callbacks, prime delays, packet retries and all 256 azimuths for each
+GameCube layout. They compare memory and call traces with the original.
+Platform playback, printing and selected external calls use stubs. The
+tests do not play audio or run the game.
 
 ## Scene-node sound emitter
 
