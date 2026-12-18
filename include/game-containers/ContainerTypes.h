@@ -92,6 +92,8 @@ class PathFindingNetwork {
 public:
     unsigned char id; // +0x00; the visited-table index in GetLinkGoingTo.
     _STL::list<PathFindingNetworkLink> links; // +0x04
+    PathFindingNetwork() : id(0) {}
+    PathFindingNetwork(int network) : id(network) {}
     PathFindingNetwork(const PathFindingNetwork&);
     void RegisterLinkTo(TriggerObject *, int, int, int);
     void RegisterLinkFrom(TriggerObject *, int, int, int);

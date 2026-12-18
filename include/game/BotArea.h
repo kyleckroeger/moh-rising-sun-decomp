@@ -5,7 +5,12 @@
 #define GAME_BOT_AREA_H
 #include "AISplinePath.h"
 struct JumpData {
-    unsigned char unknown00[48];
+    unsigned char unknown00[16];
+    float pointStorage[4]; // The static array has no vector construction.
+    const CVector3 &JumpPoint() const { return *(const CVector3 *)pointStorage; }
+    unsigned short field20;
+    unsigned short destinationIndex;
+    unsigned char unknown24[12];
 };
 class CBotArea {
   public:

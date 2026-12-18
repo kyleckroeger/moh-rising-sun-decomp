@@ -123,6 +123,42 @@ list records and inline helpers are descriptive.
 `tests/test_grenade_response.py` exercises the pools, selection, score, event
 order and destruction on original and source-built PowerPC with stubbed callees.
 
+## Area path search
+
+The queue, node setup, search and path-walk fragments add 24 exact functions
+and 6,412 bytes. The nine functions at `0x800e1760` through `0x800e1a43`
+are adjacent list and heap methods without an established original file name.
+The other fragments belong to `SearchNode.cpp` and `AIAreaPathFinding.cpp`.
+
+The queue is a one-based minimum heap. Its first word holds the next free
+index. A queued node uses its first word for the index and later reuses that
+word for the linked-list pointer. The 16 KiB storage view follows the stack
+frame and queue address in `GetSearchNode`. The node at +4 is the parent
+during search and a free-list link after release. The accumulated cost at +32
+and heuristic at +36 sum to the priority at +40.
+
+Edge selection normally minimizes the sum of XY distances from the parent
+position and the target to either endpoint. Multiplayer link type 2 uses the
+midpoint instead. Jumps take an additional route through the bot area's
+48-byte record, using the vector at +16 and destination index at +34.
+When the search misses the goal it can still trim and optimize a path to
+the visited node with the lowest heuristic. The return value still reports
+failure. Direct-path traversal has a 10,000-step cutoff and a diagnostic.
+
+The constructor installs the original dispatch table and passes the same
+address to `RegisterWalkType`. Its destructor, walk type and stop slots
+support the `IAILocomotionMethod` base view. The start and goal area pointers
+are at +8 and +128. Link traversal uses a flag and two trigger pointers at
++164 through +172. The [network and volume notes](Paths.md#path-networks-and-volumes)
+describe their selection.
+
+`GetSearchNode` is a registered partial. A cache hit consumes the first
+solution node and returns the new head. Fresh searches can leave a fallback
+head even when they return zero. The generated branches and return-value
+loads differ. `tests/test_area_path_search.py` checks both paths, heap
+updates, edge selection, success and fallback, linked networks and destination
+status codes on original and source-built PowerPC with stubbed callees.
+
 ## Not reconstructed yet
 
 - `CAreaPathNode::LineEndsAtLinkEdge` and `GetNextNode`, `CAreaEdge::GetEdgeVector` and
@@ -130,7 +166,6 @@ order and destruction on original and source-built PowerPC with stubbed callees.
 - `BS_Enter_Retreat`, `BS_Enter_Chase` and `BS_Camp`: their strings are shared with neighbors in
   the same pool that are not reconstructed yet.
 - `CAIAreaPathFinding::PathDistance`: a near miss (a register for the first node).
-- `GetBestPath`: a private function called only by `ComputeAStarPath`, so it waits for that unit.
 - `ShrinkAreaMesh`: an empty body with a 224-byte frame; the locals behind that frame are unknown.
 - `CCoverpointBehavior::UpdateHeuristicScore`, `StartBehavior`, `GetCapabilities` and
   `ChooseCoverpoint`: near misses left out rather than steered.

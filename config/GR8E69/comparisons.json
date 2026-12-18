@@ -248,6 +248,7 @@
     "comparisons/eagl_viewport_shape.json",
     "comparisons/feng_copy_bounded.json",
     "comparisons/soundman_entries.json",
-    "comparisons/script_alarm_occupy.json"
+    "comparisons/script_alarm_occupy.json",
+    "comparisons/ai_AreaPathSearch.json"
   ]
 }

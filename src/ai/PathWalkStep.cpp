@@ -11,9 +11,9 @@ void CAIAreaPathFinding::WalkAStarPath() {
     else
         distance = physics->position.DistanceXY(destination);
     if (!(distance - locomotion->arrivalDistance >= 0.5f) && walkPhase == 1) {
-        if (fieldA4) {
+        if (followLink) {
             walkPhase = 2;
-            fieldA4 = 0;
+            followLink = 0;
             UpdateAStarPathWalk();
         } else {
             pathFinished = 1;

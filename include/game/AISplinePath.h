@@ -117,18 +117,24 @@ public:
 };
 class CAreaSearchNodeQueue;
 class CAreaSearchNode;
-class CAreaSearchNodeList;
+class CAreaSearchNodeList : public CLinkedList {
+  public:
+    CAreaSearchNodeList();
+    ~CAreaSearchNodeList();
+    void DeleteOptimizedNodes();
+};
 // Member offsets come from the path walk functions; the names are inferred.
-class CAIAreaPathFinding {
+class CAIAreaPathFinding : public IAILocomotionMethod {
 public:
     static void ResetAStarVolumes();
-    unsigned char unknown00[4];
+    CAIAreaPathFinding(CAIPhysics *, CAILocomotion *, BSObject *);
+    virtual ~CAIAreaPathFinding();
     int positionValid;        // +0x04; set with onNetwork by Update.
-    int walkActive;           // +0x08
+    CAreaPathNode *startNode; // +0x08
     int walkPending;          // +0x0c; name inferred, a new follow path waits for it to clear.
-    unsigned char unknown10[0x14 - 0x10];
+    int field10;
     CAreaPathNode *currentNode; // +0x14
-    unsigned char unknown18[0x1c - 0x18];
+    int field18;
     CAIPhysics *physics;      // +0x1c
     CAILocomotion *locomotion; // +0x20
     BSObject *scriptObject;   // +0x24
@@ -138,19 +144,32 @@ public:
     unsigned char unknown34[0x40 - 0x34];
     CVector3 closestPosition; // +0x40
     CAIObject *targetObject;  // +0x50
-    unsigned char unknown54[0x70 - 0x54];
+    unsigned char unknown54[0x60 - 0x54];
+    CVector3 field60;
     CVector3 destination;     // +0x70
-    int field80;              // +0x80
+    CAreaPathNode *goalNode;   // +0x80
     CLinkedListElement *currentPathNode; // +0x84
-    CLinkedList solutionPath; // +0x88
+    CAreaSearchNodeList solutionPath; // +0x88
     float commitTime;         // +0x94
     int pathFinished;         // +0x98
-    unsigned char unknown9c[0xa4 - 0x9c];
-    int fieldA4;              // +0xa4
-    int fieldA8;              // +0xa8
-    int fieldAC;              // +0xac
-    unsigned char unknownb0[0xb4 - 0xb0];
+    float field9c;
+    int fieldA0;
+    int followLink;            // +0xa4
+    TriggerObject *linkStart;  // +0xa8
+    TriggerObject *linkEnd;    // +0xac
+    CAreaPathNode *lastArea; // +0xb0
     int walkPhase;            // +0xb4
+    CAreaSearchNode *AddChildNode(CAreaSearchNode *, CAreaPathNode *, const CAreaPathNode *,
+                                  CAreaSearchNodeQueue &, CAreaSearchNodeList &, const CVector3 &, const CVector3 &);
+    CAreaSearchNode *AddChildrenToSearchNodeQueue(CAreaSearchNode *, const CAreaPathNode *, CAreaSearchNodeQueue &,
+                                                 CAreaSearchNodeList &, const CVector3 &, const CVector3 &);
+    int ComputeAStarPath(CAreaPathNode *, const CAreaPathNode *, float, CAreaSearchNodeQueue &,
+                         CAreaSearchNodeList &, const CVector3 &, const CVector3 &);
+    void OptimizePath(CAreaSearchNode *, CAreaSearchNodeList &);
+    CAreaSearchNode *GetSearchNode(CAreaPathNode *, CAreaPathNode *, const CVector3 &, const CVector3 &);
+    int SetupAStarPathWalk(const CVector3 &, const CVector3 &, bool, EAStarDestinationInfo);
+    void SkipCurrentNode();
+    int FindDestinationOnNetwork(const CVector3 &, CVector3 *, CAreaPathNode *, CAreaPathNode *&);
     void SetupAStarPathWalkCommit();
     void TrimSolutionNodeQueue(CAreaSearchNode *, CAreaSearchNodeList &);
     void TeleportToNextPositionOnPath();
@@ -162,13 +181,14 @@ public:
     float PathDistance() const;
     void UpdateOffAStarPosition();
     int StartAStarPathWalk(BSObject *, EAStarDestinationInfo);
+    int StartAStarPathWalk(CAIObject *, EAStarDestinationInfo);
     int StartAStarPathWalk(EAStarDestinationInfo);
     void EnterAStarVolume(int);
     void GetClosestPositionOnAStar(CVector3 *) const;
     void FinishPath();
     int GetWalkType();
     void StopWalk();
-    static int WhichNetwork(const CVector3 &);
+    static unsigned char WhichNetwork(const CVector3 &);
     static void RegisterAStarVolume(TriggerObject *, int);
     static void RegisterAStarLinkPoint(TriggerObject *, int, int, int);
     void ExitAStarVolume(int);

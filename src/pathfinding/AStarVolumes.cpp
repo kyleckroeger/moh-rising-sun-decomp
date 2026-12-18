@@ -30,7 +30,7 @@ void CAIAreaPathFinding::RegisterAStarVolume(TriggerObject *trigger, int network
         g_astar_volumes.push_back(volume);
 }
 
-int CAIAreaPathFinding::WhichNetwork(const CVector3 &point) {
+unsigned char CAIAreaPathFinding::WhichNetwork(const CVector3 &point) {
     _STL::list<AStarVolume>::iterator it;
     for (it = g_astar_volumes.begin(); it != g_astar_volumes.end(); ++it) {
         if (IsPointInTrigger(point, *(*it).trigger))

@@ -2893,7 +2893,21 @@
     "pum_message_records.json",
     "pum_message_load.json",
     "script_alarm_registry.json",
-    "script_alarm_queries.json"
+    "script_alarm_queries.json",
+    "ai_AreaSearchQueue.json",
+    "ai_AreaSearchExpand.json",
+    "ai_AreaSearchCompute.json",
+    "ai_AreaSearchOptimize.json",
+    "ai_SearchNodeSetup.json",
+    "ai_SearchNodeTrace.json",
+    "ai_SearchNodeWalk.json",
+    "ai_AStarLinkPoint.json",
+    "ai_AreaPathDestination.json",
+    "ai_AreaPathSkip.json",
+    "ai_AreaPathInit.json",
+    "ai_AreaPathFromScript.json",
+    "ai_AreaPathPatrol.json",
+    "ai_AreaPathRecover.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

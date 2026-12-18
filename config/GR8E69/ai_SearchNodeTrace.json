@@ -1,0 +1,47 @@
+{
+  "id": "ai_SearchNodeTrace",
+  "source": "src/ai/SearchNodeTrace.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800e13b0",
+      "size": 208
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a3060",
+      "size": 76
+    }
+  ],
+  "functions": [
+    {
+      "name": "DirectPathOk__15CAreaSearchNodeRC6CLine2P15CAreaSearchNode",
+      "address": "0x800e13b0",
+      "size": 208,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "LineIntersectsLinkEdges__C13CAreaPathNodeRC6CLine2P8CVector2P13CAreaPathNode": "0x800e7c20",
+    "LineEndsAtLinkEdge__C13CAreaPathNodeRC6CLine2P13CAreaPathNode": "0x800e7d58",
+    "DebugMsg__FPCce": "0x80279094"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "SearchNode.cpp",
+  "original_file_index": 996
+}
