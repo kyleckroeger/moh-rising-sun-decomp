@@ -32,8 +32,8 @@ void SoundSchedule::Shutdown() {
     dwi::list<SoundEntry *>::iterator it(0);
     // The original walks the pointer list without calling the entries.
     for (it = entries.begin(); it != entries.end(); it++) {}
-    ResetSoundList(banks);
-    ResetSoundList(streams);
-    ResetSoundList(entries);
+    dwi::ResetList(banks);
+    dwi::ResetList(streams);
+    dwi::ResetList(entries);
     busses.Shutdown();
 }

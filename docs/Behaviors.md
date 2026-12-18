@@ -57,9 +57,8 @@ byte, with their native tables and literal pools. There is no Frontline counterp
 - `CBuddyLeadBehavior`: the constructor, heuristic, start and stop match; it scores 100
   while an unfinished checkpoint remains. `Checkpoint_t` is the original tag; only its
   prefix is observed.
-- `CGrenadeResponseBehavior`: only `StopBehavior`, `ReleaseResources`, the capability test
-  and accessors so far. Its constructor and queries use a fixed-pool list that is not
-  yet modeled.
+- `CGrenadeResponseBehavior` matches from registration through [response selection and
+  cleanup](#grenade-responses), including the [distance and catch tests](Bullets.md#grenade-response-queries).
 - `AreaPathNode.cpp`: the node array (`g_pPathFindingAreas`, sixteen bytes per node), the
   round-robin out-of-area update (fifty nodes per call) and the in-area byte at `+6`.
   `ImportAreaPathNodeNetwork` fixes up the BPD's `areas`, `points` and `bsp` arrays; its template
@@ -97,6 +96,32 @@ is unused before assigning; that is what the target does.
 double that must sit on an eight-byte boundary.
 
 `WantToRetreat` builds a list of the empty weapon slots and then uses the random index as the slot directly; that is the target's behavior. Member names added for these functions are inferred from their use.
+
+## Grenade responses
+
+The six units for pool management, construction, scoring, startup, tracking and
+assignment cover 12 functions and 6,008 bytes from file record 1079. The file's
+compiler-generated static initialization remains original. Names for the fields,
+list records and inline helpers are descriptive.
+
+- `Initialize` reserves 20 active grenades (36-byte nodes) and 15 behavior
+  pointers (12-byte nodes). `GrenadeAlive` skips a full pool. Removal assumes
+  the behavior was registered, and assignment assumes the grenade is in the list.
+- `UpdateGrenade` tests live soldiers on `g_pGermanList`, skipping the shooter.
+  The first catch (event 165) supersedes any ground choice. On the navigation
+  network the closest qualifying ground response wins, with squared XY distance
+  below 9 for event 174 or below 36 for 175. Equal distances favor the first.
+  The argument record carries the shooter's script object, the grenade and a
+  count of other endangered soldiers passing the status and team tests.
+- A supporting weapon allows a score of 95 for the assigned soldier or a
+  run-away response (176) for another qualifying grenade within squared XY
+  distance 144. Startup checks scene membership before sending any events.
+  Finishing releases the assignment and clears bit 25 at bullet offset `0x25c`.
+  Destruction removes the active record and clears matching script references.
+  Caught grenades skip the cancellation events.
+
+`tests/test_grenade_response.py` exercises the pools, selection, score, event
+order and destruction on original and source-built PowerPC with stubbed callees.
 
 ## Not reconstructed yet
 

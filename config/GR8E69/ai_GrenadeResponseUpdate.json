@@ -1,0 +1,58 @@
+{
+  "id": "ai_GrenadeResponseUpdate",
+  "source": "src/ai/GrenadeResponseUpdate.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800f0b78",
+      "size": 1188
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a4aec",
+      "size": 16
+    }
+  ],
+  "functions": [
+    {
+      "name": "UpdateGrenade__24CGrenadeResponseBehaviorP13CThrownBullet",
+      "address": "0x800f0b78",
+      "size": 1188,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_ActiveGrenades": "0x8031cfd4",
+    "g_pGermanList": "0x8032d008",
+    "IsAlive__FP14CSoldierObject": "0x800f08a8",
+    "GetVectorToGrenade__FP14CSoldierObjectPC13CThrownBullet": "0x800f07dc",
+    "sqrtf": "0x80270538",
+    "IsCatchable__FP14CSoldierObjectP13CThrownBulletRC8CVector3f": "0x800f08f4",
+    "IsStoppedOnGround__FRC8CVector3f": "0x800f0ad4",
+    "IsPointOnNetwork__13AIPathFindingRC8CVector3": "0x800e7654",
+    "GetAIStatusVar__C9CAIObject12aistatus_var": "0x800dcc68",
+    "InDanger__FP14CSoldierObjectP13CThrownBullet": "0x800f0b44",
+    "IsValidTargetTeam__9CAIObjectUc": "0x800dce8c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "GrenadeResponseBehavior.cpp",
+  "original_file_index": 1079,
+  "local_externals": [
+    "g_ActiveGrenades"
+  ]
+}

@@ -20,8 +20,8 @@ void cSoundBussMan::Init() {
 }
 
 void cSoundBussMan::Shutdown() {
-    ResetSoundList(inactive);
-    ResetSoundList(active);
+    dwi::ResetList(inactive);
+    dwi::ResetList(active);
     busses = 0;
     bussCount = 0;
     ShutdownSoundBussMan();

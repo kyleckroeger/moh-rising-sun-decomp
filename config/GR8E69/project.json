@@ -2881,7 +2881,13 @@
     "soundman_service.json",
     "soundman_sfx.json",
     "sound_pool_lifetime.json",
-    "soundman_mult.json"
+    "soundman_mult.json",
+    "ai_GrenadeResponseLists.json",
+    "ai_GrenadeResponseCtor.json",
+    "ai_GrenadeResponseScore.json",
+    "ai_GrenadeResponseStart.json",
+    "ai_GrenadeResponseTracking.json",
+    "ai_GrenadeResponseUpdate.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

@@ -295,7 +295,12 @@ class CSwordBehavior : public CBehavior { // Type 8.
 
 class CGrenadeResponseBehavior : public CBehavior { // Type 10.
   public:
+    CGrenadeResponseBehavior();
     virtual ~CGrenadeResponseBehavior();
+    static void GrenadeAlive(CThrownBullet *);
+    static void GrenadeDestroyed(CThrownBullet *);
+    static int IsBeingHandled(CThrownBullet *);
+    static void UpdateGrenade(CThrownBullet *);
     virtual float GetCurrentHeuristicScore();
     virtual int GetHeuristicUpdateFrequency();
     virtual int UpdateHeuristicScore();
@@ -308,11 +313,13 @@ class CGrenadeResponseBehavior : public CBehavior { // Type 10.
     void FinishedResponse(CThrownBullet *);
     static void Initialize();
     static void Shutdown();
-    unsigned char unknown10[0x18 - 0x10];
+    int responseEvent;
+    CSoldierObject *soldier;
     BSObject *responseScript; // +0x18; destroyed by ReleaseResources.
-    unsigned char unknown1c[0x24 - 0x1c];
+    int finished;
+    CThrownBullet *grenade;
     int caught; // +0x24; set by BIFunc_CatchGrenade.
-    unsigned char unknown28[0x2c - 0x28];
+    struct GrenadeResponseArgs *args;
     float heuristicScore; // +0x2c
 };
 
