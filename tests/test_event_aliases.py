@@ -3,7 +3,7 @@ import itertools
 import unittest
 
 import test_explosion_grenade as ppc
-from test_audio_scheduling import pointers
+from test_audio_scheduling import chain, pointers
 from test_sound_controls import Run, addr, memory, native
 
 OBJ, EVENT, AUDIO, OTHER = 0x10100000, 0x10110000, 0x10120000, 0x10170000
@@ -245,3 +245,214 @@ class EventAliases(unittest.TestCase):
         for size, owned in itertools.product((0, 1, 3, 4), (False, True)):
             with self.subTest(size=size, owned=owned):
                 self.check('moh_init_whiz', run)
+
+    def test_ambient_stream_changes(self):
+        def run(r):
+            pool = addr('s_soundEntries')
+            active = addr('_23AmbientStreamSoundEvent.s_ActiveAmbiences')
+            entries = addr('_23AmbientStreamSoundEvent.s_entries')
+            pointers(r, active, [41, 40], OTHER)
+            pointers(r, entries, [], OTHER + 512)
+            r.wf(OBJ + 52, 0.5)
+            r.wr(OBJ + 68, 12, current)
+            for item in (AUDIO, EVENT):
+                r.wf(item + 28, 0.25, 0.75)
+                r.wr(item + 212, OTHER + 1024)
+
+            def lookup():
+                self.assertEqual(r.rr(5), 12)
+                pointers(r, pool, [AUDIO, AUDIO + 256][:count])
+                return status
+
+            def old():
+                r.tracecall('handle', r.rr(4))
+                pointers(r, r.rr(5), [EVENT], OTHER + 512)
+
+            r.at('Clear__14SoundEntryPool', lambda: pointers(r, pool, []))
+            r.at('GetSoundEntries__9cSoundManR14SoundEntryPoolUi', lookup)
+            r.at('GetSoundEntries__13SoundScheduleUiRQ23dwit4list1ZP10SoundEntry', old)
+            r.at('RemoveSound__13SoundScheduleUi', lambda: r.tracecall('drop', r.rr(4)))
+            r.at('AddSounds__13SoundScheduleRC14SoundEntryPool', lambda: scheduled)
+            r.at('DebugMsg__FPCce', lambda: r.tracecall('debug', r.text(r.rr(3)), r.rr(4)))
+            r.slot(OTHER + 1024, 56, lambda: r.tracecall('fade', r.rr(3), r.fr(1), r.fr(2), r.rr(4)))
+            if flags is None:
+                result = r.call('SendEvent__23AmbientStreamSoundEvent', OBJ)
+                self.assertEqual(result, scheduled if count == 1 else 0)
+                self.assertEqual(r.rd(active), int(count == 1 and scheduled != 0))
+            else:
+                result = r.call('UpdateEvent__23AmbientStreamSoundEventUii', OBJ, handle, flags)
+                if flags & 1 and current != 12:
+                    self.assertEqual(r.trace[:3], [('drop', 40), ('handle', handle),
+                                                  ('fade', EVENT, 0.25, 0.0, 1)])
+                    if count != 1:
+                        self.assertEqual(result, 1)
+                        self.assertEqual(r.rd(OBJ + 72), current)
+                        self.assertEqual(len(r.trace), 5 if count == 0 else 4)
+                    else:
+                        self.assertEqual(result, scheduled)
+                        self.assertEqual(r.trace[3], ('fade', AUDIO, 0.0, 0.375, 0))
+                        self.assertEqual(r.rd(active), 1 + int(bool(handle)))
+                        if handle:
+                            self.assertEqual(r.rd(r.rd(active + 20) + 8), scheduled)
+                if flags & 2 and count == 1:
+                    self.assertEqual(r.trace[-1], ('handle', handle))
+                    self.assertEqual(r.rf(EVENT + 28, 1), (0.375,))
+            return result, r.trace, memory(r, active, 32), memory(r, AUDIO, 216), r.rd(OBJ + 72)
+
+        for flags, current, handle, scheduled in [(None, 0, 0, 42), (None, 0, 0, 0), (3, 9, 41, 42),
+                                                  (1, 9, 41, 0), (1, 9, 0, 42), (3, 12, 41, 42),
+                                                  (2, 9, 41, 42)]:
+            for count, status in [(0, -2), (0, -1), (0, 0), (1, 1), (2, 1)]:
+                with self.subTest(flags=flags, count=count, status=status, handle=handle, scheduled=scheduled):
+                    self.check('moh_ambient_send' if flags is None else 'moh_ambient_update', run)
+
+    def test_ambient_pause(self):
+        def run(r):
+            r.wf(OBJ + 52, 0.75)
+            for item in (EVENT, AUDIO):
+                r.wr(item + 212, OTHER + 512)
+
+            def streams():
+                base = r.rr(4)
+                self.assertEqual((r.rd(base + 4), r.rd(base + 8)), (10, OTHER))
+                chain(r, base, [OTHER, OTHER + 12])
+                r.wr(base + 8, OTHER)
+                r.wr(OTHER + 8, EVENT)
+                r.wr(OTHER + 20, AUDIO)
+
+            r.at('DWI_allocalign', lambda: OTHER)
+            r.at('DWI_free', lambda: r.tracecall('free', r.rr(3)))
+            r.at('GetAllStreams__13SoundScheduleRQ23dwit4list1ZP16SoundEntryStream', streams)
+            r.at('SNDSYS_entercritical', lambda: r.tracecall('enter'))
+            r.at('SNDSYS_leavecritical', lambda: r.tracecall('leave'))
+            r.at('SetUnPauseVolumes__16SoundEntryStreamf', lambda: r.tracecall('resume', r.rr(3), r.fr(1)))
+            r.slot(OTHER + 512, 80, lambda: r.tracecall('volume', r.rr(3), r.fr(1)))
+            r.slot(OTHER + 512, 88, lambda: r.tracecall('pitch', r.rr(3), r.rr(4)))
+            r.call('Pause__23AmbientStreamSoundEventb', OBJ, pause)
+            expected = [('free', 0), ('enter',)]
+            for item in (EVENT, AUDIO):
+                expected.extend([('volume', item, 0.0), ('pitch', item, 0)] if pause else [('resume', item, 0.75)])
+            self.assertEqual(r.trace, expected + [('leave',), ('free', OTHER)])
+            return r.trace
+
+        for pause in (0, 1):
+            self.check('moh_ambient_pause', run)
+
+    def test_whiz_movement(self):
+        def run(r):
+            base = addr('s_activeWhizBys')
+            chain(r, base, [EVENT, OTHER])
+            r.wr(addr('_14Moh3SoundEvent.s_paused'), paused)
+            item = OTHER + 8
+            r.wr(item + 36, start)
+            r.wf(item + 40, 2.0)
+            r.wr(item + 64, end, step)
+            r.wf(item + 72, 5.0)
+            r.wr(item + 76, 72)
+            r.wf(item + 80, timer)
+            r.wr(AUDIO + 120, 72)
+            r.wf(AUDIO + 140, 0.25)
+            r.call('NotifyCallback__16WhizBySoundEventP10SoundEntry16SoundCBEventCode', AUDIO, code)
+            if not paused and code == 2:
+                self.assertEqual((r.rd(base), r.rd(base + 12)), (1, OTHER))
+            if code == 8 and timer > 0 and not paused:
+                self.assertEqual(r.rd(AUDIO + 88), expected)
+                self.assertEqual(r.rf(AUDIO + 84, 1), (3.0,))
+                self.assertEqual(r.rf(item + 80, 1), (timer - 0.25,))
+            else:
+                self.assertEqual(r.rf(item + 80, 1), (timer,))
+            return memory(r, base, 112), memory(r, item, 84), memory(r, AUDIO, 216)
+
+        for start, end, step, expected in [(40, 50, 13, 50), (50, 40, -6, 44), (65533, 5, 4, 2),
+                                           (65533, 1, 4, 1), (2, 65531, -4, 65533), (1, 65534, -5, 65534)]:
+            for code, paused, timer in [(8, False, 2.5), (8, True, 2.5), (8, False, 0.0), (2, False, 2.5)]:
+                with self.subTest(start=start, end=end, code=code, paused=paused, timer=timer):
+                    self.check('moh_whiz_send', run)
+
+
+    def test_vehicle_changes(self):
+        def run(r):
+            manager = addr('s_vehSoundMan')
+            chain(r, manager, [EVENT])
+            vehicle = EVENT + 8
+            r.wr(addr('_14Moh3SoundEvent.s_paused'), 0)
+            r.wr(vehicle + 60, state)
+            r.wr(vehicle + 92, 91)
+            r.wf(vehicle + 96, elapsed)
+            r.wr(vehicle + 100, 1)
+            r.wr(vehicle + 128, OBJ if live else 0)
+            r.wr(AUDIO + 120, 91)
+            r.wf(AUDIO + 140, 0.25)
+            pointers(r, addr('_21VehicleMvmtSoundEvent.s_entries'), [AUDIO, OTHER])
+
+            def find():
+                self.assertEqual((r.rr(4), r.rr(5)), (manager, 91))
+                r.wr(r.rr(3), EVENT)
+
+            r.at('FindVehicleMvmtSoundBySoundHandle__19VehicleMvmtSoundManUi', find)
+            r.at('UpdateVehicleSound__21VehicleMvmtSoundEventi', lambda: r.tracecall('update', r.rr(4)))
+            r.at('GetObjSpeed__C21VehicleMvmtSoundEvent', lambda: r.fw(1, speed))
+            r.at('GetSoundEntries__13SoundScheduleUiRQ23dwit4list1ZP10SoundEntry',
+                 lambda: r.tracecall('collect', r.rr(4)))
+            r.at('ComputePitch__21VehicleMvmtSoundEventf', lambda: 117)
+            r.at('_._9IObserver', lambda: r.tracecall('release'))
+            r.call('NotifyCallback__21VehicleMvmtSoundEventP10SoundEntry16SoundCBEventCode', AUDIO, code)
+            if not live:
+                self.assertEqual(r.trace, [('update', 1), ('release',)])
+                self.assertEqual((r.rd(manager), r.rd(manager + 12)), (0, EVENT))
+            elif code == 2:
+                self.assertEqual(r.rd(vehicle + 100), 0)
+            elif speed > 0.0:
+                self.assertEqual(r.rd(vehicle + 60), 2)
+                for entry in (AUDIO, OTHER):
+                    self.assertEqual(r.rd(entry + 24) >> 16, 117)
+            elif state == 2:
+                self.assertEqual(r.rd(vehicle + 60), 4 if elapsed > 15 else 2)
+                self.assertEqual(r.rf(vehicle + 96, 1), (0.0 if elapsed > 15 else elapsed + 0.25,))
+            return memory(r, vehicle, 132), r.trace, memory(r, AUDIO, 216)
+
+        for state, elapsed, speed in [(0, 0, 1.5), (4, 3, 2.5), (2, 15, 0), (2, 15.25, 0)]:
+            for code, live in [(8, True), (2, True), (8, False)]:
+                with self.subTest(state=state, elapsed=elapsed, code=code, live=live):
+                    self.check('moh_vehicle_notify', run)
+
+    def test_vocal_priority_and_gates(self):
+        def run(r):
+            pool = addr('s_soundEntries')
+            r.wr(OBJ, EVENT)
+            r.wr(EVENT, OTHER)
+            r.slot(OTHER, 40, lambda: EVENT)
+            r.wr(OBJ + 60, state, 1)
+            r.wr(addr('s_iNumAIState'), 15)
+            r.wr(addr('s_iNumVoiceType'), 2)
+            r.wr(addr('g_SoundMan') + 0x85f4, 0)
+            r.wr(AUDIO + 168, 35 << 16, 64)
+            r.at('GetVocalTypePlaying__C11NPCVocalManPCv', lambda: playing)
+            r.at('Clear__14SoundEntryPool', lambda: pointers(r, pool, []))
+            r.at('sprintf', lambda: 0)
+            r.at('GetSoundEntries__18AiVocalsSoundEventRb', lambda: pointers(r, pool, [AUDIO]))
+            r.at('SetEmitter__10SoundEntryPC12SoundEmitter', lambda: None)
+            r.at('AddSounds__13SoundScheduleRC14SoundEntryPool', lambda: 7)
+            r.at('AddObserver__8ISubjectP9IObserver', lambda: None)
+            r.at('_._9IObserver', lambda: None)
+
+            def add():
+                voice, recent = r.rr(4), r.rr(5)
+                self.assertEqual((r.rd(voice + 20), r.rd(voice + 24)), (EVENT, 7))
+                self.assertEqual((r.rd(recent), r.rd(recent + 4)), (35, 64))
+                self.assertEqual(r.rd(voice + 32), kind)
+                self.assertAlmostEqual(r.rf(voice + 28, 1)[0], 299.7 if kind == 1 else 0, places=3)
+                self.assertAlmostEqual(r.rf(recent + 8, 1)[0],
+                                       1798.2 if kind == 1 and state != 13 else 299.7, places=3)
+                r.tracecall('add', memory(r, voice + 20, 20), memory(r, recent, 12))
+
+            r.at('AddOrReplaceVocal__11NPCVocalManRC12NPCVocalDataP17RecentSoundRecord', add)
+            result = r.call('SendEvent__18AiVocalsSoundEvent', OBJ)
+            self.assertEqual(result, 7 if kind else 0)
+            self.assertEqual(len(r.trace), int(bool(kind)))
+            return r.trace, memory(r, AUDIO, 216)
+
+        for state, playing, kind in [(0, 3, 0), (0, 1, 2), (1, 3, 4), (2, 0, 1),
+                                     (13, 0, 1), (13, 2, 0), (15, 0, 0)]:
+            with self.subTest(state=state, playing=playing):
+                self.check('moh_aivocal_send', run)

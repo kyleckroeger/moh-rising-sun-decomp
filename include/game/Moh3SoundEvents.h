@@ -86,6 +86,7 @@ class WhizBySoundEvent : public Moh3SoundEvent {
     int field_4c;
     float field_50;
     static void InitStaticData();
+    static void NotifyCallback(SoundEntry *, SoundCBEventCode);
     WhizBySoundEvent();
     WhizBySoundEvent(const WhizBySoundEvent &);
     WhizBySoundEvent &operator=(const WhizBySoundEvent &);

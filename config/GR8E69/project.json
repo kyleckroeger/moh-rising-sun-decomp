@@ -2863,7 +2863,16 @@
     "moh_impact_send.json",
     "moh_opcodes_send.json",
     "moh_select_send.json",
-    "moh_reload_send.json"
+    "moh_reload_send.json",
+    "moh_event_init.json",
+    "moh_whiz_send.json",
+    "moh_ambient_send.json",
+    "moh_ambient_update.json",
+    "moh_ambient_pause.json",
+    "moh_vehicle_entries.json",
+    "moh_vehicle_oneshot.json",
+    "moh_vehicle_notify.json",
+    "moh_aivocal_send.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

@@ -158,8 +158,9 @@ scene nodes, and can stop or restart a stored event. The first draft invoked
 one-shot playback on the incoming object. Eight differential cases exposed the
 wrong receiver. The original at `0x80166190` loads the stored list payload into
 the receiver register before the call at `0x801661ac`. The maintained source
-uses that stored event. Audio synthesis, the one-shot player itself and the
-full vehicle callback remain outside this batch.
+uses that stored event. The [follow-up reconstruction](../Sound.md#stream-changes-and-moving-emitters)
+includes one-shot playback and the vehicle callback. Audio synthesis remains
+outside the scope of these checks.
 
 ## Verification
 

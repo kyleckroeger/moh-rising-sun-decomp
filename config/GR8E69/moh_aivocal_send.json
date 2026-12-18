@@ -1,0 +1,89 @@
+{
+  "id": "moh_aivocal_send",
+  "source": "src/sound/AiVocalsSend.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80164360",
+      "size": 1036
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802ab4a8",
+      "size": 12
+    },
+    {
+      "name": ".rodata.vocal",
+      "address": "0x802ab4a0",
+      "size": 8,
+      "target_name": ".rodata",
+      "shared_from": "moh_vehicle_oneshot"
+    },
+    {
+      "name": ".rodata.zone",
+      "address": "0x802ab3dc",
+      "size": 8,
+      "target_name": ".rodata",
+      "shared_from": "moh_gunshot_send"
+    }
+  ],
+  "functions": [
+    {
+      "name": "SendEvent__18AiVocalsSoundEvent",
+      "address": "0x80164360",
+      "size": 1036,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "s_soundEntries": "0x803e2f14",
+    "Clear__14SoundEntryPool": "0x80168720",
+    "g_SoundMan": "0x80330c60",
+    "s_iNumAIState": "0x802c4f68",
+    "s_iNumVoiceType": "0x802c5004",
+    "g_npcVocalMan": "0x803e2e00",
+    "GetVocalTypePlaying__C11NPCVocalManPCv": "0x80161068",
+    "s_pszVoiceType": "0x802c4fc4",
+    "s_pszAIState": "0x802c4f2c",
+    "s_szAliasStr": "0x803e5774",
+    "sprintf": "0x80263a3c",
+    "strcat": "0x80266888",
+    "GetSoundEntries__18AiVocalsSoundEventRb": "0x8016428c",
+    "NotifyCallback__18AiVocalsSoundEventP10SoundEntry16SoundCBEventCode": "0x8016479c",
+    "SetEmitter__10SoundEntryPC12SoundEmitter": "0x8015b8f4",
+    "AddSounds__13SoundScheduleRC14SoundEntryPool": "0x8015a284",
+    "_vt.9IObserver": "0x802e9aa0",
+    "_vt.t7WeakPtr2Z10ISceneNodei8": "0x802e48b0",
+    "AddObserver__8ISubjectP9IObserver": "0x8014ae44",
+    "AddOrReplaceVocal__11NPCVocalManRC12NPCVocalDataP17RecentSoundRecord": "0x80161194",
+    "_._9IObserver": "0x8014ad64"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Moh3SoundEvent.cpp",
+  "original_file_index": 1427,
+  "local_externals": [
+    "s_soundEntries",
+    "s_iNumAIState",
+    "s_iNumVoiceType",
+    "s_pszVoiceType",
+    "s_pszAIState",
+    "s_szAliasStr"
+  ]
+}

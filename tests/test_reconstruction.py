@@ -34,10 +34,10 @@ class SourceVerification(unittest.TestCase):
         for unit in self.units:
             verify_unit(self.original, Elf32(self.linked(unit['id'])), unit)
         result = progress(self.original, self.units, self.project)
-        self.assertEqual(result['matching_code_bytes'], 1440592)
+        self.assertEqual(result['matching_code_bytes'], 1447460)
         self.assertEqual(result['total_executable_code_bytes'], 2492032)
         self.assertGreaterEqual(result['percent'], 25)
-        self.assertEqual(result['categories']['reconstructed_game'], 1044244)
+        self.assertEqual(result['categories']['reconstructed_game'], 1051112)
         self.assertEqual(result['categories']['restored_library'], 396348)
 
     def test_private_ppp_entry_point_requires_its_function_symbol(self):
@@ -239,6 +239,8 @@ class SourceVerification(unittest.TestCase):
     def test_shared_pool_is_verified_for_every_emitter_and_linked_once(self):
         report = json.loads((self.build / 'report.json').read_text())
         for address, owner, size in [(0x802AA878, 'moh_init_script', 28),
+                                     (0x802AB3DC, 'moh_gunshot_send', 8),
+                                     (0x802AB4A0, 'moh_vehicle_oneshot', 8),
                                      (0x802BDAD8, 'eagl_gouraud_lifetime', 36)]:
             copies = [(b['unit'], b['size']) for b in report['source_blobs']
                       if b['address'] == address]
@@ -249,7 +251,7 @@ class SourceVerification(unittest.TestCase):
                     continue
                 with self.subTest(unit=unit['id']):
                     damaged = bytearray(self.linked(unit['id']))
-                    data = next(s for s in Elf32(damaged).sections if s['name'] == '.rodata')
+                    data = next(s for s in Elf32(damaged).sections if s['name'] == pool['name'])
                     damaged[data['offset']] ^= 1
                     with self.assertRaisesRegex(ValueError, 'Compiled source bytes differ'):
                         verify_unit(self.original, Elf32(damaged), unit)

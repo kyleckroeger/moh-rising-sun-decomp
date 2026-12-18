@@ -719,3 +719,50 @@ The five dispatchers share an eight-byte suffix pool at `0x802ab3dc`.
 compiled functions with stubbed calls. They check allocation and reuse,
 signed conversion, alias fallback, callback fields, eviction and scheduling
 failure. No audio hardware is exercised.
+
+## Stream changes and moving emitters
+
+Ten more functions in `Moh3SoundEvent.cpp` account for 6,868 code bytes.
+They use the same sound profile as the parameter constructors above.
+
+| Behavior | Functions | Code bytes |
+| --- | ---: | ---: |
+| Reset the event pools and pause flags | 1 | 428 |
+| Send a bullet flyby and advance or remove it in the callback | 2 | 1,520 |
+| Select an NPC voice and record the playback interval | 1 | 1,036 |
+| Start, change and pause an ambient stream | 3 | 2,444 |
+| Look up vehicle sounds, play one-shots and update moving emitters | 3 | 1,440 |
+
+[Flybys](../src/sound/WhizBySend.cpp) use the tail for both eviction and
+insertion. The callback looks up the matching event ID. Code 8 advances the
+azimuth, clamps a crossing at the destination and wraps by 65,535 in either
+direction. Distance can cross zero internally. The entry receives its magnitude.
+Code 2 recycles the node. [List helpers](../include/game/SoundEventLists.h)
+invoke the payload destructor before returning the node to the free list and
+copy-construct the next payload in that storage.
+
+[Ambient updates](../src/sound/AmbientStreamUpdate.cpp) can fade out the old
+entry before discovering that a new alias has zero or multiple entries. Both
+failures return 1. On success the incoming handle controls whether the new
+schedule result is recorded, including a zero result. A separate volume update
+uses the incoming handle. Pause gathers streams before entering the audio
+critical section and leaves it before freeing the list.
+
+[NPC voices](../src/sound/AiVocalsSend.cpp) use the playing type to gate
+requests. State 13 uses the shorter of two recent-playback intervals for type
+1. The record takes its patch and bank mask from the first scheduled entry.
+The original upper-bound checks on the state and voice indices assume valid
+nonnegative inputs. The voice formatter shares the complete `%s_%s` pool at
+`0x802ab4a0` with the [vehicle one-shot](../src/sound/VehicleOneshot.cpp).
+Both this pool and the zone suffix are checked at every emitting site.
+
+[Vehicle callbacks](../src/sound/VehicleNotify.cpp) remove expired emitters.
+When a vehicle stops, the callback checks for an elapsed value strictly
+greater than 15 before switching from state 2 to 4. Motion from state 0 or 4
+returns the vehicle to state 2 and updates pitch for each scheduled entry.
+Names for states, thresholds and timing fields are descriptive.
+
+The [isolated PowerPC checks](../tests/test_event_aliases.py) compare stream
+changes and pause ordering, flyby movement and removal, vocal priority and
+intervals, and vehicle pitch, transitions and cleanup. The scheduler and
+external services are stubbed. These checks do not measure in-game audio.

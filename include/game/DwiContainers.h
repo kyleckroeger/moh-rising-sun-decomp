@@ -145,7 +145,7 @@ template <class T> class list {
         freeList = n->next;
         n->prev = 0;
         n->next = 0;
-        n->data = value;
+        n->CopyValue(value);
         count++;
         before->next = n;
         n->prev = before;
@@ -159,9 +159,13 @@ template <class T> class list {
         list_node<T> *next = position.node->next;
         prev->next = next;
         next->prev = prev;
-        Free(position.node);
+        ReleaseValue(position.node);
         count--;
         return iterator(next);
+    }
+    void ReleaseValue(list_node<T> *n) {
+        n->DestroyValue();
+        Free(n);
     }
     void Free(list_node<T> *n) {
         n->prev = 0;
