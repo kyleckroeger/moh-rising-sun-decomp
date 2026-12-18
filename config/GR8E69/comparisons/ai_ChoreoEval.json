@@ -1,0 +1,47 @@
+{
+  "id": "compare_ai_ChoreoEval",
+  "source": "src/eala/ChoreoEval.cpp",
+  "category": "reconstructed_game",
+  "profile_from": "ai_ChoreoState.json",
+  "evidence": "docs/Animation.md#choreographer-comparisons",
+  "strip_unused": false,
+  "comparison_functions": [
+    "EvalPose__Q34EALA9Character13Choreographerf"
+  ],
+  "context_units": [],
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8007fef0",
+      "size": 1644
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029b33c",
+      "size": 12
+    }
+  ],
+  "functions": [
+    {
+      "name": "EvalPose__Q34EALA9Character13Choreographerf",
+      "address": "0x8007fef0",
+      "size": 1644,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_Q251_GLOBAL_.N.source_Character_Choreographer.cppMLaaaa13ChoreoContext.m_uChoreoStackCount": "0x802c2160",
+    "_Q251_GLOBAL_.N.source_Character_Choreographer.cppMLaaaa13ChoreoContext.m_pChoreoStack": "0x80449d94",
+    "GetMask__CQ44EALA9Character8Skeleton9Partition": "0x8008235c",
+    "Output__Q34EALA9Character10PoseBuffer": "0x8008a7dc",
+    "SetCurrent__Q44EALA9Character8Skeleton9PartitionPCQ44EALA9Character8Skeleton9Partition": "0x800822f4",
+    "sqrtf": "0x80270538",
+    "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base": "0x8027a1dc",
+    "ApplyMotion__Q34EALA9Character13Choreographer": "0x80081008",
+    "StorePose__Q34EALA9Character8SkeletonPf": "0x80082a68"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Choreographer.cpp",
+  "original_file_index": 577
+}

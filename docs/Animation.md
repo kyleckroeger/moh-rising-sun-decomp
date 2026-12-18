@@ -642,28 +642,33 @@ when the child stops being busy, asks the state for the next substate; after ele
 at the unshifted index, so the printed prefix is shorter than the indent it wrote: that is the target's
 behavior and is kept.
 
-`EALA::Resource`'s destructor is inline in its class because every derived destructor inlines it, while its
-out-of-line copy is a separate weak function; `ResourceTypes.h` is a `#pragma interface` header so that users
-do not emit that copy. `StateIterator`'s pool allocator and its size live in the file's anonymous namespace,
-whose compiler-generated symbol names cannot be spelled in source, so `operator new`, `operator delete` and the
-static initializer are not reconstructed yet. `StateIterator::Set(unsigned int,
-float)` stays out too: the source form has its argument address loads one block later than the image.
+The inline `EALA::Resource` destructor has a separate weak copy. The interface pragma in
+`EALAResource.h` keeps other units from emitting it. Each of the ten task allocation and
+release pairs refers to a distinct 36-byte pool. The external declarations use the
+original anonymous namespace labels from each file record, including the unusual
+`Message` label containing `ms_cfMaxPoseTime`. These declarations specify linker names
+only. Initialization and shutdown of the pools remain original code.
 
-`Choreographer` runs a map from skeleton partition to context (a counted task pointer, the `EALA::Task` to run
-when that task sends a message, an enabled word and a float) and passes rotation, duration and cycle-end events to its
-`ChoreographerClient`. Its context stack is in an anonymous namespace, so `Current`, `EvalPose`, `SetState` and
-the string form of `SetAuthoredTransitionState` wait for the same reason as the pool allocators. `State` keeps a
-`Substate` pointer per index after a 40-byte header, a name map, and a counted loader pointer; the `State`
-methods here come from the image and member names are inferred.
+`Choreographer` maps skeleton partitions to a counted `StateIterator`, an `EALA::Task`
+to run on a message, an enable word and a blend weight. `SetState` at `0x8008055c`
+splits the first colon and skips a second adjacent colon. The target logs a failed
+load and continues. A new context allocates an iterator. A non-null partition with
+the byte at +40 set skips the initial weight store, so the copy uses the untouched
+stack word. Existing contexts call the iterator's `Set` with the supplied blend.
+The string form of `SetAuthoredTransitionState` clears the reference on a null or
+empty string. Both functions push the current choreographer before loading and pop
+it after the temporary handles are released. The count at `0x802c2160` indexes a
+32-entry stack at `0x80449d94`. `Current` reads the top without an empty check.
+
+`State` keeps a `Substate` pointer per index after a 40-byte header, a name map and
+a counted loader pointer. Member names follow observed uses.
 
 `Jump`, `Message`, `Sentinel`, `Sequence` and `Transition` are the small task types. A `Jump` evaluates its
 target substate once, either immediately (promoting the result into its parent) or by a blended
 `StateIterator::Set` of `blendFrames` thirtieths of a second. A `Message` sends one message to its parent and
 then holds its kept task, or the still pose once it is older than ten seconds. A `Sequence` runs up to sixteen
 tasks and promotes the last one when it is alone. A `Transition` keeps both tasks until its time runs out, then
-promotes the target; it forwards the target's events only during the final evaluation. `operator new`, `operator delete` and the static initializers
-are out with the pool allocators. `Sentinel::EvalPose`, `Transition::Create`, `Transition::EvalPose` and `PerformBlend` are not
-reconstructed yet.
+promotes the target. It forwards the target's events only during the final evaluation.
 
 `Operation` is the serialized tree a state's substates point at ([`CharacterOperation.h`](../include/game/CharacterOperation.h)).
 `AnimationOperation`, `MessageOperation`, `TransitionOperation` and `CompoundOperation` evaluate to a task; a
@@ -696,7 +701,7 @@ The calls target the existing `const Serializable::NoInit &` constructors.
 The original stores a zero word before passing its address, so the shared
 header now represents the tag with four bytes. The symbol and store establish
 the name and observed use. They leave the original declaration and member
-name unknown. The registration base models only the observed restore slot.
+name unknown. The registration base exposes the restore slot and the two static registry methods.
 The AI-assisted source was checked against GR8E69 with the existing operation
 compiler profile. Game runtime testing remains outstanding.
 
@@ -706,3 +711,57 @@ compiler profile. Game runtime testing remains outstanding.
 `+48` and joints at `+64`. `FindJoint` by CRC walks the map and hashes each name; `FindJoint` and `FindAttachPoint` by
 name use the map's `find`. `GatherAttachPoints` remaps four attach points to joints with fixed names. The field at `+8`
 leads to the file's dynamic loader, inferred from `GatherJoints`, which is not reconstructed.
+
+## Skeleton binding and pose storage
+
+The AI-assisted character reconstructions use the existing ProDG character profile.
+The 64-byte skeleton holds its counted data handle at +0, a 48-byte whole-body partition
+at +4, a transform array at +52 and the bone count at +56. Each partition owns a handle
+and a 32-byte mask. Comparison uses the mask alone. The file-local current partition at
+`0x802c2168` belongs to the first `Skeleton.cpp` record. The order at +36 is a separate
+key used by the context map.
+
+`Bind` frees the previous array using its count eight bytes before the first transform,
+allocates eight header bytes plus 64 bytes per bone and initializes the pose and partition.
+The header's second word remains unknown. Attach-point lookup falls back to joint lookup.
+Bounds always start at matrix zero. The later joints contribute their translation unless
+excluded. An unordered comparison retains the lower bound and takes the new upper value.
+Each side expands by 0.1.
+
+`PoseBuffer` claims the first free one of three 4 KiB scratch slots. Exhaustion leaves its
+pointer untouched. Release compares pointer identity. The 4 KiB output area is separate.
+The source owns the buffers and usage flags in BSS. They add no executable coverage.
+
+## Input stream and class registration
+
+`Serialize::In` at `0x801ac45c` sets the base and length. The descending range map
+at +12 is supplied separately, as seen in `State::Load`. A zero offset leaves the
+destination alone. For a nonzero offset, the stream stores the rebased pointer and
+requests a visit if the pointer lies outside the half-open range found by the map.
+The target does not enforce the stream length here.
+
+The class registry hashes signed bytes with the target's 32-bit arithmetic and
+arithmetic right shifts. The object stream temporarily writes the hash in the
+first word on output. Input dispatches the registered restore slot before visiting
+the object. The size rounds up to four bytes. The original assumes a valid handler.
+Registry storage and the initialization guard belong to `serialize.cpp`.
+
+## Choreographer comparisons
+
+The partial constructor and `EvalPose` use the same compiler profile as
+`ai_ChoreoState`. The first verified comparison measured 164 generated bytes
+against 148 for the constructor (83% objdiff) and 1,708 against 1,644 for
+`EvalPose` (92.19708% objdiff). The constructor differs in the empty comparator copy and stack
+frame, including the byte at +44. In `EvalPose`, a null partition selects the
+whole body. Weight changes by eight times the time step, clamps to [0, 1] and
+skips evaluation at zero. For a partial weight the target records the
+selected joint indices but reads and writes consecutive pose records. A mask
+selecting joints 0 and 2 saves and blends records 0 and 1. Quaternion interpolation
+reuses the attributed CC0 nfsmw helper in `RawPoseMath.h`. Copy expansion, register assignment and
+floating-point branches still differ. Non-finite quaternion behavior is unverified.
+
+`tests/test_character_runtime.py` compares isolated original and compiled PowerPC
+functions with controlled memory and stubbed calls. This includes pool selection,
+pose exhaustion and reuse, skeleton rebinding, excluded joints, stream ranges,
+class hashes, authored-state lifetime, construction on zero-filled storage,
+weight clamping and sparse masks. These checks do not run the game.

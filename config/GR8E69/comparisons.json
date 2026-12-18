@@ -238,6 +238,8 @@
     "comparisons/toilet_find.json",
     "comparisons/toilet_find_mvd.json",
     "comparisons/toilet_init_repository.json",
-    "comparisons/toilet_find_value.json"
+    "comparisons/toilet_find_value.json",
+    "comparisons/ai_ChoreoEval.json",
+    "comparisons/ai_ChoreoInit.json"
   ]
 }

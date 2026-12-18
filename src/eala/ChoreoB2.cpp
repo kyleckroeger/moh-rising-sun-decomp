@@ -9,7 +9,7 @@ void Choreographer::HandleMessage() {
     ContextMap::iterator end = contexts.end();
     for (; it != end; ++it) {
         ContextMap::value_type &entry = *it;
-        if ((Resource *)entry.second.field_00 == (Resource *)current && entry.second.done)
+        if ((StateIterator *)entry.second.iterator == (StateIterator *)current && entry.second.done)
             entry.second.done->Execute();
     }
 }

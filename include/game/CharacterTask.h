@@ -74,6 +74,7 @@ class State : public Resource {
   public:
     typedef _STL::map<_STL::string, unsigned int> NameMap;
     State();
+    static Pointer<State> Load(const char *name);
     virtual ~State();
     void Init();
     void *operator new(unsigned int size, void *where);

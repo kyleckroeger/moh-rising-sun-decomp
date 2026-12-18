@@ -1,0 +1,61 @@
+{
+  "id": "ai_PoseBuffer",
+  "source": "src/eala/PoseBuffer.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8008a734",
+      "size": 180
+    },
+    {
+      "name": ".bss",
+      "address": "0x802ff210",
+      "size": 16396,
+      "type": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "__Q34EALA9Character10PoseBuffer",
+      "address": "0x8008a734",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "_._Q34EALA9Character10PoseBuffer",
+      "address": "0x8008a77c",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "Output__Q34EALA9Character10PoseBuffer",
+      "address": "0x8008a7dc",
+      "size": 12,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__builtin_delete": "0x801a8990"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "PoseBuffer.cpp",
+  "original_file_index": 635
+}

@@ -1,0 +1,119 @@
+{
+  "id": "ai_SkeletonPartition",
+  "source": "src/eala/SkeletonPartition.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80082008",
+      "size": 1188
+    }
+  ],
+  "functions": [
+    {
+      "name": "__Q44EALA9Character8Skeleton9Partition",
+      "address": "0x80082008",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "Initialize__Q44EALA9Character8Skeleton9PartitionPCQ34EALA9Character8Skeletonib",
+      "address": "0x8008205c",
+      "size": 152,
+      "binding": 1
+    },
+    {
+      "name": "Initialized__CQ44EALA9Character8Skeleton9Partition",
+      "address": "0x800820f4",
+      "size": 24,
+      "binding": 1
+    },
+    {
+      "name": "__apl__Q44EALA9Character8Skeleton9PartitionPCc",
+      "address": "0x8008210c",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "__co__CQ44EALA9Character8Skeleton9Partition",
+      "address": "0x80082158",
+      "size": 360,
+      "binding": 1
+    },
+    {
+      "name": "__eq__CQ44EALA9Character8Skeleton9PartitionRCQ44EALA9Character8Skeleton9Partition",
+      "address": "0x800822c0",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "GetCurrent__Q44EALA9Character8Skeleton9Partition",
+      "address": "0x800822e8",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "SetCurrent__Q44EALA9Character8Skeleton9PartitionPCQ44EALA9Character8Skeleton9Partition",
+      "address": "0x800822f4",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "SetMask__Q44EALA9Character8Skeleton9PartitionRCQ28EAGLAnim8BoneMask",
+      "address": "0x80082300",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "GetMask__CQ44EALA9Character8Skeleton9Partition",
+      "address": "0x8008235c",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "__Q34EALA9Character8Skeleton",
+      "address": "0x80082364",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "_._Q34EALA9Character8Skeleton",
+      "address": "0x800823b4",
+      "size": 248,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.Q44EALA9Character8Skeleton9Partition": "0x802e3010",
+    "__Q28EAGLAnim8BoneMaskb": "0x801edd98",
+    "FindJoint__CQ34EALA9Character12SkeletonDataPCc": "0x8008396c",
+    "SetBone__Q28EAGLAnim8BoneMaskib": "0x801ede64",
+    "__Q28EAGLAnim8BoneMaskRCQ28EAGLAnim8BoneMask": "0x801eddc8",
+    "__co__CQ28EAGLAnim8BoneMask": "0x801edeb4",
+    "__eq__CQ28EAGLAnim8BoneMaskRCQ28EAGLAnim8BoneMask": "0x801edf70",
+    "_49_GLOBAL_.N.__Q44EALA9Character8Skeleton9Partition.g_pCurrentPartition": "0x802c2168",
+    "_vt.Q34EALA9Character8Skeleton": "0x802e3028",
+    "_12EAGLInternal.EAGLFree": "0x802d2e0c",
+    "__builtin_delete": "0x801a8990"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Skeleton.cpp",
+  "original_file_index": 583
+}

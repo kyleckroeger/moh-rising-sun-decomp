@@ -9,10 +9,6 @@ struct ShapeFile;
 
 namespace EALA {
 namespace Character {
-class SkeletonData : public Resource {
-public:
-    static Resource::Pointer<SkeletonData> Alloc(const char *);
-};
 class Mesh : public Resource {
 public:
     static Resource::Pointer<Mesh> Alloc(const char *, bool);

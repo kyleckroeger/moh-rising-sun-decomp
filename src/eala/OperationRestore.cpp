@@ -1,13 +1,7 @@
 // AI-assisted reconstruction from GR8E69. See docs/Animation.md.
 #include "profile.h"
-#include "CharacterOperation.h"
+#include "SerializeInput.h"
 #include "PlacementNew.h"
-
-// Only the restore slot is needed for these instantiations.
-class IRegisterSerializable {
-  public:
-    virtual void Restore(Serializable *) = 0;
-};
 
 template <class T>
 class RegisterSerializable : public IRegisterSerializable {

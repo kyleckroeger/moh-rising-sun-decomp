@@ -1,0 +1,55 @@
+{
+  "id": "ai_SkeletonBind",
+  "source": "src/eala/SkeletonBind.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800824d0",
+      "size": 468
+    }
+  ],
+  "functions": [
+    {
+      "name": "Bind__Q34EALA9Character8SkeletonGQ34EALA8Resourcet7Pointer1ZQ34EALA9Character12SkeletonData",
+      "address": "0x800824d0",
+      "size": 352,
+      "binding": 1
+    },
+    {
+      "name": "FindAttachPoint__Q34EALA9Character8SkeletonPCc",
+      "address": "0x80082630",
+      "size": 116,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_12EAGLInternal.EAGLFree": "0x802d2e0c",
+    "_12EAGLInternal.EAGLMalloc": "0x802d2e08",
+    "SetStillPose__Q34EALA9Character8SkeletonPCQ44EALA9Character8Skeleton9Partition": "0x800829a0",
+    "Initialize__Q44EALA9Character8Skeleton9PartitionPCQ34EALA9Character8Skeletonib": "0x8008205c",
+    "SetMask__Q44EALA9Character8Skeleton9PartitionRCQ28EAGLAnim8BoneMask": "0x80082300",
+    "FindAttachPoint__CQ34EALA9Character12SkeletonDataPCc": "0x80083adc",
+    "FindJoint__CQ34EALA9Character12SkeletonDataPCc": "0x8008396c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Skeleton.cpp",
+  "original_file_index": 583
+}

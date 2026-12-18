@@ -8,6 +8,8 @@ namespace Character {
 class MatrixBlendOperator;
 class MatrixBlend : public Task {
   public:
+    void *operator new(unsigned int size);
+    void operator delete(void *p, unsigned int size);
     struct SubTaskInfo {
         float field_00, field_04;
         Resource::Pointer<Task> task;
@@ -22,6 +24,7 @@ class PoseBuffer {
   public:
     PoseBuffer();
     ~PoseBuffer();
+    static float *Output();
     float *pose; // +0x00
 };
 // Blends the two tasks whose ranges of a client value hold the value's current reading.
