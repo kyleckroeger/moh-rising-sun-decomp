@@ -387,3 +387,24 @@ The complete 80-byte pool at `0x802be900` and 456-byte pool at `0x802be738` matc
 `Search` emits no allocated data. All three bodies stay out of the verified
 image and earn similarity only. [The batch verification notes](research/shortlist-partials.md)
 record the original/native checks and their limits.
+
+## Serializable partition nodes
+
+The AI-assisted reconstruction at `0x8027b794..0x8027c25c` covers 12 functions.
+The class-name literals, size methods and three registration tables identify
+`PartitionNode` (72 bytes), `BranchNode` and `LeafNode` (80 bytes each).
+The shared `RegisterSerializable` template also restores character operations.
+Each placement construction preserves existing fields and installs the
+appropriate class table.
+
+All three stream 17 four-byte fields in order. Their individual meanings
+remain unknown. The branch follows with two serializable references. The
+leaf streams a pointer to a counted table of group pointers, then a final
+word. Each group has a signed count and five words per record. Each pointer
+callback can skip its block. The code reloads the slot after stream callbacks
+and passes the current pointer to `finish`. Both levels use four-byte
+alignment. Table and group names describe the observed access pattern.
+
+PowerPC fixtures compare field order, skipped and nested blocks, both
+branch references, object sizes, names and restoration against GR8E69.
+The external stream and reference operations are stubs.

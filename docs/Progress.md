@@ -10,17 +10,29 @@ There is no decomp.dev-specific repository metadata file.
 
 For an implicitly generated virtual destructor, ProDG can emit the entire
 function in a weak `.gnu.linkonce.t._._<class>` section alongside its native
-class table. The opt-in `linkonce_destructor` manifest field is restricted to
-a single SN destructor with its matching `.gnu.linkonce.d._vt.<class>` table.
-The input must have one weak function at offset zero covering the entire
-executable section, with the original size. Regular text in that object must
+class table. The opt-in `linkonce_destructor` manifest field requires a
+matching `.gnu.linkonce.d._vt.<class>` table for every destructor in the unit.
+Each input section must have one weak function at offset zero covering the
+entire executable section, with the original size. The compiler's section
+order must match the original address order. Regular text in that object must
 consist solely of declared, absent, unused functions. All dependency and
 relocation checks still apply.
 
-The native linker places the destructor in `.text` and strips unused code.
-The final function must have the original global binding, address, size and
-bytes. The complete class table is checked separately as initialized data.
+The native linker places these destructors in `.text` and strips unused code.
+Each final function must have the original global binding, address, size and
+bytes. Each complete class table is checked separately as initialized data.
 The section mapping adds no code credit of its own.
+
+## SN unnamed namespaces
+
+Two [STLport map specializations](STLport.md#loader-and-skeleton-string-maps)
+use file-local comparators. The opt-in `anonymous_comparator` check handles
+the varying six-character suffix SN adds after the source filename. It
+requires a consistent suffix across all functions in each object and linked
+image. Only the verifier compares these suffixes by scope. Native symbols,
+instructions, relocations and the original function names in the manifests
+stay intact. This applies only to the text-only ProDG 3.8.1 tree units with
+the two recorded filenames, no discarded code and no symbol stripping.
 
 ## Verification boundary
 

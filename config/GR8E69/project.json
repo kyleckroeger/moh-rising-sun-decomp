@@ -2845,7 +2845,14 @@
     "eagl_profiler_draw.json",
     "eagl_profiler_update.json",
     "eagl_profiler_list.json",
-    "eagl_profiler_ctor.json"
+    "eagl_profiler_ctor.json",
+    "partition_nodes.json",
+    "stl_8027f4f8.json",
+    "stl_80290350.json",
+    "stl_802908b8.json",
+    "ai_OperationBase.json",
+    "ai_OperationDestructors.json",
+    "ai_OperatorDestructor.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

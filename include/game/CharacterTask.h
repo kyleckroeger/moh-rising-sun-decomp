@@ -31,7 +31,7 @@ class Operation : public Serializable {
   public:
     class Operand;
     class Operator;
-    virtual ~Operation() {}
+    virtual ~Operation();
     virtual Resource::Pointer<Task> Eval(Resource::Pointer<State> &state, unsigned int substate, Task *parent) = 0;
     virtual unsigned int GetDefaultPose();
     virtual bool IsAuthoredTransition(unsigned int fromPose, unsigned int toPose);

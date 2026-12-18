@@ -1,18 +1,6 @@
 // AI-assisted reconstruction from GR8E69. See docs/Animation.md.
 #include "profile.h"
-#include "SerializeInput.h"
-#include "PlacementNew.h"
-
-template <class T>
-class RegisterSerializable : public IRegisterSerializable {
-  public:
-    virtual void Restore(Serializable *object);
-};
-
-template <class T>
-void RegisterSerializable<T>::Restore(Serializable *object) {
-    new (object) T(Serializable::NoInit());
-}
+#include "RegisterSerializable.h"
 
 using namespace EALA::Character;
 template class RegisterSerializable<TurnOperand>;

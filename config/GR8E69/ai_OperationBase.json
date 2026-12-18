@@ -1,0 +1,60 @@
+{
+  "id": "ai_OperationBase",
+  "source": "src/eala/OperationBase.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80280b54",
+      "size": 68
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q34EALA9Character9Operation",
+      "address": "0x802e3998",
+      "size": 72,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._Q34EALA9Character9Operation",
+      "address": "0x80280b54",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "GetDefaultPose__Q34EALA9Character9Operation",
+      "address": "0x80280b88",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "IsAuthoredTransition__Q34EALA9Character9OperationUiUi",
+      "address": "0x80280b90",
+      "size": 8,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__dl__12SerializablePv": "0x801ac458",
+    "__pure_virtual": "0x8026c80c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

@@ -681,6 +681,25 @@ destructors, which the image holds in linkonce storage, out of these units. `Mat
 the source form schedules its stack argument one instruction earlier than the image. The word at `0x8029cadc`, between
 the script string and `GetTaskDuration`'s zero at `0x8029cae0`, has no reference in the image and no unit owns it.
 
+The AI-assisted operation lifetime fragments cover 19 functions at
+`0x80280b54..0x8028113c`. The base returns zero for the default pose and
+false for an authored transition. `OperationDestructors.cpp` instantiates
+the 15 implicit destructors and class tables in `CharacterOperation.h`.
+Their [native sections](Progress.md#native-sn-destructor-sections) follow
+the original function order. `CharacterOperationBase.h` keeps the base
+declarations and compound operation separate. As with the channel fragments,
+the base destructors have scoped inline copies and separate out-of-line
+bodies. Both operand copies call the same child deletion helper.
+
+The inferred `OwnedSerializedString` serializes through the ordinary string
+overload. Its destructor frees non-null text and clears both words. The
+matrix blend releases column before row. The script operator leaves the
+script buffer untouched. The four operands delete a non-null child via its
+virtual destructor, then clear the pointer. The low flag bit controls final
+`Serializable` deletion. Isolated original and native PowerPC checks exercise
+all four flag values and every combination of null and non-null members,
+with deallocation and child calls stubbed.
+
 `CharacterTasks.h` and `CharacterBlends.h` are `#pragma interface` headers: a unit that defines a task's destructor, which is the class's key function, then emits neither its table nor the secondary `_vt.X.8ISubject` table. Those tables stay unowned, as they did before the destructors landed. Each destructor is empty in source; the base's inline destructor supplies the body.
 
 `LinearBlend` and `Playback` are the tasks the operations build. A `LinearBlend` holds up to four tasks, each with a range of a client value, and blends the two around the value. The blend is a [registered comparison](#task-transition-comparisons). A `Playback` plays one cached animation a chosen number of loops, fires its opcodes as the time passes their frames, and tracks root motion through inverse quaternions. Its constructor, `EvalPose` and `GetTotalRootZAxisRotation` are not reconstructed: `EvalPose` is the quaternion math, and the constructor's double literal needs the literal `EvalPose` owns to complete the eight-byte `.rodata` unit.
@@ -726,7 +745,8 @@ releases the dynamic loader on success and clears the file handle on failure.
 The skinning destination at `0x802fdfe0` has space for 69 transforms. The
 destructor removes the cache entry whose value equals this resource and then
 releases the file. Cache iteration and erasure require the original node layout.
-Its file-local comparator is still unresolved. The constructor and destructor
+The [tree instantiations](STLport.md#loader-and-skeleton-string-maps) establish
+ordinary string ordering for the file-local comparator. The constructor and destructor
 use the shared character compiler profile and refer to the original file-local
 storage by its exact linker labels.
 
