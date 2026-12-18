@@ -1,0 +1,81 @@
+{
+  "id": "ai_BotStateRetreat",
+  "source": "src/ai/BotStateRetreat.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800941c4",
+      "size": 1052
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029d9cc",
+      "size": 60
+    },
+    {
+      "name": ".data",
+      "address": "0x802c2340",
+      "size": 8
+    },
+    {
+      "name": ".rodata.dead",
+      "address": "0x8029d93c",
+      "size": 12,
+      "target_name": ".rodata"
+    }
+  ],
+  "functions": [
+    {
+      "name": "BS_Enter_Retreat__10CBotObject",
+      "address": "0x800941c4",
+      "size": 160,
+      "binding": 1
+    },
+    {
+      "name": "BS_Retreat__10CBotObject",
+      "address": "0x80094264",
+      "size": 772,
+      "binding": 1
+    },
+    {
+      "name": "BS_Enter_Chase__10CBotObject",
+      "address": "0x80094568",
+      "size": 120,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "SetMoveState__10CBotObject13eBotMoveState": "0x8009cff8",
+    "ChangeState__10CBotObject9eBotStatePc": "0x80092c84",
+    "IsCurrentWeaponReloading__C14CSoldierObject": "0x800c2f0c",
+    "MathFunRandomReal__Fff": "0x80133a54",
+    "Jump__10CBotObject": "0x80099b98",
+    "SetLookTarget__10CBotObjectRC8CVector3": "0x80099290",
+    "GetClock__10CBotObject": "0x800991dc",
+    "IsPointVisible__FRC8CVector3T0": "0x800a0e04",
+    "LookAlongPath__10CBotObject": "0x80099380",
+    "FireAtEnemy__10CBotObject": "0x80099b8c",
+    "CanThrowGrenade__10CBotObject": "0x8009b294",
+    "ThrowGrenade__10CBotObject": "0x8009aeb8",
+    "GoalReached__10CBotObject": "0x80095fb8",
+    "CalcAStarPath__10CBotObjectRC8CVector3P13CAreaPathNode": "0x80095d94"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "BotState.cpp",
+  "original_file_index": 695
+}

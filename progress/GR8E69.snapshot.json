@@ -89,22 +89,32 @@
       "src/ai/AreaSearchQueue.cpp": "64dee53560c8c5da9d889e1959779bb928d7c7e21c82351d55bb692e45aa0850",
       "src/ai/Behavior.cpp": "085db5cd1f8fe7c991c04156eac45718b95e4938cebc97ebdf5f2eef3674b970",
       "src/ai/BotAddAmmo.cpp": "7974cb12e713dd05f3f71d349e5bb90adb08b0a115e82b7589380748179fa421",
+      "src/ai/BotAddHealth.cpp": "c89cf194780251322ebf735a8bc5e76ed6850b762b014aa47de9dd3b1e44fbfa",
       "src/ai/BotAddLink.cpp": "b27cedb7624595b6d4218e6a4e93e0f7d90f63834198e6d6b94b2d7cdd1c73fd",
       "src/ai/BotAdjacentEdge.cpp": "2bcf0feab1ab03b2da6005e2be77b9a790f3546d5eb59097a5eb94c150a54100",
+      "src/ai/BotAim.cpp": "940e553072ba1f3416dfed50e317fde01755a22dca24f0f3d34364311e551d79",
       "src/ai/BotAreaA.cpp": "a6616d650ebb578871dd8b2d575cd7c03b9a18a1589a38e4a0946845410e6150",
       "src/ai/BotAreaContain.cpp": "d2221b8dfa555737846a62c47bbc2d850b7de6907659dd740ecc3d8af00baa1e",
       "src/ai/BotAreaHeight.cpp": "8be5d6a73b5d00c0584759cb92a5090694579f73cbc3c08dc3cec801433cd16a",
       "src/ai/BotAreaJump.cpp": "3987b36b376bc26517c99df29e3dca9e279bc6e099bbdfac7b4ba5c93ac55d80",
       "src/ai/BotAreaLink.cpp": "bfac31e6dcf4981af8b08d2a77ab1f5e3add92919f3323aa23e9f0d20c382b81",
+      "src/ai/BotBelowPath.cpp": "9472a4f68ad3a1fc7daddb410b3974146ef082b4a8695261c9c2ca2a034a65c4",
       "src/ai/BotCampLookat.cpp": "22ce4b9a292ca8823f5633a08769b07f4640ae327ed9cce365fd2cc01a7fec00",
+      "src/ai/BotCampUpdate.cpp": "778c75d561a9f4a2b62015c2a67f7805ae975f12a59857b4ee32475c5f77cbc3",
       "src/ai/BotCharacter.cpp": "797341790b538fbd452e72ae8237abe9b43699b7d382cfa82e5fe1bef7928354",
       "src/ai/BotChase.cpp": "07f4f008eb10b4c51e75174d28ae7ea869a7d5c3e5a8d2112bddc07001013a79",
       "src/ai/BotCheckEdges.cpp": "8e3f3cc5902f634f480b982e4aa3384a0e9c14485924dfd51541925f38bd575f",
       "src/ai/BotChooseWeapon.cpp": "1675256e3812e21961b86bed423788467fccf1edab4b88956920d4e139ae16bf",
       "src/ai/BotCoverTeammate.cpp": "83588fd0fb163c9b1d65d43d37f966115802c3d2e31de84c10a7da8c0e3156ec",
+      "src/ai/BotDead.cpp": "f437308e7897021a39876453cad1222c43fc1e97ff6a8275c78fec4fe4b26612",
+      "src/ai/BotEnemyInfo.cpp": "28fc1821af5ccceb759b9b0e2e89c0a9621e5133654abc80df7faa956402a708",
       "src/ai/BotEnemySight.cpp": "6b14d4fede4a7b58ec53c0a04f25b97fafbe5f719d07518c3c026084a64d8b13",
+      "src/ai/BotEvents.cpp": "de8f416f07ddf6e2557bc9b8ebe9e456f963c8e3291d41b19a3eb0d288d20e8b",
+      "src/ai/BotFieldOfView.cpp": "ed441695a33d306e7e8f3bb9fd010ece187168225806e341523526b2eddfc19b",
       "src/ai/BotFindCover.cpp": "613795fd0197e335739dfe85a81c5fdd356fefdf70010e56a0f935e2ace58104",
+      "src/ai/BotFindPickups.cpp": "58eb86a4745ff195076b516e0d0a1257f7eb41cd7d5fd86251b05c46a6044cfd",
       "src/ai/BotFindThreats.cpp": "1705f872c5fd4e55c2899a3d264eb022d269b6af6c5a01ba8f6dcb96dda85862",
+      "src/ai/BotGrenadeReady.cpp": "b796b7bda1d26bd70e92f05e8ead2a4d9bb910731bda64b0caac1a94c7989434",
       "src/ai/BotInitEdges.cpp": "1cb89b1cbd57b966d1c77a5aba692aa0f2f096d742afba92424ba13a5349dae6",
       "src/ai/BotJumpLinks.cpp": "bd6901d6f58279d1a9dc0f6045bdf9285bfff777afe96d0779f16fa8831ce4fa",
       "src/ai/BotJumpScan.cpp": "7440ed3be9b70e87880ce71649c764cc72954994be4a054eaa7190103c16368f",
@@ -117,23 +127,36 @@
       "src/ai/BotManUpdate.cpp": "d81e22e426d8e2213b10aa3dc9772a1ff5f6166e044bae3684936ebd8a8414c8",
       "src/ai/BotMatchEdges.cpp": "4ca9f3599cf39253f535700ac88f655bb2d77bb6ff71fa7226f2770c2863a943",
       "src/ai/BotMoveState.cpp": "40bbca223f31c0dcf10487c6c54c0492b5de66d8977384453705010ea75b148d",
-      "src/ai/BotObjectAccessors.cpp": "7cfc5bc1f2d5a8951e3c87ac000ee9f0319b296c1edcaca5b7918d4dd10b1e5a",
+      "src/ai/BotObjectAccessors.cpp": "f0b8a2fb3c427783bac6daf3f2b8f8efafb274083718199cb80f0d0d8a1d8f26",
       "src/ai/BotObjectWeaponQueries.cpp": "dcafd4ffbc6302202cad96cb159db6c853e3141b4622c30a89f5328dd7030d47",
       "src/ai/BotOpenRatio.cpp": "40e3cdedf2baef18ee4fb80966eefada685f3dd9fa025757d62f1d3314ac99a5",
       "src/ai/BotPointVisible.cpp": "169d85173a203910c06925d7d6f2d1f376cc8bf5de9968235c9cfe5649ed8ad0",
       "src/ai/BotPowerups.cpp": "4a20d623633bd7c15160905b1ca72259aa644ed12b8babaabfb408b16eb6d7ed",
+      "src/ai/BotRateWeapons.cpp": "bae76f80386c1fa75cb8362f0d1331e6cbed3960b4485a50208eed3de0eddd64",
+      "src/ai/BotReset.cpp": "8bbcff44cfd4566a47e340d61825d67c5a1834341cc7109698c62277df49500d",
+      "src/ai/BotRespawn.cpp": "ae7451906ffa46bff557071c7dbc987333dac6afc2c047771dbdc34fde106d79",
+      "src/ai/BotRetreatAmmo.cpp": "7df08fe2b50022d0a047412762b742197b68b6439bf1d8a6e170776e4dab8ee8",
       "src/ai/BotRetreatWeapons.cpp": "e96f4dedfb1fce156cf7c31700b81e9409a50f90ea7f7df0cd1c7b98b7801eeb",
       "src/ai/BotShadow.cpp": "80b8ae98af089dacb030e7dd03bd292bc44cbd8f9af50e1f0375aa8472b72486",
+      "src/ai/BotSightLine.cpp": "d311c25142fea18560a53324ea7b8157ec11f7c5fbd47800df12a69d3177889e",
       "src/ai/BotSpline.cpp": "1f8586a01a79df3ec8e71f1a64d24fa732ed5a9801806d56fc747f6f4415a37b",
       "src/ai/BotSplineCtor.cpp": "927fbbd3da2e076a2dd5419d46f198a78c23d06babce8a4572c8e55e928280ee",
       "src/ai/BotStateCamp.cpp": "52e98ccdd5306101664c726e45cc1580b2df0ab4fb448a24434f93d84437f591",
       "src/ai/BotStateChase.cpp": "e43a538bb35e13f8f7d17598a1eb5a198fd9a882d0a5ac937661e20190d18d97",
       "src/ai/BotStateCombatEnter.cpp": "e5217d883ec793789291f8a72c8e950d5c02ada52ca6f23c93378ca6bb9059f6",
-      "src/ai/BotStateDead.cpp": "08228330b3280858bcace399e055c8c2ebadf97b240ad086596b81b50365b00c",
-      "src/ai/BotStateGoal.cpp": "ceb49a613032fb412bfad1c1afceaee9c58296943e0aef1080d65453fba3e587",
+      "src/ai/BotStateDead.cpp": "307413fe616c5b30b83635697fbe780f8b4ff21d7ef0c8945198139161ba7a84",
+      "src/ai/BotStateGoal.cpp": "6817fddf3a18f9e3503cf8d499887bbfc9479116afba4970d171931afd86469c",
+      "src/ai/BotStateRecover.cpp": "19206bf548b16fe7529c5190cd499caac90252ee079acd426f5d18a77b8f71ef",
+      "src/ai/BotStateRetreat.cpp": "37f4cc57cfef0854afe3c63ddcb8d015677cf30afab3d50af26e93afca38990c",
       "src/ai/BotTeamDistance.cpp": "4576beee415c36e21e9ec91d0dfe1a69139951b5152c29bcc6d53d6f37c0a657",
       "src/ai/BotThreatDirections.cpp": "86b324a29e7aa50ce75053d32e578ec8ed4b6f93f42db357b7a101f91b7fba91",
       "src/ai/BotThreatPositions.cpp": "881d8c9003aca05b0ff04ab01d10610492ceda454879396530e4d9d8fafdf964",
+      "src/ai/BotUseMMG.cpp": "19bf2a44453a2ebd600ccdcf8fdb17268872d0d41fbd421bc7fbefd1a6a11aca",
+      "src/ai/BotVolumes.cpp": "99709d84de4945a298e9db7ecafb4ee5fd584c91f90a142b26495a015f71e3c9",
+      "src/ai/BotWeaponIdealRange.cpp": "918cd07c8931357c7fc32e9983af04b01419096d5177c679579c126a2fca2215",
+      "src/ai/BotWeaponInit.cpp": "0ee4c2955b2601d256d5661fa6b1877dd4415f369a9b7585a0975b4992c022e5",
+      "src/ai/BotWeaponRanges.cpp": "eedcb7873f99b2cc727fb2446fd711e29a914aecc96c744a229e357d6a49641e",
+      "src/ai/BotWeaponRating.cpp": "eee77d099699a128181580042d65afac8659314484b078582db2c8d752a88d15",
       "src/ai/BuddyCheckpoints.cpp": "ef835656c9def0c74293ae745bfe4b79106466d804ed40d8cf72f0837b460d17",
       "src/ai/BuddyFollowBehavior.cpp": "057e6a09a3d436b73da6bd873f38d17b151b25352dc707f668037944b9e0ff20",
       "src/ai/BuddyLeadA.cpp": "5895e52cd557c766923a07ed5b9d03831e296f1f0a9001707839f7d3c62db6fa",
@@ -167,6 +190,9 @@
       "src/ai/CoverpointWalk.cpp": "d11ef031a4f0f4450a837442ed2b6861cad89310f2252468ade68277cf27811f",
       "src/ai/FloodSearchAdd.cpp": "3160e261bb6bb955e81c21b868f41ccb94261f026b157eb0ee2e51be1649a936",
       "src/ai/FloodSearchExpand.cpp": "99b375d125c607fb8dc42b3c9c091e0f77123d71286a4019d288bd5db16c60c1",
+      "src/ai/GraphCtor.cpp": "2bd8678674810a21305c72f2cb6b5c46154406beefb8d1ab98f66bcd99128643",
+      "src/ai/GraphLookup.cpp": "36575706d212c174d34718e21476fb1910251ef1ca6ae62409bdc09d8d186e5f",
+      "src/ai/GraphSet.cpp": "ccd3ea8db0d99c97c381df7d4eddbeecfe33ad914bc7ea14a7f849585ac589c0",
       "src/ai/GrenadeResponseCtor.cpp": "61fef9d75551d6ffaec31ab54fb15b6ad28667c770dd26f0a1a538debf82a41c",
       "src/ai/GrenadeResponseHead.cpp": "a363f0224c6f432be08cc00243519c6f6ff4a67bd6a9813285090cb4ae761219",
       "src/ai/GrenadeResponseLists.cpp": "425f3bb3d3d0024f1d862b1be2aef206411bdebffdc190fd41561ec84d3d2190",
@@ -3432,7 +3458,7 @@
       "include/dolphin-sdk/macros.inc": "4e92f656bb511fbb45d66081291371c47ceba7bce9c55f86871116203cf38a46",
       "include/dolphin-sn/dolphin/types.h": "ca31e0bbb97e93ca4713654367df29578f6392f3acaf40ca68bc1de1c913af93",
       "include/game/AIBehavior.h": "038ae11dc5ef25e6255872fafb4d78472ae99143a6154fc38c1ce4f8caea125d",
-      "include/game/AIBot.h": "5749a49ffeefd7a0f0b06e2acbfe25b37d678ed363854860915f87f0da08941e",
+      "include/game/AIBot.h": "51232c8520e610abf62c9c0c322e9d6b027a2658f8e8746dd1de906dc326fc5d",
       "include/game/AIDoodad.h": "5a8328fd7c55b6f602742adb79faabaeb4466fbaa44292b3a32fd0d0ad10aca9",
       "include/game/AIFilterGlobal.h": "8206508036a820ab1075f5e290d849293a434e49041b0d700337c523bc915738",
       "include/game/AIFloodSearch.h": "c1e24c890fecee3d12f1dd445588ea6d662cf6f682eac4b99b74cc7a0adc32a7",
@@ -4056,6 +4082,7 @@
       "config/GR8E69/ai_AreaSearchQueue.json": "f4dcca40d1a543bb51060e4bc57e46ff6da050ce45c1f19387fe89a187d6cd10",
       "config/GR8E69/ai_Behavior.json": "5e5efe1d0bf7f05574e75618e1b8e6b045feca44fa885170b947d8ad4a4c2381",
       "config/GR8E69/ai_BotAddAmmo.json": "b7dde18d205f10e52c3b1a87b5c7b34ca493e111c032ec1976fe19000a9d6125",
+      "config/GR8E69/ai_BotAddHealth.json": "85f6d6e94f2533525db2d5ebc7aecdc12aa8cc4b7195f46506c3f4b2292d0a13",
       "config/GR8E69/ai_BotAddLink.json": "e0e845c53ec25fd403bfaedc60cd6011e9374b9d4964d7ff261f34f1afc8422e",
       "config/GR8E69/ai_BotAdjacentEdge.json": "87cfb1e7fc264e50245eba043774a64f5663b1bb7840b68bbb951fb6e5ece786",
       "config/GR8E69/ai_BotAreaA.json": "335975940a01a31e181a34fa8ee7fef905efa5eb1a49913124d6cd1ab5a4fce9",
@@ -4063,15 +4090,21 @@
       "config/GR8E69/ai_BotAreaHeight.json": "b46f5b082f017dfdf79e2b13b84fee950faa3cd41dc1199ffa0be7436277c124",
       "config/GR8E69/ai_BotAreaJump.json": "1fc3594ec73ac73f06436364106e05a26104c1fdad1b31cf0e7b483b83745088",
       "config/GR8E69/ai_BotAreaLink.json": "1430e98bbf472a815c93d55a7264a2172bfdc3a61901e907849e87863f89e012",
+      "config/GR8E69/ai_BotBelowPath.json": "6e801cf65cd95c051bdf8cb50776d9e41a02bd1b517aaa7fc46e41d1d1a36681",
       "config/GR8E69/ai_BotCampLookat.json": "7fcfbc70de5b87042b1bff53e7e1e1a21ba45e096316f9d106a9338c8a36891e",
+      "config/GR8E69/ai_BotCampUpdate.json": "e4c9a2c704a785dcb6e3b9548df82d2c22ecf41fa66e21542b30ba4af3f8054b",
       "config/GR8E69/ai_BotCharacter.json": "394fa19a4102477369c534f7f9bd5cc995308cb9a5715d0630f8cbdc82d329ef",
       "config/GR8E69/ai_BotChase.json": "b775a5079543097416cf0608da9fb564a07a77f08166b7a54628adfcae8d7a90",
       "config/GR8E69/ai_BotCheckEdges.json": "e238c7d365c4fbbc56c1a1958c454b0749b203217a9174ea7f0591f27cb0fc06",
       "config/GR8E69/ai_BotChooseWeapon.json": "71bd05f9d6b6ce201c28b5373f4455252265c5d27ec947832ddd4819ce6db44e",
       "config/GR8E69/ai_BotCoverTeammate.json": "4b5e29e770edee213e25d6198a304a74cc3096270b3c5b2d74bab0ba4c4203cc",
+      "config/GR8E69/ai_BotDead.json": "88dcb10053942219df22c2875a79621bb070ec8c260cdf25280d85e9362481ab",
+      "config/GR8E69/ai_BotEnemyInfo.json": "8ff76e585ba44976adbef9e2ad4606b6858fd7abc2f40a4c40744d89e78f14b9",
       "config/GR8E69/ai_BotEnemySight.json": "22982a8f8af961f81c9419a10587132f348fdaf76cf60be15e53285e7c0f6583",
+      "config/GR8E69/ai_BotEvents.json": "e7b7c3c18a6661a9b74f799dd15283a26890f81a50016f7e480890be1e64f4a9",
       "config/GR8E69/ai_BotFindCover.json": "f0d04067d1c0868b6404d2dd3f84b308ba662464479a27a56b7976b20f73746a",
       "config/GR8E69/ai_BotFindThreats.json": "8d29a3ada9391717968eccbe9a2a226f62c221ae378d11d2b3b5fc2c10c84cb5",
+      "config/GR8E69/ai_BotGrenadeReady.json": "a0ea090d260dce40a113a891975b41ffa2e921493b9ce3ec498dd6d7e183bd2f",
       "config/GR8E69/ai_BotInitEdges.json": "4e46cc014efc0d60316534a14654a57164e79eb99ba10c0d39a6e0be4dc8b912",
       "config/GR8E69/ai_BotJumpScan.json": "f39b24960becd6d3ea3145a53919f4dd47d28e6a0e0a06293168a528080d87af",
       "config/GR8E69/ai_BotLookDir.json": "a1fcfffbf781a1a657917cd8b501ffdf67b2d96da4eb1f189dae1954049e844a",
@@ -4085,8 +4118,12 @@
       "config/GR8E69/ai_BotObjectAccessors.json": "41bc97f695d2cf488ede127e96bc9963d080b9b913fef160fe1c49662e5def1c",
       "config/GR8E69/ai_BotObjectWeaponQueries.json": "e174f385b8731b705fc1690db44ecceea19cf719147c259cf34ccd7471912761",
       "config/GR8E69/ai_BotPowerups.json": "42a8edc68ee18316d08e48b2c5fe4fc876dfe156119a639bda43f96ffea6eaa8",
+      "config/GR8E69/ai_BotRateWeapons.json": "e23473fc00ead0bd05bffafe003cbe7600989520eadf76c01ac183a4b21c56bc",
+      "config/GR8E69/ai_BotReset.json": "35b3c9e2f6337c1bace44b411e34788ebd42c0ccd851e0bc1f09a6aa34294e13",
+      "config/GR8E69/ai_BotRetreatAmmo.json": "7504af64b657498b0d660f9c9470f9fefbd919204b29fbca64b1e813926faf27",
       "config/GR8E69/ai_BotRetreatWeapons.json": "967280ee1352ec17ac3abba0eb75a6dd8b7c23ff828b8deea6de4032c6b30278",
       "config/GR8E69/ai_BotShadow.json": "00e1b38f6acd0d98a43d65b1b5be6f745e0b37bf950d5407ee4bece5c295fae1",
+      "config/GR8E69/ai_BotSightLine.json": "c08d24c28bc9e17e60b24f0ccc68e3ca33794dcb4c65d51976a718816d2080f3",
       "config/GR8E69/ai_BotSpline.json": "358088c96850bc70c4181576d37f80122b02e164a3dddafc81cf7a7ba943d3dc",
       "config/GR8E69/ai_BotSplineCtor.json": "06d51867cd9e179870f504dd5e833a3aeb7048ac6a5fc42b5a0685443e5ca2fd",
       "config/GR8E69/ai_BotStateCamp.json": "9ddc1ee4ce6fa4e26b608e31725b43f5457414ea1f4bd9464b3271f3f2691126",
@@ -4094,9 +4131,16 @@
       "config/GR8E69/ai_BotStateCombatEnter.json": "d084e6d0361b56376a5292b4159839603282f14c44c6a55cdf460ab678f58ead",
       "config/GR8E69/ai_BotStateDead.json": "f29e111788bda39c0aeda9c6689dc37253b9bc3aecb3941a406ab0fee35967bd",
       "config/GR8E69/ai_BotStateGoal.json": "1135d25573d27dcd414fb148a907c6f44455e088e9d6cb2bd02a74fef7fe6bfd",
+      "config/GR8E69/ai_BotStateRecover.json": "8c64da666b3785e11f503421bc91e300dc871b60cd7aea738478927bfc97964b",
+      "config/GR8E69/ai_BotStateRetreat.json": "abc6bdd127c3c221ce9050c0430fdc3432b5d4e681a9641a486e8ee70b698a8d",
       "config/GR8E69/ai_BotTeamDistance.json": "863f064202a13e1ac5c53c31f227d344a3e4e6be95fb8844f2d557172d3c3944",
       "config/GR8E69/ai_BotThreatDirections.json": "c56a415a671a4226d2752d0d79a623d38559249714b7b9a090d58f49fe66530d",
       "config/GR8E69/ai_BotThreatPositions.json": "8970a610b5aacc93c7fce89766650514f5725facd29ba23f9f5fcced4561193c",
+      "config/GR8E69/ai_BotUseMMG.json": "7ba0d7bbc2ef32b2cf705ae3b2a8cdf44c0b5952b9ffa0ceb797c1ef54039401",
+      "config/GR8E69/ai_BotVolumes.json": "2c24acd8db21f3023533357742cd934283ddcfb92c750120ef55d6cce0468e6a",
+      "config/GR8E69/ai_BotWeaponIdealRange.json": "c2c3bb3a6d784e24324ca24fac8199d4e1c856af5dbf02260d2e57311b010064",
+      "config/GR8E69/ai_BotWeaponInit.json": "cd660dcb9fb25650b4ce44f9ebf2929afd11d6ef02031f5b945625b92e2c2e33",
+      "config/GR8E69/ai_BotWeaponRanges.json": "0ed6277cd4502be1b57e0a70bc7bc8e451b105eae9475c8601cde9cfeec9203d",
       "config/GR8E69/ai_BuddyCheckpoints.json": "c605fcff0645a730066c3d87f8d9bf79705a560fb50fd0662749cf3227efe268",
       "config/GR8E69/ai_BuddyFollowBehavior.json": "cbbfff677e02708e9a8316c80cafed21c1558b16d030d7a8d1fbfc13e2d2655d",
       "config/GR8E69/ai_BuddyLeadA.json": "77ab90526e0c57311cf8c034bf163e1b213cf9041ab86c3bdbd0d5ba65543077",
@@ -4129,6 +4173,8 @@
       "config/GR8E69/ai_CoverpointTail.json": "453cd5fa372b6aec333c359bf5b748f323d1ebf7780d6c62434ee188a83d62cf",
       "config/GR8E69/ai_CoverpointUsefulness.json": "ef3a87e61908f94127a1408da92740bbd278de9b914231d768b44920c4a42e92",
       "config/GR8E69/ai_CoverpointValues.json": "5aefc45ac6e414c2ba1f71b5bc8726aeb9e628b0738cbf2623f2dc4a3dfaea41",
+      "config/GR8E69/ai_GraphCtor.json": "9d24afb6e135681620d3ff19af851acce6369fe5cc1526969f6d7f9934043e55",
+      "config/GR8E69/ai_GraphSet.json": "d9ac5e322e35798a69f968b806c7acf6dc3254f56d4a1643505361dd506f6520",
       "config/GR8E69/ai_GrenadeResponseCtor.json": "c512a89e114429dbf90d05e0ae8cd9334572b671a99cfebbc37594842b885f0c",
       "config/GR8E69/ai_GrenadeResponseHead.json": "955aa841b54cfaf40476554d2d4229149abb168a3ea7d924c58b19271d20e8a3",
       "config/GR8E69/ai_GrenadeResponseLists.json": "f9b2822b7825c4da3d62b208884e020dcc7f26f1863152460e59236bb3af2ba7",
@@ -4415,16 +4461,23 @@
       "config/GR8E69/comparisons/ai_AreaPathEdge.json": "2f8aa81fff14fbdb8fce7689c567a9d06e73765e69c43b6a667f522b1f2b8c96",
       "config/GR8E69/comparisons/ai_AreaPathNext.json": "0fdb164e1f378dca7d642657c893799fa63479c2d61b46b99eef43ccb288b85e",
       "config/GR8E69/comparisons/ai_AreaPathSearch.json": "fa6280384dcfd4b18012043d74fb3b056c66913e489e37404a0b475e45450836",
+      "config/GR8E69/comparisons/ai_BotAim.json": "d95fe32c06c6d78b0dfec9db2b71139782a091ca35ff94b09a99c52322cdbaf1",
+      "config/GR8E69/comparisons/ai_BotEnemyInfo.json": "5dadf49721c753383ec768013a2b832e154b17c9cfba9382ba3f6ab9a3b92487",
+      "config/GR8E69/comparisons/ai_BotFieldOfView.json": "cf032986a2f221ea5398ac27a6c6e5a6d5aa508a65d7cb1025253f6245c88fd8",
+      "config/GR8E69/comparisons/ai_BotFindPickups.json": "a8ba388b77fa7ab74fef7b94ddd9715f38a213ad35fcd2acae9882efbfe2aa72",
       "config/GR8E69/comparisons/ai_BotJumpLinks.json": "cd7ef48945e39774c29d270ab5884eee6cfc180f9f072936c63b7a6816678dab",
       "config/GR8E69/comparisons/ai_BotMatchEdges.json": "c6d7b4bbe36c01c423c3e4fb27c11e3ef43d9a191d921b1f35ccb9794b965d3a",
       "config/GR8E69/comparisons/ai_BotOpenRatio.json": "caff71a0a9df9a4b0b59b268d73d57f0e17715ff44067a9ff78581916f079913",
       "config/GR8E69/comparisons/ai_BotPointVisible.json": "a4081ffc5edf66087656577bf79ae89a888b2ca7470098fd31168539014d8883",
+      "config/GR8E69/comparisons/ai_BotRespawn.json": "e93c0d29ebec175d9720430cf0eb24a6a60d6b28201d59b40e86edfd4aced051",
+      "config/GR8E69/comparisons/ai_BotWeaponRating.json": "71f18b47d323e1389d5c28829fecdbc4b99a5e406ef282af6bbb4ab4602acd76",
       "config/GR8E69/comparisons/ai_ChoreoEval.json": "0189806d8a525ea5c46c2609c37bebefaad106ff47fd02819b3d3b59390fe72b",
       "config/GR8E69/comparisons/ai_CoverPointDirection.json": "c8696b78c0221d43fcfe057445cb0331e6ccea0395eb2649e00494c720e89eab",
       "config/GR8E69/comparisons/ai_CoverPointPeek.json": "a8444e790bb1c7ef8c9513985879b28bdee568812b67075f40846e6ce7575ab8",
       "config/GR8E69/comparisons/ai_CoverpointByType.json": "bf2080687462aff24a044b40511c2c79c38d0fcc31a123f15bbcdda394b6f8c0",
       "config/GR8E69/comparisons/ai_CoverpointCapabilities.json": "54c0fb77285ae0b6de0d53e52921f408cec08828225122efaa98bf88d6380c17",
       "config/GR8E69/comparisons/ai_CoverpointWalk.json": "79408169197e466ffa14b641a4f7cc22fbc1935ade78741fbc709b09c8067372",
+      "config/GR8E69/comparisons/ai_GraphLookup.json": "6285a943c56b36c88b5a0ba156b197a0e10a4d3821d40eb5a55100b49f02f32d",
       "config/GR8E69/comparisons/ai_LinearBlendPose.json": "d82e27988a40d75cf47732af56021b2af59d8d792b0e8a65928e2329d63d67d6",
       "config/GR8E69/comparisons/ai_SentinelPose.json": "1b2ba8badeb627526c70c6c023831e4791cad14b9d1cf9bd0d76b35b02446e57",
       "config/GR8E69/comparisons/ai_StateIteratorChange.json": "8898823a56698bce10d1a3016220a4a933a83cd102a8761558f13ea9f9c58677",
@@ -4666,7 +4719,7 @@
       "config/GR8E69/comparisons/toilet_find_value.json": "06555063d93d01c8ed9d1190ea86826b06397bb4b3917aa0616512cf68e38798",
       "config/GR8E69/comparisons/toilet_init_repository.json": "5bc629b9128c67002d0ebd266c3a38878f1f166f0b4c92793829294fb2b6b821",
       "config/GR8E69/comparisons/triangle_nearest.json": "1db65edb247e6e751b7dbe2d2e1d1945077ce757d9eaf20f4c8353f3b1eb8c51",
-      "config/GR8E69/comparisons.json": "4797f2e76e6738be056b464c1f895f06e963f3dbfbcdc24e190d9ec2a9fb5140",
+      "config/GR8E69/comparisons.json": "ffafbf7ccb1f73bc2eea510d6a4facbe8010d7346962a26576ab55eb881f8f31",
       "config/GR8E69/compartment_draw_enabled.json": "730b38a0998449f373a9662e21aca81719a2c97d3343655dd4bdbf108cf66b4e",
       "config/GR8E69/compartment_init.json": "c81d407c5a80e7637234adc8c653bb20d536159d7c6b2a164ec1cc43f40f1a7c",
       "config/GR8E69/compartment_instance_loaders.json": "823865f150f0812ae043dcb98a095dea11de008524e96be32931e73f394fa31c",
@@ -5812,7 +5865,7 @@
       "config/GR8E69/popup_message_dtor.json": "ad615c2d02ccd9d8fdee2dcbab40f5598d04222fc26509841431b89f6c5c011b",
       "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
       "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
-      "config/GR8E69/project.json": "6816dc1f9b56521fa4d39f3a451c8cb443cfd4db9841925ce7c4a439d605cb70",
+      "config/GR8E69/project.json": "1649030e3eeb9b0b0dca489cc8b0169f3cba726bd50e3ee25521c21d6e0cfd4f",
       "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
       "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
       "config/GR8E69/projectile_collision_id.json": "f5218fa896d09cc78c143f20c86bf74f21af1c0b47093737d74acd284b8c5bf5",
@@ -14821,6 +14874,230 @@
         "target_object_sha256": "14a4ea6aec56d2a55b1ad0542db6caa0e27b01ef6e97886838505d9d6edf67ee",
         "diff_object_sha256": "2abaa3a05013b7392441657706c948fce35f7a29ab25a4c858a32dd3f632ee49",
         "diff_sha256": "33511088e1d63c7939eb25be4f00f3f71b8115eb4f3cfa8611f9c03261cf273f"
+      },
+      {
+        "id": "compare_ai_GraphLookup",
+        "functions": [
+          {
+            "name": "GetValue__6CGraphf",
+            "address": "0x80092438",
+            "size": 156,
+            "binding": 1,
+            "compiled_address": "0x80092438",
+            "compiled_size": 140,
+            "target_sha256": "c638f50676bba2ec9949124b9ca3b08ca42bc24d163ae823de42a21c8850a085",
+            "compiled_sha256": "3e6a67fd738bb55c9aebf2f33c6265de3641cc80db77875b9e018e48e0b2164d",
+            "differing_bytes": 69,
+            "status": "partial",
+            "objdiff_percent": 82.74359,
+            "fuzzy_match_percent": 82.74359
+          }
+        ],
+        "object_sha256": "454eff255e57794651dfbf69d53b40175c412a5e218d395d4f7df6244af6ebbe",
+        "linked_sha256": "09ad86709de69926c23a821de7bc3e1e6ca25fba8c065a2b46bbcb3fd3d6bc44",
+        "target_object_sha256": "eedc8f098f6df505f524d408a01d3ea571654ed8a1232c3cb05d733209e53cfc",
+        "diff_object_sha256": "7414ec6682bb1013d9222466ac911e7727baff349d55d0a9b722f7db002532ef",
+        "diff_sha256": "6468af891c96af97477a979b85e7868f91ff5ca4f0d578e0ac3372d084273d09"
+      },
+      {
+        "id": "compare_ai_BotWeaponRating",
+        "functions": [
+          {
+            "name": "RateWeapon__10CBotWeaponP7CWeaponf",
+            "address": "0x800926e0",
+            "size": 224,
+            "binding": 1,
+            "compiled_address": "0x800926e0",
+            "compiled_size": 224,
+            "target_sha256": "ee85f9d98cf8ca89fe7e9105240e49b17f7da4a164abd8ed3599239aaa44f784",
+            "compiled_sha256": "08c67387c4921261fa76364ad2fa185e5815c5c0004a6dd3b668d0b1889d96af",
+            "differing_bytes": 8,
+            "status": "partial",
+            "objdiff_percent": 96.42857,
+            "fuzzy_match_percent": 96.42857
+          }
+        ],
+        "object_sha256": "b426e0e5d7f362cb186bb105b740a69a56f849d0ba4d33c79edea99dacf9c628",
+        "linked_sha256": "335f2273bb2483e09b5775d4335d64500215300ab67a79b14b67c7c07304211d",
+        "target_object_sha256": "9948ebf02ed3b30f82eadb03681f7fee955159dbe181d8e5554b9b00726d4485",
+        "diff_object_sha256": "411b2142b0622e408a0e98ac1904fce65f73b4787cba9d2852b7fc4aa05eec6e",
+        "diff_sha256": "0502adaad9bdeff7b7b2c4d38cddeb14c290280121d9bca484e10d0fc0af9f62"
+      },
+      {
+        "id": "compare_ai_BotRespawn",
+        "functions": [
+          {
+            "name": "Respawn__10CBotObject",
+            "address": "0x8009631c",
+            "size": 504,
+            "binding": 1,
+            "compiled_address": "0x8009631c",
+            "compiled_size": 496,
+            "target_sha256": "d6d2d57c3a824f12066e799f86770bb0d00ef5d290cabc8086bb99e379e0c93c",
+            "compiled_sha256": "fe3ddd0632b1a2a2644ba9d2ecbf77c0c00c48d7c741e871c3b604353b9913a9",
+            "differing_bytes": 404,
+            "status": "partial",
+            "objdiff_percent": 0.0,
+            "fuzzy_match_percent": 0.0
+          }
+        ],
+        "object_sha256": "8adc16259f262bfbf86e933d7353485a547ab7b677194b2704ae09964eb623e4",
+        "linked_sha256": "ffbabcb64e3f0ced65ab2388e756c6301d1aec4046b109e135d3a0f53c7c1a72",
+        "target_object_sha256": "44386bc543602b8f906bf6ee752bf2552c5d43bdf45b7da41eeb57f7c1916d7c",
+        "diff_object_sha256": "fa6a2ae2572c13c7909ab99299972165c2e7ba1b6340956db164a72ef8c765ec",
+        "diff_sha256": "367cae440639ba42153deda45b5c813fca7463f7bfb431d74f27b9bcc70b80ba"
+      },
+      {
+        "id": "compare_ai_BotFindPickups",
+        "functions": [
+          {
+            "name": "FindHealth__10CBotObjectP8CVector3",
+            "address": "0x80096514",
+            "size": 1248,
+            "binding": 1,
+            "compiled_address": "0x80096514",
+            "compiled_size": 1252,
+            "target_sha256": "9fc1cbfb734e74bf6ea78fff553c2ebe74bf76661f22e03380e46f95c79bc932",
+            "compiled_sha256": "5a0ae3fa16400af22222a69f49b8b90a9b11856c0d636f49d56ccac6b1782598",
+            "differing_bytes": 744,
+            "status": "partial",
+            "objdiff_percent": 98.35897,
+            "fuzzy_match_percent": 98.35897
+          },
+          {
+            "name": "FindAmmo__10CBotObjectP8CVector3",
+            "address": "0x800969f4",
+            "size": 1192,
+            "binding": 1,
+            "compiled_address": "0x800969f8",
+            "compiled_size": 1196,
+            "target_sha256": "9faf66c1bb151e8b3c6ce26a8e89422f93a14e0456bf1909956a84e5c22e4432",
+            "compiled_sha256": "24b64f4f9b1967bbeb4df1d374f5d4bef71284cf4fd179825e30b0b8ec08c90a",
+            "differing_bytes": 711,
+            "status": "partial",
+            "objdiff_percent": 98.34899,
+            "fuzzy_match_percent": 98.34899
+          },
+          {
+            "name": "FindWeapon__10CBotObjectP8CVector3P7CWeapon",
+            "address": "0x80096e9c",
+            "size": 1184,
+            "binding": 1,
+            "compiled_address": "0x80096ea4",
+            "compiled_size": 1188,
+            "target_sha256": "c29db909fa061f2c1e735b2f72e33c66f1c9eb31fb4031d0a325cd622fce9b06",
+            "compiled_sha256": "e63c06be8f43369f96bd9ac3ff5ccb3a81b07fd0aa858ec6a006e45c62f72c20",
+            "differing_bytes": 699,
+            "status": "partial",
+            "objdiff_percent": 98.33784,
+            "fuzzy_match_percent": 98.33784
+          }
+        ],
+        "object_sha256": "d2ffbd945eb289106d1ec82e7f1bad7665e46901674f2a30178801f96ddf8c4b",
+        "linked_sha256": "6b68cb259df840cfbe5534ee45be017718b300ac579ccaddc9fad0c3527f3245",
+        "target_object_sha256": "9e153fe42662abfd01f5c20a21e88e5d181132b0ce14cf378e1966dabcbc723d",
+        "diff_object_sha256": "597e052e4961e9315f35b82534990a77786867afc05eb19a401f407fbb03a371",
+        "diff_sha256": "fbf92957d3729406f289e8fa3d88c1805e0d5a2212cc995753ea082071c4d792"
+      },
+      {
+        "id": "compare_ai_BotEnemyInfo",
+        "functions": [
+          {
+            "name": "GetValue__10CBotObjectPCc",
+            "address": "0x8009c1e8",
+            "size": 660,
+            "binding": 1,
+            "compiled_address": "0x8009c1e8",
+            "compiled_size": 660,
+            "target_sha256": "e47c439cfad2e3ad487495ca02a8c5489adb9466e76a1a0e630879a273ebb0ce",
+            "compiled_sha256": "e47c439cfad2e3ad487495ca02a8c5489adb9466e76a1a0e630879a273ebb0ce",
+            "differing_bytes": 0,
+            "status": "exact_unlinked",
+            "objdiff_percent": 100.0,
+            "fuzzy_match_percent": 100
+          },
+          {
+            "name": "BotEvent__FP8BSObjectUsPv",
+            "address": "0x8009c47c",
+            "size": 84,
+            "binding": 1,
+            "compiled_address": "0x8009c47c",
+            "compiled_size": 84,
+            "target_sha256": "4ae727f6849212ab92bfd6dd314583b36605b3a3f2041238b491ecbc7c491574",
+            "compiled_sha256": "4ae727f6849212ab92bfd6dd314583b36605b3a3f2041238b491ecbc7c491574",
+            "differing_bytes": 0,
+            "status": "linked_context",
+            "objdiff_percent": 100.0,
+            "fuzzy_match_percent": 100
+          },
+          {
+            "name": "UpdateEnemyInfo__10CBotObjectf",
+            "address": "0x8009c4d0",
+            "size": 1152,
+            "binding": 1,
+            "compiled_address": "0x8009c4d0",
+            "compiled_size": 1152,
+            "target_sha256": "0e450761a450ef0eafd08c194b1735f2dbd05a9978795a98a414cc8c606a228d",
+            "compiled_sha256": "10afc117c5a33e7cfa08c89c794f68a6879e7b9499f956e555fee15bcc723ac1",
+            "differing_bytes": 913,
+            "status": "partial",
+            "objdiff_percent": 97.84375,
+            "fuzzy_match_percent": 97.84375
+          }
+        ],
+        "object_sha256": "53c0e1c1d60c8fa4de8fec81c7b256acc2519fdc665cc1e75bbea28a42f07b2b",
+        "linked_sha256": "6e60159970cb88bb7939176e8c2059a75dde73e8a78603fe831d9ff7b4970bc0",
+        "target_object_sha256": "2349b31812fbf81a6a0642019a50bdd6acac34b4856639de4a37f997a8e902fc",
+        "diff_object_sha256": "61217662b04095a89f44458295b88d9c0c7490a2e5d294952a7ba016907620cd",
+        "diff_sha256": "279be8b8221b0460e4b408c42cb93a21d8ae94352bad13230fb4105152ec54df"
+      },
+      {
+        "id": "compare_ai_BotFieldOfView",
+        "functions": [
+          {
+            "name": "IsObjectInBotFieldOfView__10CBotObjectRC8CVector3ffbT4",
+            "address": "0x8009cb74",
+            "size": 1156,
+            "binding": 1,
+            "compiled_address": "0x8009cb74",
+            "compiled_size": 1176,
+            "target_sha256": "027135b6329e1fe33e23c02400e2290f05dc8d08af0f1cf54b7dd3906c86a319",
+            "compiled_sha256": "4a724ed113e71cf00ff962a9e027b0cf35a5f958b7cc629013b86c463b3f8853",
+            "differing_bytes": 546,
+            "status": "partial",
+            "objdiff_percent": 91.84429,
+            "fuzzy_match_percent": 91.84429
+          }
+        ],
+        "object_sha256": "216fa668529f153a29b57bdd33ecf0945e3d9d9f8382fae5b77b2585c97bedff",
+        "linked_sha256": "e66cbf5ce3ea428fc662ea148ea79d7f3fadd08baafddb890401c9325a04d85c",
+        "target_object_sha256": "cf24b12d1adc4dff67e49b446506080a38f74d21207013c9bb11409f8bec67e0",
+        "diff_object_sha256": "f3fcf94a1abebd05d45a589f92df557ff84e47d020e4192e2671bb6ae6b31294",
+        "diff_sha256": "21d38d50770035688932443d83f59eeae3b69bd2189e3715645f7a35da02868a"
+      },
+      {
+        "id": "compare_ai_BotAim",
+        "functions": [
+          {
+            "name": "UpdateTargetting__10CBotObject",
+            "address": "0x8009ec08",
+            "size": 292,
+            "binding": 1,
+            "compiled_address": "0x8009ec08",
+            "compiled_size": 288,
+            "target_sha256": "d75dff5fefdad29a1df6b2a4ae3166c882e8c158ee2a7833fa133c195f7a2d57",
+            "compiled_sha256": "fa5f378dfb5853ff5bd65bfde63b43ecd784484da95881cb9bf9d46360941313",
+            "differing_bytes": 206,
+            "status": "partial",
+            "objdiff_percent": 83.328766,
+            "fuzzy_match_percent": 83.328766
+          }
+        ],
+        "object_sha256": "9b5bc3d477bb1d62b2664b3ad3f7087955a640cc687a64a5c45d6a65b2a4bf5b",
+        "linked_sha256": "ba83d15c26def23cd48183bbbef69efb9b10cfb2872e92f621e6b155236026ca",
+        "target_object_sha256": "963d80e06110ecb20cc5ec29de87a696510cac46ea65c16e2d12d2e9cac2b0cc",
+        "diff_object_sha256": "d1d7d5d95397005b4454f9e35cd4afe567512572362f6b29a7c015377420fca1",
+        "diff_sha256": "6e82850e46df7f068a918dac44272023e062441faee41beeb2d907389bf1c89b"
       }
     ]
   },
@@ -14830,14 +15107,14 @@
   "dol_sha1": "6abed07aefb9be8cb2cd3c4e0fa53a1fde8db04d",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1536112,
+    "matching_code_bytes": 1542432,
     "total_executable_code_bytes": 2492032,
-    "percent": 61.64094201037547,
+    "percent": 61.894550310750425,
     "categories": {
-      "reconstructed_game": 1139764,
+      "reconstructed_game": 1146084,
       "restored_library": 396348
     },
-    "matching_functions": 7794
+    "matching_functions": 7823
   },
   "input_sha256": {
     "config/GR8E69/AX.json": "24ff5b9f21cad950ae286f1789b084b0c66a95faa490b40bcf692a96c0f4328b",
@@ -15017,6 +15294,7 @@
     "config/GR8E69/ai_AreaSearchQueue.json": "f4dcca40d1a543bb51060e4bc57e46ff6da050ce45c1f19387fe89a187d6cd10",
     "config/GR8E69/ai_Behavior.json": "5e5efe1d0bf7f05574e75618e1b8e6b045feca44fa885170b947d8ad4a4c2381",
     "config/GR8E69/ai_BotAddAmmo.json": "b7dde18d205f10e52c3b1a87b5c7b34ca493e111c032ec1976fe19000a9d6125",
+    "config/GR8E69/ai_BotAddHealth.json": "85f6d6e94f2533525db2d5ebc7aecdc12aa8cc4b7195f46506c3f4b2292d0a13",
     "config/GR8E69/ai_BotAddLink.json": "e0e845c53ec25fd403bfaedc60cd6011e9374b9d4964d7ff261f34f1afc8422e",
     "config/GR8E69/ai_BotAdjacentEdge.json": "87cfb1e7fc264e50245eba043774a64f5663b1bb7840b68bbb951fb6e5ece786",
     "config/GR8E69/ai_BotAreaA.json": "335975940a01a31e181a34fa8ee7fef905efa5eb1a49913124d6cd1ab5a4fce9",
@@ -15024,15 +15302,21 @@
     "config/GR8E69/ai_BotAreaHeight.json": "b46f5b082f017dfdf79e2b13b84fee950faa3cd41dc1199ffa0be7436277c124",
     "config/GR8E69/ai_BotAreaJump.json": "1fc3594ec73ac73f06436364106e05a26104c1fdad1b31cf0e7b483b83745088",
     "config/GR8E69/ai_BotAreaLink.json": "1430e98bbf472a815c93d55a7264a2172bfdc3a61901e907849e87863f89e012",
+    "config/GR8E69/ai_BotBelowPath.json": "6e801cf65cd95c051bdf8cb50776d9e41a02bd1b517aaa7fc46e41d1d1a36681",
     "config/GR8E69/ai_BotCampLookat.json": "7fcfbc70de5b87042b1bff53e7e1e1a21ba45e096316f9d106a9338c8a36891e",
+    "config/GR8E69/ai_BotCampUpdate.json": "e4c9a2c704a785dcb6e3b9548df82d2c22ecf41fa66e21542b30ba4af3f8054b",
     "config/GR8E69/ai_BotCharacter.json": "394fa19a4102477369c534f7f9bd5cc995308cb9a5715d0630f8cbdc82d329ef",
     "config/GR8E69/ai_BotChase.json": "b775a5079543097416cf0608da9fb564a07a77f08166b7a54628adfcae8d7a90",
     "config/GR8E69/ai_BotCheckEdges.json": "e238c7d365c4fbbc56c1a1958c454b0749b203217a9174ea7f0591f27cb0fc06",
     "config/GR8E69/ai_BotChooseWeapon.json": "71bd05f9d6b6ce201c28b5373f4455252265c5d27ec947832ddd4819ce6db44e",
     "config/GR8E69/ai_BotCoverTeammate.json": "4b5e29e770edee213e25d6198a304a74cc3096270b3c5b2d74bab0ba4c4203cc",
+    "config/GR8E69/ai_BotDead.json": "88dcb10053942219df22c2875a79621bb070ec8c260cdf25280d85e9362481ab",
+    "config/GR8E69/ai_BotEnemyInfo.json": "8ff76e585ba44976adbef9e2ad4606b6858fd7abc2f40a4c40744d89e78f14b9",
     "config/GR8E69/ai_BotEnemySight.json": "22982a8f8af961f81c9419a10587132f348fdaf76cf60be15e53285e7c0f6583",
+    "config/GR8E69/ai_BotEvents.json": "e7b7c3c18a6661a9b74f799dd15283a26890f81a50016f7e480890be1e64f4a9",
     "config/GR8E69/ai_BotFindCover.json": "f0d04067d1c0868b6404d2dd3f84b308ba662464479a27a56b7976b20f73746a",
     "config/GR8E69/ai_BotFindThreats.json": "8d29a3ada9391717968eccbe9a2a226f62c221ae378d11d2b3b5fc2c10c84cb5",
+    "config/GR8E69/ai_BotGrenadeReady.json": "a0ea090d260dce40a113a891975b41ffa2e921493b9ce3ec498dd6d7e183bd2f",
     "config/GR8E69/ai_BotInitEdges.json": "4e46cc014efc0d60316534a14654a57164e79eb99ba10c0d39a6e0be4dc8b912",
     "config/GR8E69/ai_BotJumpScan.json": "f39b24960becd6d3ea3145a53919f4dd47d28e6a0e0a06293168a528080d87af",
     "config/GR8E69/ai_BotLookDir.json": "a1fcfffbf781a1a657917cd8b501ffdf67b2d96da4eb1f189dae1954049e844a",
@@ -15046,8 +15330,12 @@
     "config/GR8E69/ai_BotObjectAccessors.json": "41bc97f695d2cf488ede127e96bc9963d080b9b913fef160fe1c49662e5def1c",
     "config/GR8E69/ai_BotObjectWeaponQueries.json": "e174f385b8731b705fc1690db44ecceea19cf719147c259cf34ccd7471912761",
     "config/GR8E69/ai_BotPowerups.json": "42a8edc68ee18316d08e48b2c5fe4fc876dfe156119a639bda43f96ffea6eaa8",
+    "config/GR8E69/ai_BotRateWeapons.json": "e23473fc00ead0bd05bffafe003cbe7600989520eadf76c01ac183a4b21c56bc",
+    "config/GR8E69/ai_BotReset.json": "35b3c9e2f6337c1bace44b411e34788ebd42c0ccd851e0bc1f09a6aa34294e13",
+    "config/GR8E69/ai_BotRetreatAmmo.json": "7504af64b657498b0d660f9c9470f9fefbd919204b29fbca64b1e813926faf27",
     "config/GR8E69/ai_BotRetreatWeapons.json": "967280ee1352ec17ac3abba0eb75a6dd8b7c23ff828b8deea6de4032c6b30278",
     "config/GR8E69/ai_BotShadow.json": "00e1b38f6acd0d98a43d65b1b5be6f745e0b37bf950d5407ee4bece5c295fae1",
+    "config/GR8E69/ai_BotSightLine.json": "c08d24c28bc9e17e60b24f0ccc68e3ca33794dcb4c65d51976a718816d2080f3",
     "config/GR8E69/ai_BotSpline.json": "358088c96850bc70c4181576d37f80122b02e164a3dddafc81cf7a7ba943d3dc",
     "config/GR8E69/ai_BotSplineCtor.json": "06d51867cd9e179870f504dd5e833a3aeb7048ac6a5fc42b5a0685443e5ca2fd",
     "config/GR8E69/ai_BotStateCamp.json": "9ddc1ee4ce6fa4e26b608e31725b43f5457414ea1f4bd9464b3271f3f2691126",
@@ -15055,9 +15343,16 @@
     "config/GR8E69/ai_BotStateCombatEnter.json": "d084e6d0361b56376a5292b4159839603282f14c44c6a55cdf460ab678f58ead",
     "config/GR8E69/ai_BotStateDead.json": "f29e111788bda39c0aeda9c6689dc37253b9bc3aecb3941a406ab0fee35967bd",
     "config/GR8E69/ai_BotStateGoal.json": "1135d25573d27dcd414fb148a907c6f44455e088e9d6cb2bd02a74fef7fe6bfd",
+    "config/GR8E69/ai_BotStateRecover.json": "8c64da666b3785e11f503421bc91e300dc871b60cd7aea738478927bfc97964b",
+    "config/GR8E69/ai_BotStateRetreat.json": "abc6bdd127c3c221ce9050c0430fdc3432b5d4e681a9641a486e8ee70b698a8d",
     "config/GR8E69/ai_BotTeamDistance.json": "863f064202a13e1ac5c53c31f227d344a3e4e6be95fb8844f2d557172d3c3944",
     "config/GR8E69/ai_BotThreatDirections.json": "c56a415a671a4226d2752d0d79a623d38559249714b7b9a090d58f49fe66530d",
     "config/GR8E69/ai_BotThreatPositions.json": "8970a610b5aacc93c7fce89766650514f5725facd29ba23f9f5fcced4561193c",
+    "config/GR8E69/ai_BotUseMMG.json": "7ba0d7bbc2ef32b2cf705ae3b2a8cdf44c0b5952b9ffa0ceb797c1ef54039401",
+    "config/GR8E69/ai_BotVolumes.json": "2c24acd8db21f3023533357742cd934283ddcfb92c750120ef55d6cce0468e6a",
+    "config/GR8E69/ai_BotWeaponIdealRange.json": "c2c3bb3a6d784e24324ca24fac8199d4e1c856af5dbf02260d2e57311b010064",
+    "config/GR8E69/ai_BotWeaponInit.json": "cd660dcb9fb25650b4ce44f9ebf2929afd11d6ef02031f5b945625b92e2c2e33",
+    "config/GR8E69/ai_BotWeaponRanges.json": "0ed6277cd4502be1b57e0a70bc7bc8e451b105eae9475c8601cde9cfeec9203d",
     "config/GR8E69/ai_BuddyCheckpoints.json": "c605fcff0645a730066c3d87f8d9bf79705a560fb50fd0662749cf3227efe268",
     "config/GR8E69/ai_BuddyFollowBehavior.json": "cbbfff677e02708e9a8316c80cafed21c1558b16d030d7a8d1fbfc13e2d2655d",
     "config/GR8E69/ai_BuddyLeadA.json": "77ab90526e0c57311cf8c034bf163e1b213cf9041ab86c3bdbd0d5ba65543077",
@@ -15090,6 +15385,8 @@
     "config/GR8E69/ai_CoverpointTail.json": "453cd5fa372b6aec333c359bf5b748f323d1ebf7780d6c62434ee188a83d62cf",
     "config/GR8E69/ai_CoverpointUsefulness.json": "ef3a87e61908f94127a1408da92740bbd278de9b914231d768b44920c4a42e92",
     "config/GR8E69/ai_CoverpointValues.json": "5aefc45ac6e414c2ba1f71b5bc8726aeb9e628b0738cbf2623f2dc4a3dfaea41",
+    "config/GR8E69/ai_GraphCtor.json": "9d24afb6e135681620d3ff19af851acce6369fe5cc1526969f6d7f9934043e55",
+    "config/GR8E69/ai_GraphSet.json": "d9ac5e322e35798a69f968b806c7acf6dc3254f56d4a1643505361dd506f6520",
     "config/GR8E69/ai_GrenadeResponseCtor.json": "c512a89e114429dbf90d05e0ae8cd9334572b671a99cfebbc37594842b885f0c",
     "config/GR8E69/ai_GrenadeResponseHead.json": "955aa841b54cfaf40476554d2d4229149abb168a3ea7d924c58b19271d20e8a3",
     "config/GR8E69/ai_GrenadeResponseLists.json": "f9b2822b7825c4da3d62b208884e020dcc7f26f1863152460e59236bb3af2ba7",
@@ -15376,16 +15673,23 @@
     "config/GR8E69/comparisons/ai_AreaPathEdge.json": "2f8aa81fff14fbdb8fce7689c567a9d06e73765e69c43b6a667f522b1f2b8c96",
     "config/GR8E69/comparisons/ai_AreaPathNext.json": "0fdb164e1f378dca7d642657c893799fa63479c2d61b46b99eef43ccb288b85e",
     "config/GR8E69/comparisons/ai_AreaPathSearch.json": "fa6280384dcfd4b18012043d74fb3b056c66913e489e37404a0b475e45450836",
+    "config/GR8E69/comparisons/ai_BotAim.json": "d95fe32c06c6d78b0dfec9db2b71139782a091ca35ff94b09a99c52322cdbaf1",
+    "config/GR8E69/comparisons/ai_BotEnemyInfo.json": "5dadf49721c753383ec768013a2b832e154b17c9cfba9382ba3f6ab9a3b92487",
+    "config/GR8E69/comparisons/ai_BotFieldOfView.json": "cf032986a2f221ea5398ac27a6c6e5a6d5aa508a65d7cb1025253f6245c88fd8",
+    "config/GR8E69/comparisons/ai_BotFindPickups.json": "a8ba388b77fa7ab74fef7b94ddd9715f38a213ad35fcd2acae9882efbfe2aa72",
     "config/GR8E69/comparisons/ai_BotJumpLinks.json": "cd7ef48945e39774c29d270ab5884eee6cfc180f9f072936c63b7a6816678dab",
     "config/GR8E69/comparisons/ai_BotMatchEdges.json": "c6d7b4bbe36c01c423c3e4fb27c11e3ef43d9a191d921b1f35ccb9794b965d3a",
     "config/GR8E69/comparisons/ai_BotOpenRatio.json": "caff71a0a9df9a4b0b59b268d73d57f0e17715ff44067a9ff78581916f079913",
     "config/GR8E69/comparisons/ai_BotPointVisible.json": "a4081ffc5edf66087656577bf79ae89a888b2ca7470098fd31168539014d8883",
+    "config/GR8E69/comparisons/ai_BotRespawn.json": "e93c0d29ebec175d9720430cf0eb24a6a60d6b28201d59b40e86edfd4aced051",
+    "config/GR8E69/comparisons/ai_BotWeaponRating.json": "71f18b47d323e1389d5c28829fecdbc4b99a5e406ef282af6bbb4ab4602acd76",
     "config/GR8E69/comparisons/ai_ChoreoEval.json": "0189806d8a525ea5c46c2609c37bebefaad106ff47fd02819b3d3b59390fe72b",
     "config/GR8E69/comparisons/ai_CoverPointDirection.json": "c8696b78c0221d43fcfe057445cb0331e6ccea0395eb2649e00494c720e89eab",
     "config/GR8E69/comparisons/ai_CoverPointPeek.json": "a8444e790bb1c7ef8c9513985879b28bdee568812b67075f40846e6ce7575ab8",
     "config/GR8E69/comparisons/ai_CoverpointByType.json": "bf2080687462aff24a044b40511c2c79c38d0fcc31a123f15bbcdda394b6f8c0",
     "config/GR8E69/comparisons/ai_CoverpointCapabilities.json": "54c0fb77285ae0b6de0d53e52921f408cec08828225122efaa98bf88d6380c17",
     "config/GR8E69/comparisons/ai_CoverpointWalk.json": "79408169197e466ffa14b641a4f7cc22fbc1935ade78741fbc709b09c8067372",
+    "config/GR8E69/comparisons/ai_GraphLookup.json": "6285a943c56b36c88b5a0ba156b197a0e10a4d3821d40eb5a55100b49f02f32d",
     "config/GR8E69/comparisons/ai_LinearBlendPose.json": "d82e27988a40d75cf47732af56021b2af59d8d792b0e8a65928e2329d63d67d6",
     "config/GR8E69/comparisons/ai_SentinelPose.json": "1b2ba8badeb627526c70c6c023831e4791cad14b9d1cf9bd0d76b35b02446e57",
     "config/GR8E69/comparisons/ai_StateIteratorChange.json": "8898823a56698bce10d1a3016220a4a933a83cd102a8761558f13ea9f9c58677",
@@ -15627,7 +15931,7 @@
     "config/GR8E69/comparisons/toilet_find_value.json": "06555063d93d01c8ed9d1190ea86826b06397bb4b3917aa0616512cf68e38798",
     "config/GR8E69/comparisons/toilet_init_repository.json": "5bc629b9128c67002d0ebd266c3a38878f1f166f0b4c92793829294fb2b6b821",
     "config/GR8E69/comparisons/triangle_nearest.json": "1db65edb247e6e751b7dbe2d2e1d1945077ce757d9eaf20f4c8353f3b1eb8c51",
-    "config/GR8E69/comparisons.json": "4797f2e76e6738be056b464c1f895f06e963f3dbfbcdc24e190d9ec2a9fb5140",
+    "config/GR8E69/comparisons.json": "ffafbf7ccb1f73bc2eea510d6a4facbe8010d7346962a26576ab55eb881f8f31",
     "config/GR8E69/compartment_draw_enabled.json": "730b38a0998449f373a9662e21aca81719a2c97d3343655dd4bdbf108cf66b4e",
     "config/GR8E69/compartment_init.json": "c81d407c5a80e7637234adc8c653bb20d536159d7c6b2a164ec1cc43f40f1a7c",
     "config/GR8E69/compartment_instance_loaders.json": "823865f150f0812ae043dcb98a095dea11de008524e96be32931e73f394fa31c",
@@ -16773,7 +17077,7 @@
     "config/GR8E69/popup_message_dtor.json": "ad615c2d02ccd9d8fdee2dcbab40f5598d04222fc26509841431b89f6c5c011b",
     "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
     "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
-    "config/GR8E69/project.json": "6816dc1f9b56521fa4d39f3a451c8cb443cfd4db9841925ce7c4a439d605cb70",
+    "config/GR8E69/project.json": "1649030e3eeb9b0b0dca489cc8b0169f3cba726bd50e3ee25521c21d6e0cfd4f",
     "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
     "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
     "config/GR8E69/projectile_collision_id.json": "f5218fa896d09cc78c143f20c86bf74f21af1c0b47093737d74acd284b8c5bf5",
@@ -18221,7 +18525,7 @@
     "include/dolphin-sdk/macros.inc": "4e92f656bb511fbb45d66081291371c47ceba7bce9c55f86871116203cf38a46",
     "include/dolphin-sn/dolphin/types.h": "ca31e0bbb97e93ca4713654367df29578f6392f3acaf40ca68bc1de1c913af93",
     "include/game/AIBehavior.h": "038ae11dc5ef25e6255872fafb4d78472ae99143a6154fc38c1ce4f8caea125d",
-    "include/game/AIBot.h": "5749a49ffeefd7a0f0b06e2acbfe25b37d678ed363854860915f87f0da08941e",
+    "include/game/AIBot.h": "51232c8520e610abf62c9c0c322e9d6b027a2658f8e8746dd1de906dc326fc5d",
     "include/game/AIDoodad.h": "5a8328fd7c55b6f602742adb79faabaeb4466fbaa44292b3a32fd0d0ad10aca9",
     "include/game/AIFilterGlobal.h": "8206508036a820ab1075f5e290d849293a434e49041b0d700337c523bc915738",
     "include/game/AIFloodSearch.h": "c1e24c890fecee3d12f1dd445588ea6d662cf6f682eac4b99b74cc7a0adc32a7",
@@ -18753,22 +19057,32 @@
     "src/ai/AreaSearchQueue.cpp": "64dee53560c8c5da9d889e1959779bb928d7c7e21c82351d55bb692e45aa0850",
     "src/ai/Behavior.cpp": "085db5cd1f8fe7c991c04156eac45718b95e4938cebc97ebdf5f2eef3674b970",
     "src/ai/BotAddAmmo.cpp": "7974cb12e713dd05f3f71d349e5bb90adb08b0a115e82b7589380748179fa421",
+    "src/ai/BotAddHealth.cpp": "c89cf194780251322ebf735a8bc5e76ed6850b762b014aa47de9dd3b1e44fbfa",
     "src/ai/BotAddLink.cpp": "b27cedb7624595b6d4218e6a4e93e0f7d90f63834198e6d6b94b2d7cdd1c73fd",
     "src/ai/BotAdjacentEdge.cpp": "2bcf0feab1ab03b2da6005e2be77b9a790f3546d5eb59097a5eb94c150a54100",
+    "src/ai/BotAim.cpp": "940e553072ba1f3416dfed50e317fde01755a22dca24f0f3d34364311e551d79",
     "src/ai/BotAreaA.cpp": "a6616d650ebb578871dd8b2d575cd7c03b9a18a1589a38e4a0946845410e6150",
     "src/ai/BotAreaContain.cpp": "d2221b8dfa555737846a62c47bbc2d850b7de6907659dd740ecc3d8af00baa1e",
     "src/ai/BotAreaHeight.cpp": "8be5d6a73b5d00c0584759cb92a5090694579f73cbc3c08dc3cec801433cd16a",
     "src/ai/BotAreaJump.cpp": "3987b36b376bc26517c99df29e3dca9e279bc6e099bbdfac7b4ba5c93ac55d80",
     "src/ai/BotAreaLink.cpp": "bfac31e6dcf4981af8b08d2a77ab1f5e3add92919f3323aa23e9f0d20c382b81",
+    "src/ai/BotBelowPath.cpp": "9472a4f68ad3a1fc7daddb410b3974146ef082b4a8695261c9c2ca2a034a65c4",
     "src/ai/BotCampLookat.cpp": "22ce4b9a292ca8823f5633a08769b07f4640ae327ed9cce365fd2cc01a7fec00",
+    "src/ai/BotCampUpdate.cpp": "778c75d561a9f4a2b62015c2a67f7805ae975f12a59857b4ee32475c5f77cbc3",
     "src/ai/BotCharacter.cpp": "797341790b538fbd452e72ae8237abe9b43699b7d382cfa82e5fe1bef7928354",
     "src/ai/BotChase.cpp": "07f4f008eb10b4c51e75174d28ae7ea869a7d5c3e5a8d2112bddc07001013a79",
     "src/ai/BotCheckEdges.cpp": "8e3f3cc5902f634f480b982e4aa3384a0e9c14485924dfd51541925f38bd575f",
     "src/ai/BotChooseWeapon.cpp": "1675256e3812e21961b86bed423788467fccf1edab4b88956920d4e139ae16bf",
     "src/ai/BotCoverTeammate.cpp": "83588fd0fb163c9b1d65d43d37f966115802c3d2e31de84c10a7da8c0e3156ec",
+    "src/ai/BotDead.cpp": "f437308e7897021a39876453cad1222c43fc1e97ff6a8275c78fec4fe4b26612",
+    "src/ai/BotEnemyInfo.cpp": "28fc1821af5ccceb759b9b0e2e89c0a9621e5133654abc80df7faa956402a708",
     "src/ai/BotEnemySight.cpp": "6b14d4fede4a7b58ec53c0a04f25b97fafbe5f719d07518c3c026084a64d8b13",
+    "src/ai/BotEvents.cpp": "de8f416f07ddf6e2557bc9b8ebe9e456f963c8e3291d41b19a3eb0d288d20e8b",
+    "src/ai/BotFieldOfView.cpp": "ed441695a33d306e7e8f3bb9fd010ece187168225806e341523526b2eddfc19b",
     "src/ai/BotFindCover.cpp": "613795fd0197e335739dfe85a81c5fdd356fefdf70010e56a0f935e2ace58104",
+    "src/ai/BotFindPickups.cpp": "58eb86a4745ff195076b516e0d0a1257f7eb41cd7d5fd86251b05c46a6044cfd",
     "src/ai/BotFindThreats.cpp": "1705f872c5fd4e55c2899a3d264eb022d269b6af6c5a01ba8f6dcb96dda85862",
+    "src/ai/BotGrenadeReady.cpp": "b796b7bda1d26bd70e92f05e8ead2a4d9bb910731bda64b0caac1a94c7989434",
     "src/ai/BotInitEdges.cpp": "1cb89b1cbd57b966d1c77a5aba692aa0f2f096d742afba92424ba13a5349dae6",
     "src/ai/BotJumpLinks.cpp": "bd6901d6f58279d1a9dc0f6045bdf9285bfff777afe96d0779f16fa8831ce4fa",
     "src/ai/BotJumpScan.cpp": "7440ed3be9b70e87880ce71649c764cc72954994be4a054eaa7190103c16368f",
@@ -18781,23 +19095,36 @@
     "src/ai/BotManUpdate.cpp": "d81e22e426d8e2213b10aa3dc9772a1ff5f6166e044bae3684936ebd8a8414c8",
     "src/ai/BotMatchEdges.cpp": "4ca9f3599cf39253f535700ac88f655bb2d77bb6ff71fa7226f2770c2863a943",
     "src/ai/BotMoveState.cpp": "40bbca223f31c0dcf10487c6c54c0492b5de66d8977384453705010ea75b148d",
-    "src/ai/BotObjectAccessors.cpp": "7cfc5bc1f2d5a8951e3c87ac000ee9f0319b296c1edcaca5b7918d4dd10b1e5a",
+    "src/ai/BotObjectAccessors.cpp": "f0b8a2fb3c427783bac6daf3f2b8f8efafb274083718199cb80f0d0d8a1d8f26",
     "src/ai/BotObjectWeaponQueries.cpp": "dcafd4ffbc6302202cad96cb159db6c853e3141b4622c30a89f5328dd7030d47",
     "src/ai/BotOpenRatio.cpp": "40e3cdedf2baef18ee4fb80966eefada685f3dd9fa025757d62f1d3314ac99a5",
     "src/ai/BotPointVisible.cpp": "169d85173a203910c06925d7d6f2d1f376cc8bf5de9968235c9cfe5649ed8ad0",
     "src/ai/BotPowerups.cpp": "4a20d623633bd7c15160905b1ca72259aa644ed12b8babaabfb408b16eb6d7ed",
+    "src/ai/BotRateWeapons.cpp": "bae76f80386c1fa75cb8362f0d1331e6cbed3960b4485a50208eed3de0eddd64",
+    "src/ai/BotReset.cpp": "8bbcff44cfd4566a47e340d61825d67c5a1834341cc7109698c62277df49500d",
+    "src/ai/BotRespawn.cpp": "ae7451906ffa46bff557071c7dbc987333dac6afc2c047771dbdc34fde106d79",
+    "src/ai/BotRetreatAmmo.cpp": "7df08fe2b50022d0a047412762b742197b68b6439bf1d8a6e170776e4dab8ee8",
     "src/ai/BotRetreatWeapons.cpp": "e96f4dedfb1fce156cf7c31700b81e9409a50f90ea7f7df0cd1c7b98b7801eeb",
     "src/ai/BotShadow.cpp": "80b8ae98af089dacb030e7dd03bd292bc44cbd8f9af50e1f0375aa8472b72486",
+    "src/ai/BotSightLine.cpp": "d311c25142fea18560a53324ea7b8157ec11f7c5fbd47800df12a69d3177889e",
     "src/ai/BotSpline.cpp": "1f8586a01a79df3ec8e71f1a64d24fa732ed5a9801806d56fc747f6f4415a37b",
     "src/ai/BotSplineCtor.cpp": "927fbbd3da2e076a2dd5419d46f198a78c23d06babce8a4572c8e55e928280ee",
     "src/ai/BotStateCamp.cpp": "52e98ccdd5306101664c726e45cc1580b2df0ab4fb448a24434f93d84437f591",
     "src/ai/BotStateChase.cpp": "e43a538bb35e13f8f7d17598a1eb5a198fd9a882d0a5ac937661e20190d18d97",
     "src/ai/BotStateCombatEnter.cpp": "e5217d883ec793789291f8a72c8e950d5c02ada52ca6f23c93378ca6bb9059f6",
-    "src/ai/BotStateDead.cpp": "08228330b3280858bcace399e055c8c2ebadf97b240ad086596b81b50365b00c",
-    "src/ai/BotStateGoal.cpp": "ceb49a613032fb412bfad1c1afceaee9c58296943e0aef1080d65453fba3e587",
+    "src/ai/BotStateDead.cpp": "307413fe616c5b30b83635697fbe780f8b4ff21d7ef0c8945198139161ba7a84",
+    "src/ai/BotStateGoal.cpp": "6817fddf3a18f9e3503cf8d499887bbfc9479116afba4970d171931afd86469c",
+    "src/ai/BotStateRecover.cpp": "19206bf548b16fe7529c5190cd499caac90252ee079acd426f5d18a77b8f71ef",
+    "src/ai/BotStateRetreat.cpp": "37f4cc57cfef0854afe3c63ddcb8d015677cf30afab3d50af26e93afca38990c",
     "src/ai/BotTeamDistance.cpp": "4576beee415c36e21e9ec91d0dfe1a69139951b5152c29bcc6d53d6f37c0a657",
     "src/ai/BotThreatDirections.cpp": "86b324a29e7aa50ce75053d32e578ec8ed4b6f93f42db357b7a101f91b7fba91",
     "src/ai/BotThreatPositions.cpp": "881d8c9003aca05b0ff04ab01d10610492ceda454879396530e4d9d8fafdf964",
+    "src/ai/BotUseMMG.cpp": "19bf2a44453a2ebd600ccdcf8fdb17268872d0d41fbd421bc7fbefd1a6a11aca",
+    "src/ai/BotVolumes.cpp": "99709d84de4945a298e9db7ecafb4ee5fd584c91f90a142b26495a015f71e3c9",
+    "src/ai/BotWeaponIdealRange.cpp": "918cd07c8931357c7fc32e9983af04b01419096d5177c679579c126a2fca2215",
+    "src/ai/BotWeaponInit.cpp": "0ee4c2955b2601d256d5661fa6b1877dd4415f369a9b7585a0975b4992c022e5",
+    "src/ai/BotWeaponRanges.cpp": "eedcb7873f99b2cc727fb2446fd711e29a914aecc96c744a229e357d6a49641e",
+    "src/ai/BotWeaponRating.cpp": "eee77d099699a128181580042d65afac8659314484b078582db2c8d752a88d15",
     "src/ai/BuddyCheckpoints.cpp": "ef835656c9def0c74293ae745bfe4b79106466d804ed40d8cf72f0837b460d17",
     "src/ai/BuddyFollowBehavior.cpp": "057e6a09a3d436b73da6bd873f38d17b151b25352dc707f668037944b9e0ff20",
     "src/ai/BuddyLeadA.cpp": "5895e52cd557c766923a07ed5b9d03831e296f1f0a9001707839f7d3c62db6fa",
@@ -18831,6 +19158,9 @@
     "src/ai/CoverpointWalk.cpp": "d11ef031a4f0f4450a837442ed2b6861cad89310f2252468ade68277cf27811f",
     "src/ai/FloodSearchAdd.cpp": "3160e261bb6bb955e81c21b868f41ccb94261f026b157eb0ee2e51be1649a936",
     "src/ai/FloodSearchExpand.cpp": "99b375d125c607fb8dc42b3c9c091e0f77123d71286a4019d288bd5db16c60c1",
+    "src/ai/GraphCtor.cpp": "2bd8678674810a21305c72f2cb6b5c46154406beefb8d1ab98f66bcd99128643",
+    "src/ai/GraphLookup.cpp": "36575706d212c174d34718e21476fb1910251ef1ca6ae62409bdc09d8d186e5f",
+    "src/ai/GraphSet.cpp": "ccd3ea8db0d99c97c381df7d4eddbeecfe33ad914bc7ea14a7f849585ac589c0",
     "src/ai/GrenadeResponseCtor.cpp": "61fef9d75551d6ffaec31ab54fb15b6ad28667c770dd26f0a1a538debf82a41c",
     "src/ai/GrenadeResponseHead.cpp": "a363f0224c6f432be08cc00243519c6f6ff4a67bd6a9813285090cb4ae761219",
     "src/ai/GrenadeResponseLists.cpp": "425f3bb3d3d0024f1d862b1be2aef206411bdebffdc190fd41561ec84d3d2190",
@@ -65777,8 +66107,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "7aa58cdf17fd44b8be22e5f8fb6aece180c57706259aa60d7de1e31b1bab6251",
-      "linked_sha256": "7486defb5fbf2a1bd40630c872621d0bbefe99054a87d53a72d25784f2ed1226"
+      "object_sha256": "5a54249223b434aeb71415884cf4b0be0ae4efb9d3263529c1c6510528861f00",
+      "linked_sha256": "09a57ecc5d7cc0bd35e3c8203540bf4a46b0eaa74cde289911030d9be8a902ee"
     },
     {
       "id": "ai_BotRetreatWeapons",
@@ -66958,8 +67288,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "e36941866f41801289e669a71c01ddd48952db05300e29a6386148ad57a4f688",
-      "linked_sha256": "da5f7dc46034ea2bfd0f67751328a8bb45e285a834b95b4e6715586d0bf218a1"
+      "object_sha256": "5cf4d262474b21d22f5a239e8513b981fad62c3efe4360e908829c6080eade1e",
+      "linked_sha256": "44fbfc53a4ec7dad6b175046ff06a3c556978eaa71f0dfa345a50c807b8bc38a"
     },
     {
       "id": "ai_BotLookDir",
@@ -66976,8 +67306,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "0983f6dbbc9ee060162d758c0e908e4280ccee1a5d20fb24f5bbbef38744e68d",
-      "linked_sha256": "b580bac24fbb9d0799f63bdf92f965da80947b3c5d1641686dac132bdfc0e26d"
+      "object_sha256": "6e3e54f4462db5b86248f8a602316df00807d5e48f258bd77a1d123f109b7d5a",
+      "linked_sha256": "b43cf27864a51d79d89b8251041fdb1df20adffb4ef32cc8e5181eb9eb65e074"
     },
     {
       "id": "motion_blur",
@@ -78979,6 +79309,366 @@
       "discarded_functions": [],
       "object_sha256": "2216ac9964aa6029846aa7922195be166a55a3b010f773343b5b89559cd441ae",
       "linked_sha256": "36ff081a949838d76ff37c27ce450f3766fd926113850f3dabf3fc36db4fe5d2"
+    },
+    {
+      "id": "ai_GraphCtor",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 12,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "1fcd715781bbb793239a67d747224b58ad94e73d2fded26bd3dcec371ead609c",
+      "linked_sha256": "3d0b7bb6d31fabf91b26c2c9e817597a84f8b72c8ff50563443b02430929ce41"
+    },
+    {
+      "id": "ai_GraphSet",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 12,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "cadf751dc6017296e42111283fe8ea36de67a313768567926dd326ac1e3874b7",
+      "linked_sha256": "9bd39e64a55cc23faa933438881e27d4657329bcf77b0973eb1633ef105484f5"
+    },
+    {
+      "id": "ai_BotWeaponInit",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 512,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "c465805da12cb544104819e45a69e848bcce15ddfa3cae27c02e5b4f7d63e7b3",
+      "linked_sha256": "cbf288daa8c9308819c657e56f578f5967b0e8fe5f5047b9fd8d7416f69cc5b0"
+    },
+    {
+      "id": "ai_BotWeaponIdealRange",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 40,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "812b768bbe14e72058ab3cbcf4d27e1f557b01db4c507b69608ca98b6a0e8fe5",
+      "linked_sha256": "b262afb376779f8cd18194d8ced34f0044793797d7d42dbee7ff2812df4e1725"
+    },
+    {
+      "id": "ai_BotDead",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 52,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "eaef8903add4eb61423313f4d20970a6ebb70892b885072886db30c8d8d1f53d",
+      "linked_sha256": "1d4486700b3190859463e2c2a2be44aaa80fca993bf463d4271455e6ad308cc8"
+    },
+    {
+      "id": "ai_BotStateRetreat",
+      "category": "reconstructed_game",
+      "functions": 3,
+      "code_bytes": 1052,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "5deb1fe62a87b785c281663427fa22d6c533558463828ada7fcce90f75b25926",
+      "linked_sha256": "23d59cd966cec946f4f0c262b8150ba8f2514a711d59b3b63235781db5274c25"
+    },
+    {
+      "id": "ai_BotUseMMG",
+      "category": "reconstructed_game",
+      "functions": 2,
+      "code_bytes": 436,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "1b4770df1373c26364f76ccdbc34c199668b12d977217e4535b0b9bb10c965a6",
+      "linked_sha256": "7da8b73281294c4de2509d601194cb6473ca590027a3f6ed259c78cb90d6b83f"
+    },
+    {
+      "id": "ai_BotCampUpdate",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 440,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "3b209474580b8610e9ab0e8feb5e3c7d1534ac5429bf4e09695d4878b2308ca9",
+      "linked_sha256": "13e2c853ac854e595ecfd6ca04cb0b2a277ffe17d9c47441f5b135a2d171aded"
+    },
+    {
+      "id": "ai_BotStateRecover",
+      "category": "reconstructed_game",
+      "functions": 2,
+      "code_bytes": 980,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "4cc934f86ba163d6125978b56478d51487a1679dcd37ec7bd3b4e58126d8c82c",
+      "linked_sha256": "f3596359d9fbbc92f5466d5aec2a7a9435f22bbf05c9ed86bf653a70d6c5048d"
+    },
+    {
+      "id": "ai_BotReset",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 636,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "247d051c9c73d727a66c1380bd0e121cb60d6782cd8951e324793c30144517d4",
+      "linked_sha256": "deff62099be82cf9e756382b00dff97753f7f99d40ec19514d53bbf462ce4a1b"
+    },
+    {
+      "id": "ai_BotRetreatAmmo",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 172,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "9387cb174c636e3cf75dd068528dce5473bac2c3a02b0687648446e8bf8b02a8",
+      "linked_sha256": "90baeba24374420e9e32a72705733a8101a4ee1e34cb31c9f57e4ede5522c18c"
+    },
+    {
+      "id": "ai_BotWeaponRanges",
+      "category": "reconstructed_game",
+      "functions": 2,
+      "code_bytes": 112,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "6f4f98a9f25b3539c654191540d32a17d6c1ef905e2c88513d4cdee30b41f45f",
+      "linked_sha256": "0c185deab96cf9f248b90a0a8381659f70334c2e54955a71b84ef3a774c41b07"
+    },
+    {
+      "id": "ai_BotGrenadeReady",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 120,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "bb172c2e2255d16809f71b929884fa02efc4819187e7587b8b17cd90d9d4055e",
+      "linked_sha256": "346417807ff068ffa140d833241f4b7b39efb1cff583d3b3cdcc078d21b57852"
+    },
+    {
+      "id": "ai_BotEvents",
+      "category": "reconstructed_game",
+      "functions": 2,
+      "code_bytes": 564,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "58ef5002689f18e531f8e6e1aa40c651e26ac3e282db91f1d5ac4c68ebb1de46",
+      "linked_sha256": "0a24af004ed59d2df0c105897eb1b6d8d038ad80babacd8c9b30a775925c15d3"
+    },
+    {
+      "id": "ai_BotVolumes",
+      "category": "reconstructed_game",
+      "functions": 2,
+      "code_bytes": 200,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "75da9514cc32bc8e75037716eb7699e026eb31adcc5d3e6e093bf5cf4c47105c",
+      "linked_sha256": "5fcdad9bd56db44657c3408eb90927aec18f2b470d30878b2e37d16c846a566b"
+    },
+    {
+      "id": "ai_BotEnemyInfo",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 84,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "e03fcd6fa3f95352d01b7f85582b5e075ac52be86f4a5e6737dfd3fb580fbfc8",
+      "linked_sha256": "b1157d423ac5a84f02583f17420389b8958b64dc83927493c10e471f0297b93c"
+    },
+    {
+      "id": "ai_BotRateWeapons",
+      "category": "reconstructed_game",
+      "functions": 2,
+      "code_bytes": 396,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "aa972bfd6bf17f5247d0a0679ebc5f3f42a74b23b1cf8a94216ce9133bea73e3",
+      "linked_sha256": "578cef501a06b979329507eec30a5ae34e1def0fd173b355385ad8294499684c"
+    },
+    {
+      "id": "ai_BotAddHealth",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 208,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "6e4935777a15c273fe1bba92c23197eb8a239e88071c93cd78df4bb2979e293d",
+      "linked_sha256": "8ab146d5a274d2a214d1d3e53959379aa1bf8961c755fbc60ea8111e3c4bc3c5"
+    },
+    {
+      "id": "ai_BotBelowPath",
+      "category": "reconstructed_game",
+      "functions": 2,
+      "code_bytes": 236,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "9005daeb1c31214f1d141e69d1d5dd5af5d8f76387edd44acb5c8a7ece9114a3",
+      "linked_sha256": "6aaba0e183adfe8f2ea8ce87480129114a748a9f13b6080ce65ca89b56f0bd02"
+    },
+    {
+      "id": "ai_BotSightLine",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 56,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "fbb93639ea5d4666f06cf7bd93962f3b06a93205f7e098657b97f34322bd7ed6",
+      "linked_sha256": "12e98f8d41befa82d9a042f3d14f5ef767969a8c0481a432348ec5e68ac90eda"
     }
   ],
   "code_map": {
@@ -82761,24 +83451,10 @@
         "file_name": "Graph.cpp",
         "ranges": [
           {
-            "address": "0x8009242c",
-            "size": 12,
-            "kind": "function",
-            "name": "__6CGraph",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
             "address": "0x80092438",
             "size": 156,
             "kind": "function",
             "name": "GetValue__6CGraphf",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x800924d4",
-            "size": 12,
-            "kind": "function",
-            "name": "Set__6CGraphP10SGraphPairUi",
             "evidence": "adjacent-compiler-markers"
           }
         ],
@@ -82793,24 +83469,10 @@
         "file_name": "BotWeapon.cpp",
         "ranges": [
           {
-            "address": "0x800924e0",
-            "size": 512,
-            "kind": "function",
-            "name": "Init__10CBotWeaponP7CWeaponP13CBotCharacter",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
             "address": "0x800926e0",
             "size": 224,
             "kind": "function",
             "name": "RateWeapon__10CBotWeaponP7CWeaponf",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x800927c0",
-            "size": 40,
-            "kind": "function",
-            "name": "GetIdealRange__10CBotWeaponP13CBotCharacter",
             "evidence": "adjacent-compiler-markers"
           }
         ],
@@ -82828,14 +83490,12 @@
             "kind": "function",
             "name": "StealthLook__10CBotObject",
             "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80092a28",
-            "size": 52,
-            "kind": "function",
-            "name": "BotDead__FP10CBotObject",
-            "evidence": "unknown-file"
-          },
+          }
+        ]
+      },
+      {
+        "name": "Unknown file/.text @ 80092a5c",
+        "ranges": [
           {
             "address": "0x80092a5c",
             "size": 552,
@@ -82880,78 +83540,17 @@
             "kind": "function",
             "name": "BS_Combat__10CBotObject",
             "evidence": "unknown-file"
-          },
-          {
-            "address": "0x800941c4",
-            "size": 160,
-            "kind": "function",
-            "name": "BS_Enter_Retreat__10CBotObject",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80094264",
-            "size": 772,
-            "kind": "function",
-            "name": "BS_Retreat__10CBotObject",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80094568",
-            "size": 120,
-            "kind": "function",
-            "name": "BS_Enter_Chase__10CBotObject",
-            "evidence": "unknown-file"
           }
         ]
       },
       {
-        "name": "Unknown file/.text @ 80094618",
+        "name": "Unknown file/.text @ 800947cc",
         "ranges": [
-          {
-            "address": "0x80094618",
-            "size": 300,
-            "kind": "function",
-            "name": "BS_Enter_UseMMG__10CBotObject",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80094744",
-            "size": 136,
-            "kind": "function",
-            "name": "BS_Exit_UseMMG__10CBotObject",
-            "evidence": "unknown-file"
-          },
           {
             "address": "0x800947cc",
             "size": 2492,
             "kind": "function",
             "name": "BS_UseMMG__10CBotObject",
-            "evidence": "unknown-file"
-          }
-        ]
-      },
-      {
-        "name": "Unknown file/.text @ 8009521c",
-        "ranges": [
-          {
-            "address": "0x8009521c",
-            "size": 440,
-            "kind": "function",
-            "name": "BS_Camp__10CBotObject",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x800953d4",
-            "size": 240,
-            "kind": "function",
-            "name": "BS_Enter_Recover__10CBotObject",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x800954c4",
-            "size": 740,
-            "kind": "function",
-            "name": "BS_Recover__10CBotObject",
             "evidence": "unknown-file"
           }
         ]
@@ -83005,13 +83604,6 @@
             "kind": "function",
             "name": "FindWeapon__10CBotObjectP8CVector3P7CWeapon",
             "evidence": "unknown-file"
-          },
-          {
-            "address": "0x8009733c",
-            "size": 636,
-            "kind": "function",
-            "name": "ClearBotData__10CBotObject",
-            "evidence": "unknown-file"
           }
         ]
       },
@@ -83054,13 +83646,6 @@
             "size": 164,
             "kind": "function",
             "name": "RetreatForHealth__10CBotObject",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80098a30",
-            "size": 172,
-            "kind": "function",
-            "name": "RetreatForAmmo__10CBotObject",
             "evidence": "unknown-file"
           }
         ]
@@ -83130,22 +83715,8 @@
         ]
       },
       {
-        "name": "Unknown file/.text @ 80099bac",
+        "name": "Unknown file/.text @ 80099c1c",
         "ranges": [
-          {
-            "address": "0x80099bac",
-            "size": 56,
-            "kind": "function",
-            "name": "GetMinWeaponRange__10CBotObject",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80099be4",
-            "size": 56,
-            "kind": "function",
-            "name": "GetMaxWeaponRange__10CBotObject",
-            "evidence": "unknown-file"
-          },
           {
             "address": "0x80099c1c",
             "size": 424,
@@ -83215,14 +83786,12 @@
             "kind": "function",
             "name": "ThrowGrenade__10CBotObjectRC8CVector3",
             "evidence": "unknown-file"
-          },
-          {
-            "address": "0x8009b294",
-            "size": 120,
-            "kind": "function",
-            "name": "CanThrowGrenade__10CBotObject",
-            "evidence": "unknown-file"
-          },
+          }
+        ]
+      },
+      {
+        "name": "Unknown file/.text @ 8009b30c",
+        "ranges": [
           {
             "address": "0x8009b30c",
             "size": 888,
@@ -83250,56 +83819,36 @@
             "kind": "function",
             "name": "InitAI__10CBotObject",
             "evidence": "unknown-file"
-          },
-          {
-            "address": "0x8009bba8",
-            "size": 16,
-            "kind": "function",
-            "name": "ClearEvents__10CBotObject",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x8009bbb8",
-            "size": 548,
-            "kind": "function",
-            "name": "HandleEvent__10CBotObjectUsPv",
-            "evidence": "unknown-file"
-          },
+          }
+        ]
+      },
+      {
+        "name": "Unknown file/.text @ 8009bddc",
+        "ranges": [
           {
             "address": "0x8009bddc",
             "size": 836,
             "kind": "function",
             "name": "HandleBulletCollision__10CBotObjectP7CBulletRC10CCollision",
             "evidence": "unknown-file"
-          },
-          {
-            "address": "0x8009c120",
-            "size": 100,
-            "kind": "function",
-            "name": "GetLocalBoundingVolume__C10CBotObjectQ210ISceneNode11EVolumeType",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x8009c184",
-            "size": 100,
-            "kind": "function",
-            "name": "GetWorldBoundingVolume__C10CBotObjectQ210ISceneNode11EVolumeType",
-            "evidence": "unknown-file"
-          },
+          }
+        ]
+      },
+      {
+        "name": "Unknown file/.text @ 8009c1e8",
+        "ranges": [
           {
             "address": "0x8009c1e8",
             "size": 660,
             "kind": "function",
             "name": "GetValue__10CBotObjectPCc",
             "evidence": "unknown-file"
-          },
-          {
-            "address": "0x8009c47c",
-            "size": 84,
-            "kind": "function",
-            "name": "BotEvent__FP8BSObjectUsPv",
-            "evidence": "unknown-file"
-          },
+          }
+        ]
+      },
+      {
+        "name": "Unknown file/.text @ 8009c4d0",
+        "ranges": [
           {
             "address": "0x8009c4d0",
             "size": 1152,
@@ -83310,22 +83859,8 @@
         ]
       },
       {
-        "name": "Unknown file/.text @ 8009c9e8",
+        "name": "Unknown file/.text @ 8009cb74",
         "ranges": [
-          {
-            "address": "0x8009c9e8",
-            "size": 156,
-            "kind": "function",
-            "name": "ChangeWeapon__10CBotObjecti",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x8009ca84",
-            "size": 240,
-            "kind": "function",
-            "name": "RateWeapons__10CBotObject",
-            "evidence": "unknown-file"
-          },
           {
             "address": "0x8009cb74",
             "size": 1156,
@@ -83336,34 +83871,8 @@
         ]
       },
       {
-        "name": "Unknown file/.text @ 8009d01c",
+        "name": "Unknown file/.text @ 8009d230",
         "ranges": [
-          {
-            "address": "0x8009d01c",
-            "size": 208,
-            "kind": "function",
-            "name": "AddHealth__10CBotObjecti",
-            "evidence": "unknown-file"
-          }
-        ]
-      },
-      {
-        "name": "Unknown file/.text @ 8009d144",
-        "ranges": [
-          {
-            "address": "0x8009d144",
-            "size": 4,
-            "kind": "function",
-            "name": "CheckTrigger__10CBotObject",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x8009d148",
-            "size": 232,
-            "kind": "function",
-            "name": "BelowAStarCheck__10CBotObject",
-            "evidence": "unknown-file"
-          },
           {
             "address": "0x8009d230",
             "size": 1192,
@@ -83398,14 +83907,12 @@
             "kind": "function",
             "name": "DirectPathOK__10CBotObjectRC8CVector3",
             "evidence": "unknown-file"
-          },
-          {
-            "address": "0x8009e3b4",
-            "size": 56,
-            "kind": "function",
-            "name": "IsPointVisible__10CBotObjectP8CVector3T1",
-            "evidence": "unknown-file"
-          },
+          }
+        ]
+      },
+      {
+        "name": "Unknown file/.text @ 8009e3ec",
+        "ranges": [
           {
             "address": "0x8009e3ec",
             "size": 376,

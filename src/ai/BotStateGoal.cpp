@@ -50,22 +50,22 @@ int CBotObject::GoalReached() {
 int CBotObject::WantToRetreat() {
     int forWeapons = RetreatForWeapons();
     if (forWeapons) {
-        wantHealth = 1;
-        wantWeapon = 0;
+        wantWeapon = 1;
+        wantHealth = 0;
         wantAmmo = 0;
     } else {
         int forHealth = RetreatForHealth();
         if (forHealth) {
-            wantHealth = forWeapons;
-            wantWeapon = 1;
+            wantWeapon = forWeapons;
+            wantHealth = 1;
             wantAmmo = forWeapons;
         } else if (RetreatForAmmo()) {
-            wantHealth = forHealth;
-            wantAmmo = 1;
             wantWeapon = forHealth;
+            wantAmmo = 1;
+            wantHealth = forHealth;
         }
     }
-    if (wantHealth) {
+    if (wantWeapon) {
         int missing[4];
         CVector3 where;
         int count = 0;
@@ -81,7 +81,7 @@ int CBotObject::WantToRetreat() {
             CalcAStarPath(where, 0);
             return 1;
         }
-    } else if (wantWeapon) {
+    } else if (wantHealth) {
         CVector3 where;
         if (FindHealth(&where)) {
             objectiveType = 0;

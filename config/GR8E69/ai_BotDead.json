@@ -1,0 +1,45 @@
+{
+  "id": "ai_BotDead",
+  "source": "src/ai/BotDead.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80092a28",
+      "size": 52
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029d798",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "BotDead__FP10CBotObject",
+      "address": "0x80092a28",
+      "size": 52,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "ChangeState__10CBotObject9eBotStatePc": "0x80092c84"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "BotState.cpp",
+  "original_file_index": 695
+}

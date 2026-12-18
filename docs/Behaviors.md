@@ -255,11 +255,70 @@ calls. All nine partials have isolated test cases, including edge pairing in
 both directions, fallback area lookups, the three arrival events and all
 seven selectors. These checks do not establish in-game behavior.
 
+## Bot decisions and pickups
+
+These AI-assisted fragments use the GR8E69 symbols and instruction streams
+for `Graph.cpp`, `BotWeapon.cpp`, `BotState.cpp` and `Bot_Object.cpp`. The 29
+linked routines account for 6,320 bytes. The layouts in `AIBot.h` describe
+observed accesses. Field names and helper boundaries remain inferred.
+
+* The graph constructor clears the point count. `Set` installs a pointer and a
+  count. Weapon setup uses eleven original tables of eight-byte pairs. Classes
+  2 and 3 use shotgun curves for bullet indices 21 and 22, rifle curves
+  otherwise. The pistol and bazooka both use the SMG ideal-range table.
+  `RateWeapons` selects the first highest score among eligible slots.
+* Ammo retreat saves the current weapon CRC at `+0x1c84`. `WantToRetreat`
+  pairs the flag at `+0x1c88` with `FindWeapon` and the one at `+0x1c90` with
+  `FindHealth`. The older labels were reversed. `AddHealth` clears the latter
+  flag, even at maximum health. Its clamp converts the maximum through an integer.
+* Retreat, chase entry, camping and mounted gun transitions reuse the original
+  state messages and hand attachment name. The named read-only subsections
+  keep these strings at their observed addresses. Recovery backs up while looking
+  ahead and rotates the direction when the XY step falls short of three quarters
+  of `BOT_RUNSPEED`. After more than 150 stuck frames, the default timeout sends
+  event 40 with 100 damage. A running countdown resets the stuck counter.
+* `ClearBotData` restores four weapon slots or delegates to `ResetWeaponSet`.
+  The reset and tracking loops each visit eight 80-byte enemy records.
+  `GetEnemyAI` supplies a `CAIObject` to the status and visibility queries.
+  `HandleEvent` ignores self and team sounds before updating the sound position.
+  `BelowAStarCheck` compares the bot's height against the lowest node vertex
+  minus 1.5. The bot's `IsPointVisible` flips the low result bit. The two-vector
+  free function of the same name is a separate partial.
+
+The comparison build uses the same ProDG profile. `CBotObject::GetValue`
+matches all 660 bytes beside the linked `BotEvent` and partial `UpdateEnemyInfo`.
+The standalone read-only pool ends in different alignment padding, so the
+query remains exact-unlinked and the callback counts only once. Asking for
+`PostureType` also changes the capsule segment, an observable side effect.
+
+| Partial routine | Differing bytes | Outstanding work |
+| --- | ---: | --- |
+| `CGraph::GetValue` | 69 | Pair indexing and interpolation loop |
+| `RateWeapon` | 8 | Return register move and score store order |
+| `Respawn` | 404 | Matrix temporaries, failed spawn branch and path fields |
+| `FindHealth` | 744 | Candidate list addressing and register allocation |
+| `FindAmmo` | 711 | Same loop, moved entry in the comparison build |
+| `FindWeapon` | 699 | Same loop, moved entry in the comparison build |
+| `UpdateEnemyInfo` | 913 | Frame size, loop-local vector and final stores |
+| `IsObjectInBotFieldOfView` | 546 | Direction, height and obstruction checks |
+| `UpdateTargetting` | 206 | Timer branches and graph input calculation |
+
+Each pickup loop compiles one instruction longer than its target. The health
+and ammo searches cap candidate insertion at 50. The weapon search has the
+same storage and lacks that check. The scoring pass assumes at least one
+distance below ten million. These are observations about the original code,
+not guarantees for arbitrary inputs. The vision loop selects one offset before
+retrying a previously visible point, advancing the index on each obstruction.
+
+Run `python3 tools/comparisons.py` to reproduce the differences.
+`tests/test_bot_decisions.py` compares isolated PowerPC execution with stubbed
+callees for recovery, health, weapon curves, pickup selection and posture.
+It exercises the compiled entry of each search even when an earlier body
+changes its address. No in-game behavior is established by these checks.
+
 ## Not reconstructed yet
 
 - `CAreaEdge::GetEdgeVector` and `GetMidPoint` inline `GetEdgePoints` and still differ in register allocation.
-- `BS_Enter_Retreat`, `BS_Enter_Chase` and `BS_Camp`: their strings are shared with neighbors in
-  the same pool that are not reconstructed yet.
 - `ShrinkAreaMesh`: an empty body with a 224-byte frame; the locals behind that frame are unknown.
 - `CCoverPoint::FixHeight` uses a third guarded trigger-field lookup. The
   guard and literal pool still need to be resolved together with its neighbors.

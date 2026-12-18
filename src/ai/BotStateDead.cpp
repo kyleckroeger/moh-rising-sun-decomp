@@ -12,15 +12,15 @@ void CBotObject::BS_Enter_Dead() {
     aiObject->SetAIStatusVar((aistatus_var)11, 1);
     respawnTime = GetClock() + RESPAWN_DELAY;
     wantAmmo = 0;
-    wantWeapon = 0;
     wantHealth = 0;
+    wantWeapon = 0;
     currentCampingPoint = -1;
     DropMPDumpObject();
 }
 
 int CBotObject::BS_Dead() {
     if (!(GetClock() <= respawnTime - RESPAWN_DELAY + DEATH_DELAY))
-        field198 = -1000.0f;
+        position.z = -1000.0f;
     if (!(GetClock() <= respawnTime)) {
         if (Respawn()) {
             ClearBotData();

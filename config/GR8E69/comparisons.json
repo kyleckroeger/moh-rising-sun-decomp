@@ -258,6 +258,13 @@
     "comparisons/script_display_prompt_buffer.json",
     "comparisons/script_display_prompt.json",
     "comparisons/script_display_hint_text.json",
-    "comparisons/script_sound_dispatch.json"
+    "comparisons/script_sound_dispatch.json",
+    "comparisons/ai_GraphLookup.json",
+    "comparisons/ai_BotWeaponRating.json",
+    "comparisons/ai_BotRespawn.json",
+    "comparisons/ai_BotFindPickups.json",
+    "comparisons/ai_BotEnemyInfo.json",
+    "comparisons/ai_BotFieldOfView.json",
+    "comparisons/ai_BotAim.json"
   ]
 }

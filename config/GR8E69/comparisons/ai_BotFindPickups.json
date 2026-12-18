@@ -1,0 +1,63 @@
+{
+  "id": "compare_ai_BotFindPickups",
+  "source": "src/ai/BotFindPickups.cpp",
+  "category": "reconstructed_game",
+  "profile_from": "ai_BotObjectWeaponQueries.json",
+  "evidence": "docs/Behaviors.md#bot-decisions-and-pickups",
+  "strip_unused": false,
+  "comparison_functions": [
+    "FindHealth__10CBotObjectP8CVector3",
+    "FindAmmo__10CBotObjectP8CVector3",
+    "FindWeapon__10CBotObjectP8CVector3P7CWeapon"
+  ],
+  "context_units": [],
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80096514",
+      "size": 3624
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029db90",
+      "size": 56
+    },
+    {
+      "name": ".rodata.limit",
+      "address": "0x8029db8c",
+      "size": 4,
+      "target_name": ".rodata"
+    }
+  ],
+  "functions": [
+    {
+      "name": "FindHealth__10CBotObjectP8CVector3",
+      "address": "0x80096514",
+      "size": 1248,
+      "binding": 1
+    },
+    {
+      "name": "FindAmmo__10CBotObjectP8CVector3",
+      "address": "0x800969f4",
+      "size": 1192,
+      "binding": 1
+    },
+    {
+      "name": "FindWeapon__10CBotObjectP8CVector3P7CWeapon",
+      "address": "0x80096e9c",
+      "size": 1184,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_DumpObjectContainer": "0x8032ce58",
+    "sqrtf": "0x80270538",
+    "GetFirstDumpObject__20CDumpObjectContainer": "0x80126ec4",
+    "TeamAdjustDistance__10CBotObjectRfR8CVector3": "0x80098dcc",
+    "GetNextDumpObject__20CDumpObjectContainerP10DumpObject": "0x80126ecc"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "BotState.cpp",
+  "original_file_index": 695
+}

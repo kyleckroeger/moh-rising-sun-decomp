@@ -1,0 +1,73 @@
+{
+  "id": "compare_ai_BotEnemyInfo",
+  "source": "src/ai/BotEnemyInfo.cpp",
+  "category": "reconstructed_game",
+  "profile_from": "ai_BotObjectWeaponQueries.json",
+  "evidence": "docs/Behaviors.md#bot-decisions-and-pickups",
+  "strip_unused": false,
+  "comparison_functions": [
+    "GetValue__10CBotObjectPCc",
+    "UpdateEnemyInfo__10CBotObjectf"
+  ],
+  "context_units": [
+    "ai_BotEnemyInfo"
+  ],
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8009c1e8",
+      "size": 1896
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029dfd0",
+      "size": 112
+    },
+    {
+      "name": ".data",
+      "address": "0x802c24b4",
+      "size": 20
+    }
+  ],
+  "functions": [
+    {
+      "name": "GetValue__10CBotObjectPCc",
+      "address": "0x8009c1e8",
+      "size": 660,
+      "binding": 1
+    },
+    {
+      "name": "BotEvent__FP8BSObjectUsPv",
+      "address": "0x8009c47c",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "UpdateEnemyInfo__10CBotObjectf",
+      "address": "0x8009c4d0",
+      "size": 1152,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "strcmp": "0x802669b4",
+    "strcasecmp": "0x8026680c",
+    "Set__6CLine3RC8CVector3T1": "0x80281690",
+    "GetCurrentWeapon__C14CSoldierObject": "0x800c2f6c",
+    "HandleEvent__10CBotObjectUsPv": "0x8009bbb8",
+    "GetClock__10CBotObject": "0x800991dc",
+    "GetpEnemyInfo__10CBotObjectUi": "0x8009920c",
+    "GetEnemyAI__10CBotObjectUi": "0x800991e8",
+    "GetAIStatusVar__C9CAIObject12aistatus_var": "0x800dcc68",
+    "g_bTeamDM": "0x802c1b34",
+    "g_NumPlayers": "0x802c1b3c",
+    "g_scene": "0x803e6d90",
+    "GetPlayer__C6CScenei": "0x8014ac08",
+    "IsObjectInBotFieldOfView__10CBotObjectRC8CVector3ffbT4": "0x8009cb74",
+    "Distance__C8CVector3RC8CVector3": "0x8007bcd4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Bot_Object.cpp",
+  "original_file_index": 735
+}
