@@ -1,34 +1,42 @@
 {
-  "id": "compare_eagl_msh_texture1_env_lit",
-  "source": "src/eagl/eagl_msh_texture1_env_lit.cpp",
+  "id": "eagl_msh_texture2_env_lit",
+  "source": "src/eagl/eagl_msh_texture2_env_lit.cpp",
   "category": "reconstructed_game",
-  "profile_from": "eagl_msh_texture1_env.json",
-  "evidence": "docs/Rendering.md#additional-lightmap-and-envmap-lighting-blocks",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
-      "address": "0x801cede4",
+      "address": "0x801d0670",
       "size": 3164
     },
     {
       "name": ".rodata",
-      "address": "0x802bac38",
+      "address": "0x802bae58",
       "size": 16
     }
   ],
   "functions": [
     {
-      "name": "CompBlock004Moh3_Msh_Texture1Envmap__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData",
-      "address": "0x801cede4",
+      "name": "CompBlock004Moh3_Msh_Texture2Envmap__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData",
+      "address": "0x801d0670",
       "size": 3164,
       "binding": 0
     }
   ],
-  "comparison_functions": [
-    "CompBlock004Moh3_Msh_Texture1Envmap__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData"
-  ],
-  "context_units": [],
   "externals": {
     "Get__Q24EAGL6Device": "0x801db480",
     "GetCurrentRenderContext__CQ24EAGL6Device": "0x801db43c",
@@ -63,6 +71,6 @@
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
-  "original_file": "Moh3_Msh_Texture1Envmap.cpp",
-  "original_file_index": 2507
+  "original_file": "Moh3_Msh_Texture2Envmap.cpp",
+  "original_file_index": 2517
 }

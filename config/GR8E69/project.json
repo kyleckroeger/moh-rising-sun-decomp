@@ -2945,7 +2945,15 @@
     "script_position_and_prompts.json",
     "script_prompt_queue.json",
     "script_append_prompt.json",
-    "script_sound_dispatch.json"
+    "script_sound_dispatch.json",
+    "eagl_msh_color_slots_lit.json",
+    "eagl_msh_falloff_texture1_env_lit.json",
+    "eagl_msh_texture1_env_lit.json",
+    "eagl_msh_texture1_lightmap_lit.json",
+    "eagl_msh_texture1_lit.json",
+    "eagl_msh_texture2_env_lit.json",
+    "eagl_msh_texture2_lightmap_lit.json",
+    "eagl_msh_texture2_lit.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

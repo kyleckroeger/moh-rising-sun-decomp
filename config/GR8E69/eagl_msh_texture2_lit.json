@@ -1,34 +1,42 @@
 {
-  "id": "compare_eagl_msh_texture2_lightmap_lit",
-  "source": "src/eagl/eagl_msh_texture2_lightmap_lit.cpp",
+  "id": "eagl_msh_texture2_lit",
+  "source": "src/eagl/eagl_msh_texture2_lit.cpp",
   "category": "reconstructed_game",
-  "profile_from": "eagl_msh_texture2_lightmap.json",
-  "evidence": "docs/Rendering.md#additional-lightmap-and-envmap-lighting-blocks",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
-      "address": "0x801ccf74",
-      "size": 4392
+      "address": "0x801cafb4",
+      "size": 3636
     },
     {
       "name": ".rodata",
-      "address": "0x802ba9b4",
+      "address": "0x802ba720",
       "size": 16
     }
   ],
   "functions": [
     {
-      "name": "CompBlock004Moh3_Msh_Texture2Lightmap__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData",
-      "address": "0x801ccf74",
-      "size": 4392,
+      "name": "CompBlock004Moh3_Msh_Texture2__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData",
+      "address": "0x801cafb4",
+      "size": 3636,
       "binding": 0
     }
   ],
-  "comparison_functions": [
-    "CompBlock004Moh3_Msh_Texture2Lightmap__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData"
-  ],
-  "context_units": [],
   "externals": {
     "Get__Q24EAGL6Device": "0x801db480",
     "GetCurrentRenderContext__CQ24EAGL6Device": "0x801db43c",
@@ -37,12 +45,12 @@
     "SetNumTexGens__Q24EAGL12TARExtensioni": "0x801e0ecc",
     "SetNumActiveStages__Q24EAGL8TevStageUc": "0x801e16d0",
     "_Q24EAGL9TevStages.gTevStages": "0x802d2470",
-    "SetColourSource__Q24EAGL8TevStage12_GXChannelID": "0x801e15e8",
     "SetColourOp__Q24EAGL8TevStage8_GXTevOp10_GXTevBias11_GXTevScaleUc11_GXTevRegID": "0x801e1598",
     "SetColourIn__Q24EAGL8TevStage14_GXTevColorArgN31": "0x801e1578",
     "SetAlphaOp__Q24EAGL8TevStage8_GXTevOp10_GXTevBias11_GXTevScaleUc11_GXTevRegID": "0x801e1554",
     "SetAlphaIn__Q24EAGL8TevStage14_GXTevAlphaArgN31": "0x801e1534",
     "SetTextureMapAndUVs__Q24EAGL8TevStage11_GXTexMapID13_GXTexCoordID": "0x801e15d0",
+    "SetColourSource__Q24EAGL8TevStage12_GXChannelID": "0x801e15e8",
     "Transpose__Q24EAGL9TransformRCQ24EAGL9TransformRQ24EAGL9Transform": "0x801e22a8",
     "GXLoadPosMtxImm": "0x80248b30",
     "GXSetCurrentMtx": "0x80248bd0",
@@ -73,6 +81,6 @@
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
-  "original_file": "Moh3_Msh_Texture2Lightmap.cpp",
-  "original_file_index": 2497
+  "original_file": "Moh3_Msh_Texture2.cpp",
+  "original_file_index": 2487
 }

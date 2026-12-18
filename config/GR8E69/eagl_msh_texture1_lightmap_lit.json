@@ -1,9 +1,21 @@
 {
-  "id": "compare_eagl_msh_texture1_lightmap_lit",
+  "id": "eagl_msh_texture1_lightmap_lit",
   "source": "src/eagl/eagl_msh_texture1_lightmap_lit.cpp",
   "category": "reconstructed_game",
-  "profile_from": "eagl_msh_texture1_lightmap.json",
-  "evidence": "docs/Rendering.md#partial-mesh-lighting-blocks",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -25,10 +37,6 @@
       "binding": 0
     }
   ],
-  "comparison_functions": [
-    "CompBlock004Moh3_Msh_Texture1Lightmap__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData"
-  ],
-  "context_units": [],
   "externals": {
     "Get__Q24EAGL6Device": "0x801db480",
     "GetCurrentRenderContext__CQ24EAGL6Device": "0x801db43c",

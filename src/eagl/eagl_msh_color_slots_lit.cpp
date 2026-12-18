@@ -1,6 +1,4 @@
-// Partial reconstruction from the pinned GameCube executable.
-// See docs/Rendering.md for evidence and remaining compiler differences.
-#if defined(DECOMP_COMPARE)
+// AI-assisted reconstruction from GR8E69. See docs/Rendering.md.
 #include "EAGLMaterialLighting.h"
 
 using namespace EAGL;
@@ -47,12 +45,12 @@ static void CompBlock004Moh3_Msh_Color(PCodeData &data, StaticData &state) {
         colour.r = (unsigned char)(lights->colours[index].rgb[0] * 255.0f);
         colour.g = (unsigned char)(lights->colours[index].rgb[1] * 255.0f);
         colour.b = (unsigned char)(lights->colours[index].rgb[2] * 255.0f);
-        mask |= bit;
         GXInitLightColor(&light, colour);
         view.TransformPoint(lights->directions[index], direction);
         GXInitLightPos(&light, direction.x * distance, direction.y * distance,
                        direction.z * distance);
         GXLoadLightObjImm(&light, (GXLightID)bit);
+        mask |= bit;
     }
     ++index;
     bit <<= 1;
@@ -64,12 +62,12 @@ static void CompBlock004Moh3_Msh_Color(PCodeData &data, StaticData &state) {
         colour.r = (unsigned char)(lights->colours[index].rgb[0] * 255.0f);
         colour.g = (unsigned char)(lights->colours[index].rgb[1] * 255.0f);
         colour.b = (unsigned char)(lights->colours[index].rgb[2] * 255.0f);
-        mask |= bit;
         GXInitLightColor(&light, colour);
         view.TransformPoint(lights->directions[index], direction);
         GXInitLightPos(&light, direction.x * distance, direction.y * distance,
                        direction.z * distance);
         GXLoadLightObjImm(&light, (GXLightID)bit);
+        mask |= bit;
     }
     ++index;
     bit <<= 1;
@@ -81,12 +79,12 @@ static void CompBlock004Moh3_Msh_Color(PCodeData &data, StaticData &state) {
         colour.r = (unsigned char)(lights->colours[index].rgb[0] * 255.0f);
         colour.g = (unsigned char)(lights->colours[index].rgb[1] * 255.0f);
         colour.b = (unsigned char)(lights->colours[index].rgb[2] * 255.0f);
-        mask |= bit;
         GXInitLightColor(&light, colour);
         view.TransformPoint(lights->directions[index], direction);
         GXInitLightPos(&light, direction.x * distance, direction.y * distance,
                        direction.z * distance);
         GXLoadLightObjImm(&light, (GXLightID)bit);
+        mask |= bit;
     }
     GXSetChanCtrl(GX_COLOR0, 1, GX_SRC_REG, GX_SRC_VTX, mask, GX_DF_CLAMP, GX_AF_NONE);
     GXSetChanCtrl(GX_ALPHA0, 0, GX_SRC_REG, GX_SRC_VTX, 0, GX_DF_NONE, GX_AF_NONE);
@@ -198,5 +196,3 @@ static void CompBlock004Moh3_Msh_Color(PCodeData &data, StaticData &state) {
         }
     }
 }
-
-#endif
