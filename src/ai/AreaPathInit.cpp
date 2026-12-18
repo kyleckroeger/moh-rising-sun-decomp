@@ -4,8 +4,8 @@
 CAIAreaPathFinding::CAIAreaPathFinding(CAIPhysics *body, CAILocomotion *movement, BSObject *script) {
     locomotion = movement;
     scriptObject = script;
-    field9c = 0.0f;
-    fieldA0 = 0;
+    bestDistanceSquared = 0.0f;
+    stalledChecks = 0;
     physics = body;
     onNetwork = 0;
     positionValid = 0;
@@ -16,6 +16,6 @@ CAIAreaPathFinding::CAIAreaPathFinding(CAIPhysics *body, CAILocomotion *movement
     locomotion->RegisterWalkType(this);
     walkPending = 0;
     currentNode = 0;
-    field18 = 0;
-    field10 = 0;
+    spline = 0;
+    pendingJump = 0;
 }

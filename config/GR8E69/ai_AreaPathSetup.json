@@ -1,0 +1,67 @@
+{
+  "id": "ai_AreaPathSetup",
+  "source": "src/ai/AreaPathSetup.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800e9634",
+      "size": 2200
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a42dc",
+      "size": 324
+    }
+  ],
+  "functions": [
+    {
+      "name": "StartAStarPathWalk__18CAIAreaPathFindingP9CAIObject21EAStarDestinationInfo",
+      "address": "0x800e9634",
+      "size": 600,
+      "binding": 1
+    },
+    {
+      "name": "SetupAStarPathWalk__18CAIAreaPathFindingRC8CVector3T1b21EAStarDestinationInfo",
+      "address": "0x800e988c",
+      "size": 820,
+      "binding": 1
+    },
+    {
+      "name": "SetupBotAStarPathWalk__18CAIAreaPathFindingRC8CVector3T1b",
+      "address": "0x800e9bc0",
+      "size": 780,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "StopWalkByType__13CAILocomotion23AIOBJECT_PATH_WALK_TYPE": "0x800ef2d0",
+    "StopAStarPathWalk__18CAIAreaPathFinding": "0x800eb780",
+    "GetClosestPathNode__13AIPathFindingRC8CVector3i": "0x800e75ac",
+    "ContainsPoint__C13CAreaPathNodeRC8CVector3": "0x800e7890",
+    "DebugMsg__FPCce": "0x80279094",
+    "FindDestinationOnNetwork__18CAIAreaPathFindingRC8CVector3P8CVector3P13CAreaPathNodeRP13CAreaPathNode": "0x800ec48c",
+    "GetSearchNode__18CAIAreaPathFindingP13CAreaPathNodeT1RC8CVector3T3": "0x800eb458",
+    "GetIndexByPathNode__13AIPathFindingP13CAreaPathNode": "0x800e7640",
+    "DistanceSquared__C8CVector3RC8CVector3": "0x8007bdac",
+    "SetupAStarPathWalkCommit__18CAIAreaPathFinding": "0x800e9ecc",
+    "SplineSetup__11CSplinePathR8CVector3T1P15CAreaSearchNode": "0x800a19ac"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AIAreaPathFinding.cpp",
+  "original_file_index": 1063
+}

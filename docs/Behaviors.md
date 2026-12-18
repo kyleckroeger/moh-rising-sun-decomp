@@ -159,13 +159,44 @@ loads differ. `tests/test_area_path_search.py` checks both paths, heap
 updates, edge selection, success and fallback, linked networks and destination
 status codes on original and source-built PowerPC with stubbed callees.
 
+## Area path walking
+
+Seven more functions in `AIAreaPathFinding.cpp` match for 4,856 bytes.
+The three adjacent setup routines at `0x800e9634` share the same failure
+and walking diagnostics. The object and standard point paths reject
+destination result 2 when the selector at +184 is zero. The bot path
+accepts this result and raises both its start and the remembered position
+by 0.4. The supplied-area overload bypasses projection when given an area.
+A retry can fail before searching, or fail after projection and still set
+the objective and retry deadline.
+
+The greedy search at `0x800ebab8` compares squared scores and follows the
+best area as it changes inside the link loop. The member at +16 holds the
+jump record when the next area matches its destination index. The spline
+pointer is at +24. The names for these fields and for the distance and
+stall counters at +156 and +160 are inferred.
+
+Four registered comparisons keep the remaining differences visible.
+
+- `UpdateAStarPathWalk` differs in register choices and scheduling in the
+  dot product that tests for a crossed waypoint. Movement can advance within
+  0.5 units in XY, or below 2 units when that dot product is positive.
+  A fourth stalled check triggers teleportation in single-player.
+- `PathDistance` uses a different register for the first node.
+- `LineEndsAtLinkEdge` differs in floating-point registers for the second endpoint.
+- `GetNextNode` moves the intersection tolerance address out of the loop.
+  The comparison of the two-bit link type against 4 is present in the executable.
+
+`tests/test_area_path_walk.py` checks the original and source-built routines
+with isolated PowerPC calls and stubbed dependencies. Cases include supplied
+and projected targets, link traversal, crossing and stall thresholds, node
+costs, failed retries and greedy search.
+
 ## Not reconstructed yet
 
-- `CAreaPathNode::LineEndsAtLinkEdge` and `GetNextNode`, `CAreaEdge::GetEdgeVector` and
-  `GetMidPoint`: near misses (register allocation; the last two inline `GetEdgePoints`).
+- `CAreaEdge::GetEdgeVector` and `GetMidPoint` inline `GetEdgePoints` and still differ in register allocation.
 - `BS_Enter_Retreat`, `BS_Enter_Chase` and `BS_Camp`: their strings are shared with neighbors in
   the same pool that are not reconstructed yet.
-- `CAIAreaPathFinding::PathDistance`: a near miss (a register for the first node).
 - `ShrinkAreaMesh`: an empty body with a 224-byte frame; the locals behind that frame are unknown.
 - `CCoverpointBehavior::UpdateHeuristicScore`, `StartBehavior`, `GetCapabilities` and
   `ChooseCoverpoint`: near misses left out rather than steered.

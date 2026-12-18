@@ -2907,7 +2907,12 @@
     "ai_AreaPathInit.json",
     "ai_AreaPathFromScript.json",
     "ai_AreaPathPatrol.json",
-    "ai_AreaPathRecover.json"
+    "ai_AreaPathRecover.json",
+    "ai_AreaPathSetup.json",
+    "ai_AreaPathPoint.json",
+    "ai_AreaPathBot.json",
+    "ai_AreaPathRetry.json",
+    "ai_AreaPathGreedy.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

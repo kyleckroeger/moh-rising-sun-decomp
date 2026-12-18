@@ -1,0 +1,40 @@
+{
+  "id": "compare_ai_AreaPathNext",
+  "source": "src/ai/AreaPathNext.cpp",
+  "category": "reconstructed_game",
+  "profile_from": "ai_AreaPathDirect.json",
+  "evidence": "docs/Behaviors.md#area-path-walking",
+  "strip_unused": false,
+  "comparison_functions": [
+    "GetNextNode__C13CAreaPathNodeR6CLine2i"
+  ],
+  "context_units": [],
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800e8a28",
+      "size": 304
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a41ec",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "GetNextNode__C13CAreaPathNodeR6CLine2i",
+      "address": "0x800e8a28",
+      "size": 304,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_pAreaVertices": "0x802c3470",
+    "Intersect__C6CLine2RC6CLine2fP8CVector2": "0x8007c21c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AreaPathNode.cpp",
+  "original_file_index": 1056
+}

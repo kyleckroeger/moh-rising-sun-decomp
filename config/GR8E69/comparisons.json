@@ -249,6 +249,10 @@
     "comparisons/feng_copy_bounded.json",
     "comparisons/soundman_entries.json",
     "comparisons/script_alarm_occupy.json",
-    "comparisons/ai_AreaPathSearch.json"
+    "comparisons/ai_AreaPathSearch.json",
+    "comparisons/ai_AreaPathUpdate.json",
+    "comparisons/ai_AreaPathNext.json",
+    "comparisons/ai_AreaPathEdge.json",
+    "comparisons/ai_AreaPathDistance.json"
   ]
 }
