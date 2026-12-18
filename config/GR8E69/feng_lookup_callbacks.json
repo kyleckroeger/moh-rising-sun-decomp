@@ -1,0 +1,69 @@
+{
+  "id": "feng_lookup_callbacks",
+  "source": "src/frontend/feng_lookup_callbacks.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x802785bc",
+      "size": 280
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._18PackageInitStateCB",
+      "address": "0x802785bc",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "_._12FEFindByHash",
+      "address": "0x802785f0",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Callback__12FEFindByHashP8FEObject",
+      "address": "0x80278624",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "_._12FEFindByGUID",
+      "address": "0x80278648",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Callback__12FEFindByGUIDP8FEObject",
+      "address": "0x8027867c",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "_._17ResourceConnector",
+      "address": "0x802786a0",
+      "size": 52,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.16FEObjectCallback": "0x802e1120",
+    "__builtin_delete": "0x801a8990"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

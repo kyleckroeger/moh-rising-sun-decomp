@@ -1,0 +1,50 @@
+{
+  "id": "feng_image_dtor",
+  "source": "src/frontend/feng_image_dtor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x802788c8",
+      "size": 48
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.7FEImage",
+      "address": "0x802e13a8",
+      "size": 32,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._7FEImage",
+      "address": "0x802788c8",
+      "size": 48,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "Clone__7FEImageb": "0x802788f8",
+    "__8FEObject": "0x8004ff9c",
+    "__8FEObjectRC8FEObjectb": "0x8005002c",
+    "_._8FEObject": "0x80050280"
+  },
+  "discarded_functions": [
+    "__7FEImageUl",
+    "__7FEImageRC7FEImageb"
+  ],
+  "undefined_in_discarded_code": []
+}

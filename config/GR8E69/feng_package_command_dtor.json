@@ -1,0 +1,48 @@
+{
+  "id": "feng_package_command_dtor",
+  "source": "src/frontend/feng_package_command_dtor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x802784f4",
+      "size": 32
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.16FEPackageCommand",
+      "address": "0x802e1278",
+      "size": 24,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._16FEPackageCommand",
+      "address": "0x802784f4",
+      "size": 32,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_._6FENode": "0x8004969c",
+    "__6FENode": "0x8004966c"
+  },
+  "discarded_functions": [
+    "__16FEPackageCommand"
+  ],
+  "undefined_in_discarded_code": [],
+  "linkonce_destructor": true
+}

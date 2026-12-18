@@ -244,6 +244,8 @@
     "comparisons/ai_SentinelPose.json",
     "comparisons/ai_TransitionCreate.json",
     "comparisons/ai_LinearBlendPose.json",
-    "comparisons/ai_TransitionBlend.json"
+    "comparisons/ai_TransitionBlend.json",
+    "comparisons/eagl_viewport_shape.json",
+    "comparisons/feng_copy_bounded.json"
   ]
 }

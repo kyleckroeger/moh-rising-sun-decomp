@@ -646,10 +646,36 @@ projection and the viewport centre. `EndView` also appears inline in `ReBegin`, 
 gives an inline body, emitted through the same `#pragma interface` and `#pragma implementation`
 arrangement as the render context bases.
 
-Not reconstructed here: `SetShape`, `SetPerspective`, `BeginView`, `ClearViewPort`,
-`SetOrthographicScreenSpace`, `DeleteViewPort` and the file's static initializer.
+`SetShape` and `SetPerspective` are maintained together as a comparison
+with their complete constant pool. The shape stores integer coordinates,
+clips each edge to the context dimensions, and uses the clipped spans to
+derive four side scales. A full-size or zero-area intersection uses unit
+scales. Perspective setup writes both projection views and updates each
+side's tangent and complementary sine. Stack temporaries, instruction
+order and the internal call displacement differ. `SetShape` scores
+80.216350% and `SetPerspective` scores 96.347824% in objdiff. PowerPC fixtures cover
+partially visible, full, empty and fractional rectangles in both projection
+modes, with stubbed context, matrix, trigonometry and GX calls.
+
+`BeginView`, `ClearViewPort`, `DeleteViewPort` and the file's static initializer remain open.
 `SetOrthographicScreenSpace` compiles to the original instructions, but its literals start at an
 address that is not 8-aligned ahead of a double, so it cannot stand as its own section.
+
+## EAGL profiler
+
+Five routines in `profiler_cmn.cpp` cover region insertion and removal,
+the nested profiler constructor, sample updates and the overlay traversal.
+The two 32-entry histories store cycles and a frame-relative value scaled
+by 40. Updates subtract the outgoing samples, record the new ones and
+update running totals. An idle region ages for at most 32 frames.
+The overlay makes three passes, advances by 34 pixels per visible region
+and wraps its highlight against the visible count.
+
+The region and profiler layouts use names inferred from those accesses.
+The font view establishes only the overlay's write at offset 32. The
+PowerPC tests check sample replacement and inactivity saturation.
+The frame timer, individual bar rendering and hardware output remain
+outside that test.
 
 ## Movie player
 

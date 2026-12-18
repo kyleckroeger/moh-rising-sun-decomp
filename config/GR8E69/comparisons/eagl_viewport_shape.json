@@ -1,0 +1,51 @@
+{
+  "id": "compare_eagl_viewport_shape",
+  "source": "src/eagl/eagl_viewport_shape.cpp",
+  "category": "reconstructed_game",
+  "profile_from": "eagl_viewport_getshape.json",
+  "evidence": "docs/Rendering.md#viewport",
+  "strip_unused": false,
+  "comparison_functions": [
+    "SetShape__Q24EAGL8ViewPortffffff",
+    "SetPerspective__Q24EAGL8ViewPortffff"
+  ],
+  "context_units": [],
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801e28d4",
+      "size": 1292
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bd880",
+      "size": 48
+    }
+  ],
+  "functions": [
+    {
+      "name": "SetShape__Q24EAGL8ViewPortffffff",
+      "address": "0x801e28d4",
+      "size": 832,
+      "binding": 1
+    },
+    {
+      "name": "SetPerspective__Q24EAGL8ViewPortffff",
+      "address": "0x801e2c14",
+      "size": 460,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GetProjectionType__CQ24EAGL8ViewPort": "0x801e4150",
+    "C_MTXPerspective": "0x80252e0c",
+    "GXSetProjection": "0x80248a00",
+    "tanf": "0x80270ae4",
+    "atanf": "0x80270630",
+    "sinf": "0x80270a08"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "viewport.cpp",
+  "original_file_index": 2647
+}

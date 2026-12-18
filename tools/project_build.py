@@ -115,6 +115,25 @@ def validate_shared_rodata(unit, section, by_id):
         raise ValueError("Shared read-only pool needs one complete, independent owner")
 
 
+def destructor_section(unit):
+    """SN emits implicit virtual destructors in weak, class-specific code sections."""
+    enabled = unit.get("linkonce_destructor", False)
+    if not isinstance(enabled, bool):
+        raise ValueError("Invalid linkonce destructor option")
+    if not enabled:
+        return None
+    if (unit.get("compiler_family", "ProDG") != "ProDG" or "sda_externals" in unit
+            or len(unit["functions"]) != 1 or not unit["strip_unused"]):
+        raise ValueError("Expected one native SN destructor with unused-code stripping")
+    func = unit["functions"][0]
+    name = func["name"]
+    if (not re.fullmatch(r"_\._[A-Za-z0-9_]+", name) or func["binding"] != 1
+            or not any(s["name"] == ".gnu.linkonce.d._vt." + name[3:]
+                       and s.get("target_name") == ".data" for s in unit["sections"])):
+        raise ValueError("Linkonce destructor requires its class vtable")
+    return ".gnu.linkonce.t." + name
+
+
 def validate_units(original, units):
     """Pin ownership to original symbols and reject duplicate coverage."""
     symbols = list(original.symbols())
@@ -125,6 +144,7 @@ def validate_units(original, units):
     if len(by_id) != len(units):
         raise ValueError("Duplicate unit identifier")
     for unit in units:
+        destructor_section(unit)
         file_index = unit.get("original_file_index")
         if file_index is not None:
             if (not isinstance(file_index, int) or not 0 <= file_index < len(symbols)
@@ -211,19 +231,39 @@ def validate_object(obj, unit):
     if len(functions) != len(expected) or {s["name"] for s in functions} != expected:
         raise ValueError("Unexpected compiler function set")
     output = {s["name"]: s for s in allocated(obj)}
-    if len(output) != len(allocated(obj)) or set(output) != {s["name"] for s in unit["sections"]}:
+    expected_sections = {s["name"] for s in unit["sections"]}
+    weak = destructor_section(unit)
+    if weak:
+        expected_sections.add(weak)
+        if not unit["discarded_functions"]:
+            expected_sections.remove(".text")
+    if len(output) != len(allocated(obj)) or set(output) != expected_sections:
         raise ValueError("Unexpected allocated compiler output")
-    text = output[".text"]
-    if text["flags"] != 6 or text["type"] != 1 or text["address"] != 0:
+    ordinary = functions
+    if weak:
+        section = output[weak]
+        func = unit["functions"][0]
+        body = [f for f in functions if f["section"] == section["index"]]
+        if (section["type"] != 1 or section["flags"] != 6 or section["address"] != 0
+                or section["size"] != func["size"] or len(body) != 1
+                or body[0]["name"] != func["name"] or body[0]["binding"] != 2
+                or body[0]["address"] != 0 or body[0]["size"] != section["size"]
+                or func["name"] in unit["discarded_functions"]):
+            raise ValueError("Expected one complete weak destructor in its own section")
+        ordinary = [f for f in functions if f["section"] != section["index"]]
+    text = output.get(".text")
+    if text and (text["flags"] != 6 or text["type"] != 1 or text["address"] != 0):
         raise ValueError("Unexpected compiler text")
     cursor = 0
-    for f in sorted(functions, key=lambda s: s["address"]):
-        if f["section"] != text["index"] or f["address"] != cursor or f["size"] <= 0:
+    for f in sorted(ordinary, key=lambda s: s["address"]):
+        if not text or f["section"] != text["index"] or f["address"] != cursor or f["size"] <= 0:
             raise ValueError("Unaccounted compiler code")
         cursor += f["size"]
-    if cursor != text["size"]:
+    if text and cursor != text["size"]:
         raise ValueError("Unaccounted compiler text bytes")
     for section in unit["sections"]:
+        if weak and section["name"] == ".text":
+            continue  # The only retained input is the complete destructor checked above.
         actual = output[section["name"]]
         if actual["type"] != section.get("type", 1) or (section["name"] != ".text" and actual["size"] != section["size"]):
             raise ValueError("Compiler data layout differs from manifest")
@@ -259,7 +299,7 @@ def validate_object(obj, unit):
             if info & 255 == 109 and not symbol["section"]:
                 small_externals.add(symbol["name"])
             if symbol["name"] in absent:
-                if section["info"] != text["index"] or not any(
+                if not text or section["info"] != text["index"] or not any(
                         f["address"] <= location < f["address"] + f["size"] for f in discarded):
                     raise ValueError("Retained code or data references an absent dependency")
     if small_externals != set(unit.get("sda_externals", [])):
@@ -441,7 +481,12 @@ def compile_unit(unit, original, tools, compilers, work, *, comparison=False):
     if use_small_data:
         script = sdk_link_script(unit, obj, original, tools, work, execute)
     else:
-        script = "SECTIONS {\n" + "".join(f"{s['name']} {s['address']} : {{ *({s['name']}) }}\n" for s in unit["sections"])
+        weak = destructor_section(unit)
+        script = "SECTIONS {\n"
+        for section in unit["sections"]:
+            name = section["name"]
+            inputs = f"*({weak}) *(.text)" if weak and name == ".text" else f"*({name})"
+            script += f"{name} {section['address']} : {{ {inputs} }}\n"
         script += "".join(f"{name} = {address};\n" for name, address in unit["externals"].items()) + "}\n"
     (work / "source.ld").write_text(script)
     strip_args = ["--strip-unused"] + [arg for f in unit["functions"] if f["binding"]

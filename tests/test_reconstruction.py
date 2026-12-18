@@ -34,10 +34,10 @@ class SourceVerification(unittest.TestCase):
         for unit in self.units:
             verify_unit(self.original, Elf32(self.linked(unit['id'])), unit)
         result = progress(self.original, self.units, self.project)
-        self.assertEqual(result['matching_code_bytes'], 1421440)
+        self.assertEqual(result['matching_code_bytes'], 1426072)
         self.assertEqual(result['total_executable_code_bytes'], 2492032)
         self.assertGreaterEqual(result['percent'], 25)
-        self.assertEqual(result['categories']['reconstructed_game'], 1028324)
+        self.assertEqual(result['categories']['reconstructed_game'], 1032956)
         self.assertEqual(result['categories']['restored_library'], 393116)
 
     def test_private_ppp_entry_point_requires_its_function_symbol(self):
@@ -133,6 +133,35 @@ class SourceVerification(unittest.TestCase):
                 if cstring(strings, string_offset) == name:
                     return offset
         self.fail(f'Symbol not found: {name}')
+
+    def test_native_destructor_needs_its_own_weak_code_and_class_table(self):
+        units = [u for u in self.units if u.get('linkonce_destructor')]
+        self.assertIn('feng_group_dtor', {u['id'] for u in units})
+        for unit in units:
+            obj = (self.build / 'units' / unit['id'] / 'compiled.o').read_bytes()
+            validate_object(Elf32(obj), unit)
+            name = unit['functions'][0]['name']
+            offset = self.symbol_offset(obj, name)
+            for mutation in ('binding', 'offset', 'size', 'extra_body', 'class', 'option'):
+                with self.subTest(unit=unit['id'], mutation=mutation):
+                    damaged = bytearray(obj)
+                    candidate = copy.deepcopy(unit)
+                    if mutation == 'binding':
+                        damaged[offset + 12] = 0x12  # STB_GLOBAL, STT_FUNC
+                    elif mutation == 'offset':
+                        struct.pack_into('>I', damaged, offset + 4, 4)
+                    elif mutation == 'size':
+                        struct.pack_into('>I', damaged, offset + 8, unit['functions'][0]['size'] - 4)
+                    elif mutation == 'extra_body':
+                        other = self.symbol_offset(damaged, unit['discarded_functions'][0])
+                        damaged[other + 14:other + 16] = damaged[offset + 14:offset + 16]
+                    elif mutation == 'class':
+                        table = next(s for s in candidate['sections'] if s['name'].startswith('.gnu.linkonce.d.'))
+                        table['name'] += 'Other'
+                    else:
+                        del candidate['linkonce_destructor']
+                    with self.assertRaises(ValueError):
+                        validate_object(Elf32(damaged), candidate)
 
     def test_bss_object_size_change_rejected(self):
         damaged = bytearray(self.linked('OSThread'))

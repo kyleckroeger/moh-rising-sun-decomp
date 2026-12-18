@@ -114,6 +114,43 @@ Not yet exact: `Close` (FEObject.cpp, a float range test), `GetStringLength` (re
 `ShellManager::RenderObjectList`, `RecallPackageMarker`, `RecordPackageMarker` and the
 `PackageHandler` object-list index functions.
 
+### List and object lifetimes
+
+The contiguous function range from `0x80277fb8` through `0x80278d63` has
+41 verified bodies. These include the list operations, callback searches,
+pool cleanup, clones, assignment operators and the four-pass depth sort.
+This is an address range in the final image. Header boundaries here let
+the compiler emit individual inline bodies and make no claim about original
+translation units.
+
+- `FEObjectSorter<1024>::SortObjects` visits bytes 3, 2, 1 and 0 of each
+  stored depth word. Each counting pass walks the input in order. Equal keys
+  retain insertion order. It sorts unsigned bit patterns, including the sign
+  bit, and trusts the caller's count.
+- A pool unlinks all free entries before the list and embedded array are
+  destroyed. The three explicit instantiations have 256 key nodes, 64 message
+  responses and 32 scripts. A reference list purges only when it owns its
+  nodes. Hash and GUID callbacks stop on the first matching object.
+- The image clone and cleanup paths establish the intermediate `FEImage`
+  table for both `FEAnimImage` and `FEColoredImage`. The copy constructor
+  copies the word at `+0x58` before the final object is returned. The colored
+  image data initializer uses zero vectors, an identity quaternion and four
+  zero texture coordinates. Four empty constructor iterations suggest corner
+  colors. Their type and the complete allocation size remain inferred.
+- The native compiler supplies six implicit destructor bodies in their own
+  [linkonce sections](Progress.md#native-sn-destructor-sections). Other inline
+  definitions remain available to their callers while dedicated units emit
+  the copies found in the image. Only complete named functions count.
+
+The preceding bounded `CopyString<short>` is a separate comparison. It
+reserves room for a terminator when the capacity is nonzero, including
+when the input pointer is null. The halfword load and loop tests differ.
+The bounded copy scores 42.160000% in objdiff.
+The original and compiled PowerPC fixtures exercise null pointers,
+truncation and high-bit characters. The fixtures also check stable depth
+order, group cleanup and all 256 key-node destructor calls with stubbed
+external methods.
+
 ### FELocalizer
 
 `FELocalizer` and `FELocalString` hold localized strings as a table of 28-byte records keyed by the upper-case

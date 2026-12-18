@@ -22,14 +22,7 @@ class FEMessageNode : public FEMinNode {
 };
 
 // A queued package operation; the type values are observed in the Queue methods.
-class FEPackageCommand : public FENode {
-  public:
-    int type;              // +0x14
-    unsigned long mask;    // +0x18
-    FEPackage *package;    // +0x1c
-    FEPackageCommand() {}
-    virtual ~FEPackageCommand();
-};
+#include "FEPackageCommand.h"
 
 // Object types by hash, built by Startup.
 class FETypeLib {

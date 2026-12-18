@@ -1,0 +1,51 @@
+{
+  "id": "feng_group_clone_purge",
+  "source": "src/frontend/feng_group_clone_purge.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80278054",
+      "size": 168
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80297390",
+      "size": 28
+    }
+  ],
+  "functions": [
+    {
+      "name": "Clone__7FEGroupb",
+      "address": "0x80278054",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "Purge__9FEMinList",
+      "address": "0x802780a4",
+      "size": 88,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "DWI_alloc": "0x801a8670",
+    "__7FEGroupRC7FEGroupbT2": "0x80047a7c",
+    "RemHead__9FEMinList": "0x80049878"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

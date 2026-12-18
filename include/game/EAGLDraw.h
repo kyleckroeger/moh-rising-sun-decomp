@@ -83,7 +83,9 @@ public:
     GeoPrimState state;
     unsigned char unknownTail[16]; // Remaining storage from deleting destructor.
 
+    static void* operator new(unsigned int n) { return EAGLInternal::EAGLMalloc(n, 0); }
     DrawGouraud();
+    void Init();
     ~DrawGouraud();
     static void operator delete(void* p, unsigned int n) { EAGLInternal::EAGLFree(p, n); }
     void Begin(PrimitiveType);

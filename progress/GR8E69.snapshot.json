@@ -603,6 +603,10 @@
       "src/eagl/eagl_msh_texture2lightmap_render.cpp": "40430395cea1b4950f490c18dab16b1090d36cca67f8b2860e142b310b6db09b",
       "src/eagl/eagl_platform_state_strings.cpp": "968c7b054441dea63a97b29d5526a27e2bc0d580ffc51412dadf5e435e915621",
       "src/eagl/eagl_playerskin_render.cpp": "25d8f54c086cff33a305f74be44f39f6caadda5a79cff45fa066b2abf3e97304",
+      "src/eagl/eagl_profiler_ctor.cpp": "6abbac4b87b248c1a008ef109a475be389e653baad52023e7c0f9ae7d5ad6f62",
+      "src/eagl/eagl_profiler_draw.cpp": "ae37e76e153b172d8ee2d24f94a0caa7bbddba10907f8ef25f93128ea51a8233",
+      "src/eagl/eagl_profiler_list.cpp": "0407e53909de3e62a3bd88a77c9656ac833a5ac6661d4ab39115f4717aaf0620",
+      "src/eagl/eagl_profiler_update.cpp": "5de7762ee1d7b1201765969bf076e9a7693155ae7884791a5d272cf8a9aaf195",
       "src/eagl/eagl_property_end.cpp": "3b5e03274e9743d6599ef735619a3dd7bf9045fcbe727514635fcb9a433392fa",
       "src/eagl/eagl_property_max.cpp": "9027624d434590d20238f80f28f05a29a95126569842c03edb6d6ef85cfe5326",
       "src/eagl/eagl_property_skip.cpp": "6fcf24640732bba1246cef05f9c26e399f19a047be6295d721f0316d70be0167",
@@ -693,6 +697,7 @@
       "src/eagl/eagl_viewport_extension.cpp": "3724800b5f8d9fb624da9298374493876064cc313ffb07610d0b8fedf306bedd",
       "src/eagl/eagl_viewport_getshape.cpp": "30455b21bfb8c08ffa3645f3342a842e8a65b5ff3dbe0929dddf6bd0f87c471f",
       "src/eagl/eagl_viewport_setview.cpp": "6ea612362db91c54b806b2b718811ce25042e652e1535cca96a31af2271a1efa",
+      "src/eagl/eagl_viewport_shape.cpp": "de1f3e3b58704b233a5286764116fe0ac0e41620a43bce45077690351c6ab519",
       "src/eagl/eagl_viewport_sphere_private.cpp": "7a06534c5b9e58c4c7631108ddf9e54afe9207d39912bd951545f0d0835b69db",
       "src/eagl/tevstage.cpp": "be6a22657597c84c148c7e39de71003fa36d9ba3549ab7370106c8f86e9e51c8",
       "src/eagl_anim/AnimBank.cpp": "03ec555fbdd7414c92ac3fb39c5ea0d3107108e95e2c976533b1ad35126db716",
@@ -958,12 +963,44 @@
       "src/frontend/felocalizer_strings.cpp": "4acd3b0bcebfabd49ca8741822c3084c77625a622a1d7f8176c65259b54dd2f2",
       "src/frontend/felocalizer_widetoescape.cpp": "924aabe12fba69213f46f877d2709f56dd37b88b9d6449b10f35946f89ebeb67",
       "src/frontend/femessageresponse.cpp": "8383de6e6ca5707957b27223878c529b4e430c5d2663e4707217fb73176070cd",
+      "src/frontend/feng_anim_image_clone.cpp": "cd13565a13c43492ba8412290d46e2c71479fb8aea5a9b48c4516432b7e449de",
+      "src/frontend/feng_anim_image_dtor.cpp": "71992f7ae955d68b83ee8fb06d1e29ddd7c950c09f20acdf56e081674792e774",
+      "src/frontend/feng_colored_image_clone.cpp": "f3f87df05902e9aab92552c8647a37e50da8bf259c64c0d773c98e3e796081c1",
+      "src/frontend/feng_colored_image_data.cpp": "ae282ede1b4bd1a23564c88dda421923ca82e78fc6ebb7b67f43fac8cc6752b2",
+      "src/frontend/feng_colored_image_dtor.cpp": "c6e1db89c08ddf2a6357581352f979df7190e2e524b408a931e973735aff121a",
+      "src/frontend/feng_copy_bounded.cpp": "490be6a785e0cf9cecf5a85ea1ccc51f93f7c1087885c9472900fa34219ae6d8",
+      "src/frontend/feng_field_node_dtor.cpp": "351d76e77f0eed4e477c2f114e146fa8cb51ec9bc5f9cc551e7b83a105044051",
+      "src/frontend/feng_group_clone_purge.cpp": "ee112cdaa983e5b0273a0c5f001c4c325782f6bb588c05c39ae055f5d9a3cf55",
+      "src/frontend/feng_group_dtor.cpp": "09bc41d46fa1b940ca1146e098715d8bab9f14e7504e0477717bac30495cffb6",
+      "src/frontend/feng_image_clone.cpp": "1de47c5f401562d9ad9a5fc38847d28e6a0a818354af14952b59127f59b372ad",
+      "src/frontend/feng_image_dtor.cpp": "b36365271d9b60fb3fe01e39b0804ade9cd6c8587ce7afa9a39ea4d081e08597",
       "src/frontend/feng_interp_dispatch.cpp": "16e15e4c053bee683a4ca569273cd963fa55911a835fd47362089030ae1591a7",
       "src/frontend/feng_interp_linear_wrapper.cpp": "ef3be9e3bb40da86bb03de4d2a326c829480b4eeb907c50e52acf27fdf94f70a",
       "src/frontend/feng_interp_none.cpp": "b92bc11a9082815aa110b8342084e8c432f36e7f0ae87c57f5d7516677d0909e",
+      "src/frontend/feng_key_node_dtor.cpp": "9a9860a3ae0434e2c88afd46080e2347916afbdece563bfa6a831ccea854ab2c",
+      "src/frontend/feng_key_pool_dtor.cpp": "d43ca5181cd7cdb087e0c2a0da31131b5206eb6e0518bfb5599048a1955040ed",
       "src/frontend/feng_lerp_color.cpp": "337b72557f87028559c575b8d342689eaf13439a10e173eebbb719ae10bc52cf",
       "src/frontend/feng_lerp_values.cpp": "fe9e89d03b0be79ad5f4e1a19c98f8ddfe77591b80155c3b5631d12966771448",
+      "src/frontend/feng_list_dtor.cpp": "29441a4a016f7839b5369af6b24e7ca0d502de3d3242beea47b6ab3fda5b757e",
+      "src/frontend/feng_lookup_callbacks.cpp": "bda0e272867708ab430738fd9e2cc825276492a25c74181f1b634478bf7842f8",
       "src/frontend/feng_matrix.cpp": "25f3bd00a24ed78d9fd23fc746f0506787f49701575531c629017283cca0109f",
+      "src/frontend/feng_message_node_dtor.cpp": "44134a1337bc221db455e11bdb527ebe84e9ad06db55e93198fec734a7c48876",
+      "src/frontend/feng_min_list_dtor.cpp": "7bd1928105d9af8e96bc86c97c689714433bfa3d56e3203919ba27338a3916ff",
+      "src/frontend/feng_min_node_dtor.cpp": "41baf763f649f5b1b51cf97ad372c2b4a42c5e86c5470cb1f1cc3203ff45e106",
+      "src/frontend/feng_object_sort.cpp": "6bbe2b1bfe5dc81a1e2a02d7b2f6c41c29da7702dc3512ad32365f8673eb1336",
+      "src/frontend/feng_package_command_dtor.cpp": "84ce911480b322edcb8bef66c6a17b70314991c16457e3089eb5fa50b03cc38f",
+      "src/frontend/feng_ref_head.cpp": "0061238024ddee15fb10db6edc0aca483bcbdc150fd40360d527540472f4ed59",
+      "src/frontend/feng_ref_list_dtor.cpp": "369c7c3ce3b3364ab0b86b8f93f594e07329fe5a6e70a6a0392edb236e31c54d",
+      "src/frontend/feng_ref_purge.cpp": "095656de60c56fa3c9d6016d9270cd451592968d23a99981fd98ec9a3fe0b1ce",
+      "src/frontend/feng_response_pool_dtor.cpp": "a2193fc58eaaac6e44865f0bf894d141d93d6ecf6fda7a57eb850b189e5209da",
+      "src/frontend/feng_script_pool_dtor.cpp": "b2b4a2b1be6c43f2a6bf08ce701a15752dcbcf8cf98c3e6a30af220833c42502",
+      "src/frontend/feng_simple_image_clone.cpp": "e0d0ad76bfc9cc7427fbf4ac1f2eabd5cc2eb34afe441bdec6ff8f30062f436e",
+      "src/frontend/feng_slot_node_dtor.cpp": "8e155bd891ac1bd218a2eb6b6341bb94aceae2a535c7bf6f7b54c209dc163dca",
+      "src/frontend/feng_slot_pool_dtor.cpp": "7ebc5586ce1b8cebce371f14c3d2b6cc4574d45df046b3cf311c66c5a5999c7e",
+      "src/frontend/feng_string_movie_clone.cpp": "73696b926fe191db80db64d4e6009494bb6d2f6d8626eb9167800505d3a4c9e9",
+      "src/frontend/feng_type_node_dtor.cpp": "b8371630ede7c68e1551f8a4b1e5dc1a7b967bbce2a1ec4e165348c48bac3742",
+      "src/frontend/feng_vector2_assign.cpp": "7998691d51cb41b36304723802740f6ea3fa455b910a42c9f2f23885c4dcc303",
+      "src/frontend/feng_vector3_assign.cpp": "0909aac293e6387035c06f0a3e2ff7ec7db7295e45312809693bfbacc09c6656",
       "src/frontend/fengine_addtoidlelist.cpp": "79853aec42c20268dd2b09ca07ad06ab00180016046f55219a96e8edb270e31f",
       "src/frontend/fengine_checkmoviedemoscreen.cpp": "aa105cd84f3b85923003f77af7368683c015e32771c149061a3aabb6f5f62893",
       "src/frontend/fengine_clearpackagemarkers.cpp": "c53ffb148f7e384281510157164b9264b6f863c833dab85e4a2aafd7caded283",
@@ -3367,7 +3404,7 @@
       "include/game/EAGLAnim/Skeleton.h": "a73072e2401e9734284b148eaceca34f9aebd042c70e1418105fa43b3a9cf331",
       "include/game/EAGLAnim/StatelessF3.h": "c7ac057730a10534318b361af764ba4476dac16761a8ef97c84a4842316b8de9",
       "include/game/EAGLAnim/StatelessQ.h": "018b60a42ddab1b411d6db5317635855e53dda80ca4e2c7eb6bd578c077731db",
-      "include/game/EAGLDraw.h": "48911c0b67bdb3ad0ab5544739e3e3807164ab31a7ffcb0ff0cc86bf2400a10d",
+      "include/game/EAGLDraw.h": "18b4e2a1bea981987c1c4bbff968c3284cf472e08bc2ed89782ac7f3840e05f2",
       "include/game/EAGLDrawAllocation.h": "35a1ca7fba56074426ece045ff049270de38d881e6e0fc218d8c137c7db03ca8",
       "include/game/EAGLDrawEdit.h": "0c541f3757aea0aa2fec7128f4dce35584b7c1f73e556e16a95d657dd7e15b9b",
       "include/game/EAGLDrawInline.h": "44ad0b09828533de8a9121e9871ec31f30e4257c59fc93fa97f73ff7594bdab8",
@@ -3381,37 +3418,55 @@
       "include/game/EAGLMaterialLighting.h": "fe99d16184831d1665eaa33a89560b87cc1df400656debd67095f3e5674afee5",
       "include/game/EAGLMemory.h": "fdcff73217acecdec07803345a7061df61db8cc6c38544980856ef539ddc7bbf",
       "include/game/EAGLPointLighting.h": "c254d4979967f2ff6d9ad89818bb27f5ccaa2cfddd55e1a80025fe40017f9c2d",
+      "include/game/EAGLProfiler.h": "e515a847ac0b13c936c10037b51d2491115e27081f1dc918713ae636f228244c",
       "include/game/EAGLPropertyParser.h": "71dc0d4dda9bf9df333fbd5172293805881c33b453b5de6f4e89e8f9b623c5b6",
       "include/game/EAGLRenderContext.h": "3651ddeb4450fdc164b5dd4215b6936c56b298d3762ebd716c9fcc5eaf4edc5d",
       "include/game/EAGLRenderContextExtensionBase.h": "f8814016d9be48284664c33390a9438076126ff0dd3ac1f1cdc9f353f2b37dd3",
       "include/game/EAGLRenderContextPrivateBase.h": "c2f43c1ffe271d4e1167aaaf8ffd998847975df7323053d8b4a07b2d1caae3e4",
       "include/game/EAGLTransform.h": "c8b8d8e4397d16d893d6b080bfa5a7a1a9e4fd35bd0d98096d75f3d00e64d433",
-      "include/game/EAGLViewPort.h": "696db5236385f6c780a7eaf83a79a088ab55672ebedbaca22f3cdfa84f9bab91",
+      "include/game/EAGLViewPort.h": "134b2692df77b2a8a8d8ca0dd013b1116fa28e9736b468df46d4b5747af1e28d",
       "include/game/EffectAttachment.h": "30574be8b8a28c86c16474838c22f3a8629286b36005c76ff7563aafc04a4da9",
       "include/game/Endian.h": "ce180640ba207afccdaadf69bb105f29e3c517c681ae8ad41fd06edbb3b9b4c3",
+      "include/game/FEAnimImage.h": "995780b17bab021307212e675bc59cd9c010842963b3926b5c44d8109cf9408d",
       "include/game/FEColor.h": "a1a18212007e2464cba278f1584f6441734f22114688f0a7c811db983ca76217",
+      "include/game/FEColoredImage.h": "12eff7cd75ca0023e08631fb82be2d420b1fcbc5ab06093750c87924ad68a969",
       "include/game/FEEvent.h": "cd47b3bcd4cae8bcafa4e8c37771c0849105e0896fa94f252ffc6a4e4a9034aa",
+      "include/game/FEFieldNode.h": "f97f30db000fab9f4b2a7d8985f8809d6054a0abf2abe0b54f02877311d3c5e9",
+      "include/game/FEGroup.h": "b4ed97219320addba9c139ff4cc23fdef22bfa78f4468ba2517ae2ec72221b5e",
       "include/game/FEHash.h": "5d2777480e94ab65796f9850193722c7585a884299d6b68b610c5b3ce6a08757",
+      "include/game/FEImage.h": "f0ea0359e3b26581f496423d68fa5bc8bb6ee750b2630edb72dcc5c5e82a1e97",
       "include/game/FEJoyPad.h": "ff29e423bf350e719797d00febdeacb8d423ec5d3ab8474a99c2cf9731d74090",
+      "include/game/FEKeyNodeInline.h": "a4947794e4ccabb114099e5e53e94466a7d841fdb1cc57ddbe5548720c099a89",
       "include/game/FEListBox.h": "307562a22a85c59ebf28aa4318635234061039958ae01b9503c4fbcaee555819",
       "include/game/FEListIndex.h": "e40793f23204f3e9b09ec441fac62ec996abcfe6e5876c013d125670bebba466",
+      "include/game/FEListInline.h": "99785260fbe379328837fd34379a859eda1c72608aa88dc3335ab6cd8a819984",
       "include/game/FELocalizer.h": "895b45a27e3d28595267eb7fe70cd1595edbf0c008e5e945da9bcaefbf061437",
       "include/game/FEMessageResponse.h": "61a8d2f2e476029cde734cf9498ee8748fdcc79963bdfc36ab98a4c84eb7d20c",
+      "include/game/FEMinList.h": "b4e5d01c9d2417ec4f905b574094fc9906e185f2958fe0bdef096fcd3600e56c",
+      "include/game/FEMinNode.h": "7a70e557df49e1479cfe4f0365d82ddff35c376cfd562d0e113041d16d8f2449",
       "include/game/FEMouse.h": "b3d4a71642c24c4576524c066b39a0d50e3537433c51972997178ef5b2104366",
+      "include/game/FEObject.h": "20550266ea5fa35bb089a45dda1a937e7745a6dab6a77234bef8bb719ba26828",
+      "include/game/FEObjectCallbacks.h": "6f5310caefd1e77942059f458e5ff5639fc7d7fd9aa80ed05e411c29c7a8e492",
       "include/game/FEObjectPool.h": "b89812c3ff027e7a3de82fe707e58d4ef1cea3b39f598919dc6bee573580a278",
+      "include/game/FEPackageCommand.h": "ea335c43d81fc9482ea3fb3ae2271e1192c10a43305a5ebad047a33787332675",
       "include/game/FEPackageReader.h": "bfeca7f774687d6181efc7dcd4208abd80e6a31805e51d4f7e4172786c761ada",
-      "include/game/FEScript.h": "baeca724a54c2cb60e27eae87c05a1365c093f584b5fa6c5dc00ed01e397746a",
-      "include/game/FESlotPool.h": "fe27a4a356873ad71d8f66bb85a594ef2170c08f3ce299ea30ed288e398e5bf6",
-      "include/game/FETypeNode.h": "cac18e50613761b549a806bfb9dc52188a52027668a6535e38f2f9bcca2504be",
-      "include/game/FEngElements.h": "6878719a84398da89d2352ec44d1cf01c68d032f0a9a3da43cf21e078761a3aa",
+      "include/game/FEPoolCleanup.h": "5ea65aa1c9bf05eea5b060320f3c20449d491525fb39e9c732bdc23c47cbe8d6",
+      "include/game/FERefHead.h": "e9f77f04f59e5657e1a3432b54db34f0fc6b09136d29fec9deff1268296cd50d",
+      "include/game/FERefList.h": "f23f17c21cca10e52d703bad4a447a33caec31a25da5b97fddfcbb20bbcd2bea",
+      "include/game/FEScript.h": "1f0c61fe2e07f516f23706e5a24cb78523848fad86362d1e36b06c7f3189ceb5",
+      "include/game/FESlotNode.h": "f76e0691a55aa9104e455782e49f3eda8b8bffc2d57d39b5c6e244d602e38d37",
+      "include/game/FESlotPool.h": "c66914c3493ae40d894a51274c384ce78066e596df8cebecabb401565955a108",
+      "include/game/FESlotPoolBase.h": "c1776b1aa90dbcaaf25fa1cbf1c84902d9f4effddefab70dd1a2c8118d612bd9",
+      "include/game/FETypeNode.h": "1f3de95b6713be95928aee6438d5ed34dea3b53ae20ef70c265bbb595c95c908",
+      "include/game/FEngElements.h": "1e93d2819d8f6284256fb6a8241586781bbb59bf4c24ca7a2bb23aedacd2a7b5",
       "include/game/FEngInterpolation.h": "50253895f9edd180ff132246bcc3a7790061c04814f6dd0e31afd6f150ce7c91",
-      "include/game/FEngLists.h": "72babd17139a9d445062e1c803511f61ac9092493426a3bc3afdaf1ca244e89c",
+      "include/game/FEngLists.h": "18197f00b98de26d7ffa4ad3d7ccacd6f7524cb51d31584b94958843e4df9461",
       "include/game/FEngMath.h": "08837dac15d8192b22f01bff9c19f568a120aa78e7e6eaafd779fb08e24f7730",
       "include/game/FEngObjects.h": "74e8cb7dc00d6a2c894bd36cc3750e646fa63c5fb1a6466d2d85ccfce93df419",
       "include/game/FEngQuaternionOps.h": "dae33955e5e357794fa95591d09a6d1b23d93d6bd808936dbb2b2a7c3c06ebd7",
       "include/game/FEngRender.h": "bbf8d26d60232501058aaef691c4ed99c71831a356bdf0922df4bc684739c361",
       "include/game/FEngStrings.h": "a8bf4679bdfe133b206270d72a5732265e99c451687a6497c2d7197afc9bc676",
-      "include/game/FEngine.h": "a3e11233d8a696258789b3d6fbc27902f7a2df2e89e33264cd7dbaddd8aeb341",
+      "include/game/FEngine.h": "31c2e33664a7830b7361360b769605c25132b8e50b17ea30b11ce3f61a2e7103",
       "include/game/Fader.h": "5e6a829b80a545618de960a1fcb77e1c59c1ea1ba2f2e0fee87d54c2e7c73143",
       "include/game/FengImage.h": "2a24d50a5d5e08e5b77a8894c207b164a7a0eac2a536eef5113012d9e0d9cacd",
       "include/game/FengInterface.h": "78199bfee1b2a4cbb9158c9e91944b2c3bb95bfbde76832b524a836c3f463126",
@@ -4229,6 +4284,7 @@
       "config/GR8E69/comparisons/eagl_msh_texture2_lightmap_lit.json": "4a150ca850b23a064de709a87840a2abc959f1c14b7f9f301860b0c476ac8ca9",
       "config/GR8E69/comparisons/eagl_msh_texture2_lit.json": "74362db8006bf221394746fb59d77802bd62530fe7c765e33d6734b2d54b755a",
       "config/GR8E69/comparisons/eagl_textured_begin.json": "2f442d26cf4bca925a44b11cc3873dbd632d97f4a5d27b87ad3f19d00ce7a391",
+      "config/GR8E69/comparisons/eagl_viewport_shape.json": "5be8743b7f9f84e88f1dec4dd18cd4aef2ffee20e9013ac7d8621a008640d7a2",
       "config/GR8E69/comparisons/explosion_height.json": "3dc9e536c4c5b769b5c7fc12dc3b5b925775a864a729abded221f0d58ac55525",
       "config/GR8E69/comparisons/explosion_obstructions.json": "7d9069f85be5c3958650a33e6d204db75a90f9015f923c9474f3f8616ad208f2",
       "config/GR8E69/comparisons/explosion_ray.json": "e57d501be95ac4b5387355dba12a25a96ac55533f14730ee5e961f3e2e486859",
@@ -4257,6 +4313,7 @@
       "config/GR8E69/comparisons/felocale_numbers.json": "fa0c4e89abb09430d5b15429663d210744934680f457755621256779ad29212f",
       "config/GR8E69/comparisons/felocale_read_data.json": "84db184eda1ff382c980223dc39693d733345497bebd90aa0f77528718f35295",
       "config/GR8E69/comparisons/felocale_readstring.json": "42ebdf37deda484fadc4e4e2422641c7472c6f5db8ddd7de6f0281be82649532",
+      "config/GR8E69/comparisons/feng_copy_bounded.json": "6951167eae57c863924124ce3300ffb458c8bcb1f84506c86972a9cbe9ef10ca",
       "config/GR8E69/comparisons/feng_interp_dispatch.json": "cdfacc23eeeb5f409821a1ca52fccd5b4466344f9f1ec2fdb6c8b473ed732830",
       "config/GR8E69/comparisons/feng_interp_none.json": "2e696ce054e87e423995bcf088cabe072b418de27f6adad48dc91af3c5692ab2",
       "config/GR8E69/comparisons/feng_lerp_quaternion.json": "3be83b24854721ac5d1bc57e2d26f4cf5324ea3a55411a9a54c3f430fbcc8f0b",
@@ -4410,7 +4467,7 @@
       "config/GR8E69/comparisons/toilet_find_value.json": "06555063d93d01c8ed9d1190ea86826b06397bb4b3917aa0616512cf68e38798",
       "config/GR8E69/comparisons/toilet_init_repository.json": "5bc629b9128c67002d0ebd266c3a38878f1f166f0b4c92793829294fb2b6b821",
       "config/GR8E69/comparisons/triangle_nearest.json": "1db65edb247e6e751b7dbe2d2e1d1945077ce757d9eaf20f4c8353f3b1eb8c51",
-      "config/GR8E69/comparisons.json": "05ffce1cef9cd85e1e30f10d892d9a94ea011f78d38efd4c1aafb76733bad8d9",
+      "config/GR8E69/comparisons.json": "bcd9254f2c7fdc19506d4f430620d26a21381e883c1d0f9715bd2784e11e0de7",
       "config/GR8E69/compartment_draw_enabled.json": "730b38a0998449f373a9662e21aca81719a2c97d3343655dd4bdbf108cf66b4e",
       "config/GR8E69/compartment_init.json": "c81d407c5a80e7637234adc8c653bb20d536159d7c6b2a164ec1cc43f40f1a7c",
       "config/GR8E69/compartment_instance_loaders.json": "823865f150f0812ae043dcb98a095dea11de008524e96be32931e73f394fa31c",
@@ -4668,6 +4725,10 @@
       "config/GR8E69/eagl_msh_texture2lightmap_render.json": "4bb7f47958bd632271d8036a6c1274197f8e8b035a1bb98358a0696004e3e154",
       "config/GR8E69/eagl_platform_state_strings.json": "4f747362478495c0f08845d7ae27d8c2bbed3ead1c5e4b69ff59d01c4bd60330",
       "config/GR8E69/eagl_playerskin_render.json": "9bcb4c0893ec46d24a353ff1f3b10d5ebdbdee77d820c30cf14fbbbcf4c1feab",
+      "config/GR8E69/eagl_profiler_ctor.json": "a17857d3ae9b82c0d6ace0c8468f28381bea144dd186853b6792cac2c07bea4a",
+      "config/GR8E69/eagl_profiler_draw.json": "fcf0c8751c5a6545d071cc5bd93ca54e819544223d34fc35e58c12936c9f39d7",
+      "config/GR8E69/eagl_profiler_list.json": "cc33a1cc084be2d6534531e95d70b4ac537b0d9cbfe3007b02c4086233ba7cd4",
+      "config/GR8E69/eagl_profiler_update.json": "767488b991df3eb963efe39b8180658345d3faf2d9627a0ddd6f7bd8afa0bb95",
       "config/GR8E69/eagl_property_end.json": "1a38800ff354bcdb33180273453d4e6ac5b85fb61e0664d298eed94fada33d1a",
       "config/GR8E69/eagl_property_max.json": "2944d4849e6f22ed7c88d15bb393475715beec30cc12383881255ffb6f4dc030",
       "config/GR8E69/eagl_property_skip.json": "34bdb5776f91d6a88d575bc5a58dec95eeaa3a3d03a82db32caa70cfbab630be",
@@ -4810,9 +4871,40 @@
       "config/GR8E69/felocalizer_strings.json": "f93a854440911755c215cbf59cd6305d112ce22e55b95110488e07cd97af7239",
       "config/GR8E69/felocalizer_widetoescape.json": "ded3785c1e5b268547c9dacefa7e14a860723fa35d357b664b594723dbb19061",
       "config/GR8E69/femessageresponse.json": "11725a584c60179ec85bcacc3b273562a6c1881e595a38e93a163219cf28bc1c",
+      "config/GR8E69/feng_anim_image_clone.json": "7135736b01576e580d807d5c4c488c99b33ae63b954350b26db10524f4f8ef71",
+      "config/GR8E69/feng_anim_image_dtor.json": "50880636b19921c7d0dd139703d82b811c2aac5ad5afe358710dbe22d9b0022d",
+      "config/GR8E69/feng_colored_image_clone.json": "68a117227f3bd965426c5b577f1e4d03e0308c31801d5bf8da44002ba58a11b6",
+      "config/GR8E69/feng_colored_image_data.json": "d773f447323eb18419cfa2ae011f493762c81d82dff82bd0fb06666504f1b4dc",
+      "config/GR8E69/feng_colored_image_dtor.json": "fa82b419f630708ff649e56ea241f7ce852122cf4f5bc916ee9d564ccf024d3e",
+      "config/GR8E69/feng_field_node_dtor.json": "097a926cf7c4818972d96288c99a716c298650dce0e42e3d7f68c0f2397f7061",
+      "config/GR8E69/feng_group_clone_purge.json": "1fe84e912b24bdea1de8e8e2cc50b4ea9641afa75da52f81d32ab307b3ef8e2c",
+      "config/GR8E69/feng_group_dtor.json": "251e5f3fb21f089907ab69b6f29d8aefaa198cbf929cdb112c5bd7530adecfbd",
+      "config/GR8E69/feng_image_clone.json": "f2b4be9389726f547e45ad14412e12bfee5078981f11665f50b21697691ba579",
+      "config/GR8E69/feng_image_dtor.json": "b03736e9537e098b99588aee60b4f06ec40e927659dfb2c7013b46ba28727856",
       "config/GR8E69/feng_interp_linear_wrapper.json": "5ec10e072286273abfa60de573e7729fdb83729b052307e02c34a758bb7da49d",
+      "config/GR8E69/feng_key_node_dtor.json": "bb63951edb21645c3dcd603395cba4a97fa6eb640b83e39cf57dd7353c927f84",
+      "config/GR8E69/feng_key_pool_dtor.json": "22ef8d40d3e6df3675f0b0f0775904bb1cf61987d5c49683440c97ecd3187fc9",
       "config/GR8E69/feng_lerp_color.json": "fb1499c23bc82d55132e5d366c20266a33474ff06c1cddd96d8ffbece09053fe",
       "config/GR8E69/feng_lerp_values.json": "0325a8d2d4485cfbb6b97920578bc25267145ed6cf1406d7646c443ccbb447f9",
+      "config/GR8E69/feng_list_dtor.json": "3984b660f08adcb9821b48c7c0fdddcf158e210869bfa341749123dde24235ab",
+      "config/GR8E69/feng_lookup_callbacks.json": "97c7a40d077815105164658a00422947c28be71a5d5cd1b8a2af379647eeeed8",
+      "config/GR8E69/feng_message_node_dtor.json": "09549f4c0aec597ba3b5f677a117e3b100ba542c63ed6a5e49ce9567dc0411d3",
+      "config/GR8E69/feng_min_list_dtor.json": "0c998616f7058b686aad1408db6d7b75507b6ebc90bbf38b7b8994db81d81d65",
+      "config/GR8E69/feng_min_node_dtor.json": "6323907b8343f46e6ef0df8d1bbd60c47529c6d9d2035b15f1c54e7e9acbd52e",
+      "config/GR8E69/feng_object_sort.json": "eda2ce7c7e3ed0b31e79fe2e49ae743a06a0189b5a03af9abee83eba68c95cf0",
+      "config/GR8E69/feng_package_command_dtor.json": "46378eae1af45bff82bd6ad7b4d865146378d5ea5ae6db7e9585129ee0b221f8",
+      "config/GR8E69/feng_ref_head.json": "8c1a23c08bf8ce1e1bb9014749b46ff7d661304126e87c6afef81eae8d672927",
+      "config/GR8E69/feng_ref_list_dtor.json": "dabe770caf617fb587fe477519be657776e87a978fe8f52130f2cb6d31a2a687",
+      "config/GR8E69/feng_ref_purge.json": "e2bf61cf04675ef2f9a1f3f55f5f28910b7e36121de21e7250673e5b3c6e5d7d",
+      "config/GR8E69/feng_response_pool_dtor.json": "7ff005f076d1ed7afc316d7ed09fd0f279d15bf550e8f8a645f95b5b97dc9a0c",
+      "config/GR8E69/feng_script_pool_dtor.json": "a53da1cf3af1e00040fed18ef65aac0c70bc400c2aef7237bbc7350b53bd9244",
+      "config/GR8E69/feng_simple_image_clone.json": "ae4f83b4129c636efc652660434091d4363c41c59ecc5a67073ba89adbe15df3",
+      "config/GR8E69/feng_slot_node_dtor.json": "8394521754f218de32ed220f0cc374629473abcf85e1cb91af717f24d1717c15",
+      "config/GR8E69/feng_slot_pool_dtor.json": "7cde2b0eb4916c730dbc085bf67c22fa5777e22f652701c4ec92377e52357f60",
+      "config/GR8E69/feng_string_movie_clone.json": "beb6f8d8014625df9bc372e43ffea14d0a1f0a7b151269f4bfa9ac8bbca5508a",
+      "config/GR8E69/feng_type_node_dtor.json": "92f125c0d14f4acc25c135e40dce0b1639e63df841685b97c807154c25b67eac",
+      "config/GR8E69/feng_vector2_assign.json": "588d57f03ea7ba7765189615dfaa2d8af7fc01828fa8b05eb7d0c7c7310d8cec",
+      "config/GR8E69/feng_vector3_assign.json": "0f5a9c371088237b59eb655bfa5b10cdd77100580b9a34480a52a7b9bb5259f6",
       "config/GR8E69/fengine_addtoidlelist.json": "8ff963f5da0e4b12de907be8324a9e996ae48ab9ef835d0564153919adca2afb",
       "config/GR8E69/fengine_checkmoviedemoscreen.json": "00dd9d9f510e1254018ff2aa1700228b17616db66dc2e37a9cd5dbc252543f9c",
       "config/GR8E69/fengine_clearpackagemarkers.json": "b3b060147b271056c700d7bc87441a26a15aaae2bf71b707fc51916e90340b3c",
@@ -5492,7 +5584,7 @@
       "config/GR8E69/popup_message_dtor.json": "ad615c2d02ccd9d8fdee2dcbab40f5598d04222fc26509841431b89f6c5c011b",
       "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
       "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
-      "config/GR8E69/project.json": "ed8a3be10c48997fac557548bb21ebe169dbad0176b45c09bcba0c09ed9a7b1a",
+      "config/GR8E69/project.json": "c263b3a4de5fa297e49c515ed236849480da5843a773e16ee06f9f701e6bae78",
       "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
       "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
       "config/GR8E69/projectile_collision_id.json": "f5218fa896d09cc78c143f20c86bf74f21af1c0b47093737d74acd284b8c5bf5",
@@ -6768,7 +6860,7 @@
       "tools/formats.py": "3124d742d0518c913dfc575602bba63befbd9e0e78220e5a85059cda277f8f81",
       "tools/import_disc.py": "c4adacc1b86bf05f5fed84a3101c04a6815c5cba449883a9b555114b140b541c",
       "tools/progress_report.py": "87b123d0c84f6d5f224884c09f35cca2a5e3cc5b3d62702bc9661ce4e861a198",
-      "tools/project_build.py": "4fba93df1d93f7e8214b4acf03bc06a95ba908f3f7e3c79c0c2382e8d63ff4f6",
+      "tools/project_build.py": "d650b9d4d301e46dacddcd0109b10c96b2548219fc1da211a0e150e2dd116ddf",
       "tools/reconstruct.py": "ae713fceeb3eef9f113af483ad5e3d5d6f1123fc424d0595099247e3e07a4cf2",
       "tools/sdk_build.py": "8d2dce457fa5de303d9e46e0c4821094065e9814ef3a1e3723d0c0bb618dbce1",
       "tools/setup.py": "18c3852095003a94fdd8c9b154e933fee8c62cb444751900775b4bd4709347f9",
@@ -10995,11 +11087,11 @@
             "fuzzy_match_percent": 82.53237
           }
         ],
-        "object_sha256": "01c55a87bc5d6802c32422e8827d2edd852759e0da3f7d421207aeed479082a2",
-        "linked_sha256": "c44c40a5579b3fcb832c364a13a0958dc2da176582cddea81893357b619dc751",
+        "object_sha256": "d3376d3b72350403ec7e7a1033a2dfa6a23284402789b487e76ffe2302dcb79b",
+        "linked_sha256": "7c28ea777897f7b620f844ea93bdea3ed7ab7a5466c6be3153c89d8b34cef31f",
         "target_object_sha256": "0cf532ff0445d4a9fc5e507ea3456654cb44fb57294eb7f8ee008e75c245be60",
-        "diff_object_sha256": "8315c089240c52b779ba8326ba12cbfc6d558d3c11041796acd6aa4037eb80e4",
-        "diff_sha256": "50c2a1884777b8fe2e34e99af0d9047a6477bd32e279a25177fbdc31dd658c8f"
+        "diff_object_sha256": "deca071a99e8626a54a6f173e8defd4a520774100e8a95958d2d0c461c197001",
+        "diff_sha256": "d9b23b352aa9b33f603ba629b69d8462eab88a80508d2626b734f9d2a2f5e2e9"
       },
       {
         "id": "compare_mc_startup",
@@ -14088,6 +14180,68 @@
         "target_object_sha256": "652268c81347f0c7e76c425cfb5d8c4bb5078b5d5d24009d81211f1427681c1b",
         "diff_object_sha256": "f5e97051e2efc4d7e5c275a73d6ead256e5707f30cfa95d650f297201920af05",
         "diff_sha256": "5ef05a82295c141cfce3f4ea2b0159db29b026d3f43b6a00d0c1f44ca087d9b6"
+      },
+      {
+        "id": "compare_eagl_viewport_shape",
+        "functions": [
+          {
+            "name": "SetShape__Q24EAGL8ViewPortffffff",
+            "address": "0x801e28d4",
+            "size": 832,
+            "binding": 1,
+            "compiled_address": "0x801e28d4",
+            "compiled_size": 792,
+            "target_sha256": "05445577bd814d40ba599873d551aa7b2f1186f46e8c85565d335c9571b75170",
+            "compiled_sha256": "b23d1318322450f18b4886c5ad35f295a68aa40d21020121e5c4a9e582570e06",
+            "differing_bytes": 475,
+            "status": "partial",
+            "objdiff_percent": 80.21635,
+            "fuzzy_match_percent": 80.21635
+          },
+          {
+            "name": "SetPerspective__Q24EAGL8ViewPortffff",
+            "address": "0x801e2c14",
+            "size": 460,
+            "binding": 1,
+            "compiled_address": "0x801e2bec",
+            "compiled_size": 460,
+            "target_sha256": "33ba3a0d5543251ab93cfc2fcdfff597b6f178bffb78d9cc8e9d119001f71d0f",
+            "compiled_sha256": "954852bc12003aee008bcaadb4eecfb7713b05c527d51ced3e730409bc27525d",
+            "differing_bytes": 38,
+            "status": "partial",
+            "objdiff_percent": 96.347824,
+            "fuzzy_match_percent": 96.347824
+          }
+        ],
+        "object_sha256": "086a9096064d82e643f0f01ec67f31b85cee0d0ed0b553563cf16ac66b1f76dd",
+        "linked_sha256": "48586cff5ee40c4748b78bff79cf1a1622edd4bd307cbb9fa2bcdb4c44381cf5",
+        "target_object_sha256": "6f7c0dd04322e89a9cf2967651a962302aa3fd295e3e27eb22b93e3a02b1047b",
+        "diff_object_sha256": "da02c5ed0b045b55978e55816952c5932b2c1337ed454370a105c66a059b7e75",
+        "diff_sha256": "85d1a575d3900b5c77d05c54da479122bb38975a241222e69062c723e34f7603"
+      },
+      {
+        "id": "compare_feng_copy_bounded",
+        "functions": [
+          {
+            "name": "CopyString__H1Zs_PsPCX01Ul_v",
+            "address": "0x80277f54",
+            "size": 100,
+            "binding": 1,
+            "compiled_address": "0x80277f54",
+            "compiled_size": 96,
+            "target_sha256": "69a9237320c3f1e84ae99515f911a0a0435a8edfb2e42718c053ee313a351db8",
+            "compiled_sha256": "e60bb7db958ac44a4a1a9169a0dd47efe9a95e6f4490900eae82e69cc58cd659",
+            "differing_bytes": 49,
+            "status": "partial",
+            "objdiff_percent": 42.16,
+            "fuzzy_match_percent": 42.16
+          }
+        ],
+        "object_sha256": "680f5d9f4eb6a4d22c770256eb89aa8bacd25b912a31eb1a06a56f6cbf41fb4a",
+        "linked_sha256": "f11a8782284212bb86696b38c5c362ef4d26619885049fe14fea3663b9d62938",
+        "target_object_sha256": "2de0ce647b42b6fba7e06e05df9a70e00809644afb356eccf76b44e712e245cf",
+        "diff_object_sha256": "5b419cd642ed895529242e48018e7a41ea2b86bea04e85f5d68f1cad9970c4b8",
+        "diff_sha256": "5af3242e99f48737aa3b95cd889fbd433ace6bc16ad673fb7af15c641b512bc9"
       }
     ]
   },
@@ -14097,14 +14251,14 @@
   "dol_sha1": "6abed07aefb9be8cb2cd3c4e0fa53a1fde8db04d",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1421440,
+    "matching_code_bytes": 1426072,
     "total_executable_code_bytes": 2492032,
-    "percent": 57.03939596281268,
+    "percent": 57.225268375365964,
     "categories": {
-      "reconstructed_game": 1028324,
+      "reconstructed_game": 1032956,
       "restored_library": 393116
     },
-    "matching_functions": 7547
+    "matching_functions": 7593
   },
   "input_sha256": {
     "config/GR8E69/AX.json": "24ff5b9f21cad950ae286f1789b084b0c66a95faa490b40bcf692a96c0f4328b",
@@ -14641,6 +14795,7 @@
     "config/GR8E69/comparisons/eagl_msh_texture2_lightmap_lit.json": "4a150ca850b23a064de709a87840a2abc959f1c14b7f9f301860b0c476ac8ca9",
     "config/GR8E69/comparisons/eagl_msh_texture2_lit.json": "74362db8006bf221394746fb59d77802bd62530fe7c765e33d6734b2d54b755a",
     "config/GR8E69/comparisons/eagl_textured_begin.json": "2f442d26cf4bca925a44b11cc3873dbd632d97f4a5d27b87ad3f19d00ce7a391",
+    "config/GR8E69/comparisons/eagl_viewport_shape.json": "5be8743b7f9f84e88f1dec4dd18cd4aef2ffee20e9013ac7d8621a008640d7a2",
     "config/GR8E69/comparisons/explosion_height.json": "3dc9e536c4c5b769b5c7fc12dc3b5b925775a864a729abded221f0d58ac55525",
     "config/GR8E69/comparisons/explosion_obstructions.json": "7d9069f85be5c3958650a33e6d204db75a90f9015f923c9474f3f8616ad208f2",
     "config/GR8E69/comparisons/explosion_ray.json": "e57d501be95ac4b5387355dba12a25a96ac55533f14730ee5e961f3e2e486859",
@@ -14669,6 +14824,7 @@
     "config/GR8E69/comparisons/felocale_numbers.json": "fa0c4e89abb09430d5b15429663d210744934680f457755621256779ad29212f",
     "config/GR8E69/comparisons/felocale_read_data.json": "84db184eda1ff382c980223dc39693d733345497bebd90aa0f77528718f35295",
     "config/GR8E69/comparisons/felocale_readstring.json": "42ebdf37deda484fadc4e4e2422641c7472c6f5db8ddd7de6f0281be82649532",
+    "config/GR8E69/comparisons/feng_copy_bounded.json": "6951167eae57c863924124ce3300ffb458c8bcb1f84506c86972a9cbe9ef10ca",
     "config/GR8E69/comparisons/feng_interp_dispatch.json": "cdfacc23eeeb5f409821a1ca52fccd5b4466344f9f1ec2fdb6c8b473ed732830",
     "config/GR8E69/comparisons/feng_interp_none.json": "2e696ce054e87e423995bcf088cabe072b418de27f6adad48dc91af3c5692ab2",
     "config/GR8E69/comparisons/feng_lerp_quaternion.json": "3be83b24854721ac5d1bc57e2d26f4cf5324ea3a55411a9a54c3f430fbcc8f0b",
@@ -14822,7 +14978,7 @@
     "config/GR8E69/comparisons/toilet_find_value.json": "06555063d93d01c8ed9d1190ea86826b06397bb4b3917aa0616512cf68e38798",
     "config/GR8E69/comparisons/toilet_init_repository.json": "5bc629b9128c67002d0ebd266c3a38878f1f166f0b4c92793829294fb2b6b821",
     "config/GR8E69/comparisons/triangle_nearest.json": "1db65edb247e6e751b7dbe2d2e1d1945077ce757d9eaf20f4c8353f3b1eb8c51",
-    "config/GR8E69/comparisons.json": "05ffce1cef9cd85e1e30f10d892d9a94ea011f78d38efd4c1aafb76733bad8d9",
+    "config/GR8E69/comparisons.json": "bcd9254f2c7fdc19506d4f430620d26a21381e883c1d0f9715bd2784e11e0de7",
     "config/GR8E69/compartment_draw_enabled.json": "730b38a0998449f373a9662e21aca81719a2c97d3343655dd4bdbf108cf66b4e",
     "config/GR8E69/compartment_init.json": "c81d407c5a80e7637234adc8c653bb20d536159d7c6b2a164ec1cc43f40f1a7c",
     "config/GR8E69/compartment_instance_loaders.json": "823865f150f0812ae043dcb98a095dea11de008524e96be32931e73f394fa31c",
@@ -15080,6 +15236,10 @@
     "config/GR8E69/eagl_msh_texture2lightmap_render.json": "4bb7f47958bd632271d8036a6c1274197f8e8b035a1bb98358a0696004e3e154",
     "config/GR8E69/eagl_platform_state_strings.json": "4f747362478495c0f08845d7ae27d8c2bbed3ead1c5e4b69ff59d01c4bd60330",
     "config/GR8E69/eagl_playerskin_render.json": "9bcb4c0893ec46d24a353ff1f3b10d5ebdbdee77d820c30cf14fbbbcf4c1feab",
+    "config/GR8E69/eagl_profiler_ctor.json": "a17857d3ae9b82c0d6ace0c8468f28381bea144dd186853b6792cac2c07bea4a",
+    "config/GR8E69/eagl_profiler_draw.json": "fcf0c8751c5a6545d071cc5bd93ca54e819544223d34fc35e58c12936c9f39d7",
+    "config/GR8E69/eagl_profiler_list.json": "cc33a1cc084be2d6534531e95d70b4ac537b0d9cbfe3007b02c4086233ba7cd4",
+    "config/GR8E69/eagl_profiler_update.json": "767488b991df3eb963efe39b8180658345d3faf2d9627a0ddd6f7bd8afa0bb95",
     "config/GR8E69/eagl_property_end.json": "1a38800ff354bcdb33180273453d4e6ac5b85fb61e0664d298eed94fada33d1a",
     "config/GR8E69/eagl_property_max.json": "2944d4849e6f22ed7c88d15bb393475715beec30cc12383881255ffb6f4dc030",
     "config/GR8E69/eagl_property_skip.json": "34bdb5776f91d6a88d575bc5a58dec95eeaa3a3d03a82db32caa70cfbab630be",
@@ -15222,9 +15382,40 @@
     "config/GR8E69/felocalizer_strings.json": "f93a854440911755c215cbf59cd6305d112ce22e55b95110488e07cd97af7239",
     "config/GR8E69/felocalizer_widetoescape.json": "ded3785c1e5b268547c9dacefa7e14a860723fa35d357b664b594723dbb19061",
     "config/GR8E69/femessageresponse.json": "11725a584c60179ec85bcacc3b273562a6c1881e595a38e93a163219cf28bc1c",
+    "config/GR8E69/feng_anim_image_clone.json": "7135736b01576e580d807d5c4c488c99b33ae63b954350b26db10524f4f8ef71",
+    "config/GR8E69/feng_anim_image_dtor.json": "50880636b19921c7d0dd139703d82b811c2aac5ad5afe358710dbe22d9b0022d",
+    "config/GR8E69/feng_colored_image_clone.json": "68a117227f3bd965426c5b577f1e4d03e0308c31801d5bf8da44002ba58a11b6",
+    "config/GR8E69/feng_colored_image_data.json": "d773f447323eb18419cfa2ae011f493762c81d82dff82bd0fb06666504f1b4dc",
+    "config/GR8E69/feng_colored_image_dtor.json": "fa82b419f630708ff649e56ea241f7ce852122cf4f5bc916ee9d564ccf024d3e",
+    "config/GR8E69/feng_field_node_dtor.json": "097a926cf7c4818972d96288c99a716c298650dce0e42e3d7f68c0f2397f7061",
+    "config/GR8E69/feng_group_clone_purge.json": "1fe84e912b24bdea1de8e8e2cc50b4ea9641afa75da52f81d32ab307b3ef8e2c",
+    "config/GR8E69/feng_group_dtor.json": "251e5f3fb21f089907ab69b6f29d8aefaa198cbf929cdb112c5bd7530adecfbd",
+    "config/GR8E69/feng_image_clone.json": "f2b4be9389726f547e45ad14412e12bfee5078981f11665f50b21697691ba579",
+    "config/GR8E69/feng_image_dtor.json": "b03736e9537e098b99588aee60b4f06ec40e927659dfb2c7013b46ba28727856",
     "config/GR8E69/feng_interp_linear_wrapper.json": "5ec10e072286273abfa60de573e7729fdb83729b052307e02c34a758bb7da49d",
+    "config/GR8E69/feng_key_node_dtor.json": "bb63951edb21645c3dcd603395cba4a97fa6eb640b83e39cf57dd7353c927f84",
+    "config/GR8E69/feng_key_pool_dtor.json": "22ef8d40d3e6df3675f0b0f0775904bb1cf61987d5c49683440c97ecd3187fc9",
     "config/GR8E69/feng_lerp_color.json": "fb1499c23bc82d55132e5d366c20266a33474ff06c1cddd96d8ffbece09053fe",
     "config/GR8E69/feng_lerp_values.json": "0325a8d2d4485cfbb6b97920578bc25267145ed6cf1406d7646c443ccbb447f9",
+    "config/GR8E69/feng_list_dtor.json": "3984b660f08adcb9821b48c7c0fdddcf158e210869bfa341749123dde24235ab",
+    "config/GR8E69/feng_lookup_callbacks.json": "97c7a40d077815105164658a00422947c28be71a5d5cd1b8a2af379647eeeed8",
+    "config/GR8E69/feng_message_node_dtor.json": "09549f4c0aec597ba3b5f677a117e3b100ba542c63ed6a5e49ce9567dc0411d3",
+    "config/GR8E69/feng_min_list_dtor.json": "0c998616f7058b686aad1408db6d7b75507b6ebc90bbf38b7b8994db81d81d65",
+    "config/GR8E69/feng_min_node_dtor.json": "6323907b8343f46e6ef0df8d1bbd60c47529c6d9d2035b15f1c54e7e9acbd52e",
+    "config/GR8E69/feng_object_sort.json": "eda2ce7c7e3ed0b31e79fe2e49ae743a06a0189b5a03af9abee83eba68c95cf0",
+    "config/GR8E69/feng_package_command_dtor.json": "46378eae1af45bff82bd6ad7b4d865146378d5ea5ae6db7e9585129ee0b221f8",
+    "config/GR8E69/feng_ref_head.json": "8c1a23c08bf8ce1e1bb9014749b46ff7d661304126e87c6afef81eae8d672927",
+    "config/GR8E69/feng_ref_list_dtor.json": "dabe770caf617fb587fe477519be657776e87a978fe8f52130f2cb6d31a2a687",
+    "config/GR8E69/feng_ref_purge.json": "e2bf61cf04675ef2f9a1f3f55f5f28910b7e36121de21e7250673e5b3c6e5d7d",
+    "config/GR8E69/feng_response_pool_dtor.json": "7ff005f076d1ed7afc316d7ed09fd0f279d15bf550e8f8a645f95b5b97dc9a0c",
+    "config/GR8E69/feng_script_pool_dtor.json": "a53da1cf3af1e00040fed18ef65aac0c70bc400c2aef7237bbc7350b53bd9244",
+    "config/GR8E69/feng_simple_image_clone.json": "ae4f83b4129c636efc652660434091d4363c41c59ecc5a67073ba89adbe15df3",
+    "config/GR8E69/feng_slot_node_dtor.json": "8394521754f218de32ed220f0cc374629473abcf85e1cb91af717f24d1717c15",
+    "config/GR8E69/feng_slot_pool_dtor.json": "7cde2b0eb4916c730dbc085bf67c22fa5777e22f652701c4ec92377e52357f60",
+    "config/GR8E69/feng_string_movie_clone.json": "beb6f8d8014625df9bc372e43ffea14d0a1f0a7b151269f4bfa9ac8bbca5508a",
+    "config/GR8E69/feng_type_node_dtor.json": "92f125c0d14f4acc25c135e40dce0b1639e63df841685b97c807154c25b67eac",
+    "config/GR8E69/feng_vector2_assign.json": "588d57f03ea7ba7765189615dfaa2d8af7fc01828fa8b05eb7d0c7c7310d8cec",
+    "config/GR8E69/feng_vector3_assign.json": "0f5a9c371088237b59eb655bfa5b10cdd77100580b9a34480a52a7b9bb5259f6",
     "config/GR8E69/fengine_addtoidlelist.json": "8ff963f5da0e4b12de907be8324a9e996ae48ab9ef835d0564153919adca2afb",
     "config/GR8E69/fengine_checkmoviedemoscreen.json": "00dd9d9f510e1254018ff2aa1700228b17616db66dc2e37a9cd5dbc252543f9c",
     "config/GR8E69/fengine_clearpackagemarkers.json": "b3b060147b271056c700d7bc87441a26a15aaae2bf71b707fc51916e90340b3c",
@@ -15904,7 +16095,7 @@
     "config/GR8E69/popup_message_dtor.json": "ad615c2d02ccd9d8fdee2dcbab40f5598d04222fc26509841431b89f6c5c011b",
     "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
     "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
-    "config/GR8E69/project.json": "ed8a3be10c48997fac557548bb21ebe169dbad0176b45c09bcba0c09ed9a7b1a",
+    "config/GR8E69/project.json": "c263b3a4de5fa297e49c515ed236849480da5843a773e16ee06f9f701e6bae78",
     "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
     "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
     "config/GR8E69/projectile_collision_id.json": "f5218fa896d09cc78c143f20c86bf74f21af1c0b47093737d74acd284b8c5bf5",
@@ -17422,7 +17613,7 @@
     "include/game/EAGLAnim/Skeleton.h": "a73072e2401e9734284b148eaceca34f9aebd042c70e1418105fa43b3a9cf331",
     "include/game/EAGLAnim/StatelessF3.h": "c7ac057730a10534318b361af764ba4476dac16761a8ef97c84a4842316b8de9",
     "include/game/EAGLAnim/StatelessQ.h": "018b60a42ddab1b411d6db5317635855e53dda80ca4e2c7eb6bd578c077731db",
-    "include/game/EAGLDraw.h": "48911c0b67bdb3ad0ab5544739e3e3807164ab31a7ffcb0ff0cc86bf2400a10d",
+    "include/game/EAGLDraw.h": "18b4e2a1bea981987c1c4bbff968c3284cf472e08bc2ed89782ac7f3840e05f2",
     "include/game/EAGLDrawAllocation.h": "35a1ca7fba56074426ece045ff049270de38d881e6e0fc218d8c137c7db03ca8",
     "include/game/EAGLDrawEdit.h": "0c541f3757aea0aa2fec7128f4dce35584b7c1f73e556e16a95d657dd7e15b9b",
     "include/game/EAGLDrawInline.h": "44ad0b09828533de8a9121e9871ec31f30e4257c59fc93fa97f73ff7594bdab8",
@@ -17436,37 +17627,55 @@
     "include/game/EAGLMaterialLighting.h": "fe99d16184831d1665eaa33a89560b87cc1df400656debd67095f3e5674afee5",
     "include/game/EAGLMemory.h": "fdcff73217acecdec07803345a7061df61db8cc6c38544980856ef539ddc7bbf",
     "include/game/EAGLPointLighting.h": "c254d4979967f2ff6d9ad89818bb27f5ccaa2cfddd55e1a80025fe40017f9c2d",
+    "include/game/EAGLProfiler.h": "e515a847ac0b13c936c10037b51d2491115e27081f1dc918713ae636f228244c",
     "include/game/EAGLPropertyParser.h": "71dc0d4dda9bf9df333fbd5172293805881c33b453b5de6f4e89e8f9b623c5b6",
     "include/game/EAGLRenderContext.h": "3651ddeb4450fdc164b5dd4215b6936c56b298d3762ebd716c9fcc5eaf4edc5d",
     "include/game/EAGLRenderContextExtensionBase.h": "f8814016d9be48284664c33390a9438076126ff0dd3ac1f1cdc9f353f2b37dd3",
     "include/game/EAGLRenderContextPrivateBase.h": "c2f43c1ffe271d4e1167aaaf8ffd998847975df7323053d8b4a07b2d1caae3e4",
     "include/game/EAGLTransform.h": "c8b8d8e4397d16d893d6b080bfa5a7a1a9e4fd35bd0d98096d75f3d00e64d433",
-    "include/game/EAGLViewPort.h": "696db5236385f6c780a7eaf83a79a088ab55672ebedbaca22f3cdfa84f9bab91",
+    "include/game/EAGLViewPort.h": "134b2692df77b2a8a8d8ca0dd013b1116fa28e9736b468df46d4b5747af1e28d",
     "include/game/EffectAttachment.h": "30574be8b8a28c86c16474838c22f3a8629286b36005c76ff7563aafc04a4da9",
     "include/game/Endian.h": "ce180640ba207afccdaadf69bb105f29e3c517c681ae8ad41fd06edbb3b9b4c3",
+    "include/game/FEAnimImage.h": "995780b17bab021307212e675bc59cd9c010842963b3926b5c44d8109cf9408d",
     "include/game/FEColor.h": "a1a18212007e2464cba278f1584f6441734f22114688f0a7c811db983ca76217",
+    "include/game/FEColoredImage.h": "12eff7cd75ca0023e08631fb82be2d420b1fcbc5ab06093750c87924ad68a969",
     "include/game/FEEvent.h": "cd47b3bcd4cae8bcafa4e8c37771c0849105e0896fa94f252ffc6a4e4a9034aa",
+    "include/game/FEFieldNode.h": "f97f30db000fab9f4b2a7d8985f8809d6054a0abf2abe0b54f02877311d3c5e9",
+    "include/game/FEGroup.h": "b4ed97219320addba9c139ff4cc23fdef22bfa78f4468ba2517ae2ec72221b5e",
     "include/game/FEHash.h": "5d2777480e94ab65796f9850193722c7585a884299d6b68b610c5b3ce6a08757",
+    "include/game/FEImage.h": "f0ea0359e3b26581f496423d68fa5bc8bb6ee750b2630edb72dcc5c5e82a1e97",
     "include/game/FEJoyPad.h": "ff29e423bf350e719797d00febdeacb8d423ec5d3ab8474a99c2cf9731d74090",
+    "include/game/FEKeyNodeInline.h": "a4947794e4ccabb114099e5e53e94466a7d841fdb1cc57ddbe5548720c099a89",
     "include/game/FEListBox.h": "307562a22a85c59ebf28aa4318635234061039958ae01b9503c4fbcaee555819",
     "include/game/FEListIndex.h": "e40793f23204f3e9b09ec441fac62ec996abcfe6e5876c013d125670bebba466",
+    "include/game/FEListInline.h": "99785260fbe379328837fd34379a859eda1c72608aa88dc3335ab6cd8a819984",
     "include/game/FELocalizer.h": "895b45a27e3d28595267eb7fe70cd1595edbf0c008e5e945da9bcaefbf061437",
     "include/game/FEMessageResponse.h": "61a8d2f2e476029cde734cf9498ee8748fdcc79963bdfc36ab98a4c84eb7d20c",
+    "include/game/FEMinList.h": "b4e5d01c9d2417ec4f905b574094fc9906e185f2958fe0bdef096fcd3600e56c",
+    "include/game/FEMinNode.h": "7a70e557df49e1479cfe4f0365d82ddff35c376cfd562d0e113041d16d8f2449",
     "include/game/FEMouse.h": "b3d4a71642c24c4576524c066b39a0d50e3537433c51972997178ef5b2104366",
+    "include/game/FEObject.h": "20550266ea5fa35bb089a45dda1a937e7745a6dab6a77234bef8bb719ba26828",
+    "include/game/FEObjectCallbacks.h": "6f5310caefd1e77942059f458e5ff5639fc7d7fd9aa80ed05e411c29c7a8e492",
     "include/game/FEObjectPool.h": "b89812c3ff027e7a3de82fe707e58d4ef1cea3b39f598919dc6bee573580a278",
+    "include/game/FEPackageCommand.h": "ea335c43d81fc9482ea3fb3ae2271e1192c10a43305a5ebad047a33787332675",
     "include/game/FEPackageReader.h": "bfeca7f774687d6181efc7dcd4208abd80e6a31805e51d4f7e4172786c761ada",
-    "include/game/FEScript.h": "baeca724a54c2cb60e27eae87c05a1365c093f584b5fa6c5dc00ed01e397746a",
-    "include/game/FESlotPool.h": "fe27a4a356873ad71d8f66bb85a594ef2170c08f3ce299ea30ed288e398e5bf6",
-    "include/game/FETypeNode.h": "cac18e50613761b549a806bfb9dc52188a52027668a6535e38f2f9bcca2504be",
-    "include/game/FEngElements.h": "6878719a84398da89d2352ec44d1cf01c68d032f0a9a3da43cf21e078761a3aa",
+    "include/game/FEPoolCleanup.h": "5ea65aa1c9bf05eea5b060320f3c20449d491525fb39e9c732bdc23c47cbe8d6",
+    "include/game/FERefHead.h": "e9f77f04f59e5657e1a3432b54db34f0fc6b09136d29fec9deff1268296cd50d",
+    "include/game/FERefList.h": "f23f17c21cca10e52d703bad4a447a33caec31a25da5b97fddfcbb20bbcd2bea",
+    "include/game/FEScript.h": "1f0c61fe2e07f516f23706e5a24cb78523848fad86362d1e36b06c7f3189ceb5",
+    "include/game/FESlotNode.h": "f76e0691a55aa9104e455782e49f3eda8b8bffc2d57d39b5c6e244d602e38d37",
+    "include/game/FESlotPool.h": "c66914c3493ae40d894a51274c384ce78066e596df8cebecabb401565955a108",
+    "include/game/FESlotPoolBase.h": "c1776b1aa90dbcaaf25fa1cbf1c84902d9f4effddefab70dd1a2c8118d612bd9",
+    "include/game/FETypeNode.h": "1f3de95b6713be95928aee6438d5ed34dea3b53ae20ef70c265bbb595c95c908",
+    "include/game/FEngElements.h": "1e93d2819d8f6284256fb6a8241586781bbb59bf4c24ca7a2bb23aedacd2a7b5",
     "include/game/FEngInterpolation.h": "50253895f9edd180ff132246bcc3a7790061c04814f6dd0e31afd6f150ce7c91",
-    "include/game/FEngLists.h": "72babd17139a9d445062e1c803511f61ac9092493426a3bc3afdaf1ca244e89c",
+    "include/game/FEngLists.h": "18197f00b98de26d7ffa4ad3d7ccacd6f7524cb51d31584b94958843e4df9461",
     "include/game/FEngMath.h": "08837dac15d8192b22f01bff9c19f568a120aa78e7e6eaafd779fb08e24f7730",
     "include/game/FEngObjects.h": "74e8cb7dc00d6a2c894bd36cc3750e646fa63c5fb1a6466d2d85ccfce93df419",
     "include/game/FEngQuaternionOps.h": "dae33955e5e357794fa95591d09a6d1b23d93d6bd808936dbb2b2a7c3c06ebd7",
     "include/game/FEngRender.h": "bbf8d26d60232501058aaef691c4ed99c71831a356bdf0922df4bc684739c361",
     "include/game/FEngStrings.h": "a8bf4679bdfe133b206270d72a5732265e99c451687a6497c2d7197afc9bc676",
-    "include/game/FEngine.h": "a3e11233d8a696258789b3d6fbc27902f7a2df2e89e33264cd7dbaddd8aeb341",
+    "include/game/FEngine.h": "31c2e33664a7830b7361360b769605c25132b8e50b17ea30b11ce3f61a2e7103",
     "include/game/Fader.h": "5e6a829b80a545618de960a1fcb77e1c59c1ea1ba2f2e0fee87d54c2e7c73143",
     "include/game/FengImage.h": "2a24d50a5d5e08e5b77a8894c207b164a7a0eac2a536eef5113012d9e0d9cacd",
     "include/game/FengInterface.h": "78199bfee1b2a4cbb9158c9e91944b2c3bb95bfbde76832b524a836c3f463126",
@@ -18349,6 +18558,10 @@
     "src/eagl/eagl_msh_texture2lightmap_render.cpp": "40430395cea1b4950f490c18dab16b1090d36cca67f8b2860e142b310b6db09b",
     "src/eagl/eagl_platform_state_strings.cpp": "968c7b054441dea63a97b29d5526a27e2bc0d580ffc51412dadf5e435e915621",
     "src/eagl/eagl_playerskin_render.cpp": "25d8f54c086cff33a305f74be44f39f6caadda5a79cff45fa066b2abf3e97304",
+    "src/eagl/eagl_profiler_ctor.cpp": "6abbac4b87b248c1a008ef109a475be389e653baad52023e7c0f9ae7d5ad6f62",
+    "src/eagl/eagl_profiler_draw.cpp": "ae37e76e153b172d8ee2d24f94a0caa7bbddba10907f8ef25f93128ea51a8233",
+    "src/eagl/eagl_profiler_list.cpp": "0407e53909de3e62a3bd88a77c9656ac833a5ac6661d4ab39115f4717aaf0620",
+    "src/eagl/eagl_profiler_update.cpp": "5de7762ee1d7b1201765969bf076e9a7693155ae7884791a5d272cf8a9aaf195",
     "src/eagl/eagl_property_end.cpp": "3b5e03274e9743d6599ef735619a3dd7bf9045fcbe727514635fcb9a433392fa",
     "src/eagl/eagl_property_max.cpp": "9027624d434590d20238f80f28f05a29a95126569842c03edb6d6ef85cfe5326",
     "src/eagl/eagl_property_skip.cpp": "6fcf24640732bba1246cef05f9c26e399f19a047be6295d721f0316d70be0167",
@@ -18439,6 +18652,7 @@
     "src/eagl/eagl_viewport_extension.cpp": "3724800b5f8d9fb624da9298374493876064cc313ffb07610d0b8fedf306bedd",
     "src/eagl/eagl_viewport_getshape.cpp": "30455b21bfb8c08ffa3645f3342a842e8a65b5ff3dbe0929dddf6bd0f87c471f",
     "src/eagl/eagl_viewport_setview.cpp": "6ea612362db91c54b806b2b718811ce25042e652e1535cca96a31af2271a1efa",
+    "src/eagl/eagl_viewport_shape.cpp": "de1f3e3b58704b233a5286764116fe0ac0e41620a43bce45077690351c6ab519",
     "src/eagl/eagl_viewport_sphere_private.cpp": "7a06534c5b9e58c4c7631108ddf9e54afe9207d39912bd951545f0d0835b69db",
     "src/eagl/tevstage.cpp": "be6a22657597c84c148c7e39de71003fa36d9ba3549ab7370106c8f86e9e51c8",
     "src/eagl_anim/AnimBank.cpp": "03ec555fbdd7414c92ac3fb39c5ea0d3107108e95e2c976533b1ad35126db716",
@@ -18704,12 +18918,44 @@
     "src/frontend/felocalizer_strings.cpp": "4acd3b0bcebfabd49ca8741822c3084c77625a622a1d7f8176c65259b54dd2f2",
     "src/frontend/felocalizer_widetoescape.cpp": "924aabe12fba69213f46f877d2709f56dd37b88b9d6449b10f35946f89ebeb67",
     "src/frontend/femessageresponse.cpp": "8383de6e6ca5707957b27223878c529b4e430c5d2663e4707217fb73176070cd",
+    "src/frontend/feng_anim_image_clone.cpp": "cd13565a13c43492ba8412290d46e2c71479fb8aea5a9b48c4516432b7e449de",
+    "src/frontend/feng_anim_image_dtor.cpp": "71992f7ae955d68b83ee8fb06d1e29ddd7c950c09f20acdf56e081674792e774",
+    "src/frontend/feng_colored_image_clone.cpp": "f3f87df05902e9aab92552c8647a37e50da8bf259c64c0d773c98e3e796081c1",
+    "src/frontend/feng_colored_image_data.cpp": "ae282ede1b4bd1a23564c88dda421923ca82e78fc6ebb7b67f43fac8cc6752b2",
+    "src/frontend/feng_colored_image_dtor.cpp": "c6e1db89c08ddf2a6357581352f979df7190e2e524b408a931e973735aff121a",
+    "src/frontend/feng_copy_bounded.cpp": "490be6a785e0cf9cecf5a85ea1ccc51f93f7c1087885c9472900fa34219ae6d8",
+    "src/frontend/feng_field_node_dtor.cpp": "351d76e77f0eed4e477c2f114e146fa8cb51ec9bc5f9cc551e7b83a105044051",
+    "src/frontend/feng_group_clone_purge.cpp": "ee112cdaa983e5b0273a0c5f001c4c325782f6bb588c05c39ae055f5d9a3cf55",
+    "src/frontend/feng_group_dtor.cpp": "09bc41d46fa1b940ca1146e098715d8bab9f14e7504e0477717bac30495cffb6",
+    "src/frontend/feng_image_clone.cpp": "1de47c5f401562d9ad9a5fc38847d28e6a0a818354af14952b59127f59b372ad",
+    "src/frontend/feng_image_dtor.cpp": "b36365271d9b60fb3fe01e39b0804ade9cd6c8587ce7afa9a39ea4d081e08597",
     "src/frontend/feng_interp_dispatch.cpp": "16e15e4c053bee683a4ca569273cd963fa55911a835fd47362089030ae1591a7",
     "src/frontend/feng_interp_linear_wrapper.cpp": "ef3be9e3bb40da86bb03de4d2a326c829480b4eeb907c50e52acf27fdf94f70a",
     "src/frontend/feng_interp_none.cpp": "b92bc11a9082815aa110b8342084e8c432f36e7f0ae87c57f5d7516677d0909e",
+    "src/frontend/feng_key_node_dtor.cpp": "9a9860a3ae0434e2c88afd46080e2347916afbdece563bfa6a831ccea854ab2c",
+    "src/frontend/feng_key_pool_dtor.cpp": "d43ca5181cd7cdb087e0c2a0da31131b5206eb6e0518bfb5599048a1955040ed",
     "src/frontend/feng_lerp_color.cpp": "337b72557f87028559c575b8d342689eaf13439a10e173eebbb719ae10bc52cf",
     "src/frontend/feng_lerp_values.cpp": "fe9e89d03b0be79ad5f4e1a19c98f8ddfe77591b80155c3b5631d12966771448",
+    "src/frontend/feng_list_dtor.cpp": "29441a4a016f7839b5369af6b24e7ca0d502de3d3242beea47b6ab3fda5b757e",
+    "src/frontend/feng_lookup_callbacks.cpp": "bda0e272867708ab430738fd9e2cc825276492a25c74181f1b634478bf7842f8",
     "src/frontend/feng_matrix.cpp": "25f3bd00a24ed78d9fd23fc746f0506787f49701575531c629017283cca0109f",
+    "src/frontend/feng_message_node_dtor.cpp": "44134a1337bc221db455e11bdb527ebe84e9ad06db55e93198fec734a7c48876",
+    "src/frontend/feng_min_list_dtor.cpp": "7bd1928105d9af8e96bc86c97c689714433bfa3d56e3203919ba27338a3916ff",
+    "src/frontend/feng_min_node_dtor.cpp": "41baf763f649f5b1b51cf97ad372c2b4a42c5e86c5470cb1f1cc3203ff45e106",
+    "src/frontend/feng_object_sort.cpp": "6bbe2b1bfe5dc81a1e2a02d7b2f6c41c29da7702dc3512ad32365f8673eb1336",
+    "src/frontend/feng_package_command_dtor.cpp": "84ce911480b322edcb8bef66c6a17b70314991c16457e3089eb5fa50b03cc38f",
+    "src/frontend/feng_ref_head.cpp": "0061238024ddee15fb10db6edc0aca483bcbdc150fd40360d527540472f4ed59",
+    "src/frontend/feng_ref_list_dtor.cpp": "369c7c3ce3b3364ab0b86b8f93f594e07329fe5a6e70a6a0392edb236e31c54d",
+    "src/frontend/feng_ref_purge.cpp": "095656de60c56fa3c9d6016d9270cd451592968d23a99981fd98ec9a3fe0b1ce",
+    "src/frontend/feng_response_pool_dtor.cpp": "a2193fc58eaaac6e44865f0bf894d141d93d6ecf6fda7a57eb850b189e5209da",
+    "src/frontend/feng_script_pool_dtor.cpp": "b2b4a2b1be6c43f2a6bf08ce701a15752dcbcf8cf98c3e6a30af220833c42502",
+    "src/frontend/feng_simple_image_clone.cpp": "e0d0ad76bfc9cc7427fbf4ac1f2eabd5cc2eb34afe441bdec6ff8f30062f436e",
+    "src/frontend/feng_slot_node_dtor.cpp": "8e155bd891ac1bd218a2eb6b6341bb94aceae2a535c7bf6f7b54c209dc163dca",
+    "src/frontend/feng_slot_pool_dtor.cpp": "7ebc5586ce1b8cebce371f14c3d2b6cc4574d45df046b3cf311c66c5a5999c7e",
+    "src/frontend/feng_string_movie_clone.cpp": "73696b926fe191db80db64d4e6009494bb6d2f6d8626eb9167800505d3a4c9e9",
+    "src/frontend/feng_type_node_dtor.cpp": "b8371630ede7c68e1551f8a4b1e5dc1a7b967bbce2a1ec4e165348c48bac3742",
+    "src/frontend/feng_vector2_assign.cpp": "7998691d51cb41b36304723802740f6ea3fa455b910a42c9f2f23885c4dcc303",
+    "src/frontend/feng_vector3_assign.cpp": "0909aac293e6387035c06f0a3e2ff7ec7db7295e45312809693bfbacc09c6656",
     "src/frontend/fengine_addtoidlelist.cpp": "79853aec42c20268dd2b09ca07ad06ab00180016046f55219a96e8edb270e31f",
     "src/frontend/fengine_checkmoviedemoscreen.cpp": "aa105cd84f3b85923003f77af7368683c015e32771c149061a3aabb6f5f62893",
     "src/frontend/fengine_clearpackagemarkers.cpp": "c53ffb148f7e384281510157164b9264b6f863c833dab85e4a2aafd7caded283",
@@ -20871,7 +21117,7 @@
     "tools/formats.py": "3124d742d0518c913dfc575602bba63befbd9e0e78220e5a85059cda277f8f81",
     "tools/import_disc.py": "c4adacc1b86bf05f5fed84a3101c04a6815c5cba449883a9b555114b140b541c",
     "tools/progress_report.py": "87b123d0c84f6d5f224884c09f35cca2a5e3cc5b3d62702bc9661ce4e861a198",
-    "tools/project_build.py": "4fba93df1d93f7e8214b4acf03bc06a95ba908f3f7e3c79c0c2382e8d63ff4f6",
+    "tools/project_build.py": "d650b9d4d301e46dacddcd0109b10c96b2548219fc1da211a0e150e2dd116ddf",
     "tools/reconstruct.py": "ae713fceeb3eef9f113af483ad5e3d5d6f1123fc424d0595099247e3e07a4cf2",
     "tools/sdk_build.py": "8d2dce457fa5de303d9e46e0c4821094065e9814ef3a1e3723d0c0bb618dbce1",
     "tools/setup.py": "18c3852095003a94fdd8c9b154e933fee8c62cb444751900775b4bd4709347f9",
@@ -71196,8 +71442,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "bcbdf94133a2d8927cc4096ef6e1ce787e0f610e2cabff31a137111ef658facd",
-      "linked_sha256": "4dbf3adb39a92de14f15eefeb8e471eeda5f346788b0b3e89cdcb154126e82b0"
+      "object_sha256": "f29c9fdfd6e13dd178725b1a667b129c08a07318cfdf915d19807bea25bac644",
+      "linked_sha256": "dde22e7d6c4cde3d271b98ab37a0962e3e3f394357fcab7178bfdcd53c8bad8d"
     },
     {
       "id": "memcardpopup_reply",
@@ -73511,8 +73757,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "f728d2dfdd8d16564b44ab687a2d14b96987d98605c43d5e94bcfa97cd75054c",
-      "linked_sha256": "df53975434a136bc17551f06cb4dda53f9f5976bd3f7ddc5f445649501f70fe5"
+      "object_sha256": "531c9f1027db8472d740ed48d13b1a581c875d315334bcad59cf3907d4d74ea9",
+      "linked_sha256": "fe2cc6b0596c50661865aa34e2f687d0c112552d4fa5b03e8d5532177a05d94d"
     },
     {
       "id": "eagl_draw_array",
@@ -75305,6 +75551,662 @@
       "discarded_functions": [],
       "object_sha256": "457ba00712025f2f67195a84c39177bed00da08d236f6ceb32bfa4d9526b2285",
       "linked_sha256": "63a01c71c67be302a8322bc89faa6f02f429040cabf8a56655beee3a5213c723"
+    },
+    {
+      "id": "feng_min_list_dtor",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 76,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": true,
+      "discarded_functions": [
+        "__9FEMinList",
+        "AddTail__9FEMinListP9FEMinNode"
+      ],
+      "object_sha256": "ded6ee5a5ff7f2f3a2d2fbd97cce846118189208ac94159b9aa46dc1cff6e1b9",
+      "linked_sha256": "b709b7ab3a34693d52ffaff2510a7df740b367721e2688dd46242ddd900c83a3"
+    },
+    {
+      "id": "feng_group_dtor",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 80,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": true,
+      "discarded_functions": [
+        "__7FEGroupUl"
+      ],
+      "object_sha256": "e0eaac982376487ea60ab64db62cd9082fc47de79919e8c216960b0d590c15ce",
+      "linked_sha256": "5d0eeec7d8ebbc597fe94db271e379c3c623d6055bf07c5e4102bcfe87f412f0"
+    },
+    {
+      "id": "feng_group_clone_purge",
+      "category": "reconstructed_game",
+      "functions": 2,
+      "code_bytes": 168,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "ea1e8ecb0d667de9e734521eb6ba01a34b72c2993311cc35a429b6e590065070",
+      "linked_sha256": "dd60c0f2767edbce87a9ec7926ceeb4a2063251eda6ea17ea421c10aae65bc92"
+    },
+    {
+      "id": "feng_ref_head",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 56,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "1671cff901a37b9266dc40325a4526f8368685b2655e6d80c5b2b119551befc4",
+      "linked_sha256": "389476277e43b6ae79184167218f79f21854223bf95c7b0ac34e16093a0e5b07"
+    },
+    {
+      "id": "feng_key_node_dtor",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 52,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "26c13875b3ff051e528153e6e0360c9b737da5ae7372580748b91bfe6c3230a5",
+      "linked_sha256": "eb6e94400a9ee015e6d83ffead8c4d1e6e54e0f70d285b3a7bc27c012843d83c"
+    },
+    {
+      "id": "feng_key_pool_dtor",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 200,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "0854eb438031d0110f084d934d8c735ccfcfa2cfc1fb77483bf6f8b7dad2ee67",
+      "linked_sha256": "1d2ac81c97c74814525d8561a899f400814183eb4392a5e1d4f8eb8bcfab93a9"
+    },
+    {
+      "id": "feng_min_node_dtor",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 52,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": true,
+      "discarded_functions": [
+        "__9FEMinNode"
+      ],
+      "object_sha256": "538763feef8591ba338934233f280b064dbcbcd841b8df7e539b8d52ccd87bd3",
+      "linked_sha256": "9a2906564b138fc9a65cf2a9f38844e1d313d6a3200b0eb3341d666d5977da17"
+    },
+    {
+      "id": "feng_vector2_assign",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 24,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "d24a6b78cecec43f87642cae7263679f92083c933f974c56bf200d93f0519afd",
+      "linked_sha256": "de9d3a094976ce733cfd6adc0e7fd23151758574b13a887a112ee2a61cd96e78"
+    },
+    {
+      "id": "feng_list_dtor",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 76,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "8fd289110868027eef954c02b307f12e6aec7df6f4d661da9a2483c60cda74c5",
+      "linked_sha256": "7b0b161ed712ee1c66fbdf92d49316b1bde88c88957a88664d6049733655401f"
+    },
+    {
+      "id": "feng_vector3_assign",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 32,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "8a0511b3a6edbaed00053f6e5455e21dc51808f074774cfa17f865da31a7da77",
+      "linked_sha256": "9376c59571352d3462087b540519884bb00dd58f1a675d5bf254d94dac5a18d7"
+    },
+    {
+      "id": "feng_response_pool_dtor",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 200,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "3806c10dbe6467db18f4cb6e5dc5bc5ef5a02789aba2fa4b365609f5f5d1936d",
+      "linked_sha256": "8f13c7259b6e8fb3798f288dbecfe59feb0d5de863b47bcef516c6ca800f7add"
+    },
+    {
+      "id": "feng_object_sort",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 324,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "bf512b8bf74de89167ec52d5e26661e0ed47c50c5770bd407d342f41b3a9976c",
+      "linked_sha256": "c93a795b1195910a17c4aecf0e39895c7354aa0af7daaf9d194a458d8f143ba7"
+    },
+    {
+      "id": "feng_package_command_dtor",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 32,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": true,
+      "discarded_functions": [
+        "__16FEPackageCommand"
+      ],
+      "object_sha256": "3837a46939a6c6d69f1d6f948c6259c5f1a99ddd0efbbc33921d883201173128",
+      "linked_sha256": "79afc0642e166b9c3f9cfba904b42be44fb2d7def6d35c752e8d9ef1c5b4be97"
+    },
+    {
+      "id": "feng_message_node_dtor",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 52,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "3783ca18ad7bcce78f26d2fc52dee37ffc86132fded0054036b4f0967bea4b44",
+      "linked_sha256": "3b4764e08fd88c171651a6c2fa6e08954075956cbd7c5e6c7f78be359530f896"
+    },
+    {
+      "id": "feng_colored_image_data",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 116,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "74f36e0be6465f7aa48514479088740956147a10a9be0c9b00544d59f32d04b6",
+      "linked_sha256": "9f178292a3ba65e99534597df306e8d9fb01245fa6e3526b2048ef8686b55613"
+    },
+    {
+      "id": "feng_lookup_callbacks",
+      "category": "reconstructed_game",
+      "functions": 6,
+      "code_bytes": 280,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "dfd61f3af1a3c76370c03a58c760cd24f48805dd19b4654f36ea3efd5696ab79",
+      "linked_sha256": "80aff1504cc5891788584d1642359a6124bbbe22b993afc7f6a1b3e1448eed14"
+    },
+    {
+      "id": "feng_ref_list_dtor",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 88,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": true,
+      "discarded_functions": [
+        "__9FERefList"
+      ],
+      "object_sha256": "72df50125cf0fc4ba34ec7130800086474d4e34b82e7019711646c24c481809d",
+      "linked_sha256": "08052836144fbe0b0b1d588385f4ac449f4993b59294606e3247d8b4c5535f68"
+    },
+    {
+      "id": "feng_ref_purge",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 88,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "f61ceef1e7e3692225a65c4a78e84f250adf48fa147355e49c5ef89754ac5e5f",
+      "linked_sha256": "41df4d64a43afdb5c504fb2b1c3c61e3dd7e4af72b233ecdc9701e65666b3514"
+    },
+    {
+      "id": "feng_string_movie_clone",
+      "category": "reconstructed_game",
+      "functions": 4,
+      "code_bytes": 324,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "ae6197f35ac50205d0ed79ab2b487685b64599b6c439d41e3dff19e8298b0d5d",
+      "linked_sha256": "c7cf17395d0121376c6c0c598c9dbf555a82734240e4bb22d0c3247ee7a11c47"
+    },
+    {
+      "id": "feng_image_dtor",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 48,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": true,
+      "discarded_functions": [
+        "__7FEImageUl",
+        "__7FEImageRC7FEImageb"
+      ],
+      "object_sha256": "59e68d1f8a2fb18155dbcf5c481176144ec121da1411664f0e018b535f229497",
+      "linked_sha256": "fd29b6ac02f27fed180f32d4a7d5caa539040924d9d8a0d7b9199c60b2d521b9"
+    },
+    {
+      "id": "feng_image_clone",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 104,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "0474a2ada33c6cf882c7967baa69eb85e52b68d3f7d1921caef027d70ff58a3e",
+      "linked_sha256": "be69a20d491f7ff7da803371f434e642f097fe1234ed2ec82d296b376d9ec793"
+    },
+    {
+      "id": "feng_colored_image_dtor",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 48,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": true,
+      "discarded_functions": [
+        "__14FEColoredImageUl",
+        "__14FEColoredImageRC14FEColoredImageb"
+      ],
+      "object_sha256": "898aef1c3da0560c9d5b57cf327e0bdb681f292a4a8ff2913eb658b2d81ed05c",
+      "linked_sha256": "8301558ef61b5098f1fbbce340865cfcd73a6ff9caaf73e472c697c9db87c019"
+    },
+    {
+      "id": "feng_colored_image_clone",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 116,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "9427d12375cdeb7b52c320d09da0616a8234728a474d61deaa448abfcf605a4f",
+      "linked_sha256": "f3de38ecb1e49488b80fe02659d5d1d1b26366240283702cb72c48adaac72df6"
+    },
+    {
+      "id": "feng_anim_image_dtor",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 48,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": true,
+      "discarded_functions": [
+        "__11FEAnimImageUl",
+        "__11FEAnimImageRC11FEAnimImageb"
+      ],
+      "object_sha256": "ada35656c2ed071bb249763d1531fe38589fa73ce40ae006f38a4084c9ae9576",
+      "linked_sha256": "1f440d9e0b56449595f92164ebdc4cac5cf020311d65091164d811bf86b219af"
+    },
+    {
+      "id": "feng_anim_image_clone",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 116,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "c0e71f9b0d98e0db568646cda1e961a0b11ba3ff60c16e1c6fab2798d0619926",
+      "linked_sha256": "cde9635ddb4551c2360b23ce76027828302b293f50f69fb6c81d86ebcc9d5a64"
+    },
+    {
+      "id": "feng_simple_image_clone",
+      "category": "reconstructed_game",
+      "functions": 2,
+      "code_bytes": 144,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "73309803caabdd9ab7034e25c3fdb8d0e70d1c2876c771e62cf0112749f2bd0c",
+      "linked_sha256": "5c16e6b1e0953422cfa8463bde8df3f3833f571f52062e8f7b7e32ab3413dcaa"
+    },
+    {
+      "id": "feng_script_pool_dtor",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 200,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "5a389bde2ebfef02c55eea7e492592318781fef697065e524084861cdd1d9e8d",
+      "linked_sha256": "edc1913e8ec404b756f1a4153eb14d567fbea4b4fc08aa1e83e8e07eeb3db9cd"
+    },
+    {
+      "id": "feng_slot_node_dtor",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 100,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "f543df118c87c3d891bc8a1f60cff43f76417aeb9b6797c49d27aa18487666e4",
+      "linked_sha256": "991baa49287b1cc7cf897ff0120de5d014c3a8c2ffe4de836e9a7f0576bb6013"
+    },
+    {
+      "id": "feng_slot_pool_dtor",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 92,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": true,
+      "discarded_functions": [
+        "__10FESlotPoolUl",
+        "__nw__10FESlotPoolUiPCc"
+      ],
+      "object_sha256": "c29865680e2a81577209d9c0760f6d2952fecb528d1b223cee0d5b64f777f6de",
+      "linked_sha256": "b75a42fdf9085577b55eb68776c77318a76f9f7f06d29c4e002d9c2568dfef7f"
+    },
+    {
+      "id": "feng_type_node_dtor",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 80,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": true,
+      "discarded_functions": [
+        "__10FETypeNode",
+        "__nw__10FETypeNodeUiPCc"
+      ],
+      "object_sha256": "466d30a38cd4673d4fac3189c0286bedb83938441477378e010eca05081d9f10",
+      "linked_sha256": "0ad4c47f24c25bb99dde8162f9c19e0d06e029586d5024b577c19bb53aeec634"
+    },
+    {
+      "id": "feng_field_node_dtor",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 84,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "a267c20ed921667dae490a996dcedb73ec9138527deb69e6eea59be417157f35",
+      "linked_sha256": "257a31082e559d87b9a1f96f13d8e333c573ceb30a81a4623de02d8fda69ec34"
+    },
+    {
+      "id": "eagl_profiler_draw",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 632,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "7675c9f148b956d073f8ffdf6c96f8407e8926ff5a30ce1f1ce7b505cd27918f",
+      "linked_sha256": "4af8254488e0cdc6104c5fd19fde708a2c6e7cc86f6d69ea7eee2156dfff556a"
+    },
+    {
+      "id": "eagl_profiler_update",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 284,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "9a9ec3b51c12963f470280052da6e1b4dd65d6c4fd61bd2df7f1ffafeba179df",
+      "linked_sha256": "9aee3bcb71e82bfb648dadf23b51fd9f6a9ce63473b3c47202dc643b64dd2de3"
+    },
+    {
+      "id": "eagl_profiler_list",
+      "category": "reconstructed_game",
+      "functions": 2,
+      "code_bytes": 104,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "eccb3bd401c56109396c86ec0adf66bdde34b7c7a0cd6391919cc6acc248bb7d",
+      "linked_sha256": "9ceba9ad45ce82bdc6674f74e5ecf5efeef391e5e4a9df8bf88763f743bce780"
+    },
+    {
+      "id": "eagl_profiler_ctor",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 112,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "3acd2eed2a8292b98acee19475ef80ba49e727904a36c5c1a62e63c32514e4cf",
+      "linked_sha256": "8ddc74f6b3b2423611199750f2d3a3b13568e58751d94881b19347049d6a2d50"
     }
   ],
   "code_map": {
@@ -89818,20 +90720,6 @@
         "file_name": "profiler_cmn.cpp",
         "ranges": [
           {
-            "address": "0x801e4190",
-            "size": 632,
-            "kind": "function",
-            "name": "DrawRegions__Q24EAGL14ProfilerRegion",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x801e4408",
-            "size": 284,
-            "kind": "function",
-            "name": "ProcessRegion__Q24EAGL14ProfilerRegionUi",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
             "address": "0x801e4524",
             "size": 1852,
             "kind": "function",
@@ -89853,20 +90741,6 @@
             "evidence": "local-file-symbol"
           },
           {
-            "address": "0x801e4f84",
-            "size": 20,
-            "kind": "function",
-            "name": "AddRegionToList__Q24EAGL14ProfilerRegion",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x801e4f98",
-            "size": 84,
-            "kind": "function",
-            "name": "RemoveRegionFromList__Q24EAGL14ProfilerRegion",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
             "address": "0x801e4fec",
             "size": 44,
             "kind": "function",
@@ -89878,13 +90752,6 @@
             "size": 56,
             "kind": "function",
             "name": "CloseProfileSection__Q24EAGL8Profiler",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x801e5050",
-            "size": 112,
-            "kind": "function",
-            "name": "__Q24EAGL8ProfilerRQ24EAGL14ProfilerRegion",
             "evidence": "adjacent-compiler-markers"
           },
           {
@@ -94487,293 +95354,6 @@
             "size": 100,
             "kind": "function",
             "name": "CopyString__H1Zs_PsPCX01Ul_v",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80277fb8",
-            "size": 76,
-            "kind": "function",
-            "name": "_._9FEMinList",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80278004",
-            "size": 80,
-            "kind": "function",
-            "name": "_._7FEGroup",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80278054",
-            "size": 80,
-            "kind": "function",
-            "name": "Clone__7FEGroupb",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x802780a4",
-            "size": 88,
-            "kind": "function",
-            "name": "Purge__9FEMinList",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x802780fc",
-            "size": 56,
-            "kind": "function",
-            "name": "GetHead__C9FERefList",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80278134",
-            "size": 52,
-            "kind": "function",
-            "name": "_._9FEKeyNode",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80278168",
-            "size": 200,
-            "kind": "function",
-            "name": "_._t10FEPoolNode2Z9FEKeyNodei256",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80278230",
-            "size": 52,
-            "kind": "function",
-            "name": "_._9FEMinNode",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80278264",
-            "size": 24,
-            "kind": "function",
-            "name": "__as__9FEVector2RC9FEVector2",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x8027827c",
-            "size": 76,
-            "kind": "function",
-            "name": "_._6FEList",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x802782c8",
-            "size": 32,
-            "kind": "function",
-            "name": "__as__9FEVector3RC9FEVector3",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x802782e8",
-            "size": 200,
-            "kind": "function",
-            "name": "_._t10FEPoolNode2Z17FEMessageResponsei64",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x802783b0",
-            "size": 324,
-            "kind": "function",
-            "name": "SortObjects__t14FEObjectSorter1i1024",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x802784f4",
-            "size": 32,
-            "kind": "function",
-            "name": "_._16FEPackageCommand",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80278514",
-            "size": 52,
-            "kind": "function",
-            "name": "_._13FEMessageNode",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80278548",
-            "size": 116,
-            "kind": "function",
-            "name": "__18FEColoredImageData",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x802785bc",
-            "size": 52,
-            "kind": "function",
-            "name": "_._18PackageInitStateCB",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x802785f0",
-            "size": 52,
-            "kind": "function",
-            "name": "_._12FEFindByHash",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80278624",
-            "size": 36,
-            "kind": "function",
-            "name": "Callback__12FEFindByHashP8FEObject",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80278648",
-            "size": 52,
-            "kind": "function",
-            "name": "_._12FEFindByGUID",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x8027867c",
-            "size": 36,
-            "kind": "function",
-            "name": "Callback__12FEFindByGUIDP8FEObject",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x802786a0",
-            "size": 52,
-            "kind": "function",
-            "name": "_._17ResourceConnector",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x802786d4",
-            "size": 88,
-            "kind": "function",
-            "name": "_._9FERefList",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x8027872c",
-            "size": 88,
-            "kind": "function",
-            "name": "Purge__9FERefList",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80278784",
-            "size": 96,
-            "kind": "function",
-            "name": "_._8FEString",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x802787e4",
-            "size": 76,
-            "kind": "function",
-            "name": "Clone__8FEStringb",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80278830",
-            "size": 48,
-            "kind": "function",
-            "name": "_._7FEMovie",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80278860",
-            "size": 104,
-            "kind": "function",
-            "name": "Clone__7FEMovieb",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x802788c8",
-            "size": 48,
-            "kind": "function",
-            "name": "_._7FEImage",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x802788f8",
-            "size": 104,
-            "kind": "function",
-            "name": "Clone__7FEImageb",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80278960",
-            "size": 48,
-            "kind": "function",
-            "name": "_._14FEColoredImage",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80278990",
-            "size": 116,
-            "kind": "function",
-            "name": "Clone__14FEColoredImageb",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80278a04",
-            "size": 48,
-            "kind": "function",
-            "name": "_._11FEAnimImage",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80278a34",
-            "size": 116,
-            "kind": "function",
-            "name": "Clone__11FEAnimImageb",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80278aa8",
-            "size": 48,
-            "kind": "function",
-            "name": "_._13FESimpleImage",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80278ad8",
-            "size": 96,
-            "kind": "function",
-            "name": "Clone__13FESimpleImageb",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80278b38",
-            "size": 200,
-            "kind": "function",
-            "name": "_._t10FEPoolNode2Z8FEScripti32",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80278c00",
-            "size": 100,
-            "kind": "function",
-            "name": "_._10FESlotNode",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80278c64",
-            "size": 92,
-            "kind": "function",
-            "name": "_._10FESlotPool",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80278cc0",
-            "size": 80,
-            "kind": "function",
-            "name": "_._10FETypeNode",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80278d10",
-            "size": 84,
-            "kind": "function",
-            "name": "_._11FEFieldNode",
             "evidence": "unknown-file"
           }
         ]

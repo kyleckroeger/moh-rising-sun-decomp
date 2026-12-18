@@ -6,6 +6,22 @@ an artifact named `GR8E69_report`, as required by the
 [decomp.dev integration guide](https://decomp.wiki/tools/decomp-dev).
 There is no decomp.dev-specific repository metadata file.
 
+## Native SN destructor sections
+
+For an implicitly generated virtual destructor, ProDG can emit the entire
+function in a weak `.gnu.linkonce.t._._<class>` section alongside its native
+class table. The opt-in `linkonce_destructor` manifest field is restricted to
+a single SN destructor with its matching `.gnu.linkonce.d._vt.<class>` table.
+The input must have one weak function at offset zero covering the entire
+executable section, with the original size. Regular text in that object must
+consist solely of declared, absent, unused functions. All dependency and
+relocation checks still apply.
+
+The native linker places the destructor in `.text` and strips unused code.
+The final function must have the original global binding, address, size and
+bytes. The complete class table is checked separately as initialized data.
+The section mapping adds no code credit of its own.
+
 ## Verification boundary
 
 The public workflow validates a **locally verified snapshot**. It does not have
