@@ -22,6 +22,9 @@ template <class T> struct list_node {
         next = h;
         prev = h;
     }
+    // Sound list specializations manage nontrivial payload lifetimes.
+    void DestroyValue() {}
+    void CopyValue(const T &value) { data = value; }
     list_node *prev;
     list_node *next;
     T data;
@@ -77,7 +80,7 @@ template <class T> class list {
             freeList = added->next;
             added->prev = 0;
             added->next = 0;
-            added->data = value;
+            added->CopyValue(value);
             tail->next = added;
             added->prev = tail;
             tail = added;
@@ -91,6 +94,7 @@ template <class T> class list {
         list_node<T> *n = head.next;
         while (n != &head) {
             list_node<T> *next = n->next;
+            n->DestroyValue();
             n->prev = 0;
             n->next = freeList;
             freeList = n;
@@ -102,9 +106,7 @@ template <class T> class list {
     void swap(list &other) {
         Exchange(count, other.count);
         Exchange(capacity, other.capacity);
-        list_node<T> *p = pool;
-        pool = other.pool;
-        other.pool = p;
+        Exchange(pool, other.pool);
         Exchange(freeList, other.freeList);
         Exchange(owned, other.owned);
         if (count != 0) {
@@ -170,6 +172,7 @@ template <class T> class list {
         list_node<T> *n = head.next;
         while (n != &head) {
             list_node<T> *next = n->next;
+            n->DestroyValue();
             n->prev = 0;
             n->next = freeList;
             freeList = n;

@@ -676,3 +676,46 @@ Codex assisted the reconstruction from the pinned executable.
 [PowerPC checks](../tests/test_startup.py) exercise empty, populated, borrowed
 and reusable pools, handle priority, callback filtering, whiz-by copies and the
 signed conversion. Allocation and schedule removal use stubs. No audio is played.
+
+## Parameter events, alias selection and voice storage
+
+These 11 AI-assisted reconstructions add 7,016 bytes from `Moh3SoundEvent.cpp`
+with the existing ProDG 3.8.1 sound profile.
+
+| Group | Functions | Code bytes |
+| --- | ---: | ---: |
+| NPC voice manager constructor and whiz-by initialization | 2 | 2,732 |
+| Gunshot, impact, movement opcode and AI vocal parameter constructors | 4 | 920 |
+| Gunshot, impact, movement opcode, reload and weapon selection dispatch | 5 | 3,364 |
+
+The constructors convert a signed integer distance from different parameter
+offsets to float. The [default values](../include/game/SoundParameterInit.h)
+occupy a separate read-only section, preserving their four-byte alignment
+and the conversion constant's eight-byte alignment. The initial zero at
+`+0x0c` also supplies `+0x28` before the parameter-specific write.
+Parameter declarations cover only the accessed words.
+
+The dispatchers clear the entry pool, look up aliases by CRC and apply
+azimuth, distance and emitter to each matching entry. In positive zones
+the weapon handlers first try a `_Zone%d` suffix and retry without it.
+Movement and impact try the surface-specific name first when a surface
+is present. Both fall back to the base name without a zone. Impact checks
+the paused flag before clearing the pool. It uses one-based projectile
+indices and lacks the upper zone check in the other handlers. The original
+index and buffer preconditions still apply.
+
+Gunshots have two lists of six handles. Impacts use one list of three.
+A full list drops the oldest scheduled sound before the lookup, even if
+no replacement is found. Only a nonzero scheduling result goes on the
+front of the list. Gunshots also set callback mask 2.
+
+The voice manager reserves 75 recent records followed by 32 active voices.
+The whiz-by list reserves three 92-byte nodes. Both explicitly construct
+and destroy nontrivial payloads when growing their lists. They share the
+[allocator label](Progress.md#counting-rules) with `moh_init_script`.
+The five dispatchers share an eight-byte suffix pool at `0x802ab3dc`.
+
+[PowerPC fixtures](../tests/test_event_aliases.py) compare original and
+compiled functions with stubbed calls. They check allocation and reuse,
+signed conversion, alias fallback, callback fields, eviction and scheduling
+failure. No audio hardware is exercised.

@@ -140,8 +140,11 @@ def validate_shared_rodata(unit, section, by_id):
     """Fragments of one original file may emit the same complete literal pool."""
     owner_id = section["shared_from"]
     owner = by_id.get(owner_id) if isinstance(owner_id, str) else None
-    if (not owner or owner is unit or section["name"] != ".rodata"
-            or set(section) != {"name", "address", "size", "shared_from"}
+    keys = {"name", "address", "size", "shared_from"}
+    if section["name"].startswith(".rodata."):
+        keys.add("target_name")
+    if (not owner or owner is unit or target_section(section) != ".rodata"
+            or set(section) != keys
             or not unit.get("original_file") or unit.get("original_file_index") is None
             or unit.get("compiler_family", "ProDG") != "ProDG"
             or owner.get("compiler_family", "ProDG") != "ProDG"
@@ -149,7 +152,7 @@ def validate_shared_rodata(unit, section, by_id):
                 "original_file", "original_file_index", "category", "compiler_version",
                 "compiler_flags", "include_dirs"))):
         raise ValueError("Invalid shared read-only pool or source scope")
-    expected = {k: section[k] for k in ("name", "address", "size")}
+    expected = {"name": ".rodata", "address": section["address"], "size": section["size"]}
     if [s for s in owner["sections"] if s["name"] == ".rodata"] != [expected]:
         raise ValueError("Shared read-only pool needs one complete, independent owner")
 

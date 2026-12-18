@@ -139,8 +139,8 @@ The scripted callback interprets the three parameters copied by
 `SoundAliasEvent::SendEvent` as an object, an event number and a subtitle index.
 It narrows the event number to 16 bits and skips -1. A negative subtitle index
 triggers a CRC lookup at +0x9c. Multiplayer suppresses display. These meanings
-are specific to this callback. The AI vocal parameter constructor remains open
-because its standalone literal pool did not reproduce the original alignment.
+are specific to this callback. The [AI vocal parameter constructor](../Sound.md#parameter-events-alias-selection-and-voice-storage)
+now matches with a separate default-value pool that preserves the original alignment.
 
 ## Event tables and vehicle state
 

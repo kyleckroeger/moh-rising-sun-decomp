@@ -84,7 +84,9 @@ Several fragments of one original ProDG file can emit the same literal pool.
 For example, the [sound initializers](Sound.md#event-pools-and-gunshots) all
 use one allocator label. The owner declares its complete `.rodata` section.
 Each other emitter adds `"shared_from": "moh_init_script"` to the identical
-section declaration. Both units must identify the same original file record,
+section declaration. A copy may also occupy a complete named read-only
+subsection with `target_name` set to `.rodata`, as in `moh_vocal_manager`.
+Its extent must equal the owner's entire pool. Both units must identify the same original file record,
 category, compiler, flags and include paths. Every compiled copy must match the
 original bytes. Only the owner's copy enters the image and data totals.
 Subranges, chains of owners, writable sections and code cannot use this rule.

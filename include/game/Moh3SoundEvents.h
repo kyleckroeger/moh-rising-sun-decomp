@@ -46,9 +46,13 @@ class ScriptDialogSoundAliasEvent : public ScriptSoundAliasEvent {
     virtual int SendEvent();
 };
 
-// Only the slots needed for the original tables are established for these events.
+// Event offsets are inferred from the constructors and dispatchers.
+// These views need not include all members of the original classes.
+struct AEMS_GUNSHOT;
 class GunshotSoundEvent : public Moh3SoundEvent {
   public:
+    int field_3c, field_40, field_44, field_48;
+    GunshotSoundEvent(const AEMS_GUNSHOT *);
     static int RemoveEvent(unsigned int);
     static void NotifyCallback(SoundEntry *, SoundCBEventCode);
     static void InitStaticData();
@@ -58,15 +62,20 @@ class GunshotSoundEvent : public Moh3SoundEvent {
     virtual int SendEvent();
     virtual int EndEvent(unsigned int);
 };
+struct AEMS_PROJIMPACTEVENT;
 class ProjImpactSoundEvent : public Moh3SoundEvent {
   public:
+    int field_3c;
+    ProjImpactSoundEvent(const AEMS_PROJIMPACTEVENT *);
     static void InitStaticData();
     static dwi::list<unsigned int> s_activeProjImpacts;
     virtual ~ProjImpactSoundEvent() {}
     virtual int SendEvent();
 };
+struct AEMS_OPCODESEVENT1;
 class OpCodesSoundEvent : public Moh3SoundEvent {
   public:
+    OpCodesSoundEvent(const AEMS_OPCODESEVENT1 *);
     virtual ~OpCodesSoundEvent() {}
     virtual int SendEvent();
 };
@@ -76,6 +85,8 @@ class WhizBySoundEvent : public Moh3SoundEvent {
     float field_48;
     int field_4c;
     float field_50;
+    static void InitStaticData();
+    WhizBySoundEvent();
     WhizBySoundEvent(const WhizBySoundEvent &);
     WhizBySoundEvent &operator=(const WhizBySoundEvent &);
     virtual ~WhizBySoundEvent() {}
@@ -89,8 +100,10 @@ class ReloadSoundEvent : public Moh3SoundEvent {
     virtual int SendEvent();
 };
 
+struct AEMS_AIVOCALSEVENT1;
 class AiVocalsSoundEvent : public Moh3SoundEvent {
   public:
+    AiVocalsSoundEvent(const AEMS_AIVOCALSEVENT1 *);
     int field_3c, field_40;
     virtual ~AiVocalsSoundEvent() {}
     virtual int SendEvent();
@@ -152,6 +165,7 @@ class VehicleMvmtSoundEvent : public Moh3SoundEvent {
 
 class ChangeWeaponSoundEvent : public Moh3SoundEvent {
   public:
+    int field_3c;
     virtual ~ChangeWeaponSoundEvent() {}
     virtual int SendEvent();
 };

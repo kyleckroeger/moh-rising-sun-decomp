@@ -2852,7 +2852,18 @@
     "stl_802908b8.json",
     "ai_OperationBase.json",
     "ai_OperationDestructors.json",
-    "ai_OperatorDestructor.json"
+    "ai_OperatorDestructor.json",
+    "moh_init_whiz.json",
+    "moh_vocal_manager.json",
+    "moh_gunshot_ctor.json",
+    "moh_impact_ctor.json",
+    "moh_opcodes_ctor.json",
+    "moh_aivocal_ctor.json",
+    "moh_gunshot_send.json",
+    "moh_impact_send.json",
+    "moh_opcodes_send.json",
+    "moh_select_send.json",
+    "moh_reload_send.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

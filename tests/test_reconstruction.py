@@ -34,10 +34,10 @@ class SourceVerification(unittest.TestCase):
         for unit in self.units:
             verify_unit(self.original, Elf32(self.linked(unit['id'])), unit)
         result = progress(self.original, self.units, self.project)
-        self.assertEqual(result['matching_code_bytes'], 1433576)
+        self.assertEqual(result['matching_code_bytes'], 1440592)
         self.assertEqual(result['total_executable_code_bytes'], 2492032)
         self.assertGreaterEqual(result['percent'], 25)
-        self.assertEqual(result['categories']['reconstructed_game'], 1037228)
+        self.assertEqual(result['categories']['reconstructed_game'], 1044244)
         self.assertEqual(result['categories']['restored_library'], 396348)
 
     def test_private_ppp_entry_point_requires_its_function_symbol(self):
@@ -389,6 +389,14 @@ class SharedPoolPolicy(unittest.TestCase):
                        {'include_dirs': []}, {'category': 'restored_library'}):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 validate_shared_rodata(dict(self.unit, **change), self.pool, self.units)
+
+    def test_named_copy_still_needs_the_complete_original_pool(self):
+        pool = dict(self.pool, name='.rodata.allocator', target_name='.rodata')
+        validate_shared_rodata(self.unit, pool, self.units)
+        for change in ({'size': 26}, {'address': '0x802aa87c'}, {'target_name': '.data'},
+                       {'name': '.text'}, {'name': '.rodata'}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                validate_shared_rodata(self.unit, dict(pool, **change), self.units)
 
     def test_owner_may_not_share_or_duplicate_the_pool(self):
         owner_pool = next(s for s in self.owner['sections'] if s['name'] == '.rodata')

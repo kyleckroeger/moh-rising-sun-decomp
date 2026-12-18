@@ -76,6 +76,9 @@ class SoundEntry {
     int filterEnabled; // +0xd0; gates the optional playback filter.
     // Descriptive views of the inline dirty-bit setters used by streams.
     void SetVolume(float value) { volume = value; updates |= 1; }
+    void SetCallback(int callback, int mask) { field_84 = callback; field_88 = mask; }
+    void SetAzimuth(int value) { azimuth = value; updates |= 4; }
+    void SetDistance(float value) { distance = value; updates |= 2; }
     void SetPitch(int value) { pitch = value; updates |= 8; }
     bool WantsCallback(int mask) const { return field_84 && (field_88 & mask); }
     void SetEmitter(const SoundEmitter *);

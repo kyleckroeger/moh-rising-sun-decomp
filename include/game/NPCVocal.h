@@ -10,6 +10,7 @@
 struct RecentSoundRecord {
     int patch, bankMask;
     float remaining;
+    RecentSoundRecord() : patch(-1), bankMask(0), remaining(0.0f) {}
 };
 
 class NPCVocalData {
@@ -34,6 +35,7 @@ class NPCVocalMan {
     int paused; // +0x44
     dwi::list<RecentSoundRecord> recent;
 
+    NPCVocalMan();
     int GetVocalTypePlaying(const void *) const;
     int HasVocalPlayedRecently(int, int);
     void AddOrReplaceVocal(const NPCVocalData &, RecentSoundRecord *);
