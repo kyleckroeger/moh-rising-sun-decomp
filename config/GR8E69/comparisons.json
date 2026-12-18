@@ -247,6 +247,7 @@
     "comparisons/ai_TransitionBlend.json",
     "comparisons/eagl_viewport_shape.json",
     "comparisons/feng_copy_bounded.json",
-    "comparisons/soundman_entries.json"
+    "comparisons/soundman_entries.json",
+    "comparisons/script_alarm_occupy.json"
   ]
 }

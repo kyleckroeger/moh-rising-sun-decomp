@@ -1,0 +1,60 @@
+{
+  "id": "script_alarm_queries",
+  "source": "src/script/alarm_queries.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800d806c",
+      "size": 832
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a2140",
+      "size": 12
+    }
+  ],
+  "functions": [
+    {
+      "name": "GetDistanceToAlarm__FP10ISceneNodeT0",
+      "address": "0x800d806c",
+      "size": 184,
+      "binding": 0
+    },
+    {
+      "name": "BIFunc_GetClosestAlarm__FPPiPv",
+      "address": "0x800d8124",
+      "size": 356,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AlarmIsAvailable__FPPiPv",
+      "address": "0x800d8288",
+      "size": 292,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "sqrtf": "0x80270538",
+    "g_alarms": "0x80309bd8",
+    "g_iCurrentBIFIndex": "0x803263e4",
+    "g_pBuiltInFunctions": "0x8032638c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "alarm.cpp",
+  "original_file_index": 964
+}

@@ -1095,6 +1095,26 @@ not `bsbifunc.cpp`. `AISetStatusVar` treats status variable 11 reaching 15 as a
 death (Frontline uses 13). `MechFollowPath` scales its speed by 1/59.94 and its
 angles by degrees-per-frame in radians.
 
+### Alarm registry
+
+Five additional functions in `alarm.cpp` match across 1,996 bytes. The 36-byte
+`g_alarms` list uses 16-byte nodes holding a scene node and its current occupant's
+script object. These field names are inferred. Registration reserves 15 nodes
+on first use. Unregistration sends event 233 to the occupant before removing
+the entry. The script must stay within the available capacity.
+
+Both queries call the local `GetDistanceToAlarm` for full three-dimensional
+distance. For ordered inputs, a free alarm must be closer than 50 units.
+Equal distances favor the first entry. The code retains the unordered floating
+point comparison from the target. The closest query returns a script object
+or zero, while the availability query returns 1 or 0.
+
+`BIFunc_SetAlarmOccupy` is a registered partial. Its native build uses one
+fewer instruction to get the two stack arguments (328 of 332 bytes). The
+original remains linked. The isolated PowerPC cases in
+`tests/test_alarms_and_messages.py` check claim, release, missing alarm,
+occupied and tied selections, the cutoff and the removal notification.
+
 **Remaining blockers.** Some built-ins still need storage or scope work before
 acceptance:
 - `AttachMMGProp` and `DetachMMGProp` read the hand-name strings now owned by

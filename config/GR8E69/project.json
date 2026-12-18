@@ -2887,7 +2887,13 @@
     "ai_GrenadeResponseScore.json",
     "ai_GrenadeResponseStart.json",
     "ai_GrenadeResponseTracking.json",
-    "ai_GrenadeResponseUpdate.json"
+    "ai_GrenadeResponseUpdate.json",
+    "pum_startup.json",
+    "pum_subtitle_index.json",
+    "pum_message_records.json",
+    "pum_message_load.json",
+    "script_alarm_registry.json",
+    "script_alarm_queries.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

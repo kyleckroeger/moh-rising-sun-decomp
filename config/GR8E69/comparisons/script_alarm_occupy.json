@@ -1,0 +1,36 @@
+{
+  "id": "compare_script_alarm_occupy",
+  "source": "src/script/alarm_occupy.cpp",
+  "category": "reconstructed_game",
+  "profile_from": "script_alarm_registry.json",
+  "evidence": "docs/Script.md#alarm-registry",
+  "strip_unused": false,
+  "comparison_functions": [
+    "BIFunc_SetAlarmOccupy__FPPiPv"
+  ],
+  "context_units": [],
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800d7f20",
+      "size": 332
+    }
+  ],
+  "functions": [
+    {
+      "name": "BIFunc_SetAlarmOccupy__FPPiPv",
+      "address": "0x800d7f20",
+      "size": 332,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_iCurrentBIFIndex": "0x803263e4",
+    "g_pBuiltInFunctions": "0x8032638c",
+    "g_alarms": "0x80309bd8"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "alarm.cpp",
+  "original_file_index": 964
+}
