@@ -21,7 +21,28 @@
     {
       "name": ".text",
       "address": "0x801c6d48",
-      "size": 720
+      "size": 860
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802ba118",
+      "size": 16
+    },
+    {
+      "name": ".data",
+      "address": "0x802ccdac",
+      "size": 4
+    },
+    {
+      "name": ".bss",
+      "address": "0x803feff8",
+      "size": 20,
+      "type": 8
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295b34",
+      "size": 4
     }
   ],
   "functions": [
@@ -30,10 +51,21 @@
       "address": "0x801c6d48",
       "size": 720,
       "binding": 0
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x801c7018",
+      "size": 96,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I._22GeoPrim_Moh3_Msh_Color.gNumVolatiles",
+      "address": "0x801c7078",
+      "size": 44,
+      "binding": 0
     }
   ],
   "externals": {
-    "_22GeoPrim_Moh3_Msh_Color.gNumVolatiles": "0x802ccdac",
     "_22GeoPrim_Moh3_Msh_Color.gIdentifier": "0x80452664",
     "_22GeoPrim_Moh3_Msh_Color.gDefaultPCode": "0x802ccdb0",
     "_22GeoPrim_Moh3_Msh_Color.gLastVolatileSource": "0x80452668",
@@ -55,7 +87,10 @@
     "SetArray__Q24EAGL12RenderMethod7_GXAttrPvUc": "0x801dd938",
     "CompBlock003Moh3_Msh_Color__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData": "0x801c5ad8",
     "CompBlock004Moh3_Msh_Color__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData": "0x801c61c8",
-    "_12EAGLInternal.CurrentVariation": "0x802cdae0"
+    "_12EAGLInternal.CurrentVariation": "0x802cdae0",
+    "Moh3_Msh_Color_FieldNames": "0x802ccd68",
+    "Moh3_Msh_Color_FieldSizes": "0x802ccd8c",
+    "__Q24EAGL12RenderMethodPFPQ24EAGL7GeoPrim_vPPcPiPc": "0x801dd910"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
@@ -64,6 +99,8 @@
   "local_externals": [
     "staticdata.1302",
     "CompBlock003Moh3_Msh_Color__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData",
-    "CompBlock004Moh3_Msh_Color__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData"
+    "CompBlock004Moh3_Msh_Color__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData",
+    "Moh3_Msh_Color_FieldNames",
+    "Moh3_Msh_Color_FieldSizes"
   ]
 }

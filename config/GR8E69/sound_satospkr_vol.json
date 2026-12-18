@@ -20,7 +20,7 @@
     {
       "name": ".text",
       "address": "0x8022315c",
-      "size": 132
+      "size": 196
     },
     {
       "name": ".rodata",
@@ -34,11 +34,21 @@
       "address": "0x8022315c",
       "size": 132,
       "binding": 1
+    },
+    {
+      "name": "SNDI_freespkrtable__Fv",
+      "address": "0x802231e0",
+      "size": 64,
+      "binding": 1
     }
   ],
   "externals": {
+    "sndgs": "0x804108fc",
     "sndaztospkr": "0x8041d11c",
-    "sndgs": "0x804108fc"
+    "SNDSYS_entercritical": "0x8021f948",
+    "sndaztospkr_buf": "0x8041d118",
+    "SNDMEMI_free__FPv": "0x8021b034",
+    "SNDSYS_leavecritical": "0x8021f988"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

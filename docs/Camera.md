@@ -209,10 +209,30 @@ static references, not runtime-frequency or additional-progress claims.
 
 The batch preserves all 906 previously accepted unit records and the complete
 rebuilt analysis-image identity. Runtime and emulator behavior remain untested.
-Pitch/roll/yaw and the matrix/plane transform experiments still have compiler
-output differences and remain ignored research without source credit.
+The [camera axis rotations](#camera-axis-rotations) now have measured partial
+source. The matrix/plane transform experiments remain uncredited research.
 
 `InitClass`, `ShutdownClass`, `BeginUpdate`, `AttemptUpdate`, `CommitUpdate`, `Draw`,
 `IsDrawEnabled` and `IsVisible` are also reconstructed. `AttemptUpdate` writes position
 components into the `+8` float of the objects held at `+0x20`..`+0x2c`; that slot's purpose
 is not established.
+
+## Camera axis rotations
+
+[`angles.cpp`](../src/camera/angles.cpp) reconstructs three 264-byte methods
+with AI assistance from the GR8E69 instructions. `Pitch` at `0x8012c188`,
+`Roll` at `0x8012c290` and `Yaw` at `0x8012c398` use the x, y and z axes
+respectively and negate the input angle. Each saves the position, clears it,
+builds a rotation and multiplies that rotation by a scratch copy of the
+matrix. The method then restores the position and clears the world-to-clip
+and world-to-camera flags. The camera-to-clip flag remains unchanged.
+This operand order differs from [`CMatrix::Rotate`](Matrix.md#rotation-coordinate-conversion-and-startup).
+
+The three eight-byte constant pools and function lengths agree. Each method
+differs by 163 bytes, including register allocation and scheduling of the
+axis temporary and invalidation stores. Objdiff reports 85.363640% for Pitch
+and Roll and 85.439390% for Yaw. All 792 bytes remain original context.
+[`test_draw_context_matrices.py`](../tests/test_draw_context_matrices.py)
+checks each axis with the matrix class initialized and uninitialized.
+It stubs rotation construction, checks the requested axis and angle, and
+compares the updated objects on PowerPC. This leaves in-game behavior untested.

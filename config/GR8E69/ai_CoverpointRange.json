@@ -1,0 +1,56 @@
+{
+  "id": "ai_CoverpointRange",
+  "source": "src/ai/CoverpointRange.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800f28e8",
+      "size": 372
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a4cb8",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "UpdateCoverpointsOutOfArea__19CCoverpointBehaviorPC10ISceneNode",
+      "address": "0x800f28e8",
+      "size": 372,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_CoverpointsOutOfAreaValid": "0x802c34a0",
+    "g_Coverpoints": "0x8031d02c",
+    "g_CoverpointsOutOfAreaIterator": "0x8031d034",
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "g_bCoopMultiplayer": "0x802c1b2c",
+    "FixHeight__11CCoverPoint": "0x800e2324",
+    "GetPosition__C13TriggerObjectR8CVector3": "0x80122c4c",
+    "DistanceSquared__C8CVector3RC8CVector3": "0x8007bdac",
+    "SetOutOfArea__11CCoverPointb": "0x800e1e64"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "CoverpointBehavior.cpp",
+  "original_file_index": 1087
+}

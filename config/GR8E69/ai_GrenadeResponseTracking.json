@@ -1,0 +1,70 @@
+{
+  "id": "ai_GrenadeResponseTracking",
+  "source": "src/ai/GrenadeResponseTracking.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800f03d8",
+      "size": 1028
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a4a9c",
+      "size": 32
+    }
+  ],
+  "functions": [
+    {
+      "name": "FinishedResponse__24CGrenadeResponseBehaviorP13CThrownBullet",
+      "address": "0x800f03d8",
+      "size": 244,
+      "binding": 1
+    },
+    {
+      "name": "GrenadeAlive__24CGrenadeResponseBehaviorP13CThrownBullet",
+      "address": "0x800f04cc",
+      "size": 204,
+      "binding": 1
+    },
+    {
+      "name": "GrenadeDestroyed__24CGrenadeResponseBehaviorP13CThrownBullet",
+      "address": "0x800f0598",
+      "size": 456,
+      "binding": 1
+    },
+    {
+      "name": "IsBeingHandled__24CGrenadeResponseBehaviorP13CThrownBullet",
+      "address": "0x800f0760",
+      "size": 124,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_ActiveGrenades": "0x8031cfd4",
+    "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90",
+    "DebugMsg__FPCce": "0x80279094",
+    "g_RespondingAIs": "0x8031d00c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "GrenadeResponseBehavior.cpp",
+  "original_file_index": 1079,
+  "local_externals": [
+    "g_ActiveGrenades",
+    "g_RespondingAIs"
+  ]
+}

@@ -7,8 +7,8 @@ them, then follows the callbacks into scripted dialogue and vehicle audio.
 
 | Status | Functions | Original code bytes |
 | --- | ---: | ---: |
-| Exact and linked | 41 | 3,836 |
-| Measured partial | 25 | 7,744 |
+| Exact and linked | 43 | 4,260 |
+| Measured partial | 23 | 7,320 |
 
 ## Evidence and scope
 
@@ -42,11 +42,13 @@ for the individual symbols, dependencies and data ownership.
 | Script alias `SendEvent` | `0x801605e8` | 40 |
 | Script alias `EndEvent`, `NotifyScriptCallback` | `0x8016070c` | 240 |
 | NPC vocal copy constructor, assignment, `DecrementObjGate`, then `ResolveBankMask` | `0x801607fc` | 408 |
+| `GetVocalTypePlaying` | `0x80161068` | 120 |
 | `HasVocalPlayedRecently` | `0x801610e0` | 180 |
 | `StartGateCountdown` and script dialogue constructor | `0x80161710` | 180 |
 | Dialogue `NotifyScriptCallback` | `0x80161ce8` | 84 |
 | AI vocal `EndEvent`, `NotifyCallback` | `0x8016476c` | 100 |
 | Vehicle movement event constructor from parameters | `0x80165738` | 296 |
+| Vehicle copy constructor | `0x80165860` | 304 |
 | Vehicle assignment, `SetEmitter`, `CheckValidInputs` | `0x80165990` | 300 |
 | Vehicle `GetObjSpeed` | `0x80166554` | 72 |
 | Twelve event destructors, base `UpdateEvent` and ambient `EndEvent` | `0x801676c0` | 708 |
@@ -68,14 +70,12 @@ unequal bytes and any length delta. Objdiff measures instruction similarity.
 | LoadLevelBus | `0x8015c938` | 168 | 168 | 13 | 94.83% |
 | SearchForAlias | `0x8015cfc0` | 140 | 140 | 7 | 97.71% |
 | DoScriptCallback | `0x80160610` | 252 | 248 | 92 | 82.16% |
-| GetVocalTypePlaying | `0x80161068` | 120 | 120 | 2 | 99.67% |
 | AddOrReplaceVocal | `0x80161194` | 468 | 460 | 93 | 92.72% |
 | RemoveVocal by handle | `0x80161368` | 220 | 224 | 149 | 88.80% |
 | RemoveVocal by object | `0x80161444` | 240 | 240 | 22 | 92.75% |
 | Vocal manager update | `0x80161534` | 476 | 488 | 207 | 81.69% |
 | Script dialogue send | `0x80161ac4` | 548 | 548 | 71 | 88.70% |
 | AI voice entry selection | `0x8016428c` | 212 | 224 | 93 | 92.60% |
-| Vehicle copy constructor | `0x80165860` | 304 | 304 | 2 | 99.97% |
 | AddSoundsToScheduler | `0x80165abc` | 200 | 208 | 119 | 92.76% |
 | ComputePitch | `0x80165ca4` | 256 | 256 | 46 | 88.13% |
 | Vehicle send | `0x80165da4` | 200 | 192 | 110 | 86.52% |
@@ -86,10 +86,10 @@ unequal bytes and any length delta. Objdiff measures instruction similarity.
 | FindVehicleMvmtSoundBySoundHandle | `0x80166b90` | 108 | 96 | 74 | 78.30% |
 | AddVehicleMvmtSound | `0x80166bfc` | 116 | 108 | 69 | 80.90% |
 
-The closest partials differ by two bytes each. In the vehicle copy constructor
-two pointer resets occur in the opposite order. The vocal type lookup compares
-the same two registers in reverse order before testing equality. Both still
-require an exact match before promotion.
+Two former partials now match exactly. The [shared copy helper](../../include/game/SoundEventCopy.h)
+resets the emitter before the listener. The vocal lookup puts the input object
+on the left of the equality test. Both changes preserve the observed behavior
+and resolve the two differing bytes in each original comparison.
 
 ## What the scheduler owns
 
@@ -139,8 +139,8 @@ The scripted callback interprets the three parameters copied by
 `SoundAliasEvent::SendEvent` as an object, an event number and a subtitle index.
 It narrows the event number to 16 bits and skips -1. A negative subtitle index
 triggers a CRC lookup at +0x9c. Multiplayer suppresses display. These meanings
-are specific to this callback. The AI vocal parameter constructor remains open
-because its standalone literal pool did not reproduce the original alignment.
+are specific to this callback. The [AI vocal parameter constructor](../Sound.md#parameter-events-alias-selection-and-voice-storage)
+now matches with a separate default-value pool that preserves the original alignment.
 
 ## Event tables and vehicle state
 
@@ -158,8 +158,9 @@ scene nodes, and can stop or restart a stored event. The first draft invoked
 one-shot playback on the incoming object. Eight differential cases exposed the
 wrong receiver. The original at `0x80166190` loads the stored list payload into
 the receiver register before the call at `0x801661ac`. The maintained source
-uses that stored event. Audio synthesis, the one-shot player itself and the
-full vehicle callback remain outside this batch.
+uses that stored event. The [follow-up reconstruction](../Sound.md#stream-changes-and-moving-emitters)
+includes one-shot playback and the vehicle callback. Audio synthesis remains
+outside the scope of these checks.
 
 ## Verification
 

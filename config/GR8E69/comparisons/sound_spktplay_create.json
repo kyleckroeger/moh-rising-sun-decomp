@@ -1,0 +1,59 @@
+{
+  "id": "compare_sound_spktplay_create",
+  "source": "src/sound/ea/spktplay.cpp",
+  "category": "reconstructed_game",
+  "profile_from": "sound_spktplay.json",
+  "evidence": "docs/Sound.md#voice-allocation-and-packet-playback",
+  "strip_unused": false,
+  "comparison_functions": [
+    "SNDPKTPLAY_create"
+  ],
+  "context_units": [
+    "sound_spktplay"
+  ],
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8021e9b8",
+      "size": 392
+    }
+  ],
+  "functions": [
+    {
+      "name": "SNDPKTPLAYI_gethighchannel__Fii",
+      "address": "0x8021e9b8",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "SNDPKTPLAYI_overhead__Fi",
+      "address": "0x8021ea0c",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "SNDPKTPLAY_overhead",
+      "address": "0x8021ea18",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "SNDPKTPLAY_create",
+      "address": "0x8021ea4c",
+      "size": 244,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "sndgs": "0x804108fc",
+    "SNDPLATFORM_packetoverhead__Fv": "0x8021cf08",
+    "SNDSYS_entercritical": "0x8021f948",
+    "sndpps": "0x8041cd00",
+    "SNDSYS_leavecritical": "0x8021f988",
+    "SNDPLATFORM_packetplaycreate__FiPv": "0x8021cf10"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "spktplay.c",
+  "original_file_index": 3076
+}

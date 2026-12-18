@@ -31,7 +31,7 @@ CAreaSearchNode::CAreaSearchNode() {
     pathNode = 0;
     optimized = 0;
     open = 0;
-    unknown34 = 0;
+    jumpLink = 0;
 }
 
 CAreaSearchNode::~CAreaSearchNode() {

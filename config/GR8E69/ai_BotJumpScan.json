@@ -1,0 +1,53 @@
+{
+  "id": "ai_BotJumpScan",
+  "source": "src/ai/BotJumpScan.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8009fc90",
+      "size": 196
+    },
+    {
+      "name": ".data",
+      "address": "0x802c257c",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "FindJumpConnections2__Fv",
+      "address": "0x8009fc90",
+      "size": 196,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "InitJumpPoints__Fv": "0x800a0380",
+    "g_iNumPathFindingAreas": "0x802c347c",
+    "nLinksAdded": "0x802c2578",
+    "GetPathNodeByIndex__13AIPathFindingUs": "0x800e762c",
+    "IsEdgeConnected__C13CAreaPathNodei": "0x800e81c0",
+    "FindMatchingXYEdge__FP13CAreaPathNodei": "0x8009fd54"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "BotArea.cpp",
+  "original_file_index": 797,
+  "local_externals": [
+    "nLinksAdded"
+  ]
+}

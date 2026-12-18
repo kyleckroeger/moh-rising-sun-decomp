@@ -12,13 +12,27 @@ class FEMatrix4;
 struct FEObjData;
 struct FEObjectListEntry;
 struct FEMouseInfo;
+// The loader owns two resource caches. ShellLoaderMaps.h supplies their types.
 class ShellLoader {
   public:
+    ShellLoader();
     ~ShellLoader();
-    int Process();
+    int Startup();
+    int Shutdown();
+    void Process();
     int LoadPackage(const char *, unsigned char **, bool &);
     int LoadResources(FEPackage *, long, FEResourceRequest *);
     int UnloadResources(FEPackage *, long, FEResourceRequest *);
+    int LoadTexture(FEResourceRequest *, char *);
+    int LoadFont(FEResourceRequest *, char *);
+    void ReplaceFilenameExtension(char *, char *);
+    char *bigFile; // +0x00, from TLT_GetPauseBigFile.
+#ifdef GAME_SHELL_LOADER_MAPS_H
+    ShellFontMap fonts;    // +0x04
+    ShellSpriteMap sprites; // +0x14
+#else
+    unsigned char caches[0x20];
+#endif
 };
 enum EShellSoundType { EShellSoundType0 = 0 };
 enum EMovieType { EMovieTypeUnknown0 = 0 };

@@ -83,3 +83,9 @@ static void RenderMoh3_Cpt_Texture1Envmap(GeoPrim* primitive) {
         }
     }
 }
+
+int GeoPrim_Moh3_Cpt_Texture1Envmap::gNumVolatiles = 0;
+extern char* Moh3_Cpt_Texture1Envmap_FieldNames[];
+extern int Moh3_Cpt_Texture1Envmap_FieldSizes[];
+RenderMethod rm_Moh3_Cpt_Texture1Envmap(RenderMoh3_Cpt_Texture1Envmap, Moh3_Cpt_Texture1Envmap_FieldNames,
+    Moh3_Cpt_Texture1Envmap_FieldSizes, "Moh3_Cpt_Texture1Envmap");

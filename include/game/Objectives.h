@@ -7,6 +7,7 @@
 struct CUserMessageRecord {
     const char *text;
     unsigned short length;
+    unsigned char field06;
 };
 
 class CUserMessageTable {
@@ -14,6 +15,7 @@ class CUserMessageTable {
     CUserMessageTable();
     ~CUserMessageTable();
     void Unload();
+    void CreateUMStructFromFile();
     void Load(char *, char *, char *);
     int Loaded() const;
     const char *GetString(int);

@@ -1,0 +1,139 @@
+{
+  "id": "ai_SerializeInput",
+  "source": "src/eala/SerializeInput.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801ac454",
+      "size": 1736
+    },
+    {
+      "name": ".bss",
+      "address": "0x803f5564",
+      "size": 20,
+      "type": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "reset__20Serialize_MemManager",
+      "address": "0x801ac454",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "__dl__12SerializablePv",
+      "address": "0x801ac458",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "__Q29Serialize2InPcUi",
+      "address": "0x801ac45c",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "serialized__CQ29Serialize2InPCv",
+      "address": "0x801ac478",
+      "size": 156,
+      "binding": 1
+    },
+    {
+      "name": "serialize__Q29Serialize2InPvUiUi",
+      "address": "0x801ac514",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "serialize_ptr__Q29Serialize2InPvT1",
+      "address": "0x801ac518",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "start__Q29Serialize2InPvUiUi",
+      "address": "0x801ac560",
+      "size": 216,
+      "binding": 1
+    },
+    {
+      "name": "finish__Q29Serialize2InPv",
+      "address": "0x801ac638",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "size_of__FR12Serializable",
+      "address": "0x801ac63c",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "HashClassName__FPCc",
+      "address": "0x801ac678",
+      "size": 80,
+      "binding": 0
+    },
+    {
+      "name": "__ls__FRQ29Serialize3AnyRP12Serializable",
+      "address": "0x801ac6c8",
+      "size": 376,
+      "binding": 1
+    },
+    {
+      "name": "__tcf_0",
+      "address": "0x801ac840",
+      "size": 120,
+      "binding": 0
+    },
+    {
+      "name": "getRegistryMap__Fv",
+      "address": "0x801ac8b8",
+      "size": 132,
+      "binding": 0
+    },
+    {
+      "name": "Register__21IRegisterSerializablePCcP21IRegisterSerializable",
+      "address": "0x801ac93c",
+      "size": 228,
+      "binding": 1
+    },
+    {
+      "name": "DoRestore__21IRegisterSerializableiP12Serializable",
+      "address": "0x801aca20",
+      "size": 252,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.Q29Serialize2In": "0x802ec0c8",
+    "insert_unique__Q24_STLt8_Rb_tree5ZPCvZQ24_STLt4pair2ZCPCvZUiZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCPCvZUiZQ24_STLt7greater1ZPCvZQ24_STLt9allocator1ZQ24_STLt4pair2ZCPCvZUiGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCPCvZUiZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCPCvZUiRCQ24_STLt4pair2ZCPCvZUi": "0x80291388",
+    "_M_erase__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZP21IRegisterSerializableZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZP21IRegisterSerializableZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZP21IRegisterSerializablePQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCiZP21IRegisterSerializable": "0x802915f4",
+    "__builtin_delete": "0x801a8990",
+    "__builtin_new": "0x801a8910",
+    "atexit": "0x80264e58",
+    "insert_unique__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZP21IRegisterSerializableZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZP21IRegisterSerializableZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZP21IRegisterSerializableGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCiZP21IRegisterSerializableZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCiZP21IRegisterSerializableRCQ24_STLt4pair2ZCiZP21IRegisterSerializable": "0x80291888"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "serialize.cpp",
+  "original_file_index": 2241
+}

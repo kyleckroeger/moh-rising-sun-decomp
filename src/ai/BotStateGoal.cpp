@@ -8,7 +8,7 @@ long long MathFunRandomI64(long long, long long);
 // Whether the walk has run off its node list with no pending step. Name inferred; inlined in its callers.
 static inline int PathWalkEnded(CAIAreaPathFinding &path) {
     int ended = 0;
-    if (path.pathFinished || (int)path.currentNode == path.field80)
+    if (path.pathFinished || path.currentNode == path.goalNode)
         ended = 1;
     return ended;
 }
@@ -25,7 +25,7 @@ int CBotObject::GoalReached() {
     case 5:
     case 6:
     case 7:
-        if (PathWalkEnded(aiObject->areaPathFinding) && !aiObject->areaPathFinding.fieldA4 &&
+        if (PathWalkEnded(aiObject->areaPathFinding) && !aiObject->areaPathFinding.followLink &&
             aiObject->areaPathFinding.walkPhase != 2) {
             CVector3 where(aiObject->position);
             if (!(aiObject->areaPathFinding.destination.DistanceSquaredXY(where) >= 0.25f))
@@ -33,7 +33,7 @@ int CBotObject::GoalReached() {
         }
         break;
     case 8:
-        if (PathWalkEnded(aiObject->areaPathFinding) && !aiObject->areaPathFinding.fieldA4 &&
+        if (PathWalkEnded(aiObject->areaPathFinding) && !aiObject->areaPathFinding.followLink &&
             aiObject->areaPathFinding.walkPhase != 2) {
             CVector3 where(aiObject->position);
             if (!(aiObject->areaPathFinding.destination.DistanceSquaredXY(where) >= 9.0f))

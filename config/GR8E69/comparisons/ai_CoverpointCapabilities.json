@@ -1,0 +1,34 @@
+{
+  "id": "compare_ai_CoverpointCapabilities",
+  "source": "src/ai/CoverpointCapabilities.cpp",
+  "category": "reconstructed_game",
+  "profile_from": "ai_CoverpointArrived.json",
+  "evidence": "docs/Behaviors.md#bot-paths-and-cover",
+  "strip_unused": false,
+  "comparison_functions": [
+    "GetCapabilities__19CCoverpointBehavior11ECapability"
+  ],
+  "context_units": [],
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800f1770",
+      "size": 184
+    }
+  ],
+  "functions": [
+    {
+      "name": "GetCapabilities__19CCoverpointBehavior11ECapability",
+      "address": "0x800f1770",
+      "size": 184,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GetStyle__C11CCoverPoint": "0x800e1b48"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "CoverpointBehavior.cpp",
+  "original_file_index": 1087
+}

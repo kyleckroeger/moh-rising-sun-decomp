@@ -32,7 +32,7 @@ int CBotObject::ChaseDecision(bool orGoto) {
         enemyInView->position = position;
         CAreaPathNode *node = AIPathFinding::GetPathNodeByIndex(cover.pathNode);
         CalcAStarPath(cover.positions[cover.index], node);
-        coverPending = 1;
+        cover.coverPending = 1;
         combatMode = 1;
         coverTimers[0] = 0.0f;
         coverTimers[1] = 0.0f;

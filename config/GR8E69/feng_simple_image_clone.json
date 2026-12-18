@@ -1,0 +1,52 @@
+{
+  "id": "feng_simple_image_clone",
+  "source": "src/frontend/feng_simple_image_clone.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80278aa8",
+      "size": 144
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80298090",
+      "size": 36
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._13FESimpleImage",
+      "address": "0x80278aa8",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "Clone__13FESimpleImageb",
+      "address": "0x80278ad8",
+      "size": 96,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.13FESimpleImage": "0x802e1348",
+    "_._8FEObject": "0x80050280",
+    "DWI_alloc": "0x801a8670",
+    "__8FEObjectRC8FEObjectb": "0x8005002c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

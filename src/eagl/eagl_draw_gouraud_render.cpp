@@ -63,3 +63,9 @@ static void RenderSingleDrawGouraud(GeoPrim* primitive) {
         }
     }
 }
+
+int GeoPrim_SingleDrawGouraud::gNumVolatiles = 2;
+extern char* SingleDrawGouraud_FieldNames[];
+extern int SingleDrawGouraud_FieldSizes[];
+RenderMethod rm_SingleDrawGouraud(RenderSingleDrawGouraud, SingleDrawGouraud_FieldNames,
+    SingleDrawGouraud_FieldSizes, "SingleDrawGouraud");

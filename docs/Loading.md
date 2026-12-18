@@ -64,9 +64,30 @@ The game's loading and destructor path has not been exercised in Dolphin.
 
 ## Toilet
 
-`Toilet` is the game's file loader, with one global instance, `g_toilet`. The image records no
-name for its source file. `include/game/Toilet.h` holds a view of the class: names of the class,
-functions and global come from the symbol table, and member names are inferred from use.
+`Toilet` is the game's file loader, with one global instance, `g_toilet`.
+The file record at symbol index 2188 names `toilet.cpp`. It owns the load
+callbacks, filename pointers, lock override, prime list and startup functions.
+The class, functions and global are named by symbols. The fields in
+[`Toilet.h`](../include/game/Toilet.h) are inferred from use. Codex assisted
+the loader and allocator work from the pinned GameCube executable.
+
+The initializer registers a 408-byte loader in BSS. Its constructor zeros
+the two file tables, the four archive words at +0x184 and six filename pointers.
+The three stores at +0x138 through +0x140 address the global even though
+the constructor has a receiver. The archive uses placement construction to
+preserve the observed startup without an extra global destructor.
+`TLT_UnLoadLevelRelocationFile` explicitly releases the archive.
+The 20 callback pointers in `g_ToiletLoadStates` and the constructor entry are
+verified separately from the executable code. They earn no progress credit.
+
+The language setup builds six paths in order, covering prompt offsets,
+strings and aliases followed by the equivalent level files. It preserves a
+cached entry when its path is unchanged. A changed path releases the loaded
+buffer and the old name separately. System loading mounts the global and
+mission archives when their handles are zero. It skips entries with no
+name, a populated data pointer or the case-insensitive name `none`.
+`TLT_LoadFileNormal` warns when locked unless the override is set. It still
+loads the portion after the first colon and ORs 0x400 into the file flags.
 
 `TLT_CloseFile` returns without freeing when the pointer lies inside the level big file or either
 of the two other big-file buffers at `+0x120` and `+0x128`, and otherwise passes it to `DWI_free`.
@@ -79,20 +100,53 @@ file. A missing compartment big file or entry makes the size queries return -1.
 `TLT_Async_Load` runs one of 20 state functions from `g_ToiletLoadStates` and adds its result to
 the state. Its progress denominator is 21 for missions 2 through 4 and 22 for the others.
 
-The local symbols of the load states name the file `toilet.cpp`. The load states read the relocation file, the level big file, the pause big file, the animation
+The load states read the relocation file, the level big file, the pause big file, the animation
 bank and the optional MVD file through the asynchronous file calls. The animation bank and MVD are
 copied up to `VMStartLoc`; the bank then advances it by the size rounded past the next 32-byte
 boundary. `+0x194` indexes the sound banks while they load and also feeds the progress percentage.
 `TLT_Sound_GetCurrentAbk` returns null past the second bank. `TLT_Load_InitContent` checks version 2
 and checksum 0xa5658, then rebases the entries and name tables of resource types 0 and 4; the types'
-meanings are inferred. `TLT_Load_StartPause`, `TLT_Load_StartAnimation` and `TLT_Load_InitRepository`
-share strings with code outside these units and remain unreconstructed.
+meanings are inferred. `TLT_InitCompartment` and `TLT_Load_StartAnimation`
+emit the same 20-byte literal pool as `toilet_load_level`. All three outputs
+are checked at the same address. `TLT_Load_StartPause` still uses original
+code. Its format string occupies only the tail of the normal-load pool.
+The extension search walks the level big file with `BIG_locateentry` and
+compares each entry name's tail case-insensitively.
 
-Not reconstructed: the class constructor and language and system-file setup,
-`TLT_FindNextResourceByTypeAndVal` (6 differences, all parameter registers), and the two functions
-that use the file-local `s_ignoreLoadFileNormalLocked` (`TLT_ForceLoadFileNormalLocked`,
-`TLT_LoadFileNormal`), plus the repository functions after them. The extension search walks the
-level big file with `BIG_locateentry` and compares each entry name's tail case-insensitively.
+`CRtcFile::GetRelocationTable` uses the [existing STLport lower bound](GameContainers.md)
+over 12-byte records after the 24-byte archive header. The first word is a
+signed search key. The second is the pointer rebased by `Dearchive`. The
+third word is copied but its meaning is unknown. If the archive is absent
+the method returns before clearing the output. The wrapper supplies the key
+and returns the pointer without checking the success flag.
+
+### File repository comparisons
+
+The tables at +0x16c and +0x178 each contain a base pointer, capacity and
+used count. Insertion stores the file address as both key and value.
+Collisions advance by one eight-byte entry and wrap at the end. The two
+insertions link exactly. The following functions remain comparison-only.
+Run `python3 tools/comparisons.py` to reproduce the measurements.
+
+| Function | Bytes | Differing bytes | objdiff similarity |
+| --- | ---: | ---: | ---: |
+| `TLT_IsFileInRepository` | 216 | 8 | 99.259260% |
+| `TLT_IsFileInMVDRepository` | 216 | 8 | 99.259260% |
+| `TLT_Load_InitRepository` | 504 | 32 | 94.777780% |
+| `TLT_FindNextResourceByTypeAndVal` | 104 | 7 | 98.846150% |
+
+The two file lookups and value search differ in register choices. The value
+search starts with a null previous entry even when passed a non-null fourth
+argument. The initializer picks a prime at least one larger than the archive
+entry count, capped at the final list element. It sets empty keys to -1 and
+both outer sentinels to -2. Scheduling and register use around the first
+pair of sentinels and the MVD flag still differ.
+
+[`test_loader_runtime.py`](../tests/test_loader_runtime.py) compares isolated
+PowerPC runs for both tables, capacity boundaries, relocation keys, resource
+values, language changes, file loading and small-object pools. External
+file operations and allocation calls are stubbed. Disc I/O and the full
+game have not been exercised.
 
 ## Small-object pools and the DWI allocator
 
@@ -102,8 +156,11 @@ free bits, its element count, the free-word count, a used count and the element 
 `DWI_alloc` tries the pools for sizes up to `g_maxSmallSize` before `MEM_allocalign` with 64-byte
 alignment and fills the result with zero. Sizes above 256 add flag 0x100 unless the caller's flag
 0x80 is set; that bit is removed before the call. `DWI_realloc` copies the smaller of the two sizes.
-Verified: the code. Inferred: the member names and the flags' meanings. Not reconstructed:
-`allocSmall` and `freeSmall`.
+The member names and flag meanings are inferred. `allocSmall` checks the
+maximum size, scans eligible pools and clears the lowest free bit in the
+first available word. If a pool is full the search continues with the next
+eligible pool. `freeSmall` uses the half-open memory range, converts the pointer to
+an element index, restores its bit and decrements the used count.
 
 `BitBuffer` is a 2048-byte store written least significant bit first. The reader and writer are
 file statics; `Load` sign-extends results of 2 to 31 bits.
@@ -160,9 +217,84 @@ record's member names and the state meanings. Not reconstructed yet: `StartNonAl
 
 `RCMP::AV_SUBTITLE_ARRAY` holds the parsed subtitles, 52 bytes each, and `RCMP::VD_SUBTITLE` draws them with one `TAR` per
 shape in the subtitle shape file. The display's loops are unreduced, so its fragments build with `-fno-strength-reduce`;
-that describes the code, not necessarily the original setting. Verified: the array's construction, destruction and lookup, a subtitle's defaults and setters, and the display's `Init`,
-`DeleteTars`, `CreateTars` and accessors. Inferred: member names. Not reconstructed: `FindSubtitle` (four instructions of
-order), the subtitle script parser (`AV_SUBTITLE_ARRAY::Init` and its helpers), `CreateWrappedStrings`, `Draw`.
+that describes the code, not necessarily the original setting. The array's construction, destruction, lookup and
+frame search match, as do the default subtitle settings, setters, display initialization, TAR management and
+accessors. The [shared declarations](../include/game/RcmpSubtitle.h) use inferred member names.
+The subtitle script parser (`AV_SUBTITLE_ARRAY::Init` and helpers) and display `Draw` remain open.
+
+### Subtitle text and wrapping
+
+This AI-assisted pass adds **19 matching functions and 6,408 executable bytes**.
+It builds on the font code already in this project, which used Frontline as
+a semantic reference. The GameCube symbols, instructions, pools and branch
+targets were checked against GR8E69.
+
+| Fragment | Entry | Functions added | Matching code bytes |
+| --- | --- | ---: | ---: |
+| [Font drawing and measurement](../src/ea/font_text.cpp) | `0x80293ebc` | 4 | 4,208 |
+| [Install driver extensions](../src/ea/fontdriver.cpp) | `0x802062f4` | 1 | 48 |
+| [Width tests, lengths and wrappers](../src/ea/wordwrap.cpp) | `0x801b4960` | 6 | 280 |
+| [Wrapping templates](../src/ea/wordwrap_text.cpp) | `0x80291ca0` | 6 | 1,656 |
+| [Frame search](../src/ea/subtitle_find.cpp) | `0x801b1350` | 1 | 148 |
+| [Coordinate helper](../src/ea/subtitle_coord.cpp) | `0x801b341c` | 1 | 68 |
+
+The old `fontdraw.cpp` fragment emitted the four entry points and `FONT_switchcase`.
+The drawing and measurement templates now have explicit instantiations for both
+unsigned character widths. The entry points forward to void templates and
+the known callers consume no return value. Their return declarations are
+inferred. The unchanged entry-point bytes receive no additional credit.
+
+The [font view](../include/game/Font.h) combines the glyph count at +10,
+flags at +12, line height bytes at +18 and +19, and table offset at +20
+with the existing scale, color and depth fields. Flag `0x40000` selects
+16-byte glyphs with a signed halfword advance at +14. Otherwise the stride
+is 12 and the advance is a signed byte at +8. Both text widths use the
+same two layouts. Slot lookup uses the original signed comparison against
+`code - 32` and then falls back to binary search. A missing newline resets
+horizontal position and kerning. Other misses try the opposite case and
+then character 127. The selected code carries into the next kerning call.
+The bounding box retains the target's unordered floating-point branches.
+
+The [driver views](../include/game/FontDriver.h) describe 20 bytes of callbacks
+and 28 bytes of extension storage. Installation copies the size supplied in
+the first word. The batched path sends up to 128 entries at a time and the
+user callback receives a first-batch flag. The font units use the existing
+`-G8 -fno-strength-reduce` profile. The complete 64-byte pool at `0x802bf2a8`
+matches, as do calls to the file-local case helper.
+
+Both RCMP wrappers require the width limit to be **strictly greater** than
+the measured width. A fitting string is borrowed unchanged. Otherwise the
+routine works on a stack copy, records space positions and replaces selected
+spaces with newlines. It inserts a line break inside a word when needed and
+advances the remaining space pointers after moving the suffix. The final copy
+uses the RCMP allocation callback. Its 24-byte label pool at `0x802b865c`
+matches. These fragments share the RCMP `-G0 -fno-strength-reduce` profile.
+The two length helpers preserve their local binding in `wordwrap.cpp`.
+
+`FindSubtitle` returns null for an empty array. Otherwise it finds the first
+frame greater than or equal to the query, then takes the preceding index,
+clamped to the available entries. A query at the exact start of the second
+subtitle therefore still selects the first. `Coord` returns four floats.
+The choice of `COORD4` follows the return storage and does not establish a
+historical type name.
+
+[CreateWrappedStrings](../src/ea/subtitle_wrap.cpp) remains a comparison.
+The shape index selects a texture, and two hotspots override the subtitle
+width with the difference of their horizontal coordinates. A valid locale
+index selects the narrow or wide wrapper according to the display mode.
+The record keeps the texture at +40, borrowed text at +44 and only an
+owned result at +48. The original converts the unsigned width before the
+shape test. The draft retains that value and performs the conversion on the
+fallback path. Constant loading, register use and the stack frame still
+differ. Both bodies are 496 bytes, with 167 differing bytes and 86.258064%
+initial objdiff similarity. The 16-byte pool at `0x802b85d8` matches.
+Only the original function is in the verified image. It earns no exact credit.
+
+[Isolated PowerPC tests](../tests/test_font_and_conversions.py) cover glyph
+fallback, newline spacing, 128+1 batching, frame boundaries, both text
+widths, wrapping and ownership. The partial is checked against the original
+with stubbed locale, shape and text services. These checks do not exercise
+the in-game renderer or original game assets.
 
 ## MAD movie codec
 
@@ -255,3 +387,24 @@ The complete 80-byte pool at `0x802be900` and 456-byte pool at `0x802be738` matc
 `Search` emits no allocated data. All three bodies stay out of the verified
 image and earn similarity only. [The batch verification notes](research/shortlist-partials.md)
 record the original/native checks and their limits.
+
+## Serializable partition nodes
+
+The AI-assisted reconstruction at `0x8027b794..0x8027c25c` covers 12 functions.
+The class-name literals, size methods and three registration tables identify
+`PartitionNode` (72 bytes), `BranchNode` and `LeafNode` (80 bytes each).
+The shared `RegisterSerializable` template also restores character operations.
+Each placement construction preserves existing fields and installs the
+appropriate class table.
+
+All three stream 17 four-byte fields in order. Their individual meanings
+remain unknown. The branch follows with two serializable references. The
+leaf streams a pointer to a counted table of group pointers, then a final
+word. Each group has a signed count and five words per record. Each pointer
+callback can skip its block. The code reloads the slot after stream callbacks
+and passes the current pointer to `finish`. Both levels use four-byte
+alignment. Table and group names describe the observed access pattern.
+
+PowerPC fixtures compare field order, skipped and nested blocks, both
+branch references, object sizes, names and restoration against GR8E69.
+The external stream and reference operations are stubs.

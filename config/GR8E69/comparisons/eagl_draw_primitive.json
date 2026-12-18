@@ -1,0 +1,32 @@
+{
+  "id": "compare_eagl_draw_primitive",
+  "source": "src/eagl/eagl_draw_primitive.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801e7f98",
+      "size": 160
+    }
+  ],
+  "functions": [
+    {
+      "name": "SetPrimitiveType__Q24EAGL9DrawArrayQ24EAGL13PrimitiveType",
+      "address": "0x801e7f98",
+      "size": 160,
+      "binding": 1
+    }
+  ],
+  "externals": {},
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "singledraw.cpp",
+  "original_file_index": 2668,
+  "profile_from": "eagl_draw_array.json",
+  "evidence": "docs/Rendering.md#single-draw-buffers",
+  "comparison_functions": [
+    "SetPrimitiveType__Q24EAGL9DrawArrayQ24EAGL13PrimitiveType"
+  ],
+  "context_units": []
+}

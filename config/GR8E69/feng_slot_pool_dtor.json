@@ -1,0 +1,52 @@
+{
+  "id": "feng_slot_pool_dtor",
+  "source": "src/frontend/feng_slot_pool_dtor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80278c64",
+      "size": 92
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.10FESlotPool",
+      "address": "0x802e1450",
+      "size": 24,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._10FESlotPool",
+      "address": "0x80278c64",
+      "size": 92,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.9FEMinList": "0x802e1180",
+    "Purge__9FEMinList": "0x802780a4",
+    "_vt.9FEMinNode": "0x802e11c8",
+    "__builtin_delete": "0x801a8990",
+    "DWI_alloc": "0x801a8670"
+  },
+  "discarded_functions": [
+    "__10FESlotPoolUl",
+    "__nw__10FESlotPoolUiPCc"
+  ],
+  "undefined_in_discarded_code": [],
+  "linkonce_destructor": true
+}

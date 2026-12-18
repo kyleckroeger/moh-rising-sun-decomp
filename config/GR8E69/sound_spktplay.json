@@ -19,11 +19,17 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x8021ea0c",
-      "size": 64
+      "address": "0x8021e9b8",
+      "size": 148
     }
   ],
   "functions": [
+    {
+      "name": "SNDPKTPLAYI_gethighchannel__Fii",
+      "address": "0x8021e9b8",
+      "size": 84,
+      "binding": 1
+    },
     {
       "name": "SNDPKTPLAYI_overhead__Fi",
       "address": "0x8021ea0c",
@@ -38,6 +44,7 @@
     }
   ],
   "externals": {
+    "sndgs": "0x804108fc",
     "SNDPLATFORM_packetoverhead__Fv": "0x8021cf08"
   },
   "discarded_functions": [],

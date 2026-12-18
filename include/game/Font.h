@@ -5,7 +5,14 @@
 #include "Color.h"
 
 struct FONT {
-    unsigned char unknown00[32];
+    unsigned char unknown00[10];
+    unsigned short count;
+    unsigned int flags;
+    unsigned char unknown10[2];
+    unsigned char descent;
+    unsigned char ascent;
+    int table;
+    unsigned char unknown18[8];
     unsigned int color;
     unsigned char unknown24[4];
     float depth;
@@ -20,8 +27,10 @@ struct FONT {
 class CScreen;
 
 // The FONT library's text entry points; floats pass in registers.
-extern "C" int FONT_getrecta(FONT *font, const unsigned char *text, float *x, float *y, float *w, float *h);
-extern "C" int FONT_drawtexta(FONT *font, float x, float y, const unsigned char *text);
+extern "C" void FONT_getrecta(FONT *font, const unsigned char *text, float *x, float *y, float *w, float *h);
+extern "C" void FONT_drawtexta(FONT *font, float x, float y, const unsigned char *text);
+extern "C" void FONT_getrectw(FONT *font, const unsigned short *text, float *x, float *y, float *w, float *h);
+extern "C" void FONT_drawtextw(FONT *font, float x, float y, const unsigned short *text);
 
 class CFont {
 public:

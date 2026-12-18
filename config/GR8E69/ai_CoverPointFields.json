@@ -1,0 +1,58 @@
+{
+  "id": "ai_CoverPointFields",
+  "source": "src/ai/CoverPointFields.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800e1b48",
+      "size": 208
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a3178",
+      "size": 16
+    },
+    {
+      "name": ".bss",
+      "address": "0x8031cf20",
+      "size": 16,
+      "type": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "GetStyle__C11CCoverPoint",
+      "address": "0x800e1b48",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "Team__C11CCoverPoint",
+      "address": "0x800e1bb0",
+      "size": 104,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GetFieldOffset__C13TriggerObjectPCc": "0x801227e4",
+    "GetData__C13TriggerObjecti": "0x80122820"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "CoverPoint.cpp",
+  "original_file_index": 1006
+}

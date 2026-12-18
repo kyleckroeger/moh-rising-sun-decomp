@@ -12,7 +12,9 @@ class Any;
 // Serialized objects restore their tables through a NoInit constructor, so they have no constructing base.
 class Serializable {
   public:
-    class NoInit {};
+    // Restore passes a zero-initialized word by reference. Only that storage
+    // and the name NoInit are known, not the tag's historical declaration.
+    struct NoInit { unsigned int value; };
     virtual void Serialize(Serialize::Any &stream) = 0;
     virtual unsigned int SizeOf() const = 0;
     virtual const char *ClassName() const = 0;
@@ -29,7 +31,7 @@ class Operation : public Serializable {
   public:
     class Operand;
     class Operator;
-    virtual ~Operation() {}
+    virtual ~Operation();
     virtual Resource::Pointer<Task> Eval(Resource::Pointer<State> &state, unsigned int substate, Task *parent) = 0;
     virtual unsigned int GetDefaultPose();
     virtual bool IsAuthoredTransition(unsigned int fromPose, unsigned int toPose);
@@ -72,6 +74,7 @@ class State : public Resource {
   public:
     typedef _STL::map<_STL::string, unsigned int> NameMap;
     State();
+    static Pointer<State> Load(const char *name);
     virtual ~State();
     void Init();
     void *operator new(unsigned int size, void *where);

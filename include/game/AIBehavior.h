@@ -204,6 +204,9 @@ class CMountedMachineGunBehavior : public CBehavior { // Type 3.
     int field44;                     // +0x44
 };
 
+// Original tag, meanings of the selectors are unresolved.
+enum ECoverPointSelectionType { CoverSelection0, CoverSelection1, CoverSelection2,
+    CoverSelection3, CoverSelection4, CoverSelection5, CoverSelection6 };
 class CCoverpointBehavior : public CBehavior { // Type 4.
   public:
     CCoverpointBehavior();
@@ -219,7 +222,8 @@ class CCoverpointBehavior : public CBehavior { // Type 4.
     virtual int GetType();
     virtual BSObject *GetScriptObject();
     CCoverPoint *ChooseCoverpoint();
-    int CheckCoverpointUsefulness();
+    CCoverPoint *ChooseCoverPoint(ECoverPointSelectionType, const ISceneNode *, float, float);
+    void CheckCoverpointUsefulness();
     void LeaveCoverPoint();
     void ForceMoveTargetUpdate();
     int StartCoverPointWalk();
@@ -244,6 +248,7 @@ class CCoverpointBehavior : public CBehavior { // Type 4.
     unsigned char unknown34[0x40 - 0x34];
     CVector3 moveTarget;       // +0x40
     int forced;                // +0x50
+    int field54, field58;      // +0x54 and +0x58, cleared when walking to cover starts.
 };
 
 class CScriptedBehavior : public CBehavior { // Type 5.
@@ -295,7 +300,12 @@ class CSwordBehavior : public CBehavior { // Type 8.
 
 class CGrenadeResponseBehavior : public CBehavior { // Type 10.
   public:
+    CGrenadeResponseBehavior();
     virtual ~CGrenadeResponseBehavior();
+    static void GrenadeAlive(CThrownBullet *);
+    static void GrenadeDestroyed(CThrownBullet *);
+    static int IsBeingHandled(CThrownBullet *);
+    static void UpdateGrenade(CThrownBullet *);
     virtual float GetCurrentHeuristicScore();
     virtual int GetHeuristicUpdateFrequency();
     virtual int UpdateHeuristicScore();
@@ -308,11 +318,13 @@ class CGrenadeResponseBehavior : public CBehavior { // Type 10.
     void FinishedResponse(CThrownBullet *);
     static void Initialize();
     static void Shutdown();
-    unsigned char unknown10[0x18 - 0x10];
+    int responseEvent;
+    CSoldierObject *soldier;
     BSObject *responseScript; // +0x18; destroyed by ReleaseResources.
-    unsigned char unknown1c[0x24 - 0x1c];
+    int finished;
+    CThrownBullet *grenade;
     int caught; // +0x24; set by BIFunc_CatchGrenade.
-    unsigned char unknown28[0x2c - 0x28];
+    struct GrenadeResponseArgs *args;
     float heuristicScore; // +0x2c
 };
 
@@ -324,6 +336,11 @@ class CCoverPoint {
     int GetStyle() const;
     void GetModifiedPosition(CVector3 &) const;
     CVector3 GetPeekLocation();
+    void GetDirectionVector(CVector3 &) const;
+    void FixHeight();
+    int Team() const;
+    int IsBlocked(const CVector3 &);
+    int ProvidesCover(const CVector3 &, const CVector3 *, const CAIObject *) const;
     int IsOccupied() const;
     int IsValid() const;
     int IsAvailable() const;

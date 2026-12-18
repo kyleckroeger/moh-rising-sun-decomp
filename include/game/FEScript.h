@@ -43,7 +43,7 @@ class FEKeyNode : public FEMinNode {
     FEKeyValue value; // +0x10
     static FEMinList NodePool;
     FEKeyNode() {}
-    virtual ~FEKeyNode() {}
+    virtual ~FEKeyNode();
     void *operator new(unsigned int);
     void operator delete(void *);
 };
@@ -91,4 +91,5 @@ class FEScript : public FEMinNode {
     void SetTrackCount(long);
     FEKeyTrack *FindTrack(FEKeyTrack_Indices) const;
 };
+#include "FEKeyNodeInline.h"
 #endif

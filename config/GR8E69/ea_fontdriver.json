@@ -20,7 +20,7 @@
     {
       "name": ".text",
       "address": "0x802062ec",
-      "size": 8
+      "size": 56
     }
   ],
   "functions": [
@@ -29,10 +29,18 @@
       "address": "0x802062ec",
       "size": 8,
       "binding": 1
+    },
+    {
+      "name": "FONT_installdriverextensions",
+      "address": "0x802062f4",
+      "size": 48,
+      "binding": 1
     }
   ],
   "externals": {
-    "FONTcurrentdriver": "0x80451220"
+    "FONTcurrentdriver": "0x80451220",
+    "FONTcurrentdriverext": "0x802d3318",
+    "MEM_copy": "0x802187b0"
   },
   "sda_externals": [
     "FONTcurrentdriver"

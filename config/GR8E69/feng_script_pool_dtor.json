@@ -1,0 +1,43 @@
+{
+  "id": "feng_script_pool_dtor",
+  "source": "src/frontend/feng_script_pool_dtor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80278b38",
+      "size": 200
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._t10FEPoolNode2Z8FEScripti32",
+      "address": "0x80278b38",
+      "size": 200,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.t10FEPoolNode2Z8FEScripti32": "0x802e1420",
+    "RemHead__9FEMinList": "0x80049878",
+    "_vt.9FEMinList": "0x802e1180",
+    "Purge__9FEMinList": "0x802780a4",
+    "_vt.9FEMinNode": "0x802e11c8",
+    "__builtin_delete": "0x801a8990"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

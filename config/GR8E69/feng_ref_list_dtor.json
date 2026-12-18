@@ -1,0 +1,47 @@
+{
+  "id": "feng_ref_list_dtor",
+  "source": "src/frontend/feng_ref_list_dtor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x802786d4",
+      "size": 88
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.9FERefList",
+      "address": "0x802e1408",
+      "size": 24,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._9FERefList",
+      "address": "0x802786d4",
+      "size": 88,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "Purge__9FERefList": "0x8027872c",
+    "__builtin_delete": "0x801a8990"
+  },
+  "discarded_functions": [
+    "__9FERefList"
+  ],
+  "undefined_in_discarded_code": []
+}

@@ -1,38 +1,7 @@
-// A fragment of the original subtitle code: one subtitle's defaults and setters. Names come from the symbol table;
-// members are inferred from the code.
-namespace RCMP {
-class AV_SUBTITLE {
-  public:
-    enum JUSTIFY_ENUM { JUSTIFY_UNKNOWN };
-    AV_SUBTITLE();
-    void SetPosX(int);
-    void SetPosY(int);
-    void SetWidth(unsigned int);
-    void SetHeight(unsigned int);
-    void SetStrID(unsigned int);
-    void SetFrameNumber(unsigned int);
-    void SetJustifyX(JUSTIFY_ENUM);
-    void SetJustifyY(JUSTIFY_ENUM);
-    void SetShapeIndex(unsigned int);
-    void SetA(unsigned int);
-    void SetR(unsigned int);
-    void SetG(unsigned int);
-    void SetB(unsigned int);
-    int posX;
-    int posY;
-    unsigned int width;
-    unsigned int height;
-    unsigned int strID;       // +0x10
-    unsigned int frameNumber; // +0x14
-    JUSTIFY_ENUM justifyX;    // +0x18
-    JUSTIFY_ENUM justifyY;    // +0x1c
-    unsigned int shapeIndex;  // +0x20
-    unsigned char a, r, g, b; // +0x24
-    unsigned int unknown28;
-    unsigned int unknown2c;
-    char *wrapped;            // +0x30
-};
+// AI-assisted reconstruction from GR8E69. See docs/Loading.md.
+#include "RcmpSubtitle.h"
 
+namespace RCMP {
 AV_SUBTITLE::AV_SUBTITLE() {
     strID = 0xffffffff;
     a = 255;
@@ -46,8 +15,8 @@ AV_SUBTITLE::AV_SUBTITLE() {
     b = 255;
     justifyX = (JUSTIFY_ENUM)2;
     shapeIndex = 0;
-    unknown28 = 0;
-    unknown2c = 0;
+    texture = 0;
+    source = 0;
     justifyY = (JUSTIFY_ENUM)2;
     wrapped = 0;
 }

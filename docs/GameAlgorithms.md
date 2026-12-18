@@ -138,12 +138,12 @@ names. No virtual destructor implementation or original vtable earns credit.
 
 Partition comparison treats a null pointer's signed order value as zero, otherwise
 reads offset `0x24`; it orders those values first and pointer addresses second.
-The declaration exposes only that prefix and is never used to allocate a complete
-Partition. `Choreographer::SetState` at `0x8008055c` independently uses this order
-and constructs/updates the 16-byte context: a managed pointer, two copied words
-and a float. The two words have no established signedness or complete semantic
-types. `Pointer<Resource>` represents the observed managed-prefix operations in
-Context/SubTaskInfo without guessing the original member specialization.
+The [character reconstruction](Animation.md#character-task-tree) now shares the
+48-byte partition and the 16-byte context. `Choreographer::SetState` at
+`0x8008055c` populates the first field from `StateIterator::Alloc` and uses that
+same handle for `StateIterator::Set`. Its remaining fields are the completion
+task, enable word and blend weight. The template comparisons still use only
+the observed prefix of each managed object.
 
 ## Verification boundary
 

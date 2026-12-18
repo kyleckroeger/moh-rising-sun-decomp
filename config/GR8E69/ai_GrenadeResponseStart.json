@@ -1,0 +1,54 @@
+{
+  "id": "ai_GrenadeResponseStart",
+  "source": "src/ai/GrenadeResponseStart.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800f0144",
+      "size": 480
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a4a98",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "StartBehavior__24CGrenadeResponseBehavior",
+      "address": "0x800f0144",
+      "size": 480,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_scene": "0x803e6d90",
+    "IsNodeInScene__C6CScenePC10ISceneNode": "0x8014ac34",
+    "g_runaway_script": "0x802c3498",
+    "CreateBSObject__FPCcPP8BSObjectP10BSGO_BasicP13TriggerObjectPPv": "0x800f6b5c",
+    "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90",
+    "g_respond_script": "0x802c349c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "GrenadeResponseBehavior.cpp",
+  "original_file_index": 1079,
+  "local_externals": [
+    "g_runaway_script",
+    "g_respond_script"
+  ]
+}

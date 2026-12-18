@@ -75,7 +75,7 @@ class CParticleSystem : public IParticleSystem {
     CVector3 initialVelocity;
     CVector3 acceleration;
     CVector3 particleAcceleration;
-    CheckedMatrix matrix100;   // +0x100; the name is a placeholder.
+    CheckedMatrix matrix100;   // +0x100; Attach sets this to the supplied offset or slot zero.
     CProcParticleDef *definition;
     CMatrix *attachMatrix;      // +0x144
     unsigned char unknown_148[4];
@@ -207,6 +207,7 @@ class MeshParticleSystem : public IParticleSystem {
     MeshParticleList &Particles() { return *(MeshParticleList *)particles; }
     static void Init();
     void Init(CParticleDef *);
+    int Attach(ISceneNode &, CMatrix *, unsigned int);
     int Detach();
     void Draw(CDrawContext &);
     static void DrawParticles(CDrawContext &, void **);

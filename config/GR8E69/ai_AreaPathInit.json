@@ -1,0 +1,47 @@
+{
+  "id": "ai_AreaPathInit",
+  "source": "src/ai/AreaPathInit.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800e9454",
+      "size": 244
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a42d4",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "__18CAIAreaPathFindingP10CAIPhysicsP13CAILocomotionP8BSObject",
+      "address": "0x800e9454",
+      "size": 244,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.18CAIAreaPathFinding": "0x802e8098",
+    "__19CAreaSearchNodeList": "0x800e1760",
+    "RegisterWalkType__13CAILocomotionP19IAILocomotionMethod": "0x800ef280"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AIAreaPathFinding.cpp",
+  "original_file_index": 1063
+}

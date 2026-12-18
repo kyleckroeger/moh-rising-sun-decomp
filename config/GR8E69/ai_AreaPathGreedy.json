@@ -1,0 +1,48 @@
+{
+  "id": "ai_AreaPathGreedy",
+  "source": "src/ai/AreaPathGreedy.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800ebab8",
+      "size": 452
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a4474",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "GreedySearchAwayFromPoint__18CAIAreaPathFindingRC8CVector3fb",
+      "address": "0x800ebab8",
+      "size": 452,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GetClosestPathNode__13AIPathFindingRC8CVector3i": "0x800e75ac",
+    "ContainsPoint__C13CAreaPathNodeRC8CVector3": "0x800e7890",
+    "GetFurthestVertex__C13CAreaPathNodeRC8CVector3T1P8CVector3b": "0x800e8070",
+    "GetPathNodeByIndex__13AIPathFindingUs": "0x800e762c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AIAreaPathFinding.cpp",
+  "original_file_index": 1063
+}

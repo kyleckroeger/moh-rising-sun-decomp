@@ -1,0 +1,59 @@
+{
+  "id": "ai_AreaSearchCompute",
+  "source": "src/ai/AreaSearchCompute.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800eb5a0",
+      "size": 480
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a446c",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "ComputeAStarPath__18CAIAreaPathFindingP13CAreaPathNodePC13CAreaPathNodefR20CAreaSearchNodeQueueR19CAreaSearchNodeListRC8CVector3T6",
+      "address": "0x800eb5a0",
+      "size": 480,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "ClearSearchNodeList__18CAIAreaPathFindingR19CAreaSearchNodeList": "0x800eafd8",
+    "GetFreeNode__15CAreaSearchNode": "0x800e12a4",
+    "Setup__15CAreaSearchNodeP15CAreaSearchNodeP13CAreaPathNodePC13CAreaPathNodeRC8CVector3T4i": "0x800e0f24",
+    "Insert__20CAreaSearchNodeQueueP15CAreaSearchNode": "0x800e1818",
+    "AddElementAtEnd__11CLinkedListP18CLinkedListElement": "0x800e0d4c",
+    "AddChildrenToSearchNodeQueue__18CAIAreaPathFindingP15CAreaSearchNodePC13CAreaPathNodeR20CAreaSearchNodeQueueR19CAreaSearchNodeListRC8CVector3T5": "0x800eb02c",
+    "PopFirst__20CAreaSearchNodeQueue": "0x800e1984",
+    "DeleteNode__15CAreaSearchNodeP15CAreaSearchNode": "0x800e12f4",
+    "ClearSearchNodeQueue__18CAIAreaPathFindingR20CAreaSearchNodeQueue": "0x800eafb4",
+    "GetBestPath__FR19CAreaSearchNodeList": "0x800eb2d8",
+    "TrimSolutionNodeQueue__18CAIAreaPathFindingP15CAreaSearchNodeR19CAreaSearchNodeList": "0x800eb34c",
+    "OptimizePath__18CAIAreaPathFindingP15CAreaSearchNodeR19CAreaSearchNodeList": "0x800eb860"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AIAreaPathFinding.cpp",
+  "original_file_index": 1063,
+  "local_externals": [
+    "GetBestPath__FR19CAreaSearchNodeList"
+  ]
+}

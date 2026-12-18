@@ -36,6 +36,28 @@ now call the accepted visibility and status methods through the original shared
 separately from the nine methods above. The shared object's symbol has a 212-byte
 extent at `0x803e81a4`; it remains external original storage.
 
+## Message tables and subtitles
+
+Four additional functions in `pumhandler.cpp` match across 1,912 executable
+bytes. `CUserMessageTable::Load` requests the string and length files from
+the system archive, unloads on a missing required file and optionally builds
+an array of name CRCs. The original assumes whitespace-delimited names that
+fit in a 128-byte local buffer, including whitespace after the final name.
+
+`CreateUMStructFromFile` byte-swaps the count and each following 16-bit length,
+then advances a pointer into the existing text by each length. Each eight-byte
+record receives that pointer, the length and a zero at +6. Byte +7 is untouched.
+The role of the cleared byte is unknown.
+
+`StartupSubtitles` reserves 20 queue entries. `GetSubtitleIndexFromCRC` caches
+the CRCs of `Plane_Bullet_Impact` and `tank_turret_move_lp` and returns -1 for
+both, forwarding other lookups to the handler's second message table.
+The local CRC array, initialization guard and count retain their original
+storage at `0x803e802c`, `0x803e8034` and `0x802c59a4`.
+
+`tests/test_alarms_and_messages.py` compares original and native PowerPC with
+archive, allocation, hashing and byte-swap calls stubbed.
+
 ## Verification
 
 ProDG 3.8.1 with `-O2 -G0 -fno-exceptions -fno-implicit-templates` reproduces every

@@ -1,0 +1,43 @@
+{
+  "id": "compare_ai_TransitionBlend",
+  "source": "src/eala/TransitionBlend.cpp",
+  "category": "reconstructed_game",
+  "profile_from": "ai_TransitionPose.json",
+  "evidence": "docs/Animation.md#task-transition-comparisons",
+  "strip_unused": false,
+  "comparison_functions": [
+    "PerformBlend__Q34EALA9Character10TransitionffPf"
+  ],
+  "context_units": [],
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8008eb4c",
+      "size": 836
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029cda4",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "PerformBlend__Q34EALA9Character10TransitionffPf",
+      "address": "0x8008eb4c",
+      "size": 836,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "Current__Q34EALA9Character13Choreographer": "0x8007fd10",
+    "Reparent__Q34EALA9Character4TaskPQ34EALA9Character4Task": "0x8008fac0",
+    "__Q34EALA9Character10PoseBuffer": "0x8008a734",
+    "sqrtf": "0x80270538",
+    "_._Q34EALA9Character10PoseBuffer": "0x8008a77c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Transition.cpp",
+  "original_file_index": 656
+}

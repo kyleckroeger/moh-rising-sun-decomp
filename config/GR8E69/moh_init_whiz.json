@@ -1,0 +1,62 @@
+{
+  "id": "moh_init_whiz",
+  "source": "src/sound/WhizByInit.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80163b18",
+      "size": 984
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802aa878",
+      "size": 28,
+      "shared_from": "moh_init_script"
+    },
+    {
+      "name": ".rodata.event_defaults",
+      "address": "0x802ab468",
+      "size": 8,
+      "target_name": ".rodata"
+    }
+  ],
+  "functions": [
+    {
+      "name": "InitStaticData__16WhizBySoundEvent",
+      "address": "0x80163b18",
+      "size": 984,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "s_activeWhizBys": "0x803e5584",
+    "_vt.10SoundEvent": "0x802e4ce8",
+    "DWI_allocalign": "0x801a8744",
+    "_vt.16WhizBySoundEvent": "0x802eaba8",
+    "__16WhizBySoundEventRC16WhizBySoundEvent": "0x80163404",
+    "DWI_free": "0x801a8894"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Moh3SoundEvent.cpp",
+  "original_file_index": 1427,
+  "local_externals": [
+    "s_activeWhizBys"
+  ]
+}

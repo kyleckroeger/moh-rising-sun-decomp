@@ -1,0 +1,40 @@
+{
+  "id": "stl_802798e8",
+  "source": "src/stlport/containers/stl_802798e8.cpp",
+  "category": "restored_library",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game-containers",
+    "include/stlport-runtime",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x802798e8",
+      "size": 104
+    }
+  ],
+  "functions": [
+    {
+      "name": "clear__Q24_STLt10_List_base2Z12MeshParticleZQ24_STLt9allocator1Z12MeshParticle",
+      "address": "0x802798e8",
+      "size": 104,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__builtin_delete": "0x801a8990"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

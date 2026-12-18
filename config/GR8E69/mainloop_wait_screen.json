@@ -1,0 +1,55 @@
+{
+  "id": "mainloop_wait_screen",
+  "source": "src/game/mainloop_wait_screen.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8016c650",
+      "size": 144
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802abea0",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "WaitScreen__Fv",
+      "address": "0x8016c650",
+      "size": 144,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_LoopState": "0x802c5208",
+    "g_bGameLoopDrawNeedsWait": "0x802c520c",
+    "g_screen": "0x802f9920",
+    "Flip__7CScreen": "0x8005ba28",
+    "g_frameDel": "0x802c51e8",
+    "_7CScreen.m_sTickValue": "0x802c1b84",
+    "Wait__11CScreenEAGL": "0x8005c01c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "mainloop.cpp",
+  "original_file_index": 1467,
+  "local_externals": [
+    "g_LoopState",
+    "g_bGameLoopDrawNeedsWait"
+  ]
+}

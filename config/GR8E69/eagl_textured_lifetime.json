@@ -1,0 +1,61 @@
+{
+  "id": "eagl_textured_lifetime",
+  "source": "src/eagl/eagl_textured_lifetime.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801e6de0",
+      "size": 524
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bdad8",
+      "size": 36,
+      "shared_from": "eagl_gouraud_lifetime"
+    }
+  ],
+  "functions": [
+    {
+      "name": "__Q24EAGL12DrawTextured",
+      "address": "0x801e6de0",
+      "size": 248,
+      "binding": 1
+    },
+    {
+      "name": "_._Q24EAGL12DrawTextured",
+      "address": "0x801e6ed8",
+      "size": 276,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_12EAGLInternal.EAGLMalloc": "0x802d2e08",
+    "__Q24EAGL12DynamicModel": "0x801da5a0",
+    "rm_SingleDrawTexture": "0x803ff0fc",
+    "GetRegisteredVar__Q24EAGL13DynamicLoaderPCcRb": "0x801eb08c",
+    "__Q24EAGL12GeoPrimState": "0x801df114",
+    "_12EAGLInternal.EAGLFree": "0x802d2e0c",
+    "_._Q24EAGL12GeoPrimState": "0x801df144",
+    "_._Q24EAGL12DynamicModel": "0x801dac38"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "singledraw.cpp",
+  "original_file_index": 2668
+}

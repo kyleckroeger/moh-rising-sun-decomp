@@ -1,0 +1,48 @@
+{
+  "id": "compare_ai_BotJumpLinks",
+  "source": "src/ai/BotJumpLinks.cpp",
+  "category": "reconstructed_game",
+  "profile_from": "ai_BotAreaA.json",
+  "evidence": "docs/Behaviors.md#bot-paths-and-cover",
+  "strip_unused": false,
+  "comparison_functions": [
+    "SetJumpLinks__FP8JumpData"
+  ],
+  "context_units": [],
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800a0258",
+      "size": 296
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029e578",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "SetJumpLinks__FP8JumpData",
+      "address": "0x800a0258",
+      "size": 296,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GetClosestPathNode__13AIPathFindingRC8CVector3i": "0x800e75ac",
+    "ContainsPoint__C13CAreaPathNodeRC8CVector3": "0x800e7890",
+    "FindContainingArea__FR8CVector3": "0x800a01d0",
+    "GetPathNodeByIndex__13AIPathFindingUs": "0x800e762c",
+    "GetIndexByPathNode__13AIPathFindingP13CAreaPathNode": "0x800e7640",
+    "GetBotArea__Fs": "0x8009f420",
+    "s_JumpData": "0x80306000"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "BotArea.cpp",
+  "original_file_index": 797,
+  "local_externals": [
+    "s_JumpData"
+  ]
+}

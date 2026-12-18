@@ -53,6 +53,7 @@ class CProjector : public IMovingSceneNode {
     void UpdateProjection();
     void BeginUpdate(float);
     void Draw(CDrawContext &);
+    int Attach(ISceneNode &, CMatrix *, unsigned int);
     int Detach();
     int IsVisible(CDrawContext &) const;
 };

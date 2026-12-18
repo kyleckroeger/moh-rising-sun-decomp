@@ -1,0 +1,45 @@
+{
+  "id": "mainloop_progress",
+  "source": "src/game/mainloop_progress.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80168a14",
+      "size": 44
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802abc48",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "Gameloop_Progress__FfPc",
+      "address": "0x80168a14",
+      "size": 44,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_GameLoop": "0x803e7540"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "mainloop.cpp",
+  "original_file_index": 1467
+}

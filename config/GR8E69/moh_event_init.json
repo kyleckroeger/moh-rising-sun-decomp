@@ -1,0 +1,62 @@
+{
+  "id": "moh_event_init",
+  "source": "src/sound/Moh3EventInit.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80160078",
+      "size": 428
+    }
+  ],
+  "functions": [
+    {
+      "name": "InitStaticData__14Moh3SoundEvent",
+      "address": "0x80160078",
+      "size": 428,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "s_soundEntries": "0x803e2f14",
+    "Clear__14SoundEntryPool": "0x80168720",
+    "g_npcVocalMan": "0x803e2e00",
+    "_._9IObserver": "0x8014ad64",
+    "s_vehSoundMan": "0x803e2e70",
+    "_vt.21VehicleMvmtSoundEvent": "0x802eaaa8",
+    "_vt.21SceneNodeSoundEmitter": "0x802eadf0",
+    "_vt.12SoundEmitter": "0x802e4ca0",
+    "_vt.10SoundEvent": "0x802e4ce8",
+    "InitStaticData__21ScriptSoundAliasEvent": "0x801602e8",
+    "InitStaticData__27ScriptDialogSoundAliasEvent": "0x801617c4",
+    "InitStaticData__17GunshotSoundEvent": "0x80161d3c",
+    "InitStaticData__20ProjImpactSoundEvent": "0x80162960",
+    "InitStaticData__16WhizBySoundEvent": "0x80163b18",
+    "InitStaticData__21VehicleMvmtSoundEvent": "0x80166824",
+    "InitStaticData__23AmbientStreamSoundEvent": "0x801647d0",
+    "_14Moh3SoundEvent.s_paused": "0x802c5188"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Moh3SoundEvent.cpp",
+  "original_file_index": 1427,
+  "local_externals": [
+    "s_soundEntries",
+    "s_vehSoundMan"
+  ]
+}

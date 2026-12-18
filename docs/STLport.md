@@ -67,7 +67,7 @@ The initial container profile added the following complete function bodies:
 | Vector reserve/assignment | 4 | 1,020 |
 | Total added | 86 | 31,812 |
 
-Each file in `src/stlport/containers/` explicitly instantiates one original
+Each of these files in `src/stlport/containers/` explicitly instantiates one original
 symbol. Address-based filenames are project identifiers, not recovered original
 source paths. The corresponding manifest records its complete mangled type,
 original address, binding, size, generated sections and external references.
@@ -134,6 +134,28 @@ Target sorting requires a verified fast-math profile and nine complete constant
 pools. Its nine weak-pointer event handlers are counted separately as game code.
 See [GameAlgorithms.md](GameAlgorithms.md) for declarations, evidence, compiler
 settings and per-family counts.
+
+### Loader and skeleton string maps
+
+Seven AI-assisted instantiations restore 3,232 bytes. The original tree
+types use a string key, a file-local `Compare` and either a
+`Character::SkeletonData*` or an `EAGLLoader*` in namespace `EALA`.
+The pointees stay opaque. The original comparisons call `memcmp` and
+use the lengths to break ties. STLport string less-than reproduces both.
+
+| First address | Value | Methods | Bytes |
+| --- | --- | --- | ---: |
+| `0x8027f4f8` | skeleton | erase, insert and unique insert | 932 |
+| `0x80290350` | loader | erase | 104 |
+| `0x802908b8` | loader | insert and both unique insert overloads | 2,196 |
+
+The two loader fragments are separated by other code. Each has the basename
+encoded in its comparator's namespace. The folders mark target addresses.
+Recompiling identical input produces a different six-character suffix on
+the namespace. [The scope check](Progress.md#sn-unnamed-namespaces) retains
+the filename and the entire surrounding mangled type, including `Compare`.
+It checks the scope independently in each compilation fragment. All seven
+linked functions must match the original bytes, size, binding and address.
 
 ### Validation and next work
 

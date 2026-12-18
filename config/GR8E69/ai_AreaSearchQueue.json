@@ -1,0 +1,89 @@
+{
+  "id": "ai_AreaSearchQueue",
+  "source": "src/ai/AreaSearchQueue.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800e1760",
+      "size": 740
+    }
+  ],
+  "functions": [
+    {
+      "name": "__19CAreaSearchNodeList",
+      "address": "0x800e1760",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "_._19CAreaSearchNodeList",
+      "address": "0x800e1790",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "DeleteOptimizedNodes__19CAreaSearchNodeList",
+      "address": "0x800e17b0",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "Insert__20CAreaSearchNodeQueueP15CAreaSearchNode",
+      "address": "0x800e1818",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "ReplaceElement__20CAreaSearchNodeQueueP15CAreaSearchNodeT1",
+      "address": "0x800e1874",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "ReplaceElement__20CAreaSearchNodeQueueiP15CAreaSearchNode",
+      "address": "0x800e18ac",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "RemoveElement__20CAreaSearchNodeQueuei",
+      "address": "0x800e18e8",
+      "size": 156,
+      "binding": 1
+    },
+    {
+      "name": "PopFirst__20CAreaSearchNodeQueue",
+      "address": "0x800e1984",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "Clear__20CAreaSearchNodeQueue",
+      "address": "0x800e19d8",
+      "size": 108,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__11CLinkedList": "0x800e0ce0",
+    "_._11CLinkedList": "0x800e0cf8",
+    "RemoveElement__11CLinkedListP18CLinkedListElement": "0x800e0da0",
+    "DeleteNode__15CAreaSearchNodeP15CAreaSearchNode": "0x800e12f4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

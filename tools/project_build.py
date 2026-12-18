@@ -29,6 +29,45 @@ def manifest_functions(unit):
                   for f in unit["functions"])
 
 
+def comparator_names(unit, names):
+    """Compare SN's unnamed-namespace STL trees without changing either ELF.
+
+    SN adds a compilation-specific six-character suffix to the input filename.
+    Require one suffix for the whole compiler output and one for the original.
+    Keep the entire enclosing type, filename, comparator and signature intact.
+    """
+    if unit.get("anonymous_comparator", False) is False:
+        return names
+    source = Path(unit["source"]).name
+    if (unit["anonymous_comparator"] is not True
+            or unit.get("compiler_family", "ProDG") != "ProDG"
+            or unit["compiler_version"] != "3.8.1"
+            or unit["category"] != "restored_library"
+            or source not in ("source_Character_SkeletonData.cpp", "source_system_EAGLLoader.cpp")
+            or unit["discarded_functions"] or unit["strip_unused"]
+            or [s["name"] for s in unit["sections"]] != [".text"]):
+        raise ValueError("Invalid anonymous comparator profile")
+    prefix = "_GLOBAL_.N." + source
+    pattern = re.compile(r"ZQ2" + str(len(prefix) + 6) + re.escape(prefix)
+                         + r"([A-Za-z0-9]{6})7CompareZQ24_STL")
+
+    def suffix(group):
+        values = set()
+        for name in group:
+            match = pattern.search(name)
+            if (not match or name.count("_GLOBAL_.N.") != 1
+                    or not re.match(r"(_M_erase|_M_insert|insert_unique)__Q24_STLt8_Rb_tree5Z", name)):
+                raise ValueError("Unexpected anonymous comparator type")
+            values.add(match[1])
+        if len(values) != 1:
+            raise ValueError("Inconsistent anonymous namespace within one unit")
+        return values.pop()
+
+    target = suffix(f["name"] for f in unit["functions"])
+    native = suffix(names)
+    return [name.replace(prefix + native, prefix + target, 1) for name in names]
+
+
 def object_record(symbol):
     name = symbol["name"]
     # MW and SN append compilation-local sequence numbers to function statics.
@@ -97,15 +136,62 @@ def check_vtable_storage(elf, section, address, binding):
     return objects[0]
 
 
+def validate_shared_rodata(unit, section, by_id):
+    """Fragments of one original file may emit the same complete literal pool."""
+    owner_id = section["shared_from"]
+    owner = by_id.get(owner_id) if isinstance(owner_id, str) else None
+    keys = {"name", "address", "size", "shared_from"}
+    if section["name"].startswith(".rodata."):
+        keys.add("target_name")
+    if (not owner or owner is unit or target_section(section) != ".rodata"
+            or set(section) != keys
+            or not unit.get("original_file") or unit.get("original_file_index") is None
+            or unit.get("compiler_family", "ProDG") != "ProDG"
+            or owner.get("compiler_family", "ProDG") != "ProDG"
+            or any(unit.get(k) != owner.get(k) for k in (
+                "original_file", "original_file_index", "category", "compiler_version",
+                "compiler_flags", "include_dirs"))):
+        raise ValueError("Invalid shared read-only pool or source scope")
+    expected = {"name": ".rodata", "address": section["address"], "size": section["size"]}
+    if [s for s in owner["sections"] if s["name"] == ".rodata"] != [expected]:
+        raise ValueError("Shared read-only pool needs one complete, independent owner")
+
+
+def destructor_sections(unit):
+    """SN emits implicit virtual destructors in weak, class-specific code sections."""
+    enabled = unit.get("linkonce_destructor", False)
+    if not isinstance(enabled, bool):
+        raise ValueError("Invalid linkonce destructor option")
+    if not enabled:
+        return {}
+    if (unit.get("compiler_family", "ProDG") != "ProDG" or "sda_externals" in unit
+            or not unit["functions"] or not unit["strip_unused"]):
+        raise ValueError("Expected native SN destructors with unused-code stripping")
+    sections = {}
+    for func in sorted(unit["functions"], key=lambda f: int(f["address"], 16)):
+        name = func["name"]
+        key = ".gnu.linkonce.t." + name
+        if (not re.fullmatch(r"_\._[A-Za-z0-9_]+", name) or func["binding"] != 1
+                or key in sections
+                or not any(s["name"] == ".gnu.linkonce.d._vt." + name[3:]
+                           and s.get("target_name") == ".data" for s in unit["sections"])):
+            raise ValueError("Linkonce destructor requires its own class vtable")
+        sections[key] = func
+    return sections
+
+
 def validate_units(original, units):
     """Pin ownership to original symbols and reject duplicate coverage."""
     symbols = list(original.symbols())
     original_functions = function_records(original)
     names = {s["name"] for s in symbols}
     intervals = []
-    if len({u["id"] for u in units}) != len(units):
+    by_id = {u["id"]: u for u in units}
+    if len(by_id) != len(units):
         raise ValueError("Duplicate unit identifier")
     for unit in units:
+        destructor_sections(unit)
+        comparator_names(unit, [f["name"] for f in unit["functions"]])
         file_index = unit.get("original_file_index")
         if file_index is not None:
             if (not isinstance(file_index, int) or not 0 <= file_index < len(symbols)
@@ -129,6 +215,8 @@ def validate_units(original, units):
         if (not local_externals <= set(unit["externals"])
                 or (local_externals and not unit.get("original_file"))):
             raise ValueError("Private external dependency scope is missing")
+        if len({s["name"] for s in unit["sections"]}) != len(unit["sections"]):
+            raise ValueError("Duplicate source section")
         text = next(s for s in unit["sections"] if s["name"] == ".text")
         start, end = int(text["address"], 16), int(text["address"], 16) + text["size"]
         functions = manifest_functions(unit)
@@ -152,7 +240,12 @@ def validate_units(original, units):
                 obj = check_vtable_storage(original, section, address, (1, 2))
                 if obj["section"] != matches[0]["index"]:
                     raise ValueError("Native vtable belongs to another section")
-            intervals.append((address, address + size, unit["id"], section["name"]))
+            if "shared_from" in section:
+                validate_shared_rodata(unit, section, by_id)
+                if matches[0]["flags"] != 2 or matches[0]["type"] != 1:
+                    raise ValueError("Shared pool must be initialized read-only data")
+            else:
+                intervals.append((address, address + size, unit["id"], section["name"]))
         for name, address in unit["externals"].items():
             resolve_external(original, unit, name)
             if start <= int(address, 16) < end:
@@ -182,22 +275,44 @@ def validate_object(obj, unit):
     symbols = list(obj.symbols())
     functions = [s for s in symbols if s["type"] == 2 and s["section"]]
     expected = {f["name"] for f in unit["functions"]} | set(unit["discarded_functions"])
-    if len(functions) != len(expected) or {s["name"] for s in functions} != expected:
+    names = comparator_names(unit, [s["name"] for s in functions])
+    if len(functions) != len(expected) or set(names) != expected:
         raise ValueError("Unexpected compiler function set")
     output = {s["name"]: s for s in allocated(obj)}
-    if len(output) != len(allocated(obj)) or set(output) != {s["name"] for s in unit["sections"]}:
+    expected_sections = {s["name"] for s in unit["sections"]}
+    weak = destructor_sections(unit)
+    if weak:
+        expected_sections.update(weak)
+        if not unit["discarded_functions"]:
+            expected_sections.remove(".text")
+    if len(output) != len(allocated(obj)) or set(output) != expected_sections:
         raise ValueError("Unexpected allocated compiler output")
-    text = output[".text"]
-    if text["flags"] != 6 or text["type"] != 1 or text["address"] != 0:
+    if [name for name in output if name in weak] != list(weak):
+        raise ValueError("Native destructor order differs from target")
+    ordinary = functions
+    for name, func in weak.items():
+        section = output[name]
+        body = [f for f in functions if f["section"] == section["index"]]
+        if (section["type"] != 1 or section["flags"] != 6 or section["address"] != 0
+                or section["size"] != func["size"] or len(body) != 1
+                or body[0]["name"] != func["name"] or body[0]["binding"] != 2
+                or body[0]["address"] != 0 or body[0]["size"] != section["size"]
+                or func["name"] in unit["discarded_functions"]):
+            raise ValueError("Expected one complete weak destructor in its own section")
+        ordinary = [f for f in ordinary if f["section"] != section["index"]]
+    text = output.get(".text")
+    if text and (text["flags"] != 6 or text["type"] != 1 or text["address"] != 0):
         raise ValueError("Unexpected compiler text")
     cursor = 0
-    for f in sorted(functions, key=lambda s: s["address"]):
-        if f["section"] != text["index"] or f["address"] != cursor or f["size"] <= 0:
+    for f in sorted(ordinary, key=lambda s: s["address"]):
+        if not text or f["section"] != text["index"] or f["address"] != cursor or f["size"] <= 0:
             raise ValueError("Unaccounted compiler code")
         cursor += f["size"]
-    if cursor != text["size"]:
+    if text and cursor != text["size"]:
         raise ValueError("Unaccounted compiler text bytes")
     for section in unit["sections"]:
+        if weak and section["name"] == ".text":
+            continue  # Only the complete destructors checked above are retained.
         actual = output[section["name"]]
         if actual["type"] != section.get("type", 1) or (section["name"] != ".text" and actual["size"] != section["size"]):
             raise ValueError("Compiler data layout differs from manifest")
@@ -233,7 +348,7 @@ def validate_object(obj, unit):
             if info & 255 == 109 and not symbol["section"]:
                 small_externals.add(symbol["name"])
             if symbol["name"] in absent:
-                if section["info"] != text["index"] or not any(
+                if not text or section["info"] != text["index"] or not any(
                         f["address"] <= location < f["address"] + f["size"] for f in discarded):
                     raise ValueError("Retained code or data references an absent dependency")
     if small_externals != set(unit.get("sda_externals", [])):
@@ -248,7 +363,10 @@ def inspect_unit(original, linked, unit):
     expected = sorted((s["name"], int(s["address"], 16), s["size"]) for s in unit["sections"])
     if sorted((s["name"], s["address"], s["size"]) for s in actual_sections) != expected:
         raise ValueError("Linked source sections differ from manifest")
-    if function_records(linked) != manifest_functions(unit):
+    records = function_records(linked)
+    names = comparator_names(unit, [record[0] for record in records])
+    actual = sorted((name, *rec[1:]) for name, rec in zip(names, records))
+    if actual != manifest_functions(unit):
         raise ValueError("Linked source functions differ from original")
     if any(s["type"] in (4, 9) and s["size"] for s in linked.sections):
         raise ValueError("Linked source still has relocations")
@@ -415,7 +533,14 @@ def compile_unit(unit, original, tools, compilers, work, *, comparison=False):
     if use_small_data:
         script = sdk_link_script(unit, obj, original, tools, work, execute)
     else:
-        script = "SECTIONS {\n" + "".join(f"{s['name']} {s['address']} : {{ *({s['name']}) }}\n" for s in unit["sections"])
+        weak = destructor_sections(unit)
+        script = "SECTIONS {\n"
+        for section in unit["sections"]:
+            name = section["name"]
+            inputs = f"*({name})"
+            if weak and name == ".text":
+                inputs = " ".join(f"*({section})" for section in weak) + " *(.text)"
+            script += f"{name} {section['address']} : {{ {inputs} }}\n"
         script += "".join(f"{name} = {address};\n" for name, address in unit["externals"].items()) + "}\n"
     (work / "source.ld").write_text(script)
     strip_args = ["--strip-unused"] + [arg for f in unit["functions"] if f["binding"]
@@ -452,11 +577,16 @@ def build_project():
         compile_unit(unit, original, tools, compilers, work)
         generated = verify_unit(original, Elf32((work / "compiled.elf").read_bytes()), unit)
         for blob in generated:
+            # Every native copy has passed the byte comparison above. Emit the
+            # verified owner's copy only once in the complete image and totals.
+            if any(s["name"] == blob["source_section"] and "shared_from" in s
+                   for s in unit["sections"]):
+                continue
             data = blob.pop("data")
             if data is not None:
                 blob["path"] = str(work / (blob["source_section"][1:] + ".bin"))
                 Path(blob["path"]).write_bytes(data)
-        blobs.extend(generated)
+            blobs.append(blob)
         reports.append(dict(id=unit["id"], category=unit["category"],
                             functions=len(unit["functions"]), code_bytes=sum(f["size"] for f in unit["functions"]),
                             compiler_family=family, compiler_version=unit["compiler_version"], compiler_flags=unit["compiler_flags"],

@@ -1,0 +1,50 @@
+{
+  "id": "compare_ai_CoverpointWalk",
+  "source": "src/ai/CoverpointWalk.cpp",
+  "category": "reconstructed_game",
+  "profile_from": "ai_CoverpointArrived.json",
+  "evidence": "docs/Behaviors.md#bot-paths-and-cover",
+  "strip_unused": false,
+  "comparison_functions": [
+    "WalkToCoverPoint__19CCoverpointBehavior"
+  ],
+  "context_units": [],
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800f1f08",
+      "size": 1164
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a4c2c",
+      "size": 52
+    }
+  ],
+  "functions": [
+    {
+      "name": "WalkToCoverPoint__19CCoverpointBehavior",
+      "address": "0x800f1f08",
+      "size": 1164,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_aigAIFilterGlobalObject": "0x80309bfc",
+    "CheckCoverpointUsefulness__19CCoverpointBehavior": "0x800f1840",
+    "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90",
+    "UpdateAStarPathWalk__18CAIAreaPathFinding": "0x800ea2e0",
+    "Distance__C8CVector3RC8CVector3": "0x8007bcd4",
+    "GetDirectionVector__C11CCoverPointR8CVector3": "0x800e2148",
+    "sqrtf": "0x80270538",
+    "MathFunCloseToZero__Fff": "0x80133904",
+    "PathDistance__C18CAIAreaPathFinding": "0x800ea264",
+    "CheckCollisionLineToEnvironment__15CAIFilterGlobalRC8CVector3T1P10ISceneNodeT3": "0x800d8a84",
+    "FinishPath__18CAIAreaPathFinding": "0x800eb82c",
+    "ForceMoveTargetUpdate__19CCoverpointBehavior": "0x800f2644"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "CoverpointBehavior.cpp",
+  "original_file_index": 1087
+}

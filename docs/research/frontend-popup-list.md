@@ -15,6 +15,11 @@ under ignored directories.
 
 ## Scope and accounting
 
+This section records the original batch. The five `shell_render_contexts`
+functions subsequently matched and moved into the verified build. See the
+[shell resources and drawing follow-up](../Frontend.md#shell-resources-and-drawing)
+for the current status.
+
 The batch adds **24 functions / 5,608 original executable bytes**. Nine functions
 in five fragments reproduce **1,096 exact code bytes**:
 

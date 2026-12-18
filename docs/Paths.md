@@ -508,3 +508,17 @@ first looks for a direct link and picks the one closest to the position, then ma
 through the other links, where it keeps the farthest match instead. That difference, and the second loop's unchecked map
 lookup, are the target's behavior. `g_astar_volumes` lists volumes per network; `WhichNetwork` returns the network of the first
 volume containing the point. Link and volume member names are inferred from these methods.
+
+The [area path search](Behaviors.md#area-path-search) also covers both sides
+of `RegisterAStarLinkPoint`. For each absent network it constructs a local
+network with the requested ID, registers the link and assigns it through
+the map subscript. An existing entry receives the registration directly.
+The temporary for a default map value has ID zero. The constructors in
+`ContainerTypes.h` reproduce those two cases. `WhichNetwork` returns an
+unsigned byte, consistent with the volume field and both link queries.
+
+`FindDestinationOnNetwork` returns 3 for a linked network, using the first
+trigger's position on the current network. A missing link returns -1. On
+the same network, failure to locate a node returns -2. The projected point
+retains the requested height. Squared XY distance below 0.25 returns -3.
+Otherwise the border query selects result 2 on success and 1 on failure.

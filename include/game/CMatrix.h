@@ -13,13 +13,13 @@ public:
     CMatrixRow row[4];
 
     static int s_ClassInit;
-    static CMatrix s_TempMat; // Original 64-byte scratch matrix; no data credit.
+    static CMatrix s_TempMat; // Original 64-byte scratch matrix.
     static void InitClass();
 
     CMatrix& operator=(const CMatrix& other);
     void GetSlot(unsigned int slot);
     void BuildRot(const CVector3& axis, float angle);
-    void Rotate(const CVector3& axis, float angle); // Original external body.
+    void Rotate(const CVector3& axis, float angle);
     void Perspective(float x, float y, float near, float far);
     void Orthographic(float x, float y, float near, float far);
     void Inverse(const CMatrix& in);

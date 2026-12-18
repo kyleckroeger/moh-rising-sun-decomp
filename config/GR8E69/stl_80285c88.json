@@ -1,0 +1,46 @@
+{
+  "id": "stl_80285c88",
+  "source": "src/stlport/containers/stl_80285c88.cpp",
+  "category": "restored_library",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game-containers",
+    "include/stlport-runtime",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80285c88",
+      "size": 236
+    }
+  ],
+  "functions": [
+    {
+      "name": "clear__Q24_STLt10_List_base2Z11AStarVolumeZQ24_STLt9allocator1Z11AStarVolume",
+      "address": "0x80285c88",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "find__H2ZQ24_STLt14_List_iterator2Z11AStarVolumeZQ24_STLt16_Nonconst_traits1Z11AStarVolumeZ11AStarVolume_4_STLX01X01RCX11_X01",
+      "address": "0x80285cf0",
+      "size": 132,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__builtin_delete": "0x801a8990"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

@@ -1,0 +1,48 @@
+{
+  "id": "ai_CoverpointScore",
+  "source": "src/ai/CoverpointScore.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800f11fc",
+      "size": 380
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a4bc8",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "UpdateHeuristicScore__19CCoverpointBehavior",
+      "address": "0x800f11fc",
+      "size": 380,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GetCurrentWeapon__C14CSoldierObject": "0x800c2f6c",
+    "SupportsCoverpointBehavior__7CWeapon": "0x8014b95c",
+    "ChooseCoverpoint__19CCoverpointBehavior": "0x800f15c8",
+    "CheckCoverpointUsefulness__19CCoverpointBehavior": "0x800f1840"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "CoverpointBehavior.cpp",
+  "original_file_index": 1087
+}

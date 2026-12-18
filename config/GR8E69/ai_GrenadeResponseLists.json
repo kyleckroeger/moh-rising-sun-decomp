@@ -1,0 +1,64 @@
+{
+  "id": "ai_GrenadeResponseLists",
+  "source": "src/ai/GrenadeResponseLists.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800ef444",
+      "size": 2252
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a49a4",
+      "size": 28
+    }
+  ],
+  "functions": [
+    {
+      "name": "RemoveActiveResponse__FP24CGrenadeResponseBehavior",
+      "address": "0x800ef444",
+      "size": 196,
+      "binding": 1
+    },
+    {
+      "name": "Initialize__24CGrenadeResponseBehavior",
+      "address": "0x800ef508",
+      "size": 1640,
+      "binding": 1
+    },
+    {
+      "name": "Shutdown__24CGrenadeResponseBehavior",
+      "address": "0x800efb70",
+      "size": 416,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_RespondingAIs": "0x8031d00c",
+    "g_ActiveGrenades": "0x8031cfd4",
+    "DWI_allocalign": "0x801a8744",
+    "DWI_free": "0x801a8894"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "GrenadeResponseBehavior.cpp",
+  "original_file_index": 1079,
+  "local_externals": [
+    "g_RespondingAIs",
+    "g_ActiveGrenades"
+  ]
+}

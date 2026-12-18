@@ -22,6 +22,9 @@ template <class T> struct list_node {
         next = h;
         prev = h;
     }
+    // Sound list specializations manage nontrivial payload lifetimes.
+    void DestroyValue() {}
+    void CopyValue(const T &value) { data = value; }
     list_node *prev;
     list_node *next;
     T data;
@@ -77,7 +80,7 @@ template <class T> class list {
             freeList = added->next;
             added->prev = 0;
             added->next = 0;
-            added->data = value;
+            added->CopyValue(value);
             tail->next = added;
             added->prev = tail;
             tail = added;
@@ -91,6 +94,7 @@ template <class T> class list {
         list_node<T> *n = head.next;
         while (n != &head) {
             list_node<T> *next = n->next;
+            n->DestroyValue();
             n->prev = 0;
             n->next = freeList;
             freeList = n;
@@ -102,9 +106,7 @@ template <class T> class list {
     void swap(list &other) {
         Exchange(count, other.count);
         Exchange(capacity, other.capacity);
-        list_node<T> *p = pool;
-        pool = other.pool;
-        other.pool = p;
+        Exchange(pool, other.pool);
         Exchange(freeList, other.freeList);
         Exchange(owned, other.owned);
         if (count != 0) {
@@ -143,7 +145,7 @@ template <class T> class list {
         freeList = n->next;
         n->prev = 0;
         n->next = 0;
-        n->data = value;
+        n->CopyValue(value);
         count++;
         before->next = n;
         n->prev = before;
@@ -152,14 +154,30 @@ template <class T> class list {
         return iterator(n);
     }
     void push_back(const T &value) { insert(end(), value); }
+    void pop_back() { erase(head.prev); }
+    void pop_front() { erase(begin()); }
+    void resize(int size, const T &value = T()) {
+        if (size > count) {
+            reserve(size);
+            while (count != size)
+                push_back(value);
+        } else {
+            while (count != size)
+                pop_back();
+        }
+    }
     iterator erase(iterator position) {
         list_node<T> *prev = position.node->prev;
         list_node<T> *next = position.node->next;
         prev->next = next;
         next->prev = prev;
-        Free(position.node);
+        ReleaseValue(position.node);
         count--;
         return iterator(next);
+    }
+    void ReleaseValue(list_node<T> *n) {
+        n->DestroyValue();
+        Free(n);
     }
     void Free(list_node<T> *n) {
         n->prev = 0;
@@ -170,6 +188,7 @@ template <class T> class list {
         list_node<T> *n = head.next;
         while (n != &head) {
             list_node<T> *next = n->next;
+            n->DestroyValue();
             n->prev = 0;
             n->next = freeList;
             freeList = n;

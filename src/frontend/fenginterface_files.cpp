@@ -28,10 +28,3 @@ int CFengInterface::LoadFont(FEResourceRequest *request, char *file) {
     request->data = 0;
     return 1;
 }
-void CFengInterface::GenerateXformMatrix(EAGL::Transform *transform, FEObjData *data, unsigned short parent) {
-    transform->BuildScale(data->scale.x, data->scale.y, data->scale.z, 1.0f);
-    transform->AppendTranslate(data->position.x, data->position.y, data->position.z);
-    if (parent) {
-        transform->PostMult(contexts[parent].transform);
-    }
-}

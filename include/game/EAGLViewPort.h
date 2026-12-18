@@ -37,10 +37,10 @@ class ViewPortPrivate {
     unsigned char unknown_f4[0x18];   // +244
     struct Plane { float tangent, sine; } sidePlanes[4]; // +268: tan(a) and sin(90 - a) per side
     float sideScale[4];               // +300: left, right, top, bottom scale inputs
-    unsigned char unknown_13c[0x10];  // +316
+    unsigned int scissorX, scissorY, scissorWidth, scissorHeight; // +316
     float projectionMatrix[4][4];     // +332
     int active;                       // +396: inferred, tested by SetViewMatrix.
-    unsigned int unknown_190;         // +400
+    unsigned int fullScreen;          // +400
     unsigned int unknown_194;         // +404
     EAGL::ViewPort *next;             // +408
     EAGL::ViewPort *owner;            // +412
@@ -64,6 +64,7 @@ class ViewPort {
     inline static void operator delete(void *, unsigned int);
     void BeginView();
     inline void EndView();
+    void SetShape(float, float, float, float, float, float);
     void GetShape(float &, float &, float &, float &, float &, float &) const;
     void SetPerspective(float, float, float, float);
     void SetViewMatrix(const MATRIX4 &);

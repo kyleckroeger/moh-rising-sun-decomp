@@ -72,3 +72,9 @@ static void RenderMoh3_Cpt_Color(GeoPrim* primitive) {
         }
     }
 }
+
+int GeoPrim_Moh3_Cpt_Color::gNumVolatiles = 0;
+extern char* Moh3_Cpt_Color_FieldNames[];
+extern int Moh3_Cpt_Color_FieldSizes[];
+RenderMethod rm_Moh3_Cpt_Color(RenderMoh3_Cpt_Color, Moh3_Cpt_Color_FieldNames,
+    Moh3_Cpt_Color_FieldSizes, "Moh3_Cpt_Color");

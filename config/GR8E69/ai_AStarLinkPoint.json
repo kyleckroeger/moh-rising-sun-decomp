@@ -1,0 +1,51 @@
+{
+  "id": "ai_AStarLinkPoint",
+  "source": "src/pathfinding/AStarLinkPoint.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800ebe50",
+      "size": 1152
+    }
+  ],
+  "functions": [
+    {
+      "name": "RegisterAStarLinkPoint__18CAIAreaPathFindingP13TriggerObjectiii",
+      "address": "0x800ebe50",
+      "size": 1152,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_networks": "0x8031cfac",
+    "__builtin_new": "0x801a8910",
+    "RegisterLinkFrom__18PathFindingNetworkP13TriggerObjectiii": "0x800e8eb8",
+    "__18PathFindingNetworkRC18PathFindingNetwork": "0x80285dc8",
+    "insert_unique__Q24_STLt8_Rb_tree5ZUcZQ24_STLt4pair2ZCUcZ18PathFindingNetworkZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkZQ24_STLt4less1ZUcZQ24_STLt9allocator1ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkRCQ24_STLt4pair2ZCUcZ18PathFindingNetwork": "0x802857bc",
+    "clear__Q24_STLt10_List_base2Z22PathFindingNetworkLinkZQ24_STLt9allocator1Z22PathFindingNetworkLink": "0x80285510",
+    "__builtin_delete": "0x801a8990",
+    "__as__Q24_STLt4list2Z22PathFindingNetworkLinkZQ24_STLt9allocator1Z22PathFindingNetworkLinkRCQ24_STLt4list2Z22PathFindingNetworkLinkZQ24_STLt9allocator1Z22PathFindingNetworkLink": "0x80285a1c",
+    "RegisterLinkTo__18PathFindingNetworkP13TriggerObjectiii": "0x800e8d88"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AIAreaPathFinding.cpp",
+  "original_file_index": 1063
+}

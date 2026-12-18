@@ -1,0 +1,55 @@
+{
+  "id": "moh_opcodes_ctor",
+  "source": "src/sound/OpCodesCtor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8016309c",
+      "size": 232
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802ab420",
+      "size": 8
+    },
+    {
+      "name": ".rodata.event_defaults",
+      "address": "0x802ab414",
+      "size": 8,
+      "target_name": ".rodata"
+    }
+  ],
+  "functions": [
+    {
+      "name": "__17OpCodesSoundEventPC18AEMS_OPCODESEVENT1",
+      "address": "0x8016309c",
+      "size": 232,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.10SoundEvent": "0x802e4ce8",
+    "_vt.14Moh3SoundEvent": "0x802ead28",
+    "_vt.17OpCodesSoundEvent": "0x802eabe8"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Moh3SoundEvent.cpp",
+  "original_file_index": 1427
+}

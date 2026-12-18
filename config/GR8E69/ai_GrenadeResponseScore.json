@@ -1,0 +1,53 @@
+{
+  "id": "ai_GrenadeResponseScore",
+  "source": "src/ai/GrenadeResponseScore.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800efec0",
+      "size": 644
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a4a88",
+      "size": 16
+    }
+  ],
+  "functions": [
+    {
+      "name": "UpdateHeuristicScore__24CGrenadeResponseBehavior",
+      "address": "0x800efec0",
+      "size": 644,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_ActiveGrenades": "0x8031cfd4",
+    "IsStoppedOnGround__FP14CSoldierObjectPC13CThrownBullet": "0x800f0a74",
+    "InDanger__FP14CSoldierObjectP13CThrownBullet": "0x800f0b44",
+    "DistanceSquaredToGrenade__FP14CSoldierObjectP13CThrownBullet": "0x800f0b08",
+    "GetCurrentWeapon__C14CSoldierObject": "0x800c2f6c",
+    "SupportsGrenadeResponseBehavior__7CWeapon": "0x8014b97c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "GrenadeResponseBehavior.cpp",
+  "original_file_index": 1079,
+  "local_externals": [
+    "g_ActiveGrenades"
+  ]
+}

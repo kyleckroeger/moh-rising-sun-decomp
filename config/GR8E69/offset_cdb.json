@@ -1,0 +1,73 @@
+{
+  "id": "offset_cdb",
+  "source": "src/bpd/offset_cdb.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "src/bpd"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8027c25c",
+      "size": 168
+    }
+  ],
+  "functions": [
+    {
+      "name": "offsetPtr__H1Z6CDBTri_RPX01i_v",
+      "address": "0x8027c25c",
+      "size": 24,
+      "binding": 1
+    },
+    {
+      "name": "offsetPtr__H1Z11CDBTriGroup_RPX01i_v",
+      "address": "0x8027c274",
+      "size": 24,
+      "binding": 1
+    },
+    {
+      "name": "offsetPtr__H1Z11CDBLeafNode_RPX01i_v",
+      "address": "0x8027c28c",
+      "size": 24,
+      "binding": 1
+    },
+    {
+      "name": "offsetPtr__H1Z13CDBBranchNode_RPX01i_v",
+      "address": "0x8027c2a4",
+      "size": 24,
+      "binding": 1
+    },
+    {
+      "name": "offsetPtr__H1Z11CDBMaterial_RPX01i_v",
+      "address": "0x8027c2bc",
+      "size": 24,
+      "binding": 1
+    },
+    {
+      "name": "offsetPtr__H1Z9CDBVector_RPX01i_v",
+      "address": "0x8027c2d4",
+      "size": 24,
+      "binding": 1
+    },
+    {
+      "name": "offsetPtr__H1Z7CDBNode_RPX01i_v",
+      "address": "0x8027c2ec",
+      "size": 24,
+      "binding": 1
+    }
+  ],
+  "externals": {},
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

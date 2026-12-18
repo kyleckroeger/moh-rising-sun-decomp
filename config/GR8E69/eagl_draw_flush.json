@@ -1,0 +1,82 @@
+{
+  "id": "eagl_draw_flush",
+  "source": "src/eagl/eagl_draw_flush.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801e8224",
+      "size": 772
+    }
+  ],
+  "functions": [
+    {
+      "name": "Draw__Q24EAGL9DrawArrayi",
+      "address": "0x801e8224",
+      "size": 216,
+      "binding": 1
+    },
+    {
+      "name": "SetLocalMatrix__Q24EAGL9DrawArrayRC7MATRIX4",
+      "address": "0x801e82fc",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "InternalFlush__Q24EAGL11DrawGouraud",
+      "address": "0x801e8324",
+      "size": 232,
+      "binding": 1
+    },
+    {
+      "name": "GetState__Q24EAGL11DrawGouraud",
+      "address": "0x801e840c",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "InternalFlush__Q24EAGL12DrawTextured",
+      "address": "0x801e8414",
+      "size": 232,
+      "binding": 1
+    },
+    {
+      "name": "GetState__Q24EAGL12DrawTextured",
+      "address": "0x801e84fc",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "SetModelMatrix__Q24EAGL12DrawTexturedRC7MATRIX4",
+      "address": "0x801e8504",
+      "size": 36,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "gpDisplayList": "0x802d2df8",
+    "gDisplayListSize": "0x802d2dfc",
+    "SetUpGeoPrim__Q24EAGL9DrawArrayi": "0x801e604c",
+    "Draw__Q24EAGL12DynamicModel": "0x801da784",
+    "SetModelMatrix__Q24EAGL12DynamicModelRC7MATRIX4": "0x801dad2c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "singledraw.cpp",
+  "original_file_index": 2668
+}

@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from audit import load_target
 from formats import Elf32, verify_load_image, cstring
-from project_build import object_record, progress, target_section, validate_object, validate_units, verify_unit, write_context
+from project_build import (object_record, progress, target_section, validate_object,
+                           validate_shared_rodata, validate_units, verify_unit, write_context)
 from tool_runner import run
 
 
@@ -33,11 +34,11 @@ class SourceVerification(unittest.TestCase):
         for unit in self.units:
             verify_unit(self.original, Elf32(self.linked(unit['id'])), unit)
         result = progress(self.original, self.units, self.project)
-        self.assertEqual(result['matching_code_bytes'], 1357164)
+        self.assertEqual(result['matching_code_bytes'], 1495344)
         self.assertEqual(result['total_executable_code_bytes'], 2492032)
         self.assertGreaterEqual(result['percent'], 25)
-        self.assertEqual(result['categories']['reconstructed_game'], 964948)
-        self.assertEqual(result['categories']['restored_library'], 392216)
+        self.assertEqual(result['categories']['reconstructed_game'], 1098996)
+        self.assertEqual(result['categories']['restored_library'], 396348)
 
     def test_private_ppp_entry_point_requires_its_function_symbol(self):
         damaged = bytearray(self.linked('PPP'))
@@ -133,6 +134,68 @@ class SourceVerification(unittest.TestCase):
                     return offset
         self.fail(f'Symbol not found: {name}')
 
+    def test_anonymous_tree_comparator_keeps_the_file_type_and_scope(self):
+        unit = self.by_name['stl_8027f4f8']
+        obj = (self.build / 'units' / unit['id'] / 'compiled.o').read_bytes()
+        validate_object(Elf32(obj), unit)
+        prefix = b'_GLOBAL_.N.source_Character_SkeletonData.cpp'
+        offset = obj.index(prefix) + len(prefix)
+        nonce = obj[offset:offset + 6]
+        other = b'abcdef' if nonce != b'abcdef' else b'ghijkl'
+        same_scope = obj.replace(prefix + nonce, prefix + other)
+        validate_object(Elf32(same_scope), unit)
+        for damaged in (obj.replace(prefix + nonce, prefix + other, 1),
+                        obj.replace(b'7Compare', b'7Changed'),
+                        obj.replace(b'SkeletonData.cpp', b'SkeletonFile.cpp'),
+                        obj.replace(prefix + nonce, prefix + b'!!!!!!')):
+            with self.assertRaises(ValueError):
+                validate_object(Elf32(damaged), unit)
+        wrong_source = dict(unit, source="source_system_EAGLLoader.cpp")
+        with self.assertRaises(ValueError):
+            validate_object(Elf32(obj), wrong_source)
+        altered = self.linked(unit['id']).replace(b'7Compare', b'7Changed')
+        with self.assertRaises(ValueError):
+            verify_unit(self.original, Elf32(altered), unit)
+
+    def test_native_destructor_needs_its_own_weak_code_and_class_table(self):
+        units = [u for u in self.units if u.get('linkonce_destructor')]
+        self.assertIn('feng_group_dtor', {u['id'] for u in units})
+        for unit in units:
+            obj = (self.build / 'units' / unit['id'] / 'compiled.o').read_bytes()
+            validate_object(Elf32(obj), unit)
+            name = unit['functions'][0]['name']
+            offset = self.symbol_offset(obj, name)
+            for mutation in ('binding', 'offset', 'size', 'extra_body', 'class', 'option'):
+                with self.subTest(unit=unit['id'], mutation=mutation):
+                    damaged = bytearray(obj)
+                    candidate = copy.deepcopy(unit)
+                    if mutation == 'binding':
+                        damaged[offset + 12] = 0x12  # STB_GLOBAL, STT_FUNC
+                    elif mutation == 'offset':
+                        struct.pack_into('>I', damaged, offset + 4, 4)
+                    elif mutation == 'size':
+                        struct.pack_into('>I', damaged, offset + 8, unit['functions'][0]['size'] - 4)
+                    elif mutation == 'extra_body':
+                        other_name = (unit['discarded_functions'][0] if unit['discarded_functions']
+                                      else unit['functions'][1]['name'])
+                        other = self.symbol_offset(damaged, other_name)
+                        damaged[other + 14:other + 16] = damaged[offset + 14:offset + 16]
+                    elif mutation == 'class':
+                        table = next(s for s in candidate['sections'] if s['name'].startswith('.gnu.linkonce.d.'))
+                        table['name'] += 'Other'
+                    else:
+                        del candidate['linkonce_destructor']
+                    with self.assertRaises(ValueError):
+                        validate_object(Elf32(damaged), candidate)
+
+    def test_destructor_group_requires_original_native_section_order(self):
+        unit = copy.deepcopy(self.by_name['ai_OperationDestructors'])
+        obj = (self.build / 'units' / unit['id'] / 'compiled.o').read_bytes()
+        first, second = unit['functions'][:2]
+        first['address'], second['address'] = second['address'], first['address']
+        with self.assertRaisesRegex(ValueError, 'destructor order'):
+            validate_object(Elf32(obj), unit)
+
     def test_bss_object_size_change_rejected(self):
         damaged = bytearray(self.linked('OSThread'))
         offset = self.symbol_offset(damaged, 'RunQueue')
@@ -172,6 +235,39 @@ class SourceVerification(unittest.TestCase):
         damaged[data['offset']] ^= 1
         with self.assertRaisesRegex(ValueError, 'Compiled source bytes differ: lvm .rodata'):
             verify_unit(self.original, Elf32(damaged), self.by_name['lvm'])
+
+    def test_shared_pool_is_verified_for_every_emitter_and_linked_once(self):
+        report = json.loads((self.build / 'report.json').read_text())
+        for address, owner, size in [(0x802AA1C4, 'soundman_service', 28),
+                                     (0x802AA878, 'moh_init_script', 28),
+                                     (0x802AB3DC, 'moh_gunshot_send', 8),
+                                     (0x802AB4A0, 'moh_vehicle_oneshot', 8),
+                                     (0x802BDAD8, 'eagl_gouraud_lifetime', 36)]:
+            copies = [(b['unit'], b['size']) for b in report['source_blobs']
+                      if b['address'] == address]
+            self.assertEqual(copies, [(owner, size)])
+        for unit in self.units:
+            for pool in unit['sections']:
+                if 'shared_from' not in pool:
+                    continue
+                with self.subTest(unit=unit['id']):
+                    damaged = bytearray(self.linked(unit['id']))
+                    data = next(s for s in Elf32(damaged).sections if s['name'] == pool['name'])
+                    damaged[data['offset']] ^= 1
+                    with self.assertRaisesRegex(ValueError, 'Compiled source bytes differ'):
+                        verify_unit(self.original, Elf32(damaged), unit)
+
+    def test_duplicate_pool_requires_explicit_sharing(self):
+        owner = self.by_name['moh_init_script']
+        unit = copy.deepcopy(self.by_name['moh_init_dialog'])
+        pool = next(s for s in unit['sections'] if s['name'] == '.rodata')
+        unit['sections'].append(pool)
+        with self.assertRaisesRegex(ValueError, 'Duplicate source section'):
+            validate_units(self.original, [owner, unit])
+        unit['sections'].pop()
+        del pool['shared_from']
+        with self.assertRaisesRegex(ValueError, 'Source ranges overlap'):
+            validate_units(self.original, [owner, unit])
 
     def test_extra_allocated_output_rejected(self):
         damaged = bytearray(self.linked('MathFun'))
@@ -270,6 +366,50 @@ class SourceVerification(unittest.TestCase):
                     run(command, directory, directory / f'{i}.log')
                 with self.assertRaisesRegex(ValueError, 'Loaded bytes changed'):
                     verify_load_image(self.original, (directory / 'damaged.dol').read_bytes())
+
+
+class SharedPoolPolicy(unittest.TestCase):
+    def setUp(self):
+        config = ROOT / 'config/GR8E69'
+        self.owner = json.loads((config / 'moh_init_script.json').read_text())
+        self.unit = json.loads((config / 'moh_init_dialog.json').read_text())
+        self.pool = next(s for s in self.unit['sections'] if s['name'] == '.rodata')
+        self.units = {u['id']: u for u in (self.owner, self.unit)}
+
+    def test_only_a_complete_readonly_pool_may_be_shared(self):
+        validate_shared_rodata(self.unit, self.pool, self.units)
+        for change in ({'size': 4}, {'address': '0x802aa87c'}, {'name': '.text'},
+                       {'name': '.bss'}, {'name': '.data'}, {'target': '.text'},
+                       {'shared_from': self.unit['id']}, {'shared_from': 'missing'},
+                       {'shared_from': None}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                validate_shared_rodata(self.unit, dict(self.pool, **change), self.units)
+
+    def test_requires_same_source_record_and_compile_profile(self):
+        for change in ({'original_file_index': 1428}, {'original_file_index': None},
+                       {'original_file': 'other.cpp'}, {'compiler_family': 'MWCC'},
+                       {'compiler_version': '3.7'}, {'compiler_flags': []},
+                       {'include_dirs': []}, {'category': 'restored_library'}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                validate_shared_rodata(dict(self.unit, **change), self.pool, self.units)
+
+    def test_named_copy_still_needs_the_complete_original_pool(self):
+        pool = dict(self.pool, name='.rodata.allocator', target_name='.rodata')
+        validate_shared_rodata(self.unit, pool, self.units)
+        for change in ({'size': 26}, {'address': '0x802aa87c'}, {'target_name': '.data'},
+                       {'name': '.text'}, {'name': '.rodata'}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                validate_shared_rodata(self.unit, dict(pool, **change), self.units)
+
+    def test_owner_may_not_share_or_duplicate_the_pool(self):
+        owner_pool = next(s for s in self.owner['sections'] if s['name'] == '.rodata')
+        owner_pool['shared_from'] = self.unit['id']
+        with self.assertRaises(ValueError):
+            validate_shared_rodata(self.unit, self.pool, self.units)
+        del owner_pool['shared_from']
+        self.owner['sections'].append(owner_pool)
+        with self.assertRaises(ValueError):
+            validate_shared_rodata(self.unit, self.pool, self.units)
 
 
 class SectionMappingPolicy(unittest.TestCase):

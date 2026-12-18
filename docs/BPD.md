@@ -22,6 +22,12 @@ for GameCube evidence, and no original files or dumps are included.
 | `bpd_offset_pointer_table` | `offsetPtr<void *>` | 1 | 24 |
 | `bpd_offset_property_pointers` | `offsetPtr<void/unsigned long/float/PropPlane4/BPDLight>` | 5 | 120 |
 | `light_register` | `CLight::Register` | 1 | 20 |
+| `endian_unsigned_int`, `endian_unsigned_short` | Unsigned scalar conversion | 2 | 80 |
+| `endian_prop_vector`, `endian_void_pointer` | Point and untyped pointers | 2 | 88 |
+| `endian_property_tables` | Header and property table conversions | 12 | 528 |
+| `endian_script_entries`, `endian_builtin_table` | Script pointers | 6 | 264 |
+| `bpd_navigation_pointers` | Three conversions and six relocations | 9 | 276 |
+| `offset_shape`, `offset_cdb` | Shape and collision database relocations | 8 | 192 |
 
 The conversion block lies between the `propdat.cpp` and `proxtrig.cpp` compiler
 markers. The point test lies between the `proxtrig.cpp` and `flexprop.cpp` markers;
@@ -72,10 +78,34 @@ establish complete allocations or array strides.
 that count inclusive. It re-reads the converted count at each loop test and retains
 the original unsigned comparison. It adds no malformed-input checks.
 
-The accepted float/int/short wrappers delegate through unsigned references to
-convert the underlying representation, without numeric float conversion. The
-unsigned scalar routines and all `ChangeEndian<T>` implementations remain external
-original code. This is a target-specific 32-bit interface, not a portable file parser.
+The float/int/short wrappers delegate through unsigned references to convert
+the underlying representation without numeric float conversion. The unsigned
+overloads and 23 template instantiations now match. The template symbols
+identify the 32-bit types, including the unsigned-long count in `EndianSwapList`.
+
+### Scalar and pointer helpers
+
+The AI-assisted conversion and relocation pass adds **39 functions and 1,428
+code bytes**. At `0x800585d0`, the unsigned word overload exchanges the two
+outer bytes, then the two inner bytes. The 23 template bodies perform the
+same sequence. At `0x8005863c` the halfword overload exchanges only two bytes.
+The [shared helper](../src/endian/change_endian_impl.h) uses an eight-byte
+temporary union to reproduce both patterns with the existing ProDG profile.
+Only the two or four bytes of the argument are read and written. This choice
+of temporary is a compiler match and establishes no on-disc storage size.
+These target-specific representation conversions rely on the 32-bit ABI.
+
+Fourteen more `offsetPtr<T>` instantiations reuse the existing
+[relocation helper](../src/bpd/offset_ptr_impl.h). The navigation group at
+`0x802853fc` interleaves relocation and byte-swap bodies. The shape and collision
+groups start at `0x80279478` and `0x8027c25c`. The typed pointer arguments
+come from the mangled symbols. No pointee is dereferenced and the forward
+declarations imply no new record layouts. These template ranges have no
+assumed original source boundary.
+
+[Isolated PowerPC tests](../tests/test_font_and_conversions.py) check all 39
+native bodies. They verify swapped values, untouched trailing bytes, a second
+swap restoring the input, and null and nonnull pointer relocation.
 
 ## Independent lighting-volume check
 
@@ -150,12 +180,11 @@ argument, then converts each time float using the signed halfword count. Its
 legacy-record caller passes the **record** base, unlike the header-relative
 pattern path. These two bases must not be conflated.
 
-The six accepted `offsetPtr<T>` instantiations preserve null and otherwise add
+The six property setup `offsetPtr<T>` instantiations preserve null and otherwise add
 an integer base to the stored 32-bit pointer representation. Their original
 symbols establish the pointee types; their implementation is shared through a
-private source header. The separate `ChangeEndian<void *>` routine between the
-two accepted ranges remains original code; nothing is discarded to bridge it.
-Other offset-helper instantiations remain uncredited.
+private source header. The intervening `ChangeEndian<void *>` at `0x80286a20`
+now has its own verified fragment, `endian_void_pointer`.
 
 `FreePropertyMemory` shuts down the original AI spline-path manager, deletes and
 clears the string-table object, unloads classes, then unloads properties. It
@@ -175,8 +204,8 @@ substituted and no generated functions or section bytes are discarded or clipped
 
 The complete rebuilt 2,860,576-byte analysis image also matches the original,
 including its header, allocated ELF bytes, entry point and BSS extent. Follow the
-[build, test and snapshot process](Progress.md) for future changes. Runtime and
-emulator behavior remain untested, and the GameCube `.bpd` file bytes have not
+[build, test and snapshot process](Progress.md) for future changes. In-game
+behavior remains untested, and the GameCube `.bpd` file bytes have not
 been examined. These verified conversions and pointer operations do not by
 themselves establish a complete portable file parser or level loader.
 

@@ -1,0 +1,78 @@
+{
+  "id": "ai_GrenadeResponseCtor",
+  "source": "src/ai/GrenadeResponseCtor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800efd10",
+      "size": 416
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a4a84",
+      "size": 4
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.24CGrenadeResponseBehavior",
+      "address": "0x802e8108",
+      "size": 120,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "__24CGrenadeResponseBehavior",
+      "address": "0x800efd10",
+      "size": 184,
+      "binding": 1
+    },
+    {
+      "name": "_._24CGrenadeResponseBehavior",
+      "address": "0x800efdc8",
+      "size": 232,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__9CBehavior": "0x800e27fc",
+    "g_RespondingAIs": "0x8031d00c",
+    "RemoveActiveResponse__FP24CGrenadeResponseBehavior": "0x800ef444",
+    "g_ActiveGrenades": "0x8031cfd4",
+    "DestroyBSObject__FP8BSObject": "0x800f6cec",
+    "_._9CBehavior": "0x800e2824",
+    "GetCurrentHeuristicScore__24CGrenadeResponseBehavior": "0x800efeb0",
+    "GetHeuristicUpdateFrequency__24CGrenadeResponseBehavior": "0x800efeb8",
+    "UpdateHeuristicScore__24CGrenadeResponseBehavior": "0x800efec0",
+    "StartBehavior__24CGrenadeResponseBehavior": "0x800f0144",
+    "StopBehavior__24CGrenadeResponseBehaviorb": "0x800f0324",
+    "ReleaseResources__24CGrenadeResponseBehavior": "0x800f03a0",
+    "GetCapabilities__24CGrenadeResponseBehavior11ECapability": "0x800f0390",
+    "GetType__24CGrenadeResponseBehavior": "0x800f10f8",
+    "GetCRC__9CBehavior": "0x800e28ec",
+    "Enable__9CBehavior": "0x800e28f4",
+    "Disable__9CBehavior": "0x800e2900",
+    "GetScriptObject__24CGrenadeResponseBehavior": "0x800f1100"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "GrenadeResponseBehavior.cpp",
+  "original_file_index": 1079,
+  "local_externals": [
+    "g_RespondingAIs",
+    "g_ActiveGrenades"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "eagl_profiler_ctor",
+  "source": "src/eagl/eagl_profiler_ctor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801e5050",
+      "size": 112
+    }
+  ],
+  "functions": [
+    {
+      "name": "__Q24EAGL8ProfilerRQ24EAGL14ProfilerRegion",
+      "address": "0x801e5050",
+      "size": 112,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_Q24EAGL8Profiler.gCurrentProfile": "0x802d2ae4",
+    "_Q24EAGL8Profiler.gProfiler": "0x802d2aec",
+    "CloseProfileSection__Q24EAGL8Profiler": "0x801e5018",
+    "OpenProfileSection__Q24EAGL8Profiler": "0x801e4fec"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "profiler_cmn.cpp",
+  "original_file_index": 2657
+}

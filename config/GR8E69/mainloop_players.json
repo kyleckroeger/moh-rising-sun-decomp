@@ -1,0 +1,136 @@
+{
+  "id": "mainloop_players",
+  "source": "src/game/mainloop_players.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80169a7c",
+      "size": 1948
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802abd50",
+      "size": 112
+    }
+  ],
+  "functions": [
+    {
+      "name": "Gameloop_AcquireCompartments__Fb",
+      "address": "0x80169a7c",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "Gameloop_LoadLevel_Fixup_Phase02__Fv",
+      "address": "0x80169ae8",
+      "size": 136,
+      "binding": 1
+    },
+    {
+      "name": "Gameloop_LoadLevel_Fixup_Phase03__Fv",
+      "address": "0x80169b70",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "Gameloop_LoadLevel_Fixup_Phase04__Fv",
+      "address": "0x80169bd4",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "Gameloop_LoadLevel_Fixup_Phase05__Fv",
+      "address": "0x80169c40",
+      "size": 132,
+      "binding": 1
+    },
+    {
+      "name": "Gameloop_LoadLevel_Fixup_Phase06__Fv",
+      "address": "0x80169cc4",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "Gameloop_LoadLevel_Fixup_Phase07__Fv",
+      "address": "0x80169d30",
+      "size": 1256,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_GameSettings": "0x802f80c8",
+    "GetCurrentCompartmentID__C13CGameSettingsUi": "0x8017113c",
+    "g_pWorld": "0x803e7564",
+    "Acquire__12CWorldObjectRCQ212CWorldObject11SAcquireSetbT2": "0x800c49b0",
+    "Gameloop_Progress__FfPc": "0x80168a14",
+    "DWI_getallocid": "0x801a8664",
+    "DWI_setallocid": "0x801a8658",
+    "g_GameFlow": "0x802f9ce0",
+    "g_Shell": "0x802f4420",
+    "Startup__12ShellManagerPc": "0x8017f1f4",
+    "g_PauseScreen": "0x802f8040",
+    "Init__10CPauseMenu": "0x8017df9c",
+    "g_AnimObjFactory": "0x803e6bb0",
+    "Init__18CAnimObjectFactory": "0x800ca838",
+    "Init__20CStaticObjectFactory": "0x800cdfbc",
+    "InitDefs__10CPSManager": "0x800665b4",
+    "g_scene": "0x803e6d90",
+    "InitClass__10CProjectorP6CScene": "0x801325f4",
+    "InitClass__6CGlare": "0x8006cc68",
+    "GetSingleton__13CDecalManager": "0x80068ce4",
+    "g_BulletFactory": "0x803e6c60",
+    "g_WeaponFactory": "0x803e6d40",
+    "Init__14CBulletFactory": "0x80150040",
+    "Init__14CWeaponFactory": "0x8014ee3c",
+    "g_pWeaponFactory": "0x803e756c",
+    "g_pBulletFactory": "0x803e7568",
+    "g_Objectives": "0x803e81a4",
+    "Reset__17CPlayerObjectives": "0x8017bf40",
+    "Initialize__2AIv": "0x800d98b8",
+    "BSUtilInitScriptingSystem__Fb": "0x800f8530",
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "_7CScreen.m_sWidth": "0x80452574",
+    "_7CScreen.m_sHeight": "0x80452578",
+    "g_mpViewports": "0x803e7230",
+    "SetRect__9CViewportffff": "0x8012f5bc",
+    "g_NumPlayers": "0x802c1b3c",
+    "g_iActiveViewPort": "0x802c5204",
+    "g_pPlayers": "0x803e7554",
+    "__nw__13CPlayerObjectUi": "0x800aac6c",
+    "__13CPlayerObject": "0x800aacfc",
+    "Init__13CPlayerObject": "0x800ab6d8",
+    "RestartPlayer__FP13CPlayerObjectbUc": "0x801217c8",
+    "InitMultiplayer__13CPlayerObjectP13SMPPlayerDatab": "0x800ac3cc",
+    "AddPlayer__6CSceneP13CPlayerObject": "0x80146bb8",
+    "BSSendMessage__FUsP8BSObjectP13TriggerObjectT1Pv": "0x800f76e8",
+    "GetCurrentSavePointID__C13CGameSettings": "0x80171160",
+    "FindPlayerStartTriggerAndCreatePlayer__FiUi": "0x80121c24",
+    "DEFAULT_FOV": "0x8029ee60",
+    "_7CCamera.ASPECT_4x3": "0x802a764c",
+    "SetPerspective__7CCameraff": "0x8012c4dc",
+    "SetCamera__6CSceneP7CCamera": "0x80146ce0",
+    "g_bCoopMultiplayer": "0x802c1b2c",
+    "g_camera": "0x803e6f00"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "mainloop.cpp",
+  "original_file_index": 1467,
+  "local_externals": [
+    "g_iActiveViewPort"
+  ]
+}

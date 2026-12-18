@@ -1,0 +1,72 @@
+{
+  "id": "ai_BotSpline",
+  "source": "src/ai/BotSpline.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800a19ac",
+      "size": 2852
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029e670",
+      "size": 72
+    },
+    {
+      "name": ".data",
+      "address": "0x802c25c0",
+      "size": 12
+    }
+  ],
+  "functions": [
+    {
+      "name": "SplineSetup__11CSplinePathR8CVector3T1P15CAreaSearchNode",
+      "address": "0x800a19ac",
+      "size": 396,
+      "binding": 1
+    },
+    {
+      "name": "AddSplinePoint__11CSplinePathP15CAreaSearchNodeP13CAreaPathNode",
+      "address": "0x800a1b38",
+      "size": 412,
+      "binding": 1
+    },
+    {
+      "name": "CalcSplinePoints__11CSplinePathP13CAreaPathNodeT1",
+      "address": "0x800a1cd4",
+      "size": 1780,
+      "binding": 1
+    },
+    {
+      "name": "GetTargetPos__11CSplinePathRC8CVector3R8CVector3",
+      "address": "0x800a23c8",
+      "size": 264,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GetNextElement__18CLinkedListElement": "0x800e0cd8",
+    "DebugMsg__FPCce": "0x80279094",
+    "GetPathNodeByIndex__13AIPathFindingUs": "0x800e762c",
+    "sqrtf": "0x80270538",
+    "ClipLineToBorderEdge__FP13CAreaPathNodeR8CVector3T1PP13CAreaPathNode": "0x800e8c14"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "SplinePath.cpp",
+  "original_file_index": 826
+}

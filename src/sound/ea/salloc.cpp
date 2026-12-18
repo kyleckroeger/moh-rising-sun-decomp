@@ -1,22 +1,15 @@
-// Fragment of the voice allocator: SNDVOICEI_get maps a sound handle to its
-// voice index (the handle's low byte) and checks that the voice is active and
-// still owns the handle. SNDVOICEI_alloc and SNDVOICEI_free before it are not
-// reconstructed. sndgs's voice table is accessed through inferred offsets.
-extern "C" char sndgs[];
+// AI-assisted reconstruction from GR8E69. See docs/Sound.md.
+#include "SoundGlobals.h"
 
+// The low byte names the voice. The remaining bits distinguish successive owners.
 int SNDVOICEI_get(int handle) {
-    int voice;
-    char* entry;
-    char* gs;
-
     if (handle < 0)
         return -8;
-    voice = handle & 0xff;
-    gs = sndgs;
-    if (voice >= *(short*)(gs + 382))
+    int voice = handle & 0xff;
+    if (voice >= sndgs.voicecount)
         return -8;
-    entry = *(char**)(gs + 496) + voice * 140;
-    if (!*(signed char*)(entry + 105) || *(int*)entry != handle)
+    SNDVOICEVIEW *entry = &sndgs.voices[voice];
+    if (!entry->state || entry->handle != handle)
         voice = -8;
     return voice;
 }

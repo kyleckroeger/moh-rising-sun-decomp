@@ -1,0 +1,51 @@
+{
+  "id": "ai_BotCheckEdges",
+  "source": "src/ai/BotCheckEdges.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800a0bd4",
+      "size": 560
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029e5fc",
+      "size": 8
+    },
+    {
+      "name": ".data",
+      "address": "0x802c25a0",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "CalcCheckEdges__FP9CAreaEdge",
+      "address": "0x800a0bd4",
+      "size": 560,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GetEdgeVector__9CAreaEdgeR8CVector3": "0x8009f540",
+    "sqrtf": "0x80270538"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "BotArea.cpp",
+  "original_file_index": 797
+}

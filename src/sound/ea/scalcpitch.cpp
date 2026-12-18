@@ -1,7 +1,8 @@
 /* sclcptch.c: iSNDdetunetolinear converts a detune in cents to a linear pitch
    factor (4096 at no detune: whole octaves double or halve it, the remaining
-   cents index the sndcents table). iSNDcalcpitch, after it, is not
-   reconstructed yet. sndcents is named by its symbol. */
+   cents index the sndcents table). The wheel and its optional table supply
+   signed samples centered on 64. AI-assisted update, see docs/Sound.md.
+   sndcents is named by its symbol. */
 #include "SoundGlobals.h"
 extern "C" unsigned char sndcents[];
 
@@ -27,7 +28,21 @@ int iSNDdetunetolinear(int detune) {
     return scale;
 }
 
-
-int iSNDdetunetolinear(int);
-
-void iSNDcalcpitch(int voice);
+void iSNDcalcpitch(int voice) {
+    SNDVOICEVIEW* entry = &sndgs.voices[voice];
+    if (!entry->pitch) {
+        int detune = entry->detune;
+        if (entry->bend) {
+            int wheel;
+            if (entry->wheelTable)
+                wheel = entry->wheelTable[entry->wheel];
+            else
+                wheel = entry->wheel;
+            detune += (wheel - 64) * (short)entry->bend >> 6;
+        }
+        if (entry->lfoTable)
+            detune += (entry->lfoTable[entry->lfo] - 64) * entry->lfoDepth >> 6;
+        entry->pitch = iSNDdetunetolinear(detune);
+    }
+    entry->scaled = entry->pitch * entry->pitchrate >> 12;
+}

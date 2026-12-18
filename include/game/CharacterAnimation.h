@@ -6,13 +6,6 @@ extern "C" void *DWI_alloc(const char *where, unsigned int size, unsigned int fl
 #include "EAGLAnim/AnimBank.h"
 #include "CharacterTask.h"
 #include "EAGLDynamicLoader.h"
-namespace EALA {
-class EAGLLoader : public Resource {
-  public:
-    static Pointer<EAGLLoader> LoadFromMemory(void *data, unsigned int size, const char *name);
-    EAGL::DynamicLoader *dynamicLoader; // +0x08
-};
-} // namespace EALA
 template <class T> T max(T a, T b);
 template <class T> T min(T a, T b);
 #endif

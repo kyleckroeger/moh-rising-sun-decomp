@@ -10,6 +10,9 @@ class CPSManager {
   public:
     static IParticleSystem *Create(unsigned int, bool, eParticleSystem);
     static IParticleSystem *Create(const TriggerObject *, unsigned int, bool, eParticleSystem);
+    static void InitDefs();
+    static void DeInitDefs();
+    static void Reset();
     static void Update(float);
     static float GetCurrentTicks();
 };

@@ -3,15 +3,7 @@
 // which hands the text to OSReport. PRINTCHANNEL is named by the mangled
 // symbol; the device record is an inferred view (name, output function,
 // enable bit).
-enum PRINTCHANNEL {};
-
-struct PrintDeviceView {
-    const char* name;
-    void (*print)(PRINTCHANNEL, const char*);
-    unsigned char enabled : 1;
-    unsigned char flags : 7;
-    unsigned char unknown09[3];
-};
+#include "RealPrint.h"
 
 extern "C" void OSReport(const char*, ...);
 

@@ -1,0 +1,47 @@
+{
+  "id": "eagl_profiler_update",
+  "source": "src/eagl/eagl_profiler_update.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801e4408",
+      "size": 284
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bd978",
+      "size": 16
+    }
+  ],
+  "functions": [
+    {
+      "name": "ProcessRegion__Q24EAGL14ProfilerRegionUi",
+      "address": "0x801e4408",
+      "size": 284,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_Q24EAGL14ProfilerRegion.gBufferHead": "0x802d2ab0"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "profiler_cmn.cpp",
+  "original_file_index": 2657
+}

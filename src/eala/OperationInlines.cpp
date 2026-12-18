@@ -8,8 +8,7 @@ namespace EALA {
 namespace Character {
 
 Operation::Operand::~Operand() {
-    delete operation;
-    operation = 0;
+    DeleteOperation();
 }
 
 SimpleOperand *Operation::Operand::AsSimpleOperand() { return 0; }

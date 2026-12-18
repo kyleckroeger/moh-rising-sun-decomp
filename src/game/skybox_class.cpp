@@ -23,8 +23,8 @@ void CSkyBox::ShutdownClass() {
     mspInitialized = 0;
 }
 
-void CSkyBox::CreateInstance(CScreen &screen) {
-    mspSingleton = new CSkyBox(screen);
+CSkyBox *CSkyBox::CreateInstance(CScreen &screen) {
+    return mspSingleton = new CSkyBox(screen);
 }
 
 CSkyBox *CSkyBox::GetInstance() {

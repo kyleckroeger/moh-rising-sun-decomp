@@ -201,9 +201,9 @@ values, strict catch/ground/danger boundaries, alternate weapon selectors, and
 unordered comparisons. External queries, matrix `SetPos`, AI status, weapon
 lookup and `sqrtf` are stubbed. These are not game or Dolphin runtime tests.
 
-The explosion height/ray/obstruction helpers, thrown-bullet `CommitUpdate`, and
-the larger grenade-response update remain unmatched research. No partial credit
-is included for them. The [follow-up behavior notes](research/explosion-grenade-updates.md)
+The [grenade response update and cleanup](Behaviors.md#grenade-responses) now match.
+The explosion height/ray/obstruction helpers and thrown-bullet `CommitUpdate`
+remain registered partials. The [follow-up behavior notes](research/explosion-grenade-updates.md)
 record their branch conditions, isolated original/candidate execution comparisons
 and remaining compiler differences. The grenade/bazooka
 [sound dispatcher and supporting methods](Sound.md#grenade-and-bazooka-sound-events)

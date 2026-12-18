@@ -188,7 +188,8 @@ class CThrownBullet : public CBullet {
     unsigned int bit29 : 1;       // Bit 29; AttemptUpdate applies gravity while set.
     unsigned int explodeNow : 1;  // Bit 28; Explode sets it to the inverse of bit 27.
     unsigned int caught : 1;      // Bit 27; set by SomebodyCaughtYou.
-    unsigned int unknown_26_25 : 2;
+    unsigned int bit26 : 1;
+    unsigned int beingHandled : 1; // Bit 25, cleared when the response ends.
     unsigned int noCatch : 1;     // Bit 24; SomebodyCaughtYou does nothing while set.
     unsigned int unknown_low : 24;
     unsigned char unknown_260[0x264 - 0x260];

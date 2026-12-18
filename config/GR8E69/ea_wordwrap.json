@@ -1,0 +1,76 @@
+{
+  "id": "ea_wordwrap",
+  "source": "src/ea/wordwrap.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801b4960",
+      "size": 280
+    }
+  ],
+  "functions": [
+    {
+      "name": "TestString__FP4FONTfPc",
+      "address": "0x801b4960",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "TestString__FP4FONTfPUs",
+      "address": "0x801b49ac",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "StringLength__FPc",
+      "address": "0x801b49f8",
+      "size": 32,
+      "binding": 0
+    },
+    {
+      "name": "StringLength__FPUs",
+      "address": "0x801b4a18",
+      "size": 32,
+      "binding": 0
+    },
+    {
+      "name": "WordWrapString__FP4FONTfPcPPcPb",
+      "address": "0x801b4a38",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "WordWrapString__FP4FONTfPUsPPUsPb",
+      "address": "0x801b4a58",
+      "size": 32,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "FONT_getrecta": "0x802061e0",
+    "FONT_getrectw": "0x80206200",
+    "strlen": "0x80266b70",
+    "USTR_length": "0x802175c4",
+    "WordWrapStringT__H1Zc_P4FONTfPX01PPX01Pb_v": "0x80291d0c",
+    "WordWrapStringT__H1ZUs_P4FONTfPX01PPX01Pb_v": "0x80292040"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "wordwrap.cpp",
+  "original_file_index": 2347
+}

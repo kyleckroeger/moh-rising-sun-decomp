@@ -1,0 +1,70 @@
+{
+  "id": "moh_vehicle_oneshot",
+  "source": "src/sound/VehicleOneshot.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80166264",
+      "size": 504
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802ab4a0",
+      "size": 8
+    },
+    {
+      "name": ".rodata.doppler",
+      "address": "0x802ab6c4",
+      "size": 20,
+      "target_name": ".rodata"
+    }
+  ],
+  "functions": [
+    {
+      "name": "PlayOneshotSound__21VehicleMvmtSoundEvent",
+      "address": "0x80166264",
+      "size": 504,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GetStaticObjSpeedRelativeToPlayer__FP13CStaticObject": "0x801572f0",
+    "UpdateVehicleSound__21VehicleMvmtSoundEventi": "0x80165e6c",
+    "s_pszVehicleDoppler": "0x802c4f1c",
+    "s_pszVehicle": "0x802c4ed4",
+    "s_soundEntries": "0x803e2f14",
+    "sprintf": "0x80263a3c",
+    "Clear__14SoundEntryPool": "0x80168720",
+    "GetStringCRC__FPCc": "0x801acb98",
+    "g_SoundMan": "0x80330c60",
+    "GetSoundEntries__9cSoundManR14SoundEntryPoolUi": "0x8015d204",
+    "NotifyCallback__21VehicleMvmtSoundEventP10SoundEntry16SoundCBEventCode": "0x8016659c",
+    "SetEmitter__10SoundEntryPC12SoundEmitter": "0x8015b8f4",
+    "AddSounds__13SoundScheduleRC14SoundEntryPool": "0x8015a284"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Moh3SoundEvent.cpp",
+  "original_file_index": 1427,
+  "local_externals": [
+    "s_pszVehicleDoppler",
+    "s_pszVehicle",
+    "s_soundEntries"
+  ]
+}

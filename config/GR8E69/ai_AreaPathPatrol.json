@@ -1,0 +1,49 @@
+{
+  "id": "ai_AreaPathPatrol",
+  "source": "src/ai/AreaPathPatrol.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800e9f04",
+      "size": 372
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a4428",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "SetupAStarPathWalkForPatrol__18CAIAreaPathFindingRC8CVector3",
+      "address": "0x800e9f04",
+      "size": 372,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "StopAStarPathWalk__18CAIAreaPathFinding": "0x800eb780",
+    "SetArbitraryWalkMPType__13CAILocomotion14EMovePointType": "0x800ef344",
+    "UpdateArbitraryPoint__13CAILocomotion": "0x800eeeb8",
+    "sqrtf": "0x80270538",
+    "SetupAStarPathWalk__18CAIAreaPathFindingRC8CVector3T1b21EAStarDestinationInfo": "0x800e988c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AIAreaPathFinding.cpp",
+  "original_file_index": 1063
+}

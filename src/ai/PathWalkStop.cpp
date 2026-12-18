@@ -4,13 +4,13 @@
 #include "ScriptTimers.h"
 
 void CAIAreaPathFinding::StopAStarPathWalk() {
-    walkActive = 0;
-    field80 = 0;
+    startNode = 0;
+    goalNode = 0;
     currentPathNode = 0;
     locomotion->ClearWalkType();
-    fieldAC = 0;
-    fieldA8 = 0;
-    fieldA4 = 0;
+    linkEnd = 0;
+    linkStart = 0;
+    followLink = 0;
     locomotion->teleportPending = 0;
     CleanupAStarPathWalk();
 }

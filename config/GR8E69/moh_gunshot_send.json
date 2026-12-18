@@ -1,0 +1,74 @@
+{
+  "id": "moh_gunshot_send",
+  "source": "src/sound/GunshotSend.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8016240c",
+      "size": 896
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802ab3dc",
+      "size": 8
+    },
+    {
+      "name": ".rodata.alias",
+      "address": "0x802ab3d0",
+      "size": 12,
+      "target_name": ".rodata"
+    }
+  ],
+  "functions": [
+    {
+      "name": "SendEvent__17GunshotSoundEvent",
+      "address": "0x8016240c",
+      "size": 896,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "s_soundEntries": "0x803e2f14",
+    "Clear__14SoundEntryPool": "0x80168720",
+    "g_SoundMan": "0x80330c60",
+    "s_iNumGunType": "0x802c50cc",
+    "_17GunshotSoundEvent.s_npcActiveGunshots": "0x803e5524",
+    "RemoveSound__13SoundScheduleUi": "0x8015a508",
+    "_17GunshotSoundEvent.s_playerActiveGunshots": "0x803e5544",
+    "s_pszGunType": "0x802c5008",
+    "s_szAliasStr": "0x803e5774",
+    "sprintf": "0x80263a3c",
+    "strcat": "0x80266888",
+    "GetStringCRC__FPCc": "0x801acb98",
+    "GetSoundEntries__9cSoundManR14SoundEntryPoolUi": "0x8015d204",
+    "NotifyCallback__17GunshotSoundEventP10SoundEntry16SoundCBEventCode": "0x80162934",
+    "SetEmitter__10SoundEntryPC12SoundEmitter": "0x8015b8f4",
+    "AddSounds__13SoundScheduleRC14SoundEntryPool": "0x8015a284"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Moh3SoundEvent.cpp",
+  "original_file_index": 1427,
+  "local_externals": [
+    "s_soundEntries",
+    "s_iNumGunType",
+    "s_pszGunType",
+    "s_szAliasStr"
+  ]
+}

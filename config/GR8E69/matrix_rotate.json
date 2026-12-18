@@ -1,0 +1,41 @@
+{
+  "id": "matrix_rotate",
+  "source": "src/matrix/rotate.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0"
+  ],
+  "include_dirs": [
+    "include"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8007af60",
+      "size": 128
+    }
+  ],
+  "functions": [
+    {
+      "name": "Rotate__7CMatrixRC8CVector3f",
+      "address": "0x8007af60",
+      "size": 128,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "_7CMatrix.s_TempMat": "0x802fbf00",
+    "BuildRot__7CMatrixRC8CVector3f": "0x8007ab7c",
+    "__as__7CMatrixRC7CMatrix": "0x8007aa38",
+    "Multiply__7CMatrixRC7CMatrixT1": "0x802794b8"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "matrix.cpp",
+  "original_file_index": 543
+}

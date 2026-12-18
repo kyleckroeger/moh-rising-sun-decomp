@@ -1,0 +1,40 @@
+{
+  "id": "rtc_lookup",
+  "source": "src/game/rtc_lookup.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/stlport-runtime",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8005cfdc",
+      "size": 172
+    }
+  ],
+  "functions": [
+    {
+      "name": "GetRelocationTable__C8CRtcFileR15RelocationTable",
+      "address": "0x8005cfdc",
+      "size": 172,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__lower_bound__H4ZP15RelocationTableZ15RelocationTableZQ24_STLt4less1Z15RelocationTableZi_4_STLX01X01RCX11X21PX31_X01": "0x80279424"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

@@ -1,0 +1,39 @@
+{
+  "id": "endian_unsigned_short",
+  "source": "src/endian/unsigned_short.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "src/endian"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8005863c",
+      "size": 36
+    }
+  ],
+  "functions": [
+    {
+      "name": "ChangeEndian__FRUs",
+      "address": "0x8005863c",
+      "size": 36,
+      "binding": 1
+    }
+  ],
+  "externals": {},
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "endian.cpp",
+  "original_file_index": 370
+}

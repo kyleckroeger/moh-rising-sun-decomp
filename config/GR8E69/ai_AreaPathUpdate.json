@@ -1,0 +1,70 @@
+{
+  "id": "ai_AreaPathUpdate",
+  "source": "src/ai/AreaPathUpdate.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800ea2e0",
+      "size": 2352
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a443c",
+      "size": 28
+    },
+    {
+      "name": ".data",
+      "address": "0x802c3490",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "UpdateAStarPathWalk__18CAIAreaPathFinding",
+      "address": "0x800ea2e0",
+      "size": 2352,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "g_aigAIFilterGlobalObject": "0x80309bfc",
+    "UpdateArbitraryPoint__13CAILocomotion": "0x800eeeb8",
+    "sqrtf": "0x80270538",
+    "GetPosition__C13TriggerObjectR8CVector3": "0x80122c4c",
+    "DistanceXY__C8CVector3RC8CVector3": "0x8007bd44",
+    "GetClosestPathNode__13AIPathFindingRC8CVector3i": "0x800e75ac",
+    "GetClosestPointOnBorder__C13CAreaPathNodeRC8CVector3R8CVector3": "0x800e7ed0",
+    "GetSearchNode__18CAIAreaPathFindingP13CAreaPathNodeT1RC8CVector3T3": "0x800eb458",
+    "GetClosestPosition__C13CAreaPathNodeRC8CVector3R8CVector3": "0x800e7784",
+    "GetCurrentObjectivePosition__13CAILocomotion": "0x800ef088",
+    "DistanceSquaredXY__C8CVector3RC8CVector3": "0x8007be08",
+    "GetBotArea__FP13CAreaPathNode": "0x8009f434",
+    "GetJumpData__8CBotArea": "0x8009fc58",
+    "GetNextElement__18CLinkedListElement": "0x800e0cd8",
+    "GetIndexByPathNode__13AIPathFindingP13CAreaPathNode": "0x800e7640",
+    "AddSplinePoint__11CSplinePathP15CAreaSearchNodeP13CAreaPathNode": "0x800a1b38",
+    "DistanceSquared__C8CVector3RC8CVector3": "0x8007bdac",
+    "CantReachTarget__13CAILocomotion": "0x800ef310",
+    "TeleportToNextPositionOnPath__18CAIAreaPathFinding": "0x800ec5f8",
+    "RetryPath__18CAIAreaPathFindingRC8CVector3T1": "0x800eac10"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AIAreaPathFinding.cpp",
+  "original_file_index": 1063
+}

@@ -77,12 +77,37 @@ Texture1Envmap and Texture2Envmap variants; and both Falloff_Texture1Envmap
 variants. Names describe the original entry points, not a promise that every
 variant's rendering path is complete. Four Falloff_Texture1/Texture2 `CompBlock004` variants add 11,704 bytes.
 Their behavior matches the corresponding block 3 routines, verified independently
-at each original address. Other block 4 functions and startup routines remain original context in the
+at each original address. Other block 4 functions remain original context in the
 verified image. Eight mesh-lighting variants now have maintained partial source
 as described below.
 Twenty outer mesh/CPT `Render` fragments add another 20,280 bytes. Each retained local function is
 scoped to its original file record and binding. Each generated constant pool is
 compared in full; no pool is counted twice.
+
+### Material registration and vertex arrays
+
+The twenty mesh and CPT renderers plus skin, player skin, particle and the two
+single-draw renderers each declare a global `RenderMethod`. ProDG emits a 96-byte
+initializer and a 44-byte startup wrapper for each declaration, adding 3,500
+code bytes across 25 file records. Each unit also verifies its constructor
+table entry, method name, 20-byte BSS object and initial `gNumVolatiles`
+value. The field-name and size tables stay external and file-scoped.
+The original constructor at `0x801dd910` prepends the registration to
+`EAGLInternal::gpRenderMethodList`. The constructor itself remains original.
+
+Three [render-method helpers](../src/eagl/eagl_increment_arrays.cpp) from
+`rendermethod.cpp` (record 2624) add 888 code bytes. `SetArray` forwards
+the binding to GX and records its address and stride. `IncrementArrays`
+advances selected bases by the signed vertex count times each byte stride.
+It handles texture 0 before color 1. `ModelSetScale` writes all 16 floats
+in the named model transform, including the translation column.
+
+Codex assisted this reconstruction from GR8E69 and the
+[isolated PowerPC tests](../tests/test_startup.py). They check registration
+against an existing list head, array order with a stubbed GX call and matrix
+contents. The tests do not draw frames.
+
+### Texture coordinates and transforms
 
 Three texture-coordinate cache functions add 228 bytes. Their setters and reset
 loop establish eight texture generators, with type/source/matrix arrays at
@@ -192,9 +217,8 @@ This is static comparison evidence, **not an emulator or rendering test**.
 Investigate source expression/scheduling choices next; do not pin registers,
 patch instructions, or turn these near matches into exact credit.
 
-The CPT block-4 variants use a different indexed point-light path and paired-single
-stores. They are not registered by this change and must not be cloned from these
-mesh routines without independent reconstruction.
+The [CPT block-4 variants](#cpt-point-lights) use a different indexed
+point-light path and paired-single stores.
 
 ### Additional lightmap and envmap lighting blocks
 
@@ -240,6 +264,51 @@ native output, target/frame sizes and independence of every reordered pair.
 No internal branch enters the middle of a pair. Runtime rendering remains untested;
 the remaining compiler-scheduling differences are still partial matches.
 
+## CPT point lights
+
+Eight block-4 partials share the established block-3 material source under
+`DECOMP_COMPARE`. The shared [point-light helper](../include/game/EAGLPointLighting.h)
+is an AI-assisted reconstruction from GR8E69. Each material has its own comparison
+manifest, original file symbol scope and constant pool. The eight functions span
+23,636 target bytes and receive zero exact or linked credit.
+
+| CPT material | Original entry | Index-list slot | Bytes | Objdiff |
+| --- | --- | ---: | ---: | ---: |
+| Color | `0x801b5f04` | 8 | 2,388 | 94.294810% |
+| Texture1 | `0x801b73c0` | 12 | 2,612 | 93.924965% |
+| Texture1Lightmap | `0x801b8c28` | 14 | 3,084 | 94.954605% |
+| Texture1Envmap | `0x801ba778` | 13 | 3,200 | 96.032500% |
+| Texture2 | `0x801bc22c` | 14 | 3,084 | 94.954605% |
+| Texture2Lightmap | `0x801bdff0` | 16 | 3,840 | 95.891670% |
+| Texture2Envmap | `0x801bfd30` | 14 | 2,816 | 94.281250% |
+| Falloff_Texture1Envmap | `0x801c4c5c` | 12 | 2,612 | 93.924965% |
+
+Parameter 3 supplies 32-byte light records. Three floats at the start supply
+the color channels, the float at `+12` supplies the radius factor and three
+floats at `+16` supply the position. The last four bytes are unknown. The loop
+consumes at most four signed indices, stopping early on -1. Their order sets
+the light bits, including when an index repeats. The position is transformed
+with w equal to one and passed to both the position and direction calls.
+Spot setup uses 360 degrees and flat falloff. Steep distance attenuation
+uses half the recorded radius and 0.25. Record names and helper boundaries
+are inferred. No bounds checks on other indices are implied.
+
+All eight original loops issue three single-element `psq_st` conversions with
+GQR2. The shared ProDG 3.8.1 profiles for these material units now enable
+`-mfast-cast` in both builds. All eight previously accepted block-3 functions
+and their complete data still match. The new functions reproduce the complete
+constant pools and direct-call sequences. The compiler uses a temporary and
+reloads the converted bytes while the original stores directly into the color.
+Register allocation, scheduling and some frame sizes also differ. No original
+flag set or SDK helper implementation has been identified conclusively.
+
+[`test_point_lighting.py`](../tests/test_point_lighting.py) compares the
+original and compiled functions in 32 isolated PowerPC cases. It exercises
+empty, terminated, repeated and full lists on the display-list path. External
+calls are stubbed, including an identity point transform. The fixture models
+the unsigned-byte conversion at scale zero for finite inputs. It does not
+establish actual GQR state, out-of-range behavior or in-game rendering.
+
 ## Render dispatch and state caching
 
 The outer fragments initialize PCode configuration, reset graphics state when
@@ -254,8 +323,8 @@ no-work case 5. The comparison verifies every branch, including default behavior
 Private state is referenced through native symbol-name declarations such as
 `__asm__("staticdata.1302")`. These name external objects; they contain no assembly
 instructions or data definitions. Manifests bind each private state and drawing
-callee to its original file record. Original state storage and the class's global
-configuration variables remain uncredited binary context.
+callee to its original file record. Original state storage and configuration
+variables other than the reconstructed volatile count remain external.
 
 The falloff fragments configure a second color channel and light 7 at the origin,
 then use that channel in extra alpha-combining stages. Their shared white-color
@@ -286,6 +355,72 @@ The single-draw functions bind arrays through original `gVolatileData` pointer
 arrays, whose two/three-element declarations agree with their 8/12-byte symbols.
 Their default PCode arrays and last-source arrays are likewise bounded by the
 original named objects. These external objects earn no source credit.
+
+## Single-draw buffers
+
+The compiler marker for `singledraw.cpp` (file record 2668) starts at
+`0x801e604c`. Its local symbol `Elem_This.1698` identifies 16 bytes of
+storage at `0x803ff380`. The code reads and writes only the first word.
+Codex assisted this reconstruction from GR8E69. The
+[buffer declarations](../include/game/EAGLDraw.h) use descriptive member names
+and preserve unknown fields. Return types for the status methods are inferred
+from their zero and one results.
+
+| Linked fragment | Functions | Code bytes |
+| --- | ---: | ---: |
+| [Set up a batch](../src/eagl/eagl_draw_setup.cpp) | 1 | 236 |
+| [DrawArray construction and deletion](../include/game/EAGLDrawAllocation.h) and [geometry binding](../src/eagl/eagl_draw_geometry.cpp) | 3 | 592 |
+| [Parameter lookup](../include/game/EAGLDrawNames.h) and [assignment](../src/eagl/eagl_draw_variable.cpp) | 3 | 492 |
+| [Draw, flush, state and matrix access](../include/game/EAGLDrawInline.h) | 7 | 772 |
+| [Gouraud End and AddVertex](../src/eagl/eagl_gouraud_vertices.cpp) | 2 | 1,160 |
+| [Textured End and AddVertex](../src/eagl/eagl_textured_vertices.cpp) | 2 | 1,220 |
+| [Gouraud construction and deletion](../src/eagl/eagl_gouraud_lifetime.cpp) | 2 | 480 |
+| [Textured construction and deletion](../src/eagl/eagl_textured_lifetime.cpp) | 2 | 524 |
+| [Texture binding](../src/eagl/eagl_textured_bind.cpp) | 1 | 344 |
+
+The 60-byte `DrawArray` owns an 88-byte dynamic model and a 260-byte display
+list. Binding a geometry primitive walks the render method's null-terminated
+field-name table and allocates twelve bytes per variable plus a four-byte size
+prefix. Zero stride binds a single value immediately. For strided variables,
+each batch advances by the starting vertex times the stride. A length of -1
+uses the current batch length. The designated count slot points to the shared
+word in `Elem_This`. The complete allocation label, alignment warning and
+static storage are checked separately from the 5,820 code bytes.
+
+The deleting destructors pass 200 and 220 bytes to the free callback for
+Gouraud and textured objects respectively. Each constructor points the embedded
+primitive at its [registered method](#material-registration-and-vertex-arrays).
+The second parameter holds the model-view matrix returned by
+`DynamicLoader::GetRegisteredVar`. Both callers emit its 36-byte name at
+`0x802bdad8`. Each copy is verified and the Gouraud unit supplies the single
+linked copy. The loader implementation stays external to these fragments.
+`SetTexture` flushes queued vertices with the current binding before looking up
+the texture slot and storing the new pointer.
+
+The Gouraud and textured paths place the array at offsets 12 and 16 and
+return the state at offsets 124 and 144. The buffers hold 192 vertices with
+12-byte positions, four-byte colors and optional eight-byte texture coordinates.
+At capacity they finish edits, flush and resume. Primitive 0x98 carries the last
+two vertices forward and 0xb0 carries the last one. The separate `End` paths
+retain a second flush for these types even though the first normally empties
+the buffer.
+
+Three comparisons retain the original primitive switch in the verified image.
+The [primitive setter](../include/game/EAGLDrawPrimitive.h) differs by four
+bytes out of 160 (98.375% objdiff). Both
+[Gouraud](../src/eagl/eagl_gouraud_begin.cpp) and
+[textured](../src/eagl/eagl_textured_begin.cpp) `Begin` differ by 59 bytes
+out of 436 (97.98165% each). The compiler places the zero-overlap assignment
+differently in the standalone and inlined switches. The observed 0xa0 case
+takes the default path. The setter rejects 0xb0 even though the vertex paths
+handle it. These 1,032 bytes earn no exact credit.
+
+[Isolated PowerPC tests](../tests/test_single_draw.py) compare the partial
+switches with the original across nine primitive values. They also check the
+allocation prefix, release sizes, matrix lookup, parameter lookup, alignment
+warning, final short batch, display-list selection, cache calls, texture
+replacement order and vertex carryover.
+Hardware and model draw calls are stubbed. Frame output remains untested.
 
 ## State-name lookup
 
@@ -388,9 +523,12 @@ both parts' bounding spheres through a virtual slot of `CDrawContext`, whose tab
 
 ## CFader
 
-`CFader` owns a primitive that extends `EAGL::DrawGouraud` (240 bytes), adding a fade colour of
+`CFader` owns a 240-byte primitive that extends `EAGL::DrawGouraud`, adding a fade colour of
 four floats at `+0xd0`, a fade-in time at `+0xe0`, a fade-out time at `+0xe4` and the elapsed time
-at `+0xe8`. Its `Update` lerps the colour from black during the first interval, holds when the
+at `+0xe8`. The separate fader view reserves the full 208-byte prefix before
+the color. The [standalone destructor](#single-draw-buffers) establishes a
+200-byte draw object. The intervening eight bytes remain unidentified.
+Its `Update` lerps the colour from black during the first interval, holds when the
 second interval is the largest float, then lerps back. It doubles the colour, and draws a
 screen-covering quad when the result's alpha is positive, with channels clamped to 255. The unit
 compiles with `-ffast-math`, which folds subtractions and additions of the known zero red channel.
@@ -476,7 +614,8 @@ Projectors live in a pool, `g_ProjectorList`, with the same five-word shape as t
 pool, linked through `+608`. [`Projector.h`](../include/game/Projector.h) holds the frustum at `+64`,
 the local-to-world matrix at `+368`, the projection matrix at `+432`, the radius at `+564` and four
 frustum parameters at `+568`. Names are inferred from use. `SetTMLocalToWorld` rebuilds the frustum
-from those parameters. `StateSetup`, `Attach` and the constructors are not reconstructed.
+from those parameters. [Attach](SceneNode.md#effect-attachments) has a measured
+comparison body. `StateSetup` and the constructors remain unreconstructed.
 
 `InitClass` allocates the pool of 16 and fills a private `_STL::map` from each type 16 level resource, keyed by the
 definition's first value; `Create` looks an id up there. `Create` constructs 608 bytes while the pool's stride is 624 with
@@ -507,10 +646,36 @@ projection and the viewport centre. `EndView` also appears inline in `ReBegin`, 
 gives an inline body, emitted through the same `#pragma interface` and `#pragma implementation`
 arrangement as the render context bases.
 
-Not reconstructed here: `SetShape`, `SetPerspective`, `BeginView`, `ClearViewPort`,
-`SetOrthographicScreenSpace`, `DeleteViewPort` and the file's static initializer.
+`SetShape` and `SetPerspective` are maintained together as a comparison
+with their complete constant pool. The shape stores integer coordinates,
+clips each edge to the context dimensions, and uses the clipped spans to
+derive four side scales. A full-size or zero-area intersection uses unit
+scales. Perspective setup writes both projection views and updates each
+side's tangent and complementary sine. Stack temporaries, instruction
+order and the internal call displacement differ. `SetShape` scores
+80.216350% and `SetPerspective` scores 96.347824% in objdiff. PowerPC fixtures cover
+partially visible, full, empty and fractional rectangles in both projection
+modes, with stubbed context, matrix, trigonometry and GX calls.
+
+`BeginView`, `ClearViewPort`, `DeleteViewPort` and the file's static initializer remain open.
 `SetOrthographicScreenSpace` compiles to the original instructions, but its literals start at an
 address that is not 8-aligned ahead of a double, so it cannot stand as its own section.
+
+## EAGL profiler
+
+Five routines in `profiler_cmn.cpp` cover region insertion and removal,
+the nested profiler constructor, sample updates and the overlay traversal.
+The two 32-entry histories store cycles and a frame-relative value scaled
+by 40. Updates subtract the outgoing samples, record the new ones and
+update running totals. An idle region ages for at most 32 frames.
+The overlay makes three passes, advances by 34 pixels per visible region
+and wraps its highlight against the visible count.
+
+The region and profiler layouts use names inferred from those accesses.
+The font view establishes only the overlay's write at offset 32. The
+PowerPC tests check sample replacement and inactivity saturation.
+The frame timer, individual bar rendering and hardware output remain
+outside that test.
 
 ## Movie player
 
@@ -528,9 +693,35 @@ instances; the project's STLport headers lack that class, so the source names a 
 queue with the same members. `ExecCommands` swaps bins 8 and 9 when
 `b_ReverseParticleVsTranslucentSorting` is set. `CDrawContextEAGL` keeps its viewport at
 `+0x234`. Verified: command queuing, the EAGL constructor, `BeginDraw`, `EndDraw`, class
-setup and shutdown. Inferred: member names and the small `Rebuild` helper. Not reconstructed:
-the two destructors, whose base body is emitted weak, `GetFogValue` (one `fmr` of a known
-zero not reproduced), `SetCamera` and `SetViewport`.
+setup and shutdown. Member names and the small `Rebuild` helper are inferred.
+The two destructors and `GetFogValue` remain outside the verified build.
+
+[`DrawContextMatrices.cpp`](../src/camera/DrawContextMatrices.cpp) adds two
+verified setters, reconstructed with AI assistance from GR8E69. `SetCamera`
+at `0x8012ded8` stores pointers to the camera and its matrices at offsets
+144 and 208 within the camera. It updates only the first cached product.
+`SetViewport` at `0x8012e230` obtains the clip-to-view matrix from the
+viewport, multiplies it by the screen matrix and updates the final product.
+The products at context offsets 0, 64 and 128 use the same sixteen ordered
+assignments as [matrix multiplication](Matrix.md#rotation-coordinate-conversion-and-startup).
+The setters contribute 856 and 1,704 code bytes.
+
+The constructor at `0x8012d400` obtains the screen matrix via the slot at
+`+80` of the table reached through `CScreen+100`. The original accessor
+returns the address of `CScreen+32`, and callers read its full matrix. The
+shared declaration models this as a const reference. The historical return
+spelling, the four initial factors at `+0xe0` and the meaning of `+0xfc` remain
+uncertain. Of the three visible-list pointers identified in `scene_draw.cpp`,
+only the first and third are zeroed during construction.
+
+The constructor is partial at 99.244960% similarity. It matches the 2,776-byte
+length and complete constant pool but differs by 59 bytes, primarily around
+the initial zero value and register assignment. Both setters are checked
+as exact context. Only the constructor is measured in the comparison.
+[`test_draw_context_matrices.py`](../tests/test_draw_context_matrices.py)
+checks both initialization states, the untouched pointer and the three
+products before and after each setter. The screen and viewport accessors
+are stubbed. No rendering or game runtime was exercised.
 
 ## Motion blur
 

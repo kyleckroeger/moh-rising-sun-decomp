@@ -1,0 +1,55 @@
+{
+  "id": "eagl_gouraud_vertices",
+  "source": "src/eagl/eagl_gouraud_vertices.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801e6958",
+      "size": 1160
+    }
+  ],
+  "functions": [
+    {
+      "name": "End__Q24EAGL11DrawGouraud",
+      "address": "0x801e6958",
+      "size": 584,
+      "binding": 1
+    },
+    {
+      "name": "AddVertex__Q24EAGL11DrawGouraudRC6COORD3RCQ24EAGL6Colour",
+      "address": "0x801e6ba0",
+      "size": 576,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "DCStoreRangeNoSync": "0x80254660",
+    "GXInvalidateVtxCache": "0x802444b4",
+    "PPCSync": "0x80231650",
+    "gpDisplayList": "0x802d2df8",
+    "gDisplayListSize": "0x802d2dfc",
+    "SetUpGeoPrim__Q24EAGL9DrawArrayi": "0x801e604c",
+    "Draw__Q24EAGL12DynamicModel": "0x801da784",
+    "WaitForDrawsToComplete__Q24EAGL22RenderContextExtension": "0x801dcc5c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "singledraw.cpp",
+  "original_file_index": 2668
+}

@@ -1,4 +1,4 @@
-// A fragment of the packet player (0x8015ab48): submitting a packet (copied
+// A fragment of the packet player: submitting a packet (copied
 // into the next free slot with a sequence number, its channels' data counted
 // as queued), the free packet slots and outstanding frames, stopping a player
 // (stopping its voice, flushing the deferred callbacks and freeing the
@@ -6,70 +6,11 @@
 // count and first flag out, the primary channel also releasing the oldest
 // delivered packet and moving its frames from queued to pending), returning
 // played frames, and running the deferred frames-done and release callbacks.
-// SNDPKTPLAY_start before it is not reconstructed. Player records and sndpps
-// are inferred views; the sequence number, queued counts, packet count and
-// released-packet index are volatile (the original rereads them, or loads
-// them in source order).
-/* inferred: a packet as queued in a player */
-struct SNDPKTPLAYPACKET {
-    int sequence;
-    int frames : 31;
-    int first : 1;
-    void* data[6];
-};
+// The shared player view preserves volatile counters and queue positions.
+// AI-assisted update to the shared packet-player view. See docs/Sound.md.
+#include "SoundPacket.h"
 
-/* inferred: a packet as submitted (the stream layer's packet) */
-struct SNDPKTSUBMIT {
-    int unknown00;
-    unsigned int frames : 31;
-    unsigned int first : 1;
-    int unknown08;
-    void* data[6];
-};
-
-struct SNDPKTPLAYER {
-    int handle;
-    volatile int sequence;
-    volatile unsigned int releasedcount;
-    volatile unsigned int consumedcount;
-    volatile unsigned int readcount[6];
-    volatile short read[6];
-    volatile short queued[6];
-    volatile short maxpackets;
-    signed char primary;
-    signed char active;
-    volatile short released;
-    volatile short write;
-    volatile unsigned int frames;
-    volatile unsigned int pending;
-    void* memory;
-    void (*release)(void*, void*);
-    void (*framesdone)(int, int, void*);
-    void* data;
-    char field38[2];
-    unsigned char channels;
-    char field3B;
-    void* buffers[6];
-    SNDPKTPLAYPACKET packets[1];
-};
-
-/* inferred: a deferred callback (type 0: frames done, 1: packet released) */
-struct SNDPKTCALLBACK {
-    unsigned short type;
-    unsigned short player;
-    int data;
-};
-
-struct SNDPPSVIEW {
-    int count;
-    SNDPKTCALLBACK callbacks[96];
-    SNDPKTPLAYER* players[1];
-};
-
-extern "C" {
-extern SNDPPSVIEW sndpps;
-void SNDstop(int);
-}
+extern "C" void SNDstop(int);
 void SNDPKTPLAYI_flushcallbackdata(void);
 void SNDMEMI_free(void*);
 void SNDPLATFORM_packetplaydestroy(int);
@@ -80,7 +21,7 @@ extern "C" int SNDPKTPLAY_submit(int index, SNDPKTSUBMIT* submit) {
     int i;
     int sequence;
 
-    for (i = 0; i < player->channels; i++) {
+    for (i = 0; i < player->format.channels; i++) {
         if (player->queued[i] >= player->maxpackets - 1)
             return -13;
     }
@@ -88,7 +29,7 @@ extern "C" int SNDPKTPLAY_submit(int index, SNDPKTSUBMIT* submit) {
     packet->frames = submit->frames;
     packet->first = submit->first;
     packet->sequence = player->sequence;
-    for (i = 0; i < player->channels; i++) {
+    for (i = 0; i < player->format.channels; i++) {
         packet->data[i] = submit->data[i];
         player->queued[i]++;
     }
@@ -106,7 +47,7 @@ extern "C" int SNDPKTPLAY_submitspace(int index) {
     int most = 0;
     int i;
 
-    for (i = 0; i < player->channels; i++) {
+    for (i = 0; i < player->format.channels; i++) {
         if (player->queued[i] >= most)
             most = player->queued[i];
     }
@@ -131,7 +72,7 @@ extern "C" int SNDPKTPLAY_stop(int index) {
     SNDPKTPLAYI_flushcallbackdata();
     SNDPKTPLAY_purge(index, 0, 0x7fffffff);
     player->handle = -1;
-    for (i = 0; i < player->channels; i++) {
+    for (i = 0; i < player->format.channels; i++) {
         if (player->buffers[i])
             SNDMEMI_free(player->buffers[i]);
     }
@@ -178,7 +119,7 @@ void* SNDPKTPLAYI_get(int index, int channel, int* frames, int* first) {
     int ready = 1;
     int consumed = 1;
 
-    for (; i < player->channels; i++) {
+    for (; i < player->format.channels; i++) {
         if (player->readcount[i] <= player->releasedcount)
             ready = 0;
     }
@@ -210,7 +151,7 @@ void* SNDPKTPLAYI_get(int index, int channel, int* frames, int* first) {
         if (player->readcount[i] <= player->consumedcount)
             consumed = 0;
         i++;
-    } while (consumed == 1 && i < player->channels);
+    } while (consumed == 1 && i < player->format.channels);
     if (consumed) {
         player->consumedcount++;
         player->frames -= packet->frames;

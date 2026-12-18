@@ -6,6 +6,34 @@ an artifact named `GR8E69_report`, as required by the
 [decomp.dev integration guide](https://decomp.wiki/tools/decomp-dev).
 There is no decomp.dev-specific repository metadata file.
 
+## Native SN destructor sections
+
+For an implicitly generated virtual destructor, ProDG can emit the entire
+function in a weak `.gnu.linkonce.t._._<class>` section alongside its native
+class table. The opt-in `linkonce_destructor` manifest field requires a
+matching `.gnu.linkonce.d._vt.<class>` table for every destructor in the unit.
+Each input section must have one weak function at offset zero covering the
+entire executable section, with the original size. The compiler's section
+order must match the original address order. Regular text in that object must
+consist solely of declared, absent, unused functions. All dependency and
+relocation checks still apply.
+
+The native linker places these destructors in `.text` and strips unused code.
+Each final function must have the original global binding, address, size and
+bytes. Each complete class table is checked separately as initialized data.
+The section mapping adds no code credit of its own.
+
+## SN unnamed namespaces
+
+Two [STLport map specializations](STLport.md#loader-and-skeleton-string-maps)
+use file-local comparators. The opt-in `anonymous_comparator` check handles
+the varying six-character suffix SN adds after the source filename. It
+requires a consistent suffix across all functions in each object and linked
+image. Only the verifier compares these suffixes by scope. Native symbols,
+instructions, relocations and the original function names in the manifests
+stay intact. This applies only to the text-only ProDG 3.8.1 tree units with
+the two recorded filenames, no discarded code and no symbol stripping.
+
 ## Verification boundary
 
 The public workflow validates a **locally verified snapshot**. It does not have
@@ -51,6 +79,17 @@ bytes earn credit. Restored library code and reconstructed game code are distinc
 categories. Accepted units may be fragments of an original translation unit.
 Their categories describe accepted ranges, so 100% within an accepted category
 does not mean all game code or all library code is done.
+
+Several fragments of one original ProDG file can emit the same literal pool.
+For example, the [sound initializers](Sound.md#event-pools-and-gunshots) all
+use one allocator label. The owner declares its complete `.rodata` section.
+Each other emitter adds `"shared_from": "moh_init_script"` to the identical
+section declaration. A copy may also occupy a complete named read-only
+subsection with `target_name` set to `.rodata`, as in `moh_vocal_manager`.
+Its extent must equal the owner's entire pool. Both units must identify the same original file record,
+category, compiler, flags and include paths. Every compiled copy must match the
+original bytes. Only the owner's copy enters the image and data totals.
+Subranges, chains of owners, writable sections and code cannot use this rule.
 
 Unreconstructed code is represented by named file groups, explicitly unassigned
 function groups, shared entry-point groups, and unidentified code/padding ranges.

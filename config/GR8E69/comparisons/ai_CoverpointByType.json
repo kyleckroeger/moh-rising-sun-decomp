@@ -1,0 +1,47 @@
+{
+  "id": "compare_ai_CoverpointByType",
+  "source": "src/ai/CoverpointByType.cpp",
+  "category": "reconstructed_game",
+  "profile_from": "ai_CoverpointList.json",
+  "evidence": "docs/Behaviors.md#bot-paths-and-cover",
+  "strip_unused": false,
+  "comparison_functions": [
+    "ChooseCoverPointByType__FRC8CVector3PC8CVector324ECoverPointSelectionTypeffP9CAIObject"
+  ],
+  "context_units": [],
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800f2bac",
+      "size": 1068
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a4cc4",
+      "size": 20
+    }
+  ],
+  "functions": [
+    {
+      "name": "ChooseCoverPointByType__FRC8CVector3PC8CVector324ECoverPointSelectionTypeffP9CAIObject",
+      "address": "0x800f2bac",
+      "size": 1068,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "DistanceSquared__C8CVector3RC8CVector3": "0x8007bdac",
+    "sqrtf": "0x80270538",
+    "g_Coverpoints": "0x8031d02c",
+    "Team__C11CCoverPoint": "0x800e1bb0",
+    "IsAvailable__C11CCoverPoint": "0x800e1b38",
+    "GetModifiedPosition__C11CCoverPointR8CVector3": "0x800e1c18",
+    "IsPointUsable__15CAIActivityZoneRC8CVector3": "0x800ecd14",
+    "IsBlocked__11CCoverPointRC8CVector3": "0x800e1a54",
+    "ProvidesCover__C11CCoverPointRC8CVector3PC8CVector3PC9CAIObject": "0x800e1e8c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "CoverpointBehavior.cpp",
+  "original_file_index": 1087
+}

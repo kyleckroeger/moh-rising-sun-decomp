@@ -1,0 +1,69 @@
+{
+  "id": "schedule_lifetime",
+  "source": "src/sound/ScheduleLifetime.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801595bc",
+      "size": 3272
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a9e3c",
+      "size": 28
+    }
+  ],
+  "functions": [
+    {
+      "name": "__13SoundSchedule",
+      "address": "0x801595bc",
+      "size": 280,
+      "binding": 1
+    },
+    {
+      "name": "Init__13SoundSchedule",
+      "address": "0x801596d4",
+      "size": 2224,
+      "binding": 1
+    },
+    {
+      "name": "Shutdown__13SoundSchedule",
+      "address": "0x80159f84",
+      "size": 768,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__10SoundEntry": "0x8015b098",
+    "_vt.14SoundEntryBank": "0x802ea998",
+    "__14SoundEntryBankRC14SoundEntryBank": "0x8015bc98",
+    "_._10SoundEntry": "0x8015b1cc",
+    "__16SoundEntryStream": "0x8015bffc",
+    "__16SoundEntryStreamRC16SoundEntryStream": "0x8015c060",
+    "_vt.16SoundEntryStream": "0x802eaa00",
+    "__13cSoundBussMan": "0x8015e82c",
+    "DWI_allocalign": "0x801a8744",
+    "DWI_free": "0x801a8894",
+    "Shutdown__13cSoundBussMan": "0x8015f4c0"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "soundschedule.cpp",
+  "original_file_index": 1406
+}

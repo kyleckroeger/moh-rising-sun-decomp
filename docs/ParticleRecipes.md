@@ -174,7 +174,9 @@ from `Terminate` clearing it.
 of 272 bytes each, and tags the allocation `source/system/freepool.h:38`. Its pool logic is written as a local
 inline here; the header line suggests the original had a pool template. `Detach` in both particle classes clears
 the attached node and the attach matrix (`+220` and `+0x144`). `MeshParticleSystem::DeInit` is not reconstructed:
-its two saved registers are rotated.
+its two saved registers are rotated. Both particle systems have measured
+[Attach](SceneNode.md#effect-attachments) comparison bodies that use the same
+static-node and animated-joint lookups as the projector.
 
 ## Particle system construction
 

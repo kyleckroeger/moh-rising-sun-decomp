@@ -21,7 +21,28 @@
     {
       "name": ".text",
       "address": "0x801d755c",
-      "size": 808
+      "size": 948
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bb994",
+      "size": 36
+    },
+    {
+      "name": ".data",
+      "address": "0x802cd824",
+      "size": 4
+    },
+    {
+      "name": ".bss",
+      "address": "0x803ff0d4",
+      "size": 20,
+      "type": 8
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295b60",
+      "size": 4
     }
   ],
   "functions": [
@@ -30,10 +51,21 @@
       "address": "0x801d755c",
       "size": 808,
       "binding": 0
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x801d7884",
+      "size": 96,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I._43GeoPrim_Moh3_PlayerSkin_LitTextureObjectFog.gNumVolatiles",
+      "address": "0x801d78e4",
+      "size": 44,
+      "binding": 0
     }
   ],
   "externals": {
-    "_43GeoPrim_Moh3_PlayerSkin_LitTextureObjectFog.gNumVolatiles": "0x802cd824",
     "_43GeoPrim_Moh3_PlayerSkin_LitTextureObjectFog.gIdentifier": "0x80452740",
     "_43GeoPrim_Moh3_PlayerSkin_LitTextureObjectFog.gDefaultPCode": "0x802cd828",
     "_43GeoPrim_Moh3_PlayerSkin_LitTextureObjectFog.gLastVolatileSource": "0x80452744",
@@ -55,7 +87,10 @@
     "SetCurrentVertex__Q24EAGL21GeoPrimStateExtensionUiUi": "0x801dee90",
     "SetArray__Q24EAGL12RenderMethod7_GXAttrPvUc": "0x801dd938",
     "CompBlock000Moh3_PlayerSkin_LitTextureObjectFog__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData": "0x801d6f9c",
-    "_12EAGLInternal.CurrentVariation": "0x802cdae0"
+    "_12EAGLInternal.CurrentVariation": "0x802cdae0",
+    "Moh3_PlayerSkin_LitTextureObjectFog_FieldNames": "0x802cd7c8",
+    "Moh3_PlayerSkin_LitTextureObjectFog_FieldSizes": "0x802cd7f8",
+    "__Q24EAGL12RenderMethodPFPQ24EAGL7GeoPrim_vPPcPiPc": "0x801dd910"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
@@ -63,6 +98,8 @@
   "original_file": "Moh3_PlayerSkin_LitTextureObjectFog.cpp",
   "local_externals": [
     "staticdata.1290",
-    "CompBlock000Moh3_PlayerSkin_LitTextureObjectFog__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData"
+    "CompBlock000Moh3_PlayerSkin_LitTextureObjectFog__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData",
+    "Moh3_PlayerSkin_LitTextureObjectFog_FieldNames",
+    "Moh3_PlayerSkin_LitTextureObjectFog_FieldSizes"
   ]
 }

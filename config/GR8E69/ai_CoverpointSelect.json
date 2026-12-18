@@ -1,0 +1,49 @@
+{
+  "id": "ai_CoverpointSelect",
+  "source": "src/ai/CoverpointSelect.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800f1aac",
+      "size": 556
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a4bf0",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "ChooseCoverPoint__19CCoverpointBehavior24ECoverPointSelectionTypePC10ISceneNodeff",
+      "address": "0x800f1aac",
+      "size": 556,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GetPosition__C9CAITarget": "0x800eea68",
+    "HaveThreat__19CAIThreatEvaluation": "0x800f3ab0",
+    "GetPositionOfMostImportantThreat__19CAIThreatEvaluation": "0x800f3ac8",
+    "ChooseCoverPointByType__FRC8CVector3PC8CVector324ECoverPointSelectionTypeffP9CAIObject": "0x800f2bac",
+    "GetClosestUsableCoverPoint__FRC8CVector3fP9CAIObject": "0x800f2a5c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "CoverpointBehavior.cpp",
+  "original_file_index": 1087
+}

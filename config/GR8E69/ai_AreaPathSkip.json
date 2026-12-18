@@ -1,0 +1,47 @@
+{
+  "id": "ai_AreaPathSkip",
+  "source": "src/ai/AreaPathSkip.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800ec704",
+      "size": 256
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a453c",
+      "size": 52
+    }
+  ],
+  "functions": [
+    {
+      "name": "SkipCurrentNode__18CAIAreaPathFinding",
+      "address": "0x800ec704",
+      "size": 256,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GetSearchNode__18CAIAreaPathFindingP13CAreaPathNodeT1RC8CVector3T3": "0x800eb458",
+    "GetIndexByPathNode__13AIPathFindingP13CAreaPathNode": "0x800e7640",
+    "DebugMsg__FPCce": "0x80279094"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AIAreaPathFinding.cpp",
+  "original_file_index": 1063
+}

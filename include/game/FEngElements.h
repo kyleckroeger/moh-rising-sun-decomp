@@ -7,6 +7,9 @@
 #include "FEngStrings.h"
 #include "FEListBox.h"
 #include "FEColor.h"
+#include "FEImage.h"
+#include "FEColoredImage.h"
+#include "FEAnimImage.h"
 #pragma interface
 
 // Called when a string's label hash is read; the class name is inferred, FEString::pLabelCallback is a symbol.
@@ -24,6 +27,7 @@ class FEString : public FEObject {
     }
     FEString(const FEString &, bool);
     virtual ~FEString();
+    virtual FEObject *Clone(bool);
     void SetLabel(const char *);
     static FEStringLabelCallback *pLabelCallback;
     char *label;              // +0x58
@@ -33,34 +37,22 @@ class FEString : public FEObject {
     unsigned long unknown_6c; // +0x6c
     unsigned long unknown_70; // +0x70
 };
-class FEImage : public FEObject {
-  public:
-    FEImage(unsigned long objectType) : unknown_58(0) { type = objectType; }
-    virtual ~FEImage();
-    unsigned long unknown_58; // +0x58
-};
 class FEMovie : public FEObject {
   public:
     FEMovie(unsigned long objectType) : unknown_58(0) { type = objectType; }
+    FEMovie(const FEMovie &source, bool deep) : FEObject(source, deep) {
+        unknown_58 = source.unknown_58;
+    }
     virtual ~FEMovie();
-    unsigned long unknown_58; // +0x58
-};
-class FEColoredImage : public FEObject {
-  public:
-    FEColoredImage(unsigned long objectType) : unknown_58(0) { type = objectType; }
-    virtual ~FEColoredImage();
-    unsigned long unknown_58; // +0x58
-};
-class FEAnimImage : public FEObject {
-  public:
-    FEAnimImage(unsigned long objectType) : unknown_58(0) { type = objectType; }
-    virtual ~FEAnimImage();
+    virtual FEObject *Clone(bool);
     unsigned long unknown_58; // +0x58
 };
 class FESimpleImage : public FEObject {
   public:
     FESimpleImage(unsigned long objectType) { type = objectType; }
+    FESimpleImage(const FESimpleImage &source, bool deep) : FEObject(source, deep) {}
     virtual ~FESimpleImage();
+    virtual FEObject *Clone(bool);
 };
 // 196 bytes: CreateObject and Clone both allocate that much. Member names are inferred from use.
 class FECodeListBox : public FEObject {

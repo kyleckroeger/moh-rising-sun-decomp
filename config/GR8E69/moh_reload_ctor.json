@@ -1,0 +1,49 @@
+{
+  "id": "moh_reload_ctor",
+  "source": "src/sound/ReloadCtor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80163ef0",
+      "size": 216
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802ab470",
+      "size": 16
+    }
+  ],
+  "functions": [
+    {
+      "name": "__16ReloadSoundEventPC17AEMS_RELOADEVENT1",
+      "address": "0x80163ef0",
+      "size": 216,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.10SoundEvent": "0x802e4ce8",
+    "_vt.14Moh3SoundEvent": "0x802ead28",
+    "_vt.16ReloadSoundEvent": "0x802eab68"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Moh3SoundEvent.cpp",
+  "original_file_index": 1427
+}

@@ -43,13 +43,21 @@ class CBotWeapon {
     unsigned char unknown19[0x24 - 0x19];
     CWeapon *weapon;   // +0x24
 };
-// One tracked enemy (eighty bytes, from the array stride).
 // Candidate cover positions and the choice among them; the tag comes from FindCover2's symbol, the members are inferred.
+class CAreaEdge;
 struct sCoverData {
     CVector3 positions[5];     // +0x00
     unsigned short pathNode;   // +0x50
     int index;                 // +0x54
+    int coverPending;          // +0x58, set by the chase state.
+    float lengthSquared;       // +0x5c
+    char crouchHabit;          // +0x60, 1 inhibits crouching.
+    short pathStep;            // +0x62, -1 on reset and tested for shared cover.
+    CAreaEdge *edge;           // +0x64
+    unsigned int field68, field6c; // +0x68 and +0x6c, copied as words.
 };
+typedef char CoverDataSizeCheck[sizeof(sCoverData) == 112 ? 1 : -1];
+// One tracked enemy (eighty bytes, from the array stride).
 struct EnemyInfo {
     int inView;         // +0x00; tested by EnemyInView.
     unsigned char unknown04[0x10 - 4];
@@ -240,12 +248,6 @@ class CBotObject {
     CVector3 moveTarget; // +0x1b50
     unsigned char unknown1b60[0x1b70 - 0x1b60];
     sCoverData cover;   // +0x1b70; filled by FindCover2.
-    int coverPending;   // +0x1bc8; set when a chase goes to cover.
-    unsigned char unknown1bcc[0x1bd0 - 0x1bcc];
-    char crouchHabit; // +0x1bd0; 1 keeps the bot from choosing to crouch
-    unsigned char unknown1bd1[0x1bd2 - 0x1bd1];
-    short pathStep; // +0x1bd2; -1 when a state starts a new path
-    unsigned char unknown1bd4[0x1be0 - 0x1bd4];
     CVector3 threatPositions[5]; // +0x1be0; read by UpdateLookDir; extent from the count at +0x1c30
     int threatCount; // +0x1c30
     unsigned char unknown1c34[0x1c44 - 0x1c34];

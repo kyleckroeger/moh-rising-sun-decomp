@@ -83,7 +83,7 @@ The listener and float at `+0x0c` are not read by this function.
 
 The initial `SoundEntryPool` view exposed its first 32 bytes, a
 `dwi::list<SoundEntry *>`. The lifecycle work below extends that view through
-the free-entry link at `+0x12e0`. The original private `s_entries` at `0x803e5874`
+the free-entry link at `+0x12e0` and the table pointer at `+0x12e4`. The original private `s_entries` at `0x803e5874`
 is 4,840 bytes; its storage and initialization stay original context. Its
 manifest dependency is explicitly scoped to original file record 1455.
 `Clear`, `SoundEntry::SetEmitter` and `SoundSchedule::AddSounds` are now
@@ -210,15 +210,15 @@ between callbacks; this is not a single snapshot of the initial flags.
 `Clear` walks the active list, explicitly invokes each entry's virtual destructor
 without deleting the slot, places the slot on the free-entry chain at pool
 `+0x12e0`, then erases/recycles the list node. Clearing an empty list does nothing.
-The source starts a small free-link object's lifetime in the destroyed entry's
+The source starts a free slot's lifetime in the destroyed entry's
 storage using placement construction; `SoundFreeEntry` and `Recycle` are
 reconstruction helper names. No complete historical pool template is claimed.
 
 `AddEntry` pops a free slot, asks the supplied entry to clone into it, and appends
 the result to the active list. Both the entry slot and a list node must already
 be available: the original supplies neither an exhaustion check nor allocation
-fallback. The pool view is now a 4,836-byte prefix through that free-entry link;
-it still does not reconstruct the full 4,840-byte object or its constructor.
+fallback. The [pool constructor](#schedule-and-mixer-storage) establishes the
+20-slot layout and the full 4,840-byte extent.
 
 `AddSounds` immediately returns zero when sound is disabled. Otherwise, a nonempty
 list consumes one event ID from schedule `+0x228`, with 32-bit wraparound. For
@@ -254,8 +254,8 @@ checks; existing matched function records must remain unchanged.
 
 `SoundEntry::GetOpts` was left as research in that batch; it is now matched in
 the bank-playback work below. The scheduler's `Add` and the manager's
-`SearchForAlias` now have partial source. The pool constructor and parts of bus
-processing remain open. Neither batch promotes the
+`SearchForAlias` now have partial source. Pool and bus initialization are covered
+[below](#schedule-and-mixer-storage). Neither batch promotes the
 explosion/update drafts documented in
 [the previous research](research/explosion-grenade-updates.md).
 
@@ -412,8 +412,8 @@ statics through `r13`, so its units use `-G8 -fno-strength-reduce`. The `SND*` c
 and its 4-byte globals such as `Snd::gMutexLockFn`, `MIXstopfn` and `everyother` sit
 outside `.sdata` and are reached with `lis`, so new units there use `-G0
 -fno-strength-reduce`. That is an inference from the instruction stream, not a recovered
-build setting. `SND*` units landed before this was established keep `-G8`; they match as landed and
-have not been migrated.
+build setting. Some earlier units still use `-G8`. The voice allocator and
+packet-player fragments now use the same `-G0` profile across each original file.
 
 Ownership of some small statics is not verified by the build: `g_thMain`,
 `MEM_allocfailcallback` and the timer statics are declared `extern` as original context,
@@ -490,6 +490,86 @@ reconstructed here: `Init`, `GetFirstFrame` and `GetRCMPChunk`, which have small
 matches but whose `.rodata` holds a second, unreferenced copy of the 2^31 literal at `0x802b8560`. `CHUNK` has an empty
 inline destructor: `delete chunk` tests for null, which it does not for a class without one.
 
+### Voice allocation and packet playback
+
+The AI-assisted GR8E69 reconstruction adds 20 linked functions and 3,956
+executable bytes across the sound and REAL libraries. The totals below
+exclude previously linked functions in the same fragments.
+
+| New linked code | Functions | Bytes |
+| --- | ---: | ---: |
+| `SNDVOICEI_isreserved`, `SNDVOICEI_alloc` | 2 | 1,024 |
+| `SNDBANKI_findfreekey`, `SNDSYSI_variabletimerservice` | 2 | 240 |
+| `SNDI_validrendermode`, `SNDPKTPLAYI_gethighchannel` | 2 | 292 |
+| `iSNDcalcpitch`, `SNDI_freespkrtable` | 2 | 276 |
+| `SNDI_cheapsqrt`, `SNDI_findprime` | 2 | 252 |
+| `SNDPROFILE_iopcpu`, `SNDMIX_setmasterlowpass` | 2 | 16 |
+| `MEM_copy`, `SNDI_memcpy` | 2 | 1,008 |
+| Print initialization, dispatch and four state helpers | 6 | 848 |
+
+The [allocator](../src/sound/ea/salloc_alloc.cpp) first reserves idle voices
+by oldest unsigned tick. It fills the remaining channels by priority and age.
+Priorities above 100 are protected. A nonzero byte at `sndgs+0x3c` allows a
+tie with the requested priority. Only a complete set is committed. The sorted
+first voice becomes the master, and the generation and master index form the
+handle. The six temporary halfwords at `sndvoicereserved` and the channel
+slots assume a valid request of one to six channels. The local generation
+counter at `0x802d5480` is in ordinary data. The patch-key byte at
+`0x802d54bc` skips zero and active keys. The timer at `0x802d54a0`
+records the last observed tick before dispatching the list at `sndgs+0x1b4`.
+
+The [packet-player view](../include/game/SoundPacket.h) uses a 124-byte
+prefix followed by 32-byte packets. The overhead includes one extra slot.
+The byte at player offset 98 belongs to the copied sample format. The
+selector checks mode groups `0x71c` and `0xe0` and rejects flag `0x80`
+for multichannel audio. Only the channel byte and mode flags of the inferred
+256-byte patch header are needed here. The packet path requests priority
+101 and releases each allocated channel before retrying a failed platform
+start. The voice field names in [SoundGlobals.h](../include/game/SoundGlobals.h)
+are inferred from the stores and the existing 100 Hz service.
+
+The pitch update sign-extends the wheel sample from either the table or the
+voice and subtracts 64 in both paths. A cached pitch skips modulation but
+still updates the scaled result. The prime-delay search uses successive
+squares and retries immediately on a divisor. Thanks to kyleckroeger for
+the [Frontline sound sources](https://github.com/kyleckroeger/moh-frontline-decomp/tree/b7b6fffaba0edd2989a8a8b02977c1236c72b68b/src/ea)
+under [CC0 1.0](https://github.com/kyleckroeger/moh-frontline-decomp/blob/b7b6fffaba0edd2989a8a8b02977c1236c72b68b/LICENSE).
+The prime retry, pitch and player creation were cross-checked against those
+examples. GR8E69 provides the record sizes, offsets, call targets and loop
+conditions used here.
+
+The platform CPU query loads zero from `0x802bf858`. The master low-pass
+setter at `0x80225964` consists of a single return instruction. The
+speaker cleanup tests the address of the pointer array before freeing the
+backing allocation. The output setup and table generator agree on six
+halfwords per layout at `sndgs+0x6c`, indexed by output count. GameCube
+initialization specifies one through four outputs.
+
+| Registered comparison | Target bytes | Differing bytes | Remaining difference |
+| --- | ---: | ---: | --- |
+| `SNDI_equalpower` | 232 | 0 | Exact, unlinked. It shares a 32-byte constant section with the table generator. |
+| `SNDI_precalcaztospkrvol` | 1,044 | 8 | Two independent instructions change order before the azimuth loop. |
+| `SNDDRV_getmastervoice` | 48 | 3 | Address addition and destination register. |
+| `SNDVOICEI_free` | 416 | 37 | Direct tick load in one branch shortens the routine by four bytes. |
+| `SNDPKTPLAY_create` | 244 | 84 | The compiler retains the player-table base across calls. The generated function is 232 bytes. |
+| `SNDPKTPLAY_start` | 792 | 19 | Channel-count setup and voice-index registers. |
+
+The [shared forward copy](../include/game/RealCopy.h) uses byte, halfword
+or word loads according to relative alignment. The two entry points have
+distinct original addresses. The [print dispatcher](../src/ea/printstr.cpp)
+initializes eight devices and 64 channels. Channel 0 controls the whole table
+and channel 1 controls entries with the group bit. It formats once into an
+8 KiB stack buffer before invoking enabled devices. The channel table and
+initialization flag remain original storage.
+
+[Isolated PowerPC checks](../tests/test_ea_audio_runtime.py) exercise both
+copy entry points across all alignment pairs, channel filtering, handle and
+key wrap, allocation failure, grouped release, signed modulation, timer
+callbacks, prime delays, packet retries and all 256 azimuths for each
+GameCube layout. They compare memory and call traces with the original.
+Platform playback, printing and selected external calls use stubs. The
+tests do not play audio or run the game.
+
 ## Scene-node sound emitter
 
 `SceneNodeSoundEmitter` (`GameSoundEmitter.cpp`) follows a scene node through a `WeakPtr<ISceneNode, 8>` at
@@ -514,7 +594,7 @@ a buss list linked through `next` at `+8`, and the `dwi::list`s of inactive (`+0
 A new sound takes the inactive busses it names by CRC in `bussCRCs` and then each active buss's retrofit.
 Member names are inferred. `Update`, `FindBuss`, `RetroFitNewSound`, `ApplyActiveBusses` and
 `AddBuss` have matching source. `ActivateBuss` and `ApplyInactiveBusses` have measured partials.
-The constructor, `Init`, `Shutdown`, `AddInactiveRetroFit` and `AddActiveBusses` remain open.
+The [lifetime and replacement functions](#schedule-and-mixer-storage) also match.
 
 ## Music and stream controls
 
@@ -541,9 +621,8 @@ counts each empty slot in the entry's signed byte at `+0xdc`. Member names are i
 
 Observed quirks, kept as they are: `RemoveLevelStreamFile` passes the stream handle word where
 `FILESYS_delbigsync` takes a name, and `VerifyLevelBanks` builds its bank file names and never uses them.
-Not reconstructed: `SetSfxVol`, `ServiceStreams` and `PauseBankSounds` (they own the
-`source/tl/dwi_memory.h:56` literal in this file's shared header strings), `GetMultSettings` and
-`GetSoundEntries` (inlined `SoundEntryBank` destructor). `LoadLevelBus` and
+The [stream controls and column settings](#schedule-and-mixer-storage) match.
+`GetSoundEntries` has a registered comparison. `LoadLevelBus` and
 `SearchForAlias` have [measured partials](research/audio-scheduling.md).
 
 ## Sound system front end and block decoders
@@ -570,3 +649,173 @@ Member names are inferred. `readsamples` and `decodemut` are not reconstructed; 
 [scheduler and dialogue batch](research/audio-scheduling.md) verifies twelve event
 tables, including `Moh3SoundEvent` itself. It also recovers the embedded observer
 and the two lists in the 112-byte NPC vocal manager. Member names are inferred.
+
+## Event pools and gunshots
+
+Six `InitStaticData` routines from `Moh3SoundEvent.cpp` (record 1427) add
+6,076 bytes of matching code. Script aliases, script dialogue, vehicle movement
+and ambient streams each clear and reserve 16 entry pointers. Ambient streams
+also reserve two active handles. Projectile impacts reserve three handles.
+Gunshots clear both NPC and player lists before reserving six handles each.
+All six units emit the same 28-byte allocator label at `0x802aa878`.
+The [shared-pool check](Progress.md#counting-rules) verifies each copy and
+keeps one in the image.
+
+The [gunshot handlers](../src/sound/GunshotEnd.cpp) remove the first matching
+NPC handle before searching player handles. `EndEvent` removes a scheduled
+sound only after finding its handle. Callback code 2 removes the handle alone.
+These three routines add 468 code bytes. Whiz-by construction and assignment
+add 292 bytes. Assignment copies just the 24 bytes starting at offset `0x3c`.
+Construction also copies the base through the same inline helpers as vehicle
+movement. The reload constructor adds 216 bytes and converts the signed word
+at parameter offset `0x0c` to a float at event offset `0x28`. The observed
+parameter prefix and event fields do not establish their gameplay names.
+
+Codex assisted the reconstruction from the pinned executable.
+[PowerPC checks](../tests/test_startup.py) exercise empty, populated, borrowed
+and reusable pools, handle priority, callback filtering, whiz-by copies and the
+signed conversion. Allocation and schedule removal use stubs. No audio is played.
+
+## Parameter events, alias selection and voice storage
+
+These 11 AI-assisted reconstructions add 7,016 bytes from `Moh3SoundEvent.cpp`
+with the existing ProDG 3.8.1 sound profile.
+
+| Group | Functions | Code bytes |
+| --- | ---: | ---: |
+| NPC voice manager constructor and whiz-by initialization | 2 | 2,732 |
+| Gunshot, impact, movement opcode and AI vocal parameter constructors | 4 | 920 |
+| Gunshot, impact, movement opcode, reload and weapon selection dispatch | 5 | 3,364 |
+
+The constructors convert a signed integer distance from different parameter
+offsets to float. The [default values](../include/game/SoundParameterInit.h)
+occupy a separate read-only section, preserving their four-byte alignment
+and the conversion constant's eight-byte alignment. The initial zero at
+`+0x0c` also supplies `+0x28` before the parameter-specific write.
+Parameter declarations cover only the accessed words.
+
+The dispatchers clear the entry pool, look up aliases by CRC and apply
+azimuth, distance and emitter to each matching entry. In positive zones
+the weapon handlers first try a `_Zone%d` suffix and retry without it.
+Movement and impact try the surface-specific name first when a surface
+is present. Both fall back to the base name without a zone. Impact checks
+the paused flag before clearing the pool. It uses one-based projectile
+indices and lacks the upper zone check in the other handlers. The original
+index and buffer preconditions still apply.
+
+Gunshots have two lists of six handles. Impacts use one list of three.
+A full list drops the oldest scheduled sound before the lookup, even if
+no replacement is found. Only a nonzero scheduling result goes on the
+front of the list. Gunshots also set callback mask 2.
+
+The voice manager reserves 75 recent records followed by 32 active voices.
+The whiz-by list reserves three 92-byte nodes. Both explicitly construct
+and destroy nontrivial payloads when growing their lists. They share the
+[allocator label](Progress.md#counting-rules) with `moh_init_script`.
+The five dispatchers share an eight-byte suffix pool at `0x802ab3dc`.
+
+[PowerPC fixtures](../tests/test_event_aliases.py) compare original and
+compiled functions with stubbed calls. They check allocation and reuse,
+signed conversion, alias fallback, callback fields, eviction and scheduling
+failure. No audio hardware is exercised.
+
+## Stream changes and moving emitters
+
+Ten more functions in `Moh3SoundEvent.cpp` account for 6,868 code bytes.
+They use the same sound profile as the parameter constructors above.
+
+| Behavior | Functions | Code bytes |
+| --- | ---: | ---: |
+| Reset the event pools and pause flags | 1 | 428 |
+| Send a bullet flyby and advance or remove it in the callback | 2 | 1,520 |
+| Select an NPC voice and record the playback interval | 1 | 1,036 |
+| Start, change and pause an ambient stream | 3 | 2,444 |
+| Look up vehicle sounds, play one-shots and update moving emitters | 3 | 1,440 |
+
+[Flybys](../src/sound/WhizBySend.cpp) use the tail for both eviction and
+insertion. The callback looks up the matching event ID. Code 8 advances the
+azimuth, clamps a crossing at the destination and wraps by 65,535 in either
+direction. Distance can cross zero internally. The entry receives its magnitude.
+Code 2 recycles the node. [List helpers](../include/game/SoundEventLists.h)
+invoke the payload destructor before returning the node to the free list and
+copy-construct the next payload in that storage.
+
+[Ambient updates](../src/sound/AmbientStreamUpdate.cpp) can fade out the old
+entry before discovering that a new alias has zero or multiple entries. Both
+failures return 1. On success the incoming handle controls whether the new
+schedule result is recorded, including a zero result. A separate volume update
+uses the incoming handle. Pause gathers streams before entering the audio
+critical section and leaves it before freeing the list.
+
+[NPC voices](../src/sound/AiVocalsSend.cpp) use the playing type to gate
+requests. State 13 uses the shorter of two recent-playback intervals for type
+1. The record takes its patch and bank mask from the first scheduled entry.
+The original upper-bound checks on the state and voice indices assume valid
+nonnegative inputs. The voice formatter shares the complete `%s_%s` pool at
+`0x802ab4a0` with the [vehicle one-shot](../src/sound/VehicleOneshot.cpp).
+Both this pool and the zone suffix are checked at every emitting site.
+
+[Vehicle callbacks](../src/sound/VehicleNotify.cpp) remove expired emitters.
+When a vehicle stops, the callback checks for an elapsed value strictly
+greater than 15 before switching from state 2 to 4. Motion from state 0 or 4
+returns the vehicle to state 2 and updates pitch for each scheduled entry.
+Names for states, thresholds and timing fields are descriptive.
+
+The [isolated PowerPC checks](../tests/test_event_aliases.py) compare stream
+changes and pause ordering, flyby movement and removal, vocal priority and
+intervals, and vehicle pitch, transitions and cleanup. The scheduler and
+external services are stubbed. These checks do not measure in-game audio.
+
+## Schedule and mixer storage
+
+The AI-assisted scheduler and mixer work adds **16 exact functions and
+11,852 code bytes** from four original files.
+
+| File | Coverage | Code bytes |
+| --- | --- | ---: |
+| `cSoundBussMan.cpp` | Constructor, init, shutdown, two replacement helpers and two static startup functions | 4,136 |
+| `soundschedule.cpp` | Constructor, init and shutdown | 3,272 |
+| `SoundEntryPool.cpp` | Constructor and virtual destructor | 960 |
+| `SoundMan.cpp` | Effects volume, stream service, bank pause and column settings | 3,484 |
+
+[SoundSchedule](../src/sound/ScheduleLifetime.cpp) starts the event counter
+at 99. It reserves 150 bank nodes, 10 stream nodes and 160 pointers. The value
+lists construct copies in place and destroy them before releasing the nodes.
+Shutdown walks the pointer list without calling its entries. It then rebuilds
+all three empty lists and shuts down the embedded bus manager.
+
+[Bus setup](../src/sound/SoundBussLifetime.cpp) reserves and resizes both
+lists to three, filling new positions with null pointers. The active count
+is separate from list size. A fourth active bus causes the oldest to deactivate
+and move to the inactive list. The call at `0x8015f4a8` passes the manager in
+r3. This supports the member declaration of `InitSoundBussFreeList` even
+though its body only accesses global storage. The [32-record array](../src/sound/SoundBussStorage.cpp)
+and its free-list pointer preserve their original storage and startup registration.
+
+[SoundEntryPool](../include/game/SoundEntryPool.h) initializes a 32-byte
+list prefix before the virtual table pointer. Modeling the prefix as a base
+reproduces the construction order. The historical class declaration is
+unknown. The constructor links 20 slots at 240-byte intervals starting at
+`+0x20`. The scheduler's 224-byte bank entries and 240-byte stream entries
+both fit. The original table at `0x802eae38` remains external.
+
+`SetSfxVol` clamps the gain and marks the streams for volume updates.
+`ServiceStreams` calls the play-status slot. `PauseBankSounds` sets volume
+and pitch to zero or restores current volume and signed pitch. Its resume
+path marks both updates when the word at `+4` differs from 1. The two
+fragments share one verified 28-byte allocation label at `0x802aa1c4`.
+
+[Column settings](../src/sound/SoundManMultSettings.cpp) decode a group,
+weight, playback percentage and bank mask. A nonpositive percentage becomes
+100. The high mask bit selects a stream. For a bank, handle -12 sets weight
+to -1. The [entry selector](../src/sound/SoundManEntries.cpp) remains
+comparison-only. It produces 844 bytes with 12 differing bytes in uses of
+r29 and r30 for the selected row and temporary stream. The code preserves
+the alias probe ahead of the row-count check and the weight access ahead of
+the ten-element bound. The exact input limits and sentinel convention are
+unconfirmed. This function contributes no linked or exact bytes.
+
+[Isolated PowerPC fixtures](../tests/test_sound_lists.py) cover repeated
+initialization, allocation, destruction, slot and bus ordering, playback
+controls, column decoding and weighted selection with stubbed external
+services. They cannot establish in-game audio or timing.

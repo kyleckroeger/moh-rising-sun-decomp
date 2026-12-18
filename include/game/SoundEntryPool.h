@@ -1,27 +1,33 @@
-// AI-assisted prefix view through the free-entry link; see docs/Sound.md.
-// No complete pool allocation or constructor is reproduced.
+// AI-assisted reconstruction from GR8E69. See docs/Sound.md.
 #ifndef GAME_SOUND_ENTRY_POOL_H
 #define GAME_SOUND_ENTRY_POOL_H
+#pragma interface
 #include "DwiList.h"
 class SoundEntry;
 // A free slot overlays the storage of a destroyed entry.
 struct SoundFreeEntry {
     SoundFreeEntry *next;
-    SoundFreeEntry(SoundFreeEntry *p) : next(p) {}
+    unsigned char storage[240 - sizeof(SoundFreeEntry *)];
 };
-class SoundEntryPool {
+// The prefix is initialized before the virtual table and destroyed last.
+// Model it as a base. The historical declaration is unknown.
+class SoundEntryPool : public dwi::list<SoundEntry *> {
   public:
-    dwi::list<SoundEntry *> entries;
     // Descriptive inline accessor, not a recovered historical name.
-    dwi::list<SoundEntry *> &GetEntries() { return entries; }
-    const dwi::list<SoundEntry *> &GetEntries() const { return entries; }
-    unsigned char unknown_20[0x12e0 - 0x20]; // Original slot storage stays opaque.
+    dwi::list<SoundEntry *> &GetEntries() { return *this; }
+    const dwi::list<SoundEntry *> &GetEntries() const { return *this; }
+    SoundFreeEntry slots[20];
     SoundFreeEntry *freeEntries;
-    // Descriptive helper: begin a free-link lifetime after entry destruction.
+    // Begin a free-link lifetime after entry destruction.
     void Recycle(SoundEntry *entry) {
-        freeEntries = new (entry) SoundFreeEntry(freeEntries);
+        SoundFreeEntry *slot = new (entry) SoundFreeEntry;
+        slot->next = freeEntries;
+        freeEntries = slot;
     }
+    SoundEntryPool();
+    virtual ~SoundEntryPool();
     void Clear();
     void AddEntry(const SoundEntry &);
 };
+typedef char SoundPoolSize[sizeof(SoundEntryPool) == 4840 ? 1 : -1];
 #endif

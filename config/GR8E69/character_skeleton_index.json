@@ -14,7 +14,9 @@
     "include/dolphin-sn",
     "include/newlib-compiler",
     "include/newlib",
-    "include/dolphin-sdk"
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers"
   ],
   "strip_unused": false,
   "sections": [

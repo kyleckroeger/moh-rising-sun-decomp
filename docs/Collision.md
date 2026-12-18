@@ -82,6 +82,25 @@ Two `1.0f` words at `0x802a83c4` and `0x802a83c8` sit between the constructor's 
 and `UpdateExtents`'s. No retained function reads them, so the world volume's text is
 split at `UpdateExtents` to leave them out; what emitted them is unknown.
 
+### Sub-volume collision dispatch
+
+The six `TestCollisionWithSubVolumes` specializations in
+[`world_subvolumes.cpp`](../src/geometry/world_subvolumes.cpp) occupy 1,896 bytes
+from `0x802896d4` through `0x80289e3b`. Each 316-byte function visits the list
+at `+0x14`, copies the current collision, clears its contacts and calls the
+matching virtual slot on the child. The template symbols identify the box,
+sphere, capsule, line, fiber and animated volume arguments. Dispatch includes
+the signed adjustment from each slot.
+
+The returned state starts at 1. While the destination has no contacts,
+the candidate can set the line-test bit. In line mode, a state other than 1
+replaces the result unless the candidate depth is greater. The original
+branches on greater, so unordered depths pass that test along with equal
+depths. Outside line mode an equal or higher state merges the contacts.
+The native copy, clear, assignment, accumulation and destruction calls agree
+for every specialization. This AI-assisted reconstruction uses the existing
+project names for states and fields. In-game behavior remains untested.
+
 ## CDB objects
 
 `CCDBObject`'s box, sphere, capsule and animated tests gather tri groups into a

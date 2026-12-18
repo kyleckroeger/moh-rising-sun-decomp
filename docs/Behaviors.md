@@ -57,9 +57,8 @@ byte, with their native tables and literal pools. There is no Frontline counterp
 - `CBuddyLeadBehavior`: the constructor, heuristic, start and stop match; it scores 100
   while an unfinished checkpoint remains. `Checkpoint_t` is the original tag; only its
   prefix is observed.
-- `CGrenadeResponseBehavior`: only `StopBehavior`, `ReleaseResources`, the capability test
-  and accessors so far. Its constructor and queries use a fixed-pool list that is not
-  yet modeled.
+- `CGrenadeResponseBehavior` matches from registration through [response selection and
+  cleanup](#grenade-responses), including the [distance and catch tests](Bullets.md#grenade-response-queries).
 - `AreaPathNode.cpp`: the node array (`g_pPathFindingAreas`, sixteen bytes per node), the
   round-robin out-of-area update (fifty nodes per call) and the in-area byte at `+6`.
   `ImportAreaPathNodeNetwork` fixes up the BPD's `areas`, `points` and `bsp` arrays; its template
@@ -98,17 +97,172 @@ double that must sit on an eight-byte boundary.
 
 `WantToRetreat` builds a list of the empty weapon slots and then uses the random index as the slot directly; that is the target's behavior. Member names added for these functions are inferred from their use.
 
+## Grenade responses
+
+The six units for pool management, construction, scoring, startup, tracking and
+assignment cover 12 functions and 6,008 bytes from file record 1079. The file's
+compiler-generated static initialization remains original. Names for the fields,
+list records and inline helpers are descriptive.
+
+- `Initialize` reserves 20 active grenades (36-byte nodes) and 15 behavior
+  pointers (12-byte nodes). `GrenadeAlive` skips a full pool. Removal assumes
+  the behavior was registered, and assignment assumes the grenade is in the list.
+- `UpdateGrenade` tests live soldiers on `g_pGermanList`, skipping the shooter.
+  The first catch (event 165) supersedes any ground choice. On the navigation
+  network the closest qualifying ground response wins, with squared XY distance
+  below 9 for event 174 or below 36 for 175. Equal distances favor the first.
+  The argument record carries the shooter's script object, the grenade and a
+  count of other endangered soldiers passing the status and team tests.
+- A supporting weapon allows a score of 95 for the assigned soldier or a
+  run-away response (176) for another qualifying grenade within squared XY
+  distance 144. Startup checks scene membership before sending any events.
+  Finishing releases the assignment and clears bit 25 at bullet offset `0x25c`.
+  Destruction removes the active record and clears matching script references.
+  Caught grenades skip the cancellation events.
+
+`tests/test_grenade_response.py` exercises the pools, selection, score, event
+order and destruction on original and source-built PowerPC with stubbed callees.
+
+## Area path search
+
+The queue, node setup, search and path-walk fragments add 24 exact functions
+and 6,412 bytes. The nine functions at `0x800e1760` through `0x800e1a43`
+are adjacent list and heap methods without an established original file name.
+The other fragments belong to `SearchNode.cpp` and `AIAreaPathFinding.cpp`.
+
+The queue is a one-based minimum heap. Its first word holds the next free
+index. A queued node uses its first word for the index and later reuses that
+word for the linked-list pointer. The 16 KiB storage view follows the stack
+frame and queue address in `GetSearchNode`. The node at +4 is the parent
+during search and a free-list link after release. The accumulated cost at +32
+and heuristic at +36 sum to the priority at +40.
+
+Edge selection normally minimizes the sum of XY distances from the parent
+position and the target to either endpoint. Multiplayer link type 2 uses the
+midpoint instead. Jumps take an additional route through the bot area's
+48-byte record, using the vector at +16 and destination index at +34.
+When the search misses the goal it can still trim and optimize a path to
+the visited node with the lowest heuristic. The return value still reports
+failure. Direct-path traversal has a 10,000-step cutoff and a diagnostic.
+
+The constructor installs the original dispatch table and passes the same
+address to `RegisterWalkType`. Its destructor, walk type and stop slots
+support the `IAILocomotionMethod` base view. The start and goal area pointers
+are at +8 and +128. Link traversal uses a flag and two trigger pointers at
++164 through +172. The [network and volume notes](Paths.md#path-networks-and-volumes)
+describe their selection.
+
+`GetSearchNode` is a registered partial. A cache hit consumes the first
+solution node and returns the new head. Fresh searches can leave a fallback
+head even when they return zero. The generated branches and return-value
+loads differ. `tests/test_area_path_search.py` checks both paths, heap
+updates, edge selection, success and fallback, linked networks and destination
+status codes on original and source-built PowerPC with stubbed callees.
+
+## Area path walking
+
+Eight functions in this part of `AIAreaPathFinding.cpp` match for 7,208 bytes.
+The three adjacent setup routines at `0x800e9634` share the same failure
+and walking diagnostics. The object and standard point paths reject
+destination result 2 when the selector at +184 is zero. The bot path
+accepts this result and raises both its start and the remembered position
+by 0.4. The supplied-area overload bypasses projection when given an area.
+A retry can fail before searching, or fail after projection and still set
+the objective and retry deadline.
+
+The greedy search at `0x800ebab8` compares squared scores and follows the
+best area as it changes inside the link loop. The member at +16 holds the
+jump record when the next area matches its destination index. The spline
+pointer is at +24. The names for these fields and for the distance and
+stall counters at +156 and +160 are inferred.
+
+`UpdateAStarPathWalk` at `0x800ea2e0` now matches all 2,352 bytes. Accumulating
+the waypoint dot product one component at a time reproduces the instruction
+order. Movement can advance within 0.5 units in XY, or below 2 units when
+that dot product is positive. A fourth stalled check triggers teleportation
+in single-player.
+
+Three registered comparisons keep the remaining differences visible.
+
+- `PathDistance` uses a different register for the first node.
+- `LineEndsAtLinkEdge` differs in floating-point registers for the second endpoint.
+- `GetNextNode` moves the intersection tolerance address out of the loop.
+  The comparison of the two-bit link type against 4 is present in the executable.
+
+`tests/test_area_path_walk.py` checks the original and source-built routines
+with isolated PowerPC calls and stubbed dependencies. Cases include supplied
+and projected targets, link traversal, crossing and stall thresholds, node
+costs, failed retries and greedy search.
+
+## Bot paths and cover
+
+`CSplinePath` uses four control points, ten sample slots and two handles.
+The adjacent routines starting at `0x800a19ac` place the sample index at
+`+0x120` and the count at `+0x124`. The constructor at `0x80281610` initializes
+the fourth words of the vectors. Its original source file remains unknown.
+The cubic curve uses the two middle control points as endpoints. A duplicate
+XY point or a blocked span can clear the sample count. The target advances
+by at most one sample per call and falls back to the second endpoint.
+
+`FindJumpConnections2` initializes jump points before checking its disabled
+scan flag. When enabled, it examines unconnected area edges. On the first
+addition for each area, `AddLink` moves the existing links into the shared
+256-entry array. The two high bits of the first halfword encode link type.
+The new link consumes a border vertex, so the total vertex count stays fixed.
+
+`FindCover2` at `0x800a0e94` confirms a 112-byte `sCoverData` at bot offset
+`+0x1b70`. The five position slots precede the area index at `+0x50`.
+The copy includes the halfword at `+0x62` used to check teammate occupancy
+and the edge pointer at `+0x64`. The final two words have unknown meanings.
+On success, the edge endpoints fill slots 1 and 3 and the midpoint fills
+slot 2. Extending each endpoint from the midpoint by a factor of 1.5 fills
+slots 0 and 4. A failed search leaves the output untouched.
+
+`CalcCheckEdges` sets per-endpoint flags using the two adjacent edges,
+the cross product sign and a normalized XY dot test. `FindThreatPoints2`
+seeds the first position from the tracked enemy without increasing the
+count. `GetThreatPositions` can overwrite that slot, then append visible
+endpoints up to a total of five. The two searches use the same
+`CFloodSearch` declaration as the existing queue operations.
+
+The soldier's cover behavior reads aggression and engagement range from
+the script data. Aggression 0 tries selectors 5, 4 and 6 in order.
+Aggression 2 tries 0, 1 and 6. Other values try 6 alone. The enum tag is
+original and the numbered labels are descriptive. With no target, the
+nearest usable point must pass team, zone, path network and obstruction
+checks. The separate out-of-area pass has a budget of four iterations,
+or two in multiplayer. Wrapping the list iterator consumes one iteration.
+
+The nine comparisons below remain outside the linked build. Reproduce
+these measurements with `python3 tools/comparisons.py` on GR8E69.
+
+| Function | Differing bytes | Remaining differences |
+| --- | ---: | --- |
+| `CalculateOpenRatio` | 16 | Vertex address registers and load order |
+| `SetJumpLinks` | 37 | Copies of the start and destination vectors |
+| `FindMatchingXYEdge` | 93 | Vertex loads and XY tolerance arithmetic |
+| `IsPointVisible` | 73 | Setup of the raised endpoints and return value |
+| `WalkToCoverPoint` | 121 | Approach and collision segment temporaries |
+| `GetCapabilities` | 3 | Branch layout for capability 10 |
+| `GetDirectionVector` | 65 | Matrix and front vector temporaries |
+| `GetPeekLocation` | 16 | Registers for the output and direction |
+| `ChooseCoverPointByType` | 403 | Direction arithmetic and selector branches |
+
+`tests/test_bot_paths.py` compares the original and rebuilt PowerPC routines
+with stubbed callees. It covers curve clipping, jump links, cover selection,
+teammate and threat filtering, the copied record, and list traversal across
+calls. All nine partials have isolated test cases, including edge pairing in
+both directions, fallback area lookups, the three arrival events and all
+seven selectors. These checks do not establish in-game behavior.
+
 ## Not reconstructed yet
 
-- `CAreaPathNode::LineEndsAtLinkEdge` and `GetNextNode`, `CAreaEdge::GetEdgeVector` and
-  `GetMidPoint`: near misses (register allocation; the last two inline `GetEdgePoints`).
+- `CAreaEdge::GetEdgeVector` and `GetMidPoint` inline `GetEdgePoints` and still differ in register allocation.
 - `BS_Enter_Retreat`, `BS_Enter_Chase` and `BS_Camp`: their strings are shared with neighbors in
   the same pool that are not reconstructed yet.
-- `CAIAreaPathFinding::PathDistance`: a near miss (a register for the first node).
-- `GetBestPath`: a private function called only by `ComputeAStarPath`, so it waits for that unit.
 - `ShrinkAreaMesh`: an empty body with a 224-byte frame; the locals behind that frame are unknown.
-- `CCoverpointBehavior::UpdateHeuristicScore`, `StartBehavior`, `GetCapabilities` and
-  `ChooseCoverpoint`: near misses left out rather than steered.
+- `CCoverPoint::FixHeight` uses a third guarded trigger-field lookup. The
+  guard and literal pool still need to be resolved together with its neighbors.
 - `CAIThreatEvaluation`'s constructor and the module destructors: their tables and
   destructors are weak in the original, and no current unit form owns those.
 - `ScoreInitialThreat`: one address computation (the position argument) still differs.

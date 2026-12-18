@@ -18,29 +18,40 @@ class CAreaSearchNode : public CLinkedListElement {
     float GetHeuristicValue(const CVector3 &);
     float GetCostValue(const CAreaSearchNode *);
     CAreaSearchNode *GetNextNonOptimizedNode();
+    CAreaSearchNode *Setup(CAreaSearchNode *, CAreaPathNode *, const CAreaPathNode *,
+                           const CVector3 &, const CVector3 &, int);
     int DirectPathOk(const CLine2 &, CAreaSearchNode *);
     int DirectPathToSearchNodeOk(CAreaSearchNode *);
     int DirectPathToPositionOk(const CVector3 &, CAreaSearchNode *);
     void WalkDirect(CAreaSearchNode *, const CVector3 &);
 
-    CAreaSearchNode *freeLink; // +0x04
+    CAreaSearchNode *freeLink; // +0x04, parent during a search, free-list link when unused
     CAreaPathNode *pathNode;   // +0x08
-    unsigned char unknown0c[4];
+    unsigned char unknown0c[2];
+    unsigned short field0e;    // Used as an area index by CSplinePath.
     CVector3 position;         // +0x10
-    unsigned char unknown20[4];
+    float pathCost;           // +0x20
     float bestCost;            // +0x24; compared by GetBestPath.
-    unsigned char unknown28[4];
+    float priority;           // +0x28
     int open;                  // +0x2c
     int optimized;             // +0x30
-    int unknown34;
+    int jumpLink;             // +0x34, set on the parent when adding a jump
     unsigned char unknown38[0x40 - 0x38];
 };
 class CAreaSearchNodeQueue {
   public:
+    void Insert(CAreaSearchNode *);
+    void ReplaceElement(CAreaSearchNode *, CAreaSearchNode *);
+    void ReplaceElement(int, CAreaSearchNode *);
+    void RemoveElement(int);
+    CAreaSearchNode *PopFirst();
     void Clear();
+
+    // Heap indices start at 1. The first word is the next free index.
+    union {
+        int end;
+        CAreaSearchNode *nodes[4096];
+    };
 };
-class CAreaSearchNodeList : public CLinkedList {
-  public:
-    CAreaSearchNodeList();
-};
+typedef char AreaSearchQueueSize[sizeof(CAreaSearchNodeQueue) == 0x4000 ? 1 : -1];
 #endif

@@ -20,10 +20,11 @@ struct LevelFileContentsStruct_ {
     TLTResourceEntry **data; // +0x08
 };
 
-struct RtcArchiveEntry {
-    int unknown00;
+struct RelocationTable {
+    int key;
     char *data; // +0x04, rebased by Dearchive
     int unknown08;
+    bool operator<(const RelocationTable &other) const { return key < other.key; }
 };
 
 struct RtcArchive {
@@ -32,16 +33,24 @@ struct RtcArchive {
     int entryCount;           // +0x10
     int unknown14;
     // Entries follow at +0x18.
-    RtcArchiveEntry &Entry(int i) { return ((RtcArchiveEntry *)(this + 1))[i]; }
+    RelocationTable entries[0];
+    RelocationTable &Entry(int i) { return entries[i]; }
 };
 
 class CRtcFile {
 public:
+    CRtcFile() {
+        archive = 0;
+        dearchived = 0;
+        needsDearchive = 0;
+        freeFunction = 0;
+    }
     ~CRtcFile();
     void SetArchiveBuffer(char *buffer, void (*freeFunction)(void *));
     void DeallocateArchiveBuffer();
     void Dearchive();
     int GetFileSize() const;
+    bool GetRelocationTable(RelocationTable &) const;
 
     RtcArchive *archive;          // +0x00
     int dearchived;               // +0x04
@@ -49,8 +58,74 @@ public:
     void (*freeFunction)(void *); // +0x0c
 };
 
+struct SystemFileEntry {
+    char *name;
+    void *data;
+    int size;
+};
+extern SystemFileEntry g_systemFileData[6];
+
+// Open-addressed tables over file addresses in the level and MVD archives.
+struct FileRepository {
+    struct Entry {
+        char *key;
+        char *value;
+    };
+    struct Iterator {
+        Entry *entry;
+        Iterator(const Iterator &other) : entry(other.entry) {}
+        Iterator(Entry *e) : entry(e) {}
+        bool operator!=(const Iterator &other) const { return entry != other.entry; }
+    };
+    Entry *entries;
+    unsigned int capacity;
+    int used;
+
+    FileRepository() {
+        entries = 0;
+        capacity = 0;
+        used = 0;
+    }
+    void Init(unsigned int count);
+
+    Iterator End() const { return entries + capacity; }
+    // Only the first empty slot stops a failed search. The archive count
+    // plus one determines the requested capacity during initialization.
+    Iterator Find(char *key) const {
+        if (used == 0)
+            return End();
+        Entry *e = entries + (unsigned int)key % capacity;
+        while (e->key != (char *)-1) {
+            if (e->key == key)
+                return e;
+            if (++e == entries + capacity)
+                e = entries;
+        }
+        return End();
+    }
+
+    Entry *Next(Entry *e) const {
+        ++e;
+        if (e == entries + capacity)
+            e = entries;
+        return e;
+    }
+
+    Iterator Insert(char *key, char *value) {
+        Entry *e = entries + (unsigned int)key % capacity;
+        while (e->key != (char *)-1) {
+            e = Next(e);
+        }
+        e->key = key;
+        e->value = value;
+        ++used;
+        return e;
+    }
+};
+
 class Toilet {
 public:
+    Toilet();
     int mission;                           // +0x000
     int stage;                             // +0x004
     int asyncState;                        // +0x008
@@ -65,7 +140,10 @@ public:
     char *pauseBigFile;                    // +0x128
     int pauseBigFileSize;                  // +0x12c
     void *compartmentBigFile;              // +0x130
-    unsigned char unknown134[0x144 - 0x134];
+    int compartmentHandle;                 // +0x134
+    int globalHandle;                      // +0x138
+    int languageHandle;                    // +0x13c
+    int unknown140;
     char *animationBank;                   // +0x144
     int animationBankSize;                 // +0x148
     void *mvdBigFile;                      // +0x14c
@@ -76,10 +154,14 @@ public:
     LevelFileContentsStruct_ *contents;    // +0x160
     LevelFileContentsStruct_ *contentsEnd; // +0x164
     int contentCount;                      // +0x168
-    unsigned char unknown16c[0x184 - 0x16c];
-    CRtcFile rtcFile;                      // +0x184
+    FileRepository levelFiles;             // +0x16c
+    FileRepository mvdFiles;               // +0x178
+    // The original startup constructs the archive in place without a
+    // corresponding global destructor. TLT_UnLoadLevelRelocationFile releases it.
+    unsigned int rtcStorage[sizeof(CRtcFile) / sizeof(unsigned int)]; // +0x184
     int soundBankIndex;                    // +0x194; also added to the state for the progress percentage.
 };
+typedef char ToiletSizeCheck[sizeof(Toilet) == 0x198 ? 1 : -1];
 extern Toilet g_toilet;
 
 LevelFileContentsStruct_ *TLT_FindNextResourceByType(TLTResourceID, LevelFileContentsStruct_ *);

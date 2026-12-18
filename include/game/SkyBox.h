@@ -11,6 +11,7 @@
 class CStaticMesh {
 public:
     ~CStaticMesh();
+    static void UnRegisterAllTextures();
     void Update(float elapsed);
     void Draw(CDrawContext &context, int, unsigned int, ERenderBins, ERenderBins);
 
@@ -26,7 +27,7 @@ public:
     CSkyBox(CScreen &screen);
     static void InitClass();
     static void ShutdownClass();
-    static void CreateInstance(CScreen &screen);
+    static CSkyBox *CreateInstance(CScreen &screen);
     static CSkyBox *GetInstance();
     static void DestroyInstance();
     virtual void BeginUpdate(float elapsed);

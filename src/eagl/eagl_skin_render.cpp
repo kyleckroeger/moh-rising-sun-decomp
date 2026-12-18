@@ -69,3 +69,9 @@ static void RenderMoh3_Skin_LitTextureObjectFog(GeoPrim* primitive) {
         }
     }
 }
+
+int GeoPrim_Moh3_Skin_LitTextureObjectFog::gNumVolatiles = 0;
+extern char* Moh3_Skin_LitTextureObjectFog_FieldNames[];
+extern int Moh3_Skin_LitTextureObjectFog_FieldSizes[];
+RenderMethod rm_Moh3_Skin_LitTextureObjectFog(RenderMoh3_Skin_LitTextureObjectFog, Moh3_Skin_LitTextureObjectFog_FieldNames,
+    Moh3_Skin_LitTextureObjectFog_FieldSizes, "Moh3_Skin_LitTextureObjectFog");

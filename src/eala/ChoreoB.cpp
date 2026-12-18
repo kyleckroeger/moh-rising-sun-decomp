@@ -11,19 +11,19 @@ Resource::Pointer<State> Choreographer::GetAuthoredTransitionState() { return au
 void Choreographer::Enable(Skeleton::Partition *partition) {
     ContextMap::iterator found = contexts.find(partition);
     if (found != contexts.end())
-        (*found).second.field_08 = 1;
+        (*found).second.enabled = 1;
 }
 
 void Choreographer::Disable(Skeleton::Partition *partition) {
     ContextMap::iterator found = contexts.find(partition);
     if (found != contexts.end())
-        (*found).second.field_08 = 0;
+        (*found).second.enabled = 0;
 }
 
 void Choreographer::SetOpcodeHandler(Opcode::Handler *handler) { opcodeHandler = handler; }
 
 const EAGLAnim::BoneMask *Choreographer::GetBoneMask() {
-    Skeleton::Partition *partition = Skeleton::Partition::GetCurrent();
+    const Skeleton::Partition *partition = Skeleton::Partition::GetCurrent();
     if (!partition)
         return 0;
     return *partition == GetClient()->GetSkeleton()->wholeBody ? 0 : partition->GetMask();

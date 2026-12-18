@@ -29,4 +29,10 @@ template <class T> inline dwi::list_iter<T> EraseSoundCopy(dwi::list<T> &list, d
     --list.count;
     return dwi::list_iter<T>(next);
 }
+
+class cSoundBuss;
+static inline void RemoveOldestBussIfFull(dwi::list<cSoundBuss *> &list) {
+    if (list.count == 3)
+        list.pop_front();
+}
 #endif

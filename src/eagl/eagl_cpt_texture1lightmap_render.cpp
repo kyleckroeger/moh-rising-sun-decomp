@@ -89,3 +89,9 @@ static void RenderMoh3_Cpt_Texture1Lightmap(GeoPrim* primitive) {
         }
     }
 }
+
+int GeoPrim_Moh3_Cpt_Texture1Lightmap::gNumVolatiles = 0;
+extern char* Moh3_Cpt_Texture1Lightmap_FieldNames[];
+extern int Moh3_Cpt_Texture1Lightmap_FieldSizes[];
+RenderMethod rm_Moh3_Cpt_Texture1Lightmap(RenderMoh3_Cpt_Texture1Lightmap, Moh3_Cpt_Texture1Lightmap_FieldNames,
+    Moh3_Cpt_Texture1Lightmap_FieldSizes, "Moh3_Cpt_Texture1Lightmap");

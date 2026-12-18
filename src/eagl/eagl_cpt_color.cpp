@@ -1,8 +1,15 @@
 // AI-assisted reconstruction from GR8E69; see docs/Rendering.md.
 #include "EAGLMaterial.h"
+#if defined(DECOMP_COMPARE)
+#include "EAGLPointLighting.h"
+#endif
 using namespace EAGL;
 using namespace EAGLInternal;
+#if defined(DECOMP_COMPARE)
+static void CompBlock004Moh3_Cpt_Color(PCodeData& data, StaticData& state) {
+#else
 static void CompBlock003Moh3_Cpt_Color(PCodeData& data, StaticData& state) {
+#endif
     state.state = (GeoPrimState*)data.parameters[6].value;
     Transform view = *(Transform*)data.parameters[2].value;
     Transform transform;
@@ -13,12 +20,23 @@ static void CompBlock003Moh3_Cpt_Color(PCodeData& data, StaticData& state) {
     Transform::Transpose(transform, transform);
     GXLoadPosMtxImm(transform.m, GX_PNMTX0);
     GXSetCurrentMtx(GX_PNMTX0);
+#if defined(DECOMP_COMPARE)
+    Transform normal = *(Transform*)data.parameters[1].value;
+    Transform::Transpose(normal, normal);
+    GXLoadNrmMtxImm(normal.m, GX_PNMTX0);
+#endif
     TARExtension::SetNumTexGens(0);
     TevStage stage;
     stage.SetTextureMapAndUVs(GX_TEXMAP_NULL, GX_TEXCOORD_NULL);
     stage.SetColourIn(GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_RASC);
     stage.SetAlphaIn(GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_RASA);
     stage.Use(0);
+#if defined(DECOMP_COMPARE)
+    PointLight *lights = (PointLight *)data.parameters[3].value;
+    int *indices = (int *)data.parameters[8].value;
+    Transform lightView = *(Transform *)data.parameters[2].value;
+    SetPointLights(lights, indices, lightView);
+#else
     if (state.vertexColours) {
         GXSetChanCtrl(GX_COLOR0A0, 0, GX_SRC_VTX, GX_SRC_VTX, 0, GX_DF_CLAMP, GX_AF_NONE);
         GXSetChanCtrl(GX_COLOR1A1, 0, GX_SRC_VTX, GX_SRC_VTX, 0, GX_DF_NONE, GX_AF_NONE);
@@ -27,6 +45,7 @@ static void CompBlock003Moh3_Cpt_Color(PCodeData& data, StaticData& state) {
         GXSetChanCtrl(GX_COLOR0A0, 0, GX_SRC_REG, GX_SRC_REG, 0, GX_DF_CLAMP, GX_AF_NONE);
         GXSetChanCtrl(GX_COLOR1A1, 0, GX_SRC_REG, GX_SRC_REG, 0, GX_DF_NONE, GX_AF_NONE);
     }
+#endif
     TevStage::SetPS2StyleOverBright(true, false);
     ((GeoPrimStateExtension*)state.state)->Use();
     if (!state.preserveVertexFormat) GeoPrimStateExtension::SetCurrentVertex(state.vertexFormat, 3);

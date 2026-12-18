@@ -1,0 +1,40 @@
+{
+  "id": "stl_8027a3d0",
+  "source": "src/stlport/containers/stl_8027a3d0.cpp",
+  "category": "restored_library",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game-containers",
+    "include/stlport-runtime",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8027a3d0",
+      "size": 104
+    }
+  ],
+  "functions": [
+    {
+      "name": "clear__Q24_STLt10_List_base2Z5DecalZQ24_STLt9allocator1Z5Decal",
+      "address": "0x8027a3d0",
+      "size": 104,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__builtin_delete": "0x801a8990"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}
