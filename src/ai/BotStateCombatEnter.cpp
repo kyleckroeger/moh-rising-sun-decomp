@@ -9,7 +9,7 @@ void CBotObject::BS_Enter_Combat() {
     aiObject->areaPathFinding.StopAStarPathWalk();
     currentCampingPoint = -1;
     mmgIndex = -1;
-    pathStep = -1;
+    cover.pathStep = -1;
     enemyOutOfSightFrames = 0;
     combatTimer = -1.0f;
 }

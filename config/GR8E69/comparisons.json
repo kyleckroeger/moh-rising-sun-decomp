@@ -250,9 +250,17 @@
     "comparisons/soundman_entries.json",
     "comparisons/script_alarm_occupy.json",
     "comparisons/ai_AreaPathSearch.json",
-    "comparisons/ai_AreaPathUpdate.json",
     "comparisons/ai_AreaPathNext.json",
     "comparisons/ai_AreaPathEdge.json",
-    "comparisons/ai_AreaPathDistance.json"
+    "comparisons/ai_AreaPathDistance.json",
+    "comparisons/ai_BotOpenRatio.json",
+    "comparisons/ai_BotJumpLinks.json",
+    "comparisons/ai_BotMatchEdges.json",
+    "comparisons/ai_BotPointVisible.json",
+    "comparisons/ai_CoverpointWalk.json",
+    "comparisons/ai_CoverpointCapabilities.json",
+    "comparisons/ai_CoverPointDirection.json",
+    "comparisons/ai_CoverPointPeek.json",
+    "comparisons/ai_CoverpointByType.json"
   ]
 }

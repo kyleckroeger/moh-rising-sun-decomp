@@ -27,7 +27,8 @@ class CAreaSearchNode : public CLinkedListElement {
 
     CAreaSearchNode *freeLink; // +0x04, parent during a search, free-list link when unused
     CAreaPathNode *pathNode;   // +0x08
-    unsigned char unknown0c[4];
+    unsigned char unknown0c[2];
+    unsigned short field0e;    // Used as an area index by CSplinePath.
     CVector3 position;         // +0x10
     float pathCost;           // +0x20
     float bestCost;            // +0x24; compared by GetBestPath.

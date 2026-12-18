@@ -1,0 +1,53 @@
+{
+  "id": "ai_CoverpointStart",
+  "source": "src/ai/CoverpointStart.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800f1378",
+      "size": 344
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a4bd0",
+      "size": 12
+    }
+  ],
+  "functions": [
+    {
+      "name": "StartBehavior__19CCoverpointBehavior",
+      "address": "0x800f1378",
+      "size": 344,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "ChooseCoverpoint__19CCoverpointBehavior": "0x800f15c8",
+    "GetPosition__C13TriggerObjectR8CVector3": "0x80122c4c",
+    "IsPointUsable__15CAIActivityZoneRC8CVector3": "0x800ecd14",
+    "SetAttached__11CAnimObjectb": "0x800a54cc",
+    "FlagAsOccupied__11CCoverPoint": "0x800e1e08",
+    "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90",
+    "GetPeekLocation__11CCoverPoint": "0x800e21d8",
+    "OverrideLOSPosition__16CAISoldierObjectRC8CVector3": "0x800de0f8",
+    "Distance__C8CVector3RC8CVector3": "0x8007bcd4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "CoverpointBehavior.cpp",
+  "original_file_index": 1087
+}

@@ -1,0 +1,44 @@
+{
+  "id": "compare_ai_BotPointVisible",
+  "source": "src/ai/BotPointVisible.cpp",
+  "category": "reconstructed_game",
+  "profile_from": "ai_BotAreaA.json",
+  "evidence": "docs/Behaviors.md#bot-paths-and-cover",
+  "strip_unused": false,
+  "comparison_functions": [
+    "IsPointVisible__FRC8CVector3T0"
+  ],
+  "context_units": [],
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800a0e04",
+      "size": 144
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029e604",
+      "size": 4
+    },
+    {
+      "name": ".data",
+      "address": "0x802c25ac",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "IsPointVisible__FRC8CVector3T0",
+      "address": "0x800a0e04",
+      "size": 144,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "CheckVisionLineToEnvironment__15CAIFilterGlobalRC8CVector3T1P10ISceneNodeT3": "0x800d88a4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "BotArea.cpp",
+  "original_file_index": 797
+}

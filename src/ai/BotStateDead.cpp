@@ -33,5 +33,5 @@ int CBotObject::BS_Dead() {
 void CBotObject::BS_Enter_Goto() {
     SetMoveState((eBotMoveState)2);
     SetNewObjectivePos();
-    pathStep = -1;
+    cover.pathStep = -1;
 }

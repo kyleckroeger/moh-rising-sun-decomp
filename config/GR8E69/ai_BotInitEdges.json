@@ -1,0 +1,47 @@
+{
+  "id": "ai_BotInitEdges",
+  "source": "src/ai/BotInitEdges.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800a0654",
+      "size": 336
+    }
+  ],
+  "functions": [
+    {
+      "name": "InitAreaEdges__Fv",
+      "address": "0x800a0654",
+      "size": 336,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_iNumAreaVertices": "0x802c3474",
+    "g_iNumPathFindingAreas": "0x802c347c",
+    "GetAreaEdge__Fi": "0x8009f464",
+    "GetPathNodeByIndex__13AIPathFindingUs": "0x800e762c",
+    "CalculateOpenRatio__FP13CAreaPathNode": "0x800a07a4",
+    "IsEdgeConnected__C13CAreaPathNodei": "0x800e81c0",
+    "SetupAreaEdge__FP13CAreaPathNodeii": "0x800a08e0",
+    "CalcCheckEdges__FP9CAreaEdge": "0x800a0bd4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "BotArea.cpp",
+  "original_file_index": 797
+}

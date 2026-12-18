@@ -3,7 +3,6 @@
 #include "BotArea.h"
 #include "TriggerObject.h"
 
-#if defined(DECOMP_COMPARE)
 extern int g_bInMultiplayerMode;
 extern "C" float sqrtf(float);
 CBotArea *GetBotArea(CAreaPathNode *);
@@ -17,7 +16,10 @@ static inline void Subtract(CVector3 &delta, const CVector3 &a, const CVector3 &
 }
 
 static inline float DotProduct(const CVector3 &a, const CVector3 &b) {
-    return a.x * b.x + a.y * b.y + a.z * b.z;
+    float dot = a.x * b.x;
+    dot += a.y * b.y;
+    dot += a.z * b.z;
+    return dot;
 }
 
 void CAIAreaPathFinding::UpdateAStarPathWalk() {
@@ -175,4 +177,3 @@ void CAIAreaPathFinding::UpdateAStarPathWalk() {
     }
     locomotion->CantReachTarget();
 }
-#endif

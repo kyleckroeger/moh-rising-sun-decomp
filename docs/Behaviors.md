@@ -161,7 +161,7 @@ status codes on original and source-built PowerPC with stubbed callees.
 
 ## Area path walking
 
-Seven more functions in `AIAreaPathFinding.cpp` match for 4,856 bytes.
+Eight functions in this part of `AIAreaPathFinding.cpp` match for 7,208 bytes.
 The three adjacent setup routines at `0x800e9634` share the same failure
 and walking diagnostics. The object and standard point paths reject
 destination result 2 when the selector at +184 is zero. The bot path
@@ -176,12 +176,14 @@ jump record when the next area matches its destination index. The spline
 pointer is at +24. The names for these fields and for the distance and
 stall counters at +156 and +160 are inferred.
 
-Four registered comparisons keep the remaining differences visible.
+`UpdateAStarPathWalk` at `0x800ea2e0` now matches all 2,352 bytes. Accumulating
+the waypoint dot product one component at a time reproduces the instruction
+order. Movement can advance within 0.5 units in XY, or below 2 units when
+that dot product is positive. A fourth stalled check triggers teleportation
+in single-player.
 
-- `UpdateAStarPathWalk` differs in register choices and scheduling in the
-  dot product that tests for a crossed waypoint. Movement can advance within
-  0.5 units in XY, or below 2 units when that dot product is positive.
-  A fourth stalled check triggers teleportation in single-player.
+Three registered comparisons keep the remaining differences visible.
+
 - `PathDistance` uses a different register for the first node.
 - `LineEndsAtLinkEdge` differs in floating-point registers for the second endpoint.
 - `GetNextNode` moves the intersection tolerance address out of the loop.
@@ -192,14 +194,75 @@ with isolated PowerPC calls and stubbed dependencies. Cases include supplied
 and projected targets, link traversal, crossing and stall thresholds, node
 costs, failed retries and greedy search.
 
+## Bot paths and cover
+
+`CSplinePath` uses four control points, ten sample slots and two handles.
+The adjacent routines starting at `0x800a19ac` place the sample index at
+`+0x120` and the count at `+0x124`. The constructor at `0x80281610` initializes
+the fourth words of the vectors. Its original source file remains unknown.
+The cubic curve uses the two middle control points as endpoints. A duplicate
+XY point or a blocked span can clear the sample count. The target advances
+by at most one sample per call and falls back to the second endpoint.
+
+`FindJumpConnections2` initializes jump points before checking its disabled
+scan flag. When enabled, it examines unconnected area edges. On the first
+addition for each area, `AddLink` moves the existing links into the shared
+256-entry array. The two high bits of the first halfword encode link type.
+The new link consumes a border vertex, so the total vertex count stays fixed.
+
+`FindCover2` at `0x800a0e94` confirms a 112-byte `sCoverData` at bot offset
+`+0x1b70`. The five position slots precede the area index at `+0x50`.
+The copy includes the halfword at `+0x62` used to check teammate occupancy
+and the edge pointer at `+0x64`. The final two words have unknown meanings.
+On success, the edge endpoints fill slots 1 and 3 and the midpoint fills
+slot 2. Extending each endpoint from the midpoint by a factor of 1.5 fills
+slots 0 and 4. A failed search leaves the output untouched.
+
+`CalcCheckEdges` sets per-endpoint flags using the two adjacent edges,
+the cross product sign and a normalized XY dot test. `FindThreatPoints2`
+seeds the first position from the tracked enemy without increasing the
+count. `GetThreatPositions` can overwrite that slot, then append visible
+endpoints up to a total of five. The two searches use the same
+`CFloodSearch` declaration as the existing queue operations.
+
+The soldier's cover behavior reads aggression and engagement range from
+the script data. Aggression 0 tries selectors 5, 4 and 6 in order.
+Aggression 2 tries 0, 1 and 6. Other values try 6 alone. The enum tag is
+original and the numbered labels are descriptive. With no target, the
+nearest usable point must pass team, zone, path network and obstruction
+checks. The separate out-of-area pass has a budget of four iterations,
+or two in multiplayer. Wrapping the list iterator consumes one iteration.
+
+The nine comparisons below remain outside the linked build. Reproduce
+these measurements with `python3 tools/comparisons.py` on GR8E69.
+
+| Function | Differing bytes | Remaining differences |
+| --- | ---: | --- |
+| `CalculateOpenRatio` | 16 | Vertex address registers and load order |
+| `SetJumpLinks` | 37 | Copies of the start and destination vectors |
+| `FindMatchingXYEdge` | 93 | Vertex loads and XY tolerance arithmetic |
+| `IsPointVisible` | 73 | Setup of the raised endpoints and return value |
+| `WalkToCoverPoint` | 121 | Approach and collision segment temporaries |
+| `GetCapabilities` | 3 | Branch layout for capability 10 |
+| `GetDirectionVector` | 65 | Matrix and front vector temporaries |
+| `GetPeekLocation` | 16 | Registers for the output and direction |
+| `ChooseCoverPointByType` | 403 | Direction arithmetic and selector branches |
+
+`tests/test_bot_paths.py` compares the original and rebuilt PowerPC routines
+with stubbed callees. It covers curve clipping, jump links, cover selection,
+teammate and threat filtering, the copied record, and list traversal across
+calls. All nine partials have isolated test cases, including edge pairing in
+both directions, fallback area lookups, the three arrival events and all
+seven selectors. These checks do not establish in-game behavior.
+
 ## Not reconstructed yet
 
 - `CAreaEdge::GetEdgeVector` and `GetMidPoint` inline `GetEdgePoints` and still differ in register allocation.
 - `BS_Enter_Retreat`, `BS_Enter_Chase` and `BS_Camp`: their strings are shared with neighbors in
   the same pool that are not reconstructed yet.
 - `ShrinkAreaMesh`: an empty body with a 224-byte frame; the locals behind that frame are unknown.
-- `CCoverpointBehavior::UpdateHeuristicScore`, `StartBehavior`, `GetCapabilities` and
-  `ChooseCoverpoint`: near misses left out rather than steered.
+- `CCoverPoint::FixHeight` uses a third guarded trigger-field lookup. The
+  guard and literal pool still need to be resolved together with its neighbors.
 - `CAIThreatEvaluation`'s constructor and the module destructors: their tables and
   destructors are weak in the original, and no current unit form owns those.
 - `ScoreInitialThreat`: one address computation (the position argument) still differs.
