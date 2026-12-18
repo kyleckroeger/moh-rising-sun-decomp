@@ -1,0 +1,65 @@
+{
+  "id": "script_range_checks",
+  "source": "src/script/range_checks.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8011af14",
+      "size": 2320
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a6000",
+      "size": 80
+    }
+  ],
+  "functions": [
+    {
+      "name": "DoCheckObjectsInsideRange__FP8BSObjectiiiiiPiT6",
+      "address": "0x8011af14",
+      "size": 588,
+      "binding": 1
+    },
+    {
+      "name": "DoCheckObjectsOutsideRange__FP8BSObjectiiiiiPiT6",
+      "address": "0x8011b160",
+      "size": 584,
+      "binding": 1
+    },
+    {
+      "name": "DoCheckObjectsInsideAngularRange__FP8BSObjectiiiiiPiT6",
+      "address": "0x8011b3a8",
+      "size": 500,
+      "binding": 1
+    },
+    {
+      "name": "DoCheckObjectsOutsideAngularRange__FP8BSObjectiiiiiPiT6",
+      "address": "0x8011b59c",
+      "size": 648,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GetPosition__C13TriggerObjectR8CVector3": "0x80122c4c",
+    "sqrtf": "0x80270538",
+    "cosf": "0x80270840"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "bsbifunc.cpp",
+  "original_file_index": 1146
+}

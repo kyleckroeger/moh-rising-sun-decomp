@@ -8,8 +8,8 @@ without checking the GameCube instructions and symbols.
 
 ## Accepted scope
 
-416 fragments in `src/script/` reconstruct **682 functions and 116,180
-executable bytes**: all **33 opcode handlers** (5,596 bytes), ten message-registration and index
+The accepted fragments in `src/script/` include all **33 opcode handlers**
+(5,596 bytes), ten message-registration and index
 helpers (964 bytes), nine thread/message-delivery and group-filter routines (1,700
 bytes), event lookup (220 bytes), three music built-ins (372 bytes), all twelve named
 timer routines (1,960 bytes), a spatial query (196 bytes), six game-object
@@ -33,7 +33,10 @@ and queue-processing functions (1,832 bytes; [see below](#event-dispatch-and-que
 dispatch and event-mapping functions (1,064 bytes;
 [see below](#message-storage-dispatch-and-event-mapping)), and six message-send,
 system-update/shutdown and file-lifecycle functions (1,244 bytes;
-[see below](#message-send-filtering-and-system-coordination)).
+[see below](#message-send-filtering-and-system-coordination)), five
+[alarm functions](#alarm-registry) (1,996 bytes) and 24 more functions for
+[scheduled checks and gameplay messages](#scheduled-checks-and-gameplay-messages)
+(9,508 bytes).
 Their exact symbols, ranges and dependencies are in
 `config/GR8E69/script_*.json` and `config/GR8E69/bsgo_*.json`. Original file markers
 support the `bsmachin.cpp`,
@@ -401,12 +404,14 @@ The shared `ScriptBuiltins.h` view describes the 16-byte runtime table stride se
 in built-in dispatch and music wrappers. The function pointer is at zero. The music
 wrappers read signed halfwords at `+0x0c` to locate arguments and at `+0x0a` to adjust
 the stack after the call. The latter field is re-read after the music call, preserving
-the original dependency on current table state. Other fields remain unknown.
+the original dependency on current table state. The loader identifies a CRC at
+`+4` and swaps a further signed halfword at `+8` whose use is unknown.
 
 `PathfinderSetLevel`, `PathfinderEvent` and `PathfinderSetLatency` each forward their
 first integer argument to the corresponding `MUSIC_*` routine. The
 [sound controls batch](research/sound-controls.md) provides matching source for
-those routines and `MUSIC_Fade`. The table's initialization remains original context.
+those routines and `MUSIC_Fade`. See [table initialization](#scheduled-checks-and-gameplay-messages)
+for the CRC lookup.
 `PathfinderFadeVolume` has matching source in the [follow-up batch](#follow-up-wrappers-from-pr-31).
 Historical return-type spelling for ignored-return interfaces is not established
 by this reconstruction.
@@ -1058,10 +1063,10 @@ result order are written with their case groups in that order.
 | `script_sword_drawn` | `SwordDrawn` | `0x8011a76c` | 188 |
 | `script_has_pistol` | `HasPistol` | `0x8011a828` | 248 |
 | `script_ai_add_corpse_threat` | `AIAddCorpseThreat` | `0x8011a920` | 180 |
-| `script_get_weapon_info_helper` | `GetWeaponInfoHelper` | `0x8011b95c` | 48 |
-| `script_player_collision_id` | `GetCollisionIDFromScriptCollisionType` | `0x8011bbf8` | 60 |
-| `script_add_triggered_hint` | `AddTriggeredHint` | `0x8011bc34` | 168 |
-| `script_remove_triggered_hint` | `RemoveTriggeredHint` | `0x8011bcdc` | 244 |
+| `script_position_and_prompts` | `GetWeaponInfoHelper` | `0x8011b95c` | 48 |
+| `script_position_and_prompts` | `GetCollisionIDFromScriptCollisionType` | `0x8011bbf8` | 60 |
+| `script_position_and_prompts` | `AddTriggeredHint` | `0x8011bc34` | 168 |
+| `script_position_and_prompts` | `RemoveTriggeredHint` | `0x8011bcdc` | 244 |
 | `script_coop_attach` | `AttachPlayerToPropCoop2`, `AttachPlayerToPropCoop`, `AttachPlayerIDToPropCoop` and 5 more | `0x8011c678` | 408 |
 | `script_get_distance_between_players` | `GetDistanceBetweenPlayers` | `0x8011c810` | 76 |
 | `script_coop_players` | `SetParanoiaParameters`, `MPAddBotHealth`, `ForcePlayersApart` and 11 more | `0x8011c85c` | 712 |
@@ -1132,6 +1137,95 @@ Four earlier near-matches are now [maintained partial source](#maintained-partia
 `SetDefaultFogParams`, `GetSpeedRelativeToPlayer`, `MoveFromObjToObj` and
 `MechFollowPath` still have no registered source. All these bodies remain original
 context in the verified image.
+
+## Scheduled checks and gameplay messages
+
+Seven fragments under the `bsbifunc.cpp` marker add 24 exact functions.
+The groups below reflect the generated data layout and dependencies. Their
+boundaries are reconstruction choices. All use the shared ProDG 3.8.1 profile.
+
+| Unit (omit `script_`) | New functions | New code bytes |
+| --- | ---: | ---: |
+| `builtin_lifecycle` | 5 | 2,272 |
+| `target_checks` | 4 | 1,344 |
+| `range_checks` | 4 | 2,320 |
+| `position_and_prompts` | 5 | 1,700 |
+| `prompt_queue` | 2 | 256 |
+| `append_prompt` | 1 | 280 |
+| `sound_dispatch` | 3 | 1,336 |
+
+**Initialization.** `BSInitBIFuncs` loads resource type 1 and converts the
+version, checksum, count and record offset at +4 through +16. It first uses
+the offset to swap fields within each 16-byte record. Version 30 and checksum
+300704 are diagnostic checks. A mismatch prints warnings and continues. The
+loader then relocates the pointer in place and initializes every entry to
+`BSBifuncInvalid`. The first CRC match in the 583-entry `g_BIFCRCArray`
+overrides that fallback. The endian template supplies the name
+`BuiltInFunctionStruct_`. The header and record views only cover the observed
+accesses. The first header word and the final two record bytes remain opaque.
+
+The callback type comes from the `BSSchedule::Init` and `Reset` symbols.
+Eleven schedulers use nine distinct checks. Both secondary range schedulers
+reuse the primary callbacks. Target search uses 3 in co-op and 5 otherwise.
+Reset reloads the resource but skips table conversion and registration.
+Initialization allocates the popup handler with `DWI_alloc` and placement new.
+Reset deletes an existing handler and uses ordinary new. Cleanup deletes
+without clearing the global. The scheduler objects and CRC array retain their
+original storage.
+
+**Boundaries.** A lost target unregisters the distance callback and triggers
+event 67. With a valid target, equality at either squared limit fires the
+callback. For ordered inputs the object-to-object inside and outside range
+callbacks both exclude equality. They prefer scene positions and can fall
+back to trigger positions. On success they return the truncated distance
+and clear the delay. Target check mode 1 tests XY distance only. Modes 2
+and 3 invert their visibility queries, while mode 5 uses the positive result.
+For angular tests with Z disabled, the inside callback normalizes the
+displacement before dropping Z. The outside callback flattens both vectors
+before normalizing. For a forward vector (1, 0, 0), displacement (3, 0, 4)
+and angle 45 degrees, both checks return false.
+
+**Messages.** The contiguous group starting at `DoPositionCheck` preserves
+the float and `Typewriter` literal placement. Its 2,220 bytes include 520
+previously accepted bytes for the weapon query, player collision ID and two
+triggered hint wrappers. Those four entries have a single owner. `DisplayHint`
+cycles through the active IDs, uses string 273 with an empty list and sends
+the alias event. The multiplayer weapon prompt table returns -1 for unmapped IDs.
+
+Message IDs wrap from 255 to zero. Solo messages use viewport zero.
+The prompt ring has 20 slots of 80 bytes, and hints have eight such slots.
+`appendMessageToPrompt` includes the separating space in a copied chunk.
+When the next word does not fit on a partly used line it can advance the ring
+without consuming text. A word too long even for an empty line can stall
+this loop indefinitely. The reconstruction preserves the input assumptions.
+
+**Sound events.** The three dispatch functions construct the event class
+selected by the first word. Types 8 and 15 use the same vocal class. Types
+7 and 14 have layout entries but no dispatch. Unknown types leave the
+layout outputs untouched. Sending selects a scene-node or fixed-position
+emitter. The script caller assumes a recognized layout and a valid position
+when needed. Actions 0 and 1 send and convert a zero result to -1. Actions
+2 and 3 require a positive handle. Action 4 skips scaling and returns -12.
+
+Four more functions remain comparison-only. The first three differ in
+register allocation and instruction order around the display and wrapping
+loops. The explicit read-only sections map the observed horizontal position
+and duration constants. All generated data is verified. The sound wrapper
+also differs in its argument loads and stack layout. Its comparison includes
+the three linked dispatchers as exact context. The results below come from
+`python3 tools/comparisons.py`.
+
+| Function | Target bytes | Compiled bytes | Objdiff similarity |
+| --- | ---: | ---: | ---: |
+| `displayPromptBuffer` | 592 | 592 | 96.378380% |
+| `BIFunc_DisplayPrompt` | 924 | 912 | 91.363640% |
+| `DisplayHintText` | 796 | 784 | 91.944725% |
+| `BIFunc_AEMSEvent` | 540 | 552 | 91.681480% |
+
+`tests/test_scheduled_scripts.py` runs bounded original and native PowerPC
+cases for distance, lost targets, angular checks, ID and slot rollover,
+wrapping, display order and sound actions. Scene access, presentation,
+math and sound calls use stubs. These tests do not boot the game.
 
 ## Maintained partial built-ins
 
