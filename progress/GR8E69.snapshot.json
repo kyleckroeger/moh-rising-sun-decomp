@@ -2594,6 +2594,7 @@
       "src/sound/ScheduleCommit.cpp": "b8988b993764ecadf75eabe47a658f59967a0a48957c93184e49ae03d4f69b05",
       "src/sound/ScheduleFind.cpp": "14dc619e66857219b68440c2fdd996c9da3108837008b6768c4d0a212c801a96",
       "src/sound/ScheduleInsert.cpp": "4e93c9d0f82a85ac520f73aaf7fbe7ef1774c8066e65ad9012591059cb97ecdd",
+      "src/sound/ScheduleLifetime.cpp": "0f080029988a2a3a03c151ad510739518c08702592888198ec663130a9761d62",
       "src/sound/ScheduleRemove.cpp": "dbf8ab58853d1334d1e5e360d6e55143bd15415da5b79c5bfe9e10b4412c132f",
       "src/sound/ScheduleStop.cpp": "c4090e1973d88d36fe4cf3937b254e78659ec8919c33033effe5c85c1a310bb8",
       "src/sound/ScheduleUpdate.cpp": "09e4df12e9d226818cafaacf54f4d3d4f0ee3e711eb37113bb3fccb21a64c687",
@@ -2612,6 +2613,10 @@
       "src/sound/SoundBankPlay.cpp": "b8400bfd93e4005ac23bd9bcde7d677e3bcfd8dfab4ac663d49304a82de40434",
       "src/sound/SoundBankStatus.cpp": "c6488fcb70ea68c96d3d6ad30910e7d50dbf222057b17594daa7bf1d67224183",
       "src/sound/SoundBusTable.cpp": "3b0a4137a1b3612be1be36d04b538fd11df1bbb5158d657d884b5ad260c395a7",
+      "src/sound/SoundBussActive.cpp": "5f744c88aff303180ac7b76535a92f4ecee57143ab4de0f066ca1a7868c6f714",
+      "src/sound/SoundBussInactive.cpp": "058095e96814be89845a3012ca168593721be4bc1db53e562ac250d07febd792",
+      "src/sound/SoundBussLifetime.cpp": "28e970b50645e06657159b451c692d2b57a74173a4369596d751a423a3809626",
+      "src/sound/SoundBussStorage.cpp": "e5135d4221a32f8ff527cd6090f5ae773a470a6f1a2c70ef76c637ec91c6512d",
       "src/sound/SoundClose.cpp": "f0c64cf741cd5107eab1a637280b564f5b7a4774e654e1459436dc043f51c402",
       "src/sound/SoundEmitterDefaults.cpp": "9b2f1bc76e225f518b10fe98d65508a2164fad1c64f6c8e02882e52a1db55731",
       "src/sound/SoundEntryAttach.cpp": "5b46030d32137c72d37b4586003262637f9c69c91676415af1da256da585730e",
@@ -2628,13 +2633,18 @@
       "src/sound/SoundLevel.cpp": "a24691309aa3a14ebb41bc2c074a261060a2a989a28db61922bdff1742a47309",
       "src/sound/SoundLoadLevel.cpp": "ae694e9c5273765e9230d192bb8c5aa5dd90de9ecd837c128a747b32b0c9e1cb",
       "src/sound/SoundManColumns.cpp": "27beed6348174430c0ae5a8068905e27c69738b945093a64c7c4fc6ed18ce502",
+      "src/sound/SoundManEntries.cpp": "663dfbf202bd6bded7f4412695b7989eca457b41754cc4dd67ed5389bade3854",
+      "src/sound/SoundManGain.cpp": "be988b7a23a209a0c0fd3b3d786d16bb16ad6926e921d1fdc68281f63db682fe",
       "src/sound/SoundManLevel.cpp": "353d2034fbbfc6a5952275b693946ceef2811999c75d3173144d0a52ad170780",
+      "src/sound/SoundManMultSettings.cpp": "dd206be6f843dac43910cde6d4a90142022f563a0664e13394b7a3e201100ed4",
       "src/sound/SoundManRemove.cpp": "88530cececf6aed1179fc0d144f1d69c92574008e85b7918dbd80aeefd2df2fb",
+      "src/sound/SoundManService.cpp": "48d58e4c11190f3ee7858fa5a2a0b10a3ea591f83d2b2e1c71bec1a0ea825d59",
       "src/sound/SoundManStreams.cpp": "1a11e343df5411e418197897721cdb7c44305d199ad9e0e8e7fed8ae5ef4d538",
       "src/sound/SoundManUbr.cpp": "12b76a7c297b9dc64cb871942819376b560bae4e1168d77267b3fd2c5a97f127",
       "src/sound/SoundManVerify.cpp": "08bb61921fe96392e5beb3afa184d3ba3a1a3be0cb4c8f68915820e434933030",
       "src/sound/SoundPause.cpp": "78fab5e4ac3b301f8de29a928fd956da2eea46d4f2c6eda2ecf620d2ecc60e36",
-      "src/sound/SoundPoolEntries.cpp": "ad57791090a9be57dfec6e65729ddcc8c0ce95c0b75f17b8a023a3beee2b4139",
+      "src/sound/SoundPoolEntries.cpp": "ca146085e4f6ac51d95d4144658487d77f1e9cbc5de4cc43dda8f25c49f58364",
+      "src/sound/SoundPoolLifetime.cpp": "b5ed850f3dd2e6c4ca891941ecba100f6d2d4fff911e31f5d86f6fff8cf0fd29",
       "src/sound/SoundPreload.cpp": "cebb8e7510d85cc03572d4e56f1ab51ce20c05acbafc215c1581d15ca4ea922e",
       "src/sound/SoundRestart.cpp": "630ac15b6e76b39fcb48b19b82907d1d9ef89cf26760588712cdb81bb3b0153b",
       "src/sound/SoundScheduleAdd.cpp": "772e16f060d741540a73db66bdc608e2c755c9e980a7fbd0d71a3d49a9fce65b",
@@ -3391,7 +3401,7 @@
       "include/game/DecalManager.h": "5a18b79867117e2dd0b2347aa4c15da9b452016a761e049f5d561ec07255d86b",
       "include/game/DestructorQueue.h": "434ec17ba96007c8368db0dc62c9454d1650bc2c4d5615a13aad40969412bda8",
       "include/game/DrawContext.h": "646a671aa97643c9e91809cc0ca1980de395bd2895d9111035b5b8b03d1581f5",
-      "include/game/DwiContainers.h": "96c0cd232fe50f3e6cd5b47321618b10e05381d3aee38d876d666e856da5b2e5",
+      "include/game/DwiContainers.h": "d3eb4a0338028863283637a5ad57b892825ca73b2b641c31e9f96f7d5e20693c",
       "include/game/DwiList.h": "36c804904dee7ea8bf6a831ddbb33535f70ffb8d414a69f8878b0391162cba54",
       "include/game/EAGLAnim/AnimAllocation.h": "8e2480f7003eca4c8a99d7bc1189b4f00ee9e31bacd9192d6b1bb0bfbc2b38f8",
       "include/game/EAGLAnim/AnimBank.h": "14b3ec8dfbe177f59e5bf43534577f4b132e2ec9b553ffdce0337aaea044584b",
@@ -3602,7 +3612,7 @@
       "include/game/SoundAmbience.h": "432eaad1c1320dbc69a5e2ccf5f347feb488d851bdc5250558c418d05d8906a4",
       "include/game/SoundBuss.h": "b2d5c0603da4c5c4f2bbfe43201ab9e99b2d38120e6ba18bf381e7a4b49b9ad1",
       "include/game/SoundControls.h": "bd516ddbf1065be9392aa365e35a817bac950db3d39c275dd6dd66794c5f519c",
-      "include/game/SoundEntryPool.h": "3766b906852ceb49985a2e376f46077c2e739f8dc17ca0f16a47b60b79eb0d59",
+      "include/game/SoundEntryPool.h": "0fef7790ecd8c743e69655a797526456db9512532a6fd7eeb8149ed45a17ba25",
       "include/game/SoundEntryStream.h": "7da70cb2a5bcb394670d4dd92061a8fff020ee8cd57a2b43a6543aad17040df4",
       "include/game/SoundEventCopy.h": "d45cea0e51719b5cb8370e52658b45f2aa962582ab3ee6812058e2c6096b54d8",
       "include/game/SoundEventDispatch.h": "64683ed4af62ecf44849f7fbd33bc0ed4fdda8b9df68cbfd7c0244554009c965",
@@ -3610,12 +3620,12 @@
       "include/game/SoundEventLists.h": "7fea8b6158da7deaf95d29012769cb4a4df3e2d9d4789765ca91094222002cda",
       "include/game/SoundEvents.h": "4629db1f4ef4a2822c8e58ce02287352f2dff2080497cd18702d53152f0c27f2",
       "include/game/SoundGlobals.h": "be08f90b5b8ee0e8e3fe92bf1c71045c7d375fd4804420fa9b805f178cf1dfe5",
-      "include/game/SoundManager.h": "7be69e03b6904406ba37a7f95a95299a98380b7d33652025dda97b21e83776bc",
+      "include/game/SoundManager.h": "7fc62972aaf62ffa22a82f6afbc45af44034fe74405660f57570a980e57b072c",
       "include/game/SoundMixerView.h": "787617bfe14ec7a736949ac46528a91cfe30e6899acd0a9e811d83bf9364059c",
       "include/game/SoundPacket.h": "0825e710c014515034d2e463e2e18adc495c412bb46b669f9e18f2bf00b188fa",
       "include/game/SoundParameterInit.h": "3fce605f26ecbc19e6bef43e9879377ad54a33370961ca13d88f17acf7c4e08f",
       "include/game/SoundPlayOptions.h": "270f5edef5fadf459bd2a9cb074a56226fa6bfde36e98d08a858e8a68c1d5ad8",
-      "include/game/SoundQueue.h": "fb4a4d7b0f06e87459449aafd0d53522668feec6a775a055853fb7a487383af1",
+      "include/game/SoundQueue.h": "cdf0e41097360b555e21488eb927ac5c79356c00da65a6576c0f02e6a602353f",
       "include/game/Sphere.h": "4fb7f91c288e5b711e495765718b14847cbb478030509f25cbb7defcbc4a182f",
       "include/game/StaticMesh.h": "8f91c14d08b123dc7bee9bef599788735b5ec88a60834b0a4b02a1fc6edace2b",
       "include/game/StringCRC.h": "3940d0af2ade9e671b10c5bb1ef12705a7322101b231aae92cfd2aab4a07fa31",
@@ -4496,6 +4506,7 @@
       "config/GR8E69/comparisons/sound_spktplay_create.json": "d4572b090ef825f157ea9fb1c24178538feff177465830dead1c3eef265ff78a",
       "config/GR8E69/comparisons/sound_spktplay_start.json": "079c5f646418fe9e93b819fab36bb12d5ca9480d12c7a8af65107ed3f57bdaed",
       "config/GR8E69/comparisons/sound_stream_fade.json": "7cb4054b727e80d65edf0e7edb01a9eb6fdc1594f820213174c5474eba177938",
+      "config/GR8E69/comparisons/soundman_entries.json": "da9f8ce846eb5a4423c16366580cd5334fc93604cdbc8b761a8fe0f394981a92",
       "config/GR8E69/comparisons/sphere_visibility.json": "2293c09db6d2ed5ef7b02055a6ae53de114dc74a2e9d1c26c35e5ae332c2367e",
       "config/GR8E69/comparisons/thrown_bullet_commit.json": "5fbd1600a50b8e5e43e5b699dab2b0a975a23afe9beb36ce13c250c837f27e66",
       "config/GR8E69/comparisons/toilet_find.json": "4897eeebb4dce8304865cd2d6b43fefea83716efc0ce0dfbbbaef4c2788b4368",
@@ -4503,7 +4514,7 @@
       "config/GR8E69/comparisons/toilet_find_value.json": "06555063d93d01c8ed9d1190ea86826b06397bb4b3917aa0616512cf68e38798",
       "config/GR8E69/comparisons/toilet_init_repository.json": "5bc629b9128c67002d0ebd266c3a38878f1f166f0b4c92793829294fb2b6b821",
       "config/GR8E69/comparisons/triangle_nearest.json": "1db65edb247e6e751b7dbe2d2e1d1945077ce757d9eaf20f4c8353f3b1eb8c51",
-      "config/GR8E69/comparisons.json": "bcd9254f2c7fdc19506d4f430620d26a21381e883c1d0f9715bd2784e11e0de7",
+      "config/GR8E69/comparisons.json": "2ff8ffea321fc393448f2c827276cf3d900bae55192cf44dfca044bf5d400c87",
       "config/GR8E69/compartment_draw_enabled.json": "730b38a0998449f373a9662e21aca81719a2c97d3343655dd4bdbf108cf66b4e",
       "config/GR8E69/compartment_init.json": "c81d407c5a80e7637234adc8c653bb20d536159d7c6b2a164ec1cc43f40f1a7c",
       "config/GR8E69/compartment_instance_loaders.json": "823865f150f0812ae043dcb98a095dea11de008524e96be32931e73f394fa31c",
@@ -5641,7 +5652,7 @@
       "config/GR8E69/popup_message_dtor.json": "ad615c2d02ccd9d8fdee2dcbab40f5598d04222fc26509841431b89f6c5c011b",
       "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
       "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
-      "config/GR8E69/project.json": "8164deb8df56a91709bf52d8ab3abf50d4bd3e4d585b05beaaa83e25df67cc30",
+      "config/GR8E69/project.json": "0728dbb158dff675508f9998814d37e39a461ff8065514a58f545bb5685a03d7",
       "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
       "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
       "config/GR8E69/projectile_collision_id.json": "f5218fa896d09cc78c143f20c86bf74f21af1c0b47093737d74acd284b8c5bf5",
@@ -5888,6 +5899,7 @@
       "config/GR8E69/schedule_busses.json": "02405e3baa8995e1dfb427686914d75d89bc21a75d655fbdd0970739f3f0caf6",
       "config/GR8E69/schedule_collect.json": "61f902c7f202cde3da6520dc448c732df51e4773005f324e736ee2f04a638dfe",
       "config/GR8E69/schedule_find.json": "20f77658b32ed5ac36b1fff1d229103c6a14da474ae990d6336f3fbb26792aa0",
+      "config/GR8E69/schedule_lifetime.json": "54c30e42fe8c4cf3bb8919c98ae456dcbcb4bdc9b59af96b7b6c453ef12c6d19",
       "config/GR8E69/schedule_stop.json": "d767920bf85401e3867b1f90261c83cfa81092315a5e0c37e0a0afef08c3e683",
       "config/GR8E69/screen_init.json": "d9813c5c9815481620914964960023e486d08e4364511abf12d855b7b45653d7",
       "config/GR8E69/screen_setclear.json": "46ca774bdf8c70194dfa53edd839b09e577e801b883c59a087e566db19f006ed",
@@ -6398,6 +6410,7 @@
       "config/GR8E69/sound_pathx_play.json": "1cf4bfcf6e774c0f5b93f778781ffa4f3d7a14e4e2dd15cf24c9fb79938641b3",
       "config/GR8E69/sound_pathx_service.json": "6ab9f2ba5d6686741d110e061197394d3a2f42b537bbae2cb4b33b7ed170883f",
       "config/GR8E69/sound_pool_entries.json": "d40f0ffaa656ba0f5a8ee7843757955736791daf710f3b2e917fc01fe7f3dad4",
+      "config/GR8E69/sound_pool_lifetime.json": "02e8c64a59dc31f4ec584a605bd3b4740790e2453c2cd19ccb22188a42af5ad3",
       "config/GR8E69/sound_s3dlow.json": "1f9ad59f9c8a9b129ce2e95b8a7dfc226c38a3702dbafcb351c3bbbbbacb9cff",
       "config/GR8E69/sound_salloc.json": "2a86c89a7138e4ff589cb1b06099af98789c9d1bfe5574b6fb70c5493afe2f38",
       "config/GR8E69/sound_salloc_alloc.json": "4ca698f63fbf884617f1a75387489dd4db0b80c81b27ddaea13b7d0492d3a18e",
@@ -6571,12 +6584,19 @@
       "config/GR8E69/soundbuss_clock.json": "b616c3c4074c5ba3b326ec22b5bcf06657831a2a6409eaa57bdec4b694ceaa6a",
       "config/GR8E69/soundbuss_ctor.json": "173e8e7b3eb07d68467e27ae7222e8451a8df680cfee269559dbf007c6f1905f",
       "config/GR8E69/soundbuss_freelist.json": "61f61c1495b34e363f45da017b091f7b7d85141eed8ec4a207d0dc48d0671e57",
+      "config/GR8E69/soundbussman_active.json": "20132ae20c968c5568b5c138f0058c97dd735227c83dca5e41418f01d07ea38e",
       "config/GR8E69/soundbussman_apply.json": "8d814c785a39b27623924e22b48368f0ba7bcccd0025af4ab8ff296a1dd09f8b",
+      "config/GR8E69/soundbussman_inactive.json": "b87883094f784360c52521eb0a0c05f80783106aea64fcc332d457045da780fa",
+      "config/GR8E69/soundbussman_lifetime.json": "71c35c026d6d75e3349c8cbe00635d66dd3b6fb2f47ed4015fe73668fdf24a53",
       "config/GR8E69/soundbussman_retrofit.json": "e39493f8921cd3209630df244711ae25fe75b007ef3dd7aa85dff089d7db585f",
+      "config/GR8E69/soundbussman_storage.json": "eedb4b0c363395bd4bff36c641793a24f267c6f3b2c3ef681c674b6a9a1d72ec",
       "config/GR8E69/soundbussman_update.json": "0cd78ec29bb748d5f0ecac8c40e48a0e7bffb9992e54684ee44fde6a29a064eb",
       "config/GR8E69/soundman_columns.json": "ba2d83d1783513f2213003a4d3c4dcf896845a132b3338973f8108995aefa8bc",
       "config/GR8E69/soundman_ctor.json": "76baa1a3b42f8f4b4a49e166abcee80251dcbc8b182706e658ee6d08bc1c4db4",
+      "config/GR8E69/soundman_mult.json": "e5471f25e4902a593d199de79bfb2cbc24f8626ceb2d4f513a0db9f29198e070",
       "config/GR8E69/soundman_remove.json": "7b6c899b19eb8b454821d9a6e6b55c09cea3248ffc397502a6bb8db3fa129192",
+      "config/GR8E69/soundman_service.json": "5c1c92f466c051ffced0d03fd3ac300c4b0f8d1c5ac443370261913e6d0fa9f8",
+      "config/GR8E69/soundman_sfx.json": "5a20b307e148dac27cedb5c77413b2fbd6a0e83770d042dad2d9c065f06af917",
       "config/GR8E69/soundman_streams.json": "2352060654136a3bb6381def0426e659b099a41facd0d4c7070460835db90bcd",
       "config/GR8E69/soundman_ubr.json": "e2f16541d4e117fa243e221ebe46e6adcc6a2904e2f62bbd6bf139e169e79ed7",
       "config/GR8E69/soundman_verify.json": "5fe460b299184e160a33d2a39d88a0c4f4f74b1c554fc9826a3fc8d3ee1ed9bd",
@@ -14302,6 +14322,30 @@
         "target_object_sha256": "2de0ce647b42b6fba7e06e05df9a70e00809644afb356eccf76b44e712e245cf",
         "diff_object_sha256": "5b419cd642ed895529242e48018e7a41ea2b86bea04e85f5d68f1cad9970c4b8",
         "diff_sha256": "5af3242e99f48737aa3b95cd889fbd433ace6bc16ad673fb7af15c641b512bc9"
+      },
+      {
+        "id": "compare_soundman_entries",
+        "functions": [
+          {
+            "name": "GetSoundEntries__9cSoundManR14SoundEntryPoolUi",
+            "address": "0x8015d204",
+            "size": 844,
+            "binding": 1,
+            "compiled_address": "0x8015d204",
+            "compiled_size": 844,
+            "target_sha256": "f351f956c6aaa8e915f5dc67bd090b054e9b9879e329863d364f81df50f18563",
+            "compiled_sha256": "2dce63a1a5ad95d8d12ede3e7eedd84bbbf92193aefb58620b471133453dcc52",
+            "differing_bytes": 12,
+            "status": "partial",
+            "objdiff_percent": 99.78673,
+            "fuzzy_match_percent": 99.78673
+          }
+        ],
+        "object_sha256": "c9c027b511e3194eb20b3df5a616ebca14c2599dc33f4cea049990a4d4b3636d",
+        "linked_sha256": "80425f340add5023b04fbdef5f6f19469147adecb79d87b77559f46aa877f1ba",
+        "target_object_sha256": "4c8772fba966e374770a2fc30371be6ae9bfc94118876208a903f7f9f9d08ba0",
+        "diff_object_sha256": "297de582b6941f9f6d21026ce92f783ea5c6b47e415ce6f1f469eaeed207a9e9",
+        "diff_sha256": "d7bc15bf6ba26dace2adb865b542aa4a611a2583eb847de7294847e53735aacd"
       }
     ]
   },
@@ -14311,14 +14355,14 @@
   "dol_sha1": "6abed07aefb9be8cb2cd3c4e0fa53a1fde8db04d",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1447460,
+    "matching_code_bytes": 1459312,
     "total_executable_code_bytes": 2492032,
-    "percent": 58.08352380707792,
+    "percent": 58.55911962607222,
     "categories": {
-      "reconstructed_game": 1051112,
+      "reconstructed_game": 1062964,
       "restored_library": 396348
     },
-    "matching_functions": 7652
+    "matching_functions": 7668
   },
   "input_sha256": {
     "config/GR8E69/AX.json": "24ff5b9f21cad950ae286f1789b084b0c66a95faa490b40bcf692a96c0f4328b",
@@ -15034,6 +15078,7 @@
     "config/GR8E69/comparisons/sound_spktplay_create.json": "d4572b090ef825f157ea9fb1c24178538feff177465830dead1c3eef265ff78a",
     "config/GR8E69/comparisons/sound_spktplay_start.json": "079c5f646418fe9e93b819fab36bb12d5ca9480d12c7a8af65107ed3f57bdaed",
     "config/GR8E69/comparisons/sound_stream_fade.json": "7cb4054b727e80d65edf0e7edb01a9eb6fdc1594f820213174c5474eba177938",
+    "config/GR8E69/comparisons/soundman_entries.json": "da9f8ce846eb5a4423c16366580cd5334fc93604cdbc8b761a8fe0f394981a92",
     "config/GR8E69/comparisons/sphere_visibility.json": "2293c09db6d2ed5ef7b02055a6ae53de114dc74a2e9d1c26c35e5ae332c2367e",
     "config/GR8E69/comparisons/thrown_bullet_commit.json": "5fbd1600a50b8e5e43e5b699dab2b0a975a23afe9beb36ce13c250c837f27e66",
     "config/GR8E69/comparisons/toilet_find.json": "4897eeebb4dce8304865cd2d6b43fefea83716efc0ce0dfbbbaef4c2788b4368",
@@ -15041,7 +15086,7 @@
     "config/GR8E69/comparisons/toilet_find_value.json": "06555063d93d01c8ed9d1190ea86826b06397bb4b3917aa0616512cf68e38798",
     "config/GR8E69/comparisons/toilet_init_repository.json": "5bc629b9128c67002d0ebd266c3a38878f1f166f0b4c92793829294fb2b6b821",
     "config/GR8E69/comparisons/triangle_nearest.json": "1db65edb247e6e751b7dbe2d2e1d1945077ce757d9eaf20f4c8353f3b1eb8c51",
-    "config/GR8E69/comparisons.json": "bcd9254f2c7fdc19506d4f430620d26a21381e883c1d0f9715bd2784e11e0de7",
+    "config/GR8E69/comparisons.json": "2ff8ffea321fc393448f2c827276cf3d900bae55192cf44dfca044bf5d400c87",
     "config/GR8E69/compartment_draw_enabled.json": "730b38a0998449f373a9662e21aca81719a2c97d3343655dd4bdbf108cf66b4e",
     "config/GR8E69/compartment_init.json": "c81d407c5a80e7637234adc8c653bb20d536159d7c6b2a164ec1cc43f40f1a7c",
     "config/GR8E69/compartment_instance_loaders.json": "823865f150f0812ae043dcb98a095dea11de008524e96be32931e73f394fa31c",
@@ -16179,7 +16224,7 @@
     "config/GR8E69/popup_message_dtor.json": "ad615c2d02ccd9d8fdee2dcbab40f5598d04222fc26509841431b89f6c5c011b",
     "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
     "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
-    "config/GR8E69/project.json": "8164deb8df56a91709bf52d8ab3abf50d4bd3e4d585b05beaaa83e25df67cc30",
+    "config/GR8E69/project.json": "0728dbb158dff675508f9998814d37e39a461ff8065514a58f545bb5685a03d7",
     "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
     "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
     "config/GR8E69/projectile_collision_id.json": "f5218fa896d09cc78c143f20c86bf74f21af1c0b47093737d74acd284b8c5bf5",
@@ -16426,6 +16471,7 @@
     "config/GR8E69/schedule_busses.json": "02405e3baa8995e1dfb427686914d75d89bc21a75d655fbdd0970739f3f0caf6",
     "config/GR8E69/schedule_collect.json": "61f902c7f202cde3da6520dc448c732df51e4773005f324e736ee2f04a638dfe",
     "config/GR8E69/schedule_find.json": "20f77658b32ed5ac36b1fff1d229103c6a14da474ae990d6336f3fbb26792aa0",
+    "config/GR8E69/schedule_lifetime.json": "54c30e42fe8c4cf3bb8919c98ae456dcbcb4bdc9b59af96b7b6c453ef12c6d19",
     "config/GR8E69/schedule_stop.json": "d767920bf85401e3867b1f90261c83cfa81092315a5e0c37e0a0afef08c3e683",
     "config/GR8E69/screen_init.json": "d9813c5c9815481620914964960023e486d08e4364511abf12d855b7b45653d7",
     "config/GR8E69/screen_setclear.json": "46ca774bdf8c70194dfa53edd839b09e577e801b883c59a087e566db19f006ed",
@@ -16936,6 +16982,7 @@
     "config/GR8E69/sound_pathx_play.json": "1cf4bfcf6e774c0f5b93f778781ffa4f3d7a14e4e2dd15cf24c9fb79938641b3",
     "config/GR8E69/sound_pathx_service.json": "6ab9f2ba5d6686741d110e061197394d3a2f42b537bbae2cb4b33b7ed170883f",
     "config/GR8E69/sound_pool_entries.json": "d40f0ffaa656ba0f5a8ee7843757955736791daf710f3b2e917fc01fe7f3dad4",
+    "config/GR8E69/sound_pool_lifetime.json": "02e8c64a59dc31f4ec584a605bd3b4740790e2453c2cd19ccb22188a42af5ad3",
     "config/GR8E69/sound_s3dlow.json": "1f9ad59f9c8a9b129ce2e95b8a7dfc226c38a3702dbafcb351c3bbbbbacb9cff",
     "config/GR8E69/sound_salloc.json": "2a86c89a7138e4ff589cb1b06099af98789c9d1bfe5574b6fb70c5493afe2f38",
     "config/GR8E69/sound_salloc_alloc.json": "4ca698f63fbf884617f1a75387489dd4db0b80c81b27ddaea13b7d0492d3a18e",
@@ -17109,12 +17156,19 @@
     "config/GR8E69/soundbuss_clock.json": "b616c3c4074c5ba3b326ec22b5bcf06657831a2a6409eaa57bdec4b694ceaa6a",
     "config/GR8E69/soundbuss_ctor.json": "173e8e7b3eb07d68467e27ae7222e8451a8df680cfee269559dbf007c6f1905f",
     "config/GR8E69/soundbuss_freelist.json": "61f61c1495b34e363f45da017b091f7b7d85141eed8ec4a207d0dc48d0671e57",
+    "config/GR8E69/soundbussman_active.json": "20132ae20c968c5568b5c138f0058c97dd735227c83dca5e41418f01d07ea38e",
     "config/GR8E69/soundbussman_apply.json": "8d814c785a39b27623924e22b48368f0ba7bcccd0025af4ab8ff296a1dd09f8b",
+    "config/GR8E69/soundbussman_inactive.json": "b87883094f784360c52521eb0a0c05f80783106aea64fcc332d457045da780fa",
+    "config/GR8E69/soundbussman_lifetime.json": "71c35c026d6d75e3349c8cbe00635d66dd3b6fb2f47ed4015fe73668fdf24a53",
     "config/GR8E69/soundbussman_retrofit.json": "e39493f8921cd3209630df244711ae25fe75b007ef3dd7aa85dff089d7db585f",
+    "config/GR8E69/soundbussman_storage.json": "eedb4b0c363395bd4bff36c641793a24f267c6f3b2c3ef681c674b6a9a1d72ec",
     "config/GR8E69/soundbussman_update.json": "0cd78ec29bb748d5f0ecac8c40e48a0e7bffb9992e54684ee44fde6a29a064eb",
     "config/GR8E69/soundman_columns.json": "ba2d83d1783513f2213003a4d3c4dcf896845a132b3338973f8108995aefa8bc",
     "config/GR8E69/soundman_ctor.json": "76baa1a3b42f8f4b4a49e166abcee80251dcbc8b182706e658ee6d08bc1c4db4",
+    "config/GR8E69/soundman_mult.json": "e5471f25e4902a593d199de79bfb2cbc24f8626ceb2d4f513a0db9f29198e070",
     "config/GR8E69/soundman_remove.json": "7b6c899b19eb8b454821d9a6e6b55c09cea3248ffc397502a6bb8db3fa129192",
+    "config/GR8E69/soundman_service.json": "5c1c92f466c051ffced0d03fd3ac300c4b0f8d1c5ac443370261913e6d0fa9f8",
+    "config/GR8E69/soundman_sfx.json": "5a20b307e148dac27cedb5c77413b2fbd6a0e83770d042dad2d9c065f06af917",
     "config/GR8E69/soundman_streams.json": "2352060654136a3bb6381def0426e659b099a41facd0d4c7070460835db90bcd",
     "config/GR8E69/soundman_ubr.json": "e2f16541d4e117fa243e221ebe46e6adcc6a2904e2f62bbd6bf139e169e79ed7",
     "config/GR8E69/soundman_verify.json": "5fe460b299184e160a33d2a39d88a0c4f4f74b1c554fc9826a3fc8d3ee1ed9bd",
@@ -17660,7 +17714,7 @@
     "include/game/DecalManager.h": "5a18b79867117e2dd0b2347aa4c15da9b452016a761e049f5d561ec07255d86b",
     "include/game/DestructorQueue.h": "434ec17ba96007c8368db0dc62c9454d1650bc2c4d5615a13aad40969412bda8",
     "include/game/DrawContext.h": "646a671aa97643c9e91809cc0ca1980de395bd2895d9111035b5b8b03d1581f5",
-    "include/game/DwiContainers.h": "96c0cd232fe50f3e6cd5b47321618b10e05381d3aee38d876d666e856da5b2e5",
+    "include/game/DwiContainers.h": "d3eb4a0338028863283637a5ad57b892825ca73b2b641c31e9f96f7d5e20693c",
     "include/game/DwiList.h": "36c804904dee7ea8bf6a831ddbb33535f70ffb8d414a69f8878b0391162cba54",
     "include/game/EAGLAnim/AnimAllocation.h": "8e2480f7003eca4c8a99d7bc1189b4f00ee9e31bacd9192d6b1bb0bfbc2b38f8",
     "include/game/EAGLAnim/AnimBank.h": "14b3ec8dfbe177f59e5bf43534577f4b132e2ec9b553ffdce0337aaea044584b",
@@ -17871,7 +17925,7 @@
     "include/game/SoundAmbience.h": "432eaad1c1320dbc69a5e2ccf5f347feb488d851bdc5250558c418d05d8906a4",
     "include/game/SoundBuss.h": "b2d5c0603da4c5c4f2bbfe43201ab9e99b2d38120e6ba18bf381e7a4b49b9ad1",
     "include/game/SoundControls.h": "bd516ddbf1065be9392aa365e35a817bac950db3d39c275dd6dd66794c5f519c",
-    "include/game/SoundEntryPool.h": "3766b906852ceb49985a2e376f46077c2e739f8dc17ca0f16a47b60b79eb0d59",
+    "include/game/SoundEntryPool.h": "0fef7790ecd8c743e69655a797526456db9512532a6fd7eeb8149ed45a17ba25",
     "include/game/SoundEntryStream.h": "7da70cb2a5bcb394670d4dd92061a8fff020ee8cd57a2b43a6543aad17040df4",
     "include/game/SoundEventCopy.h": "d45cea0e51719b5cb8370e52658b45f2aa962582ab3ee6812058e2c6096b54d8",
     "include/game/SoundEventDispatch.h": "64683ed4af62ecf44849f7fbd33bc0ed4fdda8b9df68cbfd7c0244554009c965",
@@ -17879,12 +17933,12 @@
     "include/game/SoundEventLists.h": "7fea8b6158da7deaf95d29012769cb4a4df3e2d9d4789765ca91094222002cda",
     "include/game/SoundEvents.h": "4629db1f4ef4a2822c8e58ce02287352f2dff2080497cd18702d53152f0c27f2",
     "include/game/SoundGlobals.h": "be08f90b5b8ee0e8e3fe92bf1c71045c7d375fd4804420fa9b805f178cf1dfe5",
-    "include/game/SoundManager.h": "7be69e03b6904406ba37a7f95a95299a98380b7d33652025dda97b21e83776bc",
+    "include/game/SoundManager.h": "7fc62972aaf62ffa22a82f6afbc45af44034fe74405660f57570a980e57b072c",
     "include/game/SoundMixerView.h": "787617bfe14ec7a736949ac46528a91cfe30e6899acd0a9e811d83bf9364059c",
     "include/game/SoundPacket.h": "0825e710c014515034d2e463e2e18adc495c412bb46b669f9e18f2bf00b188fa",
     "include/game/SoundParameterInit.h": "3fce605f26ecbc19e6bef43e9879377ad54a33370961ca13d88f17acf7c4e08f",
     "include/game/SoundPlayOptions.h": "270f5edef5fadf459bd2a9cb074a56226fa6bfde36e98d08a858e8a68c1d5ad8",
-    "include/game/SoundQueue.h": "fb4a4d7b0f06e87459449aafd0d53522668feec6a775a055853fb7a487383af1",
+    "include/game/SoundQueue.h": "cdf0e41097360b555e21488eb927ac5c79356c00da65a6576c0f02e6a602353f",
     "include/game/Sphere.h": "4fb7f91c288e5b711e495765718b14847cbb478030509f25cbb7defcbc4a182f",
     "include/game/StaticMesh.h": "8f91c14d08b123dc7bee9bef599788735b5ec88a60834b0a4b02a1fc6edace2b",
     "include/game/StringCRC.h": "3940d0af2ade9e671b10c5bb1ef12705a7322101b231aae92cfd2aab4a07fa31",
@@ -20642,6 +20696,7 @@
     "src/sound/ScheduleCommit.cpp": "b8988b993764ecadf75eabe47a658f59967a0a48957c93184e49ae03d4f69b05",
     "src/sound/ScheduleFind.cpp": "14dc619e66857219b68440c2fdd996c9da3108837008b6768c4d0a212c801a96",
     "src/sound/ScheduleInsert.cpp": "4e93c9d0f82a85ac520f73aaf7fbe7ef1774c8066e65ad9012591059cb97ecdd",
+    "src/sound/ScheduleLifetime.cpp": "0f080029988a2a3a03c151ad510739518c08702592888198ec663130a9761d62",
     "src/sound/ScheduleRemove.cpp": "dbf8ab58853d1334d1e5e360d6e55143bd15415da5b79c5bfe9e10b4412c132f",
     "src/sound/ScheduleStop.cpp": "c4090e1973d88d36fe4cf3937b254e78659ec8919c33033effe5c85c1a310bb8",
     "src/sound/ScheduleUpdate.cpp": "09e4df12e9d226818cafaacf54f4d3d4f0ee3e711eb37113bb3fccb21a64c687",
@@ -20660,6 +20715,10 @@
     "src/sound/SoundBankPlay.cpp": "b8400bfd93e4005ac23bd9bcde7d677e3bcfd8dfab4ac663d49304a82de40434",
     "src/sound/SoundBankStatus.cpp": "c6488fcb70ea68c96d3d6ad30910e7d50dbf222057b17594daa7bf1d67224183",
     "src/sound/SoundBusTable.cpp": "3b0a4137a1b3612be1be36d04b538fd11df1bbb5158d657d884b5ad260c395a7",
+    "src/sound/SoundBussActive.cpp": "5f744c88aff303180ac7b76535a92f4ecee57143ab4de0f066ca1a7868c6f714",
+    "src/sound/SoundBussInactive.cpp": "058095e96814be89845a3012ca168593721be4bc1db53e562ac250d07febd792",
+    "src/sound/SoundBussLifetime.cpp": "28e970b50645e06657159b451c692d2b57a74173a4369596d751a423a3809626",
+    "src/sound/SoundBussStorage.cpp": "e5135d4221a32f8ff527cd6090f5ae773a470a6f1a2c70ef76c637ec91c6512d",
     "src/sound/SoundClose.cpp": "f0c64cf741cd5107eab1a637280b564f5b7a4774e654e1459436dc043f51c402",
     "src/sound/SoundEmitterDefaults.cpp": "9b2f1bc76e225f518b10fe98d65508a2164fad1c64f6c8e02882e52a1db55731",
     "src/sound/SoundEntryAttach.cpp": "5b46030d32137c72d37b4586003262637f9c69c91676415af1da256da585730e",
@@ -20676,13 +20735,18 @@
     "src/sound/SoundLevel.cpp": "a24691309aa3a14ebb41bc2c074a261060a2a989a28db61922bdff1742a47309",
     "src/sound/SoundLoadLevel.cpp": "ae694e9c5273765e9230d192bb8c5aa5dd90de9ecd837c128a747b32b0c9e1cb",
     "src/sound/SoundManColumns.cpp": "27beed6348174430c0ae5a8068905e27c69738b945093a64c7c4fc6ed18ce502",
+    "src/sound/SoundManEntries.cpp": "663dfbf202bd6bded7f4412695b7989eca457b41754cc4dd67ed5389bade3854",
+    "src/sound/SoundManGain.cpp": "be988b7a23a209a0c0fd3b3d786d16bb16ad6926e921d1fdc68281f63db682fe",
     "src/sound/SoundManLevel.cpp": "353d2034fbbfc6a5952275b693946ceef2811999c75d3173144d0a52ad170780",
+    "src/sound/SoundManMultSettings.cpp": "dd206be6f843dac43910cde6d4a90142022f563a0664e13394b7a3e201100ed4",
     "src/sound/SoundManRemove.cpp": "88530cececf6aed1179fc0d144f1d69c92574008e85b7918dbd80aeefd2df2fb",
+    "src/sound/SoundManService.cpp": "48d58e4c11190f3ee7858fa5a2a0b10a3ea591f83d2b2e1c71bec1a0ea825d59",
     "src/sound/SoundManStreams.cpp": "1a11e343df5411e418197897721cdb7c44305d199ad9e0e8e7fed8ae5ef4d538",
     "src/sound/SoundManUbr.cpp": "12b76a7c297b9dc64cb871942819376b560bae4e1168d77267b3fd2c5a97f127",
     "src/sound/SoundManVerify.cpp": "08bb61921fe96392e5beb3afa184d3ba3a1a3be0cb4c8f68915820e434933030",
     "src/sound/SoundPause.cpp": "78fab5e4ac3b301f8de29a928fd956da2eea46d4f2c6eda2ecf620d2ecc60e36",
-    "src/sound/SoundPoolEntries.cpp": "ad57791090a9be57dfec6e65729ddcc8c0ce95c0b75f17b8a023a3beee2b4139",
+    "src/sound/SoundPoolEntries.cpp": "ca146085e4f6ac51d95d4144658487d77f1e9cbc5de4cc43dda8f25c49f58364",
+    "src/sound/SoundPoolLifetime.cpp": "b5ed850f3dd2e6c4ca891941ecba100f6d2d4fff911e31f5d86f6fff8cf0fd29",
     "src/sound/SoundPreload.cpp": "cebb8e7510d85cc03572d4e56f1ab51ce20c05acbafc215c1581d15ca4ea922e",
     "src/sound/SoundRestart.cpp": "630ac15b6e76b39fcb48b19b82907d1d9ef89cf26760588712cdb81bb3b0153b",
     "src/sound/SoundScheduleAdd.cpp": "772e16f060d741540a73db66bdc608e2c755c9e980a7fbd0d71a3d49a9fce65b",
@@ -76813,6 +76877,168 @@
       "discarded_functions": [],
       "object_sha256": "8a27850a0786ad69a4261605843788e58a3156329b1d5001f1cd2cbcc76dc867",
       "linked_sha256": "fe42b2b39a1b721f46db4d90975230df84f69f7a6875ebdb7bd097f20a0b312c"
+    },
+    {
+      "id": "soundbussman_lifetime",
+      "category": "reconstructed_game",
+      "functions": 3,
+      "code_bytes": 3560,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "dafe2d2867c42bcfac0e63acd97a6d7a241e564d35cfa2dce44e08666bb1ed79",
+      "linked_sha256": "852ec716c487bfbcd627ac2655862c4861bccd1fac0ec6ee393bdd5b37b894a2"
+    },
+    {
+      "id": "schedule_lifetime",
+      "category": "reconstructed_game",
+      "functions": 3,
+      "code_bytes": 3272,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "7a7e593930d232669a88c58a2e3dda9deb3d5de8fe01df3ab7b7c529aae870a6",
+      "linked_sha256": "8cb129a71a4210e8ec4c35442b9b19b2f7d3c3afc9122209acd7be7250a91d17"
+    },
+    {
+      "id": "soundbussman_active",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 272,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "4e9a534c0071e2a60e680344da87427cb02bd90c0b217d7614084be8219f1c90",
+      "linked_sha256": "af17d40286b360a4b9a7f7a803fa2e8b188b6ce96697f436a83c39616be08ffd"
+    },
+    {
+      "id": "soundbussman_inactive",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 164,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "0003ac57ad9929da1c4a464d1c9e2eef44f17b03aea890d482eae97dffe58408",
+      "linked_sha256": "c3b9b1790368fd2a76119cb73bac8064c113973c84ee12bee41e9af43942f365"
+    },
+    {
+      "id": "soundbussman_storage",
+      "category": "reconstructed_game",
+      "functions": 2,
+      "code_bytes": 140,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "11837b25dbb00c0723075ca7463279e84b5c67944fe72f621307f9ab29c7e533",
+      "linked_sha256": "a3db8ac30ae49cc477b724d901a65c7726f98750f429c4bd8ad60e106cf9566d"
+    },
+    {
+      "id": "soundman_service",
+      "category": "reconstructed_game",
+      "functions": 2,
+      "code_bytes": 2052,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "e4e005a1ccf01f34f47acd6ad8ba1eb028279732b56cbd6222ce6cad191942a3",
+      "linked_sha256": "ac30aaa061ec1bea2315658303e3a9b24488d603cda9a641ec50457350d886d6"
+    },
+    {
+      "id": "soundman_sfx",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 992,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "d1cb24f47149882688af361877109da89ed10e9dcd6c557014a0a55859b83ca6",
+      "linked_sha256": "6c372d3b5838faed312e3d0637b9b8b69f53e65c2ef8d2424dffc2250e19cc4e"
+    },
+    {
+      "id": "sound_pool_lifetime",
+      "category": "reconstructed_game",
+      "functions": 2,
+      "code_bytes": 960,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "83921f5173ea2fd97cb7ee95f0333a115bb2772b8744f57b9f930eee092c870d",
+      "linked_sha256": "bbe68dcfce51b0ae03b9ff55cf3371c008ce558294eaecb15cc737dc64986bb5"
+    },
+    {
+      "id": "soundman_mult",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 440,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "8dc49bd950a08dc31106a7072111e381e904fcb43399298c43488771d8bd4250",
+      "linked_sha256": "47d1f5bc69342898b7fff41dd77bac3ac9a65763ddc61b444cf8c23c965a7cec"
     }
   ],
   "code_map": {
@@ -86471,27 +86697,6 @@
         "file_name": "soundschedule.cpp",
         "ranges": [
           {
-            "address": "0x801595bc",
-            "size": 280,
-            "kind": "function",
-            "name": "__13SoundSchedule",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x801596d4",
-            "size": 2224,
-            "kind": "function",
-            "name": "Init__13SoundSchedule",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x80159f84",
-            "size": 768,
-            "kind": "function",
-            "name": "Shutdown__13SoundSchedule",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
             "address": "0x8015a6d4",
             "size": 300,
             "kind": "function",
@@ -86599,13 +86804,6 @@
             "evidence": "adjacent-compiler-markers"
           },
           {
-            "address": "0x8015cbe0",
-            "size": 992,
-            "kind": "function",
-            "name": "SetSfxVol__9cSoundManf",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
             "address": "0x8015cfc0",
             "size": 140,
             "kind": "function",
@@ -86613,31 +86811,10 @@
             "evidence": "adjacent-compiler-markers"
           },
           {
-            "address": "0x8015d04c",
-            "size": 440,
-            "kind": "function",
-            "name": "GetMultSettings__9cSoundManPUcRiN22",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
             "address": "0x8015d204",
             "size": 844,
             "kind": "function",
             "name": "GetSoundEntries__9cSoundManR14SoundEntryPoolUi",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x8015d8fc",
-            "size": 952,
-            "kind": "function",
-            "name": "ServiceStreams__9cSoundMan",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x8015dcb4",
-            "size": 1100,
-            "kind": "function",
-            "name": "PauseBankSounds__9cSoundManb",
             "evidence": "adjacent-compiler-markers"
           }
         ],
@@ -86691,38 +86868,10 @@
         "file_name": "cSoundBussMan.cpp",
         "ranges": [
           {
-            "address": "0x8015e82c",
-            "size": 104,
-            "kind": "function",
-            "name": "__13cSoundBussMan",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x8015e894",
-            "size": 3116,
-            "kind": "function",
-            "name": "Init__13cSoundBussMan",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x8015f4c0",
-            "size": 340,
-            "kind": "function",
-            "name": "Shutdown__13cSoundBussMan",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
             "address": "0x8015f7f0",
             "size": 108,
             "kind": "function",
             "name": "ActivateBuss__13cSoundBussManUi",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x8015f8f4",
-            "size": 164,
-            "kind": "function",
-            "name": "AddInactiveRetroFit__13cSoundBussManP10cSoundBuss",
             "evidence": "adjacent-compiler-markers"
           },
           {
@@ -86731,27 +86880,6 @@
             "kind": "function",
             "name": "ApplyInactiveBusses__13cSoundBussManP10SoundEntry",
             "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x8015fa50",
-            "size": 272,
-            "kind": "function",
-            "name": "AddActiveBusses__13cSoundBussManP10cSoundBuss",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x8015fbf0",
-            "size": 96,
-            "kind": "function",
-            "name": "__static_initialization_and_destruction_0",
-            "evidence": "local-file-symbol"
-          },
-          {
-            "address": "0x8015fc50",
-            "size": 44,
-            "kind": "function",
-            "name": "_GLOBAL_.I.g_pFreeBussList",
-            "evidence": "local-file-symbol"
           }
         ],
         "marker_interval": [
@@ -86937,25 +87065,6 @@
         "marker_interval": [
           "0x80167b90",
           "0x80168360"
-        ]
-      },
-      {
-        "name": "Unknown file/.text @ 80168360",
-        "ranges": [
-          {
-            "address": "0x80168360",
-            "size": 784,
-            "kind": "function",
-            "name": "__14SoundEntryPool",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80168670",
-            "size": 176,
-            "kind": "function",
-            "name": "_._14SoundEntryPool",
-            "evidence": "unknown-file"
-          }
         ]
       },
       {

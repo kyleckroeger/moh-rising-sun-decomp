@@ -2872,7 +2872,16 @@
     "moh_vehicle_entries.json",
     "moh_vehicle_oneshot.json",
     "moh_vehicle_notify.json",
-    "moh_aivocal_send.json"
+    "moh_aivocal_send.json",
+    "soundbussman_lifetime.json",
+    "schedule_lifetime.json",
+    "soundbussman_active.json",
+    "soundbussman_inactive.json",
+    "soundbussman_storage.json",
+    "soundman_service.json",
+    "soundman_sfx.json",
+    "sound_pool_lifetime.json",
+    "soundman_mult.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

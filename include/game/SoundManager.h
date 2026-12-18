@@ -23,7 +23,9 @@ class cSoundBussMan {
     cSoundBuss *busses;                  // +8; singly linked through the buss's next.
     dwi::list<cSoundBuss *> inactive;    // +0xc; at most three retrofits.
     dwi::list<cSoundBuss *> active;      // +0x2c
-    static void InitSoundBussFreeList();
+    cSoundBussMan();
+    void Shutdown();
+    void InitSoundBussFreeList();
     void Init();
     void RetroFitNewSound(SoundEntry *);
     void Update(float);

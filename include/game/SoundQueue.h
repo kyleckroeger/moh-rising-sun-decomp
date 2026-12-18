@@ -29,4 +29,19 @@ template <class T> inline dwi::list_iter<T> EraseSoundCopy(dwi::list<T> &list, d
     --list.count;
     return dwi::list_iter<T>(next);
 }
+
+template <class T> static inline void ResetSoundList(dwi::list<T> &list) {
+    typedef dwi::list<T> List;
+    list.~List();
+    List *storage = &list;
+    // Preserve the placement-new guard after the old list releases its pool.
+    if (storage)
+        new (storage) List;
+}
+
+class cSoundBuss;
+static inline void RemoveOldestBussIfFull(dwi::list<cSoundBuss *> &list) {
+    if (list.count == 3)
+        list.pop_front();
+}
 #endif

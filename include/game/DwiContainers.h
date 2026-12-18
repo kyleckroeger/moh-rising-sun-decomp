@@ -154,6 +154,18 @@ template <class T> class list {
         return iterator(n);
     }
     void push_back(const T &value) { insert(end(), value); }
+    void pop_back() { erase(head.prev); }
+    void pop_front() { erase(begin()); }
+    void resize(int size, const T &value = T()) {
+        if (size > count) {
+            reserve(size);
+            while (count != size)
+                push_back(value);
+        } else {
+            while (count != size)
+                pop_back();
+        }
+    }
     iterator erase(iterator position) {
         list_node<T> *prev = position.node->prev;
         list_node<T> *next = position.node->next;

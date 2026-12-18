@@ -1,0 +1,45 @@
+{
+  "id": "soundman_mult",
+  "source": "src/sound/SoundManMultSettings.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8015d04c",
+      "size": 440
+    }
+  ],
+  "functions": [
+    {
+      "name": "GetMultSettings__9cSoundManPUcRiN22",
+      "address": "0x8015d04c",
+      "size": 440,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__10SoundEntry": "0x8015b098",
+    "_vt.14SoundEntryBank": "0x802ea998",
+    "GetBankHandle__7BankManR14SoundEntryBank": "0x8015fe4c",
+    "_._10SoundEntry": "0x8015b1cc"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "SoundMan.cpp",
+  "original_file_index": 1414
+}
