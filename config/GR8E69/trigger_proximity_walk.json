@@ -1,0 +1,72 @@
+{
+  "id": "trigger_proximity_walk",
+  "source": "src/triggers/ProximityWalk.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80123bf8",
+      "size": 1120
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a6bf4",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "ForceUpdateProximityTriggerStatus__FP10BSGO_Basicb",
+      "address": "0x80123bf8",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "UpdateProximityTriggerState__FP10BSGO_BasicbN21",
+      "address": "0x80123c24",
+      "size": 364,
+      "binding": 1
+    },
+    {
+      "name": "CheckFullTree__FR8CVector3P14_ProximityDatabN22",
+      "address": "0x80123d90",
+      "size": 228,
+      "binding": 1
+    },
+    {
+      "name": "CheckLeafsTriggers__FPC12_PropBSPLeafRC8CVector3P14_ProximityDatabN23",
+      "address": "0x80123e74",
+      "size": 484,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "TriggerEnterAndLeaveMessages__FP10BSGO_Basicb": "0x80124058",
+    "g_pPBSPHead": "0x802c47c4",
+    "g_pTriggerObjects": "0x80326d68",
+    "g_pLightVolumes": "0x802c47c8",
+    "IsPointInLightVolume__FRC8CVector3PC14BPDLightVolume": "0x801252dc",
+    "GetNumProperties__16FlexPropDatabase": "0x80126190",
+    "g_pNumTriggers": "0x80326d64",
+    "GetPropertyByIndex__16FlexPropDatabaseiR8FlexProp": "0x801261ac",
+    "IsPointInFlexTrigger__FRC8CVector3P8FlexProp": "0x80124dc4",
+    "IsPointInTrigger__FRC8CVector3PC15MOH_core_Struct": "0x80124974"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "proxtrig.cpp",
+  "original_file_index": 1215
+}

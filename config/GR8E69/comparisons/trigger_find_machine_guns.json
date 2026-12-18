@@ -1,0 +1,46 @@
+{
+  "id": "compare_trigger_find_machine_guns",
+  "source": "src/triggers/FindMachineGuns.cpp",
+  "category": "reconstructed_game",
+  "profile_from": "trigger_closest_machine_gun.json",
+  "evidence": "docs/TriggerObject.md#proximity-triggers",
+  "strip_unused": false,
+  "comparison_functions": [
+    "FindAllMGPointsInBPDFile__Fv"
+  ],
+  "context_units": [],
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80121fac",
+      "size": 664
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a6668",
+      "size": 360
+    }
+  ],
+  "functions": [
+    {
+      "name": "FindAllMGPointsInBPDFile__Fv",
+      "address": "0x80121fac",
+      "size": 664,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_pNumTriggers": "0x80326d64",
+    "g_pTriggerObjects": "0x80326d68",
+    "g_pMGTriggerObject": "0x8032cb28",
+    "GetNativeBindingType__C13TriggerObject": "0x80122e9c",
+    "GetChildType__C13TriggerObject": "0x80122f98",
+    "GetStringCRC__FPCc": "0x801acb98",
+    "GetPosition__C13TriggerObjectR8CVector3": "0x80122c4c",
+    "DebugMsg__FPCce": "0x80279094"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "propdat.cpp",
+  "original_file_index": 1204
+}

@@ -16,8 +16,8 @@ for GameCube evidence, and no original files or dumps are included.
 | `endian_scalar` | Float and signed-int conversion wrappers | 2 | 64 |
 | `endian_short` | Signed-short conversion wrapper | 1 | 32 |
 | `bpd_light_volume` | `IsPointInLightVolume` | 1 | 116 |
-| `bpd_patch_all` | `PatchUpAllPropertyData` | 1 | 1,132 |
-| `bpd_patch_records` | `PatchUpCore`, three empty hooks and `PatchUpAnimLight` | 5 | 420 |
+| `bpd_property_setup` (top-level fixup) | `PatchUpAllPropertyData` | 1 | 1,132 |
+| `bpd_property_setup` (record fixups) | `PatchUpCore`, three empty hooks and `PatchUpAnimLight` | 5 | 420 |
 | `bpd_free_properties` | `FreePropertyMemory` | 1 | 124 |
 | `bpd_offset_pointer_table` | `offsetPtr<void *>` | 1 | 24 |
 | `bpd_offset_property_pointers` | `offsetPtr<void/unsigned long/float/PropPlane4/BPDLight>` | 5 | 120 |
@@ -28,6 +28,17 @@ for GameCube evidence, and no original files or dumps are included.
 | `endian_script_entries`, `endian_builtin_table` | Script pointers | 6 | 264 |
 | `bpd_navigation_pointers` | Three conversions and six relocations | 9 | 276 |
 | `offset_shape`, `offset_cdb` | Shape and collision database relocations | 8 | 192 |
+
+The `bpd_property_setup` unit in `src/bpd/property_setup.cpp` compiles 14
+contiguous functions from `0x801207dc` through `0x80121653`. Its 3,704
+executable bytes include the [fog reader and dispatcher](research/broad-source-sweep.md#frontline-reuse-and-property-readers),
+[loader](Paths.md), six fixups above, and five [trigger functions](TriggerObject.md).
+Only the fog reader adds new coverage. Its conversion constants occupy the
+first 12 bytes of the 56-byte pool at `0x802a6510`. They are followed immediately
+by `"Unknown property type\n"` and then `"BuddyLeadCheckpoint"` at `0x802a6534`.
+Compiling the group together reproduces the complete pool without overlapping
+sections. The loader's trigger count now uses the unsigned declaration already
+used by the trigger loops.
 
 The conversion block lies between the `propdat.cpp` and `proxtrig.cpp` compiler
 markers. The point test lies between the `proxtrig.cpp` and `flexprop.cpp` markers;

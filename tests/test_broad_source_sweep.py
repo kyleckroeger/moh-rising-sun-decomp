@@ -184,7 +184,7 @@ class ExactSweepTests(unittest.TestCase):
         cls.readers = sorted((ROOT / "config/GR8E69").glob("property_read_*.json"))
         require(
             *(native(p.stem) for p in cls.readers),
-            native("property_dispatch"),
+            native("bpd_property_setup"),
             native("card_device_update"),
             native("card_device_queries")
         )
@@ -193,7 +193,7 @@ class ExactSweepTests(unittest.TestCase):
         rng = random.Random(0x47523845)
         records = [bytes([v]) * 192 for v in (0, 0x7F, 0x80, 0xFF)]
         records += [bytes(rng.randrange(256) for _ in range(192)) for _ in range(4)]
-        for manifest in self.readers:
+        for manifest in self.readers + [ROOT / "config/GR8E69/bpd_property_setup.json"]:
             unit = json.loads(manifest.read_text())
             name = unit["functions"][0]["name"]
             runners = (Run(), Run(native(unit["id"])))
@@ -209,7 +209,7 @@ class ExactSweepTests(unittest.TestCase):
                     self.assertEqual(bytes(r.u.mem_read(OBJ, len(record))), record)
 
     def test_property_dispatch_type_ids(self):
-        for runner in (Run(), Run(native("property_dispatch"))):
+        for runner in (Run(), Run(native("bpd_property_setup"))):
             for name in ppc.symbols:
                 if name.startswith("_LoadPropertyData__"):
                     runner.at(

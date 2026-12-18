@@ -265,6 +265,10 @@
     "comparisons/ai_BotFindPickups.json",
     "comparisons/ai_BotEnemyInfo.json",
     "comparisons/ai_BotFieldOfView.json",
-    "comparisons/ai_BotAim.json"
+    "comparisons/ai_BotAim.json",
+    "comparisons/trigger_proximity_update.json",
+    "comparisons/trigger_proximity_volumes.json",
+    "comparisons/trigger_find_machine_guns.json",
+    "comparisons/bpd_patch_tree.json"
   ]
 }

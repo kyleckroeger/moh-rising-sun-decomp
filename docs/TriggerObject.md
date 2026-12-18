@@ -1,13 +1,14 @@
 # TriggerObject
 
-`src/triggers/` reconstructs 46 trigger-related functions (6,636 executable bytes)
+The project reconstructs 58 trigger-related functions (10,284 executable bytes)
 from the pinned GR8E69 executable. Claude Code assisted the initial 12-function,
 548-byte subset; Codex independently reconstructed and verified the 12-function,
 1,520-byte property-access extension and the 10-function, 2,300-byte legacy-field
 extension below. The transform and lifecycle extension adds five functions /
 716 bytes here and a 240-byte shared [FlexProp matrix getter](FlexProp.md#matrix-reconstruction).
 The startup-sizing, player-start and machine-gun-search extension adds another
-six functions / 1,004 bytes. The full trigger initializer now adds 548 bytes. Original field tables, property storage and generated
+six functions / 1,004 bytes. The full trigger initializer adds 548 bytes. The proximity
+walk and messaging functions add 3,648 bytes. Original field tables, property storage and generated
 research remain outside the source credit.
 
 ## Scoped view
@@ -47,14 +48,17 @@ stride in the original `g_pTriggerObjects` array and stores its legacy pointer a
 | `trigger_base_name` | `GetBaseName` | 156 |
 | `legacy_field_callbacks` | Five typed legacy-field readers | 1,060 |
 | `legacy_field_lookup` | Five `GetLegacyField<T>` instantiations | 1,240 |
-| `trigger_save_load` | `Save`, `Load` | 240 |
+| `bpd_property_setup` (save/load) | `Save`, `Load` | 240 |
 | `trigger_transform_queries` | `GetForward`, `GetMatrix` | 312 |
 | `trigger_rotation_matrix` | `GetRotationMatrix` | 164 |
-| `trigger_memory_usage` | `GetTriggerBSObjectMemUsage`, `GetTriggerScriptMemUsage` | 304 |
+| `bpd_property_setup` (memory sizing) | `GetTriggerBSObjectMemUsage`, `GetTriggerScriptMemUsage` | 304 |
 | `trigger_player_starts` | `FindPlayerStarts`, `APlayerStartExistsForSavePoint` | 372 |
 | `trigger_clear_machine_guns` | `ClearMGTriggerObjects` | 44 |
 | `trigger_closest_machine_gun` | `SearchForClosestMachineGun` | 284 |
-| `trigger_initialization` | `InitAllTriggers` | 548 |
+| `bpd_property_setup` (initialization) | `InitAllTriggers` | 548 |
+| `trigger_proximity_walk` | Forced and ordinary state updates, tree traversal, leaf filtering | 1,120 |
+| `trigger_proximity_messages` | Mask comparison, enter/leave and activation dispatch, compartment request | 2,296 |
+| `trigger_proximity_climbing` | Special-case entry and exit | 232 |
 
 Behavior read from the bodies:
 
@@ -461,11 +465,56 @@ property/class/event/light interfaces and a host-sized MemStack allocation
 operator exercise behavior, not target offsets, bitfield order or ABI. Those
 remain covered by the complete ProDG source build. No emulator test was run.
 
+## Proximity triggers
+
+Codex reconstructed twelve exact functions in the `proxtrig.cpp` symbol group.
+`Proximity.h` describes the fields accessed by these routines and the
+[tree fixups](Paths.md). Names for fields, flags and inline helpers are local.
+The layouts do not establish full allocations or an on-disc format.
+
+`UpdateProximityTriggerState` skips missing proximity data and scripts with a
+queue identity of `0xffffffff`. It reuses the previous leaf within inclusive XY
+bounds. Otherwise `CheckFullTree` starts at the root, compares Y then X on
+alternating levels, and sends equality to the lower child. Each leaf uses one
+mask bit per entry. `CheckLeafsTriggers` saves both generations of the mask
+and leaf pointer and returns the number of entries, including those filtered out.
+
+- Tag `0x8000` selects a light volume and `0x4000` selects a FlexProp. The low
+  14 bits index the corresponding entries. FlexProp lookup subtracts the
+  legacy trigger count. Light-only updates skip both other paths.
+- With an unchanged leaf, changed bits generate all enters before any leaves.
+  Across leaves the game walks the two sorted tag lists together, comparing
+  membership even when the bit position changes. Activation visits current bits.
+- FlexProp enter/leave events use 260/261 for other objects and 262/263 for
+  players. Activation uses 264. Legacy records carry separate counted lists
+  for each path. Only the low 16 bits of each message word are sent.
+- Type 5 with child value `0x2070a66d` toggles climbing. The player-only
+  property case `0x4d078f23` passes four signed compartment indices starting
+  at `+0x34` to `CWorldObject::Acquire`.
+
+The following comparison builds receive no exact or linked credit.
+
+| Function | objdiff | Remaining differences |
+| --- | ---: | --- |
+| `UpdateProximityTriggerStatus` | 97.68% | Initial player-loop comparison and register setup |
+| `IsPointInTrigger` (legacy record) | 93.69% | Float scheduling, comparisons and box projections |
+| `IsPointInFlexTrigger` | 98.10% | Cylinder comparisons and box temporaries |
+| `FindAllMGPointsInBPDFile` | 99.88% | Registers for the next index and trigger pointer |
+| `PatchUpPropBSPTreeNode` | 85.88% | Child pointer loads and relocation order in generated code |
+| `PatchUpPropBSPTreeLeaf` | 55.95% | Load and branch scheduling, including the empty-list paths |
+
+Both point tests handle spheres, cylinders and oriented boxes. Legacy dimensions
+are signed sixteenths. The legacy box reads X, Y and Z from `+0x2e`, `+0x32`
+and `+0x30` respectively. Machine-gun pairing compares the squared distance
+directly with 10 and preserves the original assumption that accepted pairs fit
+the 32-entry table.
+
 ## Verification
 
-ProDG 3.8.1 with `-O2 -G0 -fno-exceptions -fno-implicit-templates` reproduces every
-fragment. The complete rebuilt analysis image is identical, including every script
-unit that now sees the scoped view. A separate host build of `GetBaseName` passes
-six cases covering mixed separators, first-dot truncation, case preservation and
-empty input. That check does not execute the game; runtime/emulator behavior
-has not been tested.
+The full ProDG 3.8.1 build verifies the exact fragments and their data.
+`tests/test_proximity.py` compares the original and compiled PowerPC routines
+under Unicorn with stubbed dependencies. Cases include tree relocation, split
+ties, mask history, ordered messages, climbing, shape boundaries, gun selection
+and object lists. The fog reader also runs in the property field tests.
+The earlier host checks for `GetBaseName` cover six path cases. These checks
+do not establish behavior in a running game.

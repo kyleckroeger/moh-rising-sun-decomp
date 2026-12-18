@@ -1,6 +1,6 @@
 {
-  "id": "trigger_save_load",
-  "source": "src/triggers/TriggerSaveLoad.cpp",
+  "id": "trigger_proximity_climbing",
+  "source": "src/triggers/ProximityClimbing.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
@@ -18,29 +18,30 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x80121210",
-      "size": 240
+      "address": "0x80125350",
+      "size": 232
     }
   ],
   "functions": [
     {
-      "name": "Save__13TriggerObject",
-      "address": "0x80121210",
-      "size": 120,
+      "name": "TriggerSpecialCaseEnter__FP10BSGO_BasicUsb",
+      "address": "0x80125350",
+      "size": 116,
       "binding": 1
     },
     {
-      "name": "Load__13TriggerObject",
-      "address": "0x80121288",
-      "size": 120,
+      "name": "TriggerSpecialCaseExit__FP10BSGO_BasicUsb",
+      "address": "0x801253c4",
+      "size": 116,
       "binding": 1
     }
   ],
   "externals": {
-    "g_pNumTriggers": "0x80326d64",
     "g_pTriggerObjects": "0x80326d68",
-    "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90"
+    "SetClimbingState__13CPlayerObjectb": "0x800b4d7c"
   },
   "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "original_file": "proxtrig.cpp",
+  "original_file_index": 1215
 }
