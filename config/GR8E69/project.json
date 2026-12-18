@@ -2938,7 +2938,11 @@
     "ai_BotInitEdges.json",
     "ai_BotCheckEdges.json",
     "ai_BotCoverTeammate.json",
-    "ai_BotFindCover.json"
+    "ai_BotFindCover.json",
+    "audio_playback.json",
+    "audio_script_azimuth.json",
+    "audio_object_speed.json",
+    "audio_diagnostics.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

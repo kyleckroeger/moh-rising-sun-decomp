@@ -261,6 +261,7 @@
     "comparisons/ai_CoverpointCapabilities.json",
     "comparisons/ai_CoverPointDirection.json",
     "comparisons/ai_CoverPointPeek.json",
-    "comparisons/ai_CoverpointByType.json"
+    "comparisons/ai_CoverpointByType.json",
+    "comparisons/audio_azimuth_distance.json"
   ]
 }

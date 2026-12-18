@@ -1,0 +1,44 @@
+{
+  "id": "compare_audio_azimuth_distance",
+  "source": "src/sound/SoundAzimuthAndDistance.cpp",
+  "category": "reconstructed_game",
+  "profile_from": "audio_script_azimuth.json",
+  "evidence": "docs/Sound.md#gameplay-sound-dispatch",
+  "strip_unused": false,
+  "comparison_functions": [
+    "GetAzimuthAndDistance__FRC8CVector3PC13CPlayerObjectPUsT2"
+  ],
+  "context_units": [],
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8015709c",
+      "size": 516
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a9c98",
+      "size": 20
+    }
+  ],
+  "functions": [
+    {
+      "name": "GetAzimuthAndDistance__FRC8CVector3PC13CPlayerObjectPUsT2",
+      "address": "0x8015709c",
+      "size": 516,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_bDisableSound": "0x802c4de0",
+    "sqrtf": "0x80270538",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "FastInverse__7CMatrixRC7CMatrix": "0x8007b164",
+    "atan2f": "0x8026fa5c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "sound.cpp",
+  "original_file_index": 1378
+}

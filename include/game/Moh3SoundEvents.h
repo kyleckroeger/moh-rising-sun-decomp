@@ -66,6 +66,7 @@ struct AEMS_PROJIMPACTEVENT;
 class ProjImpactSoundEvent : public Moh3SoundEvent {
   public:
     int field_3c;
+    ProjImpactSoundEvent();
     ProjImpactSoundEvent(const AEMS_PROJIMPACTEVENT *);
     static void InitStaticData();
     static dwi::list<unsigned int> s_activeProjImpacts;
@@ -75,6 +76,7 @@ class ProjImpactSoundEvent : public Moh3SoundEvent {
 struct AEMS_OPCODESEVENT1;
 class OpCodesSoundEvent : public Moh3SoundEvent {
   public:
+    OpCodesSoundEvent();
     OpCodesSoundEvent(const AEMS_OPCODESEVENT1 *);
     virtual ~OpCodesSoundEvent() {}
     virtual int SendEvent();
@@ -96,6 +98,8 @@ class WhizBySoundEvent : public Moh3SoundEvent {
 struct AEMS_RELOADEVENT1;
 class ReloadSoundEvent : public Moh3SoundEvent {
   public:
+    int field_3c, field_40; // Both cleared by PlayReloadSound.
+    ReloadSoundEvent();
     ReloadSoundEvent(const AEMS_RELOADEVENT1 *);
     virtual ~ReloadSoundEvent() {}
     virtual int SendEvent();
