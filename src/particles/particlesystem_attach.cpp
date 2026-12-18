@@ -1,4 +1,5 @@
 // AI-assisted reconstruction from GR8E69. See docs/SceneNode.md.
+#include "CharacterSkeleton.h"
 #include "ParticleRecipe.h"
 #include "EffectAttachment.h"
 

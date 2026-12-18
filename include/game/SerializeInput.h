@@ -11,12 +11,12 @@ class Serialize_MemManager {
 
 namespace Serialize {
 class In : public Any {
+  public:
     typedef _STL::map<const void *, unsigned int, _STL::greater<const void *> > Ranges;
     char *base;
     unsigned int size;
-    Ranges *ranges; // +12, accessed by serialized and start but not set by the constructor.
+    Ranges *ranges; // +12, supplied by the caller for a single object graph.
 
-  public:
     In(char *, unsigned int);
     int serialized(const void *) const;
     virtual void serialize(void *, unsigned int, unsigned int);

@@ -10,7 +10,7 @@ namespace Serialize {
 // The stream base. Slot order and method names come from Serialize::In's table.
 class Any {
   public:
-    virtual ~Any();
+    virtual ~Any() {}
     virtual void serialize(void *data, unsigned int size, unsigned int count) = 0;
     virtual int serialize_ptr(void *pointer, void *data) = 0;
     virtual void start(void *data, unsigned int size, unsigned int align) = 0;

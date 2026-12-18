@@ -11,13 +11,25 @@ class MatrixBlend : public Task {
     void *operator new(unsigned int size);
     void operator delete(void *p, unsigned int size);
     struct SubTaskInfo {
-        float field_00, field_04;
+        float x, y;
         Resource::Pointer<Task> task;
     };
     static Pointer<MatrixBlend> Create(Pointer<State> &state, unsigned int substate, Task *parent, const char *rowName,
                                 const char *columnName, MatrixBlendOperator *op, int count, SubTaskInfo *tasks);
     MatrixBlend(Pointer<State> &state, unsigned int substate, Task *parent, const char *rowName, const char *columnName,
                 MatrixBlendOperator *op, int count, SubTaskInfo *tasks);
+    virtual ~MatrixBlend();
+    virtual int Busy();
+    virtual void EvalPose(float time, float *pose);
+    virtual void Dump(unsigned int depth);
+    void PerformBlend(float, float, float, float, float *);
+
+    MatrixBlendOperator *op; // +0x34
+    const char *rowName;
+    const char *columnName;
+    int first, second, third;
+    unsigned int count;      // +0x4c
+    SubTaskInfo tasks[7];    // +0x50
 };
 // A scratch pose taken from a small pool for the length of a blend.
 class PoseBuffer {

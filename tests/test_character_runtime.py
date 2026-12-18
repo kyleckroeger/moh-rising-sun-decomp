@@ -192,14 +192,232 @@ def evaluate(r, case):
     return r.trace, bytes(r.u.mem_read(BUF, 144))
 
 
-def initialize(r, _):
+def initialize(r, fill):
+    r.u.mem_write(OBJ, bytes([fill]) * 52)
     r.at("__builtin_new", lambda: r.tracecall("alloc", r.rr(3)) or END)
     r.wr(OBJ + 8, 0x12345678)
     r.call("__" + CHOREO + "P" + CHAR + "19ChoreographerClient", OBJ, DATA)
     assert r.rd(OBJ + 8) == 0x12345678 and r.rd(OBJ + 12) == DATA
+    assert r.u.mem_read(OBJ + 44, 1) == b"\0"
     assert r.rd(OBJ + 36) == END and r.rd(END + 8) == r.rd(END + 12) == END
     assert r.trace == [("alloc", 36)]
     return bytes(r.u.mem_read(OBJ, 52)), bytes(r.u.mem_read(END, 36))
+
+
+def state_load(r, case):
+    name, cached, found = case
+    r.string_stubs()
+    r.cstring(BUF, name)
+    r.wr(addr("g_mapStates") + 4, END)
+    if cached:
+        r.wr(END + 4, NODE)
+        r.wr(NODE + 16, BUF + 512)
+        r.cstring(BUF + 512, "idle")
+        r.wr(NODE + 32, DATA)
+    r.wr(DATA, 2)
+    r.wr(DATA + 36, 3)
+    r.at("__builtin_delete", lambda: None)
+    r.at("__builtin_new", lambda: VT + 1024)
+    r.at("strcasecmp", lambda: int(r.text(r.rr(3)).lower() != r.text(r.rr(4)).lower()))
+
+    def copy():
+        r.cstring(r.rr(3), r.text(r.rr(4))[:r.rr(5)])
+        return r.rr(3)
+
+    def append():
+        r.cstring(r.rr(3), r.text(r.rr(3)) + r.text(r.rr(4)))
+        return r.rr(3)
+
+    def load():
+        r.tracecall("load", r.text(r.rr(3)))
+        r.wr(r.rr(4), 1024)
+        return DATA if found else 0
+
+    def visit():
+        assert r.rr(4) == DATA and r.rr(5) == 52 and r.rr(6) == 4
+        r.tracecall("start", r.rd(r.rr(3) + 12) != 0)
+
+    def insert():
+        r.tracecall("insert", r.text(r.rd(r.rr(6))))
+        r.wr(r.rr(3), NODE)
+
+    r.at("strncpy", copy)
+    r.at("strcat", append)
+    r.at("TLT_LoadFileFromLevelBigFile__FPCcPi", load)
+    # The original STLport string and tree entry points are shared with other caches.
+    r.callback(0x8027e2bc, lambda: r.wr(r.rr(3), r.rr(4)))
+    r.callback(0x8027e344, lambda: r.wr(r.rr(3), r.rd(r.rr(4))))
+    r.callback(0x80280594, insert)
+    r.at("start__Q29Serialize2InPvUiUi", visit)
+    r.at("__ls__FRQ29Serialize3AnyR" + CHAR + "5State", lambda: r.tracecall("stream", r.rr(4)))
+    r.at("finish__Q29Serialize2InPv", lambda: r.tracecall("finish", r.rr(4)))
+    r.at("Init__" + CHAR + "5State", lambda: r.tracecall("init", r.rr(3)))
+    r.call("Load__" + CHAR + "5StatePCc", OBJ, BUF)
+    assert r.rd(OBJ) == (DATA if cached or found else 0)
+    expected = [] if cached else [("load", "Idle.aso")]
+    if found and not cached:
+        expected += [("start", True), ("stream", DATA), ("finish", DATA), ("init", DATA), ("insert", "Idle")]
+        assert r.rd(NODE + 32) == DATA
+    assert r.trace == expected
+    return r.trace, r.rd(DATA)
+
+
+def transition_time(r, time):
+    r.wr(OBJ + 44, DATA + 8)
+    r.wr(DATA + 4, VT)
+    r.wr(OBJ + 52, END, NODE)
+    r.wr(END, 2)
+    r.wr(NODE + 4, VT + 256)
+    r.wf(OBJ + 60, 0.5, 1.0)
+    r.slot(VT, 120, lambda: r.tracecall("promote", r.rd(r.rr(4)), r.rd(OBJ + 68)))
+    r.slot(VT + 256, 24, lambda: r.tracecall("evaluate", r.rr(4), r.rd(OBJ + 68)))
+    r.at("PerformBlend__" + CHAR + "10TransitionffPf",
+         lambda: r.tracecall("blend", r.fr(1), r.fr(2), r.rr(4)))
+    r.fw(1, time)
+    r.call("EvalPose__" + CHAR + "10TransitionfPf", OBJ, BUF)
+    if time == 0.25:
+        assert r.trace == [("blend", 0.375, time, BUF)]
+        assert r.rd(OBJ + 52) == END
+    else:
+        assert r.trace == [("evaluate", BUF, 1), ("promote", NODE, 0)]
+        assert r.rd(OBJ + 52) == 0 and r.rd(END) == 1
+    return r.trace, r.rf(OBJ + 60, 1)
+
+
+def joint_table(r, name):
+    r.string_stubs()
+    r.cstring(BUF, name)
+    r.wr(OBJ + 8, DATA)
+    r.wr(DATA + 8, VT)
+    r.wr(OBJ + 68, END)
+    r.wr(DATA + 64, 7)
+    r.wr(NODE + 32, -1)
+
+    def read_symbol():
+        assert r.rr(3) == VT and r.text(r.rr(4)) == "Bone"
+        if r.rd(r.rr(5)):
+            return 0
+        r.wr(r.rr(5), 1)
+        r.wr(r.rr(6), BUF)
+        return 1
+
+    def resolve():
+        assert r.rr(5) == BUF
+        r.wr(r.rr(6), DATA + 64)
+        return 1
+
+    def insert():
+        r.tracecall("insert", r.text(r.rd(r.rr(6))))
+        r.wr(r.rr(3), NODE)
+
+    r.callback(0x801eae88, read_symbol)
+    r.callback(0x801ea670, resolve)
+    r.callback(0x8027e2bc, lambda: r.wr(r.rr(3), r.rr(4)))
+    r.callback(0x8027e344, lambda: r.wr(r.rr(3), r.rd(r.rr(4))))
+    r.callback(0x8027efa0, insert)
+    r.at("__builtin_delete", lambda: None)
+    r.at("GatherBvExcludedJoints__" + CHAR + "12SkeletonData", lambda: r.tracecall("exclude"))
+    r.call("GatherJoints__" + CHAR + "12SkeletonData", OBJ)
+    assert r.rd(NODE + 32) == 7
+    assert r.trace == [("insert", name.split(".")[-1]), ("exclude",)]
+    return r.trace
+
+
+def blend(r, case):
+    linear, masked = case
+    choreo, client, skeleton, source, target, extra = (DATA + i * 256 for i in range(6))
+    r.wr(choreo + 4, VT)
+    r.wr(client, VT + 128)
+    r.wr(skeleton, END)
+    r.wr(END + 12, END + 256)
+    r.wr(END + 264, 3)
+    r.wr(NODE, 5)
+    r.at("Current__" + CHOREO, lambda: choreo)
+    r.slot(VT, 56, lambda: client)
+    r.slot(VT, 80, lambda: NODE if masked else 0)
+    r.slot(VT + 128, 16, lambda: skeleton)
+
+    def evaluate_task():
+        task, pose = r.rr(3), r.rr(4)
+        r.tracecall(task, pose, r.fr(1), r.rd(OBJ + 68))
+        if task == extra:
+            assert not pose
+            return
+        for i in range(3):
+            if task == source:
+                r.wf(pose + i * 48 + 16, 0, 0, 0, 1, 4, 8, 12)
+            else:
+                r.wf(pose + i * 48 + 16, 0, 0.6, 0, -0.8 if i else 0.8, 0, 0, 0)
+
+    for task in [source, target, extra]:
+        r.wr(task + 4, VT + 256)
+    r.slot(VT + 256, 24, evaluate_task)
+    r.at("sqrtf", r.sqrt)
+    r.at("Reparent__" + CHAR + "4TaskP" + CHAR + "4Task",
+         lambda: r.tracecall("reparent", r.rr(3), r.rr(4)))
+    if linear:
+        r.wr(OBJ + 56, 0, 1, 3)
+        r.wr(OBJ + 76, source)
+        r.wr(OBJ + 88, target)
+        r.wr(OBJ + 100, extra)
+    else:
+        r.wr(OBJ + 52, source, target)
+    r.fw(1, 0.25)
+    r.fw(2, 0.0625)
+    task_type = "11LinearBlend" if linear else "10Transition"
+    r.call("PerformBlend__" + CHAR + task_type + "ffPf", OBJ, BUF)
+    assert r.trace[0] == ((extra, 0, 0.0625, 0) if linear else ("reparent", source, OBJ))
+    assert r.trace[1:] == [(source, BUF, 0.0625, 0),
+                           (target, addr("TmpPoseBuffer"), 0.0625, int(not linear))]
+    assert r.rf(BUF + 32) == (1, 2, 3)
+    assert r.rf(BUF + 80) == ((4, 8, 12) if masked else (1, 2, 3))
+    assert r.rf(BUF + 128) == (1, 2, 3)
+    return r.trace, ppc.normalized(r.rf(BUF, 36))
+
+
+def change_state(r, case):
+    before, after, available = case
+    current, authored, source, target, intermediate, sequence, enter, leave = (
+        DATA + i * 256 for i in range(8))
+    for item in [current, authored, source, target, intermediate, sequence, enter, leave]:
+        r.wr(item, 8)
+    r.wr(OBJ + 16, current)
+    r.wr(OBJ + 48, before, source)
+    r.wr(target + 48, after)
+    r.wr(NODE + 4, VT)
+    r.at("Current__" + CHOREO, lambda: NODE)
+    r.slot(VT, 48, lambda: r.wr(r.rr(3), authored))
+    r.callback(0x80084d18, lambda: r.wr(r.rr(3), target))
+    r.callback(0x8008dd58, lambda: r.wr(r.rr(3), sequence))
+
+    def find():
+        r.tracecall("find", r.rr(5), r.rr(6), r.rr(7))
+        r.wr(r.rr(3), intermediate if available else 0)
+
+    def create():
+        r.tracecall("create", r.rr(4), r.rd(r.rr(5)), r.rd(r.rr(6)), r.fr(1))
+        r.wr(r.rr(3), enter if r.rd(r.rr(5)) == source else leave)
+
+    r.callback(0x800851ac, find)
+    r.callback(0x8008e71c, create)
+    r.callback(0x8008ddc0, lambda: r.tracecall("add", r.rr(3), r.rd(r.rr(4))))
+    r.callback(0x8008fac0, lambda: r.tracecall("reparent", r.rr(3), r.rr(4)))
+    r.fw(1, 0.125)
+    r.call("Set__" + CHAR + "13StateIteratorUif", OBJ, 4)
+    assert r.rd(OBJ + 20) == 4
+    lookup = before != after and 99 not in (before, after)
+    expected = [("find", sequence, before, after)] if lookup else []
+    if lookup and available:
+        expected += [("create", sequence, source, intermediate, 0.125),
+                     ("create", sequence, intermediate, target, 0.125),
+                     ("add", sequence, enter), ("add", sequence, leave),
+                     ("reparent", intermediate, enter)]
+        assert r.rd(OBJ + 52) == sequence
+    else:
+        expected += [("create", OBJ, source, target, 0.125)]
+        assert r.rd(OBJ + 52) == enter
+    assert expected == r.trace
+    return r.trace, [r.rd(DATA + i * 256) for i in range(8)]
 
 
 @unittest.skipUnless(ppc.Uc, "requires Unicorn")
@@ -244,8 +462,26 @@ class CharacterRuntime(unittest.TestCase):
         self.paired("ChoreoState", authored, [None, "", "idle"])
 
     def test_constructor(self):
-        self.paired("ChoreoInit", initialize, partial=True)
+        self.paired("ChoreoInit", initialize, [0, 0xa5])
 
     def test_eval(self):
         self.paired("ChoreoEval", evaluate, [(0, 0.125, 0), (1, 0.875, 1),
                                              (1, 0.5, 0.75), (0, 0.5, 0.25)], partial=True)
+
+    def test_state_files(self):
+        self.paired("StateLoad", state_load, [("Idle", False, False), ("path/Idle.aso", True, False),
+                                              ("alt\\Idle.xxx", False, True)])
+
+    def test_joint_names(self):
+        self.paired("SkeletonDataJoints", joint_table, ["hip", "model.root.knee", "last."])
+
+    def test_transition_time(self):
+        self.paired("TransitionPose", transition_time, [0.25, 0.4995, 0.5, 1.0])
+
+    def test_transition_paths(self):
+        self.paired("StateIteratorChange", change_state, [(1, 2, True), (1, 2, False), (1, 1, True),
+                                                         (1, 99, True), (99, 2, True)], partial=True)
+
+    def test_blend_order_and_mask(self):
+        self.paired("LinearBlendPose", blend, [(True, True), (True, False)], partial=True)
+        self.paired("TransitionBlend", blend, [(False, True), (False, False)], partial=True)

@@ -2,7 +2,6 @@
 #include "profile.h"
 #include "CharacterTasks.h"
 
-#if defined(DECOMP_COMPARE)
 namespace EALA {
 namespace Character {
 
@@ -11,4 +10,3 @@ Choreographer::Choreographer(ChoreographerClient *owner)
 
 } // namespace Character
 } // namespace EALA
-#endif

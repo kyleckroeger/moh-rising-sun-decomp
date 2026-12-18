@@ -2802,7 +2802,15 @@
     "ai_SequencePool.json",
     "ai_SentinelPool.json",
     "ai_TransitionPool.json",
-    "ai_TurnPool.json"
+    "ai_TurnPool.json",
+    "ai_ChoreoInit.json",
+    "ai_MatrixBlendTask.json",
+    "ai_MatrixBlendDump.json",
+    "ai_StateLoad.json",
+    "ai_TransitionPose.json",
+    "ai_SkeletonSkinning.json",
+    "ai_SkeletonDataLifetime.json",
+    "ai_SkeletonDataJoints.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

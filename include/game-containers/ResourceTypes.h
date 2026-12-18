@@ -81,7 +81,8 @@ class Choreographer : public Resource {
         unsigned int enabled; // Set and cleared by Enable and Disable.
         float weight;
     };
-    struct PartitionCompare {
+    struct PartitionCompare
+        : public _STL::binary_function<const Skeleton::Partition *, const Skeleton::Partition *, bool> {
         bool operator()(const Skeleton::Partition *a, const Skeleton::Partition *b) const {
             int av = 0;
             if (a)

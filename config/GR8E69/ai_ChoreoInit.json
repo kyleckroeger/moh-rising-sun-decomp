@@ -1,14 +1,23 @@
 {
-  "id": "compare_ai_ChoreoInit",
+  "id": "ai_ChoreoInit",
   "source": "src/eala/ChoreoInit.cpp",
   "category": "reconstructed_game",
-  "profile_from": "ai_ChoreoState.json",
-  "evidence": "docs/Animation.md#choreographer-comparisons",
-  "strip_unused": false,
-  "comparison_functions": [
-    "__Q34EALA9Character13ChoreographerPQ34EALA9Character19ChoreographerClient"
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
   ],
-  "context_units": [],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
   "sections": [
     {
       "name": ".text",

@@ -2,8 +2,8 @@
 #include "CharacterSkeleton.h"
 using namespace EALA::Character;
 bool SkeletonData::IsJointBvExcluded(int joint) {
-    for (int i = 0; i < excludedEnd - excludedBegin; i++) {
-        if (joint == excludedBegin[i])
+    for (int i = 0; i < excluded.end() - excluded.begin(); i++) {
+        if (joint == excluded[i])
             return true;
     }
     return false;

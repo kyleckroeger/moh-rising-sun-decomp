@@ -3,34 +3,51 @@
 // AI-assisted scoped view of EALA::Character::Skeleton; see docs/Animation.md. The first word is the
 // resource pointer the symbol Bind__...Pointer1Z...SkeletonData takes. Member names are inferred.
 #pragma interface
+#include "profile.h"
+#include <map>
+#include <string>
+#include <vector>
 #include "EAGLTransform.h"
 #include "EAGLAnim/AnimCore.h"
 #include "../game-containers/EALAResource.h"
-namespace _STL {
-template <class T> class allocator;
-template <class T> class char_traits;
-template <class C, class T, class A> class basic_string;
-}
-typedef _STL::basic_string<char, _STL::char_traits<char>, _STL::allocator<char> > CharacterString;
+typedef _STL::string CharacterString;
 namespace EAGL { class DynamicLoader; }
 namespace EAGLAnim {
 class Skeleton;
 }
 namespace EALA {
+class EAGLLoader : public Resource {
+  public:
+    static Pointer<EAGLLoader> LoadFromFile(const char *name, bool flag);
+    static Pointer<EAGLLoader> LoadFromMemory(void *data, unsigned int size, const char *name);
+    EAGL::DynamicLoader *dynamicLoader; // +8
+};
 namespace Character {
 class SkeletonData : public Resource {
   public:
     static Resource::Pointer<SkeletonData> Alloc(const char *);
-    // The loaded resource: its dynamic loader at +8. Inferred from GatherJoints.
-    struct LoadedFile {
-        unsigned char unknown_0[8];
-        EAGL::DynamicLoader *loader;
-    } *file;                      // +8
+    SkeletonData(const char *name);
+    virtual ~SkeletonData();
+    static void Shutdown();
+    Pointer<EAGLLoader> file;     // +8
     EAGLAnim::Skeleton *skeleton; // +12
     EAGLAnim::BoneMask mask;      // +16, copied to the whole-body partition on Bind.
-    unsigned char unknown_30[80 - 48];
-    int *excludedBegin; // +80; joints left out of the bounding volume, a vector's storage.
-    int *excludedEnd;   // +84
+    // The constructor leaves the two words untouched. Remapping supplies both.
+    struct AttachPoint {
+        AttachPoint() {}
+        int index;
+        int parent;
+    };
+    struct Compare : public _STL::binary_function<CharacterString, CharacterString, bool> {
+        bool operator()(const CharacterString &a, const CharacterString &b) const {
+            return a.compare(b) < 0;
+        }
+    };
+    typedef _STL::map<CharacterString, AttachPoint, Compare> AttachMap;
+    typedef _STL::map<CharacterString, int, Compare> JointMap;
+    AttachMap attachMap;        // +48
+    JointMap jointMap;          // +64
+    _STL::vector<int> excluded; // +80
     int GetBoneCount() const;
     int FindAttachPoint(const char *) const;
     void GatherAttachPoints();
@@ -94,6 +111,7 @@ class Skeleton {
         }
     }
 };
+typedef char SkeletonDataSizeCheck[sizeof(SkeletonData) == 96 ? 1 : -1];
 typedef char PartitionSizeCheck[sizeof(Skeleton::Partition) == 48 ? 1 : -1];
 typedef char SkeletonSizeCheck[sizeof(Skeleton) == 64 ? 1 : -1];
 }

@@ -16,6 +16,8 @@ struct RuntimeAllocDestructorEntry {
 };
 class DynamicLoader {
   public:
+    static const char BoneType[5];
+    static const char SkeletonType[9];
     static const char AnimBankType[]; // A symbol type name.
     struct Symbol {
         Symbol() : name(0), data(0) {}

@@ -240,6 +240,10 @@
     "comparisons/toilet_init_repository.json",
     "comparisons/toilet_find_value.json",
     "comparisons/ai_ChoreoEval.json",
-    "comparisons/ai_ChoreoInit.json"
+    "comparisons/ai_StateIteratorChange.json",
+    "comparisons/ai_SentinelPose.json",
+    "comparisons/ai_TransitionCreate.json",
+    "comparisons/ai_LinearBlendPose.json",
+    "comparisons/ai_TransitionBlend.json"
   ]
 }

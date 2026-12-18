@@ -1,0 +1,70 @@
+{
+  "id": "ai_MatrixBlendTask",
+  "source": "src/eala/MatrixBlendTask.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800877b8",
+      "size": 836
+    }
+  ],
+  "functions": [
+    {
+      "name": "Create__Q34EALA9Character11MatrixBlendRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5StateUiPQ34EALA9Character4TaskPCcT4PQ34EALA9Character19MatrixBlendOperatoriPQ44EALA9Character11MatrixBlend11SubTaskInfo",
+      "address": "0x800877b8",
+      "size": 144,
+      "binding": 1
+    },
+    {
+      "name": "__Q34EALA9Character11MatrixBlendRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5StateUiPQ34EALA9Character4TaskPCcT4PQ34EALA9Character19MatrixBlendOperatoriPQ44EALA9Character11MatrixBlend11SubTaskInfo",
+      "address": "0x80087848",
+      "size": 312,
+      "binding": 1
+    },
+    {
+      "name": "_._Q34EALA9Character11MatrixBlend",
+      "address": "0x80087980",
+      "size": 304,
+      "binding": 1
+    },
+    {
+      "name": "Busy__Q34EALA9Character11MatrixBlend",
+      "address": "0x80087ab0",
+      "size": 76,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__nw__Q34EALA9Character11MatrixBlendUi": "0x80087760",
+    "__Q34EALA9Character4TaskPQ34EALA9Character5StateUiPQ34EALA9Character4Task": "0x8008f934",
+    "_vt.Q34EALA9Character11MatrixBlend": "0x802e32f0",
+    "_vt.Q34EALA9Character11MatrixBlend.8ISubject": "0x802e32c8",
+    "_vt.Q34EALA9Character4Task.8ISubject": "0x802e3f10",
+    "_vt.Q34EALA9Character4Task": "0x802e3f38",
+    "_._9IObserver": "0x8014ad64",
+    "_._8ISubject": "0x8014acd0",
+    "_vt.Q24EALA8Resource": "0x802e2ed8",
+    "__dl__Q34EALA9Character11MatrixBlendPvUi": "0x8008778c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "MatrixBlend.cpp",
+  "original_file_index": 615
+}
