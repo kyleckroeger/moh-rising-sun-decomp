@@ -284,6 +284,8 @@
     "comparisons/scene_WorldObjectStartLoading.json",
     "comparisons/scene_AnimFactoryInit.json",
     "comparisons/scene_AnimFactoryCollision.json",
-    "comparisons/scene_SceneDetectCollisions.json"
+    "comparisons/scene_SceneDetectCollisions.json",
+    "comparisons/ea_subtitle_parser.json",
+    "comparisons/ea_avplayer_get_chunk.json"
   ]
 }

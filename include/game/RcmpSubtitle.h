@@ -42,6 +42,7 @@ class AV_SUBTITLE {
     void *wrapped;            // +0x30
 
     ~AV_SUBTITLE() {}
+    static void *operator new[](unsigned int);
     static void operator delete[](void *p) { rcmp_sys.release(p); }
 };
 
@@ -51,6 +52,7 @@ class AV_SUBTITLE_ARRAY {
     unsigned int count; // +0x04
     AV_SUBTITLE_ARRAY();
     ~AV_SUBTITLE_ARRAY();
+    void Init(void *, unsigned int);
     AV_SUBTITLE *GetSubtitle(unsigned int);
     AV_SUBTITLE *FindSubtitle(unsigned int);
     unsigned int GetNumberOfSubtitle();

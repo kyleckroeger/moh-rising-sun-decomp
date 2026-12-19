@@ -3026,7 +3026,13 @@
     "bigyuvswizzler.json",
     "gchw_vd_create.json",
     "gchw_vd_destroy.json",
-    "gchw_vd_idraw.json"
+    "gchw_vd_idraw.json",
+    "rcmpbase_system.json",
+    "rcmpbase_choose.json",
+    "ea_avplayer_init.json",
+    "ea_avplayer_first_frame.json",
+    "ea_avplayer_get_frame.json",
+    "ea_subtitle_parser.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

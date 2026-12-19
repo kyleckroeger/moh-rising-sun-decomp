@@ -1,0 +1,73 @@
+{
+  "id": "ea_subtitle_parser",
+  "source": "src/ea/subtitle_parser.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sn",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801b13ec",
+      "size": 1088
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b8440",
+      "size": 76
+    }
+  ],
+  "functions": [
+    {
+      "name": "SkipWhiteSpace__FPPcPUi",
+      "address": "0x801b13ec",
+      "size": 92,
+      "binding": 0
+    },
+    {
+      "name": "MyStrCmpi__FPCcT0",
+      "address": "0x801b1448",
+      "size": 164,
+      "binding": 0
+    },
+    {
+      "name": "FindJust__FPcUi",
+      "address": "0x801b14ec",
+      "size": 292,
+      "binding": 0
+    },
+    {
+      "name": "ReadNumber__FPPcPUiPi",
+      "address": "0x801b1610",
+      "size": 236,
+      "binding": 0
+    },
+    {
+      "name": "FindFirstCommand__FPPcPUiT0T1UiT1",
+      "address": "0x801b16fc",
+      "size": 304,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "_ctype_": "0x802bfdac",
+    "strtol": "0x8026aab0"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "avsubtitle.cpp",
+  "original_file_index": 2332
+}

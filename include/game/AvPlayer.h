@@ -19,6 +19,7 @@ namespace RCMP {
 
 class AV_MS_TIMER {
 public:
+    static void *operator new(unsigned int);
     AV_MS_TIMER() {
         elapsed = 0;
         start = OSGetTime();
