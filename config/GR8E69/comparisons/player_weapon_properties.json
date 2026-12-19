@@ -1,0 +1,46 @@
+{
+  "id": "compare_player_weapon_properties",
+  "source": "src/weapons/PlayerWeaponProperties.cpp",
+  "category": "reconstructed_game",
+  "profile_from": "player_weapon_init.json",
+  "evidence": "docs/Weapons.md#player-weapon-animation-and-properties",
+  "strip_unused": false,
+  "comparison_functions": [
+    "InitProperties__19CPlayerWeaponObjectP24LevelFileContentsStruct_"
+  ],
+  "context_units": [],
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800c9944",
+      "size": 852
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a0a9c",
+      "size": 88
+    }
+  ],
+  "functions": [
+    {
+      "name": "InitProperties__19CPlayerWeaponObjectP24LevelFileContentsStruct_",
+      "address": "0x800c9944",
+      "size": 852,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__7CSpritePCcQ27CSprite15ESpriteLoadType": "0x8005d140",
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "SetAnimFolder__19CPlayerWeaponObjectPCc": "0x800c9660",
+    "GetStringCRC__FPCc": "0x801acb98",
+    "g_pPopUpMessageHandler": "0x80326390",
+    "GetStringFromCRC__17CUserMessageTableUi": "0x8017bc8c",
+    "printf": "0x8026374c",
+    "SetWeaponName__19CPlayerWeaponObjectPCc": "0x800c9684"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "player_weapon_object.cpp",
+  "original_file_index": 912
+}

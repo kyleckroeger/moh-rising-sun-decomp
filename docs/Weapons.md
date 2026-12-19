@@ -71,3 +71,28 @@ constructor is inline here, so the header now defines it.
 
 `CWeaponFactory::DeleteWeaponParameters` frees every record in the property map and clears the
 map's pointers; the map itself stays.
+
+## Player weapon animation and properties
+
+The three `CPlayerWeaponObject::SetAnimationState` overloads match all
+552 code bytes starting at `0x800c971c`. All three check the draw flag.
+The two forwarding overloads disable the shared `m_partitionT11Hopper`
+partition before calling `CAnimObject`. The selector overload lazily
+initializes the alternate partition with `jo_Hop` and `jo_Strip1` through
+`jo_Strip6`, sets up the state task and calls the choreographer with
+0.25. It returns zero. The method declarations describe these calls only.
+
+`InitProperties` at `0x800c9944` remains a comparison. Its 852-byte build
+has 47 differing bytes and 97.126760% objdiff similarity. The differences
+include the sprite storage checks and scheduling of multiplayer scale
+operations. The source reads three triples from entries 11 through 19,
+substitutes one for zero components of the last triple, and defaults
+entry 21 to one unless positive. Overlay and crosshair share a region
+starting at `+0x400`. When both are present, the crosshair follows the
+36-byte overlay. Multiplayer multiplies recoil yaw, pitch and the value
+at `+0x394` by 0.75. Unidentified properties retain offset names.
+
+`tests/test_soldier_equipment.py` checks partition reuse, both sprite
+positions, missing localization, defaults and recoil scaling against
+the pinned PowerPC routines with external calls stubbed. The complete
+object allocation and behavior in the running game remain unverified.

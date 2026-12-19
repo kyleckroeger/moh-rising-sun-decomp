@@ -191,6 +191,56 @@ checks that the class is initialized, which the shared header writes out at each
 member needs the check to run in member order. `HandleBulletCollision`, `PlayBulletWhizBys` and
 the destructor are not reconstructed; the destructor differs only in `r10` and `r11`.
 
+## Soldier fire and equipment
+
+Six firing and helmet methods plus `BindHeadMesh` match 3,764 bytes in
+`Soldier_object.cpp` in GR8E69. The names of fields and inline helpers are
+descriptive. These observations apply to the paths in these functions.
+
+- `FireCurrentWeapon` finishes a reload and grants 20 rounds to the slot
+  selected before the reload call. It uses the emitter front when no target
+  is valid. A valid target supplies a modified position and method 1 also
+  queries blind fire. Only a successful `FireWeapon` sets the AI alert word.
+- `FireWeapon` checks the current slot before using the requested slot. A
+  missing current weapon prints the original warnings and returns zero.
+  The emitter path sets the flash flag and constrains the normalized aim
+  with 0.9848. The other path indexes the joint matrices with the word at
+  `+0x1120`, transforms that position to world space and uses 0.766 with
+  the soldier's forward vector. Both paths request shoot type 3.
+- `FireMMG` uses the estimated target position and the gun transform,
+  composing the first node with ID `0xe6e804d5` if present. A negative
+  or unordered dot product fails before firing. A successful shot through
+  the separate weapon at `+0x10f4` writes the gun at `+0x10f0`, sets the
+  word at `+0x10ec` and alerts the AI.
+- Both `EjectHelmet` overloads require an active attachment and successful
+  creation of a thrown object. The bullet overload detaches first, selects
+  impact sound 1 or 2 and samples the bullet velocity. The vector overload
+  changes its argument and detaches after `BeginUpdate`. A zero return can
+  also mean the ejected helmet does not stop bullets. `SetHelmetOffset`
+  only looks up the attachment. Both units verify their copy of `"head"`
+  against the eight bytes owned by `scene_SoldierCleanUp` at `0x8029f94c`.
+- `BindHeadMesh` assigns a by-value resource pointer at `+0xf78`. Its local
+  view confines the inferred owning member and its destructor to that unit.
+
+Two comparisons retain original code in the verified image.
+
+| Method | Target bytes | Objdiff | Differing bytes | Remaining differences |
+| --- | ---: | ---: | ---: | --- |
+| `GetAimTarget` | 544 | 93.375000% | 75 | Scheduling and registers in the rotated offset |
+| `SetCurrentWeapon` | 444 | 87.522520% | 325 | Early return, hand selection and address reuse |
+
+Multiplayer aiming copies the last seen position. Single-player aiming
+rotates `(-0.15, 0, -0.15)` and scales that offset by two divided by
+distance with a minimum distance of two. Switching from an empty slot only
+changes the slot index. Otherwise the low bit of the property at `+0x62`
+plus the side argument selects the hand. The comparison checks the two
+hand strings as context from `scene_SoldierWeapons`. A null state selects
+the null string overload of `SetAuthoredTransitionState`.
+
+`tests/test_soldier_equipment.py` compares original and compiled PowerPC
+paths for mesh references, current-weapon firing, targeting and switching
+with stubbed dependencies. In-game behavior remains untested.
+
 ## Parked
 
 These still differ, with instruction differences in brackets; drafts are kept outside the
@@ -203,7 +253,6 @@ tree and a later reader should expect them to be close rather than solved.
   register where the original rematerializes it.
 - `CHierObject::GetWorldLinearVelocity` (19): register choice.
 - `BumpType`, private to `Soldier_object.cpp`: the first search step appears twice with the index folded to 0, including the hit path; the loop forms tried reproduce everything but that. `CSoldierObject::OnCollision` calls it through `local_externals`.
-- `CSoldierObject::SetHelmetOffset` and `EjectHelmet`: the "head" string is owned by `CleanUp`'s unit.
 - `CAITankObject::SetInitialStatus` and `UpdateStatus`: a 15.0 literal sits at a 4-byte
   boundary before the double. A `static const float` in a `.rodata.*` section is folded back
   into the pool, so the subsection mapping cannot place it.

@@ -639,12 +639,16 @@ class CSoldierObject {
     unsigned char unknown_1078[0x1080 - 0x1078];
     unsigned char shadowStorage[0x10a8 - 0x1080]; // +0x1080; CCharacterShadow methods run on it. Extent bounded.
     CJawController jaw;     // +0x10a8
-    unsigned char unknown_10e8[0x10f4 - 0x10e8];
+    unsigned char unknown_10e8[4];
+    int mmgFired;           // +0x10ec
+    CStaticObject *mountedGun; // +0x10f0
     CWeapon *otherWeapon;   // +0x10f4; destroyed apart from the slot table.
     float hitTimer;         // +0x10f8; name from Frontline.
     int hitCount;           // +0x10fc; name from Frontline.
     signed char headTransState; // +0x1100
-    unsigned char unknown_1101[0x1138 - 0x1101];
+    unsigned char unknown_1101[0x1120 - 0x1101];
+    int fireJoint;           // +0x1120
+    unsigned char unknown_1124[0x1138 - 0x1124];
     unsigned char aimModifier[0x1148 - 0x1138]; // +0x1138; EALA::Character::AimModifier methods run on it.
     int aimSuspended;       // +0x1148; set by BIFunc_SuspendAiming.
     unsigned char unknown_114c[0x12a4 - 0x114c];
@@ -710,12 +714,14 @@ class CSoldierObject {
     void ResumePropAimModifier();
     void EnablePropAimModifier(bool);
     void SaveGagState();
-    void FireMMG(CStaticObject *);
+    void GetAimTarget(CVector3 &) const;
+    int FireMMG(CStaticObject *);
     void SpecifyTurnAngle(float);
     void SetCurrentWeapon(int, int, bool);
-    void EjectHelmet(CVector3 &);
+    int EjectHelmet(CVector3 &);
+    void SetHelmetOffset(const CVector3 &);
     int IsInAnyOtherCompartment(int);
-    void FireCurrentWeapon(float, EFireMethod);
+    int FireCurrentWeapon(float, EFireMethod);
     int FireWeapon(int, const CVector3 &, const CVector3 &, float, bool);
 };
 

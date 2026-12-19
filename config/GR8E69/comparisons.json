@@ -275,6 +275,9 @@
     "comparisons/script_set_accuracy.json",
     "comparisons/script_teleport_to_player_by_nav_point.json",
     "comparisons/lighting_LightAngles.json",
-    "comparisons/ai_BotManInit.json"
+    "comparisons/ai_BotManInit.json",
+    "comparisons/player_weapon_properties.json",
+    "comparisons/scene_SoldierAimTarget.json",
+    "comparisons/scene_SoldierSetCurrentWeapon.json"
   ]
 }

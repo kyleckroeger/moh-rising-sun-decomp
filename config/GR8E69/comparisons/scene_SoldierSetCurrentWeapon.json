@@ -1,0 +1,58 @@
+{
+  "id": "compare_scene_SoldierSetCurrentWeapon",
+  "source": "src/scene/SoldierSetCurrentWeapon.cpp",
+  "category": "reconstructed_game",
+  "profile_from": "scene_SoldierAnimState.json",
+  "evidence": "docs/SceneObjects.md#soldier-fire-and-equipment",
+  "strip_unused": false,
+  "comparison_functions": [
+    "SetCurrentWeapon__14CSoldierObjectiib"
+  ],
+  "context_units": [
+    "scene_SoldierWeapons"
+  ],
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800c2c2c",
+      "size": 444
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029ff60",
+      "size": 4
+    },
+    {
+      "name": ".rodata.name_lt_hand",
+      "address": "0x8029f954",
+      "size": 8,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.name_rt_hand",
+      "address": "0x8029f73c",
+      "size": 8,
+      "target_name": ".rodata"
+    }
+  ],
+  "functions": [
+    {
+      "name": "SetCurrentWeapon__14CSoldierObjectiib",
+      "address": "0x800c2c2c",
+      "size": 444,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "Update__7CWeaponfb": "0x8014bc54",
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "UpdateManualUpdateVars__22CAIFilterSoldierObject": "0x800d91e0",
+    "SetBulletEmitter__14CSoldierObjectP13CStaticObjectPc": "0x800c0bf0",
+    "SetAuthoredTransitionState__Q34EALA9Character13ChoreographerRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5State": "0x80080c80",
+    "SetAuthoredTransitionState__Q34EALA9Character13ChoreographerPCc": "0x80080ae8"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Soldier_object.cpp",
+  "original_file_index": 875
+}
