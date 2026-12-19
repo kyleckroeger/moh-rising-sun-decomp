@@ -9,7 +9,7 @@ struct FONTCHAR {
     unsigned short code;
     unsigned char width;
     unsigned char height;
-    unsigned char unknown04[4];
+    unsigned short textureX, textureY;
     signed char advance;
     signed char xoffset;
     signed char yoffset;

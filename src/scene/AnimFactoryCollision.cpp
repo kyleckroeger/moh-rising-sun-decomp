@@ -2,23 +2,12 @@
 #if defined(DECOMP_COMPARE)
 #include "profile.h"
 #include "SerializeInput.h"
+#include "CharacterCollisionData.h"
 #include "AnimFactoryDefinition.h"
 #include "GameSettings.h"
 
 extern int g_bInMultiplayerMode;
 void *TLT_LoadFromRepository(const char *, int *, bool *);
-
-namespace EALA {
-namespace Character {
-class CollisionData {
-  public:
-    unsigned char unknown_00[2];
-    unsigned char count;
-    static unsigned int size_of(unsigned char);
-    void DoSerialize(Serialize::Any &);
-};
-}
-}
 
 // The range map lives only for the in-place read. See StateLoad.cpp.
 static inline CollisionData *ReadCollision(Serialize::In &stream) {

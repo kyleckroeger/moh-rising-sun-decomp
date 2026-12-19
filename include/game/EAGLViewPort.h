@@ -9,6 +9,7 @@
 #include "EAGLTransform.h"
 #include "EAGLMemory.h"
 namespace EAGL {
+enum ClearFlags { ClearColour = 1, ClearDepth = 2 };
 class RenderContextBase;
 class ViewPort;
 class ViewPortExtension {
@@ -63,6 +64,7 @@ class ViewPort {
     inline static void *operator new(unsigned int);
     inline static void operator delete(void *, unsigned int);
     void BeginView();
+    void ClearViewPort(ClearFlags);
     inline void EndView();
     void SetShape(float, float, float, float, float, float);
     void GetShape(float &, float &, float &, float &, float &, float &) const;

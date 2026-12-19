@@ -225,7 +225,6 @@
     "comparisons/sound_salloc_free.json",
     "comparisons/sound_sdrv_master.json",
     "comparisons/sound_satospkr_table.json",
-    "comparisons/mainloop_demo_update.json",
     "comparisons/mainloop_intro_play.json",
     "comparisons/toilet_find.json",
     "comparisons/toilet_find_mvd.json",
@@ -284,6 +283,8 @@
     "comparisons/scene_WorldObjectStartLoading.json",
     "comparisons/scene_AnimFactoryInit.json",
     "comparisons/scene_AnimFactoryCollision.json",
-    "comparisons/scene_SceneDetectCollisions.json"
+    "comparisons/scene_SceneDetectCollisions.json",
+    "comparisons/ea_subtitle_parser.json",
+    "comparisons/ea_avplayer_get_chunk.json"
   ]
 }

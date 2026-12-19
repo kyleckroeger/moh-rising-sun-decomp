@@ -62,5 +62,7 @@
     "g_inputMgr": "0x803077c4"
   },
   "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "original_file": "shellManager.cpp",
+  "original_file_index": 1580
 }

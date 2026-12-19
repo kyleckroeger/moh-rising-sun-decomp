@@ -7,6 +7,20 @@ reconstruction to Rising Sun's older `EAGL` interface. The remaining initializer
 resolver and unfinished lookup bodies stay original context. Current accepted
 ranges are recorded in the project manifest and verified progress snapshot.
 
+## Shape registration
+
+The [shape directory routines](../src/eagl_loading/eagl_loader_shapes.cpp) were
+reconstructed directly from GR8E69. They read a count at `+8` and relative shape offsets
+at `+20 + 8*i`. The rest of the directory remains unknown. `RegisterShapes` uses the
+`shape_` prefix with a long name of up to four characters, otherwise it strips trailing
+spaces from the four-character directory name. Existing symbols keep their addresses.
+
+`UnRegisterShapes` always uses the directory name and pads trailing nulls or whitespace
+with spaces. It removes a key only when the stored address matches the current shape.
+The [isolated tests](../tests/test_eagl_models.py) preserve these different name paths
+with stubbed name readers and symbol lookups. The two functions share one verified
+prefix literal. No complete archive format is assumed.
+
 ## Reference and storage evidence
 
 The reference is [dbalatoni13/nfsmw at revision
@@ -220,7 +234,50 @@ shape in the subtitle shape file. The display's loops are unreduced, so its frag
 that describes the code, not necessarily the original setting. The array's construction, destruction, lookup and
 frame search match, as do the default subtitle settings, setters, display initialization, TAR management and
 accessors. The [shared declarations](../include/game/RcmpSubtitle.h) use inferred member names.
-The subtitle script parser (`AV_SUBTITLE_ARRAY::Init` and helpers) and display `Draw` remain open.
+The five script helpers match. The parser entry point is a comparison and the display's `Draw` remains open.
+
+### RCMP playback and subtitle parsing
+
+This AI-assisted reconstruction uses the [RCMP profile](#rcmp-flags). The
+[parser](../src/ea/subtitle_parser.cpp) reads a writable tab-separated
+buffer. It recognizes 13 column names by a case-sensitive search and compares
+alignment values without regard to case. The newline count controls the
+array allocation. Each newline copies the current entry to the next slot,
+clamped to the last slot. Empty or unrecognized values can inherit settings
+from the previous row. `ReadNumber` reduces the remaining byte count after
+`strtol` without advancing the caller's pointer. It compares the delimiter
+index against that reduced count before putting the delimiter back.
+
+The verified parser unit covers only the helpers and their 76-byte pool.
+`AV_SUBTITLE_ARRAY::Init` is a comparison with those helpers as context.
+Its 2,528-byte body differs in 16 bytes (99.636080% objdiff) across the
+column register initializations and two reordered comparisons. The field
+names are inferred from setters, accesses and the command table.
+
+[Player initialization](../src/ea/avplayer_init.cpp) selects a separate
+audio stream or a tap on the video stream. It can queue files, queue memory
+or defer queuing until the asynchronous reads finish. The
+[first-frame path](../src/ea/avplayer_first_frame.cpp) finishes those reads,
+sets up the decoder, fetches frame zero and initializes the audio clock.
+[Frame retrieval](../src/ea/avplayer_get_frame.cpp) stores the float time and
+requests the truncated unsigned frame index. The [system constructor](../src/ea/rcmpbase_system.cpp)
+leaves the third word untouched. [Codec selection](../src/ea/rcmpbase_choose.cpp)
+sets both pointers before calling the codec initialization slot.
+
+[Chunk retrieval](../src/ea/avplayer_get_chunk.cpp) is a comparison sharing
+the empty allocation label at `0x802b8520` with the first-frame unit. The
+tag is big-endian and the size is little-endian. Rejected chunks return
+to the stream. The original writes a terminated tag to the stack on rejection.
+No consumer is established. The only observed nonzero kind is 2, although
+the code also has a path that skips an eight-byte header. The compiler
+places some allocation address calculations inside the loop and saves fewer
+registers, leaving 117 differing bytes in 436 (94.853210% objdiff).
+
+[PowerPC fixtures](../tests/test_rcmp_playback.py) compare the original and
+compiled code with controlled services, including disabled audio, both
+stream layouts, all three load modes, failed codec selection, subtitle
+inheritance and delimiter restoration. Live decoding and audio timing
+remain untested.
 
 ### Subtitle text and wrapping
 

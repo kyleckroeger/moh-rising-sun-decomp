@@ -1,0 +1,63 @@
+{
+  "id": "eagl_font_texture",
+  "source": "src/eagl/eagl_font_texture.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801e519c",
+      "size": 1240
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bda18",
+      "size": 72
+    },
+    {
+      "name": ".data",
+      "address": "0x802d2d50",
+      "size": 104
+    }
+  ],
+  "functions": [
+    {
+      "name": "drawarray__Q24EAGL8EAGLFontP4FONTP11FONTCHARBUFi",
+      "address": "0x801e519c",
+      "size": 556,
+      "binding": 1
+    },
+    {
+      "name": "createfont__Q24EAGL8EAGLFontP4FONT",
+      "address": "0x801e53c8",
+      "size": 684,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GXBegin": "0x8024504c",
+    "SHAPE_clut": "0x80206a74",
+    "MEM_alloc": "0x8020d248",
+    "GXInitTexObj": "0x80246834",
+    "GXInitTexObjCI": "0x80246a80",
+    "GXInitTlutObj": "0x80246e60"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "fonteagl.cpp",
+  "original_file_index": 2662
+}

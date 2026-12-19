@@ -3,8 +3,8 @@
 // after the BSGO_Basic prefix; the scene node and proximity offsets differ per class.
 #include "ObjCreate.h"
 
-void *BSGO_Destructable::GetScriptData() { return scriptData; }
-ISceneNode *BSGO_Destructable::GetSceneNode() { return binding.sceneNode; }
+void *BSGO_Destructable::GetScriptData() { return &scriptData; }
+ISceneNode *BSGO_Destructable::GetSceneNode() { return (ISceneNode *)target.GetSubject(); }
 void *BSGO_Destructable::GetProximityData() { return proximityData; }
 
 void *BSGO_Anim::GetScriptData() { return &scriptData; }
@@ -15,10 +15,10 @@ void *BSGO_Soldier::GetScriptData() { return &scriptData; }
 ISceneNode *BSGO_Soldier::GetSceneNode() { return (ISceneNode *)target.GetSubject(); }
 void *BSGO_Soldier::GetProximityData() { return proximityData; }
 
-void *BSGO_Tank::GetScriptData() { return scriptData; }
-ISceneNode *BSGO_Tank::GetSceneNode() { return binding.sceneNode; }
+void *BSGO_Tank::GetScriptData() { return &scriptData; }
+ISceneNode *BSGO_Tank::GetSceneNode() { return (ISceneNode *)target.GetSubject(); }
 void *BSGO_Tank::GetProximityData() { return proximityData; }
 
-void *BSGO_Player::GetScriptData() { return scriptData; }
+void *BSGO_Player::GetScriptData() { return &scriptData; }
 ISceneNode *BSGO_Player::GetSceneNode() { return sceneNode; }
 void *BSGO_Player::GetProximityData() { return proximityData; }

@@ -344,6 +344,31 @@ uses the current batch length. The designated count slot points to the shared
 word in `Elem_This`. The complete allocation label, alignment warning and
 static storage are checked separately from the 5,820 code bytes.
 
+The [dynamic model](../include/game/EAGLDraw.h) starts with an identity transform.
+`AddGeoPrim` grows parallel arrays from 16 entries by doubling capacity, copying existing
+entries and clearing new draw-array slots. Its return value is the appended index.
+The allocation strings include an unused spelling between the two referenced labels.
+The destructor deletes owned draw arrays, then frees their pointer storage. It frees
+only the pointer storage for the primitive list.
+
+[Dynamic drawing](../src/eagl/eagl_dynamic_model_draw.cpp) dispatches through each
+primitive's render method unless a draw array replaces it. Both paths use the current
+model matrix. [Model drawing](../src/eagl/eagl_model_draw.cpp) also supports sphere
+culling, variation patches and groups. Each group in the command stream has a count
+followed by that many primitive pointers. A hidden group advances over the same number of
+words. The optimization pass starts its primitive indices at zero for each group.
+
+The [model view](../include/game/EAGLModel.h) retains the transform at `+12` and the
+bounding sphere at `+140`. The child lists at `+164`, `+168` and `+172` respectively
+use the parent matrix, the child's own matrix and a transform composed with the
+parent. The last-drawn frame at `+220` starts five frames behind the current counter.
+Deletion waits when the unsigned difference is zero or one. Field names and helper
+boundaries are descriptive, and the view covers only the accessed prefix.
+
+[Isolated PowerPC tests](../tests/test_eagl_models.py) compare the original code
+with the linked units using stubbed allocator, matrix, device and render calls. They
+check child dispatch and transform arguments without testing the resulting pixels.
+
 The deleting destructors pass 200 and 220 bytes to the free callback for
 Gouraud and textured objects respectively. Each constructor points the embedded
 primitive at its [registered method](#material-registration-and-vertex-arrays).
@@ -558,11 +583,26 @@ its private data at `+56`, with `RenderContextBase`'s table pointer at `+12` and
 at `+236`. Table pointers follow each class's own fields. `RenderContextPrivate` defaults to
 640 by 448 and a `0x40000` FIFO. `GetEFBAsTAR` uses a seven-byte soft vertical filter.
 
-Inferred: the two base classes' destructors are the only virtuals of their tables, and each
-is both inlined into the derived destructor and present out of line, so their headers give
-inline bodies. Those headers use `#pragma interface`, and the fragments that hold the
-out-of-line copies use `#pragma implementation`. That pairing is a project arrangement, as
-for `IVolume`. The `GetEFBAsTAR` parameter names, `gDoScreenClear`'s meaning and the private
+The render-context destructor frees both volatile buffers, then releases the external
+frame buffer and FIFO using the sizes at private offsets `+60` and `+140`. The base
+destructor removes viewports from the front of the list. Each of the three base
+destructors has both an inline use and an out-of-line copy. The split headers use
+`#pragma interface` with `#pragma implementation` to control that emission.
+
+`EnableMotionBlur` creates a full- or half-size shape and reuses the TAR when switching
+sizes. The inferred amount at `+152` scales the quad's alpha by 224. `EndFrame` draws
+the previous texture only when the ready word at `+156` is set. It captures the new
+frame even during the black-frame countdown, which delays setting that word. It then
+waits on the message queue, requests token `0x8000`, submits the display copy and
+switches volatile buffers. `ReceiveToken` handles that token separately from `0x4xxx`
+visibility queries, which sum the top and bottom pixel counts into 16-bit slots.
+
+The unreferenced frame-buffer diagnostic at `0x802bc1bc` shares the retained constant
+range after the blur quad. Its label is descriptive. The isolated [frame tests](../tests/test_eagl_frame.py)
+compare original and compiled routines with GX, message handling and allocation stubbed.
+They cover the FIFO writes and state changes. Hardware timing remains untested.
+
+The `GetEFBAsTAR` parameter names, `gDoScreenClear`'s meaning and the private
 members named `unknown_*` are not established.
 
 ## CProjector
@@ -572,7 +612,16 @@ pool, linked through `+608`. [`Projector.h`](../include/game/Projector.h) holds 
 the local-to-world matrix at `+368`, the projection matrix at `+432`, the radius at `+564` and four
 frustum parameters at `+568`. Names are inferred from use. `SetTMLocalToWorld` rebuilds the frustum
 from those parameters. [Attach](SceneNode.md#effect-attachments) has a measured
-comparison body. `StateSetup` and the constructors remain unreconstructed.
+comparison body. The constructors remain unreconstructed.
+
+[`StateSetup`](../src/camera/projector_state_setup.cpp) builds a view matrix from the
+local-to-world axes in right, up, front order. The position row contains the negative
+dot products of those axes with the projector position. It multiplies the view by
+the projection into the file-local `g_MOH3TextureProjector` and applies a translation
+of `(0.5, 0.5, 0)` through `CMatrix::s_TempMat`. The [PowerPC checks](../tests/test_character_and_shell.py)
+use a translated projector with identity projection and exercise both states of
+the matrix initialization flag. The test stubs class initialization and uses the
+original matrix methods.
 
 `InitClass` allocates the pool of 16 and fills a private `_STL::map` from each type 16 level resource, keyed by the
 definition's first value; `Create` looks an id up there. `Create` constructs 608 bytes while the pool's stride is 624 with
@@ -614,9 +663,44 @@ order and the internal call displacement differ. `SetShape` scores
 partially visible, full, empty and fractional rectangles in both projection
 modes, with stubbed context, matrix, trigonometry and GX calls.
 
-`BeginView`, `ClearViewPort`, `DeleteViewPort` and the file's static initializer remain open.
+[BeginView and ClearViewPort](../src/eagl/eagl_viewport_sphere_private.cpp)
+build with the adjacent sphere, constructor and fog routines. This keeps
+their full 56-byte pool at `0x802bd8b0` under one owner. Beginning a view
+preserves the previous view chain and clips the scissor bounds before
+setting projection and fog. Both global matrix copies use the view matrix,
+even though one destination is named `gGlobalViewProjectionMatrix`.
+Field rendering selects the jittered viewport call. Clearing both buffers
+on the first full-screen view can avoid a quad if the cached color matches.
+The two low flag bits select color and depth. [DeleteViewPort](../src/eagl/eagl_rendercontext_deleteviewport.cpp)
+expects a member of the context list and clears the current pointer if needed.
+
+The viewport static initializer remains open.
 `SetOrthographicScreenSpace` compiles to the original instructions, but its literals start at an
 address that is not 8-aligned ahead of a double, so it cannot stand as its own section.
+
+## EAGL font driver
+
+The AI-assisted `fonteagl.cpp` reconstruction uses the shared EAGL profile.
+[Texture creation and glyph batches](../src/eagl/eagl_font_texture.cpp)
+reproduce the 104 bytes of direct, palette and indexed format tables at
+`0x802d2d50`. The shape offset is relative to the font base. The driver
+assumes supported formats. It reuses an 80-byte allocation when present.
+The [runtime views](../include/game/EAGLFont.h) describe the observed
+fields from `FONT + 32` through the state pointer at `FONT + 124`.
+The data names and the interpretation of the flag at `ViewPort + 416`
+remain inferred.
+
+[Draw setup](../src/eagl/eagl_font_start.cpp) saves the current primitive
+state, selects depth and filtering settings and binds the texture.
+[Single glyphs](../src/eagl/eagl_font_draw.cpp) use the batch path. Each
+quad includes a half-pixel adjustment and adds one to the glyph width and
+height. Texture coordinates use unsigned halfwords at glyph offsets 4 and 6.
+This differs from the signed byte offsets used for position.
+
+[PowerPC checks](../tests/test_eagl_viewport_font.py) cover both viewport
+paths, scissor clipping, list removal, cached and explicit clears, texture
+selection, FIFO words for two glyphs, state restoration and cleanup.
+These runs use stubbed GX services and do not verify a live display.
 
 ## EAGL profiler
 
@@ -641,6 +725,35 @@ hooks. Its heap setup and teardown, language column table, constructor, and `Pla
 are reconstructed. Member names are inferred from the code. `Play`, the no-argument
 `SetupSubtitle` and `GetSubtitle` are not yet: they share `.rodata` that starts with an
 empty string and the unreferenced `bad_alloc` string, and a double literal behind that.
+
+### GameCube video output
+
+The AI-assisted [factory and constructor](../src/ea/gchw_vd_create.cpp),
+[destructor](../src/ea/gchw_vd_destroy.cpp) and [frame draw](../src/ea/gchw_vd_idraw.cpp)
+use the [RCMP compiler profile](Loading.md#rcmp-flags). The destructor unit
+also reproduces the 64-byte `GCHW_VD` virtual table. The base table stays
+external. The [frame views](../include/game/GCHWFrame.h) describe the accessed
+offsets only. Their names and the driver field names are inferred.
+
+The constructor centers the image in the framebuffer. For each frame, bit
+`0x10000000` selects a byte offset stored after the 16-byte image header.
+Otherwise the samples begin immediately after the header. The driver flushes
+luma followed by the second and first chroma planes, then submits a four-vertex
+quad and restores the saved vertex formats. Plane starts use half dimensions
+for chroma, while the flush lengths use a quarter of the full pixel count.
+
+[Texture swizzling](../src/ea/bigswizzler.cpp) builds two IA8 maps covering
+one tile row. The two bytes per sample select a source tile or encode an
+intra-tile offset. Each map uses 4×4 blocks in memory. [YUV setup](../src/ea/bigyuvswizzler.cpp)
+shares one map pair between both chroma planes and builds three 256-entry
+palettes. The 1,600-byte allocation includes an unidentified tail. The name
+pool at `0x802b867c` belongs to this unit, separate from the second copy in
+`bigswizzler.cpp`.
+
+The [isolated PowerPC checks](../tests/test_rcmp_video.py) compare all eight
+supported texture formats, palette data, stage setup, centering, release
+order, both frame layouts and FIFO writes. GX and memory services are
+stubbed. Playback and rendered colors still need runtime verification.
 
 ## Draw context
 
@@ -668,7 +781,7 @@ The constructor at `0x8012d400` obtains the screen matrix via the slot at
 returns the address of `CScreen+32`, and callers read its full matrix. The
 shared declaration models this as a const reference. The historical return
 spelling, the four initial factors at `+0xe0` and the meaning of `+0xfc` remain
-uncertain. Of the three visible-list pointers identified in `scene_draw.cpp`,
+uncertain. Of the three visible-list pointers identified in `SceneUpdate.cpp`,
 only the first and third are zeroed during construction.
 
 The constructor is partial at 99.244960% similarity. It matches the 2,776-byte

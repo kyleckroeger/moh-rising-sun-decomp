@@ -1,0 +1,68 @@
+{
+  "id": "eagl_rendercontext_end",
+  "source": "src/eagl/eagl_rendercontext_end.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801db8a0",
+      "size": 488
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bc1f8",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "EndFrame__Q24EAGL13RenderContext",
+      "address": "0x801db8a0",
+      "size": 488,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "ProcessProfile__Q24EAGL8Profiler": "0x801e4c60",
+    "DrawMotionBlurPoly__Q212EAGLInternal20RenderContextPrivate": "0x801db640",
+    "GetShape__CQ24EAGL3TAR": "0x801e0b64",
+    "SetEFBCopy__Q24EAGL22RenderContextExtensioniiiiii9_GXTexFmtUc": "0x801dd2cc",
+    "GetEFBAsTAR__Q24EAGL22RenderContextExtensionPQ24EAGL3TARbN22": "0x801dd328",
+    "GXSetZMode": "0x8024873c",
+    "GXSetColorUpdate": "0x802486e4",
+    "_Q212EAGLInternal20RenderContextPrivate.gUseVSyncCallback": "0x802cdb38",
+    "_Q212EAGLInternal20RenderContextPrivate.gMessageQueue": "0x802cdbe0",
+    "OSReceiveMessage": "0x80258144",
+    "_Q212EAGLInternal20RenderContextPrivate.gEndFrameProcessed": "0x802cdb24",
+    "_Q212EAGLInternal20RenderContextPrivate.gWaitingForEndFrameToken": "0x802cdb54",
+    "GXSetDrawSync": "0x80244b4c",
+    "BreakPtCallback__Q212EAGLInternal20RenderContextPrivateUi": "0x801dba88",
+    "SetGPBreakPoint__Q212EAGLInternal20RenderContextPrivateUiPFUi_v": "0x801dc9e8",
+    "_Q24EAGL22RenderContextExtension.gDoScreenClear": "0x802cdb58",
+    "GXCopyDisp": "0x80245c98",
+    "GXFlush": "0x80244814",
+    "_Q24EAGL22RenderContextExtension.gCurrentVolatileBuffer": "0x802cdb6c",
+    "GetCurrentVolatileBuffer__Q24EAGL22RenderContextExtension": "0x801dcca8",
+    "_Q212EAGLInternal20RenderContextPrivate.gBeginEndNestLevel": "0x802cdb20",
+    "_Q24EAGL13RenderContext.gCurrentFrameNumber": "0x802ce208"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "rendercontext.cpp",
+  "original_file_index": 2616
+}

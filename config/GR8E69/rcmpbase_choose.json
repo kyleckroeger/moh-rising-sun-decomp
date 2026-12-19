@@ -1,13 +1,14 @@
 {
-  "id": "scene_lock",
-  "source": "src/scene/scene_lock.cpp",
+  "id": "rcmpbase_choose",
+  "source": "src/ea/rcmpbase_choose.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
   ],
   "include_dirs": [
     "include/game",
@@ -18,27 +19,21 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x8014863c",
-      "size": 188
+      "address": "0x801b0f00",
+      "size": 72
     }
   ],
   "functions": [
     {
-      "name": "Lock__6CScene",
-      "address": "0x8014863c",
-      "size": 12,
-      "binding": 1
-    },
-    {
-      "name": "Unlock__6CScene",
-      "address": "0x80148648",
-      "size": 176,
+      "name": "ChooseCodec__Q24RCMP7DECODERPQ24RCMP5CODECPQ24RCMP5CHUNK",
+      "address": "0x801b0f00",
+      "size": 72,
       "binding": 1
     }
   ],
   "externals": {},
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
-  "original_file": "scene.cpp",
-  "original_file_index": 1338
+  "original_file": "rcmpbase.cpp",
+  "original_file_index": 2326
 }

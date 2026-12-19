@@ -1,6 +1,6 @@
 {
-  "id": "scene_closest",
-  "source": "src/scene/scene_closest.cpp",
+  "id": "eagl_rendercontext_deleteviewport",
+  "source": "src/eagl/eagl_rendercontext_deleteviewport.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
@@ -11,35 +11,32 @@
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
-      "address": "0x80148914",
-      "size": 244
-    },
-    {
-      "name": ".rodata",
-      "address": "0x802a8974",
-      "size": 8
+      "address": "0x801dd4f4",
+      "size": 176
     }
   ],
   "functions": [
     {
-      "name": "FindClosestPlayer__6CSceneRC8CVector3",
-      "address": "0x80148914",
-      "size": 244,
+      "name": "DeleteViewPort__Q24EAGL17RenderContextBasePQ24EAGL8ViewPort",
+      "address": "0x801dd4f4",
+      "size": 176,
       "binding": 1
     }
   ],
   "externals": {
-    "sqrtf": "0x80270538"
+    "_._Q24EAGL8ViewPort": "0x801e40fc"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
-  "original_file": "scene.cpp",
-  "original_file_index": 1338
+  "original_file": "rendercontext_cmn.cpp",
+  "original_file_index": 2620
 }

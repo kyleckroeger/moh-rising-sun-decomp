@@ -10,6 +10,7 @@
 #include "EAGLRenderContextExtensionBase.h"
 #include "EAGLViewPort.h"
 #include <dolphin/gx/GXStruct.h>
+#include <dolphin/os/OSMessage.h>
 namespace EAGL {
 // Enumerator values are not established by the code that receives them.
 enum DepthBufferType {};
@@ -30,17 +31,18 @@ class RenderContextPrivate : public RenderContextPrivateBase {
     int depthBits, depthFormat;  // +36, +40: inferred, both default to 24.
     int viX, viY;                // +44, +48: default -1.
     int viXOrigin, viYOrigin;    // +52, +56: default -1.
-    unsigned int unknown_3c;     // +60
-    unsigned char unknown_40[0x40];
+    unsigned int externalFrameBufferSize; // +60
+    unsigned char unknown_40[0x3c];
+    void *fifo;                  // +124
     void *externalFrameBuffer;   // +128
     int blackFrameCount;         // +132: inferred, counts down to VISetBlack(0).
     unsigned int unknown_88;     // +136
     unsigned int fifoSize;       // +140
     unsigned int unknown_90;     // +144
     EAGL::TAR *motionBlurTAR;    // +148
-    float unknown_98;            // +152
-    unsigned int unknown_9c;     // +156
-    bool unknown_a0;             // +160
+    float motionBlurAmount;      // +152
+    unsigned int motionBlurReady;// +156
+    bool motionBlurHalfSize;     // +160
     bool syncToVBL;              // +164
     bool cullClockwise;          // +168
     bool zWritesEnable;          // +172
@@ -57,7 +59,7 @@ class RenderContextPrivate : public RenderContextPrivateBase {
         static bool gBreakSet;
     };
     static int gBeginEndNestLevel;
-    static int gEndFrameProcessed;
+    static volatile int gEndFrameProcessed;
     static unsigned short gCurrentToken;
     static unsigned short gBreakToken;
     static int gBreakTokenCount;
@@ -70,17 +72,20 @@ class RenderContextPrivate : public RenderContextPrivateBase {
     static GXRenderModeObj *gRenderMode;
     static unsigned short gOverScanYAdjust;
     static int gFrameBuffersInitialized;
-    static int gWaitingForEndFrameToken;
+    static volatile int gWaitingForEndFrameToken;
     static volatile int gGPBreakPointHead;
     static volatile int gGPBreakPointTail;
     static GPBreak gGPBreaklist[128];
+    void DrawMotionBlurPoly();
+    static OSMessageQueue gMessageQueue;
+    static void BreakPtCallback(unsigned int);
     static void ReceiveToken(unsigned short);
     static void ProcessGPBreakPoint();
     static void SetGPBreakPoint(unsigned int, void (*)(unsigned int));
     static void ReleaseGPBreakPoint();
-    static unsigned short gPixPassedZTest[4096];
-    static unsigned short gPixSubmitted[4096];
-    static unsigned char gVisibilityValid[4096];
+    static volatile unsigned short gPixPassedZTest[4096];
+    static volatile unsigned short gPixSubmitted[4096];
+    static volatile unsigned char gVisibilityValid[4096];
 };
 }
 extern "C" int MEM_free(void *);
@@ -97,6 +102,7 @@ class RenderContextExtension : public RenderContextExtensionBase {
     static void StartDataStuffing(void *, unsigned int);
     static void StuffData(const void *, unsigned int);
     static void StopDataStuffing();
+    void EnableMotionBlur(float, bool);
     void SetRenderMode(GXRenderModeObj &, unsigned short);
     static void SendDebugToken();
     static bool GetDebugTokenEnable();
@@ -115,20 +121,9 @@ class RenderContextExtension : public RenderContextExtensionBase {
     static int gCurrentVolatileBuffer;
     static bool gDataStuffing;
 };
-class RenderContextBase {
-  public:
-    RenderContextExtension *extension;              // +0
-    unsigned int unknown_4;                         // +4
-    EAGLInternal::RenderContextPrivateBase *privateData; // +8
-    inline RenderContextBase(RenderContextExtension *, EAGLInternal::RenderContextPrivateBase *);
-    virtual void BeginFrame() = 0;
-    virtual void EndFrame() = 0;
-    virtual void GetSize(float &, float &) const = 0;
-    virtual ~RenderContextBase();
-    ViewPort *NewViewPort();
-    void DeleteViewPort(ViewPort *);
-    ViewPort *GetCurrentViewPort() const;
-};
+}
+#include "EAGLRenderContextBase.h"
+namespace EAGL {
 class RenderContext : public RenderContextBase {
   public:
     RenderContextExtension extensionData;       // +16
@@ -136,6 +131,7 @@ class RenderContext : public RenderContextBase {
     Device *device;                             // +236
     RenderContext(Device *);
     virtual ~RenderContext();
+    static void operator delete(void *p, unsigned int n) { EAGLInternal::EAGLFree(p, n); }
     virtual void BeginFrame();
     virtual void EndFrame();
     virtual void GetSize(float &, float &) const;

@@ -124,7 +124,7 @@ class ShellManager : public FEGameInterface {
     void DoCoopUnjoin(FEPackage *, signed char);
     void PlayShellSound(EShellSoundType);
     void SetMovieName(int, char *);
-    void PlayMovie(_ShellMoviePaths *, bool);
+    bool PlayMovie(_ShellMoviePaths *, bool);
     void PlayMovie(EMovieType, int, bool);
     FENode *GetPauseScreen();
     void SetNumberJoyPads(unsigned char);
@@ -201,7 +201,8 @@ class ShellManager : public FEGameInterface {
     int controllerBad;                // +0x3bcc
     signed char badPort;              // +0x3bd0
     signed char activeControllers[4]; // +0x3bd1
-    unsigned char unknown_3bd5[3];
+    unsigned char joinScreens;         // +0x3bd5, changes on multiplayer package pushes and pops.
+    unsigned char unknown_3bd6[2];
     SCoopJoinInfo coopJoin[2];        // +0x3bd8
     int quadrantUsed[2];              // +0x3bf0; tested by HandlerQuadrantGroup::Init. Name inferred.
     int unknown_3bf8[2];              // +0x3bf8; cleared together on leaving the outro; the historical movie is skipped while either is set.

@@ -9,7 +9,6 @@ extern float g_countTickPlayDemoMovie;
 
 void PlayDemoMovie_Reset();
 
-#if defined(DECOMP_COMPARE)
 void PlayDemoMovie_Update(float elapsed, CStaticScreen *screen) {
     if (g_inputMgr.GetInputAnyDevice()) {
         PlayDemoMovie_Reset();
@@ -29,4 +28,3 @@ void PlayDemoMovie_Update(float elapsed, CStaticScreen *screen) {
         }
     }
 }
-#endif

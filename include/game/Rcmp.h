@@ -13,6 +13,7 @@ class FRAME;
 class CHUNK {
 public:
     CHUNK();
+    static void *operator new(unsigned int);
     ~CHUNK();
     static void operator delete(void *p);
 
@@ -68,6 +69,7 @@ inline void CODEC::operator delete(void *p) { rcmp_sys.release(p); }
 class DECODER {
 public:
     DECODER(const CODEC_IDATA *);
+    static void *operator new(unsigned int);
     virtual ~DECODER();
     static void operator delete(void *p) { rcmp_sys.release(p); }
     int ChooseCodec(CODEC *, CHUNK *);
@@ -87,6 +89,7 @@ public:
 class AUDIO_PLAYER {
 public:
     AUDIO_PLAYER(int, int);
+    static void *operator new(unsigned int);
     ~AUDIO_PLAYER();
     static void operator delete(void *p) { rcmp_sys.release(p); }
     int SetSpeed(unsigned int);

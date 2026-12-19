@@ -18,6 +18,7 @@ public:
     EAGLInternal::DevicePrivate privateData; // +4
     static Device* Get();
     RenderContext* GetCurrentRenderContext() const;
+    RenderContextBase* GetCurrentContext() const;
 };
 
 // The constructor prepends one 20-byte registration to the global method list.
@@ -31,6 +32,7 @@ public:
     RenderMethod* next;
 
     RenderMethod(Draw, char**, int*, char*);
+    static void (*gCleanUpFunction)();
     static unsigned char* gVertexArrays[26];
     static unsigned char gVertexStrides[26];
     static void IncrementArray(GXAttr, int);

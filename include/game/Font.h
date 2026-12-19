@@ -12,7 +12,8 @@ struct FONT {
     unsigned char descent;
     unsigned char ascent;
     int table;
-    unsigned char unknown18[8];
+    unsigned char unknown18[4];
+    int shapeOffset;
     unsigned int color;
     unsigned char unknown24[4];
     float depth;

@@ -1,0 +1,51 @@
+{
+  "id": "compare_ea_avplayer_get_chunk",
+  "source": "src/ea/avplayer_get_chunk.cpp",
+  "category": "reconstructed_game",
+  "profile_from": "ea_avplayer_time.json",
+  "evidence": "docs/Loading.md#rcmp-playback-and-subtitle-parsing",
+  "strip_unused": false,
+  "comparison_functions": [
+    "GetRCMPChunk__Q24RCMP9AV_PLAYERPQ24RCMP7DECODERPPQ24RCMP5CHUNK"
+  ],
+  "context_units": [
+    "ea_avplayer_first_frame"
+  ],
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801b2f54",
+      "size": 436
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b8520",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "GetRCMPChunk__Q24RCMP9AV_PLAYERPQ24RCMP7DECODERPPQ24RCMP5CHUNK",
+      "address": "0x801b2f54",
+      "size": 436,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__udivdi3": "0x8026c82c",
+    "_4RCMP.rcmp_sys": "0x803fef20",
+    "STREAM_get": "0x8020b0d8",
+    "SYNCTASK_run": "0x8021811c",
+    "MAD_CODEC_is_chunk_for_codec__4RCMPUi": "0x802739a8",
+    "__Q24RCMP5CHUNK": "0x801b1184",
+    "MAD_CODEC_create__4RCMPv": "0x8027395c",
+    "ChooseCodec__Q24RCMP7DECODERPQ24RCMP5CODECPQ24RCMP5CHUNK": "0x801b0f00",
+    "FreeChosenCodec__Q24RCMP7DECODER": "0x801b0f48",
+    "STREAM_release": "0x8020b258",
+    "STREAM_isendofstream": "0x8020b40c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "avplayer.cpp",
+  "original_file_index": 2339
+}

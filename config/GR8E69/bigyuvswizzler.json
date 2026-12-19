@@ -1,0 +1,91 @@
+{
+  "id": "bigyuvswizzler",
+  "source": "src/ea/bigyuvswizzler.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801b4a78",
+      "size": 2224
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b8690",
+      "size": 56
+    },
+    {
+      "name": ".rodata.name",
+      "address": "0x802b867c",
+      "size": 20,
+      "target_name": ".rodata"
+    }
+  ],
+  "functions": [
+    {
+      "name": "DELETE_tBigYUVSwizzler__FP15tBigYUVSwizzler",
+      "address": "0x801b4a78",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "NEW_tBigYUVSwizzlerTexture__FP9_GXTexObjN20",
+      "address": "0x801b4ac4",
+      "size": 468,
+      "binding": 1
+    },
+    {
+      "name": "tBigYUVSwizzler_DrawSetup__FP15tBigYUVSwizzlerP9_GXTexObjN21",
+      "address": "0x801b4c98",
+      "size": 1680,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "DELETE_tBigSwizzler__FP12tBigSwizzler": "0x801b540c",
+    "_4RCMP.rcmp_sys": "0x803fef20",
+    "NEW_tBigSwizzlerTexture__FP9_GXTexObj": "0x801b546c",
+    "DCFlushRange": "0x802545d4",
+    "GXInitTlutObj": "0x80246e60",
+    "GXSetIndTexCoordScale": "0x80247820",
+    "GXInitTexObjLOD": "0x80246ac8",
+    "GXLoadTlut": "0x80246e98",
+    "GXLoadTexObj": "0x80246e0c",
+    "GXSetTevKColor": "0x80247d10",
+    "GXSetTevSwapModeTable": "0x80247e84",
+    "GXSetNumTexGens": "0x80244744",
+    "GXSetTexCoordGen2": "0x802444c4",
+    "GXSetIndTexMtx": "0x802476a8",
+    "GXSetNumIndStages": "0x80247a50",
+    "GXSetIndTexOrder": "0x80247964",
+    "GXSetTevIndirect": "0x8024763c",
+    "GXSetNumTevStages": "0x80248170",
+    "GXSetTevOrder": "0x80247fd4",
+    "GXSetTevIndRepeat": "0x80247abc",
+    "GXSetTevColorOp": "0x80247c40",
+    "GXSetTevColorIn": "0x80247bb8",
+    "GXSetTevAlphaOp": "0x80247ca8",
+    "GXSetTevAlphaIn": "0x80247bfc",
+    "GXSetTevSwapMode": "0x80247e3c",
+    "GXSetTevKColorSel": "0x80247d84"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "bigyuvswizzler.cpp",
+  "original_file_index": 2350
+}

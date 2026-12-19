@@ -212,6 +212,14 @@ template <class T> class list {
 // A vector over caller storage; the destructor frees the storage only when owned.
 template <class T> class fast_vec {
   public:
+    fast_vec(int grow = -1) : data(0), unknown_04(0), count(0), capacity(0), owned(1), growth(grow) {}
+    void UseBuffer(T *storage, int size) {
+        if (owned && data)
+            DWI_free(data);
+        data = storage;
+        capacity = size;
+        owned = 0;
+    }
     fast_vec(T *storage, int size, int grow = 12) : data(storage), unknown_04(0), count(0), capacity(size), owned(0), growth(grow) {}
     ~fast_vec() {
         if (owned && data)

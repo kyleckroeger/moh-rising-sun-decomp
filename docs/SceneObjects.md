@@ -73,12 +73,13 @@ views and does not assert the original class layouts or inheritance order.
 `CreateDumpObject` builds a stack `BSGO_Dummy` (`BSGO_Basic` plus a `WeakPtr<ISceneNode, 8>` and four
 proximity words) so `ForceUpdateProximityTriggerStatus` can see the new object. `BSGO_Soldier`'s scene
 node is a `WeakPtr<CSoldierObject, 8>` (the table symbol is in the image), and `CreateGerman` assigns it. `BSGO_Basic`'s destructor
-is implicit: the weak copy has no table store and callers reduce it to `ISubject`'s. The string "Team"
-at `0x802a705c` is first used by `CreateGerman` and shared by `CreateCollisionVolume`,
-`CreateSpecialThrownObject`, `CreateRootHierObject`, `CreateDestructable` and `CreatePlayer`, so those
-functions can only verify inside one unit with `CreateGerman`. The double literals also mean each unit's
-`.rodata` must end on an eight-byte boundary, which is why `CreateGerman` and `CreateBasicAnimatedMech`
-share a unit.
+is implicit: the weak copy has no table store and callers reduce it to `ISubject`'s.
+
+The shared string at `0x802a705c` is `HitPoints`. `Team` starts at `0x802a7014`.
+`CreateGerman` and `CreateBasicAnimatedMech` still share a unit. Splitting
+their word-aligned strings into named sections lets the other fragments use
+the same literals and preserves eight-byte alignment for the double literals.
+
 `CSoldierObject`'s attach slots compile as `(this + i * 112) + offset`, which the compiler only does when the
 element's alignment differs from the access mode's, so the element is declared above word alignment. That
 alignment is inferred: the real type's other members are unknown.
@@ -91,11 +92,54 @@ particle systems, 10 projector and 11 animated mechanic. A delayed destruction r
 more than one frame old. A queued German counts towards the non-visible soldier cull once it has
 waited more than six frames. `CreateEnemy` compares the child script with `BOT3` to choose a bot.
 `ShutdownObjectCreators` rebuilds the container in place, and the original tests the address first.
-Each `BSGO_*` destruction unlinks the object, removes its scene node, destroys the script object and
-deletes itself; each class keeps a 24-byte block with its scene node at `+0x14` after the script data.
+The soldier, animation, destructible and tank bindings have 24-byte weak
+references to their scene nodes. `BSGO_Player` instead keeps its node at
+`+0x38` inside a binding embedded in the player. Its `Destroy` cleans up the
+player, destroys the script object and clears both pointers in place.
 `DestroySingleQueueElement` sends message 264 before calling `Destroy`.
 `DeleteSpecialThrownObject` calls `CleanUp` at table offset 840, one slot before the attachable table's,
 because a thrown object's table has no `FindAttachNode`.
+
+### Spawn queue and script bindings
+
+These AI-assisted `objcreate.cpp` reconstructions use the existing ProDG
+3.8.1 profile. The addresses and sizes below identify complete functions.
+
+| Function | Address | Bytes | Observed behavior |
+| --- | --- | ---: | --- |
+| `QueueCreateGerman` | `0x80127d28` | 228 | Writes one of 15 queue entries and wraps the tail. If it reaches the head, the routine undoes that entry and decrements the spawned count. The per-frame queue count still increases. |
+| `CreateCollisionVolume` | `0x80128894` | 1,852 | Builds a sphere for proximity type 0 or a box for type 2. Other types pass a null volume to `Init`. The box uses the negative of `Proximity3` for depth. |
+| `CreateSpecialThrownObject` | `0x80128fd0` | 520 | Returns null on allocation failure. A successful object enters the scene with collision ID 18 even when no script is present. |
+| `CreateRootHierObject` | `0x80129270` | 2,092 | Creates both bounding boxes, binds the root to itself and initializes three weapons and AI when the root is a tank. |
+| `CreateDestructable` | `0x8012a278` | 2,428 | Caches three canister CRCs and excludes those models before allocation. Missing hit points default to 1. Script event 41 uses a true final flag. |
+| `CreatePlayer` | `0x8012ac14` | 436 | Uses the embedded binding at player `+0x10e0`. Single-player health comes from the trigger. Multiplayer health comes from the slot selected by the player's virtual index. |
+
+The constructor table stores identify `WeakPtr<ISceneNode, 8>` at
+`BSGO_Destructable + 0x20` and `WeakPtr<CHierObject, 8>` at
+`BSGO_Tank + 0xe4`. The existing accessors and destruction routines
+still match with those views. `GetScriptData` returns the address at
+`+0x14` in each binding. Each creator clears four proximity words when
+the target does so. The collision-volume path leaves them untouched.
+The player and tank interfaces used by the callers are scoped table
+views. The return pointer in the root caller is read at word two for
+its script. Field names, original helper boundaries and the meanings
+of the other script words remain uncertain.
+
+The project checks all copies of three shared pools, then emits each
+owner's bytes once. `scene_ObjCreateGerman` owns the 12-byte `HitPoints`
+pool and the 36-byte weapon-slot pool at `0x802a701c`. The collision
+volume unit owns the two mechanic diagnostics at `0x802a722c` (180
+bytes), also used by the destructible creator. The pointer casts at
+call sites keep the compiler from copying these strings into the
+fragment's default literal pool. The static CRCs and their guards
+occupy 24 bytes at `0x8032cdb4`. No data contributes code credit.
+
+`tests/test_object_creation.py` compares the original and compiled
+functions in isolated PowerPC runs. Cases cover queue rollover and
+overflow, missing child scripts, shape selection, tank and ordinary
+roots, cached exclusions, allocation failure and both health sources.
+Script, factory, geometry and scene services are stubbed. These tests
+do not establish in-game behavior.
 
 `CStaticObject::SetMovementPath` keeps its path and look traversals at `+0xd0` and `+0xa0`. In
 `MakeNoise`, the object skipped by the loop is read from a stack structure that is never written in this

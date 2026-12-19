@@ -1,0 +1,48 @@
+{
+  "id": "eagl_rendercontext_receive",
+  "source": "src/eagl/eagl_rendercontext_receive.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801dc840",
+      "size": 212
+    }
+  ],
+  "functions": [
+    {
+      "name": "ReceiveToken__Q212EAGLInternal20RenderContextPrivateUs",
+      "address": "0x801dc840",
+      "size": 212,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_Q212EAGLInternal20RenderContextPrivate.gWaitingForEndFrameToken": "0x802cdb54",
+    "_Q212EAGLInternal20RenderContextPrivate.gLastToken": "0x802cdb30",
+    "GXReadPixMetric": "0x80249970",
+    "_Q212EAGLInternal20RenderContextPrivate.gPixPassedZTest": "0x8044be2c",
+    "_Q212EAGLInternal20RenderContextPrivate.gPixSubmitted": "0x8044de2c",
+    "_Q212EAGLInternal20RenderContextPrivate.gVisibilityValid": "0x8044fe2c",
+    "ReleaseGPBreakPoint__Q212EAGLInternal20RenderContextPrivate": "0x801dca50"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "rendercontext.cpp",
+  "original_file_index": 2616
+}

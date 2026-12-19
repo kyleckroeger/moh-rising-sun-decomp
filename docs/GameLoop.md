@@ -65,18 +65,19 @@ are skipped. Scoped allocation labels restore the previous DWI label on exit.
 
 ## Movie comparisons
 
-Both bodies are guarded by `DECOMP_COMPARE`. Rebuild them with
-`python3 tools/comparisons.py`. Their original code remains in the verified
-image and neither contributes exact progress.
+[`PlayDemoMovie_Update`](../src/game/mainloop_demo_update.cpp) now links all
+272 bytes at `0x80168904` along with its 12-byte constant pool. The boolean
+return inferred for the [shell playback overload](Frontend.md#shell-movies-localization-and-multiplayer-menus)
+puts the caller's two argument loads in the original order. No changes to the demo's decision logic were needed.
 
-| Function | Original and rebuilt size | Different bytes | objdiff similarity |
-| --- | ---: | ---: | ---: |
-| `PlayDemoMovie_Update` | 272 | 6 | 98.235290% |
-| `Gameloop_LoadLevelPlayIntroMovie` | 596 | 31 | 99.140940% |
+Any input resets the timer. With no input, the shell checks the demo-screen flag
+at 1,800 ticks. At 5,400 ticks the legal intro instead requests automatic playback
+and sets the flag at `g_GameFlow + 0xc`. The field name `startingMP` remains tentative.
 
-The demo update schedules the two `PlayMovie` argument loads in the opposite
-order. It also sets the flag at `g_GameFlow + 0xc` on the long timeout.
-The existing name `startingMP` is tentative. Intro playback differs in saved
+`Gameloop_LoadLevelPlayIntroMovie` remains guarded by `DECOMP_COMPARE`. Rebuild
+its comparison with `python3 tools/comparisons.py`. It has 31 differing bytes out
+of 596 and 99.140940% objdiff similarity. The original function remains in the
+image with no source credit. Intro playback differs in saved
 register use and frame size. The target retains the zero save-point result
 across calls and reuses it to disable skipping. The legal movie cases share
 that behavior. Borrowing can change the requested heap size, so the return

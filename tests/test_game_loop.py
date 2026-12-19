@@ -333,7 +333,7 @@ class GameLoopRuntime(unittest.TestCase):
         self.paired(EXACT / "mainloop_wait", skip_movie, [None, 0, 112, 119])
 
     def test_idle_demo(self):
-        self.paired(ppc.BASE / "compare_mainloop_demo_update", demo,
+        self.paired(EXACT / "mainloop_demo_update", demo,
                     [(1798, 0, 0, 1), (1799, 0, 0, 1), (1799, 0, 0, 0),
                      (5399, 2, 0, 1), (5399, 2, 1, 1)])
 

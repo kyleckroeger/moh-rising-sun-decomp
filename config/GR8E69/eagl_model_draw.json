@@ -1,0 +1,62 @@
+{
+  "id": "eagl_model_draw",
+  "source": "src/eagl/eagl_model_draw.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801da0ac",
+      "size": 1268
+    }
+  ],
+  "functions": [
+    {
+      "name": "Draw__Q24EAGL5ModelRC7MATRIX4",
+      "address": "0x801da0ac",
+      "size": 1268,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "Get__Q24EAGL6Device": "0x801db480",
+    "GetCurrentContext__CQ24EAGL6Device": "0x801db448",
+    "GetCurrentViewPort__CQ24EAGL17RenderContextBase": "0x801dd5a4",
+    "GetEnableModelSphereCull__Q24EAGL8ViewPort": "0x801e40f4",
+    "IsSphereInView__Q24EAGL8ViewPortRC6COORD3f": "0x801e37e4",
+    "_Q24EAGL13RenderContext.gCurrentFrameNumber": "0x802ce208",
+    "_12EAGLInternal.gGlobalModelMatrix": "0x803ff234",
+    "_12EAGLInternal.gGlobalViewProjectionMatrix": "0x803ff2b4",
+    "BuildMatrix__Q24EAGL9TransformPC7MATRIX4": "0x801e21dc",
+    "PrependMatrix__Q24EAGL9TransformPC7MATRIX4": "0x801e24fc",
+    "_12EAGLInternal.gGlobalModelViewProjectionMatrix": "0x803ff2f4",
+    "_12EAGLInternal.gGlobalViewMatrix": "0x803ff1f4",
+    "_12EAGLInternal.gGlobalModelViewMatrix": "0x803ff274",
+    "Patch__Q24EAGL5ModelPQ24EAGL9Variation": "0x801dabf8",
+    "_12EAGLInternal.CurrentVariation": "0x802cdae0",
+    "ModelSetScale__12EAGLInternalRC6COORD4T1": "0x801dd5e4",
+    "GetDebugTokenEnable__Q24EAGL22RenderContextExtension": "0x801dd190",
+    "SendDebugToken__Q24EAGL22RenderContextExtension": "0x801dc914",
+    "_Q24EAGL7GeoPrim.gLastIdentifier": "0x802ce210",
+    "_Q24EAGL7GeoPrim.gLastCompBlockIdx": "0x802ce214",
+    "_Q24EAGL12RenderMethod.gCleanUpFunction": "0x802ce218"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "model.cpp",
+  "original_file_index": 2604
+}
