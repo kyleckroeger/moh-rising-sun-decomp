@@ -1386,7 +1386,7 @@
       "src/game/mainloop_callbacks.cpp": "48115aaeab94b196275740eea3d73b71759d60dddf85632b90bdd531b53c1733",
       "src/game/mainloop_controllers.cpp": "a1eef101bef2a77d01d70e9719478576ca4cd2c47d830eb69db5cbcecbeb0afb",
       "src/game/mainloop_demo_reset.cpp": "81fff4a79771cf6ed4604d6bb1d8ddcee4dc573a9c6d4ce5e36fa5cdbfad992a",
-      "src/game/mainloop_demo_update.cpp": "54e6285b2bb94791ae7a85bceb2688e9f7ee1756edb489b4e465432aa4ed2844",
+      "src/game/mainloop_demo_update.cpp": "f80e6060ebdbd652037b85bd91f5bd189460bb7df5ad1ea97e90a5ca092e5efa",
       "src/game/mainloop_intro_info.cpp": "f8750af2ee26fdb885e3cbf70037529bb767743b95c3038c8aeea99cf0e02301",
       "src/game/mainloop_intro_play.cpp": "0d84e76e47751add27cedda4cb9e087654bd90a75bec5d120dcbda738303e178",
       "src/game/mainloop_load.cpp": "6e57b7954ace848c6322bf5dee2315ec9e56b2e5729b2cd7dbeb76c54d369a9a",
@@ -4767,7 +4767,6 @@
       "config/GR8E69/comparisons/loading_DynamicLoaderInitialize.json": "09ba22038ae1c060bea682e1f15ee9be4f9069ec9b554ce82b9625df2634d8cd",
       "config/GR8E69/comparisons/loading_SymbolPoolSearch.json": "5b45b1b5f1215abf4bdadb049e5ece9e12722a7f6a87e1574e00e4d06406216d",
       "config/GR8E69/comparisons/locale_string.json": "6464e9e38efcad2cddf7b0ad9a2d1529c94b599997d6c7e76660d678f58db40a",
-      "config/GR8E69/comparisons/mainloop_demo_update.json": "a017c24f65a03cf0cef5dfdcf602911f553ad07c7707c88912f7dfff2d5a3f45",
       "config/GR8E69/comparisons/mainloop_intro_play.json": "a3424ecaa727438f58e1433eb6a7a8db9adf1266cade2a012a6a5cf08d8473da",
       "config/GR8E69/comparisons/mc_public_card_queries.json": "70080603c103c23342e41d66d01321911ab720f086421af1f28495e18c101d7d",
       "config/GR8E69/comparisons/mc_save_load.json": "727f3c508b66a1a253ced86eb91b5593204d479dbb6eb16e5f939176ebd42d86",
@@ -4870,7 +4869,7 @@
       "config/GR8E69/comparisons/trigger_find_machine_guns.json": "806aa0dc3473b8b533dc1cb813d23b161844f58818e9fe2158ddc840ad21ddd0",
       "config/GR8E69/comparisons/trigger_proximity_update.json": "5b7865e9f631827d7f947c4e4316d480d273c5112cfa522c70a819d0c0ba70c6",
       "config/GR8E69/comparisons/trigger_proximity_volumes.json": "efdf34b92b08947c79a6569f261213feb35cbc7b0f3333d7b2622c31852443f2",
-      "config/GR8E69/comparisons.json": "5938b71cce6850262cf64102c6eaa4a3e3c1bf369c56e3d750f9d90b7cbffd34",
+      "config/GR8E69/comparisons.json": "d84ff4e5fb02ff9bee5469cf4a430a371f1ae23992a0e5f3aeb405cd71e105bb",
       "config/GR8E69/compartment_draw_enabled.json": "730b38a0998449f373a9662e21aca81719a2c97d3343655dd4bdbf108cf66b4e",
       "config/GR8E69/compartment_init.json": "c81d407c5a80e7637234adc8c653bb20d536159d7c6b2a164ec1cc43f40f1a7c",
       "config/GR8E69/compartment_instance_loaders.json": "823865f150f0812ae043dcb98a095dea11de008524e96be32931e73f394fa31c",
@@ -5635,6 +5634,7 @@
       "config/GR8E69/mainloop_callbacks.json": "2dfe9bf6b0865b12e2fdb04f0bb392835cf390e6321f903734c6767e455e2604",
       "config/GR8E69/mainloop_controllers.json": "f0b90c4f2c448064967d6c497850626c2cdf8b951e09787c581bebf7482e5f2c",
       "config/GR8E69/mainloop_demo_reset.json": "72d20df49a609630b3c5870a84ea27cf6227c0e68d88d8214443afa7928abfc5",
+      "config/GR8E69/mainloop_demo_update.json": "533ce1c2793d7c87389559e47e8af62d69f6eeb8e291d700c1bdf32155a54054",
       "config/GR8E69/mainloop_intro_info.json": "0580e890377ea68e497ce457096e4e6777307dc56ea8bbda0c34a3255b7367cb",
       "config/GR8E69/mainloop_load.json": "5cfc2127ca49ba2c941de3c3001988c93d9ae38759ef97049ef081ae82411a4b",
       "config/GR8E69/mainloop_players.json": "5f06889c9ad3e531a94f4bd95b32231ebefae7acc65c37374e90c4a5e328ecfe",
@@ -6049,7 +6049,7 @@
       "config/GR8E69/popup_message_dtor.json": "ad615c2d02ccd9d8fdee2dcbab40f5598d04222fc26509841431b89f6c5c011b",
       "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
       "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
-      "config/GR8E69/project.json": "6dc95b696e83c65512430a6a385893ec9ca20dd44e2fd947cbf42aa253a4e91e",
+      "config/GR8E69/project.json": "03a3108ac808937bd7b80ba7350ee41e559aa1ab271106b91e4cf9cf67c6c914",
       "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
       "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
       "config/GR8E69/projectile_collision_id.json": "f5218fa896d09cc78c143f20c86bf74f21af1c0b47093737d74acd284b8c5bf5",
@@ -14232,30 +14232,6 @@
         "diff_sha256": "4562b37b539e421ecdef9eac6875d761eee0d82a7d8ed0895ed73ecd8d91e6d4"
       },
       {
-        "id": "compare_mainloop_demo_update",
-        "functions": [
-          {
-            "name": "PlayDemoMovie_Update__FfP13CStaticScreen",
-            "address": "0x80168904",
-            "size": 272,
-            "binding": 1,
-            "compiled_address": "0x80168904",
-            "compiled_size": 272,
-            "target_sha256": "f1ac54a3816103fc59d163aa76ba4d1858d6521fd4194e5c87b4c0b597a7e0dc",
-            "compiled_sha256": "f1ac54a3816103fc59d163aa76ba4d1858d6521fd4194e5c87b4c0b597a7e0dc",
-            "differing_bytes": 0,
-            "status": "exact_unlinked",
-            "objdiff_percent": 100.0,
-            "fuzzy_match_percent": 100
-          }
-        ],
-        "object_sha256": "b0ef68a0e639374fc39f3629c1d40ba1439803f765114e0eee3a1155783976a5",
-        "linked_sha256": "25bb2868438e881cf9e07441f0676088417b4c90bf65ca61564a7eecde4a99d9",
-        "target_object_sha256": "f55e68056f1a37565c3c0e49810528e9b3f1b9603b0948afd4f5db41bd34ff1c",
-        "diff_object_sha256": "f55e68056f1a37565c3c0e49810528e9b3f1b9603b0948afd4f5db41bd34ff1c",
-        "diff_sha256": "5fc4988dff97f1c801ce1a2b352cefbdce3a31bd3052daa78616ea96381acc84"
-      },
-      {
         "id": "compare_mainloop_intro_play",
         "functions": [
           {
@@ -15979,14 +15955,14 @@
   "dol_sha1": "6abed07aefb9be8cb2cd3c4e0fa53a1fde8db04d",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1619836,
+    "matching_code_bytes": 1620108,
     "total_executable_code_bytes": 2492032,
-    "percent": 65.00060994401356,
+    "percent": 65.01152473162463,
     "categories": {
-      "reconstructed_game": 1223488,
+      "reconstructed_game": 1223760,
       "restored_library": 396348
     },
-    "matching_functions": 7967
+    "matching_functions": 7968
   },
   "input_sha256": {
     "config/GR8E69/AX.json": "24ff5b9f21cad950ae286f1789b084b0c66a95faa490b40bcf692a96c0f4328b",
@@ -16728,7 +16704,6 @@
     "config/GR8E69/comparisons/loading_DynamicLoaderInitialize.json": "09ba22038ae1c060bea682e1f15ee9be4f9069ec9b554ce82b9625df2634d8cd",
     "config/GR8E69/comparisons/loading_SymbolPoolSearch.json": "5b45b1b5f1215abf4bdadb049e5ece9e12722a7f6a87e1574e00e4d06406216d",
     "config/GR8E69/comparisons/locale_string.json": "6464e9e38efcad2cddf7b0ad9a2d1529c94b599997d6c7e76660d678f58db40a",
-    "config/GR8E69/comparisons/mainloop_demo_update.json": "a017c24f65a03cf0cef5dfdcf602911f553ad07c7707c88912f7dfff2d5a3f45",
     "config/GR8E69/comparisons/mainloop_intro_play.json": "a3424ecaa727438f58e1433eb6a7a8db9adf1266cade2a012a6a5cf08d8473da",
     "config/GR8E69/comparisons/mc_public_card_queries.json": "70080603c103c23342e41d66d01321911ab720f086421af1f28495e18c101d7d",
     "config/GR8E69/comparisons/mc_save_load.json": "727f3c508b66a1a253ced86eb91b5593204d479dbb6eb16e5f939176ebd42d86",
@@ -16831,7 +16806,7 @@
     "config/GR8E69/comparisons/trigger_find_machine_guns.json": "806aa0dc3473b8b533dc1cb813d23b161844f58818e9fe2158ddc840ad21ddd0",
     "config/GR8E69/comparisons/trigger_proximity_update.json": "5b7865e9f631827d7f947c4e4316d480d273c5112cfa522c70a819d0c0ba70c6",
     "config/GR8E69/comparisons/trigger_proximity_volumes.json": "efdf34b92b08947c79a6569f261213feb35cbc7b0f3333d7b2622c31852443f2",
-    "config/GR8E69/comparisons.json": "5938b71cce6850262cf64102c6eaa4a3e3c1bf369c56e3d750f9d90b7cbffd34",
+    "config/GR8E69/comparisons.json": "d84ff4e5fb02ff9bee5469cf4a430a371f1ae23992a0e5f3aeb405cd71e105bb",
     "config/GR8E69/compartment_draw_enabled.json": "730b38a0998449f373a9662e21aca81719a2c97d3343655dd4bdbf108cf66b4e",
     "config/GR8E69/compartment_init.json": "c81d407c5a80e7637234adc8c653bb20d536159d7c6b2a164ec1cc43f40f1a7c",
     "config/GR8E69/compartment_instance_loaders.json": "823865f150f0812ae043dcb98a095dea11de008524e96be32931e73f394fa31c",
@@ -17596,6 +17571,7 @@
     "config/GR8E69/mainloop_callbacks.json": "2dfe9bf6b0865b12e2fdb04f0bb392835cf390e6321f903734c6767e455e2604",
     "config/GR8E69/mainloop_controllers.json": "f0b90c4f2c448064967d6c497850626c2cdf8b951e09787c581bebf7482e5f2c",
     "config/GR8E69/mainloop_demo_reset.json": "72d20df49a609630b3c5870a84ea27cf6227c0e68d88d8214443afa7928abfc5",
+    "config/GR8E69/mainloop_demo_update.json": "533ce1c2793d7c87389559e47e8af62d69f6eeb8e291d700c1bdf32155a54054",
     "config/GR8E69/mainloop_intro_info.json": "0580e890377ea68e497ce457096e4e6777307dc56ea8bbda0c34a3255b7367cb",
     "config/GR8E69/mainloop_load.json": "5cfc2127ca49ba2c941de3c3001988c93d9ae38759ef97049ef081ae82411a4b",
     "config/GR8E69/mainloop_players.json": "5f06889c9ad3e531a94f4bd95b32231ebefae7acc65c37374e90c4a5e328ecfe",
@@ -18010,7 +17986,7 @@
     "config/GR8E69/popup_message_dtor.json": "ad615c2d02ccd9d8fdee2dcbab40f5598d04222fc26509841431b89f6c5c011b",
     "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
     "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
-    "config/GR8E69/project.json": "6dc95b696e83c65512430a6a385893ec9ca20dd44e2fd947cbf42aa253a4e91e",
+    "config/GR8E69/project.json": "03a3108ac808937bd7b80ba7350ee41e559aa1ab271106b91e4cf9cf67c6c914",
     "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
     "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
     "config/GR8E69/projectile_collision_id.json": "f5218fa896d09cc78c143f20c86bf74f21af1c0b47093737d74acd284b8c5bf5",
@@ -21350,7 +21326,7 @@
     "src/game/mainloop_callbacks.cpp": "48115aaeab94b196275740eea3d73b71759d60dddf85632b90bdd531b53c1733",
     "src/game/mainloop_controllers.cpp": "a1eef101bef2a77d01d70e9719478576ca4cd2c47d830eb69db5cbcecbeb0afb",
     "src/game/mainloop_demo_reset.cpp": "81fff4a79771cf6ed4604d6bb1d8ddcee4dc573a9c6d4ce5e36fa5cdbfad992a",
-    "src/game/mainloop_demo_update.cpp": "54e6285b2bb94791ae7a85bceb2688e9f7ee1756edb489b4e465432aa4ed2844",
+    "src/game/mainloop_demo_update.cpp": "f80e6060ebdbd652037b85bd91f5bd189460bb7df5ad1ea97e90a5ca092e5efa",
     "src/game/mainloop_intro_info.cpp": "f8750af2ee26fdb885e3cbf70037529bb767743b95c3038c8aeea99cf0e02301",
     "src/game/mainloop_intro_play.cpp": "0d84e76e47751add27cedda4cb9e087654bd90a75bec5d120dcbda738303e178",
     "src/game/mainloop_load.cpp": "6e57b7954ace848c6322bf5dee2315ec9e56b2e5729b2cd7dbeb76c54d369a9a",
@@ -82300,6 +82276,24 @@
       "discarded_functions": [],
       "object_sha256": "41d1221416789da1a3af0533b2ab931b66414dfcdc8700689412df8c4507d789",
       "linked_sha256": "90f75107b23cb514287a522dfb57eea157dd05a4dfc21102a801de2434e47116"
+    },
+    {
+      "id": "mainloop_demo_update",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 272,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "b0ef68a0e639374fc39f3629c1d40ba1439803f765114e0eee3a1155783976a5",
+      "linked_sha256": "25bb2868438e881cf9e07441f0676088417b4c90bf65ca61564a7eecde4a99d9"
     }
   ],
   "code_map": {
@@ -90739,18 +90733,6 @@
             "kind": "function",
             "name": "_GLOBAL_.I.g_pSoundDebugData",
             "evidence": "local-file-symbol"
-          }
-        ]
-      },
-      {
-        "name": "Unknown file/.text @ 80168904",
-        "ranges": [
-          {
-            "address": "0x80168904",
-            "size": 272,
-            "kind": "function",
-            "name": "PlayDemoMovie_Update__FfP13CStaticScreen",
-            "evidence": "unknown-file"
           }
         ]
       },

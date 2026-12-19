@@ -1,14 +1,20 @@
 {
-  "id": "compare_mainloop_demo_update",
+  "id": "mainloop_demo_update",
   "source": "src/game/mainloop_demo_update.cpp",
   "category": "reconstructed_game",
-  "profile_from": "mainloop_intro_info.json",
-  "evidence": "docs/GameLoop.md#movie-comparisons",
-  "strip_unused": false,
-  "comparison_functions": [
-    "PlayDemoMovie_Update__FfP13CStaticScreen"
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
   ],
-  "context_units": [],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
   "sections": [
     {
       "name": ".text",

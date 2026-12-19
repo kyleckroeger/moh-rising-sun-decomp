@@ -3057,7 +3057,8 @@
     "shell_movie_playback.json",
     "shell_init_localizer.json",
     "shell_mp_join_screen.json",
-    "shell_play_sound.json"
+    "shell_play_sound.json",
+    "mainloop_demo_update.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",
