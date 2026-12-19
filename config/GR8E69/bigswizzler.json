@@ -1,0 +1,78 @@
+{
+  "id": "bigswizzler",
+  "source": "src/ea/bigswizzler.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801b5328",
+      "size": 1208
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b86cc",
+      "size": 24
+    }
+  ],
+  "functions": [
+    {
+      "name": "CON_tTileSize2d__FP11tTileSize2dUlUlUlUl",
+      "address": "0x801b5328",
+      "size": 60,
+      "binding": 0
+    },
+    {
+      "name": "CON_tPixAdr2d__FP9tPixAdr2dUlUlP11tTileSize2d",
+      "address": "0x801b5364",
+      "size": 120,
+      "binding": 0
+    },
+    {
+      "name": "GC_swizzleGetPixelOffset16__Fiii",
+      "address": "0x801b53dc",
+      "size": 48,
+      "binding": 0
+    },
+    {
+      "name": "DELETE_tBigSwizzler__FP12tBigSwizzler",
+      "address": "0x801b540c",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "NEW_tBigSwizzlerTexture__FP9_GXTexObj",
+      "address": "0x801b546c",
+      "size": 884,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_4RCMP.rcmp_sys": "0x803fef20",
+    "GXGetTexObjWidth": "0x80246c50",
+    "GXGetTexObjHeight": "0x80246c60",
+    "GXGetTexObjFmt": "0x80246c70",
+    "GXInitTexObj": "0x80246834",
+    "GXInitTexObjLOD": "0x80246ac8",
+    "DCFlushRange": "0x802545d4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "bigswizzler.cpp",
+  "original_file_index": 2352
+}

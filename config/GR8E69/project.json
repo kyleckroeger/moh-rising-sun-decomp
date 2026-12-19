@@ -3021,7 +3021,12 @@
     "scene_ObjCreateCollisionVolume.json",
     "scene_ObjCreateRootHier.json",
     "scene_ObjCreateDestructable.json",
-    "scene_SceneUpdate.json"
+    "scene_SceneUpdate.json",
+    "bigswizzler.json",
+    "bigyuvswizzler.json",
+    "gchw_vd_create.json",
+    "gchw_vd_destroy.json",
+    "gchw_vd_idraw.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

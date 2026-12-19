@@ -543,6 +543,8 @@
       "src/ea/avplayer_ctor.cpp": "6746f33af92f8a3dca7d6f19c8a4101c0550d3d74da9b4866e1e01f9360d29b9",
       "src/ea/avplayer_dtor.cpp": "a5fbe063c71324c88d4803b9fcb28397ffe83207db7c203f3d5e95e34200e016",
       "src/ea/avplayer_time.cpp": "677346a03982230940eca0d8ac84266def598fd278c2b095165dc2dbe321a924",
+      "src/ea/bigswizzler.cpp": "dea4cdc9e0cd90e70365969b0913bdf0152ca31a17ad38c986ae8dc5416e677e",
+      "src/ea/bigyuvswizzler.cpp": "acbe48bc86c6943bc171210c7a36a88f3c2e14ce33c2b8d4f1a5eb03dc91b823",
       "src/ea/codec_destructor.cpp": "d1ee6a184c8e17e2d06d58db420f1165b82559c8d17ed9f16ee48a5f2303cc85",
       "src/ea/cpu_detect.cpp": "d14f0d0fa8e41bf987941fd548c3c62085ee8d96183fd10a8350ccfc3e84ecdf",
       "src/ea/debugbreak.cpp": "d50f4e6762b140affcc38bffd64450e3fd3e14f625ff3c1b0101c206ec715ef4",
@@ -563,7 +565,10 @@
       "src/ea/fontinit.cpp": "23ee3e1e4457de8dba71c1b08e1355e02844f0753acb1b2cdf4d8bc9ab7e7fa3",
       "src/ea/fontkern.cpp": "f9c9387cc69998804f226f0bf31880bb8dc9a5d7df7623a5df8b393f7e583e93",
       "src/ea/fontnull.cpp": "7d58cba7af64d0c5f5dc2c87feb4b8c4b7cf0016f7e52571102780a435fbc591",
+      "src/ea/gchw_vd_create.cpp": "eed87d1d616789085da53b46b978477305defc756f4e59c876b1e067c7cbd38c",
+      "src/ea/gchw_vd_destroy.cpp": "319a5734b2f377e3b96bd4481de538778e275602e535b6292e8c4b0668348f68",
       "src/ea/gchw_vd_draw.cpp": "833342613de183885b97081289399b6fb871daf629ea5db35c6ae792d604a8c9",
+      "src/ea/gchw_vd_idraw.cpp": "1cb027b01f7b0affa1b0ecfa7842cf00d445511e885836e107acab5063fda935",
       "src/ea/gchw_vd_setters.cpp": "066b3a421094bb5f71c42682307b2babaad374f41568eea555087a3cea962a7e",
       "src/ea/hlafile.cpp": "69eb87c6ebec4acc4d2789e1d59f3ff40b0313867571560e6dc885a7bc4ac823",
       "src/ea/hlsfile.cpp": "41342545a03c92e31fbf7cf30fb392194f2274d76ba1f85f91cbfa2a2b396b05",
@@ -3540,6 +3545,7 @@
       "include/game/AvPlayer.h": "ee5373fca262bf54fd66e19125fe4c512d5a3ff3ce27f97ea7d292b46204a6a1",
       "include/game/BPD.h": "951c25152a53b8cdef59e0eaaca1cfab1122979e10f4f57f8a5447114865dd75",
       "include/game/BSGameObject.h": "51c5d3ea0adf00a425207d089ccc822373e80cc78b511d39bc7b5756ce9f884d",
+      "include/game/BigSwizzler.h": "122fbcf9632c1dd0041e45babc0722ca28f1416769a21ccdee6aedcd81ed7520",
       "include/game/BotArea.h": "5bd84905ffcc13442cfa4d7c2212380180a140a638bfa43bcd38abe53937b743",
       "include/game/Box.h": "7c189d79a5e3f0d1404deb702ae90a8ffea1973ff6e2b9335ad177afa8dcced1",
       "include/game/BoxSetters.h": "26767b5ffc1d3ea577d5fab9dcbdcdb9fc00b15151d33e340145a677fb958622",
@@ -3695,6 +3701,7 @@
       "include/game/Font.h": "65af4a3e54767c2f06425d404ed1f3528dc992411ad7005a60427e277e4c349a",
       "include/game/FontDriver.h": "d513f6eb4007a54472c564cd01583e22437fe349201e0c3a97ed9cb24f60c435",
       "include/game/Frustum.h": "8be3b2e7f728716449d3a6b92ddb3dea8d390be9b97b27d0ca7856abc9a5f1dd",
+      "include/game/GCHWFrame.h": "27d87cc616d4891d89a92b4d786e3728b8be8ded94f619a90e753b576d60479d",
       "include/game/GameLoop.h": "38cf59b2381ffdc70b9befb0e410c89d8d790b3089ced835a016c6a2d6aca3e3",
       "include/game/GameSettings.h": "39a11099f90823df2b9b7d8b622e30ebee5eda04890b49da249af72ea3c1d46a",
       "include/game/GameSettingsViews.h": "9675ca9ce1434f6011c16bed56494273e18a6e97e4b9f6b744b6a3935eb0629a",
@@ -3826,7 +3833,8 @@
       "include/game/Thrown.h": "62c70dfcb9ad0243eba5bdf633073bb2563d3fe2b4da6bdcae42452c547912db",
       "include/game/Toilet.h": "ed7dbae7190d3b2e25c80e372741fca6480d34c3be248c2c50cbdee776836d2c",
       "include/game/TriggerObject.h": "73e70d537a184c92ad5f8f0e10b773f5efe3306ce871a82852a3c41398f7418b",
-      "include/game/VideoDriver.h": "dd21c14b75db031804f4dfd4afd30fcaf14e5211ed4c37079e3f6ff3e19ee668",
+      "include/game/VideoDriver.h": "5890d3e6ed8c3c4f539fe9a7ffda3ac2995f5d9c297d388a2a6f7efb4736714d",
+      "include/game/VideoDriverBase.h": "9b40fc6f12230b4cd509c9ec77ce96097d23eb4cc713a745a349e15b454b973b",
       "include/game/VolFrustum.h": "1578f0cdde5caf5f5f2640af9f68493e2a7cdd620962447c42a1bc241c9a6d0a",
       "include/game/Volume.h": "cda9e7de972fc28d73bf86418423a8b271c864d60bb53d1eba7d42744622db46",
       "include/game/VolumeKnobs.h": "48683b9d446ed01dc4f7cad621be6c8d8160c79aee45a9f3440dbe431d2d93ed",
@@ -4451,6 +4459,8 @@
       "config/GR8E69/base64.json": "e88ebd5740a86b7f43b5b6812b6c4e81114d43dfae07a3e7429abb7c6a1bfec7",
       "config/GR8E69/base_interface_destructor.json": "4fd61d84f27b578a5bf3c08c40262e5f7cf3a93e7b1d1ce04a1fe8459f69987c",
       "config/GR8E69/baseline.json": "9ebff32fd809e72fdf889ab49760be2aa1172768f855af86d0251c1fc4da2ef7",
+      "config/GR8E69/bigswizzler.json": "f85aab2456857f6d308cdc2f2cb0cc8377c7481568b0ddd9fee22d404cb2ddca",
+      "config/GR8E69/bigyuvswizzler.json": "69424a8ea9b9d246ecc8e460b54a212c6543f1a333ae338b13651e127e7bf498",
       "config/GR8E69/block_base_destructor.json": "e817613833da4179b81cabf405a167d6a1bea01862cfda23610d4d0fe523ec38",
       "config/GR8E69/block_calculator_constructor.json": "89a0116b0cfebca336ba094a8ae2298ef7385d40d470e65905265e79b2cfe7a3",
       "config/GR8E69/box_create.json": "08b81afd8e39210b2713de6d2c883d05afc7baaac67b5ec7dc4567f59ce7c7bf",
@@ -5412,7 +5422,10 @@
       "config/GR8E69/gc_task_attribute.json": "46f711ff6bcdb946f261e786a115d7ab0eed672514c68060aee3fb4102496f15",
       "config/GR8E69/gc_task_close.json": "3375e6fe29882e4b46309e22e9153854baf95d6c3cefb5c13b3854209eabf32b",
       "config/GR8E69/gc_task_seek.json": "62c3530757eede25447ee25b383ee950b75c36eba93b32ff698a95bfa06c7654",
+      "config/GR8E69/gchw_vd_create.json": "7c0eb863cb79fa4ab12a3409349e12ba599f124e3124c7be847f6c0e8979c01b",
+      "config/GR8E69/gchw_vd_destroy.json": "e5fb10828acc197ebe99989a06a19f18131f8af32fbcd95e949f1ba91e2ac261",
       "config/GR8E69/gchw_vd_draw.json": "4c977aa5b69c6350982e9674593fe909a04184b0168c0544440c8b5ed00322f7",
+      "config/GR8E69/gchw_vd_idraw.json": "46053bd38fb5a86b8c0baf3b1110d85ee989c8cb300151995316aab86d20a0ef",
       "config/GR8E69/gchw_vd_setters.json": "1a809e6657edda88805d31c637e4fd28f2bdae3a7905d38c51abc85a4f277991",
       "config/GR8E69/grenade_response_queries.json": "5932b489bfec46bf4c73dad2d1d3bc9faa7acf77d137fb97cac1fdea8d343ecc",
       "config/GR8E69/handler_audioconfig.json": "ae8f2c679d0326ed1c60b81356a99f35c770b2dda6d6b21ec6440823bebfe5e5",
@@ -5973,7 +5986,7 @@
       "config/GR8E69/popup_message_dtor.json": "ad615c2d02ccd9d8fdee2dcbab40f5598d04222fc26509841431b89f6c5c011b",
       "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
       "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
-      "config/GR8E69/project.json": "d25731fde33a45b55e3348a3ee782fdbb446cbe2c922dcf85052f935f8ca107a",
+      "config/GR8E69/project.json": "b884f7af948a3becd8fb50470e3b5c2cfac850cb3339db67675792f51b296fc1",
       "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
       "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
       "config/GR8E69/projectile_collision_id.json": "f5218fa896d09cc78c143f20c86bf74f21af1c0b47093737d74acd284b8c5bf5",
@@ -15778,14 +15791,14 @@
   "dol_sha1": "6abed07aefb9be8cb2cd3c4e0fa53a1fde8db04d",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1595664,
+    "matching_code_bytes": 1601308,
     "total_executable_code_bytes": 2492032,
-    "percent": 64.03063845087061,
+    "percent": 64.2571202938004,
     "categories": {
-      "reconstructed_game": 1199316,
+      "reconstructed_game": 1204960,
       "restored_library": 396348
     },
-    "matching_functions": 7908
+    "matching_functions": 7920
   },
   "input_sha256": {
     "config/GR8E69/AX.json": "24ff5b9f21cad950ae286f1789b084b0c66a95faa490b40bcf692a96c0f4328b",
@@ -16256,6 +16269,8 @@
     "config/GR8E69/base64.json": "e88ebd5740a86b7f43b5b6812b6c4e81114d43dfae07a3e7429abb7c6a1bfec7",
     "config/GR8E69/base_interface_destructor.json": "4fd61d84f27b578a5bf3c08c40262e5f7cf3a93e7b1d1ce04a1fe8459f69987c",
     "config/GR8E69/baseline.json": "9ebff32fd809e72fdf889ab49760be2aa1172768f855af86d0251c1fc4da2ef7",
+    "config/GR8E69/bigswizzler.json": "f85aab2456857f6d308cdc2f2cb0cc8377c7481568b0ddd9fee22d404cb2ddca",
+    "config/GR8E69/bigyuvswizzler.json": "69424a8ea9b9d246ecc8e460b54a212c6543f1a333ae338b13651e127e7bf498",
     "config/GR8E69/block_base_destructor.json": "e817613833da4179b81cabf405a167d6a1bea01862cfda23610d4d0fe523ec38",
     "config/GR8E69/block_calculator_constructor.json": "89a0116b0cfebca336ba094a8ae2298ef7385d40d470e65905265e79b2cfe7a3",
     "config/GR8E69/box_create.json": "08b81afd8e39210b2713de6d2c883d05afc7baaac67b5ec7dc4567f59ce7c7bf",
@@ -17217,7 +17232,10 @@
     "config/GR8E69/gc_task_attribute.json": "46f711ff6bcdb946f261e786a115d7ab0eed672514c68060aee3fb4102496f15",
     "config/GR8E69/gc_task_close.json": "3375e6fe29882e4b46309e22e9153854baf95d6c3cefb5c13b3854209eabf32b",
     "config/GR8E69/gc_task_seek.json": "62c3530757eede25447ee25b383ee950b75c36eba93b32ff698a95bfa06c7654",
+    "config/GR8E69/gchw_vd_create.json": "7c0eb863cb79fa4ab12a3409349e12ba599f124e3124c7be847f6c0e8979c01b",
+    "config/GR8E69/gchw_vd_destroy.json": "e5fb10828acc197ebe99989a06a19f18131f8af32fbcd95e949f1ba91e2ac261",
     "config/GR8E69/gchw_vd_draw.json": "4c977aa5b69c6350982e9674593fe909a04184b0168c0544440c8b5ed00322f7",
+    "config/GR8E69/gchw_vd_idraw.json": "46053bd38fb5a86b8c0baf3b1110d85ee989c8cb300151995316aab86d20a0ef",
     "config/GR8E69/gchw_vd_setters.json": "1a809e6657edda88805d31c637e4fd28f2bdae3a7905d38c51abc85a4f277991",
     "config/GR8E69/grenade_response_queries.json": "5932b489bfec46bf4c73dad2d1d3bc9faa7acf77d137fb97cac1fdea8d343ecc",
     "config/GR8E69/handler_audioconfig.json": "ae8f2c679d0326ed1c60b81356a99f35c770b2dda6d6b21ec6440823bebfe5e5",
@@ -17778,7 +17796,7 @@
     "config/GR8E69/popup_message_dtor.json": "ad615c2d02ccd9d8fdee2dcbab40f5598d04222fc26509841431b89f6c5c011b",
     "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
     "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
-    "config/GR8E69/project.json": "d25731fde33a45b55e3348a3ee782fdbb446cbe2c922dcf85052f935f8ca107a",
+    "config/GR8E69/project.json": "b884f7af948a3becd8fb50470e3b5c2cfac850cb3339db67675792f51b296fc1",
     "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
     "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
     "config/GR8E69/projectile_collision_id.json": "f5218fa896d09cc78c143f20c86bf74f21af1c0b47093737d74acd284b8c5bf5",
@@ -19278,6 +19296,7 @@
     "include/game/AvPlayer.h": "ee5373fca262bf54fd66e19125fe4c512d5a3ff3ce27f97ea7d292b46204a6a1",
     "include/game/BPD.h": "951c25152a53b8cdef59e0eaaca1cfab1122979e10f4f57f8a5447114865dd75",
     "include/game/BSGameObject.h": "51c5d3ea0adf00a425207d089ccc822373e80cc78b511d39bc7b5756ce9f884d",
+    "include/game/BigSwizzler.h": "122fbcf9632c1dd0041e45babc0722ca28f1416769a21ccdee6aedcd81ed7520",
     "include/game/BotArea.h": "5bd84905ffcc13442cfa4d7c2212380180a140a638bfa43bcd38abe53937b743",
     "include/game/Box.h": "7c189d79a5e3f0d1404deb702ae90a8ffea1973ff6e2b9335ad177afa8dcced1",
     "include/game/BoxSetters.h": "26767b5ffc1d3ea577d5fab9dcbdcdb9fc00b15151d33e340145a677fb958622",
@@ -19433,6 +19452,7 @@
     "include/game/Font.h": "65af4a3e54767c2f06425d404ed1f3528dc992411ad7005a60427e277e4c349a",
     "include/game/FontDriver.h": "d513f6eb4007a54472c564cd01583e22437fe349201e0c3a97ed9cb24f60c435",
     "include/game/Frustum.h": "8be3b2e7f728716449d3a6b92ddb3dea8d390be9b97b27d0ca7856abc9a5f1dd",
+    "include/game/GCHWFrame.h": "27d87cc616d4891d89a92b4d786e3728b8be8ded94f619a90e753b576d60479d",
     "include/game/GameLoop.h": "38cf59b2381ffdc70b9befb0e410c89d8d790b3089ced835a016c6a2d6aca3e3",
     "include/game/GameSettings.h": "39a11099f90823df2b9b7d8b622e30ebee5eda04890b49da249af72ea3c1d46a",
     "include/game/GameSettingsViews.h": "9675ca9ce1434f6011c16bed56494273e18a6e97e4b9f6b744b6a3935eb0629a",
@@ -19564,7 +19584,8 @@
     "include/game/Thrown.h": "62c70dfcb9ad0243eba5bdf633073bb2563d3fe2b4da6bdcae42452c547912db",
     "include/game/Toilet.h": "ed7dbae7190d3b2e25c80e372741fca6480d34c3be248c2c50cbdee776836d2c",
     "include/game/TriggerObject.h": "73e70d537a184c92ad5f8f0e10b773f5efe3306ce871a82852a3c41398f7418b",
-    "include/game/VideoDriver.h": "dd21c14b75db031804f4dfd4afd30fcaf14e5211ed4c37079e3f6ff3e19ee668",
+    "include/game/VideoDriver.h": "5890d3e6ed8c3c4f539fe9a7ffda3ac2995f5d9c297d388a2a6f7efb4736714d",
+    "include/game/VideoDriverBase.h": "9b40fc6f12230b4cd509c9ec77ce96097d23eb4cc713a745a349e15b454b973b",
     "include/game/VolFrustum.h": "1578f0cdde5caf5f5f2640af9f68493e2a7cdd620962447c42a1bc241c9a6d0a",
     "include/game/Volume.h": "cda9e7de972fc28d73bf86418423a8b271c864d60bb53d1eba7d42744622db46",
     "include/game/VolumeKnobs.h": "48683b9d446ed01dc4f7cad621be6c8d8160c79aee45a9f3440dbe431d2d93ed",
@@ -20260,6 +20281,8 @@
     "src/ea/avplayer_ctor.cpp": "6746f33af92f8a3dca7d6f19c8a4101c0550d3d74da9b4866e1e01f9360d29b9",
     "src/ea/avplayer_dtor.cpp": "a5fbe063c71324c88d4803b9fcb28397ffe83207db7c203f3d5e95e34200e016",
     "src/ea/avplayer_time.cpp": "677346a03982230940eca0d8ac84266def598fd278c2b095165dc2dbe321a924",
+    "src/ea/bigswizzler.cpp": "dea4cdc9e0cd90e70365969b0913bdf0152ca31a17ad38c986ae8dc5416e677e",
+    "src/ea/bigyuvswizzler.cpp": "acbe48bc86c6943bc171210c7a36a88f3c2e14ce33c2b8d4f1a5eb03dc91b823",
     "src/ea/codec_destructor.cpp": "d1ee6a184c8e17e2d06d58db420f1165b82559c8d17ed9f16ee48a5f2303cc85",
     "src/ea/cpu_detect.cpp": "d14f0d0fa8e41bf987941fd548c3c62085ee8d96183fd10a8350ccfc3e84ecdf",
     "src/ea/debugbreak.cpp": "d50f4e6762b140affcc38bffd64450e3fd3e14f625ff3c1b0101c206ec715ef4",
@@ -20280,7 +20303,10 @@
     "src/ea/fontinit.cpp": "23ee3e1e4457de8dba71c1b08e1355e02844f0753acb1b2cdf4d8bc9ab7e7fa3",
     "src/ea/fontkern.cpp": "f9c9387cc69998804f226f0bf31880bb8dc9a5d7df7623a5df8b393f7e583e93",
     "src/ea/fontnull.cpp": "7d58cba7af64d0c5f5dc2c87feb4b8c4b7cf0016f7e52571102780a435fbc591",
+    "src/ea/gchw_vd_create.cpp": "eed87d1d616789085da53b46b978477305defc756f4e59c876b1e067c7cbd38c",
+    "src/ea/gchw_vd_destroy.cpp": "319a5734b2f377e3b96bd4481de538778e275602e535b6292e8c4b0668348f68",
     "src/ea/gchw_vd_draw.cpp": "833342613de183885b97081289399b6fb871daf629ea5db35c6ae792d604a8c9",
+    "src/ea/gchw_vd_idraw.cpp": "1cb027b01f7b0affa1b0ecfa7842cf00d445511e885836e107acab5063fda935",
     "src/ea/gchw_vd_setters.cpp": "066b3a421094bb5f71c42682307b2babaad374f41568eea555087a3cea962a7e",
     "src/ea/hlafile.cpp": "69eb87c6ebec4acc4d2789e1d59f3ff40b0313867571560e6dc885a7bc4ac823",
     "src/ea/hlsfile.cpp": "41342545a03c92e31fbf7cf30fb392194f2274d76ba1f85f91cbfa2a2b396b05",
@@ -81353,6 +81379,103 @@
       "discarded_functions": [],
       "object_sha256": "fc7019c129f15cc0180032dc834b3dbba3c96ed59a983e62597f2bbb02b2dffc",
       "linked_sha256": "5b33835ac54b62512f4f077eab2087c84b4a82e5e0b044cd2bc767bb9d32165a"
+    },
+    {
+      "id": "bigswizzler",
+      "category": "reconstructed_game",
+      "functions": 5,
+      "code_bytes": 1208,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates",
+        "-fno-strength-reduce"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "e5cbb73948a005fa7ca45fbfa162000932470601fbd7a52d9fa9e905b525e850",
+      "linked_sha256": "3c5c1f449418fe7343ad11b4c85324dd2dd1322873f7c3b5df672cdc1b1ec348"
+    },
+    {
+      "id": "bigyuvswizzler",
+      "category": "reconstructed_game",
+      "functions": 3,
+      "code_bytes": 2224,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates",
+        "-fno-strength-reduce"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "c061743e25e2ecd30ad910629a94e0fc54dba76a48d411ccc5951c5b9db6d2d6",
+      "linked_sha256": "72e20b45563176230a44fb0c21e7823189666cd08cd307f69131e4dccc1b285f"
+    },
+    {
+      "id": "gchw_vd_create",
+      "category": "reconstructed_game",
+      "functions": 2,
+      "code_bytes": 752,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates",
+        "-fno-strength-reduce"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "698fa5892c93b8e7499d7a7b428b3d4d6b4a5bf26da3d42a593bba27896bbeff",
+      "linked_sha256": "c22f369ad68bd1dc29825142fb13e7f54316650b07a01ca42f693df401893ae5"
+    },
+    {
+      "id": "gchw_vd_destroy",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 124,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates",
+        "-fno-strength-reduce"
+      ],
+      "strip_unused": true,
+      "discarded_functions": [
+        "__dl__7GCHW_VDPv"
+      ],
+      "object_sha256": "e5ef642d2a8c55fa1a32dc3187771c0791857fbd745d3e8e8ab83be68255c9a2",
+      "linked_sha256": "9a0766c40bc70d072a020d8ce0064e9485a28ac293a5722e73b38c89c56f5026"
+    },
+    {
+      "id": "gchw_vd_idraw",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 1336,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates",
+        "-fno-strength-reduce"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "b14cc61b6e4e6e0a28021ace92e91eaf04085a5eca43fcb4e93398ed71abb7fd",
+      "linked_sha256": "d4dbcfdb09b4089bd21653d1191fc8d98b57757d911c1f9044416ff422f3b8c1"
     }
   ],
   "code_map": {
@@ -92900,122 +93023,6 @@
         "marker_interval": [
           "0x801b341c",
           "0x801b3ff0"
-        ]
-      },
-      {
-        "name": "Unknown file/.text @ 801b3ff0",
-        "ranges": [
-          {
-            "address": "0x801b3ff0",
-            "size": 120,
-            "kind": "function",
-            "name": "EAGL_VD_create__4RCMPPQ24RCMP7DECODERPQ24RCMP5FRAMEPQ24EAGL6DevicePQ24EAGL13RenderContext",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x801b4068",
-            "size": 632,
-            "kind": "function",
-            "name": "__7GCHW_VDPQ24RCMP7DECODERPQ24RCMP5FRAMEP16_GXRenderModeObj",
-            "evidence": "unknown-file"
-          }
-        ]
-      },
-      {
-        "name": "Unknown file/.text @ 801b433c",
-        "ranges": [
-          {
-            "address": "0x801b433c",
-            "size": 124,
-            "kind": "function",
-            "name": "_._7GCHW_VD",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x801b43b8",
-            "size": 1336,
-            "kind": "function",
-            "name": "iDraw__7GCHW_VD",
-            "evidence": "unknown-file"
-          }
-        ]
-      },
-      {
-        "name": "Unmatched files/bigyuvswizzler.cpp [inferred file group]",
-        "file_record": 364,
-        "file_name": "bigyuvswizzler.cpp",
-        "ranges": [
-          {
-            "address": "0x801b4a78",
-            "size": 76,
-            "kind": "function",
-            "name": "DELETE_tBigYUVSwizzler__FP15tBigYUVSwizzler",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x801b4ac4",
-            "size": 468,
-            "kind": "function",
-            "name": "NEW_tBigYUVSwizzlerTexture__FP9_GXTexObjN20",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x801b4c98",
-            "size": 1680,
-            "kind": "function",
-            "name": "tBigYUVSwizzler_DrawSetup__FP15tBigYUVSwizzlerP9_GXTexObjN21",
-            "evidence": "adjacent-compiler-markers"
-          }
-        ],
-        "marker_interval": [
-          "0x801b4a78",
-          "0x801b5328"
-        ]
-      },
-      {
-        "name": "Unmatched files/bigswizzler.cpp [inferred file group]",
-        "file_record": 365,
-        "file_name": "bigswizzler.cpp",
-        "ranges": [
-          {
-            "address": "0x801b5328",
-            "size": 60,
-            "kind": "function",
-            "name": "CON_tTileSize2d__FP11tTileSize2dUlUlUlUl",
-            "evidence": "local-file-symbol"
-          },
-          {
-            "address": "0x801b5364",
-            "size": 120,
-            "kind": "function",
-            "name": "CON_tPixAdr2d__FP9tPixAdr2dUlUlP11tTileSize2d",
-            "evidence": "local-file-symbol"
-          },
-          {
-            "address": "0x801b53dc",
-            "size": 48,
-            "kind": "function",
-            "name": "GC_swizzleGetPixelOffset16__Fiii",
-            "evidence": "local-file-symbol"
-          },
-          {
-            "address": "0x801b540c",
-            "size": 96,
-            "kind": "function",
-            "name": "DELETE_tBigSwizzler__FP12tBigSwizzler",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x801b546c",
-            "size": 884,
-            "kind": "function",
-            "name": "NEW_tBigSwizzlerTexture__FP9_GXTexObj",
-            "evidence": "adjacent-compiler-markers"
-          }
-        ],
-        "marker_interval": [
-          "0x801b5328",
-          "0x801b57e0"
         ]
       },
       {

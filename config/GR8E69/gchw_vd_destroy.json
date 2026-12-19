@@ -1,0 +1,59 @@
+{
+  "id": "gchw_vd_destroy",
+  "source": "src/ea/gchw_vd_destroy.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801b433c",
+      "size": 124
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.7GCHW_VD",
+      "address": "0x802ec140",
+      "size": 64,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._7GCHW_VD",
+      "address": "0x801b433c",
+      "size": 124,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "DELETE_tBigYUVSwizzler__FP15tBigYUVSwizzler": "0x801b4a78",
+    "ReleaseFrame__Q24RCMP7DECODERPQ24RCMP5FRAME": "0x801b10c0",
+    "_vt.Q24RCMP12VIDEO_DRIVER": "0x802ec180",
+    "_4RCMP.rcmp_sys": "0x803fef20",
+    "SetPosition__7GCHW_VDfff": "0x801b42e0",
+    "SetScale__7GCHW_VDff": "0x801b4310",
+    "Draw__7GCHW_VDPQ24RCMP5FRAME": "0x801b48f0",
+    "ReDraw__7GCHW_VD": "0x801b493c",
+    "CompleteDraw__7GCHW_VD": "0x801b495c"
+  },
+  "discarded_functions": [
+    "__dl__7GCHW_VDPv"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "hwvideodisplaylist.cpp",
+  "original_file_index": 2345
+}

@@ -642,6 +642,35 @@ are reconstructed. Member names are inferred from the code. `Play`, the no-argum
 `SetupSubtitle` and `GetSubtitle` are not yet: they share `.rodata` that starts with an
 empty string and the unreferenced `bad_alloc` string, and a double literal behind that.
 
+### GameCube video output
+
+The AI-assisted [factory and constructor](../src/ea/gchw_vd_create.cpp),
+[destructor](../src/ea/gchw_vd_destroy.cpp) and [frame draw](../src/ea/gchw_vd_idraw.cpp)
+use the [RCMP compiler profile](Loading.md#rcmp-flags). The destructor unit
+also reproduces the 64-byte `GCHW_VD` virtual table. The base table stays
+external. The [frame views](../include/game/GCHWFrame.h) describe the accessed
+offsets only. Their names and the driver field names are inferred.
+
+The constructor centers the image in the framebuffer. For each frame, bit
+`0x10000000` selects a byte offset stored after the 16-byte image header.
+Otherwise the samples begin immediately after the header. The driver flushes
+luma followed by the second and first chroma planes, then submits a four-vertex
+quad and restores the saved vertex formats. Plane starts use half dimensions
+for chroma, while the flush lengths use a quarter of the full pixel count.
+
+[Texture swizzling](../src/ea/bigswizzler.cpp) builds two IA8 maps covering
+one tile row. The two bytes per sample select a source tile or encode an
+intra-tile offset. Each map uses 4×4 blocks in memory. [YUV setup](../src/ea/bigyuvswizzler.cpp)
+shares one map pair between both chroma planes and builds three 256-entry
+palettes. The 1,600-byte allocation includes an unidentified tail. The name
+pool at `0x802b867c` belongs to this unit, separate from the second copy in
+`bigswizzler.cpp`.
+
+The [isolated PowerPC checks](../tests/test_rcmp_video.py) compare all eight
+supported texture formats, palette data, stage setup, centering, release
+order, both frame layouts and FIFO writes. GX and memory services are
+stubbed. Playback and rendered colors still need runtime verification.
+
 ## Draw context
 
 `CDrawContext` holds thirteen render bins at `+0x120`, each a queue of `DrawCommandData`. Each

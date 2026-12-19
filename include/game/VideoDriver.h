@@ -1,30 +1,17 @@
 #ifndef VIDEODRIVER_H
 #define VIDEODRIVER_H
 // RCMP's video driver and its hardware implementation. Class and method names come from the
-// original symbols; member names follow what the code does with them.
-#include "Rcmp.h"
+// original symbols. Member names follow what the code does with them.
+#include "VideoDriverBase.h"
 
 struct tBigYUVSwizzler;
-
-namespace RCMP {
-
-class VIDEO_DRIVER {
-public:
-    virtual ~VIDEO_DRIVER() {}
-    virtual void SetPosition(float, float, float) = 0;
-    virtual void SetScale(float, float) = 0;
-    virtual void Draw(FRAME *) = 0;
-    virtual void ReDraw() = 0;
-    virtual void CompleteDraw() {}
-
-    DECODER *decoder;
-};
-
-}
+struct _GXRenderModeObj;
 
 class GCHW_VD : public RCMP::VIDEO_DRIVER {
 public:
+    GCHW_VD(RCMP::DECODER *, RCMP::FRAME *, _GXRenderModeObj *);
     virtual ~GCHW_VD();
+    static void *operator new(unsigned int);
     static void operator delete(void *p) { RCMP::rcmp_sys.release(p); }
     virtual void SetPosition(float x, float y, float z);
     virtual void SetScale(float x, float y);
@@ -45,6 +32,7 @@ public:
     float bottom;
     float scaleX;
     float scaleY;
+    _GXRenderModeObj *renderMode; // +0x94
 };
 
 #endif

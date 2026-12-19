@@ -1,0 +1,59 @@
+{
+  "id": "gchw_vd_create",
+  "source": "src/ea/gchw_vd_create.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801b3ff0",
+      "size": 752
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b8628",
+      "size": 24
+    }
+  ],
+  "functions": [
+    {
+      "name": "EAGL_VD_create__4RCMPPQ24RCMP7DECODERPQ24RCMP5FRAMEPQ24EAGL6DevicePQ24EAGL13RenderContext",
+      "address": "0x801b3ff0",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "__7GCHW_VDPQ24RCMP7DECODERPQ24RCMP5FRAMEP16_GXRenderModeObj",
+      "address": "0x801b4068",
+      "size": 632,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GetXFBInformation__CQ24EAGL22RenderContextExtensionRPvRP16_GXRenderModeObj": "0x801dd25c",
+    "_4RCMP.rcmp_sys": "0x803fef20",
+    "_vt.7GCHW_VD": "0x802ec140",
+    "GXInitTexObjCI": "0x80246a80",
+    "GXInitTexObjLOD": "0x80246ac8",
+    "NEW_tBigYUVSwizzlerTexture__FP9_GXTexObjN20": "0x801b4ac4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "hwvideodisplaylist.cpp",
+  "original_file_index": 2345
+}
