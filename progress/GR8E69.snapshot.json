@@ -673,6 +673,9 @@
       "src/eagl/eagl_draw_texture.cpp": "b2bf52f9327db0b86a9c5ec5592e5a0d2b00ec2c23280b55cd2d7eae4444c654",
       "src/eagl/eagl_draw_texture_render.cpp": "09440a16c6f3ee82265dee4e38ebfb2c03f7d24bc7a9a3a43fd749b7307c4aa8",
       "src/eagl/eagl_draw_variable.cpp": "15b77f7815f72443b6241c3ff1f219657e684438c8d216caff9e9a10904deb79",
+      "src/eagl/eagl_font_draw.cpp": "d3496ed9eedf261cc7981ef8d660198c7e616a0bea5b8df80cfbe114f668b14b",
+      "src/eagl/eagl_font_start.cpp": "b688edfff6451ac0a653bc10c1f1349eb00f6e2a46fc92648a50d034bdfbabb6",
+      "src/eagl/eagl_font_texture.cpp": "56eb26d358c9ad91c3d7bc460fb2ce7cc89ece749df6772eb0609dbb5695b9c9",
       "src/eagl/eagl_gouraud_begin.cpp": "9ce8f0e44f3b9acde7e20fcf2f639189c59c0baf6aff1e11df89476b20045e6a",
       "src/eagl/eagl_gouraud_lifetime.cpp": "04a50bea4c5ac449c208025600c31b29db2ccad7cfc1a8f2c7281c496a21b603",
       "src/eagl/eagl_gouraud_vertices.cpp": "233777e7098e0e82d3d787443a1df55596739c3a6b896f0142de50ad9d18b6ec",
@@ -720,6 +723,7 @@
       "src/eagl/eagl_rendercontext_base.cpp": "2df6254822446bd44eedea3bd041863f020b941ab7e455697a9c4a78ec505d67",
       "src/eagl/eagl_rendercontext_begin.cpp": "839534b675892ef69788cb32a6c6c53ff88e5881ee072067f8652b5d17c6233f",
       "src/eagl/eagl_rendercontext_currentviewport.cpp": "5e07bba1d8ae7fc74ecf21a7f65c05764e97698c63d429eba81ad15e3b6b8473",
+      "src/eagl/eagl_rendercontext_deleteviewport.cpp": "4496179cdd33a2bdb9b16e129da3cd191655efd04f14c72bea198c56b0a9dc0c",
       "src/eagl/eagl_rendercontext_efb.cpp": "6ef3178d7b6c662dad47caec891258736a0273e362b108a30558665a0dc92ff5",
       "src/eagl/eagl_rendercontext_extension.cpp": "b6dcb520288f318a3d1af66c3886e652a4c02689e3ede0b33d5daf131a10640f",
       "src/eagl/eagl_rendercontext_gpbreak.cpp": "eab4e4f2050012244f883b06c2a5c39e79428fdae5ace282c3ff9d585945533e",
@@ -804,7 +808,7 @@
       "src/eagl/eagl_viewport_getshape.cpp": "30455b21bfb8c08ffa3645f3342a842e8a65b5ff3dbe0929dddf6bd0f87c471f",
       "src/eagl/eagl_viewport_setview.cpp": "6ea612362db91c54b806b2b718811ce25042e652e1535cca96a31af2271a1efa",
       "src/eagl/eagl_viewport_shape.cpp": "de1f3e3b58704b233a5286764116fe0ac0e41620a43bce45077690351c6ab519",
-      "src/eagl/eagl_viewport_sphere_private.cpp": "7a06534c5b9e58c4c7631108ddf9e54afe9207d39912bd951545f0d0835b69db",
+      "src/eagl/eagl_viewport_sphere_private.cpp": "7e59b7112f77f3e94fd6a9a58528b53a02a059e85afd6f4d67274325b346ef5b",
       "src/eagl/tevstage.cpp": "be6a22657597c84c148c7e39de71003fa36d9ba3549ab7370106c8f86e9e51c8",
       "src/eagl_anim/AnimBank.cpp": "03ec555fbdd7414c92ac3fb39c5ea0d3107108e95e2c976533b1ad35126db716",
       "src/eagl_anim/BoneMask.cpp": "381fdac724c51056ca390cbd329d49d45bfe1daad935604a3b52463678612b10",
@@ -3641,9 +3645,10 @@
       "include/game/EAGLDrawObject.h": "558aefa38b698da8ca5c431cd40961e88fad8f8ccbf04e638fdd9792cc42a770",
       "include/game/EAGLDrawPrimitive.h": "2038e810170266498d2f26d988a2323832eda730c23a7d708516e97c8e4e2a08",
       "include/game/EAGLDynamicLoader.h": "2db0682937304a3dd42cfe9a5981a043cb207a6fee1bd62854c2f1bcd76b1a8b",
+      "include/game/EAGLFont.h": "285cd57f368761f1683896c7de5ffd7ac57e22c0bc30d0b6cafabb7387caf573",
       "include/game/EAGLGeoPrimState.h": "765381a4df0bc12e501732bc705954fc88f6c0ecf1ac4ae363c296e9e152d1ef",
       "include/game/EAGLLoading.h": "d705e7083a39bef71bdce0ba63dd163ef809ac37652454bb6cfef83d12428a99",
-      "include/game/EAGLMaterial.h": "9eb26cf66b4f8e9eadd62a5c05d5029bffb1a569cea087253c28c8da865090fd",
+      "include/game/EAGLMaterial.h": "6a6390fd50d597ee9312bf5df5564090f56573ef7e5db13a872c24aaf463c22d",
       "include/game/EAGLMaterialLighting.h": "fe99d16184831d1665eaa33a89560b87cc1df400656debd67095f3e5674afee5",
       "include/game/EAGLMemory.h": "fdcff73217acecdec07803345a7061df61db8cc6c38544980856ef539ddc7bbf",
       "include/game/EAGLPointLighting.h": "c254d4979967f2ff6d9ad89818bb27f5ccaa2cfddd55e1a80025fe40017f9c2d",
@@ -3653,7 +3658,7 @@
       "include/game/EAGLRenderContextExtensionBase.h": "f8814016d9be48284664c33390a9438076126ff0dd3ac1f1cdc9f353f2b37dd3",
       "include/game/EAGLRenderContextPrivateBase.h": "c2f43c1ffe271d4e1167aaaf8ffd998847975df7323053d8b4a07b2d1caae3e4",
       "include/game/EAGLTransform.h": "c8b8d8e4397d16d893d6b080bfa5a7a1a9e4fd35bd0d98096d75f3d00e64d433",
-      "include/game/EAGLViewPort.h": "134b2692df77b2a8a8d8ca0dd013b1116fa28e9736b468df46d4b5747af1e28d",
+      "include/game/EAGLViewPort.h": "60465362eeadcad4fd00d560c1febb65a03b81df7e28146457af8650d7fcb8ec",
       "include/game/EffectAttachment.h": "30574be8b8a28c86c16474838c22f3a8629286b36005c76ff7563aafc04a4da9",
       "include/game/Endian.h": "ce180640ba207afccdaadf69bb105f29e3c517c681ae8ad41fd06edbb3b9b4c3",
       "include/game/EnemyTeams.h": "36531a0f521bac055234a9c9ea7264e57a9198a4ecde1e0c1af52779563288f6",
@@ -3705,8 +3710,8 @@
       "include/game/FlexProp.h": "d4b492f690451a27c03371aa71637f8b6a4109c07ed8ba55de69ae5f256414ff",
       "include/game/FlexPropDatabase.h": "e3bb33faf5cff3877d051efc3335ff33c373c9d228a7afcb8b2c16f4ee97c767",
       "include/game/Fog.h": "a64dfd89f945d3ed5e5c91fb3c01be13243d32ec6daaa5d3d493aa3ee6c45e5e",
-      "include/game/Font.h": "65af4a3e54767c2f06425d404ed1f3528dc992411ad7005a60427e277e4c349a",
-      "include/game/FontDriver.h": "d513f6eb4007a54472c564cd01583e22437fe349201e0c3a97ed9cb24f60c435",
+      "include/game/Font.h": "42dcd7310e22d63a90e475b4936ef3064e520ce5a2167ea10313311588f73646",
+      "include/game/FontDriver.h": "888c43807a6b819f780912e1a5e95012893e6a2a764ff26baa18103bcbfdb531",
       "include/game/Frustum.h": "8be3b2e7f728716449d3a6b92ddb3dea8d390be9b97b27d0ca7856abc9a5f1dd",
       "include/game/GCHWFrame.h": "27d87cc616d4891d89a92b4d786e3728b8be8ded94f619a90e753b576d60479d",
       "include/game/GameLoop.h": "38cf59b2381ffdc70b9befb0e410c89d8d790b3089ced835a016c6a2d6aca3e3",
@@ -5064,6 +5069,9 @@
       "config/GR8E69/eagl_draw_texture.json": "8242eb7a2d47e386cddf1d54aa36079a65a49561297a2b06f70248b47e16e63d",
       "config/GR8E69/eagl_draw_texture_render.json": "cfc0a713975f47a4017ef3abc2bd9934ced801fff58c231d022497ac0ba0062f",
       "config/GR8E69/eagl_draw_variable.json": "28ac0bd54a82ec8bb4abbf19e483481cc7163b8206b2bab3e81f24bad01ed74e",
+      "config/GR8E69/eagl_font_draw.json": "ccac90caaa2afbf361877343816ee5beb3ed2a504d2ef4f6b405bd33a49decfa",
+      "config/GR8E69/eagl_font_start.json": "56a1310bf018e9ff77174b72cd5b20e5a56441155e8f70cb9c1f943bc9cae314",
+      "config/GR8E69/eagl_font_texture.json": "2dd03a78c15b74b229bbdf2898f2fc7f3ae4812b101dbaeabba6568e715061b4",
       "config/GR8E69/eagl_gouraud_lifetime.json": "969e67c69160daa3b12dfe4d1a2d89903467343cf8c97446e4f25b306e0d99b9",
       "config/GR8E69/eagl_gouraud_vertices.json": "e7eb5b1822534044399aff57c860dab3722e0418f074fae2161fd4a2e25e4da5",
       "config/GR8E69/eagl_increment_arrays.json": "e7efd85bc6c39d8dc9b8c6ac71935b7bc3f6a7ae75af931b6daf3a579780644d",
@@ -5120,6 +5128,7 @@
       "config/GR8E69/eagl_rendercontext_base.json": "9a62816b6cfe1c0bc81a03a4156ed85e2dfd74c650f7a40fbde3649a66df2705",
       "config/GR8E69/eagl_rendercontext_begin.json": "b08bee5bc4dc976aff4603bf51319697dd7e2c7418ba04aa7a3f6a752eabeaab",
       "config/GR8E69/eagl_rendercontext_currentviewport.json": "115b95eb4e522fa5d265c5e4b1f0fa655c449f6fb7fed7f0a4c9bb24556ba40f",
+      "config/GR8E69/eagl_rendercontext_deleteviewport.json": "1b7a39a385557141e0e11bdb62901de3fc57dffbe361c1479c9084faa7009b21",
       "config/GR8E69/eagl_rendercontext_efb.json": "d232d6ad6d01397232ca68ee761e93c3e9b07dbae565cb823e0959f95b32e943",
       "config/GR8E69/eagl_rendercontext_extension.json": "a7efe424753d9822d617ff6e1d770a770b5da33a0ed2baa9d81ab7bec2d4612c",
       "config/GR8E69/eagl_rendercontext_gpbreak.json": "8fe83eadc9b68c213ad6e044c15de76f2f7045358fd618adee14738382760e18",
@@ -5203,7 +5212,7 @@
       "config/GR8E69/eagl_viewport_extension.json": "179dc2659cce7d3ffb8472f17302e1628327dd805c047e910bb91d70e3c18114",
       "config/GR8E69/eagl_viewport_getshape.json": "1a436f45b9dfa1cd6ef56773ec6916c5d4a6284dfe14e67e1314d89495972658",
       "config/GR8E69/eagl_viewport_setview.json": "b1bfd4919126fb25e7ab6a171f6c563794e1816a593604ea9b0e8066e7018bb7",
-      "config/GR8E69/eagl_viewport_sphere_private.json": "4d31b223d12b3b878dad6164cce0d71fa9cfc7466cfe0e15bb95566da9426146",
+      "config/GR8E69/eagl_viewport_sphere_private.json": "106f2ff66c433672aa14f434f14d17870b791b4c94fbb2f2296ac915706670a6",
       "config/GR8E69/eaxadecf_feed.json": "9fb038cfc5e5625c24c9b668ff29fe4fa77f494a2eca20fb711243d7c499591a",
       "config/GR8E69/eaxadecf_state.json": "c9694f72f4b9050bf1b2c6da299c36c11ad7a4dc23bd1893d522b85012ece971",
       "config/GR8E69/endian_builtin_table.json": "ce8e0a7d0ac395bcc70cae487bcc9052a74fdf5253cc8ececebe804e361fabb7",
@@ -5999,7 +6008,7 @@
       "config/GR8E69/popup_message_dtor.json": "ad615c2d02ccd9d8fdee2dcbab40f5598d04222fc26509841431b89f6c5c011b",
       "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
       "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
-      "config/GR8E69/project.json": "442c4eec7a5d7996124d2c79f04ef548b7bcde8ca12c588efe01c4d49d98a900",
+      "config/GR8E69/project.json": "d12f9de89a4dd4a6474e35f9bc2c98e57ce7354ceed74bc0ae16dfc641295c16",
       "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
       "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
       "config/GR8E69/projectile_collision_id.json": "f5218fa896d09cc78c143f20c86bf74f21af1c0b47093737d74acd284b8c5bf5",
@@ -15924,14 +15933,14 @@
   "dol_sha1": "6abed07aefb9be8cb2cd3c4e0fa53a1fde8db04d",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1604360,
+    "matching_code_bytes": 1609352,
     "total_executable_code_bytes": 2492032,
-    "percent": 64.37959063125996,
+    "percent": 64.57990908623967,
     "categories": {
-      "reconstructed_game": 1208012,
+      "reconstructed_game": 1213004,
       "restored_library": 396348
     },
-    "matching_functions": 7930
+    "matching_functions": 7939
   },
   "input_sha256": {
     "config/GR8E69/AX.json": "24ff5b9f21cad950ae286f1789b084b0c66a95faa490b40bcf692a96c0f4328b",
@@ -17000,6 +17009,9 @@
     "config/GR8E69/eagl_draw_texture.json": "8242eb7a2d47e386cddf1d54aa36079a65a49561297a2b06f70248b47e16e63d",
     "config/GR8E69/eagl_draw_texture_render.json": "cfc0a713975f47a4017ef3abc2bd9934ced801fff58c231d022497ac0ba0062f",
     "config/GR8E69/eagl_draw_variable.json": "28ac0bd54a82ec8bb4abbf19e483481cc7163b8206b2bab3e81f24bad01ed74e",
+    "config/GR8E69/eagl_font_draw.json": "ccac90caaa2afbf361877343816ee5beb3ed2a504d2ef4f6b405bd33a49decfa",
+    "config/GR8E69/eagl_font_start.json": "56a1310bf018e9ff77174b72cd5b20e5a56441155e8f70cb9c1f943bc9cae314",
+    "config/GR8E69/eagl_font_texture.json": "2dd03a78c15b74b229bbdf2898f2fc7f3ae4812b101dbaeabba6568e715061b4",
     "config/GR8E69/eagl_gouraud_lifetime.json": "969e67c69160daa3b12dfe4d1a2d89903467343cf8c97446e4f25b306e0d99b9",
     "config/GR8E69/eagl_gouraud_vertices.json": "e7eb5b1822534044399aff57c860dab3722e0418f074fae2161fd4a2e25e4da5",
     "config/GR8E69/eagl_increment_arrays.json": "e7efd85bc6c39d8dc9b8c6ac71935b7bc3f6a7ae75af931b6daf3a579780644d",
@@ -17056,6 +17068,7 @@
     "config/GR8E69/eagl_rendercontext_base.json": "9a62816b6cfe1c0bc81a03a4156ed85e2dfd74c650f7a40fbde3649a66df2705",
     "config/GR8E69/eagl_rendercontext_begin.json": "b08bee5bc4dc976aff4603bf51319697dd7e2c7418ba04aa7a3f6a752eabeaab",
     "config/GR8E69/eagl_rendercontext_currentviewport.json": "115b95eb4e522fa5d265c5e4b1f0fa655c449f6fb7fed7f0a4c9bb24556ba40f",
+    "config/GR8E69/eagl_rendercontext_deleteviewport.json": "1b7a39a385557141e0e11bdb62901de3fc57dffbe361c1479c9084faa7009b21",
     "config/GR8E69/eagl_rendercontext_efb.json": "d232d6ad6d01397232ca68ee761e93c3e9b07dbae565cb823e0959f95b32e943",
     "config/GR8E69/eagl_rendercontext_extension.json": "a7efe424753d9822d617ff6e1d770a770b5da33a0ed2baa9d81ab7bec2d4612c",
     "config/GR8E69/eagl_rendercontext_gpbreak.json": "8fe83eadc9b68c213ad6e044c15de76f2f7045358fd618adee14738382760e18",
@@ -17139,7 +17152,7 @@
     "config/GR8E69/eagl_viewport_extension.json": "179dc2659cce7d3ffb8472f17302e1628327dd805c047e910bb91d70e3c18114",
     "config/GR8E69/eagl_viewport_getshape.json": "1a436f45b9dfa1cd6ef56773ec6916c5d4a6284dfe14e67e1314d89495972658",
     "config/GR8E69/eagl_viewport_setview.json": "b1bfd4919126fb25e7ab6a171f6c563794e1816a593604ea9b0e8066e7018bb7",
-    "config/GR8E69/eagl_viewport_sphere_private.json": "4d31b223d12b3b878dad6164cce0d71fa9cfc7466cfe0e15bb95566da9426146",
+    "config/GR8E69/eagl_viewport_sphere_private.json": "106f2ff66c433672aa14f434f14d17870b791b4c94fbb2f2296ac915706670a6",
     "config/GR8E69/eaxadecf_feed.json": "9fb038cfc5e5625c24c9b668ff29fe4fa77f494a2eca20fb711243d7c499591a",
     "config/GR8E69/eaxadecf_state.json": "c9694f72f4b9050bf1b2c6da299c36c11ad7a4dc23bd1893d522b85012ece971",
     "config/GR8E69/endian_builtin_table.json": "ce8e0a7d0ac395bcc70cae487bcc9052a74fdf5253cc8ececebe804e361fabb7",
@@ -17935,7 +17948,7 @@
     "config/GR8E69/popup_message_dtor.json": "ad615c2d02ccd9d8fdee2dcbab40f5598d04222fc26509841431b89f6c5c011b",
     "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
     "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
-    "config/GR8E69/project.json": "442c4eec7a5d7996124d2c79f04ef548b7bcde8ca12c588efe01c4d49d98a900",
+    "config/GR8E69/project.json": "d12f9de89a4dd4a6474e35f9bc2c98e57ce7354ceed74bc0ae16dfc641295c16",
     "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
     "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
     "config/GR8E69/projectile_collision_id.json": "f5218fa896d09cc78c143f20c86bf74f21af1c0b47093737d74acd284b8c5bf5",
@@ -19526,9 +19539,10 @@
     "include/game/EAGLDrawObject.h": "558aefa38b698da8ca5c431cd40961e88fad8f8ccbf04e638fdd9792cc42a770",
     "include/game/EAGLDrawPrimitive.h": "2038e810170266498d2f26d988a2323832eda730c23a7d708516e97c8e4e2a08",
     "include/game/EAGLDynamicLoader.h": "2db0682937304a3dd42cfe9a5981a043cb207a6fee1bd62854c2f1bcd76b1a8b",
+    "include/game/EAGLFont.h": "285cd57f368761f1683896c7de5ffd7ac57e22c0bc30d0b6cafabb7387caf573",
     "include/game/EAGLGeoPrimState.h": "765381a4df0bc12e501732bc705954fc88f6c0ecf1ac4ae363c296e9e152d1ef",
     "include/game/EAGLLoading.h": "d705e7083a39bef71bdce0ba63dd163ef809ac37652454bb6cfef83d12428a99",
-    "include/game/EAGLMaterial.h": "9eb26cf66b4f8e9eadd62a5c05d5029bffb1a569cea087253c28c8da865090fd",
+    "include/game/EAGLMaterial.h": "6a6390fd50d597ee9312bf5df5564090f56573ef7e5db13a872c24aaf463c22d",
     "include/game/EAGLMaterialLighting.h": "fe99d16184831d1665eaa33a89560b87cc1df400656debd67095f3e5674afee5",
     "include/game/EAGLMemory.h": "fdcff73217acecdec07803345a7061df61db8cc6c38544980856ef539ddc7bbf",
     "include/game/EAGLPointLighting.h": "c254d4979967f2ff6d9ad89818bb27f5ccaa2cfddd55e1a80025fe40017f9c2d",
@@ -19538,7 +19552,7 @@
     "include/game/EAGLRenderContextExtensionBase.h": "f8814016d9be48284664c33390a9438076126ff0dd3ac1f1cdc9f353f2b37dd3",
     "include/game/EAGLRenderContextPrivateBase.h": "c2f43c1ffe271d4e1167aaaf8ffd998847975df7323053d8b4a07b2d1caae3e4",
     "include/game/EAGLTransform.h": "c8b8d8e4397d16d893d6b080bfa5a7a1a9e4fd35bd0d98096d75f3d00e64d433",
-    "include/game/EAGLViewPort.h": "134b2692df77b2a8a8d8ca0dd013b1116fa28e9736b468df46d4b5747af1e28d",
+    "include/game/EAGLViewPort.h": "60465362eeadcad4fd00d560c1febb65a03b81df7e28146457af8650d7fcb8ec",
     "include/game/EffectAttachment.h": "30574be8b8a28c86c16474838c22f3a8629286b36005c76ff7563aafc04a4da9",
     "include/game/Endian.h": "ce180640ba207afccdaadf69bb105f29e3c517c681ae8ad41fd06edbb3b9b4c3",
     "include/game/EnemyTeams.h": "36531a0f521bac055234a9c9ea7264e57a9198a4ecde1e0c1af52779563288f6",
@@ -19590,8 +19604,8 @@
     "include/game/FlexProp.h": "d4b492f690451a27c03371aa71637f8b6a4109c07ed8ba55de69ae5f256414ff",
     "include/game/FlexPropDatabase.h": "e3bb33faf5cff3877d051efc3335ff33c373c9d228a7afcb8b2c16f4ee97c767",
     "include/game/Fog.h": "a64dfd89f945d3ed5e5c91fb3c01be13243d32ec6daaa5d3d493aa3ee6c45e5e",
-    "include/game/Font.h": "65af4a3e54767c2f06425d404ed1f3528dc992411ad7005a60427e277e4c349a",
-    "include/game/FontDriver.h": "d513f6eb4007a54472c564cd01583e22437fe349201e0c3a97ed9cb24f60c435",
+    "include/game/Font.h": "42dcd7310e22d63a90e475b4936ef3064e520ce5a2167ea10313311588f73646",
+    "include/game/FontDriver.h": "888c43807a6b819f780912e1a5e95012893e6a2a764ff26baa18103bcbfdb531",
     "include/game/Frustum.h": "8be3b2e7f728716449d3a6b92ddb3dea8d390be9b97b27d0ca7856abc9a5f1dd",
     "include/game/GCHWFrame.h": "27d87cc616d4891d89a92b4d786e3728b8be8ded94f619a90e753b576d60479d",
     "include/game/GameLoop.h": "38cf59b2381ffdc70b9befb0e410c89d8d790b3089ced835a016c6a2d6aca3e3",
@@ -20552,6 +20566,9 @@
     "src/eagl/eagl_draw_texture.cpp": "b2bf52f9327db0b86a9c5ec5592e5a0d2b00ec2c23280b55cd2d7eae4444c654",
     "src/eagl/eagl_draw_texture_render.cpp": "09440a16c6f3ee82265dee4e38ebfb2c03f7d24bc7a9a3a43fd749b7307c4aa8",
     "src/eagl/eagl_draw_variable.cpp": "15b77f7815f72443b6241c3ff1f219657e684438c8d216caff9e9a10904deb79",
+    "src/eagl/eagl_font_draw.cpp": "d3496ed9eedf261cc7981ef8d660198c7e616a0bea5b8df80cfbe114f668b14b",
+    "src/eagl/eagl_font_start.cpp": "b688edfff6451ac0a653bc10c1f1349eb00f6e2a46fc92648a50d034bdfbabb6",
+    "src/eagl/eagl_font_texture.cpp": "56eb26d358c9ad91c3d7bc460fb2ce7cc89ece749df6772eb0609dbb5695b9c9",
     "src/eagl/eagl_gouraud_begin.cpp": "9ce8f0e44f3b9acde7e20fcf2f639189c59c0baf6aff1e11df89476b20045e6a",
     "src/eagl/eagl_gouraud_lifetime.cpp": "04a50bea4c5ac449c208025600c31b29db2ccad7cfc1a8f2c7281c496a21b603",
     "src/eagl/eagl_gouraud_vertices.cpp": "233777e7098e0e82d3d787443a1df55596739c3a6b896f0142de50ad9d18b6ec",
@@ -20599,6 +20616,7 @@
     "src/eagl/eagl_rendercontext_base.cpp": "2df6254822446bd44eedea3bd041863f020b941ab7e455697a9c4a78ec505d67",
     "src/eagl/eagl_rendercontext_begin.cpp": "839534b675892ef69788cb32a6c6c53ff88e5881ee072067f8652b5d17c6233f",
     "src/eagl/eagl_rendercontext_currentviewport.cpp": "5e07bba1d8ae7fc74ecf21a7f65c05764e97698c63d429eba81ad15e3b6b8473",
+    "src/eagl/eagl_rendercontext_deleteviewport.cpp": "4496179cdd33a2bdb9b16e129da3cd191655efd04f14c72bea198c56b0a9dc0c",
     "src/eagl/eagl_rendercontext_efb.cpp": "6ef3178d7b6c662dad47caec891258736a0273e362b108a30558665a0dc92ff5",
     "src/eagl/eagl_rendercontext_extension.cpp": "b6dcb520288f318a3d1af66c3886e652a4c02689e3ede0b33d5daf131a10640f",
     "src/eagl/eagl_rendercontext_gpbreak.cpp": "eab4e4f2050012244f883b06c2a5c39e79428fdae5ace282c3ff9d585945533e",
@@ -20683,7 +20701,7 @@
     "src/eagl/eagl_viewport_getshape.cpp": "30455b21bfb8c08ffa3645f3342a842e8a65b5ff3dbe0929dddf6bd0f87c471f",
     "src/eagl/eagl_viewport_setview.cpp": "6ea612362db91c54b806b2b718811ce25042e652e1535cca96a31af2271a1efa",
     "src/eagl/eagl_viewport_shape.cpp": "de1f3e3b58704b233a5286764116fe0ac0e41620a43bce45077690351c6ab519",
-    "src/eagl/eagl_viewport_sphere_private.cpp": "7a06534c5b9e58c4c7631108ddf9e54afe9207d39912bd951545f0d0835b69db",
+    "src/eagl/eagl_viewport_sphere_private.cpp": "7e59b7112f77f3e94fd6a9a58528b53a02a059e85afd6f4d67274325b346ef5b",
     "src/eagl/tevstage.cpp": "be6a22657597c84c148c7e39de71003fa36d9ba3549ab7370106c8f86e9e51c8",
     "src/eagl_anim/AnimBank.cpp": "03ec555fbdd7414c92ac3fb39c5ea0d3107108e95e2c976533b1ad35126db716",
     "src/eagl_anim/BoneMask.cpp": "381fdac724c51056ca390cbd329d49d45bfe1daad935604a3b52463678612b10",
@@ -65969,8 +65987,8 @@
     {
       "id": "eagl_viewport_sphere_private",
       "category": "reconstructed_game",
-      "functions": 3,
-      "code_bytes": 748,
+      "functions": 5,
+      "code_bytes": 3312,
       "compiler_family": "ProDG",
       "compiler_version": "3.8.1",
       "compiler_flags": [
@@ -65981,8 +65999,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "be39ba6846a64282852e0aba47681d7c40b33bd23633efcd690a16ab2d19d834",
-      "linked_sha256": "aa522f4afd73e57d429f04c3642414e2fc83e3d1a71ebada9fffd0ef1cee39be"
+      "object_sha256": "5802449ec3b5e5935b3bc7cff70c162f7b0410648e33f8d21f27567773620355",
+      "linked_sha256": "8d3923174ac5f4cf11ae330217d05dd682f6dd49c21707ac12e2d6c219241d7d"
     },
     {
       "id": "eagl_viewport_getshape",
@@ -81738,6 +81756,78 @@
       "discarded_functions": [],
       "object_sha256": "9ab26f42f7c4e06a35e7a7326766e048caeeb82b0a8bea65a7d88f5e13d3d071",
       "linked_sha256": "c8e1b8e800b92ee7443345a1927fca2cd1e878c1fb31e2f1963e31527bb704e1"
+    },
+    {
+      "id": "eagl_rendercontext_deleteviewport",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 176,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "ac7fd1d7421e2c36de313fdf352b0b8201a4e09a677a11bdc35f1c70771c8544",
+      "linked_sha256": "91a454cfc8b4665353445c7a2fee09953f9997ff3ab8ab66bfd2d402dd8501f1"
+    },
+    {
+      "id": "eagl_font_texture",
+      "category": "reconstructed_game",
+      "functions": 2,
+      "code_bytes": 1240,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "6e0e3e602bedaeb7246a77a2adf394f3e61778161d7f30274c372c332102ec50",
+      "linked_sha256": "b967abb6c22eba900078733770bd09fd875e5d7212bbb9035d7cdf324ffe935a"
+    },
+    {
+      "id": "eagl_font_start",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 780,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "76d4f1919f711163ec1109ba6f1ebfc07f598c24d378e7b958d5b99a4835ed27",
+      "linked_sha256": "102673756489c7cc52cc401edbc022e7f34a5afb72a920d1e39f6e31be0f88e2"
+    },
+    {
+      "id": "eagl_font_draw",
+      "category": "reconstructed_game",
+      "functions": 3,
+      "code_bytes": 232,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "1068b9030910f535c54544ead166c5341a10bf629e9d9fa2895aaeba5c7cf9cc",
+      "linked_sha256": "ed35ed4487da99136c3308f065eecccb5718d42f35e75bef6dac097ec7da9008"
     }
   ],
   "code_map": {
@@ -93737,7 +93827,7 @@
         ]
       },
       {
-        "name": "Unmatched files/rendercontext_cmn.cpp [inferred file group]",
+        "name": "Unmatched files/rendercontext_cmn.cpp [local symbols only]",
         "file_record": 397,
         "file_name": "rendercontext_cmn.cpp",
         "ranges": [
@@ -93747,13 +93837,6 @@
             "kind": "function",
             "name": "__static_initialization_and_destruction_0",
             "evidence": "local-file-symbol"
-          },
-          {
-            "address": "0x801dd4f4",
-            "size": 176,
-            "kind": "function",
-            "name": "DeleteViewPort__Q24EAGL17RenderContextBasePQ24EAGL8ViewPort",
-            "evidence": "adjacent-compiler-markers"
           },
           {
             "address": "0x801dd5b8",
@@ -93955,20 +94038,6 @@
             "evidence": "adjacent-compiler-markers"
           },
           {
-            "address": "0x801e2de0",
-            "size": 1488,
-            "kind": "function",
-            "name": "BeginView__Q24EAGL8ViewPort",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x801e33b0",
-            "size": 1076,
-            "kind": "function",
-            "name": "ClearViewPort__Q24EAGL8ViewPortQ24EAGL10ClearFlags",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
             "address": "0x801e3ad0",
             "size": 188,
             "kind": "function",
@@ -94081,58 +94150,16 @@
         ]
       },
       {
-        "name": "Unmatched files/fonteagl.cpp [inferred file group]",
+        "name": "Unmatched files/fonteagl.cpp [local symbols only]",
         "file_record": 407,
         "file_name": "fonteagl.cpp",
         "ranges": [
-          {
-            "address": "0x801e519c",
-            "size": 556,
-            "kind": "function",
-            "name": "drawarray__Q24EAGL8EAGLFontP4FONTP11FONTCHARBUFi",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x801e53c8",
-            "size": 684,
-            "kind": "function",
-            "name": "createfont__Q24EAGL8EAGLFontP4FONT",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x801e5674",
-            "size": 780,
-            "kind": "function",
-            "name": "startdraw__Q24EAGL8EAGLFontP4FONT",
-            "evidence": "adjacent-compiler-markers"
-          },
           {
             "address": "0x801e5980",
             "size": 84,
             "kind": "function",
             "name": "__static_initialization_and_destruction_0",
             "evidence": "local-file-symbol"
-          },
-          {
-            "address": "0x801e59d4",
-            "size": 52,
-            "kind": "function",
-            "name": "draw__Q24EAGL8EAGLFontP4FONTPC8FONTCHARff",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x801e5a08",
-            "size": 64,
-            "kind": "function",
-            "name": "destroyfont__Q24EAGL8EAGLFontP4FONT",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x801e5a48",
-            "size": 116,
-            "kind": "function",
-            "name": "enddraw__Q24EAGL8EAGLFontP4FONT",
-            "evidence": "adjacent-compiler-markers"
           },
           {
             "address": "0x801e5abc",

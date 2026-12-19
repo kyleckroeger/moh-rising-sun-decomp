@@ -1,0 +1,78 @@
+{
+  "id": "eagl_font_start",
+  "source": "src/eagl/eagl_font_start.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801e5674",
+      "size": 780
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bda60",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "startdraw__Q24EAGL8EAGLFontP4FONT",
+      "address": "0x801e5674",
+      "size": 780,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "Get__Q24EAGL6Device": "0x801db480",
+    "GetCurrentContext__CQ24EAGL6Device": "0x801db448",
+    "GetCurrentViewPort__CQ24EAGL17RenderContextBase": "0x801dd5a4",
+    "_Q24EAGL8EAGLFont.viewport": "0x80452790",
+    "_Q24EAGL8EAGLFont.savestate": "0x803ff344",
+    "_Q24EAGL21GeoPrimStateExtension.gCurrentState": "0x802ce2f8",
+    "__Q24EAGL12GeoPrimState": "0x801df114",
+    "SetPrimitiveType__Q24EAGL12GeoPrimStateQ24EAGL13PrimitiveType": "0x801df198",
+    "SetCullEnable__Q24EAGL12GeoPrimStateb": "0x801df1e0",
+    "SetZWritesEnable__Q24EAGL21GeoPrimStateExtensionb": "0x801df2d0",
+    "SetDepthTestMethod__Q24EAGL12GeoPrimStateQ24EAGL15DepthTestMethod": "0x801df1ec",
+    "Use__CQ24EAGL21GeoPrimStateExtension": "0x801dea70",
+    "GetProjectionType__CQ24EAGL8ViewPort": "0x801e4150",
+    "_Q24EAGL8EAGLFont.projection": "0x80452794",
+    "GetShape__CQ24EAGL8ViewPortRfN51": "0x801e3b8c",
+    "C_MTXOrtho": "0x80252edc",
+    "GXSetProjection": "0x80248a00",
+    "GXSetCurrentMtx": "0x80248bd0",
+    "SetCurrentVertex__Q24EAGL21GeoPrimStateExtensionUiUi": "0x801dee90",
+    "SetAttributeFormat__Q24EAGL21GeoPrimStateExtensioni7_GXAttr10_GXCompCnt11_GXCompTypeUc": "0x801df348",
+    "GXSetNumTevStages": "0x80248170",
+    "GXSetTexCoordGen2": "0x802444c4",
+    "GXSetNumTexGens": "0x80244744",
+    "GXSetNumChans": "0x802464b8",
+    "GXSetChanCtrl": "0x802464f4",
+    "GXSetTevOrder": "0x80247fd4",
+    "GXSetTevOp": "0x80247b2c",
+    "GXSetBlendMode": "0x80248690",
+    "GXInitTexObjLOD": "0x80246ac8",
+    "GXLoadTlut": "0x80246e98",
+    "GXLoadTexObj": "0x80246e0c",
+    "_._Q24EAGL12GeoPrimState": "0x801df144"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "fonteagl.cpp",
+  "original_file_index": 2662
+}

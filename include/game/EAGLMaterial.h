@@ -18,6 +18,7 @@ public:
     EAGLInternal::DevicePrivate privateData; // +4
     static Device* Get();
     RenderContext* GetCurrentRenderContext() const;
+    RenderContextBase* GetCurrentContext() const;
 };
 
 // The constructor prepends one 20-byte registration to the global method list.

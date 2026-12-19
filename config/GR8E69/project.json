@@ -3032,7 +3032,11 @@
     "ea_avplayer_init.json",
     "ea_avplayer_first_frame.json",
     "ea_avplayer_get_frame.json",
-    "ea_subtitle_parser.json"
+    "ea_subtitle_parser.json",
+    "eagl_rendercontext_deleteviewport.json",
+    "eagl_font_texture.json",
+    "eagl_font_start.json",
+    "eagl_font_draw.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

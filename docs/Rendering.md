@@ -614,9 +614,44 @@ order and the internal call displacement differ. `SetShape` scores
 partially visible, full, empty and fractional rectangles in both projection
 modes, with stubbed context, matrix, trigonometry and GX calls.
 
-`BeginView`, `ClearViewPort`, `DeleteViewPort` and the file's static initializer remain open.
+[BeginView and ClearViewPort](../src/eagl/eagl_viewport_sphere_private.cpp)
+build with the adjacent sphere, constructor and fog routines. This keeps
+their full 56-byte pool at `0x802bd8b0` under one owner. Beginning a view
+preserves the previous view chain and clips the scissor bounds before
+setting projection and fog. Both global matrix copies use the view matrix,
+even though one destination is named `gGlobalViewProjectionMatrix`.
+Field rendering selects the jittered viewport call. Clearing both buffers
+on the first full-screen view can avoid a quad if the cached color matches.
+The two low flag bits select color and depth. [DeleteViewPort](../src/eagl/eagl_rendercontext_deleteviewport.cpp)
+expects a member of the context list and clears the current pointer if needed.
+
+The viewport static initializer remains open.
 `SetOrthographicScreenSpace` compiles to the original instructions, but its literals start at an
 address that is not 8-aligned ahead of a double, so it cannot stand as its own section.
+
+## EAGL font driver
+
+The AI-assisted `fonteagl.cpp` reconstruction uses the shared EAGL profile.
+[Texture creation and glyph batches](../src/eagl/eagl_font_texture.cpp)
+reproduce the 104 bytes of direct, palette and indexed format tables at
+`0x802d2d50`. The shape offset is relative to the font base. The driver
+assumes supported formats. It reuses an 80-byte allocation when present.
+The [runtime views](../include/game/EAGLFont.h) describe the observed
+fields from `FONT + 32` through the state pointer at `FONT + 124`.
+The data names and the interpretation of the flag at `ViewPort + 416`
+remain inferred.
+
+[Draw setup](../src/eagl/eagl_font_start.cpp) saves the current primitive
+state, selects depth and filtering settings and binds the texture.
+[Single glyphs](../src/eagl/eagl_font_draw.cpp) use the batch path. Each
+quad includes a half-pixel adjustment and adds one to the glyph width and
+height. Texture coordinates use unsigned halfwords at glyph offsets 4 and 6.
+This differs from the signed byte offsets used for position.
+
+[PowerPC checks](../tests/test_eagl_viewport_font.py) cover both viewport
+paths, scissor clipping, list removal, cached and explicit clears, texture
+selection, FIFO words for two glyphs, state restoration and cleanup.
+These runs use stubbed GX services and do not verify a live display.
 
 ## EAGL profiler
 
