@@ -681,6 +681,9 @@ class CSoldierObject {
     int japanese;           // +0x15e8; set by BIFunc_SetJapanese.
     unsigned char lipSyncFilterDef[0x1c54 - 0x15ec]; // +0x15ec; returned by address. Extent bounded.
     float reloadTimer;      // +0x1c54; reset to -1 by BIFunc_BotDoneReloading.
+    float GetValue(const char *);
+    void LineAlmostCollided(CBullet *) const;
+    void SerializeSaveData();
     void SetHeadTrans(bool);
     CWeapon *GetCurrentWeapon() const;
     CWeapon *GetWeapon(int) const;

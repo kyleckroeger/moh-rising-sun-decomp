@@ -283,6 +283,7 @@
     "comparisons/scene_WorldObjectUpdate.json",
     "comparisons/scene_WorldObjectStartLoading.json",
     "comparisons/scene_AnimFactoryInit.json",
-    "comparisons/scene_AnimFactoryCollision.json"
+    "comparisons/scene_AnimFactoryCollision.json",
+    "comparisons/scene_SceneDetectCollisions.json"
   ]
 }

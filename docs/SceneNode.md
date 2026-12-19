@@ -170,6 +170,40 @@ them in units that also include the `new` header.
 context, fills the first with visible lights and the third with enabled visible projectors, then draws the
 sky box and every enabled visible node between `InitCommands` and `ExecCommands`.
 
+## Scene collision passes
+
+`SceneDetectCollisions.cpp` contains two AI-assisted partial reconstructions.
+The control flow draws on kyleckroeger's CC0 1.0 Medal of Honor: Frontline
+[fast pass](https://github.com/kyleckroeger/moh-frontline-decomp/blob/9ce7833e4dab6dd788bb86b43216159d6b628b35/src/game/scene_fast.cpp)
+and [slow pass](https://github.com/kyleckroeger/moh-frontline-decomp/blob/9ce7833e4dab6dd788bb86b43216159d6b628b35/src/game/scene_query.cpp).
+The GR8E69 entry points both take a single time step. The slow pass has
+no second time reference, and neither pass includes the Frontline timer calls.
+
+Both clear the previous collisions, sweep extents, and intersect two sorted
+streams of 16-byte node pairs. On unequal keys, the second comparison
+reads the first cursor after its possible advance. This preserves the target
+access order and assumes readable backing storage at that position.
+The signed order byte maps values at most one to zero. Larger values
+contribute the low two bits of the value minus one.
+
+The fast pass tests bullet pairs. On result 2 a smaller depth replaces
+the bullet's limit at `+0xb4`. If a hit for that bullet already exists, the
+pass removes it before appending the new one. The slow pass skips bullets
+and brackets tests involving players or animated objects with
+`DisablePassThru` calls. It appends each result of 2.
+
+| Function | Entry | Bytes | Differing bytes | Objdiff |
+| --- | --- | ---: | ---: | ---: |
+| `DetectFastCollisions` | `0x8014a440` | 1,160 | 7 | 99.568960% |
+| `DetectSlowCollisions` | `0x8014a8c8` | 832 | 7 | 99.399040% |
+
+`python3 tools/comparisons.py` measures both using the `scene_reset`
+profile. In each case the compiler reverses the branch and arm order
+for the order-byte calculation. Both remain outside the verified build.
+`tests/test_soldier_state.py` compares the original and compiled PowerPC
+passes with stubbed sweeps and collision tests, covering empty streams,
+unequal pairs, signed orders, hit replacement and pass-through toggling.
+
 ## Effect attachments
 
 Three AI-assisted `Attach` reconstructions share an

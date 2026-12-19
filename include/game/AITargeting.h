@@ -114,7 +114,8 @@ enum EBehaviorType {
 };
 enum EAIHighLevelState { AIHighLevelStateUnknown = 0 };
 // Selector names are descriptive: only their values are known.
-enum ECapability { Capability0 = 0, Capability1, Capability2, Capability3, Capability4, Capability5, Capability6, Capability7 };
+enum ECapability { Capability0 = 0, Capability1, Capability2, Capability3, Capability4, Capability5, Capability6, Capability7,
+                   Capability10 = 10 };
 enum ECollisionTestDirection { CollisionTestDirectionUnknown = 0 };
 class CAIBehavior;
 // The behavior base class: its table pointer follows its data, at +0xc. Method names
@@ -507,7 +508,7 @@ public:
     virtual bool IsCrouching() const;
     virtual int IsPlayer() const;
     virtual void GetLookDirection(CVector3 &, CVector3 &);
-    virtual int GetAIValueByName(const char *);
+    virtual float GetAIValueByName(const char *);
     virtual int IsObjectInLineOfSight(const CVector3 &, float, bool, const CAITarget *);
     virtual ISceneNode *GetSceneNode();
 };

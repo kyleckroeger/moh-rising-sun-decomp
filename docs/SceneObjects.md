@@ -241,6 +241,60 @@ the null string overload of `SetAuthoredTransitionState`.
 paths for mesh references, current-weapon firing, targeting and switching
 with stubbed dependencies. In-game behavior remains untested.
 
+## Soldier script values, near misses, saves and speech
+
+Four more `Soldier_object.cpp` functions match the GR8E69 code and data with
+the existing ProDG 3.8.1 game profile. The AI-assisted reconstructions use
+separate views of the script payload returned by `GetScriptData`. Offsets
+in those views start at `BSGO_Soldier + 0x14`. Their names describe observed
+uses, and their sizes do not establish the full soldier or script layout.
+
+| Function | Address | Code bytes |
+| --- | --- | ---: |
+| `GetValue` | `0x800c13a0` | 2,184 |
+| `LineAlmostCollided` | `0x800c1dd0` | 516 |
+| `SerializeSaveData` | `0x800c1fd4` | 1,924 |
+| `LipSyncFilterUpdate` | `0x800c2a70` | 436 |
+
+`GetValue` recognizes 17 names. It clamps pan and pitch to ±44.5 degrees
+before dividing by 45. A pending `TurnAngle` is consumed on the first
+read. The two move-point angle names share a calculation. Dodge attempts
+test capability 10, apply thresholds of 33, 66 or 99, then require a clear
+collision test and a nearby A* mesh position. Left uses direction 6 and
+right uses 2. An AI object is required on paths that reach those tests.
+Unknown names dispatch through the AI table at `+0x72c` with a floating
+result, consistent with the concrete `GetAIValueByName` implementations.
+
+`LineAlmostCollided` schedules event 5 with delay 50 and passes a friendly
+flag. The player counts as team 1. The check uses the same asymmetric
+table as `CAIObject::ComputeStatusIsEnemy`, now shared in `EnemyTeams.h`.
+For example, team 0 treats team 2 as hostile, while team 2 treats team 0
+as friendly. Missing bullets and missing firers still schedule the event.
+
+`SerializeSaveData` selects either stored pose words at `+0x1584` and
+`+0x1590` or the live client at `+0x38`. The stored pose is applied to
+the client only on input. The live pose is applied in both directions.
+The four-byte bool serializer visits presence and visibility flags for
+the weapon and `JO_prop`, then ten behavior flags. Each serialized
+behavior is applied immediately. A restored three-bit team that differs
+from the trigger's `Team` raises event 377. The complete eight-byte
+`JO_prop` pool at `0x8029f7bc` is shared with `scene_SoldierWeapons`.
+Neither that pool nor the serializer's working storage adds code credit.
+
+`LipSyncFilterUpdate` accepts slots 0 through 31. An input callback
+receives the channel byte at filter offset `+0x1a`. A nonpositive result
+clears the blend and returns immediately. A positive result preserves the
+requested sample count. Absolute float samples accumulate at soldier
+`+0x159c` and the count at `+0x15a0`. At 2,940 samples or more the routine
+uses the entire accumulated mean times `1.5 / 32768`, records maxima
+and resets both accumulators.
+
+`tests/test_soldier_state.py` compares isolated runs of the original and
+compiled PowerPC functions. Script, audio, AI and serialization services
+are stubbed. The checks cover the saved and live pose branches, team
+changes, dodge thresholds, near misses, property fallback, callback
+results and the sample threshold. They do not exercise the game runtime.
+
 ## World streaming requests
 
 The three `ReadChunkCallback` functions, `AtomicCancelRequest`,

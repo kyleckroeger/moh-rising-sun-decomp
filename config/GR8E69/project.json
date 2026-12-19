@@ -3014,7 +3014,11 @@
     "scene_AnimFactoryShutdown.json",
     "scene_AnimFactoryLight.json",
     "scene_AnimFactoryAllocate.json",
-    "scene_StaticFactoryAllocate.json"
+    "scene_StaticFactoryAllocate.json",
+    "scene_SoldierValues.json",
+    "scene_SoldierNearMiss.json",
+    "scene_SoldierSave.json",
+    "scene_SoldierLipSyncFilter.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",
