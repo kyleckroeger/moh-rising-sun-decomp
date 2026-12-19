@@ -1990,6 +1990,13 @@
       "src/save/mcgc_issue_start.cpp": "8b6e71eb738305041ea7c1bb214c11b547a25be223cb58a7ce5137b03a18df30",
       "src/save/mcgc_operations.cpp": "a3648ee898d8ae79f97fe5da76e713998d740bab27c32f4e2e2c09dbafd22edd",
       "src/save/mcgc_results.cpp": "40986ee0544362338ca36b3142315f3ef8f267a1e092ff33a1cc42b91de49bad",
+      "src/scene/AnimFactoryAllocate.cpp": "962766e6e8069ecee78698a9082b09b1546df055b0a7c70a24cc3bd02a0e1902",
+      "src/scene/AnimFactoryCollision.cpp": "1b64c8aa6dbd71bcd1b22d152755c2177273c8049a4296d63b5f4e8859241803",
+      "src/scene/AnimFactoryCompare.cpp": "6460913ccbbc37a02141367277a0092c9ba24ea0ef01b4c736277ee70ca46113",
+      "src/scene/AnimFactoryInit.cpp": "9d649284bbb0e1f4373961a95da1b196d5321b5c5dbb82972e67aaec7150a2a9",
+      "src/scene/AnimFactoryLight.cpp": "3991235db495168d690bb0a608ef3dcabb587e043d28805856ca79f72470bc9f",
+      "src/scene/AnimFactorySetup.cpp": "152268948104713e77ff9d64d6e5915c6ef602fa5de3da5730b183cffbbabc30",
+      "src/scene/AnimFactoryShutdown.cpp": "9a0f6bae36f257851d68563223ec7910e807cdcf26d66b6a817cae7f9844bfa8",
       "src/scene/AnimObjFactoryConstructor.cpp": "74d86ee9bb07110eb11aa5361a683e4cd3164e50b3ce1b16a066cfcc8cebf9d8",
       "src/scene/AnimObjFactoryInitWeapon.cpp": "c1cd69a9e7fe0373d0e397582b9e4850c58be2cec51eb1c5f5c42d19f050b9cc",
       "src/scene/AnimObjFactoryLoad.cpp": "07dd5c545431b2ffcfadd08bcf192e2ff5ca9a11e0e8f5831f87648746a88abc",
@@ -2125,6 +2132,7 @@
       "src/scene/SoldierUpdate.cpp": "72cfdecf336d90cd1fec4414a8b869dbe014ecf74e9b5a5f8217f4cf6c28e399",
       "src/scene/SoldierUpper.cpp": "21d563a2e647b9eb72441868890c6338f60e93cd1756c0af9fdfe2ad96c53b77",
       "src/scene/SoldierWeapons.cpp": "97cca0c9c31f68256d98a373b12353076d64d16f2ab03012c8c47a706c0895af",
+      "src/scene/StaticFactoryAllocate.cpp": "184f9ad3e869600235e346065505fa25e7deee235b10ee0a7a0eff27975801b3",
       "src/scene/StaticFactoryHelmet.cpp": "ff084d7eafcaffce9661725d6440309ff4d6961de6f8a6efa4687e33d8f5ebe4",
       "src/scene/StaticFactoryLookup.cpp": "b1f3e3d38d9117b19ac3af7fc6bc4be4aac0fe822b70fc0e489fa0c79d7ac1ec",
       "src/scene/StaticFactoryMeshData.cpp": "d64346beba3b54c77c38d57ff2be4762dd7a450c102c2e0f9eca6d322fd9072e",
@@ -3518,6 +3526,7 @@
       "include/game/AISplinePath.h": "f61616a2a4918bd04d710ec686c575cc224cfebcab40f709f295116ee86a8769",
       "include/game/AITargeting.h": "d4e5a544f210e96e5d25f9e85b19fc129d2de62eb2699dc966c52e0a3bca3135",
       "include/game/AlarmList.h": "18177176bb665e8a79517b081565d379b396b100a9abdc1c040ea2814074a038",
+      "include/game/AnimFactoryDefinition.h": "cc8a060c707aed5a874757ad4603a8d35b5cf3eeb841b3be6655fbbcbaa88298",
       "include/game/AnimShape.h": "eb3d8e24b295f937a6524701d5d87c8b8b4e052c8bbb2bafd8fb764c3318e87e",
       "include/game/AnimatedVolume.h": "527918576e64cf9296cbb9164eefaf3fc8b7a0f96894e342d2da9e847df4cf25",
       "include/game/AvPlayer.h": "ee5373fca262bf54fd66e19125fe4c512d5a3ff3ce27f97ea7d292b46204a6a1",
@@ -3666,6 +3675,7 @@
       "include/game/FEngRender.h": "bbf8d26d60232501058aaef691c4ed99c71831a356bdf0922df4bc684739c361",
       "include/game/FEngStrings.h": "a8bf4679bdfe133b206270d72a5732265e99c451687a6497c2d7197afc9bc676",
       "include/game/FEngine.h": "31c2e33664a7830b7361360b769605c25132b8e50b17ea30b11ce3f61a2e7103",
+      "include/game/FactoryAllocation.h": "91410cee3d4b06242027e38a5b4bebb14d71f3b89238ce51e36d0007ff1baed8",
       "include/game/Fader.h": "5e6a829b80a545618de960a1fcb77e1c59c1ea1ba2f2e0fee87d54c2e7c73143",
       "include/game/FengImage.h": "2a24d50a5d5e08e5b77a8894c207b164a7a0eac2a536eef5113012d9e0d9cacd",
       "include/game/FengInterface.h": "78199bfee1b2a4cbb9158c9e91944b2c3bb95bfbde76832b524a836c3f463126",
@@ -4742,6 +4752,8 @@
       "config/GR8E69/comparisons/savepopup_draw.json": "9d92bf96bc79f5499a6c0443289f3519afd18bf7857c4e049b045a5ccd5a7f00",
       "config/GR8E69/comparisons/savepopup_setstring.json": "d50733793014ce3cf4240bb1350eb045ef2bc4b883456e9b610203df0df2efcf",
       "config/GR8E69/comparisons/savepopup_wait.json": "48a13e0edff891acaf055954cc6ca5ef47f63e0e69ffa3805f4ac326ca4fd86c",
+      "config/GR8E69/comparisons/scene_AnimFactoryCollision.json": "bc1d7cd61fc26d24592a177c6447c834dde93c66144ec6e91e2c7cfe3f22ab8f",
+      "config/GR8E69/comparisons/scene_AnimFactoryInit.json": "99644306cb09eb918a3598e380a402d90288d095652e3072d8adfa4f2f51e747",
       "config/GR8E69/comparisons/scene_SoldierAimTarget.json": "f8cf24a59c5b3ff9922b053912cf34350a706124b8749acb82e25174519f3a4c",
       "config/GR8E69/comparisons/scene_SoldierSetCurrentWeapon.json": "0174fc1fe1ee81e2172b82162eef23be73987181c59165dc0cbcfb986b884150",
       "config/GR8E69/comparisons/scene_WorldObjectAcquire.json": "5b55277ca0e8dfa8301ad9a216c1d150e1bdc44949a528079d8999eebbed8218",
@@ -4796,7 +4808,7 @@
       "config/GR8E69/comparisons/trigger_find_machine_guns.json": "806aa0dc3473b8b533dc1cb813d23b161844f58818e9fe2158ddc840ad21ddd0",
       "config/GR8E69/comparisons/trigger_proximity_update.json": "5b7865e9f631827d7f947c4e4316d480d273c5112cfa522c70a819d0c0ba70c6",
       "config/GR8E69/comparisons/trigger_proximity_volumes.json": "efdf34b92b08947c79a6569f261213feb35cbc7b0f3333d7b2622c31852443f2",
-      "config/GR8E69/comparisons.json": "ce3252e69892dddf217619c4d66293f3486716600f18d1fb4b26e4437f477390",
+      "config/GR8E69/comparisons.json": "e93024bb49349ffc1052ca1f2fd8d69408e825dbcc6356c7c5b63951426e3225",
       "config/GR8E69/compartment_draw_enabled.json": "730b38a0998449f373a9662e21aca81719a2c97d3343655dd4bdbf108cf66b4e",
       "config/GR8E69/compartment_init.json": "c81d407c5a80e7637234adc8c653bb20d536159d7c6b2a164ec1cc43f40f1a7c",
       "config/GR8E69/compartment_instance_loaders.json": "823865f150f0812ae043dcb98a095dea11de008524e96be32931e73f394fa31c",
@@ -5949,7 +5961,7 @@
       "config/GR8E69/popup_message_dtor.json": "ad615c2d02ccd9d8fdee2dcbab40f5598d04222fc26509841431b89f6c5c011b",
       "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
       "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
-      "config/GR8E69/project.json": "5ca0dd226a462ac6565eb3a4cf2121d4e99ac2da219f0dd74ee71a6b370ccc7a",
+      "config/GR8E69/project.json": "3ba01d2b10e46387d29eb4d44f5f57e20151ad3f4e3d11073c750fc4cdd8efc1",
       "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
       "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
       "config/GR8E69/projectile_collision_id.json": "f5218fa896d09cc78c143f20c86bf74f21af1c0b47093737d74acd284b8c5bf5",
@@ -6018,6 +6030,11 @@
       "config/GR8E69/savepopup_lifecycle.json": "1bf228b370fd6990409d92c41fbf42248b7be52998b9e1c423fbf0de0947e8cb",
       "config/GR8E69/savepopup_stack.json": "679a276b35775000986f7a21f622ee25c8dcdc6887cb9697524bae5216f8b870",
       "config/GR8E69/savepopup_update.json": "d629d88f733991d406223813d8f5ce57a3e29af7e3ff0ccbd367717004680293",
+      "config/GR8E69/scene_AnimFactoryAllocate.json": "98bef239f35bff37ee12c6b74532d814da5cb762ec804c72b72a3297164858b9",
+      "config/GR8E69/scene_AnimFactoryCompare.json": "a3db93c49837390fb21a44abf0b8c3b895fb1ca4ce1a346b788f064ee800c260",
+      "config/GR8E69/scene_AnimFactoryLight.json": "4014e2cba1c6c703d083f127a34183014708d198616617d92514123cb742d203",
+      "config/GR8E69/scene_AnimFactorySetup.json": "05dbafb5311e556017d22887bb42eada7c616b706c8bc6b30c180ecfa561c364",
+      "config/GR8E69/scene_AnimFactoryShutdown.json": "30bbb052962cac7255d874b6d74d007062ad0248f3fbc788151f37a9f275ba25",
       "config/GR8E69/scene_AnimObjFactoryConstructor.json": "beb4acd60fed40a6b29448a3570117b66a303faa06db9055bf5a291135e2e863",
       "config/GR8E69/scene_AnimObjFactoryLoaders.json": "69f7b7def6d7e0e4e6e30021635525499f2c9077c3cc34a29e2e5d86b5c189cb",
       "config/GR8E69/scene_AnimObjFactoryRelease.json": "50f6268ac1945950c6610e825a8ca87bee0aba837a50e912bf1e9953ddf16cec",
@@ -6137,6 +6154,7 @@
       "config/GR8E69/scene_SoldierUpdate.json": "7d602a1bb517faecae052fdb34db658100aefc12bdd24d8b82a19cd790a5399b",
       "config/GR8E69/scene_SoldierUpper.json": "dd236ecfdce285bfa8dec66f9f389916526d06e300920f4c032182e687eaa442",
       "config/GR8E69/scene_SoldierWeapons.json": "7bba8922322199afa0f9c92dffdde7994fd91c628390517e110ed4f4993fab79",
+      "config/GR8E69/scene_StaticFactoryAllocate.json": "dcce7cf0e46de4aef8a11d28a18dc85c516d41356768a067fe7c579b996da62a",
       "config/GR8E69/scene_StaticFactoryHelmet.json": "a83de3ff3dcccc988ad62a4a625a135b5db95730e82708bce68db5b4bc1854be",
       "config/GR8E69/scene_StaticFactoryLookup.json": "ed24c612b9bc8bcc1f742b63be0da9214d538c873cff0c71f1eac051c18740ec",
       "config/GR8E69/scene_StaticFactoryMeshData.json": "662f6d9bda8de51c72d688c204ed3114ab903ea31c84f259e63230a72571611a",
@@ -15646,6 +15664,54 @@
         "target_object_sha256": "4d341b236de6c74ef45c63dbeecf40f11216da66bf345430593590cec7dd33b0",
         "diff_object_sha256": "7044c3ea411b33488a64427ee0fe561be364cfea2e89ff2a0fe40a315c8dd1d3",
         "diff_sha256": "c84888dd17cabf213cd44de4396b90ef2e8b36550bc0f5aa0276eaa834d7b0be"
+      },
+      {
+        "id": "compare_scene_AnimFactoryInit",
+        "functions": [
+          {
+            "name": "InitAnimObject__18CAnimObjectFactoryP24LevelFileContentsStruct_i",
+            "address": "0x800cb660",
+            "size": 760,
+            "binding": 1,
+            "compiled_address": "0x800cb660",
+            "compiled_size": 760,
+            "target_sha256": "3253d004963fa654e559e1947660bde756912c2718cbf04a0a6a7151c382493c",
+            "compiled_sha256": "7e39e59c629cd3ae826054720f156675ac8d0adf969fa36c0b0f9b3ac7f610a0",
+            "differing_bytes": 157,
+            "status": "partial",
+            "objdiff_percent": 88.88947,
+            "fuzzy_match_percent": 88.88947
+          }
+        ],
+        "object_sha256": "5af622c50b8273ed5a7238fa903f923242ef8bda66bdf9e29b6a7b8b75219291",
+        "linked_sha256": "108eed7fff1eb5621bddd6a97aa35af1a2d45d99d316f1b3ca0bff3adf898ee9",
+        "target_object_sha256": "5c95c8c763dcbff40eed2a06b2fbcaaae8a77fd105d27a27fd389bebcde752d7",
+        "diff_object_sha256": "424c58e5d5ccaf2f6eddd07f8a14d7676bdbf8f75833ed080c55406a686e1262",
+        "diff_sha256": "352265c407c2b0332ad9437665e25cbf270c3c3b83e3aac5ccffc52c9d0dc6ea"
+      },
+      {
+        "id": "compare_scene_AnimFactoryCollision",
+        "functions": [
+          {
+            "name": "LoadCollisionData__18CAnimObjectFactoryP24LevelFileContentsStruct_P11CAnimObjDefb",
+            "address": "0x800cb284",
+            "size": 564,
+            "binding": 1,
+            "compiled_address": "0x800cb284",
+            "compiled_size": 568,
+            "target_sha256": "a5537c40582c78834bdc3e1b92a5b81a66575d0059c84e9f7adf11e6c3156a5c",
+            "compiled_sha256": "68927c4bf2c81803ba90bbdd90765c62c24300ef00bdaa4abaa4a33b0de2fa88",
+            "differing_bytes": 288,
+            "status": "partial",
+            "objdiff_percent": 98.758865,
+            "fuzzy_match_percent": 98.758865
+          }
+        ],
+        "object_sha256": "929fc6624228fe65522842cc04c10deab247cb45d97eba257621e0a56c93cdc9",
+        "linked_sha256": "fd29ed7fb0d312e6951e4aba1b0f80b7ee74c67c638b175348eaee90d7309ecc",
+        "target_object_sha256": "f0bab445d6749a5a93647161dbd4918e88ab05dbada92b71b3833c379178aa43",
+        "diff_object_sha256": "943a22b821a6153a90b69e2e4e9d9772f210f58235dde29e52926500af8a2e2e",
+        "diff_sha256": "6b7e48d54d4b7e0f0645d5a0d55daf704daedfb91ed412a5e95e8c6b16ad906f"
       }
     ]
   },
@@ -15655,14 +15721,14 @@
   "dol_sha1": "6abed07aefb9be8cb2cd3c4e0fa53a1fde8db04d",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1570876,
+    "matching_code_bytes": 1579588,
     "total_executable_code_bytes": 2492032,
-    "percent": 63.035948174020234,
+    "percent": 63.38554240073964,
     "categories": {
-      "reconstructed_game": 1174528,
+      "reconstructed_game": 1183240,
       "restored_library": 396348
     },
-    "matching_functions": 7888
+    "matching_functions": 7895
   },
   "input_sha256": {
     "config/GR8E69/AX.json": "24ff5b9f21cad950ae286f1789b084b0c66a95faa490b40bcf692a96c0f4328b",
@@ -16445,6 +16511,8 @@
     "config/GR8E69/comparisons/savepopup_draw.json": "9d92bf96bc79f5499a6c0443289f3519afd18bf7857c4e049b045a5ccd5a7f00",
     "config/GR8E69/comparisons/savepopup_setstring.json": "d50733793014ce3cf4240bb1350eb045ef2bc4b883456e9b610203df0df2efcf",
     "config/GR8E69/comparisons/savepopup_wait.json": "48a13e0edff891acaf055954cc6ca5ef47f63e0e69ffa3805f4ac326ca4fd86c",
+    "config/GR8E69/comparisons/scene_AnimFactoryCollision.json": "bc1d7cd61fc26d24592a177c6447c834dde93c66144ec6e91e2c7cfe3f22ab8f",
+    "config/GR8E69/comparisons/scene_AnimFactoryInit.json": "99644306cb09eb918a3598e380a402d90288d095652e3072d8adfa4f2f51e747",
     "config/GR8E69/comparisons/scene_SoldierAimTarget.json": "f8cf24a59c5b3ff9922b053912cf34350a706124b8749acb82e25174519f3a4c",
     "config/GR8E69/comparisons/scene_SoldierSetCurrentWeapon.json": "0174fc1fe1ee81e2172b82162eef23be73987181c59165dc0cbcfb986b884150",
     "config/GR8E69/comparisons/scene_WorldObjectAcquire.json": "5b55277ca0e8dfa8301ad9a216c1d150e1bdc44949a528079d8999eebbed8218",
@@ -16499,7 +16567,7 @@
     "config/GR8E69/comparisons/trigger_find_machine_guns.json": "806aa0dc3473b8b533dc1cb813d23b161844f58818e9fe2158ddc840ad21ddd0",
     "config/GR8E69/comparisons/trigger_proximity_update.json": "5b7865e9f631827d7f947c4e4316d480d273c5112cfa522c70a819d0c0ba70c6",
     "config/GR8E69/comparisons/trigger_proximity_volumes.json": "efdf34b92b08947c79a6569f261213feb35cbc7b0f3333d7b2622c31852443f2",
-    "config/GR8E69/comparisons.json": "ce3252e69892dddf217619c4d66293f3486716600f18d1fb4b26e4437f477390",
+    "config/GR8E69/comparisons.json": "e93024bb49349ffc1052ca1f2fd8d69408e825dbcc6356c7c5b63951426e3225",
     "config/GR8E69/compartment_draw_enabled.json": "730b38a0998449f373a9662e21aca81719a2c97d3343655dd4bdbf108cf66b4e",
     "config/GR8E69/compartment_init.json": "c81d407c5a80e7637234adc8c653bb20d536159d7c6b2a164ec1cc43f40f1a7c",
     "config/GR8E69/compartment_instance_loaders.json": "823865f150f0812ae043dcb98a095dea11de008524e96be32931e73f394fa31c",
@@ -17652,7 +17720,7 @@
     "config/GR8E69/popup_message_dtor.json": "ad615c2d02ccd9d8fdee2dcbab40f5598d04222fc26509841431b89f6c5c011b",
     "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
     "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
-    "config/GR8E69/project.json": "5ca0dd226a462ac6565eb3a4cf2121d4e99ac2da219f0dd74ee71a6b370ccc7a",
+    "config/GR8E69/project.json": "3ba01d2b10e46387d29eb4d44f5f57e20151ad3f4e3d11073c750fc4cdd8efc1",
     "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
     "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
     "config/GR8E69/projectile_collision_id.json": "f5218fa896d09cc78c143f20c86bf74f21af1c0b47093737d74acd284b8c5bf5",
@@ -17721,6 +17789,11 @@
     "config/GR8E69/savepopup_lifecycle.json": "1bf228b370fd6990409d92c41fbf42248b7be52998b9e1c423fbf0de0947e8cb",
     "config/GR8E69/savepopup_stack.json": "679a276b35775000986f7a21f622ee25c8dcdc6887cb9697524bae5216f8b870",
     "config/GR8E69/savepopup_update.json": "d629d88f733991d406223813d8f5ce57a3e29af7e3ff0ccbd367717004680293",
+    "config/GR8E69/scene_AnimFactoryAllocate.json": "98bef239f35bff37ee12c6b74532d814da5cb762ec804c72b72a3297164858b9",
+    "config/GR8E69/scene_AnimFactoryCompare.json": "a3db93c49837390fb21a44abf0b8c3b895fb1ca4ce1a346b788f064ee800c260",
+    "config/GR8E69/scene_AnimFactoryLight.json": "4014e2cba1c6c703d083f127a34183014708d198616617d92514123cb742d203",
+    "config/GR8E69/scene_AnimFactorySetup.json": "05dbafb5311e556017d22887bb42eada7c616b706c8bc6b30c180ecfa561c364",
+    "config/GR8E69/scene_AnimFactoryShutdown.json": "30bbb052962cac7255d874b6d74d007062ad0248f3fbc788151f37a9f275ba25",
     "config/GR8E69/scene_AnimObjFactoryConstructor.json": "beb4acd60fed40a6b29448a3570117b66a303faa06db9055bf5a291135e2e863",
     "config/GR8E69/scene_AnimObjFactoryLoaders.json": "69f7b7def6d7e0e4e6e30021635525499f2c9077c3cc34a29e2e5d86b5c189cb",
     "config/GR8E69/scene_AnimObjFactoryRelease.json": "50f6268ac1945950c6610e825a8ca87bee0aba837a50e912bf1e9953ddf16cec",
@@ -17840,6 +17913,7 @@
     "config/GR8E69/scene_SoldierUpdate.json": "7d602a1bb517faecae052fdb34db658100aefc12bdd24d8b82a19cd790a5399b",
     "config/GR8E69/scene_SoldierUpper.json": "dd236ecfdce285bfa8dec66f9f389916526d06e300920f4c032182e687eaa442",
     "config/GR8E69/scene_SoldierWeapons.json": "7bba8922322199afa0f9c92dffdde7994fd91c628390517e110ed4f4993fab79",
+    "config/GR8E69/scene_StaticFactoryAllocate.json": "dcce7cf0e46de4aef8a11d28a18dc85c516d41356768a067fe7c579b996da62a",
     "config/GR8E69/scene_StaticFactoryHelmet.json": "a83de3ff3dcccc988ad62a4a625a135b5db95730e82708bce68db5b4bc1854be",
     "config/GR8E69/scene_StaticFactoryLookup.json": "ed24c612b9bc8bcc1f742b63be0da9214d538c873cff0c71f1eac051c18740ec",
     "config/GR8E69/scene_StaticFactoryMeshData.json": "662f6d9bda8de51c72d688c204ed3114ab903ea31c84f259e63230a72571611a",
@@ -19133,6 +19207,7 @@
     "include/game/AISplinePath.h": "f61616a2a4918bd04d710ec686c575cc224cfebcab40f709f295116ee86a8769",
     "include/game/AITargeting.h": "d4e5a544f210e96e5d25f9e85b19fc129d2de62eb2699dc966c52e0a3bca3135",
     "include/game/AlarmList.h": "18177176bb665e8a79517b081565d379b396b100a9abdc1c040ea2814074a038",
+    "include/game/AnimFactoryDefinition.h": "cc8a060c707aed5a874757ad4603a8d35b5cf3eeb841b3be6655fbbcbaa88298",
     "include/game/AnimShape.h": "eb3d8e24b295f937a6524701d5d87c8b8b4e052c8bbb2bafd8fb764c3318e87e",
     "include/game/AnimatedVolume.h": "527918576e64cf9296cbb9164eefaf3fc8b7a0f96894e342d2da9e847df4cf25",
     "include/game/AvPlayer.h": "ee5373fca262bf54fd66e19125fe4c512d5a3ff3ce27f97ea7d292b46204a6a1",
@@ -19281,6 +19356,7 @@
     "include/game/FEngRender.h": "bbf8d26d60232501058aaef691c4ed99c71831a356bdf0922df4bc684739c361",
     "include/game/FEngStrings.h": "a8bf4679bdfe133b206270d72a5732265e99c451687a6497c2d7197afc9bc676",
     "include/game/FEngine.h": "31c2e33664a7830b7361360b769605c25132b8e50b17ea30b11ce3f61a2e7103",
+    "include/game/FactoryAllocation.h": "91410cee3d4b06242027e38a5b4bebb14d71f3b89238ce51e36d0007ff1baed8",
     "include/game/Fader.h": "5e6a829b80a545618de960a1fcb77e1c59c1ea1ba2f2e0fee87d54c2e7c73143",
     "include/game/FengImage.h": "2a24d50a5d5e08e5b77a8894c207b164a7a0eac2a536eef5113012d9e0d9cacd",
     "include/game/FengInterface.h": "78199bfee1b2a4cbb9158c9e91944b2c3bb95bfbde76832b524a836c3f463126",
@@ -21563,6 +21639,13 @@
     "src/save/mcgc_issue_start.cpp": "8b6e71eb738305041ea7c1bb214c11b547a25be223cb58a7ce5137b03a18df30",
     "src/save/mcgc_operations.cpp": "a3648ee898d8ae79f97fe5da76e713998d740bab27c32f4e2e2c09dbafd22edd",
     "src/save/mcgc_results.cpp": "40986ee0544362338ca36b3142315f3ef8f267a1e092ff33a1cc42b91de49bad",
+    "src/scene/AnimFactoryAllocate.cpp": "962766e6e8069ecee78698a9082b09b1546df055b0a7c70a24cc3bd02a0e1902",
+    "src/scene/AnimFactoryCollision.cpp": "1b64c8aa6dbd71bcd1b22d152755c2177273c8049a4296d63b5f4e8859241803",
+    "src/scene/AnimFactoryCompare.cpp": "6460913ccbbc37a02141367277a0092c9ba24ea0ef01b4c736277ee70ca46113",
+    "src/scene/AnimFactoryInit.cpp": "9d649284bbb0e1f4373961a95da1b196d5321b5c5dbb82972e67aaec7150a2a9",
+    "src/scene/AnimFactoryLight.cpp": "3991235db495168d690bb0a608ef3dcabb587e043d28805856ca79f72470bc9f",
+    "src/scene/AnimFactorySetup.cpp": "152268948104713e77ff9d64d6e5915c6ef602fa5de3da5730b183cffbbabc30",
+    "src/scene/AnimFactoryShutdown.cpp": "9a0f6bae36f257851d68563223ec7910e807cdcf26d66b6a817cae7f9844bfa8",
     "src/scene/AnimObjFactoryConstructor.cpp": "74d86ee9bb07110eb11aa5361a683e4cd3164e50b3ce1b16a066cfcc8cebf9d8",
     "src/scene/AnimObjFactoryInitWeapon.cpp": "c1cd69a9e7fe0373d0e397582b9e4850c58be2cec51eb1c5f5c42d19f050b9cc",
     "src/scene/AnimObjFactoryLoad.cpp": "07dd5c545431b2ffcfadd08bcf192e2ff5ca9a11e0e8f5831f87648746a88abc",
@@ -21698,6 +21781,7 @@
     "src/scene/SoldierUpdate.cpp": "72cfdecf336d90cd1fec4414a8b869dbe014ecf74e9b5a5f8217f4cf6c28e399",
     "src/scene/SoldierUpper.cpp": "21d563a2e647b9eb72441868890c6338f60e93cd1756c0af9fdfe2ad96c53b77",
     "src/scene/SoldierWeapons.cpp": "97cca0c9c31f68256d98a373b12353076d64d16f2ab03012c8c47a706c0895af",
+    "src/scene/StaticFactoryAllocate.cpp": "184f9ad3e869600235e346065505fa25e7deee235b10ee0a7a0eff27975801b3",
     "src/scene/StaticFactoryHelmet.cpp": "ff084d7eafcaffce9661725d6440309ff4d6961de6f8a6efa4687e33d8f5ebe4",
     "src/scene/StaticFactoryLookup.cpp": "b1f3e3d38d9117b19ac3af7fc6bc4be4aac0fe822b70fc0e489fa0c79d7ac1ec",
     "src/scene/StaticFactoryMeshData.cpp": "d64346beba3b54c77c38d57ff2be4762dd7a450c102c2e0f9eca6d322fd9072e",
@@ -80959,6 +81043,114 @@
       "discarded_functions": [],
       "object_sha256": "1f1d3c230c2a986c17383398ab02626685818df6ebd8cbb71a3045f7b54a10e6",
       "linked_sha256": "d908f2043cc53756c4f695cb815eee36d8478b5127bff9bb7a374866271d2018"
+    },
+    {
+      "id": "scene_AnimFactoryCompare",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 32,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "07557140e3c19690fab4fdacdc8321518080c0f6a42555f84f459c582ca498d7",
+      "linked_sha256": "1069b52318135d1ec3ea3d877ab4678aad22b3ae04852d8fbf9594c27fd38449"
+    },
+    {
+      "id": "scene_AnimFactorySetup",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 972,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "71563c13a8dde5d46fccca67050f22aa6f8d35dd31e2112205791c767783854f",
+      "linked_sha256": "fa6054036842c22dd6fd19308367647c2462dc25817bca55ee30fd619eb343dc"
+    },
+    {
+      "id": "scene_AnimFactoryShutdown",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 592,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "bfc00aa0643b0f515c1294648ad22e5ad3777b7ec76790e560f1cf6b5e2862a1",
+      "linked_sha256": "a707c9be195fd46f5b6be045af7603303560a3bcbec8632af7dfc5ecd962a55b"
+    },
+    {
+      "id": "scene_AnimFactoryLight",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 784,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "0760b0ca581886b14eafb6bea3ee816331ffa27339a51a23756dfe6c719abe28",
+      "linked_sha256": "4b3de4e912467bc77480886938afee68cb19f1398bbd102ac77abede839b2741"
+    },
+    {
+      "id": "scene_AnimFactoryAllocate",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 2420,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "cc5fbd98d7f015e889779ef3fc0bb7a0f0d26dbcf00ecbc65b8a0ca00ec0c2d0",
+      "linked_sha256": "80119f1c3853579881a4b5e1bb8966d8def079180c6022a4353774a508bedfbe"
+    },
+    {
+      "id": "scene_StaticFactoryAllocate",
+      "category": "reconstructed_game",
+      "functions": 2,
+      "code_bytes": 3912,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "09c9e752401180ed8cc6e7313404bded9a872996fa00f24165c130a90023103e",
+      "linked_sha256": "cff17612d0809348e81b40ba8f8d501603aba70969ee5dec47a034b16cdbd1cf"
     }
   ],
   "code_map": {
@@ -86080,27 +86272,6 @@
         "file_name": "AnimObjFactory.cpp",
         "ranges": [
           {
-            "address": "0x800ca764",
-            "size": 32,
-            "kind": "function",
-            "name": "CompareObjectDefinitions__FPCvT0",
-            "evidence": "local-file-symbol"
-          },
-          {
-            "address": "0x800ca838",
-            "size": 972,
-            "kind": "function",
-            "name": "Init__18CAnimObjectFactory",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x800cac4c",
-            "size": 592,
-            "kind": "function",
-            "name": "Shutdown__18CAnimObjectFactory",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
             "address": "0x800cb284",
             "size": 564,
             "kind": "function",
@@ -86112,20 +86283,6 @@
             "size": 760,
             "kind": "function",
             "name": "InitAnimObject__18CAnimObjectFactoryP24LevelFileContentsStruct_i",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x800cb958",
-            "size": 784,
-            "kind": "function",
-            "name": "InitLightAnimObject__18CAnimObjectFactoryP24LevelFileContentsStruct_i",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x800cbcf4",
-            "size": 2420,
-            "kind": "function",
-            "name": "AllocateObject__18CAnimObjectFactoryUi12EObjectClass",
             "evidence": "adjacent-compiler-markers"
           }
         ],
@@ -86139,20 +86296,6 @@
         "file_record": 141,
         "file_name": "staticobjfactory.cpp",
         "ranges": [
-          {
-            "address": "0x800cc8d8",
-            "size": 68,
-            "kind": "function",
-            "name": "CompareStaticObjectDefinitions__FPCvT0",
-            "evidence": "local-file-symbol"
-          },
-          {
-            "address": "0x800cc91c",
-            "size": 3844,
-            "kind": "function",
-            "name": "AllocateStaticObject__20CStaticObjectFactoryiiP10PickupInfo",
-            "evidence": "adjacent-compiler-markers"
-          },
           {
             "address": "0x800cdb6c",
             "size": 348,

@@ -316,8 +316,7 @@ tree and a later reader should expect them to be close rather than solved.
 - `CAITankObject::SetInitialStatus` and `UpdateStatus`: a 15.0 literal sits at a 4-byte
   boundary before the double. A `static const float` in a `.rodata.*` section is folded back
   into the pool, so the subsection mapping cannot place it.
-- `NullDeallocateArchiveBuffer`, `CompareObjectDefinitions` and `CompareStaticObjectDefinitions` have
-  local binding and no caller in a matched unit; the two comparisons match when compiled alone.
+- `NullDeallocateArchiveBuffer` has local binding and no caller in a matched unit.
 - `CAIObject::ComputeStatusThreatValue` (18): the value and status pointer swap registers and
   the result is not kept in a saved register.
 - `CAIObject::IsObjectInLineOfSight(const CVector3 &, float, bool, const CAITarget *)` (49):
@@ -359,4 +358,61 @@ bits, motion gates, bounds, weapon allocation and sentinel handling.
 skeleton, 1 the body mesh, 3 the head mesh, and 21 the mesh parts to hide; `LoadTextures` binds a
 table of texture files to a mesh. A `CAnimObjDef` holds counted pointers to the skeleton, body and
 head at `+0x48`, `+0x4c` and `+0x50`. Verified: the loaders' code. Inferred: member names and what
-the table indices mean. `LoadCollisionData` is not reconstructed.
+the table indices mean. The collision loader is a registered partial below.
+
+## Object factory allocation
+
+Seven functions from `AnimObjFactory.cpp` and `staticobjfactory.cpp` match
+8,712 bytes. Both signed comparisons now have matched callers. The static
+comparison breaks ties by variant. A failed static lookup retries with the
+crate key `0x27d935a1` and variant -1, which the caller assumes exists.
+
+`FactoryAllocation.h` follows the pool walk in `WeaponFactoryCreate.cpp` and
+the metadata in `GameObjectFactory.cpp`. Each successful allocation records
+both a serial number and a pointer to the object's game-object view. That
+view begins at `+0x38` for static objects and `+0x3c` for animated objects.
+The class declarations expose the observed field and interface offsets.
+Their inheritance and names for fields, object classes and subobjects are
+reconstruction choices. The pool supplies the storage sizes.
+
+- The static allocator (3,844 bytes) checks flag `8` before `1` and `4`. The
+  first branch selects tank, animated hierarchy or hierarchy. The others
+  select attachable or thrown objects. Table 18 selects the thrown pool.
+  Only the ordinary static path destroys the oldest dump object and retries
+  after an allocation failure. Motion, aim, pickup output and the word at
+  `+0x2f0` follow allocation. Mesh storage follows `StaticFactoryLookup.cpp`
+  and its Medal of Honor: Frontline reference.
+- Animated setup (972 bytes) counts types 22, 23 and 33, constructs 96-byte
+  definitions, sorts by ID and reads pool capacities from type 27. The
+  default counts are 15 soldiers, five general animated objects, six weapons
+  and four players. Both soldier and player sizes come from
+  `g_aigAIFilterGlobalObject + 0x10`. Shutdown (592 bytes) clears body and
+  head references, deletes helmets and destroys the array in reverse order.
+- The animated allocator (2,420 bytes) assumes a supported class in the
+  range 0 through 4. Bots use `GetBotMem`. Other classes use the four pools.
+  Binding the skeleton, body and collision data precedes class-specific
+  helmet setup or sphere allocation. The light definition initializer
+  (784 bytes) reads its own table layout, including the radius and the
+  two displaced center coordinates. The two comparators add 32 and 68 bytes.
+
+The following comparisons use the same ProDG 3.8.1 optimization profile as
+the linked code. Neither contributes any exact or linked bytes.
+
+| Function | Original / compiled bytes | Different bytes | objdiff |
+| --- | ---: | ---: | ---: |
+| `InitAnimObject` | 760 / 760 | 157 | 88.889470% |
+| `LoadCollisionData` | 564 / 568 | 288 | 98.758865% |
+
+`InitAnimObject` shares the four-byte `msh` suffix with setup. The optional
+helmet replacement loop assumes non-null names are at least three characters
+long. Register allocation and loop layout differ. The collision loader
+requires the hard slot before choosing a difficulty. Multiplayer directly
+selects the first slot. A missing single-player choice falls back to hard.
+An uncached load uses a temporary serialization range map as in `StateLoad.cpp`.
+One extra instruction in the table lookup shifts most of the remaining code.
+
+`tests/test_scene_factories.py` compares isolated PowerPC state, output and
+call traces with stubbed dependencies. It exercises lookup, exhaustion,
+retry, object classes, setup, teardown, definition loading, mesh replacement,
+difficulty selection and in-place versus cached collision data. These checks
+do not exercise a running level or real storage.

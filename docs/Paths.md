@@ -439,7 +439,8 @@ does not itself update physics or apply a teleport.
 
 `CAIFilterGlobal` now exposes frame count at zero and accumulated time at `+4`.
 The constructor initializes those values and the spline manager pointer to zero,
-and writes `0x2400` at `+0x10`; the meaning of that last word is not established.
+and writes `0x2400` at `+0x10`. The [animated object factory](SceneObjects.md#object-factory-allocation)
+passes this word as the object size for its soldier and player pools.
 `UpdateFromGlobals` obtains `GetFrameCount()` and accumulates its argument times
 `1.0f / 60.0f` into time. `UpdateToGlobals` is an original no-op. The word at
 `+8` stays opaque, and this prefix does not establish the singleton's full size.

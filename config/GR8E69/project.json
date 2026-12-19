@@ -3008,7 +3008,13 @@
     "scene_SoldierBindHeadMesh.json",
     "scene_WorldObjectRead.json",
     "scene_WorldObjectCancel.json",
-    "scene_WorldObjectRelease.json"
+    "scene_WorldObjectRelease.json",
+    "scene_AnimFactoryCompare.json",
+    "scene_AnimFactorySetup.json",
+    "scene_AnimFactoryShutdown.json",
+    "scene_AnimFactoryLight.json",
+    "scene_AnimFactoryAllocate.json",
+    "scene_StaticFactoryAllocate.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

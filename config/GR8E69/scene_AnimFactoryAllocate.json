@@ -1,0 +1,72 @@
+{
+  "id": "scene_AnimFactoryAllocate",
+  "source": "src/scene/AnimFactoryAllocate.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800cbcf4",
+      "size": 2420
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a0ec0",
+      "size": 200
+    }
+  ],
+  "functions": [
+    {
+      "name": "AllocateObject__18CAnimObjectFactoryUi12EObjectClass",
+      "address": "0x800cbcf4",
+      "size": 2420,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "CompareObjectDefinitions__FPCvT0": "0x800ca764",
+    "bsearch": "0x80264f3c",
+    "CheckRecycleThreshold__18CGameObjectFactory": "0x800ca664",
+    "BUFSTART_PADSIZE": "0x802a0c28",
+    "BUFEND_PADSIZE": "0x802a0c2c",
+    "DebugMsg__FPCce": "0x80279094",
+    "memset": "0x80266778",
+    "__11CAnimObject": "0x800a24f0",
+    "__14CSoldierObject": "0x800bb304",
+    "GetBotMem__Fv": "0x80090894",
+    "__10CBotObject": "0x80099c1c",
+    "g_NumBotsCreated": "0x802c21d0",
+    "__15CAnimatedPlayer": "0x800d3b5c",
+    "__19CPlayerWeaponObject": "0x800c7c1c",
+    "_._11CAnimObjDef": "0x80283718",
+    "InitProperties__19CPlayerWeaponObjectP24LevelFileContentsStruct_": "0x800c9944",
+    "Bind__Q34EALA9Character8SkeletonGQ34EALA8Resourcet7Pointer1ZQ34EALA9Character12SkeletonData": "0x800824d0",
+    "BindMesh__11CAnimObjectGQ34EALA8Resourcet7Pointer1ZQ34EALA9Character4Mesh": "0x800a315c",
+    "BindLocationCollision__11CAnimObjectPQ34EALA9Character13CollisionData": "0x800a3220",
+    "BindHeadMesh__14CSoldierObjectGQ34EALA8Resourcet7Pointer1ZQ34EALA9Character4Mesh": "0x800c11b0",
+    "AttachMesh__14CSoldierObjectP11CStaticMeshPci": "0x800c0984",
+    "SetHelmetOffset__14CSoldierObjectRC8CVector3": "0x800c0ae0",
+    "AllocateSphereVolume__Fv": "0x8012b650",
+    "SetLocalBoundingVolume__11CAnimObjectQ210ISceneNode11EVolumeTypeP7IVolume": "0x800a3d78",
+    "SetWorldBoundingVolume__11CAnimObjectQ210ISceneNode11EVolumeTypeP7IVolume": "0x800a3dac"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AnimObjFactory.cpp",
+  "original_file_index": 920,
+  "local_externals": [
+    "CompareObjectDefinitions__FPCvT0"
+  ]
+}
