@@ -1,0 +1,188 @@
+{
+  "id": "bpd_property_setup",
+  "source": "src/bpd/property_setup.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "src/bpd"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801207dc",
+      "size": 3704
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a6510",
+      "size": 56
+    }
+  ],
+  "functions": [
+    {
+      "name": "_LoadPropertyData__FP20MOH_fogParams_Structi",
+      "address": "0x801207dc",
+      "size": 528,
+      "binding": 1
+    },
+    {
+      "name": "LoadPropertyData__FP18xyzProperty_Structi",
+      "address": "0x801209ec",
+      "size": 260,
+      "binding": 1
+    },
+    {
+      "name": "LoadPropertyBPD__FPcb",
+      "address": "0x80120af0",
+      "size": 272,
+      "binding": 1
+    },
+    {
+      "name": "PatchUpAllPropertyData__FP9BPDHeader",
+      "address": "0x80120c00",
+      "size": 1132,
+      "binding": 1
+    },
+    {
+      "name": "PatchUpCore__FP15MOH_core_Struct",
+      "address": "0x8012106c",
+      "size": 292,
+      "binding": 1
+    },
+    {
+      "name": "PatchUpMechanic__FP19MOH_mechanic_Struct",
+      "address": "0x80121190",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "PatchUpMechEnvMod__FP25MOH_mechanicEnvMod_Struct",
+      "address": "0x80121194",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "PatchUpEnemy__FP16MOH_enemy_Struct",
+      "address": "0x80121198",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "PatchUpAnimLight__FP24MOH_animatedLight_Structi",
+      "address": "0x8012119c",
+      "size": 116,
+      "binding": 1
+    },
+    {
+      "name": "Save__13TriggerObject",
+      "address": "0x80121210",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "Load__13TriggerObject",
+      "address": "0x80121288",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "GetTriggerBSObjectMemUsage__Fi",
+      "address": "0x80121300",
+      "size": 144,
+      "binding": 1
+    },
+    {
+      "name": "GetTriggerScriptMemUsage__Fi",
+      "address": "0x80121390",
+      "size": 160,
+      "binding": 1
+    },
+    {
+      "name": "InitAllTriggers__Fv",
+      "address": "0x80121430",
+      "size": 548,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_LoadPropertyData__FP15MOH_core_Structi": "0x8011eaa0",
+    "_LoadPropertyData__FP19MOH_mechanic_Structi": "0x8011ec44",
+    "_LoadPropertyData__FP16MOH_enemy_Structi": "0x8011ee1c",
+    "_LoadPropertyData__FP18MOH_powerup_Structi": "0x8011f3a4",
+    "_LoadPropertyData__FP19MOH_wayPoint_Structi": "0x8011f554",
+    "_LoadPropertyData__FP20MOH_pathPoint_Structi": "0x8011f7b4",
+    "_LoadPropertyData__FP17MOH_envMod_Structi": "0x8011f958",
+    "_LoadPropertyData__FP25MOH_mechanicEnvMod_Structi": "0x8011fb08",
+    "_LoadPropertyData__FP30MOH_projectileGenerator_Structi": "0x8011fcfc",
+    "_LoadPropertyData__FP36MOH_projectileGeneratorTarget_Structi": "0x8011ff80",
+    "_LoadPropertyData__FP23MOH_cameraShaker_Structi": "0x801201dc",
+    "_LoadPropertyData__FP31MOH_playerPathController_Structi": "0x80120400",
+    "_LoadPropertyData__FP24MOH_animatedLight_Structi": "0x80120608",
+    "g_pBPDHeader": "0x802c47bc",
+    "TLT_LoadFileFromLevelBigFile__FPCcPi": "0x801a9634",
+    "EndianSwap__FR9BPDHeader": "0x80123538",
+    "g_pNumTriggers": "0x80326d64",
+    "g_aigAIFilterGlobalObject": "0x80309bfc",
+    "CreateSplinePathManager__15CAIFilterGlobalPvP11BPDPolyPathi": "0x800d854c",
+    "ImportAreaPathNodeNetwork__13AIPathFindingP9BPDHeader": "0x800e7320",
+    "g_pRawPropertyData": "0x802c47b8",
+    "g_pLightVolumes": "0x802c47c8",
+    "ResetSplinePathManager__15CAIFilterGlobalPvP11BPDPolyPathi": "0x800d865c",
+    "ClearMGTriggerObjects__Fv": "0x80122244",
+    "FindAllMGPointsInBPDFile__Fv": "0x80121fac",
+    "CacheBuddyLeadTriggers__18CBuddyLeadBehavior": "0x800e47a8",
+    "DeregisterMMGTriggers__26CMountedMachineGunBehavior": "0x800e4110",
+    "RegisterMMGTriggers__26CMountedMachineGunBehavior": "0x800e3f88",
+    "g_pTriggerObjects": "0x80326d68",
+    "offsetPtr__H1ZPv_RPX01i_v": "0x80286a08",
+    "ChangeEndian__H1ZPv_RX01_v": "0x80286a20",
+    "offsetPtr__H1Zv_RPX01i_v": "0x80286a4c",
+    "EndianSwap__FR18xyzProperty_Struct": "0x80123648",
+    "EndianSwap__FR24MOH_animatedLight_Struct": "0x801238a8",
+    "offsetPtr__H1ZUl_RPX01i_v": "0x80286a64",
+    "offsetPtr__H1Zf_RPX01i_v": "0x80286a7c",
+    "ChangeEndian__FRf": "0x800585fc",
+    "Register__6CLightPvi": "0x8012ff14",
+    "EndianSwap__FR14BPDLightVolume": "0x801238ec",
+    "offsetPtr__H1Z10PropPlane4_RPX01i_v": "0x80286a94",
+    "offsetPtr__H1Z8BPDLight_RPX01i_v": "0x80286aac",
+    "ChangeEndian__FRi": "0x8005861c",
+    "EndianSwap__FR19MOH_mechanic_Struct": "0x80123784",
+    "EndianSwap__FR25MOH_mechanicEnvMod_Struct": "0x8012386c",
+    "EndianSwap__FR16MOH_enemy_Struct": "0x801237b8",
+    "EndianSwap__FR15MOH_core_Struct": "0x801236c4",
+    "DebugMsg__FPCce": "0x80279094",
+    "Create__11StringTablePc": "0x801268ec",
+    "g_pStringTable": "0x802c4ae0",
+    "LoadClasses__16FlexPropDatabasePvi": "0x80125438",
+    "LoadProperties__16FlexPropDatabasePvT1i": "0x80125a14",
+    "EndianSwapList__FPUl": "0x8012396c",
+    "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90",
+    "GetScript__C13TriggerObject": "0x8012301c",
+    "BSFileGetClass__FPCcPP14BSClass_struct": "0x800f44e4",
+    "Create__6CLightPv": "0x8012ff54",
+    "GetNumProperties__16FlexPropDatabase": "0x80126190",
+    "GetPropertyByIndex__16FlexPropDatabaseiR8FlexProp": "0x801261ac",
+    "GetNativeBindingType__C13TriggerObject": "0x80122e9c",
+    "GetChildType__C13TriggerObject": "0x80122f98",
+    "IsA__C8FlexPropPCc": "0x80126888",
+    "BSUtilSetScriptingSystemState__F18EScriptSystemState": "0x800f8cb4",
+    "BSUtilInitStartupAllocator__Fi": "0x800f8ccc",
+    "BSInitBSObjectStartupAllocator__Fi": "0x800f6f28",
+    "CreateBSObject__FPCcPP8BSObjectP10BSGO_BasicP13TriggerObjectPPv": "0x800f6b5c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "propdat.cpp",
+  "original_file_index": 1204
+}

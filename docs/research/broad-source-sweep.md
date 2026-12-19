@@ -10,7 +10,8 @@ accumulated exact fragments together. Codex assisted reconstruction and review.
 ## Frontline reuse and property readers
 
 Thanks to kyleckroeger for the [Frontline property-reader reconstruction](https://github.com/kyleckroeger/moh-frontline-decomp/blob/b7b6fffaba0edd2989a8a8b02977c1236c72b68b/src/game/bsmachin_props.cpp).
-The thirteen `src/bpd/property_read_*.cpp` fragments and `PropertyReaders.h` adapt
+The thirteen `src/bpd/property_read_*.cpp` fragments, the fog reader and dispatcher
+in `src/bpd/property_setup.cpp`, and `PropertyReaders.h` adapt
 that source under its [CC0 1.0 dedication](https://github.com/kyleckroeger/moh-frontline-decomp/blob/b7b6fffaba0edd2989a8a8b02977c1236c72b68b/LICENSE).
 The source revision is pinned above; the same CC0 text is supplied by the project
 [license](../../LICENSE). Attribution and provenance are retained here and in the
@@ -32,18 +33,16 @@ GR8E69 instruction checks establish the following target differences:
   distinct conversion slots, reproducing the target's separate stack stores.
   These arrays model local scratch storage; no historical declaration is asserted.
 
-The thirteen readers and dispatcher match **7,744 bytes**. Names of property
+The fourteen readers and dispatcher match **8,272 bytes**. Names of property
 members are offset labels, not claims of recovered semantic names. The views
 extend existing BPD prefixes and do not establish a complete file parser or
 allocation size for every property kind. Unsupported selectors return zero.
 Record pointers must satisfy the original validity and type contracts.
 
-The fog reader's **528 instruction bytes match in a local probe**, but its
-native 16-byte constant pool includes four alignment bytes where the original
-already starts `"Unknown property type\n"`. That string belongs to the accepted
-`PatchUpAllPropertyData` fragment. The fog draft stays in ignored scratch and
-receives **no exact, partial or linked credit**. Solving neighboring data ownership
-is a follow-up; neither padding nor the string is clipped or duplicated.
+The 528-byte fog reader matches and links in `bpd_property_setup`. In isolation
+the compiler rounded its constant pool up to 16 bytes, overlapping the first
+four bytes of the next diagnostic. The [combined build](../BPD.md#accepted-fragments)
+places each literal once and checks the entire pool.
 
 ## Animated textures
 

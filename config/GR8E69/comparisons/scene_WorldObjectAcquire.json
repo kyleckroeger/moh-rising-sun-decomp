@@ -1,0 +1,46 @@
+{
+  "id": "compare_scene_WorldObjectAcquire",
+  "source": "src/scene/WorldObjectAcquire.cpp",
+  "category": "reconstructed_game",
+  "profile_from": "scene_WorldObjectCompartments.json",
+  "evidence": "docs/SceneObjects.md#world-streaming-requests",
+  "strip_unused": false,
+  "comparison_functions": [
+    "Acquire__12CWorldObjectRCQ212CWorldObject11SAcquireSetbT2"
+  ],
+  "context_units": [],
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800c49b0",
+      "size": 752
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a02f0",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "Acquire__12CWorldObjectRCQ212CWorldObject11SAcquireSetbT2",
+      "address": "0x800c49b0",
+      "size": 752,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "LoadShared__12CCompartment": "0x800709e0",
+    "g_GameSettings": "0x802f80c8",
+    "SetCurrentCompartmentID__13CGameSettingsUii": "0x80171128",
+    "CancelRequest__12CWorldObjectRQ212CWorldObject8SRequest": "0x800c5f8c",
+    "CancelRequestImmediately__12CWorldObjectGQ23dwit9list_iter1ZQ212CWorldObject8SRequest": "0x800c603c",
+    "BSSendMessage__FUsP8BSObjectP13TriggerObjectT1Pv": "0x800f76e8",
+    "GetCompartment__12CWorldObjecti": "0x800c4eb8",
+    "StartLoadingCompartment__12CWorldObjecti": "0x800c4f78"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "world_object.cpp",
+  "original_file_index": 896
+}

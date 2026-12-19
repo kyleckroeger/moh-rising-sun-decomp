@@ -191,6 +191,170 @@ checks that the class is initialized, which the shared header writes out at each
 member needs the check to run in member order. `HandleBulletCollision`, `PlayBulletWhizBys` and
 the destructor are not reconstructed; the destructor differs only in `r10` and `r11`.
 
+## Soldier fire and equipment
+
+Six firing and helmet methods plus `BindHeadMesh` match 3,764 bytes in
+`Soldier_object.cpp` in GR8E69. The names of fields and inline helpers are
+descriptive. These observations apply to the paths in these functions.
+
+- `FireCurrentWeapon` finishes a reload and grants 20 rounds to the slot
+  selected before the reload call. It uses the emitter front when no target
+  is valid. A valid target supplies a modified position and method 1 also
+  queries blind fire. Only a successful `FireWeapon` sets the AI alert word.
+- `FireWeapon` checks the current slot before using the requested slot. A
+  missing current weapon prints the original warnings and returns zero.
+  The emitter path sets the flash flag and constrains the normalized aim
+  with 0.9848. The other path indexes the joint matrices with the word at
+  `+0x1120`, transforms that position to world space and uses 0.766 with
+  the soldier's forward vector. Both paths request shoot type 3.
+- `FireMMG` uses the estimated target position and the gun transform,
+  composing the first node with ID `0xe6e804d5` if present. A negative
+  or unordered dot product fails before firing. A successful shot through
+  the separate weapon at `+0x10f4` writes the gun at `+0x10f0`, sets the
+  word at `+0x10ec` and alerts the AI.
+- Both `EjectHelmet` overloads require an active attachment and successful
+  creation of a thrown object. The bullet overload detaches first, selects
+  impact sound 1 or 2 and samples the bullet velocity. The vector overload
+  changes its argument and detaches after `BeginUpdate`. A zero return can
+  also mean the ejected helmet does not stop bullets. `SetHelmetOffset`
+  only looks up the attachment. Both units verify their copy of `"head"`
+  against the eight bytes owned by `scene_SoldierCleanUp` at `0x8029f94c`.
+- `BindHeadMesh` assigns a by-value resource pointer at `+0xf78`. Its local
+  view confines the inferred owning member and its destructor to that unit.
+
+Two comparisons retain original code in the verified image.
+
+| Method | Target bytes | Objdiff | Differing bytes | Remaining differences |
+| --- | ---: | ---: | ---: | --- |
+| `GetAimTarget` | 544 | 93.375000% | 75 | Scheduling and registers in the rotated offset |
+| `SetCurrentWeapon` | 444 | 87.522520% | 325 | Early return, hand selection and address reuse |
+
+Multiplayer aiming copies the last seen position. Single-player aiming
+rotates `(-0.15, 0, -0.15)` and scales that offset by two divided by
+distance with a minimum distance of two. Switching from an empty slot only
+changes the slot index. Otherwise the low bit of the property at `+0x62`
+plus the side argument selects the hand. The comparison checks the two
+hand strings as context from `scene_SoldierWeapons`. A null state selects
+the null string overload of `SetAuthoredTransitionState`.
+
+`tests/test_soldier_equipment.py` compares original and compiled PowerPC
+paths for mesh references, current-weapon firing, targeting and switching
+with stubbed dependencies. In-game behavior remains untested.
+
+## Soldier script values, near misses, saves and speech
+
+Four more `Soldier_object.cpp` functions match the GR8E69 code and data with
+the existing ProDG 3.8.1 game profile. The AI-assisted reconstructions use
+separate views of the script payload returned by `GetScriptData`. Offsets
+in those views start at `BSGO_Soldier + 0x14`. Their names describe observed
+uses, and their sizes do not establish the full soldier or script layout.
+
+| Function | Address | Code bytes |
+| --- | --- | ---: |
+| `GetValue` | `0x800c13a0` | 2,184 |
+| `LineAlmostCollided` | `0x800c1dd0` | 516 |
+| `SerializeSaveData` | `0x800c1fd4` | 1,924 |
+| `LipSyncFilterUpdate` | `0x800c2a70` | 436 |
+
+`GetValue` recognizes 17 names. It clamps pan and pitch to ±44.5 degrees
+before dividing by 45. A pending `TurnAngle` is consumed on the first
+read. The two move-point angle names share a calculation. Dodge attempts
+test capability 10, apply thresholds of 33, 66 or 99, then require a clear
+collision test and a nearby A* mesh position. Left uses direction 6 and
+right uses 2. An AI object is required on paths that reach those tests.
+Unknown names dispatch through the AI table at `+0x72c` with a floating
+result, consistent with the concrete `GetAIValueByName` implementations.
+
+`LineAlmostCollided` schedules event 5 with delay 50 and passes a friendly
+flag. The player counts as team 1. The check uses the same asymmetric
+table as `CAIObject::ComputeStatusIsEnemy`, now shared in `EnemyTeams.h`.
+For example, team 0 treats team 2 as hostile, while team 2 treats team 0
+as friendly. Missing bullets and missing firers still schedule the event.
+
+`SerializeSaveData` selects either stored pose words at `+0x1584` and
+`+0x1590` or the live client at `+0x38`. The stored pose is applied to
+the client only on input. The live pose is applied in both directions.
+The four-byte bool serializer visits presence and visibility flags for
+the weapon and `JO_prop`, then ten behavior flags. Each serialized
+behavior is applied immediately. A restored three-bit team that differs
+from the trigger's `Team` raises event 377. The complete eight-byte
+`JO_prop` pool at `0x8029f7bc` is shared with `scene_SoldierWeapons`.
+Neither that pool nor the serializer's working storage adds code credit.
+
+`LipSyncFilterUpdate` accepts slots 0 through 31. An input callback
+receives the channel byte at filter offset `+0x1a`. A nonpositive result
+clears the blend and returns immediately. A positive result preserves the
+requested sample count. Absolute float samples accumulate at soldier
+`+0x159c` and the count at `+0x15a0`. At 2,940 samples or more the routine
+uses the entire accumulated mean times `1.5 / 32768`, records maxima
+and resets both accumulators.
+
+`tests/test_soldier_state.py` compares isolated runs of the original and
+compiled PowerPC functions. Script, audio, AI and serialization services
+are stubbed. The checks cover the saved and live pose branches, team
+changes, dodge thresholds, near misses, property fallback, callback
+results and the sample threshold. They do not exercise the game runtime.
+
+## World streaming requests
+
+The three `ReadChunkCallback` functions, `AtomicCancelRequest`,
+`CancelRequest`, `CancelRequestImmediately` and `ReleaseAll` match
+2,480 bytes in GR8E69. The callbacks and cancellation methods agree on
+the following runtime layout in `world_object.cpp`.
+
+- The world holds a compartment list at `+0x50` and a request list at
+  `+0x70`. Their sentinel nodes start at `+0x60` and `+0x80`. The count
+  of requests is the word already used as `streaming` by the foreground
+  worker. The request begins eight bytes into its node.
+- `WorldRequest.h` uses the original nested name `CWorldObject::SRequest`
+  and a scoped 68-byte view with a `CRtcFile` at `+0x34`. The field names
+  and remaining types are inferred. The two pointers at `+0x2c` and
+  `+0x30` expose only a byte count at offset four in the referenced data.
+  These observations describe in-memory access. The CPT and CDB formats
+  remain open.
+- The active request belongs to the first node. On status 1 the callbacks
+  consume the recorded operation, advance both the cursor and file position,
+  and add the completed fraction to progress. A short read schedules
+  another 65,536-byte read at priority 100 unless cancellation is pending.
+  Reaching or passing the end closes the file even during cancellation.
+  The RTC callback uses `GetFileSize` and tests both archive flags before
+  using the buffer address.
+
+| Stream | Reading | Closing |
+| --- | ---: | ---: |
+| CPT | 5 | 6 |
+| RTC | 10 | 11 |
+| CDB | 16 | 17 |
+
+Cancellation checks operation status in states 3, 8 and 14. A completed
+open in one of these states must be closed. Ordinary cancellation leaves
+the request in state 19 with an operation or 20 without one. Immediate
+cancellation waits for outstanding work and removes the request, including
+the embedded archive. It returns a compartment to the file-local factory
+at `0x803075b0` and the streaming block to the world's separate pool when
+present. `ReleaseAll` removes the local collision volumes for selectors
+0 and 5 before destroying the remaining compartments and returning storage.
+
+Three comparisons remain outside the verified image.
+
+| Method | Code bytes | Objdiff | Differing bytes | Remaining differences |
+| --- | ---: | ---: | ---: | --- |
+| `Acquire` | 752 | 99.893616% | 5 | Registers for the compartment list and sentinel |
+| `BeginUpdate` | 284 | 99.718310% | 6 | Registers for the low and high extent vectors |
+| `StartLoadingCompartment` | 460 | 75.626080% | 319 | Stack layout and copying the request into a pooled node |
+
+`Acquire` checks four IDs, skips cancelled requests and spares the
+compartment currently being loaded. It sends message 51 for a compartment
+marked for release. An already pending load suppresses message 50 unless
+the second flag is set. `BeginUpdate` updates the shared compartment and
+the active list, then writes the low and high X and Y sort keys.
+
+`tests/test_world_streaming.py` runs original and compiled PowerPC paths
+with deterministic callbacks. It covers read continuation, cancellation
+and completion, list removal, factory and block returns, acquisition,
+queue insertion and bounds. It does not simulate concurrent disc I/O
+or exercise an in-game level transition.
+
 ## Parked
 
 These still differ, with instruction differences in brackets; drafts are kept outside the
@@ -203,12 +367,10 @@ tree and a later reader should expect them to be close rather than solved.
   register where the original rematerializes it.
 - `CHierObject::GetWorldLinearVelocity` (19): register choice.
 - `BumpType`, private to `Soldier_object.cpp`: the first search step appears twice with the index folded to 0, including the hit path; the loop forms tried reproduce everything but that. `CSoldierObject::OnCollision` calls it through `local_externals`.
-- `CSoldierObject::SetHelmetOffset` and `EjectHelmet`: the "head" string is owned by `CleanUp`'s unit.
 - `CAITankObject::SetInitialStatus` and `UpdateStatus`: a 15.0 literal sits at a 4-byte
   boundary before the double. A `static const float` in a `.rodata.*` section is folded back
   into the pool, so the subsection mapping cannot place it.
-- `NullDeallocateArchiveBuffer`, `CompareObjectDefinitions` and `CompareStaticObjectDefinitions` have
-  local binding and no caller in a matched unit; the two comparisons match when compiled alone.
+- `NullDeallocateArchiveBuffer` has local binding and no caller in a matched unit.
 - `CAIObject::ComputeStatusThreatValue` (18): the value and status pointer swap registers and
   the result is not kept in a saved register.
 - `CAIObject::IsObjectInLineOfSight(const CVector3 &, float, bool, const CAITarget *)` (49):
@@ -250,4 +412,61 @@ bits, motion gates, bounds, weapon allocation and sentinel handling.
 skeleton, 1 the body mesh, 3 the head mesh, and 21 the mesh parts to hide; `LoadTextures` binds a
 table of texture files to a mesh. A `CAnimObjDef` holds counted pointers to the skeleton, body and
 head at `+0x48`, `+0x4c` and `+0x50`. Verified: the loaders' code. Inferred: member names and what
-the table indices mean. `LoadCollisionData` is not reconstructed.
+the table indices mean. The collision loader is a registered partial below.
+
+## Object factory allocation
+
+Seven functions from `AnimObjFactory.cpp` and `staticobjfactory.cpp` match
+8,712 bytes. Both signed comparisons now have matched callers. The static
+comparison breaks ties by variant. A failed static lookup retries with the
+crate key `0x27d935a1` and variant -1, which the caller assumes exists.
+
+`FactoryAllocation.h` follows the pool walk in `WeaponFactoryCreate.cpp` and
+the metadata in `GameObjectFactory.cpp`. Each successful allocation records
+both a serial number and a pointer to the object's game-object view. That
+view begins at `+0x38` for static objects and `+0x3c` for animated objects.
+The class declarations expose the observed field and interface offsets.
+Their inheritance and names for fields, object classes and subobjects are
+reconstruction choices. The pool supplies the storage sizes.
+
+- The static allocator (3,844 bytes) checks flag `8` before `1` and `4`. The
+  first branch selects tank, animated hierarchy or hierarchy. The others
+  select attachable or thrown objects. Table 18 selects the thrown pool.
+  Only the ordinary static path destroys the oldest dump object and retries
+  after an allocation failure. Motion, aim, pickup output and the word at
+  `+0x2f0` follow allocation. Mesh storage follows `StaticFactoryLookup.cpp`
+  and its Medal of Honor: Frontline reference.
+- Animated setup (972 bytes) counts types 22, 23 and 33, constructs 96-byte
+  definitions, sorts by ID and reads pool capacities from type 27. The
+  default counts are 15 soldiers, five general animated objects, six weapons
+  and four players. Both soldier and player sizes come from
+  `g_aigAIFilterGlobalObject + 0x10`. Shutdown (592 bytes) clears body and
+  head references, deletes helmets and destroys the array in reverse order.
+- The animated allocator (2,420 bytes) assumes a supported class in the
+  range 0 through 4. Bots use `GetBotMem`. Other classes use the four pools.
+  Binding the skeleton, body and collision data precedes class-specific
+  helmet setup or sphere allocation. The light definition initializer
+  (784 bytes) reads its own table layout, including the radius and the
+  two displaced center coordinates. The two comparators add 32 and 68 bytes.
+
+The following comparisons use the same ProDG 3.8.1 optimization profile as
+the linked code. Neither contributes any exact or linked bytes.
+
+| Function | Original / compiled bytes | Different bytes | objdiff |
+| --- | ---: | ---: | ---: |
+| `InitAnimObject` | 760 / 760 | 157 | 88.889470% |
+| `LoadCollisionData` | 564 / 568 | 288 | 98.758865% |
+
+`InitAnimObject` shares the four-byte `msh` suffix with setup. The optional
+helmet replacement loop assumes non-null names are at least three characters
+long. Register allocation and loop layout differ. The collision loader
+requires the hard slot before choosing a difficulty. Multiplayer directly
+selects the first slot. A missing single-player choice falls back to hard.
+An uncached load uses a temporary serialization range map as in `StateLoad.cpp`.
+One extra instruction in the table lookup shifts most of the remaining code.
+
+`tests/test_scene_factories.py` compares isolated PowerPC state, output and
+call traces with stubbed dependencies. It exercises lookup, exhaustion,
+retry, object classes, setup, teardown, definition loading, mesh replacement,
+difficulty selection and in-place versus cached collision data. These checks
+do not exercise a running level or real storage.

@@ -6,15 +6,24 @@
 #define GAME_AI_BOT_H
 #include "AITargeting.h"
 #include "CMatrix.h"
+#include "SceneNode.h"
+class IVolume;
 class CWeapon;
 class CAreaPathNode;
 // Original enum tags; the member names are not known.
 enum eBotState { BotStateUnknown = 0 };
 enum eBotMoveState { BotMoveUnknown = 0 };
-// A value-by-input graph; only the lookup is known.
+// The lookup reads input/output pairs at an eight-byte stride.
+struct SGraphPair {
+    float x, y;
+};
 class CGraph {
   public:
+    CGraph();
     float GetValue(float);
+    void Set(SGraphPair *, unsigned int);
+    SGraphPair *points;
+    unsigned int count;
 };
 // Embedded in the bot at +0x1ac0, with its size up to the grenade pointer; the skills are read
 // by the bot's decisions, and their meanings are not established.
@@ -23,7 +32,7 @@ class CBotCharacter {
     CBotCharacter();
     void Init();
     float attributes[7];   // +0x00; all set to one value by Init.
-    unsigned char unknown1c[4];
+    float aimSkill; // +0x1c
     float skills[7];       // +0x20
     unsigned char unknown3c[0x48 - 0x3c];
     float field48;         // +0x48
@@ -36,11 +45,14 @@ class CBotCharacter {
 class CBotWeapon {
   public:
     float GetIdealRange(CBotCharacter *);
+    float RateWeapon(CWeapon *, float);
+    void Init(CWeapon *, CBotCharacter *);
     float rating;      // +0x00; compared by ChooseWeapon and RetreatForAmmo.
-    float rangeRating; // +0x04
-    unsigned char unknown08[0x18 - 0x08];
-    CGraph rangeGraph; // +0x18; looked up at 0 and 1 for the weapon's minimum and maximum range.
-    unsigned char unknown19[0x24 - 0x19];
+    float ammoRating;  // +0x04
+    CGraph distanceGraph; // +0x08
+    CGraph ammoGraph;     // +0x10
+    CGraph rangeGraph;    // +0x18, supplies minimum, maximum and ideal range
+    float preference;     // +0x20
     CWeapon *weapon;   // +0x24
 };
 // Candidate cover positions and the choice among them; the tag comes from FindCover2's symbol, the members are inferred.
@@ -59,16 +71,20 @@ struct sCoverData {
 typedef char CoverDataSizeCheck[sizeof(sCoverData) == 112 ? 1 : -1];
 // One tracked enemy (eighty bytes, from the array stride).
 struct EnemyInfo {
-    int inView;         // +0x00; tested by EnemyInView.
+    bool inView;        // +0x00; tested by EnemyInView.
     unsigned char unknown04[0x10 - 4];
     CVector3 position;  // +0x10
-    unsigned char unknown20[0x30 - 0x20];
+    CVector3 displacement; // +0x20
     float lastSeenTime; // +0x30
-    unsigned char unknown34[0x38 - 0x34];
+    float lastMovedTime;
     CAIObject *ai;      // +0x38
     float distance;     // +0x3c
-    unsigned char unknown40[80 - 0x40];
+    float score;       // +0x40
+    unsigned char unknown44[4];
+    float damage;      // +0x48
+    unsigned char unknown4c[4];
 };
+typedef char EnemyInfoStrideCheck[sizeof(EnemyInfo) == 80 ? 1 : -1];
 class CBotObject;
 class TriggerObject;
 class MMG_Info {
@@ -77,7 +93,9 @@ class MMG_Info {
     void SetInUse(bool);
     void *gun;              // +0x00
     TriggerObject *trigger; // +0x04
-    unsigned char unknown08[32 - 8];
+    int field08; // Word cleared at setup, precise type unknown.
+    float angleZ, angleY, horizontalLimit, verticalLimit;
+    unsigned char unknown1c[4];
     CVector3 firstAxis;     // +0x20; the score needs the enemy on the positive side of both axes.
     CVector3 secondAxis;    // +0x30
     CVector3 position;      // +0x40
@@ -86,7 +104,8 @@ class MMG_Info {
 // scales the look time in SetCampingLookat.
 struct CampingLookat {
     CVector3 position;
-    unsigned char unknown10[16];
+    unsigned char group;
+    unsigned char unknown11[15];
 };
 // One camping point (48 bytes, from the array stride).
 class CampingPoint {
@@ -97,11 +116,16 @@ class CampingPoint {
     unsigned char type;                     // +0x11; 0 and 2 decide the crouch in BS_Enter_Camp.
     unsigned char lookatCount;              // +0x12
     unsigned char unknown13[0x16 - 0x13];
-    unsigned char lookatIndices[48 - 0x16]; // +0x16
+    unsigned char lookatIndices[0x20 - 0x16]; // +0x16, indexed by GetLookat
+    float range; // +0x20, used by RateWeapons
+    unsigned char unknown24[12];
 };
 class CBotMan {
   public:
     void SetupCampingPoints();
+    void SetupMMG(int, CStaticObject *, BSObject *);
+    int InitBotAttributes();
+    CVector3 CalcTeamCentre(int);
     void Init();
     void Update(float);
     int FindCampingPoint(CBotObject *);
@@ -110,20 +134,20 @@ class CBotMan {
     float CalcMMGScore(CBotObject *, unsigned long, CVector3 &);
     int FindMMG(CBotObject *);
     MMG_Info *GetMMG(int index) { return &mmgs[index]; }
-    CBotObject *enemies[1];            // +0x000; indexed by GetEnemyAI, extent not established.
-    unsigned char unknown004[0x40 - 4];
-    CBotObject *bots[1];               // +0x40; extent not established.
-    unsigned char unknown044[0x60 - 0x44];
-    MMG_Info mmgs[1];                  // +0x60; extent not established.
-    unsigned char unknownb0[0x2e0 - 0xb0];
+    CAIObject *enemies[8];            // +0x000; eight indices used by UpdateEnemyInfo.
+    unsigned char unknown020[0x40 - 0x20];
+    CBotObject *bots[8];               // +0x40; eight entries cleared by Init.
+    MMG_Info mmgs[8];                  // +0x60; eight entries cleared by Init.
     CampingPoint campingPoints[1];  // +0x2e0; extent not established.
     unsigned char unknown310[0x8e0 - 0x310];
     CampingLookat lookats[1];          // +0x8e0; extent not established.
-    unsigned char unknown900[0x18e4 - 0x900];
+    unsigned char unknown900[0x18e0 - 0x900];
+    unsigned int lookatCount;         // +0x18e0
     unsigned int campingPointCount;    // +0x18e4
     unsigned char unknown18e8[0x18f0 - 0x18e8];
     unsigned int mmgCount;             // +0x18f0
-    unsigned char unknown18f4[0x1a2c - 0x18f4];
+    int enemyCount;                    // +0x18f4
+    unsigned char unknown18f8[0x1a2c - 0x18f8];
     float clock;                       // +0x1a2c
     int resetFlag;                     // +0x1a30; cleared by BotSetup.
 };
@@ -132,9 +156,11 @@ extern CBotMan g_BotMan;
 class CBotObject {
   public:
     float GetClock();
-    CBotObject *GetEnemyAI(unsigned int);
+    CAIObject *GetEnemyAI(unsigned int);
     struct EnemyInfo &GetEnemyInfo(unsigned int);
     struct EnemyInfo *GetpEnemyInfo(unsigned int);
+    void UpdateEnemyInfo(float);
+    int IsObjectInBotFieldOfView(const CVector3 &, float, float, bool, bool);
     int EnemyInView();
     float GetHealth();
     char *GetName();
@@ -158,7 +184,13 @@ class CBotObject {
     void *GetGrenade();
     float GetMinWeaponRange();
     float GetMaxWeaponRange();
+    IVolume *GetLocalBoundingVolume(ISceneNode::EVolumeType) const;
+    IVolume *GetWorldBoundingVolume(ISceneNode::EVolumeType) const;
+    float GetValue(const char *);
+    void HandleEvent(unsigned short, void *);
     void ClearEvents();
+    int BelowAStarCheck();
+    void UpdateTargetting();
     void CheckTrigger();
     void BS_Enter_Dead();
     int BS_Dead();
@@ -177,18 +209,23 @@ class CBotObject {
     CVector3 GetFollowTeammatePos();
     void CheckForNearbyPowerups();
     void BS_Enter_Retreat();
+    int BS_Retreat();
     void BS_Enter_Chase();
     int BS_Chase();
-    int BS_Exit_UseMMG();
+    void BS_Enter_UseMMG();
+    void BS_Exit_UseMMG();
     void BS_Enter_Camp();
     void BS_Exit_Camp();
     int BS_Camp();
+    void BS_Enter_Recover();
+    int BS_Recover();
     void SetMoveState(eBotMoveState);
     int EnemyJustGoneOutOfSight();
     void SetNewObjectivePos();
     int ChangeState(eBotState, char *);
     int Respawn();
     void ClearBotData();
+    void ResetWeaponSet();
     void DropMPDumpObject();
     int FindWeapon(CVector3 *where, CWeapon *weapon);
     int FindHealth(CVector3 *where);
@@ -203,6 +240,7 @@ class CBotObject {
     int BoredOfWaiting();
     int UpdateThreatDirections();
     int IsPointVisible(CVector3 *, CVector3 *);
+    int AddHealth(int);
     void AddAmmo(CWeapon *, int);
     void TeamAdjustDistance(float &, CVector3 &);
     void ChooseWeapon();
@@ -215,25 +253,32 @@ class CBotObject {
     void ChangeWeapon(int);
     unsigned char unknown0000[0xd0 - 0x0];
     CMatrix matrix; // +0xd0; the first argument of CreateDumpObject
-    unsigned char unknown0110[0x120 - 0x110];
+    IVolume *localVolumeType3;
+    IVolume *localVolumeType0;
+    IVolume *worldVolumeType3;
+    IVolume *worldVolumeType0;
     BSObject *scriptObject; // +0x120
-    unsigned char unknown0124[0x198 - 0x124];
-    float field198; // +0x198; set by BS_Dead
-    unsigned char unknown019c[0xf20 - 0x19c];
+    unsigned char unknown0124[0x190 - 0x124];
+    CVector3 position; // +0x190, Respawn and BS_Dead
+    unsigned char unknown01a0[0xf20 - 0x1a0];
     int currentWeaponIndex; // +0xf20
-    unsigned char unknown0f24[0x15a8 - 0xf24];
+    unsigned char unknown0f24[0x1010 - 0xf24];
+    unsigned char localVolumeType2[0x20]; // +0x1010, returned by address
+    unsigned char worldVolumeType2[0x15a8 - 0x1030]; // +0x1030, extent unknown
     CAIObject *aiObject; // +0x15a8
     unsigned char unknown15ac[0x16d0 - 0x15ac];
     int eventCount; // +0x16d0
     int eventIndex; // +0x16d4
-    unsigned char unknown16d8[0x16f0 - 0x16d8];
+    unsigned char unknown16d8[8];
+    CVector3 soundOffset; // +0x16e0
     CVector3 soundPosition; // +0x16f0; looked at while a sound is recent
     float soundTime; // +0x1700
-    unsigned char unknown1704[0x1790 - 0x1704];
-    EnemyInfo enemyInfo[1]; // +0x1790; extent not established
-    unsigned char unknown17e0[0x1a10 - 0x17e0];
+    unsigned char unknown1704[12];
+    unsigned char localVolumeType1[0x40]; // +0x1710
+    unsigned char worldVolumeType1[0x40]; // +0x1750
+    EnemyInfo enemyInfo[8]; // +0x1790, eight records visited by UpdateEnemyInfo.
     EnemyInfo *enemyInView; // +0x1a10; null when no enemy is tracked
-    unsigned char unknown1a14[0x1a18 - 0x1a14];
+    EnemyInfo *previousEnemy;
     int botId; // +0x1a18; printed by the combat state
     unsigned char unknown1a1c[0x1a20 - 0x1a1c];
     CBotWeapon weapons[4]; // +0x1a20; four entries, from the loops over them
@@ -243,16 +288,18 @@ class CBotObject {
     int fireBlockState; // +0x1b24; 5 stops CanFireWeapon
     int moveState; // +0x1b28; written by SetMoveState
     int objectiveType; // +0x1b2c
-    unsigned char unknown1b30[0x1b40 - 0x1b30];
+    CVector3 lookDirection; // +0x1b30, replaces the result of GetLookDirection
     CVector3 lookTarget; // +0x1b40
     CVector3 moveTarget; // +0x1b50
-    unsigned char unknown1b60[0x1b70 - 0x1b60];
+    CVector3 field1b60;
     sCoverData cover;   // +0x1b70; filled by FindCover2.
     CVector3 threatPositions[5]; // +0x1be0; read by UpdateLookDir; extent from the count at +0x1c30
     int threatCount; // +0x1c30
-    unsigned char unknown1c34[0x1c44 - 0x1c34];
+    unsigned char unknown1c34[0x1c40 - 0x1c34];
+    unsigned int moveType; // +0x1c40
     float combatTimer; // +0x1c44
-    unsigned char unknown1c48[0x1c50 - 0x1c48];
+    unsigned char unknown1c48[4];
+    int visionIndex; // +0x1c4c
     float fireDelay; // +0x1c50
     float reloadEndTime; // +0x1c54
     float respawnTime; // +0x1c58
@@ -260,14 +307,14 @@ class CBotObject {
     int fireAtEnemy; // +0x1c68
     int lookAlongPath; // +0x1c6c
     int jump; // +0x1c70
-    unsigned char unknown1c74[0x1c78 - 0x1c74];
+    int grenadePending; // +0x1c74
     int goalWalking; // +0x1c78; stops the goal state from idling
     int mmgIndex; // +0x1c7c; -1 for none
     int wantAmmo; // +0x1c80
-    int lowAmmoWeaponType; // +0x1c84
-    int wantHealth; // +0x1c88
+    int lowAmmoWeaponCRC; // +0x1c84
+    int wantWeapon; // +0x1c88
     unsigned char unknown1c8c[0x1c90 - 0x1c8c];
-    int wantWeapon; // +0x1c90
+    int wantHealth; // +0x1c90
     unsigned char unknown1c94[0x1cb0 - 0x1c94];
     float grenadeDistanceSquared; // +0x1cb0
     unsigned char unknown1cb4[0x1cd4 - 0x1cb4];
@@ -280,7 +327,8 @@ class CBotObject {
     int combatPeekMode; // +0x1cec
     float reactionTime; // +0x1cf0; multiplies the damage chase factor
     int thinkCountdown; // +0x1cf4
-    unsigned char unknown1cf8[0x1e34 - 0x1cf8];
+    unsigned char unknown1cf8[0x1e30 - 0x1cf8];
+    unsigned int stuckFrames;
     int enemyOutOfSightFrames; // +0x1e34; compared with OUT_OF_SIGHT_DELAY
     CBotObject *followTarget; // +0x1e38; watched while following
     unsigned char unknown1e3c[0x1e40 - 0x1e3c];
@@ -288,12 +336,27 @@ class CBotObject {
     float boredDelay; // +0x1e50
     unsigned char unknown1e54[0x1e60 - 0x1e54];
     CVector3 retreatFrom; // +0x1e60
-    unsigned char unknown1e70[0x1e78 - 0x1e70];
+    float field1e70, field1e74;
     int forceCoverMove; // +0x1e78
-    unsigned char unknown1e7c[0x1e8c - 0x1e7c];
+    CGraph aimResponse; // +0x1e7c
+    float aimOffset;     // +0x1e84
+    float aimStart;      // +0x1e88
     float lookTargetExpireTime; // +0x1e8c
     unsigned char unknown1e90[0x1e94 - 0x1e90];
     unsigned char playerIndex; // +0x1e94
     char name[1]; // +0x1e95; extent not established
+    unsigned char unknown1e96[0x1ea0 - 0x1e96];
+    float attributesA[4]; // +0x1ea0, paired stores in InitBotAttributes.
+    float attributesB[4]; // +0x1eb0
+    unsigned char unknown1ec0[4];
+    int recoveryCountdown; // +0x1ec4
+    unsigned char unknown1ec8[8];
+    CVector3 recoveryPosition; // +0x1ed0
+    void *recoveryNode;
+    int freeFrames;
+    unsigned char unknown1ee8[16];
+    float grenadeDelay; // +0x1ef8
+    unsigned char unknown1efc[4];
+    int field1f00, field1f04; // Written by ClearBotData.
 };
 #endif

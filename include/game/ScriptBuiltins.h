@@ -3,13 +3,16 @@
 
 // Scoped view of the 16-byte GameCube runtime table, not the on-disc format.
 // Names for accessed fields are reconstruction choices; unknown bytes stay opaque.
-struct BSBuiltinView {
+struct BuiltInFunctionStruct_ {
     void (*function)(int **, void *);
-    unsigned char unknown04[6];
+    int crc; // +4, used by BSBifuncInvalid and the table lookup.
+    short field08;
     short stackAdjustment;
     short argumentCount;
     unsigned char unknown0e[2];
 };
+
+typedef BuiltInFunctionStruct_ BSBuiltinView;
 
 extern BSBuiltinView *g_pBuiltInFunctions;
 extern int g_iCurrentBIFIndex;

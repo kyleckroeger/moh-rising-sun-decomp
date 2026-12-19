@@ -1,0 +1,59 @@
+{
+  "id": "script_apply_force",
+  "source": "src/script/apply_force.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80113960",
+      "size": 1324
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a5e80",
+      "size": 40
+    }
+  ],
+  "functions": [
+    {
+      "name": "BIFunc_ApplyForceToObject__FPPiPv",
+      "address": "0x80113960",
+      "size": 812,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_EjectPlayerFromObject__FPPiPv",
+      "address": "0x80113c8c",
+      "size": 512,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_iCurrentBIFIndex": "0x803263e4",
+    "g_pBuiltInFunctions": "0x8032638c",
+    "sqrtf": "0x80270538",
+    "rand": "0x80265c98",
+    "g_scene": "0x803e6d90",
+    "GetPlayer__C6CScenei": "0x8014ac08",
+    "MathFunRandomReal__Fff": "0x80133a54",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "InitClass__7CMatrix": "0x8007a9b4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "bsbifunc.cpp",
+  "original_file_index": 1146
+}

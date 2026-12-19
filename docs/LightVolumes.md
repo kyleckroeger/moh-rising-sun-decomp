@@ -127,7 +127,7 @@ for slots 1-88 and adds `GetPropertyID` at slot 89. `CPropertyAnimLight`
 `include/game/Light.h` declares the hierarchy under `#pragma interface`.
 `CLight`'s constructor writes the `IObserver` prefix, zeroes words up to `+0x3c`,
 initializes the matrix at `+0x40`, and stores the color at `+0xc8`-`+0xd4`, a
-float at `+0xd8` and the radius at `+0xdc`; storage between is not declared.
+float at `+0xd8` and the radius at `+0xdc`. Only the observed prefix is modeled.
 
 | Manifest | Functions | Code bytes | Generated data |
 | --- | --- | ---: | --- |
@@ -159,16 +159,15 @@ through the link at `+0xf0` without a membership check and pushes it onto the fr
 list. `Register(void *, int)` now establishes the pattern pointer at manager `+0x38`
 and signed count at `+0x3c`. The original `Create(unsigned int)` independently
 reads these fields, searches records at a 124-byte stride and passes a selected
-record to `CInstancedAnimLight`'s constructor. The manager's remaining earlier
-storage and base classes are not declared; the original private manager remains
-bound to the `light.cpp` file record.
+record to `CInstancedAnimLight`'s constructor. The manager inherits the scene-node slots through 67. The original private
+manager remains bound to the `light.cpp` file record.
 
 `Attach(node, offset, slot)` stores the slot at `+0xc4`, copies the offset into
 the matrix at `+0x80` or, without one, sets that matrix to identity and copies the
 node's world matrix (virtual slot 19) into `+0x40`. It then observes the node,
 stores it at `+0xc0`, moves the light under it in `g_scene` (`Remove`, then
 `Add`) and returns 1. `Detach` stops observing, clears `+0xc0` and returns 1. The
-unaccepted `CLight::BeginUpdate` copies the parent's world matrix into `+0x40` and
+linked `CLight::BeginUpdate` copies the parent's world matrix into `+0x40` and
 multiplies the `+0x80` matrix onto it each update. The header names these fields
 `attachSlot`, `parent` and `attachTransform`.
 
@@ -204,6 +203,56 @@ entries per compartment: the color clamped to 0-255, the radius, the position an
 tree; `CActiveLightIndices::SetLightIndex` suggests per-group light slots. The
 shading applied to level surfaces was not read.
 
+## Scene light setup and animation
+
+AI-assisted reconstruction from the GR8E69 executable. The eight verified functions
+below add 1,880 linked bytes. The first two use the same constant pool at
+`0x802a7990`, including the double used for unsigned channel conversion.
+
+| Function | Address | Bytes |
+| --- | --- | ---: |
+| `CLight::SetDefaultLight` | `0x8013013c` | 372 |
+| `CLight::CLight` | `0x801302b0` | 248 |
+| `CLight::HandleEvent` | `0x80130054` | 220 |
+| `CLight::DestroyByPropertyID` | `0x8012ff84` | 116 |
+| `CDestroyByID` destructor and `Visit` | `0x80288e14`, `0x80288e48` | 52 + 160 |
+| `CAnimLightManager::CAnimLightManager` | `0x8013103c` | 140 |
+| `CPropertyAnimLight::BeginUpdate` | `0x80130d88` | 572 |
+
+`SetDefaultLight` normalizes nonzero directions, scales each unsigned RGB
+component by 1/255 and saves the supplied intensity. The target has four
+48-byte slots in `g_DefaultLights` and does no index check here. The names
+of the enum values remain unknown. The base constructor selects matrix slot
+zero, initializes the color to (0, 0, 0, 1), and writes 90 and 10 to the
+last two floats. The manager's table at `0x802e8770` follows the scene-node
+layout. Its constructor clears the words at offsets `0x18` through `0x34`
+and both pools. The words' individual roles are unknown.
+
+Events 1 and 2 copy the subject's transform through virtual slots 19 and 71.
+Events 4 and 8 detach and request destruction with argument 3. The separate
+ID search uses a visitor whose table at `0x802e8750` is also reproduced.
+On a match it requests destruction with argument 1 and stops that visit.
+The caller restarts the traversal until there are no matches. The visitor
+constructor, reset and result accessor are inlined in the caller. The extra
+out-of-line copies produced alongside the table have no original counterpart
+and receive no credit.
+
+For the animated update, mode 0 clamps to the last frame and requests
+destruction with argument 0. Mode 1 repeatedly subtracts the frame count.
+Mode 2 steps one frame at a time and reverses at the ends. Decrementing to
+zero selects frame one and clears the reverse bit. The code assumes valid
+counts and a nonnegative step. The four color channels retain their byte
+values as floats, including the fourth. The blue accessor accounts for
+register reuse during the final copy.
+
+`Pitch`, `Roll` and `Yaw` save the position, zero it, rotate about the unit
+X, Y or Z axis by the negated angle through `CMatrix::s_TempMat`, and restore
+the position. Each body has the expected 252 bytes. With the shared profile,
+axis initialization still schedules the address calculations and stores
+differently. The registered `lighting_LightAngles` comparison measures
+95.666664%, 95.587300% and 95.666664% respectively (12, 13 and 11 differing
+bytes). All three stay outside the linked image.
+
 ## Next work
 
 - **`CPropertyAnimLight`'s constructor** compiles to the original instructions,
@@ -211,15 +260,6 @@ shading applied to level surfaces was not read.
   `light.cpp` constant pool. A fragment beginning partway through that pool cannot
   reproduce the alignment without padding, so it waits for a larger contiguous
   fragment.
-- **`BeginUpdate`** reproduces all but about six instructions, which concern
-  whether one color component is forwarded from a register during the final copy.
-- **`Pitch`, `Roll` and `Yaw`** save the position, zero it, rotate about the unit
-  X, Y or Z axis by the negated angle with a pre-multiplication through
-  `CMatrix::s_TempMat`, and restore the position. Their local `CMatrix` needs an
-  inline default constructor that only calls `InitClass` when needed. A candidate
-  is within about thirteen instructions of register and store scheduling.
-- **`CLight::BeginUpdate`** is within about six instructions (the register that
-  holds `this` before the virtual call).
 - `GetVolume` (above) and `SetLightBlock` remain. With `IsVisible` accepted, the
   constructor's constant pool now only waits on `Pitch`, `Roll` and `Yaw` to form a
   contiguous fragment from `0x80130450` whose `.rodata` starts 8-aligned.
@@ -229,5 +269,8 @@ shading applied to level surfaces was not read.
 ProDG 3.8.1 with `-O2 -G0 -fno-exceptions -fno-implicit-templates` reproduces every
 accepted fragment, including the constants and message; the manager fragment also
 uses the project's STLport include profile for `copy_backward`. The complete rebuilt analysis
-image is identical. No instructions are patched, and no generated code or data is
-discarded. Runtime behavior has not been tested.
+image is identical. The visitor unit lists its unused copies explicitly. Run
+`python3 tools/comparisons.py` to reproduce the rotation measurements.
+`tests/test_scene_setup.py` compares original and compiled PowerPC execution
+with external calls stubbed for the visitor, events and animated updates.
+These checks do not exercise a live level.

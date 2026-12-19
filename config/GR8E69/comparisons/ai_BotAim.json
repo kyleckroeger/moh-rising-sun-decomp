@@ -1,0 +1,41 @@
+{
+  "id": "compare_ai_BotAim",
+  "source": "src/ai/BotAim.cpp",
+  "category": "reconstructed_game",
+  "profile_from": "ai_BotObjectWeaponQueries.json",
+  "evidence": "docs/Behaviors.md#bot-decisions-and-pickups",
+  "strip_unused": false,
+  "comparison_functions": [
+    "UpdateTargetting__10CBotObject"
+  ],
+  "context_units": [],
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8009ec08",
+      "size": 292
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029e230",
+      "size": 20
+    }
+  ],
+  "functions": [
+    {
+      "name": "UpdateTargetting__10CBotObject",
+      "address": "0x8009ec08",
+      "size": 292,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GetClock__10CBotObject": "0x800991dc",
+    "GetValue__6CGraphf": "0x80092438",
+    "g_ftAimOffsetFactor": "0x802c2540"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Bot_Object.cpp",
+  "original_file_index": 735
+}

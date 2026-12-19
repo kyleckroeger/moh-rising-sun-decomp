@@ -21,7 +21,7 @@ void InitAllTriggers();
 void ClearMGTriggerObjects();
 void FindAllMGPointsInBPDFile();
 extern BPDHeader *g_pBPDHeader;
-extern int g_pNumTriggers;
+extern unsigned int g_pNumTriggers;
 extern void *g_pRawPropertyData;
 extern BPDLightVolume *g_pLightVolumes;
 #endif

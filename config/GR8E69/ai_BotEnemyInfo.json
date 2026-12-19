@@ -1,0 +1,40 @@
+{
+  "id": "ai_BotEnemyInfo",
+  "source": "src/ai/BotEnemyInfo.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8009c47c",
+      "size": 84
+    }
+  ],
+  "functions": [
+    {
+      "name": "BotEvent__FP8BSObjectUsPv",
+      "address": "0x8009c47c",
+      "size": 84,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "HandleEvent__10CBotObjectUsPv": "0x8009bbb8"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Bot_Object.cpp",
+  "original_file_index": 735
+}

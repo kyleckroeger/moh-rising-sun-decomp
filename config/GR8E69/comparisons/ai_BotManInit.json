@@ -1,0 +1,43 @@
+{
+  "id": "compare_ai_BotManInit",
+  "source": "src/ai/BotManInit.cpp",
+  "category": "reconstructed_game",
+  "profile_from": "ai_BotManA.json",
+  "evidence": "docs/Behaviors.md#multiplayer-bot-setup",
+  "strip_unused": false,
+  "comparison_functions": [
+    "Init__7CBotMan"
+  ],
+  "context_units": [],
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80091130",
+      "size": 620
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029d290",
+      "size": 12
+    }
+  ],
+  "functions": [
+    {
+      "name": "Init__7CBotMan",
+      "address": "0x80091130",
+      "size": 620,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_scene": "0x803e6d90",
+    "strcmp": "0x802669b4",
+    "SetupMMG__7CBotManiP13CStaticObjectP8BSObject": "0x8009140c",
+    "CollisionTableEntry__F7EClsnIdT0": "0x8007a950",
+    "InitBotAttributes__7CBotMan": "0x80092030"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "BotMan.cpp",
+  "original_file_index": 670
+}

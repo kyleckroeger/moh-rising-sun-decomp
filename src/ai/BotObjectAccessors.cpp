@@ -4,7 +4,7 @@
 #include "AIBot.h"
 
 float CBotObject::GetClock() { return g_BotMan.clock; }
-CBotObject *CBotObject::GetEnemyAI(unsigned int index) { return g_BotMan.enemies[index]; }
+CAIObject *CBotObject::GetEnemyAI(unsigned int index) { return g_BotMan.enemies[index]; }
 EnemyInfo &CBotObject::GetEnemyInfo(unsigned int index) { return enemyInfo[index]; }
 EnemyInfo *CBotObject::GetpEnemyInfo(unsigned int index) { return &enemyInfo[index]; }
 

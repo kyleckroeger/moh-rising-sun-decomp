@@ -192,7 +192,7 @@ class CThrownBullet : public CBullet {
     unsigned int beingHandled : 1; // Bit 25, cleared when the response ends.
     unsigned int noCatch : 1;     // Bit 24; SomebodyCaughtYou does nothing while set.
     unsigned int unknown_low : 24;
-    unsigned char unknown_260[0x264 - 0x260];
+    int impactCount; // +0x260; PlayBackgroundImpactSound increments this before checking its limit.
     // Four observed slots at +0x264..+0x270, initialized by CThrownBullet::Init.
     // This remains a scoped view, not a complete object allocation.
     unsigned long explosionParticleSystems[4];

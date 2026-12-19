@@ -1,6 +1,7 @@
 // AI-assisted reconstruction from GR8E69, with Medal of Honor: Frontline as a semantic
 // reference. Fragments of the original AIObject.cpp; member names are descriptive.
 #include "AITargeting.h"
+#include "EnemyTeams.h"
 #include "AIMovement.h"
 #include "BSGameObject.h"
 #include "ScriptRuntime.h"
@@ -23,40 +24,6 @@ int CAIObject::ComputeStatusLOSValue(CAITarget *target) {
     if (((CAIObjectInterface *)this)->IsObjectInLineOfSight(target->GetPosition(), range, crouching, target))
         return 15;
     return 0;
-}
-
-// Descriptive helper: the teams each team treats as enemies.
-static inline bool AreEnemyTeams(unsigned char team, unsigned char other) {
-    switch (team) {
-    case 1:
-        switch (other) {
-        case 0:
-        case 1:
-            return false;
-        case 2:
-            return true;
-        }
-        break;
-    case 2:
-        switch (other) {
-        case 0:
-        case 2:
-            return false;
-        case 1:
-            return true;
-        }
-        break;
-    case 0:
-        switch (other) {
-        case 0:
-            return false;
-        case 1:
-        case 2:
-            return true;
-        }
-        break;
-    }
-    return false;
 }
 
 int CAIObject::ComputeStatusIsEnemy(CAITarget *target) {

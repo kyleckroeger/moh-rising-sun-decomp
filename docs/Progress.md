@@ -86,7 +86,11 @@ use one allocator label. The owner declares its complete `.rodata` section.
 Each other emitter adds `"shared_from": "moh_init_script"` to the identical
 section declaration. A copy may also occupy a complete named read-only
 subsection with `target_name` set to `.rodata`, as in `moh_vocal_manager`.
-Its extent must equal the owner's entire pool. Both units must identify the same original file record,
+Its extent must equal the owner's entire pool. When the owner also emits
+that named subsection, the complete section declarations must agree except
+for `shared_from`. For example, `script_soldier_attach` owns the two hand
+strings used by `script_mmg_props` and `script_detach_soldier_item`.
+Both units must identify the same original file record,
 category, compiler, flags and include paths. Every compiled copy must match the
 original bytes. Only the owner's copy enters the image and data totals.
 Subranges, chains of owners, writable sections and code cannot use this rule.

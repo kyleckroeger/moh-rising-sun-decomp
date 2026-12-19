@@ -1,0 +1,47 @@
+{
+  "id": "compare_scene_SceneDetectCollisions",
+  "source": "src/scene/SceneDetectCollisions.cpp",
+  "category": "reconstructed_game",
+  "profile_from": "scene_reset.json",
+  "evidence": "docs/SceneNode.md#scene-collision-passes",
+  "strip_unused": false,
+  "comparison_functions": [
+    "DetectFastCollisions__6CScenef",
+    "DetectSlowCollisions__6CScenef"
+  ],
+  "context_units": [],
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8014a440",
+      "size": 1992
+    }
+  ],
+  "functions": [
+    {
+      "name": "DetectFastCollisions__6CScenef",
+      "address": "0x8014a440",
+      "size": 1160,
+      "binding": 1
+    },
+    {
+      "name": "DetectSlowCollisions__6CScenef",
+      "address": "0x8014a8c8",
+      "size": 832,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_._10CCollision": "0x80133d10",
+    "SweepAllExtents__6CScene": "0x8014934c",
+    "__10CCollision": "0x80133bd4",
+    "Test__10CCollision": "0x80134084",
+    "__as__10CCollisionRC10CCollision": "0x80133d84",
+    "__10CCollisionRC10CCollision": "0x80133c24",
+    "DisablePassThru__10CCDBObjectb": "0x80073058"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "scene.cpp",
+  "original_file_index": 1338
+}

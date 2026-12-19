@@ -59,7 +59,20 @@ class CSprite {
     int field_20; // Cleared by BIFunc_UseBinoculars.
 };
 // Method-only view of the multiplayer player body (CPlayerObject +0x1144).
-namespace EALA { namespace Character { class Skeleton { public: int FindJoint(const char *) const; }; class AimModifier { public: void SetEnabled(bool); }; } }
+namespace EALA {
+class Task;
+namespace Character {
+class Skeleton {
+  public:
+    class Partition;
+    int FindJoint(const char *) const;
+};
+class AimModifier {
+  public:
+    void SetEnabled(bool);
+};
+}
+}
 class CVolBox;
 // Spacing observed; the type and member names are descriptive.
 struct AnimatedPlayerRecord {
@@ -149,6 +162,7 @@ class WeaponAnimOwner {
     virtual void unknown1();
     virtual const EALA::Character::Skeleton *GetSkeleton();
 };
+struct LevelFileContentsStruct_;
 class CPlayerWeaponObject {
   public:
     unsigned char unknown_0[0x38];
@@ -167,14 +181,17 @@ class CPlayerWeaponObject {
     CSprite *aimOverlay;   // +0x2f0
     CSprite *crosshair;    // +0x2f4
     void *muzzleFlash;     // +0x2f8
-    unsigned char unknown_2fc[0x370 - 0x2fc];
+    unsigned char unknown_2fc[0x340 - 0x2fc];
+    CVector3 field_340, field_350, field_360;
     CVector3 field_370; // +0x370; cleared by Init.
-    unsigned char unknown_380[0x38c - 0x380];
+    float field_380, field_384, field_388;
     float recoilYaw;   // +0x38c; added to the player's by FireMyWeapon.
     float recoilPitch; // +0x390
-    unsigned char unknown_394[0x3a8 - 0x394];
+    float field_394, field_398;
+    unsigned char unknown_39c[4];
+    int field_3a0, field_3a4;
     int muzzleJoint;   // +0x3a8; the "jo_fire" joint found by GetBulletEmitterMatrix.
-    unsigned char unknown_3ac[0x3b0 - 0x3ac];
+    int field_3ac;
     int state;       // +0x3b0; set to 3 by BIFunc_AddPlayerAmmo, stored by SetDrawDelay.
     char weaponName[0x3d2 - 0x3b4]; // +0x3b4; set by SetWeaponName (extent unknown).
     char name[0x3f0 - 0x3d2]; // +0x3d2; animation folder name (extent unknown).
@@ -216,7 +233,11 @@ class CPlayerWeaponObject {
     const CPlayerWeaponObject *AsPlayerWeaponObject() const;
     void CreateEjectedShell(int);
     void DoneReloading();
-    void SetAnimationState(const char *, int, Partition);
+    void InitProperties(LevelFileContentsStruct_ *);
+    static EALA::Character::Skeleton::Partition m_partitionT11Hopper;
+    int SetAnimationState(const char *, int);
+    int SetAnimationState(const char *, EALA::Task *);
+    int SetAnimationState(const char *, int, Partition);
     bool IsSelectable() const;
 };
 // Scoped view of the mounted gun the player holds; names are descriptive.

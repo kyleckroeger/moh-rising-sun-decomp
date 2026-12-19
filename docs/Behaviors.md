@@ -255,11 +255,70 @@ calls. All nine partials have isolated test cases, including edge pairing in
 both directions, fallback area lookups, the three arrival events and all
 seven selectors. These checks do not establish in-game behavior.
 
+## Bot decisions and pickups
+
+These AI-assisted fragments use the GR8E69 symbols and instruction streams
+for `Graph.cpp`, `BotWeapon.cpp`, `BotState.cpp` and `Bot_Object.cpp`. The 29
+linked routines account for 6,320 bytes. The layouts in `AIBot.h` describe
+observed accesses. Field names and helper boundaries remain inferred.
+
+* The graph constructor clears the point count. `Set` installs a pointer and a
+  count. Weapon setup uses eleven original tables of eight-byte pairs. Classes
+  2 and 3 use shotgun curves for bullet indices 21 and 22, rifle curves
+  otherwise. The pistol and bazooka both use the SMG ideal-range table.
+  `RateWeapons` selects the first highest score among eligible slots.
+* Ammo retreat saves the current weapon CRC at `+0x1c84`. `WantToRetreat`
+  pairs the flag at `+0x1c88` with `FindWeapon` and the one at `+0x1c90` with
+  `FindHealth`. The older labels were reversed. `AddHealth` clears the latter
+  flag, even at maximum health. Its clamp converts the maximum through an integer.
+* Retreat, chase entry, camping and mounted gun transitions reuse the original
+  state messages and hand attachment name. The named read-only subsections
+  keep these strings at their observed addresses. Recovery backs up while looking
+  ahead and rotates the direction when the XY step falls short of three quarters
+  of `BOT_RUNSPEED`. After more than 150 stuck frames, the default timeout sends
+  event 40 with 100 damage. A running countdown resets the stuck counter.
+* `ClearBotData` restores four weapon slots or delegates to `ResetWeaponSet`.
+  The reset and tracking loops each visit eight 80-byte enemy records.
+  `GetEnemyAI` supplies a `CAIObject` to the status and visibility queries.
+  `HandleEvent` ignores self and team sounds before updating the sound position.
+  `BelowAStarCheck` compares the bot's height against the lowest node vertex
+  minus 1.5. The bot's `IsPointVisible` flips the low result bit. The two-vector
+  free function of the same name is a separate partial.
+
+The comparison build uses the same ProDG profile. `CBotObject::GetValue`
+matches all 660 bytes beside the linked `BotEvent` and partial `UpdateEnemyInfo`.
+The standalone read-only pool ends in different alignment padding, so the
+query remains exact-unlinked and the callback counts only once. Asking for
+`PostureType` also changes the capsule segment, an observable side effect.
+
+| Partial routine | Differing bytes | Outstanding work |
+| --- | ---: | --- |
+| `CGraph::GetValue` | 69 | Pair indexing and interpolation loop |
+| `RateWeapon` | 8 | Return register move and score store order |
+| `Respawn` | 404 | Matrix temporaries, failed spawn branch and path fields |
+| `FindHealth` | 744 | Candidate list addressing and register allocation |
+| `FindAmmo` | 711 | Same loop, moved entry in the comparison build |
+| `FindWeapon` | 699 | Same loop, moved entry in the comparison build |
+| `UpdateEnemyInfo` | 913 | Frame size, loop-local vector and final stores |
+| `IsObjectInBotFieldOfView` | 546 | Direction, height and obstruction checks |
+| `UpdateTargetting` | 206 | Timer branches and graph input calculation |
+
+Each pickup loop compiles one instruction longer than its target. The health
+and ammo searches cap candidate insertion at 50. The weapon search has the
+same storage and lacks that check. The scoring pass assumes at least one
+distance below ten million. These are observations about the original code,
+not guarantees for arbitrary inputs. The vision loop selects one offset before
+retrying a previously visible point, advancing the index on each obstruction.
+
+Run `python3 tools/comparisons.py` to reproduce the differences.
+`tests/test_bot_decisions.py` compares isolated PowerPC execution with stubbed
+callees for recovery, health, weapon curves, pickup selection and posture.
+It exercises the compiled entry of each search even when an earlier body
+changes its address. No in-game behavior is established by these checks.
+
 ## Not reconstructed yet
 
 - `CAreaEdge::GetEdgeVector` and `GetMidPoint` inline `GetEdgePoints` and still differ in register allocation.
-- `BS_Enter_Retreat`, `BS_Enter_Chase` and `BS_Camp`: their strings are shared with neighbors in
-  the same pool that are not reconstructed yet.
 - `ShrinkAreaMesh`: an empty body with a 224-byte frame; the locals behind that frame are unknown.
 - `CCoverPoint::FixHeight` uses a third guarded trigger-field lookup. The
   guard and literal pool still need to be resolved together with its neighbors.
@@ -293,3 +352,58 @@ script object's address. `GetLocationTarget` returns an uninitialized record wit
 is the target's behavior. `SetTarget` keeps a count of targeters on each AI object and exposes it to scripts capped at 15.
 `CAIModule` is the base these modules share; only its table pointer and destructor are known, and the modules' destructors
 are declared but not reconstructed yet.
+
+## Multiplayer bot setup
+
+This AI-assisted reconstruction uses the GR8E69 `BotMan.cpp` symbols,
+instructions and data. Seven verified functions add 3,176 linked bytes.
+
+| Function | Address | Bytes |
+| --- | --- | ---: |
+| `DestroyBots` | `0x8009071c` | 152 |
+| `FixDuplicateNames` | `0x800908cc` | 604 |
+| `CreateBots` | `0x80090b28` | 292 |
+| `CBotMan::SetupMMG` | `0x8009140c` | 612 |
+| `CBotMan::SetupCampingPoints` | `0x8009168c` | 704 |
+| `CBotMan::InitBotAttributes` | `0x80092030` | 112 |
+| `CBotMan::CalcTeamCentre` | `0x800920a0` | 700 |
+
+`CreateBots` reads the requested count at settings offset `0x32022`.
+It calls `GetBotMem` for its side effects before testing the shared
+allocation. A nonzero word at +4 or the high bit of the first byte skips
+a 20-byte slot in the table at `0x32140`. The target assumes enough slots
+exist. It takes resource type 11 and returns the last `CreateBot` result.
+The seven-pointer `g_pBots` array and the seven 13-byte name records in
+`FixDuplicateNames` agree. Names are assumed to fit. The last occurrence
+keeps the original name. Earlier duplicates get descending numeric suffixes,
+truncating to nine characters before the suffix when necessary.
+`DestroyBots` calls the virtual destructor in place, clears the slots and
+resets the count. `BotClean` releases the block.
+
+`SetupMMG` reads the original `MaxVerticleAngle` and `MaxHorizontalAngle`
+keys, clamps each value to 0–45 degrees and stores radians. Its two axes
+come from rotating the flattened right vector and its negative in opposite
+directions. The stored point is 1.5 units behind the gun. The search uses
+the gun node itself with a limit of 10 and stores the matching source trigger.
+`SetupCampingPoints` collects both trigger classes before assigning targets.
+ID 255 allows any group and requires a clear vision line with both endpoints
+raised by one. The first eight accepted indices are kept. Range uses the
+greatest horizontal distance among those eight. The input arrays' full
+declared capacities remain unresolved.
+
+`InitBotAttributes` zeroes two groups of four floats per bot. The member
+names reflect the stores, with their individual purposes still unresolved.
+`CalcTeamCentre` averages positions on the requested team. Each eligible
+bot can contribute a second point from `+0x1b60` if either horizontal
+coordinate is nonzero, except in the state 2 and combat mode 4 combination.
+A player contributes only with a non-null AI object. An empty team yields
+the zero vector.
+
+The `ai_BotManInit` comparison recovers the eight-entry bot and gun clears,
+scene traversal, `Type11` assignment and collision table setup. The gun
+loop uses a different base address with compensating store displacements.
+This leaves six differing bytes in 620, with 99.600000% objdiff similarity
+and no linked credit. Run `python3 tools/comparisons.py` to reproduce it.
+`tests/test_scene_setup.py` checks creation, name suffixes, team averaging
+and camp selection against the original PowerPC routines with stubbed
+external calls. In-game multiplayer has not been tested.

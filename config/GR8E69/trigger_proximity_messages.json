@@ -1,0 +1,81 @@
+{
+  "id": "trigger_proximity_messages",
+  "source": "src/triggers/ProximityMessages.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80124058",
+      "size": 2296
+    }
+  ],
+  "functions": [
+    {
+      "name": "TriggerEnterAndLeaveMessages__FP10BSGO_Basicb",
+      "address": "0x80124058",
+      "size": 572,
+      "binding": 1
+    },
+    {
+      "name": "TriggerEnterMessages__FP10BSGO_BasicUsb",
+      "address": "0x80124294",
+      "size": 592,
+      "binding": 1
+    },
+    {
+      "name": "TriggerLeaveMessages__FP10BSGO_BasicUsb",
+      "address": "0x801244e4",
+      "size": 432,
+      "binding": 1
+    },
+    {
+      "name": "TriggerActivateMessages__FP10BSGO_Basicb",
+      "address": "0x80124694",
+      "size": 144,
+      "binding": 1
+    },
+    {
+      "name": "TriggerActivateMessageList__FP10BSGO_BasicUsb",
+      "address": "0x80124724",
+      "size": 344,
+      "binding": 1
+    },
+    {
+      "name": "UniquePropertyEnterHandler__FP13TriggerObjectP10BSGO_Basicb",
+      "address": "0x8012487c",
+      "size": 212,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_pLightVolumes": "0x802c47c8",
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "CheckTrigger__10CBotObject": "0x8009d144",
+    "g_pTriggeringPlayer": "0x802c4760",
+    "g_pTriggerObjects": "0x80326d68",
+    "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90",
+    "BSSendMessage__FUsP8BSObjectP13TriggerObjectT1Pv": "0x800f76e8",
+    "TriggerSpecialCaseEnter__FP10BSGO_BasicUsb": "0x80125350",
+    "TriggerSpecialCaseExit__FP10BSGO_BasicUsb": "0x801253c4",
+    "memset": "0x80266778",
+    "g_scene": "0x803e6d90",
+    "Acquire__12CWorldObjectRCQ212CWorldObject11SAcquireSetbT2": "0x800c49b0"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "proxtrig.cpp",
+  "original_file_index": 1215
+}

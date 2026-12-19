@@ -1,0 +1,75 @@
+{
+  "id": "compare_script_display_hint_text",
+  "source": "src/script/display_hint_text.cpp",
+  "category": "reconstructed_game",
+  "profile_from": "script_register_distance_to_target.json",
+  "evidence": "docs/Script.md#scheduled-checks-and-gameplay-messages",
+  "strip_unused": false,
+  "comparison_functions": [
+    "DisplayHintText__FPCc"
+  ],
+  "context_units": [],
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80106644",
+      "size": 796
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a5aa8",
+      "size": 24
+    },
+    {
+      "name": ".rodata.times",
+      "address": "0x802a5ac0",
+      "size": 12,
+      "target_name": ".rodata"
+    }
+  ],
+  "functions": [
+    {
+      "name": "DisplayHintText__FPCc",
+      "address": "0x80106644",
+      "size": 796,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "strlen": "0x80266b70",
+    "g_promptLineWidth": "0x802c4794",
+    "g_szHintBuffer": "0x803263ec",
+    "g_promptMaxSize": "0x802c4798",
+    "g_iHintBufferIndex": "0x802c4774",
+    "strchr": "0x80266918",
+    "strncpy": "0x80266dd4",
+    "strcpy": "0x80266a7c",
+    "g_pTriggeringPlayer": "0x802c4760",
+    "SetUpMessage__Fs": "0x801061dc",
+    "g_popUpMessage": "0x8032633c",
+    "_7CScreen.m_sWidthScale": "0x8045257c",
+    "Set_placement__12PopUpMessageUc": "0x80178570",
+    "_7CScreen.m_sHeightScale": "0x80452580",
+    "Set_screenLocs__12PopUpMessageUsUs": "0x80178578",
+    "Set_property__12PopUpMessageUc": "0x80178584",
+    "g_bCoopMultiplayer": "0x802c1b2c",
+    "Set_onScreenTime__12PopUpMessagef": "0x8017858c",
+    "Set_textSize__12PopUpMessageUc": "0x80178594",
+    "Set_rgba__12PopUpMessageUcUcUcUc": "0x801785ac",
+    "SetString__12PopUpMessagePCc": "0x801785d8",
+    "g_pPopUpMessageHandler": "0x80326390",
+    "PromptUserMessage__FPcP19PopUpMessageHandlerP12PopUpMessage": "0x8017a5e4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "bsbifunc.cpp",
+  "original_file_index": 1146,
+  "local_externals": [
+    "g_promptLineWidth",
+    "g_szHintBuffer",
+    "g_promptMaxSize",
+    "g_iHintBufferIndex",
+    "g_popUpMessage"
+  ]
+}

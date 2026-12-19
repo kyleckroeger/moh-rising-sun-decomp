@@ -819,3 +819,54 @@ unconfirmed. This function contributes no linked or exact bytes.
 initialization, allocation, destruction, slot and bus ordering, playback
 controls, column decoding and weighted selection with stubbed external
 services. They cannot establish in-game audio or timing.
+
+## Gameplay sound dispatch
+
+Four fragments of the original `sound.cpp` add 12 complete functions (3,996
+code bytes). They use the existing ProDG 3.8.1 profile with `-O2 -G0
+-fno-exceptions -fno-implicit-templates`. The source and inline helper names are
+reconstruction choices. The event defaults reproduce table and field stores
+without establishing complete class layouts.
+
+| Fragment | Start | Code bytes | Other verified storage |
+| --- | --- | ---: | --- |
+| `audio_script_azimuth` | `0x80156f9c` | 256 | 4 literal bytes at `0x802a9c94` |
+| `audio_object_speed` | `0x801572a0` | 344 | 64 bytes at `0x802a9cac`, including the null-object diagnostic |
+| `audio_playback` | `0x801573f8` | 3,244 | 56 literal bytes at `0x802a9cec` and 8 BSS bytes at `0x80330c40` |
+| `audio_diagnostics` | `0x801594f8` | 152 | Local variadic `msg` and `err` only save arguments and return |
+
+`PlayScriptedSoundFromCode` returns -12 when audio is disabled. The enabled path
+leaves the alias dispatch result in the return register. Pause menu callers
+ignore it. `GetStaticObjSpeed` uses velocity magnitude for states 0 and 1 and
+the path speed for all other unsigned states. The relative helper subtracts
+player zero's world linear velocity, using scene-node slot +160 on both objects.
+
+`PlayEnemyMovement` can call `MakeNoise` before checking the audio switch.
+For multiplayer animated players with opcode 0xca00, the horizontal speed
+threshold is 80% of `BOT_RUNSPEED`. The local static and guard are initialized
+once. Playback maps 100 and 101 to 23 and 27, rejects larger codes, and
+sign-extends the surface halfword at +0x2c0. Animation sounds require a script
+object. Soldiers use dialogue dispatch and other nodes use alias dispatch.
+Reload always sends when enabled, attaching a position only for scripted nodes.
+Its two additional words at +0x3c and +0x40 are cleared here. Their meanings
+remain unknown.
+
+Ordinary impacts add 0.5 to distance unless the local flag zeroes both spatial
+values. Background impacts reject squared speeds below 0.01, then increment
+the thrown bullet's signed count at +0x260 before rejecting counts above three.
+Type 4 maps to sound type 6 on the thrown path. The whiz routine normalizes both
+directions, uses twice the absolute projected distance for the second azimuth
+and sends the original distance. Both routines match with a running dot product.
+
+`GetAzimuthAndDistance` at `0x8015709c` remains comparison-only. Both versions
+are 516 bytes. Seven bytes differ in register selection for the two scale
+factors following `atan2f` (99.689926% objdiff similarity). The helper computes
+distance in world space, rotates the displacement into the listener's frame,
+then uses the horizontal components for the angle. The 20 literal bytes at
+`0x802a9c98` match. The original code stays in the image and earns no credit.
+
+[Gameplay sound tests](../tests/test_gameplay_sound.py) run both PowerPC
+versions with stubbed scene, math, and event calls. Cases cover null output
+pointers, signed quarter turns, speed sources, threshold equality, sound-off AI
+noise, dialogue routing, reload attachment, impact limits and both directions
+of a flyby. They do not exercise the mixer or actual playback.

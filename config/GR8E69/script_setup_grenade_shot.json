@@ -1,0 +1,46 @@
+{
+  "id": "script_setup_grenade_shot",
+  "source": "src/script/setup_grenade_shot.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800fd5c8",
+      "size": 320
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a5908",
+      "size": 16
+    }
+  ],
+  "functions": [
+    {
+      "name": "SetUpGrenadeShot__F13EGrenadeThrowP10ISceneNode",
+      "address": "0x800fd5c8",
+      "size": 320,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "HasValidTarget__C12CAITargeting": "0x800edb64",
+    "TestGrenadeShot__12CAITargetingf": "0x800ee018"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "bsbifunc.cpp",
+  "original_file_index": 1146
+}

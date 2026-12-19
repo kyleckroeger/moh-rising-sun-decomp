@@ -1,0 +1,81 @@
+{
+  "id": "script_target_checks",
+  "source": "src/script/target_checks.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8011a9d4",
+      "size": 1344
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a5fd8",
+      "size": 40
+    }
+  ],
+  "functions": [
+    {
+      "name": "DoDistanceToTarget__FP8BSObjectiiiiiPiT6",
+      "address": "0x8011a9d4",
+      "size": 312,
+      "binding": 1
+    },
+    {
+      "name": "DoTargetSearch__FP8BSObjectiiiiiPiT6",
+      "address": "0x8011ab0c",
+      "size": 260,
+      "binding": 1
+    },
+    {
+      "name": "DoTargetCheck__FP8BSObjectiiiiiPiT6",
+      "address": "0x8011ac10",
+      "size": 616,
+      "binding": 1
+    },
+    {
+      "name": "DoCorpseSearch__FP8BSObjectiiiiiPiT6",
+      "address": "0x8011ae78",
+      "size": 156,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "HasValidTarget__C12CAITargeting": "0x800edb64",
+    "g_DistanceToTargetSchedule": "0x80326208",
+    "Unregister__10BSScheduleP8BSObject": "0x8011e8d8",
+    "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90",
+    "GetDistanceToTargetSquaredXYZReal__12CAITargeting": "0x800ed948",
+    "sqrtf": "0x80270538",
+    "__9CAITarget": "0x800eed9c",
+    "CheckFieldOfViewModeList__9CAIObjectR9CAITarget": "0x800db430",
+    "CheckLineOfSightModeList__9CAIObjectR9CAITarget": "0x800dbdc8",
+    "GetScriptObject__C9CAITarget": "0x800eed14",
+    "MathFunRandomI64__Fxx": "0x801339dc",
+    "GetInt__C13TriggerObjectPCc": "0x80122844",
+    "CheckFieldOfViewModeObject__9CAIObject": "0x800db304",
+    "IsNonAITarget__C12CAITargeting": "0x800edb3c",
+    "CheckLineOfSightModeObject__9CAIObject": "0x800dbc40",
+    "CheckFieldOfViewCorpse__9CAIObjectR9CAITarget": "0x800db6f0"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "bsbifunc.cpp",
+  "original_file_index": 1146,
+  "local_externals": [
+    "g_DistanceToTargetSchedule"
+  ]
+}

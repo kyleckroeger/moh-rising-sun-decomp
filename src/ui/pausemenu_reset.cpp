@@ -3,7 +3,7 @@
 #include "Shell.h"
 extern "C" void *DWI_alloc(const char *, int, int);
 void SOUND_PauseAll(bool);
-void PlayScriptedSoundFromCode(char *);
+int PlayScriptedSoundFromCode(char *);
 void WaitScreen();
 inline void *operator new(unsigned int, void *p) { return p; }
 extern int g_iWaitCount;

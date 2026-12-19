@@ -1,94 +1,92 @@
-"""Check the remaining mesh-lighting instruction differences against the target.
+"""Verify complete native mesh lighting and run the directional-light calls in isolation.
 
-These are static output checks, not a rendering/runtime test. Public CI skips
-this class because it has neither the original executable nor native outputs.
+The PowerPC fixture stubs GPU and state calls and uses an identity transform.
 """
-import struct
-import sys
+import json
 import unittest
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'tools'))
-from comparisons import function_bytes, inspect_comparison, load_comparisons
-from formats import Elf32
+import test_explosion_grenade as ppc
+from test_sound_controls import Run, memory, native
+from project_build import validate_object, verify_unit
+
+MATERIALS = ('color_slots', 'texture1', 'texture2', 'texture1_lightmap',
+             'texture2_lightmap', 'texture1_env', 'texture2_env', 'falloff_texture1_env')
+DATA, STATE, PARAMS, LIGHTS = [0x10100000 + i * 0x10000 for i in range(4)]
 
 
-class MeshLightingComparisons(unittest.TestCase):
+def exercise(r, unit, mask):
+    r.wr(DATA, PARAMS)
+    for i in range(20):
+        r.wr(PARAMS + 8 * i + 4, PARAMS + 0x1000 + 0x100 * i)
+    r.wr(PARAMS + 8 * 3 + 4, LIGHTS)
+    for i in range(3):
+        r.wf(LIGHTS + 16 * i, i + 1, -2, 0.5, 0)
+        # Use one different RGB component for each slot to exercise short-circuiting.
+        rgb = [float(i == j and mask & (1 << i) != 0) for j in range(3)]
+        r.wf(LIGHTS + 48 + 16 * i, *rgb)
+    r.wf(LIGHTS + 96, 0.5, 1, 0)
+
+    def transform():
+        point = r.rf(r.rr(4), 4)
+        r.tracecall('point', *point)
+        r.wf(r.rr(5), *point)
+
+    for name, address in unit['externals'].items():
+        r.hooks[int(address, 16)] = lambda: 0
+        if name.startswith('TransformPoint__'):
+            r.at(name, transform)
+        elif name.startswith('GetFogEnable__'):
+            r.at(name, lambda: r.wr(r.rr(4), 0))
+    r.at('GXSetChanAmbColor', lambda: r.tracecall('ambient', memory(r, r.rr(4), 4)))
+    r.at('GXInitLightColor', lambda: r.tracecall('color', memory(r, r.rr(4), 4)))
+    r.at('GXInitLightPos', lambda: r.tracecall('position', r.fr(1), r.fr(2), r.fr(3)))
+    r.at('GXLoadLightObjImm', lambda: r.tracecall('load', r.rr(4)))
+    r.at('GXSetChanCtrl', lambda: r.tracecall('mask', r.rr(7)))
+    r.at('GXCallDisplayList', lambda: r.tracecall('display'))
+    r.call(unit['functions'][0]['name'], DATA, STATE)
+    return r.trace
+
+
+class MeshLighting(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.names = ['compare_eagl_msh_' + name + '_lit' for name in
-                     ('color_slots', 'texture1', 'texture2', 'texture1_lightmap',
-                      'texture2_lightmap', 'texture1_env', 'texture2_env',
-                      'falloff_texture1_env')]
-        if not all((ROOT/'build/comparisons'/name/'compiled.elf').exists() for name in cls.names):
-            raise unittest.SkipTest('Run comparisons.py with the mesh-lighting sources first')
-        from audit import load_target
-        _, cls.original = load_target()
-        cls.units = [u for u in load_comparisons(ROOT) if u['id'] in cls.names]
+        cls.names = ['eagl_msh_' + material + '_lit' for material in MATERIALS]
+        if not all((native(name) / 'compiled.elf').exists() for name in cls.names):
+            raise unittest.SkipTest('Build the mesh-lighting sources first')
+        _, ppc.original = ppc.load_target()
+        ppc.symbols = {s['name']: s for s in ppc.original.symbols() if s['section']}
+        cls.units = [json.loads((ppc.ROOT / 'config/GR8E69' / (name + '.json')).read_text())
+                     for name in cls.names]
 
     def test_complete_outputs_and_target_extent(self):
         self.assertEqual(len(self.units), 8)
         self.assertEqual(sum(f['size'] for u in self.units for f in u['functions']), 27264)
         for unit in self.units:
             with self.subTest(unit=unit['id']):
-                work = ROOT/'build/comparisons'/unit['id']
-                linked = Elf32((work/'compiled.elf').read_bytes())
-                records = inspect_comparison(self.original, Elf32((work/'compiled.o').read_bytes()), linked, unit)
-                self.assertEqual(len(records), 1)
-                self.assertEqual(records[0]['size'], records[0]['compiled_size'])
-                target = function_bytes(self.original, unit['functions'][0])
-                native = function_bytes(linked, unit['functions'][0])
-                self.assertEqual(target[:4], native[:4])  # Identical stack allocation.
+                work = native(unit['id'])
+                self.assertEqual(len(unit['functions']), 1)
+                self.assertEqual(unit['functions'][0]['binding'], 0)
+                validate_object(ppc.Elf32((work / 'compiled.o').read_bytes()), unit)
+                linked = ppc.Elf32((work / 'compiled.elf').read_bytes())
+                blobs = verify_unit(ppc.original, linked, unit)
+                self.assertEqual([(b['section'], b['size']) for b in blobs],
+                                 [('.text', unit['functions'][0]['size']), ('.rodata', 16)])
 
-    def test_only_independent_argument_setup_swaps_remain(self):
-        def assignment(word):
-            # Only addi (without CR side effects) and mr = or rD,rS,rS.
-            if word >> 26 == 14:
-                dest, source = (word >> 21) & 31, (word >> 16) & 31
-                return dest, {source} if source else set()
-            self.assertEqual(word >> 26, 31)
-            self.assertEqual((word >> 1) & 1023, 444)
-            self.assertEqual(word & 1, 0)
-            self.assertEqual((word >> 21) & 31, (word >> 11) & 31)
-            return (word >> 16) & 31, {(word >> 21) & 31}
-
+    @unittest.skipUnless(ppc.Uc, 'Install Unicorn to run PowerPC checks')
+    def test_all_light_masks(self):
         for unit in self.units:
-            with self.subTest(unit=unit['id']):
-                f = unit['functions'][0]
-                linked = Elf32((ROOT/'build/comparisons'/unit['id']/'compiled.elf').read_bytes())
-                original = function_bytes(self.original, f)
-                compiled = function_bytes(linked, f)
-                self.assertEqual(len(compiled), len(original))
-                a = struct.unpack('>%dI' % (len(original)//4), original)
-                b = struct.unpack('>%dI' % (len(compiled)//4), compiled)
-                differences = [i for i, (x, y) in enumerate(zip(a, b)) if x != y]
-                branch_entries = set()
-                for index, word in enumerate(a):
-                    op = word >> 26
-                    if op in (16, 18):
-                        bits = 16 if op == 16 else 26
-                        disp = word & ((1 << bits)-4)
-                        if disp & (1 << (bits-1)):
-                            disp -= 1 << bits
-                        destination = disp if word & 2 else int(f['address'],16) + index*4 + disp
-                        branch_entries.add(destination)
-                    elif op == 19 and ((word >> 1) & 1023) in (16, 528):
-                        self.assertEqual(word, 0x4e800020)  # No computed entries into a swap.
-                self.assertEqual(len(differences) % 2, 0)
-                for first, second in zip(differences[::2], differences[1::2]):
-                    self.assertEqual(second, first+1)
-                    self.assertEqual((a[first], a[second]), (b[second], b[first]))
-                    dst1, reads1 = assignment(a[first])
-                    dst2, reads2 = assignment(a[second])
-                    self.assertIn(dst1, range(3, 11))
-                    self.assertIn(dst2, range(3, 11))
-                    self.assertNotEqual(dst1, dst2)
-                    self.assertNotIn(dst1, reads2)
-                    self.assertNotIn(dst2, reads1)
-                    self.assertNotIn(int(f['address'],16)+second*4, branch_entries)
-                    self.assertEqual(a[second+1] >> 26, 18)
-                    self.assertEqual(a[second+1] & 1, 1)  # Same following direct call.
+            for mask in range(8):
+                with self.subTest(unit=unit['id'], mask=mask):
+                    expected = [('ambient', bytes([127, 255, 0, 255]))]
+                    for i in range(3):
+                        if mask & (1 << i):
+                            color = bytes([255 * (j == i) for j in range(3)] + [255])
+                            expected.extend([('color', color), ('point', i + 1, -2, 0.5, 0),
+                                             ('position', (i + 1) * 1048576, -2097152, 524288),
+                                             ('load', 1 << i)])
+                    expected.extend([('mask', mask), ('mask', 0), ('display',)])
+                    self.assertEqual(exercise(Run(), unit, mask), expected)
+                    self.assertEqual(exercise(Run(native(unit['id'])), unit, mask), expected)
 
 
 if __name__ == '__main__':

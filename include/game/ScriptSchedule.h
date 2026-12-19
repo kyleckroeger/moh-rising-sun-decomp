@@ -7,6 +7,11 @@ struct BSScheduleRegistrationRecord_struct;
 // Method-only view of the script scheduler; storage and size remain original.
 class BSSchedule {
   public:
+    typedef bool (*Check)(BSObject *, int, int, int, int, int, int *, int *);
+    void Init(Check, int, int);
+    void Reset(Check, int, int);
+    void Shutdown();
+    void Update();
     void Unregister(BSScheduleRegistrationRecord_struct *);
     void Unregister(BSObject *);
     BSScheduleRegistrationRecord_struct *Register(BSObject *, unsigned short, bool, int, int, int, int, int);
@@ -24,5 +29,16 @@ extern BSSchedule g_CheckObjectsOutsideAngularRangeSchedule;
 extern BSSchedule g_CheckObjectsInsideRangeSchedule_Secondary;
 extern BSSchedule g_CheckObjectsOutsideRangeSchedule_Secondary;
 extern BSSchedule g_PositionSchedule;
+
+// Callback types follow the Init and Reset symbols.
+bool DoDistanceToTarget(BSObject *, int, int, int, int, int, int *, int *);
+bool DoTargetSearch(BSObject *, int, int, int, int, int, int *, int *);
+bool DoTargetCheck(BSObject *, int, int, int, int, int, int *, int *);
+bool DoCorpseSearch(BSObject *, int, int, int, int, int, int *, int *);
+bool DoCheckObjectsInsideRange(BSObject *, int, int, int, int, int, int *, int *);
+bool DoCheckObjectsOutsideRange(BSObject *, int, int, int, int, int, int *, int *);
+bool DoCheckObjectsInsideAngularRange(BSObject *, int, int, int, int, int, int *, int *);
+bool DoCheckObjectsOutsideAngularRange(BSObject *, int, int, int, int, int, int *, int *);
+bool DoPositionCheck(BSObject *, int, int, int, int, int, int *, int *);
 
 #endif

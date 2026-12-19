@@ -1,0 +1,56 @@
+{
+  "id": "ai_BotTeamCentre",
+  "source": "src/ai/BotTeamCentre.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80092030",
+      "size": 812
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029d370",
+      "size": 24
+    }
+  ],
+  "functions": [
+    {
+      "name": "InitBotAttributes__7CBotMan",
+      "address": "0x80092030",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "CalcTeamCentre__7CBotMani",
+      "address": "0x800920a0",
+      "size": 700,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_GameSettings": "0x802f80c8",
+    "g_NumBotsCreated": "0x802c21d0",
+    "g_NumPlayers": "0x802c1b3c",
+    "g_BotMan": "0x803032f0",
+    "g_scene": "0x803e6d90",
+    "GetPlayer__C6CScenei": "0x8014ac08"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "BotMan.cpp",
+  "original_file_index": 670
+}

@@ -77,9 +77,10 @@ Texture1Envmap and Texture2Envmap variants; and both Falloff_Texture1Envmap
 variants. Names describe the original entry points, not a promise that every
 variant's rendering path is complete. Four Falloff_Texture1/Texture2 `CompBlock004` variants add 11,704 bytes.
 Their behavior matches the corresponding block 3 routines, verified independently
-at each original address. Other block 4 functions remain original context in the
-verified image. Eight mesh-lighting variants now have maintained partial source
-as described below.
+at each original address. Eight further [directional mesh blocks](#directional-mesh-lighting)
+add 27,264 exact bytes. Eight [CPT point-light blocks](#cpt-point-lights)
+remain registered comparisons.
+
 Twenty outer mesh/CPT `Render` fragments add another 20,280 bytes. Each retained local function is
 scoped to its original file record and binding. Each generated constant pool is
 compared in full; no pool is counted twice.
@@ -159,91 +160,48 @@ established portable C++ whole-source build. The original header organization,
 source spelling and visibility remain unknown. All class storage declarations
 are shared; no alternate TevStage layout is used by material callers.
 
-## Partial mesh-lighting blocks
+## Directional mesh lighting
 
-Four `CompBlock004` mesh functions are maintained under the
-[partial-source workflow](Progress.md#partial-source-workflow). They reconstruct
-normal-matrix setup, three directional-light inputs, ambient color, material and
-texture state, and the display-list/array paths. They add **13,380 target code
-bytes of partial source**, with no new exact or linked credit. The original
-functions remain in the byte-identical verified image.
+All eight directional-lighting `CompBlock004` functions match the pinned
+GR8E69 executable byte for byte. These AI-assisted reconstructions cover
+normal-matrix setup, ambient color, three directional lights, material and
+texture state and the display-list and array paths. Each function retains its
+local binding and original file record. The same ProDG 3.8.1 profile as block 3
+(`-O2 -G0 -fno-exceptions -fno-implicit-templates`) verifies the full output.
 
-| Variant | Source | Original entry | Target bytes | Objdiff similarity | Differing bytes |
-| --- | --- | --- | ---: | ---: | ---: |
-| Color | [source](../src/eagl/eagl_msh_color_slots_lit.cpp) | `0x801c61c8` | 2,944 | 99.45652% | 16 |
-| Texture1 | [source](../src/eagl/eagl_msh_texture1_lit.cpp) | `0x801c7884` | 3,164 | 99.469025% | 22 |
-| Texture2 | [source](../src/eagl/eagl_msh_texture2_lit.cpp) | `0x801cafb4` | 3,636 | 99.53796% | 22 |
-| Texture1Lightmap | [source](../src/eagl/eagl_msh_texture1_lightmap_lit.cpp) | `0x801c92e8` | 3,636 | 99.53796% | 22 |
+| Variant | Source | Entry | Exact bytes |
+| --- | --- | --- | ---: |
+| Color | [source](../src/eagl/eagl_msh_color_slots_lit.cpp) | `0x801c61c8` | 2,944 |
+| Texture1 | [source](../src/eagl/eagl_msh_texture1_lit.cpp) | `0x801c7884` | 3,164 |
+| Texture2 | [source](../src/eagl/eagl_msh_texture2_lit.cpp) | `0x801cafb4` | 3,636 |
+| Texture1Lightmap | [source](../src/eagl/eagl_msh_texture1_lightmap_lit.cpp) | `0x801c92e8` | 3,636 |
+| Texture2Lightmap | [source](../src/eagl/eagl_msh_texture2_lightmap_lit.cpp) | `0x801ccf74` | 4,392 |
+| Texture1Envmap | [source](../src/eagl/eagl_msh_texture1_env_lit.cpp) | `0x801cede4` | 3,164 |
+| Texture2Envmap | [source](../src/eagl/eagl_msh_texture2_env_lit.cpp) | `0x801d0670` | 3,164 |
+| Falloff_Texture1Envmap | [source](../src/eagl/eagl_msh_falloff_texture1_env_lit.cpp) | `0x801d557c` | 3,164 |
 
-The current measurements live in the public snapshot; these figures document the
-initial maintained versions. Each manifest preserves the original **local**
-function binding and source-file record. It reuses its corresponding accepted
-block-3 compiler profile (ProDG 3.8.1, `-O2 -G0 -fno-exceptions
--fno-implicit-templates`) and adds only the standard `DECOMP_COMPARE` body guard.
-No existing linked function or storage is counted again. The complete sixteen-byte
-constant pool for each comparison matches at `0x802ba0ac`, `0x802ba268`,
-`0x802ba720`, or `0x802ba4a8`, respectively. All external definitions resolve to
-the pinned original. No renderer implementation is imported from another project.
+The earlier partials differed in adjacent argument setup instructions before
+the first two `TransformPoint` calls and, in textured variants, before the last
+`GXLoadLightObjImm`. Moving each `mask |= bit` after `GXLoadLightObjImm` in
+the C++ source reproduced the original instruction order in all eight builds.
+The active-light mask is consumed after all three slots. The working source
+order does not establish the original spelling.
 
-The shared `EAGLMaterialLighting.h` declares only the accessed storage prefix:
-three sixteen-byte direction records at zero, three sixteen-byte color records at
-`0x30`, and three ambient floats at `0x60`. The fourth word of each color record
-is unused here and retains unknown byte storage; the declaration does not infer
-an alpha field, constructor, complete allocation or historical type name.
-Directions use the independently reconstructed `COORD4` transform interface.
-The view copy zeroes its translation and sets its final element to one before
-transforming each active direction. A light is active if any RGB component is
-nonzero; colors are multiplied by 255 and converted without adding a clamp.
-The transformed direction is scaled by 1,048,576 for `GXInitLightPos`. Light-mask
-bits progress through 1, 2 and 4. Ambient and light alpha are set to 255.
+The shared `EAGLMaterialLighting.h` view covers three sixteen-byte directions
+at zero, three sixteen-byte colors at `0x30` and three ambient floats at `0x60`.
+The fourth word of each color record remains opaque. The view copy zeroes
+translation and sets its final element to one before transforming each active
+direction. Any nonzero RGB component activates a slot. Color components are
+multiplied by 255 and converted without a clamp. Alpha is 255. The transformed
+direction is scaled by 1,048,576 for `GXInitLightPos`. The three slot bits
+are 1, 2 and 4 even when earlier slots are inactive.
 
-In the textured variants, the target reuses the light-object/direction temporary
-area for a later texture matrix. Limiting those lighting temporaries to their
-observed use reproduces the original **392-byte stack frame** and complete
-function lengths, improving the old drafts from roughly 97.5% similarity. Color
-retains its original 480-byte frame. These are reconstructed lifetimes, not proof
-of original brace placement. Fog, texture-dirty decisions, TEV stage ordering,
-triangle-strip overlap, array advancement, byte/halfword indices, cache flushing
-and FIFO padding remain as observed; this work adds no runtime fixes.
-
-The remaining differences are independent argument-setup instruction pairs:
-two pairs before `TransformPoint` in Color, and those pairs plus one before the
-third `GXLoadLightObjImm` in each textured variant. Focused original-dependent
-tests check complete native output, original function/frame sizes, and that every
-remaining instruction difference is an adjacent swap of independent `mr`/`addi`
-argument writes before an unchanged direct call. They also reject an internal
-branch entering halfway through a swap. All other instructions agree exactly.
-This is static comparison evidence, **not an emulator or rendering test**.
-Investigate source expression/scheduling choices next; do not pin registers,
-patch instructions, or turn these near matches into exact credit.
-
-The [CPT block-4 variants](#cpt-point-lights) use a different indexed
-point-light path and paired-single stores.
-
-### Additional lightmap and envmap lighting blocks
-
-Four more `CompBlock004` mesh entry points add **13,884 target bytes of partial
-source**. Each retains the original local binding and file record, reuses its
-accepted block-3 compiler profile, and has a separate comparison manifest. The
-original functions remain in the verified image and earn no new exact or linked
-credit. This completes maintained source for the eight directional-lighting mesh
-block-4 variants; the two mesh falloff Texture1/Texture2 block-4 variants were
-already linked and verified.
-
-| Variant | Source | Original entry | Target bytes | Initial objdiff similarity | Differing bytes |
-| --- | --- | --- | ---: | ---: | ---: |
-| Texture2Lightmap | [source](../src/eagl/eagl_msh_texture2_lightmap_lit.cpp) | `0x801ccf74` | 4,392 | 99.617485% | 22 |
-| Texture1Envmap | [source](../src/eagl/eagl_msh_texture1_env_lit.cpp) | `0x801cede4` | 3,164 | 99.469025% | 22 |
-| Texture2Envmap | [source](../src/eagl/eagl_msh_texture2_env_lit.cpp) | `0x801d0670` | 3,164 | 99.469025% | 22 |
-| Falloff_Texture1Envmap | [source](../src/eagl/eagl_msh_falloff_texture1_env_lit.cpp) | `0x801d557c` | 3,164 | 99.469025% | 22 |
-
-The shared lighting view, channel setup and active-light tests agree with each
-original routine independently. Scoping the light object and transformed direction
-before the later texture matrix reproduces all four original **392-byte frames**
-and complete function lengths. Every sixteen-byte constant pool is checked in
-full at `0x802ba9b4`, `0x802bac38`, `0x802bae58` and `0x802bb504`, respectively.
-The constants are 1, 0, 255 and 1,048,576 in that order. No new layout declarations,
-compiler flags, imported implementation or verification-tool changes are needed.
+The textured variants reuse the temporary space for the light object and
+transformed direction for a later texture matrix. Scoping those temporaries
+to the lighting block reproduces the 392-byte stack frame. Color uses 480
+bytes. Each sixteen-byte constant pool is verified separately, in table order
+at `0x802ba0ac`, `0x802ba268`, `0x802ba720`, `0x802ba4a8`, `0x802ba9b4`,
+`0x802bac38`, `0x802bae58` and `0x802bb504`. Only executable bytes count.
 
 Texture2Lightmap preserves the float-to-integer mode test against six, both
 four-stage TEV configurations, and three separately dirty texture bindings and
@@ -256,13 +214,12 @@ are absent from the inspected instructions. The three bodies have equivalent
 instruction sequences after accounting for their own function, constant-pool and
 direct-call addresses; they remain separately checked original ranges.
 
-In each new routine, only three adjacent instruction pairs remain reordered:
-argument setup for the first two `TransformPoint` calls and the third
-`GXLoadLightObjImm` call. All other instruction words agree exactly. The existing
-static mesh-lighting tests now cover all eight partial functions, including full
-native output, target/frame sizes and independence of every reordered pair.
-No internal branch enters the middle of a pair. Runtime rendering remains untested;
-the remaining compiler-scheduling differences are still partial matches.
+[The mesh lighting tests](../tests/test_mesh_lighting.py) verify complete
+compiled code and data. They exercise each of the eight masks for each
+material in isolation on PowerPC, comparing both original and native code
+with expected colors, scaled positions, light IDs, channel masks and
+display-list submission. The tests use an identity transform and stubs
+for GPU calls. They do not render frames.
 
 ## CPT point lights
 

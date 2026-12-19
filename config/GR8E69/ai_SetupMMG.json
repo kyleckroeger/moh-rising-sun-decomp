@@ -1,0 +1,60 @@
+{
+  "id": "ai_SetupMMG",
+  "source": "src/ai/SetupMMG.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "src/triggers",
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8009140c",
+      "size": 612
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029d2a0",
+      "size": 88
+    },
+    {
+      "name": ".data",
+      "address": "0x802c21d8",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "SetupMMG__7CBotManiP13CStaticObjectP8BSObject",
+      "address": "0x8009140c",
+      "size": 612,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GetFloat__C13TriggerObjectPCc": "0x801228b0",
+    "MathFunClamp__H1Zf_X01X01X01_X01": "0x8027aa30",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "GetRotationMatrix__C13TriggerObjectR7CMatrix": "0x80122df8",
+    "ToEulerXYZ__C7CMatrixRfN21": "0x8007b8b4",
+    "RotateAboutZ__8CVector3f": "0x8007bc68",
+    "SearchForClosestMachineGun__FP10ISceneNodef": "0x801222a4",
+    "g_pMGTriggerObject": "0x8032cb28",
+    "DebugMsg__FPCce": "0x80279094"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "BotMan.cpp",
+  "original_file_index": 670
+}

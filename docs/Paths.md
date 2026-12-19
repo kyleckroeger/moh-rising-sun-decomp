@@ -12,7 +12,7 @@ establish these GameCube layouts or bodies.
 
 | Manifest | Functions | Code bytes | Generated data |
 | --- | --- | ---: | --- |
-| `bpd_load_properties` | `LoadPropertyBPD` | 272 | None |
+| `bpd_property_setup` (loader) | `LoadPropertyBPD` | 272 | None |
 | `bpd_load_bsp` | `LoadPropBSPTree` | 84 | None |
 | `ai_filter_splines` | `CAIFilterGlobal::CreateSplinePathManager`, `ResetSplinePathManager`, `ShutdownSplinePathManager`, `GetSplinePath` | 468 | 40-byte allocation-label pool at `0x802a227c` |
 | `ai_spline_manager` | `CAISplinePathManager` constructor/destructor, `AllocateGenerateBuffers`, `FreeGenerateBuffers`, `GenerateSplinePath` | 660 | 48-byte allocation-label pool at `0x802a2f28` |
@@ -439,7 +439,8 @@ does not itself update physics or apply a teleport.
 
 `CAIFilterGlobal` now exposes frame count at zero and accumulated time at `+4`.
 The constructor initializes those values and the spline manager pointer to zero,
-and writes `0x2400` at `+0x10`; the meaning of that last word is not established.
+and writes `0x2400` at `+0x10`. The [animated object factory](SceneObjects.md#object-factory-allocation)
+passes this word as the object size for its soldier and player pools.
 `UpdateFromGlobals` obtains `GetFrameCount()` and accumulates its argument times
 `1.0f / 60.0f` into time. `UpdateToGlobals` is an original no-op. The word at
 `+8` stays opaque, and this prefix does not establish the singleton's full size.
@@ -453,8 +454,8 @@ flag clear. `PropertyBSPHeaderView` is a descriptive prefix for this one access;
 it does not establish a full header format or file size. The flag's name describes
 skipping relocation, not proof that every supplied buffer is already relocated.
 
-The recursive node and leaf fixups were investigated but **are not reconstructed**.
-Read from the original instructions only:
+The [proximity batch](TriggerObject.md#proximity-triggers) includes comparison
+builds of the recursive node and leaf fixups in `src/bpd/patch_tree.cpp`.
 
 - Node fixup adds the file base to both child words at `+4` and `+8`, without
   testing zero. Byte flags at `+0x0c` and `+0x0d` select leaf or node recursion,
@@ -467,9 +468,9 @@ Read from the original instructions only:
   word as an unsigned count and `+0x20` as a pointer to two-byte trigger entries.
   Other list meanings and complete node/leaf layouts remain unestablished here.
 
-Candidate bodies still differ in generated load/register/branch scheduling and
-receive no source credit. No candidate node/leaf layout is promoted to the public
-headers merely to force those matches.
+The shared `Proximity.h` view covers the accesses seen in both relocation and
+the exact tree walk. Differences in load order, register use and branches keep
+both fixups outside the verified image.
 
 ## Verification and next work
 

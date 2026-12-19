@@ -1,0 +1,62 @@
+{
+  "id": "scene_SoldierSave",
+  "source": "src/scene/SoldierSave.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800c1fd4",
+      "size": 1924
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029ff1c",
+      "size": 8
+    },
+    {
+      "name": ".rodata.name_prop",
+      "address": "0x8029f7bc",
+      "size": 8,
+      "target_name": ".rodata",
+      "shared_from": "scene_SoldierWeapons"
+    }
+  ],
+  "functions": [
+    {
+      "name": "SerializeSaveData__14CSoldierObject",
+      "address": "0x800c1fd4",
+      "size": 1924,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_GameSettings": "0x802f80c8",
+    "SerializeValue__13CGameSettingsRf": "0x80170d04",
+    "SerializeValue__13CGameSettingsRiUi": "0x80170c14",
+    "SerializeValue__13CGameSettingsRb": "0x80170c7c",
+    "SerializeValue__13CGameSettingsRUiUi": "0x80170b9c",
+    "SerializingIn__C13CGameSettings": "0x80170ee0",
+    "GetAttachedObjectAt__14CSoldierObjectPc": "0x800c0724",
+    "IsBehaviorEnabled__9CAIObject13EBehaviorType": "0x800dcab0",
+    "EnableBehavior__9CAIObject13EBehaviorType": "0x800dc9c8",
+    "DisableBehavior__9CAIObject13EBehaviorType": "0x800dca3c",
+    "GetInt__C13TriggerObjectPCc": "0x80122844"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Soldier_object.cpp",
+  "original_file_index": 875
+}

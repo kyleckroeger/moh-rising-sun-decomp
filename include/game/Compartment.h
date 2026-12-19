@@ -26,6 +26,7 @@ class CCompartment : public ISceneNode {
     void DrawShadows(CDrawContext &);
     void HandleExplosion(const CExplosion &);
     static CCompartment *GetShared();
+    static void LoadShared();
     int DoTextureSwap(int);
     void BeginUpdate(float);
     void DeleteInstanceLoaders();
@@ -44,7 +45,8 @@ class CCompartment : public ISceneNode {
     CDB *database;
     unsigned char unknown_b0[4];
     unsigned int drawEnabled;
-    unsigned char unknown_b8[0xfc - 0xb8];
+    int releasePending; // +0xb8; set when absent from the new acquire set.
+    unsigned char unknown_bc[0xfc - 0xbc];
     // The symbol table shows these are _STL::vector; this view keeps that header, whose inlines
     // own .rodata strings, out of the fragments that do not reach the members.
     template <class T> struct VectorView {

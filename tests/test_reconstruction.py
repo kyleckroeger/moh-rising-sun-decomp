@@ -34,10 +34,10 @@ class SourceVerification(unittest.TestCase):
         for unit in self.units:
             verify_unit(self.original, Elf32(self.linked(unit['id'])), unit)
         result = progress(self.original, self.units, self.project)
-        self.assertEqual(result['matching_code_bytes'], 1495344)
+        self.assertEqual(result['matching_code_bytes'], 1584648)
         self.assertEqual(result['total_executable_code_bytes'], 2492032)
         self.assertGreaterEqual(result['percent'], 25)
-        self.assertEqual(result['categories']['reconstructed_game'], 1098996)
+        self.assertEqual(result['categories']['reconstructed_game'], 1188300)
         self.assertEqual(result['categories']['restored_library'], 396348)
 
     def test_private_ppp_entry_point_requires_its_function_symbol(self):
@@ -242,6 +242,9 @@ class SourceVerification(unittest.TestCase):
                                      (0x802AA878, 'moh_init_script', 28),
                                      (0x802AB3DC, 'moh_gunshot_send', 8),
                                      (0x802AB4A0, 'moh_vehicle_oneshot', 8),
+                                     (0x802A5D18, 'script_soldier_attach', 8),
+                                     (0x802A55FC, 'script_soldier_attach', 8),
+                                     (0x802A5C78, 'script_set_prop_draw', 8),
                                      (0x802BDAD8, 'eagl_gouraud_lifetime', 36)]:
             copies = [(b['unit'], b['size']) for b in report['source_blobs']
                       if b['address'] == address]
@@ -400,6 +403,27 @@ class SharedPoolPolicy(unittest.TestCase):
                        {'name': '.text'}, {'name': '.rodata'}):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 validate_shared_rodata(self.unit, dict(pool, **change), self.units)
+
+    def test_named_owner_requires_the_same_independent_section(self):
+        config = ROOT / 'config/GR8E69'
+        units = {name: json.loads((config / (name + '.json')).read_text())
+                 for name in ('script_soldier_attach', 'script_mmg_props')}
+        unit = units['script_mmg_props']
+        pool = next(s for s in unit['sections'] if s['name'] == '.rodata.left_hand')
+        owner = units[pool['shared_from']]
+        validate_shared_rodata(unit, pool, units)
+        for change in ({'size': 4}, {'address': '0x802a55fc'}, {'target_name': '.data'},
+                       {'name': '.rodata.right_hand'}, {'name': '.rodata.other'}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                validate_shared_rodata(unit, dict(pool, **change), units)
+        original = next(s for s in owner['sections'] if s['name'] == pool['name'])
+        original['shared_from'] = unit['id']
+        with self.assertRaises(ValueError):
+            validate_shared_rodata(unit, pool, units)
+        del original['shared_from']
+        owner['sections'].append(original)
+        with self.assertRaises(ValueError):
+            validate_shared_rodata(unit, pool, units)
 
     def test_owner_may_not_share_or_duplicate_the_pool(self):
         owner_pool = next(s for s in self.owner['sections'] if s['name'] == '.rodata')

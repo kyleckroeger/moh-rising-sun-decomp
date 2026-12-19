@@ -1,0 +1,35 @@
+{
+  "id": "compare_scene_WorldObjectStartLoading",
+  "source": "src/scene/WorldObjectStartLoading.cpp",
+  "category": "reconstructed_game",
+  "profile_from": "scene_WorldObjectCompartments.json",
+  "evidence": "docs/SceneObjects.md#world-streaming-requests",
+  "strip_unused": false,
+  "comparison_functions": [
+    "StartLoadingCompartment__12CWorldObjecti"
+  ],
+  "context_units": [],
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800c4f78",
+      "size": 460
+    }
+  ],
+  "functions": [
+    {
+      "name": "StartLoadingCompartment__12CWorldObjecti",
+      "address": "0x800c4f78",
+      "size": 460,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "CancelRequestImmediately__12CWorldObjectGQ23dwit9list_iter1ZQ212CWorldObject8SRequest": "0x800c603c",
+    "_._8CRtcFile": "0x8005cf9c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "world_object.cpp",
+  "original_file_index": 896
+}
