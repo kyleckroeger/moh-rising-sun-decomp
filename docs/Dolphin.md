@@ -1,9 +1,9 @@
 # Dolphin SDK matching evidence
 
-The accepted SDK contribution is **166,200 code bytes in 686 functions across 89 source units/fragments**. Current combined coverage is recorded in the [verified snapshot](../progress/GR8E69.snapshot.json) and [live progress map](https://decomp.dev/lifewillbeokay/moh-rising-sun). SDK code is reported as `restored_library`, separately from reconstructed game code. The coverage includes runtime libraries, not just gameplay logic.
+The accepted SDK contribution is **171,884 code bytes in 722 functions across 103 source units and fragments**. Current combined coverage is recorded in the [verified snapshot](../progress/GR8E69.snapshot.json) and [live progress map](https://decomp.dev/lifewillbeokay/moh-rising-sun). SDK code is reported as `restored_library`, separately from reconstructed game code. The coverage includes runtime libraries, not just gameplay logic.
 
 The twenty additional [network-library fragments](Network.md), totaling 43,500 code
-bytes, are tracked separately from the 89 SDK units below.
+bytes, are tracked separately from the 103 SDK and runtime units below.
 
 ## Source and attribution
 
@@ -15,6 +15,11 @@ The seven GBA units, OSFont, GXFrameBuf, dvdqueue, OSInterrupt, OSAlarm and the 
 
 See [NOTICE](../src/dolphin/NOTICE) and [file provenance](../config/GR8E69/dolphin-source.json). Existing source comments are retained. No upstream license grant has been invented. Adaptation and verification used AI assistance; original source spelling and the exact compiler release remain unproven.
 
+The [Frontline library follow-up](research/frontline-library.md) adds 14
+units and extends OSFont. See the [additional notices](../src/dolphin/FRONTLINE_NOTICE)
+and [source mappings](../config/GR8E69/frontline-library-source.json) for these
+adaptations, including EABI initialization and termination.
+
 ## Accepted coverage
 
 | Library | Units | Functions | Matching code bytes |
@@ -24,13 +29,15 @@ See [NOTICE](../src/dolphin/NOTICE) and [file provenance](../config/GR8E69/dolph
 | AR | 2 | 15 | 8,028 |
 | AX | 8 | 60 | 11,340 |
 | CARD | 17 | 98 | 29,176 |
+| DB | 2 | 4 | 220 |
 | DSP | 3 | 15 | 2,916 |
 | DVD | 7 | 84 | 16,972 |
+| EABI | 1 | 5 | 264 |
 | EXI | 2 | 27 | 8,112 |
 | GBA | 7 | 35 | 7,160 |
-| GX | 13 | 153 | 32,132 |
+| GX | 17 | 165 | 33,364 |
 | MTX | 1 | 2 | 360 |
-| OS | 21 | 105 | 25,536 |
+| OS | 28 | 120 | 29,504 |
 | PAD | 2 | 20 | 7,184 |
 | SI | 2 | 26 | 6,504 |
 | VI | 1 | 21 | 8,552 |
@@ -41,7 +48,7 @@ Each manifest records original function names, bindings, addresses, sizes, secti
 
 The SDK is compiled with CodeWarrior `GC/1.2.5n` from the same checksum-pinned community compiler archive used for ProDG. The common profile is `-O4,p -inline auto -sym on -nodefaults -proc gekko -fp hard -Cpp_exceptions off -enum int -warn pragmas -requireprotos -pragma "cats off"`, with `__GEKKO__`, `RELEASE` and the reference tree's `SDK_REVISION=1` defined. That last macro selects reference-source conditionals; it is not a claim that the game uses the reference project's May 2004 revision. EXIBios uses its upstream `-O3,p` profile. DVD, OSFont and CARDOpen/CARDRename use signed `char`; the other accepted units use unsigned `char`.
 
-OSInterrupt, ai_src, OSCache, GXInit, OSTime, OSDumpContext, OS and OSSync additionally use `-opt nopeep`. This reproduces the observed C code following low-level routines in the references; it is a verified build setting, not proof of why the historical build selected it. OSAlarm, ai_src, OSMemory and OSFatalScreen disable unused-function stripping to retain private C callbacks referenced by original context. Explicit inline C helpers prevent absent out-of-line copies without replacing any function body with assembly.
+OSInterrupt, ai_src, OSCache, GXInit, OSTime, OSDumpContext, OS, OSSync and the [additional OS and EABI fragments](research/frontline-library.md) use `-opt nopeep`. This reproduces the observed C code following low-level routines in the references; it is a verified build setting, not proof of why the historical build selected it. OSAlarm, ai_src, OSMemory and OSFatalScreen disable unused-function stripping to retain private C callbacks referenced by original context. Explicit inline C helpers prevent absent out-of-line copies without replacing any function body with assembly.
 
 CodeWarrior emits relocatable objects directly. ProDG 3.8.1's linker resolves their relocations at pinned original addresses, using `--strip-unused` and `--fix-sda`. The original initialization and symbols establish `r13 = 0x80459220` and `r2 = 0x80469220`. The game places SDK `.sdata2` within the r13 bank; section names alone cannot select the register.
 

@@ -1,0 +1,81 @@
+{
+  "compiler_family": "GC",
+  "compiler_version": "1.2.5n",
+  "compiler_flags": [
+    "-char",
+    "unsigned",
+    "-O4,p",
+    "-inline",
+    "auto",
+    "-sym",
+    "on",
+    "-nodefaults",
+    "-proc",
+    "gekko",
+    "-fp",
+    "hard",
+    "-Cpp_exceptions",
+    "off",
+    "-enum",
+    "int",
+    "-warn",
+    "pragmas",
+    "-requireprotos",
+    "-pragma",
+    "cats off",
+    "-D__GEKKO__",
+    "-DSDK_REVISION=1",
+    "-DRELEASE"
+  ],
+  "include_dirs": [
+    "include/dolphin-sdk",
+    "include/dolphin-sdk/libc"
+  ],
+  "id": "GXViewport",
+  "source": "src/dolphin/gx/GXViewport.c",
+  "original_file": "GXTransform.c",
+  "category": "restored_library",
+  "strip_unused": true,
+  "upstream": {
+    "repository": "https://github.com/kyleckroeger/moh-frontline-decomp",
+    "commit": "0c72cd69ec2edfdf286e1ebfe90cb466daaca801",
+    "path": "src/dolsdk2001/gx/GXTransform.c"
+  },
+  "functions": [
+    {
+      "name": "GXSetViewportJitter",
+      "address": "0x80248d48",
+      "size": 88,
+      "binding": 1
+    },
+    {
+      "name": "GXSetViewport",
+      "address": "0x80248da0",
+      "size": 72,
+      "binding": 1
+    }
+  ],
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80248d48",
+      "size": 160,
+      "type": 1
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x804528e8",
+      "size": 4,
+      "type": 1
+    }
+  ],
+  "externals": {
+    "__GXData": "0x804527b0",
+    "__GXSetViewport": "0x80248cb8"
+  },
+  "undefined_in_discarded_code": [],
+  "discarded_functions": [],
+  "sda_externals": [
+    "__GXData"
+  ]
+}

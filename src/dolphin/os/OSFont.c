@@ -358,7 +358,7 @@ char *OSGetFontTexel(const char *string, void *image, long pos, long stride, lon
 
   code = (u8)*string;
   if (code == '\0') {
-    return string;
+    return (char*)string;
   }
 
   string++;
@@ -405,5 +405,113 @@ char *OSGetFontTexel(const char *string, void *image, long pos, long stride, lon
     *width = WidthTable[fontCode];
   }
 
-  return string;
+  return (char*)string;
+}
+
+// AI-assisted adaptation of Frontline v1.0, dolsdk2001/os/OSFont.c.
+// See docs/research/frontline-library.md for attribution and GR8E69 changes.
+
+static void ExpandFontSheet(u8* src, u8* dst) {
+    int i;
+    u8* colorIndex = &FontData->c0;
+
+    if (FontData->sheetFormat == GX_TF_I4) {
+        for (i = (s32)(FontData->sheetFullSize) / 2 - 1; i >= 0; i--) {
+            dst[i * 2 + 0] =
+                colorIndex[src[i] >> 6 & 3] & 0xF0 | colorIndex[src[i] >> 4 & 3] & 0x0F;
+            dst[i * 2 + 1] =
+                colorIndex[src[i] >> 2 & 3] & 0xF0 | colorIndex[src[i] >> 0 & 3] & 0x0F;
+        }
+    } else if (FontData->sheetFormat == GX_TF_IA4) {
+        for (i = (s32)(FontData->sheetFullSize) / 4 - 1; i >= 0; i--) {
+            dst[i * 4 + 0] = colorIndex[src[i] >> 6 & 3];
+            dst[i * 4 + 1] = colorIndex[src[i] >> 4 & 3];
+            dst[i * 4 + 2] = colorIndex[src[i] >> 2 & 3];
+            dst[i * 4 + 3] = colorIndex[src[i] >> 0 & 3];
+        }
+    }
+
+    DCStoreRange(dst, FontData->sheetFullSize);
+}
+
+BOOL OSInitFont(OSFontHeader *fontData) {
+    unsigned long size;
+    void * temp;
+
+    if (OSGetFontEncode() == OS_FONT_ENCODE_SJIS) {
+        temp = (void*)((u8*)fontData + 0xD3F00);
+    } else {
+        temp = (void*)((u8*)fontData + 0x1D120);
+    }
+    temp = (void*)((u32)temp & ~31);
+    size = OSLoadFont(fontData, temp);
+    if (size == 0) {
+        return 0;
+    }
+    SheetImage = (u8*)FontData + FontData->sheetImage;
+    SheetImage = (u8*)OSRoundUp32B(SheetImage);
+    ExpandFontSheet((u8*)FontData + FontData->sheetImage, SheetImage);
+    return 1;
+}
+
+char *OSGetFontTexture(const char *string, void **image, long *x, long *y, long *width) {
+    unsigned short code;
+    int fontCode;
+    int sheet;
+    int numChars;
+    int row;
+    int column;
+
+    // ASSERTLINE(0x291, SheetImage);
+    // ASSERTLINE(0x292, WidthTable);
+
+    code = (u8)*string;
+    if (code == 0) {
+        *image = NULL;
+        return (char*)string;
+    }
+
+    string++;
+    if (OSGetFontEncode() == OS_FONT_ENCODE_SJIS) {
+        if (IsSjisLeadByte(code) && *string) {
+            code = (code << 8) | (u8)(*string++); // Shift-JIS encoded byte
+        }
+    }
+
+    fontCode = GetFontCode(code);
+
+    sheet = fontCode / CharsInSheet;
+    *image = SheetImage + FontData->sheetSize * sheet;
+    numChars = fontCode - (sheet * CharsInSheet);
+    row = numChars / FontData->sheetColumn;
+    column = (numChars - (row * FontData->sheetColumn));
+    *x = column * FontData->cellWidth;
+    *y = row * FontData->cellHeight;
+
+    if (width) {
+        *width = WidthTable[fontCode];
+    }
+    return (char*)string;
+}
+
+char *OSGetFontWidth(const char *string, long *width) {
+    unsigned short code;
+
+    // ASSERTLINE(0x2C2, WidthTable);
+
+    code = (u8)*string;
+    if (code == 0) {
+        return (char*)string;
+    }
+
+    string++;
+    if (OSGetFontEncode() == OS_FONT_ENCODE_SJIS) {
+        if (IsSjisLeadByte(code) && *string) {
+            code = (code << 8) | (u8)(*string++); // Shift-JIS encoded byte
+        }
+    }
+    if (width) {
+        *width = WidthTable[GetFontCode(code)];
+    }
+    return (char*)string;
 }
