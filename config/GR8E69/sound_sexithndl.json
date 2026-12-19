@@ -1,0 +1,41 @@
+{
+  "id": "sound_sexithndl",
+  "source": "src/sound/ea/sexithndl.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x802276c8",
+      "size": 32
+    }
+  ],
+  "functions": [
+    {
+      "name": "SNDREAL_exithandler__Fv",
+      "address": "0x802276c8",
+      "size": 32,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "Restore__Q23Snd6System": "0x802210e8"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "sexithndl.c",
+  "original_file_index": 3226
+}

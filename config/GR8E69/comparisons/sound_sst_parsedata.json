@@ -1,0 +1,35 @@
+{
+  "id": "compare_sound_sst_parsedata",
+  "source": "src/sound/ea/sst_parsedata.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8021fed0",
+      "size": 280
+    }
+  ],
+  "functions": [
+    {
+      "name": "SNDSTRMI_parsedata__FP16SNDSTREAMCHANNELP14STREAMCHUNKHDR",
+      "address": "0x8021fed0",
+      "size": 280,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "STREAM_release": "0x8020b258",
+    "SNDPKTPLAY_submit": "0x8021ee58"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "sst.c",
+  "original_file_index": 3091,
+  "comparison_functions": [
+    "SNDSTRMI_parsedata__FP16SNDSTREAMCHANNELP14STREAMCHUNKHDR"
+  ],
+  "context_units": [],
+  "evidence": "docs/research/frontline-audio.md",
+  "profile_from": "sound_sst_service.json"
+}

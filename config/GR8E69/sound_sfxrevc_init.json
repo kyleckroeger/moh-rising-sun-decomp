@@ -1,0 +1,53 @@
+{
+  "id": "sound_sfxrevc_init",
+  "source": "src/sound/ea/sfxrevc_init.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80224c68",
+      "size": 460
+    }
+  ],
+  "functions": [
+    {
+      "name": "MIX_initreverb",
+      "address": "0x80224c68",
+      "size": 460,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "MIX_restorereverb": "0x80224e34",
+    "SNDMIXfxv2inited": "0x802d64d8",
+    "filehead": "0x8041ebd8",
+    "SNDI_memcpy": "0x8021ab84",
+    "sndmix": "0x8041ec1c",
+    "SNDI_getb__FPvi": "0x80224e70",
+    "validstructoutputs": "0x8041e450",
+    "lastoutputchannels": "0x8041e44c",
+    "filtermodsizetable": "0x802d64b0",
+    "modlist": "0x8041ec10",
+    "conlist": "0x8041ec14",
+    "SNDMIXI_initfx__FiPv": "0x8022471c",
+    "SNDMIXI_modlapifxadd": "0x802243ac"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "sfxrevc.c",
+  "original_file_index": 3166
+}

@@ -1,0 +1,43 @@
+{
+  "id": "sound_snddrv_drop",
+  "source": "src/sound/ea/snddrv_drop.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8021b1bc",
+      "size": 216
+    }
+  ],
+  "functions": [
+    {
+      "name": "SNDDRV_callbackdropvoice__FPv",
+      "address": "0x8021b1bc",
+      "size": 216,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "sndgs": "0x804108fc",
+    "snddrv": "0x80410c40",
+    "SNDDRV_freeaxvoice__Fii": "0x8021b548"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "snddrv.c",
+  "original_file_index": 3064
+}

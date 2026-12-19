@@ -25,6 +25,9 @@ the research.
 
 ## Related EA GameCube references
 
+The [Frontline v1.0 follow-up](frontline-batch.md) covers debugger support,
+EA audio, music, file I/O and another pass over existing partials.
+
 The [shared-code comparison](ea-shared-code.md) records pinned Rogue Agent,
 European Assault and NFS Underground symbol inventories, their limits, and the
 Rising Sun reconstructions they helped prioritize.

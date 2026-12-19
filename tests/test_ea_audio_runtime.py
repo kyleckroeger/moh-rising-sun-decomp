@@ -238,7 +238,7 @@ class AudioRuntime(unittest.TestCase):
         self.paired(EXACT / "sound_scalcpitch", pitch, ["cached", "plain", "tables"])
 
     def test_master_lookup(self):
-        for r in self.runs(ppc.BASE / "compare_sound_sdrv_master"):
+        for r in self.runs(EXACT / "sound_sdrv_master"):
             gs = voices(r, [(1, 0, 0)] * 5)
             put(r, gs + 51, "B", 2)
             put(r, VOICES + 4 * 140 + 40, "h", 2)
@@ -287,3 +287,65 @@ class AudioRuntime(unittest.TestCase):
                     self.assertEqual(memory(r, BUF, 128), expected, (unit, src, dst, length))
                 r.call(name, BUF, BUF, 16)
                 self.assertEqual(memory(r, BUF, 128), expected)
+
+    def test_remaining_voice_time(self):
+        for r in self.runs(EXACT / "sound_sover_time"):
+            voices(r, [(1, 2, 3)] * 2)
+            r.at("SNDVOICEI_get__Fi", lambda: 0 if r.rr(3) == 17 else -1)
+
+            def next_key():
+                key = r.rr(4)
+                n = (r.rd(key) + 1) & 0xffffffff
+                r.wr(key, n)
+                return int(n < 2)
+
+            r.at("iSNDpatchkey__FiPi", next_key)
+            r.at("SNDPLATFORM_getcurframe__Fi", lambda: 100)
+            for i, scale in enumerate([4096, 2048]):
+                v = VOICES + 140 * i
+                r.wr(v + 20, 400, 0)
+                put(r, v + 32, "H", 1000)
+                put(r, v + 106, "H", scale)
+                put(r, v + 138, "H", 4096)
+            self.assertEqual(r.call("SNDtimeremaining", 0), 0xfffffff9)
+            self.assertEqual(r.call("SNDtimeremaining", 17), 60)
+            r.wr(VOICES + 140 + 24, 1)
+            self.assertEqual(r.call("SNDtimeremaining", 17), 30)
+            put(r, VOICES + 138, "H", 16)
+            self.assertEqual(r.call("SNDtimeremaining", 17), 0x7fffffff)
+
+    def test_async_patch_modes(self):
+        for r in self.runs(EXACT / "sound_sresopat"):
+            def parse():
+                cursor, header = r.rr(3), r.rr(4)
+                i = (r.rd(cursor) - BUF - 4) // 16
+                self.assertIn(i, range(3))
+                r.wr(cursor, r.rd(cursor) + 16)
+                put(r, header + 24, "H", 1 << i)
+                return int(i < 2)
+
+            def mode():
+                return struct.unpack(">H", memory(r, r.rr(3) + 24, 2))[0]
+
+            r.at("SNDI_parsetimbre__FPPvP15SNDIPATCHHEADER", parse)
+            r.at("SNDPLATFORM_asyncresolvetimbre__FP15SNDIPATCHHEADERPcPi",
+                 lambda: r.tracecall("resolve", mode(), r.rr(4), r.rr(5)))
+            r.at("SNDBANKI_userdatacallback__FP15SNDIPATCHHEADERi",
+                 lambda: r.tracecall("user", mode(), r.rr(4)))
+            result = r.call("SNDBANKI_asyncresolvepatch__FiP11TAGGEDPATCHPcPi",
+                            5, BUF, BUF + 64, BUF + 128)
+            self.assertEqual(result, 0)
+            self.assertEqual(r.trace, [
+                ("resolve", 1, BUF + 64, BUF + 128), ("user", 1, 0),
+                ("resolve", 4, BUF + 64, BUF + 128), ("user", 4, 0),
+            ])
+
+    def test_lowpass_coefficients(self):
+        for r in self.runs(EXACT / "sound_sflpf_modify"):
+            for cutoff, scale in [(0, 256), (1000, 128), (2000, 0)]:
+                r.wr(BUF + 64, cutoff, 8000, scale)
+                r.wf(BUF + 28, 0.75, -1.0, -1.0)
+                r.call("SFILTER_modifyLPFRC__FP10LPFRCSTATEPi", BUF, BUF + 64)
+                gain = cutoff / 4000
+                self.assertEqual(r.rf(BUF + 28), (0.75, (1 - gain) * scale / 256,
+                                                 gain * scale / 256))

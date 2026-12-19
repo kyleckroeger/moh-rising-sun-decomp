@@ -1,5 +1,5 @@
 {
-  "id": "compare_mix_userdata",
+  "id": "mix_userdata",
   "source": "src/sound/SoundUserData.cpp",
   "category": "reconstructed_game",
   "strip_unused": false,
@@ -30,10 +30,16 @@
   "local_externals": [
     "g_objSound"
   ],
-  "profile_from": "sound_getters.json",
-  "context_units": [],
-  "comparison_functions": [
-    "_userdata_client__FP17SNDUSERDATACBINFO"
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
   ],
-  "evidence": "docs/research/sound-controls.md"
+  "compiler_version": "3.8.1",
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ]
 }

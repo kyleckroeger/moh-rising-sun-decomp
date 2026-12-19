@@ -1,0 +1,43 @@
+{
+  "id": "sound_sresopat",
+  "source": "src/sound/ea/sresopat.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8021f5bc",
+      "size": 128
+    }
+  ],
+  "functions": [
+    {
+      "name": "SNDBANKI_asyncresolvepatch__FiP11TAGGEDPATCHPcPi",
+      "address": "0x8021f5bc",
+      "size": 128,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "SNDI_parsetimbre__FPPvP15SNDIPATCHHEADER": "0x80222044",
+    "SNDPLATFORM_asyncresolvetimbre__FP15SNDIPATCHHEADERPcPi": "0x8021c984",
+    "SNDBANKI_userdatacallback__FP15SNDIPATCHHEADERi": "0x80219548"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "sresopat.c",
+  "original_file_index": 3086
+}

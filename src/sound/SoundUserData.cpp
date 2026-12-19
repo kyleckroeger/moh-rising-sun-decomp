@@ -1,7 +1,6 @@
 // AI-assisted reconstruction from GR8E69. See docs/research/sound-controls.md.
 #include "SceneObjects.h"
 
-#ifdef DECOMP_COMPARE
 struct SNDUSERDATACBINFO {
     int type;
     unsigned char *data;
@@ -21,6 +20,8 @@ static void _userdata_client(SNDUSERDATACBINFO *info) {
     }
     while ((unsigned int)chunk - info->size < (unsigned int)start) {
         switch (*(unsigned int *)chunk) {
+        // Zero takes the same exit as any other unknown tag.
+        case 0: return;
         case 0x4e59534c:
             g_objSound->SetFaceAnimationState(*(unsigned short *)(chunk + 10), info->handle);
             break;
@@ -30,4 +31,3 @@ static void _userdata_client(SNDUSERDATACBINFO *info) {
         chunk += *(unsigned int *)(chunk + 4);
     }
 }
-#endif

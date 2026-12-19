@@ -1,0 +1,32 @@
+{
+  "id": "compare_sound_sfilter_remove",
+  "source": "src/sound/ea/sfilter_remove.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80227ed4",
+      "size": 124
+    }
+  ],
+  "functions": [
+    {
+      "name": "SFILTER_remove",
+      "address": "0x80227ed4",
+      "size": 124,
+      "binding": 1
+    }
+  ],
+  "externals": {},
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "sfilter.c",
+  "original_file_index": 3238,
+  "comparison_functions": [
+    "SFILTER_remove"
+  ],
+  "context_units": [],
+  "evidence": "docs/research/frontline-audio.md",
+  "profile_from": "sound_sfilter_add.json"
+}

@@ -1,0 +1,51 @@
+{
+  "id": "sound_smixer_slice",
+  "source": "src/sound/ea/smixer_slice.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x802262cc",
+      "size": 852
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bfb44",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "MIX_audioslice",
+      "address": "0x802262cc",
+      "size": 852,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "sndmix": "0x8041ec1c",
+    "sndfx": "0x8041e454",
+    "MIXI_interpolateto0__FPfT0": "0x802255fc",
+    "memset": "0x80266778",
+    "SNDMIXI_volramp__FP11SNDMIXVOICE": "0x80225968",
+    "MIXI_stop__Fi": "0x80226140"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "smixer.c",
+  "original_file_index": 3186
+}

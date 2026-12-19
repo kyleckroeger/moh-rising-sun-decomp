@@ -1,5 +1,5 @@
 {
-  "id": "compare_cdb_box_line",
+  "id": "cdb_box_line",
   "source": "src/geometry/cdb_box_line.cpp",
   "category": "reconstructed_game",
   "strip_unused": false,
@@ -33,10 +33,16 @@
   "local_externals": [
     "boxline_testaxis__FRC8CVector3N20fRfT4"
   ],
-  "evidence": "docs/research/collision-batch.md",
-  "profile_from": "cdbgeom_box_plane.json",
-  "comparison_functions": [
-    "TestCollision__C10CCDBVolBoxRC6CLine3R10CCollisionb"
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
   ],
-  "context_units": []
+  "compiler_version": "3.8.1",
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ]
 }

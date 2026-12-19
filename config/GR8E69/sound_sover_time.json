@@ -1,0 +1,43 @@
+{
+  "id": "sound_sover_time",
+  "source": "src/sound/ea/sover_time.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80221f68",
+      "size": 220
+    }
+  ],
+  "functions": [
+    {
+      "name": "SNDtimeremaining",
+      "address": "0x80221f68",
+      "size": 220,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "SNDVOICEI_get__Fi": "0x8021945c",
+    "SNDPLATFORM_getcurframe__Fi": "0x8021de94",
+    "iSNDpatchkey__FiPi": "0x8021e878",
+    "sndgs": "0x804108fc"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "sover.c",
+  "original_file_index": 3205
+}

@@ -1,0 +1,40 @@
+{
+  "id": "compare_sound_sfir_coeffs",
+  "source": "src/sound/ea/sfir_coeffs.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80228018",
+      "size": 936
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bfc48",
+      "size": 48
+    }
+  ],
+  "functions": [
+    {
+      "name": "calcFIRCoeffs__FP11SNDFIRSTATEi",
+      "address": "0x80228018",
+      "size": 936,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "SNDI_sin__Ff": "0x80226a9c",
+    "SNDI_cos__Ff": "0x80226a04"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "sfir.c",
+  "original_file_index": 3240,
+  "comparison_functions": [
+    "calcFIRCoeffs__FP11SNDFIRSTATEi"
+  ],
+  "context_units": [],
+  "evidence": "docs/research/frontline-audio.md",
+  "profile_from": "sound_sfir8.json"
+}
