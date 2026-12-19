@@ -2977,7 +2977,17 @@
     "script_set_default_fog_params.json",
     "script_evaluate_point_on_path.json",
     "script_mmg_props.json",
-    "script_detach_soldier_item.json"
+    "script_detach_soldier_item.json",
+    "script_fire_projectile.json",
+    "script_fire_projectile_at_path.json",
+    "script_create_impact.json",
+    "script_soldier_create_impact.json",
+    "script_target_relative_bearing.json",
+    "script_relative_bearing_between.json",
+    "script_speed_relative_to_player.json",
+    "script_emergency_teleport.json",
+    "script_fix_teleport_location.json",
+    "script_apply_force.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

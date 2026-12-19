@@ -2289,3 +2289,65 @@ distance store. The helpers in `ScriptFog.h` describe that common sequence.
 routines with stubbed scene, script, targeting, path and rendering calls.
 It seeds the unchecked grenade scratch slot to observe the original copy.
 These checks do not exercise a running level.
+
+## Projectiles, impacts and movement
+
+`FireProjectile` and `FireProjectileAtPath` look up the weapon using the
+asset CRC. The defaults are bullet zero, a speed factor of 5 and the
+projectile flag set. A mesh attachment supplies a local transform to
+multiply by the source's world transform. The 80-byte node search in
+`ScriptProjectile.h` assumes the ID exists. The original still reads a matrix
+after a failed search. Both handlers also assume the position inputs are valid.
+
+The path form samples the spline, subtracts the origin, adjusts aim and
+uses collision ID 4 with scale 1. The other form leads a target using
+the AI physics displacement at object offset +0x90 or the moving node's
+velocity. It uses collision ID 18 for thrown shots and 4 for projectiles.
+A negative angle skips pitch adjustment. The first pitch calculation
+initializes `cosAngle` and `sinAngle` and their guards at `0x803261e8` through
+`0x803261f7`. Later shots reuse those values for the trajectory check and
+speed formula, with the current angle used for the tangent. A rejected shot
+still consumes the arguments. A successful creation can apply damage and
+blast-radius overrides and four explosion particle IDs.
+
+The two `CreateImpact` handlers construct a visitor with a sphere at +0x10.
+The ordinary form doubles the radius in multiplayer. The soldier form
+takes the node from its first script argument and keeps the supplied radius.
+Both call `DamageClosestObject` only if the visit filled the word at +0x44.
+`Impact.h` describes only the observed stack storage. The float at +0x38
+and the full visitor behavior still need investigation.
+
+`GetTargetRelativeBearingFor` uses the targeting module's modified position.
+`GetRelativeBearingBetween` accepts a scene node or trigger for its second
+object. Both normalize the pan difference using the first node's right axis.
+`GetSpeedRelativeToPlayer` returns the length of the velocity difference
+or prints a diagnostic and returns zero for a non-static receiver.
+
+The emergency teleport tries behind, left, right and ahead in that order,
+using a two-unit offset from the player raised by ten. `FixTeleportLocation`
+probes 100 units down, adding half a unit of clearance on a hit. If all four
+navigation checks fail, the soldier moves to the raised origin. The force
+handler uses two random vertical offsets for selectors 4 and 0. Failed source
+or destination validation pops the arguments early, then still reaches the
+switch and final pop. `EjectPlayerFromObject` rotates a normalized local
+direction into world space and leaves the stack pointer unchanged.
+
+The original and native PowerPC tests in `tests/test_script_actions.py`
+exercise these routines with deterministic substitutes for external calls.
+They cover repeated firing angles, rejected pitches, attachment lookup,
+impact visitation, the order of teleport attempts and the stack behavior
+of ejection. In-game results remain untested.
+
+Four additional handlers are comparison-only. The attachment explosion
+still constructs an explosion when its position was never filled in.
+`AIGetDistanceToTargetXY` copies a 12-byte target and returns a squared
+distance. `SetAccuracy` writes the selector even outside levels 0–2.
+`TeleportToPlayerByNavPoint` detaches a soldier, sets its position and
+passes the trigger's Euler Z angle to the yaw slot.
+
+| Comparison-only handler | Original size | Differing bytes | Objdiff | Remaining difference |
+| --- | ---: | ---: | ---: | --- |
+| `CreateExplosionAtAttachPoint` | 656 | 7 | 99.79% | Stack and script object register selection |
+| `AIGetDistanceToTargetXY` | 184 | 108 | 94.07% | Target copy and call setup |
+| `SetAccuracy` | 272 | 119 | 93.97% | The compiler merges two stores across cases |
+| `TeleportToPlayerByNavPoint` | 352 | 290 | 86.26% | Euler output pointers, frame size and register allocation |

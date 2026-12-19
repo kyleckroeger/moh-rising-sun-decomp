@@ -269,6 +269,10 @@
     "comparisons/trigger_proximity_update.json",
     "comparisons/trigger_proximity_volumes.json",
     "comparisons/trigger_find_machine_guns.json",
-    "comparisons/bpd_patch_tree.json"
+    "comparisons/bpd_patch_tree.json",
+    "comparisons/script_explosion_at_attach_point.json",
+    "comparisons/script_distance_to_target_xy.json",
+    "comparisons/script_set_accuracy.json",
+    "comparisons/script_teleport_to_player_by_nav_point.json"
   ]
 }

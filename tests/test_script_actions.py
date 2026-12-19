@@ -1,4 +1,5 @@
 """Isolated GR8E69 script checks against native PowerPC builds with stubbed callees."""
+import math
 import struct
 import unittest
 
@@ -35,6 +36,236 @@ class ScriptActions(unittest.TestCase):
         if not (path / 'compiled.elf').exists():
             self.skipTest('Build ' + unit + ' first')
         self.assertEqual(case(Run()), case(Run(path)))
+
+    def test_projectile_pitch_and_overrides(self):
+        def run(r):
+            r.wr(ITEM, VT)
+            r.wr(OWNER + 8, GAME)
+            r.wr(TARGET + 8, DATA)
+            r.wf(PROP + 8, 20)
+            r.wr(PROP + 12, (5 << 16) | projectile)
+            r.at('AssetCRC__FPc', lambda: r.rr(3) + 1)
+            r.at('GetWeaponPropertiesByCRC__14CWeaponFactoryiPi', lambda: PROP)
+            r.at('GetPosition__C13TriggerObjectR8CVector3',
+                 lambda: r.wf(r.rr(4), *(origin if r.rr(3) == GAME else destination)))
+            r.at('sqrtf', lambda: r.fw(1, math.sqrt(r.fr(1))))
+            for symbol, fn in [('sinf', math.sin), ('cosf', math.cos), ('tan', math.tan)]:
+                def trig(op=fn, name=symbol):
+                    r.tracecall(name, r.fr(1))
+                    r.fw(1, op(r.fr(1)))
+                r.at(symbol, trig)
+            r.at('AdjustAim__FR8CVector3f', lambda: r.tracecall('aim', r.rf(r.rr(3)), r.fr(1)))
+
+            def shoot():
+                r.tracecall('shot', r.rr(4), r.rr(5), r.rf(r.rr(6)), r.rf(r.rr(7)),
+                            r.fr(1), r.rr(8), r.fr(2), r.rr(9))
+                return ITEM
+
+            r.at('CreateBullet__14CBulletFactoryibRC8CVector3T3f7EClsnIdfP10ISceneNode', shoot)
+            r.slot(VT, 800, lambda: r.tracecall('damage', r.fr(1)))
+            r.slot(VT, 808, lambda: r.tracecall('radius', r.fr(1)))
+            r.slot(VT, 816, lambda: r.tracecall('effect', r.rr(4), r.rr(5)))
+            origin = (1, 2, 3)
+            for angle, destination in [(-1, (7, 10, 3)), (45, (7, 10, 3)), (30, (7, 10, 3)),
+                                       (20, (7, 10, 30))]:
+                stack, slots = r.script([DATA, bits(2), 1, bits(8), bits(9), OWNER, TARGET, 0,
+                                         bits(angle), 1, 10, 11, 12, 13])
+                r.call('BIFunc_FireProjectile__FPPiPv', stack, NODE)
+                self.assertEqual(r.rd(stack), slots)
+            self.assertEqual([c[0] for c in r.trace if c[0] in ('sinf', 'cosf', 'tan')],
+                             ['cosf', 'sinf', 'tan', 'tan'])
+            shots = [c for c in r.trace if c[0] == 'shot']
+            self.assertEqual(len(shots), 3)
+            self.assertEqual(shots[0], ('shot', 5, projectile, origin, (6, 8, 0), 20,
+                                        4 if projectile else 18, 512, NODE))
+            self.assertEqual(shots[1][7], shots[2][7])
+            self.assertAlmostEqual(shots[1][4][2], 10, places=4)
+            self.assertAlmostEqual(shots[2][4][2], 10 / math.sqrt(3), places=4)
+            self.assertEqual(r.trace[-6:], [('damage', 8), ('radius', 9)] +
+                             [('effect', 11 + i, i) for i in range(4)])
+            return r.trace
+
+        for projectile in (0, 1):
+            self.check('fire_projectile', run)
+
+    def test_shot_at_path_from_attachment(self):
+        def run(r):
+            soldier(r)
+            r.slot(VT, 288, lambda: PROP)
+            r.wr(PROP + 76, DATA)
+            r.wr(DATA, ITEM)
+            r.wr(ITEM + 48, 2)
+            r.wr(ITEM + 80 + 64, 6)
+            r.wr(ITEM + 160 + 64, 77)
+            r.wr(addr('_7CMatrix.s_ClassInit'), 1)
+            r.slot(VT, 152, lambda: r.tracecall('matrix', r.rr(3)))
+            r.at('__as__7CMatrixRC7CMatrix', lambda: r.rr(3))
+
+            def multiply():
+                self.assertEqual(r.rr(4), ITEM + 160)
+                r.wf(r.rr(3) + 48, 3, 5, 7)
+
+            r.at('Multiply__7CMatrixRC7CMatrixT1', multiply)
+            r.at('AssetCRC__FPc', lambda: 17)
+            r.at('GetWeaponPropertiesByCRC__14CWeaponFactoryiPi', lambda: 0)
+            r.at('EvaluatePointOnPath__FifR8CVector3', lambda: r.wf(r.rr(4), 7, 10, 13))
+            r.at('AdjustAim__FR8CVector3f', lambda: r.tracecall('aim', r.rf(r.rr(3)), r.fr(1)))
+            r.at('CreateBullet__14CBulletFactoryibRC8CVector3T3f7EClsnIdfP10ISceneNode',
+                 lambda: r.tracecall('shot', r.rf(r.rr(6)), r.rr(4), r.rr(5), r.fr(1), r.fr(2)))
+            stack, slots = r.script([DATA, bits(0.25), OWNER, 42, bits(0.5), 77])
+            r.call('BIFunc_FireProjectileAtPath__FPPiPv', stack, NODE)
+            self.assertEqual(r.rd(stack), slots)
+            self.assertEqual(r.trace, [('matrix', NODE), ('aim', (4, 5, 6), 0.25),
+                                       ('shot', (3, 5, 7), 0, 1, 5, 1)])
+            return r.trace
+
+        self.check('fire_projectile_at_path', run)
+
+    def test_impact_visitor(self):
+        def run(r):
+            soldier(r)
+            r.wr(addr('g_bInMultiplayerMode'), multiplayer)
+            r.slot(VT, 168, lambda: r.wf(r.rr(4), 1, 2, 3))
+
+            def visit():
+                impact, sphere = r.rr(4), r.rr(5)
+                self.assertEqual(sphere, impact + 16)
+                r.tracecall('visit', r.rf(sphere + 12, 4), r.rf(impact + 48),
+                            r.rd(impact + 60), r.rd(impact + 64), r.rf(impact + 72, 1))
+                r.wr(impact + 68, closest)
+                return 1
+
+            r.at('VisitAllNodesInVolume__6CSceneRQ23dwit8IVisitor1Z10ISceneNodeRC7IVolumeQ210ISceneNode11EVolumeTypeb',
+                 visit)
+            r.at('DamageClosestObject__7CImpact', lambda: r.tracecall('damage', r.rd(r.rr(3) + 68)))
+            r.at('_._7CImpact', lambda: r.tracecall('destroy'))
+            args = ([OWNER] if explicit else []) + [bits(v) for v in (4, 5, 6, 7, 8, 9, 10)]
+            stack, slots = r.script(args)
+            r.call('BIFunc_' + ('Soldier_' if explicit else '') + 'CreateImpact__FPPiPv', stack, NODE)
+            self.assertEqual(r.rd(stack), slots)
+            radius = 8 if multiplayer and not explicit else 4
+            self.assertEqual(r.trace[0], ('visit', (radius, 7, 9, 11), (5, 9, 10), 21, NODE, (9999,)))
+            self.assertEqual(r.trace[1:], ([('damage', closest)] if closest else []) + [('destroy',)])
+            return r.trace
+
+        for explicit in (False, True):
+            for multiplayer, closest in [(1, 0), (0, PROP), (1, PROP)]:
+                self.check('soldier_create_impact' if explicit else 'create_impact', run)
+
+    def test_teleport_search_order(self):
+        def run(r):
+            soldier(r)
+            r.at('GetPlayer__C6CScenei', lambda: NODE)
+            r.slot(VT, 168, lambda: r.wf(r.rr(4), 4, 5, 6))
+            r.slot(VT, 192, lambda: r.wf(r.rr(4), 0, 1, 0))
+            r.slot(VT, 184, lambda: r.wf(r.rr(4), 1, 0, 0))
+            r.slot(VT, 632, lambda: r.tracecall('place', r.rf(r.rr(4))))
+            r.at('SetAttached__11CAnimObjectb', lambda: r.tracecall('attach', r.rr(4)))
+            r.at('GetCollisionDistLineToEnvironment__15CAIFilterGlobalRC8CVector3T1P15CAIFilterObjectf',
+                 lambda: r.fw(1, 10.0))
+
+            def network():
+                r.tracecall('try', r.rf(r.rr(3)))
+                return len(r.trace) == match
+
+            r.at('IsPointOnNetwork__13AIPathFindingRC8CVector3', network)
+            stack, slots = r.script([])
+            r.call('BIFunc_EmergencyTeleportToPlayer__FPPiPv', stack, NODE)
+            order = [(4, 3, 6.5), (2, 5, 6.5), (6, 5, 6.5), (4, 7, 6.5)]
+            self.assertEqual([p for _, p in r.trace[:-2]], order[:match or 4])
+            self.assertEqual(r.trace[-2:], [('attach', 0), ('place', order[match - 1] if match else (4, 5, 16))])
+            self.assertEqual(r.rd(stack), slots)
+            return r.trace
+
+        for match in (0, 1, 2, 3, 4):
+            self.check('emergency_teleport', run)
+
+    def test_ground_probe(self):
+        def run(r):
+            def cast():
+                self.assertEqual(r.rf(r.rr(4)), (1, 2, -95))
+                self.assertEqual((r.rr(5), r.fr(1)), (0, 100))
+                r.fw(1, distance)
+
+            r.at('GetCollisionDistLineToEnvironment__15CAIFilterGlobalRC8CVector3T1P15CAIFilterObjectf', cast)
+            r.wf(DATA, 1, 2, 5)
+            r.call('FixTeleportLocation__FR8CVector3', DATA)
+            self.assertEqual(r.rf(DATA), (1, 2, expected))
+            return r.rf(DATA)
+
+        for distance, expected in [(-1, 5), (4, 1.5)]:
+            self.check('fix_teleport_location', run)
+
+    def test_force_and_ejection(self):
+        def run(r):
+            soldier(r)
+            r.slot(VT, 192, lambda: r.wf(r.rr(4), 0, 4, 0))
+            r.slot(VT, 560, lambda: r.tracecall('push', r.rf(r.rr(4)), r.fr(1)))
+            r.at('sqrtf', lambda: r.fw(1, math.sqrt(r.fr(1))))
+            r.at('rand', lambda: 125)
+            r.at('MathFunRandomReal__Fff', lambda: r.fw(1, 0.625))
+            r.at('GetPlayer__C6CScenei', lambda: NODE)
+            r.wr(addr('_7CMatrix.s_ClassInit'), 1)
+            r.slot(VT, 152, lambda: r.wf(r.rr(4), 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0))
+            for kind in (4, 0, 2):
+                stack, slots = r.script([OWNER, kind, NODE, bits(7)])
+                r.call('BIFunc_ApplyForceToObject__FPPiPv', stack, NODE)
+                self.assertEqual(r.rd(stack), slots)
+            stack, slots = r.script([OWNER, bits(9), 0, 0, bits(3)])
+            r.call('BIFunc_EjectPlayerFromObject__FPPiPv', stack, NODE)
+            self.assertEqual(r.rd(stack), slots + 20)
+            self.assertEqual(len(r.trace), 3)
+            self.assertAlmostEqual(r.trace[0][1][2], 0.55)
+            self.assertEqual(r.trace[1:], [('push', (0, 1, 0.625), 7), ('push', (0, 1, 0), 3)])
+            return r.trace
+
+        self.check('apply_force', run)
+
+    def test_relative_bearings(self):
+        def run(r):
+            soldier(r)
+            r.wr(TARGET + 8, PROP)
+            r.wf(DATA + 272, 5, 6, 7)
+            r.slot(VT, 512, lambda: DATA)
+            r.slot(VT, 168, lambda: r.wf(r.rr(4), 3, 4, 5))
+            r.slot(VT, 184, lambda: r.wf(r.rr(4), 1, 0, 0))
+            r.at('GetPosition__C13TriggerObjectR8CVector3', lambda: r.wf(r.rr(4), 8, 9, 10))
+
+            def pan():
+                r.tracecall('pan', r.rf(r.rr(3)), r.rf(r.rr(4)), r.rf(r.rr(5)))
+                r.fw(1, 4)
+
+            r.at('MathFunGetPanAngleDiffNoRoll__FP8CVector3N20', pan)
+            r.at('MathFunNormalizeAngleNegativePiToPi__Ff', lambda: r.fw(1, -2.25))
+            stack, slots = r.script([OWNER, TARGET] if between else [OWNER])
+            name = 'GetRelativeBearingBetween' if between else 'GetTargetRelativeBearingFor'
+            r.call('BIFunc_' + name + '__FPPiPv', stack, 0)
+            self.assertEqual(r.rd(stack), slots)
+            self.assertEqual(r.rd(slots), bits(-2.25))
+            self.assertEqual(r.trace, [('pan', (3, 4, 5), (8, 9, 10) if between else (5, 6, 7), (1, 0, 0))])
+            return r.trace
+
+        for between in (False, True):
+            self.check('relative_bearing_between' if between else 'target_relative_bearing', run)
+
+    def test_relative_speed(self):
+        def run(r):
+            r.wr(NODE, VT)
+            r.wr(PROP, VT)
+            r.slot(VT, 288, lambda: NODE if valid else 0)
+            r.slot(VT, 160, lambda: r.wf(r.rr(3), *(first if r.rr(4) == NODE else second)))
+            r.at('GetPlayer__C6CScenei', lambda: PROP)
+            r.at('sqrtf', lambda: r.fw(1, math.sqrt(r.fr(1))))
+            r.at('printf', lambda: r.tracecall('message', r.text(r.rr(3))))
+            first, second = (4, 6, 3), (1, 2, 3)
+            stack, slots = r.script([])
+            r.call('BIFunc_GetSpeedRelativeToPlayer__FPPiPv', stack, NODE)
+            self.assertEqual(r.rd(slots), bits(5 if valid else 0))
+            self.assertEqual(bool(r.trace), not valid)
+            return r.trace
+
+        for valid in (False, True):
+            self.check('speed_relative_to_player', run)
 
     def test_move_point(self):
         def run(r):
