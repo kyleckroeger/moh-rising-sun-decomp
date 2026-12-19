@@ -558,11 +558,26 @@ its private data at `+56`, with `RenderContextBase`'s table pointer at `+12` and
 at `+236`. Table pointers follow each class's own fields. `RenderContextPrivate` defaults to
 640 by 448 and a `0x40000` FIFO. `GetEFBAsTAR` uses a seven-byte soft vertical filter.
 
-Inferred: the two base classes' destructors are the only virtuals of their tables, and each
-is both inlined into the derived destructor and present out of line, so their headers give
-inline bodies. Those headers use `#pragma interface`, and the fragments that hold the
-out-of-line copies use `#pragma implementation`. That pairing is a project arrangement, as
-for `IVolume`. The `GetEFBAsTAR` parameter names, `gDoScreenClear`'s meaning and the private
+The render-context destructor frees both volatile buffers, then releases the external
+frame buffer and FIFO using the sizes at private offsets `+60` and `+140`. The base
+destructor removes viewports from the front of the list. Each of the three base
+destructors has both an inline use and an out-of-line copy. The split headers use
+`#pragma interface` with `#pragma implementation` to control that emission.
+
+`EnableMotionBlur` creates a full- or half-size shape and reuses the TAR when switching
+sizes. The inferred amount at `+152` scales the quad's alpha by 224. `EndFrame` draws
+the previous texture only when the ready word at `+156` is set. It captures the new
+frame even during the black-frame countdown, which delays setting that word. It then
+waits on the message queue, requests token `0x8000`, submits the display copy and
+switches volatile buffers. `ReceiveToken` handles that token separately from `0x4xxx`
+visibility queries, which sum the top and bottom pixel counts into 16-bit slots.
+
+The unreferenced frame-buffer diagnostic at `0x802bc1bc` shares the retained constant
+range after the blur quad. Its label is descriptive. The isolated [frame tests](../tests/test_eagl_frame.py)
+compare original and compiled routines with GX, message handling and allocation stubbed.
+They cover the FIFO writes and state changes. Hardware timing remains untested.
+
+The `GetEFBAsTAR` parameter names, `gDoScreenClear`'s meaning and the private
 members named `unknown_*` are not established.
 
 ## CProjector

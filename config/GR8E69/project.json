@@ -3036,7 +3036,12 @@
     "eagl_rendercontext_deleteviewport.json",
     "eagl_font_texture.json",
     "eagl_font_start.json",
-    "eagl_font_draw.json"
+    "eagl_font_draw.json",
+    "eagl_rendercontext_destroy.json",
+    "eagl_rendercontext_blur.json",
+    "eagl_rendercontext_end.json",
+    "eagl_rendercontext_enableblur.json",
+    "eagl_rendercontext_receive.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",
