@@ -1,0 +1,191 @@
+{
+  "id": "DebuggerDriver",
+  "source": "src/odemuexi2/DebuggerDriver.c",
+  "category": "restored_library",
+  "compiler_family": "GC",
+  "compiler_version": "1.2.5n",
+  "compiler_flags": [
+    "-nodefaults",
+    "-proc",
+    "gekko",
+    "-align",
+    "powerpc",
+    "-enum",
+    "int",
+    "-fp",
+    "hardware",
+    "-Cpp_exceptions",
+    "off",
+    "-inline",
+    "auto",
+    "-pragma",
+    "cats off",
+    "-pragma",
+    "warn_notinlined off",
+    "-maxerrors",
+    "1",
+    "-nosyspath",
+    "-RTTI",
+    "off",
+    "-fp_contract",
+    "on",
+    "-str",
+    "reuse",
+    "-multibyte",
+    "-DVERSION=0",
+    "-DNDEBUG=1",
+    "-O4,p",
+    "-use_lmw_stmw",
+    "on",
+    "-str",
+    "reuse,pool,readonly",
+    "-common",
+    "off",
+    "-inline",
+    "deferred,auto",
+    "-char",
+    "signed"
+  ],
+  "include_dirs": [
+    "include/dolphin-sdk",
+    "include/dolphin-sdk/libc"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80262754",
+      "size": 2688,
+      "type": 1
+    },
+    {
+      "name": ".sdata",
+      "address": "0x80451718",
+      "size": 1,
+      "type": 1
+    },
+    {
+      "name": ".sbss",
+      "address": "0x804524e8",
+      "size": 21,
+      "type": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "DBGEXIImm",
+      "address": "0x80262f3c",
+      "size": 664,
+      "binding": 0
+    },
+    {
+      "name": "DBGWrite",
+      "address": "0x80262cd8",
+      "size": 220,
+      "binding": 0
+    },
+    {
+      "name": "DBGRead",
+      "address": "0x80262db4",
+      "size": 220,
+      "binding": 0
+    },
+    {
+      "name": "DBGReadStatus",
+      "address": "0x80262c2c",
+      "size": 172,
+      "binding": 0
+    },
+    {
+      "name": "DBGReadMailbox",
+      "address": "0x80262e90",
+      "size": 172,
+      "binding": 0
+    },
+    {
+      "name": "MWCallback",
+      "address": "0x80262bf0",
+      "size": 60,
+      "binding": 0
+    },
+    {
+      "name": "DBGHandler",
+      "address": "0x80262bb0",
+      "size": 64,
+      "binding": 0
+    },
+    {
+      "name": "DBClose",
+      "address": "0x80262754",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "DBOpen",
+      "address": "0x80262758",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "DBWrite",
+      "address": "0x8026275c",
+      "size": 608,
+      "binding": 1
+    },
+    {
+      "name": "DBRead",
+      "address": "0x802629bc",
+      "size": 140,
+      "binding": 1
+    },
+    {
+      "name": "DBQueryData",
+      "address": "0x80262a48",
+      "size": 156,
+      "binding": 1
+    },
+    {
+      "name": "DBInitInterrupts",
+      "address": "0x80262ae4",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "DBInitComm",
+      "address": "0x80262b38",
+      "size": 120,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "OSDisableInterrupts": "0x80257798",
+    "OSRestoreInterrupts": "0x802577c0",
+    "__OSMaskInterrupts": "0x80257b60",
+    "__OSSetInterruptHandler": "0x802577e4",
+    "__OSUnmaskInterrupts": "0x80257be8"
+  },
+  "undefined_in_discarded_code": [],
+  "discarded_functions": [
+    "CheckMailBox",
+    "DBGWriteMailbox",
+    "DBGEXISync",
+    "DBGEXIDeselect",
+    "DBGEXISelect",
+    "DBGEXIInit"
+  ],
+  "upstream": {
+    "repository": "https://github.com/zeldaret/tww",
+    "commit": "a1854d47ce5aa9d0f21c7fb5a71aaade63659693",
+    "path": "src/OdemuExi2/DebuggerDriver.c"
+  },
+  "original_file": "DebuggerDriver.c",
+  "original_file_index": 4698,
+  "local_externals": [],
+  "discarded_local_functions": [
+    "CheckMailBox",
+    "DBGWriteMailbox",
+    "DBGEXISync",
+    "DBGEXISelect"
+  ],
+  "sda_externals": []
+}

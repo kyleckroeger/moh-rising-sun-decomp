@@ -23,7 +23,6 @@
     "comparisons/box_plane_partial.json",
     "comparisons/box_visibility.json",
     "comparisons/cdb_box_ctor.json",
-    "comparisons/cdb_box_line.json",
     "comparisons/cdb_box_sphere.json",
     "comparisons/cdb_box_triangle.json",
     "comparisons/cdb_boxline_axis.json",
@@ -169,7 +168,6 @@
     "comparisons/audio_poll.json",
     "comparisons/audio_load.json",
     "comparisons/mix_path_status.json",
-    "comparisons/mix_userdata.json",
     "comparisons/sound_stream_fade.json",
     "comparisons/mix_row.json",
     "comparisons/mix_update_entry.json",
@@ -223,7 +221,6 @@
     "comparisons/sound_spktplay_create.json",
     "comparisons/sound_spktplay_start.json",
     "comparisons/sound_salloc_free.json",
-    "comparisons/sound_sdrv_master.json",
     "comparisons/sound_satospkr_table.json",
     "comparisons/mainloop_intro_play.json",
     "comparisons/toilet_find.json",
@@ -285,6 +282,14 @@
     "comparisons/scene_AnimFactoryCollision.json",
     "comparisons/scene_SceneDetectCollisions.json",
     "comparisons/ea_subtitle_parser.json",
-    "comparisons/ea_avplayer_get_chunk.json"
+    "comparisons/ea_avplayer_get_chunk.json",
+    "comparisons/ea_stream_restart.json",
+    "comparisons/ea_memalloc_align.json",
+    "comparisons/sound_path_frombuf.json",
+    "comparisons/sound_path_event.json",
+    "comparisons/sound_snddrv_init.json",
+    "comparisons/sound_sfilter_remove.json",
+    "comparisons/sound_sfir_coeffs.json",
+    "comparisons/sound_sst_parsedata.json"
   ]
 }

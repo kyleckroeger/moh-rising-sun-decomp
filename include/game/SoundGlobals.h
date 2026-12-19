@@ -9,7 +9,7 @@
 struct SNDVOICEVIEW {
     int handle;
     short channels[6];
-    char pad10[2];
+    short patchIndex;
     short field12;
     unsigned int length;
     int field18;
@@ -43,11 +43,12 @@ struct SNDVOICEVIEW {
     signed char level[1];
     short fxlevel[1];
     signed char wheel;
-    char pad65[2];
+    unsigned char volLfoLength;
+    unsigned char pitchLfoLength;
     unsigned char key;
     unsigned char lfo;
     unsigned char state;
-    char pad6a[2];
+    unsigned short timeMult;
     int* segments;
     signed char* curve;
     signed char* wheelTable;

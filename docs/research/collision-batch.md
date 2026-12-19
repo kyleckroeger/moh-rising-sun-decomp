@@ -1,5 +1,9 @@
 # Frontline-derived collision batch
 
+The [Frontline v1.0 follow-up](frontline-batch.md#existing-comparisons) later
+matched and linked the 308-byte box–line test. The measurements below record
+the initial batch.
+
 This batch maintains 16 complete function bodies covering 32,024 target code
 bytes. Three `separate` overloads are exact (360 bytes). Thirteen other functions
 cover 31,664 target bytes as registered, unlinked partial source. Similarity is

@@ -1,0 +1,46 @@
+{
+  "id": "sound_slib_calcvol",
+  "source": "src/sound/ea/slib_calcvol.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x802251e4",
+      "size": 380
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bfa98",
+      "size": 32
+    }
+  ],
+  "functions": [
+    {
+      "name": "iSNDcalcvol__Fi",
+      "address": "0x802251e4",
+      "size": 380,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "sndgs": "0x804108fc"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "slib.c",
+  "original_file_index": 3175
+}

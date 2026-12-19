@@ -51,12 +51,11 @@ extern "C" int SNDPKTPLAY_start(int index, SNDSAMPLEFORMAT* format,
     SNDIPATCHHEADER header;
     int low, high, handle;
     int cursor;
-    int channels;
+    unsigned char channels;
     int mode, i;
     int started = 0;
 
-    header.channels = format->channels;
-    channels = header.channels;
+    header.channels = channels = format->channels;
     header.modes = attr->flags;
     cursor = 0;
     player->format = *format;

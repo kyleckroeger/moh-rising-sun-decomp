@@ -1,0 +1,45 @@
+{
+  "id": "sound_snddrv_fill",
+  "source": "src/sound/ea/snddrv_fill.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8021bbb0",
+      "size": 548
+    }
+  ],
+  "functions": [
+    {
+      "name": "SNDDRV_fillbufwithpackets__FiP13SNDDRVPKTCHANP7CHANPUB",
+      "address": "0x8021bbb0",
+      "size": 548,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "snddrv": "0x80410c40",
+    "SNDPKTPLAYI_get__FiiPiT2": "0x8021f0f4",
+    "SNDI_memcpy": "0x8021ab84",
+    "DCFlushRange": "0x802545d4",
+    "SNDDRV_dmapost__FUlPvT1Uli": "0x8021b734"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "snddrv.c",
+  "original_file_index": 3064
+}

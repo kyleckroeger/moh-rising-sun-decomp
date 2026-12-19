@@ -1,0 +1,49 @@
+{
+  "id": "sound_sst_purge",
+  "source": "src/sound/ea/sst_purge.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G8",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8022075c",
+      "size": 312
+    }
+  ],
+  "functions": [
+    {
+      "name": "SNDSTRM_purge",
+      "address": "0x8022075c",
+      "size": 312,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "SNDSYS_entercritical": "0x8021f948",
+    "SNDSTRMI_getstreamptr__Fi": "0x8021fb14",
+    "SNDSYS_leavecritical": "0x8021f988",
+    "SNDPKTPLAY_stop": "0x8021f00c",
+    "STREAM_kill": "0x8020ae94",
+    "SNDMEMI_free__FPv": "0x8021b034",
+    "SNDLINKI_pop__FP11SNDLINKLIST": "0x802253ec",
+    "SNDLINKI_push__FP11SNDLINKLISTP11SNDLINKNODE": "0x80225374",
+    "memset": "0x80266778"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "sst.c",
+  "original_file_index": 3091
+}

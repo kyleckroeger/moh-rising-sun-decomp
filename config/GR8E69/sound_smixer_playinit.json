@@ -1,0 +1,45 @@
+{
+  "id": "sound_smixer_playinit",
+  "source": "src/sound/ea/smixer_playinit.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80225e9c",
+      "size": 532
+    }
+  ],
+  "functions": [
+    {
+      "name": "MIX_playinit",
+      "address": "0x80225e9c",
+      "size": 532,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "sndmix": "0x8041ec1c",
+    "SNDMEMI_allocz__Fi": "0x8021ae30",
+    "sndgs": "0x804108fc",
+    "SFILTER_add": "0x80227e6c",
+    "SFILTER_timestretchinit__FP16TIMESTRETCHSTATEPUci": "0x802275a8"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "smixer.c",
+  "original_file_index": 3186
+}

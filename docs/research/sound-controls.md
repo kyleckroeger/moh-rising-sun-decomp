@@ -1,5 +1,9 @@
 # Sound, music and stream controls
 
+The [Frontline v1.0 follow-up](frontline-batch.md#existing-comparisons) later
+matched and linked the 236-byte `_userdata_client`. The measurements below
+record the initial batch.
+
 This AI-assisted batch covers **55 functions and 7,992 original code bytes**.
 It links 41 exact functions (4,876 bytes) and measures 14 partials (3,116 bytes).
 The scope runs from the script-facing music controls to individual stream entries,

@@ -1,0 +1,55 @@
+{
+  "id": "ea_filedev_thread",
+  "source": "src/ea/filedev_thread.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G8",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8020c8bc",
+      "size": 252
+    }
+  ],
+  "functions": [
+    {
+      "name": "ReadFileThreadFunc__FPv",
+      "address": "0x8020c8bc",
+      "size": 252,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "gCurRead": "0x803ff4c0",
+    "ReadFileThreadMsgQ": "0x80409838",
+    "OSReceiveMessage": "0x80258144",
+    "PClseek": "0x801af400",
+    "PCread": "0x801af3f0",
+    "StartNonAlignedAyncRead__FP11DVDFileInfoPvll": "0x8020c6c8",
+    "AyncDVDRead__FP11DVDFileInfo": "0x8020c4e8",
+    "THREAD_yield": "0x80217ce8",
+    "DVDGetDriveStatus": "0x8023bbcc",
+    "iFILE_CommandCompleteCallback__Fi": "0x802084f8"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "filedev.cpp",
+  "original_file_index": 2880,
+  "local_externals": [
+    "StartNonAlignedAyncRead__FP11DVDFileInfoPvll",
+    "AyncDVDRead__FP11DVDFileInfo"
+  ],
+  "sda_externals": []
+}

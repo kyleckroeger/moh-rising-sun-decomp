@@ -1,0 +1,21 @@
+DebuggerDriver.c is adapted from the community reconstruction of the
+OdemuExi2 debugger library by contributors to The Wind Waker decompilation.
+
+  https://github.com/zeldaret/tww
+  a1854d47ce5aa9d0f21c7fb5a71aaade63659693
+  src/OdemuExi2/DebuggerDriver.c
+
+The immediate reference was the Medal of Honor Frontline decompilation.
+
+  https://github.com/kyleckroeger/moh-frontline-decomp
+  0c72cd69ec2edfdf286e1ebfe90cb466daaca801
+  src/tww/OdemuExi2/DebuggerDriver.c
+
+Credit belongs to those projects' contributors and the original Nintendo
+and Metrowerks authors. The upstream CC0 1.0 text is in LICENSE.tww.
+The original game, SDK and proprietary tools remain third-party material.
+See docs/Licensing.md for the project's licensing boundaries.
+
+The AI-assisted Rising Sun adaptation uses this project's OS and hardware
+register headers and declares the callback type locally. The unit manifest
+records the GameCube compiler profile, source ranges and target bindings.

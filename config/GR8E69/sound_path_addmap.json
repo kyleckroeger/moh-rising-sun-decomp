@@ -1,0 +1,43 @@
+{
+  "id": "sound_path_addmap",
+  "source": "src/sound/ea/path_addmap.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80037624",
+      "size": 520
+    }
+  ],
+  "functions": [
+    {
+      "name": "PATH_addmapfile",
+      "address": "0x80037624",
+      "size": 520,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "inited": "0x802c1688",
+    "PATHI_init": "0x800356a0",
+    "pfactive": "0x802c168c",
+    "pfstates": "0x802edd00",
+    "PATHI_switchvoice": "0x800357a4",
+    "pfstate": "0x802c1680"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

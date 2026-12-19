@@ -1,0 +1,48 @@
+{
+  "id": "sound_stpparse",
+  "source": "src/sound/ea/stpparse.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80222044",
+      "size": 1692
+    },
+    {
+      "name": ".data",
+      "address": "0x802d54c0",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "SNDI_parsetimbre__FPPvP15SNDIPATCHHEADER",
+      "address": "0x80222044",
+      "size": 1692,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "memset": "0x80266778",
+    "SNDI_gettag__FP10SNDTAGINFO": "0x80224ef0",
+    "sndgs": "0x804108fc"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "stpparse.c",
+  "original_file_index": 3134
+}

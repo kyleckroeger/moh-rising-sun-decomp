@@ -436,10 +436,10 @@ file evidence. Its units use the game's flags, without `-fno-strength-reduce`: l
 `PATHI_gettrackptr`'s walk by 540 bytes. `pfstates` holds four 540-byte project states; each
 has a 24-entry track pointer table at `+444` and 16 queued 24-byte events at `+60`. A handle's
 top nibble selects projects, the next nibble songs and the low 24 bits tracks. Member names are
-inferred. Not reconstructed here: `PATHI_sortprojects` (the struct-swap loop's address computations
-are hoisted differently), `PATHI_eventstart` and `PATH_addmapfile` (their structure is right but
-their registers are allocated differently), and `PATH_createtrackfrombuf` and `PATH_event` (drafts
-that have not reached a match).
+inferred. The [Frontline runtime follow-up](research/frontline-runtime.md)
+links `PATH_addmapfile` and registers complete partials for
+`PATH_createtrackfrombuf` and `PATH_event`. The `PATHI_sortprojects` struct
+swap and `PATHI_eventstart` still have unresolved compiler differences.
 
 The MicroTalk unpackers (`supmutf.c`, `supmutlf.c`, `supmutpf.c`) drive `Snd::CMTBLKDecf`, a 3,432-byte
 decoder. A state record has its decoder at `+40` (`supmutf.c`), `+28` (`supmutlf.c`) or `+52` (`supmutpf.c`);
@@ -549,10 +549,12 @@ initialization specifies one through four outputs.
 | --- | ---: | ---: | --- |
 | `SNDI_equalpower` | 232 | 0 | Exact, unlinked. It shares a 32-byte constant section with the table generator. |
 | `SNDI_precalcaztospkrvol` | 1,044 | 8 | Two independent instructions change order before the azimuth loop. |
-| `SNDDRV_getmastervoice` | 48 | 3 | Address addition and destination register. |
 | `SNDVOICEI_free` | 416 | 37 | Direct tick load in one branch shortens the routine by four bytes. |
 | `SNDPKTPLAY_create` | 244 | 84 | The compiler retains the player-table base across calls. The generated function is 232 bytes. |
-| `SNDPKTPLAY_start` | 792 | 19 | Channel-count setup and voice-index registers. |
+| `SNDPKTPLAY_start` | 792 | 9 | Voice-index registers. |
+
+The [Frontline follow-up](research/frontline-batch.md) also matched and linked
+all 48 bytes of `SNDDRV_getmastervoice`.
 
 The [shared forward copy](../include/game/RealCopy.h) uses byte, halfword
 or word loads according to relative alignment. The two entry points have

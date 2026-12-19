@@ -1,14 +1,8 @@
 {
-  "id": "compare_sound_sdrv_master",
+  "id": "sound_sdrv_master",
   "source": "src/sound/ea/sdrv_master.cpp",
   "category": "reconstructed_game",
-  "profile_from": "sound_sdrv_samplechan.json",
-  "evidence": "docs/Sound.md#voice-allocation-and-packet-playback",
   "strip_unused": false,
-  "comparison_functions": [
-    "SNDDRV_getmastervoice__Fi"
-  ],
-  "context_units": [],
   "sections": [
     {
       "name": ".text",
@@ -30,5 +24,18 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "snddrv.c",
-  "original_file_index": 3064
+  "original_file_index": 3064,
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "compiler_version": "3.8.1",
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ]
 }
