@@ -13,11 +13,12 @@ struct CDBVector {
 
 // A triangle: vertex pointers, then surface and flag words read for the pass-through test.
 struct CDBTri {
-    const CDBVector *vertex[3];
+    CDBVector *vertex[3];
     short flags;
     unsigned short surface;
 };
 
+struct CDBMaterial;
 class CDB;
 
 class CSurfaceType {
@@ -71,13 +72,16 @@ struct CDBTriGroup {
 // names are descriptive.
 class CDB {
   public:
-    unsigned char unknown_00[28];
+    unsigned char unknown_00[20];
+    int groupCount, leafCount;
     int branchCount;
     int surfaceTypeCount;
-    unsigned char unknown_24[8];
+    CDBTri *triangles;
+    CDBTriGroup *groups;
     CDBLeafNode *leafRoot;
     CDBBranchNode *branchRoot;
-    const void *surfaceTypes;
+    CDBMaterial *surfaceTypes;
+    CDBBox bounds;
 };
 
 template <class T>

@@ -100,12 +100,7 @@ class CPropertyAnimLight : public CLight {
     int GetPropertyID();
 };
 
-class CInstancedAnimLight : public CPropertyAnimLight {
-  public:
-    CInstancedAnimLight(MOH_animatedLight_Struct *);
-    void Destroy();
-};
-
+class CInstancedAnimLight;
 // A 20-byte free-list pool with the same shape as g_particleSystemList: storage,
 // used head, free head, capacity and count. Names are descriptive.
 struct AnimLightPool {

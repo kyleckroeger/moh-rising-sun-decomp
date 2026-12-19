@@ -2,11 +2,12 @@
 #define GAME_CAMERA_H
 #pragma interface
 // AI-assisted scoped reconstruction from GR8E69; see docs/Camera.md.
-// Field names are descriptive. This view ends at +0x2b0, not the full allocation.
+// Field names are descriptive. This view ends at +0x2b4, not the full allocation.
 // Unknown storage may belong to this class or its bases; never instantiate it.
 #include "CMatrix.h"
 #include "Frustum.h"
 #include "SceneNode.h"
+struct BSObject;
 class CCamera : public IMovingSceneNode {
 public:
     // The observed IObserver prefix occupies the first 0x18 bytes.
@@ -31,6 +32,8 @@ public:
     int field_160; // Both projection setters write 1; broader meaning unproven.
     unsigned char unknown164[12];
     CFrustum frustum;
+    BSObject *script; // +0x2b0
+    virtual ~CCamera();
     static void InitClass();
     static void ShutdownClass();
     void AttemptUpdate(float);
@@ -65,7 +68,7 @@ public:
     void UpdateWorldToCamera();
     void UpdateWorldToClip();
 };
-typedef char CCameraPrefixSizeCheck[sizeof(CCamera) == 0x2b0 ? 1 : -1];
+typedef char CCameraPrefixSizeCheck[sizeof(CCamera) == 0x2b4 ? 1 : -1];
 // Original storage (0x2c0 bytes); this declaration does not allocate it.
 extern CCamera g_camera;
 #endif

@@ -24,6 +24,7 @@ class CCompartment : public ISceneNode {
     void InitCDB(int, char *, CDB *);
     static void GlobalReset();
     void DrawShadows(CDrawContext &);
+    virtual int IsVisible(CDrawContext &) const;
     void HandleExplosion(const CExplosion &);
     static CCompartment *GetShared();
     static void LoadShared();

@@ -5,8 +5,12 @@
 class IDestructible {
   public:
     virtual void MarkForDestruction(int);
-    virtual ~IDestructible() {}
+    virtual ~IDestructible();
     virtual void Destroy();
 };
+
+#ifndef DESTRUCTIBLE_IMPLEMENTATION
+inline IDestructible::~IDestructible() {}
+#endif
 
 #endif

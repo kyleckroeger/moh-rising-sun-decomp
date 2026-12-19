@@ -304,7 +304,7 @@ sets the thread frame and top to two words above the interpreter top, then write
 context, sender, target and native-object arguments into four successive slots.
 The thread top advances to the fourth slot. The handler's code word selects a
 code-base entry with its high byte and a word offset with its low 24 bits, as in
-the accepted opcode handlers. `BSExecuteThread` itself remains original context.
+the accepted opcode handlers. The [thread dispatch loop](research/frontline-mid.md) also verifies.
 
 The group filters call the original `TriggerObject::GetList("Group")`. Their
 accesses establish a signed count followed by a variable tail of signed 32-bit
@@ -1105,7 +1105,7 @@ angles by degrees-per-frame in radians.
 
 ### Alarm registry
 
-Five additional functions in `alarm.cpp` match across 1,996 bytes. The 36-byte
+Six additional functions in `alarm.cpp` match across 2,328 bytes. The 36-byte
 `g_alarms` list uses 16-byte nodes holding a scene node and its current occupant's
 script object. These field names are inferred. Registration reserves 15 nodes
 on first use. Unregistration sends event 233 to the occupant before removing
@@ -1117,9 +1117,9 @@ Equal distances favor the first entry. The code retains the unordered floating
 point comparison from the target. The closest query returns a script object
 or zero, while the availability query returns 1 or 0.
 
-`BIFunc_SetAlarmOccupy` is a registered partial. Its native build uses one
-fewer instruction to get the two stack arguments (328 of 332 bytes). The
-original remains linked. The isolated PowerPC cases in
+[`BIFunc_SetAlarmOccupy`](research/frontline-retune.md) matches all 332 bytes.
+Reading the alarm and occupancy flag separately from the stack reproduces the
+two argument loads and their address calculation. The isolated PowerPC cases in
 `tests/test_alarms_and_messages.py` check claim, release, missing alarm,
 occupied and tied selections, the cutoff and the removal notification.
 
@@ -1135,7 +1135,7 @@ acceptance:
 complete generated-data verification through the literal placement described
 [below](#sound-playback-path-flags-and-location-damage).
 
-Four earlier near-matches are now [maintained partial source](#maintained-partial-built-ins).
+Three earlier near-matches remain [maintained partial source](#maintained-partial-built-ins).
 The [Frontline script adaptations](research/frontline-scripts.md) add exact
 `SetBlinkState` and `MechFollowPath` source and a maintained `AddPlayerAmmo`
 partial. `TeleportToPlayerByNavPoint`, `CanMeleeTarget`, `SetDefaultFogParams`,
@@ -1233,24 +1233,25 @@ math and sound calls use stubs. These tests do not boot the game.
 
 ## Maintained partial built-ins
 
-Four wrappers from the earlier PR #31 follow-up are now registered comparisons
-using the accepted ProDG 3.8.1 built-in profile. The exact totals above exclude
-their 1,428 target bytes. All four remain partial and earn similarity only.
+Three wrappers from the earlier PR #31 follow-up remain registered comparisons
+using the accepted ProDG 3.8.1 built-in profile. Their 1,080 target bytes
+earn similarity only.
 
 | Built-in (`BIFunc_` omitted) | Target bytes | Compiled bytes | Objdiff similarity |
 | --- | ---: | ---: | ---: |
 | `Soldier_GetObjInfo` | 312 | 312 | 99.81% |
-| `SetExpression` | 348 | 348 | 82.43% |
 | `IsAliasSoundLooping` | 236 | 236 | 94.58% |
 | `PlayVibrationEvent` | 532 | 484 | 90.90% |
 
 `Soldier_GetObjInfo` resolves the explicit soldier script object's node and uses
 the same query helper and integer/float return protocol as the accepted
 `GetObjInfo` wrapper. Its input and output storage remain scoped runtime views.
-`SetExpression` updates the existing eight-field facial-expression state: a
-pending expression causes immediate replacement; an empty current expression
-starts a blend; a differing current expression queues a transition. Identical
-current/requested expressions leave the state unchanged. The wrapper returns -1.
+
+[`SetExpression`](research/frontline-retune.md) now matches all 348 bytes and the
+eight-byte pool at `0x802a5dac`. It updates the existing facial-expression state.
+A pending expression causes immediate replacement. An empty current expression
+starts a blend. Otherwise a different expression queues a transition and a
+repeated expression leaves the state unchanged. The wrapper returns -1.
 
 `IsAliasSoundLooping` returns zero for a zero alias or the CRC of `none`; otherwise
 it constructs a bank entry, performs the lookup, reads its looping word and
@@ -1265,10 +1266,10 @@ body and retain the existing playback object.
 the current script node's player index when available, otherwise the closest
 player to that node's position. It forwards the effect, flags, strength and
 duration without adding validation. Its separate four-byte pool at `0x802a5ecc`
-does not overlap the accepted path-scale storage. The other two wrappers verify
-their complete four/eight-byte pools at `0x802a5a54` and `0x802a5dac`.
+does not overlap the accepted path-scale storage. The soldier query verifies
+its complete four-byte pool at `0x802a5a54`.
 
-Argument/output scheduling, expression-store ordering and vibration temporaries
+Argument/output scheduling and vibration temporaries
 remain unmatched. [Batch verification](research/shortlist-partials.md) records
 isolated original/native checks for these paths; external callees are stubbed
 and the game has not been tested.
@@ -2043,8 +2044,9 @@ valid-result precondition and error-status behavior are preserved.
 Shutdown caches each next link before calling `BSFileDeleteClass`, then clears the
 global list head and returns zero. The deletion function itself is an empty stub
 in this target. Consequently, this shutdown path does not individually free or
-clear class storage. The larger `BSFileReadClass` parser and `BSExecuteThread`
-dispatch loop remain original context and receive no credit in this batch.
+clear class storage. The larger `BSFileReadClass` parser remains original
+context. The [thread dispatch follow-up](research/frontline-mid.md) covers
+`BSExecuteThread` separately.
 
 Isolated PowerPC fixtures execute all eight production-linked functions. They
 cover one and multiple message nodes, arena sentinels and offsets, all 33 dispatch

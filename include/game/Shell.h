@@ -14,6 +14,7 @@ struct CInputEvent {
 // A controller's state: its pad port, input state at +2 and event table at +0x60.
 class CGcDevice {
   public:
+    CGcDevice() : port(-1), field8dc(0.0f), field8e0(0.0f), field8e4(0), field8e8(0.0f) {}
     void Reset();
     void Update();
     void SetActuatorFX(unsigned char, unsigned char, float, float);
@@ -23,7 +24,11 @@ class CGcDevice {
     const CInputEvent *GetEventTable() const;
 
     signed char port;
-    unsigned char unknown01[0x8ec - 1];
+    unsigned char unknown01[0x8dc - 1];
+    float field8dc;
+    float field8e0;
+    int field8e4;
+    float field8e8;
 
     static unsigned char MAX_NUM_PORTS;
 };

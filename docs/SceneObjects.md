@@ -232,8 +232,9 @@ the array's relation to that view's `+0x40` fields are not settled here.
 above an owner it then follows each update. Its table is original; field names are descriptive.
 `CCheckedMatrix` in `HearingVolume.h` is a project name: the original `CMatrix` default constructor
 checks that the class is initialized, which the shared header writes out at each local, and a
-member needs the check to run in member order. `HandleBulletCollision`, `PlayBulletWhizBys` and
-the destructor are not reconstructed; the destructor differs only in `r10` and `r11`.
+member needs the check to run in member order. The [destructor](research/frontline-review.md) and
+[`PlayBulletWhizBys`](research/frontline-mid.md) now verify. `HandleBulletCollision`
+remains original context.
 
 ## Soldier fire and equipment
 

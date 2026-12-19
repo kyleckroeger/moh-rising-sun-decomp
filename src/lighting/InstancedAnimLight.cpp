@@ -1,4 +1,4 @@
-#include "Light.h"
+#include "InstancedAnimLight.h"
 // Original light.cpp storage remains external context.
 extern CAnimLightManager g_AnimLightManager;
 CInstancedAnimLight::CInstancedAnimLight(MOH_animatedLight_Struct *light) : CPropertyAnimLight(light) {}

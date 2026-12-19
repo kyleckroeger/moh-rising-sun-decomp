@@ -32,9 +32,8 @@ also use this representation and pass complete comparisons.
 
 `#pragma interface` preserves the SN/GCC boundary between inline operations and
 external class/vtable definitions. The empty `IDestructible` destructor is inline
-for the verified subject destructor. Its separate 52-byte out-of-line body and
-compiler-emitted vtable remain unaccepted context. No generated vtable is dropped
-from an accepted object. The source fragments are not recovered historical
+for the verified subject destructor. The separate [52-byte out-of-line body](research/frontline-review.md)
+also verifies, with the original table as an external dependency. The source fragments are not recovered historical
 translation-unit boundaries.
 
 The [script/game-object bridge](Script.md#script-game-object-bridge) now reuses this

@@ -1,0 +1,53 @@
+{
+  "id": "weapon_factory_init",
+  "source": "src/weapons/WeaponFactoryInit.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/stlport-runtime",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8014ee3c",
+      "size": 148
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a8f6c",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "Init__14CWeaponFactory",
+      "address": "0x8014ee3c",
+      "size": 148,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "LoadWeaponParameters__14CWeaponFactory": "0x8014f4bc",
+    "LoadWeaponGUISprites__14CWeaponFactory": "0x8014f738",
+    "LoadWeaponObjects__14CWeaponFactory": "0x8014f87c",
+    "Init__18CGameObjectFactoryiif": "0x800ca3b0",
+    "AllocateStaticObject__20CStaticObjectFactoryiiP10PickupInfo": "0x800cc91c",
+    "g_pStaticObjectMuzzleFlashNPC": "0x802c4d68",
+    "g_pStaticObjectMuzzleFlashPlayer": "0x802c4d6c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "weaponfactory.cpp",
+  "original_file_index": 1364
+}

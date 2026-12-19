@@ -34,10 +34,10 @@ class SourceVerification(unittest.TestCase):
         for unit in self.units:
             verify_unit(self.original, Elf32(self.linked(unit['id'])), unit)
         result = progress(self.original, self.units, self.project)
-        self.assertEqual(result['matching_code_bytes'], 1652104)
+        self.assertEqual(result['matching_code_bytes'], 1659364)
         self.assertEqual(result['total_executable_code_bytes'], 2492032)
         self.assertGreaterEqual(result['percent'], 25)
-        self.assertEqual(result['categories']['reconstructed_game'], 1247384)
+        self.assertEqual(result['categories']['reconstructed_game'], 1254644)
         self.assertEqual(result['categories']['restored_library'], 404720)
 
     def test_private_ppp_entry_point_requires_its_function_symbol(self):
@@ -176,8 +176,19 @@ class SourceVerification(unittest.TestCase):
                     elif mutation == 'size':
                         struct.pack_into('>I', damaged, offset + 8, unit['functions'][0]['size'] - 4)
                     elif mutation == 'extra_body':
-                        other_name = (unit['discarded_functions'][0] if unit['discarded_functions']
-                                      else unit['functions'][1]['name'])
+                        if unit['discarded_functions']:
+                            other_name = unit['discarded_functions'][0]
+                        elif len(unit['functions']) > 1:
+                            other_name = unit['functions'][1]['name']
+                        else:
+                            # A lone destructor has no other body to move. Reuse the file
+                            # symbol's slot to define a second function with its own name.
+                            other_name = next(s['name'] for s in Elf32(obj).symbols() if s['type'] == 4)
+                            other = self.symbol_offset(damaged, other_name)
+                            damaged[other + 4:other + 16] = damaged[offset + 4:offset + 16]
+                            with self.assertRaisesRegex(ValueError, 'Unexpected compiler function set'):
+                                validate_object(Elf32(damaged), candidate)
+                            continue
                         other = self.symbol_offset(damaged, other_name)
                         damaged[other + 14:other + 16] = damaged[offset + 14:offset + 16]
                     elif mutation == 'class':

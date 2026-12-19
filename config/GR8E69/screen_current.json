@@ -1,0 +1,53 @@
+{
+  "id": "screen_current",
+  "source": "src/game/screen_current.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8005b96c",
+      "size": 188
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80299588",
+      "size": 32
+    }
+  ],
+  "functions": [
+    {
+      "name": "SetCurrent__7CScreen",
+      "address": "0x8005b96c",
+      "size": 188,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_7CScreen.m_spScreen": "0x802c1b7c",
+    "_7CScreen.m_sWidth": "0x80452574",
+    "_7CScreen.m_sHeight": "0x80452578",
+    "_7CScreen.m_sWidthScale": "0x8045257c",
+    "_7CScreen.m_sHeightScale": "0x80452580",
+    "g_prevScreen": "0x802c1b58"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Screen.cpp",
+  "original_file_index": 396,
+  "local_externals": [
+    "g_prevScreen"
+  ]
+}

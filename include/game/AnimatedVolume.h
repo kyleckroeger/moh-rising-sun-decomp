@@ -39,11 +39,12 @@ class CAnimatedVolume : public CVolSphere {
     void *operator new(unsigned int) { return AllocateAnimatedVolume(); }
     void operator delete(void *p) { FreeAnimatedVolume(p); }
     void Set(EALA::Character::CollisionData *);
+    void TransformSubVols(const CMatrix *, unsigned int, const CMatrix &);
     int collisionFlag;
     EALA::Character::CollisionData *data;
     CVolCapsule *subVolumes;
     int unknown_2c;
-    int unknown_30;
+    class CAnimObject *unknown_30; // Owner of the skeleton and the near-miss callback.
 };
 
 #endif

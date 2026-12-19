@@ -35,6 +35,7 @@ class MeshParticleSystem;
 class IParticleSystem : public IMovingSceneNode {
   public:
     IParticleSystem();
+    virtual ~IParticleSystem();
     virtual void Init(CParticleDef *);
     virtual void Reload();
     virtual void DeActivate();

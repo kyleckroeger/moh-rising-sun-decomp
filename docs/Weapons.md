@@ -50,10 +50,11 @@ hides the weapon, the transforms, the weapon and the muzzle flash. `Draw` runs o
 player's own view, honours the delay in `+0x3b0`, complains if the object at `+0x2d8` is null
 and queues `DrawWeapon` in bin 11 with the matrix at `+0xd0` bound. Field names are descriptive.
 `CWeaponFactory::DestroyWeapon` calls `Shutdown` and then `MarkForDestruction(1)`.
-`CWeaponFactory::Init` differs from its original by the scheduling of three argument
-registers around the factory's `Init` call and remains original context.
-`CPlayerWeaponObject::Shoot` matches but stays context: its double and float literals start
-an 8-byte aligned `.rodata` section that ngcas pads past the string the next function owns.
+[`CWeaponFactory::Init`](research/frontline-review.md) verifies with the integer
+return type of `CGameObjectFactory::Init`, consistent with the factory definition.
+[`CPlayerWeaponObject::Shoot`](research/frontline-schedules.md) verifies with the
+eight-byte conversion constant and four-byte default value placed separately.
+The adjacent string stays with its original owner.
 
 `CWeaponFactory::CreateWeapon` and `CreateWeaponByCRC` inline the object factory's allocator; its
 warning text names it `CGameObjectFactory::AllocateGameObject`. The allocator walks a pool of

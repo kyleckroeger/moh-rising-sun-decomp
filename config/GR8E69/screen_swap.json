@@ -1,0 +1,58 @@
+{
+  "id": "screen_swap",
+  "source": "src/game/screen_swap.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8005ba28",
+      "size": 140
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802995a8",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "Flip__7CScreen",
+      "address": "0x8005ba28",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "Wait__7CScreen",
+      "address": "0x8005ba3c",
+      "size": 120,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_bSwap": "0x802c1b60",
+    "_7CScreen.m_sFrameNum": "0x802c1b80",
+    "g_WaitFrameNum": "0x802c1b5c",
+    "Update__6CFaderf": "0x800682b0"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Screen.cpp",
+  "original_file_index": 396,
+  "local_externals": [
+    "g_bSwap",
+    "g_WaitFrameNum"
+  ]
+}

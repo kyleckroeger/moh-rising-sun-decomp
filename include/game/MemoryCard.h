@@ -1,5 +1,6 @@
 #ifndef GAME_MEMORYCARD_H
 #define GAME_MEMORYCARD_H
+#pragma interface
 // A scoped view of the memory card class. Class, method and global names come from the symbol
 // table. Pure-virtual slot names follow the corresponding CMemoryCardGC overrides.
 // DoIssueTRCScan and DoCheckTRCScan retain the older descriptive names for slots 11/12.
