@@ -1,7 +1,6 @@
 // AI-assisted reconstruction from GR8E69. See docs/research/sound-controls.md.
 #include "SoundControls.h"
 
-#ifdef DECOMP_COMPARE
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" char *strcpy(char *, const char *);
 
@@ -14,11 +13,12 @@ void LoadOneShotSound(int id, int level, int variant) {
         g_OneShotBankPendingID = id;
     } else {
         UnLoadOneShotSound();
+        void *buffer = g_OneShotStreamBuf;
+        void *(*callback)(int) = OneShotMalloc;
         g_OneShotBankHandle = g_SoundMan.GetBankManager().LoadAsyncSoundBank(
-            id, name, g_OneShotStreamBuf, sizeof(g_OneShotStreamBuf), OneShotMalloc);
+            id, name, buffer, sizeof(g_OneShotStreamBuf), callback);
         g_OneShotLoadState = 1;
         g_OneShotBankID = id;
         g_OneShotMemOffset = 0;
     }
 }
-#endif

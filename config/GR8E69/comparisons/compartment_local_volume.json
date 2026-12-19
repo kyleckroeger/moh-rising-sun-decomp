@@ -1,0 +1,32 @@
+{
+  "id": "compare_compartment_local_volume",
+  "source": "src/geometry/compartment_local_volume.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80072954",
+      "size": 44
+    }
+  ],
+  "functions": [
+    {
+      "name": "GetLocalBoundingVolume__C12CCompartmentQ210ISceneNode11EVolumeType",
+      "address": "0x80072954",
+      "size": 44,
+      "binding": 1
+    }
+  ],
+  "externals": {},
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "compartment.cpp",
+  "original_file_index": 517,
+  "comparison_functions": [
+    "GetLocalBoundingVolume__C12CCompartmentQ210ISceneNode11EVolumeType"
+  ],
+  "context_units": [],
+  "evidence": "docs/research/frontline-schedules.md",
+  "profile_from": "compartment_world_volume.json"
+}

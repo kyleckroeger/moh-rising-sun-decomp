@@ -7,6 +7,10 @@
 #include "Bullet.h"
 #include "Objectives.h"
 #include "SoundPlaybackInit.h"
+#include "CameraShake.h"
+#include "GameSettings.h"
+#include <stdio.h>
+#include <string.h>
 
 static inline float Height(const CVector3 &p) { return p.z; }
 
@@ -270,4 +274,87 @@ int GetMPWeaponPrompt(EScriptBulletType type) {
     case 25: return 1068;
     }
     return -1;
+}
+
+// Codex-assisted adaptation from Frontline src/game/bsbifunc.cpp (CC0).
+// See docs/research/frontline-scripts.md for GR8E69 differences.
+
+extern int g_bInMultiplayerMode;
+extern int g_bTeamDM;
+
+void BIFunc_UpdateFragCount(int **stack, void *) {
+    int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
+    BSObject *attackerObject = (BSObject *)*(*stack - (count - 1));
+    EScriptBulletType bullet = (EScriptBulletType)*(*stack - (count - 2));
+    if (g_bInMultiplayerMode) {
+        if (!attackerObject)
+            attackerObject = g_pBSObject;
+        int team = 0;
+        IMovingSceneNode *attacker = attackerObject->gameObject->GetSceneNode()->AsMovingNode();
+        IMovingSceneNode *victim = g_pBSObject->gameObject->GetSceneNode()->AsMovingNode();
+        g_GameSettings.Add_MPPlayerKilled(attacker, victim);
+        char attackerName[40] = "";
+        char victimName[40] = "";
+        if (attacker->AsHierObject())
+            strcpy(attackerName, "Tank");
+        else {
+            team = attacker->GetTeam();
+            strcpy(attackerName, attacker->GetName());
+        }
+        int victimTeam = victim->GetTeam();
+        strcpy(victimName, victim->GetName());
+        int weapon = GetMPWeaponPrompt(bullet);
+        char text[128];
+        if (g_bTeamDM && team == victimTeam) {
+            if (victim == attacker)
+                goto selfKill;
+            if (attacker->AsPlayerObject()) {
+                sprintf(text, "%s%s", g_pPopUpMessageHandler->tables[0].GetString(1069),
+                        victimName);
+                appendMessageToPrompt(text, attacker->AsPlayerObject()->viewWord);
+                displayPromptBuffer(attacker->AsPlayerObject()->promptSlot, -1.0f);
+            }
+            if (victim->AsPlayerObject()) {
+                if (weapon >= 0) {
+                    const char *prefix = g_pPopUpMessageHandler->tables[0].GetString(1070);
+                    const char *separator = g_pPopUpMessageHandler->tables[0].GetString(1071);
+                    sprintf(text, "%s%s%s%s", prefix, attackerName, separator,
+                            g_pPopUpMessageHandler->tables[0].GetString(weapon));
+                } else {
+                    const char *prefix = g_pPopUpMessageHandler->tables[0].GetString(1070);
+                    sprintf(text, "%s%s", prefix, attackerName);
+                }
+                appendMessageToPrompt(text, victim->AsPlayerObject()->viewWord);
+                displayPromptBuffer(victim->AsPlayerObject()->promptSlot, -1.0f);
+            }
+        } else if (victim != attacker) {
+            if (attacker->AsPlayerObject()) {
+                sprintf(text, "%s%s", g_pPopUpMessageHandler->tables[0].GetString(1065),
+                        victimName);
+                appendMessageToPrompt(text, attacker->AsPlayerObject()->viewWord);
+                displayPromptBuffer(attacker->AsPlayerObject()->promptSlot, -1.0f);
+            }
+            if (victim->AsPlayerObject()) {
+                if (weapon >= 0) {
+                    const char *prefix = g_pPopUpMessageHandler->tables[0].GetString(1066);
+                    const char *separator = g_pPopUpMessageHandler->tables[0].GetString(1067);
+                    sprintf(text, "%s%s%s%s", prefix, attackerName, separator,
+                            g_pPopUpMessageHandler->tables[0].GetString(weapon));
+                } else {
+                    const char *prefix = g_pPopUpMessageHandler->tables[0].GetString(1066);
+                    sprintf(text, "%s%s", prefix, attackerName);
+                }
+                appendMessageToPrompt(text, victim->AsPlayerObject()->viewWord);
+                displayPromptBuffer(victim->AsPlayerObject()->promptSlot, -1.0f);
+            }
+        } else {
+selfKill:
+            if (attacker->AsPlayerObject()) {
+                const char *msg = g_pPopUpMessageHandler->tables[0].GetString(1072);
+                appendMessageToPrompt(msg, attacker->AsPlayerObject()->viewWord);
+                displayPromptBuffer(attacker->AsPlayerObject()->promptSlot, -1.0f);
+            }
+        }
+    }
+    *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].stackAdjustment;
 }

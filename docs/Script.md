@@ -6,6 +6,9 @@ bodies were independently reconstructed from the pinned GameCube GR8E69 executab
 with Codex assistance. No PS2 source, offsets or file layout were assumed to apply
 without checking the GameCube instructions and symbols.
 
+The [schedule and gameplay follow-up](research/frontline-schedules.md) records
+the 15 scheduler functions and links to the later script and player batches.
+
 ## Accepted scope
 
 The accepted fragments in `src/script/` include all **33 opcode handlers**
@@ -1133,10 +1136,11 @@ complete generated-data verification through the literal placement described
 [below](#sound-playback-path-flags-and-location-damage).
 
 Four earlier near-matches are now [maintained partial source](#maintained-partial-built-ins).
-`AddPlayerAmmo`, `TeleportToPlayerByNavPoint`, `CanMeleeTarget`, `SetBlinkState`,
-`SetDefaultFogParams`, `GetSpeedRelativeToPlayer`, `MoveFromObjToObj` and
-`MechFollowPath` still have no registered source. All these bodies remain original
-context in the verified image.
+The [Frontline script adaptations](research/frontline-scripts.md) add exact
+`SetBlinkState` and `MechFollowPath` source and a maintained `AddPlayerAmmo`
+partial. `TeleportToPlayerByNavPoint`, `CanMeleeTarget`, `SetDefaultFogParams`,
+`GetSpeedRelativeToPlayer` and `MoveFromObjToObj` still have no registered
+source.
 
 ## Scheduled checks and gameplay messages
 

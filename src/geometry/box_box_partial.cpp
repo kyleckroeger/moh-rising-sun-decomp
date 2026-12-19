@@ -1,4 +1,5 @@
 // AI-assisted adaptation of CC0 Frontline source/research, checked against GR8E69.
+// The 15-axis dispatch follows the Frontline v1.0 switch.
 // Provenance, target changes and validation: docs/research/collision-batch.md.
 
 #include "Box.h"
@@ -8,16 +9,13 @@
 enum EAxis { AxisUnknown = 0 };
 extern bool BoxBoxTest(float, float, EAxis, float &, float &, EAxis &);
 static inline float Sign(float x) {
-    union {
-        float f;
-        unsigned int u;
-    } v;
-    v.f = x;
-    if (v.u & 0x7f800000)
-        v.u = (v.u & 0x80000000) | 0x3f800000;
+    unsigned int u = *(unsigned int *)&x;
+    if (u & 0x7f800000)
+        u = (u & 0x80000000) | 0x3f800000;
     else
-        v.u = 0;
-    return v.f;
+        u = 0;
+    x = *(float *)&u;
+    return x;
 }
 static inline void BoxTransform(const CVolBox &box, CVector3 &out, const CVector3 &point) {
     out.x = ((point.x * box.axisX.x + point.y * box.axisY.x) + point.z * box.axisZ.x) + box.center.x;
@@ -136,43 +134,58 @@ EClsnState CVolBox::TestCollision(const CVolBox &other, CCollision &collision, b
             collision.result = code;
         if (code == 2) {
             contact.separation = depth;
-            if (axis == 1) {
+            switch (axis) {
+            case AxisUnknown:
+                break;
+            case 1: {
                 CollisionScale(contact.normal, a0, sign);
                 p.x = other.halfSize[0] * (-sign * Sign(R00));
                 p.y = other.halfSize[1] * (-sign * Sign(R01));
                 p.z = other.halfSize[2] * (-sign * Sign(R02));
                 BoxTransform(other, contact.position, p);
-            } else if (axis == 2) {
+                break;
+            }
+            case 2: {
                 CollisionScale(contact.normal, a1, sign);
                 p.x = other.halfSize[0] * (-sign * Sign(R10));
                 p.y = other.halfSize[1] * (-sign * Sign(R11));
                 p.z = other.halfSize[2] * (-sign * Sign(R12));
                 BoxTransform(other, contact.position, p);
-            } else if (axis == 3) {
+                break;
+            }
+            case 3: {
                 CollisionScale(contact.normal, a2, sign);
                 p.x = other.halfSize[0] * (-sign * Sign(R20));
                 p.y = other.halfSize[1] * (-sign * Sign(R21));
                 p.z = other.halfSize[2] * (-sign * Sign(R22));
                 BoxTransform(other, contact.position, p);
-            } else if (axis == 4) {
+                break;
+            }
+            case 4: {
                 CollisionScale(contact.normal, b0, sign);
                 p.x = halfSize[0] * (sign * Sign(R00));
                 p.y = halfSize[1] * (sign * Sign(R10));
                 p.z = halfSize[2] * (sign * Sign(R20));
                 BoxTransform(*this, contact.position, p);
-            } else if (axis == 5) {
+                break;
+            }
+            case 5: {
                 CollisionScale(contact.normal, b1, sign);
                 p.x = halfSize[0] * (sign * Sign(R01));
                 p.y = halfSize[1] * (sign * Sign(R11));
                 p.z = halfSize[2] * (sign * Sign(R21));
                 BoxTransform(*this, contact.position, p);
-            } else if (axis == 6) {
+                break;
+            }
+            case 6: {
                 CollisionScale(contact.normal, b2, sign);
                 p.x = halfSize[0] * (sign * Sign(R02));
                 p.y = halfSize[1] * (sign * Sign(R12));
                 p.z = halfSize[2] * (sign * Sign(R22));
                 BoxTransform(*this, contact.position, p);
-            } else if (axis == 7) {
+                break;
+            }
+            case 7: {
                 CollisionCross(contact.normal, a0, b0);
                 CollisionNormalize(contact.normal);
                 contact.normal *= sign;
@@ -186,7 +199,9 @@ EClsnState CVolBox::TestCollision(const CVolBox &other, CCollision &collision, b
                 else
                     p.x = 0.0f;
                 BoxTransform(*this, contact.position, p);
-            } else if (axis == 8) {
+                break;
+            }
+            case 8: {
                 CollisionCross(contact.normal, a0, b1);
                 CollisionNormalize(contact.normal);
                 contact.normal *= sign;
@@ -200,7 +215,9 @@ EClsnState CVolBox::TestCollision(const CVolBox &other, CCollision &collision, b
                 else
                     p.x = 0.0f;
                 BoxTransform(*this, contact.position, p);
-            } else if (axis == 9) {
+                break;
+            }
+            case 9: {
                 CollisionCross(contact.normal, a0, b2);
                 CollisionNormalize(contact.normal);
                 contact.normal *= sign;
@@ -214,7 +231,9 @@ EClsnState CVolBox::TestCollision(const CVolBox &other, CCollision &collision, b
                 else
                     p.x = 0.0f;
                 BoxTransform(*this, contact.position, p);
-            } else if (axis == 10) {
+                break;
+            }
+            case 10: {
                 CollisionCross(contact.normal, a1, b0);
                 CollisionNormalize(contact.normal);
                 contact.normal *= sign;
@@ -228,7 +247,9 @@ EClsnState CVolBox::TestCollision(const CVolBox &other, CCollision &collision, b
                 else
                     p.y = 0.0f;
                 BoxTransform(*this, contact.position, p);
-            } else if (axis == 11) {
+                break;
+            }
+            case 11: {
                 CollisionCross(contact.normal, a1, b1);
                 CollisionNormalize(contact.normal);
                 contact.normal *= sign;
@@ -242,7 +263,9 @@ EClsnState CVolBox::TestCollision(const CVolBox &other, CCollision &collision, b
                 else
                     p.y = 0.0f;
                 BoxTransform(*this, contact.position, p);
-            } else if (axis == 12) {
+                break;
+            }
+            case 12: {
                 CollisionCross(contact.normal, a1, b2);
                 CollisionNormalize(contact.normal);
                 contact.normal *= sign;
@@ -256,7 +279,9 @@ EClsnState CVolBox::TestCollision(const CVolBox &other, CCollision &collision, b
                 else
                     p.y = 0.0f;
                 BoxTransform(*this, contact.position, p);
-            } else if (axis == 13) {
+                break;
+            }
+            case 13: {
                 CollisionCross(contact.normal, a2, b0);
                 CollisionNormalize(contact.normal);
                 contact.normal *= sign;
@@ -270,7 +295,9 @@ EClsnState CVolBox::TestCollision(const CVolBox &other, CCollision &collision, b
                 else
                     p.z = 0.0f;
                 BoxTransform(*this, contact.position, p);
-            } else if (axis == 14) {
+                break;
+            }
+            case 14: {
                 CollisionCross(contact.normal, a2, b1);
                 CollisionNormalize(contact.normal);
                 contact.normal *= sign;
@@ -284,7 +311,9 @@ EClsnState CVolBox::TestCollision(const CVolBox &other, CCollision &collision, b
                 else
                     p.z = 0.0f;
                 BoxTransform(*this, contact.position, p);
-            } else if (axis == 15) {
+                break;
+            }
+            case 15: {
                 CollisionCross(contact.normal, a2, b2);
                 CollisionNormalize(contact.normal);
                 contact.normal *= sign;
@@ -298,6 +327,8 @@ EClsnState CVolBox::TestCollision(const CVolBox &other, CCollision &collision, b
                 else
                     p.z = 0.0f;
                 BoxTransform(*this, contact.position, p);
+                break;
+            }
             }
             contact.feature = 0;
             collision.AddContact(contact);

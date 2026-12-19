@@ -1,0 +1,135 @@
+{
+  "id": "script_schedule",
+  "source": "src/script/schedule.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8011e588",
+      "size": 1304
+    }
+  ],
+  "functions": [
+    {
+      "name": "BSScheduleGetMemoryRequirements__Fv",
+      "address": "0x8011e588",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "BSInitSchedule__Fv",
+      "address": "0x8011e5dc",
+      "size": 132,
+      "binding": 1
+    },
+    {
+      "name": "BSEndSchedule__Fv",
+      "address": "0x8011e660",
+      "size": 24,
+      "binding": 1
+    },
+    {
+      "name": "GetFreeScheduleRegistrationRecord__Fv",
+      "address": "0x8011e678",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "FreeScheduleRegistrationRecord__FP35BSScheduleRegistrationRecord_struct",
+      "address": "0x8011e69c",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "FreeScheduleRegistrationRecord__FP35BSScheduleRegistrationRecord_structT0",
+      "address": "0x8011e6b8",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "__10BSSchedule",
+      "address": "0x8011e6cc",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "Init__10BSSchedulePFP8BSObjectiiiiiPiPi_bii",
+      "address": "0x8011e6d8",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "Reset__10BSSchedulePFP8BSObjectiiiiiPiPi_bii",
+      "address": "0x8011e700",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "Shutdown__10BSSchedule",
+      "address": "0x8011e728",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "Register__10BSScheduleP8BSObjectUsbiiiii",
+      "address": "0x8011e770",
+      "size": 236,
+      "binding": 1
+    },
+    {
+      "name": "Unregister__10BSScheduleP35BSScheduleRegistrationRecord_struct",
+      "address": "0x8011e85c",
+      "size": 124,
+      "binding": 1
+    },
+    {
+      "name": "Unregister__10BSScheduleP8BSObject",
+      "address": "0x8011e8d8",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "Update__10BSSchedule",
+      "address": "0x8011e914",
+      "size": 336,
+      "binding": 1
+    },
+    {
+      "name": "GetRegistration__C10BSSchedulePC8BSObject",
+      "address": "0x8011ea64",
+      "size": 60,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "TLT_FindNextResourceByType__F13TLTResourceIDP24LevelFileContentsStruct_": "0x801a9690",
+    "g_numRecords": "0x802c47b0",
+    "g_AllRecords": "0x802c47a8",
+    "BSUtilGetMemory__Fii": "0x800f8a90",
+    "g_FreeRecordList": "0x802c47ac",
+    "BSRegisterTimerEvent__FiUsP8BSObjectPv19ETimerReplaceMethod": "0x8011e034",
+    "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "bsschedule.cpp",
+  "original_file_index": 1199,
+  "local_externals": [
+    "g_numRecords",
+    "g_AllRecords",
+    "g_FreeRecordList"
+  ]
+}

@@ -267,6 +267,7 @@ class CPlayerObject {
       public:
         void Enable(CPlayerObject *);
         int AddTarget(ISceneNode *, CVector3 &, float, unsigned char);
+        void DetectTargets(CMatrix &);
         void ChooseTarget();
         void ClearTargets();
         unsigned char unknown_0[8];
@@ -295,6 +296,7 @@ class CPlayerObject {
         CVector3 target;         // +0x20
         float time;              // +0x30
         int active;              // +0x34
+        void UpdatePlayer(const CMatrix &, float &, float &, float);
         void Enable(ISceneNode *, float);
         void Enable(const CVector3 &, float);
         void Disable();
@@ -354,7 +356,8 @@ class CPlayerObject {
         unsigned int bit19 : 1;
         unsigned int bit18 : 1;
         unsigned int bit17 : 1;
-        unsigned int unknown_16_15 : 2;
+        unsigned int mmgFreeDown : 1; // MMGDontRestrictAimDown.
+        unsigned int mmgRotateWithMech : 1; // MMGRotatesWithMech.
         unsigned int bit14 : 1;
         unsigned int flag13 : 1;
         unsigned int flag12 : 1;
@@ -417,7 +420,7 @@ class CPlayerObject {
     float field_270;         // +0x270
     float yaw;               // +0x274
     float pitch;             // +0x278
-    unsigned char unknown_27c[0x284 - 0x27c];
+    float angularVelocityX, angularVelocityZ; // +0x27c, +0x280 in AttemptUpdateFacing.
     float field_284;         // +0x284
     float field_288;         // +0x288
     float field_28c;         // +0x28c; cleared by Halt.
@@ -444,7 +447,9 @@ class CPlayerObject {
     CAISplinePath *movePath, *lookPath; // +0xe00, +0xe04
     float pathParameter, pathRate; // +0xe08, +0xe0c
     float field_e10;         // +0xe10
-    unsigned char unknown_e14[0xe2c - 0xe14];
+    float mmgYawLimit, mmgPitchLimit; // +0xe14, +0xe18
+    float field_e1c, field_e20; // Cleared on release.
+    unsigned char unknown_e24[0xe2c - 0xe24];
     float field_e2c;         // +0xe2c; the heading CAnimatedPlayer::PostUpdate takes while melee immune.
     float fov;               // +0xe30; set by BIFunc_SetGameFOV.
     float targetFov;         // +0xe34; the clamped value SetZoom passes to TransitionFOV.
@@ -462,7 +467,7 @@ class CPlayerObject {
     CPlayerWeaponObject *currentWeapon; // +0xe70
     CPlayerWeaponObject *weaponList; // +0xe74; the first of a ring linked through CPlayerWeaponObject::next.
     CWeapon *thrownWeapon; // +0xe78; checked by BIFunc_PlayerWeaponInfo when no weapon object matches.
-    unsigned char unknown_e7c[0xe80 - 0xe7c];
+    CHierObject *mmgHierarchy; // +0xe7c
     CStaticObject *mmgBase; // +0xe80; set by BIFunc_AttachHierBaseToMMG.
     MountedGunView *mountedGun; // +0xe84; SetZoom reads its zoom limit.
     int field_e88;           // +0xe88
@@ -473,19 +478,29 @@ class CPlayerObject {
     unsigned char unknown_e9c[0xea0 - 0xe9c];
     CMatrix mountedOffset;   // +0xea0; the gun's mount transform, replaced by mountedOffsetAlt while bits 18 and 17 are set.
     CMatrix mountedPlayerOffset; // +0xee0; applied to the player's transform by SetPlayersMountedMGPositions.
-    unsigned char unknown_f20[0xf60 - 0xf20];
+    CMatrix mountedSaved; // +0xf20
     CMatrix mountedOffsetAlt; // +0xf60
-    unsigned char unknown_fa0[0xfc0 - 0xfa0];
+    EClsnId mmgSavedId; // +0xfa0
+    float mmgTurnScale;
+    short mmgSavedRate, mmgSavedBullet;
+    WeaponProperties *mmgSavedProperties;
+    unsigned char unknown_fb0[0xfc0 - 0xfb0];
     EClsnId collisionId;     // +0xfc0
-    unsigned char unknown_fc4[0x1000 - 0xfc4];
+    int field_fc4;
+    int mmgMuzzleParticle;
+    unsigned char unknown_fcc[0xfe0 - 0xfcc];
+    CVector3 mmgMuzzleScale, mmgDirection; // +0xfe0, +0xff0
     int field_1000;          // +0x1000
-    unsigned char unknown_1004[0x1090 - 0x1004];
+    unsigned char unknown_1004[0x1010 - 0x1004];
+    CMatrix mmgShellOffset; // +0x1010
+    unsigned char unknown_1050[0x1090 - 0x1050];
     BSObject *lookatTrigger; // +0x1090; set by HandleLookatTrigger, as the next two.
     float lookatAngle;       // +0x1094; radians, from the trigger's degrees.
     float lookatValue;       // +0x1098
     unsigned char unknown_109c[0x10a0 - 0x109c];
     CVector3 field_10a0;     // +0x10a0
-    unsigned char unknown_10b0[0x10bc - 0x10b0];
+    float field_10b0, field_10b4; // Yaw and pitch offsets in AttemptUpdate.
+    unsigned char unknown_10b8[4];
     int cameraPitchUnhinged; // +0x10bc
     unsigned short surfaceSound; // +0x10c0; name from Frontline.
     short field_10c2;        // +0x10c2
@@ -581,6 +596,9 @@ class CPlayerObject {
     void HitPickup(CStaticObject *);
     void UpdateHeight(float);
     void StartPlayerCrouched();
+    void PlaySounds(bool, bool, float, float);
+    void AttemptUpdateFacing(float);
+    void AttemptUpdate(float);
     void PeekUp(float);
     void DuckDown(float);
     float GetHeading();

@@ -1,0 +1,59 @@
+{
+  "id": "script_get_prop_by_id",
+  "source": "src/script/get_prop_by_id.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801105c4",
+      "size": 1144
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a5d98",
+      "size": 8
+    },
+    {
+      "name": ".rodata.id_field",
+      "address": "0x802a59ec",
+      "size": 4,
+      "target_name": ".rodata",
+      "shared_from": "script_soldier_attach"
+    }
+  ],
+  "functions": [
+    {
+      "name": "BIFunc_GetPropById__FPPiPv",
+      "address": "0x801105c4",
+      "size": 1144,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_iCurrentBIFIndex": "0x803263e4",
+    "g_pBuiltInFunctions": "0x8032638c",
+    "g_pBSObject": "0x8031d100",
+    "GetPosition__C13TriggerObjectR8CVector3": "0x80122c4c",
+    "g_pBoxList": "0x8032d004",
+    "GetInt__C13TriggerObjectPCc": "0x80122844",
+    "sqrtf": "0x80270538",
+    "g_pTankList": "0x8032d00c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "bsbifunc.cpp",
+  "original_file_index": 1146
+}
