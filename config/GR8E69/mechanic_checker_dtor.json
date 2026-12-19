@@ -1,0 +1,51 @@
+{
+  "id": "mechanic_checker_dtor",
+  "source": "src/ai/MechanicCheckerDestructor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x802838c8",
+      "size": 84
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.24MechanicCollisionChecker",
+      "address": "0x802e7850",
+      "size": 32,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._24MechanicCollisionChecker",
+      "address": "0x802838c8",
+      "size": 84,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "Visit__24MechanicCollisionCheckerR10ISceneNode": "0x800d8728",
+    "_._9CVolFiber": "0x80140e54",
+    "_vt.Q23dwit8IVisitor1Z10ISceneNode": "0x802e18a8",
+    "__builtin_delete": "0x801a8990",
+    "__9CVolFiberRC9CVolFiber": "0x80140ca0"
+  },
+  "discarded_functions": [
+    "__24MechanicCollisionCheckerRC9CVolFiberfP10ISceneNodeT3bi"
+  ],
+  "undefined_in_discarded_code": [],
+  "linkonce_destructor": true
+}

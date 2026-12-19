@@ -1,8 +1,9 @@
 # Frontline-derived collision batch
 
 The [Frontline v1.0 follow-up](frontline-batch.md#existing-comparisons) later
-matched and linked the 308-byte box–line test. The measurements below record
-the initial batch.
+matched and linked the 308-byte box–line test. A [second pass](frontline-retune.md)
+matched the 244-byte box constructor and improved the 388-byte triangle–sphere
+test to 97.61855%. The measurements below record the initial batch.
 
 This batch maintains 16 complete function bodies covering 32,024 target code
 bytes. Three `separate` overloads are exact (360 bytes). Thirteen other functions
@@ -67,8 +68,8 @@ The separating-axis enum names are recovered, but the enumerator names are not.
 - `CCDBVolBox` constructs an 80-byte box, fills four three-component rows and
   halves **all three** input dimensions. The existing `CDBBox::halfSize` member
   spelling is retained for compatibility; in this constructor those input values
-  are full dimensions. Using the current `CVolBox::SetHeight` helper would be
-  wrong here because it does not halve its argument.
+  are full dimensions. `SetWidth` and `SetDepth` halve their arguments.
+  `SetHeight` takes the already halved height.
 - Triangle/line calls `CSurfaceType::IsSeeThru(tri->surface, false)` unless the
   line-test bit is set. It does not call `ClearContacts`. A hit updates the line's
   cached length and collision depth even when contact generation is disabled.

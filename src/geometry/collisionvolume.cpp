@@ -1,7 +1,5 @@
-// Most of collisionvolume.cpp: a scene node wrapping a volume and a matrix. Bullet hits
-// trigger script event 40 with the side struck. The destructor, the key function, and the
-// table stay original context because the destructor inlines ~ISceneNode, which the shared
-// header declares out of line.
+// The volume wraps a scene node, a matrix and a collision shape.
+// Bullet hits trigger script event 40 with the side struck.
 #include "CollisionVolume.h"
 #include "Bullet.h"
 #include "ScriptRuntime.h"

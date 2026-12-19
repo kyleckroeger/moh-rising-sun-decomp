@@ -1,0 +1,45 @@
+{
+  "id": "compare_player_yaw",
+  "source": "src/player/PlayerYaw.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800b3b8c",
+      "size": 276
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029f1cc",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "Yaw__13CPlayerObjectf",
+      "address": "0x800b3b8c",
+      "size": 276,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "_7CMatrix.s_TempMat": "0x802fbf00",
+    "SetPos__7CMatrixRC8CVector3": "0x8007ae7c",
+    "BuildRot__7CMatrixRC8CVector3f": "0x8007ab7c",
+    "__as__7CMatrixRC7CMatrix": "0x8007aa38",
+    "Multiply__7CMatrixRC7CMatrixT1": "0x802794b8"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "player.cpp",
+  "original_file_index": 835,
+  "comparison_functions": [
+    "Yaw__13CPlayerObjectf"
+  ],
+  "context_units": [],
+  "evidence": "docs/research/frontline-mid.md",
+  "profile_from": "player_axes.json"
+}

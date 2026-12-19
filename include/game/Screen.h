@@ -1,5 +1,6 @@
 #ifndef SCREEN_H
 #define SCREEN_H
+#pragma interface
 // A scoped view of CScreen. Method names come from the original symbols; the compiler
 // places the table pointer at +100, after these members.
 class CColor;
@@ -14,7 +15,7 @@ public:
     void Clear();
     // Table order, from the original table; both pure slots are unnamed.
     virtual ~CScreen();
-    virtual void SetCurrent();
+    virtual CScreen *SetCurrent();
     virtual void PureSlot2() = 0;
     virtual int Flip();
     virtual int Wait();
@@ -27,7 +28,10 @@ public:
 
     int clear;
     unsigned int clearColor;
-    unsigned char unknown08[0x18 - 0x08];
+    unsigned char unknown08[4];
+    unsigned int width; // +0x0c
+    int height;         // +0x10
+    unsigned char unknown14[4];
     int depthFormat;
     unsigned char unknown1c[0x64 - 0x1c];
 

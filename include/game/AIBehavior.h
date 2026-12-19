@@ -372,6 +372,7 @@ class CAITankObject {
     unsigned char unknown7a4[1968 - 0x7a4]; // The allocation is 1968 bytes.
     static CAITankObject *FindTank();
     CAITankObject(void *);
+    void Update(float);
     void *operator new(unsigned int, void *);
     void operator delete(void *);
     void Init();

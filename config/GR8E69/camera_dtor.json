@@ -1,0 +1,43 @@
+{
+  "id": "camera_dtor",
+  "source": "src/camera/camera_dtor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8012bb7c",
+      "size": 136
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._7CCamera",
+      "address": "0x8012bb7c",
+      "size": 136,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.7CCamera": "0x802e8410",
+    "DestroyBSObject__FP8BSObject": "0x800f6cec",
+    "_vt.10ISceneNode": "0x802e1680",
+    "_._9IObserver": "0x8014ad64"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "camera.cpp",
+  "original_file_index": 1264
+}

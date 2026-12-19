@@ -63,13 +63,12 @@ agrees with the existing 24-byte prefix.
 | `0x160` | `field_160` | Both projection setters write 1; broader meaning remains unproven |
 | `0x164`–`0x16f` | Unknown bytes | No additional field or ownership claim |
 | `0x170`–`0x2af` | `frustum` prefix | World-to-clip update passes `this + 0x170` to `CFrustum::Transform`; the camera constructor initializes ten 32-byte plane records here. |
+| `0x2b0` | `script` | The [destructor](research/frontline-review.md) calls `DestroyBSObject` for a non-null pointer and clears it. |
 
 Field names, access control and the integer spelling of flags are reconstruction
 choices, not recovered declarations. The flags occupy four bytes; these routines
-do not establish their original signedness. The header ends at `0x2b0` and must
-not be used to infer allocation size or construct camera objects. The original
-constructor accesses later storage, including `0x2b0`, which remains outside
-this view. Original tables, constructors and unrelated virtual overrides remain
+do not establish their original signedness. The header now ends at `0x2b4`.
+The remaining twelve bytes of the global camera stay outside the view. Original tables, constructors and unrelated virtual overrides remain
 binary context. `#pragma interface` avoids emitting a replacement camera table.
 
 Method names, parameter types and constness come from original symbols. FOV
@@ -188,9 +187,8 @@ supporting bodies earn no new source credit.
 
 The types, method names and parameters come from symbols; storage/member names
 and public access are reconstruction choices. The views do not establish complete
-class allocations, inheritance or historical constructor declarations. In
-particular, camera construction also accesses `+0x2b0`, immediately outside the
-new prefix. The original `g_camera` symbol remains 704 bytes of external context.
+class allocations, inheritance or historical constructor declarations. The
+destructor confirms the script pointer at `+0x2b0`. The original `g_camera` symbol remains 704 bytes of external context.
 Target-compiler size checks enforce the observed plane stride, frustum prefix and
 camera prefix. Do not allocate or construct original objects from these views.
 
@@ -228,10 +226,12 @@ matrix. The method then restores the position and clears the world-to-clip
 and world-to-camera flags. The camera-to-clip flag remains unchanged.
 This operand order differs from [`CMatrix::Rotate`](Matrix.md#rotation-coordinate-conversion-and-startup).
 
-The three eight-byte constant pools and function lengths agree. Each method
-differs by 163 bytes, including register allocation and scheduling of the
-axis temporary and invalidation stores. Objdiff reports 85.363640% for Pitch
-and Roll and 85.439390% for Yaw. All 792 bytes remain original context.
+The three eight-byte constant pools and function lengths agree. Returning each
+axis by value and clearing both flags from one local integer reduced the
+difference from 163 bytes to six per method. Three independent instructions
+still appear in a different order before the class initialization check.
+[Objdiff reports 98.09091%](research/frontline-retune.md) for all three.
+All 792 bytes remain original context.
 [`test_draw_context_matrices.py`](../tests/test_draw_context_matrices.py)
 checks each axis with the matrix class initialized and uninitialized.
 It stubs rotation construction, checks the requested axis and angle, and

@@ -9,12 +9,18 @@ struct ThrownProperties {
     unsigned char unknown_0[8];
     float value;
 };
+struct ThrownIntegerProperty {
+    unsigned char unknown_0[8];
+    int value;
+};
 struct ThrownDefinitionData {
     unsigned char unknown_0[60];
     ThrownProperties *friction;     // +60
     ThrownProperties *restitution;  // +64
     ThrownProperties *minRollSpeed; // +68; Draw's speed threshold.
-    unsigned char unknown_48[84 - 72];
+    ThrownIntegerProperty *recycled; // +72; name inferred from Frontline.
+    unsigned char unknown_4c[4];
+    ThrownIntegerProperty *lifetime; // +80
     ThrownProperties *impulseScale; // +84; HandleBulletCollision's scale.
 };
 struct ThrownDefinition {
@@ -32,7 +38,7 @@ class CThrownObject : public CStaticObject {
     CVector3 field_320;    // +0x320; cleared by AttemptUpdate.
     CVector3 stepVelocity; // +0x330; velocity times the time step.
     CQuaternion rollOrientation; // +0x340; turned by Draw. Name inferred.
-    ThrownDefinition *definition; // +0x350; only the chain used by Draw and HandleBulletCollision is known.
+    ThrownDefinition *definition; // +0x350; the definition fields used by Init, Draw and HandleBulletCollision.
     int pendingSound;      // +0x354; the low halfword is the impact sound. Name from Frontline.
     unsigned char scriptNode[0x394 - 0x358]; // +0x358; a BSGO_Basic.
     union {
@@ -58,6 +64,7 @@ class CThrownObject : public CStaticObject {
     void AttemptUpdate(float);
     void UpdateCollisionVolumes();
     void CommitUpdate();
+    void Init();
     void CleanUp();
     void SetVelocity(CVector3 &);
     void AddVelocity(CVector3 &);

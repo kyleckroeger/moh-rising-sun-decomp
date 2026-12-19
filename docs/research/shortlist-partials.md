@@ -6,8 +6,9 @@ This batch maintains twelve functions across eleven comparison units, covering
 and verification. The candidates were compiled and reviewed together before one
 complete source build and snapshot refresh. At introduction they all remained partial. PR #59 subsequently replaced the three
 scene partials (860 bytes) with accepted exact source and removed their duplicate
-comparison registrations. The other nine functions remain partial; similarity is
-separate from exact and linked coverage.
+comparison registrations. A [Frontline follow-up](frontline-retune.md) matched
+`BIFunc_SetExpression` (348 bytes). The other eight functions remain partial.
+Similarity is separate from exact and linked coverage.
 
 | Group | New functions | Target bytes | Evidence |
 | --- | ---: | ---: | --- |

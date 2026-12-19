@@ -1,4 +1,4 @@
-#include "Light.h"
+#include "InstancedAnimLight.h"
 // Unlink from the used list without a membership check, then push onto the free
 // list; the same shape as CParticleSystem::ReleaseSystem.
 static inline void ReleaseToPool(AnimLightPool *pool, CPropertyAnimLight *light) {

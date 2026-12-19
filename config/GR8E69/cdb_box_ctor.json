@@ -1,5 +1,5 @@
 {
-  "id": "compare_cdb_box_ctor",
+  "id": "cdb_box_ctor",
   "source": "src/geometry/cdb_box_ctor.cpp",
   "category": "reconstructed_game",
   "strip_unused": false,
@@ -31,10 +31,16 @@
   "undefined_in_discarded_code": [],
   "original_file": "cdbgeom.cpp",
   "original_file_index": 535,
-  "evidence": "docs/research/collision-batch.md",
-  "profile_from": "cdbgeom_box_plane.json",
-  "comparison_functions": [
-    "__10CCDBVolBoxRC6CDBBox"
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
   ],
-  "context_units": []
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ]
 }

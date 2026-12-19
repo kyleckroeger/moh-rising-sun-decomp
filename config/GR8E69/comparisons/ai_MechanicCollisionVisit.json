@@ -1,0 +1,40 @@
+{
+  "id": "compare_ai_MechanicCollisionVisit",
+  "source": "src/ai/MechanicCollisionVisit.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800d8728",
+      "size": 380
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a22a4",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "Visit__24MechanicCollisionCheckerR10ISceneNode",
+      "address": "0x800d8728",
+      "size": 380,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__10CCollision": "0x80133bd4",
+    "_._10CCollision": "0x80133d10"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AIFilter.cpp",
+  "original_file_index": 970,
+  "comparison_functions": [
+    "Visit__24MechanicCollisionCheckerR10ISceneNode"
+  ],
+  "context_units": [],
+  "evidence": "docs/research/frontline-mid.md",
+  "profile_from": "ai_AIFilterLineChecks.json"
+}

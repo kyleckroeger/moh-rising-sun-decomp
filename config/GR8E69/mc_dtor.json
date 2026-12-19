@@ -1,0 +1,48 @@
+{
+  "id": "mc_dtor",
+  "source": "src/save/mc_dtor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801a31c4",
+      "size": 108
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._11CMemoryCard",
+      "address": "0x801a31c4",
+      "size": 108,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_pTextDatabase": "0x802c5d5c",
+    "_vt.11CMemoryCard": "0x802ebe10",
+    "MEM_free": "0x8020d2a8",
+    "g_pMiscTextDatabase": "0x802c5d60",
+    "_vt.Q24EALA8Resource": "0x802e2ed8",
+    "__builtin_delete": "0x801a8990"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "MemoryCard.cpp",
+  "original_file_index": 2083,
+  "local_externals": [
+    "g_pTextDatabase"
+  ]
+}

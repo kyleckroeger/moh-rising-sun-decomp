@@ -2,6 +2,7 @@
 // header name is a project choice.
 #ifndef GAME_COLLISIONVOLUME_H
 #define GAME_COLLISIONVOLUME_H
+#pragma interface
 #include "CMatrix.h"
 #include "SceneNode.h"
 #include "Volume.h"

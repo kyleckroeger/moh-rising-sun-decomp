@@ -543,8 +543,9 @@ Frontline's corresponding file-local variables and are inferred. `SetLandmarkSta
 `SetTimeStampString` treat null and a single space as no text. `FadeTheXFilesText` reduces the text
 alpha at `0.35035` per unit of elapsed time, and finishing is signalled once alpha falls below zero.
 
-`DisplayLandmarkStamp` and `DisplayTimeStamp` remain original. They build a `SoundAliasEvent` on the
-stack with inlined construction and destruction, which the shared `SoundEvents.h` does not provide.
+[`DisplayLandmarkStamp` and `DisplayTimeStamp`](research/frontline-mid.md) use the
+inline `SoundAliasEvent` construction in `SoundPlaybackInit.h` for typewriter audio.
+Both functions verify together with their literal pool and two frame counters.
 
 `DrawViewportEdge` runs for the first player of a split screen. It draws a two-pixel grey line across
 the middle of the screen with two players, and a second line down the middle with more.
@@ -562,8 +563,9 @@ The constructor, destructor and subtitle update/teardown helpers are reconstruct
 
 The device manager holds four 2284-byte `CGcDevice` records, each with a signed pad port at `+0`
 (-1 for none), input state at `+2` and an event table at `+0x60`. The count is at `+0x23b0`.
-`SetPort`, `GetDeviceState`, the constructor, `Update`, `IsActive` and `GetCurrentState` remain
-original; the last four reach file-local port state tables in a file with no recorded name.
+The [constructor](research/frontline-review.md) initializes the four slots and
+clears both file-local port tables in the `devicemgr.cpp` scope.
+`SetPort`, `GetDeviceState`, `Update`, `IsActive` and `GetCurrentState` remain original.
 
 ## Animated-texture controls
 

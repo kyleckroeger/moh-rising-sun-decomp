@@ -25,6 +25,10 @@ the research.
 
 ## Related EA GameCube references
 
+The [Frontline review](frontline-review.md) summarizes the full 365-candidate
+audit, including the [large gameplay routines](frontline-gameplay.md),
+[script VM, HUD and scene objects](frontline-mid.md) and [partial comparisons](frontline-retune.md).
+
 The [Frontline v1.0 follow-up](frontline-batch.md) covers debugger support,
 EA audio, music, file I/O and another pass over existing partials.
 The [gameplay follow-up](frontline-schedules.md) covers the script scheduler,

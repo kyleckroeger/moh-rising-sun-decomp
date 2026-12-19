@@ -15,18 +15,25 @@ static inline void RotateBasis(CMatrix &matrix, const CVector3 &axis, float angl
     matrix.SetPos(saved);
 }
 
+static inline CVector3 Right() { return CVector3(1.0f, 0.0f, 0.0f); }
+static inline CVector3 Front() { return CVector3(0.0f, 1.0f, 0.0f); }
+static inline CVector3 Up() { return CVector3(0.0f, 0.0f, 1.0f); }
+
 void CCamera::Pitch(float angle) {
-    RotateBasis(localToWorld, CVector3(1.0f, 0.0f, 0.0f), -angle);
-    worldToClipValid = worldToCameraValid = 0;
+    int valid = 0;
+    RotateBasis(localToWorld, Right(), -angle);
+    worldToClipValid = worldToCameraValid = valid;
 }
 
 void CCamera::Roll(float angle) {
-    RotateBasis(localToWorld, CVector3(0.0f, 1.0f, 0.0f), -angle);
-    worldToClipValid = worldToCameraValid = 0;
+    int valid = 0;
+    RotateBasis(localToWorld, Front(), -angle);
+    worldToClipValid = worldToCameraValid = valid;
 }
 
 void CCamera::Yaw(float angle) {
-    RotateBasis(localToWorld, CVector3(0.0f, 0.0f, 1.0f), -angle);
-    worldToClipValid = worldToCameraValid = 0;
+    int valid = 0;
+    RotateBasis(localToWorld, Up(), -angle);
+    worldToClipValid = worldToCameraValid = valid;
 }
 #endif

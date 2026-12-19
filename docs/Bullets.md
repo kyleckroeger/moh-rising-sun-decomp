@@ -214,8 +214,8 @@ are now matching source, with separate credit for their own ranges.
 `CBulletFactory::LoadBulletGUISprites` allocates through `DWI_alloc` with the labels
 `source/weapons/bulletfactory.cpp:567` and `:603`, which record the original path and
 line. Projectile sprite names sit at +0x27 of each 96-byte record and thrown ones at +0x27
-of each 104-byte record. `DeleteBulletGUISprites` is not yet
-accepted: only two loop registers are swapped.
+of each 104-byte record. [`DeleteBulletGUISprites`](research/frontline-mid.md)
+verifies across all 36 projectile and 12 thrown records.
 
 `CWeaponFactory::LoadWeaponGUISprites` builds `data\<name>` in a stack buffer and then
 loads the sprite from the bare name, so the built path goes unused in this build. The

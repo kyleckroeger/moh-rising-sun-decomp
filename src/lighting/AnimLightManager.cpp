@@ -1,6 +1,6 @@
 // A fragment of the original light.cpp: the animated light manager's pools. Names come from the symbol table; the pool's
 // members are inferred from the code and share a shape with the other free-list pools.
-#include "Light.h"
+#include "InstancedAnimLight.h"
 #include "PlacementNew.h"
 #include "SceneObjects.h"
 extern "C" void *DWI_alloc(const char *, int, int);

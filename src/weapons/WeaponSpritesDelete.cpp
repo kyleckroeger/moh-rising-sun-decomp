@@ -14,7 +14,7 @@ class CStaticObjectFactory {
 class CGameObjectFactory {
   public:
     CGameObjectFactory();
-    void Init(int, int, float);
+    int Init(int, int, float);
     void Reset();
     void Shutdown();
     unsigned char unknown_0[0x20];

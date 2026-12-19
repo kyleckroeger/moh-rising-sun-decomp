@@ -1,0 +1,72 @@
+{
+  "id": "hud_stamp_display",
+  "source": "src/ui/hud_stamp_display.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-ffast-math"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80177878",
+      "size": 940
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802aced0",
+      "size": 68
+    },
+    {
+      "name": ".data",
+      "address": "0x802c5978",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "DisplayLandmarkStamp__Ff",
+      "address": "0x80177878",
+      "size": 476,
+      "binding": 1
+    },
+    {
+      "name": "DisplayTimeStamp__Ff",
+      "address": "0x80177a54",
+      "size": 464,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_7CScreen.m_sHeightScale": "0x80452580",
+    "g_bCoopMultiplayer": "0x802c1b2c",
+    "g_GameSettings": "0x802f80c8",
+    "XFiles": "0x803e7b40",
+    "timestampFont": "0x802c5330",
+    "DrawText__5CFontffPCc": "0x80067338",
+    "strlen": "0x80266b70",
+    "memcpy": "0x802665e8",
+    "_vt.10SoundEvent": "0x802e4ce8",
+    "_vt.15SoundAliasEvent": "0x802ead68",
+    "GetStringCRC__FPCc": "0x801acb98",
+    "SendEvent__15SoundAliasEvent": "0x801679b0"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "HeadsUpDisplay.cpp",
+  "original_file_index": 1509,
+  "local_externals": [
+    "XFiles",
+    "timestampFont"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "compare_popup_message_reset",
+  "source": "src/frontend/popup_message_reset.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80178418",
+      "size": 344
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802acfa8",
+      "size": 40
+    }
+  ],
+  "functions": [
+    {
+      "name": "Reset__12PopUpMessage",
+      "address": "0x80178418",
+      "size": 344,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_bCoopMultiplayer": "0x802c1b2c",
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "_7CScreen.m_sWidthScale": "0x8045257c",
+    "_7CScreen.m_sHeightScale": "0x80452580",
+    "memset": "0x80266778"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "popup.cpp",
+  "original_file_index": 1536,
+  "comparison_functions": [
+    "Reset__12PopUpMessage"
+  ],
+  "context_units": [],
+  "evidence": "docs/research/frontline-mid.md",
+  "profile_from": "popup_message.json"
+}
