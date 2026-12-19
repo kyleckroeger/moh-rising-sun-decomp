@@ -1,0 +1,57 @@
+{
+  "id": "handler_mpbots_whichflag",
+  "source": "src/frontend/handler_mpbots_whichflag.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8018d4d0",
+      "size": 128
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b1cd4",
+      "size": 8
+    },
+    {
+      "name": ".rodata.show",
+      "address": "0x802b1c94",
+      "size": 8,
+      "target_name": ".rodata"
+    }
+  ],
+  "functions": [
+    {
+      "name": "WhichFlag__13HandlerMPBotsi",
+      "address": "0x8018d4d0",
+      "size": 128,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "temp": "0x803e84a8",
+    "sprintf": "0x80263a3c",
+    "FindObjectByName__9FEPackagePCc": "0x80051238",
+    "FEHashUpper__FPCc": "0x800499a4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "handlerMPBots.cpp",
+  "original_file_index": 1711,
+  "local_externals": [
+    "temp"
+  ]
+}

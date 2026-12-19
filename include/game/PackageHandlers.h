@@ -222,6 +222,7 @@ class HandlerMPWaiting : public PackageHandler {
 class HandlerMPBots : public PackageHandler {
   public:
     int HandleEvent(unsigned int, FEObject *, unsigned long);
+    int WhichFlag(int);
     static int IsSkinUnlocked(int, int);
     static void ValidateSkin(char *, int, PackageHandler *, int);
     unsigned char unknown_50[160 - 0x50];

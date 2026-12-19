@@ -612,7 +612,16 @@ pool, linked through `+608`. [`Projector.h`](../include/game/Projector.h) holds 
 the local-to-world matrix at `+368`, the projection matrix at `+432`, the radius at `+564` and four
 frustum parameters at `+568`. Names are inferred from use. `SetTMLocalToWorld` rebuilds the frustum
 from those parameters. [Attach](SceneNode.md#effect-attachments) has a measured
-comparison body. `StateSetup` and the constructors remain unreconstructed.
+comparison body. The constructors remain unreconstructed.
+
+[`StateSetup`](../src/camera/projector_state_setup.cpp) builds a view matrix from the
+local-to-world axes in right, up, front order. The position row contains the negative
+dot products of those axes with the projector position. It multiplies the view by
+the projection into the file-local `g_MOH3TextureProjector` and applies a translation
+of `(0.5, 0.5, 0)` through `CMatrix::s_TempMat`. The [PowerPC checks](../tests/test_character_and_shell.py)
+use a translated projector with identity projection and exercise both states of
+the matrix initialization flag. The test stubs class initialization and uses the
+original matrix methods.
 
 `InitClass` allocates the pool of 16 and fills a private `_STL::map` from each type 16 level resource, keyed by the
 definition's first value; `Create` looks an id up there. `Create` constructs 608 bytes while the pool's stride is 624 with

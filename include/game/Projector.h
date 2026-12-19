@@ -50,6 +50,7 @@ class CProjector : public IMovingSceneNode {
     const CVolFrustum &GetFrustum() const;
     CProjector *AsProjector();
     const CProjector *AsProjector() const;
+    void StateSetup();
     void UpdateProjection();
     void BeginUpdate(float);
     void Draw(CDrawContext &);

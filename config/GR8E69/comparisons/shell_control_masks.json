@@ -73,6 +73,7 @@
     "DoCoopPackageControlMaskUpdating__12ShellManager"
   ],
   "context_units": [
-    "shell_dompcontrollerchecks"
+    "shell_dompcontrollerchecks",
+    "shell_mp_join_screen"
   ]
 }

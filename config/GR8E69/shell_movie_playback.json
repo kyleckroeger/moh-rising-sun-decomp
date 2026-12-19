@@ -1,0 +1,63 @@
+{
+  "id": "shell_movie_playback",
+  "source": "src/frontend/shell_movie_playback.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80181318",
+      "size": 520
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802ae108",
+      "size": 12
+    }
+  ],
+  "functions": [
+    {
+      "name": "Shell_LoadLevelMovieCallback__FP12CMoviePlayer",
+      "address": "0x80181318",
+      "size": 160,
+      "binding": 1
+    },
+    {
+      "name": "PlayMovie__12ShellManagerP16_ShellMoviePathsb",
+      "address": "0x801813b8",
+      "size": 360,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_inputMgr": "0x803077c4",
+    "Update__13CInputManagerf": "0x800d68fc",
+    "GetValue__C13CInputManagerUcUs": "0x800d6f08",
+    "GetNumDevices__C14CDeviceManager": "0x800d66b8",
+    "g_GameSettings": "0x802f80c8",
+    "CurrentLevelIsShell__C13CGameSettings": "0x8016fcc0",
+    "strrchr": "0x80266f20",
+    "TLT_FileExists__FPCc": "0x801a9560",
+    "SOUND_PauseAll__Fb": "0x80156660",
+    "__12CMoviePlayer": "0x801a1fcc",
+    "SetupSubtitle__12CMoviePlayerbPcN32i": "0x801a201c",
+    "PlayMovie__12CMoviePlayerPviPcPFP12CMoviePlayer_b": "0x801a20f4",
+    "_._12CMoviePlayer": "0x801a1fe8"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "shellManager.cpp",
+  "original_file_index": 1580
+}

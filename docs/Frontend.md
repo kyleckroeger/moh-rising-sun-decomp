@@ -270,6 +270,42 @@ for text entry, language selection, card startup, visible scans, popup stacking
 and frame rendering. It records 13 exact functions, eight partials, static-guard
 ownership checks and isolated original/native PowerPC tests.
 
+## Shell movies, localization and multiplayer menus
+
+[`PlayMovie`](../src/frontend/shell_movie_playback.cpp) checks for a shell level
+before replacing the existing path extension with `.MAD`. The path changes in
+place even if the file is missing. A successful file lookup enables the optional
+sound pause and starts the movie. The profile flag at `+44` gates subtitles.
+For the demo entry the shell also checks SKU 1 and excludes language values 0
+and 1. The input callback polls codes 112 and 119 on each device and returns
+false at the first press. A boolean return from the path overload is inferred
+from its failure exits and the movie player's result.
+
+[`InitLocalizer`](../src/frontend/shell_init_localizer.cpp) loads
+`Global@<language>@<file>` only for an empty string table. It releases the forced
+load lock before asking the localizer to read the buffer and closes the buffer
+even when parsing fails. [`PlayShellSound`](../src/frontend/shell_play_sound.cpp)
+uses individual aliases in the shell and groups the same supported event codes
+under `MenuSelect` and `Pause` outside it. Codes 12 and 13 send no event.
+
+[`DoMPJoinScreenUpdate`](../src/frontend/shell_mp_join_screen.cpp) pushes a join
+package for an active port without one and pops the package for a port that went
+inactive. The byte at `+0x3bd5` tracks these pushes and pops. The join and waiting
+package names share the complete 32-byte literal pool at `0x802ae410` with
+`shell_dompcontrollerchecks`. The control-mask comparison declares both fragments
+as context. The package names earn no executable code credit.
+
+In `handlerMPBots.cpp`, [`MoveMe`](../src/frontend/handler_mpbots_move.cpp) wraps a
+four-column, three-row grid, skips occupied cells and treats the last row as a
+shared selection. Leaving that row assumes a free destination exists.
+[`WhichFlag`](../src/frontend/handler_mpbots_whichflag.cpp) uses the file's own
+64-byte `temp` buffer to find a flag by letter and tests the active script
+against `Show`. Its eight-byte literal is separate from the format string.
+
+[Isolated PowerPC tests](../tests/test_character_and_shell.py) use deterministic
+input, package, file, movie and sound callbacks. They verify decisions and state
+changes. They do not exercise playback or controller hardware.
+
 ## Shell resources and drawing
 
 This AI-assisted follow-up uses the GR8E69 symbols, code and data and the

@@ -770,6 +770,24 @@ Each side expands by 0.1.
 pointer untouched. Release compares pointer identity. The 4 KiB output area is separate.
 The source owns the buffers and usage flags in BSS. They add no executable coverage.
 
+## Character collision records
+
+[`CollisionData::size_of`](../src/eala/CharacterCollisionData.cpp) returns
+`4 + 76 * count` bytes. `DoSerialize` transfers a two-byte field and an unsigned
+byte count separately, then starts the records at offset four. It visits seventeen
+four-byte words per record, each through its own stream call. Their individual
+meanings remain unknown. The pointer and length occupy offsets 68 and 72 within
+each record. The name field is inferred from the extra byte included before
+rounding the string storage up to four bytes.
+
+The stream receives the address of the pointer slot as well as its current value.
+A positive visit decision triggers start, byte transfer and finish operations on
+the padded block. The [isolated checks](../tests/test_character_and_shell.py)
+compare the call order and sizes for empty and two-record inputs, including a skipped
+pointer. The factory loader uses the [same storage view](../include/game/CharacterCollisionData.h)
+and remains a separate partial comparison. No original filename is assigned to the
+two functions at `0x80090290` and `0x80090710`.
+
 ## Input stream and class registration
 
 `Serialize::In` at `0x801ac45c` sets the base and length. The descending range map

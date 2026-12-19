@@ -1,0 +1,49 @@
+{
+  "id": "shell_init_localizer",
+  "source": "src/frontend/shell_init_localizer.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80181774",
+      "size": 264
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802ae268",
+      "size": 68
+    }
+  ],
+  "functions": [
+    {
+      "name": "InitLocalizer__12ShellManagerPCcT1",
+      "address": "0x80181774",
+      "size": 264,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "sprintf": "0x80263a3c",
+    "TLT_ForceLoadFileNormalLocked__Fb": "0x801a9ab0",
+    "TLT_LoadFileNormal__FPCcPii": "0x801a9abc",
+    "ReadLocaleData__11FELocalizerPvUl": "0x8004b458",
+    "TLT_CloseFile__FPv": "0x801a9764"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "shellManager.cpp",
+  "original_file_index": 1580
+}

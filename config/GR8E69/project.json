@@ -3049,7 +3049,15 @@
     "eagl_loader_shapes.json",
     "eagl_model_wait.json",
     "eagl_model_optimize.json",
-    "eagl_model_draw.json"
+    "eagl_model_draw.json",
+    "character_collision_data.json",
+    "projector_state_setup.json",
+    "handler_mpbots_move.json",
+    "handler_mpbots_whichflag.json",
+    "shell_movie_playback.json",
+    "shell_init_localizer.json",
+    "shell_mp_join_screen.json",
+    "shell_play_sound.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",
