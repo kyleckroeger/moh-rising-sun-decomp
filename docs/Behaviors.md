@@ -352,3 +352,58 @@ script object's address. `GetLocationTarget` returns an uninitialized record wit
 is the target's behavior. `SetTarget` keeps a count of targeters on each AI object and exposes it to scripts capped at 15.
 `CAIModule` is the base these modules share; only its table pointer and destructor are known, and the modules' destructors
 are declared but not reconstructed yet.
+
+## Multiplayer bot setup
+
+This AI-assisted reconstruction uses the GR8E69 `BotMan.cpp` symbols,
+instructions and data. Seven verified functions add 3,176 linked bytes.
+
+| Function | Address | Bytes |
+| --- | --- | ---: |
+| `DestroyBots` | `0x8009071c` | 152 |
+| `FixDuplicateNames` | `0x800908cc` | 604 |
+| `CreateBots` | `0x80090b28` | 292 |
+| `CBotMan::SetupMMG` | `0x8009140c` | 612 |
+| `CBotMan::SetupCampingPoints` | `0x8009168c` | 704 |
+| `CBotMan::InitBotAttributes` | `0x80092030` | 112 |
+| `CBotMan::CalcTeamCentre` | `0x800920a0` | 700 |
+
+`CreateBots` reads the requested count at settings offset `0x32022`.
+It calls `GetBotMem` for its side effects before testing the shared
+allocation. A nonzero word at +4 or the high bit of the first byte skips
+a 20-byte slot in the table at `0x32140`. The target assumes enough slots
+exist. It takes resource type 11 and returns the last `CreateBot` result.
+The seven-pointer `g_pBots` array and the seven 13-byte name records in
+`FixDuplicateNames` agree. Names are assumed to fit. The last occurrence
+keeps the original name. Earlier duplicates get descending numeric suffixes,
+truncating to nine characters before the suffix when necessary.
+`DestroyBots` calls the virtual destructor in place, clears the slots and
+resets the count. `BotClean` releases the block.
+
+`SetupMMG` reads the original `MaxVerticleAngle` and `MaxHorizontalAngle`
+keys, clamps each value to 0–45 degrees and stores radians. Its two axes
+come from rotating the flattened right vector and its negative in opposite
+directions. The stored point is 1.5 units behind the gun. The search uses
+the gun node itself with a limit of 10 and stores the matching source trigger.
+`SetupCampingPoints` collects both trigger classes before assigning targets.
+ID 255 allows any group and requires a clear vision line with both endpoints
+raised by one. The first eight accepted indices are kept. Range uses the
+greatest horizontal distance among those eight. The input arrays' full
+declared capacities remain unresolved.
+
+`InitBotAttributes` zeroes two groups of four floats per bot. The member
+names reflect the stores, with their individual purposes still unresolved.
+`CalcTeamCentre` averages positions on the requested team. Each eligible
+bot can contribute a second point from `+0x1b60` if either horizontal
+coordinate is nonzero, except in the state 2 and combat mode 4 combination.
+A player contributes only with a non-null AI object. An empty team yields
+the zero vector.
+
+The `ai_BotManInit` comparison recovers the eight-entry bot and gun clears,
+scene traversal, `Type11` assignment and collision table setup. The gun
+loop uses a different base address with compensating store displacements.
+This leaves six differing bytes in 620, with 99.600000% objdiff similarity
+and no linked credit. Run `python3 tools/comparisons.py` to reproduce it.
+`tests/test_scene_setup.py` checks creation, name suffixes, team averaging
+and camp selection against the original PowerPC routines with stubbed
+external calls. In-game multiplayer has not been tested.

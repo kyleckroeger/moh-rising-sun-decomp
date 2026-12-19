@@ -1,0 +1,53 @@
+{
+  "id": "ai_FixDuplicateNames",
+  "source": "src/ai/FixDuplicateNames.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800908cc",
+      "size": 604
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029d1e8",
+      "size": 12
+    }
+  ],
+  "functions": [
+    {
+      "name": "FixDuplicateNames__Fv",
+      "address": "0x800908cc",
+      "size": 604,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "memset": "0x80266778",
+    "g_NumBotsCreated": "0x802c21d0",
+    "g_pBots": "0x80305484",
+    "strcmp": "0x802669b4",
+    "strcpy": "0x80266a7c",
+    "strlen": "0x80266b70",
+    "strncpy": "0x80266dd4",
+    "sprintf": "0x80263a3c",
+    "SetName__10CBotObjectPCc": "0x80099414"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "BotMan.cpp",
+  "original_file_index": 670
+}

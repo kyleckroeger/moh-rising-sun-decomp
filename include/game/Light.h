@@ -5,6 +5,7 @@
 #include "CMatrix.h"
 #include "SceneNode.h"
 #include "BPD.h"
+#include "Color.h"
 
 // Four floats: 0-255 color components and a fourth word. Assignment copies the
 // four floats individually, as CPropertyAnimLight::BeginUpdate's copy shows. The
@@ -24,12 +25,15 @@ class LightColor {
 };
 
 // CLight's table at 0x802e8f48 follows the IMovingSceneNode slot map and adds
-// GetPropertyID at slot 89. Field names are descriptive; storage between the
-// IObserver prefix and the matrix, and after the radius, is not established.
+// GetPropertyID at slot 89. Field names are descriptive; the zeroed words between
+// the observer and matrix have unknown roles. Later storage is still unresolved.
 class CLight : public IMovingSceneNode {
   public:
+    enum EDefaultLights { DefaultLightFirst = 0 };
+    static void SetDefaultLight(EDefaultLights, const CVector3 &, CColor, float);
     static void SetLightBlock(BPDLightVolume *, CDrawContext *, float);
-    unsigned char unknown_18[0x40 - 0x18];
+    unsigned int field_18, field_1c, field_20, field_24, field_28;
+    unsigned int field_2c, field_30, field_34, field_38, field_3c;
     CMatrix localToWorld;
     CMatrix attachTransform;  // Multiplied by the parent's world matrix in BeginUpdate.
     ISceneNode *parent;       // Cleared by Detach.
@@ -40,6 +44,7 @@ class CLight : public IMovingSceneNode {
 
     CLight();
     virtual ~CLight();
+    void HandleEvent(ISubject *, ESubjectEvent);
     static BPDLightVolume *GetDefaultLightVolume();
     static void Register(void *, int);
     static void InitClass(CScene *);
@@ -63,6 +68,9 @@ class CLight : public IMovingSceneNode {
     int Attach(ISceneNode &, CMatrix *, unsigned int);
     int Detach();
     void Rotate(const CVector3 &, float);
+    void Pitch(float);
+    void Roll(float);
+    void Yaw(float);
     void Orthonormalize();
     void GetTMLocalToWorld(CMatrix &) const;
     void GetPosition(CVector3 &) const;
@@ -101,6 +109,7 @@ class CInstancedAnimLight : public CPropertyAnimLight {
 // A 20-byte free-list pool with the same shape as g_particleSystemList: storage,
 // used head, free head, capacity and count. Names are descriptive.
 struct AnimLightPool {
+    AnimLightPool() : storage(0), active(0), free(0), capacity(0), count(0) {}
     CPropertyAnimLight *storage;
     CPropertyAnimLight *active;
     CPropertyAnimLight *free;
@@ -109,10 +118,12 @@ struct AnimLightPool {
 };
 
 // Scoped view: registered patterns at +0x38/+0x3c, the scene at +0x40, and pools at +0x44
-// (instanced lights) and +0x58 (property lights). Base classes remain unknown.
-class CAnimLightManager {
+// (instanced lights) and +0x58 (property lights).
+class CAnimLightManager : public ISceneNode {
   public:
-    unsigned char unknown_0[0x38];
+    CAnimLightManager();
+    virtual ~CAnimLightManager();
+    unsigned int field_18, field_1c, field_20, field_24, field_28, field_2c, field_30, field_34;
     void *patterns;
     int patternCount;
     CScene *scene; // +0x40

@@ -1,0 +1,58 @@
+{
+  "id": "ai_SetupCampingPoints",
+  "source": "src/ai/SetupCampingPoints.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8009168c",
+      "size": 704
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029d2f8",
+      "size": 64
+    },
+    {
+      "name": ".data",
+      "address": "0x802c21dc",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "SetupCampingPoints__7CBotMan",
+      "address": "0x8009168c",
+      "size": 704,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_pNumTriggers": "0x80326d64",
+    "g_pTriggerObjects": "0x80326d68",
+    "GetClassName__C13TriggerObject": "0x80123118",
+    "strcmp": "0x802669b4",
+    "GetPosition__C13TriggerObjectR8CVector3": "0x80122c4c",
+    "GetInt__C13TriggerObjectPCc": "0x80122844",
+    "GetFloat__C13TriggerObjectPCc": "0x801228b0",
+    "CheckVisionLineToEnvironment__15CAIFilterGlobalRC8CVector3T1P10ISceneNodeT3": "0x800d88a4",
+    "DistanceXY__C8CVector3RC8CVector3": "0x8007bd44"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "BotMan.cpp",
+  "original_file_index": 670
+}

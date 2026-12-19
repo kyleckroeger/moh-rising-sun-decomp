@@ -93,7 +93,9 @@ class MMG_Info {
     void SetInUse(bool);
     void *gun;              // +0x00
     TriggerObject *trigger; // +0x04
-    unsigned char unknown08[32 - 8];
+    int field08; // Word cleared at setup, precise type unknown.
+    float angleZ, angleY, horizontalLimit, verticalLimit;
+    unsigned char unknown1c[4];
     CVector3 firstAxis;     // +0x20; the score needs the enemy on the positive side of both axes.
     CVector3 secondAxis;    // +0x30
     CVector3 position;      // +0x40
@@ -102,7 +104,8 @@ class MMG_Info {
 // scales the look time in SetCampingLookat.
 struct CampingLookat {
     CVector3 position;
-    unsigned char unknown10[16];
+    unsigned char group;
+    unsigned char unknown11[15];
 };
 // One camping point (48 bytes, from the array stride).
 class CampingPoint {
@@ -120,6 +123,9 @@ class CampingPoint {
 class CBotMan {
   public:
     void SetupCampingPoints();
+    void SetupMMG(int, CStaticObject *, BSObject *);
+    int InitBotAttributes();
+    CVector3 CalcTeamCentre(int);
     void Init();
     void Update(float);
     int FindCampingPoint(CBotObject *);
@@ -130,18 +136,18 @@ class CBotMan {
     MMG_Info *GetMMG(int index) { return &mmgs[index]; }
     CAIObject *enemies[8];            // +0x000; eight indices used by UpdateEnemyInfo.
     unsigned char unknown020[0x40 - 0x20];
-    CBotObject *bots[1];               // +0x40; extent not established.
-    unsigned char unknown044[0x60 - 0x44];
-    MMG_Info mmgs[1];                  // +0x60; extent not established.
-    unsigned char unknownb0[0x2e0 - 0xb0];
+    CBotObject *bots[8];               // +0x40; eight entries cleared by Init.
+    MMG_Info mmgs[8];                  // +0x60; eight entries cleared by Init.
     CampingPoint campingPoints[1];  // +0x2e0; extent not established.
     unsigned char unknown310[0x8e0 - 0x310];
     CampingLookat lookats[1];          // +0x8e0; extent not established.
-    unsigned char unknown900[0x18e4 - 0x900];
+    unsigned char unknown900[0x18e0 - 0x900];
+    unsigned int lookatCount;         // +0x18e0
     unsigned int campingPointCount;    // +0x18e4
     unsigned char unknown18e8[0x18f0 - 0x18e8];
     unsigned int mmgCount;             // +0x18f0
-    unsigned char unknown18f4[0x1a2c - 0x18f4];
+    int enemyCount;                    // +0x18f4
+    unsigned char unknown18f8[0x1a2c - 0x18f8];
     float clock;                       // +0x1a2c
     int resetFlag;                     // +0x1a30; cleared by BotSetup.
 };
@@ -339,7 +345,10 @@ class CBotObject {
     unsigned char unknown1e90[0x1e94 - 0x1e90];
     unsigned char playerIndex; // +0x1e94
     char name[1]; // +0x1e95; extent not established
-    unsigned char unknown1e96[0x1ec4 - 0x1e96];
+    unsigned char unknown1e96[0x1ea0 - 0x1e96];
+    float attributesA[4]; // +0x1ea0, paired stores in InitBotAttributes.
+    float attributesB[4]; // +0x1eb0
+    unsigned char unknown1ec0[4];
     int recoveryCountdown; // +0x1ec4
     unsigned char unknown1ec8[8];
     CVector3 recoveryPosition; // +0x1ed0

@@ -2987,7 +2987,19 @@
     "script_speed_relative_to_player.json",
     "script_emergency_teleport.json",
     "script_fix_teleport_location.json",
-    "script_apply_force.json"
+    "script_apply_force.json",
+    "lighting_DestroyByID.json",
+    "lighting_LightVisitor.json",
+    "lighting_HandleEvent.json",
+    "lighting_AnimLightManagerCtor.json",
+    "lighting_LightDefaults.json",
+    "lighting_AnimLightUpdate.json",
+    "ai_DestroyBots.json",
+    "ai_FixDuplicateNames.json",
+    "ai_CreateBots.json",
+    "ai_SetupMMG.json",
+    "ai_SetupCampingPoints.json",
+    "ai_BotTeamCentre.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",
