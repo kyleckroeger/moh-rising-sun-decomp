@@ -39,7 +39,7 @@
     {
       "name": ".text",
       "address": "0x802565f4",
-      "size": 2604,
+      "size": 4516,
       "type": 1
     },
     {
@@ -103,12 +103,37 @@
       "address": "0x80256d1c",
       "size": 772,
       "binding": 1
+    },
+    {
+      "name": "ExpandFontSheet",
+      "address": "0x80257020",
+      "size": 944,
+      "binding": 0
+    },
+    {
+      "name": "OSInitFont",
+      "address": "0x802573d0",
+      "size": 224,
+      "binding": 1
+    },
+    {
+      "name": "OSGetFontTexture",
+      "address": "0x802574b0",
+      "size": 424,
+      "binding": 1
+    },
+    {
+      "name": "OSGetFontWidth",
+      "address": "0x80257658",
+      "size": 320,
+      "binding": 1
     }
   ],
   "externals": {
     "__init_hardware": "0x80035668",
     "__start": "0x80035300",
-    "__OSReadROM": "0x80259694"
+    "__OSReadROM": "0x80259694",
+    "DCStoreRange": "0x80254604"
   },
   "undefined_in_discarded_code": [
     "__flush_cache",

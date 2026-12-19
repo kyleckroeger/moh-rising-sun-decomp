@@ -3110,7 +3110,21 @@
     "script_set_blink_state.json",
     "script_hier_object_get_aim_angle.json",
     "script_mech_follow_path.json",
-    "script_preload_script_callback.json"
+    "script_preload_script_callback.json",
+    "DBInit.json",
+    "DBPrint.json",
+    "GXCurrentMtx.json",
+    "GXLightSetup.json",
+    "GXScissor.json",
+    "GXViewport.json",
+    "OSClearContext.json",
+    "OSEabi.json",
+    "OSExceptionTable.json",
+    "OSGetCurrentContext.json",
+    "OSGetDIConfig.json",
+    "OSMemoryProtection.json",
+    "OSReboot.json",
+    "OSResetSystem.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

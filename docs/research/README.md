@@ -29,6 +29,8 @@ The [Frontline v1.0 follow-up](frontline-batch.md) covers debugger support,
 EA audio, music, file I/O and another pass over existing partials.
 The [gameplay follow-up](frontline-schedules.md) covers the script scheduler,
 player update paths, built-ins and several game helpers.
+The [library follow-up](frontline-library.md) covers the Dolphin SDK,
+startup and shutdown, math and allocation wrappers.
 
 The [shared-code comparison](ea-shared-code.md) records pinned Rogue Agent,
 European Assault and NFS Underground symbol inventories, their limits, and the

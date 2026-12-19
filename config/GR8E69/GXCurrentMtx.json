@@ -1,0 +1,69 @@
+{
+  "compiler_family": "GC",
+  "compiler_version": "1.2.5n",
+  "compiler_flags": [
+    "-char",
+    "unsigned",
+    "-O4,p",
+    "-inline",
+    "auto",
+    "-sym",
+    "on",
+    "-nodefaults",
+    "-proc",
+    "gekko",
+    "-fp",
+    "hard",
+    "-Cpp_exceptions",
+    "off",
+    "-enum",
+    "int",
+    "-warn",
+    "pragmas",
+    "-requireprotos",
+    "-pragma",
+    "cats off",
+    "-D__GEKKO__",
+    "-DSDK_REVISION=1",
+    "-DRELEASE"
+  ],
+  "include_dirs": [
+    "include/dolphin-sdk",
+    "include/dolphin-sdk/libc"
+  ],
+  "id": "GXCurrentMtx",
+  "source": "src/dolphin/gx/GXCurrentMtx.c",
+  "original_file": "GXTransform.c",
+  "category": "restored_library",
+  "strip_unused": true,
+  "upstream": {
+    "repository": "https://github.com/kyleckroeger/moh-frontline-decomp",
+    "commit": "0c72cd69ec2edfdf286e1ebfe90cb466daaca801",
+    "path": "src/dolsdk2001/gx/GXTransform.c"
+  },
+  "functions": [
+    {
+      "name": "GXSetCurrentMtx",
+      "address": "0x80248bd0",
+      "size": 52,
+      "binding": 1
+    }
+  ],
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80248bd0",
+      "size": 52,
+      "type": 1
+    }
+  ],
+  "externals": {
+    "__GXData": "0x804527b0",
+    "__GXSetMatrixIndex": "0x80248eec"
+  },
+  "undefined_in_discarded_code": [],
+  "discarded_functions": [],
+  "sda_externals": [
+    "__GXData"
+  ]
+}

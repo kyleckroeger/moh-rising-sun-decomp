@@ -1,0 +1,103 @@
+{
+  "repository": "https://github.com/kyleckroeger/moh-frontline-decomp",
+  "commit": "0c72cd69ec2edfdf286e1ebfe90cb466daaca801",
+  "notice": "src/dolphin/FRONTLINE_NOTICE",
+  "files": [
+    {
+      "path": "src/dolphin/db/DBInit.c",
+      "upstream_path": "src/dolsdk2001/db/db.c",
+      "upstream_sha256": "655083ea009280f1402b7ec43bb87f0941d6e7ae4174291f802287f7c8d0b548",
+      "modified": true
+    },
+    {
+      "path": "src/dolphin/db/DBPrint.c",
+      "upstream_path": "src/dolsdk2001/db/db.c",
+      "upstream_sha256": "655083ea009280f1402b7ec43bb87f0941d6e7ae4174291f802287f7c8d0b548",
+      "modified": true
+    },
+    {
+      "path": "src/dolphin/gx/GXCurrentMtx.c",
+      "upstream_path": "src/dolsdk2001/gx/GXTransform.c",
+      "upstream_sha256": "8e66108896275d89af0e84a76099bf3bdf295ec9ded0e4cfa384b7757a46358b",
+      "modified": true
+    },
+    {
+      "path": "src/dolphin/gx/GXLightSetup.c",
+      "upstream_path": "src/dolsdk2001/gx/GXLight.c",
+      "upstream_sha256": "facc34df81acba09dff51d4dbbfaa8b3b47917bdc9b53d41f1bd611e07f52879",
+      "modified": true
+    },
+    {
+      "path": "src/dolphin/gx/GXScissor.c",
+      "upstream_path": "src/dolsdk2001/gx/GXTransform.c",
+      "upstream_sha256": "8e66108896275d89af0e84a76099bf3bdf295ec9ded0e4cfa384b7757a46358b",
+      "modified": true
+    },
+    {
+      "path": "src/dolphin/gx/GXViewport.c",
+      "upstream_path": "src/dolsdk2001/gx/GXTransform.c",
+      "upstream_sha256": "8e66108896275d89af0e84a76099bf3bdf295ec9ded0e4cfa384b7757a46358b",
+      "modified": true
+    },
+    {
+      "path": "src/dolphin/os/OSClearContext.c",
+      "upstream_path": "src/dolsdk2001/os/OSContext.c",
+      "upstream_sha256": "8cfc70b92ed2c6e5f80e7c613bb2a6a325792b67a72b727d3e6ab2348df1e896",
+      "modified": true
+    },
+    {
+      "path": "src/dolphin/os/OSEabi.cpp",
+      "upstream_path": "src/tww/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Src/abort_exit.c",
+      "upstream_sha256": "5ca0bddaccb5e5560feb486ee8006d211efb048dc1c7ed6cc42819a3d67abf36",
+      "modified": true
+    },
+    {
+      "path": "src/dolphin/os/OSEabi.cpp",
+      "upstream_path": "src/tww/dolphin/os/__ppc_eabi_init.cpp",
+      "upstream_sha256": "9b2f7361cf36a889a13870ca382642eb33333e4a0432674235218b23f94ac4b3",
+      "modified": true
+    },
+    {
+      "path": "src/dolphin/os/OSExceptionTable.c",
+      "upstream_path": "src/dolsdk2001/os/OS.c",
+      "upstream_sha256": "a6dabf6af767bddbee6117ea4ec09d835b09b85bf2330a062afd0ca5c8c219bf",
+      "modified": true
+    },
+    {
+      "path": "src/dolphin/os/OSFont.c",
+      "upstream_path": "src/dolsdk2001/os/OSFont.c",
+      "upstream_sha256": "8e7d6a52ed4950e4a911a134a1337d31b6eb87480b7f9fa206b9e6abcc46e39c",
+      "modified": true
+    },
+    {
+      "path": "src/dolphin/os/OSGetCurrentContext.c",
+      "upstream_path": "src/dolsdk2001/os/OSContext.c",
+      "upstream_sha256": "8cfc70b92ed2c6e5f80e7c613bb2a6a325792b67a72b727d3e6ab2348df1e896",
+      "modified": true
+    },
+    {
+      "path": "src/dolphin/os/OSGetDIConfig.c",
+      "upstream_path": "src/dolsdk2001/os/OS.c",
+      "upstream_sha256": "a6dabf6af767bddbee6117ea4ec09d835b09b85bf2330a062afd0ca5c8c219bf",
+      "modified": true
+    },
+    {
+      "path": "src/dolphin/os/OSMemoryProtection.c",
+      "upstream_path": "src/dolphin/os/OSMemory.c",
+      "upstream_sha256": "6e048e6ca0c1a39e7045b57f4091e157f54ba1ea022467fe43fd06944d920705",
+      "modified": true
+    },
+    {
+      "path": "src/dolphin/os/OSReboot.c",
+      "upstream_path": "src/tww/dolphin/os/OSReboot.c",
+      "upstream_sha256": "feae9cfa95a2a8b82339c8864bb2ad99e1fb5c20b683c238f3e90375b0a12322",
+      "modified": true
+    },
+    {
+      "path": "src/dolphin/os/OSResetSystem.c",
+      "upstream_path": "src/dolphin/os/OSReset.c",
+      "upstream_sha256": "8ac83ed398183f686e3e43732d24ca206ff3976cae796a4b386c4240afc36cfa",
+      "modified": true
+    }
+  ]
+}

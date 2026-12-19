@@ -298,6 +298,8 @@
     "comparisons/player_attempt_facing.json",
     "comparisons/player_attempt.json",
     "comparisons/player_set_mounted.json",
-    "comparisons/script_add_player_ammo.json"
+    "comparisons/script_add_player_ammo.json",
+    "comparisons/newlib_sf_cos.json",
+    "comparisons/sn_malloc.json"
   ]
 }

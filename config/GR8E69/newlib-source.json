@@ -597,6 +597,12 @@
       "modified": false
     },
     {
+      "path": "src/newlib/libm/math/sf_cos.c",
+      "upstream_path": "newlib/libm/math/sf_cos.c",
+      "upstream_sha256": "f8f2fed57fdf4fb434ec0f74af85a8c4b8d648ecd3d53a6b2733f8429b72759a",
+      "modified": true
+    },
+    {
       "path": "src/newlib/libm/math/sf_fabs.c",
       "upstream_path": "newlib/libm/math/sf_fabs.c",
       "upstream_sha256": "7714898070107896198789fbf8a64aae3092d5f0e03af50facb23eb5951b6dff",
