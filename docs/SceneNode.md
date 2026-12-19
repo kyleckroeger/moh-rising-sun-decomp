@@ -170,6 +170,58 @@ them in units that also include the `new` header.
 context, fills the first with visible lights and the third with enabled visible projectors, then draws the
 sky box and every enabled visible node between `InitCommands` and `ExecCommands`.
 
+## Scene update and extent sweep
+
+The AI-assisted [scene unit](../src/scene/SceneUpdate.cpp) covers nine
+consecutive functions from `scene.cpp` in the GR8E69 symbol table (file
+index 1338). The update, comparator and sweep add 3,460 matching bytes.
+The other six functions retain their prior credit. Building them together
+preserves the constant pool across the update, closest-player query and
+sweep. The zero at `0x802a8954` precedes the 40-byte aligned pool starting
+at `0x802a8958`. The warning flag uses the original word at `0x802c4d50`.
+
+| Function | Entry | Code bytes |
+| --- | --- | ---: |
+| `CScene::Update` | `0x80147c70` | 2,508 |
+| `CmpExtents` | `0x80148a08` | 60 |
+| `SweepExtents` | `0x80148fd0` | 892 |
+
+The control flow draws on kyleckroeger's CC0 1.0 Medal of Honor: Frontline
+[scene update](https://github.com/kyleckroeger/moh-frontline-decomp/blob/9ce7833e4dab6dd788bb86b43216159d6b628b35/src/game/scene_update.cpp)
+and [unverified sweep draft](https://github.com/kyleckroeger/moh-frontline-decomp/blob/9ce7833e4dab6dd788bb86b43216159d6b628b35/research/drafts/SweepExtents.800d9e48.cpp).
+The Rising Sun executable uses a different pass sequence and active buffer.
+
+- A zero interval returns immediately. Otherwise the update caps the interval
+  at six and removes zero-valued exclusions. A positive timer loses the
+  integer part of the interval. A timer that reaches zero survives until
+  the next nonzero update. Negative timers persist.
+- The scene calls `BeginUpdate` on the nodes and optional sky box, then
+  runs `UpdateAI` and `CommitAI` on the nodes. The GR8E69 loop has no
+  profiling calls or separate velocity pass.
+- Non-bullets advance in slices of at most one. A successful slow collision
+  pass reports hits to both participants without shortening the slice.
+  Non-bullets receive `Constrain(1)` and `CommitUpdate` after each slice,
+  then `PostUpdate` once with the whole clamped interval. A remainder below
+  1/64 ends slicing. An initial slice below 1/64 takes a separate path
+  that halts moving nodes and attempts a zero step on every node.
+- Bullets advance by the full interval. A two-bullet hit is skipped.
+  A single bullet advances again using the float at collision offset 8
+  before receiving the callback. The dispatch assumes at least one
+  participant of a fast hit is a bullet.
+- The comparator sorts begin endpoints before end endpoints on a tie.
+  The sweep uses stack storage for 512 active node pointers. The Frontline
+  draft uses a 250-entry scratch buffer. An ID of -1 skips the node.
+  With IDs `lo <= hi`, the table index is `hi * (hi + 1) / 2 + lo`.
+  A nonzero table byte and absence from the exclusion list admit the
+  address-ordered pair. Only the two pointers and order byte have known
+  meanings in each 16-byte output record. Balanced endpoints and enough
+  storage are assumed.
+
+[Isolated PowerPC tests](../tests/test_scene_update.py) compare the original
+and compiled functions, including callback order and exclusion compaction.
+The detector, iterator accessors, lock operations and node services are
+stubbed. The two detector bodies have separate comparisons below.
+
 ## Scene collision passes
 
 `SceneDetectCollisions.cpp` contains two AI-assisted partial reconstructions.

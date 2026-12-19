@@ -2066,8 +2066,8 @@
       "src/scene/MovingNodeLightDefaults.cpp": "c023fc0a918cdf1fb20be3077ba39ee5e6e49503b16bf15c528bb0557145ad28",
       "src/scene/MovingNodeReset.cpp": "c2b3fc485ff5c1b562488b665e62ed8ec41130b5ac54daf2974e3835f16e9244",
       "src/scene/MovingNodeTransformDefaults.cpp": "7e49f15e9c0263e1a12315dff548c7981996f00128da21a72fba8727db90bc15",
-      "src/scene/ObjCreateBSGO.cpp": "534a696cc2b97c9365b33b1838c33eaca1b070f1406f5bc8303be52652434313",
-      "src/scene/ObjCreateBSGODestroy.cpp": "d7fd0af356aaa0f018c86cac6b2ec96ba85a29c2514a225b01b7966668957079",
+      "src/scene/ObjCreateBSGO.cpp": "47ff6100e36ebc4336f649cec907b02d7773a7715cdc905fbed05023f81f01b3",
+      "src/scene/ObjCreateBSGODestroy.cpp": "af03b69132f7dec0ca1a79f5d9ddafd942479cc8f96cd6269aab5262517baa92",
       "src/scene/ObjCreateBoxVolume.cpp": "1fc7d37f463ae683bc22001d134f5153c37e787d21f3f7bf87133fd7c4af1125",
       "src/scene/ObjCreateCollisionVolume.cpp": "2a66732f371f776f8277970bba9413b58a040dcac9377db26866a2d2cdaf1eb3",
       "src/scene/ObjCreateCreators.cpp": "0eb02d782a483a7ebf88f31374d531ff75bbfd4e64f4582a621c870d7c861cb5",
@@ -2097,6 +2097,7 @@
       "src/scene/SceneNodeQueryDefaults.cpp": "d2b51d21bab6829822aa425a70810aded301bdccd2cf66d25aa18c9dfff8d0fe",
       "src/scene/SceneNodeUpdateDefaults.cpp": "dbc4517c08451859242aaec81c54d0980a5f2039682b77e90ca2ea83c51d202c",
       "src/scene/SceneNodeVectorDefaults.cpp": "00c35ece5cdc03ab1058d2e860f2872c6a2e02be28683c8922a55c89ecc0e28b",
+      "src/scene/SceneUpdate.cpp": "5b35fbbf855218b1097b85b325f6b2f34142a04a05965702e2254860d508adfc",
       "src/scene/SceneVisitors.cpp": "1eb2bbb2e4c6755a59a33c4e5f2ef17e0776120876ac26831a2ba39648b6ab31",
       "src/scene/SoldierAI.cpp": "448e24d2d80058b7b635bd9be04fe4d928fc087f13da1c2241079216998596ef",
       "src/scene/SoldierAim.cpp": "73a95aa7f90e1a8dbbbe40d1c327be29145148b01a5eb810fb42f90ac5d82036",
@@ -2199,14 +2200,10 @@
       "src/scene/decal_set.cpp": "0026fb249c6da4c2c7409d0e4465522945283fdbeb7016a638e47a54d9dd4196",
       "src/scene/jaw_controller_ctor.cpp": "d925c4b536ea558fe6c261c9a3f83d4dc65bb6cd3e396224e2ef8e3ef23b2920",
       "src/scene/jaw_controller_motiontype.cpp": "509a33964954db2b09fd38a2c55eecd16285fed2fc2e66d5383ad2b7f9aa71ee",
-      "src/scene/scene_closest.cpp": "03ef03ad17c343e6811960dbd6e6686f2d13a13c799b43f889498fbda9925f06",
       "src/scene/scene_commands.cpp": "a8687c5bba909fd093a2bba7fd5210f16447c38eb0806dee508bdcd6aa2345c8",
-      "src/scene/scene_draw.cpp": "198568517b8794e8ee0709bd73c52baeb8d18cbaab3d86612c6413c8a2b7ccca",
       "src/scene/scene_exclude.cpp": "ec3416ff5587166195db97214b32ab992bd2830bec6d55b68d49075b257951d0",
       "src/scene/scene_exclusion.cpp": "7237b55d019afcfb3adc1502b89ae88227f77be74583b8f75514908f2da98765",
-      "src/scene/scene_ext.cpp": "a734c559e60346acf93186e5d43778a26c3575d0a55da681a45bf92d286f608f",
       "src/scene/scene_include.cpp": "3b7687d33b6d613937410efd73b27268f1df42b83629b7690ec0fb8bc29be368",
-      "src/scene/scene_lock.cpp": "d1534b596ca427eac0b94e7689cc710fc1dc4bf22161523987d052c133b52d50",
       "src/scene/scene_now.cpp": "c2fa15d58a01defb7cfff2b9b051237a5c735965500a915d6332a7964f054cd4",
       "src/scene/scene_query.cpp": "50d30cce5955aeda94dd25e2117a10c243fab979254ab4c0890dcf31103f5090",
       "src/scene/scene_reorder.cpp": "d90adcac6e548f272a46a60c24b9b7dcc833d7103e0a19416b4d9806e648805a",
@@ -3582,7 +3579,7 @@
       "include/game/DecalManager.h": "5a18b79867117e2dd0b2347aa4c15da9b452016a761e049f5d561ec07255d86b",
       "include/game/DestructorQueue.h": "434ec17ba96007c8368db0dc62c9454d1650bc2c4d5615a13aad40969412bda8",
       "include/game/DrawContext.h": "646a671aa97643c9e91809cc0ca1980de395bd2895d9111035b5b8b03d1581f5",
-      "include/game/DwiContainers.h": "d3eb4a0338028863283637a5ad57b892825ca73b2b641c31e9f96f7d5e20693c",
+      "include/game/DwiContainers.h": "0f5484fe9c270b37c294d2c0828f3f176e92efb9cfb49fd88f3d1465bd8eaa79",
       "include/game/DwiList.h": "96098dbebdaa3c5bc4ba44b49112e4eb9ca7d5949eb0fb6d79d4fc8acbe7b58b",
       "include/game/EAGLAnim/AnimAllocation.h": "8e2480f7003eca4c8a99d7bc1189b4f00ee9e31bacd9192d6b1bb0bfbc2b38f8",
       "include/game/EAGLAnim/AnimBank.h": "14b3ec8dfbe177f59e5bf43534577f4b132e2ec9b553ffdce0337aaea044584b",
@@ -5976,7 +5973,7 @@
       "config/GR8E69/popup_message_dtor.json": "ad615c2d02ccd9d8fdee2dcbab40f5598d04222fc26509841431b89f6c5c011b",
       "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
       "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
-      "config/GR8E69/project.json": "18aaa349e10457f5ca7644c3d22a246ee92e3e8f1701e857da7344dc015086c3",
+      "config/GR8E69/project.json": "d25731fde33a45b55e3348a3ee782fdbb446cbe2c922dcf85052f935f8ca107a",
       "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
       "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
       "config/GR8E69/projectile_collision_id.json": "f5218fa896d09cc78c143f20c86bf74f21af1c0b47093737d74acd284b8c5bf5",
@@ -6136,6 +6133,7 @@
       "config/GR8E69/scene_ObjCreateSubHierAnim.json": "7058a1cb8cf282333d0af0d2c9fbe1c5a20f522e318f092539d88fb5ac5744c1",
       "config/GR8E69/scene_ObjCreateThrown.json": "ed0893b60c2bddccf9805b7ad481cbe77eb03e2ad745710ade8862066db21064",
       "config/GR8E69/scene_ObjCreateThrownDelete.json": "c82033e0b1c422136ba230d1675da05aeb0e585b79a96c952ecc707995899ec5",
+      "config/GR8E69/scene_SceneUpdate.json": "c03b3efff57bec6f602e7a7d900773174bcabcfceb639bc5edf4aa0cc4505df8",
       "config/GR8E69/scene_SoldierAI.json": "c85b0dbcc085ed3bcb2baee74d13b9bec64222b734018638d2e390df12c641a6",
       "config/GR8E69/scene_SoldierAim.json": "258da4ac98e51720b964a139b518ae408bc9440f87d263088874dea7e08adb21",
       "config/GR8E69/scene_SoldierAimClients.json": "68046f55c51964634a097035809cff77a65af15e02423ca71c795f2e902947fd",
@@ -6227,14 +6225,10 @@
       "config/GR8E69/scene_WorldObjectFiles.json": "f6658b04cd14d70654d7f448f3a37c57207a406bfa72e4d0146dfcbb410bb092",
       "config/GR8E69/scene_WorldObjectRead.json": "95fdfe6db5f222e8e45f0a33a38f3f2ccc207e2b8e0be358307f1bc43b40aef3",
       "config/GR8E69/scene_WorldObjectRelease.json": "013700d8a26e0cca5e0e95c22c1cdd1d3d065f4f129e0d36c7a1b14c9269e26e",
-      "config/GR8E69/scene_closest.json": "748a3e9d498f8f5efd1e720342f26df51f8b14e7975f86941ab6e16e71ba9726",
       "config/GR8E69/scene_commands.json": "0ace24af0e29023a9814a064cbd5a9970833aa5f331c46d0c86419c23c536989",
-      "config/GR8E69/scene_draw.json": "5c1bc6cd0009a322208fc94749521dd2d463016756befad1c1f05d0043b9bf50",
       "config/GR8E69/scene_exclude.json": "52de59c386ad7d999170eb8791f6ee9796bd73738ad6c3c832069b15a5042736",
       "config/GR8E69/scene_exclusion.json": "22d7aeaeabdf5931671f6e49663c26d2ec05addeaf4bbcd53e5d42c6b57ef589",
-      "config/GR8E69/scene_ext.json": "79d9f1ed2bcac0c28ea253756f8320e9836cecdf2eca53db0368e4df5272ee6b",
       "config/GR8E69/scene_include.json": "c394b319e87cc231fc38c4469124fb70b362d1d8475c87cb0be6946a874b2e00",
-      "config/GR8E69/scene_lock.json": "83e20e2b0f820bc05fedd8a3ce97eba655ab399484a99dddad031a62f43b6cd6",
       "config/GR8E69/scene_node_axis_defaults.json": "092b0d540e402069c588985246b692817db1af99a9d9c2cde0f3b1bfac31d590",
       "config/GR8E69/scene_node_centroid.json": "417789c5857125f62e4595e59f3e52ed74ac434de058b0123549164ceef3cd8b",
       "config/GR8E69/scene_node_destructor.json": "2421437a4581f16904fb69d4f06b23754bc5d337e70bdec86806d8f9f3f370a5",
@@ -15784,14 +15778,14 @@
   "dol_sha1": "6abed07aefb9be8cb2cd3c4e0fa53a1fde8db04d",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1592204,
+    "matching_code_bytes": 1595664,
     "total_executable_code_bytes": 2492032,
-    "percent": 63.89179593199445,
+    "percent": 64.03063845087061,
     "categories": {
-      "reconstructed_game": 1195856,
+      "reconstructed_game": 1199316,
       "restored_library": 396348
     },
-    "matching_functions": 7905
+    "matching_functions": 7908
   },
   "input_sha256": {
     "config/GR8E69/AX.json": "24ff5b9f21cad950ae286f1789b084b0c66a95faa490b40bcf692a96c0f4328b",
@@ -17784,7 +17778,7 @@
     "config/GR8E69/popup_message_dtor.json": "ad615c2d02ccd9d8fdee2dcbab40f5598d04222fc26509841431b89f6c5c011b",
     "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
     "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
-    "config/GR8E69/project.json": "18aaa349e10457f5ca7644c3d22a246ee92e3e8f1701e857da7344dc015086c3",
+    "config/GR8E69/project.json": "d25731fde33a45b55e3348a3ee782fdbb446cbe2c922dcf85052f935f8ca107a",
     "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
     "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
     "config/GR8E69/projectile_collision_id.json": "f5218fa896d09cc78c143f20c86bf74f21af1c0b47093737d74acd284b8c5bf5",
@@ -17944,6 +17938,7 @@
     "config/GR8E69/scene_ObjCreateSubHierAnim.json": "7058a1cb8cf282333d0af0d2c9fbe1c5a20f522e318f092539d88fb5ac5744c1",
     "config/GR8E69/scene_ObjCreateThrown.json": "ed0893b60c2bddccf9805b7ad481cbe77eb03e2ad745710ade8862066db21064",
     "config/GR8E69/scene_ObjCreateThrownDelete.json": "c82033e0b1c422136ba230d1675da05aeb0e585b79a96c952ecc707995899ec5",
+    "config/GR8E69/scene_SceneUpdate.json": "c03b3efff57bec6f602e7a7d900773174bcabcfceb639bc5edf4aa0cc4505df8",
     "config/GR8E69/scene_SoldierAI.json": "c85b0dbcc085ed3bcb2baee74d13b9bec64222b734018638d2e390df12c641a6",
     "config/GR8E69/scene_SoldierAim.json": "258da4ac98e51720b964a139b518ae408bc9440f87d263088874dea7e08adb21",
     "config/GR8E69/scene_SoldierAimClients.json": "68046f55c51964634a097035809cff77a65af15e02423ca71c795f2e902947fd",
@@ -18035,14 +18030,10 @@
     "config/GR8E69/scene_WorldObjectFiles.json": "f6658b04cd14d70654d7f448f3a37c57207a406bfa72e4d0146dfcbb410bb092",
     "config/GR8E69/scene_WorldObjectRead.json": "95fdfe6db5f222e8e45f0a33a38f3f2ccc207e2b8e0be358307f1bc43b40aef3",
     "config/GR8E69/scene_WorldObjectRelease.json": "013700d8a26e0cca5e0e95c22c1cdd1d3d065f4f129e0d36c7a1b14c9269e26e",
-    "config/GR8E69/scene_closest.json": "748a3e9d498f8f5efd1e720342f26df51f8b14e7975f86941ab6e16e71ba9726",
     "config/GR8E69/scene_commands.json": "0ace24af0e29023a9814a064cbd5a9970833aa5f331c46d0c86419c23c536989",
-    "config/GR8E69/scene_draw.json": "5c1bc6cd0009a322208fc94749521dd2d463016756befad1c1f05d0043b9bf50",
     "config/GR8E69/scene_exclude.json": "52de59c386ad7d999170eb8791f6ee9796bd73738ad6c3c832069b15a5042736",
     "config/GR8E69/scene_exclusion.json": "22d7aeaeabdf5931671f6e49663c26d2ec05addeaf4bbcd53e5d42c6b57ef589",
-    "config/GR8E69/scene_ext.json": "79d9f1ed2bcac0c28ea253756f8320e9836cecdf2eca53db0368e4df5272ee6b",
     "config/GR8E69/scene_include.json": "c394b319e87cc231fc38c4469124fb70b362d1d8475c87cb0be6946a874b2e00",
-    "config/GR8E69/scene_lock.json": "83e20e2b0f820bc05fedd8a3ce97eba655ab399484a99dddad031a62f43b6cd6",
     "config/GR8E69/scene_node_axis_defaults.json": "092b0d540e402069c588985246b692817db1af99a9d9c2cde0f3b1bfac31d590",
     "config/GR8E69/scene_node_centroid.json": "417789c5857125f62e4595e59f3e52ed74ac434de058b0123549164ceef3cd8b",
     "config/GR8E69/scene_node_destructor.json": "2421437a4581f16904fb69d4f06b23754bc5d337e70bdec86806d8f9f3f370a5",
@@ -19326,7 +19317,7 @@
     "include/game/DecalManager.h": "5a18b79867117e2dd0b2347aa4c15da9b452016a761e049f5d561ec07255d86b",
     "include/game/DestructorQueue.h": "434ec17ba96007c8368db0dc62c9454d1650bc2c4d5615a13aad40969412bda8",
     "include/game/DrawContext.h": "646a671aa97643c9e91809cc0ca1980de395bd2895d9111035b5b8b03d1581f5",
-    "include/game/DwiContainers.h": "d3eb4a0338028863283637a5ad57b892825ca73b2b641c31e9f96f7d5e20693c",
+    "include/game/DwiContainers.h": "0f5484fe9c270b37c294d2c0828f3f176e92efb9cfb49fd88f3d1465bd8eaa79",
     "include/game/DwiList.h": "96098dbebdaa3c5bc4ba44b49112e4eb9ca7d5949eb0fb6d79d4fc8acbe7b58b",
     "include/game/EAGLAnim/AnimAllocation.h": "8e2480f7003eca4c8a99d7bc1189b4f00ee9e31bacd9192d6b1bb0bfbc2b38f8",
     "include/game/EAGLAnim/AnimBank.h": "14b3ec8dfbe177f59e5bf43534577f4b132e2ec9b553ffdce0337aaea044584b",
@@ -21792,8 +21783,8 @@
     "src/scene/MovingNodeLightDefaults.cpp": "c023fc0a918cdf1fb20be3077ba39ee5e6e49503b16bf15c528bb0557145ad28",
     "src/scene/MovingNodeReset.cpp": "c2b3fc485ff5c1b562488b665e62ed8ec41130b5ac54daf2974e3835f16e9244",
     "src/scene/MovingNodeTransformDefaults.cpp": "7e49f15e9c0263e1a12315dff548c7981996f00128da21a72fba8727db90bc15",
-    "src/scene/ObjCreateBSGO.cpp": "534a696cc2b97c9365b33b1838c33eaca1b070f1406f5bc8303be52652434313",
-    "src/scene/ObjCreateBSGODestroy.cpp": "d7fd0af356aaa0f018c86cac6b2ec96ba85a29c2514a225b01b7966668957079",
+    "src/scene/ObjCreateBSGO.cpp": "47ff6100e36ebc4336f649cec907b02d7773a7715cdc905fbed05023f81f01b3",
+    "src/scene/ObjCreateBSGODestroy.cpp": "af03b69132f7dec0ca1a79f5d9ddafd942479cc8f96cd6269aab5262517baa92",
     "src/scene/ObjCreateBoxVolume.cpp": "1fc7d37f463ae683bc22001d134f5153c37e787d21f3f7bf87133fd7c4af1125",
     "src/scene/ObjCreateCollisionVolume.cpp": "2a66732f371f776f8277970bba9413b58a040dcac9377db26866a2d2cdaf1eb3",
     "src/scene/ObjCreateCreators.cpp": "0eb02d782a483a7ebf88f31374d531ff75bbfd4e64f4582a621c870d7c861cb5",
@@ -21823,6 +21814,7 @@
     "src/scene/SceneNodeQueryDefaults.cpp": "d2b51d21bab6829822aa425a70810aded301bdccd2cf66d25aa18c9dfff8d0fe",
     "src/scene/SceneNodeUpdateDefaults.cpp": "dbc4517c08451859242aaec81c54d0980a5f2039682b77e90ca2ea83c51d202c",
     "src/scene/SceneNodeVectorDefaults.cpp": "00c35ece5cdc03ab1058d2e860f2872c6a2e02be28683c8922a55c89ecc0e28b",
+    "src/scene/SceneUpdate.cpp": "5b35fbbf855218b1097b85b325f6b2f34142a04a05965702e2254860d508adfc",
     "src/scene/SceneVisitors.cpp": "1eb2bbb2e4c6755a59a33c4e5f2ef17e0776120876ac26831a2ba39648b6ab31",
     "src/scene/SoldierAI.cpp": "448e24d2d80058b7b635bd9be04fe4d928fc087f13da1c2241079216998596ef",
     "src/scene/SoldierAim.cpp": "73a95aa7f90e1a8dbbbe40d1c327be29145148b01a5eb810fb42f90ac5d82036",
@@ -21925,14 +21917,10 @@
     "src/scene/decal_set.cpp": "0026fb249c6da4c2c7409d0e4465522945283fdbeb7016a638e47a54d9dd4196",
     "src/scene/jaw_controller_ctor.cpp": "d925c4b536ea558fe6c261c9a3f83d4dc65bb6cd3e396224e2ef8e3ef23b2920",
     "src/scene/jaw_controller_motiontype.cpp": "509a33964954db2b09fd38a2c55eecd16285fed2fc2e66d5383ad2b7f9aa71ee",
-    "src/scene/scene_closest.cpp": "03ef03ad17c343e6811960dbd6e6686f2d13a13c799b43f889498fbda9925f06",
     "src/scene/scene_commands.cpp": "a8687c5bba909fd093a2bba7fd5210f16447c38eb0806dee508bdcd6aa2345c8",
-    "src/scene/scene_draw.cpp": "198568517b8794e8ee0709bd73c52baeb8d18cbaab3d86612c6413c8a2b7ccca",
     "src/scene/scene_exclude.cpp": "ec3416ff5587166195db97214b32ab992bd2830bec6d55b68d49075b257951d0",
     "src/scene/scene_exclusion.cpp": "7237b55d019afcfb3adc1502b89ae88227f77be74583b8f75514908f2da98765",
-    "src/scene/scene_ext.cpp": "a734c559e60346acf93186e5d43778a26c3575d0a55da681a45bf92d286f608f",
     "src/scene/scene_include.cpp": "3b7687d33b6d613937410efd73b27268f1df42b83629b7690ec0fb8bc29be368",
-    "src/scene/scene_lock.cpp": "d1534b596ca427eac0b94e7689cc710fc1dc4bf22161523987d052c133b52d50",
     "src/scene/scene_now.cpp": "c2fa15d58a01defb7cfff2b9b051237a5c735965500a915d6332a7964f054cd4",
     "src/scene/scene_query.cpp": "50d30cce5955aeda94dd25e2117a10c243fab979254ab4c0890dcf31103f5090",
     "src/scene/scene_reorder.cpp": "d90adcac6e548f272a46a60c24b9b7dcc833d7103e0a19416b4d9806e648805a",
@@ -58119,24 +58107,6 @@
       "linked_sha256": "54a6f9dd113b9d44f3e684ea511108c53f910c5fee74574c15f3edffaffc47f7"
     },
     {
-      "id": "scene_lock",
-      "category": "reconstructed_game",
-      "functions": 2,
-      "code_bytes": 188,
-      "compiler_family": "ProDG",
-      "compiler_version": "3.8.1",
-      "compiler_flags": [
-        "-O2",
-        "-G0",
-        "-fno-exceptions",
-        "-fno-implicit-templates"
-      ],
-      "strip_unused": false,
-      "discarded_functions": [],
-      "object_sha256": "8209fad3fab7722c224457c9de928bb760cceaf51788fa6e65e2245456e9de84",
-      "linked_sha256": "772f11ac0ad905dae899c6fb0614f872e6197d46300ea9b2f1bf6de0d02ecf99"
-    },
-    {
       "id": "scene_query",
       "category": "reconstructed_game",
       "functions": 4,
@@ -61529,24 +61499,6 @@
       "linked_sha256": "4b114b56cf3e8ea7e096bcf41e30b2c74470f98367fac32204c6b4d52c178738"
     },
     {
-      "id": "scene_closest",
-      "category": "reconstructed_game",
-      "functions": 1,
-      "code_bytes": 244,
-      "compiler_family": "ProDG",
-      "compiler_version": "3.8.1",
-      "compiler_flags": [
-        "-O2",
-        "-G0",
-        "-fno-exceptions",
-        "-fno-implicit-templates"
-      ],
-      "strip_unused": false,
-      "discarded_functions": [],
-      "object_sha256": "4fad744dde031a027a516a0365ac7fd3cf949edd84e2ae199204896f399c582d",
-      "linked_sha256": "f0733cd0f672bc64e3ce3838c94c34005619a8f6873cee56fba2bba004652526"
-    },
-    {
       "id": "sound_bank_copy",
       "category": "reconstructed_game",
       "functions": 2,
@@ -62575,24 +62527,6 @@
       "linked_sha256": "8bebe98e224433ab18c659a8c3f245b9fff6e8fcbdf96e2d42eb60fa36a33837"
     },
     {
-      "id": "scene_ext",
-      "category": "reconstructed_game",
-      "functions": 2,
-      "code_bytes": 1420,
-      "compiler_family": "ProDG",
-      "compiler_version": "3.8.1",
-      "compiler_flags": [
-        "-O2",
-        "-G0",
-        "-fno-exceptions",
-        "-fno-implicit-templates"
-      ],
-      "strip_unused": false,
-      "discarded_functions": [],
-      "object_sha256": "34a5ef4582c1f0c5faf78a820f457cc55ef073b1799a6d34c7f534daae659b6d",
-      "linked_sha256": "5ee5f9599b997de0d8b6ed4fdce991cf25571833c9f989a262e1ba5ff29aa157"
-    },
-    {
       "id": "scene_AnimObjectInit",
       "category": "reconstructed_game",
       "functions": 1,
@@ -62883,24 +62817,6 @@
       "discarded_functions": [],
       "object_sha256": "69364acea3e0da72023c2169787eb356ea545891037f2f6add3914cc4933ee26",
       "linked_sha256": "3ef6415b4a3ddc4d89fa27b42d227c57ae28beecd1521ecb31ab0d25e7f5e8f6"
-    },
-    {
-      "id": "scene_draw",
-      "category": "reconstructed_game",
-      "functions": 1,
-      "code_bytes": 540,
-      "compiler_family": "ProDG",
-      "compiler_version": "3.8.1",
-      "compiler_flags": [
-        "-O2",
-        "-G0",
-        "-fno-exceptions",
-        "-fno-implicit-templates"
-      ],
-      "strip_unused": false,
-      "discarded_functions": [],
-      "object_sha256": "a833df99d7f12ef92d219a13da94c54e4ca6ae84218528b1c98c30e5ce56811f",
-      "linked_sha256": "40265f67e911d4b994a616d269b6bcdcf6a7c5996c5f3a472858e7663156c3ce"
     },
     {
       "id": "hud_life",
@@ -81419,6 +81335,24 @@
       "discarded_functions": [],
       "object_sha256": "11bfef71fb3d14bf81d5ecc5be5d59e5df1318ba5380c6e2ba9f84942f80153c",
       "linked_sha256": "3f9f301d62faadb5ef5039dc0b53b4763511e2c7e349ec961a00eafa6a736a90"
+    },
+    {
+      "id": "scene_SceneUpdate",
+      "category": "reconstructed_game",
+      "functions": 9,
+      "code_bytes": 5852,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "fc7019c129f15cc0180032dc834b3dbba3c96ed59a983e62597f2bbb02b2dffc",
+      "linked_sha256": "5b33835ac54b62512f4f077eab2087c84b4a82e5e0b044cd2bc767bb9d32165a"
     }
   ],
   "code_map": {
@@ -89074,27 +89008,6 @@
             "kind": "function",
             "name": "__6CScene",
             "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x80147c70",
-            "size": 2508,
-            "kind": "function",
-            "name": "Update__6CScenef",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x80148a08",
-            "size": 60,
-            "kind": "function",
-            "name": "CmpExtents__FRCQ210ISceneNode7SExtentT0",
-            "evidence": "local-file-symbol"
-          },
-          {
-            "address": "0x80148fd0",
-            "size": 892,
-            "kind": "function",
-            "name": "SweepExtents__FRQ23dwit4list1ZQ210ISceneNode7SExtentRQ23dwit8fast_vec1ZQ26CScene9UNodePairRQ23dwit8fast_vec1ZQ26CScene15SExclusionEntry",
-            "evidence": "local-file-symbol"
           },
           {
             "address": "0x8014934c",

@@ -1740,7 +1740,6 @@
     "scene_shutdown.json",
     "scene_commands.json",
     "scene_now.json",
-    "scene_lock.json",
     "scene_query.json",
     "scene_reorder.json",
     "skybox_class.json",
@@ -1927,7 +1926,6 @@
     "sound_sserver_100hz.json",
     "scene_exclude.json",
     "scene_include.json",
-    "scene_closest.json",
     "sound_bank_copy.json",
     "sound_bank_status.json",
     "sound_bank_defaults.json",
@@ -1984,7 +1982,6 @@
     "ea_memfree.json",
     "ea_filedev_open.json",
     "scene_reset.json",
-    "scene_ext.json",
     "scene_AnimObjectInit.json",
     "scene_AnimObjectMoveTo.json",
     "scene_AnimObjectLocomotion.json",
@@ -2001,7 +1998,6 @@
     "static_start.json",
     "static_text.json",
     "pum_down.json",
-    "scene_draw.json",
     "hud_life.json",
     "scene_AnimObjectOpcode.json",
     "hud_pos.json",
@@ -3024,7 +3020,8 @@
     "scene_ObjCreateThrown.json",
     "scene_ObjCreateCollisionVolume.json",
     "scene_ObjCreateRootHier.json",
-    "scene_ObjCreateDestructable.json"
+    "scene_ObjCreateDestructable.json",
+    "scene_SceneUpdate.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

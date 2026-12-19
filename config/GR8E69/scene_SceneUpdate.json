@@ -1,0 +1,114 @@
+{
+  "id": "scene_SceneUpdate",
+  "source": "src/scene/SceneUpdate.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80147c70",
+      "size": 5852
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a8958",
+      "size": 40
+    },
+    {
+      "name": ".data",
+      "address": "0x802c4d50",
+      "size": 4
+    },
+    {
+      "name": ".rodata.zero",
+      "address": "0x802a8954",
+      "size": 4,
+      "target_name": ".rodata"
+    }
+  ],
+  "functions": [
+    {
+      "name": "Update__6CScenef",
+      "address": "0x80147c70",
+      "size": 2508,
+      "binding": 1
+    },
+    {
+      "name": "Lock__6CScene",
+      "address": "0x8014863c",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "Unlock__6CScene",
+      "address": "0x80148648",
+      "size": 176,
+      "binding": 1
+    },
+    {
+      "name": "Draw__6CSceneR12CDrawContextR4CFog",
+      "address": "0x801486f8",
+      "size": 540,
+      "binding": 1
+    },
+    {
+      "name": "FindClosestPlayer__6CSceneRC8CVector3",
+      "address": "0x80148914",
+      "size": 244,
+      "binding": 1
+    },
+    {
+      "name": "CmpExtents__FRCQ210ISceneNode7SExtentT0",
+      "address": "0x80148a08",
+      "size": 60,
+      "binding": 0
+    },
+    {
+      "name": "AddNodeExtents__6CSceneR10ISceneNode",
+      "address": "0x80148a44",
+      "size": 468,
+      "binding": 1
+    },
+    {
+      "name": "RemoveNodeExtents__6CSceneR10ISceneNode",
+      "address": "0x80148c18",
+      "size": 952,
+      "binding": 1
+    },
+    {
+      "name": "SweepExtents__FRQ23dwit4list1ZQ210ISceneNode7SExtentRQ23dwit8fast_vec1ZQ26CScene9UNodePairRQ23dwit8fast_vec1ZQ26CScene15SExclusionEntry",
+      "address": "0x80148fd0",
+      "size": 892,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "GetNodesBegin__C6CScene": "0x8014ac18",
+    "GetNodesEnd__C6CScene": "0x8014ac28",
+    "DetectSlowCollisions__6CScenef": "0x8014a8c8",
+    "DetectFastCollisions__6CScenef": "0x8014a440",
+    "InitCommands__12CDrawContext": "0x8012e954",
+    "DrawShadows__12CWorldObjectR12CDrawContext": "0x800c6a54",
+    "ExecCommands__12CDrawContext": "0x8012ede4",
+    "sqrtf": "0x80270538",
+    "DWI_free": "0x801a8894",
+    "g_theCollisionTable": "0x802c1cf4",
+    "__Q26CScene15SExclusionEntryPC10ISceneNodeT1f": "0x80145df4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "scene.cpp",
+  "original_file_index": 1338
+}

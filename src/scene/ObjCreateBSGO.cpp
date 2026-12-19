@@ -1,4 +1,3 @@
-// AI-assisted reconstruction from GR8E69. See docs/SceneObjects.md.
 // AI-assisted reconstruction from GR8E69, with Medal of Honor: Frontline as a semantic
 // reference. Part of the original objcreate.cpp. Each class embeds script data at +0x14
 // after the BSGO_Basic prefix; the scene node and proximity offsets differ per class.
