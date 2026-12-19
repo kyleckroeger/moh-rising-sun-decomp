@@ -241,6 +241,66 @@ the null string overload of `SetAuthoredTransitionState`.
 paths for mesh references, current-weapon firing, targeting and switching
 with stubbed dependencies. In-game behavior remains untested.
 
+## World streaming requests
+
+The three `ReadChunkCallback` functions, `AtomicCancelRequest`,
+`CancelRequest`, `CancelRequestImmediately` and `ReleaseAll` match
+2,480 bytes in GR8E69. The callbacks and cancellation methods agree on
+the following runtime layout in `world_object.cpp`.
+
+- The world holds a compartment list at `+0x50` and a request list at
+  `+0x70`. Their sentinel nodes start at `+0x60` and `+0x80`. The count
+  of requests is the word already used as `streaming` by the foreground
+  worker. The request begins eight bytes into its node.
+- `WorldRequest.h` uses the original nested name `CWorldObject::SRequest`
+  and a scoped 68-byte view with a `CRtcFile` at `+0x34`. The field names
+  and remaining types are inferred. The two pointers at `+0x2c` and
+  `+0x30` expose only a byte count at offset four in the referenced data.
+  These observations describe in-memory access. The CPT and CDB formats
+  remain open.
+- The active request belongs to the first node. On status 1 the callbacks
+  consume the recorded operation, advance both the cursor and file position,
+  and add the completed fraction to progress. A short read schedules
+  another 65,536-byte read at priority 100 unless cancellation is pending.
+  Reaching or passing the end closes the file even during cancellation.
+  The RTC callback uses `GetFileSize` and tests both archive flags before
+  using the buffer address.
+
+| Stream | Reading | Closing |
+| --- | ---: | ---: |
+| CPT | 5 | 6 |
+| RTC | 10 | 11 |
+| CDB | 16 | 17 |
+
+Cancellation checks operation status in states 3, 8 and 14. A completed
+open in one of these states must be closed. Ordinary cancellation leaves
+the request in state 19 with an operation or 20 without one. Immediate
+cancellation waits for outstanding work and removes the request, including
+the embedded archive. It returns a compartment to the file-local factory
+at `0x803075b0` and the streaming block to the world's separate pool when
+present. `ReleaseAll` removes the local collision volumes for selectors
+0 and 5 before destroying the remaining compartments and returning storage.
+
+Three comparisons remain outside the verified image.
+
+| Method | Code bytes | Objdiff | Differing bytes | Remaining differences |
+| --- | ---: | ---: | ---: | --- |
+| `Acquire` | 752 | 99.893616% | 5 | Registers for the compartment list and sentinel |
+| `BeginUpdate` | 284 | 99.718310% | 6 | Registers for the low and high extent vectors |
+| `StartLoadingCompartment` | 460 | 75.626080% | 319 | Stack layout and copying the request into a pooled node |
+
+`Acquire` checks four IDs, skips cancelled requests and spares the
+compartment currently being loaded. It sends message 51 for a compartment
+marked for release. An already pending load suppresses message 50 unless
+the second flag is set. `BeginUpdate` updates the shared compartment and
+the active list, then writes the low and high X and Y sort keys.
+
+`tests/test_world_streaming.py` runs original and compiled PowerPC paths
+with deterministic callbacks. It covers read continuation, cancellation
+and completion, list removal, factory and block returns, acquisition,
+queue insertion and bounds. It does not simulate concurrent disc I/O
+or exercise an in-game level transition.
+
 ## Parked
 
 These still differ, with instruction differences in brackets; drafts are kept outside the

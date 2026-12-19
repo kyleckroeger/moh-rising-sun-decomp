@@ -278,6 +278,9 @@
     "comparisons/ai_BotManInit.json",
     "comparisons/player_weapon_properties.json",
     "comparisons/scene_SoldierAimTarget.json",
-    "comparisons/scene_SoldierSetCurrentWeapon.json"
+    "comparisons/scene_SoldierSetCurrentWeapon.json",
+    "comparisons/scene_WorldObjectAcquire.json",
+    "comparisons/scene_WorldObjectUpdate.json",
+    "comparisons/scene_WorldObjectStartLoading.json"
   ]
 }

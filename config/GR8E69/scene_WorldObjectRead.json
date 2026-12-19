@@ -1,0 +1,61 @@
+{
+  "id": "scene_WorldObjectRead",
+  "source": "src/scene/WorldObjectRead.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800c5144",
+      "size": 972
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a02f8",
+      "size": 24
+    }
+  ],
+  "functions": [
+    {
+      "name": "ReadChunkCallbackCPT__FiiPv",
+      "address": "0x800c5144",
+      "size": 308,
+      "binding": 1
+    },
+    {
+      "name": "ReadChunkCallbackRTC__FiiPv",
+      "address": "0x800c5278",
+      "size": 356,
+      "binding": 1
+    },
+    {
+      "name": "ReadChunkCallbackCDB__FiiPv",
+      "address": "0x800c53dc",
+      "size": 308,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "FILESYS_completeop": "0x802076f4",
+    "FILESYS_read": "0x802079e8",
+    "FILESYS_callbackop": "0x80207330",
+    "FILESYS_close": "0x8020795c",
+    "GetFileSize__C8CRtcFile": "0x8005d0f4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "world_object.cpp",
+  "original_file_index": 896
+}

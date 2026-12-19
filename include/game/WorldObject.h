@@ -36,6 +36,11 @@ class CWorldObject {
     CompartmentIterator BeginCompartments() { return CompartmentIterator(compartments.next); }
     CompartmentIterator EndCompartments() { return CompartmentIterator(&compartments); }
     CWorldObject();
+    struct SRequest;
+    void CancelRequest(SRequest &);
+    void CancelRequestImmediately(dwi::list_iter<SRequest>);
+    void StartLoadingCompartment(int);
+    void ReleaseAll();
     void Acquire(const SAcquireSet &, bool, bool);
     void *Borrow(int &);
     void Return();
@@ -86,7 +91,8 @@ class CWorldObject {
     unsigned char unknown_134[4];
     float progress;       // +0x138, numerator used by the foreground worker.
     int compartmentCount; // +0x13c, scaled by three. Name inferred.
-    unsigned char unknown_140[8];
+    int sharedLoaded;    // +0x140
+    unsigned char unknown_144[4];
     void **borrowedBlocks[4]; // +0x148; what Borrow took, cleared by Return.
 };
 

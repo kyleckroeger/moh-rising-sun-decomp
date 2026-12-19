@@ -3005,7 +3005,10 @@
     "scene_SoldierFireCurrent.json",
     "scene_SoldierEjectHelmet.json",
     "scene_SoldierHelmetOffset.json",
-    "scene_SoldierBindHeadMesh.json"
+    "scene_SoldierBindHeadMesh.json",
+    "scene_WorldObjectRead.json",
+    "scene_WorldObjectCancel.json",
+    "scene_WorldObjectRelease.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",
