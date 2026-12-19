@@ -6,20 +6,38 @@ extern "C" int strcmp(const char*, const char*);
 // Buffer views follow the original access widths. See docs/Rendering.md.
 struct COORD2 { float x, y; };
 
+namespace EAGLInternal {
+extern MATRIX4 gGlobalModelMatrix;
+extern MATRIX4 gGlobalViewProjectionMatrix;
+extern MATRIX4 gGlobalModelViewProjectionMatrix;
+extern MATRIX4 gGlobalModelViewMatrix;
+}
+
 namespace EAGL {
+class DrawArray;
 class DynamicModel {
 public:
-    unsigned char unknown[88]; // DynamicModel allocation in DrawArray::DrawArray.
+    MATRIX4 transform;
+    int unknown_40;
+    int capacity;
+    int count;
+    GeoPrim** primitives;
+    DrawArray** arrays;
+    unsigned char unknown_54[4]; // 88 bytes allocated in DrawArray::DrawArray.
     DynamicModel();
     ~DynamicModel();
     static void* operator new(unsigned int n) { return EAGLInternal::EAGLMalloc(n, 0); }
-    void AddGeoPrim(GeoPrim*);
+    static void operator delete(void* p, unsigned int n) { EAGLInternal::EAGLFree(p, n); }
+    int AddGeoPrim(GeoPrim*);
     void Draw();
     void SetModelMatrix(const MATRIX4&);
 };
 
 class GeoPrim {
 public:
+    static int gLastIdentifier;
+    static int gLastCompBlockIdx;
+    void Optimize(int);
     RenderMethod* method;
     int unknown_04;
     EAGLInternal::ParameterSlot parameters[1]; // Variable-length tail.
@@ -52,7 +70,7 @@ public:
     int unknown_28;
     int parameter;
     int overlap;
-    int unknown_34;
+    int unknown_34; // Count supplied by DynamicModel::Draw.
     unsigned char* displayList;
 
     DrawArray();

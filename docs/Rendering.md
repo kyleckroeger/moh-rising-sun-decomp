@@ -344,6 +344,31 @@ uses the current batch length. The designated count slot points to the shared
 word in `Elem_This`. The complete allocation label, alignment warning and
 static storage are checked separately from the 5,820 code bytes.
 
+The [dynamic model](../include/game/EAGLDraw.h) starts with an identity transform.
+`AddGeoPrim` grows parallel arrays from 16 entries by doubling capacity, copying existing
+entries and clearing new draw-array slots. Its return value is the appended index.
+The allocation strings include an unused spelling between the two referenced labels.
+The destructor deletes owned draw arrays, then frees their pointer storage. It frees
+only the pointer storage for the primitive list.
+
+[Dynamic drawing](../src/eagl/eagl_dynamic_model_draw.cpp) dispatches through each
+primitive's render method unless a draw array replaces it. Both paths use the current
+model matrix. [Model drawing](../src/eagl/eagl_model_draw.cpp) also supports sphere
+culling, variation patches and groups. Each group in the command stream has a count
+followed by that many primitive pointers. A hidden group advances over the same number of
+words. The optimization pass starts its primitive indices at zero for each group.
+
+The [model view](../include/game/EAGLModel.h) retains the transform at `+12` and the
+bounding sphere at `+140`. The child lists at `+164`, `+168` and `+172` respectively
+use the parent matrix, the child's own matrix and a transform composed with the
+parent. The last-drawn frame at `+220` starts five frames behind the current counter.
+Deletion waits when the unsigned difference is zero or one. Field names and helper
+boundaries are descriptive, and the view covers only the accessed prefix.
+
+[Isolated PowerPC tests](../tests/test_eagl_models.py) compare the original code
+with the linked units using stubbed allocator, matrix, device and render calls. They
+check child dispatch and transform arguments without testing the resulting pixels.
+
 The deleting destructors pass 200 and 220 bytes to the free callback for
 Gouraud and textured objects respectively. Each constructor points the embedded
 primitive at its [registered method](#material-registration-and-vertex-arrays).

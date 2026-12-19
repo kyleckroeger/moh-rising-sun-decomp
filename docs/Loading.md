@@ -7,6 +7,20 @@ reconstruction to Rising Sun's older `EAGL` interface. The remaining initializer
 resolver and unfinished lookup bodies stay original context. Current accepted
 ranges are recorded in the project manifest and verified progress snapshot.
 
+## Shape registration
+
+The [shape directory routines](../src/eagl_loading/eagl_loader_shapes.cpp) were
+reconstructed directly from GR8E69. They read a count at `+8` and relative shape offsets
+at `+20 + 8*i`. The rest of the directory remains unknown. `RegisterShapes` uses the
+`shape_` prefix with a long name of up to four characters, otherwise it strips trailing
+spaces from the four-character directory name. Existing symbols keep their addresses.
+
+`UnRegisterShapes` always uses the directory name and pads trailing nulls or whitespace
+with spaces. It removes a key only when the stored address matches the current shape.
+The [isolated tests](../tests/test_eagl_models.py) preserve these different name paths
+with stubbed name readers and symbol lookups. The two functions share one verified
+prefix literal. No complete archive format is assumed.
+
 ## Reference and storage evidence
 
 The reference is [dbalatoni13/nfsmw at revision

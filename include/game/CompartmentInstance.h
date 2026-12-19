@@ -6,19 +6,8 @@
 #define GAME_COMPARTMENT_INSTANCE_H
 #include "profile.h"
 #include <vector>
-#include "EAGLTransform.h"
+#include "EAGLModel.h"
 #include "ResourceTypes.h"
-
-namespace EAGL {
-class Model {
-  public:
-    unsigned char unknown00[12];
-    MATRIX4 transform; // +0x0c
-    unsigned char unknown4c[140 - 76];
-    COORD3 boundCenter; // +0x8c
-    float boundRadius;  // +0x98
-};
-}
 
 class CCompartment {
   public:

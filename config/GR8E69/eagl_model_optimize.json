@@ -1,0 +1,62 @@
+{
+  "id": "eagl_model_optimize",
+  "source": "src/eagl/eagl_model_optimize.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801daad0",
+      "size": 360
+    }
+  ],
+  "functions": [
+    {
+      "name": "ModelConstructor__12EAGLInternalPvPQ24EAGL13DynamicLoaderPCc",
+      "address": "0x801daad0",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "ModelDestructor__12EAGLInternalPv",
+      "address": "0x801dab04",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "Optimize__Q24EAGL5Model",
+      "address": "0x801dab24",
+      "size": 212,
+      "binding": 1
+    },
+    {
+      "name": "Patch__Q24EAGL5ModelPQ24EAGL9Variation",
+      "address": "0x801dabf8",
+      "size": 64,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_Q24EAGL13RenderContext.gCurrentFrameNumber": "0x802ce208",
+    "CheckIfSafeToDelete__Q24EAGL5Model": "0x801dae68",
+    "Optimize__Q24EAGL7GeoPrimi": "0x801dd988"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "model.cpp",
+  "original_file_index": 2604
+}

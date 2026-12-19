@@ -32,6 +32,7 @@ public:
     RenderMethod* next;
 
     RenderMethod(Draw, char**, int*, char*);
+    static void (*gCleanUpFunction)();
     static unsigned char* gVertexArrays[26];
     static unsigned char gVertexStrides[26];
     static void IncrementArray(GXAttr, int);

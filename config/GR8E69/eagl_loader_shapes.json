@@ -1,0 +1,60 @@
+{
+  "id": "eagl_loader_shapes",
+  "source": "src/eagl_loading/eagl_loader_shapes.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801d9850",
+      "size": 580
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bbd84",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "RegisterShapes__Q24EAGL13DynamicLoaderPc",
+      "address": "0x801d9850",
+      "size": 300,
+      "binding": 1
+    },
+    {
+      "name": "UnRegisterShapes__Q24EAGL13DynamicLoaderPc",
+      "address": "0x801d997c",
+      "size": 280,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "strcpy": "0x80266a7c",
+    "SHAPE_longname": "0x80206ba4",
+    "strlen": "0x80266b70",
+    "SHAPE_name": "0x80206e94",
+    "_Q24EAGL13DynamicLoader.gSymbolPool": "0x803ff390",
+    "strncpy": "0x80266dd4",
+    "Search__Q24EAGL10SymbolPoolPCcRb": "0x801eb418",
+    "AddSymbol__Q24EAGL10SymbolPoolPCcPv": "0x801eb628",
+    "_ctype_": "0x802bfdac",
+    "RemoveSymbol__Q24EAGL10SymbolPoolPCc": "0x801eb2f8"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

@@ -1,0 +1,56 @@
+{
+  "id": "eagl_dynamic_model_draw",
+  "source": "src/eagl/eagl_dynamic_model_draw.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801da784",
+      "size": 632
+    }
+  ],
+  "functions": [
+    {
+      "name": "Draw__Q24EAGL12DynamicModel",
+      "address": "0x801da784",
+      "size": 632,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_12EAGLInternal.gGlobalModelMatrix": "0x803ff234",
+    "_12EAGLInternal.gGlobalViewProjectionMatrix": "0x803ff2b4",
+    "BuildMatrix__Q24EAGL9TransformPC7MATRIX4": "0x801e21dc",
+    "PrependMatrix__Q24EAGL9TransformPC7MATRIX4": "0x801e24fc",
+    "_12EAGLInternal.gGlobalModelViewProjectionMatrix": "0x803ff2f4",
+    "_12EAGLInternal.gGlobalViewMatrix": "0x803ff1f4",
+    "_12EAGLInternal.gGlobalModelViewMatrix": "0x803ff274",
+    "_12EAGLInternal.CurrentVariation": "0x802cdae0",
+    "GetDebugTokenEnable__Q24EAGL22RenderContextExtension": "0x801dd190",
+    "SendDebugToken__Q24EAGL22RenderContextExtension": "0x801dc914",
+    "_Q24EAGL7GeoPrim.gLastIdentifier": "0x802ce210",
+    "_Q24EAGL7GeoPrim.gLastCompBlockIdx": "0x802ce214",
+    "SetLocalMatrix__Q24EAGL9DrawArrayRC7MATRIX4": "0x801e82fc",
+    "Draw__Q24EAGL9DrawArrayi": "0x801e8224",
+    "_Q24EAGL12RenderMethod.gCleanUpFunction": "0x802ce218"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "model.cpp",
+  "original_file_index": 2604
+}

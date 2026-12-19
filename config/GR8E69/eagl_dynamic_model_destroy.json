@@ -1,0 +1,49 @@
+{
+  "id": "eagl_dynamic_model_destroy",
+  "source": "src/eagl/eagl_dynamic_model_destroy.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801dac38",
+      "size": 348
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._Q24EAGL12DynamicModel",
+      "address": "0x801dac38",
+      "size": 244,
+      "binding": 1
+    },
+    {
+      "name": "SetModelMatrix__Q24EAGL12DynamicModelRC7MATRIX4",
+      "address": "0x801dad2c",
+      "size": 104,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_12EAGLInternal.EAGLFree": "0x802d2e0c",
+    "_._Q24EAGL9DrawArray": "0x801e7df0"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "model.cpp",
+  "original_file_index": 2604
+}

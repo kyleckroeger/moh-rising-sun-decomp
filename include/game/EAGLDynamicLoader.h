@@ -64,6 +64,8 @@ class DynamicLoader {
     bool GetAddr(const char *, const char *, void *&) const;
     bool GetNextSymbol(const char *, int &, Symbol &) const;
     bool GetNextAddr(const char *, int &, void *&) const;
+    static void RegisterShapes(char *);
+    static void UnRegisterShapes(char *);
     static const char *RegisterVar(const char *, void *);
     static void UnRegisterVar(const char *);
     static void *GetRegisteredVar(const char *, bool &);

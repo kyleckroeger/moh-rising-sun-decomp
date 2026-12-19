@@ -3041,7 +3041,15 @@
     "eagl_rendercontext_blur.json",
     "eagl_rendercontext_end.json",
     "eagl_rendercontext_enableblur.json",
-    "eagl_rendercontext_receive.json"
+    "eagl_rendercontext_receive.json",
+    "eagl_dynamic_model_init.json",
+    "eagl_dynamic_model_add.json",
+    "eagl_dynamic_model_draw.json",
+    "eagl_dynamic_model_destroy.json",
+    "eagl_loader_shapes.json",
+    "eagl_model_wait.json",
+    "eagl_model_optimize.json",
+    "eagl_model_draw.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",
