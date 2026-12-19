@@ -1,5 +1,9 @@
 # MathFun reconstruction evidence
 
+The [Frontline follow-up](research/frontline-schedules.md#other-verified-functions)
+recovered the remaining 156-byte angle normalizer. The 16 functions now span the
+entire 1,604-byte interval. The notes below describe the initial fragments.
+
 Fifteen functions, **1,448 matching code bytes**, are reconstructed in seven build fragments from the original 1,604-byte `MathFun.cpp` interval. The newer fragments are under `src/mathfun/`; the initial six-function fragment remains in `src/MathFun.cpp`. These are partial reconstructions of one original file, not recovered translation-unit boundaries. Analysis, reconstruction and verification used AI assistance.
 
 ## Evidence and boundaries

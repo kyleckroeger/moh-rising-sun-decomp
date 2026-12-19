@@ -85,14 +85,7 @@ extern int g_iGermanCreationQueueHeadIndex;
 extern int g_iGermanCreationQueueTailIndex;
 extern int g_iNumGermansQueuedThisFrame;
 
-// A stand-in game object that lets the proximity trigger code see a scene node with no script.
-class BSGO_Dummy : public BSGO_Basic {
-  public:
-    virtual ISceneNode *GetSceneNode();
-    virtual void *GetProximityData();
-    WeakPtr<ISceneNode, 8> sceneNode; // +0x14
-    int proximityData[4];             // +0x2c
-};
+#include "ObjCreateDummy.h"
 class BSGO_Destructable : public BSGO_Basic {
   public:
     virtual ~BSGO_Destructable();

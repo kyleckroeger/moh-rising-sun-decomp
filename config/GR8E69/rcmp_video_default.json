@@ -1,0 +1,46 @@
+{
+  "id": "rcmp_video_default",
+  "source": "src/ea/video_driver_defaults.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80291c68",
+      "size": 56
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._Q24RCMP12VIDEO_DRIVER",
+      "address": "0x80291c68",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "CompleteDraw__Q24RCMP12VIDEO_DRIVER",
+      "address": "0x80291c9c",
+      "size": 4,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.Q24RCMP12VIDEO_DRIVER": "0x802ec180",
+    "__builtin_delete": "0x801a8990"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

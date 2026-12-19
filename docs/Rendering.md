@@ -491,9 +491,10 @@ animation at most once per frame count. `CStaticAnimMesh` adds a frame table at 
 count at `+0x20` and ticks per frame at `+0x24`. `SetFrame` selects the frame's mesh, and `Draw`
 selects the requested frame, draws, then returns to frame 0.
 
-Not reconstructed: `Init`, `InitAnimatedTexturesOnly`, the texture registration functions,
-`SetAllShapesClamped`, the destructors (which emit the class table), `InitClass`, `GetBasis`,
-and the inline default constructor.
+The [default constructor](research/frontline-schedules.md#other-verified-functions)
+now has a verified standalone definition. Unreconstructed methods include
+`Init`, `InitAnimatedTexturesOnly`, the texture registration functions,
+`SetAllShapesClamped`, the destructors, `InitClass` and `GetBasis`.
 
 `CStaticMesh::Draw` queues one command per mesh part. The first part sorts by its own address and
 the second by its view depth squared, capped at 1000000 and scaled by 256. `DrawMesh` sets the

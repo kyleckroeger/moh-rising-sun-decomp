@@ -1,0 +1,45 @@
+{
+  "id": "compare_player_peek_side",
+  "source": "src/player/PlayerPeekLeftRight.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800b6be4",
+      "size": 808
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029f3a8",
+      "size": 32
+    }
+  ],
+  "functions": [
+    {
+      "name": "PeekLeftRight__13CPlayerObject",
+      "address": "0x800b6be4",
+      "size": 808,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_inputMgr": "0x803077c4",
+    "GetValue__C13CInputManagerUcUs": "0x800d6f08",
+    "SetPos__7CMatrixRC8CVector3": "0x8007ae7c",
+    "sqrtf": "0x80270538",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "FastInverse__7CMatrixRC7CMatrix": "0x8007b164"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "player.cpp",
+  "original_file_index": 835,
+  "comparison_functions": [
+    "PeekLeftRight__13CPlayerObject"
+  ],
+  "context_units": [],
+  "evidence": "docs/research/frontline-player.md",
+  "profile_from": "player_respawn.json"
+}

@@ -166,7 +166,6 @@
     "comparisons/gc_interface_find.json",
     "comparisons/audio_restart.json",
     "comparisons/audio_poll.json",
-    "comparisons/audio_load.json",
     "comparisons/mix_path_status.json",
     "comparisons/sound_stream_fade.json",
     "comparisons/mix_row.json",
@@ -290,6 +289,15 @@
     "comparisons/sound_snddrv_init.json",
     "comparisons/sound_sfilter_remove.json",
     "comparisons/sound_sfir_coeffs.json",
-    "comparisons/sound_sst_parsedata.json"
+    "comparisons/sound_sst_parsedata.json",
+    "comparisons/scene_hier_velocity.json",
+    "comparisons/compartment_local_volume.json",
+    "comparisons/player_play_sounds.json",
+    "comparisons/player_update_height.json",
+    "comparisons/player_peek_side.json",
+    "comparisons/player_attempt_facing.json",
+    "comparisons/player_attempt.json",
+    "comparisons/player_set_mounted.json",
+    "comparisons/script_add_player_ammo.json"
   ]
 }

@@ -1,0 +1,42 @@
+{
+  "id": "script_preload_script_callback",
+  "source": "src/script/preload_script_callback.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800f8bf4",
+      "size": 84
+    }
+  ],
+  "functions": [
+    {
+      "name": "BSUtilPreLoadScriptCallback__FP24LevelFileContentsStruct_",
+      "address": "0x800f8bf4",
+      "size": 84,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "strcpy": "0x80266a7c",
+    "strlen": "0x80266b70",
+    "BSFileGetClass__FPCcPP14BSClass_struct": "0x800f44e4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "bsutil.cpp",
+  "original_file_index": 1136
+}

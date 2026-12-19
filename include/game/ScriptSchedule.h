@@ -4,10 +4,12 @@
 struct BSObject;
 struct BSScheduleRegistrationRecord_struct;
 
-// Method-only view of the script scheduler; storage and size remain original.
+// Inferred 28-byte scheduler view. See docs/research/frontline-schedules.md.
 class BSSchedule {
   public:
     typedef bool (*Check)(BSObject *, int, int, int, int, int, int *, int *);
+    BSSchedule();
+    BSScheduleRegistrationRecord_struct *GetRegistration(const BSObject *) const;
     void Init(Check, int, int);
     void Reset(Check, int, int);
     void Shutdown();
@@ -15,7 +17,17 @@ class BSSchedule {
     void Unregister(BSScheduleRegistrationRecord_struct *);
     void Unregister(BSObject *);
     BSScheduleRegistrationRecord_struct *Register(BSObject *, unsigned short, bool, int, int, int, int, int);
+
+  private:
+    bool active;
+    int count;
+    BSScheduleRegistrationRecord_struct *head;
+    Check callback;
+    int frame;
+    int interval;
+    int maxPerUpdate;
 };
+typedef char BSScheduleSizeCheck[sizeof(BSSchedule) == 28 ? 1 : -1];
 
 // Original schedulers; these declarations do not allocate them.
 extern BSSchedule g_TargetSearchSchedule;

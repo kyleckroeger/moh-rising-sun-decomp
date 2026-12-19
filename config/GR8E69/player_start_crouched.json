@@ -1,0 +1,46 @@
+{
+  "id": "player_start_crouched",
+  "source": "src/player/PlayerStartCrouched.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800ad64c",
+      "size": 388
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029f034",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "StartPlayerCrouched__13CPlayerObject",
+      "address": "0x800ad64c",
+      "size": 388,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "Set__6CLine3RC8CVector3T1": "0x80281690",
+    "TransformedCopy__11CVolCapsuleRC7IVolumeRC7CMatrix": "0x8014241c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "player.cpp",
+  "original_file_index": 835
+}

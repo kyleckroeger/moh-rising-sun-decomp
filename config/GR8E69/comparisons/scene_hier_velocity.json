@@ -1,0 +1,37 @@
+{
+  "id": "compare_scene_hier_velocity",
+  "source": "src/scene/HierObjectVelocity.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800d0b84",
+      "size": 168
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a15a4",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "GetWorldLinearVelocity__C11CHierObject",
+      "address": "0x800d0b84",
+      "size": 168,
+      "binding": 1
+    }
+  ],
+  "externals": {},
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "hierobject.cpp",
+  "original_file_index": 935,
+  "comparison_functions": [
+    "GetWorldLinearVelocity__C11CHierObject"
+  ],
+  "context_units": [],
+  "evidence": "docs/research/frontline-schedules.md",
+  "profile_from": "scene_ObjCreateBSGO.json"
+}

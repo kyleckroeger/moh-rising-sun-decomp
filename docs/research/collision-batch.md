@@ -87,6 +87,17 @@ The separating-axis enum names are recovered, but the enumerator names are not.
   and calls virtual `GetRadius` for classification and again for contact depth.
   Its nearest-point and segment-distance dependencies remain original context.
 
+## Box contact dispatch follow-up
+
+The [Frontline v1.0 switch](https://github.com/kyleckroeger/moh-frontline-decomp/blob/0c72cd69ec2edfdf286e1ebfe90cb466daaca801/src/game/box.cpp#L419-L627)
+informed a second pass at the 15 contact axes. The explicit zero case
+performs no axis calculation. The sign helper now uses the same target-specific
+bit reinterpretation as `box_box_axis`. The native body grew to 9,312 bytes
+and similarity rose from 57.296177% to 59.793560%. All 2,000 original/native
+box cases passed, exercising every nonzero axis. This remains a comparison.
+A separate triangle/capsule multiplication change reduced similarity and was
+discarded.
+
 ## Measurements
 
 These are whole-function objdiff measurements, including every native instruction.

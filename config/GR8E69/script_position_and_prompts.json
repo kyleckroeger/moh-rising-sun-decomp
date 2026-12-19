@@ -19,12 +19,12 @@
     {
       "name": ".text",
       "address": "0x8011b824",
-      "size": 2220
+      "size": 3668
     },
     {
       "name": ".rodata",
       "address": "0x802a6050",
-      "size": 32
+      "size": 64
     }
   ],
   "functions": [
@@ -81,6 +81,12 @@
       "address": "0x8011beec",
       "size": 484,
       "binding": 1
+    },
+    {
+      "name": "BIFunc_UpdateFragCount__FPPiPv",
+      "address": "0x8011c0d0",
+      "size": 1448,
+      "binding": 1
     }
   ],
   "externals": {
@@ -95,7 +101,17 @@
     "_vt.10SoundEvent": "0x802e4ce8",
     "_vt.15SoundAliasEvent": "0x802ead68",
     "GetStringCRC__FPCc": "0x801acb98",
-    "SendEvent__15SoundAliasEvent": "0x801679b0"
+    "SendEvent__15SoundAliasEvent": "0x801679b0",
+    "memset": "0x80266778",
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "g_pBSObject": "0x8031d100",
+    "g_GameSettings": "0x802f80c8",
+    "Add_MPPlayerKilled__13CGameSettingsP16IMovingSceneNodeT1": "0x8016dac4",
+    "strcpy": "0x80266a7c",
+    "g_bTeamDM": "0x802c1b34",
+    "sprintf": "0x80263a3c",
+    "appendMessageToPrompt__FPCci": "0x8010652c",
+    "displayPromptBuffer__Fsf": "0x801062dc"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

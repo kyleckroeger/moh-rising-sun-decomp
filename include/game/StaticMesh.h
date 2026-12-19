@@ -76,7 +76,12 @@ public:
     int numFrames;       // +0x20
     int ticksPerFrame;   // +0x24
 };
-// Defined after CStaticAnimMesh: that class's inline constructor calls this one out of line in the
-// original, while direct construction inlines it.
-inline CStaticMesh::CStaticMesh() : mesh(0), lighting(1), fogging(1), animShapes(0), unknown10(-1), unknown14(-1) {}
+
+// The original has both direct inlining and a standalone definition. Keep
+// this after CStaticAnimMesh, whose constructor calls the standalone body.
+#ifndef STATIC_MESH_DEFAULT_IMPLEMENTATION
+inline
+#endif
+CStaticMesh::CStaticMesh()
+    : mesh(0), lighting(1), fogging(1), animShapes(0), unknown10(-1), unknown14(-1) {}
 #endif
