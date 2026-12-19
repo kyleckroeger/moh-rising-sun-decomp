@@ -2970,7 +2970,14 @@
     "trigger_proximity_walk.json",
     "trigger_proximity_messages.json",
     "trigger_proximity_climbing.json",
-    "bpd_property_setup.json"
+    "bpd_property_setup.json",
+    "script_ai_set_move_point.json",
+    "script_setup_grenade_shot.json",
+    "script_set_fog_params.json",
+    "script_set_default_fog_params.json",
+    "script_evaluate_point_on_path.json",
+    "script_mmg_props.json",
+    "script_detach_soldier_item.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

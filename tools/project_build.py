@@ -153,7 +153,10 @@ def validate_shared_rodata(unit, section, by_id):
                 "compiler_flags", "include_dirs"))):
         raise ValueError("Invalid shared read-only pool or source scope")
     expected = {"name": ".rodata", "address": section["address"], "size": section["size"]}
-    if [s for s in owner["sections"] if s["name"] == ".rodata"] != [expected]:
+    if section["name"].startswith(".rodata.") and any(
+            s["name"] == section["name"] for s in owner["sections"]):
+        expected = {k: v for k, v in section.items() if k != "shared_from"}
+    if [s for s in owner["sections"] if s["name"] == expected["name"]] != [expected]:
         raise ValueError("Shared read-only pool needs one complete, independent owner")
 
 

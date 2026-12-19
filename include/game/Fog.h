@@ -11,6 +11,7 @@ struct CFog {
     float start;
     unsigned char unknown54[4];
     float end;
+    void SetW();
 };
 
 extern CFog g_fog;

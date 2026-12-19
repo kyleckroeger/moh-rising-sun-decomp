@@ -1,0 +1,58 @@
+{
+  "id": "script_ai_set_move_point",
+  "source": "src/script/ai_set_move_point.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800fc348",
+      "size": 2332
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a58d4",
+      "size": 32
+    }
+  ],
+  "functions": [
+    {
+      "name": "BIFunc_AISetMovePoint__FPPiPv",
+      "address": "0x800fc348",
+      "size": 1184,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_Soldier_AISetMovePoint__FPPiPv",
+      "address": "0x800fc7e8",
+      "size": 1148,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_iCurrentBIFIndex": "0x803263e4",
+    "g_pBuiltInFunctions": "0x8032638c",
+    "GetTargetGuessPosition__12CAITargetingR8CVector3": "0x800ee468",
+    "GetPosition__C13TriggerObjectR8CVector3": "0x80122c4c",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "GetMatrix__C13TriggerObjectR7CMatrix": "0x80122d30",
+    "SetMovePoint__F14EMovePointTypeP10ISceneNodeR8CVector3f": "0x800fc290"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "bsbifunc.cpp",
+  "original_file_index": 1146
+}

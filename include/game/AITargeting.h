@@ -101,6 +101,7 @@ public:
     static _LocationTargetInfo GetLocationTarget(int);
     bool IsNonAITarget() const;
     bool HasValidTarget() const;
+    float TestGrenadeShot(float);
     bool GetTargetGuessPosition(CVector3 &);
 };
 typedef char AITargetingPrefixCheck[sizeof(CAITargeting) == 0x10c ? 1 : -1];

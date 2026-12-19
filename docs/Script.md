@@ -2249,3 +2249,43 @@ and the small scope object that saves and restores the allocation id. The file s
 initialization and the unreferenced "Trying to unregister" string are not reconstructed:
 the original's initializer registers no destructor for the two maps, while a file-scope map
 here does.
+
+## Movement, grenade selection and held items
+
+The two `AISetMovePoint` built-ins use a target estimate for types 1 and 2,
+a script object's scene node for 3, trigger positions for 4 and 5, a matrix
+front vector minus trigger position for 6, a scene node for 7 and a vector
+argument for 11. Type 10 adds 1.5 times the rotated local negative Y axis
+to the trigger position. Both return a success word. The receiver form
+falls back to its own position and type 3. The explicit soldier form
+dispatches even on failure, so callers must supply a usable target.
+The local `EvaluatePointOnPath` assumes an existing path ID and an in-range
+fraction. It multiplies by the last segment index, truncates for the segment
+and passes the remainder to `Expand`.
+
+`SetUpGrenadeShot` checks mask bits 1, 2 and 4 in that order. It takes the
+first result other than -1 from tests at approximately 20, 45 and 5 degrees.
+The result at script data +0xb0 is only meaningful after an attempt. With
+no valid target or no enabled bit, the original still copies a stack word.
+
+The machine-gun prop handlers use `lt_hand` and `rt_hand` for slots 0 and 1.
+`DetachFromSoldier` also handles `JO_gun` and `JO_prop`. Dropping adds the
+item to the scene and requests a proximity update for a weapon. Otherwise,
+a live script subject goes to `DelayDestroyObject`. The scoped animation
+interface exposes the detached item as a word. Its use as a static object
+pointer follows the observed calls and soldier implementation.
+
+## Script fog parameters
+
+`SetFogParams` reads start, end and RGB as floats. A negative channel or
+unordered blue comparison selects level resource 27, with magenta as the
+fallback. The distances still come from the arguments. `SetDefaultFogParams`
+uses that resource for both colour (records 8–10) and distances (11–12)
+and only adjusts the stack if it is missing. Both store full RGBA in `g_fog`,
+send the renderer each byte shifted right once and call `SetW` after each
+distance store. The helpers in `ScriptFog.h` describe that common sequence.
+
+`tests/test_script_actions.py` compares the original and compiled PowerPC
+routines with stubbed scene, script, targeting, path and rendering calls.
+It seeds the unchecked grenade scratch slot to observe the original copy.
+These checks do not exercise a running level.
