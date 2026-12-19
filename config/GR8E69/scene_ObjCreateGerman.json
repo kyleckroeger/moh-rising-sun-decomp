@@ -23,8 +23,32 @@
     },
     {
       "name": ".rodata",
+      "address": "0x802a7068",
+      "size": 400
+    },
+    {
+      "name": ".rodata.hit_points",
+      "address": "0x802a705c",
+      "size": 12,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.weapon_slots",
+      "address": "0x802a701c",
+      "size": 36,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.german_keys",
       "address": "0x802a6ff8",
-      "size": 512
+      "size": 36,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.prop_keys",
+      "address": "0x802a7040",
+      "size": 28,
+      "target_name": ".rodata"
     }
   ],
   "functions": [

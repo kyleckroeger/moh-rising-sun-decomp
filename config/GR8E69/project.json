@@ -3018,7 +3018,13 @@
     "scene_SoldierValues.json",
     "scene_SoldierNearMiss.json",
     "scene_SoldierSave.json",
-    "scene_SoldierLipSyncFilter.json"
+    "scene_SoldierLipSyncFilter.json",
+    "scene_ObjCreateQueueGerman.json",
+    "scene_ObjCreatePlayer.json",
+    "scene_ObjCreateThrown.json",
+    "scene_ObjCreateCollisionVolume.json",
+    "scene_ObjCreateRootHier.json",
+    "scene_ObjCreateDestructable.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

@@ -34,10 +34,10 @@ class SourceVerification(unittest.TestCase):
         for unit in self.units:
             verify_unit(self.original, Elf32(self.linked(unit['id'])), unit)
         result = progress(self.original, self.units, self.project)
-        self.assertEqual(result['matching_code_bytes'], 1584648)
+        self.assertEqual(result['matching_code_bytes'], 1592204)
         self.assertEqual(result['total_executable_code_bytes'], 2492032)
         self.assertGreaterEqual(result['percent'], 25)
-        self.assertEqual(result['categories']['reconstructed_game'], 1188300)
+        self.assertEqual(result['categories']['reconstructed_game'], 1195856)
         self.assertEqual(result['categories']['restored_library'], 396348)
 
     def test_private_ppp_entry_point_requires_its_function_symbol(self):
@@ -245,6 +245,9 @@ class SourceVerification(unittest.TestCase):
                                      (0x802A5D18, 'script_soldier_attach', 8),
                                      (0x802A55FC, 'script_soldier_attach', 8),
                                      (0x802A5C78, 'script_set_prop_draw', 8),
+                                     (0x802A705C, 'scene_ObjCreateGerman', 12),
+                                     (0x802A701C, 'scene_ObjCreateGerman', 36),
+                                     (0x802A722C, 'scene_ObjCreateCollisionVolume', 180),
                                      (0x802BDAD8, 'eagl_gouraud_lifetime', 36)]:
             copies = [(b['unit'], b['size']) for b in report['source_blobs']
                       if b['address'] == address]

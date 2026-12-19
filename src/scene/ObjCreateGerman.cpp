@@ -7,6 +7,13 @@
 #include "AIDoodad.h"
 #include "ScriptStartup.h"
 #include "ObjCreate.h"
+#include "ObjCreateFields.h"
+
+static const char unknownTeam[28] __attribute__((section(".rodata.german_keys"), aligned(4))) = "Unknown team affiliation\n";
+static const char team[8] __attribute__((section(".rodata.german_keys"), aligned(4))) = "Team";
+static const char grenade[12] __attribute__((section(".rodata.prop_keys"), aligned(4))) = "GrenadeSlot";
+static const char prop[8] __attribute__((section(".rodata.prop_keys"), aligned(4))) = "Prop";
+static const char propJoint[8] __attribute__((section(".rodata.prop_keys"), aligned(4))) = "JO_prop";
 
 void DebugMsg(const char *, ...);
 void ForceUpdateProximityTriggerStatus(BSGO_Basic *, bool);
@@ -33,7 +40,7 @@ BSGO_Soldier *CreateGerman(TriggerObject *trigger, int value, int animation, boo
     CSoldierObject *soldier = (CSoldierObject *)anim;
     CAnimObjectInterface *self = (CAnimObjectInterface *)anim;
     int collision;
-    switch (trigger->GetInt("Team")) {
+    switch (trigger->GetInt((char *)team)) {
     case 1:
         collision = 5;
         break;
@@ -46,18 +53,18 @@ BSGO_Soldier *CreateGerman(TriggerObject *trigger, int value, int animation, boo
         break;
     default:
         collision = -1;
-        DebugMsg("Unknown team affiliation\n");
+        DebugMsg(unknownTeam);
     }
     self->SetCollisionId((EClsnId)collision);
-    if (trigger->GetCRC("WeaponSlot1") == 0)
+    if (trigger->GetCRC((char *)weapon1) == 0)
         soldier->AddWeapon(0, 0x5760e46d, 999);
     else
-        soldier->AddWeapon(0, trigger->GetCRC("WeaponSlot1"), 999);
-    soldier->AddWeapon(1, trigger->GetCRC("WeaponSlot2"), 999);
-    soldier->AddWeapon(2, trigger->GetCRC("WeaponSlot3"), 999);
-    soldier->AddWeapon(2, trigger->GetCRC("GrenadeSlot"), 999);
-    if (trigger->GetCRC("Prop"))
-        self->AttachObject(trigger->GetCRC("Prop"), "JO_prop", 0);
+        soldier->AddWeapon(0, trigger->GetCRC((char *)weapon1), 999);
+    soldier->AddWeapon(1, trigger->GetCRC((char *)weapon2), 999);
+    soldier->AddWeapon(2, trigger->GetCRC((char *)weapon3), 999);
+    soldier->AddWeapon(2, trigger->GetCRC((char *)grenade), 999);
+    if (trigger->GetCRC((char *)prop))
+        self->AttachObject(trigger->GetCRC((char *)prop), (char *)propJoint, 0);
     CVector3 position;
     CMatrix matrix;
     float angleX, angleY, angleZ;
@@ -83,7 +90,7 @@ BSGO_Soldier *CreateGerman(TriggerObject *trigger, int value, int animation, boo
     go->proximityData[0] = zero;
     go->proximityData[3] = zero;
     go->proximityData[2] = zero;
-    go->scriptData.hitPoints = trigger->GetInt("HitPoints");
+    go->scriptData.hitPoints = trigger->GetInt((char *)hitPoints);
     go->scriptData.value40 = zero;
     go->scriptData.value44 = zero;
     go->scriptData.value48 = zero;

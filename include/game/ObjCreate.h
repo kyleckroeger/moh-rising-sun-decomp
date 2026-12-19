@@ -85,19 +85,6 @@ extern int g_iGermanCreationQueueHeadIndex;
 extern int g_iGermanCreationQueueTailIndex;
 extern int g_iNumGermansQueuedThisFrame;
 
-// Each object reaches its scene node through this block; it sits after the script data, whose size
-// differs per class.
-struct BSGOBindingLink {
-    BSGOBindingLink *next;     // +0x00
-    BSGOBindingLink *previous; // +0x04
-};
-struct BSGOBinding {
-    unsigned char unknown00[8];
-    BSGOBindingLink link; // +0x08
-    unsigned char unknown10[4];
-    ISceneNode *sceneNode; // +0x14
-};
-
 // A stand-in game object that lets the proximity trigger code see a scene node with no script.
 class BSGO_Dummy : public BSGO_Basic {
   public:
@@ -115,9 +102,13 @@ class BSGO_Destructable : public BSGO_Basic {
     virtual void *GetProximityData();
     static void *operator new(unsigned int);
     static void operator delete(void *);
-    unsigned char scriptData[0x20 - 0x14];
-    BSGOBinding binding;              // +0x20
-    unsigned char proximityData[4];   // +0x38; extent unknown.
+    struct {
+        float hitPoints;   // +0x14
+        int unknown18;
+        void *scriptState; // +0x1c
+    } scriptData;
+    WeakPtr<ISceneNode, 8> target; // +0x20
+    int proximityData[4];          // +0x38
 };
 class CAnimObject;
 class BSGO_Anim : public BSGO_Basic {
@@ -159,6 +150,7 @@ class BSGO_Soldier : public BSGO_Basic {
     WeakPtr<CSoldierObject, 8> target; // +0xe4
     int proximityData[4];              // +0xfc
 };
+class CHierObject;
 class BSGO_Tank : public BSGO_Basic {
   public:
     virtual ~BSGO_Tank();
@@ -168,9 +160,13 @@ class BSGO_Tank : public BSGO_Basic {
     virtual void *GetProximityData();
     static void *operator new(unsigned int);
     static void operator delete(void *);
-    unsigned char scriptData[0xe4 - 0x14];
-    BSGOBinding binding;              // +0xe4
-    unsigned char proximityData[4];   // +0xfc; extent unknown.
+    struct {
+        float hitPoints;
+        void *scriptState;
+        unsigned char unknown_1c[0xe4 - 0x1c];
+    } scriptData;
+    WeakPtr<CHierObject, 8> target; // +0xe4
+    int proximityData[4];           // +0xfc
 };
 class BSGO_Player : public BSGO_Basic {
   public:
@@ -179,9 +175,14 @@ class BSGO_Player : public BSGO_Basic {
     virtual void *GetScriptData();
     virtual ISceneNode *GetSceneNode();
     virtual void *GetProximityData();
-    unsigned char scriptData[0x38 - 0x14];
+    struct {
+        float hitPoints;
+        unsigned char unknown_18[8];
+        void *scriptState;
+        unsigned char unknown_24[0x38 - 0x24];
+    } scriptData;
     ISceneNode *sceneNode;          // +0x38
-    unsigned char proximityData[4]; // +0x3c; extent unknown.
+    int proximityData[4];           // +0x3c
 };
 
 #endif

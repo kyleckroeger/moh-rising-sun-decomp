@@ -1,3 +1,4 @@
+// AI-assisted reconstruction from GR8E69. See docs/SceneObjects.md.
 // AI-assisted reconstruction from GR8E69, with Medal of Honor: Frontline as a semantic
 // reference. Part of the original objcreate.cpp.
 #include "SceneObjects.h"
@@ -20,15 +21,6 @@ class CPlayerObject {
   public:
     void CleanUp();
 };
-
-static inline void Unlink(BSGOBindingLink &link) {
-    if (link.previous)
-        link.previous->next = link.next;
-    if (link.next)
-        link.next->previous = link.previous;
-    link.next = 0;
-    link.previous = 0;
-}
 
 void *BSGO_Destructable::operator new(unsigned int) { return g_pObjectAllocators[0].GetFreeElement(1); }
 void *BSGO_Soldier::operator new(unsigned int) { return g_pObjectAllocators[1].GetFreeElement(1); }
@@ -68,51 +60,44 @@ void BSGO_Anim::Destroy() {
 
 void BSGO_Tank::Destroy() {
     RemoveObjectFromList(this, (BSGO_Basic **)&g_pTankList);
-    BSGOBinding *b = &binding;
-    g_scene.Remove(*b->sceneNode);
-    ((CStaticObjectInterface *)b->sceneNode)->CleanUp();
+    WeakPtr<CHierObject, 8> *b = &target;
+    g_scene.Remove(*((ISceneNode *)b->GetSubject()));
+    ((CStaticObjectInterface *)b->GetSubject())->CleanUp();
     DestroyBSObject(script);
     script = 0;
-    Unlink(binding.link);
-    b->sceneNode = 0;
+    target.Assign(0);
     delete this;
 }
 
 void BSGO_Destructable::Destroy() {
     RemoveObjectFromList(this, (BSGO_Basic **)&g_pBoxList);
-    BSGOBinding *b = &binding;
-    g_scene.Remove(*b->sceneNode);
-    int local = b->sceneNode->GetLocalBoundingVolume((ISceneNode::EVolumeType)3);
+    WeakPtr<ISceneNode, 8> *b = &target;
+    g_scene.Remove(*b->Get());
+    int local = b->Get()->GetLocalBoundingVolume((ISceneNode::EVolumeType)3);
     if (local)
         FreeBoxVolume((void *)local);
-    int world = b->sceneNode->GetWorldBoundingVolume((ISceneNode::EVolumeType)3);
+    int world = b->Get()->GetWorldBoundingVolume((ISceneNode::EVolumeType)3);
     if (world && world != local)
         FreeBoxVolume((void *)world);
-    
+
     switch (script->nativeObject->GetNativeBindingType()) {
-    default:
-        b = &binding;
-        break;
     case 2:
         {
-            BSGOBinding *current = &binding;
-            g_pEnvModMechAllocator.FreeElement(current->sceneNode);
-            b = current;
+            WeakPtr<ISceneNode, 8> *current = &target;
+            g_pEnvModMechAllocator.FreeElement(current->Get());
         }
         break;
     case 1:
     case 4:
         {
-            BSGOBinding *current = &binding;
-            CStaticObjectFactory::DeallocateStaticObject((CStaticObject *)current->sceneNode);
-            b = current;
+            WeakPtr<ISceneNode, 8> *current = &target;
+            CStaticObjectFactory::DeallocateStaticObject((CStaticObject *)current->Get());
         }
         break;
     }
     DestroyBSObject(script);
     script = 0;
-    Unlink(binding.link);
-    b->sceneNode = 0;
+    target.Assign(0);
     delete this;
 }
 

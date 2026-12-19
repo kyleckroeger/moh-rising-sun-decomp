@@ -1,0 +1,62 @@
+{
+  "id": "scene_ObjCreatePlayer",
+  "source": "src/scene/ObjCreatePlayer.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8012ac14",
+      "size": 436
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a73b0",
+      "size": 16
+    },
+    {
+      "name": ".rodata.hit_points",
+      "address": "0x802a705c",
+      "size": 12,
+      "target_name": ".rodata",
+      "shared_from": "scene_ObjCreateGerman"
+    }
+  ],
+  "functions": [
+    {
+      "name": "CreatePlayer__FP13TriggerObjecti",
+      "address": "0x8012ac14",
+      "size": 436,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_pPlayers": "0x803e7554",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "GetMatrix__C13TriggerObjectR7CMatrix": "0x80122d30",
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "g_GameSettings": "0x802f80c8",
+    "GetInt__C13TriggerObjectPCc": "0x80122844",
+    "GetChildScript__C13TriggerObject": "0x8012308c",
+    "CreateBSObject__FPCcPP8BSObjectP10BSGO_BasicP13TriggerObjectPPv": "0x800f6b5c",
+    "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90",
+    "InitAI__13CPlayerObject": "0x800ac9c8"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "objcreate.cpp",
+  "original_file_index": 1242
+}
