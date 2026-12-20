@@ -26,8 +26,8 @@ EClsnState CCDBObject::TestCDBBranchNodeCollision(
     projections.x = (float)fabs(projections.x);
     projections.y = (float)fabs(projections.y);
     projections.z = (float)fabs(projections.z);
-    CVector3 extents(volume.halfSize[0], volume.halfSize[1],
-                     volume.halfSize[2]);
+    CVector3 extents(volume.halfWidth, volume.halfDepth,
+                     volume.halfHeight);
     float radius = CollisionDot(projections, extents);
     float d = CollisionDot(normal, volume.center) - node->distance;
     float side = d - radius;

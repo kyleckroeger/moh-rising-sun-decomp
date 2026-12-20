@@ -22,6 +22,13 @@ struct CardFileInfoView {
     const unsigned short *unknown24, *unknown28;
     int unknown2c;
 };
+struct CardStartInfoView {
+    CardFileInfoView file;
+    int blockCount; // +0x30
+    Realmc::CardID card; // +0x34; zeroed with the record.
+    int unknown38, unknown3c, requiredFiles, requiredBlocks, unknown48;
+};
+typedef char CardStartInfoSizeCheck[sizeof(CardStartInfoView) == 76 ? 1 : -1];
 struct CardMessageView {
     int id, result, trc;
     const unsigned short *text;
@@ -51,7 +58,7 @@ public:
     virtual void Seek(); virtual void Flush(); virtual void SetFileAttribute();
     virtual void FindFile(const Realmc::CardID &, const char *, const char *);
     virtual Realmc::Message *GetMessage(int);
-    virtual void SendMessage(int, int); virtual void SetTrcMessageFile(); virtual int IsBusy();
+    virtual void SendMessage(int, int); virtual void SetTrcMessageFile(const void *); virtual int IsBusy();
     virtual const unsigned short *GetCardName(const Realmc::CardID &);
     virtual int GetBlockSize(const Realmc::CardID &); virtual void *GetBlockCalculator();
     virtual ~CardInterfaceView();
@@ -60,6 +67,7 @@ public:
 };
 class CMemoryCardGC : public CMemoryCard {
 public:
+    CMemoryCardGC();
     ~CMemoryCardGC();
     void Init();
     void IssueStart();
@@ -74,7 +82,7 @@ public:
     int SaveSuccessful() const; int LoadSuccessful() const;
     int DefaultReply() const; int DeclinedToSave() const;
     CardInterfaceView *interface; // +8
-    unsigned char startInfo[76]; // +0xc; not interpreted here.
+    CardStartInfoView startInfo; // +0xc
     CardFileInfoView fileInfo; // +0x58
     int saveSuccess, loadSuccess, operationActive; // +0x88, 0x8c, 0x90
     ScanTask *scanTask; const Device *scanDevice; // +0x94, 0x98

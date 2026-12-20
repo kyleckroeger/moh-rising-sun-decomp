@@ -25,7 +25,7 @@ public:
     int hipJoints[2];      // +8: left and right joint indices.
     void *field10;
     float scale;
-    float field18;
+    float alpha; // +0x18, distance fade multiplied by the shadow scale.
     CProjector *projector;
     void *field20;
 };

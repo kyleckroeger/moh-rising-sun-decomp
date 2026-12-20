@@ -5,6 +5,7 @@
 namespace EAGL {
 class GCBuffer {
   public:
+    GCBuffer(const char *);
     char *start;
     char *current;
     unsigned int size;

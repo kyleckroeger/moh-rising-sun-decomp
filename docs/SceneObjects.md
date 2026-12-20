@@ -612,3 +612,28 @@ motion indexing, hierarchy storage, resource variants, bullet branches,
 mounted flash and soldier update state. Its deterministic substitutes
 cover scene services, math calls, particles and script events. It does
 not exercise a live level or the shoulder expansion path.
+
+## Soldier and mounted object drawing
+
+The soldier queues its team marker before testing the animation pose. A stale
+pose skips both attachments and shadow. A valid pose uses joint 1 to sort
+the head, walks eight attachment slots and clears the mounted-gun state before
+drawing the shadow. The common command and context views in
+`SceneObjectDraw.h` retain the animated object's existing layout. Tank
+flashes use a separate eight-entry mapping into three weapons. They rotate
+around local Y and apply an extra scale for weapon CRC `0x2b31aa85`.
+
+`DrawTeamFlag` is a comparison. The two guarded vectors use the original
+soldier unit's local storage. The native function has the original size
+and vertex tables, with differences in register use. Soldier initialization
+is also a comparison. Its capsule and animated-volume paths converge on box,
+shadow, joint and partition setup. The native function is 44 bytes shorter.
+Both comparisons keep the original executable code in place.
+
+`UpdateSingleAttachedObject` drops a child when its script queue identity
+has changed. Mounted player pitch uses the inverse of the base matrix at
+`+0x940`. `BindMesh` assigns the reference-counted mesh at `+0xc8`.
+`InitMotionData` strips the path and converts newly loaded MVD frame fields
+to native order. `PatchUpMVDFile` accumulates position deltas only when the
+motion flag is set. Cached data bypasses both conversions. See
+`tests/test_respawn_and_drawing.py` for the two-load and mesh ownership checks.

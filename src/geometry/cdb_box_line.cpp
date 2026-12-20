@@ -11,11 +11,11 @@ EClsnState CCDBVolBox::TestCollision(const CLine3 &line, CCollision &, bool) con
     float farTime = 3.4028235e38f;
     CVector3 offset;
     CollisionSub(offset, center, line.start);
-    if (!boxline_testaxis(axisX, offset, line.direction, halfSize[0], nearTime, farTime))
+    if (!boxline_testaxis(axisX, offset, line.direction, halfWidth, nearTime, farTime))
         return (EClsnState)1;
-    if (!boxline_testaxis(axisY, offset, line.direction, halfSize[1], nearTime, farTime))
+    if (!boxline_testaxis(axisY, offset, line.direction, halfDepth, nearTime, farTime))
         return (EClsnState)1;
-    if (!boxline_testaxis(axisZ, offset, line.direction, halfSize[2], nearTime, farTime))
+    if (!boxline_testaxis(axisZ, offset, line.direction, halfHeight, nearTime, farTime))
         return (EClsnState)1;
     if (!(nearTime > 1.0f) && farTime >= 0.0f)
         return (EClsnState)2;

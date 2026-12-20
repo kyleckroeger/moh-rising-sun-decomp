@@ -9,7 +9,7 @@ static inline float Dot(const CVector3 &a, const CVector3 &b) {
 }
 // The box's projected half extent on each plane's normal against the center's distance.
 EClsnState CVolFrustum::TestCollision(const CVolBox &box, CCollision &, bool) const {
-    CVector3 half(box.halfSize[0], box.halfSize[1], box.halfSize[2]);
+    CVector3 half(box.halfWidth, box.halfDepth, box.halfHeight);
     CVector3 axisX(box.axisX), axisY(box.axisY), axisZ(box.axisZ), center(box.center);
     const CPlane *plane = planes;
     for (int i = 0; i < 6; i++, plane++) {

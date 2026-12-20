@@ -606,7 +606,9 @@ class CSoldierObject {
     int emitterSlot;        // +0xf28
     unsigned char unknown_f2c[4];
     CMatrix emitterMatrix;  // +0xf30
-    unsigned char unknown_f70[0xf7c - 0xf70];
+    unsigned char unknown_f70[4];
+    int field_f74;
+    CharacterMeshView *headMesh; // +0xf78, used in Draw.
     // Facial-expression blend state written by BIFunc_SetExpression; names are descriptive.
     struct ExpressionState {
         int current;        // +0xf7c
@@ -635,25 +637,27 @@ class CSoldierObject {
     unsigned char localVolumeType2[0x1030 - 0x1010]; // +0x1010
     unsigned char worldVolumeType2[0x1050 - 0x1030]; // +0x1030
     int voiceHandle;        // +0x1050; -12 when no voice is playing.
-    unsigned char unknown_1054[0x1058 - 0x1054];
+    int field_1054;
     int helmetChance;       // +0x1058; a percentage. Name from Frontline.
     float helmetDamageScale; // +0x105c; name from Frontline.
     unsigned char fadeStorage[0x1070 - 0x1060]; // +0x1060; a CObjectFadeManager. Extent bounded.
     int weaponsRemoved;     // +0x1070; descriptive.
     int headTrackPlayer;    // +0x1074
-    unsigned char unknown_1078[0x1080 - 0x1078];
+    int field_1078, field_107c;
     unsigned char shadowStorage[0x10a8 - 0x1080]; // +0x1080; CCharacterShadow methods run on it. Extent bounded.
     CJawController jaw;     // +0x10a8
-    unsigned char unknown_10e8[4];
+    int field_10e8;
     int mmgFired;           // +0x10ec
     CStaticObject *mountedGun; // +0x10f0
     CWeapon *otherWeapon;   // +0x10f4; destroyed apart from the slot table.
     float hitTimer;         // +0x10f8; name from Frontline.
     int hitCount;           // +0x10fc; name from Frontline.
     signed char headTransState; // +0x1100
-    unsigned char unknown_1101[0x1120 - 0x1101];
+    unsigned char unknown_1101[0x1110 - 0x1101];
+    CVector3 field_1110;
     int fireJoint;           // +0x1120
-    unsigned char unknown_1124[0x1138 - 0x1124];
+    int propJoint; // +0x1124
+    unsigned char unknown_1128[0x1138 - 0x1128];
     unsigned char aimModifier[0x1148 - 0x1138]; // +0x1138; EALA::Character::AimModifier methods run on it.
     int aimSuspended;       // +0x1148; set by BIFunc_SuspendAiming.
     unsigned char unknown_114c[0x12a4 - 0x114c];
@@ -703,6 +707,7 @@ class CSoldierObject {
     static unsigned char m_partitionLower[0x30], m_partitionUpper[0x30], m_partitionLipsynch[0x30];
     void SetLipsynchBlendWeight(float);
     int ShouldDrawFlag(CDrawContext &);
+    static void DrawTeamFlag(CDrawContext &, void **);
     void DrawMuzzleFlash(CDrawContext &, CWeapon *, bool);
     void *GetLipSyncFilterDef();
     static int LipSyncFilterUpdate(void *, int, void *, void *, int);
@@ -968,12 +973,14 @@ class CAttachableObject {
         unsigned char unknown_34[0x50 - 0x34];
         Node nodes[1];
     } **mesh;
-    unsigned char unknown_50[0x300 - 0x50];
+    CMatrix transform; // +0x50
+    unsigned char unknown_90[0x300 - 0x90];
     ISceneNode *children[20]; // +0x300
     CMatrix childMatrices[20];     // +0x350
     int childTypes[20];            // +0x850; 1 static, 2 animated, 3 player.
     unsigned int childQueueIdentity[20]; // +0x8a0
     int childNodes[20];            // +0x8f0
+    CMatrix mountBase;             // +0x940; inverted for mounted player rotation.
     int GetFreeAttachSlot();
     void Draw(CDrawContext &);
     int IsVisible(CDrawContext &) const;
@@ -1014,6 +1021,7 @@ class CTankObject : public CHierObject {
     const CAIDoodad *GetAIDoodad() const;
     CAIObject *GetAIObject();
     CTankObject *AsHierTankObject();
+    void Draw(CDrawContext &);
     void FireSubObject(int);
     void MapWeaponSlot(int, int);
     unsigned char aiDoodad[0xb4c - 0xb40]; // +0xb40; a CAITankDoodad.

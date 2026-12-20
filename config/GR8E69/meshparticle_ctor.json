@@ -1,0 +1,82 @@
+{
+  "id": "meshparticle_ctor",
+  "source": "src/particles/meshparticle_ctor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8006482c",
+      "size": 2536
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80299e20",
+      "size": 32
+    }
+  ],
+  "functions": [
+    {
+      "name": "__18MeshParticleSystem",
+      "address": "0x8006482c",
+      "size": 144,
+      "binding": 1
+    },
+    {
+      "name": "_._18MeshParticleSystem",
+      "address": "0x800648bc",
+      "size": 124,
+      "binding": 1
+    },
+    {
+      "name": "__nw__18MeshParticleSystemUiPv",
+      "address": "0x80064938",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "__dl__18MeshParticleSystemPv",
+      "address": "0x80064940",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "AddParticles__18MeshParticleSystemf",
+      "address": "0x80064944",
+      "size": 2256,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "__15IParticleSystem": "0x80066438",
+    "_vt.18MeshParticleSystem": "0x802e1ce0",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "__builtin_new": "0x801a8910",
+    "clear__Q24_STLt10_List_base2Z12MeshParticleZQ24_STLt9allocator1Z12MeshParticle": "0x802798e8",
+    "__builtin_delete": "0x801a8990",
+    "_._15IParticleSystem": "0x80066494",
+    "MathFunRandomReal__Fff": "0x80133a54",
+    "sqrtf": "0x80270538",
+    "AllocParticle__18MeshParticleSystemRQ24_STLt4list2Z12MeshParticleZQ24_STLt9allocator1Z12MeshParticle": "0x80064688"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "meshparticlesystem.cpp",
+  "original_file_index": 443
+}

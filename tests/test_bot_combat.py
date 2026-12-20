@@ -63,6 +63,68 @@ class BotCombat(unittest.TestCase):
             self.skipTest('Build ' + unit + ' first')
         self.assertEqual(execute(Run()), execute(Run(directory)))
 
+    def test_mounted_gun_tracking(self):
+        def execute(r):
+            scene(r)
+            mmg = addr('g_BotMan') + 96
+            visible = case in ('aim', 'friend', 'outside', 'grenade')
+            r.wr(mmg, GUN)
+            r.wf(mmg + 12, 0, 0, 0.5, 0.5)
+            r.wf(mmg + 64, 1, 2, 3)
+            r.wr(GUN, OTHER_VT)
+            r.wr(DATA + 8, PROFILE)
+            r.slot(OTHER_VT, 248, lambda: DATA)
+            r.slot(OTHER_VT, 568, lambda: r.tracecall('gun', r.rf(r.rr(4), 16)))
+            r.slot(BOT_VT, 184, lambda: r.wf(r.rr(4), 1, 0, 0))
+            r.at('GetPosition__C13TriggerObjectR8CVector3', lambda: r.wf(r.rr(4), 2, 3, 5))
+            r.wf(BOT + 0x190, 0, 0, 9)
+            r.wf(BOT + 0x1cd8, 11 if case == 'wait' else 0)
+            r.wf(BOT + 0x1e84, 0.5)
+            r.wr(BOT + 0x16d0, int(case == 'shot'))
+            r.wf(INFO + 16, 14 if case in ('outside', 'grenade') else 1, 12, 3)
+            r.wf(INFO + 32, 0, 0, 0.25)
+            r.wf(INFO + 48, 9 if case == 'track' else -1)
+            r.wf(INFO + 60, 10)
+            r.wf(BOT + 0x16f0, 20, 2, 3)
+            r.wf(BOT + 0x1700, 10 if case == 'sound' else 0)
+            r.wf(addr('LookToSoundTime'), 1)
+            r.wf(addr('g_ftMinAimDist'), 1)
+            r.wr(addr('_7CMatrix.s_ClassInit'), 1)
+            r.at('EnemyInView__10CBotObject', lambda: int(visible))
+            r.at('SetLastSeenTargetPosition__12CAITargetingRC8CVector3',
+                 lambda: r.tracecall('aim', r.rf(r.rr(4))))
+            r.at('atan2f', lambda: r.fw(1, math.atan2(r.fr(1), r.fr(2))))
+            r.at(LOF, lambda: int(case == 'friend'))
+            r.at('MathFunRandomReal__Fff', lambda: r.fw(1, 1.5))
+            r.at('MathFunRandomRealSigned__Fff', lambda: r.fw(1, 0.25))
+            for axis in ('X', 'Z'):
+                r.at('RotateAbout' + axis + '__8CVector3f',
+                     lambda a=axis: r.tracecall(a, r.fr(1)))
+                r.at('BuildRot' + axis + '__7CMatrixf',
+                     lambda: r.wf(r.rr(3), 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1))
+            r.at(LOOK, lambda: r.tracecall('look', r.rf(r.rr(4))))
+            r.at('SetPos__7CMatrixRC8CVector3', lambda: r.wf(r.rr(3) + 48, *r.rf(r.rr(4))))
+            r.at('WithinGrenadeBlastRadius__10CBotObject', lambda: int(case == 'grenade'))
+            r.at('BoredOfWaiting__10CBotObject', lambda: int(case == 'bored'))
+            r.at('GetHealthPercent__10CBotObject', lambda: r.fw(1, 10 if case == 'hurt' else 90))
+            r.at('ChangeState__10CBotObject9eBotStatePc',
+                 lambda: r.tracecall('state', r.rr(4), r.text(r.rr(5)).strip()))
+            result = r.call('BS_UseMMG__10CBotObject', BOT)
+            self.assertEqual(result, int(reason is None))
+            self.assertEqual(r.rd(BOT + 0x1ef0), int(visible and case != 'friend'))
+            self.assertEqual(r.rf(BOT + 0x190), (1, 2, 9))
+            self.assertEqual(any(event[0] == 'look' for event in r.trace), case != 'wait')
+            if reason:
+                self.assertIn(('state', 1 if case == 'bored' else 2, reason), r.trace)
+            return result, r.trace, memory(r, BOT + 0x1cd8, 4)
+
+        for case, reason in [('aim', None), ('friend', None), ('wait', None), ('track', None),
+                             ('outside', 'Enemy outside firecone'), ('sound', 'Enemy outside firecone'),
+                             ('grenade', 'Grenade in range!'), ('bored', 'Bored of waiting'),
+                             ('shot', 'Shot by out-of-view enemy'), ('hurt', 'Low Health!')]:
+            with self.subTest(case=case):
+                self.check('ai_BotMountedGun', execute)
+
     def test_combat_dispatch(self):
         def execute(r):
             scene(r)

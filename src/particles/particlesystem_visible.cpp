@@ -16,7 +16,7 @@ static inline void ScaleAxis(CVector3 &dest, CVector3 axis, float size) {
 
 static inline int IsBoxVisible(const CVolBox &box, CDrawContext &context) {
     CVector3 a0, a1, a2;
-    float x = box.halfSize[0], y = box.halfSize[1], z = box.halfSize[2];
+    float x = box.halfWidth, y = box.halfDepth, z = box.halfHeight;
     ScaleAxis(a0, box.axisX, x);
     ScaleAxis(a1, box.axisY, y);
     ScaleAxis(a2, box.axisZ, z);

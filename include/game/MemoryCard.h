@@ -3,7 +3,6 @@
 #pragma interface
 // A scoped view of the memory card class. Class, method and global names come from the symbol
 // table. Pure-virtual slot names follow the corresponding CMemoryCardGC overrides.
-// DoIssueTRCScan and DoCheckTRCScan retain the older descriptive names for slots 11/12.
 namespace EALA {
 class Resource {
 public:
@@ -13,10 +12,12 @@ public:
 };
 }
 
+struct CardHandle;
 class CMemoryCard : public EALA::Resource {
 public:
     struct ScanTask;
     struct Device;
+    static CardHandle Alloc();
     CMemoryCard();
     virtual ~CMemoryCard();
     virtual void TellTheGamecubeToShutUp(bool);
@@ -28,9 +29,9 @@ public:
     virtual void IssueLoad(const char *, unsigned int) = 0;
     virtual int CheckLoad() = 0;
     virtual int LoadSuccessful() const = 0;
-    virtual void *DoIssueTRCScan(ScanTask &, const Device *) = 0;
-    virtual int DoCheckTRCScan() = 0;
-    virtual void *IssueTRCScan(ScanTask &, const Device *);
+    virtual void IssueScan(ScanTask &, const Device *) = 0;
+    virtual int CheckScan() = 0;
+    virtual void IssueTRCScan(ScanTask &, const Device *);
     virtual int CheckTRCScan();
     virtual void ProcessReply(unsigned int) = 0;
     virtual int DefaultReply() const = 0;

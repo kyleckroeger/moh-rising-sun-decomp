@@ -59,6 +59,7 @@ class CSprite {
     int field_20; // Cleared by BIFunc_UseBinoculars.
 };
 // Method-only view of the multiplayer player body (CPlayerObject +0x1144).
+namespace EAGLAnim { class Skeleton; }
 namespace EALA {
 class Task;
 namespace Character {
@@ -69,6 +70,7 @@ class Skeleton {
 };
 class AimModifier {
   public:
+    void Init(const EAGLAnim::Skeleton *, float, float, int, int, int);
     void SetEnabled(bool);
 };
 }
@@ -133,6 +135,8 @@ class CAnimatedPlayer {
     float flocoHeading; // +0x1614; the heading PostUpdate turns toward the player's.
     float flocoRate;    // +0x1618
     int flocoCount;     // +0x161c
+    CMatrix field_1620; // Initialized to slot zero.
+    void Init();
     void BeginUpdate(float);
     void AttemptUpdate(float);
     void PostUpdate(float);

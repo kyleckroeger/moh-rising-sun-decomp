@@ -33,7 +33,7 @@ void *CreateDestructable(TriggerObject *trigger, int value, int type) {
     CVector3 a, b, c;
     mesh->GetBasis(a, b, c);
     box->SetWidth(2.0f * Length(a));
-    box->halfSize[2] = 2.0f * Length(c) * 0.5f;
+    box->halfHeight = 2.0f * Length(c) * 0.5f;
     box->SetDepth(2.0f * Length(b));
     Normalize(a);
     Normalize(b);

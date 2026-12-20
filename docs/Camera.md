@@ -67,8 +67,8 @@ agrees with the existing 24-byte prefix.
 
 Field names, access control and the integer spelling of flags are reconstruction
 choices, not recovered declarations. The flags occupy four bytes; these routines
-do not establish their original signedness. The header now ends at `0x2b4`.
-The remaining twelve bytes of the global camera stay outside the view. Original tables, constructors and unrelated virtual overrides remain
+do not establish their original signedness. The final twelve bytes from `0x2b4` remain unnamed.
+The camera copy in the weapon draw callback uses the full `0x2c0` extent. Original tables, constructors and unrelated virtual overrides remain
 binary context. `#pragma interface` avoids emitting a replacement camera table.
 
 Method names, parameter types and constness come from original symbols. FOV

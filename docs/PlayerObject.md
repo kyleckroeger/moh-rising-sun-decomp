@@ -168,3 +168,12 @@ at +4560. The inferred view begins at +4512. The three fragments retain
 their original string and scalar ranges. `tests/test_animation_materials.py`
 checks the input dispatch, release ordering, attachment guards and both
 aim paths against the original PowerPC code with external calls stubbed.
+
+## Animated player initialization
+
+`CAnimatedPlayer::Init` shares the soldier's expression, blink, animated
+volume, box and shadow setup. It finds the gun and prop joints, enables
+one aim modifier and sets up the lower and upper skeleton partitions.
+The final matrix slot at `+0x1620` follows player and locomotion state.
+This comparison preserves the native constant pool. Its generated body is
+16 bytes shorter, with differences in register use and instruction selection.

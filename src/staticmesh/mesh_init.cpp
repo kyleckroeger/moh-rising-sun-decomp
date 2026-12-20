@@ -2,8 +2,7 @@
 #ifdef DECOMP_COMPARE
 #include "profile.h"
 #include <string.h>
-#include "StaticMesh.h"
-#include "AnimShape.h"
+#include "StaticMeshShapes.h"
 #include "SerializeInput.h"
 #include "EAGLLoader.h"
 #include "EAGLDynamicLoader.h"
@@ -16,9 +15,6 @@ extern "C" char *SHAPE_name(void *, int, char *);
 extern const char *SHAPE_SYMBOLPREFIX;
 char *TLT_GetRelocationTable(int);
 inline void *operator new(unsigned int size, const char *label) { return DWI_alloc(label, size, 1024); }
-
-typedef _STL::vector<AnimShape> ShapeVector;
-extern _STL::map<StaticMesh *, ShapeVector> g_animShapesMap;
 
 // These are views of fields used by Init, including its variable-length tails.
 struct MeshMaterial {

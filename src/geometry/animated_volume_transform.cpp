@@ -1,6 +1,6 @@
 // AI-assisted GR8E69 reconstruction. See docs/Collision.md.
 #include "AnimatedVolume.h"
-#include "Box.h"
+#include "CharacterCollisionBox.h"
 #include "SceneObjects.h"
 extern "C" void *DWI_alloc(const char *, int, int);
 inline void *operator new[](unsigned int n, const char *label) {
@@ -12,13 +12,6 @@ namespace Character {
 class Skeleton {
   public:
     int FindJoint(const char *) const;
-};
-class CollisionBox {
-  public:
-    unsigned int words[17];
-    const char *jointName;
-    int nameLength;
-    CVolBox GetVolumeBox() const;
 };
 struct CollisionData {
     unsigned short unknown;

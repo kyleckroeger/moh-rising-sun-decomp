@@ -4,7 +4,7 @@ The lead for this work came from [kyleckroeger’s offer of PS2 research in issu
 
 ## Accepted scope
 
-The initial `src/particles/` fragments cover recipe getters, seed and state access, seed advance, the system pool, placement operators, scene-node overrides, destruction and stop paths, transform wrappers, particle-clock access, procedural-definition validity, emission setters, lifetime handling, position/velocity bound setters, and cached vector/axis access. Their exact original names and ranges live in `config/GR8E69/particle_*.json`, `particlesystem_*.json` and `mesh_particle_placement.json`. The original misspelling `GetEmmisionRate` / `GetEmmisionDelay` is retained.
+The initial `src/particles/` fragments cover recipe getters, seed and state access, seed advance, the system pool, placement operators, scene-node overrides, destruction and stop paths, transform wrappers, particle-clock access, procedural-definition validity, emission setters, lifetime handling, position/velocity bound setters, and cached vector/axis access. Their exact original names and ranges live in `config/GR8E69/particle_*.json`, `particlesystem_*.json` and `meshparticle_ctor.json`. The original misspelling `GetEmmisionRate` / `GetEmmisionDelay` is retained.
 
 `include/game/ParticleRecipe.h` supplies scoped runtime storage views, not a complete particle engine or an on-disc `.lfc` parser. Only these accesses are established:
 
@@ -187,8 +187,11 @@ original definition. `DeInit` saves the next link before calling `Destroy` on ru
 the block and clears all five pool words. The mesh destructor clears the running bit and destroys
 the list. Its base destructor also matches. Those four functions account for 456 executable bytes.
 
-The constructors and `ReleaseParticles` are comparison bodies. The base constructor differs in the
-order of its final zero and virtual table stores. The mesh constructor has a larger stack frame.
+The mesh constructor, destructor, placement operators and `AddParticles` match together, including
+their shared literals. The constructor initializes the STLport allocator proxy and a circular list
+sentinel after the two matrix checks. See [STLport](STLport.md) for the container source and license.
+The base constructor and `ReleaseParticles` remain comparisons. The base constructor differs in the
+order of its final zero and virtual table stores.
 `ReleaseParticles` saves the successor before erasing an element and differs in register allocation
 and scheduling. `tests/test_mesh_particle_lifetime.py` exercises the original and compiled paths with
 stubbed calls, including a destruction callback that changes the active list.
@@ -217,6 +220,22 @@ alignment. `AllocParticle` refuses past 100 live particles, counted in `g_numAct
 `MeshParticleSystem::BeginUpdate` scales the time step by 1/60, follows the attached node through the attach matrix
 and the offset at `+128`, updates the particles, then runs down `deactivationTicks` to call `Terminate` once dying or
 `DeActivate` otherwise.
+
+## Mesh emission and motion
+
+`AddParticles` subtracts elapsed time from the countdown at `+228` and catches up in periods
+from entry 8. Each pass spends the integer part of `+232`, keeps the fraction and adds entry 9.
+The per-system limit check follows initialization of a new particle. The position uses the full
+local-to-world transform, while the normalized, speed-scaled velocity omits translation. Entries
+26 through 37 supply angles and rates in X, Z, Y order with a random range for each component.
+The angular rate includes a factor of three after conversion to radians.
+
+`UpdateParticles` saves the successor before releasing a particle whose normalized lifetime has
+run out. Only survivors extend the bounds, which start at the emitter. The radius includes the
+first available mesh part's radius scaled by the maximum starting scale and 1.2, then clamps to
+at least one. The color path copies the old color but stores only the rate times the step.
+The isolated tests cover delayed emission, allocation failure, zero and nonzero directions,
+expiry during iteration and the two mesh part pointers, including the case where both are null.
 
 ## Procedural update
 

@@ -1,0 +1,40 @@
+{
+  "id": "eagl_gc_buffer_ctor",
+  "source": "src/eagl/eagl_gc_buffer_ctor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801eb96c",
+      "size": 28
+    }
+  ],
+  "functions": [
+    {
+      "name": "__Q24EAGL8GCBufferPCc",
+      "address": "0x801eb96c",
+      "size": 28,
+      "binding": 1
+    }
+  ],
+  "externals": {},
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "gcbuffer.cpp",
+  "original_file_index": 2695
+}

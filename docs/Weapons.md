@@ -130,3 +130,11 @@ with deterministic matrix, resource, skeleton, particle and random calls.
 It checks the two split-screen cases, heading and camera vectors, ammo
 limits, collision classes, flash suppression and particle selection,
 missing joints, random overrides and inherited velocity.
+
+### Player weapon draw callback
+
+`CPlayerWeaponObject::DrawWeapon` brackets a temporary draw context with
+the caller's end and begin operations. The camera copy uses the player's
+FOV when positive. Two-player mode halves the second perspective tangent
+during play. The callback can draw both available muzzle mesh parts before
+checking weapon overlay, reload and letterbox state.

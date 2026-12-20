@@ -75,6 +75,82 @@ class AnimationMaterials(unittest.TestCase):
         self.assertEqual(actual, action(Run(), *args))
         return actual
 
+    def test_constant_bone_offsets(self):
+        def offsets(r, channel, keys, bones, power, count):
+            r.wr(DATA + 4, keys << 16 | bones << 8 | count)
+            r.wr(DATA + 16, power << 24)
+            return tuple(r.call(name + '__Q28EAGLAnim' + channel, DATA)
+                         for name in ('GetConstBoneIdx', 'GetConstPhysical'))
+
+        for channel, stride in [('10DeltaQFast', 16), ('6DeltaQ', 12)]:
+            for keys, bones, power, count in [(0, 3, 2, 1), (8, 1, 2, 3), (10, 3, 2, 2), (5, 2, 0, 3)]:
+                length = 1 << power
+                full, tail = divmod(keys, length)
+                index = DATA + 18 + stride * bones + full * ((bones * (3 + 3 * length) + 1) & ~1)
+                if tail:
+                    index += bones * (3 + 3 * tail)
+                got = self.check('eagl_anim_const_indices', offsets, channel, keys, bones, power, count)
+                self.assertEqual(got, (index, (index + count + 1) & ~1))
+
+    def test_character_collision_box(self):
+        def volume(r):
+            r.wf(DATA, 4, 6, 8, 1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 7, 9)
+            r.wr(OBJ + 80, 0x12345678)
+            r.call('GetVolumeBox__CQ34EALA9Character12CollisionBox', OBJ, DATA)
+            return r.rf(OBJ + 4), r.rf(OBJ + 16, 16), r.rd(OBJ + 80)
+
+        extents, basis, guard = self.check('character_collision_box', volume)
+        self.assertEqual(extents, (2, 3, 4))
+        self.assertEqual(basis, (1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, -2, 7, 9, 1))
+        self.assertEqual(guard, 0x12345678)
+
+    def test_shadow_exit_paths(self):
+        def draw(r, enabled):
+            r.wr(OBJ + 36, DATA)
+            r.slot(DATA, 24, lambda: enabled)
+            r.wr(OBJ + 28, 0 if enabled else TARGET)
+            r.wr(TARGET + 592, 1)
+            r.at('AttachProjector__16CCharacterShadow', lambda: r.tracecall('attach'))
+            r.call('Draw__16CCharacterShadowR12CDrawContext', OBJ, WEAPON)
+            return r.rd(TARGET + 592), len(r.trace)
+
+        for enabled in (0, 1):
+            self.assertEqual(self.check('shadow_draw', draw, enabled), (enabled, enabled))
+
+    def test_excluded_joint_names(self):
+        def gather(r):
+            r.wr(OBJ + 80, TARGET, TARGET, 0, TARGET + 8)
+            r.at('reserve__Q24_STLt6vector2ZiZQ24_STLt9allocator1ZiUi', lambda: None)
+            r.at('FindJoint__CQ34EALA9Character12SkeletonDataPCc',
+                 lambda: {'JO_gun': 0, 'JO_prop': 9}[r.text(r.rr(4))])
+            r.call('GatherBvExcludedJoints__Q34EALA9Character12SkeletonData', OBJ)
+            return r.rd(OBJ + 84), r.rd(TARGET)
+
+        self.assertEqual(self.check('skeletondata_cache', gather), (TARGET + 4, 9))
+
+    def test_root_translation(self):
+        def apply(r):
+            r.wr(OBJ + 4, BIND)
+            r.wr(PLAYER, BIND + 256)
+            r.slot(BIND, 56, lambda: PLAYER)
+            r.slot(BIND + 256, 16, lambda: WEAPON)
+            r.slot(BIND + 256, 8, lambda: r.tracecall('move', r.rf(r.rr(4)), r.fr(1)))
+            r.at('GetJointIndex__CQ34EALA9Character8SkeletonQ44EALA9Character8Skeleton10TYPE_JOINT',
+                 lambda: 1)
+            r.at('Output__Q34EALA9Character10PoseBuffer', lambda: DATA)
+            r.at('memset', lambda: r.u.mem_write(r.rr(3), bytes(r.rr(5))))
+            r.at('atan2f', lambda: r.fw(1, 0.0))
+            r.at('sqrtf', r.sqrt)
+            r.at('sinf', lambda: r.fw(1, 0.0))
+            r.at('cosf', lambda: r.fw(1, 1.0))
+            r.wf(DATA + 64, 0, 0, 0, 1, 2, 4, 6, 1)
+            r.call('ApplyMotion__Q34EALA9Character13Choreographer', OBJ)
+            return r.rf(DATA + 64, 8), r.trace
+
+        pose, events = self.check('ai_ChoreoMotion', apply)
+        self.assertEqual(pose, (0, 0, 0, 1, 0, 0, 0, 1))
+        self.assertEqual(len(events), 1)
+
     def test_animation_input_keys(self):
         def value(r, key, flag):
             r.string_stubs()

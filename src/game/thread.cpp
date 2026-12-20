@@ -1,24 +1,7 @@
 // A fragment of the original thread.cpp: background jobs run from a single worker thread. Class and
 // method names come from the symbol table; the file name from the allocation labels. Member names are
 // inferred from this code. The mutex is at the start of the object.
-#include "profile.h"
-#include <deque>
-
-// The STL queue adapter, whose header this tree does not carry; the symbol table shows its template
-// arguments and that its destructor is out of line.
-namespace _STL {
-template <class T, class Sequence = deque<T> > class queue {
-  public:
-    bool empty() const { return c.empty(); }
-    T &front() { return c.front(); }
-    void push(const T &x) { c.push_back(x); }
-    void pop() { c.pop_front(); }
-    ~queue();
-
-  protected:
-    Sequence c;
-};
-}
+#include "Thread.h"
 
 extern "C" void *DWI_alloc(const char *, int, int);
 extern "C" int DWI_free(void *);
@@ -35,50 +18,6 @@ extern "C" void THREAD_exit();
 extern "C" int THREAD_getpriority(OSThread *);
 extern "C" int THREAD_setpriority(OSThread *, int);
 extern "C" void THREAD_yieldticks(int);
-
-class Thread;
-class ThreadJob {
-  public:
-    void Init(void (*)(ThreadJob &), void (*)(ThreadJob &), void (*)(ThreadJob &), Thread *, void *, int);
-    void Reset();
-    void (*run)(ThreadJob &);    // +0x00
-    void (*begin)(ThreadJob &);  // +0x04
-    void (*end)(ThreadJob &);    // +0x08
-    Thread *thread;              // +0x0c
-    void *data;                  // +0x10
-    int id;                      // +0x14
-    int priority;                // +0x18
-    int aborted;                 // +0x1c
-};
-
-class Thread {
-  public:
-    Thread();
-    ~Thread();
-    int Init(int, int);
-    int DeInit();
-    int Add(void (*)(ThreadJob &), void *, int, void (*)(ThreadJob &), void (*)(ThreadJob &));
-    void AbortAll();
-    int HasJobs();
-    static void *ThreadCallback(void *);
-    ThreadJob *PopPending();
-    ThreadJob *PopFree();
-    void PushFree(ThreadJob *);
-    void PushPending(ThreadJob *);
-    void Reset();
-    unsigned char mutex[28];
-    unsigned char thread[824 - 28];      // +0x1c; an OSThread and what follows it.
-    char *stack;                         // +0x338
-    char *stackEnd;                      // +0x33c
-    ThreadJob *jobs;                     // +0x340
-    ThreadJob *currentJob;               // +0x344
-    _STL::queue<ThreadJob *> pending;    // +0x348
-    _STL::queue<ThreadJob *> free;       // +0x378
-    int jobCount;                        // +0x3a8
-    int stackSize;                       // +0x3ac
-    int initialized;                     // +0x3b0
-    int exiting;                         // +0x3b4
-};
 
 void ThreadJob::Init(void (*runFunction)(ThreadJob &), void (*beginFunction)(ThreadJob &), void (*endFunction)(ThreadJob &), Thread *owner, void *userData, int jobPriority) {
     run = runFunction;

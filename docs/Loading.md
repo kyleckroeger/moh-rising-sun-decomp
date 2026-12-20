@@ -215,9 +215,11 @@ state names.
 
 `DVDSafeRead` waits for a clean drive, reads asynchronously at priority 2, and cancels and repeats the read if the
 drive reported an error during it. The error messages are drawn with the ROM font through `InitRomFont`, `DrawFontChar`,
-`RFPuts`, `GetRFTextWidth` and `DrawMessage`, the SDK's `DEMOPuts` code with the z coordinate dropped. Not reconstructed
-yet: `LoadSheet`, whose `.rodata` is 20 bytes with a double in it and runs into the strings of
-`LevelExistsOnCurrentDisc`, and `SwapDiscs` (saved registers only).
+`RFPuts`, `GetRFTextWidth` and `DrawMessage`, the SDK's `DEMOPuts` code with the z coordinate dropped. `LoadSheet` now matches, including the cached sheet check and the separately
+placed scale literal. `SwapDiscs` chooses the other disc number and selects
+GR8F, GR8D, GR8P or the default GR8E from the SKU. It polls reset requests
+while retrying the asynchronous change. Mode 1 also accepts cancellation
+from any error-free controller with button mask `0x200`.
 
 ## File device reads
 

@@ -3,7 +3,9 @@
 The [Frontline v1.0 follow-up](frontline-batch.md#existing-comparisons) later
 matched and linked the 308-byte box–line test. A [second pass](frontline-retune.md)
 matched the 244-byte box constructor and improved the 388-byte triangle–sphere
-test to 97.61855%. The measurements below record the initial batch.
+test to 97.61855%. The AI-assisted follow-up matches that test exactly.
+Assigning the contact position before calculating the reciprocal distance
+for the normal recovers the remaining store order. The measurements below record the initial batch.
 
 This batch maintains 16 complete function bodies covering 32,024 target code
 bytes. Three `separate` overloads are exact (360 bytes). Thirteen other functions

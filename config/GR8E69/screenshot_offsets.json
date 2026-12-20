@@ -1,0 +1,73 @@
+{
+  "id": "screenshot_offsets",
+  "source": "src/game/screenshot_offsets.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800454ac",
+      "size": 860
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80297038",
+      "size": 24
+    },
+    {
+      "name": ".rodata.origin",
+      "address": "0x80297034",
+      "size": 4,
+      "target_name": ".rodata"
+    }
+  ],
+  "functions": [
+    {
+      "name": "ScreenshotIsActive",
+      "address": "0x800454ac",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "GetScreenshotViewportOffsets",
+      "address": "0x800454cc",
+      "size": 828,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "sqrt": "0x8026eb28",
+    "g_curShot": "0x802c16cc",
+    "g_shotsToSend": "0x802c16c8",
+    "g_samplesPerPixel": "0x802c16d0",
+    "g_poissonNumSamples": "0x802c16e0",
+    "g_pixelWidth": "0x802c16e4",
+    "g_curSamplesPerPixel": "0x802c16d4",
+    "g_poissonDiscSamples": "0x802c16dc"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "screenshot.c",
+  "original_file_index": 252,
+  "local_externals": [
+    "g_curShot",
+    "g_shotsToSend",
+    "g_samplesPerPixel",
+    "g_poissonNumSamples",
+    "g_pixelWidth",
+    "g_curSamplesPerPixel",
+    "g_poissonDiscSamples"
+  ]
+}

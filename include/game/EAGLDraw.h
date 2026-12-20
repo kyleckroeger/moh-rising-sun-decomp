@@ -37,7 +37,7 @@ class GeoPrim {
 public:
     static int gLastIdentifier;
     static int gLastCompBlockIdx;
-    void Optimize(int);
+    int Optimize(int);
     RenderMethod* method;
     int unknown_04;
     EAGLInternal::ParameterSlot parameters[1]; // Variable-length tail.

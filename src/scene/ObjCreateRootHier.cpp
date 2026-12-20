@@ -40,11 +40,11 @@ int *CreateRootHierObject(TriggerObject *trigger, int value, int, int type) {
         center.z += -0.1f * Length(b);
         box->SetWidth(1.8f * Length(a));
         // The height is halved before storage.
-        box->halfSize[2] = 1.9f * Length(c) * 0.5f;
+        box->halfHeight = 1.9f * Length(c) * 0.5f;
         box->SetDepth(1.6f * Length(b));
     } else {
         box->SetWidth(2.0f * Length(a));
-        box->halfSize[2] = 2.0f * Length(c) * 0.5f;
+        box->halfHeight = 2.0f * Length(c) * 0.5f;
         box->SetDepth(2.0f * Length(b));
     }
     Normalize(a);

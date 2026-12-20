@@ -891,7 +891,13 @@ only when both indices are strictly positive. It transforms that point to
 world space or takes the caster position directly, adds three to Z and
 points the projector down. Its five constants begin at `0x8029a160`.
 `tests/test_animation_materials.py` covers cached data, overrides and both
-position paths with stubbed resource and scene calls. `Draw` remains open.
+position paths with stubbed resource and scene calls. The AI-assisted `Draw` reconstruction
+at `0x80067d78` obtains the caster box and camera position through virtual
+calls. It disables the projector at the fade distance or when alpha fails
+the strict 0.01 threshold, limits each projection dimension to 0.5 and
+appends the shadow to the context list only for a visible adjusted box.
+The original and native disabled and missing-projector paths are covered in
+`tests/test_animation_materials.py`.
 
 ## GameCube screen
 
@@ -1036,3 +1042,22 @@ radius. Its generated frame and register assignments still differ.
 `test_volume_bounds.py` compare original and rebuilt PowerPC execution on
 controlled inputs. They use stubbed matrix, light, intersection and drawing
 callees. They do not validate a rendered frame.
+
+## Device teardown and rendering resources
+
+The 20-byte EAGL device begins with a four-byte extension pointing back to
+its owner. Context removal drains the head at +12 before both current render
+pointers are cleared. Teardown removes type registrations, unregisters the
+six matrices registered by `SymbolInit`, frees three pools and walks the
+20-byte render-method registrations. The GC buffer constructor clears all
+four words. The ordinary TAR is 88 bytes. Its runtime array destructor
+advances by 96 bytes and passes that same stride to the free callback.
+The extra eight bytes remain unidentified. The extension starts with
+bilinear filtering, linear mipmapping, repeat on both axes and zero bias.
+
+`CFont` keeps twelve-byte entries in the STLport vector. A repeated name
+pointer shares a handle and increments its count. The final release destroys
+the handle and erases its entry. The screenshot helpers derive signed
+viewport offsets from the shot grid and add either a subpixel grid offset
+or the indexed Poisson sample. These exact matches verify compiled code
+and literal placement without exercising hardware rendering.

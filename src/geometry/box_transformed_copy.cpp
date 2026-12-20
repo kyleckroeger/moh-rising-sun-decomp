@@ -36,9 +36,9 @@ static inline void SetSub(CVector3 &r, const CVector3 &a, const CVector3 &b) {
 }
 void CVolBox::TransformedCopy(const IVolume &volume, const CMatrix &m) {
     const CVolBox &other = (const CVolBox &)volume;
-    halfSize[0] = other.halfSize[0];
-    halfSize[1] = other.halfSize[1];
-    halfSize[2] = other.halfSize[2];
+    halfWidth = other.halfWidth;
+    halfDepth = other.halfDepth;
+    halfHeight = other.halfHeight;
     TransformDirection(axisX, m, other.axisX);
     TransformDirection(axisY, m, other.axisY);
     TransformDirection(axisZ, m, other.axisZ);
@@ -61,9 +61,9 @@ void CVolBox::SetCorners(const CVector3 &a, const CVector3 &b) {
     CVector3 size;
 SetSub(diff, center, a);
     size.Set(DotOf(axisX, diff), DotOf(axisY, diff), DotOf(axisZ, diff));
-    halfSize[0] = size.x;
-    halfSize[1] = size.y;
-    halfSize[2] = size.z;
+    halfWidth = size.x;
+    halfDepth = size.y;
+    halfHeight = size.z;
     Normalize(axisX);
     Normalize(axisY);
     Normalize(axisZ);

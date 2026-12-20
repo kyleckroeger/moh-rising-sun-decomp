@@ -6,16 +6,22 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x801ac190",
-      "size": 500
+      "address": "0x801abfa0",
+      "size": 996
     },
     {
       "name": ".rodata",
-      "address": "0x802b7f20",
-      "size": 36
+      "address": "0x802b7efc",
+      "size": 72
     }
   ],
   "functions": [
+    {
+      "name": "LoadFromMemory__Q24EALA10EAGLLoaderPvUiPCc",
+      "address": "0x801abfa0",
+      "size": 496,
+      "binding": 1
+    },
     {
       "name": "LoadFromMemory__Q24EALA10EAGLLoaderPvUiT1PCc",
       "address": "0x801ac190",

@@ -45,7 +45,7 @@ The [mesh initializer](static-mesh-init.md) and the [loader constructor and reso
 | CCompartment::GetVariableFromSymbolLookup for void pointers | 688 | 77.86% |
 | Model::VariableTable::find_first | 144 | 75.50% |
 | Model::SetTextures | 996 | 99.95% |
-| CStaticMesh::RegisterAllTextures | 248 | 86.02% |
+| CStaticMesh::RegisterAllTextures | 248 | 86.02%, later [exact](static-mesh-init.md#shape-map-and-texture-registration) |
 | EAGL::PrintMessage | 212 | 66.92% |
 
 The animated texture initializer reads the saved state as a word and stores its low byte. A missing entry selects looping playback at 30 frames per second. The first shape supplies the compression flag. For compressed data the last two offsets select swap buffers and the frame count excludes both. The uncompressed path clears both pointers.

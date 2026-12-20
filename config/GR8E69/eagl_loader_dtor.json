@@ -1,0 +1,55 @@
+{
+  "id": "eagl_loader_dtor",
+  "source": "src/eagl_loading/eagl_loader_dtor.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801ab864",
+      "size": 464
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._Q24EALA10EAGLLoader",
+      "address": "0x801ab864",
+      "size": 464,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GetElfData__CQ24EAGL13DynamicLoader": "0x801eae80",
+    "_._Q24EAGL13DynamicLoader": "0x801eac30",
+    "__builtin_delete": "0x801a8990",
+    "_Rebalance_for_erase__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_baseN22": "0x8027de58",
+    "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base": "0x8027a1dc",
+    "_vt.Q24EALA10EAGLLoader": "0x802ec0b0",
+    "_45_GLOBAL_.N.source_system_EAGLLoader.cppkRaaaa.g_mapByFilename": "0x803f5540",
+    "_45_GLOBAL_.N.source_system_EAGLLoader.cppkRaaaa.g_mapByPointer": "0x803f5550",
+    "_vt.Q24EALA8Resource": "0x802e2ed8"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "EAGLLoader.cpp",
+  "original_file_index": 2229,
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "local_externals": [
+    "_45_GLOBAL_.N.source_system_EAGLLoader.cppkRaaaa.g_mapByFilename",
+    "_45_GLOBAL_.N.source_system_EAGLLoader.cppkRaaaa.g_mapByPointer"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "memory_pool_reset",
+  "source": "src/memory/memory_pool_reset.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80291b24",
+      "size": 68
+    }
+  ],
+  "functions": [
+    {
+      "name": "Reset__7MemPool",
+      "address": "0x80291b24",
+      "size": 68,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "memset": "0x80266778"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "sys_memstack.cpp",
+  "original_file_index": 2253
+}

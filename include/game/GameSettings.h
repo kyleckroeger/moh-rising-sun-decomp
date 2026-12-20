@@ -61,7 +61,7 @@ struct Timestamp {
     unsigned int minute : 6; // +0x4
     unsigned int second : 6;
     static Timestamp Now();
-    Timestamp() { int zero = 0; year = zero; month = zero; day = zero; hour = zero; minute = zero; second = zero; }
+    Timestamp() { year = 0; month = 0; day = 0; hour = 0; minute = 0; second = 0; }
 };
 
 // The level state kept in the shared settings and in each profile's save slots.
@@ -187,6 +187,23 @@ struct SMPPlayerData {
 // The first slot's leading bytes hold shared options; only scoreLimit is known, and it ends the match.
 struct SMPPlayerSlot { unsigned char unknown_0; unsigned char scoreLimit; unsigned char unknown_2[2]; SMPPlayerData data; };
 
+// Reset walks four 20-byte entries starting at the first SMPPlayerData.
+// The fourth entry includes SCoreGameSettings::unknown_32070.
+struct PlayerResetEntry {
+    SMPPlayerData data;
+    union {
+        unsigned char index;
+        struct {
+            unsigned int unknown0 : 8;
+            unsigned int bit8 : 1;
+            unsigned int bit9 : 1;
+            unsigned int bit10 : 1;
+            unsigned int bit11 : 1;
+            unsigned int bit12 : 1;
+        };
+    };
+};
+
 struct SUnknown32140 { unsigned char unknown_0; unsigned char unknown_1; unsigned char unknown_2[18]; };
 
 // Named from how Add_MPPlayerKilled counts them.
@@ -206,8 +223,16 @@ struct SCoreGameSettings {
     SSaveData saveData;                 // +0x31664
     SPlayerStats levelStats;            // +0x31fb8
     unsigned char unknown_3201c[4];     // +0x3201c; [0] is the last player count.
-    SMPPlayerSlot players[4];           // +0x32020; indexed by the player's slot (count inferred).
-    int unknown_32070;                  // +0x32070; TotalReset writes it as a fifth entry's leading word.
+    union {
+        struct {
+            SMPPlayerSlot players[4];   // +0x32020
+            int unknown_32070;          // +0x32070
+        };
+        struct {
+            unsigned char options[4];   // +0x32020
+            PlayerResetEntry entries[4]; // +0x32024
+        };
+    };
     union {
         int field_32074; // +0x32074; HandleBulletCollision tests its sign bit.
         struct {

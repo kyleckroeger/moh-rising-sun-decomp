@@ -1,8 +1,8 @@
 # Save popups and card-start follow-up
 
 This AI-assisted GR8E69 batch extends the [save-flow work](save-flow.md) with
-**21 functions / 7,592 target code bytes**: **13 exact functions / 1,944 bytes**
-and **8 measured partials / 5,648 bytes**. Existing popup lifecycle and sound
+**21 functions / 7,592 target code bytes**: **14 exact functions / 2,232 bytes**
+and **7 measured partials / 5,360 bytes**. Existing popup lifecycle and sound
 functions are consolidated without receiving duplicate credit. Source was
 reconstructed from the pinned GameCube executable, symbols and call sites;
 no new Frontline code is imported.
@@ -27,7 +27,7 @@ profile. This establishes a reproducible build, not the original compiler releas
 | Keyboard popup OnUIEvent | 1 | 2,132 | Partial |
 | Language SelectLanguage / OnUIEvent | 2 | 772 | Partial |
 | Popup Draw / Wait | 2 | 1,844 | Partial |
-| GameCube card IssueStart | 1 | 288 | Partial |
+| GameCube card IssueStart | 1 | 288 | Exact |
 
 Each manifest records original function names, addresses, whole sizes and private
 file scopes. Partial bodies remain behind `DECOMP_COMPARE`; the verified image
@@ -44,7 +44,6 @@ The first complete measurement reports these native instruction similarities:
 | Language OnUIEvent | 632 / 652 | 93.3861% |
 | Draw | 1,128 / 896 | 64.4716% |
 | Wait | 716 / 696 | 87.2123% |
-| IssueStart | 288 / 280 | 86.6667% |
 
 These are measurements of complete native functions, not correctness scores.
 
@@ -104,7 +103,7 @@ and virtual tables remain context unless explicitly owned by a manifest.
 - Card Init constructs the observed 48-byte file-info record, localized comment
   and icon/banner pointers. IssueStart clears and fills the 76-byte start record,
   calls block-calculator slots 8/16/24, disables loader reset and issues the card
-  operation. The local start-record and calculator views describe these accesses
+  operation. The shared start-record and local calculator views describe these accesses
   only; unknown fields and broader library semantics remain unresolved.
 - ScanVisibly scans available devices, expands the narrow message's percent
   substitutions into 16-bit card names, polls completion and enforces the

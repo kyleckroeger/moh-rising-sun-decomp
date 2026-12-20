@@ -25,3 +25,15 @@ profile with their original data.
 saves, a newly named player, SKU fallback, both difficulty paths and a
 slow-motion cycle with different ramp durations. The script event, clamp
 and menu services use test doubles.
+
+## Core multiplayer resets and settings
+
+The exact reset at `0x8016cd10` writes four player records starting at
+`+0x32024`. The trailing word of each record overlaps the following slot's
+leading bytes in the previous view. The last reaches `+0x32070`. Default
+names run from Player 1 through Player 4, with health 100. A separate reset
+clears eight 24-byte deathmatch statistics records and two team totals.
+The weapon setter changes only the first matching slot of the requested
+player. The unlock cheat calls `UnlockLevel` with levels 1 through 11 and
+its second argument false. The [PPC tests](../../tests/test_runtime_initialization.py)
+check the statistics boundaries and the first-match behavior.

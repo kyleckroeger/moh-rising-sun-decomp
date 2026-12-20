@@ -35,6 +35,13 @@ extern "C" void FONT_drawtextw(FONT *font, float x, float y, const unsigned shor
 
 class CFont {
 public:
+    struct FontRef {
+        FONT *handle;
+        char *name;
+        int references;
+    };
+    static void InitClass(CScreen *);
+    static void ShutdownClass();
     CFont(char *name);
     ~CFont();
     static FONT *CreateHandle(char *name);

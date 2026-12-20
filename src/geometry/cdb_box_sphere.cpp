@@ -13,18 +13,18 @@ EClsnState CCDBVolBox::TestCollision(const CVolSphere &sphere, CCollision &, boo
     CollisionProjections(p, axisX, axisY, axisZ, diff);
     float remaining = sphere.radius * sphere.radius;
     float d = (float)fabs(p.x);
-    if (!(d <= halfSize[0])) {
-        d -= halfSize[0];
+    if (!(d <= halfWidth)) {
+        d -= halfWidth;
         remaining -= d * d;
     }
     d = (float)fabs(p.y);
-    if (!(d <= halfSize[1])) {
-        d -= halfSize[1];
+    if (!(d <= halfDepth)) {
+        d -= halfDepth;
         remaining -= d * d;
     }
     d = (float)fabs(p.z);
-    if (!(d <= halfSize[2])) {
-        d -= halfSize[2];
+    if (!(d <= halfHeight)) {
+        d -= halfHeight;
         remaining -= d * d;
     }
     int result = 2;

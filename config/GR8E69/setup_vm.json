@@ -1,0 +1,44 @@
+{
+  "id": "setup_vm",
+  "source": "src/memory/setup_vm.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801acd7c",
+      "size": 96
+    }
+  ],
+  "functions": [
+    {
+      "name": "SetupVM__Fv",
+      "address": "0x801acd7c",
+      "size": 96,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "ARGetBaseAddress": "0x8022caec",
+    "VMInit": "0x80260f3c",
+    "VMAlloc": "0x8026168c",
+    "VMSetPageReplacementPolicy": "0x80261360",
+    "VMStartLoc": "0x802cc020"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "MallocInit.cpp",
+  "original_file_index": 2258
+}

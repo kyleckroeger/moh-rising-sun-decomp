@@ -275,3 +275,38 @@ single-player facing cone, clear and blocked surface cases, nearest-target
 replacement and both signs of the damage dot product. The scene and
 script callbacks are stubbed. The checks do not simulate a multiplayer
 session or play the sound.
+
+## Thrown weapon drawing
+
+The AI-assisted [draw routine](../src/bullets/ThrownBulletTail.cpp) at
+`0x801533c0` adds 1,696 exact code bytes. It hides the weapon for other
+players during the first two fuse frames. The firing player comes from the
+scene-node weak pointer at +0xcc, whose subject at +0xe0 is also returned
+by `GetFiredBy`. Five shared static models cover the recognized types.
+The draw transform rotates about X, negative Y and negative Z and then
+multiplies by the bullet's local-to-world matrix.
+
+This unit includes the adjacent visibility, script type and response
+methods through `0x80153dd8` to match the alignment of their shared
+constant pool. Those methods were already counted. Eight isolated
+[PowerPC cases](../tests/test_bullet_drawing.py) exercise the five models,
+a missing mesh, the multiplayer suppression path and the unknown type.
+The tests stub matrix operations and mesh drawing.
+
+## Projectile tracers
+
+The guarded AI-assisted [tracer comparison](../src/bullets/projectile_tracer.cpp)
+targets 1,836 bytes at `0x8014e41c`. It forms a strip from the projectile
+fiber and the camera direction. A near-parallel view switches to the camera
+up vector. The second initialization guard and arrays `v` and `c` use the
+original file-local symbols in `projectilebullet.cpp` at index 1351. The
+first guard in that file belongs to the texture archive. These objects
+remain in original storage. The same ProDG options with the EAGL texture
+headers reproduce the complete 92-byte UV and float pool.
+
+The 1,844-byte candidate still differs in arithmetic scheduling, register
+choices, vertex stores and initialization. Eight isolated cases cover
+missing inputs, width and length cutoffs, long and short segments, forward
+extension and the parallel-view fallback. Fiber access, camera calls,
+square root and the renderer are stubbed. The tests compare the vertex
+data and call sequence without exercising hardware rendering.

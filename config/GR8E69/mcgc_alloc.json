@@ -1,0 +1,42 @@
+{
+  "id": "mcgc_alloc",
+  "source": "src/save/mcgc_alloc.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801a5894",
+      "size": 80
+    }
+  ],
+  "functions": [
+    {
+      "name": "Alloc__11CMemoryCard",
+      "address": "0x801a5894",
+      "size": 80,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__builtin_new": "0x801a8910",
+    "__13CMemoryCardGC": "0x801a58e4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "MemoryCardGC.cpp",
+  "original_file_index": 2125,
+  "evidence": "docs/research/save-popups.md"
+}

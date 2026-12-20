@@ -140,7 +140,7 @@ class MeshParticleLifetime(unittest.TestCase):
             return r.trace, r.rd(OBJECT + 240)
 
         for mode in (0, 1):
-            calls, flags = self.compare("meshparticle_dtor", mesh)
+            calls, flags = self.compare("meshparticle_ctor", mesh)
             self.assertEqual(flags, 0xF7FFFFFF)
             self.assertEqual(calls[1:3], [("__builtin_delete", SENTINEL), ("_._" + BASE, OBJECT, 0)])
             self.assertEqual(len(calls), 3 + mode)
@@ -165,3 +165,89 @@ class MeshParticleLifetime(unittest.TestCase):
         for count in (0, 1, 4):
             self.assertEqual(self.compare("meshparticle_clear", run),
                              [("erase", OBJECT + 208, RECORD + 128 * i) for i in range(count)])
+
+    def setup_particles(self, r, values):
+        r.wr(OBJECT + 212, SENTINEL, DEFINITION)
+        r.wr(SENTINEL, SENTINEL, SENTINEL)
+        r.wr(DEFINITION + 4, RECORD)
+        r.wr(RECORD + 8, TABLE)
+        for i in range(50):
+            entry = RECORD + 256 + 16 * i
+            r.wr(TABLE + i * 4, entry)
+            r.wf(entry + 8, values.get(i, 0))
+        for i in range(4):
+            r.wf(OBJECT + 64 + i * 20, 1)
+        r.at("sqrtf", r.sqrt)
+
+    def test_mesh_emission(self):
+        def run(r):
+            self.setup_particles(r, {6: 2, 8: 1, 9: 1.5, 10: 2, 11: 3, 12: 4, 13: 1,
+                                     14: 2, 15: 3, 17: dy, 20: 4, 26: 90, 32: 30,
+                                     38: 3, 40: 7, 42: 1, 45: 1, 46: 0.5})
+            r.wr(r.rd(TABLE + 12) + 8, 1)
+            r.wf(OBJECT + 112, 7, 8, 9)
+            r.wf(OBJECT + 228, timer, 2.5)
+
+            def allocate():
+                r.tracecall("allocate", r.rr(3))
+                if not available:
+                    return 0
+                node = SENTINEL + 128
+                r.wr(SENTINEL, node, node)
+                r.wr(node, SENTINEL, SENTINEL)
+                return node + 16
+
+            def random():
+                r.tracecall("random", r.fr(1), r.fr(2))
+                r.fw(1, 0)
+
+            r.at(next(n for n in ppc.symbols if n.startswith("AllocParticle__" + MESH)), allocate)
+            r.at("MathFunRandomReal__Fff", random)
+            r.fw(1, 0.5)
+            r.call("AddParticles__" + MESH + "f", OBJECT)
+            return r.trace, r.rf(OBJECT + 228, 2), r.rf(SENTINEL + 144, 28)
+
+        for timer, available, dy in ((1, True, 1), (0, False, 0), (0, True, 0), (0, True, 2)):
+            calls, state, particle = self.compare("meshparticle_ctor", run)
+            self.assertEqual(calls.count(("allocate", OBJECT + 208)), int(timer == 0))
+            self.assertEqual(state, (0.5, 2.5 if timer else 2.0))
+            if not timer and available:
+                self.assertEqual(particle[:3], (9, 11, 13))
+                self.assertEqual(particle[4:7], (0, 4 if dy else 0, 0))
+                self.assertEqual(particle[24:], (1, -0.5, 3, 2))
+
+    def test_mesh_step_expiry_and_bounds(self):
+        first, second = SENTINEL + 128, SENTINEL + 256
+
+        def run(r):
+            self.setup_particles(r, {22: 4, 25: 0.5, 38: 2})
+            mesh, data, part = TABLE + 512, TABLE + 768, TABLE + 1024
+            r.wr(DEFINITION + 12, mesh)
+            r.wr(mesh, data)
+            r.wr(data + 32, part if slot == 0 else 0, part if slot == 1 else 0)
+            r.wf(part + 152, 2)
+            r.wr(SENTINEL, first, second)
+            r.wr(first, second, SENTINEL)
+            r.wr(second, SENTINEL, first)
+            for node, life, x in ((first, 0.5, 100), (second, 1, 2)):
+                r.wf(node + 16, x, -2, 0)
+                r.wf(node + 32, 4, 0, 0)
+                r.wf(node + 112, life, -1, 2, 3)
+
+            def release():
+                node = r.rd(r.rr(4))
+                r.tracecall("release", node)
+                r.wr(node, 0)
+
+            r.at(next(n for n in ppc.symbols if n.startswith("ReleaseParticle__" + MESH)), release)
+            r.fw(1, 0.5)
+            r.call("UpdateParticles__" + MESH + "f", OBJECT)
+            return r.trace, r.rf(OBJECT + 192), r.rf(OBJECT + 224, 1)[0], r.rf(second + 16, 28)
+
+        for slot in (0, 1, None):
+            calls, center, radius, particle = self.compare("meshparticle_step", run)
+            self.assertEqual(calls, [("release", first)])
+            self.assertEqual(center, (2, -1, 0))
+            self.assertAlmostEqual(radius, 5 ** 0.5 + (4.8 if slot is not None else 0), places=5)
+            self.assertEqual(particle[4:7], (4, 0, 0))
+            self.assertEqual(particle[24:], (0.5, -1, 3.5, 3))

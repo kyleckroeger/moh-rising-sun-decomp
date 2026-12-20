@@ -1115,3 +1115,34 @@ more detailed declarations for those types.
 original with allocation and out-of-line constructors stubbed. It compares
 the returned pointer, constructor selection, inline type and table stores,
 and sentinels beyond each slot. It does not exercise the live allocator.
+
+## Constant bone data, root motion and skeleton caching
+
+AI-assisted reconstruction against GR8E69 with the existing ProDG 3.8.1
+profiles. The four constant-bone accessors at `0x80293188..0x80293367`
+use the 18-byte channel header and 16-byte (DeltaQFast) or 12-byte (DeltaQ)
+range records. Each complete bin is rounded to an even byte count. A short
+last bin is appended without padding, then the physical table starts on the
+next even address after the constant indices. The separate quaternion
+evaluators retain their existing comparison status.
+
+`Choreographer::ApplyMotion` at `0x80081008` reads joint zero's mapped index
+and computes yaw from the rotated positive x axis. The client's first slot
+receives the translation and angle. The function clears the pose's translation
+and removes that yaw by composing a negative z-axis rotation with the saved
+quaternion. The component product order is shared with playback. The two
+axis vectors and three scalar constants verify at `0x8029b388`.
+
+The contiguous skeleton cache methods at `0x80083c88..0x80084167` use
+the map rooted at `0x802fdfc0`. Shutdown advances before deletion because
+the destructor removes its cache entry. Allocation reuses a hit or inserts a
+new 96-byte skeleton, deleting it on insertion failure. The excluded-joint
+list accepts only positive indices for `JO_gun` and `JO_prop`. These strings
+share verified storage with the attachment names, and the animation buffer
+name with the constructor. The map's comparator is file-local in the original.
+Two typed inline specializations reference the original tree methods by their
+complete linker names, including that compiler-generated namespace suffix.
+The ordinary STLport lookup and ownership operations stay in C++.
+
+`tests/test_animation_materials.py` compares original and native table
+addresses for complete, empty and partial final bins.

@@ -1,6 +1,6 @@
 // AI-assisted reconstruction from GR8E69. See docs/Animation.md.
 #include "profile.h"
-#include "CharacterSkeleton.h"
+#include "SkeletonCache.h"
 #include "EAGLAnim/Skeleton.h"
 #include "EAGLDynamicLoader.h"
 
@@ -8,10 +8,8 @@ namespace EALA {
 namespace Character {
 
 // The file-local buffer in SkeletonData.cpp spans 69 transforms.
-extern EAGL::Transform skinningMatrices[69]
-    __asm__("_50_GLOBAL_.N.source_Character_SkeletonData.cppoRaaaa.g_pSkinningMatrices");
-
-extern int alreadyRegistered __asm__("_50_GLOBAL_.N.source_Character_SkeletonData.cppoRaaaa.alreadyRegistered");
+extern EAGL::Transform skinningMatrices[69] __asm__(
+    "_50_GLOBAL_.N.source_Character_SkeletonData.cppoRaaaa.g_pSkinningMatrices");
 
 SkeletonData::SkeletonData(const char *name) : skeleton(0), mask(false) {
     if (!alreadyRegistered) {
@@ -19,8 +17,9 @@ SkeletonData::SkeletonData(const char *name) : skeleton(0), mask(false) {
         alreadyRegistered = 1;
     }
     file = EAGLLoader::LoadFromFile(name, true);
-    if (!file)
+    if (!file) {
         file = EAGLLoader::LoadFromFile(name, false);
+    }
     if (file.IsValid()) {
         EAGL::DynamicLoader *loader = file->dynamicLoader;
         int index = 0;
@@ -29,19 +28,15 @@ SkeletonData::SkeletonData(const char *name) : skeleton(0), mask(false) {
             skeleton = (EAGLAnim::Skeleton *)value;
             GatherJoints();
             GatherAttachPoints();
-            for (unsigned int i = 0; i < GetBoneCount(); ++i)
+            for (unsigned int i = 0; i < GetBoneCount(); ++i) {
                 mask.SetBone(i, true);
+            }
             loader->Release();
             return;
         }
     }
     file = 0;
 }
-
-// Cache iteration and erase use the node layout only. The file-local
-// comparator type remains unknown outside SkeletonData.cpp.
-typedef _STL::map<CharacterString, SkeletonData *> SkeletonMap;
-extern SkeletonMap cachedData __asm__("_50_GLOBAL_.N.source_Character_SkeletonData.cppoRaaaa.g_mapData");
 
 SkeletonData::~SkeletonData() {
     {

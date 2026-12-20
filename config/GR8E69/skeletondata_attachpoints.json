@@ -27,7 +27,25 @@
     {
       "name": ".rodata",
       "address": "0x8029b5a8",
-      "size": 76
+      "size": 52
+    },
+    {
+      "name": ".rodata.prop",
+      "address": "0x8029b5dc",
+      "size": 8,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.rightHand",
+      "address": "0x8029b5e4",
+      "size": 8,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.gun",
+      "address": "0x8029b5ec",
+      "size": 8,
+      "target_name": ".rodata"
     }
   ],
   "functions": [
@@ -39,8 +57,8 @@
     }
   ],
   "externals": {
-    "RemapAttachPoint__Q34EALA9Character12SkeletonDataRCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcT1": "0x80083254",
     "__Q24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcPCcRCQ24_STLt9allocator1Zc": "0x8027e2bc",
+    "RemapAttachPoint__Q34EALA9Character12SkeletonDataRCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcT1": "0x80083254",
     "__builtin_delete": "0x801a8990"
   },
   "discarded_functions": [],

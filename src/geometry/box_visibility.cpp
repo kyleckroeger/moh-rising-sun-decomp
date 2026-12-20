@@ -11,9 +11,9 @@ int CVolBox::TestVisibility(CDrawContext &context) const {
     context.clipFlags = 0;
     for (int i = 0; i < 6; ++i, ++plane) {
         float d = VisibilityDot(plane->normal, center) - plane->distance;
-        d -= (float)fabs(halfSize[0] * VisibilityDot(axisX, plane->normal));
-        d -= (float)fabs(halfSize[1] * VisibilityDot(axisY, plane->normal));
-        d -= (float)fabs(halfSize[2] * VisibilityDot(axisZ, plane->normal));
+        d -= (float)fabs(halfWidth * VisibilityDot(axisX, plane->normal));
+        d -= (float)fabs(halfDepth * VisibilityDot(axisY, plane->normal));
+        d -= (float)fabs(halfHeight * VisibilityDot(axisZ, plane->normal));
         if (!(d <= 0.0f))
             return 0;
     }

@@ -25,11 +25,11 @@ static inline float Min(float a, float b) {
 }
 void CVolBox::GetExtents(CVector3 &low, CVector3 &high) const {
     CVector3 x, y, z;
-    Scale(x, axisX, halfSize[0]);
+    Scale(x, axisX, halfWidth);
     Absolute(x);
-    Scale(y, axisY, halfSize[1]);
+    Scale(y, axisY, halfDepth);
     Absolute(y);
-    Scale(z, axisZ, halfSize[2]);
+    Scale(z, axisZ, halfHeight);
     Absolute(z);
     CVector3 a(center), b(center);
     a -= x;

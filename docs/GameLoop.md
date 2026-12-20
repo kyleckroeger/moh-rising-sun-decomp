@@ -191,3 +191,12 @@ open. The `mainloop_azimuth` comparison shares the listener rotation with
 `GetAzimuthAndDistance`. The instructions loading the turn scale near
 `atan2f` still differ. Neither comparison replaces the corresponding code in
 the verified image. The current measurements are in the progress snapshot.
+
+## Game singleton and background worker
+
+The eight functions beginning at `0x80172278` recover the Game and MohGame
+lifecycles. `Game::GetSingleton` returns the address of `g_MohGame`.
+The background thread occupies the member at +4. Initialization passes
+3 and a stack size of `0x18000`, then assigns the name `Background`.
+Deinitialization forwards to that thread. The shared view in
+[Thread.h](../include/game/Thread.h) also serves the existing thread methods.

@@ -5,14 +5,7 @@
 
 struct KEYMAP;
 class CScene;
-// Names for the two virtual operations describe the observed call sites.
-class Game {
-  public:
-    static Game *GetSingleton();
-    virtual ~Game();
-    virtual void Init() = 0;
-    virtual void DeInit() = 0;
-};
+#include "Game.h"
 class CLight { public: static void InitClass(CScene *); static void ShutdownClass(); };
 class CProjectileBullet { public: static void InitClass(CScreen *); static void ShutdownClass(); };
 class CSkyBox { public: static void InitClass(); static void ShutdownClass(); };

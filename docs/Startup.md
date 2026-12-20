@@ -181,3 +181,12 @@ cover slot metadata, button input and package push.
 priority guards, manager/task links, list sentinels, vehicle pool allocation
 and slot hash indices.
 The tests stub event copies, external constructors and allocation.
+
+## Sound, popup queue and memory-card records
+
+The sound initializer at `0x801593bc` constructs the manager and ambient
+event, writes white, yellow and green subtitle colors at alpha 128 and
+zeros the ambient source position. The popup handler at `0x8017be08`
+constructs the subtitle queue. The memory-card initializer at `0x801a6de0`
+clears the icon count and both image pointers. Registration wrappers and
+their `.ctors` words are checked separately where other code intervenes.

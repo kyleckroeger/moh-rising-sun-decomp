@@ -25,8 +25,13 @@ struct MaterialAnimList {
 
 struct StaticMesh {
     unsigned char unknown00[32];
-    StaticMeshPart *part0;          // +0x20
-    StaticMeshPart *part1;          // +0x24
+    union {
+        struct {
+            StaticMeshPart *part0; // +0x20
+            StaticMeshPart *part1; // +0x24
+        };
+        StaticMeshPart *parts[2]; // Indexed by CPlayerWeaponObject::DrawWeapon.
+    };
     unsigned char unknown28[64 - 40];
     MaterialAnimList *materialAnims; // +0x40
 };
@@ -39,6 +44,8 @@ public:
     void Init(void *mesh, bool load);
     void InitAnimatedTexturesOnly();
     static void RegisterAllTextures();
+    static void UnRegisterAllTextures();
+    static void InitClass(class CScreen *);
     void SetAllShapesClamped();
     static bool m_shapesRegistered;
     static void *m_pSingleFrameTextures;

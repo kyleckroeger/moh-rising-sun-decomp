@@ -22,7 +22,6 @@
     "comparisons/cdb_triangle_box.json",
     "comparisons/cdb_triangle_capsule.json",
     "comparisons/cdb_triangle_line.json",
-    "comparisons/cdb_triangle_sphere.json",
     "comparisons/cdb_branch_box.json",
     "comparisons/cdb_branch_sphere.json",
     "comparisons/cdb_branch_capsule.json",
@@ -117,7 +116,6 @@
     "comparisons/languagescreen_select.json",
     "comparisons/savepopup_draw.json",
     "comparisons/savepopup_wait.json",
-    "comparisons/mcgc_issue_start.json",
     "comparisons/gc_driver_create_verify.json",
     "comparisons/gc_driver_write.json",
     "comparisons/gc_task_delete.json",
@@ -315,10 +313,7 @@
     "comparisons/eagl_model_variables.json",
     "comparisons/eagl_print.json",
     "comparisons/loading_DynamicLoaderResolve.json",
-    "comparisons/loading_EAGLLoaderCtor.json",
     "comparisons/mesh_init.json",
-    "comparisons/mesh_register_textures.json",
-    "comparisons/meshparticle_ctor.json",
     "comparisons/iparticle_ctor.json",
     "comparisons/meshparticle_clear.json",
     "comparisons/ai_BotPathUpdate.json",
@@ -367,6 +362,11 @@
     "comparisons/compartment_draw_callback.json",
     "comparisons/compartment_hide.json",
     "comparisons/volfrustum_set.json",
-    "comparisons/material_anim_update.json"
+    "comparisons/material_anim_update.json",
+    "comparisons/projectile_tracer.json",
+    "comparisons/scene_SoldierDrawFlag.json",
+    "comparisons/scene_SoldierInit.json",
+    "comparisons/player_AnimPlayerInit.json",
+    "comparisons/trigger_RestartPlayer.json"
   ]
 }

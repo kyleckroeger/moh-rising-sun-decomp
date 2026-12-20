@@ -28,6 +28,7 @@ class CVolBox : public IVolume {
     virtual EClsnState TestCollision(const CCSGVolume &, CCollision &, bool) const;
     // The half sizes and the frame, as CCDBVolBox's constructor fills them; names descriptive.
     CVolBox() {}
+    CVolBox(const CVolBox &);
     CVolBox &operator=(const CVolBox &); // Body in BoxSetters.h.
     // Bodies in BoxSetters.h.
     void SetBasis(const CVector3 &x, const CVector3 &y, const CVector3 &z);
@@ -35,7 +36,8 @@ class CVolBox : public IVolume {
     void SetDepth(float d);
     void SetHeight(float h);
     void SetCenter(const CVector3 &c);
-    float halfSize[3];
+    // Consecutive words at +4, +8, +12. The copy constructor loads them individually.
+    float halfWidth, halfDepth, halfHeight;
     CVector3 axisX;
     CVector3 axisY;
     CVector3 axisZ;

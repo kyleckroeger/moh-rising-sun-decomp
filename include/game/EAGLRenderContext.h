@@ -19,6 +19,13 @@ class Device;
 namespace EAGLInternal {
 class DevicePrivate {
   public:
+    unsigned int unknown00[2];
+    EAGL::RenderContextBase *contexts; // Device +0x0c
+    int initialized;                  // Device +0x10
+    DevicePrivate();
+    ~DevicePrivate();
+    static EAGL::Device *gpCurrentDevice;
+    static EAGL::RenderContext *gpCurrentRenderContext, *gpCurrentTextureRenderContext;
     void SetCurrentRenderContext(EAGL::RenderContext *);
 };
 

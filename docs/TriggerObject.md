@@ -518,3 +518,18 @@ ties, mask history, ordered messages, climbing, shape boundaries, gun selection
 and object lists. The fog reader also runs in the property field tests.
 The earlier host checks for `GetBaseName` cover six path cases. These checks
 do not establish behavior in a running game.
+
+## Player and bot restarts
+
+`FindBotRespawn` maximizes the nearest occupied distance among matching
+starts, excluding the bot itself and its last start. No eligible start
+returns zero. The player restart comparison uses the last matching trigger
+as a fallback and can either create or move the player. Four bytes differ in
+the register assignments for the trigger and start index tables.
+
+`FindPlayerStartTriggerAndCreatePlayer` first tries the requested player ID,
+then the first matching save point. The ID literal is shared with
+`trigger_identity`. The save point string now has a separate validated region
+in `trigger_player_starts`. Local PowerPC checks in
+`tests/test_respawn_and_drawing.py` exercise team filtering, last-start
+exclusion, fallback selection and missing save points.

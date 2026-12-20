@@ -1,0 +1,51 @@
+{
+  "id": "mesh_class",
+  "source": "src/staticmesh/mesh_class.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8019ef90",
+      "size": 128
+    }
+  ],
+  "functions": [
+    {
+      "name": "InitClass__11CStaticMeshP7CScreen",
+      "address": "0x8019ef90",
+      "size": 128,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "bReady.5256": "0x802c5d34",
+    "g_pScreen": "0x802c5d28",
+    "g_animShapesMap": "0x803e8a20",
+    "_M_erase__Q24_STLt8_Rb_tree5ZP10StaticMeshZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeZQ24_STLt4less1ZP10StaticMeshZQ24_STLt9allocator1ZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapePQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShape": "0x8028ff20"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "staticmesh.cpp",
+  "original_file_index": 2056,
+  "local_externals": [
+    "bReady.5256",
+    "g_pScreen",
+    "g_animShapesMap"
+  ]
+}

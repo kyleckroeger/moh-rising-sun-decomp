@@ -7,25 +7,29 @@ public:
     virtual void Clear(); virtual int GetResult();
     virtual void SetFileInfo(const Realmc::CardID &, const CardFileInfoView &);
 };
-struct CardStartInfoView {
-    CardFileInfoView file;
-    int blockCount; // +0x30
-    Realmc::CardID card; // +0x34; zeroed with the record.
-    int unknown38, unknown3c, requiredFiles, requiredBlocks, unknown48;
-};
-typedef char CardStartInfoSizeCheck[sizeof(CardStartInfoView) == 76 ? 1 : -1];
-#ifdef DECOMP_COMPARE
 void CMemoryCardGC::IssueStart() {
     MohLoader::Instance()->resetEnabled = 0;
-    Init(); operationActive = 1;
-    CardStartInfoView &start = *(CardStartInfoView *)startInfo;
-    MEM_clear(&start, 76); MEM_copy(&start, &fileInfo, 48);
-    Realmc::CardID card = {0, 0};
-    start.unknown38 = start.unknown48 = start.unknown3c = 0;
+    Init();
+    operationActive = 1;
+    CardStartInfoView &start = startInfo;
+    MEM_clear(&start, sizeof(start));
+    MEM_copy(&start, &fileInfo, sizeof(fileInfo));
+
+    Realmc::CardID card;
+    Realmc::CardID *id = &card;
+    id->slot = 0;
+    startInfo.unknown38 = 0;
+    startInfo.unknown48 = 0;
+    startInfo.unknown3c = 0;
+    id->type = 0;
+
     CardBlockCalculatorView *calculator = (CardBlockCalculatorView *)interface->GetBlockCalculator();
-    calculator->Clear(); calculator->SetFileInfo(card, fileInfo);
+    calculator->Clear();
+    calculator->SetFileInfo(*id, fileInfo);
     int blocks = calculator->GetResult();
-    start.requiredFiles = 1; start.requiredBlocks = blocks; start.blockCount = blocks;
-    interface->TrcStartGame(&start); TIMER_elapsedticks();
+    startInfo.blockCount = blocks;
+    startInfo.requiredBlocks = blocks;
+    startInfo.requiredFiles = 1;
+    interface->TrcStartGame(&start);
+    TIMER_elapsedticks();
 }
-#endif

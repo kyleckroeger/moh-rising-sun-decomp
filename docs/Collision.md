@@ -227,3 +227,15 @@ collision-data declarations cover only those accesses.
 `tests/test_volume_bounds.py` compares the original and native PowerPC
 routines using reversed endpoints, rotated axes, missing data, allocation,
 reuse and replacement. Joint lookup and transforms use deterministic stubs.
+
+## Character collision boxes
+
+AI-assisted reconstruction of `CollisionBox::GetVolumeBox` at `0x80090064`
+reads the first fifteen floats of the 76-byte runtime record. Its three
+full extents precede the right, front, up and center triples. Width and
+depth setters halve their arguments. Height receives a half extent directly.
+The return copy uses separate scalar fields at offsets 4, 8 and 12, followed
+by four sixteen-byte vectors. Their initialization order matters for the
+generated copy constructor. The original and native return values, including
+the fourth vector components and a sentinel beyond the box, are exercised
+in `tests/test_animation_materials.py`.

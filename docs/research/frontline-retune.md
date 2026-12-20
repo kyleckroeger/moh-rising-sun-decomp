@@ -36,8 +36,8 @@ The [initial collision work](collision-batch.md) retains its earlier attribution
   passed to `SetHeight`. Its `1.0f` and `0.5f` constants verify at `0x8029af14`.
   The triangle test reads the sphere center by value both before and after
   the nearest-point call. It preserves the target's negative-separation
-  comparison. The remaining 19 differing bytes come from scheduling a
-  temporary vector's fourth-word store among the contact writes.
+  comparison. The remaining 19 differing bytes at this stage were later
+  resolved in the [collision follow-up](collision-batch.md).
 - [Frontline's camera wrappers](https://github.com/kyleckroeger/moh-frontline-decomp/blob/0c72cd69ec2edfdf286e1ebfe90cb466daaca801/src/game/camera.cpp#L238-L254)
   call axis-specific matrix methods. The Rising Sun [camera source](../Camera.md#camera-axis-rotations)
   continues to use its own position-preserving sequence and negative angle.

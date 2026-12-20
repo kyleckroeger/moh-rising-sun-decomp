@@ -9,10 +9,10 @@ extern int g_bWaitingForReply;
 extern int g_bIsBusy;
 extern "C" int MEM_free(void *);
 
-void *CMemoryCard::IssueTRCScan(ScanTask &task, const Device *device) {
-    return DoIssueTRCScan(task, device);
+void CMemoryCard::IssueTRCScan(ScanTask &task, const Device *device) {
+    IssueScan(task, device);
 }
 
 int CMemoryCard::CheckTRCScan() {
-    return DoCheckTRCScan();
+    return CheckScan();
 }

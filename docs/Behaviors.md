@@ -640,3 +640,32 @@ bytes.
 compares thirteen isolated scenarios against the original. Checks include
 cover selection, movement, waiting, peeking, the occupied gun path, and
 state changes. Scene, clock, random, path and attack calls are stubbed.
+
+### Bot burst timing
+
+`CBotObject::ShootEnemy` gates on walking and friendly fire, requests a
+reload for an empty clip with reserve ammunition and tracks the enemy
+position. The burst timer at `+0x1e90` clears at equality. The fire call
+still occurs on that frame. The two initial burst durations and the
+literals around the aligned conversion pool are independently verified.
+The deadline check is in `tests/test_respawn_and_drawing.py`.
+
+## Mounted gun tracking
+
+The AI-assisted [mounted gun handler](../src/ai/BotMountedGun.cpp) covers
+2,492 bytes at `0x800947cc`. The bot moves horizontally to the gun and keeps
+its height. It leads the visible enemy by four displacement steps, adds 0.8
+to the height and records a separate aiming offset along its right axis.
+The pitch calculation uses the full 3D distance. With a recent sound, the
+handler aims horizontally. Otherwise the bot can hold its last target, look
+toward a previously seen enemy or choose a random angle.
+
+The firing cone clamps both angles before the bot updates its look target.
+The gun transform uses the soldier's yaw and the clamped pitch. The grenade,
+boredom and shot messages share their complete literals with the camp state.
+The two other messages and the three tuning values belong to this unit.
+
+Ten [isolated PowerPC cases](../tests/test_bot_combat.py) check firing and
+friendly obstruction, tracking, waiting, the two out-of-cone paths and
+transitions for nearby grenades, boredom, incoming shots and health. Matrix
+builders, rotations, perception and state transitions use deterministic stubs.
