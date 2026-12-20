@@ -79,6 +79,7 @@ class HandlerAudioConfig : public PackageHandler {
 class HandlerCoopProfile : public PackageHandler, public CMemoryCard::ScanTask {
   public:
     ~HandlerCoopProfile();
+    void HandleTick();
     int Init(const char *);
     int HandleEvent(unsigned int, FEObject *, unsigned long);
     void Execute(const char *, unsigned int);
@@ -157,7 +158,8 @@ struct SFunctionNames {
     int button;            // +0x00; index into the screen's button table.
     int keyIndex;          // +0x04
     const char *name;      // +0x08
-    int unknown_c[2];
+    const char *keyGroup;  // +0x0c; lookup for the key display.
+    const char *indicator; // +0x10; both branches set the Show script.
     EShellButtonType type; // +0x14
 };
 // A key table entry. Name inferred.
@@ -179,13 +181,16 @@ class HandlerCustomController : public PackageHandler {
   public:
     HandlerCustomController();
     int HandleEvent(unsigned int, FEObject *, unsigned long);
+    void UpdateOneButtonUI(FEPackage *, int, short *, bool);
+    int UpdateAllUIButtons();
     int FindKeyIndex(short, EShellButtonType);
     int FindButtonIndex(unsigned int);
     int GetNumKeyNames(EShellButtonType);
     int GetNumAssignableFunctions();
     int AssignToNextKeyIndex(int, int);
     int AreButtonsEqual(SFunctionNames *, SFunctionNames *);
-    short buttons[16]; // +0x50; one key per function, -1 when unassigned.
+    short buttons[14]; // +0x50; copied by GetControllerButtons.
+    int profile;       // +0x6c; converted to a player ID for the name display.
 };
 class HandlerSplitScreen : public PackageHandler {
   public:
@@ -247,8 +252,9 @@ class HandlerControllerLayout : public PackageHandler {
     HandlerControllerLayout();
     int HandleEvent(unsigned int, FEObject *, unsigned long);
     unsigned long buttonHashes[5]; // +0x50; "Preset %d" then "Custom %d".
-    unsigned char unknown_64[0x6c - 0x64];
-    int unknown_6c;                // +0x6c; the constructor clears it.
+    int currentLayout;              // +0x64
+    int savedLayout;                // +0x68; restored by Revert Config.
+    int profile;                    // +0x6c
 };
 class HandlerCoopTempLaunch : public PackageHandler {
   public:
@@ -380,7 +386,9 @@ class HandlerOnlineNetConfWarning : public PackageHandler {
 class HandlerHUDPreferences : public PackageHandler {
   public:
     int HandleEvent(unsigned int, FEObject *, unsigned long);
-    unsigned char unknown_50[92 - 0x50];
+    int hudOn;      // +0x50; 0 automatic, 1 on.
+    int crosshairs; // +0x54
+    unsigned char unknown_58[4];
 };
 class HandlerPausePreferences : public PackageHandler {
   public:

@@ -1,0 +1,64 @@
+{
+  "id": "ai_BuddyLeadCache",
+  "source": "src/ai/BuddyLeadCache.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800e47a8",
+      "size": 812
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a3684",
+      "size": 8
+    },
+    {
+      "name": ".rodata.checkpoint",
+      "address": "0x802a368c",
+      "size": 20,
+      "target_name": ".rodata",
+      "shared_from": "ai_BuddyCheckpoints"
+    }
+  ],
+  "functions": [
+    {
+      "name": "CacheBuddyLeadTriggers__18CBuddyLeadBehavior",
+      "address": "0x800e47a8",
+      "size": 812,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_pNumTriggers": "0x80326d64",
+    "g_pTriggerObjects": "0x80326d68",
+    "g_checkpointMap": "0x8031cf6c",
+    "GetInt__C13TriggerObjectPCc": "0x80122844",
+    "__builtin_new": "0x801a8910",
+    "insert_unique__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZP12Checkpoint_tZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZP12Checkpoint_tZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZP12Checkpoint_tGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCiZP12Checkpoint_tZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCiZP12Checkpoint_tRCQ24_STLt4pair2ZCiZP12Checkpoint_t": "0x80284c94",
+    "GetBool__C13TriggerObjectPCc": "0x8012298c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "BuddyLeadBehavior.cpp",
+  "original_file_index": 1029,
+  "local_externals": [
+    "g_checkpointMap"
+  ]
+}

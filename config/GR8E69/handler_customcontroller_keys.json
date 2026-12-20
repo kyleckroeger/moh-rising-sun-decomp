@@ -18,11 +18,28 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x80191b64",
-      "size": 508
+      "address": "0x80191260",
+      "size": 3812
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b2be4",
+      "size": 484
     }
   ],
   "functions": [
+    {
+      "name": "HandleEvent__23HandlerCustomControllerUiP8FEObjectUl",
+      "address": "0x80191260",
+      "size": 880,
+      "binding": 1
+    },
+    {
+      "name": "UpdateOneButtonUI__23HandlerCustomControllerP9FEPackageiPsb",
+      "address": "0x801915d0",
+      "size": 1428,
+      "binding": 1
+    },
     {
       "name": "FindKeyIndex__23HandlerCustomControllers16EShellButtonType",
       "address": "0x80191b64",
@@ -52,19 +69,85 @@
       "address": "0x80191cc0",
       "size": 160,
       "binding": 1
+    },
+    {
+      "name": "UpdateAllUIButtons__23HandlerCustomController",
+      "address": "0x80191d60",
+      "size": 996,
+      "binding": 1
     }
   ],
   "externals": {
+    "_.tmp_0.3517": "0x803e85ac",
+    "sREVERT_CONFIG.3516": "0x803e85a8",
     "FEHashUpper__FPCc": "0x800499a4",
+    "g_Shell": "0x802f4420",
+    "g_GameSettings": "0x802f80c8",
+    "g_GameFlow": "0x802f9ce0",
+    "WasLastGameSinglePlayer__13CGameSettings": "0x801719bc",
+    "g_PauseScreen": "0x802f8040",
+    "GetProfileIndexFromPlayerID__13CGameSettingsi": "0x801718e4",
+    "GetPlayerIDFromProfileIndex__13CGameSettingsi": "0x80171944",
+    "SetProfileNameOnScreen__14PackageHandleri": "0x80188c94",
+    "GetNameFromSettings__13CGameSettingsi": "0x8016f5ac",
+    "SetObjectString__14PackageHandlerP9FEPackagePCcT2": "0x8018769c",
+    "GetControllerButtons__13CGameSettingsiiPsi": "0x8016f508",
     "PlayShellSound__12ShellManager15EShellSoundType": "0x80181a44",
+    "SetControllerButtons__13CGameSettingsiiPsi": "0x8016f4b0",
+    "InitControllerFromOptions__13CGameSettingsi": "0x8016f61c",
+    "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8",
+    "printf": "0x8026374c",
+    "controllerFunctionNames": "0x802c5ab0",
+    "_.tmp_1.3522": "0x803e85b4",
+    "sLEFT_STICK_X_AXIS.3521": "0x803e85b0",
+    "_.tmp_2.3524": "0x803e85bc",
+    "sLEFT_STICK_Y_AXIS.3523": "0x803e85b8",
+    "_.tmp_3.3526": "0x803e85c4",
+    "sRIGHT_STICK_X_AXIS.3525": "0x803e85c0",
+    "_.tmp_4.3528": "0x803e85cc",
+    "sRIGHT_STICK_Y_AXIS.3527": "0x803e85c8",
+    "_.tmp_5.3530": "0x803e85d4",
+    "sMOVE_X_AXIS.3529": "0x803e85d0",
+    "_.tmp_6.3532": "0x803e85dc",
+    "sMOVE_Y_AXIS.3531": "0x803e85d8",
+    "_.tmp_7.3534": "0x803e85e4",
+    "sROTATE_X_AXIS.3533": "0x803e85e0",
+    "_.tmp_8.3536": "0x803e85ec",
+    "sROTATE_Y_AXIS.3535": "0x803e85e8",
+    "FindObjectByName__9FEPackagePCc": "0x80051238",
+    "controllerKeyNames": "0x802c5bc0",
+    "SetGroupShowOnly__14PackageHandlerP7FEGroupPCc": "0x80188fb0",
     "analogKeyNames": "0x802c5c08",
     "analogStickNames": "0x802c5ba0",
-    "controllerFunctionNames": "0x802c5ab0",
-    "controllerKeyNames": "0x802c5bc0",
-    "g_Shell": "0x802f4420"
+    "GetString__C11FELocalizerPCcUl": "0x8004afd0",
+    "__as__12FEWideStringPCs": "0x80056a60",
+    "SetGroupShowOnly__14PackageHandlerUlUl": "0x80188ff4",
+    "SetScript__14PackageHandlerP9FEPackagePCcT2": "0x80187d54",
+    "AreButtonsEqual__23HandlerCustomControllerP14SFunctionNamesT1": "0x80192144",
+    "SetObjectString__14PackageHandlerP9FEPackagePCcP12FEWideString": "0x8018770c"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "handlerCustomController.cpp",
-  "original_file_index": 1766
+  "original_file_index": 1766,
+  "local_externals": [
+    "_.tmp_0.3517",
+    "sREVERT_CONFIG.3516",
+    "_.tmp_1.3522",
+    "sLEFT_STICK_X_AXIS.3521",
+    "_.tmp_2.3524",
+    "sLEFT_STICK_Y_AXIS.3523",
+    "_.tmp_3.3526",
+    "sRIGHT_STICK_X_AXIS.3525",
+    "_.tmp_4.3528",
+    "sRIGHT_STICK_Y_AXIS.3527",
+    "_.tmp_5.3530",
+    "sMOVE_X_AXIS.3529",
+    "_.tmp_6.3532",
+    "sMOVE_Y_AXIS.3531",
+    "_.tmp_7.3534",
+    "sROTATE_X_AXIS.3533",
+    "_.tmp_8.3536",
+    "sROTATE_Y_AXIS.3535"
+  ]
 }

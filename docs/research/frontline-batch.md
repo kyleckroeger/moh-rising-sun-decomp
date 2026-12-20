@@ -57,12 +57,19 @@ initialization. This agrees with both field widths and reduces the differences
 from 19 to 9 bytes of 792. The remaining difference is register allocation
 for the voice address. The retry and cleanup paths remain under comparison.
 
-The other 13 candidates retain their existing source after compiler trials.
+A later [scene collision pass](../SceneNode.md#scene-collision-passes)
+matched all 1,160 bytes of `DetectFastCollisions` after the two-bit order
+field was declared with an unsigned byte base. At the 70% milestone,
+44 of the original 65 candidates were linked for 15,172 bytes. The other
+21 covered 13,036 bytes in registered comparisons. The matching slow pass
+was outside this candidate set.
+
+The other 12 candidates below retained their existing source after compiler trials.
 
 | Candidates | Remaining evidence |
 | --- | --- |
 | `CThrownBullet::CommitUpdate`, trigger proximity update | The grenade flag branches and first player-loop setup still differ in size. |
-| `DetectFastCollisions`, `FindAllMGPointsInBPDFile` | The order check reverses the branch layout. The trigger traversal exchanges the next index and pointer registers. |
+| `FindAllMGPointsInBPDFile` | The trigger traversal exchanges the next index and pointer registers. |
 | `SNDI_precalcaztospkrvol`, `SNDVOICEI_free`, `PATHX_status` | Independent instruction order, tick-address formation and output initialization still differ. The exact equal-power helper stays unlinked with the shared constant pool. |
 | `CCoverPoint::GetPeekLocation`, `CWorldObject::BeginUpdate`, resource lookup by value | Local vector addresses and retained argument registers still differ. |
 | Light pitch, roll and yaw | The matrix initialization check and temporary axis stores are scheduled differently on all three axes. |

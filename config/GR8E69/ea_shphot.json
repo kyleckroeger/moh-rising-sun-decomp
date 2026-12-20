@@ -1,0 +1,40 @@
+{
+  "id": "ea_shphot",
+  "source": "src/ea/shphot.cpp",
+  "category": "reconstructed_game",
+  "compiler_family": "ProDG",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G8",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "original_file": "shphot.cpp",
+  "original_file_index": 2799,
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80206af4",
+      "size": 68,
+      "type": 1
+    }
+  ],
+  "functions": [
+    {
+      "name": "SHAPE_hotspots",
+      "address": "0x80206af4",
+      "size": 68,
+      "binding": 1
+    }
+  ],
+  "externals": {},
+  "undefined_in_discarded_code": [],
+  "discarded_functions": []
+}

@@ -1,0 +1,74 @@
+"""Isolated PowerPC checks for the GR8E69 shape helpers and constructor."""
+
+import unittest
+from pathlib import Path
+
+import test_explosion_grenade as ppc
+from test_shortlist_partials import Run
+
+BUILD = Path(__file__).resolve().parents[1] / "build"
+UNITS = BUILD / "reconstruction/units"
+CMP = BUILD / "comparisons"
+BUFFER = 0x10020000
+
+
+@unittest.skipUnless(ppc.Uc, "requires Unicorn")
+class EAShapeTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        try:
+            _, ppc.original = ppc.load_target()
+        except (ValueError, FileNotFoundError) as exc:
+            raise unittest.SkipTest(str(exc))
+        ppc.symbols = {s["name"]: s for s in ppc.original.symbols() if s["section"]}
+
+    def runs(self, native):
+        if not (native / "compiled.elf").is_file():
+            self.skipTest(f"Build {native.name} first")
+        for variant in (None, native):
+            with self.subTest(unit=native.name, native=variant is not None):
+                yield Run(variant)
+
+    def test_create_size(self):
+        for r in self.runs(UNITS / "ea_creates"):
+            self.assertEqual(r.call("SHAPE_createsize", 8, 8, 4, 32, 0, 8, 12), 188)
+            self.assertEqual(r.call("SHAPE_createsize", 1, 1, 0, 0, 6, 0, 0), 20)
+            self.assertEqual(r.call("SHAPE_createsize", 0, 8, 4, 0, 0, 0, 0), 16)
+            self.assertEqual(r.call("SHAPE_createsize", 2, 4, 15, 0, 1, 0, 0), 52)
+
+    def test_layout_sizes(self):
+        for r in self.runs(UNITS / "ea_shpsize"):
+            # 5x5 pixels, 32 bits per pixel. Swizzled storage uses four 4x4 tiles.
+            self.assertEqual(r.call("SHAPE_size__FiiiUib", 22, 5, 5, 0, 0), 116)
+            self.assertEqual(r.call("SHAPE_size__FiiiUib", 22, 5, 5, 0, 1), 272)
+            r.wr(BUFFER, 124 << 24, 3)
+            self.assertEqual(r.call("SHAPE_size", BUFFER), 32)
+            r.wr(BUFFER, 111 << 24, 17)
+            self.assertEqual(r.call("SHAPE_size", BUFFER), 25)
+
+    def test_palette_chain(self):
+        for r in self.runs(UNITS / "ea_shpclut"):
+            r.wr(BUFFER, (24 << 24) | 64)
+            r.wr(BUFFER + 64, 51 << 24)
+            self.assertEqual(r.call("SHAPE_clut", BUFFER), BUFFER + 64)
+            r.wr(BUFFER + 64, 111 << 24)
+            self.assertEqual(r.call("SHAPE_clut", BUFFER), 0)
+
+    def test_create_at(self):
+        for r in self.runs(CMP / "compare_ea_shape_createat"):
+            def fill():
+                r.u.mem_write(r.rr(3), bytes([r.rr(4) & 255]) * r.rr(5))
+
+            r.at("MEM_fill", fill)
+            r.u.mem_write(BUFFER, b"\xCC" * 192)
+            r.call("SHAPE_createat", BUFFER, 8, 8, 4, 32, 0, 8, 12)
+            self.assertEqual(r.rd(BUFFER), (24 << 24) | 64)
+            self.assertEqual(r.rd(BUFFER + 4), (8 << 16) | 8)
+            self.assertEqual(r.rd(BUFFER + 64), (51 << 24) | 80)
+            self.assertEqual(r.rd(BUFFER + 80), 0xFF000000)
+            self.assertEqual(r.rd(BUFFER + 140), 0xFF0F0F0F)
+            self.assertEqual(r.rd(BUFFER + 144), (111 << 24) | 16)
+            self.assertEqual(r.rd(BUFFER + 148), 8)
+            self.assertEqual(r.rd(BUFFER + 160), 105 << 24)
+            self.assertEqual(r.rd(BUFFER + 164), 16)
+            self.assertEqual(r.rd(BUFFER + 188), 0xCCCCCCCC)

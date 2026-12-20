@@ -1,0 +1,40 @@
+{
+  "id": "ea_shptype",
+  "source": "src/ea/shptype.cpp",
+  "category": "reconstructed_game",
+  "compiler_family": "ProDG",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G8",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "original_file": "shptype.cpp",
+  "original_file_index": 2809,
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80206ebc",
+      "size": 156,
+      "type": 1
+    }
+  ],
+  "functions": [
+    {
+      "name": "SHAPE_type",
+      "address": "0x80206ebc",
+      "size": 156,
+      "binding": 1
+    }
+  ],
+  "externals": {},
+  "undefined_in_discarded_code": [],
+  "discarded_functions": []
+}

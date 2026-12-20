@@ -1,0 +1,46 @@
+{
+  "id": "sound_sbasyncp",
+  "source": "src/sound/ea/sbasyncp.cpp",
+  "category": "reconstructed_game",
+  "compiler_family": "ProDG",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "original_file": "sbasyncp.c",
+  "original_file_index": 3037,
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8021a424",
+      "size": 296,
+      "type": 1
+    }
+  ],
+  "functions": [
+    {
+      "name": "SNDBANK_asyncpriority",
+      "address": "0x8021a424",
+      "size": 296,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "SNDSYS_entercritical": "0x8021f948",
+    "sndbas": "0x802d5484",
+    "FILESYS_priorityop": "0x802073ac",
+    "SNDSYS_leavecritical": "0x8021f988"
+  },
+  "undefined_in_discarded_code": [],
+  "discarded_functions": []
+}

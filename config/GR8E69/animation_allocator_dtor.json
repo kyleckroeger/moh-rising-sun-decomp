@@ -1,0 +1,45 @@
+{
+  "id": "animation_allocator_dtor",
+  "source": "src/eala/AnimationAllocatorDtor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8007fc34",
+      "size": 220
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._Q44EALA9Character9Animation9Allocator",
+      "address": "0x8007fc34",
+      "size": 220,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.Q44EALA9Character9Animation9Allocator": "0x802e2ef0",
+    "_vt.Q28EAGLAnim17MemoryPoolManager": "0x802ec688",
+    "_12EAGLInternal.EAGLFree": "0x802d2e0c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AnimationAllocator.cpp",
+  "original_file_index": 569
+}

@@ -49,6 +49,9 @@ struct Substate {
 // A cached handle on one animation of a bank, on a list of all live handles.
 class Animation : public Resource {
   public:
+    class Allocator;
+    static void Init();
+    static void Update();
     Animation(EAGLAnim::AnimBank *bank, unsigned int index);
     virtual ~Animation();
     static Pointer<Animation> Alloc(unsigned int index, EAGLAnim::AnimBank *bank);

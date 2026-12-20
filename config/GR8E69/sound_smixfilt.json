@@ -1,0 +1,45 @@
+{
+  "id": "sound_smixfilt",
+  "source": "src/sound/ea/smixfilt.cpp",
+  "category": "reconstructed_game",
+  "compiler_family": "ProDG",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G8",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "original_file": "smixfilt.c",
+  "original_file_index": 3188,
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80226620",
+      "size": 136,
+      "type": 1
+    }
+  ],
+  "functions": [
+    {
+      "name": "MIX_filteradd",
+      "address": "0x80226620",
+      "size": 136,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "sndmix": "0x8041ec1c",
+    "SNDMEMI_allocz__Fi": "0x8021ae30",
+    "SFILTER_add": "0x80227e6c"
+  },
+  "undefined_in_discarded_code": [],
+  "discarded_functions": []
+}

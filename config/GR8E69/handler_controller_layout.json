@@ -1,0 +1,85 @@
+{
+  "id": "handler_controller_layout",
+  "source": "src/frontend/handler_controller_layout.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80192cdc",
+      "size": 1268
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b320c",
+      "size": 212
+    }
+  ],
+  "functions": [
+    {
+      "name": "__23HandlerControllerLayout",
+      "address": "0x80192cdc",
+      "size": 192,
+      "binding": 1
+    },
+    {
+      "name": "HandleEvent__23HandlerControllerLayoutUiP8FEObjectUl",
+      "address": "0x80192d9c",
+      "size": 1076,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.23HandlerControllerLayout": "0x802eb590",
+    "sprintf": "0x80263a3c",
+    "FEHashUpper__FPCc": "0x800499a4",
+    "_.tmp_0.3442": "0x803e862c",
+    "sCONFIRM_PRESET.3441": "0x803e8628",
+    "_.tmp_1.3444": "0x803e8634",
+    "sTEMP_CONFIRM_PRESET.3443": "0x803e8630",
+    "_.tmp_2.3446": "0x803e863c",
+    "sCONTROLLER_SETUP.3445": "0x803e8638",
+    "_.tmp_3.3448": "0x803e8644",
+    "sREVERT_SETTINGS.3447": "0x803e8640",
+    "g_Shell": "0x802f4420",
+    "g_GameSettings": "0x802f80c8",
+    "g_GameFlow": "0x802f9ce0",
+    "WasLastGameSinglePlayer__13CGameSettings": "0x801719bc",
+    "GetProfileIndexFromPlayerID__13CGameSettingsi": "0x801718e4",
+    "g_PauseScreen": "0x802f8040",
+    "GetPlayerIDFromProfileIndex__13CGameSettingsi": "0x80171944",
+    "SetProfileNameOnScreen__14PackageHandleri": "0x80188c94",
+    "FindObjectByHash__9FEPackageUl": "0x80051274",
+    "DisableButton__14PackageHandlerP9FEPackagePCc": "0x8018786c",
+    "SetCurrentButton__9FEPackageP7FEngineP8FEObjectb": "0x80051c44",
+    "SetScript__14PackageHandlerP9FEPackagePCcT2": "0x80187d54",
+    "printf": "0x8026374c",
+    "InitControllerFromOptions__13CGameSettingsi": "0x8016f61c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "handlerControllerLayout.cpp",
+  "original_file_index": 1804,
+  "local_externals": [
+    "_.tmp_0.3442",
+    "sCONFIRM_PRESET.3441",
+    "_.tmp_1.3444",
+    "sTEMP_CONFIRM_PRESET.3443",
+    "_.tmp_2.3446",
+    "sCONTROLLER_SETUP.3445",
+    "_.tmp_3.3448",
+    "sREVERT_SETTINGS.3447"
+  ]
+}

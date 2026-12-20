@@ -298,6 +298,9 @@
     "comparisons/popup_message_ctor.json",
     "comparisons/popup_message_reset.json",
     "comparisons/player_yaw.json",
-    "comparisons/light_property_ctor.json"
+    "comparisons/light_property_ctor.json",
+    "comparisons/ea_shape_createat.json",
+    "comparisons/animation_pool_alloc.json",
+    "comparisons/animation_pool_free.json"
   ]
 }

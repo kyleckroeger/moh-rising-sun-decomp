@@ -20,11 +20,11 @@
 | --- | --- | --- |
 | Level and scene | [game](../src/game/), [scene](../src/scene/) | [Loading and shutdown](GameLoop.md), [scene nodes](SceneNode.md), [scene objects](SceneObjects.md), [triggers](TriggerObject.md) |
 | Scripting | [script](../src/script/) | [Opcode handlers and built-in functions](Script.md), [objectives](Objectives.md) |
-| AI and navigation | [ai](../src/ai/), [pathfinding](../src/pathfinding/) | [Behaviors](Behaviors.md), [targeting](Targeting.md), [paths and splines](Paths.md) |
+| AI and navigation | [ai](../src/ai/), [pathfinding](../src/pathfinding/) | [Behaviors](Behaviors.md), [targeting](Targeting.md), [mounted guns and threats](research/mounted-ai.md), [paths and splines](Paths.md) |
 | Player and camera | [player](../src/player/), [camera](../src/camera/) | [Player object](PlayerObject.md), [projection and transforms](Camera.md), [camera shake](CameraShake.md) |
 | Combat | [weapons](../src/weapons/), [bullets](../src/bullets/) | [Weapons](Weapons.md), [bullets](Bullets.md), [explosions and grenades](research/explosion-grenade-updates.md) |
-| Audio | [sound](../src/sound/) | [Sound events](Sound.md), [scheduling](research/audio-scheduling.md), [controls](research/sound-controls.md) |
-| Menus and settings | [frontend](../src/frontend/) | [Front end](Frontend.md), [screens and co-op](research/frontend-screens.md), [string hashing](FEHash.md), [packages](research/feng-packages.md) |
+| Audio | [sound](../src/sound/) | [Sound events](Sound.md), [scheduling](research/audio-scheduling.md), [controls](research/sound-controls.md), [banks and mixer filters](research/ea-audio-service.md) |
+| Menus and settings | [frontend](../src/frontend/) | [Front end](Frontend.md), [screens and co-op](research/frontend-screens.md), [controller options](research/frontend-options-handlers.md), [co-op profiles](research/frontend-profile-handlers.md), [string hashing](FEHash.md), [packages](research/feng-packages.md) |
 | Saves | [save](../src/save/), [memorycard](../src/memorycard/) | [Save flow](research/save-flow.md), [memory-card devices](research/broad-source-sweep.md#memory-card-devices), [card interface](research/card-interface-lifecycle.md) |
 
 ## Engine and libraries
@@ -32,7 +32,8 @@
 | Area | Source | Notes |
 | --- | --- | --- |
 | EAGL | [eagl](../src/eagl/), [eagl_anim](../src/eagl_anim/), [eagl_loading](../src/eagl_loading/) | [Rendering](Rendering.md), [animation](Animation.md), [symbol pools and loading](Loading.md) |
-| Lighting and effects | [lighting](../src/lighting/), [particles](../src/particles/), [animshape](../src/animshape/) | [Light volumes](LightVolumes.md), [particle recipes](ParticleRecipes.md), [animated textures](research/broad-source-sweep.md#animated-textures) |
+| Characters | [eala](../src/eala/) | [Meshes](research/character-mesh.md), [animation memory pools](research/animation-allocator.md) |
+| Lighting and effects | [lighting](../src/lighting/), [particles](../src/particles/), [animshape](../src/animshape/) | [Light volumes](LightVolumes.md), [particle recipes](ParticleRecipes.md), [animated textures](research/broad-source-sweep.md#animated-textures), [shape chunks](research/ea-shape.md) |
 | Properties | [bpd](../src/bpd/), [flexprop](../src/flexprop/) | [BPD and endian conversion](BPD.md), [FlexProp and string CRC](FlexProp.md) |
 | Math | [mathfun](../src/mathfun/), [matrix](../src/matrix/), [quaternion](../src/quaternion/) | [MathFun](MathFun.md), [matrices and vectors](Matrix.md), [quaternions and geometry](Geometry.md) |
 | Collision | [geometry](../src/geometry/) | [Volumes](Collision.md), [partial matches](research/collision-batch.md), [distance and traversal](research/collision-distance-traversal.md) |

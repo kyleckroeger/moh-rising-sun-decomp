@@ -1,0 +1,62 @@
+{
+  "id": "ea_creates",
+  "source": "src/ea/creates.cpp",
+  "category": "reconstructed_game",
+  "compiler_family": "ProDG",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G8",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "original_file": "creates.cpp",
+  "original_file_index": 2790,
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x802064fc",
+      "size": 584,
+      "type": 1
+    }
+  ],
+  "functions": [
+    {
+      "name": "SHAPE_bpctobpp__Fi",
+      "address": "0x802064fc",
+      "size": 56,
+      "binding": 0
+    },
+    {
+      "name": "SHAPE_imagesize__Fiiii",
+      "address": "0x80206534",
+      "size": 268,
+      "binding": 0
+    },
+    {
+      "name": "GetNumberOfColours__Fi",
+      "address": "0x80206640",
+      "size": 40,
+      "binding": 0
+    },
+    {
+      "name": "SHAPE_createsize",
+      "address": "0x80206668",
+      "size": 220,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "SHAPE_type": "0x80206ebc",
+    "SHAPE_depth": "0x80206adc"
+  },
+  "undefined_in_discarded_code": [],
+  "discarded_functions": []
+}
