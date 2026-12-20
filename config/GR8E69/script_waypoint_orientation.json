@@ -1,0 +1,50 @@
+{
+  "id": "script_waypoint_orientation",
+  "source": "src/script/waypoint_orientation.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8010b3a4",
+      "size": 408
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a5c1c",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "BIFunc_GetWayPointOrienatationAngle__FPPiPv",
+      "address": "0x8010b3a4",
+      "size": 408,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_iCurrentBIFIndex": "0x803263e4",
+    "g_pBuiltInFunctions": "0x8032638c",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "GetMatrix__C13TriggerObjectR7CMatrix": "0x80122d30",
+    "MathFunAtan2F__Fff": "0x80133590"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "bsbifunc.cpp",
+  "original_file_index": 1146
+}

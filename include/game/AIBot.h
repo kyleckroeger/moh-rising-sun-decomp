@@ -53,7 +53,7 @@ class CBotWeapon {
     CGraph ammoGraph;     // +0x10
     CGraph rangeGraph;    // +0x18, supplies minimum, maximum and ideal range
     float preference;     // +0x20
-    CWeapon *weapon;   // +0x24
+    int weapon;        // +0x24, possession flag. AddWeaponSet writes zero or one.
 };
 // Candidate cover positions and the choice among them; the tag comes from FindCover2's symbol, the members are inferred.
 class CAreaEdge;
@@ -205,6 +205,9 @@ class CBotObject {
     int MoveToPeekPosition();
     void UpdateCoverMovement();
     void ThrowGrenade();
+    void ThrowGrenade(const CVector3 &);
+    void BeginUpdate(float);
+    void AttemptUpdate(float);
     int CanThrowGrenade();
     int AssistTeammate();
     int GoalReached();
@@ -227,7 +230,9 @@ class CBotObject {
     int ChangeState(eBotState, char *);
     int Respawn();
     void ClearBotData();
+    void AddWeaponSet();
     void ResetWeaponSet();
+    void HitPickup(CStaticObject *);
     void DropMPDumpObject();
     int FindWeapon(CVector3 *where, CWeapon *weapon);
     int FindHealth(CVector3 *where);
@@ -358,7 +363,7 @@ class CBotObject {
     int freeFrames;
     unsigned char unknown1ee8[16];
     float grenadeDelay; // +0x1ef8
-    unsigned char unknown1efc[4];
+    float grenadeShootValue; // +0x1efc, the first float passed to Shoot after the delay.
     int field1f00, field1f04; // Written by ClearBotData.
 };
 #endif

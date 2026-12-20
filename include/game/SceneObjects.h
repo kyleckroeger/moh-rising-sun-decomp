@@ -487,6 +487,7 @@ class CSoldierObject {
         unsigned char unknown_c[0x18 - 0xc];
         void Clear() { count = 0; }
     };
+    void BeginUpdate(float);
     void InitAI();
     void InitAI2();
     CAIObject *GetAIObject();

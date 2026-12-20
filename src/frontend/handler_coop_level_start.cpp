@@ -1,7 +1,7 @@
 // AI-assisted GR8E69 reconstruction; see docs/research/frontend-screens.md.
 #include "PackageHandlers.h"
 #include "Shell.h"
-#include "MultiplayerSettingsView.h"
+#include "GameSettingsViews.h"
 
 int PackageHandler::HandleCoopLevelStartEvent(unsigned int event, FEObject *) {
     int level = 0;
@@ -18,8 +18,8 @@ int PackageHandler::HandleCoopLevelStartEvent(unsigned int event, FEObject *) {
     else if (event == FEHashUpper("Select Coop Level 11")) level = 11;
     if (level) {
         g_GameSettings.SetNextMissionAndLevel(5, level, 0);
-        MultiplayerSettings().flags &= ~0x40000000;
-        MultiplayerSettings().flags |= 0x08000000;
+        MPSetup()->flags &= ~0x40000000;
+        MPSetup()->flags |= 0x08000000;
         g_GameSettings.profile->unknown_3201c[2] = 5;
         g_GameSettings.profile->unknown_3201c[0] = 2;
         g_GameFlow.startingMP = 1;

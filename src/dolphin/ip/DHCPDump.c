@@ -163,3 +163,181 @@ void DHCPDump(DHCPHeader* dhcp /* r30 */, s32 optlen /* r27 */) {
         }
     }
 }
+
+// The target stores one domain name and a message type in the control
+// block. The later public DHCPInfo and DHCPControl layouts differ.
+typedef struct {
+    u8 ipaddr[4];
+    u8 netmask[4];
+    u8 router[4];
+    u8 dns1[4];
+    u8 dns2[4];
+    char domain[256];
+    u16 mtu;
+    u8 broadcast[4];
+    u32 lease;
+    u8 server[4];
+    u32 renewal;
+    u32 rebinding;
+} OptionInfo;
+
+typedef struct {
+    UDPInfo udp;
+    u8 unknownBeforeHeader[0x104 - sizeof(UDPInfo)];
+    DHCPHeader header;
+    u8 optionsAndState[0x3c8 - 0x104 - sizeof(DHCPHeader)];
+    int messageType;
+    OptionInfo info;
+} OptionControl;
+
+static BOOL ProcessOptions(OptionControl* ctrl) {
+    u8 type;
+    u8* opt;
+    s32 len;
+    s32 optlen;
+    u16 mtu;
+    DHCPHeader* dhcp = &ctrl->header;
+    u8* sname = NULL;
+    u8* file = NULL;
+    OptionInfo* info = &ctrl->info;
+
+    opt = (u8*)(dhcp + 1);
+    optlen = ctrl->udp.len - sizeof(DHCPHeader);
+    if (optlen < 5 || IPNEQ(opt, MagicCookie)) {
+        return FALSE;
+    }
+    opt += 4;
+    optlen -= 4;
+    ctrl->messageType = -1;
+
+    memmove(info->ipaddr, IPAddrAny, IP_ALEN);
+    memset(info->broadcast, 255, IP_ALEN);
+    memmove(info->server, IPAddrAny, IP_ALEN);
+    memmove(info->netmask, IPAddrAny, IP_ALEN);
+    memmove(info->router, IPAddrAny, IP_ALEN);
+    memmove(info->dns1, IPAddrAny, IP_ALEN);
+    memmove(info->dns2, IPAddrAny, IP_ALEN);
+    memset(info->domain, 0, sizeof(info->domain));
+    info->lease = -1;
+    info->rebinding = -1;
+    info->renewal = -1;
+
+    for (;;) {
+        while (0 < optlen && *opt != 255) {
+            type = *opt++;
+            --optlen;
+            if (optlen < 1) {
+                return FALSE;
+            }
+            len = *opt++;
+            --optlen;
+            if (optlen < len) {
+                return FALSE;
+            }
+
+            switch (type) {
+                case 1:
+                    if (len != 4) {
+                        return FALSE;
+                    }
+                    memmove(info->netmask, opt, IP_ALEN);
+                    break;
+                case 3:
+                    if (len <= 0 || len % 4) {
+                        return FALSE;
+                    }
+                    memmove(info->router, opt, IP_ALEN);
+                    break;
+                case 6:
+                    if (len <= 0 || len % 4) {
+                        return FALSE;
+                    }
+                    memmove(info->dns1, opt, IP_ALEN);
+                    if (8 <= len) {
+                        memmove(info->dns2, opt + 4, IP_ALEN);
+                    }
+                    break;
+                case 15:
+                    memcpy(info->domain, opt, len > sizeof(info->domain) ? sizeof(info->domain) : len);
+                    break;
+                case 26:
+                    mtu = *(u16*)opt;
+                    if (mtu < 68) {
+                        return FALSE;
+                    }
+                    info->mtu = (mtu < 65535) ? mtu : 65535;
+                    break;
+                case 28:
+                    if (len != 4) {
+                        return FALSE;
+                    }
+                    memmove(info->broadcast, opt, IP_ALEN);
+                    break;
+                case 51:
+                    if (len != 4) {
+                        return FALSE;
+                    }
+                    info->lease = *(u32*)opt;
+                    break;
+                case 52:
+                    if (len != 1) {
+                        return FALSE;
+                    }
+                    switch (*opt) {
+                        case 1:
+                            file = dhcp->file;
+                            break;
+                        case 2:
+                            sname = dhcp->sname;
+                            break;
+                        case 3:
+                            file = dhcp->file;
+                            sname = dhcp->sname;
+                            break;
+                    }
+                    break;
+                case 53:
+                    if (len != 1) {
+                        return FALSE;
+                    }
+                    ctrl->messageType = *opt;
+                    break;
+                case 54:
+                    if (len != 4) {
+                        return FALSE;
+                    }
+                    memmove(info->server, opt, IP_ALEN);
+                    break;
+                case 58:
+                    if (len != 4) {
+                        return FALSE;
+                    }
+                    info->renewal = *(u32*)opt;
+                    break;
+                case 59:
+                    if (len != 4) {
+                        return FALSE;
+                    }
+                    info->rebinding = *(u32*)opt;
+                    break;
+            }
+            opt += len;
+            optlen -= len;
+        }
+
+        if (sname) {
+            opt = sname;
+            optlen = 64;
+            sname = NULL;
+        } else if (file) {
+            opt = file;
+            optlen = 128;
+            file = NULL;
+        } else {
+            break;
+        }
+    }
+
+    memmove(info->ipaddr, dhcp->yiaddr, IP_ALEN);
+    return TRUE;
+}

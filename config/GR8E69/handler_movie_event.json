@@ -1,0 +1,48 @@
+{
+  "id": "handler_movie_event",
+  "source": "src/frontend/handler_movie_event.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80187e44",
+      "size": 1656
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b0920",
+      "size": 720
+    }
+  ],
+  "functions": [
+    {
+      "name": "HandleMovieEvent__14PackageHandlerUiP8FEObject",
+      "address": "0x80187e44",
+      "size": 1656,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "FEHashUpper__FPCc": "0x800499a4",
+    "g_Shell": "0x802f4420",
+    "PlayMovie__12ShellManager10EMovieTypeib": "0x80181520",
+    "PlayMovie__12ShellManagerP16_ShellMoviePathsb": "0x801813b8"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "packageHandler.cpp",
+  "original_file_index": 1605
+}

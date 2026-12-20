@@ -1128,8 +1128,11 @@ acceptance:
 - `AttachMMGProp` and `DetachMMGProp` read the hand-name strings now owned by
   `script_soldier_attach`. They still need a verified shared-storage scope rather
   than duplicate ownership of those literals.
-- `GiveEnemyGrenadeWeapon`, its `Soldier_` variant and the bearing built-ins use
-  function-local statics with dynamic initialization in `.bss`.
+- The bearing built-ins use function-local statics with dynamic initialization in `.bss`.
+
+[The two enemy-grenade built-ins](research/bot-weapons.md) use their original
+file-local CRC caches and initialization guards. The melee-target and waypoint
+orientation handlers are also reconstructed.
 
 `MechSetPathFlag` and `DoDamageIfLocationMatches` now have matching source and
 complete generated-data verification through the literal placement described

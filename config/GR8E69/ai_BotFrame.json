@@ -1,0 +1,66 @@
+{
+  "id": "ai_BotFrame",
+  "source": "src/ai/BotFrame.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80099e34",
+      "size": 484
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029de88",
+      "size": 12
+    },
+    {
+      "name": ".data",
+      "address": "0x802c2458",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "BeginUpdate__10CBotObjectf",
+      "address": "0x80099e34",
+      "size": 368,
+      "binding": 1
+    },
+    {
+      "name": "AttemptUpdate__10CBotObjectf",
+      "address": "0x80099fa4",
+      "size": 116,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "BeginUpdate__14CSoldierObjectf": "0x800bd864",
+    "GetClock__10CBotObject": "0x800991dc",
+    "GetGrenade__10CBotObject": "0x80099ba4",
+    "Shoot__7CWeapon16EWeaponShootTypeff": "0x8014ba20",
+    "Update__7CWeaponfb": "0x8014bc54",
+    "DoneReloading__7CWeapon": "0x8014bb1c",
+    "_7CMatrix.s_TempMat": "0x802fbf00",
+    "AttemptUpdate__14CSoldierObjectf": "0x800be0d8",
+    "__as__7CMatrixRC7CMatrix": "0x8007aa38",
+    "Multiply__7CMatrixRC7CMatrixT1": "0x802794b8",
+    "TransformedCopy__15CAnimatedVolumeRC7IVolumeRC7CMatrix": "0x8013ec44"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Bot_Object.cpp",
+  "original_file_index": 735
+}

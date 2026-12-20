@@ -14,7 +14,8 @@ from test_frontend_screens import addr, private, memory, signed, OBJ, PKG, ENG, 
 from test_feng_animation_lists import copy_stubs
 
 ROOT = Path(__file__).resolve().parents[1]
-EXACT = {'mc_display_reply', 'mc_wait', 'mc_cache_device', 'mcgc_results'}
+EXACT = {'mc_display_reply', 'mc_wait', 'mc_cache_device', 'mcgc_results',
+         'mc_startup', 'mc_save_load', 'mcgc_operations'}
 CARD, MESSAGE, DATA, PROFILE, HEAP = 0x10100000, 0x10110000, 0x10120000, 0x10140000, 0x10160000
 
 

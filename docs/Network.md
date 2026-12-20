@@ -1,7 +1,7 @@
 # Network-library reconstruction evidence
 
-Twenty library fragments restore **43,500 code bytes in 110 functions**, plus
-**3,122 initialized data bytes** and **15,874 BSS bytes**. Only the manifest-listed
+The 22 library fragments restore **49,692 code bytes in 121 functions**, plus
+**3,394 initialized data bytes** and **19,062 BSS bytes**. Only the manifest-listed
 retained functions are verified. This is a compatible subset of public library
 reconstructions, not a recovered complete network stack or an identification
 of the game's exact SDK release. Integration used AI assistance.
@@ -34,7 +34,7 @@ is asserted. See [NETWORK_NOTICE](../src/dolphin/NETWORK_NOTICE).
 | `md5` | `0x80276d6c` | 6 digest/encoding functions | 3,692 | 64 bytes `.data` |
 | `IPRoute` | `0x8024b6c0` | 7 route/broadcast operations | 4,452 | 172 initialized bytes, 1,300 BSS bytes |
 | `IPDnsDiagnostic` | `0x80250228` | 3 DNS name/resource operations | 1,740 | 536 initialized bytes |
-| `DHCPDump` | `0x802508f4` | 1 DHCP diagnostic operation | 952 | 888 initialized bytes |
+| `DHCPDump` | `0x802508f4` | 2 DHCP diagnostic and option operations | 1,916 | 1,128 initialized bytes |
 | `ethsec` | `0x802762e8` | 4 packet/checksum operations | 2,692 | 6 initialized bytes, 114 BSS bytes |
 | `base64` | `0x80277bd8` | 2 Base64 operations | 780 | 66 bytes `.rodata` |
 | `IPCore` | `0x8024a944` | 6 lookup/connect/output operations | 1,760 | 14 initialized bytes |
@@ -46,6 +46,8 @@ is asserted. See [NETWORK_NOTICE](../src/dolphin/NETWORK_NOTICE).
 | `TCPOutput` | `0x8024e054` | 4 sizing/output operations and callback | 2,100 | None |
 | `TCPTimer` | `0x8024e888` | 3 retransmission timer operations | 844 | None |
 | `PPP` | `0x8025133c` | 14 negotiation/control operations | 6,568 | 528 initialized bytes |
+| `IPEtherReset` | `0x8024d684` | 1 interface reset callback | 136 | None |
+| `ETHPackets` | `0x80274f04` | 9 DMA, interrupt, transmit and reset operations | 5,092 | 32 initialized bytes and 3,188 BSS bytes |
 
 Every allocated generated section is placed from original named storage,
 instruction references or unique complete-data evidence and checked in full.
@@ -67,7 +69,7 @@ unit's initialized data and three named BSS objects plus the routing table are
 checked, including sizes and file scope. This is a historical behavior match,
 not a change to modern networking behavior.
 
-`DHCPDump` contains the diagnostic function and its two reference constant tables.
+`DHCPDump` contains the diagnostic function, option processing and their tables.
 `IPDnsDiagnostic` contains the retained name/resource routines, their helpers and
 constant-producing packet diagnostic code. The original `TypeStrings` symbol is
 68 bytes: 17 pointers, not the reference's later 43. The two later record-type
@@ -78,7 +80,7 @@ and stripped. These filenames identify project fragments of `IPDhcp.c` and
 `IPDns.c`, not newly discovered historical source files. Other DNS/DHCP behavior
 and state remain original context.
 
-`ethsec`, `base64` and the four headers under `include/dolphin-ethernet/` derive
+`ethsec`, `base64`, `ETHPackets` and the four headers under `include/dolphin-ethernet/` derive
 from [bfbbdecomp/bfbb](https://github.com/bfbbdecomp/bfbb/tree/8fb1c232addcacf44932c10c4cede41b43f98f40),
 commit `8fb1c232addcacf44932c10c4cede41b43f98f40`. The reference CC0 notice is
 preserved as `LICENSE.bfbb`. The MD5 header retains its separate RSA Data
@@ -232,3 +234,41 @@ Run the full source build, validation suite and snapshot capture as described
 in [Progress.md](Progress.md). Original-object baseline verification remains
 separate; neither this library match nor the complete analysis-image comparison
 establishes emulator execution or working multiplayer/network behavior.
+
+
+## Ethernet callbacks and DHCP options
+
+This AI-assisted follow-up restores 11 complete functions and 6,192 code
+bytes. All three units use the existing signed-character CodeWarrior
+`GC/1.2.5n` network profiles and keep the private callbacks in their
+original source-file scopes.
+
+`ETHPackets` adapts the pinned bfbb `src/dolphin/src/eth/eth.c` and its
+`src/dolphin/include/dolphin/eth/hashfunc.c` helper. The helper body is
+unchanged. GR8E69 locks EXI in the send callback, enforces the 60-byte
+minimum frame length there, and splits the transfer between aligned DMA
+and the immediate tail. The later timing and deferred-update wrappers are
+absent. The hardware statistics, reset alarm, both aligned receive buffers
+and five consecutive transmit/priority variables account for all emitted
+BSS. The manifest resolves receive state and the descriptor loop through
+file-local externals. The emitted interrupt dispatch table matches all
+eight original destinations.
+
+`IPEtherReset` adapts the pinned SocketLibrary `src/ip/IPEther.c`.
+The final phase returns immediately. The regular phase waits for UDP, TCP
+and the transmit queue. The two private functions named `OnReset` in
+these units belong to different original source files.
+
+`DHCPDump` adds the older `ProcessOptions` variant using SocketLibrary
+`src/ip/IPDhcp.c`. Its control pointer contains the UDP receive length
+at offset `0xc8`, the packet at `0x104`, the message type at `0x3c8`
+and the decoded fields at `0x3cc`. The target has one domain field where
+the later reference has separate host and domain strings. The 60-entry
+dispatch table, including the unused option numbers, matches alongside
+the original diagnostic tables. The private declarations model only
+the observed portion of this older layout.
+
+[Isolated PowerPC tests](../tests/test_network_callbacks.py) exercise the
+reset phases, aligned transfer lengths and decoded DHCP fields with
+synthetic memory and stubbed callees. Hardware and live network operation
+remain untested.

@@ -1,6 +1,5 @@
 // AI-assisted GR8E69 reconstruction; see docs/research/save-flow.md.
 #include "MemoryCardFlow.h"
-#ifdef DECOMP_COMPARE
 extern void GenerateScratchpadCRC();
 int CMemoryCard::Save(SPlayerProfile &profile) {
     CMemoryCardPopup::Instance()->Push();
@@ -18,30 +17,34 @@ int CMemoryCard::Save(SPlayerProfile &profile) {
         IssueSave(profile.name, profile.device);
         bool done;
         do {
-            int state = CheckSave();
-            if (state == 2) { retry = 0; done = true; }
-            else if (state == 4) { retry = 1; done = true; }
-            else { done = false; Wait(); }
+            switch (CheckSave()) {
+            case 2: retry = 0; done = true; break;
+            case 4: done = true; retry = 1; break;
+            default: done = false; Wait(); break;
+            }
         } while (!done);
     } while (retry);
     g_bIsBusy = retry;
     CMemoryCardPopup::Instance()->Pop();
     CancelReplyRequest();
-    if (!SaveSuccessful()) return DeclinedToSave() ? -2 : -1;
-    return WasDataWritten() ? 1 : 2;
+    if (!SaveSuccessful())
+        return !DeclinedToSave() ? -1 : -2;
+    return !WasDataWritten() ? 2 : 1;
 }
+
 int CMemoryCard::Load(const char *name, unsigned int device, SPlayerProfile &profile) {
     CMemoryCardPopup::Instance()->Push();
-    int retry = 1;
     g_bIsBusy = 1;
+    int retry = 1;
     do {
         IssueLoad(name, device);
         bool done;
         do {
-            int state = CheckLoad();
-            if (state == 2) { retry = 0; done = true; }
-            else if (state == 4) { retry = 1; done = true; }
-            else { done = false; Wait(); }
+            switch (CheckLoad()) {
+            case 2: retry = 0; done = true; break;
+            case 4: done = true; retry = 1; break;
+            default: done = false; Wait(); break;
+            }
         } while (!done);
     } while (retry);
     if (LoadSuccessful()) {
@@ -55,4 +58,3 @@ int CMemoryCard::Load(const char *name, unsigned int device, SPlayerProfile &pro
     CancelReplyRequest();
     return LoadSuccessful();
 }
-#endif

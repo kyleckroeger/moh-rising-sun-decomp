@@ -27,7 +27,10 @@ class CMCDevice {
     Realmc::Interface *interface;
     unsigned short slot, subslot;
     int status;
-    char name[128];
+    union {
+        char name[128];
+        unsigned short wideName[64]; // +0x10, CMCDevice::IssueCache uses 16-bit characters.
+    };
     unsigned int freeBlocks, totalBlocks;
     mutable bool justInserted, justRemoved;
     const char *GetName() const;

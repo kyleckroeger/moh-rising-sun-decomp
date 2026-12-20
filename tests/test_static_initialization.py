@@ -122,3 +122,46 @@ class StaticInitialization(unittest.TestCase):
         self.assertEqual(labels, ["Label%d" % i for i in range(20)])
         base = symbols["g_uSlotLabels"]
         self.assertEqual([r.rd(base + i * 4) for i in range(20)], list(range(1001, 1021)))
+
+    def test_operation_registrations(self):
+        unit = manifest("Operations")
+        binary = native(unit["id"])
+        if not (binary / "compiled.elf").exists():
+            self.skipTest("Build the linked units first")
+        r = Run(binary)
+        symbols = addresses(unit)
+        names = [
+            "AnimationOperation", "MessageOperation", "TransitionOperation", "CompoundOperation",
+            "SequenceOperator", "RandomOperator", "SelectionOperator", "MatrixBlendOperator",
+            "LinearBlendOperator", "TurnOperator", "ScriptOperator", "AuthoredTransitionOperator",
+            "SimpleOperand", "WeightedOperand", "MatrixBlendOperand", "TurnOperand",
+        ]
+        sizes = []
+        registered = []
+
+        def clear():
+            sizes.append(r.rr(5))
+            r.u.mem_write(r.rr(3), bytes([r.rr(4)]) * r.rr(5))
+            return r.rr(3)
+
+        def register():
+            registered.append((r.text(r.rr(3)), r.rr(4)))
+
+        r.at("memset", clear)
+        r.at("Register__21IRegisterSerializablePCcP21IRegisterSerializable", register)
+        r.call(INIT, 1, 65535)
+        self.assertEqual(sizes, [40, 4, 20, 16, 4, 4, 12, 36, 24, 12, 12, 12, 8, 12, 16, 20])
+        self.assertEqual(registered, [("EALA::Character::" + name, symbols["g_register" + name])
+                                      for name in names])
+
+    def test_search_pool_initializes_every_node_before_linking(self):
+        r, entry, symbols = self.instance("SearchNode")
+        node = "__15CAreaSearchNode"
+        link = "Init__23CAreaSearchNodePoolInit"
+        trace(r, node, 1)
+        trace(r, link, 1)
+        r.call(entry)
+        start = symbols["s_rsnAreaAStarSearchNodePool"]
+        pool = symbols["s_AStarSearchNodePoolInit"]
+        self.assertEqual(r.trace, [(node, start + 64 * i) for i in range(1228)] + [(link, pool)])
+        self.assertEqual((r.rd(pool), r.rd(pool + 4)), (start, 1228))

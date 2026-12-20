@@ -1,5 +1,5 @@
 {
-  "id": "compare_mcgc_operations",
+  "id": "mcgc_operations",
   "source": "src/save/mcgc_operations.cpp",
   "category": "reconstructed_game",
   "strip_unused": false,
@@ -135,22 +135,16 @@
     "g_bVerbose",
     "g_pMCInstance"
   ],
-  "profile_from": "fecode_setcellcolor.json",
-  "comparison_functions": [
-    "CheckStart__13CMemoryCardGC",
-    "IssueSave__13CMemoryCardGCPCcUi",
-    "CheckSave__13CMemoryCardGC",
-    "IssueLoad__13CMemoryCardGCPCcUi",
-    "CheckLoad__13CMemoryCardGC",
-    "IssueScan__13CMemoryCardGCRQ211CMemoryCard8ScanTaskPCQ211CMemoryCard6Device",
-    "CheckScan__13CMemoryCardGC",
-    "ProcessReply__13CMemoryCardGCUi",
-    "DisplayTRCMessage__13CMemoryCardGCPCQ26Realmc7Message",
-    "IsOurs__C13CMemoryCardGCRCQ46Realmc7Message10DetailInfo8FileInfo",
-    "TellTheGamecubeToShutUp__13CMemoryCardGCb",
-    "IssueCache__9CMCDevice",
-    "CheckCache__9CMCDevice"
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
   ],
-  "context_units": [],
-  "evidence": "docs/research/save-flow.md"
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ]
 }
