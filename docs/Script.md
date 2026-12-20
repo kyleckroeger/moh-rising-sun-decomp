@@ -589,6 +589,10 @@ The original direct-branch graph identifies three callers of `AdjustAim`:
 Those relationships guided this work; they do not establish runtime frequency
 or award credit to the remaining callers.
 
+The [script firing comparisons](research/script-firing.md) cover the gun and
+turret loops, shared muzzle effects and the camera visibility query. The
+turret path calls `AdjustAim` after its optional angle check.
+
 `GetGrenadeTimer` treats its first script slot as a bullet pointer, reads float
 `+0xb0`, truncates it to a signed integer and writes the result to the adjusted
 stack top. It reuses `CBullet::field_b0` in the existing scoped

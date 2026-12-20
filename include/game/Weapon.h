@@ -21,7 +21,7 @@ struct WeaponProperties_struct {
     void *model;      // +0x34; copied to the static object by Init.
     char iconName[0x58 - 0x38]; // +0x38; loaded by LoadWeaponGUISprites.
     CSprite *icon;    // +0x58
-    unsigned char unknown_5c[0x60 - 0x5c];
+    float turretSpread; // +0x5c; passed to AdjustAim by FireAllTurret01s.
     short soundType;  // +0x60; returned by GetWeaponSoundType.
     short field_62;   // Nonzero selects alternate grenade-catching side bounds.
     unsigned char unknown_64[0x68 - 0x64];

@@ -317,6 +317,9 @@
     "comparisons/hud_draw_compass.json",
     "comparisons/hud_draw_hit.json",
     "comparisons/hud_draw_radar.json",
-    "comparisons/hud_draw_target.json"
+    "comparisons/hud_draw_target.json",
+    "comparisons/camera_point_visible.json",
+    "comparisons/script_fire_all_guns.json",
+    "comparisons/script_fire_all_turret.json"
   ]
 }

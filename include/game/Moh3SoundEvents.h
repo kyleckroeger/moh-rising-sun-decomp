@@ -52,6 +52,8 @@ struct AEMS_GUNSHOT;
 class GunshotSoundEvent : public Moh3SoundEvent {
   public:
     int field_3c, field_40, field_44, field_48;
+    int field_4c; // Cleared by FireAllGuns.
+    GunshotSoundEvent();
     GunshotSoundEvent(const AEMS_GUNSHOT *);
     static int RemoveEvent(unsigned int);
     static void NotifyCallback(SoundEntry *, SoundCBEventCode);
