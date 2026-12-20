@@ -73,7 +73,7 @@ class CCollision {
     float depth;
     unsigned int lineTest : 1;
     unsigned int unknown_10a : 1;
-    unsigned int unknown_10b : 2;
+    unsigned char unknown_10b : 2;
     unsigned int unknown_10c : 1;
     unsigned int unknown_10d : 1;
     unsigned int unknown_10e : 26;

@@ -1,0 +1,58 @@
+{
+  "id": "handler_saveslot_timestamp",
+  "source": "src/frontend/handler_saveslot_timestamp.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801993d4",
+      "size": 1168
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b5154",
+      "size": 20
+    }
+  ],
+  "functions": [
+    {
+      "name": "EmitNumber__FRPcUib",
+      "address": "0x801993d4",
+      "size": 220,
+      "binding": 1
+    },
+    {
+      "name": "ToString__FRC9Timestamp",
+      "address": "0x801994b0",
+      "size": 948,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "sprintf": "0x80263a3c",
+    "strlen": "0x80266b70",
+    "g_pPopUpMessageHandler": "0x80326390",
+    "GetString__17CUserMessageTablei": "0x8017bc10",
+    "out.3327": "0x803e8768"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "handlerSaveSlotBase.cpp",
+  "original_file_index": 1924,
+  "local_externals": [
+    "out.3327"
+  ]
+}

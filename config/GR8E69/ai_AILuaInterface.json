@@ -1,0 +1,70 @@
+{
+  "id": "ai_AILuaInterface",
+  "source": "src/ai/AILuaInterface.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800e25c8",
+      "size": 564
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a3328",
+      "size": 176
+    }
+  ],
+  "functions": [
+    {
+      "name": "LUAAIBeginAim__FP9lua_State",
+      "address": "0x800e25c8",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "LUAAIActivateAim__FP9lua_State",
+      "address": "0x800e2640",
+      "size": 184,
+      "binding": 1
+    },
+    {
+      "name": "LUAAIStopAim__FP9lua_State",
+      "address": "0x800e26f8",
+      "size": 124,
+      "binding": 1
+    },
+    {
+      "name": "InitAILuaInterface__Fv",
+      "address": "0x800e2774",
+      "size": 136,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "lua_gettop": "0x80038b34",
+    "lua_error": "0x8003bb9c",
+    "LUAGetCurrentObject__Fv": "0x801a76c4",
+    "GetCurrentWeaponType__C14CSoldierObject": "0x800c2f38",
+    "EnablePropAimModifier__14CSoldierObjectb": "0x800c1020",
+    "LUAGetState__Fv": "0x801a76b8",
+    "lua_pushcclosure": "0x80038e64",
+    "lua_setglobal": "0x80038ef0"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AILuaInterface.cpp",
+  "original_file_index": 1017
+}

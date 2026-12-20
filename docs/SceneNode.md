@@ -224,7 +224,7 @@ stubbed. The two detector bodies have separate comparisons below.
 
 ## Scene collision passes
 
-`SceneDetectCollisions.cpp` contains two AI-assisted partial reconstructions.
+`SceneDetectCollisions.cpp` contains two AI-assisted reconstructions.
 The control flow draws on kyleckroeger's CC0 1.0 Medal of Honor: Frontline
 [fast pass](https://github.com/kyleckroeger/moh-frontline-decomp/blob/9ce7833e4dab6dd788bb86b43216159d6b628b35/src/game/scene_fast.cpp)
 and [slow pass](https://github.com/kyleckroeger/moh-frontline-decomp/blob/9ce7833e4dab6dd788bb86b43216159d6b628b35/src/game/scene_query.cpp).
@@ -244,14 +244,19 @@ pass removes it before appending the new one. The slow pass skips bullets
 and brackets tests involving players or animated objects with
 `DisablePassThru` calls. It appends each result of 2.
 
-| Function | Entry | Bytes | Differing bytes | Objdiff |
-| --- | --- | ---: | ---: | ---: |
-| `DetectFastCollisions` | `0x8014a440` | 1,160 | 7 | 99.568960% |
-| `DetectSlowCollisions` | `0x8014a8c8` | 832 | 7 | 99.399040% |
+| Function | Entry | Linked bytes |
+| --- | --- | ---: |
+| `DetectFastCollisions` | `0x8014a440` | 1,160 |
+| `DetectSlowCollisions` | `0x8014a8c8` | 832 |
 
-`python3 tools/comparisons.py` measures both using the `scene_reset`
-profile. In each case the compiler reverses the branch and arm order
-for the order-byte calculation. Both remain outside the verified build.
+The [collision declaration](https://github.com/kyleckroeger/moh-frontline-decomp/blob/0c72cd69ec2edfdf286e1ebfe90cb466daaca801/include/game/CCollision.h)
+and [scene code](https://github.com/kyleckroeger/moh-frontline-decomp/blob/0c72cd69ec2edfdf286e1ebfe90cb466daaca801/src/game/scene.cpp)
+from kyleckroeger and the Frontline contributors (CC0 1.0) suggested an
+`unsigned char` base for the two-bit field and a direct conditional assignment.
+With those changes the two branches match GR8E69 under the existing
+`scene_reset` profile. The 36-byte collision layout and the other bitfields
+are unchanged. The precise meaning of `unknown_10b` remains unresolved.
+
 `tests/test_soldier_state.py` compares the original and compiled PowerPC
 passes with stubbed sweeps and collision tests, covering empty streams,
 unequal pairs, signed orders, hit replacement and pass-through toggling.

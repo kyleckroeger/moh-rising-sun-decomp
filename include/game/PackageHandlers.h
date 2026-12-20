@@ -304,6 +304,7 @@ class HandlerStatsScreen : public PackageHandler {
   public:
     int HandleEvent(unsigned int, FEObject *, unsigned long);
     void CheckToSeeIfSpecialPearlStatsAreNeeded(bool);
+    void UpdatePlayerStats(FEPackage *, bool, bool, bool, bool);
     int specialPearlStats; // +0x50
 };
 class HandlerMapOverlay : public PackageHandler {
@@ -419,7 +420,7 @@ class HandlerPauseOutro : public PackageHandler {
   public:
     int HandleEvent(unsigned int, FEObject *, unsigned long);
 };
-class HandlerPauseOutroCoop : public PackageHandler {
+class HandlerPauseOutroCoop : public HandlerPauseOutro {
   public:
     int HandleEvent(unsigned int, FEObject *, unsigned long);
 };

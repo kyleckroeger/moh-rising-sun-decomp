@@ -172,7 +172,7 @@ reference and a scene node. It has no native-trigger fallback. It caches the
 address of the embedded weak reference across the first scene lookup, then reads
 its subject again for the second lookup. It obtains the target position, copies
 it into modified and last-seen positions, sets the last-seen flag, and calls the
-still-original `AdjustAimPosition` with the modified-position address, weapon
+[reconstructed `AdjustAimPosition`](research/ai-sight.md) with the modified-position address, weapon
 selector and aim-mode address. Only after that call does it write the global AI
 time into `targetUpdateTime` at `+0xf8`. It leaves the separate `lastSeenTime` field
 at `+0x30` unchanged. Missing prerequisites leave the stored state untouched.
@@ -234,8 +234,8 @@ last-seen and visibility helpers, but its candidate still differs in the selecto
 branches. It remains private research with zero source credit. The candidate for
 `UpdatePostionOffsetMin` (192 bytes, original spelling) also remains unaccepted.
 The recovered script/game-object bridge now supports script-target setup and
-updates. AI-target updates and setters, `CalculateTargetPosition`, weapon-specific
-aim adjustment, location-target containers and the full targeting constructor
+updates. AI-target updates and setters, `CalculateTargetPosition`, location-target
+containers and the full targeting constructor
 remain useful follow-ups. Several aim-adjustment routines call through the
 `CAIObject` table pointer at `+0x72c`. The original constructor at `0x800d99c8`
 stores the named table `0x802e78f0` there; its slot 12 (adjustment at `+0x60`,
@@ -267,7 +267,7 @@ holds 5 for players. Field names are descriptive.
 
 `AIPlayerObject.cpp` and `AITankObject.cpp` methods match except the constructors and
 destructors, which need a modelled `CAIObject` base (its table pointer sits at `+0x72c`
-with fields after it), and tank `Update`, `GetSceneNode`,
-`GetLookDirection`, `SetInitialStatus` and `UpdateStatus` (the last two share a double
-literal aligned by earlier pool entries). Calls into `CAIObject` convert the pointer unadjusted; this reflects
-the scoped views, not the original inheritance declarations.
+with fields after it), and tank `Update`. See [soldier sight and tank status](research/ai-sight.md)
+for the additional matching methods and the tank status constant pool. Calls into
+`CAIObject` convert the pointer unadjusted. This reflects the scoped views.
+The original inheritance declarations remain unresolved.

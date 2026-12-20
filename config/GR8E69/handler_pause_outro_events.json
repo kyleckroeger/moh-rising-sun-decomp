@@ -1,0 +1,85 @@
+{
+  "id": "handler_pause_outro_events",
+  "source": "src/frontend/handler_pause_outro_events.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80197844",
+      "size": 2268
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b4b04",
+      "size": 560
+    }
+  ],
+  "functions": [
+    {
+      "name": "HandleEvent__17HandlerPauseOutroUiP8FEObjectUl",
+      "address": "0x80197844",
+      "size": 1508,
+      "binding": 1
+    },
+    {
+      "name": "HandleEvent__21HandlerPauseOutroCoopUiP8FEObjectUl",
+      "address": "0x80197e28",
+      "size": 760,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "HandleSaveGameEvent__14PackageHandlerUiP8FEObject": "0x8018882c",
+    "FEHashUpper__FPCc": "0x800499a4",
+    "g_GameSettings": "0x802f80c8",
+    "g_PauseScreen": "0x802f8040",
+    "SetScript__14PackageHandlerP9FEPackagePCcT2": "0x80187d54",
+    "DisableButton__14PackageHandlerP9FEPackagePCc": "0x8018786c",
+    "EnableButton__14PackageHandlerP9FEPackagePCc": "0x8018780c",
+    "CalculateCumulativeStats__13CGameSettings": "0x8016ee10",
+    "g_Shell": "0x802f4420",
+    "PlayHistoricalMovie__10CPauseMenu": "0x8017ee44",
+    "PlayLettersMovie__10CPauseMenu": "0x8017ee6c",
+    "MPRestartLevel__10CPauseMenu": "0x8017e230",
+    "SetPrevMissionAndLevel__13CGameSettingsUiUi": "0x8016d82c",
+    "SetNextMissionAndLevel__13CGameSettingsUiUii": "0x8016d8d4",
+    "BeginSaving__10CPauseMenu": "0x8017ef30",
+    "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8",
+    "QueuePackageSwitch__7FEnginePCcP9FEPackage": "0x8004eebc",
+    "IsBackgroundEnabled__14CSaveGamePopup": "0x801a2190",
+    "EnableBackground__14CSaveGamePopup": "0x801a2170",
+    "Instance__22CSaveGameKeyboardPopup": "0x801a46d8",
+    "CreateName__22CSaveGameKeyboardPopup": "0x801a4800",
+    "DisableBackground__14CSaveGamePopup": "0x801a2180",
+    "_.tmp_0.3442": "0x803e875c",
+    "SAVE_P1.3441": "0x803e8758",
+    "_.tmp_1.3444": "0x803e8764",
+    "SAVE_P2.3443": "0x803e8760",
+    "GetCurrentLanguage__14PackageHandler": "0x80188c8c",
+    "GetString__C11FELocalizerPCcUl": "0x8004afd0",
+    "SetObjectString__14PackageHandlerP9FEPackagePCcP12FEWideString": "0x8018770c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "handlerPauseOutro.cpp",
+  "original_file_index": 1914,
+  "local_externals": [
+    "_.tmp_0.3442",
+    "SAVE_P1.3441",
+    "_.tmp_1.3444",
+    "SAVE_P2.3443"
+  ]
+}

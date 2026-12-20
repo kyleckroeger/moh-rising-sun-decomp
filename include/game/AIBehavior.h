@@ -383,6 +383,7 @@ class CAITankObject {
     void SetupTargetMatchList(aistatus_match *, int);
     int ChooseTarget(float);
     ISceneNode *GetSceneNode();
+    void GetLookDirection(CVector3 &, CVector3 &);
     CAITankObject *AsAITankObject();
 };
 
