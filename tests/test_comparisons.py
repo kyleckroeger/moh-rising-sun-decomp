@@ -78,6 +78,45 @@ class NativeComparisons(unittest.TestCase):
             inspect_comparison(self.original, self.obj, Elf32(data), self.unit)
 
 
+class SharedComparisonPools(unittest.TestCase):
+    def setUp(self):
+        self.owner, self.user = [
+            dict(id=name, category="reconstructed_game", original_file="player.cpp",
+                 original_file_index=835, compiler_version="3.8.1", compiler_flags=["-O2"],
+                 include_dirs=["include/game"], functions=[dict(name=name, address=address, size=4)],
+                 sections=[dict(name=".text", address=address, size=4),
+                           dict(name=".rodata.hand", address="0x2000", size=8, target_name=".rodata")],
+                 comparison_functions=[name], context_units=[])
+            for name, address in (("first", "0x1000"), ("second", "0x1004"))
+        ]
+        self.user["shared_rodata"] = {".rodata.hand": "first"}
+
+    def test_only_function_bytes_are_counted_in_either_order(self):
+        for pair in ([self.owner, self.user], [self.user, self.owner]):
+            self.assertEqual(validate_inventory(pair, []), [(4096, 4100), (4100, 4104)])
+
+    def test_declaration_scope_and_complete_owner_are_required(self):
+        for change in (dict(shared_rodata={}), dict(shared_rodata={".rodata.hand": "missing"}),
+                       dict(shared_rodata={".text": "first"}), dict(original_file_index=99),
+                       dict(compiler_flags=["-O1"]), dict(include_dirs=[])):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                validate_inventory([self.owner, dict(self.user, **change)], [])
+        for change in (dict(size=4), dict(address="0x2004"), dict(target_name=".data")):
+            user = copy.deepcopy(self.user)
+            user["sections"][1].update(change)
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                validate_inventory([self.owner, user], [])
+
+    def test_circular_sharing_and_code_overlap_are_rejected(self):
+        self.owner["shared_rodata"] = {".rodata.hand": "second"}
+        with self.assertRaises(ValueError):
+            validate_inventory([self.owner, self.user], [])
+        self.owner.pop("shared_rodata")
+        self.user["sections"][0]["address"] = "0x1000"
+        with self.assertRaisesRegex(ValueError, "overlap"):
+            validate_inventory([self.owner, self.user], [])
+
+
 class ScoreValidation(unittest.TestCase):
     def test_valid_target_weighted_measurement(self):
         data = {'left': {'symbols': [{'name': 'f', 'size': '4', 'match_percent': 75}]}}

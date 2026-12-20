@@ -1,0 +1,49 @@
+{
+  "id": "handler_mp_join_dtor",
+  "source": "src/frontend/handlers/HandlerMPJoinDtor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": true,
+  "linkonce_destructor": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8028de74",
+      "size": 32
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.13HandlerMPJoin",
+      "address": "0x802eb250",
+      "size": 56,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._13HandlerMPJoin",
+      "address": "0x8028de74",
+      "size": 32,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "Init__20HandlerQuadrantGroupPCc": "0x8018a0a0",
+    "HandleTick__14PackageHandler": "0x80189078",
+    "HandleEvent__13HandlerMPJoinUiP8FEObjectUl": "0x8018b138",
+    "HandleSoundEvent__14PackageHandlerUiP8FEObject": "0x801870ac",
+    "_._14PackageHandler": "0x80187050"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

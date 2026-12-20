@@ -1,0 +1,53 @@
+{
+  "id": "compare_player_destructor",
+  "source": "src/player/PlayerDestructor.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800aca50",
+      "size": 592
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._13CPlayerObject",
+      "address": "0x800aca50",
+      "size": 592,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.13CPlayerObject": "0x802e4d28",
+    "_._7CSprite": "0x8005d1f4",
+    "g_pMGCrossHair": "0x80306bc8",
+    "_._9IObserver": "0x8014ad64",
+    "_._15CHeadsUpDisplay": "0x801724f8",
+    "_._7CCamera": "0x8012bb7c",
+    "_._8ISubject": "0x8014acd0",
+    "_M_erase__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZP19CPlayerWeaponObjectZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZP19CPlayerWeaponObjectZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZP19CPlayerWeaponObjectPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCiZP19CPlayerWeaponObject": "0x80281848",
+    "__builtin_delete": "0x801a8990",
+    "_vt.Q213CPlayerObject12CCameraShake": "0x802e5030",
+    "_._14CHearingVolume": "0x800c71e4",
+    "DWI_free": "0x801a8894",
+    "_._11CVolCapsule": "0x8014239c",
+    "_vt.7IVolume": "0x802e1c38",
+    "_._15CAIPlayerDoodad": "0x800d7498",
+    "_vt.10ISceneNode": "0x802e1680",
+    "__dl__13CPlayerObjectPv": "0x800aac9c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "player.cpp",
+  "original_file_index": 835,
+  "local_externals": [
+    "g_pMGCrossHair"
+  ],
+  "comparison_functions": [
+    "_._13CPlayerObject"
+  ],
+  "context_units": [],
+  "evidence": "docs/research/player-lifecycle.md",
+  "profile_from": "player_add_weapon.json"
+}

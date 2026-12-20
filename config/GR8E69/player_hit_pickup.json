@@ -1,0 +1,73 @@
+{
+  "id": "player_hit_pickup",
+  "source": "src/player/PlayerHitPickup.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800b2550",
+      "size": 1100
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029f148",
+      "size": 24
+    },
+    {
+      "name": ".rodata.zero",
+      "address": "0x8029f160",
+      "size": 4,
+      "target_name": ".rodata"
+    }
+  ],
+  "functions": [
+    {
+      "name": "HitPickup__13CPlayerObjectP13CStaticObject",
+      "address": "0x800b2550",
+      "size": 1100,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "HitDumpObject__FP13CStaticObjectP10PickupInfo": "0x80127a68",
+    "GetWeaponByCRC__C13CPlayerObjecti": "0x800b41d8",
+    "IsSelectable__C19CPlayerWeaponObject": "0x800c8e00",
+    "CycleWeapon__13CPlayerObjectii": "0x800b3f94",
+    "AddAmo__19CPlayerWeaponObjecti": "0x800c8eb0",
+    "DoneReloading__19CPlayerWeaponObject": "0x800c8e8c",
+    "g_pPopUpMessageHandler": "0x80326390",
+    "GetString__17CUserMessageTablei": "0x8017bc10",
+    "appendMessageToPrompt__FPCci": "0x8010652c",
+    "displayPromptBuffer__Fsf": "0x801062dc",
+    "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90",
+    "PlaySoundAlias__FP10ISceneNodeUi": "0x800b240c",
+    "GetNumGrenades__C13CPlayerObject": "0x800b4ee4",
+    "AddAmo__7CWeapons": "0x8014ba40",
+    "BSSendMessage__FUsP8BSObjectP13TriggerObjectT1Pv": "0x800f76e8",
+    "MarkDumpObjectForDestruction__FP10DumpObject": "0x80127b34",
+    "GetInt__C13TriggerObjectPCc": "0x80122844"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "player.cpp",
+  "original_file_index": 835,
+  "local_externals": [
+    "PlaySoundAlias__FP10ISceneNodeUi"
+  ]
+}

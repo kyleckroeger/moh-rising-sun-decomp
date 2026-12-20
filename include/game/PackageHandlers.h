@@ -51,19 +51,7 @@ class HandlerSaveSlotBase : public PackageHandler {
     static void Swap(const char *, FEPackage *);
     void Pop();
 };
-class HandlerControllerOptions : public PackageHandler {
-  public:
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-    int crosshairs;         // +0x50
-    int vibrate;            // +0x54
-    int grenadeCook;        // +0x58
-    int invertY;            // +0x5c
-    float analogSensitivity; // +0x60
-    float turnSpeed;        // +0x64
-    CSlider sensitivitySlider; // +0x68
-    CSlider turnSpeedSlider;   // +0x88
-    int player;             // +0xa8
-};
+#include "handlers/HandlerControllerOptions.h"
 class HandlerAudioConfig : public PackageHandler {
   public:
     HandlerAudioConfig() { confirmed = 1; }
@@ -123,35 +111,11 @@ class HandlerQuadrantGroup : public PackageHandler {
   public:
     int Init(const char *);
 };
-class PackageHandlerMain : public PackageHandler {
-  public:
-    void HandleTick();
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-};
-class HandlerNumPlayers : public PackageHandler {
-  public:
-    int Init(const char *);
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-};
-class HandlerGameOptions : public PackageHandler {
-  public:
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-};
-class HandlerNameEntry : public HandlerVirtualKeyboard {
-  public:
-    int Init(const char *);
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-    char *GetMyString();
-    int GetStringLength();
-    int cursor;    // +0x50
-    char text[12]; // +0x54
-};
-class HandlerDifficulty : public PackageHandler {
-  public:
-    HandlerDifficulty();
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-    unsigned long buttonHashes[3]; // +0x50; hashes of the three difficulty buttons' names.
-};
+#include "handlers/PackageHandlerMain.h"
+#include "handlers/HandlerNumPlayers.h"
+#include "handlers/HandlerGameOptions.h"
+#include "handlers/HandlerNameEntry.h"
+#include "handlers/HandlerDifficulty.h"
 enum EShellButtonType { EShellButtonDigital = 0, EShellButtonAnalog = 1, EShellButtonStick = 2 };
 // One assignable game function; the type name is from AreButtonsEqual's symbol, the member names are inferred.
 struct SFunctionNames {
@@ -177,21 +141,7 @@ struct SAnalogEquivalence {
     short digital; // +0x2
 };
 extern SAnalogEquivalence analogEquivalence[];
-class HandlerCustomController : public PackageHandler {
-  public:
-    HandlerCustomController();
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-    void UpdateOneButtonUI(FEPackage *, int, short *, bool);
-    int UpdateAllUIButtons();
-    int FindKeyIndex(short, EShellButtonType);
-    int FindButtonIndex(unsigned int);
-    int GetNumKeyNames(EShellButtonType);
-    int GetNumAssignableFunctions();
-    int AssignToNextKeyIndex(int, int);
-    int AreButtonsEqual(SFunctionNames *, SFunctionNames *);
-    short buttons[14]; // +0x50; copied by GetControllerButtons.
-    int profile;       // +0x6c; converted to a player ID for the name display.
-};
+#include "handlers/HandlerCustomController.h"
 class HandlerSplitScreen : public PackageHandler {
   public:
     ~HandlerSplitScreen();
@@ -201,76 +151,18 @@ class HandlerSplitScreen : public PackageHandler {
     unsigned char unknown_50[0x5c - 0x50];
     int pendingPlayerMask; // +0x5c
 };
-class HandlerMPGameOptions : public PackageHandler {
-  public:
-    int Init(const char *);
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-    static void BalanceTeam();
-    unsigned char unknown_50[92 - 0x50];
-};
-class HandlerMPGameGlobalOptions : public HandlerMPGameOptions {
-  public:
-    int Init(const char *);
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-    int character; // +0x5c; the profile's character. Name inferred.
-};
-class HandlerMPJoin : public PackageHandler {
-  public:
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-};
-class HandlerMPWaiting : public PackageHandler {
-  public:
-    int Init(const char *);
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-    static int mbSplitScreenContinueSend;
-};
-class HandlerMPBots : public PackageHandler {
-  public:
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-    int WhichFlag(int);
-    static int IsSkinUnlocked(int, int);
-    static void ValidateSkin(char *, int, PackageHandler *, int);
-    unsigned char unknown_50[160 - 0x50];
-};
-class HandlerMPBotChild : public PackageHandler {
-  public:
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-    unsigned char unknown_50[96 - 0x50];
-};
-class HandlerLevelMenu : public PackageHandler {
-  public:
-    HandlerLevelMenu();
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-    int selection; // +0x50; the constructor sets it to -1.
-};
-class HandlerMainMenu : public PackageHandler {
-  public:
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-};
-class HandlerControllerLayout : public PackageHandler {
-  public:
-    HandlerControllerLayout();
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-    unsigned long buttonHashes[5]; // +0x50; "Preset %d" then "Custom %d".
-    int currentLayout;              // +0x64
-    int savedLayout;                // +0x68; restored by Revert Config.
-    int profile;                    // +0x6c
-};
-class HandlerCoopTempLaunch : public PackageHandler {
-  public:
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-};
-class HandlerSpecialFeatures : public PackageHandler {
-  public:
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-};
-class HandlerMovieMenu : public PackageHandler {
-  public:
-    HandlerMovieMenu();
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-    unsigned char unknown_50[0x78 - 0x50];
-    unsigned long buttonHashes[11]; // +0x78
-};
+#include "handlers/HandlerMPGameOptions.h"
+#include "handlers/HandlerMPGameGlobalOptions.h"
+#include "handlers/HandlerMPJoin.h"
+#include "handlers/HandlerMPWaiting.h"
+#include "handlers/HandlerMPBots.h"
+#include "handlers/HandlerMPBotChild.h"
+#include "handlers/HandlerLevelMenu.h"
+#include "handlers/HandlerMainMenu.h"
+#include "handlers/HandlerControllerLayout.h"
+#include "handlers/HandlerCoopTempLaunch.h"
+#include "handlers/HandlerSpecialFeatures.h"
+#include "handlers/HandlerMovieMenu.h"
 class HandlerCoop4WaySplit : public PackageHandler {
   public:
     int Init(const char *);
@@ -279,16 +171,7 @@ class HandlerCoop4WaySplit : public PackageHandler {
     int playerCount; // +0x50
     unsigned char unknown_54[96 - 0x54];
 };
-class HandlerCoopGameOptions : public PackageHandler {
-  public:
-    static int mSaveSlot;
-    int Init(const char *);
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-    void SetOptionsProperties();
-    int ShowOption(const char **, unsigned int, unsigned int);
-    int GetNextEntryInSequence(int *, unsigned int, int, int);
-    FEObject *mapNumberText; // +0x50
-};
+#include "handlers/HandlerCoopGameOptions.h"
 class HandlerLoadGame : public HandlerSaveSlotBase {
   public:
     HandlerLoadGame();
@@ -296,31 +179,11 @@ class HandlerLoadGame : public HandlerSaveSlotBase {
     int HandleEvent(unsigned int, FEObject *, unsigned long);
     void OnAccept();
 };
-class HandlerBonusOptions : public PackageHandler {
-  public:
-    HandlerBonusOptions();
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-    bool GetCheatByIndex(int);
-    void SetCheatByIndex(int, bool);
-    bool ToggleCheatByIndex(int);
-    unsigned long textHashes[12]; // +0x50
-};
+#include "handlers/HandlerBonusOptions.h"
 
-class HandlerStatsScreen : public PackageHandler {
-  public:
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-    void CheckToSeeIfSpecialPearlStatsAreNeeded(bool);
-    void UpdatePlayerStats(FEPackage *, bool, bool, bool, bool);
-    int specialPearlStats; // +0x50
-};
-class HandlerMapOverlay : public PackageHandler {
-  public:
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-};
-class HandlerMedalsOverlay : public PackageHandler {
-  public:
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-};
+#include "handlers/HandlerStatsScreen.h"
+#include "handlers/HandlerMapOverlay.h"
+#include "handlers/HandlerMedalsOverlay.h"
 class HandlerPasswordEntry : public HandlerVirtualKeyboard {
   public:
     int HandleEvent(unsigned int, FEObject *, unsigned long);
@@ -383,17 +246,8 @@ class HandlerOnlineNetConfWarning : public PackageHandler {
     int HandleEvent(unsigned int, FEObject *, unsigned long);
     void LaunchNetConfigUtility();
 };
-class HandlerHUDPreferences : public PackageHandler {
-  public:
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-    int hudOn;      // +0x50; 0 automatic, 1 on.
-    int crosshairs; // +0x54
-    unsigned char unknown_58[4];
-};
-class HandlerPausePreferences : public PackageHandler {
-  public:
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-};
+#include "handlers/HandlerHUDPreferences.h"
+#include "handlers/HandlerPausePreferences.h"
 class FEString;
 class CFengInterface;
 class CSprite;
@@ -462,8 +316,5 @@ class HandlerLeaderboard : public PackageHandler {
     void fillNumGroupString(FEGroup *, const char *, int, bool);
     unsigned char unknown_50[84 - 0x50];
 };
-class Handler_2P_Menu : public PackageHandler {
-  public:
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-};
+#include "handlers/Handler_2P_Menu.h"
 #endif

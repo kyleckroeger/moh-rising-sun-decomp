@@ -1,6 +1,6 @@
 #ifndef GAME_HEADSUPDISPLAY_H
 #define GAME_HEADSUPDISPLAY_H
-// A scoped view of the heads-up display for its small state functions. Names of the class, methods
+// A scoped view of the heads-up display for state updates and drawing. Names of the class, methods
 // and the InterfaceState enum come from the symbol table; member names are inferred from use.
 #include "Color.h"
 #include "SceneNode.h"
@@ -14,6 +14,15 @@ class CHeadsUpDisplay {
 public:
     CHeadsUpDisplay();
     ~CHeadsUpDisplay();
+    void Init();
+    void Draw(float);
+    void DrawCompass();
+    void DrawHitStatus();
+    void DrawRadar();
+    void DrawTimeRemaining();
+    void DrawTargetName(float);
+    void DrawBulletStats();
+    void DrawFragCount(bool, bool);
     void Shutdown();
     void GetBulletStatsRightBottom(float &, float &);
     void GetCompassPosition(float &, float &, float);
@@ -33,6 +42,8 @@ public:
     void UpdateAmmo(float);
     void LetterboxTransition(float, _LetterboxTransitionStyle);
     void DrawSprite(float, float, float, float, CSprite &, CColor, bool, float);
+    struct RadarObject;
+    static RadarObject radarObjects[8];
     static CSprite *healthSprite;
     static CSprite *compassSprite;
     static CSprite *compassEdgeSprite;
@@ -46,6 +57,8 @@ public:
     static int bulletTextCount;
 
     struct SRect {
+        SRect() : w(1.0f) {}
+        void Set(float a, float b, float c) { x = a; y = b; z = c; }
         SRect(float ax, float ay, float az, float aw) : x(ax), y(ay), z(az), w(aw) {}
         float x, y, z, w;
     };
@@ -87,5 +100,9 @@ public:
     float lastHealth;            // +0x838; first word of the player's script data. Name inferred.
     int unknown83c;
     IMovingSceneNode *player;    // +0x840
+    float minutesRemaining;       // +0x844
+    float compassScale;           // +0x848
+    float ammoScale;              // +0x84c
+    float timerScale;             // +0x850
 };
 #endif

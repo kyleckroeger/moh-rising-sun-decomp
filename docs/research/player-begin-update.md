@@ -1,0 +1,66 @@
+# Player frame setup
+
+The guarded source for `CPlayerObject::BeginUpdate(float)` covers GR8E69 Disc 1
+at `0x800ad7d0` through `0x800b098f`. The original spans 12,736 bytes.
+ProDG 3.8.1 emits 12,572 bytes with the `player_mounted_gun` profile.
+The whole-function objdiff score is 88.62%. This is a comparison only.
+The exact linked image continues to use the original routine.
+
+Codex adapted [Frontline’s player.cpp](https://github.com/kyleckroeger/moh-frontline-decomp/blob/0c72cd69ec2edfdf286e1ebfe90cb466daaca801/src/game/player.cpp)
+by kyleckroeger and contributors. Their [licensing notes](https://github.com/kyleckroeger/moh-frontline-decomp/blob/0c72cd69ec2edfdf286e1ebfe90cb466daaca801/docs/Licensing.md)
+describe the CC0 1.0 dedication of the original reconstruction work.
+The [earlier player research](frontline-player.md#follow-up-for-beginupdate)
+maps offsets from the GR8E69 entry. The notes below resolve the questions
+it left open. Field names and inline helper boundaries remain inferred.
+
+## Rising Sun behavior
+
+- The light-volume pass walks a tree from the map header at player
+  `+0xe64`. Each node carries the weapon pointer at `+0x14`. This uses
+  the repository's [STLport tree declarations](../../src/stlport/tree.h)
+  and a scoped entry view for the map also used in `PlayerLightVolumes.cpp`.
+- The ground probe extends 0.05 beyond the capsule radius. Aiming uses two
+  thresholds on input 15. A value above 32 begins aiming and one above 16
+  sustains it. The alternate control layouts select pitch input 130 or 132.
+- Mounted yaw accounts for the change in the gun’s inherited front vector
+  after the parent hierarchy updates. The branch at `+0x16bc` uses either
+  the scripted trigger transform or the hierarchy. The latter reads the
+  world matrix for the look-at controller, sets a quaternion, calls
+  `DoBeginUpdate(dt, false)`, then reads the world matrix again before
+  positioning the player. A separate base receives yaw only. Both pitch
+  axes and hierarchy recoil use the matrix at player `+0xee0`.
+- Fall damage truncates **after** multiplying the distance beyond four by
+  five. The 6.5-unit fall fixture sends 12 through virtual event 225.
+  The virtual call at `+0x2638` uses the adjustment at `+0x228` and
+  function pointer at `+0x22c` in `_vt.13CPlayerObject`, which resolves
+  to `Halt__13CPlayerObject`. It runs before transforming local motion to
+  world velocity. The AI dispatch at `+0x3118` uses the table pointer at
+  AI object `+0x72c` and calls `PreUpdate`.
+- Primary and secondary releases use events 149 and 150. The look-at
+  trigger measures the angle to an offset point on the trigger's front
+  axis and sends event 265 with the player's script object. The tail
+  suppresses hint input 113 in multiplayer, co-op and shell levels.
+
+## Storage and verification
+
+The two preceding exact methods `SetPlayersMountedMGPositions` and
+`StartPlayerCrouched` provide unmeasured context. Their 12 literal bytes
+let the seven floats starting at `0x8029f03c` lead into the aligned signed
+conversion constant at `0x8029f058`. Both methods verify byte for byte.
+The final hierarchy recoil distance occupies a separate four-byte section at
+`0x8029f0d0` to avoid widening the double-aligned pool into the following
+routine. The right-hand attachment string at `0x8029edf4` is shared with
+`compare_player_set_mounted`. Both units independently emit and verify
+the complete eight bytes. The four mutable oscillation values occupy
+`0x802c2614` through `0x802c2623`.
+
+The candidate preserves the sequence of direct and indirect call sites.
+Differences include a 584-byte stack frame versus the original 616 bytes,
+register allocation, temporary vector stores and conditional branches.
+[The frame fixtures](../../tests/test_player_begin_update.py) use the
+pinned original and optional Unicorn to compare 23 complete calls with
+controlled inputs and dependencies. They compare the player bytes,
+thrown-weapon vectors, recoil state and call traces. Float trace arguments
+round to six decimal places. The tests exercise movement, damage, weapon
+handling, both mounted paths, activation and the AI and sound handoff.
+They do not simulate a live hierarchy, collision scene or game loop.

@@ -1,0 +1,75 @@
+{
+  "id": "compare_hud_frag_count",
+  "source": "src/ui/hud_frag_count.cpp",
+  "original_file": "HeadsUpDisplay.cpp",
+  "original_file_index": 1509,
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "functions": [
+    {
+      "name": "DrawFragCount__15CHeadsUpDisplaybT1",
+      "address": "0x8017399c",
+      "size": 2900,
+      "binding": 1
+    }
+  ],
+  "undefined_in_discarded_code": [],
+  "discarded_functions": [],
+  "externals": {
+    "DrawSprite__15CHeadsUpDisplayffffR7CSpriteG6CColorbf": "0x8028c450",
+    "DrawTextF__5CFontffPCce": "0x80067420",
+    "FONT_getrecta": "0x802061e0",
+    "GetColor__5CFont": "0x80067508",
+    "GetPlayer__C6CScenei": "0x8014ac08",
+    "GetScale__5CFontRfT1": "0x80067574",
+    "SetColor__5CFontG6CColor": "0x800674f8",
+    "SetScale__5CFontff": "0x80067590",
+    "_15CHeadsUpDisplay.blackSprite": "0x802c530c",
+    "_15CHeadsUpDisplay.bulletText": "0x802c5320",
+    "_7CScreen.m_2dYDisp": "0x802c1b9c",
+    "floorf": "0x80270940",
+    "g_BotMan": "0x803032f0",
+    "g_GameSettings": "0x802f80c8",
+    "g_NumBotsCreated": "0x802c21d0",
+    "g_NumPlayers": "0x802c1b3c",
+    "g_Scores": "0x803e7ea8",
+    "g_bMPEndLevel": "0x803e7570",
+    "g_bTeamDM": "0x802c1b34",
+    "g_pAlliedIcon": "0x802c52e8",
+    "g_pJapaneseIcon": "0x802c52ec",
+    "g_pPopUpMessageHandler": "0x80326390",
+    "g_scene": "0x803e6d90",
+    "g_viewport": "0x803e71c0",
+    "sort__H1ZP9ScoreInfo_4_STLX01X01_v": "0x8028c3a4",
+    "strcpy": "0x80266a7c"
+  },
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8017399c",
+      "size": 2900
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802acc50",
+      "size": 48
+    },
+    {
+      "name": ".data",
+      "address": "0x802c5958",
+      "size": 28
+    },
+    {
+      "name": ".rodata.score_format",
+      "address": "0x802acc4c",
+      "size": 4,
+      "target_name": ".rodata"
+    }
+  ],
+  "profile_from": "hud_hit.json",
+  "comparison_functions": [
+    "DrawFragCount__15CHeadsUpDisplaybT1"
+  ],
+  "context_units": [],
+  "evidence": "docs/research/hud-drawing.md"
+}

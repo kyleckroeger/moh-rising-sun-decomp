@@ -21,10 +21,11 @@
 | Level and scene | [game](../src/game/), [scene](../src/scene/) | [Loading and shutdown](GameLoop.md), [scene nodes](SceneNode.md), [scene objects](SceneObjects.md), [triggers](TriggerObject.md) |
 | Scripting | [script](../src/script/) | [Opcode handlers and built-in functions](Script.md), [objectives](Objectives.md) |
 | AI and navigation | [ai](../src/ai/), [pathfinding](../src/pathfinding/) | [Behaviors](Behaviors.md), [targeting](Targeting.md), [mounted guns and threats](research/mounted-ai.md), [paths and splines](Paths.md) |
-| Player and camera | [player](../src/player/), [camera](../src/camera/) | [Player object](PlayerObject.md), [projection and transforms](Camera.md), [camera shake](CameraShake.md) |
+| Player and camera | [player](../src/player/), [camera](../src/camera/) | [Player object](PlayerObject.md), [lifetime and pickups](research/player-lifecycle.md), [frame update](research/player-begin-update.md), [target detection](research/player-detect-targets.md), [projection and transforms](Camera.md), [camera shake](CameraShake.md) |
 | Combat | [weapons](../src/weapons/), [bullets](../src/bullets/) | [Weapons](Weapons.md), [bullets](Bullets.md), [explosions and grenades](research/explosion-grenade-updates.md) |
 | Audio | [sound](../src/sound/) | [Sound events](Sound.md), [scheduling](research/audio-scheduling.md), [controls](research/sound-controls.md), [banks and mixer filters](research/ea-audio-service.md) |
-| Menus and settings | [frontend](../src/frontend/) | [Front end](Frontend.md), [screens and co-op](research/frontend-screens.md), [controller options](research/frontend-options-handlers.md), [co-op profiles](research/frontend-profile-handlers.md), [string hashing](FEHash.md), [packages](research/feng-packages.md) |
+| HUD | [ui](../src/ui/) | [Initialization and drawing](research/hud-drawing.md) |
+| Menus and settings | [frontend](../src/frontend/) | [Front end](Frontend.md), [handler destructors](research/menu-destructors.md), [bot setup](research/frontend-mp-bots.md), [screens and co-op](research/frontend-screens.md), [controller options](research/frontend-options-handlers.md), [co-op profiles](research/frontend-profile-handlers.md), [string hashing](FEHash.md), [packages](research/feng-packages.md) |
 | Saves | [save](../src/save/), [memorycard](../src/memorycard/) | [Save flow](research/save-flow.md), [memory-card devices](research/broad-source-sweep.md#memory-card-devices), [card interface](research/card-interface-lifecycle.md) |
 
 ## Engine and libraries

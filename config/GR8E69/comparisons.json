@@ -301,6 +301,22 @@
     "comparisons/light_property_ctor.json",
     "comparisons/ea_shape_createat.json",
     "comparisons/animation_pool_alloc.json",
-    "comparisons/animation_pool_free.json"
+    "comparisons/animation_pool_free.json",
+    "comparisons/player_destructor.json",
+    "comparisons/player_constructor.json",
+    "comparisons/player_init.json",
+    "comparisons/player_draw.json",
+    "comparisons/player_look_update.json",
+    "comparisons/player_eject_shell.json",
+    "comparisons/player_begin_update.json",
+    "comparisons/handler_mp_bot_menu.json",
+    "comparisons/hud_ctor.json",
+    "comparisons/hud_draw.json",
+    "comparisons/hud_frag_count.json",
+    "comparisons/hud_bullet_stats.json",
+    "comparisons/hud_draw_compass.json",
+    "comparisons/hud_draw_hit.json",
+    "comparisons/hud_draw_radar.json",
+    "comparisons/hud_draw_target.json"
   ]
 }
