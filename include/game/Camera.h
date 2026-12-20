@@ -45,6 +45,7 @@ public:
     void Draw(CDrawContext &);
     unsigned int IsDrawEnabled() const;
     int IsVisible(CDrawContext &) const;
+    int IsPointVisible(const CVector3 &, CDrawContext &) const;
     void GetTMLocalToWorld(CMatrix &) const;
     void GetPosition(CVector3 &) const;
     void GetRightward(CVector3 &) const;
