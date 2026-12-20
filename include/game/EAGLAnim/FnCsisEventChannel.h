@@ -6,6 +6,7 @@
 namespace EAGLAnim {
 class FnCsisEventChannel : public FnAnimMemoryMap {
   public:
+    FnCsisEventChannel();
     virtual ~FnCsisEventChannel();
     static void operator delete(void *, unsigned int);
     virtual void SetAnimMemoryMap(AnimMemoryMap *);

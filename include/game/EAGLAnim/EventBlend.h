@@ -6,6 +6,7 @@
 namespace EAGLAnim {
 class FnEventBlender : public FnAnim {
   public:
+    FnEventBlender();
     virtual ~FnEventBlender();
     static void operator delete(void *, unsigned int);
     virtual void Eval(float, float, float *);

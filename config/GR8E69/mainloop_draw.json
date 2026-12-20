@@ -1,0 +1,109 @@
+{
+  "id": "mainloop_draw",
+  "source": "src/game/mainloop_draw.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8016b338",
+      "size": 3760
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802abe58",
+      "size": 16
+    }
+  ],
+  "functions": [
+    {
+      "name": "Gameloop_Draw__Ff",
+      "address": "0x8016b338",
+      "size": 3760,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_bGameLoopDrawNeedsWait": "0x802c520c",
+    "WaitScreen__Fv": "0x8016c650",
+    "g_fog": "0x802fad40",
+    "Get__Q24EAGL6Device": "0x801db480",
+    "GetCurrentRenderContext__CQ24EAGL6Device": "0x801db43c",
+    "SetFogEnable__Q24EAGL26RenderContextExtensionBaseb": "0x801dcffc",
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "g_bCoopFullscreen": "0x802c5270",
+    "g_PauseScreen": "0x802f8040",
+    "g_mpViewports": "0x803e7230",
+    "g_viewport": "0x803e71c0",
+    "__as__7CMatrixRC7CMatrix": "0x8007aa38",
+    "SetRect__9CViewportffff": "0x8012f5bc",
+    "g_scene": "0x803e6d90",
+    "GetPlayer__C6CScenei": "0x8014ac08",
+    "_7CCamera.ASPECT_4x3": "0x802a764c",
+    "SetPerspective__7CCameraff": "0x8012c4dc",
+    "SetCamera__6CSceneP7CCamera": "0x80146ce0",
+    "g_screen": "0x802f9920",
+    "g_pDrawContext": "0x802c5268",
+    "Set__8CFrustumRC7CCameraR7CScreenR9CViewport": "0x8012cd20",
+    "Transform__8CFrustumRC7CMatrix": "0x8012d100",
+    "SetCamera__12CDrawContextR7CCamera": "0x8012ded8",
+    "SetViewport__12CDrawContextR9CViewport": "0x8012e230",
+    "Draw__6CSceneR12CDrawContextR4CFog": "0x801486f8",
+    "g_NumPlayers": "0x802c1b3c",
+    "g_bCoopMultiplayer": "0x802c1b2c",
+    "GetOrthographicDrawContext__C11CScreenEAGL": "0x8005ca60",
+    "g_inputMgr": "0x803077c4",
+    "IsReady__C13CInputManagerSc": "0x800d6ff8",
+    "Draw__15CHeadsUpDisplayf": "0x80172dc0",
+    "g_GameFlow": "0x802f9ce0",
+    "g_iActiveViewPort": "0x802c5204",
+    "DrawFragCount__15CHeadsUpDisplaybT1": "0x8017399c",
+    "g_pPopUpMessageHandler": "0x80326390",
+    "PopUpMessageHandler_Loop__19PopUpMessageHandlerf": "0x80178cb0",
+    "g_GameSettings": "0x802f80c8",
+    "GetCurrentSavePointID__C13CGameSettings": "0x80171160",
+    "UpdateXFilesText__Ff": "0x801777f0",
+    "Update__6CFaderf": "0x800682b0",
+    "g_Shell": "0x802f4420",
+    "Draw__12ShellManager": "0x8017f994",
+    "Draw__10CPauseMenu": "0x8017e9f8",
+    "_.tmp_0.11101": "0x803e6ba0",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "ident.11100": "0x803e6b60",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "GetSlot__7CMatrixUi": "0x802790e0",
+    "g_bMPEndLevel": "0x803e7570",
+    "g_MPShowScoreTimer": "0x802c51e4",
+    "g_bBeginMPEndGameFadeOut": "0x802c51e0",
+    "_6CFader.BLACK": "0x802fb200",
+    "FadeOut__6CFaderG6CColorf": "0x80068848",
+    "IsFading__6CFader": "0x800686ac",
+    "SetPS2StyleOverBright__Q24EAGL8TevStagebT1": "0x801e1690"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "mainloop.cpp",
+  "original_file_index": 1467,
+  "local_externals": [
+    "g_bGameLoopDrawNeedsWait",
+    "g_iActiveViewPort",
+    "_.tmp_0.11101",
+    "ident.11100",
+    "g_MPShowScoreTimer",
+    "g_bBeginMPEndGameFadeOut"
+  ]
+}

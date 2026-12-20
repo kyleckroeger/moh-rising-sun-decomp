@@ -5,23 +5,32 @@
 #include "EAGLBitField.h"
 
 namespace EAGL {
-inline int *NextShapeRecord(int *record) {
-    int count = *++record;
-    ++record;
-    record += count;
-    int bytes = ((EAGLInternal::BitField *)record)->GetMemoryImageSize();
-    return record + (bytes + 3) / 4;
+// Each record contains a name, count, TAR pointer array and padded variation mask.
+static inline void AdvanceShapeRecord(int *&entry) {
+    ++entry;
+    int count = *entry;
+    ++entry;
+    entry += count;
+    int bytes = ((EAGLInternal::BitField *)entry)->GetMemoryImageSize();
+    entry += (bytes + 3) / 4;
+}
+static inline Model::ModelShape_iterator FirstShape(const Model *m) {
+    return Model::ModelShape_iterator(m->shapeDirectory, m->variation);
+}
+static inline Model::ModelShape_iterator LastShape(const Model *m) {
+    int *entry = m->shapeDirectory;
+    int name = *entry;
+    while (name) {
+        AdvanceShapeRecord(entry);
+        name = *entry;
+    }
+    return Model::ModelShape_iterator(entry, m->variation);
 }
 
-inline Model::ModelShape_iterator Model::shapeEnd() const {
-    int *entry = shapeDirectory;
-    while (*entry)
-        entry = NextShapeRecord(entry);
-    return ModelShape_iterator(entry, variation);
-}
+inline Model::ModelShape_iterator Model::shapeEnd() const { return LastShape(this); }
 
 inline Model::ModelShape_iterator &Model::ModelShape_iterator::operator++() {
-    record = NextShapeRecord(record);
+    AdvanceShapeRecord(record);
     return *this;
 }
 

@@ -70,7 +70,7 @@ struct sCoverData {
     int index;                 // +0x54
     int coverPending;          // +0x58, set by the chase state.
     float lengthSquared;       // +0x5c
-    char crouchHabit;          // +0x60, 1 inhibits crouching.
+    char crouchHabit;          // +0x60, 1 forces crouching when the bot reaches cover.
     short pathStep;            // +0x62, -1 on reset and tested for shared cover.
     CAreaEdge *edge;           // +0x64
     unsigned int field68, field6c; // +0x68 and +0x6c, copied as words.

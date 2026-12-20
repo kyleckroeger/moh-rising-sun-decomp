@@ -1,0 +1,70 @@
+{
+  "id": "eagl_anim_pool_factory",
+  "source": "src/eagl_anim/MemoryPoolFactory.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801ed058",
+      "size": 952
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802beb50",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "NewFnAnimAux__Q28EAGLAnim17MemoryPoolManagerQ38EAGLAnim10AnimTypeId4Type",
+      "address": "0x801ed058",
+      "size": 952,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_Q28EAGLAnim17MemoryPoolManager.gMemoryManager": "0x802d2e5c",
+    "__Q28EAGLAnim15FnAnimMemoryMap": "0x801ee1c0",
+    "_vt.Q28EAGLAnim16FnRawPoseChannel": "0x802ed1e0",
+    "_vt.Q28EAGLAnim17FnRawEventChannel": "0x802ec5d0",
+    "_vt.Q28EAGLAnim18FnRawLinearChannel": "0x802ec460",
+    "_vt.Q28EAGLAnim7FnCycle": "0x802ec280",
+    "_vt.Q28EAGLAnim14FnEventBlender": "0x802ed140",
+    "_vt.Q28EAGLAnim7FnGraft": "0x802ec3c0",
+    "_vt.Q28EAGLAnim13FnPoseBlender": "0x802ed298",
+    "_vt.Q28EAGLAnim12FnPoseMirror": "0x802ec320",
+    "__Q28EAGLAnim12FnRunBlender": "0x802026c0",
+    "__Q28EAGLAnim13FnTurnBlender": "0x802039a4",
+    "__Q28EAGLAnim11FnDeltaChan": "0x801fce08",
+    "_vt.Q28EAGLAnim15FnDeltaLerpChan": "0x802ecfd0",
+    "_vt.Q28EAGLAnim15FnDeltaQuatChan": "0x802ecf18",
+    "_vt.Q28EAGLAnim13FnKeyLerpChan": "0x802ecda8",
+    "_vt.Q28EAGLAnim13FnKeyQuatChan": "0x802eccf0",
+    "_vt.Q28EAGLAnim11FnPhaseChan": "0x802ed338",
+    "_vt.Q28EAGLAnim17FnCompoundChannel": "0x802ec890",
+    "_vt.Q28EAGLAnim14FnRawStateChan": "0x802ec720",
+    "__Q28EAGLAnim8FnDeltaQ": "0x801f6168",
+    "__Q28EAGLAnim12FnDeltaQFast": "0x801f1424",
+    "__Q28EAGLAnim14FnDeltaSingleQ": "0x801faebc",
+    "__Q28EAGLAnim9FnDeltaF3": "0x801f350c",
+    "__Q28EAGLAnim9FnDeltaF1": "0x801f7990",
+    "_vt.Q28EAGLAnim18FnCsisEventChannel": "0x802ec518"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "MemoryPoolManager.cpp",
+  "original_file_index": 2712
+}

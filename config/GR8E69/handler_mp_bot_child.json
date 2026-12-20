@@ -1,0 +1,92 @@
+{
+  "id": "handler_mp_bot_child",
+  "source": "src/frontend/handler_mp_bot_child.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8018e648",
+      "size": 1524
+    },
+    {
+      "name": ".rodata.Hide",
+      "address": "0x802b1d04",
+      "size": 8,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.MPBotParentClose",
+      "address": "0x802b1d58",
+      "size": 20,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b1da4",
+      "size": 108
+    },
+    {
+      "name": ".rodata.common",
+      "address": "0x802b1d78",
+      "size": 44,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.Highlight",
+      "address": "0x802b1e10",
+      "size": 12,
+      "target_name": ".rodata"
+    }
+  ],
+  "functions": [
+    {
+      "name": "HandleEvent__17HandlerMPBotChildUiP8FEObjectUl",
+      "address": "0x8018e648",
+      "size": 1524,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__7FEColorUl": "0x800566b4",
+    "FEHashUpper__FPCc": "0x800499a4",
+    "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8",
+    "PlayShellSound__12ShellManager15EShellSoundType": "0x80181a44",
+    "SetScript__14PackageHandlerP9FEPackageUlPCc": "0x80187dcc",
+    "sprintf": "0x80263a3c",
+    "FindObjectByName__9FEPackagePCc": "0x80051238",
+    "SetCurrentButton__9FEPackageP7FEngineP8FEObjectb": "0x80051c44",
+    "SetScript__14PackageHandlerP9FEPackagePCcT2": "0x80187d54",
+    "MoveMe__Fiiii": "0x8018cd80",
+    "_.tmp_0.3313": "0x803e846c",
+    "mywhite.3312": "0x803e845c",
+    "_.tmp_1.3315": "0x803e8474",
+    "uREADY.3314": "0x803e8470",
+    "g_Shell": "0x802f4420",
+    "temp": "0x803e84a8"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "handlerMPBots.cpp",
+  "original_file_index": 1711,
+  "local_externals": [
+    "temp",
+    "_.tmp_0.3313",
+    "mywhite.3312",
+    "_.tmp_1.3315",
+    "uREADY.3314",
+    "MoveMe__Fiiii"
+  ]
+}

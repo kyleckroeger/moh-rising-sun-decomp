@@ -3,7 +3,7 @@
 #define GAME_RCMP_SUBTITLE_H
 #include "Rcmp.h"
 
-namespace EAGL { class TAR; }
+namespace EAGL { class TAR; class DrawTextured; }
 struct FONT;
 
 void WordWrapString(FONT *, float, char *, char **, bool *);
@@ -72,6 +72,7 @@ class VD_SUBTITLE {
   public:
     VD_SUBTITLE();
     ~VD_SUBTITLE();
+    void Draw(EAGL::DrawTextured *, AV_SUBTITLE *);
     void DeleteTars();
     void CreateTars();
     void DeleteWrappedStrings();

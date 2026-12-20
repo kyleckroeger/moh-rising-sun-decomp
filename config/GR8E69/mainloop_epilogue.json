@@ -1,0 +1,83 @@
+{
+  "id": "mainloop_epilogue",
+  "source": "src/game/mainloop_epilogue.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8016a5d8",
+      "size": 920
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802abd10",
+      "size": 8,
+      "shared_from": "mainloop_intro_play"
+    },
+    {
+      "name": ".rodata.outro",
+      "address": "0x802abe14",
+      "size": 24,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.step",
+      "address": "0x802abe2c",
+      "size": 4,
+      "target_name": ".rodata"
+    }
+  ],
+  "functions": [
+    {
+      "name": "Gameloop_Level_Epilogue__Fv",
+      "address": "0x8016a5d8",
+      "size": 920,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "SoundQuickRestart__Fv": "0x80156594",
+    "g_Shell": "0x802f4420",
+    "g_PauseScreen": "0x802f8040",
+    "g_GameSettings": "0x802f80c8",
+    "Process__12ShellManagerUi": "0x8017f7bc",
+    "WaitScreen__Fv": "0x8016c650",
+    "TLT_LoadFileNormal_UnLock__Fv": "0x801a8f7c",
+    "g_GameFlow": "0x802f9ce0",
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "DoBeatTheLevelDuties__13CGameSettingsi": "0x8016e68c",
+    "strrchr": "0x80266f20",
+    "TLT_FileExists__FPCc": "0x801a9560",
+    "__12CMoviePlayer": "0x801a1fcc",
+    "SetupSubtitle__12CMoviePlayerbPcN32i": "0x801a201c",
+    "g_pWorld": "0x803e7564",
+    "ReleaseAll__12CWorldObject": "0x800c4ca0",
+    "Borrow__12CWorldObjectRi": "0x800c48c0",
+    "MovieCallBack__FP12CMoviePlayer": "0x801692d4",
+    "PlayMovie__12CMoviePlayerPviPcPFP12CMoviePlayer_b": "0x801a20f4",
+    "Return__12CWorldObject": "0x800c4968",
+    "_._12CMoviePlayer": "0x801a1fe8",
+    "UnpauseGame__10CPauseMenu": "0x8017e27c",
+    "Update__10CPauseMenuf": "0x8017e800",
+    "DoGameloop__10CPauseMenuPCc": "0x8017e2a8",
+    "g_Objectives": "0x803e81a4",
+    "Reset__17CPlayerObjectives": "0x8017bf40"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "mainloop.cpp",
+  "original_file_index": 1467
+}

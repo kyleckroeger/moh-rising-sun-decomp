@@ -234,7 +234,9 @@ shape in the subtitle shape file. The display's loops are unreduced, so its frag
 that describes the code, not necessarily the original setting. The array's construction, destruction, lookup and
 frame search match, as do the default subtitle settings, setters, display initialization, TAR management and
 accessors. The [shared declarations](../include/game/RcmpSubtitle.h) use inferred member names.
-The five script helpers match. The parser entry point is a comparison and the display's `Draw` remains open.
+The five script helpers match. The parser entry point is a comparison.
+[Movie playback and subtitle drawing](research/movie-playback.md) now match,
+including the subtitle lookup, private viewport and player callback loop.
 
 ### RCMP playback and subtitle parsing
 
@@ -377,7 +379,7 @@ helper names, and the mode bit meanings. The tables are referenced, not defined,
 `-fno-strength-reduce` holds for the RCMP library's code: `GetFrame` and `DecodeChunk` here and the subtitle display show
 unreduced loops, and every other RCMP unit (`audioplayer`, the `AV_PLAYER` fragments, `DECODER`, `GCHW_VD`, `rcmp2real`)
 compiles identically with or without it, so they all pass it. `rcmpplayer.cpp` is the game's `CMoviePlayer`, not part of the
-library, and keeps the game's flags; its fragments also compile identically with the flag. The flag describes the code,
+library, and keeps the game's flags. The flag describes the code,
 not necessarily the original setting.
 
 ## MohLoader

@@ -51,6 +51,7 @@ class CWorldObject {
     void BeginUpdate(float);
     void ServiceDataStreamer(float);
     void HandleExplosion(const CExplosion &);
+    void HandleBulletCollision(CBullet *, const CCollision &);
     IVolume *GetLocalBoundingVolume(ISceneNode::EVolumeType) const;
     IVolume *GetWorldBoundingVolume(ISceneNode::EVolumeType) const;
     int IsVisible(CDrawContext &) const;

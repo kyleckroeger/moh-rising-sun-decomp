@@ -46,6 +46,7 @@ class RawLinearChannel : public AnimMemoryMap {
 };
 class FnRawLinearChannel : public FnAnimMemoryMap {
   public:
+    FnRawLinearChannel();
     virtual ~FnRawLinearChannel();
     static void operator delete(void *, unsigned int);
     const RawLinearChannel *GetRawLinearChannel() const {

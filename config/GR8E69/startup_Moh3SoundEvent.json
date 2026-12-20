@@ -1,0 +1,88 @@
+{
+  "id": "startup_Moh3SoundEvent",
+  "source": "src/startup/startup_Moh3SoundEvent.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80166e54",
+      "size": 2156
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802aa878",
+      "size": 28,
+      "shared_from": "moh_init_script"
+    },
+    {
+      "name": ".rodata.event_defaults",
+      "address": "0x802ab6f0",
+      "size": 8,
+      "target_name": ".rodata"
+    }
+  ],
+  "functions": [
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x80166e54",
+      "size": 2156,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "__11NPCVocalMan": "0x80160994",
+    "__21VehicleMvmtSoundEventRC21VehicleMvmtSoundEvent": "0x80165860",
+    "_._9IObserver": "0x8014ad64",
+    "DWI_allocalign": "0x801a8744",
+    "DWI_free": "0x801a8894",
+    "__14SoundEntryPool": "0x80168360",
+    "__16WhizBySoundEventRC16WhizBySoundEvent": "0x80163404",
+    "g_npcVocalMan": "0x803e2e00",
+    "_vt.10SoundEvent": "0x802e4ce8",
+    "s_vehSoundMan": "0x803e2e70",
+    "_vt.21VehicleMvmtSoundEvent": "0x802eaaa8",
+    "_vt.21SceneNodeSoundEmitter": "0x802eadf0",
+    "_vt.9IObserver": "0x802e9aa0",
+    "_vt.t7WeakPtr2Z10ISceneNodei8": "0x802e48b0",
+    "_vt.12SoundEmitter": "0x802e4ca0",
+    "s_soundEntries": "0x803e2f14",
+    "s_soundEntries2": "0x803e41fc",
+    "_21ScriptSoundAliasEvent.s_entries": "0x803e54e4",
+    "_27ScriptDialogSoundAliasEvent.s_entries": "0x803e5504",
+    "_17GunshotSoundEvent.s_npcActiveGunshots": "0x803e5524",
+    "_17GunshotSoundEvent.s_playerActiveGunshots": "0x803e5544",
+    "_20ProjImpactSoundEvent.s_activeProjImpacts": "0x803e5564",
+    "s_activeWhizBys": "0x803e5584",
+    "_vt.16WhizBySoundEvent": "0x802eaba8",
+    "_18AiVocalsSoundEvent.s_dataTable": "0x803e55f4",
+    "_21VehicleMvmtSoundEvent.s_entries": "0x803e5754",
+    "_23AmbientStreamSoundEvent.s_entries": "0x803e56f4",
+    "_23AmbientStreamSoundEvent.s_oldSoundEntries": "0x803e5714",
+    "_23AmbientStreamSoundEvent.s_ActiveAmbiences": "0x803e5734"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Moh3SoundEvent.cpp",
+  "original_file_index": 1427,
+  "local_externals": [
+    "s_vehSoundMan",
+    "s_soundEntries",
+    "s_soundEntries2",
+    "s_activeWhizBys"
+  ]
+}

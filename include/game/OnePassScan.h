@@ -7,6 +7,7 @@
 
 class OnePassScanTask : public CMemoryCard::ScanTask {
   public:
+    OnePassScanTask() : done(0) {}
     virtual ~OnePassScanTask();
     virtual void Execute(const char *, unsigned int);
     int done; // +0x04

@@ -12,7 +12,7 @@ class CUnplugged {
     void Init();
     enum ePrompt { PromptUnknown0 = 0 }; // Original tag from Display's symbol; values 1, 2 and 4 are observed.
     void Display(int, ePrompt);
-    unsigned char unknown_0[8];
+    int unknown_0, unknown_4;
 };
 class CUIObject {
   public:
@@ -54,6 +54,7 @@ class CPauseMenu : public CUIObject {
     void RestartLevel();
     void MPRestartLevel();
     void UnpauseGame();
+    void DoGameloop(const char *);
     virtual void ProcessUIEvent(unsigned int, unsigned int, FEObject *, FEPackage *);
     virtual void ProcessSoundEvent(unsigned int, unsigned int, FEObject *, FEPackage *);
     void PushSaveScreen();

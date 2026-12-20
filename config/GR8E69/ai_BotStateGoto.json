@@ -23,8 +23,56 @@
     },
     {
       "name": ".rodata",
+      "address": "0x8029d910",
+      "size": 40
+    },
+    {
+      "name": ".rodata.usingMMG",
+      "address": "0x8029d894",
+      "size": 12,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.mmgBusy",
+      "address": "0x8029d8fc",
+      "size": 20,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.followFailed",
       "address": "0x8029d87c",
-      "size": 188
+      "size": 24,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.campReached",
+      "address": "0x8029d8a0",
+      "size": 24,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.goalReached",
+      "address": "0x8029d8b8",
+      "size": 16,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.bulletHit",
+      "address": "0x8029d8c8",
+      "size": 16,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.heardSound",
+      "address": "0x8029d8d8",
+      "size": 20,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.enemySpotted",
+      "address": "0x8029d8ec",
+      "size": 16,
+      "target_name": ".rodata"
     }
   ],
   "functions": [

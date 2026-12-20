@@ -4,7 +4,7 @@ This AI-assisted reconstruction uses the GR8E69 Disc 1 revision 0 executable, it
 
 ## Verified functions
 
-The level and mesh batch adds 20 verified functions covering 4,976 code bytes. This includes the [collision database](cdb-setup.md) and [symbol search](../Loading.md#symbol-lookup-and-model-loading) previously measured as partials.
+The level and mesh batch adds 21 verified functions covering 5,540 code bytes. This includes the [collision database](cdb-setup.md) and [symbol search](../Loading.md#symbol-lookup-and-model-loading) previously measured as partials.
 
 | Functions | Code bytes |
 | --- | ---: |
@@ -19,14 +19,23 @@ The level and mesh batch adds 20 verified functions covering 4,976 code bytes. T
 | VariableMap::capacity and index | 24 |
 | BitField::GetBit and both GetMemoryImageSize overloads | 116 |
 | ModelShape_iterator constructor, TAR_iterator constructor and dereference | 136 |
+| Model::GetTARList | 564 |
 | Model::Variable::IsModifiable | 24 |
 | TLT_FindExtData::Reset | 28 |
 
 The bit field has a two-byte bit count followed by the packed bytes. Bit zero uses the low bit of the first byte. A shape iterator converts a variation number to a 96-byte stride. A TAR iterator applies that stride only to entries selected by the mask. The lookup helpers preserve the original assumption of valid indices and storage.
 
+The AI-assisted `GetTARList` reconstruction at `0x801d9e78` now matches.
+It scans to the null name by advancing over each packed record and rounding
+the variation mask size to whole words. A null or missing name leaves the
+empty return value. The related `SetTextures` comparison at `0x801d9a94`
+has four differing instruction bytes. Two pointer loads use the stack
+address directly instead of the equivalent iterator base. The original
+and native tests check null, missing, long and short names and variations.
+
 ## Remaining comparisons
 
-The [mesh initializer](static-mesh-init.md) and the [loader constructor and resolver](loader-resolution.md) have separate measurements. The remaining nine functions use the same guarded comparison workflow. Each row counts original executable bytes. Native sizes may differ.
+The [mesh initializer](static-mesh-init.md) and the [loader constructor and resolver](loader-resolution.md) have separate measurements. The remaining eight functions use the same guarded comparison workflow. Each row counts original executable bytes. Native sizes may differ.
 
 | Function | Target bytes | Native similarity |
 | --- | ---: | ---: |
@@ -35,8 +44,7 @@ The [mesh initializer](static-mesh-init.md) and the [loader constructor and reso
 | CCompartment::BuildSymbolLookup | 592 | 84.70% |
 | CCompartment::GetVariableFromSymbolLookup for void pointers | 688 | 77.86% |
 | Model::VariableTable::find_first | 144 | 75.50% |
-| Model::SetTextures | 996 | 89.89% |
-| Model::GetTARList | 564 | 91.38% |
+| Model::SetTextures | 996 | 99.95% |
 | CStaticMesh::RegisterAllTextures | 248 | 86.02% |
 | EAGL::PrintMessage | 212 | 66.92% |
 

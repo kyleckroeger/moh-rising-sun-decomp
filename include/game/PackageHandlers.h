@@ -10,8 +10,10 @@
 #include "FEngStrings.h"
 class ShellFactory {
   public:
+    ShellFactory();
     ~ShellFactory();
-    int Process();
+    int Startup();
+    void Process();
     PackageHandler *CreatePackageHandler(const char *);
     void DestroyPackageHandler(PackageHandler *);
 };

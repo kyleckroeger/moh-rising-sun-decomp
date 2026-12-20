@@ -5,8 +5,7 @@
 #include "Moh3SoundEvents.h"
 
 inline SoundEvent::SoundEvent() : emitter(0), listener(0), field_08(0), field_1c(0) {
-    int *p = field_10;
-    for (int i = 3; i != 0; --i) *p++ = 0;
+    for (int i = 0; i != 3; ++i) field_10[i] = 0;
     field_0c = 0.0f;
 }
 inline SoundAliasEvent::SoundAliasEvent() : SoundEvent(), alias(0) {}

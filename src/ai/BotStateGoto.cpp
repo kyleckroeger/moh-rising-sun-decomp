@@ -1,5 +1,19 @@
 // AI-assisted reconstruction from GR8E69. See docs/Behaviors.md.
 #include "AIBot.h"
+#include "BotStateMessages.h"
+
+static const char followFailed[] __attribute__((section(".rodata.followFailed"), aligned(4))) =
+    "Follow Teammate failed";
+static const char campReached[] __attribute__((section(".rodata.campReached"), aligned(4))) =
+    "Reached camping spot";
+static const char goalReached[] __attribute__((section(".rodata.goalReached"), aligned(4))) =
+    "Reached Goal";
+static const char bulletHit[] __attribute__((section(".rodata.bulletHit"), aligned(4))) =
+    "Hit by Bullet";
+static const char heardSound[] __attribute__((section(".rodata.heardSound"), aligned(4))) =
+    "Chase- Heard Sound";
+static const char enemySpotted[] __attribute__((section(".rodata.enemySpotted"), aligned(4))) =
+    "Enemy Spotted";
 
 extern int g_bTeamDM;
 extern float LookToSoundTime;
@@ -33,7 +47,7 @@ int CBotObject::BS_Goto() {
     if (objectiveType == 8 && --thinkCountdown <= 0 && !aiObject->areaPathFinding.walkPending) {
         thinkCountdown = 90;
         if (!CalcAStarPath(GetFollowTeammatePos(), 0)) {
-            ChangeState(BotStateGoto, "Follow Teammate failed");
+            ChangeState(BotStateGoto, (char *)followFailed);
             return 0;
         }
     }
@@ -43,31 +57,31 @@ int CBotObject::BS_Goto() {
         else
             mmgIndex = -1;
         if (objectiveType == 5)
-            ChangeState(BotStateUseMMG, "Using MMG");
+            ChangeState(BotStateUseMMG, (char *)usingMMG);
         else if (objectiveType == 3)
-            ChangeState(BotStateCamp, "Reached camping spot");
+            ChangeState(BotStateCamp, (char *)campReached);
         else
-            ChangeState(BotStateGoto, "Reached Goal");
+            ChangeState(BotStateGoto, (char *)goalReached);
         s_bRepeatingLastAStar = 0;
         return 0;
     }
     if (s_bRepeatingLastAStar)
         return 1;
     if (eventCount) {
-        ChangeState(BotStateCombat, "Hit by Bullet");
+        ChangeState(BotStateCombat, (char *)bulletHit);
         return 0;
     }
     if (eventIndex && fireBlockState == BotStateChase && enemyInView) {
         enemyInView->position = soundPosition;
-        ChangeState(BotStateChase, "Chase- Heard Sound");
+        ChangeState(BotStateChase, (char *)heardSound);
         return 0;
     }
     if (EnemyInView()) {
-        ChangeState(BotStateCombat, "Enemy Spotted");
+        ChangeState(BotStateCombat, (char *)enemySpotted);
         return 0;
     }
     if (objectiveType == 5 && g_BotMan.GetMMG(mmgIndex)->IsInUse()) {
-        ChangeState(BotStateGoto, "Target MMG in use");
+        ChangeState(BotStateGoto, (char *)mmgBusy);
         return 0;
     }
     if (objectiveType == 3 && g_BotMan.CampingPointInUseByTeammate(this, currentCampingPoint)) {

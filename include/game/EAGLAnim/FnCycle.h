@@ -6,6 +6,7 @@
 namespace EAGLAnim {
 class FnCycle : public FnAnim {
   public:
+    FnCycle();
     virtual ~FnCycle();
     static void operator delete(void *, unsigned int);
     virtual void Eval(float, float, float *);

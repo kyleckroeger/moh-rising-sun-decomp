@@ -63,6 +63,49 @@ Without a save point it clears each saved compartment ID and restores the
 four entries of `g_idSet` to their indices. With a save point both operations
 are skipped. Scoped allocation labels restore the previous DWI label on exit.
 
+## Frame update, drawing and level transitions
+
+`LoadLevelSettings` reads resource type 27. With no saved checkpoint, entry 101
+supplies the initial compartment IDs. More than one ID causes four slots to be
+cleared first. Entries 5 and 6 supply camera clip distances. The location and
+time strings use table bases 226 and 238, with a zero-based mission and level
+index and a fallback index of 11. The meaning of the eight bits taken from
+entry 70 remains unknown.
+
+The scene fog retains full RGBA bytes while the render context takes half of
+each channel. The first default light receives a vector whose default
+constructor sets only W. The callee reads XYZ, so the initial direction is
+indeterminate. Slots 1 through 3 read XYZ from the level and normalize nonzero
+vectors. The tests check those directions and leave the first unspecified.
+
+`UpdateCameras` combines each player's camera transform with the scene-node
+matrix. With two players, projection depends on co-op fullscreen, the setup
+word at +0x32074 and the first viewport's dimensions. The frame update
+preserves the pre-slow-motion delta for subtitles. A screenshot can zero the
+delta before this copy. The multiplayer timer, sound servicing and subtitle
+update lie on different sides of the pause and simulation checks.
+
+`Gameloop_Draw` brackets world rendering with fog enable and disable calls.
+Viewport assignment copies the rectangle, dimensions, view number, matrix
+and two trailing words. The seven multiplayer slots have a 112-byte stride.
+Two players select slots 0 and 1. The four smaller views start at slot 2,
+and slot 6 supplies the full view. With three players the last HUD pass uses
+the spare view to draw player zero's frag count. The final draw pass uses the
+local identity matrix at `0x803e6b60` and its guard at `0x803e6ba0`. The
+matrix, guard and other external storage stay in the original context.
+
+`LevelPlayer.h` is a bounded view of the Phase07 allocation. Camera and HUD
+offsets agree with the separate gameplay views. Padding after the HUD and
+the words cleared during restart do not establish complete member types.
+`Gameloop_Restart` reinitializes existing players and waits for both streaming
+and one-shot audio. A multiplayer restart request skips the end screen in
+`Gameloop_Level_Epilogue`. Its movie suffix shares the intro player's literal.
+
+`tests/test_game_loop.py` compares original and rebuilt PowerPC routines
+using synthetic resources and stubbed callees. The checks cover clip and
+fog values, camera projections, frame timing, HUD and scene dispatch, score
+timers, restart and outro paths. They do not exercise a running game or GPU.
+
 ## Movie comparisons
 
 [`PlayDemoMovie_Update`](../src/game/mainloop_demo_update.cpp) now links all
@@ -130,3 +173,21 @@ names and complete class declarations are unknown.
 `tests/test_moh_boot.py` exercises original and rebuilt PowerPC bodies
 with isolated state and stubbed callees. This checks call order and
 branch effects without a real drive, reset, controller or display.
+
+## Open comparisons
+
+The guarded `moh_main` comparison follows the GameCube executable's entry,
+checkpoint, restart, disc-switch and handoff paths. The loader validity check
+compares the stored word to one. The byte at profile +0x32020 supplies the
+multiplayer time limit, scaled by 3596.4. The scan object is constructed and
+destroyed around the cold-start branch even though no scan is issued here.
+The card allocator at `0x801a5894` fills the caller's result slot and returns
+its address. The scoped handle shares the ownership rules used by
+`RestartGame`. Its allocation constructor models that observed ABI. The
+128-byte read of `opening.bnr` precedes shutdown.
+
+Register assignment, address reuse and instruction scheduling in `main` remain
+open. The `mainloop_azimuth` comparison shares the listener rotation with
+`GetAzimuthAndDistance`. The instructions loading the turn scale near
+`atan2f` still differ. Neither comparison replaces the corresponding code in
+the verified image. The current measurements are in the progress snapshot.

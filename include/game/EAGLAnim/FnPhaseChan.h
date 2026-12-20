@@ -6,6 +6,7 @@
 namespace EAGLAnim {
 class FnPhaseChan : public FnAnimMemoryMap {
   public:
+    FnPhaseChan();
 #include "AnimAllocation.h"
     virtual void Eval(float, float, float *);
     virtual const PhaseChan *GetPhaseChan();

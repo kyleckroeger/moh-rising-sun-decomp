@@ -882,7 +882,16 @@ need `ISceneNode`'s members), `Init`, `AcquireDecal`, `InitDecalFromCollision` a
 
 `CCharacterShadow::InitProjector` creates the `npcshadow` projector once and clears its word at `+592`; on failure it
 clears the fields at `+16` and `+32`. `SetShadowCaster` stores the object and looks up its `JO_hip_L` and `JO_hip_R` joints.
-`AttachProjector` and `Draw` are not reconstructed.
+The AI-assisted `InitData` and `AttachProjector` fragments match at
+`0x800677a4` and `0x800679e8`. The first caches resource 25 field 30.
+Resource 27 field 60 enables an override from fields 61 through 68.
+The defaults and image pointer occupy 32 bytes of initialized data at
+`0x802c1c58`. The second averages the two hip positions in local space
+only when both indices are strictly positive. It transforms that point to
+world space or takes the caster position directly, adds three to Z and
+points the projector down. Its five constants begin at `0x8029a160`.
+`tests/test_animation_materials.py` covers cached data, overrides and both
+position paths with stubbed resource and scene calls. `Draw` remains open.
 
 ## GameCube screen
 
@@ -980,3 +989,50 @@ literal at `0x802b6098`, directly after its two conversion factors.
 `tests/test_sprite_loading.py` checks original and native vertex payloads,
 buffer boundaries, signed dimensions, video modes and frame wrap with stubbed
 draw calls. This does not test hardware rendering.
+
+## Material animation and partition visibility
+
+These AI-assisted reconstructions use the established native profiles and
+are guarded by `DECOMP_COMPARE`. Similarities are objdiff measurements of
+isolated builds against GR8E69 Disc 1. The retained constants are checked
+separately. None of these comparisons earns matching-code credit.
+
+| Function | Address | Original bytes | Similarity |
+| --- | --- | ---: | ---: |
+| MaterialAnim::Update | `0x8006c3cc` | 2,040 | 99.55% |
+| CCompartment::HideNodes | `0x80070c24` | 300 | 99.73% |
+| CCompartment::CullTreeNodes | `0x80070d50` | 1,596 | 69.86% |
+| CCompartment::DrawCompartment | `0x80071b84` | 264 | 93.71% |
+| CVolFrustum::Set | `0x8013f000` | 964 | 97.93% |
+
+`MaterialAnim` reads a rate, mode, reverse flag, floating-point frame and
+a vector of matrix pointers at +20. The count at +36 governs 28-byte keys
+starting at +40. Mode 1 wraps to frame zero. Mode 2 clamps and reverses at
+the endpoints. Mode 3 uses the first key. The code interpolates UV offsets,
+two scale values and three angles, then applies the centered transform to
+every bound matrix. Three stack addresses still move relative to nearby
+loads. The local GCC 2.95 `bad_alloc::what` body supplies the native string
+at the start of the 40-byte constant range at `0x8029a778`. The other
+container profiles keep their existing declarations. See [STLport](STLport.md)
+and the [container notice](../src/stlport/CONTAINERS_NOTICE).
+
+The branch and leaf storage follow the serialized GR8E69 partition records.
+The traversal uses the [CC0 Frontline compartment reference](research/frontline-mid.md)
+and the packed bounds already used by `IsVisible`. A ten-plane mask carries
+only intersections into each child. Light positions are tested against the
+oriented bounds and at most four indices go to each eligible leaf record.
+Bit 0x800 remembers visibility. The draw callback searches four cache slots
+with a 544-byte stride and copies active 32-byte light entries before drawing.
+The hiding loop differs in commuted address operands. Register allocation,
+float temporaries and control flow differ more broadly in the culling pass.
+The cache lookup still differs in its induction variables.
+
+`CVolFrustum::Set` stores the projection dimensions and clip distances at
++276 through +288 and constructs six planes. It intersects the far plane
+with a ray along the cross product of side normals to derive a bounding
+radius. Its generated frame and register assignments still differ.
+
+`test_animation_materials.py`, `test_partition_visibility.py` and
+`test_volume_bounds.py` compare original and rebuilt PowerPC execution on
+controlled inputs. They use stubbed matrix, light, intersection and drawing
+callees. They do not validate a rendered frame.

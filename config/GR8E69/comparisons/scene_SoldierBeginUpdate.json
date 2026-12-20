@@ -1,0 +1,65 @@
+{
+  "id": "compare_scene_SoldierBeginUpdate",
+  "source": "src/scene/SoldierBeginUpdate.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800bd864",
+      "size": 1336
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029fab8",
+      "size": 76
+    },
+    {
+      "name": ".data",
+      "address": "0x802c2638",
+      "size": 12
+    },
+    {
+      "name": ".bss",
+      "address": "0x80306c04",
+      "size": 128,
+      "type": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "BeginUpdate__14CSoldierObjectf",
+      "address": "0x800bd864",
+      "size": 1336,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "SetAttached__11CAnimObjectb": "0x800a54cc",
+    "BeginUpdate__11CAnimObjectf": "0x800a43e4",
+    "Update__16CCharacterShadowf": "0x80068108",
+    "Update__7CWeaponfb": "0x8014bc54",
+    "Update__18CObjectFadeManagerf": "0x8006c2d8",
+    "AreFading__18CObjectFadeManager": "0x8006c26c",
+    "_14CSoldierObject.m_partitionLipsynch": "0x80306ce4",
+    "Disable__Q34EALA9Character13ChoreographerPQ44EALA9Character8Skeleton9Partition": "0x80080e48",
+    "SetState__Q34EALA9Character13ChoreographerPCcPQ24EALA4TaskfPCQ44EALA9Character8Skeleton9Partition": "0x8008055c",
+    "Enable__Q34EALA9Character13ChoreographerPQ44EALA9Character8Skeleton9Partition": "0x80080d1c",
+    "g_scene": "0x803e6d90",
+    "GetPlayer__C6CScenei": "0x8014ac08",
+    "MathFunGetPanAngleDiffNoRoll__FP8CVector3N20": "0x801337b0",
+    "g_bHulkArms": "0x802c2634",
+    "g_cheats": "0x802f98e4",
+    "FindJoint__CQ34EALA9Character8SkeletonPCc": "0x800826a4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Soldier_object.cpp",
+  "original_file_index": 875,
+  "comparison_functions": [
+    "BeginUpdate__14CSoldierObjectf"
+  ],
+  "context_units": [],
+  "profile_from": "scene_SoldierShouldDrawFlag.json",
+  "evidence": "docs/SceneObjects.md#scene-motion-and-impact-response"
+}

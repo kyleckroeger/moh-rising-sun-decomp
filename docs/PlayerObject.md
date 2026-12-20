@@ -150,3 +150,21 @@ world volume; on a hit it stops the player, sets bit 30 and reruns `AttemptUpdat
 it updates the embedded camera from the camera matrix and the transform, the aim adjuster and the
 current weapon's transforms and muzzle flash, and points the thrown weapon along the camera. Then it
 records the position and the capsule's end height.
+
+## Animated player inputs and attachments
+
+Three AI-assisted `CAnimatedPlayer` fragments now match GR8E69. `CleanUp`
+at `0x800d3c18` frees the two animated volumes followed by the two boxes,
+removes weapons, and releases the head attachment only for a valid active
+slot without the keep flag. `GetValue` at `0x800d52c8` compares MoveType
+and WeaponType case-sensitively. PostureType, TurnDir, Pitch and Yaw use
+case-insensitive comparisons. Heading wrap is a single adjustment by one
+turn. The two angular inputs are negated, clamped and scaled.
+
+`GetAimTarget` at `0x800d5548` advances ten units along the view front.
+In multiplayer, player flag 0x8000 selects the rotated basis built from
+the three angles at +3628, +3616 and +3612. Both paths add the position
+at +4560. The inferred view begins at +4512. The three fragments retain
+their original string and scalar ranges. `tests/test_animation_materials.py`
+checks the input dispatch, release ordering, attachment guards and both
+aim paths against the original PowerPC code with external calls stubbed.

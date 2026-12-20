@@ -1,32 +1,10 @@
 // AI-assisted reconstruction from GR8E69 Moh3.cpp. See docs/GameLoop.md.
 #include "GameSettings.h"
 #include "MohLoader.h"
-#include "MemoryCard.h"
+#include "BootCardHandle.h"
 #include <dolphin/dvd.h>
 #include <string.h>
 
-// Scoped view of the single reference around g_hMemoryCard.
-// EALA::Resource::unknown00 is decremented to decide whether to delete.
-struct CardHandle {
-    CMemoryCard *card;
-    CardHandle() : card(0) {}
-    ~CardHandle() {
-        CMemoryCard *old = card;
-        if (old && --old->unknown00 == 0)
-            delete old;
-    }
-    void operator=(const CardHandle &other) {
-        CMemoryCard *old = card;
-        if (old != other.card) {
-            card = other.card;
-            if (card)
-                ++card->unknown00;
-            if (old && --old->unknown00 == 0)
-                delete old;
-        }
-    }
-};
-extern CardHandle g_hMemoryCard;
 extern const char *ELF_STUB_NAME;
 void BuildLoadingScreenFileName(char *, int, bool, bool, bool, int, int, int);
 extern "C" void VMQuit();

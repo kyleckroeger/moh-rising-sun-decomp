@@ -13,6 +13,7 @@ struct CFog {
     unsigned char unknown54[4];
     float end;
     void SetW();
+    void Enable(bool); // Inferred inline forwarding to the current render context.
 };
 
 extern CFog g_fog;

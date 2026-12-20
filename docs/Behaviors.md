@@ -618,3 +618,25 @@ the count, are verified separately.
 original and native PowerPC runs with stubbed visibility, paths and trigger
 lookups. It covers the probe heights, missing neighbors, occupied cover,
 jump distance cutoff and mirrored strafe attempt. These are isolated checks.
+
+## Bot combat dispatch
+
+The AI-assisted reconstruction of `CBotObject::BS_Combat` at `0x8009376c`
+covers 2,648 bytes from the BotState.cpp file record. The first dispatch
+can change combat mode before the second acts on it. A close enemy can force
+a strafe, and an expired cover timer can trigger a chase. When a bot reaches
+cover, a signed byte of one at cover +0x60 forces crouching and skips the
+random check. Other values use the character skill at +0x38. The character
+skill at +0x30 affects the final grenade decision.
+
+The movement and combat handlers both use the two machine gun messages in
+`BotStateMessages.h`. Named, aligned sections identify each complete string
+in the movement handler's existing pool. The retreat and camp handlers own
+the other two shared messages. The local damage distance, chase delay and
+grenade chance symbols keep their original storage. They contribute no code
+bytes.
+
+`test_combat_dispatch` in [the bot combat tests](../tests/test_bot_combat.py)
+compares thirteen isolated scenarios against the original. Checks include
+cover selection, movement, waiting, peeking, the occupied gun path, and
+state changes. Scene, clock, random, path and attack calls are stubbed.

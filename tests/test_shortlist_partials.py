@@ -16,6 +16,7 @@ BASE = ROOT / "build/comparisons"
 PROMOTED = {
     "loading_SymbolPoolSearch": "loading_SymbolPoolSearch",
     "script_set_expression": "script_set_expression",
+    "script_alias_looping": "script_alias_playback",
     "scene_static_init": "scene_StaticObjectInit",
     "scene_static_anim_attempt": "scene_StaticObjectMotionAttempt",
     "scene_tank_add_weapon": "scene_TankObjectAddWeapon",

@@ -124,3 +124,60 @@ the cover point initializer. A local declaration binds the same symbol
 without changing the C library header. The paired PowerPC test checks
 the skipped priority and teardown paths, constructor order, clearing
 and all four texture-coordinate pairs.
+
+## Main loop camera and viewports
+
+The `g_frameDel` entry at `0x8016ca78` and its constructor-table slot at
+`0x80295ac4` are linked. The local initializer at `0x8016c710` remains a
+comparison. Its instruction scheduling and register choices differ. It
+constructs the animation, bullet and weapon factories, then the scene,
+camera, primary viewport and seven multiplayer views. The primary view is
+640 by 448. Each multiplayer view starts at zero size. All eight initialize
+the words at +0x60 and +0x64 to zero and one respectively.
+
+The reconstruction reuses the [camera initialization](Camera.md) from
+the player and screen work. The PowerPC test compares the resulting
+camera and viewport storage with the original using stubbed factory,
+scene and matrix calls. The view dimensions come from this initializer
+and may change during a level.
+
+## Card tasks, sound events and save slots
+
+Three more AI-assisted startup pairs use the same local-file convention, each
+verified with its four-byte constructor-table slot.
+
+| Original file and index | Initializer | Wrapper | Code bytes | Constructor slot |
+| --- | --- | --- | ---: | --- |
+| `gc_interface.cpp` 2916 | `0x8020e0ac` | `0x8020ea60` | 2,452 | `0x80295bb8` |
+| `Moh3SoundEvent.cpp` 1427 | `0x80166e54` | `0x80167984` | 2,200 | `0x80295ab8` |
+| `handlerSaveSlotBase.cpp` 1924 | `0x8019a82c` | `0x8019aa30` | 544 | `0x80295adc` |
+
+The [GameCube interface](../src/startup/startup_gc_interface.cpp) follows the
+existing [card profile](Memory.md). It initializes the small-data default card,
+block calculator, timer, manager, find result, 23 task objects and final message.
+The [startup view](../include/game/RealmcStartup.h) names task storage after the
+symbols in the target. It distinguishes tasks by their card operations, IDs and
+initialized tails. The field names and shared constructor shapes are inferred.
+The compiler emits the table changes as each base or derived constructor runs.
+Destruction reinstalls the two message tables and the calculator's base table.
+
+The [sound initializer](../src/startup/startup_Moh3SoundEvent.cpp) constructs
+the vocal manager, reserves 64 vehicle events, constructs both sound-entry
+pools, sets up the script, weapon, ambience and vehicle lists and clears 32
+pairs of vocal words. It shares the 28-byte allocator label with
+`moh_init_script`. Its eight-byte event default pool starts at `0x802ab6f0`.
+The two common inline sound-event constructors now clear the three parameter
+words with a forward index. All previously exact parameter constructors and
+the whiz-by initializer were rechecked. The vocal pair members' roles and the
+old ambience list's element meaning are provisional.
+
+The [save-slot initializer](../src/startup/startup_handlerSaveSlotBase.cpp)
+hashes 18 labels from the 156-byte pool at `0x802b52f8`. Five individual
+hashes are stored for each slot family. Each index array contains just
+the first four, excluding `Slot4` and `DMSlot4`. The remaining eight labels
+cover slot metadata, button input and package push.
+
+[Isolated checks](../tests/test_static_initialization.py) exercise the new
+priority guards, manager/task links, list sentinels, vehicle pool allocation
+and slot hash indices.
+The tests stub event copies, external constructors and allocation.

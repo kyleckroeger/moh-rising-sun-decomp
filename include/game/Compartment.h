@@ -24,6 +24,10 @@ class CCompartment : public ISceneNode {
     void Init(int, char *, CPTHeader *, CDB *, CRtcFile *);
     void Init(CRtcFile *);
     void InitInstances(CRtcFile *);
+    void HideNodes(PartitionNode *);
+    void CullTreeNodes(PartitionNode *, unsigned int, unsigned int);
+    static void DrawCompartment(CDrawContext &, void **);
+    static struct CompartmentLights *ms_pLights;
     void InitGeomExt(PartitionNode *);
     void InitGeomExt(PartitionNode *, int, EAGL::Model *, int &);
     void BuildSymbolLookup();

@@ -1,0 +1,56 @@
+{
+  "id": "script_sound_from_trigger",
+  "source": "src/script/sound_from_trigger.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801072f4",
+      "size": 524
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a5b14",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "PlaySoundFromTriggerOrObject2__FP13TriggerObjectP8BSObjectPvUiiR8CVector3b",
+      "address": "0x801072f4",
+      "size": 524,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__21ScriptSoundAliasEvent": "0x8016026c",
+    "__27ScriptDialogSoundAliasEvent": "0x80161774",
+    "SetSceneNode__21SceneNodeSoundEmitterP10ISceneNode": "0x80167b90",
+    "GetPosition__C13TriggerObjectR8CVector3": "0x80122c4c",
+    "SetPosition__20PositionSoundEmitterRC8CVector3": "0x801680d4",
+    "_._9IObserver": "0x8014ad64",
+    "_vt.20PositionSoundEmitter": "0x802eada8",
+    "_vt.9IObserver": "0x802e9aa0",
+    "_vt.21SceneNodeSoundEmitter": "0x802eadf0",
+    "_vt.t7WeakPtr2Z10ISceneNodei8": "0x802e48b0",
+    "_vt.10SoundEvent": "0x802e4ce8",
+    "_vt.12SoundEmitter": "0x802e4ca0"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "bsbifunc.cpp",
+  "original_file_index": 1146
+}

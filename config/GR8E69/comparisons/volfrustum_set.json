@@ -1,0 +1,41 @@
+{
+  "id": "compare_volfrustum_set",
+  "source": "src/camera/volfrustum_set.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8013f000",
+      "size": 964
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a82d4",
+      "size": 20
+    }
+  ],
+  "functions": [
+    {
+      "name": "Set__11CVolFrustumffff",
+      "address": "0x8013f000",
+      "size": 964,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "sqrtf": "0x80270538",
+    "FindIntersection__FRC6CPlaneRC6CLine3R8CVector3": "0x8013ec8c",
+    "Distance__C8CVector3RC8CVector3": "0x8007bcd4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "frustum.cpp",
+  "original_file_index": 1327,
+  "comparison_functions": [
+    "Set__11CVolFrustumffff"
+  ],
+  "context_units": [],
+  "evidence": "docs/Rendering.md",
+  "profile_from": "volfrustum_transform.json"
+}

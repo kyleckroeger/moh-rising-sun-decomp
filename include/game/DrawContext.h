@@ -26,6 +26,8 @@ public:
     float screenLowX, screenLowY;   // +0x104, projected bounds from volume visibility
     float screenHighX, screenHighY; // +0x10c
     unsigned char unknown114[548 - 276];
+    void SetCamera(CCamera &);
+    void SetViewport(class CViewport &);
     void AddCommand(ERenderBins bin, const DrawCommand &command);
     bool GetFogValue(float distance, float &value);
     void InitCommands();

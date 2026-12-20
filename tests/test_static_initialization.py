@@ -101,6 +101,40 @@ class StaticInitialization(unittest.TestCase):
             run.call(INIT, 1, 65535)
             self.assertEqual(run.u.mem_read(fog, 72), expected)
 
+    def test_mainloop_entry_and_viewports(self):
+        r, entry, symbols = self.instance("mainloopEntry")
+        init = symbols[INIT]
+        r.callback(init, lambda: r.tracecall("init", r.rr(3), r.rr(4)))
+        r.call(entry)
+        self.assertEqual(r.trace, [("init", 1, 65535)])
+        binary = native("startup_mainloop")
+        if not (binary / "compiled.elf").exists():
+            self.skipTest("Build the main loop initializer comparison first")
+        calls = ["__18CAnimObjectFactory", "__14CBulletFactory", "__14CWeaponFactory",
+                 "__6CScene", "GetSlot__7CMatrixUi"]
+        camera, primary, multi = [ppc.symbols[n]["address"] for n in
+                                  ("g_camera", "g_viewport", "g_mpViewports")]
+        size = multi + 7 * 112 - camera
+        snapshots = []
+        for run in (Run(), Run(binary)):
+            run.entries[INIT] = {"address": init}
+            run.u.mem_write(camera, bytes([0xA5]) * size)
+            run.wr(ppc.symbols["_7CMatrix.s_ClassInit"]["address"], 1)
+            for name in calls:
+                trace(run, name, 1)
+            run.call(INIT, 0, 65535)
+            run.call(INIT, 1, 65534)
+            self.assertFalse(run.trace)
+            run.call(INIT, 1, 65535)
+            self.assertEqual([e[0] for e in run.trace], calls + [calls[-1]])
+            self.assertEqual(run.rf(primary, 6), (0, 0, 640, 448, 640, 448))
+            for i in range(7):
+                view = multi + i * 112
+                self.assertEqual(run.rf(view, 6), (0,) * 6)
+                self.assertEqual((run.rd(view + 96), run.rd(view + 100)), (0, 1))
+            snapshots.append((run.trace, run.u.mem_read(camera, size)))
+        self.assertEqual(*snapshots)
+
     def test_pool_mode_priority_name_and_size(self):
         r, entry, symbols = self.instance("LinearBlend")
         constructor = "__Q34EALA9Character13PoolAllocatorPCcUi"
@@ -259,3 +293,96 @@ class StaticInitialization(unittest.TestCase):
         pool = symbols["s_AStarSearchNodePoolInit"]
         self.assertEqual(r.trace, [(node, start + 64 * i) for i in range(1228)] + [(link, pool)])
         self.assertEqual((r.rd(pool), r.rd(pool + 4)), (start, 1228))
+
+    def test_card_task_startup(self):
+        binary = native("startup_gc_interface")
+        if not (binary / "compiled.elf").exists():
+            self.skipTest("Build startup_gc_interface first")
+        r = Run(binary)
+        r.rw(13, ppc.symbols["_SDA_BASE_"]["address"])
+        symbols = addresses(manifest("gc_interface"))
+        tasks = "_Q26Realmc11GCInterface.mTask"
+        manager = symbols[tasks + "Manager"]
+        card = symbols["_6Realmc.gDefaultCardID"]
+        r.wr(card, 0xFFFFFFFF)
+        r.wr(manager, 0xFFFFFFFF)
+        for name in symbols:
+            if name.startswith(("Clear__", "__Q26Realmc18BlockCalculatorImp")):
+                trace(r, name, 1)
+        init = "Init__Q26Realmc6GcTaskb"
+        trace(r, init, 2)
+        r.at("memset", lambda: r.u.mem_write(r.rr(3), bytes(r.rr(5))))
+        r.call(INIT, 1, 0)
+        self.assertEqual((r.rd(card), r.trace), (0xFFFFFFFF, []))
+        r.call(INIT, 1, 65535)
+        self.assertEqual((r.rd(card), r.rd(manager)), (0, 0))
+        self.assertEqual(r.rd(manager + 76), symbols["_vt.Q26Realmc11TaskManager"])
+        task_ids = [1, 2, 3, 5, 4, 6, 7, 10, 11, 12, 13, 16, 17, 20, 21, 19, 22, 18, 23, 25, 8, 9, 29]
+        calls = [call for call in r.trace if call[0] == init]
+        self.assertEqual([r.rd(task + 4) for _, task, _ in calls], task_ids)
+        for _, task, flag in calls:
+            self.assertEqual((r.rd(task), r.rd(task + 20), flag), (manager, 0, 0))
+        r.call(INIT, 0, 65535)
+        self.assertEqual(r.rd(symbols["_Q26Realmc11GCInterface.mBlockCalculator"]),
+                         symbols["_vt.Q26Realmc15BlockCalculator"])
+        self.assertEqual(r.rd(symbols[tasks + "Msg"] + 144), symbols["_vt.Q26Realmc9GCMessage"])
+
+    def test_sound_event_lists(self):
+        binary = native("startup_Moh3SoundEvent")
+        if not (binary / "compiled.elf").exists():
+            self.skipTest("Build startup_Moh3SoundEvent first")
+        r = Run(binary)
+        symbols = addresses(manifest("Moh3SoundEvent"))
+        for name in symbols:
+            if name.startswith(("__", "_._", "DWI_free")):
+                trace(r, name, 1)
+        pool = 0x10100000
+
+        def allocate():
+            self.assertEqual(r.text(r.rr(3)), "source/tl/dwi_memory.h:56")
+            self.assertEqual((r.rr(4), r.rr(5), r.rr(6)), (64 * 140, 16, 1024))
+            return pool
+
+        r.at("DWI_allocalign", allocate)
+        vocals = symbols["_18AiVocalsSoundEvent.s_dataTable"]
+        r.u.mem_write(vocals, b"\xff" * 256)
+        r.call(INIT, 0, 65535)
+        r.call(INIT, 1, 65534)
+        self.assertEqual(r.trace, [])
+        r.call(INIT, 1, 65535)
+        self.assertEqual(r.trace[0], ("__11NPCVocalMan", symbols["g_npcVocalMan"]))
+        self.assertEqual(r.u.mem_read(vocals, 256), bytes(256))
+        vehicles = symbols["s_vehSoundMan"]
+        self.assertEqual((r.rd(vehicles + 4), r.rd(vehicles + 8), r.rd(vehicles + 12)),
+                         (64, pool, pool))
+        self.assertEqual((r.rd(pool + 4), r.rd(pool + 63 * 140 + 4)), (pool + 140, 0))
+        self.assertEqual(r.rd(vehicles + 160), 1)
+        for name, obj in symbols.items():
+            if name.endswith((".s_entries", ".s_oldSoundEntries", "ActiveGunshots",
+                              ".s_activeProjImpacts", ".s_ActiveAmbiences", "s_activeWhizBys", "s_vehSoundMan")):
+                self.assertEqual((r.rd(obj), r.rd(obj + 16), r.rd(obj + 20)), (0, obj + 16, obj + 16))
+
+    def test_save_slot_hashes(self):
+        unit = manifest("handlerSaveSlotBase")
+        binary = native(unit["id"])
+        if not (binary / "compiled.elf").exists():
+            self.skipTest("Build the linked units first")
+        r = Run(binary)
+        symbols = addresses(unit)
+        labels = []
+
+        def hash_label():
+            labels.append(r.text(r.rr(3)))
+            return len(labels)
+
+        r.at("FEHashUpper__FPCc", hash_label)
+        r.call(INIT, 0, 65535)
+        r.call(INIT, 1, 65534)
+        self.assertEqual(labels, [])
+        r.call(INIT, 1, 65535)
+        self.assertEqual(labels, [f"{prefix}Slot{i}" for prefix in ("", "DM") for i in range(5)] +
+                         ["ID", "Level", "Savepoint", "Date", "Button_Pressed", "Pad_Up", "Pad_Down", "OnPush"])
+        for i, label in enumerate(labels, 1):
+            self.assertEqual(r.rd(symbols[label.upper()]), i)
+        for table, first in [("hSlots", 1), ("hDMSlots", 6)]:
+            self.assertEqual([r.rd(symbols[table] + i * 4) for i in range(4)], list(range(first, first + 4)))

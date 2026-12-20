@@ -233,8 +233,8 @@ above an owner it then follows each update. Its table is original; field names a
 `CCheckedMatrix` in `HearingVolume.h` is a project name: the original `CMatrix` default constructor
 checks that the class is initialized, which the shared header writes out at each local, and a
 member needs the check to run in member order. The [destructor](research/frontline-review.md) and
-[`PlayBulletWhizBys`](research/frontline-mid.md) now verify. `HandleBulletCollision`
-remains original context.
+[`PlayBulletWhizBys`](research/frontline-mid.md) now verify. The
+[bullet response](#scene-motion-and-impact-response) also matches.
 
 ## Soldier fire and equipment
 
@@ -405,7 +405,6 @@ or exercise an in-game level transition.
 These still differ, with instruction differences in brackets; drafts are kept outside the
 tree and a later reader should expect them to be close rather than solved.
 
-- `CStaticObject::CalculateMovementTime` (27): register allocation of the three times.
 - `CStaticObject::AnimUpdate`: one missing `fmr`, which shifts the rest; the period and its
   conversion share a register in this build.
 - `CAnimObject::DetectGround` and `Yaw`: a local's address stays in a saved
@@ -428,7 +427,7 @@ tree and a later reader should expect them to be close rather than solved.
 The script-motion bits in `CStaticObject` are tested through inline accessors that each return
 one bit; without them `||` merges the tests into one mask. The accessor names are descriptive.
 
-All 19 accepted `hierobject.cpp` fragments share the `-ffast-math` profile.
+The accepted `hierobject.cpp` fragments share the `-ffast-math` profile.
 `SwapOut` needs it: the zero product on the box centre's x disappears while its
 square-root call stays. Applying the profile to the whole file group preserves
 all accepted bytes; it is a working reconstruction profile, not proof of the
@@ -546,3 +545,70 @@ equal group and 189 otherwise. An unknown ID returns minus one, even
 when paired with the third group. [`test_scene_response.py`](../tests/test_scene_response.py)
 checks all 64 pairs of the seven listed IDs and one unknown ID against
 the original and the ProDG 3.8.1 output.
+
+## Scene motion and impact response
+
+The GR8E69 path callbacks, static motion and collision methods, hierarchy
+motion reader, soldier muzzle flash and two bullet callbacks below match
+the original code and their emitted data. The names of the local helpers
+and fields are descriptive. See the [Frontline comparison](research/frontline-gameplay.md)
+for the related game’s collision and motion code.
+
+- The two `CAnimObject` callbacks at `0x800a2b80` consume the pending target
+  even when an earlier turn suppresses movement. Both wrap the angle before
+  limiting the turn to one revolution per time unit. The facing variant
+  adjusts the current yaw for backwards and sideways movement.
+- `CStaticObject::CalculateMovementTime` at `0x800a900c` uses signed axis
+  times. A zero divisor or zero distance yields zero for that axis. The
+  next nonzero axis can replace a negative time. `RotateFromScript`
+  reverses both input vectors, saves the event and duration, builds a
+  rotation delta and records the current position.
+- `CStaticObject::OnCollision` calls the damage helper first. Path motion
+  rolls back unless the other object is a bullet. Script motion compares
+  the player-to-contact vector with the contact displacement through the
+  previous pose. On the static, hierarchy and world paths, event 171
+  precedes one event 142 for each contact with absolute normal Z below
+  0.642.
+- `CHierObject::ModifyMotionData` at `0x800d2b5c` takes frames after a
+  16-byte header. The distance calculation uses the last frame for
+  counts through eight and frame index nine above that. This preserves
+  the original indexing even for a count of nine. Its constant pool
+  shares the final word of the 24-byte range starting at `0x802a1620`
+  with the damage lookup. `HierObjectDamage.cpp` now includes both
+  methods and the intervening registration method. The five adjacent
+  save and query methods still verify in `HierObjectSave.cpp`.
+- `CSoldierObject::DrawMuzzleFlash` at `0x800bd4e0` composes the attach
+  slot and emitter matrices on foot. The mounted path searches for
+  node `0xe6e804d5` and still draws when the status query returns zero.
+- `CHearingVolume::HandleBulletCollision` normally calls the owner,
+  sets an exclusion pair and lets the projectile penetrate. With the
+  cheat word at `+0x14` set it attempts to place a spark instead and
+  still calls the owner. The static right vector and its initialization
+  guard occupy 20 bytes at `0x80307670`.
+- `CWorldObject::HandleBulletCollision` at `0x800c6290` checks the
+  compartment volume before requesting a texture swap. A failed swap
+  sends the bullet through immediately. Otherwise the reflected direction
+  orients a surface effect. World and hearing callbacks switch cross
+  product axes at different thresholds, 0.9999 and 0.99999 respectively.
+- `CStaticObjectFactory::Init` at `0x800cdfbc` counts and populates
+  112-byte definition records for resource types 24, 33, 22, 35 and 20.
+  Each resource type has its own iterator reused across the two scans.
+  Type 35 expands variants and sets flag 8 after storing the index and
+  level. Flag 16 skips mesh setup. Seven factory pools and five cached
+  objects follow.
+
+Two other units remain comparison-only. The table records the GR8E69
+entry points and the work left to match them. Their manifests inherit
+the compiler profiles from the corresponding object files.
+
+| Comparison | Original behavior | Remaining difference |
+| --- | --- | --- |
+| `scene_HierObjectInit` at `0x800d0578` | Distinguishes a root from a child, assigns the attach transform, rebinds the contact list to 32 internal slots and clears two damage limits. | Flag updates and the final capacity and ownership stores. |
+| `scene_SoldierBeginUpdate` at `0x800bd864` | Checks teleport and fade state, updates weapons and lip sync and optionally expands shoulder descendants. The original joint counter starts at −1 and the final loop stops before its last index. | Scheduling near the lip sync transition, skeleton lookup and joint loop. The three initialized words and 128-byte joint array retain their original ranges. |
+
+`tests/test_scene_impacts.py` compares original and native PowerPC paths.
+It checks event order, the signed movement selector, linked contacts,
+motion indexing, hierarchy storage, resource variants, bullet branches,
+mounted flash and soldier update state. Its deterministic substitutes
+cover scene services, math calls, particles and script events. It does
+not exercise a live level or the shoulder expansion path.

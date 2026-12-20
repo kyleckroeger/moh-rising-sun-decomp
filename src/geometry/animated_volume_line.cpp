@@ -2,7 +2,7 @@
 // See docs/research/frontline-gameplay.md.
 #ifdef DECOMP_COMPARE
 #include "AnimatedVolume.h"
-#include "Capsule.h"
+#include "Box.h"
 #include "SceneObjects.h"
 
 extern "C" double fabs(double);

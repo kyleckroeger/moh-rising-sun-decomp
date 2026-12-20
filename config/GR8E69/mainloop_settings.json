@@ -1,0 +1,68 @@
+{
+  "id": "mainloop_settings",
+  "source": "src/game/mainloop_settings.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80168a4c",
+      "size": 1480
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802abc58",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "LoadLevelSettings__Fv",
+      "address": "0x80168a4c",
+      "size": 1480,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "TLT_FindNextResourceByType__F13TLTResourceIDP24LevelFileContentsStruct_": "0x801a9690",
+    "g_GameSettings": "0x802f80c8",
+    "GetCurrentSavePointID__C13CGameSettings": "0x80171160",
+    "SetCurrentCompartmentID__13CGameSettingsUii": "0x80171128",
+    "g_pPopUpMessageHandler": "0x80326390",
+    "GetString__17CUserMessageTablei": "0x8017bc10",
+    "SetLandmarkStampString__FPCc": "0x801776c8",
+    "SetTimeStampString__FPCc": "0x80177754",
+    "g_NumPlayers": "0x802c1b3c",
+    "g_pPlayers": "0x803e7554",
+    "g_fog": "0x802fad40",
+    "Get__Q24EAGL6Device": "0x801db480",
+    "GetCurrentRenderContext__CQ24EAGL6Device": "0x801db43c",
+    "SetFogEnable__Q24EAGL26RenderContextExtensionBaseb": "0x801dcffc",
+    "SetFogColour__Q24EAGL26RenderContextExtensionBaseGQ24EAGL6Colour": "0x801dd098",
+    "SetW__4CFog": "0x802793ec",
+    "SetFogStart__Q24EAGL26RenderContextExtensionBasef": "0x801dd050",
+    "SetFogEnd__Q24EAGL26RenderContextExtensionBasef": "0x801dd074",
+    "g_screen": "0x802f9920",
+    "SetClearColor__7CScreenRC6CColor": "0x8005bb50",
+    "SetDefaultLight__6CLightQ26CLight14EDefaultLightsRC8CVector3G6CColorf": "0x8013013c",
+    "sqrtf": "0x80270538"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "mainloop.cpp",
+  "original_file_index": 1467
+}

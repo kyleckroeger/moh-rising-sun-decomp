@@ -200,3 +200,30 @@ maintains the segment-distance and triangle nearest-point helpers, box/sphere an
 box/capsule queries, sphere/capsule visibility, the four volume branch traversals,
 and the CDB line query. These remain partial, with the box/capsule contact limitation
 explicitly documented; its tests do not claim equivalence at true intersections.
+
+## Extents and joint-space boxes
+
+The AI-assisted `GetExtents` implementations for boxes at `0x8013cbc0`,
+fibers at `0x80142150` and capsules at `0x80144918` match the original
+instructions and the scalar retained with each fragment. The box projects
+the absolute scaled axes around its center. Fibers take component extrema
+of the endpoints and capsules expand them by the radius. The fourth words
+of the output vectors remain untouched.
+
+`CAnimatedVolume::TransformSubVols` at `0x8013e348` resolves the array type.
+The allocation loop installs the `CVolBox` table at `0x802e95d0` in each
+80-byte element. The previous capsule view had the same stride. The array
+is reused while the count is unchanged. A changed count triggers reverse
+destruction and a new tagged allocation with an eight-byte array prefix.
+The tag and scalar occupy 44 bytes at `0x802a81c8`.
+
+The collision-data count byte is at +2. Records begin at +4, advance by
+76 bytes and supply a joint name at +68 within each record. The joint
+matrix is copied and converted with `TibToMOHFL`. One transform places the
+local box in joint space and a second applies the world matrix. The flag
+at +32 is set even when no collision data exists. The local skeleton and
+collision-data declarations cover only those accesses.
+
+`tests/test_volume_bounds.py` compares the original and native PowerPC
+routines using reversed endpoints, rotated axes, missing data, allocation,
+reuse and replacement. Joint lookup and transforms use deterministic stubs.

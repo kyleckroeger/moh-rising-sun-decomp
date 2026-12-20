@@ -47,7 +47,7 @@ struct BSCode_EventHandlerEntry_struct {
 
 typedef BSCode_EventHandlerEntry_struct BSEventView;
 
-struct BSStateView {
+struct BSCode_StateTableEntry_struct {
     unsigned int code;
     BSEventView *events;
     BSCode_MessageHandlerEntry_struct *messages;
@@ -57,16 +57,19 @@ struct BSStateView {
     unsigned char eventCount;
 };
 
+typedef BSCode_StateTableEntry_struct BSStateView;
+
 // The 28-byte stride is independently used by BSFindAnyEventHandler.
 struct BSCode_struct {
     int **codeBases;
-    unsigned char unknown04[4];
+    unsigned int field04; // Byte-swapped by BSFileReadClass.
     BSStateView **states;
     unsigned short stateCount;
     unsigned char unknown0e[6];
     unsigned short contextWordCount; // +0x14: instance context words for this level.
     unsigned short initialState; // +0x16
-    unsigned char unknown18[4];
+    unsigned char inheritedCodeCount; // +0x18: parent entries preceding this level's own code.
+    unsigned char unknown19[3];
 };
 
 typedef BSCode_struct BSLevelView;
@@ -77,13 +80,18 @@ struct BSClass_struct {
     char name[0]; // +8: inline class-name string prefix; extent is unresolved.
     unsigned char unknown08[64];
     unsigned int field_48; // Compared by the multiplayer event-dispatch hook.
-    unsigned char unknown4c[8];
+    char *informationFile; // +0x4c: backing .sin buffer.
+    char *codeFile; // +0x50: backing .cbs buffer.
     int instanceMemorySize; // +0x54: used by trigger sizing and the instance allocator.
     unsigned short levelCount; // +0x58
     unsigned char loaded; // +0x5a: nonzero skips another class-data read.
-    unsigned char unknown5b[5];
-    int *sharedValues; // +0x60
-    unsigned int eventMask[0]; // +0x64: inline bitset prefix; extent is not established.
+    signed char debugMarker; // +0x5b: -1 omits the debug-version diagnostic.
+    int stringCount; // +0x5c
+    union {
+        char **strings;
+        int *sharedValues; // +0x60: script instructions read the relocated strings as words.
+    };
+    unsigned int eventMask[16]; // +0x64: 512 event bits rebuilt by BSFileReadClass.
 };
 
 struct BSMachineThread_struct;

@@ -1,5 +1,7 @@
 // AI-assisted reconstruction from GR8E69. See docs/GameLoop.md.
 #include "GameLoop.h"
+#include "LevelPlayer.h"
+#include "LoopViewport.h"
 #include "LevelAllocationScope.h"
 #include "LevelFactories.h"
 #include "GameSettings.h"
@@ -71,35 +73,7 @@ int BSSendMessage(unsigned short, BSObject *, TriggerObject *, BSObject *, void 
 void RestartPlayer(CPlayerObject *, bool, unsigned char);
 void FindPlayerStartTriggerAndCreatePlayer(int, unsigned int);
 
-class CViewport {
-  public:
-    void SetRect(float, float, float, float);
-    unsigned char unknown00[0x18];
-    int view;
-    void SetView(int index) { view = index; }
-    unsigned char unknown1c[0x70 - 0x1c];
-};
-
-// Standalone view bounded by the allocation in Phase07.
-class CPlayerObject {
-  public:
-    void *operator new(unsigned int);
-    CPlayerObject();
-    void Init();
-    void InitMultiplayer(SMPPlayerData *, bool);
-    unsigned char unknown00[0x10d8];
-    int viewWord;
-    int playerIndex;
-    unsigned char unknown10e0[0x1150 - 0x10e0];
-    unsigned char camera[0x2c0]; // +0x1150, through the start of the HUD.
-    unsigned char unknown1410[0x1c50 - 0x1410];
-    CPlayerObject *field_1c50;
-    unsigned char unknown1c54[0x1f20 - 0x1c54];
-};
-
-extern CViewport g_mpViewports[7];
 extern unsigned char g_iActiveViewPort;
-extern CPlayerObject *g_pPlayers[4];
 extern const float DEFAULT_FOV;
 
 static inline void SetupClip(CCamera &camera) {

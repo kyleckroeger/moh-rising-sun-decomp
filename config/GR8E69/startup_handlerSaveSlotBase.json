@@ -1,0 +1,87 @@
+{
+  "id": "startup_handlerSaveSlotBase",
+  "source": "src/startup/startup_handlerSaveSlotBase.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8019a82c",
+      "size": 500
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b52f8",
+      "size": 156
+    }
+  ],
+  "functions": [
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x8019a82c",
+      "size": 500,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "FEHashUpper__FPCc": "0x800499a4",
+    "SLOT0": "0x803e88d8",
+    "SLOT1": "0x803e88dc",
+    "SLOT2": "0x803e88e0",
+    "SLOT3": "0x803e88e4",
+    "SLOT4": "0x803e88e8",
+    "DMSLOT0": "0x803e88ec",
+    "DMSLOT1": "0x803e88f0",
+    "DMSLOT2": "0x803e88f4",
+    "DMSLOT3": "0x803e88f8",
+    "hSlots": "0x803e8900",
+    "hDMSlots": "0x803e8910",
+    "DMSLOT4": "0x803e88fc",
+    "ID": "0x803e8920",
+    "LEVEL": "0x803e8924",
+    "SAVEPOINT": "0x803e8928",
+    "DATE": "0x803e892c",
+    "BUTTON_PRESSED": "0x803e8930",
+    "PAD_UP": "0x803e8934",
+    "PAD_DOWN": "0x803e8938",
+    "ONPUSH": "0x803e893c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "handlerSaveSlotBase.cpp",
+  "original_file_index": 1924,
+  "local_externals": [
+    "SLOT0",
+    "SLOT1",
+    "SLOT2",
+    "SLOT3",
+    "SLOT4",
+    "DMSLOT0",
+    "DMSLOT1",
+    "DMSLOT2",
+    "DMSLOT3",
+    "hSlots",
+    "hDMSlots",
+    "DMSLOT4",
+    "ID",
+    "LEVEL",
+    "SAVEPOINT",
+    "DATE",
+    "BUTTON_PRESSED",
+    "PAD_UP",
+    "PAD_DOWN",
+    "ONPUSH"
+  ]
+}

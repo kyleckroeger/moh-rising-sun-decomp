@@ -6,6 +6,7 @@
 namespace EAGLAnim {
 class FnGraft : public FnAnim {
   public:
+    FnGraft();
     static void operator delete(void *, unsigned int);
     virtual ~FnGraft();
     virtual void Eval(float, float, float *);
@@ -14,6 +15,7 @@ class FnGraft : public FnAnim {
 };
 class FnPoseMirror : public FnAnim {
   public:
+    FnPoseMirror();
     static void operator delete(void *, unsigned int);
     virtual ~FnPoseMirror();
     virtual void Eval(float, float, float *);

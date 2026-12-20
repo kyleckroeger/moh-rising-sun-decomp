@@ -94,10 +94,11 @@ class FEGameInterface {
     virtual void DebugMessageProcessed(unsigned long, FEObject *, FEObject *, FEPackage *, unsigned long);
     virtual void DebugMessageBeginUpdate();
     virtual void DebugMessageEndUpdate();
-    virtual ~FEGameInterface();
 };
 class ShellManager : public FEGameInterface {
   public:
+    ShellManager();
+    virtual ~ShellManager();
     int Startup(char *);
     void Draw();
     void DrawUnplugged();
@@ -169,7 +170,7 @@ class ShellManager : public FEGameInterface {
 
     char keyboardString[0x14];        // +0x04; the extent past the 17 bytes copied is unknown.
     int keyboardAllowsEmpty;          // +0x18; HandlerOnlineKeyboard refuses an empty string while clear. Name inferred.
-    unsigned char unknown_1c[4];
+    int unknown_1c; // +0x1c, set to one by Startup.
     int profilesFound;                // +0x20, set by QuickMemcardScan::Execute.
     int selectedLevel;                // +0x24; CGameSettings reads per-level stats at this - 1.
 #ifdef GAME_SHELL_HANDLER_MAP_H

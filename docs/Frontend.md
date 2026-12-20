@@ -39,14 +39,13 @@ to 79, and defaults its top bonus threshold to the level's bonus objective count
 `Timestamp` is the save time's class, per `Now__9Timestamp`.
 
 Not yet exact: `SetIfCurrentWeaponSelectable` (5 differences), `ActivateCheatNamed_All`,
-`ActivateCheatNamed_Unlock` (register allocation only), `PerformSavePointResponse` (one
-threaded branch), `Set_currentDifficulty` (two scheduled instructions), `ResetDMStats` (an
+`ActivateCheatNamed_Unlock` (register allocation only), `ResetDMStats` (an
 unreduced multiply in its loop) and `SCoreGameSettings::TotalReset`, whose loop treats the word
 before each player's data as belonging to the entry being set up. The landed
 `SMPPlayerSlot` view places that word first because `Respawn` and `SetHealthMax` compile
-to that form; the two views have not been reconciled. `SetSkuType` and
-`SPlayerProfile::TotalReset` use the strings `game` and `DEFAULT`, which the movie settings
-fragment owns, so they wait until the fragments can be combined into one unit.
+to that form; the two views have not been reconciled. `SPlayerProfile::TotalReset` still needs the
+`DEFAULT` literal from the movie settings fragment. The [new settings matches](research/frontend-profile-reset.md)
+include the SKU parser with its shared `game` literal, save-point dispatch, difficulty and slow motion.
 
 ## FEng library
 
@@ -285,6 +284,7 @@ and 1. The input callback polls codes 112 and 119 on each device and returns
 false at the first press. A boolean return from the path overload is inferred
 from its failure exits and the movie player's result.
 
+[Shell startup and localization](research/frontend-shell-state.md) cover render context lifetime, pause-loop transitions, controller restoration and recursive label updates.
 [`InitLocalizer`](../src/frontend/shell_init_localizer.cpp) loads
 `Global@<language>@<file>` only for an empty string table. It releases the forced
 load lock before asking the localizer to read the buffer and closes the buffer
@@ -305,6 +305,8 @@ shared selection. Leaving that row assumes a free destination exists.
 [`WhichFlag`](../src/frontend/handler_mpbots_whichflag.cpp) uses the file's own
 64-byte `temp` buffer to find a flag by letter and tests the active script
 against `Show`. Its eight-byte literal is separate from the format string.
+The [bot child event handler](research/frontend-mp-bots.md) builds separately
+from the parent menu and its shifted child initializer.
 
 [Isolated PowerPC tests](../tests/test_character_and_shell.py) use deterministic
 input, package, file, movie and sound callbacks. They verify decisions and state

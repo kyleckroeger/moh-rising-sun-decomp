@@ -63,6 +63,68 @@ class BotCombat(unittest.TestCase):
             self.skipTest('Build ' + unit + ' first')
         self.assertEqual(execute(Run()), execute(Run(directory)))
 
+    def test_combat_dispatch(self):
+        def execute(r):
+            scene(r)
+            r.wr(BOT + 0x1ce8, mode)
+            r.wr(BOT + 0x1cec, peek)
+            r.wf(INFO + 16, 8, 0, 0)
+            r.wr(INFO, visible)
+            r.wf(BOT + 0x1af0, 2.0)
+            if case == 'lost':
+                r.wr(BOT + 0x1a10, 0)
+            if case == 'chase':
+                r.wf(BOT + 0x1c5c, 5)
+            if case == 'close':
+                r.wf(INFO + 16, 1, 0, 0)
+            if case == 'crouch':
+                r.u.mem_write(BOT + 0x1bd0, b'\x01')
+            r.at('WantToRetreat__10CBotObject', lambda: int(case == 'retreat'))
+            r.at('WantToStrafe__10CBotObject', lambda: int(case == 'strafe'))
+            r.at('ChangeState__10CBotObject9eBotStatePc',
+                 lambda: r.tracecall('state', r.rr(4), r.text(r.rr(5))))
+            r.at('EnemyInView__10CBotObject', lambda: visible)
+            r.at('WithinGrenadeBlastRadius__10CBotObject', lambda: 0)
+            r.at('CheckForNearbyPowerups__10CBotObject', lambda: r.tracecall('pickups'))
+            r.at('ChaseDecision__10CBotObjectb', lambda: r.tracecall('chase', r.rr(4)) or 1)
+            r.at('GetCurrentPathNode__10CBotObject', lambda: DATA)
+            r.at('GetIndexByPathNode__13AIPathFindingP13CAreaPathNode', lambda: 3)
+            r.at('FindCover2__FiRC8CVector3P10CBotObjectR10sCoverData',
+                 lambda: r.tracecall('cover', r.rr(3)) or 1)
+            r.at('GetPathNodeByIndex__13AIPathFindingUs', lambda: DATA)
+            r.at('StopAStarPathWalk__18CAIAreaPathFinding', lambda: r.tracecall('stop'))
+            r.at('IsInUse__8MMG_Info', lambda: int(case == 'busy'))
+            r.at('MathFunRandomReal__Fff', lambda: r.tracecall('roll') or r.fw(1, 0.5))
+            r.at(LOOK, lambda: r.tracecall('look', r.rf(r.rr(4))))
+            for name in ('StrafeEnemy', 'SetStrafeTarget', 'UpdateLookDir', 'UpdateCoverMovement',
+                         'FireAtEnemy', 'UpdateThreatDirections', 'ThrowGrenade', 'MoveToPeekPosition'):
+                r.at(name + '__10CBotObject', lambda n=name: r.tracecall(n) or 1)
+            r.at('CanThrowGrenade__10CBotObject', lambda: int(case == 'close'))
+            result = r.call('BS_Combat__10CBotObject', BOT)
+            self.assertIn(expected, r.trace)
+            self.assertEqual(result, int(case not in ('lost', 'retreat', 'chase', 'busy')))
+            if case == 'crouch':
+                self.assertNotIn(('roll',), r.trace)
+                self.assertEqual(r.rd(BOT + 0x1ce4), 1)
+            return result, r.trace, memory(r, BOT + 0x1b70, 0x300)
+
+        for case, mode, peek, visible, expected in [
+                ('lost', 0, 0, 0, ('state', 1, 'EnemyDead')),
+                ('retreat', 0, 0, 0, ('state', 3, 'Combat Retreat')),
+                ('cover', 0, 0, 1, ('cover', 3)),
+                ('chase', 1, 0, 0, ('chase', 1)),
+                ('crouch', 1, 0, 1, ('UpdateThreatDirections',)),
+                ('watch', 2, 0, 1, ('UpdateLookDir',)),
+                ('reset', 2, 1, 0, ('stop',)),
+                ('move', 2, 2, 0, ('UpdateCoverMovement',)),
+                ('peek', 2, 3, 1, ('MoveToPeekPosition',)),
+                ('close', 2, 0, 1, ('ThrowGrenade',)),
+                ('busy', 6, 0, 1, ('state', 2, 'Target MMG in use')),
+                ('free', 6, 0, 1, ('state', 5, 'Using MMG')),
+                ('strafe', 8, 0, 1, ('StrafeEnemy',))]:
+            with self.subTest(case=case):
+                self.check('ai_BotStateCombat', execute)
+
     def test_cover_samples_and_cooldown(self):
         def execute(r):
             scene(r)

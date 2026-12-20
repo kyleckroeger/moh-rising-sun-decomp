@@ -7,6 +7,7 @@
 namespace EAGLAnim {
 class FnPoseBlender : public FnAnim {
   public:
+    FnPoseBlender();
     static void Blend(int, float, const float *, const float *, float *, const BoneMask *);
     virtual bool EvalSQT(float, float *, const BoneMask *);
     virtual void Eval(float, float, float *);

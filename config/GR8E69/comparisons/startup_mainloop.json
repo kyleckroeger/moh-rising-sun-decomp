@@ -1,0 +1,53 @@
+{
+  "id": "compare_startup_mainloop",
+  "source": "src/startup/startup_mainloop.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8016c710",
+      "size": 872
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802abeac",
+      "size": 28
+    }
+  ],
+  "functions": [
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x8016c710",
+      "size": 872,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "g_AnimObjFactory": "0x803e6bb0",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "__18CAnimObjectFactory": "0x800ca784",
+    "g_BulletFactory": "0x803e6c60",
+    "__14CBulletFactory": "0x8014ffec",
+    "g_WeaponFactory": "0x803e6d40",
+    "__14CWeaponFactory": "0x8014edd4",
+    "g_scene": "0x803e6d90",
+    "__6CScene": "0x80145e18",
+    "g_camera": "0x803e6f00",
+    "_vt.7CCamera": "0x802e8410",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "GetSlot__7CMatrixUi": "0x802790e0",
+    "g_viewport": "0x803e71c0",
+    "g_mpViewports": "0x803e7230"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "mainloop.cpp",
+  "original_file_index": 1467,
+  "comparison_functions": [
+    "__static_initialization_and_destruction_0"
+  ],
+  "context_units": [],
+  "profile_from": "startup_SkeletonData.json",
+  "evidence": "docs/Startup.md#main-loop-camera-and-viewports"
+}

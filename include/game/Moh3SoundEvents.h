@@ -152,6 +152,7 @@ class VehicleMvmtSoundEvent : public Moh3SoundEvent {
     static VehiclePitchRange s_pitchAdjustTable[];
     static dwi::list<SoundEntry *> s_entries;
 
+    VehicleMvmtSoundEvent();
     VehicleMvmtSoundEvent(const AEMS_VEHICLEMOVEMENTEVENT *);
     VehicleMvmtSoundEvent(const VehicleMvmtSoundEvent &);
     VehicleMvmtSoundEvent &operator=(const VehicleMvmtSoundEvent &);
@@ -172,6 +173,7 @@ class VehicleMvmtSoundEvent : public Moh3SoundEvent {
 
 class ChangeWeaponSoundEvent : public Moh3SoundEvent {
   public:
+    ChangeWeaponSoundEvent();
     int field_3c;
     virtual ~ChangeWeaponSoundEvent() {}
     virtual int SendEvent();
@@ -182,6 +184,7 @@ class VehicleMvmtSoundMan {
     typedef dwi::list<VehicleMvmtSoundEvent>::iterator Iterator;
     dwi::list<VehicleMvmtSoundEvent> sounds;
     unsigned int nextID;
+    VehicleMvmtSoundMan();
     Iterator FindVehicleMvmtSound(unsigned int);
     Iterator FindVehicleMvmtSoundBySoundHandle(unsigned int);
     void AddVehicleMvmtSound(VehicleMvmtSoundEvent &);

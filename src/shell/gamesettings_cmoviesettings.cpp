@@ -17,9 +17,13 @@ void CMovieSettings::Reset() {
     movieFont[0] = 0;
     movieBack[0] = 0;
 }
+// Shared with SetSkuType in the original GameSettings.cpp.
+static const char sectionFormat[4] __attribute__((section(".rodata.format"))) = "%s";
+static const char gameSection[8] __attribute__((section(".rodata.game"))) = "game";
+
 void CMovieSettings::Load(CConfigFile &config, int mission, int level) {
     char name[64];
-    sprintf(name, "%s", "game");
+    sprintf(name, sectionFormat, gameSection);
     LoadSection(config, name);
     sprintf(name, "%d", mission);
     LoadSection(config, name);

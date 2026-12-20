@@ -1,18 +1,64 @@
-// AI-assisted GR8E69 reconstruction. See docs/research/frontend-mp-options.md.
-#include "GameSettingsViews.h"
+// AI-assisted GR8E69 reconstruction. See docs/research/frontend-shell-state.md and frontend-mp-options.md.
+#include "PauseMenu.h"
+#include "ShellManager.h"
 #include "Shell.h"
-extern "C" void *DWI_alloc(const char *, int, int);
-void SOUND_PauseAll(bool);
+#include "GameSettingsViews.h"
+#include "Camera.h"
+#include "LoopViewport.h"
+#include "LoopScreen.h"
+#include "DrawContext.h"
+#include "FrameSound.h"
+
 int PlayScriptedSoundFromCode(char *);
+extern float g_frameDel;
+extern "C" void SYNCTASK_run(int);
+void SoundSync();
 void WaitScreen();
-inline void *operator new(unsigned int, void *p) { return p; }
-extern int g_iWaitCount;
-// The field InitStatic sets; only its comparison with 2 is known here.
-struct StaticScreenView { unsigned char unknown_0[0x54]; int state; };
-extern StaticScreenView g_StaticScreen;
-extern IMovingSceneNode *g_pTriggeringPlayer;
-class HandlerSaveSlotSelect { public: static void Push(); };
-#include "FEngObjects.h"
+
+static const float menuTicks[] __attribute__((section(".rodata.ticks"))) = {20.0f};
+
+static inline void PrepareView(CCamera &camera, CScreen &screen) {
+    camera.frustum.Set(camera, screen, g_viewport);
+    camera.frustum.Transform(camera.localToWorld);
+}
+
+static inline void ProcessMenu(ShellManager &shell, unsigned int ticks) {
+    shell.Process(ticks);
+}
+
+void CPauseMenu::DoGameloop(const char *name) {
+    int savedPause = paused;
+    int reset = 0;
+    paused = 1;
+    while (unknown_4) {
+        g_inputMgr.Update(g_frameDel);
+        ServiceSound(g_SoundMan, g_frameDel);
+        if (g_Shell.HasScreen(screenName)) {
+            ProcessMenu(g_Shell, 20);
+            ProcessMenu(g_Shell, 20);
+            ProcessMenu(g_Shell, 20);
+            ProcessMenu(g_Shell, 20);
+            ProcessMenu(g_Shell, 20);
+            Reset(name, true);
+        } else if (!reset) {
+            reset = 1;
+            Reset(name, true);
+        }
+        ProcessMenu(g_Shell, (int)(g_frameDel * menuTicks[0]));
+        g_viewport.SetRect(0.0f, 0.0f, CScreen::m_sWidth, CScreen::m_sHeight);
+        PrepareView(g_camera, g_screen);
+        UpdateUnplugged();
+        g_screen.GetOrthographicDrawContext()->Begin(0);
+        g_Shell.Draw();
+        DrawUnplugged();
+        g_screen.GetOrthographicDrawContext()->End();
+        g_Shell.PerformPostDrawUpdates();
+        SYNCTASK_run(0);
+        SoundSync();
+        WaitScreen();
+    }
+    paused = savedPause;
+}
 
 void CPauseMenu::ProcessUIEvent(unsigned int, unsigned int, FEObject *, FEPackage *) {}
 void CPauseMenu::ProcessSoundEvent(unsigned int message, unsigned int, FEObject *, FEPackage *) {

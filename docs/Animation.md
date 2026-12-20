@@ -1093,3 +1093,25 @@ for joint order, reset state, direct and masked vector decoding, sparse time
 selection and FPS scaling. The channel and allocation fixtures exercise
 independent function entries. These local checks use Unicorn and synthetic
 inputs. They do not establish in-game behavior.
+
+## Animation pool dispatch
+
+The AI-assisted type overload of `MemoryPoolManager::NewFnAnimAux`
+at `0x801ed058` matches 952 bytes, along with the zero scalar at
+`0x802beb50`. The animation declarations retain the [CC0 reference
+attribution](../src/eagl_anim/NOTICE). Numeric type assignments follow
+the switch targets and constructor calls in GR8E69.
+
+The manager obtains a block through virtual slot +64 using the low 16
+bits of the requested type. The full type then selects a placement
+constructor. Cases 0 through 21 and 24 construct channels. The existing
+map overload handles the embedded types 22, 23 and 25 directly. The
+factory retains external calls for the five delta channels at types 17
+through 21. Its scoped views reserve the slot widths recorded by the
+original 25-entry `gFreeListSize` table. The evaluation units hold the
+more detailed declarations for those types.
+
+`tests/test_animation_materials.py` checks all 25 table indices against the
+original with allocation and out-of-line constructors stubbed. It compares
+the returned pointer, constructor selection, inline type and table stores,
+and sentinels beyond each slot. It does not exercise the live allocator.

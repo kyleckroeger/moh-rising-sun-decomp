@@ -1,6 +1,8 @@
 // AI-assisted GR8E69 reconstruction. Scoped loading views, see docs/GameLoop.md.
 #ifndef GAME_GAME_LOOP_H
 #define GAME_GAME_LOOP_H
+#include "GameSettings.h"
+#include "GameSettings.h"
 
 // Enum tag from the symbol. Values follow the config keys read by GetIntroMovieInfo.
 enum EPlayIntroMovie {
@@ -11,6 +13,10 @@ enum EPlayIntroMovie {
 
 class CStaticScreen {
   public:
+    void StartLoading(int, int, ELanguages, bool);
+    void StopLoading();
+    void DrawLoadingText();
+    void DrawScreensFull();
     void DrawScreens();
     void DrawLoadingProgress(float, char *);
     unsigned char unknown00[0x54];

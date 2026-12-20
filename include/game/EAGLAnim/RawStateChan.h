@@ -21,6 +21,7 @@ struct RawStateChan : AnimMemoryMap {
 };
 class FnRawStateChan : public FnAnimMemoryMap {
   public:
+    FnRawStateChan();
 #include "AnimAllocation.h"
     virtual ~FnRawStateChan() {}
     virtual bool GetLength(float &length) const {

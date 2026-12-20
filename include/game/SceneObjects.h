@@ -95,6 +95,7 @@ class CStaticObject {
     void Init();
     float CalculateMovementTime(const CVector3 &, const CVector3 &);
     void ScaleFromScript(float, float, EBSEventEnum);
+    void RotateFromScript(const CVector3 &, const CVector3 &, EBSEventEnum);
     void CommitAnimMotionUpdate();
     void CommitScriptMotionUpdate();
     void AnimUpdate(float);
@@ -106,6 +107,7 @@ class CStaticObject {
     void AttemptScriptMotionUpdate(float);
     void AttemptAnimMotionUpdate(float);
     void AttemptCollisionDamage(const CCollision &);
+    void OnCollision(const CCollision &);
     void BeginPathMotionUpdate(float);
     void AttemptPathMotionUpdate(float);
     void CommitPathMotionUpdate();
@@ -680,7 +682,7 @@ class CSoldierObject {
     PartitionState upperState; // +0x15b8
     unsigned char lipsyncMutex[0x15e0 - 0x15c4]; // +0x15c4; passed to MUTEX_lock.
     float lipsyncBlendWeight; // +0x15e0
-    unsigned char unknown_15e4[0x15e8 - 0x15e4];
+    int lipsynchEnabled; // +0x15e4; cached state of m_partitionLipsynch.
     int japanese;           // +0x15e8; set by BIFunc_SetJapanese.
     unsigned char lipSyncFilterDef[0x1c54 - 0x15ec]; // +0x15ec; returned by address. Extent bounded.
     float reloadTimer;      // +0x1c54; reset to -1 by BIFunc_BotDoneReloading.
@@ -698,9 +700,10 @@ class CSoldierObject {
     void SetUpperXAngleDifference(float, float);
     void SetUpperZAngleDifference(float, float);
     int SetFaceAnimationState(unsigned short, int);
-    static unsigned char m_partitionLower[0x30], m_partitionUpper[0x30];
+    static unsigned char m_partitionLower[0x30], m_partitionUpper[0x30], m_partitionLipsynch[0x30];
     void SetLipsynchBlendWeight(float);
     int ShouldDrawFlag(CDrawContext &);
+    void DrawMuzzleFlash(CDrawContext &, CWeapon *, bool);
     void *GetLipSyncFilterDef();
     static int LipSyncFilterUpdate(void *, int, void *, void *, int);
     static void LipSyncFilterInit(void *, int, int);
@@ -813,13 +816,15 @@ class CHierObject : public CStaticObject {
         unsigned char unknown_4[4];
         int count;
         int capacity;
+        int ownsItems;
         void Add(ISceneNode *node) {
             if (count < capacity)
                 items[count++] = node;
         }
     };
     AttachedList touching;
-    unsigned char unknown_aa0[0xb28 - 0xaa0];
+    unsigned char unknown_aa4[4];
+    ISceneNode *touchingStorage[32]; // +0xaa8; initial backing array.
     BulletDamage bulletDamage[2]; // +0xb28; class ranges, unused entries hold -1.
 };
 

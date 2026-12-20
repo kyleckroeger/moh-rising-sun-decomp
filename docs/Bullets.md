@@ -246,3 +246,32 @@ and no impact sound, and one otherwise.
 three friction paths, small normal components, departing velocities and
 the time gate against the original PowerPC routine with `sqrtf` stubbed.
 The script and audio consequences of the flags remain outside this test.
+
+## Melee impact selection and damage
+
+`CImpact::Visit` at `0x80155690` and `CImpact::DamageClosestObject` at
+`0x80154f6c` match GR8E69. The existing constructor visits the scene,
+then calls the damage method only when a target was selected. The visitor
+returns false even after it replaces the nearest target, so later visits
+can still find a closer one.
+
+The multiplayer path checks moving-node eligibility, vertical alignment
+and the horizontal facing cone. The single-player path checks soldier
+teams and uses a 1.5-unit probe for other geometry. Both paths test a
+fiber from the source to the candidate against the world volume. A
+shoot-through surface lets the candidate remain eligible.
+
+The damage method reserves 32 bytes for script event 40. It writes
+bullet type 25 and uses the force at `+0x34`, doubling it when the target
+faces along the displacement from the sphere center. The source and
+target are assumed to be valid on this path. Invincibility, team rules
+and a player timer can suppress the damage. Player hits use the HUD
+direction and feedback paths. Player and soldier hits also select an
+impact sound, with overrides for weapon type 23 and two weapon CRCs.
+The method returns 1.
+
+The original/native checks in `tests/test_scene_impacts.py` cover the
+single-player facing cone, clear and blocked surface cases, nearest-target
+replacement and both signs of the damage dot product. The scene and
+script callbacks are stubbed. The checks do not simulate a multiplayer
+session or play the sound.
