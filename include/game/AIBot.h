@@ -161,6 +161,8 @@ class CBotObject {
     struct EnemyInfo *GetpEnemyInfo(unsigned int);
     void UpdateEnemyInfo(float);
     int IsObjectInBotFieldOfView(const CVector3 &, float, float, bool, bool);
+    CBotObject *AsBotObject();
+    const CBotObject *AsBotObject() const;
     int EnemyInView();
     float GetHealth();
     char *GetName();

@@ -1,0 +1,61 @@
+{
+  "id": "startup_FEObject",
+  "source": "src/startup/startup_FEObject.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80050c48",
+      "size": 144
+    },
+    {
+      "name": ".ctors",
+      "address": "0x802959b0",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x80050c48",
+      "size": 100,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I._8FEObject.pDestructorCallback",
+      "address": "0x80050cac",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "ObjDataPool": "0x802ee608",
+    "_vt.9FEMinList": "0x802e1180",
+    "MaximumObjData": "0x802ee618",
+    "__18FEColoredImageData": "0x80278548"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "FEObject.cpp",
+  "original_file_index": 319,
+  "local_externals": [
+    "ObjDataPool",
+    "MaximumObjData"
+  ]
+}

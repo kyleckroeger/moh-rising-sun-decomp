@@ -1,7 +1,6 @@
 // AI-assisted GR8E69 reconstruction; see docs/research/save-popups.md.
 #include "SaveGamePopups.h"
 extern int g_eResponse;
-#ifdef DECOMP_COMPARE
 void CSaveGameKeyboardPopup::OnUIEvent(unsigned int event, FEObject *) {
     if (event == FEHashUpper("A")) AddToNameString(name, 'A');
     else if (event == FEHashUpper("B")) AddToNameString(name, 'B');
@@ -54,8 +53,10 @@ void CSaveGameKeyboardPopup::OnUIEvent(unsigned int event, FEObject *) {
         nameStarted = 0;
         char buffer[32];
         sprintf(buffer, "PLAYER1_CAPS");
-        FEWideString *text = g_Shell.localizer->GetString(buffer, 0);
-        sprintf(name, "%s", text->Convert(buffer));
+        // Convert reuses the localization key buffer for its output.
+        char *label = buffer;
+        FEWideString *text = g_Shell.localizer->GetString(label, 0);
+        sprintf(name, "%s", text->Convert(label));
         LocalizeString("DPad text", "CHANGE");
         LocalizeString("X button text", "CONFIRM");
         LocalizeString("Tri button text", "BACK");
@@ -65,4 +66,3 @@ void CSaveGameKeyboardPopup::OnUIEvent(unsigned int event, FEObject *) {
     FEString *string = (FEString *)package->FindObjectByName("Profile Name text");
     string->text = name; string->flags |= 0x400000;
 }
-#endif

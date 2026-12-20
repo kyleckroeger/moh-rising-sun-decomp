@@ -1,9 +1,9 @@
 # Dolphin SDK matching evidence
 
-The accepted SDK contribution is **171,884 code bytes in 722 functions across 103 source units and fragments**. Current combined coverage is recorded in the [verified snapshot](../progress/GR8E69.snapshot.json) and [live progress map](https://decomp.dev/lifewillbeokay/moh-rising-sun). SDK code is reported as `restored_library`, separately from reconstructed game code. The coverage includes runtime libraries, not just gameplay logic.
+The accepted SDK contribution is **178,696 code bytes in 775 functions across 112 source units and fragments**. Current combined coverage is recorded in the [verified snapshot](../progress/GR8E69.snapshot.json) and [live progress map](https://decomp.dev/lifewillbeokay/moh-rising-sun). SDK code is reported as `restored_library`, separately from reconstructed game code. The coverage includes runtime libraries, not just gameplay logic.
 
 The twenty additional [network-library fragments](Network.md), totaling 43,500 code
-bytes, are tracked separately from the 103 SDK and runtime units below.
+bytes, are tracked separately from the 112 SDK and runtime units below.
 
 ## Source and attribution
 
@@ -20,6 +20,10 @@ units and extends OSFont. See the [additional notices](../src/dolphin/FRONTLINE_
 and [source mappings](../config/GR8E69/frontline-library-source.json) for these
 adaptations, including EABI initialization and termination.
 
+The [fatal-error and virtual memory work](research/library-restoration.md)
+extends OSFatalScreen, adds dvdFatal and reconstructs eight VM units and
+fragments directly from GR8E69. The VM sources use the existing SDK headers.
+
 ## Accepted coverage
 
 | Library | Units | Functions | Matching code bytes |
@@ -31,22 +35,23 @@ adaptations, including EABI initialization and termination.
 | CARD | 17 | 98 | 29,176 |
 | DB | 2 | 4 | 220 |
 | DSP | 3 | 15 | 2,916 |
-| DVD | 7 | 84 | 16,972 |
+| DVD | 8 | 87 | 17,272 |
 | EABI | 1 | 5 | 264 |
 | EXI | 2 | 27 | 8,112 |
 | GBA | 7 | 35 | 7,160 |
 | GX | 17 | 165 | 33,364 |
 | MTX | 1 | 2 | 360 |
-| OS | 28 | 120 | 29,504 |
+| OS | 28 | 122 | 31,512 |
 | PAD | 2 | 20 | 7,184 |
 | SI | 2 | 26 | 6,504 |
 | VI | 1 | 21 | 8,552 |
+| VM | 8 | 48 | 4,504 |
 
 Each manifest records original function names, bindings, addresses, sizes, section ownership, dependencies and the compiler profile. Each accepted text interval contains precisely the original functions covering that interval. Unused library functions are stripped by the native linker and earn no credit. No assembly function bodies have been added to the accepted sources.
 
 ## Compiler and linker
 
-The SDK is compiled with CodeWarrior `GC/1.2.5n` from the same checksum-pinned community compiler archive used for ProDG. The common profile is `-O4,p -inline auto -sym on -nodefaults -proc gekko -fp hard -Cpp_exceptions off -enum int -warn pragmas -requireprotos -pragma "cats off"`, with `__GEKKO__`, `RELEASE` and the reference tree's `SDK_REVISION=1` defined. That last macro selects reference-source conditionals; it is not a claim that the game uses the reference project's May 2004 revision. EXIBios uses its upstream `-O3,p` profile. DVD, OSFont and CARDOpen/CARDRename use signed `char`; the other accepted units use unsigned `char`.
+The VM units use CodeWarrior `GC/2.6` with the common flags. The other SDK units use CodeWarrior `GC/1.2.5n` from the same checksum-pinned community compiler archive used for ProDG. The common profile is `-O4,p -inline auto -sym on -nodefaults -proc gekko -fp hard -Cpp_exceptions off -enum int -warn pragmas -requireprotos -pragma "cats off"`, with `__GEKKO__`, `RELEASE` and the reference tree's `SDK_REVISION=1` defined. That last macro selects reference-source conditionals; it is not a claim that the game uses the reference project's May 2004 revision. EXIBios uses its upstream `-O3,p` profile. DVD, OSFont and CARDOpen/CARDRename use signed `char`; the other accepted units use unsigned `char`.
 
 OSInterrupt, ai_src, OSCache, GXInit, OSTime, OSDumpContext, OS, OSSync and the [additional OS and EABI fragments](research/frontline-library.md) use `-opt nopeep`. This reproduces the observed C code following low-level routines in the references; it is a verified build setting, not proof of why the historical build selected it. OSAlarm, ai_src, OSMemory and OSFatalScreen disable unused-function stripping to retain private C callbacks referenced by original context. Explicit inline C helpers prevent absent out-of-line copies without replacing any function body with assembly.
 

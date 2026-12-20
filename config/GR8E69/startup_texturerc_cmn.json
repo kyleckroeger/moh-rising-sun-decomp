@@ -1,0 +1,54 @@
+{
+  "id": "startup_texturerc_cmn",
+  "source": "src/startup/startup_texturerc_cmn.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801e2870",
+      "size": 100
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295b94",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x801e2870",
+      "size": 56,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I._Q24EAGL20TextureRenderContext.DEFAULT_BASE_VERBOSITY",
+      "address": "0x801e28a8",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "_Q24EAGL20TextureRenderContext.sVerbosityControl": "0x803ff1a8"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "texturerc_cmn.cpp",
+  "original_file_index": 2643
+}

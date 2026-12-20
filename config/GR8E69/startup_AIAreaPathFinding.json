@@ -1,0 +1,56 @@
+{
+  "id": "startup_AIAreaPathFinding",
+  "source": "src/startup/startup_AIAreaPathFinding.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800ecbe0",
+      "size": 192
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295a6c",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x800ecbe0",
+      "size": 148,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.RegisterLinkTo__18PathFindingNetworkP13TriggerObjectiii",
+      "address": "0x800ecc74",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "g_networks": "0x8031cfac",
+    "__builtin_new": "0x801a8910",
+    "g_astar_volumes": "0x8031cfbc"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AIAreaPathFinding.cpp",
+  "original_file_index": 1063
+}

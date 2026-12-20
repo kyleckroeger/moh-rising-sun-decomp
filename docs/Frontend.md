@@ -352,20 +352,17 @@ were already counted. The two fragments own adjacent data ranges starting at
 `0x802ad8a0`. The destructor's complete 56-byte weak table at `0x802eb0f0`
 also matches. Data adds no executable progress.
 
-Two shell methods remain in comparison builds only. Both have the original
-length and matching data. The measurements below are from `tools/comparisons.py`.
+`RenderSimpleImage` at `0x80180e14` matches all 824 bytes and its 32-byte
+constant pool. A reference to the local sprite preserves the setup order for
+the first two arguments to `DrawQuadNoTex`.
 
-| Method | Address | Target bytes | Differing bytes | Objdiff similarity |
-| --- | --- | ---: | ---: | ---: |
-| RenderString | `0x80180aa0` | 884 | 234 | 77.502266% |
-| RenderSimpleImage | `0x80180e14` | 824 | 8 | 99.029130% |
-
-The text path still differs in the context-color loads, channel conversions
-and register allocation. It uses the input Z coordinate, clamps the tinted
-channels and consults the font flag before applying the width correction.
-CFengInterface starts at Z zero and always applies that correction in mode 1.
-The simple-image difference is the order of the first two argument setup
-instructions before `DrawQuadNoTex`.
+`RenderString` at `0x80180aa0` remains in comparison builds. It has the
+original length and matching data, with 234 differing bytes of 884 and
+77.502266% objdiff similarity. The remaining differences involve context-color
+loads, channel conversions and register allocation. The shell uses the input Z
+coordinate, clamps the tinted channels and consults the font flag before
+applying the width correction. CFengInterface starts at Z zero and always
+applies that correction in mode 1.
 
 [Isolated PowerPC tests](../tests/test_shell_resources.py) compare the
 original and native fragments with stubbed services. They cover cache

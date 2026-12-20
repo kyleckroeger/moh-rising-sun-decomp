@@ -1,6 +1,7 @@
 Dolphin SDK reconstruction attribution
 
-The C sources and internal headers in this directory, and the headers under
+Except for the local VM reconstruction in src/dolphin/vm, the C sources
+and internal headers in this directory, and the headers under
 include/dolphin-sdk, derive from the community Dolphin SDK reconstruction:
 
   https://github.com/doldecomp/dolsdk2004

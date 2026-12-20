@@ -1,0 +1,44 @@
+{
+  "id": "startup_player_weapon_object",
+  "source": "src/startup/startup_player_weapon_object.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800c9c98",
+      "size": 64
+    }
+  ],
+  "functions": [
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x800c9c98",
+      "size": 64,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "_19CPlayerWeaponObject.m_partitionT11Hopper": "0x80307690",
+    "__Q44EALA9Character8Skeleton9Partition": "0x80082008"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "player_weapon_object.cpp",
+  "original_file_index": 912
+}

@@ -10,7 +10,7 @@ class CDrawContext;
 class CScreen {
 public:
     void Init();
-    int GetVSyncs();
+    static int GetVSyncs();
     int GetDepthBufferMax() const;
     void Clear();
     // Table order, from the original table; both pure slots are unnamed.

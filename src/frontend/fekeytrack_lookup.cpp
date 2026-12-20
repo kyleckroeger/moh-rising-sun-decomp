@@ -1,18 +1,23 @@
 // AI-assisted reconstruction from GR8E69; see docs/research/feng-animation-lists.md.
-#ifdef DECOMP_COMPARE
 #include "FEScript.h"
 
 FEKeyNode *FEKeyTrack::GetKeyAt(long time) {
     FEKeyNode *key;
     if (time < 0 || !(key = (FEKeyNode *)keys.GetHead())) return &baseKey;
-    while (key->next && key->time < time) key = (FEKeyNode *)key->next;
+    while (key->next) {
+        if (key->time >= time) break;
+        key = (FEKeyNode *)key->next;
+    }
     return key;
 }
 
 FEKeyNode *FEKeyTrack::GetDeltaKeyAt(long time) {
     FEKeyNode *key = (FEKeyNode *)keys.GetHead();
     if (!key) return 0;
-    while (key->next && key->time < time) key = (FEKeyNode *)key->next;
+    while (key->next) {
+        if (key->time >= time) break;
+        key = (FEKeyNode *)key->next;
+    }
     return key;
 }
 
@@ -24,11 +29,9 @@ void FEKeyTrack::InsertKey(FEKeyNode *key) {
             return;
         }
         while (after) {
-            if (!after->next || key->time < ((FEKeyNode *)after->next)->time) break;
+            if (!after->next || ((FEKeyNode *)after->next)->time > key->time) break;
             after = (FEKeyNode *)after->next;
         }
     }
     keys.AddNode(after, key);
 }
-
-#endif

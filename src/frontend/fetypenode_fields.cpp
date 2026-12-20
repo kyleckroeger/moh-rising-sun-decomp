@@ -1,5 +1,4 @@
 // AI-assisted GR8E69 reconstruction; see docs/research/feng-packages.md.
-#ifdef DECOMP_COMPARE
 #include "FETypeNode.h"
 #include "FEngStrings.h"
 #include <string.h>
@@ -16,7 +15,7 @@ void FETypeNode::AddField(const char *name, long kind) {
     field->SetName(name);
     field->keyType = kind;
     field->size = FEKeyTypeSize[kind];
-    fields.AddNode(fields.tail, field);
+    fields.AddTail(field);
     UpdateOffsets();
 }
 void FETypeNode::UpdateOffsets() {
@@ -31,4 +30,3 @@ FEFieldNode *FETypeNode::GetField(const char *name) {
     while (field && strcasecmp(field->name, name)) field = (FEFieldNode *)field->next;
     return field;
 }
-#endif

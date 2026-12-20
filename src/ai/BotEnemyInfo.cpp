@@ -1,8 +1,9 @@
 // AI-assisted reconstruction from GR8E69. See docs/Behaviors.md.
 #include "AIBot.h"
-#if defined(DECOMP_COMPARE)
 #include "Weapon.h"
 #include "Capsule.h"
+#include "ScriptRuntime.h"
+#include "CameraShake.h"
 #include <string.h>
 extern "C" int strcasecmp(const char *, const char *);
 
@@ -37,16 +38,9 @@ float CBotObject::GetValue(const char *key) {
     return 0.0f;
 }
 
-#endif
-
-#include "ScriptRuntime.h"
-
 void BotEvent(BSObject *object, unsigned short event, void *data) {
     ((CBotObject *)object->gameObject->GetSceneNode())->HandleEvent(event, data);
 }
-
-#if defined(DECOMP_COMPARE)
-#include "CameraShake.h"
 
 extern int g_bTeamDM;
 extern int g_NumPlayers;
@@ -59,6 +53,7 @@ void CBotObject::UpdateEnemyInfo(float dt) {
     float best = 10000.0f;
     float now = GetClock();
     previousEnemy = enemyInView;
+    EnemyInfo *selected = 0;
     for (unsigned int i = 0; i < 8; ++i) {
         EnemyInfo *info = GetpEnemyInfo(i);
         CAIObject *enemy = GetEnemyAI(i);
@@ -89,7 +84,8 @@ void CBotObject::UpdateEnemyInfo(float dt) {
         }
         CVector3 position = enemy->position;
         CAIObjectInterface *other = (CAIObjectInterface *)enemy;
-        if (IsObjectInBotFieldOfView(position, 80.0f, 0.7853982f, other->IsCrouching(), info->inView)) {
+        bool crouching = other->IsCrouching();
+        if (IsObjectInBotFieldOfView(position, 80.0f, 0.7853982f, crouching, info->inView)) {
             info->inView = 1;
             info->position = position;
             info->lastSeenTime = now;
@@ -123,9 +119,9 @@ void CBotObject::UpdateEnemyInfo(float dt) {
             info->score -= 5.0f;
         if (!(info->score >= best) && info->lastSeenTime != -1.0f) {
             best = info->score;
-            enemyInView = info;
-            enemyInView->ai = enemy;
+            selected = info;
+            enemyInView = selected;
+            selected->ai = enemy;
         }
     }
 }
-#endif

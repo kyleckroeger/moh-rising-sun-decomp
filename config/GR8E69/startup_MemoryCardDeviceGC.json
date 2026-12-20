@@ -1,0 +1,44 @@
+{
+  "id": "startup_MemoryCardDeviceGC",
+  "source": "src/startup/startup_MemoryCardDeviceGC.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801a733c",
+      "size": 96
+    }
+  ],
+  "functions": [
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x801a733c",
+      "size": 96,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "gs_cards": "0x803f520c",
+    "__9CMCDevice": "0x801a7010"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "MemoryCardDeviceGC.cpp",
+  "original_file_index": 2141
+}

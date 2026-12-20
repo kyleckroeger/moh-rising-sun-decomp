@@ -1,0 +1,107 @@
+{
+  "id": "VMMapping",
+  "source": "src/dolphin/vm/VMMapping.c",
+  "category": "restored_library",
+  "compiler_family": "GC",
+  "compiler_version": "2.6",
+  "compiler_flags": [
+    "-char",
+    "unsigned",
+    "-O4,p",
+    "-inline",
+    "auto",
+    "-sym",
+    "on",
+    "-nodefaults",
+    "-proc",
+    "gekko",
+    "-fp",
+    "hard",
+    "-Cpp_exceptions",
+    "off",
+    "-enum",
+    "int",
+    "-warn",
+    "pragmas",
+    "-requireprotos",
+    "-pragma",
+    "cats off",
+    "-D__GEKKO__",
+    "-DSDK_REVISION=1",
+    "-DRELEASE"
+  ],
+  "include_dirs": [
+    "include/dolphin-sdk",
+    "include/dolphin-sdk/libc"
+  ],
+  "original_file": "VMMapping.c",
+  "original_file_index": 4681,
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8026168c",
+      "size": 452,
+      "type": 1
+    },
+    {
+      "name": ".data",
+      "address": "0x802e0820",
+      "size": 103,
+      "type": 1
+    },
+    {
+      "name": ".sbss",
+      "address": "0x804524b8",
+      "size": 16,
+      "type": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "VMAlloc",
+      "address": "0x8026168c",
+      "size": 256,
+      "binding": 1
+    },
+    {
+      "name": "__VMTranslateVMPageToARAMPage",
+      "address": "0x8026178c",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "__VMDoesMappingExist",
+      "address": "0x802617cc",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "__VMMappingErrorAlert",
+      "address": "0x802617ec",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "__VMSetARAMPageAsDirty",
+      "address": "0x80261824",
+      "size": 24,
+      "binding": 1
+    },
+    {
+      "name": "__VMIsARAMPageDirty",
+      "address": "0x8026183c",
+      "size": 20,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "VMGetARAMBase": "0x80261050",
+    "VMGetARAMSize": "0x80261048",
+    "sprintf": "0x80263a3c",
+    "PPCHalt": "0x80231658"
+  },
+  "sda_externals": [],
+  "undefined_in_discarded_code": [],
+  "discarded_functions": []
+}

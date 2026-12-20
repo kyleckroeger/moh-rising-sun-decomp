@@ -1,0 +1,102 @@
+{
+  "id": "dvdFatal",
+  "source": "src/dolphin/dvd/dvdFatal.c",
+  "category": "restored_library",
+  "compiler_family": "GC",
+  "compiler_version": "1.2.5n",
+  "compiler_flags": [
+    "-char",
+    "signed",
+    "-O4,p",
+    "-inline",
+    "auto",
+    "-sym",
+    "on",
+    "-nodefaults",
+    "-proc",
+    "gekko",
+    "-fp",
+    "hard",
+    "-Cpp_exceptions",
+    "off",
+    "-enum",
+    "int",
+    "-warn",
+    "pragmas",
+    "-requireprotos",
+    "-pragma",
+    "cats off",
+    "-D__GEKKO__",
+    "-DSDK_REVISION=1",
+    "-DRELEASE"
+  ],
+  "include_dirs": [
+    "include/dolphin-sdk",
+    "include/dolphin-sdk/libc"
+  ],
+  "original_file": "dvdFatal.c",
+  "original_file_index": 3638,
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8023c748",
+      "size": 300,
+      "type": 1
+    },
+    {
+      "name": ".sbss",
+      "address": "0x80452168",
+      "size": 4,
+      "type": 8
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x804527a8",
+      "size": 8,
+      "type": 1
+    }
+  ],
+  "functions": [
+    {
+      "name": "ShowMessage",
+      "address": "0x8023c748",
+      "size": 140,
+      "binding": 0
+    },
+    {
+      "name": "DVDSetAutoFatalMessaging",
+      "address": "0x8023c7d4",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "__DVDPrintFatalMessage",
+      "address": "0x8023c844",
+      "size": 48,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "Europe": "0x802bfd88",
+    "VIGetTvFormat": "0x80260c58",
+    "OSGetFontEncode": "0x80256904",
+    "Japanese": "0x804513c0",
+    "English": "0x804513c4",
+    "OSGetLanguage": "0x802598dc",
+    "OSFatal": "0x80255e1c",
+    "OSDisableInterrupts": "0x80257798",
+    "OSRestoreInterrupts": "0x802577c0"
+  },
+  "sda_externals": [
+    "English",
+    "Japanese"
+  ],
+  "upstream": {
+    "repository": "https://github.com/doldecomp/dolsdk2004",
+    "commit": "2328b4164b1a98422a2255d83ce9a5a7548990cc",
+    "path": "src/dvd/dvdFatal.c"
+  },
+  "undefined_in_discarded_code": [],
+  "discarded_functions": []
+}

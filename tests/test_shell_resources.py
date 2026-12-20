@@ -177,7 +177,7 @@ class ShellResources(unittest.TestCase):
             self.compare(EXACT / unit, image, itertools.product([ui], [0, 2], ["missing", "image"]))
         self.compare(EXACT / "fenginterface_images", image,
                      itertools.product([FENG], [0, 2], ["simple"]))
-        self.compare(ppc.BASE / "compare_shell_render_simple_image", image,
+        self.compare(EXACT / "shell_render_simple_image", image,
                      itertools.product([SHELL], [0, 2], ["simple"]))
 
     def test_string_renderers(self):

@@ -39,7 +39,25 @@
     {
       "name": ".text",
       "address": "0x80255944",
-      "size": 1240,
+      "size": 3248,
+      "type": 1
+    },
+    {
+      "name": ".bss",
+      "address": "0x80445e38",
+      "size": 728,
+      "type": 8
+    },
+    {
+      "name": ".sdata",
+      "address": "0x804516a8",
+      "size": 4,
+      "type": 1
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x80452990",
+      "size": 64,
       "type": 1
     }
   ],
@@ -55,6 +73,18 @@
       "address": "0x80255d20",
       "size": 252,
       "binding": 0
+    },
+    {
+      "name": "OSFatal",
+      "address": "0x80255e1c",
+      "size": 340,
+      "binding": 1
+    },
+    {
+      "name": "Halt",
+      "address": "0x80255f70",
+      "size": 1668,
+      "binding": 0
     }
   ],
   "externals": {
@@ -63,7 +93,42 @@
     "OSGetFontTexel": "0x80256d1c",
     "VIGetTvFormat": "0x80260c58",
     "VIConfigure": "0x8025fca4",
-    "VIConfigurePan": "0x802604cc"
+    "VIConfigurePan": "0x802604cc",
+    "OSDisableInterrupts": "0x80257798",
+    "OSDisableScheduler": "0x80259dd0",
+    "OSClearContext": "0x80254e44",
+    "OSSetCurrentContext": "0x80254c4c",
+    "__OSStopAudioSystem": "0x802544bc",
+    "AISetStreamVolLeft": "0x8022c368",
+    "AISetStreamVolRight": "0x8022c394",
+    "VIInit": "0x8025f32c",
+    "VISetBlack": "0x802609fc",
+    "VIFlush": "0x80260860",
+    "OSEnableInterrupts": "0x802577ac",
+    "VIGetRetraceCount": "0x80260a78",
+    "OSGetTime": "0x8025af7c",
+    "__OSCallResetFunctions": "0x802587d4",
+    "OSDefaultExceptionHandler": "0x80253974",
+    "__OSSetExceptionHandler": "0x802538a8",
+    "GXAbortFrame": "0x802449dc",
+    "OSSetArenaLo": "0x802542cc",
+    "OSSetArenaHi": "0x802542c4",
+    "OSGetArenaHi": "0x802542b4",
+    "OSSwitchFiber": "0x80254e14",
+    "strlen": "0x80266b70",
+    "OSAllocFromArenaLo": "0x802542d4",
+    "memmove": "0x8026668c",
+    "EXISetExiCallback": "0x8023e068",
+    "EXIDeselect": "0x8023e680",
+    "EXIUnlock": "0x8023ee08",
+    "EXILock": "0x8023ed14",
+    "OSGetFontEncode": "0x80256904",
+    "OSGetArenaLo": "0x802542bc",
+    "OSLoadFont": "0x802569e8",
+    "VISetNextFrameBuffer": "0x80260990",
+    "DCFlushRange": "0x802545d4",
+    "OSReport": "0x80255298",
+    "PPCHalt": "0x80231658"
   },
   "undefined_in_discarded_code": [
     "__flush_cache",

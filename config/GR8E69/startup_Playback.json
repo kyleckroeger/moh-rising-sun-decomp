@@ -1,0 +1,65 @@
+{
+  "id": "startup_Playback",
+  "source": "src/startup/startup_Playback.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8008a318",
+      "size": 124
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029c734",
+      "size": 24
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295a0c",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x8008a318",
+      "size": 80,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.__nw__Q34EALA9Character8PlaybackUi",
+      "address": "0x8008a368",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "_46_GLOBAL_.N.source_Character_Playback.cppUHaaaa.size": "0x802c21a0",
+    "_46_GLOBAL_.N.source_Character_Playback.cppUHaaaa.g_allocator": "0x802ff1e4",
+    "__Q34EALA9Character13PoolAllocatorPCcUi": "0x8008a394"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Playback.cpp",
+  "original_file_index": 627,
+  "local_externals": [
+    "_46_GLOBAL_.N.source_Character_Playback.cppUHaaaa.size",
+    "_46_GLOBAL_.N.source_Character_Playback.cppUHaaaa.g_allocator"
+  ]
+}

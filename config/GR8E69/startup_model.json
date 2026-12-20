@@ -1,0 +1,43 @@
+{
+  "id": "startup_model",
+  "source": "src/startup/startup_model.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801daa98",
+      "size": 56
+    }
+  ],
+  "functions": [
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x801daa98",
+      "size": 56,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "_Q24EAGL5Model.sVerbosityControl": "0x803ff124"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "model.cpp",
+  "original_file_index": 2604
+}

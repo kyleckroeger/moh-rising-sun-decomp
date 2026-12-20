@@ -1,0 +1,46 @@
+{
+  "id": "startup_projectilebullet",
+  "source": "src/startup/startup_projectilebullet.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8014ed48",
+      "size": 40
+    }
+  ],
+  "functions": [
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x8014ed48",
+      "size": 40,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "g_TracerColor": "0x80330c10"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "projectilebullet.cpp",
+  "original_file_index": 1351,
+  "local_externals": [
+    "g_TracerColor"
+  ]
+}

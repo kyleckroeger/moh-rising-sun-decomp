@@ -1,0 +1,52 @@
+{
+  "id": "startup_SoundDebug",
+  "source": "src/startup/startup_SoundDebug.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8016888c",
+      "size": 48
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295ac0",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x8016888c",
+      "size": 4,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.g_pSoundDebugData",
+      "address": "0x80168890",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {},
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "SoundDebug.cpp",
+  "original_file_index": 1464
+}

@@ -21,7 +21,6 @@ class Game {
 
 bool TLT_FileExists(const char *);
 
-#if defined(DECOMP_COMPARE)
 void Gameloop_LoadLevelPlayIntroMovie(CStaticScreen *screen) {
     Game::GetSingleton()->GetBackgroundThread()->Add(LoadLevelPlayMovie_BackgroundThread, 0, -3, 0, 0);
     if (g_GameSettings.GetCurrentSavePointID()) {
@@ -46,12 +45,12 @@ void Gameloop_LoadLevelPlayIntroMovie(CStaticScreen *screen) {
         break;
     // Both legal cases disable skipping. Separate arms preserve the switch layout.
     case LegalMovie:
-        player.allowSkip = false;
         duringLoad = true;
+        player.allowSkip = false;
         break;
     case LegalIntro:
-        player.allowSkip = false;
         duringLoad = true;
+        player.allowSkip = false;
         break;
     }
     if (duringLoad)
@@ -74,4 +73,3 @@ void Gameloop_LoadLevelPlayIntroMovie(CStaticScreen *screen) {
     if (!noHeap)
         g_pWorld->Return();
 }
-#endif

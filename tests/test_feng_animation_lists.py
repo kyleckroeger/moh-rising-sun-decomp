@@ -15,7 +15,7 @@ from test_shortlist_partials import Run
 
 ROOT = Path(__file__).resolve().parents[1]
 EXACT = {"feng_lerp_values", "feng_lerp_color", "feng_interp_linear_wrapper",
-         "fecode_scroll_axes", "felistbox_ctor"}
+         "fecode_scroll_axes", "felistbox_ctor", "fekeytrack_lookup"}
 
 
 def native_directory(unit):
