@@ -1,0 +1,55 @@
+{
+  "id": "startup_input",
+  "source": "src/startup/startup_input.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800d738c",
+      "size": 108
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295a48",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x800d738c",
+      "size": 64,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.g_bPadInput_RampFromZero",
+      "address": "0x800d73cc",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "g_inputMgr": "0x803077c4",
+    "__13CInputManager": "0x800d6870"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "input.cpp",
+  "original_file_index": 951
+}

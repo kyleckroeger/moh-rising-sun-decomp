@@ -338,7 +338,7 @@ class GameLoopRuntime(unittest.TestCase):
                      (5399, 2, 0, 1), (5399, 2, 1, 1)])
 
     def test_intro_movie(self):
-        self.paired(ppc.BASE / "compare_mainloop_intro_play", intro_movie,
+        self.paired(EXACT / "mainloop_intro_play", intro_movie,
                     [(0, 0, 0, 0, "resume"), (1, 1, 0, 0, "missing"),
                      (0, 0, 0, 0, "ok"), (0, 1, 2048, 1, "ok"),
                      (1, 0, 2048, 0, "ok"), (2, 0, 0, 1, "plain")])

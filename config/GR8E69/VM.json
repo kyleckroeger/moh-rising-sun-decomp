@@ -1,0 +1,155 @@
+{
+  "id": "VM",
+  "source": "src/dolphin/vm/VM.c",
+  "category": "restored_library",
+  "compiler_family": "GC",
+  "compiler_version": "2.6",
+  "compiler_flags": [
+    "-char",
+    "unsigned",
+    "-O4,p",
+    "-inline",
+    "auto",
+    "-sym",
+    "on",
+    "-nodefaults",
+    "-proc",
+    "gekko",
+    "-fp",
+    "hard",
+    "-Cpp_exceptions",
+    "off",
+    "-enum",
+    "int",
+    "-warn",
+    "pragmas",
+    "-requireprotos",
+    "-pragma",
+    "cats off",
+    "-D__GEKKO__",
+    "-DSDK_REVISION=1",
+    "-DRELEASE"
+  ],
+  "include_dirs": [
+    "include/dolphin-sdk",
+    "include/dolphin-sdk/libc"
+  ],
+  "original_file": "VM.c",
+  "original_file_index": 4668,
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80260f3c",
+      "size": 1060,
+      "type": 1
+    },
+    {
+      "name": ".sdata",
+      "address": "0x80451708",
+      "size": 4,
+      "type": 1
+    },
+    {
+      "name": ".sbss",
+      "address": "0x80452490",
+      "size": 24,
+      "type": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "VMInit",
+      "address": "0x80260f3c",
+      "size": 156,
+      "binding": 1
+    },
+    {
+      "name": "VMQuit",
+      "address": "0x80260fd8",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "__VMGetNumPagesInMRAM",
+      "address": "0x80261040",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "VMGetARAMSize",
+      "address": "0x80261048",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "VMGetARAMBase",
+      "address": "0x80261050",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "__VMAllocMRAMSwapSpace",
+      "address": "0x80261058",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "__VMSwapPageIn",
+      "address": "0x80261088",
+      "size": 508,
+      "binding": 1
+    },
+    {
+      "name": "__VMSwapPageOut",
+      "address": "0x80261284",
+      "size": 180,
+      "binding": 1
+    },
+    {
+      "name": "VMStoreAllPages",
+      "address": "0x80261338",
+      "size": 40,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "OSDisableInterrupts": "0x80257798",
+    "VMBASEInit": "0x80261998",
+    "__VMAllocVirtualToARAMLUT": "0x80261850",
+    "__VMAllocARAMToVirtualLUT": "0x802618f8",
+    "OSRestoreInterrupts": "0x802577c0",
+    "VMBASEQuit": "0x80261a64",
+    "__VMSetFreePagesExist": "0x80261370",
+    "__VMSetNextPageToSwap": "0x80261368",
+    "VMSetPageReplacementPolicy": "0x80261360",
+    "OSGetArenaLo": "0x802542bc",
+    "OSSetArenaLo": "0x802542cc",
+    "OSGetTime": "0x8025af7c",
+    "__VMGetPageToReplace": "0x80261378",
+    "VMBASEGetVirtualAddrFromPageInMRAM": "0x80261c98",
+    "ARGetDMAStatus": "0x8022c8fc",
+    "__ARGetInterruptStatus": "0x8022cb8c",
+    "VMBASEIsPageDirty": "0x80261be4",
+    "__VMSetARAMPageAsDirty": "0x80261824",
+    "DCFlushRange": "0x802545d4",
+    "__VMTranslateVMPageToARAMPage": "0x8026178c",
+    "ARStartDMA": "0x8022c938",
+    "VMBASEClearPageTableEntry": "0x80261b28",
+    "__VMIsARAMPageDirty": "0x8026183c",
+    "DCInvalidateRange": "0x802545a8",
+    "ICInvalidateRange": "0x8025468c",
+    "__VMDoesMappingExist": "0x802617cc",
+    "__VMMappingErrorAlert": "0x802617ec",
+    "__ARClearInterrupt": "0x8022cb6c",
+    "VMBASESetPageTableEntry": "0x80261abc",
+    "_savegpr_23": "0x8026d1cc",
+    "_restgpr_23": "0x8026d218",
+    "__div2i": "0x801afea0",
+    "VMBASEGetPhysicalAddrInMRAM": "0x80261c6c",
+    "VMBASEStoreAllPages": "0x8026201c"
+  },
+  "sda_externals": [],
+  "undefined_in_discarded_code": [],
+  "discarded_functions": []
+}

@@ -1,0 +1,47 @@
+{
+  "id": "startup_BuddyLeadBehavior",
+  "source": "src/startup/startup_BuddyLeadBehavior.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800e50e4",
+      "size": 112
+    }
+  ],
+  "functions": [
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x800e50e4",
+      "size": 112,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "g_checkpointMap": "0x8031cf6c",
+    "__builtin_new": "0x801a8910"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "BuddyLeadBehavior.cpp",
+  "original_file_index": 1029,
+  "local_externals": [
+    "g_checkpointMap"
+  ]
+}

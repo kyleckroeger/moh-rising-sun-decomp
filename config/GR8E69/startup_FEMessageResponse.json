@@ -1,0 +1,55 @@
+{
+  "id": "startup_FEMessageResponse",
+  "source": "src/startup/startup_FEMessageResponse.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8004c518",
+      "size": 108
+    },
+    {
+      "name": ".ctors",
+      "address": "0x802959ac",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x8004c518",
+      "size": 64,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I._._10FEResponse",
+      "address": "0x8004c558",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "_17FEMessageResponse.NodePool": "0x802ee5f8",
+    "_vt.9FEMinList": "0x802e1180"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "FEMessageResponse.cpp",
+  "original_file_index": 305
+}

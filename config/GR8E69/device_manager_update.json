@@ -1,0 +1,64 @@
+{
+  "id": "device_manager_update",
+  "source": "src/game/device_manager_update.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800d63c8",
+      "size": 620
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a1c84",
+      "size": 4
+    },
+    {
+      "name": ".data",
+      "address": "0x802c26ac",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "Update__14CDeviceManager",
+      "address": "0x800d63c8",
+      "size": 620,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_port_state_cur": "0x803077b0",
+    "g_port_state_prev": "0x803077a0",
+    "g_port_last_known_good": "0x803077c0",
+    "PAD_active": "0x80216e78",
+    "SetActuatorFX__9CGcDeviceUcUcff": "0x800d5d54",
+    "Reset__9CGcDevice": "0x800d5814",
+    "Update__9CGcDevice": "0x800d5a38",
+    "GetNumPorts__C14CDeviceManager": "0x800d66c0",
+    "GetVSyncs__7CScreen": "0x8005bae8",
+    "PAD_update": "0x80216f28"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "devicemgr.cpp",
+  "original_file_index": 944,
+  "local_externals": [
+    "g_port_state_cur",
+    "g_port_state_prev",
+    "g_port_last_known_good"
+  ]
+}

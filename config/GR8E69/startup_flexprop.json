@@ -1,0 +1,62 @@
+{
+  "id": "startup_flexprop",
+  "source": "src/startup/startup_flexprop.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801269e0",
+      "size": 232
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295a90",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x801269e0",
+      "size": 188,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.kCLASS_MATRIX_NAME",
+      "address": "0x80126a9c",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "g_classes": "0x8032cd80",
+    "__builtin_new": "0x801a8910",
+    "g_properties_map": "0x8032cd90",
+    "g_properties": "0x8032cda0"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "flexprop.cpp",
+  "original_file_index": 1232,
+  "local_externals": [
+    "g_classes",
+    "g_properties_map",
+    "g_properties"
+  ]
+}

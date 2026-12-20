@@ -17,7 +17,7 @@ from test_feng_packages import add_list_stub
 from test_feng_animation_lists import copy_stubs, allocation_stubs
 
 ROOT = Path(__file__).resolve().parents[1]
-EXACT = {'fengine_push_package', 'fetype_startup'}
+EXACT = {'fengine_push_package', 'fetype_startup', 'fepackage_update_object'}
 OBJ, DATA, EXTRA, OUT, GAME, VT = [0x10020000 + i * 0x10000 for i in range(6)]
 
 

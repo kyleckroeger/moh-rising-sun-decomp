@@ -1,0 +1,124 @@
+"""PowerPC checks of the GR8E69 startup ABI with stubbed constructors and allocation."""
+import json
+import unittest
+from pathlib import Path
+
+import test_explosion_grenade as ppc
+from test_sound_controls import Run, native, trace
+
+CONFIG = Path(__file__).resolve().parents[1] / "config/GR8E69"
+INIT = "__static_initialization_and_destruction_0"
+
+
+def manifest(unit):
+    return json.loads((CONFIG / ("startup_" + unit + ".json")).read_text())
+
+
+def addresses(data):
+    return {name: int(value, 16) for name, value in data["externals"].items()}
+
+
+class StartupTables(unittest.TestCase):
+    def test_entries_are_scoped_to_their_initializers(self):
+        by_file = {}
+        for name in json.loads((CONFIG / "project.json").read_text())["units"]:
+            if not name.startswith("startup_"):
+                continue
+            unit = json.loads((CONFIG / name).read_text())
+            scope = unit["original_file"], unit["original_file_index"]
+            by_file.setdefault(scope, []).append(unit)
+        self.assertTrue(by_file)
+        for scope, units in by_file.items():
+            with self.subTest(scope=scope):
+                functions = [f for u in units for f in u["functions"]]
+                self.assertEqual(len(functions), 2)
+                self.assertTrue(all(f["binding"] == 0 for f in functions))
+                init, = [f for f in functions if f["name"] == INIT]
+                entry, = [u for u in units if any(f["name"].startswith("_GLOBAL_.I.") for f in u["functions"])]
+                table, = [s for s in entry["sections"] if s["name"] == ".ctors"]
+                self.assertEqual(table["size"], 4)
+                if len(units) == 2:
+                    self.assertIn(INIT, entry["local_externals"])
+                    self.assertEqual(entry["externals"][INIT], init["address"])
+
+
+@unittest.skipUnless(ppc.Uc, "Install Unicorn to run PowerPC checks")
+class StaticInitialization(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        try:
+            _, ppc.original = ppc.load_target()
+        except (FileNotFoundError, ValueError) as exc:
+            raise unittest.SkipTest(str(exc))
+        ppc.symbols = {s["name"]: s for s in ppc.original.symbols() if s["section"]}
+
+    def instance(self, name):
+        unit = manifest(name)
+        binary = native(unit["id"])
+        if not (binary / "compiled.elf").exists():
+            self.skipTest("Build the linked units first")
+        r = Run(binary)
+        table, = [s for s in unit["sections"] if s["name"] == ".ctors"]
+        entry = unit["functions"][-1]
+        self.assertEqual(r.rd(int(table["address"], 16)), int(entry["address"], 16))
+        return r, entry["name"], addresses(unit)
+
+    def test_pool_mode_priority_name_and_size(self):
+        r, entry, symbols = self.instance("LinearBlend")
+        constructor = "__Q34EALA9Character13PoolAllocatorPCcUi"
+        trace(r, constructor, 3)
+        size, = [a for n, a in symbols.items() if n.endswith(".size")]
+        pool, = [a for n, a in symbols.items() if n.endswith(".g_allocator")]
+        r.wr(size, 1024)
+        r.call(INIT, 1, 65534)
+        r.call(INIT, 0, 65535)
+        self.assertEqual(r.trace, [])
+        r.call(entry)
+        (name, target, label, capacity), = r.trace
+        self.assertEqual((name, target, r.text(label), capacity),
+                         (constructor, pool, "Task Pool (LinearBlend)", 1024))
+
+    def test_schedule_and_popup_order(self):
+        r, entry, symbols = self.instance("bsbifunc")
+        trace(r, "__10BSSchedule", 1)
+        trace(r, "__12PopUpMessage", 1)
+        r.call(entry)
+        names = ["DistanceToTarget", "TargetSearch", "TargetCheck", "CorpseSearch",
+                 "CheckObjectsInsideRange", "CheckObjectsOutsideRange",
+                 "CheckObjectsInsideAngularRange", "CheckObjectsOutsideAngularRange", "Position"]
+        expected = [symbols["g_" + name + "Schedule"] for name in names]
+        expected += [symbols["g_CheckObjects" + side + "RangeSchedule_Secondary"]
+                     for side in ("Inside", "Outside")]
+        self.assertEqual(r.trace, [("__10BSSchedule", a) for a in expected] +
+                         [("__12PopUpMessage", symbols["g_popUpMessage"])])
+
+    def test_empty_loader_trees(self):
+        r, entry, symbols = self.instance("EAGLLoader")
+        nodes = (0x10100000, 0x10100100)
+        sizes = []
+
+        def allocate():
+            sizes.append(r.rr(3))
+            return nodes[len(sizes) - 1]
+
+        r.at("__builtin_new", allocate)
+        r.call(entry)
+        self.assertEqual(sizes, [36, 24])
+        for suffix, node in zip((".g_mapByFilename", ".g_mapByPointer"), nodes):
+            tree, = [address for name, address in symbols.items() if name.endswith(suffix)]
+            self.assertEqual((r.rd(tree + 4), r.rd(tree + 8)), (node, 0))
+            self.assertEqual((r.rd(node + 4), r.rd(node + 8), r.rd(node + 12)), (0, node, node))
+
+    def test_slot_hash_destinations(self):
+        r, entry, symbols = self.instance("SaveSlotPopup")
+        labels = []
+
+        def hash_label():
+            labels.append(r.text(r.rr(3)))
+            return 1000 + len(labels)
+
+        r.at("FEHashUpper__FPCc", hash_label)
+        r.call(entry)
+        self.assertEqual(labels, ["Label%d" % i for i in range(20)])
+        base = symbols["g_uSlotLabels"]
+        self.assertEqual([r.rd(base + i * 4) for i in range(20)], list(range(1001, 1021)))

@@ -1,0 +1,56 @@
+{
+  "id": "startup_Moh3",
+  "source": "src/startup/startup_Moh3.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8005ae90",
+      "size": 184
+    }
+  ],
+  "functions": [
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x8005ae90",
+      "size": 184,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "g_Shell": "0x802f4420",
+    "__12ShellManager": "0x8017ef3c",
+    "g_PauseScreen": "0x802f8040",
+    "__10CPauseMenu": "0x8017deb0",
+    "g_GameSettings": "0x802f80c8",
+    "__13CGameSettings": "0x8016d204",
+    "g_hMemoryCard": "0x802f9884",
+    "g_StaticScreen": "0x802f9888",
+    "__13CStaticScreen": "0x8019fb08",
+    "g_cheats": "0x802f98e4",
+    "Reset__15CShippingCheats": "0x80278dbc",
+    "g_screen": "0x802f9920",
+    "__11CScreenEAGL12EScreenWidth12EFrameFormat12EDepthFormat": "0x8005bdc4",
+    "g_GameFlow": "0x802f9ce0"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Moh3.cpp",
+  "original_file_index": 384
+}

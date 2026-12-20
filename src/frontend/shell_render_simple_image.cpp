@@ -3,9 +3,9 @@
 #include "Screen.h"
 #include "Color.h"
 
-#if defined(DECOMP_COMPARE)
 void ShellManager::RenderSimpleImage(FESimpleImage *image) {
     CSprite sprite(0, CSprite::SpriteLoadUnknown1);
+    CSprite &renderer = sprite;
     FEObjData *data = (FEObjData *)image->data;
     COORD4 points[4];
     points[0].x = -0.5f; points[0].y = -0.5f; points[0].z = 0.0f; points[0].w = 1.0f;
@@ -34,6 +34,5 @@ void ShellManager::RenderSimpleImage(FESimpleImage *image) {
             PackChannels(color.a, color.r, color.g, color.b);
     }
 
-    sprite.DrawQuadNoTex(points, colors);
+    renderer.DrawQuadNoTex(points, colors);
 }
-#endif

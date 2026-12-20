@@ -1,5 +1,4 @@
 // AI-assisted GR8E69 reconstruction; see docs/research/feng-lifecycle.md.
-#ifdef DECOMP_COMPARE
 #include "FEngine.h"
 #include "FEScript.h"
 #include "FEngElements.h"
@@ -25,17 +24,16 @@ void FEPackage::UpdateObject(FEObject *object, long elapsed) {
                 if (script->events.count) IssueScriptMessages(engine, object, script, oldTime, end);
                 script->time = script->unknown_c + 1; break;
             case 1:
-                if ((long)script->unknown_c < 1) script->time = 0;
-                else {
+                if ((long)script->unknown_c > 0) {
                     if (script->events.count) IssueScriptMessages(engine, object, script, oldTime, end);
                     script->time %= (long)script->unknown_c;
                     if (script->events.count) IssueScriptMessages(engine, object, script, 0, script->time);
                     object->SetupMoveToTracks();
-                }
+                } else script->time = 0;
                 break;
             case 2:
-                if ((long)script->unknown_c < 1) script->time = 0;
-                else script->time %= (long)script->unknown_c * 2;
+                if ((long)script->unknown_c > 0) script->time %= (long)script->unknown_c * 2;
+                else script->time = 0;
                 break;
             }
         }
@@ -60,8 +58,8 @@ void FEPackage::UpdateObject(FEObject *object, long elapsed) {
     if (!(executing && oldTime == script->time && oldTime == (long)script->unknown_c + 1 && !(object->flags & 0x400000)))
         UpdateObjectTracks(object, script);
     switch (object->type) {
-    case 4: ((FEListBox *)object)->Update((float)elapsed); break;
     case 5: UpdateGroup((FEGroup *)object, elapsed); break;
+    case 4: ((FEListBox *)object)->Update((float)elapsed); break;
     case 6: ((FECodeListBox *)object)->Update((float)elapsed); break;
     case 7: if (executing) ((FEMovie *)object)->unknown_58 += elapsed; break;
     }
@@ -70,4 +68,3 @@ void FEPackage::UpdateObject(FEObject *object, long elapsed) {
     object->flags &= uHoldDirtyFlags | 0xffbfffff;
     if (object->flags & 0x1c00000) object->flags |= 0x2000000;
 }
-#endif

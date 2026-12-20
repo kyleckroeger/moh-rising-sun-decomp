@@ -1,0 +1,81 @@
+{
+  "id": "startup_bsbifunc",
+  "source": "src/startup/startup_bsbifunc.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8011d340",
+      "size": 240
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295a88",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x8011d340",
+      "size": 196,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.g_BIFCRCArray",
+      "address": "0x8011d404",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "g_DistanceToTargetSchedule": "0x80326208",
+    "__10BSSchedule": "0x8011e6cc",
+    "g_TargetSearchSchedule": "0x80326224",
+    "g_TargetCheckSchedule": "0x80326240",
+    "g_CorpseSearchSchedule": "0x8032625c",
+    "g_CheckObjectsInsideRangeSchedule": "0x80326278",
+    "g_CheckObjectsOutsideRangeSchedule": "0x80326294",
+    "g_CheckObjectsInsideAngularRangeSchedule": "0x803262b0",
+    "g_CheckObjectsOutsideAngularRangeSchedule": "0x803262cc",
+    "g_PositionSchedule": "0x803262e8",
+    "g_CheckObjectsInsideRangeSchedule_Secondary": "0x80326304",
+    "g_CheckObjectsOutsideRangeSchedule_Secondary": "0x80326320",
+    "g_popUpMessage": "0x8032633c",
+    "__12PopUpMessage": "0x80178294"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "bsbifunc.cpp",
+  "original_file_index": 1146,
+  "local_externals": [
+    "g_DistanceToTargetSchedule",
+    "g_TargetSearchSchedule",
+    "g_TargetCheckSchedule",
+    "g_CorpseSearchSchedule",
+    "g_CheckObjectsInsideRangeSchedule",
+    "g_CheckObjectsOutsideRangeSchedule",
+    "g_CheckObjectsInsideAngularRangeSchedule",
+    "g_CheckObjectsOutsideAngularRangeSchedule",
+    "g_PositionSchedule",
+    "g_CheckObjectsInsideRangeSchedule_Secondary",
+    "g_CheckObjectsOutsideRangeSchedule_Secondary",
+    "g_popUpMessage"
+  ]
+}

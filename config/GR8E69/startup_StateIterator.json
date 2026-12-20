@@ -1,0 +1,54 @@
+{
+  "id": "startup_StateIterator",
+  "source": "src/startup/startup_StateIterator.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800867c8",
+      "size": 80
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029bbc8",
+      "size": 20
+    }
+  ],
+  "functions": [
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x800867c8",
+      "size": 80,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "_51_GLOBAL_.N.source_Character_StateIterator.cppAPaaaa.size": "0x802c2178",
+    "_51_GLOBAL_.N.source_Character_StateIterator.cppAPaaaa.g_allocator": "0x802ff130",
+    "__Q34EALA9Character13PoolAllocatorPCcUi": "0x8008a394"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "StateIterator.cpp",
+  "original_file_index": 596,
+  "local_externals": [
+    "_51_GLOBAL_.N.source_Character_StateIterator.cppAPaaaa.size",
+    "_51_GLOBAL_.N.source_Character_StateIterator.cppAPaaaa.g_allocator"
+  ]
+}

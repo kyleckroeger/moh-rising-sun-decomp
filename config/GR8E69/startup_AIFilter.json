@@ -1,0 +1,44 @@
+{
+  "id": "startup_AIFilter",
+  "source": "src/startup/startup_AIFilter.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800d97cc",
+      "size": 64
+    }
+  ],
+  "functions": [
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x800d97cc",
+      "size": 64,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "g_aigAIFilterGlobalObject": "0x80309bfc",
+    "__15CAIFilterGlobal": "0x800d84d0"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AIFilter.cpp",
+  "original_file_index": 970
+}

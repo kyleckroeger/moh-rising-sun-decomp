@@ -1,0 +1,55 @@
+{
+  "id": "startup_Objectives",
+  "source": "src/startup/startup_Objectives.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8017c534",
+      "size": 108
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295ad8",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x8017c534",
+      "size": 64,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.__17CPlayerObjectives",
+      "address": "0x8017c574",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "g_Objectives": "0x803e81a4",
+    "__17CPlayerObjectives": "0x8017bf10"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Objectives.cpp",
+  "original_file_index": 1555
+}

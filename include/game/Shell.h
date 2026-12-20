@@ -15,16 +15,32 @@ struct CInputEvent {
 class CGcDevice {
   public:
     CGcDevice() : port(-1), field8dc(0.0f), field8e0(0.0f), field8e4(0), field8e8(0.0f) {}
-    void Reset();
+    signed char GetPort() const { return port; }
+    void SetPort(signed char value) { port = value; }
+    int Reset();
     void Update();
-    void SetActuatorFX(unsigned char, unsigned char, float, float);
+    int SetActuatorFX(unsigned char, unsigned char, float, float);
     void UpdateActuators(float);
     const void *GetInputState() const;
     CInputEvent *GetEventTable();
     const CInputEvent *GetEventTable() const;
 
     signed char port;
-    unsigned char unknown01[0x8dc - 1];
+    unsigned char unknown01;
+    unsigned short buttons;
+    unsigned char input[26];
+    unsigned char unknown1e[2];
+    struct Actuator {
+        int effect;
+        float duration;
+        float intensity;
+        float remaining;
+        float onTime;
+        float offTime;
+        int active;
+        int running;
+    } actuators[2]; // +0x20, selected by an index with a 32-byte stride.
+    CInputEvent events[181]; // 2172 bytes copied from masterEventTable by Reset.
     float field8dc;
     float field8e0;
     int field8e4;
@@ -37,6 +53,7 @@ class CGcDevice {
 class CDeviceManager {
   public:
     CDeviceManager();
+    void Update();
     void SetPort(unsigned char, signed char);
     int GetNumDevices() const;
     int GetNumPorts() const;

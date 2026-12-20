@@ -1,0 +1,60 @@
+{
+  "id": "startup_Animation",
+  "source": "src/startup/startup_Animation.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8007f220",
+      "size": 100
+    },
+    {
+      "name": ".ctors",
+      "address": "0x802959ec",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x8007f220",
+      "size": 56,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.Shutdown__Q34EALA9Character9Animation",
+      "address": "0x8007f258",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "MAX_PLAYBACK_RATE": "0x802c2148",
+    "_Q34EALA9Character9Animation.ms_fPlaybackRate": "0x802fbf80",
+    "g_hLoader": "0x802fbf84"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Animation.cpp",
+  "original_file_index": 560,
+  "local_externals": [
+    "MAX_PLAYBACK_RATE",
+    "g_hLoader"
+  ]
+}

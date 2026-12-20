@@ -565,7 +565,9 @@ The device manager holds four 2284-byte `CGcDevice` records, each with a signed 
 (-1 for none), input state at `+2` and an event table at `+0x60`. The count is at `+0x23b0`.
 The [constructor](research/frontline-review.md) initializes the four slots and
 clears both file-local port tables in the `devicemgr.cpp` scope.
-`SetPort`, `GetDeviceState`, `Update`, `IsActive` and `GetCurrentState` remain original.
+[The controller update and port queries](research/gameplay-linking.md) use the
+same records. The manager samples PAD once per new VSync after checking for
+changes to connected devices.
 
 ## Animated-texture controls
 

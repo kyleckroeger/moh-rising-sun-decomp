@@ -1010,6 +1010,12 @@
       "modified": true
     },
     {
+      "path": "src/dolphin/dvd/dvdFatal.c",
+      "upstream_path": "src/dvd/dvdFatal.c",
+      "upstream_sha256": "94aa6b8d5abbdca658b67789d847d9f63d215936c6bfe10f5108fde05d47c417",
+      "modified": true
+    },
+    {
       "path": "src/dolphin/dvd/dvderror.c",
       "upstream_path": "src/dvd/dvderror.c",
       "upstream_sha256": "f12f08430c472e4d748bf2ed408df7291f67dd36bff77735cd4cd9bd8f745719",

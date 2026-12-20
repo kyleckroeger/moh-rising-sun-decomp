@@ -1,0 +1,59 @@
+{
+  "id": "startup_HeadsUpDisplay",
+  "source": "src/startup/startup_HeadsUpDisplay.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80178228",
+      "size": 108
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802acf64",
+      "size": 4
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295ad0",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x80178228",
+      "size": 64,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.g_pAlliedIcon",
+      "address": "0x80178268",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "_15CHeadsUpDisplay.radarObjects": "0x803e7a40"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "HeadsUpDisplay.cpp",
+  "original_file_index": 1509
+}

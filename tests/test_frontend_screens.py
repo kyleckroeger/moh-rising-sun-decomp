@@ -14,7 +14,8 @@ import test_explosion_grenade as ppc
 from test_shortlist_partials import Run
 
 ROOT = Path(__file__).resolve().parents[1]
-EXACT = {'shell_accept_pad', 'handler_mp_skin', 'handler_special_features_events'}
+EXACT = {'shell_accept_pad', 'handler_mp_skin', 'handler_special_features_events',
+         'shell_start_mp', 'handler_coop_level_start'}
 OBJ, PKG, ENG, BUTTON, CORE, EXTRA, VT = [0x10020000, 0x10030000, 0x10040000, 0x10050000, 0x10060000, 0x100a0000, 0x100b0000]
 
 

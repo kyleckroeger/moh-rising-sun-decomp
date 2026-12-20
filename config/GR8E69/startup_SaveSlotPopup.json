@@ -1,0 +1,63 @@
+{
+  "id": "startup_SaveSlotPopup",
+  "source": "src/startup/startup_SaveSlotPopup.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801a2e74",
+      "size": 436
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b6558",
+      "size": 160
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295aec",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x801a2e74",
+      "size": 392,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.Instance__14CSaveSlotPopup",
+      "address": "0x801a2ffc",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "g_uSlotLabels": "0x803e8a3c",
+    "FEHashUpper__FPCc": "0x800499a4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "SaveSlotPopup.cpp",
+  "original_file_index": 2079,
+  "local_externals": [
+    "g_uSlotLabels"
+  ]
+}

@@ -1,9 +1,38 @@
+// AI-assisted adaptation of dolsdk2004. See docs/research/library-restoration.md.
 #include <dolphin.h>
 #include <dolphin/os.h>
 #include <dolphin/gx.h>
 #include <dolphin/exi.h>
 
 #include "__os.h"
+
+typedef struct OSFatalParam {
+    GXColor fg;
+    GXColor bg;
+    const char* msg;
+} OSFatalParam;
+
+static OSFatalParam FatalParam;
+static OSContext FatalContext;
+
+// prototypes
+static void Halt();
+
+static inline void ScreenClear(void* xfb, u16 xfbW, u16 xfbH, GXColor yuv) {
+    int i;
+    int j;
+    u8* ptr;
+
+    ptr = xfb;
+    for (i = 0; i < xfbH; i++) {
+        for (j = 0; j < xfbW; j += 2) {
+            *ptr++ = yuv.r;
+            *ptr++ = yuv.g;
+            *ptr++ = yuv.r;
+            *ptr++ = yuv.b;
+        }
+    }
+}
 
 static void ScreenReport(void* xfb, u16 xfbW, u16 xfbH, GXColor yuv, s32 x, s32 y, s32 leading, const char* string) {
     u8* ptr;
@@ -110,3 +139,110 @@ static void ConfigureVideo(u16 xfbW, u16 xfbH) {
     VIConfigurePan(0, 0, 640, 480);
 }
 
+static inline GXColor RGB2YUV(GXColor rgb) {
+    f32 Y;
+    f32 Cb;
+    f32 Cr;
+    GXColor yuv;
+
+    Y  = 0.5f + (16.0f + ((0.098f * (f32) rgb.b) + ((0.257f * (f32) rgb.r) + (0.504f * (f32) rgb.g))));
+    Cb = 0.5f + (128.0f + ((0.439f * (f32) rgb.b) + ((-0.148f * (f32) rgb.r) - (0.291f * (f32) rgb.g))));
+    Cr = 0.5f + (128.0f + (((0.439f * (f32) rgb.r) - (0.368f * (f32) rgb.g)) - (0.071f * (f32) rgb.b)));
+
+    yuv.r = (Y > 235.0f) ? 235.0f : (Y < 16.0f) ? 16.0f : Y;
+    yuv.g = (Cb > 240.0f) ? 240.0f : (Cb < 16.0f) ? 16.0f : Cb;
+    yuv.b = (Cr > 240.0f) ? 240.0f : (Cr < 16.0f) ? 16.0f : Cr;
+    yuv.a = 0;
+
+    return yuv;
+}
+
+void OSFatal(GXColor fg, GXColor bg, const char* msg) {
+    OSBootInfo* bootInfo;
+    u32 count;
+    OSTime t;
+
+    bootInfo = (OSBootInfo*)OSPhysicalToCached(0);
+    OSDisableInterrupts();
+    OSDisableScheduler();
+    OSClearContext(&FatalContext);
+    OSSetCurrentContext(&FatalContext);
+    __OSStopAudioSystem();
+    AISetStreamVolLeft(0);
+    AISetStreamVolRight(0);
+    VIInit();
+    VISetBlack(TRUE);
+    VIFlush();
+    OSEnableInterrupts();
+
+    count = VIGetRetraceCount();
+    do {} while ((s32)(VIGetRetraceCount() - count) < 1);
+
+    t = OSGetTime();
+    while (!__OSCallResetFunctions(FALSE) && OSGetTime() - t < OSMillisecondsToTicks(1000)) {}
+
+    OSDisableInterrupts();
+    __OSCallResetFunctions(TRUE);
+    __OSSetExceptionHandler(8, &OSDefaultExceptionHandler);
+    GXAbortFrame();
+    OSSetArenaLo((void*)0x81200000);
+    OSSetArenaHi(bootInfo->FSTLocation);
+
+    FatalParam.fg = fg;
+    FatalParam.bg = bg;
+    FatalParam.msg = msg;
+    OSSwitchFiber((u32)&Halt, (u32)OSGetArenaHi());
+}
+
+static void Halt() {
+    u32 count;
+    OSFontHeader* fontData;
+    void* xfb;
+    u32 len;
+    OSFatalParam* fp;
+
+    OSEnableInterrupts();
+    fp = &FatalParam;
+    len = strlen(fp->msg) + 1;
+    fp->msg = memmove(OSAllocFromArenaLo(len, DOLPHIN_ALIGNMENT), fp->msg, len);
+
+    EXISetExiCallback(0, NULL);
+    EXISetExiCallback(2, NULL);
+
+    while (!EXILock(0, 1, NULL)) {
+        do {} while ((__EXIRegs[3] & 1) == 1);
+        EXIDeselect(0);
+        EXIUnlock(0);
+    }
+    EXIUnlock(0);
+
+    do {} while ((__EXIRegs[3] & 1) == 1);
+
+    if (OSGetFontEncode() == OS_FONT_ENCODE_SJIS) {
+        fontData = OSAllocFromArenaLo(0x90EE4, DOLPHIN_ALIGNMENT);
+    } else {
+        fontData = OSAllocFromArenaLo(0x10120, DOLPHIN_ALIGNMENT);
+    }
+    OSLoadFont(fontData, OSGetArenaLo());
+
+    xfb = OSAllocFromArenaLo(0x96000, DOLPHIN_ALIGNMENT);
+    ScreenClear(xfb, 640, 480, RGB2YUV(fp->bg));
+    VISetNextFrameBuffer(xfb);
+    ConfigureVideo(640, 480);
+    VIFlush();
+
+    count = VIGetRetraceCount();
+    do {} while ((s32)(VIGetRetraceCount() - count) < 2);
+
+    ScreenReport(xfb, 640, 480, RGB2YUV(fp->fg), 48, 100, fontData->leading, fp->msg);
+    DCFlushRange(xfb, 0x96000);
+    VISetBlack(FALSE);
+    VIFlush();
+
+    count = VIGetRetraceCount();
+    do {} while ((s32)(VIGetRetraceCount() - count) < 1);
+
+    OSDisableInterrupts();
+    OSReport("%s\n", fp->msg);
+    PPCHalt();
+}

@@ -14,7 +14,7 @@ from test_shortlist_partials import Run
 from test_feng_animation_lists import copy_stubs, allocation_stubs
 
 ROOT = Path(__file__).resolve().parents[1]
-EXACT = {"fe_stricmp", "felocale_copy_string", "fetype_find", "fengine_unload_library"}
+EXACT = {"fe_stricmp", "felocale_copy_string", "fetype_find", "fengine_unload_library", "fetypenode_fields"}
 
 
 def native_directory(unit):

@@ -74,14 +74,13 @@ Any input resets the timer. With no input, the shell checks the demo-screen flag
 at 1,800 ticks. At 5,400 ticks the legal intro instead requests automatic playback
 and sets the flag at `g_GameFlow + 0xc`. The field name `startingMP` remains tentative.
 
-`Gameloop_LoadLevelPlayIntroMovie` remains guarded by `DECOMP_COMPARE`. Rebuild
-its comparison with `python3 tools/comparisons.py`. It has 31 differing bytes out
-of 596 and 99.140940% objdiff similarity. The original function remains in the
-image with no source credit. Intro playback differs in saved
-register use and frame size. The target retains the zero save-point result
-across calls and reuses it to disable skipping. The legal movie cases share
-that behavior. Borrowing can change the requested heap size, so the return
-decision uses the original request.
+[`Gameloop_LoadLevelPlayIntroMovie`](../src/game/mainloop_intro_play.cpp)
+matches all 596 code bytes and its eight-byte constant pool. In both legal
+movie cases, setting playback during loading before clearing the skip flag
+reproduces the original register allocation. The target retains the zero
+save-point result across calls and reuses it to disable skipping. Borrowing
+can change the requested heap size, so the return decision uses the original
+request.
 
 [`test_game_loop.py`](../tests/test_game_loop.py) runs the original and
 rebuilt PowerPC routines in Unicorn with external calls stubbed. It checks

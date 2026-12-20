@@ -1,0 +1,44 @@
+{
+  "id": "startup_rendercontext",
+  "source": "src/startup/startup_rendercontext.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801dc4c4",
+      "size": 80
+    }
+  ],
+  "functions": [
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x801dc4c4",
+      "size": 80,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "_Q24EAGL22RenderContextExtension.sVerbosityControl": "0x802cdbd0",
+    "_Q24EAGL26RenderContextExtensionBase.sVerbosityControl": "0x802cdbc4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "rendercontext.cpp",
+  "original_file_index": 2616
+}

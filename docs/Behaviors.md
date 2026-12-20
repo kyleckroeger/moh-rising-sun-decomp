@@ -258,8 +258,7 @@ seven selectors. These checks do not establish in-game behavior.
 ## Bot decisions and pickups
 
 These AI-assisted fragments use the GR8E69 symbols and instruction streams
-for `Graph.cpp`, `BotWeapon.cpp`, `BotState.cpp` and `Bot_Object.cpp`. The 29
-linked routines account for 6,320 bytes. The layouts in `AIBot.h` describe
+for `Graph.cpp`, `BotWeapon.cpp`, `BotState.cpp` and `Bot_Object.cpp`. The layouts in `AIBot.h` describe
 observed accesses. Field names and helper boundaries remain inferred.
 
 * The graph constructor clears the point count. `Set` installs a pointer and a
@@ -285,11 +284,10 @@ observed accesses. Field names and helper boundaries remain inferred.
   minus 1.5. The bot's `IsPointVisible` flips the low result bit. The two-vector
   free function of the same name is a separate partial.
 
-The comparison build uses the same ProDG profile. `CBotObject::GetValue`
-matches all 660 bytes beside the linked `BotEvent` and partial `UpdateEnemyInfo`.
-The standalone read-only pool ends in different alignment padding, so the
-query remains exact-unlinked and the callback counts only once. Asking for
-`PostureType` also changes the capsule segment, an observable side effect.
+[`CBotObject::GetValue`, `BotEvent` and `UpdateEnemyInfo`](research/gameplay-linking.md)
+link together with their complete literal pool. Asking for `PostureType` also
+changes the capsule segment. `GetFollowTeammatePos` queries the target through
+the scene node and returns a copy with its fourth component set to one.
 
 | Partial routine | Differing bytes | Outstanding work |
 | --- | ---: | --- |
@@ -299,7 +297,6 @@ query remains exact-unlinked and the callback counts only once. Asking for
 | `FindHealth` | 744 | Candidate list addressing and register allocation |
 | `FindAmmo` | 711 | Same loop, moved entry in the comparison build |
 | `FindWeapon` | 699 | Same loop, moved entry in the comparison build |
-| `UpdateEnemyInfo` | 913 | Frame size, loop-local vector and final stores |
 | `IsObjectInBotFieldOfView` | 546 | Direction, height and obstruction checks |
 | `UpdateTargetting` | 206 | Timer branches and graph input calculation |
 
