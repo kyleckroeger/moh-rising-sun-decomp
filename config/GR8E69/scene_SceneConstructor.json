@@ -1,0 +1,49 @@
+{
+  "id": "scene_SceneConstructor",
+  "source": "src/scene/SceneConstructor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80145e18",
+      "size": 2924
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a87d8",
+      "size": 28
+    }
+  ],
+  "functions": [
+    {
+      "name": "__6CScene",
+      "address": "0x80145e18",
+      "size": 2924,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "memset": "0x80266778",
+    "DWI_free": "0x801a8894",
+    "DWI_allocalign": "0x801a8744",
+    "__as__10CCollisionRC10CCollision": "0x80133d84",
+    "_._10CCollision": "0x80133d10"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "scene.cpp",
+  "original_file_index": 1338
+}

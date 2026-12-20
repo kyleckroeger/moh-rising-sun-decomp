@@ -7,7 +7,7 @@ void CScene::AddPlayer(CPlayerObject *player) {
     command.arg0 = player;
     command.arg1 = 0;
     if (locked)
-        queue.items[queue.count++] = command;
+        queue.data[queue.count++] = command;
     else
         AddPlayer_now(command);
 }
@@ -18,7 +18,7 @@ void CScene::SetWorld(CWorldObject *newWorld) {
     command.arg0 = newWorld;
     command.arg1 = 0;
     if (locked)
-        queue.items[queue.count++] = command;
+        queue.data[queue.count++] = command;
     else
         SetWorld_now(command);
 }
@@ -29,7 +29,7 @@ void CScene::SetCamera(CCamera *camera) {
     command.arg0 = camera;
     command.arg1 = 0;
     if (locked)
-        queue.items[queue.count++] = command;
+        queue.data[queue.count++] = command;
     else
         SetCamera_now(command);
 }
@@ -40,7 +40,7 @@ void CScene::SetSkyBox(CSkyBox *skyBox) {
     command.arg0 = skyBox;
     command.arg1 = 0;
     if (locked)
-        queue.items[queue.count++] = command;
+        queue.data[queue.count++] = command;
     else
         SetSkyBox_now(command);
 }
@@ -51,7 +51,7 @@ void CScene::Add(ISceneNode &node, ISceneNode *) {
     command.arg0 = &node;
     command.arg1 = 0;
     if (locked)
-        queue.items[queue.count++] = command;
+        queue.data[queue.count++] = command;
     else
         AddNode_now(command);
 }
@@ -62,7 +62,7 @@ void CScene::Remove(ISceneNode &node) {
     command.arg0 = &node;
     command.arg1 = 0;
     if (locked)
-        queue.items[queue.count++] = command;
+        queue.data[queue.count++] = command;
     else
         RemoveNode_now(command);
 }

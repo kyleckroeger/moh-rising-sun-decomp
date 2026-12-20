@@ -51,5 +51,5 @@ void CScene::ExcludeCollision(const ISceneNode &a, const ISceneNode &b, int valu
     }
     SExclusionEntry *found = FindEntry(exclusions.Begin(), exclusions.End(), entry);
     if (found == exclusions.End())
-        exclusions.items[exclusions.count++] = entry;
+        exclusions.data[exclusions.count++] = entry;
 }

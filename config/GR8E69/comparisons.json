@@ -320,6 +320,11 @@
     "comparisons/hud_draw_target.json",
     "comparisons/camera_point_visible.json",
     "comparisons/script_fire_all_guns.json",
-    "comparisons/script_fire_all_turret.json"
+    "comparisons/script_fire_all_turret.json",
+    "comparisons/scene_SatisfyConstraints.json",
+    "comparisons/scene_ScenePairSort.json",
+    "comparisons/scene_SweepAllExtents.json",
+    "comparisons/scene_AddConstraints.json",
+    "comparisons/scene_ConstraintSort.json"
   ]
 }
