@@ -1,0 +1,52 @@
+{
+  "id": "compartment_instance_load",
+  "source": "src/geometry/compartment_instance_load.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/stlport-runtime",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80072460",
+      "size": 1060
+    }
+  ],
+  "functions": [
+    {
+      "name": "LoadInstDef__Q212CCompartment14CInstanceModelP11InstanceDefiP8CRtcFileP9CPTHeader",
+      "address": "0x80072460",
+      "size": 1060,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "ReserveModelSpace__Q212CCompartment14CInstanceModeli": "0x8007233c",
+    "GetRelocationTable__C8CRtcFileR15RelocationTable": "0x8005cfdc",
+    "LoadFromMemory__Q24EALA10EAGLLoaderPvUiT1PCc": "0x801ac190",
+    "_Q24EAGL13DynamicLoader.ModelType": "0x802be26c",
+    "__builtin_new": "0x801a8910",
+    "__builtin_delete": "0x801a8990",
+    "memmove": "0x8026668c",
+    "SetTextures__Q24EAGL5ModelPCc": "0x801d9a94",
+    "GetNextSymbol__CQ24EAGL13DynamicLoaderPCcRiRQ34EAGL13DynamicLoader6Symbol": "0x801eae88",
+    "Release__Q24EAGL13DynamicLoader": "0x801eacb0"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "compartment.cpp",
+  "original_file_index": 517
+}

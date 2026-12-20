@@ -20,5 +20,5 @@ void CCompartment::LoadShared() {
     g_GlobalCpt.database = (CDB *)TLT_LoadFileFromLevelBigFile(databaseName, 0);
     g_GlobalCpt.Init(0);
     g_GlobalCpt.collisionVolume.Init(g_GlobalCpt.database);
-    CSurfaceType::InitClass(g_GlobalCpt.database, *(CDB **)g_GlobalCpt.unknown_b0);
+    CSurfaceType::InitClass(g_GlobalCpt.database, g_GlobalCpt.detailDatabase);
 }

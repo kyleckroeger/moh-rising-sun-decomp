@@ -1,0 +1,44 @@
+{
+  "id": "eagl_tar_iterator",
+  "source": "src/eagl/eagl_tar_iterator.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8027b3f8",
+      "size": 116
+    }
+  ],
+  "functions": [
+    {
+      "name": "__Q44EAGL5Model10ModelShape12TAR_iteratorPPciiiPQ212EAGLInternal8BitField",
+      "address": "0x8027b3f8",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "__ml__CQ44EAGL5Model10ModelShape12TAR_iterator",
+      "address": "0x8027b414",
+      "size": 88,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GetBit__CQ212EAGLInternal8BitFieldi": "0x801eb78c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

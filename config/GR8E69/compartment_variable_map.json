@@ -1,0 +1,47 @@
+{
+  "id": "compartment_variable_map",
+  "source": "src/geometry/compartment_variable_map.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/stlport-runtime",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8027b77c",
+      "size": 24
+    }
+  ],
+  "functions": [
+    {
+      "name": "capacity__C11VariableMap",
+      "address": "0x8027b77c",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "index__11VariableMapii",
+      "address": "0x8027b788",
+      "size": 12,
+      "binding": 1
+    }
+  ],
+  "externals": {},
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "compartment.cpp",
+  "original_file_index": 517
+}

@@ -8,7 +8,6 @@ class CAnimObjectFactory {
     void AddDynamicLoaderToRelease(EAGL::DynamicLoader *);
 };
 extern CAnimObjectFactory g_AnimObjFactory;
-extern const char modelType[] __asm__("_Q24EAGL13DynamicLoader.ModelType");
 
 namespace EALA {
 namespace Character {
@@ -21,7 +20,7 @@ Mesh::Mesh(const char *file, bool flag) : model(0), noSortedPass(1) {
     g_AnimObjFactory.AddDynamicLoaderToRelease(resource);
     int index = 0;
     EAGL::DynamicLoader::Symbol symbol;
-    if (!resource->GetNextSymbol(modelType, index, symbol))
+    if (!resource->GetNextSymbol(EAGL::DynamicLoader::ModelType, index, symbol))
         return;
     model = (EAGL::Model *)symbol.data;
     if (!model)

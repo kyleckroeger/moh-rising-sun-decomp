@@ -1,0 +1,40 @@
+{
+  "id": "compare_eagl_model_textures",
+  "source": "src/eagl/eagl_model_textures.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801d9a94",
+      "size": 996
+    }
+  ],
+  "functions": [
+    {
+      "name": "SetTextures__Q24EAGL5ModelPCc",
+      "address": "0x801d9a94",
+      "size": 996,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__Q34EAGL5Model19ModelShape_iteratorPii": "0x8028ffe0",
+    "GetMemoryImageSize__CQ212EAGLInternal8BitField": "0x801eb7c4",
+    "SHAPE_longname": "0x80206ba4",
+    "strlen": "0x80266b70",
+    "SHAPE_name": "0x80206e94",
+    "strcmp": "0x802669b4",
+    "__Q44EAGL5Model10ModelShape12TAR_iteratorPPciiiPQ212EAGLInternal8BitField": "0x8027b3f8",
+    "GetBit__CQ212EAGLInternal8BitFieldi": "0x801eb78c",
+    "SwapShape__Q24EAGL3TARPC5SHAPE": "0x801e0dfc"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "comparison_functions": [
+    "SetTextures__Q24EAGL5ModelPCc"
+  ],
+  "context_units": [],
+  "evidence": "docs/research/level-setup.md",
+  "profile_from": "eagl_tar_swap_shape.json"
+}

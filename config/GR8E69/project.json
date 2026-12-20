@@ -3409,7 +3409,21 @@
     "hud_draw_timer.json",
     "scene_CompareConstraints.json",
     "scene_SceneConstructor.json",
-    "GXLoadPosMtxImm.json"
+    "GXLoadPosMtxImm.json",
+    "cdbobject_init.json",
+    "compartment_geom_end.json",
+    "compartment_instance_life.json",
+    "compartment_instance_load.json",
+    "compartment_instances.json",
+    "compartment_variable_map.json",
+    "eagl_bit_size.json",
+    "eagl_bit_test.json",
+    "eagl_loading_eagl_loader_memory.json",
+    "eagl_shape_iterator.json",
+    "eagl_tar_iterator.json",
+    "eagl_variable_flags.json",
+    "loading_SymbolPoolSearch.json",
+    "toilet_reset.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

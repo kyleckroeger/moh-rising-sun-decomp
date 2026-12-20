@@ -1,0 +1,35 @@
+{
+  "id": "compare_compartment_geom_nodes",
+  "source": "src/geometry/compartment_geom_nodes.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80070128",
+      "size": 328
+    }
+  ],
+  "functions": [
+    {
+      "name": "InitGeomExt__12CCompartmentP13PartitionNodeiPQ24EAGL5ModelRi",
+      "address": "0x80070128",
+      "size": 328,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_pGeomExtMap": "0x802c1ce8",
+    "index__11VariableMapii": "0x8027b788"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "compartment.cpp",
+  "original_file_index": 517,
+  "comparison_functions": [
+    "InitGeomExt__12CCompartmentP13PartitionNodeiPQ24EAGL5ModelRi"
+  ],
+  "context_units": [],
+  "evidence": "docs/research/level-setup.md",
+  "profile_from": "compartment_instance_storage.json"
+}

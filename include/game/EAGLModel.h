@@ -17,7 +17,31 @@ class Variation {
 };
 class Model {
   public:
-    unsigned char unknown00[12];
+    class Variable {
+      public:
+        const char *name;
+        unsigned short unknown04;
+        unsigned short flags;
+        unsigned int unknown08;
+        void *data;
+        bool IsModifiable() const;
+    };
+    class VariableTable {
+      public:
+        struct Iterator {
+            Variable *variable;
+            Iterator(Variable *p = 0) : variable(p) {}
+            int operator!=(const Iterator &other) const {
+                return variable != other.variable;
+            }
+        };
+        Variable *variables;
+        int count;
+        Iterator end() const { return Iterator(variables + count); }
+        Iterator find_first(const char *) const;
+    };
+    VariableTable variableTable;
+    unsigned int unknown08;
     MATRIX4 transform; // +0x0c
     COORD4 scale, translation;
     unsigned char unknown6c[32];
@@ -26,7 +50,8 @@ class Model {
     int groupCount;
     const char **groupNames;  // +0xa0, indexed by the character mesh constructor
     Model *inherited, *independent, *relative, *next;
-    unsigned int unknownb4[3];
+    unsigned int unknownb4[2];
+    int *shapeDirectory; // +0xbc
     int variation;
     struct Group {
         unsigned short unknown, visible;
@@ -50,7 +75,19 @@ class Model {
             char **items;
             int index, count, stride;
             EAGLInternal::BitField *mask;
+            TAR *current() const;
+            bool operator!=(const TAR_iterator &other) const;
         };
+    };
+    struct TARList;
+    class ModelShape_iterator {
+      public:
+        ModelShape_iterator(int *, int);
+        bool operator!=(const ModelShape_iterator &other) const { return record != other.record; }
+        ModelShape_iterator &operator++();
+        TARList operator*() const;
+        int *record;
+        int stride;
     };
     const char *GroupName(int i) const {
         if (i >= 0 && i < groupCount)
@@ -60,15 +97,30 @@ class Model {
     Group *GetGroup(int i) { return i < groupCount ? &groups[i + 1] : 0; }
 
     struct TARList {
-        unsigned int unknown;
+        const char *name;
         int count, stride;
         char **items;
         EAGLInternal::BitField *mask;
-        TARList() : unknown(0), count(0), stride(0), items(0), mask(0) {}
+        TARList() : name(0), count(0), stride(0), items(0), mask(0) {}
+        TARList(int *entry, int offset) {
+            name = (const char *)entry[0];
+            count = entry[1];
+            stride = offset;
+            items = (char **)(entry + 2);
+            mask = (EAGLInternal::BitField *)(items + count);
+        }
+        ModelShape::TAR_iterator begin() const {
+            return ModelShape::TAR_iterator(items, 0, count, stride, mask);
+        }
+        ModelShape::TAR_iterator end() const {
+            return ModelShape::TAR_iterator(items, count, count, stride, mask);
+        }
         TAR &operator[](int i) const {
             return *ModelShape::TAR_iterator(items, i, count, stride, mask);
         }
     };
+    ModelShape_iterator shapeEnd() const;
+    void SetTextures(const char *);
     TARList GetTARList(const char *) const;
 
     // The first tested halfword is six bytes into the table.

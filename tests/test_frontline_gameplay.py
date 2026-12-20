@@ -281,9 +281,9 @@ class GameplayComparisons(unittest.TestCase):
         ppc.symbols = {s["name"]: s for s in ppc.original.symbols() if s["section"]}
 
     def check(self, unit, body, cases):
-        candidate = COMPARE / ("compare_" + unit)
-        if not (candidate / "compiled.elf").exists():
-            candidate = UNITS / unit
+        # A promoted unit can still have a stale comparison object on disk.
+        exact = ROOT / "config/GR8E69" / (unit + ".json")
+        candidate = UNITS / unit if exact.exists() else COMPARE / ("compare_" + unit)
         if not (candidate / "compiled.elf").exists():
             self.skipTest("Run reconstruct.py and comparisons.py first")
         # The first two AI functions have different lengths. Read the native

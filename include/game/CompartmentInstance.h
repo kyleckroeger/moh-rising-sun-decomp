@@ -9,9 +9,17 @@
 #include "EAGLModel.h"
 #include "ResourceTypes.h"
 
+class CPTHeader;
+class CRtcFile;
+struct InstanceDef;
 class CCompartment {
   public:
     class CInstanceModel;
+    void InitInstances(CRtcFile *);
+    unsigned char unknown00[0xa8];
+    CPTHeader *primerTable;
+    unsigned char unknownac[0xfc - 0xac];
+    _STL::vector<CInstanceModel> instanceModels; // +0xfc
 };
 class CCompartment::CInstanceModel {
   public:
@@ -20,6 +28,9 @@ class CCompartment::CInstanceModel {
     void DeleteLoaders();
     void SetModelMatrix(const MATRIX4 &);
     void GetBoundingSphere(COORD3 &, float &);
+    void LoadInstDef(InstanceDef *, int, CRtcFile *, CPTHeader *);
+    CInstanceModel() {}
+    CInstanceModel(const CInstanceModel &);
     ~CInstanceModel();
     _STL::vector<EAGL::Model *> models;
     _STL::vector<EALA::Resource::Pointer<EALA::EAGLLoader> > loaders; // +0x10

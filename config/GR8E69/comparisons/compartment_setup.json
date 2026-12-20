@@ -1,0 +1,95 @@
+{
+  "id": "compare_compartment_setup",
+  "source": "src/geometry/compartment_setup.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8006d60c",
+      "size": 10592
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029ac00",
+      "size": 168
+    },
+    {
+      "name": ".data",
+      "address": "0x802c1cdc",
+      "size": 12
+    }
+  ],
+  "functions": [
+    {
+      "name": "Init__12CCompartmentP8CRtcFile",
+      "address": "0x8006d60c",
+      "size": 10592,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "DWI_getallocid": "0x801a8664",
+    "DWI_setallocid": "0x801a8658",
+    "Init__10CCDBObjectP3CDB": "0x80073064",
+    "__Q29Serialize2InPcUi": "0x801ac45c",
+    "__builtin_new": "0x801a8910",
+    "__ls__FRQ29Serialize3AnyRP12Serializable": "0x801ac6c8",
+    "_M_erase__Q24_STLt8_Rb_tree5ZPCvZQ24_STLt4pair2ZCPCvZUiZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCPCvZUiZQ24_STLt7greater1ZPCvZQ24_STLt9allocator1ZQ24_STLt4pair2ZCPCvZUiPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCPCvZUi": "0x8027ab0c",
+    "__builtin_delete": "0x801a8990",
+    "SHAPE_SYMBOLPREFIX": "0x802c1cbc",
+    "strcpy": "0x80266a7c",
+    "reserve__Q24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeUi": "0x8027ab64",
+    "SHAPE_name": "0x80206e94",
+    "GetRegisteredVar__Q24EAGL13DynamicLoaderPCcRb": "0x801eb08c",
+    "RegisterVar__Q24EAGL13DynamicLoaderPCcPv": "0x801eb030",
+    "__9AnimShapeR9ShapeFile": "0x8006a568",
+    "__9AnimShapeRC9AnimShape": "0x8006a5b4",
+    "_._9AnimShape": "0x8006a79c",
+    "reserve__Q24_STLt6vector2ZPQ24EAGL5ModelZQ24_STLt9allocator1ZPQ24EAGL5ModelUi": "0x8027aca4",
+    "reserve__Q24_STLt6vector2ZQ34EALA8Resourcet7Pointer1ZQ24EALA10EAGLLoaderZQ24_STLt9allocator1ZQ34EALA8Resourcet7Pointer1ZQ24EALA10EAGLLoaderUi": "0x8027ad8c",
+    "GetRelocationTable__C8CRtcFileR15RelocationTable": "0x8005cfdc",
+    "LoadFromMemory__Q24EALA10EAGLLoaderPvUiT1PCc": "0x801ac190",
+    "_Q24EAGL13DynamicLoader.ModelType": "0x802be26c",
+    "GetNextSymbol__CQ24EAGL13DynamicLoaderPCcRiRQ34EAGL13DynamicLoader6Symbol": "0x801eae88",
+    "memmove": "0x8026668c",
+    "Release__Q24EAGL13DynamicLoader": "0x801eacb0",
+    "InitGeomExt__12CCompartmentP13PartitionNode": "0x8006ff6c",
+    "RegisterShapes__Q24EAGL13DynamicLoaderPc": "0x801d9850",
+    "InitInstances__12CCompartmentP8CRtcFile": "0x80072078",
+    "Init__9AnimShapeR9ShapeFile": "0x8006a600",
+    "StepToNextFrame__9AnimShape": "0x8006ad0c",
+    "ChangeEndian__FRi": "0x8005861c",
+    "atoi": "0x80264f14",
+    "sprintf": "0x80263a3c",
+    "find_first__CQ34EAGL5Model13VariableTablePCc": "0x801dad94",
+    "IsModifiable__CQ34EAGL5Model8Variable": "0x801dae24",
+    "RegisterTAR__9AnimShapeRQ24EAGL3TAR": "0x8006adb4",
+    "UnRegisterShapes__Q24EAGL13DynamicLoaderPc": "0x801d997c",
+    "GetTARList__CQ24EAGL5ModelPCc": "0x801d9e78",
+    "__Q44EAGL5Model10ModelShape12TAR_iteratorPPciiiPQ212EAGLInternal8BitField": "0x8027b3f8",
+    "__ml__CQ44EAGL5Model10ModelShape12TAR_iterator": "0x8027b414",
+    "g_GlobalCpt": "0x802fb280",
+    "BuildSymbolLookup__12CCompartment": "0x800729b8",
+    "DWI_alloc": "0x801a8670",
+    "_GetGeomRangeEnd__FRC11PrimerTablei": "0x8006d590",
+    "reserve__Q24_STLt6vector2ZPvZQ24_STLt9allocator1ZPvUi": "0x8027aefc",
+    "GetVariableFromSymbolLookup__H1ZPv_12CCompartmentRX01PCcT2i_v": "0x8027afe4",
+    "_vt.Q29Serialize3Any": "0x802e2c18"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "compartment.cpp",
+  "original_file_index": 517,
+  "local_externals": [
+    "SHAPE_SYMBOLPREFIX",
+    "g_GlobalCpt",
+    "_GetGeomRangeEnd__FRC11PrimerTablei"
+  ],
+  "comparison_functions": [
+    "Init__12CCompartmentP8CRtcFile"
+  ],
+  "context_units": [],
+  "evidence": "docs/research/level-setup.md",
+  "profile_from": "compartment_instance_storage.json"
+}

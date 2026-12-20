@@ -1,0 +1,59 @@
+# Level images, model variables and texture binding
+
+This AI-assisted reconstruction uses the GR8E69 Disc 1 revision 0 executable, its symbols and the project's existing ProDG 3.8.1 profiles. Field names describe accesses in the executable. The headers expose the portions used here and do not establish complete disc formats. The EAGL loader declarations retain the [NFS attribution](../../src/eagl_loading/NOTICE).
+
+## Verified functions
+
+The level and mesh batch adds 18 verified functions covering 4,236 code bytes. This includes the [collision database](cdb-setup.md) and [symbol search](../Loading.md#symbol-lookup-and-model-loading) previously measured as partials.
+
+| Functions | Code bytes |
+| --- | ---: |
+| CCDBObject::Init | 796 |
+| CCompartment::InitInstances and CInstanceModel::LoadInstDef | 1,696 |
+| CInstanceModel copy constructor and destructor | 512 |
+| EALA::EAGLLoader::LoadFromMemory with relocations | 500 |
+| EAGL::SymbolPool::Search | 280 |
+| _GetGeomRangeEnd | 124 |
+| VariableMap::capacity and index | 24 |
+| BitField::GetBit and both GetMemoryImageSize overloads | 116 |
+| ModelShape_iterator constructor, TAR_iterator constructor and dereference | 136 |
+| Model::Variable::IsModifiable | 24 |
+| TLT_FindExtData::Reset | 28 |
+
+The bit field has a two-byte bit count followed by the packed bytes. Bit zero uses the low bit of the first byte. A shape iterator converts a variation number to a 96-byte stride. A TAR iterator applies that stride only to entries selected by the mask. The lookup helpers preserve the original assumption of valid indices and storage.
+
+## Remaining comparisons
+
+The [mesh initializer](static-mesh-init.md) and the [loader constructor and resolver](loader-resolution.md) have separate measurements. The remaining eleven functions use the same guarded comparison workflow. Each row counts original executable bytes. Native sizes may differ.
+
+| Function | Target bytes | Native similarity |
+| --- | ---: | ---: |
+| CCompartment::Init(CRtcFile *) | 10,592 | 86.36% |
+| CCompartment::InitGeomExt, model loop | 444 | 82.85% |
+| CCompartment::InitGeomExt, recursive walk | 328 | 99.88% |
+| CCompartment::BuildSymbolLookup | 592 | 84.70% |
+| CCompartment::GetVariableFromSymbolLookup for void pointers | 688 | 77.86% |
+| Model::VariableTable::find_first | 144 | 75.50% |
+| Model::SetTextures | 996 | 89.89% |
+| Model::GetTARList | 564 | 91.38% |
+| AnimShape::Init | 412 | 96.43% |
+| CStaticMesh::RegisterAllTextures | 248 | 86.02% |
+| EAGL::PrintMessage | 212 | 66.92% |
+
+## Reading the compartment
+
+The initializer reads an 84-byte header. Before deserialization, a nonzero offset at +0x50 selects the trailing detail database. Its byte size is subtracted from the input length. The stream tracks ranges for one object graph. A pointer callback can skip the associated block. File data lengths round up to multiples of 128. The four tables at +0x14, +0x1c, +0x24 and +0x2c use the same count and pointer/length pairs.
+
+The material table at +0x3c precedes [instances](compartment-instances.md) at +0x34 in stream order. Instance definitions advertise a 96-byte start block and visit 18 words of each 80-byte variation beginning at +16. The two primer tables advertise 12 plus 20 bytes per entry. The callbacks themselves visit a sequence of eight-byte pairs after the 12-byte prefix. The range helper reads the second word of each pair. The meaning of the additional space remains uncertain.
+
+After loading, the routine binds animated shapes from the level and the shared compartment. A matching swap name selects a shape, sets its state to O and advances it. The endian-adjusted model number selects up to three texture bindings. Per-material matrix bindings are looked up over the selected group range. Finally the group visibility halfwords are cleared and the compartment draw flag is set.
+
+## Geometry and name lookup
+
+A leaf contributes two slots per group record. Branches visit both non-null children. Model variable names beginning with I or C select a slot and a numeric suffix. The lookup builder starts at the first MOHM prefix and skips intervening names. The lookup checks hash and spelling, then falls back to a model prefix search when it has no modifiable value. Both the compartment and loader maps use signed remainders. Negative values address the tail of the entry storage before the bucket array. The fixed capacity and valid-input assumptions follow the executable. No validation for arbitrary input is implied.
+
+The recursive walk still differs in register choice. Stream inlining, live ranges, iterator temporaries, loop exits and allocation paths account for many differences in larger bodies. The print routine uses the shared variadic headers and emits a copy call where the target inlines it. All allocated constant sections are checked separately.
+
+## Runtime checks
+
+The PowerPC fixtures compare original and native calls with deterministic inputs. They cover nested instance and primer callbacks, skipped pointers, detail database sizing, relocation keys, model and shape registration, swap tags, material bindings, initial visibility, fallback lookup, collision chains, variable permissions, compressed animation buffers and diagnostic dispatch. They use controlled stream, allocation, loader and graphics services. They do not test a full level load or GPU output.

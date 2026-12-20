@@ -9,19 +9,12 @@
 #include <vector>
 #include "EAGLTransform.h"
 #include "EAGLAnim/AnimCore.h"
-#include "../game-containers/EALAResource.h"
+#include "EAGLLoader.h"
 typedef _STL::string CharacterString;
-namespace EAGL { class DynamicLoader; }
 namespace EAGLAnim {
 class Skeleton;
 }
 namespace EALA {
-class EAGLLoader : public Resource {
-  public:
-    static Pointer<EAGLLoader> LoadFromFile(const char *name, bool flag);
-    static Pointer<EAGLLoader> LoadFromMemory(void *data, unsigned int size, const char *name);
-    EAGL::DynamicLoader *dynamicLoader; // +8
-};
 namespace Character {
 class SkeletonData : public Resource {
   public:

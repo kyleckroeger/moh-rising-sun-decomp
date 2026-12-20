@@ -6,6 +6,8 @@
 #include "CDBObject.h"
 #include "SceneNode.h"
 
+class CompartmentSymbols;
+class PartitionNode;
 class CDrawContext;
 class CPTHeader;
 class CRtcFile;
@@ -21,6 +23,11 @@ class CCompartment : public ISceneNode {
     virtual ~CCompartment();
     void Init(int, char *, CPTHeader *, CDB *, CRtcFile *);
     void Init(CRtcFile *);
+    void InitInstances(CRtcFile *);
+    void InitGeomExt(PartitionNode *);
+    void InitGeomExt(PartitionNode *, int, EAGL::Model *, int &);
+    void BuildSymbolLookup();
+    template <class T> void GetVariableFromSymbolLookup(T &, const char *, const char *, int);
     void InitCDB(int, char *, CDB *);
     static void GlobalReset();
     void DrawShadows(CDrawContext &);
@@ -37,17 +44,18 @@ class CCompartment : public ISceneNode {
     virtual unsigned int IsDrawEnabled() const;
     virtual int GetLocalBoundingVolume(ISceneNode::EVolumeType) const;
     virtual int GetWorldBoundingVolume(ISceneNode::EVolumeType) const;
-    unsigned char unknown_after_node[64 - sizeof(ISceneNode)];
+    unsigned char unknown_after_node[56 - sizeof(ISceneNode)];
+    CompartmentSymbols *symbols; // +0x38
+    unsigned char unknown3c[4];
     CCDBObject collisionVolume;
     CCDBObject detailVolume;
     int index;
     char *name;
     CPTHeader *primerTable;
     CDB *database;
-    unsigned char unknown_b0[4];
+    CDB *detailDatabase;
     unsigned int drawEnabled;
     int releasePending; // +0xb8; set when absent from the new acquire set.
-    unsigned char unknown_bc[0xfc - 0xbc];
     // The symbol table shows these are _STL::vector; this view keeps that header, whose inlines
     // own .rodata strings, out of the fragments that do not reach the members.
     template <class T> struct VectorView {
@@ -56,6 +64,8 @@ class CCompartment : public ISceneNode {
         T *begin() const { return start; }
         T *end() const { return finish; }
     };
+    VectorView<EAGL::Model *> models; // +0xbc
+    unsigned char unknowncc[0xfc - 0xcc];
     VectorView<CInstanceModel> instanceModels; // +0xfc
     VectorView<AnimShape> animShapes;          // +0x10c; updated each frame.
     VectorView<AnimShape> swapShapes;          // +0x11c; stepped by DoTextureSwap.

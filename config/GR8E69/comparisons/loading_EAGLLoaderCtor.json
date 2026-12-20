@@ -1,0 +1,71 @@
+{
+  "id": "compare_loading_EAGLLoaderCtor",
+  "source": "src/eagl_loading/EAGLLoaderCtor.cpp",
+  "category": "reconstructed_game",
+  "profile_from": "startup_EAGLLoader.json",
+  "evidence": "docs/research/loader-resolution.md",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801ab444",
+      "size": 1056
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b7e98",
+      "size": 28
+    },
+    {
+      "name": ".rodata.prefix",
+      "address": "0x802b7e64",
+      "size": 8,
+      "target_name": ".rodata"
+    }
+  ],
+  "functions": [
+    {
+      "name": "__Q24EALA10EAGLLoaderPvUibT1PCc",
+      "address": "0x801ab444",
+      "size": 1056,
+      "binding": 1
+    }
+  ],
+  "comparison_functions": [
+    "__Q24EALA10EAGLLoaderPvUibT1PCc"
+  ],
+  "context_units": [],
+  "externals": {
+    "__Q24EAGL13DynamicLoaderPvUiT1bPFPCcRb_Pv": "0x801eaba4",
+    "strcpy": "0x80266a7c",
+    "memset": "0x80266778",
+    "strncmp": "0x80266cf4",
+    "GetNextSymbol__CQ24EAGL13DynamicLoaderPCcRiRQ34EAGL13DynamicLoader6Symbol": "0x801eae88",
+    "SHAPE_name": "0x80206e94",
+    "FindConstructor__Q24EAGL15ConstructorPoolPCc": "0x801e8664",
+    "FindDestructor__Q24EAGL15ConstructorPoolPCc": "0x801e8698",
+    "RemoveType__Q24EAGL15ConstructorPoolPCc": "0x801e85e4",
+    "AddType__Q24EAGL15ConstructorPoolPCcPFPvPQ24EAGL13DynamicLoaderPCc_vPFPv_v": "0x801e8620",
+    "Resolve__Q24EAGL13DynamicLoader": "0x801e9534",
+    "__builtin_delete": "0x801a8990",
+    "_12EAGLInternal.EAGLMalloc": "0x802d2e08",
+    "_vt.Q24EALA10EAGLLoader": "0x802ec0b0",
+    "_Q24EAGL13DynamicLoader.gConsPool": "0x803ff3a4",
+    "SHAPE_SYMBOLPREFIX": "0x802cc010",
+    "EAGLResolveSymbol__45_GLOBAL_.N.source_system_EAGLLoader.cppkRaaaaPCcRb": "0x801ab060",
+    "TARConstructor__45_GLOBAL_.N.source_system_EAGLLoader.cppkRaaaaPvPQ24EAGL13DynamicLoaderPCc": "0x801ab1bc",
+    "_45_GLOBAL_.N.source_system_EAGLLoader.cppkRaaaa.g_pEAGLInitMap": "0x802c7fa0",
+    "_45_GLOBAL_.N.source_system_EAGLLoader.cppkRaaaa.oldTARConstructor": "0x803f5560"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "EAGLLoader.cpp",
+  "original_file_index": 2229,
+  "local_externals": [
+    "SHAPE_SYMBOLPREFIX",
+    "EAGLResolveSymbol__45_GLOBAL_.N.source_system_EAGLLoader.cppkRaaaaPCcRb",
+    "TARConstructor__45_GLOBAL_.N.source_system_EAGLLoader.cppkRaaaaPvPQ24EAGL13DynamicLoaderPCc",
+    "_45_GLOBAL_.N.source_system_EAGLLoader.cppkRaaaa.g_pEAGLInitMap",
+    "_45_GLOBAL_.N.source_system_EAGLLoader.cppkRaaaa.oldTARConstructor"
+  ]
+}

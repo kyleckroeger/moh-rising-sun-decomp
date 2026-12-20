@@ -1,6 +1,5 @@
 // AI-assisted adaptation of CC0 Frontline research, verified against GR8E69.
-// See docs/research/frontline-gameplay.md.
-#ifdef DECOMP_COMPARE
+// See docs/research/frontline-gameplay.md and docs/research/cdb-setup.md.
 #include "CDBObject.h"
 #include "OffsetPtr.h"
 
@@ -41,12 +40,15 @@ void CCDBObject::Init(CDB *db) {
         }
         if (database->leafCount > 0) {
             const CDBBox &box = database->bounds;
-            float x = box.halfSize.x * 0.5f;
-            float y = box.halfSize.y * 0.5f;
-            float z = box.halfSize.z * 0.5f;
-            float dx = (float)fabs(box.row[0].x) * x + (float)fabs(box.row[1].x) * y + (float)fabs(box.row[2].x) * z;
-            float dy = (float)fabs(box.row[0].y) * x + (float)fabs(box.row[1].y) * y + (float)fabs(box.row[2].y) * z;
-            float dz = (float)fabs(box.row[0].z) * x + (float)fabs(box.row[1].z) * y + (float)fabs(box.row[2].z) * z;
+            float dx = (float)fabs(box.row[0].x) * (box.halfSize.x * 0.5f) +
+                       (float)fabs(box.row[1].x) * (box.halfSize.y * 0.5f) +
+                       (float)fabs(box.row[2].x) * (box.halfSize.z * 0.5f);
+            float dy = (float)fabs(box.row[0].y) * (box.halfSize.x * 0.5f) +
+                       (float)fabs(box.row[1].y) * (box.halfSize.y * 0.5f) +
+                       (float)fabs(box.row[2].y) * (box.halfSize.z * 0.5f);
+            float dz = (float)fabs(box.row[0].z) * (box.halfSize.x * 0.5f) +
+                       (float)fabs(box.row[1].z) * (box.halfSize.y * 0.5f) +
+                       (float)fabs(box.row[2].z) * (box.halfSize.z * 0.5f);
             extentLow.Set(box.row[3].x - dx, box.row[3].y - dy, box.row[3].z - dz);
             extentHigh.Set(box.row[3].x + dx, box.row[3].y + dy, box.row[3].z + dz);
         } else {
@@ -58,4 +60,3 @@ void CCDBObject::Init(CDB *db) {
         extentHigh.Zero();
     }
 }
-#endif
