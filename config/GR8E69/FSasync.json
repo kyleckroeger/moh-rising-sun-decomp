@@ -1,0 +1,127 @@
+{
+  "id": "FSasync",
+  "source": "src/sn/FSasync.c",
+  "category": "restored_library",
+  "compiler_family": "ProDG",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "original_file": "FSasync.c",
+  "original_file_index": 2286,
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801b0040",
+      "size": 1956,
+      "type": 1
+    },
+    {
+      "name": ".data",
+      "address": "0x802cc330",
+      "size": 16,
+      "type": 1
+    },
+    {
+      "name": ".bss",
+      "address": "0x803fee80",
+      "size": 64,
+      "type": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "InitReadCounts",
+      "address": "0x801b0040",
+      "size": 92,
+      "binding": 0
+    },
+    {
+      "name": "PCreadAsyncNext",
+      "address": "0x801b009c",
+      "size": 140,
+      "binding": 0
+    },
+    {
+      "name": "PCreadAsyncInit",
+      "address": "0x801b0128",
+      "size": 164,
+      "binding": 1
+    },
+    {
+      "name": "ReadSyncNext",
+      "address": "0x801b01cc",
+      "size": 160,
+      "binding": 0
+    },
+    {
+      "name": "CompletePCreadAsync",
+      "address": "0x801b026c",
+      "size": 388,
+      "binding": 0
+    },
+    {
+      "name": "PCrwAsyncFSACK",
+      "address": "0x801b03f0",
+      "size": 168,
+      "binding": 0
+    },
+    {
+      "name": "PCrwSyncFSACK",
+      "address": "0x801b0498",
+      "size": 216,
+      "binding": 0
+    },
+    {
+      "name": "CompleteAsync",
+      "address": "0x801b0570",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "PCrwAsyncNextPh",
+      "address": "0x801b05c4",
+      "size": 116,
+      "binding": 1
+    },
+    {
+      "name": "EXI2TCHandler",
+      "address": "0x801b0638",
+      "size": 316,
+      "binding": 0
+    },
+    {
+      "name": "SNInitEXI2TCHandler",
+      "address": "0x801b0774",
+      "size": 112,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "SNDVDRead_init": "0x801afb4c",
+    "SNDVDReadAsync_next": "0x801afb9c",
+    "DoFSReadHeader": "0x801affb4",
+    "SNQueryData": "0x801af5cc",
+    "SNDVDReadSync_next": "0x801afc0c",
+    "SNRead": "0x801af654",
+    "SNWrite": "0x801af810",
+    "OSDisableInterrupts": "0x80257798",
+    "__OSSetInterruptHandler": "0x802577e4",
+    "__OSUnmaskInterrupts": "0x80257be8",
+    "OSRestoreInterrupts": "0x802577c0"
+  },
+  "local_externals": [
+    "DoFSReadHeader"
+  ],
+  "undefined_in_discarded_code": [],
+  "discarded_functions": []
+}

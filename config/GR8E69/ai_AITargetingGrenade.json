@@ -1,0 +1,49 @@
+{
+  "id": "ai_AITargetingGrenade",
+  "source": "src/ai/AITargetingGrenade.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800ee018",
+      "size": 596
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a4838",
+      "size": 48
+    }
+  ],
+  "functions": [
+    {
+      "name": "TestGrenadeShot__12CAITargetingf",
+      "address": "0x800ee018",
+      "size": 596,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "DistanceXY__C8CVector3RC8CVector3": "0x8007bd44",
+    "sqrtf": "0x80270538",
+    "RotateAboutZ__8CVector3f": "0x8007bc68",
+    "CheckCollisionLineToEnvironment__15CAIFilterGlobalRC8CVector3T1P10ISceneNodeT3": "0x800d8a84",
+    "MathFunRandomRealSigned__Fff": "0x80133ac0"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AITargeting.cpp",
+  "original_file_index": 1071
+}

@@ -1,0 +1,55 @@
+{
+  "id": "ai_AISoldierLook",
+  "source": "src/ai/AISoldierLook.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800de158",
+      "size": 340
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a2ae4",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "IsObjectInLineOfSight__16CAISoldierObjectRC8CVector3fbPC9CAITarget",
+      "address": "0x800de158",
+      "size": 128,
+      "binding": 1
+    },
+    {
+      "name": "GetLookDirection__16CAISoldierObjectR8CVector3T1",
+      "address": "0x800de1d8",
+      "size": 212,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "IsObjectInLineOfSight__C9CAIObjectRC8CVector3T1fb": "0x800dc164",
+    "IsObjectInLineOfSight__9CAIObjectRC8CVector3fbPC9CAITarget": "0x800dbf84",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "GetLookMatrix__14CSoldierObjectR7CMatrix": "0x800bec88"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AISoldierObject.cpp",
+  "original_file_index": 982
+}

@@ -464,6 +464,8 @@ public:
     void UpdateStatus();
     void SetupTargetMatchList(aistatus_match *, int);
     ISceneNode *GetSceneNode();
+    void GetLookDirection(CVector3 &, CVector3 &);
+    int IsObjectInLineOfSight(const CVector3 &, float, bool, const CAITarget *);
     void OverrideLOSPosition(const CVector3 &);
     void StopOverrideLOSPosition();
     void OnStateChange(EAIHighLevelState, EAIHighLevelState);

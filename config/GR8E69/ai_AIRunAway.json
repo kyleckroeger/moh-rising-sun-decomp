@@ -1,0 +1,50 @@
+{
+  "id": "ai_AIRunAway",
+  "source": "src/ai/AIRunAway.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800dcb14",
+      "size": 264
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a2894",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "FindRunAwayPoint__9CAIObjectPC10ISceneNodefP8CVector3b",
+      "address": "0x800dcb14",
+      "size": 264,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_scene": "0x803e6d90",
+    "IsNodeInScene__C6CScenePC10ISceneNode": "0x8014ac34",
+    "Distance__C8CVector3RC8CVector3": "0x8007bcd4",
+    "GreedySearchAwayFromPoint__18CAIAreaPathFindingRC8CVector3fb": "0x800ebab8",
+    "GetFurthestVertex__C13CAreaPathNodeRC8CVector3T1P8CVector3b": "0x800e8070",
+    "BiasTowardCentroid__C13CAreaPathNodeP8CVector3f": "0x800e83ec"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AIObject.cpp",
+  "original_file_index": 977
+}

@@ -1,5 +1,4 @@
-// AI-assisted partial reconstruction from GR8E69. See docs/SceneNode.md.
-#if defined(DECOMP_COMPARE)
+// AI-assisted reconstruction from GR8E69. See docs/SceneNode.md.
 // Control flow informed by Medal of Honor: Frontline (CC0).
 #include "SceneCollisions.h"
 #include "Bullet.h"
@@ -47,12 +46,6 @@ static inline Iter Erase(CScene::SCollisionVec &collisions, Iter it) {
     return it;
 }
 
-static inline int CollisionOrder(const CScene::UNodePair &pair) {
-    if (pair.nodes.order <= 1)
-        return 0;
-    return (unsigned char)pair.nodes.order - 1;
-}
-
 int CScene::DetectFastCollisions(float dt) {
     collisions.Clear();
     SweepAllExtents();
@@ -67,7 +60,7 @@ int CScene::DetectFastCollisions(float dt) {
                 collision.first = a->nodes.first;
                 collision.second = a->nodes.second;
                 collision.unknown_08 = dt;
-                collision.unknown_10b = CollisionOrder(*a);
+                collision.unknown_10b = a->nodes.order > 1 ? a->nodes.order - 1 : 0;
                 switch (collision.Test()) {
                 case 1:
                     break;
@@ -116,7 +109,7 @@ int CScene::DetectSlowCollisions(float dt) {
                 collision.first = a->nodes.first;
                 collision.second = a->nodes.second;
                 collision.unknown_08 = dt;
-                collision.unknown_10b = CollisionOrder(*a);
+                collision.unknown_10b = a->nodes.order > 1 ? a->nodes.order - 1 : 0;
                 bool passThru = false;
                 if (((ISceneNode *)collision.first)->AsPlayerObject() || ((ISceneNode *)collision.first)->AsAnimObject() ||
                     ((ISceneNode *)collision.second)->AsPlayerObject() || ((ISceneNode *)collision.second)->AsAnimObject()) {
@@ -147,4 +140,3 @@ int CScene::DetectSlowCollisions(float dt) {
     }
     return result;
 }
-#endif

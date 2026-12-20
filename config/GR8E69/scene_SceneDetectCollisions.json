@@ -1,15 +1,8 @@
 {
-  "id": "compare_scene_SceneDetectCollisions",
+  "id": "scene_SceneDetectCollisions",
   "source": "src/scene/SceneDetectCollisions.cpp",
   "category": "reconstructed_game",
-  "profile_from": "scene_reset.json",
-  "evidence": "docs/SceneNode.md#scene-collision-passes",
   "strip_unused": false,
-  "comparison_functions": [
-    "DetectFastCollisions__6CScenef",
-    "DetectSlowCollisions__6CScenef"
-  ],
-  "context_units": [],
   "sections": [
     {
       "name": ".text",
@@ -43,5 +36,17 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "scene.cpp",
-  "original_file_index": 1338
+  "original_file_index": 1338,
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ]
 }

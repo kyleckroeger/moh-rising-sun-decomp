@@ -1,0 +1,86 @@
+{
+  "id": "handler_stats_screen",
+  "source": "src/frontend/handler_stats_screen.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801956a0",
+      "size": 2928
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b3e44",
+      "size": 876
+    }
+  ],
+  "functions": [
+    {
+      "name": "HandleEvent__18HandlerStatsScreenUiP8FEObjectUl",
+      "address": "0x801956a0",
+      "size": 660,
+      "binding": 1
+    },
+    {
+      "name": "UpdatePlayerStats__18HandlerStatsScreenP9FEPackagebN32",
+      "address": "0x80195934",
+      "size": 2268,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_.tmp_0.3304": "0x803e8684",
+    "FEHashUpper__FPCc": "0x800499a4",
+    "sCUMULATIVE_STATS.3303": "0x803e8680",
+    "_.tmp_1.3306": "0x803e868c",
+    "sPLAYER_STATS.3305": "0x803e8688",
+    "_.tmp_2.3308": "0x803e8694",
+    "sOUTRO_STATS.3307": "0x803e8690",
+    "_.tmp_3.3310": "0x803e869c",
+    "sSWITCH_TO_OUTRO.3309": "0x803e8698",
+    "CheckToSeeIfSpecialPearlStatsAreNeeded__18HandlerStatsScreenb": "0x80195638",
+    "g_GameSettings": "0x802f80c8",
+    "GetNameFromSettings__13CGameSettingsi": "0x8016f5ac",
+    "SetObjectString__14PackageHandlerP9FEPackagePCcT2": "0x8018769c",
+    "g_bCoopMultiplayer": "0x802c1b2c",
+    "g_Shell": "0x802f4420",
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8",
+    "GetTotalStatsForLevel__C13CGameSettings": "0x8016ec88",
+    "GetLevelStats__C13CGameSettings": "0x8016eb54",
+    "sprintf": "0x80263a3c",
+    "SetScript__14PackageHandlerP9FEPackagePCcT2": "0x80187d54",
+    "GetCurrentLanguage__14PackageHandler": "0x80188c8c",
+    "GetString__C11FELocalizerPCcUl": "0x8004afd0",
+    "SetObjectString__14PackageHandlerP9FEPackagePCcP12FEWideString": "0x8018770c",
+    "printf": "0x8026374c",
+    "CalculatePerformanceRating__13CGameSettingsR16PerformanceStarsN21": "0x8016f190"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "handlerStatsScreen.cpp",
+  "original_file_index": 1847,
+  "local_externals": [
+    "_.tmp_0.3304",
+    "sCUMULATIVE_STATS.3303",
+    "_.tmp_1.3306",
+    "sPLAYER_STATS.3305",
+    "_.tmp_2.3308",
+    "sOUTRO_STATS.3307",
+    "_.tmp_3.3310",
+    "sSWITCH_TO_OUTRO.3309"
+  ]
+}
