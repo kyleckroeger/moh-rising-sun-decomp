@@ -9,7 +9,6 @@
     "comparisons/thrown_bullet_commit.json",
     "comparisons/loading_DynamicLoaderGetAddr.json",
     "comparisons/loading_DynamicLoaderInitialize.json",
-    "comparisons/loading_SymbolPoolSearch.json",
     "comparisons/FnStatelessQEval.json",
     "comparisons/script_soldier_obj_info.json",
     "comparisons/script_alias_looping.json",
@@ -283,7 +282,6 @@
     "comparisons/script_add_player_ammo.json",
     "comparisons/newlib_sf_cos.json",
     "comparisons/sn_malloc.json",
-    "comparisons/cdbobject_init.json",
     "comparisons/animated_volume_line.json",
     "comparisons/thrown_init.json",
     "comparisons/weapon_factory_load.json",
@@ -328,6 +326,20 @@
     "comparisons/scene_ConstraintSort.json",
     "comparisons/particle_bounds.json",
     "comparisons/particle_render.json",
-    "comparisons/draw_context_fog.json"
+    "comparisons/draw_context_fog.json",
+    "comparisons/animshape_init.json",
+    "comparisons/compartment_geom_ext.json",
+    "comparisons/compartment_geom_nodes.json",
+    "comparisons/compartment_setup.json",
+    "comparisons/compartment_symbol_build.json",
+    "comparisons/compartment_symbol_lookup.json",
+    "comparisons/eagl_model_tars.json",
+    "comparisons/eagl_model_textures.json",
+    "comparisons/eagl_model_variables.json",
+    "comparisons/eagl_print.json",
+    "comparisons/loading_DynamicLoaderResolve.json",
+    "comparisons/loading_EAGLLoaderCtor.json",
+    "comparisons/mesh_init.json",
+    "comparisons/mesh_register_textures.json"
   ]
 }

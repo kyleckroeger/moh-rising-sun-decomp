@@ -12,15 +12,15 @@ The relevant files under `src/game` are `cdbobject.cpp`, `animated_volume.cpp`,
 
 ## Verified scope
 
-The two exact functions cover 1,400 original code bytes. The eight partial
-functions span 5,536 original bytes. Percentages below are objdiff
+The three exact functions cover 2,196 original code bytes. The seven partial
+functions span 4,740 original bytes. Percentages below are objdiff
 similarities, with linking tracked separately under [Progress](../Progress.md).
 
 | Method | Address | Original bytes | Native bytes | Result |
 | --- | --- | ---: | ---: | --- |
 | `CStaticObject::AttemptCollisionDamage` | `800aa5d8` | 736 | 736 | Exact |
 | `CBulletFactory::LoadBulletParameters` | `80150318` | 664 | 664 | Exact |
-| `CCDBObject::Init` | `80073064` | 796 | 796 | Partial, 97.47% |
+| `CCDBObject::Init` | `80073064` | 796 | 796 | Exact |
 | `CPlayerObject::OnCollision` | `800b299c` | 996 | 996 | Partial, 99.70% |
 | `CThrownObject::Init` | `800cedf0` | 760 | 772 | Partial, 94.18% |
 | `CAIFilterSoldierObject::SetOneTimeVars` | `800d8f90` | 592 | 596 | Partial, 94.53% |
@@ -35,8 +35,8 @@ similarities, with linking tracked separately under [Progress](../Progress.md).
   the two extents. For populated files the group count at +20 and leaf
   count at +24 drive variable-sized record walks. The signed group mark is
   the triangle count during relocation. The 60-byte box at +56 carries
-  full lengths, halved before projection. Only the arithmetic and register
-  scheduling of the extent calculation still differ.
+  full lengths, halved before projection. The [matching initializer](cdb-setup.md)
+  halves each dimension directly in the projection expressions.
 - The animated line query reserves 64 capsule tests. Frontline's version
   uses 24 boxes. Rising Sun transforms the capsules lazily using the owner
   at +48. The 76-byte character entries hold signed priority and feature

@@ -38,6 +38,9 @@ public:
     void Init();
     void Init(void *mesh, bool load);
     void InitAnimatedTexturesOnly();
+    static void RegisterAllTextures();
+    static bool m_shapesRegistered;
+    static void *m_pSingleFrameTextures;
     void RebindAnimatedTextures();
     void GetCenter(CVector3 &center) const;
     static void DrawMesh(CDrawContext &context, void **parameters);

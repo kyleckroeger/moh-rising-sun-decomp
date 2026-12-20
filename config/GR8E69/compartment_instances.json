@@ -1,0 +1,48 @@
+{
+  "id": "compartment_instances",
+  "source": "src/geometry/compartment_instances.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/stlport-runtime",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80072078",
+      "size": 636
+    }
+  ],
+  "functions": [
+    {
+      "name": "InitInstances__12CCompartmentP8CRtcFile",
+      "address": "0x80072078",
+      "size": 636,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "reserve__Q24_STLt6vector2ZQ212CCompartment14CInstanceModelZQ24_STLt9allocator1ZQ212CCompartment14CInstanceModelUi": "0x8027b294",
+    "__Q212CCompartment14CInstanceModelRCQ212CCompartment14CInstanceModel": "0x8027b524",
+    "__builtin_new": "0x801a8910",
+    "_._Q212CCompartment14CInstanceModel": "0x8027b46c",
+    "__builtin_delete": "0x801a8990",
+    "LoadInstDef__Q212CCompartment14CInstanceModelP11InstanceDefiP8CRtcFileP9CPTHeader": "0x80072460"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "compartment.cpp",
+  "original_file_index": 517
+}

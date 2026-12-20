@@ -39,6 +39,10 @@ class AnimShape {
     static void AdvanceByCRC(int);
     static void SetFrameByCRC(int, float);
     static void SetFrameRateByCRC(int, float);
+    AnimShape(ShapeFile &);
+    AnimShape(const AnimShape &);
+    ~AnimShape();
+    void RegisterTAR(EAGL::TAR &);
     void AddToGlobalList();
     void RemoveFromGlobalList();
     void Decompress(int);

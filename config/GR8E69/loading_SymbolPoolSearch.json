@@ -1,9 +1,19 @@
 {
-  "id": "compare_loading_SymbolPoolSearch",
+  "id": "loading_SymbolPoolSearch",
   "source": "src/eagl_loading/SymbolPoolSearch.cpp",
   "category": "reconstructed_game",
-  "profile_from": "eagl_loading_dynamic_loader_symbol.json",
-  "evidence": "docs/Loading.md#maintained-partial-loading-functions",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -20,10 +30,6 @@
       "binding": 1
     }
   ],
-  "comparison_functions": [
-    "Search__Q24EAGL10SymbolPoolPCcRb"
-  ],
-  "context_units": [],
   "externals": {
     "strcmp": "0x802669b4"
   },

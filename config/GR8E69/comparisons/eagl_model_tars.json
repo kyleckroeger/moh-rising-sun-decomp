@@ -1,0 +1,34 @@
+{
+  "id": "compare_eagl_model_tars",
+  "source": "src/eagl/eagl_model_tars.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801d9e78",
+      "size": 564
+    }
+  ],
+  "functions": [
+    {
+      "name": "GetTARList__CQ24EAGL5ModelPCc",
+      "address": "0x801d9e78",
+      "size": 564,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__Q34EAGL5Model19ModelShape_iteratorPii": "0x8028ffe0",
+    "GetMemoryImageSize__CQ212EAGLInternal8BitField": "0x801eb7c4",
+    "strcmp": "0x802669b4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "comparison_functions": [
+    "GetTARList__CQ24EAGL5ModelPCc"
+  ],
+  "context_units": [],
+  "evidence": "docs/research/level-setup.md",
+  "profile_from": "eagl_loading_dynamic_loader_construct.json"
+}

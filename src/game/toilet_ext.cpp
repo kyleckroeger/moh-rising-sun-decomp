@@ -1,6 +1,7 @@
 // AI-assisted reconstruction from GR8E69, with Medal of Honor: Frontline as a semantic reference.
 // Part of the file holding Toilet's loading functions; the image records no name for that file.
 #include "Toilet.h"
+#include "ToiletExtension.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -8,23 +9,12 @@ extern "C" int strcasecmp(const char *, const char *);
 extern "C" int BIG_count(void *);
 extern "C" void *BIG_locateentry(void *, const char *, int, int *, int *);
 
-class TLT_FindExtData {
-public:
-    void Reset() {
-        name[0] = 0;
-        extension[0] = 0;
-        index = 0;
-        extensionLength = 0;
-    }
-    void SetExt(char *ext);
-    bool MatchExtension(const char *entry);
-
-    char name[256];      // +0x000
-    char extension[256]; // +0x100
-    int extensionLength; // +0x200
-    int index;           // +0x204
-};
-bool TLT_FindNextExtension(TLT_FindExtData &data);
+inline void TLT_FindExtData::Reset() {
+    name[0] = 0;
+    extension[0] = 0;
+    index = 0;
+    extensionLength = 0;
+}
 
 void TLT_FindExtData::SetExt(char *ext) {
     if (ext && ext[0]) {

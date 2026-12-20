@@ -18,7 +18,7 @@
 
 | Area | Source | Notes |
 | --- | --- | --- |
-| Level and scene | [game](../src/game/), [scene](../src/scene/) | [Loading and shutdown](GameLoop.md), [scene nodes](SceneNode.md), [sweeps and constraints](research/scene-constraints.md), [scene objects](SceneObjects.md), [triggers](TriggerObject.md) |
+| Level and scene | [game](../src/game/), [scene](../src/scene/) | [Loading and shutdown](GameLoop.md), [scene nodes](SceneNode.md), [sweeps and constraints](research/scene-constraints.md), [level setup](research/level-setup.md), [scene objects](SceneObjects.md), [triggers](TriggerObject.md) |
 | Scripting | [script](../src/script/) | [Opcode handlers and built-in functions](Script.md), [objectives](Objectives.md) |
 | AI and navigation | [ai](../src/ai/), [pathfinding](../src/pathfinding/) | [Behaviors](Behaviors.md), [targeting](Targeting.md), [mounted guns and threats](research/mounted-ai.md), [paths and splines](Paths.md) |
 | Player and camera | [player](../src/player/), [camera](../src/camera/) | [Player object](PlayerObject.md), [lifetime and pickups](research/player-lifecycle.md), [frame update](research/player-begin-update.md), [target detection](research/player-detect-targets.md), [projection and transforms](Camera.md), [camera shake](CameraShake.md) |

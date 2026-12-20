@@ -409,7 +409,7 @@ The destructor, `Display` and the rest of the class remain original.
 
 ## Maintained partial loading functions
 
-Three previously parked functions are registered comparisons, using the accepted
+Two previously parked functions remain registered comparisons using the accepted
 `eagl_loading_dynamic_loader_symbol.json` ProDG profile. They retain the existing
 NFS attribution and native ELF/loader declarations; no fake callback cast or
 function-specific compiler setting is used.
@@ -418,7 +418,6 @@ function-specific compiler setting is used.
 | --- | ---: | ---: | ---: |
 | `DynamicLoader::GetAddr` | 476 | 476 | 99.92% |
 | `DynamicLoader::Initialize` | 2,752 | 2,848 | 73.14% |
-| `SymbolPool::Search` | 280 | 272 | 93.71% |
 
 `GetAddr` distinguishes the name and optional `0x7f`-prefixed type, returns either
 an absolute symbol or section-relative address, and falls back to the user callback.
@@ -435,15 +434,23 @@ Both contiguous and separate relocation storage are exercised. `_4EAGL.hashhead`
 retains its original private `dlopen.cpp` file scope. Register allocation, loop
 induction and instruction scheduling remain unresolved.
 
-`Search` preserves linear probing, wraparound, repeated table reads and the
-original `count > mTableLength` stopping condition. Its loop induction still
-differs. Valid nonzero table length and suitable input storage remain caller
-preconditions; no new malformed-input checks are inferred.
+The complete 80-byte pool at `0x802be900` and 456-byte pool at `0x802be738` match.
+Both bodies stay out of the verified image and earn similarity only.
+[The batch verification notes](research/shortlist-partials.md) record the original checks.
 
-The complete 80-byte pool at `0x802be900` and 456-byte pool at `0x802be738` match;
-`Search` emits no allocated data. All three bodies stay out of the verified
-image and earn similarity only. [The batch verification notes](research/shortlist-partials.md)
-record the original/native checks and their limits.
+## Symbol lookup and model loading
+
+`SymbolPool::Search` now matches all 280 bytes at `0x801eb418` under the same
+ProDG profile. The probe tracks a byte offset alongside its slot index and
+resets both at the table boundary. Each candidate re-reads the slot after
+`strcmp`, and a miss preserves the original `count > mTableLength` stopping
+condition. The table length must be nonzero when storage is present.
+The exact unit emits no allocated data. Its original/native checks now
+exercise the linked source build.
+
+See [memory loading and relocation](research/loader-resolution.md) and
+[level and model setup](research/level-setup.md) for the callers that use
+these tables during level initialization.
 
 ## Serializable partition nodes
 

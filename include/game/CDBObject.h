@@ -72,7 +72,8 @@ struct CDBTriGroup {
 // names are descriptive.
 class CDB {
   public:
-    unsigned char unknown_00[20];
+    unsigned int unknown00, byteSize;
+    unsigned char unknown08[12];
     int groupCount, leafCount;
     int branchCount;
     int surfaceTypeCount;

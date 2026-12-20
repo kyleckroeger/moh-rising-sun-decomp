@@ -1,0 +1,42 @@
+{
+  "id": "compare_compartment_symbol_lookup",
+  "source": "src/geometry/compartment_symbol_lookup.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8027afe4",
+      "size": 688
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029ad54",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "GetVariableFromSymbolLookup__H1ZPv_12CCompartmentRX01PCcT2i_v",
+      "address": "0x8027afe4",
+      "size": 688,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "sprintf": "0x80263a3c",
+    "strcmp": "0x802669b4",
+    "IsModifiable__CQ34EAGL5Model8Variable": "0x801dae24",
+    "find_first__CQ34EAGL5Model13VariableTablePCc": "0x801dad94"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "compartment.cpp",
+  "original_file_index": 517,
+  "comparison_functions": [
+    "GetVariableFromSymbolLookup__H1ZPv_12CCompartmentRX01PCcT2i_v"
+  ],
+  "context_units": [],
+  "evidence": "docs/research/level-setup.md",
+  "profile_from": "compartment_instance_storage.json"
+}

@@ -14,6 +14,7 @@ import test_explosion_grenade as ppc
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "build/comparisons"
 PROMOTED = {
+    "loading_SymbolPoolSearch": "loading_SymbolPoolSearch",
     "script_set_expression": "script_set_expression",
     "scene_static_init": "scene_StaticObjectInit",
     "scene_static_anim_attempt": "scene_StaticObjectMotionAttempt",

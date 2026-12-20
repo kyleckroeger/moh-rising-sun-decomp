@@ -1,7 +1,19 @@
 {
-  "id": "compare_cdbobject_init",
+  "id": "cdbobject_init",
   "source": "src/geometry/cdbobject_init.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -35,11 +47,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "cdbobject.cpp",
-  "original_file_index": 533,
-  "comparison_functions": [
-    "Init__10CCDBObjectP3CDB"
-  ],
-  "context_units": [],
-  "evidence": "docs/research/frontline-gameplay.md",
-  "profile_from": "cdbobject_head.json"
+  "original_file_index": 533
 }

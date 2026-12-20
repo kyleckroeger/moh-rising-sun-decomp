@@ -18,6 +18,7 @@ class DynamicLoader {
   public:
     static const char BoneType[5];
     static const char SkeletonType[9];
+    static const char ModelType[];
     static const char AnimBankType[]; // A symbol type name.
     struct Symbol {
         Symbol() : name(0), data(0) {}
@@ -36,6 +37,7 @@ class DynamicLoader {
     int mNumPatchAddresses, mMaxPatchAddresses;
     unsigned **mpPatchAddresses32;
     bool mIsResolved;
+    static void *operator new(unsigned n) { return EAGLInternal::EAGLMalloc(n, 0); }
     static void operator delete(void *p, unsigned n) { EAGLInternal::EAGLFree(p, n); }
     static const char ShapeType[6];
     static SymbolPool gSymbolPool;

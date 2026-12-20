@@ -1,0 +1,42 @@
+{
+  "id": "eagl_bit_size",
+  "source": "src/eagl/eagl_bit_size.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801eb7c4",
+      "size": 60
+    }
+  ],
+  "functions": [
+    {
+      "name": "GetMemoryImageSize__CQ212EAGLInternal8BitField",
+      "address": "0x801eb7c4",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "GetMemoryImageSize__Q212EAGLInternal8BitFieldi",
+      "address": "0x801eb7e8",
+      "size": 24,
+      "binding": 1
+    }
+  ],
+  "externals": {},
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}
