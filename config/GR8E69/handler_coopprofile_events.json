@@ -1,0 +1,79 @@
+{
+  "id": "handler_coopprofile_events",
+  "source": "src/frontend/handler_coopprofile_events.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80194464",
+      "size": 1176
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b3940",
+      "size": 440
+    }
+  ],
+  "functions": [
+    {
+      "name": "HandleTick__18HandlerCoopProfile",
+      "address": "0x80194464",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "HandleEvent__18HandlerCoopProfileUiP8FEObjectUl",
+      "address": "0x801944dc",
+      "size": 1056,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "Update__Q211CMemoryCard6Deviceb": "0x801a6e7c",
+    "ChangeOfState__Q211CMemoryCard6Device": "0x801a6e68",
+    "_.tmp_0.3352": "0x803e867c",
+    "FEHashUpper__FPCc": "0x800499a4",
+    "uDEVICE_CHANGED.3351": "0x803e8678",
+    "QueueMessage__14PackageHandlerUi": "0x80189044",
+    "g_hMemoryCard": "0x802f9884",
+    "_18HandlerCoopProfile.m_numProfiles": "0x802c5c88",
+    "GetDevice__C11CMemoryCardUi": "0x801a3ce0",
+    "ScanVisibly__11CMemoryCardRQ211CMemoryCard8ScanTaski": "0x801a374c",
+    "GetDeviceCount__C11CMemoryCard": "0x801a3cc0",
+    "g_GameSettings": "0x802f80c8",
+    "GetProfile__13CGameSettingsUi": "0x801719cc",
+    "_18HandlerCoopProfile.m_profiles": "0x8044ae14",
+    "strcmp": "0x802669b4",
+    "printf": "0x8026374c",
+    "SetObjectString__14PackageHandlerP9FEPackagePCcT2": "0x8018769c",
+    "Load__11CMemoryCardPCcUiR14SPlayerProfile": "0x801a35f4",
+    "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8",
+    "_18HandlerCoopProfile.m_player1_profile_index": "0x8045258c",
+    "QueuePackageSwitch__7FEnginePCcP9FEPackage": "0x8004eebc",
+    "_18HandlerCoopProfile.m_player2_profile_index": "0x80452590",
+    "_18HandlerCoopProfile.m_create_player1": "0x80452594",
+    "_18HandlerCoopProfile.m_create_player2": "0x80452598",
+    "UnloadPackage__7FEngineP9FEPackage": "0x8004ce78"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "handlerCoopProfile.cpp",
+  "original_file_index": 1839,
+  "local_externals": [
+    "_.tmp_0.3352",
+    "uDEVICE_CHANGED.3351"
+  ]
+}

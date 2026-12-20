@@ -1,0 +1,62 @@
+{
+  "id": "handler_map_overlay",
+  "source": "src/frontend/handler_map_overlay.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80196210",
+      "size": 1156
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b4224",
+      "size": 436
+    }
+  ],
+  "functions": [
+    {
+      "name": "HandleEvent__17HandlerMapOverlayUiP8FEObjectUl",
+      "address": "0x80196210",
+      "size": 1156,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_Shell": "0x802f4420",
+    "s_nextLevel": "0x802c5c90",
+    "FEHashUpper__FPCc": "0x800499a4",
+    "g_GameSettings": "0x802f80c8",
+    "UnlockLevel__13CGameSettingsib": "0x80171440",
+    "GetNameFromSettings__13CGameSettingsi": "0x8016f5ac",
+    "SetObjectString__14PackageHandlerP9FEPackagePCcT2": "0x8018769c",
+    "sprintf": "0x80263a3c",
+    "HasBeenUnlocked__C13CGameSettingsi": "0x801712fc",
+    "FindObjectByName__9FEPackagePCc": "0x80051238",
+    "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8",
+    "GetPlayersFinishedLevelSuccessfully__13CGameSettingsii": "0x8016e194",
+    "EnableButton__14PackageHandlerP9FEPackagePCc": "0x8018780c",
+    "DisableButton__14PackageHandlerP9FEPackagePCc": "0x8018786c",
+    "SetScript__14PackageHandlerP9FEPackagePCcT2": "0x80187d54"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "handlerMapOverlay.cpp",
+  "original_file_index": 1857,
+  "local_externals": [
+    "s_nextLevel"
+  ]
+}

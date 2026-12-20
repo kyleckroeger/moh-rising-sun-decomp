@@ -1,0 +1,54 @@
+{
+  "id": "ea_shpsize",
+  "source": "src/ea/shpsize.cpp",
+  "category": "reconstructed_game",
+  "compiler_family": "ProDG",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G8",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "original_file": "shpsize.cpp",
+  "original_file_index": 2806,
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80206be8",
+      "size": 684,
+      "type": 1
+    }
+  ],
+  "functions": [
+    {
+      "name": "SHAPE_size__FiiiUib",
+      "address": "0x80206be8",
+      "size": 400,
+      "binding": 1
+    },
+    {
+      "name": "SHAPE_size",
+      "address": "0x80206d78",
+      "size": 284,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "SHAPE_depth": "0x80206adc",
+    "SHAPE_swizzlesize32__Fii": "0x80206f58",
+    "SHAPE_swizzlesize16__Fii": "0x80206f74",
+    "SHAPE_swizzlesize8__Fii": "0x80206f90",
+    "SHAPE_swizzlesize4__Fii": "0x80206fac",
+    "strlen": "0x80266b70",
+    "sizerefpack": "0x8020caf4"
+  },
+  "undefined_in_discarded_code": [],
+  "discarded_functions": []
+}

@@ -1,0 +1,66 @@
+{
+  "id": "animation_pool_life",
+  "source": "src/eala/AnimationPoolLife.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8007f284",
+      "size": 324
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029b270",
+      "size": 68
+    }
+  ],
+  "functions": [
+    {
+      "name": "Create__Q256_GLOBAL_.N.source_Character_AnimationAllocator.cppQFaaaa4PoolUi",
+      "address": "0x8007f284",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "__Q256_GLOBAL_.N.source_Character_AnimationAllocator.cppQFaaaa4PoolUi",
+      "address": "0x8007f2e8",
+      "size": 132,
+      "binding": 1
+    },
+    {
+      "name": "_._Q256_GLOBAL_.N.source_Character_AnimationAllocator.cppQFaaaa4Pool",
+      "address": "0x8007f36c",
+      "size": 92,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "DWI_alloc": "0x801a8670",
+    "_vt.Q256_GLOBAL_.N.source_Character_AnimationAllocator.cppQFaaaa4Pool": "0x802e2f70",
+    "MEM_allocalign": "0x8020d224",
+    "Reset__Q256_GLOBAL_.N.source_Character_AnimationAllocator.cppQFaaaa4Pool": "0x8007f3c8",
+    "MEM_free": "0x8020d2a8",
+    "_vt.Q24EALA8Resource": "0x802e2ed8",
+    "__builtin_delete": "0x801a8990"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AnimationAllocator.cpp",
+  "original_file_index": 569
+}

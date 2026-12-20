@@ -1,0 +1,50 @@
+{
+  "id": "sound_sdownmix",
+  "source": "src/sound/ea/sdownmix.cpp",
+  "category": "reconstructed_game",
+  "compiler_family": "ProDG",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G8",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "original_file": "sdownmix.cpp",
+  "original_file_index": 3155,
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x802236dc",
+      "size": 460,
+      "type": 1
+    }
+  ],
+  "functions": [
+    {
+      "name": "SNDDOWNMIX_inittables__Fv",
+      "address": "0x802236dc",
+      "size": 460,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "snddownmixdefault": "0x802d5608",
+    "snddownmix51to50": "0x802d5620",
+    "snddownmix51to40": "0x802d5638",
+    "sndgs": "0x804108fc",
+    "snddownmix51to20": "0x802d5650",
+    "snddownmix51to10": "0x802d5668",
+    "snddownmix40to20": "0x802d5680",
+    "snddownmix40to10": "0x802d5690"
+  },
+  "undefined_in_discarded_code": [],
+  "discarded_functions": []
+}

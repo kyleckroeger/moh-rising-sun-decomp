@@ -1,0 +1,57 @@
+{
+  "id": "ai_MMGLeave",
+  "source": "src/ai/MMGLeave.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800e35f8",
+      "size": 1244
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a3514",
+      "size": 24
+    }
+  ],
+  "functions": [
+    {
+      "name": "ShouldILeaveMMG__26CMountedMachineGunBehaviorP9CAIObject",
+      "address": "0x800e35f8",
+      "size": 1244,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "CanClaimMMG__FP13TriggerObjectP9CAIObject": "0x800e3040",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "GetMatrix__C13TriggerObjectR7CMatrix": "0x80122d30",
+    "sqrtf": "0x80270538",
+    "GetPosition__C13TriggerObjectR8CVector3": "0x80122c4c",
+    "GetPosition__C9CAITarget": "0x800eea68",
+    "cosf": "0x80270840",
+    "g_aigAIFilterGlobalObject": "0x80309bfc",
+    "IsValidTargetTeam__9CAIObjectUc": "0x800dce8c",
+    "g_NumPlayers": "0x802c1b3c",
+    "g_scene": "0x803e6d90",
+    "GetPlayer__C6CScenei": "0x8014ac08"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "MountedMachineGunBehavior.cpp",
+  "original_file_index": 1022
+}

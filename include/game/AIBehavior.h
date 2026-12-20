@@ -175,6 +175,8 @@ class CMountedMachineGunBehavior : public CBehavior { // Type 3.
     virtual BSObject *GetScriptObject();
     void SetBehaviorStyle(EAIHighLevelState);
     int DoIOwnMMG(TriggerObject *);
+    TriggerObject *ChooseMMGPoint();
+    int ShouldILeaveMMG(CAIObject *);
     void Arrived();
     void CantReachMMG();
     void HitFromBehind();
@@ -192,7 +194,8 @@ class CMountedMachineGunBehavior : public CBehavior { // Type 3.
     EAIHighLevelState behaviorStyle; // +0x10; the name's event argument.
     float heuristicScore;            // +0x14
     BSObject *gunScript;             // +0x18
-    unsigned char unknown1c[0x24 - 0x1c];
+    int gunLink;                   // +0x1c, MMGLink from the chosen trigger.
+    float maxHorizontalAngle;      // +0x20, in radians.
     TriggerObject *bidTrigger;       // +0x24; withdrawn by the destructor.
     int arrived;                     // +0x28
     int stopping;                    // +0x2c

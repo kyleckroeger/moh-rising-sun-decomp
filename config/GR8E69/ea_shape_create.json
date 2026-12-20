@@ -1,0 +1,55 @@
+{
+  "id": "ea_shape_create",
+  "source": "src/ea/shape_create.cpp",
+  "category": "reconstructed_game",
+  "compiler_family": "ProDG",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G8",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "original_file": "creates.cpp",
+  "original_file_index": 2790,
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x802069a8",
+      "size": 204,
+      "type": 1
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bf2e8",
+      "size": 12,
+      "type": 1
+    }
+  ],
+  "functions": [
+    {
+      "name": "SHAPE_create",
+      "address": "0x802069a8",
+      "size": 204,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "SHAPE_createsize": "0x80206668",
+    "sprintf": "0x80263a3c",
+    "SHAPE_memallocalign": "0x80451228",
+    "SHAPE_createat": "0x80206744"
+  },
+  "sda_externals": [
+    "SHAPE_memallocalign"
+  ],
+  "undefined_in_discarded_code": [],
+  "discarded_functions": []
+}

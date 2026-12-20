@@ -1,0 +1,48 @@
+{
+  "id": "ai_MMGHeuristic",
+  "source": "src/ai/MMGHeuristic.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800e3160",
+      "size": 256
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a34d8",
+      "size": 28
+    }
+  ],
+  "functions": [
+    {
+      "name": "CalculateHeuristicForMMG__FP13TriggerObjectP9CAIObject",
+      "address": "0x800e3160",
+      "size": 256,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GetPosition__C13TriggerObjectR8CVector3": "0x80122c4c",
+    "Distance__C8CVector3RC8CVector3": "0x8007bcd4",
+    "GetClosestPathNode__13AIPathFindingRC8CVector3i": "0x800e75ac",
+    "ContainsPoint__C13CAreaPathNodeRC8CVector3": "0x800e7890"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "MountedMachineGunBehavior.cpp",
+  "original_file_index": 1022
+}

@@ -38,7 +38,7 @@ byte, with their native tables and literal pools. There is no Frontline counterp
   slots by score, numbers the used ones and records the last as most important. Score
   decays by 0.01 per `Update`; a slot below zero is cleared. Event 456 or 457 (from the
   threat type and state) tells the owner's script about a threat, and 458 that a
-  threat's source died.
+  threat's source died. See the [sound and scoring notes](research/mounted-ai.md#threats).
 
 - `CBotObject` is the multiplayer bot. `AIBot.h` names only the members the landed
   functions touch; offsets are verified by those functions, but the class extent and its
@@ -51,12 +51,13 @@ byte, with their native tables and literal pools. There is no Frontline counterp
 
 - `CMountedMachineGunBehavior`: the constructor, destructor (which withdraws any bid on
   its gun), `StopBehavior`, `ReleaseResources`, capabilities and the setters match.
+  See [gun selection, scoring and transitions](research/mounted-ai.md) for the remaining behavior routines.
 - `AI::Initialize`, `Restart` and `Shutdown`, `CAIActivityZone`'s point test and setters,
   and `CAILaggedVector::Init` and `Reset` match.
 
 - `CBuddyLeadBehavior`: the constructor, heuristic, start and stop match; it scores 100
   while an unfinished checkpoint remains. `Checkpoint_t` is the original tag; only its
-  prefix is observed.
+  prefix is observed. See [checkpoint caching](research/mounted-ai.md#buddy-checkpoints).
 - `CGrenadeResponseBehavior` matches from registration through [response selection and
   cleanup](#grenade-responses), including the [distance and catch tests](Bullets.md#grenade-response-queries).
 - `AreaPathNode.cpp`: the node array (`g_pPathFindingAreas`, sixteen bytes per node), the
@@ -321,8 +322,6 @@ changes its address. No in-game behavior is established by these checks.
   guard and literal pool still need to be resolved together with its neighbors.
 - `CAIThreatEvaluation`'s constructor and the module destructors: their tables and
   destructors are weak in the original, and no current unit form owns those.
-- `ScoreInitialThreat`: one address computation (the position argument) still differs.
-- `PropagateSoundToMe`: a function-local static with a guard.
 
 ## Inferred
 
@@ -342,7 +341,7 @@ changes its address. No in-game behavior is established by these checks.
 `CAITactics` is an AI module that scores candidate positions: it rejects a point off the path network, too close to or
 beyond the engagement range of the target, or outside the field of view, and otherwise sums an aggression term, an allies
 term and an angle-from-target term. The term names come from the symbol table; the range and aggression fields of the
-script data are inferred. `FindTacticalPoint` is not reconstructed yet.
+script data are inferred. [`FindTacticalPoint`](research/mounted-ai.md#tactical-position-search) compares eight offsets against the current score.
 
 `CAITargeting`'s location targets are a global map of `_LocationTargetInfo` records, keyed by id or, for id -1, by the
 script object's address. `GetLocationTarget` returns an uninitialized record with a null object when the id is absent; that
