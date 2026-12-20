@@ -506,7 +506,7 @@ BSGO argument at object `+0x20`, and registers the observer at object `+0x0c` wi
 `ISubject::AddObserver` when that argument is nonnull. The named weak-pointer
 vtable at `0x802e8228` and existing matched specialization of `HandleEvent` at
 `0x80286664` corroborate the tag and destruction-event value 8. `CreateBSObject` is now reconstructed in the [object-management batch](#script-object-management);
-the vtable remains original context and earns no source credit. The inline
+the [weak-pointer destructor unit](Observers.md#weak-pointer-destruction) now owns the table. The inline
 boolean conversion and arrow operator are descriptive source factoring of the
 observed null test and subject access, not recovered historical declarations.
 
@@ -526,8 +526,7 @@ independently support the same virtual order:
 `Destroy` is empty; the three base accessors return null. The script-data and
 proximity-data returns use `void *` as pointer ABI placeholders: their actual
 pointee types and extents remain unknown. `GetSceneNode` returns `ISceneNode *`,
-corroborated by the subsequent scene virtual calls. No BSGO destructor or table is
-emitted by these fragments, and no generated output is discarded.
+corroborated by the subsequent scene virtual calls. Separate [lifetime units](SceneObjects.md#script-game-object-destruction) own the BSGO destructors and tables.
 
 The list routines establish next and previous BSGO pointers at `+0x0c` and `+0x10`.
 The four bytes at `+8` remain opaque. Insertion sets the old head's previous link,
@@ -2364,3 +2363,23 @@ passes the trigger's Euler Z angle to the yaw slot.
 | `AIGetDistanceToTargetXY` | 184 | 108 | 94.07% | Target copy and call setup |
 | `SetAccuracy` | 272 | 119 | 93.97% | The compiler merges two stores across cases |
 | `TeleportToPlayerByNavPoint` | 352 | 290 | 86.26% | Euler output pointers, frame size and register allocation |
+
+## Object information setter
+
+`SetObjInfo` at `0x801053ec` is the shared helper for the two setter wrappers.
+Case 2 adjusts player zero's first script-data float. It clamps to the
+trigger's `HitPoints` value first and then to zero. Case 4 clears bit 7 for
+the first weapon argument and divides the signed value by 128 for the
+second. The two cases return one on success.
+
+Case 5 stores a zero or one in the soldier word at +0x338. Its meaning is
+still unknown. Case 6 passes a last-seen position to the AI targeting
+object at +0xa0. It adds 0.5 to a scene node's Z coordinate and uses an
+unmodified trigger position when the node is missing. The fallback assumes
+a valid script object. Both cases return zero even when the write succeeds.
+The property name at `0x802a59d8` and height literal at `0x802a5a68` have
+separate storage annotations. The first is shared with the query, and
+the second ends immediately before the next wrapper's constant.
+
+`tests/test_object_set.py` checks the original and compiled bodies with
+stubbed scene, trigger, weapon and targeting calls.

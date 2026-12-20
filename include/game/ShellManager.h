@@ -125,7 +125,7 @@ class ShellManager : public FEGameInterface {
     void PlayShellSound(EShellSoundType);
     void SetMovieName(int, char *);
     bool PlayMovie(_ShellMoviePaths *, bool);
-    void PlayMovie(EMovieType, int, bool);
+    bool PlayMovie(EMovieType, int, bool);
     FENode *GetPauseScreen();
     void SetNumberJoyPads(unsigned char);
     int LocalizePackage(FEPackage *);

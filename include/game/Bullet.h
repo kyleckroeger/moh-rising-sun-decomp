@@ -91,7 +91,7 @@ struct ThrownBulletProperties_struct {
     float bounce;          // +0x58
     float damage;          // +0x5c
     float blastRadius;     // +0x60
-    unsigned char unknown_64[2];
+    short fuseFrames;      // +0x64; GrenadeCheck subtracts the remaining frame count.
     unsigned char timed;   // +0x66; SetDetonationTime is ignored unless set.
     bool IsTimed() const { return timed != 0; }
     unsigned char unknown_67; // The factory indexes the table in 104-byte steps.

@@ -1,0 +1,51 @@
+{
+  "id": "weak_80286664_dtor",
+  "source": "src/observers/weak_80286664_dtor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-ffast-math",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game-containers",
+    "include/stlport-runtime",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-containers"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x802866ac",
+      "size": 32
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t7WeakPtr2Z10BSGO_Basici8",
+      "address": "0x802e8228",
+      "size": 48,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._t7WeakPtr2Z10BSGO_Basici8",
+      "address": "0x802866ac",
+      "size": 32,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "MarkForDestruction__8ISubjecti": "0x8014ad2c",
+    "Destroy__13IDestructible": "0x8014b2f4",
+    "HandleEvent__t7WeakPtr2Z10BSGO_Basici8P8ISubject13ESubjectEvent": "0x80286664",
+    "_._9IObserver": "0x8014ad64"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "linkonce_destructor": true
+}

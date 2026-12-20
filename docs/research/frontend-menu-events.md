@@ -1,0 +1,85 @@
+# Level, movie and save menus
+
+These AI-assisted reconstructions use the pinned GR8E69 executable, its
+file-scoped symbols and the existing frontend ProDG 3.8.1 profile. The
+event names and literal order come from the target. Field names reflect
+observed uses. Each screen keeps its own hash and guard storage, including
+separate caches for identical text. The old compiler symbol labels on
+declarations identify storage and calling interfaces.
+
+## Level and movie selection
+
+`HandlerLevelMenu::HandleEvent` at `0x80192520` recognizes both single-player
+and co-op package names. Launch checks the applicable mission on the current
+disc before changing the next level. A failed swap queues `Enable_All_Inputs`.
+All four extra features map selection 11 to movie 1.
+
+`HandlerMovieMenu::HandleEvent` at `0x80193268` checks film canister bits
+for interviews and animatics, and level completion for histories and letters.
+The setup loop writes nine availability words starting at `+0x54`. The
+ten-button display pass reads one more word at `+0x78`, also the first
+button hash. The two views share storage.
+
+Play All pauses sound once and skips entry 6. A failed movie breaks the
+loop before restoring the saved language flag. Sound still resumes. This
+branch and the forwarding call in [shell_playmovie.cpp](../../src/frontend/shell_playmovie.cpp)
+support a boolean result for both movie overloads.
+
+## Profiles and save slots
+
+The single-player and multiplayer ticks return to selection mode, update
+card devices and queue Device Changed on a transition. The single-player
+event handler at `0x8018f4f4` scans available cards on setup, removes
+entries for ejected cards, scans new cards and rebuilds six profile groups.
+The multiplayer variant has two groups. The entry word at `+0x0c` supplies
+the device number when loading. Separate file-local symbols preserve each
+screen's keyboard state.
+
+`HandlerSaveSlotBase::HandleEvent` at `0x80199904` combines a visible
+selection from 0 through 3 with a window offset from 0 through 16.
+`Refresh` at `0x8019a040` fills the four labels from the level and save
+point IDs, then checks all twenty slots for the Empty or Not Empty event.
+The load path distinguishes an incompatible mission from a valid save.
+
+`HandlerSaveProfile::SetDeviceText` at `0x8019af9c` uses device names and
+status strings for a valid device. Index `0xbad` selects message 1137 and
+clears the space display. Both arrows use the result of the availability
+scan. The three package string setters update the text object at `+0x60`
+and set flag `0x400000`. The `PCUw` overload reads 16-bit code units.
+
+## Multiplayer settings
+
+Duplicate player names gain numbered suffixes, including the first entry
+once a duplicate appears. The displayed base is capped at eight characters
+when a suffix is present. The four records each have a 12-byte name field
+and one suffix word.
+
+`SetOptionsProperties` at `0x8018c6fc` reads time and score from the first
+player slot. For a nonzero time limit it first writes the score into the
+time field, then overwrites that field with the time. Shared labels retain
+their original locations in the screen's string pool.
+`HandlerMPGameGlobalOptions::HandleEvent` at `0x8018cb38` saves the
+friendly-fire and team settings from masks `0x80000000` and `0x01000000`
+at profile block offset `0x32074`. The team field uses signed bit extraction.
+The existing whole-word view remains available to collision code.
+
+## Comparison boundaries and checks
+
+Two functions stay under `DECOMP_COMPARE` in the same translation units
+as their linked neighbors. Each comparison reuses the corresponding
+unit's compiler profile.
+
+- `HandlerMPProfile::HandleEvent` at `0x8018a550` has the original size.
+  The integrated build differs in register assignment and the order of
+  loads and stores around the Load Wait hash and pending-load flag. The adjacent
+  file-local wide-string teardown callback matches independently.
+- `HandlerSaveProfile::HandleTick` at `0x8019b160` compiles eight bytes
+  shorter. The player-mask loop uses different registers, and the inserted
+  device scan and its update branch have different block placement.
+
+[Isolated PowerPC tests](../../tests/test_frontend_menu_events.py) run
+the original and native functions against the same expectations. Cases
+include early playback failure, changes in card state, a pending multiplayer
+load, slot boundaries, hidden saves, duplicate names and option bits.
+The tests stub external UI, audio and device calls. They do not validate
+actual playback, controller hardware or card I/O.

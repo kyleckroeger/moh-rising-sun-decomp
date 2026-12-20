@@ -9,7 +9,7 @@ Codex reconstructed the GR8E69 Disc 1 revision 0 game functions with AI assistan
 | CParticleSystem::UpdateBoundingBox | 0x8005ea80 | 3,504 | 3,540 | 90.61758% | 2,749 |
 | CParticleSystem::Render | 0x8005f8d8 | 6,084 | 6,116 | 70.53123% | 4,941 |
 
-Only the SDK fragment enters the verified image. The three game functions use the shared ProDG 3.8.1 profiles from the corresponding draw context and particle draw units. Their original instructions stay in the verified image. The counts compare byte positions, so a single omitted instruction can shift many subsequent bytes.
+The SDK fragment enters the verified image. The three game functions in the table use the shared ProDG 3.8.1 profiles from the corresponding draw context and particle draw units. Their original instructions stay in the verified image. The counts compare byte positions, so a single omitted instruction can shift many subsequent bytes.
 
 ## SDK upload
 
@@ -22,6 +22,27 @@ The draw context reads the fog pointer at +0xd8. Mode 1 at fog offset +0x48 sele
 The bounds routine adapts [Frontline's CC0 particle bounds](https://github.com/kyleckroeger/moh-frontline-decomp/blob/0c72cd69ec2edfdf286e1ebfe90cb466daaca801/src/game/particlesystem.cpp#L458) by kyleckroeger and contributors. Rising Sun uses its own getters, screen tick rate, clock and flag bit 0x20000000. The vectors at +0x40 and +0x50 store the final extents, +0x60 and +0x70 cache local bounds and +0x80 holds the center. Axis extrema follow v⋅t + a⋅t² over the lifetime. The moving pass checks a second set of extrema and adds the local bounds. All 28 constant bytes verify. Register allocation, stack temporaries and floating-point scheduling differ.
 
 The renderer reads the same center and stores squared camera distance at +0x148. It uses three emission tick fields at +0x154 through +0x15c. Each emitted quad consumes eleven successive random values, including a rotation value even when rotation is disabled. The draft preserves the scale applied to alpha, the repeated last alpha endpoint, render-type blend selection and the four 32-byte slots in m_PVerts. The single final random scale at 0x80299cb0 is a separate four-byte section after the complete 80-byte conversion and literal pool. This keeps its natural alignment independent of double literals and preserves the next getter's pool. All generated data bytes verify. Private state is bound to the original particlesystem.cpp file record. Temporary lifetimes, member names, inline boundaries, scheduling and floating-point evaluation order remain uncertain.
+
+## Pool, timing and visibility
+
+`InitClass` at 0x8005e89c produces 344 matching bytes in `compare_particle_bounds`.
+It stores the screen and scene, sets the ready flag, halves the screen dimensions,
+builds 128 free links and initializes the textured drawing helper. Its literals
+end at 0x80299c3c, inside an eight-byte alignment boundary. Stopping the pool
+there would add padding over the first bounds literal. The combined comparison
+reproduces all 72 bytes at 0x80299c10, including the allocation label. Until the
+pool can be linked intact, class setup remains exact and unlinked.
+`DeActivate` and `Terminate` form linked context in the middle of that comparison.
+The verified code counts both once. `Create` and `BeginUpdate` are separate exact
+ranges. The latter shares its literal pool with `Draw`. See [ParticleRecipes.md](../ParticleRecipes.md).
+
+The visibility comparison adapts [Frontline's CC0 visibility routine](https://github.com/kyleckroeger/moh-frontline-decomp/blob/0c72cd69ec2edfdf286e1ebfe90cb466daaca801/src/game/particlesystem_visible.cpp)
+by kyleckroeger and contributors. GR8E69 tests bit 31, transforms the box
+in place and uses six planes starting at camera offset 368. The renderer
+computes camera distance separately. At 0x800621f0 the two bodies each
+occupy 848 bytes. The last loop differs in floating-point register allocation
+and scheduling, with 38 differing bytes. Both constants match. The helper
+boundaries and temporary names are inferred.
 
 ## Checks
 

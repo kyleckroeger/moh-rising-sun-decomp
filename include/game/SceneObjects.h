@@ -565,7 +565,8 @@ class CSoldierObject {
     int locomotionInfo;     // +0x2ec; returned by address.
     unsigned char unknown_2f0[0x334 - 0x2f0];
     int nonVisDestructDisabled; // +0x334; the inverse of BIFunc_EnableNonVisDestruct's flag.
-    unsigned char unknown_338[0x340 - 0x338];
+    int field_338; // SetObjInfo case 5 writes a boolean word.
+    unsigned char unknown_33c[4];
     int clsnConstraints;    // +0x340; start of a CClsnConstraintsBase of unestablished extent.
     VolumeList volumeLists[3]; // +0x344
     unsigned char unknown_38c[0xb10 - 0x38c];

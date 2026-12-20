@@ -8,6 +8,8 @@
 #include "CMatrix.h"
 #include "SceneNode.h"
 class IVolume;
+class CBullet;
+class CCollision;
 class CWeapon;
 class CAreaPathNode;
 // The state indices follow InitStates. Member names are inferred from the handlers.
@@ -37,7 +39,9 @@ class CBotCharacter {
     float attributes[7];   // +0x00; all set to one value by Init.
     float aimSkill; // +0x1c
     float skills[7];       // +0x20
-    unsigned char unknown3c[0x48 - 0x3c];
+    unsigned char unknown3c[4];
+    float burstSkill;      // +0x40, used to calculate burst duration and pause.
+    float field44; // Used in strafe timing and grenade awareness.
     float field48;         // +0x48
     int field4c;           // +0x4c
     int field50;           // +0x50
@@ -208,6 +212,12 @@ class CBotObject : public IDestructible {
     void PathUpdate();
     void GrenadeCheck();
     void ShootEnemy();
+    int TeammateInLOF(bool);
+    void BotFireCurrentWeapon();
+    int BotFireWeapon(int, CVector3 &, CVector3 &);
+    int DirectPathOK(const CVector3 &);
+    void AStarAvoid(CVector3 &);
+    int AvoidGrenade(CVector3 &);
     void CalcMove(float);
     void BS_Enter_Dead();
     int BS_Dead();
@@ -251,6 +261,8 @@ class CBotObject : public IDestructible {
     void AddWeaponSet();
     void ResetWeaponSet();
     void HitPickup(CStaticObject *);
+    void HandleBulletCollision(CBullet *, const CCollision &);
+    void OnCollision(const CCollision &);
     void DropMPDumpObject();
     int FindWeapon(CVector3 *where, CWeapon *weapon);
     int FindHealth(CVector3 *where);
@@ -338,7 +350,7 @@ class CBotObject : public IDestructible {
     int lookAlongPath; // +0x1c6c
     int jump; // +0x1c70
     int grenadePending; // +0x1c74
-    int goalWalking; // +0x1c78; stops the goal state from idling
+    int goalWalking; // +0x1c78, set when the target is within SpreadAngle.
     int mmgIndex; // +0x1c7c; -1 for none
     int wantAmmo; // +0x1c80
     int lowAmmoWeaponCRC; // +0x1c84
@@ -346,9 +358,13 @@ class CBotObject : public IDestructible {
     unsigned char unknown1c8c[0x1c90 - 0x1c8c];
     int wantHealth; // +0x1c90
     float lastObjectiveDistance; // +0x1c94
-    unsigned char unknown1c98[0x1cb0 - 0x1c98];
+    unsigned char unknown1c98[8];
+    CVector3 grenadePosition; // +0x1ca0
     float grenadeDistanceSquared; // +0x1cb0
-    unsigned char unknown1cb4[0x1cd4 - 0x1cb4];
+    int avoidingGrenade; // +0x1cb4
+    int avoidanceSide; // +0x1cb8, set to 1 or -1 by AStarAvoid
+    unsigned char unknown1cbc[0x1cd0 - 0x1cbc];
+    int stationaryGrenade; // +0x1cd0, set when grenade speed is below the threshold.
     float campStartTime; // +0x1cd4
     float nextLookTime; // +0x1cd8
     int campingLookat; // +0x1cdc
@@ -374,7 +390,7 @@ class CBotObject : public IDestructible {
     float aimOffset;     // +0x1e84
     float aimStart;      // +0x1e88
     float lookTargetExpireTime; // +0x1e8c
-    float field1e90;
+    float field1e90; // Burst deadline shared by ShootEnemy and BotFireWeapon.
     unsigned char playerIndex; // +0x1e94
     char name[1]; // +0x1e95; extent not established
     unsigned char unknown1e96[0x1ea0 - 0x1e96];
@@ -382,14 +398,15 @@ class CBotObject : public IDestructible {
     float attributesB[4]; // +0x1eb0
     int field1ec0;
     int recoveryCountdown; // +0x1ec4
-    unsigned char unknown1ec8[8];
+    CAIObject *collisionAI; // +0x1ec8, set with recoveryCountdown by OnCollision
+    unsigned char unknown1ecc[4];
     CVector3 recoveryPosition; // +0x1ed0
     void *recoveryNode;
     int freeFrames;
     float field1ee8;
     float mmgTime; // +0x1eec
     int fireMMG; // +0x1ef0
-    unsigned char unknown1ef4[4];
+    int highAngleGrenade; // +0x1ef4, set from height and elevation thresholds.
     float grenadeDelay; // +0x1ef8
     float grenadeShootValue; // +0x1efc, the first float passed to Shoot after the delay.
     int field1f00, field1f04; // Written by ClearBotData.

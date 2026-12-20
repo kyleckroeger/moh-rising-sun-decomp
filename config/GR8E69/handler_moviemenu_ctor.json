@@ -19,12 +19,12 @@
     {
       "name": ".text",
       "address": "0x801931f4",
-      "size": 116
+      "size": 1712
     },
     {
       "name": ".rodata",
       "address": "0x802b33a4",
-      "size": 12
+      "size": 208
     }
   ],
   "functions": [
@@ -33,15 +33,51 @@
       "address": "0x801931f4",
       "size": 116,
       "binding": 1
+    },
+    {
+      "name": "HandleEvent__16HandlerMovieMenuUiP8FEObjectUl",
+      "address": "0x80193268",
+      "size": 1596,
+      "binding": 1
     }
   ],
   "externals": {
     "FEHashUpper__FPCc": "0x800499a4",
     "_vt.16HandlerMovieMenu": "0x802eb600",
-    "sprintf": "0x80263a3c"
+    "sprintf": "0x80263a3c",
+    "SetProfileNameOnScreen__14PackageHandleri": "0x80188c94",
+    "strcasecmp": "0x8026680c",
+    "GetPlayersFinishedLevelSuccessfully__13CGameSettingsii": "0x8016e194",
+    "SetScript__14PackageHandlerP9FEPackageUlPCc": "0x80187dcc",
+    "DisableButton__14PackageHandlerP9FEPackageUl": "0x8018792c",
+    "SetScript__14PackageHandlerP9FEPackagePCcT2": "0x80187d54",
+    "EnableButton__14PackageHandlerP9FEPackagePCc": "0x8018780c",
+    "FindObjectByName__9FEPackagePCc": "0x80051238",
+    "SetCurrentButton__9FEPackageP7FEngineP8FEObjectb": "0x80051c44",
+    "DisableButton__14PackageHandlerP9FEPackagePCc": "0x8018786c",
+    "EnableButton__14PackageHandlerP9FEPackageUl": "0x801878cc",
+    "FindObjectByHash__9FEPackageUl": "0x80051274",
+    "PlayMovie__12ShellManager10EMovieTypeib": "0x80181520",
+    "SOUND_PauseAll__Fb": "0x80156660",
+    "g_GameSettings": "0x802f80c8",
+    "g_Shell": "0x802f4420",
+    "sSETUP_MENU.3285": "0x803e8648",
+    "_.tmp_0.3286": "0x803e864c",
+    "sPLAY_MOVIE.3287": "0x803e8650",
+    "_.tmp_1.3288": "0x803e8654",
+    "sPLAY_ALL.3289": "0x803e8658",
+    "_.tmp_2.3290": "0x803e865c"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "handlerMovieMenu.cpp",
-  "original_file_index": 1816
+  "original_file_index": 1816,
+  "local_externals": [
+    "sSETUP_MENU.3285",
+    "_.tmp_0.3286",
+    "sPLAY_MOVIE.3287",
+    "_.tmp_1.3288",
+    "sPLAY_ALL.3289",
+    "_.tmp_2.3290"
+  ]
 }

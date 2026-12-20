@@ -1,0 +1,58 @@
+{
+  "id": "sound_emitter_base_dtor",
+  "source": "src/sound/sound_emitter_base_dtor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80283638",
+      "size": 52
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.20PositionSoundEmitter",
+      "address": "0x802eada8",
+      "size": 72,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.12SoundEmitter",
+      "address": "0x802e4ca0",
+      "size": 72,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._12SoundEmitter",
+      "address": "0x80283638",
+      "size": 52,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_._20PositionSoundEmitter": "0x8016831c",
+    "Clone__C20PositionSoundEmitterP12SoundEmitter": "0x801680a4",
+    "GetDistance__C20PositionSoundEmitter": "0x80167f08",
+    "GetAzimuth__C20PositionSoundEmitter": "0x8016800c",
+    "GetObjRef__C20PositionSoundEmitter": "0x80168350",
+    "GetType__20PositionSoundEmitter": "0x80168358",
+    "GetFilterDef__C12SoundEmitter": "0x8028366c",
+    "__pure_virtual": "0x8026c80c",
+    "__builtin_delete": "0x801a8990"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

@@ -8,7 +8,7 @@ void BSObjectTriggerEvent(BSObject *, unsigned short, void *, BSObject *, bool);
 void DebugMsg(const char *, ...);
 extern "C" int strcasecmp(const char *, const char *);
 
-void ShellManager::PlayMovie(EMovieType type, int index, bool flag) { PlayMovie(movies.GetMoviePathsStruct(type, index), flag); }
+bool ShellManager::PlayMovie(EMovieType type, int index, bool flag) { return PlayMovie(movies.GetMoviePathsStruct(type, index), flag); }
 FENode *ShellManager::GetPauseScreen() {
     FENode *result = 0;
     FEList *list = &engine->packages;

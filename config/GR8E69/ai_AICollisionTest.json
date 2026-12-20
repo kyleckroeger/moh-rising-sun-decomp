@@ -1,0 +1,52 @@
+{
+  "id": "ai_AICollisionTest",
+  "source": "src/ai/AICollisionTest.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800da27c",
+      "size": 2240
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a2620",
+      "size": 40
+    }
+  ],
+  "functions": [
+    {
+      "name": "PerformCollisionTest__9CAIObject23ECollisionTestDirectionfQ29CAIObject19ECollisionTestStyle",
+      "address": "0x800da27c",
+      "size": 1332,
+      "binding": 1
+    },
+    {
+      "name": "IsNearbyPositionOnAStarMesh__9CAIObject23ECollisionTestDirectionf",
+      "address": "0x800da7b0",
+      "size": 908,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GetCollisionDistLineToEnvironment__15CAIFilterGlobalRC8CVector3T1P15CAIFilterObjectf": "0x800d8c58",
+    "IsPointOnNetwork__13AIPathFindingRC8CVector3": "0x800e7654"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AIObject.cpp",
+  "original_file_index": 977
+}

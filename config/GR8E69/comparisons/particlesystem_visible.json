@@ -1,0 +1,45 @@
+{
+  "id": "compare_particlesystem_visible",
+  "source": "src/particles/particlesystem_visible.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800621f0",
+      "size": 848
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80299d08",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "IsVisible__C15CParticleSystemR12CDrawContext",
+      "address": "0x800621f0",
+      "size": 848,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.7CVolBox": "0x802e95d0",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "GetLocalToWorld__C15CParticleSystemR7CMatrix": "0x800610a4",
+    "SetCorners__7CVolBoxRC8CVector3T1": "0x8013827c",
+    "TransformedCopy__7CVolBoxRC7IVolumeRC7CMatrix": "0x80137e80",
+    "_vt.7IVolume": "0x802e1c38"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "particlesystem.cpp",
+  "original_file_index": 426,
+  "profile_from": "particlesystem_draw.json",
+  "evidence": "docs/research/particle-drawing.md",
+  "comparison_functions": [
+    "IsVisible__C15CParticleSystemR12CDrawContext"
+  ],
+  "context_units": []
+}

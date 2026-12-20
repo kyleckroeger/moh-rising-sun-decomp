@@ -1,0 +1,58 @@
+{
+  "id": "handler_mp_names",
+  "source": "src/frontend/handler_mp_names.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8018b7c8",
+      "size": 432
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b196c",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "GetName__Fi",
+      "address": "0x8018b7c8",
+      "size": 208,
+      "binding": 1
+    },
+    {
+      "name": "AddName__FPc",
+      "address": "0x8018b898",
+      "size": 224,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "Names": "0x803e8410",
+    "validProNames": "0x802c5a34",
+    "temp": "0x803e8450",
+    "strlen": "0x80266b70",
+    "strncpy": "0x80266dd4",
+    "sprintf": "0x80263a3c",
+    "strcmp": "0x802669b4",
+    "strcpy": "0x80266a7c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "handlerMPGameOptions.cpp",
+  "original_file_index": 1707
+}

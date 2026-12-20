@@ -45,6 +45,7 @@ class HandlerSaveSlotBase : public PackageHandler {
     virtual void OnAccept();
     virtual void OnPush();
     virtual void OnPop();
+    void Refresh();
     int GetSelection() const;
     int IsValidLoadGameType(int);
     static void Push(const char *);
@@ -83,8 +84,9 @@ class HandlerCoopProfile : public PackageHandler, public CMemoryCard::ScanTask {
 class HandlerProfileSelect : public PackageHandler, public CMemoryCard::ScanTask {
   public:
     HandlerProfileSelect();
-    static int InSelection();
-    static int InKeyboard();
+    static void InSelection();
+    void HandleTick();
+    static void InKeyboard();
     int HandleEvent(unsigned int, FEObject *, unsigned long);
     void Execute(const char *, unsigned int);
     int profileCount;                // +0x54; the entries Execute has filled.
@@ -97,8 +99,9 @@ class HandlerMPProfile : public PackageHandler, public CMemoryCard::ScanTask {
     HandlerMPProfile();
     ~HandlerMPProfile();
     int Init(const char *);
-    static int InSelection();
-    static int InKeyboard();
+    static void InSelection();
+    void HandleTick();
+    static void InKeyboard();
     static int m_lastProfile;
     static SProfileScanEntry m_profiles[];
     int HandleEvent(unsigned int, FEObject *, unsigned long);
@@ -213,9 +216,11 @@ class HandlerSaveProfile : public PackageHandler {
   public:
     HandlerSaveProfile();
     ~HandlerSaveProfile();
+    void SetDeviceText(unsigned int);
+    void HandleTick();
     int HandleEvent(unsigned int, FEObject *, unsigned long);
     int unknown_50;                        // +0x50; the constructor sets it to 1.
-    int unknown_54;                        // +0x54; likewise.
+    bool unknown_54;                       // +0x54; forces a device update.
     unsigned char unknown_58[92 - 0x58];
 };
 class HandlerOnlineKeyboard : public HandlerVirtualKeyboard {

@@ -19,12 +19,30 @@
     {
       "name": ".text",
       "address": "0x8018ca84",
-      "size": 180
+      "size": 764
     },
     {
       "name": ".rodata",
       "address": "0x802b1b9c",
-      "size": 32
+      "size": 100
+    },
+    {
+      "name": ".rodata.padBack",
+      "address": "0x802b1a50",
+      "size": 12,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.padLeft",
+      "address": "0x802b1a84",
+      "size": 12,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.padRight",
+      "address": "0x802b1a90",
+      "size": 12,
+      "target_name": ".rodata"
     }
   ],
   "functions": [
@@ -32,6 +50,12 @@
       "name": "Init__26HandlerMPGameGlobalOptionsPCc",
       "address": "0x8018ca84",
       "size": 180,
+      "binding": 1
+    },
+    {
+      "name": "HandleEvent__26HandlerMPGameGlobalOptionsUiP8FEObjectUl",
+      "address": "0x8018cb38",
+      "size": 584,
       "binding": 1
     }
   ],
@@ -41,7 +65,16 @@
     "Init__20HandlerMPGameOptionsPCc": "0x8018bb04",
     "SetObjectListIndex__14PackageHandlerPcUi": "0x8018798c",
     "__as__12FEWideStringPCc": "0x80056ab8",
-    "g_GameSettings": "0x802f80c8"
+    "g_GameSettings": "0x802f80c8",
+    "FEHashUpper__FPCc": "0x800499a4",
+    "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8",
+    "SetNextObjectListIndex__14PackageHandlerPc": "0x80187a6c",
+    "ValidateSkin__13HandlerMPBotsPciP14PackageHandleri": "0x8018d618",
+    "SetPrevObjectListIndex__14PackageHandlerPc": "0x80187b7c",
+    "GetObjectListIndex__14PackageHandlerPc": "0x80187cc4",
+    "PlayShellSound__12ShellManager15EShellSoundType": "0x80181a44",
+    "HandleEvent__20HandlerMPGameOptionsUiP8FEObjectUl": "0x8018c054",
+    "g_Shell": "0x802f4420"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

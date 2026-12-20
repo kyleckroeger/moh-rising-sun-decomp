@@ -1,0 +1,88 @@
+{
+  "id": "compare_handler_saveprofile_tick",
+  "source": "src/frontend/handler_saveprofile.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8019aea4",
+      "size": 1820
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b5600",
+      "size": 80
+    }
+  ],
+  "functions": [
+    {
+      "name": "__18HandlerSaveProfile",
+      "address": "0x8019aea4",
+      "size": 116,
+      "binding": 1
+    },
+    {
+      "name": "_._18HandlerSaveProfile",
+      "address": "0x8019af18",
+      "size": 132,
+      "binding": 1
+    },
+    {
+      "name": "SetDeviceText__18HandlerSaveProfileUi",
+      "address": "0x8019af9c",
+      "size": 452,
+      "binding": 1
+    },
+    {
+      "name": "HandleTick__18HandlerSaveProfile",
+      "address": "0x8019b160",
+      "size": 1120,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "RememberProfileDevices__13CGameSettings": "0x8017045c",
+    "RestoreProfileDevices__13CGameSettings": "0x80170490",
+    "_._14PackageHandler": "0x80187050",
+    "_vt.18HandlerSaveProfile": "0x802ebbc0",
+    "g_GameSettings": "0x802f80c8",
+    "g_PauseScreen": "0x802f8040",
+    "g_hMemoryCard": "0x802f9884",
+    "GetDevice__C11CMemoryCardUi": "0x801a3ce0",
+    "SetObjectString__14PackageHandlerP9FEPackagePCcPCUw": "0x8018777c",
+    "SetObjectString__14PackageHandlerP9FEPackagePCcT2": "0x8018769c",
+    "GetString__17CUserMessageTablei": "0x8017bc10",
+    "GetDeviceCount__C11CMemoryCard": "0x801a3cc0",
+    "SetScript__14PackageHandlerP9FEPackageUlPCc": "0x80187dcc",
+    "g_pPopUpMessageHandler": "0x80326390",
+    "uARROW_UP": "0x803e8988",
+    "uARROW_DOWN": "0x803e898c",
+    "IsCoopOnTop__12ShellManagerUc": "0x80182600",
+    "Update__Q211CMemoryCard6Deviceb": "0x801a6e7c",
+    "GetProfile__13CGameSettingsUi": "0x801719cc",
+    "GetNameFromSettings__13CGameSettingsi": "0x8016f5ac",
+    "sprintf": "0x80263a3c",
+    "FEHashUpper__FPCc": "0x800499a4",
+    "HandleSaveGameEvent__14PackageHandlerUiP8FEObject": "0x8018882c",
+    "g_Shell": "0x802f4420",
+    "g_GameFlow": "0x802f9ce0",
+    "g_bCoopMultiplayer": "0x802c1b2c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "handlerSaveProfile.cpp",
+  "original_file_index": 1985,
+  "local_externals": [
+    "uARROW_UP",
+    "uARROW_DOWN"
+  ],
+  "profile_from": "handler_saveprofile.json",
+  "evidence": "docs/research/frontend-menu-events.md",
+  "context_units": [
+    "handler_saveprofile"
+  ],
+  "comparison_functions": [
+    "HandleTick__18HandlerSaveProfile"
+  ]
+}

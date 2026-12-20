@@ -1,6 +1,6 @@
 {
-  "id": "particle_deactivate",
-  "source": "src/particles/ParticleDeactivate.cpp",
+  "id": "particle_shutdown",
+  "source": "src/particles/ParticleBounds.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
@@ -11,15 +11,17 @@
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
       "address": "0x8005e9f4",
-      "size": 60
+      "size": 140
     }
   ],
   "functions": [
@@ -28,11 +30,19 @@
       "address": "0x8005e9f4",
       "size": 60,
       "binding": 1
+    },
+    {
+      "name": "Terminate__15CParticleSystem",
+      "address": "0x8005ea30",
+      "size": 80,
+      "binding": 1
     }
   ],
   "externals": {
     "GetCurrentTicks__10CPSManager": "0x80066a64"
   },
   "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "original_file": "particlesystem.cpp",
+  "original_file_index": 426
 }

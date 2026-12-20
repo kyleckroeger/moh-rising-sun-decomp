@@ -65,8 +65,9 @@ struct CheckedMatrix : public CMatrix {
     }
     CMatrix &operator=(const CMatrix &other) { return CMatrix::operator=(other); }
 };
-// Scoped view through the pool link. Storage after the 24-byte IObserver prefix
-// and before 0x90 belongs to unknown members of this class or its bases.
+class CScreen;
+class CScene;
+// Offsets +56 through +143 are scoped storage views.
 // UseFade is the only virtual slot (108) this class adds.
 class CParticleSystem : public IParticleSystem {
   public:
@@ -88,8 +89,6 @@ class CParticleSystem : public IParticleSystem {
     float fadeInScale, fadeOutScale, fadeOutOffset; // +0x164: inferred from SetupAlphaFade.
     ParticleFlags flags;
     unsigned char unknown_174[12];
-    CParticleSystem *next;      // +0x180
-    unsigned char unknown_184[400 - 388]; // The pool's stride is 400.
     virtual ~CParticleSystem();
     virtual void MarkForDestruction(int);
     virtual void Destroy();
@@ -99,6 +98,9 @@ class CParticleSystem : public IParticleSystem {
     void BeginUpdate(float);
     void UpdateBoundingBox();
     static void ResetSystem();
+    static void InitClass(CScreen *, CScene *);
+    static CParticleSystem *Create(CParticleDef *);
+    int IsVisible(CDrawContext &) const;
     void Draw(CDrawContext &);
     static CParticleSystem *AllocSystem(int);
     int Detach();
@@ -249,10 +251,17 @@ class MeshParticleSystem : public IParticleSystem {
 };
 // The original 20-byte global particle-system pool: a storage block threaded
 // through the link at +0x180 into used and free lists. Member names are descriptive.
+struct ParticlePoolNode {
+    unsigned char object[sizeof(CParticleSystem)];
+    ParticlePoolNode *next;
+    unsigned char unknown_184[12];
+};
+typedef char ParticleSystemSizeCheck[sizeof(CParticleSystem) == 384 ? 1 : -1];
+typedef char ParticleNodeSizeCheck[sizeof(ParticlePoolNode) == 400 ? 1 : -1];
 struct ParticleSystemList {
-    CParticleSystem *storage;
-    CParticleSystem *active;
-    CParticleSystem *free;
+    ParticlePoolNode *storage;
+    ParticlePoolNode *active;
+    ParticlePoolNode *free;
     int capacity;
     int count;
 };

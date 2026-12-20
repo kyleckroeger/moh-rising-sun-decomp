@@ -179,8 +179,6 @@
     "comparisons/moh_vehicle_find.json",
     "comparisons/moh_vehicle_add.json",
     "comparisons/eagl_draw_primitive.json",
-    "comparisons/eagl_gouraud_begin.json",
-    "comparisons/eagl_textured_begin.json",
     "comparisons/eagl_cpt_color_lit.json",
     "comparisons/eagl_cpt_texture1_lit.json",
     "comparisons/eagl_cpt_texture1_env_lit.json",
@@ -330,6 +328,14 @@
     "comparisons/ai_BotInit.json",
     "comparisons/ai_BotCoverVisibility.json",
     "comparisons/ea_refsize.json",
-    "comparisons/FnPoseAnimEval.json"
+    "comparisons/FnPoseAnimEval.json",
+    "comparisons/particlesystem_visible.json",
+    "comparisons/ai_AnimationRoot.json",
+    "comparisons/ai_PlaybackEval.json",
+    "comparisons/ai_AIThreatValue.json",
+    "comparisons/ai_AINonAITargets.json",
+    "comparisons/ai_BotCalcMove.json",
+    "comparisons/handler_saveprofile_tick.json",
+    "comparisons/handler_mpprofile_event.json"
   ]
 }

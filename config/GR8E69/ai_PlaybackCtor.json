@@ -1,0 +1,64 @@
+{
+  "id": "ai_PlaybackCtor",
+  "source": "src/eala/PlaybackCtor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80088cec",
+      "size": 956
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029c700",
+      "size": 16
+    },
+    {
+      "name": ".rodata.identity",
+      "address": "0x8029c710",
+      "size": 4,
+      "target_name": ".rodata"
+    }
+  ],
+  "functions": [
+    {
+      "name": "__Q34EALA9Character8PlaybackRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5StateUiPQ34EALA9Character4TaskUiPCcfUi",
+      "address": "0x80088cec",
+      "size": 956,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__Q34EALA9Character4TaskPQ34EALA9Character5StateUiPQ34EALA9Character4Task": "0x8008f934",
+    "_vt.Q34EALA9Character8Playback.8ISubject": "0x802e3458",
+    "_vt.Q34EALA9Character8Playback": "0x802e3480",
+    "GetState__CQ34EALA9Character4Task": "0x8008fa2c",
+    "Cache__Q34EALA9Character5StateUi": "0x80084c80",
+    "GetDuration__Q34EALA9Character9Animation": "0x8007efd0",
+    "Current__Q34EALA9Character13Choreographer": "0x8007fd10",
+    "__Q34EALA9Character10PoseBuffer": "0x8008a734",
+    "GetRootTransform__Q34EALA9Character9AnimationPfPQ34EALA9Character8SkeletonfR6COORD3R6COORD4": "0x8007f048",
+    "memset": "0x80266778",
+    "_._Q34EALA9Character10PoseBuffer": "0x8008a77c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Playback.cpp",
+  "original_file_index": 627
+}

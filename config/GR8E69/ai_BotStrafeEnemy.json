@@ -1,0 +1,65 @@
+{
+  "id": "ai_BotStrafeEnemy",
+  "source": "src/ai/BotStrafeEnemy.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8009b30c",
+      "size": 888
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029df24",
+      "size": 40
+    },
+    {
+      "name": ".data",
+      "address": "0x802c2490",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "StrafeEnemy__10CBotObject",
+      "address": "0x8009b30c",
+      "size": 888,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "DistanceSquaredXY__C8CVector3RC8CVector3": "0x8007be08",
+    "WithinGrenadeBlastRadius__10CBotObject": "0x800993b4",
+    "SetMoveState__10CBotObject13eBotMoveState": "0x8009cff8",
+    "FollowingAStar__10CBotObject": "0x8009938c",
+    "GetHealthPercent__10CBotObject": "0x80099270",
+    "g_BotMan": "0x803032f0",
+    "FindClosestHealthPack__7CBotManP10CBotObjectR8CVector3": "0x80091bc4",
+    "IsPointVisible__FRC8CVector3T0": "0x800a0e04",
+    "CalcAStarPath__10CBotObjectRC8CVector3P13CAreaPathNode": "0x80095d94",
+    "GetClock__10CBotObject": "0x800991dc",
+    "IsCurrentWeaponReloading__C14CSoldierObject": "0x800c2f0c",
+    "SetStrafeTarget__10CBotObject": "0x8009b684",
+    "MathFunRandomReal__Fff": "0x80133a54",
+    "WantToStrafe__10CBotObject": "0x80098324",
+    "rand": "0x80265c98",
+    "Jump__10CBotObject": "0x80099b98"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Bot_Object.cpp",
+  "original_file_index": 735
+}

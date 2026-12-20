@@ -515,3 +515,20 @@ call traces with stubbed dependencies. It exercises lookup, exhaustion,
 retry, object classes, setup, teardown, definition loading, mesh replacement,
 difficulty selection and in-place versus cached collision data. These checks
 do not exercise a running level or real storage.
+
+## Script game object destruction
+
+The `bsgo_*_dtor` fragments verify seven complete destructors (468 code bytes) and
+seven 64-byte virtual tables. The separate interface headers let the compiler emit
+each implicit destructor and table once. Giving the derived classes explicit empty
+destructors would introduce extra table writes. The compiler emits a spare basic
+constructor which the native linker strips. The header split is reconstruction
+factoring and makes no claim about original file boundaries.
+
+The basic and player wrappers forward to the subject destructor. The dummy first
+destroys an embedded observer at +20. The destructable, animation, soldier and tank
+wrappers destroy their observers at +32, +24, +228 and +228 respectively, then the
+subject. These four pass zero to the subject and call the class-specific delete
+operator only when the low flag bit is set. The German and root-hierarchy creation
+units refer to the [shared observer instantiations](Observers.md#weak-pointer-destruction).
+Their code and generated data retain their original bytes.

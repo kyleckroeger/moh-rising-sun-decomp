@@ -180,6 +180,10 @@ array is inferred from the size of the space before `messageQueue`.
 
 ### Package handlers
 
+The [menu event notes](research/frontend-menu-events.md) cover level selection,
+movie playback, profile scans, save slots and multiplayer options. They also
+identify the two profile methods that remain comparison-only.
+
 Each shell screen is a `PackageHandler` subclass; class names, tables and method names are symbols, and `PackageHandlers.h`
 declares only the members their reconstructed methods touch. The base table's slots are the destructor, `Init`, `HandleTick`,
 the pure `HandleEvent` and `HandleSoundEvent`, as dumped from `_vt.14PackageHandler`. A handler's `HandleEvent` compares the

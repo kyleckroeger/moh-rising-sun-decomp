@@ -7,6 +7,9 @@
 #include "ObjCreateFields.h"
 #include "ObjCreateShapes.h"
 
+// The observer units provide the weak-pointer tables and event handlers.
+extern template class WeakPtr<CHierObject, 8>;
+
 void ForceUpdateProximityTriggerStatus(BSGO_Basic *, bool);
 
 class TankSetup : public CStaticObjectInterface {

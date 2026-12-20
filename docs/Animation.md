@@ -758,8 +758,10 @@ from the tables and symbols; member names and `SerializedString`, `SerializedBlo
 The class's small virtuals (`SizeOf`, `ClassName`, the `NoInit` constructors, `As*Operand`) follow the file's
 static initialization in the image and their strings lead its `.rodata`, as class-inline definitions would. They are
 written out of line here in that order, so their unit owns the strings. The header's `#pragma interface` keeps the tables and the implicit
-destructors, which the image holds in linkonce storage, out of these units. `MatrixBlendOperator::Eval` is not reconstructed:
-the source form schedules its stack argument one instruction earlier than the image. The word at `0x8029cadc`, between
+destructors, which the image holds in linkonce storage, out of these units. [`MatrixBlendOperator::Eval`](../src/eala/MatrixBlendOperator.cpp)
+reserves one subtask entry per operand. It obtains both coordinates through separate
+virtual queries and evaluates each operand before passing the vector to the factory.
+The word at `0x8029cadc`, between
 the script string and `GetTaskDuration`'s zero at `0x8029cae0`, has no reference in the image and no unit owns it.
 
 The AI-assisted operation lifetime fragments cover 19 functions at
@@ -783,9 +785,45 @@ with deallocation and child calls stubbed.
 
 `CharacterTasks.h` and `CharacterBlends.h` are `#pragma interface` headers: a unit that defines a task's destructor, which is the class's key function, then emits neither its table nor the secondary `_vt.X.8ISubject` table. Those tables stay unowned, as they did before the destructors landed. Each destructor is empty in source; the base's inline destructor supplies the body.
 
-`LinearBlend` and `Playback` are the tasks the operations build. A `LinearBlend` holds up to four tasks, each with a range of a client value, and blends the two around the value. Its blend is [verified](#task-transition-comparisons). A `Playback` plays one cached animation a chosen number of loops, fires its opcodes as the time passes their frames, and tracks root motion through inverse quaternions. Its constructor, `EvalPose` and `GetTotalRootZAxisRotation` are not reconstructed: `EvalPose` is the quaternion math, and the constructor's double literal needs the literal `EvalPose` owns to complete the eight-byte `.rodata` unit.
+`LinearBlend` and `Playback` are the tasks the operations build. A `LinearBlend` holds up to four tasks, each with a range of a client value, and blends the two around the value. Its blend is [verified](#task-transition-comparisons). A `Playback` plays one cached animation a chosen number of loops, fires its opcodes as the time passes their frames, and tracks root motion through inverse quaternions. See [playback and root motion](#playback-and-root-motion).
 
-`Animation` is a counted handle on one animation of a bank, on a list of live handles. `Gameloop_LoadLevel_Fixup_Animation` loads the level's bank and sorts a table of `AnimID`s (name hash, index) from the bank's `S_0x%08x` names, which `Alloc` searches when no bank is given. The first `GetRootTransform` overload is not reconstructed: its null test on the skeleton data allocates one register differently. `PoolAllocator` is a first-fit free list with its links in the free blocks; the strings after `Dump`'s at `0x8029c850` have no remaining reference and no unit owns them.
+`Animation` is a counted handle on one animation of a bank, on a list of live handles. `Gameloop_LoadLevel_Fixup_Animation` loads the level's bank and sorts a table of `AnimID`s (name hash, index) from the bank's `S_0x%08x` names, which `Alloc` searches when no bank is given. The timed `GetRootTransform` overload has a [registered comparison](#playback-and-root-motion). `PoolAllocator` is a first-fit free list with its links in the free blocks; the strings after `Dump`'s at `0x8029c850` have no remaining reference and no unit owns them.
+
+## Playback and root motion
+
+The AI-assisted GR8E69 reconstruction of the [constructor](../src/eala/PlaybackCtor.cpp)
+and [total root rotation](../src/eala/PlaybackRotation.cpp) verifies with
+the existing character profile. The constructor initializes elapsed time and
+opcode time from the start argument, while cycle time starts at zero. It
+reports the duration of all loops to the parent and samples both ends of
+one cycle. The quaternion inverse divides the conjugate by the squared
+length. Keeping the identity quaternion's final component at `0x8029c710`
+separate from the double-aligned constant pool avoids claiming the next
+function's zero at `0x8029c714`.
+
+The rotation query samples zero and total duration, then projects the
+first axes of both transforms into the XY plane. The cross product's
+magnitude and the dot product give the angle through `atan2f`. The sign
+comes from the cross product's Z component. The translation output and
+the four-float transform input share a stack slot. Its fourth word is
+unspecified and does not enter the angle.
+
+[`Playback::EvalPose`](../src/eala/PlaybackEval.cpp) clamps at total
+duration, advances the loop phase and processes opcodes even with no output.
+A masked root still refreshes the saved transform. Crossing the end of a
+cycle joins the old tail to the new prefix and resets accumulated rotation
+to the new prefix alone. The timed
+[`Animation::GetRootTransform`](../src/eala/AnimationRoot.cpp) calls the
+still-pose and animation evaluators with all bones enabled before reading
+the root. Both comparison units compile four bytes short. Their skeleton
+lookup sets the null result before the conditional branch. The original
+loads zero on the alternate path. Objdiff scores are 99.199066% and
+93.333336%, respectively. The comparison code stays out of the linked image.
+
+[PowerPC tests](../tests/test_playback.py) compare initialization, non-unit
+rotation inversion, both rotation signs, timed sampling, skipped output,
+root masking, cycle wrapping and the end clamp. They use synthetic poses
+and stubbed calls and do not exercise playback in the game.
 
 ## Restoring serialized operations
 
@@ -923,8 +961,25 @@ The AI-assisted reconstruction uses the existing ProDG 3.8.1 character profile.
 The matrix task occupies 164 bytes, holds seven 12-byte subtask records and
 starts with three indices set to -1. Its busy query returns true before the
 first selection and otherwise delegates to task zero. The creation, construction,
-destruction, busy, dump and blend methods are verified. The selection of the
-three tasks in `EvalPose` is still open.
+destruction, busy, dump, evaluation and blend methods are verified.
+
+[`MatrixBlend::EvalPose`](../src/eala/MatrixBlendEval.cpp) reads the two
+client values and searches triangle records in order. Each record contains
+three integer indices. Each is loaded as a word and multiplied by 12 to
+index the task array without float conversion. This corrects the earlier
+interpretation of the record as three floats. The stream still serializes
+three four-byte fields. The three signed cross products must be all
+nonnegative or all negative. The first two weights come from absolute
+area ratios and the third is the remainder. A miss requests the masked
+still pose and emits both diagnostics.
+
+All six `MatrixBlend.cpp` units verify with the shared ProDG 3.8.1
+`-ffast-math` profile. In the triangle test it reuses the first floating-point
+comparison between the two sign tests. This does not establish behavior for
+NaNs or degenerate triangles. The operator belongs to `Operations.cpp` and
+keeps that file's profile. [PowerPC checks](../tests/test_matrix_blend.py)
+cover both orientations, a boundary point, later triangles, misses, skipped
+output and reference lifetimes for one, three and seven operands.
 
 `Transition::EvalPose` subtracts the time step and sets values below 0.001 to
 zero. At zero it drops the old task, enables event forwarding during the new

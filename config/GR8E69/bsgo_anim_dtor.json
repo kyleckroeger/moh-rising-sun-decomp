@@ -1,0 +1,52 @@
+{
+  "id": "bsgo_anim_dtor",
+  "source": "src/script/bsgo_anim_dtor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": true,
+  "linkonce_destructor": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x802884a8",
+      "size": 84
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.9BSGO_Anim",
+      "address": "0x802e8360",
+      "size": 64,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._9BSGO_Anim",
+      "address": "0x802884a8",
+      "size": 84,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "MarkForDestruction__8ISubjecti": "0x8014ad2c",
+    "Destroy__9BSGO_Anim": "0x8012b018",
+    "GetScriptData__9BSGO_Anim": "0x8012b9d4",
+    "GetSceneNode__9BSGO_Anim": "0x8012b9dc",
+    "GetProximityData__9BSGO_Anim": "0x8012b9e4",
+    "_._9IObserver": "0x8014ad64",
+    "_._8ISubject": "0x8014acd0",
+    "__dl__9BSGO_AnimPv": "0x8012aefc"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

@@ -66,7 +66,7 @@ class Playback : public Task {
     void CheckForPoseChange(Opcode &opcode);
     Resource::Pointer<Animation> animation; // +0x34
     float time;                 // +0x38
-    float unknown_3c;           // +0x3c
+    float cycleTime;            // +0x3c; time within the current loop.
     float duration;             // +0x40; the whole run, all loops.
     float cycleDuration;        // +0x44
     unsigned int loops;         // +0x48

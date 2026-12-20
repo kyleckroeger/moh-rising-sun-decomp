@@ -1,6 +1,52 @@
-// AI-assisted reconstruction of the particle system's draw; see docs/ParticleRecipes.md.
-#include "DrawContext.h"
+// AI-assisted reconstruction from GR8E69. See docs/ParticleRecipes.md.
 #include "ParticleRecipe.h"
+#include "DrawContext.h"
+#include "Screen.h"
+#include "ParticleClock.h"
+
+static inline void PostMultiply(CMatrix &m, const CMatrix &o) {
+    CMatrix::s_TempMat = m;
+    m.Multiply(o, CMatrix::s_TempMat);
+}
+void CParticleSystem::BeginUpdate(float dt) {
+    unknown_15c += dt;
+    if (flags.unknown_31) {
+        if (subject) {
+            CMatrix world;
+            CMatrix &m = world;
+            if (!CMatrix::s_ClassInit)
+                CMatrix::InitClass();
+            ((ISceneNode *)subject)->GetTMLocalToWorld(m);
+            if (attachMatrix)
+                PostMultiply(m, *attachMatrix);
+            PostMultiply(m, matrix100);
+            SetTMLocalToWorld(m);
+        }
+        // Advance the seed for each emission that left the lifetime window.
+        float lifetime = GetParticleLifetime() * CScreen::m_sTickPerSecond;
+        unknown_158 += dt;
+        float start = unknown_154;
+        if (!(unknown_158 - start <= lifetime)) {
+            int delay = GetEmmisionDelay();
+            unknown_154 += delay * ((int)dt / delay + 1);
+            int count = (int)(unknown_154 - start) / delay;
+            unsigned int oldSeed = GetSeed();
+            SetSeed(IncrementSeed(oldSeed, count * GetEmmisionRate()));
+        }
+        if (flags.active) {
+            float life = GetSystemLifetime();
+            if (life != 0.0f) {
+                float end = startTicks + life * CScreen::m_sTickPerSecond;
+                if (!(CPSManager::GetCurrentTicks() < end))
+                    DeActivate();
+            }
+        } else if (!(CPSManager::GetCurrentTicks() <= deactivationTicks + lifetime)) {
+            Terminate();
+        }
+        UpdateBoundingBox();
+    }
+}
+
 // The command record a draw bin stores; only what Draw writes is named.
 class DrawCommand {
   public:

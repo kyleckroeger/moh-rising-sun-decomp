@@ -1,0 +1,46 @@
+{
+  "id": "scene_SoldierUpdateAI",
+  "source": "src/scene/SoldierUpdateAI.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800bdd9c",
+      "size": 828
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029fb04",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "UpdateAI__14CSoldierObjectf",
+      "address": "0x800bdd9c",
+      "size": 828,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "SetPos__7CMatrixRC8CVector3": "0x8007ae7c",
+    "AddObserver__8ISubjectP9IObserver": "0x8014ae44"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Soldier_object.cpp",
+  "original_file_index": 875
+}

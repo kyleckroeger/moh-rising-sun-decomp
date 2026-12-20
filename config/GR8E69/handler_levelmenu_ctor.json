@@ -19,7 +19,12 @@
     {
       "name": ".text",
       "address": "0x80192504",
-      "size": 28
+      "size": 2008
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b2f7c",
+      "size": 512
     }
   ],
   "functions": [
@@ -28,13 +33,67 @@
       "address": "0x80192504",
       "size": 28,
       "binding": 1
+    },
+    {
+      "name": "HandleEvent__16HandlerLevelMenuUiP8FEObjectUl",
+      "address": "0x80192520",
+      "size": 1980,
+      "binding": 1
     }
   ],
   "externals": {
-    "_vt.16HandlerLevelMenu": "0x802eb558"
+    "_vt.16HandlerLevelMenu": "0x802eb558",
+    "FEHashUpper__FPCc": "0x800499a4",
+    "strcasecmp": "0x8026680c",
+    "WasLastGameSinglePlayer__13CGameSettings": "0x801719bc",
+    "SetNextMissionAndLevel__13CGameSettingsUiUii": "0x8016d8d4",
+    "Set2ProfileNamesOnScreen__14PackageHandler": "0x80188ce4",
+    "SetProfileNameOnScreen__14PackageHandleri": "0x80188c94",
+    "SetScript__14PackageHandlerP9FEPackagePCcT2": "0x80187d54",
+    "DisableButton__14PackageHandlerP9FEPackagePCc": "0x8018786c",
+    "LevelExistsOnCurrentDisc__Fii": "0x80059130",
+    "SwapDiscs__F15GcSwapDiscsMode": "0x80059184",
+    "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8",
+    "GetIndexPadLastPressedAccept__12ShellManager": "0x80182944",
+    "GetPortNum__C14CDeviceManagerUc": "0x800d6840",
+    "PlayMovie__12ShellManager10EMovieTypeib": "0x80181520",
+    "g_Shell": "0x802f4420",
+    "g_GameSettings": "0x802f80c8",
+    "g_GameFlow": "0x802f9ce0",
+    "g_inputMgr": "0x803077c4",
+    "sLaunchLevelMessage.3396": "0x803e85f0",
+    "_.tmp_0.3397": "0x803e85f4",
+    "sPlayHistoricalMovie.3398": "0x803e85f8",
+    "_.tmp_1.3399": "0x803e85fc",
+    "sPlayLetterFromHome.3400": "0x803e8600",
+    "_.tmp_2.3401": "0x803e8604",
+    "sPlayVeteranInterview.3402": "0x803e8608",
+    "_.tmp_3.3403": "0x803e860c",
+    "sPlayStoryboards.3404": "0x803e8610",
+    "_.tmp_4.3405": "0x803e8614",
+    "sSetupMenu.3406": "0x803e8618",
+    "_.tmp_5.3407": "0x803e861c",
+    "sEnableInputs.3408": "0x803e8620",
+    "_.tmp_6.3409": "0x803e8624"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "handlerLevelMenu.cpp",
-  "original_file_index": 1788
+  "original_file_index": 1788,
+  "local_externals": [
+    "sLaunchLevelMessage.3396",
+    "_.tmp_0.3397",
+    "sPlayHistoricalMovie.3398",
+    "_.tmp_1.3399",
+    "sPlayLetterFromHome.3400",
+    "_.tmp_2.3401",
+    "sPlayVeteranInterview.3402",
+    "_.tmp_3.3403",
+    "sPlayStoryboards.3404",
+    "_.tmp_4.3405",
+    "sSetupMenu.3406",
+    "_.tmp_5.3407",
+    "sEnableInputs.3408",
+    "_.tmp_6.3409"
+  ]
 }

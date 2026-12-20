@@ -491,3 +491,75 @@ and source-built PowerPC execution for every method listed above. It checks
 table contents, callback order, history wrapping, movement, replay, objective
 selection and team filtering with external calls stubbed. In-game multiplayer
 has not been tested.
+
+## Bot combat and AI collision tests
+
+These AI-assisted reconstructions use GR8E69. The method boundaries and
+field accesses come from the retail executable. Local helper names and
+new field names in `AIBot.h` and `Bullet.h` are descriptive inferences.
+
+| Exact method | Address | Bytes |
+| --- | --- | ---: |
+| `CBotObject::MoveToPeekPosition` | `0x800979c0` | 1,972 |
+| `CBotObject::BotFireCurrentWeapon` | `0x8009a44c` | 1,508 |
+| `CBotObject::BotFireWeapon` | `0x8009aa30` | 1,160 |
+| `CBotObject::ThrowGrenade` | `0x8009afac` | 744 |
+| `CBotObject::StrafeEnemy` | `0x8009b30c` | 888 |
+| `CBotObject::HandleBulletCollision` | `0x8009bddc` | 836 |
+| `CBotObject::GrenadeCheck` | `0x8009d6d8` | 940 |
+| `CBotObject::AvoidGrenade` | `0x8009da84` | 1,492 |
+| `CBotObject::AStarAvoid` | `0x8009e058` | 644 |
+| `CBotObject::DirectPathOK` | `0x8009e2dc` | 216 |
+| `CBotObject::OnCollision` | `0x8009e814` | 700 |
+| `CBotObject::TeammateInLOF` | `0x8009ed2c` | 792 |
+| `CSoldierObject::UpdateAI` | `0x800bdd9c` | 828 |
+| `CAIObject::PerformCollisionTest` | `0x800da27c` | 1,332 |
+| `CAIObject::IsNearbyPositionOnAStarMesh` | `0x800da7b0` | 908 |
+| `CAIObject::IsObjectReachable` | `0x800dc29c` | 200 |
+
+`MoveToPeekPosition` samples the cover line in quarter steps and raises
+both visibility endpoints by one unit. Bots share the cached point and
+one-second timer. The native unit includes the static vector and its
+initialization guard at `0x803054f0` and `0x80305500`. The soldier update
+translates the default emitter along its three axes and assigns the weak
+target observer before calling the AI update. Firing through that emitter
+honors the burst delay. The joint-based path constrains aim to the forward
+direction with a 0.766 threshold and uses shoot type 3.
+
+`GrenadeCheck` reads the first thrown bullet at factory offset `+0xc0`
+and follows each bullet's `+0x1c` link. For moving grenades the timer
+test subtracts the value at bullet offset `+0xb0` from a signed halfword
+at properties offset `+0x64`. The adjacent timed flag stays at `+0x66`.
+The scan and avoidance routines share one unit to preserve the native
+double literal pool. Avoidance checks lateral paths and redirects the bot
+along a border if its proposed step would leave the navigation mesh.
+
+The two directional tests use eight offsets derived from forward and
+right, scaling diagonals by 0.707. Collision style 3 probes at heights
+1.2 and 0.4 before checking the ground. A miss passes the first call's
+return value of -1 as the next distance. The downward probe uses -0.8
+and a miss there returns zero.
+
+Three additional methods are guarded by `DECOMP_COMPARE`. They do not
+contribute to exact coverage. Run `python3 tools/comparisons.py` to
+reproduce the native comparisons.
+
+| Method | Address | Original bytes | Compiled bytes | Differing bytes | Objdiff |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `CBotObject::CalcMove` | `0x80099438` | 1,688 | 1,680 | 123 | 98.77962% |
+| `CAIObject::ComputeStatusThreatValue` | `0x800dae20` | 156 | 156 | 27 | 96.410255% |
+| `CAIObject::SearchNonAITargetsInFieldOfView` | `0x800db54c` | 420 | 420 | 33 | 93.95238% |
+
+`CalcMove` differs around the rate clamp and speed notification.
+`ComputeStatusThreatValue` reads status variables 2 and 6 and clamps
+the result to 0 through 15. Register choices differ. The target search
+walks the registered map, falling back to a native object's position
+when a script scene node is unavailable. Initialization order and virtual
+call registers differ.
+
+[`test_bot_combat.py`](../tests/test_bot_combat.py) exercises all 19
+methods against both the original and native PowerPC code with stubbed
+external calls. The checks include cooldowns, friendly fire, pickup and
+bullet reactions, grenade selection, weak target changes, collision probe
+arguments, threat bounds and a grounded jump. In-game behavior remains
+untested.

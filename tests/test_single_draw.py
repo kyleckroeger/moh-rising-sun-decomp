@@ -122,6 +122,58 @@ class SingleDraw(unittest.TestCase):
                              ('free', LIST, 260), ('free', OBJ, size)]
                 self.assertEqual(r.trace[3:], expected)
 
+    def test_single_draw_initialization(self):
+        def initialize(r, textured, offset, symbol, missing):
+            base = OBJ + offset
+            state = OBJ + (144 if textured else 124)
+            primitive = 0x98 if textured else 0xb8
+            r.wr(base - 4, 99)
+            r.wr(base + 4, MODEL)
+            r.wr(base + 60, primitive, METHOD)
+            r.wr(addr('_Q24EAGL8ViewPort.gpModelViewProjectionMatrix'), LIST)
+            bindings = [('State', state, 0), ('Colours', DATA + 4100, 4),
+                        ('Parameters', state + 60, 0), ('Coordinates', DATA + 4, 12),
+                        ('MVMatrix', LIST, 0)]
+            if textured:
+                bindings.extend([('Texture', 0, 0), ('UV', DATA + 8196, 8)])
+            r.wr(METHOD + 4, METHOD + 32)
+            for i, (name, _, _) in enumerate(bindings):
+                slot = METHOD + 256 + i * 32
+                r.cstring(slot, 'Unused' if missing and i == 2 else name)
+                r.wr(METHOD + 32 + i * 4, slot)
+            r.wr(METHOD + 32 + len(bindings) * 4, 0)
+            buffers = [DATA, DATA + 4096] + ([DATA + 8192] if textured else [])
+            allocations = []
+
+            def allocate():
+                allocations.append((r.rr(3), r.text(r.rr(4))))
+                return (buffers + [VAR])[len(allocations) - 1]
+
+            r.wr(addr('_12EAGLInternal.EAGLMalloc'), r.callback(0x80001900, allocate))
+            trace(r, 'SetPrimitiveType__Q24EAGL12GeoPrimStateQ24EAGL13PrimitiveType', 2)
+            trace(r, 'AddGeoPrim__Q24EAGL12DynamicModelPQ24EAGL7GeoPrim', 2)
+            r.string_stubs()
+            self.assertEqual(r.call('Init__Q24EAGL' + symbol, OBJ), 1)
+            self.assertEqual([v[0] for v in allocations],
+                             [2308, 772] + ([1540] if textured else []) + [4 + 12 * len(bindings)])
+            self.assertEqual((r.rd(base - 4), r.rd(base + 44), r.rd(base + 48)),
+                             (0, 0xffffffff if missing else 2, 2 if textured else 0))
+            for i, buf in enumerate(buffers):
+                self.assertEqual(r.rd(OBJ + i * 4), buf + 4)
+                self.assertEqual(r.rd(buf), allocations[i][0] - 4)
+            for i, (_, value, stride) in enumerate(bindings):
+                record = VAR + 4 + i * 12
+                self.assertEqual((r.rd(record), r.rd(record + 4), r.rd(record + 8)),
+                                 (0 if missing and i == 2 else value, stride, 0xffffffff))
+            return allocations, r.trace, memory(r, OBJ, 220), memory(r, VAR, 88)
+
+        for (kind, symbol, offset), missing in product(KINDS, (False, True)):
+            with self.subTest(kind=kind, missing=missing):
+                args = kind == 'textured', offset, symbol, missing
+                original = initialize(Run(), *args)
+                linked = self.linked(kind + '_init', 'draw_variable')
+                self.assertEqual(original, initialize(linked, *args))
+
     def test_texture_flush_precedes_rebinding(self):
         for count in (0, 3):
             r = self.linked('textured_bind', 'draw_variable')

@@ -1,19 +1,19 @@
 {
-  "id": "compare_eagl_gouraud_begin",
-  "source": "src/eagl/eagl_gouraud_begin.cpp",
+  "id": "eagl_textured_begin",
+  "source": "src/eagl/eagl_textured_begin.cpp",
   "category": "reconstructed_game",
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
-      "address": "0x801e67a4",
+      "address": "0x801e7578",
       "size": 436
     }
   ],
   "functions": [
     {
-      "name": "Begin__Q24EAGL11DrawGouraudQ24EAGL13PrimitiveType",
-      "address": "0x801e67a4",
+      "name": "Begin__Q24EAGL12DrawTexturedQ24EAGL13PrimitiveType",
+      "address": "0x801e7578",
       "size": 436,
       "binding": 1
     }
@@ -30,10 +30,18 @@
   "undefined_in_discarded_code": [],
   "original_file": "singledraw.cpp",
   "original_file_index": 2668,
-  "profile_from": "eagl_draw_array.json",
-  "evidence": "docs/Rendering.md#single-draw-buffers",
-  "comparison_functions": [
-    "Begin__Q24EAGL11DrawGouraudQ24EAGL13PrimitiveType"
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
   ],
-  "context_units": []
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "compiler_version": "3.8.1"
 }

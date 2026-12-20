@@ -1,0 +1,73 @@
+{
+  "id": "ai_BotGrenadeAvoidance",
+  "source": "src/ai/BotGrenadeAvoidance.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8009d6d8",
+      "size": 2432
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029e180",
+      "size": 56
+    },
+    {
+      "name": ".data",
+      "address": "0x802c2530",
+      "size": 12
+    }
+  ],
+  "functions": [
+    {
+      "name": "GrenadeCheck__10CBotObject",
+      "address": "0x8009d6d8",
+      "size": 940,
+      "binding": 1
+    },
+    {
+      "name": "AvoidGrenade__10CBotObjectR8CVector3",
+      "address": "0x8009da84",
+      "size": 1492,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_pBulletFactory": "0x803e7568",
+    "DistanceSquared__C8CVector3RC8CVector3": "0x8007bdac",
+    "GRENADE_BLAST_RADIUS": "0x802c2528",
+    "sqrtf": "0x80270538",
+    "DIRECT_GRENADE_DIST": "0x802c252c",
+    "SetMoveState__10CBotObject13eBotMoveState": "0x8009cff8",
+    "FollowingAStar__10CBotObject": "0x8009938c",
+    "AStarAvoid__10CBotObjectR8CVector3": "0x8009e058",
+    "GetNextWalkToPos__18CAIAreaPathFindingR8CVector3": "0x800ec684",
+    "DirectPathOK__10CBotObjectRC8CVector3": "0x8009e2dc",
+    "SkipCurrentNode__18CAIAreaPathFinding": "0x800ec704",
+    "GetCurrentPathNode__10CBotObject": "0x800993e8",
+    "ClipLineToBorderEdge__FP13CAreaPathNodeR8CVector3T1PP13CAreaPathNode": "0x800e8c14",
+    "g_BorderLine": "0x8031cf9c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Bot_Object.cpp",
+  "original_file_index": 735,
+  "local_externals": [
+    "GRENADE_BLAST_RADIUS",
+    "DIRECT_GRENADE_DIST"
+  ]
+}

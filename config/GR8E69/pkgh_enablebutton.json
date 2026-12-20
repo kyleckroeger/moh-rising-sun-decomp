@@ -18,8 +18,8 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x801877ec",
-      "size": 224
+      "address": "0x8018769c",
+      "size": 560
     },
     {
       "name": ".rodata",
@@ -28,6 +28,24 @@
     }
   ],
   "functions": [
+    {
+      "name": "SetObjectString__14PackageHandlerP9FEPackagePCcT2",
+      "address": "0x8018769c",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "SetObjectString__14PackageHandlerP9FEPackagePCcP12FEWideString",
+      "address": "0x8018770c",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "SetObjectString__14PackageHandlerP9FEPackagePCcPCUw",
+      "address": "0x8018777c",
+      "size": 112,
+      "binding": 1
+    },
     {
       "name": "EnableButton__14PackageHandlerP8FEObject",
       "address": "0x801877ec",
@@ -55,7 +73,9 @@
   ],
   "externals": {
     "DebugMsg__FPCce": "0x80279094",
-    "FindObjectByName__9FEPackagePCc": "0x80051238"
+    "FindObjectByName__9FEPackagePCc": "0x80051238",
+    "__as__12FEWideStringPCc": "0x80056ab8",
+    "__as__12FEWideStringPCs": "0x80056a60"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

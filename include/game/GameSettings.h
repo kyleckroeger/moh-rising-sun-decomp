@@ -202,7 +202,14 @@ struct SCoreGameSettings {
     unsigned char unknown_3201c[4];     // +0x3201c; [0] is the last player count.
     SMPPlayerSlot players[4];           // +0x32020; indexed by the player's slot (count inferred).
     int unknown_32070;                  // +0x32070; TotalReset writes it as a fifth entry's leading word.
-    int field_32074;                    // +0x32074; a team setting CPlayerObject::HandleBulletCollision requires non-negative for friendly fire protection.
+    union {
+        int field_32074; // +0x32074; HandleBulletCollision tests its sign bit.
+        struct {
+            unsigned int friendlyFire : 1;
+            unsigned int unknown_32074 : 6;
+            signed int teams : 1; // Nonzero selects team deathmatch. ProDG reads this as a signed bit.
+        };
+    };
     SDMStats dmStats[8];                // +0x32078
     int teamScore[2];                   // +0x32138; indexed by team.
     SUnknown32140 table_32140[8];       // +0x32140

@@ -93,7 +93,7 @@ reconstruction helpers, not recovered original names or source boundaries.
 The iterator's postfix increment preserves the observed old-iterator copies;
 the existing prefix operation is unchanged.
 
-`SoundEvents.h` follows the original virtual-slot order and observed stack
+`SoundEvents.h` and `SoundEmitter.h` follow the original virtual-slot order and observed stack
 storage: emitter base 4 bytes, positioned emitter 16, event base 36 and alias
 event 40. The positioned emitter holds three floats at `+4`, `+8` and `+12`;
 it is not a four-component `CVector3`. `SetPosition` copies those three values
@@ -107,8 +107,11 @@ write only their respective pointer at event `+0` or `+4`. Pointer pointee types
 for `GetObjRef`/`GetFilterDef`, and the unused return type of alias lookup,
 remain provisional ABI declarations. The complete deleting-destructor bodies
 are verified, including restoration of the base table pointer and conditional
-object deletion. The inline base-destructor declarations earn no separate
-credit for the still-original standalone base destructors.
+object deletion. Separate compiler interface headers let the two
+standalone base destructors link at their respective addresses. Each is 52 bytes.
+The emitter stores its own table at +0 and the event at +32 before testing the
+delete flag. The full tables for both bases, `PositionSoundEmitter` and
+`SoundAliasEvent` are verified data.
 
 Default event/emitter constructors and distance/azimuth methods are declared
 but not reconstructed as matching source here. The maintained partial

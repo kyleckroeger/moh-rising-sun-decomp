@@ -107,3 +107,20 @@ pointers and 44 bytes of constants. The functions use the existing ProDG
 The [startup tests](../tests/test_static_initialization.py) check the stored
 vectors, offsets, colors, matrix guard, constructor order and tree links.
 Allocation, manager construction and matrix services are stubbed.
+
+## Procedural particle startup
+
+The `particlesystem.cpp` file record identifies the initializer at 0x8006415c
+and the wrapper at 0x800643d8. Its constructor slot is at 0x802959c0.
+The routine constructs the textured draw helper, clears the five pool fields,
+constructs four dynamic models and sets seven fourth components in the
+272-byte initialization record. It also clears two 16-bit values and checks
+matrix initialization. The grouping of the seven vectors remains inferred.
+
+The four 32-byte records at `_15CParticleSystem.m_PVerts` have the same
+position and texture coordinates used by [the renderer](research/particle-drawing.md).
+The four calls to `memset` use the variadic calling convention seen in
+the cover point initializer. A local declaration binds the same symbol
+without changing the C library header. The paired PowerPC test checks
+the skipped priority and teardown paths, constructor order, clearing
+and all four texture-coordinate pairs.

@@ -27,3 +27,7 @@ scan methods.
 the original and native implementations with stubbed card and UI calls.
 They cover cold and warm caches, scan dispatch, selection wraparound,
 loading and the second player's waiting screen.
+
+The [level, movie and save menu notes](frontend-menu-events.md) cover related
+single-player and multiplayer profile handlers, including their separate
+keyboard state, card-change caches and comparison boundaries.

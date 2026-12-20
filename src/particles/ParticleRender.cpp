@@ -1,5 +1,6 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/particle-drawing.md.
 #include "ParticleRecipe.h"
+#include "ParticleVertex.h"
 #include "DrawContext.h"
 #include "Camera.h"
 #include "Color.h"
@@ -22,13 +23,6 @@ extern int throttleParticles asm("g_bThrottleParticles.6061");
 extern float throttleThreshold asm("throttleThreshold.6062");
 extern float missedFramesAverage asm("missedFramesAverage.6063");
 
-struct ParticleVertex {
-    CVector3 position;
-    float u, v;
-    unsigned char unknown18[8];
-};
-typedef char ParticleVertexStride[sizeof(ParticleVertex) == 32 ? 1 : -1];
-extern ParticleVertex particleVertices[4] asm("_15CParticleSystem.m_PVerts");
 volatile float particleFifo __attribute__((address(0xcc008000)));
 
 static inline void Emit(const ParticleVertex &vertex, const CColor &color) {

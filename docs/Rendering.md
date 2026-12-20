@@ -259,6 +259,16 @@ reloads the converted bytes while the original stores directly into the color.
 Register allocation, scheduling and some frame sizes also differ. No original
 flag set or SDK helper implementation has been identified conclusively.
 
+A separate ProDG 3.9.3 experiment enabled `-mps-float` on both blocks and
+used `__builtin_psq_st(&colour.r, point.rgb[0], 1, 2)` and the corresponding
+green and blue calls. The intrinsic produces direct GQR2 stores, including
+stack-relative destinations where the original uses three separate address
+registers. The point-light functions were still 8 to 20 bytes short.
+Color block 3 stayed exact. The other seven block-3 functions reserved
+eight additional stack bytes. On Texture1, `-mps-nodf` restored the frame size
+but changed the floating-register saves and restores to paired operations.
+The verified material profiles remain unchanged.
+
 [`test_point_lighting.py`](../tests/test_point_lighting.py) compares the
 original and compiled functions in 32 isolated PowerPC cases. It exercises
 empty, terminated, repeated and full lists on the display-list path. External
@@ -307,7 +317,20 @@ and FIFO behavior as the material family.
 Five outer render functions add 3,872 bytes: those three variants plus
 `Moh3_Skin_LitTextureObjectFog` and `Moh3_PlayerSkin_LitTextureObjectFog`.
 They call block 0 directly. The skin variants additionally enable direct position
-matrix indices. Their lighting block bodies remain original context.
+matrix indices. The two [skin lighting blocks](../include/game/EAGLSkinLighting.h) now
+verify separately. Each calls `SkinGeneratePosAndNormalMatrices` at
+`0x801eb800` before testing the reset flag. The second argument is the
+first word of parameter 2. Its meaning is unknown. On reset, Skin enables
+fog and PlayerSkin disables it. Both use three directional lights from
+parameter 5 and a translation-free copy of the view at parameter 4.
+Texture upload and display-list submission remain outside the reset test.
+
+The wrappers select the original file-local symbols and fog states. Their
+entries are `0x801d6628` and `0x801d6f9c`, each 1,472 bytes. The 16-byte
+constant pools at `0x802bb714` and `0x802bb8f8` verify separately.
+[PowerPC checks](../tests/test_skin_lighting.py) exercise all eight light
+masks with reset on and off in both blocks. GX and matrix generation are
+stubbed.
 The single-draw functions bind arrays through original `gVolatileData` pointer
 arrays, whose two/three-element declarations agree with their 8/12-byte symbols.
 Their default PCode arrays and last-source arrays are likewise bounded by the
@@ -326,9 +349,11 @@ from their zero and one results.
 | Linked fragment | Functions | Code bytes |
 | --- | ---: | ---: |
 | [Set up a batch](../src/eagl/eagl_draw_setup.cpp) | 1 | 236 |
-| [DrawArray construction and deletion](../include/game/EAGLDrawAllocation.h) and [geometry binding](../src/eagl/eagl_draw_geometry.cpp) | 3 | 592 |
+| [DrawArray construction and deletion](../include/game/EAGLDrawAllocation.h) and [geometry binding](../include/game/EAGLDrawGeometry.h) | 3 | 592 |
 | [Parameter lookup](../include/game/EAGLDrawNames.h) and [assignment](../src/eagl/eagl_draw_variable.cpp) | 3 | 492 |
 | [Draw, flush, state and matrix access](../include/game/EAGLDrawInline.h) | 7 | 772 |
+| [Gouraud Init](../src/eagl/eagl_gouraud_init.cpp) and [Begin](../src/eagl/eagl_gouraud_begin.cpp) | 2 | 1,600 |
+| [Textured Init](../src/eagl/eagl_textured_init.cpp) and [Begin](../src/eagl/eagl_textured_begin.cpp) | 2 | 1,856 |
 | [Gouraud End and AddVertex](../src/eagl/eagl_gouraud_vertices.cpp) | 2 | 1,160 |
 | [Textured End and AddVertex](../src/eagl/eagl_textured_vertices.cpp) | 2 | 1,220 |
 | [Gouraud construction and deletion](../src/eagl/eagl_gouraud_lifetime.cpp) | 2 | 480 |
@@ -342,7 +367,7 @@ prefix. Zero stride binds a single value immediately. For strided variables,
 each batch advances by the starting vertex times the stride. A length of -1
 uses the current batch length. The designated count slot points to the shared
 word in `Elem_This`. The complete allocation label, alignment warning and
-static storage are checked separately from the 5,820 code bytes.
+static storage are checked separately from the code.
 
 The [dynamic model](../include/game/EAGLDraw.h) starts with an identity transform.
 `AddGeoPrim` grows parallel arrays from 16 entries by doubling capacity, copying existing
@@ -387,18 +412,26 @@ two vertices forward and 0xb0 carries the last one. The separate `End` paths
 retain a second flush for these types even though the first normally empties
 the buffer.
 
-Three comparisons retain the original primitive switch in the verified image.
-The [primitive setter](../include/game/EAGLDrawPrimitive.h) differs by four
-bytes out of 160 (98.375% objdiff). Both
-[Gouraud](../src/eagl/eagl_gouraud_begin.cpp) and
-[textured](../src/eagl/eagl_textured_begin.cpp) `Begin` differ by 59 bytes
-out of 436 (97.98165% each). The compiler places the zero-overlap assignment
-differently in the standalone and inlined switches. The observed 0xa0 case
-takes the default path. The setter rejects 0xb0 even though the vertex paths
-handle it. These 1,032 bytes earn no exact credit.
+Both initializers allocate size-prefixed buffers and bind the last 16 bytes
+of each draw object to `Parameters`. The `MVMatrix` binding uses
+`ViewPort::gpModelViewProjectionMatrix`. The textured version also sets
+`Texture` to null. The [shared initialization header](../include/game/EAGLDrawInit.h)
+preserves the field-name pool and color label. Both copies reproduce the
+original bytes, with the Gouraud unit owning the linked copy. The coordinate
+labels differ by a space. The allocation label for the variable table belongs
+to the geometry binding unit. The texture name belongs to the texture setter.
 
-[Isolated PowerPC tests](../tests/test_single_draw.py) compare the partial
-switches with the original across nine primitive values. They also check the
+The [primitive switch](../include/game/EAGLDrawPrimitive.h) uses a local count
+of shared vertices initialized to zero. This places the zero before the switch
+in all four inline copies in `Init` and `Begin`. The 0xa0 case takes the
+default path. The setter rejects 0xb0 even though the vertex paths handle it.
+The standalone setter remains a comparison. ProDG loads a separate zero
+instead of reusing the register holding the false result. This changes 57 of
+160 bytes (94.375% objdiff) and leaves the original standalone code in the image.
+
+[Isolated PowerPC tests](../tests/test_single_draw.py) compare the switch
+with the original across nine primitive values. They also check parameter
+binding with complete and missing field names, the
 allocation prefix, release sizes, matrix lookup, parameter lookup, alignment
 warning, final short batch, display-list selection, cache calls, texture
 replacement order and vertex carryover.
@@ -679,9 +712,13 @@ on the first full-screen view can avoid a quad if the cached color matches.
 The two low flag bits select color and depth. [DeleteViewPort](../src/eagl/eagl_rendercontext_deleteviewport.cpp)
 expects a member of the context list and clears the current pointer if needed.
 
-The viewport static initializer remains open.
-`SetOrthographicScreenSpace` compiles to the original instructions, but its literals start at an
-address that is not 8-aligned ahead of a double, so it cannot stand as its own section.
+[SetOrthographicScreenSpace](../src/eagl/eagl_viewport_ortho.cpp) uses
+the signed pixel dimensions to build an orthographic projection. Its 24
+literal bytes at `0x802bd8fc` include a double at `0x802bd908`. Separate
+zero and one literals preserve the alignment of the intervening pool.
+[PowerPC checks](../tests/test_feng_pools_and_viewport.py) exercise the
+argument order, signed conversion and model matrix writes with stubbed
+matrix and GX calls. The viewport static initializer remains open.
 
 ## EAGL font driver
 
