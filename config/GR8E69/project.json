@@ -3406,7 +3406,9 @@
     "player_hit_pickup.json",
     "player_detect_targets.json",
     "hud_init.json",
-    "hud_draw_timer.json"
+    "hud_draw_timer.json",
+    "scene_CompareConstraints.json",
+    "scene_SceneConstructor.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

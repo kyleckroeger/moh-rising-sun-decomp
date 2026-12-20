@@ -1,0 +1,30 @@
+{
+  "id": "compare_scene_ConstraintSort",
+  "source": "src/geometry/ConstraintSort.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x802893fc",
+      "size": 728
+    }
+  ],
+  "functions": [
+    {
+      "name": "sort___H3ZP15SClsnConstraintZ15SClsnConstraintZPFRC15SClsnConstraintRC15SClsnConstraint_b_3dwiX01X01X21PX11_v",
+      "address": "0x802893fc",
+      "size": 728,
+      "binding": 1
+    }
+  ],
+  "externals": {},
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "comparison_functions": [
+    "sort___H3ZP15SClsnConstraintZ15SClsnConstraintZPFRC15SClsnConstraintRC15SClsnConstraint_b_3dwiX01X01X21PX11_v"
+  ],
+  "context_units": [],
+  "evidence": "docs/research/scene-constraints.md",
+  "profile_from": "collision.json"
+}

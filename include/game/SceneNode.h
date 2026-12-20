@@ -156,6 +156,7 @@ class IVolume;
 // heads below. This does not establish the complete CScene allocation.
 class CScene {
   public:
+    CScene();
     ISceneNode *firstNode; // +0x00
     ISceneNode *lastNode;  // +0x04
     CPlayerObject *players[4]; // +0x08
@@ -211,6 +212,7 @@ class CScene {
         const CCollision *p;
     };
     struct SCollisionVec {
+        SCollisionVec() : count(0), capacity(0), data(0), owned(1) {}
         SCollisionIter Begin() { return SCollisionIter(data); }
         SCollisionIter End();
         void Clear();
@@ -235,13 +237,11 @@ class CScene {
         }
         bool operator==(const SExclusionEntry &other) const { return low == other.low && high == other.high; }
     };
-    // +0x140: the collision exclusions; the capacity word is unread here and its name is inferred.
-    struct SExclusionList {
-        SExclusionEntry *items;
-        int capacity;
-        int count;
-        SExclusionEntry *Begin() { return items; }
-        SExclusionEntry *End() { return items + count; }
+    // +0x140. SweepExtents takes this vector and the constructor sets its capacity.
+    struct SExclusionList : dwi::fast_vec<SExclusionEntry> {
+        SExclusionList(int grow) : dwi::fast_vec<SExclusionEntry>(grow) {}
+        SExclusionEntry *Begin() { return data; }
+        SExclusionEntry *End() { return data + count; }
         void Clear() { count = 0; }
         void Erase(SExclusionEntry *entry) {
             SExclusionEntry *end = End();
@@ -251,19 +251,16 @@ class CScene {
             count--;
         }
     } exclusions;
-    unsigned char unknown14c[0x158 - 0x14c];
     // A deferred scene change: the handler to run and its two arguments.
     struct SModCommand {
         void (CScene::*function)(SModCommand &);
         void *arg0;
         void *arg1;
     };
-    // +0x158: the capacity word is unread here and its name is inferred.
-    struct SCommandQueue {
-        SModCommand *items;
-        int capacity;
-        int count;
-        SModCommand *End() { return items + count; }
+    // +0x158. The constructor initializes the same six words as the other fast vectors.
+    struct SCommandQueue : dwi::fast_vec<SModCommand> {
+        SCommandQueue(int grow) : dwi::fast_vec<SModCommand>(grow) {}
+        SModCommand *End() { return data + count; }
         void Clear() { count = 0; }
     } queue;
     void AddPlayer(CPlayerObject *);

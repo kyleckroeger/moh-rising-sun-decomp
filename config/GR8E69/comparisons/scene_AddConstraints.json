@@ -1,0 +1,37 @@
+{
+  "id": "compare_scene_AddConstraints",
+  "source": "src/geometry/AddConstraints.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801343b4",
+      "size": 292
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a7e50",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "AddConstraints__20CClsnConstraintsBaseRQ23dwit8fast_vec1Z15SClsnConstraintRC10CCollisionb",
+      "address": "0x801343b4",
+      "size": 292,
+      "binding": 1
+    }
+  ],
+  "externals": {},
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "collision.cpp",
+  "original_file_index": 1307,
+  "comparison_functions": [
+    "AddConstraints__20CClsnConstraintsBaseRQ23dwit8fast_vec1Z15SClsnConstraintRC10CCollisionb"
+  ],
+  "context_units": [],
+  "evidence": "docs/research/scene-constraints.md",
+  "profile_from": "collision.json"
+}

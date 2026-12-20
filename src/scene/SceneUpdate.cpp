@@ -167,7 +167,7 @@ void CScene::Lock() {
 
 void CScene::Unlock() {
     locked = 0;
-    SModCommand *command = queue.items;
+    SModCommand *command = queue.data;
     while (command != queue.End()) {
         SModCommand current = *command++;
         (this->*current.function)(current);
