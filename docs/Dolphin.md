@@ -47,7 +47,7 @@ fragments directly from GR8E69. The VM sources use the existing SDK headers.
 | VI | 1 | 21 | 8,552 |
 | VM | 8 | 48 | 4,504 |
 
-Each manifest records original function names, bindings, addresses, sizes, section ownership, dependencies and the compiler profile. Each accepted text interval contains precisely the original functions covering that interval. Unused library functions are stripped by the native linker and earn no credit. No assembly function bodies have been added to the accepted sources.
+Each manifest records original function names, bindings, addresses, sizes, section ownership, dependencies and the compiler profile. Each accepted text interval contains precisely the original functions covering that interval. Unused library functions are stripped by the native linker and earn no credit. The [GX position matrix upload](research/particle-drawing.md#sdk-upload) retains the reference SDK's paired-single load and store helper. The compiler inlines it into the C FIFO routine and the linker discards the private out-of-line copy. Only the verified 80-byte public function earns credit.
 
 ## Compiler and linker
 

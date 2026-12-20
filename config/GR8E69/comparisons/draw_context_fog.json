@@ -1,0 +1,37 @@
+{
+  "id": "compare_draw_context_fog",
+  "source": "src/camera/DrawContextFog.cpp",
+  "category": "reconstructed_game",
+  "profile_from": "draw_context_commands.json",
+  "evidence": "docs/research/particle-drawing.md",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8012e8d8",
+      "size": 124
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a77f0",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "GetFogValue__12CDrawContextfRf",
+      "address": "0x8012e8d8",
+      "size": 124,
+      "binding": 1
+    }
+  ],
+  "comparison_functions": [
+    "GetFogValue__12CDrawContextfRf"
+  ],
+  "context_units": [],
+  "externals": {},
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "draw_context.cpp",
+  "original_file_index": 1271
+}

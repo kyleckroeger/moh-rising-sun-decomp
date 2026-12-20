@@ -325,6 +325,9 @@
     "comparisons/scene_ScenePairSort.json",
     "comparisons/scene_SweepAllExtents.json",
     "comparisons/scene_AddConstraints.json",
-    "comparisons/scene_ConstraintSort.json"
+    "comparisons/scene_ConstraintSort.json",
+    "comparisons/particle_bounds.json",
+    "comparisons/particle_render.json",
+    "comparisons/draw_context_fog.json"
   ]
 }

@@ -34,7 +34,7 @@
 | --- | --- | --- |
 | EAGL | [eagl](../src/eagl/), [eagl_anim](../src/eagl_anim/), [eagl_loading](../src/eagl_loading/) | [Rendering](Rendering.md), [animation](Animation.md), [symbol pools and loading](Loading.md) |
 | Characters | [eala](../src/eala/) | [Meshes](research/character-mesh.md), [animation memory pools](research/animation-allocator.md) |
-| Lighting and effects | [lighting](../src/lighting/), [particles](../src/particles/), [animshape](../src/animshape/) | [Light volumes](LightVolumes.md), [particle recipes](ParticleRecipes.md), [animated textures](research/broad-source-sweep.md#animated-textures), [shape chunks](research/ea-shape.md) |
+| Lighting and effects | [lighting](../src/lighting/), [particles](../src/particles/), [animshape](../src/animshape/) | [Light volumes](LightVolumes.md), [particle recipes](ParticleRecipes.md), [particle drawing](research/particle-drawing.md), [animated textures](research/broad-source-sweep.md#animated-textures), [shape chunks](research/ea-shape.md) |
 | Properties | [bpd](../src/bpd/), [flexprop](../src/flexprop/) | [BPD and endian conversion](BPD.md), [FlexProp and string CRC](FlexProp.md) |
 | Math | [mathfun](../src/mathfun/), [matrix](../src/matrix/), [quaternion](../src/quaternion/) | [MathFun](MathFun.md), [matrices and vectors](Matrix.md), [quaternions and geometry](Geometry.md) |
 | Collision | [geometry](../src/geometry/) | [Volumes](Collision.md), [partial matches](research/collision-batch.md), [distance and traversal](research/collision-distance-traversal.md) |

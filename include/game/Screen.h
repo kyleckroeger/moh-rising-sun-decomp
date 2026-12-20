@@ -37,6 +37,7 @@ public:
 
     static void ResetTimer();
     static float m_sTickValue;
+    static float m_sTickPerSecond;
     static CScreen *m_spScreen;
     static unsigned int m_sWidth;
     static int m_sHeight;
