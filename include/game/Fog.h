@@ -7,7 +7,8 @@
 struct CFog {
     unsigned char unknown00[0x44];
     unsigned int colour; // Packed red, green, blue, alpha bytes, high to low.
-    unsigned char unknown48[8];
+    int mode; // +0x48, mode 1 selects linear fog in CDrawContext::GetFogValue.
+    unsigned char unknown4c[4];
     float start;
     unsigned char unknown54[4];
     float end;

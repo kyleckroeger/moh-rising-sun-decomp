@@ -1,0 +1,47 @@
+{
+  "id": "compare_particle_bounds",
+  "source": "src/particles/ParticleBounds.cpp",
+  "category": "reconstructed_game",
+  "profile_from": "particlesystem_draw.json",
+  "evidence": "docs/research/particle-drawing.md",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8005ea80",
+      "size": 3504
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80299c3c",
+      "size": 28
+    }
+  ],
+  "functions": [
+    {
+      "name": "UpdateBoundingBox__15CParticleSystem",
+      "address": "0x8005ea80",
+      "size": 3504,
+      "binding": 1
+    }
+  ],
+  "comparison_functions": [
+    "UpdateBoundingBox__15CParticleSystem"
+  ],
+  "context_units": [],
+  "externals": {
+    "GetParticleLifetime__C15CParticleSystem": "0x800611b0",
+    "GetParticleVelocity__C15CParticleSystemR8CVector3T1": "0x800614d8",
+    "GetParticleAcceleration__C15CParticleSystemR8CVector3": "0x8006153c",
+    "GetParticlePosition__C15CParticleSystemR8CVector3T1": "0x80061474",
+    "GetParticleSize__C15CParticleSystemR8CVector3T1Rf": "0x80061400",
+    "GetSystemInitialVelocity__C15CParticleSystemR8CVector3": "0x800610d0",
+    "GetSystemAcceleration__C15CParticleSystemR8CVector3": "0x80061110",
+    "GetCurrentTicks__10CPSManager": "0x80066a64",
+    "_7CScreen.m_sTickPerSecond": "0x802c1b88"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "particlesystem.cpp",
+  "original_file_index": 426
+}

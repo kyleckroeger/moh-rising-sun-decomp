@@ -27,6 +27,7 @@ public:
     float screenHighX, screenHighY; // +0x10c
     unsigned char unknown114[548 - 276];
     void AddCommand(ERenderBins bin, const DrawCommand &command);
+    bool GetFogValue(float distance, float &value);
     void InitCommands();
     void ExecCommands();
     // The table pointer follows the fields, at +0x224. The table holds the destructor and four

@@ -1181,6 +1181,12 @@
       "modified": true
     },
     {
+      "path": "src/dolphin/gx/GXLoadPosMtxImm.c",
+      "upstream_path": "src/gx/GXTransform.c",
+      "upstream_sha256": "2e99c84f499da2e7cfd89159fd691d332514c7bbe8303df8007b5d618ca5ff56",
+      "modified": true
+    },
+    {
       "path": "src/dolphin/gx/GXMisc.c",
       "upstream_path": "src/gx/GXMisc.c",
       "upstream_sha256": "9f39645d3687cbd2fb63b6dfcbe6ccb2b3e6177f9b8ab6b3d0324d54132d8e05",

@@ -3408,7 +3408,8 @@
     "hud_init.json",
     "hud_draw_timer.json",
     "scene_CompareConstraints.json",
-    "scene_SceneConstructor.json"
+    "scene_SceneConstructor.json",
+    "GXLoadPosMtxImm.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

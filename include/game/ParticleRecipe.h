@@ -79,7 +79,7 @@ class CParticleSystem : public IParticleSystem {
     CheckedMatrix matrix100;   // +0x100; Attach sets this to the supplied offset or slot zero.
     CProcParticleDef *definition;
     CMatrix *attachMatrix;      // +0x144
-    unsigned char unknown_148[4];
+    float distanceSquared; // +0x148, camera to system center, written by Render.
     float startTicks;           // +0x14c; this and the three below are all set from the clock by Init. Inferred.
     float deactivationTicks;
     float unknown_154, unknown_158, unknown_15c;
