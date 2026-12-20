@@ -1,0 +1,65 @@
+{
+  "id": "script_enemy_grenade_weapon",
+  "source": "src/script/enemy_grenade_weapon.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80111b90",
+      "size": 660
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a5e08",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "BIFunc_GiveEnemyGrenadeWeapon__FPPiPv",
+      "address": "0x80111b90",
+      "size": 232,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_Soldier_GiveEnemyGrenadeWeapon__FPPiPv",
+      "address": "0x80111c78",
+      "size": 428,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_.tmp_2.12273": "0x803261fc",
+    "GetStringCRC__FPCc": "0x801acb98",
+    "CRCtype.12272": "0x803261f8",
+    "AddWeapon__14CSoldierObjectiii": "0x800bebec",
+    "SetCurrentWeapon__14CSoldierObjectiib": "0x800c2c2c",
+    "g_iCurrentBIFIndex": "0x803263e4",
+    "g_pBuiltInFunctions": "0x8032638c",
+    "_.tmp_3.12278": "0x80326204",
+    "CRCtype.12277": "0x80326200"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "bsbifunc.cpp",
+  "original_file_index": 1146,
+  "local_externals": [
+    "_.tmp_2.12273",
+    "CRCtype.12272",
+    "_.tmp_3.12278",
+    "CRCtype.12277"
+  ]
+}

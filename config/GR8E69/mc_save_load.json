@@ -1,5 +1,5 @@
 {
-  "id": "compare_mc_save_load",
+  "id": "mc_save_load",
   "source": "src/save/mc_save_load.cpp",
   "category": "reconstructed_game",
   "strip_unused": false,
@@ -48,11 +48,16 @@
     "g_pScratchpad",
     "GenerateScratchpadCRC__Fv"
   ],
-  "profile_from": "fecode_setcellcolor.json",
-  "comparison_functions": [
-    "Save__11CMemoryCardR14SPlayerProfile",
-    "Load__11CMemoryCardPCcUiR14SPlayerProfile"
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
   ],
-  "context_units": [],
-  "evidence": "docs/research/save-flow.md"
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ]
 }

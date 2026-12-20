@@ -1,0 +1,46 @@
+{
+  "id": "startup_viewport",
+  "source": "src/startup/startup_viewport.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801e3ad0",
+      "size": 188
+    }
+  ],
+  "functions": [
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x801e3ad0",
+      "size": 188,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "_12EAGLInternal.gGlobalProjectionMatrix": "0x803ff1b4",
+    "identitymatrix4": "0x802bf664",
+    "_Q212EAGLInternal15ViewPortPrivate.gScreenColour": "0x802d2a54",
+    "_Q24EAGL17ViewPortExtension.sVerbosityControl": "0x802d2a58"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "viewport.cpp",
+  "original_file_index": 2647
+}

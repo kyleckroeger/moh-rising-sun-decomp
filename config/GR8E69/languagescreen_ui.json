@@ -1,5 +1,5 @@
 {
-  "id": "compare_languagescreen_ui",
+  "id": "languagescreen_ui",
   "source": "src/frontend/languagescreen_ui.cpp",
   "category": "reconstructed_game",
   "strip_unused": false,
@@ -59,10 +59,16 @@
     "uCONFIRM.3371",
     "g_eResponse"
   ],
-  "profile_from": "fecode_setcellcolor.json",
-  "comparison_functions": [
-    "OnUIEvent__23CSaveGameLanguageScreenUiP8FEObject"
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
   ],
-  "context_units": [],
-  "evidence": "docs/research/save-popups.md"
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ]
 }

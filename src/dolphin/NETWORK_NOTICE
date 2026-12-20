@@ -24,8 +24,8 @@ Additional reference: bfbbdecomp/bfbb
 https://github.com/bfbbdecomp/bfbb
 Commit: 8fb1c232addcacf44932c10c4cede41b43f98f40
 
-eth/base64.c, eth/ethsec.c and include/dolphin-ethernet/ derive from that
-project's public Dolphin reconstruction. Its CC0 notice is preserved in
+eth/base64.c, eth/ethsec.c, eth/ETHPackets.c and include/dolphin-ethernet/
+derive from that project's public Dolphin reconstruction. Its CC0 notice is preserved in
 LICENSE.bfbb; the RSA Data Security, Inc. MD5 Message-Digest Algorithm header
 retains its own copyright and permission notice. See the per-file provenance
 records for modifications and original hashes. The imported Ethernet header

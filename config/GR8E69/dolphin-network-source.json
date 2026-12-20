@@ -416,6 +416,31 @@
       "commit": "e02356692695e64429dd70dc421a4a71a493e9c8",
       "upstream_sha256": "f7a938f8c44143dd73661bbf0501c6e2753bcab43e6535385db79ca1309c9b63",
       "modified": true
+    },
+    {
+      "path": "src/dolphin/eth/ETHPackets.c",
+      "upstream_path": "src/dolphin/src/eth/eth.c",
+      "repository": "https://github.com/bfbbdecomp/bfbb",
+      "commit": "8fb1c232addcacf44932c10c4cede41b43f98f40",
+      "upstream_sha256": "c0c6f03d4cf3767cdcc0882bcf362a4ac0999151072e5f9b049923d4c34bbb12",
+      "modified": true,
+      "additional_sources": [
+        {
+          "upstream_path": "src/dolphin/include/dolphin/eth/hashfunc.c",
+          "repository": "https://github.com/bfbbdecomp/bfbb",
+          "commit": "8fb1c232addcacf44932c10c4cede41b43f98f40",
+          "upstream_sha256": "bed91dba03aa9eaf1d3944e42374f4a77234fac01941cdabc2aac9d3ee47c4fa",
+          "modified": true
+        }
+      ]
+    },
+    {
+      "path": "src/dolphin/ip/IPEtherReset.c",
+      "upstream_path": "src/ip/IPEther.c",
+      "repository": "https://github.com/Cuyler36/dolsocketlibrary",
+      "commit": "e02356692695e64429dd70dc421a4a71a493e9c8",
+      "upstream_sha256": "cafa7bb236b171e380cabe3a61dee30c8efb0eab5a4f42503111f49379302a8d",
+      "modified": true
     }
   ]
 }

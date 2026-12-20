@@ -1,0 +1,61 @@
+{
+  "id": "ai_BotWeaponSet",
+  "source": "src/ai/BotWeaponSet.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8009e564",
+      "size": 688
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029e1d0",
+      "size": 88
+    }
+  ],
+  "functions": [
+    {
+      "name": "AddWeaponSet__10CBotObject",
+      "address": "0x8009e564",
+      "size": 340,
+      "binding": 1
+    },
+    {
+      "name": "ResetWeaponSet__10CBotObject",
+      "address": "0x8009e6b8",
+      "size": 348,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_levelWeaponSetID": "0x802c1b40",
+    "TLT_FindNextResourceByTypeAndVal__F13TLTResourceIDiiP24LevelFileContentsStruct_": "0x801a96fc",
+    "g_bBotsStartWithOneWeapon": "0x802c238c",
+    "g_bBotStartWeapon": "0x802c2390",
+    "AddWeapon__14CSoldierObjectiii": "0x800bebec",
+    "g_WeaponFactory": "0x803e6d40",
+    "CreateWeaponByCRC__14CWeaponFactoryiP10ISceneNodei": "0x8014f2b4",
+    "DebugMsg__FPCce": "0x80279094",
+    "GetWeapon__C14CSoldierObjecti": "0x800c2f80",
+    "DoneReloading__7CWeapon": "0x8014bb1c",
+    "GetGrenade__10CBotObject": "0x80099ba4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Bot_Object.cpp",
+  "original_file_index": 735
+}

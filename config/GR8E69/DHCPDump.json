@@ -1,7 +1,4 @@
 {
-  "id": "DHCPDump",
-  "source": "src/dolphin/ip/DHCPDump.c",
-  "category": "restored_library",
   "compiler_family": "GC",
   "compiler_version": "1.2.5n",
   "compiler_flags": [
@@ -35,18 +32,42 @@
     "include/dolphin-sdk",
     "include/dolphin-sdk/libc"
   ],
-  "strip_unused": true,
+  "id": "DHCPDump",
+  "source": "src/dolphin/ip/DHCPDump.c",
+  "original_file": "IPDhcp.c",
+  "category": "restored_library",
+  "strip_unused": false,
+  "original_file_index": 4151,
+  "upstream": {
+    "repository": "https://github.com/Cuyler36/dolsocketlibrary",
+    "commit": "e02356692695e64429dd70dc421a4a71a493e9c8",
+    "path": "src/ip/IPDhcp.c"
+  },
+  "functions": [
+    {
+      "name": "DHCPDump",
+      "address": "0x802508f4",
+      "size": 952,
+      "binding": 1
+    },
+    {
+      "name": "ProcessOptions",
+      "address": "0x80250cac",
+      "size": 964,
+      "binding": 0
+    }
+  ],
   "sections": [
     {
       "name": ".text",
       "address": "0x802508f4",
-      "size": 952,
+      "size": 1916,
       "type": 1
     },
     {
       "name": ".data",
       "address": "0x802dd780",
-      "size": 836,
+      "size": 1076,
       "type": 1
     },
     {
@@ -56,25 +77,16 @@
       "type": 1
     }
   ],
-  "functions": [
-    {
-      "name": "DHCPDump",
-      "address": "0x802508f4",
-      "size": 952,
-      "binding": 1
-    }
-  ],
   "externals": {
-    "OSReport": "0x80255298"
+    "OSReport": "0x80255298",
+    "IPAddrAny": "0x80452908",
+    "memmove": "0x8026668c",
+    "memset": "0x80266778",
+    "memcpy": "0x802665e8"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
-  "original_file": "IPDhcp.c",
-  "discarded_local_functions": [],
-  "sda_externals": [],
-  "upstream": {
-    "repository": "https://github.com/Cuyler36/dolsocketlibrary",
-    "commit": "e02356692695e64429dd70dc421a4a71a493e9c8",
-    "path": "src/ip/IPDhcp.c"
-  }
+  "sda_externals": [
+    "IPAddrAny"
+  ]
 }

@@ -789,10 +789,17 @@ spelling, the four initial factors at `+0xe0` and the meaning of `+0xfc` remain
 uncertain. Of the three visible-list pointers identified in `SceneUpdate.cpp`,
 only the first and third are zeroed during construction.
 
-The constructor is partial at 99.244960% similarity. It matches the 2,776-byte
-length and complete constant pool but differs by 59 bytes, primarily around
-the initial zero value and register assignment. Both setters are checked
-as exact context. Only the constructor is measured in the comparison.
+The constructor now matches its full 2,776-byte body and four-byte constant
+pool alongside both existing setters. The private matrix helper follows the
+defaulted identity argument in [Frontline's CMatrix.h](https://github.com/kyleckroeger/moh-frontline-decomp/blob/0c72cd69ec2edfdf286e1ebfe90cb466daaca801/include/game/CMatrix.h)
+by kyleckroeger and contributors ([CC0 1.0](https://github.com/kyleckroeger/moh-frontline-decomp/blob/0c72cd69ec2edfdf286e1ebfe90cb466daaca801/docs/Licensing.md)).
+Each of the three instances uses the default zero argument. This lets ProDG
+reuse the initial zero across the class initialization checks. The optional
+identity path uses [Rising Sun's `GetSlot(0)`](Matrix.md), also seen in
+`CDrawContext::AddCommand` when no model-view matrix is set. This caller
+establishes only the default path. The parameter type and original
+constructor spelling remain inferred.
+
 [`test_draw_context_matrices.py`](../tests/test_draw_context_matrices.py)
 checks both initialization states, the untouched pointer and the three
 products before and after each setter. The screen and viewport accessors

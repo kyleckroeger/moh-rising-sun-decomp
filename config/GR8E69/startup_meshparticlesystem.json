@@ -1,0 +1,52 @@
+{
+  "id": "startup_meshparticlesystem",
+  "source": "src/startup/startup_meshparticlesystem.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80066320",
+      "size": 100
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80299e64",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x80066320",
+      "size": 100,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "qZero": "0x802fb1b0",
+    "g_meshParticleSystemList": "0x802fb1c0"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "meshparticlesystem.cpp",
+  "original_file_index": 443,
+  "local_externals": [
+    "qZero"
+  ]
+}

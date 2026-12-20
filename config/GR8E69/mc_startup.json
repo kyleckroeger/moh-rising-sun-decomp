@@ -1,5 +1,5 @@
 {
-  "id": "compare_mc_startup",
+  "id": "mc_startup",
   "source": "src/save/mc_startup.cpp",
   "category": "reconstructed_game",
   "strip_unused": false,
@@ -44,10 +44,16 @@
     "wasAlreadyHere.4236",
     "g_bMinimalInteraction"
   ],
-  "profile_from": "fecode_setcellcolor.json",
-  "comparison_functions": [
-    "OnStartup__11CMemoryCard"
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
   ],
-  "context_units": [],
-  "evidence": "docs/research/save-flow.md"
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ]
 }

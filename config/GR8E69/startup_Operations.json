@@ -1,0 +1,92 @@
+{
+  "id": "startup_Operations",
+  "source": "src/startup/startup_Operations.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8008d24c",
+      "size": 1296
+    }
+  ],
+  "functions": [
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x8008d24c",
+      "size": 1296,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character18AnimationOperation": "0x802e3b98",
+    "g_registerAnimationOperation": "0x80303220",
+    "memset": "0x80266778",
+    "_vt.Q34EALA9Character18AnimationOperation": "0x802e3950",
+    "Register__21IRegisterSerializablePCcP21IRegisterSerializable": "0x801ac93c",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character16MessageOperation": "0x802e3b80",
+    "g_registerMessageOperation": "0x80303224",
+    "_vt.Q34EALA9Character16MessageOperation": "0x802e3908",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character19TransitionOperation": "0x802e3b68",
+    "g_registerTransitionOperation": "0x80303228",
+    "_vt.Q34EALA9Character19TransitionOperation": "0x802e38c0",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character17CompoundOperation": "0x802e3b50",
+    "g_registerCompoundOperation": "0x8030322c",
+    "_vt.Q34EALA9Character17CompoundOperation": "0x802e3878",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character16SequenceOperator": "0x802e3b38",
+    "g_registerSequenceOperator": "0x80303230",
+    "_vt.Q34EALA9Character16SequenceOperator": "0x802e3838",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character14RandomOperator": "0x802e3b20",
+    "g_registerRandomOperator": "0x80303234",
+    "_vt.Q34EALA9Character14RandomOperator": "0x802e37f8",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character17SelectionOperator": "0x802e3b08",
+    "g_registerSelectionOperator": "0x80303238",
+    "_vt.Q34EALA9Character17SelectionOperator": "0x802e37b8",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character19MatrixBlendOperator": "0x802e3af0",
+    "g_registerMatrixBlendOperator": "0x8030323c",
+    "_vt.Q34EALA9Character19MatrixBlendOperator": "0x802e3778",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character19LinearBlendOperator": "0x802e3ad8",
+    "g_registerLinearBlendOperator": "0x80303240",
+    "_vt.Q34EALA9Character19LinearBlendOperator": "0x802e3738",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character12TurnOperator": "0x802e3ac0",
+    "g_registerTurnOperator": "0x80303244",
+    "_vt.Q34EALA9Character12TurnOperator": "0x802e36f8",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character14ScriptOperator": "0x802e3aa8",
+    "g_registerScriptOperator": "0x80303248",
+    "_vt.Q34EALA9Character14ScriptOperator": "0x802e36b8",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character26AuthoredTransitionOperator": "0x802e3a90",
+    "g_registerAuthoredTransitionOperator": "0x8030324c",
+    "_vt.Q34EALA9Character26AuthoredTransitionOperator": "0x802e3678",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character13SimpleOperand": "0x802e3a78",
+    "g_registerSimpleOperand": "0x80303250",
+    "_vt.Q34EALA9Character13SimpleOperand": "0x802e3628",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character15WeightedOperand": "0x802e3a60",
+    "g_registerWeightedOperand": "0x80303254",
+    "_vt.Q34EALA9Character15WeightedOperand": "0x802e35d8",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character18MatrixBlendOperand": "0x802e3a48",
+    "g_registerMatrixBlendOperand": "0x80303258",
+    "_vt.Q34EALA9Character18MatrixBlendOperand": "0x802e3588",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character11TurnOperand": "0x802e3a30",
+    "g_registerTurnOperand": "0x8030325c",
+    "_vt.Q34EALA9Character11TurnOperand": "0x802e3538"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Operations.cpp",
+  "original_file_index": 640
+}

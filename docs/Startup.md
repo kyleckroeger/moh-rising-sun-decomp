@@ -59,3 +59,25 @@ pointers, the priority and mode guards, allocator arguments, schedule order,
 empty tree sentinels and hash destinations. The optional PowerPC fixtures
 stub allocation, hashing and external constructors. They do not boot the game
 or establish runtime behavior beyond the tested paths.
+
+## Operation registry and other startup paths
+
+Seven more pairs add 2,384 executable bytes. The operation registry at
+`0x8008d24c` installs 16 restoration tables. Each registration clears a
+temporary of the observed size, installs the type's virtual table via the
+same empty `NoInit` constructor used by the
+[operation fragments](Animation.md#restoring-serialized-operations), calls
+the virtual class-name method and registers the result. The temporary
+storage only serves this lookup. No persistent object is inferred from it.
+
+The search pool constructs 1,228 nodes at a stride of 64 bytes before
+linking them. The loader creates five symbol pools and destroys their
+three owners in reverse order in teardown mode. The other four pairs
+initialize the font reference vector, mesh particle list and quaternion,
+bot cover point and viewport defaults. The bot unit uses the observed
+variadic call convention for clearing the cover point.
+
+The PowerPC tests check all 16 virtual class names, sizes and registration
+targets. They also check the address of every node constructor call and
+the final pool link. Memory clearing, registration and pool callbacks are
+stubbed in those fixtures.

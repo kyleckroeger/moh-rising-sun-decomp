@@ -2,7 +2,7 @@
 
 The accepted SDK contribution is **178,696 code bytes in 775 functions across 112 source units and fragments**. Current combined coverage is recorded in the [verified snapshot](../progress/GR8E69.snapshot.json) and [live progress map](https://decomp.dev/lifewillbeokay/moh-rising-sun). SDK code is reported as `restored_library`, separately from reconstructed game code. The coverage includes runtime libraries, not just gameplay logic.
 
-The twenty additional [network-library fragments](Network.md), totaling 43,500 code
+The 22 additional [network-library fragments](Network.md), totaling 49,692 code
 bytes, are tracked separately from the 112 SDK and runtime units below.
 
 ## Source and attribution

@@ -16,11 +16,15 @@ struct DrawCommandQueue {
     _STL::less<DrawCommandData> comp;
 };
 
-// Local view of the three matrix initialization checks.
+// Local view of the three matrix initialization checks. The optional
+// identity flag follows kyleckroeger and contributors' Frontline CMatrix.h
+// (0c72cd69, CC0 1.0). Only the default path is used in this fragment.
 struct ContextMatrix : CMatrix {
-    ContextMatrix() {
+    ContextMatrix(int identity = 0) {
         if (!CMatrix::s_ClassInit)
             CMatrix::InitClass();
+        if (identity)
+            GetSlot(0);
     }
 };
 
@@ -65,7 +69,6 @@ public:
     DrawCommandQueue bins[13];
 };
 
-#if defined(DECOMP_COMPARE)
 CDrawContext::CDrawContext(const CCamera &cam, const CViewport &vp, const CScreen &scr)
     : modelView(0), worldToCamera(&cam.worldToCamera), cameraToClip(&cam.cameraToClip),
       clipToView(&vp.GetTMClipToView()), viewToScreen(&scr.GetTMViewToScreen()),
@@ -75,7 +78,6 @@ CDrawContext::CDrawContext(const CCamera &cam, const CViewport &vp, const CScree
     MultiplyRows(clipToScreen.row, *clipToView, *viewToScreen);
     MultiplyRows(worldToScreen.row, worldToClip, clipToScreen);
 }
-#endif
 
 void CDrawContext::SetCamera(CCamera &next) {
     camera = &next;
