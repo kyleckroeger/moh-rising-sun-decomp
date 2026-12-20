@@ -81,3 +81,29 @@ The PowerPC tests check all 16 virtual class names, sizes and registration
 targets. They also check the address of every node constructor call and
 the final pool link. Memory clearing, registration and pool callbacks are
 stubbed in those fixtures.
+
+## Input, camera, fade and particle setup
+
+Six more file-local pairs account for 940 executable bytes, six constructor
+pointers and 44 bytes of constants. The functions use the existing ProDG
+3.8.1 startup profile. AI assisted reconstruction and testing.
+
+* The input initializer fills eight direction pairs clockwise from up and five
+  pass offsets. The diagonal is the stored float nearest 0.70711. The offsets
+  use 640 horizontally and 480 vertically.
+* The camera starts at (0, 0, 0, 1). The world-to-camera matrix takes slot
+  zero after the conditional matrix class initialization.
+* The three fade colors have alpha 255 and equal RGB channels of 0, 255 and
+  128. The signed byte view reproduces the stores. The original member
+  declarations are unknown.
+* The particle manager constructor receives the file's one-byte singleton
+  address. The particle definition map then allocates a 24-byte sentinel
+  using the [STLport profile](STLport.md). The map key and value types agree
+  with the unsigned-key particle definition tree instantiations.
+* The only work in the guarded bodies in `bsutil.cpp` and `MallocInit.cpp`
+  is a counted loop of four and five iterations respectively. Neither loop
+  calls anything or touches memory. The source of the empty loops is unknown.
+
+The [startup tests](../tests/test_static_initialization.py) check the stored
+vectors, offsets, colors, matrix guard, constructor order and tree links.
+Allocation, manager construction and matrix services are stubbed.

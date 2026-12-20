@@ -22,6 +22,7 @@ public:
     void BuildScale(float, float, float, float);
     void AppendTranslate(float, float, float);
     void PostMult(const Transform&);
+    void ExtractQuatTrans(COORD4 *, COORD4 *) const;
     void PreMult(const Transform&);
     void AppendMatrix(const MATRIX4*);
     void PrependMatrix(const MATRIX4*);

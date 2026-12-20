@@ -6,8 +6,8 @@
 #include "SoundControls.h"
 
 // AI-assisted additions from GR8E69. See docs/research/sound-controls.md.
-#ifdef DECOMP_COMPARE
 extern "C" int PATHX_status(int track, int *elapsed, int *remaining) {
+    int err;
     int status[4];
     unsigned int request[4];
     SNDSAMPLEATTR attributes;
@@ -18,8 +18,8 @@ extern "C" int PATHX_status(int track, int *elapsed, int *remaining) {
     if (pathxinfo[track].stream < 0) return -8;
     if (pathxinfo[track].isSound) {
         if (pathxinfo[track].patch < 0) return -8;
-        int err = SNDBANK_patchinfo(pathxinfo[track].stream, pathxinfo[track].patch,
-                                    &format, &attributes, &desc);
+        err = SNDBANK_patchinfo(pathxinfo[track].stream, pathxinfo[track].patch,
+                                &format, &attributes, &desc);
         if (err < 0) return err;
         SNDSYS_entercritical();
         *remaining = SNDtimeremaining(pathxinfo[track].handle);
@@ -31,7 +31,7 @@ extern "C" int PATHX_status(int track, int *elapsed, int *remaining) {
     }
 
     SNDSYS_entercritical();
-    int err = SNDSTRM_status(pathxinfo[track].stream, status);
+    err = SNDSTRM_status(pathxinfo[track].stream, status);
     if (err >= 0) err = SNDSTRM_requeststatus(status[1], request);
     SNDSYS_leavecritical();
     if (err < 0) return err;
@@ -39,7 +39,6 @@ extern "C" int PATHX_status(int track, int *elapsed, int *remaining) {
     *remaining = request[2];
     return status[1];
 }
-#endif
 
 extern "C" int PATHX_queuefile(int track, int user, char* name, int size, int volume, int start, int purge) {
     int result;

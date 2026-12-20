@@ -19,11 +19,17 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x8020ce94",
-      "size": 64
+      "address": "0x8020ce3c",
+      "size": 152
     }
   ],
   "functions": [
+    {
+      "name": "MEM_largestunused",
+      "address": "0x8020ce3c",
+      "size": 88,
+      "binding": 1
+    },
     {
       "name": "MEM_totalunused",
       "address": "0x8020ce94",
@@ -34,7 +40,8 @@
   "externals": {
     "FREE_gettotalfree__FP8MEMCLASSi": "0x8020d6ac",
     "mb_default": "0x80451254",
-    "memclass": "0x804098e0"
+    "memclass": "0x804098e0",
+    "FREE_findlargest__FP8MEMCLASSii": "0x8020d60c"
   },
   "sda_externals": [
     "mb_default"

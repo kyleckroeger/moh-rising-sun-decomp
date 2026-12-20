@@ -1,5 +1,4 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/level-setup.md.
-#ifdef DECOMP_COMPARE
 #include "AnimShapeSetup.h"
 
 void AnimShape::Init(ShapeFile &file) {
@@ -10,17 +9,19 @@ void AnimShape::Init(ShapeFile &file) {
     frameCount = shapeFile->count;
     _STL::map<int, InitInfo>::iterator info = ms_initMap.find(crc);
     if (info != ms_initMap.end()) {
-        state = info->second.state;
-        frameRate = info->second.frameRate;
+        const InitInfo &settings = info->second;
+        int mode = settings.state;
+        state = mode;
+        frameRate = settings.frameRate;
     } else {
         state = 'L';
         frameRate = 30.0f;
     }
     updateFrame = -1;
     frame = -1.0f;
-    dirty = 0;
     SHAPE *first = shapeFile->Shape(0);
     compressed = (*(unsigned char *)first >> 7);
+    dirty = 0;
     if (compressed) {
         // The two trailing entries are swap buffers, not animation frames.
         frameCount -= 2;
@@ -30,7 +31,6 @@ void AnimShape::Init(ShapeFile &file) {
         SHAPE_size(boundShape);
         SHAPE_size(pendingShape);
     } else {
-        boundShape = pendingShape = 0;
+        pendingShape = boundShape = 0;
     }
 }
-#endif

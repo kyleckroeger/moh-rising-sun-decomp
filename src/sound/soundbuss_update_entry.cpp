@@ -3,7 +3,6 @@
 
 #include "SoundBuss.h"
 
-#ifdef DECOMP_COMPARE
 int cSoundBuss::UpdateBussEntry(SoundEntry *entry) {
     bool associated = false;
     if (!active) return 0;
@@ -16,8 +15,9 @@ int cSoundBuss::UpdateBussEntry(SoundEntry *entry) {
     if (!associated) return 0;
     if (!(clock >= events[currentEvent].timeValue)) {
         if (!entry->bussStepReady) {
-            entry->bussStep = (entry->volumeLimit * events[currentEvent].target - entry->volume)
-                              / events[currentEvent].timeValue;
+            float fade = events[currentEvent].target;
+            float volume = entry->volume;
+            entry->bussStep = (entry->volumeLimit * fade - volume) / events[currentEvent].timeValue;
             entry->bussStepReady = 1;
         }
         entry->SetVolume(entry->volume + entry->bussStep);
@@ -25,4 +25,3 @@ int cSoundBuss::UpdateBussEntry(SoundEntry *entry) {
     if (!(clock <= events[currentEvent].time)) entry->bussStepReady = 0;
     return 1;
 }
-#endif

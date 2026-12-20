@@ -10,12 +10,11 @@ import unittest
 
 import test_explosion_grenade as ppc
 from test_shortlist_partials import Run
+from test_sound_controls import native as native_unit
 
 
 def native(name):
-    path = ppc.BASE / ("compare_" + name)
-    if name == "script_thread_execute":
-        path = ppc.ROOT / "build/reconstruction/units" / name
+    path = native_unit(name)
     if not (path / "compiled.elf").is_file():
         raise unittest.SkipTest("Run reconstruct.py and comparisons.py first")
     return path
@@ -261,7 +260,7 @@ class FrontlineMid(unittest.TestCase):
             return r.rf(obj + 220, 1)[0], r.rd(obj + 224), r.rd(obj + 228), r.trace
 
         for radius in (128, 0, -16):
-            result = self.compare("light_property_ctor", execute)
+            result = self.compare("light_transforms", execute)
             self.assertEqual(
                 result, (radius / 16, rec, 0x7FFF, [("pos", 1.5, -2.0, 4.25, 1.0)])
             )

@@ -1,0 +1,39 @@
+{
+  "id": "compare_ai_BotInit",
+  "source": "src/ai/BotInit.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8009b960",
+      "size": 164
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029df5c",
+      "size": 16
+    }
+  ],
+  "functions": [
+    {
+      "name": "Init__10CBotObject",
+      "address": "0x8009b960",
+      "size": 164,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "Init__14CSoldierObject": "0x800bb66c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Bot_Object.cpp",
+  "original_file_index": 735,
+  "comparison_functions": [
+    "Init__10CBotObject"
+  ],
+  "context_units": [],
+  "profile_from": "ai_BotFrame.json",
+  "evidence": "docs/Behaviors.md#bot-state-dispatch-and-objectives"
+}

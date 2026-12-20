@@ -1,10 +1,14 @@
-// AI-assisted partial reconstruction from GR8E69. See docs/Camera.md.
-#if defined(DECOMP_COMPARE)
+// AI-assisted reconstruction from GR8E69. See docs/Camera.md.
 #include "Camera.h"
 
-static inline void RotateBasis(CMatrix &matrix, const CVector3 &axis, float angle) {
+// The axis and cache invalidation are local to the camera rotation.
+template <int X, int Y, int Z>
+static inline void TurnCamera(CCamera &camera, float angle) {
+    const CVector3 &axis = CVector3(X, Y, Z);
+    CMatrix &matrix = camera.localToWorld;
     CMatrix storage;
     CMatrix &rotation = storage;
+    int valid = 0;
     if (!CMatrix::s_ClassInit)
         CMatrix::InitClass();
     CVector3 saved = matrix.GetPos();
@@ -13,27 +17,17 @@ static inline void RotateBasis(CMatrix &matrix, const CVector3 &axis, float angl
     CMatrix::s_TempMat = matrix;
     matrix.Multiply(rotation, CMatrix::s_TempMat);
     matrix.SetPos(saved);
+    camera.worldToClipValid = camera.worldToCameraValid = valid;
 }
 
-static inline CVector3 Right() { return CVector3(1.0f, 0.0f, 0.0f); }
-static inline CVector3 Front() { return CVector3(0.0f, 1.0f, 0.0f); }
-static inline CVector3 Up() { return CVector3(0.0f, 0.0f, 1.0f); }
-
 void CCamera::Pitch(float angle) {
-    int valid = 0;
-    RotateBasis(localToWorld, Right(), -angle);
-    worldToClipValid = worldToCameraValid = valid;
+    TurnCamera<1, 0, 0>(*this, -angle);
 }
 
 void CCamera::Roll(float angle) {
-    int valid = 0;
-    RotateBasis(localToWorld, Front(), -angle);
-    worldToClipValid = worldToCameraValid = valid;
+    TurnCamera<0, 1, 0>(*this, -angle);
 }
 
 void CCamera::Yaw(float angle) {
-    int valid = 0;
-    RotateBasis(localToWorld, Up(), -angle);
-    worldToClipValid = worldToCameraValid = valid;
+    TurnCamera<0, 0, 1>(*this, -angle);
 }
-#endif

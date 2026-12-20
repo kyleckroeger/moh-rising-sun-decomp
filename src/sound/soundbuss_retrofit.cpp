@@ -3,11 +3,11 @@
 
 #include "SoundBuss.h"
 
-#ifdef DECOMP_COMPARE
 int cSoundBuss::RetroFit(SoundEntry *entry) {
     bool associated = false;
     for (int i = 0; i < 8; ++i) {
-        if (crc == entry->bussCRCs[i]) {
+        unsigned int candidate = entry->bussCRCs[i];
+        if (crc == candidate) {
             associated = true;
             break;
         }
@@ -21,4 +21,3 @@ int cSoundBuss::RetroFit(SoundEntry *entry) {
     entry->SetVolume(clock * entry->bussStep + entry->volume);
     return 1;
 }
-#endif

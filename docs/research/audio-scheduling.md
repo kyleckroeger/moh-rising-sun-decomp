@@ -10,6 +10,9 @@ them, then follows the callbacks into scripted dialogue and vehicle audio.
 | Exact and linked | 43 | 4,260 |
 | Measured partial | 23 | 7,320 |
 
+The table records this batch's original scope. The [audio follow-up](audio-exact.md)
+later matched all 168 bytes of `LoadLevelBus` and retired its comparison.
+
 ## Evidence and scope
 
 Codex assisted with reconstruction, testing and documentation. The evidence is
@@ -56,7 +59,7 @@ for the individual symbols, dependencies and data ownership.
 
 ## Partial functions
 
-The following comparisons include whole compiled bodies. The verified image
+At the time of this batch, each comparison included a whole compiled body. The verified image
 retains the original code for all of them. The difference count includes
 unequal bytes and any length delta. Objdiff measures instruction similarity.
 

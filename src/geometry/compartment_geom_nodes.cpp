@@ -1,5 +1,4 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/level-setup.md.
-#ifdef DECOMP_COMPARE
 #include "profile.h"
 #include <vector>
 #include "Compartment.h"
@@ -19,7 +18,8 @@ void CCompartment::InitGeomExt(PartitionNode *node, int part, EAGL::Model *model
     }
     case 1: {
         LeafNode::Table *table = ((LeafNode *)node)->table;
-        LeafNode::Group *group = ((LeafNode::Group **)table)[1 + part];
+        unsigned offset = part * sizeof(*table->groups);
+        LeafNode::Group *group = ((LeafNode::Group **)((char *)table + offset))[1];
         if (!group)
             return;
         count += group->count * 2;
@@ -32,4 +32,3 @@ void CCompartment::InitGeomExt(PartitionNode *node, int part, EAGL::Model *model
     }
     }
 }
-#endif

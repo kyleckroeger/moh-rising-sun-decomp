@@ -1,10 +1,9 @@
 # Light volumes and scene lights
 
-`src/lighting/` reconstructs seven `CLightVolumeManager` methods (752 executable
-bytes) and 32 `CLight`, `CPropertyAnimLight`, `CInstancedAnimLight`,
-`CAnimLightManager` and light helper functions (1,908 bytes) from the pinned GR8E69 executable. Claude Code assisted the analysis and
-verification. The later [BPD setup extension](BPD.md#property-setup-and-cleanup)
-adds the 20-byte `CLight::Register` with Codex assistance. The [BPD evidence](BPD.md) supplies the light-volume prefix used here.
+`src/lighting/` reconstructs light volumes, scene lights, animated lights
+and their managers from the pinned GR8E69 executable. Claude Code and
+Codex assisted the analysis and verification. The [BPD evidence](BPD.md)
+supplies the light-volume prefix used here.
 
 ## Accepted fragments
 
@@ -134,8 +133,7 @@ float at `+0xd8` and the radius at `+0xdc`. Only the observed prefix is modeled.
 | `light_destroy` | `CLight::Destroy` (empty) | 4 | None |
 | `light_register` | `Register` saves the pattern pointer and count in the original manager | 20 | None |
 | `light_default_volume` | `GetDefaultLightVolume` returns the global `g_DefaultLightVolume` | 12 | None |
-| `light_transforms` | `AttemptUpdate`, `CommitUpdate` (empty), `Attach`, `Detach`, `IsVisible`, `Reset`, `PreTransform`, `Transform`, `SetTMLocalToWorld`, `SetPosition`, `SetBasis`, `Move`, `Rotate` | 896 | 4 bytes at `0x802a79c0` |
-| `light_axes` | `Orthonormalize`, `GetTMLocalToWorld`, `GetPosition`, `GetRightward`, `GetForward`, `GetUpward` | 400 | 16 bytes at `0x802a79dc` |
+| `light_transforms` | `AttemptUpdate`, `CommitUpdate` (empty), `Attach`, `Detach`, `IsVisible`, `Reset`, `PreTransform`, `Transform`, `SetTMLocalToWorld`, `SetPosition`, `SetBasis`, `Move`, `Rotate`, `Pitch`, `Roll`, `Yaw`, `Orthonormalize`, `GetTMLocalToWorld`, `GetPosition`, `GetRightward`, `GetForward`, `GetUpward`, `CPropertyAnimLight` constructor | 2,248 | 64 bytes at `0x802a79c0` |
 | `anim_light` | `CPropertyAnimLight` destructor, `InitFromProperty`, `Destroy` | 112 | None |
 | `instanced_anim_light` | `CInstancedAnimLight` constructor and `Destroy` | 120 | None |
 | `light_ids` | `GetPropertyID` (both), `AsLight` (both) | 28 | None |
@@ -247,30 +245,29 @@ register reuse during the final copy.
 
 `Pitch`, `Roll` and `Yaw` save the position, zero it, rotate about the unit
 X, Y or Z axis by the negated angle through `CMatrix::s_TempMat`, and restore
-the position. Each body has the expected 252 bytes. With the shared profile,
-axis initialization still schedules the address calculations and stores
-differently. The registered `lighting_LightAngles` comparison measures
-95.666664%, 95.587300% and 95.666664% respectively (12, 13 and 11 differing
-bytes). All three stay outside the linked image.
+the position. The unit-axis wrappers in
+[`BasisRotation.h`](../include/game/BasisRotation.h) reproduce all three
+252-byte routines. The player and animated-object yaw methods use the
+same helper, then either accumulate the heading or wrap it to ±π.
 
-## Next work
+The 23 adjacent methods from `0x80130450` through the animated light
+constructor share a single constant pool. Its natural eight-byte alignment
+reproduces the integer-conversion constant for the signed radius at record
+offset `+0x2e`. The constructor builds a position from the three floats at
+`+0x10` and scales the radius by 1/16. See the
+[Frontline source notes](research/frontline-mid.md) for the CC0 references.
 
-- **`CPropertyAnimLight`'s constructor** compiles to the original instructions,
-  but its eight-byte integer-conversion constant is aligned relative to the whole
-  `light.cpp` constant pool. A fragment beginning partway through that pool cannot
-  reproduce the alignment without padding, so it waits for a larger contiguous
-  fragment.
-- `GetVolume` (above) and `SetLightBlock` remain. With `IsVisible` accepted, the
-  constructor's constant pool now only waits on `Pitch`, `Roll` and `Yaw` to form a
-  contiguous fragment from `0x80130450` whose `.rodata` starts 8-aligned.
+`GetVolume` and `SetLightBlock` remain open.
 
 ## Verification
 
 ProDG 3.8.1 with `-O2 -G0 -fno-exceptions -fno-implicit-templates` reproduces every
 accepted fragment, including the constants and message; the manager fragment also
 uses the project's STLport include profile for `copy_backward`. The complete rebuilt analysis
-image is identical. The visitor unit lists its unused copies explicitly. Run
-`python3 tools/comparisons.py` to reproduce the rotation measurements.
+image is identical. The visitor unit lists its unused copies explicitly.
+`tests/test_draw_context_matrices.py` checks the three light and camera
+rotations with and without matrix initialization. `tests/test_frontline_mid.py`
+checks the animated light constructor and player and animated-object yaw.
 `tests/test_scene_setup.py` compares original and compiled PowerPC execution
 with external calls stubbed for the visitor, events and animated updates.
 These checks do not exercise a live level.

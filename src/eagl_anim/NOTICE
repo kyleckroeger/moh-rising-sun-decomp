@@ -2,7 +2,8 @@ EAGL animation reconstruction
 
 The scalar/vector and quaternion delta decoders, compressed channels,
 compound/event channels, animation bank, skeleton poses, run/pose blending,
-raw/cycle channels and allocator/scratch support and associated headers adapt the public NFS Most Wanted
+raw/cycle channels, phase and pose palette channels, allocator/scratch support
+and associated headers adapt the public NFS Most Wanted
 reconstruction by dbalatoni13/nfsmw, licensed under CC0 1.0 Universal.
 Reference revision: 1f2cdd7996791c81a580b3f7b36b44d4f9f6719c
 Reference: https://github.com/dbalatoni13/nfsmw/tree/1f2cdd7996791c81a580b3f7b36b44d4f9f6719c/src/Speed/Indep/Src/EAGL4Anim

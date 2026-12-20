@@ -1,0 +1,44 @@
+{
+  "id": "newlib_wcsncpy",
+  "source": "src/newlib/string/wcsncpy.c",
+  "category": "restored_library",
+  "compiler_family": "ProDG",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G8",
+    "-fsigned-char",
+    "-DMB_CAPABLE"
+  ],
+  "include_dirs": [
+    "include/newlib-compiler",
+    "include/newlib",
+    "src/newlib/string"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8026700c",
+      "size": 116,
+      "type": 1
+    }
+  ],
+  "functions": [
+    {
+      "name": "wcsncpy",
+      "address": "0x8026700c",
+      "size": 116,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "wcslen": "0x80266fd4",
+    "memcpy": "0x802665e8"
+  },
+  "undefined_in_discarded_code": [],
+  "discarded_functions": [],
+  "original_file": "wcsncpy.c",
+  "discarded_local_functions": [],
+  "sda_externals": []
+}

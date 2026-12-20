@@ -1,7 +1,6 @@
 // AI-assisted reconstruction from GR8E69. See docs/research/sound-controls.md.
 #include "SoundControls.h"
 
-#ifdef DECOMP_COMPARE
 extern "C" void SNDstopall();
 unsigned int GetStringCRC(const char *);
 
@@ -13,11 +12,11 @@ void SoundQuickRestart() {
         AmbientTrack_Select(GetStringCRC("DM_Amb"));
     }
     Moh3SoundEvent::InitStaticData();
+    SoundSchedule &schedule = g_SoundMan.GetSchedule();
     SNDstopall();
-    g_SoundMan.GetSchedule().Shutdown();
+    schedule.Shutdown();
     g_SoundMan.PurgeStreams();
-    g_SoundMan.GetSchedule().Init();
+    schedule.Init();
     g_SoundMan.ClearPause();
     if (MusicPaused) MUSIC_Pause(false);
 }
-#endif

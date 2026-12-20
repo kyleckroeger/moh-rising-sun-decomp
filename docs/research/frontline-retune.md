@@ -3,7 +3,7 @@
 The unchanged ProDG 3.8.1 profiles reproduced three more GR8E69 functions
 and their complete allocated data. These 924 executable bytes were already
 represented in the comparison inventory. Exact units replace the three
-comparison manifests. Four other functions remain guarded by
+comparison manifests. At this stage four other functions remained guarded by
 `DECOMP_COMPARE`, with original code retained in the verified image.
 
 | Function | GR8E69 entry | Bytes | Earlier similarity | Result |
@@ -41,8 +41,9 @@ The [initial collision work](collision-batch.md) retains its earlier attribution
 - [Frontline's camera wrappers](https://github.com/kyleckroeger/moh-frontline-decomp/blob/0c72cd69ec2edfdf286e1ebfe90cb466daaca801/src/game/camera.cpp#L238-L254)
   call axis-specific matrix methods. The Rising Sun [camera source](../Camera.md#camera-axis-rotations)
   continues to use its own position-preserving sequence and negative angle.
-  Each method now differs at only six bytes. Two temporary addresses and
-  the zero for the validity flags are computed in a different order.
+  This pass left six differing bytes per method. A subsequent native check
+  verified all three methods after constructing the axis as a local temporary
+  in the camera helper.
 
 The display helpers and RCMP chunk reader remain unchanged. Direct display
 duration literals introduced four trailing bytes at the next constant pool.

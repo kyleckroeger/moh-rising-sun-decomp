@@ -488,6 +488,7 @@ class CSoldierObject {
         void Clear() { count = 0; }
     };
     void BeginUpdate(float);
+    void Init();
     void InitAI();
     void InitAI2();
     CAIObject *GetAIObject();
@@ -719,6 +720,7 @@ class CSoldierObject {
     void EnablePropAimModifier(bool);
     void SaveGagState();
     void GetAimTarget(CVector3 &) const;
+    void UpdateAI(float);
     int FireMMG(CStaticObject *);
     void SpecifyTurnAngle(float);
     void SetCurrentWeapon(int, int, bool);

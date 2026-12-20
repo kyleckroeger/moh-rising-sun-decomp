@@ -1,0 +1,56 @@
+{
+  "id": "mtdecf_samples",
+  "source": "src/sound/ea/mtdecf_samples.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8022abfc",
+      "size": 504
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bfd10",
+      "size": 24
+    }
+  ],
+  "functions": [
+    {
+      "name": "readsamples__3SndPQ23Snd15UTALKSTATE_CODAiPfi",
+      "address": "0x8022abfc",
+      "size": 504,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "discardbits__3SndPQ23Snd15UTALKSTATE_CODAi": "0x8022abb4",
+    "getbits__3SndPQ23Snd15UTALKSTATE_CODAi": "0x8022ab54",
+    "_3Snd.index_table": "0x802d6b3c",
+    "_3Snd.decode_table": "0x802d6d3c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "mtdecf.cpp",
+  "original_file_index": 3292,
+  "local_externals": [
+    "getbits__3SndPQ23Snd15UTALKSTATE_CODAi",
+    "_3Snd.index_table",
+    "_3Snd.decode_table"
+  ]
+}

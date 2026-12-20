@@ -1,0 +1,41 @@
+{
+  "id": "newlib_wcslen",
+  "source": "src/newlib/string/wcslen.c",
+  "category": "restored_library",
+  "compiler_family": "ProDG",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G8",
+    "-fsigned-char",
+    "-DMB_CAPABLE"
+  ],
+  "include_dirs": [
+    "include/newlib-compiler",
+    "include/newlib",
+    "src/newlib/string"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80266fd4",
+      "size": 56,
+      "type": 1
+    }
+  ],
+  "functions": [
+    {
+      "name": "wcslen",
+      "address": "0x80266fd4",
+      "size": 56,
+      "binding": 1
+    }
+  ],
+  "externals": {},
+  "undefined_in_discarded_code": [],
+  "discarded_functions": [],
+  "original_file": "wcslen.c",
+  "discarded_local_functions": [],
+  "sda_externals": []
+}

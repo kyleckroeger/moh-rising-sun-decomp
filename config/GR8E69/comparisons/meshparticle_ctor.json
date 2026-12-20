@@ -1,0 +1,43 @@
+{
+  "id": "compare_meshparticle_ctor",
+  "source": "src/particles/meshparticle_ctor.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8006482c",
+      "size": 144
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80299e20",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__18MeshParticleSystem",
+      "address": "0x8006482c",
+      "size": 144,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "__15IParticleSystem": "0x80066438",
+    "_vt.18MeshParticleSystem": "0x802e1ce0",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "__builtin_new": "0x801a8910"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "meshparticlesystem.cpp",
+  "original_file_index": 443,
+  "profile_from": "meshparticle_list.json",
+  "evidence": "docs/ParticleRecipes.md#mesh-particle-pool-and-lifetime",
+  "comparison_functions": [
+    "__18MeshParticleSystem"
+  ],
+  "context_units": []
+}

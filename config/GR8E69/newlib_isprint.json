@@ -1,0 +1,49 @@
+{
+  "id": "newlib_isprint",
+  "source": "src/newlib/ctype/isprint.c",
+  "category": "restored_library",
+  "compiler_family": "ProDG",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G8",
+    "-fsigned-char",
+    "-DMB_CAPABLE"
+  ],
+  "include_dirs": [
+    "include/newlib-compiler",
+    "include/newlib",
+    "src/newlib/ctype"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x802631e8",
+      "size": 20,
+      "type": 1
+    }
+  ],
+  "functions": [
+    {
+      "name": "isprint",
+      "address": "0x802631e8",
+      "size": 20,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_ctype_": "0x802bfdac"
+  },
+  "undefined_in_discarded_code": [],
+  "discarded_functions": [
+    "isgraph"
+  ],
+  "upstream": {
+    "archive": "https://www.sourceware.org/ftp/newlib/newlib-1.8.2.tar.gz",
+    "sha256": "e52667ed78595dd1919f4a303f8b658b1d57b926e085e8021851b279143cf3ef",
+    "path": "newlib/libc/ctype/isprint.c"
+  },
+  "discarded_local_functions": [],
+  "sda_externals": []
+}

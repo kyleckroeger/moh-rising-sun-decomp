@@ -226,12 +226,11 @@ matrix. The method then restores the position and clears the world-to-clip
 and world-to-camera flags. The camera-to-clip flag remains unchanged.
 This operand order differs from [`CMatrix::Rotate`](Matrix.md#rotation-coordinate-conversion-and-startup).
 
-The three eight-byte constant pools and function lengths agree. Returning each
-axis by value and clearing both flags from one local integer reduced the
-difference from 163 bytes to six per method. Three independent instructions
-still appear in a different order before the class initialization check.
-[Objdiff reports 98.09091%](research/frontline-retune.md) for all three.
-All 792 bytes remain original context.
+The three methods match all 792 bytes and their combined 24-byte constant
+pool. Constructing the unit axis as a temporary bound to a local reference
+in the shared camera helper reproduces the scheduling before the matrix
+initialization check. The [earlier comparisons](research/frontline-retune.md)
+record the remaining six bytes per method at that stage.
 [`test_draw_context_matrices.py`](../tests/test_draw_context_matrices.py)
 checks each axis with the matrix class initialized and uninitialized.
 It stubs rotation construction, checks the requested axis and angle, and

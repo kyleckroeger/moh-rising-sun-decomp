@@ -375,6 +375,56 @@ def blend(r, case):
     return r.trace, ppc.normalized(r.rf(BUF, 36))
 
 
+def matrix_blend(r, masked):
+    choreo, client, skeleton, first, second, third, inactive = (DATA + i * 256 for i in range(7))
+    r.wr(choreo + 4, VT)
+    r.wr(client, VT + 128)
+    r.wr(skeleton, END)
+    r.wr(END + 12, END + 256)
+    r.wr(END + 264, 3)
+    r.wr(NODE, 5)
+    r.at("Current__" + CHOREO, lambda: choreo)
+    r.slot(VT, 56, lambda: client)
+    r.slot(VT, 80, lambda: NODE if masked else 0)
+    r.slot(VT + 128, 16, lambda: skeleton)
+    r.at("sqrtf", r.sqrt)
+
+    def evaluate_task():
+        task, pose = r.rr(3), r.rr(4)
+        r.tracecall(task, pose, r.fr(1))
+        if task == inactive:
+            assert not pose
+            return
+        for i in range(3):
+            if task == first:
+                r.wf(pose + i * 48 + 16, 0, 0, 0, 1, 4, 8, 12)
+            elif task == second:
+                r.wf(pose + i * 48 + 16, 0, 0.6, 0, -0.8 if i else 0.8, 0, 0, 0)
+            else:
+                r.wf(pose + i * 48 + 16, 0.6, 0, 0, 0.8, 9, 10, 11)
+
+    r.wr(OBJ + 64, 0, 1, 2, 4)
+    for i, task in enumerate([first, second, third, inactive]):
+        r.wr(task + 4, VT + 256)
+        r.wr(OBJ + 88 + i * 12, task)
+    r.slot(VT + 256, 24, evaluate_task)
+    for i, weight in enumerate([0.25, 0.25, 0.5, 0.0625], 1):
+        r.fw(i, weight)
+    r.call("PerformBlend__" + CHAR + "11MatrixBlendffffPf", OBJ, BUF)
+    tmp = addr("TmpPoseBuffer")
+    assert r.trace == [(inactive, 0, 0.0625), (first, BUF, 0.0625),
+                       (second, tmp, 0.0625), (third, tmp, 0.0625)]
+    for i in range(3):
+        assert r.rf(BUF + i * 48 + 32) == (4, 8, 12)
+        q = r.rf(BUF + i * 48 + 16, 4)
+        if masked and i == 1:
+            assert q == (0, 0, 0, 1)
+        else:
+            assert q[0] > 0 and (q[1] < 0 if i else q[1] > 0)
+            assert abs(sum(x * x for x in q) - 1) < 1e-5
+    return r.trace, ppc.normalized(r.rf(BUF, 36))
+
+
 def change_state(r, case):
     before, after, available = case
     current, authored, source, target, intermediate, sequence, enter, leave = (
@@ -483,5 +533,8 @@ class CharacterRuntime(unittest.TestCase):
                                                          (1, 99, True), (99, 2, True)], partial=True)
 
     def test_blend_order_and_mask(self):
-        self.paired("LinearBlendPose", blend, [(True, True), (True, False)], partial=True)
-        self.paired("TransitionBlend", blend, [(False, True), (False, False)], partial=True)
+        self.paired("LinearBlendPose", blend, [(True, True), (True, False)])
+        self.paired("TransitionBlend", blend, [(False, True), (False, False)])
+
+    def test_matrix_blend_order_and_mask(self):
+        self.paired("MatrixBlendPose", matrix_blend, [False, True])

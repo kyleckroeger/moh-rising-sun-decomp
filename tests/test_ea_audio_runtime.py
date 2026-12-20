@@ -245,6 +245,31 @@ class AudioRuntime(unittest.TestCase):
             self.assertEqual(r.call("SNDDRV_getmastervoice__Fi", 1), 3)
             self.assertEqual(r.call("SNDDRV_getmastervoice__Fi", 2), 2)
 
+    def test_memory_class_queries(self):
+        for r in self.runs(EXACT / "ea_memclass"):
+            table = addr("memclass")
+            for first in (2, 3, 63, 64):
+                r.wr(table, *[BUF if n < first else 0 for n in range(64)])
+                self.assertEqual(r.call("MEMCLASS_getfree"), first)
+
+        for r in self.runs(EXACT / "ea_memunused"):
+            # The original resolves mb_default through the small-data base.
+            r.rw(13, addr("mb_default") + 32716)
+            r.wr(addr("mb_default"), 3)
+            r.wr(addr("memclass") + 12, VOICES, PLAYER)
+            r.wr(BUF, 0, 4096)
+
+            def largest():
+                self.assertEqual((r.rr(4), r.rr(5)), (0, 0))
+                return BUF if r.rr(3) == VOICES else 0
+
+            r.at("FREE_findlargest__FP8MEMCLASSii", largest)
+            for flags, value in ((0, 4096), (0x203, 4096), (4, 0)):
+                self.assertEqual(r.call("MEM_largestunused", flags), value)
+
+        for r in self.runs(EXACT / "ea_memstd"):
+            self.assertEqual(r.call("MEM_name", BUF), 0)
+
     def test_prime_delays(self):
         for r in self.runs(EXACT / "sound_SNDI_findprime"):
             for n in (0, 1, 2, 3, 4, 15, 16, 17, 48, 49, 50, 3200):

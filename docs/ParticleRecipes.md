@@ -16,7 +16,7 @@ The `src/particles/` fragments reconstruct 68 functions and 3,688 executable byt
 | `LevelFileContentsStruct_` | Pointer to an entry-pointer array at `0x08`; first two words remain unknown |
 | Recipe entry | Integer or float value at `0x08`; first two words remain unknown |
 
-The recipe-entry union describes the two access types, not a recovered historical union declaration. `CParticleSystem` now derives from `IParticleSystem` and the scene-node classes recovered from original virtual tables; see [SceneNode.md](SceneNode.md). The definition prefix and all base-class data members are still omitted. Do not allocate objects or infer their full size from these views. Return-type spelling, field/helper names and visibility are reconstruction choices; method names and parameter encodings come from original symbols. The earlier output helpers write only the first three floats of `CVector3`; the type itself is now declared (see [Matrix.md](Matrix.md#cvector3-layout)).
+The recipe-entry union describes the two access types, not a recovered historical union declaration. `CParticleSystem` now derives from `IParticleSystem` and the scene-node classes recovered from original virtual tables; see [SceneNode.md](SceneNode.md). The definition prefix and most base-class fields are still unresolved. The eight words at offsets 24 through 52 are cleared in the particle base constructor. Their owning class is uncertain. Do not allocate objects or infer their full size from these views. Return-type spelling, field/helper names and visibility are reconstruction choices; method names and parameter encodings come from original symbols. The earlier output helpers write only the first three floats of `CVector3`; the type itself is now declared (see [Matrix.md](Matrix.md#cvector3-layout)).
 
 ## GameCube recipe indices
 
@@ -168,15 +168,28 @@ at `+192` and `+224`, and pool links at `+256` in `g_meshParticleSystemList`, wh
 words as the procedural pool. Flag names are inferred from the accessors; `running` is inferred only
 from `Terminate` clearing it.
 
-## Mesh particle pool setup
+## Mesh particle pool and lifetime
 
 `MeshParticleSystem::Init` sizes its pool from level resource type 27, entry 110, with a minimum of ten systems
 of 272 bytes each, and tags the allocation `source/system/freepool.h:38`. Its pool logic is written as a local
 inline here; the header line suggests the original had a pool template. `Detach` in both particle classes clears
-the attached node and the attach matrix (`+220` and `+0x144`). `MeshParticleSystem::DeInit` is not reconstructed:
-its two saved registers are rotated. Both particle systems have measured
+the attached node and the attach matrix (`+220` and `+0x144`). Both particle systems have measured
 [Attach](SceneNode.md#effect-attachments) comparison bodies that use the same
 static-node and animated-joint lookups as the projector.
+
+The placement call in `Create` requests 256 bytes. A pool slot holds that object followed by a link
+at +256 and twelve bytes of padding or unknown data. Keeping the two sizes distinct preserves both the
+placement call and the stride in allocation, release and pool setup. `Create` reads the allocation
+priority from mesh definition entry 1, constructs in place on success and dispatches `Init` on the
+original definition. `DeInit` saves the next link before calling `Destroy` on running systems, frees
+the block and clears all five pool words. The mesh destructor clears the running bit and destroys
+the list. Its base destructor also matches. Those four functions account for 456 executable bytes.
+
+The constructors and `ReleaseParticles` are comparison bodies. The base constructor differs in the
+order of its final zero and virtual table stores. The mesh constructor has a larger stack frame.
+`ReleaseParticles` saves the successor before erasing an element and differs in register allocation
+and scheduling. `tests/test_mesh_particle_lifetime.py` exercises the original and compiled paths with
+stubbed calls, including a destruction callback that changes the active list.
 
 ## Particle system construction
 

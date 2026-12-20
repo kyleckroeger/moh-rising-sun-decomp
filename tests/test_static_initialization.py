@@ -1,5 +1,6 @@
 """PowerPC checks of the GR8E69 startup ABI with stubbed constructors and allocation."""
 import json
+import struct
 import unittest
 from pathlib import Path
 
@@ -108,6 +109,62 @@ class StaticInitialization(unittest.TestCase):
             tree, = [address for name, address in symbols.items() if name.endswith(suffix)]
             self.assertEqual((r.rd(tree + 4), r.rd(tree + 8)), (node, 0))
             self.assertEqual((r.rd(node + 4), r.rd(node + 8), r.rd(node + 12)), (0, node, node))
+
+    def test_direction_vectors_and_pass_offsets(self):
+        r, entry, symbols = self.instance("FEButtonMap")
+        directions = symbols["DirectionVectors"]
+        offsets = symbols["PassOffsets"]
+        for base, size in [(directions, 64), (offsets, 40)]:
+            r.u.mem_write(base, b"\xa5" * size)
+        for args in [(0, 65535), (1, 65534)]:
+            r.call(INIT, *args)
+            self.assertEqual(bytes(r.u.mem_read(directions, 64)), b"\xa5" * 64)
+            self.assertEqual(bytes(r.u.mem_read(offsets, 40)), b"\xa5" * 40)
+        r.call(entry)
+        d = 0.70711
+        self.assertEqual(bytes(r.u.mem_read(directions, 64)), struct.pack(
+            ">16f", 0, -1, d, -d, 1, 0, d, d, 0, 1, -d, d, -1, 0, -d, -d
+        ))
+        self.assertEqual(bytes(r.u.mem_read(offsets, 40)), struct.pack(
+            ">10f", 0, 0, 640, 0, -640, 0, 0, 480, 0, -480
+        ))
+
+    def test_fade_colours(self):
+        r, entry, symbols = self.instance("fader")
+        r.call(entry)
+        for name, value in [("BLACK", 0x000000FF), ("WHITE", 0xFFFFFFFF), ("GREY", 0x808080FF)]:
+            self.assertEqual(r.rd(symbols["_6CFader." + name]), value)
+
+    def test_camera_matrix_guard_and_origin(self):
+        for initialized in (0, 1):
+            r, entry, symbols = self.instance("camera")
+            r.wr(symbols["_7CMatrix.s_ClassInit"], initialized)
+            trace(r, "InitClass__7CMatrix")
+            trace(r, "GetSlot__7CMatrixUi", 2)
+            r.call(entry)
+            calls = [] if initialized else [("InitClass__7CMatrix",)]
+            calls.append(("GetSlot__7CMatrixUi", symbols["g_WorldToCamera"], 0))
+            self.assertEqual(r.trace, calls)
+            origin = bytes(r.u.mem_read(symbols["g_CameraPosition"], 16))
+            self.assertEqual(origin, struct.pack(">4f", 0, 0, 0, 1))
+
+    def test_particle_manager_before_definition_map(self):
+        r, entry, symbols = self.instance("particlesystemmanager")
+        node = 0x10100000
+        tree = symbols["g_particleDefs"]
+        r.u.mem_write(node, b"\xa5" * 24)
+        r.u.mem_write(tree, b"\xa5" * 16)
+        trace(r, "__10CPSManager", 1)
+
+        def allocate():
+            r.trace.append(("new", r.rr(3)))
+            return node
+
+        r.at("__builtin_new", allocate)
+        r.call(entry)
+        self.assertEqual(r.trace, [("__10CPSManager", symbols["s_singleton"]), ("new", 24)])
+        self.assertEqual((r.rd(tree + 4), r.rd(tree + 8)), (node, 0))
+        self.assertEqual((r.rd(node + 4), r.rd(node + 8), r.rd(node + 12)), (0, node, node))
 
     def test_slot_hash_destinations(self):
         r, entry, symbols = self.instance("SaveSlotPopup")

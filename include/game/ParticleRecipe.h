@@ -31,11 +31,12 @@ class CParticleSystem;
 class MeshParticleSystem;
 // Virtual slots 89-107, in the order of the original IParticleSystem table at
 // 0x802e2048. Return types repeat the accepted overrides' scoped choices or are
-// void placeholders; data members are not declared.
+// void placeholders. The zeroed prefix is relative to the scoped scene node.
 class IParticleSystem : public IMovingSceneNode {
   public:
     IParticleSystem();
     virtual ~IParticleSystem();
+    unsigned int unknown_18[8]; // Cleared on construction. The declaring base is unknown.
     virtual void Init(CParticleDef *);
     virtual void Reload();
     virtual void DeActivate();
@@ -69,7 +70,7 @@ struct CheckedMatrix : public CMatrix {
 // UseFade is the only virtual slot (108) this class adds.
 class CParticleSystem : public IParticleSystem {
   public:
-    unsigned char unknown_18[0x40 - 0x18];
+    unsigned char unknown_38[0x40 - 0x38];
     // Five vectors the constructor default-constructs; the names are placeholders.
     CVector3 vector40, vector50, vector60, vector70, vector80;
     CheckedMatrix localToWorld;
@@ -190,11 +191,11 @@ typedef _STL::list<MeshParticle, _STL::allocator<MeshParticle> > MeshParticleLis
 typedef _STL::_List_iterator<MeshParticle, _STL::_Nonconst_traits<MeshParticle> > MeshParticleIterator;
 class MeshParticleSystem : public IParticleSystem {
   public:
-    unsigned char unknown_18[0x40 - 0x18];
+    unsigned char unknown_38[0x40 - 0x38];
     CMatrix localToWorld;       // +64
     CMatrix attachOffset;       // +128: applied after the attach matrix. Name inferred.
     float center[3];            // +192
-    unsigned char unknown_cc[4];
+    float centerW;              // +204, initialized to one.
     unsigned char particles[8]; // +208: an _STL::list<MeshParticle>, held as storage so this header needs no STL.
     CMeshParticleDef *definition; // +216
     CMatrix *attachMatrix;      // +220
@@ -203,10 +204,9 @@ class MeshParticleSystem : public IParticleSystem {
     float deactivationTicks;    // +236
     MeshParticleFlags flags;    // +240
     unsigned char unknown_f4[12];
-    MeshParticleSystem *next;   // +256
-    unsigned char unknown_104[272 - 260]; // The pool's stride is 272.
     MeshParticleList &Particles() { return *(MeshParticleList *)particles; }
     static void Init();
+    static void DeInit();
     void Init(CParticleDef *);
     int Attach(ISceneNode &, CMatrix *, unsigned int);
     int Detach();
@@ -257,11 +257,18 @@ struct ParticleSystemList {
     int count;
 };
 extern ParticleSystemList g_particleSystemList;
-// The same five words for mesh particle systems; the links run through +256.
+// Placement new takes 256 bytes. The pool owns the link and the rest of its 272-byte stride.
+struct MeshParticlePoolNode {
+    unsigned char object[sizeof(MeshParticleSystem)];
+    MeshParticlePoolNode *next;
+    unsigned char unknown_104[12];
+};
+typedef char MeshSystemSizeCheck[sizeof(MeshParticleSystem) == 256 ? 1 : -1];
+typedef char MeshNodeSizeCheck[sizeof(MeshParticlePoolNode) == 272 ? 1 : -1];
 struct MeshParticleSystemList {
-    MeshParticleSystem *storage;
-    MeshParticleSystem *active;
-    MeshParticleSystem *free;
+    MeshParticlePoolNode *storage;
+    MeshParticlePoolNode *active;
+    MeshParticlePoolNode *free;
     int capacity;
     int count;
 };

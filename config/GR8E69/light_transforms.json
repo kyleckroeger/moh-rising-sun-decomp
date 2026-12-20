@@ -19,12 +19,12 @@
     {
       "name": ".text",
       "address": "0x80130450",
-      "size": 896
+      "size": 2248
     },
     {
       "name": ".rodata",
       "address": "0x802a79c0",
-      "size": 4
+      "size": 64
     }
   ],
   "functions": [
@@ -105,6 +105,66 @@
       "address": "0x801307ac",
       "size": 36,
       "binding": 1
+    },
+    {
+      "name": "Pitch__6CLightf",
+      "address": "0x801307d0",
+      "size": 252,
+      "binding": 1
+    },
+    {
+      "name": "Roll__6CLightf",
+      "address": "0x801308cc",
+      "size": 252,
+      "binding": 1
+    },
+    {
+      "name": "Yaw__6CLightf",
+      "address": "0x801309c8",
+      "size": 252,
+      "binding": 1
+    },
+    {
+      "name": "Orthonormalize__6CLight",
+      "address": "0x80130ac4",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "GetTMLocalToWorld__C6CLightR7CMatrix",
+      "address": "0x80130ae8",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "GetPosition__C6CLightR8CVector3",
+      "address": "0x80130b14",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "GetRightward__C6CLightR8CVector3",
+      "address": "0x80130b64",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "GetForward__C6CLightR8CVector3",
+      "address": "0x80130bb4",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "GetUpward__C6CLightR8CVector3",
+      "address": "0x80130c04",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "__18CPropertyAnimLightP24MOH_animatedLight_Struct",
+      "address": "0x80130c54",
+      "size": 196,
+      "binding": 1
     }
   ],
   "externals": {
@@ -124,8 +184,16 @@
     "g_scene": "0x803e6d90",
     "Remove__6CSceneR10ISceneNode": "0x80146e9c",
     "Add__6CSceneR10ISceneNodeP10ISceneNode": "0x80146e08",
-    "AddObserver__8ISubjectP9IObserver": "0x8014ae44"
+    "AddObserver__8ISubjectP9IObserver": "0x8014ae44",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "BuildRot__7CMatrixRC8CVector3f": "0x8007ab7c",
+    "Orthonormalize__7CMatrix": "0x8007b5a4",
+    "__6CLight": "0x801302b0",
+    "_vt.18CPropertyAnimLight": "0x802e8c70"
   },
   "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "original_file": "light.cpp",
+  "original_file_index": 1286
 }

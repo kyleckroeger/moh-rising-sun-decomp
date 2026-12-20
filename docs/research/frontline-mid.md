@@ -14,6 +14,11 @@ Ten comparison-only functions cover 3,732 target bytes. Their generated data
 matches the original and their original code remains in the reconstruction.
 The remaining twenty leads are unregistered in this pass.
 
+The counts and comparison scores below describe the initial pass. Subsequent
+native verification promoted `CAnimObject::Yaw`, `CPlayerObject::Yaw` and the
+`CPropertyAnimLight` constructor. The [lighting notes](../LightVolumes.md)
+describe the shared rotation helper and contiguous constant pool.
+
 ## Verified functions
 
 The script interpreter uses the existing ProDG 3.9.3 thread profile. The

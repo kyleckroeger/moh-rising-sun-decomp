@@ -141,3 +141,16 @@ calculator and several task-completion handlers. Their private callback slots
 remain original data with scoped symbol evidence. Larger card operations are
 maintained as measured partial source; the topic document separates that source
 from linked coverage and records the isolated PowerPC checks.
+
+## EA memory class queries
+
+The AI-assisted reconstruction uses the established EA memory profile and the
+GR8E69 call sites in the movie heap and script initialization code.
+`MEMCLASS_getfree` at `0x8020ce00` scans slots 2 through 63 and returns 64
+when none are available. `MEM_largestunused` at `0x8020ce3c` selects the
+default class for zero flags, masks the index to six bits, and reads the
+largest free block's size at offset 4. A missing block gives zero.
+`MEM_name` at `0x8020d7cc` returns a null name to the free hook.
+The [isolated checks](../tests/test_ea_audio_runtime.py) exercise the slot
+bounds and default and explicit class selection, with `FREE_findlargest`
+stubbed. These three additions account for 60, 88 and 8 matching code bytes.

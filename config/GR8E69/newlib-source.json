@@ -345,6 +345,12 @@
       "modified": false
     },
     {
+      "path": "src/newlib/ctype/isprint.c",
+      "upstream_path": "newlib/libc/ctype/isprint.c",
+      "upstream_sha256": "c99a22c228b1e01adb20306debc439240001361d729c4249f6da0bdb002510dd",
+      "modified": true
+    },
+    {
       "path": "src/newlib/ctype/isspace.c",
       "upstream_path": "newlib/libc/ctype/isspace.c",
       "upstream_sha256": "1a40ce65f9f373d3ed42fd9f16346028f4cdd95528bfba1718e6c95f43b3abd4",
@@ -474,6 +480,12 @@
       "path": "src/newlib/libm/math/ef_fmod.c",
       "upstream_path": "newlib/libm/math/ef_fmod.c",
       "upstream_sha256": "b39481ebcfd75620e30a4de269d9e120556fd1661c873ffce84eed478057f83a",
+      "modified": true
+    },
+    {
+      "path": "src/newlib/libm/math/ef_pow.c",
+      "upstream_path": "newlib/libm/math/ef_pow.c",
+      "upstream_sha256": "1aefe49460615372cb2fe67cf7de72ed75f50c682d400a141d8b4714d8bc53af",
       "modified": true
     },
     {
@@ -909,6 +921,12 @@
       "modified": false
     },
     {
+      "path": "src/newlib/string/strcasecmp.c",
+      "upstream_path": "newlib/libc/string/strcasecmp.c",
+      "upstream_sha256": "59bfbc23edcc0ba86cd71d82f8fd90acd88922d02a5886ca5824c7eb9af11872",
+      "modified": true
+    },
+    {
       "path": "src/newlib/string/strcat.c",
       "upstream_path": "newlib/libc/string/strcat.c",
       "upstream_sha256": "ea0e8b62e141bc93fab06e3c5ef51faabdcce998068e4db4e1d4ad04cbd65c2a",
@@ -949,6 +967,18 @@
       "upstream_path": "newlib/libc/string/strlen.c",
       "upstream_sha256": "70495ac9114b96b9023be71440e31173f6a90f9b499f81b7ddca7f59ae7e981f",
       "modified": false
+    },
+    {
+      "path": "src/newlib/string/strlwr.c",
+      "upstream_path": "newlib/libc/string/strlwr.c",
+      "upstream_sha256": "723eb1a5dc76754d025bca292a3c7fe917528c4da0c472f1690397345bf87aa6",
+      "modified": true
+    },
+    {
+      "path": "src/newlib/string/strncasecmp.c",
+      "upstream_path": "newlib/libc/string/strncasecmp.c",
+      "upstream_sha256": "292e24955952b06d847fb05664b31a0505c5cddf142de377d2132c706de2ea37",
+      "modified": true
     },
     {
       "path": "src/newlib/string/strncmp.c",

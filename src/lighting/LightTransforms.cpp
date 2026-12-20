@@ -1,5 +1,8 @@
+// AI-assisted reconstruction from GR8E69. See docs/LightVolumes.md.
 #include "Light.h"
 #include "Sphere.h"
+#include "BasisRotation.h"
+
 void CLight::AttemptUpdate(float) {}
 void CLight::CommitUpdate() {}
 // Follow node from now on: keep the given offset, or use an identity offset and
@@ -49,3 +52,31 @@ void CLight::SetBasis(const CVector3 &right, const CVector3 &front, const CVecto
 }
 void CLight::Move(const CVector3 &offset) { localToWorld.Translate(offset); }
 void CLight::Rotate(const CVector3 &axis, float angle) { localToWorld.Rotate(axis, angle); }
+
+void CLight::Pitch(float angle) {
+    RotatePitch(localToWorld, angle);
+}
+
+void CLight::Roll(float angle) {
+    RotateRoll(localToWorld, angle);
+}
+
+void CLight::Yaw(float angle) {
+    RotateYaw(localToWorld, angle);
+}
+
+void CLight::Orthonormalize() { localToWorld.Orthonormalize(); }
+void CLight::GetTMLocalToWorld(CMatrix &out) const { out = localToWorld; }
+void CLight::GetPosition(CVector3 &v) const { v = localToWorld.GetPos(); }
+void CLight::GetRightward(CVector3 &v) const { v = localToWorld.GetRight(); }
+void CLight::GetForward(CVector3 &v) const { v = localToWorld.GetFront(); }
+void CLight::GetUpward(CVector3 &v) const { v = localToWorld.GetUp(); }
+
+// Adapted from Frontline src/game/light.cpp (CC0). See docs/research/frontline-mid.md.
+CPropertyAnimLight::CPropertyAnimLight(MOH_animatedLight_Struct *data)
+    : record(data), frame(0), reverse(0) {
+    SetPosition(CVector3(*(const float *)(data->core.unknown00 + 0x10),
+                         *(const float *)(data->core.unknown00 + 0x14),
+                         *(const float *)(data->core.unknown00 + 0x18)));
+    radius = data->core.field2e * 0.0625f;
+}

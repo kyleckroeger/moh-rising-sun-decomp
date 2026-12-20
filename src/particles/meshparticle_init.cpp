@@ -7,7 +7,7 @@ extern int g_numActiveMeshParticles;
 // The original pool's allocation is tagged with this line of its header.
 static inline void InitPool(MeshParticleSystemList &list, int capacity) {
     list.capacity = capacity;
-    list.storage = (MeshParticleSystem *)DWI_alloc("source/system/freepool.h:38", capacity * sizeof(MeshParticleSystem), 1024);
+    list.storage = (MeshParticlePoolNode *)DWI_alloc("source/system/freepool.h:38", capacity * sizeof(MeshParticlePoolNode), 1024);
     list.active = 0;
     list.free = list.storage;
     list.count = 0;

@@ -3,12 +3,12 @@
 // Move the first free system to the head of the used list.
 static inline MeshParticleSystem *PopFree() {
     MeshParticleSystemList *list = &g_meshParticleSystemList;
-    MeshParticleSystem *system = list->free;
+    MeshParticlePoolNode *system = list->free;
     list->free = system->next;
     system->next = list->active;
     list->active = system;
     list->count++;
-    return system;
+    return (MeshParticleSystem *)system->object;
 }
 // Positive priorities may take any free system; zero requires more than two
 // unused slots; negative priorities never allocate.

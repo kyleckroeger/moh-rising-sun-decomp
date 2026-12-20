@@ -32,7 +32,4 @@ void discardbits(UTALKSTATE_CODA *s, int n) {
         s->count += 8;
     }
 }
-
-// The two counters are shared by both arms, as the register use shows: i holds the output
-// index in the Huffman arm and the two-bit code in the other, j the opposite.
-}
+} // namespace Snd

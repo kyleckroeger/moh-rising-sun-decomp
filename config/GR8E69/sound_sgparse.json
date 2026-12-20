@@ -1,0 +1,44 @@
+{
+  "id": "sound_sgparse",
+  "source": "src/sound/ea/sgparse.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80224fdc",
+      "size": 520
+    }
+  ],
+  "functions": [
+    {
+      "name": "SNDI_patchtohdrgen__FPvPQ29Sndgendef14GENTAGGEDPATCHP15SNDSAMPLEFORMATP13SNDSAMPLEATTRP13SNDSAMPLEDESC",
+      "address": "0x80224fdc",
+      "size": 520,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "memset": "0x80266778",
+    "SND_attrsetdef": "0x80223220",
+    "SNDI_gettag__FP10SNDTAGINFO": "0x80224ef0",
+    "sndgs": "0x804108fc"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "sgparse.cpp",
+  "original_file_index": 3173
+}

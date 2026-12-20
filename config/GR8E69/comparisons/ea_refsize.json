@@ -1,0 +1,33 @@
+{
+  "id": "compare_ea_refsize",
+  "source": "src/ea/refsize.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8020caf4",
+      "size": 204
+    }
+  ],
+  "functions": [
+    {
+      "name": "sizerefpack",
+      "address": "0x8020caf4",
+      "size": 204,
+      "binding": 1
+    }
+  ],
+  "externals": {},
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "refsize.cpp",
+  "original_file_index": 2892,
+  "sda_externals": [],
+  "profile_from": "ea_filedev.json",
+  "comparison_functions": [
+    "sizerefpack"
+  ],
+  "context_units": [],
+  "evidence": "docs/research/ea-shape.md"
+}

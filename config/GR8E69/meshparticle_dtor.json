@@ -1,0 +1,47 @@
+{
+  "id": "meshparticle_dtor",
+  "source": "src/particles/meshparticle_dtor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800648bc",
+      "size": 124
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._18MeshParticleSystem",
+      "address": "0x800648bc",
+      "size": 124,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.18MeshParticleSystem": "0x802e1ce0",
+    "clear__Q24_STLt10_List_base2Z12MeshParticleZQ24_STLt9allocator1Z12MeshParticle": "0x802798e8",
+    "__builtin_delete": "0x801a8990",
+    "_._15IParticleSystem": "0x80066494",
+    "__dl__18MeshParticleSystemPv": "0x80064940"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "meshparticlesystem.cpp",
+  "original_file_index": 443
+}

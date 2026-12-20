@@ -111,3 +111,12 @@ extern "C" int MEMCLASS_remove(int index) {
     }
     return result;
 }
+
+// AI-assisted GR8E69 reconstruction. Classes zero and one are skipped.
+extern "C" int MEMCLASS_getfree() {
+    int i;
+    for (i = 2; i < 64; ++i)
+        if (!memclass[i])
+            break;
+    return i;
+}

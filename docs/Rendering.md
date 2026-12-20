@@ -573,7 +573,7 @@ changes to connected devices.
 
 The [animated-texture sweep](research/broad-source-sweep.md#animated-textures)
 reconstructs `AnimShape` lookup, CRC controls, list operations and frame-selection
-helpers. Frame advancement and TAR rebinding remain measured partial source.
+helpers. The [follow-up](research/broad-source-sweep.md#matching-the-remaining-animated-texture-functions) matches frame advancement and TAR rebinding. Together with shape setup and startup, the 16 verified fragments in the original file cover 25 functions and 3,496 executable bytes.
 
 ## Render context
 

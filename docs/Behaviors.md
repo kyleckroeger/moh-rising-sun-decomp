@@ -76,8 +76,8 @@ byte, with their native tables and literal pools. There is no Frontline counterp
   `BS_Enter_Combat`, `BS_Chase`, `BS_Enter_Camp`, `BS_Exit_Camp`), the move state, the threat
   and boredom queries, and a few team and weapon queries. Member names in `CBotObject` are
   inferred from these uses, and `CBotWeapon`'s table starts at `+0x1a20`. `eBotState` and
-  `eBotMoveState` are original enum tags; their values are plain numbers here because their
-  names are not known. `OUT_OF_SIGHT_DELAY` is a function-local static as its suffixed symbol
+  `eBotMoveState` are original enum tags. The state names in `AIBot.h` are inferred from
+  the handlers installed by `InitStates`. Movement values still use their numeric selectors. `OUT_OF_SIGHT_DELAY` is a function-local static as its suffixed symbol
   shows.
 - `BotMan.cpp`: bot memory (`GetBotMem` hands out 11,568-byte slots), setup and cleanup. `MMG_Info`
   and `CampingPoint` strides come from `BS_Enter_UseMMG` and the camping point table.
@@ -162,7 +162,7 @@ status codes on original and source-built PowerPC with stubbed callees.
 
 ## Area path walking
 
-Eight functions in this part of `AIAreaPathFinding.cpp` match for 7,208 bytes.
+Nine functions in this part of `AIAreaPathFinding.cpp` match for 7,332 bytes.
 The three adjacent setup routines at `0x800e9634` share the same failure
 and walking diagnostics. The object and standard point paths reject
 destination result 2 when the selector at +184 is zero. The bot path
@@ -183,9 +183,12 @@ order. Movement can advance within 0.5 units in XY, or below 2 units when
 that dot product is positive. A fourth stalled check triggers teleportation
 in single-player.
 
-Three registered comparisons keep the remaining differences visible.
+`PathDistance` at `0x800ea264` matches all 124 bytes. It starts with the first
+node as the previous endpoint and charges each subsequent node's cost against
+its predecessor. Empty and single-node paths cost zero.
 
-- `PathDistance` uses a different register for the first node.
+Two registered comparisons keep the remaining differences visible.
+
 - `LineEndsAtLinkEdge` differs in floating-point registers for the second endpoint.
 - `GetNextNode` moves the intersection tolerance address out of the loop.
   The comparison of the two-bit link type against 4 is present in the executable.
@@ -352,13 +355,14 @@ are declared but not reconstructed yet.
 ## Multiplayer bot setup
 
 This AI-assisted reconstruction uses the GR8E69 `BotMan.cpp` symbols,
-instructions and data. Seven verified functions add 3,176 linked bytes.
+instructions and data. Eight verified functions add 3,796 linked bytes.
 
 | Function | Address | Bytes |
 | --- | --- | ---: |
 | `DestroyBots` | `0x8009071c` | 152 |
 | `FixDuplicateNames` | `0x800908cc` | 604 |
 | `CreateBots` | `0x80090b28` | 292 |
+| `CBotMan::Init` | `0x80091130` | 620 |
 | `CBotMan::SetupMMG` | `0x8009140c` | 612 |
 | `CBotMan::SetupCampingPoints` | `0x8009168c` | 704 |
 | `CBotMan::InitBotAttributes` | `0x80092030` | 112 |
@@ -395,11 +399,95 @@ coordinate is nonzero, except in the state 2 and combat mode 4 combination.
 A player contributes only with a non-null AI object. An empty team yields
 the zero vector.
 
-The `ai_BotManInit` comparison recovers the eight-entry bot and gun clears,
-scene traversal, `Type11` assignment and collision table setup. The gun
-loop uses a different base address with compensating store displacements.
-This leaves six differing bytes in 620, with 99.600000% objdiff similarity
-and no linked credit. Run `python3 tools/comparisons.py` to reproduce it.
-`tests/test_scene_setup.py` checks creation, name suffixes, team averaging
-and camp selection against the original PowerPC routines with stubbed
-external calls. In-game multiplayer has not been tested.
+`CBotMan::Init` clears all eight bot and enemy slots, then the first and
+third words of each 80-byte gun record. It enrolls bots and players as enemies
+and assigns consecutive bot IDs. Static objects whose script class is
+`Type11` go to `SetupMMG`. The collision setup makes two lookups for every
+pair of seven player indices and leaves both diagonal entries unchanged.
+
+`tests/test_scene_setup.py` checks empty and populated scenes, gun assignment,
+collision pairs, creation, name suffixes, team averaging and camp selection
+against the original PowerPC routines with stubbed external calls.
+
+## Bot state dispatch and objectives
+
+These AI-assisted reconstructions match the pinned GR8E69 instructions,
+constants and mutable data with the ProDG 3.8.1 profile. The method names
+and addresses come from the original symbols. Field names are inferred.
+
+| Method on `CBotObject` | Address | Bytes |
+| --- | --- | ---: |
+| `StealthLook` | `0x80092868` | 448 |
+| `InitStates` | `0x80092a5c` | 552 |
+| `ChangeState` | `0x80092c84` | 504 |
+| `ProcessState` | `0x80092e7c` | 780 |
+| `BS_Goto` | `0x800932f0` | 1,052 |
+| `SetNewObjectivePos` | `0x8009586c` | 1,320 |
+| `CalcAStarPath` | `0x80095d94` | 548 |
+| `UpdateCoverMovement` | `0x80097680` | 640 |
+| `AssistTeammate` | `0x80098b98` | 564 |
+| `FollowTeammate` | `0x80098e24` | 652 |
+| `UpdateAI` | `0x8009a018` | 684 |
+| `InitAI` | `0x8009ba04` | 420 |
+
+`InitStates` stores eight member pointers at each of `+0x1610` (updates),
+`+0x1650` (entry) and `+0x1690` (exit). Only mounted gun and camping states
+use exit hooks. The compiler emits all 18 non-null pointer constants and
+the initial reason string in the 152-byte pool at `0x8029d7a0`. The original
+primary table at `0x802e40d0` begins with the `IDestructible` slots. Modeling
+that prefix preserves virtual and direct member-pointer calls without
+asserting the complete soldier inheritance layout.
+
+`ChangeState` advances the bot's three-line history, invokes the old exit
+hook before replacing the state at `+0x1b24`, calls the new entry hook and
+records the time at `+0x1cd4`. `ProcessState` can override the normal update
+for a forced target. It also replays saved paths using the two positions at
+`+0x1f10` and `+0x1f20` and indices at `+0x1f30` and `+0x1f34`. A replay
+leaves those saved inputs intact.
+
+`SetNewObjectivePos` tries team assistance, supplies, following, camping,
+mounted guns and finally a player start. `CalcAStarPath` stores the requested
+point, then copies the pathfinder's projected destination back to the bot.
+The two adjacent functions reproduce one 48-byte constant pool at
+`0x8029daf0`, including the aligned integer-conversion constant. `BS_Goto`
+switches to the camping or gun handler on arrival and suppresses ordinary
+combat transitions during replay.
+
+`AssistTeammate` searches for an ally with a recently seen enemy and selects
+a cover position. `FollowTeammate` excludes nearby allies within three units
+in the horizontal plane and avoids following other followers. Cover movement
+selects between the two inner positions and checks edge endpoints. During
+path travel `StealthLook` normalizes a horizontal movement vector and uses
+the direction returned by `StealthLook2` to set a look target.
+
+`InitAI` installs the soldier doodad and spline storage, selects the configured
+or default weapons, initializes four weapon records, then sets up the states
+and clears the event flags. `UpdateAI` runs the soldier update every frame.
+When the low bits of the bot ID and logical frame number differ, it processes
+enemy information with twice the frame interval, selects a weapon, checks
+grenades, advances the state and handles firing. Movement, mounted gun timing
+and event clearing run on both frame parities.
+
+Three further bot functions remain guarded comparisons. Their native data
+matches the original and each generated function has the target size. Run
+`python3 tools/comparisons.py` to reproduce these measurements.
+
+| Method | Address | Bytes | Differing bytes | Objdiff |
+| --- | --- | ---: | ---: | ---: |
+| `Init` | `0x8009b960` | 164 | 14 | 89.95122% |
+| `PathUpdate` | `0x8009d230` | 1,192 | 30 | 98.48322% |
+| `CoverPointHasVisibility` | `0x8009e3ec` | 376 | 107 | 83.52128% |
+
+`Init` installs an animated volume with radius 1.2 and center height 0.9.
+The owner and temporary stores are reordered. `PathUpdate` handles repeated
+below-mesh checks, stall recovery and jump links. Its jump block addresses
+the pending counter relative to the pathfinding module instead of the AI
+object. `CoverPointHasVisibility` rotates the horizontal offset between cover
+positions 2 and 3 by a quarter turn and raises both sight-line endpoints by
+one unit. Vector construction, store ordering and register allocation differ.
+
+[`test_bot_states.py`](../tests/test_bot_states.py) compares isolated original
+and source-built PowerPC execution for every method listed above. It checks
+table contents, callback order, history wrapping, movement, replay, objective
+selection and team filtering with external calls stubbed. In-game multiplayer
+has not been tested.

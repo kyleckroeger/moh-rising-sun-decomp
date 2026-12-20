@@ -2,7 +2,6 @@
 #include "AnimShape.h"
 template <class T> T MathFunClamp(T, T, T);
 
-#ifdef DECOMP_COMPARE
 void AnimShape::AdvanceFrames(float amount) {
     float value = frame;
     switch ((signed char)state) {
@@ -55,6 +54,7 @@ void AnimShape::AdvanceFrames(float amount) {
                 state = StateP;
             }
             break;
+        case StateDefault:
         default:
             value = MathFunClamp(value, 0.0f, (float)frameCount - 1.0f);
             break;
@@ -64,4 +64,3 @@ void AnimShape::AdvanceFrames(float amount) {
         Decompress((int)value);
     frame = value;
 }
-#endif

@@ -79,6 +79,58 @@ class SceneSetup(unittest.TestCase):
         for light, prop, found in [(False, 9, 0), (True, 2, 0), (True, 9, 1)]:
             self.check('lighting_LightVisitor', run)
 
+    def test_bot_init(self):
+        def run(r):
+            table = BUFFER + 4096
+            r.u.mem_write(OBJ, b'\xa5' * 0x1a40)
+            r.wr(addr('g_scene'), OTHER if populated else 0)
+            for node, following in ((OTHER, RECORD), (RECORD, DATA), (DATA, 0)):
+                r.wr(node, VT)
+                r.wr(node + 28, following)
+            r.wr(OTHER + 0x1a18, 99)
+            r.slot(VT, 480, lambda: OTHER if r.rr(3) == OTHER else 0)
+            r.slot(VT, 368, lambda: RECORD if r.rr(3) == RECORD else 0)
+            r.slot(VT, 512, lambda: r.rr(3) + 512)
+            r.slot(VT, 288, lambda: DATA if r.rr(3) == DATA else 0)
+            r.slot(VT, 248, lambda: BUFFER)
+            r.wr(BUFFER, BUFFER + 32)
+            r.cstring(BUFFER + 40, script)
+            r.string_stubs()
+            r.at('SetupMMG__7CBotManiP13CStaticObjectP8BSObject',
+                 lambda: r.tracecall('gun', r.rr(4), r.rr(5), r.rr(6)))
+            r.at('InitBotAttributes__7CBotMan', lambda: r.tracecall('attributes'))
+
+            def entry():
+                r.tracecall('collision', r.rr(3), r.rr(4))
+                return table + 64 * r.rr(3) + r.rr(4)
+
+            r.at('CollisionTableEntry__F7EClsnIdT0', entry)
+            r.call('Init__7CBotMan', OBJ)
+            enemies = [OTHER + 512, RECORD + 512] if populated else []
+            for i in range(8):
+                self.assertEqual(r.rd(OBJ + 4 * i), enemies[i] if i < len(enemies) else 0)
+                self.assertEqual(r.rd(OBJ + 64 + 4 * i), OTHER if populated and i == 0 else 0)
+                slot = OBJ + 96 + 80 * i
+                self.assertEqual([r.rd(slot + n) for n in (0, 4, 8)], [0, 0xa5a5a5a5, 0])
+            gun = populated and script == 'Type11'
+            if gun:
+                self.assertIn(('gun', 0, DATA, BUFFER), r.trace)
+            self.assertEqual(r.rd(OTHER + 0x1a18), 0 if populated else 99)
+            self.assertEqual(r.rd(OBJ + 0x18f0), int(gun))
+            self.assertEqual(r.rd(OBJ + 0x18f4), len(enemies))
+            self.assertEqual(r.rd(OBJ + 0x1a2c), 0)
+            self.assertEqual(r.trace[-1], ('attributes',))
+            self.assertEqual(sum(t[0] == 'collision' for t in r.trace), 98)
+            for i in range(7):
+                for j in range(7):
+                    pair = table + 64 * (31 + 2 * i) + 31 + 2 * j
+                    self.assertEqual(memory(r, pair, 2), bytes(2) if i == j else bytes((1, 2)))
+            return r.trace, memory(r, OBJ, 0x1a40), memory(r, table, 4096)
+
+        for populated, script in ((False, ''), (True, 'Type11'), (True, 'Other')):
+            with self.subTest(populated=populated, script=script):
+                self.check('ai_BotManInit', run)
+
     def test_team_centre(self):
         def run(r):
             r.wr(addr('g_NumBotsCreated'), 1)

@@ -20,13 +20,19 @@
     {
       "name": ".text",
       "address": "0x8020d7c4",
-      "size": 8
+      "size": 16
     }
   ],
   "functions": [
     {
       "name": "MEM_size",
       "address": "0x8020d7c4",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "MEM_name",
+      "address": "0x8020d7cc",
       "size": 8,
       "binding": 1
     }

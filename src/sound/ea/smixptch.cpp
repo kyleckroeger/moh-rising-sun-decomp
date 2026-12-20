@@ -4,18 +4,9 @@
 // mangled symbols.
 #include "SoundMixerView.h"
 #include "SoundGlobals.h"
-
-struct RSFSTATE {
-    int field0;
-    int field4;
-    char field8[16];
-    short field18;
-    char field1a;
-};
+#include "SoundResampler.h"
 
 void* SNDMEMI_allocz(int);
-void SFILTER_rsfinit(RSFSTATE*, int, int);
-void SFILTER_rsfsetpitch(RSFSTATE*, int);
 extern "C" void SFILTER_add(void*, void*);
 
 extern "C" void MIX_setpitch(int channel, int pitch) {
@@ -28,9 +19,9 @@ extern "C" void MIX_setpitch(int channel, int pitch) {
         *(RSFSTATE**)(entry + 80) = (RSFSTATE*)SNDMEMI_allocz(60);
         if (sndmix.quality >= 50)
             highquality = 1;
-        (*(RSFSTATE**)(entry + 80))->field4 = 0;
-        (*(RSFSTATE**)(entry + 80))->field18 = 160;
-        (*(RSFSTATE**)(entry + 80))->field1a = 0;
+        (*(RSFSTATE**)(entry + 80))->restore = 0;
+        (*(RSFSTATE**)(entry + 80))->priority = 160;
+        (*(RSFSTATE**)(entry + 80))->port = 0;
         SFILTER_rsfinit(*(RSFSTATE**)(entry + 80), sndgs.voicequality, highquality);
         SFILTER_add(entry + 64, *(RSFSTATE**)(entry + 80));
     }

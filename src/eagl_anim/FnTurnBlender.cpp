@@ -1,5 +1,6 @@
 // AI-assisted reconstruction/adaptation; see docs/Animation.md and NOTICE.
 #pragma implementation "FnTurnBlender.h"
+#include "EAGLAnim/BlenderMath.h"
 #include "EAGLAnim/FnTurnBlender.h"
 #include "EAGLAnim/ScratchBuffer.h"
 #include "EAGLAnim/RawPoseMath.h"
@@ -14,12 +15,6 @@ static inline void Rotate(COORD4 &out, const COORD4 &v, const COORD4 &q) {
     out.y = v.x * (xy + wz) + v.y * (1.0f - (xx + zz)) + v.z * (yz - wx);
     out.z = v.x * (xz - wy) + v.y * (yz + wx) + v.z * (1.0f - (xx + yy));
     out.w = 1.0f;
-}
-static inline void MultiplyQ(const float *a, const float *b, float *r) {
-    r[0] = a[0] * b[3] - a[1] * b[2] + a[2] * b[1] + a[3] * b[0];
-    r[1] = a[0] * b[2] + a[1] * b[3] - a[2] * b[0] + a[3] * b[1];
-    r[2] = -a[0] * b[1] + a[1] * b[0] + a[2] * b[3] + a[3] * b[2];
-    r[3] = -a[0] * b[0] - a[1] * b[1] - a[2] * b[2] + a[3] * b[3];
 }
 
 bool FnTurnBlender::EvalSQT(float time, float *pose, const BoneMask *) {

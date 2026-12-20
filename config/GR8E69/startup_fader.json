@@ -1,0 +1,56 @@
+{
+  "id": "startup_fader",
+  "source": "src/startup/startup_fader.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80068ac4",
+      "size": 156
+    },
+    {
+      "name": ".ctors",
+      "address": "0x802959d0",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x80068ac4",
+      "size": 112,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.__6CFader",
+      "address": "0x80068b34",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "_6CFader.GREY": "0x802fb208",
+    "_6CFader.BLACK": "0x802fb200",
+    "_6CFader.WHITE": "0x802fb204"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "fader.cpp",
+  "original_file_index": 471
+}
