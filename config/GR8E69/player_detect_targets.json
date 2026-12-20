@@ -1,0 +1,70 @@
+{
+  "id": "player_detect_targets",
+  "source": "src/player/PlayerDetectTargets.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800b9404",
+      "size": 2296
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029f4fc",
+      "size": 28
+    }
+  ],
+  "functions": [
+    {
+      "name": "DetectTargets__Q213CPlayerObject10TargetFindR7CMatrix",
+      "address": "0x800b9404",
+      "size": 2296,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "g_CameraOffset": "0x80306b80",
+    "BuildTrans__7CMatrixRC8CVector3": "0x8007ade8",
+    "_7CMatrix.s_TempMat": "0x802fbf00",
+    "SetPos__7CMatrixRC8CVector3": "0x8007ae7c",
+    "BuildRot__7CMatrixRC8CVector3f": "0x8007ab7c",
+    "__as__7CMatrixRC7CMatrix": "0x8007aa38",
+    "Multiply__7CMatrixRC7CMatrixT1": "0x802794b8",
+    "sqrtf": "0x80270538",
+    "g_NumBotsCreated": "0x802c21d0",
+    "g_NumPlayers": "0x802c1b3c",
+    "Set__6CLine3RC8CVector3T1": "0x80281690",
+    "g_BotMan": "0x803032f0",
+    "GetHealth__10CBotObject": "0x80099248",
+    "GetProjection__C6CLine3RC8CVector3R8CVector3Rf": "0x8007c510",
+    "AddTarget__Q213CPlayerObject10TargetFindP10ISceneNodeR8CVector3fUc": "0x800b9d74",
+    "g_scene": "0x803e6d90",
+    "GetPlayer__C6CScenei": "0x8014ac08",
+    "sort__H1ZP10TargetInfo_4_STLX01X01_v": "0x8028341c",
+    "__10CCollision": "0x80133bd4",
+    "_._10CCollision": "0x80133d10",
+    "ClearTargets__Q213CPlayerObject10TargetFind": "0x800b9ff0"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "player.cpp",
+  "original_file_index": 835,
+  "local_externals": [
+    "g_CameraOffset"
+  ]
+}

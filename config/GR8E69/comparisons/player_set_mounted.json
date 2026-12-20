@@ -90,5 +90,5 @@
   ],
   "context_units": [],
   "evidence": "docs/research/frontline-player.md",
-  "profile_from": "ai_SetupMMG.json"
+  "profile_from": "player_mounted_gun.json"
 }

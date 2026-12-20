@@ -1,0 +1,55 @@
+{
+  "id": "player_sound_alias",
+  "source": "src/player/PlayerSoundAlias.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/stlport-runtime",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800b240c",
+      "size": 324
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029f140",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "PlaySoundAlias__FP10ISceneNodeUi",
+      "address": "0x800b240c",
+      "size": 324,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "_vt.10SoundEvent": "0x802e4ce8",
+    "_vt.15SoundAliasEvent": "0x802ead68",
+    "_vt.21SceneNodeSoundEmitter": "0x802eadf0",
+    "_vt.9IObserver": "0x802e9aa0",
+    "_vt.t7WeakPtr2Z10ISceneNodei8": "0x802e48b0",
+    "_vt.12SoundEmitter": "0x802e4ca0",
+    "SetSceneNode__21SceneNodeSoundEmitterP10ISceneNode": "0x80167b90",
+    "SendEvent__15SoundAliasEvent": "0x801679b0",
+    "_._9IObserver": "0x8014ad64"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "player.cpp",
+  "original_file_index": 835
+}

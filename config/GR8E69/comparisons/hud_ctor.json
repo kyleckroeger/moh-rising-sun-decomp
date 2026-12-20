@@ -1,0 +1,40 @@
+{
+  "id": "compare_hud_ctor",
+  "source": "src/ui/hud_ctor.cpp",
+  "original_file": "HeadsUpDisplay.cpp",
+  "original_file_index": 1509,
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "functions": [
+    {
+      "name": "__15CHeadsUpDisplay",
+      "address": "0x80172440",
+      "size": 184,
+      "binding": 1
+    }
+  ],
+  "undefined_in_discarded_code": [],
+  "discarded_functions": [],
+  "externals": {
+    "_15CHeadsUpDisplay.bulletText": "0x802c5320",
+    "_15CHeadsUpDisplay.bulletTextCount": "0x802c5324"
+  },
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80172440",
+      "size": 184
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802ac8bc",
+      "size": 16
+    }
+  ],
+  "profile_from": "hud_hit.json",
+  "comparison_functions": [
+    "__15CHeadsUpDisplay"
+  ],
+  "context_units": [],
+  "evidence": "docs/research/hud-drawing.md"
+}

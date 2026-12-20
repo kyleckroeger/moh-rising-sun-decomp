@@ -87,9 +87,9 @@ untested.
 ## Follow-up for BeginUpdate
 
 `CPlayerObject::BeginUpdate` at `0x800ad7d0` spans 12,736 bytes, ending
-immediately before `AttemptUpdateFacing`. The following offsets are relative
-to that entry. This is a map for a future reconstruction. The current batch
-does not register a comparison for this routine.
+at `0x800b098f`. The following offsets are relative
+to that entry. The [follow-up comparison](player-begin-update.md) covers the
+whole routine.
 
 | Offset | Rising Sun behavior |
 | --- | --- |
@@ -105,13 +105,8 @@ does not register a comparison for this routine.
 | `+0x263c` | Transform motion, check the death sequence, then process shooting, activation messages and binocular cleanup. |
 | `+0x2c9c` | Speed events precede the weapon update and camera vectors. The trigger at `+0x1090` uses the offset at `+0x1098` and angle at `+0x1094` to test for event 265. The tail calls `PlaySounds` before testing control 113 for `DisplayHint`. |
 
-Two gaps prevent using the Frontline body directly. The transition between
-the two mounted rotation paths needs a verified account of how the
-hierarchy's virtual transform accessors and `DoBeginUpdate` affect the
-next matrix read. Also, the player dispatch at `+0x2638` through the
-vtable entry at `+0x22c` occurs immediately before motion is transformed.
-Its side effects need to be established before reusing the movement
-calculation. A future comparison should also check the literal pool
-alignment. Seven single-precision values starting at `0x8029f03c` lead
-directly into the aligned conversion double at `0x8029f058`, a relative
-offset of 28 bytes.
+The [frame setup reconstruction](player-begin-update.md) follows both
+mounted rotation paths and identifies the virtual call at `+0x2638` as
+`Halt`. The comparison uses two preceding, already verified functions as
+context for the conversion double at `0x8029f058`. Their bytes retain
+their existing credit.

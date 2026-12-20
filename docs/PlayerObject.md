@@ -10,6 +10,10 @@ bounds `+0x1e0`, velocity `+0x230`, force `+0x250`, position `+0x260`, yaw `+0x2
 pitch `+0x278`, collision id `+0xfc0`. `ApplyForceTo` scales the force by `1/512`
 and sets bit 18 of the flag word at `+0xd44`.
 
+See [player lifetime and pickups](research/player-lifecycle.md) for construction,
+destruction, initialization and mounted drawing. The [frame setup comparison](research/player-begin-update.md)
+covers `BeginUpdate`, including movement, mounted weapons and activation.
+
 ## Code-generation notes
 
 - `CVector3::Zero` is the chained `x = y = z = 0.0f`, which gives the original store
@@ -33,8 +37,9 @@ those units add `include/stlport-runtime` and `include/stlport-containers`.
 `GetCurrentWeapon` selects `mountedWeapon` at `+0xe98` while bit 15 of `+0xd44` is set,
 otherwise the wielded weapon object's `CWeapon`. `SetZoom` clamps to 5..35 and passes the
 result to `TransitionFOV` with rate 2100; a mounted gun's flag and zoom value lower the
-limit. `CPlayerObject::TargetFind` at `+0x1ca0` has an inline disable, whose name is
-descriptive. `CAnimatedPlayer` is a separate member-only view; `Draw` skips the owning
+limit. The member called `targetFind` in the original scoped view models the
+observer prefix of `AimAdjust` at `+0x1ca0`. The [multiplayer target finder](research/player-detect-targets.md)
+starts at `+0x1d30`. `CAnimatedPlayer` is a separate member-only view; `Draw` skips the owning
 player's view by comparing the word at the player's `+0x10d8`.
 
 `CAnimatedPlayer::BeginUpdate` records the previous position, yaw, root-joint rotation and
@@ -103,9 +108,9 @@ ammunition and selectability and the thrown weapon's ammunition to and from the 
 parameter without normalizing it. `AddPlayerWeapon` allocates a weapon object once per CRC,
 gives it the box volumes at `+0xe0` and `+0x130` and inserts it into the ring at `weaponList`
 in ascending `weaponType`. `CCameraShake::Update` ramps toward the target and restarts with the
-fade time when the duration passes. `CCameraShake::SetShake` (four arguments) and
-`HitPickup` have matching code but stay context: each `.rodata` holds a double literal, and the
-assembler's 8-byte padding of that section cannot verify without neighbouring functions' literals.
+fade time when the duration passes. Both overloads of `SetShake` now link in the
+[shared camera shake unit](CameraShake.md). [HitPickup](research/player-lifecycle.md)
+links independently by placing its minimum-health constant in a separate section.
 
 ## Look-at trigger and aim adjustment
 

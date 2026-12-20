@@ -261,7 +261,7 @@ class CPlayerObject {
     static void *operator new(unsigned int);
     static void operator delete(void *);
     void SetPlayersMountedMGPositions(CMatrix *);
-    // Member-only view of the target search at +0x1ca0; the class name is original,
+    // Member-only view of the target search at +0x1d30; the class name is original,
     // member names and the inline's name are descriptive.
     class TargetFind {
       public:
@@ -456,7 +456,7 @@ class CPlayerObject {
     float fovTarget;         // +0xe38; set by TransitionFOV.
     float fovRate;           // +0xe3c
     int fovMode;             // +0xe40
-    unsigned char unknown_e44[0xe48 - 0xe44];
+    CSprite *flashSprite;    // +0xe44; MuzzleFlash.gsh, allocated by Init.
     CSprite *binocularOverlay; // +0xe48; set by BIFunc_UseBinoculars.
     float recoilYaw;         // +0xe4c; accumulated by FireMyWeapon.
     float recoilPitch;       // +0xe50
@@ -491,9 +491,10 @@ class CPlayerObject {
     unsigned char unknown_fcc[0xfe0 - 0xfcc];
     CVector3 mmgMuzzleScale, mmgDirection; // +0xfe0, +0xff0
     int field_1000;          // +0x1000
-    unsigned char unknown_1004[0x1010 - 0x1004];
+    CSprite *mountedCrosshair; // +0x1004; points at shared sprite storage.
+    unsigned char unknown_1008[0x1010 - 0x1008];
     CMatrix mmgShellOffset; // +0x1010
-    unsigned char unknown_1050[0x1090 - 0x1050];
+    CMatrix viewProjection; // +0x1050; saved for the owning multiplayer view.
     BSObject *lookatTrigger; // +0x1090; set by HandleLookatTrigger, as the next two.
     float lookatAngle;       // +0x1094; radians, from the trigger's degrees.
     float lookatValue;       // +0x1098
@@ -546,7 +547,7 @@ class CPlayerObject {
     };
     float deathPitch;        // +0x1c90
     unsigned char unknown_1c94[0x1ca0 - 0x1c94];
-    TargetFind targetFind;   // +0x1ca0
+    TargetFind targetFind;   // +0x1ca0; shared observer prefix used here for AimAdjust.
     LookAtTarget lookAt; // +0x1cf0
     void GetTMLocalToWorld(CMatrix &) const;
     int GetLocalBoundingVolume(ISceneNode::EVolumeType) const;
@@ -597,6 +598,8 @@ class CPlayerObject {
     void UpdateHeight(float);
     void StartPlayerCrouched();
     void PlaySounds(bool, bool, float, float);
+    void BeginUpdate(float);
+    void Draw(CDrawContext &);
     void AttemptUpdateFacing(float);
     void AttemptUpdate(float);
     void PeekUp(float);

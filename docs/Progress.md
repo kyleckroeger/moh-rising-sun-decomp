@@ -165,8 +165,16 @@ This does not rewrite native symbols or waive original ownership checks.
 
 Data/BSS mismatches, unknown dependencies or unplaced output require further
 reconstruction or a separately reviewed tooling extension. They cannot be waived
-as partial matches. Comparison units cannot overlap each other or borrow another
-unit's storage outside their explicit context inventory.
+as partial matches. Comparison units cannot share code with each other.
+
+For a complete read-only pool emitted by two comparison fragments of the same
+original file, one manifest can declare `"shared_rodata": {".rodata.hand":
+"compare_player_set_mounted"}`. The owner comparison must independently emit
+the identical named section, address and size, with the same file record,
+category and compiler profile. Both native outputs must match the entire
+original pool. This exception gives no code credit and cannot be used for
+writable data, subsets, chains of owners or undeclared overlaps. Overlap with
+linked units still requires explicit exact context.
 
 Objdiff 3.8.3 computes instruction similarity. It does not accept this executable's
 full symbol metadata or native linked addresses directly. The tool therefore

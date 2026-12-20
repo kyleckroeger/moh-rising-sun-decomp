@@ -1,0 +1,49 @@
+{
+  "id": "handler_mp_game_options_dtor",
+  "source": "src/frontend/handlers/HandlerMPGameOptionsDtor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": true,
+  "linkonce_destructor": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8028deb4",
+      "size": 32
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.20HandlerMPGameOptions",
+      "address": "0x802eb2f8",
+      "size": 56,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._20HandlerMPGameOptions",
+      "address": "0x8028deb4",
+      "size": 32,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "HandleTick__14PackageHandler": "0x80189078",
+    "HandleSoundEvent__14PackageHandlerUiP8FEObject": "0x801870ac",
+    "Init__20HandlerMPGameOptionsPCc": "0x8018bb04",
+    "HandleEvent__20HandlerMPGameOptionsUiP8FEObjectUl": "0x8018c054",
+    "_._14PackageHandler": "0x80187050"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

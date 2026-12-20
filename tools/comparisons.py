@@ -56,12 +56,38 @@ def overlaps(a, b):
     return a[0] < b[1] and b[0] < a[1]
 
 
+def comparison_pool_owners(units):
+    """Identify explicitly shared, independently emitted read-only sections."""
+    from project_build import validate_shared_rodata
+
+    by_id = {u["id"]: u for u in units}
+    owners = {}
+    for unit in units:
+        shared = unit.get("shared_rodata", {})
+        if not isinstance(shared, dict):
+            raise ValueError("Invalid shared comparison pool inventory")
+        for name, owner_id in shared.items():
+            sections = [s for s in unit["sections"] if s["name"] == name]
+            if len(sections) != 1:
+                raise ValueError("Missing or duplicate shared comparison pool")
+            section = sections[0]
+            # Use the linked build's file, profile and complete pool checks. Both
+            # comparisons still build, retain and verify their own native bytes.
+            validate_shared_rodata(unit, dict(section, shared_from=owner_id), by_id)
+            owner = by_id[owner_id]
+            if (section not in owner["sections"] or name in owner.get("shared_rodata", {})):
+                raise ValueError("Shared comparison pool needs an independent identical owner")
+            owners[unit["id"], name] = owner_id
+    return owners
+
+
 def validate_inventory(units, accepted):
     """Allow explicit exact context, never duplicate measured coverage."""
     accepted_by_id = {u["id"]: u for u in accepted}
     seen = []
     if len({u["id"] for u in units}) != len(units) or any(u["id"] in accepted_by_id for u in units):
         raise ValueError("Duplicate comparison identifier")
+    pools = comparison_pool_owners(units)
     for unit in units:
         if unit["category"] not in ("reconstructed_game", "restored_library"):
             raise ValueError("Unknown comparison category")
@@ -95,8 +121,14 @@ def validate_inventory(units, accepted):
                     raise ValueError("Comparison storage overlaps undeclared context")
         # Different comparisons must not silently share any native storage.
         for other in units[:units.index(unit)]:
-            if any(overlaps(interval(s), interval(t)) for s in unit["sections"] for t in other["sections"]):
-                raise ValueError("Comparison units overlap")
+            for s in unit["sections"]:
+                for t in other["sections"]:
+                    if not overlaps(interval(s), interval(t)):
+                        continue
+                    owner = pools.get((unit["id"], s["name"]), unit["id"])
+                    other_owner = pools.get((other["id"], t["name"]), other["id"])
+                    if s != t or owner != other_owner:
+                        raise ValueError("Comparison units overlap")
     return sorted(seen)
 
 

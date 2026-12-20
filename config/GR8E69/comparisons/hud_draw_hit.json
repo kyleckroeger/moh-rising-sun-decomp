@@ -1,0 +1,50 @@
+{
+  "id": "compare_hud_draw_hit",
+  "source": "src/ui/hud_draw_hit.cpp",
+  "original_file": "HeadsUpDisplay.cpp",
+  "original_file_index": 1509,
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "functions": [
+    {
+      "name": "DrawHitStatus__15CHeadsUpDisplay",
+      "address": "0x80176358",
+      "size": 496,
+      "binding": 1
+    }
+  ],
+  "undefined_in_discarded_code": [],
+  "discarded_functions": [],
+  "local_externals": [
+    "HitSpriteVerts",
+    "TempVerts"
+  ],
+  "externals": {
+    "DrawPoly__7CSpriteP15_spritepolyvertiQ27CSprite13EPolyPrimType": "0x8005de08",
+    "GetCompassPosition__15CHeadsUpDisplayRfT1f": "0x80175830",
+    "HitSpriteVerts": "0x802c582c",
+    "TempVerts": "0x803e7c68",
+    "_15CHeadsUpDisplay.hitMeterSprite": "0x802c5308",
+    "_7CScreen.m_sHeightScale": "0x80452580",
+    "_7CScreen.m_sWidthScale": "0x8045257c",
+    "g_bInMultiplayerMode": "0x802c1b30"
+  },
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80176358",
+      "size": 496
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802acdb0",
+      "size": 20
+    }
+  ],
+  "profile_from": "hud_hit.json",
+  "comparison_functions": [
+    "DrawHitStatus__15CHeadsUpDisplay"
+  ],
+  "context_units": [],
+  "evidence": "docs/research/hud-drawing.md"
+}

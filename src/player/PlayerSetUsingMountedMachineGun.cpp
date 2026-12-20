@@ -4,7 +4,7 @@
 #include "Camera.h"
 #include "MatrixProduct.h"
 #include "ScriptRuntime.h"
-#include "mg_entries.h"
+#include "../../src/triggers/mg_entries.h"
 #include "MathFun.h"
 #include "StringCRC.h"
 

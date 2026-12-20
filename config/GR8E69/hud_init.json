@@ -1,0 +1,92 @@
+{
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-ffast-math"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "id": "hud_init",
+  "source": "src/ui/hud_init.cpp",
+  "original_file": "HeadsUpDisplay.cpp",
+  "original_file_index": 1509,
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "functions": [
+    {
+      "name": "Init__15CHeadsUpDisplay",
+      "address": "0x801727bc",
+      "size": 1528,
+      "binding": 1
+    }
+  ],
+  "undefined_in_discarded_code": [],
+  "discarded_functions": [],
+  "local_externals": [
+    "bReady",
+    "timestampFont"
+  ],
+  "externals": {
+    "DWI_alloc": "0x801a8670",
+    "GetDepthBufferMax__C7CScreen": "0x8005bb5c",
+    "GetProfileIndexFromPlayerID__13CGameSettingsi": "0x801718e4",
+    "InitTimeStampStuff__Fv": "0x80177544",
+    "ResetTimeStampStuff__Fv": "0x801775b4",
+    "SetAmmoState__15CHeadsUpDisplay14InterfaceState": "0x80176c80",
+    "SetColor__5CFontG6CColor": "0x800674f8",
+    "SetCompassState__15CHeadsUpDisplay14InterfaceState": "0x80176c58",
+    "SetDepth__5CFontUi": "0x80067560",
+    "SetScale__5CFontff": "0x80067590",
+    "TLT_FindNextResourceByType__F13TLTResourceIDP24LevelFileContentsStruct_": "0x801a9690",
+    "TLT_LoadFileFromLevelBigFile__FPCcPi": "0x801a9634",
+    "_15CHeadsUpDisplay.blackSprite": "0x802c530c",
+    "_15CHeadsUpDisplay.bulletText": "0x802c5320",
+    "_15CHeadsUpDisplay.circleSprite": "0x802c531c",
+    "_15CHeadsUpDisplay.compassEdgeSprite": "0x802c5304",
+    "_15CHeadsUpDisplay.compassSprite": "0x802c52fc",
+    "_15CHeadsUpDisplay.dotSprite": "0x802c5310",
+    "_15CHeadsUpDisplay.greySprite": "0x802c5314",
+    "_15CHeadsUpDisplay.healthSprite": "0x802c52f8",
+    "_15CHeadsUpDisplay.hitMeterSprite": "0x802c5308",
+    "_15CHeadsUpDisplay.starSprite": "0x802c5318",
+    "_7CScreen.m_sHeightScale": "0x80452580",
+    "_7CScreen.m_sWidthScale": "0x8045257c",
+    "_7CScreen.m_spScreen": "0x802c1b7c",
+    "__5CFontPc": "0x80066e14",
+    "__7CSpritePCcQ27CSprite15ESpriteLoadType": "0x8005d140",
+    "bReady": "0x802c5950",
+    "g_GameSettings": "0x802f80c8",
+    "g_NumPlayers": "0x802c1b3c",
+    "g_bCoopMultiplayer": "0x802c1b2c",
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "g_pAlliedIcon": "0x802c52e8",
+    "g_pJapaneseIcon": "0x802c52ec",
+    "g_pSmallAlliedIcon": "0x802c52f0",
+    "g_pSmallJapaneseIcon": "0x802c52f4",
+    "timestampFont": "0x802c5330"
+  },
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801727bc",
+      "size": 1528
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802ac8cc",
+      "size": 848
+    },
+    {
+      "name": ".rodata.hud_paths",
+      "address": "0x802ac848",
+      "size": 116,
+      "target_name": ".rodata"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "handler_main_menu_dtor",
+  "source": "src/frontend/handlers/HandlerMainMenuDtor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": true,
+  "linkonce_destructor": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8028e0ac",
+      "size": 32
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.15HandlerMainMenu",
+      "address": "0x802eb638",
+      "size": 56,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._15HandlerMainMenu",
+      "address": "0x8028e0ac",
+      "size": 32,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "Init__14PackageHandlerPCc": "0x80187084",
+    "HandleTick__14PackageHandler": "0x80189078",
+    "HandleSoundEvent__14PackageHandlerUiP8FEObject": "0x801870ac",
+    "HandleEvent__15HandlerMainMenuUiP8FEObjectUl": "0x801938a4",
+    "_._14PackageHandler": "0x80187050"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

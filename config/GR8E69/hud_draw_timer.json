@@ -1,0 +1,72 @@
+{
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-ffast-math"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "id": "hud_draw_timer",
+  "source": "src/ui/hud_draw_timer.cpp",
+  "original_file": "HeadsUpDisplay.cpp",
+  "original_file_index": 1509,
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "functions": [
+    {
+      "name": "DrawTimeRemaining__15CHeadsUpDisplay",
+      "address": "0x80176c94",
+      "size": 540,
+      "binding": 1
+    }
+  ],
+  "undefined_in_discarded_code": [],
+  "discarded_functions": [],
+  "externals": {
+    "DrawText__5CFontffPCc": "0x80067338",
+    "GetColor__5CFont": "0x80067508",
+    "GetCompassPosition__15CHeadsUpDisplayRfT1f": "0x80175830",
+    "GetRenderedSize__5CFontPCcRfT2": "0x800675b4",
+    "GetScale__5CFontRfT1": "0x80067574",
+    "SetColor__5CFontG6CColor": "0x800674f8",
+    "SetScale__5CFontff": "0x80067590",
+    "_15CHeadsUpDisplay.bulletText": "0x802c5320",
+    "_7CScreen.m_2dYDisp": "0x802c1b9c",
+    "_7CScreen.m_2dYScale": "0x802c1b94",
+    "_7CScreen.m_sHeight": "0x80452578",
+    "floorf": "0x80270940",
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "g_viewport": "0x803e71c0",
+    "sprintf": "0x80263a3c"
+  },
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80176c94",
+      "size": 540
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802ace58",
+      "size": 24
+    },
+    {
+      "name": ".rodata.timer_text",
+      "address": "0x802ace44",
+      "size": 20,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.timer_margin",
+      "address": "0x802ace70",
+      "size": 4,
+      "target_name": ".rodata"
+    }
+  ]
+}
