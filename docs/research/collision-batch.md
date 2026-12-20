@@ -101,7 +101,12 @@ discarded.
 
 ## Measurements
 
-These are whole-function objdiff measurements, including every native instruction.
+The later GR8E69 visibility work promoted `box_visibility` at 0x8013ca78.
+Reading the plane array before clearing clip flags and accumulating each dot
+product in three steps matches all 328 bytes and the complete literal pool.
+The particle system's six-plane test uses the same inline helper.
+
+These historical whole-function objdiff measurements include every native instruction.
 A score does not waive code-size, address, data or behavioral differences.
 
 | Partial unit | Original address | Target bytes | Native bytes | Objdiff % |

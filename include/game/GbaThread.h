@@ -49,25 +49,27 @@ struct GbaThreadParam {
     GbaThreadCallback callback; // +0x024
     SGbaContext context;        // +0x028
     u32 lastSession;            // +0x048
-    unsigned char *callbackArg; // +0x04c
-    long unknown_50;            // +0x050
-    int unknown_54;             // +0x054
-    u8 unknown_58[0x5c - 0x58];
-    int fileLength;             // +0x05c; cleared when the cartridge reports the boot code.
-    u8 unknown_60[4];
+    unsigned char *program;     // +0x04c
+    long programSize;           // +0x050
+    int deviceType;             // +0x054
+    unsigned long probe;
+    int versionPending;         // +0x05c, cleared for the matching version word.
+    u8 response[4];
     int initialCode;            // +0x064; the word the cartridge sent.
     u8 data[512];               // +0x068; copied from the shared buffer.
-    u8 unknown_268[0x268 - 0x268];
     s8 chan;                    // +0x268
-    u8 unknown_269;
-    u8 unknown_26a;
+    u8 busy;
+    u8 cancel;
     u8 state;                   // +0x26b
     u8 status;                  // +0x26c
-    u8 unknown_26d[2];
+    u8 unknown_26d;
+    u8 sent;
     u8 initialCodeRead;         // +0x26f
     u8 linked;                  // +0x270
     u8 unknown_271[3];
 };
+typedef char GbaContextSize[sizeof(SGbaContext) == 32 ? 1 : -1];
+typedef char GbaThreadSize[sizeof(GbaThreadParam) == 628 ? 1 : -1];
 extern long HostID;
 extern GbaThreadParam Param[4];
 extern SGbaContext GbaContext[4];

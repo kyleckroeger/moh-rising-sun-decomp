@@ -1,7 +1,21 @@
 {
-  "id": "compare_particlesystem_visible",
+  "id": "particlesystem_visible",
   "source": "src/particles/particlesystem_visible.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -35,11 +49,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "particlesystem.cpp",
-  "original_file_index": 426,
-  "profile_from": "particlesystem_draw.json",
-  "evidence": "docs/research/particle-drawing.md",
-  "comparison_functions": [
-    "IsVisible__C15CParticleSystemR12CDrawContext"
-  ],
-  "context_units": []
+  "original_file_index": 426
 }

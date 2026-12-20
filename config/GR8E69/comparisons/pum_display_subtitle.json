@@ -1,0 +1,73 @@
+{
+  "id": "compare_pum_display_subtitle",
+  "source": "src/ui/pum_display_subtitle.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8017af0c",
+      "size": 2524
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802ad360",
+      "size": 96
+    },
+    {
+      "name": ".rodata.allocator",
+      "address": "0x802acfe4",
+      "size": 28,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.decimal",
+      "address": "0x802ad3c0",
+      "size": 4,
+      "target_name": ".rodata"
+    }
+  ],
+  "functions": [
+    {
+      "name": "DisplaySubtitle__FiG6CColor",
+      "address": "0x8017af0c",
+      "size": 2524,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GetString__17CUserMessageTablei": "0x8017bc10",
+    "memset": "0x80266778",
+    "sprintf": "0x80263a3c",
+    "DWI_allocalign": "0x801a8744",
+    "DWI_free": "0x801a8894",
+    "strpbrk": "0x80266ea0",
+    "isdigit": "0x802631d4",
+    "strchr": "0x80266918",
+    "strlen": "0x80266b70",
+    "strncpy": "0x80266dd4",
+    "g_GameSettings": "0x802f80c8",
+    "g_NumPlayers": "0x802c1b3c",
+    "g_pPopUpMessageHandler": "0x80326390",
+    "g_subtitle_queue_initialized": "0x802c59a0",
+    "g_subtitle_queue": "0x803e8138",
+    "MAX_SUBTITLE_LINES": "0x802c5994",
+    "strError.8180": "0x803e8038"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "pumhandler.cpp",
+  "original_file_index": 1539,
+  "local_externals": [
+    "MAX_SUBTITLE_LINES",
+    "strError.8180"
+  ],
+  "profile_from": "pum_startup.json",
+  "evidence": "docs/research/frontend-popup-display.md",
+  "comparison_functions": [
+    "DisplaySubtitle__FiG6CColor"
+  ],
+  "context_units": [
+    "pum_startup"
+  ]
+}

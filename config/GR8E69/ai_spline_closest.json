@@ -1,0 +1,47 @@
+{
+  "id": "ai_spline_closest",
+  "source": "src/ai/spline_closest.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800df4a4",
+      "size": 704
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a2e8c",
+      "size": 16
+    }
+  ],
+  "functions": [
+    {
+      "name": "GetClosestParameter__20CAISplinePathSegmentfRC8CVector3",
+      "address": "0x800df4a4",
+      "size": 704,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "Expand__20CAISplinePathSegmentfR8CVector3": "0x800df2c4",
+    "ExpandDerivative__20CAISplinePathSegmentfR8CVector3": "0x800df390",
+    "ExpandSecondDerivative__20CAISplinePathSegmentfR8CVector3": "0x800df430"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AISplinePath.cpp",
+  "original_file_index": 992
+}

@@ -8,6 +8,13 @@ static inline float CollisionDot(const CVector3 &a, const CVector3 &b) {
     float v = a.x * b.x + a.y * b.y;
     return v + a.z * b.z;
 }
+// Both six-plane visibility loops accumulate one component at a time.
+static inline float VisibilityDot(const CVector3 &a, const CVector3 &b) {
+    float d = a.x * b.x;
+    d += a.y * b.y;
+    d += a.z * b.z;
+    return d;
+}
 static inline void CollisionSub(CVector3 &r, const CVector3 &a, const CVector3 &b) {
     r.x = a.x - b.x;
     r.y = a.y - b.y;

@@ -39,6 +39,7 @@ public:
     void Init(void *mesh, bool load);
     void InitAnimatedTexturesOnly();
     static void RegisterAllTextures();
+    void SetAllShapesClamped();
     static bool m_shapesRegistered;
     static void *m_pSingleFrameTextures;
     void RebindAnimatedTextures();
@@ -80,6 +81,7 @@ public:
     int ticksPerFrame;   // +0x24
 };
 
+#ifndef STATIC_MESH_DECLARATIONS_ONLY
 // The original has both direct inlining and a standalone definition. Keep
 // this after CStaticAnimMesh, whose constructor calls the standalone body.
 #ifndef STATIC_MESH_DEFAULT_IMPLEMENTATION
@@ -87,4 +89,5 @@ inline
 #endif
 CStaticMesh::CStaticMesh()
     : mesh(0), lighting(1), fogging(1), animShapes(0), unknown10(-1), unknown14(-1) {}
+#endif
 #endif

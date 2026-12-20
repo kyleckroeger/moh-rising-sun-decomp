@@ -18,11 +18,22 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x8019d38c",
-      "size": 4
+      "address": "0x8019d290",
+      "size": 256
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b5c2c",
+      "size": 44
     }
   ],
   "functions": [
+    {
+      "name": "HandleEvent__27HandlerOnlineNetConfWarningUiP8FEObjectUl",
+      "address": "0x8019d290",
+      "size": 252,
+      "binding": 1
+    },
     {
       "name": "LaunchNetConfigUtility__27HandlerOnlineNetConfWarning",
       "address": "0x8019d38c",
@@ -30,9 +41,24 @@
       "binding": 1
     }
   ],
-  "externals": {},
+  "externals": {
+    "FEHashUpper__FPCc": "0x800499a4",
+    "SetNextMissionAndLevel__13CGameSettingsUiUii": "0x8016d8d4",
+    "g_GameSettings": "0x802f80c8",
+    "g_GameFlow": "0x802f9ce0",
+    "sLAUNCH_NET_CONFIG_UTILITY.8961": "0x803e8a10",
+    "_.tmp_0.8962": "0x803e8a14",
+    "sLAUNCH_ONLINE.8963": "0x803e8a18",
+    "_.tmp_1.8964": "0x803e8a1c"
+  },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "handlerOnlineNetConfWarning.cpp",
-  "original_file_index": 2050
+  "original_file_index": 2050,
+  "local_externals": [
+    "sLAUNCH_NET_CONFIG_UTILITY.8961",
+    "_.tmp_0.8962",
+    "sLAUNCH_ONLINE.8963",
+    "_.tmp_1.8964"
+  ]
 }

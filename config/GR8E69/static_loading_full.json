@@ -1,0 +1,54 @@
+{
+  "id": "static_loading_full",
+  "source": "src/shell/static_loading_full.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8019ff4c",
+      "size": 1868
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b6058",
+      "size": 48
+    }
+  ],
+  "functions": [
+    {
+      "name": "DrawLoadingScreenFull__13CStaticScreenR7CSprite",
+      "address": "0x8019ff4c",
+      "size": 1868,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_7CScreen.m_sWidth": "0x80452574",
+    "_7CScreen.m_sHeight": "0x80452578",
+    "memset": "0x80266778",
+    "DrawPoly__7CSpriteP15_spritepolyvertiQ27CSprite13EPolyPrimType": "0x8005de08",
+    "_7CScreen.m_sHeightScale": "0x80452580",
+    "_7CScreen.m_sWidthScale": "0x8045257c",
+    "_7CScreen.m_sVideoMode": "0x802c1b8c",
+    "WaitScreen__Fv": "0x8016c650"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "StaticScreen.cpp",
+  "original_file_index": 2065
+}

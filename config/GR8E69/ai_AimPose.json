@@ -1,0 +1,52 @@
+{
+  "id": "ai_AimPose",
+  "source": "src/eala/AimPose.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8027c8b4",
+      "size": 52
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q44EALA9Character13Choreographer12PoseModifier",
+      "address": "0x802e2ea0",
+      "size": 32,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._Q44EALA9Character13Choreographer12PoseModifier",
+      "address": "0x8027c8b4",
+      "size": 52,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__pure_virtual": "0x8026c80c",
+    "__builtin_delete": "0x801a8990"
+  },
+  "discarded_functions": [
+    "__Q44EALA9Character13Choreographer12PoseModifier"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "AimModifier.cpp",
+  "original_file_index": 558
+}

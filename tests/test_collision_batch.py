@@ -38,7 +38,7 @@ UNITS = (
     "cdb_boxline_axis",
     "box_box_axis",
 )
-EXACT = {"cdb_separate1", "cdb_separate2", "cdb_separate3", "cdb_box_line", "cdb_box_ctor"}
+EXACT = {"cdb_separate1", "cdb_separate2", "cdb_separate3", "cdb_box_line", "cdb_box_ctor", "box_visibility"}
 
 
 def native(unit):

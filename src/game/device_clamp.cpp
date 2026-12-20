@@ -1,10 +1,5 @@
 // AI-assisted reconstruction from GR8E69. See docs/research/gameplay-linking.md.
-// Only the signed axis bytes are observed in these functions.
-struct GCPADStatus {
-    unsigned short buttons;
-    signed char stickX, stickY;
-    signed char substickX, substickY;
-};
+#include "GCPADStatus.h"
 
 void ClampStickSquare(GCPADStatus *pad, float &x, float &y, float limit) {
     x = pad->stickX;

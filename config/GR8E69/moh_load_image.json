@@ -1,0 +1,58 @@
+{
+  "id": "moh_load_image",
+  "source": "src/game/moh_load_image.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8005b328",
+      "size": 732
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80299430",
+      "size": 156
+    }
+  ],
+  "functions": [
+    {
+      "name": "GetLoadImageFileName__FPciiii",
+      "address": "0x8005b328",
+      "size": 636,
+      "binding": 1
+    },
+    {
+      "name": "BuildLoadingScreenFileName__FPcibN22iii",
+      "address": "0x8005b5a4",
+      "size": 96,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_SkuType": "0x802c1b50",
+    "LoadGameConfigFile__FRi": "0x8005b604",
+    "GetSkuType__FPUci": "0x8005afe4",
+    "__builtin_delete": "0x801a8990",
+    "sprintf": "0x80263a3c",
+    "strlwr": "0x80266bdc",
+    "strstr": "0x80266f6c",
+    "GetLoadscreenId__FibN21": "0x8005afa8"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "LoadImage.cpp",
+  "original_file_index": 394
+}

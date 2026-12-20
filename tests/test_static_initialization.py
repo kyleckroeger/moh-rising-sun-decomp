@@ -29,6 +29,17 @@ class StartupTables(unittest.TestCase):
             scope = unit["original_file"], unit["original_file_index"]
             by_file.setdefault(scope, []).append(unit)
         self.assertTrue(by_file)
+        # A linked .ctors entry can still call a separately measured initializer.
+        # Require its standalone comparison in the same original file scope.
+        for name in json.loads((CONFIG / "comparisons.json").read_text())["units"]:
+            if not name.startswith("comparisons/startup_"):
+                continue
+            unit = json.loads((CONFIG / name).read_text())
+            scope = unit["original_file"], unit["original_file_index"]
+            self.assertIn(scope, by_file)
+            self.assertEqual(unit["comparison_functions"], [INIT])
+            self.assertEqual(unit["context_units"], [])
+            by_file[scope].append(unit)
         for scope, units in by_file.items():
             with self.subTest(scope=scope):
                 functions = [f for u in units for f in u["functions"]]
@@ -63,6 +74,32 @@ class StaticInitialization(unittest.TestCase):
         entry = unit["functions"][-1]
         self.assertEqual(r.rd(int(table["address"], 16)), int(entry["address"], 16))
         return r, entry["name"], addresses(unit)
+
+    def test_screen_entry_and_fog(self):
+        r, entry, symbols = self.instance("ScreenEntry")
+        init = symbols[INIT]
+        r.callback(init, lambda: r.tracecall("init", r.rr(3), r.rr(4)))
+        r.call(entry)
+        self.assertEqual(r.trace, [("init", 1, 65535)])
+
+        binary = native("startup_Screen")
+        if not (binary / "compiled.elf").exists():
+            self.skipTest("Build the screen initializer comparison first")
+        fog = ppc.symbols["g_fog"]["address"]
+        initial = bytes([0xa5]) * 72
+        expected = bytearray(initial)
+        for offset in (12, 44):
+            struct.pack_into(">f", expected, offset, 1.0)
+        struct.pack_into(">II", expected, 64, 0, 255)
+        for run in (Run(), Run(binary)):
+            # The local INIT symbol is repeated in other original files.
+            run.entries[INIT] = {"address": init}
+            run.u.mem_write(fog, initial)
+            run.call(INIT, 1, 65534)
+            run.call(INIT, 0, 65535)
+            self.assertEqual(run.u.mem_read(fog, 72), initial)
+            run.call(INIT, 1, 65535)
+            self.assertEqual(run.u.mem_read(fog, 72), expected)
 
     def test_pool_mode_priority_name_and_size(self):
         r, entry, symbols = self.instance("LinearBlend")

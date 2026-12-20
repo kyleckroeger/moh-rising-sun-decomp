@@ -12,6 +12,6 @@ int CScreen::GetDepthBufferMax() const {
     }
     return 0;
 }
-int CScreen::GetClear() const { return clear; }
+bool CScreen::GetClear() const { return clear; }
 const CColor &CScreen::GetClearColor() const { return *(const CColor *)&clearColor; }
 void CScreen::Clear() {}

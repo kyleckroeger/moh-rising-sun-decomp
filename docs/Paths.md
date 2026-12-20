@@ -209,10 +209,32 @@ types, not a complete historical declaration.
   `GetCurrentDerivative` always evaluates at **one**, independently of the stored
   traversal parameter.
 
-The original `GetClosestParameter` uses an iterative derivative-based search and
-falls back to sampling. A private reconstruction still differs in generated
-arithmetic scheduling/register use and receives no source credit. Its full body and `GenerateTestSplinePath` remain original dependencies. A-star
-continuation and `GetNextPointForward` are now reconstructed as described below.
+### Test spline generation and closest parameter
+
+AI-assisted reconstruction from GR8E69 using the existing ProDG 3.8.1
+profiles. `CAISplinePath::GenerateTestSplinePath` at `0x800df7f4`
+matches 2,028 code bytes. Its allocation records the original source
+path and line 379. The manager supplies four work arrays for points,
+elimination weights, right-hand sides and tangents. The forward and
+backward passes solve a tridiagonal system for the tangents with diagonal
+entries 2 at the ends and 4 inside. The code assumes at least two points.
+
+The step is 0.25 divided by the root mean square speed of the cubic.
+For a squared speed integral below one it substitutes a straight segment
+and step 0.25. The terminal entry keeps the last tangent and point.
+The first word in each 80-byte segment links to the next entry or zero.
+
+`CAISplinePathSegment::GetClosestParameter` at `0x800df4a4` matches
+704 code bytes. It tries eight Newton iterations using the first and second
+derivatives of squared distance. A small denominator, failed convergence
+or a converged parameter outside the allowed interval leads to sampling.
+The exclusive upper bound is the smaller of one plus a step and the
+starting parameter plus sixteen steps.
+
+[`test_spline_and_cover.py`](../tests/test_spline_and_cover.py) checks the
+directions, coefficients, final link and short-span fallback, then exercises
+convergence, a zero derivative and the lower bound against the original.
+It uses stub allocation and segment evaluators.
 
 ## Forward walking and movement updates
 
@@ -486,14 +508,13 @@ records that local result; public CI checks the snapshot rather than rebuilding
 the proprietary game. Runtime/emulator behavior remains untested, and neither
 the GameCube BPD/PBSP file bytes nor the complete level-loading path are validated.
 
-The original BSP fixups, navigation import, trigger initialization, closest-parameter
-search and `CAISplinePath::GenerateTestSplinePath` remain useful next targets.
-Spline-module construction and concrete virtual interfaces, player
-`UpdateMovePath` (1,036 bytes), and locomotion `UpdateArbitraryPoint` (332 bytes)
-also remain original. The [targeting reconstruction](Targeting.md) now supplies
-matching target-value, last-seen and visibility helpers for the locomotion path;
-its selector branches still need work. The verified controls, dispatch contract,
-clock and spline evaluators provide evidence for these larger routines.
+The original BSP fixups, navigation import and trigger initialization
+remain useful follow-ups. `CAILocomotion::UpdateArbitraryPoint` at
+`0x800eeeb8` matches all 332 bytes. It skips selectors 3–7 and 9–11.
+For the remaining selectors it prefers a visible target's tracked position,
+falls back to a stored last sighting, then changes the selector to 3 if
+neither is available. All three paths copy XYZ to the script vector.
+See [targeting](Targeting.md) for isolated selector checks.
 
 ## Flood search
 

@@ -6,13 +6,14 @@
 #include "DrawContext.h"
 #include "CollisionMath.h"
 
-#ifdef DECOMP_COMPARE
 static inline float PlaneDistance(const CPlane &plane, const CVector3 &point) {
-    return CollisionDot(plane.normal, point) - plane.distance;
+    return VisibilityDot(plane.normal, point) - plane.distance;
 }
+
 static inline void ScaleAxis(CVector3 &dest, CVector3 axis, float size) {
     CollisionScale(dest, axis, size);
 }
+
 static inline int IsBoxVisible(const CVolBox &box, CDrawContext &context) {
     CVector3 a0, a1, a2;
     float x = box.halfSize[0], y = box.halfSize[1], z = box.halfSize[2];
@@ -22,9 +23,9 @@ static inline int IsBoxVisible(const CVolBox &box, CDrawContext &context) {
     const CPlane *plane = context.sceneCamera->frustum.planes;
     CVector3 c = box.center;
     for (int i = 0; i < 6; ++i, ++plane) {
-        float r = (float)fabs(CollisionDot(a0, plane->normal))
-                + (float)fabs(CollisionDot(a1, plane->normal))
-                + (float)fabs(CollisionDot(a2, plane->normal));
+        float r = (float)fabs(VisibilityDot(a0, plane->normal))
+                + (float)fabs(VisibilityDot(a1, plane->normal))
+                + (float)fabs(VisibilityDot(a2, plane->normal));
         if (PlaneDistance(*plane, c) > r)
             return 0;
     }
@@ -44,4 +45,3 @@ int CParticleSystem::IsVisible(CDrawContext &context) const {
     box.TransformedCopy(box, localToWorld);
     return IsBoxVisible(box, context);
 }
-#endif

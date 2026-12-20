@@ -28,7 +28,7 @@ describe the observed reads and writes.
 `CGcDevice::Reset` clears 28 bytes beginning at `+2`, copies 181 event records
 from the 2,172-byte `masterEventTable` symbol and clears the final 16 bytes.
 The stick helpers at `0x800d58d8` and `0x800d5988` read signed axes at offsets
-2–3 and 4–5. The local status view covers only those fields and the button word.
+2–3 and 4–5. The shared status view also exposes the triggers and the device error byte.
 
 `CDeviceManager::Update` at `0x800d63c8` snapshots four port states, resets
 newly active pads and compares the active count and changed entries. The
@@ -41,3 +41,57 @@ screen instance, and the callee touches only the static frame count.
 `tests/test_gameplay_linking.py` compares isolated PowerPC executions with
 stubbed services for visible and unseen targets, damage, stick limits, event
 table replacement and actuator selection. These checks do not run the game.
+
+## Controller input and motor updates
+
+AI-assisted reconstruction from GR8E69 using the existing ProDG 3.8.1
+profiles. `CGcDevice::UpdateActuators` at `0x800d5ef4` matches 1,092
+code bytes and a 72-byte constant pool at `0x802a1c38`. All exits
+return zero. Frames are converted to seconds at 60 Hz. An error byte
+at device-status offset 10 suppresses all motor handling.
+
+The routine tracks the first actuator only. It treats brief gaps up
+to half a second as part of a run. Crossing twenty seconds forces a
+hard stop and the timer resets after a five-second cooldown. A pause
+also stops a running motor. Effects 1 and 2 use opposing ramps. The
+original truncates the peak and scaled amount separately in the first
+ramp. Strengths below 25 or above 230 become zero or 255 respectively.
+The duty cycle divides a tenth of a second between on and off phases.
+
+| Guarded comparison | Target bytes | Native bytes | Differing bytes | Objdiff |
+| --- | ---: | ---: | ---: | ---: |
+| `CGcDevice::Update` | 656 | 656 | 76 | 97.29878% |
+| `CInputManager::CheckControllers` | 236 | 236 | 3 | 98.98305% |
+| `CInputManager::Update` | 1,448 | 1,428 | 918 | 96.95304% |
+
+The device update at `0x800d5a38` applies the square stick clamps at 44
+and 34, scales the two pairs of axes and expands individual buttons to
+full bytes. A neutral trigger difference selects the horizontal substick.
+The remaining differences are register allocation, scheduling and the
+equivalent low byte of an addition. Controller checking at `0x800d7190`
+compacts active ports, assigns minus one to the rest and updates the
+shell count. The narrowing operation for the count still differs. A
+byte return declaration for `GetNumDevices` reproduced this call but
+changed four other verified callers, so the shared integer declaration
+remains.
+
+The manager update at `0x800d68fc` clears event values before applying
+the active key map. Its first halfword selects the event and the second
+selects a button mask or a device byte. Event flags select analog input
+(1), rising edges (2), centering (4), response curves (8) and requiring
+the full button mask (16). The next byte supplies the dead zone.
+The profile's analog sensitivity and turn speed control the signed
+curve. The first nonzero event records the port at `+0x2400`.
+The original assumes valid maps and event tables. Loop direction,
+table addressing, branch layout and temporary storage still differ.
+
+The observed 0.01 sensitivity floor at `0x802a1cfc` precedes a pool
+aligned for the integer conversion constant. A separate read-only
+subsection holds that float. Both pool extents and the local cubic-mode
+word at `0x802c3434` pass native comparison.
+
+[`test_device_input.py`](../../tests/test_device_input.py) runs original
+and compiled PowerPC routines with stubbed pad hardware and shell
+services. It checks inactive ports, axes and buttons, motor ramps and
+timeouts, controller reassignment, edge detection, response curves and
+clearing disconnected input.

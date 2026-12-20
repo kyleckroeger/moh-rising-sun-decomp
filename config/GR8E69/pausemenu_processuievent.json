@@ -19,7 +19,7 @@
     {
       "name": ".text",
       "address": "0x8017e570",
-      "size": 76
+      "size": 656
     },
     {
       "name": ".rodata",
@@ -39,11 +39,33 @@
       "address": "0x8017e574",
       "size": 72,
       "binding": 1
+    },
+    {
+      "name": "UpdateUnplugged__10CPauseMenu",
+      "address": "0x8017e5bc",
+      "size": 580,
+      "binding": 1
     }
   ],
   "externals": {
-    "PlayScriptedSoundFromCode__FPc": "0x80156f9c"
+    "GetPortNum__C14CDeviceManagerUc": "0x800d6840",
+    "GetCurrentState__14CDeviceManagerUc": "0x800d684c",
+    "GetValue__C13CInputManagerUcUs": "0x800d6f08",
+    "PlayScriptedSoundFromCode__FPc": "0x80156f9c",
+    "CheckControllers__13CInputManagerb": "0x800d7190",
+    "SetSPLockedPort__13CInputManagerUc": "0x800d727c",
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "g_bCoopMultiplayer": "0x802c1b2c",
+    "g_NumPlayers": "0x802c1b3c",
+    "g_inputMgr": "0x803077c4",
+    "g_GameSettings": "0x802f80c8",
+    "iUnpluggedPlayerID.9249": "0x803e8278"
   },
   "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "original_file": "PauseMenu.cpp",
+  "original_file_index": 1571,
+  "local_externals": [
+    "iUnpluggedPlayerID.9249"
+  ]
 }

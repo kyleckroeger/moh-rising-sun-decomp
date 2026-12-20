@@ -3,37 +3,50 @@
 #pragma interface
 // A scoped view of CScreen. Method names come from the original symbols; the compiler
 // places the table pointer at +100, after these members.
+#include "CMatrix.h"
 class CColor;
-class CMatrix;
+// Parameter names are preserved by the constructor symbol. Values remain unidentified.
+enum EScreenWidth {};
+enum EFrameFormat {};
+enum EDepthFormat {};
 
+class CCamera;
+class CViewport;
 class CDrawContext;
 class CScreen {
 public:
-    void Init();
+    CScreen(EScreenWidth, int, EFrameFormat, EDepthFormat);
+    void SetupSafeArea();
+    static void Init();
     static int GetVSyncs();
     int GetDepthBufferMax() const;
-    void Clear();
-    // Table order, from the original table; both pure slots are unnamed.
+    // Table order, from the original table; the platform implementation identifies the pure slots.
     virtual ~CScreen();
     virtual CScreen *SetCurrent();
-    virtual void PureSlot2() = 0;
+    virtual void Shutdown() = 0;
     virtual int Flip();
     virtual int Wait();
     virtual void SetClear(bool clear);
     virtual void SetClearColor(const CColor &color);
-    virtual int GetClear() const;
+    virtual bool GetClear() const;
     virtual const CColor &GetClearColor() const;
     virtual const CMatrix &GetTMViewToScreen() const;
     virtual CDrawContext *GetOrthographicDrawContext() const = 0;
+    virtual CDrawContext *NewDrawContext(const CCamera &, const CViewport &) const = 0;
+    virtual void DeleteDrawContext(CDrawContext *) const = 0;
+    virtual void Clear();
+    virtual int CaptureCB();
 
-    int clear;
+    bool clear;
     unsigned int clearColor;
-    unsigned char unknown08[4];
+    int field08;
     unsigned int width; // +0x0c
     int height;         // +0x10
-    unsigned char unknown14[4];
+    EFrameFormat frameFormat;
     int depthFormat;
-    unsigned char unknown1c[0x64 - 0x1c];
+    unsigned char unknown1c[4];
+    mutable CMatrix viewToScreen;    // +0x20
+    mutable int viewToScreenValid;   // +0x60
 
     static void ResetTimer();
     static float m_sTickValue;

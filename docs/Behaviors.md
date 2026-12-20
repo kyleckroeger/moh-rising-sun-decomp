@@ -298,13 +298,18 @@ the scene node and returns a copy with its fourth component set to one.
 | `CGraph::GetValue` | 69 | Pair indexing and interpolation loop |
 | `RateWeapon` | 8 | Return register move and score store order |
 | `Respawn` | 404 | Matrix temporaries, failed spawn branch and path fields |
-| `FindHealth` | 744 | Candidate list addressing and register allocation |
-| `FindAmmo` | 711 | Same loop, moved entry in the comparison build |
-| `FindWeapon` | 699 | Same loop, moved entry in the comparison build |
+| `FindHealth` | 8 | Scoring loop base register and field displacements |
+| `FindAmmo` | 8 | Same scoring loop |
+| `FindWeapon` | 8 | Same scoring loop |
 | `IsObjectInBotFieldOfView` | 546 | Direction, height and obstruction checks |
 | `UpdateTargetting` | 206 | Timer branches and graph input calculation |
 
-Each pickup loop compiles one instruction longer than its target. The health
+Each pickup search now has its original entry and size. The incrementally
+accumulated dot product and pointer indexing match the original insertion
+and selection passes. In scoring, the generated code uses the candidate
+array as its base. GR8E69 uses an address 32 bytes earlier and correspondingly
+larger offsets. Objdiff reports 99.96795%, 99.96645% and 99.96622% for the
+three searches in table order. The health
 and ammo searches cap candidate insertion at 50. The weapon search has the
 same storage and lacks that check. The scoring pass assumes at least one
 distance below ten million. These are observations about the original code,
@@ -319,7 +324,6 @@ changes its address. No in-game behavior is established by these checks.
 
 ## Not reconstructed yet
 
-- `CAreaEdge::GetEdgeVector` and `GetMidPoint` inline `GetEdgePoints` and still differ in register allocation.
 - `ShrinkAreaMesh`: an empty body with a 224-byte frame; the locals behind that frame are unknown.
 - `CCoverPoint::FixHeight` uses a third guarded trigger-field lookup. The
   guard and literal pool still need to be resolved together with its neighbors.
@@ -563,3 +567,54 @@ external calls. The checks include cooldowns, friendly fire, pickup and
 bullet reactions, grenade selection, weak target changes, collision probe
 arguments, threat bounds and a grounded jump. In-game behavior remains
 untested.
+
+## Bot edge and navigation tests
+
+AI-assisted reconstruction from GR8E69. The following routines compile
+byte for byte under the existing ProDG 3.8.1 profiles for their original
+units, including the numeric pools and initialized data.
+
+| Routine | Address | Code bytes |
+| --- | --- | ---: |
+| `CAreaEdge::GetEdgeVector` | `0x8009f540` | 148 |
+| `CAreaEdge::GetMidPoint` | `0x8009f5d4` | 212 |
+| `StealthLook2` | `0x8009f898` | 960 |
+| `SetupAreaEdge` | `0x800a08e0` | 756 |
+
+The two vertex indices at `+0x10` and `+0x12` address 12-byte points.
+`SetupAreaEdge` records both incident edges, writes a unit XY normal
+at `+0x20`, and tests parallel four-unit rays from the midpoint at heights
+0.8, 1.4 and 2.0. The signed byte at zero counts consecutive blocked
+rays. The word at `+0x0c` is assigned one. Its broader purpose is inferred.
+
+`StealthLook2` checks points four units behind and ahead of the origin
+against each eligible endpoint's shadow. The first endpoint reverses its
+adjacent edge vector. The facing threshold controls early acceptance.
+If no early return occurs, the routine still reports the last crossing.
+
+| Comparison | Target bytes | Native bytes | Differing bytes | Objdiff |
+| --- | ---: | ---: | ---: | ---: |
+| `SetStrafeTarget` | 732 | 732 | 0 | 100% |
+| `CalcCoverScore` | 828 | 828 | 6 | 99.70049% |
+| `InitJumpPoints` | 724 | 708 | 331 | 92.67956% |
+
+`SetStrafeTarget` is exact-unlinked. Its signed random direction converts
+through an eight-byte constant. The surrounding pool is shared with
+`CanThrowGrenade`, `StrafeEnemy`, `Init` and `InitAI`. The comparison
+uses three established exact units as context. The 14 differences in
+`Init` above still prevent promotion of the complete group. The four attempts
+try a side step, its mirror, straight motion and finally the opposite
+longitudinal direction. The fourth attempt can issue a path even if invalid.
+
+`CalcCoverScore` differs in the base and offsets for the coordinates
+passed to the debug printer. `InitJumpPoints` first indexes JumpFrom
+triggers in a 32-entry signed-byte table, then searches for matching
+JumpTo IDs less than ten horizontal units away. The original assumes
+the table fits. Address calculation for the end point and stores in the
+second pass still differ. The original 36 bytes of local BSS, including
+the count, are verified separately.
+
+[`test_spline_and_cover.py`](../tests/test_spline_and_cover.py) compares
+original and native PowerPC runs with stubbed visibility, paths and trigger
+lookups. It covers the probe heights, missing neighbors, occupied cover,
+jump distance cutoff and mirrored strafe attempt. These are isolated checks.

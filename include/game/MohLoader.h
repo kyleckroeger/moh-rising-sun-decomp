@@ -25,7 +25,7 @@ public:
     virtual void InvalidateGameData() = 0;
 
     int tvFormat;                // +0x00
-    unsigned char unknown04[0x54 - 4];
+    char loadingScreen[80];     // +0x04, RestartGame copies up to 79 characters.
     bool gameDataValid;          // +0x54
     int unknown58;               // +0x58
     int resetEnabled;            // +0x5c

@@ -6,8 +6,10 @@
 #include "AISplinePath.h"
 struct JumpData {
     float startStorage[4];
+    CVector3 &StartPoint() { return *(CVector3 *)startStorage; }
     const CVector3 &StartPoint() const { return *(const CVector3 *)startStorage; }
     float pointStorage[4]; // The static array has no vector construction.
+    CVector3 &JumpPoint() { return *(CVector3 *)pointStorage; }
     const CVector3 &JumpPoint() const { return *(const CVector3 *)pointStorage; }
     unsigned short startIndex;
     unsigned short destinationIndex;
@@ -32,12 +34,11 @@ class CAreaEdge {
     signed char coverPoints; // +0x00; a cover edge has a positive count.
     unsigned char unknown01[3];
     int checkEndpoint[2];    // +0x04, flags set by CalcCheckEdges.
-    void *coverData;         // +0x0c; a cover edge has this set.
+    int coverData;         // +0x0c; a cover edge has this set.
     unsigned short vertex0;  // +0x10
     unsigned short vertex1;  // +0x12
     unsigned char unknown14[0x20 - 0x14];
-    float normalX, normalY;   // +0x20, used for the XY facing test.
-    unsigned char unknown28[8];
+    CVector3 normal;          // +0x20, used for the XY facing test.
     CAreaEdge *adjacent[2];   // +0x30
     unsigned char unknown38[8];
 };

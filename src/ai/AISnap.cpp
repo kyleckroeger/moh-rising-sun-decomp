@@ -1,0 +1,33 @@
+// AI-assisted reconstruction from GR8E69. See docs/Targeting.md.
+#include "AITargeting.h"
+#include "SceneObjects.h"
+
+static inline void Subtract(CVector3 &out, const CVector3 &a, const CVector3 &b) {
+    out.x = a.x - b.x;
+    out.y = a.y - b.y;
+    out.z = a.z - b.z;
+}
+
+void CAISnap::Init() {
+    useAngle = 0;
+    active = 0;
+}
+
+void CAISnap::Update(float dt) {
+    CVector3 delta, goal;
+    if (active) {
+        active = 0;
+        ((ISceneNode *)soldierObject)->GetPosition(delta);
+        goal = position;
+        const CVector3 &old = delta;
+        goal.z = old.z;
+        physics->position = goal;
+        Subtract(delta, goal, delta);
+        delta *= 1.0f / dt;
+        ((CAnimObject *)soldierObject)->velocity = delta;
+        if (useAngle) {
+            float yaw = ((CAnimObject *)soldierObject)->GetYaw();
+            ((CAnimObject *)soldierObject)->SetYaw(angle + yaw);
+        }
+    }
+}

@@ -88,3 +88,45 @@ the callback order, state transitions, controller mapping, player and camera
 setup, shutdown, input polling, idle demo thresholds and movie playback paths.
 These isolated checks do not exercise thread scheduling, video decoding,
 hardware or a running game.
+
+## Boot and disc recovery
+
+The GR8E69 file record for `Moh3.cpp` (index 384) ties the loader, core
+initialization and recovery fragments together. The additional fragments
+are AI-assisted reconstructions from the GameCube instructions and data.
+The two `Game` virtual method names in `MohCore.h` describe startup and
+shutdown call sites. The table offsets are known. The original slot
+names and complete class declarations are unknown.
+
+* `CheckForControllerReset` copies the 12-byte pad status for each port.
+  A good sample with all bits in 0x1600 set starts a timer. It requests
+  a reset only after more than 500 ms. A good sample without the chord
+  clears that port's latch. An error leaves the latch alone.
+* Both `LoadModule` overloads use the same image and section views.
+  The path overload clears the section's memory size, reads the disk
+  size rounded up to 32 bytes and flushes and invalidates the rounded
+  memory range. A short section read retries. The outer loop calls
+  `DVDClose` even on failed lookups or opens, and the close result
+  controls its retry. The reset checks and module entry call remain in
+  their original order. These are observations about this executable.
+* `InitCORE` calls the argument-free `CScreen::Init` before setting the
+  current screen. Missions 2 and 4 clear the co-op bit. In the shell
+  (mission 1, level 16), startup preserves the player count and mode
+  flags. Outside it, bits 30, 27 and 24 of the setup word select
+  multiplayer, co-op and team deathmatch. The input, scene and
+  asynchronous initialization calls retain their observed order.
+* `RestartGame` uses the game-flow words at +4 and +12 directly as
+  boolean arguments. The loader's 80-byte field at +4 takes a bounded
+  79-character loading image name. The single pointer at
+  `g_hMemoryCard` releases a reference, with virtual deletion on the
+  final release. The temporary handle's scope ends before the disc
+  transfer. Its name and the class-wide reference API remain inferred.
+* `TEMP_DisplayMessage` uses a new viewport, draws four lines and
+  stops feedback on all ports. Mode 1 applies the horizontal scale
+  and a centered 660-unit projection. `DiscErrorCleared` waits twice
+  and resumes sound. Both preserve the previous screen clear flag and
+  end a frame only when they began it.
+
+`tests/test_moh_boot.py` exercises original and rebuilt PowerPC bodies
+with isolated state and stubbed callees. This checks call order and
+branch effects without a real drive, reset, controller or display.

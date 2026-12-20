@@ -373,3 +373,58 @@ original and native fragments with stubbed services. They cover cache
 reuse and shutdown, both video modes, missing sprites, UV order, parent
 tint, text coordinates, justification and scale. They do not exercise the
 graphics hardware or verify an in-game frame.
+
+## Game Boy Advance link
+
+The game-side link spans three file records in GR8E69. The Dolphin GBA
+library handles lower-level device operations. The protocol names and
+field meanings below describe the observed accesses.
+
+- `GBALink.cpp` initializes outside the shell. For mission 1, levels 1–11,
+  it uses the level minus one as a map number. Up to four player positions
+  define 320 by 480 rectangles with inclusive edges. The update lists the
+  players first, then nearby soldiers (icon 12 for team 1, 13 otherwise)
+  and static objects with a positive icon word at +0x2f0. It stops at 64
+  entries. Coordinates scale by eight before conversion to signed shorts.
+  The direction comparison uses the original local +Y vector, its guard
+  and the PI constant to quantize the heading. Its cross product still
+  differs in temporary storage and instruction order.
+- `ObjectList.cpp` emits two words per slot, including slots whose type
+  was cleared. Each high byte contains the type plus 64. The middle 16
+  bits carry X then Y. The first low byte combines the packet counter and
+  map number. The second combines direction and the four-bit result of
+  `CalcCrc`. The packet writer remains a comparison because its loop uses
+  different addressing and registers.
+- `GBA.cpp` uses four 628-byte thread records, each with a one-message
+  queue. The open path accepts the version word or `0x424f524b`, reads a
+  32-byte context and checks the session. The polling loop copies 512
+  bytes into a linked channel and queues command 10. The worker comparison
+  probes the device, retries opens and sends 128 words after the command
+  and acknowledgement. It converts milliseconds using the bus clock at
+  `0x800000f8` divided by four and then by 1,000. Its control flow and
+  instruction count still differ. The thread, context, pad and buffer
+  storage remain in the original image.
+
+[PowerPC probes](../tests/test_gba_link.py) compare the original and
+compiled code across map edges, capacity, packet contents, version and
+session checks, queueing, a timeout and a complete transfer. The probes
+stub the scene, OS and device calls. Hardware behavior is untested.
+
+## Loading screen filenames
+
+The remaining `LoadImage.cpp` routines cover 0x8005afe4 through 0x8005b6d4
+(exclusive). `LoadGameConfigFile` rounds the length of `data/game.cfg` to
+32 bytes. The original short-read branch returns null after closing the
+file and leaves the allocation unreleased. The successful path in the
+filename routine calls the scalar delete entry point for that buffer.
+
+`GetSkuType` parses the mutable disc buffer in place. It looks for a
+case-insensitive `[game]` section, then searches for lowercase `sku` and
+copies 40 bytes before looking for CRLF. This assumes the game's padded
+input and is unsuitable for arbitrary configuration files. The cached
+multi-language SKU selects the Italian and Spanish loading directories
+for language indices 3 and 2. After formatting, the path is lowercased,
+slashes are normalized and the first `.bmp` is changed to `.gsh`.
+[PowerPC probes](../tests/test_load_image.py) check read failures,
+alignment, all eight SKU values and representative paths using stubbed
+DVD and string calls.

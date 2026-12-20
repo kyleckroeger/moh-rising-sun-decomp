@@ -229,3 +229,20 @@ template of `CGameObjectFactory` here: the allocator's record is inferred from i
 pooled sizes of 448 and 640 bytes are the arguments `Init` passes; the bullet views stop short of them,
 so `PooledSize` states them. Each bullet's `IGameObject` base at `+0x38` is written as an explicit
 conversion because the headers do not model that base yet.
+
+## Thrown-object collision response
+
+`CThrownObject::Constrain` at `0x800cf6a0` matches 816 code bytes and
+the 12-byte literal pool at `0x802a1498` using the existing ProDG 3.8.1
+profile. With bit 29 set and a time step of at least one, it normalizes
+the vector at `+0x320` and reflects an incoming velocity. A departing
+velocity clears bit 29. The normal component is scaled by restitution
+when bit 30 is set or `impactSound` is zero. A squared magnitude under
+0.0001 clears the normal component. The tangential multiplier is one
+minus friction with bit 30 set, its eighth power with both bit 30 clear
+and no impact sound, and one otherwise.
+
+[`test_scene_response.py`](../tests/test_scene_response.py) checks all
+three friction paths, small normal components, departing velocities and
+the time gate against the original PowerPC routine with `sqrtf` stubbed.
+The script and audio consequences of the flags remain outside this test.

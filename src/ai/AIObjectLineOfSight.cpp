@@ -153,3 +153,58 @@ int CAIObject::IsTargetInLineOfSight(float range) {
     return ((CAIObjectInterface *)this)->IsObjectInLineOfSight(current.GetPosition(), range, false, &current);
 }
 
+// AI-assisted comparison of the two further overloads sharing the height tables.
+// See docs/Targeting.md.
+#if defined(DECOMP_COMPARE)
+int CAIObject::IsObjectInLineOfSight(const CVector3 &point, float range, bool crouching, const CAITarget *target) {
+    CVector3 direction, eye, raised;
+    if (statusFlags & 8)
+        return 0;
+    if (!IsObjectInVisionDistance(point, range))
+        return 0;
+    ((CAIObjectInterface *)this)->GetLookDirection(direction, eye);
+    float standingHeights[2] = {0.8f, 1.2f};
+    float crouchingHeights[2] = {0.8f, 0.1f};
+    float *heights = crouching ? crouchingHeights : standingHeights;
+    BSObject *script = 0;
+    if (target) {
+        if (!target->nonAI) {
+            if (target->aiObject)
+                script = target->aiObject->scriptObject;
+        } else {
+            script = target->scriptObject;
+        }
+    }
+    ISceneNode *ignore = 0;
+    if (script && script->gameObject)
+        ignore = script->gameObject->GetSceneNode();
+    int count = 2;
+    for (int i = 0; i < count; ++i) {
+        raised = point;
+        if (target && !target->nonAI)
+            raised.z += heights[i];
+        if (!CAIFilterGlobal::CheckVisionLineToEnvironment(eye, raised, sceneNode, ignore))
+            return 1;
+    }
+    return 0;
+}
+
+int CAIObject::IsObjectInLineOfSight(const CVector3 &eye, const CVector3 &point, float range, bool crouching) const {
+    CVector3 raised;
+    if (statusFlags & 8)
+        return 0;
+    if (!IsObjectInVisionDistance(point, range))
+        return 0;
+    float standingHeights[2] = {0.8f, 1.2f};
+    float crouchingHeights[2] = {0.8f, 0.1f};
+    float *heights = crouching ? crouchingHeights : standingHeights;
+    int count = 2;
+    for (int i = 0; i < count; ++i) {
+        raised = point;
+        raised.z += heights[i];
+        if (!CAIFilterGlobal::CheckVisionLineToEnvironment(eye, raised, sceneNode, 0))
+            return 1;
+    }
+    return 0;
+}
+#endif

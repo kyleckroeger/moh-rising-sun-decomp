@@ -1,0 +1,47 @@
+{
+  "id": "gba_link_init",
+  "source": "src/game/gba_link_init.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80056da4",
+      "size": 88
+    }
+  ],
+  "functions": [
+    {
+      "name": "Init__7GBALinkv",
+      "address": "0x80056da4",
+      "size": 88,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_bInitialized": "0x802c18a0",
+    "g_GameSettings": "0x802f80c8",
+    "CurrentLevelIsShell__C13CGameSettings": "0x8016fcc0",
+    "GBAComms_Init__Fv": "0x80058110",
+    "InitObjectList__Fv": "0x80058494"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "GBALink.cpp",
+  "original_file_index": 357,
+  "local_externals": [
+    "g_bInitialized"
+  ]
+}

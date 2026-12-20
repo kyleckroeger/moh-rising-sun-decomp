@@ -1,4 +1,4 @@
-// Scoped stateless animation control interface; evaluator bodies remain external.
+// Scoped stateless animation interface. See FnStatelessF3Eval.h for the fast path.
 // Layouts/signatures follow pinned target evidence; member names follow the CC0 nfsmw reference.
 // See docs/Animation.md and src/eagl_anim/NOTICE.
 #pragma interface

@@ -1,0 +1,53 @@
+{
+  "id": "moh_shutdown",
+  "source": "src/game/moh_shutdown.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80059ec0",
+      "size": 116
+    }
+  ],
+  "functions": [
+    {
+      "name": "ShutdownCORE__Fv",
+      "address": "0x80059ec0",
+      "size": 116,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "ShutdownClass__5CFont": "0x80067294",
+    "ShutdownClass__6CLight": "0x8012feac",
+    "ShutdownClass__17CProjectileBullet": "0x8014d5c0",
+    "ShutdownClass__7CSkyBox": "0x800c6ca0",
+    "ShutdownClass__7CSprite": "0x8005d370",
+    "ShutdownClass__7CCamera": "0x8012bc54",
+    "ShutdownClass__16CDrawContextEAGL": "0x8012f398",
+    "g_inputMgr": "0x803077c4",
+    "Shutdown__13CInputManager": "0x800d6ea4",
+    "SoundClose__Fv": "0x80156518",
+    "GetSingleton__4Game": "0x801722c0",
+    "ShutdownREAL__Fv": "0x80059ba0",
+    "g_screen": "0x802f9920",
+    "Shutdown__11CScreenEAGL": "0x8005c9b4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Moh3.cpp",
+  "original_file_index": 384
+}

@@ -1,0 +1,48 @@
+{
+  "id": "moh_sku",
+  "source": "src/game/moh_sku.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8005afe4",
+      "size": 836
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802993fc",
+      "size": 52
+    }
+  ],
+  "functions": [
+    {
+      "name": "GetSkuType__FPUci",
+      "address": "0x8005afe4",
+      "size": 836,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "strchr": "0x80266918",
+    "strcasecmp": "0x8026680c",
+    "strstr": "0x80266f6c",
+    "_ctype_": "0x802bfdac"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "LoadImage.cpp",
+  "original_file_index": 394
+}

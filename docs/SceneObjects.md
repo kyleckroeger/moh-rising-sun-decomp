@@ -411,7 +411,6 @@ tree and a later reader should expect them to be close rather than solved.
 - `CAnimObject::DetectGround` and `Yaw`: a local's address stays in a saved
   register where the original rematerializes it.
 - `CHierObject::GetWorldLinearVelocity` (19): register choice.
-- `BumpType`, private to `Soldier_object.cpp`: the first search step appears twice with the index folded to 0, including the hit path; the loop forms tried reproduce everything but that. `CSoldierObject::OnCollision` calls it through `local_externals`.
 - `CAITankObject::SetInitialStatus` and `UpdateStatus`: a 15.0 literal sits at a 4-byte
   boundary before the double. A `static const float` in a `.rodata.*` section is folded back
   into the pool, so the subsection mapping cannot place it.
@@ -532,3 +531,18 @@ subject. These four pass zero to the subject and call the class-specific delete
 operator only when the low flag bit is set. The German and root-hierarchy creation
 units refer to the [shared observer instantiations](Observers.md#weak-pointer-destruction).
 Their code and generated data retain their original bytes.
+
+## Soldier bump events
+
+The local `BumpType` helper in `Soldier_object.cpp` at `0x800be308` matches
+384 code bytes and both lookup tables, 164 bytes at `0x8029fb18`.
+`CSoldierObject::OnCollision` retains the original local dependency.
+A result initialized to minus one followed by a loop break reproduces
+the first comparison with the zero index folded into its addresses.
+
+The groups are {2, 13}, {1, 5} and {7, 25, -1}. A pair involving the
+third group returns event 191. The first two groups give 190 for an
+equal group and 189 otherwise. An unknown ID returns minus one, even
+when paired with the third group. [`test_scene_response.py`](../tests/test_scene_response.py)
+checks all 64 pairs of the seven listed IDs and one unknown ID against
+the original and the ProDG 3.8.1 output.

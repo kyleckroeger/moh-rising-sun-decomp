@@ -1,0 +1,43 @@
+{
+  "id": "scene_BumpType",
+  "source": "src/scene/BumpType.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800be308",
+      "size": 384
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029fb18",
+      "size": 164
+    }
+  ],
+  "functions": [
+    {
+      "name": "BumpType__F7EClsnIdT0",
+      "address": "0x800be308",
+      "size": 384,
+      "binding": 0
+    }
+  ],
+  "externals": {},
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Soldier_object.cpp",
+  "original_file_index": 875
+}

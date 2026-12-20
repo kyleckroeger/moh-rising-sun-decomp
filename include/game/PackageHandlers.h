@@ -4,7 +4,7 @@
 #pragma interface
 #include "FEngObjects.h"
 #include "FELocalizer.h"
-#include "MemoryCard.h"
+#include "CardScanTask.h"
 #include "VolumeKnobs.h"
 #include "PauseMenu.h"
 #include "FEngStrings.h"
@@ -14,11 +14,6 @@ class ShellFactory {
     int Process();
     PackageHandler *CreatePackageHandler(const char *);
     void DestroyPackageHandler(PackageHandler *);
-};
-// The second table of the handlers that scan memory cards.
-struct CMemoryCard::ScanTask {
-    virtual ~ScanTask() {}
-    virtual void Execute(const char *, unsigned int);
 };
 // One file a card scan reports. Name inferred; the handlers fill and read a table of these.
 struct SProfileScanEntry {
@@ -208,7 +203,8 @@ class HandlerOnlineOptions : public PackageHandler {
     int HandleEvent(unsigned int, FEObject *, unsigned long);
     int IsSkinUnlocked(int);
     char FindNextUnlockedSkin(char, char, char, char);
-    unsigned char unknown_50[0x54 - 0x50];
+    char primary;   // +0x50, selected skin indices.
+    char alternate; // +0x51
     unsigned long americanHashes[15]; // +0x54; "AmericanA%d".
     unsigned long japaneseHashes[15]; // +0x90; "JapaneseA%d".
 };
@@ -319,7 +315,17 @@ class HandlerLeaderboard : public PackageHandler {
     int HandleEvent(unsigned int, FEObject *, unsigned long);
     void fillNumString(const char *, int, bool);
     void fillNumGroupString(FEGroup *, const char *, int, bool);
-    unsigned char unknown_50[84 - 0x50];
+    struct Player {
+        char name[12];
+        int deaths;
+        int frags;
+        int unknown_14;
+        int side;
+        int teamKills;
+    };
+    void drawPlayerData(int, const Player *);
+    void drawTeamTotals(int, int, const Player *);
+    int mode; // +0x50, 0 individual or 1/2 team modes.
 };
 #include "handlers/Handler_2P_Menu.h"
 #endif

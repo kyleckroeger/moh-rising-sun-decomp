@@ -525,9 +525,18 @@ count at `+0x20` and ticks per frame at `+0x24`. `SetFrame` selects the frame's 
 selects the requested frame, draws, then returns to frame 0.
 
 The [default constructor](research/frontline-schedules.md#other-verified-functions)
-now has a verified standalone definition. Unreconstructed methods include
-`Init`, `InitAnimatedTexturesOnly`, the texture registration functions,
-`SetAllShapesClamped`, the destructors, `InitClass` and `GetBasis`.
+now has a verified standalone definition. `CStaticMesh::~CStaticMesh` releases
+material binding vectors and clears both loader references. Its native 96-byte
+table at `0x802ebd48` matches in full. This unit uses the declaration-only
+constructor view to keep its standalone owner in `mesh_default`.
+
+`GetBasis` unions the minima and maxima of the two mesh parts, using opposite
+finite float extrema for missing parts. Each output axis has one nonzero
+component equal to its half extent. `SetAllShapesClamped` walks both model
+directories, advancing over each name, count, TAR array and padded bit field.
+It applies the variation stride only when the corresponding bit is set and
+sets every selected texture to clamp mode. The local iterator helpers advance
+the record pointer in place, reproducing both directory scans.
 
 `CStaticMesh::Draw` queues one command per mesh part. The first part sorts by its own address and
 the second by its view depth squared, capped at 1000000 and scaled by 256. `DrawMesh` sets the
@@ -874,3 +883,100 @@ need `ISceneNode`'s members), `Init`, `AcquireDecal`, `InitDecalFromCollision` a
 `CCharacterShadow::InitProjector` creates the `npcshadow` projector once and clears its word at `+592`; on failure it
 clears the fields at `+16` and `+32`. `SetShadowCaster` stores the object and looks up its `JO_hip_L` and `JO_hip_R` joints.
 `AttachProjector` and `Draw` are not reconstructed.
+
+## GameCube screen
+
+The GR8E69 `Screen.cpp` record at symbol index 396 ties the two screen
+tables at 0x802e15f8 and 0x802e1570 to the base class and EAGL platform
+paths. The table pointers are at +100. The platform overrides identify the
+shutdown, orthographic context, context creation and deletion slots. The
+last two slots call the base clear and capture functions. The capture
+callback prints a diagnostic and returns zero.
+
+[Screen.h](../include/game/Screen.h) covers the 104-byte base. The
+constructor receives the width and format enum types named in the symbol.
+The view-to-screen getter adapts the corresponding
+[CC0 Frontline code by kyleckroeger and contributors](https://github.com/kyleckroeger/moh-frontline-decomp/blob/0c72cd69ec2edfdf286e1ebfe90cb466daaca801/src/game/Screen.cpp).
+Rising Sun halves signed integer dimensions before conversion, scales Z
+by the unsigned depth maximum times −1/32 and overwrites the resulting X
+and Y translation with 2048. The matrix begins at +32 and its validity
+flag is at +96.
+
+The [platform view](../include/game/LoopScreen.h) is bounded by the
+960-byte `g_screen` symbol. The device, render context and loader pointers
+are at +112, +116 and +120. The embedded camera and viewport occupy slots
+at +128 and +832. Only observed accesses inside these slots are modeled.
+The orthographic draw context pointer follows at +944. Creating a draw
+context first requests a viewport, sets its color and shape and allocates
+576 bytes with flag 1024. The viewport at draw context +564 is released
+before virtual deletion. The device itself requests 20 bytes.
+
+[SetCurrent](../src/game/screen_eagl_current.cpp) handles loader format 1
+by selecting 512 × 528 and 50 ticks per second. The separate VI format
+switch selects NTSC, PAL or MPAL data. The PAL branch writes the width
+into a local copy but passes the original mode to the extension. The
+function then sets up the FIFO, depth and frame buffers, orthographic
+view, fog and initial frame transitions. The allocation callbacks retain
+both original diagnostic tests. The retrace callback tests the private
+draw completion flag and its own frame count. The wait path restarts the
+frame on a swap and clamps the elapsed count to at least one.
+
+Three comparisons remain in this record.
+
+- The safe-area calculation rounds each edge toward zero. Its X inset
+  literal at 0x8029956c precedes the double-aligned pool at 0x80299570.
+  The X multiplication exchanges two input registers.
+- The EAGL constructor shares [camera initialization](../include/game/CameraInit.h)
+  with the player constructor. Intermediate table stores, scheduling,
+  stack use and register allocation differ.
+- The file initializer writes to the existing fog storage. Its generated
+  register and store sequence differs. The separate startup entry and
+  its four-byte pointer at 0x802959bc call the original initializer.
+
+[Isolated PowerPC tests](../tests/test_gamecube_screen.py) compare the
+camera and viewport storage, safe area, cached screen matrix, frame wait
+and viewport cleanup against the original. Graphics and device services
+are stubbed. Video output and hardware timing remain untested.
+
+## Sprite submission
+
+The `sprite.cpp` fragments from `0x8005d268` to `0x8005e6a4` include draw
+object setup and shutdown, shape binding, both pairs of coordinate and color
+helpers, the existing STQ helpers and all five draw entries. The local helper
+and global pointer names are resolved in this original file. The shape
+initializer relocates the first entry, creates an 88-byte TAR, selects clamp
+mode and reads signed dimensions. The retained counter at `0x802c1be0`
+increments on every initialization.
+
+The volatile-buffer guard reserves 1 KiB for a simple draw, 4 KiB for a quad
+and 1 KiB per polygon vertex. Equality fails the check. The transformed path
+applies each enabled screen scale and displacement before rounding with
+`floorf(value + 0.5f)`. A full-screen quad bypasses that transform. The first
+three comparisons reject magnitudes at least `0.0001`, while the final
+comparison requires a smaller magnitude. This preserves unordered comparisons.
+Quad indices are `0, 1, 3, 2`. Polygon mode alternates the first and last
+remaining vertices, with a single middle submission for an odd count.
+
+The simple draw's separately named half-pixel constant at `0x80299ae4`
+precedes the aligned conversion pool. The primitive group owns its common
+quad order and three rounding literals at `0x80299b08`. All emitted data
+matches without substituting original data for generated output.
+
+## Loading screen geometry
+
+`DrawLoadingScreen` brackets a full-screen sprite with orthographic context
+calls. `DrawLoadingScreenFull` adds the optional full progress bar and two
+icons. The bar starts at vertical coordinate 361 and is five design units
+high. The icons are inset by 80 or 40 design units depending on video mode.
+`DrawLoadingProgress` scales both the bar width and its final texture coordinate
+by progress. The icon counter at `+0x0c` advances only when the icon is present
+and wraps after frame 32. Opaque black quads precede the two animated polygons.
+Cosine modulates their horizontal radius, and the original sine call remains
+even though the vertical radius is constant.
+
+The four-vertex aggregate initializers account for the compiler's per-record
+clears and temporary copies. The smaller full-screen draw retains the unit
+literal at `0x802b6098`, directly after its two conversion factors.
+`tests/test_sprite_loading.py` checks original and native vertex payloads,
+buffer boundaries, signed dimensions, video modes and frame wrap with stubbed
+draw calls. This does not test hardware rendering.

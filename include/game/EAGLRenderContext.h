@@ -65,6 +65,7 @@ class RenderContextPrivate : public RenderContextPrivateBase {
     static int gBreakTokenCount;
     static unsigned short gLastToken;
     static int gDrawsDone;
+    void ProcessEndFrame();
     static bool gUseVSyncCallback;
     static int gVSyncCallbackRefCount;
     static unsigned int gFrameCycles;
@@ -137,6 +138,7 @@ class RenderContext : public RenderContextBase {
     virtual void GetSize(float &, float &) const;
     void SetSize(float, float);
     void SetZBufferDepth(int);
+    void SetupFrameBuffers();
     bool SetDepthBufferType(DepthBufferType);
     void SetSyncToVBL(bool);
     bool SetZWritesEnable(bool);

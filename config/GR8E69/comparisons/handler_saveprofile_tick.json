@@ -7,12 +7,12 @@
     {
       "name": ".text",
       "address": "0x8019aea4",
-      "size": 1820
+      "size": 3640
     },
     {
       "name": ".rodata",
       "address": "0x802b5600",
-      "size": 80
+      "size": 336
     }
   ],
   "functions": [
@@ -38,6 +38,12 @@
       "name": "HandleTick__18HandlerSaveProfile",
       "address": "0x8019b160",
       "size": 1120,
+      "binding": 1
+    },
+    {
+      "name": "HandleEvent__18HandlerSaveProfileUiP8FEObjectUl",
+      "address": "0x8019b5c0",
+      "size": 1820,
       "binding": 1
     }
   ],
@@ -67,7 +73,30 @@
     "HandleSaveGameEvent__14PackageHandlerUiP8FEObject": "0x8018882c",
     "g_Shell": "0x802f4420",
     "g_GameFlow": "0x802f9ce0",
-    "g_bCoopMultiplayer": "0x802c1b2c"
+    "g_bCoopMultiplayer": "0x802c1b2c",
+    "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8",
+    "PlayShellSound__12ShellManager15EShellSoundType": "0x80181a44",
+    "GetProfilesCRCValue__13CGameSettings": "0x8017180c",
+    "RestoreSlotBackup__13CGameSettings": "0x801703b4",
+    "QueuePackageSwitch__7FEnginePCcP9FEPackage": "0x8004eebc",
+    "uSET_PROFILE.3540": "0x803e8940",
+    "_.tmp_0.3541": "0x803e8944",
+    "uKEYBOARD_DONE.3542": "0x803e8948",
+    "_.tmp_1.3543": "0x803e894c",
+    "uPROFILE_INVALID.3544": "0x803e8950",
+    "_.tmp_2.3545": "0x803e8954",
+    "uSAVE.3546": "0x803e8958",
+    "_.tmp_3.3547": "0x803e895c",
+    "uDECLINE_SAVE.3548": "0x803e8960",
+    "_.tmp_4.3549": "0x803e8964",
+    "uPREV_DEVICE.3550": "0x803e8968",
+    "_.tmp_5.3551": "0x803e896c",
+    "uNEXT_DEVICE.3552": "0x803e8970",
+    "_.tmp_6.3553": "0x803e8974",
+    "uDeviceSelectButton.3554": "0x803e8978",
+    "_.tmp_7.3555": "0x803e897c",
+    "uBACK.3556": "0x803e8980",
+    "_.tmp_8.3557": "0x803e8984"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
@@ -75,14 +104,33 @@
   "original_file_index": 1985,
   "local_externals": [
     "uARROW_UP",
-    "uARROW_DOWN"
+    "uARROW_DOWN",
+    "uSET_PROFILE.3540",
+    "_.tmp_0.3541",
+    "uKEYBOARD_DONE.3542",
+    "_.tmp_1.3543",
+    "uPROFILE_INVALID.3544",
+    "_.tmp_2.3545",
+    "uSAVE.3546",
+    "_.tmp_3.3547",
+    "uDECLINE_SAVE.3548",
+    "_.tmp_4.3549",
+    "uPREV_DEVICE.3550",
+    "_.tmp_5.3551",
+    "uNEXT_DEVICE.3552",
+    "_.tmp_6.3553",
+    "uDeviceSelectButton.3554",
+    "_.tmp_7.3555",
+    "uBACK.3556",
+    "_.tmp_8.3557"
   ],
   "profile_from": "handler_saveprofile.json",
-  "evidence": "docs/research/frontend-menu-events.md",
+  "evidence": "docs/research/frontend-mp-options.md",
   "context_units": [
     "handler_saveprofile"
   ],
   "comparison_functions": [
-    "HandleTick__18HandlerSaveProfile"
+    "HandleTick__18HandlerSaveProfile",
+    "HandleEvent__18HandlerSaveProfileUiP8FEObjectUl"
   ]
 }

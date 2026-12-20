@@ -185,13 +185,12 @@ for pose animation. They call through the established base interface. Compound
 construction initializes the independently established 28-byte object. Type-ID
 copies and destruction retain the observed halfword temporary.
 
-Memory-pool fragments reconstruct cleanup, indexed free, usage and map-based
-factory behavior. Embedded animation types bypass deletion; ordinary objects
+Memory-pool fragments reconstruct allocation, cleanup, indexed free, usage and
+map-based factory behavior. Embedded animation types bypass deletion; ordinary objects
 retain the original virtual destruction followed by type-based free. The named
 free-list storage has 26 pointers but its size table has only 25 halfwords; these
 extents are deliberately not conflated. The manager deleting destructor passes
-four bytes. Original pool storage and allocation bodies still outside the
-accepted fragments remain external.
+four bytes. Original pool storage remains external.
 
 Scratch buffers have twelve-byte records and a named three-record global array.
 Freeing decrements the reference count first and clears only the buffer pointer.
@@ -205,9 +204,8 @@ evaluator and six transformation helpers are described below.
 
 The stateless F3 and quaternion control fragments contribute ten functions each,
 852 and 896 code bytes respectively. Each complete native 184-byte vtable and
-8-byte conversion constant pool also matches. The larger evaluators remain
-original context in the verified image; the Q evaluators now have
-[maintained partial source](#partial-stateless-quaternion-evaluators).
+8-byte conversion constant pool also matches. The F3 fast evaluator is linked from source. See [F3 sampling](#stateless-f3-sampling)
+and the [Q comparison source](#partial-stateless-quaternion-evaluators) for the remaining evaluators.
 A matching control fragment does not imply decoded format coverage.
 
 Both function objects occupy 24 bytes, with previous-key halfword at sixteen,
@@ -449,8 +447,7 @@ packed-field decoder, deleting destructor, length lookup and generic `Eval`
 wrapper. The control fragment also verifies its eight-byte conversion pool at
 `0x802beb98` and complete 184-byte native virtual table at `0x802ec720`.
 The separately emitted inline metadata accessor is natively stripped; it generates
-no extra constant pool and is used in the accepted decoder. The main `EvalState`
-and `FindTime` implementations remain original code. In particular, the original
+no extra constant pool and is used in the accepted decoder. The main `EvalState` remains original code. The original
 backward-search path at `0x801edb4c` stores the key pointer to a stack slot and
 loads those bits as a float, rather than loading the pointed-to timestamp. That
 observation is an unresolved reconstruction lead, not accepted evaluator source
@@ -461,7 +458,13 @@ the original evaluator identifies the cached key index at `+0x10`. The map view 
 and a variable array of halfword field descriptions beginning at `+0x0a`.
 The key-count and key-size fields follow the attributed reference and independent
 inspection of the original evaluator; they establish no complete allocation or
-portable file format. `State` and `StateTest` remain opaque.
+portable file format. `FindTime` at `0x801edca8` now has a matching body.
+It rounds the first key up to a four-byte boundary after the halfword field table.
+It skips timestamps at or before the requested time and decodes the next candidates
+to local storage. The predicate at table offset eight accepts or rejects each
+candidate. On failure the output time is untouched. The state buffer view fits
+the stack allocation and the predicate is a scoped virtual interface. Their full
+historical definitions are unknown.
 
 Each field description uses bits 15–13 as a stored-width exponent, bits 12–11
 plus one as the destination byte width, and its low byte as a destination offset.
@@ -1020,3 +1023,73 @@ The PowerPC fixtures cover state file hits and misses, dotted and unqualified
 joint names, authored and direct transitions, the promotion threshold, both
 quaternion signs and sparse masks. They use stubbed external calls and controlled
 object storage. No in-game playback is implied.
+
+
+## Stateless F3 sampling
+
+The fast evaluator at `0x80205438` matches all 868 code bytes and the eight-byte
+constant pool at `0x802bf268`. The entry caches the floor-key halfword and
+delegates masked work. The map has one 32-byte record per animated vector
+following its 24-byte header. Each record supplies three scale factors at
+`+0x10`. Samples are signed halfword triples in frame order. Constant float
+triples start at the next word boundary after those samples. Output halfwords
+are float-slot indices into the SQT buffer. Interpolation takes place after
+each triple has been scaled.
+
+`FnStatelessF3Eval.cpp` keeps time selection and masked sampling under
+`DECOMP_COMPARE`. The comparison owns the complete 32-byte constant pool at
+`0x802bf248`. Its first body is 1,460 bytes against 1,476 original bytes.
+The 1,052-byte masked body starts sixteen bytes early in the native comparison.
+The observed differences include register allocation and control flow. Both
+original bodies remain in the verified image. The sparse path uses a previous
+key hint and stored timestamps. A masked-out vector consumes no packed input.
+The constant pass tests the mask indices derived from the animated slots.
+The caller must supply a valid map, including suitable channel counts for the
+120-byte local index array.
+
+## Animation map and channel dispatch
+
+`StatelessQ::InitAnimMemoryMap` and `StatelessF3::InitAnimMemoryMap` copy the
+first word of a temporary function object's virtual layout to the reserved
+24-byte prefix. For a companion F3 mapping the Q initializer also binds the
+map through virtual slot `+152` and replaces the pointer at `+16` with the
+function object's address. The scoped binding header keeps calls to the
+existing out-of-line constructors and destructors. The full control views
+continue to own those bodies.
+
+`MemoryPoolManager` uses indexed free-list heads for fixed-size blocks.
+Variable-size allocations take the low eight bits of `size >> 4`, with a
+four-byte bucket header before the returned address. An empty bucket advances
+the pool by four bytes plus `16 * (bucket + 1)`. Both paths reuse a linked
+head without advancing the pool. `AttributeBlock::GetAttribute` searches a
+sorted table of eight-byte records by unsigned halfword ID and writes the
+pointer word only on a hit.
+
+`FnGraft` evaluates children in array order. `FnPoseMirror` forwards directly
+when disabled. Otherwise it redirects evaluation to scratch storage and calls
+`Skeleton::MirrorPose`. A failed SQT evaluation suppresses the mirror call.
+`FnEventBlender` subtracts each child's own time offset. Before or at the lower
+bound the first child runs, after or at the upper bound the second runs. Within
+the interval, modes zero and one select one child and other modes invoke both
+in order. The deleting destructors establish sizes of 20, 32 and 44 bytes for
+these three wrappers. The complete 160-byte native tables are retained.
+
+## Aim modifier initialization
+
+The constructor, enable switch, joint initialization and both the derived and
+base deleting destructors match GR8E69. The native tables at `0x802e2e80` and
+`0x802e2ea0` each occupy 32 bytes. The derived object occupies 364 bytes.
+Disabling it clears active state, requests a reset and sets the weight to one.
+Initialization stores sine and cosine of half the configured angle. Starting
+at the target, it inserts each ancestor at the start of a path in embedded
+storage. The rotation records walk in the opposite direction from the last
+joint to the first joint, inclusive. Each record starts with an identity
+quaternion after its four-byte index. Valid skeleton links and capacities
+of 24 path entries and eight joint records are caller preconditions.
+`ModifyPose` remains original code.
+
+`tests/test_aim_and_stateless.py` compares PowerPC calls against the original
+for joint order, reset state, direct and masked vector decoding, sparse time
+selection and FPS scaling. The channel and allocation fixtures exercise
+independent function entries. These local checks use Unicorn and synthetic
+inputs. They do not establish in-game behavior.

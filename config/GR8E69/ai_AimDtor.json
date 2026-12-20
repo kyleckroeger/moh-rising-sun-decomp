@@ -1,0 +1,52 @@
+{
+  "id": "ai_AimDtor",
+  "source": "src/eala/AimDtor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8007e9cc",
+      "size": 140
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q34EALA9Character11AimModifier",
+      "address": "0x802e2e80",
+      "size": 32,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._Q34EALA9Character11AimModifier",
+      "address": "0x8007e9cc",
+      "size": 140,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "DWI_free": "0x801a8894",
+    "_vt.Q44EALA9Character13Choreographer12PoseModifier": "0x802e2ea0",
+    "__builtin_delete": "0x801a8990",
+    "ModifyPose__Q34EALA9Character11AimModifierfPf": "0x8007d8a0"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AimModifier.cpp",
+  "original_file_index": 558
+}

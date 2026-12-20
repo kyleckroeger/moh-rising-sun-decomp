@@ -15,7 +15,7 @@ enum EAStarDestinationInfo { AStarDestinationUnknown = 0 };
 // Coefficient names and parameterStep describe their observed use.
 class CAISplinePathSegment {
 public:
-    unsigned char unknown00[4];
+    CAISplinePathSegment *next;
     float parameterStep;
     unsigned char unknown08[8];
     CVector3 cubic, quadratic, linear, constant;

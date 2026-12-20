@@ -1,0 +1,74 @@
+{
+  "id": "gba_comms",
+  "source": "src/game/gba_comms.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80058110",
+      "size": 256
+    }
+  ],
+  "functions": [
+    {
+      "name": "GBAComms_Init__Fv",
+      "address": "0x80058110",
+      "size": 168,
+      "binding": 1
+    },
+    {
+      "name": "GBAComms_IncPacketCounter__Fv",
+      "address": "0x800581b8",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "GBAComms_ResetPacketCounter__Fv",
+      "address": "0x800581cc",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "GBAComms_GetPacketCounter__Fv",
+      "address": "0x800581f8",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "GBAComms_GetCommsBuffer__Fv",
+      "address": "0x80058204",
+      "size": 12,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GBAInit": "0x8023f8fc",
+    "OSGetTick": "0x8025af94",
+    "OpenCallback__FP14GbaThreadParamPv": "0x80057e08",
+    "HostID": "0x802ee710",
+    "Param": "0x802ee714",
+    "Thread": "0x802ef168",
+    "ThreadStack": "0x802efdc8",
+    "GbaThreadInit__FlP14GbaThreadParamP8OSThreadPUcUllPFP14GbaThreadParamPv_vT3l": "0x80057d64",
+    "SESSION_ID": "0x802f3fdc",
+    "gPacketCounter": "0x802f3fe0",
+    "Pos": "0x802f3ddc"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "GBA.cpp",
+  "original_file_index": 365
+}

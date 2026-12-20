@@ -1,0 +1,89 @@
+{
+  "id": "game_sprite_setup",
+  "source": "src/game/game_sprite_setup.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8005d268",
+      "size": 528
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80299ad0",
+      "size": 4
+    },
+    {
+      "name": ".data",
+      "address": "0x802c1be0",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "InitClass__7CSpriteP7CScreen",
+      "address": "0x8005d268",
+      "size": 264,
+      "binding": 1
+    },
+    {
+      "name": "ShutdownClass__7CSprite",
+      "address": "0x8005d370",
+      "size": 88,
+      "binding": 1
+    },
+    {
+      "name": "Init__7CSpriteP9ShapeFile",
+      "address": "0x8005d3c8",
+      "size": 176,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_pScreen": "0x802c1bc8",
+    "_12EAGLInternal.EAGLMalloc": "0x802d2e08",
+    "pEaglDrawTex": "0x802c1bd8",
+    "pEaglDraw": "0x802c1bdc",
+    "__Q24EAGL12DrawTextured": "0x801e6de0",
+    "Init__Q24EAGL12DrawTextured": "0x801e6fec",
+    "GetState__Q24EAGL12DrawTextured": "0x801e84fc",
+    "SetTransparencyMethod__Q24EAGL12GeoPrimStateQ24EAGL18TransparencyMethod": "0x801df238",
+    "SetAlphaBlendMode__Q24EAGL12GeoPrimStateQ24EAGL14AlphaBlendMode": "0x801df1f8",
+    "SetDepthTestMethod__Q24EAGL12GeoPrimStateQ24EAGL15DepthTestMethod": "0x801df1ec",
+    "SetAlphaCompareValue__Q24EAGL12GeoPrimStatei": "0x801df210",
+    "SetAlphaTestEnable__Q24EAGL12GeoPrimStateb": "0x801df204",
+    "SetAlphaTestMethod__Q24EAGL12GeoPrimStateQ24EAGL15AlphaTestMethod": "0x801df21c",
+    "__Q24EAGL11DrawGouraud": "0x801e6138",
+    "Init__Q24EAGL11DrawGouraud": "0x801e6318",
+    "GetState__Q24EAGL11DrawGouraud": "0x801e840c",
+    "_._Q24EAGL11DrawGouraud": "0x801e6228",
+    "_._Q24EAGL12DrawTextured": "0x801e6ed8",
+    "offsetPtr__H1Z5SHAPE_RPX01i_v": "0x80279478",
+    "__Q24EAGL3TARPC5SHAPE": "0x801e09cc",
+    "SetClampMode__Q24EAGL3TARQ24EAGL9ClampMode": "0x801e0b6c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "sprite.cpp",
+  "original_file_index": 416,
+  "local_externals": [
+    "g_pScreen",
+    "pEaglDrawTex",
+    "pEaglDraw"
+  ]
+}

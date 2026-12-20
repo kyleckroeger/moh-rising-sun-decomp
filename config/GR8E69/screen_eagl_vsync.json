@@ -1,0 +1,61 @@
+{
+  "id": "screen_eagl_vsync",
+  "source": "src/game/screen_eagl_vsync.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8005c2c0",
+      "size": 164
+    }
+  ],
+  "functions": [
+    {
+      "name": "MemInit__11CScreenEAGL",
+      "address": "0x8005c2c0",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "MohGcVSyncCallback__FUl",
+      "address": "0x8005c2f4",
+      "size": 112,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "EAGL_new__FUiPCc": "0x8005c0f4",
+    "SetNewOverride__Q24EAGL6DevicePFUiPCc_Pv": "0x801db468",
+    "EAGL_delete__FPvUi": "0x8005c2a0",
+    "SetDeleteOverride__Q24EAGL6DevicePFPvUi_v": "0x801db474",
+    "framecount.3030": "0x802c1bac",
+    "Get__Q24EAGL6Device": "0x801db480",
+    "GetCurrentRenderContext__CQ24EAGL6Device": "0x801db43c",
+    "_Q212EAGLInternal20RenderContextPrivate.gDrawsDone": "0x802cdb34",
+    "ProcessEndFrame__Q212EAGLInternal20RenderContextPrivate": "0x801dc69c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Screen.cpp",
+  "original_file_index": 396,
+  "local_externals": [
+    "EAGL_new__FUiPCc",
+    "EAGL_delete__FPvUi",
+    "framecount.3030"
+  ]
+}

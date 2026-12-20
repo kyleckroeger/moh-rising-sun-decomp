@@ -1,0 +1,52 @@
+{
+  "id": "ai_targeting_calculate",
+  "source": "src/ai/targeting_calculate.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800ed574",
+      "size": 788
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a47c4",
+      "size": 24
+    }
+  ],
+  "functions": [
+    {
+      "name": "CalculateTargetPosition__12CAITargeting",
+      "address": "0x800ed574",
+      "size": 788,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "Init__15CAILaggedVectorff": "0x800ef3a0",
+    "Reset__15CAILaggedVectorRC8CVector3T1": "0x800ef3ac",
+    "MathFunRandomRealSigned__Fff": "0x80133ac0",
+    "UpdatePostionOffsetMin__12CAITargeting": "0x800ed888",
+    "GetPosition__C9CAITarget": "0x800eea68",
+    "Distance__C8CVector3RC8CVector3": "0x8007bcd4",
+    "AdjustAimPosition__12CAITargetingP8CVector3iP24AIFILTER_WEAPON_AIM_MODE": "0x800ee26c",
+    "g_aigAIFilterGlobalObject": "0x80309bfc"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AITargeting.cpp",
+  "original_file_index": 1071
+}

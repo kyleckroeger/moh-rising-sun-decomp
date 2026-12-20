@@ -227,6 +227,8 @@ template <class T> class fast_vec {
     }
 
     void push_back(const T &value) { data[count++] = value; }
+    int size() const { return count; }
+    T &operator[](int index) { return data[index]; }
     T &back() { return data[count - 1]; }
     void pop_back() { count--; }
     void clear() { count = 0; }

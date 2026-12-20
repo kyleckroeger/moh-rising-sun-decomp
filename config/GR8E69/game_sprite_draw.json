@@ -1,0 +1,76 @@
+{
+  "id": "game_sprite_draw",
+  "source": "src/game/game_sprite_draw.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8005d644",
+      "size": 1204
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80299ae8",
+      "size": 16
+    },
+    {
+      "name": ".rodata.half",
+      "address": "0x80299ae4",
+      "size": 4,
+      "target_name": ".rodata"
+    }
+  ],
+  "functions": [
+    {
+      "name": "Draw__7CSpriteffG6CColor",
+      "address": "0x8005d644",
+      "size": 1204,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "Get__Q24EAGL6Device": "0x801db480",
+    "GetCurrentRenderContext__CQ24EAGL6Device": "0x801db43c",
+    "GetCurrentVolatileBuffer__Q24EAGL22RenderContextExtension": "0x801dcca8",
+    "pEaglDrawTex": "0x802c1bd8",
+    "_7CScreen.m_sWidthScale": "0x8045257c",
+    "_7CScreen.m_sHeightScale": "0x80452580",
+    "SetTexture__Q24EAGL12DrawTexturedPQ24EAGL3TAR": "0x801e7bf0",
+    "Begin__Q24EAGL12DrawTexturedQ24EAGL13PrimitiveType": "0x801e7578",
+    "_7CScreen.m_2dXScale": "0x802c1b90",
+    "_7CScreen.m_2dXDisp": "0x802c1b98",
+    "floorf": "0x80270940",
+    "_7CScreen.m_2dYScale": "0x802c1b94",
+    "_7CScreen.m_2dYDisp": "0x802c1b9c",
+    "Coord__Ffff": "0x8005d478",
+    "Color__FRC6CColor": "0x8005d4c4",
+    "STQ__C7CSpriteff": "0x8005d4f8",
+    "AddVertex__Q24EAGL12DrawTexturedRC6COORD3RCQ24EAGL6ColourRC6COORD2": "0x801e7974",
+    "End__Q24EAGL12DrawTextured": "0x801e772c",
+    "InternalFlush__Q24EAGL12DrawTextured": "0x801e8414"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "sprite.cpp",
+  "original_file_index": 416,
+  "local_externals": [
+    "pEaglDrawTex",
+    "Coord__Ffff",
+    "Color__FRC6CColor"
+  ]
+}

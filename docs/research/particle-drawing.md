@@ -36,13 +36,13 @@ pool can be linked intact, class setup remains exact and unlinked.
 The verified code counts both once. `Create` and `BeginUpdate` are separate exact
 ranges. The latter shares its literal pool with `Draw`. See [ParticleRecipes.md](../ParticleRecipes.md).
 
-The visibility comparison adapts [Frontline's CC0 visibility routine](https://github.com/kyleckroeger/moh-frontline-decomp/blob/0c72cd69ec2edfdf286e1ebfe90cb466daaca801/src/game/particlesystem_visible.cpp)
+The linked visibility routine adapts [Frontline's CC0 visibility routine](https://github.com/kyleckroeger/moh-frontline-decomp/blob/0c72cd69ec2edfdf286e1ebfe90cb466daaca801/src/game/particlesystem_visible.cpp)
 by kyleckroeger and contributors. GR8E69 tests bit 31, transforms the box
 in place and uses six planes starting at camera offset 368. The renderer
-computes camera distance separately. At 0x800621f0 the two bodies each
-occupy 848 bytes. The last loop differs in floating-point register allocation
-and scheduling, with 38 differing bytes. Both constants match. The helper
-boundaries and temporary names are inferred.
+computes camera distance separately. At 0x800621f0 the 848-byte function
+and both constants match. Giving all four dot products an explicit running
+sum reproduces the final loop's floating-point register allocation and
+instruction order. The helper boundaries and temporary names are inferred.
 
 ## Checks
 

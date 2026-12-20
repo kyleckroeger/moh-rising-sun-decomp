@@ -1,0 +1,71 @@
+{
+  "id": "compare_handler_nameentry_init",
+  "source": "src/frontend/handler_nameentry_init.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80190d68",
+      "size": 1236
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b27e8",
+      "size": 172
+    }
+  ],
+  "functions": [
+    {
+      "name": "Init__16HandlerNameEntryPCc",
+      "address": "0x80190d68",
+      "size": 144,
+      "binding": 1
+    },
+    {
+      "name": "HandleEvent__16HandlerNameEntryUiP8FEObjectUl",
+      "address": "0x80190df8",
+      "size": 1092,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "SetObjectListIndex__14PackageHandlerPcUi": "0x8018798c",
+    "InKeyboard__20HandlerProfileSelect": "0x8018f3c0",
+    "InKeyboard__16HandlerMPProfile": "0x8018a234",
+    "FEHashUpper__FPCc": "0x800499a4",
+    "strlen": "0x80266b70",
+    "PlayShellSound__12ShellManager15EShellSoundType": "0x80181a44",
+    "IsCoopOnTop__12ShellManagerUc": "0x80182600",
+    "GetProfile__13CGameSettingsUi": "0x801719cc",
+    "TotalReset__14SPlayerProfile": "0x801719f8",
+    "CopyNameIntoSettings__13CGameSettingsPCci": "0x8016f560",
+    "InitializeFinishedLevelData__13CGameSettingsi": "0x8016dda4",
+    "strcmp": "0x802669b4",
+    "PerformTotalReset__13CGameSettingsPCc": "0x8016d29c",
+    "sprintf": "0x80263a3c",
+    "strncpy": "0x80266dd4",
+    "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8",
+    "GetPortNum__C14CDeviceManagerUc": "0x800d6840",
+    "GetCurrentLanguage__14PackageHandler": "0x80188c8c",
+    "GetString__C11FELocalizerPCcUl": "0x8004afd0",
+    "Convert__C12FEWideStringPc": "0x80056bd8",
+    "HandleSaveGameEvent__14PackageHandlerUiP8FEObject": "0x8018882c",
+    "HandleEvent__22HandlerVirtualKeyboardUiP8FEObjectUl": "0x801967a4",
+    "g_GameSettings": "0x802f80c8",
+    "g_Shell": "0x802f4420",
+    "g_inputMgr": "0x803077c4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "handlerNameEntry.cpp",
+  "original_file_index": 1764,
+  "profile_from": "handler_nameentry_init.json",
+  "evidence": "docs/research/frontend-online-menus.md",
+  "comparison_functions": [
+    "HandleEvent__16HandlerNameEntryUiP8FEObjectUl"
+  ],
+  "context_units": [
+    "handler_nameentry_init"
+  ]
+}

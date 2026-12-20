@@ -16,7 +16,16 @@ class Device {
 public:
     unsigned int unknown_0;
     EAGLInternal::DevicePrivate privateData; // +4
+    unsigned char unknown_8[12]; // Screen.cpp requests 20 bytes in total.
+    Device();
+    ~Device();
+    int Init();
+    RenderContext *NewRenderContext();
+    void *operator new(unsigned int n) { return EAGLInternal::EAGLMalloc(n, 0); }
     static Device* Get();
+    static void SetNewOverride(void *(*)(unsigned int, const char *));
+    static void SetDeleteOverride(void (*)(void *, unsigned int));
+    void DeleteRenderContext(RenderContext *);
     RenderContext* GetCurrentRenderContext() const;
     RenderContextBase* GetCurrentContext() const;
 };

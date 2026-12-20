@@ -1,0 +1,45 @@
+{
+  "id": "compare_gba_worker",
+  "source": "src/game/gba_worker.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80057724",
+      "size": 1600
+    }
+  ],
+  "functions": [
+    {
+      "name": "GbaThreadMain__FPv",
+      "address": "0x80057724",
+      "size": 1600,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "OSReceiveMessage": "0x80258144",
+    "OSGetTime": "0x8025af7c",
+    "GBAReset": "0x8023faf8",
+    "GBAGetStatus": "0x8023fa04",
+    "GBAWrite": "0x80240cc8",
+    "GbaContext": "0x802ef0e4",
+    "GBARead": "0x80240b70",
+    "SIProbe": "0x8025eca8",
+    "GBAJoyBoot": "0x80240a5c",
+    "GbaThreadInitGbaContext__FP14GbaThreadParami": "0x800573cc",
+    "GbaThreadReadContext__FP14GbaThreadParam": "0x80057608",
+    "GbaThreadSleep__Fx": "0x80057470"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "GBA.cpp",
+  "original_file_index": 365,
+  "comparison_functions": [
+    "GbaThreadMain__FPv"
+  ],
+  "context_units": [],
+  "profile_from": "gba_thread.json",
+  "evidence": "docs/Frontend.md#game-boy-advance-link"
+}

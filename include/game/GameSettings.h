@@ -154,7 +154,13 @@ struct SPlayerProfile {
     int coopMedals;                  // +0xc3b4
     int coopUnlockedLevels;          // +0xc3b8
     int coopCheats;                  // +0xc3bc
-    char names[17][17];              // +0xc3c0; TotalReset writes "DEFAULT" to the first.
+    union {
+        char names[17][17]; // +0xc3c0, TotalReset writes "DEFAULT" to the first.
+        struct {
+            char onlineName[17];
+            char favorites[16][17];
+        };
+    };
     unsigned char unknown_c4e1;      // +0xc4e1
     unsigned char unknown_c4e2;      // +0xc4e2
     unsigned int unknown_c4e3a : 4;  // +0xc4e3
@@ -330,7 +336,7 @@ class CGameSettings {
     void ButtonArrayToKeymap(short *, KEYMAP *);
     int GetSoundModeValue(int);
     void SetSoundModeValue(int, ESoundMode);
-    int CurrentLevelIsShell() const;
+    bool CurrentLevelIsShell() const;
     void BindKeyToEvent(KEYMAP *, unsigned short, unsigned short);
     void SetUpButtonConfig(int, short *);
     int PlayerLevelDataIndex(int, int);
@@ -437,9 +443,9 @@ inline bool CurrentRecordHasReplayItem(int item) {
 // Observed field of the 0x14-byte game-flow global.
 struct GameFlowView {
     int unknown_0;
-    int levelIsShell; // +0x4; Init stores CurrentLevelIsShell.
+    bool levelIsShell; // +0x4; Init stores CurrentLevelIsShell.
     int levelEnding; // +0x8; set by BIFunc_EndLevel and CPauseMenu::RestartLevel.
-    int startingMP; // +0xc; set by SetStartMPDataFromShell and by the pause menu when quitting to the shell. Name inferred and doubtful.
+    bool startingMP; // +0xc; set by SetStartMPDataFromShell and by the pause menu when quitting to the shell. Name inferred and doubtful.
     int unknown_10; // +0x10; set by HandlerLoadGame::OnAccept when the level is unchanged.
 };
 extern GameFlowView g_GameFlow;

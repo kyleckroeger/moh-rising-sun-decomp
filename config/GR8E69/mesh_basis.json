@@ -1,0 +1,46 @@
+{
+  "id": "mesh_basis",
+  "source": "src/staticmesh/mesh_basis.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8019f064",
+      "size": 512
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b5dc4",
+      "size": 20
+    }
+  ],
+  "functions": [
+    {
+      "name": "GetBasis__C11CStaticMeshR8CVector3N21",
+      "address": "0x8019f064",
+      "size": 512,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "min__H1Zf_X01X01_X01": "0x8027c900",
+    "max__H1Zf_X01X01_X01": "0x8027c8e8"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "staticmesh.cpp",
+  "original_file_index": 2056
+}

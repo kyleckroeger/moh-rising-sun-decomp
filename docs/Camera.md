@@ -235,3 +235,26 @@ record the remaining six bytes per method at that stage.
 checks each axis with the matrix class initialized and uninitialized.
 It stubs rotation construction, checks the requested axis and angle, and
 compares the updated objects on PowerPC. This leaves in-game behavior untested.
+
+## Embedded camera initialization
+
+The player and EAGL screen constructor comparisons share
+[CameraInit.h](../include/game/CameraInit.h). These AI-assisted helpers
+operate on existing storage. They initialize the observer link, scene
+node prefix and camera table, set the clipping distances and projection
+values, check the matrix class, initialize the first two matrices with
+slot zero and construct ten frustum planes. The last write clears the
+script pointer at +0x2b0. Both comparisons retain complete literal pools.
+The 0x2c0-byte slot in the screen corroborates the global camera's
+storage extent without assigning meaning to the final twelve bytes.
+
+## Frustum setup
+
+`CFrustum::Set` at `0x8012cd20` matches the 992-byte function and its
+24-byte constant pool. The first two planes use opposite Y normals with
+negative near and positive far distances. The next four use the larger of
+the two projection values for finite inputs. The final four use the separate
+projection values multiplied by two, then by `2047.9375`, then divided by
+the corresponding signed screen dimensions. The screen and viewport
+arguments are unused. Normalization skips the zero Z term on horizontal
+planes. Each plane keeps the existing fourth vector word and trailing bytes.

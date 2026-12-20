@@ -2,6 +2,7 @@
 // holds its entry point at +0x18, a section table offset at +0x1c and a section count at +0x2c.
 // Section record members are inferred from use.
 #include "MohLoader.h"
+#include "MohModule.h"
 #include <string.h>
 
 extern "C" {
@@ -35,23 +36,6 @@ void FONT_restore();
 void REAL_restore();
 }
 void CheckDiscDriveSyncTask(int, int);
-
-struct ModuleSection {
-    unsigned char unknown00[4];
-    int fileOffset;     // +0x04
-    char *address;      // +0x08
-    unsigned char unknown0c[4];
-    unsigned int fileSize; // +0x10
-    int memorySize;     // +0x14
-    unsigned char unknown18[8];
-};
-struct ModuleImage {
-    unsigned char unknown00[0x18];
-    void (*entry)();    // +0x18
-    int sectionTable;   // +0x1c
-    unsigned char unknown20[0x2c - 0x20];
-    short sectionCount; // +0x2c
-};
 
 class CSprite {
 public:

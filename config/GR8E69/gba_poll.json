@@ -1,0 +1,50 @@
+{
+  "id": "gba_poll",
+  "source": "src/game/gba_poll.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80058210",
+      "size": 484
+    }
+  ],
+  "functions": [
+    {
+      "name": "GBAComms_Loop__FP9PADStatus",
+      "address": "0x80058210",
+      "size": 484,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "Param": "0x802ee714",
+    "InputValid": "0x802f3dc8",
+    "InputData": "0x802f3dcc",
+    "Pos": "0x802f3ddc",
+    "OSSendMessage": "0x8025807c",
+    "PADReset": "0x8025c300",
+    "GBAGetStatus": "0x8023fa04",
+    "GBAInit": "0x8023f8fc",
+    "OSGetTick": "0x8025af94",
+    "HostID": "0x802ee710",
+    "SESSION_ID": "0x802f3fdc"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "GBA.cpp",
+  "original_file_index": 365
+}

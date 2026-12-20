@@ -1,8 +1,9 @@
 # Player objectives
 
-`src/objectives/` reconstructs nine `CPlayerObjectives` functions (396 executable
-bytes) from the pinned GR8E69 executable. Claude Code assisted the analysis and
-verification.
+`src/objectives/` reconstructs player objective state and display from the pinned
+GR8E69 executable. Claude Code assisted the original analysis and verification.
+See [popup and objective display](research/frontend-popup-display.md) for
+later work and measured comparisons.
 
 ## Scoped view
 
@@ -18,6 +19,7 @@ descriptive.
 | --- | --- | ---: |
 | `objectives_init` | constructor (calls `Reset`), `Reset` | 112 |
 | `objectives_show` | `ShowObjective` | 32 |
+| `objectives_display` | `UpdateObjectBaseKeyColor`, `UpdateUI` | 788 |
 | `objectives_status` | `SetObjectiveStatus`, `GetObjectiveStatus`, `GetNumCompletedObjectives`, `CheckIfAllMainObjectivsAreCompleted`, `GetNumBonusObjectives`, `GetNumCompletedBonusObjectives` | 252 |
 
 - `GetNumCompletedObjectives` counts completed records that are not bonus
@@ -25,15 +27,15 @@ descriptive.
 - `CheckIfAllMainObjectivsAreCompleted` (original spelling) compares the first count
   with the main-objective count kept by `AddObjective`.
 - `AddObjective(id, message, bonus, shown, completed)` stores the prompt and its
-  length from the message table and increments the bonus or main count. It and
-  `ChangeObjectivePrompt` match except for the order in which the parameters are
-  copied and the index is computed; they are not accepted.
+  length from the message table and increments the bonus or main count.
+  `AddObjective` and `ChangeObjectivePrompt` remain guarded comparisons.
+  Parameter copies and index computation differ from the original.
 
 Three [script built-ins](Script.md#objective-ambient-sound-and-value-built-ins)
 now call the accepted visibility and status methods through the original shared
 `g_Objectives`: `BIFunc_ShowObjective`, `BIFunc_GetObjective` and
 `BIFunc_CheckMainObjectiveStatus`. Their 368 bytes are counted in `src/script/`,
-separately from the nine methods above. The shared object's symbol has a 212-byte
+separately from the methods above. The shared object's symbol has a 212-byte
 extent at `0x803e81a4`; it remains external original storage.
 
 ## Message tables and subtitles
@@ -61,5 +63,5 @@ archive, allocation, hashing and byte-swap calls stubbed.
 ## Verification
 
 ProDG 3.8.1 with `-O2 -G0 -fno-exceptions -fno-implicit-templates` reproduces every
-accepted fragment. The complete rebuilt analysis image is identical. Runtime
-behavior has not been tested.
+accepted fragment. The isolated PowerPC checks use stubbed calls.
+In-game behavior has not been tested.

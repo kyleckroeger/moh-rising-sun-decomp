@@ -1,0 +1,64 @@
+{
+  "id": "gba_link_update",
+  "source": "src/game/gba_link_update.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80056f54",
+      "size": 1144
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80298ab8",
+      "size": 20
+    }
+  ],
+  "functions": [
+    {
+      "name": "Update__7GBALinkv",
+      "address": "0x80056f54",
+      "size": 1144,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_bInitialized": "0x802c18a0",
+    "g_GameSettings": "0x802f80c8",
+    "InitObjectList__Fv": "0x80058494",
+    "g_scene": "0x803e6d90",
+    "ObjectList_SetCurrentGBAMap__Fi": "0x800584bc",
+    "GetPlayer__C6CScenei": "0x8014ac08",
+    "mapDirection__FRC8CVector3": "0x80056dfc",
+    "AddObjectToList__Fiiiii": "0x80058454",
+    "GetNodesBegin__C6CScene": "0x8014ac18",
+    "GetNodesEnd__C6CScene": "0x8014ac28",
+    "GBAComms_GetCommsBuffer__Fv": "0x80058204",
+    "pads.6519": "0x802ee6d4",
+    "CreateCommsDataFromObjectList__FPUl": "0x800584cc",
+    "PADRead": "0x8025c618",
+    "GBAComms_Loop__FP9PADStatus": "0x80058210"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "GBALink.cpp",
+  "original_file_index": 357,
+  "local_externals": [
+    "g_bInitialized",
+    "mapDirection__FRC8CVector3",
+    "pads.6519"
+  ]
+}

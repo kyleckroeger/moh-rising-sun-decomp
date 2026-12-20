@@ -1,0 +1,93 @@
+{
+  "id": "eagl_anim_pose_adapters",
+  "source": "src/eagl_anim/PoseAdapters.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8029287c",
+      "size": 584
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q28EAGLAnim12FnPoseMirror",
+      "address": "0x802ec320",
+      "size": 160,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q28EAGLAnim7FnGraft",
+      "address": "0x802ec3c0",
+      "size": 160,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._Q28EAGLAnim7FnGraft",
+      "address": "0x8029287c",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "Eval__Q28EAGLAnim7FnGraftffPf",
+      "address": "0x802928b4",
+      "size": 152,
+      "binding": 1
+    },
+    {
+      "name": "_._Q28EAGLAnim12FnPoseMirror",
+      "address": "0x8029294c",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "Eval__Q28EAGLAnim12FnPoseMirrorffPf",
+      "address": "0x80292984",
+      "size": 148,
+      "binding": 1
+    },
+    {
+      "name": "EvalSQT__Q28EAGLAnim12FnPoseMirrorfPfPCQ28EAGLAnim8BoneMask",
+      "address": "0x80292a18",
+      "size": 172,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.Q28EAGLAnim11FnAnimSuper": "0x802ec708",
+    "__dl__Q28EAGLAnim7FnGraftPvUi": "0x80293104",
+    "__dl__Q28EAGLAnim12FnPoseMirrorPvUi": "0x80293130",
+    "MirrorPose__Q28EAGLAnim8SkeletonPfT1bPCQ28EAGLAnim8BoneMask": "0x801ebc98",
+    "GetTargetCheckSum__CQ28EAGLAnim6FnAnim": "0x801ee140",
+    "UseFPS__Q28EAGLAnim6FnAnimb": "0x801ee148",
+    "GetLength__CQ28EAGLAnim6FnAnimRf": "0x801ee150",
+    "FindMatchTime__CQ28EAGLAnim6FnAnimRCQ28EAGLAnim15MatchPhaseInputRf": "0x801ee158",
+    "EvalPhase__Q28EAGLAnim6FnAnimfRQ28EAGLAnim10PhaseValue": "0x801ee168",
+    "EvalVel2D__Q28EAGLAnim6FnAnimfPf": "0x801ee170",
+    "EvalEvent__Q28EAGLAnim6FnAnimffPPQ28EAGLAnim12EventHandlerPv": "0x801ee178",
+    "EvalWeights__Q28EAGLAnim6FnAnimfPf": "0x801ee180",
+    "EvalState__Q28EAGLAnim6FnAnimfPQ28EAGLAnim5State": "0x801ee188",
+    "EvalPose__Q28EAGLAnim6FnAnimfPCQ28EAGLAnim15PosePaletteBankPf": "0x801ee190",
+    "FindTime__Q28EAGLAnim6FnAnimRCQ28EAGLAnim9StateTestfRf": "0x801ee198",
+    "GetPhaseChan__Q28EAGLAnim6FnAnim": "0x801ee1a0",
+    "GetAttributes__CQ28EAGLAnim6FnAnim": "0x801ee1b8",
+    "GetAnimatedBones__Q28EAGLAnim6FnAnimPQ28EAGLAnim8BoneMaskRiN22": "0x801ee1a8",
+    "GetAnimatedBonesAux__Q28EAGLAnim6FnAnimPQ28EAGLAnim8BoneMaskRiN22": "0x801ee1b0",
+    "EvalSQT__Q28EAGLAnim6FnAnimfPfPCQ28EAGLAnim8BoneMask": "0x801ee160"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

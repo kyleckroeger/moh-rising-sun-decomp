@@ -1,0 +1,83 @@
+{
+  "id": "gba_initial",
+  "source": "src/game/gba_initial.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800573cc",
+      "size": 856
+    }
+  ],
+  "functions": [
+    {
+      "name": "GbaThreadInitGbaContext__FP14GbaThreadParami",
+      "address": "0x800573cc",
+      "size": 128,
+      "binding": 1
+    },
+    {
+      "name": "GbaThreadAlarmHandler__FP7OSAlarmP9OSContext",
+      "address": "0x8005744c",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "GbaThreadSleep__Fx",
+      "address": "0x80057470",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "GbaThreadReadInitialCode__FP14GbaThreadParam",
+      "address": "0x800574dc",
+      "size": 136,
+      "binding": 1
+    },
+    {
+      "name": "GbaThreadWriteInitialCode__FP14GbaThreadParam",
+      "address": "0x80057564",
+      "size": 164,
+      "binding": 1
+    },
+    {
+      "name": "GbaThreadReadContext__FP14GbaThreadParam",
+      "address": "0x80057608",
+      "size": 284,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GbaContext": "0x802ef0e4",
+    "memset": "0x80266778",
+    "HostID": "0x802ee710",
+    "OSResumeThread": "0x8025a820",
+    "OSCreateAlarm": "0x80253aac",
+    "OSGetCurrentThread": "0x80259d90",
+    "OSDisableInterrupts": "0x80257798",
+    "OSSetAlarm": "0x80253d0c",
+    "OSSuspendThread": "0x8025aaa8",
+    "OSRestoreInterrupts": "0x802577c0",
+    "GBAGetStatus": "0x8023fa04",
+    "GBARead": "0x80240b70",
+    "VersionNumber": "0x802c18a8",
+    "GBAWrite": "0x80240cc8"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "GBA.cpp",
+  "original_file_index": 365
+}

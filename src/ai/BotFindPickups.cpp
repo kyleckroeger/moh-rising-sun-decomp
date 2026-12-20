@@ -15,6 +15,13 @@ struct PickupChoice {
     unsigned char unknown1c[4];
 };
 
+static inline float Dot(const CVector3 &a, const CVector3 &b) {
+    float d = a.x * b.x;
+    d += a.y * b.y;
+    d += a.z * b.z;
+    return d;
+}
+
 static inline void Normalize(CVector3 &v) {
     float length = sqrtf(v.LengthSquared());
     if (length != 0.0f)
@@ -53,38 +60,38 @@ int CBotObject::FindHealth(CVector3 *where) {
                 }
             } else if (count < 50) {
                 Normalize(delta);
-                PickupChoice &choice = choices[count];
-                choice.position = item;
-                choice.distance = distance;
-                choice.alignment = away.x * delta.x + away.y * delta.y + away.z * delta.z;
+                (choices + count)->position = item;
+                (choices + count)->distance = distance;
+                (choices + count)->alignment = Dot(away, delta);
                 ++count;
             }
         }
     }
     if (enemyInView && count > 0) {
         for (int i = 0; i < count; ++i) {
-            choices[i].score = 0;
-            if (!(choices[i].alignment >= 0.0f)) {
-                choices[i].score = 2;
-                if (!(choices[i].alignment <= -0.7071f))
-                    choices[i].score = 3;
+            PickupChoice *choice = choices + i;
+            choice->score = 0;
+            if (!(choice->alignment >= 0.0f)) {
+                choice->score = 2;
+                if (!(choice->alignment <= -0.7071f))
+                    choice->score = 3;
             } else
-                choices[i].score = 1;
+                choice->score = 1;
         }
         PickupChoice *nearest = 0;
         best = healthDistanceLimit[0];
         for (int i = 0; i < count; ++i) {
-            if (!(choices[i].distance >= best)) {
-                best = choices[i].distance;
+            if (!((choices + i)->distance >= best)) {
+                best = (choices + i)->distance;
                 nearest = &choices[i];
             }
         }
         ++nearest->score;
         int high = 0;
         for (int i = 0; i < count; ++i) {
-            if (choices[i].score > high) {
-                high = choices[i].score;
-                *where = choices[i].position;
+            if ((choices + i)->score > high) {
+                high = (choices + i)->score;
+                *where = (choices + i)->position;
                 found = 1;
             }
         }
@@ -124,38 +131,38 @@ int CBotObject::FindAmmo(CVector3 *where) {
                 }
             } else if (count < 50) {
                 Normalize(delta);
-                PickupChoice &choice = choices[count];
-                choice.position = item;
-                choice.distance = distance;
-                choice.alignment = away.x * delta.x + away.y * delta.y + away.z * delta.z;
+                (choices + count)->position = item;
+                (choices + count)->distance = distance;
+                (choices + count)->alignment = Dot(away, delta);
                 ++count;
             }
         }
     }
     if (enemyInView && count > 0) {
         for (int i = 0; i < count; ++i) {
-            choices[i].score = 0;
-            if (!(choices[i].alignment >= 0.0f)) {
-                choices[i].score = 3;
-                if (!(choices[i].alignment <= -0.7071f))
-                    choices[i].score = 4;
+            PickupChoice *choice = choices + i;
+            choice->score = 0;
+            if (!(choice->alignment >= 0.0f)) {
+                choice->score = 3;
+                if (!(choice->alignment <= -0.7071f))
+                    choice->score = 4;
             } else
-                choices[i].score = 1;
+                choice->score = 1;
         }
         PickupChoice *nearest = 0;
         best = 10000000.0f;
         for (int i = 0; i < count; ++i) {
-            if (!(choices[i].distance >= best)) {
-                best = choices[i].distance;
+            if (!((choices + i)->distance >= best)) {
+                best = (choices + i)->distance;
                 nearest = &choices[i];
             }
         }
         ++nearest->score;
         int high = 0;
         for (int i = 0; i < count; ++i) {
-            if (choices[i].score > high) {
-                high = choices[i].score;
-                *where = choices[i].position;
+            if ((choices + i)->score > high) {
+                high = (choices + i)->score;
+                *where = (choices + i)->position;
                 found = 1;
             }
         }
@@ -196,38 +203,38 @@ int CBotObject::FindWeapon(CVector3 *where, CWeapon *weapon) {
             } else {
                 // Unlike the other two searches, GR8E69 assumes at most 50 matches here.
                 Normalize(delta);
-                PickupChoice &choice = choices[count];
-                choice.position = item;
-                choice.distance = distance;
-                choice.alignment = away.x * delta.x + away.y * delta.y + away.z * delta.z;
+                (choices + count)->position = item;
+                (choices + count)->distance = distance;
+                (choices + count)->alignment = Dot(away, delta);
                 ++count;
             }
         }
     }
     if (enemyInView && count > 0) {
         for (int i = 0; i < count; ++i) {
-            choices[i].score = 0;
-            if (!(choices[i].alignment >= 0.0f)) {
-                choices[i].score = 3;
-                if (!(choices[i].alignment <= -0.7071f))
-                    choices[i].score = 4;
+            PickupChoice *choice = choices + i;
+            choice->score = 0;
+            if (!(choice->alignment >= 0.0f)) {
+                choice->score = 3;
+                if (!(choice->alignment <= -0.7071f))
+                    choice->score = 4;
             } else
-                choices[i].score = 1;
+                choice->score = 1;
         }
         PickupChoice *nearest = 0;
         best = 10000000.0f;
         for (int i = 0; i < count; ++i) {
-            if (!(choices[i].distance >= best)) {
-                best = choices[i].distance;
+            if (!((choices + i)->distance >= best)) {
+                best = (choices + i)->distance;
                 nearest = &choices[i];
             }
         }
         ++nearest->score;
         int high = 0;
         for (int i = 0; i < count; ++i) {
-            if (choices[i].score > high) {
-                high = choices[i].score;
-                *where = choices[i].position;
+            if ((choices + i)->score > high) {
+                high = (choices + i)->score;
+                *where = (choices + i)->position;
                 found = 1;
             }
         }
