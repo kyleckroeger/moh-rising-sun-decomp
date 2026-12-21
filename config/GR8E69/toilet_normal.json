@@ -22,9 +22,15 @@
       "size": 232
     },
     {
-      "name": ".rodata",
+      "name": ".rodata.locked",
       "address": "0x802b7b88",
-      "size": 40
+      "size": 36,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b7bac",
+      "size": 4
     }
   ],
   "functions": [

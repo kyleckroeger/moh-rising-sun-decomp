@@ -21,6 +21,12 @@
       "name": ".text",
       "address": "0x8020c6c8",
       "size": 452
+    },
+    {
+      "name": ".bss",
+      "address": "0x803ff4c0",
+      "size": 32864,
+      "type": 8
     }
   ],
   "functions": [
@@ -33,7 +39,6 @@
   ],
   "externals": {
     "QEndOp__Fv": "0x8020c4b4",
-    "gCurRead": "0x803ff4c0",
     "AyncDVDCallback__FlP11DVDFileInfo": "0x8020c88c",
     "DVDReadAsyncPrio": "0x80239944"
   },

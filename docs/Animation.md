@@ -447,11 +447,11 @@ packed-field decoder, deleting destructor, length lookup and generic `Eval`
 wrapper. The control fragment also verifies its eight-byte conversion pool at
 `0x802beb98` and complete 184-byte native virtual table at `0x802ec720`.
 The separately emitted inline metadata accessor is natively stripped; it generates
-no extra constant pool and is used in the accepted decoder. The main `EvalState` remains original code. The original
-backward-search path at `0x801edb4c` stores the key pointer to a stack slot and
-loads those bits as a float, rather than loading the pointed-to timestamp. That
-observation is an unresolved reconstruction lead, not accepted evaluator source
-or a proposed behavior correction.
+no extra constant pool and is used in the accepted decoder. The [comparison for `EvalState`](research/eagl-frame-setup.md#animation-and-file-options)
+retains the original backward-search behavior at `0x801edb4c`. The target stores
+the key pointer to a stack slot and loads the pointer bits as a float.
+Isolated PowerPC tests check forward and backward selection, including a case
+where reading the pointed-to timestamp would select a different key.
 
 Deletion establishes a twenty-byte function object. Independent inspection of
 the original evaluator identifies the cached key index at `+0x10`. The map view records frame count at `+4`, field count at `+8`,
@@ -1049,6 +1049,11 @@ The caller must supply a valid map, including suitable channel counts for the
 
 ## Animation map and channel dispatch
 
+The [initializer and map dispatcher](research/eagl-frame-setup.md#animation-and-file-options)
+cover default and overridden memory managers, bank registration and typed map
+initialization. The reconstruction keeps the existing allocator override in
+place when a new default manager is allocated.
+
 `StatelessQ::InitAnimMemoryMap` and `StatelessF3::InitAnimMemoryMap` copy the
 first word of a temporary function object's virtual layout to the reserved
 24-byte prefix. For a companion F3 mapping the Q initializer also binds the
@@ -1171,3 +1176,16 @@ The ordinary STLport lookup and ownership operations stay in C++.
 
 `tests/test_animation_materials.py` compares original and native table
 addresses for complete, empty and partial final bins.
+
+## Animated texture settings by CRC
+
+The comparison for `AnimShape::InitByCRC` at `0x8006a2c0` uses the original
+eight-byte InitParams type named by the STLport insertion symbol. The class
+lookup and cached settings use the same signed key. If an animated shape is
+already loaded, its state and frame rate change immediately and both frame
+fields become minus one. The settings map is updated even when lookup fails.
+
+The native output has the original 304-byte size. The stores to the loaded
+shape at offsets 5 and 20 move after the two frame resets, giving 86.76%
+similarity. The [PowerPC fixture](../tests/test_geometry_effects.py) checks
+both lookup results with an existing map node. This remains comparison-only.

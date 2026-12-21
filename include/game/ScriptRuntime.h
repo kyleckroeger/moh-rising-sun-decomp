@@ -178,7 +178,6 @@ struct BSMessageQueueEntryView {
 };
 extern int g_MessageQueueHead;
 extern int g_MessageQueueTail;
-extern BSMessageQueueEntryView g_MessageQueue[];
 extern int BSExecuteThread(BSObject *, BSMachineThread_struct *);
 extern BSMessageListView *FindCurrentMessageListEntry(BSMachineThread_struct *, BSCode_MessageHandlerEntry_struct *);
 extern void BSMessageExecuteHandler(BSMessageRegistration_struct *, BSObject *, BSObject *, TriggerObject *, void *);

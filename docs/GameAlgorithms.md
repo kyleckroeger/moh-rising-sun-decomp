@@ -153,3 +153,19 @@ New upstream algorithm/heap dependencies are copied unmodified and hash-pinned
 with their notices in `stlport-source.json`. The same complete source build,
 validation suite and snapshot capture gates in [Progress.md](Progress.md) apply.
 The original-object baseline is separate; runtime remains untested.
+
+## Small out-of-line functions
+
+The following AI-assisted reconstructions use GR8E69 symbol names. Adjacent
+addresses establish the intervals, without implying original file boundaries.
+
+- `AnimID::Compare` orders unsigned hashes and ignores the index. The float
+  `max` and `min` instances retain the first argument on equality and select
+  the second for unordered comparisons.
+- `SCRC_Ammo::Reset` clears the weapon ID, both counts and the high bit of
+  the flag word. It preserves the other bits. The light-index setter writes
+  one indexed word with no range check.
+- The base character operator reports no authored transition. The
+  choreographer client permits looping. Its locomotion-end hook,
+  `IGameObject::IGO_Recycle`, `CFog::SetW` and the two NightRunner
+  callbacks all return immediately.

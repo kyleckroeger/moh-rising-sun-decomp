@@ -3,6 +3,7 @@
 // descriptive.
 #ifndef GAME_COMPARTMENT_H
 #define GAME_COMPARTMENT_H
+#pragma interface
 #include "CDBObject.h"
 #include "SceneNode.h"
 
@@ -28,6 +29,7 @@ class CCompartment : public ISceneNode {
     void InitInstances(CRtcFile *);
     void HideNodes(PartitionNode *);
     void CullTreeNodes(PartitionNode *, unsigned int, unsigned int);
+    virtual void Draw(CDrawContext &);
     static void DrawCompartment(CDrawContext &, void **);
     static void DrawInstance(CDrawContext &, void **);
     static struct CompartmentLights *ms_pLights;
@@ -54,7 +56,11 @@ class CCompartment : public ISceneNode {
     virtual unsigned int IsDrawEnabled() const;
     virtual int GetLocalBoundingVolume(ISceneNode::EVolumeType) const;
     virtual int GetWorldBoundingVolume(ISceneNode::EVolumeType) const;
+#ifdef COMPARTMENT_STORAGE
+    SceneNodeField word18, word1c, word20, word24, word28, word2c, word30, word34;
+#else
     unsigned char unknown_after_node[56 - sizeof(ISceneNode)];
+#endif
     CompartmentSymbols *symbols; // +0x38
     unsigned char unknown3c[4];
     CCDBObject collisionVolume;
@@ -66,6 +72,16 @@ class CCompartment : public ISceneNode {
     CDB *detailDatabase;
     unsigned int drawEnabled;
     int releasePending; // +0xb8; set when absent from the new acquire set.
+#ifdef COMPARTMENT_STORAGE
+    typedef _STL::vector<EALA::Resource::Pointer<EALA::EAGLLoader> > LoaderList;
+    _STL::vector<EAGL::Model *> models;
+    LoaderList loaders;
+    _STL::vector<EAGL::Model *> extraModels;
+    LoaderList extraLoaders;
+    _STL::vector<CInstanceModel> instanceModels;
+    _STL::vector<AnimShape> animShapes;
+    _STL::vector<AnimShape> swapShapes;
+#else
     // The symbol table shows these are _STL::vector; this view keeps that header, whose inlines
     // own .rodata strings, out of the fragments that do not reach the members.
     template <class T> struct VectorView {
@@ -79,6 +95,7 @@ class CCompartment : public ISceneNode {
     VectorView<CInstanceModel> instanceModels; // +0xfc
     VectorView<AnimShape> animShapes;          // +0x10c; updated each frame.
     VectorView<AnimShape> swapShapes;          // +0x11c; stepped by DoTextureSwap.
+#endif
 };
 
 #endif

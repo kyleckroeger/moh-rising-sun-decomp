@@ -67,7 +67,7 @@ static inline GXColor WhiteColour() {
 namespace EAGLInternal {
 extern EAGL::RenderMethod *gpRenderMethodList;
 struct ParameterSlot {
-    unsigned int unknown;
+    unsigned int elementCount;
     void* value;
 };
 // Descriptive storage fields. Twenty Render callers reserve 192 bytes for this
@@ -87,13 +87,18 @@ struct PCodeData {
     void* displayList;
     unsigned int displayListSize;
     bool textureDirty[8];
-    unsigned char unknown_50[0x28];
-    int positionIndex8;
-    int normalIndex8;
-    unsigned char unknown_80[8];
-    int colourIndex8;
-    unsigned char unknown_8c[4];
-    int textureIndex8[8];
+    union {
+        int index8[24]; // GX vertex attributes, selected by PCode opcode 8.
+        struct {
+            unsigned char unknown_50[0x28];
+            int positionIndex8;
+            int normalIndex8;
+            unsigned char unknown_80[8];
+            int colourIndex8;
+            unsigned char unknown_8c[4];
+            int textureIndex8[8];
+        };
+    };
     bool resetState;
     bool formatDirty;
     bool fastDisplayList;

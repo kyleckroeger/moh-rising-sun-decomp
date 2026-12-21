@@ -15,7 +15,7 @@ struct WeaponProperties_struct {
     float bulletSpeedScale; // +0x08; scales the bullet weight in GetBulletSpeed.
     short bulletIndex; // +0x0c; index into the bullet factory's tables.
     short projectile; // +0x0e; nonzero for projectile weapons.
-    unsigned char unknown_10[2];
+    short bulletsPerShot; // +0x10; FireBullet loop bound.
     short infoValue1; // +0x12; returned for EWeaponInfo 1; caps the reserve in AddAmo.
     char modelName[0x34 - 0x14]; // +0x14; loaded by LoadWeaponObjects.
     void *model;      // +0x34; copied to the static object by Init.
@@ -24,7 +24,7 @@ struct WeaponProperties_struct {
     float turretSpread; // +0x5c; passed to AdjustAim by FireAllTurret01s.
     short soundType;  // +0x60; returned by GetWeaponSoundType.
     short field_62;   // Nonzero selects alternate grenade-catching side bounds.
-    unsigned char unknown_64[0x68 - 0x64];
+    float noise;      // +0x64; passed to MakeNoise after a successful shot.
     short weaponType; // +0x68; returned by the weapon-type built-ins; orders the player's weapon ring.
 };
 

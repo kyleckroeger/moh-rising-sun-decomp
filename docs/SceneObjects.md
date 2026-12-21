@@ -674,3 +674,91 @@ comparison with swapped operands. This gives the sweep sort an ascending
 unsigned address order, breaking ties on the second pointer.
 [Isolated checks](../tests/test_gameplay_setup.py) include equal pairs and
 addresses on opposite sides of the signed 32-bit boundary.
+
+## Actor lifetimes
+
+The AI-assisted [moving node](../include/game/MovingNodeConstruction.h),
+[actor](../include/game/ActorConstruction.h),
+[soldier](../include/game/SoldierConstruction.h),
+[bot](../include/game/BotConstruction.h) and
+[static object](../include/game/StaticConstruction.h) views describe the
+offsets and construction order visible in GR8E69. Normal member access
+continues to use the existing scoped views. The constructors install the
+primary table, the choreographer client table at +0x38 on animated actors,
+and the game object table at +0x40 on actors or +0x3c on static objects
+and [bullets](Bullets.md#bullet-lifetimes). Those stores establish
+subobject positions. The complete class declarations remain unknown.
+The empty class-specific deallocation functions model the observed
+factory-owned lifetimes. The destructors release members and base objects
+without freeing the enclosing storage. Inlining the scene node destructor
+in the relevant units leaves the observer cleanup visible.
+
+The [Frontline soldier constructor by kyleckroeger and contributors, CC0-1.0](https://github.com/kyleckroeger/moh-frontline-decomp/blob/9ce7833e4dab6dd788bb86b43216159d6b628b35/src/game/Soldier_object_ctor.cpp)
+helped identify subobjects and suggested a default argument for matrix
+construction. The local `ActorTransform` checks the matrix class guard
+and allows an optional initial matrix. The default form reproduces the
+initialization order across soldier attachment arrays, hierarchy fields
+and the player weapon. Only the default is observed. The type and behavior
+of any non-default argument are hypotheses.
+
+- The animated base supplies the adjusted client pointer to the
+  choreographer at +0x54. Its destructor releases the light manager,
+  weak reference, mesh, skeleton, choreographer and observer state.
+  The player weapon clears its volume and list pointers on construction
+  and releases the aim overlay and crosshair before base destruction.
+- The soldier binds three fast vectors to embedded buffers of 96, 16
+  and 16 entries. It constructs eight attachment matrices, four volume
+  spheres and three aim modifiers. The first two modifiers share the
+  client at +0x1128. The third uses +0x1130. The lip sync filter records
+  32, 31, the owner and three callback addresses. Destruction releases
+  the mutex and dynamically allocated type 0 volumes before the owned
+  vector storage, head mesh reference at +0xf78 and base state.
+- A bot adds two animated volumes, eight enemy records, three graphs for
+  each of four weapon records and one more response graph. Its constructor
+  clears the byte at +0x1e94.
+- The [static constructor](../src/scene/StaticLifetime.cpp) at
+  `0x800a5e88` remains a guarded comparison. Its 524-byte body differs
+  in two register bytes at the high-address load and float load for the
+  maximum destruction timer. The original uses `r11` where the compiler
+  selects `r9` at +0x19c and +0x1d0. The differing bytes are +0x19d and
+  +0x1d1. All 20 read-only bytes agree. The 152-byte destructor verifies
+  independently. It queries game state before releasing the light and
+  traversal members.
+- An attachable object initializes twenty child slots and their matrices.
+  The hierarchy adds a CSG volume, two transforms and a touching list.
+  Its animated derivative constructs a completion task. The tank calls
+  `CommonInit` after its doodad and volume members. A thrown object
+  embeds a dummy script node and starts with an identity roll quaternion.
+
+## World object allocation
+
+The AI-assisted [world object unit](../src/scene/WorldConstructor.cpp)
+covers the 2,568-byte constructor at `0x800c3d34` and the adjacent
+388-byte destructor. The
+[Frontline world object reference by kyleckroeger and contributors, CC0-1.0](https://github.com/kyleckroeger/moh-frontline-decomp/blob/9ce7833e4dab6dd788bb86b43216159d6b628b35/src/game/world_object_dtor.cpp)
+helped identify the pool and list roles. The [lifetime view](../include/game/WorldConstruction.h)
+uses the existing DWI lists. It reserves four compartment nodes and five
+request nodes, and constructs the world volume with capacity eight.
+Both list specializations and the block pool share the allocator label
+at `0x802a018c`. The optional archive uses the separate source label at
+`0x802a02cc`. Only internally allocated pool storage is observed here.
+The supplied-buffer form is inferred from the ownership bit. The default
+request sentinel leaves thirteen words unspecified and copies the RTC
+state with no archive ownership. We have no evidence for copying an active
+request through this path.
+
+A negative visual size ends the scan. Runtime space is the largest sum of
+visual and collision sizes. Loading space is the largest sum of visual
+size and the greater of collision and RTC size. The world keeps at most
+four blocks. It allocates a separate archive of the largest RTC size
+only when that costs less than the extra loading space across all blocks.
+The minimum block size is 1,210,000 except on mission 1 level 16. Each
+block gains another 144 bytes. The pool links the blocks in ascending
+address order by walking backward. Destruction calls `ReleaseAll`,
+frees the separate archive if present, then releases member storage.
+
+The [PowerPC lifetime tests](../tests/test_actor_lifetimes.py) compare
+state and service traces on nonzero actor storage. World cases exercise
+zero, one, two and five size records, both archive choices, the special
+size rule and teardown with a live request. Subordinate constructors,
+allocators, system services and resource callbacks are isolated stubs.

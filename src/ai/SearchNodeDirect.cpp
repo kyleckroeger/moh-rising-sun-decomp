@@ -12,18 +12,6 @@ static inline CVector2 Flat(float x, float y) {
     return v;
 }
 
-// Links a pool's nodes into a free list; its body is an out-of-line instance elsewhere.
-class CAreaSearchNodePoolInit {
-public:
-    CAreaSearchNodePoolInit(CAreaSearchNode *pool, int count) : pool(pool), count(count) {}
-    void Init();
-    CAreaSearchNode *pool;
-    int count;
-};
-
-extern CAreaSearchNode s_rsnAreaAStarSearchNodePool[];
-extern CAreaSearchNodePoolInit s_AStarSearchNodePoolInit;
-extern CAreaSearchNode *s_rsnAreaAStarSearchNodeFreeList;
 
 int CAreaSearchNode::DirectPathToSearchNodeOk(CAreaSearchNode *target) {
     CLine2 line = CLine2(Flat(position.x, position.y), Flat(target->position.x, target->position.y));

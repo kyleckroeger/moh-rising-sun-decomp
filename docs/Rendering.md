@@ -5,6 +5,10 @@ property parsing and texture loading. All rendering code was reconstructed from
 the pinned target; generated data is checked separately and earns no code credit.
 Current totals are recorded in the verified progress snapshot.
 
+[Frame setup, material commands and the profiler](research/eagl-frame-setup.md)
+documents the framebuffer and PCode interpreters, overlay, texture lookup and
+the timing paths that still use comparison-only source.
+
 The first unit reconstructs `EAGL::TevStage`: 15 functions and
 1,744 executable bytes, plus 1,488 initialized data bytes and a four-byte
 constructor-table entry. Its unit manifest is
@@ -913,10 +917,11 @@ inferred from the code. An unreferenced zero word at `0x8029a5c8` sits between `
 ## Glare
 
 `CGlareManager` keeps a table of `CGlareResource` built from the level's type 15 and 16 resources, and a free-list pool
-of 64 glares tagged `source/system/freepool.h:38`. Verified: the manager's setup, reset, lookup and creation, and
-`CGlare`'s static calls and `Draw`. Inferred: member names and the record order of a glare's level resource. Not
-reconstructed: `CGlare`'s constructor and destructor, `CGlare::IsVisible` and `CGlareResource::Init` (one float register
-for a zero).
+of 64 glares tagged `source/system/freepool.h:38`. The constructor and destructor match with the
+[scoped moving-node storage](research/particle-manager.md) also used by IParticleSystem.
+The position occupies a CVector3 at `+64`. Its fourth component starts at one, as does the
+draw-enabled word at `+80`. The resource pointer follows at `+84`. The verified SetPosition
+copies only XYZ. The typed declaration retains the 112-byte pool stride.
 
 ## Decal manager
 
@@ -926,8 +931,18 @@ resource. `ClearDecals` empties every set, `Reset` also puts the manager back in
 surface's decal CRC from the collision's first contact. `Draw` submits `ExecuteDraw` to render bin 7. The contact's word at
 `+36` is read as a surface record here; that reading, and the record's two names, are inferred.
 
-Not reconstructed: the singleton's accessors (the static has no recorded file name), the constructor and destructor (they
-need `ISceneNode`'s members), `Init`, `AcquireDecal`, `InitDecalFromCollision` and `ExecuteDraw`.
+The singleton accessors now match using the local symbol `g_pSingleton` in `decal.cpp`, file index 477.
+The allocation label at `0x8029a354`, 300-byte allocation and destructor agree with
+[DecalStorage.h](../include/game/DecalStorage.h). The allocator at `+56` is passed to each
+DecalSet constructor. DrawTextured begins at `+80`. Destruction deletes each texture before
+releasing the draw object and the vector. BeginUpdate returns immediately.
+
+Init configures alpha blending, depth comparison and disabled depth writes. For each level
+resource it loads the texture named by record one, converts record six to radians, appends a set
+and uses the shape offset in the file's sixth word. A missing texture emits the warning at
+`0x8029a388` and stores a null texture. The set keeps the original resource pointer in both cases.
+The renderer state and vector growth match with the established EAGL and STLport profile.
+[PowerPC checks](../tests/test_geometry_effects.py) exercise singleton reuse and destruction.
 
 ## Character shadow
 
@@ -1141,3 +1156,56 @@ the handle and erases its entry. The screenshot helpers derive signed
 viewport offsets from the shot grid and add either a subpixel grid offset
 or the indexed Poisson sample. These exact matches verify compiled code
 and literal placement without exercising hardware rendering.
+
+## Further GR8E69 draw comparisons
+
+These functions compile under existing unit profiles with `DECOMP_COMPARE`.
+Native similarity measures instruction correspondence. The original code
+remains in the verified image for each of these paths.
+
+| Function | Similarity | Main remaining differences |
+| --- | ---: | --- |
+| CDecalManager::AcquireDecal | 99.62% | Registers for the list-size walk |
+| CDecalManager::InitDecalFromCollision | 66.37% | Vector temporaries, cross products and transformed corner stores |
+| CDecalManager::ExecuteDraw | 97.52% | List iterator stack slots and ordering of vertex loads relative to FIFO writes |
+| CGlareResource::Init | 99.85% | The first zero constant uses f0 instead of f11 |
+| CGlare::IsVisible | 77.36% | Stack addresses and copying the temporary position into COORD3 |
+| CCompartment::Draw | 87.85% | Cache search, root-box projections and matrix temporary allocation |
+
+AcquireDecal selects the first set with the requested CRC. At 256 live
+decals it removes the oldest member from a largest set, keeping the first
+set on ties. The new decal is cleared, belongs to the requested set and
+starts with a fade of minus one. The collision path optionally reverses
+the contact normal, chooses an axis from the relative magnitudes of its
+X and Z components and constructs the other two axes with cross products.
+It applies a random Z rotation and scale to the four corners. Each has
+a local normal offset of 0.005.
+
+ExecuteDraw loads matrix slot zero and updates the EAGL model matrices.
+It configures a white channel with depth and blending already set by Init,
+disables fog if active and submits quads only for nonempty lists. Each
+vertex writes three positions and two texture coordinates through the
+GameCube FIFO. The order is 0, 2, 3, 1. The tests trace all twenty writes
+of one quad, the empty-list case and fog state changes.
+
+The glare resource keeps signed fade distances for the original comparisons.
+Nonzero cone settings are corrected before conversion to cosines.
+Visibility passes the position and the radius in the third level record to
+the active viewport's sphere test.
+
+The compartment draw entry refreshes the active frustum and rebinds
+animated and swapped textures. Model drawing can reset the four light
+slots on a new frame, reuse a previous compartment's slot or select the
+next slot. It binds space for sixteen lights, filters them against the
+root box and supplies the selected mask to CullTreeNodes. This view
+preserves the original capacity assumptions. The first model uses bin 3,
+later models use distance keys in bin 8, and instance variations use bin 9.
+The original draw-context matrix is restored after the instance loop.
+The root test uses the same packed bounds as the existing
+[Frontline-derived traversal](../src/geometry/compartment_cull.cpp).
+
+[Isolated PowerPC tests](../tests/test_geometry_effects.py) compare the
+original and compiled entries, including light selection, model bins,
+resource corrections, vertex placement and the command stream. Rendering,
+texture loading and randomness are stubbed at selected call boundaries.
+These checks do not establish full-game or hardware behavior.

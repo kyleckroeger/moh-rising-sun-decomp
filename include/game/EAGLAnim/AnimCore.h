@@ -35,6 +35,7 @@ static inline int FloatToInt(float f) { return (int)f; }
 class AnimTypeId {
   public:
     enum Type {
+        ANIM_RAWPOSE = 0,
         ANIM_COMPOUND = 15,
         ANIM_DELTAF3 = 20,
         ANIM_DELTAF1 = 21,
@@ -189,6 +190,9 @@ class MemoryPoolManager {
 
   protected:
     static MemoryPoolManager *gMemoryManager;
+    static MemoryPoolManager *gDefaultMemoryManager;
+    friend class Initializer;
+    static void *operator new(unsigned int n) { return EAGLInternal::EAGLMalloc(n, 0); }
     static char *gMemoryPool;
     static char *gMemoryPoolFree;
     static unsigned int gMemoryPoolSize;

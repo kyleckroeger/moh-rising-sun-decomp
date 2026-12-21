@@ -1,0 +1,44 @@
+{
+  "id": "scene_AttachableLifetime",
+  "source": "src/scene/AttachableLifetime.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800ba26c",
+      "size": 156
+    }
+  ],
+  "functions": [
+    {
+      "name": "__17CAttachableObject",
+      "address": "0x800ba26c",
+      "size": 156,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "__13CStaticObject": "0x800a5e88",
+    "_vt.17CAttachableObject.11IGameObject": "0x802e5088",
+    "_vt.17CAttachableObject": "0x802e50a8",
+    "InitClass__7CMatrix": "0x8007a9b4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "attachobject.cpp",
+  "original_file_index": 873
+}

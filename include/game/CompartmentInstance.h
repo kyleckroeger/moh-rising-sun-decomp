@@ -21,18 +21,5 @@ class CCompartment {
     unsigned char unknownac[0xfc - 0xac];
     _STL::vector<CInstanceModel> instanceModels; // +0xfc
 };
-class CCompartment::CInstanceModel {
-  public:
-    EAGL::Model *GetVariation(int);
-    void ReserveModelSpace(int);
-    void DeleteLoaders();
-    void SetModelMatrix(const MATRIX4 &);
-    void GetBoundingSphere(COORD3 &, float &);
-    void LoadInstDef(InstanceDef *, int, CRtcFile *, CPTHeader *);
-    CInstanceModel() {}
-    CInstanceModel(const CInstanceModel &);
-    ~CInstanceModel();
-    _STL::vector<EAGL::Model *> models;
-    _STL::vector<EALA::Resource::Pointer<EALA::EAGLLoader> > loaders; // +0x10
-};
+#include "CompartmentInstanceModel.h"
 #endif

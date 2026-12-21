@@ -38,6 +38,7 @@ class CLightCache {
         int index;
         unsigned int unknown214[3];
     };
+    static int ms_iCurrSlot, ms_iLastSlot, ms_iCurrFrame;
     static Slot ms_slots[4];
     static CLightBlock ms_CompartmentLights;
 };

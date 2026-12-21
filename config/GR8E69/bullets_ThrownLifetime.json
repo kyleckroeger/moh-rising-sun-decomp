@@ -1,0 +1,66 @@
+{
+  "id": "bullets_ThrownLifetime",
+  "source": "src/bullets/ThrownLifetime.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80150924",
+      "size": 512
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a93c4",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__13CThrownBullet",
+      "address": "0x80150924",
+      "size": 348,
+      "binding": 1
+    },
+    {
+      "name": "_._13CThrownBullet",
+      "address": "0x80150a80",
+      "size": 164,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__7CBullet": "0x8014cfbc",
+    "_vt.13CThrownBullet.11IGameObject": "0x802ea588",
+    "_vt.13CThrownBullet": "0x802ea5a8",
+    "_vt.9IObserver": "0x802e9aa0",
+    "_vt.t7WeakPtr2Z10ISceneNodei12": "0x802ea558",
+    "_vt.10BSGO_Basic": "0x802e5048",
+    "_vt.10BSGO_Dummy": "0x802e6bf0",
+    "_vt.t7WeakPtr2Z10ISceneNodei8": "0x802e48b0",
+    "__19CLightVolumeManager": "0x80131758",
+    "_vt.9CVolFiber": "0x802e9890",
+    "_vt.t7WeakPtr2Z6CLighti8": "0x802e4c70",
+    "_._9IObserver": "0x8014ad64",
+    "_._9CVolFiber": "0x80140e54",
+    "_._19CLightVolumeManager": "0x80131788",
+    "_._8ISubject": "0x8014acd0",
+    "_._7CBullet": "0x8014d070"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "thrownbullet.cpp",
+  "original_file_index": 1370
+}

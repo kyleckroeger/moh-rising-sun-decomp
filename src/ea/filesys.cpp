@@ -1,3 +1,4 @@
+#include "EAFileSystemOptions.h"
 // EA's file system: operations and handles as fixed record pools, a priority
 // queue of operations run one at a time on the file device, and big-file
 // (archive) entries opened through linked header buffers. Operation handles
@@ -62,12 +63,6 @@ int readfile(HANDLE_def*, void*, int, int);
 int writefile(HANDLE_def*, void*, int, int);
 void deletefile(const char*);
 void killfiledev();
-
-struct FILESYSOPTSVIEW {
-    int unknown00;
-    void* (*malloc)(const char*, int, int);
-    int (*mfree)(void*);
-};
 
 /* inferred: an operation handle (serial in the high half, slot in the low
    byte) and the 48-byte operation record it names */

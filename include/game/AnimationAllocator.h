@@ -4,6 +4,7 @@
 #pragma interface
 #include "CharacterTask.h"
 #include "EAGLAnim/AnimCore.h"
+#include "EAGLAnim/Initializer.h"
 
 extern "C" void *DWI_alloc(const char *, int, int);
 extern "C" void DWI_free(void *);
@@ -22,13 +23,6 @@ extern "C" bool AnimationPoolContains(const AnimationPool *, void *)
     __asm__("Contains__CQ256_GLOBAL_.N.source_Character_AnimationAllocator.cppQFaaaa4PoolPv");
 extern "C" void FreeAnimationBlock(AnimationPool *, void *)
     __asm__("Free__Q256_GLOBAL_.N.source_Character_AnimationAllocator.cppQFaaaa4PoolPv");
-
-namespace EAGLAnim {
-class Initializer {
-  public:
-    static void InitInternal(unsigned int, bool);
-};
-} // namespace EAGLAnim
 
 namespace EALA {
 namespace Character {

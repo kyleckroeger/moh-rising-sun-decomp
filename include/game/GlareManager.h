@@ -3,18 +3,16 @@
 // modelled beyond the members these fragments read.
 #ifndef GAME_GLARE_MANAGER_H
 #define GAME_GLARE_MANAGER_H
+#pragma interface
 #include "TARExtension.h"
+#include "SceneNode.h"
+#include "MovingNodeStorage.h"
 #include "Toilet.h"
 #include "DrawContext.h"
-extern "C" void *memset(void *, int, unsigned int);
 extern "C" void *DWI_alloc(const char *, int, int);
-extern "C" void DWI_free(void *);
-float cosf(float);
+extern "C" float cosf(float);
 void *TLT_LoadFromRepository(const char *, int *, bool *);
 
-struct COORD3 {
-    float x, y, z;
-};
 struct CGlareRecord {
     int unknown00, unknown04;
     union {
@@ -27,7 +25,7 @@ struct CGlareRecord {
 struct CGlareRecords {
     CGlareRecord *id;
     CGlareRecord *texture;
-    CGlareRecord *unknown08;
+    CGlareRecord *sphereRadius;
     CGlareRecord *fadeStart;
     CGlareRecord *fadeEnd;
     CGlareRecord *coneInner;
@@ -47,30 +45,29 @@ class CGlareResource {
     int GetId() const { return resource->records->id->number; }
 };
 
-// Built-in fill: the original clears new vectors with memset.
-struct GlarePosition {
-    float x, y, z;
-    GlarePosition() { memset(this, 0, sizeof(*this)); }
-    operator const COORD3 &() const { return *(const COORD3 *)this; }
-};
-class CGlare {
+class CGlare : public MovingNodeStorage {
   public:
     CGlare(CGlareResource &);
+    virtual ~CGlare();
     static void InitClass();
     static void ResetClass();
     static void ShutdownClass();
     static CGlare *Create(int, bool);
     void Draw(CDrawContext &);
-    bool IsVisible(CDrawContext &) const;
-    unsigned char unknown00[0x40];
-    GlarePosition position; // +0x40
-    unsigned char unknown4c[8];
+    int IsVisible(CDrawContext &) const;
+    unsigned int IsDrawEnabled() const;
+    void SetPosition(const CVector3 &);
+    unsigned char unknown38[8];
+    CVector3 position; // +0x40
+    unsigned int drawEnabled;
     CGlareResource *resource; // +0x54
     unsigned char unknown58[0x60 - 0x58];
     CGlare *next; // +0x60
     unsigned char unknown64[0x70 - 0x64];
     void *operator new(unsigned int, void *p) { return p; }
 };
+
+typedef char GlarePoolStride[sizeof(CGlare) == 0x70 ? 1 : -1];
 
 struct GlarePool {
     CGlare *storage;

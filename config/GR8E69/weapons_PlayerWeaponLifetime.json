@@ -1,0 +1,59 @@
+{
+  "id": "weapons_PlayerWeaponLifetime",
+  "source": "src/weapons/PlayerWeaponLifetime.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800c7c1c",
+      "size": 292
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a08e8",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__19CPlayerWeaponObject",
+      "address": "0x800c7c1c",
+      "size": 192,
+      "binding": 1
+    },
+    {
+      "name": "_._19CPlayerWeaponObject",
+      "address": "0x800c7cdc",
+      "size": 100,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__11CAnimObject": "0x800a24f0",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "_vt.11CAnimObject.Q34EALA9Character19ChoreographerClient": "0x802e4468",
+    "_vt.19CPlayerWeaponObject.11IGameObject": "0x802e62a8",
+    "_vt.19CPlayerWeaponObject": "0x802e62c8",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "FreeAimOverlay__19CPlayerWeaponObject": "0x800c7d40",
+    "FreeCrosshair__19CPlayerWeaponObject": "0x800c7d84",
+    "_._11CAnimObject": "0x800a324c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "player_weapon_object.cpp",
+  "original_file_index": 912
+}

@@ -1,0 +1,73 @@
+{
+  "id": "bullets_ThrownBulletInit",
+  "source": "src/bullets/ThrownBulletInit.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80150b24",
+      "size": 3908
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a93c8",
+      "size": 256
+    },
+    {
+      "name": ".data",
+      "address": "0x802c4d7c",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "Init__13CThrownBullet18EThrownBulletTypesP29ThrownBulletProperties_structRC8CVector3T3f7EClsnIdfP10ISceneNodeb",
+      "address": "0x80150b24",
+      "size": 3908,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "Init__7CBulletb": "0x8014d0ac",
+    "g_scene": "0x803e6d90",
+    "IncludeCollision__6CSceneRC10ISceneNodeT1": "0x8014792c",
+    "AddObserver__8ISubjectP9IObserver": "0x8014ae44",
+    "sqrtf": "0x80270538",
+    "BuildTrans__7CMatrixRC8CVector3": "0x8007ade8",
+    "SetFront__7CMatrixRC8CVector3": "0x8007ae44",
+    "SetRight__7CMatrixRC8CVector3": "0x8007ae28",
+    "SetUp__7CMatrixRC8CVector3": "0x8007ae60",
+    "Add__6CSceneR10ISceneNodeP10ISceneNode": "0x80146e08",
+    "Set__9CVolFiberRC8CVector3T1": "0x801411c8",
+    "rand": "0x80265c98",
+    "Create__6CLightUi": "0x8012ff28",
+    "GetStringCRC__FPCc": "0x801acb98",
+    "Create__10CPSManagerUib15eParticleSystem": "0x80066a70",
+    "SetSystemInitialVelocity__15CParticleSystemRC8CVector3": "0x80061608",
+    "SetParticleLifetime__15CParticleSystemf": "0x800615b0",
+    "SetLocalToWorld__15CParticleSystemRC7CMatrix": "0x800615d4",
+    "DebugMsg__FPCce": "0x80279094",
+    "g_pGermanList": "0x8032d008",
+    "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90",
+    "g_bIsRubberGrenadeCheatEnabled": "0x802c4d78",
+    "g_cheats": "0x802f98e4",
+    "GrenadeAlive__24CGrenadeResponseBehaviorP13CThrownBullet": "0x800f04cc"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "thrownbullet.cpp",
+  "original_file_index": 1370
+}

@@ -163,25 +163,37 @@ def shutdown(r, fail_once):
     return r.trace
 
 
-def cosine_dispatch(r, quadrant):
+def trig_dispatch(r, case):
+    name, quadrant = case
+
     def reduce_angle():
         r.tracecall("reduce", r.fr(1))
         r.wf(r.rr(3), 0.125, -0.0001)
         return quadrant
 
-    def kernel(name):
-        r.tracecall(name, r.fr(1), r.fr(2))
-        r.fw(1, 0.25 if name == "sin" else 0.75)
+    def kernel(kind):
+        args = () if kind == "cos" else (r.rr(3),)
+        r.tracecall(kind, r.fr(1), r.fr(2), *args)
+        r.fw(1, {"sin": 0.25, "cos": 0.75, "tan": 0.5}[kind])
 
     r.at("__ieee754_rem_pio2f", reduce_angle)
-    r.at("__kernel_cosf", lambda: kernel("cos"))
-    r.at("__kernel_sinf", lambda: kernel("sin"))
+    for kind in ("sin", "cos", "tan"):
+        r.at("__kernel_" + kind + "f", lambda kind=kind: kernel(kind))
     r.fw(1, 0.25 if quadrant is None else 3.0)
-    r.call("cosf")
+    r.call(name + "f")
     if quadrant is None:
-        assert r.trace == [("cos", 0.25, 0.0)]
+        flag = {"sin": (0,), "cos": (), "tan": (1,)}[name]
+        assert r.trace == [(name, 0.25, 0.0, *flag)]
     else:
-        assert r.fr(1) == [0.75, -0.25, -0.75, 0.25][quadrant]
+        assert r.trace[0] == ("reduce", 3.0)
+        if name == "tan":
+            assert r.trace[1][0] == "tan"
+            assert r.trace[1][-1] == (0xffffffff if quadrant & 1 else 1)
+        else:
+            values = {"cos": [0.75, -0.25, -0.75, 0.25], "sin": [0.25, 0.75, -0.25, -0.75]}
+            assert r.fr(1) == values[name][quadrant & 3]
+            if r.trace[1][0] == "sin":
+                assert r.trace[1][-1] == 1
     return r.trace, r.fr(1)
 
 
@@ -239,8 +251,10 @@ class FrontlineLibrary(unittest.TestCase):
     def test_shutdown(self):
         self.paired(EXACT / "OSResetSystem", shutdown, [False, True])
 
-    def test_cosine(self):
-        self.paired(ppc.BASE / "compare_newlib_sf_cos", cosine_dispatch, [None, 0, 1, 2, 3])
+    def test_trigonometric_dispatch(self):
+        for name in ("sin", "cos", "tan"):
+            cases = [(name, q) for q in (None, -2, -1, 0, 1, 2, 3)]
+            self.paired(ppc.BASE / ("compare_newlib_sf_" + name), trig_dispatch, cases)
 
     def test_allocation_diagnostics(self):
         self.paired(ppc.BASE / "compare_sn_malloc", allocation, ["malloc", "free"])

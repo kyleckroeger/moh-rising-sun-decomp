@@ -363,6 +363,12 @@
       "modified": false
     },
     {
+      "path": "src/newlib/errno/errno.c",
+      "upstream_path": "newlib/libc/errno/errno.c",
+      "upstream_sha256": "b8289e696607e597adb5a1dcd3386cd06fa1503ddb63281847def1af652b54c7",
+      "modified": false
+    },
+    {
       "path": "src/newlib/libm/common/fdlibm.h",
       "upstream_path": "newlib/libm/common/fdlibm.h",
       "upstream_sha256": "23a16a735cea8da3249cacc47a08ec2f3a7296a284e139a5d4bc83856daca9eb",
@@ -625,6 +631,24 @@
       "upstream_path": "newlib/libm/math/sf_floor.c",
       "upstream_sha256": "d6f369587250b29810d7ee3dad05fbe07d3a072e4f96ad31c96e91584984f50d",
       "modified": false
+    },
+    {
+      "path": "src/newlib/libm/math/sf_sin.c",
+      "upstream_path": "newlib/libm/math/sf_sin.c",
+      "upstream_sha256": "2b53aefab7c79628d65899c4b50f417b1aec65357077c6ae83d31567087a374a",
+      "modified": true
+    },
+    {
+      "path": "src/newlib/libm/math/sf_tan.c",
+      "upstream_path": "newlib/libm/math/sf_tan.c",
+      "upstream_sha256": "2b2a23f27047efa116808de3d562ea0c095005bd83dbd3f429359474cbe684f6",
+      "modified": true
+    },
+    {
+      "path": "src/newlib/locale/locale.c",
+      "upstream_path": "newlib/libc/locale/locale.c",
+      "upstream_sha256": "7e3111e71b40ac7e01bd38fdba496659607fe7d003af549423f83d3157ca8ace",
+      "modified": true
     },
     {
       "path": "src/newlib/reent/closer.c",

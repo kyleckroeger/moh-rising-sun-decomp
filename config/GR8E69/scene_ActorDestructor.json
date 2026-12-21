@@ -1,0 +1,48 @@
+{
+  "id": "scene_ActorDestructor",
+  "source": "src/scene/ActorDestructor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800a324c",
+      "size": 220
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._11CAnimObject",
+      "address": "0x800a324c",
+      "size": 220,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.11CAnimObject.Q34EALA9Character19ChoreographerClient": "0x802e4468",
+    "_vt.11CAnimObject.11IGameObject": "0x802e44e0",
+    "_vt.11CAnimObject": "0x802e4500",
+    "_._19CLightVolumeManager": "0x80131788",
+    "_._9IObserver": "0x8014ad64",
+    "_._Q34EALA9Character8Skeleton": "0x800823b4",
+    "_._Q34EALA9Character13Choreographer": "0x8007fdc4",
+    "_vt.11IGameObject": "0x802e48e0",
+    "_vt.10ISceneNode": "0x802e1680"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "anim_obj.cpp",
+  "original_file_index": 831
+}

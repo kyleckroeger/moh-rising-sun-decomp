@@ -430,3 +430,14 @@ slashes are normalized and the first `.bmp` is changed to `.gsh`.
 [PowerPC probes](../tests/test_load_image.py) check read failures,
 alignment, all eight SKU values and representative paths using stubbed
 DVD and string calls.
+
+## Default game interface
+
+Eight adjacent [FEGameInterface callbacks](../src/frontend/fe_game_interface.cpp)
+match at `0x8028c8b8`. The default draw loop walks eight-byte entries in
+reverse and calls the virtual slot at `+120` with the entry's object pointer.
+The empty list makes no calls. The point query, library unload and cell
+setter return zero. The setter's integer return type is inferred from its
+explicit return value. The warning, pointer and update hooks return
+immediately. The [menu destructor notes](research/menu-destructors.md)
+document the co-op split-screen inheritance and additional native tables.

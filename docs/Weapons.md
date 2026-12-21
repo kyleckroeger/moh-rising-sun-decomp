@@ -138,3 +138,36 @@ the caller's end and begin operations. The camera copy uses the player's
 FOV when positive. Two-player mode halves the second perspective tangent
 during play. The callback can draw both available muzzle mesh parts before
 checking weapon overlay, reload and letterbox state.
+
+## Weapon firing
+
+The AI-assisted [FireBullet reconstruction](../src/weapons/WeaponFireBullet.cpp)
+at `0x8014c270` matches 3,084 code bytes and 56 read-only bytes. The
+[CC0-1.0 Frontline source by kyleckroeger and contributors](https://github.com/kyleckroeger/moh-frontline-decomp/blob/9ce7833e4dab6dd788bb86b43216159d6b628b35/src/game/weapon_bullet.cpp)
+helped identify the shot loop, spread and ammo timer. The loop reads the
+signed halfword at property offset +0x10. The noise call uses the float
+at +0x64. Both names in `Weapon.h` describe those accesses.
+
+For each shot the weapon builds a spread rotation and rolls around the
+original direction. Explicit single-precision absolute values reproduce
+the axis selection. The player receives event 24. Thrown types 1 and 2
+replace the rotation for a player, while a non-player sets Z to the
+horizontal length times 0.577 or, on the multiplayer bot's high-angle
+path, 1.428. Direction is normalized before the optional momentum step.
+That step adds the holder velocity to the scaled direction, recomputes
+speed and divides by it with no second zero check. The fixture covers a
+nonzero resultant velocity. Exact cancellation remains untested.
+
+The CRCs `0x2fbf9e01` and `0xc0460bce` take an effect-only return. Both
+that path and factory failure advance the timer and skip the ammo and
+sound tail. The ordinary path can override the collision ID with 30,
+exclude the multiplayer body, and pass a detonation time to a thrown
+bullet. A successful burst spends one round unless the global cheat
+is set. The two tank-gun CRCs use the turret alias for weapon class 21.
+The positional sound path reads the last bullet, so we assume a valid
+holder and positive shot count for weapons that reach it.
+
+[Isolated PowerPC tests](../tests/test_weapon_launch.py) compare player,
+bot, moving holder, effect, allocation failure and tank cases. The matrix
+stub uses the identity to isolate momentum and event dispatch. No scene,
+particle or audio backend runs.

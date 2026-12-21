@@ -1,0 +1,41 @@
+{
+  "id": "compare_ea_filesys_options_startup",
+  "source": "src/ea/ea_filesys_options_startup.cpp",
+  "category": "reconstructed_game",
+  "profile_from": "ea_filesys.json",
+  "evidence": "docs/research/eagl-frame-setup.md",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8020884c",
+      "size": 152
+    }
+  ],
+  "functions": [
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x8020884c",
+      "size": 152,
+      "binding": 0
+    }
+  ],
+  "comparison_functions": [
+    "__static_initialization_and_destruction_0"
+  ],
+  "context_units": [],
+  "externals": {
+    "memset": "0x80266778",
+    "gFileSysOpts": "0x803ff480",
+    "ReadFileThreadStack": "0x8045124c",
+    "ReadFileThreadStackSize": "0x80451248"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "filesysopts.cpp",
+  "original_file_index": 2828,
+  "sda_externals": [
+    "ReadFileThreadStack",
+    "ReadFileThreadStackSize"
+  ]
+}

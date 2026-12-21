@@ -1,0 +1,49 @@
+{
+  "id": "handler_pause_briefing_overlay_dtor",
+  "source": "src/frontend/handlers/HandlerPauseBriefingOverlayDtor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": true,
+  "linkonce_destructor": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8028f880",
+      "size": 32
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.27HandlerPauseBriefingOverlay",
+      "address": "0x802eba00",
+      "size": 56,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._27HandlerPauseBriefingOverlay",
+      "address": "0x8028f880",
+      "size": 32,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "Init__14PackageHandlerPCc": "0x80187084",
+    "HandleTick__14PackageHandler": "0x80189078",
+    "HandleEvent__27HandlerPauseBriefingOverlayUiP8FEObjectUl": "0x80199080",
+    "HandleSoundEvent__14PackageHandlerUiP8FEObject": "0x801870ac",
+    "_._14PackageHandler": "0x80187050"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

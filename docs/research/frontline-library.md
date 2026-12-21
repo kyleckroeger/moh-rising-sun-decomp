@@ -2,7 +2,8 @@
 
 The GR8E69 Disc 1 revision 0 audit covered 99 library functions. Of those,
 36 have exact C or C++ reconstructions covering 5,684 executable bytes.
-Three more have complete native comparisons covering 340 target bytes.
+The audit also produced three native comparisons covering 340 target bytes.
+Following the cosine lead added two more comparisons covering 348 bytes.
 All are in the restored-library category.
 
 | Code | New exact functions | New executable bytes |
@@ -84,6 +85,8 @@ reproduce the compared code. The original compiler release is uncertain.
 | Function | Target bytes | Compiled bytes | objdiff similarity |
 | --- | ---: | ---: | ---: |
 | `cosf` | 220 | 232 | 93.1455% |
+| `sinf` | 220 | 232 | 93.1455% |
+| `tanf` | 128 | 140 | 89.8125% |
 | `malloc` | 60 | 64 | 80.2667% |
 | `free` | 60 | 64 | 80.2667% |
 
@@ -92,8 +95,11 @@ The original `sf_cos.c` marker and calls to the argument reducer and
 two kernels support the [Newlib 1.8.2 source](../../config/GR8E69/newlib-source.json).
 It retains Ian Lance Taylor's conversion credit and the Sun notice.
 The `newlib_sf_atan` profile retains the reduction buffer address in a
-saved register. The target uses stack-relative loads. The four-byte
-zero at `0x80451cac` matches.
+saved register. The target uses stack-relative loads. The same 12-byte size
+difference occurs in both `sf_sin.c` and `sf_tan.c` from that archive.
+Only the comparison guard and whitespace changed in those sources.
+All three four-byte zero literals match at `0x80451cac`, `0x80451cb8`
+and `0x80451cbc`, respectively.
 
 Both allocation wrappers were reconstructed directly from GR8E69's
 `sn_malloc.c` interval. They report an unexpected library call through
@@ -101,7 +107,7 @@ Both allocation wrappers were reconstructed directly from GR8E69's
 the link register directly. The `newlib_rand` profile implements
 `__builtin_return_address(0)` with a stack reload. The complete 252-byte
 diagnostic pool at `0x802bff64` matches. The panic path halts, so callers
-receive no allocation. These three comparison bodies use
+receive no allocation. These five comparison bodies use
 `DECOMP_COMPARE` and remain outside the exact build.
 
 ## Remaining candidates and checks
@@ -121,6 +127,7 @@ bodies. The other two unresolved candidates have storage constraints.
 the original and native routines on synthetic data. They cover both
 sheet formats, all seven light falloff modes, four memory configurations,
 reset queue retry, streaming and nonstreaming reboot, the three allocation
-diagnostic arguments and caller address, and the cosine quadrant dispatch.
+diagnostic arguments and caller address, and sine, cosine and tangent
+dispatch both below the cutoff and after argument reduction.
 External services, math kernels and hardware operations are stubbed.
 Booting a game, physical disc reads and hardware behavior remain untested.

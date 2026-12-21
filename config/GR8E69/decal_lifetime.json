@@ -1,0 +1,58 @@
+{
+  "id": "decal_lifetime",
+  "source": "src/scene/decal_lifetime.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80068d98",
+      "size": 384
+    }
+  ],
+  "functions": [
+    {
+      "name": "__13CDecalManager",
+      "address": "0x80068d98",
+      "size": 160,
+      "binding": 1
+    },
+    {
+      "name": "_._13CDecalManager",
+      "address": "0x80068e38",
+      "size": 224,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.9IObserver": "0x802e9aa0",
+    "_vt.13CDecalManager": "0x802e23d8",
+    "__Q24EAGL12DrawTextured": "0x801e6de0",
+    "_._Q24EAGL3TAR": "0x801e0ae0",
+    "_._Q24EAGL12DrawTextured": "0x801e6ed8",
+    "clear__Q24_STLt10_List_base2Z5DecalZQ24_STLt9allocator1Z5Decal": "0x8027a3d0",
+    "__builtin_delete": "0x801a8990",
+    "_vt.10ISceneNode": "0x802e1680",
+    "_._9IObserver": "0x8014ad64"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "decal.cpp",
+  "original_file_index": 477
+}

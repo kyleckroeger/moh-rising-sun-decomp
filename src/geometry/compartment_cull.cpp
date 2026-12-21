@@ -18,12 +18,7 @@ struct CompartmentLights {
     Entry *begin() const { return start; }
     Entry *end() const { return start + count; }
 };
-class CActiveLightIndices {
-  public:
-    int index[4];
-    void SetLightIndex(int, int);
-    void Clear() { index[0] = index[1] = index[2] = index[3] = -1; }
-};
+#include "ActiveLightIndices.h"
 // GR8E69 stores this box as packed XYZ triples after a three-word prefix.
 struct CompartmentBounds {
     float half[3];

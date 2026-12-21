@@ -1,0 +1,65 @@
+{
+  "id": "eagl_profiler_draw_region",
+  "source": "src/eagl/eagl_profiler_draw_region.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801e4524",
+      "size": 1852
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bd988",
+      "size": 92
+    }
+  ],
+  "functions": [
+    {
+      "name": "DrawRegion__Q24EAGL14ProfilerRegionffUiiRf",
+      "address": "0x801e4524",
+      "size": 1852,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GetShape__CQ24EAGL8ViewPortRfN51": "0x801e3b8c",
+    "FONT_getrecta": "0x802061e0",
+    "TIMER_gettick": "0x802179f8",
+    "Begin__Q24EAGL11DrawGouraudQ24EAGL13PrimitiveType": "0x801e67a4",
+    "AddVertex__Q24EAGL11DrawGouraudRC6COORD3RCQ24EAGL6Colour": "0x801e6ba0",
+    "End__Q24EAGL11DrawGouraud": "0x801e6958",
+    "InternalFlush__Q24EAGL11DrawGouraud": "0x801e8324",
+    "FONT_drawtextfa": "0x80206220",
+    "_Q24EAGL14ProfilerRegion.gScreenWidth": "0x802d2ac4",
+    "_Q24EAGL14ProfilerRegion.gViewport": "0x802d2ad4",
+    "_Q24EAGL14ProfilerRegion.gYPosition": "0x802d2acc",
+    "_Q24EAGL14ProfilerRegion.gXPosition": "0x802d2ac8",
+    "_Q24EAGL14ProfilerRegion.gHighlightPos": "0x802d2ac0",
+    "FONTstand": "0x80451224",
+    "TIMERhz": "0x804512c8",
+    "_Q24EAGL14ProfilerRegion.gDrawGouraud": "0x802d2ab4",
+    "_Q24EAGL8Profiler.gAverageMode": "0x802d2adc",
+    "_Q24EAGL8Profiler.gProfiler": "0x802d2aec",
+    "_Q24EAGL14ProfilerRegion.gBufferHead": "0x802d2ab0"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "profiler_cmn.cpp",
+  "original_file_index": 2657,
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ]
+}

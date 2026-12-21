@@ -1,6 +1,8 @@
 // Adapted from kyleckroeger/moh-frontline-decomp (CC0). See docs/research/frontline-runtime.md.
 #include "FileReadRequest.h"
 
+READREQUEST gCurRead;
+
 extern "C" int DVDReadAsyncPrio(DVDFileInfo*, void*, long, long, void (*)(long, DVDFileInfo*), long);
 void AyncDVDCallback(long, DVDFileInfo*);
 void QEndOp();

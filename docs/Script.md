@@ -282,8 +282,10 @@ removes each handler and recycles each list node. It does not clear the thread's
 list pointer or restore the associated registration's flags; these differences
 from `NEXTSTATE` are preserved.
 
-The queue has 1,024 records with a verified 36-byte stride. Head and tail use the
-same wrap rule at 1,024; one slot is reserved to distinguish a full ring. The
+The two adjacent routines in `bsmessage.cpp` share a private queue at
+`0x8031d164`. The native object reproduces all 36,864 bytes of BSS and both
+function bodies together. The queue has 1,024 records with a verified 36-byte
+stride. Head and tail wrap at 1,024. One slot distinguishes a full ring. The
 record holds sender and target script pointers at `+0`/`+4`, receiver and thread
 pointers at `+8`/`+0x0c`, native object and context at `+0x10`/`+0x14`, a copied
 receiver identity word at `+0x18`, a message pointer at `+0x1c`, and state ID at

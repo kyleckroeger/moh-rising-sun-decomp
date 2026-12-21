@@ -39,11 +39,13 @@ class MenuDestructors(unittest.TestCase):
                 r = Run(candidate)
                 self.assertEqual(r.rd(start + 12), int(function["address"], 16))
                 self.assertEqual(r.rd(start + 8), 0)
-                r.at("_._14PackageHandler", lambda: r.tracecall("base", r.rr(3), r.rr(4)))
+                base = ("_._18HandlerSplitScreen" if function["name"] == "_._20HandlerCoop4WaySplit"
+                        else "_._14PackageHandler")
+                r.at(base, lambda: r.tracecall("base", r.rr(3), r.rr(4)))
                 for mode in (0, 2, 3):
                     r.trace.clear()
                     r.wr(0x10010000, start)
                     r.call(function["name"], 0x10010000, mode)
                     self.assertEqual(r.trace, [("base", 0x10010000, mode)])
                 tested.add(function["name"])
-        self.assertGreaterEqual(len(tested), 27)
+        self.assertGreaterEqual(len(tested), 38)

@@ -1,0 +1,61 @@
+{
+  "id": "decal_singleton",
+  "source": "src/scene/decal_singleton.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80068ce4",
+      "size": 180
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029a354",
+      "size": 24
+    }
+  ],
+  "functions": [
+    {
+      "name": "GetSingleton__13CDecalManager",
+      "address": "0x80068ce4",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "ResetSingleton__13CDecalManager",
+      "address": "0x80068d40",
+      "size": 88,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_pSingleton": "0x802c1c80",
+    "DWI_alloc": "0x801a8670",
+    "__13CDecalManager": "0x80068d98",
+    "Init__13CDecalManager": "0x80068f18"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "decal.cpp",
+  "original_file_index": 477,
+  "local_externals": [
+    "g_pSingleton"
+  ]
+}

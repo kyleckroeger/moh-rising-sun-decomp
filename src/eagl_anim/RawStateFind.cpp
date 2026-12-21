@@ -1,12 +1,6 @@
 // AI-assisted GR8E69 reconstruction. See docs/Animation.md and NOTICE.
-#include "EAGLAnim/RawStateChan.h"
+#include "EAGLAnim/RawStateKeys.h"
 namespace EAGLAnim {
-inline unsigned char *RawStateChan::GetKeys() {
-    if (mNumFields & 1) {
-        return reinterpret_cast<unsigned char *>(mDecodeData + mNumFields);
-    }
-    return reinterpret_cast<unsigned char *>(mDecodeData + mNumFields + 1);
-}
 // Opaque temporary storage. The virtual test receives the decoded buffer by reference.
 struct State {
     unsigned char bytes[80];

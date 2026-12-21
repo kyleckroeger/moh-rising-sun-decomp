@@ -1,21 +1,17 @@
 // AI-assisted reconstruction of source/Character/Animation.cpp; see docs/Animation.md.
 #include "profile.h"
 #include "CharacterAnimation.h"
+#include "AnimID.h"
 extern "C" void *bsearch(const void *, const void *, unsigned int, unsigned int, int (*)(const void *, const void *));
-extern "C" int sscanf(const char *, const char *, ...);
 extern "C" void qsort(void *, unsigned int, unsigned int, int (*)(const void *, const void *));
 void *TLT_GetAnimationBank();
 int TLT_GetAnimationBankSize();
-// One entry of the sorted table from an animation's name hash to its index in the bank. The name is the symbol's.
-struct AnimID {
-    unsigned int hash;
-    unsigned int index;
-    void Set(const char *name, unsigned int index) {
-        this->index = index;
-        sscanf(name, "S_0x%08x", &hash);
-    }
-    static int Compare(const void *, const void *);
-};
+extern "C" int sscanf(const char *, const char *, ...);
+
+inline void AnimID::Set(const char *name, unsigned int index) {
+    this->index = index;
+    sscanf(name, "S_0x%08x", &hash);
+}
 inline void *operator new(unsigned int size, const char *label) { return DWI_alloc(label, size, 1024); }
 extern EALA::Resource::Pointer<EALA::EAGLLoader> g_hLoader;
 extern AnimID g_vBankMap[];

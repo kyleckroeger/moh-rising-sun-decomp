@@ -907,3 +907,32 @@ versions with stubbed scene, math, and event calls. Cases cover null output
 pointers, signed quarter turns, speed sources, threshold equality, sound-off AI
 noise, dialogue routing, reload attachment, impact limits and both directions
 of a flyby. They do not exercise the mixer or actual playback.
+
+## EA-XA loop and DMA requests
+
+The four functions in [supxalf.cpp](../src/sound/ea/supxalf.cpp) now match
+together. The 648-byte unpacker works on 28-sample blocks. Modes through
+two align the first feed to a block, save the decoder's two prediction
+samples and restore them on later loops. Decoding into a temporary buffer
+discards the lead-in before an unaligned loop point. The two slots before
+its output follow the writes in
+[decodexac](../src/sound/ea/eaxadecf_blocks.cpp). The higher modes use the
+second data pointer and compare the number decoded with the remaining
+request *after* subtracting the decoded samples. This preserves the
+original test even when another decode is needed before refilling.
+The caller must supply valid loop bounds and data.
+
+The [DMA submission](../src/sound/ea/snddrv_dma_post.cpp) remains a
+comparison at 284 compiled bytes for a 288-byte target. It reuses the
+driver's existing profile and the [slot layout](../include/game/SoundDriverDMA.h)
+shared with the exact allocator, callback and resubmission code. A fresh
+slot stores the parameters and tick. Reposting reuses the old owner ID.
+Both round the transfer to 32 bytes, submit it and increment the request
+counter after restoring interrupts. ProDG folds the tick displacement
+into the symbol reference instead of loading the global base separately.
+
+[PowerPC tests](../tests/test_runtime_fragments.py) use the original
+EA-XA decoder, including its writes to the two preceding samples. They
+compare output, prediction history, bounds and decoder state. The DMA
+tests use the real slot allocator and stub interrupt and ARAM operations.
+These checks do not exercise playback or physical hardware.

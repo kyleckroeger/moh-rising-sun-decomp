@@ -13,7 +13,7 @@ bool DrawArray::SetVar(int index, void* value, int stride, int length) {
         EAGLInternal::ParameterSlot* slot = &geoPrim->parameters[index];
         if (!stride) {
             slot->value = variables[index].value;
-            slot->unknown = 1;
+            slot->elementCount = 1;
         } else {
             variables[index].count = length;
         }

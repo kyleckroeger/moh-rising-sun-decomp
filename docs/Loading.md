@@ -122,8 +122,11 @@ boundary. `+0x194` indexes the sound banks while they load and also feeds the pr
 and checksum 0xa5658, then rebases the entries and name tables of resource types 0 and 4; the types'
 meanings are inferred. `TLT_InitCompartment` and `TLT_Load_StartAnimation`
 emit the same 20-byte literal pool as `toilet_load_level`. All three outputs
-are checked at the same address. `TLT_Load_StartPause` still uses original
-code. Its format string occupies only the tail of the normal-load pool.
+are checked at the same address. `TLT_Load_StartPause` chooses the
+shell, multiplayer pause or normal pause file in that order. Its four-byte
+format pool at `0x802b7bac` is shared with `TLT_LoadFileNormal`. Separating
+the preceding lock diagnostic into its own read-only section allows both
+units to check the entire shared pool with one owner.
 The extension search walks the level big file with `BIG_locateentry` and
 compares each entry name's tail case-insensitively.
 

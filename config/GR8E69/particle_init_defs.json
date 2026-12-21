@@ -1,0 +1,54 @@
+{
+  "id": "particle_init_defs",
+  "source": "src/particles/particle_init_defs.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800665b4",
+      "size": 956
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80299f84",
+      "size": 88
+    }
+  ],
+  "functions": [
+    {
+      "name": "InitDefs__10CPSManager",
+      "address": "0x800665b4",
+      "size": 956,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "TLT_FindNextResourceByType__F13TLTResourceIDP24LevelFileContentsStruct_": "0x801a9690",
+    "g_particleDefs": "0x802fb1e0",
+    "DWI_alloc": "0x801a8670",
+    "__16CProcParticleDef": "0x8006b354",
+    "insert_unique__Q24_STLt8_Rb_tree5ZUiZQ24_STLt4pair2ZCUiZP12CParticleDefZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCUiZP12CParticleDefZQ24_STLt4less1ZUiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCUiZP12CParticleDefGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCUiZP12CParticleDefZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCUiZP12CParticleDefRCQ24_STLt4pair2ZCUiZP12CParticleDef": "0x80279f70",
+    "__16CMeshParticleDef": "0x8006b824",
+    "Init__18MeshParticleSystem": "0x80064404"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "particlesystemmanager.cpp",
+  "original_file_index": 448
+}

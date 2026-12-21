@@ -1,0 +1,60 @@
+{
+  "id": "newlib_locale",
+  "source": "src/newlib/locale/locale.c",
+  "category": "restored_library",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G8",
+    "-fsigned-char",
+    "-DMB_CAPABLE"
+  ],
+  "include_dirs": [
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8026ab0c",
+      "size": 48
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802c0364",
+      "size": 56,
+      "type": 1
+    }
+  ],
+  "functions": [
+    {
+      "name": "_localeconv_r",
+      "address": "0x8026ab0c",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "localeconv",
+      "address": "0x8026ab18",
+      "size": 36,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_impure_ptr": "0x8045171c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "compiler_family": "ProDG",
+  "original_file": "locale.c",
+  "original_file_index": 4864,
+  "sda_externals": [
+    "_impure_ptr"
+  ],
+  "upstream": {
+    "archive": "https://www.sourceware.org/ftp/newlib/newlib-1.8.2.tar.gz",
+    "sha256": "e52667ed78595dd1919f4a303f8b658b1d57b926e085e8021851b279143cf3ef",
+    "path": "newlib/libc/locale/locale.c"
+  }
+}

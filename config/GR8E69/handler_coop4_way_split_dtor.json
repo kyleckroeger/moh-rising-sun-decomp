@@ -1,0 +1,50 @@
+{
+  "id": "handler_coop4_way_split_dtor",
+  "source": "src/frontend/handlers/HandlerCoop4WaySplitDtor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": true,
+  "linkonce_destructor": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8028e0ec",
+      "size": 32
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.20HandlerCoop4WaySplit",
+      "address": "0x802eb6a8",
+      "size": 64,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._20HandlerCoop4WaySplit",
+      "address": "0x8028e0ec",
+      "size": 32,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "Init__20HandlerCoop4WaySplitPCc": "0x80193b50",
+    "HandleTick__14PackageHandler": "0x80189078",
+    "HandleEvent__18HandlerSplitScreenUiP8FEObjectUl": "0x801899f8",
+    "HandleSoundEvent__14PackageHandlerUiP8FEObject": "0x801870ac",
+    "GotoNextScreen__20HandlerCoop4WaySplit": "0x80193b20",
+    "_._18HandlerSplitScreen": "0x801898a8"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

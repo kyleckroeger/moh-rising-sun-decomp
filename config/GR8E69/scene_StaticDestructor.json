@@ -1,0 +1,47 @@
+{
+  "id": "scene_StaticDestructor",
+  "source": "src/scene/StaticDestructor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800a6094",
+      "size": 152
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._13CStaticObject",
+      "address": "0x800a6094",
+      "size": 152,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.13CStaticObject.11IGameObject": "0x802e4900",
+    "_vt.13CStaticObject": "0x802e4920",
+    "Gameloop_QueryState__Fv": "0x80169014",
+    "_._19CLightVolumeManager": "0x80131788",
+    "_._9IObserver": "0x8014ad64",
+    "_._22CAISplinePathTraversal": "0x800e0058",
+    "_vt.11IGameObject": "0x802e48e0",
+    "_vt.10ISceneNode": "0x802e1680"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "static_obj.cpp",
+  "original_file_index": 833
+}

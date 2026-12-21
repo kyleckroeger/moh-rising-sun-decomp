@@ -71,7 +71,9 @@ the virtual class-name method and registers the result. The temporary
 storage only serves this lookup. No persistent object is inferred from it.
 
 The search pool constructs 1,228 nodes at a stride of 64 bytes before
-linking them. The loader creates five symbol pools and destroys their
+linking them. The private BSS symbol at `0x80309c10` spans exactly 78,592
+bytes. The unit owns aligned storage and constructs each node in place,
+so no second constructor loop runs. The loader creates five symbol pools and destroys their
 three owners in reverse order in teardown mode. The other four pairs
 initialize the font reference vector, mesh particle list and quaternion,
 bot cover point and viewport defaults. The bot unit uses the observed
@@ -190,3 +192,12 @@ zeros the ambient source position. The popup handler at `0x8017be08`
 constructs the subtitle queue. The memory-card initializer at `0x801a6de0`
 clears the icon count and both image pointers. Registration wrappers and
 their `.ctors` words are checked separately where other code intervenes.
+
+## Search node free list
+
+The out-of-line `CAreaSearchNodePoolInit::Init` at `0x80283af8` links each
+node to its predecessor and clears the path pointer and open flag. The
+last node becomes the head. An empty pool clears the head. The startup
+fragment, reset path and separate initializer share one declaration.
+[PowerPC tests](../tests/test_runtime_fragments.py) check the entire
+free list, including the full 1,228-node pool.

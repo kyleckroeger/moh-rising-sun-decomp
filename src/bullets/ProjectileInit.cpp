@@ -8,7 +8,7 @@ float MathFunRandomReal(float, float);
 extern int g_bInMultiplayerMode;
 extern int g_bCoopMultiplayer;
 extern int g_NumPlayers;
-#define OWNED (*(WeakPtr<ISceneNode, 8> *)ownedStorage)
+#define OWNED (*(WeakPtr<ISceneNode, 12> *)ownedStorage)
 #define FIBER(p) ((CVolFiber *)(p))
 static inline void Normalize(CVector3 &v) {
     float length = sqrtf(v.LengthSquared());

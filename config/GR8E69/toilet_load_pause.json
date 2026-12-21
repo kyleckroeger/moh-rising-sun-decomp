@@ -18,11 +18,23 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x801aa54c",
-      "size": 84
+      "address": "0x801aa4b8",
+      "size": 232
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b7bac",
+      "size": 4,
+      "shared_from": "toilet_normal"
     }
   ],
   "functions": [
+    {
+      "name": "TLT_Load_StartPause__Fv",
+      "address": "0x801aa4b8",
+      "size": 148,
+      "binding": 0
+    },
     {
       "name": "TLT_Load_WaitPause__Fv",
       "address": "0x801aa54c",
@@ -31,11 +43,23 @@
     }
   ],
   "externals": {
+    "szTLT_PauseFileName": "0x802c7e24",
+    "szTLT_MPPauseFileName": "0x802c7e28",
+    "szTLT_ShellFileName": "0x802c7e2c",
+    "sprintf": "0x80263a3c",
+    "g_GameFlow": "0x802f9ce0",
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "TLT_LoadFile_Async_Start__FPCci": "0x801a9464",
     "TLT_LoadFile_Async_Load__FPPcPi": "0x801a94b4",
     "g_toilet": "0x803f5360"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "toilet.cpp",
-  "original_file_index": 2188
+  "original_file_index": 2188,
+  "local_externals": [
+    "szTLT_PauseFileName",
+    "szTLT_MPPauseFileName",
+    "szTLT_ShellFileName"
+  ]
 }
