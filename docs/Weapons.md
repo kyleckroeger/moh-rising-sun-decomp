@@ -35,7 +35,8 @@ scoped views of the chain `RegisterWithAI` walks, and their names are not origin
 
 ## Not reconstructed
 
-`__7CWeapon`, `_._7CWeapon`, `Init` and `FireBullet` remain original context.
+`__7CWeapon`, `_._7CWeapon` and `FireBullet` remain original context.
+The [initialization comparison](#equipping-and-rendering-the-player-weapon) covers `Init`.
 
 ## Player weapon objects and factory
 
@@ -97,3 +98,43 @@ at `+0x394` by 0.75. Unidentified properties retain offset names.
 positions, missing localization, defaults and recoil scaling against
 the pinned PowerPC routines with external calls stubbed. The complete
 object allocation and behavior in the running game remain unverified.
+
+## Equipping and rendering the player weapon
+
+`CPlayerWeaponObject::UpdateWeaponTransforms` at `0x800c83d0` matches
+GR8E69. The player transform and camera matrix precede the local weapon
+offset. Above two players in multiplayer the offset loses 0.008 on X and
+0.06 on Z. Pitch, roll and yaw preserve translation using the shared
+basis helpers. The final scale acts on all four rows. The weapon gets
+its firing position and direction from the player's embedded camera.
+
+`CPlayerWeaponObject::CreateEjectedShell` at `0x800c8fa0` also matches.
+It finds `jo_shell`, applies the inverse component scale and transforms
+the position. Weapon `0x52df0b5f` overrides the shell-specific random
+draws. Half the player's world velocity carries into the shell. A
+separate output vector for that contribution preserves the original
+temporary's lifetime.
+
+These additional GR8E69 routines use the comparison-only build.
+
+| Routine | Observed behavior | Remaining difference |
+| --- | --- | --- |
+| `CWeapon::Init` at `0x8014b498` | Caps reserve ammo before reloading, derives bullet class from the holder and projectile flag, loads optional script and character state resources and binds an observer at `+0x388`. | The compiler keeps the zero constant in a floating-point register across the reload, affecting stack layout and store scheduling. |
+| `CPlayerWeaponObject::UpdateMuzzleFlash` at `0x800c7f08` | Composes a randomized roll with the joint matrix, weapon scale and transform. Stores the result at `+0x300` and requests the configured particle or `muzzle_puff`. | Register allocation for the zero constant and the scale and local matrices. |
+
+The scoped weapon declarations retain the existing offsets. The initial
+weapon observer and player joint matrix array are views of storage used
+by these routines. Their full owners and lifetimes remain unresolved.
+`tests/test_scene_impacts.py` compares the original and native routines
+with deterministic matrix, resource, skeleton, particle and random calls.
+It checks the two split-screen cases, heading and camera vectors, ammo
+limits, collision classes, flash suppression and particle selection,
+missing joints, random overrides and inherited velocity.
+
+### Player weapon draw callback
+
+`CPlayerWeaponObject::DrawWeapon` brackets a temporary draw context with
+the caller's end and begin operations. The camera copy uses the player's
+FOV when positive. Two-player mode halves the second perspective tangent
+during play. The callback can draw both available muzzle mesh parts before
+checking weapon overlay, reload and letterbox state.

@@ -1,0 +1,61 @@
+{
+  "id": "compare_ai_BotPathUpdate",
+  "source": "src/ai/BotPathUpdate.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8009d230",
+      "size": 1192
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029e098",
+      "size": 232
+    },
+    {
+      "name": ".data",
+      "address": "0x802c2510",
+      "size": 24
+    },
+    {
+      "name": ".bss",
+      "address": "0x80305fd0",
+      "size": 32,
+      "type": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "PathUpdate__10CBotObject",
+      "address": "0x8009d230",
+      "size": 1192,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "BelowAStarCheck__10CBotObject": "0x8009d148",
+    "DebugMsg__FPCce": "0x80279094",
+    "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90",
+    "GetCurrentObjectivePosition__13CAILocomotion": "0x800ef088",
+    "DistanceXY__C8CVector3RC8CVector3": "0x8007bd44",
+    "BOT_WALKSPEED": "0x80305ff4",
+    "BOT_RUNSPEED": "0x80305ff0",
+    "Jump__10CBotObject": "0x80099b98",
+    "DistanceSquaredXY__C8CVector3RC8CVector3": "0x8007be08",
+    "ChangeState__10CBotObject9eBotStatePc": "0x80092c84",
+    "SetMoveState__10CBotObject13eBotMoveState": "0x8009cff8",
+    "SetNewObjectivePos__10CBotObject": "0x8009586c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Bot_Object.cpp",
+  "original_file_index": 735,
+  "comparison_functions": [
+    "PathUpdate__10CBotObject"
+  ],
+  "context_units": [],
+  "profile_from": "ai_BotFrame.json",
+  "evidence": "docs/Behaviors.md#bot-state-dispatch-and-objectives"
+}

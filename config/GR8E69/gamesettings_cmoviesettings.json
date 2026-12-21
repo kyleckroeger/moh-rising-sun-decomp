@@ -23,8 +23,20 @@
     },
     {
       "name": ".rodata",
+      "address": "0x802ac104",
+      "size": 652
+    },
+    {
+      "name": ".rodata.format",
       "address": "0x802ac0f8",
-      "size": 664
+      "size": 4,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.game",
+      "address": "0x802ac0fc",
+      "size": 8,
+      "target_name": ".rodata"
     }
   ],
   "functions": [
@@ -186,5 +198,7 @@
     "sprintf": "0x80263a3c"
   },
   "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "original_file": "GameSettings.cpp",
+  "original_file_index": 1479
 }

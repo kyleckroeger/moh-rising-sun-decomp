@@ -102,9 +102,9 @@ struct DeltaQ : AnimMemoryMap {
     DeltaQPhysical *GetPhysical(unsigned char *binData) {
         return reinterpret_cast<DeltaQPhysical *>(binData);
     }
+#endif
     unsigned char *GetConstBoneIdx();
     DeltaQPhysical *GetConstPhysical();
-#endif
 };
 } // namespace EAGLAnim
 #endif

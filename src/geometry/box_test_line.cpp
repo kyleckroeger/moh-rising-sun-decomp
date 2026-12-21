@@ -79,9 +79,9 @@ EClsnState CVolBox::TestCollision(const CLine3 &line, CCollision &collision, boo
     dir = DirectionCopy(line);
 
 
-    if (!Clip(axisX, offset, dir, halfSize[0], tNear, tFar, nearNormal, farNormal) ||
-        !Clip(axisY, offset, dir, halfSize[1], tNear, tFar, nearNormal, farNormal) ||
-        !Clip(axisZ, offset, dir, halfSize[2], tNear, tFar, nearNormal, farNormal)) {
+    if (!Clip(axisX, offset, dir, halfWidth, tNear, tFar, nearNormal, farNormal) ||
+        !Clip(axisY, offset, dir, halfDepth, tNear, tFar, nearNormal, farNormal) ||
+        !Clip(axisZ, offset, dir, halfHeight, tNear, tFar, nearNormal, farNormal)) {
         if (flag)
             collision.RaiseResult(1);
         return (EClsnState)1;

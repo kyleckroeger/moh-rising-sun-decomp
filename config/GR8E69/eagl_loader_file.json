@@ -1,0 +1,63 @@
+{
+  "id": "eagl_loader_file",
+  "source": "src/eagl_loading/eagl_loader_file.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801aba34",
+      "size": 1388
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b7eb4",
+      "size": 72
+    }
+  ],
+  "functions": [
+    {
+      "name": "LoadFromFile__Q24EALA10EAGLLoaderPCcb",
+      "address": "0x801aba34",
+      "size": 1388,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "TLT_LoadFileFromLevelBigFile__FPCcPi": "0x801a9634",
+    "DWI_alloc": "0x801a8670",
+    "__Q24EALA10EAGLLoaderPvUibT1PCc": "0x801ab444",
+    "insert_unique__Q24_STLt8_Rb_tree5ZPCvZQ24_STLt4pair2ZCPCvZPQ24EALA10EAGLLoaderZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCPCvZPQ24EALA10EAGLLoaderZQ24_STLt4less1ZPCvZQ24_STLt9allocator1ZQ24_STLt4pair2ZCPCvZPQ24EALA10EAGLLoaderGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCPCvZPQ24EALA10EAGLLoaderZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCPCvZPQ24EALA10EAGLLoaderRCQ24_STLt4pair2ZCPCvZPQ24EALA10EAGLLoader": "0x8029064c",
+    "__Q24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcPCcRCQ24_STLt9allocator1Zc": "0x8027e2bc",
+    "memcmp": "0x80266558",
+    "__builtin_delete": "0x801a8990",
+    "TLT_LoadFileNormal__FPCcPii": "0x801a9abc",
+    "__Q24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcRCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1Zc": "0x8027e344",
+    "insert_unique__Q24_STLt8_Rb_tree5ZQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZPQ24EALA10EAGLLoaderZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZPQ24EALA10EAGLLoaderZQ245_GLOBAL_.N.source_system_EAGLLoader.cppkRaaaa7CompareZQ24_STLt9allocator1ZQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZPQ24EALA10EAGLLoaderGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZPQ24EALA10EAGLLoaderZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZPQ24EALA10EAGLLoaderRCQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZPQ24EALA10EAGLLoader": "0x80290bf4",
+    "_45_GLOBAL_.N.source_system_EAGLLoader.cppkRaaaa.g_mapByPointer": "0x803f5550",
+    "_45_GLOBAL_.N.source_system_EAGLLoader.cppkRaaaa.g_mapByFilename": "0x803f5540"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "EAGLLoader.cpp",
+  "original_file_index": 2229,
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "local_externals": [
+    "_45_GLOBAL_.N.source_system_EAGLLoader.cppkRaaaa.g_mapByFilename",
+    "_45_GLOBAL_.N.source_system_EAGLLoader.cppkRaaaa.g_mapByPointer"
+  ]
+}

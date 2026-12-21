@@ -1,8 +1,8 @@
-"""Isolated bot-menu checks for GR8E69 and the guarded native comparison.
+"""Isolated bot-menu checks for GR8E69 and the native builds.
 
 Requires the pinned original and Unicorn. UI, input movement, string and
-localization callbacks are stubbed. The five methods run together with the
-three linked skin and flag helpers.
+localization callbacks are stubbed. Child events use their own linked build since
+the partial parent shifts the child initializer into the event code.
 """
 from pathlib import Path
 import unittest
@@ -14,6 +14,7 @@ from test_frontend_screens import (
 from test_shortlist_partials import Run
 
 UNIT = Path(__file__).resolve().parents[1] / "build/comparisons/compare_handler_mp_bot_menu"
+CHILD = Path(__file__).resolve().parents[1] / "build/reconstruction/units/handler_mp_bot_child"
 OPTIONS = CORE + 0x3201C
 SLOTS = CORE + 0x32140
 
@@ -105,16 +106,28 @@ class BotMenuTests(unittest.TestCase):
             results.append((memory(r, boxes, 48), lists, r.trace))
         self.assertEqual(*results)
 
-    def test_child(self):
+    def start_child(self, r):
+        boxes, _ = menu(r, 5)
+        r.wr(PKG + 0x28, 4)
+        r.wr(BUTTON + 0x10, hash_name("PlayerButton2"))
+        r.call("Init__17HandlerMPBotChildPCc", OBJ, EXTRA)
+        self.assertEqual(r.rd(OBJ + 0x5C), 2)
+        self.assertEqual(memory(r, boxes + 12, 1), bytes((4,)))
+        self.assertIn(("script", PKG, "ButtonGroup", "Color2"), r.trace)
+
+    def test_child_init(self):
         results = []
         for r in (Run(), Run(UNIT)):
-            boxes, _ = menu(r, 5)
-            r.wr(PKG + 0x28, 4)
-            r.wr(BUTTON + 0x10, hash_name("PlayerButton2"))
-            r.call("Init__17HandlerMPBotChildPCc", OBJ, EXTRA)
-            self.assertEqual(r.rd(OBJ + 0x5C), 2)
-            self.assertEqual(memory(r, boxes + 12, 1), bytes((4,)))
-            self.assertIn(("script", PKG, "ButtonGroup", "Color2"), r.trace)
+            self.start_child(r)
+            results.append((memory(r, OBJ + 0x50, 16), r.trace))
+        self.assertEqual(*results)
+
+    def test_child(self):
+        if not (CHILD / "compiled.elf").exists():
+            self.skipTest("Build handler_mp_bot_child first")
+        results = []
+        for r in (Run(), Run(CHILD)):
+            self.start_child(r)
             slots = iter((5, 8, -1))
 
             def move():

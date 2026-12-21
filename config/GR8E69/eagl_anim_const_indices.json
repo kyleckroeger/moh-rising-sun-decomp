@@ -1,0 +1,54 @@
+{
+  "id": "eagl_anim_const_indices",
+  "source": "src/eagl_anim/DeltaQConstants.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80293188",
+      "size": 480
+    }
+  ],
+  "functions": [
+    {
+      "name": "GetConstBoneIdx__Q28EAGLAnim10DeltaQFast",
+      "address": "0x80293188",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "GetConstPhysical__Q28EAGLAnim10DeltaQFast",
+      "address": "0x802931f8",
+      "size": 128,
+      "binding": 1
+    },
+    {
+      "name": "GetConstBoneIdx__Q28EAGLAnim6DeltaQ",
+      "address": "0x80293278",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "GetConstPhysical__Q28EAGLAnim6DeltaQ",
+      "address": "0x802932e8",
+      "size": 128,
+      "binding": 1
+    }
+  ],
+  "externals": {},
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

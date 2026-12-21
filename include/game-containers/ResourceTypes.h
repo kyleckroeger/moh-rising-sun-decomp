@@ -49,12 +49,7 @@ class ChoreographerClient {
 };
 class Choreographer : public Resource {
   public:
-    class PoseModifier {
-      public:
-        PoseModifier *next; // +0x00; the table pointer follows it.
-        virtual ~PoseModifier();
-        virtual void ModifyPose(float time, float *pose) = 0;
-    };
+#include "PoseModifier.h"
     Choreographer(ChoreographerClient *client);
     virtual ~Choreographer();
     virtual void EvalPose(float time);

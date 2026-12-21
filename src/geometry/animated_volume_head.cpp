@@ -3,14 +3,14 @@
 // AllocateAnimatedVolume and frees through FreeAnimatedVolume. Their inline operator
 // copies are not kept by the original link.
 #include "AnimatedVolume.h"
-#include "Capsule.h"
+#include "Box.h"
 
 CAnimatedVolume::CAnimatedVolume() {
     data = 0;
     collisionFlag = 0;
     unknown_30 = 0;
     subVolumes = 0;
-    unknown_2c = 0;
+    subVolumeCount = 0;
 }
 
 CAnimatedVolume::~CAnimatedVolume() { delete[] subVolumes; }

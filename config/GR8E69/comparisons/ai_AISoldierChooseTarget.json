@@ -1,0 +1,54 @@
+{
+  "id": "compare_ai_AISoldierChooseTarget",
+  "source": "src/ai/AISoldierChooseTarget.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800ddb88",
+      "size": 1384
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a2ad0",
+      "size": 16
+    }
+  ],
+  "functions": [
+    {
+      "name": "ChooseTarget__16CAISoldierObjectf",
+      "address": "0x800ddb88",
+      "size": 1384,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GetGlobalListStart__9CAIObject": "0x800d9e48",
+    "GetAIStatusVar__C9CAIObject12aistatus_var": "0x800dcc68",
+    "ScoreTarget__FP9CAIObjectT0": "0x800ddab8",
+    "g_registered_targets": "0x8031cfc4",
+    "IsValidTargetTeam__9CAIObjectUc": "0x800dce8c",
+    "__9CAITargetP9CAIObject": "0x800eed84",
+    "IsObjectInLineOfSight__9CAIObjectRC9CAITargetf": "0x800dcdc8",
+    "IsNonAITarget__C12CAITargeting": "0x800edb3c",
+    "GetLocation__9CAIObjectP8CVector3": "0x800dab5c",
+    "GetPosition__C13TriggerObjectR8CVector3": "0x80122c4c",
+    "ScoreTargetByDistance__FRC8CVector3T0": "0x800ddb3c",
+    "__9CAITarget": "0x800eed9c",
+    "SetAsNonAITarget__9CAITargetP8BSObject": "0x800eed44",
+    "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base": "0x8027a1dc",
+    "SetNonAITarget__12CAITargetingP8BSObject": "0x800edbcc",
+    "SetTarget__12CAITargetingP9CAIObject": "0x800ed9bc"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AISoldierObject.cpp",
+  "original_file_index": 982,
+  "comparison_functions": [
+    "ChooseTarget__16CAISoldierObjectf"
+  ],
+  "context_units": [],
+  "profile_from": "ai_AITargetLocation.json",
+  "evidence": "docs/Targeting.md#soldier-target-selection-and-line-of-sight"
+}

@@ -44,7 +44,7 @@ void BIFunc_SetMood(int **stack, void *object) {
         soldier->SetBlink(3);
         break;
     case 2:
-        soldier->SetExpression(*(EExpressionType *)soldier->unknown_10e8, 1.0f);
+        soldier->SetExpression((EExpressionType)soldier->field_10e8, 1.0f);
         chance = rand() % 100;
         if (chance < 20)
             soldier->jaw.SetMotionType((EJawType)3);

@@ -1,0 +1,69 @@
+{
+  "id": "compare_handler_mp_options_event",
+  "source": "src/frontend/handler_mp_options_event.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8018c054",
+      "size": 1704
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b19f8",
+      "size": 320
+    },
+    {
+      "name": ".rodata.lists",
+      "address": "0x802b1974",
+      "size": 36,
+      "target_name": ".rodata"
+    }
+  ],
+  "functions": [
+    {
+      "name": "HandleEvent__20HandlerMPGameOptionsUiP8FEObjectUl",
+      "address": "0x8018c054",
+      "size": 1704,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "FEHashUpper__FPCc": "0x800499a4",
+    "LevelExistsOnCurrentDisc__Fii": "0x80059130",
+    "SwapDiscs__F15GcSwapDiscsMode": "0x80059184",
+    "SetNextMissionAndLevel__13CGameSettingsUiUii": "0x8016d8d4",
+    "WasLastGameSinglePlayer__13CGameSettings": "0x801719bc",
+    "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8",
+    "PlayShellSound__12ShellManager15EShellSoundType": "0x80181a44",
+    "SetNextObjectListIndex__14PackageHandlerPc": "0x80187a6c",
+    "SetPrevObjectListIndex__14PackageHandlerPc": "0x80187b7c",
+    "GetObjectListIndex__14PackageHandlerPc": "0x80187cc4",
+    "BalanceTeam__20HandlerMPGameOptions": "0x8018b978",
+    "printf": "0x8026374c",
+    "SetOptionsProperties__20HandlerMPGameOptions": "0x8018c6fc",
+    "g_GameSettings": "0x802f80c8",
+    "g_Shell": "0x802f4420",
+    "g_GameFlow": "0x802f9ce0",
+    "_20HandlerMPGameOptions.mBalanceOnce": "0x802c5a30",
+    "sEnableInputs.3336": "0x803e8408",
+    "_.tmp_0.3337": "0x803e840c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "handlerMPGameOptions.cpp",
+  "original_file_index": 1707,
+  "local_externals": [
+    "sEnableInputs.3336",
+    "_.tmp_0.3337"
+  ],
+  "profile_from": "handler_mp_properties.json",
+  "evidence": "docs/research/frontend-mp-options.md",
+  "comparison_functions": [
+    "HandleEvent__20HandlerMPGameOptionsUiP8FEObjectUl"
+  ],
+  "context_units": [
+    "handler_mpglobal_init"
+  ]
+}

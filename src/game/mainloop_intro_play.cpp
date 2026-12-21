@@ -10,14 +10,7 @@ class Thread {
     int Add(void (*)(ThreadJob &), void *, int, void (*)(ThreadJob &), void (*)(ThreadJob &));
 };
 
-class Game {
-  public:
-    static Game *GetSingleton();
-    virtual ~Game();
-    virtual void Init() = 0;
-    virtual void DeInit() = 0;
-    virtual Thread *GetBackgroundThread() = 0;
-};
+#include "Game.h"
 
 bool TLT_FileExists(const char *);
 

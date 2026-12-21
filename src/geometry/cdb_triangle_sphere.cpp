@@ -5,7 +5,6 @@
 #include "CollisionMath.h"
 #include "Sphere.h"
 
-#ifdef DECOMP_COMPARE
 EClsnState CCDBTriangle::TestCollision(const CVolSphere &sphere, CCollision &collision, const CDBTri *tri,
                                        bool flag) const {
     CVector3 nearest = GetNearestPoint(sphere.GetCenter(), 0, 0);
@@ -17,10 +16,10 @@ EClsnState CCDBTriangle::TestCollision(const CVolSphere &sphere, CCollision &col
     if (flag) {
         collision.RaiseResult(result);
         if (result == 2) {
-            float scale = 1.0f / distance;
+
             SClsnContact contact;
-            CollisionScale(contact.normal, diff, scale);
             contact.position = nearest;
+            CollisionScale(contact.normal, diff, 1.0f / distance);
             contact.separation = separation;
             contact.feature = (int)tri;
             collision.AddContact(contact);
@@ -28,5 +27,3 @@ EClsnState CCDBTriangle::TestCollision(const CVolSphere &sphere, CCollision &col
     }
     return (EClsnState)result;
 }
-
-#endif

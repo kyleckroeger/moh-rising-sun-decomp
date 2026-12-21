@@ -1,0 +1,61 @@
+{
+  "id": "camera_angles",
+  "source": "src/camera/angles.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8012c188",
+      "size": 792
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a769c",
+      "size": 24
+    }
+  ],
+  "functions": [
+    {
+      "name": "Pitch__7CCameraf",
+      "address": "0x8012c188",
+      "size": 264,
+      "binding": 1
+    },
+    {
+      "name": "Roll__7CCameraf",
+      "address": "0x8012c290",
+      "size": 264,
+      "binding": 1
+    },
+    {
+      "name": "Yaw__7CCameraf",
+      "address": "0x8012c398",
+      "size": 264,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "_7CMatrix.s_TempMat": "0x802fbf00",
+    "SetPos__7CMatrixRC8CVector3": "0x8007ae7c",
+    "BuildRot__7CMatrixRC8CVector3f": "0x8007ab7c",
+    "__as__7CMatrixRC7CMatrix": "0x8007aa38",
+    "Multiply__7CMatrixRC7CMatrixT1": "0x802794b8"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "pum_add",
+  "source": "src/ui/pum_add.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80179e94",
+      "size": 1732
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802ad2a0",
+      "size": 80
+    }
+  ],
+  "functions": [
+    {
+      "name": "AddPopUpMessage__19PopUpMessageHandlerPcUcUsUsUcfUcUcUcUcUcis",
+      "address": "0x80179e94",
+      "size": 1732,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "strncmp": "0x80266cf4",
+    "GetString__12PopUpMessage": "0x80178660",
+    "Set_onScreenTime__12PopUpMessagef": "0x8017858c",
+    "CheckForEmptySlot__19PopUpMessageHandlerUc": "0x80179ce4",
+    "strlen": "0x80266b70",
+    "strncpy": "0x80266dd4",
+    "UpdateScroll__19PopUpMessageHandlerUcs": "0x80179d88",
+    "SetString__12PopUpMessagePCc": "0x801785d8",
+    "Set_placement__12PopUpMessageUc": "0x80178570",
+    "Set_rgba__12PopUpMessageUcUcUcUc": "0x801785ac",
+    "Set_viewportID__12PopUpMessages": "0x8017859c",
+    "Set_messageID__12PopUpMessages": "0x801785a4",
+    "Set_screenLocs__12PopUpMessageUsUs": "0x80178578",
+    "Set_top__12PopUpMessageUs": "0x801785c0",
+    "Set_bottom__12PopUpMessageUs": "0x801785c8",
+    "Set_property__12PopUpMessageUc": "0x80178584",
+    "Set_textSize__12PopUpMessageUc": "0x80178594",
+    "ChangeAvailability__12PopUpMessageUc": "0x801785d0",
+    "g_GameSettings": "0x802f80c8",
+    "g_bCoopMultiplayer": "0x802c1b2c",
+    "g_NumPlayers": "0x802c1b3c",
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "_7CScreen.m_sWidthScale": "0x8045257c",
+    "_7CScreen.m_sHeightScale": "0x80452580",
+    "lastUsedSlotOnTop.8031": "0x802c599c",
+    "lastString.8032": "0x803e7ff0"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "pumhandler.cpp",
+  "original_file_index": 1539,
+  "local_externals": [
+    "lastUsedSlotOnTop.8031",
+    "lastString.8032"
+  ]
+}

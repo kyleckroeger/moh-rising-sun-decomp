@@ -1,0 +1,46 @@
+{
+  "id": "ai_locomotion_arbitrary",
+  "source": "src/ai/locomotion_arbitrary.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800eeeb8",
+      "size": 332
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a4974",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "UpdateArbitraryPoint__13CAILocomotion",
+      "address": "0x800eeeb8",
+      "size": 332,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "CouldVisionSeeTarget__12CAITargeting": "0x800ecf64",
+    "GetLastSeenTargetPosition__12CAITargetingR8CVector3": "0x800ece88"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AILocomotion.cpp",
+  "original_file_index": 1075
+}

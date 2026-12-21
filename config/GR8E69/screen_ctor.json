@@ -1,0 +1,42 @@
+{
+  "id": "screen_ctor",
+  "source": "src/game/screen_ctor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8005b870",
+      "size": 140
+    }
+  ],
+  "functions": [
+    {
+      "name": "__7CScreen12EScreenWidthi12EFrameFormat12EDepthFormat",
+      "address": "0x8005b870",
+      "size": 140,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.7CScreen": "0x802e15f8",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "InitClass__7CMatrix": "0x8007a9b4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Screen.cpp",
+  "original_file_index": 396
+}

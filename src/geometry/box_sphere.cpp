@@ -27,14 +27,14 @@ EClsnState CVolBox::TestCollision(const CVolSphere &sphere,
   bool outside = false;
   CVector3 normal(0.0f, 0.0f, 0.0f), point(p);
   for (int i = 0; i < 3; ++i) {
-    float d = (&absolute.x)[i] - halfSize[i];
+    float d = (&absolute.x)[i] - (&halfWidth)[i];
     if (!(d <= 0.0f)) {
       squareDistance += d * d;
       outside = true;
       if (flag) {
         float sign = CollisionSign((&p.x)[i]);
         (&normal.x)[i] = sign * d;
-        (&point.x)[i] = sign * halfSize[i];
+        (&point.x)[i] = sign * (&halfWidth)[i];
       }
     } else if (d > insideDistance)
       insideDistance = d;

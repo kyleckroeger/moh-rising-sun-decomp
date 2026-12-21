@@ -67,8 +67,8 @@ agrees with the existing 24-byte prefix.
 
 Field names, access control and the integer spelling of flags are reconstruction
 choices, not recovered declarations. The flags occupy four bytes; these routines
-do not establish their original signedness. The header now ends at `0x2b4`.
-The remaining twelve bytes of the global camera stay outside the view. Original tables, constructors and unrelated virtual overrides remain
+do not establish their original signedness. The final twelve bytes from `0x2b4` remain unnamed.
+The camera copy in the weapon draw callback uses the full `0x2c0` extent. Original tables, constructors and unrelated virtual overrides remain
 binary context. `#pragma interface` avoids emitting a replacement camera table.
 
 Method names, parameter types and constness come from original symbols. FOV
@@ -226,13 +226,35 @@ matrix. The method then restores the position and clears the world-to-clip
 and world-to-camera flags. The camera-to-clip flag remains unchanged.
 This operand order differs from [`CMatrix::Rotate`](Matrix.md#rotation-coordinate-conversion-and-startup).
 
-The three eight-byte constant pools and function lengths agree. Returning each
-axis by value and clearing both flags from one local integer reduced the
-difference from 163 bytes to six per method. Three independent instructions
-still appear in a different order before the class initialization check.
-[Objdiff reports 98.09091%](research/frontline-retune.md) for all three.
-All 792 bytes remain original context.
+The three methods match all 792 bytes and their combined 24-byte constant
+pool. Constructing the unit axis as a temporary bound to a local reference
+in the shared camera helper reproduces the scheduling before the matrix
+initialization check. The [earlier comparisons](research/frontline-retune.md)
+record the remaining six bytes per method at that stage.
 [`test_draw_context_matrices.py`](../tests/test_draw_context_matrices.py)
 checks each axis with the matrix class initialized and uninitialized.
 It stubs rotation construction, checks the requested axis and angle, and
 compares the updated objects on PowerPC. This leaves in-game behavior untested.
+
+## Embedded camera initialization
+
+The player and EAGL screen constructor comparisons share
+[CameraInit.h](../include/game/CameraInit.h). These AI-assisted helpers
+operate on existing storage. They initialize the observer link, scene
+node prefix and camera table, set the clipping distances and projection
+values, check the matrix class, initialize the first two matrices with
+slot zero and construct ten frustum planes. The last write clears the
+script pointer at +0x2b0. Both comparisons retain complete literal pools.
+The 0x2c0-byte slot in the screen corroborates the global camera's
+storage extent without assigning meaning to the final twelve bytes.
+
+## Frustum setup
+
+`CFrustum::Set` at `0x8012cd20` matches the 992-byte function and its
+24-byte constant pool. The first two planes use opposite Y normals with
+negative near and positive far distances. The next four use the larger of
+the two projection values for finite inputs. The final four use the separate
+projection values multiplied by two, then by `2047.9375`, then divided by
+the corresponding signed screen dimensions. The screen and viewport
+arguments are unused. Normalization skips the zero Z term on horizontal
+planes. Each plane keeps the existing fourth vector word and trailing bytes.

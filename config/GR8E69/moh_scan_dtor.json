@@ -1,0 +1,41 @@
+{
+  "id": "moh_scan_dtor",
+  "source": "src/game/moh_scan_dtor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8005af48",
+      "size": 52
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._15OnePassScanTask",
+      "address": "0x8005af48",
+      "size": 52,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.Q211CMemoryCard8ScanTask": "0x802e1550",
+    "__builtin_delete": "0x801a8990"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Moh3.cpp",
+  "original_file_index": 384
+}

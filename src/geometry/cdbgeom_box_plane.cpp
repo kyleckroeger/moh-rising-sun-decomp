@@ -16,7 +16,7 @@ EClsnState CCDBVolBox::TestCollision(const CPlane &plane, CCollision &, bool) co
     p.x = (float)fabs(p.x);
     p.y = (float)fabs(p.y);
     p.z = (float)fabs(p.z);
-    CVector3 half(halfSize[0], halfSize[1], halfSize[2]);
+    CVector3 half(halfWidth, halfDepth, halfHeight);
     float radius = DotOf(p, half);
     float distance = DotOf(plane.normal, center) - plane.distance - radius;
     int result = 2;

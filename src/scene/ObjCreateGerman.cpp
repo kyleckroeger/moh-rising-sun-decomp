@@ -9,6 +9,10 @@
 #include "ObjCreate.h"
 #include "ObjCreateFields.h"
 
+// The observer units provide the weak-pointer tables and event handlers.
+extern template class WeakPtr<CAnimObject, 8>;
+extern template class WeakPtr<CSoldierObject, 8>;
+
 static const char unknownTeam[28] __attribute__((section(".rodata.german_keys"), aligned(4))) = "Unknown team affiliation\n";
 static const char team[8] __attribute__((section(".rodata.german_keys"), aligned(4))) = "Team";
 static const char grenade[12] __attribute__((section(".rodata.prop_keys"), aligned(4))) = "GrenadeSlot";

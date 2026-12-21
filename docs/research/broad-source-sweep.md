@@ -1,6 +1,6 @@
 # Property, memory-card and animated-texture sweep
 
-This batch reconstructs **45 complete functions across three areas**: 41 exact
+The original batch reconstructed **45 complete functions across three areas**: 41 exact
 functions / **9,640 executable bytes**, plus four maintained partial functions /
 **1,044 target bytes**. Partial bytes are not linked into the verified image.
 The aim is to amortize full rebuilds across a larger set of related functions:
@@ -72,17 +72,28 @@ and frame indices remain caller requirements; this reconstruction adds no bounds
 repair. `Update` retains the target float multiplier rather than replacing it
 with an assumed frame duration.
 
-Two functions remain partial:
+### Matching the remaining animated texture functions
 
-| Function | Target/native bytes | Objdiff similarity | Outstanding difference |
-| --- | ---: | ---: | --- |
-| `AdvanceFrames` | 844 / 840 | 99.431280% | Native control flow/register scheduling; full body retained |
-| `RebindTARs` | 128 / 120 | 78.156250% | TAR-list traversal/storage addressing and scheduling |
+The follow-up matches the full 844 bytes of `AdvanceFrames` and 128 bytes of
+`RebindTARs`. Every fragment scoped to the original `anim_texture.cpp` file
+uses the ProDG 3.8.1 profile with `-ffast-math`. All 16 fragments pass with
+that setting, including `SetFrame`, the file initializer and the
+[shape setup](level-setup.md). This identifies a working profile. The original
+build options remain unknown.
 
-`AdvanceFrames` models forward/reverse looping, one-shot and ping-pong states,
-repeated boundary crossing, default clamping, and decompression only when the
-integer frame changes. `RebindTARs` swaps pending/bound shapes, clears dirty state,
-then calls each TAR's `SwapShape`. No runtime rendering claim is made.
+In `AdvanceFrames`, the explicit stopped state shares the default clamp.
+This recovers the missing lower branch in the second switch. Four other
+branches skip the lower bound check when the value is already nonnegative.
+The file-wide floating-point option reproduces those destinations while
+preserving the previously accepted functions. The PowerPC fixture compares
+both versions across all playback modes, repeated boundary crossings and
+unordered inputs. It checks when the integer frame changes and triggers
+decompression. It does not guarantee the same NaN behavior on other compilers.
+
+`RebindTARs` uses the existing STLport vector view from `AnimShapeSetup.h`.
+When dirty, it swaps the active and pending shapes and clears the flag
+before the first `SwapShape` callback. Its tests include empty and populated
+lists with both flag values. The graphics callbacks are stubbed.
 
 ## Memory-card devices
 

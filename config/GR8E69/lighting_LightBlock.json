@@ -1,0 +1,57 @@
+{
+  "id": "lighting_LightBlock",
+  "source": "src/lighting/LightBlock.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8012f6dc",
+      "size": 1924
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a794c",
+      "size": 48
+    },
+    {
+      "name": ".bss",
+      "address": "0x8032d1e0",
+      "size": 112,
+      "type": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "SetLightBlock__6CLightP14BPDLightVolumeP12CDrawContextf",
+      "address": "0x8012f6dc",
+      "size": 1924,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "Clamp0to1__FRCf": "0x8012f6a8",
+    "DistanceSquared__C8CVector3RC8CVector3": "0x8007bdac",
+    "sqrtf": "0x80270538",
+    "memset": "0x80266778"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "light.cpp",
+  "original_file_index": 1286,
+  "local_externals": [
+    "Clamp0to1__FRCf"
+  ]
+}

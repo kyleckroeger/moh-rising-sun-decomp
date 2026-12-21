@@ -1,0 +1,86 @@
+{
+  "id": "eagl_textured_init",
+  "source": "src/eagl/eagl_textured_init.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801e6fec",
+      "size": 1420
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bdb1c",
+      "size": 16,
+      "shared_from": "eagl_draw_geometry"
+    },
+    {
+      "name": ".rodata.colour",
+      "address": "0x802bdb88",
+      "size": 28,
+      "target_name": ".rodata",
+      "shared_from": "eagl_gouraud_init"
+    },
+    {
+      "name": ".rodata.fields",
+      "address": "0x802bdba4",
+      "size": 52,
+      "target_name": ".rodata",
+      "shared_from": "eagl_gouraud_init"
+    },
+    {
+      "name": ".rodata.coords",
+      "address": "0x802bdbd8",
+      "size": 28,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.uv",
+      "address": "0x802bdbf4",
+      "size": 32,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.texture",
+      "address": "0x802bdc14",
+      "size": 8,
+      "target_name": ".rodata",
+      "shared_from": "eagl_textured_bind"
+    }
+  ],
+  "functions": [
+    {
+      "name": "Init__Q24EAGL12DrawTextured",
+      "address": "0x801e6fec",
+      "size": 1420,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_12EAGLInternal.EAGLMalloc": "0x802d2e08",
+    "SetPrimitiveType__Q24EAGL12GeoPrimStateQ24EAGL13PrimitiveType": "0x801df198",
+    "AddGeoPrim__Q24EAGL12DynamicModelPQ24EAGL7GeoPrim": "0x801da610",
+    "strcmp": "0x802669b4",
+    "SetVar__Q24EAGL9DrawArrayiPvii": "0x801e8158",
+    "_Q24EAGL8ViewPort.gpModelViewProjectionMatrix": "0x802d2a44"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "singledraw.cpp",
+  "original_file_index": 2668
+}

@@ -13,7 +13,6 @@ struct MPBotBox {
 extern MPBotBox PlayerBoxes[4][3];
 extern char temp[64];
 extern char temp2[64];
-extern int MoveMe(int, int, int, int);
 
 // Counts and the first player share the +0x3201c base. Each player and slot has a 20-byte stride.
 struct BotPlayer {
@@ -344,107 +343,6 @@ int HandlerMPBotChild::Init(const char *) {
         PlayerBoxes[i][2].bot = 0;
         PlayerBoxes[i][2].skin = 0;
         PlayerBoxes[i][2].team = 0;
-    }
-    return 0;
-}
-
-extern FEColor mywhite asm("mywhite.3312");
-extern int whiteGuard asm("_.tmp_0.3313");
-extern unsigned long readyHash asm("uREADY.3314");
-extern int readyGuard asm("_.tmp_1.3315");
-
-int HandlerMPBotChild::HandleEvent(unsigned int event, FEObject *, unsigned long) {
-    if (!whiteGuard) {
-        new (&mywhite) FEColor(0xffffffff);
-        whiteGuard = 1;
-    }
-    if (!readyGuard) {
-        readyHash = FEHashUpper("ReadyButton");
-        readyGuard = 1;
-    }
-    int direction;
-    FEObject *button = package->currentButton;
-    if (event == FEHashUpper("ToggleEditMode") && button) {
-        if (readyHash == button->hash) {
-            engine->QueueMessage(FEHashUpper("MPBot Parent Close"), 0, package, (FEObject *)-2, 0);
-            g_Shell.PlayShellSound((EShellSoundType)11);
-        } else {
-            editing ^= 1;
-            int sound = 0;
-            if (editing) sound = 1;
-            g_Shell.PlayShellSound((EShellSoundType)sound);
-            if (editing) {
-                SetScript(package, button->hash, "Flash");
-            } else {
-                sprintf(temp, "PlayerButton%d", column + row * 4 + 1);
-                button = package->FindObjectByName(temp);
-                if (button->currentScript->hash != FEHashUpper("Flash")) {
-                    package->SetCurrentButton(engine, button, false);
-                    SetScript(package, button->hash, "NoFlash");
-                    sprintf(temp, "TeamButton%d", column + row * 4 + 1);
-                    button = package->FindObjectByName(temp);
-                    SetScript(package, temp, "NoFlashHide");
-                } else {
-                    SetScript(package, button->hash, "NoFlash");
-                }
-                sprintf(temp, "Color%d", player);
-                SetScript(package, "ButtonGroup", temp);
-            }
-        }
-    } else if (editing) {
-        if (event == FEHashUpper("Pad_Down")) direction = 2;
-        else if (event == FEHashUpper("Pad_Up")) direction = 1;
-        else direction = 0;
-        if (direction) {
-            sprintf(temp, "PlayerButton%d", column + row * 4 + 1);
-            button = package->FindObjectByName(temp);
-            if (button) {
-                if (button->currentScript->hash == FEHashUpper("Flash")) {
-                    SetScript(package, temp, "NoFlashHide");
-                    sprintf(temp, "TeamButton%d", column + row * 4 + 1);
-                    button = package->FindObjectByName(temp);
-                    package->SetCurrentButton(engine, button, false);
-                    SetScript(package, temp, "Flash");
-                } else {
-                    SetScript(package, temp, "Flash");
-                    package->SetCurrentButton(engine, button, false);
-                    sprintf(temp, "TeamButton%d", column + row * 4 + 1);
-                    button = package->FindObjectByName(temp);
-                    SetScript(package, temp, "NoFlashHide");
-                }
-                g_Shell.PlayShellSound((EShellSoundType)10);
-            }
-        }
-    } else {
-        if (event == FEHashUpper("Pad_Up")) direction = 1;
-        else if (event == FEHashUpper("Pad_Down")) direction = 2;
-        else if (event == FEHashUpper("Pad_Left")) direction = 3;
-        else if (event == FEHashUpper("Pad_Right")) direction = 4;
-        else direction = 0;
-        if (direction) {
-            int next = MoveMe(package->controlMask, column, row, direction);
-            if (next != -1) {
-                if (row == 2) {
-                    SetScript(package, "ReadyButton", "Hide");
-                } else {
-                    sprintf(temp, "PlayerButton%d", column + row * 4 + 1);
-                    SetScript(package, temp, "NoFlashHide");
-                }
-                column = next % 4;
-                row = next / 4;
-                if (row == 2) {
-                    SetScript(package, "ReadyButton", "Highlight");
-                    button = package->FindObjectByName("ReadyButton");
-                    package->SetCurrentButton(engine, button, false);
-                } else {
-                    sprintf(temp, "PlayerButton%d", column + row * 4 + 1);
-                    SetScript(package, temp, "NoFlash");
-                    button = package->FindObjectByName(temp);
-                    package->SetCurrentButton(engine, button, false);
-                }
-            }
-            g_Shell.PlayShellSound((EShellSoundType)10);
-        }
     }
     return 0;
 }

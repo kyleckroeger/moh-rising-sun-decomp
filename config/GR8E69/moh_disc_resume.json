@@ -1,0 +1,47 @@
+{
+  "id": "moh_disc_resume",
+  "source": "src/game/moh_disc_resume.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8005a45c",
+      "size": 260
+    }
+  ],
+  "functions": [
+    {
+      "name": "DiscErrorCleared__Fv",
+      "address": "0x8005a45c",
+      "size": 260,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "Get__Q24EAGL6Device": "0x801db480",
+    "g_beginEndNestLevel": "0x802c1ba0",
+    "GetCurrentRenderContext__CQ24EAGL6Device": "0x801db43c",
+    "_7CScreen.m_spScreen": "0x802c1b7c",
+    "WaitScreen__Fv": "0x8016c650",
+    "SOUND_PauseAll__Fb": "0x80156660"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Moh3.cpp",
+  "original_file_index": 384
+}

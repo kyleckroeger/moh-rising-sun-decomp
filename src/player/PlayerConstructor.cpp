@@ -2,9 +2,7 @@
 // Frontline reference by kyleckroeger and contributors (CC0).
 #ifdef DECOMP_COMPARE
 #include "PlayerLifetime.h"
-
-extern const char observerTable[] __asm__("_vt.9IObserver");
-extern const char cameraTable[] __asm__("_vt.7CCamera");
+#include "CameraInit.h"
 extern const char basicTable[] __asm__("_vt.10BSGO_Basic");
 extern const char scriptPlayerTable[] __asm__("_vt.11BSGO_Player");
 extern const char boxTable[] __asm__("_vt.7CVolBox");
@@ -12,51 +10,6 @@ extern const char capsuleTable[] __asm__("_vt.11CVolCapsule");
 extern "C" void ConstructDoodad(void *) __asm__("__15CAIPlayerDoodad");
 extern "C" void ConstructHearing(void *) __asm__("__14CHearingVolume");
 extern "C" void ConstructHud(void *) __asm__("__15CHeadsUpDisplay");
-
-static inline void InitNode(void *storage) {
-    Member<const char *>(storage, 0) = observerTable;
-    Member<int>(storage, 4) = 0;
-    Member<ObserverLinkBase>(storage, 8).next = 0;
-    Member<ObserverLinkBase>(storage, 8).prev = 0;
-    Member<void *>(storage, 16) = storage;
-    Member<int>(storage, 0x14) = 0;
-    Member<int>(storage, 0x18) = 0;
-    Member<int>(storage, 0x1c) = 0;
-    Member<int>(storage, 0x20) = 0;
-    Member<int>(storage, 0x24) = 0;
-    Member<int>(storage, 0x28) = 0;
-    Member<int>(storage, 0x2c) = 0;
-    Member<int>(storage, 0x30) = 0;
-    Member<int>(storage, 0x34) = 0;
-    Member<const char *>(storage, 0) = nodeTable;
-}
-
-static inline void InitMatrix() {
-    if (!CMatrix::s_ClassInit)
-        CMatrix::InitClass();
-}
-
-static inline void InitCamera(CCamera &camera) {
-    InitNode(&camera);
-    Member<const char *>(&camera, 0) = cameraTable;
-    camera.nearClip = 0.001f;
-    camera.farClip = 1000.0f;
-    camera.projectionX = camera.projectionY = 0.5f;
-    InitMatrix();
-    camera.localToWorld.GetSlot(0);
-    InitMatrix();
-    camera.worldToCamera.GetSlot(0);
-    InitMatrix();
-    InitMatrix();
-    camera.worldToCameraValid = 1;
-    camera.cameraToClipValid = 0;
-    camera.worldToClipValid = 0;
-    camera.field_160 = 1;
-    CPlane *planes = camera.frustum.planes;
-    for (int i = 0; i < 10; ++i)
-        planes[i].normal.w = 1.0f;
-    camera.script = 0;
-}
 
 static inline void InitBox(void *box) {
     Member<const char *>(box, 0) = boxTable;

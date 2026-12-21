@@ -215,9 +215,11 @@ state names.
 
 `DVDSafeRead` waits for a clean drive, reads asynchronously at priority 2, and cancels and repeats the read if the
 drive reported an error during it. The error messages are drawn with the ROM font through `InitRomFont`, `DrawFontChar`,
-`RFPuts`, `GetRFTextWidth` and `DrawMessage`, the SDK's `DEMOPuts` code with the z coordinate dropped. Not reconstructed
-yet: `LoadSheet`, whose `.rodata` is 20 bytes with a double in it and runs into the strings of
-`LevelExistsOnCurrentDisc`, and `SwapDiscs` (saved registers only).
+`RFPuts`, `GetRFTextWidth` and `DrawMessage`, the SDK's `DEMOPuts` code with the z coordinate dropped. `LoadSheet` now matches, including the cached sheet check and the separately
+placed scale literal. `SwapDiscs` chooses the other disc number and selects
+GR8F, GR8D, GR8P or the default GR8E from the SKU. It polls reset requests
+while retrying the asynchronous change. Mode 1 also accepts cancellation
+from any error-free controller with button mask `0x200`.
 
 ## File device reads
 
@@ -234,7 +236,9 @@ shape in the subtitle shape file. The display's loops are unreduced, so its frag
 that describes the code, not necessarily the original setting. The array's construction, destruction, lookup and
 frame search match, as do the default subtitle settings, setters, display initialization, TAR management and
 accessors. The [shared declarations](../include/game/RcmpSubtitle.h) use inferred member names.
-The five script helpers match. The parser entry point is a comparison and the display's `Draw` remains open.
+The five script helpers match. The parser entry point is a comparison.
+[Movie playback and subtitle drawing](research/movie-playback.md) now match,
+including the subtitle lookup, private viewport and player callback loop.
 
 ### RCMP playback and subtitle parsing
 
@@ -377,7 +381,7 @@ helper names, and the mode bit meanings. The tables are referenced, not defined,
 `-fno-strength-reduce` holds for the RCMP library's code: `GetFrame` and `DecodeChunk` here and the subtitle display show
 unreduced loops, and every other RCMP unit (`audioplayer`, the `AV_PLAYER` fragments, `DECODER`, `GCHW_VD`, `rcmp2real`)
 compiles identically with or without it, so they all pass it. `rcmpplayer.cpp` is the game's `CMoviePlayer`, not part of the
-library, and keeps the game's flags; its fragments also compile identically with the flag. The flag describes the code,
+library, and keeps the game's flags. The flag describes the code,
 not necessarily the original setting.
 
 ## MohLoader

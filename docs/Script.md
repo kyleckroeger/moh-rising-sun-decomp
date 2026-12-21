@@ -506,7 +506,7 @@ BSGO argument at object `+0x20`, and registers the observer at object `+0x0c` wi
 `ISubject::AddObserver` when that argument is nonnull. The named weak-pointer
 vtable at `0x802e8228` and existing matched specialization of `HandleEvent` at
 `0x80286664` corroborate the tag and destruction-event value 8. `CreateBSObject` is now reconstructed in the [object-management batch](#script-object-management);
-the vtable remains original context and earns no source credit. The inline
+the [weak-pointer destructor unit](Observers.md#weak-pointer-destruction) now owns the table. The inline
 boolean conversion and arrow operator are descriptive source factoring of the
 observed null test and subject access, not recovered historical declarations.
 
@@ -526,8 +526,7 @@ independently support the same virtual order:
 `Destroy` is empty; the three base accessors return null. The script-data and
 proximity-data returns use `void *` as pointer ABI placeholders: their actual
 pointee types and extents remain unknown. `GetSceneNode` returns `ISceneNode *`,
-corroborated by the subsequent scene virtual calls. No BSGO destructor or table is
-emitted by these fragments, and no generated output is discarded.
+corroborated by the subsequent scene virtual calls. Separate [lifetime units](SceneObjects.md#script-game-object-destruction) own the BSGO destructors and tables.
 
 The list routines establish next and previous BSGO pointers at `+0x0c` and `+0x10`.
 The four bytes at `+8` remain opaque. Insertion sets the old head's previous link,
@@ -1240,14 +1239,13 @@ math and sound calls use stubs. These tests do not boot the game.
 
 ## Maintained partial built-ins
 
-Three wrappers from the earlier PR #31 follow-up remain registered comparisons
-using the accepted ProDG 3.8.1 built-in profile. Their 1,080 target bytes
+Two wrappers from the earlier PR #31 follow-up remain registered comparisons
+using the accepted ProDG 3.8.1 built-in profile. Their 844 target bytes
 earn similarity only.
 
 | Built-in (`BIFunc_` omitted) | Target bytes | Compiled bytes | Objdiff similarity |
 | --- | ---: | ---: | ---: |
 | `Soldier_GetObjInfo` | 312 | 312 | 99.81% |
-| `IsAliasSoundLooping` | 236 | 236 | 94.58% |
 | `PlayVibrationEvent` | 532 | 484 | 90.90% |
 
 `Soldier_GetObjInfo` resolves the explicit soldier script object's node and uses
@@ -1259,15 +1257,6 @@ eight-byte pool at `0x802a5dac`. It updates the existing facial-expression state
 A pending expression causes immediate replacement. An empty current expression
 starts a blend. Otherwise a different expression queues a transition and a
 repeated expression leaves the state unchanged. The wrapper returns -1.
-
-`IsAliasSoundLooping` returns zero for a zero alias or the CRC of `none`; otherwise
-it constructs a bank entry, performs the lookup, reads its looping word and
-destroys the temporary. The guarded body and inline bank destructor live before
-the accepted playback functions in `alias_playback.cpp`. Its manifest names
-`script_alias_playback` as exact context: all three accepted bodies retain their
-addresses/bytes and the shared 32-byte pool at `0x802a5b28` is checked in full.
-Those context functions earn no second credit. Normal builds omit the partial
-body and retain the existing playback object.
 
 `PlayVibrationEvent` selects player 0 in single player. In multiplayer it uses
 the current script node's player index when available, otherwise the closest
@@ -1351,7 +1340,7 @@ bytes**, with no changes to shared headers or prior accepted fragments.
 
 **Sound playback.** `PlayAliasSound` and `PlayVocal` compare their unsigned sound
 ID with `GetStringCRC("none")`, returning -1 for that sentinel. Otherwise they
-call the original `PlaySoundFromTriggerOrObject2` with the current script object,
+call `PlaySoundFromTriggerOrObject2` with the current script object,
 its native trigger, the supplied native receiver and flags, and a zero x/y/z
 offset whose fourth word is one. The last argument selects ordinary sound or
 vocal playback. A zero sound ID is not separately rejected.
@@ -1361,15 +1350,25 @@ its weak game-object pointer is present, its scene node. It returns -1 if both
 are null; otherwise it uses them as the playback receiver while retaining
 `g_pBSObject` as the script context. This variant does not check the `"none"`
 sentinel. All three wrappers return the helper's handle after the table-directed
-stack adjustment. The playback helper remains original context; `GetStringCRC`
-already has accepted source.
+stack adjustment. The playback helper and `GetStringCRC` now have
+accepted source.
 
-The complete sound pool at `0x802a5b28` is 32 bytes: the five-byte `"none"` string,
-three alignment bytes, then three zero/one float pairs. `IsAliasSoundLooping` also
-references that string but remains unmatched. The accepted playback source emits
-the shared literal itself at the existing address; accepting its caller does not
-require crediting the earlier query function. A future reconstruction of that
-query must share this pool rather than claim overlapping data ownership.
+The full 32-byte pool at `0x802a5b28` contains the five-byte `"none"` string,
+three alignment bytes and three zero/one float pairs. The earlier looping query
+now lives in the same exact unit and shares that pool.
+
+**Script sound dispatch follow-up.** The additional GR8E69 functions below
+match under the same ProDG 3.8.1 profile. AI assisted reconstruction and testing.
+
+| Function | Address | Bytes | Behavior |
+| --- | --- | ---: | --- |
+| `BIFunc_IsAliasSoundLooping` | `0x8010769c` | 236 | Skips zero and the CRC of `none`. Otherwise it uses the bank entry's looping word before destroying that temporary. |
+| `PlaySoundFromTriggerOrObject2` | `0x801072f4` | 524 | Selects a dialog event only for a soldier node with the dialog flag set. Any node gets the attached emitter. Without one it adds the offset to the trigger position. The owner and parameter occupy the first two event words at `+0x10`. A zero handle becomes -12. |
+| `BIFunc_PlayWeaponBringInSound` | `0x800f9e00` | 300 | Reads the weapon at `+0x2ec` from the script argument. Replaces the change-weapon event's default type 1 with `GetWeaponSoundType()`, then returns the send result. |
+
+The [isolated checks](../tests/test_script_loading_sound.py) exercise both
+emitter paths and weapon-event initialization. The [shortlist checks](../tests/test_shortlist_partials.py)
+exercise the looping query against its enlarged exact unit.
 
 **Mech path flags.** The receiver is converted with `AsStaticObject` before
 reading the arguments. Selector 1 writes bit 23 of the word at `+0x218`, normalized
@@ -2051,9 +2050,32 @@ valid-result precondition and error-status behavior are preserved.
 Shutdown caches each next link before calling `BSFileDeleteClass`, then clears the
 global list head and returns zero. The deletion function itself is an empty stub
 in this target. Consequently, this shutdown path does not individually free or
-clear class storage. The larger `BSFileReadClass` parser remains original
-context. The [thread dispatch follow-up](research/frontline-mid.md) covers
+clear class storage. The [thread dispatch follow-up](research/frontline-mid.md) covers
 `BSExecuteThread` separately.
+
+### Class-file relocation
+
+The AI-assisted [class reader](../src/script/file_read_class.cpp) matches
+`BSFileReadClass` at `0x800f46e8` (1,700 bytes, ProDG 3.9.3) and its 96-byte
+literal pool at `0x802a4f30`. The first 100 bytes of the `.sin` file precede
+the class. The level data starts after the class and a padded string table.
+Three passes over each level's states establish the state records, event
+records and message records. A state slot can also carry a sentinel.
+
+The companion `.cbs` file names a parent at byte 36. For levels present in the
+parent, -2 inherits a state pointer and -1 clears the slot. The reader propagates
+a parent-load error and returns 5 if a code slot needs a parent but none was
+loaded. It installs each level's own code after inherited entries, recomputes
+instance storage and queries all 512 event numbers to rebuild the 16-word mask.
+The names for fields in [the runtime view](../include/game/ScriptRuntime.h)
+describe these observed accesses. The reader trusts both files' offsets and
+counts.
+
+[PowerPC tests](../tests/test_script_loading_sound.py) feed synthetic
+little-endian files to both the original and rebuilt routine. They exercise
+real scalar and pointer byte swaps, padded strings, inheritance, error returns
+and event-mask boundary bits. File access and the parent lookup use stubs.
+
 
 Isolated PowerPC fixtures execute all eight production-linked functions. They
 cover one and multiple message nodes, arena sentinels and offsets, all 33 dispatch
@@ -2364,3 +2386,23 @@ passes the trigger's Euler Z angle to the yaw slot.
 | `AIGetDistanceToTargetXY` | 184 | 108 | 94.07% | Target copy and call setup |
 | `SetAccuracy` | 272 | 119 | 93.97% | The compiler merges two stores across cases |
 | `TeleportToPlayerByNavPoint` | 352 | 290 | 86.26% | Euler output pointers, frame size and register allocation |
+
+## Object information setter
+
+`SetObjInfo` at `0x801053ec` is the shared helper for the two setter wrappers.
+Case 2 adjusts player zero's first script-data float. It clamps to the
+trigger's `HitPoints` value first and then to zero. Case 4 clears bit 7 for
+the first weapon argument and divides the signed value by 128 for the
+second. The two cases return one on success.
+
+Case 5 stores a zero or one in the soldier word at +0x338. Its meaning is
+still unknown. Case 6 passes a last-seen position to the AI targeting
+object at +0xa0. It adds 0.5 to a scene node's Z coordinate and uses an
+unmodified trigger position when the node is missing. The fallback assumes
+a valid script object. Both cases return zero even when the write succeeds.
+The property name at `0x802a59d8` and height literal at `0x802a5a68` have
+separate storage annotations. The first is shared with the query, and
+the second ends immediately before the next wrapper's constant.
+
+`tests/test_object_set.py` checks the original and compiled bodies with
+stubbed scene, trigger, weapon and targeting calls.

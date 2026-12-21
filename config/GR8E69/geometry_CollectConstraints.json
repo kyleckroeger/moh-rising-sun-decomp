@@ -1,0 +1,40 @@
+{
+  "id": "geometry_CollectConstraints",
+  "source": "src/geometry/CollectConstraints.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801344d8",
+      "size": 336
+    }
+  ],
+  "functions": [
+    {
+      "name": "AddConstraints__20CClsnConstraintsBaseRC10CCollisionb",
+      "address": "0x801344d8",
+      "size": 336,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "AddConstraints__20CClsnConstraintsBaseRQ23dwit8fast_vec1Z15SClsnConstraintRC10CCollisionb": "0x801343b4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "collision.cpp",
+  "original_file_index": 1307
+}

@@ -1,0 +1,64 @@
+{
+  "id": "eagl_anim_fn_pose_anim_control",
+  "source": "src/eagl_anim/FnPoseAnimControl.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8020601c",
+      "size": 156
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bf298",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "GetTargetCheckSum__CQ28EAGLAnim10FnPoseAnim",
+      "address": "0x8020601c",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "__Q28EAGLAnim10FnPoseAnim",
+      "address": "0x80206028",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "SetAnimMemoryMap__Q28EAGLAnim10FnPoseAnimPQ28EAGLAnim13AnimMemoryMap",
+      "address": "0x80206074",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "GetLength__CQ28EAGLAnim10FnPoseAnimRf",
+      "address": "0x8020607c",
+      "size": 60,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__Q28EAGLAnim15FnAnimMemoryMap": "0x801ee1c0",
+    "_vt.Q28EAGLAnim10FnPoseAnim": "0x802ed6a0"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "FnPoseAnim.cpp",
+  "original_file_index": 2767
+}

@@ -91,7 +91,7 @@ struct ThrownBulletProperties_struct {
     float bounce;          // +0x58
     float damage;          // +0x5c
     float blastRadius;     // +0x60
-    unsigned char unknown_64[2];
+    short fuseFrames;      // +0x64; GrenadeCheck subtracts the remaining frame count.
     unsigned char timed;   // +0x66; SetDetonationTime is ignored unless set.
     bool IsTimed() const { return timed != 0; }
     unsigned char unknown_67; // The factory indexes the table in 104-byte steps.
@@ -154,6 +154,7 @@ class CProjectileBullet : public CBullet {
 
 class CThrownBullet : public CBullet {
   public:
+    void Draw(CDrawContext &);
     void SomebodyCaughtYou();
     void MarkForDestruction(int);
     int GetScriptBulletType() const;
@@ -170,8 +171,7 @@ class CThrownBullet : public CBullet {
     int type;                                       // +0xc4
     ThrownBulletProperties_struct *properties;     // Stored by Init.
     void Init(EThrownBulletTypes, ThrownBulletProperties_struct *, const CVector3 &, const CVector3 &, float, EClsnId, float, ISceneNode *, bool);
-    unsigned char unknown_cc[0xe0 - 0xcc];
-    ISceneNode *firedBy;                            // Returned by GetFiredBy.
+    WeakPtr<ISceneNode, 8> owner;                  // +0xcc; GetFiredBy returns its subject at +0xe0.
     unsigned char scriptNode[0x120 - 0xe4];         // +0xe4; a BSGO_Basic.
     CLightVolumeManager lightVolumes;               // +0x120
     unsigned char unknown_13c[0x140 - 0x13c];

@@ -1,0 +1,47 @@
+{
+  "id": "frustum_set",
+  "source": "src/camera/frustum_set.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8012cd20",
+      "size": 992
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a76c0",
+      "size": 24
+    }
+  ],
+  "functions": [
+    {
+      "name": "Set__8CFrustumRC7CCameraR7CScreenR9CViewport",
+      "address": "0x8012cd20",
+      "size": 992,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "sqrtf": "0x80270538",
+    "_7CScreen.m_sWidth": "0x80452574",
+    "_7CScreen.m_sHeight": "0x80452578"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "camera.cpp",
+  "original_file_index": 1264
+}

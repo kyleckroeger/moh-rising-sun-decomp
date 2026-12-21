@@ -2,7 +2,7 @@
 // descriptive. Draw queues the mesh's first pass, then, unless the mesh sets noSortedPass, a
 // second pass sorted by the object's squared view depth. ClipSphere tests a bounding sphere
 // against the near plane and the side planes of the current projection.
-#include "SceneObjects.h"
+#include "SceneObjectDraw.h"
 #include "DrawContext.h"
 #include "StaticMesh.h"
 #include "Light.h"
@@ -59,41 +59,6 @@ int CAnimObject::ClipSphere(const MATRIX4 &matrix, const COORD3 &center, float n
     return 0;
 }
 
-// The command a draw bin stores; only what this function writes is named.
-struct DrawCommand {
-    int sortKey;
-    void *field_4;
-    void *field_8;
-    void *parameters[3]; // +0x0c, handed to the execute function
-    int unknown_18;
-    void (*execute)(CDrawContext &, void **);
-};
-
-struct DrawContextView {
-    struct View {
-        unsigned char unknown00[56];
-        float nearClip; // +0x38
-    };
-    unsigned char unknown00[192];
-    MATRIX4 *viewMatrix;
-    unsigned char unknownc4[212 - 196];
-    View *view;        // +0xd4
-};
-
-static inline void Transform(CVector3 &out, const CMatrix &m, const CVector3 &p) {
-    CVector3 r;
-    r.x = p.x * m.row[0].x + p.y * m.row[1].x + p.z * m.row[2].x + m.row[3].x;
-    r.y = p.x * m.row[0].y + p.y * m.row[1].y + p.z * m.row[2].y + m.row[3].y;
-    r.z = p.x * m.row[0].z + p.y * m.row[1].z + p.z * m.row[2].z + m.row[3].z;
-    out = r;
-}
-
-static inline void CopyMatrix(CMatrix &to, const CMatrix &from) { to = from; }
-
-static inline void PostMultiply(CMatrix &m, const CMatrix &o) {
-    CMatrix::s_TempMat = m;
-    m.Multiply(CMatrix::s_TempMat, o);
-}
 
 void CAnimObject::Draw(CDrawContext &context) {
     DrawContextView &view = (DrawContextView &)context;

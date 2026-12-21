@@ -19,12 +19,30 @@
     {
       "name": ".text",
       "address": "0x80198c28",
-      "size": 240
+      "size": 1112
     },
     {
       "name": ".rodata",
       "address": "0x802b4e8c",
-      "size": 8
+      "size": 184
+    },
+    {
+      "name": ".rodata.show",
+      "address": "0x802b4e0c",
+      "size": 8,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.leader",
+      "address": "0x802b4e14",
+      "size": 12,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.bar",
+      "address": "0x802b4e2c",
+      "size": 8,
+      "target_name": ".rodata"
     }
   ],
   "functions": [
@@ -39,12 +57,27 @@
       "address": "0x80198c9c",
       "size": 124,
       "binding": 1
+    },
+    {
+      "name": "drawPlayerData__18HandlerLeaderboardiPCQ218HandlerLeaderboard6Player",
+      "address": "0x80198d18",
+      "size": 544,
+      "binding": 1
+    },
+    {
+      "name": "drawTeamTotals__18HandlerLeaderboardiiPCQ218HandlerLeaderboard6Player",
+      "address": "0x80198f38",
+      "size": 328,
+      "binding": 1
     }
   ],
   "externals": {
     "SetGroupString__14PackageHandlerP7FEGroupPCcPc": "0x80188d60",
     "SetObjectString__14PackageHandlerP9FEPackagePCcT2": "0x8018769c",
-    "sprintf": "0x80263a3c"
+    "sprintf": "0x80263a3c",
+    "SetScript__14PackageHandlerP9FEPackagePCcT2": "0x80187d54",
+    "FindObjectByName__9FEPackagePCc": "0x80051238",
+    "g_GameSettings": "0x802f80c8"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

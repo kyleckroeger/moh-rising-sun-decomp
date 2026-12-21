@@ -1,0 +1,42 @@
+{
+  "id": "settings_difficulty",
+  "source": "src/shell/settings_difficulty.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8017152c",
+      "size": 140
+    }
+  ],
+  "functions": [
+    {
+      "name": "Set_currentDifficulty__13CGameSettingsUc",
+      "address": "0x8017152c",
+      "size": 140,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_Shell": "0x802f4420",
+    "g_bCoopMultiplayer": "0x802c1b2c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "GameSettings.cpp",
+  "original_file_index": 1479,
+  "evidence": "docs/research/frontend-profile-reset.md"
+}

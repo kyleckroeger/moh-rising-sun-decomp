@@ -1,6 +1,6 @@
 # Newlib restoration evidence
 
-The 99 accepted units/fragments restore **53,892 code bytes in 120 functions**: 55 libc units contribute 16,468 bytes in 66 functions, and 41 libm units contribute 21,028 bytes in 41 functions; three SN library variants/fragments add 16,396 bytes in 13 functions. Every retained function and generated data section matches the original executable. These bytes are `restored_library`, separately from reconstructed game code. Source adaptation and verification used AI assistance; upstream implementation credit remains with the original authors.
+The 106 accepted units and fragments restore **56,268 code bytes in 127 functions**. The 59 libc units contribute 16,892 bytes in 70 functions and 42 libm units contribute 22,808 bytes in 42 functions. Five SN library variants and fragments add 16,568 bytes in 15 functions. Every retained function and generated data section matches the original executable. These bytes are `restored_library`, separately from reconstructed game code. Source adaptation and verification used AI assistance; upstream implementation credit remains with the original authors.
 
 ## Provenance
 
@@ -12,9 +12,9 @@ The compiler support directory contains GCC 2.95.2's `stdarg.h` and an adapted E
 
 ## Working build profile
 
-The 55 libc units use ProDG 3.8.1 with `-O2 -G8 -fsigned-char -DMB_CAPABLE`. The five reentrant syscall wrappers additionally define upstream `MISSING_SYSCALL_NAMES`, selecting the target's public syscall names. The exact historical compiler release remains unproven. Native linking uses `--strip-unused --fix-sda`; the accepted library's small-data references resolve through the same typed, zero-byte external anchors used for Dolphin units. No source instructions are patched. Anchors must retain their original symbol values, and every final relocation must be resolved.
+The 59 libc units use ProDG 3.8.1 with `-O2 -G8 -fsigned-char -DMB_CAPABLE`. The five reentrant syscall wrappers additionally define upstream `MISSING_SYSCALL_NAMES`, selecting the target's public syscall names. The exact historical compiler release remains unproven. Native linking uses `--strip-unused --fix-sda`; the accepted library's small-data references resolve through the same typed, zero-byte external anchors used for Dolphin units. No source instructions are patched. Anchors must retain their original symbol values, and every final relocation must be resolved.
 
-The math profile is `-O2 -G1024 -fno-builtin -msafe-sda`, with explicit aliases from retained `__ieee754_*` entry names to the target's public names. `-msafe-sda` places generated floating literals in small data; named arrays and every generated constant are compared. Thirty-nine unmodified math implementations use the compiler's C++ front end (`-xc++`) with a guarded `extern "C"` wrapper in fdlibm.h. This preserves C linkage and avoids extra unused scalar objects. It is a working language profile, not proof that the original library used C++. The two fmod implementations instead compile as C with the storage adaptation below.
+The math profile is `-O2 -G1024 -fno-builtin -msafe-sda`, with explicit aliases from retained `__ieee754_*` entry names to the target's public names. `-msafe-sda` places generated floating literals in small data; named arrays and every generated constant are compared. Thirty-nine unmodified math implementations use the compiler's C++ front end (`-xc++`) with a guarded `extern "C"` wrapper in fdlibm.h. This preserves C linkage and avoids extra unused scalar objects. It is a working language profile, not proof that the original library used C++. The adapted float power function also uses the C++ front end. The two fmod implementations compile as C with the storage adaptation below.
 
 Each `newlib_*.json` manifest enumerates complete function bodies, data ownership, retained exports, removed upstream functions and dependencies. Ownership is based on original symbols and actual compiled function ranges; a nearby `gcc2_compiled.` marker alone is not treated as proof of a complete source boundary. Unused reentrant variants may be stripped by the native linker and earn no progress credit.
 
@@ -26,13 +26,36 @@ Each `newlib_*.json` manifest enumerates complete function bodies, data ownershi
 - `__smakebuf` selects the stream's built-in one-byte unbuffered storage after the observed file-status checks. The later allocation/isatty path is absent from the original implementation.
 - `fread` uses the original global `memcpyalpha` byte-copy helper. Its name, 44-byte function body, placement and two call sites are present in the original ELF; the helper is reconstructed in C and both functions match together.
 
-The original five libc adaptations are `sys/reent.h`, `stdio/local.h`, `stdio/fread.c`, `stdio/ungetc.c` and `stdio/makebuf.c`. Libm adds three modified files: the C-linkage wrapper in `fdlibm.h`, and `e_fmod.c`/`ef_fmod.c`. In both fmod implementations, the signed-zero array retains static `.sdata2` storage and `one` becomes an automatic constant. The numerical algorithm and values are unchanged; the complete functions and signed-zero tables match. These annotations reflect observed storage, not recovered historical spelling. All eight files are marked in the provenance inventory. These adaptations reproduce observed behavior rather than revising the C library's semantics. The modified compiler support header is separately inventoried.
+The original five libc adaptations are `sys/reent.h`, `stdio/local.h`, `stdio/fread.c`, `stdio/ungetc.c` and `stdio/makebuf.c`. Libm adds four modified files including the C-linkage wrapper in `fdlibm.h`, `e_fmod.c`, `ef_fmod.c` and `ef_pow.c`. In both fmod implementations, the signed-zero array retains static `.sdata2` storage and `one` becomes an automatic constant. The numerical algorithm and values are unchanged; the complete functions and signed-zero tables match. These annotations reflect observed storage, not recovered historical spelling. The provenance inventory identifies these changes. These adaptations reproduce observed behavior rather than revising the C library's semantics. The modified compiler support header is separately inventoried.
+
+### String handling
+
+The signed-character profile produces the original conversions in `strlwr`, `strcasecmp` and
+`strncasecmp` when the code calls `_tolower` directly. These adaptations keep the unsigned casts
+on the final subtraction. `isprint` uses the upstream classification mask and the original
+`_ctype_` table. The unused `isgraph` body is stripped.
+
+The wide-string routines are independent reconstructions from the GR8E69 executable.
+They use 16-bit elements. `wcslen` checks two successive elements per iteration, with an early
+exit between them. `wcsncpy` measures the source before copying, even for a zero count.
+It copies at most the requested number of elements. When the length is less than the count
+it writes just one trailing zero. The declaration of `memcpy` leaves its arguments unspecified
+as suggested by the original call sequence. These two routines have no upstream attribution.
+
+### Float power tables
+
+The two intervals in `ef_pow.c` select entry zero or one in each of `bp`, `dp_h` and `dp_l`.
+The reconstructed inline helper takes the byte offset `k << 2` for four-byte floats. This retains
+the three separate arrays and makes the compiler place the base and index in the same order as
+the target at all three indexed loads. This is a source adaptation. The upstream arithmetic and
+table values are unchanged. The 1,780-byte function, 144 bytes of `.sdata` and 24 bytes of
+`.sdata2` match under the shared libm profile.
 
 ## Verification and remaining work
 
 `python3 tools/reconstruct.py` recompiles the accepted sources, verifies complete linked sections and function boundaries, and replaces each owned interval exactly once in the full analysis image. The resulting 2,860,576-byte DOL must match SHA-1 `6abed07aefb9be8cb2cd3c4e0fa53a1fde8db04d`; every allocated ELF byte, entry point and BSS extent is also checked. Generated data earns no code credit. Mutation tests cover source inclusion, constants, coverage and resolved small-data anchors for both compiler families.
 
-The `add_separators` formatter helper and unaccepted math routines remain unresolved. In particular, powf is not credited: its candidate still differs in three indexed-load operand encodings. Runtime has not been tested. A matching analysis image is not yet a replacement game disc.
+The `add_separators` formatter helper and unaccepted math routines remain unresolved. Runtime has not been tested. A matching analysis image is not yet a replacement game disc.
 
 ## SN formatting and math support
 

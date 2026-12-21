@@ -1,0 +1,65 @@
+{
+  "id": "trigger_PlayerStartCreate",
+  "source": "src/triggers/PlayerStartCreate.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80121c24",
+      "size": 392
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a65c0",
+      "size": 168
+    },
+    {
+      "name": ".rodata.id_name",
+      "address": "0x802a6574",
+      "size": 4,
+      "target_name": ".rodata",
+      "shared_from": "trigger_identity"
+    },
+    {
+      "name": ".rodata.save_point_name",
+      "address": "0x802a6568",
+      "size": 12,
+      "target_name": ".rodata",
+      "shared_from": "trigger_player_starts"
+    }
+  ],
+  "functions": [
+    {
+      "name": "FindPlayerStartTriggerAndCreatePlayer__FiUi",
+      "address": "0x80121c24",
+      "size": 392,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_pNumTriggers": "0x80326d64",
+    "g_pTriggerObjects": "0x80326d68",
+    "GetNativeBindingType__C13TriggerObject": "0x80122e9c",
+    "GetChildType__C13TriggerObject": "0x80122f98",
+    "GetInt__C13TriggerObjectPCc": "0x80122844",
+    "DebugMsg__FPCce": "0x80279094",
+    "CreateObject__FP13TriggerObjectiiiPv": "0x801274bc"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "propdat.cpp",
+  "original_file_index": 1204
+}

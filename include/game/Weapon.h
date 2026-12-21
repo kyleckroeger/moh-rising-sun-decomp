@@ -72,7 +72,15 @@ class CWeapon : public CStaticObject {
     int field_368;              // +0x368; from the level resource record.
     float field_36c;            // +0x36c
     ISceneNode *holder; // +0x370
-    int trigger;        // +0x374; proximity-trigger subobject, only its address is taken here.
+    // Storage reached by Init and ForceUpdateProximityTriggerStatus. The first
+    // 20 bytes are the BSGO_Basic prefix, followed by an IObserver link.
+    struct TriggerStorage {
+        unsigned char subject[8];
+        BSObject *script;
+        unsigned char list[8];
+        unsigned char node[24];
+        int field2c, field30, field34, field38;
+    } trigger; // +0x374
     void *operator new(unsigned int, void *storage) { return storage; }
     CWeapon();
     void Init(int, WeaponProperties_struct *, ISceneNode *, short);

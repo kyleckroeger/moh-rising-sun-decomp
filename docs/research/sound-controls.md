@@ -4,6 +4,9 @@ The [Frontline v1.0 follow-up](frontline-batch.md#existing-comparisons) later
 matched and linked the 236-byte `_userdata_client`. The measurements below
 record the initial batch. The [game helper follow-up](frontline-schedules.md#other-verified-functions) also linked the 244-byte `LoadOneShotSound`.
 
+The [entry and codec follow-up](audio-exact.md) also matched `SoundQuickRestart`,
+`PATHX_status`, `UpdateBussEntry` and `RetroFit` and retired those four comparisons.
+
 This AI-assisted batch covers **55 functions and 7,992 original code bytes**.
 It links 41 exact functions (4,876 bytes) and measures 14 partials (3,116 bytes).
 The scope runs from the script-facing music controls to individual stream entries,
@@ -48,8 +51,8 @@ The entries below are contiguous within each row. Configurations under
 
 ## Partial source
 
-The comparison build enables `DECOMP_COMPARE`. Original bytes stay in the
-verified image for these functions. Objdiff percentages below measure instruction
+These original measurements used `DECOMP_COMPARE`. The verified image
+retained original code for each then-unmatched function. Objdiff percentages below measure instruction
 similarity. The byte difference column counts unequal positions and length deltas.
 
 | Function | Address | Original bytes | Compiled bytes | Different bytes | Objdiff |
@@ -91,9 +94,8 @@ similarity. The byte difference column counts unequal positions and length delta
   standalone object rounds that run to 24, covering the first four bytes of the
   following string. [The contiguous source](../../src/sound/ea/pathx_play.cpp)
   includes the six previously linked playback functions and the new `music_Init`.
-  The comparison verifies all 184 bytes of read-only data, plus all seven exact
-  context functions at their original addresses. Only `PATHX_status` is measured
-  there. The normal build adds just the 372 bytes of `music_Init` to linked progress.
+  The initial comparison verified all 184 bytes of read-only data and seven
+  exact context functions. All eight functions now match in `sound_pathx_play`.
 
 ### Streams and one-shot banks
 

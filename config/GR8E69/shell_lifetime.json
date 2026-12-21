@@ -1,0 +1,67 @@
+{
+  "id": "shell_lifetime",
+  "source": "src/frontend/shell_lifetime.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8017ef3c",
+      "size": 696
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802ade40",
+      "size": 16
+    }
+  ],
+  "functions": [
+    {
+      "name": "__12ShellManager",
+      "address": "0x8017ef3c",
+      "size": 528,
+      "binding": 1
+    },
+    {
+      "name": "_._12ShellManager",
+      "address": "0x8017f14c",
+      "size": 168,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__builtin_new": "0x801a8910",
+    "__19CShellMovieSettings": "0x80182964",
+    "BuildIdentity__Q24EAGL9Transform": "0x801e2188",
+    "BuildScale__Q24EAGL9Transformffff": "0x801e213c",
+    "AppendTranslate__Q24EAGL9Transformfff": "0x801e23ac",
+    "Shutdown__12ShellManager": "0x8017f688",
+    "_._19CShellMovieSettings": "0x80182994",
+    "_M_erase__Q24_STLt8_Rb_tree5ZP9FEPackageZQ24_STLt4pair2ZCP9FEPackageZP14PackageHandlerZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCP9FEPackageZP14PackageHandlerZQ24_STLt4less1ZP9FEPackageZQ24_STLt9allocator1ZQ24_STLt4pair2ZCP9FEPackageZP14PackageHandlerPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCP9FEPackageZP14PackageHandler": "0x8028c974",
+    "__builtin_delete": "0x801a8990",
+    "_vt.12ShellManager": "0x802eb008",
+    "g_ScreenWidth": "0x802c59f0",
+    "g_ScreenHeight": "0x802c59f4",
+    "g_fAuthoredWidth": "0x802c59f8",
+    "g_fAuthoredHeight": "0x802c59fc"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "shellManager.cpp",
+  "original_file_index": 1580
+}

@@ -1,0 +1,50 @@
+{
+  "id": "animplayer_value",
+  "source": "src/player/animplayer_value.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800d52c8",
+      "size": 576
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a1ae0",
+      "size": 96
+    }
+  ],
+  "functions": [
+    {
+      "name": "GetValue__15CAnimatedPlayerPCc",
+      "address": "0x800d52c8",
+      "size": 576,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "strcmp": "0x802669b4",
+    "GetFlocoParams__15CAnimatedPlayerRfRi": "0x800d4a80",
+    "strcasecmp": "0x8026680c",
+    "GetCurrentWeapon__C13CPlayerObject": "0x800b41a8",
+    "GetHeading__13CPlayerObject": "0x800b9120",
+    "MathFunClamp__H1Zf_X01X01X01_X01": "0x8027aa30"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "animplayer.cpp",
+  "original_file_index": 942
+}

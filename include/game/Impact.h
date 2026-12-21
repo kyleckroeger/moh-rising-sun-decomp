@@ -17,7 +17,7 @@ class CImpact : public dwi::IVisitor<ISceneNode> {
     CVector3 point;
     virtual ~CImpact();
     virtual bool Visit(ISceneNode &);
-    void DamageClosestObject();
+    int DamageClosestObject();
 
     CImpact(CScene &scene, const CVector3 &where, float radius, float damage, float force,
             float value, EScriptBulletType type, ISceneNode *source)

@@ -26,6 +26,7 @@ public:
     void FastInverse(const CMatrix& in);
     void ToEulerXYZ(float&, float&, float&) const;
     void Orthonormalize();
+    void TibToMOHFL();
     void Multiply(const CMatrix& a, const CMatrix& b);
     void BuildRotX(float angle);
     void BuildRotY(float angle);

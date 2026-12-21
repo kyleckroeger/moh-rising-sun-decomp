@@ -1,0 +1,54 @@
+{
+  "id": "shadow_attach",
+  "source": "src/game/shadow_attach.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800679e8",
+      "size": 812
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029a160",
+      "size": 20
+    }
+  ],
+  "functions": [
+    {
+      "name": "AttachProjector__16CCharacterShadow",
+      "address": "0x800679e8",
+      "size": 812,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "InitProjector__16CCharacterShadow": "0x80067964",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "GetSlot__7CMatrixUi": "0x802790e0",
+    "SetPos__7CMatrixRC8CVector3": "0x8007ae7c",
+    "SetRight__7CMatrixRC8CVector3": "0x8007ae28",
+    "SetFront__7CMatrixRC8CVector3": "0x8007ae44",
+    "SetUp__7CMatrixRC8CVector3": "0x8007ae60"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "shadow.cpp",
+  "original_file_index": 461
+}

@@ -1,19 +1,17 @@
 # Light volumes and scene lights
 
-`src/lighting/` reconstructs seven `CLightVolumeManager` methods (752 executable
-bytes) and 32 `CLight`, `CPropertyAnimLight`, `CInstancedAnimLight`,
-`CAnimLightManager` and light helper functions (1,908 bytes) from the pinned GR8E69 executable. Claude Code assisted the analysis and
-verification. The later [BPD setup extension](BPD.md#property-setup-and-cleanup)
-adds the 20-byte `CLight::Register` with Codex assistance. The [BPD evidence](BPD.md) supplies the light-volume prefix used here.
+`src/lighting/` reconstructs light volumes, scene lights, animated lights
+and their managers from the pinned GR8E69 executable. Claude Code and
+Codex assisted the analysis and verification. The [BPD evidence](BPD.md)
+supplies the light-volume prefix used here.
 
 ## Accepted fragments
 
 | Manifest | Functions | Range | Code bytes | Generated data |
 | --- | --- | --- | ---: | --- |
 | `light_volume_manager` | constructor, destructor, `Reset`, `Update`, `AddVolume`, `RemoveVolume` | `0x80131758`-`0x801319c0` | 616 | 12 bytes at `0x802a7a64` |
+| `lighting_LightVolumeBlend` | `GetVolume` | `0x801319c0` | 1,020 | 8-byte constant pool and 240 bytes at `0x802c4c48` |
 | `light_volume_transition` | `UpdateTransition` | `0x80131dbc` | 136 | 68-byte message at `0x802a7a78` |
-
-`GetVolume` (1,020 bytes) lies between them and remains original context; see below.
 
 ## Storage
 
@@ -49,17 +47,19 @@ the broader scoped light declaration is described under Scene lights below.
   ticks. `BIFunc_SetLightVolumeTransitionDuration` passes its script argument
   through unconverted.
 
-## `GetVolume` (not reconstructed)
+## Volume blending
 
-Read from the original instructions only:
+The ProDG 3.8.1 build of `GetVolume` matches the original instructions and
+the initialized four-light array with its output volume. The field names
+are inferred from these accesses.
 
 - Without a transition it returns the first volume, or the default light volume.
 - During a transition it fills a static output volume at `0x802c4d08` whose light
   records start at `0x802c4c48`. Light records are 48 bytes. The fields read are a
   type word at `+0`, a direction at `+16`-`+24`, a color at `+28`-`+36` and an
   intensity at `+40`; the light count and pointer are the volume's words at `+0x20`
-  and `+0x24`. Type 1 lights are combined into output record 0; other lights use
-  output record `index + 1`. Output intensity is 1.0, with the color scaled.
+  and `+0x24`. Type 1 lights are combined into output record 0; other lights take
+  successive records starting at one. Output intensity is 1.0, with the color scaled.
 - The outgoing volume's lights are scaled by `intensity * remaining / duration`
   and the current volume's by `intensity * (1 - remaining / duration)`. Colors in
   an occupied output record are added. For a non-type-1 light in an occupied
@@ -67,16 +67,21 @@ Read from the original instructions only:
   current weight and is normalized with `sqrtf`.
 - The direction blend builds two four-float `CVector3` temporaries.
 
-A candidate using the [`CVector3` declaration](Matrix.md#cvector3-layout) and a
-48-byte light view (the original `g_BlendLights` holds four records in 192 bytes)
-reproduces the body except for about ten instructions in the blend temporaries'
-store order and copy-back. It is not accepted. The output slot needs its own index
-starting at one, rather than `i + 1`, to reproduce the strength-reduced addressing.
+Each pass maintains its own output slot index, so a type 1 light does not
+shift the subsequent directional lights. A reference to the intermediate
+direction preserves the Z load as the normalized vector is copied back.
 
-Type values other than 1, the output volume's full layout and the default volume's
-contents are not established here.
+## Building the light block
 
-## `CLight::SetLightBlock` (not reconstructed)
+The AI-assisted `CLight::SetLightBlock` fragment at `0x8012f6dc` now matches
+all 1,924 bytes under the existing `light.cpp` compiler settings. The build
+also verifies 48 bytes of constants at `0x802a794c` and the named 112-byte
+BSS object at `0x8032d1e0`. The temporary color constructor takes RGB and
+alpha while storing alpha first. The final block stores RGBA. The scoped
+`memset` declaration accounts for the CR1 clear before the three-argument
+call. The visible-list view covers the pointer and count. Its intervening
+word remains opaque. The original/native checks in `test_scene_response.py`
+exercise attenuation, clamping and unused slots with stubbed callees.
 
 Its private helper `Clamp0to1` (`0x8012f6a8`, local to `light.cpp`) is accepted as
 the `light_clamp` fragment with its two constants at `0x802a7944`: values above
@@ -89,7 +94,6 @@ callers are `CAnimObject::DrawMesh`, `CStaticMesh::DrawMesh` and
 Level geometry uses a separate path (see below). It fills a global block at `0x8032d1e0`: three light slots with a
 direction at `slot * 16` and a color at `0x30 + slot * 16`, and an ambient color
 at `0x60`. The fourth component of each color is the clamped float argument.
-Read from the original instructions:
 
 1. **Volume lights.** For each 48-byte light of the volume (`GetVolume`'s result
    or a caller's choice): type 1 sets the ambient color to
@@ -114,8 +118,11 @@ Read from the original instructions:
    last volume-filled slot downward, and stop after slot 0.
 4. **Unused slots** get a zero direction and color `(0, 0, 0, 1)`.
 
-`DistanceSquared`, `GetPosition` and the direction normalization use the
-`CVector3` temporaries described in Next work.
+[`test_scene_response.py`](../tests/test_scene_response.py) compares
+isolated original and native PowerPC execution with stubbed scene queries
+and math. It covers default-volume fallback, reordered ambient lights,
+direction blending, ambient fill, the weakest slot, point attenuation,
+channel and alpha clamping, and unused slots.
 
 ## Scene lights
 
@@ -134,8 +141,7 @@ float at `+0xd8` and the radius at `+0xdc`. Only the observed prefix is modeled.
 | `light_destroy` | `CLight::Destroy` (empty) | 4 | None |
 | `light_register` | `Register` saves the pattern pointer and count in the original manager | 20 | None |
 | `light_default_volume` | `GetDefaultLightVolume` returns the global `g_DefaultLightVolume` | 12 | None |
-| `light_transforms` | `AttemptUpdate`, `CommitUpdate` (empty), `Attach`, `Detach`, `IsVisible`, `Reset`, `PreTransform`, `Transform`, `SetTMLocalToWorld`, `SetPosition`, `SetBasis`, `Move`, `Rotate` | 896 | 4 bytes at `0x802a79c0` |
-| `light_axes` | `Orthonormalize`, `GetTMLocalToWorld`, `GetPosition`, `GetRightward`, `GetForward`, `GetUpward` | 400 | 16 bytes at `0x802a79dc` |
+| `light_transforms` | `AttemptUpdate`, `CommitUpdate` (empty), `Attach`, `Detach`, `IsVisible`, `Reset`, `PreTransform`, `Transform`, `SetTMLocalToWorld`, `SetPosition`, `SetBasis`, `Move`, `Rotate`, `Pitch`, `Roll`, `Yaw`, `Orthonormalize`, `GetTMLocalToWorld`, `GetPosition`, `GetRightward`, `GetForward`, `GetUpward`, `CPropertyAnimLight` constructor | 2,248 | 64 bytes at `0x802a79c0` |
 | `anim_light` | `CPropertyAnimLight` destructor, `InitFromProperty`, `Destroy` | 112 | None |
 | `instanced_anim_light` | `CInstancedAnimLight` constructor and `Destroy` | 120 | None |
 | `light_ids` | `GetPropertyID` (both), `AsLight` (both) | 28 | None |
@@ -247,30 +253,27 @@ register reuse during the final copy.
 
 `Pitch`, `Roll` and `Yaw` save the position, zero it, rotate about the unit
 X, Y or Z axis by the negated angle through `CMatrix::s_TempMat`, and restore
-the position. Each body has the expected 252 bytes. With the shared profile,
-axis initialization still schedules the address calculations and stores
-differently. The registered `lighting_LightAngles` comparison measures
-95.666664%, 95.587300% and 95.666664% respectively (12, 13 and 11 differing
-bytes). All three stay outside the linked image.
+the position. The unit-axis wrappers in
+[`BasisRotation.h`](../include/game/BasisRotation.h) reproduce all three
+252-byte routines. The player and animated-object yaw methods use the
+same helper, then either accumulate the heading or wrap it to ±π.
 
-## Next work
-
-- **`CPropertyAnimLight`'s constructor** compiles to the original instructions,
-  but its eight-byte integer-conversion constant is aligned relative to the whole
-  `light.cpp` constant pool. A fragment beginning partway through that pool cannot
-  reproduce the alignment without padding, so it waits for a larger contiguous
-  fragment.
-- `GetVolume` (above) and `SetLightBlock` remain. With `IsVisible` accepted, the
-  constructor's constant pool now only waits on `Pitch`, `Roll` and `Yaw` to form a
-  contiguous fragment from `0x80130450` whose `.rodata` starts 8-aligned.
+The 23 adjacent methods from `0x80130450` through the animated light
+constructor share a single constant pool. Its natural eight-byte alignment
+reproduces the integer-conversion constant for the signed radius at record
+offset `+0x2e`. The constructor builds a position from the three floats at
+`+0x10` and scales the radius by 1/16. See the
+[Frontline source notes](research/frontline-mid.md) for the CC0 references.
 
 ## Verification
 
 ProDG 3.8.1 with `-O2 -G0 -fno-exceptions -fno-implicit-templates` reproduces every
 accepted fragment, including the constants and message; the manager fragment also
 uses the project's STLport include profile for `copy_backward`. The complete rebuilt analysis
-image is identical. The visitor unit lists its unused copies explicitly. Run
-`python3 tools/comparisons.py` to reproduce the rotation measurements.
+image is identical. The visitor unit lists its unused copies explicitly.
+`tests/test_draw_context_matrices.py` checks the three light and camera
+rotations with and without matrix initialization. `tests/test_frontline_mid.py`
+checks the animated light constructor and player and animated-object yaw.
 `tests/test_scene_setup.py` compares original and compiled PowerPC execution
 with external calls stubbed for the visitor, events and animated updates.
 These checks do not exercise a live level.

@@ -4,7 +4,7 @@ This AI-assisted reconstruction uses the GR8E69 Disc 1 revision 0 executable, it
 
 ## Verified functions
 
-The level and mesh batch adds 18 verified functions covering 4,236 code bytes. This includes the [collision database](cdb-setup.md) and [symbol search](../Loading.md#symbol-lookup-and-model-loading) previously measured as partials.
+The level and mesh batch adds 21 verified functions covering 5,540 code bytes. This includes the [collision database](cdb-setup.md) and [symbol search](../Loading.md#symbol-lookup-and-model-loading) previously measured as partials.
 
 | Functions | Code bytes |
 | --- | ---: |
@@ -14,31 +14,41 @@ The level and mesh batch adds 18 verified functions covering 4,236 code bytes. T
 | EALA::EAGLLoader::LoadFromMemory with relocations | 500 |
 | EAGL::SymbolPool::Search | 280 |
 | _GetGeomRangeEnd | 124 |
+| CCompartment::InitGeomExt, recursive walk | 328 |
+| AnimShape::Init | 412 |
 | VariableMap::capacity and index | 24 |
 | BitField::GetBit and both GetMemoryImageSize overloads | 116 |
 | ModelShape_iterator constructor, TAR_iterator constructor and dereference | 136 |
+| Model::GetTARList | 564 |
 | Model::Variable::IsModifiable | 24 |
 | TLT_FindExtData::Reset | 28 |
 
 The bit field has a two-byte bit count followed by the packed bytes. Bit zero uses the low bit of the first byte. A shape iterator converts a variation number to a 96-byte stride. A TAR iterator applies that stride only to entries selected by the mask. The lookup helpers preserve the original assumption of valid indices and storage.
 
+The AI-assisted `GetTARList` reconstruction at `0x801d9e78` now matches.
+It scans to the null name by advancing over each packed record and rounding
+the variation mask size to whole words. A null or missing name leaves the
+empty return value. The related `SetTextures` comparison at `0x801d9a94`
+has four differing instruction bytes. Two pointer loads use the stack
+address directly instead of the equivalent iterator base. The original
+and native tests check null, missing, long and short names and variations.
+
 ## Remaining comparisons
 
-The [mesh initializer](static-mesh-init.md) and the [loader constructor and resolver](loader-resolution.md) have separate measurements. The remaining eleven functions use the same guarded comparison workflow. Each row counts original executable bytes. Native sizes may differ.
+The [mesh initializer](static-mesh-init.md) and the [loader constructor and resolver](loader-resolution.md) have separate measurements. The remaining eight functions use the same guarded comparison workflow. Each row counts original executable bytes. Native sizes may differ.
 
 | Function | Target bytes | Native similarity |
 | --- | ---: | ---: |
 | CCompartment::Init(CRtcFile *) | 10,592 | 86.36% |
 | CCompartment::InitGeomExt, model loop | 444 | 82.85% |
-| CCompartment::InitGeomExt, recursive walk | 328 | 99.88% |
 | CCompartment::BuildSymbolLookup | 592 | 84.70% |
 | CCompartment::GetVariableFromSymbolLookup for void pointers | 688 | 77.86% |
 | Model::VariableTable::find_first | 144 | 75.50% |
-| Model::SetTextures | 996 | 89.89% |
-| Model::GetTARList | 564 | 91.38% |
-| AnimShape::Init | 412 | 96.43% |
-| CStaticMesh::RegisterAllTextures | 248 | 86.02% |
+| Model::SetTextures | 996 | 99.95% |
+| CStaticMesh::RegisterAllTextures | 248 | 86.02%, later [exact](static-mesh-init.md#shape-map-and-texture-registration) |
 | EAGL::PrintMessage | 212 | 66.92% |
+
+The animated texture initializer reads the saved state as a word and stores its low byte. A missing entry selects looping playback at 30 frames per second. The first shape supplies the compression flag. For compressed data the last two offsets select swap buffers and the frame count excludes both. The uncompressed path clears both pointers.
 
 ## Reading the compartment
 
@@ -52,7 +62,7 @@ After loading, the routine binds animated shapes from the level and the shared c
 
 A leaf contributes two slots per group record. Branches visit both non-null children. Model variable names beginning with I or C select a slot and a numeric suffix. The lookup builder starts at the first MOHM prefix and skips intervening names. The lookup checks hash and spelling, then falls back to a model prefix search when it has no modifiable value. Both the compartment and loader maps use signed remainders. Negative values address the tail of the entry storage before the bucket array. The fixed capacity and valid-input assumptions follow the executable. No validation for arbitrary input is implied.
 
-The recursive walk still differs in register choice. Stream inlining, live ranges, iterator temporaries, loop exits and allocation paths account for many differences in larger bodies. The print routine uses the shared variadic headers and emits a copy call where the target inlines it. All allocated constant sections are checked separately.
+The recursive walk computes a byte offset from the part index. The group pointer is one pointer width beyond that offset, after the table count. The other overload still differs in the model loop. Stream inlining, live ranges, iterator temporaries, loop exits and allocation paths account for many differences in larger bodies. The print routine uses the shared variadic headers and emits a copy call where the target inlines it. All allocated constant sections are checked separately.
 
 ## Runtime checks
 

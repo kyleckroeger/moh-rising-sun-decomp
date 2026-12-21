@@ -63,6 +63,49 @@ Without a save point it clears each saved compartment ID and restores the
 four entries of `g_idSet` to their indices. With a save point both operations
 are skipped. Scoped allocation labels restore the previous DWI label on exit.
 
+## Frame update, drawing and level transitions
+
+`LoadLevelSettings` reads resource type 27. With no saved checkpoint, entry 101
+supplies the initial compartment IDs. More than one ID causes four slots to be
+cleared first. Entries 5 and 6 supply camera clip distances. The location and
+time strings use table bases 226 and 238, with a zero-based mission and level
+index and a fallback index of 11. The meaning of the eight bits taken from
+entry 70 remains unknown.
+
+The scene fog retains full RGBA bytes while the render context takes half of
+each channel. The first default light receives a vector whose default
+constructor sets only W. The callee reads XYZ, so the initial direction is
+indeterminate. Slots 1 through 3 read XYZ from the level and normalize nonzero
+vectors. The tests check those directions and leave the first unspecified.
+
+`UpdateCameras` combines each player's camera transform with the scene-node
+matrix. With two players, projection depends on co-op fullscreen, the setup
+word at +0x32074 and the first viewport's dimensions. The frame update
+preserves the pre-slow-motion delta for subtitles. A screenshot can zero the
+delta before this copy. The multiplayer timer, sound servicing and subtitle
+update lie on different sides of the pause and simulation checks.
+
+`Gameloop_Draw` brackets world rendering with fog enable and disable calls.
+Viewport assignment copies the rectangle, dimensions, view number, matrix
+and two trailing words. The seven multiplayer slots have a 112-byte stride.
+Two players select slots 0 and 1. The four smaller views start at slot 2,
+and slot 6 supplies the full view. With three players the last HUD pass uses
+the spare view to draw player zero's frag count. The final draw pass uses the
+local identity matrix at `0x803e6b60` and its guard at `0x803e6ba0`. The
+matrix, guard and other external storage stay in the original context.
+
+`LevelPlayer.h` is a bounded view of the Phase07 allocation. Camera and HUD
+offsets agree with the separate gameplay views. Padding after the HUD and
+the words cleared during restart do not establish complete member types.
+`Gameloop_Restart` reinitializes existing players and waits for both streaming
+and one-shot audio. A multiplayer restart request skips the end screen in
+`Gameloop_Level_Epilogue`. Its movie suffix shares the intro player's literal.
+
+`tests/test_game_loop.py` compares original and rebuilt PowerPC routines
+using synthetic resources and stubbed callees. The checks cover clip and
+fog values, camera projections, frame timing, HUD and scene dispatch, score
+timers, restart and outro paths. They do not exercise a running game or GPU.
+
 ## Movie comparisons
 
 [`PlayDemoMovie_Update`](../src/game/mainloop_demo_update.cpp) now links all
@@ -88,3 +131,72 @@ the callback order, state transitions, controller mapping, player and camera
 setup, shutdown, input polling, idle demo thresholds and movie playback paths.
 These isolated checks do not exercise thread scheduling, video decoding,
 hardware or a running game.
+
+## Boot and disc recovery
+
+The GR8E69 file record for `Moh3.cpp` (index 384) ties the loader, core
+initialization and recovery fragments together. The additional fragments
+are AI-assisted reconstructions from the GameCube instructions and data.
+The two `Game` virtual method names in `MohCore.h` describe startup and
+shutdown call sites. The table offsets are known. The original slot
+names and complete class declarations are unknown.
+
+* `CheckForControllerReset` copies the 12-byte pad status for each port.
+  A good sample with all bits in 0x1600 set starts a timer. It requests
+  a reset only after more than 500 ms. A good sample without the chord
+  clears that port's latch. An error leaves the latch alone.
+* Both `LoadModule` overloads use the same image and section views.
+  The path overload clears the section's memory size, reads the disk
+  size rounded up to 32 bytes and flushes and invalidates the rounded
+  memory range. A short section read retries. The outer loop calls
+  `DVDClose` even on failed lookups or opens, and the close result
+  controls its retry. The reset checks and module entry call remain in
+  their original order. These are observations about this executable.
+* `InitCORE` calls the argument-free `CScreen::Init` before setting the
+  current screen. Missions 2 and 4 clear the co-op bit. In the shell
+  (mission 1, level 16), startup preserves the player count and mode
+  flags. Outside it, bits 30, 27 and 24 of the setup word select
+  multiplayer, co-op and team deathmatch. The input, scene and
+  asynchronous initialization calls retain their observed order.
+* `RestartGame` uses the game-flow words at +4 and +12 directly as
+  boolean arguments. The loader's 80-byte field at +4 takes a bounded
+  79-character loading image name. The single pointer at
+  `g_hMemoryCard` releases a reference, with virtual deletion on the
+  final release. The temporary handle's scope ends before the disc
+  transfer. Its name and the class-wide reference API remain inferred.
+* `TEMP_DisplayMessage` uses a new viewport, draws four lines and
+  stops feedback on all ports. Mode 1 applies the horizontal scale
+  and a centered 660-unit projection. `DiscErrorCleared` waits twice
+  and resumes sound. Both preserve the previous screen clear flag and
+  end a frame only when they began it.
+
+`tests/test_moh_boot.py` exercises original and rebuilt PowerPC bodies
+with isolated state and stubbed callees. This checks call order and
+branch effects without a real drive, reset, controller or display.
+
+## Open comparisons
+
+The guarded `moh_main` comparison follows the GameCube executable's entry,
+checkpoint, restart, disc-switch and handoff paths. The loader validity check
+compares the stored word to one. The byte at profile +0x32020 supplies the
+multiplayer time limit, scaled by 3596.4. The scan object is constructed and
+destroyed around the cold-start branch even though no scan is issued here.
+The card allocator at `0x801a5894` fills the caller's result slot and returns
+its address. The scoped handle shares the ownership rules used by
+`RestartGame`. Its allocation constructor models that observed ABI. The
+128-byte read of `opening.bnr` precedes shutdown.
+
+Register assignment, address reuse and instruction scheduling in `main` remain
+open. The `mainloop_azimuth` comparison shares the listener rotation with
+`GetAzimuthAndDistance`. The instructions loading the turn scale near
+`atan2f` still differ. Neither comparison replaces the corresponding code in
+the verified image. The current measurements are in the progress snapshot.
+
+## Game singleton and background worker
+
+The eight functions beginning at `0x80172278` recover the Game and MohGame
+lifecycles. `Game::GetSingleton` returns the address of `g_MohGame`.
+The background thread occupies the member at +4. Initialization passes
+3 and a stack size of `0x18000`, then assigns the name `Background`.
+Deinitialization forwards to that thread. The shared view in
+[Thread.h](../include/game/Thread.h) also serves the existing thread methods.

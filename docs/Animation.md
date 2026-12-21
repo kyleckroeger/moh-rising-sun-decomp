@@ -185,13 +185,12 @@ for pose animation. They call through the established base interface. Compound
 construction initializes the independently established 28-byte object. Type-ID
 copies and destruction retain the observed halfword temporary.
 
-Memory-pool fragments reconstruct cleanup, indexed free, usage and map-based
-factory behavior. Embedded animation types bypass deletion; ordinary objects
+Memory-pool fragments reconstruct allocation, cleanup, indexed free, usage and
+map-based factory behavior. Embedded animation types bypass deletion; ordinary objects
 retain the original virtual destruction followed by type-based free. The named
 free-list storage has 26 pointers but its size table has only 25 halfwords; these
 extents are deliberately not conflated. The manager deleting destructor passes
-four bytes. Original pool storage and allocation bodies still outside the
-accepted fragments remain external.
+four bytes. Original pool storage remains external.
 
 Scratch buffers have twelve-byte records and a named three-record global array.
 Freeing decrements the reference count first and clears only the buffer pointer.
@@ -205,9 +204,8 @@ evaluator and six transformation helpers are described below.
 
 The stateless F3 and quaternion control fragments contribute ten functions each,
 852 and 896 code bytes respectively. Each complete native 184-byte vtable and
-8-byte conversion constant pool also matches. The larger evaluators remain
-original context in the verified image; the Q evaluators now have
-[maintained partial source](#partial-stateless-quaternion-evaluators).
+8-byte conversion constant pool also matches. The F3 fast evaluator is linked from source. See [F3 sampling](#stateless-f3-sampling)
+and the [Q comparison source](#partial-stateless-quaternion-evaluators) for the remaining evaluators.
 A matching control fragment does not imply decoded format coverage.
 
 Both function objects occupy 24 bytes, with previous-key halfword at sixteen,
@@ -449,8 +447,7 @@ packed-field decoder, deleting destructor, length lookup and generic `Eval`
 wrapper. The control fragment also verifies its eight-byte conversion pool at
 `0x802beb98` and complete 184-byte native virtual table at `0x802ec720`.
 The separately emitted inline metadata accessor is natively stripped; it generates
-no extra constant pool and is used in the accepted decoder. The main `EvalState`
-and `FindTime` implementations remain original code. In particular, the original
+no extra constant pool and is used in the accepted decoder. The main `EvalState` remains original code. The original
 backward-search path at `0x801edb4c` stores the key pointer to a stack slot and
 loads those bits as a float, rather than loading the pointed-to timestamp. That
 observation is an unresolved reconstruction lead, not accepted evaluator source
@@ -461,7 +458,13 @@ the original evaluator identifies the cached key index at `+0x10`. The map view 
 and a variable array of halfword field descriptions beginning at `+0x0a`.
 The key-count and key-size fields follow the attributed reference and independent
 inspection of the original evaluator; they establish no complete allocation or
-portable file format. `State` and `StateTest` remain opaque.
+portable file format. `FindTime` at `0x801edca8` now has a matching body.
+It rounds the first key up to a four-byte boundary after the halfword field table.
+It skips timestamps at or before the requested time and decodes the next candidates
+to local storage. The predicate at table offset eight accepts or rejects each
+candidate. On failure the output time is untouched. The state buffer view fits
+the stack allocation and the predicate is a scoped virtual interface. Their full
+historical definitions are unknown.
 
 Each field description uses bits 15–13 as a stored-width exponent, bits 12–11
 plus one as the destination byte width, and its low byte as a destination offset.
@@ -482,7 +485,7 @@ required, and runtime behavior remains untested.
 
 ## Raw-pose, cyclic and linear channels
 
-Six raw-pose transformation helpers and the frame evaluator add 2,380 code bytes.
+Six raw-pose transformation helpers and two evaluators add 3,020 code bytes.
 Each complete generated constant pool matches. Quaternion/translation copies
 advance the input pointer per component. Interpolation retains the reference's
 quaternion sign selection and normalization, and the target's translation math.
@@ -491,9 +494,18 @@ conversion. The original 28-byte `qt0` global remains external storage.
 
 The frame evaluator consumes a count and patched helper addresses from each
 signature record. Masked-out channels advance their input by three or four floats
-according to the helper, without writing output. The larger interpolated evaluator
-has a code-exact research candidate but an unresolved complete constant pool; it
-is excluded from accepted source and progress. No padding is removed to accept it.
+according to the helper, without writing output. The interpolated evaluator
+truncates the time before testing the frame index. It delegates to the frame
+evaluator for out-of-range indices, the last frame, integral times and disabled
+interpolation. Otherwise it walks the patched interpolation signature. Skipping a
+bone advances both frame streams by the encoded component counts.
+
+The eight-byte conversion bias at `0x802bef38` and the four-byte zero at
+`0x802bef40` have separate native sections. Emitting the zero in its own
+`.rodata.zero` section keeps the full compiler output within the observed
+boundary before the Euler constants at `0x802bef44`. The isolated PowerPC
+checks in `tests/test_animation_eval.py` compare frame and interpolation calls,
+using deterministic stand-ins for the transform helpers.
 
 The cyclic wrapper adds six functions and 1,460 bytes. Four evaluators agree on
 its 28-byte extent and start/end/length/child fields, forwarding through the
@@ -509,6 +521,43 @@ count reloads are preserved. The two complete conversion pools also match.
 Reference method bodies for these wrappers are empty; their implementations are
 reconstructed from original instructions using attributed interface names.
 
+## Phase and pose palette channels
+
+Four `FnPhaseChan` methods at `0x802008f8` add 836 code bytes and a complete
+40-byte pool. A phase map stores frame count and start time at offsets four
+and six, flags at eight, then a cycle count and at least two cycle bytes. The
+angle bytes after those records map 0 through 255 to −180 through 180 degrees.
+Map binding resets the index, copies the start frame, inverts the start-side
+flag and selects the first rate flag in ascending order (one, two, four or
+eight frames per sample). No rate flags means one. The evaluator retains the
+original signed truncation for negative cyclic times and extrapolates from the
+previous sample when the computed index is beyond the normal range.
+
+The pose map initializer at `0x801fe330` copies only the temporary evaluator's
+virtual table pointer to the 16-byte prefix of the serialized map. Its 68 bytes
+and four methods at `0x8020601c` match, including the original conversion of
+integer zero to float for the length query. The implicitly generated phase and
+pose destructors at `0x80293e14` are consecutive native linkonce sections.
+They verify two complete 184-byte virtual tables and pass sizes 28 and 20
+respectively to the EAGL allocator when the deletion flag is set.
+
+The palette evaluator at `0x80205af0` remains comparison-only. Its 1,316
+compiled bytes measure 98.58006% similarity against 1,324 target bytes,
+with 976 differing bytes after linking. The key search lacks two register
+copies and has different register allocation. The complete 32-byte constant
+pool matches. It clamps endpoint keys, searches in both directions from the
+cached index, then walks translation and quaternion records backwards through
+the palette. Each record has a four-float stride. Translation touches only
+the first three components. Fractional times use smoothstep before the blend.
+
+The CC0 `PhaseChan.h`, `FnPoseAnim.h`, `PoseAnim.h` and `PosePalette.h`
+supply reference names and candidate layouts. The original instructions
+establish the accesses and behavior. The existing attributed quaternion
+helper supplies interpolation. `tests/test_phase_pose.py` compares the native
+and original PowerPC paths for the sampled angles, sparse palette writes,
+cached forward and backward searches, prefix updates, and destructor flags.
+These tests assume valid authored maps and buffers.
+
 ## Run and pose blending fragments
 
 Seven run-blender functions add 3,940 code bytes and verify 72 constant bytes.
@@ -518,7 +567,7 @@ extent follows its deleting destructor; repeated accesses establish its arrays,
 four child evaluators, timing values and alignment quaternion. Unproven storage
 at `0x6c` remains unknown, and the owned allocation at `0x7c` is an untyped pointer.
 The associated phase-channel declaration describes only its observed twelve-byte
-prefix. Remaining timing, facing and initialization methods stay original context.
+prefix. Additional timing, facing and initialization methods are covered below.
 
 Weight changes preserve adjacent-channel reuse and optional velocity channels.
 Pose evaluation retains the original use of unmasked child calls, scratch storage,
@@ -530,13 +579,28 @@ special compiler flags.
 The static pose-blending function adds 1,048 bytes and its complete eight-byte
 constant pool. It blends and normalizes quaternions, linearly blends translation,
 and preserves scale and untouched pose components. Masked paths skip unselected
-bones. The shared header exposes this static interface only; the pose-blender
-instance layout and larger transition evaluators remain unreconstructed.
+bones. The two transition evaluators, destructor and delete operator add a
+contiguous 4,772 code bytes at `0x801ff0ac` and sixteen constant bytes at
+`0x802befa0`. The destructor passes 160 bytes to the EAGL free callback.
+The evaluators identify two scratch poses, two children and their time offsets,
+the alignment root at `+0x28`, the transform at `+0x40`, three transition
+parameters at `+0x80` and two four-byte reset flags at `+0x8c`. Unknown
+storage at `+0x2c` and `+0x94` is left uninterpreted.
+
+At either transition endpoint the corresponding child writes directly to the
+destination. Inside the interval the evaluators can reset each scratch pose
+independently, then blend rotations from the last bone down. The alignment
+path transforms the second child's root in place. Its subsequent translation
+blend uses the **unscaled** root index plus eight floats, even though the
+alignment and rotation addresses use a twelve-float bone stride. The SQT
+entry honors the optional mask and returns early on either child failure.
+`tests/test_pose_blender.py` compares the original and native PowerPC routines
+with controlled child, transform, skeleton and allocator callbacks.
 
 The quaternion blending helper retains CC0 `AnimUtil.h` attribution. The original
 run/pose implementation bodies are not supplied by that reference; target
 instructions establish the reconstructed control flow and pointer behavior.
-All these fragments require complete-image verification and remain runtime untested.
+All these fragments require complete-image verification. In-game behavior remains untested.
 
 ## Turn blending and additional run controls
 
@@ -606,9 +670,29 @@ strips only the separately emitted `GetOffset` inline accessor used by turn
 blending; it adds no data. The constructor confirms type eight and the existing
 128-byte layout. Endpoint wrappers sample zero or each phase map's final frame.
 Facing evaluation retains its scratch-buffer-zero use, separate pose copies and
-original failure returns. Run-blender phase search, cycle alignment and velocity
-evaluation remain original context; matching research fragments do not give those
-methods source credit.
+original failure returns.
+
+A further three run-blender methods add 2,232 bytes starting at `0x802015bc`
+and 60 constant bytes at `0x802bf050`. The final half-angle factor at
+`0x802bf088` has its own four-byte `.rodata.half` section to keep the
+complete native pool clear of the next method's constants. Velocity evaluation
+records the requested time even when no velocity channels exist. The mapped
+child times use independent phase lengths. The original inlines the two cycle
+calculations here and uses the standalone entry points in the pose evaluator.
+The first cycle-alignment call initializes the identity and index minus one.
+Later changes compose the facing rotation, reversing its y component only for
+one backward step. The run and turn paths share quaternion composition in
+`BlenderMath.h`.
+
+The phase search samples through the virtual phase evaluator. It initializes
+the phase once and ignores the evaluator's boolean return. It divides the
+requested search length by the one-frame sample rate before truncating and
+limiting the iteration count. A forward crossing with a compatible derivative
+returns the interpolated time, using the midpoint for equal samples. Otherwise
+the nearest sample wins, with the first retained on ties. The field names in
+`PhaseChan.h` follow the CC0 reference. Isolated original and native PowerPC
+checks in `tests/test_run_motion.py` exercise the phase, facing and velocity
+paths with deterministic callbacks.
 
 These bodies were reconstructed from the pinned GR8E69 target with Codex
 assistance. The pinned CC0 nfsmw headers supply attributed interface/member names,
@@ -677,8 +761,10 @@ from the tables and symbols; member names and `SerializedString`, `SerializedBlo
 The class's small virtuals (`SizeOf`, `ClassName`, the `NoInit` constructors, `As*Operand`) follow the file's
 static initialization in the image and their strings lead its `.rodata`, as class-inline definitions would. They are
 written out of line here in that order, so their unit owns the strings. The header's `#pragma interface` keeps the tables and the implicit
-destructors, which the image holds in linkonce storage, out of these units. `MatrixBlendOperator::Eval` is not reconstructed:
-the source form schedules its stack argument one instruction earlier than the image. The word at `0x8029cadc`, between
+destructors, which the image holds in linkonce storage, out of these units. [`MatrixBlendOperator::Eval`](../src/eala/MatrixBlendOperator.cpp)
+reserves one subtask entry per operand. It obtains both coordinates through separate
+virtual queries and evaluates each operand before passing the vector to the factory.
+The word at `0x8029cadc`, between
 the script string and `GetTaskDuration`'s zero at `0x8029cae0`, has no reference in the image and no unit owns it.
 
 The AI-assisted operation lifetime fragments cover 19 functions at
@@ -702,9 +788,45 @@ with deallocation and child calls stubbed.
 
 `CharacterTasks.h` and `CharacterBlends.h` are `#pragma interface` headers: a unit that defines a task's destructor, which is the class's key function, then emits neither its table nor the secondary `_vt.X.8ISubject` table. Those tables stay unowned, as they did before the destructors landed. Each destructor is empty in source; the base's inline destructor supplies the body.
 
-`LinearBlend` and `Playback` are the tasks the operations build. A `LinearBlend` holds up to four tasks, each with a range of a client value, and blends the two around the value. The blend is a [registered comparison](#task-transition-comparisons). A `Playback` plays one cached animation a chosen number of loops, fires its opcodes as the time passes their frames, and tracks root motion through inverse quaternions. Its constructor, `EvalPose` and `GetTotalRootZAxisRotation` are not reconstructed: `EvalPose` is the quaternion math, and the constructor's double literal needs the literal `EvalPose` owns to complete the eight-byte `.rodata` unit.
+`LinearBlend` and `Playback` are the tasks the operations build. A `LinearBlend` holds up to four tasks, each with a range of a client value, and blends the two around the value. Its blend is [verified](#task-transition-comparisons). A `Playback` plays one cached animation a chosen number of loops, fires its opcodes as the time passes their frames, and tracks root motion through inverse quaternions. See [playback and root motion](#playback-and-root-motion).
 
-`Animation` is a counted handle on one animation of a bank, on a list of live handles. `Gameloop_LoadLevel_Fixup_Animation` loads the level's bank and sorts a table of `AnimID`s (name hash, index) from the bank's `S_0x%08x` names, which `Alloc` searches when no bank is given. The first `GetRootTransform` overload is not reconstructed: its null test on the skeleton data allocates one register differently. `PoolAllocator` is a first-fit free list with its links in the free blocks; the strings after `Dump`'s at `0x8029c850` have no remaining reference and no unit owns them.
+`Animation` is a counted handle on one animation of a bank, on a list of live handles. `Gameloop_LoadLevel_Fixup_Animation` loads the level's bank and sorts a table of `AnimID`s (name hash, index) from the bank's `S_0x%08x` names, which `Alloc` searches when no bank is given. The timed `GetRootTransform` overload has a [registered comparison](#playback-and-root-motion). `PoolAllocator` is a first-fit free list with its links in the free blocks; the strings after `Dump`'s at `0x8029c850` have no remaining reference and no unit owns them.
+
+## Playback and root motion
+
+The AI-assisted GR8E69 reconstruction of the [constructor](../src/eala/PlaybackCtor.cpp)
+and [total root rotation](../src/eala/PlaybackRotation.cpp) verifies with
+the existing character profile. The constructor initializes elapsed time and
+opcode time from the start argument, while cycle time starts at zero. It
+reports the duration of all loops to the parent and samples both ends of
+one cycle. The quaternion inverse divides the conjugate by the squared
+length. Keeping the identity quaternion's final component at `0x8029c710`
+separate from the double-aligned constant pool avoids claiming the next
+function's zero at `0x8029c714`.
+
+The rotation query samples zero and total duration, then projects the
+first axes of both transforms into the XY plane. The cross product's
+magnitude and the dot product give the angle through `atan2f`. The sign
+comes from the cross product's Z component. The translation output and
+the four-float transform input share a stack slot. Its fourth word is
+unspecified and does not enter the angle.
+
+[`Playback::EvalPose`](../src/eala/PlaybackEval.cpp) clamps at total
+duration, advances the loop phase and processes opcodes even with no output.
+A masked root still refreshes the saved transform. Crossing the end of a
+cycle joins the old tail to the new prefix and resets accumulated rotation
+to the new prefix alone. The timed
+[`Animation::GetRootTransform`](../src/eala/AnimationRoot.cpp) calls the
+still-pose and animation evaluators with all bones enabled before reading
+the root. Both comparison units compile four bytes short. Their skeleton
+lookup sets the null result before the conditional branch. The original
+loads zero on the alternate path. Objdiff scores are 99.199066% and
+93.333336%, respectively. The comparison code stays out of the linked image.
+
+[PowerPC tests](../tests/test_playback.py) compare initialization, non-unit
+rotation inversion, both rotation signs, timed sampling, skipped output,
+root masking, cycle wrapping and the end clamp. They use synthetic poses
+and stubbed calls and do not exercise playback in the game.
 
 ## Restoring serialized operations
 
@@ -842,12 +964,43 @@ The AI-assisted reconstruction uses the existing ProDG 3.8.1 character profile.
 The matrix task occupies 164 bytes, holds seven 12-byte subtask records and
 starts with three indices set to -1. Its busy query returns true before the
 first selection and otherwise delegates to task zero. The creation, construction,
-destruction, busy and dump methods are verified. Pose evaluation is still open.
+destruction, busy, dump, evaluation and blend methods are verified.
+
+[`MatrixBlend::EvalPose`](../src/eala/MatrixBlendEval.cpp) reads the two
+client values and searches triangle records in order. Each record contains
+three integer indices. Each is loaded as a word and multiplied by 12 to
+index the task array without float conversion. This corrects the earlier
+interpretation of the record as three floats. The stream still serializes
+three four-byte fields. The three signed cross products must be all
+nonnegative or all negative. The first two weights come from absolute
+area ratios and the third is the remainder. A miss requests the masked
+still pose and emits both diagnostics.
+
+All six `MatrixBlend.cpp` units verify with the shared ProDG 3.8.1
+`-ffast-math` profile. In the triangle test it reuses the first floating-point
+comparison between the two sign tests. This does not establish behavior for
+NaNs or degenerate triangles. The operator belongs to `Operations.cpp` and
+keeps that file's profile. [PowerPC checks](../tests/test_matrix_blend.py)
+cover both orientations, a boundary point, later triangles, misses, skipped
+output and reference lifetimes for one, three and seven operands.
 
 `Transition::EvalPose` subtracts the time step and sets values below 0.001 to
 zero. At zero it drops the old task, enables event forwarding during the new
 task's evaluation and asks the parent to promote that task. Otherwise it blends
 using the mean of the old and new fractions of the total duration.
+
+The three `PerformBlend` methods are byte-exact. They visit bones backwards
+and skip masked joints. Linear blending advances inactive tasks with no output
+and reverses quaternion inputs relative to translation. A transition evaluates
+the old task into the output and forwards events during the temporary new pose.
+Matrix blending retains the first task's translation. It combines the first two
+rotations with `w1 / (w0 + w1)`, then reuses the temporary buffer for the third
+task and blends with `w2`.
+
+[`CharacterBlendMath.h`](../include/game/CharacterBlendMath.h) adapts the CC0
+nfsmw quaternion helper. These tasks negate the second quaternion for an
+ordered nonpositive dot product. The EAGL pose blender also negates it for an
+unordered comparison. The distinction accounts for the branch after `fcmpu`.
 
 The maintained comparisons isolate the following behavior from the linked image.
 
@@ -859,23 +1012,137 @@ The maintained comparisons isolate the following behavior from the linked image.
   address and register assignment differ. `Sentinel::EvalPose` skips a null pose
   and otherwise asks the animation skeleton for its masked still pose. The
   conditional skeleton lookup has different branches.
-- The two blend loops visit bones backwards. Linear blending advances inactive
-  tasks with no output, uses the supplied value as the weight, and reverses
-  quaternion inputs relative to translation. A transition evaluates its old
-  task into the output and forwards events during the temporary new pose.
-  Both use the existing CC0 nfsmw quaternion helper. Loop indexing, register
-  assignment and floating-point branches differ. Unordered quaternion
-  comparisons remain unresolved.
 
 | Comparison | objdiff similarity |
 | --- | ---: |
 | `StateIterator::Set` | 99.067600% |
 | `Sentinel::EvalPose` | 92.888885% |
 | `Transition::Create` | 94.184210% |
-| `LinearBlend::PerformBlend` | 87.824780% |
-| `Transition::PerformBlend` | 87.918660% |
 
 The PowerPC fixtures cover state file hits and misses, dotted and unqualified
 joint names, authored and direct transitions, the promotion threshold, both
 quaternion signs and sparse masks. They use stubbed external calls and controlled
 object storage. No in-game playback is implied.
+
+
+## Stateless F3 sampling
+
+The fast evaluator at `0x80205438` matches all 868 code bytes and the eight-byte
+constant pool at `0x802bf268`. The entry caches the floor-key halfword and
+delegates masked work. The map has one 32-byte record per animated vector
+following its 24-byte header. Each record supplies three scale factors at
+`+0x10`. Samples are signed halfword triples in frame order. Constant float
+triples start at the next word boundary after those samples. Output halfwords
+are float-slot indices into the SQT buffer. Interpolation takes place after
+each triple has been scaled.
+
+`FnStatelessF3Eval.cpp` keeps time selection and masked sampling under
+`DECOMP_COMPARE`. The comparison owns the complete 32-byte constant pool at
+`0x802bf248`. Its first body is 1,460 bytes against 1,476 original bytes.
+The 1,052-byte masked body starts sixteen bytes early in the native comparison.
+The observed differences include register allocation and control flow. Both
+original bodies remain in the verified image. The sparse path uses a previous
+key hint and stored timestamps. A masked-out vector consumes no packed input.
+The constant pass tests the mask indices derived from the animated slots.
+The caller must supply a valid map, including suitable channel counts for the
+120-byte local index array.
+
+## Animation map and channel dispatch
+
+`StatelessQ::InitAnimMemoryMap` and `StatelessF3::InitAnimMemoryMap` copy the
+first word of a temporary function object's virtual layout to the reserved
+24-byte prefix. For a companion F3 mapping the Q initializer also binds the
+map through virtual slot `+152` and replaces the pointer at `+16` with the
+function object's address. The scoped binding header keeps calls to the
+existing out-of-line constructors and destructors. The full control views
+continue to own those bodies.
+
+`MemoryPoolManager` uses indexed free-list heads for fixed-size blocks.
+Variable-size allocations take the low eight bits of `size >> 4`, with a
+four-byte bucket header before the returned address. An empty bucket advances
+the pool by four bytes plus `16 * (bucket + 1)`. Both paths reuse a linked
+head without advancing the pool. `AttributeBlock::GetAttribute` searches a
+sorted table of eight-byte records by unsigned halfword ID and writes the
+pointer word only on a hit.
+
+`FnGraft` evaluates children in array order. `FnPoseMirror` forwards directly
+when disabled. Otherwise it redirects evaluation to scratch storage and calls
+`Skeleton::MirrorPose`. A failed SQT evaluation suppresses the mirror call.
+`FnEventBlender` subtracts each child's own time offset. Before or at the lower
+bound the first child runs, after or at the upper bound the second runs. Within
+the interval, modes zero and one select one child and other modes invoke both
+in order. The deleting destructors establish sizes of 20, 32 and 44 bytes for
+these three wrappers. The complete 160-byte native tables are retained.
+
+## Aim modifier initialization
+
+The constructor, enable switch, joint initialization and both the derived and
+base deleting destructors match GR8E69. The native tables at `0x802e2e80` and
+`0x802e2ea0` each occupy 32 bytes. The derived object occupies 364 bytes.
+Disabling it clears active state, requests a reset and sets the weight to one.
+Initialization stores sine and cosine of half the configured angle. Starting
+at the target, it inserts each ancestor at the start of a path in embedded
+storage. The rotation records walk in the opposite direction from the last
+joint to the first joint, inclusive. Each record starts with an identity
+quaternion after its four-byte index. Valid skeleton links and capacities
+of 24 path entries and eight joint records are caller preconditions.
+`ModifyPose` remains original code.
+
+`tests/test_aim_and_stateless.py` compares PowerPC calls against the original
+for joint order, reset state, direct and masked vector decoding, sparse time
+selection and FPS scaling. The channel and allocation fixtures exercise
+independent function entries. These local checks use Unicorn and synthetic
+inputs. They do not establish in-game behavior.
+
+## Animation pool dispatch
+
+The AI-assisted type overload of `MemoryPoolManager::NewFnAnimAux`
+at `0x801ed058` matches 952 bytes, along with the zero scalar at
+`0x802beb50`. The animation declarations retain the [CC0 reference
+attribution](../src/eagl_anim/NOTICE). Numeric type assignments follow
+the switch targets and constructor calls in GR8E69.
+
+The manager obtains a block through virtual slot +64 using the low 16
+bits of the requested type. The full type then selects a placement
+constructor. Cases 0 through 21 and 24 construct channels. The existing
+map overload handles the embedded types 22, 23 and 25 directly. The
+factory retains external calls for the five delta channels at types 17
+through 21. Its scoped views reserve the slot widths recorded by the
+original 25-entry `gFreeListSize` table. The evaluation units hold the
+more detailed declarations for those types.
+
+`tests/test_animation_materials.py` checks all 25 table indices against the
+original with allocation and out-of-line constructors stubbed. It compares
+the returned pointer, constructor selection, inline type and table stores,
+and sentinels beyond each slot. It does not exercise the live allocator.
+
+## Constant bone data, root motion and skeleton caching
+
+AI-assisted reconstruction against GR8E69 with the existing ProDG 3.8.1
+profiles. The four constant-bone accessors at `0x80293188..0x80293367`
+use the 18-byte channel header and 16-byte (DeltaQFast) or 12-byte (DeltaQ)
+range records. Each complete bin is rounded to an even byte count. A short
+last bin is appended without padding, then the physical table starts on the
+next even address after the constant indices. The separate quaternion
+evaluators retain their existing comparison status.
+
+`Choreographer::ApplyMotion` at `0x80081008` reads joint zero's mapped index
+and computes yaw from the rotated positive x axis. The client's first slot
+receives the translation and angle. The function clears the pose's translation
+and removes that yaw by composing a negative z-axis rotation with the saved
+quaternion. The component product order is shared with playback. The two
+axis vectors and three scalar constants verify at `0x8029b388`.
+
+The contiguous skeleton cache methods at `0x80083c88..0x80084167` use
+the map rooted at `0x802fdfc0`. Shutdown advances before deletion because
+the destructor removes its cache entry. Allocation reuses a hit or inserts a
+new 96-byte skeleton, deleting it on insertion failure. The excluded-joint
+list accepts only positive indices for `JO_gun` and `JO_prop`. These strings
+share verified storage with the attachment names, and the animation buffer
+name with the constructor. The map's comparator is file-local in the original.
+Two typed inline specializations reference the original tree methods by their
+complete linker names, including that compiler-generated namespace suffix.
+The ordinary STLport lookup and ownership operations stay in C++.
+
+`tests/test_animation_materials.py` compares original and native table
+addresses for complete, empty and partial final bins.

@@ -1,0 +1,51 @@
+{
+  "id": "bsgo_dummy_dtor",
+  "source": "src/script/bsgo_dummy_dtor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": true,
+  "linkonce_destructor": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80283824",
+      "size": 68
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.10BSGO_Dummy",
+      "address": "0x802e6bf0",
+      "size": 64,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._10BSGO_Dummy",
+      "address": "0x80283824",
+      "size": 68,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "MarkForDestruction__8ISubjecti": "0x8014ad2c",
+    "Destroy__10BSGO_Basic": "0x80283530",
+    "GetScriptData__10BSGO_Basic": "0x80283534",
+    "GetSceneNode__10BSGO_Dummy": "0x80283868",
+    "GetProximityData__10BSGO_Dummy": "0x80283870",
+    "_._9IObserver": "0x8014ad64",
+    "_._8ISubject": "0x8014acd0"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

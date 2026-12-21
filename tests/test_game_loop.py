@@ -297,6 +297,243 @@ def players(r, count):
     return r.trace
 
 
+def loop_calls(r, unit):
+    manifest = ppc.ROOT / "config/GR8E69" / (unit + ".json")
+    for name, address in json.loads(manifest.read_text())["externals"].items():
+        if ppc.symbols[name]["type"] == 2:
+            r.callback(int(address, 16), lambda n=name: r.tracecall(n) or 0)
+    r.wr(addr("g_GameSettings"), SETTINGS)
+    r.wr(addr("g_GameFlow"), 0, 0, 0, 0, 0)
+    r.wr(addr("g_PauseScreen") + 16, 0, 0, 0)
+    r.wr(addr("g_pWorld"), WORLD)
+    r.wr(addr("g_pPlayers"), PLAYER, PLAYER + 0x2000)
+    r.wr(addr("g_NumPlayers"), 2)
+
+
+def epilogue(r, case):
+    multiplayer, won, credits, pending = case
+    loop_calls(r, "mainloop_epilogue")
+    r.wr(addr("g_bInMultiplayerMode"), multiplayer)
+    r.wr(addr("g_PauseScreen") + 120, pending)
+    r.wr(SETTINGS + 0x31664, 0x01030000 | (won << 9))
+    r.cstring(addr("g_GameSettings") + 5180, "end.bik")
+    r.cstring(addr("g_GameSettings") + 5372, "credits.bik" if credits else "")
+    r.at("strrchr", lambda: r.rr(3) + r.text(r.rr(3)).rindex(".") if "." in r.text(r.rr(3)) else 0)
+    r.at("TLT_FileExists__FPCc", lambda: 1)
+    r.at("PlayMovie__12CMoviePlayerPviPcPFP12CMoviePlayer_b",
+         lambda: r.tracecall("play", r.text(r.rr(6))))
+    r.at("DoGameloop__10CPauseMenuPCc", lambda: r.tracecall("menu", r.text(r.rr(4))))
+    r.call("Gameloop_Level_Epilogue__Fv")
+    show = won and not (multiplayer and pending)
+    assert r.trace.count(("Process__12ShellManagerUi",)) == 20 + int(show)
+    assert r.trace.count(("WaitScreen__Fv",)) == 3
+    movies = ["end.MAD"] + (["credits.MAD"] if credits else [])
+    assert [t[1] for t in r.trace if t[0] == "play"] == (movies if won and not multiplayer else [])
+    if show:
+        assert ("menu", "MPOutro.fng" if multiplayer else "Outro.fng") in r.trace
+    assert r.rd(addr("g_PauseScreen") + 20) == 1
+    return r.trace
+
+
+def camera_update(r, case):
+    count, multi, full, split, expected = case
+    loop_calls(r, "mainloop_cameras")
+    r.wr(addr("g_NumPlayers"), count)
+    r.wr(addr("g_bCoopFullscreen"), full)
+    r.wr(addr("g_bInMultiplayerMode"), multi)
+    r.wr(SETTINGS + 0x32074, 0x10000000 if split else 0)
+    r.wf(addr("g_mpViewports") + 16, 640, 240)
+    r.wr(addr("_7CScreen.m_sWidth"), 640)
+    r.wr(addr("_7CScreen.m_sHeight"), 480)
+    identity = [float(i % 5 == 0) for i in range(16)]
+    for i in range(count):
+        p = PLAYER + i * 0x2000
+        r.wr(p, TABLE)
+        r.wr(p + 0x1150, TABLE + 1024)
+        r.wf(p + 0xe30, 90.0)
+        r.wf(p + 144, *identity[:12], i + 1, 0, 0, 1)
+    r.slot(TABLE, 152, lambda: r.wf(r.rr(4), *identity))
+    r.slot(TABLE + 1024, 568, lambda: r.tracecall("view", r.rf(r.rr(4) + 48)))
+    r.slot(TABLE + 1024, 648, lambda: r.tracecall("ortho"))
+    r.slot(TABLE + 1024, 64, lambda: r.tracecall("update", r.fr(1)))
+    r.at("GetPlayer__C6CScenei", lambda: PLAYER + 0x2000 * r.rr(4))
+    r.at("SetPerspective__7CCameraff", lambda: r.tracecall(
+        "angles", round(r.fr(1), 4), round(r.fr(2), 4)))
+    r.fw(1, 0.25)
+    r.call("UpdateCameras__Ff")
+    assert r.trace.count(("angles", *expected)) == count
+    assert r.trace.count(("update", 0.25)) == count
+    assert [t[1] for t in r.trace if t[0] == "view"] == [(i + 1, 0, 0) for i in range(count)]
+    return r.trace
+
+
+def level_settings(r, case):
+    saved, count, mission, label_index = case
+    loop_calls(r, "mainloop_settings")
+    r.wr(WORLD + 8, TABLE)
+    r.wr(SETTINGS + 0x31664, (mission << 24) | (3 << 16) | 1)
+    r.wr(addr("g_pPopUpMessageHandler"), SCREEN)
+    r.at("TLT_FindNextResourceByType__F13TLTResourceIDP24LevelFileContentsStruct_",
+         lambda: WORLD if r.rr(3) == 27 and not r.rr(4) else 0)
+    r.at("GetCurrentSavePointID__C13CGameSettings", lambda: saved)
+    r.at("SetCurrentCompartmentID__13CGameSettingsUii",
+         lambda: r.tracecall("set", r.rr(4), r.rr(5)))
+    r.at("GetString__17CUserMessageTablei", lambda: SCREEN + r.rr(4))
+    r.at("SetLandmarkStampString__FPCc", lambda: r.tracecall("place", r.rr(3) - SCREEN))
+    r.at("SetTimeStampString__FPCc", lambda: r.tracecall("time", r.rr(3) - SCREEN))
+    r.at("SetFogColour__Q24EAGL26RenderContextExtensionBaseGQ24EAGL6Colour",
+         lambda: r.tracecall("fog", r.rd(r.rr(4))))
+    r.at("SetClearColor__7CScreenRC6CColor", lambda: r.tracecall("clear", r.rd(r.rr(4))))
+    r.at("sqrtf", lambda: r.fw(1, r.fr(1) ** 0.5))
+    r.at("SetDefaultLight__6CLightQ26CLight14EDefaultLightsRC8CVector3G6CColorf",
+         lambda: r.tracecall("light", r.rr(3), r.fr(1), r.rf(r.rr(4)) if r.rr(3) else None))
+
+    def field(i):
+        return TABLE + 0x400 + 16 * i + 8
+
+    for i in range(102):
+        r.wr(TABLE + 4 * i, field(i) - 8)
+        r.wr(field(i), i)
+    r.wr(field(101) - 4, count, 17, 18)
+    for i in (5, 6, 11, 12, 22, 29, 36, 43):
+        r.wf(field(i), i + 0.5)
+    for i in (23, 30, 37):
+        r.wf(field(i), 0.0)
+        r.wf(field(i + 1), 0.0 if i == 30 else 2.0)
+        r.wf(field(i + 2), 0.0)
+    r.call("LoadLevelSettings__Fv")
+    writes = [] if saved or count == 1 else [("set", i, 0) for i in range(4)]
+    if not saved:
+        writes.extend(("set", i, 17 + i) for i in range(count))
+    assert r.trace[:len(writes) + 2] == writes + [
+        ("place", 226 + label_index), ("time", 238 + label_index)]
+    assert r.rd(SETTINGS + 0x31664) & 511 == (70 << 1) | 1
+    assert ("fog", 0x0404057F) in r.trace and ("clear", 0x0D0E0FFF) in r.trace
+    assert r.rd(addr("g_fog") + 68) == 0x08090AFF
+    assert r.rf(addr("g_fog") + 80)[::2] == (11.5, 12.5)
+    for i in range(2):
+        camera = PLAYER + i * 0x2000 + 0x1150
+        assert r.rf(camera + 56, 2) == (5.5, 6.5) and r.rd(camera + 352) == 1
+    assert [e for e in r.trace if e[0] == "light"] == [
+        ("light", 0, 22.5, None), ("light", 1, 29.5, (0, 1, 0)),
+        ("light", 2, 36.5, (0, 0, 0)), ("light", 3, 43.5, (0, 1, 0))]
+    return r.trace
+
+
+def draw_frame(r, case):
+    count, coop, fullscreen, paused, timer, fading = case
+    multi = count > 1
+    loop_calls(r, "mainloop_draw")
+    r.wr(addr("g_NumPlayers"), count)
+    r.wr(addr("g_bInMultiplayerMode"), multi)
+    r.wr(addr("g_bMPEndLevel"), 1)
+    r.wr(addr("g_bBeginMPEndGameFadeOut"), 1)
+    r.wf(addr("g_MPShowScoreTimer"), timer)
+    r.wr(addr("g_bCoopMultiplayer"), coop)
+    r.wr(addr("g_bCoopFullscreen"), fullscreen)
+    r.wr(addr("g_PauseScreen") + 16, paused)
+    byte(r, addr("g_PauseScreen") + 124, 1)
+    byte(r, addr("g_iActiveViewPort"), 3)
+    r.wr(addr("g_bGameLoopDrawNeedsWait"), 1)
+    r.wr(addr("g_pDrawContext"), WORLD)
+    r.wr(addr("_.tmp_0.11101"), 0)
+    for i in range(7):
+        r.wr(addr("g_mpViewports") + i * 112 + 24, i + 10)
+    for i in range(count):
+        r.wr(PLAYER + i * 0x2000 + 0x10d8, i)
+        r.wr(PLAYER + i * 0x2000 + 0x1c28, i == 0)
+    for context in (WORLD, SCREEN):
+        r.wr(context + 548, TABLE)
+    r.slot(TABLE, 16, lambda: r.tracecall("begin", r.rr(3), r.rr(4)))
+    r.slot(TABLE, 24, lambda: r.tracecall("end", r.rr(3)))
+    r.at("GetPlayer__C6CScenei", lambda: PLAYER + 0x2000 * r.rr(4))
+    r.at("GetOrthographicDrawContext__C11CScreenEAGL", lambda: SCREEN)
+    r.at("IsReady__C13CInputManagerSc", lambda: 1)
+    r.at("SetCamera__6CSceneP7CCamera", lambda: r.tracecall("camera", r.rr(4)))
+    r.at("Draw__15CHeadsUpDisplayf", lambda: r.tracecall("hud", r.rr(3)))
+    r.at("DrawFragCount__15CHeadsUpDisplaybT1", lambda: r.tracecall(
+        "frags", r.rd(addr("g_viewport") + 24), r.rr(4), r.rr(5)))
+    r.at("SetFogEnable__Q24EAGL26RenderContextExtensionBaseb",
+         lambda: r.tracecall("fog", r.rr(4)))
+    r.at("FadeOut__6CFaderG6CColorf", lambda: r.tracecall("fade", r.fr(1)))
+    r.at("IsFading__6CFader", lambda: fading)
+    r.fw(1, 0.5)
+    r.call("Gameloop_Draw__Ff")
+    assert r.trace[0] == ("WaitScreen__Fv",)
+    assert [e for e in r.trace if e[0] == "fog"] == [("fog", 1), ("fog", 0)]
+    views = [1] if paused else [0] if fullscreen else range(count)
+    assert [e[1] for e in r.trace if e[0] == "camera"] == [
+        PLAYER + 0x2000 * i + 0x1150 for i in views]
+    assert r.trace.count(("hud", PLAYER + 0x1410)) == 1
+    assert r.trace.count(("frags", 15, 1, 0)) == int(count == 3 and not paused)
+    assert r.trace.count(("fade", 60.0)) == int(multi and not timer)
+    assert r.rd(addr("g_GameFlow") + 8) == int(multi and not timer and not fading)
+    assert r.rf(addr("g_MPShowScoreTimer"), 1)[0] == (timer - 0.5 if timer and multi else timer)
+    assert r.rd(addr("_.tmp_0.11101")) == 1
+    assert r.rd(WORLD + 192) == addr("ident.11100")
+    return r.trace
+
+
+def restart(r, case):
+    multi, saved, mission = case
+    loop_calls(r, "mainloop_restart")
+    r.wr(addr("g_bInMultiplayerMode"), multi)
+    r.wr(addr("g_OneShotLoadState"), 0)
+    r.wr(addr("g_logicalFrameNum"), 7)
+    r.wr(WORLD, TABLE)
+    r.wr(WORLD + 112, 1)
+    r.wr(SETTINGS + 0x31664, (mission << 24) | (2 << 16))
+    r.slot(TABLE, 40, lambda: r.wr(WORLD + 112, 0))
+    r.at("GetInstance__7CSkyBox", lambda: SCREEN)
+    r.at("GetCurrentSavePointID__C13CGameSettings", lambda: saved)
+    r.at("GetCurrentOneShotBankID__13CGameSettings", lambda: 4)
+    r.at("LoadOneShotSound__Fiii", lambda: r.tracecall("load", r.rr(3), r.rr(4), r.rr(5)))
+    for i in range(2):
+        byte(r, SETTINGS + 0x32024 + 20 * i, 10 + i)
+        r.wr(PLAYER + 0x2000 * i + 4376, 1)
+    r.call("Gameloop_Restart__Fv")
+    assert r.rd(addr("g_logicalFrameNum")) == 0
+    assert r.trace.count(("ReInit__13CPlayerObject",)) == 1 + multi
+    assert r.trace.count(("WaitScreen__Fv",)) == 1
+    assert r.rd(PLAYER + 4376) == 0
+    assert r.rd(PLAYER + 0x2000 + 4376) == 1 - multi
+    if mission in (1, 5):
+        assert ("load", 4 if saved else 1, mission, 2) in r.trace
+    else:
+        assert r.rd(addr("g_OneShotLoadState")) == 2
+    if multi:
+        assert r.rd(PLAYER + 0x2000 + 0x10d8) == 1
+    return r.trace
+
+
+def update(r, case):
+    paused, screenshot, dead, seconds = case
+    loop_calls(r, "mainloop_update")
+    r.wr(addr("g_bInMultiplayerMode"), 1)
+    r.wr(addr("g_bMPEndLevel"), 0)
+    r.wr(addr("g_bDisableSound"), 0)
+    r.wr(addr("g_SoundMan") + 0x86f8, 0)
+    r.wr(addr("g_PauseScreen") + 16, paused)
+    r.wf(addr("g_frameDel"), 1.0)
+    r.wf(addr("g_mpTimeLimit"), seconds)
+    r.wr(addr("g_logicalFrameNum"), 3)
+    r.at("ScreenshotIsActive", lambda: screenshot)
+    r.at("GetPlayer__C6CScenei", lambda: PLAYER + 0x2000 * r.rr(4))
+    r.at("SlowMOH_Update__FRf", lambda: r.wf(r.rr(3), 0.25))
+    r.at("UpdateSubtitles__Ff", lambda: r.tracecall("subtitles", r.fr(1)))
+    r.at("Gameloop_Draw__Ff", lambda: r.tracecall("draw", r.fr(1)))
+    r.at("GetHitpoints__C13CPlayerObject", lambda: r.fw(1, 0 if dead else 5))
+    r.call("Gameloop_Update__FP13CStaticScreen", SCREEN)
+    assert ("subtitles", 0 if screenshot else 1) in r.trace
+    assert ("draw", 0 if screenshot else 1 if paused else 0.25) in r.trace
+    assert (("Pause__10MotionBlurv",) in r.trace) == bool(paused or screenshot)
+    assert (("PerformSavePointResponse__13CGameSettings",) in r.trace) != bool(dead)
+    assert r.rd(addr("g_bMPEndLevel")) == int(not paused and not screenshot and seconds == 1)
+    assert r.rd(addr("g_SoundMan") + 0x86f8) == 1
+    assert r.rd(addr("g_logicalFrameNum")) == 4
+    return r.trace, r.rf(PLAYER + 0x1c54, 1)
+
+
 @unittest.skipUnless(ppc.Uc, "requires Unicorn")
 class GameLoopRuntime(unittest.TestCase):
     @classmethod
@@ -345,3 +582,28 @@ class GameLoopRuntime(unittest.TestCase):
 
     def test_shutdown(self):
         self.paired(EXACT / "mainloop_shutdown", shutdown, [0, 1])
+
+    def test_epilogue(self):
+        self.paired(EXACT / "mainloop_epilogue", epilogue, [
+            (0, 0, 0, 0), (0, 1, 0, 0), (0, 1, 1, 0), (1, 1, 0, 0), (1, 1, 0, 1)])
+
+    def test_camera_update(self):
+        self.paired(EXACT / "mainloop_cameras", camera_update, [
+            (1, 0, 0, 0, (1.5708, 1.1781)), (2, 1, 0, 1, (1.5708, 0.5890)),
+            (2, 0, 0, 1, (0.7854, 1.1781)), (2, 0, 1, 1, (1.5708, 1.1781))])
+
+    def test_restart(self):
+        self.paired(EXACT / "mainloop_restart", restart, [(1, 0, 3), (0, 1, 1), (0, 0, 5)])
+
+    def test_frame_update(self):
+        self.paired(EXACT / "mainloop_update", update, [
+            (0, 0, 0, 8), (0, 0, 1, 1), (0, 1, 0, 4), (1, 0, 0, 3)])
+
+    def test_level_settings(self):
+        self.paired(EXACT / "mainloop_settings", level_settings,
+                    [(0, 2, 1, 2), (0, 1, 2, 12), (1, 2, 4, 11)])
+
+    def test_draw_frame(self):
+        self.paired(EXACT / "mainloop_draw", draw_frame, [
+            (1, 0, 0, 0, 0, 0), (2, 1, 1, 0, 3, 0), (2, 0, 0, 1, 0, 1),
+            (3, 0, 0, 0, 0, 0), (4, 0, 0, 0, 1, 0)])

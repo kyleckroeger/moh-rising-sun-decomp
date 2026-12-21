@@ -1,0 +1,89 @@
+{
+  "id": "compare_scene_SoldierInit",
+  "source": "src/scene/SoldierInit.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800bb66c",
+      "size": 3452
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029f7c4",
+      "size": 392
+    },
+    {
+      "name": ".data",
+      "address": "0x802c2630",
+      "size": 4
+    },
+    {
+      "name": ".rodata.name_gun",
+      "address": "0x8029f7b4",
+      "size": 8,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.name_prop",
+      "address": "0x8029f7bc",
+      "size": 8,
+      "target_name": ".rodata"
+    }
+  ],
+  "functions": [
+    {
+      "name": "Init__14CSoldierObject",
+      "address": "0x800bb66c",
+      "size": 3452,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "Init__11CAnimObject": "0x800a2654",
+    "SetExpression__14CSoldierObject15EExpressionTypef": "0x800c2f90",
+    "rand": "0x80265c98",
+    "SetMotionType__14CJawController8EJawType": "0x800d37a4",
+    "SetBlink__14CSoldierObjecti": "0x800c3040",
+    "memset": "0x80266778",
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "__builtin_new": "0x801a8910",
+    "_vt.11CVolCapsule": "0x802e9940",
+    "Set__6CLine3RC8CVector3T1": "0x80281690",
+    "AllocateAnimatedVolume__Fv": "0x8012b574",
+    "__15CAnimatedVolume": "0x8013e24c",
+    "AllocateBoxVolume__Fv": "0x8012b5cc",
+    "SetRight__7CMatrixRC8CVector3": "0x8007ae28",
+    "SetFront__7CMatrixRC8CVector3": "0x8007ae44",
+    "SetUp__7CMatrixRC8CVector3": "0x8007ae60",
+    "SetPos__7CMatrixRC8CVector3": "0x8007ae7c",
+    "SetShadowCaster__16CCharacterShadowP11CAnimObject": "0x80067d14",
+    "g_WeaponFactory": "0x803e6d40",
+    "CreateWeapon__14CWeaponFactoryiP10ISceneNodei": "0x8014f030",
+    "FindJoint__CQ34EALA9Character8SkeletonPCc": "0x800826a4",
+    "Init__Q34EALA9Character11AimModifierPCQ28EAGLAnim8Skeletonffiii": "0x8007d58c",
+    "_14CSoldierObject.m_partitionLower": "0x80306c84",
+    "AddPoseModifier__Q34EALA9Character13ChoreographerPQ44EALA9Character13Choreographer12PoseModifier": "0x8007fee0",
+    "Initialized__CQ44EALA9Character8Skeleton9Partition": "0x800820f4",
+    "Initialize__Q44EALA9Character8Skeleton9PartitionPCQ34EALA9Character8Skeletonib": "0x8008205c",
+    "__apl__Q44EALA9Character8Skeleton9PartitionPCc": "0x8008210c",
+    "_14CSoldierObject.m_partitionUpper": "0x80306cb4",
+    "_14CSoldierObject.m_partitionLipsynch": "0x80306ce4",
+    "__co__CQ44EALA9Character8Skeleton9Partition": "0x80082158",
+    "_vt.Q44EALA9Character8Skeleton9Partition": "0x802e3010"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Soldier_object.cpp",
+  "original_file_index": 875,
+  "comparison_functions": [
+    "Init__14CSoldierObject"
+  ],
+  "context_units": [
+    "scene_SoldierWeapons",
+    "scene_SoldierSave"
+  ],
+  "profile_from": "scene_SoldierWeapons.json",
+  "evidence": "docs/SceneObjects.md#soldier-and-mounted-object-drawing"
+}

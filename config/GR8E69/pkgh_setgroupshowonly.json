@@ -18,11 +18,29 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x80188fb0",
-      "size": 204
+      "address": "0x80188ed8",
+      "size": 420
+    },
+    {
+      "name": ".rodata.show",
+      "address": "0x802b0918",
+      "size": 8,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.hide",
+      "address": "0x802b0910",
+      "size": 8,
+      "target_name": ".rodata"
     }
   ],
   "functions": [
+    {
+      "name": "SetGroupShowOnly__14PackageHandlerP7FEGroupUl",
+      "address": "0x80188ed8",
+      "size": 216,
+      "binding": 1
+    },
     {
       "name": "SetGroupShowOnly__14PackageHandlerP7FEGroupPCc",
       "address": "0x80188fb0",
@@ -52,10 +70,20 @@
     "FEHashUpper__FPCc": "0x800499a4",
     "FindObjectByHash__9FEPackageUl": "0x80051274",
     "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8",
-    "SetGroupShowOnly__14PackageHandlerP7FEGroupUl": "0x80188ed8"
+    "SetScript__8FEObjectUlb": "0x80050a98",
+    "sSHOW.3658": "0x803e836c",
+    "_.tmp_23.3659": "0x803e8370",
+    "sHIDE.3660": "0x803e8374",
+    "_.tmp_24.3661": "0x803e8378"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "packageHandler.cpp",
-  "original_file_index": 1605
+  "original_file_index": 1605,
+  "local_externals": [
+    "sSHOW.3658",
+    "_.tmp_23.3659",
+    "sHIDE.3660",
+    "_.tmp_24.3661"
+  ]
 }

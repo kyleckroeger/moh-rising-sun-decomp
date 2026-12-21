@@ -19,7 +19,12 @@
     {
       "name": ".text",
       "address": "0x8019aea4",
-      "size": 248
+      "size": 700
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b5600",
+      "size": 44
     }
   ],
   "functions": [
@@ -34,6 +39,12 @@
       "address": "0x8019af18",
       "size": 132,
       "binding": 1
+    },
+    {
+      "name": "SetDeviceText__18HandlerSaveProfileUi",
+      "address": "0x8019af9c",
+      "size": 452,
+      "binding": 1
     }
   ],
   "externals": {
@@ -43,10 +54,23 @@
     "_vt.18HandlerSaveProfile": "0x802ebbc0",
     "g_GameSettings": "0x802f80c8",
     "g_PauseScreen": "0x802f8040",
-    "g_hMemoryCard": "0x802f9884"
+    "g_hMemoryCard": "0x802f9884",
+    "GetDevice__C11CMemoryCardUi": "0x801a3ce0",
+    "SetObjectString__14PackageHandlerP9FEPackagePCcPCUw": "0x8018777c",
+    "SetObjectString__14PackageHandlerP9FEPackagePCcT2": "0x8018769c",
+    "GetString__17CUserMessageTablei": "0x8017bc10",
+    "GetDeviceCount__C11CMemoryCard": "0x801a3cc0",
+    "SetScript__14PackageHandlerP9FEPackageUlPCc": "0x80187dcc",
+    "g_pPopUpMessageHandler": "0x80326390",
+    "uARROW_UP": "0x803e8988",
+    "uARROW_DOWN": "0x803e898c"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "handlerSaveProfile.cpp",
-  "original_file_index": 1985
+  "original_file_index": 1985,
+  "local_externals": [
+    "uARROW_UP",
+    "uARROW_DOWN"
+  ]
 }

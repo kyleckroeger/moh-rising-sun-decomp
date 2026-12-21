@@ -23,7 +23,7 @@ static inline void Normalize(CVector3 &v) {
         v *= 1.0f / length;
 }
 
-static inline void SetHalfHeight(CVolBox *box, float h) { box->halfSize[2] = h * 0.5f; }
+static inline void SetHalfHeight(CVolBox *box, float h) { box->halfHeight = h * 0.5f; }
 
 void CHierObject::SwapOut(CStaticMesh *mesh, MotionData *motion) {
     model = mesh;

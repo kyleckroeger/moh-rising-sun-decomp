@@ -1,0 +1,51 @@
+{
+  "id": "ai_LinearBlendPose",
+  "source": "src/eala/LinearBlendPose.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80086d08",
+      "size": 936
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029be28",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "PerformBlend__Q34EALA9Character11LinearBlendffPf",
+      "address": "0x80086d08",
+      "size": 936,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "Current__Q34EALA9Character13Choreographer": "0x8007fd10",
+    "__Q34EALA9Character10PoseBuffer": "0x8008a734",
+    "sqrtf": "0x80270538",
+    "_._Q34EALA9Character10PoseBuffer": "0x8008a77c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "LinearBlend.cpp",
+  "original_file_index": 602,
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "compiler_version": "3.8.1"
+}

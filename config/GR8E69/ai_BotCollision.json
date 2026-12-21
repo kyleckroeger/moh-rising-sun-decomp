@@ -1,0 +1,51 @@
+{
+  "id": "ai_BotCollision",
+  "source": "src/ai/BotCollision.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8009e814",
+      "size": 700
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029e228",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "OnCollision__10CBotObjectRC10CCollision",
+      "address": "0x8009e814",
+      "size": 700,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "HitPickup__10CBotObjectP13CStaticObject": "0x8009ead0",
+    "g_bTeamDM": "0x802c1b34",
+    "GetEnemyAI__10CBotObjectUi": "0x800991e8",
+    "GetpEnemyInfo__10CBotObjectUi": "0x8009920c",
+    "GetClock__10CBotObject": "0x800991dc",
+    "Distance__C8CVector3RC8CVector3": "0x8007bcd4",
+    "OnCollision__14CSoldierObjectRC10CCollision": "0x800be664"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Bot_Object.cpp",
+  "original_file_index": 735
+}

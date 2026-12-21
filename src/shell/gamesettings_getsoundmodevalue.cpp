@@ -22,7 +22,7 @@ void CGameSettings::SetSoundModeValue(int player, ESoundMode mode) {
     if (mode == 0) OSSetSoundMode(0);
     else OSSetSoundMode(1);
 }
-int CGameSettings::CurrentLevelIsShell() const {
+bool CGameSettings::CurrentLevelIsShell() const {
     int mission = profile->saveData.mission;
     int level = profile->saveData.level;
     return mission == 1 && level == 16;

@@ -12,13 +12,13 @@ static inline const float &At(const CVector3 &v, int i) { return *(const float *
 static inline void BoxExtent(const CVolBox &box, int i, float &extent) {
     switch (i) {
     case 0:
-        extent = box.halfSize[0];
+        extent = box.halfWidth;
         break;
     case 1:
-        extent = box.halfSize[1];
+        extent = box.halfDepth;
         break;
     case 2:
-        extent = box.halfSize[2];
+        extent = box.halfHeight;
         break;
     }
 }
@@ -74,7 +74,7 @@ float BoxPointSqrDistance(const CVector3 &rkPoint, const CVolBox &rkBox, float *
     TransformPointRef(kClosest, *pMat, rkPoint);
     float fSqrDistance = 0.0f;
     float fDelta;
-    float fE0 = rkBox.halfSize[0];
+    float fE0 = rkBox.halfWidth;
     if (!(kClosest.x >= -fE0)) {
         fDelta = kClosest.x + fE0;
         fSqrDistance = fDelta * fDelta;
@@ -84,7 +84,7 @@ float BoxPointSqrDistance(const CVector3 &rkPoint, const CVolBox &rkBox, float *
         fSqrDistance = fDelta * fDelta;
         kClosest.x = fE0;
     }
-    float fE1 = rkBox.halfSize[1];
+    float fE1 = rkBox.halfDepth;
     if (!(kClosest.y >= -fE1)) {
         fDelta = kClosest.y + fE1;
         fSqrDistance += fDelta * fDelta;
@@ -94,7 +94,7 @@ float BoxPointSqrDistance(const CVector3 &rkPoint, const CVolBox &rkBox, float *
         fSqrDistance += fDelta * fDelta;
         kClosest.y = fE1;
     }
-    float fE2 = rkBox.halfSize[2];
+    float fE2 = rkBox.halfHeight;
     if (!(kClosest.z >= -fE2)) {
         fDelta = kClosest.z + fE2;
         fSqrDistance += fDelta * fDelta;
@@ -267,7 +267,7 @@ float fE1 = 0.0f, fE0 = 0.0f, fE2 = 0.0f;
 }
 
 static void CaseNoZeros(CVector3 &rkPnt, const CVector3 &rkDir, const CVolBox &rkBox, float *pfLParam, float &rfSqrDistance) {
-    CVector3 kExtent(rkBox.halfSize[0], rkBox.halfSize[1], rkBox.halfSize[2]);
+    CVector3 kExtent(rkBox.halfWidth, rkBox.halfDepth, rkBox.halfHeight);
     CVector3 kPmE;
     SetSub(kPmE, rkPnt, kExtent);
     // Plain reference: reproduces the code shape.
@@ -391,32 +391,32 @@ static void Case00(int i0, int i1, int i2, CVector3& rkPnt, const CVector3& rkDi
 
 static void Case000(CVector3 &rkPnt, const CVolBox &rkBox, float &rfSqrDistance) {
     float fDelta;
-    if (!(rkPnt.x >= -rkBox.halfSize[0])) {
-        fDelta = rkPnt.x + rkBox.halfSize[0];
+    if (!(rkPnt.x >= -rkBox.halfWidth)) {
+        fDelta = rkPnt.x + rkBox.halfWidth;
         rfSqrDistance += fDelta * fDelta;
-        rkPnt.x = -rkBox.halfSize[0];
-    } else if (!(rkPnt.x <= rkBox.halfSize[0])) {
-        fDelta = rkPnt.x - rkBox.halfSize[0];
+        rkPnt.x = -rkBox.halfWidth;
+    } else if (!(rkPnt.x <= rkBox.halfWidth)) {
+        fDelta = rkPnt.x - rkBox.halfWidth;
         rfSqrDistance += fDelta * fDelta;
-        rkPnt.x = rkBox.halfSize[0];
+        rkPnt.x = rkBox.halfWidth;
     }
-    if (!(rkPnt.y >= -rkBox.halfSize[1])) {
-        fDelta = rkPnt.y + rkBox.halfSize[1];
+    if (!(rkPnt.y >= -rkBox.halfDepth)) {
+        fDelta = rkPnt.y + rkBox.halfDepth;
         rfSqrDistance += fDelta * fDelta;
-        rkPnt.y = -rkBox.halfSize[1];
-    } else if (!(rkPnt.y <= rkBox.halfSize[1])) {
-        fDelta = rkPnt.y - rkBox.halfSize[1];
+        rkPnt.y = -rkBox.halfDepth;
+    } else if (!(rkPnt.y <= rkBox.halfDepth)) {
+        fDelta = rkPnt.y - rkBox.halfDepth;
         rfSqrDistance += fDelta * fDelta;
-        rkPnt.y = rkBox.halfSize[1];
+        rkPnt.y = rkBox.halfDepth;
     }
-    if (!(rkPnt.z >= -rkBox.halfSize[2])) {
-        fDelta = rkPnt.z + rkBox.halfSize[2];
+    if (!(rkPnt.z >= -rkBox.halfHeight)) {
+        fDelta = rkPnt.z + rkBox.halfHeight;
         rfSqrDistance += fDelta * fDelta;
-        rkPnt.z = -rkBox.halfSize[2];
-    } else if (!(rkPnt.z <= rkBox.halfSize[2])) {
-        fDelta = rkPnt.z - rkBox.halfSize[2];
+        rkPnt.z = -rkBox.halfHeight;
+    } else if (!(rkPnt.z <= rkBox.halfHeight)) {
+        fDelta = rkPnt.z - rkBox.halfHeight;
         rfSqrDistance += fDelta * fDelta;
-        rkPnt.z = rkBox.halfSize[2];
+        rkPnt.z = rkBox.halfHeight;
     }
 }
 

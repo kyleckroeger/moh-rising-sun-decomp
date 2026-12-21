@@ -93,7 +93,7 @@ reconstruction helpers, not recovered original names or source boundaries.
 The iterator's postfix increment preserves the observed old-iterator copies;
 the existing prefix operation is unchanged.
 
-`SoundEvents.h` follows the original virtual-slot order and observed stack
+`SoundEvents.h` and `SoundEmitter.h` follow the original virtual-slot order and observed stack
 storage: emitter base 4 bytes, positioned emitter 16, event base 36 and alias
 event 40. The positioned emitter holds three floats at `+4`, `+8` and `+12`;
 it is not a four-component `CVector3`. `SetPosition` copies those three values
@@ -107,8 +107,11 @@ write only their respective pointer at event `+0` or `+4`. Pointer pointee types
 for `GetObjRef`/`GetFilterDef`, and the unused return type of alias lookup,
 remain provisional ABI declarations. The complete deleting-destructor bodies
 are verified, including restoration of the base table pointer and conditional
-object deletion. The inline base-destructor declarations earn no separate
-credit for the still-original standalone base destructors.
+object deletion. Separate compiler interface headers let the two
+standalone base destructors link at their respective addresses. Each is 52 bytes.
+The emitter stores its own table at +0 and the event at +32 before testing the
+delete flag. The full tables for both bases, `PositionSoundEmitter` and
+`SoundAliasEvent` are verified data.
 
 Default event/emitter constructors and distance/azimuth methods are declared
 but not reconstructed as matching source here. The maintained partial
@@ -136,7 +139,7 @@ matching bytes in the still-unmatched explosion helpers or `CommitUpdate`.
 
 | Manifest | Functions | Address | Code bytes | Generated data |
 | --- | --- | --- | ---: | --- |
-| `sound_entry_attach` | `SetEmitter`, `DoNotifyCallback` | `0x8015b8f4` | 176 | None |
+| `sound_entry` | `SetEmitter`, `DoNotifyCallback` | `0x8015b8f4` | 176 | None |
 | `sound_entry_spatial` | `Calculate3D` | `0x8015ba60` | 272 | None |
 | `sound_entry_update` | `UpDateSoundParams` | `0x8015bb70` | 212 | None |
 | `sound_entry_volume` | `CalculateVolDistance` | `0x8015bc44` | 84 | 8 bytes at `0x802a9fe8` |
@@ -268,9 +271,9 @@ implementation is imported.
 
 | Manifest | Functions | Address | Code bytes | Generated data |
 | --- | --- | --- | ---: | --- |
-| `sound_entry_destructor` | `SoundEntry` destructor | `0x8015b1cc` | 120 | None |
-| `sound_entry_copy` | `SoundEntry` copy constructor | `0x8015b420` | 60 | None |
-| `sound_entry_options` | `GetOpts` | `0x8015b9a4` | 188 | 12 bytes at `0x802a9fdc` |
+| `sound_entry` | `SoundEntry` destructor | `0x8015b1cc` | 120 | None |
+| `sound_entry` | `SoundEntry` copy constructor | `0x8015b420` | 60 | None |
+| `sound_entry` | `GetOpts` | `0x8015b9a4` | 188 | 12 bytes at `0x802a9fdc` |
 | `sound_bank_copy` | `SoundEntryBank` copy constructor, `Clone` | `0x8015bc98` | 128 | None |
 | `sound_bank_play` | `Play` | `0x8015bd18` | 280 | 12 bytes at `0x802aa0b4` |
 | `sound_bank_status` | `IsFinished`, `SetFade`, `ResolveSlotNum`, `Stop` | `0x8015be30` | 236 | None |
@@ -287,8 +290,11 @@ The earlier association with `SoundEntry.cpp` is not a complete boundary map.
 
 ### Copying, destruction and patch lookup
 
-The base copy constructor installs its table pointer and calls `copyData`, whose
-body remains original context. The bank copy constructor then installs the bank
+The base copy constructor installs its table pointer and calls `copyData`.
+The [entry and codec follow-up](research/audio-exact.md) joins the base
+constructor, destructor, copy routines, column parser, emitter attachment,
+notification and options in one matching unit. The table above retains
+the original batch's counts. The bank copy constructor then installs the bank
 table and copies the word at `+0xd8` and byte at `+0xdc`, leaving tail padding
 untouched. `Clone` does nothing for a null destination; otherwise it uses
 placement copy construction in supplied storage, with no allocation or capacity
@@ -360,7 +366,8 @@ cases. They check null destinations, preserved padding/storage, signed virtual
 adjustments, destructor flags, negative lookup offsets, zero-time completion,
 playback failure, filter gating/order, and finite/nonfinite volume inputs.
 The playback fixtures use the new `GetOpts` body and the previously matched
-`SNDplaysetdef`; copy fixtures stub the still-external `copyData`. External audio
+`SNDplaysetdef`; the original copy fixtures stub `copyData`.
+The [new entry tests](../tests/test_audio_exact.py) also exercise its matching body. External audio
 and selected virtual operations are stubbed. These are isolated instruction
 checks, not integrated Dolphin or game-runtime tests. Complete-image verification
 and the repository tests are separate checks.
@@ -426,10 +433,9 @@ without `-fno-strength-reduce`: `PATHX_igetslot` and `PATHX_initservice` have st
 loops. A slot is 64 bytes: stream or bank `+0`, sound handle `+4`, stream request `+8`,
 patch `+12`, node count `+16`, requested volume `+20`, saved pitch `+24`, sound flag `+26`,
 name `+27`, bank data `+36`, play settings `+40`. Those offsets are verified; the member names are
-inferred. The [sound controls comparison](research/sound-controls.md) now measures
-`PATHX_status` together with the exact playback helpers and `music_Init`. This accounts
-for its 20 bytes of constants and the string that follows them. Only `PATHX_status`
-is partial in that unit.
+inferred. The [combined playback unit](research/audio-exact.md) now matches
+`PATHX_status`, the six playback helpers and `music_Init`. Their 184-byte
+read-only section includes all 20 bytes of status constants and the following string.
 
 The music path player (`PATH_*`, `PATHI_*`) is one stretch of code from `0x800356a0` with no
 file evidence. Its units use the game's flags, without `-fno-strength-reduce`: loops such as
@@ -588,8 +594,9 @@ largest float. `GetFilterDef` returns the soldier's lip-sync filter. The destruc
 with eight 24-byte events from `+4`. The clock at `+208` advances on each update, and when it passes
 the current event's time the buss moves on or stops and takes that event's level as its volume. Member
 names in [`SoundBuss.h`](../include/game/SoundBuss.h) are inferred from use. The
-[sound controls batch](research/sound-controls.md) measures `InsertSoundBus`,
-`SetSoundBuss`, `UpdateBussEntry` and `RetroFit` as partials.
+[sound controls batch](research/sound-controls.md) measures `InsertSoundBus`
+and `SetSoundBuss` as partials. [`UpdateBussEntry` and `RetroFit`](research/audio-exact.md)
+now match.
 
 `cSoundBussMan` is 76 bytes, bounded by `soundZone` after the schedule in `g_SoundMan`: an active count at `+4`,
 a buss list linked through `next` at `+8`, and the `dwi::list`s of inactive (`+0xc`) and active (`+0x2c`) busses.
@@ -624,8 +631,8 @@ counts each empty slot in the entry's signed byte at `+0xdc`. Member names are i
 Observed quirks, kept as they are: `RemoveLevelStreamFile` passes the stream handle word where
 `FILESYS_delbigsync` takes a name, and `VerifyLevelBanks` builds its bank file names and never uses them.
 The [stream controls and column settings](#schedule-and-mixer-storage) match.
-`GetSoundEntries` has a registered comparison. `LoadLevelBus` and
-`SearchForAlias` have [measured partials](research/audio-scheduling.md).
+`LoadLevelBus` now matches. `GetSoundEntries` and `SearchForAlias` have
+[measured partials](research/audio-scheduling.md).
 
 ## Sound system front end and block decoders
 
@@ -642,9 +649,10 @@ filter state at `+0x114` and `+0x144`, 324 history samples at `+0x174` and 432 o
 the decoder's own members follow at `+0xd44`. When the first-bit flag is clear `decodemut` reads no grid
 fields and takes samples one apart instead of two. Codec version 1 streams carry a run of raw 16-bit
 samples, introduced by the marker byte `0xEE`, that `Decode` copies over the output between frames.
-Member names are inferred. `readsamples` and `decodemut` are not reconstructed; `Snd::CEAXABLKDecf`'s
-`process_raw_block`, `decodexac` and `Decode` are not either. All of these units use `-G0
--fno-strength-reduce`, like the other new units in this library.
+Member names are inferred. The [entry and codec follow-up](research/audio-exact.md)
+matches `readsamples`, `decodemut`, the EA-XA helpers `process_raw_block` and
+`decodexac`, and `CEAXABLKDecf::Decode` with the existing `-G0 -fno-strength-reduce`
+profiles.
 
 `Moh3SoundEvent::Pause` stores its argument in the static `s_paused` and in `g_npcVocalMan` at `+0x44`;
 `EndEvent` removes the event's sound from the schedule. The

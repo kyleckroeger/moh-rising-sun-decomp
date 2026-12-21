@@ -15,7 +15,7 @@ struct CollisionData;
 
 void *AllocateAnimatedVolume();
 void FreeAnimatedVolume(void *);
-class CVolCapsule;
+class CVolBox;
 
 class CAnimatedVolume : public CVolSphere {
   public:
@@ -42,8 +42,8 @@ class CAnimatedVolume : public CVolSphere {
     void TransformSubVols(const CMatrix *, unsigned int, const CMatrix &);
     int collisionFlag;
     EALA::Character::CollisionData *data;
-    CVolCapsule *subVolumes;
-    int unknown_2c;
+    CVolBox *subVolumes; // Constructed with the CVolBox vtable by TransformSubVols.
+    int subVolumeCount;
     class CAnimObject *unknown_30; // Owner of the skeleton and the near-miss callback.
 };
 

@@ -1,0 +1,63 @@
+{
+  "id": "drivecheck_swap",
+  "source": "src/game/drivecheck_swap.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sn",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80059184",
+      "size": 508
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80299160",
+      "size": 52
+    }
+  ],
+  "functions": [
+    {
+      "name": "SwapDiscs__F15GcSwapDiscsMode",
+      "address": "0x80059184",
+      "size": 508,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "InstanceGc__11MohLoaderGc": "0x80059480",
+    "DVDGetCurrentDiskID": "0x8023c024",
+    "DVDGenerateDiskID": "0x8023c6c8",
+    "IsResetConsoleRequested__11MohLoaderGc": "0x8005960c",
+    "ResetConsole__11MohLoaderGc": "0x800596c4",
+    "DVDChangeDiskAsync": "0x8023b95c",
+    "CheckDiscChangeStatus__Fv": "0x80058920",
+    "VIWaitForRetrace": "0x8025f7dc",
+    "PAD_getdataptr": "0x80216e64",
+    "DVDCancelAsync": "0x8023bcd8",
+    "DiscErrorCleared__Fv": "0x8005a45c",
+    "printf": "0x8026374c",
+    "g_SwapDiskCommandBlock": "0x802f43f0",
+    "g_GameSettings": "0x802f80c8"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "drivecheck.cpp",
+  "original_file_index": 372,
+  "local_externals": [
+    "g_SwapDiskCommandBlock"
+  ]
+}

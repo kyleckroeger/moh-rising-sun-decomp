@@ -1,0 +1,84 @@
+{
+  "id": "eagl_anim_phase_pose_destructors",
+  "source": "src/eagl_anim/PhasePoseDestructors.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80293e14",
+      "size": 168
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q28EAGLAnim10FnPoseAnim",
+      "address": "0x802ed6a0",
+      "size": 184,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q28EAGLAnim11FnPhaseChan",
+      "address": "0x802ed338",
+      "size": 184,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._Q28EAGLAnim11FnPhaseChan",
+      "address": "0x80293e14",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "_._Q28EAGLAnim10FnPoseAnim",
+      "address": "0x80293e68",
+      "size": 84,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GetTargetCheckSum__CQ28EAGLAnim10FnPoseAnim": "0x8020601c",
+    "UseFPS__Q28EAGLAnim6FnAnimb": "0x801ee148",
+    "Eval__Q28EAGLAnim6FnAnimffPf": "0x801ee14c",
+    "GetLength__CQ28EAGLAnim10FnPoseAnimRf": "0x8020607c",
+    "FindMatchTime__CQ28EAGLAnim6FnAnimRCQ28EAGLAnim15MatchPhaseInputRf": "0x801ee158",
+    "EvalSQT__Q28EAGLAnim6FnAnimfPfPCQ28EAGLAnim8BoneMask": "0x801ee160",
+    "EvalPhase__Q28EAGLAnim6FnAnimfRQ28EAGLAnim10PhaseValue": "0x801ee168",
+    "EvalVel2D__Q28EAGLAnim6FnAnimfPf": "0x801ee170",
+    "EvalEvent__Q28EAGLAnim6FnAnimffPPQ28EAGLAnim12EventHandlerPv": "0x801ee178",
+    "EvalWeights__Q28EAGLAnim6FnAnimfPf": "0x801ee180",
+    "EvalState__Q28EAGLAnim6FnAnimfPQ28EAGLAnim5State": "0x801ee188",
+    "EvalPose__Q28EAGLAnim10FnPoseAnimfPCQ28EAGLAnim15PosePaletteBankPf": "0x80205af0",
+    "FindTime__Q28EAGLAnim6FnAnimRCQ28EAGLAnim9StateTestfRf": "0x801ee198",
+    "GetPhaseChan__Q28EAGLAnim6FnAnim": "0x801ee1a0",
+    "GetAttributes__CQ28EAGLAnim6FnAnim": "0x801ee1b8",
+    "GetAnimatedBones__Q28EAGLAnim6FnAnimPQ28EAGLAnim8BoneMaskRiN22": "0x801ee1a8",
+    "GetAnimatedBonesAux__Q28EAGLAnim6FnAnimPQ28EAGLAnim8BoneMaskRiN22": "0x801ee1b0",
+    "SetAnimMemoryMap__Q28EAGLAnim10FnPoseAnimPQ28EAGLAnim13AnimMemoryMap": "0x80206074",
+    "GetAnimMemoryMap__Q28EAGLAnim15FnAnimMemoryMap": "0x801ee21c",
+    "GetAnimMemoryMap__CQ28EAGLAnim15FnAnimMemoryMap": "0x801ee224",
+    "GetTargetCheckSum__CQ28EAGLAnim15FnAnimMemoryMap": "0x801ee22c",
+    "Eval__Q28EAGLAnim11FnPhaseChanffPf": "0x802008f8",
+    "GetLength__CQ28EAGLAnim11FnPhaseChanRf": "0x80200b90",
+    "EvalPose__Q28EAGLAnim6FnAnimfPCQ28EAGLAnim15PosePaletteBankPf": "0x801ee190",
+    "GetPhaseChan__Q28EAGLAnim11FnPhaseChan": "0x80200b88",
+    "SetAnimMemoryMap__Q28EAGLAnim11FnPhaseChanPQ28EAGLAnim13AnimMemoryMap": "0x80200bcc",
+    "_._Q28EAGLAnim15FnAnimMemoryMap": "0x801ee1e0",
+    "_12EAGLInternal.EAGLFree": "0x802d2e0c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "linkonce_destructor": true
+}

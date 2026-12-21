@@ -1,3 +1,4 @@
+// AI-assisted GR8E69 reconstruction. See docs/Loading.md.
 // A fragment of the original drivecheck.cpp: drawing an error message with the ROM font. This is the SDK's
 // DEMOPuts code with the z coordinate dropped. Names come from the symbol table; locals are inferred.
 #include <dolphin/gx/GXGeometry.h>
@@ -5,8 +6,11 @@
 #include <dolphin/gx/GXPixel.h>
 #include <dolphin/gx/GXLighting.h>
 #include <dolphin/os/OSFont.h>
+#include <dolphin/gx/GXTexture.h>
+#include <dolphin/gx/GXTransform.h>
+#include <dolphin/mtx.h>
 
-// File statics in the original, defined outside this fragment; so is LoadSheet.
+// File statics in the original, defined outside this fragment.
 extern OSFontHeader *g_pFontData;
 extern void *g_pLastSheet;
 extern short g_fontSize;
@@ -16,7 +20,24 @@ volatile short gGXFifoS16 __attribute__((address(0xcc008000)));
 static inline void GXPosition3s16(short x, short y, short z) { gGXFifoS16 = x; gGXFifoS16 = y; gGXFifoS16 = z; }
 static inline void GXTexCoord2s16(short s, short t) { gGXFifoS16 = s; gGXFifoS16 = t; }
 
-void LoadSheet(void *image, GXTexMapID texMapID);
+static const float unitScale[] __attribute__((section(".rodata.scale"))) = {1.0f};
+
+static void LoadSheet(void *image, GXTexMapID texMapID) {
+    if (g_pLastSheet == image)
+        return;
+    g_pLastSheet = image;
+    GXTexObj texture;
+    Mtx matrix;
+    GXInitTexObj(&texture, image, g_pFontData->sheetWidth, g_pFontData->sheetHeight,
+                 (GXTexFmt)g_pFontData->sheetFormat, GX_CLAMP, GX_CLAMP, GX_FALSE);
+    GXInitTexObjLOD(&texture, GX_LINEAR, GX_LINEAR, 0.0f, 0.0f, 0.0f, GX_FALSE, GX_FALSE, GX_ANISO_1);
+    GXLoadTexObj(&texture, texMapID);
+    PSMTXScale(matrix, unitScale[0] / g_pFontData->sheetWidth,
+               unitScale[0] / g_pFontData->sheetHeight, unitScale[0]);
+    GXLoadTexMtxImm(matrix, GX_TEXMTX0, GX_MTX2x4);
+    GXSetNumTexGens(1);
+    GXSetTexCoordGen(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_TEXMTX0);
+}
 
 static void DrawFontChar(int x, int y, int xChar, int yChar) {
     short posLeft = x;

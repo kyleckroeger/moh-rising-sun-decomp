@@ -1,0 +1,64 @@
+{
+  "id": "moh_restart",
+  "source": "src/game/moh_restart.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80059f34",
+      "size": 372
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80299360",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "RestartGame__Fv",
+      "address": "0x80059f34",
+      "size": 372,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "g_GameSettings": "0x802f80c8",
+    "g_GameFlow": "0x802f9ce0",
+    "BuildLoadingScreenFileName__FPcibN22iii": "0x8005b5a4",
+    "Instance__9MohLoader": "0x80059414",
+    "strncpy": "0x80266dd4",
+    "VMQuit": "0x80260fd8",
+    "g_hMemoryCard": "0x802f9884",
+    "ELF_STUB_NAME": "0x802c1b28",
+    "DVDConvertPathToEntrynum": "0x802395b8",
+    "DVDFastOpen": "0x802398ac",
+    "DWI_allocalign": "0x801a8744",
+    "DVDSafeRead__FP11DVDFileInfoPvii": "0x80058a04",
+    "DVDClose": "0x80239920",
+    "ShutdownCORE__Fv": "0x80059ec0",
+    "LoadModule__11MohLoaderGcPCvUl": "0x800599dc"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Moh3.cpp",
+  "original_file_index": 384,
+  "local_externals": [
+    "ShutdownCORE__Fv"
+  ]
+}

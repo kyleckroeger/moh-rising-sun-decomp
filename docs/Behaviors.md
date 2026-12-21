@@ -76,8 +76,8 @@ byte, with their native tables and literal pools. There is no Frontline counterp
   `BS_Enter_Combat`, `BS_Chase`, `BS_Enter_Camp`, `BS_Exit_Camp`), the move state, the threat
   and boredom queries, and a few team and weapon queries. Member names in `CBotObject` are
   inferred from these uses, and `CBotWeapon`'s table starts at `+0x1a20`. `eBotState` and
-  `eBotMoveState` are original enum tags; their values are plain numbers here because their
-  names are not known. `OUT_OF_SIGHT_DELAY` is a function-local static as its suffixed symbol
+  `eBotMoveState` are original enum tags. The state names in `AIBot.h` are inferred from
+  the handlers installed by `InitStates`. Movement values still use their numeric selectors. `OUT_OF_SIGHT_DELAY` is a function-local static as its suffixed symbol
   shows.
 - `BotMan.cpp`: bot memory (`GetBotMem` hands out 11,568-byte slots), setup and cleanup. `MMG_Info`
   and `CampingPoint` strides come from `BS_Enter_UseMMG` and the camping point table.
@@ -162,7 +162,7 @@ status codes on original and source-built PowerPC with stubbed callees.
 
 ## Area path walking
 
-Eight functions in this part of `AIAreaPathFinding.cpp` match for 7,208 bytes.
+Nine functions in this part of `AIAreaPathFinding.cpp` match for 7,332 bytes.
 The three adjacent setup routines at `0x800e9634` share the same failure
 and walking diagnostics. The object and standard point paths reject
 destination result 2 when the selector at +184 is zero. The bot path
@@ -183,9 +183,12 @@ order. Movement can advance within 0.5 units in XY, or below 2 units when
 that dot product is positive. A fourth stalled check triggers teleportation
 in single-player.
 
-Three registered comparisons keep the remaining differences visible.
+`PathDistance` at `0x800ea264` matches all 124 bytes. It starts with the first
+node as the previous endpoint and charges each subsequent node's cost against
+its predecessor. Empty and single-node paths cost zero.
 
-- `PathDistance` uses a different register for the first node.
+Two registered comparisons keep the remaining differences visible.
+
 - `LineEndsAtLinkEdge` differs in floating-point registers for the second endpoint.
 - `GetNextNode` moves the intersection tolerance address out of the loop.
   The comparison of the two-bit link type against 4 is present in the executable.
@@ -295,13 +298,18 @@ the scene node and returns a copy with its fourth component set to one.
 | `CGraph::GetValue` | 69 | Pair indexing and interpolation loop |
 | `RateWeapon` | 8 | Return register move and score store order |
 | `Respawn` | 404 | Matrix temporaries, failed spawn branch and path fields |
-| `FindHealth` | 744 | Candidate list addressing and register allocation |
-| `FindAmmo` | 711 | Same loop, moved entry in the comparison build |
-| `FindWeapon` | 699 | Same loop, moved entry in the comparison build |
+| `FindHealth` | 8 | Scoring loop base register and field displacements |
+| `FindAmmo` | 8 | Same scoring loop |
+| `FindWeapon` | 8 | Same scoring loop |
 | `IsObjectInBotFieldOfView` | 546 | Direction, height and obstruction checks |
 | `UpdateTargetting` | 206 | Timer branches and graph input calculation |
 
-Each pickup loop compiles one instruction longer than its target. The health
+Each pickup search now has its original entry and size. The incrementally
+accumulated dot product and pointer indexing match the original insertion
+and selection passes. In scoring, the generated code uses the candidate
+array as its base. GR8E69 uses an address 32 bytes earlier and correspondingly
+larger offsets. Objdiff reports 99.96795%, 99.96645% and 99.96622% for the
+three searches in table order. The health
 and ammo searches cap candidate insertion at 50. The weapon search has the
 same storage and lacks that check. The scoring pass assumes at least one
 distance below ten million. These are observations about the original code,
@@ -316,7 +324,6 @@ changes its address. No in-game behavior is established by these checks.
 
 ## Not reconstructed yet
 
-- `CAreaEdge::GetEdgeVector` and `GetMidPoint` inline `GetEdgePoints` and still differ in register allocation.
 - `ShrinkAreaMesh`: an empty body with a 224-byte frame; the locals behind that frame are unknown.
 - `CCoverPoint::FixHeight` uses a third guarded trigger-field lookup. The
   guard and literal pool still need to be resolved together with its neighbors.
@@ -352,13 +359,14 @@ are declared but not reconstructed yet.
 ## Multiplayer bot setup
 
 This AI-assisted reconstruction uses the GR8E69 `BotMan.cpp` symbols,
-instructions and data. Seven verified functions add 3,176 linked bytes.
+instructions and data. Eight verified functions add 3,796 linked bytes.
 
 | Function | Address | Bytes |
 | --- | --- | ---: |
 | `DestroyBots` | `0x8009071c` | 152 |
 | `FixDuplicateNames` | `0x800908cc` | 604 |
 | `CreateBots` | `0x80090b28` | 292 |
+| `CBotMan::Init` | `0x80091130` | 620 |
 | `CBotMan::SetupMMG` | `0x8009140c` | 612 |
 | `CBotMan::SetupCampingPoints` | `0x8009168c` | 704 |
 | `CBotMan::InitBotAttributes` | `0x80092030` | 112 |
@@ -395,11 +403,269 @@ coordinate is nonzero, except in the state 2 and combat mode 4 combination.
 A player contributes only with a non-null AI object. An empty team yields
 the zero vector.
 
-The `ai_BotManInit` comparison recovers the eight-entry bot and gun clears,
-scene traversal, `Type11` assignment and collision table setup. The gun
-loop uses a different base address with compensating store displacements.
-This leaves six differing bytes in 620, with 99.600000% objdiff similarity
-and no linked credit. Run `python3 tools/comparisons.py` to reproduce it.
-`tests/test_scene_setup.py` checks creation, name suffixes, team averaging
-and camp selection against the original PowerPC routines with stubbed
-external calls. In-game multiplayer has not been tested.
+`CBotMan::Init` clears all eight bot and enemy slots, then the first and
+third words of each 80-byte gun record. It enrolls bots and players as enemies
+and assigns consecutive bot IDs. Static objects whose script class is
+`Type11` go to `SetupMMG`. The collision setup makes two lookups for every
+pair of seven player indices and leaves both diagonal entries unchanged.
+
+`tests/test_scene_setup.py` checks empty and populated scenes, gun assignment,
+collision pairs, creation, name suffixes, team averaging and camp selection
+against the original PowerPC routines with stubbed external calls.
+
+## Bot state dispatch and objectives
+
+These AI-assisted reconstructions match the pinned GR8E69 instructions,
+constants and mutable data with the ProDG 3.8.1 profile. The method names
+and addresses come from the original symbols. Field names are inferred.
+
+| Method on `CBotObject` | Address | Bytes |
+| --- | --- | ---: |
+| `StealthLook` | `0x80092868` | 448 |
+| `InitStates` | `0x80092a5c` | 552 |
+| `ChangeState` | `0x80092c84` | 504 |
+| `ProcessState` | `0x80092e7c` | 780 |
+| `BS_Goto` | `0x800932f0` | 1,052 |
+| `SetNewObjectivePos` | `0x8009586c` | 1,320 |
+| `CalcAStarPath` | `0x80095d94` | 548 |
+| `UpdateCoverMovement` | `0x80097680` | 640 |
+| `AssistTeammate` | `0x80098b98` | 564 |
+| `FollowTeammate` | `0x80098e24` | 652 |
+| `UpdateAI` | `0x8009a018` | 684 |
+| `InitAI` | `0x8009ba04` | 420 |
+
+`InitStates` stores eight member pointers at each of `+0x1610` (updates),
+`+0x1650` (entry) and `+0x1690` (exit). Only mounted gun and camping states
+use exit hooks. The compiler emits all 18 non-null pointer constants and
+the initial reason string in the 152-byte pool at `0x8029d7a0`. The original
+primary table at `0x802e40d0` begins with the `IDestructible` slots. Modeling
+that prefix preserves virtual and direct member-pointer calls without
+asserting the complete soldier inheritance layout.
+
+`ChangeState` advances the bot's three-line history, invokes the old exit
+hook before replacing the state at `+0x1b24`, calls the new entry hook and
+records the time at `+0x1cd4`. `ProcessState` can override the normal update
+for a forced target. It also replays saved paths using the two positions at
+`+0x1f10` and `+0x1f20` and indices at `+0x1f30` and `+0x1f34`. A replay
+leaves those saved inputs intact.
+
+`SetNewObjectivePos` tries team assistance, supplies, following, camping,
+mounted guns and finally a player start. `CalcAStarPath` stores the requested
+point, then copies the pathfinder's projected destination back to the bot.
+The two adjacent functions reproduce one 48-byte constant pool at
+`0x8029daf0`, including the aligned integer-conversion constant. `BS_Goto`
+switches to the camping or gun handler on arrival and suppresses ordinary
+combat transitions during replay.
+
+`AssistTeammate` searches for an ally with a recently seen enemy and selects
+a cover position. `FollowTeammate` excludes nearby allies within three units
+in the horizontal plane and avoids following other followers. Cover movement
+selects between the two inner positions and checks edge endpoints. During
+path travel `StealthLook` normalizes a horizontal movement vector and uses
+the direction returned by `StealthLook2` to set a look target.
+
+`InitAI` installs the soldier doodad and spline storage, selects the configured
+or default weapons, initializes four weapon records, then sets up the states
+and clears the event flags. `UpdateAI` runs the soldier update every frame.
+When the low bits of the bot ID and logical frame number differ, it processes
+enemy information with twice the frame interval, selects a weapon, checks
+grenades, advances the state and handles firing. Movement, mounted gun timing
+and event clearing run on both frame parities.
+
+Three further bot functions remain guarded comparisons. Their native data
+matches the original and each generated function has the target size. Run
+`python3 tools/comparisons.py` to reproduce these measurements.
+
+| Method | Address | Bytes | Differing bytes | Objdiff |
+| --- | --- | ---: | ---: | ---: |
+| `Init` | `0x8009b960` | 164 | 14 | 89.95122% |
+| `PathUpdate` | `0x8009d230` | 1,192 | 30 | 98.48322% |
+| `CoverPointHasVisibility` | `0x8009e3ec` | 376 | 107 | 83.52128% |
+
+`Init` installs an animated volume with radius 1.2 and center height 0.9.
+The owner and temporary stores are reordered. `PathUpdate` handles repeated
+below-mesh checks, stall recovery and jump links. Its jump block addresses
+the pending counter relative to the pathfinding module instead of the AI
+object. `CoverPointHasVisibility` rotates the horizontal offset between cover
+positions 2 and 3 by a quarter turn and raises both sight-line endpoints by
+one unit. Vector construction, store ordering and register allocation differ.
+
+[`test_bot_states.py`](../tests/test_bot_states.py) compares isolated original
+and source-built PowerPC execution for every method listed above. It checks
+table contents, callback order, history wrapping, movement, replay, objective
+selection and team filtering with external calls stubbed. In-game multiplayer
+has not been tested.
+
+## Bot combat and AI collision tests
+
+These AI-assisted reconstructions use GR8E69. The method boundaries and
+field accesses come from the retail executable. Local helper names and
+new field names in `AIBot.h` and `Bullet.h` are descriptive inferences.
+
+| Exact method | Address | Bytes |
+| --- | --- | ---: |
+| `CBotObject::MoveToPeekPosition` | `0x800979c0` | 1,972 |
+| `CBotObject::BotFireCurrentWeapon` | `0x8009a44c` | 1,508 |
+| `CBotObject::BotFireWeapon` | `0x8009aa30` | 1,160 |
+| `CBotObject::ThrowGrenade` | `0x8009afac` | 744 |
+| `CBotObject::StrafeEnemy` | `0x8009b30c` | 888 |
+| `CBotObject::HandleBulletCollision` | `0x8009bddc` | 836 |
+| `CBotObject::GrenadeCheck` | `0x8009d6d8` | 940 |
+| `CBotObject::AvoidGrenade` | `0x8009da84` | 1,492 |
+| `CBotObject::AStarAvoid` | `0x8009e058` | 644 |
+| `CBotObject::DirectPathOK` | `0x8009e2dc` | 216 |
+| `CBotObject::OnCollision` | `0x8009e814` | 700 |
+| `CBotObject::TeammateInLOF` | `0x8009ed2c` | 792 |
+| `CSoldierObject::UpdateAI` | `0x800bdd9c` | 828 |
+| `CAIObject::PerformCollisionTest` | `0x800da27c` | 1,332 |
+| `CAIObject::IsNearbyPositionOnAStarMesh` | `0x800da7b0` | 908 |
+| `CAIObject::IsObjectReachable` | `0x800dc29c` | 200 |
+
+`MoveToPeekPosition` samples the cover line in quarter steps and raises
+both visibility endpoints by one unit. Bots share the cached point and
+one-second timer. The native unit includes the static vector and its
+initialization guard at `0x803054f0` and `0x80305500`. The soldier update
+translates the default emitter along its three axes and assigns the weak
+target observer before calling the AI update. Firing through that emitter
+honors the burst delay. The joint-based path constrains aim to the forward
+direction with a 0.766 threshold and uses shoot type 3.
+
+`GrenadeCheck` reads the first thrown bullet at factory offset `+0xc0`
+and follows each bullet's `+0x1c` link. For moving grenades the timer
+test subtracts the value at bullet offset `+0xb0` from a signed halfword
+at properties offset `+0x64`. The adjacent timed flag stays at `+0x66`.
+The scan and avoidance routines share one unit to preserve the native
+double literal pool. Avoidance checks lateral paths and redirects the bot
+along a border if its proposed step would leave the navigation mesh.
+
+The two directional tests use eight offsets derived from forward and
+right, scaling diagonals by 0.707. Collision style 3 probes at heights
+1.2 and 0.4 before checking the ground. A miss passes the first call's
+return value of -1 as the next distance. The downward probe uses -0.8
+and a miss there returns zero.
+
+Three additional methods are guarded by `DECOMP_COMPARE`. They do not
+contribute to exact coverage. Run `python3 tools/comparisons.py` to
+reproduce the native comparisons.
+
+| Method | Address | Original bytes | Compiled bytes | Differing bytes | Objdiff |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `CBotObject::CalcMove` | `0x80099438` | 1,688 | 1,680 | 123 | 98.77962% |
+| `CAIObject::ComputeStatusThreatValue` | `0x800dae20` | 156 | 156 | 27 | 96.410255% |
+| `CAIObject::SearchNonAITargetsInFieldOfView` | `0x800db54c` | 420 | 420 | 33 | 93.95238% |
+
+`CalcMove` differs around the rate clamp and speed notification.
+`ComputeStatusThreatValue` reads status variables 2 and 6 and clamps
+the result to 0 through 15. Register choices differ. The target search
+walks the registered map, falling back to a native object's position
+when a script scene node is unavailable. Initialization order and virtual
+call registers differ.
+
+[`test_bot_combat.py`](../tests/test_bot_combat.py) exercises all 19
+methods against both the original and native PowerPC code with stubbed
+external calls. The checks include cooldowns, friendly fire, pickup and
+bullet reactions, grenade selection, weak target changes, collision probe
+arguments, threat bounds and a grounded jump. In-game behavior remains
+untested.
+
+## Bot edge and navigation tests
+
+AI-assisted reconstruction from GR8E69. The following routines compile
+byte for byte under the existing ProDG 3.8.1 profiles for their original
+units, including the numeric pools and initialized data.
+
+| Routine | Address | Code bytes |
+| --- | --- | ---: |
+| `CAreaEdge::GetEdgeVector` | `0x8009f540` | 148 |
+| `CAreaEdge::GetMidPoint` | `0x8009f5d4` | 212 |
+| `StealthLook2` | `0x8009f898` | 960 |
+| `SetupAreaEdge` | `0x800a08e0` | 756 |
+
+The two vertex indices at `+0x10` and `+0x12` address 12-byte points.
+`SetupAreaEdge` records both incident edges, writes a unit XY normal
+at `+0x20`, and tests parallel four-unit rays from the midpoint at heights
+0.8, 1.4 and 2.0. The signed byte at zero counts consecutive blocked
+rays. The word at `+0x0c` is assigned one. Its broader purpose is inferred.
+
+`StealthLook2` checks points four units behind and ahead of the origin
+against each eligible endpoint's shadow. The first endpoint reverses its
+adjacent edge vector. The facing threshold controls early acceptance.
+If no early return occurs, the routine still reports the last crossing.
+
+| Comparison | Target bytes | Native bytes | Differing bytes | Objdiff |
+| --- | ---: | ---: | ---: | ---: |
+| `SetStrafeTarget` | 732 | 732 | 0 | 100% |
+| `CalcCoverScore` | 828 | 828 | 6 | 99.70049% |
+| `InitJumpPoints` | 724 | 708 | 331 | 92.67956% |
+
+`SetStrafeTarget` is exact-unlinked. Its signed random direction converts
+through an eight-byte constant. The surrounding pool is shared with
+`CanThrowGrenade`, `StrafeEnemy`, `Init` and `InitAI`. The comparison
+uses three established exact units as context. The 14 differences in
+`Init` above still prevent promotion of the complete group. The four attempts
+try a side step, its mirror, straight motion and finally the opposite
+longitudinal direction. The fourth attempt can issue a path even if invalid.
+
+`CalcCoverScore` differs in the base and offsets for the coordinates
+passed to the debug printer. `InitJumpPoints` first indexes JumpFrom
+triggers in a 32-entry signed-byte table, then searches for matching
+JumpTo IDs less than ten horizontal units away. The original assumes
+the table fits. Address calculation for the end point and stores in the
+second pass still differ. The original 36 bytes of local BSS, including
+the count, are verified separately.
+
+[`test_spline_and_cover.py`](../tests/test_spline_and_cover.py) compares
+original and native PowerPC runs with stubbed visibility, paths and trigger
+lookups. It covers the probe heights, missing neighbors, occupied cover,
+jump distance cutoff and mirrored strafe attempt. These are isolated checks.
+
+## Bot combat dispatch
+
+The AI-assisted reconstruction of `CBotObject::BS_Combat` at `0x8009376c`
+covers 2,648 bytes from the BotState.cpp file record. The first dispatch
+can change combat mode before the second acts on it. A close enemy can force
+a strafe, and an expired cover timer can trigger a chase. When a bot reaches
+cover, a signed byte of one at cover +0x60 forces crouching and skips the
+random check. Other values use the character skill at +0x38. The character
+skill at +0x30 affects the final grenade decision.
+
+The movement and combat handlers both use the two machine gun messages in
+`BotStateMessages.h`. Named, aligned sections identify each complete string
+in the movement handler's existing pool. The retreat and camp handlers own
+the other two shared messages. The local damage distance, chase delay and
+grenade chance symbols keep their original storage. They contribute no code
+bytes.
+
+`test_combat_dispatch` in [the bot combat tests](../tests/test_bot_combat.py)
+compares thirteen isolated scenarios against the original. Checks include
+cover selection, movement, waiting, peeking, the occupied gun path, and
+state changes. Scene, clock, random, path and attack calls are stubbed.
+
+### Bot burst timing
+
+`CBotObject::ShootEnemy` gates on walking and friendly fire, requests a
+reload for an empty clip with reserve ammunition and tracks the enemy
+position. The burst timer at `+0x1e90` clears at equality. The fire call
+still occurs on that frame. The two initial burst durations and the
+literals around the aligned conversion pool are independently verified.
+The deadline check is in `tests/test_respawn_and_drawing.py`.
+
+## Mounted gun tracking
+
+The AI-assisted [mounted gun handler](../src/ai/BotMountedGun.cpp) covers
+2,492 bytes at `0x800947cc`. The bot moves horizontally to the gun and keeps
+its height. It leads the visible enemy by four displacement steps, adds 0.8
+to the height and records a separate aiming offset along its right axis.
+The pitch calculation uses the full 3D distance. With a recent sound, the
+handler aims horizontally. Otherwise the bot can hold its last target, look
+toward a previously seen enemy or choose a random angle.
+
+The firing cone clamps both angles before the bot updates its look target.
+The gun transform uses the soldier's yaw and the clamped pitch. The grenade,
+boredom and shot messages share their complete literals with the camp state.
+The two other messages and the three tuning values belong to this unit.
+
+Ten [isolated PowerPC cases](../tests/test_bot_combat.py) check firing and
+friendly obstruction, tracking, waiting, the two out-of-cone paths and
+transitions for nearby grenades, boredom, incoming shots and health. Matrix
+builders, rotations, perception and state transitions use deterministic stubs.

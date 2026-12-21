@@ -102,30 +102,30 @@ EClsnState CVolBox::TestCollision(const CVolBox &other, CCollision &collision, b
     float A21 = r.y;
     float A22 = r.z;
 
-    TEST(halfSize[0], other.halfSize[0] * A00 + other.halfSize[1] * A01 + other.halfSize[2] * A02, tx, 1);
-    TEST(halfSize[1], other.halfSize[0] * A10 + other.halfSize[1] * A11 + other.halfSize[2] * A12, ty, 2);
-    TEST(halfSize[2], other.halfSize[0] * A20 + other.halfSize[1] * A21 + other.halfSize[2] * A22, tz, 3);
-    TEST(halfSize[0] * A00 + halfSize[1] * A10 + halfSize[2] * A20, other.halfSize[0], ux, 4);
-    TEST(halfSize[0] * A01 + halfSize[1] * A11 + halfSize[2] * A21, other.halfSize[1], uy, 5);
-    TEST(halfSize[0] * A02 + halfSize[1] * A12 + halfSize[2] * A22, other.halfSize[2], uz, 6);
+    TEST(halfWidth, other.halfWidth * A00 + other.halfDepth * A01 + other.halfHeight * A02, tx, 1);
+    TEST(halfDepth, other.halfWidth * A10 + other.halfDepth * A11 + other.halfHeight * A12, ty, 2);
+    TEST(halfHeight, other.halfWidth * A20 + other.halfDepth * A21 + other.halfHeight * A22, tz, 3);
+    TEST(halfWidth * A00 + halfDepth * A10 + halfHeight * A20, other.halfWidth, ux, 4);
+    TEST(halfWidth * A01 + halfDepth * A11 + halfHeight * A21, other.halfDepth, uy, 5);
+    TEST(halfWidth * A02 + halfDepth * A12 + halfHeight * A22, other.halfHeight, uz, 6);
 
-    ETEST(halfSize[1] * A20 + halfSize[2] * A10, other.halfSize[1] * A02 + other.halfSize[2] * A01,
+    ETEST(halfDepth * A20 + halfHeight * A10, other.halfDepth * A02 + other.halfHeight * A01,
           R10 * tz - R20 * ty, 7);
-    ETEST(halfSize[1] * A21 + halfSize[2] * A11, other.halfSize[0] * A02 + other.halfSize[2] * A00,
+    ETEST(halfDepth * A21 + halfHeight * A11, other.halfWidth * A02 + other.halfHeight * A00,
           R11 * tz - R21 * ty, 8);
-    ETEST(halfSize[1] * A22 + halfSize[2] * A12, other.halfSize[0] * A01 + other.halfSize[1] * A00,
+    ETEST(halfDepth * A22 + halfHeight * A12, other.halfWidth * A01 + other.halfDepth * A00,
           R12 * tz - R22 * ty, 9);
-    ETEST(halfSize[0] * A20 + halfSize[2] * A00, other.halfSize[1] * A12 + other.halfSize[2] * A11,
+    ETEST(halfWidth * A20 + halfHeight * A00, other.halfDepth * A12 + other.halfHeight * A11,
           R20 * tx - R00 * tz, 10);
-    ETEST(halfSize[0] * A21 + halfSize[2] * A01, other.halfSize[0] * A12 + other.halfSize[2] * A10,
+    ETEST(halfWidth * A21 + halfHeight * A01, other.halfWidth * A12 + other.halfHeight * A10,
           R21 * tx - R01 * tz, 11);
-    ETEST(halfSize[0] * A22 + halfSize[2] * A02, other.halfSize[0] * A11 + other.halfSize[1] * A10,
+    ETEST(halfWidth * A22 + halfHeight * A02, other.halfWidth * A11 + other.halfDepth * A10,
           R22 * tx - R02 * tz, 12);
-    ETEST(halfSize[0] * A10 + halfSize[1] * A00, other.halfSize[1] * A22 + other.halfSize[2] * A21,
+    ETEST(halfWidth * A10 + halfDepth * A00, other.halfDepth * A22 + other.halfHeight * A21,
           R00 * ty - R10 * tx, 13);
-    ETEST(halfSize[0] * A11 + halfSize[1] * A01, other.halfSize[0] * A22 + other.halfSize[2] * A20,
+    ETEST(halfWidth * A11 + halfDepth * A01, other.halfWidth * A22 + other.halfHeight * A20,
           R01 * ty - R11 * tx, 14);
-    ETEST(halfSize[0] * A12 + halfSize[1] * A02, other.halfSize[0] * A21 + other.halfSize[1] * A20,
+    ETEST(halfWidth * A12 + halfDepth * A02, other.halfWidth * A21 + other.halfDepth * A20,
           R02 * ty - R12 * tx, 15);
 
     code = CollisionClassify(depth);
@@ -139,49 +139,49 @@ EClsnState CVolBox::TestCollision(const CVolBox &other, CCollision &collision, b
                 break;
             case 1: {
                 CollisionScale(contact.normal, a0, sign);
-                p.x = other.halfSize[0] * (-sign * Sign(R00));
-                p.y = other.halfSize[1] * (-sign * Sign(R01));
-                p.z = other.halfSize[2] * (-sign * Sign(R02));
+                p.x = other.halfWidth * (-sign * Sign(R00));
+                p.y = other.halfDepth * (-sign * Sign(R01));
+                p.z = other.halfHeight * (-sign * Sign(R02));
                 BoxTransform(other, contact.position, p);
                 break;
             }
             case 2: {
                 CollisionScale(contact.normal, a1, sign);
-                p.x = other.halfSize[0] * (-sign * Sign(R10));
-                p.y = other.halfSize[1] * (-sign * Sign(R11));
-                p.z = other.halfSize[2] * (-sign * Sign(R12));
+                p.x = other.halfWidth * (-sign * Sign(R10));
+                p.y = other.halfDepth * (-sign * Sign(R11));
+                p.z = other.halfHeight * (-sign * Sign(R12));
                 BoxTransform(other, contact.position, p);
                 break;
             }
             case 3: {
                 CollisionScale(contact.normal, a2, sign);
-                p.x = other.halfSize[0] * (-sign * Sign(R20));
-                p.y = other.halfSize[1] * (-sign * Sign(R21));
-                p.z = other.halfSize[2] * (-sign * Sign(R22));
+                p.x = other.halfWidth * (-sign * Sign(R20));
+                p.y = other.halfDepth * (-sign * Sign(R21));
+                p.z = other.halfHeight * (-sign * Sign(R22));
                 BoxTransform(other, contact.position, p);
                 break;
             }
             case 4: {
                 CollisionScale(contact.normal, b0, sign);
-                p.x = halfSize[0] * (sign * Sign(R00));
-                p.y = halfSize[1] * (sign * Sign(R10));
-                p.z = halfSize[2] * (sign * Sign(R20));
+                p.x = halfWidth * (sign * Sign(R00));
+                p.y = halfDepth * (sign * Sign(R10));
+                p.z = halfHeight * (sign * Sign(R20));
                 BoxTransform(*this, contact.position, p);
                 break;
             }
             case 5: {
                 CollisionScale(contact.normal, b1, sign);
-                p.x = halfSize[0] * (sign * Sign(R01));
-                p.y = halfSize[1] * (sign * Sign(R11));
-                p.z = halfSize[2] * (sign * Sign(R21));
+                p.x = halfWidth * (sign * Sign(R01));
+                p.y = halfDepth * (sign * Sign(R11));
+                p.z = halfHeight * (sign * Sign(R21));
                 BoxTransform(*this, contact.position, p);
                 break;
             }
             case 6: {
                 CollisionScale(contact.normal, b2, sign);
-                p.x = halfSize[0] * (sign * Sign(R02));
-                p.y = halfSize[1] * (sign * Sign(R12));
-                p.z = halfSize[2] * (sign * Sign(R22));
+                p.x = halfWidth * (sign * Sign(R02));
+                p.y = halfDepth * (sign * Sign(R12));
+                p.z = halfHeight * (sign * Sign(R22));
                 BoxTransform(*this, contact.position, p);
                 break;
             }
@@ -189,10 +189,10 @@ EClsnState CVolBox::TestCollision(const CVolBox &other, CCollision &collision, b
                 CollisionCross(contact.normal, a0, b0);
                 CollisionNormalize(contact.normal);
                 contact.normal *= sign;
-                p.y = halfSize[1] * (-sign * Sign(R20));
-                p.z = halfSize[2] * (sign * Sign(R10));
-                float qy = other.halfSize[1] * (-sign * Sign(R02));
-                float qz = other.halfSize[2] * (sign * Sign(R01));
+                p.y = halfDepth * (-sign * Sign(R20));
+                p.z = halfHeight * (sign * Sign(R10));
+                float qy = other.halfDepth * (-sign * Sign(R02));
+                float qz = other.halfHeight * (sign * Sign(R01));
                 float den = 1.0f - R00 * R00;
                 if ((float)fabs(den) > 1e-5f)
                     p.x = (tx + R00 * (R10 * p.y + R20 * p.z - ux) + R01 * qy + R02 * qz) / den;
@@ -205,10 +205,10 @@ EClsnState CVolBox::TestCollision(const CVolBox &other, CCollision &collision, b
                 CollisionCross(contact.normal, a0, b1);
                 CollisionNormalize(contact.normal);
                 contact.normal *= sign;
-                p.y = halfSize[1] * (-sign * Sign(R21));
-                p.z = halfSize[2] * (sign * Sign(R11));
-                float qx = other.halfSize[0] * (sign * Sign(R02));
-                float qz = other.halfSize[2] * (-sign * Sign(R00));
+                p.y = halfDepth * (-sign * Sign(R21));
+                p.z = halfHeight * (sign * Sign(R11));
+                float qx = other.halfWidth * (sign * Sign(R02));
+                float qz = other.halfHeight * (-sign * Sign(R00));
                 float den = 1.0f - R01 * R01;
                 if ((float)fabs(den) > 1e-5f)
                     p.x = (tx + R01 * (R11 * p.y + R21 * p.z - uy) + R00 * qx + R02 * qz) / den;
@@ -221,10 +221,10 @@ EClsnState CVolBox::TestCollision(const CVolBox &other, CCollision &collision, b
                 CollisionCross(contact.normal, a0, b2);
                 CollisionNormalize(contact.normal);
                 contact.normal *= sign;
-                p.y = halfSize[1] * (-sign * Sign(R22));
-                p.z = halfSize[2] * (sign * Sign(R12));
-                float qx = other.halfSize[0] * (-sign * Sign(R01));
-                float qy = other.halfSize[1] * (sign * Sign(R00));
+                p.y = halfDepth * (-sign * Sign(R22));
+                p.z = halfHeight * (sign * Sign(R12));
+                float qx = other.halfWidth * (-sign * Sign(R01));
+                float qy = other.halfDepth * (sign * Sign(R00));
                 float den = 1.0f - R02 * R02;
                 if ((float)fabs(den) > 1e-5f)
                     p.x = (tx + R02 * (R12 * p.y + R22 * p.z - uz) + R00 * qx + R01 * qy) / den;
@@ -237,10 +237,10 @@ EClsnState CVolBox::TestCollision(const CVolBox &other, CCollision &collision, b
                 CollisionCross(contact.normal, a1, b0);
                 CollisionNormalize(contact.normal);
                 contact.normal *= sign;
-                p.x = halfSize[0] * (sign * Sign(R20));
-                p.z = halfSize[2] * (-sign * Sign(R00));
-                float qy = other.halfSize[1] * (-sign * Sign(R12));
-                float qz = other.halfSize[2] * (sign * Sign(R11));
+                p.x = halfWidth * (sign * Sign(R20));
+                p.z = halfHeight * (-sign * Sign(R00));
+                float qy = other.halfDepth * (-sign * Sign(R12));
+                float qz = other.halfHeight * (sign * Sign(R11));
                 float den = 1.0f - R10 * R10;
                 if ((float)fabs(den) > 1e-5f)
                     p.y = (ty + R10 * (R00 * p.x + R20 * p.z - ux) + R11 * qy + R12 * qz) / den;
@@ -253,10 +253,10 @@ EClsnState CVolBox::TestCollision(const CVolBox &other, CCollision &collision, b
                 CollisionCross(contact.normal, a1, b1);
                 CollisionNormalize(contact.normal);
                 contact.normal *= sign;
-                p.x = halfSize[0] * (sign * Sign(R21));
-                p.z = halfSize[2] * (-sign * Sign(R01));
-                float qx = other.halfSize[0] * (sign * Sign(R12));
-                float qz = other.halfSize[2] * (-sign * Sign(R10));
+                p.x = halfWidth * (sign * Sign(R21));
+                p.z = halfHeight * (-sign * Sign(R01));
+                float qx = other.halfWidth * (sign * Sign(R12));
+                float qz = other.halfHeight * (-sign * Sign(R10));
                 float den = 1.0f - R11 * R11;
                 if ((float)fabs(den) > 1e-5f)
                     p.y = (ty + R11 * (R01 * p.x + R21 * p.z - uy) + R10 * qx + R12 * qz) / den;
@@ -269,10 +269,10 @@ EClsnState CVolBox::TestCollision(const CVolBox &other, CCollision &collision, b
                 CollisionCross(contact.normal, a1, b2);
                 CollisionNormalize(contact.normal);
                 contact.normal *= sign;
-                p.x = halfSize[0] * (sign * Sign(R22));
-                p.z = halfSize[2] * (-sign * Sign(R02));
-                float qx = other.halfSize[0] * (-sign * Sign(R11));
-                float qy = other.halfSize[1] * (sign * Sign(R10));
+                p.x = halfWidth * (sign * Sign(R22));
+                p.z = halfHeight * (-sign * Sign(R02));
+                float qx = other.halfWidth * (-sign * Sign(R11));
+                float qy = other.halfDepth * (sign * Sign(R10));
                 float den = 1.0f - R12 * R12;
                 if ((float)fabs(den) > 1e-5f)
                     p.y = (ty + R12 * (R02 * p.x + R22 * p.z - uz) + R10 * qx + R11 * qy) / den;
@@ -285,10 +285,10 @@ EClsnState CVolBox::TestCollision(const CVolBox &other, CCollision &collision, b
                 CollisionCross(contact.normal, a2, b0);
                 CollisionNormalize(contact.normal);
                 contact.normal *= sign;
-                p.x = halfSize[0] * (-sign * Sign(R10));
-                p.y = halfSize[1] * (sign * Sign(R00));
-                float qy = other.halfSize[1] * (-sign * Sign(R22));
-                float qz = other.halfSize[2] * (sign * Sign(R21));
+                p.x = halfWidth * (-sign * Sign(R10));
+                p.y = halfDepth * (sign * Sign(R00));
+                float qy = other.halfDepth * (-sign * Sign(R22));
+                float qz = other.halfHeight * (sign * Sign(R21));
                 float den = 1.0f - R10 * R10;
                 if ((float)fabs(den) > 1e-5f)
                     p.z = (tz + R20 * (R00 * p.x + R10 * p.y - ux) + R21 * qy + R22 * qz) / den;
@@ -301,10 +301,10 @@ EClsnState CVolBox::TestCollision(const CVolBox &other, CCollision &collision, b
                 CollisionCross(contact.normal, a2, b1);
                 CollisionNormalize(contact.normal);
                 contact.normal *= sign;
-                p.x = halfSize[0] * (-sign * Sign(R11));
-                p.y = halfSize[1] * (sign * Sign(R01));
-                float qx = other.halfSize[0] * (sign * Sign(R22));
-                float qz = other.halfSize[2] * (-sign * Sign(R20));
+                p.x = halfWidth * (-sign * Sign(R11));
+                p.y = halfDepth * (sign * Sign(R01));
+                float qx = other.halfWidth * (sign * Sign(R22));
+                float qz = other.halfHeight * (-sign * Sign(R20));
                 float den = 1.0f - R21 * R21;
                 if ((float)fabs(den) > 1e-5f)
                     p.z = (tz + R21 * (R01 * p.x + R11 * p.y - uy) + R20 * qx + R22 * qz) / den;
@@ -317,10 +317,10 @@ EClsnState CVolBox::TestCollision(const CVolBox &other, CCollision &collision, b
                 CollisionCross(contact.normal, a2, b2);
                 CollisionNormalize(contact.normal);
                 contact.normal *= sign;
-                p.x = halfSize[0] * (-sign * Sign(R12));
-                p.y = halfSize[1] * (sign * Sign(R02));
-                float qx = other.halfSize[0] * (-sign * Sign(R21));
-                float qy = other.halfSize[1] * (sign * Sign(R20));
+                p.x = halfWidth * (-sign * Sign(R12));
+                p.y = halfDepth * (sign * Sign(R02));
+                float qx = other.halfWidth * (-sign * Sign(R21));
+                float qy = other.halfDepth * (sign * Sign(R20));
                 float den = 1.0f - R22 * R22;
                 if ((float)fabs(den) > 1e-5f)
                     p.z = (tz + R22 * (R02 * p.x + R12 * p.y - uz) + R20 * qx + R21 * qy) / den;

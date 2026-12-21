@@ -38,8 +38,21 @@ extern "C" unsigned char OSGetLanguage(void);
 // pointer to the block, which shows it as one object; SCoreGameSettings still names its members separately.
 struct SMPSetup {
     unsigned char playerCount;     // +0x00; SCoreGameSettings::unknown_3201c[0].
-    unsigned char unknown_01[0x58 - 1];
-    unsigned int flags;            // +0x58; SCoreGameSettings::field_32074.
+    unsigned char weaponSet;       // +0x01
+    unsigned char mission;         // +0x02
+    unsigned char map;             // +0x03
+    unsigned char timeLimit;       // +0x04, first player's +0
+    unsigned char scoreLimit;      // +0x05, first player's +1
+    unsigned char bots;            // +0x06
+    unsigned char unknown_07[0x58 - 7];
+    union {
+        unsigned int flags;        // +0x58, SCoreGameSettings::field_32074.
+        struct {
+            unsigned int friendlyFire : 1;
+            unsigned int unknown : 6;
+            signed int teams : 1;
+        };
+    };
 };
 inline SMPSetup *MPSetup() { return (SMPSetup *)g_GameSettings.profile->unknown_3201c; }
 #endif

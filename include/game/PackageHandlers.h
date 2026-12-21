@@ -4,21 +4,18 @@
 #pragma interface
 #include "FEngObjects.h"
 #include "FELocalizer.h"
-#include "MemoryCard.h"
+#include "CardScanTask.h"
 #include "VolumeKnobs.h"
 #include "PauseMenu.h"
 #include "FEngStrings.h"
 class ShellFactory {
   public:
+    ShellFactory();
     ~ShellFactory();
-    int Process();
+    int Startup();
+    void Process();
     PackageHandler *CreatePackageHandler(const char *);
     void DestroyPackageHandler(PackageHandler *);
-};
-// The second table of the handlers that scan memory cards.
-struct CMemoryCard::ScanTask {
-    virtual ~ScanTask() {}
-    virtual void Execute(const char *, unsigned int);
 };
 // One file a card scan reports. Name inferred; the handlers fill and read a table of these.
 struct SProfileScanEntry {
@@ -45,6 +42,7 @@ class HandlerSaveSlotBase : public PackageHandler {
     virtual void OnAccept();
     virtual void OnPush();
     virtual void OnPop();
+    void Refresh();
     int GetSelection() const;
     int IsValidLoadGameType(int);
     static void Push(const char *);
@@ -83,8 +81,9 @@ class HandlerCoopProfile : public PackageHandler, public CMemoryCard::ScanTask {
 class HandlerProfileSelect : public PackageHandler, public CMemoryCard::ScanTask {
   public:
     HandlerProfileSelect();
-    static int InSelection();
-    static int InKeyboard();
+    static void InSelection();
+    void HandleTick();
+    static void InKeyboard();
     int HandleEvent(unsigned int, FEObject *, unsigned long);
     void Execute(const char *, unsigned int);
     int profileCount;                // +0x54; the entries Execute has filled.
@@ -97,8 +96,9 @@ class HandlerMPProfile : public PackageHandler, public CMemoryCard::ScanTask {
     HandlerMPProfile();
     ~HandlerMPProfile();
     int Init(const char *);
-    static int InSelection();
-    static int InKeyboard();
+    static void InSelection();
+    void HandleTick();
+    static void InKeyboard();
     static int m_lastProfile;
     static SProfileScanEntry m_profiles[];
     int HandleEvent(unsigned int, FEObject *, unsigned long);
@@ -205,7 +205,8 @@ class HandlerOnlineOptions : public PackageHandler {
     int HandleEvent(unsigned int, FEObject *, unsigned long);
     int IsSkinUnlocked(int);
     char FindNextUnlockedSkin(char, char, char, char);
-    unsigned char unknown_50[0x54 - 0x50];
+    char primary;   // +0x50, selected skin indices.
+    char alternate; // +0x51
     unsigned long americanHashes[15]; // +0x54; "AmericanA%d".
     unsigned long japaneseHashes[15]; // +0x90; "JapaneseA%d".
 };
@@ -213,9 +214,11 @@ class HandlerSaveProfile : public PackageHandler {
   public:
     HandlerSaveProfile();
     ~HandlerSaveProfile();
+    void SetDeviceText(unsigned int);
+    void HandleTick();
     int HandleEvent(unsigned int, FEObject *, unsigned long);
     int unknown_50;                        // +0x50; the constructor sets it to 1.
-    int unknown_54;                        // +0x54; likewise.
+    bool unknown_54;                       // +0x54; forces a device update.
     unsigned char unknown_58[92 - 0x58];
 };
 class HandlerOnlineKeyboard : public HandlerVirtualKeyboard {
@@ -314,7 +317,17 @@ class HandlerLeaderboard : public PackageHandler {
     int HandleEvent(unsigned int, FEObject *, unsigned long);
     void fillNumString(const char *, int, bool);
     void fillNumGroupString(FEGroup *, const char *, int, bool);
-    unsigned char unknown_50[84 - 0x50];
+    struct Player {
+        char name[12];
+        int deaths;
+        int frags;
+        int unknown_14;
+        int side;
+        int teamKills;
+    };
+    void drawPlayerData(int, const Player *);
+    void drawTeamTotals(int, int, const Player *);
+    int mode; // +0x50, 0 individual or 1/2 team modes.
 };
 #include "handlers/Handler_2P_Menu.h"
 #endif

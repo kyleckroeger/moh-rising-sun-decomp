@@ -1,0 +1,43 @@
+{
+  "id": "eagl_anim_fn_stateless_f3_fast",
+  "source": "src/eagl_anim/FnStatelessF3Fast.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80205438",
+      "size": 868
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bf268",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "EvalSQTfast__Q28EAGLAnim13FnStatelessF3fPfPCQ28EAGLAnim8BoneMaskbif",
+      "address": "0x80205438",
+      "size": 868,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "EvalSQTMask__Q28EAGLAnim13FnStatelessF3fPfPCQ28EAGLAnim8BoneMaskbif": "0x8020501c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

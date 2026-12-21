@@ -1,0 +1,38 @@
+{
+  "id": "compare_handler_split_init",
+  "source": "src/frontend/handler_split_init.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80189918",
+      "size": 176
+    }
+  ],
+  "functions": [
+    {
+      "name": "Init__18HandlerSplitScreenPCc",
+      "address": "0x80189918",
+      "size": 176,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "RemoveMPViewPorts__12ShellManager": "0x8018217c",
+    "OnEnterInteractiveMode__11CMemoryCard": "0x801a3420",
+    "g_inputMgr": "0x803077c4",
+    "g_Shell": "0x802f4420",
+    "g_hMemoryCard": "0x802f9884"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "handlerSplitScreen.cpp",
+  "original_file_index": 1661,
+  "profile_from": "handler_split_screen.json",
+  "evidence": "docs/research/frontend-mp-options.md",
+  "comparison_functions": [
+    "Init__18HandlerSplitScreenPCc"
+  ],
+  "context_units": []
+}

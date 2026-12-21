@@ -37,7 +37,7 @@ class GeoPrim {
 public:
     static int gLastIdentifier;
     static int gLastCompBlockIdx;
-    void Optimize(int);
+    int Optimize(int);
     RenderMethod* method;
     int unknown_04;
     EAGLInternal::ParameterSlot parameters[1]; // Variable-length tail.
@@ -99,11 +99,11 @@ public:
     SingleDrawPrim geo;
     EAGLInternal::ParameterSlot remaining[3];
     GeoPrimState state;
-    unsigned char unknownTail[16]; // Remaining storage from deleting destructor.
+    unsigned char parameterData[16]; // Bound to "Parameters" by Init. Layout unknown.
 
     static void* operator new(unsigned int n) { return EAGLInternal::EAGLMalloc(n, 0); }
     DrawGouraud();
-    void Init();
+    bool Init();
     ~DrawGouraud();
     static void operator delete(void* p, unsigned int n) { EAGLInternal::EAGLFree(p, n); }
     void Begin(PrimitiveType);
@@ -124,9 +124,10 @@ public:
     SingleDrawPrim geo;
     EAGLInternal::ParameterSlot remaining[5];
     GeoPrimState state;
-    unsigned char unknownTail[16]; // Remaining storage from deleting destructor.
+    unsigned char parameterData[16]; // Bound to "Parameters" by Init. Layout unknown.
 
     DrawTextured();
+    bool Init();
     ~DrawTextured();
     static void operator delete(void* p, unsigned int n) { EAGLInternal::EAGLFree(p, n); }
     void SetTexture(TAR*);

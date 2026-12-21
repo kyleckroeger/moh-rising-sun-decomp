@@ -8,11 +8,12 @@
 class CVolFrustum : public IVolume {
   public:
     unsigned char unknown_4[12];
-    CVector3 point16, point32, point48; // +16; default constructed, not read by the code here. Names are placeholders.
+    CVector3 point16, point32, point48; // +16. Set reads point16 and writes the midpoint to point48.
     CVector3 boundCenter;  // +64
     CPlane planes[6];      // +80
     float boundRadius;     // +272
-    unsigned char unknown_114[304 - 276];
+    float projectionX, projectionY, nearClip, farClip;
+    unsigned char unknown_124[304 - 292];
     // The first virtual named here decides where the table is emitted; none of the fragments defines it yet.
     virtual EClsnState TestCollision(const CVolBox &, CCollision &, bool) const;
     virtual ~CVolFrustum();

@@ -1,0 +1,59 @@
+{
+  "id": "shellfactory_lifetime",
+  "source": "src/frontend/shellfactory_lifetime.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80183990",
+      "size": 56
+    }
+  ],
+  "functions": [
+    {
+      "name": "__12ShellFactory",
+      "address": "0x80183990",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "_._12ShellFactory",
+      "address": "0x80183994",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "Startup__12ShellFactory",
+      "address": "0x801839bc",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "Process__12ShellFactory",
+      "address": "0x801839c4",
+      "size": 4,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__builtin_delete": "0x801a8990"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "shellFactory.cpp",
+  "original_file_index": 1599,
+  "evidence": "docs/research/frontend-shell-state.md"
+}

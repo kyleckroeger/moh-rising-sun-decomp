@@ -1,0 +1,32 @@
+// AI-assisted reconstruction from GR8E69. See docs/GameLoop.md.
+#ifndef GAME_LOOP_VIEWPORT_H
+#define GAME_LOOP_VIEWPORT_H
+#include "CMatrix.h"
+class CViewport {
+  public:
+    float left, top, right, bottom, width, height;
+    int view;
+    void SetRect(float, float, float, float);
+    void SetView(int index) { view = index; }
+    unsigned char unknown1c[4];
+    CMatrix transform;
+    int field60, field64;
+    unsigned char unknown68[8];
+    CViewport &operator=(const CViewport &source) {
+        left = source.left;
+        top = source.top;
+        right = source.right;
+        bottom = source.bottom;
+        width = source.width;
+        height = source.height;
+        view = source.view;
+        transform = source.transform;
+        field60 = source.field60;
+        field64 = source.field64;
+        return *this;
+    }
+};
+extern CViewport g_mpViewports[7];
+extern CViewport g_viewport;
+typedef char LoopViewportSize[sizeof(CViewport) == 0x70 ? 1 : -1];
+#endif

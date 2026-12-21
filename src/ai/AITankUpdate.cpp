@@ -37,7 +37,7 @@ void CAITankObject::Update(float dt) {
     }
     UpdateStatus();
     if (ShouldAim(ai)) {
-        ((TankAimView *)sceneNode)->standard = ai->targeting.targetPosition;
+        ((TankAimView *)sceneNode)->standard = ai->targeting.targetMotion.value;
         ((TankAimView *)sceneNode)->alternate = ai->targeting.modifiedPosition;
     }
 }

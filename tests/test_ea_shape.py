@@ -54,6 +54,27 @@ class EAShapeTests(unittest.TestCase):
             r.wr(BUFFER + 64, 111 << 24)
             self.assertEqual(r.call("SHAPE_clut", BUFFER), 0)
 
+    def test_refpack_size(self):
+        # Cover the three copy widths, a literal run and a two-byte tail.
+        commands = bytes([
+            0xe0, 1, 2, 3, 4,
+            0x02, 0, 5, 6,
+            0x82, 0x80, 0, 7, 8,
+            0xc1, 0, 0, 0, 9,
+            0xfe, 10, 11,
+        ])
+        for r in self.runs(CMP / "compare_ea_refsize"):
+            packed = BUFFER + 0x100
+            r.wr(packed, 0xdeadbeef)
+            self.assertEqual(r.call("sizerefpack", 0, packed), 0)
+            self.assertEqual(r.rd(packed), 0xdeadbeef)
+            for header in (b"\x10\xfb", b"\x11\xfb\0\0\x1e"):
+                stream = header + b"\x01\x23\x45" + commands
+                r.u.mem_write(BUFFER, stream)
+                self.assertEqual(r.call("sizerefpack", BUFFER, 0), 0x12345)
+                self.assertEqual(r.call("sizerefpack", BUFFER, packed), 0x12345)
+                self.assertEqual(r.rd(packed), len(stream))
+
     def test_create_at(self):
         for r in self.runs(CMP / "compare_ea_shape_createat"):
             def fill():

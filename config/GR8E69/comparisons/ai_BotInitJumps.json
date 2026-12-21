@@ -1,0 +1,64 @@
+{
+  "id": "compare_ai_BotInitJumps",
+  "source": "src/ai/BotInitJumps.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800a0380",
+      "size": 724
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029e57c",
+      "size": 108
+    },
+    {
+      "name": ".data",
+      "address": "0x802c2588",
+      "size": 4
+    },
+    {
+      "name": ".bss",
+      "address": "0x80306670",
+      "size": 36,
+      "type": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "InitJumpPoints__Fv",
+      "address": "0x800a0380",
+      "size": 724,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_iNumPathFindingAreas": "0x802c347c",
+    "GetBotArea__Fs": "0x8009f420",
+    "g_pNumTriggers": "0x80326d64",
+    "g_pTriggerObjects": "0x80326d68",
+    "s_JumpData": "0x80306000",
+    "GetClassName__C13TriggerObject": "0x80123118",
+    "strcmp": "0x802669b4",
+    "GetPosition__C13TriggerObjectR8CVector3": "0x80122c4c",
+    "GetInt__C13TriggerObjectPCc": "0x80122844",
+    "DistanceSquaredXY__C8CVector3RC8CVector3": "0x8007be08",
+    "SetJumpLinks__FP8JumpData": "0x800a0258",
+    "DebugMsg__FPCce": "0x80279094"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "BotArea.cpp",
+  "original_file_index": 797,
+  "comparison_functions": [
+    "InitJumpPoints__Fv"
+  ],
+  "context_units": [],
+  "profile_from": "ai_BotFindCover.json",
+  "evidence": "docs/Behaviors.md#bot-edge-and-navigation-tests",
+  "local_externals": [
+    "s_JumpData"
+  ]
+}

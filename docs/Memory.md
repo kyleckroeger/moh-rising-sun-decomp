@@ -141,3 +141,36 @@ calculator and several task-completion handlers. Their private callback slots
 remain original data with scoped symbol evidence. Larger card operations are
 maintained as measured partial source; the topic document separates that source
 from linked coverage and records the isolated PowerPC checks.
+
+## EA memory class queries
+
+The AI-assisted reconstruction uses the established EA memory profile and the
+GR8E69 call sites in the movie heap and script initialization code.
+`MEMCLASS_getfree` at `0x8020ce00` scans slots 2 through 63 and returns 64
+when none are available. `MEM_largestunused` at `0x8020ce3c` selects the
+default class for zero flags, masks the index to six bits, and reads the
+largest free block's size at offset 4. A missing block gives zero.
+`MEM_name` at `0x8020d7cc` returns a null name to the free hook.
+The [isolated checks](../tests/test_ea_audio_runtime.py) exercise the slot
+bounds and default and explicit class selection, with `FREE_findlargest`
+stubbed. These three additions account for 60, 88 and 8 matching code bytes.
+
+## Pool reset, clock and card startup
+
+The exact `MemPool::Reset` at `0x80291b24` fills the free bitmap with one
+bits using four bytes per word, then clears the used count at +16. Its
+24-byte record is shared with the DWI allocator. `SetupVM` reserves 256 KiB
+of main memory and passes the upper ARAM range computed from two reads of
+`ARGetBaseAddress` to the VM library. `Timestamp::Now` uses the SDK's
+40-byte calendar and converts the zero-based month to a one-based value.
+
+`CMemoryCard::Alloc` returns a reference-bearing handle to the 164-byte
+GameCube instance. Its constructor initializes the 76-byte start record and
+48-byte file record separately, leaves the descriptor at +156 alone,
+installs the allocation callbacks, connects the device interface and supplies
+the TRC text database. The constructor sets the global game code using
+the same SKU cases as the disc swap. The base scan wrappers now call the
+actual scan overrides in slots 11 and 12. The [card-start tests](../tests/test_save_popups.py)
+exercise the promoted IssueStart unit against synthetic block counts and
+adjusted interface pointers. [Runtime fixtures](../tests/test_runtime_initialization.py)
+check bitmap bounds, multiplayer reset, weapon selection and TAR defaults.

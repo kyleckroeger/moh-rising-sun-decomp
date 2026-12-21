@@ -1,0 +1,58 @@
+{
+  "id": "fenginterface_ctor",
+  "source": "src/frontend/fenginterface_ctor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8017c5e4",
+      "size": 472
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802ad5a8",
+      "size": 16
+    }
+  ],
+  "functions": [
+    {
+      "name": "__14CFengInterfaceP7FEngine",
+      "address": "0x8017c5e4",
+      "size": 472,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__builtin_new": "0x801a8910",
+    "BuildIdentity__Q24EAGL9Transform": "0x801e2188",
+    "BuildScale__Q24EAGL9Transformffff": "0x801e213c",
+    "AppendTranslate__Q24EAGL9Transformfff": "0x801e23ac",
+    "_vt.14CFengInterface": "0x802eaeb0",
+    "_7CScreen.m_sWidth": "0x80452574",
+    "_7CScreen.m_sHeight": "0x80452578",
+    "g_ScreenWidth": "0x802c59f0",
+    "g_ScreenHeight": "0x802c59f4",
+    "g_fAuthoredWidth": "0x802c59f8",
+    "g_fAuthoredHeight": "0x802c59fc"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "FengInterface.cpp",
+  "original_file_index": 1563
+}

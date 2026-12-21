@@ -61,7 +61,7 @@ struct Timestamp {
     unsigned int minute : 6; // +0x4
     unsigned int second : 6;
     static Timestamp Now();
-    Timestamp() { int zero = 0; year = zero; month = zero; day = zero; hour = zero; minute = zero; second = zero; }
+    Timestamp() { year = 0; month = 0; day = 0; hour = 0; minute = 0; second = 0; }
 };
 
 // The level state kept in the shared settings and in each profile's save slots.
@@ -154,7 +154,13 @@ struct SPlayerProfile {
     int coopMedals;                  // +0xc3b4
     int coopUnlockedLevels;          // +0xc3b8
     int coopCheats;                  // +0xc3bc
-    char names[17][17];              // +0xc3c0; TotalReset writes "DEFAULT" to the first.
+    union {
+        char names[17][17]; // +0xc3c0, TotalReset writes "DEFAULT" to the first.
+        struct {
+            char onlineName[17];
+            char favorites[16][17];
+        };
+    };
     unsigned char unknown_c4e1;      // +0xc4e1
     unsigned char unknown_c4e2;      // +0xc4e2
     unsigned int unknown_c4e3a : 4;  // +0xc4e3
@@ -181,6 +187,23 @@ struct SMPPlayerData {
 // The first slot's leading bytes hold shared options; only scoreLimit is known, and it ends the match.
 struct SMPPlayerSlot { unsigned char unknown_0; unsigned char scoreLimit; unsigned char unknown_2[2]; SMPPlayerData data; };
 
+// Reset walks four 20-byte entries starting at the first SMPPlayerData.
+// The fourth entry includes SCoreGameSettings::unknown_32070.
+struct PlayerResetEntry {
+    SMPPlayerData data;
+    union {
+        unsigned char index;
+        struct {
+            unsigned int unknown0 : 8;
+            unsigned int bit8 : 1;
+            unsigned int bit9 : 1;
+            unsigned int bit10 : 1;
+            unsigned int bit11 : 1;
+            unsigned int bit12 : 1;
+        };
+    };
+};
+
 struct SUnknown32140 { unsigned char unknown_0; unsigned char unknown_1; unsigned char unknown_2[18]; };
 
 // Named from how Add_MPPlayerKilled counts them.
@@ -200,9 +223,24 @@ struct SCoreGameSettings {
     SSaveData saveData;                 // +0x31664
     SPlayerStats levelStats;            // +0x31fb8
     unsigned char unknown_3201c[4];     // +0x3201c; [0] is the last player count.
-    SMPPlayerSlot players[4];           // +0x32020; indexed by the player's slot (count inferred).
-    int unknown_32070;                  // +0x32070; TotalReset writes it as a fifth entry's leading word.
-    int field_32074;                    // +0x32074; a team setting CPlayerObject::HandleBulletCollision requires non-negative for friendly fire protection.
+    union {
+        struct {
+            SMPPlayerSlot players[4];   // +0x32020
+            int unknown_32070;          // +0x32070
+        };
+        struct {
+            unsigned char options[4];   // +0x32020
+            PlayerResetEntry entries[4]; // +0x32024
+        };
+    };
+    union {
+        int field_32074; // +0x32074; HandleBulletCollision tests its sign bit.
+        struct {
+            unsigned int friendlyFire : 1;
+            unsigned int unknown_32074 : 6;
+            signed int teams : 1; // Nonzero selects team deathmatch. ProDG reads this as a signed bit.
+        };
+    };
     SDMStats dmStats[8];                // +0x32078
     int teamScore[2];                   // +0x32138; indexed by team.
     SUnknown32140 table_32140[8];       // +0x32140
@@ -323,7 +361,7 @@ class CGameSettings {
     void ButtonArrayToKeymap(short *, KEYMAP *);
     int GetSoundModeValue(int);
     void SetSoundModeValue(int, ESoundMode);
-    int CurrentLevelIsShell() const;
+    bool CurrentLevelIsShell() const;
     void BindKeyToEvent(KEYMAP *, unsigned short, unsigned short);
     void SetUpButtonConfig(int, short *);
     int PlayerLevelDataIndex(int, int);
@@ -430,9 +468,9 @@ inline bool CurrentRecordHasReplayItem(int item) {
 // Observed field of the 0x14-byte game-flow global.
 struct GameFlowView {
     int unknown_0;
-    int levelIsShell; // +0x4; Init stores CurrentLevelIsShell.
+    bool levelIsShell; // +0x4; Init stores CurrentLevelIsShell.
     int levelEnding; // +0x8; set by BIFunc_EndLevel and CPauseMenu::RestartLevel.
-    int startingMP; // +0xc; set by SetStartMPDataFromShell and by the pause menu when quitting to the shell. Name inferred and doubtful.
+    bool startingMP; // +0xc; set by SetStartMPDataFromShell and by the pause menu when quitting to the shell. Name inferred and doubtful.
     int unknown_10; // +0x10; set by HandlerLoadGame::OnAccept when the level is unchanged.
 };
 extern GameFlowView g_GameFlow;

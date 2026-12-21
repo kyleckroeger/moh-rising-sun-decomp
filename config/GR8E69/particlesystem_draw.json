@@ -20,16 +20,22 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x80061c78",
-      "size": 240
+      "address": "0x80061a08",
+      "size": 864
     },
     {
       "name": ".rodata",
-      "address": "0x80299cf4",
-      "size": 4
+      "address": "0x80299ce8",
+      "size": 16
     }
   ],
   "functions": [
+    {
+      "name": "BeginUpdate__15CParticleSystemf",
+      "address": "0x80061a08",
+      "size": 624,
+      "binding": 1
+    },
     {
       "name": "Draw__15CParticleSystemR12CDrawContext",
       "address": "0x80061c78",
@@ -38,8 +44,23 @@
     }
   ],
   "externals": {
-    "AddCommand__12CDrawContext11ERenderBinsRC11DrawCommand": "0x8012ea14",
-    "ExecuteDraw__15CParticleSystemR12CDrawContextPPv": "0x800616d8"
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "_7CMatrix.s_TempMat": "0x802fbf00",
+    "__as__7CMatrixRC7CMatrix": "0x8007aa38",
+    "Multiply__7CMatrixRC7CMatrixT1": "0x802794b8",
+    "_7CScreen.m_sTickPerSecond": "0x802c1b88",
+    "GetParticleLifetime__C15CParticleSystem": "0x800611b0",
+    "GetEmmisionDelay__C15CParticleSystem": "0x80061180",
+    "GetSeed__C15CParticleSystem": "0x8006109c",
+    "GetEmmisionRate__C15CParticleSystem": "0x80061168",
+    "IncrementSeed__FUii": "0x8005e6a4",
+    "SetSeed__15CParticleSystemUi": "0x800615a8",
+    "GetSystemLifetime__C15CParticleSystem": "0x80061198",
+    "GetCurrentTicks__10CPSManager": "0x80066a64",
+    "UpdateBoundingBox__15CParticleSystem": "0x8005ea80",
+    "ExecuteDraw__15CParticleSystemR12CDrawContextPPv": "0x800616d8",
+    "AddCommand__12CDrawContext11ERenderBinsRC11DrawCommand": "0x8012ea14"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

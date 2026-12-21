@@ -1,0 +1,54 @@
+{
+  "id": "ai_ChoreoMotion",
+  "source": "src/eala/ChoreoMotion.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80081008",
+      "size": 892
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029b388",
+      "size": 36
+    }
+  ],
+  "functions": [
+    {
+      "name": "ApplyMotion__Q34EALA9Character13Choreographer",
+      "address": "0x80081008",
+      "size": 892,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GetJointIndex__CQ34EALA9Character8SkeletonQ44EALA9Character8Skeleton10TYPE_JOINT": "0x800824ac",
+    "Output__Q34EALA9Character10PoseBuffer": "0x8008a7dc",
+    "memset": "0x80266778",
+    "atan2f": "0x8026fa5c",
+    "sqrtf": "0x80270538",
+    "sinf": "0x80270a08",
+    "cosf": "0x80270840"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Choreographer.cpp",
+  "original_file_index": 577
+}

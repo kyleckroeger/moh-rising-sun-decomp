@@ -18,16 +18,28 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x8018a254",
-      "size": 596
+      "address": "0x8018a234",
+      "size": 796
     },
     {
       "name": ".rodata",
       "address": "0x802b14f4",
-      "size": 96
+      "size": 112
     }
   ],
   "functions": [
+    {
+      "name": "InKeyboard__16HandlerMPProfile",
+      "address": "0x8018a234",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "InSelection__16HandlerMPProfile",
+      "address": "0x8018a244",
+      "size": 16,
+      "binding": 1
+    },
     {
       "name": "__16HandlerMPProfile",
       "address": "0x8018a254",
@@ -39,6 +51,18 @@
       "address": "0x8018a270",
       "size": 568,
       "binding": 1
+    },
+    {
+      "name": "HandleTick__16HandlerMPProfile",
+      "address": "0x8018a4a8",
+      "size": 124,
+      "binding": 1
+    },
+    {
+      "name": "__tcf_0",
+      "address": "0x8018a524",
+      "size": 44,
+      "binding": 0
     }
   ],
   "externals": {
@@ -53,10 +77,24 @@
     "_vt.16HandlerMPProfile.Q211CMemoryCard8ScanTask": "0x802eb1f8",
     "g_Shell": "0x802f4420",
     "g_inputMgr": "0x803077c4",
-    "sprintf": "0x80263a3c"
+    "sprintf": "0x80263a3c",
+    "Update__Q211CMemoryCard6Deviceb": "0x801a6e7c",
+    "ChangeOfState__Q211CMemoryCard6Device": "0x801a6e68",
+    "QueueMessage__14PackageHandlerUi": "0x80189044",
+    "_._12FEWideString": "0x800569bc",
+    "g_bAutoJumpToKeyboard": "0x802c5a24",
+    "uDEVICE_CHANGED.3399": "0x803e837c",
+    "_.tmp_0.3400": "0x803e8380",
+    "deviceName.3437": "0x803e83fc"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "handlerMPProfile.cpp",
-  "original_file_index": 1665
+  "original_file_index": 1665,
+  "local_externals": [
+    "g_bAutoJumpToKeyboard",
+    "uDEVICE_CHANGED.3399",
+    "_.tmp_0.3400",
+    "deviceName.3437"
+  ]
 }

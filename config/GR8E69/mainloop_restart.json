@@ -1,0 +1,112 @@
+{
+  "id": "mainloop_restart",
+  "source": "src/game/mainloop_restart.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8016aed8",
+      "size": 1120
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802abe40",
+      "size": 24
+    }
+  ],
+  "functions": [
+    {
+      "name": "Gameloop_Restart__Fv",
+      "address": "0x8016aed8",
+      "size": 1120,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_LoopState": "0x802c5208",
+    "g_scene": "0x803e6d90",
+    "DWI_getallocid": "0x801a8664",
+    "g_pPlayers": "0x803e7554",
+    "DWI_setallocid": "0x801a8658",
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "g_GameSettings": "0x802f80c8",
+    "ResetClass__6CLight": "0x8012feec",
+    "Reset__6CScene": "0x801469d0",
+    "g_camera": "0x803e6f00",
+    "SetCamera__6CSceneP7CCamera": "0x80146ce0",
+    "ResetClass__6CGlare": "0x8006cc90",
+    "GetInstance__7CSkyBox": "0x800c6d1c",
+    "Add__6CSceneR10ISceneNodeP10ISceneNode": "0x80146e08",
+    "RestoreSaveData__13CGameSettings": "0x801701d8",
+    "GlobalReset__12CCompartment": "0x8006d58c",
+    "g_pWorld": "0x803e7564",
+    "ReleaseAll__12CWorldObject": "0x800c4ca0",
+    "Gameloop_AcquireCompartments__Fb": "0x80169a7c",
+    "g_AnimObjFactory": "0x803e6bb0",
+    "Reset__18CAnimObjectFactory": "0x800cac04",
+    "Reset__20CStaticObjectFactory": "0x800cda70",
+    "Reset__10CPSManager": "0x80066590",
+    "g_BulletFactory": "0x803e6c60",
+    "Reset__14CBulletFactory": "0x801500a0",
+    "g_WeaponFactory": "0x803e6d40",
+    "Reset__14CWeaponFactory": "0x8014eed0",
+    "Reset__13CDecalManager": "0x80069298",
+    "Reset__16CDestructorQueue": "0x8014af48",
+    "g_bCoopFullscreen": "0x802c5270",
+    "BotRestart__Fv": "0x80090858",
+    "g_Objectives": "0x803e81a4",
+    "Reset__17CPlayerObjectives": "0x8017bf40",
+    "g_BSGOPlayer": "0x8032ce6c",
+    "Restart__2AIv": "0x800d98dc",
+    "BSUtilInitScriptingSystem__Fb": "0x800f8530",
+    "g_NumPlayers": "0x802c1b3c",
+    "g_OneShotLoadState": "0x802c4da4",
+    "g_inputMgr": "0x803077c4",
+    "ReInit__13CPlayerObject": "0x800ac958",
+    "SetBlockVibrations__13CInputManagerbUc": "0x800d7108",
+    "RestartPlayer__FP13CPlayerObjectbUc": "0x801217c8",
+    "InitMultiplayer__13CPlayerObjectP13SMPPlayerDatab": "0x800ac3cc",
+    "AddPlayer__6CSceneP13CPlayerObject": "0x80146bb8",
+    "g_bBeginMPEndGameFadeOut": "0x802c51e0",
+    "g_MPShowScoreTimer": "0x802c51e4",
+    "GetCurrentSavePointID__C13CGameSettings": "0x80171160",
+    "FindPlayerStartTriggerAndCreatePlayer__FiUi": "0x80121c24",
+    "LoadLevelSettings__Fv": "0x80168a4c",
+    "SetWorld__6CSceneP12CWorldObject": "0x80146c4c",
+    "SoundQuickRestart__Fv": "0x80156594",
+    "RestartSubtitles__Fv": "0x8017abb4",
+    "SYNCTASK_run": "0x8021811c",
+    "SoundSync__Fv": "0x80156aac",
+    "WaitScreen__Fv": "0x8016c650",
+    "GetCurrentOneShotBankID__13CGameSettings": "0x80171150",
+    "LoadOneShotSound__Fiii": "0x80156c3c",
+    "SoundSetMasterVolume__Fi": "0x8015695c",
+    "RestoreSerializedData__13CGameSettings": "0x801704c4",
+    "g_GameFlow": "0x802f9ce0",
+    "g_PauseScreen": "0x802f8040",
+    "Reset__10CPauseMenuPCcb": "0x8017e090",
+    "g_logicalFrameNum": "0x802c526c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "mainloop.cpp",
+  "original_file_index": 1467,
+  "local_externals": [
+    "g_LoopState",
+    "g_bBeginMPEndGameFadeOut",
+    "g_MPShowScoreTimer"
+  ]
+}

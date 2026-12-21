@@ -37,3 +37,21 @@ file-local helpers to their exact addresses in `ea_creates`.
 tile rounding, palette traversal, and construction of a four-chunk buffer
 with a sentinel after the expected extent. They use a synthetic allocation
 and stub the memory fill in the constructor test.
+
+## Packed image length
+
+The [guarded RefPack helper](../../src/ea/refsize.cpp) follows the
+`sizerefpack` symbol at `0x8020caf4`, the `refsize.cpp` record at index
+2892 and the existing `SHAPE_size` call. Its profile comes from the
+adjacent `ea_filedev` unit. Both bodies occupy 204 bytes. The final
+subtraction and store at offsets `0xbc` and `0xc0` use r9 where GR8E69
+uses r0. This changes four bytes across two instructions and measures
+99.80% in objdiff. The comparison contributes no matching code bytes.
+
+The low bit of the first header byte controls the optional three-byte packed length.
+The helper returns the next three bytes as a big-endian decoded length.
+When a packed length is requested, it walks the commands to the terminating
+literal run and returns the consumed byte count through the second argument.
+The original assumes a complete stream. The PowerPC fixtures cover a null
+input, both header forms, all three copy widths, a literal run, the final
+tail and a null output pointer.

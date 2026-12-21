@@ -1,0 +1,58 @@
+{
+  "id": "mesh_dtor",
+  "source": "src/staticmesh/mesh_dtor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8019ee0c",
+      "size": 388
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.11CStaticMesh",
+      "address": "0x802ebd48",
+      "size": 96,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._11CStaticMesh",
+      "address": "0x8019ee0c",
+      "size": 388,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__builtin_delete": "0x801a8990",
+    "Update__11CStaticMeshf": "0x8019f264",
+    "SetFrame__11CStaticMeshi": "0x8019fa6c",
+    "Draw__11CStaticMeshR12CDrawContextiUi11ERenderBinsT4": "0x8019f3c8",
+    "EnableLighting__11CStaticMeshb": "0x8019fa70",
+    "EnableFogging__11CStaticMeshb": "0x8019fa78",
+    "IsLightingEnabled__11CStaticMesh": "0x8019fa80",
+    "IsFoggingEnabled__11CStaticMesh": "0x8019fa88",
+    "IsDrawEnabled__C11CStaticMesh": "0x8019f664",
+    "IsVisible__C11CStaticMeshR12CDrawContext": "0x8019f66c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "staticmesh.cpp",
+  "original_file_index": 2056
+}

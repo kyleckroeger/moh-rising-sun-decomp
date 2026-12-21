@@ -23,11 +23,11 @@ void CreateSubHierObject(CHierObject *parent, int sub, int index, unsigned int a
         center.z += -0.1f * Length(b);
         box->SetWidth(1.8f * Length(a));
         // Halved here, unlike the player box height through SetHeight.
-        box->halfSize[2] = 1.9f * Length(c) * 0.5f;
+        box->halfHeight = 1.9f * Length(c) * 0.5f;
         box->SetDepth(1.6f * Length(b));
     } else {
         box->SetWidth(2.0f * Length(a));
-        box->halfSize[2] = 2.0f * Length(c) * 0.5f;
+        box->halfHeight = 2.0f * Length(c) * 0.5f;
         box->SetDepth(2.0f * Length(b));
     }
     Normalize(a);

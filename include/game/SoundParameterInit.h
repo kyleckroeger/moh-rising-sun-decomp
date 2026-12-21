@@ -9,8 +9,7 @@ static const float eventZero[] __attribute__((section(".rodata.event_defaults"),
 static const float eventVolume[] __attribute__((section(".rodata.event_defaults"), aligned(4))) = {1.0f};
 
 inline SoundEvent::SoundEvent() : emitter(0), listener(0), field_08(0), field_1c(0) {
-    int *p = field_10;
-    for (int i = 3; i != 0; --i) *p++ = 0;
+    for (int i = 0; i != 3; ++i) field_10[i] = 0;
     field_0c = eventZero[0];
 }
 inline SoundAliasEvent::SoundAliasEvent() : SoundEvent(), alias(0) {}

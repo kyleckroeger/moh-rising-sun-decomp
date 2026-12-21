@@ -2,12 +2,12 @@
 
 // Move the first free system to the head of the used list.
 static inline CParticleSystem *PopFree() {
-    CParticleSystem *system = g_particleSystemList.free;
+    ParticlePoolNode *system = g_particleSystemList.free;
     g_particleSystemList.free = system->next;
     system->next = g_particleSystemList.active;
     g_particleSystemList.active = system;
     g_particleSystemList.count++;
-    return system;
+    return (CParticleSystem *)system->object;
 }
 // Positive priorities may take any free system; zero requires more than nine
 // unused slots; negative priorities never allocate.
@@ -26,12 +26,13 @@ CParticleSystem *CParticleSystem::AllocSystem(int priority) {
     return system;
 }
 // Unlink from the used list without a membership check, then push onto the free list.
-void CParticleSystem::ReleaseSystem(CParticleSystem *system) {
+void CParticleSystem::ReleaseSystem(CParticleSystem *object) {
+    ParticlePoolNode *system = (ParticlePoolNode *)object;
     ParticleSystemList *list = &g_particleSystemList;
     if (system == list->active) {
         list->active = system->next;
     } else {
-        for (CParticleSystem *p = list->active; p; p = p->next) {
+        for (ParticlePoolNode *p = list->active; p; p = p->next) {
             if (p->next == system) {
                 p->next = system->next;
                 break;

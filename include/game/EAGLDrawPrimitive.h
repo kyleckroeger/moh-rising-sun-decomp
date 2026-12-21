@@ -4,26 +4,29 @@
 #include "EAGLDraw.h"
 
 // The explicit 0xa0 comparison is present even though it takes the default path.
-#ifdef DECOMP_COMPARE
 namespace EAGL {
 inline bool DrawArray::SetPrimitiveType(PrimitiveType type) {
     bool result = false;
+    int sharedVertices = 0;
     switch ((int)type) {
     case -4:
     case 0x80:
     case PRIMITIVE_TRIANGLE_LIST:
     case 0xa8:
     case PRIMITIVE_POINT_LIST:
-        overlap = 0;
+        overlap = sharedVertices;
         break;
     case PRIMITIVE_TRIANGLE_STRIP:
-        overlap = 2;
+        sharedVertices = 2;
+        overlap = sharedVertices;
         break;
     case 0xa0:
-        overlap = -1;
+        sharedVertices = -1;
+        overlap = sharedVertices;
         break;
     default:
-        overlap = -1;
+        sharedVertices = -1;
+        overlap = sharedVertices;
         break;
     }
     if (overlap != -1) {
@@ -36,5 +39,4 @@ inline bool DrawArray::SetPrimitiveType(PrimitiveType type) {
 }
 
 } // namespace EAGL
-#endif
 #endif

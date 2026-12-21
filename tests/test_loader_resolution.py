@@ -15,6 +15,10 @@ LOAD = "LoadFromMemory__Q24EALA10EAGLLoaderPvUiT1PCc"
 LOCAL = "_45_GLOBAL_.N.source_system_EAGLLoader.cppkRaaaa."
 
 
+UNITS = ROOT / "build/reconstruction/units"
+LOCAL_RESOLVE = "EAGLResolveSymbol_" + LOCAL[:-1] + "PCcRb"
+
+
 def address(name):
     return ppc.symbols[name]["address"]
 
@@ -161,7 +165,7 @@ def construct(r, directory, success, owns):
     return r.trace, bytes(r.u.mem_read(loader, 16)), r.rd(init)
 
 
-def load(r, cached):
+def load(r, cached, separate):
     result, data, loader, sentinel, node = (0x10040000 + i * 0x1000 for i in range(5))
     r.wr(address(LOCAL + "g_mapByPointer") + 4, sentinel)
     if cached:
@@ -180,8 +184,98 @@ def load(r, cached):
     r.at("DWI_alloc", allocate)
     r.at(CTOR, lambda: r.tracecall("create", *[r.rr(i) for i in range(3, 9)]))
     r.hooks[0x8029064C] = insert  # PointerMap's hinted insert_unique.
-    r.call(LOAD, result, data, 64, 0x100a0000, 0x100b0000)
+    if separate:
+        r.call(LOAD, result, data, 64, 0x100a0000, 0x100b0000)
+    else:
+        r.call("LoadFromMemory__Q24EALA10EAGLLoaderPvUiPCc", result, data, 64, 0x100b0000)
     return r.trace, r.rd(result), r.rd(loader), r.rd(node + 20)
+
+
+
+def resolve_local(r, populated, key):
+    table, name, out = 0x10020000, 0x10040000, 0x10040100
+    r.wr(address(LOCAL + "g_pEAGLInitMap"), table if populated else 0)
+    r.cstring(name, key)
+    # The signed remainder for shape_A001 selects a slot before buckets.
+    h = -1966466461
+    bucket = table + 4 + 4096 * 12 - ((-h) % 4096) * 4
+    r.wr(bucket, table + 4)
+    r.wr(table, 3, h + 4096, 0x1100, table + 16, h, 0x1200, table + 28, h, 0x1300, 0)
+    r.wr(out, 7)
+    result = r.call(LOCAL_RESOLVE, name, out)
+    return result, r.rd(out)
+
+
+def tar(r, source):
+    data, loader, symbol, shape = (0x10060000 + i * 0x1000 for i in range(4))
+    strings(r)
+    r.cstring(symbol, "other" if source == "other" else "moh_tar_test")
+    r.u.mem_write(data + 4, b"A001")
+    r.wr(data + 28, 1, 2, 3)
+    r.wr(address(LOCAL + "oldTARConstructor"), r.callback(0x80001300, lambda: r.tracecall("other")))
+
+    def lookup(kind, arg):
+        r.tracecall(kind, r.text(r.rr(arg)))
+        r.wr(r.rr(arg + 1), int(kind == source))
+        return shape if kind == source else 0
+
+    def get_addr():
+        r.tracecall("loader", r.text(r.rr(5)))
+        assert r.text(r.rr(4)) == "SHAPE"
+        if source == "loader":
+            r.wr(r.rr(6), shape)
+        return int(source == "loader")
+
+    def create():
+        r.tracecall("create", r.rr(4))
+        r.u.mem_write(r.rr(3), bytes(88))
+        return r.rr(3)
+
+    r.at(LOCAL_RESOLVE, lambda: lookup("local", 3))
+    r.at("Search__Q24EAGL10SymbolPoolPCcRb", lambda: lookup("pool", 4))
+    r.at("GetAddr__CQ24EAGL13DynamicLoaderPCcT1RPv", get_addr)
+    r.at("__Q24EAGL3TARPC5SHAPE", create)
+    r.at("GetShape__CQ24EAGL3TAR", lambda: 0)
+    for key in ("U", "V"):
+        r.at("SetClampMode" + key + "__Q24EAGL12TARExtensionQ24EAGL11GCClampMode",
+             lambda k=key: r.tracecall(k, r.rr(4)))
+    r.at("SetFilterMode__Q24EAGL3TARQ24EAGL10FilterMode", lambda: r.tracecall("filter", r.rr(4)))
+    r.call("TARConstructor_" + LOCAL[:-1] + "PvPQ24EAGL13DynamicLoaderPCc", data, loader, symbol)
+    failed = address(LOCAL + "failed_shape")
+    return r.trace, failed + r.rd(failed + 20)
+
+
+def file_cache(r, in_level, hit):
+    result, name, data, resource, sentinel, node = (0x10080000 + i * 0x1000 for i in range(6))
+    map_name = "g_mapByPointer" if in_level else "g_mapByFilename"
+    r.wr(address(LOCAL + map_name) + 4, sentinel)
+    r.wr(sentinel + 4, node if hit else 0)
+    r.cstring(name, "level")
+    r.wr(node + 16, data if in_level else name, resource if in_level else name + 5, 0, 0, resource)
+    if hit:
+        r.wr(resource, 5)
+
+    def read():
+        r.tracecall("read", r.text(r.rr(3)))
+        r.wr(r.rr(4), 64)
+        return data
+
+    def insert():
+        r.wr(r.rr(3), node)
+
+    r.at("TLT_LoadFileNormal__FPCcPii", read)
+    r.at("TLT_LoadFileFromLevelBigFile__FPCcPi", read)
+    r.at("DWI_alloc", lambda: resource)
+    r.at(CTOR, lambda: r.tracecall("create", r.rr(4), r.rr(5), r.rr(6)))
+    r.at("__builtin_delete", lambda: None)
+    r.at("memcmp", lambda: 0)
+    r.hooks[0x8029064C] = insert
+    r.hooks[0x80290BF4] = insert
+    # STLport's string construction and copy functions.
+    r.hooks[0x8027E2BC] = lambda: r.wr(r.rr(3), name, name + 5, name + 6)
+    r.hooks[0x8027E344] = lambda: r.wr(r.rr(3), name, name + 5, name + 6)
+    r.call("LoadFromFile__Q24EALA10EAGLLoaderPCcb", result, name, int(in_level))
+    return r.trace, r.rd(result), r.rd(resource)
 
 
 @unittest.skipUnless(ppc.Uc, "Requires Unicorn")
@@ -221,7 +315,7 @@ class LoaderResolution(unittest.TestCase):
                 self.assertEqual(symbols[13::16], bytes([0, 2, 3, 4, 5, 0, 0, 5, 5]))
 
     def test_construct(self):
-        folder = BASE / "compare_loading_EAGLLoaderCtor"
+        folder = ROOT / "build/reconstruction/units/eagl_loader_ctor"
         for directory, success, owns in [(True, True, False), (False, True, True),
                                          (False, False, True), (False, False, False)]:
             with self.subTest(directory=directory, success=success, owns=owns):
@@ -239,7 +333,32 @@ class LoaderResolution(unittest.TestCase):
 
     def test_memory_cache(self):
         folder = ROOT / "build/reconstruction/units/eagl_loading_eagl_loader_memory"
-        for cached in (True, False):
-            trace, result, refs, stored = self.compare(folder, load, cached)
+        for cached, separate in ((True, True), (True, False), (False, True), (False, False)):
+            trace, result, refs, stored = self.compare(folder, load, cached, separate)
             self.assertEqual((result, refs, stored), (0x10042000, 10 if cached else 1, 0x10042000))
             self.assertEqual([e[0] for e in trace], [] if cached else ["allocate", "create", "insert"])
+            if not cached:
+                self.assertEqual(trace[1][-2:], (0x100A0000 if separate else 0, 0x100B0000))
+
+    def test_file_cache(self):
+        for in_level, hit in ((True, True), (False, True), (True, False), (False, False)):
+            trace, result, refs = self.compare(UNITS / "eagl_loader_file", file_cache, in_level, hit)
+            self.assertEqual((result, refs), (0x10083000, 6 if hit else 1))
+            self.assertEqual(("read", "level") in trace, in_level or not hit)
+            self.assertEqual(("create", 0x10082000, 64, int(not in_level)) in trace, not hit)
+
+    def test_temporary_symbols(self):
+        for present, name in ((True, "shape_A001"), (False, "shape_A001"), (True, "missing")):
+            result = self.compare(UNITS / "eagl_loader_resolve_symbol", resolve_local, present, name)
+            self.assertEqual(result, (0x1200, 1) if present and name != "missing" else (0, 0))
+
+    def test_tar_dispatch(self):
+        for route in ("local", "pool", "loader", "missing", "other"):
+            trace, fallback = self.compare(UNITS / "eagl_loader_tar", tar, route)
+            if route == "other":
+                self.assertEqual(trace, [("other",)])
+                continue
+            lookup = [("local", "shape_A001"), ("pool", "shape_A001"), ("loader", "shape_A001")]
+            self.assertEqual(trace[:-4], lookup[:{"local": 1, "pool": 2}.get(route, 3)])
+            self.assertEqual(trace[-4:], [("create", fallback if route == "missing" else 0x10063000),
+                                         ("U", 1), ("V", 2), ("filter", 3)])

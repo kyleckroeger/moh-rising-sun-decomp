@@ -2,13 +2,13 @@
 #ifndef GAME_AI_TARGETING_H
 #define GAME_AI_TARGETING_H
 #include "AIMovement.h"
+#include "AIAim.h"
 #include "AISplinePath.h"
 // Original enum tag; numeric members are descriptive, not recovered names.
 enum AIFILTER_WEAPON_AIM_MODE {
     WeaponAimModeUnset = 0, WeaponAimMode1 = 1, WeaponAimMode2 = 2,
     WeaponAimMode6 = 6, WeaponAimMode8 = 8
 };
-class CAIObjectParameters;
 // Original enum tag; its members are unknown.
 #include "LocationTargetInfo.h"
 class ISceneNode;
@@ -54,17 +54,14 @@ public:
     float lastSeenTime;
     int lastSeenSet, visionVisible;
     unsigned char unknown3c[4];
-    CVector3 targetPosition; // +0x40; scene query output.
-    CVector3 unknownVector50;
-    unsigned char unknown60[0x10];
+    CAILaggedVector targetMotion; // +0x40, scene query and lagged position
+    unsigned char unknown68[8];
     CVector3 modifiedPosition;
-    CVector3 unknownVector80;
-    CVector3 unknownVector90;
-    unsigned char unknownA0[0x10];
-    CVector3 positionOffsetMin; // +0xb0; a random offset scaled from the parameters. The misspelled method names it.
-    CVector3 unknownVectorC0;
-    CVector3 unknownVectorD0;
-    unsigned char unknownE0[0x10];
+    CAILaggedVector aimOffset; // +0x80
+    unsigned char unknownA8[8];
+    CVector3 positionOffsetMin; // +0xb0, random aim offset
+    CAILaggedVector relativeMotion; // +0xc0
+    unsigned char unknownE8[8];
     int unknownF0;
     int alerted; // +0xf4; set to 1 by BIFunc_AISendFlag flag 1.
     float targetUpdateTime; // +0xf8; written after the script-target update.
@@ -197,7 +194,8 @@ class CAISnap {
 public:
     unsigned char unknown00[4];
     CSoldierObject *soldierObject; // +0x04
-    unsigned char unknown08[8];
+    CAIPhysics *physics; // +0x08
+    unsigned char unknown0c[4];
     CVector3 position; // +0x10
     float angle;       // +0x20
     int useAngle;      // +0x24
@@ -456,6 +454,7 @@ public:
     void operator delete(void *);
     void Init();
     void SetSoldierObject(CSoldierObject *);
+    int ChooseTarget(float);
     void PreUpdate();
     void UpdateFromGameObject(IMovingSceneNode *);
     void Update(float);

@@ -5,8 +5,7 @@
 #include "StringCRC.h"
 #include "SceneNode.h"
 
-#if defined(DECOMP_COMPARE)
-// Partial looping query shares this fragment's complete literal pool.
+// The looping query shares this fragment's complete literal pool.
 inline SoundEntryBank::~SoundEntryBank() {}
 
 void BIFunc_IsAliasSoundLooping(int **stack, void *) {
@@ -14,7 +13,8 @@ void BIFunc_IsAliasSoundLooping(int **stack, void *) {
     unsigned int sound = args[1];
     int looping = 0;
     if (sound && sound != GetStringCRC("none")) {
-        SoundEntryBank entry;
+        SoundEntryBank storage;
+        SoundEntryBank &entry = storage;
         g_SoundMan.GetSound(entry, sound);
         looping = entry.looping;
     }
@@ -22,7 +22,6 @@ void BIFunc_IsAliasSoundLooping(int **stack, void *) {
     **stack = looping;
 }
 
-#endif
 
 void BIFunc_PlayAliasSound(int **stack, void *object) {
     int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;

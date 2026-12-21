@@ -19,13 +19,13 @@ EClsnState CVolBox::TestCollision(const CVolCapsule &capsule,
   CollisionSub(offset, start, center);
   bool apart =
       boxcapsule_testaxis(CollisionDot(offset, axisX),
-                          CollisionDot(direction, axisX), halfSize[0],
+                          CollisionDot(direction, axisX), halfWidth,
                           radius) ||
       boxcapsule_testaxis(CollisionDot(offset, axisY),
-                          CollisionDot(direction, axisY), halfSize[1],
+                          CollisionDot(direction, axisY), halfDepth,
                           radius) ||
       boxcapsule_testaxis(CollisionDot(offset, axisZ),
-                          CollisionDot(direction, axisZ), halfSize[2], radius);
+                          CollisionDot(direction, axisZ), halfHeight, radius);
   float t, x, y, z;
   if (!apart) {
     capsule.line.GetProjection(center, projected, t);
@@ -35,9 +35,9 @@ EClsnState CVolBox::TestCollision(const CVolCapsule &capsule,
       float distance = sqrtf(squared);
       delta *= 1.0f / distance;
       CVector3 a, b, c;
-      CollisionScale(a, axisX, halfSize[0]);
-      CollisionScale(b, axisY, halfSize[1]);
-      CollisionScale(c, axisZ, halfSize[2]);
+      CollisionScale(a, axisX, halfWidth);
+      CollisionScale(b, axisY, halfDepth);
+      CollisionScale(c, axisZ, halfHeight);
       float extent = (float)fabs(CollisionDot(a, delta)) +
                      (float)fabs(CollisionDot(b, delta)) +
                      (float)fabs(CollisionDot(c, delta));

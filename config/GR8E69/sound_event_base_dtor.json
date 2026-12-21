@@ -1,0 +1,57 @@
+{
+  "id": "sound_event_base_dtor",
+  "source": "src/sound/sound_event_base_dtor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x802835e4",
+      "size": 52
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.15SoundAliasEvent",
+      "address": "0x802ead68",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.10SoundEvent",
+      "address": "0x802e4ce8",
+      "size": 64,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._10SoundEvent",
+      "address": "0x802835e4",
+      "size": 52,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_._15SoundAliasEvent": "0x80167b30",
+    "SendEvent__15SoundAliasEvent": "0x801679b0",
+    "UpdateEvent__10SoundEventUi": "0x80283618",
+    "EndEvent__10SoundEventUi": "0x80283620",
+    "SetEmitter__10SoundEventP12SoundEmitter": "0x80283628",
+    "SetListener__10SoundEventP8Listener": "0x80283630",
+    "__pure_virtual": "0x8026c80c",
+    "__builtin_delete": "0x801a8990"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

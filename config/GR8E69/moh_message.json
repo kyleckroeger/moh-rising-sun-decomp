@@ -1,0 +1,81 @@
+{
+  "id": "moh_message",
+  "source": "src/game/moh_message.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8005a0a8",
+      "size": 948
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80299368",
+      "size": 32
+    }
+  ],
+  "functions": [
+    {
+      "name": "TEMP_DisplayMessage__FPCcN30",
+      "address": "0x8005a0a8",
+      "size": 948,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_7CScreen.m_spScreen": "0x802c1b7c",
+    "_7CScreen.m_sWidth": "0x80452574",
+    "_7CScreen.m_sHeight": "0x80452578",
+    "Get__Q24EAGL6Device": "0x801db480",
+    "GetCurrentRenderContext__CQ24EAGL6Device": "0x801db43c",
+    "NewViewPort__Q24EAGL17RenderContextBase": "0x801dd494",
+    "EnableMotionBlur__Q24EAGL22RenderContextExtensionfb": "0x801dc370",
+    "_7CScreen.m_sVideoMode": "0x802c1b8c",
+    "BuildScale__Q24EAGL9Transformffff": "0x801e213c",
+    "SetViewMatrix__Q24EAGL8ViewPortRC7MATRIX4": "0x801e3c48",
+    "identitymatrix4": "0x802bf664",
+    "g_beginEndNestLevel": "0x802c1ba0",
+    "SetShape__Q24EAGL8ViewPortffffff": "0x801e28d4",
+    "SetOrthographicScreenSpace__Q24EAGL8ViewPortff": "0x801e3ce0",
+    "BeginView__Q24EAGL8ViewPort": "0x801e2de0",
+    "ClearViewPort__Q24EAGL8ViewPortQ24EAGL10ClearFlags": "0x801e33b0",
+    "__Q24EAGL12GeoPrimState": "0x801df114",
+    "Use__CQ24EAGL21GeoPrimStateExtension": "0x801dea70",
+    "C_MTXOrtho": "0x80252edc",
+    "GXSetProjection": "0x80248a00",
+    "GXSetCurrentMtx": "0x80248bd0",
+    "DrawMessage__FiiPCc": "0x80059068",
+    "ResetToDefault__Q24EAGL8TevStage": "0x801e11bc",
+    "_Q24EAGL21GeoPrimStateExtension.gVertexFormat": "0x802ce2dc",
+    "_Q24EAGL21GeoPrimStateExtension.gVertexDataType": "0x802ce2e0",
+    "_Q24EAGL21GeoPrimStateExtension.gStateInitialized": "0x802ce2c8",
+    "EndView__Q24EAGL8ViewPort": "0x801e3df8",
+    "WaitScreen__Fv": "0x8016c650",
+    "DeleteViewPort__Q24EAGL17RenderContextBasePQ24EAGL8ViewPort": "0x801dd4f4",
+    "SetFeedback__13CInputManagerUcUcUcff": "0x800d704c",
+    "Update__13CInputManagerf": "0x800d68fc",
+    "g_inputMgr": "0x803077c4",
+    "GetNumPorts__C14CDeviceManager": "0x800d66c0",
+    "SOUND_PauseAll__Fb": "0x80156660",
+    "_._Q24EAGL12GeoPrimState": "0x801df144"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Moh3.cpp",
+  "original_file_index": 384
+}

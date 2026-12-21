@@ -78,3 +78,12 @@ contacts, capacity failure, the partition cutoff and recursion, axis sorting
 with ties, weighted corrections and contradictory planes. The allocator and
 broad-phase pair production are stubbed. Original external callees can run
 in the isolated comparison. No full-game run is implied.
+
+### Actor dispatch
+
+The two-argument `AddConstraints` selects the collision side using the
+flip flag. Soldier and player contacts append an actor and the two-bit
+contact field to the vector at `+0x34` before forwarding to the second
+constraint group. A full actor vector returns false. Other contacts go to
+the first group. The isolated routing and capacity fixture in
+`tests/test_respawn_and_drawing.py` stubs the separate vector overload.

@@ -1,0 +1,61 @@
+{
+  "id": "audio_restart",
+  "source": "src/sound/SoundRestart.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80156594",
+      "size": 180
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a9adc",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "SoundQuickRestart__Fv",
+      "address": "0x80156594",
+      "size": 180,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "MUSIC_Stop__Fv": "0x80158f9c",
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "g_hAmbientTrack": "0x802c4d9c",
+    "MUSIC_Start__Fiii": "0x80158f10",
+    "GetStringCRC__FPCc": "0x801acb98",
+    "AmbientTrack_Select__Fi": "0x80156e80",
+    "InitStaticData__14Moh3SoundEvent": "0x80160078",
+    "SNDstopall": "0x80220abc",
+    "g_SoundMan": "0x80330c60",
+    "Shutdown__13SoundSchedule": "0x80159f84",
+    "PurgeStreams__9cSoundMan": "0x8015d7f8",
+    "Init__13SoundSchedule": "0x801596d4",
+    "MusicPaused": "0x802c4d90",
+    "MUSIC_Pause__Fb": "0x80158fdc"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "sound.cpp",
+  "original_file_index": 1378,
+  "local_externals": [
+    "g_hAmbientTrack"
+  ],
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ]
+}

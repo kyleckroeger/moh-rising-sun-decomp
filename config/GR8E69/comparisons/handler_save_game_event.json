@@ -1,0 +1,69 @@
+{
+  "id": "compare_handler_save_game_event",
+  "source": "src/frontend/handler_save_game_event.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8018882c",
+      "size": 1104
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b0e7c",
+      "size": 216
+    }
+  ],
+  "functions": [
+    {
+      "name": "HandleSaveGameEvent__14PackageHandlerUiP8FEObject",
+      "address": "0x8018882c",
+      "size": 1104,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_GameSettings": "0x802f80c8",
+    "g_bCoopMultiplayer": "0x802c1b2c",
+    "g_Shell": "0x802f4420",
+    "g_GameFlow": "0x802f9ce0",
+    "g_PauseScreen": "0x802f8040",
+    "g_hMemoryCard": "0x802f9884",
+    "uSHOW.3609": "0x803e835c",
+    "_.tmp_21.3610": "0x803e8360",
+    "uSHOW.3611": "0x803e8364",
+    "_.tmp_22.3612": "0x803e8368",
+    "FEHashUpper__FPCc": "0x800499a4",
+    "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8",
+    "IsCoopOnTop__12ShellManagerUc": "0x80182600",
+    "CalculateCumulativeStats__13CGameSettings": "0x8016ee10",
+    "GetProfile__13CGameSettingsUi": "0x801719cc",
+    "GetDevice__C11CMemoryCardUi": "0x801a3ce0",
+    "Save__11CMemoryCardR14SPlayerProfile": "0x801a3424",
+    "QueueMessage__14PackageHandlerUi": "0x80189044",
+    "QueuePackageSwitch__7FEnginePCcP9FEPackage": "0x8004eebc",
+    "RestoreSlotBackup__13CGameSettings": "0x801703b4",
+    "InvalidateSlotBackup__13CGameSettings": "0x8016d758",
+    "GetProfilesCRCValue__13CGameSettings": "0x8017180c",
+    "SetNextMissionAndLevel__13CGameSettingsUiUii": "0x8016d8d4",
+    "RememberProfileDevices__13CGameSettings": "0x8017045c",
+    "RestoreProfileDevices__13CGameSettings": "0x80170490"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "packageHandler.cpp",
+  "original_file_index": 1605,
+  "local_externals": [
+    "uSHOW.3609",
+    "_.tmp_21.3610",
+    "uSHOW.3611",
+    "_.tmp_22.3612"
+  ],
+  "profile_from": "handler_package_sound.json",
+  "evidence": "docs/research/frontend-mp-options.md",
+  "comparison_functions": [
+    "HandleSaveGameEvent__14PackageHandlerUiP8FEObject"
+  ],
+  "context_units": []
+}

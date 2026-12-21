@@ -1,0 +1,39 @@
+{
+  "id": "compare_ai_BotCoverVisibility",
+  "source": "src/ai/BotCoverVisibility.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8009e3ec",
+      "size": 376
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029e1c8",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "CoverPointHasVisibility__10CBotObjectRC8CVector3",
+      "address": "0x8009e3ec",
+      "size": 376,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "IsPointVisible__10CBotObjectP8CVector3T1": "0x8009e3b4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Bot_Object.cpp",
+  "original_file_index": 735,
+  "comparison_functions": [
+    "CoverPointHasVisibility__10CBotObjectRC8CVector3"
+  ],
+  "context_units": [],
+  "profile_from": "ai_BotFrame.json",
+  "evidence": "docs/Behaviors.md#bot-state-dispatch-and-objectives"
+}

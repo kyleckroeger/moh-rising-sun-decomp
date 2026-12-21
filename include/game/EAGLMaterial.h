@@ -12,11 +12,28 @@
 #include <dolphin/os/OSCache.h>
 namespace EAGL {
 class GeoPrim;
+class DeviceExtension {
+public:
+    Device *owner;
+    DeviceExtension(Device *);
+    ~DeviceExtension();
+};
+
 class Device {
 public:
-    unsigned int unknown_0;
+    DeviceExtension extension;
     EAGLInternal::DevicePrivate privateData; // +4
+    void RemoveRenderContext(RenderContextBase *);
+    static void operator delete(void *p, unsigned int size) { EAGLInternal::EAGLFree(p, size); }
+    Device();
+    ~Device();
+    int Init();
+    RenderContext *NewRenderContext();
+    void *operator new(unsigned int n) { return EAGLInternal::EAGLMalloc(n, 0); }
     static Device* Get();
+    static void SetNewOverride(void *(*)(unsigned int, const char *));
+    static void SetDeleteOverride(void (*)(void *, unsigned int));
+    void DeleteRenderContext(RenderContext *);
     RenderContext* GetCurrentRenderContext() const;
     RenderContextBase* GetCurrentContext() const;
 };
@@ -48,6 +65,7 @@ static inline GXColor WhiteColour() {
     return c;
 }
 namespace EAGLInternal {
+extern EAGL::RenderMethod *gpRenderMethodList;
 struct ParameterSlot {
     unsigned int unknown;
     void* value;

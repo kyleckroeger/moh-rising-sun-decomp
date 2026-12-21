@@ -1,0 +1,57 @@
+{
+  "id": "mainloop_cameras",
+  "source": "src/game/mainloop_cameras.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8016a970",
+      "size": 1384
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802abe30",
+      "size": 16
+    }
+  ],
+  "functions": [
+    {
+      "name": "UpdateCameras__Ff",
+      "address": "0x8016a970",
+      "size": 1384,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_NumPlayers": "0x802c1b3c",
+    "_7CCamera.ASPECT_4x3": "0x802a764c",
+    "g_mpViewports": "0x803e7230",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "g_scene": "0x803e6d90",
+    "GetPlayer__C6CScenei": "0x8014ac08",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "g_bCoopFullscreen": "0x802c5270",
+    "SetPerspective__7CCameraff": "0x8012c4dc",
+    "g_GameSettings": "0x802f80c8",
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "_7CScreen.m_sWidth": "0x80452574",
+    "_7CScreen.m_sHeight": "0x80452578"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "mainloop.cpp",
+  "original_file_index": 1467
+}

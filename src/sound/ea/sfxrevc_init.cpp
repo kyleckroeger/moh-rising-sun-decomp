@@ -2,35 +2,15 @@
 // GR8E69 evidence and provenance in docs/research/frontline-mixer.md.
 // Rising Sun reads per-output module and connection lists from a 56-byte
 // header, independently of the fixed reverb entries used by Frontline.
-struct MIXFXHEADERVIEW {
-    char pad00[8];
-    int filters[6];
-    int connections[6];
-};
-
-struct MIXREVERBVIEW {
-    char pad00[5];
-    unsigned char outputs;
-    char pad06[9];
-    unsigned char reverbflag;
-    void (*reverb)(int);
-};
+#include "SoundReverb.h"
 
 extern "C" {
-extern MIXREVERBVIEW sndmix;
 void SNDI_memcpy(void*, const void*, int);
 void MIX_restorereverb();
 void SNDMIXI_modlapifxadd(int);
 }
-extern MIXFXHEADERVIEW filehead;
 extern int SNDMIXfxv2inited;
-extern int validstructoutputs;
 extern int lastoutputchannels;
-extern int filtermodsizetable[10];
-extern void* modlist;
-extern void* conlist;
-int SNDI_getb(void*, int);
-void SNDMIXI_initfx(int, void*);
 
 extern "C" void MIX_initreverb(int rate, void *data) {
     unsigned char *p = (unsigned char*)data + sizeof(MIXFXHEADERVIEW);

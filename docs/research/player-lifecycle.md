@@ -10,6 +10,11 @@ and object offsets come from the GameCube target.
 
 ## Native measurements
 
+The table records the initial measurements. The player constructor now
+shares [the camera initializer](../Camera.md#embedded-camera-initialization)
+with the EAGL screen comparison. It compiles to 1,924 bytes with 1,643
+differing bytes and remains outside the linked image.
+
 The five exact functions below contribute 1,788 linked code bytes.
 [Target detection](player-detect-targets.md) contributes another 2,296.
 The six partials use `DECOMP_COMPARE` with their complete native data.

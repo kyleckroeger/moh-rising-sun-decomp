@@ -1,0 +1,43 @@
+{
+  "id": "eagl_anim_stateless_q_init",
+  "source": "src/eagl_anim/StatelessQInit.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801febc0",
+      "size": 144
+    }
+  ],
+  "functions": [
+    {
+      "name": "InitAnimMemoryMap__Q28EAGLAnim10StatelessQPQ28EAGLAnim13AnimMemoryMap",
+      "address": "0x801febc0",
+      "size": 144,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__Q28EAGLAnim12FnStatelessQ": "0x802046e4",
+    "_._Q28EAGLAnim12FnStatelessQ": "0x80204730",
+    "__Q28EAGLAnim13FnStatelessF3": "0x802057a8",
+    "_._Q28EAGLAnim13FnStatelessF3": "0x802057ec"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "StatelessQ.cpp",
+  "original_file_index": 2747
+}

@@ -1,0 +1,111 @@
+{
+  "id": "handler_favorites_events",
+  "source": "src/frontend/handler_favorites_events.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8019c6f4",
+      "size": 1968
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b5a14",
+      "size": 120
+    },
+    {
+      "name": ".rodata.editLabel",
+      "address": "0x802b59f0",
+      "size": 20,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.addLabel",
+      "address": "0x802b5a04",
+      "size": 16,
+      "target_name": ".rodata",
+      "shared_from": "handler_onlinefavorites_buttons"
+    },
+    {
+      "name": ".rodata.removeLabel",
+      "address": "0x802b59dc",
+      "size": 20,
+      "target_name": ".rodata",
+      "shared_from": "handler_onlinefavorites_buttons"
+    }
+  ],
+  "functions": [
+    {
+      "name": "HandleEvent__22HandlerOnlineFavoritesUiP8FEObjectUl",
+      "address": "0x8019c6f4",
+      "size": 1968,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "FEHashUpper__FPCc": "0x800499a4",
+    "__builtin_new": "0x801a8910",
+    "__7ListBoxP7FEngine": "0x80186078",
+    "Clear__7ListBox": "0x80186494",
+    "GetProfile__13CGameSettingsUi": "0x801719cc",
+    "strlen": "0x80266b70",
+    "GetRowByIndex__7ListBoxl": "0x80186bb0",
+    "__builtin_vec_new": "0x801a8950",
+    "AddRow__7ListBoxPQ27ListBox3Row": "0x80186718",
+    "strncpy": "0x80266dd4",
+    "GetNumRows__7ListBox": "0x80186c6c",
+    "ToggleAddButton__22HandlerOnlineFavoritesbT1": "0x8019d06c",
+    "ToggleButton__22HandlerOnlineFavoritesUlb": "0x8019d1c0",
+    "GetNumScreenRows__7ListBox": "0x80186c80",
+    "UpdateFavListBox__22HandlerOnlineFavorites": "0x8019cea4",
+    "ScrollDown__7ListBox": "0x801865a0",
+    "ScrollUp__7ListBox": "0x80186540",
+    "GetSelectedRow__7ListBox": "0x80186658",
+    "RemoveDuplicates__22HandlerOnlineFavorites": "0x8019cf70",
+    "SetSelectedRowById__7ListBoxl": "0x801866bc",
+    "SetKeyboardString__12ShellManagerPCc": "0x80182870",
+    "RemoveRow__7ListBoxPQ27ListBox3Row": "0x801869f8",
+    "_._Q27ListBox3Row": "0x80186fb0",
+    "SetButton__22HandlerOnlineFavoritesUl": "0x8019d244",
+    "SetFavorite__22HandlerOnlineFavoritesPCc": "0x8019ced0",
+    "g_GameSettings": "0x802f80c8",
+    "g_Shell": "0x802f4420",
+    "s_xsNull": "0x802c5d18",
+    "sREMOVEBUTTON.3324": "0x803e89e8",
+    "_.tmp_0.3325": "0x803e89ec",
+    "sEDITBUTTON.3326": "0x803e89f0",
+    "_.tmp_1.3327": "0x803e89f4",
+    "sADDBUTTON.3328": "0x803e89f8",
+    "_.tmp_2.3329": "0x803e89fc"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "handlerOnlineFavorites.cpp",
+  "original_file_index": 2037,
+  "evidence": "docs/research/frontend-online-menus.md",
+  "local_externals": [
+    "s_xsNull",
+    "sREMOVEBUTTON.3324",
+    "_.tmp_0.3325",
+    "sEDITBUTTON.3326",
+    "_.tmp_1.3327",
+    "sADDBUTTON.3328",
+    "_.tmp_2.3329"
+  ]
+}

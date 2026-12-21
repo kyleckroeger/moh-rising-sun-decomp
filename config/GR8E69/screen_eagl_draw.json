@@ -1,0 +1,61 @@
+{
+  "id": "screen_eagl_draw",
+  "source": "src/game/screen_eagl_draw.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8005ca68",
+      "size": 424
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80299720",
+      "size": 48
+    }
+  ],
+  "functions": [
+    {
+      "name": "NewDrawContext__C11CScreenEAGLRC7CCameraRC9CViewport",
+      "address": "0x8005ca68",
+      "size": 320,
+      "binding": 1
+    },
+    {
+      "name": "DeleteDrawContext__C11CScreenEAGLP12CDrawContext",
+      "address": "0x8005cba8",
+      "size": 104,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "NewViewPort__Q24EAGL17RenderContextBase": "0x801dd494",
+    "SetBackgroundColour__Q24EAGL8ViewPortGQ24EAGL6Colour": "0x801e4158",
+    "SetGuardBandScale__Q24EAGL8ViewPortf": "0x801e3e4c",
+    "SetEnableModelSphereCull__Q24EAGL8ViewPorti": "0x801e40ec",
+    "SetShape__Q24EAGL8ViewPortffffff": "0x801e28d4",
+    "DWI_alloc": "0x801a8670",
+    "GetDepthBufferMax__C7CScreen": "0x8005bb5c",
+    "__16CDrawContextEAGLRC7CCameraRC9CViewportRC7CScreenPQ24EAGL8ViewPortf": "0x8012eedc",
+    "DeleteViewPort__Q24EAGL17RenderContextBasePQ24EAGL8ViewPort": "0x801dd4f4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Screen.cpp",
+  "original_file_index": 396
+}

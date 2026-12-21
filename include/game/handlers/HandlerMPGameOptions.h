@@ -4,7 +4,10 @@ class HandlerMPGameOptions : public PackageHandler {
   public:
     int Init(const char *);
     int HandleEvent(unsigned int, FEObject *, unsigned long);
-    static void BalanceTeam();
+    void BalanceTeam();
     static int mBalanceOnce;
-    unsigned char unknown_50[92 - 0x50];
+    void SetOptionsProperties();
+    int mapIndex; // +0x50
+    FEStringObject *killLimit; // +0x54
+    FEStringObject *timeLimit; // +0x58
 };

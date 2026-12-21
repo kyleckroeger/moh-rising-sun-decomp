@@ -10,6 +10,7 @@ struct RawStateChan : AnimMemoryMap {
     unsigned char mNumFields, mKeySize;
     unsigned short mDecodeData[0];
 
+    unsigned char *GetKeys();
     void GetDecodeData(int index, unsigned char &bits, unsigned char &bytes,
                        unsigned char &offset) const {
         unsigned short field = mDecodeData[index];
@@ -20,6 +21,7 @@ struct RawStateChan : AnimMemoryMap {
 };
 class FnRawStateChan : public FnAnimMemoryMap {
   public:
+    FnRawStateChan();
 #include "AnimAllocation.h"
     virtual ~FnRawStateChan() {}
     virtual bool GetLength(float &length) const {

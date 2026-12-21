@@ -18,7 +18,7 @@ class CProjector : public IMovingSceneNode {
     CMatrix *attachMatrix;   // +560
     float radius;            // +564
     float frustumParams[4];  // +568
-    unsigned char unknown_24c[4];
+    float shadowAlpha;       // +584, written by CCharacterShadow::Draw.
     int type;                // +588
     int enabled250;          // +592: the constructor sets it, InitProjector clears it. Name inferred.
     unsigned char unknown_254[608 - 596];

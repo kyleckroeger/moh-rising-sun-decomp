@@ -1,0 +1,63 @@
+{
+  "id": "bullets_ImpactDamage",
+  "source": "src/bullets/ImpactDamage.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80154f6c",
+      "size": 1828
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a9974",
+      "size": 20
+    }
+  ],
+  "functions": [
+    {
+      "name": "DamageClosestObject__7CImpact",
+      "address": "0x80154f6c",
+      "size": 1828,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "BSEventGetEventMemoryBlock__FUi": "0x8011dba8",
+    "IsInvincible__C13CPlayerObject": "0x800ba068",
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "g_bTeamDM": "0x802c1b34",
+    "g_GameSettings": "0x802f80c8",
+    "g_bCoopMultiplayer": "0x802c1b2c",
+    "AddHitDirection__15CHeadsUpDisplayUi": "0x80177cf0",
+    "g_inputMgr": "0x803077c4",
+    "SetFeedback__13CInputManagerUcUcUcff": "0x800d704c",
+    "_vt.10SoundEvent": "0x802e4ce8",
+    "_vt.14Moh3SoundEvent": "0x802ead28",
+    "_vt.20ProjImpactSoundEvent": "0x802eac28",
+    "GetCurrentWeaponType__C14CSoldierObject": "0x800c2f38",
+    "GetCurrentWeapon__C14CSoldierObject": "0x800c2f6c",
+    "g_scene": "0x803e6d90",
+    "GetPlayer__C6CScenei": "0x8014ac08",
+    "GetAzimuth__FRC8CVector3PC13CPlayerObject": "0x80157054",
+    "SendEvent__20ProjImpactSoundEvent": "0x80162d40",
+    "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "impact.cpp",
+  "original_file_index": 1376
+}

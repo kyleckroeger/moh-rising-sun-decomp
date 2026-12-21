@@ -68,7 +68,7 @@ class MatrixBlendOperator : public Operation::Operator {
     OwnedSerializedString columnName;   // +0x0c
     int weightCount;               // +0x14
     struct Weight {
-        float a, b, c;
+        int a, b, c; // Indices into the subtask array, used as a triangle by MatrixBlend::EvalPose.
     } weights[1];                  // +0x18; allocated by size_of for the real count.
 };
 class LinearBlendOperator : public Operation::Operator {

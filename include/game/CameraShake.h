@@ -59,6 +59,7 @@ class CSprite {
     int field_20; // Cleared by BIFunc_UseBinoculars.
 };
 // Method-only view of the multiplayer player body (CPlayerObject +0x1144).
+namespace EAGLAnim { class Skeleton; }
 namespace EALA {
 class Task;
 namespace Character {
@@ -69,6 +70,7 @@ class Skeleton {
 };
 class AimModifier {
   public:
+    void Init(const EAGLAnim::Skeleton *, float, float, int, int, int);
     void SetEnabled(bool);
 };
 }
@@ -133,6 +135,8 @@ class CAnimatedPlayer {
     float flocoHeading; // +0x1614; the heading PostUpdate turns toward the player's.
     float flocoRate;    // +0x1618
     int flocoCount;     // +0x161c
+    CMatrix field_1620; // Initialized to slot zero.
+    void Init();
     void BeginUpdate(float);
     void AttemptUpdate(float);
     void PostUpdate(float);
@@ -146,6 +150,9 @@ class CAnimatedPlayer {
     void SetPlayer(CPlayerObject *);
     void SetFlocoParams(float, int);
     void GetFlocoParams(float &, int &);
+    void CleanUp();
+    float GetValue(const char *);
+    void GetAimTarget(CVector3 &) const;
     int GetWeaponSlot(CWeapon *);
     void EnableAimModifier(bool);
     int LineAlmostCollided(CBullet *) const;
@@ -167,7 +174,9 @@ class CPlayerWeaponObject {
   public:
     unsigned char unknown_0[0x38];
     WeaponAnimOwner animOwner; // +0x38; the animated-object subobject whose slot 2 returns the skeleton.
-    unsigned char unknown_3c[0xc8 - 0x3c];
+    unsigned char unknown_3c[0xbc - 0x3c];
+    CMatrix *jointMatrices;   // +0xbc
+    unsigned char unknown_c0[0xc8 - 0xc0];
     int field_c8;      // +0xc8; the draw command's sort word.
     unsigned char unknown_cc[0xd0 - 0xcc];
     CMatrix transform; // +0xd0; bound while the weapon draws. Layout observed.
@@ -181,14 +190,15 @@ class CPlayerWeaponObject {
     CSprite *aimOverlay;   // +0x2f0
     CSprite *crosshair;    // +0x2f4
     void *muzzleFlash;     // +0x2f8
-    unsigned char unknown_2fc[0x340 - 0x2fc];
+    unsigned char unknown_2fc[4];
+    CMatrix muzzleMatrix; // +0x300
     CVector3 field_340, field_350, field_360;
     CVector3 field_370; // +0x370; cleared by Init.
     float field_380, field_384, field_388;
     float recoilYaw;   // +0x38c; added to the player's by FireMyWeapon.
     float recoilPitch; // +0x390
     float field_394, field_398;
-    unsigned char unknown_39c[4];
+    float field_39c;    // Muzzle roll in radians.
     int field_3a0, field_3a4;
     int muzzleJoint;   // +0x3a8; the "jo_fire" joint found by GetBulletEmitterMatrix.
     int field_3ac;
@@ -530,7 +540,9 @@ class CPlayerObject {
     CHeadsUpDisplay hud;     // +0x1410
     unsigned char unknown_1be0[0x1c28 - 0x1410 - sizeof(CHeadsUpDisplay)];
     int letterbox;           // +0x1c28; set by BIFunc_DisplayLetterbox.
-    unsigned char unknown_1c2c[0x1c72 - 0x1c2c];
+    unsigned char unknown_1c2c[0x1c54 - 0x1c2c];
+    float remainingTime;        // +0x1c54, scaled multiplayer time in Gameloop_Update
+    unsigned char unknown_1c58[0x1c72 - 0x1c58];
     char name[0x1c80 - 0x1c72]; // +0x1c72; returned by GetName.
     union {
         int teamWord;        // +0x1c80; written whole by InitMultiplayer.

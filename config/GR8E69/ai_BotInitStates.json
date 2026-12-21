@@ -1,0 +1,63 @@
+{
+  "id": "ai_BotInitStates",
+  "source": "src/ai/BotInitStates.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80092a5c",
+      "size": 552
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029d7a0",
+      "size": 152
+    }
+  ],
+  "functions": [
+    {
+      "name": "InitStates__10CBotObject",
+      "address": "0x80092a5c",
+      "size": 552,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "BS_Dead__10CBotObject": "0x80093208",
+    "BS_Goto__10CBotObject": "0x800932f0",
+    "BS_Combat__10CBotObject": "0x8009376c",
+    "BS_Retreat__10CBotObject": "0x80094264",
+    "BS_Chase__10CBotObject": "0x800945e0",
+    "BS_UseMMG__10CBotObject": "0x800947cc",
+    "BS_Camp__10CBotObject": "0x8009521c",
+    "BS_Recover__10CBotObject": "0x800954c4",
+    "BS_Enter_Dead__10CBotObject": "0x80093188",
+    "BS_Enter_Goto__10CBotObject": "0x800932b0",
+    "BS_Enter_Combat__10CBotObject": "0x8009370c",
+    "BS_Enter_Chase__10CBotObject": "0x80094568",
+    "BS_Enter_Retreat__10CBotObject": "0x800941c4",
+    "BS_Enter_UseMMG__10CBotObject": "0x80094618",
+    "BS_Enter_Camp__10CBotObject": "0x80095188",
+    "BS_Enter_Recover__10CBotObject": "0x800953d4",
+    "BS_Exit_UseMMG__10CBotObject": "0x80094744",
+    "BS_Exit_Camp__10CBotObject": "0x80095210",
+    "ChangeState__10CBotObject9eBotStatePc": "0x80092c84"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "BotState.cpp",
+  "original_file_index": 695
+}

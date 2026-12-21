@@ -1,0 +1,54 @@
+{
+  "id": "ai_BotEdgeSetup",
+  "source": "src/ai/BotEdgeSetup.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800a08e0",
+      "size": 756
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029e5f0",
+      "size": 12
+    },
+    {
+      "name": ".data",
+      "address": "0x802c2590",
+      "size": 16
+    }
+  ],
+  "functions": [
+    {
+      "name": "SetupAreaEdge__FP13CAreaPathNodeii",
+      "address": "0x800a08e0",
+      "size": 756,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GetAreaEdge__Fi": "0x8009f464",
+    "FindAdjacentEdge__FiiR8CVector3T2": "0x8009f750",
+    "g_pAreaVertices": "0x802c3470",
+    "sqrtf": "0x80270538",
+    "CheckVisionLineToEnvironment__15CAIFilterGlobalRC8CVector3T1P10ISceneNodeT3": "0x800d88a4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "BotArea.cpp",
+  "original_file_index": 797
+}

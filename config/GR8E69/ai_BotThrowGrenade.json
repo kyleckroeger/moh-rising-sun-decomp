@@ -1,0 +1,59 @@
+{
+  "id": "ai_BotThrowGrenade",
+  "source": "src/ai/BotThrowGrenade.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8009afac",
+      "size": 744
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029defc",
+      "size": 36
+    },
+    {
+      "name": ".data",
+      "address": "0x802c2480",
+      "size": 16
+    }
+  ],
+  "functions": [
+    {
+      "name": "ThrowGrenade__10CBotObjectRC8CVector3",
+      "address": "0x8009afac",
+      "size": 744,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "TestGrenadeShot__12CAITargetingf": "0x800ee018",
+    "DistanceSquaredXY__C8CVector3RC8CVector3": "0x8007be08",
+    "TeammateInLOF__10CBotObjectb": "0x8009ed2c",
+    "sqrtf": "0x80270538",
+    "MathFunRandomReal__Fff": "0x80133a54",
+    "GetGrenade__10CBotObject": "0x80099ba4",
+    "GetClock__10CBotObject": "0x800991dc",
+    "GetCurrentWeapon__C14CSoldierObject": "0x800c2f6c",
+    "Shoot__7CWeapon16EWeaponShootTypeff": "0x8014ba20",
+    "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Bot_Object.cpp",
+  "original_file_index": 735
+}

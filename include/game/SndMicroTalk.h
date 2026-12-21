@@ -15,8 +15,14 @@ struct UTALKSTATE_CODA {
     float table[64];
     float a[12];
     float b[12];
-    float c[324];
-    float samples[432];
+    // The four subframes can reuse samples already generated in this frame.
+    union {
+        struct {
+            float c[324];
+            float samples[432];
+        };
+        float history[324 + 432];
+    };
 };
 
 struct MTFSTATE {

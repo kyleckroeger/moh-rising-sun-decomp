@@ -42,6 +42,7 @@ class CMCDevice {
     int IsAvailable() const;
     int WasJustInserted() const;
     int WasJustRemoved() const;
+    static void Init(Realmc::Interface *);
     static int GetCount();
     static CMCDevice *GetDevice(unsigned int);
     const char *GetStatusText() const;

@@ -13,3 +13,15 @@ The comparison builds 5,280 bytes against 5,264 original bytes with the shared P
 - Material bindings use the model group name and material index. The vector receives a null pointer if the variable is absent or cannot be modified.
 
 [PowerPC checks](../../tests/test_static_mesh_init.py) compare call traces, stored pointers and selected object bytes against the original. They cover skipped blocks, two nodes, rounded buffer sizes, an existing map entry, texture registration, loader ownership and writable, read-only and missing variables. The fixtures use already resolved pointers and stub the stream, allocations, loader and rendering services. They do not exercise first insertion into the shape map or file loading in game.
+
+## Shape map and texture registration
+
+The AI-assisted follow-up matches `InitAnimatedTexturesOnly`, registration
+and unregistration at `0x8019e868..0x8019eb0b` plus `InitClass` at
+`0x8019ef90`. The map at `0x803e8a20` associates a mesh pointer with a
+vector of animated shapes. A missed lookup leaves the old pointer intact.
+Both class setup and unregistration clear the map. The paired file scans
+use the same extension search and four-character name after the six-byte
+symbol prefix. The loader registers missing entries and unregisters present
+ones. The shared 36-byte string pool starts at `0x802b5da0`. Registration
+is covered by `tests/test_level_setup.py`.

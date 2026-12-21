@@ -17,9 +17,9 @@ EClsnState CVolBox::TestCollision(const CPlane &plane, CCollision &collision, bo
     CVector3 a;
     CVector3 b;
     CVector3 c;
-    CollisionScale(a, axisX, halfSize[0]);
-    CollisionScale(b, axisY, halfSize[1]);
-    CollisionScale(c, axisZ, halfSize[2]);
+    CollisionScale(a, axisX, halfWidth);
+    CollisionScale(b, axisY, halfDepth);
+    CollisionScale(c, axisZ, halfHeight);
     CVector3 point;
     CVector3 corner = center;
     corner -= a;

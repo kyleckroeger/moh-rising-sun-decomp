@@ -1,0 +1,48 @@
+{
+  "id": "gba_open",
+  "source": "src/game/gba_open.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80057e08",
+      "size": 776
+    }
+  ],
+  "functions": [
+    {
+      "name": "OpenCallback__FP14GbaThreadParamPv",
+      "address": "0x80057e08",
+      "size": 776,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GbaContext": "0x802ef0e4",
+    "GbaThreadInitGbaContext__FP14GbaThreadParami": "0x800573cc",
+    "SESSION_ID": "0x802f3fdc",
+    "OSSendMessage": "0x8025807c",
+    "memcmp": "0x80266558",
+    "GBAGetStatus": "0x8023fa04",
+    "OSGetTick": "0x8025af94",
+    "GBAWrite": "0x80240cc8",
+    "GBARead": "0x80240b70"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "GBA.cpp",
+  "original_file_index": 365
+}

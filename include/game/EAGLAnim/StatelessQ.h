@@ -8,6 +8,7 @@
 namespace EAGLAnim {
 class FnStatelessF3;
 struct StatelessQ : public AnimMemoryMap {
+    static void InitAnimMemoryMap(AnimMemoryMap *);
     AttributeBlock *mAttributeBlock;
     unsigned short *mTimes;
     unsigned char *mBoneIdxs;

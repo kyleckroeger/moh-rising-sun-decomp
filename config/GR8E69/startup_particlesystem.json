@@ -1,0 +1,63 @@
+{
+  "id": "startup_particlesystem",
+  "source": "src/startup/startup_particlesystem.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8006415c",
+      "size": 436
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80299d44",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x8006415c",
+      "size": 436,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "eagl_draw_tex": "0x802fada0",
+    "__Q24EAGL12DrawTextured": "0x801e6de0",
+    "g_particleSystemList": "0x802fae7c",
+    "g_EAGL_ParticleModelInit": "0x802fae90",
+    "__Q24EAGL12DynamicModel": "0x801da5a0",
+    "g_EAGL_ParticleModelDraw": "0x802faee8",
+    "g_EAGL_ParticleModelDrawRot": "0x802faf40",
+    "g_EAGL_ParticleModelDrawFog": "0x802faf98",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "g_ComputationIndex": "0x802fb100",
+    "g_PartSystemInitData": "0x802faff0",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "_15CParticleSystem.m_PVerts": "0x802fb110",
+    "memset": "0x80266778"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "particlesystem.cpp",
+  "original_file_index": 426,
+  "local_externals": [
+    "eagl_draw_tex"
+  ]
+}

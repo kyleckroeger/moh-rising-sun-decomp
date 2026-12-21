@@ -10,7 +10,7 @@ struct TLTResourceEntry {
     int unknown00;
     int count;  // +0x04: value records, for a table of names.
     int values[0]; // +0x08: `count` records; extent is not established here.
-    int value;
+    union { int value; float scalar; };
 };
 
 // A level-contents entry: 12 bytes, a type and a table of value records.

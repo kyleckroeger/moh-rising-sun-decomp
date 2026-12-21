@@ -1,0 +1,47 @@
+{
+  "id": "eagl_gouraud_begin",
+  "source": "src/eagl/eagl_gouraud_begin.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801e67a4",
+      "size": 436
+    }
+  ],
+  "functions": [
+    {
+      "name": "Begin__Q24EAGL11DrawGouraudQ24EAGL13PrimitiveType",
+      "address": "0x801e67a4",
+      "size": 436,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "gpDisplayList": "0x802d2df8",
+    "gDisplayListSize": "0x802d2dfc",
+    "SetUpGeoPrim__Q24EAGL9DrawArrayi": "0x801e604c",
+    "Draw__Q24EAGL12DynamicModel": "0x801da784",
+    "SetPrimitiveType__Q24EAGL12GeoPrimStateQ24EAGL13PrimitiveType": "0x801df198",
+    "WaitForDrawsToComplete__Q24EAGL22RenderContextExtension": "0x801dcc5c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "singledraw.cpp",
+  "original_file_index": 2668,
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "compiler_version": "3.8.1"
+}

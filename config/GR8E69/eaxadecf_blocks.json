@@ -1,0 +1,45 @@
+{
+  "id": "eaxadecf_blocks",
+  "source": "src/sound/ea/eaxadecf_blocks.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8022a6f4",
+      "size": 336
+    }
+  ],
+  "functions": [
+    {
+      "name": "decodexac__3SndPQ23Snd10MXAPACKETF",
+      "address": "0x8022a6f4",
+      "size": 336,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "process_raw_block__3SndPQ23Snd10MXAPACKETF": "0x8022a600",
+    "_3Snd.xafilterf": "0x802d65f8",
+    "_3Snd.xatablef": "0x802d6618"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "eaxadecf.cpp",
+  "original_file_index": 3290
+}

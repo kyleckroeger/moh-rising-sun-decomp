@@ -4,19 +4,20 @@ The lead for this work came from [kyleckroeger’s offer of PS2 research in issu
 
 ## Accepted scope
 
-The `src/particles/` fragments reconstruct 68 functions and 3,688 executable bytes: recipe getters, seed and state access, seed advance, the system pool, placement operators, scene-node overrides, destruction and stop paths, transform wrappers, particle-clock access, procedural-definition validity, emission setters, lifetime handling, position/velocity bound setters, and cached vector/axis access. Their exact original names and ranges live in `config/GR8E69/particle_*.json` and `mesh_particle_placement.json`. The original misspelling `GetEmmisionRate` / `GetEmmisionDelay` is retained.
+The initial `src/particles/` fragments cover recipe getters, seed and state access, seed advance, the system pool, placement operators, scene-node overrides, destruction and stop paths, transform wrappers, particle-clock access, procedural-definition validity, emission setters, lifetime handling, position/velocity bound setters, and cached vector/axis access. Their exact original names and ranges live in `config/GR8E69/particle_*.json`, `particlesystem_*.json` and `meshparticle_ctor.json`. The original misspelling `GetEmmisionRate` / `GetEmmisionDelay` is retained.
 
 `include/game/ParticleRecipe.h` supplies scoped runtime storage views, not a complete particle engine or an on-disc `.lfc` parser. Only these accesses are established:
 
 | Storage | Observed access |
 | --- | --- |
-| `CParticleSystem` | Matrix at `0x90`; definition pointer at `0x140`; deactivation tick value at `0x150`; unsigned seed at `0x160`; flag word at `0x170`; pool-list link at `0x180` |
+| `CParticleSystem` | Matrix at `0x90`; definition pointer at `0x140`; deactivation tick value at `0x150`; unsigned seed at `0x160`; flag word at `0x170` |
+| `ParticlePoolNode` | 384 bytes of object storage followed by the list link at `0x180` and 12 unknown bytes |
 | `g_particleSystemList` | 20-byte global: storage block, used-list head, free-list head, capacity, in-use count |
 | `CProcParticleDef` | Contents pointer at `0x04`; leading word remains unknown |
 | `LevelFileContentsStruct_` | Pointer to an entry-pointer array at `0x08`; first two words remain unknown |
 | Recipe entry | Integer or float value at `0x08`; first two words remain unknown |
 
-The recipe-entry union describes the two access types, not a recovered historical union declaration. `CParticleSystem` now derives from `IParticleSystem` and the scene-node classes recovered from original virtual tables; see [SceneNode.md](SceneNode.md). The definition prefix and all base-class data members are still omitted. Do not allocate objects or infer their full size from these views. Return-type spelling, field/helper names and visibility are reconstruction choices; method names and parameter encodings come from original symbols. The earlier output helpers write only the first three floats of `CVector3`; the type itself is now declared (see [Matrix.md](Matrix.md#cvector3-layout)).
+The recipe-entry union describes the two access types, not a recovered historical union declaration. `CParticleSystem` now derives from `IParticleSystem` and the scene-node classes recovered from original virtual tables; see [SceneNode.md](SceneNode.md). The definition prefix and most base-class fields are still unresolved. The eight words at offsets 24 through 52 are cleared in the particle base constructor. Their owning class is uncertain. Do not allocate objects or infer their full size from these views. Return-type spelling, field/helper names and visibility are reconstruction choices; method names and parameter encodings come from original symbols. The earlier output helpers write only the first three floats of `CVector3`; the type itself is now declared (see [Matrix.md](Matrix.md#cvector3-layout)).
 
 ## GameCube recipe indices
 
@@ -110,9 +111,10 @@ five words. `InitClass` stores 128 at `+12`, allocates `128 * 400` bytes through
 `DWI_alloc`, stores the block at `+0` and `+8`, clears `+4` and `+16`, and links
 consecutive 400-byte elements through `+0x180`. `ResetSystem` repeats that
 threading. The scoped view names these words storage, used head, free head,
-capacity and count. The 400-byte stride is pool evidence; the prefix view still
-does not declare a complete `CParticleSystem` allocation, and `InitClass` and
-`ResetSystem` are not reconstructed here.
+capacity and count. The placement call in `Create` passes 384 for the object size.
+`ParticlePoolNode` owns the extra 16 bytes in each slot. Compile-time checks
+cover both sizes. `ResetSystem` is linked. The [class initialization comparison](research/particle-drawing.md)
+keeps the full literal pool with the neighboring bounds calculation.
 
 `AllocSystem(int)` takes the free-list head, moves it to the front of the used
 list and increments the count. A positive argument allows allocation while
@@ -126,11 +128,11 @@ it onto the free list. It does not check membership, so a system that is not in
 the used list still decrements the count.
 
 The `MeshParticleSystem` placement operators match the `CParticleSystem` pair.
-Its class view declares only those members.
+The mesh pool has a different stride, detailed below.
 
 ## Verification and remaining work
 
-ProDG 3.8.1 with `-O2 -G0 -fno-exceptions -fno-implicit-templates` matches every allocated byte in each accepted fragment, including the two four-byte zero constants and eight-byte integer-conversion constant. This is a working profile, not proof of the original compiler release. All fragments also pass the complete rebuilt analysis-image comparison and snapshot safeguards; constants and original dependencies earn no code credit. Runtime and emulator behavior remain untested.
+ProDG 3.8.1 with `-O2 -G0 -fno-exceptions -fno-implicit-templates` matches every allocated byte in each accepted fragment, including the two four-byte zero constants and eight-byte integer-conversion constant. This is a working profile, not proof of the original compiler release. All fragments also pass the complete rebuilt analysis-image comparison and snapshot safeguards; constants and original dependencies earn no code credit. The paired PowerPC tests below use stubbed services. In-game behavior remains untested.
 
 The vector members at `+0xd0`, `+0xe0` and `+0xf0` are the system's initial
 velocity, acceleration and particle acceleration, named after their getters.
@@ -142,7 +144,7 @@ comparisons are spelled as the original branch forms require. `GetPosition`,
 `GetRightward`, `GetForward` and `GetUpward` assign the local-to-world matrix's
 fourth, first, second and third rows through `CMatrix`'s inline row reads.
 
-Construction, simulation and rendering remain outside this batch. The contributor’s [PS2 particle recipe notes](research/ps2/particle-recipes.md) are now available to help interpret additional fields and names, but each cross-platform claim still needs a separate GR8E69 check. These matched accessors provide concrete locations for those checks.
+Later batches extend construction, simulation and rendering. The contributor’s [PS2 particle recipe notes](research/ps2/particle-recipes.md) are now available to help interpret additional fields and names, but each cross-platform claim still needs a separate GR8E69 check. These matched accessors provide concrete locations for those checks.
 
 ## Particle definitions
 
@@ -168,15 +170,31 @@ at `+192` and `+224`, and pool links at `+256` in `g_meshParticleSystemList`, wh
 words as the procedural pool. Flag names are inferred from the accessors; `running` is inferred only
 from `Terminate` clearing it.
 
-## Mesh particle pool setup
+## Mesh particle pool and lifetime
 
 `MeshParticleSystem::Init` sizes its pool from level resource type 27, entry 110, with a minimum of ten systems
 of 272 bytes each, and tags the allocation `source/system/freepool.h:38`. Its pool logic is written as a local
 inline here; the header line suggests the original had a pool template. `Detach` in both particle classes clears
-the attached node and the attach matrix (`+220` and `+0x144`). `MeshParticleSystem::DeInit` is not reconstructed:
-its two saved registers are rotated. Both particle systems have measured
+the attached node and the attach matrix (`+220` and `+0x144`). Both particle systems have measured
 [Attach](SceneNode.md#effect-attachments) comparison bodies that use the same
 static-node and animated-joint lookups as the projector.
+
+The placement call in `Create` requests 256 bytes. A pool slot holds that object followed by a link
+at +256 and twelve bytes of padding or unknown data. Keeping the two sizes distinct preserves both the
+placement call and the stride in allocation, release and pool setup. `Create` reads the allocation
+priority from mesh definition entry 1, constructs in place on success and dispatches `Init` on the
+original definition. `DeInit` saves the next link before calling `Destroy` on running systems, frees
+the block and clears all five pool words. The mesh destructor clears the running bit and destroys
+the list. Its base destructor also matches. Those four functions account for 456 executable bytes.
+
+The mesh constructor, destructor, placement operators and `AddParticles` match together, including
+their shared literals. The constructor initializes the STLport allocator proxy and a circular list
+sentinel after the two matrix checks. See [STLport](STLport.md) for the container source and license.
+The base constructor and `ReleaseParticles` remain comparisons. The base constructor differs in the
+order of its final zero and virtual table stores.
+`ReleaseParticles` saves the successor before erasing an element and differs in register allocation
+and scheduling. `tests/test_mesh_particle_lifetime.py` exercises the original and compiled paths with
+stubbed calls, including a destruction callback that changes the active list.
 
 ## Particle system construction
 
@@ -202,3 +220,40 @@ alignment. `AllocParticle` refuses past 100 live particles, counted in `g_numAct
 `MeshParticleSystem::BeginUpdate` scales the time step by 1/60, follows the attached node through the attach matrix
 and the offset at `+128`, updates the particles, then runs down `deactivationTicks` to call `Terminate` once dying or
 `DeActivate` otherwise.
+
+## Mesh emission and motion
+
+`AddParticles` subtracts elapsed time from the countdown at `+228` and catches up in periods
+from entry 8. Each pass spends the integer part of `+232`, keeps the fraction and adds entry 9.
+The per-system limit check follows initialization of a new particle. The position uses the full
+local-to-world transform, while the normalized, speed-scaled velocity omits translation. Entries
+26 through 37 supply angles and rates in X, Z, Y order with a random range for each component.
+The angular rate includes a factor of three after conversion to radians.
+
+`UpdateParticles` saves the successor before releasing a particle whose normalized lifetime has
+run out. Only survivors extend the bounds, which start at the emitter. The radius includes the
+first available mesh part's radius scaled by the maximum starting scale and 1.2, then clamps to
+at least one. The color path copies the old color but stores only the rate times the step.
+The isolated tests cover delayed emission, allocation failure, zero and nonzero directions,
+expiry during iteration and the two mesh part pointers, including the case where both are null.
+
+## Procedural update
+
+`CParticleSystem::Create` uses the procedural definition at table offset 40,
+takes the priority from recipe entry 1 and returns null on pool exhaustion.
+A successful allocation goes through placement construction and virtual
+`Init` at offset 712.
+
+`BeginUpdate` always advances the clock at +0x15c. Bit 31 enables the rest.
+An attached system composes the subject transform, optional attachment and
+offset matrix. When the elapsed time at +0x158 relative to +0x154 exceeds
+the particle lifetime in ticks, the window moves by one more delay than
+fits in the integer step. Seed advancement uses the number of elapsed delays
+times the emission rate. The active system deactivates at the end of its
+nonzero system lifetime. An inactive one terminates strictly after its
+last particle lifetime. The bounds update follows either path.
+
+The update and `Draw` share one aligned literal pool. The [drawing notes](research/particle-drawing.md)
+cover the remaining comparison bodies. `tests/test_procedural_particles.py`
+checks placement, all 128 pool links, the two expiry boundaries, seed
+advancement, clipping and startup vertex contents with engine stubs.

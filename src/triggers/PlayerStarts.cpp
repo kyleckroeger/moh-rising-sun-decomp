@@ -6,6 +6,9 @@ extern int g_numPlayerStarts;
 extern int g_playerStartIndices[20];
 extern void DebugMsg(const char *, ...);
 
+static const char savePointName[] __attribute__((section(".rodata.save_point_name"), aligned(4))) =
+    { 'S', 'a', 'v', 'e', 'P', 'o', 'i', 'n', 't', 'I', 'D', 0 };
+
 void FindPlayerStarts() {
     if (g_numPlayerStarts) return;
     TriggerObject *object = g_pTriggerObjects;
@@ -23,7 +26,7 @@ bool APlayerStartExistsForSavePoint(int savePoint) {
     TriggerObject *object = g_pTriggerObjects;
     for (unsigned int i = 0; i < g_pNumTriggers; ++i, ++object) {
         if (object->GetNativeBindingType() == 1 && object->GetChildType() == 0x271bd574 &&
-            object->GetInt("SavePointID") == savePoint) return true;
+            object->GetInt(savePointName) == savePoint) return true;
     }
     return false;
 }

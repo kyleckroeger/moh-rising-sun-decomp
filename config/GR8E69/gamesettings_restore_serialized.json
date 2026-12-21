@@ -1,0 +1,63 @@
+{
+  "id": "gamesettings_restore_serialized",
+  "source": "src/shell/gamesettings_restore_serialized.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801704c4",
+      "size": 508
+    }
+  ],
+  "functions": [
+    {
+      "name": "RestoreSerializedData__13CGameSettings",
+      "address": "0x801704c4",
+      "size": 508,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "LoadBegin__9BitBuffer": "0x80172078",
+    "Serialize__17CPlayerObjectives": "0x8017c4b4",
+    "SerializeValue__13CGameSettingsRiUi": "0x80170c14",
+    "GetPlayer__C6CScenei": "0x8014ac08",
+    "RestoreSaveData__13CPlayerObject": "0x800b696c",
+    "SerializeValue__13CGameSettingsRf": "0x80170d04",
+    "SerializeValue__13CGameSettingsRUc": "0x80170c34",
+    "SetW__4CFog": "0x802793ec",
+    "Get__Q24EAGL6Device": "0x801db480",
+    "GetCurrentRenderContext__CQ24EAGL6Device": "0x801db43c",
+    "SetFogStart__Q24EAGL26RenderContextExtensionBasef": "0x801dd050",
+    "SetFogEnd__Q24EAGL26RenderContextExtensionBasef": "0x801dd074",
+    "SetFogColour__Q24EAGL26RenderContextExtensionBaseGQ24EAGL6Colour": "0x801dd098",
+    "Load__13TriggerObject": "0x80121288",
+    "LoadEnd__9BitBuffer": "0x8017209c",
+    "GetCurrentSavePointID__C13CGameSettings": "0x80171160",
+    "BSSendMessage__FUsP8BSObjectP13TriggerObjectT1Pv": "0x800f76e8",
+    "g_Objectives": "0x803e81a4",
+    "g_NumPlayers": "0x802c1b3c",
+    "g_scene": "0x803e6d90",
+    "g_fog": "0x802fad40",
+    "g_GameSettings": "0x802f80c8"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "GameSettings.cpp",
+  "original_file_index": 1479
+}

@@ -2,11 +2,6 @@
 #include "EAGLAnim/FnPoseBlender.h"
 #include "EAGLAnim/RawPoseMath.h"
 namespace EAGLAnim {
-static inline void LinearBlendF3(float w, const float *a, const float *b, float *out) {
-    out[0] = w * (b[0] - a[0]) + a[0];
-    out[1] = w * (b[1] - a[1]) + a[1];
-    out[2] = w * (b[2] - a[2]) + a[2];
-}
 void FnPoseBlender::Blend(int numBones, float w, const float *pose0, const float *pose1, float *result,
                           const BoneMask *mask) {
     int i;

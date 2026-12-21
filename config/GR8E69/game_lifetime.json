@@ -1,0 +1,97 @@
+{
+  "id": "game_lifetime",
+  "source": "src/game/game_lifetime.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80172278",
+      "size": 348
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802ac690",
+      "size": 12
+    }
+  ],
+  "functions": [
+    {
+      "name": "__4Game",
+      "address": "0x80172278",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "_._4Game",
+      "address": "0x8017228c",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "GetSingleton__4Game",
+      "address": "0x801722c0",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "__7MohGame",
+      "address": "0x801722cc",
+      "size": 68,
+      "binding": 1
+    },
+    {
+      "name": "_._7MohGame",
+      "address": "0x80172310",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "Init__7MohGame",
+      "address": "0x80172360",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "DeInit__7MohGame",
+      "address": "0x801723a8",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "GetBackgroundThread__7MohGame",
+      "address": "0x801723cc",
+      "size": 8,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__builtin_delete": "0x801a8990",
+    "__6Thread": "0x801a7d08",
+    "_._6Thread": "0x801a7dc0",
+    "Init__6Threadii": "0x801a7e18",
+    "DeInit__6Thread": "0x801a7f74",
+    "_vt.4Game": "0x802eae80",
+    "g_MohGame": "0x803e7684",
+    "_vt.7MohGame": "0x802eae50"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "game.cpp",
+  "original_file_index": 1505
+}

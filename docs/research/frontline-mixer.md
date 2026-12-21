@@ -4,6 +4,9 @@ These AI-assisted reconstructions target Rising Sun GR8E69 Disc 1, revision 0.
 Nine functions reproduce 3,884 executable bytes. The driver startup routine
 remains a separate comparison.
 
+The [audio follow-up](audio-exact.md) later matched the 1,356-byte
+`SNDMIXI_initfx` and the 728-byte `SFILTER_rsf` using Frontline's filter work.
+
 ## Sources
 
 The starting points were kyleckroeger's [Frontline v1.0 reconstruction](https://github.com/kyleckroeger/moh-frontline-decomp/tree/0c72cd69ec2edfdf286e1ebfe90cb466daaca801)

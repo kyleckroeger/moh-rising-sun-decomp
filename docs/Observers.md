@@ -1,11 +1,23 @@
 # Observer and deferred-destruction reconstruction
 
-The accepted observer subset has **22 functions and 2,172 matching game-code
-bytes**: nine weak-pointer event handlers (648 bytes), eight subject/observer
+The accepted observer subset has **31 functions and 2,460 matching game-code
+bytes** across nine weak-pointer event handlers (648 bytes), nine destructors (288 bytes), eight subject/observer
 methods (476 bytes), and five destruction-queue methods (1,048 bytes). Two queue
 string pools add 112 verified data bytes and no code credit. AI assistance was
 used to reconstruct and verify these functions from the pinned executable.
 The short-string helper described below adds another 60 game-code bytes.
+
+## Weak pointer destruction
+
+The nine `weak_*_dtor` units use the existing `WeakPtr<T, N>` declarations. The SN C++
+compiler supports `inline template class` for emitting the virtual table and implicit destructor.
+Each source declares the corresponding `HandleEvent` instantiation external. Its separate
+72-byte implementation remains the only owner of that method.
+
+All nine 32-byte destructors forward the object and flags to `IObserver::~IObserver`.
+Each 48-byte table includes the matching handler, the destructor and the inherited methods.
+Both scene-node specializations are retained because the masks 8 and 12 select distinct handlers.
+The tables account for 432 bytes of verified data and earn no code credit.
 
 ## Evidence and shared declarations
 

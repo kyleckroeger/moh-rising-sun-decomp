@@ -20,7 +20,7 @@
     {
       "name": ".text",
       "address": "0x8020cbc0",
-      "size": 576
+      "size": 636
     },
     {
       "name": ".rodata",
@@ -39,6 +39,12 @@
       "name": "MEMCLASS_remove",
       "address": "0x8020cd90",
       "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "MEMCLASS_getfree",
+      "address": "0x8020ce00",
+      "size": 60,
       "binding": 1
     }
   ],

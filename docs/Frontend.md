@@ -39,14 +39,13 @@ to 79, and defaults its top bonus threshold to the level's bonus objective count
 `Timestamp` is the save time's class, per `Now__9Timestamp`.
 
 Not yet exact: `SetIfCurrentWeaponSelectable` (5 differences), `ActivateCheatNamed_All`,
-`ActivateCheatNamed_Unlock` (register allocation only), `PerformSavePointResponse` (one
-threaded branch), `Set_currentDifficulty` (two scheduled instructions), `ResetDMStats` (an
+`ActivateCheatNamed_Unlock` (register allocation only), `ResetDMStats` (an
 unreduced multiply in its loop) and `SCoreGameSettings::TotalReset`, whose loop treats the word
 before each player's data as belonging to the entry being set up. The landed
 `SMPPlayerSlot` view places that word first because `Respawn` and `SetHealthMax` compile
-to that form; the two views have not been reconciled. `SetSkuType` and
-`SPlayerProfile::TotalReset` use the strings `game` and `DEFAULT`, which the movie settings
-fragment owns, so they wait until the fragments can be combined into one unit.
+to that form; the two views have not been reconciled. `SPlayerProfile::TotalReset` still needs the
+`DEFAULT` literal from the movie settings fragment. The [new settings matches](research/frontend-profile-reset.md)
+include the SKU parser with its shared `game` literal, save-point dispatch, difficulty and slow motion.
 
 ## FEng library
 
@@ -180,6 +179,10 @@ array is inferred from the size of the space before `messageQueue`.
 
 ### Package handlers
 
+The [menu event notes](research/frontend-menu-events.md) cover level selection,
+movie playback, profile scans, save slots and multiplayer options. They also
+identify the two profile methods that remain comparison-only.
+
 Each shell screen is a `PackageHandler` subclass; class names, tables and method names are symbols, and `PackageHandlers.h`
 declares only the members their reconstructed methods touch. The base table's slots are the destructor, `Init`, `HandleTick`,
 the pure `HandleEvent` and `HandleSoundEvent`, as dumped from `_vt.14PackageHandler`. A handler's `HandleEvent` compares the
@@ -281,6 +284,7 @@ and 1. The input callback polls codes 112 and 119 on each device and returns
 false at the first press. A boolean return from the path overload is inferred
 from its failure exits and the movie player's result.
 
+[Shell startup and localization](research/frontend-shell-state.md) cover render context lifetime, pause-loop transitions, controller restoration and recursive label updates.
 [`InitLocalizer`](../src/frontend/shell_init_localizer.cpp) loads
 `Global@<language>@<file>` only for an empty string table. It releases the forced
 load lock before asking the localizer to read the buffer and closes the buffer
@@ -301,6 +305,8 @@ shared selection. Leaving that row assumes a free destination exists.
 [`WhichFlag`](../src/frontend/handler_mpbots_whichflag.cpp) uses the file's own
 64-byte `temp` buffer to find a flag by letter and tests the active script
 against `Show`. Its eight-byte literal is separate from the format string.
+The [bot child event handler](research/frontend-mp-bots.md) builds separately
+from the parent menu and its shifted child initializer.
 
 [Isolated PowerPC tests](../tests/test_character_and_shell.py) use deterministic
 input, package, file, movie and sound callbacks. They verify decisions and state
@@ -369,3 +375,58 @@ original and native fragments with stubbed services. They cover cache
 reuse and shutdown, both video modes, missing sprites, UV order, parent
 tint, text coordinates, justification and scale. They do not exercise the
 graphics hardware or verify an in-game frame.
+
+## Game Boy Advance link
+
+The game-side link spans three file records in GR8E69. The Dolphin GBA
+library handles lower-level device operations. The protocol names and
+field meanings below describe the observed accesses.
+
+- `GBALink.cpp` initializes outside the shell. For mission 1, levels 1–11,
+  it uses the level minus one as a map number. Up to four player positions
+  define 320 by 480 rectangles with inclusive edges. The update lists the
+  players first, then nearby soldiers (icon 12 for team 1, 13 otherwise)
+  and static objects with a positive icon word at +0x2f0. It stops at 64
+  entries. Coordinates scale by eight before conversion to signed shorts.
+  The direction comparison uses the original local +Y vector, its guard
+  and the PI constant to quantize the heading. Its cross product still
+  differs in temporary storage and instruction order.
+- `ObjectList.cpp` emits two words per slot, including slots whose type
+  was cleared. Each high byte contains the type plus 64. The middle 16
+  bits carry X then Y. The first low byte combines the packet counter and
+  map number. The second combines direction and the four-bit result of
+  `CalcCrc`. The packet writer remains a comparison because its loop uses
+  different addressing and registers.
+- `GBA.cpp` uses four 628-byte thread records, each with a one-message
+  queue. The open path accepts the version word or `0x424f524b`, reads a
+  32-byte context and checks the session. The polling loop copies 512
+  bytes into a linked channel and queues command 10. The worker comparison
+  probes the device, retries opens and sends 128 words after the command
+  and acknowledgement. It converts milliseconds using the bus clock at
+  `0x800000f8` divided by four and then by 1,000. Its control flow and
+  instruction count still differ. The thread, context, pad and buffer
+  storage remain in the original image.
+
+[PowerPC probes](../tests/test_gba_link.py) compare the original and
+compiled code across map edges, capacity, packet contents, version and
+session checks, queueing, a timeout and a complete transfer. The probes
+stub the scene, OS and device calls. Hardware behavior is untested.
+
+## Loading screen filenames
+
+The remaining `LoadImage.cpp` routines cover 0x8005afe4 through 0x8005b6d4
+(exclusive). `LoadGameConfigFile` rounds the length of `data/game.cfg` to
+32 bytes. The original short-read branch returns null after closing the
+file and leaves the allocation unreleased. The successful path in the
+filename routine calls the scalar delete entry point for that buffer.
+
+`GetSkuType` parses the mutable disc buffer in place. It looks for a
+case-insensitive `[game]` section, then searches for lowercase `sku` and
+copies 40 bytes before looking for CRLF. This assumes the game's padded
+input and is unsuitable for arbitrary configuration files. The cached
+multi-language SKU selects the Italian and Spanish loading directories
+for language indices 3 and 2. After formatting, the path is lowercased,
+slashes are normalized and the first `.bmp` is changed to `.gsh`.
+[PowerPC probes](../tests/test_load_image.py) check read failures,
+alignment, all eight SKU values and representative paths using stubbed
+DVD and string calls.

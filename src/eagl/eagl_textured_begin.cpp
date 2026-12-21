@@ -1,5 +1,4 @@
 // AI-assisted reconstruction from GR8E69. See docs/Rendering.md.
-#ifdef DECOMP_COMPARE
 #include "EAGLDrawEdit.h"
 #include "EAGLDrawPrimitive.h"
 
@@ -14,4 +13,3 @@ void DrawTextured::Begin(PrimitiveType type) {
     array.BeginEdit();
 }
 } // namespace EAGL
-#endif

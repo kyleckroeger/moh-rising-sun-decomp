@@ -1,0 +1,109 @@
+{
+  "id": "ai_BotMountedGun",
+  "source": "src/ai/BotMountedGun.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800947cc",
+      "size": 2492
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029da7c",
+      "size": 48
+    },
+    {
+      "name": ".data",
+      "address": "0x802c2348",
+      "size": 12
+    },
+    {
+      "name": ".rodata.shot",
+      "address": "0x8029da54",
+      "size": 28,
+      "target_name": ".rodata",
+      "shared_from": "ai_BotCampUpdate"
+    },
+    {
+      "name": ".rodata.bored",
+      "address": "0x8029da40",
+      "size": 20,
+      "target_name": ".rodata",
+      "shared_from": "ai_BotCampUpdate"
+    },
+    {
+      "name": ".rodata.grenade",
+      "address": "0x8029da14",
+      "size": 20,
+      "target_name": ".rodata",
+      "shared_from": "ai_BotCampUpdate"
+    },
+    {
+      "name": ".rodata.cone",
+      "address": "0x8029da28",
+      "size": 24,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.low",
+      "address": "0x8029da70",
+      "size": 12,
+      "target_name": ".rodata"
+    }
+  ],
+  "functions": [
+    {
+      "name": "BS_UseMMG__10CBotObject",
+      "address": "0x800947cc",
+      "size": 2492,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_BotMan": "0x803032f0",
+    "GetPosition__C13TriggerObjectR8CVector3": "0x80122c4c",
+    "EnemyInView__10CBotObject": "0x8009921c",
+    "g_ftMinAimDist": "0x802c2544",
+    "SetLastSeenTargetPosition__12CAITargetingRC8CVector3": "0x800ecf08",
+    "atan2f": "0x8026fa5c",
+    "sqrtf": "0x80270538",
+    "TeammateInLOF__10CBotObjectb": "0x8009ed2c",
+    "GetClock__10CBotObject": "0x800991dc",
+    "LookToSoundTime": "0x802c22b4",
+    "MathFunRandomReal__Fff": "0x80133a54",
+    "MathFunRandomRealSigned__Fff": "0x80133ac0",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "RotateAboutX__8CVector3f": "0x8007bbfc",
+    "RotateAboutZ__8CVector3f": "0x8007bc68",
+    "SetLookTarget__10CBotObjectRC8CVector3": "0x80099290",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "BuildRotX__7CMatrixf": "0x8007ac80",
+    "BuildRotZ__7CMatrixf": "0x8007ad70",
+    "SetPos__7CMatrixRC8CVector3": "0x8007ae7c",
+    "WithinGrenadeBlastRadius__10CBotObject": "0x800993b4",
+    "BoredOfWaiting__10CBotObject": "0x80097950",
+    "GetHealthPercent__10CBotObject": "0x80099270",
+    "ChangeState__10CBotObject9eBotStatePc": "0x80092c84"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "BotState.cpp",
+  "original_file_index": 695,
+  "local_externals": [
+    "LookToSoundTime"
+  ]
+}

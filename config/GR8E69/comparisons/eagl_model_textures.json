@@ -31,6 +31,8 @@
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
+  "original_file": "model.cpp",
+  "original_file_index": 2604,
   "comparison_functions": [
     "SetTextures__Q24EAGL5ModelPCc"
   ],

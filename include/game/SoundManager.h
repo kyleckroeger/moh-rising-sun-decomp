@@ -40,11 +40,14 @@ class cSoundBussMan {
 // Scoped view of a sound entry: data through +0xd4, then the table pointer.
 class SoundEntry {
   public:
-    unsigned char unknown_0[4];
+    unsigned short field_00;
+    unsigned char field_02;
+    unsigned char unknown_03;
     int field_04; // Selects distance-based GetOpts volume only when equal to 1.
     int spatial; // +8; enables distance/azimuth processing.
     int looping;
-    unsigned char unknown_10[8];
+    unsigned int field_10;
+    short field_14, field_16;
     short pitch;
     unsigned char unknown_1a[2];
     float volume, volumeLimit, attenuation; // +0x1c, +0x20, +0x24; names descriptive.
@@ -85,7 +88,7 @@ class SoundEntry {
     bool WantsCallback(int mask) const { return field_84 && (field_88 & mask); }
     void SetEmitter(const SoundEmitter *);
     void DoNotifyCallback(SoundCBEventCode);
-    void SetSoundEntry(unsigned char *, ColumnMap *, int);
+    int SetSoundEntry(unsigned char *, ColumnMap *, int);
     void Calculate3D();
     int UpDateSoundParams();
     float CalculateVolDistance();

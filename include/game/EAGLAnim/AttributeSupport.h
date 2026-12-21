@@ -10,6 +10,7 @@ class AttributeId {
     AttributeId(ID id) : mId(id) {}
     AttributeId(const AttributeId &other) : mId(other.mId) {}
     ~AttributeId() {}
+    unsigned short Value() const { return mId; }
 
   private:
     unsigned short mId;

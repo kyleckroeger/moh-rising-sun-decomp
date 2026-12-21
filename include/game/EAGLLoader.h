@@ -10,6 +10,7 @@ class EAGLLoader : public Resource {
   public:
     EAGLLoader(void *data, unsigned int size, bool ownsData, void *relocations, const char *shapes);
     virtual ~EAGLLoader();
+    static void Shutdown();
     static Pointer<EAGLLoader> LoadFromFile(const char *name, bool flag);
     static Pointer<EAGLLoader> LoadFromMemory(void *data, unsigned int size, const char *name);
     static Pointer<EAGLLoader> LoadFromMemory(void *data, unsigned int size, void *relocations,

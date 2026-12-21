@@ -31,17 +31,17 @@ EClsnState CCDBTriangle::TestCollision(const CVolBox &box, CCollision &collision
     CollisionSub(e0, b, a);
     CollisionSub(e1, c, a);
     CollisionSub(e2, c, b);
-    h0 = box.halfSize[0];
+    h0 = box.halfWidth;
     CVector3 a0 = box.axisX;
     CollisionProjections(p, diff, e0, e1, a0);
     if (separate(h0, p.x, p.y, p.z, (EBoxTriSeperatingAxis)1, best, bestAxis))
         FAIL();
-    h1 = box.halfSize[1];
+    h1 = box.halfDepth;
     CVector3 a1 = box.axisY;
     CollisionProjections(p, diff, e0, e1, a1);
     if (separate(h1, p.x, p.y, p.z, (EBoxTriSeperatingAxis)2, best, bestAxis))
         FAIL();
-    h2 = box.halfSize[2];
+    h2 = box.halfHeight;
     CVector3 a2 = box.axisZ;
     CollisionProjections(p, diff, e0, e1, a2);
     if (separate(h2, p.x, p.y, p.z, (EBoxTriSeperatingAxis)3, best, bestAxis))

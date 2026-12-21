@@ -6,7 +6,9 @@ struct KEYMAP;
 
 // An input event record; +4 and +8 are cleared together by Reset.
 struct CInputEvent {
-    int field00;
+    unsigned char flags;
+    unsigned char deadZone;
+    unsigned short unknown02;
     int field04;
     int value;
 };
@@ -20,7 +22,7 @@ class CGcDevice {
     int Reset();
     void Update();
     int SetActuatorFX(unsigned char, unsigned char, float, float);
-    void UpdateActuators(float);
+    int UpdateActuators(float);
     const void *GetInputState() const;
     CInputEvent *GetEventTable();
     const CInputEvent *GetEventTable() const;

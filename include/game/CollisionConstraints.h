@@ -27,10 +27,17 @@ struct SClsnConstraint {
 class CClsnConstraintsBase {
   public:
     typedef dwi::fast_vec<SClsnConstraint> Constraints;
+    bool AddConstraints(const CCollision &, bool);
     static bool AddConstraints(Constraints &, const CCollision &, bool);
     int SatisfyConstraints(CMatrix &, float, float, float);
     ISceneNode *owner;
-    Constraints first, second, third;
+    Constraints first, second;
+    struct ActorContact {
+        ISceneNode *actor;
+        int type;
+    };
+    dwi::fast_vec<ActorContact> actors; // +0x34, parallel to the second group.
+
 };
 
 #endif

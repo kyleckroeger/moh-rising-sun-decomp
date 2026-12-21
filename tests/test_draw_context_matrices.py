@@ -1,4 +1,4 @@
-"""PowerPC checks for the draw-context and camera axis fragments.
+"""PowerPC checks for the draw-context, camera and light axis fragments.
 
 Stub matrix initialization, viewport/screen accessors and axis construction.
 Use exact small integer operands so all expected matrix products are representable.
@@ -78,11 +78,12 @@ class DrawContextMatrices(unittest.TestCase):
         for initialized in (0, 1):
             self.assertEqual(self.context_case(None, initialized), self.context_case(self.context, initialized))
 
-    def angle_case(self, path, method, axis, initialized):
+    def angle_case(self, path, method, axis, initialized, light=False):
         r = machine(path, initialized)
         original = matrix(4)[:12] + (17, -19, 23, 1)
         rotation = (0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
-        r.wf(CAM + 80, *original)
+        matrix_offset = 64 if light else 80
+        r.wf(CAM + matrix_offset, *original)
         r.wr(CAM + 340, 1, 1, 1)
 
         def build():
@@ -91,16 +92,21 @@ class DrawContextMatrices(unittest.TestCase):
 
         r.at('BuildRot__7CMatrixRC8CVector3f', build)
         r.fw(1, 0.75)
-        r.call(method + '__7CCameraf', CAM)
+        r.call(method + ('__6CLightf' if light else '__7CCameraf'), CAM)
         self.assertEqual(r.trace[-1], ('axis', axis + (1,), -0.75))
-        self.assertEqual(r.rf(CAM + 80, 16), product(rotation, original))
-        self.assertEqual([r.rd(CAM + offset) for offset in (340, 344, 348)], [0, 1, 0])
+        self.assertEqual(r.rf(CAM + matrix_offset, 16), product(rotation, original))
+        flags = [r.rd(CAM + offset) for offset in (340, 344, 348)]
+        self.assertEqual(flags, [1, 1, 1] if light else [0, 1, 0])
         self.assertEqual(r.rf(addr('_7CMatrix.s_TempMat') + 48, 3), (0, 0, 0))
         return r.trace, memory(r, CAM, 0x2b0)
 
     def test_rotations(self):
+        lights = native('light_transforms')
+        if not (lights / 'compiled.elf').exists():
+            self.skipTest('Build light_transforms first')
         for method, axis in (('Pitch', (1, 0, 0)), ('Roll', (0, 1, 0)), ('Yaw', (0, 0, 1))):
             for initialized in (0, 1):
-                with self.subTest(method=method, initialized=initialized):
-                    case = method, axis, initialized
-                    self.assertEqual(self.angle_case(None, *case), self.angle_case(self.angles, *case))
+                for light, path in ((False, self.angles), (True, lights)):
+                    with self.subTest(method=method, initialized=initialized, light=light):
+                        case = method, axis, initialized, light
+                        self.assertEqual(self.angle_case(None, *case), self.angle_case(path, *case))

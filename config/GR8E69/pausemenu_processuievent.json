@@ -18,16 +18,28 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x8017e570",
-      "size": 76
+      "address": "0x8017e2a8",
+      "size": 1368
     },
     {
       "name": ".rodata",
-      "address": "0x802adbc4",
-      "size": 12
+      "address": "0x802adbb0",
+      "size": 32
+    },
+    {
+      "name": ".rodata.ticks",
+      "target_name": ".rodata",
+      "address": "0x802adbac",
+      "size": 4
     }
   ],
   "functions": [
+    {
+      "name": "DoGameloop__10CPauseMenuPCc",
+      "address": "0x8017e2a8",
+      "size": 712,
+      "binding": 1
+    },
     {
       "name": "ProcessUIEvent__10CPauseMenuUiUiP8FEObjectP9FEPackage",
       "address": "0x8017e570",
@@ -39,11 +51,61 @@
       "address": "0x8017e574",
       "size": 72,
       "binding": 1
+    },
+    {
+      "name": "UpdateUnplugged__10CPauseMenu",
+      "address": "0x8017e5bc",
+      "size": 580,
+      "binding": 1
     }
   ],
   "externals": {
-    "PlayScriptedSoundFromCode__FPc": "0x80156f9c"
+    "GetPortNum__C14CDeviceManagerUc": "0x800d6840",
+    "GetCurrentState__14CDeviceManagerUc": "0x800d684c",
+    "GetValue__C13CInputManagerUcUs": "0x800d6f08",
+    "PlayScriptedSoundFromCode__FPc": "0x80156f9c",
+    "CheckControllers__13CInputManagerb": "0x800d7190",
+    "SetSPLockedPort__13CInputManagerUc": "0x800d727c",
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "g_bCoopMultiplayer": "0x802c1b2c",
+    "g_NumPlayers": "0x802c1b3c",
+    "g_inputMgr": "0x803077c4",
+    "g_GameSettings": "0x802f80c8",
+    "iUnpluggedPlayerID.9249": "0x803e8278",
+    "Update__13CInputManagerf": "0x800d68fc",
+    "SNDSYS_entercritical": "0x8021f948",
+    "ServiceStreams__9cSoundMan": "0x8015d8fc",
+    "Update__13SoundSchedulef": "0x8015a6d4",
+    "SNDSYS_leavecritical": "0x8021f988",
+    "SNDPROFILE_iopcpu": "0x8021f4e0",
+    "HasScreen__12ShellManagerPCc": "0x80181984",
+    "Process__12ShellManagerUi": "0x8017f7bc",
+    "Reset__10CPauseMenuPCcb": "0x8017e090",
+    "SetRect__9CViewportffff": "0x8012f5bc",
+    "Set__8CFrustumRC7CCameraR7CScreenR9CViewport": "0x8012cd20",
+    "Transform__8CFrustumRC7CMatrix": "0x8012d100",
+    "GetOrthographicDrawContext__C11CScreenEAGL": "0x8005ca60",
+    "Draw__12ShellManager": "0x8017f994",
+    "DrawUnplugged__10CPauseMenu": "0x8017e95c",
+    "PerformPostDrawUpdates__12ShellManager": "0x8017fd44",
+    "SYNCTASK_run": "0x8021811c",
+    "SoundSync__Fv": "0x80156aac",
+    "WaitScreen__Fv": "0x8016c650",
+    "g_camera": "0x803e6f00",
+    "g_SoundMan": "0x80330c60",
+    "g_Shell": "0x802f4420",
+    "g_screen": "0x802f9920",
+    "g_frameDel": "0x802c51e8",
+    "g_bDisableSound": "0x802c4de0",
+    "_7CScreen.m_sWidth": "0x80452574",
+    "_7CScreen.m_sHeight": "0x80452578",
+    "g_viewport": "0x803e71c0"
   },
   "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "original_file": "PauseMenu.cpp",
+  "original_file_index": 1571,
+  "local_externals": [
+    "iUnpluggedPlayerID.9249"
+  ]
 }

@@ -229,14 +229,8 @@ the baseline earns no source credit. Full-image verification covers the complete
 [Progress.md](Progress.md) for snapshot capture and the public CI boundary.
 Runtime/emulator behavior remains untested.
 
-The original `CAILocomotion::UpdateArbitraryPoint` (332 bytes) now has matching
-last-seen and visibility helpers, but its candidate still differs in the selector
-branches. It remains private research with zero source credit. The candidate for
-`UpdatePostionOffsetMin` (192 bytes, original spelling) also remains unaccepted.
-The recovered script/game-object bridge now supports script-target setup and
-updates. AI-target updates and setters, `CalculateTargetPosition`, location-target
-containers and the full targeting constructor
-remain useful follow-ups. Several aim-adjustment routines call through the
+The [locomotion selector](Paths.md) and the two target-position routines
+below now have byte-exact reconstructions. Several aim-adjustment routines call through the
 `CAIObject` table pointer at `+0x72c`. The original constructor at `0x800d99c8`
 stores the named table `0x802e78f0` there; its slot 12 (adjustment at `+0x60`,
 function at `+0x64`) is `IsCrouching`. That constructor also initializes a
@@ -271,3 +265,53 @@ with fields after it), and tank `Update`. See [soldier sight and tank status](re
 for the additional matching methods and the tank status constant pool. Calls into
 `CAIObject` convert the pointer unadjusted. This reflects the scoped views.
 The original inheritance declarations remain unresolved.
+
+## Soldier target selection and line of sight
+
+AI-assisted reconstruction from GR8E69. The existing ProDG 3.8.1 profiles
+produce these complete routines and their original data.
+
+| Routine | Address | Code bytes |
+| --- | --- | ---: |
+| `CAISnap::Init` | `0x800def18` | 16 |
+| `CAISnap::Update` | `0x800def28` | 424 |
+| `CAITargeting::UpdateTargetPosition` | `0x800ed064` | 960 |
+| `CAITargeting::CalculateTargetPosition` | `0x800ed574` | 788 |
+
+A pending snap consumes the flag, keeps the soldier's current height,
+writes the goal into physics at `+0x10` and divides the displacement by
+the supplied time. The optional angle is relative to the animation yaw.
+
+The targeting object holds three 40-byte `CAILaggedVector` views at
+`+0x40`, `+0x80` and `+0xc0`. The intervening gaps remain opaque.
+The initialization path draws three signed random offsets, resets the
+filters and scales the offset by distance after weapon aim adjustment.
+The tracking path subtracts the observer's displacement, removes the
+component parallel to the line of sight and adds the minimum offset.
+An alert updates that minimum and clears both flags. The original
+`UpdatePostionOffsetMin` spelling is retained.
+
+| Measured comparison | Target bytes | Native bytes | Differing bytes | Objdiff |
+| --- | ---: | ---: | ---: | ---: |
+| `CAISoldierObject::ChooseTarget` | 1,384 | 1,384 | 15 | 98.82370% |
+| `CAIObject::IsObjectInLineOfSight` with target | 480 | 484 | 132 | 97.00000% |
+| `CAIObject::IsObjectInLineOfSight` with eye | 312 | 312 | 16 | 97.07692% |
+
+The soldier keeps a two-point bias for a valid current target. The later
+script scan uses a fixed threshold and the last qualifying entry wins.
+The first word of the registered record blocks selection when it is set
+and an AI target already exists. The exact historical name and purpose of
+that word are unknown. Current differences are temporary lifetimes in
+target copies and map traversal, plus early store order.
+
+The sight routines share the two height arrays with the already linked
+`ai_AIObjectLineOfSight` unit. Both reject status bit 8 and out-of-range
+points. The overload with a target ignores its scene node and raises the
+probe only for an AI target. The other always uses the two heights.
+Address hoisting changes the first frame and register allocation. The
+second differs in Z addressing and instruction scheduling.
+
+[`test_aim_and_selection.py`](../tests/test_aim_and_selection.py) compares
+original and native PowerPC execution for snapping, initial aim, tracking
+with and without vision, locomotion selectors 0–12, both height pairs
+and script priority. Scoring, scene queries and lagged updates are stubbed.

@@ -1,0 +1,96 @@
+{
+  "id": "game_sprite_prims",
+  "source": "src/game/game_sprite_prims.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8005dbb8",
+      "size": 2796
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80299b08",
+      "size": 28
+    }
+  ],
+  "functions": [
+    {
+      "name": "DrawQuad__7CSpriteP6COORD4PQ24EAGL6ColourP6COORD2",
+      "address": "0x8005dbb8",
+      "size": 592,
+      "binding": 1
+    },
+    {
+      "name": "DrawPoly__7CSpriteP15_spritepolyvertiQ27CSprite13EPolyPrimType",
+      "address": "0x8005de08",
+      "size": 1228,
+      "binding": 1
+    },
+    {
+      "name": "DrawPolyNoTex__7CSpriteP15_spritepolyvertiQ27CSprite13EPolyPrimType",
+      "address": "0x8005e2d4",
+      "size": 476,
+      "binding": 1
+    },
+    {
+      "name": "DrawQuadNoTex__7CSpriteP6COORD4PQ24EAGL6Colour",
+      "address": "0x8005e4b0",
+      "size": 500,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "Get__Q24EAGL6Device": "0x801db480",
+    "GetCurrentRenderContext__CQ24EAGL6Device": "0x801db43c",
+    "GetCurrentVolatileBuffer__Q24EAGL22RenderContextExtension": "0x801dcca8",
+    "pEaglDrawTex": "0x802c1bd8",
+    "SetTexture__Q24EAGL12DrawTexturedPQ24EAGL3TAR": "0x801e7bf0",
+    "Begin__Q24EAGL12DrawTexturedQ24EAGL13PrimitiveType": "0x801e7578",
+    "IsQuadFullScreen__FP6COORD4": "0x8005daf8",
+    "STQ__C7CSpriteff": "0x8005d4f8",
+    "AddVertex__Q24EAGL12DrawTexturedRC6COORD3RCQ24EAGL6ColourRC6COORD2": "0x801e7974",
+    "_7CScreen.m_2dXScale": "0x802c1b90",
+    "_7CScreen.m_2dXDisp": "0x802c1b98",
+    "floorf": "0x80270940",
+    "_7CScreen.m_2dYScale": "0x802c1b94",
+    "_7CScreen.m_2dYDisp": "0x802c1b9c",
+    "End__Q24EAGL12DrawTextured": "0x801e772c",
+    "InternalFlush__Q24EAGL12DrawTextured": "0x801e8414",
+    "eaglPrimType": "0x802c1be4",
+    "Coord__FRC15_spritepolyvert": "0x8005d5b8",
+    "Color__FRC15_spritepolyvert": "0x8005d610",
+    "STQ__C7CSpriteRC15_spritepolyvert": "0x8005d554",
+    "pEaglDraw": "0x802c1bdc",
+    "Begin__Q24EAGL11DrawGouraudQ24EAGL13PrimitiveType": "0x801e67a4",
+    "AddVertex__Q24EAGL11DrawGouraudRC6COORD3RCQ24EAGL6Colour": "0x801e6ba0",
+    "End__Q24EAGL11DrawGouraud": "0x801e6958",
+    "InternalFlush__Q24EAGL11DrawGouraud": "0x801e8324"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "sprite.cpp",
+  "original_file_index": 416,
+  "local_externals": [
+    "pEaglDrawTex",
+    "eaglPrimType",
+    "Coord__FRC15_spritepolyvert",
+    "Color__FRC15_spritepolyvert",
+    "pEaglDraw"
+  ]
+}

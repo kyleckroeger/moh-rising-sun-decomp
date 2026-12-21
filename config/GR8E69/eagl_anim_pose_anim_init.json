@@ -1,0 +1,41 @@
+{
+  "id": "eagl_anim_pose_anim_init",
+  "source": "src/eagl_anim/PoseAnimInit.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801fe330",
+      "size": 68
+    }
+  ],
+  "functions": [
+    {
+      "name": "InitAnimMemoryMap__Q28EAGLAnim8PoseAnimPQ28EAGLAnim13AnimMemoryMap",
+      "address": "0x801fe330",
+      "size": 68,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__Q28EAGLAnim10FnPoseAnim": "0x80206028",
+    "_._Q28EAGLAnim15FnAnimMemoryMap": "0x801ee1e0"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "PoseAnim.cpp",
+  "original_file_index": 2739
+}

@@ -1,0 +1,56 @@
+{
+  "id": "pausemenu_init",
+  "source": "src/ui/pausemenu_init.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8017df9c",
+      "size": 244
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802adb6c",
+      "size": 64
+    }
+  ],
+  "functions": [
+    {
+      "name": "Init__10CPauseMenu",
+      "address": "0x8017df9c",
+      "size": 244,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "Startup__12ShellManagerPc": "0x8017f1f4",
+    "DWI_alloc": "0x801a8670",
+    "__10CUnplugged": "0x8017c5a0",
+    "Init__10CUnplugged": "0x8017c5dc",
+    "g_Shell": "0x802f4420",
+    "g_StaticScreen": "0x802f9888",
+    "g_GameSettings": "0x802f80c8",
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "g_iWaitCount": "0x802c5a00"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "PauseMenu.cpp",
+  "original_file_index": 1571,
+  "local_externals": [
+    "g_iWaitCount"
+  ]
+}

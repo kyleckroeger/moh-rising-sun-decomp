@@ -1,0 +1,50 @@
+{
+  "id": "eagl_loader_shutdown",
+  "source": "src/eagl_loading/eagl_loader_shutdown.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801ab398",
+      "size": 172
+    }
+  ],
+  "functions": [
+    {
+      "name": "Shutdown__Q24EALA10EAGLLoader",
+      "address": "0x801ab398",
+      "size": 172,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_M_erase__Q24_STLt8_Rb_tree5ZQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZPQ24EALA10EAGLLoaderZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZPQ24EALA10EAGLLoaderZQ245_GLOBAL_.N.source_system_EAGLLoader.cppkRaaaa7CompareZQ24_STLt9allocator1ZQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZPQ24EALA10EAGLLoaderPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZPQ24EALA10EAGLLoader": "0x80290350",
+    "_M_erase__Q24_STLt8_Rb_tree5ZPCvZQ24_STLt4pair2ZCPCvZPQ24EALA10EAGLLoaderZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCPCvZPQ24EALA10EAGLLoaderZQ24_STLt4less1ZPCvZQ24_STLt9allocator1ZQ24_STLt4pair2ZCPCvZPQ24EALA10EAGLLoaderPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCPCvZPQ24EALA10EAGLLoader": "0x802903b8",
+    "_45_GLOBAL_.N.source_system_EAGLLoader.cppkRaaaa.g_mapByFilename": "0x803f5540",
+    "_45_GLOBAL_.N.source_system_EAGLLoader.cppkRaaaa.g_mapByPointer": "0x803f5550"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "EAGLLoader.cpp",
+  "original_file_index": 2229,
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "local_externals": [
+    "_45_GLOBAL_.N.source_system_EAGLLoader.cppkRaaaa.g_mapByFilename",
+    "_45_GLOBAL_.N.source_system_EAGLLoader.cppkRaaaa.g_mapByPointer"
+  ]
+}

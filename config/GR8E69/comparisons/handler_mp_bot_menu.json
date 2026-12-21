@@ -7,12 +7,12 @@
     {
       "name": ".text",
       "address": "0x8018cfc4",
-      "size": 7288
+      "size": 5764
     },
     {
       "name": ".rodata",
       "address": "0x802b1c74",
-      "size": 424
+      "size": 304
     }
   ],
   "functions": [
@@ -57,12 +57,6 @@
       "address": "0x8018e4d4",
       "size": 372,
       "binding": 1
-    },
-    {
-      "name": "HandleEvent__17HandlerMPBotChildUiP8FEObjectUl",
-      "address": "0x8018e648",
-      "size": 1524,
-      "binding": 1
     }
   ],
   "externals": {
@@ -91,13 +85,7 @@
     "Convert__C12FEWideStringPc": "0x80056bd8",
     "__as__12FEWideStringPCc": "0x80056ab8",
     "SetScript__14PackageHandlerP9FEPackagePCcT2": "0x80187d54",
-    "SetCurrentButton__9FEPackageP7FEngineP8FEObjectb": "0x80051c44",
-    "_.tmp_0.3313": "0x803e846c",
-    "mywhite.3312": "0x803e845c",
-    "__7FEColorUl": "0x800566b4",
-    "_.tmp_1.3315": "0x803e8474",
-    "uREADY.3314": "0x803e8470",
-    "MoveMe__Fiiii": "0x8018cd80"
+    "SetCurrentButton__9FEPackageP7FEngineP8FEObjectb": "0x80051c44"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
@@ -108,24 +96,19 @@
     "PlayerBoxes",
     "NumLockSkins",
     "skinLock",
-    "temp2",
-    "_.tmp_0.3313",
-    "mywhite.3312",
-    "_.tmp_1.3315",
-    "uREADY.3314",
-    "MoveMe__Fiiii"
+    "temp2"
   ],
   "comparison_functions": [
     "Init__13HandlerMPBotsPCc",
     "HandleEvent__13HandlerMPBotsUiP8FEObjectUl",
     "SetOptionsProperties__13HandlerMPBots",
-    "Init__17HandlerMPBotChildPCc",
-    "HandleEvent__17HandlerMPBotChildUiP8FEObjectUl"
+    "Init__17HandlerMPBotChildPCc"
   ],
   "context_units": [
     "handler_mpbots_whichflag",
     "handler_mp_skin",
-    "handler_mpbots_validateskin"
+    "handler_mpbots_validateskin",
+    "handler_mp_bot_child"
   ],
   "evidence": "docs/research/frontend-mp-bots.md",
   "profile_from": "fecode_setcellcolor.json"

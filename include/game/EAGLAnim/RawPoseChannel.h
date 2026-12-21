@@ -30,6 +30,7 @@ class RawPoseChannel : public AnimMemoryMap {
 };
 class FnRawPoseChannel : public FnAnimMemoryMap {
   public:
+    FnRawPoseChannel();
     virtual ~FnRawPoseChannel();
     static void operator delete(void *, unsigned int);
     virtual bool GetLength(float &) const;

@@ -1,0 +1,54 @@
+{
+  "id": "eagl_anim_raw_pose_eval",
+  "source": "src/eagl_anim/RawPoseEval.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801fe7a0",
+      "size": 640
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bef38",
+      "size": 8
+    },
+    {
+      "name": ".rodata.zero",
+      "address": "0x802bef40",
+      "size": 4,
+      "target_name": ".rodata"
+    }
+  ],
+  "functions": [
+    {
+      "name": "Eval__Q28EAGLAnim14RawPoseChannelfPfbPCQ28EAGLAnim8BoneMask",
+      "address": "0x801fe7a0",
+      "size": 640,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "EvalFrame__Q28EAGLAnim14RawPoseChanneliPfPCQ28EAGLAnim8BoneMask": "0x801fea20",
+    "EulF3Interp__8EAGLAnimfRPfT2Pf": "0x8029382c",
+    "TranF3Interp__8EAGLAnimfRPfT2Pf": "0x80293d5c",
+    "QuatF4Interp__8EAGLAnimfRPfT2Pf": "0x80293b78"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "RawPoseChannel.cpp",
+  "original_file_index": 2745
+}

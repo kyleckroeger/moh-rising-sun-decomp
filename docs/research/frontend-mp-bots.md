@@ -1,6 +1,6 @@
 # Multiplayer bot setup
 
-This AI-assisted comparison uses the GR8E69 symbols, control flow, literal
+This AI-assisted reconstruction uses the GR8E69 symbols, control flow, literal
 references and calls in `handlerMPBots.cpp`, together with earlier local menu
 trials. Field names in the player and bot views are inferred.
 
@@ -20,14 +20,21 @@ character cycling skips. Active entries encode as `index + 15 * team - 1`.
 The counts at profile +0x3201c and +0x32022 and the per-player bytes at
 +0x32024 and +0x32025 precede the eight 20-byte slots at +0x32140.
 
-The native comparison preserves the entire 424-byte literal pool at
-0x802b1c74. Three intervening methods (WhichFlag, IsSkinUnlocked and
-ValidateSkin) are exact linked context only. The parent event handler emits
-44 extra bytes, moving the following three methods. The child event
-instructions agree in objdiff, but its call displacements change with its
-address. Its references include earlier strings shared with the parent and
-the child initializer. Keeping the combined comparison preserves the literal
-addresses and avoids claiming independent linkage.
+The [child event handler](../../src/frontend/handler_mp_bot_child.cpp) now
+builds independently at `0x8018e648`. Moving it back to its own address
+restores all relative call offsets. Its 1,524 code bytes and each string
+section match. The label groups model adjacent literals with four-byte
+alignment. Their grouping is inferred, with script `Highlight` kept separate
+from the Ready button so each address is taken independently.
+
+The guarded comparison retains the first 304 bytes of the original 424-byte
+pool at `0x802b1c74`. It shares `Hide`, `MPBot Parent Close` and the 44-byte
+range starting at `0x802b1d78` with the child. The child owns the remaining
+120 bytes from `0x802b1da4`. WhichFlag, IsSkinUnlocked and ValidateSkin
+remain linked context. The parent event handler still emits 44 extra bytes,
+moving the options and child initialization methods. The child initializer
+and event tests therefore run in separate machines to avoid overlapping
+their compiled code.
 
 `tests/test_mp_bot_menu.py` runs original and compiled PPC in Unicorn with
 UI, string, movement and localization stubs. It compares traces and state for

@@ -1,5 +1,4 @@
-// AI-assisted partial reconstruction from GR8E69. See docs/Behaviors.md.
-#if defined(DECOMP_COMPARE)
+// AI-assisted reconstruction from GR8E69. See docs/Behaviors.md.
 #include "AIBot.h"
 #include "ScriptRuntime.h"
 #include <string.h>
@@ -11,11 +10,6 @@ struct SceneNodeLinkView {
 
 unsigned char *CollisionTableEntry(EClsnId, EClsnId);
 
-static inline void ClearGun(MMG_Info &info) {
-    info.gun = 0;
-    info.field08 = 0;
-}
-
 void CBotMan::Init() {
     int actors = 0;
     int botIndex = 0;
@@ -25,7 +19,8 @@ void CBotMan::Init() {
         bots[i] = 0;
     }
     for (int i = 0; i < 8; ++i) {
-        ClearGun(mmgs[i]);
+        (mmgs + i)->gun = 0;
+        (mmgs + i)->field08 = 0;
     }
     for (ISceneNode *node = g_scene.firstNode; node; node = ((SceneNodeLinkView *)node)->next) {
         if (node->AsBotObject() || node->AsPlayerObject()) {
@@ -58,4 +53,3 @@ void CBotMan::Init() {
     }
     InitBotAttributes();
 }
-#endif

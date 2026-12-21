@@ -20,7 +20,7 @@ int CAreaEdge::GetThreatPositions(CBotObject *bot) {
     GetMidPoint(middle);
     int found = 0;
     Subtract(delta, position, middle);
-    if (!(delta.x * normalX + delta.y * normalY <= 0.0f)) {
+    if (!(delta.x * normal.x + delta.y * normal.y <= 0.0f)) {
         CVector3 ends[2];
         GetEdgePoints(ends[0], ends[1]);
         for (int i = 0; i < 2; ++i) {

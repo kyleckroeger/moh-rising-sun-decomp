@@ -2,22 +2,38 @@
   "id": "compare_particle_bounds",
   "source": "src/particles/ParticleBounds.cpp",
   "category": "reconstructed_game",
-  "profile_from": "particlesystem_draw.json",
-  "evidence": "docs/research/particle-drawing.md",
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
-      "address": "0x8005ea80",
-      "size": 3504
+      "address": "0x8005e89c",
+      "size": 3988
     },
     {
       "name": ".rodata",
-      "address": "0x80299c3c",
-      "size": 28
+      "address": "0x80299c10",
+      "size": 72
     }
   ],
   "functions": [
+    {
+      "name": "InitClass__15CParticleSystemP7CScreenP6CScene",
+      "address": "0x8005e89c",
+      "size": 344,
+      "binding": 1
+    },
+    {
+      "name": "DeActivate__15CParticleSystem",
+      "address": "0x8005e9f4",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "Terminate__15CParticleSystem",
+      "address": "0x8005ea30",
+      "size": 80,
+      "binding": 1
+    },
     {
       "name": "UpdateBoundingBox__15CParticleSystem",
       "address": "0x8005ea80",
@@ -25,23 +41,47 @@
       "binding": 1
     }
   ],
-  "comparison_functions": [
-    "UpdateBoundingBox__15CParticleSystem"
-  ],
-  "context_units": [],
   "externals": {
+    "_7CScreen.m_sWidth": "0x80452574",
+    "_7CScreen.m_sHeight": "0x80452578",
+    "g_pScene": "0x802c1c10",
+    "g_pScreen": "0x802c1c0c",
+    "g_WidthScale": "0x802fb1a0",
+    "g_particleSystemList": "0x802fae7c",
+    "g_bReady": "0x802c1c08",
+    "g_HeightScale": "0x802fb1a4",
+    "DWI_alloc": "0x801a8670",
+    "eagl_draw_tex": "0x802fada0",
+    "Init__Q24EAGL12DrawTextured": "0x801e6fec",
+    "GetCurrentTicks__10CPSManager": "0x80066a64",
     "GetParticleLifetime__C15CParticleSystem": "0x800611b0",
     "GetParticleVelocity__C15CParticleSystemR8CVector3T1": "0x800614d8",
     "GetParticleAcceleration__C15CParticleSystemR8CVector3": "0x8006153c",
     "GetParticlePosition__C15CParticleSystemR8CVector3T1": "0x80061474",
     "GetParticleSize__C15CParticleSystemR8CVector3T1Rf": "0x80061400",
+    "_7CScreen.m_sTickPerSecond": "0x802c1b88",
     "GetSystemInitialVelocity__C15CParticleSystemR8CVector3": "0x800610d0",
-    "GetSystemAcceleration__C15CParticleSystemR8CVector3": "0x80061110",
-    "GetCurrentTicks__10CPSManager": "0x80066a64",
-    "_7CScreen.m_sTickPerSecond": "0x802c1b88"
+    "GetSystemAcceleration__C15CParticleSystemR8CVector3": "0x80061110"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "particlesystem.cpp",
-  "original_file_index": 426
+  "original_file_index": 426,
+  "local_externals": [
+    "g_pScene",
+    "g_pScreen",
+    "g_WidthScale",
+    "g_bReady",
+    "g_HeightScale",
+    "eagl_draw_tex"
+  ],
+  "profile_from": "particlesystem_draw.json",
+  "evidence": "docs/research/particle-drawing.md",
+  "comparison_functions": [
+    "InitClass__15CParticleSystemP7CScreenP6CScene",
+    "UpdateBoundingBox__15CParticleSystem"
+  ],
+  "context_units": [
+    "particle_shutdown"
+  ]
 }

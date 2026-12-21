@@ -610,7 +610,7 @@ class SoundControls(unittest.TestCase):
     def test_path_status(self):
         branches = ['absent', 'patch', 'info_error', 'time_error', 'bank',
                     'status_error', 'request_error', 'request']
-        self.check('mix_path_status', path_status, product(branches, [-1, 45]))
+        self.check('sound_pathx_play', path_status, product(branches, [-1, 45]))
 
     def test_userdata(self):
         tags = [[], [b'SPIL'], [b'NYSL'], [b'TBUS', b'NYSL', b'NYSL'],

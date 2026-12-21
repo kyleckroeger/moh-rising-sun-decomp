@@ -127,6 +127,31 @@ class ObjectAndViewChecks(unittest.TestCase):
         for index, elapsed, idle in ((0, 80, 31), (14, 4, 0), (31, 0, 31), (11, 0, 32)):
             self.compare("eagl_profiler_update", sample)
 
+    def test_screen_space_projection(self):
+        def orthographic(r):
+            calls = []
+            r.u.mem_write(OBJ, b"\xa5" * 428)
+            r.wr(OBJ + 224, width, height)
+
+            def matrix():
+                calls.append((r.rr(3), *(r.fr(i) for i in range(1, 7))))
+                r.wf(r.rr(3), *range(1, 17))
+
+            r.at("C_MTXOrtho", matrix)
+            r.at("GXSetProjection", lambda: calls.append((r.rr(3), r.rr(4))))
+            r.fw(1, near)
+            r.fw(2, far)
+            r.call("SetOrthographicScreenSpace__Q24EAGL8ViewPortff", OBJ)
+            self.assertEqual(calls, [(OBJ + 344, 0.0, height, 0.0, width, near, far), (OBJ + 344, 1)])
+            self.assertEqual(r.rd(OBJ + 16), 1)
+            self.assertEqual(r.rf(OBJ + 240, 4), (0.0, 0.75, near, far))
+            self.assertEqual(r.rf(OBJ + 56, 8), (0, 0, 11, 0, 4, 8, 12, 1))
+            return bytes(r.u.mem_read(OBJ, 428))
+
+        for width, height, near, far in ((640, 480, 0, 1), (321, 199, -0.5, 200), (-1, -2, 1, 0)):
+            with self.subTest(width=width, height=height):
+                self.compare("eagl_viewport_ortho", orthographic)
+
     def test_clipped_projection(self):
         def shape(r):
             calls = []

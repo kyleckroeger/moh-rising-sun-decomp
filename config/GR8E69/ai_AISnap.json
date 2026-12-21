@@ -1,0 +1,52 @@
+{
+  "id": "ai_AISnap",
+  "source": "src/ai/AISnap.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800def18",
+      "size": 440
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a2d9c",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "Init__7CAISnap",
+      "address": "0x800def18",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "Update__7CAISnapf",
+      "address": "0x800def28",
+      "size": 424,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GetYaw__C11CAnimObject": "0x800a523c",
+    "SetYaw__11CAnimObjectf": "0x800a5244"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AISnap.cpp",
+  "original_file_index": 990
+}

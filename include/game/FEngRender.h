@@ -24,7 +24,9 @@ enum FEObjectKind {
 // A color as four floats from 0 to 1. Name inferred.
 struct SFengColor {
     float a, r, g, b;
-    SFengColor() { b = g = r = a = 0.0f; }
+    SFengColor() { a = r = g = b = 0.0f; }
+    SFengColor(float alpha, float red, float green, float blue)
+        : a(alpha), r(red), g(green), b(blue) {}
     void operator=(const FEColor &color) {
         int red = color.r;
         int green = color.g;

@@ -1,0 +1,75 @@
+{
+  "id": "scene_HierObjectSave",
+  "source": "src/scene/HierObjectSave.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-ffast-math"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800d2e4c",
+      "size": 272
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a1638",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "SerializeSaveData__11CHierObject",
+      "address": "0x800d2e4c",
+      "size": 248,
+      "binding": 1
+    },
+    {
+      "name": "GetObjectType__C11CHierObject",
+      "address": "0x800d2f44",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AsHierObject__11CHierObject",
+      "address": "0x800d2f4c",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "AsHierObject__C11CHierObject",
+      "address": "0x800d2f50",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "SetAnimationState__11CHierObjectPCci",
+      "address": "0x800d2f54",
+      "size": 8,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_GameSettings": "0x802f80c8",
+    "GetRotation__11CHierObjectR11CQuaternion": "0x800d0764",
+    "SerializeValue__13CGameSettingsR8CVector3": "0x80170d28",
+    "SerializeValue__13CGameSettingsR11CQuaternion": "0x80170d70",
+    "SetRotation__11CHierObjectR11CQuaternion": "0x800d073c",
+    "SerializingIn__C13CGameSettings": "0x80170ee0"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "hierobject.cpp",
+  "original_file_index": 935
+}

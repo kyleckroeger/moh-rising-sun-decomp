@@ -1,0 +1,52 @@
+{
+  "id": "bsgo_destructable_dtor",
+  "source": "src/script/bsgo_destructable_dtor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": true,
+  "linkonce_destructor": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80288434",
+      "size": 84
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.17BSGO_Destructable",
+      "address": "0x802e83d0",
+      "size": 64,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._17BSGO_Destructable",
+      "address": "0x80288434",
+      "size": 84,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "MarkForDestruction__8ISubjecti": "0x8014ad2c",
+    "Destroy__17BSGO_Destructable": "0x8012b1c8",
+    "GetScriptData__17BSGO_Destructable": "0x8012b9bc",
+    "GetSceneNode__17BSGO_Destructable": "0x8012b9c4",
+    "GetProximityData__17BSGO_Destructable": "0x8012b9cc",
+    "_._9IObserver": "0x8014ad64",
+    "_._8ISubject": "0x8014acd0",
+    "__dl__17BSGO_DestructablePv": "0x8012ae78"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}
