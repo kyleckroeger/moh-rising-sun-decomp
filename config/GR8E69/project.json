@@ -3902,7 +3902,13 @@
     "libgcc_pure.json",
     "newlib_cleanup_r.json",
     "libgcc_eh.json",
-    "null_archive_deallocator.json"
+    "null_archive_deallocator.json",
+    "scene_AttachableTankDestructors.json",
+    "load_property_and_pbsp.json",
+    "shipping_cheats_reset.json",
+    "thread_job_queue_dtor.json",
+    "PPCDisableSpeculation.json",
+    "libgcc_main.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

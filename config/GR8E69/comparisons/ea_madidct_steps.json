@@ -1,0 +1,42 @@
+{
+  "id": "compare_ea_madidct_steps",
+  "source": "src/ea/ea_madidct_steps.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x802746c4",
+      "size": 724
+    }
+  ],
+  "functions": [
+    {
+      "name": "IdctColumn",
+      "address": "0x802746c4",
+      "size": 416,
+      "binding": 0
+    },
+    {
+      "name": "IdctRow",
+      "address": "0x80274864",
+      "size": 308,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "fixedmult": "0x80274afc"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "madidct.cpp",
+  "original_file_index": 5065,
+  "sda_externals": [],
+  "profile_from": "ea_madidct_compute.json",
+  "evidence": "docs/Loading.md",
+  "context_units": [],
+  "comparison_functions": [
+    "IdctColumn",
+    "IdctRow"
+  ]
+}

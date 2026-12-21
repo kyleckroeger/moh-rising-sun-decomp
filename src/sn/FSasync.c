@@ -53,8 +53,36 @@ static int g_nFSLastError;
 // Aligned receive buffer at 0x803feea0.
 static FSResult g_FsResult __attribute__((aligned(32)));
 
-// The original header writer precedes this fragment.
-extern void DoFSReadHeader(int handle, void *buffer, int length, int offset);
+void SNDVDWrite_init(int length);
+void SNDVDWriteNoDMA_next(void *data, int length);
+
+typedef struct {
+    FSHeader header;
+    u8 operation;
+    u8 reserved[3];
+    int handle;
+    int offset;
+    int length;
+} FSReadRequest;
+
+static void DoFSReadHeader(int handle, void *buffer, int length, int offset) {
+    FSReadRequest request;
+    u8 *bytes = (u8 *)&request;
+    int i;
+    u16 n = 16;
+    for (i = 0; i < sizeof(request); ++i) *bytes++ = 0;
+    request.header.command = 9;
+    request.header.size = n << 8;
+    if (g_bDoFSACK)
+        request.operation = 9;
+    else
+        request.operation = 11;
+    request.handle = handle;
+    request.offset = offset;
+    request.length = length;
+    SNDVDWrite_init(sizeof(request));
+    SNDVDWriteNoDMA_next(&request, sizeof(request));
+}
 
 static void InitReadCounts(void) {
     u32 size = g_nTotalBytesRemaining > MAX_READ ? MAX_READ : g_nTotalBytesRemaining;

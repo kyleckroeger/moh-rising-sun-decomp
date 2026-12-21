@@ -38,8 +38,8 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x8022fb04",
-      "size": 1552,
+      "address": "0x8022f94c",
+      "size": 1992,
       "type": 1
     },
     {
@@ -56,6 +56,12 @@
     }
   ],
   "functions": [
+    {
+      "name": "__AXOutNewFrame",
+      "address": "0x8022f94c",
+      "size": 440,
+      "binding": 1
+    },
     {
       "name": "__AXDSPInitCallback",
       "address": "0x8022fbc0",
@@ -101,7 +107,6 @@
   ],
   "externals": {
     "OSGetTime": "0x8025af7c",
-    "__AXOutNewFrame": "0x8022f94c",
     "DSPAssertTask": "0x80238be4",
     "AIInitDMA": "0x8022bff0",
     "OSWakeupThread": "0x8025ad04",
@@ -119,7 +124,16 @@
     "DSPCancelTask": "0x80238ba4",
     "OSSleepThread": "0x8025ac18",
     "AIStopDMA": "0x8022c090",
-    "OSRestoreInterrupts": "0x802577c0"
+    "OSRestoreInterrupts": "0x802577c0",
+    "__AXSyncPBs": "0x80230d30",
+    "__AXPrintStudio": "0x80230120",
+    "__AXGetCommandListAddress": "0x8022f21c",
+    "DSPSendMailToDSP": "0x80238a54",
+    "DSPCheckMailToDSP": "0x80238a1c",
+    "__AXServiceCallbackStack": "0x8022e8d0",
+    "__AXProcessAux": "0x8022efcc",
+    "__AXGetNumVoices": "0x802305dc",
+    "__AXGetCurrentProfile": "0x802315d0"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [
@@ -135,5 +149,6 @@
   "discarded_local_functions": [],
   "sda_externals": [
     "axDspSlaveLength"
-  ]
+  ],
+  "original_file_index": 3385
 }

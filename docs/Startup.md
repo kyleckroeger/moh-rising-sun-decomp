@@ -267,3 +267,19 @@ table, mode and priority guards, registration order, all pool links,
 previous ownership, list and tree sentinels, observer links, color stores
 and the matrix lookup. They run the original and source-built functions
 with stubbed allocations, engine constructors and registration services.
+
+## Shipping cheat reset
+
+The [main initializer](../src/startup/startup_Moh3.cpp) calls
+[`CShippingCheats::Reset`](../src/game/shipping_cheats_reset.cpp) on
+`g_cheats` after constructing the static screen. The standalone body at
+`0x80278dbc` clears thirteen words and a float at +0x10 using the existing
+[`CheatsView`](../include/game/GameSettings.h). That accounts for all 56
+bytes of the named storage. Flag purposes remain inferred. The 72-byte
+function and its four-byte floating zero at `0x802993ec` verify separately.
+The float occupies the last four bytes of the [main comparison's
+constant pool](../config/GR8E69/comparisons/moh_main.json). Both units
+compile and check this word with the same profile. Only the reset unit
+owns it in the linked image.
+An [isolated PowerPC test](../tests/test_scene_cleanup.py) starts with
+nonzero storage and checks that both neighboring words survive.

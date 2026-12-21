@@ -860,6 +860,12 @@
       "modified": false
     },
     {
+      "path": "src/dolphin/base/PPCDisableSpeculation.c",
+      "upstream_path": "src/base/PPCArch.c",
+      "upstream_sha256": "e26f80e234006c55db21badab9e21260a3c28891a58a737075b0362520740443",
+      "modified": true
+    },
+    {
       "path": "src/dolphin/card/CARDBios.c",
       "upstream_path": "src/card/CARDBios.c",
       "upstream_sha256": "0da2bddb2117f166b7321141b1134f25c323c4dc27fe41339b0cbf0b6652d876",
@@ -1215,6 +1221,12 @@
       "upstream_path": "src/gx/GXTexture.c",
       "upstream_sha256": "6a4338c827df7f3eaf9a80f7d1ed1719f9467eb2efd3e7cd425e08e47ce19148",
       "modified": false
+    },
+    {
+      "path": "src/dolphin/gx/GXViewport.c",
+      "upstream_path": "src/gx/GXTransform.c",
+      "upstream_sha256": "2e99c84f499da2e7cfd89159fd691d332514c7bbe8303df8007b5d618ca5ff56",
+      "modified": true
     },
     {
       "path": "src/dolphin/gx/__gx.h",

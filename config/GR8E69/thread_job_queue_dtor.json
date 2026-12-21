@@ -1,0 +1,41 @@
+{
+  "id": "thread_job_queue_dtor",
+  "source": "src/game/thread_job_queue_dtor.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80290288",
+      "size": 200
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._Q24_STLt5queue2ZP9ThreadJobZQ24_STLt5deque2ZP9ThreadJobZQ24_STLt9allocator1ZP9ThreadJob",
+      "address": "0x80290288",
+      "size": 200,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_._Q24_STLt11_Deque_base2ZP9ThreadJobZQ24_STLt9allocator1ZP9ThreadJob": "0x8027902c",
+    "__builtin_delete": "0x801a8990"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/stlport-runtime",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-containers"
+  ]
+}

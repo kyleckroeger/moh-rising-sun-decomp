@@ -1,0 +1,40 @@
+{
+  "id": "load_property_and_pbsp",
+  "source": "src/bpd/load_property_and_pbsp.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800f8c48",
+      "size": 108
+    }
+  ],
+  "functions": [
+    {
+      "name": "LoadPropertyAndPBSPData__Fb",
+      "address": "0x800f8c48",
+      "size": 108,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "TLT_FindNextResourceByType__F13TLTResourceIDP24LevelFileContentsStruct_": "0x801a9690",
+    "LoadPropBSPTree__FPcb": "0x80121dac",
+    "LoadPropertyBPD__FPcb": "0x80120af0"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

@@ -114,11 +114,12 @@ receive no allocation. These five comparison bodies use
 
 Fifty-two reference routines include low-level assembly. Six other GX
 functions need paired-single transfers absent from the available C
-bodies. The other two unresolved candidates have storage constraints.
+bodies. Two additional candidates had storage constraints in this survey.
 
 * `__AXOutNewFrame` accesses a 56-byte profile at `0x80426c90`, overlapping
-  eight bytes of `__AXStudio` at `0x80426cc0`. Its buffer ownership
-  remains unresolved.
+  eight bytes of `__AXStudio` at `0x80426cc0`. The later
+  [AXOut work](../Dolphin.md#ax-profile-storage) verifies this function
+  with an address view over the existing storage.
 * `__OSContextInit` uses a string at `0x802deaf4`. The isolated GC object
   requires eight-byte data alignment, moving the diagnostic four bytes.
   One code byte differs. Its data and function stay in original context.

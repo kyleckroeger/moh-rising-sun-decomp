@@ -38,10 +38,9 @@ The comparison uses `OSGetTick` at `0x8025af94`, whose target body is precisely
 a low time-base read and return. The call changes register saves, timing and
 scheduling. All affected functions stay comparison-only.
 
-Two neighboring routines remain unmeasured. Device initialization writes GQRs
-2 through 5 directly. `SendDebugToken` deliberately reaches an invalid instruction
-at `0x801dc998` when the requested debug token exhausts its counter. Neither
-instruction sequence has been replaced with a no-op or a guessed SDK call.
+The [device and draw-token comparisons](device-and-queue.md) cover the
+surrounding software in two neighboring functions. The original quantization
+register writes and debugger breakpoint remain in the linked image.
 
 ## Material commands
 

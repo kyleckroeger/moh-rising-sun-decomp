@@ -1,6 +1,6 @@
 # Newlib restoration evidence
 
-The 110 accepted units and fragments restore **57,180 code bytes in 132 functions**. The 62 libc units contribute 16,988 bytes in 74 functions and 42 libm units contribute 22,808 bytes in 42 functions. Six SN library variants and fragments add 17,384 bytes in 16 functions. Every retained function and generated data section matches the original executable. These bytes are `restored_library`, separately from reconstructed game code. Source adaptation and verification used AI assistance; upstream implementation credit remains with the original authors.
+The 110 accepted units and fragments restore **57,448 code bytes in 134 functions**. The 62 libc units contribute 17,256 bytes in 76 functions and 42 libm units contribute 22,808 bytes in 42 functions. Six SN library variants and fragments add 17,384 bytes in 16 functions. Every retained function and generated data section matches the original executable. These bytes are `restored_library`, separately from reconstructed game code. Source adaptation and verification used AI assistance; upstream implementation credit remains with the original authors.
 
 ## Provenance
 
@@ -21,7 +21,7 @@ Each `newlib_*.json` manifest enumerates complete function bodies, data ownershi
 ## Observed adaptations
 
 - The target `FILE` has a ten-byte `_ubuf`, producing the observed 96-byte structure size and `_data` offset 92. Original `ungetc` accesses and `_fwalk`'s 96-byte stride provide independent evidence. No unknown padding was added to force the layout.
-- Stream initialization calls `_sn_sinit` using the observed unspecified-argument declaration and passes the reentrancy pointer. The upstream `__sinit` symbol is absent. The declaration preserves the target call sequence; the initializer itself remains original context.
+- Stream initialization calls `_sn_sinit` using the observed unspecified-argument declaration and passes the reentrancy pointer. The upstream `__sinit` symbol is absent. The declaration preserves the target call sequence. The initializer is now verified in the reentrant stream unit.
 - The target uses a fixed ungetc buffer. `FREEUB` performs no work, and `ungetc` reports overflow through `write` and returns EOF instead of allocating a larger buffer. Its full error string, including the original write length, is compared. The absent `__submore` allocator helper is omitted.
 - `__smakebuf` selects the stream's built-in one-byte unbuffered storage after the observed file-status checks. The later allocation/isatty path is absent from the original implementation.
 - `fread` uses the original global `memcpyalpha` byte-copy helper. Its name, 44-byte function body, placement and two call sites are present in the original ELF; the helper is reconstructed in C and both functions match together.
@@ -128,11 +128,21 @@ safety guarantee for other callers. The comparison uses the existing
 formatter profile. The compiled length matches, with register and
 scheduling differences (96.22449% objdiff similarity).
 
-## Reentrant cleanup
+## Reentrant initialization and cleanup
+
+The 308-byte unit at `0x80263320` contains three entries grouped under
+`fopen.c` in the ELF. The source uses the corresponding Newlib `findfp.c`
+implementation and a reconstruction of the SN-specific setup. The local
+`snstd` installs each stream's descriptor, flags, callbacks and reentrancy
+pointer. It leaves the buffer size at offset 20 unchanged. `_sn_sinit`
+registers cleanup and links three embedded streams to ten additional streams
+via `_sn_stat_g`. The extension and glue account for 972 BSS bytes.
+[Isolated tests](../tests/test_runtime_completion.py) check these stores
+on sentinel-filled input.
 
 The 40-byte [_cleanup_r fragment](../src/newlib/stdio/findfp.c) preserves
 the original Berkeley notice and uses the pinned Newlib 1.8.2 implementation.
-Only this entry from that file is included. Its call at `0x80263440`
+Its call at `0x80263440`
 forwards the caller's reentrancy pointer and the address of `fflush` to
 `_fwalk`. The [isolated test](../tests/test_sn_io.py) records both
 arguments with the walker stubbed.

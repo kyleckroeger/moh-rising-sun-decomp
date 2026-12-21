@@ -1,0 +1,51 @@
+{
+  "id": "scene_AttachableTankDestructors",
+  "source": "src/scene/AttachableTankDestructors.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80283674",
+      "size": 164
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._17CAttachableObject",
+      "address": "0x80283674",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "_._11CTankObject",
+      "address": "0x802836b0",
+      "size": 104,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.17CAttachableObject.11IGameObject": "0x802e5088",
+    "_vt.17CAttachableObject": "0x802e50a8",
+    "_._13CStaticObject": "0x800a6094",
+    "_vt.11CTankObject.11IGameObject": "0x802e5890",
+    "_vt.11CTankObject": "0x802e58b0",
+    "_vt.7IVolume": "0x802e1c38",
+    "_._13CAITankDoodad": "0x800d7920",
+    "_._11CHierObject": "0x800d04ec"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

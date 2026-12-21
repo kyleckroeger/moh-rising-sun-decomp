@@ -405,6 +405,7 @@
       "src/bpd/free_properties.cpp": "5e6ccb4af115415f37acba5f48b16fc2e4bc9e5648ce7c4438fdc0a67970b824",
       "src/bpd/light_volume.cpp": "c22922ba3e285d879080bb5c45ebb5030b1db234219d2f12b920c79b8aaaf1bd",
       "src/bpd/load_bsp.cpp": "4809d680c3c3e1d721ab6487b6d889a56ca0d6106b030b24033d383033ace191",
+      "src/bpd/load_property_and_pbsp.cpp": "664b1150c6238275869804bdee0b55933e7124731f85daea567ee2f550edf330",
       "src/bpd/loaders_internal.h": "9cf0e42b598440f6653d9b26c84221cc13d363db932c49a5f4e4a5bbd23013c8",
       "src/bpd/navigation_pointers.cpp": "8078d517d1587db2855348bf3cc58e112951e20b9c568ab579ee71e5e0cabdd5",
       "src/bpd/offset_cdb.cpp": "39f0a2cec360a49232e52c10f67c6ea4b6b7eb0a39bae2ad34144df64ec34e2e",
@@ -555,12 +556,13 @@
       "src/dolphin/ax/AXAlloc.c": "947a2101490ce7c8b9577d290435a899665a078eebae9fe5aab9e9fd7fbaf170",
       "src/dolphin/ax/AXAux.c": "1f8e7a82c9687a78ec4406fc4a13ce63d5e7c5f9ca030bb18b274e54a9a45477",
       "src/dolphin/ax/AXCL.c": "d88935540247eb1512da7d03e5c4b7d2dd86d4686cd372ed06029af8ed7d95f0",
-      "src/dolphin/ax/AXOut.c": "a953c3ef9b111e733ada59300c82bfd0ddf94c80acad1155b4de83ad6c5cb3fc",
+      "src/dolphin/ax/AXOut.c": "287200bc5ddd88e140239692a8e01d7732f38d90d8fac69c0d47dadd885e42f8",
       "src/dolphin/ax/AXProf.c": "86370b0b3832a317e8a1aa49bf2010f6a87c2a7a67f163f8137d05f97d0829a7",
       "src/dolphin/ax/AXSPB.c": "862d267d0bb4458a09b25eb81399d273cf83628521970bc781002ca4241d72f6",
       "src/dolphin/ax/AXVPB.c": "e050a7f891156a87f1b4766bd1e5138a0e99c1feaffa52aeb90655da3154bc57",
       "src/dolphin/ax/__ax.h": "2357bb9dbe06cabc45d73aa3e1db833627ba3d564eba3f485bb20d558a1be2b6",
       "src/dolphin/axfx/__axfx.h": "73686c724654e027e956a59e2806002dd51484baedb37791962dc354dee8a43f",
+      "src/dolphin/base/PPCDisableSpeculation.c": "fcc094643f39b7428711c89a57be0166b173a69885dc5780e5c17e6a587fdf1a",
       "src/dolphin/card/CARDBios.c": "f133713b025149a27f75cf037ee2c49dc04f71eaacdd84a21ede03951e3cf81b",
       "src/dolphin/card/CARDBlock.c": "af6009b5e8adbbc7ca67669ac860d04f99cc7cf98138d48ce9bfea20dc96c340",
       "src/dolphin/card/CARDCheck.c": "8f6d3d01cd67812d41ed2e75a8f5845d0b88015ab8f0460e894c72705689f4fb",
@@ -595,7 +597,7 @@
       "src/dolphin/dvd/dvdlow.c": "c064dd1a2a8969650016cf742c7009ac20aadcec5a6ae990b864feab04ea5686",
       "src/dolphin/dvd/dvdqueue.c": "838c3e925ca42504770c215d0c84971680a2d38c5d04bcd40f9e92a8fef3e1fa",
       "src/dolphin/dvd/fstload.c": "d90c3493b439305f26170362d1eff37da7678f42b6cdfcf77f1445a63ed5334a",
-      "src/dolphin/eth/ETHPackets.c": "d1c8af7f5891df0dd669f9197fc460af1af69c5dd47bdcb047d361737309e157",
+      "src/dolphin/eth/ETHPackets.c": "6215815485896c61163be550bfb682e5535013896411d79018e4cfa166aca2fd",
       "src/dolphin/eth/base64.c": "718a42fed1e99d5d30c32f31b2ce542d44ceebd374477978f466168843061e27",
       "src/dolphin/eth/ethsec.c": "df746823b967810cb058acd94eaf8c386c527f4212af45407811e317f6c716ce",
       "src/dolphin/eth/md5.c": "c2c735c768c2145be464170fb3aae755b38fc6b289316884656c80e154ed174e",
@@ -625,7 +627,7 @@
       "src/dolphin/gx/GXScissor.c": "2f0081e9958bb08d3c180487ad0dc2d36c75f69a36dc3bfe727df6cfc1062aa0",
       "src/dolphin/gx/GXTev.c": "d9f0f81ab5ffdfe7ab831dcc6107f961012ed94c353d289ddffff77da8e42180",
       "src/dolphin/gx/GXTexture.c": "6a4338c827df7f3eaf9a80f7d1ed1719f9467eb2efd3e7cd425e08e47ce19148",
-      "src/dolphin/gx/GXViewport.c": "ab6955824c9df1c2f2bc70dcd724b8231935b38c9c5f6e8e1c9285566c83fc01",
+      "src/dolphin/gx/GXViewport.c": "3ac37581a46bc9abcd55e732752dd5775da6538f7db5f578c219609520dbfefb",
       "src/dolphin/gx/__gx.h": "3eaf8e0fac674b708f1c6d05e4a04299c73b289b772ee83654e065ef6396a5ee",
       "src/dolphin/ip/DHCPDump.c": "026eb4dba404e568d978bc23816bca6247354dec3e5cbe41ce0b342c130c65b4",
       "src/dolphin/ip/ICMP.c": "79656afdb473baa0411556d364fea48048fd13122d7262f29b70c03bb33d9080",
@@ -691,7 +693,7 @@
       "src/dolphin/vm/VMISI.c": "89bd1d29ff80c6038061e947285ed4bc6a9a8a459816f8752726bf8bc24ba1a1",
       "src/dolphin/vm/VMMapping.c": "ffd2807089157d7026f07f7e93e9fd2a3f8dc26754e80e0f89dd82c8cd97fee1",
       "src/dolphin/vm/VMPageReplacement.c": "9467cc21873368e90770ea7b0b52271a4d1fad83eaae1e34833fbf3f2610bc15",
-      "src/dolphin/vm/VMReverseLUT.c": "29a9759c294c4efa9975f23f222f9ca526ed15be73c7f86941db4e47888ad5f9",
+      "src/dolphin/vm/VMReverseLUT.c": "2e009fe81176cf2566ef9437a611c9c20afc9685310484bad06628c3a0badf33",
       "src/dolphin/vm/VMTables.c": "6bda70334bba93497ca3b8a19884085fe154bda78ea70e5acd9cc6e49a396bc2",
       "src/dolphin/vm/vm_private.h": "8fc8622f495c7d06d7a85dc84fe392e730e9e6eac01640a8b03232004bcb7a57",
       "src/ea/abortmsg.cpp": "0b79a39d8c558fd89173cd95de69b33e33ddc2bdb3aabb046b3c03ef752a748b",
@@ -715,6 +717,7 @@
       "src/ea/ea_filesys_options.cpp": "92ece39a98c9d6b3f73ca2716c7aa89dc19b1ed84996ce6867cfe194baeb9fc6",
       "src/ea/ea_filesys_options_entry.cpp": "7ac27d62700d2e9c360ea39320252ca2b97272a6c5fbd743295efba81224f93d",
       "src/ea/ea_filesys_options_startup.cpp": "d5e21ff30030b60ea59807f0dbc55310341b03c8f9231801dd69d23431000f89",
+      "src/ea/ea_madidct_steps.cpp": "529e518b52761009279cdd60a264778faa1bcaede2317528b5c6432da9da9aa8",
       "src/ea/exit.cpp": "aee2216bb9de55d7631911b45e6f3f0375214505293efc561cc5dbd69d6751a5",
       "src/ea/filedev.cpp": "1c7e4208404879a1d2e096eb38ec8e3c1f8cd59d5efbce8af985d6341649ffcf",
       "src/ea/filedev_callback.cpp": "b4ecb593574367d80a7bd83565210838099dbf7c108785ca7f2fdb40bda374ac",
@@ -753,7 +756,7 @@
       "src/ea/locatbig_tail.cpp": "cb31096d1baa481ab45660bc3f49c446161462158dae382c55064958c3ed9f9a",
       "src/ea/maddec.cpp": "6bb014591aecb56d42dbb1222b84a6abf150b4ac39633f6381f2a6ddc835f63f",
       "src/ea/maddeca.cpp": "eec5d20b3186b6cf770587709ec304b4f51e1179914f8964f45ee5b212cbc0d2",
-      "src/ea/madidct_compute.cpp": "cff5b77dd22f7c90e63449d90310125f62ba645c435a6223650c9b0c071a5262",
+      "src/ea/madidct_compute.cpp": "03e088d16ec0132a3ffc273e9c1696ab3a9cf98e745fd526e4cc14ac4336e62c",
       "src/ea/memalloc.cpp": "1fb8d6c6965d9916235e6ee35c94a13b67f5d332f5f5adbf44ff3c8285f12e21",
       "src/ea/memalloc_align.cpp": "234ff75d1a19be29f1057aa315e5ef918bcbc8405ab12f7a7a4bcaa3e80cb841",
       "src/ea/memblock.cpp": "9c22c07fb0234fb28e395fc44ebaa5d07b2ae93122bdbfb90b8e1b0da347e3ef",
@@ -851,6 +854,7 @@
       "src/eagl/eagl_default_allocations.cpp": "5c0bbba1da51160c5d16bbe5b03177508cfc37f857128ed252ba38a5646980c1",
       "src/eagl/eagl_device_ctor.cpp": "a1480f118a6de176b8859e3370375d5c6bf7d757208fb0e40e0b0c7d52f9b96e",
       "src/eagl/eagl_device_dtor.cpp": "0510d409d5d989621d6230b1682f017f2eae81b7a7e2443765d3d1d1ef0fe03d",
+      "src/eagl/eagl_device_init.cpp": "12196dfc2a549ba46d306826ac2dc6c44143dcb49d518361cffabc688d2361b6",
       "src/eagl/eagl_device_members.cpp": "77f2c015b18e57bb21d9e7e49b0257e94f1a3468754b9585c8a7187714ce9fd9",
       "src/eagl/eagl_draw_array.cpp": "be5bf37d72f07e197db635bdd41057feb68ba77f0b4f2038e6aa19f5c76f9ec8",
       "src/eagl/eagl_draw_flush.cpp": "32abb64f0d86f3c2007876fc4e792cb2a9bd600b7df941172fff6f0cfcaea136",
@@ -942,6 +946,7 @@
       "src/eagl/eagl_rendercontext_blur.cpp": "38c555783667ccd457f6cb54900b7fe3e4d68d50a8d7a28ac30a644df4b953c5",
       "src/eagl/eagl_rendercontext_break_callback.cpp": "2c0336ad062ce6d5b7ed23cb863d0add71bc0c61803ae60421bdac1a7289013e",
       "src/eagl/eagl_rendercontext_currentviewport.cpp": "5e07bba1d8ae7fc74ecf21a7f65c05764e97698c63d429eba81ad15e3b6b8473",
+      "src/eagl/eagl_rendercontext_debug_token.cpp": "9cb8d7e2253ac251bcac5ada40b8f95f260de31e8179e1d16aa4c3fde683db90",
       "src/eagl/eagl_rendercontext_deleteviewport.cpp": "4496179cdd33a2bdb9b16e129da3cd191655efd04f14c72bea198c56b0a9dc0c",
       "src/eagl/eagl_rendercontext_destroy.cpp": "5d6764181ec02129ef0f336ed82f6042e7b3588a009eca4ebee49d0814a5e823",
       "src/eagl/eagl_rendercontext_efb.cpp": "6ef3178d7b6c662dad47caec891258736a0273e362b108a30558665a0dc92ff5",
@@ -1882,6 +1887,7 @@
       "src/game/shadow_enabled.cpp": "bb3b47c8e8ce85ab1f6cbfbd2f5a2410fcce5f462780575ec285f9c921ee2286",
       "src/game/shadow_init.cpp": "fb457ac54ce214332ec029a5eab39b7e9ad5ad33d3df0c22c2f407b102c7e4e4",
       "src/game/shadow_projector.cpp": "edc0999ffe06dce84ac411695e22ab048da1bb3c0588b66c50e755878d9e5b25",
+      "src/game/shipping_cheats_reset.cpp": "c438e264921665f81f0ec7e9577ec5646dbc44f71835e2eda82b4ab0f299b2c3",
       "src/game/skybox_class.cpp": "57e2bfde26b100c105e2a862073689f9362341c4fc4909f4e19a5d95532076ab",
       "src/game/skybox_ctor.cpp": "6dfb4c874f8c469e0a75128257c1f5799b271002d1bf5389fa99d060effbeace",
       "src/game/skybox_dtor.cpp": "79cd2c149b6a96728b91d9c1cc9efad78acd5eb4b5a263517946e0818d940a36",
@@ -1891,6 +1897,7 @@
       "src/game/surfacetype.cpp": "88645588850e3802162963971edbe8af8607679de8260f145fa4e8c30fb03399",
       "src/game/sys_memory_dwi.cpp": "bda6763f39a247a82c1c09fd4b120a6c759ec46531eddc39b2b14bbc165252c3",
       "src/game/thread.cpp": "c291a3ea9be07858b7ecf134789216020feb64fce0d040f235da94c1cfb123bd",
+      "src/game/thread_job_queue_dtor.cpp": "a6ef14bcb2ae6a0873a7f980744a7b2407361b210949087d56e4bdcd4f7cc1b5",
       "src/game/timestamp_now.cpp": "9d51d78ba4c12696e0aaae7fe1eaef5f4162cf93c31736550e2470a6c524f36e",
       "src/game/toilet_async.cpp": "7da9cce1c7a779eec8ee902b8669beed1c75965125d60eeca14a42131f5f6e53",
       "src/game/toilet_big.cpp": "c18fffcd3004e50ceab944d2a4fee28d140394e83af1ef5eb64ca3dd8e0ab184",
@@ -2077,7 +2084,8 @@
       "src/libgcc/COPYING": "dcc100d4161cc0b7177545ab6e47216f84857cda3843847c792a25289852dcaa",
       "src/libgcc/NOTICE": "716534e14c0b03a99df81151630430eb7611a3be6c7aef72d163d7755b25e328",
       "src/libgcc/defaults.h": "80a6d3ddc1d981789b99116a3316f807cb2e098bc0a8a4dc28cdc077148dd460",
-      "src/libgcc/libgcc2.c": "130d6c342dd4080ffa00e266720b79a518235ac973ecd5e0534e164b7f6fa40a",
+      "src/libgcc/gbl-ctors.h": "9b027b97e9fc558d0d965f16d9c293c5d24be49b78d124f4c807732545d2c277",
+      "src/libgcc/libgcc2.c": "e502d2d9b8999578d713eea14fbf874a2d837ca737f04ffe1d409de09bf74e96",
       "src/libgcc/longlong.h": "1cae2b5f423f80cac204ca82c96e2e1950066d63bc9d505f27cb40fdc96fae42",
       "src/libgcc/machmode.def": "1cb3699a3e86c80ebd2b8698bbd0d098cb339369bbf3a7026282e71ca3a3009a",
       "src/libgcc/machmode.h": "23e978f62f9b1376677035581c3a1ae3aea5cdca88aff96934b4aa45a6e2e14b",
@@ -2177,6 +2185,7 @@
       "src/matrix/translation.cpp": "6da9546bc9ea8c3135552f2a4e8ebdec0d66c977aece73c5335857ceb64728ed",
       "src/matrix/vector.cpp": "3b10137c31cbb0c367c98b151c79e6f730d8308a23f48e4e17fb7f802c995a5a",
       "src/matrix/vector_dot.cpp": "cb4baa174ae4153fdd4a7f95d54642772e3dc8003ea1cd570932f3d8dad5029a",
+      "src/memory/mallocinit.cpp": "341aa256a52c82961a5ceea9fe20105d132c05c113281236857966548ec68e19",
       "src/memory/memory_pool_reset.cpp": "66781c6f21081998e411d6d0c9e29086c58f44f8b5cd860cded42068903e24b8",
       "src/memory/memstack.cpp": "e472593fd57e5103524803aa1e7575b48df0a39a12c3c0d23571762ef21d7a0e",
       "src/memory/memstack_alloc.cpp": "5bef76b004200f8794ac1bcc847165a6da91b23ea58ef17f0045cf76b2fb84fe",
@@ -2312,7 +2321,7 @@
       "src/newlib/sn_math/math_support.c": "2df91991ecb17253db73a72246a26cac09a0fb5b2a75b1ca4e3dd232603f3b3a",
       "src/newlib/sn_math/s_floor.c": "2dbd1f84005bbe0f78e4c2f98cea704d03f164bedb201000b7ff7fa67063a2c4",
       "src/newlib/stdio/fflush.c": "734ccf4f8b90b2e690cc9bddd165260b450f3efa3048b4ca73f71a1818084513",
-      "src/newlib/stdio/findfp.c": "22fa7651a41d2c29b7a9169f90736d25a4cc7be4eaa0b66c2a66098998db169d",
+      "src/newlib/stdio/findfp.c": "00bf5d8b7b4f574d760f83f428730e9d1b4b68d2342ba3692d8f52b9ef5183fa",
       "src/newlib/stdio/floatio.h": "ceb13c8d94569d2ea6eeaecdd2953be30c003222733808e685118aaf12269045",
       "src/newlib/stdio/fprintf.c": "663413fd2d578b1541733a2351969ff753b2019c7feedbc1119d5d43b0b1a521",
       "src/newlib/stdio/fread.c": "e0535febd630a4ad9ed1bccf7f46ba695028e5116563355a84a1c3eb322212dd",
@@ -2613,6 +2622,7 @@
       "src/save/mc_e.cpp": "797d02645741814699af7b8f68ede944441f85a97f021e844fe3dc465db8181d",
       "src/save/mc_f.cpp": "1038791ebad2af39cb5d1070178e5645dde89d8034a6a3e3e4b0b4c027159f55",
       "src/save/mc_g.cpp": "1fa7dfdeb4916083b27ff5f8304aff33850d1606d1c66cb9914c10d0507d8fcf",
+      "src/save/mc_generate_crc.cpp": "9db19a3a1efe3497f658353b35822d4e8725842199cc83a4482b301359b96bd4",
       "src/save/mc_h.cpp": "6d4ea2cd72568b3250cba3ce64dba6c3bae2ea478598f0df6c60cc4521015303",
       "src/save/mc_save_load.cpp": "2322517b13b3be0541b54a303de00469d13c93af7a2ef7ee6a65a175f446f035",
       "src/save/mc_scan_visibly.cpp": "9827ffe8881ee07e6468fef21afeddf5a3a50bed68d6f63442a50911f32dd2b7",
@@ -2682,6 +2692,7 @@
       "src/scene/AttachableObjectDetach.cpp": "848bbabd8f8c3a159cff387d0d797a766204e0c5fe9f9926a8bac53cfb142590",
       "src/scene/AttachableObjectSingle.cpp": "68cac3390afacab1fd0abf4a8a976920f73ce435f8b075c84fe655aa12211366",
       "src/scene/AttachableObjectUpdate.cpp": "717a2967860405f49ea24eec6f4fb30e2079b7b6411fbd49ee1dd14bcdda1a48",
+      "src/scene/AttachableTankDestructors.cpp": "0cd9ae798a9045214e01153c583d4d0e0099c76d0c8a4864125b32d14e0036f8",
       "src/scene/BumpType.cpp": "d73bc7c64710d43ad39cd94e27eced077dd13d7255509db7d66ed1e1e3641ecc",
       "src/scene/GameObjectFactory.cpp": "2b83610a69352b75f2c89c2e0e595641508756c023570d2f3c3548cf76491fc2",
       "src/scene/GameObjectRecycle.cpp": "57eec58a02ff6e26d8e77111594cc7b1a42aae10e4e7b65d452c764f7f4cb82a",
@@ -2716,7 +2727,7 @@
       "src/scene/HierObjectTree.cpp": "b86d5e323712f7d89367d46a674aa67f384314495f6d23108a6f4b72d280b2a9",
       "src/scene/HierObjectVelocity.cpp": "fbe77227ccce5581e23ee626d56aa934853d979f06c91ea7434cbfb14a7b3321",
       "src/scene/HierObjectVolumes.cpp": "6fe6b9fdd5688005fd3aa8c88e52b773dc0903b3da431aaaa07f34c4a8d4d9f9",
-      "src/scene/HierarchyLifetime.cpp": "a51da45fdd8cb4044d89de2ba37d60831514c705553872f8d6a59f01ebd85e35",
+      "src/scene/HierarchyLifetime.cpp": "824c0556499a04781507581a7d19b002fb5647d602e525ca69864d5e2865985b",
       "src/scene/IGameObjectDtor.cpp": "389350e08b61e880be374669a34079ecb04ea6c8f92fbccdd107e16f1b80c5d2",
       "src/scene/MovingNodeLightDefaults.cpp": "c023fc0a918cdf1fb20be3077ba39ee5e6e49503b16bf15c528bb0557145ad28",
       "src/scene/MovingNodeLocalTransform.cpp": "481ce99a553181e2301058e94073e35f1b0790126e6bf571a23e2e5a6a42c410",
@@ -3451,7 +3462,7 @@
       "src/shell/static_start.cpp": "8246bcb7633028ddd795f6a7c7325be940d93f81e7cb797c8a98e39fb6e5366d",
       "src/shell/static_stop.cpp": "4e0f45cbe22baf974c621e4d2147515a09781c89af3a03e63f31231b92badd01",
       "src/shell/static_text.cpp": "5a4217333e2ae2759f0c67cfd72be2f4b00390a47c31c6fba360be1bff988ae8",
-      "src/sn/FSasync.c": "9ef773161b4f8e34615df454d9c8b1cdcb9c8542b73f545fcefc06d13b860dbb",
+      "src/sn/FSasync.c": "83469913f473dcb3cf1d360fcd68bbae2e2b564190ac23c9891dc25e165fa7e8",
       "src/sn/FSasync_init.c": "42415355fb4b3c561537769b6836e04ed4ca078d03f409299ecdf6af965e10d8",
       "src/sn/sn_descriptors.c": "c423b2c3a9fe5ae35b2dba741cb7328a36f7c15425765e3182666476b9174686",
       "src/sn/sn_serial.c": "ea1f428deb8210db4adf908d103406e4478a9b4f14eb6c0bf5d96d95bf84de1b",
@@ -4694,7 +4705,7 @@
       "include/game/EAGLProfileTiming.h": "1e2cbc937de46f76640e4083b45340efe6e35a2bfd917897407a646d0f85b21f",
       "include/game/EAGLProfiler.h": "d842328a1e6a7a0e6e185431cbe2d6a8357c2fef93e4b0bdb322c81a952ae083",
       "include/game/EAGLPropertyParser.h": "71dc0d4dda9bf9df333fbd5172293805881c33b453b5de6f4e89e8f9b623c5b6",
-      "include/game/EAGLRenderContext.h": "458ad423bbd6fe35dbebacf92f5ed646bd7861feb3392282477e21a2e9adc440",
+      "include/game/EAGLRenderContext.h": "28c123680ede5298b0039a3f3ca33786fb3c5ba9abc909eb8ee5edef78a53352",
       "include/game/EAGLRenderContextBase.h": "f9fdb67f82bb9ed2d4f73b7540eadc6f0ef291da24d204eddf2abe63eb184974",
       "include/game/EAGLRenderContextExtensionBase.h": "f8814016d9be48284664c33390a9438076126ff0dd3ac1f1cdc9f353f2b37dd3",
       "include/game/EAGLRenderContextPrivateBase.h": "c2f43c1ffe271d4e1167aaaf8ffd998847975df7323053d8b4a07b2d1caae3e4",
@@ -4946,7 +4957,7 @@
       "include/game/SpriteDraw.h": "0f98c29569b6b770276766df10756b9641c2bbecafa47eec6f5c2a102848ceab",
       "include/game/StartupPool.h": "2565b872040b219aaa419cec911937777d6d55c8510d66fb8038cd4d01100b4f",
       "include/game/StartupStorage.h": "865b521cbf38b0b51efca7046849b9d569fde50c89fdefdded0fdacc493dec2d",
-      "include/game/StaticConstruction.h": "e02c45ddbf6158cda8dc626fd07a7e20785cfadb078d350e76c5b19630ba98ae",
+      "include/game/StaticConstruction.h": "b1f9b11ad8447548cbabe9896086798c00551058e05d3ba4e38cabc40b6c3a68",
       "include/game/StaticInitialization.h": "4d942ef919995f5850a01bf54407e687fb69f593a2591d1cbc7d9f8c01f35184",
       "include/game/StaticMesh.h": "87461304caea8d3e5d4095d7acb4058f71c1f65c7483ce437ef5359856ce593a",
       "include/game/StaticMeshShapes.h": "ad877ed42ca7e0505c0e5a4e8e74c2c862e37383ac6fe88d259aa7e37a8a9367",
@@ -5171,7 +5182,7 @@
       "config/GR8E69/AXAlloc.json": "df459eb03ae7a3c23ccf5d32691a0b6e2b23fbdf56e32a8c0821716f72c1f6ef",
       "config/GR8E69/AXAux.json": "2a19a3cde183e380d27dec670312cb5835a387e184f393dca09886884070b99e",
       "config/GR8E69/AXCL.json": "7e3e9e68f31a60967848453f282550da33c3d5a4a16f931e449454f6e8263fab",
-      "config/GR8E69/AXOut.json": "643f3e1644f61ab872263698d56a36a42170765408e8bd0885f2242da842b9a5",
+      "config/GR8E69/AXOut.json": "578f22a48151a2a57979664a464a61ef1268c06a55445831820c5a957864b875",
       "config/GR8E69/AXProf.json": "bb71b6a6ae74046a92143f278de1d36d56362424df2fdc09b5dea8eee6eb4c23",
       "config/GR8E69/AXSPB.json": "e2747dcf360063b6e8cb71d1b0dfc24b34271aff49af7d8daa2993bc0e12de23",
       "config/GR8E69/AXVPB.json": "b26a16a6144af9833b2fb045b540c7538c8e3a6a236488b6f7ebd1eb7a0a54e5",
@@ -5205,11 +5216,11 @@
       "config/GR8E69/DBPrint.json": "d13a6ff68fe2b523321483d4c835db7a55022de143cc006ec05b2561bc0cb363",
       "config/GR8E69/DHCPDump.json": "f84a545a41bc33fb3073998c454d20ad406d81cd48585d33bdd0e2994c39f571",
       "config/GR8E69/DebuggerDriver.json": "7c528263ab17363e29b54e1020789e009da21608f13f8174c6ab92e31d6a9a44",
-      "config/GR8E69/ETHPackets.json": "2c0a8641d6d7bc99bfb2ed90cd34fbecd2abc79714a04fd6e9dd74fb23bcd033",
+      "config/GR8E69/ETHPackets.json": "881cf01ed2edafe8c26164aa7e93c4b3f8d3ffb186d347fb214138269666dc26",
       "config/GR8E69/EXIBios.json": "07758e121d33c226aa4820183a2a3d9ffb2880e797e2be05fb409ae85d3954c6",
       "config/GR8E69/EXIUart.json": "c46d4ac5e5e05e6cb3356f33aa5de8433f97eba48b70217f21128818b134617c",
       "config/GR8E69/FEObjectCallbackDtor.json": "9e2c17621a2dd08b961e397ff4d4a52030eb0582aece4bb2f3c83375c90c5ef7",
-      "config/GR8E69/FSasync.json": "49281b2605d6d12b4487b784646a40025a6a5183aa1aa17ffa9a1982e5cb1d2d",
+      "config/GR8E69/FSasync.json": "ad1754d5dd57687a14c6af3ae38d7048727ea00ee78f5392c6009a347b283ceb",
       "config/GR8E69/FSasync_init.json": "27bc1876b442b947bdaf99a98322e8e4df47287cc33c19f2c4cc75732688ffcb",
       "config/GR8E69/FogSetW.json": "d8e335bf77352e25d5ced5f69f040e65b63427fb417076270b473b949f199aa9",
       "config/GR8E69/GBA.json": "118c216d7f9c6cb1cbf1a6bbe3eef642c01880e9265c4e8e038c70f5f44edd08",
@@ -5236,7 +5247,7 @@
       "config/GR8E69/GXScissor.json": "dd27e83da867f904e16f610b59469d87425b0ee47b8f8bf7c6d982eceb3a521d",
       "config/GR8E69/GXTev.json": "160fe30ffef9823bfc4706c663d6e8c8f49099cdbb593a7bcc5c12e3e6c60670",
       "config/GR8E69/GXTexture.json": "c622bcb9d345d3f792c5de531161c9c40a84c265bbede6e8e19392fbf81902bb",
-      "config/GR8E69/GXViewport.json": "6f49addb46d5c4afe361314faab70d8130aafdf25b835797807693b770c122e3",
+      "config/GR8E69/GXViewport.json": "4247217e3df8ecc32c706f18b6cdf5b6eb222f7f5fb0c51768a7aa9b5c416ae2",
       "config/GR8E69/GameObjectRecycle.json": "1d9f3db29c9e46d757b817a1411baf8117fb43aeac390e57bb5c67f493c48448",
       "config/GR8E69/ICMP.json": "a66541b8ecabf606ccf72e9d9e1ae8335eecfa7f197d568979d77e4f622bddcc",
       "config/GR8E69/IFFifo.json": "8934ff84f3bfbeed0b9f53a01b4051bb8b233c9365d6e9d4d0c0bbe3e1444aaf",
@@ -5282,6 +5293,7 @@
       "config/GR8E69/OSThread.json": "7247fafd85e72447325aae72d28a8436e988132c9c53c06f6b257734fc00df1b",
       "config/GR8E69/OSTime.json": "9d0f3c31ee59aca3b7562c37e17516fd955d09d5dab2f68dbe5dc1eb8d2fa795",
       "config/GR8E69/OperatorTransition.json": "26397e38f2d0dc06b559a1d48817a8cd4605be8f7818c06168de16e20af29585",
+      "config/GR8E69/PPCDisableSpeculation.json": "155b0129b533b65f0c6a830bffc75f360a49acf20d88c984845b5dcfd3093a00",
       "config/GR8E69/PPP.json": "cd7b2aae1d107a9a3f4d9eb3f33f295b613156740f421bdbd6559fc8490b9dd4",
       "config/GR8E69/Pad.json": "d3a33fb4a73c88e7fb5f39734aec8ef4cbd45b6cbaa56823bce13b8a6146f6e6",
       "config/GR8E69/Padclamp.json": "5997107cb29ce7a712556571acac3dcb64731a599cb5336e623ba3f3d309317a",
@@ -5303,7 +5315,7 @@
       "config/GR8E69/VMISI.json": "888d8fdf1c26c39ce2a05b97fc2495ee812713cd622c0d690c2f7ca6988b5aea",
       "config/GR8E69/VMMapping.json": "140148347062aa73293793898d61e458af323e7621e518b7b8c1be57b494549c",
       "config/GR8E69/VMPageReplacement.json": "9054163578be55a2c2af7a254a53504d09bfdcc3691cefa2868747fa4c447f8a",
-      "config/GR8E69/VMReverseLUT.json": "76744ecf10c8fa22db208030cf5446f85e9579f2b5059bd7a5dd644d4fe8351e",
+      "config/GR8E69/VMReverseLUT.json": "2a24bbee94e5f982f713f2b6cfd8d642e062a191d8649d207a3407951f706d4d",
       "config/GR8E69/VMTables.json": "b7df4b8bce52a1ae6402c070476d409c5503de028a1b193a4b0e63ef2b857f9a",
       "config/GR8E69/ai.json": "7b00f17f4fb56ada896ab693b54981297a779945d629d8e0920f1bffedda5893",
       "config/GR8E69/ai_AI.json": "8f3d9e08962978b341bf757b4956b11c616a6c1d1581ae6c379714b65142f167",
@@ -6009,6 +6021,7 @@
       "config/GR8E69/comparisons/draw_context_fog.json": "77b6622b7a95473c4976d85c99aad2f31fd10cc272cb65d6cdab616ff8251bb4",
       "config/GR8E69/comparisons/ea_avplayer_get_chunk.json": "c08b9001a978926d4386d97ce0f4092bbc758bd11b42e2470bef083dfe0436a9",
       "config/GR8E69/comparisons/ea_filesys_options_startup.json": "e4f801d00b9810aaf04a687150bc8466ba65e3aeb6254e6cc98a9b49d2d86d7b",
+      "config/GR8E69/comparisons/ea_madidct_steps.json": "f03a531bdcd0965affe3dea5cda36e1409841f67781efe5e839d63c156be2b8e",
       "config/GR8E69/comparisons/ea_memalloc_align.json": "17db000516644e23fdfd97dcebeaaf5fb3dc618350335c84179c671b595720a6",
       "config/GR8E69/comparisons/ea_refsize.json": "2f4234ffbf1cdba502efd846ac9ad43a2ce1d0cd51adaf9f695e6bb7baa662ea",
       "config/GR8E69/comparisons/ea_shape_createat.json": "44c0c0c0f94ca9b49460960115cc9ff631b533c71a46c7ebac97a3612472a43a",
@@ -6026,6 +6039,7 @@
       "config/GR8E69/comparisons/eagl_cpt_texture2_env_lit.json": "aecf09730ae22bc5b03634e736d59ffd58889b5054732a58071f5ff3e897ccc5",
       "config/GR8E69/comparisons/eagl_cpt_texture2_lightmap_lit.json": "19b9c79af730c9b45609df3924a64dc95a9c24e9b5b790d3701275b466e0e3c4",
       "config/GR8E69/comparisons/eagl_cpt_texture2_lit.json": "180f75f054082648e587a58cb4e78da345b7790bc1970a2b1820655394e40d3f",
+      "config/GR8E69/comparisons/eagl_device_init.json": "180db7188a99cd2b3cc43e2be2424e7ead13d132d2cc5841fc8b4136d4887f0b",
       "config/GR8E69/comparisons/eagl_draw_primitive.json": "e392b2232d59bec24bff00cfcb056f05e4bdff10a2d7f86496b306f14f17282a",
       "config/GR8E69/comparisons/eagl_model_textures.json": "98077744daeb44cb0e8701d38e07d3417ad541754f2dc4370f68ac01ad0bc0f0",
       "config/GR8E69/comparisons/eagl_print.json": "69e8c6af041b67478cb25660b4e579b9d5b0c77a87cbc7e935ad5771deefc201",
@@ -6034,6 +6048,7 @@
       "config/GR8E69/comparisons/eagl_profiler_section.json": "f4fad3087acdac485360d730cc46e7a7c4024b220b52e1c625d2916b334339ff",
       "config/GR8E69/comparisons/eagl_profiler_startup.json": "676eb2c0c80d71307054ead027e87d5c16841a7e74f7e78cdb0da893518f8bf1",
       "config/GR8E69/comparisons/eagl_rendercontext_break_callback.json": "803e45ee4ea056f15a203275be57902894229a73e13b55acc5f063c38c2ecfd4",
+      "config/GR8E69/comparisons/eagl_rendercontext_debug_token.json": "c7b123c309a1d5bd390029ebd05d8562767876e1c0a3427e7090ecdeae94fb6d",
       "config/GR8E69/comparisons/eagl_rendercontext_finish_frame.json": "4c78a2dbdfa7ec2f25acd25dea1541274b2cd391d5ab99069f673796f1072e50",
       "config/GR8E69/comparisons/eagl_tar_constructor.json": "f26a5ce788262a739019a0142df942cc82d6ec3859e5666efee29af7ef133ed7",
       "config/GR8E69/comparisons/eagl_viewport_shape.json": "5be8743b7f9f84e88f1dec4dd18cd4aef2ffee20e9013ac7d8621a008640d7a2",
@@ -6161,6 +6176,8 @@
       "config/GR8E69/comparisons/loading_DynamicLoaderResolve.json": "21ac806baada6c9487c9b13326f3112653613440e883f69ea396eb95d9e4a4e2",
       "config/GR8E69/comparisons/locale_string.json": "6464e9e38efcad2cddf7b0ad9a2d1529c94b599997d6c7e76660d678f58db40a",
       "config/GR8E69/comparisons/mainloop_azimuth.json": "d1d068c44b9d2b2523c9a44408c4f31ad47ccdb91d8c2b147c654b0c1467b724",
+      "config/GR8E69/comparisons/mallocinit.json": "ef32152272b34de91e401bb80a79abba89f95d2a5ab2c176364b644b17d38d67",
+      "config/GR8E69/comparisons/mc_generate_crc.json": "a23333bfc1fdd87ff93da73d50a9222508d7e4c575f1e2035a6c459f53cb9c4d",
       "config/GR8E69/comparisons/mc_public_card_queries.json": "70080603c103c23342e41d66d01321911ab720f086421af1f28495e18c101d7d",
       "config/GR8E69/comparisons/mc_task_end.json": "46a39fcf0c3b78e8531a745de950e6febb0bb4cce7b7477a00ea0e55d28fd96b",
       "config/GR8E69/comparisons/mc_task_singleton.json": "e737979aa9d90712783cce6f2aef7e4d3e92b53551394c29258ebb8626712e9b",
@@ -6181,7 +6198,7 @@
       "config/GR8E69/comparisons/mix_voices.json": "6aeeba165168acf1459f73d9ed4ed834df085033c96b6f9937ab489bdd76f693",
       "config/GR8E69/comparisons/moh_ai_voice_lookup.json": "cda3a9c891452f6e7c2bb36f82b278603487a7cb11c2adf1447c8d41c2e66119",
       "config/GR8E69/comparisons/moh_dialog_send.json": "cb26b5a9dc570fe3bde8cf16951dfb9491a68f6eaca6dd213be1d8710b50412a",
-      "config/GR8E69/comparisons/moh_main.json": "cabd58333eb6d7066760bbcfb3dfabc2c5a1988c7f03fc3b4e93410eeef7f0c7",
+      "config/GR8E69/comparisons/moh_main.json": "54a0878be5a3647331a4cf50e5342a7f20a7c4766abae2172442f69aacf9a0d1",
       "config/GR8E69/comparisons/moh_script_alias_dispatch.json": "a4c4b2baff45086f742536148832b3ab118701e9cf2a72ab8edb9581c8c083a0",
       "config/GR8E69/comparisons/moh_vehicle_add.json": "ef1d3e3887c031bbb75413bca589cb783e368f2abbbe29c9379204f6c7b5ef30",
       "config/GR8E69/comparisons/moh_vehicle_end.json": "7d99c036868cb1e9747dee4a0a2a8c015a3f0733375a56983b487e0f1fa4dcbe",
@@ -6323,7 +6340,7 @@
       "config/GR8E69/comparisons/weapon_factory_load.json": "8b36319da456204825b14007eb87167495c52562c17540c42907bc80f94b5ee3",
       "config/GR8E69/comparisons/weapons_PlayerWeaponFlash.json": "5a5240e0a46b6418d7b22ffa177d56079436ac0fd07da0b5a45134325dd98b90",
       "config/GR8E69/comparisons/weapons_WeaponInit.json": "bb1550f3f515fcaa11f977a4e6e45eefd4d2e2c6cf5a2c67b2ed5ef32bc1b6c3",
-      "config/GR8E69/comparisons.json": "08fe49d906b7043e7518f4ece5f7d777c44498cffa780cef6cc8b1086b23f7b9",
+      "config/GR8E69/comparisons.json": "f7205f148a1468745829aba0ba916cd6385cc6e7701dcf0fb1c9b0151b9f3d7b",
       "config/GR8E69/compartment_clamp_color.json": "57e8fc5d6c7f26900bc695bde6dc0f6058bbe17ab71d8f31bc140d28e98665a1",
       "config/GR8E69/compartment_class.json": "e200db3922574fea1fda296621d88f1032c34b49d2d8771f4ecd73d2ffb94f23",
       "config/GR8E69/compartment_deinit.json": "5b71a6b41f1aa5d85650bd794f7aeda24866249753978dff9aac1b43767a4890",
@@ -6384,7 +6401,7 @@
       "config/GR8E69/device_set_actuator.json": "59ec52a7ab067a2b4f409da858ae6b8c51d52557edf88cadc0beb1e5d2c734e9",
       "config/GR8E69/device_set_port.json": "4d7d04772c196015bd5d57fb14553497c628a69e2dd64a44485f5d64adf4f7d4",
       "config/GR8E69/dolphin-network-source.json": "b4c2f4d7ae2ee70a3d3dce60d47b6d63b46c96992ac15f715e3737f674e48e86",
-      "config/GR8E69/dolphin-source.json": "a7d65c572c65fa636793d2b8dc80394f66c35f251961f5cfa48c1e0e770d57ed",
+      "config/GR8E69/dolphin-source.json": "68166cf645786717e2cc7671f409c1dbf4f873a66b9e17ff1c6703c50a5b8866",
       "config/GR8E69/draw_context_begin.json": "7a5504ad2d7092dd26700b1308345520ff30fba18f392171339756a881ff0eb3",
       "config/GR8E69/draw_context_commands.json": "47d833498fde3764f1415b668a90a6b4d7ffed4364c354c1eeeaccd2015c46ed",
       "config/GR8E69/draw_context_dtor.json": "97ad9b111b0a33bff8f791d814b10e01221002702849ee33d0a06c97e88612f8",
@@ -6449,7 +6466,7 @@
       "config/GR8E69/ea_locatbig_tail.json": "97e626d1b280764969830c1170bbef289eb95eacd8e7c58cd7c7e9260b229f88",
       "config/GR8E69/ea_maddec.json": "cfc7362e74eb63ef3d4456a53560b3d93f35d681b4dc7e9b8434f91fb2d7a453",
       "config/GR8E69/ea_maddeca.json": "617b4cab9db4a0ab0ee4f9e6d6d80eed6a1905a574b2ce389ab875fd671c3b7a",
-      "config/GR8E69/ea_madidct_compute.json": "00166be4bce5e22164f38a9ae95015881aad9ebc235b0b3dafc6e85e49aac14b",
+      "config/GR8E69/ea_madidct_compute.json": "74023dc57d7e438b63d3473560d6926fc260d3c92c019024071e020ee90f1fb2",
       "config/GR8E69/ea_memalloc.json": "4030127de92d45cef89b8bcbc97b5dce59122c4f49a385ce0d6cf6f3ae6a25f0",
       "config/GR8E69/ea_memblock.json": "d8bcb16d5b7e3784e63c0f2de83e1e3741b9dc84d3673d81e08b98a95d0117a0",
       "config/GR8E69/ea_memclass.json": "eb7a1e4cc122a6d8ba92ac3e58316eabc3280aa08e652382985df1b13c216581",
@@ -6616,9 +6633,9 @@
       "config/GR8E69/eagl_cpt_texture2lightmap_render.json": "6f30e4d42d0062d02caf49bb7ff1b9a9a5187e15957005538b33bad2e77727e4",
       "config/GR8E69/eagl_default_allocations.json": "df7941661ef386f105a3416a744e18887c1349fee78d193e9a0395ba1b87ef97",
       "config/GR8E69/eagl_device_cmn.json": "2460b553e202f8e3f7f0cc38100893534f7954966c2edef221857890caa0878e",
-      "config/GR8E69/eagl_device_ctor.json": "6b10b53229102c901894b118bd48e819a68553343d4b87bd1c78cfd570ed3eb9",
-      "config/GR8E69/eagl_device_dtor.json": "59afa168789922dcac03fd773048b112d58cef1122de688ee5e52fdc1895b10d",
-      "config/GR8E69/eagl_device_members.json": "c14f7ab6c613d1db83282b174f17b25cffff74a91cae4e335808d86a0c652a88",
+      "config/GR8E69/eagl_device_ctor.json": "0797212de5fab89871aa484a19bc018e07f926e2258beea1317aea5344b5f6d0",
+      "config/GR8E69/eagl_device_dtor.json": "22ab8002fa7fef09d302e704fae1ecb2fd39f28df322287ea979c94b99203ca6",
+      "config/GR8E69/eagl_device_members.json": "673c0aacdab8b3a087ebc0864e5a50fc8803c6de67b72b617dd5ca38241cdfb6",
       "config/GR8E69/eagl_draw_array.json": "20300e1e35699aa44a4cba26f35fcd8d5d319a80500308c01fda888d84119d32",
       "config/GR8E69/eagl_draw_flush.json": "2176f0ec966c4c7de401439463c8f7e4b0a623da057ed002087fef95b04301aa",
       "config/GR8E69/eagl_draw_geometry.json": "27ae9e81a1ad26ca5d5a98cf072dadff7b5bcabf13f6dc4431e53c25d7a0a114",
@@ -7273,6 +7290,7 @@
       "config/GR8E69/libgcc_eh.json": "5a618fbe748e305e531030c2a3792229286327af24f0da741e7d234df7cd5ebf",
       "config/GR8E69/libgcc_floatdisf.json": "bd435a4ed298b581ec692a372198295589fb94d0287edce30db5f1379704bfff",
       "config/GR8E69/libgcc_lshrdi3.json": "b00b2cc4e33f5a1ea51cf19e268f11c21739f802782d30ca52820a07ea365c29",
+      "config/GR8E69/libgcc_main.json": "dc32d443f514a3afcd16ee2b6f7513d8aac52e602b92c3ebb96cae45a232e2fc",
       "config/GR8E69/libgcc_moddi3.json": "e0e10bd4d216bc9e6decc62529f87b2299dd1d5d2d7e38fa85d028c85cd5c0fc",
       "config/GR8E69/libgcc_pure.json": "2234bffedac2ddae89a2c0092a068d7b5d1842ed909963e24972283c73c890c6",
       "config/GR8E69/libgcc_udivdi3.json": "a67373f61aea37a44fab7a5c6e6e03a41c52c9a1eef5c14ffd64b915dc8c9584",
@@ -7309,6 +7327,7 @@
       "config/GR8E69/llex.json": "8b9e0adf7b6cee93eaaa63cc0f928163181057456f431d385df183319c4d0ece",
       "config/GR8E69/lmathlib.json": "51899835a51deba0c1c67ba0b6990e4c8bb952b15cbd8cdbd18a6c39a41fe246",
       "config/GR8E69/lmem.json": "50eb92b479e35bed12877647ea9ecc4bc675e7d8ee089d21104de03838f5ec3e",
+      "config/GR8E69/load_property_and_pbsp.json": "3fd34d87294c88ea6ffbac4908daa6165802f4fd66f81b953f4e86ec24a1462d",
       "config/GR8E69/loading_SymbolPoolSearch.json": "80a5128fd4d768f8c5096cd7318ab5fe22fc6fb66be6adf41411f82358e1b892",
       "config/GR8E69/lobject.json": "5679b667bf39a1876e7b5d4504b34bf213d2ef3fd888e6eb510f1dfdce3ba0ff",
       "config/GR8E69/locale_file.json": "89d692bcfdc5d398ab6a8c77477074c591a9c55e041e1b1e7d250f1d20519bb0",
@@ -7555,7 +7574,7 @@
       "config/GR8E69/newlib_atof.json": "06db5b560d38d122735793511718c0aa1d7170377fe085ec3955beb16043276c",
       "config/GR8E69/newlib_atoi.json": "8f7de4e3f3ecfbb4213c0b6a0e1556ec8bb367c6b00918313aa0dddd7e71a171",
       "config/GR8E69/newlib_bsearch.json": "166bca944de9cdb7204251162024932be8685ae8d7df487ea09f137415464159",
-      "config/GR8E69/newlib_cleanup_r.json": "127678548b0a6b317e08a032ddffc48448bce4810a89b672bdbed875200542de",
+      "config/GR8E69/newlib_cleanup_r.json": "cd9b6b3a000fc0f84f505bc9b8d2b414981bce7b887ee52678839066518e1274",
       "config/GR8E69/newlib_closer.json": "2de36dea96f259392a368e26e4839b0bd629a1e0811abd7422bb8b0d5ebfeba2",
       "config/GR8E69/newlib_e_acos.json": "829cde26b891db648656fcae5c8bd627d3c719def519ae3972f8e1a191d89ee9",
       "config/GR8E69/newlib_e_asin.json": "7d4290279e9c0aa479d0025f8de30eb7754dda685ec9c21c91672a65f6a1f690",
@@ -7830,7 +7849,7 @@
       "config/GR8E69/popup_message_dtor.json": "ad615c2d02ccd9d8fdee2dcbab40f5598d04222fc26509841431b89f6c5c011b",
       "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
       "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
-      "config/GR8E69/project.json": "225e5686dc368707ac2ef37bf01f4d1be2fe452f00f94361965d242aeebff52e",
+      "config/GR8E69/project.json": "07295c068e1380ce28a947f5702aae47c1679c5911aff258653aa53f1822a34f",
       "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
       "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
       "config/GR8E69/projectile_collision_id.json": "f5218fa896d09cc78c143f20c86bf74f21af1c0b47093737d74acd284b8c5bf5",
@@ -7959,6 +7978,7 @@
       "config/GR8E69/scene_AttachableObjectDetach.json": "b6047e294a73ca1d2d3fb160f56b0f3ba205ed9f73e8a28a002217d51ec85beb",
       "config/GR8E69/scene_AttachableObjectSingle.json": "88642942957cb02266be0ea25ce7c3320edd4df9d2d445746460506b3ef535ff",
       "config/GR8E69/scene_AttachableObjectUpdate.json": "22767829235bfc73e8bc59a7c6752a3471838a1bf9a7423bc1abc491b2329c4d",
+      "config/GR8E69/scene_AttachableTankDestructors.json": "c2fb7d3afe9fdd622428694562c5eca7b34b15a51e417ba89577037dbea57159",
       "config/GR8E69/scene_BumpType.json": "3cd2c496138b3593785da57124d46cbd2610f902dfdbc4e469fa5172c80025a9",
       "config/GR8E69/scene_CompareConstraints.json": "c0e56fe604c0d95676276f7cbab7640c3a604870490d7b719ee6b21149c595ba",
       "config/GR8E69/scene_GameObjectFactory.json": "2edf26b2e25a52b8c55fd926eb252664d4e02ab8cc3ac7820fbba0cdaa40c0c8",
@@ -8692,6 +8712,7 @@
       "config/GR8E69/shell_updateunplugged.json": "550dc905e337655814ce4b1c61e048ea4fb17446e2dcc0f8df344047f0933335",
       "config/GR8E69/shellfactory.json": "f75cf598ccb6f0a7dfb57cad1d59d5889e4a6eb7d088c0875eeeb152c6915224",
       "config/GR8E69/shellfactory_lifetime.json": "0aec8fed0147de53571d3d50383f6bcabc4a9442cfe6390fa675d89b8aa255b9",
+      "config/GR8E69/shipping_cheats_reset.json": "c09bae344ecf5ecea9854d8faa46f4ca275cb68d284a7761b2e9cb358545cad0",
       "config/GR8E69/skeletondata_attachpoints.json": "88488208dcaa028993bd0217939358518d17a554cb771610e00762b22b5298a3",
       "config/GR8E69/skeletondata_bones.json": "f6c06b090ff6eb26a460274f98e137ad0eb9e8e651fe6ca0fa05c56ab0f06b86",
       "config/GR8E69/skeletondata_cache.json": "7b4b5e89aa3acd29ad10e87bee03533e771319de753e29fbab70aa41eb96b5cd",
@@ -9073,7 +9094,7 @@
       "config/GR8E69/startup_collision.json": "2c3fa587e47ac8b23e68d8c904b540c1360b11ec57dd04f1198d1fe1638278b4",
       "config/GR8E69/startup_compartment.json": "1289463fb0c6463c2bf0d8ca6c5b128247ccfde73e471c3165b09a4a206660a3",
       "config/GR8E69/startup_decal.json": "b732ce751248ff761b17f7259b3c69e871c90339fc6a09ac8cfe3f520e998b15",
-      "config/GR8E69/startup_device.json": "f7fb522b627d482649b0eb22d4a3d8915447bcabfd96bea23217ca4589f8b26d",
+      "config/GR8E69/startup_device.json": "74f30ab01b68183535737c19f82a3273a1e0fe7108a7efec467244d5a3a43b5a",
       "config/GR8E69/startup_deviceEntry.json": "4b105d3c44d4dfb32b1959cabbce8613e065b47a5b92cabdd267210f96e3d4e6",
       "config/GR8E69/startup_device_cmn.json": "338d3a8d10d28528f38ef6aebfd92b6fd9735b83c4762b6c5e7e3ad897593aad",
       "config/GR8E69/startup_device_cmnEntry.json": "959a04facca9a5bccdffcd3204d3d89cd49bed1a1a870cc8fcc34af7c7519220",
@@ -9362,6 +9383,7 @@
       "config/GR8E69/sys_memory_operators.json": "593181060ad84668f2fdb91654d17a410ae9aaaceec9493f698e682fe683b96b",
       "config/GR8E69/system_thread.json": "acc2b375abe689513557a886571fdbc798999461156e31233c3751356cdc5d4b",
       "config/GR8E69/target.json": "48fb9548419f5549d49ebba1794d3193398e58c37c0d15569e6ed1810d8adb8f",
+      "config/GR8E69/thread_job_queue_dtor.json": "4a4963e5dcd9a2d2879f014265808f8f8d1a47e62cf9c7069d48ff81b0eefe7a",
       "config/GR8E69/thrown_accessors.json": "6b256ab3fbe4b068539a2e125fee54b0d77a57f5580e2c54d92df8ccbddfb6ba",
       "config/GR8E69/thrown_bullet_bounds.json": "dc581b821c584b8e2741553d516bee3f52463f8d4666128867764bf382de9882",
       "config/GR8E69/thrown_bullet_collide.json": "e580e5f9779d0c7377678c091eb819053e18a60b989abd7605ff7c0adc48929b",
@@ -21133,6 +21155,182 @@
         "target_object_sha256": "d3b1379cfe9c1a0be2b33430985ea829fdb3ffe0ca58d5abd976a5163f1b91bc",
         "diff_object_sha256": "64f5608b585da5b7129a88071b7c8f34675e68808de08adff69b8d9859771a0b",
         "diff_sha256": "2189f80880e51e628a7aabff0eeccbd5999eb0b32493eb04f723cedaf70e5b0b"
+      },
+      {
+        "id": "compare_eagl_rendercontext_debug_token",
+        "functions": [
+          {
+            "name": "SendDebugToken__Q24EAGL22RenderContextExtension",
+            "address": "0x801dc914",
+            "size": 156,
+            "binding": 1,
+            "compiled_address": "0x801dc914",
+            "compiled_size": 152,
+            "target_sha256": "9a5a03b424202f18bd33847892df2ce3341127a439b51cc15b392e83df976354",
+            "compiled_sha256": "0184e307c3f67dafd926a9a90025e070a88360b1995473cf6ecda032076a223f",
+            "differing_bytes": 23,
+            "status": "partial",
+            "objdiff_percent": 97.4359,
+            "fuzzy_match_percent": 97.4359
+          }
+        ],
+        "object_sha256": "fa53e9947713f39b9823f22a3a49b46dc8adc0c5d4cd492703f4b2a6bccb72b9",
+        "linked_sha256": "f6d81d61e18edb5facc74670276c3af994f5d9882b30d5b266206030d833814d",
+        "target_object_sha256": "30830e9da8ec41f15078abf855ef05ef742132ba93c4c72300c5005eaa5f1cf7",
+        "diff_object_sha256": "e4c97f9e5636db30c34052bb88ad0fb1a965ed7872e285368bf9fbadbfb39155",
+        "diff_sha256": "ea22b97a0c115fee12e7fc456a6b2f82adbadc968e10e90d0e4c6cd1b33c4653"
+      },
+      {
+        "id": "compare_eagl_device_init",
+        "functions": [
+          {
+            "name": "_._Q24EAGL6Device",
+            "address": "0x801daea0",
+            "size": 356,
+            "binding": 1,
+            "compiled_address": "0x801daea0",
+            "compiled_size": 356,
+            "target_sha256": "f5139954288e09ca5b342f2e0c4a8d2440025e03f8710ca729d6d951f942a671",
+            "compiled_sha256": "f5139954288e09ca5b342f2e0c4a8d2440025e03f8710ca729d6d951f942a671",
+            "differing_bytes": 0,
+            "status": "linked_context",
+            "objdiff_percent": 100.0,
+            "fuzzy_match_percent": 100
+          },
+          {
+            "name": "__static_initialization_and_destruction_0",
+            "address": "0x801db004",
+            "size": 56,
+            "binding": 0,
+            "compiled_address": "0x801db004",
+            "compiled_size": 56,
+            "target_sha256": "423c4aa3817823e8f1b59a88c95f996938f87d293e5ff53109040a555252e9b9",
+            "compiled_sha256": "423c4aa3817823e8f1b59a88c95f996938f87d293e5ff53109040a555252e9b9",
+            "differing_bytes": 0,
+            "status": "linked_context",
+            "objdiff_percent": 100.0,
+            "fuzzy_match_percent": 100
+          },
+          {
+            "name": "__Q24EAGL6Device",
+            "address": "0x801db03c",
+            "size": 68,
+            "binding": 1,
+            "compiled_address": "0x801db03c",
+            "compiled_size": 68,
+            "target_sha256": "968066c3b70cc4132adc977e88013a292990fe40880724198759384444782c20",
+            "compiled_sha256": "968066c3b70cc4132adc977e88013a292990fe40880724198759384444782c20",
+            "differing_bytes": 0,
+            "status": "linked_context",
+            "objdiff_percent": 100.0,
+            "fuzzy_match_percent": 100
+          },
+          {
+            "name": "Init__Q24EAGL6Device",
+            "address": "0x801db080",
+            "size": 284,
+            "binding": 1,
+            "compiled_address": "0x801db080",
+            "compiled_size": 236,
+            "target_sha256": "7f396178d7222f2e0523bd8ff55180419570a3135e511f1657b614d1ccc0d2a2",
+            "compiled_sha256": "ba797a52fd6166c2115ee45719b556e376cf9d028bcb0af6d3ddd78228c986a4",
+            "differing_bytes": 248,
+            "status": "partial",
+            "objdiff_percent": 73.42254,
+            "fuzzy_match_percent": 73.42254
+          }
+        ],
+        "object_sha256": "d1caf23af8890152f35aba1513474cc5c8e36c45e17051409c1700711c4e4e32",
+        "linked_sha256": "041f55dbca15caac3f3bfc06650ff2d06fb7cdd1ae6c3ac146a16d52fda5e175",
+        "target_object_sha256": "7f535b0312ab2f3d75f276fb1706ada0891634e280e002cb7a91c8c91cddd405",
+        "diff_object_sha256": "60362a793f393101a23274ce780fd78d57232267ee106747fa93a417d8d1553f",
+        "diff_sha256": "4a7fcdfd785cc6cce92e423077456ef01ddb205151540783e9d10bb78119aac9"
+      },
+      {
+        "id": "compare_ea_madidct_steps",
+        "functions": [
+          {
+            "name": "IdctColumn",
+            "address": "0x802746c4",
+            "size": 416,
+            "binding": 0,
+            "compiled_address": "0x802746c4",
+            "compiled_size": 416,
+            "target_sha256": "a15a25bc614f8a2aff3c22559ff117d0f18c9659e2986befe40103956d53f329",
+            "compiled_sha256": "faf329b5a5e8e28009e273512c1cf601fe3fa1d13a1733cb8c309493fdd3ceec",
+            "differing_bytes": 89,
+            "status": "partial",
+            "objdiff_percent": 84.06731,
+            "fuzzy_match_percent": 84.06731
+          },
+          {
+            "name": "IdctRow",
+            "address": "0x80274864",
+            "size": 308,
+            "binding": 0,
+            "compiled_address": "0x80274864",
+            "compiled_size": 308,
+            "target_sha256": "953e30765e3cb85dafad17c0a49685e3c3b5448c1d3106bead937a197fce0eb3",
+            "compiled_sha256": "15b88c8868e06516c7fdfafb1142bf50b72d1ecbf9823499de61bfad4226b3de",
+            "differing_bytes": 83,
+            "status": "partial",
+            "objdiff_percent": 78.80519,
+            "fuzzy_match_percent": 78.80519
+          }
+        ],
+        "object_sha256": "1c8f0c0cb6035855f87d9fdea9027b86d17dd7c46b02f6494dd4f7077b5dab60",
+        "linked_sha256": "a5826e74ac18bdb639ef7f4fe82efe862914da288d5cb6dd233d20d5fbf1c062",
+        "target_object_sha256": "9d8c86e64204a0737732569039fa37a58e87504f33bd3758ba4e2c6bcd57b6e1",
+        "diff_object_sha256": "9f53a74112ed127afcd5ac05e507389e5d545a64ea1dda5a81196503e107859c",
+        "diff_sha256": "f885bc8f2d18012d1dd837bb7878766afb942341bf8e0b6e7c7afa50881404e8"
+      },
+      {
+        "id": "compare_mallocinit",
+        "functions": [
+          {
+            "name": "mallocinit",
+            "address": "0x801acddc",
+            "size": 572,
+            "binding": 1,
+            "compiled_address": "0x801acddc",
+            "compiled_size": 572,
+            "target_sha256": "e519855c19846ccabb337be187d3435b731022038f2ab8fa69b057c9dd12bda4",
+            "compiled_sha256": "988fe096fd647562034e75d4d502a19546563e5ec15dc1ed90f590b03842323b",
+            "differing_bytes": 12,
+            "status": "partial",
+            "objdiff_percent": 99.77622,
+            "fuzzy_match_percent": 99.77622
+          }
+        ],
+        "object_sha256": "4da388bd18e2d103fe63b226a6e30e7a6fed91c04020d307e77be6fb7116a110",
+        "linked_sha256": "79fe7e65f2dcc9a665eb38a97512a8671e4ac67aa445b151753e33a03aa1f804",
+        "target_object_sha256": "334f897e2d7c3f2dd7e054e3cfc49ebf174f92d6e8c904d8b4df8ab08409dad8",
+        "diff_object_sha256": "a13bc1741aff510647807ee95e3a958dbf7ac79fd38c1de0cd23774d52b09840",
+        "diff_sha256": "b22f08012d1f261e8356cf403bc060d6099dc90a9c2eb03ec8a6f91c9b952e93"
+      },
+      {
+        "id": "compare_mc_generate_crc",
+        "functions": [
+          {
+            "name": "GenerateScratchpadCRC__Fv",
+            "address": "0x801a3028",
+            "size": 252,
+            "binding": 0,
+            "compiled_address": "0x801a3028",
+            "compiled_size": 252,
+            "target_sha256": "487bfec0d6d368bd323df0e8a2bc5ff15c0f6d1e38eed8c531c854280ae82f0b",
+            "compiled_sha256": "70f2f6a4dc0e0382d8ff191d3b299b3c3fd6ed09583f90c461cb319d37103928",
+            "differing_bytes": 16,
+            "status": "partial",
+            "objdiff_percent": 95.87302,
+            "fuzzy_match_percent": 95.87302
+          }
+        ],
+        "object_sha256": "1479f938368ecd5b3b51c144576d23486be795816040a923bb4c8c9ee1b4cde3",
+        "linked_sha256": "328455f0c234d8bff711484a82c30e626d9a433817d296289435eedfebea3cb1",
+        "target_object_sha256": "a43968fe7f23a7e3347b9d21ae16353cb4246da6973c1df9e14e37c1b76a97fb",
+        "diff_object_sha256": "c6309d468f3286dd316834f9c090817d87c16a66d9932a9dc0b6349b845f8f8c",
+        "diff_sha256": "bd92c91becd0af5653ecde85005626a6902ee16abcf0c0d834c68611cf864d92"
       }
     ]
   },
@@ -21142,21 +21340,21 @@
   "dol_sha1": "6abed07aefb9be8cb2cd3c4e0fa53a1fde8db04d",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 2049340,
+    "matching_code_bytes": 2052252,
     "total_executable_code_bytes": 2492032,
-    "percent": 82.23570162822949,
+    "percent": 82.35255406030099,
     "categories": {
-      "reconstructed_game": 1625168,
-      "restored_library": 424172
+      "reconstructed_game": 1625712,
+      "restored_library": 426540
     },
-    "matching_functions": 9276
+    "matching_functions": 9291
   },
   "input_sha256": {
     "config/GR8E69/AX.json": "24ff5b9f21cad950ae286f1789b084b0c66a95faa490b40bcf692a96c0f4328b",
     "config/GR8E69/AXAlloc.json": "df459eb03ae7a3c23ccf5d32691a0b6e2b23fbdf56e32a8c0821716f72c1f6ef",
     "config/GR8E69/AXAux.json": "2a19a3cde183e380d27dec670312cb5835a387e184f393dca09886884070b99e",
     "config/GR8E69/AXCL.json": "7e3e9e68f31a60967848453f282550da33c3d5a4a16f931e449454f6e8263fab",
-    "config/GR8E69/AXOut.json": "643f3e1644f61ab872263698d56a36a42170765408e8bd0885f2242da842b9a5",
+    "config/GR8E69/AXOut.json": "578f22a48151a2a57979664a464a61ef1268c06a55445831820c5a957864b875",
     "config/GR8E69/AXProf.json": "bb71b6a6ae74046a92143f278de1d36d56362424df2fdc09b5dea8eee6eb4c23",
     "config/GR8E69/AXSPB.json": "e2747dcf360063b6e8cb71d1b0dfc24b34271aff49af7d8daa2993bc0e12de23",
     "config/GR8E69/AXVPB.json": "b26a16a6144af9833b2fb045b540c7538c8e3a6a236488b6f7ebd1eb7a0a54e5",
@@ -21190,11 +21388,11 @@
     "config/GR8E69/DBPrint.json": "d13a6ff68fe2b523321483d4c835db7a55022de143cc006ec05b2561bc0cb363",
     "config/GR8E69/DHCPDump.json": "f84a545a41bc33fb3073998c454d20ad406d81cd48585d33bdd0e2994c39f571",
     "config/GR8E69/DebuggerDriver.json": "7c528263ab17363e29b54e1020789e009da21608f13f8174c6ab92e31d6a9a44",
-    "config/GR8E69/ETHPackets.json": "2c0a8641d6d7bc99bfb2ed90cd34fbecd2abc79714a04fd6e9dd74fb23bcd033",
+    "config/GR8E69/ETHPackets.json": "881cf01ed2edafe8c26164aa7e93c4b3f8d3ffb186d347fb214138269666dc26",
     "config/GR8E69/EXIBios.json": "07758e121d33c226aa4820183a2a3d9ffb2880e797e2be05fb409ae85d3954c6",
     "config/GR8E69/EXIUart.json": "c46d4ac5e5e05e6cb3356f33aa5de8433f97eba48b70217f21128818b134617c",
     "config/GR8E69/FEObjectCallbackDtor.json": "9e2c17621a2dd08b961e397ff4d4a52030eb0582aece4bb2f3c83375c90c5ef7",
-    "config/GR8E69/FSasync.json": "49281b2605d6d12b4487b784646a40025a6a5183aa1aa17ffa9a1982e5cb1d2d",
+    "config/GR8E69/FSasync.json": "ad1754d5dd57687a14c6af3ae38d7048727ea00ee78f5392c6009a347b283ceb",
     "config/GR8E69/FSasync_init.json": "27bc1876b442b947bdaf99a98322e8e4df47287cc33c19f2c4cc75732688ffcb",
     "config/GR8E69/FogSetW.json": "d8e335bf77352e25d5ced5f69f040e65b63427fb417076270b473b949f199aa9",
     "config/GR8E69/GBA.json": "118c216d7f9c6cb1cbf1a6bbe3eef642c01880e9265c4e8e038c70f5f44edd08",
@@ -21221,7 +21419,7 @@
     "config/GR8E69/GXScissor.json": "dd27e83da867f904e16f610b59469d87425b0ee47b8f8bf7c6d982eceb3a521d",
     "config/GR8E69/GXTev.json": "160fe30ffef9823bfc4706c663d6e8c8f49099cdbb593a7bcc5c12e3e6c60670",
     "config/GR8E69/GXTexture.json": "c622bcb9d345d3f792c5de531161c9c40a84c265bbede6e8e19392fbf81902bb",
-    "config/GR8E69/GXViewport.json": "6f49addb46d5c4afe361314faab70d8130aafdf25b835797807693b770c122e3",
+    "config/GR8E69/GXViewport.json": "4247217e3df8ecc32c706f18b6cdf5b6eb222f7f5fb0c51768a7aa9b5c416ae2",
     "config/GR8E69/GameObjectRecycle.json": "1d9f3db29c9e46d757b817a1411baf8117fb43aeac390e57bb5c67f493c48448",
     "config/GR8E69/ICMP.json": "a66541b8ecabf606ccf72e9d9e1ae8335eecfa7f197d568979d77e4f622bddcc",
     "config/GR8E69/IFFifo.json": "8934ff84f3bfbeed0b9f53a01b4051bb8b233c9365d6e9d4d0c0bbe3e1444aaf",
@@ -21267,6 +21465,7 @@
     "config/GR8E69/OSThread.json": "7247fafd85e72447325aae72d28a8436e988132c9c53c06f6b257734fc00df1b",
     "config/GR8E69/OSTime.json": "9d0f3c31ee59aca3b7562c37e17516fd955d09d5dab2f68dbe5dc1eb8d2fa795",
     "config/GR8E69/OperatorTransition.json": "26397e38f2d0dc06b559a1d48817a8cd4605be8f7818c06168de16e20af29585",
+    "config/GR8E69/PPCDisableSpeculation.json": "155b0129b533b65f0c6a830bffc75f360a49acf20d88c984845b5dcfd3093a00",
     "config/GR8E69/PPP.json": "cd7b2aae1d107a9a3f4d9eb3f33f295b613156740f421bdbd6559fc8490b9dd4",
     "config/GR8E69/Pad.json": "d3a33fb4a73c88e7fb5f39734aec8ef4cbd45b6cbaa56823bce13b8a6146f6e6",
     "config/GR8E69/Padclamp.json": "5997107cb29ce7a712556571acac3dcb64731a599cb5336e623ba3f3d309317a",
@@ -21288,7 +21487,7 @@
     "config/GR8E69/VMISI.json": "888d8fdf1c26c39ce2a05b97fc2495ee812713cd622c0d690c2f7ca6988b5aea",
     "config/GR8E69/VMMapping.json": "140148347062aa73293793898d61e458af323e7621e518b7b8c1be57b494549c",
     "config/GR8E69/VMPageReplacement.json": "9054163578be55a2c2af7a254a53504d09bfdcc3691cefa2868747fa4c447f8a",
-    "config/GR8E69/VMReverseLUT.json": "76744ecf10c8fa22db208030cf5446f85e9579f2b5059bd7a5dd644d4fe8351e",
+    "config/GR8E69/VMReverseLUT.json": "2a24bbee94e5f982f713f2b6cfd8d642e062a191d8649d207a3407951f706d4d",
     "config/GR8E69/VMTables.json": "b7df4b8bce52a1ae6402c070476d409c5503de028a1b193a4b0e63ef2b857f9a",
     "config/GR8E69/ai.json": "7b00f17f4fb56ada896ab693b54981297a779945d629d8e0920f1bffedda5893",
     "config/GR8E69/ai_AI.json": "8f3d9e08962978b341bf757b4956b11c616a6c1d1581ae6c379714b65142f167",
@@ -21994,6 +22193,7 @@
     "config/GR8E69/comparisons/draw_context_fog.json": "77b6622b7a95473c4976d85c99aad2f31fd10cc272cb65d6cdab616ff8251bb4",
     "config/GR8E69/comparisons/ea_avplayer_get_chunk.json": "c08b9001a978926d4386d97ce0f4092bbc758bd11b42e2470bef083dfe0436a9",
     "config/GR8E69/comparisons/ea_filesys_options_startup.json": "e4f801d00b9810aaf04a687150bc8466ba65e3aeb6254e6cc98a9b49d2d86d7b",
+    "config/GR8E69/comparisons/ea_madidct_steps.json": "f03a531bdcd0965affe3dea5cda36e1409841f67781efe5e839d63c156be2b8e",
     "config/GR8E69/comparisons/ea_memalloc_align.json": "17db000516644e23fdfd97dcebeaaf5fb3dc618350335c84179c671b595720a6",
     "config/GR8E69/comparisons/ea_refsize.json": "2f4234ffbf1cdba502efd846ac9ad43a2ce1d0cd51adaf9f695e6bb7baa662ea",
     "config/GR8E69/comparisons/ea_shape_createat.json": "44c0c0c0f94ca9b49460960115cc9ff631b533c71a46c7ebac97a3612472a43a",
@@ -22011,6 +22211,7 @@
     "config/GR8E69/comparisons/eagl_cpt_texture2_env_lit.json": "aecf09730ae22bc5b03634e736d59ffd58889b5054732a58071f5ff3e897ccc5",
     "config/GR8E69/comparisons/eagl_cpt_texture2_lightmap_lit.json": "19b9c79af730c9b45609df3924a64dc95a9c24e9b5b790d3701275b466e0e3c4",
     "config/GR8E69/comparisons/eagl_cpt_texture2_lit.json": "180f75f054082648e587a58cb4e78da345b7790bc1970a2b1820655394e40d3f",
+    "config/GR8E69/comparisons/eagl_device_init.json": "180db7188a99cd2b3cc43e2be2424e7ead13d132d2cc5841fc8b4136d4887f0b",
     "config/GR8E69/comparisons/eagl_draw_primitive.json": "e392b2232d59bec24bff00cfcb056f05e4bdff10a2d7f86496b306f14f17282a",
     "config/GR8E69/comparisons/eagl_model_textures.json": "98077744daeb44cb0e8701d38e07d3417ad541754f2dc4370f68ac01ad0bc0f0",
     "config/GR8E69/comparisons/eagl_print.json": "69e8c6af041b67478cb25660b4e579b9d5b0c77a87cbc7e935ad5771deefc201",
@@ -22019,6 +22220,7 @@
     "config/GR8E69/comparisons/eagl_profiler_section.json": "f4fad3087acdac485360d730cc46e7a7c4024b220b52e1c625d2916b334339ff",
     "config/GR8E69/comparisons/eagl_profiler_startup.json": "676eb2c0c80d71307054ead027e87d5c16841a7e74f7e78cdb0da893518f8bf1",
     "config/GR8E69/comparisons/eagl_rendercontext_break_callback.json": "803e45ee4ea056f15a203275be57902894229a73e13b55acc5f063c38c2ecfd4",
+    "config/GR8E69/comparisons/eagl_rendercontext_debug_token.json": "c7b123c309a1d5bd390029ebd05d8562767876e1c0a3427e7090ecdeae94fb6d",
     "config/GR8E69/comparisons/eagl_rendercontext_finish_frame.json": "4c78a2dbdfa7ec2f25acd25dea1541274b2cd391d5ab99069f673796f1072e50",
     "config/GR8E69/comparisons/eagl_tar_constructor.json": "f26a5ce788262a739019a0142df942cc82d6ec3859e5666efee29af7ef133ed7",
     "config/GR8E69/comparisons/eagl_viewport_shape.json": "5be8743b7f9f84e88f1dec4dd18cd4aef2ffee20e9013ac7d8621a008640d7a2",
@@ -22146,6 +22348,8 @@
     "config/GR8E69/comparisons/loading_DynamicLoaderResolve.json": "21ac806baada6c9487c9b13326f3112653613440e883f69ea396eb95d9e4a4e2",
     "config/GR8E69/comparisons/locale_string.json": "6464e9e38efcad2cddf7b0ad9a2d1529c94b599997d6c7e76660d678f58db40a",
     "config/GR8E69/comparisons/mainloop_azimuth.json": "d1d068c44b9d2b2523c9a44408c4f31ad47ccdb91d8c2b147c654b0c1467b724",
+    "config/GR8E69/comparisons/mallocinit.json": "ef32152272b34de91e401bb80a79abba89f95d2a5ab2c176364b644b17d38d67",
+    "config/GR8E69/comparisons/mc_generate_crc.json": "a23333bfc1fdd87ff93da73d50a9222508d7e4c575f1e2035a6c459f53cb9c4d",
     "config/GR8E69/comparisons/mc_public_card_queries.json": "70080603c103c23342e41d66d01321911ab720f086421af1f28495e18c101d7d",
     "config/GR8E69/comparisons/mc_task_end.json": "46a39fcf0c3b78e8531a745de950e6febb0bb4cce7b7477a00ea0e55d28fd96b",
     "config/GR8E69/comparisons/mc_task_singleton.json": "e737979aa9d90712783cce6f2aef7e4d3e92b53551394c29258ebb8626712e9b",
@@ -22166,7 +22370,7 @@
     "config/GR8E69/comparisons/mix_voices.json": "6aeeba165168acf1459f73d9ed4ed834df085033c96b6f9937ab489bdd76f693",
     "config/GR8E69/comparisons/moh_ai_voice_lookup.json": "cda3a9c891452f6e7c2bb36f82b278603487a7cb11c2adf1447c8d41c2e66119",
     "config/GR8E69/comparisons/moh_dialog_send.json": "cb26b5a9dc570fe3bde8cf16951dfb9491a68f6eaca6dd213be1d8710b50412a",
-    "config/GR8E69/comparisons/moh_main.json": "cabd58333eb6d7066760bbcfb3dfabc2c5a1988c7f03fc3b4e93410eeef7f0c7",
+    "config/GR8E69/comparisons/moh_main.json": "54a0878be5a3647331a4cf50e5342a7f20a7c4766abae2172442f69aacf9a0d1",
     "config/GR8E69/comparisons/moh_script_alias_dispatch.json": "a4c4b2baff45086f742536148832b3ab118701e9cf2a72ab8edb9581c8c083a0",
     "config/GR8E69/comparisons/moh_vehicle_add.json": "ef1d3e3887c031bbb75413bca589cb783e368f2abbbe29c9379204f6c7b5ef30",
     "config/GR8E69/comparisons/moh_vehicle_end.json": "7d99c036868cb1e9747dee4a0a2a8c015a3f0733375a56983b487e0f1fa4dcbe",
@@ -22308,7 +22512,7 @@
     "config/GR8E69/comparisons/weapon_factory_load.json": "8b36319da456204825b14007eb87167495c52562c17540c42907bc80f94b5ee3",
     "config/GR8E69/comparisons/weapons_PlayerWeaponFlash.json": "5a5240e0a46b6418d7b22ffa177d56079436ac0fd07da0b5a45134325dd98b90",
     "config/GR8E69/comparisons/weapons_WeaponInit.json": "bb1550f3f515fcaa11f977a4e6e45eefd4d2e2c6cf5a2c67b2ed5ef32bc1b6c3",
-    "config/GR8E69/comparisons.json": "08fe49d906b7043e7518f4ece5f7d777c44498cffa780cef6cc8b1086b23f7b9",
+    "config/GR8E69/comparisons.json": "f7205f148a1468745829aba0ba916cd6385cc6e7701dcf0fb1c9b0151b9f3d7b",
     "config/GR8E69/compartment_clamp_color.json": "57e8fc5d6c7f26900bc695bde6dc0f6058bbe17ab71d8f31bc140d28e98665a1",
     "config/GR8E69/compartment_class.json": "e200db3922574fea1fda296621d88f1032c34b49d2d8771f4ecd73d2ffb94f23",
     "config/GR8E69/compartment_deinit.json": "5b71a6b41f1aa5d85650bd794f7aeda24866249753978dff9aac1b43767a4890",
@@ -22369,7 +22573,7 @@
     "config/GR8E69/device_set_actuator.json": "59ec52a7ab067a2b4f409da858ae6b8c51d52557edf88cadc0beb1e5d2c734e9",
     "config/GR8E69/device_set_port.json": "4d7d04772c196015bd5d57fb14553497c628a69e2dd64a44485f5d64adf4f7d4",
     "config/GR8E69/dolphin-network-source.json": "b4c2f4d7ae2ee70a3d3dce60d47b6d63b46c96992ac15f715e3737f674e48e86",
-    "config/GR8E69/dolphin-source.json": "a7d65c572c65fa636793d2b8dc80394f66c35f251961f5cfa48c1e0e770d57ed",
+    "config/GR8E69/dolphin-source.json": "68166cf645786717e2cc7671f409c1dbf4f873a66b9e17ff1c6703c50a5b8866",
     "config/GR8E69/draw_context_begin.json": "7a5504ad2d7092dd26700b1308345520ff30fba18f392171339756a881ff0eb3",
     "config/GR8E69/draw_context_commands.json": "47d833498fde3764f1415b668a90a6b4d7ffed4364c354c1eeeaccd2015c46ed",
     "config/GR8E69/draw_context_dtor.json": "97ad9b111b0a33bff8f791d814b10e01221002702849ee33d0a06c97e88612f8",
@@ -22434,7 +22638,7 @@
     "config/GR8E69/ea_locatbig_tail.json": "97e626d1b280764969830c1170bbef289eb95eacd8e7c58cd7c7e9260b229f88",
     "config/GR8E69/ea_maddec.json": "cfc7362e74eb63ef3d4456a53560b3d93f35d681b4dc7e9b8434f91fb2d7a453",
     "config/GR8E69/ea_maddeca.json": "617b4cab9db4a0ab0ee4f9e6d6d80eed6a1905a574b2ce389ab875fd671c3b7a",
-    "config/GR8E69/ea_madidct_compute.json": "00166be4bce5e22164f38a9ae95015881aad9ebc235b0b3dafc6e85e49aac14b",
+    "config/GR8E69/ea_madidct_compute.json": "74023dc57d7e438b63d3473560d6926fc260d3c92c019024071e020ee90f1fb2",
     "config/GR8E69/ea_memalloc.json": "4030127de92d45cef89b8bcbc97b5dce59122c4f49a385ce0d6cf6f3ae6a25f0",
     "config/GR8E69/ea_memblock.json": "d8bcb16d5b7e3784e63c0f2de83e1e3741b9dc84d3673d81e08b98a95d0117a0",
     "config/GR8E69/ea_memclass.json": "eb7a1e4cc122a6d8ba92ac3e58316eabc3280aa08e652382985df1b13c216581",
@@ -22601,9 +22805,9 @@
     "config/GR8E69/eagl_cpt_texture2lightmap_render.json": "6f30e4d42d0062d02caf49bb7ff1b9a9a5187e15957005538b33bad2e77727e4",
     "config/GR8E69/eagl_default_allocations.json": "df7941661ef386f105a3416a744e18887c1349fee78d193e9a0395ba1b87ef97",
     "config/GR8E69/eagl_device_cmn.json": "2460b553e202f8e3f7f0cc38100893534f7954966c2edef221857890caa0878e",
-    "config/GR8E69/eagl_device_ctor.json": "6b10b53229102c901894b118bd48e819a68553343d4b87bd1c78cfd570ed3eb9",
-    "config/GR8E69/eagl_device_dtor.json": "59afa168789922dcac03fd773048b112d58cef1122de688ee5e52fdc1895b10d",
-    "config/GR8E69/eagl_device_members.json": "c14f7ab6c613d1db83282b174f17b25cffff74a91cae4e335808d86a0c652a88",
+    "config/GR8E69/eagl_device_ctor.json": "0797212de5fab89871aa484a19bc018e07f926e2258beea1317aea5344b5f6d0",
+    "config/GR8E69/eagl_device_dtor.json": "22ab8002fa7fef09d302e704fae1ecb2fd39f28df322287ea979c94b99203ca6",
+    "config/GR8E69/eagl_device_members.json": "673c0aacdab8b3a087ebc0864e5a50fc8803c6de67b72b617dd5ca38241cdfb6",
     "config/GR8E69/eagl_draw_array.json": "20300e1e35699aa44a4cba26f35fcd8d5d319a80500308c01fda888d84119d32",
     "config/GR8E69/eagl_draw_flush.json": "2176f0ec966c4c7de401439463c8f7e4b0a623da057ed002087fef95b04301aa",
     "config/GR8E69/eagl_draw_geometry.json": "27ae9e81a1ad26ca5d5a98cf072dadff7b5bcabf13f6dc4431e53c25d7a0a114",
@@ -23258,6 +23462,7 @@
     "config/GR8E69/libgcc_eh.json": "5a618fbe748e305e531030c2a3792229286327af24f0da741e7d234df7cd5ebf",
     "config/GR8E69/libgcc_floatdisf.json": "bd435a4ed298b581ec692a372198295589fb94d0287edce30db5f1379704bfff",
     "config/GR8E69/libgcc_lshrdi3.json": "b00b2cc4e33f5a1ea51cf19e268f11c21739f802782d30ca52820a07ea365c29",
+    "config/GR8E69/libgcc_main.json": "dc32d443f514a3afcd16ee2b6f7513d8aac52e602b92c3ebb96cae45a232e2fc",
     "config/GR8E69/libgcc_moddi3.json": "e0e10bd4d216bc9e6decc62529f87b2299dd1d5d2d7e38fa85d028c85cd5c0fc",
     "config/GR8E69/libgcc_pure.json": "2234bffedac2ddae89a2c0092a068d7b5d1842ed909963e24972283c73c890c6",
     "config/GR8E69/libgcc_udivdi3.json": "a67373f61aea37a44fab7a5c6e6e03a41c52c9a1eef5c14ffd64b915dc8c9584",
@@ -23294,6 +23499,7 @@
     "config/GR8E69/llex.json": "8b9e0adf7b6cee93eaaa63cc0f928163181057456f431d385df183319c4d0ece",
     "config/GR8E69/lmathlib.json": "51899835a51deba0c1c67ba0b6990e4c8bb952b15cbd8cdbd18a6c39a41fe246",
     "config/GR8E69/lmem.json": "50eb92b479e35bed12877647ea9ecc4bc675e7d8ee089d21104de03838f5ec3e",
+    "config/GR8E69/load_property_and_pbsp.json": "3fd34d87294c88ea6ffbac4908daa6165802f4fd66f81b953f4e86ec24a1462d",
     "config/GR8E69/loading_SymbolPoolSearch.json": "80a5128fd4d768f8c5096cd7318ab5fe22fc6fb66be6adf41411f82358e1b892",
     "config/GR8E69/lobject.json": "5679b667bf39a1876e7b5d4504b34bf213d2ef3fd888e6eb510f1dfdce3ba0ff",
     "config/GR8E69/locale_file.json": "89d692bcfdc5d398ab6a8c77477074c591a9c55e041e1b1e7d250f1d20519bb0",
@@ -23540,7 +23746,7 @@
     "config/GR8E69/newlib_atof.json": "06db5b560d38d122735793511718c0aa1d7170377fe085ec3955beb16043276c",
     "config/GR8E69/newlib_atoi.json": "8f7de4e3f3ecfbb4213c0b6a0e1556ec8bb367c6b00918313aa0dddd7e71a171",
     "config/GR8E69/newlib_bsearch.json": "166bca944de9cdb7204251162024932be8685ae8d7df487ea09f137415464159",
-    "config/GR8E69/newlib_cleanup_r.json": "127678548b0a6b317e08a032ddffc48448bce4810a89b672bdbed875200542de",
+    "config/GR8E69/newlib_cleanup_r.json": "cd9b6b3a000fc0f84f505bc9b8d2b414981bce7b887ee52678839066518e1274",
     "config/GR8E69/newlib_closer.json": "2de36dea96f259392a368e26e4839b0bd629a1e0811abd7422bb8b0d5ebfeba2",
     "config/GR8E69/newlib_e_acos.json": "829cde26b891db648656fcae5c8bd627d3c719def519ae3972f8e1a191d89ee9",
     "config/GR8E69/newlib_e_asin.json": "7d4290279e9c0aa479d0025f8de30eb7754dda685ec9c21c91672a65f6a1f690",
@@ -23815,7 +24021,7 @@
     "config/GR8E69/popup_message_dtor.json": "ad615c2d02ccd9d8fdee2dcbab40f5598d04222fc26509841431b89f6c5c011b",
     "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
     "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
-    "config/GR8E69/project.json": "225e5686dc368707ac2ef37bf01f4d1be2fe452f00f94361965d242aeebff52e",
+    "config/GR8E69/project.json": "07295c068e1380ce28a947f5702aae47c1679c5911aff258653aa53f1822a34f",
     "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
     "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
     "config/GR8E69/projectile_collision_id.json": "f5218fa896d09cc78c143f20c86bf74f21af1c0b47093737d74acd284b8c5bf5",
@@ -23944,6 +24150,7 @@
     "config/GR8E69/scene_AttachableObjectDetach.json": "b6047e294a73ca1d2d3fb160f56b0f3ba205ed9f73e8a28a002217d51ec85beb",
     "config/GR8E69/scene_AttachableObjectSingle.json": "88642942957cb02266be0ea25ce7c3320edd4df9d2d445746460506b3ef535ff",
     "config/GR8E69/scene_AttachableObjectUpdate.json": "22767829235bfc73e8bc59a7c6752a3471838a1bf9a7423bc1abc491b2329c4d",
+    "config/GR8E69/scene_AttachableTankDestructors.json": "c2fb7d3afe9fdd622428694562c5eca7b34b15a51e417ba89577037dbea57159",
     "config/GR8E69/scene_BumpType.json": "3cd2c496138b3593785da57124d46cbd2610f902dfdbc4e469fa5172c80025a9",
     "config/GR8E69/scene_CompareConstraints.json": "c0e56fe604c0d95676276f7cbab7640c3a604870490d7b719ee6b21149c595ba",
     "config/GR8E69/scene_GameObjectFactory.json": "2edf26b2e25a52b8c55fd926eb252664d4e02ab8cc3ac7820fbba0cdaa40c0c8",
@@ -24677,6 +24884,7 @@
     "config/GR8E69/shell_updateunplugged.json": "550dc905e337655814ce4b1c61e048ea4fb17446e2dcc0f8df344047f0933335",
     "config/GR8E69/shellfactory.json": "f75cf598ccb6f0a7dfb57cad1d59d5889e4a6eb7d088c0875eeeb152c6915224",
     "config/GR8E69/shellfactory_lifetime.json": "0aec8fed0147de53571d3d50383f6bcabc4a9442cfe6390fa675d89b8aa255b9",
+    "config/GR8E69/shipping_cheats_reset.json": "c09bae344ecf5ecea9854d8faa46f4ca275cb68d284a7761b2e9cb358545cad0",
     "config/GR8E69/skeletondata_attachpoints.json": "88488208dcaa028993bd0217939358518d17a554cb771610e00762b22b5298a3",
     "config/GR8E69/skeletondata_bones.json": "f6c06b090ff6eb26a460274f98e137ad0eb9e8e651fe6ca0fa05c56ab0f06b86",
     "config/GR8E69/skeletondata_cache.json": "7b4b5e89aa3acd29ad10e87bee03533e771319de753e29fbab70aa41eb96b5cd",
@@ -25058,7 +25266,7 @@
     "config/GR8E69/startup_collision.json": "2c3fa587e47ac8b23e68d8c904b540c1360b11ec57dd04f1198d1fe1638278b4",
     "config/GR8E69/startup_compartment.json": "1289463fb0c6463c2bf0d8ca6c5b128247ccfde73e471c3165b09a4a206660a3",
     "config/GR8E69/startup_decal.json": "b732ce751248ff761b17f7259b3c69e871c90339fc6a09ac8cfe3f520e998b15",
-    "config/GR8E69/startup_device.json": "f7fb522b627d482649b0eb22d4a3d8915447bcabfd96bea23217ca4589f8b26d",
+    "config/GR8E69/startup_device.json": "74f30ab01b68183535737c19f82a3273a1e0fe7108a7efec467244d5a3a43b5a",
     "config/GR8E69/startup_deviceEntry.json": "4b105d3c44d4dfb32b1959cabbce8613e065b47a5b92cabdd267210f96e3d4e6",
     "config/GR8E69/startup_device_cmn.json": "338d3a8d10d28528f38ef6aebfd92b6fd9735b83c4762b6c5e7e3ad897593aad",
     "config/GR8E69/startup_device_cmnEntry.json": "959a04facca9a5bccdffcd3204d3d89cd49bed1a1a870cc8fcc34af7c7519220",
@@ -25347,6 +25555,7 @@
     "config/GR8E69/sys_memory_operators.json": "593181060ad84668f2fdb91654d17a410ae9aaaceec9493f698e682fe683b96b",
     "config/GR8E69/system_thread.json": "acc2b375abe689513557a886571fdbc798999461156e31233c3751356cdc5d4b",
     "config/GR8E69/target.json": "48fb9548419f5549d49ebba1794d3193398e58c37c0d15569e6ed1810d8adb8f",
+    "config/GR8E69/thread_job_queue_dtor.json": "4a4963e5dcd9a2d2879f014265808f8f8d1a47e62cf9c7069d48ff81b0eefe7a",
     "config/GR8E69/thrown_accessors.json": "6b256ab3fbe4b068539a2e125fee54b0d77a57f5580e2c54d92df8ccbddfb6ba",
     "config/GR8E69/thrown_bullet_bounds.json": "dc581b821c584b8e2741553d516bee3f52463f8d4666128867764bf382de9882",
     "config/GR8E69/thrown_bullet_collide.json": "e580e5f9779d0c7377678c091eb819053e18a60b989abd7605ff7c0adc48929b",
@@ -25806,7 +26015,7 @@
     "include/game/EAGLProfileTiming.h": "1e2cbc937de46f76640e4083b45340efe6e35a2bfd917897407a646d0f85b21f",
     "include/game/EAGLProfiler.h": "d842328a1e6a7a0e6e185431cbe2d6a8357c2fef93e4b0bdb322c81a952ae083",
     "include/game/EAGLPropertyParser.h": "71dc0d4dda9bf9df333fbd5172293805881c33b453b5de6f4e89e8f9b623c5b6",
-    "include/game/EAGLRenderContext.h": "458ad423bbd6fe35dbebacf92f5ed646bd7861feb3392282477e21a2e9adc440",
+    "include/game/EAGLRenderContext.h": "28c123680ede5298b0039a3f3ca33786fb3c5ba9abc909eb8ee5edef78a53352",
     "include/game/EAGLRenderContextBase.h": "f9fdb67f82bb9ed2d4f73b7540eadc6f0ef291da24d204eddf2abe63eb184974",
     "include/game/EAGLRenderContextExtensionBase.h": "f8814016d9be48284664c33390a9438076126ff0dd3ac1f1cdc9f353f2b37dd3",
     "include/game/EAGLRenderContextPrivateBase.h": "c2f43c1ffe271d4e1167aaaf8ffd998847975df7323053d8b4a07b2d1caae3e4",
@@ -26058,7 +26267,7 @@
     "include/game/SpriteDraw.h": "0f98c29569b6b770276766df10756b9641c2bbecafa47eec6f5c2a102848ceab",
     "include/game/StartupPool.h": "2565b872040b219aaa419cec911937777d6d55c8510d66fb8038cd4d01100b4f",
     "include/game/StartupStorage.h": "865b521cbf38b0b51efca7046849b9d569fde50c89fdefdded0fdacc493dec2d",
-    "include/game/StaticConstruction.h": "e02c45ddbf6158cda8dc626fd07a7e20785cfadb078d350e76c5b19630ba98ae",
+    "include/game/StaticConstruction.h": "b1f9b11ad8447548cbabe9896086798c00551058e05d3ba4e38cabc40b6c3a68",
     "include/game/StaticInitialization.h": "4d942ef919995f5850a01bf54407e687fb69f593a2591d1cbc7d9f8c01f35184",
     "include/game/StaticMesh.h": "87461304caea8d3e5d4095d7acb4058f71c1f65c7483ce437ef5359856ce593a",
     "include/game/StaticMeshShapes.h": "ad877ed42ca7e0505c0e5a4e8e74c2c862e37383ac6fe88d259aa7e37a8a9367",
@@ -26680,6 +26889,7 @@
     "src/bpd/free_properties.cpp": "5e6ccb4af115415f37acba5f48b16fc2e4bc9e5648ce7c4438fdc0a67970b824",
     "src/bpd/light_volume.cpp": "c22922ba3e285d879080bb5c45ebb5030b1db234219d2f12b920c79b8aaaf1bd",
     "src/bpd/load_bsp.cpp": "4809d680c3c3e1d721ab6487b6d889a56ca0d6106b030b24033d383033ace191",
+    "src/bpd/load_property_and_pbsp.cpp": "664b1150c6238275869804bdee0b55933e7124731f85daea567ee2f550edf330",
     "src/bpd/loaders_internal.h": "9cf0e42b598440f6653d9b26c84221cc13d363db932c49a5f4e4a5bbd23013c8",
     "src/bpd/navigation_pointers.cpp": "8078d517d1587db2855348bf3cc58e112951e20b9c568ab579ee71e5e0cabdd5",
     "src/bpd/offset_cdb.cpp": "39f0a2cec360a49232e52c10f67c6ea4b6b7eb0a39bae2ad34144df64ec34e2e",
@@ -26830,12 +27040,13 @@
     "src/dolphin/ax/AXAlloc.c": "947a2101490ce7c8b9577d290435a899665a078eebae9fe5aab9e9fd7fbaf170",
     "src/dolphin/ax/AXAux.c": "1f8e7a82c9687a78ec4406fc4a13ce63d5e7c5f9ca030bb18b274e54a9a45477",
     "src/dolphin/ax/AXCL.c": "d88935540247eb1512da7d03e5c4b7d2dd86d4686cd372ed06029af8ed7d95f0",
-    "src/dolphin/ax/AXOut.c": "a953c3ef9b111e733ada59300c82bfd0ddf94c80acad1155b4de83ad6c5cb3fc",
+    "src/dolphin/ax/AXOut.c": "287200bc5ddd88e140239692a8e01d7732f38d90d8fac69c0d47dadd885e42f8",
     "src/dolphin/ax/AXProf.c": "86370b0b3832a317e8a1aa49bf2010f6a87c2a7a67f163f8137d05f97d0829a7",
     "src/dolphin/ax/AXSPB.c": "862d267d0bb4458a09b25eb81399d273cf83628521970bc781002ca4241d72f6",
     "src/dolphin/ax/AXVPB.c": "e050a7f891156a87f1b4766bd1e5138a0e99c1feaffa52aeb90655da3154bc57",
     "src/dolphin/ax/__ax.h": "2357bb9dbe06cabc45d73aa3e1db833627ba3d564eba3f485bb20d558a1be2b6",
     "src/dolphin/axfx/__axfx.h": "73686c724654e027e956a59e2806002dd51484baedb37791962dc354dee8a43f",
+    "src/dolphin/base/PPCDisableSpeculation.c": "fcc094643f39b7428711c89a57be0166b173a69885dc5780e5c17e6a587fdf1a",
     "src/dolphin/card/CARDBios.c": "f133713b025149a27f75cf037ee2c49dc04f71eaacdd84a21ede03951e3cf81b",
     "src/dolphin/card/CARDBlock.c": "af6009b5e8adbbc7ca67669ac860d04f99cc7cf98138d48ce9bfea20dc96c340",
     "src/dolphin/card/CARDCheck.c": "8f6d3d01cd67812d41ed2e75a8f5845d0b88015ab8f0460e894c72705689f4fb",
@@ -26870,7 +27081,7 @@
     "src/dolphin/dvd/dvdlow.c": "c064dd1a2a8969650016cf742c7009ac20aadcec5a6ae990b864feab04ea5686",
     "src/dolphin/dvd/dvdqueue.c": "838c3e925ca42504770c215d0c84971680a2d38c5d04bcd40f9e92a8fef3e1fa",
     "src/dolphin/dvd/fstload.c": "d90c3493b439305f26170362d1eff37da7678f42b6cdfcf77f1445a63ed5334a",
-    "src/dolphin/eth/ETHPackets.c": "d1c8af7f5891df0dd669f9197fc460af1af69c5dd47bdcb047d361737309e157",
+    "src/dolphin/eth/ETHPackets.c": "6215815485896c61163be550bfb682e5535013896411d79018e4cfa166aca2fd",
     "src/dolphin/eth/base64.c": "718a42fed1e99d5d30c32f31b2ce542d44ceebd374477978f466168843061e27",
     "src/dolphin/eth/ethsec.c": "df746823b967810cb058acd94eaf8c386c527f4212af45407811e317f6c716ce",
     "src/dolphin/eth/md5.c": "c2c735c768c2145be464170fb3aae755b38fc6b289316884656c80e154ed174e",
@@ -26900,7 +27111,7 @@
     "src/dolphin/gx/GXScissor.c": "2f0081e9958bb08d3c180487ad0dc2d36c75f69a36dc3bfe727df6cfc1062aa0",
     "src/dolphin/gx/GXTev.c": "d9f0f81ab5ffdfe7ab831dcc6107f961012ed94c353d289ddffff77da8e42180",
     "src/dolphin/gx/GXTexture.c": "6a4338c827df7f3eaf9a80f7d1ed1719f9467eb2efd3e7cd425e08e47ce19148",
-    "src/dolphin/gx/GXViewport.c": "ab6955824c9df1c2f2bc70dcd724b8231935b38c9c5f6e8e1c9285566c83fc01",
+    "src/dolphin/gx/GXViewport.c": "3ac37581a46bc9abcd55e732752dd5775da6538f7db5f578c219609520dbfefb",
     "src/dolphin/gx/__gx.h": "3eaf8e0fac674b708f1c6d05e4a04299c73b289b772ee83654e065ef6396a5ee",
     "src/dolphin/ip/DHCPDump.c": "026eb4dba404e568d978bc23816bca6247354dec3e5cbe41ce0b342c130c65b4",
     "src/dolphin/ip/ICMP.c": "79656afdb473baa0411556d364fea48048fd13122d7262f29b70c03bb33d9080",
@@ -26966,7 +27177,7 @@
     "src/dolphin/vm/VMISI.c": "89bd1d29ff80c6038061e947285ed4bc6a9a8a459816f8752726bf8bc24ba1a1",
     "src/dolphin/vm/VMMapping.c": "ffd2807089157d7026f07f7e93e9fd2a3f8dc26754e80e0f89dd82c8cd97fee1",
     "src/dolphin/vm/VMPageReplacement.c": "9467cc21873368e90770ea7b0b52271a4d1fad83eaae1e34833fbf3f2610bc15",
-    "src/dolphin/vm/VMReverseLUT.c": "29a9759c294c4efa9975f23f222f9ca526ed15be73c7f86941db4e47888ad5f9",
+    "src/dolphin/vm/VMReverseLUT.c": "2e009fe81176cf2566ef9437a611c9c20afc9685310484bad06628c3a0badf33",
     "src/dolphin/vm/VMTables.c": "6bda70334bba93497ca3b8a19884085fe154bda78ea70e5acd9cc6e49a396bc2",
     "src/dolphin/vm/vm_private.h": "8fc8622f495c7d06d7a85dc84fe392e730e9e6eac01640a8b03232004bcb7a57",
     "src/ea/abortmsg.cpp": "0b79a39d8c558fd89173cd95de69b33e33ddc2bdb3aabb046b3c03ef752a748b",
@@ -26990,6 +27201,7 @@
     "src/ea/ea_filesys_options.cpp": "92ece39a98c9d6b3f73ca2716c7aa89dc19b1ed84996ce6867cfe194baeb9fc6",
     "src/ea/ea_filesys_options_entry.cpp": "7ac27d62700d2e9c360ea39320252ca2b97272a6c5fbd743295efba81224f93d",
     "src/ea/ea_filesys_options_startup.cpp": "d5e21ff30030b60ea59807f0dbc55310341b03c8f9231801dd69d23431000f89",
+    "src/ea/ea_madidct_steps.cpp": "529e518b52761009279cdd60a264778faa1bcaede2317528b5c6432da9da9aa8",
     "src/ea/exit.cpp": "aee2216bb9de55d7631911b45e6f3f0375214505293efc561cc5dbd69d6751a5",
     "src/ea/filedev.cpp": "1c7e4208404879a1d2e096eb38ec8e3c1f8cd59d5efbce8af985d6341649ffcf",
     "src/ea/filedev_callback.cpp": "b4ecb593574367d80a7bd83565210838099dbf7c108785ca7f2fdb40bda374ac",
@@ -27028,7 +27240,7 @@
     "src/ea/locatbig_tail.cpp": "cb31096d1baa481ab45660bc3f49c446161462158dae382c55064958c3ed9f9a",
     "src/ea/maddec.cpp": "6bb014591aecb56d42dbb1222b84a6abf150b4ac39633f6381f2a6ddc835f63f",
     "src/ea/maddeca.cpp": "eec5d20b3186b6cf770587709ec304b4f51e1179914f8964f45ee5b212cbc0d2",
-    "src/ea/madidct_compute.cpp": "cff5b77dd22f7c90e63449d90310125f62ba645c435a6223650c9b0c071a5262",
+    "src/ea/madidct_compute.cpp": "03e088d16ec0132a3ffc273e9c1696ab3a9cf98e745fd526e4cc14ac4336e62c",
     "src/ea/memalloc.cpp": "1fb8d6c6965d9916235e6ee35c94a13b67f5d332f5f5adbf44ff3c8285f12e21",
     "src/ea/memalloc_align.cpp": "234ff75d1a19be29f1057aa315e5ef918bcbc8405ab12f7a7a4bcaa3e80cb841",
     "src/ea/memblock.cpp": "9c22c07fb0234fb28e395fc44ebaa5d07b2ae93122bdbfb90b8e1b0da347e3ef",
@@ -27126,6 +27338,7 @@
     "src/eagl/eagl_default_allocations.cpp": "5c0bbba1da51160c5d16bbe5b03177508cfc37f857128ed252ba38a5646980c1",
     "src/eagl/eagl_device_ctor.cpp": "a1480f118a6de176b8859e3370375d5c6bf7d757208fb0e40e0b0c7d52f9b96e",
     "src/eagl/eagl_device_dtor.cpp": "0510d409d5d989621d6230b1682f017f2eae81b7a7e2443765d3d1d1ef0fe03d",
+    "src/eagl/eagl_device_init.cpp": "12196dfc2a549ba46d306826ac2dc6c44143dcb49d518361cffabc688d2361b6",
     "src/eagl/eagl_device_members.cpp": "77f2c015b18e57bb21d9e7e49b0257e94f1a3468754b9585c8a7187714ce9fd9",
     "src/eagl/eagl_draw_array.cpp": "be5bf37d72f07e197db635bdd41057feb68ba77f0b4f2038e6aa19f5c76f9ec8",
     "src/eagl/eagl_draw_flush.cpp": "32abb64f0d86f3c2007876fc4e792cb2a9bd600b7df941172fff6f0cfcaea136",
@@ -27217,6 +27430,7 @@
     "src/eagl/eagl_rendercontext_blur.cpp": "38c555783667ccd457f6cb54900b7fe3e4d68d50a8d7a28ac30a644df4b953c5",
     "src/eagl/eagl_rendercontext_break_callback.cpp": "2c0336ad062ce6d5b7ed23cb863d0add71bc0c61803ae60421bdac1a7289013e",
     "src/eagl/eagl_rendercontext_currentviewport.cpp": "5e07bba1d8ae7fc74ecf21a7f65c05764e97698c63d429eba81ad15e3b6b8473",
+    "src/eagl/eagl_rendercontext_debug_token.cpp": "9cb8d7e2253ac251bcac5ada40b8f95f260de31e8179e1d16aa4c3fde683db90",
     "src/eagl/eagl_rendercontext_deleteviewport.cpp": "4496179cdd33a2bdb9b16e129da3cd191655efd04f14c72bea198c56b0a9dc0c",
     "src/eagl/eagl_rendercontext_destroy.cpp": "5d6764181ec02129ef0f336ed82f6042e7b3588a009eca4ebee49d0814a5e823",
     "src/eagl/eagl_rendercontext_efb.cpp": "6ef3178d7b6c662dad47caec891258736a0273e362b108a30558665a0dc92ff5",
@@ -28157,6 +28371,7 @@
     "src/game/shadow_enabled.cpp": "bb3b47c8e8ce85ab1f6cbfbd2f5a2410fcce5f462780575ec285f9c921ee2286",
     "src/game/shadow_init.cpp": "fb457ac54ce214332ec029a5eab39b7e9ad5ad33d3df0c22c2f407b102c7e4e4",
     "src/game/shadow_projector.cpp": "edc0999ffe06dce84ac411695e22ab048da1bb3c0588b66c50e755878d9e5b25",
+    "src/game/shipping_cheats_reset.cpp": "c438e264921665f81f0ec7e9577ec5646dbc44f71835e2eda82b4ab0f299b2c3",
     "src/game/skybox_class.cpp": "57e2bfde26b100c105e2a862073689f9362341c4fc4909f4e19a5d95532076ab",
     "src/game/skybox_ctor.cpp": "6dfb4c874f8c469e0a75128257c1f5799b271002d1bf5389fa99d060effbeace",
     "src/game/skybox_dtor.cpp": "79cd2c149b6a96728b91d9c1cc9efad78acd5eb4b5a263517946e0818d940a36",
@@ -28166,6 +28381,7 @@
     "src/game/surfacetype.cpp": "88645588850e3802162963971edbe8af8607679de8260f145fa4e8c30fb03399",
     "src/game/sys_memory_dwi.cpp": "bda6763f39a247a82c1c09fd4b120a6c759ec46531eddc39b2b14bbc165252c3",
     "src/game/thread.cpp": "c291a3ea9be07858b7ecf134789216020feb64fce0d040f235da94c1cfb123bd",
+    "src/game/thread_job_queue_dtor.cpp": "a6ef14bcb2ae6a0873a7f980744a7b2407361b210949087d56e4bdcd4f7cc1b5",
     "src/game/timestamp_now.cpp": "9d51d78ba4c12696e0aaae7fe1eaef5f4162cf93c31736550e2470a6c524f36e",
     "src/game/toilet_async.cpp": "7da9cce1c7a779eec8ee902b8669beed1c75965125d60eeca14a42131f5f6e53",
     "src/game/toilet_big.cpp": "c18fffcd3004e50ceab944d2a4fee28d140394e83af1ef5eb64ca3dd8e0ab184",
@@ -28352,7 +28568,8 @@
     "src/libgcc/COPYING": "dcc100d4161cc0b7177545ab6e47216f84857cda3843847c792a25289852dcaa",
     "src/libgcc/NOTICE": "716534e14c0b03a99df81151630430eb7611a3be6c7aef72d163d7755b25e328",
     "src/libgcc/defaults.h": "80a6d3ddc1d981789b99116a3316f807cb2e098bc0a8a4dc28cdc077148dd460",
-    "src/libgcc/libgcc2.c": "130d6c342dd4080ffa00e266720b79a518235ac973ecd5e0534e164b7f6fa40a",
+    "src/libgcc/gbl-ctors.h": "9b027b97e9fc558d0d965f16d9c293c5d24be49b78d124f4c807732545d2c277",
+    "src/libgcc/libgcc2.c": "e502d2d9b8999578d713eea14fbf874a2d837ca737f04ffe1d409de09bf74e96",
     "src/libgcc/longlong.h": "1cae2b5f423f80cac204ca82c96e2e1950066d63bc9d505f27cb40fdc96fae42",
     "src/libgcc/machmode.def": "1cb3699a3e86c80ebd2b8698bbd0d098cb339369bbf3a7026282e71ca3a3009a",
     "src/libgcc/machmode.h": "23e978f62f9b1376677035581c3a1ae3aea5cdca88aff96934b4aa45a6e2e14b",
@@ -28452,6 +28669,7 @@
     "src/matrix/translation.cpp": "6da9546bc9ea8c3135552f2a4e8ebdec0d66c977aece73c5335857ceb64728ed",
     "src/matrix/vector.cpp": "3b10137c31cbb0c367c98b151c79e6f730d8308a23f48e4e17fb7f802c995a5a",
     "src/matrix/vector_dot.cpp": "cb4baa174ae4153fdd4a7f95d54642772e3dc8003ea1cd570932f3d8dad5029a",
+    "src/memory/mallocinit.cpp": "341aa256a52c82961a5ceea9fe20105d132c05c113281236857966548ec68e19",
     "src/memory/memory_pool_reset.cpp": "66781c6f21081998e411d6d0c9e29086c58f44f8b5cd860cded42068903e24b8",
     "src/memory/memstack.cpp": "e472593fd57e5103524803aa1e7575b48df0a39a12c3c0d23571762ef21d7a0e",
     "src/memory/memstack_alloc.cpp": "5bef76b004200f8794ac1bcc847165a6da91b23ea58ef17f0045cf76b2fb84fe",
@@ -28587,7 +28805,7 @@
     "src/newlib/sn_math/math_support.c": "2df91991ecb17253db73a72246a26cac09a0fb5b2a75b1ca4e3dd232603f3b3a",
     "src/newlib/sn_math/s_floor.c": "2dbd1f84005bbe0f78e4c2f98cea704d03f164bedb201000b7ff7fa67063a2c4",
     "src/newlib/stdio/fflush.c": "734ccf4f8b90b2e690cc9bddd165260b450f3efa3048b4ca73f71a1818084513",
-    "src/newlib/stdio/findfp.c": "22fa7651a41d2c29b7a9169f90736d25a4cc7be4eaa0b66c2a66098998db169d",
+    "src/newlib/stdio/findfp.c": "00bf5d8b7b4f574d760f83f428730e9d1b4b68d2342ba3692d8f52b9ef5183fa",
     "src/newlib/stdio/floatio.h": "ceb13c8d94569d2ea6eeaecdd2953be30c003222733808e685118aaf12269045",
     "src/newlib/stdio/fprintf.c": "663413fd2d578b1541733a2351969ff753b2019c7feedbc1119d5d43b0b1a521",
     "src/newlib/stdio/fread.c": "e0535febd630a4ad9ed1bccf7f46ba695028e5116563355a84a1c3eb322212dd",
@@ -28888,6 +29106,7 @@
     "src/save/mc_e.cpp": "797d02645741814699af7b8f68ede944441f85a97f021e844fe3dc465db8181d",
     "src/save/mc_f.cpp": "1038791ebad2af39cb5d1070178e5645dde89d8034a6a3e3e4b0b4c027159f55",
     "src/save/mc_g.cpp": "1fa7dfdeb4916083b27ff5f8304aff33850d1606d1c66cb9914c10d0507d8fcf",
+    "src/save/mc_generate_crc.cpp": "9db19a3a1efe3497f658353b35822d4e8725842199cc83a4482b301359b96bd4",
     "src/save/mc_h.cpp": "6d4ea2cd72568b3250cba3ce64dba6c3bae2ea478598f0df6c60cc4521015303",
     "src/save/mc_save_load.cpp": "2322517b13b3be0541b54a303de00469d13c93af7a2ef7ee6a65a175f446f035",
     "src/save/mc_scan_visibly.cpp": "9827ffe8881ee07e6468fef21afeddf5a3a50bed68d6f63442a50911f32dd2b7",
@@ -28957,6 +29176,7 @@
     "src/scene/AttachableObjectDetach.cpp": "848bbabd8f8c3a159cff387d0d797a766204e0c5fe9f9926a8bac53cfb142590",
     "src/scene/AttachableObjectSingle.cpp": "68cac3390afacab1fd0abf4a8a976920f73ce435f8b075c84fe655aa12211366",
     "src/scene/AttachableObjectUpdate.cpp": "717a2967860405f49ea24eec6f4fb30e2079b7b6411fbd49ee1dd14bcdda1a48",
+    "src/scene/AttachableTankDestructors.cpp": "0cd9ae798a9045214e01153c583d4d0e0099c76d0c8a4864125b32d14e0036f8",
     "src/scene/BumpType.cpp": "d73bc7c64710d43ad39cd94e27eced077dd13d7255509db7d66ed1e1e3641ecc",
     "src/scene/GameObjectFactory.cpp": "2b83610a69352b75f2c89c2e0e595641508756c023570d2f3c3548cf76491fc2",
     "src/scene/GameObjectRecycle.cpp": "57eec58a02ff6e26d8e77111594cc7b1a42aae10e4e7b65d452c764f7f4cb82a",
@@ -28991,7 +29211,7 @@
     "src/scene/HierObjectTree.cpp": "b86d5e323712f7d89367d46a674aa67f384314495f6d23108a6f4b72d280b2a9",
     "src/scene/HierObjectVelocity.cpp": "fbe77227ccce5581e23ee626d56aa934853d979f06c91ea7434cbfb14a7b3321",
     "src/scene/HierObjectVolumes.cpp": "6fe6b9fdd5688005fd3aa8c88e52b773dc0903b3da431aaaa07f34c4a8d4d9f9",
-    "src/scene/HierarchyLifetime.cpp": "a51da45fdd8cb4044d89de2ba37d60831514c705553872f8d6a59f01ebd85e35",
+    "src/scene/HierarchyLifetime.cpp": "824c0556499a04781507581a7d19b002fb5647d602e525ca69864d5e2865985b",
     "src/scene/IGameObjectDtor.cpp": "389350e08b61e880be374669a34079ecb04ea6c8f92fbccdd107e16f1b80c5d2",
     "src/scene/MovingNodeLightDefaults.cpp": "c023fc0a918cdf1fb20be3077ba39ee5e6e49503b16bf15c528bb0557145ad28",
     "src/scene/MovingNodeLocalTransform.cpp": "481ce99a553181e2301058e94073e35f1b0790126e6bf571a23e2e5a6a42c410",
@@ -29726,7 +29946,7 @@
     "src/shell/static_start.cpp": "8246bcb7633028ddd795f6a7c7325be940d93f81e7cb797c8a98e39fb6e5366d",
     "src/shell/static_stop.cpp": "4e0f45cbe22baf974c621e4d2147515a09781c89af3a03e63f31231b92badd01",
     "src/shell/static_text.cpp": "5a4217333e2ae2759f0c67cfd72be2f4b00390a47c31c6fba360be1bff988ae8",
-    "src/sn/FSasync.c": "9ef773161b4f8e34615df454d9c8b1cdcb9c8542b73f545fcefc06d13b860dbb",
+    "src/sn/FSasync.c": "83469913f473dcb3cf1d360fcd68bbae2e2b564190ac23c9891dc25e165fa7e8",
     "src/sn/FSasync_init.c": "42415355fb4b3c561537769b6836e04ed4ca078d03f409299ecdf6af965e10d8",
     "src/sn/sn_descriptors.c": "c423b2c3a9fe5ae35b2dba741cb7328a36f7c15425765e3182666476b9174686",
     "src/sn/sn_serial.c": "ea1f428deb8210db4adf908d103406e4478a9b4f14eb6c0bf5d96d95bf84de1b",
@@ -34408,8 +34628,8 @@
     {
       "id": "AXOut",
       "category": "restored_library",
-      "functions": 7,
-      "code_bytes": 1552,
+      "functions": 8,
+      "code_bytes": 1992,
       "compiler_family": "GC",
       "compiler_version": "1.2.5n",
       "compiler_flags": [
@@ -34443,8 +34663,8 @@
         "AXSetStepMode",
         "AXRegisterCallback"
       ],
-      "object_sha256": "abce167b168b7f0063a5471701860c25b3924f9ea1df093ee57039e0c77674ce",
-      "linked_sha256": "4e70155b1f5c885b569c22a53fb116c21ea86385a66069e483c0ad5d9c58d3d5"
+      "object_sha256": "24d6cb3a9523fe743e3371e5aca6e51fd70b9d4e40ff3506e5727684cffef6bc",
+      "linked_sha256": "33360c76606616e21e335cc6ce0a6f7f01d936da63c7fa5b39b574367ed55be0"
     },
     {
       "id": "EXIUart",
@@ -80681,8 +80901,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "aca42460beb39dd4301394730c62f89a8ffb406ad41c9e3583719a5b99dfc39c",
-      "linked_sha256": "d91cab07027279d0492c5cabc34bfb780213287764ce72e1ec82241a091fddbf"
+      "object_sha256": "e50d1124284c7871d91c541964ce5a48ad4abc2df01f53200fc66d4924c49f47",
+      "linked_sha256": "82a382db257abff36c1971d3944d7805e5057d44347f86cc4b91259284b40a9c"
     },
     {
       "id": "ea_fixedmult",
@@ -90900,8 +91120,8 @@
     {
       "id": "GXViewport",
       "category": "restored_library",
-      "functions": 2,
-      "code_bytes": 160,
+      "functions": 3,
+      "code_bytes": 304,
       "compiler_family": "GC",
       "compiler_version": "1.2.5n",
       "compiler_flags": [
@@ -90932,8 +91152,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "b54d6b0adcb643f387562b591ae89184c21cf5600a7c7a5ea1e3e91e1fc630c2",
-      "linked_sha256": "b8e4c96f53b065c3e87fdc4313640212377433858d0665072faeb748ffa5be1e"
+      "object_sha256": "bc47519a54bc744bfa20943510da611f8f75e3d8fa719619653b30bffaece97e",
+      "linked_sha256": "098a1c8b644d606be40cbe7740600c82056740f960cc514cda22acb59bab408e"
     },
     {
       "id": "OSClearContext",
@@ -92079,8 +92299,8 @@
     {
       "id": "VMReverseLUT",
       "category": "restored_library",
-      "functions": 1,
-      "code_bytes": 160,
+      "functions": 2,
+      "code_bytes": 328,
       "compiler_family": "GC",
       "compiler_version": "2.6",
       "compiler_flags": [
@@ -92111,8 +92331,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "79b7621c6facfbb105b5896324beeffc791f9bdc1502bef63660c102bd3ea538",
-      "linked_sha256": "3b42888b86e990b189447063c01c0a7e48ba12a5ef8f0feb99e86a2c0006c6ba"
+      "object_sha256": "d9c87453dd2079c001946fba22e2cd00cd8aa6965667f4448d4195c35327a858",
+      "linked_sha256": "77112bd347c153cde17cfbed3186c5cf2745696d3247ff1b74071bc1aa3894ad"
     },
     {
       "id": "VMBase",
@@ -94395,8 +94615,8 @@
     {
       "id": "ETHPackets",
       "category": "restored_library",
-      "functions": 9,
-      "code_bytes": 5092,
+      "functions": 10,
+      "code_bytes": 6060,
       "compiler_family": "GC",
       "compiler_version": "1.2.5n",
       "compiler_flags": [
@@ -94427,8 +94647,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "b0cc37da9ed8d812424f1c157710d2ceccf1fb676262da428edb2e65d502832f",
-      "linked_sha256": "ca3d5de34cede32f4f00c547f2cfe68f6ba0f36863eb2a67442d0441bccb6db7"
+      "object_sha256": "1612df0f02790f5a121477e349a71111143c8885eee0d6bc31e2adc5039f4ff9",
+      "linked_sha256": "404bde0904f126de38502cfec7155d7ac99474b084c83e3787b9f454afd04560"
     },
     {
       "id": "IPEtherReset",
@@ -94813,8 +95033,8 @@
     {
       "id": "FSasync",
       "category": "restored_library",
-      "functions": 11,
-      "code_bytes": 1956,
+      "functions": 12,
+      "code_bytes": 2096,
       "compiler_family": "ProDG",
       "compiler_version": "3.8.1",
       "compiler_flags": [
@@ -94825,8 +95045,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "61ca09c802db01785df26ea2b54c9c6c49f32e296e6949b3b39bf64d57e6b4bf",
-      "linked_sha256": "843be146033d98dd9f8cf9f8ff87cf6dd94149f5f97a1e29c9090c75aea3b59d"
+      "object_sha256": "e72c5764b59ad3a2ac236c7b98519d9418e0a902d1d83307041b649788a4c3f3",
+      "linked_sha256": "693178b4bfd498d8970677f522f93d1f0e881748ec249e107ee7dde3f31dfbca"
     },
     {
       "id": "sndvd_io",
@@ -105423,8 +105643,8 @@
     {
       "id": "newlib_cleanup_r",
       "category": "restored_library",
-      "functions": 1,
-      "code_bytes": 40,
+      "functions": 3,
+      "code_bytes": 308,
       "compiler_family": "ProDG",
       "compiler_version": "3.8.1",
       "compiler_flags": [
@@ -105435,8 +105655,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "f864478e76d00c4b1967f79241da3f2562515e66ba5405f26ec28e3dedc82730",
-      "linked_sha256": "162b3ab5e442f3f84df7cc17677ac2820707325c4e6c5ac1a82840b7afb03b93"
+      "object_sha256": "1ce211bb19e9e6a7972b214015d6928ccf923419f6e76c8de3c186d2b57188b7",
+      "linked_sha256": "d70580f4357d3ff2304bc88f950265ff04a366e2d2d987982751970f1a481f3d"
     },
     {
       "id": "libgcc_eh",
@@ -105472,6 +105692,133 @@
       "discarded_functions": [],
       "object_sha256": "899e45eeaa3802d2a108738aaadce28d89c1e78578968605239dbfabb1dc9fcf",
       "linked_sha256": "6b7ce3f898a3ddbbd626056ee1ed52cdd094c6fef3e670fdd82dca79e6b566da"
+    },
+    {
+      "id": "scene_AttachableTankDestructors",
+      "category": "reconstructed_game",
+      "functions": 2,
+      "code_bytes": 164,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "a80eb8192d17c15d16971319d4b412325b435f9f680fe648a71e9c54aac186ee",
+      "linked_sha256": "cd1323ba7039b115c1c13398963be6c61e1a1050bc4d1a20888e81f04a1dbd53"
+    },
+    {
+      "id": "load_property_and_pbsp",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 108,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "72cc9e15491736619f64406c2618c1cf6ef25aaffb40d50cd5b03fbabce350c9",
+      "linked_sha256": "9c5b57312e4b6d1c201da843ec9540edb7b0bd730fc179315bc5c3c90a2967f7"
+    },
+    {
+      "id": "shipping_cheats_reset",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 72,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "0578137f7833fbe48dd3ac7118c6d9e0a9d8d8ed71a6ed74c6e3a826451a9d8b",
+      "linked_sha256": "797f289cd801b5e955703c5ad695bdd79cf82d577555e78f99f919fd75b17e2c"
+    },
+    {
+      "id": "thread_job_queue_dtor",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 200,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "18e94fd8ec6fabe48b53c10fbaff6210aa99042f890a26245a2553db5f1133f0",
+      "linked_sha256": "4a572a471f59aaf39c8881d733fce715ff390b80c681dc77d0541fdaa00ca26d"
+    },
+    {
+      "id": "PPCDisableSpeculation",
+      "category": "restored_library",
+      "functions": 1,
+      "code_bytes": 40,
+      "compiler_family": "GC",
+      "compiler_version": "1.2.5n",
+      "compiler_flags": [
+        "-char",
+        "unsigned",
+        "-O4,p",
+        "-inline",
+        "auto",
+        "-sym",
+        "on",
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-fp",
+        "hard",
+        "-Cpp_exceptions",
+        "off",
+        "-enum",
+        "int",
+        "-warn",
+        "pragmas",
+        "-requireprotos",
+        "-pragma",
+        "cats off",
+        "-D__GEKKO__",
+        "-DSDK_REVISION=1",
+        "-DRELEASE"
+      ],
+      "strip_unused": true,
+      "discarded_functions": [],
+      "object_sha256": "45c26cab4e569e89cd7619d107207a9bc956df14716da2e2c64f245c45f10b4e",
+      "linked_sha256": "0fa54c705a378f171182fad2ef5b66e7d31de6b7c8109e605564de8617673b40"
+    },
+    {
+      "id": "libgcc_main",
+      "category": "restored_library",
+      "functions": 2,
+      "code_bytes": 200,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G8",
+        "-DL__main"
+      ],
+      "strip_unused": true,
+      "discarded_functions": [],
+      "object_sha256": "c2e20a6e16573856b189378d0ee1d6e5e13e303937f6d482055cc04addc8cb27",
+      "linked_sha256": "74d6676cbde87f2e706b49a5ffbe40358a6a5b7aecbc2d290e70203c17338ac9"
     }
   ],
   "code_map": {
@@ -107680,24 +108027,6 @@
         ]
       },
       {
-        "name": "Unmatched files/bsutil.cpp [inferred file group]",
-        "file_record": 196,
-        "file_name": "bsutil.cpp",
-        "ranges": [
-          {
-            "address": "0x800f8c48",
-            "size": 108,
-            "kind": "function",
-            "name": "LoadPropertyAndPBSPData__Fb",
-            "evidence": "adjacent-compiler-markers"
-          }
-        ],
-        "marker_interval": [
-          "0x800f830c",
-          "0x800f8d80"
-        ]
-      },
-      {
         "name": "Unmatched files/bsbifunc.cpp [inferred file group]",
         "file_record": 197,
         "file_name": "bsbifunc.cpp",
@@ -109489,24 +109818,6 @@
         ]
       },
       {
-        "name": "Unmatched files/FSasync.c [local symbols only]",
-        "file_record": 354,
-        "file_name": "FSasync.c",
-        "ranges": [
-          {
-            "address": "0x801affb4",
-            "size": 140,
-            "kind": "function",
-            "name": "DoFSReadHeader",
-            "evidence": "local-file-symbol"
-          }
-        ],
-        "marker_interval": [
-          "0x801affac",
-          "0x801b07e4"
-        ]
-      },
-      {
         "name": "Unmatched files/sndvd.c [local symbols only]",
         "file_record": 355,
         "file_name": "sndvd.c",
@@ -110731,18 +111042,6 @@
         ]
       },
       {
-        "name": "Unknown file/.text @ 8022f94c",
-        "ranges": [
-          {
-            "address": "0x8022f94c",
-            "size": 440,
-            "kind": "function",
-            "name": "__AXOutNewFrame",
-            "evidence": "unknown-file"
-          }
-        ]
-      },
-      {
         "name": "Unknown file/.text @ 80231618",
         "ranges": [
           {
@@ -110891,14 +111190,12 @@
             "kind": "function",
             "name": "PPCMtwpar",
             "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80231708",
-            "size": 40,
-            "kind": "function",
-            "name": "PPCDisableSpeculation",
-            "evidence": "unknown-file"
-          },
+          }
+        ]
+      },
+      {
+        "name": "Unknown file/.text @ 80231730",
+        "ranges": [
           {
             "address": "0x80231730",
             "size": 8,
@@ -110971,13 +111268,6 @@
             "size": 180,
             "kind": "function",
             "name": "GXLoadTexMtxImm",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80248cb8",
-            "size": 144,
-            "kind": "function",
-            "name": "__GXSetViewport",
             "evidence": "unknown-file"
           }
         ]
@@ -111414,18 +111704,6 @@
         ]
       },
       {
-        "name": "Unknown file/.text @ 80261850",
-        "ranges": [
-          {
-            "address": "0x80261850",
-            "size": 168,
-            "kind": "function",
-            "name": "__VMAllocVirtualToARAMLUT",
-            "evidence": "unknown-file"
-          }
-        ]
-      },
-      {
         "name": "Unknown file/.text @ 80261c5c",
         "ranges": [
           {
@@ -111540,31 +111818,6 @@
         ]
       },
       {
-        "name": "Unmatched files/fopen.c [inferred file group]",
-        "file_record": 810,
-        "file_name": "fopen.c",
-        "ranges": [
-          {
-            "address": "0x80263320",
-            "size": 92,
-            "kind": "function",
-            "name": "snstd",
-            "evidence": "local-file-symbol"
-          },
-          {
-            "address": "0x8026337c",
-            "size": 176,
-            "kind": "function",
-            "name": "_sn_sinit",
-            "evidence": "adjacent-compiler-markers"
-          }
-        ],
-        "marker_interval": [
-          "0x80263320",
-          "0x80263454"
-        ]
-      },
-      {
         "name": "Unknown file/.text @ 80265cbc",
         "ranges": [
           {
@@ -111599,25 +111852,6 @@
         "marker_interval": [
           "0x80267080",
           "0x802691b0"
-        ]
-      },
-      {
-        "name": "Unknown file/.text @ 8026bb24",
-        "ranges": [
-          {
-            "address": "0x8026bb24",
-            "size": 144,
-            "kind": "function",
-            "name": "__do_global_ctors",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x8026bbb4",
-            "size": 56,
-            "kind": "function",
-            "name": "__main",
-            "evidence": "unknown-file"
-          }
         ]
       },
       {
@@ -111908,20 +112142,6 @@
         ]
       },
       {
-        "name": "Unmatched files/eth.c [local symbols only]",
-        "file_record": 950,
-        "file_name": "eth.c",
-        "ranges": [
-          {
-            "address": "0x80274b3c",
-            "size": 968,
-            "kind": "function",
-            "name": "recvsub1",
-            "evidence": "local-file-symbol"
-          }
-        ]
-      },
-      {
         "name": "Unknown file/.text @ 80277f54",
         "ranges": [
           {
@@ -111934,18 +112154,6 @@
         ]
       },
       {
-        "name": "Unknown file/.text @ 80278dbc",
-        "ranges": [
-          {
-            "address": "0x80278dbc",
-            "size": 72,
-            "kind": "function",
-            "name": "Reset__15CShippingCheats",
-            "evidence": "unknown-file"
-          }
-        ]
-      },
-      {
         "name": "Unknown file/.text @ 8027afe4",
         "ranges": [
           {
@@ -111953,25 +112161,6 @@
             "size": 688,
             "kind": "function",
             "name": "GetVariableFromSymbolLookup__H1ZPv_12CCompartmentRX01PCcT2i_v",
-            "evidence": "unknown-file"
-          }
-        ]
-      },
-      {
-        "name": "Unknown file/.text @ 80283674",
-        "ranges": [
-          {
-            "address": "0x80283674",
-            "size": 60,
-            "kind": "function",
-            "name": "_._17CAttachableObject",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x802836b0",
-            "size": 104,
-            "kind": "function",
-            "name": "_._11CTankObject",
             "evidence": "unknown-file"
           }
         ]
@@ -112008,18 +112197,6 @@
             "size": 572,
             "kind": "function",
             "name": "DrawSprite__15CHeadsUpDisplayffffR7CSpriteG6CColorbf",
-            "evidence": "unknown-file"
-          }
-        ]
-      },
-      {
-        "name": "Unknown file/.text @ 80290288",
-        "ranges": [
-          {
-            "address": "0x80290288",
-            "size": 200,
-            "kind": "function",
-            "name": "_._Q24_STLt5queue2ZP9ThreadJobZQ24_STLt5deque2ZP9ThreadJobZQ24_STLt9allocator1ZP9ThreadJob",
             "evidence": "unknown-file"
           }
         ]

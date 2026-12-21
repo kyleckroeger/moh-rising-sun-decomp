@@ -68,7 +68,7 @@ class RenderContextPrivate : public RenderContextPrivateBase {
     };
     static int gBeginEndNestLevel;
     static volatile int gEndFrameProcessed;
-    static unsigned short gCurrentToken;
+    static volatile unsigned short gCurrentToken;
     static unsigned short gBreakToken;
     static int gBreakTokenCount;
     static unsigned short gLastToken;

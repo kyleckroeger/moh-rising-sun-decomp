@@ -41,8 +41,8 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x80274f04",
-      "size": 5092,
+      "address": "0x80274b3c",
+      "size": 6060,
       "type": 1
     },
     {
@@ -60,11 +60,17 @@
     {
       "name": ".sbss",
       "address": "0x80452540",
-      "size": 20,
+      "size": 26,
       "type": 8
     }
   ],
   "functions": [
+    {
+      "name": "recvsub1",
+      "address": "0x80274b3c",
+      "size": 968,
+      "binding": 0
+    },
     {
       "name": "readbuffer0",
       "address": "0x80274f04",
@@ -137,7 +143,6 @@
     "rrp": "0x80452572",
     "EXIImmEx": "0x8023dc48",
     "rwp": "0x80452570",
-    "recvsub1": "0x80274b3c",
     "EXILock": "0x8023ed14",
     "EXIUnlock": "0x8023ee08",
     "__acstart": "0x80451f04",
@@ -148,7 +153,10 @@
     "__ETHPostSend": "0x802769c8",
     "DCStoreRange": "0x80254604",
     "private_macaddr": "0x80452518",
-    "OSCancelAlarm": "0x80253df0"
+    "OSCancelAlarm": "0x80253df0",
+    "protoarray": "0x8045252c",
+    "protonum": "0x80452530",
+    "recvcallback0": "0x80452534"
   },
   "local_externals": [
     "recvlen0",
@@ -158,13 +166,15 @@
     "d2",
     "rrp",
     "rwp",
-    "recvsub1",
     "__acstart",
     "__devid",
     "__revid",
     "__sendbusy",
     "__sendcallback",
-    "private_macaddr"
+    "private_macaddr",
+    "protoarray",
+    "protonum",
+    "recvcallback0"
   ],
   "sda_externals": [
     "__acstart",
@@ -179,7 +189,10 @@
     "recvlen0",
     "recvlen1",
     "rrp",
-    "rwp"
+    "rwp",
+    "protoarray",
+    "protonum",
+    "recvcallback0"
   ],
   "upstream": {
     "repository": "https://github.com/bfbbdecomp/bfbb",

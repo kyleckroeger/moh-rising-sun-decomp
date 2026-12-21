@@ -731,6 +731,20 @@ of any non-default argument are hypotheses.
   `CommonInit` after its doodad and volume members. A thrown object
   embeds a dummy script node and starts with an identity roll quaternion.
 
+The two adjacent [out-of-line destructors](../src/scene/AttachableTankDestructors.cpp)
+at `0x80283674` and `0x802836b0` verify 60 and 104 code bytes respectively.
+They restore both the primary table and the `IGameObject` table at +0x3c.
+The tank also restores the two sphere members' `IVolume` tables at +0xb90
+and +0xbb0, then destroys the doodad at +0xb40 with flag 2 before calling
+the hierarchy destructor with flag 0. The attachable object delegates to
+the static destructor with flag 0. ProDG emits this teardown from the
+member and base declarations. The [hierarchy unit](../src/scene/HierarchyLifetime.cpp)
+retains the inlined attachable cleanup. These fragments describe the
+observed code ranges without assigning the standalone copies to a file.
+[Isolated PowerPC tests](../tests/test_scene_cleanup.py) check table writes
+on nonzero storage and stub the nested destructors to record call order,
+receiver addresses and flags.
+
 ## World object allocation
 
 The AI-assisted [world object unit](../src/scene/WorldConstructor.cpp)

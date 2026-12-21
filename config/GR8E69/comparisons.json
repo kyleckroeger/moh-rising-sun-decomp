@@ -403,6 +403,11 @@
     "comparisons/memstack_alloc.json",
     "comparisons/hud_draw_sprite.json",
     "comparisons/string_table_lookup.json",
-    "comparisons/shrink_area_mesh.json"
+    "comparisons/shrink_area_mesh.json",
+    "comparisons/eagl_rendercontext_debug_token.json",
+    "comparisons/eagl_device_init.json",
+    "comparisons/ea_madidct_steps.json",
+    "comparisons/mallocinit.json",
+    "comparisons/mc_generate_crc.json"
   ]
 }

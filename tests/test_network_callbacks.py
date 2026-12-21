@@ -68,6 +68,57 @@ class NetworkCallbacks(unittest.TestCase):
                 self.assertEqual(r.rd(addr["__sendimmlen"]), rest)
                 self.assertEqual(r.rd(addr["__sendbusy"]), 1)
 
+    def test_receive_descriptor_and_ring_wrap(self):
+        for r, addr in self.runs("ETHPackets", "eth.c"):
+            def read_register():
+                target = r.rr(4)
+                if r.rr(6) == 0:
+                    r.u.mem_write(target, next(reads))
+                else:
+                    writes.append(bytes(r.u.mem_read(target, r.rr(5))))
+                return 1
+
+            def receive():
+                deliveries.append((r.rr(3), r.rr(4), r.rr(5)))
+                return destination
+
+            for call in ("EXISelect", "EXIImm", "EXISync", "EXIDeselect"):
+                r.at(call, lambda: 1)
+            r.at("EXIImmEx", read_register)
+            r.at("EXIUnlock", lambda: writes.append("unlock"))
+            r.at("EXIDma", lambda: dma.append((r.rr(4), r.rr(5), r.rr(6), r.rr(7))))
+            r.wr(addr["recvcallback0"], r.callback(0x10003000, receive))
+            r.wr(addr["protoarray"], BUFFER)
+            r.wr(addr["protonum"], 2)
+            r.wr(BUFFER, 0x08000806)
+
+            for length, protocol, destination in (
+                (252, 0x0800, BUFFER + 0x40),
+                (317, 0x0806, BUFFER + 0x40),
+                (101, 0x0806, 0),
+                (101, 0x0801, BUFFER + 0x40),
+            ):
+                deliveries, dma, writes = [], [], []
+                # Device descriptors pack the high four bits of next into
+                # the same byte as the low four bits of the length.
+                next_page = 0x103
+                descriptor = bytes([3, ((length & 15) << 4) | 1, length >> 4, 0x42])
+                reads = iter((descriptor, protocol.to_bytes(2, "big"), next_page.to_bytes(2, "little")))
+                r.wr(addr["rwp"], (next_page << 16) | 0x0F)
+                r.call("recvsub1")
+                expected = [] if protocol == 0x0801 else [(protocol, length, 0x42)]
+                self.assertEqual(deliveries, expected)
+                self.assertEqual(r.rd(addr["d2"]), (next_page << 16) | length)
+                if expected and destination:
+                    self.assertEqual((r.rd(addr["recvlen0"]), r.rd(addr["recvlen1"])), (252, length - 252))
+                    callback = "readbuffersub" if length > 252 else "readbuffer1"
+                    self.assertEqual(dma, [(addr["tmppool0"], 256, 0, addr[callback])])
+                    self.assertEqual(writes, [])
+                else:
+                    self.assertEqual(dma, [])
+                    self.assertEqual((r.rd(addr["recvlen0"]), r.rd(addr["recvlen1"])), (0, 0))
+                    self.assertEqual(writes, [b"\x03\x01", b"\x02", "unlock"])
+
     def test_option_output_layout(self):
         for r, _ in self.runs("DHCPDump", "IPDhcp.c"):
             def copy():

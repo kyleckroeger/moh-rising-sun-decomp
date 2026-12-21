@@ -2833,7 +2833,8 @@ cacheflush (char *beg, int size, int flag)
 #define HAS_INIT_SECTION
 #endif
 
-#if !defined (HAS_INIT_SECTION) || !defined (OBJECT_FORMAT_ELF)
+/* GR8E69 has no __do_global_dtors entry in this variant.  */
+#if !defined (inhibit_libc) && (!defined (HAS_INIT_SECTION) || !defined (OBJECT_FORMAT_ELF))
 /* Run all the global destructors on exit from the program.  */
 
 void
@@ -2887,7 +2888,7 @@ void
 SYMBOL__MAIN ()
 {
   /* Support recursive calls to `main': run initializers just once.  */
-  static int initialized;
+  static int initialized __attribute__ ((section (".bss")));
   if (! initialized)
     {
       initialized = 1;

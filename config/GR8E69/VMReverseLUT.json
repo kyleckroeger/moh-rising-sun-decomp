@@ -40,12 +40,18 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x802618f8",
-      "size": 160,
+      "address": "0x80261850",
+      "size": 328,
       "type": 1
     }
   ],
   "functions": [
+    {
+      "name": "__VMAllocVirtualToARAMLUT",
+      "address": "0x80261850",
+      "size": 168,
+      "binding": 1
+    },
     {
       "name": "__VMAllocARAMToVirtualLUT",
       "address": "0x802618f8",
@@ -56,13 +62,16 @@
   "externals": {
     "g_baseARAMtoVM": "0x804524b8",
     "OSGetArenaLo": "0x802542bc",
-    "OSSetArenaLo": "0x802542cc"
+    "OSSetArenaLo": "0x802542cc",
+    "g_baseVMtoARAM": "0x804524bc"
   },
   "local_externals": [
-    "g_baseARAMtoVM"
+    "g_baseARAMtoVM",
+    "g_baseVMtoARAM"
   ],
   "sda_externals": [
-    "g_baseARAMtoVM"
+    "g_baseARAMtoVM",
+    "g_baseVMtoARAM"
   ],
   "undefined_in_discarded_code": [],
   "discarded_functions": []

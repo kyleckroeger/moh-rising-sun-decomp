@@ -8,9 +8,12 @@ extern u8 private_macaddr[6];
 extern u8 __revid;
 extern u16 __devid;
 extern u8 __acstart;
-extern void recvsub1(void);
+static void recvsub1(void);
 
 extern BOOL __sendbusy;
+extern u16* protoarray;
+extern s32 protonum;
+extern void* (*recvcallback0)(u16, s32, u8);
 extern void (*recvcallback1)(u8*, s32);
 extern void (*__sendcallback)(u8);
 static ETHStat ethstat;
@@ -20,6 +23,13 @@ static s32 __sendlen;
 static s32 __senddmalen;
 static s32 __sendimmlen;
 static OSAlarm rcvchk_alarm;
+
+typedef struct Descriptor {
+    u8 nextpacketL;
+    u8 lengthAndNext;
+    u8 packetLengthH;
+    u8 status;
+} Descriptor;
 
 typedef struct Descriptor2 {
     u16 nextpacket;
@@ -129,6 +139,19 @@ static inline void writecmd(u16 cmd, u8 val) {
     writecmdLong(cmd, &val, sizeof(val));
 }
 
+static inline Descriptor2 getdescriptor(u16 address) {
+    // The original reloads all six bytes of the static descriptor before
+    // copying them to d2, including the trailing byte. See docs/Network.md.
+    static volatile Descriptor2 tmpd2;
+    Descriptor d;
+
+    readcmdLong(address, &d, sizeof(d));
+    tmpd2.nextpacket = ((d.lengthAndNext & 0x0F) << 8) | d.nextpacketL;
+    tmpd2.packetlength = (d.packetLengthH << 4) | ((d.lengthAndNext >> 4) & 0x0F);
+    tmpd2.status = d.status;
+    return tmpd2;
+}
+
 static inline u16 readcmd16(u8 cmd) {
     u16 tmp16;
 
@@ -137,10 +160,71 @@ static inline u16 readcmd16(u8 cmd) {
     return swap16(tmp16);
 }
 
+static inline void writecmd16(u8 cmd, u16 val) {
+    u16 tmp16;
+
+    tmp16 = swap16(val);
+    writecmdLong(cmd, &tmp16, sizeof(tmp16));
+}
+
 static inline void recvsub0(void) {
     rwp = readcmd16(0x16);
     rrp = readcmd16(0x18);
     recvsub1();
+}
+
+static void recvsub1(void) {
+    u16 packettype;
+    s32 i;
+    u8 lrps;
+    u16 address;
+
+    recvlen0 = recvlen1 = 0;
+    while (rrp != rwp) {
+        address = (rrp & 0xFF) << 8;
+        d2 = getdescriptor(address);
+        readcmdLong(address + 0x10U, &packettype, sizeof(packettype));
+
+        if (protonum > 0) {
+            for (i = 0; i < protonum; i++) {
+                if (packettype == protoarray[i]) {
+                    break;
+                }
+            }
+
+            if (i == protonum) {
+                goto update_pointers;
+            }
+        }
+
+        if (recvcallback0) {
+            lrps = d2.status;
+            recvaddr = (*recvcallback0)(packettype, d2.packetlength, lrps);
+
+            if (recvaddr != NULL) {
+                if (address + 4U + d2.packetlength > 0x1000U) {
+                    recvlen1 = address - 0x0FFCU + d2.packetlength;
+                    recvlen0 = d2.packetlength - recvlen1;
+                } else {
+                    recvlen0 = d2.packetlength;
+                    recvlen1 = 0;
+                }
+
+                readbuffer0(address + 4U);
+                return;
+            }
+        }
+
+update_pointers:
+        rrp = d2.nextpacket;
+        rwp = readcmd16(0x16);
+    }
+
+    writecmd16(0x18, rwp);
+    writecmd(0x0009, 0x02);
+
+    writeEXIcmd(0x02, 0xF8);
+    EXIUnlock(0);
 }
 
 static void readbuffer0(u16 cmd) {

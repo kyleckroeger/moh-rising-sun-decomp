@@ -75,7 +75,7 @@ class CStaticObject : public ActorMovingNode, public IGameObject {
 class CAttachableObject : public CStaticObject {
   public:
     CAttachableObject();
-    virtual ~CAttachableObject() {}
+    virtual ~CAttachableObject();
     unsigned char unknown_2f0[16];
     ISceneNode *children[20];
     ActorTransform childMatrices[20];
@@ -113,6 +113,7 @@ class CHierAnimObject : public CHierObject {
 class CAITankDoodad {
   public:
     CAITankDoodad();
+    ~CAITankDoodad();
     unsigned char storage[12];
 };
 class CTankObject : public CHierObject {

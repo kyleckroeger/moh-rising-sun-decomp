@@ -21,6 +21,12 @@
       "name": ".text",
       "address": "0x80274998",
       "size": 356
+    },
+    {
+      "name": ".bss",
+      "address": "0x80448eac",
+      "size": 512,
+      "type": 8
     }
   ],
   "functions": [
@@ -33,14 +39,11 @@
   ],
   "externals": {
     "IdctColumn": "0x802746c4",
-    "IdctRow": "0x80274864",
-    "idctinput": "0x80448eac",
-    "work": "0x80448fac"
+    "IdctRow": "0x80274864"
   },
   "local_externals": [
     "IdctColumn",
-    "IdctRow",
-    "work"
+    "IdctRow"
   ],
   "sda_externals": [],
   "discarded_functions": [],

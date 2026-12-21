@@ -21,8 +21,8 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x801b0040",
-      "size": 1956,
+      "address": "0x801affb4",
+      "size": 2096,
       "type": 1
     },
     {
@@ -39,6 +39,12 @@
     }
   ],
   "functions": [
+    {
+      "name": "DoFSReadHeader",
+      "address": "0x801affb4",
+      "size": 140,
+      "binding": 0
+    },
     {
       "name": "InitReadCounts",
       "address": "0x801b0040",
@@ -109,7 +115,6 @@
   "externals": {
     "SNDVDRead_init": "0x801afb4c",
     "SNDVDReadAsync_next": "0x801afb9c",
-    "DoFSReadHeader": "0x801affb4",
     "SNQueryData": "0x801af5cc",
     "SNDVDReadSync_next": "0x801afc0c",
     "SNRead": "0x801af654",
@@ -117,11 +122,10 @@
     "OSDisableInterrupts": "0x80257798",
     "__OSSetInterruptHandler": "0x802577e4",
     "__OSUnmaskInterrupts": "0x80257be8",
-    "OSRestoreInterrupts": "0x802577c0"
+    "OSRestoreInterrupts": "0x802577c0",
+    "SNDVDWrite_init": "0x801afc74",
+    "SNDVDWriteNoDMA_next": "0x801afdb0"
   },
-  "local_externals": [
-    "DoFSReadHeader"
-  ],
   "undefined_in_discarded_code": [],
   "discarded_functions": []
 }

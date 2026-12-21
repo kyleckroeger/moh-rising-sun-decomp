@@ -37,6 +37,24 @@ class VirtualMemory(unittest.TestCase):
                 r.rw(13, addr("_SDA_BASE_"))
                 yield r
 
+    def test_mapping_tables_take_distinct_arena_ranges(self):
+        for r in self.runs("VMReverseLUT"):
+            low = [TABLE]
+            r.at("OSGetArenaLo", lambda: low[-1])
+            r.at("OSSetArenaLo", lambda: low.append(r.rr(3)))
+            r.u.mem_write(TABLE - 4, b"\xA5" * (0xC000 + 8))
+            r.call("__VMAllocVirtualToARAMLUT")
+            self.assertEqual(r.rd(addr("g_baseVMtoARAM")), TABLE)
+            self.assertEqual(low[-1], TABLE + 0x8000)
+            self.assertEqual(bytes(r.u.mem_read(TABLE, 0x8000)), bytes(0x8000))
+            self.assertEqual(r.rd(TABLE + 0x8000), 0xA5A5A5A5)
+            r.call("__VMAllocARAMToVirtualLUT")
+            self.assertEqual(r.rd(addr("g_baseARAMtoVM")), TABLE + 0x8000)
+            self.assertEqual(low, [TABLE, TABLE + 0x8000, TABLE + 0xC000])
+            self.assertEqual(bytes(r.u.mem_read(TABLE + 0x8000, 0x4000)), bytes(0x4000))
+            self.assertEqual(r.rd(TABLE - 4), 0xA5A5A5A5)
+            self.assertEqual(r.rd(TABLE + 0xC000), 0xA5A5A5A5)
+
     def test_mapping_wrap_dirty_and_capacity(self):
         for r in self.runs("VMMapping"):
             r.wr(addr("g_baseARAMtoVM"), REVERSE)
