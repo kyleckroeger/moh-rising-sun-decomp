@@ -53,6 +53,48 @@ class Proximity(unittest.TestCase):
         self.assertEqual(self.check('bpd_patch_tree', run),
                          [64, 256, 144, 160, 100, 192, 108, 160, 300])
 
+    def test_recursive_tree_relocation(self):
+        def run(r):
+            r.wr(TREE, 0, 0x40, 0x80, 0)
+            for node, left in ((0x40, 0x100), (0x80, 0x180)):
+                r.wr(TREE + node, 0, left, left + 64, 0x01010000)
+            for offset in (0x100, 0x140, 0x180, 0x1c0):
+                r.wr(TREE + offset, 1)
+                r.wr(TREE + offset + 32, offset + 48)
+            r.call('PatchUpPropBSPTreeNode__FPcP12_PropBSPNode', TREE, TREE)
+            for node, left, right in ((0, 0x40, 0x80), (0x40, 0x100, 0x140), (0x80, 0x180, 0x1c0)):
+                self.assertEqual(r.rd(TREE + node + 4), TREE + left)
+                self.assertEqual(r.rd(TREE + node + 8), TREE + right)
+            for offset in (0x100, 0x140, 0x180, 0x1c0):
+                self.assertEqual(r.rd(TREE + offset + 32), TREE + offset + 48)
+            return memory(r, TREE, 0x200)
+
+        self.check('bpd_patch_tree', run)
+
+    def test_leaf_relocation(self):
+        def run(r):
+            results = []
+            # The pointer at +44 tests itself. The other four test counts.
+            for mask in range(32):
+                r.u.mem_write(A - 4, b'\xa5' * 56)
+                r.wr(A, 0x10000 if mask & 2 else 0,
+                     (0x10000 if mask & 4 else 0) | (1 if mask & 8 else 0),
+                     0x10000 if mask & 1 else 0)
+                offsets = (0x120, 0x160, 0x180, 0x1c0, 0x200 if mask & 16 else 0)
+                r.wr(A + 28, *offsets)
+                expected = bytearray(memory(r, A - 4, 56))
+                for i, offset in enumerate(offsets):
+                    slot = 28 + 4 * i
+                    value = TREE + offset if mask & (1 << i) else A + slot
+                    struct.pack_into('>I', expected, slot + 4, value)
+                r.call('PatchUpPropBSPTreeLeaf__FPcP12_PropBSPLeaf', TREE, A)
+                actual = memory(r, A - 4, 56)
+                self.assertEqual(actual, expected, f'presence mask {mask:#x}')
+                results.append(actual)
+            return results
+
+        self.check('bpd_patch_tree', run)
+
     def test_tree_axis_and_ties(self):
         def run(r):
             r.wr(addr('g_pPBSPHead'), TREE)

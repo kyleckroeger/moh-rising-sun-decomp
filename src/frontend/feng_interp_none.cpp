@@ -7,18 +7,20 @@ void FEInterpNone(FEScript *script, unsigned char index, long time, void *out) {
     FEInterpNone(track, time, (long *)out + track->dataOffset);
 }
 
-#ifdef DECOMP_COMPARE
 void FEInterpNone(FEKeyTrack *track, long time, void *out) {
-    unsigned long size = track->valueSize;
-    FEKeyNode *key;
+    unsigned long valueSize = track->valueSize;
+    unsigned long keySize = valueSize + sizeof(long);
     if (time <= track->lastKeyTime) {
-        key = track->GetKeyAt(time);
-        if (key->prev && key->time > time) key = (FEKeyNode *)key->prev;
+        FEKeyNode *key = track->GetKeyAt(time);
+        if (key->prev && key->time > time)
+            memcpy(out, &((FEKeyNode *)key->prev)->value, valueSize);
+        else
+            memcpy(out, &key->value, keySize - sizeof(long));
     } else {
-        key = track->GetKeyAt(track->lastKeyTime - time);
-        if (key->next && key->time < time) key = (FEKeyNode *)key->next;
+        FEKeyNode *key = track->GetKeyAt(track->lastKeyTime - time);
+        if (key->next && key->time < time)
+            memcpy(out, &((FEKeyNode *)key->next)->value, valueSize);
+        else
+            memcpy(out, &key->value, keySize - sizeof(long));
     }
-    memcpy(out, &key->value, size);
 }
-
-#endif

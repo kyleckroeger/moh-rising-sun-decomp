@@ -182,3 +182,30 @@ The isolated checks in `tests/test_feng_animation_lists.py` cover all six
 types, endpoint selection, reference lists, wrapping, interpolation and
 empty tracks. A separate synthetic mode-2 test observes the same unmapped
 read in the original and linked PowerPC code without mapping the null page.
+
+## Interpolation dispatch
+
+The two `FEKeyInterp` overloads and `FEKeyInterpFast` at `0x80047d8c`
+through `0x80047ee4` (exclusive) now match all 344 bytes. The script
+overload takes a pointer to the indexed 56-byte track before reading its
+selector. Selector 0 calls the stepped evaluator, and 1 and 3 call the
+linear evaluator. All others skip evaluation. Listing 2 and 4 explicitly
+reproduces the branch tree. The executable cannot establish the names
+or full set of original cases. The fast path skips cached tracks and
+sets the high flag bit after finding an empty key list.
+
+[PowerPC tests](../../tests/test_feng_animation_lists.py) compare the
+three linked entries with the original, including both zero and nonzero
+track indices, cached and empty tracks, and unused selectors. Calls
+into the evaluators are stubbed in these dispatcher checks.
+
+## Stepped track evaluation
+
+The 192-byte track overload of `FEInterpNone` at `0x80048d30` joins the
+64-byte script wrapper in one verified unit. The key size includes a
+four-byte time followed by the value. Both paths copy just the value.
+When the returned key lies beyond the requested time, the first path
+can use its predecessor. For times after the last key the original
+queries `lastKeyTime - time` and can use the successor. The compiler
+shares the copies from neighboring keys. The tests vary the value size
+from one to sixteen bytes and check that the output tail stays intact.

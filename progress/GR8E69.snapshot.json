@@ -413,7 +413,7 @@
       "src/bpd/offset_property_pointers.cpp": "0d79ba65148b6ec629d4603df8851155dca9f17be28ec96ab4d6b3ed6a87dc5a",
       "src/bpd/offset_ptr_impl.h": "db4acef03417529731388feaf56f8930c81c8934eaed672d7c9f08cbc2bc7586",
       "src/bpd/offset_shape.cpp": "dc2691cab5bbd567b9cf66661d437b51c3462cd3408ffe8eca610533df77c3f6",
-      "src/bpd/patch_tree.cpp": "920dc73f0e092c23ee5a93e1146821c11ea0a6b04f1d241bdb5881655a62e95d",
+      "src/bpd/patch_tree.cpp": "19bb59dd0ac674526a41ecda197036093fdfe6c669df70171c6118c166136c23",
       "src/bpd/property_read_animatedLight.cpp": "9007ec5691ba8867b588587fde77367cc2100680f699686ad3eaf2f48cacfdf2",
       "src/bpd/property_read_cameraShaker.cpp": "9bf6ae3df9d72e9cfe55f8b74c5f31381711f9e1b1525ba8e2dc519d2d7fd476",
       "src/bpd/property_read_core.cpp": "896b14fd554282970b1f0893280c42416ee82cddc6e7d76b621f8fddc5e09ff5",
@@ -1190,7 +1190,7 @@
       "src/eala/AnimationBank.cpp": "c9081cccabd99a3e0d6e0ea9301628613fa069f508d08b621dace11be979904f",
       "src/eala/AnimationPoolAlloc.cpp": "3ca94e4e873173c61006ca751fc00a2f012b9ba822911b26e7bb2904f204da57",
       "src/eala/AnimationPoolContains.cpp": "71ee6b3d595afb7c29cec566be07e864736ddd9addc38a895e033bebbed0c509",
-      "src/eala/AnimationPoolFree.cpp": "3a62e4899f15873235ba721dc6fbdf8199979dc0f5f4dbc7b6ae1c0c248a5500",
+      "src/eala/AnimationPoolFree.cpp": "8c3066fed9ac2bf0568d203d6441876b0f37c0bb5a0b029b66dcabe185625d79",
       "src/eala/AnimationPoolLife.cpp": "d17cf07b8769e418d4e28ab349cc238d74045ef9a75013d8d186462efc30e454",
       "src/eala/AnimationPoolReset.cpp": "d6ac972c4dd78427eb6ae4e699cce0ffa3fc5de236a5713ea7787453bc7b0ec0",
       "src/eala/AnimationPose.cpp": "df3bf0b3749224912b4a94bc61e846cc3ddb8f4072ebef71a9727c84cbac4bf3",
@@ -1405,10 +1405,10 @@
       "src/frontend/feng_group_dtor.cpp": "09bc41d46fa1b940ca1146e098715d8bab9f14e7504e0477717bac30495cffb6",
       "src/frontend/feng_image_clone.cpp": "1de47c5f401562d9ad9a5fc38847d28e6a0a818354af14952b59127f59b372ad",
       "src/frontend/feng_image_dtor.cpp": "b36365271d9b60fb3fe01e39b0804ade9cd6c8587ce7afa9a39ea4d081e08597",
-      "src/frontend/feng_interp_dispatch.cpp": "16e15e4c053bee683a4ca569273cd963fa55911a835fd47362089030ae1591a7",
+      "src/frontend/feng_interp_dispatch.cpp": "9645c7a05c6667647077f0e13c7106be31b374121fe051a07b621e7e1909cf60",
       "src/frontend/feng_interp_linear.cpp": "3e332fa9878eff6a96ee23167800c5b75f542dae40ea203611171001ecef4752",
       "src/frontend/feng_interp_linear_wrapper.cpp": "ef3be9e3bb40da86bb03de4d2a326c829480b4eeb907c50e52acf27fdf94f70a",
-      "src/frontend/feng_interp_none.cpp": "aac531551bd7d5306b06038236ef340c6f92047fa979b99961d14aa98a991ca1",
+      "src/frontend/feng_interp_none.cpp": "9bb7a03dfa3386254fc0b95f09ad9b03530a8914c71f9a3b41f7ffb6e0e836b2",
       "src/frontend/feng_key_node_dtor.cpp": "9a9860a3ae0434e2c88afd46080e2347916afbdece563bfa6a831ccea854ab2c",
       "src/frontend/feng_key_pool_dtor.cpp": "d43ca5181cd7cdb087e0c2a0da31131b5206eb6e0518bfb5599048a1955040ed",
       "src/frontend/feng_lerp_color.cpp": "337b72557f87028559c575b8d342689eaf13439a10e173eebbb719ae10bc52cf",
@@ -4552,7 +4552,7 @@
       "include/game/AnimatedPlayerConstruction.h": "1511a8e517dab78301a79d296c66b591c4321b44af15b2c8edb49836e53f1625",
       "include/game/AnimatedVolume.h": "7f356be8bd3e95bb47fc5fcbe66dba2c0251a3b01c308f722e65dc1b3a9bae19",
       "include/game/AnimationAllocator.h": "9401b38e617356650102ce1a719b27c67d80c22919feaf599d1694b390f47de4",
-      "include/game/AnimationPool.h": "e1db0974713ab0c058acf23c3965d7bf676e8e82aa725c13ea65ec8fd16827a5",
+      "include/game/AnimationPool.h": "cdcd7c3ca620f39fe56f273008d7aff6116717c2b66feba3d7c8f7dd2322ee4c",
       "include/game/AnyStaticMesh.h": "3e31f8c2acd2ff6ee4cbf86ae69eae587aaf2e6910ee968c5049bb3cbcfb46ea",
       "include/game/AvPlayer.h": "58648a5cf92f9948f6f0545e1290ffb488c2817277bdbab3d22d424df395b675",
       "include/game/BPD.h": "951c25152a53b8cdef59e0eaaca1cfab1122979e10f4f57f8a5447114865dd75",
@@ -5762,6 +5762,7 @@
       "config/GR8E69/animation_allocator_dtor.json": "55a64b15cff75c2edf048684ee78c1333accbf3016788a33215275d4a3875139",
       "config/GR8E69/animation_allocator_update.json": "b39fd5bb6b18d650f7c86c237af27cb7fe6a7637feb4cf2970bc37a3fd3e8c8f",
       "config/GR8E69/animation_pool_contains.json": "24269f22210fa9fa7c44698c68efed239fecb14e90f10e4833b513c59a4e8102",
+      "config/GR8E69/animation_pool_free.json": "c366011a9ef92cef591086b9e3534706c39259d4e5c046fe2ebd64ae9e33afd6",
       "config/GR8E69/animation_pool_life.json": "871a1392a335b924a6b28f27f08478a23cf7feedf156719a5b615a4207a80b12",
       "config/GR8E69/animation_pool_reset.json": "2641c556e308da35611376ef28101663ba16705d3ed1b941e77e6625de4c6a18",
       "config/GR8E69/animplayer_aim.json": "5cdc3ddc2be283174b759aa224c58515fa6b1591723b5147c6cc783fc31c3de4",
@@ -5833,6 +5834,7 @@
       "config/GR8E69/bpd_navigation_pointers.json": "291f924824a54e88d345717749034db10c123fe763bc8ff0143435faf2fb98d4",
       "config/GR8E69/bpd_offset_pointer_table.json": "4f87cae5d8cd43211a2589a7d2f5a3f4e326330df18bb0cfc4ec882db6256f3c",
       "config/GR8E69/bpd_offset_property_pointers.json": "d43a808de5b69f5e4c03bf30a14f56a5008dd6c072e56b1a1a33af0f2cc9497d",
+      "config/GR8E69/bpd_patch_tree.json": "8d52a39094d921df08ae220e589da0a75a700cfd03e1ec590007be74c24cc7dc",
       "config/GR8E69/bpd_property_setup.json": "cba78cc7ec43414ff345aff17fd74a50f190cf363d567ebf0c25c638e75f6bd7",
       "config/GR8E69/bsgo_anim_dtor.json": "9931c5f109d5dfc8703d01e9a9664ec5141e4505f48c42b5516393cecbf8fa07",
       "config/GR8E69/bsgo_basic_defaults.json": "847ab5e4822d7c03dabf47e22e47e179264c714463ad9a32e51282db9d686b12",
@@ -5976,7 +5978,6 @@
       "config/GR8E69/comparisons/ai_filter_combat.json": "f56abcd3eec44e00841528be15412a9ca1ae1bb4845319b014d60de370f563af",
       "config/GR8E69/comparisons/animated_volume_line.json": "979b66dbedd47fa612a11245d3d1f1e0023d3298c3da7f92ef71402fb109d3a1",
       "config/GR8E69/comparisons/animation_pool_alloc.json": "4a84aa2af9791ee2323d52f0d9c31a52aca145b09048b507ffe84960c7fcf053",
-      "config/GR8E69/comparisons/animation_pool_free.json": "64951263f3b0170b714bcc3e9a91cce82eac44e7d347bcfbdd68317d62186e55",
       "config/GR8E69/comparisons/animshape_init_crc.json": "bd91f626b2a56dc2e99ee3e20d4b991fc22d8c28e959f89be7cab0519a5d240a",
       "config/GR8E69/comparisons/audio_azimuth_distance.json": "a0b3b492a9c152565d32ecacbfb6ce3189354c0830ae33c2b0094f507e823232",
       "config/GR8E69/comparisons/audio_poll.json": "c8fd54f890ced641a01e39e3bf00ad0fbafa1bfae1a84c3cf583bdfe7c5011d5",
@@ -5987,7 +5988,6 @@
       "config/GR8E69/comparisons/box_capsule.json": "9fa9541f51cc5e26e3fbd72dd3bc2c9eb2938b69287ead8e5bdaac8288f900d5",
       "config/GR8E69/comparisons/box_plane_partial.json": "59e91ae6ab34122ad812bd075c659a9aca71b5772f3bb56675cdcb6f3abd9341",
       "config/GR8E69/comparisons/box_sphere.json": "c857f2adb6a610937c46a9c451def1fab56f1a44ffcd61cc398c075322949ba7",
-      "config/GR8E69/comparisons/bpd_patch_tree.json": "77b1b9d4d46383d0abf4d00ff1236e736726ba827490aa15e9fc169b4405eaff",
       "config/GR8E69/comparisons/camera_point_visible.json": "21410cb30fad13a2993b86eb58d77e1363eb4cb274f820f940bc39a51bea7981",
       "config/GR8E69/comparisons/capsule_visibility.json": "365e54e674d10ef480abfe10d4a598fd7edf4d651d85bcb1c57201b45df1cf3c",
       "config/GR8E69/comparisons/card_device_invalidation.json": "73cc06da105bb8dd7910a76e03a392c0f424bb06d95c154622062f638b95ce23",
@@ -6080,8 +6080,6 @@
       "config/GR8E69/comparisons/felocale_read_data.json": "84db184eda1ff382c980223dc39693d733345497bebd90aa0f77528718f35295",
       "config/GR8E69/comparisons/felocale_readstring.json": "42ebdf37deda484fadc4e4e2422641c7472c6f5db8ddd7de6f0281be82649532",
       "config/GR8E69/comparisons/feng_copy_bounded.json": "6951167eae57c863924124ce3300ffb458c8bcb1f84506c86972a9cbe9ef10ca",
-      "config/GR8E69/comparisons/feng_interp_dispatch.json": "cdfacc23eeeb5f409821a1ca52fccd5b4466344f9f1ec2fdb6c8b473ed732830",
-      "config/GR8E69/comparisons/feng_interp_none.json": "63726414f168a890eeaab860b65895db68b91a55fa4c6f9a1e3e9fb91aeb2d45",
       "config/GR8E69/comparisons/feng_lerp_quaternion.json": "3be83b24854721ac5d1bc57e2d26f4cf5324ea3a55411a9a54c3f430fbcc8f0b",
       "config/GR8E69/comparisons/feng_matrix.json": "da73c3216b800ae1469bd0722de43860cfe0fc1917465a3a11baf13d3ed4515f",
       "config/GR8E69/comparisons/fengine_mouse.json": "3fdc002733b8823b64619ae66e12e9e444737e03a5bbe2df33763fc1869b6721",
@@ -6340,7 +6338,7 @@
       "config/GR8E69/comparisons/weapon_factory_load.json": "8b36319da456204825b14007eb87167495c52562c17540c42907bc80f94b5ee3",
       "config/GR8E69/comparisons/weapons_PlayerWeaponFlash.json": "5a5240e0a46b6418d7b22ffa177d56079436ac0fd07da0b5a45134325dd98b90",
       "config/GR8E69/comparisons/weapons_WeaponInit.json": "bb1550f3f515fcaa11f977a4e6e45eefd4d2e2c6cf5a2c67b2ed5ef32bc1b6c3",
-      "config/GR8E69/comparisons.json": "f7205f148a1468745829aba0ba916cd6385cc6e7701dcf0fb1c9b0151b9f3d7b",
+      "config/GR8E69/comparisons.json": "75f6dcb3d6a3ba127789ea738673c1e73ca7d13659ed7f40b9545b5eeb468573",
       "config/GR8E69/compartment_clamp_color.json": "57e8fc5d6c7f26900bc695bde6dc0f6058bbe17ab71d8f31bc140d28e98665a1",
       "config/GR8E69/compartment_class.json": "e200db3922574fea1fda296621d88f1032c34b49d2d8771f4ecd73d2ffb94f23",
       "config/GR8E69/compartment_deinit.json": "5b71a6b41f1aa5d85650bd794f7aeda24866249753978dff9aac1b43767a4890",
@@ -6907,9 +6905,10 @@
       "config/GR8E69/feng_group_dtor.json": "251e5f3fb21f089907ab69b6f29d8aefaa198cbf929cdb112c5bd7530adecfbd",
       "config/GR8E69/feng_image_clone.json": "f2b4be9389726f547e45ad14412e12bfee5078981f11665f50b21697691ba579",
       "config/GR8E69/feng_image_dtor.json": "b03736e9537e098b99588aee60b4f06ec40e927659dfb2c7013b46ba28727856",
+      "config/GR8E69/feng_interp_dispatch.json": "5ca22539b134a3dcec9eeff6d0fef2c3e379b4aecd5781d53c7b89a4c1f50b6a",
       "config/GR8E69/feng_interp_linear.json": "5e1d2cf9c533d0394bb76c4c5ccd6f817cbbff600698a0116b86f9382525b150",
       "config/GR8E69/feng_interp_linear_wrapper.json": "5ec10e072286273abfa60de573e7729fdb83729b052307e02c34a758bb7da49d",
-      "config/GR8E69/feng_interp_wrapper.json": "56b9bf4aa06992ba4353699aba9f478e968f10cce4ccdffc2dfc632c22945c5b",
+      "config/GR8E69/feng_interp_none.json": "1a73959b711c27ac905433d96bfddfbba805087967552d0aa559f865d39c52e1",
       "config/GR8E69/feng_key_node_dtor.json": "bb63951edb21645c3dcd603395cba4a97fa6eb640b83e39cf57dd7353c927f84",
       "config/GR8E69/feng_key_pool_dtor.json": "22ef8d40d3e6df3675f0b0f0775904bb1cf61987d5c49683440c97ecd3187fc9",
       "config/GR8E69/feng_lerp_color.json": "fb1499c23bc82d55132e5d366c20266a33474ff06c1cddd96d8ffbece09053fe",
@@ -7849,7 +7848,7 @@
       "config/GR8E69/popup_message_dtor.json": "ad615c2d02ccd9d8fdee2dcbab40f5598d04222fc26509841431b89f6c5c011b",
       "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
       "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
-      "config/GR8E69/project.json": "07295c068e1380ce28a947f5702aae47c1679c5911aff258653aa53f1822a34f",
+      "config/GR8E69/project.json": "987eec3ecb882ad0d75e33f0450664930021f88cb30c08f50a518085cab99085",
       "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
       "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
       "config/GR8E69/projectile_collision_id.json": "f5218fa896d09cc78c143f20c86bf74f21af1c0b47093737d74acd284b8c5bf5",
@@ -11001,96 +11000,6 @@
         "target_object_sha256": "5b571be249d37c9f2c5c7319d6b7d662777c9d59fefa8f0483ddd1c6205811eb",
         "diff_object_sha256": "ca494854724e59768e742c7a664a4f84ff86f750fe13e697c371d538a23d0a46",
         "diff_sha256": "5de8896e9ad487c1b3b15ec3fd88ed10f81484ec1b5571f0d35ad4a9f0835894"
-      },
-      {
-        "id": "compare_feng_interp_dispatch",
-        "functions": [
-          {
-            "name": "FEKeyInterp__FP8FEScriptUclP8FEObject",
-            "address": "0x80047d8c",
-            "size": 108,
-            "binding": 1,
-            "compiled_address": "0x80047d8c",
-            "compiled_size": 108,
-            "target_sha256": "6aeeeaf52d024af020e6281b6f66a3036211d981608516fd371b1873d4c1cd5f",
-            "compiled_sha256": "d15e12e800755def5ec7fca02f7694bcc2f6d2fc32848d53858a8ac0dd38d183",
-            "differing_bytes": 14,
-            "status": "partial",
-            "objdiff_percent": 91.59259,
-            "fuzzy_match_percent": 91.59259
-          },
-          {
-            "name": "FEKeyInterp__FP10FEKeyTracklPv",
-            "address": "0x80047df8",
-            "size": 88,
-            "binding": 1,
-            "compiled_address": "0x80047df8",
-            "compiled_size": 88,
-            "target_sha256": "edf96400d611d968001f1079a4e849c29eefb2a606c815bd946a073186af5ad7",
-            "compiled_sha256": "85c90aa060ee85c55830f1d45ccc2e36e9be5ee25b267168de73a9bf1b9dc0b9",
-            "differing_bytes": 10,
-            "status": "partial",
-            "objdiff_percent": 90.36364,
-            "fuzzy_match_percent": 90.36364
-          },
-          {
-            "name": "FEKeyInterpFast__FP10FEKeyTracklPv",
-            "address": "0x80047e50",
-            "size": 148,
-            "binding": 1,
-            "compiled_address": "0x80047e50",
-            "compiled_size": 148,
-            "target_sha256": "abdcad048e6ac34b056b1cccf87b28f86b3c2fbd79482e26896f59eeaffb8c08",
-            "compiled_sha256": "87a3f24bbd2f48fd96d07bb273694e1baaf1fca37b2585968e77f70c699d0aa7",
-            "differing_bytes": 10,
-            "status": "partial",
-            "objdiff_percent": 94.13513,
-            "fuzzy_match_percent": 94.13513
-          }
-        ],
-        "object_sha256": "4ae2250101a951d24fd8befff16b33ae8cfbcd212a9ad44e3f31fac89b631692",
-        "linked_sha256": "70b98cf6f6f7c1c2902facf04335436c1049a747325150459e849744ff7c9faa",
-        "target_object_sha256": "d7f845c2a783d6d8dfe3f19d0d611e07266c4e0dba3062059d70b43b0536236f",
-        "diff_object_sha256": "2b8f56840cd2b2b9061f43431fa40eead33c2de91e5b389fade80b1961dc3469",
-        "diff_sha256": "cf6040912ac7371df6052013582d9aaf421b594bd7859244e93e5fd596c4ca98"
-      },
-      {
-        "id": "compare_feng_interp_none",
-        "functions": [
-          {
-            "name": "FEInterpNone__FP8FEScriptUclPv",
-            "address": "0x80048cf0",
-            "size": 64,
-            "binding": 1,
-            "compiled_address": "0x80048cf0",
-            "compiled_size": 64,
-            "target_sha256": "83220f1f61ab212f8ffed2eb03b1c9933b97c49de7c97dc313523c3d7a821b84",
-            "compiled_sha256": "83220f1f61ab212f8ffed2eb03b1c9933b97c49de7c97dc313523c3d7a821b84",
-            "differing_bytes": 0,
-            "status": "linked_context",
-            "objdiff_percent": 100.0,
-            "fuzzy_match_percent": 100
-          },
-          {
-            "name": "FEInterpNone__FP10FEKeyTracklPv",
-            "address": "0x80048d30",
-            "size": 192,
-            "binding": 1,
-            "compiled_address": "0x80048d30",
-            "compiled_size": 156,
-            "target_sha256": "9cdab81fce3367defb49c05a4b4e9c5bd2d86431e52fbdd3ed9db0db60eb1d65",
-            "compiled_sha256": "93e41df49fd6575c8d46a8c9f0c3a502aef3c420343401b18e4f27ffb8b4f35a",
-            "differing_bytes": 145,
-            "status": "partial",
-            "objdiff_percent": 78.5,
-            "fuzzy_match_percent": 78.5
-          }
-        ],
-        "object_sha256": "b4cdb34a78647aa4f18d911d5dc7c5e2d9b1264e648d6d4403ca96efd586fadd",
-        "linked_sha256": "510815474fcafb678ed2998969845d06937e91330a6a65df5dd883f9b83e1566",
-        "target_object_sha256": "6fc8ea0265d064833dcc20d882ffa8f2e1ab306c66f1648b2140699ea35448df",
-        "diff_object_sha256": "060b85dfed258e8d2269116b95e34e7648567a12cf177681050e2ef01f219893",
-        "diff_sha256": "1747409fef8636ae67b874dfa26d0184e0fd3715daba5b7dfe23951c2cd2b512"
       },
       {
         "id": "compare_feng_lerp_quaternion",
@@ -16089,44 +15998,6 @@
         "diff_sha256": "8eca9fdeb83b2b598f9938c1a4284fc47eefad8824e06ac74d55f6da79b43c36"
       },
       {
-        "id": "compare_bpd_patch_tree",
-        "functions": [
-          {
-            "name": "PatchUpPropBSPTreeNode__FPcP12_PropBSPNode",
-            "address": "0x80121e00",
-            "size": 136,
-            "binding": 1,
-            "compiled_address": "0x80121e00",
-            "compiled_size": 136,
-            "target_sha256": "427275fcbc08aa291f9e44969b3290f8d5a3b53634f6af01457e42fa80943534",
-            "compiled_sha256": "829f004d8ff3f9c13a83191dab591171ae639e50ac49cdef517d861274abf886",
-            "differing_bytes": 24,
-            "status": "partial",
-            "objdiff_percent": 85.882355,
-            "fuzzy_match_percent": 85.882355
-          },
-          {
-            "name": "PatchUpPropBSPTreeLeaf__FPcP12_PropBSPLeaf",
-            "address": "0x80121e88",
-            "size": 168,
-            "binding": 1,
-            "compiled_address": "0x80121e88",
-            "compiled_size": 156,
-            "target_sha256": "bb63e0164aee2c0669e247624be99a4a192a3aa62ee67ab7a2be7ed29e0bc5de",
-            "compiled_sha256": "f0d89c72d681f15c80da76ceb41c2d144853b872ac0747023ad927adaec9b7b2",
-            "differing_bytes": 116,
-            "status": "partial",
-            "objdiff_percent": 55.95238,
-            "fuzzy_match_percent": 55.95238
-          }
-        ],
-        "object_sha256": "270cb2c6632a70b52003ecda3fa70fc47e1ef6bde37f5cf03e7fa69566fae18e",
-        "linked_sha256": "5e0be662a4fe1e86a581d1ff804a65eb0c3097aace449db0c9d5044b0ec496c6",
-        "target_object_sha256": "f061b71b2d8136ae617a19875c5245307d3300aee5aab1c3c0fa459ea2ace39d",
-        "diff_object_sha256": "cef81f55c3c91d98b3b4a9af165be6aaca0e1ae119921b808314d6f7e3d3b9e1",
-        "diff_sha256": "f3a173de2052b590a2e856f7e19812bd819b9a6b08568504b8cfd251155cce22"
-      },
-      {
         "id": "compare_script_explosion_at_attach_point",
         "functions": [
           {
@@ -17421,30 +17292,6 @@
         "target_object_sha256": "786b22dbef752e0678247132313dd42e5c6882d4d048a3f5340e8e93ad262df7",
         "diff_object_sha256": "c826ab0b6cb37a40f1a666b8ee1c04896beb5354c61c8bc6a082e5136de9c7c2",
         "diff_sha256": "ffdc63833f0cee7c85ca445ae6ff08bc45a0bf5f136e708aa9f04524ffdde8d4"
-      },
-      {
-        "id": "compare_animation_pool_free",
-        "functions": [
-          {
-            "name": "Free__Q256_GLOBAL_.N.source_Character_AnimationAllocator.cppQFaaaa4PoolPv",
-            "address": "0x8007f530",
-            "size": 512,
-            "binding": 1,
-            "compiled_address": "0x8007f530",
-            "compiled_size": 512,
-            "target_sha256": "6bf393fed2353284a2200691c1c254709fab37e14ce5efd731429edda7f85f5a",
-            "compiled_sha256": "2ffc2f7306a9a20b48ed02a8f0d54bdbac86d440507d004303ea758d750fc75b",
-            "differing_bytes": 75,
-            "status": "partial",
-            "objdiff_percent": 90.65625,
-            "fuzzy_match_percent": 90.65625
-          }
-        ],
-        "object_sha256": "d4f750199a908c214ef2903ad1f81380ad7a6c32a5aabf6487ecf3754e58ee9d",
-        "linked_sha256": "7c14d2359d98d6a657f13d493f5651ba8edf104da3010c75d6b04175e7bd3bc6",
-        "target_object_sha256": "023b10f7c57a665e666b252813d0e78b1c9ba8359cad2990341cd653143229a6",
-        "diff_object_sha256": "6fdf9f40c6d1585205f3bd0314b5045db23de4c61aabbad7fdcf54957eda996b",
-        "diff_sha256": "65a13a05315e233c83bcc142f6fc41cb8d142e09c80128b91aedbbb4b150d12f"
       },
       {
         "id": "compare_player_destructor",
@@ -21340,14 +21187,14 @@
   "dol_sha1": "6abed07aefb9be8cb2cd3c4e0fa53a1fde8db04d",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 2052252,
+    "matching_code_bytes": 2053604,
     "total_executable_code_bytes": 2492032,
-    "percent": 82.35255406030099,
+    "percent": 82.40680697519133,
     "categories": {
-      "reconstructed_game": 1625712,
+      "reconstructed_game": 1627064,
       "restored_library": 426540
     },
-    "matching_functions": 9291
+    "matching_functions": 9298
   },
   "input_sha256": {
     "config/GR8E69/AX.json": "24ff5b9f21cad950ae286f1789b084b0c66a95faa490b40bcf692a96c0f4328b",
@@ -21934,6 +21781,7 @@
     "config/GR8E69/animation_allocator_dtor.json": "55a64b15cff75c2edf048684ee78c1333accbf3016788a33215275d4a3875139",
     "config/GR8E69/animation_allocator_update.json": "b39fd5bb6b18d650f7c86c237af27cb7fe6a7637feb4cf2970bc37a3fd3e8c8f",
     "config/GR8E69/animation_pool_contains.json": "24269f22210fa9fa7c44698c68efed239fecb14e90f10e4833b513c59a4e8102",
+    "config/GR8E69/animation_pool_free.json": "c366011a9ef92cef591086b9e3534706c39259d4e5c046fe2ebd64ae9e33afd6",
     "config/GR8E69/animation_pool_life.json": "871a1392a335b924a6b28f27f08478a23cf7feedf156719a5b615a4207a80b12",
     "config/GR8E69/animation_pool_reset.json": "2641c556e308da35611376ef28101663ba16705d3ed1b941e77e6625de4c6a18",
     "config/GR8E69/animplayer_aim.json": "5cdc3ddc2be283174b759aa224c58515fa6b1591723b5147c6cc783fc31c3de4",
@@ -22005,6 +21853,7 @@
     "config/GR8E69/bpd_navigation_pointers.json": "291f924824a54e88d345717749034db10c123fe763bc8ff0143435faf2fb98d4",
     "config/GR8E69/bpd_offset_pointer_table.json": "4f87cae5d8cd43211a2589a7d2f5a3f4e326330df18bb0cfc4ec882db6256f3c",
     "config/GR8E69/bpd_offset_property_pointers.json": "d43a808de5b69f5e4c03bf30a14f56a5008dd6c072e56b1a1a33af0f2cc9497d",
+    "config/GR8E69/bpd_patch_tree.json": "8d52a39094d921df08ae220e589da0a75a700cfd03e1ec590007be74c24cc7dc",
     "config/GR8E69/bpd_property_setup.json": "cba78cc7ec43414ff345aff17fd74a50f190cf363d567ebf0c25c638e75f6bd7",
     "config/GR8E69/bsgo_anim_dtor.json": "9931c5f109d5dfc8703d01e9a9664ec5141e4505f48c42b5516393cecbf8fa07",
     "config/GR8E69/bsgo_basic_defaults.json": "847ab5e4822d7c03dabf47e22e47e179264c714463ad9a32e51282db9d686b12",
@@ -22148,7 +21997,6 @@
     "config/GR8E69/comparisons/ai_filter_combat.json": "f56abcd3eec44e00841528be15412a9ca1ae1bb4845319b014d60de370f563af",
     "config/GR8E69/comparisons/animated_volume_line.json": "979b66dbedd47fa612a11245d3d1f1e0023d3298c3da7f92ef71402fb109d3a1",
     "config/GR8E69/comparisons/animation_pool_alloc.json": "4a84aa2af9791ee2323d52f0d9c31a52aca145b09048b507ffe84960c7fcf053",
-    "config/GR8E69/comparisons/animation_pool_free.json": "64951263f3b0170b714bcc3e9a91cce82eac44e7d347bcfbdd68317d62186e55",
     "config/GR8E69/comparisons/animshape_init_crc.json": "bd91f626b2a56dc2e99ee3e20d4b991fc22d8c28e959f89be7cab0519a5d240a",
     "config/GR8E69/comparisons/audio_azimuth_distance.json": "a0b3b492a9c152565d32ecacbfb6ce3189354c0830ae33c2b0094f507e823232",
     "config/GR8E69/comparisons/audio_poll.json": "c8fd54f890ced641a01e39e3bf00ad0fbafa1bfae1a84c3cf583bdfe7c5011d5",
@@ -22159,7 +22007,6 @@
     "config/GR8E69/comparisons/box_capsule.json": "9fa9541f51cc5e26e3fbd72dd3bc2c9eb2938b69287ead8e5bdaac8288f900d5",
     "config/GR8E69/comparisons/box_plane_partial.json": "59e91ae6ab34122ad812bd075c659a9aca71b5772f3bb56675cdcb6f3abd9341",
     "config/GR8E69/comparisons/box_sphere.json": "c857f2adb6a610937c46a9c451def1fab56f1a44ffcd61cc398c075322949ba7",
-    "config/GR8E69/comparisons/bpd_patch_tree.json": "77b1b9d4d46383d0abf4d00ff1236e736726ba827490aa15e9fc169b4405eaff",
     "config/GR8E69/comparisons/camera_point_visible.json": "21410cb30fad13a2993b86eb58d77e1363eb4cb274f820f940bc39a51bea7981",
     "config/GR8E69/comparisons/capsule_visibility.json": "365e54e674d10ef480abfe10d4a598fd7edf4d651d85bcb1c57201b45df1cf3c",
     "config/GR8E69/comparisons/card_device_invalidation.json": "73cc06da105bb8dd7910a76e03a392c0f424bb06d95c154622062f638b95ce23",
@@ -22252,8 +22099,6 @@
     "config/GR8E69/comparisons/felocale_read_data.json": "84db184eda1ff382c980223dc39693d733345497bebd90aa0f77528718f35295",
     "config/GR8E69/comparisons/felocale_readstring.json": "42ebdf37deda484fadc4e4e2422641c7472c6f5db8ddd7de6f0281be82649532",
     "config/GR8E69/comparisons/feng_copy_bounded.json": "6951167eae57c863924124ce3300ffb458c8bcb1f84506c86972a9cbe9ef10ca",
-    "config/GR8E69/comparisons/feng_interp_dispatch.json": "cdfacc23eeeb5f409821a1ca52fccd5b4466344f9f1ec2fdb6c8b473ed732830",
-    "config/GR8E69/comparisons/feng_interp_none.json": "63726414f168a890eeaab860b65895db68b91a55fa4c6f9a1e3e9fb91aeb2d45",
     "config/GR8E69/comparisons/feng_lerp_quaternion.json": "3be83b24854721ac5d1bc57e2d26f4cf5324ea3a55411a9a54c3f430fbcc8f0b",
     "config/GR8E69/comparisons/feng_matrix.json": "da73c3216b800ae1469bd0722de43860cfe0fc1917465a3a11baf13d3ed4515f",
     "config/GR8E69/comparisons/fengine_mouse.json": "3fdc002733b8823b64619ae66e12e9e444737e03a5bbe2df33763fc1869b6721",
@@ -22512,7 +22357,7 @@
     "config/GR8E69/comparisons/weapon_factory_load.json": "8b36319da456204825b14007eb87167495c52562c17540c42907bc80f94b5ee3",
     "config/GR8E69/comparisons/weapons_PlayerWeaponFlash.json": "5a5240e0a46b6418d7b22ffa177d56079436ac0fd07da0b5a45134325dd98b90",
     "config/GR8E69/comparisons/weapons_WeaponInit.json": "bb1550f3f515fcaa11f977a4e6e45eefd4d2e2c6cf5a2c67b2ed5ef32bc1b6c3",
-    "config/GR8E69/comparisons.json": "f7205f148a1468745829aba0ba916cd6385cc6e7701dcf0fb1c9b0151b9f3d7b",
+    "config/GR8E69/comparisons.json": "75f6dcb3d6a3ba127789ea738673c1e73ca7d13659ed7f40b9545b5eeb468573",
     "config/GR8E69/compartment_clamp_color.json": "57e8fc5d6c7f26900bc695bde6dc0f6058bbe17ab71d8f31bc140d28e98665a1",
     "config/GR8E69/compartment_class.json": "e200db3922574fea1fda296621d88f1032c34b49d2d8771f4ecd73d2ffb94f23",
     "config/GR8E69/compartment_deinit.json": "5b71a6b41f1aa5d85650bd794f7aeda24866249753978dff9aac1b43767a4890",
@@ -23079,9 +22924,10 @@
     "config/GR8E69/feng_group_dtor.json": "251e5f3fb21f089907ab69b6f29d8aefaa198cbf929cdb112c5bd7530adecfbd",
     "config/GR8E69/feng_image_clone.json": "f2b4be9389726f547e45ad14412e12bfee5078981f11665f50b21697691ba579",
     "config/GR8E69/feng_image_dtor.json": "b03736e9537e098b99588aee60b4f06ec40e927659dfb2c7013b46ba28727856",
+    "config/GR8E69/feng_interp_dispatch.json": "5ca22539b134a3dcec9eeff6d0fef2c3e379b4aecd5781d53c7b89a4c1f50b6a",
     "config/GR8E69/feng_interp_linear.json": "5e1d2cf9c533d0394bb76c4c5ccd6f817cbbff600698a0116b86f9382525b150",
     "config/GR8E69/feng_interp_linear_wrapper.json": "5ec10e072286273abfa60de573e7729fdb83729b052307e02c34a758bb7da49d",
-    "config/GR8E69/feng_interp_wrapper.json": "56b9bf4aa06992ba4353699aba9f478e968f10cce4ccdffc2dfc632c22945c5b",
+    "config/GR8E69/feng_interp_none.json": "1a73959b711c27ac905433d96bfddfbba805087967552d0aa559f865d39c52e1",
     "config/GR8E69/feng_key_node_dtor.json": "bb63951edb21645c3dcd603395cba4a97fa6eb640b83e39cf57dd7353c927f84",
     "config/GR8E69/feng_key_pool_dtor.json": "22ef8d40d3e6df3675f0b0f0775904bb1cf61987d5c49683440c97ecd3187fc9",
     "config/GR8E69/feng_lerp_color.json": "fb1499c23bc82d55132e5d366c20266a33474ff06c1cddd96d8ffbece09053fe",
@@ -24021,7 +23867,7 @@
     "config/GR8E69/popup_message_dtor.json": "ad615c2d02ccd9d8fdee2dcbab40f5598d04222fc26509841431b89f6c5c011b",
     "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
     "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
-    "config/GR8E69/project.json": "07295c068e1380ce28a947f5702aae47c1679c5911aff258653aa53f1822a34f",
+    "config/GR8E69/project.json": "987eec3ecb882ad0d75e33f0450664930021f88cb30c08f50a518085cab99085",
     "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
     "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
     "config/GR8E69/projectile_collision_id.json": "f5218fa896d09cc78c143f20c86bf74f21af1c0b47093737d74acd284b8c5bf5",
@@ -25862,7 +25708,7 @@
     "include/game/AnimatedPlayerConstruction.h": "1511a8e517dab78301a79d296c66b591c4321b44af15b2c8edb49836e53f1625",
     "include/game/AnimatedVolume.h": "7f356be8bd3e95bb47fc5fcbe66dba2c0251a3b01c308f722e65dc1b3a9bae19",
     "include/game/AnimationAllocator.h": "9401b38e617356650102ce1a719b27c67d80c22919feaf599d1694b390f47de4",
-    "include/game/AnimationPool.h": "e1db0974713ab0c058acf23c3965d7bf676e8e82aa725c13ea65ec8fd16827a5",
+    "include/game/AnimationPool.h": "cdcd7c3ca620f39fe56f273008d7aff6116717c2b66feba3d7c8f7dd2322ee4c",
     "include/game/AnyStaticMesh.h": "3e31f8c2acd2ff6ee4cbf86ae69eae587aaf2e6910ee968c5049bb3cbcfb46ea",
     "include/game/AvPlayer.h": "58648a5cf92f9948f6f0545e1290ffb488c2817277bdbab3d22d424df395b675",
     "include/game/BPD.h": "951c25152a53b8cdef59e0eaaca1cfab1122979e10f4f57f8a5447114865dd75",
@@ -26897,7 +26743,7 @@
     "src/bpd/offset_property_pointers.cpp": "0d79ba65148b6ec629d4603df8851155dca9f17be28ec96ab4d6b3ed6a87dc5a",
     "src/bpd/offset_ptr_impl.h": "db4acef03417529731388feaf56f8930c81c8934eaed672d7c9f08cbc2bc7586",
     "src/bpd/offset_shape.cpp": "dc2691cab5bbd567b9cf66661d437b51c3462cd3408ffe8eca610533df77c3f6",
-    "src/bpd/patch_tree.cpp": "920dc73f0e092c23ee5a93e1146821c11ea0a6b04f1d241bdb5881655a62e95d",
+    "src/bpd/patch_tree.cpp": "19bb59dd0ac674526a41ecda197036093fdfe6c669df70171c6118c166136c23",
     "src/bpd/property_read_animatedLight.cpp": "9007ec5691ba8867b588587fde77367cc2100680f699686ad3eaf2f48cacfdf2",
     "src/bpd/property_read_cameraShaker.cpp": "9bf6ae3df9d72e9cfe55f8b74c5f31381711f9e1b1525ba8e2dc519d2d7fd476",
     "src/bpd/property_read_core.cpp": "896b14fd554282970b1f0893280c42416ee82cddc6e7d76b621f8fddc5e09ff5",
@@ -27674,7 +27520,7 @@
     "src/eala/AnimationBank.cpp": "c9081cccabd99a3e0d6e0ea9301628613fa069f508d08b621dace11be979904f",
     "src/eala/AnimationPoolAlloc.cpp": "3ca94e4e873173c61006ca751fc00a2f012b9ba822911b26e7bb2904f204da57",
     "src/eala/AnimationPoolContains.cpp": "71ee6b3d595afb7c29cec566be07e864736ddd9addc38a895e033bebbed0c509",
-    "src/eala/AnimationPoolFree.cpp": "3a62e4899f15873235ba721dc6fbdf8199979dc0f5f4dbc7b6ae1c0c248a5500",
+    "src/eala/AnimationPoolFree.cpp": "8c3066fed9ac2bf0568d203d6441876b0f37c0bb5a0b029b66dcabe185625d79",
     "src/eala/AnimationPoolLife.cpp": "d17cf07b8769e418d4e28ab349cc238d74045ef9a75013d8d186462efc30e454",
     "src/eala/AnimationPoolReset.cpp": "d6ac972c4dd78427eb6ae4e699cce0ffa3fc5de236a5713ea7787453bc7b0ec0",
     "src/eala/AnimationPose.cpp": "df3bf0b3749224912b4a94bc61e846cc3ddb8f4072ebef71a9727c84cbac4bf3",
@@ -27889,10 +27735,10 @@
     "src/frontend/feng_group_dtor.cpp": "09bc41d46fa1b940ca1146e098715d8bab9f14e7504e0477717bac30495cffb6",
     "src/frontend/feng_image_clone.cpp": "1de47c5f401562d9ad9a5fc38847d28e6a0a818354af14952b59127f59b372ad",
     "src/frontend/feng_image_dtor.cpp": "b36365271d9b60fb3fe01e39b0804ade9cd6c8587ce7afa9a39ea4d081e08597",
-    "src/frontend/feng_interp_dispatch.cpp": "16e15e4c053bee683a4ca569273cd963fa55911a835fd47362089030ae1591a7",
+    "src/frontend/feng_interp_dispatch.cpp": "9645c7a05c6667647077f0e13c7106be31b374121fe051a07b621e7e1909cf60",
     "src/frontend/feng_interp_linear.cpp": "3e332fa9878eff6a96ee23167800c5b75f542dae40ea203611171001ecef4752",
     "src/frontend/feng_interp_linear_wrapper.cpp": "ef3be9e3bb40da86bb03de4d2a326c829480b4eeb907c50e52acf27fdf94f70a",
-    "src/frontend/feng_interp_none.cpp": "aac531551bd7d5306b06038236ef340c6f92047fa979b99961d14aa98a991ca1",
+    "src/frontend/feng_interp_none.cpp": "9bb7a03dfa3386254fc0b95f09ad9b03530a8914c71f9a3b41f7ffb6e0e836b2",
     "src/frontend/feng_key_node_dtor.cpp": "9a9860a3ae0434e2c88afd46080e2347916afbdece563bfa6a831ccea854ab2c",
     "src/frontend/feng_key_pool_dtor.cpp": "d43ca5181cd7cdb087e0c2a0da31131b5206eb6e0518bfb5599048a1955040ed",
     "src/frontend/feng_lerp_color.cpp": "337b72557f87028559c575b8d342689eaf13439a10e173eebbb719ae10bc52cf",
@@ -102916,24 +102762,6 @@
       "linked_sha256": "f01dc67b73189a5fb5cd6377510fd7345710c9c3e0d896a0cd1d9359ce1bb279"
     },
     {
-      "id": "feng_interp_wrapper",
-      "category": "reconstructed_game",
-      "functions": 1,
-      "code_bytes": 64,
-      "compiler_family": "ProDG",
-      "compiler_version": "3.8.1",
-      "compiler_flags": [
-        "-O2",
-        "-G0",
-        "-fno-exceptions",
-        "-fno-implicit-templates"
-      ],
-      "strip_unused": false,
-      "discarded_functions": [],
-      "object_sha256": "e68804da7832df4f415ed7e1682fb62c02d375ffabb58027a1c650ef4b7d898e",
-      "linked_sha256": "a83f487aad41ea13b05bd58a259bf9604b8651c205637366790eec65e04b2939"
-    },
-    {
       "id": "feng_matrix_identity",
       "category": "reconstructed_game",
       "functions": 1,
@@ -105819,6 +105647,78 @@
       "discarded_functions": [],
       "object_sha256": "c2e20a6e16573856b189378d0ee1d6e5e13e303937f6d482055cc04addc8cb27",
       "linked_sha256": "74d6676cbde87f2e706b49a5ffbe40358a6a5b7aecbc2d290e70203c17338ac9"
+    },
+    {
+      "id": "animation_pool_free",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 512,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "0ec68fb8519a008238de4844077966485d94022d111479db928eff0a8ca97948",
+      "linked_sha256": "a2f83a6d05fa88bb36c24a0e19a93b1feacebc33110880f9f64ec077284abd53"
+    },
+    {
+      "id": "feng_interp_dispatch",
+      "category": "reconstructed_game",
+      "functions": 3,
+      "code_bytes": 344,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "5b318d54f614192c27a80448061557f7515f46c794b199cfaabd42b7a6c4a475",
+      "linked_sha256": "98bb7f9c1aaea8a591522080aaab5b4bb0d32629ce33076e24167d4c1b827979"
+    },
+    {
+      "id": "feng_interp_none",
+      "category": "reconstructed_game",
+      "functions": 2,
+      "code_bytes": 256,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "a451967c0ad8ba984dac5030191835abf2151f350bf719b40abc68c7a3adbf61",
+      "linked_sha256": "510b787d300c0eef68f288213e13cd4f4bfbbc815acda02bce7b5d5006d2beeb"
+    },
+    {
+      "id": "bpd_patch_tree",
+      "category": "reconstructed_game",
+      "functions": 2,
+      "code_bytes": 304,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "788fce6f0ef4823f6f03fae7c953ac8d74596fd2826d83f4b501aa1b4d22b301",
+      "linked_sha256": "93cca801e9a0ecc7bc37c5dd71ad272fca1043e57229501b565c32603f32abdd"
     }
   ],
   "code_map": {
@@ -106060,38 +105960,6 @@
         ]
       },
       {
-        "name": "Unmatched files/FEKeyInterp.cpp [inferred file group]",
-        "file_record": 29,
-        "file_name": "FEKeyInterp.cpp",
-        "ranges": [
-          {
-            "address": "0x80047d8c",
-            "size": 108,
-            "kind": "function",
-            "name": "FEKeyInterp__FP8FEScriptUclP8FEObject",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x80047df8",
-            "size": 88,
-            "kind": "function",
-            "name": "FEKeyInterp__FP10FEKeyTracklPv",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x80047e50",
-            "size": 148,
-            "kind": "function",
-            "name": "FEKeyInterpFast__FP10FEKeyTracklPv",
-            "evidence": "adjacent-compiler-markers"
-          }
-        ],
-        "marker_interval": [
-          "0x80047d8c",
-          "0x80047ee4"
-        ]
-      },
-      {
         "name": "Unmatched files/FEKeyInterpLinear.cpp [inferred file group]",
         "file_record": 30,
         "file_name": "FEKeyInterpLinear.cpp",
@@ -106110,15 +105978,8 @@
         ]
       },
       {
-        "name": "Unknown file/.text @ 80048d30",
+        "name": "Unknown file/.text @ 80048df0",
         "ranges": [
-          {
-            "address": "0x80048d30",
-            "size": 192,
-            "kind": "function",
-            "name": "FEInterpNone__FP10FEKeyTracklPv",
-            "evidence": "unknown-file"
-          },
           {
             "address": "0x80048df0",
             "size": 364,
@@ -107127,13 +106988,6 @@
             "size": 220,
             "kind": "function",
             "name": "Alloc__Q256_GLOBAL_.N.source_Character_AnimationAllocator.cppQFaaaa4PoolUi",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x8007f530",
-            "size": 512,
-            "kind": "function",
-            "name": "Free__Q256_GLOBAL_.N.source_Character_AnimationAllocator.cppQFaaaa4PoolPv",
             "evidence": "adjacent-compiler-markers"
           }
         ],
@@ -108145,20 +107999,6 @@
             "size": 1116,
             "kind": "function",
             "name": "RestartPlayer__FP13CPlayerObjectbUc",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x80121e00",
-            "size": 136,
-            "kind": "function",
-            "name": "PatchUpPropBSPTreeNode__FPcP12_PropBSPNode",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x80121e88",
-            "size": 168,
-            "kind": "function",
-            "name": "PatchUpPropBSPTreeLeaf__FPcP12_PropBSPLeaf",
             "evidence": "adjacent-compiler-markers"
           },
           {

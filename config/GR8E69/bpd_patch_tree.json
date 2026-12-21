@@ -1,6 +1,6 @@
 {
-  "id": "feng_interp_wrapper",
-  "source": "src/frontend/feng_interp_none.cpp",
+  "id": "bpd_patch_tree",
+  "source": "src/bpd/patch_tree.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
@@ -18,23 +18,27 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x80048cf0",
-      "size": 64
+      "address": "0x80121e00",
+      "size": 304
     }
   ],
   "functions": [
     {
-      "name": "FEInterpNone__FP8FEScriptUclPv",
-      "address": "0x80048cf0",
-      "size": 64,
+      "name": "PatchUpPropBSPTreeNode__FPcP12_PropBSPNode",
+      "address": "0x80121e00",
+      "size": 136,
+      "binding": 1
+    },
+    {
+      "name": "PatchUpPropBSPTreeLeaf__FPcP12_PropBSPLeaf",
+      "address": "0x80121e88",
+      "size": 168,
       "binding": 1
     }
   ],
-  "externals": {
-    "FEInterpNone__FP10FEKeyTracklPv": "0x80048d30"
-  },
+  "externals": {},
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
-  "original_file": "FEKeyInterpNone.cpp",
-  "original_file_index": 282
+  "original_file": "propdat.cpp",
+  "original_file_index": 1204
 }

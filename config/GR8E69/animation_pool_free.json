@@ -1,5 +1,5 @@
 {
-  "id": "compare_animation_pool_free",
+  "id": "animation_pool_free",
   "source": "src/eala/AnimationPoolFree.cpp",
   "category": "reconstructed_game",
   "strip_unused": false,
@@ -25,10 +25,19 @@
   "undefined_in_discarded_code": [],
   "original_file": "AnimationAllocator.cpp",
   "original_file_index": 569,
-  "comparison_functions": [
-    "Free__Q256_GLOBAL_.N.source_Character_AnimationAllocator.cppQFaaaa4PoolPv"
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
   ],
-  "context_units": [],
-  "evidence": "docs/research/animation-allocator.md",
-  "profile_from": "ai_LinearBlendPool.json"
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ]
 }

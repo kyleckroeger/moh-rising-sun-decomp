@@ -14,7 +14,7 @@ import test_explosion_grenade as ppc
 from test_shortlist_partials import Run
 
 ROOT = Path(__file__).resolve().parents[1]
-EXACT = {"feng_interp_linear", "feng_interp_wrapper", "feng_matrix_identity", "feng_lerp_values", "feng_lerp_color", "feng_interp_linear_wrapper",
+EXACT = {"feng_interp_dispatch", "feng_interp_linear", "feng_interp_none", "feng_matrix_identity", "feng_lerp_values", "feng_lerp_color", "feng_interp_linear_wrapper",
          "fecode_scroll_axes", "felistbox_ctor", "fekeytrack_lookup"}
 
 
@@ -86,12 +86,15 @@ def step_wrapper(r, case):
 
 
 def interp_none(r, case):
-    time, empty = case
+    time, empty, size = case
     track(r, empty=empty)
+    r.u.mem_write(OBJ + 1, bytes([size]))
     copy_stubs(r)
     r.wr(OUT, *([0xAAAAAAAA] * 4))
     r.call("FEInterpNone__FP10FEKeyTracklPv", OBJ, time, OUT)
-    return bytes(r.u.mem_read(OUT, 16))
+    result = bytes(r.u.mem_read(OUT, 16))
+    assert result[size:] == b"\xaa" * (16 - size)
+    return result
 
 
 def interp_linear(r, case):
@@ -116,10 +119,11 @@ def dispatch(r, case):
     for callee in ["FEInterpNone__FP10FEKeyTracklPv", "FEInterpLinear__FP10FEKeyTracklPv",
                    "FEInterpNone__FP8FEScriptUclPv", "FEInterpLinear__FP8FEScriptUclPv"]:
         r.at(callee, lambda name=callee: r.tracecall(name, *[r.rr(i) for i in range(3, 7)]))
-    if entry == "script":
-        r.wr(EXTRA + 0x20, OBJ)
+    if entry in ("script", "indexed"):
+        index = 3 if entry == "indexed" else 0
+        r.wr(EXTRA + 0x20, OBJ - index * 56)
         r.wr(DATA + 0x2C, OUT)
-        r.call("FEKeyInterp__FP8FEScriptUclP8FEObject", EXTRA, 0, 5, DATA)
+        r.call("FEKeyInterp__FP8FEScriptUclP8FEObject", EXTRA, index, 5, DATA)
     else:
         r.call(("FEKeyInterpFast" if entry == "fast" else "FEKeyInterp") +
                "__FP10FEKeyTracklPv", OBJ, 5, OUT)
@@ -448,10 +452,10 @@ class FEngAnimationLists(unittest.TestCase):
         self.cases("fekeytrack_lookup", itertools.product([-1, 2, 4, 5, 12], [False, True]), insert)
 
     def test_script_step_wrapper(self):
-        self.cases("feng_interp_wrapper", itertools.product([0, 2], [-2, 0, 5]), step_wrapper)
+        self.cases("feng_interp_none", itertools.product([0, 2], [-2, 0, 5]), step_wrapper)
 
     def test_step_interpolation(self):
-        self.cases("feng_interp_none", itertools.product([-1, 0, 2, 4, 5, 9, 12], [False, True]), interp_none)
+        self.cases("feng_interp_none", itertools.product([-1, 0, 2, 4, 5, 9, 12], [False, True], [1, 4, 8, 12, 16]), interp_none)
 
     def test_linear_interpolation(self):
         cases = [(kind, flags, time, False) for kind in range(1, 7)
@@ -479,7 +483,7 @@ class FEngAnimationLists(unittest.TestCase):
 
     def test_dispatch(self):
         self.cases("feng_interp_dispatch", itertools.product(
-            ["script", "track", "fast"], [0, 1, 2, 3, 4, 255], [0, 128], [False, True]), dispatch)
+            ["script", "indexed", "track", "fast"], [0, 1, 2, 3, 4, 5, 255], [0, 128], [False, True]), dispatch)
 
     def test_set_key_values(self):
         # CreateKeyAt is required to succeed; the original dereferences its result.

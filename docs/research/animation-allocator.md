@@ -35,18 +35,23 @@ frees during `DecacheAll`, resets both pools and clears both flags before
 
 ## Verification
 
-Twenty routines totaling 1,968 bytes match. Two guarded comparisons remain
-outside the linked build. Run `python3 tools/comparisons.py` to measure them.
+The 512-byte `Free` at `0x8007f530` matches and links. The typed pointer
+steps back one header before clearing the allocation flag. The adjacency
+check first tests whether the first block ends at the second. Otherwise
+it computes the reverse comparison as a separate Boolean result. This
+reproduces the two inlined checks in the backward and forward merge loops.
+
+`Alloc` remains a guarded comparison. Run `python3 tools/comparisons.py`
+to reproduce its measurement.
 
 | Method | Address | Target bytes | Differing bytes | Objdiff |
 | --- | --- | ---: | ---: | ---: |
 | Alloc | `0x8007f428` | 220 | 151 | 90.27273% |
-| Free | `0x8007f530` | 512 | 75 | 90.65625% |
 
 The allocation candidate uses a different register for the split and
-generates one fewer instruction. Free differs in the initial header load
-and the two adjacency checks. The paired PowerPC checks in
+generates one fewer instruction. The paired PowerPC checks in
 `tests/test_animation_allocator.py` exercise the inclusive bounds,
-creation and destruction, splitting, exhaustion, six free orders, the
-external fallback and the overflow update. Heap and cache services are
-stubbed. The checks do not establish behavior for malformed blocks.
+creation and destruction, splitting, exhaustion, six free orders, merging
+across a newly freed gap, the external fallback and the overflow update.
+Heap and cache services are stubbed. The checks do not establish behavior
+for malformed blocks.

@@ -1,5 +1,5 @@
 {
-  "id": "compare_feng_interp_dispatch",
+  "id": "feng_interp_dispatch",
   "source": "src/frontend/feng_interp_dispatch.cpp",
   "category": "reconstructed_game",
   "strip_unused": false,
@@ -41,12 +41,16 @@
   "undefined_in_discarded_code": [],
   "original_file": "FEKeyInterp.cpp",
   "original_file_index": 276,
-  "evidence": "docs/research/feng-animation-lists.md",
-  "comparison_functions": [
-    "FEKeyInterp__FP8FEScriptUclP8FEObject",
-    "FEKeyInterp__FP10FEKeyTracklPv",
-    "FEKeyInterpFast__FP10FEKeyTracklPv"
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
   ],
-  "context_units": [],
-  "profile_from": "fecode_setcellcolor.json"
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ]
 }

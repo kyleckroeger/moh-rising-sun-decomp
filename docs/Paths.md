@@ -476,8 +476,8 @@ flag clear. `PropertyBSPHeaderView` is a descriptive prefix for this one access;
 it does not establish a full header format or file size. The flag's name describes
 skipping relocation, not proof that every supplied buffer is already relocated.
 
-The [proximity batch](TriggerObject.md#proximity-triggers) includes comparison
-builds of the recursive node and leaf fixups in `src/bpd/patch_tree.cpp`.
+The [proximity batch](TriggerObject.md#proximity-triggers) includes the exact
+[recursive node and leaf fixups](../src/bpd/patch_tree.cpp).
 
 - Node fixup adds the file base to both child words at `+4` and `+8`, without
   testing zero. Byte flags at `+0x0c` and `+0x0d` select leaf or node recursion,
@@ -491,8 +491,7 @@ builds of the recursive node and leaf fixups in `src/bpd/patch_tree.cpp`.
   Other list meanings and complete node/leaf layouts remain unestablished here.
 
 The shared `Proximity.h` view covers the accesses seen in both relocation and
-the exact tree walk. Differences in load order, register use and branches keep
-both fixups outside the verified image.
+the exact tree walk. Both fixups now match in one contiguous unit.
 
 ## Verification and next work
 
