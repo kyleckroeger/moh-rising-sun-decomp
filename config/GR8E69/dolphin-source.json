@@ -866,6 +866,12 @@
       "modified": true
     },
     {
+      "path": "src/dolphin/base/PPCFpscr.c",
+      "upstream_path": "src/base/PPCArch.c",
+      "upstream_sha256": "e26f80e234006c55db21badab9e21260a3c28891a58a737075b0362520740443",
+      "modified": true
+    },
+    {
       "path": "src/dolphin/card/CARDBios.c",
       "upstream_path": "src/card/CARDBios.c",
       "upstream_sha256": "0da2bddb2117f166b7321141b1134f25c323c4dc27fe41339b0cbf0b6652d876",
@@ -1253,6 +1259,12 @@
       "modified": true
     },
     {
+      "path": "src/dolphin/mtx/PSMtx.c",
+      "upstream_path": "src/mtx/mtx.c",
+      "upstream_sha256": "32b7a996496d986f736f3eaf6c423a132c3867cf5df52a30e2080b78a85729c3",
+      "modified": true
+    },
+    {
       "path": "src/dolphin/mtx/mtx44.c",
       "upstream_path": "src/mtx/mtx44.c",
       "upstream_sha256": "89d191bf50e31f7ac4ebd7bc8803ce036b1b558c5f386ef46edc725a2ef7cc81",
@@ -1362,6 +1374,12 @@
       "upstream_path": "src/os/OSMutex.c",
       "upstream_sha256": "4e604e4f34cbea5246aff955fd852e988cc1a784b6d0fcdabf85326baa50f37e",
       "modified": false
+    },
+    {
+      "path": "src/dolphin/os/OSPSInit.c",
+      "upstream_path": "src/os/OS.c",
+      "upstream_sha256": "6947478948831f23881fe744bd3a6850a37b09677ab8f0dc601d58512a2a8caf",
+      "modified": true
     },
     {
       "path": "src/dolphin/os/OSReset.c",

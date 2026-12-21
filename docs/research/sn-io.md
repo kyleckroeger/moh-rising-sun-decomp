@@ -53,3 +53,25 @@ at offset four of the status buffer is known to be written. It receives
 the character-device mode. The [isolated tests](../../tests/test_sn_io.py)
 stub the underlying calls, check argument forwarding and verify the one-time
 initialization and status-buffer bounds. No device I/O is performed.
+
+## DVD command dispatch
+
+The [DSIHandler comparison](../../src/sn/sndvd_dispatch.c) covers 628
+target bytes starting at `0x801b0a48`. The handler decodes a register
+store from the saved instruction at context offset 408. It snapshots ten
+disc interface registers for commands at `0xcc00601c`. Read commands
+convert word offsets to bytes and use the existing asynchronous transfer
+entry and completion callback. Other stores use the effective address
+formed from the saved base register and signed displacement. The view
+describes only the fields needed along these paths.
+
+The candidate still differs in register allocation, the shared error
+callback path and the final instruction-pointer advance. The original
+unknown-command path reports the command and has word `0x00000001`
+at `0x801b0c64`. The comparison omits this debugger operation. It earns
+no verified credit. [Isolated tests](../../tests/test_sdk_low_level.py)
+cover the eight recognized command values, zero and nonzero lengths,
+invalid seek, transfer failure, error readback, audio pass-through and
+an unrelated store with a negative displacement. They stub the interrupt,
+breakpoint, asynchronous read and context restore calls. They do not
+exercise the unknown command, hardware trap entry or real disc access.

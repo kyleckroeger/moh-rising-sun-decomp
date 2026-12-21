@@ -1,9 +1,9 @@
 # Dolphin SDK matching evidence
 
-The accepted SDK contribution is **180,292 code bytes in 786 functions across 116 source units and fragments**. Current combined coverage is recorded in the [verified snapshot](../progress/GR8E69.snapshot.json) and [live progress map](https://decomp.dev/lifewillbeokay/moh-rising-sun). SDK code is reported as `restored_library`, separately from reconstructed game code. The coverage includes runtime libraries, not just gameplay logic.
+The accepted SDK contribution is **180,540 code bytes in 791 functions across 119 source units and fragments**. Current combined coverage is recorded in the [verified snapshot](../progress/GR8E69.snapshot.json) and [live progress map](https://decomp.dev/lifewillbeokay/moh-rising-sun). SDK code is reported as `restored_library`, separately from reconstructed game code. The coverage includes runtime libraries, not just gameplay logic.
 
 The 22 additional [network-library fragments](Network.md), totaling 50,660 code
-bytes, are tracked separately from the 116 SDK and runtime units below.
+bytes, are tracked separately from the 119 SDK and runtime units below.
 
 ## Source and attribution
 
@@ -32,7 +32,7 @@ fragments directly from GR8E69. The VM sources use the existing SDK headers.
 | AMCSTUBS | 1 | 7 | 40 |
 | AR | 2 | 15 | 8,028 |
 | AX | 8 | 61 | 11,780 |
-| BASE | 1 | 1 | 40 |
+| BASE | 2 | 3 | 112 |
 | CARD | 17 | 98 | 29,176 |
 | DB | 2 | 4 | 220 |
 | DSP | 3 | 15 | 2,916 |
@@ -41,8 +41,8 @@ fragments directly from GR8E69. The VM sources use the existing SDK headers.
 | EXI | 2 | 27 | 8,112 |
 | GBA | 7 | 35 | 7,160 |
 | GX | 20 | 173 | 34,312 |
-| MTX | 1 | 2 | 360 |
-| OS | 28 | 122 | 31,512 |
+| MTX | 2 | 4 | 452 |
+| OS | 29 | 123 | 31,596 |
 | PAD | 2 | 20 | 7,184 |
 | SI | 2 | 26 | 6,504 |
 | VI | 1 | 21 | 8,552 |
@@ -183,3 +183,80 @@ to expected FIFO writes for perspective and orthographic matrices, texture
 matrix formats, normal vectors and multiple light IDs. The viewport test
 also checks the surrounding bytes. The fixture models unquantized GQR0
 pair transfers for finite floats. It does not run a GPU or test rendering.
+
+## Floating-point state and paired-single matrices
+
+The following C fragments retain the hardware operations in the pinned
+[dolsdk2004 reference](../config/GR8E69/dolphin-source.json). Each uses
+the same compiler profile as its verified library neighbors. AI assistance
+was used to identify fragments and check the adaptation.
+
+* `PPCMffpscr` and `PPCMtfpscr` at `0x8023169c` and `0x802316bc`
+  restore 72 bytes. The SDK's own inline blocks use FP31 to transfer the
+  floating-point status and control word through a local union. The
+  compiler supplies the stack frames and preserves FP31.
+* `__OSPSInit` at `0x802539cc` restores 84 bytes. The reference enables
+  paired singles and quantized transfers, invalidates the instruction
+  cache, synchronizes and clears GQR0 through GQR7. The special register
+  operands and the SDK's use of R3 are unchanged from the reference.
+* `PSMTXTrans` and `PSMTXScale` at `0x80252db0` and `0x80252de4`
+  restore 92 bytes. The earlier `C_MTXIdentity` in the same reference
+  file emits the one and zero constants in the observed order at
+  `0x80452928`. The linker discards its body. It receives no code credit.
+
+[PowerPC fixtures](../tests/test_sdk_low_level.py) check the rounding
+mode and FP31 preservation, quantization register order and each of the
+twelve matrix words. CPU control calls are stubbed. Gekko quantization
+writes and paired stores of a replicated zero are modeled. No privileged
+host instructions or physical hardware are involved.
+
+## Independent check of the remaining assembly routines
+
+This is a provenance check only. It adds no source coverage. Of the
+remaining named functions with a like-named definition in the pinned
+reference, 61 are declared as assembly functions rather than C functions
+with inline hardware operations. The full unedited reference files were
+compiled separately. Of the 61, 48 have identical instruction bytes,
+lengths and symbol binding without relocations. They account for 1,988
+bytes. Thirteen have relocations and account for another 1,568 target
+bytes. A name alone is insufficient evidence. For example, the local
+`Run` belongs to `OSReboot.c` in GR8E69 and to `OSExec.c` in this
+reference.
+
+| Upstream file under `src/` | Identical unlinked bodies | Identical bytes | Bytes requiring relocation |
+| --- | ---: | ---: | ---: |
+| ai/ai.c | 0 | 0 | 88 |
+| base/PPCArch.c | 20 | 176 | 0 |
+| db/db.c | 0 | 0 | 16 |
+| mtx/mtx.c | 0 | 0 | 204 |
+| os/OS.c | 2 | 40 | 540 |
+| os/OSAlarm.c | 0 | 0 | 80 |
+| os/OSCache.c | 10 | 376 | 0 |
+| os/OSContext.c | 6 | 864 | 544 |
+| os/OSExec.c | 0 | 0 | 16 |
+| os/OSInterrupt.c | 3 | 76 | 80 |
+| os/OSMemory.c | 3 | 280 | 0 |
+| os/OSReset.c | 1 | 112 | 0 |
+| os/OSSync.c | 1 | 32 | 0 |
+| os/OSTime.c | 2 | 32 | 0 |
+
+To reproduce the check, use the full files at dolsdk2004 commit
+`2328b4164b1a98422a2255d83ce9a5a7548990cc` with the compiler flags
+and include paths from [PPCDisableSpeculation](../config/GR8E69/PPCDisableSpeculation.json).
+Use the project's recursive SDK source include path followed by the
+reference's `src` directory. Compare sized function symbols of the same
+name to the pinned game, choosing the `OSAlarm.c` definition of
+`DecrementerExceptionHandler` by the file record. Exclude any function
+whose input section has a relocation inside its extent. This comparison
+cannot establish a final link, ownership of the surrounding sections or
+the historical compiler release. All these functions remain original
+context in the verified reconstruction.
+
+Of the thirteen relocation cases, the 60-byte `Run` in the reference
+does not match the game's 16-byte routine. For the other twelve, a
+second experiment compiled the unchanged function bodies individually
+with the necessary declarations and SDK header constants. The project
+linker resolved their references against the game's symbols. All twelve
+isolated functions (1,552 bytes) passed native verification. This is
+evidence for the origin of the routines. None of the assembly entries
+contribute to the source or linked totals.

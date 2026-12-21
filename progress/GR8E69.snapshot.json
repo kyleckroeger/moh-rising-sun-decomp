@@ -563,6 +563,7 @@
       "src/dolphin/ax/__ax.h": "2357bb9dbe06cabc45d73aa3e1db833627ba3d564eba3f485bb20d558a1be2b6",
       "src/dolphin/axfx/__axfx.h": "73686c724654e027e956a59e2806002dd51484baedb37791962dc354dee8a43f",
       "src/dolphin/base/PPCDisableSpeculation.c": "fcc094643f39b7428711c89a57be0166b173a69885dc5780e5c17e6a587fdf1a",
+      "src/dolphin/base/PPCFpscr.c": "de50ebb69a2b7dfa773c5e64dbd4ac720c3863ff864ce1aa82f5fe9677706a4b",
       "src/dolphin/card/CARDBios.c": "f133713b025149a27f75cf037ee2c49dc04f71eaacdd84a21ede03951e3cf81b",
       "src/dolphin/card/CARDBlock.c": "af6009b5e8adbbc7ca67669ac860d04f99cc7cf98138d48ce9bfea20dc96c340",
       "src/dolphin/card/CARDCheck.c": "8f6d3d01cd67812d41ed2e75a8f5845d0b88015ab8f0460e894c72705689f4fb",
@@ -650,6 +651,7 @@
       "src/dolphin/ip/TCPTransport.c": "81b566ef3453567feb05d82fef724f9b418db6931b28ca215de6fcb40b9aa616",
       "src/dolphin/ip/TCPUser.c": "56ac1f304f2b050e7beb15f2d6238cb27cfc7158b07a06ed0f44263035c71b23",
       "src/dolphin/ip/UDPTransport.c": "072293a2c4773c4e7eec45a7500bb8545b41678c6f2be0224000d0c16f81f625",
+      "src/dolphin/mtx/PSMtx.c": "23d8490e0f39f9dbe07373c6e5f57dde8985af7764e1833ae37bb4611b28ca9c",
       "src/dolphin/mtx/mtx44.c": "7e0525518b6d66fb81116b920c97b3dd1d888c2dbbce844f520606cbc140ee34",
       "src/dolphin/os/OS.c": "bef87476a6b40543ba86c2b96ceeac7905236169c14d16b401c4e2f0bfccda0f",
       "src/dolphin/os/OSAlarm.c": "34697e9fef0b467d5787cdc78a9445a237f7e9f08724e0c0b495a6da049878b6",
@@ -672,6 +674,7 @@
       "src/dolphin/os/OSMemoryProtection.c": "1b46f98e4f57359e22ab17a1792e9e90c0c1c1247d4fdb61dda9c7d50010974d",
       "src/dolphin/os/OSMessage.c": "9bb48fe1a23cd3921bdaf5695af91ca39bc6aaa271d3057a11220349467464b0",
       "src/dolphin/os/OSMutex.c": "4e604e4f34cbea5246aff955fd852e988cc1a784b6d0fcdabf85326baa50f37e",
+      "src/dolphin/os/OSPSInit.c": "65109145cc0fcbba1cd211bdeea04bf6c9816a1f9f2370e2dd23328b2827411d",
       "src/dolphin/os/OSReboot.c": "eeff8340b3069d21a015c1c0a70357c24293743a45b4a644b4694f77bba1407e",
       "src/dolphin/os/OSReset.c": "7ab5d656c32b63ed41216b706d8e5f42e4b789c0c15ce633cd2fce3d22c29e47",
       "src/dolphin/os/OSResetSW.c": "788867f6d5feb79c50dea0457ab8bd254968011393c5b15f8c320ac758342686",
@@ -3471,6 +3474,7 @@
       "src/sn/sn_serial.c": "ea1f428deb8210db4adf908d103406e4478a9b4f14eb6c0bf5d96d95bf84de1b",
       "src/sn/sn_write.c": "e09af98914a1477a6e4699a56d31ec4de9d8e98060c4c951d8d6c659edbc5a12",
       "src/sn/sndvd_control.c": "b75484163f0e606721954f7acb00928c7e556802bc63d15843a8f16d0a81da17",
+      "src/sn/sndvd_dispatch.c": "f94c70aaa4d5b307d04b900a96fc3c094becbbb066d882a9162938d1cace2c16",
       "src/sn/sndvd_io.c": "0d35f573e73ad82af4ef8d479ef57f7378d9ef81fbf8932b341f3bea3ca71a35",
       "src/sound/AiVocalsCtor.cpp": "e0e05ebe62c49cf08e0a3824d207e76bb04f84ca950313b9eee8fd5ca2bddd38",
       "src/sound/AiVocalsSend.cpp": "92236d107bb880d96d3ddf7b1e3dbdf5e2f6a8db132eee3502da6fb06195c91f",
@@ -5289,6 +5293,7 @@
       "config/GR8E69/OSMemoryProtection.json": "8792be45c8fde645bd5d8dc282a44fc38f788a5bfe7e9a01fd9edfe94fef566d",
       "config/GR8E69/OSMessage.json": "ea0b3624e6d44117e0a3515ef9fcfcc4b720f8deaf73394e870aea40cbec3120",
       "config/GR8E69/OSMutex.json": "7bbbcaaa08b49a1320c3465f6eb98215a7ea6b368e6d5593ea9bf18536838ab2",
+      "config/GR8E69/OSPSInit.json": "0c95c80dd44c40d275d0977d5a2c2b11c364262366dde78b37c04711ecd7e31c",
       "config/GR8E69/OSReboot.json": "d73c827b451b9510de19fd8e17a0934f5ed1364b2ca28fa3249dd3b7fa4e5f4f",
       "config/GR8E69/OSReset.json": "ce2280bcf90aad6df349f8216b1e0127732196b8fb45e7313b1fb9a1867869d3",
       "config/GR8E69/OSResetSW.json": "53549335f6f07c304279860068646e332e1efbfdef086d53b98b361dc36cbbdb",
@@ -5299,7 +5304,9 @@
       "config/GR8E69/OSTime.json": "9d0f3c31ee59aca3b7562c37e17516fd955d09d5dab2f68dbe5dc1eb8d2fa795",
       "config/GR8E69/OperatorTransition.json": "26397e38f2d0dc06b559a1d48817a8cd4605be8f7818c06168de16e20af29585",
       "config/GR8E69/PPCDisableSpeculation.json": "155b0129b533b65f0c6a830bffc75f360a49acf20d88c984845b5dcfd3093a00",
+      "config/GR8E69/PPCFpscr.json": "cf1edb05fbed5009bd08b27a856e0e4e8a59d6245e59ac9fc43cecb73280e70d",
       "config/GR8E69/PPP.json": "cd7b2aae1d107a9a3f4d9eb3f33f295b613156740f421bdbd6559fc8490b9dd4",
+      "config/GR8E69/PSMtx.json": "3c8fe116ab26bb2d4c839c7ddb9c96db927edbf24deaaf29e12523349bf1194d",
       "config/GR8E69/Pad.json": "d3a33fb4a73c88e7fb5f39734aec8ef4cbd45b6cbaa56823bce13b8a6146f6e6",
       "config/GR8E69/Padclamp.json": "5997107cb29ce7a712556571acac3dcb64731a599cb5336e623ba3f3d309317a",
       "config/GR8E69/PathFindingNetworkCopy.json": "37371ed68eae9342babde4ae9934aaa9bf8890a58dd9d140576b1f3743e18a93",
@@ -6309,6 +6316,7 @@
       "config/GR8E69/comparisons/slider_value.json": "a6c26cb93442bf63a0e54a99a746b3468be3a768bdaa49936f7db8570d361e9b",
       "config/GR8E69/comparisons/sn_add_separators.json": "e24effadf79ec967887fa7d33f310245855290835eacdaadbf997aa334583c9b",
       "config/GR8E69/comparisons/sn_malloc.json": "e479989075d092c8424124b89f936652b1b492d9828e0c22ed3e400853523662",
+      "config/GR8E69/comparisons/sndvd_dispatch.json": "aa1bc30c62f71f3cdfa6bd01fa7593cc3e8c6a46f53df096f5ab815848f29a90",
       "config/GR8E69/comparisons/sound_alias_search.json": "fcbd2b0411e247e086e1ab73fa4a346cb6cadfeae173cf39f1bd470563d1d0d5",
       "config/GR8E69/comparisons/sound_dma_post.json": "3df022c6d04666f494f253a6ae2a47032edbc35f81d1afa510ebeb7fb50866d4",
       "config/GR8E69/comparisons/sound_path_event.json": "ab2683a5c143be75c02b3a2f26bb993893113e1c10254dd3212000195b5c1948",
@@ -6343,7 +6351,7 @@
       "config/GR8E69/comparisons/weapon_factory_load.json": "8b36319da456204825b14007eb87167495c52562c17540c42907bc80f94b5ee3",
       "config/GR8E69/comparisons/weapons_PlayerWeaponFlash.json": "5a5240e0a46b6418d7b22ffa177d56079436ac0fd07da0b5a45134325dd98b90",
       "config/GR8E69/comparisons/weapons_WeaponInit.json": "bb1550f3f515fcaa11f977a4e6e45eefd4d2e2c6cf5a2c67b2ed5ef32bc1b6c3",
-      "config/GR8E69/comparisons.json": "75f6dcb3d6a3ba127789ea738673c1e73ca7d13659ed7f40b9545b5eeb468573",
+      "config/GR8E69/comparisons.json": "bbc8aea08ed81ad928f38ef02d54cd776afe1f06eaa08d8a68cd2424fef45586",
       "config/GR8E69/compartment_clamp_color.json": "57e8fc5d6c7f26900bc695bde6dc0f6058bbe17ab71d8f31bc140d28e98665a1",
       "config/GR8E69/compartment_class.json": "e200db3922574fea1fda296621d88f1032c34b49d2d8771f4ecd73d2ffb94f23",
       "config/GR8E69/compartment_deinit.json": "5b71a6b41f1aa5d85650bd794f7aeda24866249753978dff9aac1b43767a4890",
@@ -6404,7 +6412,7 @@
       "config/GR8E69/device_set_actuator.json": "59ec52a7ab067a2b4f409da858ae6b8c51d52557edf88cadc0beb1e5d2c734e9",
       "config/GR8E69/device_set_port.json": "4d7d04772c196015bd5d57fb14553497c628a69e2dd64a44485f5d64adf4f7d4",
       "config/GR8E69/dolphin-network-source.json": "b4c2f4d7ae2ee70a3d3dce60d47b6d63b46c96992ac15f715e3737f674e48e86",
-      "config/GR8E69/dolphin-source.json": "c6dad52b7fb3cc2622b2b0b888da8c2a75c0f793222894699d682c5d544eec44",
+      "config/GR8E69/dolphin-source.json": "0df23390aab5bdb82ce8614e2d7b5568a27f986d649ef09cb87ff5ac2cd5e795",
       "config/GR8E69/draw_context_begin.json": "7a5504ad2d7092dd26700b1308345520ff30fba18f392171339756a881ff0eb3",
       "config/GR8E69/draw_context_commands.json": "47d833498fde3764f1415b668a90a6b4d7ffed4364c354c1eeeaccd2015c46ed",
       "config/GR8E69/draw_context_dtor.json": "97ad9b111b0a33bff8f791d814b10e01221002702849ee33d0a06c97e88612f8",
@@ -7853,7 +7861,7 @@
       "config/GR8E69/popup_message_dtor.json": "ad615c2d02ccd9d8fdee2dcbab40f5598d04222fc26509841431b89f6c5c011b",
       "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
       "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
-      "config/GR8E69/project.json": "4e8bb64b131dff8828a27d61cb55620696f9ff5c0c12fec63bfc0a6f77bf55de",
+      "config/GR8E69/project.json": "531e1ac5fe336c88f08fc83dbb7df73a42da7f72623c9fe9a6d5e3bb61b6c54a",
       "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
       "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
       "config/GR8E69/projectile_collision_id.json": "f5218fa896d09cc78c143f20c86bf74f21af1c0b47093737d74acd284b8c5bf5",
@@ -21183,6 +21191,30 @@
         "target_object_sha256": "a43968fe7f23a7e3347b9d21ae16353cb4246da6973c1df9e14e37c1b76a97fb",
         "diff_object_sha256": "c6309d468f3286dd316834f9c090817d87c16a66d9932a9dc0b6349b845f8f8c",
         "diff_sha256": "bd92c91becd0af5653ecde85005626a6902ee16abcf0c0d834c68611cf864d92"
+      },
+      {
+        "id": "compare_sndvd_dispatch",
+        "functions": [
+          {
+            "name": "DSIHandler",
+            "address": "0x801b0a48",
+            "size": 628,
+            "binding": 0,
+            "compiled_address": "0x801b0a48",
+            "compiled_size": 620,
+            "target_sha256": "bd58b1fae721010fa8433a29c2fe9553702196525d7f94f1541d1debc7229640",
+            "compiled_sha256": "01aef6f784b639f4f9d77c9bba27aa0e15270842700197ed79895a4d5a067726",
+            "differing_bytes": 200,
+            "status": "partial",
+            "objdiff_percent": 97.07006,
+            "fuzzy_match_percent": 97.07006
+          }
+        ],
+        "object_sha256": "0aa1c0af26e504f0750af4bcc2a6128e84960ade7b298aabc75930503b9903ab",
+        "linked_sha256": "e86618b70277064590948ee43641986321b73d45650439796315c7807a507ff7",
+        "target_object_sha256": "29250f71e0c20d79cd9017be48f6559a56a364cec309ac03f685c2d556fa1f44",
+        "diff_object_sha256": "405a40f633a7f13f3a46547223a3edd17f12aeebe5304eb4cd3ebb9e52f23298",
+        "diff_sha256": "0bb7be05909d8968630ea41703983c5506a6877a4f9c61080557f9af80cf1823"
       }
     ]
   },
@@ -21192,14 +21224,14 @@
   "dol_sha1": "6abed07aefb9be8cb2cd3c4e0fa53a1fde8db04d",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 2054328,
+    "matching_code_bytes": 2054576,
     "total_executable_code_bytes": 2492032,
-    "percent": 82.4358595716267,
+    "percent": 82.44581128974266,
     "categories": {
       "reconstructed_game": 1627064,
-      "restored_library": 427264
+      "restored_library": 427512
     },
-    "matching_functions": 9304
+    "matching_functions": 9309
   },
   "input_sha256": {
     "config/GR8E69/AX.json": "24ff5b9f21cad950ae286f1789b084b0c66a95faa490b40bcf692a96c0f4328b",
@@ -21310,6 +21342,7 @@
     "config/GR8E69/OSMemoryProtection.json": "8792be45c8fde645bd5d8dc282a44fc38f788a5bfe7e9a01fd9edfe94fef566d",
     "config/GR8E69/OSMessage.json": "ea0b3624e6d44117e0a3515ef9fcfcc4b720f8deaf73394e870aea40cbec3120",
     "config/GR8E69/OSMutex.json": "7bbbcaaa08b49a1320c3465f6eb98215a7ea6b368e6d5593ea9bf18536838ab2",
+    "config/GR8E69/OSPSInit.json": "0c95c80dd44c40d275d0977d5a2c2b11c364262366dde78b37c04711ecd7e31c",
     "config/GR8E69/OSReboot.json": "d73c827b451b9510de19fd8e17a0934f5ed1364b2ca28fa3249dd3b7fa4e5f4f",
     "config/GR8E69/OSReset.json": "ce2280bcf90aad6df349f8216b1e0127732196b8fb45e7313b1fb9a1867869d3",
     "config/GR8E69/OSResetSW.json": "53549335f6f07c304279860068646e332e1efbfdef086d53b98b361dc36cbbdb",
@@ -21320,7 +21353,9 @@
     "config/GR8E69/OSTime.json": "9d0f3c31ee59aca3b7562c37e17516fd955d09d5dab2f68dbe5dc1eb8d2fa795",
     "config/GR8E69/OperatorTransition.json": "26397e38f2d0dc06b559a1d48817a8cd4605be8f7818c06168de16e20af29585",
     "config/GR8E69/PPCDisableSpeculation.json": "155b0129b533b65f0c6a830bffc75f360a49acf20d88c984845b5dcfd3093a00",
+    "config/GR8E69/PPCFpscr.json": "cf1edb05fbed5009bd08b27a856e0e4e8a59d6245e59ac9fc43cecb73280e70d",
     "config/GR8E69/PPP.json": "cd7b2aae1d107a9a3f4d9eb3f33f295b613156740f421bdbd6559fc8490b9dd4",
+    "config/GR8E69/PSMtx.json": "3c8fe116ab26bb2d4c839c7ddb9c96db927edbf24deaaf29e12523349bf1194d",
     "config/GR8E69/Pad.json": "d3a33fb4a73c88e7fb5f39734aec8ef4cbd45b6cbaa56823bce13b8a6146f6e6",
     "config/GR8E69/Padclamp.json": "5997107cb29ce7a712556571acac3dcb64731a599cb5336e623ba3f3d309317a",
     "config/GR8E69/PathFindingNetworkCopy.json": "37371ed68eae9342babde4ae9934aaa9bf8890a58dd9d140576b1f3743e18a93",
@@ -22330,6 +22365,7 @@
     "config/GR8E69/comparisons/slider_value.json": "a6c26cb93442bf63a0e54a99a746b3468be3a768bdaa49936f7db8570d361e9b",
     "config/GR8E69/comparisons/sn_add_separators.json": "e24effadf79ec967887fa7d33f310245855290835eacdaadbf997aa334583c9b",
     "config/GR8E69/comparisons/sn_malloc.json": "e479989075d092c8424124b89f936652b1b492d9828e0c22ed3e400853523662",
+    "config/GR8E69/comparisons/sndvd_dispatch.json": "aa1bc30c62f71f3cdfa6bd01fa7593cc3e8c6a46f53df096f5ab815848f29a90",
     "config/GR8E69/comparisons/sound_alias_search.json": "fcbd2b0411e247e086e1ab73fa4a346cb6cadfeae173cf39f1bd470563d1d0d5",
     "config/GR8E69/comparisons/sound_dma_post.json": "3df022c6d04666f494f253a6ae2a47032edbc35f81d1afa510ebeb7fb50866d4",
     "config/GR8E69/comparisons/sound_path_event.json": "ab2683a5c143be75c02b3a2f26bb993893113e1c10254dd3212000195b5c1948",
@@ -22364,7 +22400,7 @@
     "config/GR8E69/comparisons/weapon_factory_load.json": "8b36319da456204825b14007eb87167495c52562c17540c42907bc80f94b5ee3",
     "config/GR8E69/comparisons/weapons_PlayerWeaponFlash.json": "5a5240e0a46b6418d7b22ffa177d56079436ac0fd07da0b5a45134325dd98b90",
     "config/GR8E69/comparisons/weapons_WeaponInit.json": "bb1550f3f515fcaa11f977a4e6e45eefd4d2e2c6cf5a2c67b2ed5ef32bc1b6c3",
-    "config/GR8E69/comparisons.json": "75f6dcb3d6a3ba127789ea738673c1e73ca7d13659ed7f40b9545b5eeb468573",
+    "config/GR8E69/comparisons.json": "bbc8aea08ed81ad928f38ef02d54cd776afe1f06eaa08d8a68cd2424fef45586",
     "config/GR8E69/compartment_clamp_color.json": "57e8fc5d6c7f26900bc695bde6dc0f6058bbe17ab71d8f31bc140d28e98665a1",
     "config/GR8E69/compartment_class.json": "e200db3922574fea1fda296621d88f1032c34b49d2d8771f4ecd73d2ffb94f23",
     "config/GR8E69/compartment_deinit.json": "5b71a6b41f1aa5d85650bd794f7aeda24866249753978dff9aac1b43767a4890",
@@ -22425,7 +22461,7 @@
     "config/GR8E69/device_set_actuator.json": "59ec52a7ab067a2b4f409da858ae6b8c51d52557edf88cadc0beb1e5d2c734e9",
     "config/GR8E69/device_set_port.json": "4d7d04772c196015bd5d57fb14553497c628a69e2dd64a44485f5d64adf4f7d4",
     "config/GR8E69/dolphin-network-source.json": "b4c2f4d7ae2ee70a3d3dce60d47b6d63b46c96992ac15f715e3737f674e48e86",
-    "config/GR8E69/dolphin-source.json": "c6dad52b7fb3cc2622b2b0b888da8c2a75c0f793222894699d682c5d544eec44",
+    "config/GR8E69/dolphin-source.json": "0df23390aab5bdb82ce8614e2d7b5568a27f986d649ef09cb87ff5ac2cd5e795",
     "config/GR8E69/draw_context_begin.json": "7a5504ad2d7092dd26700b1308345520ff30fba18f392171339756a881ff0eb3",
     "config/GR8E69/draw_context_commands.json": "47d833498fde3764f1415b668a90a6b4d7ffed4364c354c1eeeaccd2015c46ed",
     "config/GR8E69/draw_context_dtor.json": "97ad9b111b0a33bff8f791d814b10e01221002702849ee33d0a06c97e88612f8",
@@ -23874,7 +23910,7 @@
     "config/GR8E69/popup_message_dtor.json": "ad615c2d02ccd9d8fdee2dcbab40f5598d04222fc26509841431b89f6c5c011b",
     "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
     "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
-    "config/GR8E69/project.json": "4e8bb64b131dff8828a27d61cb55620696f9ff5c0c12fec63bfc0a6f77bf55de",
+    "config/GR8E69/project.json": "531e1ac5fe336c88f08fc83dbb7df73a42da7f72623c9fe9a6d5e3bb61b6c54a",
     "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
     "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
     "config/GR8E69/projectile_collision_id.json": "f5218fa896d09cc78c143f20c86bf74f21af1c0b47093737d74acd284b8c5bf5",
@@ -26900,6 +26936,7 @@
     "src/dolphin/ax/__ax.h": "2357bb9dbe06cabc45d73aa3e1db833627ba3d564eba3f485bb20d558a1be2b6",
     "src/dolphin/axfx/__axfx.h": "73686c724654e027e956a59e2806002dd51484baedb37791962dc354dee8a43f",
     "src/dolphin/base/PPCDisableSpeculation.c": "fcc094643f39b7428711c89a57be0166b173a69885dc5780e5c17e6a587fdf1a",
+    "src/dolphin/base/PPCFpscr.c": "de50ebb69a2b7dfa773c5e64dbd4ac720c3863ff864ce1aa82f5fe9677706a4b",
     "src/dolphin/card/CARDBios.c": "f133713b025149a27f75cf037ee2c49dc04f71eaacdd84a21ede03951e3cf81b",
     "src/dolphin/card/CARDBlock.c": "af6009b5e8adbbc7ca67669ac860d04f99cc7cf98138d48ce9bfea20dc96c340",
     "src/dolphin/card/CARDCheck.c": "8f6d3d01cd67812d41ed2e75a8f5845d0b88015ab8f0460e894c72705689f4fb",
@@ -26987,6 +27024,7 @@
     "src/dolphin/ip/TCPTransport.c": "81b566ef3453567feb05d82fef724f9b418db6931b28ca215de6fcb40b9aa616",
     "src/dolphin/ip/TCPUser.c": "56ac1f304f2b050e7beb15f2d6238cb27cfc7158b07a06ed0f44263035c71b23",
     "src/dolphin/ip/UDPTransport.c": "072293a2c4773c4e7eec45a7500bb8545b41678c6f2be0224000d0c16f81f625",
+    "src/dolphin/mtx/PSMtx.c": "23d8490e0f39f9dbe07373c6e5f57dde8985af7764e1833ae37bb4611b28ca9c",
     "src/dolphin/mtx/mtx44.c": "7e0525518b6d66fb81116b920c97b3dd1d888c2dbbce844f520606cbc140ee34",
     "src/dolphin/os/OS.c": "bef87476a6b40543ba86c2b96ceeac7905236169c14d16b401c4e2f0bfccda0f",
     "src/dolphin/os/OSAlarm.c": "34697e9fef0b467d5787cdc78a9445a237f7e9f08724e0c0b495a6da049878b6",
@@ -27009,6 +27047,7 @@
     "src/dolphin/os/OSMemoryProtection.c": "1b46f98e4f57359e22ab17a1792e9e90c0c1c1247d4fdb61dda9c7d50010974d",
     "src/dolphin/os/OSMessage.c": "9bb48fe1a23cd3921bdaf5695af91ca39bc6aaa271d3057a11220349467464b0",
     "src/dolphin/os/OSMutex.c": "4e604e4f34cbea5246aff955fd852e988cc1a784b6d0fcdabf85326baa50f37e",
+    "src/dolphin/os/OSPSInit.c": "65109145cc0fcbba1cd211bdeea04bf6c9816a1f9f2370e2dd23328b2827411d",
     "src/dolphin/os/OSReboot.c": "eeff8340b3069d21a015c1c0a70357c24293743a45b4a644b4694f77bba1407e",
     "src/dolphin/os/OSReset.c": "7ab5d656c32b63ed41216b706d8e5f42e4b789c0c15ce633cd2fce3d22c29e47",
     "src/dolphin/os/OSResetSW.c": "788867f6d5feb79c50dea0457ab8bd254968011393c5b15f8c320ac758342686",
@@ -29808,6 +29847,7 @@
     "src/sn/sn_serial.c": "ea1f428deb8210db4adf908d103406e4478a9b4f14eb6c0bf5d96d95bf84de1b",
     "src/sn/sn_write.c": "e09af98914a1477a6e4699a56d31ec4de9d8e98060c4c951d8d6c659edbc5a12",
     "src/sn/sndvd_control.c": "b75484163f0e606721954f7acb00928c7e556802bc63d15843a8f16d0a81da17",
+    "src/sn/sndvd_dispatch.c": "f94c70aaa4d5b307d04b900a96fc3c094becbbb066d882a9162938d1cace2c16",
     "src/sn/sndvd_io.c": "0d35f573e73ad82af4ef8d479ef57f7378d9ef81fbf8932b341f3bea3ca71a35",
     "src/sound/AiVocalsCtor.cpp": "e0e05ebe62c49cf08e0a3824d207e76bb04f84ca950313b9eee8fd5ca2bddd38",
     "src/sound/AiVocalsSend.cpp": "92236d107bb880d96d3ddf7b1e3dbdf5e2f6a8db132eee3502da6fb06195c91f",
@@ -105810,6 +105850,124 @@
       ],
       "object_sha256": "18b2e738816344309e0e42dd581fa0360bdff7ea9ee360abe03f70d9a4322a95",
       "linked_sha256": "64f3d9214d5cfbf0a9c9d08d82292546e795dc19a81ebb38e9fb32d40398545f"
+    },
+    {
+      "id": "PPCFpscr",
+      "category": "restored_library",
+      "functions": 2,
+      "code_bytes": 72,
+      "compiler_family": "GC",
+      "compiler_version": "1.2.5n",
+      "compiler_flags": [
+        "-char",
+        "unsigned",
+        "-O4,p",
+        "-inline",
+        "auto",
+        "-sym",
+        "on",
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-fp",
+        "hard",
+        "-Cpp_exceptions",
+        "off",
+        "-enum",
+        "int",
+        "-warn",
+        "pragmas",
+        "-requireprotos",
+        "-pragma",
+        "cats off",
+        "-D__GEKKO__",
+        "-DSDK_REVISION=1",
+        "-DRELEASE"
+      ],
+      "strip_unused": true,
+      "discarded_functions": [],
+      "object_sha256": "d71c146fe1e3ef5c5b63be9c26c2d9cd27e73e84c9f2fc4200aedef401d659a1",
+      "linked_sha256": "8159f5693300393daf981882c7fe1e991539d72ee6232b9856822b8a83049c4b"
+    },
+    {
+      "id": "OSPSInit",
+      "category": "restored_library",
+      "functions": 1,
+      "code_bytes": 84,
+      "compiler_family": "GC",
+      "compiler_version": "1.2.5n",
+      "compiler_flags": [
+        "-char",
+        "unsigned",
+        "-O4,p",
+        "-inline",
+        "auto",
+        "-sym",
+        "on",
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-fp",
+        "hard",
+        "-Cpp_exceptions",
+        "off",
+        "-enum",
+        "int",
+        "-warn",
+        "pragmas",
+        "-requireprotos",
+        "-pragma",
+        "cats off",
+        "-D__GEKKO__",
+        "-DSDK_REVISION=1",
+        "-DRELEASE",
+        "-opt",
+        "nopeep"
+      ],
+      "strip_unused": true,
+      "discarded_functions": [],
+      "object_sha256": "2a33290f4c839db88492a8df7136ac31bfd48d657f4ca767696e977dae32cb91",
+      "linked_sha256": "ad6609492752b5c35461f784d73819e51c5d451d3186cd61f5ff32b6c1f6cb3c"
+    },
+    {
+      "id": "PSMtx",
+      "category": "restored_library",
+      "functions": 2,
+      "code_bytes": 92,
+      "compiler_family": "GC",
+      "compiler_version": "1.2.5n",
+      "compiler_flags": [
+        "-char",
+        "unsigned",
+        "-O4,p",
+        "-inline",
+        "auto",
+        "-sym",
+        "on",
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-fp",
+        "hard",
+        "-Cpp_exceptions",
+        "off",
+        "-enum",
+        "int",
+        "-warn",
+        "pragmas",
+        "-requireprotos",
+        "-pragma",
+        "cats off",
+        "-D__GEKKO__",
+        "-DSDK_REVISION=1",
+        "-DRELEASE"
+      ],
+      "strip_unused": true,
+      "discarded_functions": [
+        "C_MTXIdentity"
+      ],
+      "object_sha256": "3041d4c517589a93b69fb7a64935e626d89dee95d988bdf70fbd3633638b0a02",
+      "linked_sha256": "5559eb0bff073486a5b434292a1d0b5e3dd173f31f3025d0f7a4ff7b5ac671c3"
     }
   ],
   "code_map": {
@@ -111079,21 +111237,12 @@
             "kind": "function",
             "name": "PPCMtpmc4",
             "evidence": "unknown-file"
-          },
-          {
-            "address": "0x8023169c",
-            "size": 32,
-            "kind": "function",
-            "name": "PPCMffpscr",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x802316bc",
-            "size": 40,
-            "kind": "function",
-            "name": "PPCMtfpscr",
-            "evidence": "unknown-file"
-          },
+          }
+        ]
+      },
+      {
+        "name": "Unknown file/.text @ 802316e4",
+        "ranges": [
           {
             "address": "0x802316e4",
             "size": 8,
@@ -111157,20 +111306,6 @@
             "kind": "function",
             "name": "PSMTXConcat",
             "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80252db0",
-            "size": 52,
-            "kind": "function",
-            "name": "PSMTXTrans",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80252de4",
-            "size": 40,
-            "kind": "function",
-            "name": "PSMTXScale",
-            "evidence": "unknown-file"
           }
         ]
       },
@@ -111222,13 +111357,6 @@
             "size": 88,
             "kind": "function",
             "name": "OSDefaultExceptionHandler",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x802539cc",
-            "size": 84,
-            "kind": "function",
-            "name": "__OSPSInit",
             "evidence": "unknown-file"
           }
         ]

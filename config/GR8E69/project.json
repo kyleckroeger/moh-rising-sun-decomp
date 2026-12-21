@@ -3913,7 +3913,10 @@
     "feng_interp_none.json",
     "bpd_patch_tree.json",
     "GXLoadTexMtxImm.json",
-    "GXSetProjection.json"
+    "GXSetProjection.json",
+    "PPCFpscr.json",
+    "OSPSInit.json",
+    "PSMtx.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

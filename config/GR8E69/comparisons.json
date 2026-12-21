@@ -404,6 +404,7 @@
     "comparisons/eagl_device_init.json",
     "comparisons/ea_madidct_steps.json",
     "comparisons/mallocinit.json",
-    "comparisons/mc_generate_crc.json"
+    "comparisons/mc_generate_crc.json",
+    "comparisons/sndvd_dispatch.json"
   ]
 }

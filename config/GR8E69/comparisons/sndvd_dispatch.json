@@ -1,0 +1,68 @@
+{
+  "id": "compare_sndvd_dispatch",
+  "source": "src/sn/sndvd_dispatch.c",
+  "category": "restored_library",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801b0a48",
+      "size": 628
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b8418",
+      "size": 24,
+      "type": 1
+    }
+  ],
+  "functions": [
+    {
+      "name": "DSIHandler",
+      "address": "0x801b0a48",
+      "size": 628,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "g_nDvdReadLength": "0x803fef08",
+    "g_nDvdError": "0x803fef00",
+    "g_aBuffer": "0x803feee0",
+    "g_nBaseOffset": "0x803fef0c",
+    "g_hDVD": "0x802cc340",
+    "g_nDvdAudioCfg": "0x803feec0",
+    "DvdCallback": "0x801b08f4",
+    "ForceDvdTcIrq": "0x801b0828",
+    "ForceDvdDeIrq": "0x801b08b0",
+    "CheckSeekOffset": "0x801b0974",
+    "DisDvdBP": "0x801b07e4",
+    "EnaDvdBP": "0x801b0804",
+    "PCreadAsyncInit": "0x801b0128",
+    "OSReport": "0x80255298",
+    "OSLoadContext": "0x80254d34"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "sndvd.c",
+  "original_file_index": 2306,
+  "local_externals": [
+    "g_nDvdReadLength",
+    "g_nDvdError",
+    "g_aBuffer",
+    "g_nBaseOffset",
+    "g_hDVD",
+    "g_nDvdAudioCfg",
+    "DvdCallback",
+    "ForceDvdTcIrq",
+    "ForceDvdDeIrq",
+    "CheckSeekOffset",
+    "DisDvdBP",
+    "EnaDvdBP"
+  ],
+  "profile_from": "sndvd_control.json",
+  "evidence": "docs/research/sn-io.md",
+  "context_units": [],
+  "comparison_functions": [
+    "DSIHandler"
+  ]
+}
