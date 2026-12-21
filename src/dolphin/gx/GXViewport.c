@@ -3,6 +3,7 @@
 #include <dolphin.h>
 #include <dolphin/gx.h>
 #include "__gx.h"
+#include "GXWriteMtx.h"
 
 // __GXSetViewport adapted from dolsdk2004. See docs/Dolphin.md.
 void __GXSetViewport(void) {
@@ -58,4 +59,11 @@ void GXSetViewportJitter(f32 left, f32 top, f32 wd, f32 ht, f32 nearz, f32 farz,
 void GXSetViewport(f32 left, f32 top, f32 wd, f32 ht, f32 nearz, f32 farz)
 {
     GXSetViewportJitter(left, top, wd, ht, nearz, farz, 1U);
+}
+
+// GXGetViewportv adapted from dolsdk2004. See docs/Dolphin.md.
+void GXGetViewportv(f32* vp) {
+    ASSERTMSGLINE(968, vp, "GXGet*: invalid null pointer");
+
+    Copy6Floats(&__GXData->vpLeft, vp);
 }

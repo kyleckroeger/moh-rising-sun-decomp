@@ -59,13 +59,19 @@
       "address": "0x80248da0",
       "size": 72,
       "binding": 1
+    },
+    {
+      "name": "GXGetViewportv",
+      "address": "0x80248de8",
+      "size": 36,
+      "binding": 1
     }
   ],
   "sections": [
     {
       "name": ".text",
       "address": "0x80248cb8",
-      "size": 304,
+      "size": 340,
       "type": 1
     },
     {

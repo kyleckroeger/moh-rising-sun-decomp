@@ -3911,7 +3911,9 @@
     "animation_pool_free.json",
     "feng_interp_dispatch.json",
     "feng_interp_none.json",
-    "bpd_patch_tree.json"
+    "bpd_patch_tree.json",
+    "GXLoadTexMtxImm.json",
+    "GXSetProjection.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

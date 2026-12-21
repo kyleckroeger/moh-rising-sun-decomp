@@ -4,6 +4,57 @@
 
 #define GXCOLOR_AS_U32(color) (*((u32*)&(color)))
 
+// AI-assisted release fragment of dolsdk2004 GXLight.c. See docs/Dolphin.md.
+static inline void PushLight(const register GXLightObj* lt_obj, register void* dest) {
+    register u32 zero, color;
+    register f32 a0_a1, a2_k0, k1_k2;
+    register f32 px_py, pz_dx, dy_dz;
+#ifdef __MWERKS__  // clang-format off
+	asm {
+		lwz     color, 12(lt_obj)
+		xor     zero, zero, zero
+		psq_l   a0_a1, 16(lt_obj), 0, 0
+		psq_l   a2_k0, 24(lt_obj), 0, 0
+		psq_l   k1_k2, 32(lt_obj), 0, 0
+		psq_l   px_py, 40(lt_obj), 0, 0
+		psq_l   pz_dx, 48(lt_obj), 0, 0
+		psq_l   dy_dz, 56(lt_obj), 0, 0
+
+		stw     zero,  0(dest)
+		stw     zero,  0(dest)
+		stw     zero,  0(dest)
+		stw     color, 0(dest)
+		psq_st  a0_a1, 0(dest), 0, 0
+		psq_st  a2_k0, 0(dest), 0, 0
+		psq_st  k1_k2, 0(dest), 0, 0
+		psq_st  px_py, 0(dest), 0, 0
+		psq_st  pz_dx, 0(dest), 0, 0
+		psq_st  dy_dz, 0(dest), 0, 0
+	}
+#endif  // clang-format on
+}
+
+void GXLoadLightObjImm(const GXLightObj* lt_obj, GXLightID light) {
+    u32 addr;
+    u32 idx;
+
+    ASSERTMSGLINE(568, lt_obj != NULL, "Light Object Pointer is null");
+    CHECK_GXBEGIN(569, "GXLoadLightObjImm");
+
+    idx = 31 - __cntlzw(light);
+
+    ASSERTMSGLINE(575, idx < 8, "GXLoadLightObjImm: Invalid Light Id");
+    idx &= 7;
+
+    addr = idx * 0x10 + 0x600;
+    GX_WRITE_U8(0x10);
+    GX_WRITE_U32(addr | 0xF0000);
+
+    PushLight(lt_obj, (void*)GXFIFO_ADDR);
+
+    __GXData->bpSentNot = 1;
+}
+
 void GXSetChanAmbColor(GXChannelID chan, GXColor amb_color) {
     u32 reg;
     u32 rgb;

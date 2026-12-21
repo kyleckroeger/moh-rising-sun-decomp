@@ -618,16 +618,19 @@
       "src/dolphin/gx/GXFrameBuf.c": "47c378c9daab34668650fb27bae86078863b56e7395d38753ca10249961be23e",
       "src/dolphin/gx/GXGeometry.c": "5be0dec37762483c1b1cb37d818a9a14ce63404da78cd450e7f132f3c38c9800",
       "src/dolphin/gx/GXInit.c": "dc12f4dff1dc1e986ff786168df393dd54664277af6082dc1ecab5d5a0e6e63c",
-      "src/dolphin/gx/GXLight.c": "38d8dd83023adfd56b76cc55c9f20c0cd4a8473ab70f5c90faf55594b4ab3753",
+      "src/dolphin/gx/GXLight.c": "0ab96e68b90cebd3c4dbb4baa84b854bb19a412c8abf2e90356686d0da419b11",
       "src/dolphin/gx/GXLightSetup.c": "5c7417bf0e83e29ad4805a9cce3dc86e4624c8959895a22e4f15fd8b524b54d0",
-      "src/dolphin/gx/GXLoadPosMtxImm.c": "9532f8007081789d4984b7bce5b68a8f8b3dd5d3dcde967f9d1a7150f4f3ce6c",
+      "src/dolphin/gx/GXLoadPosMtxImm.c": "5d898bd4953fa8da664099ccd3358632cac125b0a1a5300294ba90a47996d6d6",
+      "src/dolphin/gx/GXLoadTexMtxImm.c": "1146240eafa5d1ed69933b2b9199452657c7f17c12aff006feda5b2a8671fa97",
       "src/dolphin/gx/GXMisc.c": "83830d24d34fb4dcd84befb4a3e13935e415e91fc68798c292a1810fd6e6fd7d",
       "src/dolphin/gx/GXPerf.c": "013f5c6cab1fcf9ca3609ee3ddb024d88513d4804af7958493f0ff81a7dd3be9",
       "src/dolphin/gx/GXPixel.c": "90b0f58e9a38e32bd6cfa61d8aeeee40f9b18541b550062ea8e624b466debfd1",
       "src/dolphin/gx/GXScissor.c": "2f0081e9958bb08d3c180487ad0dc2d36c75f69a36dc3bfe727df6cfc1062aa0",
+      "src/dolphin/gx/GXSetProjection.c": "3782c5608acf10a2767a2ed1aed2bfe2272c44769525c68bc572b2bd341bda5d",
       "src/dolphin/gx/GXTev.c": "d9f0f81ab5ffdfe7ab831dcc6107f961012ed94c353d289ddffff77da8e42180",
       "src/dolphin/gx/GXTexture.c": "6a4338c827df7f3eaf9a80f7d1ed1719f9467eb2efd3e7cd425e08e47ce19148",
-      "src/dolphin/gx/GXViewport.c": "3ac37581a46bc9abcd55e732752dd5775da6538f7db5f578c219609520dbfefb",
+      "src/dolphin/gx/GXViewport.c": "f46cd9de7342e806bf0782cad8a0e8ed84cd21b16fcb121910fcc7536d3b5a3d",
+      "src/dolphin/gx/GXWriteMtx.h": "4d65609866b92010d6ae541a9280e3a5af160d16ff48783d58dc15cbf354b384",
       "src/dolphin/gx/__gx.h": "3eaf8e0fac674b708f1c6d05e4a04299c73b289b772ee83654e065ef6396a5ee",
       "src/dolphin/ip/DHCPDump.c": "026eb4dba404e568d978bc23816bca6247354dec3e5cbe41ce0b342c130c65b4",
       "src/dolphin/ip/ICMP.c": "79656afdb473baa0411556d364fea48048fd13122d7262f29b70c03bb33d9080",
@@ -5238,16 +5241,18 @@
       "config/GR8E69/GXFrameBuf.json": "8c3617e0bb23e3464fd8e18201027fc49b1163286b09d8e028fc19dd3fece58c",
       "config/GR8E69/GXGeometry.json": "842bbcef367c20d5fe73cf771f3117a0b6f4bcf3721b9257257d8c3521f45a2e",
       "config/GR8E69/GXInit.json": "efa79c2ac9fecf2b97fbd66f30147147f4991f74d9b6ffd302d607f194dd54db",
-      "config/GR8E69/GXLight.json": "e18daaa9ae4469f6252ee577358d01c59900501c24f4ebe2d6862f34c4b070c6",
+      "config/GR8E69/GXLight.json": "139bcb6353e8e8d54bcc2dc368471b83c48c47b905f8e88a692c999ba0710a58",
       "config/GR8E69/GXLightSetup.json": "95a4dde391c8333d68e6fe56c4f529d397b5196e1d473593c3556ea141637985",
-      "config/GR8E69/GXLoadPosMtxImm.json": "bf9ff211cd6f2a2b066df91c30b37418a05e26a62582d1affc51bf2534d0bdbe",
+      "config/GR8E69/GXLoadPosMtxImm.json": "ee43b25c3fd37480144cd644e1c98190f543f14d1311f16e81358dd0694e1b3e",
+      "config/GR8E69/GXLoadTexMtxImm.json": "635e45a3569179a36274d3e01c9c1c4528e4dded53375a4dd2ce6596451785c9",
       "config/GR8E69/GXMisc.json": "4590b7a57f4d8e257bea9f5fdbdd1636069fd1b0003dfd78f7055271554a3c21",
       "config/GR8E69/GXPerf.json": "f65ea9e472aac79dbe2f115ac2205feb0877db884bc9a01b93d83b2e9e7f1bca",
       "config/GR8E69/GXPixel.json": "0a151c00fd497d4c01ee612778b1bd6670c15ce9593bbf686799acf86e720330",
       "config/GR8E69/GXScissor.json": "dd27e83da867f904e16f610b59469d87425b0ee47b8f8bf7c6d982eceb3a521d",
+      "config/GR8E69/GXSetProjection.json": "5336585d10f72d5b430cd61713b1aa6b695716a10cd081ed0d141cf776aee518",
       "config/GR8E69/GXTev.json": "160fe30ffef9823bfc4706c663d6e8c8f49099cdbb593a7bcc5c12e3e6c60670",
       "config/GR8E69/GXTexture.json": "c622bcb9d345d3f792c5de531161c9c40a84c265bbede6e8e19392fbf81902bb",
-      "config/GR8E69/GXViewport.json": "4247217e3df8ecc32c706f18b6cdf5b6eb222f7f5fb0c51768a7aa9b5c416ae2",
+      "config/GR8E69/GXViewport.json": "136dd93cbcdc26634cafc21f3118b4e1c32f7d29075c7f1bd5e64a474a9688d8",
       "config/GR8E69/GameObjectRecycle.json": "1d9f3db29c9e46d757b817a1411baf8117fb43aeac390e57bb5c67f493c48448",
       "config/GR8E69/ICMP.json": "a66541b8ecabf606ccf72e9d9e1ae8335eecfa7f197d568979d77e4f622bddcc",
       "config/GR8E69/IFFifo.json": "8934ff84f3bfbeed0b9f53a01b4051bb8b233c9365d6e9d4d0c0bbe3e1444aaf",
@@ -6399,7 +6404,7 @@
       "config/GR8E69/device_set_actuator.json": "59ec52a7ab067a2b4f409da858ae6b8c51d52557edf88cadc0beb1e5d2c734e9",
       "config/GR8E69/device_set_port.json": "4d7d04772c196015bd5d57fb14553497c628a69e2dd64a44485f5d64adf4f7d4",
       "config/GR8E69/dolphin-network-source.json": "b4c2f4d7ae2ee70a3d3dce60d47b6d63b46c96992ac15f715e3737f674e48e86",
-      "config/GR8E69/dolphin-source.json": "68166cf645786717e2cc7671f409c1dbf4f873a66b9e17ff1c6703c50a5b8866",
+      "config/GR8E69/dolphin-source.json": "c6dad52b7fb3cc2622b2b0b888da8c2a75c0f793222894699d682c5d544eec44",
       "config/GR8E69/draw_context_begin.json": "7a5504ad2d7092dd26700b1308345520ff30fba18f392171339756a881ff0eb3",
       "config/GR8E69/draw_context_commands.json": "47d833498fde3764f1415b668a90a6b4d7ffed4364c354c1eeeaccd2015c46ed",
       "config/GR8E69/draw_context_dtor.json": "97ad9b111b0a33bff8f791d814b10e01221002702849ee33d0a06c97e88612f8",
@@ -7848,7 +7853,7 @@
       "config/GR8E69/popup_message_dtor.json": "ad615c2d02ccd9d8fdee2dcbab40f5598d04222fc26509841431b89f6c5c011b",
       "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
       "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
-      "config/GR8E69/project.json": "987eec3ecb882ad0d75e33f0450664930021f88cb30c08f50a518085cab99085",
+      "config/GR8E69/project.json": "4e8bb64b131dff8828a27d61cb55620696f9ff5c0c12fec63bfc0a6f77bf55de",
       "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
       "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
       "config/GR8E69/projectile_collision_id.json": "f5218fa896d09cc78c143f20c86bf74f21af1c0b47093737d74acd284b8c5bf5",
@@ -21187,14 +21192,14 @@
   "dol_sha1": "6abed07aefb9be8cb2cd3c4e0fa53a1fde8db04d",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 2053604,
+    "matching_code_bytes": 2054328,
     "total_executable_code_bytes": 2492032,
-    "percent": 82.40680697519133,
+    "percent": 82.4358595716267,
     "categories": {
       "reconstructed_game": 1627064,
-      "restored_library": 426540
+      "restored_library": 427264
     },
-    "matching_functions": 9298
+    "matching_functions": 9304
   },
   "input_sha256": {
     "config/GR8E69/AX.json": "24ff5b9f21cad950ae286f1789b084b0c66a95faa490b40bcf692a96c0f4328b",
@@ -21257,16 +21262,18 @@
     "config/GR8E69/GXFrameBuf.json": "8c3617e0bb23e3464fd8e18201027fc49b1163286b09d8e028fc19dd3fece58c",
     "config/GR8E69/GXGeometry.json": "842bbcef367c20d5fe73cf771f3117a0b6f4bcf3721b9257257d8c3521f45a2e",
     "config/GR8E69/GXInit.json": "efa79c2ac9fecf2b97fbd66f30147147f4991f74d9b6ffd302d607f194dd54db",
-    "config/GR8E69/GXLight.json": "e18daaa9ae4469f6252ee577358d01c59900501c24f4ebe2d6862f34c4b070c6",
+    "config/GR8E69/GXLight.json": "139bcb6353e8e8d54bcc2dc368471b83c48c47b905f8e88a692c999ba0710a58",
     "config/GR8E69/GXLightSetup.json": "95a4dde391c8333d68e6fe56c4f529d397b5196e1d473593c3556ea141637985",
-    "config/GR8E69/GXLoadPosMtxImm.json": "bf9ff211cd6f2a2b066df91c30b37418a05e26a62582d1affc51bf2534d0bdbe",
+    "config/GR8E69/GXLoadPosMtxImm.json": "ee43b25c3fd37480144cd644e1c98190f543f14d1311f16e81358dd0694e1b3e",
+    "config/GR8E69/GXLoadTexMtxImm.json": "635e45a3569179a36274d3e01c9c1c4528e4dded53375a4dd2ce6596451785c9",
     "config/GR8E69/GXMisc.json": "4590b7a57f4d8e257bea9f5fdbdd1636069fd1b0003dfd78f7055271554a3c21",
     "config/GR8E69/GXPerf.json": "f65ea9e472aac79dbe2f115ac2205feb0877db884bc9a01b93d83b2e9e7f1bca",
     "config/GR8E69/GXPixel.json": "0a151c00fd497d4c01ee612778b1bd6670c15ce9593bbf686799acf86e720330",
     "config/GR8E69/GXScissor.json": "dd27e83da867f904e16f610b59469d87425b0ee47b8f8bf7c6d982eceb3a521d",
+    "config/GR8E69/GXSetProjection.json": "5336585d10f72d5b430cd61713b1aa6b695716a10cd081ed0d141cf776aee518",
     "config/GR8E69/GXTev.json": "160fe30ffef9823bfc4706c663d6e8c8f49099cdbb593a7bcc5c12e3e6c60670",
     "config/GR8E69/GXTexture.json": "c622bcb9d345d3f792c5de531161c9c40a84c265bbede6e8e19392fbf81902bb",
-    "config/GR8E69/GXViewport.json": "4247217e3df8ecc32c706f18b6cdf5b6eb222f7f5fb0c51768a7aa9b5c416ae2",
+    "config/GR8E69/GXViewport.json": "136dd93cbcdc26634cafc21f3118b4e1c32f7d29075c7f1bd5e64a474a9688d8",
     "config/GR8E69/GameObjectRecycle.json": "1d9f3db29c9e46d757b817a1411baf8117fb43aeac390e57bb5c67f493c48448",
     "config/GR8E69/ICMP.json": "a66541b8ecabf606ccf72e9d9e1ae8335eecfa7f197d568979d77e4f622bddcc",
     "config/GR8E69/IFFifo.json": "8934ff84f3bfbeed0b9f53a01b4051bb8b233c9365d6e9d4d0c0bbe3e1444aaf",
@@ -22418,7 +22425,7 @@
     "config/GR8E69/device_set_actuator.json": "59ec52a7ab067a2b4f409da858ae6b8c51d52557edf88cadc0beb1e5d2c734e9",
     "config/GR8E69/device_set_port.json": "4d7d04772c196015bd5d57fb14553497c628a69e2dd64a44485f5d64adf4f7d4",
     "config/GR8E69/dolphin-network-source.json": "b4c2f4d7ae2ee70a3d3dce60d47b6d63b46c96992ac15f715e3737f674e48e86",
-    "config/GR8E69/dolphin-source.json": "68166cf645786717e2cc7671f409c1dbf4f873a66b9e17ff1c6703c50a5b8866",
+    "config/GR8E69/dolphin-source.json": "c6dad52b7fb3cc2622b2b0b888da8c2a75c0f793222894699d682c5d544eec44",
     "config/GR8E69/draw_context_begin.json": "7a5504ad2d7092dd26700b1308345520ff30fba18f392171339756a881ff0eb3",
     "config/GR8E69/draw_context_commands.json": "47d833498fde3764f1415b668a90a6b4d7ffed4364c354c1eeeaccd2015c46ed",
     "config/GR8E69/draw_context_dtor.json": "97ad9b111b0a33bff8f791d814b10e01221002702849ee33d0a06c97e88612f8",
@@ -23867,7 +23874,7 @@
     "config/GR8E69/popup_message_dtor.json": "ad615c2d02ccd9d8fdee2dcbab40f5598d04222fc26509841431b89f6c5c011b",
     "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
     "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
-    "config/GR8E69/project.json": "987eec3ecb882ad0d75e33f0450664930021f88cb30c08f50a518085cab99085",
+    "config/GR8E69/project.json": "4e8bb64b131dff8828a27d61cb55620696f9ff5c0c12fec63bfc0a6f77bf55de",
     "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
     "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
     "config/GR8E69/projectile_collision_id.json": "f5218fa896d09cc78c143f20c86bf74f21af1c0b47093737d74acd284b8c5bf5",
@@ -26948,16 +26955,19 @@
     "src/dolphin/gx/GXFrameBuf.c": "47c378c9daab34668650fb27bae86078863b56e7395d38753ca10249961be23e",
     "src/dolphin/gx/GXGeometry.c": "5be0dec37762483c1b1cb37d818a9a14ce63404da78cd450e7f132f3c38c9800",
     "src/dolphin/gx/GXInit.c": "dc12f4dff1dc1e986ff786168df393dd54664277af6082dc1ecab5d5a0e6e63c",
-    "src/dolphin/gx/GXLight.c": "38d8dd83023adfd56b76cc55c9f20c0cd4a8473ab70f5c90faf55594b4ab3753",
+    "src/dolphin/gx/GXLight.c": "0ab96e68b90cebd3c4dbb4baa84b854bb19a412c8abf2e90356686d0da419b11",
     "src/dolphin/gx/GXLightSetup.c": "5c7417bf0e83e29ad4805a9cce3dc86e4624c8959895a22e4f15fd8b524b54d0",
-    "src/dolphin/gx/GXLoadPosMtxImm.c": "9532f8007081789d4984b7bce5b68a8f8b3dd5d3dcde967f9d1a7150f4f3ce6c",
+    "src/dolphin/gx/GXLoadPosMtxImm.c": "5d898bd4953fa8da664099ccd3358632cac125b0a1a5300294ba90a47996d6d6",
+    "src/dolphin/gx/GXLoadTexMtxImm.c": "1146240eafa5d1ed69933b2b9199452657c7f17c12aff006feda5b2a8671fa97",
     "src/dolphin/gx/GXMisc.c": "83830d24d34fb4dcd84befb4a3e13935e415e91fc68798c292a1810fd6e6fd7d",
     "src/dolphin/gx/GXPerf.c": "013f5c6cab1fcf9ca3609ee3ddb024d88513d4804af7958493f0ff81a7dd3be9",
     "src/dolphin/gx/GXPixel.c": "90b0f58e9a38e32bd6cfa61d8aeeee40f9b18541b550062ea8e624b466debfd1",
     "src/dolphin/gx/GXScissor.c": "2f0081e9958bb08d3c180487ad0dc2d36c75f69a36dc3bfe727df6cfc1062aa0",
+    "src/dolphin/gx/GXSetProjection.c": "3782c5608acf10a2767a2ed1aed2bfe2272c44769525c68bc572b2bd341bda5d",
     "src/dolphin/gx/GXTev.c": "d9f0f81ab5ffdfe7ab831dcc6107f961012ed94c353d289ddffff77da8e42180",
     "src/dolphin/gx/GXTexture.c": "6a4338c827df7f3eaf9a80f7d1ed1719f9467eb2efd3e7cd425e08e47ce19148",
-    "src/dolphin/gx/GXViewport.c": "3ac37581a46bc9abcd55e732752dd5775da6538f7db5f578c219609520dbfefb",
+    "src/dolphin/gx/GXViewport.c": "f46cd9de7342e806bf0782cad8a0e8ed84cd21b16fcb121910fcc7536d3b5a3d",
+    "src/dolphin/gx/GXWriteMtx.h": "4d65609866b92010d6ae541a9280e3a5af160d16ff48783d58dc15cbf354b384",
     "src/dolphin/gx/__gx.h": "3eaf8e0fac674b708f1c6d05e4a04299c73b289b772ee83654e065ef6396a5ee",
     "src/dolphin/ip/DHCPDump.c": "026eb4dba404e568d978bc23816bca6247354dec3e5cbe41ce0b342c130c65b4",
     "src/dolphin/ip/ICMP.c": "79656afdb473baa0411556d364fea48048fd13122d7262f29b70c03bb33d9080",
@@ -37526,8 +37536,8 @@
     {
       "id": "GXLight",
       "category": "restored_library",
-      "functions": 4,
-      "code_bytes": 724,
+      "functions": 5,
+      "code_bytes": 848,
       "compiler_family": "GC",
       "compiler_version": "1.2.5n",
       "compiler_flags": [
@@ -37558,8 +37568,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "fdefc2923eafafe0ce94d7b0e210d64ce958864c054ff3d2032571cb2dcfd37f",
-      "linked_sha256": "672a8006657b45e54faec456d1b03eaa575a4cf0ccd3037ecb2b6848410d7720"
+      "object_sha256": "e5714b32839ae69e38aeaff96a69e4f745303f271e4d541bb1e903618cbde701",
+      "linked_sha256": "7619cc6dba95b5d8940819293c406af62a9e26c54337d1bd31b1e07efb7282fa"
     },
     {
       "id": "OSSync",
@@ -90966,8 +90976,8 @@
     {
       "id": "GXViewport",
       "category": "restored_library",
-      "functions": 3,
-      "code_bytes": 304,
+      "functions": 4,
+      "code_bytes": 340,
       "compiler_family": "GC",
       "compiler_version": "1.2.5n",
       "compiler_flags": [
@@ -90998,8 +91008,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "bc47519a54bc744bfa20943510da611f8f75e3d8fa719619653b30bffaece97e",
-      "linked_sha256": "098a1c8b644d606be40cbe7740600c82056740f960cc514cda22acb59bab408e"
+      "object_sha256": "d04df8d0349616a60c28d8acd390923242378f722e611f6af438875ac0d3fa72",
+      "linked_sha256": "3204696d32491f209f146b34357e0a5d70bb0212401deb165009bd4a5c3d3189"
     },
     {
       "id": "OSClearContext",
@@ -96673,8 +96683,8 @@
     {
       "id": "GXLoadPosMtxImm",
       "category": "restored_library",
-      "functions": 1,
-      "code_bytes": 80,
+      "functions": 2,
+      "code_bytes": 160,
       "compiler_family": "GC",
       "compiler_version": "1.2.5n",
       "compiler_flags": [
@@ -96705,10 +96715,10 @@
       ],
       "strip_unused": true,
       "discarded_functions": [
-        "WriteMTXPS4x3"
+        "WriteMTXPS3x3from3x4"
       ],
-      "object_sha256": "a2cf39f48c7df8024d9541fdc57b4651b55a13432dfa8267d29818f304cd68cc",
-      "linked_sha256": "4a5db9efbe10c32a4f6021f5b5538beb2ab2b7dd12c51d0ab16852ae8425e624"
+      "object_sha256": "b74120c440e4ebb16f72b0aba514da3b4da507de144d9eea1ebe580202f623ea",
+      "linked_sha256": "d12ee9fcfb6bc7db092462b6381c3903cadf33d72058260779459a3de5c51933"
     },
     {
       "id": "cdbobject_init",
@@ -105719,6 +105729,87 @@
       "discarded_functions": [],
       "object_sha256": "788fce6f0ef4823f6f03fae7c953ac8d74596fd2826d83f4b501aa1b4d22b301",
       "linked_sha256": "93cca801e9a0ecc7bc37c5dd71ad272fca1043e57229501b565c32603f32abdd"
+    },
+    {
+      "id": "GXLoadTexMtxImm",
+      "category": "restored_library",
+      "functions": 1,
+      "code_bytes": 180,
+      "compiler_family": "GC",
+      "compiler_version": "1.2.5n",
+      "compiler_flags": [
+        "-char",
+        "unsigned",
+        "-O4,p",
+        "-inline",
+        "auto",
+        "-sym",
+        "on",
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-fp",
+        "hard",
+        "-Cpp_exceptions",
+        "off",
+        "-enum",
+        "int",
+        "-warn",
+        "pragmas",
+        "-requireprotos",
+        "-pragma",
+        "cats off",
+        "-D__GEKKO__",
+        "-DSDK_REVISION=1",
+        "-DRELEASE"
+      ],
+      "strip_unused": true,
+      "discarded_functions": [
+        "WriteMTXPS4x2"
+      ],
+      "object_sha256": "770beb4a813373306c90dd3e5e52045536825638048d33c7a2763a2edcdb9807",
+      "linked_sha256": "5c8653e1f668bd6eaa2cf4ea870f485814469ac31376ef8f3203aeb4cefb7612"
+    },
+    {
+      "id": "GXSetProjection",
+      "category": "restored_library",
+      "functions": 2,
+      "code_bytes": 304,
+      "compiler_family": "GC",
+      "compiler_version": "1.2.5n",
+      "compiler_flags": [
+        "-char",
+        "unsigned",
+        "-O4,p",
+        "-inline",
+        "auto",
+        "-sym",
+        "on",
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-fp",
+        "hard",
+        "-Cpp_exceptions",
+        "off",
+        "-enum",
+        "int",
+        "-warn",
+        "pragmas",
+        "-requireprotos",
+        "-pragma",
+        "cats off",
+        "-D__GEKKO__",
+        "-DSDK_REVISION=1",
+        "-DRELEASE"
+      ],
+      "strip_unused": true,
+      "discarded_functions": [
+        "WriteProjPS",
+        "__GXSetProjection"
+      ],
+      "object_sha256": "18b2e738816344309e0e42dd581fa0360bdff7ea9ee360abe03f70d9a4322a95",
+      "linked_sha256": "64f3d9214d5cfbf0a9c9d08d82292546e795dc19a81ebb38e9fb32d40398545f"
     }
   ],
   "code_map": {
@@ -111053,73 +111144,6 @@
             "size": 16,
             "kind": "function",
             "name": "__DBExceptionDestination",
-            "evidence": "unknown-file"
-          }
-        ]
-      },
-      {
-        "name": "Unknown file/.text @ 8024625c",
-        "ranges": [
-          {
-            "address": "0x8024625c",
-            "size": 124,
-            "kind": "function",
-            "name": "GXLoadLightObjImm",
-            "evidence": "unknown-file"
-          }
-        ]
-      },
-      {
-        "name": "Unknown file/.text @ 80248a00",
-        "ranges": [
-          {
-            "address": "0x80248a00",
-            "size": 164,
-            "kind": "function",
-            "name": "GXSetProjection",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80248aa4",
-            "size": 140,
-            "kind": "function",
-            "name": "GXSetProjectionv",
-            "evidence": "unknown-file"
-          }
-        ]
-      },
-      {
-        "name": "Unknown file/.text @ 80248b80",
-        "ranges": [
-          {
-            "address": "0x80248b80",
-            "size": 80,
-            "kind": "function",
-            "name": "GXLoadNrmMtxImm",
-            "evidence": "unknown-file"
-          }
-        ]
-      },
-      {
-        "name": "Unknown file/.text @ 80248c04",
-        "ranges": [
-          {
-            "address": "0x80248c04",
-            "size": 180,
-            "kind": "function",
-            "name": "GXLoadTexMtxImm",
-            "evidence": "unknown-file"
-          }
-        ]
-      },
-      {
-        "name": "Unknown file/.text @ 80248de8",
-        "ranges": [
-          {
-            "address": "0x80248de8",
-            "size": 36,
-            "kind": "function",
-            "name": "GXGetViewportv",
             "evidence": "unknown-file"
           }
         ]

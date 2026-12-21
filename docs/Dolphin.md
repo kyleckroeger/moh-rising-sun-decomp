@@ -1,9 +1,9 @@
 # Dolphin SDK matching evidence
 
-The accepted SDK contribution is **179,568 code bytes in 780 functions across 114 source units and fragments**. Current combined coverage is recorded in the [verified snapshot](../progress/GR8E69.snapshot.json) and [live progress map](https://decomp.dev/lifewillbeokay/moh-rising-sun). SDK code is reported as `restored_library`, separately from reconstructed game code. The coverage includes runtime libraries, not just gameplay logic.
+The accepted SDK contribution is **180,292 code bytes in 786 functions across 116 source units and fragments**. Current combined coverage is recorded in the [verified snapshot](../progress/GR8E69.snapshot.json) and [live progress map](https://decomp.dev/lifewillbeokay/moh-rising-sun). SDK code is reported as `restored_library`, separately from reconstructed game code. The coverage includes runtime libraries, not just gameplay logic.
 
 The 22 additional [network-library fragments](Network.md), totaling 50,660 code
-bytes, are tracked separately from the 114 SDK and runtime units below.
+bytes, are tracked separately from the 116 SDK and runtime units below.
 
 ## Source and attribution
 
@@ -40,7 +40,7 @@ fragments directly from GR8E69. The VM sources use the existing SDK headers.
 | EABI | 1 | 5 | 264 |
 | EXI | 2 | 27 | 8,112 |
 | GBA | 7 | 35 | 7,160 |
-| GX | 18 | 167 | 33,588 |
+| GX | 20 | 173 | 34,312 |
 | MTX | 1 | 2 | 360 |
 | OS | 28 | 122 | 31,512 |
 | PAD | 2 | 20 | 7,184 |
@@ -149,3 +149,37 @@ The final image includes each verified compiler-produced interval exactly once a
 Run `python3 tools/reconstruct.py` and `python3 -m unittest discover -s tests -v`. The verification tests include corrupted code/data, missing BSS endpoints, wrong progress denominators, duplicate coverage, incorrect BSS object sizes, changed SDA anchors a discarded local helper changed to global binding, and incorrect private-dependency scope, binding or address. Build reports fingerprint source, headers, manifests and tool binaries.
 
 Runtime has not been tested. The verified image is an ELF-derived analysis DOL, not a replacement disc. Public progress uses the source-pinned verification snapshot described in [Progress.md](Progress.md).
+
+## Projection, matrix and light transfers
+
+Six additional GX entries restore 724 bytes with the existing GC/1.2.5n
+release profile. The [source manifest](../config/GR8E69/dolphin-source.json)
+records the pinned dolsdk2004 `GXTransform.c` and `GXLight.c` digests.
+The original game establishes the addresses and exact retained output.
+This AI-assisted adaptation follows the [position matrix fragment](research/particle-drawing.md).
+
+| Target | Function | Bytes |
+| --- | --- | ---: |
+| `0x8024625c` | `GXLoadLightObjImm` | 124 |
+| `0x80248a00` | `GXSetProjection` | 164 |
+| `0x80248aa4` | `GXSetProjectionv` | 140 |
+| `0x80248b80` | `GXLoadNrmMtxImm` | 80 |
+| `0x80248c04` | `GXLoadTexMtxImm` | 180 |
+| `0x80248de8` | `GXGetViewportv` | 36 |
+
+The C functions use the reference library's hardware-specific paired-single
+transfers. The older compiler accepts GQR0 as the numeric index 0 and
+assigns registers to the named temporaries. Two shared helpers are explicitly
+inline in [GXWriteMtx.h](../src/dolphin/gx/GXWriteMtx.h). The release fragments
+omit debug-only shadow register paths. The original projection routines
+both contain the projection upload. The unreferenced out-of-line copy
+of `__GXSetProjection` and unused helper copies are stripped by the native
+linker and earn no credit. The four-byte zero constant at `0x804528e0`
+is independently verified. The viewport fragment retains the two earlier
+Frontline-derived setters and their attribution.
+
+[Isolated PowerPC tests](../tests/test_gx_uploads.py) compare both images
+to expected FIFO writes for perspective and orthographic matrices, texture
+matrix formats, normal vectors and multiple light IDs. The viewport test
+also checks the surrounding bytes. The fixture models unquantized GQR0
+pair transfers for finite floats. It does not run a GPU or test rendering.
