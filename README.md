@@ -3,15 +3,17 @@
 [![Verified progress snapshot](https://github.com/lifewillbeokay/moh-rising-sun/actions/workflows/progress.yml/badge.svg)](https://github.com/lifewillbeokay/moh-rising-sun/actions/workflows/progress.yml)
 
 A matching decompilation of *Medal of Honor: Rising Sun* for Nintendo GameCube.
-We're reconstructing the game in C and C++, starting with `MOH3RDVD.ELF` from
-the US release (`GR8E69`, Disc 1, revision 0).
+We're reconstructing `MOH3RDVD.ELF` in C and C++. The decompilation covers
+**both discs** of the US release (`GR8E69`, revision 0) because they share
+[the same main executable](docs/initial-audit.md#disc-comparison).
 
 **[Explore progress on decomp.dev](https://decomp.dev/lifewillbeokay/moh-rising-sun)** · [Documentation](docs/README.md) · [Contributing](CONTRIBUTING.md)
 
 ## Progress
 
-The percentages are based on executable bytes in `MOH3RDVD.ELF`. The report
-tracks reconstructed game code and restored libraries separately.
+The report counts the shared executable once and tracks reconstructed game
+code and restored libraries separately. Each disc has its own set of levels
+and assets, which fall outside these percentages.
 
 - **Matched** includes whole functions that compile to the original bytes, even
   if they haven't been linked yet.
@@ -21,9 +23,9 @@ tracks reconstructed game code and restored libraries separately.
 
 The build produces an analysis image that keeps the original bytes for unfinished
 functions. We [verify it locally](docs/Progress.md#verification-boundary) byte
-for byte against a reference derived from the ELF. Gameplay remains untested.
-GitHub Actions checks the [snapshot](progress/GR8E69.snapshot.json) and
-publishes the report.
+for byte against a reference derived from the ELF. Gameplay and disc swapping
+remain untested. GitHub Actions checks the [snapshot](progress/GR8E69.snapshot.json)
+and publishes the report.
 
 ## Contributing
 
@@ -44,9 +46,10 @@ issues, and pull requests.
 ## Local setup
 
 Use Python 3.9+ on macOS (Apple silicon with Rosetta) or Linux (x86-64, including
-WSL2). Run these commands from the repository root with the path to your own
-uncompressed Disc 1 image. The importer leaves it untouched and verifies the four
-[expected executables](config/GR8E69/target.json).
+WSL2). **Only Disc 1 is needed for the build.** The importer checks the disc
+number and verifies the four [expected executables](config/GR8E69/target.json).
+Run these commands from the repository root with your own uncompressed Disc 1
+image. The importer leaves it untouched.
 
 ```sh
 python3 tools/import_disc.py "/path/to/Medal of Honor - Rising Sun (USA) (Disc 1).nkit.iso"
