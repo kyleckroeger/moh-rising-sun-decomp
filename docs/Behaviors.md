@@ -293,10 +293,17 @@ link together with their complete literal pool. Asking for `PostureType` also
 changes the capsule segment. `GetFollowTeammatePos` queries the target through
 the scene node and returns a copy with its fourth component set to one.
 
+`CBotWeapon::RateWeapon` at `0x800926e0` matches all 224 bytes and
+28 bytes of constants. It checks the stored weapon but reads ammo and
+refire rate from the argument. The ammunition graph result stays local
+until the score has been computed. [PowerPC tests](../tests/test_bot_decisions.py)
+stub the graphs, check both inputs and compare the returned score and
+the two stored values. A missing weapon returns −1 without changing either
+field.
+
 | Partial routine | Differing bytes | Outstanding work |
 | --- | ---: | --- |
 | `CGraph::GetValue` | 69 | Pair indexing and interpolation loop |
-| `RateWeapon` | 8 | Return register move and score store order |
 | `Respawn` | 404 | Matrix temporaries, failed spawn branch and path fields |
 | `FindHealth` | 8 | Scoring loop base register and field displacements |
 | `FindAmmo` | 8 | Same scoring loop |

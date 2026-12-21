@@ -1,7 +1,19 @@
 {
-  "id": "compare_string_table_lookup",
+  "id": "string_table_lookup",
   "source": "src/flexprop/StringTableLookup.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -26,11 +38,5 @@
   ],
   "externals": {},
   "discarded_functions": [],
-  "undefined_in_discarded_code": [],
-  "profile_from": "string_table_init.json",
-  "evidence": "docs/FlexProp.md",
-  "context_units": [],
-  "comparison_functions": [
-    "LookupString__15StringTableImpli"
-  ]
+  "undefined_in_discarded_code": []
 }

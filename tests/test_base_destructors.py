@@ -48,7 +48,7 @@ class BaseDestructors(unittest.TestCase):
                 self.assertEqual(r.u.mem_read(sp - 224, 224), frame)
 
     def test_lookup_zero_and_nonzero_indices(self):
-        for r in self.machines("compare_string_table_lookup"):
+        for r in self.machines("string_table_lookup"):
             self.assertEqual(r.call("LookupString__15StringTableImpli", 0, 0), 0)
             r.wr(OBJ, address("_vt.15StringTableImpl"), BASE)
             r.wr(BASE, 4, 0xbad, 0x111, 0x222, 0x333)

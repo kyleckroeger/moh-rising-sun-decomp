@@ -18,7 +18,7 @@ class StringTableImpl : public StringTable {
 public:
     StringTableData *data;
     StringTableImpl(char *);
-    virtual char *LookupString(int); // Guarded comparison in StringTableLookup.cpp.
+    virtual char *LookupString(int);
 };
 
 extern StringTable *g_pStringTable;

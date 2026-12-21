@@ -3916,7 +3916,9 @@
     "GXSetProjection.json",
     "PPCFpscr.json",
     "OSPSInit.json",
-    "PSMtx.json"
+    "PSMtx.json",
+    "string_table_lookup.json",
+    "ai_BotWeaponRating.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

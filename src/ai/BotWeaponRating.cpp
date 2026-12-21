@@ -1,5 +1,4 @@
 // AI-assisted reconstruction from GR8E69. See docs/Behaviors.md.
-#if defined(DECOMP_COMPARE)
 #include "AIBot.h"
 #include "Weapon.h"
 
@@ -11,8 +10,9 @@ float CBotWeapon::RateWeapon(CWeapon *input, float distance) {
     float distanceRating = distanceGraph.GetValue(distance);
     int loaded = input->loadedAmmo;
     unsigned int total = input->reserveAmmo + loaded;
-    ammoRating = ammoGraph.GetValue(total * (1.0f / 60.0f) * input->properties->refireRate);
-    rating = distanceRating * ammoRating * preference;
-    return rating;
+    float ammo = ammoGraph.GetValue(total * (1.0f / 60.0f) * input->properties->refireRate);
+    float score = distanceRating * ammo * preference;
+    rating = score;
+    ammoRating = ammo;
+    return score;
 }
-#endif
