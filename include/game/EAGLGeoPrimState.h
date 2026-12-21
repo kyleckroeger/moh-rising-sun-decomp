@@ -8,6 +8,7 @@
 namespace EAGL {
 enum PrimitiveType {
     PRIMITIVE_TRIANGLE_STRIP = 0x98,
+    PRIMITIVE_LINE_LIST = 0xa8,
     PRIMITIVE_POINT_LIST = 0xb8,
     PRIMITIVE_TRIANGLE_LIST = 0x90
 };

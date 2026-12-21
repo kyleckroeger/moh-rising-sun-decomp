@@ -1,0 +1,30 @@
+{
+  "id": "compare_compartment_draw_shadows",
+  "source": "src/geometry/compartment_draw_shadows.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80071e24",
+      "size": 12
+    }
+  ],
+  "functions": [
+    {
+      "name": "DrawShadows__12CCompartmentR12CDrawContext",
+      "address": "0x80071e24",
+      "size": 12,
+      "binding": 1
+    }
+  ],
+  "externals": {},
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "comparison_functions": [
+    "DrawShadows__12CCompartmentR12CDrawContext"
+  ],
+  "context_units": [],
+  "evidence": "docs/Geometry.md",
+  "profile_from": "compartment_deinit.json"
+}

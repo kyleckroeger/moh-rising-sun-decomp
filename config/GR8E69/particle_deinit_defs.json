@@ -1,0 +1,46 @@
+{
+  "id": "particle_deinit_defs",
+  "source": "src/particles/particle_deinit_defs.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80066970",
+      "size": 224
+    }
+  ],
+  "functions": [
+    {
+      "name": "DeInitDefs__10CPSManager",
+      "address": "0x80066970",
+      "size": 224,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "DeInit__18MeshParticleSystem": "0x80064508",
+    "g_particleDefs": "0x802fb1e0",
+    "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base": "0x8027a1dc",
+    "_M_erase__Q24_STLt8_Rb_tree5ZUiZQ24_STLt4pair2ZCUiZP12CParticleDefZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCUiZP12CParticleDefZQ24_STLt4less1ZUiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCUiZP12CParticleDefPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCUiZP12CParticleDef": "0x8027a234"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "particlesystemmanager.cpp",
+  "original_file_index": 448
+}

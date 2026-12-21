@@ -2,6 +2,7 @@
 // reference. Part of the original staticobjfactory.cpp. CAnyStaticMesh's symbol names it;
 // its layout, the definition record and the member names are inferred from their accesses.
 #include "SceneObjects.h"
+#include "AnyStaticMesh.h"
 #include <stdlib.h>
 
 void DebugMsg(const char *, ...);
@@ -19,19 +20,11 @@ class CStaticMesh {
     unsigned char unknown00[0x18];
     virtual ~CStaticMesh(); // Table pointer at +0x18.
 };
-// A mesh slot whose type word is negative when empty.
-class CAnyStaticMesh {
-  public:
-    int type;
-    unsigned char storage[40];
-    CStaticMesh *ptr();
-    CAnyStaticMesh() { type = -1; }
-    ~CAnyStaticMesh() {
-        if (ptr())
-            ptr()->~CStaticMesh();
-        type = -1;
-    }
-};
+inline CAnyStaticMesh::~CAnyStaticMesh() {
+    if (ptr())
+        ptr()->~CStaticMesh();
+    type = -1;
+}
 // A 112-byte sorted template record; only the fields below are established.
 class StaticObjectDefinition {
   public:

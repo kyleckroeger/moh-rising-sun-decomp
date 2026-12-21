@@ -88,7 +88,7 @@ class FEGameInterface {
     virtual unsigned long GetJoyPadMask(unsigned char);
     virtual void GetMouseInfo(FEMouseInfo &);
     virtual int DoesPointTouchObject(float, float, FEObject *);
-    virtual void SetCellData(FECodeListBox *, unsigned long, unsigned long);
+    virtual int SetCellData(FECodeListBox *, unsigned long, unsigned long);
     virtual void OutputWarning(const char *, FEng_WarningLevel);
     virtual void DebugMessageQueued(unsigned long, FEObject *, FEPackage *, FEObject *, unsigned long);
     virtual void DebugMessageProcessed(unsigned long, FEObject *, FEObject *, FEPackage *, unsigned long);

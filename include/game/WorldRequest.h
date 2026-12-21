@@ -17,11 +17,11 @@ struct CWorldObject::SRequest {
     int state;       // +0x04
     int file;        // +0x08
     int operation;   // +0x0c
-    int field_10;
+    int reuseBlock;  // +0x10, reuse a pending compartment block.
     int cancelled;   // +0x14
     void **block;    // +0x18
     char *cursor;    // +0x1c
-    int field_20;
+    char *afterCpt;  // +0x20, saved cursor before loading the RTC.
     int position;    // +0x24
     CCompartment *compartment; // +0x28
     WorldChunkHeader *cpt; // +0x2c
@@ -72,7 +72,29 @@ struct CompartmentFactory {
 };
 extern CompartmentFactory g_cmpFactory;
 
+static inline WorldCompartments::iterator FindCompartment(WorldCompartments::iterator first,
+                                                         WorldCompartments::iterator last,
+                                                         CCompartment *const &value) {
+    WorldCompartments::iterator pos = first;
+    for (; pos != last; ++pos) {
+        if (*pos == value)
+            break;
+    }
+    return pos;
+}
+
+static inline char *ArchiveBuffer(const CRtcFile &file) {
+    if (file.dearchived && file.needsDearchive)
+        return (char *)file.archive;
+    return 0;
+}
+
+void ReadChunkCallbackCPT(int, int, void *);
+void ReadChunkCallbackRTC(int, int, void *);
+void ReadChunkCallbackCDB(int, int, void *);
+
 extern "C" {
+int FILESYS_open(const char *, int, int, void *);
 int FILESYS_completeop(int);
 void FILESYS_callbackop(int, void (*)(int, int, void *));
 int FILESYS_read(int, int, void *, int, int, void *);

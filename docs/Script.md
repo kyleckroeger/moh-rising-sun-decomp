@@ -282,8 +282,10 @@ removes each handler and recycles each list node. It does not clear the thread's
 list pointer or restore the associated registration's flags; these differences
 from `NEXTSTATE` are preserved.
 
-The queue has 1,024 records with a verified 36-byte stride. Head and tail use the
-same wrap rule at 1,024; one slot is reserved to distinguish a full ring. The
+The two adjacent routines in `bsmessage.cpp` share a private queue at
+`0x8031d164`. The native object reproduces all 36,864 bytes of BSS and both
+function bodies together. The queue has 1,024 records with a verified 36-byte
+stride. Head and tail wrap at 1,024. One slot distinguishes a full ring. The
 record holds sender and target script pointers at `+0`/`+4`, receiver and thread
 pointers at `+8`/`+0x0c`, native object and context at `+0x10`/`+0x14`, a copied
 receiver identity word at `+0x18`, a message pointer at `+0x1c`, and state ID at
@@ -2406,3 +2408,51 @@ the second ends immediately before the next wrapper's constant.
 
 `tests/test_object_set.py` checks the original and compiled bodies with
 stubbed scene, trigger, weapon and targeting calls.
+
+## Object information query
+
+The 6,228-byte helper at `0x80103960` takes a numeric selector, a target
+slot, a float argument and a receiver. It writes the caller's output slots
+selectively. The two script wrappers provide the defaults. The guarded
+[source](../src/script/object_query.cpp) follows the dispatch and calls in
+GR8E69, including the second scene-node resolution in selector 10.
+
+| Selectors | Observed operation |
+| --- | --- |
+| 1–3 | Return the first player's script, current script or AI target script. |
+| 10–13, 73 | Measure XY or XYZ distance. 12, 13 and 73 return squared values. 73 resolves the first player. |
+| 14–18, 20–21 | Compute pan, tilt or height using the target, a targeting guess, the script move point at +0xa4 or the current locomotion objective. |
+| 23–30 | Query obstruction, last-seen distance, sight, field of view and reachability. 29 and 30 treat the target slot directly as a scene-node pointer. |
+| 35, 38 | Normalize displacement in three dimensions before projecting onto the target's forward or right axis in XY. |
+| 44–45 | Read the first player's current script health or trigger hit points. |
+| 60–72 | Test player identity and team, read trigger fields or return the scene node. The live AI and trigger fallbacks vary by selector. |
+| 80 | Read the static object's velocity magnitude. |
+
+Selector 37 needs special care. `GetScriptPosition` fills the vector at
+stack offset `+0x18`, but the subtraction reads a different local at
+`+0x48`. Only its fourth component has been initialized. The result depends
+on previous stack contents. Reading those uninitialized coordinates in C++
+has undefined behavior. The comparison keeps this discrepancy visible.
+[The isolated tests](../tests/test_object_query.py) run that path on fresh
+zeroed stacks and check its call sequence. They cannot establish a portable
+result for this selector. Selectors 4, 36, 50 and 51 leave the outputs alone.
+
+The native comparison emits 6,196 bytes with 96.98% objdiff similarity.
+Dispatch branches and later instruction positions differ. The property
+names share storage with neighboring built-ins, including the object setter.
+Run `python3 tools/comparisons.py` to reproduce this measurement. The
+verified image still uses the original helper.
+
+## Movement between objects
+
+`BIFunc_MoveFromObjToObj` at `0x80112aa0` uses the first argument to choose
+the moving static object. The origin comes from player zero. The second
+argument supplies a destination trigger and the third supplies the event.
+The original calls the distance method and discards its result, then passes
+an XY displacement and independent signed rates to `TranslateFromScript`.
+A zero component gets a positive rate. A shared zero for comparisons and
+both Z components preserves the original constant pool and addressing.
+
+The six-argument `PlaySoundFromTriggerOrObject` at `0x80107090` simply
+returns -1 on this target. Other overloads have separate implementations.
+[Isolated tests](../tests/test_gameplay_setup.py) cover both handlers.

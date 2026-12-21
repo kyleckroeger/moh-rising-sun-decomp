@@ -1,5 +1,4 @@
-// AI-assisted partial reconstruction from GR8E69. See docs/Behaviors.md.
-#if defined(DECOMP_COMPARE)
+// AI-assisted reconstruction from GR8E69. See docs/Behaviors.md.
 #include "AIBot.h"
 #include "BotArea.h"
 #include "ScriptTimers.h"
@@ -63,20 +62,21 @@ void CBotObject::PathUpdate() {
         lastObjectiveDistance = 999999.0f;
     }
 
-    CAIAreaPathFinding &path = aiObject->areaPathFinding;
-    if (path.walkPending) {
+    CAIObject *actor = aiObject;
+    CAIAreaPathFinding &path = actor->areaPathFinding;
+    if (actor->areaPathFinding.walkPending) {
         JumpData *link = path.pendingJump;
-        if (path.walkPending == 1) {
+        if (actor->areaPathFinding.walkPending == 1) {
             aiObject->locomotion.objectivePosition = link->StartPoint();
             if (!(aiObject->position.DistanceSquaredXY(link->StartPoint()) > 0.25f)) {
-                path.walkPending = JumpTimer;
+                actor->areaPathFinding.walkPending = JumpTimer;
                 aiObject->locomotion.objectivePosition = link->JumpPoint();
                 Jump();
             }
-        } else if (path.walkPending < 0) {
+        } else if (actor->areaPathFinding.walkPending < 0) {
             if (!(aiObject->position.DistanceSquaredXY(link->JumpPoint()) > 0.25f))
-                path.walkPending = 0;
-            else if (++path.walkPending == 0)
+                actor->areaPathFinding.walkPending = 0;
+            else if (++actor->areaPathFinding.walkPending == 0)
                 ChangeState(BotStateGoto, "Jump failed!");
         }
     }
@@ -95,4 +95,3 @@ void CBotObject::PathUpdate() {
     if (recoveryCountdown)
         --recoveryCountdown;
 }
-#endif

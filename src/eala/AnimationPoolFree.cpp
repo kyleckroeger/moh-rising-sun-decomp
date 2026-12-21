@@ -2,12 +2,12 @@
 #include "profile.h"
 #include "AnimationPool.h"
 
-#if defined(DECOMP_COMPARE)
 void FreeAnimationBlock(AnimationPool *pool, void *ptr) {
     if (!AnimationPoolContains(pool, ptr))
         return;
 
-    AnimationBlock *block = (AnimationBlock *)((char *)ptr - 16);
+    AnimationBlock *block = (AnimationBlock *)ptr;
+    --block;
     block->SetFree();
     AnimationBlock *cursor = block;
     while ((char *)cursor > pool->start) {
@@ -49,4 +49,3 @@ void FreeAnimationBlock(AnimationPool *pool, void *ptr) {
         block->SetFooter();
     }
 }
-#endif

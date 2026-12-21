@@ -1,0 +1,39 @@
+{
+  "id": "sn_write",
+  "source": "src/sn/sn_write.c",
+  "category": "restored_library",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80272e28",
+      "size": 80
+    }
+  ],
+  "functions": [
+    {
+      "name": "_write",
+      "address": "0x80272e28",
+      "size": 80,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "PCwrite": "0x801af3f8",
+    "__sn_serialp": "0x80272dcc"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

@@ -165,3 +165,25 @@ public export both passed.
 The denominator is 2,492,032 executable bytes. The 536 exact but unlinked bytes
 predate this batch. All new exact code is in the reconstructed game category.
 See the [progress workflow](../Progress.md) for reproduction commands.
+
+## Audio buffer ownership
+
+Three definitions now account for 686,080 bytes of uninitialized storage.
+The original symbol names, bindings and sizes distinguish the global stream
+buffer from the two private buffers belonging to `sound.cpp` (file record
+1378). The arrays describe storage in bytes. They do not establish a
+particular sample format.
+
+| Symbol | Start | Bytes | Source |
+| --- | --- | ---: | --- |
+| `gSndStreamBuf` | `0x803393d0` | 163,840 | [SoundStartup.cpp](../../src/sound/SoundStartup.cpp) |
+| `g_OneShotStreamBuf` | `0x803613d0` | 51,200 | [OneShotLoad.cpp](../../src/sound/OneShotLoad.cpp) |
+| `g_OneShotMem` | `0x8036dbd0` | 471,040 | [OneShotMemory.cpp](../../src/sound/OneShotMemory.cpp) |
+
+The first two lengths reach the native stream calls through `sizeof`.
+`OneShotMalloc` returns addresses relative to the third. Each unit must
+emit a complete NOBITS section with the original object record. The
+separate guarded poller still resolves the private stream buffer through
+its file-scoped external mapping. A standalone link will need to reunite
+these fragments or provide an equivalent private binding. No executable
+credit derives from the arrays.

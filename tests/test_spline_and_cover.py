@@ -228,4 +228,4 @@ class SplineAndCover(unittest.TestCase):
             self.assertEqual(r.trace, [('move', 2), ('path', (12, 8, 0))])
             return r.trace
 
-        self.check('ai_BotInit', execute)
+        self.check('ai_BotStrafeEnemy', execute)

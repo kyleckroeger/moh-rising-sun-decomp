@@ -1,0 +1,84 @@
+{
+  "compiler_family": "GC",
+  "compiler_version": "1.2.5n",
+  "compiler_flags": [
+    "-char",
+    "unsigned",
+    "-O4,p",
+    "-inline",
+    "auto",
+    "-sym",
+    "on",
+    "-nodefaults",
+    "-proc",
+    "gekko",
+    "-fp",
+    "hard",
+    "-Cpp_exceptions",
+    "off",
+    "-enum",
+    "int",
+    "-warn",
+    "pragmas",
+    "-requireprotos",
+    "-pragma",
+    "cats off",
+    "-D__GEKKO__",
+    "-DSDK_REVISION=1",
+    "-DRELEASE"
+  ],
+  "include_dirs": [
+    "include/dolphin-sdk",
+    "include/dolphin-sdk/libc"
+  ],
+  "id": "GXSetProjection",
+  "source": "src/dolphin/gx/GXSetProjection.c",
+  "original_file": "GXTransform.c",
+  "category": "restored_library",
+  "strip_unused": true,
+  "upstream": {
+    "repository": "https://github.com/doldecomp/dolsdk2004",
+    "commit": "2328b4164b1a98422a2255d83ce9a5a7548990cc",
+    "path": "src/gx/GXTransform.c"
+  },
+  "functions": [
+    {
+      "name": "GXSetProjection",
+      "address": "0x80248a00",
+      "size": 164,
+      "binding": 1
+    },
+    {
+      "name": "GXSetProjectionv",
+      "address": "0x80248aa4",
+      "size": 140,
+      "binding": 1
+    }
+  ],
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80248a00",
+      "size": 304,
+      "type": 1
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x804528e0",
+      "size": 4,
+      "type": 1
+    }
+  ],
+  "externals": {
+    "__GXData": "0x804527b0"
+  },
+  "undefined_in_discarded_code": [],
+  "discarded_functions": [
+    "WriteProjPS",
+    "__GXSetProjection"
+  ],
+  "sda_externals": [
+    "__GXData"
+  ],
+  "original_file_index": 3904
+}

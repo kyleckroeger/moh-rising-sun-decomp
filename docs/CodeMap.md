@@ -89,3 +89,40 @@ denominator. The tests include missing file markers, conflicting ownership,
 out-of-order marker intervals, shared entry points, repeated file names, corrupted
 coverage and source/map overlaps. Original-dependent tests and a full source
 rebuild remain part of local verification; public CI validates the captured map.
+
+## Boundaries without a complete function inventory
+
+[Local checks](../tests/test_executable_boundaries.py) compare the pinned
+`MOH3RDVD.ELF`, `MOH3RDC.ELF` and `STUBRDVD.ELF`. The first is the target.
+The others supply independent address and layout evidence. None of these
+observations changes the executable denominator or awards source credit.
+
+- In all three programs, `__init_vm` and `__premain` are global, unsized,
+  untyped labels on the same return instruction just before the 36-byte
+  `__init_hardware`. The two game programs put that return at
+  `0x80035664`, the stub at `0x80500364`. An isolated ProDG 3.8.1 C and
+  C++ experiment with an empty definition in `.init` and a compiler
+  alias produced one matching four-byte body. The definition becomes a
+  sized function in the new ELF. The original does not identify a primary
+  name or a source prototype.
+- The 12,096-byte window at `0x801ad06c` contains 66 labels. Cutting it at
+  every label would miss interior targets. For instance eight direct calls
+  target `0x801ad070`, four bytes into that window. There is a zero word
+  between the preceding return and this 16-byte-aligned entry. The other
+  game program has the same four-byte gap, while the stub has eight bytes.
+  All three have eight zero bytes between a return and the aligned
+  `snFileserver` label. The target's 12 zero bytes are candidates for
+  alignment, pending independent evidence of their origin.
+- The two unsized skinning entries in the game executables move by
+  `0x5320`. Comparing the 216-byte window at `0x801eb800` finds a
+  one-byte difference. The 684 bytes at `0x801eb9ec` are identical.
+  Both windows end in a return. Identical code across binaries still
+  needs source and complete output verification.
+- In each of the three executables the 18 entries in each register helper
+  family advance by four bytes and shrink by four bytes per entry. The
+  addresses and sizes all give the same end within each family. Any future
+  verifier support must preserve those aliases and count each distinct
+  interval once.
+
+Run the checks locally with
+`python3 -m unittest discover -s tests -p test_executable_boundaries.py -v`.

@@ -13,7 +13,7 @@ The SDK fragment enters the verified image. The three game functions in the tabl
 
 ## SDK upload
 
-[GXTransform.c in dolsdk2004](https://github.com/doldecomp/dolsdk2004/blob/2328b4164b1a98422a2255d83ce9a5a7548990cc/src/gx/GXTransform.c#L138) supplies both the C routine and its original hardware-specific paired-single helper. The adaptation uses the SDK's six symbolic float temporaries. The older compiler takes GQR0 as the numeric index 0 in the helper. The compiler chooses the register assignments, inlines the paired loads and stores into the C FIFO write sequence and emits an unused private helper that the native linker strips. No register fixing or instruction patching is used. The verified build uses the standard GC/1.2.5n profile. See the [SDK notice](../../src/dolphin/NOTICE) and [file provenance](../../config/GR8E69/dolphin-source.json). The original compiler version and debug configuration remain unverified.
+[GXTransform.c in dolsdk2004](https://github.com/doldecomp/dolsdk2004/blob/2328b4164b1a98422a2255d83ce9a5a7548990cc/src/gx/GXTransform.c#L138) supplies both the C routine and its original hardware-specific paired-single helper. The adaptation uses the SDK's six symbolic float temporaries. The older compiler takes GQR0 as the numeric index 0 in the helper. The compiler chooses the register assignments and inlines the paired loads and stores into the C FIFO write sequence. The [later GX restoration](../Dolphin.md#projection-matrix-and-light-transfers) shares the position and texture upload helper as an explicit inline, eliminating its unused private copy. No register fixing or instruction patching is used. The verified build uses the standard GC/1.2.5n profile. See the [SDK notice](../../src/dolphin/NOTICE) and [file provenance](../../config/GR8E69/dolphin-source.json). The original compiler version and debug configuration remain unverified.
 
 ## Game functions
 
@@ -25,14 +25,16 @@ The renderer reads the same center and stores squared camera distance at +0x148.
 
 ## Pool, timing and visibility
 
-`InitClass` at 0x8005e89c produces 344 matching bytes in `compare_particle_bounds`.
+`InitClass` at 0x8005e89c links its 344 bytes in `particle_init_class`.
 It stores the screen and scene, sets the ready flag, halves the screen dimensions,
 builds 128 free links and initializes the textured drawing helper. Its literals
 end at 0x80299c3c, inside an eight-byte alignment boundary. Stopping the pool
-there would add padding over the first bounds literal. The combined comparison
-reproduces all 72 bytes at 0x80299c10, including the allocation label. Until the
-pool can be linked intact, class setup remains exact and unlinked.
-`DeActivate` and `Terminate` form linked context in the middle of that comparison.
+there would add padding over the first bounds literal. The allocation label, alignment and
+conversion constant occupy 40 bytes at 0x80299c10. The half-scale float
+has its own four-byte section at 0x80299c38. All 28 following bytes belong
+to the independent bounds comparison. The two native builds reproduce the
+full 72 bytes without overlap. The pool fixture checks all 128 links.
+`DeActivate` and `Terminate` form linked context at the start of that comparison.
 The verified code counts both once. `Create` and `BeginUpdate` are separate exact
 ranges. The latter shares its literal pool with `Draw`. See [ParticleRecipes.md](../ParticleRecipes.md).
 

@@ -1,0 +1,45 @@
+{
+  "id": "ai_MovementDtors",
+  "source": "src/ai/MovementDtors.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x802863f4",
+      "size": 104
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._12CAITargeting",
+      "address": "0x802863f4",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "_._13CAILocomotion",
+      "address": "0x80286428",
+      "size": 52,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.9CAIModule": "0x802e7988",
+    "__builtin_delete": "0x801a8990"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

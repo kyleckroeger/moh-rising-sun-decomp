@@ -77,6 +77,13 @@ def release(r, case):
     return snapshots
 
 
+def equal_power(r, angles):
+    r.at("SNDI_sin__Ff", lambda: r.fw(1, math.sin(r.fr(1))))
+    r.at("SNDI_cos__Ff", lambda: r.fw(1, math.cos(r.fr(1))))
+    r.call("SNDI_equalpower__FP11SNDGAINPAIRiii", BUF, *angles)
+    return memory(r, BUF, 8)
+
+
 def speakers(r, layout):
     gs = addr("sndgs")
     n = len(layout)
@@ -218,6 +225,10 @@ class AudioRuntime(unittest.TestCase):
 
     def test_voice_release(self):
         self.paired(ppc.BASE / "compare_sound_salloc_free", release, range(4))
+
+    def test_equal_power(self):
+        self.paired(EXACT / "sound_equalpower", equal_power,
+                    [(16384, -16383, 0), (8192, 0, 0), (8192, 0, 8192), (32768, 49152, 36000)])
 
     def test_speaker_tables(self):
         self.paired(ppc.BASE / "compare_sound_satospkr_table", speakers,

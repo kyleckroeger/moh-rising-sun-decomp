@@ -1,0 +1,43 @@
+{
+  "id": "animation_pool_free",
+  "source": "src/eala/AnimationPoolFree.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8007f530",
+      "size": 512
+    }
+  ],
+  "functions": [
+    {
+      "name": "Free__Q256_GLOBAL_.N.source_Character_AnimationAllocator.cppQFaaaa4PoolPv",
+      "address": "0x8007f530",
+      "size": 512,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "Contains__CQ256_GLOBAL_.N.source_Character_AnimationAllocator.cppQFaaaa4PoolPv": "0x8007f504"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AnimationAllocator.cpp",
+  "original_file_index": 569,
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ]
+}

@@ -1,7 +1,7 @@
 # Network-library reconstruction evidence
 
-The 22 library fragments restore **49,692 code bytes in 121 functions**, plus
-**3,394 initialized data bytes** and **19,062 BSS bytes**. Only the manifest-listed
+The 22 library fragments restore **50,660 code bytes in 122 functions**, plus
+**3,394 initialized data bytes** and **19,068 BSS bytes**. Only the manifest-listed
 retained functions are verified. This is a compatible subset of public library
 reconstructions, not a recovered complete network stack or an identification
 of the game's exact SDK release. Integration used AI assistance.
@@ -47,7 +47,7 @@ is asserted. See [NETWORK_NOTICE](../src/dolphin/NETWORK_NOTICE).
 | `TCPTimer` | `0x8024e888` | 3 retransmission timer operations | 844 | None |
 | `PPP` | `0x8025133c` | 14 negotiation/control operations | 6,568 | 528 initialized bytes |
 | `IPEtherReset` | `0x8024d684` | 1 interface reset callback | 136 | None |
-| `ETHPackets` | `0x80274f04` | 9 DMA, interrupt, transmit and reset operations | 5,092 | 32 initialized bytes and 3,188 BSS bytes |
+| `ETHPackets` | `0x80274b3c` | 10 receive, DMA, interrupt, transmit and reset operations | 6,060 | 32 initialized bytes and 3,194 BSS bytes |
 
 Every allocated generated section is placed from original named storage,
 instruction references or unique complete-data evidence and checked in full.
@@ -250,8 +250,8 @@ minimum frame length there, and splits the transfer between aligned DMA
 and the immediate tail. The later timing and deferred-update wrappers are
 absent. The hardware statistics, reset alarm, both aligned receive buffers
 and five consecutive transmit/priority variables account for all emitted
-BSS. The manifest resolves receive state and the descriptor loop through
-file-local externals. The emitted interrupt dispatch table matches all
+BSS. The manifest resolves the shared receive state through file-local
+externals. The emitted interrupt dispatch table matches all
 eight original destinations.
 
 `IPEtherReset` adapts the pinned SocketLibrary `src/ip/IPEther.c`.
@@ -272,3 +272,24 @@ the observed portion of this older layout.
 reset phases, aligned transfer lengths and decoded DHCP fields with
 synthetic memory and stubbed callees. Hardware and live network operation
 remain untested.
+
+## Ethernet receive descriptor loop
+
+The AI-assisted `recvsub1` extension verifies for 968 bytes at `0x80274b3c`.
+It uses the same pinned bfbb reference and signed-character profile as
+the nine neighboring functions. The original uses a single descriptor
+loop. It advances the read page on rejection, polls the current write page
+and unlocks EXI after acknowledging an empty ring. A successful receive
+hands off to the DMA reader. There is no second poll after acknowledgement.
+
+The raw descriptor shares its second byte between the high four bits of
+the next page and the low four bits of the length. The inline decoder
+returns an expanded record through a six-byte function-local temporary.
+The volatile qualifier models the observed reload before copying the
+entire record, including its last byte. The original `tmpd2$89` at
+`0x80452554` and the five preceding objects verify as a 26-byte small BSS
+region. The ten functions and original 32-byte dispatch table also verify.
+
+[Callback fixtures](../tests/test_network_callbacks.py) exercise protocol
+selection, a declined receive buffer, the exact ring boundary and a
+wrapped transfer. All EXI operations use stubs and synthetic descriptors.

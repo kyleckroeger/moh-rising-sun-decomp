@@ -1,0 +1,85 @@
+{
+  "id": "startup_draw_context",
+  "source": "src/startup/startup_draw_context.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/stlport-runtime",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8012f480",
+      "size": 316
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a7888",
+      "size": 8
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295a9c",
+      "size": 4
+    },
+    {
+      "name": ".rodata.matrix",
+      "address": "0x802a7838",
+      "size": 36,
+      "target_name": ".rodata",
+      "shared_from": "draw_context_shutdown"
+    }
+  ],
+  "functions": [
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x8012f480",
+      "size": 272,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.Init__19GlobalColorModifierv",
+      "address": "0x8012f590",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "_19GlobalColorModifier.offset": "0x8032d0b0",
+    "sVertColors": "0x8032d0c0",
+    "rm_SingleDrawGouraud": "0x803ff0e8",
+    "sGeoPrim": "0x8032d0c8",
+    "_19GlobalColorModifier.defaultScale": "0x8032d080",
+    "_19GlobalColorModifier.defaultOffset": "0x8032d090",
+    "_19GlobalColorModifier.scale": "0x8032d0a0",
+    "GetRegisteredVar__Q24EAGL13DynamicLoaderPCcRb": "0x801eb08c",
+    "sGeoPrimState": "0x8032d0f8",
+    "__Q24EAGL12GeoPrimState": "0x801df114",
+    "sDrawArray": "0x8032d134",
+    "__Q24EAGL9DrawArray": "0x801e7d48"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "draw_context.cpp",
+  "original_file_index": 1271,
+  "local_externals": [
+    "sVertColors",
+    "sGeoPrim",
+    "_19GlobalColorModifier.defaultScale",
+    "_19GlobalColorModifier.defaultOffset",
+    "sGeoPrimState",
+    "sDrawArray"
+  ]
+}

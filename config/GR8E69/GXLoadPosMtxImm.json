@@ -47,20 +47,27 @@
       "address": "0x80248b30",
       "size": 80,
       "binding": 1
+    },
+    {
+      "name": "GXLoadNrmMtxImm",
+      "address": "0x80248b80",
+      "size": 80,
+      "binding": 1
     }
   ],
   "sections": [
     {
       "name": ".text",
       "address": "0x80248b30",
-      "size": 80,
+      "size": 160,
       "type": 1
     }
   ],
   "externals": {},
   "undefined_in_discarded_code": [],
   "discarded_functions": [
-    "WriteMTXPS4x3"
+    "WriteMTXPS3x3from3x4"
   ],
-  "sda_externals": []
+  "sda_externals": [],
+  "original_file_index": 3904
 }

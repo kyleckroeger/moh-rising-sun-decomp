@@ -6,6 +6,10 @@ an artifact named `GR8E69_report`, as required by the
 [decomp.dev integration guide](https://decomp.wiki/tools/decomp-dev).
 There is no decomp.dev-specific repository metadata file.
 
+For local compiler experiments on partials, see the
+[matching lab](MatchingLab.md). Its diagnostics are separate from the
+progress report.
+
 ## Native SN destructor sections
 
 For an implicitly generated virtual destructor, ProDG can emit the entire

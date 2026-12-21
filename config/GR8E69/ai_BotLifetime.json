@@ -1,0 +1,58 @@
+{
+  "id": "ai_BotLifetime",
+  "source": "src/ai/BotLifetime.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80099c1c",
+      "size": 536
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029de84",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__10CBotObject",
+      "address": "0x80099c1c",
+      "size": 424,
+      "binding": 1
+    },
+    {
+      "name": "_._10CBotObject",
+      "address": "0x80099dc4",
+      "size": 112,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__14CSoldierObject": "0x800bb304",
+    "_vt.10CBotObject.Q34EALA9Character19ChoreographerClient": "0x802e4058",
+    "_vt.10CBotObject.11IGameObject": "0x802e4038",
+    "_vt.10CBotObject": "0x802e40d0",
+    "__15CAnimatedVolume": "0x8013e24c",
+    "__6CGraph": "0x8009242c",
+    "__13CBotCharacter": "0x800927e8",
+    "__11CSplinePath": "0x80281610",
+    "_._15CAnimatedVolume": "0x8013e290",
+    "_._14CSoldierObject": "0x800bc494"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

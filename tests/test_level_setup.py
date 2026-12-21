@@ -76,15 +76,15 @@ def registration(r, mode):
     return r.rd(addr('_11CStaticMesh.m_shapesRegistered')), r.rd(addr('_11CStaticMesh.m_pSingleFrameTextures')), r.trace
 
 
-def find_variable(r, name):
+def find_variable(r, name, method, count):
     r.string_stubs()
-    r.wr(TABLE, MODEL, 2)
+    r.wr(TABLE, MODEL, count)
     r.cstring(NAMES, 'PREFIX')
     r.cstring(NAMES + 20, 'MOHMatrix')
     r.wr(MODEL, NAMES)
     r.wr(MODEL + 16, NAMES + 20)
     r.cstring(NAMES + 40, name)
-    r.call('find_first__CQ34EAGL5Model13VariableTablePCc', RESULT, TABLE, NAMES + 40)
+    r.call(method + '__CQ34EAGL5Model13VariableTablePCc', RESULT, TABLE, NAMES + 40)
     return r.rd(RESULT)
 
 
@@ -152,8 +152,13 @@ class LevelSetup(unittest.TestCase):
             self.assertEqual([e[0] for e in events].count('register'), int(mode == 'new'))
 
     def test_variable_prefix(self):
-        for name, offset in [('PRE', 0), ('MOHM', 16), ('missing', 32)]:
-            self.assertEqual(self.check('eagl_model_variables', find_variable, name), MODEL + offset)
+        for count, name, first, end in [(2, 'PRE', 0, 16), (2, 'MOHM', 16, 32),
+                                        (2, 'missing', 32, 32), (2, '', 0, 32), (0, 'PRE', 0, 0)]:
+            with self.subTest(name=name, count=count):
+                self.assertEqual(self.check('eagl_model_variables', find_variable, name, 'find_first', count),
+                                 MODEL + first)
+                self.assertEqual(self.check('eagl_model_variable_end', find_variable, name, 'find_end', count),
+                                 MODEL + end)
 
     def test_print_dispatch(self):
         for mode in ('quiet', 'callback', 'stdout'):

@@ -1,0 +1,42 @@
+{
+  "id": "ai_SplineModuleCtor",
+  "source": "src/ai/SplineModuleCtor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800e0a20",
+      "size": 108
+    }
+  ],
+  "functions": [
+    {
+      "name": "__19CAISplinePathModuleP10CAIPhysicsP18CAIAreaPathFindingP13CAILocomotionP8BSObject",
+      "address": "0x800e0a20",
+      "size": 108,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.19CAISplinePathModule": "0x802e7b98",
+    "__22CAISplinePathTraversal": "0x800e0018",
+    "RegisterWalkType__13CAILocomotionP19IAILocomotionMethod": "0x800ef280"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AISplinePath.cpp",
+  "original_file_index": 992
+}

@@ -154,8 +154,13 @@ These functions are now reconstructed in the [save-popup follow-up](save-popups.
 The new message tests also provide a base for combining real popup and card
 helpers in more integrated tests.
 
-A `GenerateScratchpadCRC` draft was explored but is not registered in this
-batch. It shares the allocation-label pool with `ScratchpadDataOkay`, and two
-independent partial comparisons cannot claim the same native storage. Its
-remaining instruction-scheduling differences prevented exact promotion in the
-bounded matching pass. No duplicate storage or code credit is claimed.
+## Scratchpad writer follow-up
+
+The [GenerateScratchpadCRC comparison](../../src/save/mc_generate_crc.cpp)
+at `0x801a3028` now uses the shared read-only pool check with
+`compare_mc_verify_crc`. Both compile and independently verify the entire
+24-byte label at `0x802b6688`. The 252-byte writer still differs in
+scheduling around the two trailer stores. It writes the CRC followed by
+the current profile version. [Isolated tests](../../tests/test_runtime_completion.py)
+exercise zero-length, aligned and unaligned data, including a guard word
+after the trailer and the allocation and release calls.

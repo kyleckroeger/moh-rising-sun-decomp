@@ -35,6 +35,7 @@ static inline int FloatToInt(float f) { return (int)f; }
 class AnimTypeId {
   public:
     enum Type {
+        ANIM_RAWPOSE = 0,
         ANIM_COMPOUND = 15,
         ANIM_DELTAF3 = 20,
         ANIM_DELTAF1 = 21,
@@ -93,7 +94,11 @@ struct State;
 // Original symbols: _vt.Q28EAGLAnim11FnAnimSuper (24 bytes: one virtual), _._Q28EAGLAnim11FnAnimSuper.
 struct FnAnimSuper {
     FnAnimSuper() {}
+#ifdef FN_ANIM_SUPER_DESTRUCTOR_IMPLEMENTATION
+    virtual ~FnAnimSuper();
+#else
     virtual ~FnAnimSuper() {}
+#endif
 };
 
 // Virtual order verified from the FnDeltaF1 vtable. Default bodies are
@@ -189,6 +194,9 @@ class MemoryPoolManager {
 
   protected:
     static MemoryPoolManager *gMemoryManager;
+    static MemoryPoolManager *gDefaultMemoryManager;
+    friend class Initializer;
+    static void *operator new(unsigned int n) { return EAGLInternal::EAGLMalloc(n, 0); }
     static char *gMemoryPool;
     static char *gMemoryPoolFree;
     static unsigned int gMemoryPoolSize;

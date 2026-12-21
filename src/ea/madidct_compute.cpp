@@ -3,8 +3,8 @@
 extern "C" void idctcompute(int *, int);
 extern "C" void IdctColumn(const int *, int *); // File-local in the original, defined outside this fragment.
 extern "C" void IdctRow(const int *, int *);
-extern int idctinput[];
-extern int work[];
+int idctinput[64];
+static int work[64];
 
 extern "C" void idctcompute(int *out, int stride) {
     IdctColumn(idctinput, work);

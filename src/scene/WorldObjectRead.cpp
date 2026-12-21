@@ -24,12 +24,6 @@ void ReadChunkCallbackCPT(int, int status, void *data) {
     }
 }
 
-static inline char *ArchiveBuffer(const CRtcFile &file) {
-    if (file.dearchived && file.needsDearchive)
-        return (char *)file.archive;
-    return 0;
-}
-
 void ReadChunkCallbackRTC(int, int status, void *data) {
     CWorldObject *world = (CWorldObject *)data;
     CWorldObject::SRequest &r = Requests(world).head.next->data;

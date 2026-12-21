@@ -411,8 +411,17 @@ public:
 } __attribute__((aligned(16)));
 // Member view of the soldier AI object returned by CAIObject slot 2: the table pointer at
 // +0 and the fifteen threat slots. The class's complete extent is not established.
-class CAIThreatEvaluation {
+class CAISoldierObject;
+// Only a destructor appears in the table at +0. This prefix is a layout
+// view, not evidence for another named class in the original program.
+class ThreatEvaluationDispatch {
 public:
+    virtual ~ThreatEvaluationDispatch();
+};
+class CAIThreatEvaluation : public ThreatEvaluationDispatch {
+public:
+    CAIThreatEvaluation(CAISoldierObject *, CAIPhysics *, BSObject *);
+    virtual ~CAIThreatEvaluation();
     struct ThreatInfo {
         int used;
         CAIThreat threat;   // +0x10
@@ -438,7 +447,6 @@ public:
     void ReactToThreat(ThreatInfo *);
     void ClearSlot(int);
     void DebugDraw();
-    unsigned char unknown00[4];
     CAIObject *aiObject;     // +0x04
     CAIPhysics *physics;     // +0x08
     BSObject *scriptObject;  // +0x0c

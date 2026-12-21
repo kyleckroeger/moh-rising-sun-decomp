@@ -122,8 +122,11 @@ boundary. `+0x194` indexes the sound banks while they load and also feeds the pr
 and checksum 0xa5658, then rebases the entries and name tables of resource types 0 and 4; the types'
 meanings are inferred. `TLT_InitCompartment` and `TLT_Load_StartAnimation`
 emit the same 20-byte literal pool as `toilet_load_level`. All three outputs
-are checked at the same address. `TLT_Load_StartPause` still uses original
-code. Its format string occupies only the tail of the normal-load pool.
+are checked at the same address. `TLT_Load_StartPause` chooses the
+shell, multiplayer pause or normal pause file in that order. Its four-byte
+format pool at `0x802b7bac` is shared with `TLT_LoadFileNormal`. Separating
+the preceding lock diagnostic into its own read-only section allows both
+units to check the entire shared pool with one owner.
 The extension search walks the level big file with `BIG_locateentry` and
 compares each entry name's tail case-insensitively.
 
@@ -373,8 +376,15 @@ each come from the previous frame (`mode` set), a DC value, or the inverse trans
 coefficients through the run-length tables, and `madidct.cpp` holds the transform, with `fixedmult` the 16.16 multiply. These
 units use small data for the bit reader's three words, so they build with `-G8 -fno-strength-reduce`; their loops are
 unreduced. Verified: all of `maddec.cpp` and `maddeca.cpp`, `idctcompute` and `fixedmult`. Inferred: parameter, local and
-helper names, and the mode bit meanings. The tables are referenced, not defined, by these units. Not reconstructed:
-`IdctColumn` and `IdctRow`, whose final statements are not in the original's order yet.
+helper names, and the mode bit meanings. The code tables remain external. The verified driver defines the 64-word
+input and 64-word local workspace at `0x80448eac` and `0x80448fac`.
+
+The [two transform steps](../src/ea/ea_madidct_steps.cpp) compile as comparisons with the driver's profile.
+They preserve the original 416- and 308-byte lengths. Register allocation and scheduling still differ.
+The column shortcut replicates the DC term when the other seven inputs are zero. The shared butterfly makes
+five calls to `fixedmult`. [Isolated tests](../tests/test_runtime_completion.py) compare both steps to the
+original on zero, DC-only, basis and mixed-sign vectors, including untouched output gaps. These checks
+use the original multiply and do not establish overflow behavior or playback correctness.
 
 ## RCMP flags
 

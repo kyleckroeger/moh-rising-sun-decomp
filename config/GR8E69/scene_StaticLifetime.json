@@ -1,0 +1,54 @@
+{
+  "id": "scene_StaticLifetime",
+  "source": "src/scene/StaticLifetime.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800a5e88",
+      "size": 524
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029eb6c",
+      "size": 20
+    }
+  ],
+  "functions": [
+    {
+      "name": "__13CStaticObject",
+      "address": "0x800a5e88",
+      "size": 524,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.9IObserver": "0x802e9aa0",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "_vt.13CStaticObject.11IGameObject": "0x802e4900",
+    "_vt.13CStaticObject": "0x802e4920",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "__22CAISplinePathTraversal": "0x800e0018",
+    "_vt.t7WeakPtr2Z6CLighti8": "0x802e4c70",
+    "__19CLightVolumeManager": "0x80131758",
+    "__18CObjectFadeManager": "0x8006c220",
+    "GetSlot__7CMatrixUi": "0x802790e0"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "static_obj.cpp",
+  "original_file_index": 833
+}

@@ -13,14 +13,14 @@ void DrawArray::SetUpGeoPrim(int batch) {
         if (variables[i].stride) {
             slots[i].value = (unsigned char*)variables[i].value + start * variables[i].stride;
             if (variables[i].count == -1)
-                slots[i].unknown = Elem_This[0];
+                slots[i].elementCount = Elem_This[0];
             else
-                slots[i].unknown = variables[i].count;
+                slots[i].elementCount = variables[i].count;
         }
     }
     if (parameter != -1) {
         slots[parameter].value = Elem_This;
-        slots[parameter].unknown = 1;
+        slots[parameter].elementCount = 1;
     }
 }
 } // namespace EAGL

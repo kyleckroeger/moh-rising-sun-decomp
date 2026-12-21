@@ -1,46 +1,14 @@
-// AI-assisted partial GR8E69 reconstruction. See docs/Rendering.md.
-#ifdef DECOMP_COMPARE
+// AI-assisted GR8E69 reconstruction. See docs/Rendering.md.
 #include "Compartment.h"
 #include "EAGLModel.h"
-class CLightCache {
-  public:
-    struct Vector {
-        float x, y, z, w;
-        Vector(const Vector &o) : x(o.x), y(o.y), z(o.z), w(o.w) {}
-        Vector &operator=(const Vector &o) {
-            x = o.x;
-            y = o.y;
-            z = o.z;
-            w = o.w;
-            return *this;
-        }
-    };
-    struct Entry {
-        Vector color, position;
-        Entry operator=(const Entry &o) {
-            color = o.color;
-            position = o.position;
-            return *this;
-        }
-    };
-    struct CLightBlock {
-        Entry lights[16];
-        unsigned int unknown[4];
-        int GetNumLights();
-    };
-    struct Slot {
-        CLightBlock block;
-        int index;
-        unsigned int unknown214[3];
-    };
-    static Slot ms_slots[4];
-    static CLightBlock ms_CompartmentLights;
-};
+#include "LightCache.h"
 
 static inline void LoadLights(CLightCache::CLightBlock &target, int index) {
-    for (int i = 0; i < 4; i++) {
-        if (index == CLightCache::ms_slots[i].index) {
-            int count = CLightCache::ms_slots[i].block.GetNumLights();
+    // Select the first matching cache slot and copy only its active entries.
+    CLightCache::Slot *slot = CLightCache::ms_slots;
+    for (int i = 0; i < 4; i++, slot++) {
+        if (index == slot->index) {
+            int count = slot->block.GetNumLights();
             if (count) {
                 for (int j = 0; j < count; ++j) {
                     target.lights[j] = CLightCache::ms_slots[i].block.lights[j];
@@ -56,5 +24,3 @@ void CCompartment::DrawCompartment(CDrawContext &, void **arguments) {
     LoadLights(CLightCache::ms_CompartmentLights, index);
     model->Draw(model->transform);
 }
-
-#endif

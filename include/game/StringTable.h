@@ -18,7 +18,7 @@ class StringTableImpl : public StringTable {
 public:
     StringTableData *data;
     StringTableImpl(char *);
-    virtual char *LookupString(int); // Original body and vtable remain external.
+    virtual char *LookupString(int);
 };
 
 extern StringTable *g_pStringTable;

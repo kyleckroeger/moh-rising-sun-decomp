@@ -1,0 +1,43 @@
+{
+  "id": "compare_eagl_rendercontext_debug_token",
+  "source": "src/eagl/eagl_rendercontext_debug_token.cpp",
+  "category": "reconstructed_game",
+  "profile_from": "eagl_rendercontext_receive.json",
+  "evidence": "docs/research/device-and-queue.md",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801dc914",
+      "size": 156
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bc1fc",
+      "size": 92
+    }
+  ],
+  "functions": [
+    {
+      "name": "SendDebugToken__Q24EAGL22RenderContextExtension",
+      "address": "0x801dc914",
+      "size": 156,
+      "binding": 1
+    }
+  ],
+  "comparison_functions": [
+    "SendDebugToken__Q24EAGL22RenderContextExtension"
+  ],
+  "context_units": [],
+  "externals": {
+    "GXSetDrawSync": "0x80244b4c",
+    "PrintMessage__4EAGLiPCce": "0x801e8890",
+    "_Q212EAGLInternal20RenderContextPrivate.gCurrentToken": "0x802cdb28",
+    "_Q212EAGLInternal20RenderContextPrivate.gBreakToken": "0x802cdb2a",
+    "_Q212EAGLInternal20RenderContextPrivate.gBreakTokenCount": "0x802cdb2c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "rendercontext.cpp",
+  "original_file_index": 2616
+}

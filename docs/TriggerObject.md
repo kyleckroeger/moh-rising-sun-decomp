@@ -492,6 +492,18 @@ and leaf pointer and returns the number of entries, including those filtered out
   property case `0x4d078f23` passes four signed compartment indices starting
   at `+0x34` to `CWorldObject::Acquire`.
 
+The AI-assisted [property tree fixups](../src/bpd/patch_tree.cpp) from
+`propdat.cpp` match all 304 code bytes. `PatchUpPropBSPTreeNode` at
+`0x80121e00` rebases both child pointers before dispatching on each child's
+leaf flag. `PatchUpPropBSPTreeLeaf` at `0x80121e88` reads each offset
+before selecting the relocated pointer or the address of the slot itself.
+Both functions reuse one offset variable for successive slots. This
+reproduces the register allocation and, in the leaf, the load order
+for [all five entries](Paths.md#bsp-loader-and-remaining-fixups).
+[PowerPC tests](../tests/test_proximity.py) cover recursive descent on
+both sides and all 32 combinations of present and empty lists. They
+check the complete leaf record and neighboring words.
+
 The following comparison builds receive no exact or linked credit.
 
 | Function | objdiff | Remaining differences |
@@ -500,8 +512,6 @@ The following comparison builds receive no exact or linked credit.
 | `IsPointInTrigger` (legacy record) | 93.69% | Float scheduling, comparisons and box projections |
 | `IsPointInFlexTrigger` | 98.10% | Cylinder comparisons and box temporaries |
 | `FindAllMGPointsInBPDFile` | 99.88% | Registers for the next index and trigger pointer |
-| `PatchUpPropBSPTreeNode` | 85.88% | Child pointer loads and relocation order in generated code |
-| `PatchUpPropBSPTreeLeaf` | 55.95% | Load and branch scheduling, including the empty-list paths |
 
 Both point tests handle spheres, cylinders and oriented boxes. Legacy dimensions
 are signed sixteenths. The legacy box reads X, Y and Z from `+0x2e`, `+0x32`

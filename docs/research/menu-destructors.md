@@ -1,8 +1,7 @@
 # Menu handler destructors
 
-The GR8E69 symbol table contains a group of short virtual destructors. Each
-passes its object pointer and destruction mode to the base `PackageHandler`
-destructor. The corresponding virtual tables distinguish the handlers even
+The GR8E69 symbol table contains a group of short virtual destructors. Most pass
+the object pointer and destruction mode to the `PackageHandler` destructor. The corresponding virtual tables distinguish the handlers even
 when the code has the same shape.
 
 The AI-assisted reconstruction keeps [PackageHandlers.h](../../include/game/PackageHandlers.h)
@@ -22,10 +21,17 @@ The emitted tables provide independent checks on the declarations.
   is a separate comparison.
 - `HandlerNameEntry` retains the keyboard sound handler and two additional
   string slots. Its table occupies 72 bytes.
-- `HandlerProfileSelect` has another base and emits additional native
-  sections. Its destructor remains outside this group.
+- `HandlerProfileSelect` has another base. Its [separately verified destructor](base-destructors.md)
+  restores the scan task table before delegating to PackageHandler.
 
-Each of the 27 functions contributes 32 bytes of verified code. All 864
+The additional eleven tables include the shell's audio and online menus,
+two pause outros and the co-op split screen. The call at `0x8028e0f8`
+selects the `HandlerSplitScreen` destructor. The same base supplies the
+event slot at `0x801899f8`, while the co-op class overrides `Init` and
+`GotoNextScreen`. Both use a 96-byte view. The audio constructor stays
+inline in the shell factory, where its work and constants already match.
+
+Each of the 38 functions contributes 32 bytes of verified code. All 1,216
 bytes and the full corresponding virtual tables must match. The tables
 contribute no code bytes. [The isolated dispatch test](../../tests/test_menu_destructors.py)
 checks the table entry and object adjustment and exercises modes 0, 2 and

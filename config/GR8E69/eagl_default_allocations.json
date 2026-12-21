@@ -1,0 +1,54 @@
+{
+  "id": "eagl_default_allocations",
+  "source": "src/eagl/eagl_default_allocations.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801e8528",
+      "size": 80
+    },
+    {
+      "name": ".data",
+      "address": "0x802d2e08",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "DefaultMalloc__12EAGLInternalUiPCc",
+      "address": "0x801e8528",
+      "size": 48,
+      "binding": 0
+    },
+    {
+      "name": "DefaultFree__12EAGLInternalPvUi",
+      "address": "0x801e8558",
+      "size": 32,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "MEM_allocz": "0x8020d278",
+    "MEM_free": "0x8020d2a8"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "base.cpp",
+  "original_file_index": 2672,
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ]
+}

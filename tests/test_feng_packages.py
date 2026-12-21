@@ -14,7 +14,7 @@ from test_shortlist_partials import Run
 from test_feng_animation_lists import copy_stubs, allocation_stubs
 
 ROOT = Path(__file__).resolve().parents[1]
-EXACT = {"fe_stricmp", "felocale_copy_string", "fetype_find", "fengine_unload_library", "fetypenode_fields"}
+EXACT = {"felocale_wide", "fe_stricmp", "felocale_copy_string", "fetype_find", "fengine_unload_library", "fetypenode_fields"}
 
 
 def native_directory(unit):
@@ -516,7 +516,10 @@ class FEngPackages(unittest.TestCase):
         self.cases("felocale_numbers", [("atoi", a, b) for a, b in itertools.product([b"", b"123x", b"-1", b" 7", b"4294967295"], [b"", b"x"])] + [("itoa", str(i).encode(), b"") for i in [0, 1, 9, 10, 12345, 999999999]], strings)
 
     def test_wide_helpers(self):
-        self.cases("felocale_compare", [(op, a, b) for op, a, b in itertools.product(["upper", "prefix", "wide", "wide_invalid"], [b"", b"Menu", b"MENU", b"\x7f", b"\xff", b"\x80"], [b"", b"menu", b"MENU", b"\xff"])], strings)
+        inputs = [b"", b"Menu", b"MENU", b"\x7f", b"\xff", b"\x80"]
+        self.cases("felocale_compare", itertools.product(
+            ["upper", "prefix"], inputs, [b"", b"menu", b"MENU", b"\xff"]), strings)
+        self.cases("felocale_wide", itertools.product(["wide", "wide_invalid"], inputs, [b""]), strings)
 
     def test_length(self):
         self.cases("fe_wide_length", [("length", a, b) for a, b in itertools.product([b"", b"menu"], [b"", b"x"])], strings)

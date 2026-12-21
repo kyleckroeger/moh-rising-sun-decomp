@@ -14,7 +14,7 @@ member names are descriptive unless a symbol names them. See
 | `src/scene/StaticObjectAccess.cpp`, `StaticObjectMotionFlags.cpp`, `StaticObject*.cpp` | `static_obj.cpp` in the code map | see each manifest |
 | `src/scene/AttachableObjectA.cpp`, `B`, `C` | `attachobject.cpp` in the code map | slot and child handles; `Draw`, `IsVisible`; the update forwards, `FindAttachNode`, `GetObjectType` |
 | `src/ai/AIObject*.cpp` | `AIObject.cpp` in the code map | location, behavior, status and global-list helpers |
-| `src/scene/jaw_controller_ctor.cpp`, `jaw_controller_motiontype.cpp` | **none** | constructor and `SetMotionType` |
+| `src/scene/jaw_controller_ctor.cpp`, `jaw_controller_motiontype.cpp`, `jaw_controller_update.cpp` | **none** | constructor, `SetMotionType` and [`Update`](research/animation-render-tails.md#jaw-motion) |
 
 The jaw controller sits in a code-map group with no file name (`.text @ 800d3588`). The
 `jaw_controller_*` file names are borrowed from Frontline's reconstruction, so they are
@@ -272,7 +272,7 @@ Two comparisons retain original code in the verified image.
 | Method | Target bytes | Objdiff | Differing bytes | Remaining differences |
 | --- | ---: | ---: | ---: | --- |
 | `GetAimTarget` | 544 | 93.375000% | 75 | Scheduling and registers in the rotated offset |
-| `SetCurrentWeapon` | 444 | 87.522520% | 325 | Early return, hand selection and address reuse |
+| `SetCurrentWeapon` | 444 | 92.432434% | 79 | Slot lookup, early return and hand selection |
 
 Multiplayer aiming copies the last seen position. Single-player aiming
 rotates `(-0.15, 0, -0.15)` and scales that offset by two divided by
@@ -280,7 +280,9 @@ distance with a minimum distance of two. Switching from an empty slot only
 changes the slot index. Otherwise the low bit of the property at `+0x62`
 plus the side argument selects the hand. The comparison checks the two
 hand strings as context from `scene_SoldierWeapons`. A null state selects
-the null string overload of `SetAuthoredTransitionState`.
+the null string overload of `SetAuthoredTransitionState`. Taking the address of
+the current slot and resolving the choreographer in each branch restores
+the 444-byte length. The pointer table's full extent remains unknown.
 
 `tests/test_soldier_equipment.py` compares original and compiled PowerPC
 paths for mesh references, current-weapon firing, targeting and switching
@@ -380,13 +382,14 @@ at `0x803075b0` and the streaming block to the world's separate pool when
 present. `ReleaseAll` removes the local collision volumes for selectors
 0 and 5 before destroying the remaining compartments and returning storage.
 
-Three comparisons remain outside the verified image.
+Four comparisons remain outside the verified image.
 
 | Method | Code bytes | Objdiff | Differing bytes | Remaining differences |
 | --- | ---: | ---: | ---: | --- |
 | `Acquire` | 752 | 99.893616% | 5 | Registers for the compartment list and sentinel |
 | `BeginUpdate` | 284 | 99.718310% | 6 | Registers for the low and high extent vectors |
 | `StartLoadingCompartment` | 460 | 75.626080% | 319 | Stack layout and copying the request into a pooled node |
+| `ServiceDataStreamer` | 2,484 | 99.64251% | 12 | Scheduling and the base used to address the embedded RTC |
 
 `Acquire` checks four IDs, skips cancelled requests and spares the
 compartment currently being loaded. It sends message 51 for a compartment
@@ -637,3 +640,140 @@ has changed. Mounted player pitch uses the inverse of the base matrix at
 to native order. `PatchUpMVDFile` accumulates position deltas only when the
 motion flag is set. Cached data bypasses both conversions. See
 `tests/test_respawn_and_drawing.py` for the two-load and mesh ownership checks.
+
+### Servicing world streaming requests
+
+`ServiceDataStreamer` at `0x800c5510` processes the first queued request
+until it has to wait or has retired that request. Each state number is read
+from request offset +4.
+
+| States | Observed transitions |
+| --- | --- |
+| 0–1 | Take a block from the pool or hide a compartment marked for release, remove its volumes and yield. Release the old compartment when processing resumes. |
+| 2–6 | Align the CPT to 128 bytes, open it, schedule reads and wait for the close. Save the end cursor at request offset +0x20. |
+| 7–11 | Try to open the optional RTC. Use the separate buffer at world offset +0x144 when present. A missing file skips the read and dearchive steps. |
+| 12–18 | Initialize the compartment. Align the CDB to 16 bytes starting from the saved CPT end. Read and install collision data, append the compartment and add its primary and optional detail volumes. |
+| 19–20 | Finish pending operations, close any open file and return the cancelled request's storage. |
+
+The callback-owned states 5, 10 and 16 always yield. The original assumes
+pool capacity for the new compartment and a valid primary volume during
+installation. A reference-taking cursor alignment helper reproduces both
+alignment sequences. Four instruction words still differ at offsets
+`+0x14`, `+0x18`, `+0x4d8` and `+0x4dc`. The latter pair computes the
+same embedded RTC address from the list node or the request eight bytes
+inside it. The [comparison](../src/scene/WorldObjectStream.cpp) remains
+outside the verified image. [PowerPC tests](../tests/test_world_streaming.py)
+exercise pending operations, all three callback registrations, both buffer
+choices, an absent RTC, volume insertion, slot reuse and cancellation.
+The fixture supplies the close events that the callbacks would post.
+
+### Node pair comparison
+
+`CmpNodePairs` at `0x80289e3c` delegates to the shared node pair greater-than
+comparison with swapped operands. This gives the sweep sort an ascending
+unsigned address order, breaking ties on the second pointer.
+[Isolated checks](../tests/test_gameplay_setup.py) include equal pairs and
+addresses on opposite sides of the signed 32-bit boundary.
+
+## Actor lifetimes
+
+The AI-assisted [moving node](../include/game/MovingNodeConstruction.h),
+[actor](../include/game/ActorConstruction.h),
+[soldier](../include/game/SoldierConstruction.h),
+[bot](../include/game/BotConstruction.h) and
+[static object](../include/game/StaticConstruction.h) views describe the
+offsets and construction order visible in GR8E69. Normal member access
+continues to use the existing scoped views. The constructors install the
+primary table, the choreographer client table at +0x38 on animated actors,
+and the game object table at +0x40 on actors or +0x3c on static objects
+and [bullets](Bullets.md#bullet-lifetimes). Those stores establish
+subobject positions. The complete class declarations remain unknown.
+The empty class-specific deallocation functions model the observed
+factory-owned lifetimes. The destructors release members and base objects
+without freeing the enclosing storage. Inlining the scene node destructor
+in the relevant units leaves the observer cleanup visible.
+
+The [Frontline soldier constructor by kyleckroeger and contributors, CC0-1.0](https://github.com/kyleckroeger/moh-frontline-decomp/blob/9ce7833e4dab6dd788bb86b43216159d6b628b35/src/game/Soldier_object_ctor.cpp)
+helped identify subobjects and suggested a default argument for matrix
+construction. The local `ActorTransform` checks the matrix class guard
+and allows an optional initial matrix. The default form reproduces the
+initialization order across soldier attachment arrays, hierarchy fields
+and the player weapon. Only the default is observed. The type and behavior
+of any non-default argument are hypotheses.
+
+- The animated base supplies the adjusted client pointer to the
+  choreographer at +0x54. Its destructor releases the light manager,
+  weak reference, mesh, skeleton, choreographer and observer state.
+  The player weapon clears its volume and list pointers on construction
+  and releases the aim overlay and crosshair before base destruction.
+- The soldier binds three fast vectors to embedded buffers of 96, 16
+  and 16 entries. It constructs eight attachment matrices, four volume
+  spheres and three aim modifiers. The first two modifiers share the
+  client at +0x1128. The third uses +0x1130. The lip sync filter records
+  32, 31, the owner and three callback addresses. Destruction releases
+  the mutex and dynamically allocated type 0 volumes before the owned
+  vector storage, head mesh reference at +0xf78 and base state.
+- A bot adds two animated volumes, eight enemy records, three graphs for
+  each of four weapon records and one more response graph. Its constructor
+  clears the byte at +0x1e94.
+- The [static constructor](../src/scene/StaticLifetime.cpp) at
+  `0x800a5e88` now matches all 524 code bytes and 20 read-only bytes.
+  Passing the 0.5 turn slowdown to an inline path-default helper before
+  clearing the path flag and setting the collision ID reproduces the
+  address register for the maximum destruction timer. The grouping is
+  inferred. The 152-byte destructor verifies separately and queries game
+  state before releasing the light and traversal members.
+  [PowerPC tests](../tests/test_actor_lifetimes.py) compare the constructor
+  and destructor on nonzero storage with stubbed engine calls.
+- An attachable object initializes twenty child slots and their matrices.
+  The hierarchy adds a CSG volume, two transforms and a touching list.
+  Its animated derivative constructs a completion task. The tank calls
+  `CommonInit` after its doodad and volume members. A thrown object
+  embeds a dummy script node and starts with an identity roll quaternion.
+
+The two adjacent [out-of-line destructors](../src/scene/AttachableTankDestructors.cpp)
+at `0x80283674` and `0x802836b0` verify 60 and 104 code bytes respectively.
+They restore both the primary table and the `IGameObject` table at +0x3c.
+The tank also restores the two sphere members' `IVolume` tables at +0xb90
+and +0xbb0, then destroys the doodad at +0xb40 with flag 2 before calling
+the hierarchy destructor with flag 0. The attachable object delegates to
+the static destructor with flag 0. ProDG emits this teardown from the
+member and base declarations. The [hierarchy unit](../src/scene/HierarchyLifetime.cpp)
+retains the inlined attachable cleanup. These fragments describe the
+observed code ranges without assigning the standalone copies to a file.
+[Isolated PowerPC tests](../tests/test_scene_cleanup.py) check table writes
+on nonzero storage and stub the nested destructors to record call order,
+receiver addresses and flags.
+
+## World object allocation
+
+The AI-assisted [world object unit](../src/scene/WorldConstructor.cpp)
+covers the 2,568-byte constructor at `0x800c3d34` and the adjacent
+388-byte destructor. The
+[Frontline world object reference by kyleckroeger and contributors, CC0-1.0](https://github.com/kyleckroeger/moh-frontline-decomp/blob/9ce7833e4dab6dd788bb86b43216159d6b628b35/src/game/world_object_dtor.cpp)
+helped identify the pool and list roles. The [lifetime view](../include/game/WorldConstruction.h)
+uses the existing DWI lists. It reserves four compartment nodes and five
+request nodes, and constructs the world volume with capacity eight.
+Both list specializations and the block pool share the allocator label
+at `0x802a018c`. The optional archive uses the separate source label at
+`0x802a02cc`. Only internally allocated pool storage is observed here.
+The supplied-buffer form is inferred from the ownership bit. The default
+request sentinel leaves thirteen words unspecified and copies the RTC
+state with no archive ownership. We have no evidence for copying an active
+request through this path.
+
+A negative visual size ends the scan. Runtime space is the largest sum of
+visual and collision sizes. Loading space is the largest sum of visual
+size and the greater of collision and RTC size. The world keeps at most
+four blocks. It allocates a separate archive of the largest RTC size
+only when that costs less than the extra loading space across all blocks.
+The minimum block size is 1,210,000 except on mission 1 level 16. Each
+block gains another 144 bytes. The pool links the blocks in ascending
+address order by walking backward. Destruction calls `ReleaseAll`,
+frees the separate archive if present, then releases member storage.
+
+The [PowerPC lifetime tests](../tests/test_actor_lifetimes.py) compare
+state and service traces on nonzero actor storage. World cases exercise
+zero, one, two and five size records, both archive choices, the special
+size rule and teardown with a live request. Subordinate constructors,
+allocators, system services and resource callbacks are isolated stubs.

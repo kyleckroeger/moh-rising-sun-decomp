@@ -12,6 +12,7 @@
 #include "../game-containers/TargetTypes.h"
 class CCollision;
 class CProjectileBullet;
+class CScreen;
 class CThrownBullet;
 
 // Original enum tag; script bullet-type numbers are used directly.
@@ -115,9 +116,9 @@ class CProjectileBullet : public CBullet {
     CProjectileBullet *nextBullet;                  // +0xc0; the factory helper's list. Descriptive.
     int type;                                       // +0xc4
     ProjectileBulletProperties_struct *properties; // Stored by Init.
-    unsigned char ownedStorage[0xe0 - 0xcc];        // +0xcc; a WeakPtr<ISceneNode, 8> whose pointer is firedBy.
+    unsigned char ownedStorage[0xe0 - 0xcc];        // +0xcc; a WeakPtr<ISceneNode, 12> whose pointer is firedBy.
     ISceneNode *firedBy;                            // Returned by GetFiredBy.
-    WeakPtr<ISceneNode, 8> excluded;                // +0xe4
+    WeakPtr<ISceneNode, 12> excluded;                // +0xe4
     float speed;                                    // +0xfc; scales the direction in GetVelocity.
     float field_100;                                // +0x100; a random offset from Init.
     float life;                                     // +0x104
@@ -133,6 +134,8 @@ class CProjectileBullet : public CBullet {
     void CommitUpdate();
     void Penetrate(const CCollision &);
     void Draw(CDrawContext &);
+    static void InitClass(CScreen *);
+    static void ShutdownClass();
     static void ExecuteDraw(CDrawContext &, void **);
     int GetScriptBulletType() const;
     void MarkForDestruction(int);
@@ -171,8 +174,8 @@ class CThrownBullet : public CBullet {
     int type;                                       // +0xc4
     ThrownBulletProperties_struct *properties;     // Stored by Init.
     void Init(EThrownBulletTypes, ThrownBulletProperties_struct *, const CVector3 &, const CVector3 &, float, EClsnId, float, ISceneNode *, bool);
-    WeakPtr<ISceneNode, 8> owner;                  // +0xcc; GetFiredBy returns its subject at +0xe0.
-    unsigned char scriptNode[0x120 - 0xe4];         // +0xe4; a BSGO_Basic.
+    WeakPtr<ISceneNode, 12> owner;                 // +0xcc; GetFiredBy returns its subject at +0xe0.
+    unsigned char scriptNode[0x120 - 0xe4];         // +0xe4; a BSGO_Dummy.
     CLightVolumeManager lightVolumes;               // +0x120
     unsigned char unknown_13c[0x140 - 0x13c];
     CVector3 velocity;                              // +0x140

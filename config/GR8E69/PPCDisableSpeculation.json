@@ -1,0 +1,68 @@
+{
+  "compiler_family": "GC",
+  "compiler_version": "1.2.5n",
+  "compiler_flags": [
+    "-char",
+    "unsigned",
+    "-O4,p",
+    "-inline",
+    "auto",
+    "-sym",
+    "on",
+    "-nodefaults",
+    "-proc",
+    "gekko",
+    "-fp",
+    "hard",
+    "-Cpp_exceptions",
+    "off",
+    "-enum",
+    "int",
+    "-warn",
+    "pragmas",
+    "-requireprotos",
+    "-pragma",
+    "cats off",
+    "-D__GEKKO__",
+    "-DSDK_REVISION=1",
+    "-DRELEASE"
+  ],
+  "include_dirs": [
+    "include/dolphin-sdk",
+    "include/dolphin-sdk/libc"
+  ],
+  "id": "PPCDisableSpeculation",
+  "source": "src/dolphin/base/PPCDisableSpeculation.c",
+  "original_file": "PPCArch.c",
+  "category": "restored_library",
+  "strip_unused": true,
+  "functions": [
+    {
+      "name": "PPCDisableSpeculation",
+      "address": "0x80231708",
+      "size": 40,
+      "binding": 1
+    }
+  ],
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80231708",
+      "size": 40,
+      "type": 1
+    }
+  ],
+  "externals": {
+    "PPCMfhid0": "0x80231628",
+    "PPCMthid0": "0x80231630"
+  },
+  "undefined_in_discarded_code": [],
+  "discarded_functions": [],
+  "sda_externals": [],
+  "original_file_index": 3437,
+  "upstream": {
+    "repository": "https://github.com/doldecomp/dolsdk2004",
+    "commit": "2328b4164b1a98422a2255d83ce9a5a7548990cc",
+    "path": "src/base/PPCArch.c"
+  }
+}

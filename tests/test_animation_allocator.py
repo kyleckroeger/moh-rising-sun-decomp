@@ -77,6 +77,21 @@ class AnimationAllocator(unittest.TestCase):
                     r.call(FREE, POOL, FALLBACK)
                     self.assertEqual(memory(r, START, 160), before)
 
+    def test_free_separated_blocks_then_bridge(self):
+        for r in self.runners("pool_free"):
+            r.wr(POOL + 8, START, 160)
+            r.call(RESET, POOL)
+            high, middle, low = [r.call(ALLOC, POOL, size) for size in (16, 12, 48)]
+            r.call(FREE, POOL, high)
+            r.call(FREE, POOL, low)
+            # The still-allocated middle block prevents either merge.
+            upper = START + 112
+            self.assertEqual(r.rd(POOL + 16), START)
+            self.assertEqual([r.rd(START + i) for i in (0, 4, 8, 76)], [80, 0, upper, START])
+            self.assertEqual([r.rd(upper + i) for i in (0, 4, 8, 44)], [48, START, 0, upper])
+            r.call(FREE, POOL, middle)
+            self.assertEqual([r.rd(START + i) for i in (0, 4, 8, 156)], [160, 0, 0, START])
+
     def test_overflow_and_delete(self):
         for r in self.runners("allocator"):
             r.wr(MANAGER + 4, POOL, OTHER, 0, 0)

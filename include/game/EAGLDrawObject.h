@@ -9,10 +9,10 @@ extern EAGL::RenderMethod rm_SingleDrawTexture;
 namespace EAGL {
 inline SingleDrawPrim::SingleDrawPrim(RenderMethod* render) {
     method = render;
-    unknown_04 = 0;
+    pcode = 0;
     bool found;
     modelViewMatrix.value = DynamicLoader::GetRegisteredVar("EAGL::ViewPort::gpModelViewMatrix", found);
-    modelViewMatrix.unknown = 1;
+    modelViewMatrix.elementCount = 1;
 }
 
 inline void FreeDrawBuffer(void* data) {

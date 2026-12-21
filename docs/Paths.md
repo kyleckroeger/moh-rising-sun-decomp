@@ -476,8 +476,8 @@ flag clear. `PropertyBSPHeaderView` is a descriptive prefix for this one access;
 it does not establish a full header format or file size. The flag's name describes
 skipping relocation, not proof that every supplied buffer is already relocated.
 
-The [proximity batch](TriggerObject.md#proximity-triggers) includes comparison
-builds of the recursive node and leaf fixups in `src/bpd/patch_tree.cpp`.
+The [proximity batch](TriggerObject.md#proximity-triggers) includes the exact
+[recursive node and leaf fixups](../src/bpd/patch_tree.cpp).
 
 - Node fixup adds the file base to both child words at `+4` and `+8`, without
   testing zero. Byte flags at `+0x0c` and `+0x0d` select leaf or node recursion,
@@ -491,8 +491,7 @@ builds of the recursive node and leaf fixups in `src/bpd/patch_tree.cpp`.
   Other list meanings and complete node/leaf layouts remain unestablished here.
 
 The shared `Proximity.h` view covers the accesses seen in both relocation and
-the exact tree walk. Differences in load order, register use and branches keep
-both fixups outside the verified image.
+the exact tree walk. Both fixups now match in one contiguous unit.
 
 ## Verification and next work
 
@@ -544,3 +543,13 @@ trigger's position on the current network. A missing link returns -1. On
 the same network, failure to locate a node returns -2. The projected point
 retains the requested height. Squared XY distance below 0.25 returns -3.
 Otherwise the border query selects result 2 on success and 1 on failure.
+
+### Area node coverage
+
+`CAreaPathNode::UpdateOutOfArea` visits the sum of the two byte counts at
+`+4` and `+5`. Each unsigned 16-bit index selects a 12-byte area vertex.
+Every vertex must lie within the closed XY bounds of at least one world
+compartment. Different compartments may cover different vertices. Height
+is ignored and an empty list of vertices succeeds. The
+[isolated check](../tests/test_gameplay_setup.py) exercises boundary points,
+a gap between two compartments and the first failed vertex's early return.

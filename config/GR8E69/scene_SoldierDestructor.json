@@ -1,0 +1,50 @@
+{
+  "id": "scene_SoldierDestructor",
+  "source": "src/scene/SoldierDestructor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800bc494",
+      "size": 624
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._14CSoldierObject",
+      "address": "0x800bc494",
+      "size": 624,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.14CSoldierObject.Q34EALA9Character19ChoreographerClient": "0x802e5400",
+    "_vt.14CSoldierObject.11IGameObject": "0x802e5478",
+    "_vt.14CSoldierObject": "0x802e5498",
+    "MUTEX_destroy": "0x80217f50",
+    "_vt.Q34EALA9Character11AimModifier": "0x802e2e80",
+    "DWI_free": "0x801a8894",
+    "_vt.Q44EALA9Character13Choreographer12PoseModifier": "0x802e2ea0",
+    "_._16CCharacterShadow": "0x80067918",
+    "_vt.7IVolume": "0x802e1c38",
+    "_._16CAISoldierDoodad": "0x800d765c",
+    "_._11CAnimObject": "0x800a324c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Soldier_object.cpp",
+  "original_file_index": 875
+}

@@ -1,0 +1,57 @@
+{
+  "id": "material_anim_update",
+  "source": "src/staticmesh/material_anim_update.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8006c3cc",
+      "size": 2040
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029a778",
+      "size": 40
+    }
+  ],
+  "functions": [
+    {
+      "name": "Update__12MaterialAnimf",
+      "address": "0x8006c3cc",
+      "size": 2040,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "BuildRotZ__7CMatrixf": "0x8007ad70",
+    "_7CMatrix.s_TempMat": "0x802fbf00",
+    "SetPos__7CMatrixRC8CVector3": "0x8007ae7c",
+    "BuildRot__7CMatrixRC8CVector3f": "0x8007ab7c",
+    "__as__7CMatrixRC7CMatrix": "0x8007aa38",
+    "Multiply__7CMatrixRC7CMatrixT1": "0x802794b8",
+    "BuildScale__7CMatrixRC8CVector3": "0x8007ab30",
+    "BuildTrans__7CMatrixRC8CVector3": "0x8007ade8"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "materialanim.cpp",
+  "original_file_index": 508
+}

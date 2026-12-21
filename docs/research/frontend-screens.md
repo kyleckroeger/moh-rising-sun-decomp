@@ -23,10 +23,10 @@ fragments. Three functions are registered for exact integration:
 | `HandlerSpecialFeatures::HandleEvent` | 184 |
 | `ShellManager::GetIndexPadLastPressedAccept` | 32 |
 
-The other 15 comparison fragments contain **20 partial functions / 6,688 bytes**
-and one **exact-unlinked function / 48 bytes**:
-`HandlerCoop4WaySplit::GotoNextScreen`. Its fragment also contains the partial
-`Init`; it has not been promoted into the verified image.
+The original 15 comparison fragments contained **20 partial functions / 6,688 bytes**
+and a 48-byte exact match. `HandlerCoop4WaySplit::GotoNextScreen` now links
+with its complete 28-byte campaign package string. Its original comparison
+keeps this function as exact context alongside the partial `Init`.
 
 The retained source covers list selection and wraparound, slider key endpoints,
 multiplayer skin checks, co-op join records and controller masks, co-op menu
@@ -118,25 +118,18 @@ behavior for all floating representations or overlapping storage. Source and
 isolated tests also do not establish safety for arbitrary invalid inputs,
 callback mutations, aliasing or a running game.
 
-Further drafts for bonus options, multiplayer global options, co-op outro,
-join-screen updates and unjoining remain research-only. They reuse literal
-storage from other functions, so independent function compilation does not yet
-reproduce the complete original pools. No invented external string names or
-shared storage between comparison units are used to bypass that issue. A
-follow-up can recover the corresponding source/data grouping, retaining exact
-context where its addresses and bytes remain unchanged.
+## Follow-up on shared labels
 
-The deferred entry points are `HandlerMPGameGlobalOptions::HandleEvent`
-(`0x8018cb38`, 584 bytes), `HandlerBonusOptions::HandleEvent` (`0x80194fc4`,
-944 bytes), `HandlerPauseOutroCoop::HandleEvent` (`0x80197e28`, 760 bytes),
-`DoMPJoinScreenUpdate` (`0x80182060`, 280 bytes), `DoCoopJoinScreenUpdate`
-(`0x801822dc`, 352 bytes), and `DoCoopUnjoin` (`0x8018265c`, 456 bytes).
-The bonus handler reuses its accepted constructor's `bonus%.2d text` literal.
-The outro's new suffix starts at `0x802b4c98` but shares earlier outro literals;
-the multiplayer global-options suffix starts at `0x802b1bbc` and shares Init's
-pool. The shell drafts reuse the pool already owned by the control-mask
-comparison and its accepted data context. Those are concrete grouping problems
-for the next batch, rather than missing event or controller interfaces.
+Later work resolved several literal pools that had kept drafts out of
+this batch. The multiplayer global-options handler now builds alongside
+its initializer. The co-op outro shares the other pause outro's labels.
+The bonus handler compares with its constructor as exact context.
+
+`DoMPJoinScreenUpdate` at `0x80182060` now builds exactly with the two
+join-package names also owned by `shell_dompcontrollerchecks`.
+The [co-op disconnect paths](frontend-shell-state.md#co-op-disconnects)
+use the full 68-byte package-name pool from `shell_control_masks`.
+Each comparison independently emits and verifies its own complete pool.
 
 ## Validation
 

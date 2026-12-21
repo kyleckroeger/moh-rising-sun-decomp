@@ -1,0 +1,40 @@
+{
+  "id": "compare_game_glare_resource",
+  "source": "src/game/game_glare_resource.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8006d208",
+      "size": 396
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029a848",
+      "size": 20
+    }
+  ],
+  "functions": [
+    {
+      "name": "Init__14CGlareResourceP24LevelFileContentsStruct_",
+      "address": "0x8006d208",
+      "size": 396,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "cosf": "0x80270840",
+    "TLT_LoadFromRepository__FPCcPiPb": "0x801a9c88",
+    "SwapShape__Q24EAGL3TARPC5SHAPE": "0x801e0dfc",
+    "SetClampMode__Q24EAGL3TARQ24EAGL9ClampMode": "0x801e0b6c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "comparison_functions": [
+    "Init__14CGlareResourceP24LevelFileContentsStruct_"
+  ],
+  "context_units": [],
+  "evidence": "docs/Rendering.md",
+  "profile_from": "game_glare_manager.json"
+}

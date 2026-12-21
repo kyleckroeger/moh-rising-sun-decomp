@@ -140,6 +140,16 @@ component accesses support the shared `PropPlane4` record view.
 
 ## Property setup and cleanup
 
+The [resource dispatcher](../src/bpd/load_property_and_pbsp.cpp) at
+`0x800f8c48` matches all 108 code bytes. It requests type 7 first and
+type 6 second, passing a null previous record for each lookup. It reads
+the first entry through the table at +8, then takes the payload pointer
+at entry offset +8. The call order is reversed. Type 6 goes to
+`LoadPropBSPTree` before type 7 goes to `LoadPropertyBPD`, with the same
+boolean forwarded to each loader. Both records are assumed to exist.
+[Isolated PowerPC tests](../tests/test_scene_cleanup.py) check the two
+flag values, distinct payloads and lookup order with stubbed loaders.
+
 `PatchUpAllPropertyData` connects the conversion helpers to the completed
 [FlexProp database loaders](FlexProp.md#database-loading-and-cleanup). Its caller,
 `LoadPropertyBPD` (`0x80120af0`, [now reconstructed](Paths.md)), converts the header and adds

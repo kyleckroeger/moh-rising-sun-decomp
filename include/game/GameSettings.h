@@ -237,7 +237,9 @@ struct SCoreGameSettings {
         int field_32074; // +0x32074; HandleBulletCollision tests its sign bit.
         struct {
             unsigned int friendlyFire : 1;
-            unsigned int unknown_32074 : 6;
+            unsigned int unknown_32074 : 2;
+            signed int verticalSplit : 1; // Mask 0x10000000, sign-extended by the popup loop.
+            unsigned int unknown_32074_4 : 3;
             signed int teams : 1; // Nonzero selects team deathmatch. ProDG reads this as a signed bit.
         };
     };

@@ -1,0 +1,30 @@
+{
+  "id": "compare_memstack_alloc",
+  "source": "src/memory/memstack_alloc.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801acc84",
+      "size": 68
+    }
+  ],
+  "functions": [
+    {
+      "name": "Alloc__8MemStackii",
+      "address": "0x801acc84",
+      "size": 68,
+      "binding": 1
+    }
+  ],
+  "externals": {},
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "profile_from": "memstack_lifecycle.json",
+  "evidence": "docs/Memory.md",
+  "context_units": [],
+  "comparison_functions": [
+    "Alloc__8MemStackii"
+  ]
+}

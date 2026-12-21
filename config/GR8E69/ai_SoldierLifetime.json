@@ -1,0 +1,81 @@
+{
+  "id": "ai_SoldierLifetime",
+  "source": "src/ai/SoldierLifetime.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800dd398",
+      "size": 796
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a2a9c",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__16CAISoldierObjectPv",
+      "address": "0x800dd398",
+      "size": 476,
+      "binding": 1
+    },
+    {
+      "name": "_._16CAISoldierObject",
+      "address": "0x800dd574",
+      "size": 320,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__9CAIObjectP8BSObject": "0x800d99c8",
+    "_vt.16CAISoldierObject": "0x802e7a38",
+    "__7CAISnap": "0x800deeb8",
+    "__10CAITacticsP10CAIPhysicsP12CAITargetingP9CAIObject": "0x800f3074",
+    "__19CAIThreatEvaluationP16CAISoldierObjectP10CAIPhysicsP8BSObject": "0x800f38e8",
+    "__26CMountedMachineGunBehavior": "0x800e2914",
+    "__14CSwordBehavior": "0x800e575c",
+    "__15CPistolBehavior": "0x800e5b20",
+    "__14CRifleBehavior": "0x800e5db8",
+    "__19CNullWeaponBehavior": "0x800e5fec",
+    "__18CBuddyLeadBehavior": "0x800e4658",
+    "__20CBuddyFollowBehaviorP15CAIActivityZone": "0x800e5188",
+    "__17CScriptedBehavior": "0x800e6fa8",
+    "__19CCoverpointBehavior": "0x800f1134",
+    "__24CGrenadeResponseBehavior": "0x800efd10",
+    "__17CPolemineBehavior": "0x800e6200",
+    "_._17CPolemineBehavior": "0x800e6250",
+    "_._24CGrenadeResponseBehavior": "0x800efdc8",
+    "_._19CCoverpointBehavior": "0x800f11ac",
+    "_._17CScriptedBehavior": "0x800e7018",
+    "_._20CBuddyFollowBehavior": "0x800e5200",
+    "_._18CBuddyLeadBehavior": "0x800e46b4",
+    "_._19CNullWeaponBehavior": "0x800e6044",
+    "_._14CRifleBehavior": "0x800e5e10",
+    "_._15CPistolBehavior": "0x800e5b78",
+    "_._14CSwordBehavior": "0x800e57b0",
+    "_._26CMountedMachineGunBehavior": "0x800e2990",
+    "_vt.9CAIModule": "0x802e7988",
+    "_._7CAISnap": "0x800deee4",
+    "_._9CAIObject": "0x800d9bc0",
+    "__dl__16CAISoldierObjectPv": "0x800dd394"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AISoldierObject.cpp",
+  "original_file_index": 982
+}

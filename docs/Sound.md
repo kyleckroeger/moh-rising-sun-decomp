@@ -444,8 +444,28 @@ has a 24-entry track pointer table at `+444` and 16 queued 24-byte events at `+6
 top nibble selects projects, the next nibble songs and the low 24 bits tracks. Member names are
 inferred. The [Frontline runtime follow-up](research/frontline-runtime.md)
 links `PATH_addmapfile` and registers complete partials for
-`PATH_createtrackfrombuf` and `PATH_event`. The `PATHI_sortprojects` struct
-swap and `PATHI_eventstart` still have unresolved compiler differences.
+`PATH_createtrackfrombuf` and `PATH_event`. Two additional AI-assisted reconstructions use the same ProDG 3.8.1
+profile as `sound_path_tracks`.
+
+- `PATHI_eventstart` at `0x80036144` matches all 1,100 bytes. It snapshots
+  all 220 track bytes. For a failed request, bit 7 of the cell's first byte
+  controls whether to roll back the track. The pending bit remains set in
+  that case. A different path postpones an event to the latest start time
+  and rolls back before setting its pending bit. The four-byte transition
+  at +20 packs volume, mode and a signed 16-bit node. The saved copy starts
+  at +24. The related CC0 Frontline draft
+  [PATHI_eventstart](https://github.com/kyleckroeger/moh-frontline-decomp/blob/9ce7833e4dab6dd788bb86b43216159d6b628b35/research/drafts/PATHI_eventstart.8010ee50.cpp)
+  informed the control-flow comparison. Rising Sun uses different layouts,
+  flag bits and queue handling. See [attribution](research/frontline-runtime.md).
+- `PATHI_sortprojects` at `0x80035808` orders the four records by signed ID
+  and exchanges entire records. The guarded comparison has the original
+  length of 412 bytes with 106 differing bytes (87.864075% objdiff).
+  Index arithmetic, address reuse and register allocation still differ.
+
+[The isolated tests](../tests/test_music_events.py) compare 12 event paths
+and all 24 permutations of four distinct project IDs plus two ties. They
+check complete track and project state and the order of stubbed music calls.
+Audio playback in the game has not been tested.
 
 The MicroTalk unpackers (`supmutf.c`, `supmutlf.c`, `supmutpf.c`) drive `Snd::CMTBLKDecf`, a 3,432-byte
 decoder. A state record has its decoder at `+40` (`supmutf.c`), `+28` (`supmutlf.c`) or `+52` (`supmutpf.c`);
@@ -551,9 +571,16 @@ backing allocation. The output setup and table generator agree on six
 halfwords per layout at `sndgs+0x6c`, indexed by output count. GameCube
 initialization specifies one through four outputs.
 
+The 232-byte `SNDI_equalpower` now links independently. It converts signed
+angles before computing the sine and cosine gains. Its aligned conversion
+and angular constants occupy 16 bytes at `0x802bf9d0`. A separate
+quarter-turn float at `0x802bf9e0` ends exactly where the table generator's
+three constants start. The two units retain the same satospkr profile.
+[The PPC fixtures](../tests/test_ea_audio_runtime.py) check endpoints,
+reversed and wrapped intervals, and one through four channels.
+
 | Registered comparison | Target bytes | Differing bytes | Remaining difference |
 | --- | ---: | ---: | --- |
-| `SNDI_equalpower` | 232 | 0 | Exact, unlinked. It shares a 32-byte constant section with the table generator. |
 | `SNDI_precalcaztospkrvol` | 1,044 | 8 | Two independent instructions change order before the azimuth loop. |
 | `SNDVOICEI_free` | 416 | 37 | Direct tick load in one branch shortens the routine by four bytes. |
 | `SNDPKTPLAY_create` | 244 | 84 | The compiler retains the player-table base across calls. The generated function is 232 bytes. |
@@ -880,3 +907,32 @@ versions with stubbed scene, math, and event calls. Cases cover null output
 pointers, signed quarter turns, speed sources, threshold equality, sound-off AI
 noise, dialogue routing, reload attachment, impact limits and both directions
 of a flyby. They do not exercise the mixer or actual playback.
+
+## EA-XA loop and DMA requests
+
+The four functions in [supxalf.cpp](../src/sound/ea/supxalf.cpp) now match
+together. The 648-byte unpacker works on 28-sample blocks. Modes through
+two align the first feed to a block, save the decoder's two prediction
+samples and restore them on later loops. Decoding into a temporary buffer
+discards the lead-in before an unaligned loop point. The two slots before
+its output follow the writes in
+[decodexac](../src/sound/ea/eaxadecf_blocks.cpp). The higher modes use the
+second data pointer and compare the number decoded with the remaining
+request *after* subtracting the decoded samples. This preserves the
+original test even when another decode is needed before refilling.
+The caller must supply valid loop bounds and data.
+
+The [DMA submission](../src/sound/ea/snddrv_dma_post.cpp) remains a
+comparison at 284 compiled bytes for a 288-byte target. It reuses the
+driver's existing profile and the [slot layout](../include/game/SoundDriverDMA.h)
+shared with the exact allocator, callback and resubmission code. A fresh
+slot stores the parameters and tick. Reposting reuses the old owner ID.
+Both round the transfer to 32 bytes, submit it and increment the request
+counter after restoring interrupts. ProDG folds the tick displacement
+into the symbol reference instead of loading the global base separately.
+
+[PowerPC tests](../tests/test_runtime_fragments.py) use the original
+EA-XA decoder, including its writes to the two preceding samples. They
+compare output, prediction history, bounds and decoder state. The DMA
+tests use the real slot allocator and stub interrupt and ARAM operations.
+These checks do not exercise playback or physical hardware.

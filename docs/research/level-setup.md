@@ -33,9 +33,19 @@ has four differing instruction bytes. Two pointer loads use the stack
 address directly instead of the equivalent iterator base. The original
 and native tests check null, missing, long and short names and variations.
 
+The matching model variable lookups used by
+[DrawInstance](../Rendering.md#material-animation-and-partition-visibility)
+walk 16-byte records. [find_first](../../src/eagl/eagl_model_variables.cpp)
+at `0x801dad94` matches 144 bytes and returns the first prefix match.
+[find_end](../../src/eagl/eagl_model_variable_end.cpp) at `0x801da9fc` matches
+156 bytes. It searches backward, returning one past the last matching name.
+It tests a 32-bit address sentinel before reading any candidate. Both return
+the table end on a miss. The [PowerPC cases](../../tests/test_level_setup.py)
+cover both records, an absent prefix, an empty prefix and a zero-length table.
+
 ## Remaining comparisons
 
-The [mesh initializer](static-mesh-init.md) and the [loader constructor and resolver](loader-resolution.md) have separate measurements. The remaining eight functions use the same guarded comparison workflow. Each row counts original executable bytes. Native sizes may differ.
+The [mesh initializer](static-mesh-init.md) and the [loader constructor and resolver](loader-resolution.md) have separate measurements. The remaining functions use the same guarded comparison workflow. Each row counts original executable bytes. Native sizes may differ.
 
 | Function | Target bytes | Native similarity |
 | --- | ---: | ---: |
@@ -43,7 +53,6 @@ The [mesh initializer](static-mesh-init.md) and the [loader constructor and reso
 | CCompartment::InitGeomExt, model loop | 444 | 82.85% |
 | CCompartment::BuildSymbolLookup | 592 | 84.70% |
 | CCompartment::GetVariableFromSymbolLookup for void pointers | 688 | 77.86% |
-| Model::VariableTable::find_first | 144 | 75.50% |
 | Model::SetTextures | 996 | 99.95% |
 | CStaticMesh::RegisterAllTextures | 248 | 86.02%, later [exact](static-mesh-init.md#shape-map-and-texture-registration) |
 | EAGL::PrintMessage | 212 | 66.92% |
@@ -67,3 +76,11 @@ The recursive walk computes a byte offset from the part index. The group pointer
 ## Runtime checks
 
 The PowerPC fixtures compare original and native calls with deterministic inputs. They cover nested instance and primer callbacks, skipped pointers, detail database sizing, relocation keys, model and shape registration, swap tags, material bindings, initial visibility, fallback lookup, collision chains, variable permissions, compressed animation buffers and diagnostic dispatch. They use controlled stream, allocation, loader and graphics services. They do not test a full level load or GPU output.
+
+## Compartment lifetime
+
+The GR8E69 constructor, destructor and DeInit at `0x8007062c`, `0x80070774` and `0x80070270` match the pinned executable. [CompartmentStorage.h](../../include/game/CompartmentStorage.h) enables the seven 16-byte vectors for these fragments. Destruction walks animated shapes in reverse container order, destroys each instance model and releases two lists of reference-counted loaders. The intervening pointer vector is named by analogy with the first model list. Its elements are only observed through container teardown here.
+
+DeInit disables drawing and unregisters each loaded model's matching texture references from the global animated and swap lists. The local animated list is destroyed and reconstructed between these walks. The two loops have distinct native texture iterator temporaries. An inline count accessor taking the list by reference preserves those lifetimes. The global object's symbol is resolved in the original `compartment.cpp` file scope.
+
+Only nonshared compartments delete the per-material binding vectors. The two shape collections and texture image are unregistered when the packed model table is absent. The header pointer is then cleared, instance loaders released, and any symbol table deleted and cleared. [PowerPC checks](../../tests/test_geometry_effects.py) exercise the shared and nonshared paths with and without packed models.

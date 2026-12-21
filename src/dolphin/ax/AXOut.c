@@ -26,6 +26,72 @@ static void __AXDSPInitCallback(void* task);
 static void __AXDSPResumeCallback(void* task);
 static void __AXDSPDoneCallback(void* task);
 
+// GR8E69 stores the frame profile immediately after the DSP task.
+// Its last eight bytes alias the start of AXSPB's studio. See docs/Dolphin.md.
+typedef struct AXFrameStorage {
+    DSPTaskInfo task;
+    AXPROFILE profile;
+} AXFrameStorage;
+typedef char AXProfileSizeCheck[sizeof(AXPROFILE) == 56 ? 1 : -1];
+typedef char AXTaskSizeCheck[sizeof(DSPTaskInfo) == 80 ? 1 : -1];
+#define AX_FRAME_PROFILE (((AXFrameStorage*)(u32)&__AXDSPTask)->profile)
+
+void __AXOutNewFrame(u32 lessDspCycles) {
+    u32 cl;
+    AXPROFILE* profile;
+    u8* src;
+    u8* dest;
+    u32 i;
+
+    AX_FRAME_PROFILE.axFrameStart = OSGetTime();
+    __AXSyncPBs(lessDspCycles);
+    __AXPrintStudio();
+    cl = __AXGetCommandListAddress();
+
+    DSPSendMailToDSP(0xBABE0180);
+    do {} while (DSPCheckMailToDSP() != 0);
+
+    DSPSendMailToDSP(cl);
+    do {} while (DSPCheckMailToDSP() != 0);
+
+    __AXServiceCallbackStack();
+    AX_FRAME_PROFILE.auxProcessingStart = OSGetTime();
+    __AXProcessAux();
+    AX_FRAME_PROFILE.auxProcessingEnd = OSGetTime();
+    AX_FRAME_PROFILE.userCallbackStart = OSGetTime();
+
+    if (__AXUserFrameCallback) {
+        __AXUserFrameCallback();
+    }
+
+    AX_FRAME_PROFILE.userCallbackEnd = OSGetTime();
+    __AXNextFrame(__AXOutSBuffer, &__AXOutBuffer[__AXOutFrame][0]);
+    __AXOutFrame += 1;
+
+    if (__AXOutputBufferMode == 1) {
+        __AXOutFrame %= 3;
+    } else {
+        __AXOutFrame &= 1;
+        AIInitDMA((u32)&__AXOutBuffer[__AXOutFrame][0], 0x280);
+    }
+
+    AX_FRAME_PROFILE.axFrameEnd = OSGetTime();
+    AX_FRAME_PROFILE.axNumVoices = __AXGetNumVoices();
+    profile = (void*)__AXGetCurrentProfile();
+
+    if (profile) {
+        i = sizeof(AXPROFILE);
+        dest = (u8*)profile;
+        src = (u8*)((u32)&__AXDSPTask + sizeof(__AXDSPTask));
+
+        while (i != 0) {
+            *dest = *src;
+            dest++;
+            src++;
+            i--;
+        }
+    }
+}
 
 void __AXOutAiCallback(void) {
     if (__AXOutDspReady == 0) {

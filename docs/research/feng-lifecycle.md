@@ -121,11 +121,11 @@ comparisons and records the verified inputs.
 
 ## Follow-up
 
-The track overload of `FEInterpLinear` remains research only: its null-key branch
-needs further review before a useful maintained reconstruction. Static initializer
-wrappers also remain out of this batch. Closer compiler scheduling for
-`FEPackage::UpdateObject` and the constructor, and independent promotion of the
-previous batch's exact-unlinked helpers, are narrower follow-up opportunities.
+The [linear track evaluation](feng-animation-lists.md#linear-track-evaluation)
+now matches. An isolated test confirms the original low-address read for
+a synthetic nonempty mode-2 track. The [exact helper follow-up](feng-animation-lists.md)
+also covers the stepped wrapper and matrix identity. Static initializer
+wrappers were outside the scope of the original lifecycle batch.
 
 ## Recorded comparison measurements
 

@@ -860,6 +860,18 @@
       "modified": false
     },
     {
+      "path": "src/dolphin/base/PPCDisableSpeculation.c",
+      "upstream_path": "src/base/PPCArch.c",
+      "upstream_sha256": "e26f80e234006c55db21badab9e21260a3c28891a58a737075b0362520740443",
+      "modified": true
+    },
+    {
+      "path": "src/dolphin/base/PPCFpscr.c",
+      "upstream_path": "src/base/PPCArch.c",
+      "upstream_sha256": "e26f80e234006c55db21badab9e21260a3c28891a58a737075b0362520740443",
+      "modified": true
+    },
+    {
       "path": "src/dolphin/card/CARDBios.c",
       "upstream_path": "src/card/CARDBios.c",
       "upstream_sha256": "0da2bddb2117f166b7321141b1134f25c323c4dc27fe41339b0cbf0b6652d876",
@@ -1187,6 +1199,12 @@
       "modified": true
     },
     {
+      "path": "src/dolphin/gx/GXLoadTexMtxImm.c",
+      "upstream_path": "src/gx/GXTransform.c",
+      "upstream_sha256": "2e99c84f499da2e7cfd89159fd691d332514c7bbe8303df8007b5d618ca5ff56",
+      "modified": true
+    },
+    {
       "path": "src/dolphin/gx/GXMisc.c",
       "upstream_path": "src/gx/GXMisc.c",
       "upstream_sha256": "9f39645d3687cbd2fb63b6dfcbe6ccb2b3e6177f9b8ab6b3d0324d54132d8e05",
@@ -1205,6 +1223,12 @@
       "modified": true
     },
     {
+      "path": "src/dolphin/gx/GXSetProjection.c",
+      "upstream_path": "src/gx/GXTransform.c",
+      "upstream_sha256": "2e99c84f499da2e7cfd89159fd691d332514c7bbe8303df8007b5d618ca5ff56",
+      "modified": true
+    },
+    {
       "path": "src/dolphin/gx/GXTev.c",
       "upstream_path": "src/gx/GXTev.c",
       "upstream_sha256": "916fe62c2bd88e378da5b71a523b26dbb068ed5bbda8311fe3668065e98eac1a",
@@ -1217,9 +1241,27 @@
       "modified": false
     },
     {
+      "path": "src/dolphin/gx/GXViewport.c",
+      "upstream_path": "src/gx/GXTransform.c",
+      "upstream_sha256": "2e99c84f499da2e7cfd89159fd691d332514c7bbe8303df8007b5d618ca5ff56",
+      "modified": true
+    },
+    {
+      "path": "src/dolphin/gx/GXWriteMtx.h",
+      "upstream_path": "src/gx/GXTransform.c",
+      "upstream_sha256": "2e99c84f499da2e7cfd89159fd691d332514c7bbe8303df8007b5d618ca5ff56",
+      "modified": true
+    },
+    {
       "path": "src/dolphin/gx/__gx.h",
       "upstream_path": "src/gx/__gx.h",
       "upstream_sha256": "97e9a947033670f7d5c1aa1d83f4bdc141a1053c78ed0790d8f423488f31754c",
+      "modified": true
+    },
+    {
+      "path": "src/dolphin/mtx/PSMtx.c",
+      "upstream_path": "src/mtx/mtx.c",
+      "upstream_sha256": "32b7a996496d986f736f3eaf6c423a132c3867cf5df52a30e2080b78a85729c3",
       "modified": true
     },
     {
@@ -1332,6 +1374,12 @@
       "upstream_path": "src/os/OSMutex.c",
       "upstream_sha256": "4e604e4f34cbea5246aff955fd852e988cc1a784b6d0fcdabf85326baa50f37e",
       "modified": false
+    },
+    {
+      "path": "src/dolphin/os/OSPSInit.c",
+      "upstream_path": "src/os/OS.c",
+      "upstream_sha256": "6947478948831f23881fe744bd3a6850a37b09677ab8f0dc601d58512a2a8caf",
+      "modified": true
     },
     {
       "path": "src/dolphin/os/OSReset.c",

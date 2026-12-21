@@ -1,4 +1,4 @@
-// HandlerSaveSlotSelect, the save slot screen; see docs/Frontend.md.
+// AI-assisted GR8E69 reconstruction. See docs/research/frontend-menu-events.md.
 #include "PackageHandlers.h"
 #include "GameSettings.h"
 #include "GameSettingsViews.h"
@@ -8,3 +8,27 @@
 HandlerSaveSlotSelect::HandlerSaveSlotSelect() {}
 HandlerSaveSlotSelect::~HandlerSaveSlotSelect() {}
 void HandlerSaveSlotSelect::Push() { HandlerSaveSlotBase::Push("SaveSlotSelect.fng"); }
+
+#ifdef DECOMP_COMPARE
+void HandlerSaveSlotSelect::OnAccept() {
+    unsigned int player = 0;
+    if (g_Shell.inCoop) {
+        player = !shell->IsCoopOnTop(package->controlMask);
+    } else if (g_Shell.inMultiplayer) {
+        int joined = g_Shell.coopJoinBits;
+        int index = 0;
+        player = package->controlMask;
+        for (int i = 0; i < 4; ++i) {
+            if ((joined >> i) & 1) {
+                if (player & (1 << i)) {
+                    player = index;
+                    break;
+                }
+                ++index;
+            }
+        }
+    }
+    g_GameSettings.StoreSaveData(GetSelection(), player);
+    Swap("SaveProfile.fng", package);
+}
+#endif

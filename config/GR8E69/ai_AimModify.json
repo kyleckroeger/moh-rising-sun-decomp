@@ -1,0 +1,52 @@
+{
+  "id": "ai_AimModify",
+  "source": "src/eala/AimModify.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8007d8a0",
+      "size": 4396
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029b178",
+      "size": 28
+    }
+  ],
+  "functions": [
+    {
+      "name": "ModifyPose__Q34EALA9Character11AimModifierfPf",
+      "address": "0x8007d8a0",
+      "size": 4396,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "sqrtf": "0x80270538",
+    "cosf": "0x80270840",
+    "OrthoInverse__Q24EAGL9Transform": "0x801e25c8",
+    "TransformPoint__CQ24EAGL9TransformRC6COORD3R6COORD3": "0x801e1ad0",
+    "BuildQT__Q24EAGL9Transformfffffff": "0x801e2764"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AimModifier.cpp",
+  "original_file_index": 558
+}

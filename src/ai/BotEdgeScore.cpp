@@ -1,5 +1,4 @@
-// AI-assisted partial reconstruction from GR8E69. See docs/Behaviors.md.
-#if defined(DECOMP_COMPARE)
+// AI-assisted reconstruction from GR8E69. See docs/Behaviors.md.
 #include "BotEdgeGeometry.h"
 #include "AIBot.h"
 
@@ -10,6 +9,9 @@ int IsPointVisible(const CVector3 &, const CVector3 &);
 extern int s_nVisChecks;
 extern sCoverData s_CoverData;
 extern float s_BestScore;
+
+static inline float PointX(const CVector3 *point) { return point->x; }
+static inline float PointY(const CVector3 *point) { return point->y; }
 
 int CAreaEdge::CalcCoverScore(int areaIndex, const CVector3 &target, const CVector3 &position, CBotObject *bot,
                               float minimum, float maximum, int last) {
@@ -41,7 +43,7 @@ int CAreaEdge::CalcCoverScore(int areaIndex, const CVector3 &target, const CVect
                 score += range - maximum;
             score -= (range - distance) * 0.5f;
             score -= facing * CosAngleFactor;
-            DebugMsg("CalcCoverScore ( %.2f, %.2f ) = %.2f", (ends + i)->x, (ends + i)->y, score);
+            DebugMsg("CalcCoverScore ( %.2f, %.2f ) = %.2f", PointX(ends + i), PointY(ends + i), score);
             if (!(score >= s_BestScore) && !TeammateUsingCoverPoint(vertex, bot)) {
                 int visible = IsPointVisible(ends[i], target);
                 ++s_nVisChecks;
@@ -60,4 +62,3 @@ int CAreaEdge::CalcCoverScore(int areaIndex, const CVector3 &target, const CVect
     }
     return found;
 }
-#endif

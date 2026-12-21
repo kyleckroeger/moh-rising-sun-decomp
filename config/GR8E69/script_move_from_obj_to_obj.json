@@ -1,0 +1,50 @@
+{
+  "id": "script_move_from_obj_to_obj",
+  "source": "src/script/move_from_obj_to_obj.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80112aa0",
+      "size": 472
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a5e6c",
+      "size": 16
+    }
+  ],
+  "functions": [
+    {
+      "name": "BIFunc_MoveFromObjToObj__FPPiPv",
+      "address": "0x80112aa0",
+      "size": 472,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_iCurrentBIFIndex": "0x803263e4",
+    "g_pBuiltInFunctions": "0x8032638c",
+    "g_scene": "0x803e6d90",
+    "GetPlayer__C6CScenei": "0x8014ac08",
+    "GetPosition__C13TriggerObjectR8CVector3": "0x80122c4c",
+    "Distance__C8CVector3RC8CVector3": "0x8007bcd4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "bsbifunc.cpp",
+  "original_file_index": 1146
+}

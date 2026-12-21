@@ -5,6 +5,6 @@
 // The second table of the handlers that scan memory cards.
 struct CMemoryCard::ScanTask {
     virtual ~ScanTask() {}
-    virtual void Execute(const char *, unsigned int);
+    virtual void Execute(const char *, unsigned int) = 0;
 };
 #endif

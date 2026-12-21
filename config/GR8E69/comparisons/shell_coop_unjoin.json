@@ -1,0 +1,49 @@
+{
+  "id": "compare_shell_coop_unjoin",
+  "source": "src/frontend/shell_coop_unjoin.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8018265c",
+      "size": 456
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802ae3ec",
+      "size": 68
+    }
+  ],
+  "functions": [
+    {
+      "name": "DoCoopUnjoin__12ShellManagerP9FEPackageSc",
+      "address": "0x8018265c",
+      "size": 456,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GetPortNumFromControlMask__12ShellManagerUl": "0x8018283c",
+    "IsCoopOnTopFromPortNum__12ShellManagerUc": "0x80182644",
+    "ResetCoopJoinInfoFromPortNum__12ShellManagerUc": "0x801824ac",
+    "GetNumCoopPlayers__12ShellManager": "0x80182914",
+    "FEHashUpper__FPCc": "0x800499a4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "shellManager.cpp",
+  "original_file_index": 1580,
+  "evidence": "docs/research/frontend-shell-state.md",
+  "profile_from": "shell_mp_join_screen.json",
+  "comparison_functions": [
+    "DoCoopUnjoin__12ShellManagerP9FEPackageSc"
+  ],
+  "context_units": [
+    "shell_dompcontrollerchecks",
+    "shell_mp_join_screen"
+  ],
+  "shared_rodata": {
+    ".rodata": "compare_shell_control_masks"
+  }
+}

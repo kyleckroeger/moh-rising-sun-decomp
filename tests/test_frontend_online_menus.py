@@ -55,6 +55,81 @@ class OnlineMenuTests(unittest.TestCase):
                 strings(r)
                 yield r
 
+    def test_pause_movie_waits(self):
+        for r in self.machines("compare_pausemenu_movie_waits"):
+            r.at("WaitScreen__Fv", lambda: r.tracecall("wait"))
+            for what in ("Historical", "Letters"):
+                r.trace.clear()
+                r.call("Play" + what + "Movie__10CPauseMenu", OBJ)
+                self.assertEqual(r.trace, [("wait",)] * 3)
+
+    def test_leaderboard_overlay(self):
+        for r in self.machines("compare_handler_leaderboard"):
+            for flags, mode, suffix in [(0, 0, ""), (0x01000000, 1, "Team"),
+                                        (0x81000000, 2, "Team")]:
+                r.trace.clear()
+                r.wr(SETUP + 0x58, flags)
+                r.call("HandleEvent__18HandlerLeaderboardUiP8FEObjectUl", OBJ,
+                       hash_name("Open Leaderboard"), 0, 5)
+                self.assertEqual(r.rd(OBJ + 0x50), mode)
+                self.assertEqual(r.trace[-2:], [
+                    ("sound", 11), ("push", ENG, "MPLeaderboardOverlay" + suffix + ".fng", PKG, 5)
+                ])
+
+    def test_leaderboard_rows(self):
+        # Use the original reserve and sort specializations. Only the drawing,
+        # allocator and game-specific actor lookups need simulated services.
+        for team, both, grow in ((False, True, False), (True, True, False),
+                                 (True, False, False), (True, True, True)):
+            traces = []
+            for r in self.machines("compare_handler_leaderboard"):
+                r.wr(SETUP + 0x58, 0x01000000 if team else 0)
+                r.wr(addr("g_NumPlayers"), 2)
+                r.wr(addr("g_NumBotsCreated"), 1)
+                r.wr(addr("g_BotMan") + 0x40, EXTRA + 0x200)
+                r.string_stubs()
+                r.at("GetPlayer__C6CScenei", lambda: EXTRA + r.rr(4) * 0x100)
+                r.at("__builtin_new", lambda: allocate(r.rr(3)))
+                r.at("__builtin_delete", lambda: r.tracecall("free", r.rr(3)))
+                allocations = []
+
+                def allocate(size):
+                    base = 0x10100000 + sum(allocations)
+                    allocations.append(size)
+                    return base
+
+                if grow:
+                    # Force both slow append paths by leaving the vector empty.
+                    r.at("reserve__Q24_STLt6vector2ZQ218HandlerLeaderboard6Player"
+                         "ZQ24_STLt9allocator1ZQ218HandlerLeaderboard6PlayerUi", lambda: None)
+                for i, name in enumerate(("left", "right", "bot")):
+                    actor = EXTRA + 0x100 * i
+                    table = VT + 0x400 * i
+                    r.wr(actor, table)
+                    r.cstring(actor + 16, name)
+                    r.wr(CORE + 0x32078 + 24 * i, 0, 0, 3 + i, 2 + i, 1)
+                    r.slot(table, 688, lambda actor=actor: actor + 16)
+                    r.slot(table, 696, lambda i=i: int(i == 1 or not both))
+                    r.slot(table, 704, lambda i=i: i)
+                r.at("drawTeamTotals__18HandlerLeaderboardiiPCQ218HandlerLeaderboard6Player",
+                     lambda: r.tracecall("team", r.rr(4), r.rr(5), r.rd(r.rr(6) + 12),
+                                         r.rd(r.rr(6) + 16), r.rd(r.rr(6) + 20), r.rd(r.rr(6) + 28)))
+                r.at("drawPlayerData__18HandlerLeaderboardiPCQ218HandlerLeaderboard6Player",
+                     lambda: r.tracecall("row", r.rr(4), r.text(r.rr(5)), r.rd(r.rr(5) + 20)))
+                r.call("HandleEvent__18HandlerLeaderboardUiP8FEObjectUl", OBJ,
+                       hash_name("Draw Leaderboard"), 0, 1)
+                traces.append((r.trace, allocations))
+                rows = [entry for entry in r.trace if entry[0] == "row"]
+                self.assertEqual(sorted((e[2], e[3]) for e in rows), [("bot", 2), ("left", 0), ("right", 1)])
+                self.assertEqual([e[1] for e in rows], [0, 1, 3] if team and both else [0, 1, 2])
+                if team and both:
+                    self.assertIn(("team", 0, 0, 8, 6, 2, 2), r.trace)
+                    self.assertIn(("team", 1, 2, 4, 3, 1, 1), r.trace)
+                if team and not both:
+                    self.assertIn(("team", 1, 0, 12, 9, 3, 3), r.trace)
+                self.assertEqual(allocations, [32, 64, 128] if grow else [96])
+            self.assertEqual(traces[0], traces[1])
+
     def test_online_launcher(self):
         for r in self.machines("handler_netconfwarning"):
             r.wr(CORE + 0x32074, 0xE0000000)

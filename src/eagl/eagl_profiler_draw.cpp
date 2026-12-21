@@ -3,15 +3,11 @@
 #include "EAGLRenderContext.h"
 #include "EAGLDraw.h"
 #include "EAGLMaterial.h"
+#include "Font.h"
 
 using namespace EAGL;
 
-// Only the word at +32 written by the overlay has been identified.
-struct ProfilerFontView {
-    unsigned char unknown[32];
-    unsigned int colour;
-};
-extern ProfilerFontView* FONTstand;
+extern FONT* FONTstand;
 extern int TIMERhz;
 extern "C" unsigned int TIMER_gettick();
 
@@ -34,7 +30,7 @@ void ProfilerRegion::DrawRegions() {
     }
     gViewport->BeginView();
     if (FONTstand)
-        FONTstand->colour = 0xaaaaaaff;
+        FONTstand->color = 0xaaaaaaff;
     unsigned int count;
     for (int pass = 0; pass < 3; ++pass) {
         float x = gXPosition;

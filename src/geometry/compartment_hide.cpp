@@ -1,5 +1,4 @@
 // AI-assisted adaptation of Frontline src/game/compartment.cpp (CC0). See docs/Rendering.md.
-#ifdef DECOMP_COMPARE
 #include "profile.h"
 #include <vector>
 #include "Compartment.h"
@@ -23,8 +22,11 @@ void CCompartment::HideNodes(PartitionNode *node) {
             LeafNode::Table *table = ((LeafNode *)node)->table;
             int count = models.end() - models.begin();
             for (int part = 0; part < count; ++part) {
-                LeafNode::Group *group = ((LeafNode::Group **)table)[1 + part];
-                EAGL::Model *model = models.begin()[part];
+                // Group pointers follow the table's four-byte count.
+                LeafNode::Group **entry = (LeafNode::Group **)table + part;
+                LeafNode::Group *group = entry[1];
+                EAGL::Model **modelEntry = &models.begin()[part];
+                EAGL::Model *model = *modelEntry;
                 if (!group) {
                     continue;
                 }
@@ -38,5 +40,3 @@ void CCompartment::HideNodes(PartitionNode *node) {
         node->words[1] &= ~0x800;
     }
 }
-
-#endif

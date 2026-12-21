@@ -39,7 +39,7 @@ public:
     static int gLastCompBlockIdx;
     int Optimize(int);
     RenderMethod* method;
-    int unknown_04;
+    unsigned char* pcode;
     EAGLInternal::ParameterSlot parameters[1]; // Variable-length tail.
 };
 

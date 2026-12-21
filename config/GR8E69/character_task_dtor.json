@@ -1,0 +1,46 @@
+{
+  "id": "character_task_dtor",
+  "source": "src/eala/character_task_dtor.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8008ffb0",
+      "size": 180
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._Q34EALA9Character4Task",
+      "address": "0x8008ffb0",
+      "size": 180,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_._9IObserver": "0x8014ad64",
+    "_._8ISubject": "0x8014acd0",
+    "__builtin_delete": "0x801a8990",
+    "_vt.Q34EALA9Character4Task": "0x802e3f38",
+    "_vt.Q34EALA9Character4Task.8ISubject": "0x802e3f10",
+    "_vt.Q24EALA8Resource": "0x802e2ed8"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ]
+}

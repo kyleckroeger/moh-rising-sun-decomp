@@ -50,6 +50,38 @@ def projector(r, initialized):
     return r.rf(private('projector.cpp', 'g_MOH3TextureProjector'), 16), r.trace
 
 
+def construct_projector(r, initialized):
+    def init():
+        r.wr(addr('_7CMatrix.s_ClassInit'), 1)
+        r.tracecall('init')
+
+    resource, fields = DATA + 0x40, DATA + 0x80
+    r.u.mem_write(OBJ, b'\xa5' * 608)
+    r.wr(DATA, resource)
+    r.wr(resource + 8, fields)
+    for i in range(2, 7):
+        field = DATA + i * 0x100
+        r.wr(fields + i * 4, field)
+        if i == 2:
+            r.wr(field + 8, 9)
+        else:
+            r.wf(field + 8, i + 0.5)
+    r.wr(addr('_7CMatrix.s_ClassInit'), initialized)
+    r.at('InitClass__7CMatrix', init)
+    trace(r, 'GetSlot__7CMatrixUi', 2)
+    trace(r, 'UpdateProjection__10CProjector', 1)
+    result = r.call('__10CProjectorR19CProjectorSystemDef', OBJ, DATA)
+    return (result, memory(r, OBJ, 608), r.rf(OBJ + 564, 6), r.rd(OBJ + 588),
+            r.rd(OBJ + 592), r.rd(OBJ + 596), r.trace)
+
+
+def destroy_projector(r, deleting):
+    for method, count in [('_._11CVolFrustum', 2), ('_._9IObserver', 2), ('__dl__10CProjectorPv', 1)]:
+        trace(r, method, count)
+    r.call('_._10CProjector', OBJ, deleting)
+    return r.rd(OBJ), r.trace
+
+
 def move(r, x, y, direction, occupied):
     boxes = private('handlerMPBots.cpp', 'PlayerBoxes')
     r.u.mem_write(boxes, bytes(48))
@@ -182,6 +214,23 @@ class CharacterAndShellTests(unittest.TestCase):
             matrix, log = self.check('projector_state_setup', projector, initialized)
             self.assertEqual(log, [] if initialized else [('init',)])
             self.assertEqual(matrix, (1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, -1.5, -7.5, -4, 1))
+
+    def test_projector_lifetime(self):
+        for initialized in (0, 1):
+            result = self.check('projector_ctor', construct_projector, initialized)
+            obj, storage, params, kind, enabled, definition, log = result
+            self.assertEqual((obj, kind, enabled, definition), (OBJ, 9, 1, DATA))
+            self.assertEqual(storage[24:64], bytes(40))
+            self.assertEqual(params, (10, 3.5, 4.5, 5.5, 6.5, 1))
+            calls = [('GetSlot__7CMatrixUi', OBJ + 368, 0), ('UpdateProjection__10CProjector', OBJ)]
+            self.assertEqual(log, calls if initialized else [('init',)] + calls)
+        for deleting in (0, 1, 2, 3):
+            table, log = self.check('projector_dtor', destroy_projector, deleting)
+            self.assertEqual(table, addr('_vt.10ISceneNode'))
+            expected = [('_._11CVolFrustum', OBJ + 64, 2), ('_._9IObserver', OBJ, 0)]
+            if deleting & 1:
+                expected.append(('__dl__10CProjectorPv', OBJ))
+            self.assertEqual(log, expected)
 
     def test_move(self):
         for direction, index in [(1, 8), (2, 4), (3, 3), (4, 2)]:

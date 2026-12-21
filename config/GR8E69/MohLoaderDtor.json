@@ -1,0 +1,45 @@
+{
+  "id": "MohLoaderDtor",
+  "source": "src/game/MohLoaderDtor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80278e38",
+      "size": 52
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.9MohLoader",
+      "address": "0x802e1510",
+      "size": 64,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._9MohLoader",
+      "address": "0x80278e38",
+      "size": 52,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__builtin_delete": "0x801a8990",
+    "__pure_virtual": "0x8026c80c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

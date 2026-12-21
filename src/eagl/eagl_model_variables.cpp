@@ -1,18 +1,20 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/level-setup.md.
-#ifdef DECOMP_COMPARE
 #include "EAGLModel.h"
 #include <string.h>
-
 namespace EAGL {
 Model::VariableTable::Iterator Model::VariableTable::find_first(const char *prefix) const {
     Iterator it(variables);
-    while (it != end()) {
-        const char *name = it.variable->name;
-        if (!strncmp(prefix, name, strlen(prefix)))
+    for (;;) {
+        const Iterator &stop = Iterator(variables + count);
+        if (it.variable == stop.variable) {
             break;
-        ++it.variable;
+        }
+        const char *name = it.variable->name;
+        if (!strncmp(prefix, name, strlen(prefix))) {
+            return it;
+        }
+        it.variable++;
     }
     return it;
 }
-}
-#endif
+} // namespace EAGL

@@ -38,6 +38,40 @@ def aim_lifecycle(r, first, last, tip, delete):
     return states, r.trace
 
 
+def modify_pose(r, enabled, reset, active, step, path_length, count):
+    def get_target():
+        r.tracecall('target', r.rr(3))
+        r.wf(r.rr(4), 2, 4, 1)
+
+    def get_transform():
+        r.tracecall('transform', r.rr(3))
+        r.wf(r.rr(4), 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, -2, 0, 1)
+
+    # The client returns a world-space point and a translated transform.
+    # The original EAGL transform operations execute on both sides.
+    r.wr(SLOTS, MAP)
+    r.slot(MAP, 16, get_target)
+    r.slot(MAP, 8, get_transform)
+    r.at('sqrtf', r.sqrt)
+    r.at('cosf', lambda: r.fw(1, math.cos(r.fr(1))))
+    r.wr(OBJ + 8, enabled, reset, active, 0, 1, 2)
+    r.wf(OBJ + 32, 2.5, 1, 0.75, math.cos(0.375), math.sin(0.375), 0.9)
+    r.wr(OBJ + 56, SLOTS)
+    # Opposite signs exercise both interpolation branches.
+    for i, sign in enumerate((1, -1)):
+        r.wr(OBJ + 60 + i * 20, 1 - i)
+        r.wf(OBJ + 64 + i * 20, 0.6, 0, 0, 0.8 * sign)
+    r.wr(OBJ + 220, 0, 1, 2)
+    r.wr(OBJ + 316, OBJ + 60, 0, count, 8, 0, -1)
+    r.wr(OBJ + 340, OBJ + 220, 0, path_length, 24, 0, -1)
+    for i in range(3):
+        r.wf(OUTPUT + i * 48, 1, 1, 1, 1, 0, 0, 0, 1, 0.125 * i, 0, 0, 1)
+    r.wf(OUTPUT + 2 * 48 + 16, 0, 0, 0.6, 0.8)
+    r.fw(1, step)
+    r.call('ModifyPose__' + AIM + 'fPf', OBJ, OUTPUT)
+    return memory(r, OBJ, 364), memory(r, OUTPUT, 144), r.trace
+
+
 def sample(r, entry, time, mask, interpolate=False, sparse=False, fps=False, previous=0):
     r.wr(OBJ + 12, MAP)
     r.u.mem_write(OBJ + 16, struct.pack('>HBBI', previous, fps, 2, 0))
@@ -94,6 +128,30 @@ class AimAndStateless(unittest.TestCase):
                     self.assertEqual(struct.unpack_from('>I4f', states[1], 60), (4, 0, 0, 0, 1))
                 self.assertEqual(struct.unpack_from('>3I', states[3], 8), (0, 1, 0))
                 self.assertEqual(struct.unpack_from('>f', states[3], 36), (1.0,))
+
+    def test_aim_pose(self):
+        cases = [(0, 0, 0, 0.125, 3, 2), (0, 1, 0, 0.125, 3, 2),
+                 (0, 1, 0, 0.25, 3, 2), (1, 0, 1, 0.125, 3, 2),
+                 (1, 0, 0, 0.125, 3, 2), (1, 0, 0, 0.5, 2, 2),
+                 (1, 0, 0, 0.125, 0, 0)]
+        for case in cases:
+            with self.subTest(case=case):
+                enabled, reset, active, step, _, count = case
+                result = modify_pose(self.linked('ai_AimModify'), *case)
+                self.assertEqual(result, modify_pose(Run(), *case))
+                state, pose, log = result
+                expected = [('target', SLOTS), ('transform', SLOTS)] if enabled and not active else []
+                self.assertEqual(log, expected)
+                self.assertEqual(struct.unpack_from('>f', state, 36)[0], 1 - 4 * step if reset else 1)
+                if reset and step == 0.25:
+                    self.assertEqual(struct.unpack_from('>I', state, 12)[0], 0)
+                    for i in range(count):
+                        self.assertEqual(struct.unpack_from('>4f', state, 64 + i * 20), (0, 0, 0, 1))
+                rotations = [struct.unpack_from('>4f', pose, 16 + i * 48) for i in range(2)]
+                for q in rotations:
+                    self.assertAlmostEqual(sum(x * x for x in q), 1, places=5)
+                changed = any(q != (0, 0, 0, 1) for q in rotations)
+                self.assertEqual(changed, bool(count and (enabled or reset)))
 
     def test_stateless_vectors(self):
         for entry, suffix, masks in [('EvalSQTfast', 'fast', (None, 5)),

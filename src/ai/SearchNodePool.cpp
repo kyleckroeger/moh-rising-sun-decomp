@@ -3,6 +3,7 @@
 #include "AISplinePath.h"
 #include "AIPathSearch.h"
 #include "CLine2.h"
+#include "SearchNodePool.h"
 void DebugMsg(const char *, ...);
 
 static inline CVector2 Flat(float x, float y) {
@@ -12,16 +13,7 @@ static inline CVector2 Flat(float x, float y) {
     return v;
 }
 
-// Links a pool's nodes into a free list; its body is an out-of-line instance elsewhere.
-class CAreaSearchNodePoolInit {
-public:
-    CAreaSearchNodePoolInit(CAreaSearchNode *pool, int count) : pool(pool), count(count) {}
-    void Init();
-    CAreaSearchNode *pool;
-    int count;
-};
-
-extern CAreaSearchNode s_rsnAreaAStarSearchNodePool[];
+extern unsigned char s_rsnAreaAStarSearchNodePool[];
 extern CAreaSearchNodePoolInit s_AStarSearchNodePoolInit;
 extern CAreaSearchNode *s_rsnAreaAStarSearchNodeFreeList;
 
@@ -68,7 +60,7 @@ void CAreaSearchNode::DeleteNode(CAreaSearchNode *node) {
 }
 
 void CAreaSearchNode::Reset() {
-    CAreaSearchNodePoolInit init(s_rsnAreaAStarSearchNodePool, 1228);
+    CAreaSearchNodePoolInit init(reinterpret_cast<CAreaSearchNode *>(s_rsnAreaAStarSearchNodePool), 1228);
     init.Init();
 }
 

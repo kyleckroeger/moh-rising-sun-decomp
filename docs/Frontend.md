@@ -38,14 +38,11 @@ zero to three. `CalculatePerformanceRating` reads its thresholds from level reso
 to 79, and defaults its top bonus threshold to the level's bonus objective count.
 `Timestamp` is the save time's class, per `Now__9Timestamp`.
 
-Not yet exact: `SetIfCurrentWeaponSelectable` (5 differences), `ActivateCheatNamed_All`,
-`ActivateCheatNamed_Unlock` (register allocation only), `ResetDMStats` (an
-unreduced multiply in its loop) and `SCoreGameSettings::TotalReset`, whose loop treats the word
-before each player's data as belonging to the entry being set up. The landed
-`SMPPlayerSlot` view places that word first because `Respawn` and `SetHealthMax` compile
-to that form; the two views have not been reconciled. `SPlayerProfile::TotalReset` still needs the
-`DEFAULT` literal from the movie settings fragment. The [new settings matches](research/frontend-profile-reset.md)
-include the SKU parser with its shared `game` literal, save-point dispatch, difficulty and slow motion.
+The [settings notes](research/frontend-profile-reset.md) cover the SKU parser
+and its shared `game` literal, save-point dispatch, difficulty, slow motion,
+multiplayer resets and the guarded player profile reset. The player reset
+now reproduces the shared `DEFAULT` literal owned by the movie settings
+fragment. Its remaining differences are in the generated instructions.
 
 ## FEng library
 
@@ -430,3 +427,14 @@ slashes are normalized and the first `.bmp` is changed to `.gsh`.
 [PowerPC probes](../tests/test_load_image.py) check read failures,
 alignment, all eight SKU values and representative paths using stubbed
 DVD and string calls.
+
+## Default game interface
+
+Eight adjacent [FEGameInterface callbacks](../src/frontend/fe_game_interface.cpp)
+match at `0x8028c8b8`. The default draw loop walks eight-byte entries in
+reverse and calls the virtual slot at `+120` with the entry's object pointer.
+The empty list makes no calls. The point query, library unload and cell
+setter return zero. The setter's integer return type is inferred from its
+explicit return value. The warning, pointer and update hooks return
+immediately. The [menu destructor notes](research/menu-destructors.md)
+document the co-op split-screen inheritance and additional native tables.

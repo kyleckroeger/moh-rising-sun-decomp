@@ -4,19 +4,7 @@
 #define MOH_CHARACTEROPERATIONBASE_H
 #pragma interface
 #include "CharacterTasks.h"
-namespace Serialize {
-// The stream base. Slot order and method names come from Serialize::In's table.
-class Any {
-  public:
-    virtual ~Any() {}
-    virtual void serialize(void *data, unsigned int size, unsigned int count) = 0;
-    virtual int serialize_ptr(void *pointer, void *data) = 0;
-    virtual void start(void *data, unsigned int size, unsigned int align) = 0;
-    virtual void finish(void *data) = 0;
-    virtual int in() const = 0;
-    virtual int out() const = 0;
-};
-} // namespace Serialize
+#include "SerializeAny.h"
 Serialize::Any &operator<<(Serialize::Any &stream, Serializable *&object);
 template <class T> inline Serialize::Any &operator<<(Serialize::Any &stream, T &value) {
     stream.serialize(&value, sizeof(T), 1);

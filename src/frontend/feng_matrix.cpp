@@ -1,8 +1,8 @@
 // AI-assisted reconstruction from GR8E69; see docs/research/feng-animation-lists.md.
-#ifdef DECOMP_COMPARE
 #include "FEngMath.h"
 #include <string.h>
 
+#ifdef DECOMP_COMPARE
 void FEQuaternion::GetMatrix(FEMatrix4 *out) {
     float x2 = x + x, y2 = y + y, z2 = z + z;
     float xx = x * x2, yy = y * y2, zz = z * z2;
@@ -23,6 +23,7 @@ void FEQuaternion::GetMatrix(FEMatrix4 *out) {
     out->m[3][0] = out->m[3][1] = out->m[3][2] = 0.0f;
     out->m[3][3] = 1.0f;
 }
+#endif
 
 void FEMatrix4::Identify() {
     m[0][0] = 1.0f; m[0][1] = 0.0f; m[0][2] = 0.0f; m[0][3] = 0.0f;
@@ -31,6 +32,7 @@ void FEMatrix4::Identify() {
     m[3][0] = 0.0f; m[3][1] = 0.0f; m[3][2] = 0.0f; m[3][3] = 1.0f;
 }
 
+#ifdef DECOMP_COMPARE
 void FEMultMatrix(FEMatrix4 *out, const FEMatrix4 *a, const FEMatrix4 *b) {
     FEMatrix4 value;
     value.m[0][0] = a->m[0][0] * b->m[0][0] + a->m[1][0] * b->m[0][1] +

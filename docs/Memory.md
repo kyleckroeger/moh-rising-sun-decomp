@@ -87,11 +87,16 @@ for the startup callers. It is not claimed to be the original spelling or a
 separate recovered function. The heap implementations and all global stack
 pointers remain original dependencies.
 
-`MemStack::Alloc` at `0x801acc84` remains **unreconstructed**. Inspection establishes
-alignment of the current pointer, a capacity comparison and cursor advancement;
-the current candidate differs in two instructions' scheduling and receives no
-partial-match credit. Its declaration supports the interface without providing
-an accepted implementation. The complete source-built image, all generated
+The [MemStack allocation comparison](../src/memory/memstack_alloc.cpp)
+at `0x801acc84` advances the cursor to the next aligned address only if
+the current one is misaligned. A signed difference checks capacity.
+An exact fit succeeds and overflow leaves the cursor unchanged. The
+32-bit address arithmetic follows the GameCube target. No validation of
+negative sizes or non-power-of-two alignments is added. The 68-byte
+candidate exchanges a load and an addition, with eight differing bytes
+and 88.23529% similarity. The [PowerPC tests](../tests/test_base_destructors.py)
+check aligned and misaligned cursors, exact fit, zero size and overflow.
+The comparison earns no exact credit. The complete source-built image, all generated
 sections and unchanged prior units are verified separately. Integrated host
 checks exercise construction, buffer deletion, null buffer results and startup
 stack replacement with host-sized allocation fixtures; they do not validate
@@ -156,6 +161,17 @@ bounds and default and explicit class selection, with `FREE_findlargest`
 stubbed. These three additions account for 60, 88 and 8 matching code bytes.
 
 ## Pool reset, clock and card startup
+
+The [mallocinit comparison](../src/memory/mallocinit.cpp) at `0x801acddc`
+uses the same profile as `SetupVM`. It samples both arena bounds, starts
+the OS and devices and initializes five pools with elements of 1, 2, 4,
+8 and 16 words. The free bitmap follows each allocation's element area.
+All five counts are multiples of 32, so rounding for other sizes is unknown.
+The 572-byte candidate differs in two instruction pairs setting up the
+arena call and the third pool. [PowerPC fixtures](../tests/test_runtime_completion.py)
+check initialization order, allocations, fill lengths, bitmap positions
+and reset calls with platform services stubbed. The pool storage and
+label remain comparison-only.
 
 The exact `MemPool::Reset` at `0x80291b24` fills the free bitmap with one
 bits using four bytes per word, then clears the used count at +16. Its

@@ -11,7 +11,7 @@ using namespace EAGLInternal;
 
 static void EAGL_SKIN_BLOCK(PCodeData &data, StaticData &state) {
     using namespace EAGL;
-    SkinGeneratePosAndNormalMatrices(data.parameters[2].value, data.parameters[2].unknown,
+    SkinGeneratePosAndNormalMatrices(data.parameters[2].value, data.parameters[2].elementCount,
                                      data.parameters[1].value, data.parameters[3].value);
     if (data.resetState) {
         state.state = (GeoPrimState *)data.parameters[10].value;

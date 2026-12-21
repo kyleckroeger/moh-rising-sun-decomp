@@ -1,0 +1,41 @@
+{
+  "id": "compare_sound_dma_post",
+  "source": "src/sound/ea/snddrv_dma_post.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8021b734",
+      "size": 288
+    }
+  ],
+  "functions": [
+    {
+      "name": "SNDDRV_dmapost__FUlPvT1Uli",
+      "address": "0x8021b734",
+      "size": 288,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "OSDisableInterrupts": "0x80257798",
+    "OSRestoreInterrupts": "0x802577c0",
+    "snddrv": "0x80410c40",
+    "SNDDRV_dmcallback__FUl": "0x8021b6e8",
+    "SNDDRV_dmaslotenter__Fi": "0x8021b65c",
+    "ARQPostRequest": "0x8022e5d0",
+    "sndgs": "0x804108fc"
+  },
+  "sda_externals": [],
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "snddrv.c",
+  "original_file_index": 3064,
+  "comparison_functions": [
+    "SNDDRV_dmapost__FUlPvT1Uli"
+  ],
+  "context_units": [],
+  "profile_from": "sound_snddrv_dma2.json",
+  "evidence": "docs/Sound.md"
+}

@@ -177,3 +177,10 @@ one aim modifier and sets up the lower and upper skeleton partitions.
 The final matrix slot at `+0x1620` follows player and locomotion state.
 This comparison preserves the native constant pool. Its generated body is
 16 bytes shorter, with differences in register use and instruction selection.
+
+### Disabling a look target
+
+`CPlayerObject::LookAtTarget::Disable` at `0x802835a0` clears the active
+flag, unlinks its observer and clears the subject pointer. The
+[isolated comparison](../tests/test_gameplay_setup.py) calls it twice
+and checks both the removed link and its neighbors.

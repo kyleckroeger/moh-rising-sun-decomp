@@ -28,11 +28,6 @@ class In : public Any {
 };
 } // namespace Serialize
 
-class IRegisterSerializable {
-  public:
-    virtual void Restore(Serializable *) = 0;
-    static void Register(const char *, IRegisterSerializable *);
-    static void DoRestore(int, Serializable *);
-};
+#include "IRegisterSerializable.h"
 
 #endif

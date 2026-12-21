@@ -1,0 +1,42 @@
+{
+  "id": "iparticle_ctor",
+  "source": "src/particles/iparticle_ctor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80066438",
+      "size": 92
+    }
+  ],
+  "functions": [
+    {
+      "name": "__15IParticleSystem",
+      "address": "0x80066438",
+      "size": 92,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.9IObserver": "0x802e9aa0",
+    "_vt.15IParticleSystem": "0x802e2048"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

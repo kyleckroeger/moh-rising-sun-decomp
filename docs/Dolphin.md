@@ -1,9 +1,9 @@
 # Dolphin SDK matching evidence
 
-The accepted SDK contribution is **178,696 code bytes in 775 functions across 112 source units and fragments**. Current combined coverage is recorded in the [verified snapshot](../progress/GR8E69.snapshot.json) and [live progress map](https://decomp.dev/lifewillbeokay/moh-rising-sun). SDK code is reported as `restored_library`, separately from reconstructed game code. The coverage includes runtime libraries, not just gameplay logic.
+The accepted SDK contribution is **180,540 code bytes in 791 functions across 119 source units and fragments**. Current combined coverage is recorded in the [verified snapshot](../progress/GR8E69.snapshot.json) and [live progress map](https://decomp.dev/lifewillbeokay/moh-rising-sun). SDK code is reported as `restored_library`, separately from reconstructed game code. The coverage includes runtime libraries, not just gameplay logic.
 
-The 22 additional [network-library fragments](Network.md), totaling 49,692 code
-bytes, are tracked separately from the 112 SDK and runtime units below.
+The 22 additional [network-library fragments](Network.md), totaling 50,660 code
+bytes, are tracked separately from the 119 SDK and runtime units below.
 
 ## Source and attribution
 
@@ -31,7 +31,8 @@ fragments directly from GR8E69. The VM sources use the existing SDK headers.
 | AI | 2 | 18 | 2,188 |
 | AMCSTUBS | 1 | 7 | 40 |
 | AR | 2 | 15 | 8,028 |
-| AX | 8 | 60 | 11,340 |
+| AX | 8 | 61 | 11,780 |
+| BASE | 2 | 3 | 112 |
 | CARD | 17 | 98 | 29,176 |
 | DB | 2 | 4 | 220 |
 | DSP | 3 | 15 | 2,916 |
@@ -39,13 +40,13 @@ fragments directly from GR8E69. The VM sources use the existing SDK headers.
 | EABI | 1 | 5 | 264 |
 | EXI | 2 | 27 | 8,112 |
 | GBA | 7 | 35 | 7,160 |
-| GX | 17 | 165 | 33,364 |
-| MTX | 1 | 2 | 360 |
-| OS | 28 | 122 | 31,512 |
+| GX | 20 | 173 | 34,312 |
+| MTX | 2 | 4 | 452 |
+| OS | 29 | 123 | 31,596 |
 | PAD | 2 | 20 | 7,184 |
 | SI | 2 | 26 | 6,504 |
 | VI | 1 | 21 | 8,552 |
-| VM | 8 | 48 | 4,504 |
+| VM | 8 | 49 | 4,672 |
 
 Each manifest records original function names, bindings, addresses, sizes, section ownership, dependencies and the compiler profile. Each accepted text interval contains precisely the original functions covering that interval. Unused library functions are stripped by the native linker and earn no credit. The [GX position matrix upload](research/particle-drawing.md#sdk-upload) retains the reference SDK's paired-single load and store helper. The compiler inlines it into the C FIFO routine and the linker discards the private out-of-line copy. Only the verified 80-byte public function earns credit.
 
@@ -85,16 +86,177 @@ All source differences from the pinned 2004 reference are inventoried by the pro
 
 These changes recover the observed older behavior; they are not proposed fixes for the SDK. No claim is made that unretained functions or debug configurations reproduce this game's SDK.
 
+## Audio frame, viewport, HID0 and forward mapping
+
+These four AI-assisted additions use the standard profiles above. They
+verify for 792 executable bytes. The hash inventory retains the original
+[AXOut, PPCArch and GXTransform sources](../config/GR8E69/dolphin-source.json).
+The two public viewport setters also retain their
+[Frontline provenance](../config/GR8E69/frontline-library-source.json).
+
+* `__AXOutNewFrame` starts at `0x8022f94c` and contributes 440 bytes. See
+  the storage evidence below.
+* `PPCDisableSpeculation` at `0x80231708` reads HID0, sets only the SDK's
+  `HID0_SPD` bit and writes it back. Its 40 C bytes call two original
+  privileged register accessors.
+* `__GXSetViewport` at `0x80248cb8` writes the transform command and six
+  floats to the FIFO. Both existing setters and the 144-byte helper
+  verify in one unit with both floating-point constants. The half-width
+  is positive, the half-height is negated and the x and y origins include
+  the SDK's 342-unit bias.
+* `__VMAllocVirtualToARAMLUT` at `0x80261850` contributes 168 bytes adjacent
+  to the reverse lookup allocator. Its 8,192 four-byte entries correspond
+  to the 13-bit virtual page index. The allocator reads the arena once,
+  stores the shared pointer, advances the low bound and clears the table.
+
+### AX profile storage
+
+The pinned upstream declaration of a separate `AXPROFILE` would overlap
+the next SDK unit. In GR8E69 the compiled frame routine addresses its six
+64-bit timestamps relative to the output buffer at `0x80422240`. The first
+offset is 19,024, placing the profile at `0x80426c90`, immediately after the
+80-byte `__AXDSPTask` at `0x80426c40`. The count store at offset 19,072
+writes to `0x80426cc0`, the first word of `__AXStudio` in `AXSPB.c`. The
+optional copy reads 56 bytes, including the next four studio bytes, which
+the count store leaves untouched.
+
+`AXFrameStorage` is an address view for this 32-bit target. Its layout
+models that observed overlap and assumes the verified placement of the two
+units. It does not allocate a second profile or extend the DSP task.
+The 48 bytes after the task remain original BSS and AXSPB retains sole
+ownership of the studio. This is target-specific access beyond a C object
+boundary. The historical declaration and the reason for this alias remain
+unknown. The eight AXOut routines, their four named BSS objects and all
+small BSS objects verify together.
+
+[Frame fixtures](../tests/test_dolphin_frames.py) check the alias and copied
+tail with distinct sentinels, callback order, mailbox polling, double and
+triple buffer rotation, viewport FIFO writes and preservation of other
+HID0 bits. [VM fixtures](../tests/test_vm_library.py) check both allocation
+limits and the bytes immediately outside the tables. External services are
+stubbed. These tests do not verify physical devices or game runtime.
+
 ## Verification and limits
 
 Private context dependencies require an explicit original-file scope, local binding and exact original symbol address. A same-named symbol elsewhere cannot satisfy the reference.
 
 The verifier rejects unexpected compiler functions, unaccounted allocated sections, partial functions, unresolved runtime dependencies and overlapping ownership. File-local discarded helpers are scoped to the original source-file symbol; a same-named local in another SDK file does not make them the same function. Compiler-generated numeric suffixes on local static data names are ignored only while comparing their underlying C identifier, binding, exact address and size.
 
-BSS needs more than a zero-byte comparison: every named object in each claimed BSS range must match the original file scope, address, size and binding. Partial objects and foreign storage are rejected. This caught unresolved ownership of `AXOut`'s profiling buffer: the reference declaration overlaps the following original storage. The accepted AXOut fragment excludes `__AXOutNewFrame` and that declaration, leaving the 440-byte function as original context. Its seven retained functions and four nonoverlapping buffers match.
+BSS needs more than a zero-byte comparison: every named object in each claimed BSS range must match the original file scope, address, size and binding. Partial objects and foreign storage are rejected.
 
 The final image includes each verified compiler-produced interval exactly once and removes its corresponding original interval. Source BSS reservations are included with linker address/size assertions. The complete 2,860,576-byte derived DOL equals the pinned reference SHA-1 `6abed07aefb9be8cb2cd3c4e0fa53a1fde8db04d`. Every original allocated file byte, entry point and BSS extent is also checked independently. Across the entire project, 31,496 generated data bytes and 130,738 BSS bytes are verified but earn no code credit.
 
 Run `python3 tools/reconstruct.py` and `python3 -m unittest discover -s tests -v`. The verification tests include corrupted code/data, missing BSS endpoints, wrong progress denominators, duplicate coverage, incorrect BSS object sizes, changed SDA anchors a discarded local helper changed to global binding, and incorrect private-dependency scope, binding or address. Build reports fingerprint source, headers, manifests and tool binaries.
 
 Runtime has not been tested. The verified image is an ELF-derived analysis DOL, not a replacement disc. Public progress uses the source-pinned verification snapshot described in [Progress.md](Progress.md).
+
+## Projection, matrix and light transfers
+
+Six additional GX entries restore 724 bytes with the existing GC/1.2.5n
+release profile. The [source manifest](../config/GR8E69/dolphin-source.json)
+records the pinned dolsdk2004 `GXTransform.c` and `GXLight.c` digests.
+The original game establishes the addresses and exact retained output.
+This AI-assisted adaptation follows the [position matrix fragment](research/particle-drawing.md).
+
+| Target | Function | Bytes |
+| --- | --- | ---: |
+| `0x8024625c` | `GXLoadLightObjImm` | 124 |
+| `0x80248a00` | `GXSetProjection` | 164 |
+| `0x80248aa4` | `GXSetProjectionv` | 140 |
+| `0x80248b80` | `GXLoadNrmMtxImm` | 80 |
+| `0x80248c04` | `GXLoadTexMtxImm` | 180 |
+| `0x80248de8` | `GXGetViewportv` | 36 |
+
+The C functions use the reference library's hardware-specific paired-single
+transfers. The older compiler accepts GQR0 as the numeric index 0 and
+assigns registers to the named temporaries. Two shared helpers are explicitly
+inline in [GXWriteMtx.h](../src/dolphin/gx/GXWriteMtx.h). The release fragments
+omit debug-only shadow register paths. The original projection routines
+both contain the projection upload. The unreferenced out-of-line copy
+of `__GXSetProjection` and unused helper copies are stripped by the native
+linker and earn no credit. The four-byte zero constant at `0x804528e0`
+is independently verified. The viewport fragment retains the two earlier
+Frontline-derived setters and their attribution.
+
+[Isolated PowerPC tests](../tests/test_gx_uploads.py) compare both images
+to expected FIFO writes for perspective and orthographic matrices, texture
+matrix formats, normal vectors and multiple light IDs. The viewport test
+also checks the surrounding bytes. The fixture models unquantized GQR0
+pair transfers for finite floats. It does not run a GPU or test rendering.
+
+## Floating-point state and paired-single matrices
+
+The following C fragments retain the hardware operations in the pinned
+[dolsdk2004 reference](../config/GR8E69/dolphin-source.json). Each uses
+the same compiler profile as its verified library neighbors. AI assistance
+was used to identify fragments and check the adaptation.
+
+* `PPCMffpscr` and `PPCMtfpscr` at `0x8023169c` and `0x802316bc`
+  restore 72 bytes. The SDK's own inline blocks use FP31 to transfer the
+  floating-point status and control word through a local union. The
+  compiler supplies the stack frames and preserves FP31.
+* `__OSPSInit` at `0x802539cc` restores 84 bytes. The reference enables
+  paired singles and quantized transfers, invalidates the instruction
+  cache, synchronizes and clears GQR0 through GQR7. The special register
+  operands and the SDK's use of R3 are unchanged from the reference.
+* `PSMTXTrans` and `PSMTXScale` at `0x80252db0` and `0x80252de4`
+  restore 92 bytes. The earlier `C_MTXIdentity` in the same reference
+  file emits the one and zero constants in the observed order at
+  `0x80452928`. The linker discards its body. It receives no code credit.
+
+[PowerPC fixtures](../tests/test_sdk_low_level.py) check the rounding
+mode and FP31 preservation, quantization register order and each of the
+twelve matrix words. CPU control calls are stubbed. Gekko quantization
+writes and paired stores of a replicated zero are modeled. No privileged
+host instructions or physical hardware are involved.
+
+## Independent check of the remaining assembly routines
+
+This is a provenance check only. It adds no source coverage. Of the
+remaining named functions with a like-named definition in the pinned
+reference, 61 are declared as assembly functions rather than C functions
+with inline hardware operations. The full unedited reference files were
+compiled separately. Of the 61, 48 have identical instruction bytes,
+lengths and symbol binding without relocations. They account for 1,988
+bytes. Thirteen have relocations and account for another 1,568 target
+bytes. A name alone is insufficient evidence. For example, the local
+`Run` belongs to `OSReboot.c` in GR8E69 and to `OSExec.c` in this
+reference.
+
+| Upstream file under `src/` | Identical unlinked bodies | Identical bytes | Bytes requiring relocation |
+| --- | ---: | ---: | ---: |
+| ai/ai.c | 0 | 0 | 88 |
+| base/PPCArch.c | 20 | 176 | 0 |
+| db/db.c | 0 | 0 | 16 |
+| mtx/mtx.c | 0 | 0 | 204 |
+| os/OS.c | 2 | 40 | 540 |
+| os/OSAlarm.c | 0 | 0 | 80 |
+| os/OSCache.c | 10 | 376 | 0 |
+| os/OSContext.c | 6 | 864 | 544 |
+| os/OSExec.c | 0 | 0 | 16 |
+| os/OSInterrupt.c | 3 | 76 | 80 |
+| os/OSMemory.c | 3 | 280 | 0 |
+| os/OSReset.c | 1 | 112 | 0 |
+| os/OSSync.c | 1 | 32 | 0 |
+| os/OSTime.c | 2 | 32 | 0 |
+
+To reproduce the check, use the full files at dolsdk2004 commit
+`2328b4164b1a98422a2255d83ce9a5a7548990cc` with the compiler flags
+and include paths from [PPCDisableSpeculation](../config/GR8E69/PPCDisableSpeculation.json).
+Use the project's recursive SDK source include path followed by the
+reference's `src` directory. Compare sized function symbols of the same
+name to the pinned game, choosing the `OSAlarm.c` definition of
+`DecrementerExceptionHandler` by the file record. Exclude any function
+whose input section has a relocation inside its extent. This comparison
+cannot establish a final link, ownership of the surrounding sections or
+the historical compiler release. All these functions remain original
+context in the verified reconstruction.
+
+Of the thirteen relocation cases, the 60-byte `Run` in the reference
+does not match the game's 16-byte routine. For the other twelve, a
+second experiment compiled the unchanged function bodies individually
+with the necessary declarations and SDK header constants. The project
+linker resolved their references against the game's symbols. All twelve
+isolated functions (1,552 bytes) passed native verification. This is
+evidence for the origin of the routines. None of the assembly entries
+contribute to the source or linked totals.

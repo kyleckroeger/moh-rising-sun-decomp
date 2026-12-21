@@ -1,0 +1,59 @@
+{
+  "id": "bullets_ProjectileLifetime",
+  "source": "src/bullets/ProjectileLifetime.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8014d31c",
+      "size": 344
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a8d8c",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__17CProjectileBullet",
+      "address": "0x8014d31c",
+      "size": 220,
+      "binding": 1
+    },
+    {
+      "name": "_._17CProjectileBullet",
+      "address": "0x8014d3f8",
+      "size": 124,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__7CBullet": "0x8014cfbc",
+    "_vt.17CProjectileBullet.11IGameObject": "0x802ea1f0",
+    "_vt.17CProjectileBullet": "0x802ea210",
+    "_vt.9IObserver": "0x802e9aa0",
+    "_vt.t7WeakPtr2Z10ISceneNodei12": "0x802ea558",
+    "_vt.9CVolFiber": "0x802e9890",
+    "_._9CVolFiber": "0x80140e54",
+    "_._9IObserver": "0x8014ad64",
+    "_._7CBullet": "0x8014d070"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "projectilebullet.cpp",
+  "original_file_index": 1351
+}

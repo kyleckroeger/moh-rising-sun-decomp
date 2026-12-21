@@ -25,6 +25,12 @@
       "name": ".rodata",
       "address": "0x802a9ba4",
       "size": 32
+    },
+    {
+      "name": ".bss",
+      "address": "0x803613d0",
+      "size": 51200,
+      "type": 8
     }
   ],
   "functions": [
@@ -45,7 +51,6 @@
     "g_OneShotBankPendingID": "0x802c4db0",
     "UnLoadOneShotSound__Fv": "0x80156adc",
     "g_SoundMan": "0x80330c60",
-    "g_OneShotStreamBuf": "0x803613d0",
     "OneShotMalloc__Fi": "0x80156dc0",
     "LoadAsyncSoundBank__7BankManiPcPviPFi_Pv": "0x8015ff28",
     "g_OneShotBankHandle": "0x802c4dac",
@@ -59,7 +64,6 @@
     "g_OneShotBankID",
     "g_OneShotBankPendingName",
     "g_OneShotBankPendingID",
-    "g_OneShotStreamBuf",
     "g_OneShotMemOffset"
   ]
 }

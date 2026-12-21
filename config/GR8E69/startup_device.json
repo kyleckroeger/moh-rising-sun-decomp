@@ -11,11 +11,10 @@
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
     "include/newlib",
-    "include/stlport-runtime",
-    "include/stlport-containers",
-    "include/game-containers"
+    "include/dolphin-sdk"
   ],
   "strip_unused": false,
   "sections": [

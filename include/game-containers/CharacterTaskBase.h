@@ -1,9 +1,13 @@
 // AI-assisted reconstruction of the character animation task base; see docs/Animation.md.
-// The destructor stays out of line here so that its definition, inline in CharacterTasks.h, is the key function.
+// CharacterTasks.h supplies the inline body to derived classes. The standalone destructor
+// refers to the two existing tables. See docs/research/animation-render-tails.md.
 #ifndef MOH_CHARACTERTASKBASE_H
 #define MOH_CHARACTERTASKBASE_H
 #include "EALAResource.h"
 #include "TargetTypes.h"
+#ifdef CHARACTER_TASK_DESTRUCTOR_IMPLEMENTATION
+#pragma interface
+#endif
 struct COORD3;
 namespace EALA {
 namespace Character {

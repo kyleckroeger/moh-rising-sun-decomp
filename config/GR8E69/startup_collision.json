@@ -1,0 +1,73 @@
+{
+  "id": "startup_collision",
+  "source": "src/startup/startup_collision.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801368d0",
+      "size": 316
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a7e88",
+      "size": 4
+    },
+    {
+      "name": ".bss",
+      "address": "0x8032d2c0",
+      "size": 14400,
+      "type": 8
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295aa8",
+      "size": 4
+    },
+    {
+      "name": ".rodata.pool",
+      "address": "0x802a7cf8",
+      "size": 28,
+      "target_name": ".rodata"
+    }
+  ],
+  "functions": [
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x801368d0",
+      "size": 272,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.LARGEST_MOVE_PER_TICK",
+      "address": "0x801369e0",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "_10CCollision.ms_contactPool": "0x80330b00",
+    "DWI_free": "0x801a8894",
+    "DWI_allocalign": "0x801a8744"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "collision.cpp",
+  "original_file_index": 1307
+}

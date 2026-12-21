@@ -36,6 +36,9 @@ class CWorldObject {
     CompartmentIterator BeginCompartments() { return CompartmentIterator(compartments.next); }
     CompartmentIterator EndCompartments() { return CompartmentIterator(&compartments); }
     CWorldObject();
+    static void (*GetCptFilename)(int, char *, int);
+    static void (*GetRtcFilename)(int, char *, int);
+    static void (*GetCdbFilename)(int, char *, int);
     struct SRequest;
     void CancelRequest(SRequest &);
     void CancelRequestImmediately(dwi::list_iter<SRequest>);
@@ -67,7 +70,8 @@ class CWorldObject {
     struct BlockPool {
         unsigned char unknown_0[4];
         void **freeList; // +4
-        unsigned char unknown_8[8];
+        unsigned char unknown_8[4];
+        int capacity;    // +0x0c
         int used;        // +0x10
         void **Take() {
             void **block = freeList;
@@ -82,7 +86,8 @@ class CWorldObject {
         }
     };
     BlockPool blockPool; // +0x38
-    unsigned char unknown_4c[0x60 - 0x4c];
+    unsigned char unknown_4c[4];
+    unsigned char compartmentListHeader[0x60 - 0x50]; // +0x50, just before the list sentinel.
     CompartmentNode compartments; // +0x60
     unsigned char unknown_6c[4];
     int streaming; // +0x70
@@ -93,7 +98,7 @@ class CWorldObject {
     float progress;       // +0x138, numerator used by the foreground worker.
     int compartmentCount; // +0x13c, scaled by three. Name inferred.
     int sharedLoaded;    // +0x140
-    unsigned char unknown_144[4];
+    char *archiveBuffer; // +0x144, optional separate RTC storage.
     void **borrowedBlocks[4]; // +0x148; what Borrow took, cleared by Return.
 };
 

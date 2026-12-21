@@ -1,0 +1,50 @@
+{
+  "id": "eagl_process_pcode",
+  "source": "src/eagl/eagl_process_pcode.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801e5ae8",
+      "size": 1380
+    }
+  ],
+  "functions": [
+    {
+      "name": "ProcessPCode__12EAGLInternalRQ212EAGLInternal9PCodeDataPQ24EAGL7GeoPrimi",
+      "address": "0x801e5ae8",
+      "size": 1380,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GetCurrentVolatileBuffer__Q24EAGL22RenderContextExtension": "0x801dcca8",
+    "StartDataStuffing__Q24EAGL22RenderContextExtensionPvUi": "0x801dccc4",
+    "StuffData__Q24EAGL22RenderContextExtensionPCvUi": "0x801dcd14",
+    "StopDataStuffing__Q24EAGL22RenderContextExtension": "0x801dcd98",
+    "_Q24EAGL7GeoPrim.gLastIdentifier": "0x802ce210",
+    "_Q24EAGL12RenderMethod.gCleanUpFunction": "0x802ce218",
+    "_12EAGLInternal.pcodestride": "0x802d2de8",
+    "_12EAGLInternal.CurrentVariation": "0x802cdae0",
+    "_Q24EAGL7GeoPrim.gLastCompBlockIdx": "0x802ce214"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "pcode.cpp",
+  "original_file_index": 2666,
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ]
+}

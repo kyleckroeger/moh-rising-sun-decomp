@@ -52,3 +52,44 @@ declining a save, a pause sequence, time and score wraparound, and the
 single-player and resumed-match setup paths. The setup checks compare the
 settings bytes and callback traces. UI, storage and input calls are stubbed.
 Actual memory-card I/O and gameplay remain untested.
+
+## Leaderboard event handling
+
+`HandlerLeaderboard::HandleEvent` at `0x80198120` sets mode from the team
+and friendly-fire flags. Open Leaderboard selects a team or individual
+overlay and forwards the caller's input mask. Draw Leaderboard reserves
+space for both human players and bots, then visits the two groups in order.
+Virtual slots +688, +696 and +704 supply the name, side and player index.
+The statistics come from 24-byte records at settings +`0x32078`. Frags
+use the score at +12. The word at +20 of a 32-byte row counts its insertion
+order, while a team total uses the same word for its member count.
+
+The team with more frags leads. Ties favor the first side unless that side
+has no members. The sorting specialization receives the leading side or
+-1 for individual play. A team change consumes an extra line. The final
+bar gets the Last script in both layouts.
+
+This guarded comparison emits 2,828 bytes for a 2,824-byte target and
+scores 97.34% objdiff similarity. Loop-invariant addresses, register
+assignment and frame size still differ. The roster uses the project's
+STLport vector and the target's named sort specialization. The event
+handler and four existing drawing functions now share the established
+shell list-box include profile and the original `handlerPauseOutro.cpp`
+scope. All 160 bytes of the event literal pool are checked. The Show,
+leader and bar strings also occur in the exact drawing unit's context.
+
+The isolated tests use the original vector reserve and sort functions.
+A second run with reserve intercepted also exercises both growth paths.
+The tests compare team totals, row order, scripts, overlay routing and
+allocation sizes. They substitute the actor, allocator and UI services.
+
+## Pause movie callbacks
+
+`PlayHistoricalMovie` and `PlayLettersMovie` at `0x8017ee44` and
+`0x8017ee6c` each call `WaitScreen` three times and return. Neither calls
+a playback routine here. The linked comparison for each callback emits
+40 bytes and scores 99.60% similarity. Four stack-related instructions
+differ because the original reserves 336 bytes while the reconstructed
+body needs only eight. There is no evidence for the missing local objects,
+so the guarded sources leave the frame size unresolved. The isolated
+checks verify the three calls for both symbols.

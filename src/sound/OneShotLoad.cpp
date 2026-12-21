@@ -1,6 +1,8 @@
 // AI-assisted reconstruction from GR8E69. See docs/research/sound-controls.md.
 #include "SoundControls.h"
 
+static unsigned char g_OneShotStreamBuf[51200];
+
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" char *strcpy(char *, const char *);
 

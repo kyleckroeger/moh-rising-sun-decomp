@@ -32,13 +32,16 @@ public:
         Update();
         return elapsed / (((OSLOWMEM*)0x80000000)->busclock / 4000);
     }
-    int SetSpeed(unsigned int value) {
-        OSTime now = OSGetTime();
+    // Inferred common operation shared by Update and the speed setter.
+    void Accumulate(OSTime now) {
         if (speed == 0x1000)
             elapsed += now - start;
         else
             elapsed += ((unsigned long long)speed * (now - start)) >> 12;
         start = now;
+    }
+    int SetSpeed(unsigned int value) {
+        Accumulate(OSGetTime());
         speed = value;
         return 0;
     }

@@ -1,0 +1,39 @@
+{
+  "id": "ChoreoLocomotion",
+  "source": "src/eala/ChoreoLocomotion.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80281788",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "OnLocomotionEnd__Q34EALA9Character19ChoreographerClient",
+      "address": "0x80281788",
+      "size": 4,
+      "binding": 1
+    }
+  ],
+  "externals": {},
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

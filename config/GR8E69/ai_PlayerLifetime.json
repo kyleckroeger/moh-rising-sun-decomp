@@ -1,0 +1,53 @@
+{
+  "id": "ai_PlayerLifetime",
+  "source": "src/ai/PlayerLifetime.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800dcf20",
+      "size": 132
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a29ac",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__15CAIPlayerObjectPv",
+      "address": "0x800dcf20",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "_._15CAIPlayerObject",
+      "address": "0x800dcf74",
+      "size": 48,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__9CAIObjectP8BSObject": "0x800d99c8",
+    "_vt.15CAIPlayerObject": "0x802e79a0",
+    "_._9CAIObject": "0x800d9bc0"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AIPlayerObject.cpp",
+  "original_file_index": 980
+}

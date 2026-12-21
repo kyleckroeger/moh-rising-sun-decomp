@@ -35,8 +35,9 @@ cursor with the current cursor before incrementing it. The mapping cursor
 has file-local storage here. Its original compiler suffix indicates a
 function-local static. Both have the same verified name stem, binding,
 address and size. Fragments refer to private storage through scoped externals.
-The forward LUT allocator, assembly-level TLB operations and exception
-entry code remain in original context.
+The later [forward LUT allocator](../Dolphin.md#audio-frame-viewport-hid0-and-forward-mapping)
+now verifies alongside the reverse allocator. Assembly-level TLB operations
+and exception entry code remain in original context.
 
 ## Fatal errors
 

@@ -1,0 +1,46 @@
+{
+  "id": "sn_serial",
+  "source": "src/sn/sn_serial.c",
+  "category": "restored_library",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80272dcc",
+      "size": 92
+    },
+    {
+      "name": ".data",
+      "address": "0x802e0f40",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__sn_serialp",
+      "address": "0x80272dcc",
+      "size": 92,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "InitializeUART": "0x8023f61c",
+    "WriteUARTN": "0x8023f68c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "dummy.c",
+  "original_file_index": 5033
+}

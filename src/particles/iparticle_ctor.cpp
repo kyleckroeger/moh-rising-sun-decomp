@@ -1,15 +1,4 @@
-// AI-assisted reconstruction from GR8E69. See docs/ParticleRecipes.md.
+// AI-assisted GR8E69 reconstruction. See docs/research/particle-manager.md.
 #include "ParticleRecipe.h"
 
-#ifdef DECOMP_COMPARE
-IParticleSystem::IParticleSystem() {
-    unknown_18[0] = 0;
-    unknown_18[1] = 0;
-    unknown_18[2] = 0;
-    unknown_18[3] = 0;
-    unknown_18[4] = 0;
-    unknown_18[5] = 0;
-    unknown_18[6] = 0;
-    unknown_18[7] = 0;
-}
-#endif
+IParticleSystem::IParticleSystem() {}

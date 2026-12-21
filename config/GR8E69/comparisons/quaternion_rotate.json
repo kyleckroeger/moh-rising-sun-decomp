@@ -1,0 +1,35 @@
+{
+  "id": "compare_quaternion_rotate",
+  "source": "src/quaternion/quaternion_rotate.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8007d3b4",
+      "size": 272
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029b150",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "Rotate__11CQuaternionR8CVector3RC8CVector3",
+      "address": "0x8007d3b4",
+      "size": 272,
+      "binding": 1
+    }
+  ],
+  "externals": {},
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "comparison_functions": [
+    "Rotate__11CQuaternionR8CVector3RC8CVector3"
+  ],
+  "context_units": [],
+  "evidence": "docs/Geometry.md",
+  "profile_from": "quaternion_get_matrix.json"
+}

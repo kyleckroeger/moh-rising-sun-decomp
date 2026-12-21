@@ -79,6 +79,52 @@ class MeshFrustum(unittest.TestCase):
         self.assertEqual(actual[1:], (bytes(8), 1, 0))
         self.assertEqual(actual[0][-1], ('release', PART_A, 3))
 
+    def test_quaternion_transform_round_trip(self):
+        def build(r, q):
+            r.wf(DATA, *q)
+            r.wf(DATA + 16, 1.5, -2.25, 0.25, 0.75)
+            r.u.mem_write(OBJ, b'\xa5' * 64)
+            r.call('BuildQuatTrans__Q24EAGL9TransformPC6COORD4T1', OBJ, DATA, DATA + 16)
+            return memory(r, OBJ, 64)
+
+        def extract(r, matrix):
+            r.u.mem_write(OBJ, matrix)
+            r.u.mem_write(DATA, b'\xa5' * 32)
+            r.at('sqrtf', r.sqrt)
+            r.call('ExtractQuatTrans__CQ24EAGL9TransformP6COORD4T1', OBJ, DATA, DATA + 16)
+            return r.rf(DATA, 4), r.rf(DATA + 16, 4)
+
+        # Positive trace, a high diagonal on each axis, and a tie between the first two.
+        for q in [(0, 0, 0, 1), (0.6, 0, 0, 0.8), (1, 0, 0, 0), (0, 1, 0, 0),
+                  (0, 0, 1, 0), (0.5 ** 0.5, 0.5 ** 0.5, 0, 0)]:
+            with self.subTest(q=q):
+                matrix = build(self.linked('eagl_transform_quat'), q)
+                self.assertEqual(matrix, build(Run(), q))
+                rotation, translation = extract(self.linked('eagl_transform_extract'), matrix)
+                self.assertEqual((rotation, translation), extract(Run(), matrix))
+                self.assertEqual(translation, (1.5, -2.25, 0.25, 0.75))
+                for actual, expected in zip(rotation, q):
+                    self.assertAlmostEqual(actual, expected, places=6)
+
+    def test_frustum_allocation(self):
+        def create(r):
+            def allocate():
+                r.tracecall(r.text(r.rr(3)), r.rr(4), r.rr(5))
+                return DATA
+
+            r.u.mem_write(DATA, b'\xa5' * 304)
+            r.at('DWI_alloc', allocate)
+            result = r.call('Create__C11CVolFrustum', OBJ)
+            return result, memory(r, DATA, 304), r.trace
+
+        result, obj, calls = create(self.linked('volfrustum_create'))
+        self.assertEqual((result, obj, calls), create(Run()))
+        self.assertEqual(calls, [('source/volume/frustum.h:20', 304, 1024)])
+        self.assertEqual(result, DATA)
+        self.assertEqual(struct.unpack_from('>I', obj)[0], addr('_vt.11CVolFrustum'))
+        for offset in [28, 44, 60, 76] + [92 + 32 * i for i in range(6)]:
+            self.assertEqual(struct.unpack_from('>f', obj, offset)[0], 1)
+
     def test_ten_planes_preserve_padding(self):
         def setup(r, x, y):
             r.wr(addr('_7CScreen.m_sWidth'), 640)

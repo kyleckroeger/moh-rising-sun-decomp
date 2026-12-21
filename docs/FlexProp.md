@@ -4,7 +4,7 @@
 
 ## Accepted lookup path
 
-`src/flexprop/` reconstructs field search and its comparator, name-to-key wrappers, typed scalar/list access, position access and class ancestry queries. `src/string_crc.cpp` reconstructs their string hash dependency. The original lookup fragments comprise 25 functions and 1,552 executable bytes; the string-table/database helpers add six functions and 400 bytes, the database loading/cleanup extension adds four functions and 3,396 bytes, and the matrix getter adds one function and 240 bytes. Individual ranges and generated string/constant storage are recorded in their manifests.
+`src/flexprop/` reconstructs field search and its comparator, name-to-key wrappers, typed scalar/list access, position access and class ancestry queries. `src/string_crc.cpp` reconstructs their string hash dependency. The original lookup fragments comprise 25 functions and 1,552 executable bytes; the string-table/database helpers add seven functions and 436 bytes, the database loading/cleanup extension adds four functions and 3,396 bytes, and the matrix getter adds one function and 240 bytes. Individual ranges and generated string/constant storage are recorded in their manifests.
 
 `FlexProp` holds a format pointer at offset zero. The format’s pointer at `+4` leads to a class-description record containing its name at `+0`, parent at `+8`, field count at `+12`, and a variable tail of twelve-byte field records at `+16`. Each field contains a signed CRC key, a type word and a byte offset. The original `bsearch` stride, comparator and field accesses independently establish those three words. The zero-length array in the scoped header represents the variable tail; it is not a complete class allocation.
 
@@ -28,7 +28,7 @@ The original private `crcTable` is a 256-word read-only object at `0x802b7fc0`, 
 
 The [EA reference comparison](research/ea-shared-code.md) highlighted the same
 FlexProp and string-table families in Rogue Agent and European Assault. The
-following six functions were independently reconstructed from Rising Sun's
+following seven functions were independently reconstructed from Rising Sun's
 instructions with Codex assistance; no source from those games was imported.
 
 | Function | GR8E69 address | Code bytes |
@@ -36,6 +36,7 @@ instructions with Codex assistance; no source from those games was imported.
 | `FlexProp::GetString(int) const` | `0x801265b4` | 120 |
 | `StringTable::Create(char *)` | `0x801268ec` | 68 |
 | `StringTableImpl::StringTableImpl(char *)` | `0x80126930` | 140 |
+| `StringTableImpl::LookupString(int)` | `0x801269bc` | 36 |
 | `FlexPropDatabase::Rewind()` | `0x8012617c` | 20 |
 | `FlexPropDatabase::GetNumProperties()` | `0x80126190` | 28 |
 | `FlexPropDatabase::GetPropertyByIndex(int, FlexProp &)` | `0x801261ac` | 24 |
@@ -66,8 +67,12 @@ the original `ChangeEndian<char *>`, then adds the original buffer base. It keep
 the entry reference across that call and reloads the stored buffer/count for each
 loop test. A nonpositive count skips the loop; no bounds validation is added.
 `StringTableData` names this variable-length prefix, not a fixed allocation or a
-portable host-side parser. The original lookup body, native vtable and endian
-template remain external and earn no new source credit.
+portable host-side parser. The linked lookup returns null for index
+zero before reading the object. Otherwise it scales the index relative
+to the start of the buffer and loads the pointer past the four-byte count
+without checking the bounds. Both the 36-byte function and the 24-byte
+virtual table match. The [PowerPC tests](../tests/test_base_destructors.py)
+exercise the early return with a null object and three nonzero indices.
 
 The three database methods are static: the index arrives in the first argument
 register and the output reference in the second. The private `g_properties`
@@ -79,8 +84,7 @@ layout. `Rewind` selects `begin()`, count uses `size()`, and indexed access stor
 the selected format pointer without checking bounds. Both private globals remain
 original storage, resolved within the `flexprop.cpp` file record.
 
-The matrix getter is now accepted below. The original string-table lookup body
-remains external; its earlier partial comparison earns no source credit.
+The matrix getter is now accepted below.
 
 ## Database loading and cleanup
 

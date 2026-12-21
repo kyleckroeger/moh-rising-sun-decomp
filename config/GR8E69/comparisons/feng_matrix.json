@@ -49,10 +49,11 @@
   "evidence": "docs/research/feng-animation-lists.md",
   "comparison_functions": [
     "GetMatrix__12FEQuaternionP9FEMatrix4",
-    "Identify__9FEMatrix4",
     "FEMultMatrix__FP9FEMatrix4PC9FEMatrix4T1",
     "FEMultMatrix__FP9FEVector3PC9FEMatrix4PC9FEVector3"
   ],
-  "context_units": [],
+  "context_units": [
+    "feng_matrix_identity"
+  ],
   "profile_from": "fecode_setcellcolor.json"
 }

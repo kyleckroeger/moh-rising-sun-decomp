@@ -57,7 +57,11 @@ class Skeleton {
     class Partition {
       public:
         Partition();
+#ifdef SKELETON_PARTITION_DESTRUCTOR_IMPLEMENTATION
+        virtual ~Partition();
+#else
         virtual ~Partition() {}
+#endif
         void Initialize(const Skeleton *, int, bool);
         bool Initialized() const;
         Partition &operator+=(const char *);

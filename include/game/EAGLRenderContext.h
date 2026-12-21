@@ -10,6 +10,7 @@
 #include "EAGLRenderContextExtensionBase.h"
 #include "EAGLViewPort.h"
 #include <dolphin/gx/GXStruct.h>
+#include <dolphin/gx/GXFifo.h>
 #include <dolphin/os/OSMessage.h>
 namespace EAGL {
 // Enumerator values are not established by the code that receives them.
@@ -39,11 +40,11 @@ class RenderContextPrivate : public RenderContextPrivateBase {
     int viX, viY;                // +44, +48: default -1.
     int viXOrigin, viYOrigin;    // +52, +56: default -1.
     unsigned int externalFrameBufferSize; // +60
-    unsigned char unknown_40[0x3c];
+    GXRenderModeObj adjustedMode; // +64
     void *fifo;                  // +124
     void *externalFrameBuffer;   // +128
     int blackFrameCount;         // +132: inferred, counts down to VISetBlack(0).
-    unsigned int unknown_88;     // +136
+    GXFifoObj *fifoObject;       // +136
     unsigned int fifoSize;       // +140
     unsigned int unknown_90;     // +144
     EAGL::TAR *motionBlurTAR;    // +148
@@ -67,7 +68,7 @@ class RenderContextPrivate : public RenderContextPrivateBase {
     };
     static int gBeginEndNestLevel;
     static volatile int gEndFrameProcessed;
-    static unsigned short gCurrentToken;
+    static volatile unsigned short gCurrentToken;
     static unsigned short gBreakToken;
     static int gBreakTokenCount;
     static unsigned short gLastToken;
@@ -86,6 +87,8 @@ class RenderContextPrivate : public RenderContextPrivateBase {
     static GPBreak gGPBreaklist[128];
     void DrawMotionBlurPoly();
     static OSMessageQueue gMessageQueue;
+    static void *gMessages[];
+    static void VSyncCallback(unsigned long);
     static void BreakPtCallback(unsigned int);
     static void ReceiveToken(unsigned short);
     static void ProcessGPBreakPoint();
@@ -145,7 +148,7 @@ class RenderContext : public RenderContextBase {
     virtual void GetSize(float &, float &) const;
     void SetSize(float, float);
     void SetZBufferDepth(int);
-    void SetupFrameBuffers();
+    int SetupFrameBuffers();
     bool SetDepthBufferType(DepthBufferType);
     void SetSyncToVBL(bool);
     bool SetZWritesEnable(bool);

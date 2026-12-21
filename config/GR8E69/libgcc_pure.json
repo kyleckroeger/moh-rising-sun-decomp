@@ -1,0 +1,44 @@
+{
+  "id": "libgcc_pure",
+  "source": "src/libgcc/libgcc2.c",
+  "category": "restored_library",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G8",
+    "-DL_pure"
+  ],
+  "include_dirs": [
+    "src/libgcc",
+    "include/newlib-compiler"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8026c80c",
+      "size": 32
+    }
+  ],
+  "functions": [
+    {
+      "name": "__pure_virtual",
+      "address": "0x8026c80c",
+      "size": 32,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__terminate": "0x8026d250"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "upstream": {
+    "repository": "https://github.com/gcc-mirror/gcc",
+    "ref": "releases/gcc-2.95.2",
+    "path": "gcc/libgcc2.c"
+  },
+  "sda_externals": [],
+  "original_file": "libgcc2.c",
+  "original_file_index": 4905
+}

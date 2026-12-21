@@ -1,5 +1,6 @@
 #ifndef GAME_EAGL_PROFILER_H
 #define GAME_EAGL_PROFILER_H
+#include "EAGLGeoPrimState.h"
 // AI-assisted reconstruction from GR8E69. See docs/Rendering.md.
 
 namespace EAGL {
@@ -13,7 +14,7 @@ public:
         float samples[32];
         float total;
     } history[2];
-    unsigned int unknown_10c;
+    Colour colour; // +0x10c, sample bar and history trace
     unsigned int elapsed;
     unsigned int peakCycles;
     float peakScaled;
@@ -43,9 +44,13 @@ public:
     unsigned int start;
     int active;
     static int gDrawProfile;
+    static int gAverageMode;
     static unsigned int gStartFrameCycleCount;
     static Profiler* gCurrentProfile;
     static ProfilerRegion gProfiler;
+    static ProfilerRegion gUnprofiled;
+    static Profiler gRoot;
+    static void operator delete(void *p, unsigned int n) { EAGLInternal::EAGLFree(p, n); }
     Profiler(ProfilerRegion&);
     ~Profiler();
     void OpenProfileSection();

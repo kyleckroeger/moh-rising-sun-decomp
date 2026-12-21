@@ -7,17 +7,10 @@ void CGlare::ResetClass() { g_manager.Reset(); }
 
 void CGlare::ShutdownClass() { g_manager.Shutdown(); }
 
-class ISceneNode;
-class CScene {
-  public:
-    void Add(ISceneNode &, ISceneNode *);
-};
-extern CScene g_scene;
-
 CGlare *CGlare::Create(int id, bool add) {
     CGlare *glare = g_manager.Create(id);
     if (add && glare)
-        g_scene.Add(*(ISceneNode *)glare, 0);
+        g_scene.Add(*glare, 0);
     return glare;
 }
 

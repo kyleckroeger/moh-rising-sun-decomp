@@ -19,6 +19,8 @@ static int CompareUpperSubst(const short *wide, const char *text) {
         if (!*wide++ || !*text++) return 0;
     }
 }
+#endif
+
 static int WideToCharString(char *out, const short *wide) {
     if (!wide || !out) return 0;
     while (*wide) {
@@ -28,4 +30,3 @@ static int WideToCharString(char *out, const short *wide) {
     *out = 0;
     return 1;
 }
-#endif

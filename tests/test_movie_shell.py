@@ -44,6 +44,45 @@ class MovieShellTests(unittest.TestCase):
                 r.wr(addr("g_GameSettings"), CORE)
                 yield r
 
+    def test_player_profile_reset(self):
+        path = ROOT / "build/comparisons/compare_profile_total_reset"
+        if not (path / "compiled.elf").exists():
+            self.skipTest("Build the profile reset comparison first")
+
+        def reset(candidate, sku, language, stereo):
+            r = Run(candidate)
+            r.wr(addr("g_GameSettings"), CORE)
+            r.wr(addr("g_GameSettings") + 0xb0, sku)
+            r.wr(CORE, language)
+            r.u.mem_write(OBJ - 4, b"\xa5" * (0xc598 + 8))
+            r.u.mem_write(addr("g_cheats"), b"\x7f" * 56)
+            r.at("OSGetSoundMode", lambda: stereo)
+            r.at("TotalReset__9SSaveData", lambda: r.tracecall("save", r.rr(3) - OBJ))
+            r.at("Reset__12SPlayerStats", lambda: r.tracecall("stats", r.rr(3) - OBJ))
+
+            def copy():
+                dst, src, length = (r.rr(i) for i in (3, 4, 5))
+                self.assertEqual((dst - OBJ, src, length), (0xc3c0, 0x802ac2e8, 17))
+                self.assertEqual(r.text(src), "DEFAULT")
+                r.u.mem_write(dst, r.text(src).encode().ljust(length, b"\0"))
+                return dst
+
+            r.at("strncpy", copy)
+            r.call("TotalReset__14SPlayerProfile", OBJ)
+            saves = [("save", 0x6c + i * 2388) for i in range(20)]
+            stats = [("stats", base + i * 100) for i in range(11) for base in (0xbafc, 0xbf68)]
+            self.assertEqual(r.trace, saves + stats)
+            self.assertEqual(r.u.mem_read(addr("g_cheats"), 56), bytes(56))
+            self.assertEqual(r.u.mem_read(OBJ + 0xc3c0, 17 * 17), b"DEFAULT".ljust(289, b"\0"))
+            self.assertEqual(r.u.mem_read(OBJ + 28, 1)[0], 0 if stereo else 2)
+            self.assertEqual(r.rd(OBJ + 44) >> 31, int(sku == 1 and language != 0))
+            self.assertEqual((r.rd(OBJ - 4), r.rd(OBJ + 0xc598)), (0xa5a5a5a5,) * 2)
+            return r.u.mem_read(OBJ, 0xc598)
+
+        for args in [(1, 0, 0), (1, 2, 1), (0, 2, 0), (1, -1, 1)]:
+            with self.subTest(settings=args):
+                self.assertEqual(reset(None, *args), reset(path, *args))
+
     def test_subtitle_files(self):
         for r in self.machines("movie_playback"):
             r.wr(OBJ + 8, 1)

@@ -1,0 +1,41 @@
+{
+  "id": "ai_BotManCtor",
+  "source": "src/ai/BotManCtor.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8028152c",
+      "size": 184
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029d388",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__7CBotMan",
+      "address": "0x8028152c",
+      "size": 184,
+      "binding": 1
+    }
+  ],
+  "externals": {},
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ]
+}

@@ -29,8 +29,8 @@ The batch covers **39 functions / 11,012 original code bytes**:
 
 Four functions totaling **468 bytes** are promoted to the exact build:
 `FEStricmp`, private `FECopyString`, `FETypeLib::FindType` and
-`FEngine::UnloadLibraryPackage`. Four more totaling **340 bytes** are exact but
-remain unlinked in comparison groups: `WideToCharString`,
+`FEngine::UnloadLibraryPackage`. Four more totaling **340 bytes** initially matched
+in comparison groups: `WideToCharString`,
 `FEFieldNode::SetDefault`, `FETypeNode::UpdateOffsets` and `FETypeNode::GetField`.
 The remaining **31 functions / 10,204 bytes** are partial. Original bytes remain
 in the verified image for all comparison functions, including exact-unlinked
@@ -130,8 +130,11 @@ Snapshot capture recompiles the comparisons and records the verified inputs.
 The larger script-tag reader, object update, package push, locale-table reader,
 button navigation and type-library construction are now maintained in the
 [input/lifecycle follow-up](feng-lifecycle.md). They received no source credit
-in this earlier batch. The four exact-unlinked functions above are also
-candidates for independent promotion with full data/ownership verification.
+in this earlier batch. The 96-byte file-local `WideToCharString`
+now links at `0x8004b3f8`. The comparison still checks it as exact context.
+It validates each input code unit before narrowing, so failure can leave a
+partially written output without a terminator. The native tests include an
+out-of-range code unit following a valid prefix.
 
 ## Recorded comparison measurements
 

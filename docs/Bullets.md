@@ -310,3 +310,77 @@ missing inputs, width and length cutoffs, long and short segments, forward
 extension and the parallel-view fallback. Fiber access, camera calls,
 square root and the renderer are stubbed. The tests compare the vertex
 data and call sequence without exercising hardware rendering.
+
+### Tracer renderer lifetime
+
+`CProjectileBullet::InitClass` allocates a 220-byte textured renderer,
+selects additive blending and disables depth writes. The screen and
+renderer pointers are the file-local globals used by the tracer draw path.
+A missing `data\tracer.gsh` leaves the renderer initialized without assigning
+a texture. When the load succeeds, the first shape is addressed relative to
+the loaded file. The function-local TAR is constructed only once and reused
+across later calls. Its 88-byte storage and four-byte guard start at
+`0x80330b20`. The compiler emits the cleanup routine at `0x8014d474`.
+
+`ShutdownClass` clears the pointers and destroys the renderer. The TAR
+remains alive until the registered exit callback runs.
+[The isolated check](../tests/test_gameplay_setup.py) exercises a failed
+load followed by two successful loads and calls the captured exit function.
+Allocation, loading and graphics services use stubs.
+
+## Thrown bullet initialization
+
+The AI-assisted [Init reconstruction](../src/bullets/ThrownBulletInit.cpp) at
+`0x80150b24` matches all 3,908 code bytes. Its 256 read-only bytes contain
+the trail and blast names, warning and constants. The two writable floats
+at `0x802c4d7c` and `0x802c4d80` are the symbol-backed local statics
+`maxPower` and `minPower`. The CC0-1.0 [Frontline implementation by
+kyleckroeger and contributors](https://github.com/kyleckroeger/moh-frontline-decomp/blob/9ce7833e4dab6dd788bb86b43216159d6b628b35/src/game/thrownbullet_tail.cpp)
+provided a reference for the launch frame and rotation. The type values,
+weak references and particle dispatch come from the Rising Sun executable.
+
+On reuse, the old owner first regains collision with this bullet. The new
+owner determines how the input power divided by 512 affects speed. Soldier
+types 0 and 8 use one quarter and one half of the maximum respectively.
+Other soldier shots scale by the maximum. A non-soldier uses the linear
+interpolation between minimum and maximum. There is no clamp. The local
+fiber runs from negative speed on Y to the origin.
+
+| Type | Rotation and effects |
+| --- | --- |
+| 1, 5, 7 | Three random spin components, each scaled by about −0.419 |
+| 2 | Fixed spin on Y and Z |
+| 4 | Random spin scaled by about −1.396, gravity cleared |
+| 0, 8 | Light and procedural trail with virtual transform update |
+| 9 | Gravity, procedural trail and 0.6 lifetime, no light |
+| 6, 10, 11 | Light and trail with direct transform update, gravity only on 11 |
+
+Types 1, 2, 5 and 7 retain the old gravity bit. An unknown type logs a
+warning and leaves the rotation state in place. The two random-spin paths
+evaluate three `rand` calls in X, Y, Z order, return a vector by value and
+scale into the member. Using a default-constructed vector followed by
+component writes also reproduces the trail velocity conversion by 60.
+
+The script proxy starts at +0xe4. The first German list entry whose scene
+node casts to the firing soldier receives event 250. Either rubber-grenade
+switch writes friction and bounce directly into the shared properties.
+Only types 1 and 2 notify the grenade response. Blast slots left unwritten
+by the single smoke or three-effect variants retain their old values.
+
+## Bullet lifetimes
+
+[Base](../src/bullets/BulletLifetime.cpp),
+[projectile](../src/bullets/ProjectileLifetime.cpp) and
+[thrown](../src/bullets/ThrownLifetime.cpp) constructors and destructors
+verify together in three units. The [lifetime view](../include/game/BulletConstruction.h)
+models the second `IGameObject` table at +0x3c and the two inline fibers.
+The stored tables identify the projectile owner and exclusion and the
+thrown owner as `WeakPtr<ISceneNode, 12>`. The dummy script node and light
+use mask 8. The observer code already owns those weak implementations.
+Kind values are 0, 1 and 2 respectively. The factory manages the enclosing
+storage. The modeled prefixes end before the last fields of each allocation.
+
+[Launch tests](../tests/test_weapon_launch.py) compare all twelve selectors
+with the original PowerPC code, including a failed procedural cast,
+event delivery, cheat writes and preserved slots. [Lifetime tests](../tests/test_actor_lifetimes.py)
+exercise nonzero storage with stubbed subobject and service calls.

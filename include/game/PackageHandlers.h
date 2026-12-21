@@ -50,18 +50,8 @@ class HandlerSaveSlotBase : public PackageHandler {
     void Pop();
 };
 #include "handlers/HandlerControllerOptions.h"
-class HandlerAudioConfig : public PackageHandler {
-  public:
-    HandlerAudioConfig() { confirmed = 1; }
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-    void Revert();
-    float savedSfxVolume;   // +0x50
-    float savedMusicVolume; // +0x54
-    int soundFormat;        // +0x58
-    int subtitles;          // +0x5c
-    CVolumeKnobs knobs;     // +0x60
-    int confirmed;          // +0xa0; when clear, setting the screen up reverts it.
-};
+#include "handlers/HandlerAudioConfig.h"
+inline HandlerAudioConfig::HandlerAudioConfig() { confirmed = 1; }
 class HandlerCoopProfile : public PackageHandler, public CMemoryCard::ScanTask {
   public:
     ~HandlerCoopProfile();
@@ -81,6 +71,7 @@ class HandlerCoopProfile : public PackageHandler, public CMemoryCard::ScanTask {
 class HandlerProfileSelect : public PackageHandler, public CMemoryCard::ScanTask {
   public:
     HandlerProfileSelect();
+    ~HandlerProfileSelect();
     static void InSelection();
     void HandleTick();
     static void InKeyboard();
@@ -148,7 +139,8 @@ class HandlerSplitScreen : public PackageHandler {
     int Init(const char *);
     int HandleEvent(unsigned int, FEObject *, unsigned long);
     virtual void GotoNextScreen();
-    unsigned char unknown_50[0x5c - 0x50];
+    int playerCount; // +0x50
+    unsigned char unknown_54[0x5c - 0x54];
     int pendingPlayerMask; // +0x5c
 };
 #include "handlers/HandlerMPGameOptions.h"
@@ -163,14 +155,7 @@ class HandlerSplitScreen : public PackageHandler {
 #include "handlers/HandlerCoopTempLaunch.h"
 #include "handlers/HandlerSpecialFeatures.h"
 #include "handlers/HandlerMovieMenu.h"
-class HandlerCoop4WaySplit : public PackageHandler {
-  public:
-    int Init(const char *);
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-    virtual void GotoNextScreen();
-    int playerCount; // +0x50
-    unsigned char unknown_54[96 - 0x54];
-};
+#include "handlers/HandlerCoop4WaySplit.h"
 #include "handlers/HandlerCoopGameOptions.h"
 class HandlerLoadGame : public HandlerSaveSlotBase {
   public:
@@ -184,32 +169,9 @@ class HandlerLoadGame : public HandlerSaveSlotBase {
 #include "handlers/HandlerStatsScreen.h"
 #include "handlers/HandlerMapOverlay.h"
 #include "handlers/HandlerMedalsOverlay.h"
-class HandlerPasswordEntry : public HandlerVirtualKeyboard {
-  public:
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-    char *GetMyString();
-    int GetStringLength();
-    int cursor;    // +0x50
-    char text[20]; // +0x54
-};
-class HandlerLanguageMenu : public PackageHandler {
-  public:
-    HandlerLanguageMenu();
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-    int selected;     // +0x50; 1-based, as SetObjectListIndex takes it.
-    int languages[6]; // +0x54; [0] is unused, the constructor fills 1 to 5 and HandleEvent reads from 1.
-};
-class HandlerOnlineOptions : public PackageHandler {
-  public:
-    HandlerOnlineOptions();
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-    int IsSkinUnlocked(int);
-    char FindNextUnlockedSkin(char, char, char, char);
-    char primary;   // +0x50, selected skin indices.
-    char alternate; // +0x51
-    unsigned long americanHashes[15]; // +0x54; "AmericanA%d".
-    unsigned long japaneseHashes[15]; // +0x90; "JapaneseA%d".
-};
+#include "handlers/HandlerPasswordEntry.h"
+#include "handlers/HandlerLanguageMenu.h"
+#include "handlers/HandlerOnlineOptions.h"
 class HandlerSaveProfile : public PackageHandler {
   public:
     HandlerSaveProfile();
@@ -221,14 +183,7 @@ class HandlerSaveProfile : public PackageHandler {
     bool unknown_54;                       // +0x54; forces a device update.
     unsigned char unknown_58[92 - 0x58];
 };
-class HandlerOnlineKeyboard : public HandlerVirtualKeyboard {
-  public:
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-    char *GetMyString();
-    int GetStringLength();
-    int cursor;    // +0x50
-    char text[20]; // +0x54
-};
+#include "handlers/HandlerOnlineKeyboard.h"
 class ListBox;
 class HandlerOnlineFavorites : public PackageHandler {
   public:
@@ -244,11 +199,7 @@ class HandlerOnlineFavorites : public PackageHandler {
     ListBox *listBox; // +0x50; a scrolling list of favorites. Name inferred.
     int unknown_54;   // +0x54; the constructor clears it.
 };
-class HandlerOnlineNetConfWarning : public PackageHandler {
-  public:
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-    void LaunchNetConfigUtility();
-};
+#include "handlers/HandlerOnlineNetConfWarning.h"
 #include "handlers/HandlerHUDPreferences.h"
 #include "handlers/HandlerPausePreferences.h"
 class FEString;
@@ -281,19 +232,9 @@ class CSaveGamePopup : public CUIObject {
     int displayed;       // +0x18; Display sets it, OnPush clears it.
     unsigned char unknown_1c[4];
 };
-class HandlerPauseOutro : public PackageHandler {
-  public:
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-};
-class HandlerPauseOutroCoop : public HandlerPauseOutro {
-  public:
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-};
-class HandlerPauseBriefingOverlay : public PackageHandler {
-  public:
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-    int isHistory; // +0x50; which of the two screens is showing.
-};
+#include "handlers/HandlerPauseOutro.h"
+#include "handlers/HandlerPauseOutroCoop.h"
+#include "handlers/HandlerPauseBriefingOverlay.h"
 class HandlerSaveSlotSelect : public HandlerSaveSlotBase {
   public:
     HandlerSaveSlotSelect();
@@ -312,22 +253,6 @@ class HandlerLoadSlotSelect : public HandlerSaveSlotBase {
     void OnCancel();
     void OnAccept();
 };
-class HandlerLeaderboard : public PackageHandler {
-  public:
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-    void fillNumString(const char *, int, bool);
-    void fillNumGroupString(FEGroup *, const char *, int, bool);
-    struct Player {
-        char name[12];
-        int deaths;
-        int frags;
-        int unknown_14;
-        int side;
-        int teamKills;
-    };
-    void drawPlayerData(int, const Player *);
-    void drawTeamTotals(int, int, const Player *);
-    int mode; // +0x50, 0 individual or 1/2 team modes.
-};
+#include "handlers/HandlerLeaderboard.h"
 #include "handlers/Handler_2P_Menu.h"
 #endif

@@ -23,7 +23,8 @@ static const char nameLeftHand[] __attribute__((section(".rodata.name_lt_hand"),
 static const char nameRightHand[] __attribute__((section(".rodata.name_rt_hand"), aligned(4))) = { 'r', 't', '_', 'h', 'a', 'n', 'd', 0 };
 
 void CSoldierObject::SetCurrentWeapon(int index, int side, bool detachBoth) {
-    CWeapon *current = weapons[currentWeaponSlot];
+    CWeapon **slot = &weapons[currentWeaponSlot];
+    CWeapon *current = *slot;
     if (current)
         current->Update(1.0f, false);
     else {
@@ -53,11 +54,10 @@ void CSoldierObject::SetCurrentWeapon(int index, int side, bool detachBoth) {
     SetBulletEmitter(weapons[currentWeaponSlot], hand);
     typedef EALA::Resource::Pointer<EALA::Character::State> StatePointer;
     StatePointer &state = *(StatePointer *)&weapons[currentWeaponSlot]->state;
-    EALA::Character::Choreographer *choreo =
-        (EALA::Character::Choreographer *)((CAnimObject *)this)->choreographer;
+    typedef EALA::Character::Choreographer Choreographer;
     if (state.IsValid())
-        choreo->SetAuthoredTransitionState(state);
+        ((Choreographer *)((CAnimObject *)this)->choreographer)->SetAuthoredTransitionState(state);
     else
-        choreo->SetAuthoredTransitionState(0);
+        ((Choreographer *)((CAnimObject *)this)->choreographer)->SetAuthoredTransitionState(0);
 }
 #endif

@@ -74,7 +74,7 @@ public:
 
 class CStaticAnimMesh : public CStaticMesh {
 public:
-    CStaticAnimMesh() : frames(0), numFrames(0) {}
+    CStaticAnimMesh();
     void Init(int frameCount, int ticks);
     void Init(int frame, void *mesh, bool load);
     int GetNumFrames() const;
@@ -89,6 +89,8 @@ public:
 };
 
 #ifndef STATIC_MESH_DECLARATIONS_ONLY
+inline CStaticAnimMesh::CStaticAnimMesh() : frames(0), numFrames(0) {}
+
 // The original has both direct inlining and a standalone definition. Keep
 // this after CStaticAnimMesh, whose constructor calls the standalone body.
 #ifndef STATIC_MESH_DEFAULT_IMPLEMENTATION

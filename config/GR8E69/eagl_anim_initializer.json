@@ -1,0 +1,53 @@
+{
+  "id": "eagl_anim_initializer",
+  "source": "src/eagl_anim/Initializer.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801ecea8",
+      "size": 200
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802be284",
+      "size": 16
+    }
+  ],
+  "functions": [
+    {
+      "name": "InitInternal__Q28EAGLAnim11InitializerUib",
+      "address": "0x801ecea8",
+      "size": 200,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "AddType__Q24EAGL15ConstructorPoolPCcPFPvPQ24EAGL13DynamicLoaderPCc_vPFPv_v": "0x801e8620",
+    "_12EAGLInternal.EAGLMalloc": "0x802d2e08",
+    "_Q28EAGLAnim17MemoryPoolManager.gMemoryManager": "0x802d2e5c",
+    "_vt.Q28EAGLAnim17MemoryPoolManager": "0x802ec688",
+    "_Q28EAGLAnim17MemoryPoolManager.gDefaultMemoryManager": "0x802d2e58",
+    "_Q28EAGLAnim13FnAnimFactory.mpFactory": "0x802d3310",
+    "_Q24EAGL13DynamicLoader.gConsPool": "0x803ff3a4",
+    "Constructor__Q28EAGLAnim8AnimBankPvPQ24EAGL13DynamicLoaderPCc": "0x801ee0a4",
+    "Destructor__Q28EAGLAnim8AnimBankPv": "0x801ee110"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "SystemCmn.cpp",
+  "original_file_index": 2706,
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ]
+}

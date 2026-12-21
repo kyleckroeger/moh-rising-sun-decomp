@@ -35,10 +35,11 @@ public:
 class AnimShape {
 public:
     enum EState { StateDefault = '-', StateO = 'O' };
-    struct InitInfo {
+    struct InitParams {
         int state;
         float frameRate;
     };
+    typedef InitParams InitInfo;
     static AnimShape *FindFromCRC(int);
     static void InitByCRC(int, EState, float);
     void RebindTARs();

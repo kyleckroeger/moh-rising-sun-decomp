@@ -16,7 +16,6 @@ extern bool MusicPaused;
 extern int g_OneShotBankID, g_OneShotBankHandle, g_OneShotBankPendingID;
 extern int g_OneShotLoadState, g_OneShotMemOffset;
 extern char g_OneShotBankPendingName[256];
-extern unsigned char g_OneShotStreamBuf[51200], g_OneShotMem[471040];
 
 void MUSIC_Start(int, int, int);
 void MUSIC_Stop();

@@ -1,0 +1,47 @@
+{
+  "id": "compare_eagl_rendercontext_break_callback",
+  "source": "src/eagl/eagl_rendercontext_break_callback.cpp",
+  "category": "reconstructed_game",
+  "profile_from": "eagl_rendercontext_private.json",
+  "evidence": "docs/research/eagl-frame-setup.md",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801dba88",
+      "size": 240
+    }
+  ],
+  "functions": [
+    {
+      "name": "BreakPtCallback__Q212EAGLInternal20RenderContextPrivateUi",
+      "address": "0x801dba88",
+      "size": 240,
+      "binding": 1
+    }
+  ],
+  "comparison_functions": [
+    "BreakPtCallback__Q212EAGLInternal20RenderContextPrivateUi"
+  ],
+  "context_units": [],
+  "externals": {
+    "Get__Q24EAGL6Device": "0x801db480",
+    "GetCurrentRenderContext__CQ24EAGL6Device": "0x801db43c",
+    "ReleaseGPBreakPoint__Q212EAGLInternal20RenderContextPrivate": "0x801dca50",
+    "VISetBlack": "0x802609fc",
+    "VIFlush": "0x80260860",
+    "OSSendMessage": "0x8025807c",
+    "_Q212EAGLInternal20RenderContextPrivate.gUseVSyncCallback": "0x802cdb38",
+    "_Q212EAGLInternal20RenderContextPrivate.gWaitingForEndFrameToken": "0x802cdb54",
+    "_Q212EAGLInternal20RenderContextPrivate.gEndFrameProcessed": "0x802cdb24",
+    "_Q212EAGLInternal20RenderContextPrivate.gDrawsDone": "0x802cdb34",
+    "_Q212EAGLInternal20RenderContextPrivate.gLastCycleCount": "0x802cdb44",
+    "_Q212EAGLInternal20RenderContextPrivate.gMessageQueue": "0x802cdbe0",
+    "_Q212EAGLInternal20RenderContextPrivate.gFrameCycles": "0x802cdb40",
+    "OSGetTick": "0x8025af94"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "rendercontext.cpp",
+  "original_file_index": 2616
+}

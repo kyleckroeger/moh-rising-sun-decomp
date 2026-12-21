@@ -2833,7 +2833,8 @@ cacheflush (char *beg, int size, int flag)
 #define HAS_INIT_SECTION
 #endif
 
-#if !defined (HAS_INIT_SECTION) || !defined (OBJECT_FORMAT_ELF)
+/* GR8E69 has no __do_global_dtors entry in this variant.  */
+#if !defined (inhibit_libc) && (!defined (HAS_INIT_SECTION) || !defined (OBJECT_FORMAT_ELF))
 /* Run all the global destructors on exit from the program.  */
 
 void
@@ -2887,7 +2888,7 @@ void
 SYMBOL__MAIN ()
 {
   /* Support recursive calls to `main': run initializers just once.  */
-  static int initialized;
+  static int initialized __attribute__ ((section (".bss")));
   if (! initialized)
     {
       initialized = 1;
@@ -3032,7 +3033,12 @@ int atexit (func_ptr func)
 
 #ifdef L_eh
 
+/* GR8E69 uses just the two termination routines in this object. */
+#ifndef inhibit_libc
 #include "gthr.h"
+#else
+extern void abort (void) __attribute__ ((__noreturn__));
+#endif
 
 /* Shared exception handling support routines.  */
 
@@ -3044,7 +3050,7 @@ __default_terminate ()
   abort ();
 }
 
-void (*__terminate_func)() = __default_terminate;
+void (*__terminate_func)() __attribute__ ((section (".data"))) = __default_terminate;
 
 void
 __terminate ()
@@ -3052,6 +3058,7 @@ __terminate ()
   (*__terminate_func)();
 }
 
+#ifndef inhibit_libc
 void *
 __throw_type_match (void *catch_type, void *throw_type, void *obj)
 {
@@ -3987,6 +3994,7 @@ label:
 }
 #endif /* DWARF2_UNWIND_INFO */
 
+#endif /* !inhibit_libc */
 #endif /* L_eh */
 
 #ifdef L_pure

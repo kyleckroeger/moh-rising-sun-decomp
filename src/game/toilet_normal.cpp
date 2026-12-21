@@ -8,6 +8,10 @@ extern "C" void *FILE_loadz(const char *, int);
 extern int s_ignoreLoadFileNormalLocked;
 void DebugMsg(const char *, ...);
 
+// The following "%s" pool is also emitted by TLT_Load_StartPause.
+static const char loadLockedMessage[] __attribute__((section(".rodata.locked"))) =
+    "TLT_LoadFileNormal is locked on %s\n";
+
 void TLT_ForceLoadFileNormalLocked(bool ignore) {
     s_ignoreLoadFileNormalLocked = ignore;
 }
@@ -15,7 +19,7 @@ void TLT_ForceLoadFileNormalLocked(bool ignore) {
 void *TLT_LoadFileNormal(const char *name, int *size, int flags) {
     // The lock reports an unexpected synchronous load but still permits it.
     if (!s_ignoreLoadFileNormalLocked && g_toilet.loadFileNormalLocked)
-        DebugMsg("TLT_LoadFileNormal is locked on %s\n", name);
+        DebugMsg(loadLockedMessage, name);
     if (!name || !*name)
         return 0;
     char buffer[256];

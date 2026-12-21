@@ -1,0 +1,62 @@
+{
+  "id": "sn_strtod",
+  "source": "src/newlib/stdlib/strtod2.c",
+  "category": "restored_library",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G8",
+    "-fsigned-char",
+    "-DMB_CAPABLE"
+  ],
+  "include_dirs": [
+    "include/newlib-compiler",
+    "include/newlib",
+    "src/newlib/stdlib"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80265d34",
+      "size": 816
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802c01f0",
+      "size": 32,
+      "type": 1
+    },
+    {
+      "name": ".data",
+      "address": "0x802e0eec",
+      "size": 36,
+      "type": 1
+    },
+    {
+      "name": ".sdata",
+      "address": "0x80451728",
+      "size": 4,
+      "type": 1
+    }
+  ],
+  "functions": [
+    {
+      "name": "strtod",
+      "address": "0x80265d34",
+      "size": 816,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "isspace": "0x802631fc",
+    "isdigit": "0x802631d4",
+    "__errno": "0x8026ab04"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "compiler_family": "ProDG",
+  "original_file": "strtod2.c",
+  "original_file_index": 4784,
+  "sda_externals": []
+}

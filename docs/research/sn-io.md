@@ -8,11 +8,11 @@ stand for the observed parts of the transfer protocol.
 
 | Unit | Address | Functions | Code bytes |
 | --- | --- | ---: | ---: |
-| FSasync | `0x801b0040` | 11 | 1,956 |
+| FSasync | `0x801affb4` | 12 | 2,096 |
 | sndvd_io | `0x801b0828` | 4 | 364 |
 | sndvd_control | `0x801b0cbc` | 3 | 344 |
 
-The 2,664 executable bytes count as restored library code. `FSasync`
+The 2,804 executable bytes count as restored library code. `FSasync`
 rejects unaligned buffers and lengths, groups reads in batches of at most
 127 blocks of 1,024 bytes, and handles the remainder separately. Its
 shared counters are reloaded across interrupt and polling paths. The
@@ -24,7 +24,11 @@ transfer state is checked by BSS symbol, size and address.
 The DVD completion callback rounds byte counts to a 32-byte boundary
 and updates both the current offset and error state. The control path
 recognizes handle `-32768` and returns packed state and lid flags.
-The original SN header writer, low-level transfer functions, exception
+The local `DoFSReadHeader` zeroes a 24-byte request, selects operation 9
+or 11 from the ACK flag and sends the handle, offset and length. The
+[byte-level tests](../../tests/test_runtime_completion.py) check both
+requests including reserved bytes with the DVD writes stubbed.
+The low-level transfer functions, exception
 entry, breakpoint operations and aligned DVD buffer stay in original
 context. The scoped externals in each manifest identify the dependencies.
 
@@ -32,3 +36,42 @@ context. The scoped externals in each manifest identify the dependencies.
 misaligned reads, transfer count boundaries, callback outcomes and
 control state. They use stubbed hardware calls. No physical console,
 disc transfer or game runtime test is implied.
+
+## Descriptor and serial bridge
+
+Eight further functions contribute 324 bytes under the same SN profile.
+`PCwriteAsyncInit` at `0x801affac` returns -1. The serial routine at
+`0x80272dcc` clears its four-byte first-call flag before requesting UART
+initialization with argument zero. It returns the requested length even
+if either UART routine fails. The flag belongs to the original `dummy.c`
+scope at `0x802e0f40`.
+
+`_write` routes descriptors 1 and 2 to serial output, rejects descriptor
+zero and forwards everything else to PCwrite. The five entries beginning
+at `0x80272e78` cover write, close, fstat, lseek and read. Only the word
+at offset four of the status buffer is known to be written. It receives
+the character-device mode. The [isolated tests](../../tests/test_sn_io.py)
+stub the underlying calls, check argument forwarding and verify the one-time
+initialization and status-buffer bounds. No device I/O is performed.
+
+## DVD command dispatch
+
+The [DSIHandler comparison](../../src/sn/sndvd_dispatch.c) covers 628
+target bytes starting at `0x801b0a48`. The handler decodes a register
+store from the saved instruction at context offset 408. It snapshots ten
+disc interface registers for commands at `0xcc00601c`. Read commands
+convert word offsets to bytes and use the existing asynchronous transfer
+entry and completion callback. Other stores use the effective address
+formed from the saved base register and signed displacement. The view
+describes only the fields needed along these paths.
+
+The candidate still differs in register allocation, the shared error
+callback path and the final instruction-pointer advance. The original
+unknown-command path reports the command and has word `0x00000001`
+at `0x801b0c64`. The comparison omits this debugger operation. It earns
+no verified credit. [Isolated tests](../../tests/test_sdk_low_level.py)
+cover the eight recognized command values, zero and nonzero lengths,
+invalid seek, transfer failure, error readback, audio pass-through and
+an unrelated store with a negative displacement. They stub the interrupt,
+breakpoint, asynchronous read and context restore calls. They do not
+exercise the unknown command, hardware trap entry or real disc access.

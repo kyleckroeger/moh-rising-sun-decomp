@@ -141,6 +141,62 @@ then compares the entire 2,860,576-byte derived analysis image, including header
 and padding, and all original allocated section bytes and BSS extents. The
 required DOL SHA-1 is `6abed07aefb9be8cb2cd3c4e0fa53a1fde8db04d`.
 The original-object baseline is verified separately and earns no source credit.
-Runtime and emulator behavior remain untested. See [Progress.md](Progress.md)
+Full-game behavior remains untested. See [Progress.md](Progress.md)
 for snapshot capture and the distinction between local reconstruction and public
 snapshot CI.
+
+## Segment intersection and degeneracy
+
+The GR8E69 line routines at `0x8007c21c` and `0x8007c4c0` match under the same profile as GetClosestPointSquared. Intersect tests the two segment parameters against the supplied margin and one minus that margin. The bounds are inclusive. It scales the first direction and adds the first endpoint only when an output pointer is supplied. Parallel directions retain the original floating-point divisions and unordered comparisons. IsDegenerate computes both coordinate differences and tests each against zero. Calling the inline Set helper for the pair preserves the original temporary. [PowerPC checks](../tests/test_geometry_effects.py) cover an endpoint of the allowed interval, rejection, and a null output pointer.
+
+## Quaternion comparisons
+
+The GR8E69 quaternion product at `0x8007d260` subtracts the vector dot
+product from the scalar product. The vector part starts with the ordered
+cross product, followed by the two scaled operands. Saving the original
+left scalar is necessary because the scalar result is stored first.
+A separate inline dot helper and a named result in the cross helper
+reproduce the original stack extent. Float allocation and scheduling
+still differ, with 89.00% native similarity.
+
+Rotate at `0x8007d3b4` uses the products from GetMatrix directly and
+builds an intermediate vector before assigning the output. This preserves
+the fourth component and allows the input and output to alias. Scheduling
+of the doubled terms, a saved floating register and the final vector
+copies differ, with 70.29% native similarity. Both functions are
+comparison-only. [PowerPC checks](../tests/test_geometry_effects.py)
+include ordered basis products and in-place rotation.
+
+## Capsule axis and frustum line tests
+
+The local GR8E69 `boxcapsule_testaxis` at `0x8013b248` verifies for 160
+bytes and eight bytes of constants. It tests separation along one axis.
+For absolute delta at most 0.00001 it tests whether absolute offset minus
+radius exceeds the extent. Otherwise it selects the nearer projected end
+on the relevant side of the box. Touching counts as overlap. The larger
+box versus capsule comparison remains separate.
+
+`FindIntersection` at `0x8013ec8c` verifies for 516 bytes and 12 bytes of
+constants. Its arithmetic follows `CPlane::GetIntersection`. The parameter
+is unbounded and the function always returns true. When the absolute
+normal dot direction exceeds the cached line length times 0.00174532796,
+the parameter is the plane distance less the normal dot start, divided by
+the normal dot direction. Otherwise, the parameter is -1 when the absolute
+normal dot start exceeds the start length times the same tolerance, and
++1 in the remaining case. This fallback ignores plane distance.
+[PowerPC fixtures](../tests/test_gameplay_geometry.py) exercise separation,
+contact, cached and uncached lengths, an intersection beyond the line end
+and both near-parallel paths.
+
+## Empty compartment shadow pass
+
+[DrawShadows](../src/geometry/compartment_draw_shadows.cpp) at
+`0x80071e24` enters a 56-byte frame, restores the stack pointer and
+returns. The only memory write is the stack backchain. The
+[world traversal](../src/scene/WorldObjectDraw.cpp) calls it for visible
+compartments with drawing enabled. No evidence identifies locals or
+additional shadow work. Under the existing compartment profile, the empty
+C++ body emits a single four-byte return. This is a guarded comparison
+with 33.33% similarity and no exact credit. The
+[PowerPC test](../tests/test_scene_startup.py) checks the write trace
+and restored stack and argument registers for both versions.

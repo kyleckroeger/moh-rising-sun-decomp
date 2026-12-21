@@ -32,6 +32,62 @@ class SNTransfers(unittest.TestCase):
             with self.subTest(unit=unit, native=variant is not None):
                 yield Run(variant)
 
+    def test_write_dispatch(self):
+        for r in self.runs("sn_write"):
+            r.at("PCwrite", lambda: r.tracecall("pc", r.rr(3), r.rr(4), r.rr(5)) or 23)
+            r.at("__sn_serialp", lambda: r.tracecall("serial", r.rr(3), r.rr(4)) or 19)
+            for fd in (0, 1, 2, 3, -1):
+                r.trace.clear()
+                result = r.call("_write", fd, BUFFER, 31)
+                if fd == 0:
+                    self.assertEqual((result, r.trace), (0xffffffff, []))
+                elif fd in (1, 2):
+                    self.assertEqual((result, r.trace), (19, [("serial", BUFFER, 31)]))
+                else:
+                    self.assertEqual((result, r.trace), (23, [("pc", fd & 0xffffffff, BUFFER, 31)]))
+
+    def test_uart_only_initializes_once(self):
+        for r in self.runs("sn_serial"):
+            r.at("InitializeUART", lambda: r.tracecall("init", r.rr(3)) or -1)
+            r.at("WriteUARTN", lambda: r.tracecall("send", r.rr(3), r.rr(4)) or -1)
+            for size in (5, 13):
+                self.assertEqual(r.call("__sn_serialp", BUFFER, size), size)
+            self.assertEqual(r.trace, [("init", 0), ("send", BUFFER, 5), ("send", BUFFER, 13)])
+
+    def test_descriptor_wrappers(self):
+        for r in self.runs("sn_descriptors"):
+            for name, target, args in [
+                ("close", "PCclose", (4,)),
+                ("lseek", "PClseek", (4, 12, 2)),
+                ("read", "PCread", (4, BUFFER, 11)),
+                ("write", "_write", (4, BUFFER, 12)),
+            ]:
+                r.trace.clear()
+                r.at(target, lambda: r.tracecall(target, *(r.rr(3 + j) for j in range(len(args)))) or 17)
+                self.assertEqual(r.call(name, *args), 17)
+                self.assertEqual(r.trace, [(target, *args)])
+            r.wr(BUFFER, 123, 456, 789)
+            self.assertEqual(r.call("fstat", 1, BUFFER), 0)
+            self.assertEqual([r.rd(BUFFER + i) for i in (0, 4, 8)], [123, 0x2000, 789])
+        for r in self.runs("FSasync_init"):
+            self.assertEqual(r.call("PCwriteAsyncInit"), 0xffffffff)
+
+    def test_library_callbacks(self):
+        for r in self.runs("newlib_cleanup_r"):
+            r.at("_fwalk", lambda: r.tracecall("walk", r.rr(3), r.rr(4)))
+            r.call("_cleanup_r", BUFFER)
+            self.assertEqual(r.trace, [("walk", BUFFER, addr("fflush"))])
+        for r in self.runs("libgcc_pure"):
+            r.at("__terminate", lambda: r.tracecall("terminate"))
+            r.call("__pure_virtual")
+            self.assertEqual(r.trace, [("terminate",)])
+        for r in self.runs("libgcc_eh"):
+            self.assertEqual(r.rd(addr("__terminate_func")), addr("__default_terminate"))
+            r.wr(addr("__terminate_func"), 0x80001800)
+            r.hooks[0x80001800] = lambda: r.tracecall("handler")
+            r.call("__terminate")
+            self.assertEqual(r.trace, [("handler",)])
+
     def test_read_alignment_and_counts(self):
         for r in self.runs("FSasync"):
             headers = []

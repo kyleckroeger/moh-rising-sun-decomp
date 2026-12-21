@@ -19,11 +19,17 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x8022a280",
-      "size": 268
+      "address": "0x80229ff8",
+      "size": 916
     }
   ],
   "functions": [
+    {
+      "name": "SFILTER_unpackxalf__FPviT0T0i",
+      "address": "0x80229ff8",
+      "size": 648,
+      "binding": 1
+    },
     {
       "name": "SFILTER_unpackgetframexalf__FPv",
       "address": "0x8022a280",
@@ -45,10 +51,12 @@
   ],
   "externals": {
     "Feed__Q23Snd12CEAXABLKDecfPvii": "0x8022a8c4",
-    "SFILTER_unpackxalf__FPviT0T0i": "0x80229ff8",
     "__Q23Snd12CEAXABLKDecf": "0x8022a89c",
     "__dl__Q23Snd12CEAXABLKDecfPv": "0x8022a870",
-    "__nw__Q23Snd12CEAXABLKDecfUi": "0x8022a844"
+    "__nw__Q23Snd12CEAXABLKDecfUi": "0x8022a844",
+    "Decode__Q23Snd12CEAXABLKDecfPPfi": "0x8022a900",
+    "GetState__Q23Snd12CEAXABLKDecf": "0x8022aab8",
+    "SetState__Q23Snd12CEAXABLKDecfPQ23Snd8XAFSTATE": "0x8022aae8"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

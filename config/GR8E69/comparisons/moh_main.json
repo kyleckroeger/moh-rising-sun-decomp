@@ -126,7 +126,9 @@
   "comparison_functions": [
     "main"
   ],
-  "context_units": [],
+  "context_units": [
+    "shipping_cheats_reset"
+  ],
   "profile_from": "moh_restart.json",
   "evidence": "docs/GameLoop.md#open-comparisons"
 }

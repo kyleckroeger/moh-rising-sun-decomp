@@ -6,7 +6,8 @@
 enum ESoundMode { SoundMode_1 = 1, SoundMode_2 = 2 };
 struct SNDUSERDATACBINFO;
 void _userdata_client(SNDUSERDATACBINFO *);
-extern unsigned char SoundBankHeapStart[], SoundBankHeapSize[], gSndStreamBuf[0x28000];
+extern unsigned char SoundBankHeapStart[], SoundBankHeapSize[];
+unsigned char gSndStreamBuf[0x28000];
 extern "C" unsigned int OSGetSoundMode();
 extern "C" void SNDSYS_adduserdataclient(void *);
 extern "C" int SNDBANK_asyncpriority(int);

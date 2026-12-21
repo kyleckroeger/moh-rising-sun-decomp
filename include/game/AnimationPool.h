@@ -16,7 +16,10 @@ struct AnimationBlock {
     char *End() { return (char *)this + Size(); }
     void SetFooter() { *(AnimationBlock **)(End() - 4) = this; }
     bool Adjacent(AnimationBlock *other) {
-        return End() == (char *)other || other->End() == (char *)this;
+        if (End() == (char *)other)
+            return true;
+        bool adjacent = other->End() == (char *)this;
+        return adjacent;
     }
 };
 

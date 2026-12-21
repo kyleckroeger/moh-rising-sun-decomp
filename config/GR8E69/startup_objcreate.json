@@ -1,0 +1,46 @@
+{
+  "id": "startup_objcreate",
+  "source": "src/startup/startup_objcreate.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8012b940",
+      "size": 124
+    }
+  ],
+  "functions": [
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x8012b940",
+      "size": 124,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "g_DumpObjectContainer": "0x8032ce58",
+    "__20CDumpObjectContainer": "0x80126ac8",
+    "_vt.11BSGO_Player": "0x802e8270",
+    "g_BSGOPlayer": "0x8032ce6c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "objcreate.cpp",
+  "original_file_index": 1242
+}

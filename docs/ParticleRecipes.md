@@ -257,3 +257,17 @@ The update and `Draw` share one aligned literal pool. The [drawing notes](resear
 cover the remaining comparison bodies. `tests/test_procedural_particles.py`
 checks placement, all 128 pool links, the two expiry boundaries, seed
 advancement, clipping and startup vertex contents with engine stubs.
+
+## Definition management and mesh submission
+
+[Particle manager notes](research/particle-manager.md) cover the common constructor,
+default methods, definition lifetime, factory selection and trigger placement.
+
+The comparison-only DrawParticles at `0x80065810` builds a quaternion from each
+mesh particle's three angles. It scales the matrix rows, sets the particle
+position and submits each present mesh part with mode three and a null moving
+node. The context's model matrix is restored after the traversal.
+The native comparison is 67.13% similar. The STLport iterator, parameter array
+stores, and the lifetime of the rotation and matrix temporaries still differ.
+[PowerPC checks](../tests/test_geometry_effects.py) verify the angles, position,
+scale, both part indices and context restoration with a stubbed rotation matrix.

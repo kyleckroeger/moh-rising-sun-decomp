@@ -20,6 +20,12 @@
       "name": ".text",
       "address": "0x801563f8",
       "size": 288
+    },
+    {
+      "name": ".bss",
+      "address": "0x803393d0",
+      "size": 163840,
+      "type": 8
     }
   ],
   "functions": [
@@ -45,7 +51,6 @@
     "SetHeap__Q23Snd6MemoryQ23Snd6DevicePvi": "0x80221118",
     "Init__Q23Snd6Systemi": "0x8022104c",
     "g_SoundMan": "0x80330c60",
-    "gSndStreamBuf": "0x803393d0",
     "InitStreams__9cSoundManPUcii": "0x8015d6b8",
     "_userdata_client__FP17SNDUSERDATACBINFO": "0x801592d0",
     "SNDSYS_adduserdataclient": "0x802226e0",

@@ -1,0 +1,36 @@
+{
+  "id": "compare_eagl_profiler_destroy",
+  "source": "src/eagl/eagl_profiler_destroy.cpp",
+  "category": "reconstructed_game",
+  "profile_from": "eagl_profiler_draw.json",
+  "evidence": "docs/research/eagl-frame-setup.md",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801e50c0",
+      "size": 176
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._Q24EAGL8Profiler",
+      "address": "0x801e50c0",
+      "size": 176,
+      "binding": 1
+    }
+  ],
+  "comparison_functions": [
+    "_._Q24EAGL8Profiler"
+  ],
+  "context_units": [],
+  "externals": {
+    "_Q24EAGL8Profiler.gCurrentProfile": "0x802d2ae4",
+    "_12EAGLInternal.EAGLFree": "0x802d2e0c",
+    "OSGetTick": "0x8025af94"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "profiler_cmn.cpp",
+  "original_file_index": 2657
+}

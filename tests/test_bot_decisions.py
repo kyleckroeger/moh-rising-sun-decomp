@@ -103,6 +103,34 @@ class BotDecisions(unittest.TestCase):
         for hp, maximum, amount, expected in [(75, 100, 20, 95), (99, 100.5, 7, 100), (100, 100, 3, 100)]:
             self.check('BotAddHealth', run)
 
+    def test_weapon_rating(self):
+        def run(r):
+            def graph():
+                offset = r.rr(3) - BOT
+                r.tracecall(offset, r.fr(1))
+                r.fw(1, {8: 0.5, 16: 0.75}[offset])
+
+            r.at('GetValue__6CGraphf', graph)
+            r.wf(BOT, -4, -5)
+            r.wf(BOT + 32, 3)
+            r.wr(BOT + 36, ITEM if available else 0)
+            r.wr(GUN + 0x300, PROP)
+            r.u.mem_write(GUN + 0x30C, struct.pack('>hh', reserve, loaded))
+            r.u.mem_write(PROP + 6, struct.pack('>h', refire))
+            r.fw(1, 13.5)
+            r.call('RateWeapon__10CBotWeaponP7CWeaponf', BOT, GUN if available else 0)
+            self.assertEqual(r.trace, [(8, 13.5), (16, graph_input)] if available else [])
+            self.assertEqual(r.fr(1), 1.125 if available else -1)
+            self.assertEqual(r.rf(BOT, 2), (1.125, 0.75) if available else (-4, -5))
+            return r.trace, memory(r, BOT, 40), r.fr(1)
+
+        for available, reserve, loaded, refire, graph_input in [
+            (False, 0, 0, 0, 0), (True, 0, 0, 3, 0),
+            (True, 50, 10, 2, 2), (True, 24, 6, -4, -2),
+        ]:
+            with self.subTest(available=available, reserve=reserve, refire=refire):
+                self.check('BotWeaponRating', run)
+
     def test_weapon_tables(self):
         def run(r):
             def install():

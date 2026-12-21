@@ -293,10 +293,17 @@ link together with their complete literal pool. Asking for `PostureType` also
 changes the capsule segment. `GetFollowTeammatePos` queries the target through
 the scene node and returns a copy with its fourth component set to one.
 
+`CBotWeapon::RateWeapon` at `0x800926e0` matches all 224 bytes and
+28 bytes of constants. It checks the stored weapon but reads ammo and
+refire rate from the argument. The ammunition graph result stays local
+until the score has been computed. [PowerPC tests](../tests/test_bot_decisions.py)
+stub the graphs, check both inputs and compare the returned score and
+the two stored values. A missing weapon returns −1 without changing either
+field.
+
 | Partial routine | Differing bytes | Outstanding work |
 | --- | ---: | --- |
 | `CGraph::GetValue` | 69 | Pair indexing and interpolation loop |
-| `RateWeapon` | 8 | Return register move and score store order |
 | `Respawn` | 404 | Matrix temporaries, failed spawn branch and path fields |
 | `FindHealth` | 8 | Scoring loop base register and field displacements |
 | `FindAmmo` | 8 | Same scoring loop |
@@ -309,8 +316,20 @@ accumulated dot product and pointer indexing match the original insertion
 and selection passes. In scoring, the generated code uses the candidate
 array as its base. GR8E69 uses an address 32 bytes earlier and correspondingly
 larger offsets. Objdiff reports 99.96795%, 99.96645% and 99.96622% for the
-three searches in table order. The health
-and ammo searches cap candidate insertion at 50. The weapon search has the
+three searches in table order.
+
+A diagnostic compile of `FindHealth` with the same profile and intermediate
+dumps shows the loop optimizer combining the alignment and score accesses
+with one induction variable. The source pointer keeps the array at stack
+offset +40 as the base with field offsets +20 and +24. GR8E69 starts at
++8 and uses +52 and +56. Replacing the pointer with `choices[i].score`
+in the scoring pass instead selects the score field itself as the base.
+Direct pointer arithmetic, loop forms, references and inline scoring
+helpers did not recover the original choice. The actual record addresses
+agree, so all three remain guarded comparisons while the original source
+form stays unresolved.
+
+The health and ammo searches cap candidate insertion at 50. The weapon search has the
 same storage and lacks that check. The scoring pass assumes at least one
 distance below ten million. These are observations about the original code,
 not guarantees for arbitrary inputs. The vision loop selects one offset before
@@ -322,13 +341,11 @@ callees for recovery, health, weapon curves, pickup selection and posture.
 It exercises the compiled entry of each search even when an earlier body
 changes its address. No in-game behavior is established by these checks.
 
-## Not reconstructed yet
+## Empty mesh pass
 
-- `ShrinkAreaMesh`: an empty body with a 224-byte frame; the locals behind that frame are unknown.
-- `CCoverPoint::FixHeight` uses a third guarded trigger-field lookup. The
-  guard and literal pool still need to be resolved together with its neighbors.
-- `CAIThreatEvaluation`'s constructor and the module destructors: their tables and
-  destructors are weak in the original, and no current unit form owns those.
+The [ShrinkAreaMesh comparison](research/base-destructors.md#empty-callbacks)
+preserves the empty body. The original reserves a 224-byte stack frame.
+The locals that led to that reservation are unknown.
 
 ## Inferred
 
@@ -392,8 +409,9 @@ the gun node itself with a limit of 10 and stores the matching source trigger.
 `SetupCampingPoints` collects both trigger classes before assigning targets.
 ID 255 allows any group and requires a clear vision line with both endpoints
 raised by one. The first eight accepted indices are kept. Range uses the
-greatest horizontal distance among those eight. The input arrays' full
-declared capacities remain unresolved.
+greatest horizontal distance among those eight. The [manager constructor](#bot-manager-and-ai-construction)
+initializes 32 point records and 64 look targets. These loops do not check the
+number of incoming triggers.
 
 `InitBotAttributes` zeroes two groups of four floats per bot. The member
 names reflect the stores, with their individual purposes still unresolved.
@@ -472,21 +490,21 @@ enemy information with twice the frame interval, selects a weapon, checks
 grenades, advances the state and handles firing. Movement, mounted gun timing
 and event clearing run on both frame parities.
 
-Three further bot functions remain guarded comparisons. Their native data
+Two further bot functions remain guarded comparisons. Their native data
 matches the original and each generated function has the target size. Run
 `python3 tools/comparisons.py` to reproduce these measurements.
 
 | Method | Address | Bytes | Differing bytes | Objdiff |
 | --- | --- | ---: | ---: | ---: |
 | `Init` | `0x8009b960` | 164 | 14 | 89.95122% |
-| `PathUpdate` | `0x8009d230` | 1,192 | 30 | 98.48322% |
 | `CoverPointHasVisibility` | `0x8009e3ec` | 376 | 107 | 83.52128% |
 
 `Init` installs an animated volume with radius 1.2 and center height 0.9.
-The owner and temporary stores are reordered. `PathUpdate` handles repeated
-below-mesh checks, stall recovery and jump links. Its jump block addresses
-the pending counter relative to the pathfinding module instead of the AI
-object. `CoverPointHasVisibility` rotates the horizontal offset between cover
+The owner and temporary stores are reordered. `PathUpdate` at `0x8009d230`
+now verifies for all 1,192 bytes, its 232-byte constant pool, 24 writable
+bytes and 32 bytes of recovery state. In the jump block the AI object owns
+the pending counter and the pathfinding module provides the jump record.
+`CoverPointHasVisibility` rotates the horizontal offset between cover
 positions 2 and 3 by a quarter turn and raises both sight-line endpoints by
 one unit. Vector construction, store ordering and register allocation differ.
 
@@ -595,19 +613,22 @@ If no early return occurs, the routine still reports the last crossing.
 | Comparison | Target bytes | Native bytes | Differing bytes | Objdiff |
 | --- | ---: | ---: | ---: | ---: |
 | `SetStrafeTarget` | 732 | 732 | 0 | 100% |
-| `CalcCoverScore` | 828 | 828 | 6 | 99.70049% |
+| `CalcCoverScore` | 828 | 828 | 0 | 100% |
 | `InitJumpPoints` | 724 | 708 | 331 | 92.67956% |
 
-`SetStrafeTarget` is exact-unlinked. Its signed random direction converts
-through an eight-byte constant. The surrounding pool is shared with
-`CanThrowGrenade`, `StrafeEnemy`, `Init` and `InitAI`. The comparison
-uses three established exact units as context. The 14 differences in
-`Init` above still prevent promotion of the complete group. The four attempts
+`SetStrafeTarget` now links with its contiguous `CanThrowGrenade` and
+`StrafeEnemy` neighbors in one 1,740-byte unit. The signed random direction
+uses an eight-aligned double at `0x8029df50`. The final zero-distance
+literal at `0x8029df58` has its own four-byte section before the next
+function's radius. The five writable values at `0x802c2490` also verify.
+The isolated `Init` comparison still has 14 differing bytes. Its complete
+16-byte constant pool starts at `0x8029df5c`. `InitAI` retains its existing
+owner. The four attempts
 try a side step, its mirror, straight motion and finally the opposite
 longitudinal direction. The fourth attempt can issue a path even if invalid.
 
-`CalcCoverScore` differs in the base and offsets for the coordinates
-passed to the debug printer. `InitJumpPoints` first indexes JumpFrom
+`CalcCoverScore` verifies with inline coordinate accessors taking the
+current endpoint pointer for the debug call. `InitJumpPoints` first indexes JumpFrom
 triggers in a 32-entry signed-byte table, then searches for matching
 JumpTo IDs less than ten horizontal units away. The original assumes
 the table fits. Address calculation for the end point and stores in the
@@ -669,3 +690,123 @@ Ten [isolated PowerPC cases](../tests/test_bot_combat.py) check firing and
 friendly obstruction, tracking, waiting, the two out-of-cone paths and
 transitions for nearby grenades, boredom, incoming shots and health. Matrix
 builders, rotations, perception and state transitions use deterministic stubs.
+
+### Bot creation
+
+`CreateBot` at `0x80090c4c` reads the signed character selector from a
+20-byte profile slot starting at `+0x32140`. The selector chooses the model
+in resource type 12 and indexes the supplied character records. It also
+appears at bot offset `+0x1a1c` while setting the name. The character record's
+second property then replaces it. Properties 3 through 12 supply ten floats.
+The separate float at character offset `+0x3c` starts at one.
+
+The allocation scope, soldier game object, weak observation and script
+registration follow the same conventions as `CreateGerman`. The new bot
+starts at height 1,000, receives event 41 before AI setup, and copies its
+AI team into the flag-team field only in team deathmatch. The
+[PowerPC fixture](../tests/test_gameplay_setup.py) distinguishes the slot,
+character selector, model and runtime identifier and compares the observed
+call order with stubbed scene and script services.
+
+### Bot manager and AI construction
+
+The manager constructor at `0x8028152c` establishes the number and stride
+of each initialized array. Eight machine-gun records hold three vectors
+each. The following loops initialize 32 camping points, 64 look targets
+and two further arrays of 32 records each. The last two arrays have a
+32-byte stride and a vector at the start. Their purpose is unknown.
+Default construction writes only the homogeneous vector components.
+
+The threat evaluator at `0x800f38e8` stores the owner, physics and script
+pointers before constructing fifteen embedded threats. Each 64-byte slot
+then receives zero for its use flag and score. The initial word points
+to the table at `0x802e8210`, whose sole function entry is the evaluator
+destructor. `ThreatEvaluationDispatch` models that leading table pointer.
+The name and the use of inheritance to express this layout are reconstruction
+choices. The original class hierarchy is unknown.
+
+The player filter constructor at `0x800d95cc` initializes the base filter,
+allocates 1,856 bytes with the original source label and passes the filter
+to the player AI constructor. It remains a guarded comparison at 76% objdiff
+similarity with the original 92-byte length. The saved register, scheduling
+around the allocation and 31 code bytes still differ. The existing filter
+destructor supplies the dispatch table. The isolated tests in
+[`test_gameplay_setup.py`](../tests/test_gameplay_setup.py) check all three
+constructors, including untouched storage in the manager's arrays and the
+address of each embedded threat.
+
+## AI object and module lifetimes
+
+The GR8E69 constructor and destructor of `CAIObject` at `0x800d99c8` and
+`0x800d9bc0` verify for 504 and 212 bytes. The construction views in
+`AIObjectConstruction.h`, `AIModuleConstruction.h` and
+`AISoldierConstruction.h` group fields by member initialization and
+destruction order. Unknown spans describe storage in the enclosing object.
+Member names, inheritance and the grouping of the match lists are inferred.
+
+The script's game object supplies a scene node by virtual call. Physics,
+targeting, locomotion, area pathfinding, spline pathfinding and the activity
+zone start at offsets 32, 160, 432, 560, 752 and 832. Targeting receives a
+pointer to the parameters at 1568. Each of four 32-entry behavior lists starts
+with count zero. Two vectors at `+0x5a0` and `+0x5b0` also initialize xyz to
+zero after the usual fourth component. The three sight ranges start at 70
+and the angles at 45. Four pointers at 1772 address successive 12-byte
+records at 1788. Destruction logs the event, clears the target, removes
+the object from the global list and cleans up the A* walk before member
+teardown. The variadic `AI::Log` has an empty body in this build.
+
+Player, tank and soldier constructors read the script from the filter at
+`+8`. The 3,536-byte soldier wires eleven behaviors to itself. The first
+two lists both receive lead, follow, scripted, grenade and polemine. The
+first count is four, leaving the last pointer inactive. The other counts
+are five, seven and ten. Destruction stops and releases the active behavior
+at 888 before destroying members in reverse order. The player destructor
+forwards its deletion selector to the base. Tank and soldier use the base
+destructor without deletion and handle their own low-bit delete request.
+
+The module unit owns the 24-byte `_vt.9CAIModule` at `0x802e7988`.
+The SN compiler emits the implicit spline and area pathfinding destructors
+at `0x80283aa4` and `0x80285d74` through their respective implementation
+units, including the 40-byte weak tables at `0x802e7b98` and `0x802e8098`.
+The destructors release the traversal and solution list members respectively.
+`CAIStatus::SetVarValue` clears slot zero before storing 15 into slot 11.
+No bounds check is visible. [Lifetime fixtures](../tests/test_ai_lifetimes.py)
+compare nonzero storage, callback order, active lists and deletion modes in
+isolated PowerPC execution with stubbed calls.
+
+## Cover point height
+
+`CCoverPoint::FixHeight` at `0x800e2324` verifies for 552 bytes and 160 bytes
+of constants. Its `AutoAdjustToGround` cache follows the Style and Team
+guards. The C++ symbol labels bind to `CoverPoint.cpp` record 1006 via
+`local_externals`. Both `auto_adjust_offset.6514` at `0x8031cf30` and
+`_.tmp_2.6515` at `0x8031cf34` remain in the original BSS. Compiling just
+the third lookup as a new local static would give it the first guard name.
+
+When enabled, a 200-unit sweep checks for geometry. A downward hit strictly
+between 0.1 and 1.0 lowers the point by the hit distance less 0.01. Only
+a downward miss of -1 permits an upward probe. An upward hit below 1.0
+raises the point by that distance plus 0.01.
+
+## Movement comparisons
+
+These three guarded sources remain outside the exact build.
+
+| Function | Target bytes | Native bytes | Differing bytes | Objdiff |
+| --- | ---: | ---: | ---: | ---: |
+| `CBotObject::RetreatForHealth` | 164 | 128 | 144 | 63.19512% |
+| `CAILaggedVector::Update` | 36 | 28 | 28 | 77.77778% |
+| `CFloodSearch::AddConnectedAreas` | 124 | 120 | 70 | 74.61290% |
+
+Retreat tests a health ratio below `0.65 * (1 - skills[1])` and the low
+12 random bits against the static chance of 32 at `0x802c2380`. The source
+omits the original zero times 0.5 term and an enemy pointer comparison
+overwritten before branching. This assumes finite health and positive
+maximum health. The original also has zero and 0.5 constants absent here.
+
+The lagged vector copies xyz only. The observed 72-byte stack frame remains
+unexplained. Flood traversal rechecks link count and the overall limit,
+masking node indices to 14 bits. Index updates and branches differ.
+[Gameplay fixtures](../tests/test_gameplay_geometry.py) exercise these
+paths and the cover height guard, sweeps and thresholds with stubbed calls.
+They do not establish in-game equivalence.

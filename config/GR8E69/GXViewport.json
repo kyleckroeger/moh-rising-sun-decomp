@@ -43,6 +43,12 @@
   },
   "functions": [
     {
+      "name": "__GXSetViewport",
+      "address": "0x80248cb8",
+      "size": 144,
+      "binding": 1
+    },
+    {
       "name": "GXSetViewportJitter",
       "address": "0x80248d48",
       "size": 88,
@@ -53,29 +59,35 @@
       "address": "0x80248da0",
       "size": 72,
       "binding": 1
+    },
+    {
+      "name": "GXGetViewportv",
+      "address": "0x80248de8",
+      "size": 36,
+      "binding": 1
     }
   ],
   "sections": [
     {
       "name": ".text",
-      "address": "0x80248d48",
-      "size": 160,
+      "address": "0x80248cb8",
+      "size": 340,
       "type": 1
     },
     {
       "name": ".sdata2",
       "address": "0x804528e8",
-      "size": 4,
+      "size": 8,
       "type": 1
     }
   ],
   "externals": {
-    "__GXData": "0x804527b0",
-    "__GXSetViewport": "0x80248cb8"
+    "__GXData": "0x804527b0"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
   "sda_externals": [
     "__GXData"
-  ]
+  ],
+  "original_file_index": 3904
 }

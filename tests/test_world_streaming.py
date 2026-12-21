@@ -246,3 +246,136 @@ class WorldStreaming(unittest.TestCase):
 
         for streaming in (0, 1):
             self.check('scene_WorldObjectUpdate', run)
+
+    def test_service_reads_and_installs_compartment(self):
+        def run(r):
+            # Use a deliberately unaligned block and a separate optional RTC
+            # buffer. The CDB must start after the CPT in each case.
+            block, archive = DATA + 4, DATA + 0x1000
+            cpt, cdb = DATA + 128, DATA + 176
+            r.wr(WORLD + 60, block, 0, 2, 0)
+            r.wr(WORLD + 80, 0, 4, TEMP, TEMP, WORLD + 96, WORLD + 96)
+            r.wr(WORLD + 112, 1, 4, NODE, 0, NODE, NODE)
+            r.wr(WORLD + 324, archive if separate else 0)
+            r.wr(NODE, WORLD + 128, WORLD + 128, 7)
+            r.wr(addr('g_cmpFactory') + 4, OTHER, 4, 0)
+            r.wr(OTHER, 0)
+            for i, suffix in enumerate(('Cpt', 'Cdb', 'Rtc')):
+                def filename(suffix=suffix):
+                    r.tracecall('path', suffix, r.rr(3), r.rr(5))
+                    r.cstring(r.rr(4), suffix)
+
+                r.wr(addr('_12CWorldObject.Get' + suffix + 'Filename'),
+                     r.callback(0x80001300 + i * 4, filename))
+
+            def open_file():
+                r.tracecall('open', r.text(r.rr(3)), r.rr(4), r.rr(5), r.rr(6))
+                return 31
+
+            def archive_buffer():
+                r.tracecall('buffer', r.rr(3), r.rr(4), r.rr(5))
+                r.wr(r.rr(3), r.rr(4), 1, 1)
+
+            def construct():
+                r.tracecall('construct', r.rr(3))
+                r.wr(r.rr(3), VT)
+                return r.rr(3)
+
+            handles = iter([11, 0, 12 if rtc else 0] + ([0] if rtc else []) + [13, 0])
+            r.at('FILESYS_open', open_file)
+            r.at('FILESYS_opstatus', lambda: int(ready))
+            r.at('FILESYS_completeop', lambda: next(handles))
+            trace(r, 'FILESYS_read', 6, 41)
+            trace(r, 'FILESYS_callbackop', 2)
+            r.at('SetArchiveBuffer__8CRtcFilePcPFPv_v', archive_buffer)
+            trace(r, 'Dearchive__8CRtcFile')
+            r.at('__12CCompartment', construct)
+            trace(r, 'Init__12CCompartmentiPcP9CPTHeaderP3CDBP8CRtcFile', 6)
+            trace(r, 'InitCDB__12CCompartmentiPcP3CDB', 4)
+            r.slot(VT, 136, lambda: OTHER + 64 if r.rr(4) == 0 else OTHER + 112 if detail else 0)
+            trace(r, 'AddSubVolume__12CWorldVolumeRC10CCDBObject', 2)
+            trace(r, '_._8CRtcFile', 2)
+
+            def service(state):
+                r.fw(1, 0.016)
+                r.call('ServiceDataStreamer__12CWorldObjectf', WORLD)
+                self.assertEqual(r.rd(REQ + 4), state)
+
+            # A pending open and a callback-owned read must both yield.
+            ready = False
+            service(3)
+            ready = True
+            service(5)
+            service(5)
+            self.assertEqual(r.rd(REQ + 44), cpt)
+            # Simulate each read callback posting its pending close.
+            r.wr(REQ + 4, 6, 0, 42)
+            r.wr(REQ + 28, cpt + 35)
+            if rtc:
+                service(10)
+                self.assertEqual(r.rd(REQ + 28), archive if separate else cpt + 35)
+                r.wr(REQ + 4, 11, 0, 43)
+            service(16)
+            self.assertEqual((r.rd(REQ + 40), r.rd(REQ + 48)), (OTHER, cdb))
+            r.wr(REQ + 4, 17, 0, 44)
+            service(18)
+            self.assertEqual((r.rd(WORLD + 112), r.rd(WORLD + 80), r.rd(TEMP + 8)), (0, 1, OTHER))
+            self.assertEqual([event[1] for event in r.trace if event[0] == 'open'],
+                             ['Cpt', 'Rtc', 'Cdb'])
+            callbacks = ['CPT'] + (['RTC'] if rtc else []) + ['CDB']
+            self.assertEqual([event[2] for event in r.trace if event[0] == 'FILESYS_callbackop'],
+                             [addr('ReadChunkCallback' + name + '__FiiPv') for name in callbacks])
+            self.assertEqual(sum(event[0].startswith('AddSubVolume') for event in r.trace), 1 + detail)
+            return r.trace, memory(r, WORLD, 328), memory(r, NODE, 76)
+
+        for rtc, separate, detail in [(False, False, False), (True, False, True), (True, True, False)]:
+            with self.subTest(rtc=rtc, separate=separate, detail=detail):
+                self.check('scene_WorldObjectStream', run)
+
+    def test_service_wait_recycle_and_cancel(self):
+        def run(r):
+            r.wr(WORLD + 68, 1, 1)
+            r.wr(WORLD + 80, 1, 4, TEMP, 0, TEMP, TEMP)
+            r.wr(TEMP, WORLD + 96, WORLD + 96, OTHER)
+            r.wr(WORLD + 112, 1, 4, NODE, 0, NODE, NODE)
+            r.wr(NODE, WORLD + 128, WORLD + 128, 7)
+            r.wr(OTHER, VT)
+            r.wr(OTHER + 164, DATA)
+            r.wr(OTHER + 180, 1, 0)
+            r.wr(addr('g_cmpFactory') + 12, 1)
+            r.at('DebugMsg__FPCce', lambda: r.tracecall('wait', r.text(r.rr(3))))
+            r.slot(VT, 16, lambda: r.tracecall('destroy', r.rr(3)))
+            r.slot(VT, 136, lambda: OTHER + 64 if r.rr(4) == 0 else 0)
+            trace(r, 'RemoveSubVolume__12CWorldVolumeRC10CCDBObject', 2)
+            trace(r, 'FILESYS_opstatus', 1, 1)
+            trace(r, 'FILESYS_completeop', 1)
+            trace(r, 'FILESYS_close', 3, 53)
+            trace(r, '_._8CRtcFile', 2)
+            name = 'ServiceDataStreamer__12CWorldObjectf'
+            r.call(name, WORLD)
+            self.assertEqual(r.trace, [('wait', '** Waiting for a compartment slot! **')])
+            r.wr(OTHER + 184, 1)
+            r.call(name, WORLD)
+            self.assertEqual((r.rd(REQ + 4), r.rd(REQ + 24), r.rd(OTHER + 180)), (1, DATA, 0))
+            if resume:
+                # The next service pass destroys the old compartment before
+                # opening the CPT in the recycled block.
+                r.wr(addr('_12CWorldObject.GetCptFilename'),
+                     r.callback(0x80001300, lambda: r.cstring(r.rr(4), 'recycled')))
+                r.at('FILESYS_open', lambda: 31 if r.text(r.rr(3)) == 'recycled' else 0)
+                trace(r, 'FILESYS_opstatus', 1, 0)
+                r.call(name, WORLD)
+                self.assertEqual((r.rd(REQ + 4), r.rd(REQ + 12), r.rd(REQ + 40)), (3, 31, 0))
+                self.assertEqual(r.rd(WORLD + 80), 0)
+                trace(r, 'FILESYS_opstatus', 1, 1)
+            r.wr(REQ + 4, 19, 17, 42)
+            r.call(name, WORLD)
+            self.assertEqual((r.rd(REQ + 4), r.rd(REQ + 8), r.rd(REQ + 12)), (19, 0, 53))
+            r.call(name, WORLD)
+            self.assertEqual((r.rd(WORLD + 112), r.rd(WORLD + 80), r.rd(WORLD + 60)), (0, 0, DATA))
+            self.assertEqual(r.rd(addr('g_cmpFactory') + 4), OTHER)
+            return r.trace, memory(r, WORLD, 328), memory(r, NODE, 76)
+
+        for resume in [False, True]:
+            with self.subTest(resume=resume):
+                self.check('scene_WorldObjectStream', run)

@@ -1,0 +1,47 @@
+{
+  "id": "compare_newlib_sf_tan",
+  "source": "src/newlib/libm/math/sf_tan.c",
+  "original_file": "sf_tan.c",
+  "category": "restored_library",
+  "strip_unused": true,
+  "upstream": {
+    "archive": "https://www.sourceware.org/ftp/newlib/newlib-1.8.2.tar.gz",
+    "sha256": "e52667ed78595dd1919f4a303f8b658b1d57b926e085e8021851b279143cf3ef",
+    "path": "newlib/libm/math/sf_tan.c"
+  },
+  "functions": [
+    {
+      "name": "tanf",
+      "address": "0x80270ae4",
+      "size": 128,
+      "binding": 1
+    }
+  ],
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80270ae4",
+      "size": 128,
+      "type": 1
+    },
+    {
+      "name": ".sdata",
+      "address": "0x80451cbc",
+      "size": 4,
+      "type": 1
+    }
+  ],
+  "externals": {
+    "__kernel_tanf": "0x802716d8",
+    "__ieee754_rem_pio2f": "0x802718ec"
+  },
+  "undefined_in_discarded_code": [],
+  "discarded_functions": [],
+  "sda_externals": [],
+  "comparison_functions": [
+    "tanf"
+  ],
+  "context_units": [],
+  "evidence": "docs/research/frontline-library.md",
+  "profile_from": "newlib_sf_atan.json"
+}
