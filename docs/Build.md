@@ -8,9 +8,14 @@ the checkout and writes `build/progress/report.json`.
 
 ## Check the input
 
-`tools/import_disc.py` reads the GameCube filesystem table. It supports the
-uncompressed NKit v01 image of GR8E69 Disc 1, revision 0. Compressed formats and
-other revisions are unsupported.
+Use an uncompressed NKit v01 image of US GameCube Disc 1 (`GR8E69`, revision 0).
+`tools/import_disc.py` checks for disc number 0 before reading the filesystem
+table. Disc 2, compressed images, CISO files and other revisions are unsupported.
+
+The [disc comparison](initial-audit.md#disc-comparison) confirmed that both
+discs contain byte-identical copies of `MOH3RDVD.ELF`. Building from Disc 1
+covers the shared code. You need Disc 2 to access its exclusive content or
+test a disc change.
 
 The importer checks the size, SHA-1, and SHA-256 of all four executables against
 [target.json](../config/GR8E69/target.json) before writing them to

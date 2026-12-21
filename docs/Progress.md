@@ -77,9 +77,10 @@ python3 tools/progress_report.py
 
 ## Counting rules
 
-The overall denominator is every allocated executable byte in the pinned
-`MOH3RDVD.ELF`: 2,492,032 bytes. Only nonoverlapping, verified source-built function
-bytes earn credit. Restored library code and reconstructed game code are distinct
+Both discs of the US revision 0 release contain [the same `MOH3RDVD.ELF`](initial-audit.md#disc-comparison).
+The report counts its 2,492,032 allocated executable bytes once, so every
+match applies to both discs. Only nonoverlapping, verified source-built
+function bytes earn credit. Restored library code and reconstructed game code are distinct
 categories. Accepted units may be fragments of an original translation unit.
 Their categories describe accepted ranges, so 100% within an accepted category
 does not mean all game code or all library code is done.
@@ -123,8 +124,8 @@ Accepted game/library fragments and unlinked game/library comparisons have
 separate categories. Data is checked but does not affect these code measures.
 The snapshot's original `progress` block continues to describe the exact linked
 build; its `comparisons` receipt adds the unlinked measurements used by the exporter.
-This is progress on the initial Disc 1 executable, not both discs or the whole
-game. Runtime remains untested.
+The percentages exclude the other executables and disc-specific content.
+Gameplay and disc swapping remain untested.
 
 ## Partial source workflow
 

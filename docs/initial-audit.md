@@ -6,6 +6,36 @@ The supplied uncompressed NKit v01 image identifies itself as GameCube `GR8E69`,
 
 The initial target is `MOH3RDVD.ELF`, a big-endian PowerPC ELF32 executable with embedded-PowerPC flag `0x80000000` and entry point `0x80035300`. The boot program includes the names `MOH3RDC.ELF`, `MOH3RDVD.ELF` and `MOH3RDO.ELF`. Its selection/loading behavior has not yet been reconstructed or tested.
 
+## Disc comparison
+
+Both discs of the US GameCube release (`GR8E69`, revision 0) contain the same
+`MOH3RDVD.ELF`. One decompilation and [progress report](Progress.md#counting-rules)
+cover both copies.
+
+We checked the disc headers and compared the files byte for byte using a
+Disc 1 NKit image (disc number 0) and a Disc 2 CISO image (disc number 1).
+We read the CISO block map separately from the [Disc 1 importer](Build.md#check-the-input).
+All four executables on each disc also matched the sizes and SHA-256 hashes
+in [target.json](../config/GR8E69/target.json).
+
+| File or component | Bytes on each disc | Comparison |
+| --- | ---: | --- |
+| `MOH3RDVD.ELF` (decompilation target) | 3,628,980 | Identical |
+| `MOH3RDC.ELF` | 3,583,360 | Identical |
+| `STUBRDVD.ELF` (restart loader) | 260,164 | Identical |
+| `boot.dol` | 206,016 | Identical |
+| Apploader including header and trailer | 119,332 | Identical |
+
+The [level lookup](../src/game/moh_ld.cpp) checks for a mission's `comp.viv`
+archive on the current disc. Disc 1 has 13 such archives and Disc 2 has 15.
+Only `data/1/1_16/comp.viv` appears on both, with identical contents.
+The `anim.bnk` files also have ELF headers. All 28 banks contain data,
+relocations and metadata, with no executable sections or function symbols.
+
+This comparison establishes which files are shared. Playing levels from
+both discs and testing the [disc swap](../src/game/drivecheck_swap.cpp)
+on hardware or in an emulator remain separate checks.
+
 ## Symbols and debug coverage
 
 The ELF symbol table contains 15,507 entries: 9,883 function entries, 2,764 object entries, 954 file entries, 16 section entries and 1,890 entries without a specific type. These counts include aliases and other records; they are not a decompiled-function total.
@@ -36,6 +66,7 @@ The original ELF contains an allocated, zero-sized `.sbss2` at `0x804535C0`. dtk
 
 ## Milestone at the initial audit
 
-Import, local symbol/debug inventory and complete original-object relink are verified. Reconstructed source remains **0 bytes**. No compiler candidate has yet been validated, and no emulator, original-console, Disc 2 or full-disc replacement test has been performed.
-
-This section records the initial baseline. See the repository README for current source progress.
+At the initial audit, we had verified the Disc 1 import, inventoried the
+symbols and debug information, and relinked the original objects. That
+baseline earned **0 bytes** of reconstructed source. The [Disc 2 comparison](#disc-comparison)
+came later. See the [project README](../README.md#progress) for current progress.

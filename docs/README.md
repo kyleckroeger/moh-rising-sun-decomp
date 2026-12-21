@@ -2,6 +2,10 @@
 
 [Project overview](../README.md) · [Build and verification](Build.md) · [Contributing](../CONTRIBUTING.md) · [Licensing](Licensing.md)
 
+Both US GameCube discs (`GR8E69`, revision 0) share the same main executable.
+The [disc comparison](initial-audit.md#disc-comparison) shows which files
+match and which content varies. Use [Disc 1 for local builds](Build.md#check-the-input).
+
 ## Find a function to work on
 
 - Explore the [live map](https://decomp.dev/lifewillbeokay/moh-rising-sun).
