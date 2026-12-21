@@ -239,3 +239,13 @@ by four sixteen-byte vectors. Their initialization order matters for the
 generated copy constructor. The original and native return values, including
 the fourth vector components and a sentinel beyond the box, are exercised
 in `tests/test_animation_materials.py`.
+
+### Collision table indexing
+
+`CollisionTableEntry` at `0x8007a950` rejects -1 on either side. Otherwise
+the larger collision ID selects a triangular row and the smaller ID selects
+the column. The function returns a pointer to the byte at
+`row * (row + 1) / 2 + column`. The original performs no further bounds
+check. [An isolated test](../tests/test_gameplay_setup.py) covers swapped
+arguments, the first and last entries of the 1,035-byte table and both
+sentinel positions.

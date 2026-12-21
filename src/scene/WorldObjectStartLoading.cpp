@@ -16,11 +16,11 @@ void CWorldObject::StartLoadingCompartment(int index) {
     r.state = 0;
     r.file = 0;
     r.operation = 0;
-    r.field_10 = 0;
+    r.reuseBlock = 0;
     r.cancelled = 0;
     r.block = 0;
     r.cursor = 0;
-    r.field_20 = 0;
+    r.afterCpt = 0;
     r.position = 0;
     r.cpt = 0;
     r.cdb = 0;

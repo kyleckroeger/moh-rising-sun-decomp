@@ -309,8 +309,20 @@ accumulated dot product and pointer indexing match the original insertion
 and selection passes. In scoring, the generated code uses the candidate
 array as its base. GR8E69 uses an address 32 bytes earlier and correspondingly
 larger offsets. Objdiff reports 99.96795%, 99.96645% and 99.96622% for the
-three searches in table order. The health
-and ammo searches cap candidate insertion at 50. The weapon search has the
+three searches in table order.
+
+A diagnostic compile of `FindHealth` with the same profile and intermediate
+dumps shows the loop optimizer combining the alignment and score accesses
+with one induction variable. The source pointer keeps the array at stack
+offset +40 as the base with field offsets +20 and +24. GR8E69 starts at
++8 and uses +52 and +56. Replacing the pointer with `choices[i].score`
+in the scoring pass instead selects the score field itself as the base.
+Direct pointer arithmetic, loop forms, references and inline scoring
+helpers did not recover the original choice. The actual record addresses
+agree, so all three remain guarded comparisons while the original source
+form stays unresolved.
+
+The health and ammo searches cap candidate insertion at 50. The weapon search has the
 same storage and lacks that check. The scoring pass assumes at least one
 distance below ten million. These are observations about the original code,
 not guarantees for arbitrary inputs. The vision loop selects one offset before
@@ -392,8 +404,9 @@ the gun node itself with a limit of 10 and stores the matching source trigger.
 `SetupCampingPoints` collects both trigger classes before assigning targets.
 ID 255 allows any group and requires a clear vision line with both endpoints
 raised by one. The first eight accepted indices are kept. Range uses the
-greatest horizontal distance among those eight. The input arrays' full
-declared capacities remain unresolved.
+greatest horizontal distance among those eight. The [manager constructor](#bot-manager-and-ai-construction)
+initializes 32 point records and 64 look targets. These loops do not check the
+number of incoming triggers.
 
 `InitBotAttributes` zeroes two groups of four floats per bot. The member
 names reflect the stores, with their individual purposes still unresolved.
@@ -598,11 +611,14 @@ If no early return occurs, the routine still reports the last crossing.
 | `CalcCoverScore` | 828 | 828 | 6 | 99.70049% |
 | `InitJumpPoints` | 724 | 708 | 331 | 92.67956% |
 
-`SetStrafeTarget` is exact-unlinked. Its signed random direction converts
-through an eight-byte constant. The surrounding pool is shared with
-`CanThrowGrenade`, `StrafeEnemy`, `Init` and `InitAI`. The comparison
-uses three established exact units as context. The 14 differences in
-`Init` above still prevent promotion of the complete group. The four attempts
+`SetStrafeTarget` now links with its contiguous `CanThrowGrenade` and
+`StrafeEnemy` neighbors in one 1,740-byte unit. The signed random direction
+uses an eight-aligned double at `0x8029df50`. The final zero-distance
+literal at `0x8029df58` has its own four-byte section before the next
+function's radius. The five writable values at `0x802c2490` also verify.
+The isolated `Init` comparison still has 14 differing bytes. Its complete
+16-byte constant pool starts at `0x8029df5c`. `InitAI` retains its existing
+owner. The four attempts
 try a side step, its mirror, straight motion and finally the opposite
 longitudinal direction. The fourth attempt can issue a path even if invalid.
 
@@ -669,3 +685,47 @@ Ten [isolated PowerPC cases](../tests/test_bot_combat.py) check firing and
 friendly obstruction, tracking, waiting, the two out-of-cone paths and
 transitions for nearby grenades, boredom, incoming shots and health. Matrix
 builders, rotations, perception and state transitions use deterministic stubs.
+
+### Bot creation
+
+`CreateBot` at `0x80090c4c` reads the signed character selector from a
+20-byte profile slot starting at `+0x32140`. The selector chooses the model
+in resource type 12 and indexes the supplied character records. It also
+appears at bot offset `+0x1a1c` while setting the name. The character record's
+second property then replaces it. Properties 3 through 12 supply ten floats.
+The separate float at character offset `+0x3c` starts at one.
+
+The allocation scope, soldier game object, weak observation and script
+registration follow the same conventions as `CreateGerman`. The new bot
+starts at height 1,000, receives event 41 before AI setup, and copies its
+AI team into the flag-team field only in team deathmatch. The
+[PowerPC fixture](../tests/test_gameplay_setup.py) distinguishes the slot,
+character selector, model and runtime identifier and compares the observed
+call order with stubbed scene and script services.
+
+### Bot manager and AI construction
+
+The manager constructor at `0x8028152c` establishes the number and stride
+of each initialized array. Eight machine-gun records hold three vectors
+each. The following loops initialize 32 camping points, 64 look targets
+and two further arrays of 32 records each. The last two arrays have a
+32-byte stride and a vector at the start. Their purpose is unknown.
+Default construction writes only the homogeneous vector components.
+
+The threat evaluator at `0x800f38e8` stores the owner, physics and script
+pointers before constructing fifteen embedded threats. Each 64-byte slot
+then receives zero for its use flag and score. The initial word points
+to the table at `0x802e8210`, whose sole function entry is the evaluator
+destructor. `ThreatEvaluationDispatch` models that leading table pointer.
+The name and the use of inheritance to express this layout are reconstruction
+choices. The original class hierarchy is unknown.
+
+The player filter constructor at `0x800d95cc` initializes the base filter,
+allocates 1,856 bytes with the original source label and passes the filter
+to the player AI constructor. It remains a guarded comparison at 76% objdiff
+similarity with the original 92-byte length. The saved register, scheduling
+around the allocation and 31 code bytes still differ. The existing filter
+destructor supplies the dispatch table. The isolated tests in
+[`test_gameplay_setup.py`](../tests/test_gameplay_setup.py) check all three
+constructors, including untouched storage in the manager's arrays and the
+address of each embedded threat.

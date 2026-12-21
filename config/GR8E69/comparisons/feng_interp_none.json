@@ -34,9 +34,10 @@
   "original_file_index": 282,
   "evidence": "docs/research/feng-animation-lists.md",
   "comparison_functions": [
-    "FEInterpNone__FP8FEScriptUclPv",
     "FEInterpNone__FP10FEKeyTracklPv"
   ],
-  "context_units": [],
+  "context_units": [
+    "feng_interp_wrapper"
+  ],
   "profile_from": "fecode_setcellcolor.json"
 }

@@ -1,10 +1,20 @@
 // AI-assisted reconstruction from GR8E69. See docs/Behaviors.md.
 #include "AIBot.h"
+#include "Weapon.h"
 #include "SceneObjects.h"
 #include "MathFun.h"
 #include <stdlib.h>
 
 int IsPointVisible(const CVector3 &, const CVector3 &);
+
+int CBotObject::CanThrowGrenade() {
+    if (grenadeDelay >= 0.0f || grenadePending)
+        return 0;
+    CWeapon *weapon = (CWeapon *)GetGrenade();
+    if (weapon && weapon->reserveAmmo > 0 && weapon->field_310 <= 0.0f)
+        return 1;
+    return 0;
+}
 
 void CBotObject::StrafeEnemy() {
     static int CrouchChance = 128;
@@ -68,5 +78,76 @@ void CBotObject::StrafeEnemy() {
             chance *= 10.0f;
         if (!(MathFunRandomReal(0.0f, 50.0f) >= chance))
             Jump();
+    }
+}
+
+int MathFunRandomSign();
+bool ClipLineToBorderEdge(CAreaPathNode *, CVector3 &, CVector3 &, CAreaPathNode **);
+
+static inline void Scale(CVector3 &out, const CVector3 &v, float t) {
+    out.x = v.x * t;
+    out.y = v.y * t;
+    out.z = v.z * t;
+}
+
+static inline void Extend(CVector3 &out, const CVector3 &origin, const CVector3 &direction, float distance) {
+    Scale(out, direction, distance);
+    out += origin;
+}
+
+static inline void Add(CVector3 &out, const CVector3 &a, const CVector3 &b) {
+    out.x = a.x + b.x;
+    out.y = a.y + b.y;
+    out.z = a.z + b.z;
+}
+
+// The last four-byte constant is followed immediately by Init's radius.
+// Keep it separate from the eight-aligned integer conversion.
+static const float zeroDistance[] __attribute__((section(".rodata.distance"))) = {0.0f};
+
+void CBotObject::SetStrafeTarget() {
+    static float MinFwd = 1.0f;
+    static float MaxFwd = 7.0f;
+    static float MinSide = 1.0f;
+    static float MaxSide = 8.0f;
+    SetMoveState((eBotMoveState)2);
+    float range = weapons[currentWeaponIndex].GetIdealRange(&character);
+    float error = enemyInView->distance - range;
+    CVector3 origin(aiObject->position);
+    CVector3 target(enemyInView->position);
+    CVector3 forward, right;
+    ((ISceneNode *)this)->GetForward(forward);
+    ((ISceneNode *)this)->GetRightward(right);
+    CVector3 step;
+    float sign = MathFunRandomSign();
+    float ahead = MathFunRandomReal(MinFwd, MaxFwd);
+    if (!(error >= zeroDistance[0]))
+        ahead = -ahead;
+    float side = MathFunRandomReal(MinSide, MaxSide) * sign;
+    for (int i = 0; i < 4; ++i) {
+        CVector3 lateral;
+        Scale(lateral, right, side);
+        Extend(step, lateral, forward, ahead);
+        CVector3 end;
+        Add(end, origin, step);
+        int valid = 1;
+        CAreaPathNode *node;
+        if (ClipLineToBorderEdge((CAreaPathNode *)GetCurrentPathNode(), origin, end, &node) &&
+            AIPathFinding::IsPointOnNetwork(end))
+            valid = origin.DistanceSquaredXY(end) >= 1.0f;
+        if (valid && !::IsPointVisible(end, target))
+            valid = 0;
+        if (valid) {
+            CalcAStarPath(end, 0);
+            break;
+        }
+        if (i == 0)
+            side = -side;
+        else if (i == 1)
+            side = zeroDistance[0];
+        else if (i == 2)
+            ahead = -ahead;
+        else
+            CalcAStarPath(end, 0);
     }
 }

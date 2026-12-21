@@ -1,0 +1,41 @@
+{
+  "id": "compare_pausemenu_movie_waits",
+  "source": "src/frontend/pausemenu_movie_waits.cpp",
+  "category": "reconstructed_game",
+  "profile_from": "pausemenu_processuievent.json",
+  "evidence": "docs/research/frontend-mp-options.md",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8017ee44",
+      "size": 80
+    }
+  ],
+  "functions": [
+    {
+      "name": "PlayHistoricalMovie__10CPauseMenu",
+      "address": "0x8017ee44",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "PlayLettersMovie__10CPauseMenu",
+      "address": "0x8017ee6c",
+      "size": 40,
+      "binding": 1
+    }
+  ],
+  "comparison_functions": [
+    "PlayHistoricalMovie__10CPauseMenu",
+    "PlayLettersMovie__10CPauseMenu"
+  ],
+  "context_units": [],
+  "externals": {
+    "WaitScreen__Fv": "0x8016c650"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "PauseMenu.cpp",
+  "original_file_index": 1571
+}

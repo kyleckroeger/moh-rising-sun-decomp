@@ -39,6 +39,7 @@ class Model {
         int count;
         Iterator end() const { return Iterator(variables + count); }
         Iterator find_first(const char *) const;
+        Iterator find_end(const char *) const;
     };
     VariableTable variableTable;
     unsigned int unknown08;

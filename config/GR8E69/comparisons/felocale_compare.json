@@ -41,8 +41,9 @@
   "profile_from": "fecode_setcellcolor.json",
   "comparison_functions": [
     "CompareUpper__FPCsPCc",
-    "CompareUpperSubst__FPCsPCc",
-    "WideToCharString__FPcPCs"
+    "CompareUpperSubst__FPCsPCc"
   ],
-  "context_units": []
+  "context_units": [
+    "felocale_wide"
+  ]
 }

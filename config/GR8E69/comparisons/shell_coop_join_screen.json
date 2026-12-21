@@ -1,0 +1,62 @@
+{
+  "id": "compare_shell_coop_join_screen",
+  "source": "src/frontend/shell_coop_join_screen.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801822dc",
+      "size": 352
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802ae3ec",
+      "size": 68
+    },
+    {
+      "name": ".rodata.unjoin",
+      "target_name": ".rodata",
+      "address": "0x802ae430",
+      "size": 20
+    }
+  ],
+  "functions": [
+    {
+      "name": "DoCoopJoinScreenUpdate__12ShellManager",
+      "address": "0x801822dc",
+      "size": 352,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "FindNode__C6FEListPCc": "0x80049980",
+    "IsActive__C13CInputManagerSc": "0x800d702c",
+    "FEHashUpper__FPCc": "0x800499a4",
+    "DoCoopUnjoin__12ShellManagerP9FEPackageSc": "0x8018265c",
+    "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8",
+    "szMPWaitingNameHash.8868": "0x803e82ac",
+    "_.tmp_6.8869": "0x803e82b0",
+    "g_inputMgr": "0x803077c4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "shellManager.cpp",
+  "original_file_index": 1580,
+  "evidence": "docs/research/frontend-shell-state.md",
+  "local_externals": [
+    "szMPWaitingNameHash.8868",
+    "_.tmp_6.8869"
+  ],
+  "profile_from": "shell_mp_join_screen.json",
+  "comparison_functions": [
+    "DoCoopJoinScreenUpdate__12ShellManager"
+  ],
+  "context_units": [
+    "shell_dompcontrollerchecks",
+    "shell_mp_join_screen"
+  ],
+  "shared_rodata": {
+    ".rodata": "compare_shell_control_masks"
+  }
+}

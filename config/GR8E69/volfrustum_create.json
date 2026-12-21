@@ -1,0 +1,54 @@
+{
+  "id": "volfrustum_create",
+  "source": "src/camera/volfrustum_create.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8013f67c",
+      "size": 112
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a82f0",
+      "size": 4
+    },
+    {
+      "name": ".rodata.frustum_label",
+      "address": "0x802a82a4",
+      "size": 28,
+      "target_name": ".rodata"
+    }
+  ],
+  "functions": [
+    {
+      "name": "Create__C11CVolFrustum",
+      "address": "0x8013f67c",
+      "size": 112,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "DWI_alloc": "0x801a8670",
+    "_vt.11CVolFrustum": "0x802e9730"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "frustum.cpp",
+  "original_file_index": 1327
+}

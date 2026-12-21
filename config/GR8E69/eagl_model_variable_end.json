@@ -1,0 +1,39 @@
+{
+  "id": "eagl_model_variable_end",
+  "source": "src/eagl/eagl_model_variable_end.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801da9fc",
+      "size": 156
+    }
+  ],
+  "functions": [
+    {
+      "name": "find_end__CQ34EAGL5Model13VariableTablePCc",
+      "address": "0x801da9fc",
+      "size": 156,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "strlen": "0x80266b70",
+    "strncmp": "0x80266cf4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

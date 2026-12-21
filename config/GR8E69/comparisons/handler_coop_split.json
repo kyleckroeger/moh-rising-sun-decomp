@@ -47,8 +47,9 @@
   "evidence": "docs/research/frontend-screens.md",
   "profile_from": "fecode_setcellcolor.json",
   "comparison_functions": [
-    "GotoNextScreen__20HandlerCoop4WaySplit",
     "Init__20HandlerCoop4WaySplitPCc"
   ],
-  "context_units": []
+  "context_units": [
+    "handler_coop_next"
+  ]
 }

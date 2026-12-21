@@ -1086,11 +1086,36 @@ storage. The rotation records walk in the opposite direction from the last
 joint to the first joint, inclusive. Each record starts with an identity
 quaternion after its four-byte index. Valid skeleton links and capacities
 of 24 path entries and eight joint records are caller preconditions.
-`ModifyPose` remains original code.
+
+[ModifyPose](../src/eala/AimModify.cpp) matches the 4,396 bytes at
+`0x8007d8a0` and the 28-byte constant pool at `0x8029b178`. Each bone has a
+48-byte record with a quaternion at +16 and position at +32. When enabled,
+the modifier reapplies saved joint rotations. With the flag at +16 clear it
+first fades those rotations toward identity, then computes fresh corrections.
+The client at +56 supplies a target and a transform through virtual offsets
+16 and 8 respectively. The soldier `AimClient` and `LookAtClient` tables at
+`0x802e5850` and `0x802e5830` both point at `GetTMLocalToWorld` at slot +8
+and a client-specific `GetTarget` at +16. The base declaration is inferred
+from those two signatures.
+The code converts the target along the path from the root through the last
+joint. A reverse walk brings the forward axis from the tip to the same space.
+
+For each joint the step speed bounds the rotation angle. The cross product
+supplies its axis, and the half angle gives the quaternion components. The
+updated correction determines how much of the adjustment reaches the next
+joint. On a disabled reset the modifier instead applies the weighted saved
+rotations and subtracts four times the step from the weight. Exhausting that
+weight restores identity in the cache. No guards for degenerate axes or zero
+limits are inferred. The consecutive normalizations in the enabled path
+are present in the target. A temporary and `memcpy` preserve the original
+three-word transfers after rotating a vector in place.
 
 `tests/test_aim_and_stateless.py` compares PowerPC calls against the original
 for joint order, reset state, direct and masked vector decoding, sparse time
-selection and FPS scaling. The channel and allocation fixtures exercise
+selection and FPS scaling. Pose cases compare the entire modifier and three
+bone records, including both interpolation signs, empty and nonempty chains,
+replay and reset. The fixtures stub the client and math library and run the
+original EAGL transforms. The channel and allocation fixtures exercise
 independent function entries. These local checks use Unicorn and synthetic
 inputs. They do not establish in-game behavior.
 

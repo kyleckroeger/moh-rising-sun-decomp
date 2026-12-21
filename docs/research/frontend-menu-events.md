@@ -41,6 +41,26 @@ selection from 0 through 3 with a window offset from 0 through 16.
 point IDs, then checks all twenty slots for the Empty or Not Empty event.
 The load path distinguishes an incompatible mission from a valid save.
 
+The event, refresh and validity fragments now build alongside
+`HandleSoundEvent` at `0x8019a6c0`. The combined `handler_slot_events` unit
+emits the three shared confirmation package names once. Its 400-byte pool
+ends at the slot initializer's first label, `0x802b52f8`. The sound handler
+checks DrumBack and Pad_Back before the current package. Overwrite prompts
+require Button_Highlight for sound 10. Invalid-load and confirm-load prompts
+do not. All four base callbacks at `0x8019aa20` are empty in the target.
+
+`HandlerSaveSlotSelect::OnAccept` at `0x8019aaf0` selects player zero in
+single player. Co-op uses the opposite of the top-player test. Multiplayer
+counts joined controller ports before the selected one, falling back to
+the package's mask if no joined port matches. It stores the selected slot
+before switching to SaveProfile. The guarded comparison produces 240 bytes,
+11 different bytes in the controller loop and 98.42% objdiff similarity.
+The three adjacent exact functions supply the original string pool context.
+
+`tests/test_frontend_menu_events.py` covers cold and warm event caches,
+package matching, slot boundaries, hidden saves and the player argument
+passed into the storage call. It intercepts save and package-swap calls.
+
 `HandlerSaveProfile::SetDeviceText` at `0x8019af9c` uses device names and
 status strings for a valid device. Index `0xbad` selects message 1137 and
 clears the space display. Both arrows use the result of the availability
@@ -83,3 +103,15 @@ include early playback failure, changes in card state, a pending multiplayer
 load, slot boundaries, hidden saves, duplicate names and option bits.
 The tests stub external UI, audio and device calls. They do not validate
 actual playback, controller hardware or card I/O.
+
+## Team balance
+
+`HandlerMPGameOptions::BalanceTeam` at `0x8018b978` uses the same 20-byte
+menu player view as the multiplayer setup screen. It leaves an existing
+split intact for two or three players. Four players require equal counts.
+When rebalancing, it visits the larger side's entries in order and changes
+both team and skin. Side zero uses skin 6, side one uses skin 25.
+The 396-byte guarded comparison also emits 396 bytes and scores 93.87%
+similarity. The initial counting loop and register assignment still differ.
+`tests/test_frontend_screens.py` checks all 31 binary team assignments
+with zero through four players and compares the resulting settings bytes.

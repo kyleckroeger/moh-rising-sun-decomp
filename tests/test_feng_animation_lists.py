@@ -14,7 +14,7 @@ import test_explosion_grenade as ppc
 from test_shortlist_partials import Run
 
 ROOT = Path(__file__).resolve().parents[1]
-EXACT = {"feng_lerp_values", "feng_lerp_color", "feng_interp_linear_wrapper",
+EXACT = {"feng_interp_linear", "feng_interp_wrapper", "feng_matrix_identity", "feng_lerp_values", "feng_lerp_color", "feng_interp_linear_wrapper",
          "fecode_scroll_axes", "felistbox_ctor", "fekeytrack_lookup"}
 
 
@@ -73,12 +73,39 @@ def insert(r, case):
             bytes(r.u.mem_read(EXTRA, 32)))
 
 
+def step_wrapper(r, case):
+    index, offset = case
+    r.wr(EXTRA + 32, OBJ)
+    entry = OBJ + 56 * index
+    r.u.mem_write(entry + 7, bytes([offset & 255]))
+    r.at("FEInterpNone__FP10FEKeyTracklPv",
+         lambda: r.tracecall("step", r.rr(3), r.rr(4), r.rr(5)))
+    r.call("FEInterpNone__FP8FEScriptUclPv", EXTRA, index, 17, OUT)
+    assert r.trace == [("step", entry, 17, OUT + 4 * offset)]
+    return r.trace
+
+
 def interp_none(r, case):
     time, empty = case
     track(r, empty=empty)
     copy_stubs(r)
     r.wr(OUT, *([0xAAAAAAAA] * 4))
     r.call("FEInterpNone__FP10FEKeyTracklPv", OBJ, time, OUT)
+    return bytes(r.u.mem_read(OUT, 16))
+
+
+def interp_linear(r, case):
+    kind, flags, time, empty = case
+    nodes = track(r, reference=bool(flags & 1), empty=empty)
+    r.u.mem_write(OBJ, bytes((kind, 16, 1, flags)))
+    r.wr(OBJ + 4, 12 << 8)
+    if kind in (2, 3, 4, 5):
+        r.wf(OBJ + 0x18, 0.5, 0.25, -0.5, 0.75)
+        for i, node in enumerate(nodes):
+            r.wf(node + 16, i * 0.25, 0.125, 0.25, 0.5)
+    trig_stubs(r)
+    r.wr(OUT, *([0xAAAAAAAA] * 4))
+    r.call("FEInterpLinear__FP10FEKeyTracklPv", OBJ, time, OUT)
     return bytes(r.u.mem_read(OUT, 16))
 
 
@@ -143,6 +170,13 @@ def quaternion(r, case):
     r.wf(DATA, *a)
     r.wf(EXTRA, *b)
     r.wf(OBJ, 0.1, 0.2, 0.3, 0.9)
+    trig_stubs(r)
+    r.fw(1, t)
+    r.call("FELerpQuaternion__FR12FEQuaternionT0fP12FEQuaternionT3", DATA, EXTRA, OBJ, OUT)
+    return r.rf(OUT, 4)
+
+
+def trig_stubs(r):
     def math_call(fn):
         def call():
             try:
@@ -153,9 +187,6 @@ def quaternion(r, case):
         return call
     for name, fn in [("sqrtf", math.sqrt), ("acosf", math.acos), ("sinf", math.sin)]:
         r.at(name, math_call(fn))
-    r.fw(1, t)
-    r.call("FELerpQuaternion__FR12FEQuaternionT0fP12FEQuaternionT3", DATA, EXTRA, OBJ, OUT)
-    return r.rf(OUT, 4)
 
 
 def list_setup(r, mode="override"):
@@ -416,8 +447,35 @@ class FEngAnimationLists(unittest.TestCase):
     def test_insert(self):
         self.cases("fekeytrack_lookup", itertools.product([-1, 2, 4, 5, 12], [False, True]), insert)
 
+    def test_script_step_wrapper(self):
+        self.cases("feng_interp_wrapper", itertools.product([0, 2], [-2, 0, 5]), step_wrapper)
+
     def test_step_interpolation(self):
         self.cases("feng_interp_none", itertools.product([-1, 0, 2, 4, 5, 9, 12], [False, True]), interp_none)
+
+    def test_linear_interpolation(self):
+        cases = [(kind, flags, time, False) for kind in range(1, 7)
+                 for flags in (0, 0x81) for time in (1, 4, 5, 11)]
+        cases += [(kind, 2, 13, True) for kind in range(1, 7)]
+        self.cases("feng_interp_linear", cases, interp_linear)
+
+    def test_linear_reflection_endpoint(self):
+        # Only this synthetic track selects the original low-address read.
+        from unicorn import UcError, UC_ERR_READ_UNMAPPED, UC_HOOK_MEM_READ_UNMAPPED
+        folder = native_directory("feng_interp_linear")
+        if not (folder / "compiled.elf").exists():
+            self.skipTest("Build feng_interp_linear first")
+        for candidate in (None, folder):
+            r = Run(candidate)
+            addresses = []
+            def read_fault(uc, access, address, size, value, data):
+                addresses.append(address)
+                return False
+            r.u.hook_add(UC_HOOK_MEM_READ_UNMAPPED, read_fault)
+            with self.assertRaises(UcError) as error:
+                interp_linear(r, (1, 2, 13, False))
+            self.assertEqual(error.exception.errno, UC_ERR_READ_UNMAPPED)
+            self.assertEqual(addresses, [0x10])
 
     def test_dispatch(self):
         self.cases("feng_interp_dispatch", itertools.product(
@@ -428,7 +486,8 @@ class FEngAnimationLists(unittest.TestCase):
         self.cases("fekeytrack_set_values", itertools.product([False, True], [-1, 0, 2, 7]), key_values)
 
     def test_matrices(self):
-        self.cases("feng_matrix", itertools.product(["matrix", "vector", "quaternion", "identity"],
+        self.cases("feng_matrix_identity", itertools.product(["identity"], [0, 1, 2], [False]), matrix)
+        self.cases("feng_matrix", itertools.product(["matrix", "vector", "quaternion"],
             [0, 1, 2], [False, True]), matrix)
 
     def test_quaternion_lerp(self):

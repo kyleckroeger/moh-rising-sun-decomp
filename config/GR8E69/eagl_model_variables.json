@@ -1,7 +1,19 @@
 {
-  "id": "compare_eagl_model_variables",
+  "id": "eagl_model_variables",
   "source": "src/eagl/eagl_model_variables.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -23,11 +35,5 @@
     "strncmp": "0x80266cf4"
   },
   "discarded_functions": [],
-  "undefined_in_discarded_code": [],
-  "comparison_functions": [
-    "find_first__CQ34EAGL5Model13VariableTablePCc"
-  ],
-  "context_units": [],
-  "evidence": "docs/research/level-setup.md",
-  "profile_from": "eagl_loading_dynamic_loader_construct.json"
+  "undefined_in_discarded_code": []
 }

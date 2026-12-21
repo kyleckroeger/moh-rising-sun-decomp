@@ -1,5 +1,4 @@
 // AI-assisted reconstruction from GR8E69; see docs/research/feng-animation-lists.md.
-#ifdef DECOMP_COMPARE
 #include "FEngInterpolation.h"
 #include <string.h>
 
@@ -8,6 +7,7 @@ void FEInterpNone(FEScript *script, unsigned char index, long time, void *out) {
     FEInterpNone(track, time, (long *)out + track->dataOffset);
 }
 
+#ifdef DECOMP_COMPARE
 void FEInterpNone(FEKeyTrack *track, long time, void *out) {
     unsigned long size = track->valueSize;
     FEKeyNode *key;

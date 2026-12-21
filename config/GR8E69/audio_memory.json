@@ -20,6 +20,12 @@
       "name": ".text",
       "address": "0x80156d30",
       "size": 176
+    },
+    {
+      "name": ".bss",
+      "address": "0x8036dbd0",
+      "size": 471040,
+      "type": 8
     }
   ],
   "functions": [
@@ -43,8 +49,7 @@
     "g_OneShotMemOffset": "0x802c4da0",
     "LoadAsyncSoundBank__7BankManiPcPFi_Pv": "0x8015ffe4",
     "g_OneShotBankHandle": "0x802c4dac",
-    "g_OneShotLoadState": "0x802c4da4",
-    "g_OneShotMem": "0x8036dbd0"
+    "g_OneShotLoadState": "0x802c4da4"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
@@ -52,8 +57,7 @@
   "original_file_index": 1378,
   "local_externals": [
     "g_OneShotBankID",
-    "g_OneShotMemOffset",
-    "g_OneShotMem"
+    "g_OneShotMemOffset"
   ],
   "evidence": "docs/research/sound-controls.md"
 }

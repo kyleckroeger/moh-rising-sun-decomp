@@ -56,3 +56,28 @@ multiplier at `0x802adbac`.
 context setup, tree cleanup, controller restoration, package push order,
 nested label replacement and two-frame pause transitions.
 The tests stub external input, loader and localization calls.
+
+## Co-op disconnects
+
+Two guarded comparisons cover the remaining join-screen disconnect paths.
+
+* `DoCoopJoinScreenUpdate` at `0x801822dc` checks the split package and
+  two occupied controller slots. A disconnected port can match a waiting
+  package by both hash and group ID. Unjoining precedes the notification.
+  The 352-byte target measures 91.47% similarity. The compiler hoists
+  different global and per-player addresses.
+* `DoCoopUnjoin` at `0x8018265c` resolves port -1 from the control mask.
+  It clears the appropriate quadrant, resets the join record and removes
+  the old mask. With one other player, the current package claims the
+  remaining ports. With none, it looks up the other join or waiting
+  package and assigns the original `0xaf` and `0xb0` masks by side.
+  The 456-byte target measures 90.57% similarity. Indexed stores and the
+  control flow around package lookup still differ.
+
+The four names at `0x802ae3ec` occupy the complete 68-byte literal pool
+also emitted by `compare_shell_control_masks`. Both comparisons declare
+that owner and the two exact units that supply portions of the same pool.
+The waiting hash and guard resolve under `shellManager.cpp` at file index
+1580. The tests in `tests/test_frontend_screens.py` compare original and
+candidate package state and call order for missing, active and disconnected
+controllers, one or two participating players and absent packages.

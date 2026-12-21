@@ -129,8 +129,21 @@ views; these types are distinct from the still-opaque game `CVector3`.
 `MATRIX4` and `Transform` agree on sixteen floats and 64-byte copies. Field names,
 helper names and header organization remain descriptive. Arithmetic expression
 order, including fused operations, is preserved and all generated constants are
-checked. `BuildQuatTrans` and `ExtractQuatTrans` remain original context;
-`PrependQuatTrans` calls the former through its observed interface.
+checked.
+
+Two more matching fragments cover the quaternion and translation pair.
+[BuildQuatTrans](../src/eagl/eagl_transform_quat.cpp) at `0x801e1714` builds
+a nine-float basis and copies each row with zero in its fourth column.
+It copies all four translation components, including the supplied fourth
+value. [ExtractQuatTrans](../src/eagl/eagl_transform_extract.cpp) at
+`0x801e181c` treats a positive trace separately. Otherwise the largest
+diagonal determines the leading quaternion component. The comparisons
+favor the earlier component on ties. A local pointer to the selected
+diagonal reproduces the indexed load's base and index order. The fragments
+include all 20 bytes of constants beginning at `0x802bd790`.
+[Round-trip tests](../tests/test_mesh_frustum.py) use the original and
+compiled PowerPC code for both directions with a stubbed square root,
+including all three largest-diagonal branches and a tie.
 
 `EAGLMaterial.h` deliberately supplies storage views rather than complete game
 classes. The PCode interpreter independently establishes eight-byte parameter
@@ -267,7 +280,22 @@ registers. The point-light functions were still 8 to 20 bytes short.
 Color block 3 stayed exact. The other seven block-3 functions reserved
 eight additional stack bytes. On Texture1, `-mps-nodf` restored the frame size
 but changed the floating-register saves and restores to paired operations.
-The verified material profiles remain unchanged.
+A follow-up kept the color object and distinct red, green and blue pointers
+outside the light loop, along with a pointer to the light object. With the
+same 3.9.3 intrinsic each of the eight loops then produced all three direct
+zero-displacement stores through separate registers. The bodies were still
+four or eight bytes short. Again only Color block 3 remained exact. The
+3.8.1 casts with hoisted pointers still used a temporary.
+
+A small independent 3.9.3 test kept one or three floats live across calls
+to an external function. Enabling `-mps-float` increased its stack frames
+from 16 and 32 bytes to 24 and 56 respectively, shifting the double saves
+by eight bytes per saved register. With `-mps-nodf`, both frames returned to
+their initial sizes but used paired saves. In Color block 4 the original
+has three saved floating registers and only twelve bytes between the end
+of the color and the integer saves. Finding a compatible save layout remains
+an independent constraint even with direct conversions. The verified
+material profiles remain unchanged.
 
 [`test_point_lighting.py`](../tests/test_point_lighting.py) compares the
 original and compiled functions in 32 isolated PowerPC cases. It exercises
@@ -599,7 +627,9 @@ and sprites at `+0x644` to `+0x650`, the prompt message table at `+0x660` and th
 `+0x674`. `GetOldest` picks by each viewport's scroll direction and resets the record it picks.
 `GetNewest` has a nested loop for viewports 1 and 2 that shares one counter.
 The constructor, destructor and subtitle update/teardown helpers are reconstructed.
-`AddPopUpMessage`, `StartupSubtitles` and `CUserMessageTable::Load` remain original.
+The [placement and subtitle helpers](research/frontend-popup-display.md) and
+[popup loop](research/popup-loop.md) cover slot selection, viewport filtering,
+background and text drawing, scrolling and the per-message timer.
 
 ## CDeviceManager
 
@@ -659,7 +689,21 @@ pool, linked through `+608`. [`Projector.h`](../include/game/Projector.h) holds 
 the local-to-world matrix at `+368`, the projection matrix at `+432`, the radius at `+564` and four
 frustum parameters at `+568`. Names are inferred from use. `SetTMLocalToWorld` rebuilds the frustum
 from those parameters. [Attach](SceneNode.md#effect-attachments) has a measured
-comparison body. The constructors remain unreconstructed.
+comparison body.
+
+The [constructor](../src/camera/projector_ctor.cpp) at `0x80131f64` matches
+420 bytes and its two constants. It clears ten words at +24 through +60,
+constructs the frustum and checks matrix class initialization for each
+embedded matrix. It keeps a pointer to the definition at +596, takes the
+type from resource entry 2 and reads entries 3 through 6 into the frustum
+parameters before updating the projection. The cleared words' meanings
+remain unknown. The [destructor](../src/camera/projector_dtor.cpp) matches
+108 bytes at `0x801321ac` and emits the complete 768-byte virtual table at
+`0x802e9220`. Its last six method entries confirm the order from `StateSetup`
+through `GetType` in the header. [PowerPC fixtures](../tests/test_character_and_shell.py)
+check the initialized and uninitialized paths with stubbed matrix setup and
+projection calls. They trace destruction of the frustum and observer and
+the low flag bit that controls deallocation.
 
 [`StateSetup`](../src/camera/projector_state_setup.cpp) builds a view matrix from the
 local-to-world axes in right, up, front order. The position row contains the negative
@@ -683,6 +727,13 @@ through the table, and delegate to the sphere. See [`VolFrustum.h`](../include/g
 `Transform` moves the six planes, then recomputes two points from `(0,0,0)` and `(0,1,0)` and the bounding center from
 the point at `+48`. The box and sphere tests walk the planes: a box compares the center's distance with its half
 extents projected on the normal, and a sphere reports contact as soon as it straddles one plane.
+
+The [frustum factory](../src/camera/volfrustum_create.cpp) at `0x8013f67c` allocates
+304 bytes with the label `source/volume/frustum.h:20`. As in the sphere factory,
+the native label and floating constant occupy separate retained sections.
+The [PowerPC allocation check](../tests/test_mesh_frustum.py) compares all
+304 bytes and inspects the ten fourth-component stores to the vectors and
+plane normals. The allocator itself is stubbed.
 
 ## Viewport
 
@@ -998,26 +1049,25 @@ draw calls. This does not test hardware rendering.
 
 ## Material animation and partition visibility
 
-These AI-assisted reconstructions use the established native profiles and
-are guarded by `DECOMP_COMPARE`. Similarities are objdiff measurements of
+The two remaining comparisons below use the established native profiles
+and the `DECOMP_COMPARE` guard. Similarities are objdiff measurements of
 isolated builds against GR8E69 Disc 1. The retained constants are checked
 separately. None of these comparisons earns matching-code credit.
 
 | Function | Address | Original bytes | Similarity |
 | --- | --- | ---: | ---: |
-| MaterialAnim::Update | `0x8006c3cc` | 2,040 | 99.55% |
-| CCompartment::HideNodes | `0x80070c24` | 300 | 99.73% |
 | CCompartment::CullTreeNodes | `0x80070d50` | 1,596 | 69.86% |
-| CCompartment::DrawCompartment | `0x80071b84` | 264 | 93.71% |
 | CVolFrustum::Set | `0x8013f000` | 964 | 97.93% |
 
-`MaterialAnim` reads a rate, mode, reverse flag, floating-point frame and
+[MaterialAnim::Update](../src/staticmesh/material_anim_update.cpp) matches all
+2,040 bytes at `0x8006c3cc`. It reads a rate, mode, reverse flag, floating-point frame and
 a vector of matrix pointers at +20. The count at +36 governs 28-byte keys
 starting at +40. Mode 1 wraps to frame zero. Mode 2 clamps and reverses at
 the endpoints. Mode 3 uses the first key. The code interpolates UV offsets,
 two scale values and three angles, then applies the centered transform to
-every bound matrix. Three stack addresses still move relative to nearby
-loads. The local GCC 2.95 `bad_alloc::what` body supplies the native string
+every bound matrix. Binding the axis reference after the temporary rotation
+matrix and passing the matrix initialization flag by reference for the
+translation preserve the original address calculations. The local GCC 2.95 `bad_alloc::what` body supplies the native string
 at the start of the 40-byte constant range at `0x8029a778`. The other
 container profiles keep their existing declarations. See [STLport](STLport.md)
 and the [container notice](../src/stlport/CONTAINERS_NOTICE).
@@ -1027,11 +1077,41 @@ The traversal uses the [CC0 Frontline compartment reference](research/frontline-
 and the packed bounds already used by `IsVisible`. A ten-plane mask carries
 only intersections into each child. Light positions are tested against the
 oriented bounds and at most four indices go to each eligible leaf record.
-Bit 0x800 remembers visibility. The draw callback searches four cache slots
-with a 544-byte stride and copies active 32-byte light entries before drawing.
-The hiding loop differs in commuted address operands. Register allocation,
-float temporaries and control flow differ more broadly in the culling pass.
-The cache lookup still differs in its induction variables.
+Bit 0x800 remembers visibility.
+[HideNodes](../src/geometry/compartment_hide.cpp) now matches all 300 bytes
+at `0x80070c24`. Local pointers to the per-part group and model entries
+preserve the original base and index order. The loop skips absent groups,
+clears the referenced visibility bytes and preserves all other node flags.
+Register allocation, float temporaries and control flow still differ in
+the culling pass.
+
+[InitClass](../src/geometry/compartment_class.cpp) checks the file-local
+`bReady.4954`, stores the screen pointer and registers `Compartment::Lights`
+when the flag is clear. The symbol alias follows the original local entry,
+as in the static mesh initializer. The function leaves the flag unchanged.
+`GetShared` returns the address of `g_GlobalCpt` and `UnLoadShared` passes
+it to `DeInit`.
+
+The [light block](../src/geometry/compartment_light_block.cpp) holds sixteen
+32-byte entries and a count at +512. The file-local `Clamp0to255` at
+`0x8006d4dc` bounds each floating RGB channel. The fourth color word comes
+from the scalar argument. Its interpretation as a radius is inferred.
+The position's fourth component is one. [DrawCompartment](../src/geometry/compartment_draw_callback.cpp)
+matches 264 bytes at `0x80071b84`. It walks four 544-byte slots, stopping at
+the first matching index. The slot pointer supplies the count while the
+slot number indexes the source entries. Only active entries are copied to
+the registered block.
+
+[DrawInstance](../src/geometry/compartment_draw_instance.cpp) matches 408 bytes
+at `0x80071c8c`. It sets writable computation indices to three, then applies
+the byte scale and four offsets from the record at argument 3. Each offset
+is an unsigned byte multiplied by `1/127` and biased by minus one. The
+instance uses the context matrix at +192. Drawing is followed by restoring
+the global color defaults. The name at `0x8029ace4` and conversion factor at
+`0x8029ad18` use separate native read-only sections around the eight-byte
+aligned constant pool. All 56 bytes are checked, ending immediately before
+the existing `IsVisible` constant at `0x8029ad1c`. The model variable walk
+follows the same interface as `CStaticMesh::DrawMesh` above.
 
 `CVolFrustum::Set` stores the projection dimensions and clip distances at
 +276 through +288 and constructs six planes. It intersects the far plane

@@ -47,17 +47,6 @@ void CWorldObject::CancelRequest(SRequest &r) {
     r.state = r.operation ? 19 : 20;
 }
 
-static inline WorldCompartments::iterator FindCompartment(WorldCompartments::iterator first,
-                                                         WorldCompartments::iterator last,
-                                                         CCompartment *const &value) {
-    WorldCompartments::iterator pos = first;
-    for (; pos != last; ++pos) {
-        if (*pos == value)
-            break;
-    }
-    return pos;
-}
-
 void CWorldObject::CancelRequestImmediately(WorldRequests::iterator it) {
     if ((*it).cancelled) {
         DebugMsg("CWorldObject::CancelRequestImmediately(): Request has already been cancelled, promoting to "

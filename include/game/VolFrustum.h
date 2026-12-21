@@ -20,6 +20,7 @@ class CVolFrustum : public IVolume {
     virtual void TransformedCopy(const IVolume &, const CMatrix &);
     virtual EClsnState TestCollision(const IVolume &, CCollision &, bool) const;
     virtual EClsnState TestCollision(const CVolSphere &, CCollision &, bool) const;
+    virtual IVolume *Create() const;
     CVolFrustum() {}
     CVolFrustum(const CVolFrustum &);
     CVolFrustum &operator=(const CVolFrustum &);

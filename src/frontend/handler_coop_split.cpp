@@ -1,5 +1,4 @@
 // AI-assisted GR8E69 reconstruction; see docs/research/frontend-screens.md.
-#ifdef DECOMP_COMPARE
 #include "PackageHandlers.h"
 #include "Shell.h"
 #include "GameSettings.h"
@@ -7,6 +6,8 @@ extern CMemoryCard *g_hMemoryCard;
 void HandlerCoop4WaySplit::GotoNextScreen() {
     engine->QueuePackageSwitch("CoopTwoPlayerCampaign.fng", package);
 }
+
+#ifdef DECOMP_COMPARE
 int HandlerCoop4WaySplit::Init(const char *) {
     g_Shell.inCoop = 1;
     shell->unknown_18a2[0] &= 0xf0;

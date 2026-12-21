@@ -1,0 +1,65 @@
+{
+  "id": "compare_scene_WorldObjectStream",
+  "source": "src/scene/WorldObjectStream.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800c5510",
+      "size": 2484
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a0310",
+      "size": 40
+    }
+  ],
+  "functions": [
+    {
+      "name": "ServiceDataStreamer__12CWorldObjectf",
+      "address": "0x800c5510",
+      "size": 2484,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_cmpFactory": "0x803075b0",
+    "RemoveSubVolume__12CWorldVolumeRC10CCDBObject": "0x801407f0",
+    "DebugMsg__FPCce": "0x80279094",
+    "_12CWorldObject.GetCptFilename": "0x802c2658",
+    "FILESYS_opstatus": "0x802072e4",
+    "FILESYS_completeop": "0x802076f4",
+    "FILESYS_read": "0x802079e8",
+    "ReadChunkCallbackCPT__FiiPv": "0x800c5144",
+    "_12CWorldObject.GetRtcFilename": "0x802c2660",
+    "NullDeallocateArchiveBuffer__FPv": "0x800c3d30",
+    "SetArchiveBuffer__8CRtcFilePcPFPv_v": "0x8005cebc",
+    "ReadChunkCallbackRTC__FiiPv": "0x800c5278",
+    "Dearchive__8CRtcFile": "0x8005d088",
+    "__12CCompartment": "0x8007062c",
+    "Init__12CCompartmentiPcP9CPTHeaderP3CDBP8CRtcFile": "0x8006d510",
+    "_12CWorldObject.GetCdbFilename": "0x802c265c",
+    "FILESYS_open": "0x802078cc",
+    "ReadChunkCallbackCDB__FiiPv": "0x800c53dc",
+    "FILESYS_callbackop": "0x80207330",
+    "InitCDB__12CCompartmentiPcP3CDB": "0x8006d55c",
+    "AddSubVolume__12CWorldVolumeRC10CCDBObject": "0x80140780",
+    "_._8CRtcFile": "0x8005cf9c",
+    "FILESYS_close": "0x8020795c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "world_object.cpp",
+  "original_file_index": 896,
+  "comparison_functions": [
+    "ServiceDataStreamer__12CWorldObjectf"
+  ],
+  "context_units": [],
+  "profile_from": "scene_WorldObjectRead.json",
+  "evidence": "docs/SceneObjects.md#servicing-world-streaming-requests",
+  "local_externals": [
+    "g_cmpFactory",
+    "NullDeallocateArchiveBuffer__FPv"
+  ]
+}

@@ -9,6 +9,7 @@
 class CompartmentSymbols;
 class PartitionNode;
 class CDrawContext;
+class CScreen;
 class CPTHeader;
 class CRtcFile;
 
@@ -20,6 +21,7 @@ class Model;
 class CCompartment : public ISceneNode {
   public:
     class CInstanceModel;
+    CCompartment();
     virtual ~CCompartment();
     void Init(int, char *, CPTHeader *, CDB *, CRtcFile *);
     void Init(CRtcFile *);
@@ -27,6 +29,7 @@ class CCompartment : public ISceneNode {
     void HideNodes(PartitionNode *);
     void CullTreeNodes(PartitionNode *, unsigned int, unsigned int);
     static void DrawCompartment(CDrawContext &, void **);
+    static void DrawInstance(CDrawContext &, void **);
     static struct CompartmentLights *ms_pLights;
     void InitGeomExt(PartitionNode *);
     void InitGeomExt(PartitionNode *, int, EAGL::Model *, int &);
@@ -38,7 +41,10 @@ class CCompartment : public ISceneNode {
     virtual int IsVisible(CDrawContext &) const;
     void HandleExplosion(const CExplosion &);
     static CCompartment *GetShared();
+    static void InitClass(CScreen *);
     static void LoadShared();
+    static void UnLoadShared();
+    void DeInit();
     int DoTextureSwap(int);
     void BeginUpdate(float);
     void DeleteInstanceLoaders();

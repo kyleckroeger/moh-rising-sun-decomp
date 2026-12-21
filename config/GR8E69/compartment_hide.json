@@ -1,7 +1,22 @@
 {
-  "id": "compare_compartment_hide",
+  "id": "compartment_hide",
   "source": "src/geometry/compartment_hide.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/stlport-runtime",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -22,11 +37,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "compartment.cpp",
-  "original_file_index": 517,
-  "comparison_functions": [
-    "HideNodes__12CCompartmentP13PartitionNode"
-  ],
-  "context_units": [],
-  "evidence": "docs/Rendering.md",
-  "profile_from": "compartment_instance_storage.json"
+  "original_file_index": 517
 }

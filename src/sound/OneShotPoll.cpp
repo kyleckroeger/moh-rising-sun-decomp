@@ -2,6 +2,9 @@
 #include "SoundControls.h"
 
 #ifdef DECOMP_COMPARE
+// Private storage in the original sound.cpp, emitted by OneShotLoad.cpp.
+extern unsigned char g_OneShotStreamBuf[51200];
+
 void UpdateOneShotSoundStatus() {
     if (g_bDisableSound || g_OneShotLoadState != 1) return;
     int status = g_SoundMan.GetBankManager().GetAsyncLoadStatus();

@@ -1,6 +1,6 @@
 {
-  "id": "ai_BotGrenadeReady",
-  "source": "src/ai/BotGrenadeReady.cpp",
+  "id": "feng_interp_wrapper",
+  "source": "src/frontend/feng_interp_none.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
@@ -18,28 +18,23 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x8009b294",
-      "size": 120
-    },
-    {
-      "name": ".rodata",
-      "address": "0x8029df20",
-      "size": 4
+      "address": "0x80048cf0",
+      "size": 64
     }
   ],
   "functions": [
     {
-      "name": "CanThrowGrenade__10CBotObject",
-      "address": "0x8009b294",
-      "size": 120,
+      "name": "FEInterpNone__FP8FEScriptUclPv",
+      "address": "0x80048cf0",
+      "size": 64,
       "binding": 1
     }
   ],
   "externals": {
-    "GetGrenade__10CBotObject": "0x80099ba4"
+    "FEInterpNone__FP10FEKeyTracklPv": "0x80048d30"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
-  "original_file": "Bot_Object.cpp",
-  "original_file_index": 735
+  "original_file": "FEKeyInterpNone.cpp",
+  "original_file_index": 282
 }

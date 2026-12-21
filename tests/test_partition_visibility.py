@@ -2,6 +2,7 @@
 import unittest
 
 import test_explosion_grenade as ppc
+from test_frontend_screens import private
 from test_sound_controls import Run, addr, memory, native, trace
 
 (OBJ, ROOT, LEAF, TABLE, GROUP, MODELS, MODEL, SHAPES, PLANES, LIGHTS,
@@ -42,6 +43,65 @@ class PartitionVisibility(unittest.TestCase):
         actual = action(Run(path), *args)
         self.assertEqual(actual, action(Run(), *args))
         return actual
+
+    def test_shared_compartment(self):
+        def load(r, ready):
+            flag = private('compartment.cpp', 'bReady.4954')
+            screen = private('compartment.cpp', 'g_pScreen')
+            r.wr(flag, ready)
+            r.wr(screen, 0)
+            r.at('RegisterVar__Q24EAGL13DynamicLoaderPCcPv',
+                 lambda: r.tracecall(r.text(r.rr(3)), r.rr(4)))
+            r.call('InitClass__12CCompartmentP7CScreen', OBJ)
+            return r.rd(screen), r.rd(flag), r.trace
+
+        def release(r):
+            trace(r, 'DeInit__12CCompartment', 1)
+            result = r.call('GetShared__12CCompartment')
+            r.call('UnLoadShared__12CCompartment')
+            return result, r.trace
+
+        lights = addr('_11CLightCache.ms_CompartmentLights')
+        self.assertEqual(self.check('compartment_class', load, 0), (OBJ, 0, [('Compartment::Lights', lights)]))
+        self.assertEqual(self.check('compartment_class', load, 1), (0, 1, []))
+        shared = addr('g_GlobalCpt')
+        self.assertEqual(self.check('compartment_shared_release', release),
+                         (shared, [('DeInit__12CCompartment', shared)]))
+
+    def test_clamped_light_entries(self):
+        def clamp(r, value):
+            r.wf(LIGHT, value)
+            r.call('Clamp0to255__FRCf', LIGHT)
+            return r.fr(1)
+
+        def append(r, count):
+            block = '__Q211CLightCache11CLightBlock'
+            r.u.mem_write(LIGHTS, b'\xa5' * 528)
+            if count:
+                r.wr(LIGHTS + 512, count)
+            else:
+                r.call('Reset' + block, LIGHTS)
+            before = memory(r, LIGHTS, 528)
+            r.wf(LIGHT, -7, 32.25, 300, 42)
+            r.wf(LIGHT + 16, 2, -4, 6, 8)
+            r.fw(1, 14.5)
+            r.call('AddLight' + block + 'RC10CNormColorRC8CVector3f', LIGHTS, LIGHT, LIGHT + 16)
+            size = r.call('GetNumLights' + block, LIGHTS)
+            added = r.rf(LIGHTS + count * 32, 8) if count < 16 else None
+            return size, before, memory(r, LIGHTS, 528), added
+
+        for x in (-1, 0, 7.5, 255, 256):
+            self.assertEqual(self.check('compartment_clamp_color', clamp, x), min(255, max(x, 0)))
+        for count in (0, 15, 16):
+            size, before, after, entry = self.check('compartment_light_block', append, count)
+            self.assertEqual(size, min(16, count + 1))
+            if count == 16:
+                self.assertEqual(before, after)
+            else:
+                self.assertEqual(entry, (0, 32.25, 255, 14.5, 2, -4, 6, 1))
+                self.assertEqual(after[:count * 32], before[:count * 32])
+                self.assertEqual(after[(count + 1) * 32:512], before[(count + 1) * 32:512])
+                self.assertEqual(after[516:], before[516:])
 
     def test_recursive_hide_preserves_other_bits(self):
         def hide(r, visible):
@@ -97,6 +157,49 @@ class PartitionVisibility(unittest.TestCase):
                         self.assertEqual(out, expected + (4 << 16, 3 << 16))
                     else:
                         self.assertEqual(out, (0, 0, 0, 0, 3 << 16, 3 << 16))
+
+    def test_instance_variables_and_color(self):
+        def draw(r, count):
+            def lookup(which, variable):
+                r.tracecall(which, r.rr(4), r.text(r.rr(5)))
+                r.wr(r.rr(3), variable)
+
+            def writable():
+                index = (r.rr(3) - GROUP) // 16
+                r.tracecall('writable', index)
+                return int(index != 1)
+
+            r.wr(OBJ + 192, PLANES)
+            r.wr(TABLE, 0, MODEL, 0, LEAF)
+            r.wr(LEAF + 64, 0x01020304, 0x007FFEFF)
+            r.u.mem_write(OUTPUT, b'\xa5' * 12)
+            for i in range(count):
+                r.wr(GROUP + i * 16 + 12, OUTPUT + i * 4)
+            suffix = '__CQ34EAGL5Model13VariableTablePCc'
+            r.at('find_first' + suffix, lambda: lookup('first', GROUP))
+            r.at('find_end' + suffix, lambda: lookup('end', GROUP + count * 16))
+            r.at('IsModifiable__CQ34EAGL5Model8Variable', writable)
+            r.at('SetScale__19GlobalColorModifierRC6CColor', lambda: r.tracecall('scale', r.rd(r.rr(3))))
+            r.at('SetOffset__19GlobalColorModifierRC10CNormColor',
+                 lambda: r.tracecall('offset', *r.rf(r.rr(3), 4)))
+            trace(r, 'Draw__Q24EAGL5ModelRC7MATRIX4', 2)
+            trace(r, 'SetDefaults__19GlobalColorModifierv')
+            r.call('DrawInstance__12CCompartmentR12CDrawContextPPv', OBJ, TABLE)
+            return r.trace, tuple(r.rd(OUTPUT + 4 * i) for i in range(3))
+
+        for count in (0, 3):
+            calls, values = self.check('compartment_draw_instance', draw, count)
+            key = 'ComputationIndex::ComputationIndex'
+            self.assertEqual(calls[:2], [('first', MODEL, key), ('end', MODEL, key)])
+            self.assertEqual(calls[2:-4], [('writable', i) for i in range(count)])
+            self.assertEqual(calls[-4], ('scale', 0x01020304))
+            self.assertEqual(calls[-3][0], 'offset')
+            for channel, value in zip((0, 127, 254, 255), calls[-3][1:]):
+                self.assertAlmostEqual(value, channel / 127 - 1, places=6)
+            self.assertEqual(calls[-2:], [('Draw__Q24EAGL5ModelRC7MATRIX4', MODEL, PLANES),
+                                          ('SetDefaults__19GlobalColorModifierv',)])
+            written = 0x0003A5A5 if count else 0xA5A5A5A5
+            self.assertEqual(values, (written, 0xA5A5A5A5, written))
 
     def test_draw_uses_first_matching_slot_and_copies_active_entries(self):
         def draw(r, index, count):

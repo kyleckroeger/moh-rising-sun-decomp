@@ -310,3 +310,20 @@ missing inputs, width and length cutoffs, long and short segments, forward
 extension and the parallel-view fallback. Fiber access, camera calls,
 square root and the renderer are stubbed. The tests compare the vertex
 data and call sequence without exercising hardware rendering.
+
+### Tracer renderer lifetime
+
+`CProjectileBullet::InitClass` allocates a 220-byte textured renderer,
+selects additive blending and disables depth writes. The screen and
+renderer pointers are the file-local globals used by the tracer draw path.
+A missing `data\tracer.gsh` leaves the renderer initialized without assigning
+a texture. When the load succeeds, the first shape is addressed relative to
+the loaded file. The function-local TAR is constructed only once and reused
+across later calls. Its 88-byte storage and four-byte guard start at
+`0x80330b20`. The compiler emits the cleanup routine at `0x8014d474`.
+
+`ShutdownClass` clears the pointers and destroys the renderer. The TAR
+remains alive until the registered exit callback runs.
+[The isolated check](../tests/test_gameplay_setup.py) exercises a failed
+load followed by two successful loads and calls the captured exit function.
+Allocation, loading and graphics services use stubs.

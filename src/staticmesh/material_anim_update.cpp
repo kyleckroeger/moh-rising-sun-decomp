@@ -1,9 +1,7 @@
-// AI-assisted partial GR8E69 reconstruction. See docs/Rendering.md.
-#ifdef DECOMP_COMPARE
+// AI-assisted GR8E69 reconstruction. See docs/Rendering.md.
 #include "profile.h"
 #include <vector>
 #include "MatrixProduct.h"
-#include "BasisRotation.h"
 
 // Native GCC 2.95 string, retained before the numeric constants in this unit.
 inline const char *std::bad_alloc::what() const throw() {
@@ -33,6 +31,37 @@ static inline CMatrix &InitMatrix(CMatrix &matrix) {
 static inline void PostMultiply(CMatrix &a, const CMatrix &b) {
     CMatrix::s_TempMat = a;
     a.Multiply(CMatrix::s_TempMat, b);
+}
+
+static inline void CheckInit(const int &init) {
+    if (!init) {
+        CMatrix::InitClass();
+    }
+}
+
+// As in BasisRotation.h, keep the position intact while rotating the basis.
+// This unit builds the axis locally and binds its reference after the matrix.
+static inline void RotateBasis(CMatrix &matrix, float ax, float ay, float az, float angle) {
+    CVector3 v(ax, ay, az);
+    CMatrix storage;
+    CMatrix &rotation = storage;
+    const CVector3 &axis = v;
+    if (!CMatrix::s_ClassInit) {
+        CMatrix::InitClass();
+    }
+    CVector3 saved = matrix.GetPos();
+    matrix.SetPos(CVector3(0.0f, 0.0f, 0.0f));
+    rotation.BuildRot(axis, angle);
+    CMatrix::s_TempMat = matrix;
+    matrix.Multiply(rotation, CMatrix::s_TempMat);
+    matrix.SetPos(saved);
+}
+
+static inline void RotateRoll(CMatrix &m, float angle) {
+    RotateBasis(m, 0, 1, 0, -angle);
+}
+static inline void RotatePitch(CMatrix &m, float angle) {
+    RotateBasis(m, 1, 0, 0, -angle);
 }
 
 void MaterialAnim::Update(float elapsed) {
@@ -107,11 +136,8 @@ void MaterialAnim::Update(float elapsed) {
         if (!CMatrix::s_ClassInit) {
             CMatrix::InitClass();
         }
-        CMatrix offsetStorage;
-        CMatrix &trans = offsetStorage;
-        if (!CMatrix::s_ClassInit) {
-            CMatrix::InitClass();
-        }
+        CMatrix trans;
+        CheckInit(CMatrix::s_ClassInit);
         rot.BuildRotZ(z);
         RotateRoll(rot, y);
         RotatePitch(rot, x);
@@ -136,5 +162,3 @@ void MaterialAnim::Update(float elapsed) {
         }
     }
 }
-
-#endif

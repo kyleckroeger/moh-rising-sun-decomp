@@ -1,6 +1,6 @@
 {
-  "id": "handler_saveslotbase_valid",
-  "source": "src/frontend/handler_saveslotbase_valid.cpp",
+  "id": "ai_AIThreatsCtor",
+  "source": "src/ai/AIThreatsCtor.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
@@ -18,25 +18,29 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x8019a644",
-      "size": 124
+      "address": "0x800f38e8",
+      "size": 152
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a4ebc",
+      "size": 4
     }
   ],
   "functions": [
     {
-      "name": "IsValidLoadGameType__19HandlerSaveSlotBasei",
-      "address": "0x8019a644",
-      "size": 124,
+      "name": "__19CAIThreatEvaluationP16CAISoldierObjectP10CAIPhysicsP8BSObject",
+      "address": "0x800f38e8",
+      "size": 152,
       "binding": 1
     }
   ],
   "externals": {
-    "g_GameSettings": "0x802f80c8",
-    "g_Shell": "0x802f4420",
-    "g_bCoopMultiplayer": "0x802c1b2c"
+    "_vt.19CAIThreatEvaluation": "0x802e8210",
+    "__9CAIThreat": "0x800f3860"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
-  "original_file": "handlerSaveSlotBase.cpp",
-  "original_file_index": 1924
+  "original_file": "AIThreats.cpp",
+  "original_file_index": 1094
 }

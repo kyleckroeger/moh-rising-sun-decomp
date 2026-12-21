@@ -39,7 +39,7 @@ class CBotCharacter {
     float attributes[7];   // +0x00; all set to one value by Init.
     float aimSkill; // +0x1c
     float skills[7];       // +0x20
-    unsigned char unknown3c[4];
+    float field3c; // Set to 1.0 when the bot is created.
     float burstSkill;      // +0x40, used to calculate burst duration and pause.
     float field44; // Used in strafe timing and grenade awareness.
     float field48;         // +0x48
@@ -129,6 +129,7 @@ class CampingPoint {
 };
 class CBotMan {
   public:
+    CBotMan();
     void SetupCampingPoints();
     void SetupMMG(int, CStaticObject *, BSObject *);
     int InitBotAttributes();
@@ -145,10 +146,15 @@ class CBotMan {
     unsigned char unknown020[0x40 - 0x20];
     CBotObject *bots[8];               // +0x40; eight entries cleared by Init.
     MMG_Info mmgs[8];                  // +0x60; eight entries cleared by Init.
-    CampingPoint campingPoints[1];  // +0x2e0; extent not established.
-    unsigned char unknown310[0x8e0 - 0x310];
-    CampingLookat lookats[1];          // +0x8e0; extent not established.
-    unsigned char unknown900[0x18e0 - 0x900];
+    CampingPoint campingPoints[32];  // +0x2e0
+    CampingLookat lookats[64];         // +0x8e0
+    // Two further 32-entry arrays have the same stride and vector prefix.
+    struct VectorEntry {
+        CVector3 position;
+        unsigned char unknown10[16];
+    };
+    VectorEntry entries10e0[32];
+    VectorEntry entries14e0[32];
     unsigned int lookatCount;         // +0x18e0
     unsigned int campingPointCount;    // +0x18e4
     unsigned char unknown18e8[0x18f0 - 0x18e8];
@@ -322,7 +328,7 @@ class CBotObject : public IDestructible {
     EnemyInfo *enemyInView; // +0x1a10; null when no enemy is tracked
     EnemyInfo *previousEnemy;
     int botId; // +0x1a18; printed by the combat state
-    unsigned char unknown1a1c[0x1a20 - 0x1a1c];
+    int characterIndex; // +0x1a1c, loaded from bot data after the initial slot index.
     CBotWeapon weapons[4]; // +0x1a20; four entries, from the loops over them
     CBotCharacter character; // +0x1ac0
     void *grenade; // +0x1b1c

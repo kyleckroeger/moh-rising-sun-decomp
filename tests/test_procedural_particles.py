@@ -53,7 +53,7 @@ class ProceduralParticles(unittest.TestCase):
 
     def test_init_class(self):
         # Several file-local globals share their names with other units.
-        config = ROOT / "config/GR8E69/comparisons/particle_bounds.json"
+        config = ROOT / "config/GR8E69/particle_init_class.json"
         glob = {k: int(v, 16) for k, v in json.loads(config.read_text())["externals"].items()}
 
         def run(r):
@@ -74,7 +74,7 @@ class ProceduralParticles(unittest.TestCase):
             return (r.trace, state, scales, tuple(r.rd(pool + i) for i in range(0, 20, 4)),
                     memory(r, STORAGE, 128 * 400))
 
-        calls, state, scales, pool, block = self.compare("particle_bounds", run)
+        calls, state, scales, pool, block = self.compare("particle_init_class", run)
         self.assertEqual(calls, [("source/system/freepool.h:38", 51200, 1024),
                                  ("Init__Q24EAGL12DrawTextured", glob["eagl_draw_tex"])])
         self.assertEqual(state, (1, OBJECT, DATA))

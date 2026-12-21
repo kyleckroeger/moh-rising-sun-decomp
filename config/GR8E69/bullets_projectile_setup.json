@@ -1,0 +1,87 @@
+{
+  "id": "bullets_projectile_setup",
+  "source": "src/bullets/projectile_setup.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8014d474",
+      "size": 400
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a8d90",
+      "size": 16
+    },
+    {
+      "name": ".bss",
+      "address": "0x80330b20",
+      "size": 92,
+      "type": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "__tcf_0",
+      "address": "0x8014d474",
+      "size": 44,
+      "binding": 0
+    },
+    {
+      "name": "InitClass__17CProjectileBulletP7CScreen",
+      "address": "0x8014d4a0",
+      "size": 288,
+      "binding": 1
+    },
+    {
+      "name": "ShutdownClass__17CProjectileBullet",
+      "address": "0x8014d5c0",
+      "size": 68,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_._Q24EAGL3TAR": "0x801e0ae0",
+    "_12EAGLInternal.EAGLMalloc": "0x802d2e08",
+    "g_pScreen": "0x80330c24",
+    "g_pTracerRenderer": "0x80330c20",
+    "__Q24EAGL12DrawTextured": "0x801e6de0",
+    "Init__Q24EAGL12DrawTextured": "0x801e6fec",
+    "GetState__Q24EAGL12DrawTextured": "0x801e84fc",
+    "SetTransparencyMethod__Q24EAGL12GeoPrimStateQ24EAGL18TransparencyMethod": "0x801df238",
+    "SetAlphaBlendMode__Q24EAGL12GeoPrimStateQ24EAGL14AlphaBlendMode": "0x801df1f8",
+    "SetDepthTestMethod__Q24EAGL12GeoPrimStateQ24EAGL15DepthTestMethod": "0x801df1ec",
+    "SetAlphaCompareValue__Q24EAGL12GeoPrimStatei": "0x801df210",
+    "SetAlphaTestMethod__Q24EAGL12GeoPrimStateQ24EAGL15AlphaTestMethod": "0x801df21c",
+    "SetZWritesEnable__Q24EAGL21GeoPrimStateExtensionb": "0x801df2d0",
+    "TLT_LoadFileNormal__FPCcPii": "0x801a9abc",
+    "__Q24EAGL3TARPC5SHAPE": "0x801e09cc",
+    "atexit": "0x80264e58",
+    "SetClampMode__Q24EAGL3TARQ24EAGL9ClampMode": "0x801e0b6c",
+    "SetTexture__Q24EAGL12DrawTexturedPQ24EAGL3TAR": "0x801e7bf0",
+    "_._Q24EAGL12DrawTextured": "0x801e6ed8"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "projectilebullet.cpp",
+  "original_file_index": 1351,
+  "local_externals": [
+    "g_pScreen",
+    "g_pTracerRenderer"
+  ]
+}

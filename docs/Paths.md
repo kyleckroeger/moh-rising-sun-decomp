@@ -544,3 +544,13 @@ trigger's position on the current network. A missing link returns -1. On
 the same network, failure to locate a node returns -2. The projected point
 retains the requested height. Squared XY distance below 0.25 returns -3.
 Otherwise the border query selects result 2 on success and 1 on failure.
+
+### Area node coverage
+
+`CAreaPathNode::UpdateOutOfArea` visits the sum of the two byte counts at
+`+4` and `+5`. Each unsigned 16-bit index selects a 12-byte area vertex.
+Every vertex must lie within the closed XY bounds of at least one world
+compartment. Different compartments may cover different vertices. Height
+is ignored and an empty list of vertices succeeds. The
+[isolated check](../tests/test_gameplay_setup.py) exercises boundary points,
+a gap between two compartments and the first failed vertex's early return.

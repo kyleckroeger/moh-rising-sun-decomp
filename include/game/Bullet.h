@@ -12,6 +12,7 @@
 #include "../game-containers/TargetTypes.h"
 class CCollision;
 class CProjectileBullet;
+class CScreen;
 class CThrownBullet;
 
 // Original enum tag; script bullet-type numbers are used directly.
@@ -133,6 +134,8 @@ class CProjectileBullet : public CBullet {
     void CommitUpdate();
     void Penetrate(const CCollision &);
     void Draw(CDrawContext &);
+    static void InitClass(CScreen *);
+    static void ShutdownClass();
     static void ExecuteDraw(CDrawContext &, void **);
     int GetScriptBulletType() const;
     void MarkForDestruction(int);

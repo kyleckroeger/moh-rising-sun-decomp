@@ -10,7 +10,9 @@ class CProjector;
 class CProjectorSystemDef;
 class CProjector : public IMovingSceneNode {
   public:
-    unsigned char unknown_40[64 - sizeof(IMovingSceneNode)];
+    // Ten cleared words before the frustum. Their meaning is unknown.
+    unsigned int unknown_18, unknown_1c, unknown_20, unknown_24, unknown_28;
+    unsigned int unknown_2c, unknown_30, unknown_34, unknown_38, unknown_3c;
     CVolFrustum frustum;     // +64
     CMatrix localToWorld;    // +368
     CMatrix projection;      // +432
@@ -21,7 +23,8 @@ class CProjector : public IMovingSceneNode {
     float shadowAlpha;       // +584, written by CCharacterShadow::Draw.
     int type;                // +588
     int enabled250;          // +592: the constructor sets it, InitProjector clears it. Name inferred.
-    unsigned char unknown_254[608 - 596];
+    CProjectorSystemDef *definition; // +596
+    unsigned char unknown_258[608 - 600];
     virtual ~CProjector();
     static void *operator new(unsigned int, void *);
     static void operator delete(void *);
@@ -35,7 +38,6 @@ class CProjector : public IMovingSceneNode {
     static void Release(CProjector *);
     static int Destroy(CProjector *);
     void HandleEvent(ISubject *, ESubjectEvent);
-    int GetType();
     void Destroy();
     unsigned int IsDrawEnabled() const;
     void GetTMLocalToWorld(CMatrix &) const;
@@ -44,13 +46,14 @@ class CProjector : public IMovingSceneNode {
     void GetForward(CVector3 &) const;
     void GetUpward(CVector3 &) const;
     void SetTMLocalToWorld(const CMatrix &);
-    void SetFrustum(CVolFrustum &);
-    void SetMatrix(CMatrix &);
-    void SetRadius(float);
-    const CVolFrustum &GetFrustum() const;
+    virtual void StateSetup();
+    virtual void SetFrustum(CVolFrustum &);
+    virtual void SetMatrix(CMatrix &);
+    virtual void SetRadius(float);
+    virtual const CVolFrustum &GetFrustum() const;
+    virtual int GetType();
     CProjector *AsProjector();
     const CProjector *AsProjector() const;
-    void StateSetup();
     void UpdateProjection();
     void BeginUpdate(float);
     void Draw(CDrawContext &);

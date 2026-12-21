@@ -2,22 +2,7 @@
 #include "SoundGlobals.h"
 
 #if defined(DECOMP_COMPARE)
-struct SNDGAINPAIR {
-    float sine;
-    float cosine;
-};
-
-float SNDI_sin(float);
-float SNDI_cos(float);
-
-void SNDI_equalpower(SNDGAINPAIR* pair, int end, int start, int position) {
-    float a = (float)end * (1.0f / 65535.0f) * 2.0f * 3.14159265f;
-    float b = (float)start * (1.0f / 65535.0f) * 2.0f * 3.14159265f;
-    float c = (float)position * (1.0f / 65535.0f) * 2.0f * 3.14159265f;
-    float angle = (c - b) / (a - b) * 1.57079633f;
-    pair->sine = SNDI_sin(angle);
-    pair->cosine = SNDI_cos(angle);
-}
+#include "SoundGainPair.h"
 
 extern unsigned char* sndaztospkr[6];
 extern unsigned char* sndaztospkr_buf;

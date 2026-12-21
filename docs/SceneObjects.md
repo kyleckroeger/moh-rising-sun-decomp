@@ -272,7 +272,7 @@ Two comparisons retain original code in the verified image.
 | Method | Target bytes | Objdiff | Differing bytes | Remaining differences |
 | --- | ---: | ---: | ---: | --- |
 | `GetAimTarget` | 544 | 93.375000% | 75 | Scheduling and registers in the rotated offset |
-| `SetCurrentWeapon` | 444 | 87.522520% | 325 | Early return, hand selection and address reuse |
+| `SetCurrentWeapon` | 444 | 92.432434% | 79 | Slot lookup, early return and hand selection |
 
 Multiplayer aiming copies the last seen position. Single-player aiming
 rotates `(-0.15, 0, -0.15)` and scales that offset by two divided by
@@ -280,7 +280,9 @@ distance with a minimum distance of two. Switching from an empty slot only
 changes the slot index. Otherwise the low bit of the property at `+0x62`
 plus the side argument selects the hand. The comparison checks the two
 hand strings as context from `scene_SoldierWeapons`. A null state selects
-the null string overload of `SetAuthoredTransitionState`.
+the null string overload of `SetAuthoredTransitionState`. Taking the address of
+the current slot and resolving the choreographer in each branch restores
+the 444-byte length. The pointer table's full extent remains unknown.
 
 `tests/test_soldier_equipment.py` compares original and compiled PowerPC
 paths for mesh references, current-weapon firing, targeting and switching
@@ -380,13 +382,14 @@ at `0x803075b0` and the streaming block to the world's separate pool when
 present. `ReleaseAll` removes the local collision volumes for selectors
 0 and 5 before destroying the remaining compartments and returning storage.
 
-Three comparisons remain outside the verified image.
+Four comparisons remain outside the verified image.
 
 | Method | Code bytes | Objdiff | Differing bytes | Remaining differences |
 | --- | ---: | ---: | ---: | --- |
 | `Acquire` | 752 | 99.893616% | 5 | Registers for the compartment list and sentinel |
 | `BeginUpdate` | 284 | 99.718310% | 6 | Registers for the low and high extent vectors |
 | `StartLoadingCompartment` | 460 | 75.626080% | 319 | Stack layout and copying the request into a pooled node |
+| `ServiceDataStreamer` | 2,484 | 99.64251% | 12 | Scheduling and the base used to address the embedded RTC |
 
 `Acquire` checks four IDs, skips cancelled requests and spares the
 compartment currently being loaded. It sends message 51 for a compartment
@@ -637,3 +640,37 @@ has changed. Mounted player pitch uses the inverse of the base matrix at
 to native order. `PatchUpMVDFile` accumulates position deltas only when the
 motion flag is set. Cached data bypasses both conversions. See
 `tests/test_respawn_and_drawing.py` for the two-load and mesh ownership checks.
+
+### Servicing world streaming requests
+
+`ServiceDataStreamer` at `0x800c5510` processes the first queued request
+until it has to wait or has retired that request. Each state number is read
+from request offset +4.
+
+| States | Observed transitions |
+| --- | --- |
+| 0–1 | Take a block from the pool or hide a compartment marked for release, remove its volumes and yield. Release the old compartment when processing resumes. |
+| 2–6 | Align the CPT to 128 bytes, open it, schedule reads and wait for the close. Save the end cursor at request offset +0x20. |
+| 7–11 | Try to open the optional RTC. Use the separate buffer at world offset +0x144 when present. A missing file skips the read and dearchive steps. |
+| 12–18 | Initialize the compartment. Align the CDB to 16 bytes starting from the saved CPT end. Read and install collision data, append the compartment and add its primary and optional detail volumes. |
+| 19–20 | Finish pending operations, close any open file and return the cancelled request's storage. |
+
+The callback-owned states 5, 10 and 16 always yield. The original assumes
+pool capacity for the new compartment and a valid primary volume during
+installation. A reference-taking cursor alignment helper reproduces both
+alignment sequences. Four instruction words still differ at offsets
+`+0x14`, `+0x18`, `+0x4d8` and `+0x4dc`. The latter pair computes the
+same embedded RTC address from the list node or the request eight bytes
+inside it. The [comparison](../src/scene/WorldObjectStream.cpp) remains
+outside the verified image. [PowerPC tests](../tests/test_world_streaming.py)
+exercise pending operations, all three callback registrations, both buffer
+choices, an absent RTC, volume insertion, slot reuse and cancellation.
+The fixture supplies the close events that the callbacks would post.
+
+### Node pair comparison
+
+`CmpNodePairs` at `0x80289e3c` delegates to the shared node pair greater-than
+comparison with swapped operands. This gives the sweep sort an ascending
+unsigned address order, breaking ties on the second pointer.
+[Isolated checks](../tests/test_gameplay_setup.py) include equal pairs and
+addresses on opposite sides of the signed 32-bit boundary.

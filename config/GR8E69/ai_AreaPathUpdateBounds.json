@@ -1,0 +1,48 @@
+{
+  "id": "ai_AreaPathUpdateBounds",
+  "source": "src/ai/AreaPathUpdateBounds.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800e8868",
+      "size": 392
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a41e8",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "UpdateOutOfArea__13CAreaPathNode",
+      "address": "0x800e8868",
+      "size": 392,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_scene": "0x803e6d90",
+    "g_pAreaVertices": "0x802c3470",
+    "MarkAsOutOfArea__13CAreaPathNode": "0x800e8a10",
+    "MarkAsInArea__13CAreaPathNode": "0x800e8a1c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AreaPathNode.cpp",
+  "original_file_index": 1056
+}

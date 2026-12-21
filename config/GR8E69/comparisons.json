@@ -310,7 +310,6 @@
     "comparisons/compartment_symbol_build.json",
     "comparisons/compartment_symbol_lookup.json",
     "comparisons/eagl_model_textures.json",
-    "comparisons/eagl_model_variables.json",
     "comparisons/eagl_print.json",
     "comparisons/loading_DynamicLoaderResolve.json",
     "comparisons/mesh_init.json",
@@ -359,14 +358,21 @@
     "comparisons/weapons_WeaponInit.json",
     "comparisons/weapons_PlayerWeaponFlash.json",
     "comparisons/compartment_cull.json",
-    "comparisons/compartment_draw_callback.json",
-    "comparisons/compartment_hide.json",
     "comparisons/volfrustum_set.json",
-    "comparisons/material_anim_update.json",
     "comparisons/projectile_tracer.json",
     "comparisons/scene_SoldierDrawFlag.json",
     "comparisons/scene_SoldierInit.json",
     "comparisons/player_AnimPlayerInit.json",
-    "comparisons/trigger_RestartPlayer.json"
+    "comparisons/trigger_RestartPlayer.json",
+    "comparisons/sound_path_sort.json",
+    "comparisons/script_object_query.json",
+    "comparisons/scene_WorldObjectStream.json",
+    "comparisons/ai_AIFilterPlayerCtor.json",
+    "comparisons/handler_slot_accept.json",
+    "comparisons/handler_leaderboard.json",
+    "comparisons/shell_coop_join_screen.json",
+    "comparisons/shell_coop_unjoin.json",
+    "comparisons/handler_mp_balance.json",
+    "comparisons/pausemenu_movie_waits.json"
   ]
 }

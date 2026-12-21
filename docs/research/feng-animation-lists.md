@@ -16,18 +16,17 @@ native objects stay local under ignored directories.
 
 ## Scope and integration
 
-The batch covers **41 functions / 13,640 original code bytes** across
+The original batch covered **41 functions / 13,640 original code bytes** across
 `FEKeyInterp.cpp`, `FEKeyInterpLinear.cpp`, `FEKeyInterpNone.cpp`, `FEKeyTrack.cpp`,
 `FEMath.cpp`, `FEListBox.cpp` and `FECodeListBox.cpp`. The original symbol-table file
 records support these groups; the source fragments are not claims to have
 recovered complete historical translation units.
 
-Eight functions, totaling 964 bytes, are accepted exact source: the script
+The initial eight exact functions totaled 964 bytes. They included the script
 overload of `FEInterpLinear`, integer/float/vector2/vector3 lerps, `FELerpColor`,
 the two-axis `FECodeListBox::ScrollSelection` wrapper and the `FEListBox`
-constructor. The other bodies are registered comparisons. Complete exact
-functions within a comparison earn exact-unlinked credit only; partial similarity
-does not earn exact or linked credit. See the current snapshot for measurements.
+constructor. The later promotions and the linear track overload are documented
+below. See the current snapshot for measurements.
 
 The comparison groups include:
 
@@ -151,11 +150,35 @@ untested.
 Most remaining compiler differences involve register scheduling, temporaries,
 branch arrangement and duplicated versus shared loop bodies. Keep them measured
 instead of treating objdiff similarity as semantic proof. `FEMatrix4::Identify`
-and the script `FEInterpNone` wrapper are exact-unlinked inside their comparison
-groups and are candidates for a later independent promotion.
+and the script `FEInterpNone` wrapper now link independently as 84 and 64
+bytes. Both also compile as checked context in their original comparisons.
+The identity routine uses its own one and zero pair at `0x802979ec`.
+The script wrapper indexes 56-byte tracks and sign-extends the byte at +7
+before applying a word offset. Paired tests cover negative and positive offsets.
 
-The 1,568-byte track overload of `FEInterpLinear` remains original context. Its
-flag-2 path appears to leave the left-key pointer null before a later use. That
-path needs further instruction/caller investigation; this batch does not invent
-a replacement or count it as reconstructed source. Spline interpolation and the
-remaining frontend rendering paths are other follow-up targets.
+## Linear track evaluation
+
+The 1,568-byte track overload of `FEInterpLinear` at `0x80047f24` now matches.
+It uses the existing wrapper's compiler profile. Its first zero at `0x802973f4`
+is a four-byte literal immediately before the aligned pool at `0x802973f8`.
+The latter includes the unit float, alignment and signed conversion bias.
+All 20 bytes end before `FELerpInteger`'s constants.
+
+With no right key, the type byte chooses a base value of one to four words.
+At either endpoint, the function combines the selected key with the base.
+Quaternion keys use a cross product followed by the weighted vector sum.
+Between endpoints, it dispatches to the six existing `FELerp` functions.
+Flags use the low seven bits. Mode 0 clamps to the first or last available
+delta, while mode 1 can interpolate across the end-to-start boundary.
+
+Mode 2 reflects time above the track duration and fetches a right key. It
+leaves the left endpoint null and the interpolation factor zero. A nonempty
+integer track therefore attempts a read at address `0x10`. The dispatcher's
+interpolation selector at byte +2 is distinct from this flag at byte +3.
+We have no evidence that real tracks take the problematic path. Preserving
+the original behavior does not make that input safe.
+
+The isolated checks in `tests/test_feng_animation_lists.py` cover all six
+types, endpoint selection, reference lists, wrapping, interpolation and
+empty tracks. A separate synthetic mode-2 test observes the same unmapped
+read in the original and linked PowerPC code without mapping the null page.

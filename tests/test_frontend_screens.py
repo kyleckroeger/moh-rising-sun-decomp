@@ -15,7 +15,7 @@ from test_shortlist_partials import Run
 
 ROOT = Path(__file__).resolve().parents[1]
 EXACT = {'shell_accept_pad', 'handler_mp_skin', 'handler_special_features_events',
-         'shell_start_mp', 'handler_coop_level_start'}
+         'shell_start_mp', 'handler_coop_level_start', 'handler_coop_next'}
 OBJ, PKG, ENG, BUTTON, CORE, EXTRA, VT = [0x10020000, 0x10030000, 0x10040000, 0x10050000, 0x10060000, 0x100a0000, 0x100b0000]
 
 
@@ -145,6 +145,49 @@ def join_records(r, case):
     elif operation == 'set': r.call('SetCoopJoinInfo__12ShellManagerP9FEPackageUl', sh, PKG, 0x12345678)
     else: r.call('DoCoopJoinInfoUpdating__12ShellManager', sh)
     return memory(r, sh + 0x3bd8, 36), memory(r, CORE + 0x321e0, 8), r.trace
+
+
+def coop_packages(r, case):
+    operation, active, top, remaining, other = case
+    common(r)
+    shell = addr('g_Shell')
+    r.wr(shell + 0x18b8, 1)
+    byte(r, shell + 0x18a1, 3)
+    r.wr(shell + 0x3bc8, 0)
+    r.wr(shell + 0x3bf0, 1, 1)
+    r.wr(ENG + 244, PKG)
+    for index, (package, name) in enumerate(((PKG, 'MPWaitingJoin.fng'), (BUTTON, other))):
+        r.wr(package, 0 if index else BUTTON)
+        r.wr(package + 16, hash_name(name))
+        r.wr(package + 40, 1 << index)
+        byte(r, package + 172, index)
+        r.wr(shell + 0x3bd8 + index * 12, package)
+        byte(r, shell + 0x3bdc + index * 12, index)
+    if operation == 'screen':
+        r.at('FindNode__C6FEListPCc', lambda: PKG)
+        r.at('IsActive__C13CInputManagerSc', lambda: (active >> r.rr(4)) & 1)
+        r.at('DoCoopUnjoin__12ShellManagerP9FEPackageSc',
+             lambda: r.tracecall('unjoin', r.rr(4), r.rr(5)))
+        r.call('DoCoopJoinScreenUpdate__12ShellManager', shell)
+    else:
+        r.at('IsCoopOnTopFromPortNum__12ShellManagerUc', lambda: top)
+        r.at('GetPortNumFromControlMask__12ShellManagerUl', lambda: 0)
+        r.at('ResetCoopJoinInfoFromPortNum__12ShellManagerUc',
+             lambda: r.tracecall('reset', r.rr(4)))
+        r.at('GetNumCoopPlayers__12ShellManager', lambda: remaining)
+        r.call('DoCoopUnjoin__12ShellManagerP9FEPackageSc', shell, PKG, active)
+    return (r.trace, memory(r, shell + 0x18a1, 1), memory(r, shell + 0x3bf0, 8),
+            memory(r, PKG, 176), memory(r, BUTTON, 176))
+
+
+def balance_teams(r, teams):
+    common(r)
+    byte(r, CORE + 0x3201c, len(teams))
+    for i, team in enumerate(teams):
+        byte(r, CORE + 0x32024 + i * 20, team)
+        byte(r, CORE + 0x32025 + i * 20, 99)
+    r.call('BalanceTeam__20HandlerMPGameOptions', OBJ)
+    return memory(r, CORE + 0x3201c, 84)
 
 
 def accept_pad(r, case):
@@ -317,6 +360,20 @@ class ScreenTests(unittest.TestCase):
     def test_object_lists(self):
         self.cases('handler_object_lists', itertools.product(['set','next','prev','get'],[1,2,3],[0,1,3,4],[3]), object_lists)
 
+    def test_coop_join_screen(self):
+        cases = [('screen', active, 0, 0, other) for active in range(4)
+                 for other in ('MPJoin.fng', 'MPWaitingJoin.fng')]
+        self.cases('shell_coop_join_screen', cases, coop_packages)
+
+    def test_coop_unjoin(self):
+        cases = itertools.product(['unjoin'], [-1, 0], [0, 1], [0, 1, 2],
+                                  ['MPJoin.fng', 'MPWaitingJoin.fng', 'none'])
+        self.cases('shell_coop_unjoin', cases, coop_packages)
+
+    def test_mp_team_balance(self):
+        cases = [teams for n in range(5) for teams in itertools.product((0, 1), repeat=n)]
+        self.cases('handler_mp_balance', cases, balance_teams)
+
     def test_join_records(self):
         cases=itertools.product(['reset','set'],[(-1,-1),(0,2),(2,2)],[(0,0),(1,0),(1,1)],[0,2,255],[0,3,255])
         self.cases('shell_coop_join_records', cases, join_records)
@@ -334,7 +391,8 @@ class ScreenTests(unittest.TestCase):
         self.cases('handler_special_features_events',[('other','Setup Menu','Play Credits Movie','Setup Menu')],special)
 
     def test_split(self):
-        self.cases('handler_coop_split',[0,1],coop_split)
+        self.cases('handler_coop_split', [1], coop_split)
+        self.cases('handler_coop_next', [0], coop_split)
 
     def test_level_start(self):
         self.cases('handler_coop_level_start',['Select Coop Level %02d'%i for i in range(13)],level_start)

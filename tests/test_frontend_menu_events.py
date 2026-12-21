@@ -141,8 +141,45 @@ class MenuEventTests(unittest.TestCase):
             self.assertEqual(r.rd(OBJ + 0x58), 0)
             self.assertEqual([t[2] for t in r.trace if t[0] == "message"], [hash_name("Load Wait")])
 
+    def test_slot_sounds(self):
+        for r in self.machines("handler_slot_events"):
+            for index, (name, event, sounds) in enumerate((
+                ("SaveSlotSelect.fng", "DrumBack", [9]),
+                ("InvalidLoad.fng", "Pad_Back", [9]),
+                ("ConfirmOverwriteSlot.fng", "Button_Highlight", [10]),
+                ("ConfirmOverwriteSlot.fng", "other", []),
+                ("INVALIDLOAD.FNG", "other", [10]),
+                ("ConfirmLoad.fng", "other", [10]),
+                ("SaveSlotSelect.fng", "Button_Highlight", []),
+            )):
+                r.trace.clear()
+                r.cstring(EXTRA, name)
+                self.assertEqual(r.call("HandleSoundEvent__19HandlerSaveSlotBaseUiP8FEObject",
+                                        OBJ, hash_name(event), 0), 0)
+                self.assertEqual([x[1] for x in r.trace if x[0] == "sound"], sounds)
+                self.assertEqual(sum(x[0] == "hash" for x in r.trace), 0 if index else 3)
+
+    def test_slot_accept(self):
+        for r in self.machines("compare_handler_slot_accept"):
+            r.at("IsCoopOnTop__12ShellManagerUc", lambda: top)
+            r.at("GetSelection__C19HandlerSaveSlotBase", lambda: 13)
+            r.at("StoreSaveData__13CGameSettingsUiUi",
+                 lambda: r.tracecall("save", r.rr(4), r.rr(5)))
+            r.at("Swap__19HandlerSaveSlotBasePCcP9FEPackage",
+                 lambda: r.tracecall("swap", r.text(r.rr(3)), r.rr(4)))
+            for coop, multiplayer, top, mask, player in (
+                (0, 0, 0, 8, 0), (1, 0, 0, 2, 1), (1, 1, 1, 2, 0),
+                (0, 1, 0, 2, 0), (0, 1, 0, 8, 1), (0, 1, 0, 4, 4),
+            ):
+                r.trace.clear()
+                byte(r, addr("g_Shell") + 0x18a1, 0b1010)
+                r.wr(addr("g_Shell") + 0x18b8, coop, multiplayer)
+                r.wr(PKG + 0x28, mask)
+                r.call("OnAccept__21HandlerSaveSlotSelect", OBJ)
+                self.assertEqual(r.trace, [("save", 13, player), ("swap", "SaveProfile.fng", PKG)])
+
     def test_refresh_includes_hidden_slots(self):
-        for r in self.machines("handler_slot_refresh"):
+        for r in self.machines("handler_slot_events"):
             def save():
                 slot = r.rr(4)
                 r.tracecall("slot", slot)
