@@ -5,6 +5,12 @@ GameCube reconstruction targets. Thanks to [kyleckroeger](https://github.com/kyl
 for sharing seven investigations from a separate PS2 remake effort, following
 [issue #4](https://github.com/lifewillbeokay/moh-rising-sun/issues/4).
 
+## Future Mac port
+
+The [port proposals](mac-port.md) link [isolated GameCube behavior tests](mac-port-ai.md)
+to [player reports and mission replays](mac-port-player-reports.md). Proposed
+gameplay changes are outside the matching build.
+
 ## PS2 investigations and GameCube comparisons
 
 These notes target PS2 SLUS-20753 and include scoped comparisons against the pinned

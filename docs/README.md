@@ -44,6 +44,8 @@
 
 ## Research and credits
 
+[Future Mac port](research/mac-port.md) · [AI behavior tests](research/mac-port-ai.md) · [Player reports and mission tests](research/mac-port-player-reports.md)
+
 Thanks to [kyleckroeger](https://github.com/kyleckroeger) for the
 [PS2 investigations](research/README.md) on scripting, game data, music,
 particles, and runtime behavior. The [EA GameCube comparison](research/ea-shared-code.md)
