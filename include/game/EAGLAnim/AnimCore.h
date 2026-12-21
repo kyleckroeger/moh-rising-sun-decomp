@@ -94,7 +94,11 @@ struct State;
 // Original symbols: _vt.Q28EAGLAnim11FnAnimSuper (24 bytes: one virtual), _._Q28EAGLAnim11FnAnimSuper.
 struct FnAnimSuper {
     FnAnimSuper() {}
+#ifdef FN_ANIM_SUPER_DESTRUCTOR_IMPLEMENTATION
+    virtual ~FnAnimSuper();
+#else
     virtual ~FnAnimSuper() {}
+#endif
 };
 
 // Virtual order verified from the FnDeltaF1 vtable. Default bodies are

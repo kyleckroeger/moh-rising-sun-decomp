@@ -1,5 +1,6 @@
 // CGameSettings: the settings singleton and its saved data.
 #include "GameSettingsViews.h"
+#include "DefaultProfileName.h"
 
 CMovieSettings::CMovieSettings() {}
 void CMovieSettings::Reset() {
@@ -81,22 +82,39 @@ void CGameSettings::PerformTotalReset() {
     unknown_ac = 0;
     nextMission = 1;
     nextLevel = 16;
-    CopyNameIntoSettings("DEFAULT", 0);
+    CopyNameIntoSettings(&defaultProfileName[0], 0);
     for (int p = 0; p <= 3; p++) InitializeFinishedLevelData(p);
     UnlockLevel(1, false);
     UnlockLevel(1, true);
 }
+
+// The remaining settings strings follow the shared name in the original pool.
+static const char reserveInfo[] __attribute__((section(".rodata.init"), aligned(4))) =
+    "(FYI) sizeof( SCoreGameSettings ) = %d bytes.  Reserved = %d bytes\n";
+static const char profileInfo[] __attribute__((section(".rodata.init"), aligned(4))) =
+    "(FYI) sizeof( SPlayerProfile    ) = %d bytes.\n";
+static const char gameConfig[] __attribute__((section(".rodata.init"), aligned(4))) =
+    "data\\game.cfg";
+static const char levelInfo[] __attribute__((section(".rodata.init"), aligned(4))) =
+    "Beat level %d\n";
+static const char noSuffix[4] __attribute__((section(".rodata.init"), aligned(4))) =
+    "";
+static const char spanishSuffix[4] __attribute__((section(".rodata.init"), aligned(4))) =
+    "s";
+static const char italianSuffix[4] __attribute__((section(".rodata.init"), aligned(4))) =
+    "i";
+
 void CGameSettings::Init() {
     if (MohLoader::Instance()->gameDataValid != 1) {
         g_GameSettings.profile->language = -1;
         g_GameSettings.PerformTotalReset();
     }
-    printf("(FYI) sizeof( SCoreGameSettings ) = %d bytes.  Reserved = %d bytes\n", sizeof(SCoreGameSettings), GameSettingReserve);
-    printf("(FYI) sizeof( SPlayerProfile    ) = %d bytes.\n", sizeof(SPlayerProfile));
+    printf(reserveInfo, sizeof(SCoreGameSettings), GameSettingReserve);
+    printf(profileInfo, sizeof(SPlayerProfile));
     LoadData();
     g_GameFlow.levelIsShell = CurrentLevelIsShell();
     {
-        CConfigFile config("data\\game.cfg");
+        CConfigFile config(&gameConfig[0]);
         movies.Load(config, g_GameSettings.profile->saveData.mission, g_GameSettings.profile->saveData.level);
         SetSkuType(config);
     }
@@ -146,7 +164,7 @@ void CGameSettings::Init() {
                 g_NumPlayers = 2;
             } else g_NumPlayers = 1;
         }
-        printf("Beat level %d\n", profile->profiles[profile->profileIndex[0]].prevLevel);
+        printf(levelInfo, profile->profiles[profile->profileIndex[0]].prevLevel);
     }
     ResetCurrentLevelStats();
     ResetLevelTimer();
@@ -158,7 +176,7 @@ void CGameSettings::InvalidateSlotBackup() { slotBackupValid = 0; }
 void CGameSettings::PerformLevelReset() {
     movies.Reset();
     {
-        CConfigFile config("data\\game.cfg");
+        CConfigFile config(&gameConfig[0]);
         movies.Load(config, g_GameSettings.profile->saveData.mission, g_GameSettings.profile->saveData.level);
     }
     if (profile->saveData.savePointID == 0) {
@@ -187,14 +205,14 @@ void CGameSettings::SetCurrentMissionAndLevel(unsigned int mission, unsigned int
 void CGameSettings::Set_Language(ELanguages language) {
     profile->language = language;
     switch (language) {
-    case 0: languageIndex = 0; languageCode = ""; break;
-    case 2: languageIndex = 1; languageCode = "s"; break;
-    case 3: languageIndex = 2; languageCode = "i"; break;
-    case 4: languageIndex = 0; languageCode = ""; break;
-    case 5: languageIndex = 3; languageCode = ""; break;
-    default: languageIndex = 0; languageCode = ""; break;
+    case 0: languageIndex = 0; languageCode = noSuffix; break;
+    case 2: languageIndex = 1; languageCode = spanishSuffix; break;
+    case 3: languageIndex = 2; languageCode = italianSuffix; break;
+    case 4: languageIndex = 0; languageCode = noSuffix; break;
+    case 5: languageIndex = 3; languageCode = noSuffix; break;
+    default: languageIndex = 0; languageCode = noSuffix; break;
     }
-    languageCode = "";
+    languageCode = noSuffix;
 }
 void CGameSettings::ResetCurrentLevelStats() {
     profile->saveData.stats.Reset();

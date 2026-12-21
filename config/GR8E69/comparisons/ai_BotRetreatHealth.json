@@ -1,0 +1,45 @@
+{
+  "id": "compare_ai_BotRetreatHealth",
+  "source": "src/ai/BotRetreatHealth.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8009898c",
+      "size": 164
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029dcc0",
+      "size": 8
+    },
+    {
+      "name": ".data",
+      "address": "0x802c2380",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "RetreatForHealth__10CBotObject",
+      "address": "0x8009898c",
+      "size": 164,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GetHealth__10CBotObject": "0x80099248",
+    "rand": "0x80265c98"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "BotState.cpp",
+  "original_file_index": 695,
+  "comparison_functions": [
+    "RetreatForHealth__10CBotObject"
+  ],
+  "context_units": [],
+  "profile_from": "ai_BotRetreatAmmo.json",
+  "evidence": "docs/Behaviors.md#movement-comparisons"
+}

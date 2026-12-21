@@ -1,0 +1,48 @@
+{
+  "id": "compare_hud_draw_sprite",
+  "source": "src/ui/hud_draw_sprite.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8028c450",
+      "size": 572
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802acf68",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "DrawSprite__15CHeadsUpDisplayffffR7CSpriteG6CColorbf",
+      "address": "0x8028c450",
+      "size": 572,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "standardCenteredVerts": "0x802c564c",
+    "standardTopLeftVerts": "0x802c56ac",
+    "TempVerts": "0x803e7c68",
+    "DrawPoly__7CSpriteP15_spritepolyvertiQ27CSprite13EPolyPrimType": "0x8005de08",
+    "MathFunRotateAboutY__FPfT0f": "0x80133634"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "HeadsUpDisplay.cpp",
+  "original_file_index": 1509,
+  "local_externals": [
+    "TempVerts",
+    "standardCenteredVerts",
+    "standardTopLeftVerts"
+  ],
+  "profile_from": "hud_hit.json",
+  "evidence": "docs/research/hud-drawing.md",
+  "context_units": [],
+  "comparison_functions": [
+    "DrawSprite__15CHeadsUpDisplayffffR7CSpriteG6CColorbf"
+  ]
+}

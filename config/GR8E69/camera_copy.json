@@ -1,0 +1,49 @@
+{
+  "id": "camera_copy",
+  "source": "src/camera/camera_copy.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8012ba60",
+      "size": 284
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a7654",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__7CCameraRC7CCamera",
+      "address": "0x8012ba60",
+      "size": 284,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__as__7CMatrixRC7CMatrix": "0x8007aa38",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "_vt.9IObserver": "0x802e9aa0",
+    "_vt.7CCamera": "0x802e8410",
+    "_7CMatrix.s_ClassInit": "0x802c2100"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "camera.cpp",
+  "original_file_index": 1264,
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ]
+}

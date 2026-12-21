@@ -9,7 +9,11 @@ class Resource {
   public:
     int field_00;
     Resource() : field_00(0) {}
+#ifdef EALA_RESOURCE_DESTRUCTOR_IMPLEMENTATION
+    virtual ~Resource();
+#else
     virtual ~Resource() {} // Inlined in derived destructors; the weak copy is at 0x8027c918.
+#endif
     void Release() {
         if (--field_00 == 0)
             delete this;

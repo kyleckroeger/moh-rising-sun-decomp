@@ -71,6 +71,7 @@ class HandlerCoopProfile : public PackageHandler, public CMemoryCard::ScanTask {
 class HandlerProfileSelect : public PackageHandler, public CMemoryCard::ScanTask {
   public:
     HandlerProfileSelect();
+    ~HandlerProfileSelect();
     static void InSelection();
     void HandleTick();
     static void InKeyboard();

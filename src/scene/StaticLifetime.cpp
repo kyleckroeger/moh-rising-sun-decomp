@@ -1,6 +1,11 @@
-// AI-assisted GR8E69 partial reconstruction. See docs/SceneObjects.md.
-#if defined(DECOMP_COMPARE)
+// AI-assisted GR8E69 reconstruction. See docs/SceneObjects.md.
 #include "StaticConstruction.h"
+
+static inline void InitPathDefaults(CStaticObject &object, float turnSlowdown) {
+    object.pathFlag1 = 0;
+    object.collisionId = -1;
+    object.pathTurnSlowdown = turnSlowdown;
+}
 
 CStaticObject::CStaticObject()
     : field_40(0), field_44(0), field_48(0), model(0), pathSpeed(0.0f), pathMaxSpeed(0.0f),
@@ -12,9 +17,7 @@ CStaticObject::CStaticObject()
     scriptMoving = 0;
     scriptRotating = 0;
     allowCollisionDamage = 0;
-    pathFlag1 = 0;
-    collisionId = -1;
-    pathTurnSlowdown = 0.5f;
+    InitPathDefaults(*this, 0.5f);
     world3 = 0;
     world0 = 0;
     local3 = 0;
@@ -29,5 +32,3 @@ CStaticObject::CStaticObject()
     motionPlaying = 0;
     unknown_20 = 0;
 }
-
-#endif

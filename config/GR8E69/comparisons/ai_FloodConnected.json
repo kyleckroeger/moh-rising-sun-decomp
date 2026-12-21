@@ -1,0 +1,35 @@
+{
+  "id": "compare_ai_FloodConnected",
+  "source": "src/ai/FloodConnected.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8009f16c",
+      "size": 124
+    }
+  ],
+  "functions": [
+    {
+      "name": "AddConnectedAreas__12CFloodSearchs",
+      "address": "0x8009f16c",
+      "size": 124,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GetPathNodeByIndex__13AIPathFindingUs": "0x800e762c",
+    "AddArea__12CFloodSearchs": "0x8009f0d4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "FloodSearch.cpp",
+  "original_file_index": 795,
+  "comparison_functions": [
+    "AddConnectedAreas__12CFloodSearchs"
+  ],
+  "context_units": [],
+  "profile_from": "flood_search_add.json",
+  "evidence": "docs/Behaviors.md#movement-comparisons"
+}

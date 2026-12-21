@@ -144,15 +144,10 @@ File-local popup globals and memory-card caches resolve through their actual
 C++ declarations to those existing symbols; there are no assembly bodies or
 invented symbols for anonymous strings.
 
-The ListBox display/update drafts and `SPlayerProfile::TotalReset` were also
-investigated, but their native pools still require earlier literal/alignment
-context. ListBox Update references `Hide` at `0x802b067c` and the integer-to-float
-double at `0x802b06b0`; the standalone native pool has different alignment.
-SetRowScript/CountRows reuse that earlier field-name format and ellipsis. Profile
-reset reuses an earlier `DEFAULT` literal while its float constants begin at
-`0x802ac458`. They remain unregistered scratch experiments. No progress is claimed
-for them. Useful next work is to recover that surrounding source context or
-continue the popup draw/wait path using the now-verified ownership layout.
+The [profile reset follow-up](frontend-profile-reset.md) separates the
+`DEFAULT` literal from the movie pool and verifies its address independently
+of the floats at `0x802ac458`. The [ListBox follow-up](feng-animation-lists.md)
+records the list rendering and update work.
 
 ## Verification and limits
 

@@ -1,0 +1,39 @@
+{
+  "id": "MohLoaderGcDtor",
+  "source": "src/game/MohLoaderGcDtor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80278e6c",
+      "size": 52
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._11MohLoaderGc",
+      "address": "0x80278e6c",
+      "size": 52,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.9MohLoader": "0x802e1510",
+    "__builtin_delete": "0x801a8990"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

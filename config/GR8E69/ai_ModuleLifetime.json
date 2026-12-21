@@ -1,0 +1,50 @@
+{
+  "id": "ai_ModuleLifetime",
+  "source": "src/ai/ModuleLifetime.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8028391c",
+      "size": 128
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.9CAIModule",
+      "address": "0x802e7988",
+      "size": 24,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "Log__2AIP9CAIObjectPce",
+      "address": "0x8028391c",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "_._9CAIModule",
+      "address": "0x80283968",
+      "size": 52,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__builtin_delete": "0x801a8990"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

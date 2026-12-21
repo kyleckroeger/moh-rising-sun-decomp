@@ -45,12 +45,7 @@ class FEMsgTargetList {
 };
 
 // Called for each object by FEPackage::ForAllObjects; a zero result stops the walk.
-class FEObjectCallback {
-  public:
-    FEObjectCallback() {}
-    virtual ~FEObjectCallback() {}
-    virtual int Callback(FEObject *) = 0;
-};
+#include "FEObjectCallback.h"
 
 class FEFindByHash : public FEObjectCallback {
   public:

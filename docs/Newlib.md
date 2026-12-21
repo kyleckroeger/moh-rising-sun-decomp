@@ -1,6 +1,6 @@
 # Newlib restoration evidence
 
-The 109 accepted units and fragments restore **57,140 code bytes in 131 functions**. The 61 libc units contribute 16,948 bytes in 73 functions and 42 libm units contribute 22,808 bytes in 42 functions. Six SN library variants and fragments add 17,384 bytes in 16 functions. Every retained function and generated data section matches the original executable. These bytes are `restored_library`, separately from reconstructed game code. Source adaptation and verification used AI assistance; upstream implementation credit remains with the original authors.
+The 110 accepted units and fragments restore **57,180 code bytes in 132 functions**. The 62 libc units contribute 16,988 bytes in 74 functions and 42 libm units contribute 22,808 bytes in 42 functions. Six SN library variants and fragments add 17,384 bytes in 16 functions. Every retained function and generated data section matches the original executable. These bytes are `restored_library`, separately from reconstructed game code. Source adaptation and verification used AI assistance; upstream implementation credit remains with the original authors.
 
 ## Provenance
 
@@ -12,7 +12,7 @@ The compiler support directory contains GCC 2.95.2's `stdarg.h` and an adapted E
 
 ## Working build profile
 
-The 61 libc units use ProDG 3.8.1 with `-O2 -G8 -fsigned-char -DMB_CAPABLE`. The five reentrant syscall wrappers additionally define upstream `MISSING_SYSCALL_NAMES`, selecting the target's public syscall names. The exact historical compiler release remains unproven. Native linking uses `--strip-unused --fix-sda`; the accepted library's small-data references resolve through the same typed, zero-byte external anchors used for Dolphin units. No source instructions are patched. Anchors must retain their original symbol values, and every final relocation must be resolved.
+The 62 libc units use ProDG 3.8.1 with `-O2 -G8 -fsigned-char -DMB_CAPABLE`. The five reentrant syscall wrappers additionally define upstream `MISSING_SYSCALL_NAMES`, selecting the target's public syscall names. The exact historical compiler release remains unproven. Native linking uses `--strip-unused --fix-sda`; the accepted library's small-data references resolve through the same typed, zero-byte external anchors used for Dolphin units. No source instructions are patched. Anchors must retain their original symbol values, and every final relocation must be resolved.
 
 The math profile is `-O2 -G1024 -fno-builtin -msafe-sda`, with explicit aliases from retained `__ieee754_*` entry names to the target's public names. `-msafe-sda` places generated floating literals in small data; named arrays and every generated constant are compared. Thirty-nine unmodified math implementations use the compiler's C++ front end (`-xc++`) with a guarded `extern "C"` wrapper in fdlibm.h. This preserves C linkage and avoids extra unused scalar objects. It is a working language profile, not proof that the original library used C++. The adapted float power function also uses the C++ front end. The two fmod implementations compile as C with the storage adaptation below.
 
@@ -127,3 +127,12 @@ end byte, valid spans and sufficient output space. They establish no
 safety guarantee for other callers. The comparison uses the existing
 formatter profile. The compiled length matches, with register and
 scheduling differences (96.22449% objdiff similarity).
+
+## Reentrant cleanup
+
+The 40-byte [_cleanup_r fragment](../src/newlib/stdio/findfp.c) preserves
+the original Berkeley notice and uses the pinned Newlib 1.8.2 implementation.
+Only this entry from that file is included. Its call at `0x80263440`
+forwards the caller's reentrancy pointer and the address of `fflush` to
+`_fwalk`. The [isolated test](../tests/test_sn_io.py) records both
+arguments with the walker stubbed.

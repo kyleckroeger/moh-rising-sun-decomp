@@ -149,8 +149,9 @@ template <class T> class IVisitor {
     virtual bool Visit(T &) = 0;
 };
 }
-// The instantiation (and its table) belongs elsewhere in the original image.
+#ifndef SCENE_VISITOR_INSTANTIATION
 extern template class dwi::IVisitor<ISceneNode>;
+#endif
 class IVolume;
 // Member-only prefix of the scene container; visitor routines establish the list
 // heads below. This does not establish the complete CScene allocation.

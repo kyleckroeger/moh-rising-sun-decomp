@@ -64,3 +64,19 @@ text, hit opacity, a missing script, radar settings, timer formatting and
 target fading. The tests stub engine calls and draw submissions. They do
 not establish rendering fidelity or cover every player, bot and resource
 combination.
+
+## Shared sprite drawing
+
+The [DrawSprite comparison](../../src/ui/hud_draw_sprite.cpp) at
+`0x8028c450` copies four 24-byte vertices from one of two original local
+tables. Centered mode scales the template about its origin. Top-left mode
+sets the right and bottom edges. Both fill the four color channels,
+optionally rotate each vertex, translate it and submit four vertices
+with primitive type 5. The 24-vertex working buffer remains external.
+
+The native function is 572 bytes with seven differing bytes, scoring
+99.79021%. The red and green intermediate registers are exchanged.
+[Isolated tests](../../tests/test_hud_drawing.py) check both anchor
+modes, zero and nonzero angles, the call arguments, UVs, depth, channels
+and the byte range written. The rotation stub performs a quarter turn
+to expose the order of operations.

@@ -1,0 +1,56 @@
+{
+  "id": "ai_CoverPointHeight",
+  "source": "src/ai/CoverPointHeight.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800e2324",
+      "size": 552
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a31c0",
+      "size": 160
+    }
+  ],
+  "functions": [
+    {
+      "name": "FixHeight__11CCoverPoint",
+      "address": "0x800e2324",
+      "size": 552,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_.tmp_2.6515": "0x8031cf34",
+    "GetFieldOffset__C13TriggerObjectPCc": "0x801227e4",
+    "auto_adjust_offset.6514": "0x8031cf30",
+    "GetData__C13TriggerObjecti": "0x80122820",
+    "GetPosition__C13TriggerObjectR8CVector3": "0x80122c4c",
+    "GetCollisionDistLineToEnvironment__15CAIFilterGlobalRC8CVector3T1P15CAIFilterObjectf": "0x800d8c58",
+    "DebugMsg__FPCce": "0x80279094",
+    "SetPositionZ__13TriggerObjectf": "0x80122dd4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "CoverPoint.cpp",
+  "original_file_index": 1006,
+  "local_externals": [
+    "_.tmp_2.6515",
+    "auto_adjust_offset.6514"
+  ]
+}

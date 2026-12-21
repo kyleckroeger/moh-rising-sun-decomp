@@ -11,11 +11,7 @@ class CObjectFadeManager {
     unsigned char storage[16];
 };
 
-class IGameObject {
-  public:
-    unsigned char unknown_0[4];
-    virtual ~IGameObject() {}
-};
+#include "IGameObject.h"
 
 // Scoped moving-node storage through the secondary table at +0x38.
 class ActorMovingNode : public IMovingSceneNode {

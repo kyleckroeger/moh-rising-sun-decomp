@@ -8,6 +8,7 @@ class CLightCache {
   public:
     struct Vector {
         float x, y, z, w;
+        Vector() {}
         Vector(const Vector &o) : x(o.x), y(o.y), z(o.z), w(o.w) {}
         Vector &operator=(const Vector &o) {
             x = o.x;
@@ -29,6 +30,7 @@ class CLightCache {
         Entry lights[16];
         int count;
         unsigned int unknown204[3];
+        CLightBlock() { Reset(); }
         void Reset();
         void AddLight(const CNormColor &, const CVector3 &, float);
         int GetNumLights();

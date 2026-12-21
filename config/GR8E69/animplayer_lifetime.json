@@ -1,0 +1,52 @@
+{
+  "id": "animplayer_lifetime",
+  "source": "src/player/animplayer_lifetime.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800d3b5c",
+      "size": 188
+    }
+  ],
+  "functions": [
+    {
+      "name": "__15CAnimatedPlayer",
+      "address": "0x800d3b5c",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "_._15CAnimatedPlayer",
+      "address": "0x800d3bcc",
+      "size": 76,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__14CSoldierObject": "0x800bb304",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "_vt.15CAnimatedPlayer.Q34EALA9Character19ChoreographerClient": "0x802e7378",
+    "_vt.15CAnimatedPlayer.11IGameObject": "0x802e73f0",
+    "_vt.15CAnimatedPlayer": "0x802e7410",
+    "_._14CSoldierObject": "0x800bc494"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "animplayer.cpp",
+  "original_file_index": 942,
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ]
+}

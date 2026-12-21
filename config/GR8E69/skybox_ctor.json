@@ -1,0 +1,56 @@
+{
+  "id": "skybox_ctor",
+  "source": "src/game/skybox_ctor.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800c6ec4",
+      "size": 456
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a0514",
+      "size": 88
+    }
+  ],
+  "functions": [
+    {
+      "name": "__7CSkyBoxR7CScreen",
+      "address": "0x800c6ec4",
+      "size": 456,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "GetSlot__7CMatrixUi": "0x802790e0",
+    "TLT_FindNextResourceByType__F13TLTResourceIDP24LevelFileContentsStruct_": "0x801a9690",
+    "DebugMsg__FPCce": "0x80279094",
+    "SetPos__7CMatrixRC8CVector3": "0x8007ae7c",
+    "TLT_LoadFileFromLevelBigFile__FPCcPi": "0x801a9634",
+    "Init__11CStaticMeshPvb": "0x8019d390",
+    "SetAllShapesClamped__11CStaticMesh": "0x8019eb0c",
+    "_vt.9IObserver": "0x802e9aa0",
+    "_vt.7CSkyBox": "0x802e5e58",
+    "_vt.11CStaticMesh": "0x802ebd48",
+    "_7CMatrix.s_ClassInit": "0x802c2100"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "skybox.cpp",
+  "original_file_index": 904,
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ]
+}

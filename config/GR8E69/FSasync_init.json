@@ -1,0 +1,38 @@
+{
+  "id": "FSasync_init",
+  "source": "src/sn/FSasync_init.c",
+  "category": "restored_library",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801affac",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "PCwriteAsyncInit",
+      "address": "0x801affac",
+      "size": 8,
+      "binding": 1
+    }
+  ],
+  "externals": {},
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "FSasync.c",
+  "original_file_index": 2286
+}

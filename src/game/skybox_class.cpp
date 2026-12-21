@@ -72,7 +72,7 @@ void CSkyBox::Draw(CDrawContext &context) {
         CMatrix *saved = context.modelView;
         CMatrix transform;
         CMatrix *p = &transform;
-        *p = mesh.transform;
+        *p = this->transform;
         CMatrix inverse;
         Invert(inverse, *context.camera);
         CVector3 position = inverse.GetPos();

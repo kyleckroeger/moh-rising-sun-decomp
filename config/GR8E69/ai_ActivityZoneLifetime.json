@@ -1,0 +1,53 @@
+{
+  "id": "ai_ActivityZoneLifetime",
+  "source": "src/ai/ActivityZoneLifetime.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800ecca0",
+      "size": 116
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a46c4",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "__15CAIActivityZone",
+      "address": "0x800ecca0",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "_._15CAIActivityZone",
+      "address": "0x800eccd8",
+      "size": 60,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.15CAIActivityZone": "0x802e80c0",
+    "_vt.9CAIModule": "0x802e7988",
+    "__builtin_delete": "0x801a8990"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AIActivityZone.cpp",
+  "original_file_index": 1069
+}

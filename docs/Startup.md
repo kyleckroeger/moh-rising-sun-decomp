@@ -201,3 +201,69 @@ last node becomes the head. An empty pool clears the head. The startup
 fragment, reset path and separate initializer share one declaration.
 [PowerPC tests](../tests/test_runtime_fragments.py) check the entire
 free list, including the full 1,228-node pool.
+
+## Scene, character and collision startup
+
+The twelve pairs below reproduce 3,024 bytes of GR8E69 code and twelve
+constructor-table words. Each initializer is scoped to its own ELF file
+record. The six pairs with intervening code have separate entry units.
+The fragments use the existing ProDG 3.8.1 profile with
+`-O2 -G0 -fno-exceptions -fno-implicit-templates`. AI assisted the source,
+compiler experiments and tests.
+
+| File record | Initializer | Entry | Initialization work |
+| --- | --- | --- | --- |
+| compartment.cpp 517 | `0x80072c08` | `0x80072de0` | Global compartment, three node registrations, light cache and projector array |
+| State.cpp 592 | `0x800856e4` | `0x80085754` | Character state map |
+| BotMan.cpp 670 | `0x8009235c` | `0x80092400` | Bot manager and seven soldier script objects |
+| Soldier_object.cpp 875 | `0x800c2de8` | `0x800c31c0` | Three skeleton partitions, textured draw helper and 32 lip-sync links |
+| world_object.cpp 896 | `0x800c6b30` | `0x800c6c3c` | Four compartment slots and their free list |
+| alarm.cpp 964 | `0x800d8434` | `0x800d84a4` | Alarm list sentinel |
+| GrenadeResponseBehavior.cpp 1079 | `0x800f101c` | `0x800f1108` | Active grenade and responding AI list sentinels |
+| objcreate.cpp 1242 | `0x8012b940` | `0x8012ba34` | Two empty iterations, dump container and player script |
+| draw_context.cpp 1271 | `0x8012f480` | `0x8012f590` | Global colors, model-view matrix binding and draw objects |
+| light.cpp 1286 | `0x80131670` | `0x8013172c` | Animated light manager and object light defaults |
+| projector.cpp 1298 | `0x80133464` | `0x80133564` | Matrix class guard, empty projector pool and definition map |
+| collision.cpp 1307 | `0x801368d0` | `0x801369e0` | 300 contacts and their free list |
+
+The six named BSS objects owned by these fragments are `g_GlobalCpt`
+(304 bytes), `eagl_draw_tex` (220), `g_cmpStorage` (1,216),
+`g_AnimLightManager` (108), `g_ProjectorSystemsDefs` (16) and
+`g_aClsnContacts` (14,400). Their addresses and extents are checked
+against the original symbols. The shared allocation label at `0x802a018c`
+belongs to `scene_WorldConstructor`. The 36-byte model-view lookup string
+pool at `0x802a7838` belongs to `draw_context_shutdown`. Both consumers
+recompile and verify their full pools using the respective owner's profile.
+
+[StartupPool](../include/game/StartupPool.h) captures the common 20-byte
+header and reverse link construction. A previous owned allocation is freed
+before the supplied buffer is installed. The first word of each constructed
+slot becomes its free link. The observed compartment stride is 304, while
+the known class view ends at 300. Each 48-byte contact starts with two
+vectors whose fourth components are set to one. The two startup paths use
+their own fixed buffers. The fallback allocation branch remains in the
+code and is untested here.
+
+The compartment registers the 72-byte partition node and two 80-byte
+derivatives through the same temporary-object lookup as the operation
+registry. The empty vector constructor in [LightCache](../include/game/LightCache.h)
+reproduces the observed 16-iteration loop before each block reset. Four
+544-byte slots follow the standalone block. The final stores give
+`g_Scale` three 256s and a fourth component of one, then bind 32
+four-byte slots in `g_ProjectorMem`. Their payload type remains unknown.
+The separate light initializer zeros three directions and the RGB
+channels of all four colors, leaving alpha untouched.
+
+The state map's `StringCompare` name comes from the tree instantiations.
+Its empty comparator view models the sentinel setup only. No ordering
+operation runs here. The weak link arrays are constructed as groups so
+each observer link points back to its owner without an allocation header.
+The source of the two empty iterations in `objcreate.cpp` is unknown.
+The active grenade's three argument words have no defined default in this
+path.
+
+[PowerPC checks](../tests/test_scene_startup.py) exercise the constructor
+table, mode and priority guards, registration order, all pool links,
+previous ownership, list and tree sentinels, observer links, color stores
+and the matrix lookup. They run the original and source-built functions
+with stubbed allocations, engine constructors and registration services.

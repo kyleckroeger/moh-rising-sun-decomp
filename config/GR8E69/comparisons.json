@@ -314,7 +314,6 @@
     "comparisons/loading_DynamicLoaderResolve.json",
     "comparisons/mesh_init.json",
     "comparisons/meshparticle_clear.json",
-    "comparisons/ai_BotPathUpdate.json",
     "comparisons/ai_BotInit.json",
     "comparisons/ai_BotCoverVisibility.json",
     "comparisons/ea_refsize.json",
@@ -342,7 +341,6 @@
     "comparisons/shell_ListBoxUpdate.json",
     "comparisons/objectives_show.json",
     "comparisons/eagl_anim_fn_stateless_f3_eval.json",
-    "comparisons/ai_BotEdgeScore.json",
     "comparisons/ai_BotInitJumps.json",
     "comparisons/ai_AISoldierChooseTarget.json",
     "comparisons/ai_AIObjectSightProbes.json",
@@ -383,7 +381,6 @@
     "comparisons/game_glare_resource.json",
     "comparisons/game_glare_visible.json",
     "comparisons/animshape_init_crc.json",
-    "comparisons/scene_StaticLifetime.json",
     "comparisons/eagl_anim_raw_state_eval.json",
     "comparisons/eagl_anim_memory_pool_map_init.json",
     "comparisons/ea_filesys_options_startup.json",
@@ -397,6 +394,15 @@
     "comparisons/newlib_sf_sin.json",
     "comparisons/newlib_sf_tan.json",
     "comparisons/sound_dma_post.json",
-    "comparisons/sn_add_separators.json"
+    "comparisons/sn_add_separators.json",
+    "comparisons/ai_BotRetreatHealth.json",
+    "comparisons/ai_LaggedUpdate.json",
+    "comparisons/ai_FloodConnected.json",
+    "comparisons/compartment_draw_shadows.json",
+    "comparisons/profile_total_reset.json",
+    "comparisons/memstack_alloc.json",
+    "comparisons/hud_draw_sprite.json",
+    "comparisons/string_table_lookup.json",
+    "comparisons/shrink_area_mesh.json"
   ]
 }

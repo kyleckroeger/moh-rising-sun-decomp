@@ -171,3 +171,19 @@ holder and positive shot count for weapons that reach it.
 bot, moving holder, effect, allocation failure and tank cases. The matrix
 stub uses the identity to isolate momentum and event dispatch. No scene,
 particle or audio backend runs.
+
+## Weapon lifetime
+
+The GR8E69 `CWeapon` constructor at `0x8014b2f8` and destructor at
+`0x8014b3f4` verify for 252 and 164 bytes. `WeaponConstruction.h` extends
+the static object view through offset `0x3b0`. The prefix includes the
+character state resource pointer at `+0x304` and a `BSGO_Dummy` at
+`+0x374`. Field names and unknown spans are inferred from the accesses.
+
+Construction clears both ammunition counters, CRC, properties, refire
+timer and bit 24 of the flags word. It sets the shoot type to 1 and the
+second shoot value to -1. During destruction the dummy releases its
+observer and subject bases at offsets 904 and 884 before the character
+state pointer releases its reference and the static object is destroyed.
+[Isolated tests](../tests/test_gameplay_geometry.py) check ordering and
+resource handling for null, last-reference and shared states.

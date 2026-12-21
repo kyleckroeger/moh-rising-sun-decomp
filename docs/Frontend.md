@@ -38,14 +38,11 @@ zero to three. `CalculatePerformanceRating` reads its thresholds from level reso
 to 79, and defaults its top bonus threshold to the level's bonus objective count.
 `Timestamp` is the save time's class, per `Now__9Timestamp`.
 
-Not yet exact: `SetIfCurrentWeaponSelectable` (5 differences), `ActivateCheatNamed_All`,
-`ActivateCheatNamed_Unlock` (register allocation only), `ResetDMStats` (an
-unreduced multiply in its loop) and `SCoreGameSettings::TotalReset`, whose loop treats the word
-before each player's data as belonging to the entry being set up. The landed
-`SMPPlayerSlot` view places that word first because `Respawn` and `SetHealthMax` compile
-to that form; the two views have not been reconciled. `SPlayerProfile::TotalReset` still needs the
-`DEFAULT` literal from the movie settings fragment. The [new settings matches](research/frontend-profile-reset.md)
-include the SKU parser with its shared `game` literal, save-point dispatch, difficulty and slow motion.
+The [settings notes](research/frontend-profile-reset.md) cover the SKU parser
+and its shared `game` literal, save-point dispatch, difficulty, slow motion,
+multiplayer resets and the guarded player profile reset. The player reset
+now reproduces the shared `DEFAULT` literal owned by the movie settings
+fragment. Its remaining differences are in the generated instructions.
 
 ## FEng library
 

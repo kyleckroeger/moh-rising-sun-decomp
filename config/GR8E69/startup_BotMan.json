@@ -1,0 +1,58 @@
+{
+  "id": "startup_BotMan",
+  "source": "src/startup/startup_BotMan.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8009235c",
+      "size": 208
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295a24",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x8009235c",
+      "size": 164,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.g_NumBotsCreated",
+      "address": "0x80092400",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "g_BotMan": "0x803032f0",
+    "__7CBotMan": "0x8028152c",
+    "g_BotScript": "0x80304d30",
+    "_vt.12BSGO_Soldier": "0x802e8320",
+    "_vt.t7WeakPtr2Z14CSoldierObjecti8": "0x802e4008"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "BotMan.cpp",
+  "original_file_index": 670
+}

@@ -87,11 +87,16 @@ for the startup callers. It is not claimed to be the original spelling or a
 separate recovered function. The heap implementations and all global stack
 pointers remain original dependencies.
 
-`MemStack::Alloc` at `0x801acc84` remains **unreconstructed**. Inspection establishes
-alignment of the current pointer, a capacity comparison and cursor advancement;
-the current candidate differs in two instructions' scheduling and receives no
-partial-match credit. Its declaration supports the interface without providing
-an accepted implementation. The complete source-built image, all generated
+The [MemStack allocation comparison](../src/memory/memstack_alloc.cpp)
+at `0x801acc84` advances the cursor to the next aligned address only if
+the current one is misaligned. A signed difference checks capacity.
+An exact fit succeeds and overflow leaves the cursor unchanged. The
+32-bit address arithmetic follows the GameCube target. No validation of
+negative sizes or non-power-of-two alignments is added. The 68-byte
+candidate exchanges a load and an addition, with eight differing bytes
+and 88.23529% similarity. The [PowerPC tests](../tests/test_base_destructors.py)
+check aligned and misaligned cursors, exact fit, zero size and overflow.
+The comparison earns no exact credit. The complete source-built image, all generated
 sections and unchanged prior units are verified separately. Integrated host
 checks exercise construction, buffer deletion, null buffer results and startup
 stack replacement with host-sized allocation fixtures; they do not validate

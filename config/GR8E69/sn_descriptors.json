@@ -1,0 +1,65 @@
+{
+  "id": "sn_descriptors",
+  "source": "src/sn/sn_descriptors.c",
+  "category": "restored_library",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80272e78",
+      "size": 144
+    }
+  ],
+  "functions": [
+    {
+      "name": "write",
+      "address": "0x80272e78",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "close",
+      "address": "0x80272e98",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "fstat",
+      "address": "0x80272eb8",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "lseek",
+      "address": "0x80272ec8",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "read",
+      "address": "0x80272ee8",
+      "size": 32,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_write": "0x80272e28",
+    "PCclose": "0x801af3e8",
+    "PClseek": "0x801af400",
+    "PCread": "0x801af3f0"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

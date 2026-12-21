@@ -14,14 +14,7 @@ class CUnplugged {
     void Display(int, ePrompt);
     int unknown_0, unknown_4;
 };
-class CUIObject {
-  public:
-    virtual ~CUIObject() {} // table at +0
-    virtual void Update(float);
-    virtual void Draw();
-    virtual void ProcessUIEvent(unsigned int, unsigned int, FEObject *, FEPackage *);
-    virtual void ProcessSoundEvent(unsigned int, unsigned int, FEObject *, FEPackage *);
-};
+#include "CUIObject.h"
 class CPauseMenu : public CUIObject {
   public:
     int unknown_4;            // +0x04

@@ -32,3 +32,20 @@ context. The scoped externals in each manifest identify the dependencies.
 misaligned reads, transfer count boundaries, callback outcomes and
 control state. They use stubbed hardware calls. No physical console,
 disc transfer or game runtime test is implied.
+
+## Descriptor and serial bridge
+
+Eight further functions contribute 324 bytes under the same SN profile.
+`PCwriteAsyncInit` at `0x801affac` returns -1. The serial routine at
+`0x80272dcc` clears its four-byte first-call flag before requesting UART
+initialization with argument zero. It returns the requested length even
+if either UART routine fails. The flag belongs to the original `dummy.c`
+scope at `0x802e0f40`.
+
+`_write` routes descriptors 1 and 2 to serial output, rejects descriptor
+zero and forwards everything else to PCwrite. The five entries beginning
+at `0x80272e78` cover write, close, fstat, lseek and read. Only the word
+at offset four of the status buffer is known to be written. It receives
+the character-device mode. The [isolated tests](../../tests/test_sn_io.py)
+stub the underlying calls, check argument forwarding and verify the one-time
+initialization and status-buffer bounds. No device I/O is performed.

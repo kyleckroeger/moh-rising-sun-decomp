@@ -66,8 +66,14 @@ the original `ChangeEndian<char *>`, then adds the original buffer base. It keep
 the entry reference across that call and reloads the stored buffer/count for each
 loop test. A nonpositive count skips the loop; no bounds validation is added.
 `StringTableData` names this variable-length prefix, not a fixed allocation or a
-portable host-side parser. The original lookup body, native vtable and endian
-template remain external and earn no new source credit.
+portable host-side parser. The new guarded lookup at `0x801269bc` returns null
+before reading the object for index zero. Otherwise it loads the pointer
+at offset `4 + 4 * index` without a bounds check. Its 24-byte native table
+matches. The 36-byte function has five differing bytes and 86.666664%
+similarity. The compiler uses an indexed load after adjusting the base
+while the original adds the scaled index first. The [PowerPC tests](../tests/test_base_destructors.py)
+exercise zero and three distinct entries. The comparison earns no exact
+credit.
 
 The three database methods are static: the index arrives in the first argument
 register and the output reference in the second. The private `g_properties`
@@ -79,8 +85,7 @@ layout. `Rewind` selects `begin()`, count uses `size()`, and indexed access stor
 the selected format pointer without checking bounds. Both private globals remain
 original storage, resolved within the `flexprop.cpp` file record.
 
-The matrix getter is now accepted below. The original string-table lookup body
-remains external; its earlier partial comparison earns no source credit.
+The matrix getter is now accepted below.
 
 ## Database loading and cleanup
 

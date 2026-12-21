@@ -3,12 +3,7 @@
 #include <vector>
 #define STATIC_MESH_DECLARATIONS_ONLY
 #include "StaticMesh.h"
-#include "EAGLLoader.h"
-// The loader pair immediately follows the two part pointers in the mesh image.
-struct MeshLoaders {
-    unsigned int unknown[10];
-    EALA::Resource::Pointer<EALA::EAGLLoader> loaders[2];
-};
+#include "MeshLoaders.h"
 class MaterialAnim {
   public:
     unsigned int unknown[5];

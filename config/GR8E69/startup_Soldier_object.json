@@ -1,0 +1,56 @@
+{
+  "id": "startup_Soldier_object",
+  "source": "src/startup/startup_Soldier_object.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800c2de8",
+      "size": 168
+    },
+    {
+      "name": ".bss",
+      "address": "0x80306d14",
+      "size": 220,
+      "type": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x800c2de8",
+      "size": 168,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "_14CSoldierObject.m_partitionLower": "0x80306c84",
+    "__Q44EALA9Character8Skeleton9Partition": "0x80082008",
+    "_14CSoldierObject.m_partitionUpper": "0x80306cb4",
+    "_14CSoldierObject.m_partitionLipsynch": "0x80306ce4",
+    "__Q24EAGL12DrawTextured": "0x801e6de0",
+    "g_lipSyncSoldier": "0x80306df0",
+    "_vt.t7WeakPtr2Z14CSoldierObjecti8": "0x802e4008"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Soldier_object.cpp",
+  "original_file_index": 875
+}

@@ -1,0 +1,55 @@
+{
+  "id": "SerializeInputDtor",
+  "source": "src/eala/SerializeInputDtor.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80291af0",
+      "size": 52
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q29Serialize2In",
+      "address": "0x802ec0c8",
+      "size": 72,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._Q29Serialize2In",
+      "address": "0x80291af0",
+      "size": 52,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.Q29Serialize3Any": "0x802e2c18",
+    "__builtin_delete": "0x801a8990",
+    "serialize__Q29Serialize2InPvUiUi": "0x801ac514",
+    "serialize_ptr__Q29Serialize2InPvT1": "0x801ac518",
+    "start__Q29Serialize2InPvUiUi": "0x801ac560",
+    "finish__Q29Serialize2InPv": "0x801ac638",
+    "in__CQ29Serialize2In": "0x801acb5c",
+    "out__CQ29Serialize2In": "0x801acb64"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "linkonce_destructor": true
+}

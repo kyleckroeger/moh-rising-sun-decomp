@@ -21,8 +21,8 @@ The emitted tables provide independent checks on the declarations.
   is a separate comparison.
 - `HandlerNameEntry` retains the keyboard sound handler and two additional
   string slots. Its table occupies 72 bytes.
-- `HandlerProfileSelect` has another base and emits additional native
-  sections. Its destructor remains outside this group.
+- `HandlerProfileSelect` has another base. Its [separately verified destructor](base-destructors.md)
+  restores the scan task table before delegating to PackageHandler.
 
 The additional eleven tables include the shell's audio and online menus,
 two pause outros and the co-op split screen. The call at `0x8028e0f8`

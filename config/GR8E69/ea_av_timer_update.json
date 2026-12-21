@@ -1,0 +1,40 @@
+{
+  "id": "ea_av_timer_update",
+  "source": "src/ea/ea_av_timer_update.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80291b9c",
+      "size": 204
+    }
+  ],
+  "functions": [
+    {
+      "name": "Update__Q24RCMP11AV_MS_TIMER",
+      "address": "0x80291b9c",
+      "size": 204,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "OSGetTime": "0x8025af7c",
+    "__udivdi3": "0x8026c82c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ]
+}

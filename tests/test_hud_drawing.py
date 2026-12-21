@@ -49,6 +49,49 @@ class HudDrawing(unittest.TestCase):
                 r.wr(addr(DISPLAY + "bulletText"), FONT)
                 yield r
 
+    def test_sprite_templates_rotation_and_offset(self):
+        def draw(r, centered, angle):
+            vertices = addr("TempVerts")
+            template = addr("standardCenteredVerts" if centered else "standardTopLeftVerts")
+            expected = []
+            for i in range(4):
+                u, v, x, y, z = r.rf(template + i * 24, 5)
+                if centered:
+                    x, y = x * 20, y * 12
+                else:
+                    if i in (1, 2):
+                        x = 20
+                    if i in (2, 3):
+                        y = 12
+                if angle:
+                    x, y = -y, x
+                expected.append((u, v, x + 7, y - 3, z))
+
+            def rotate():
+                x, y = r.rr(3), r.rr(4)
+                self.assertEqual(y, x + 4)
+                r.tracecall("rotate", x - vertices, r.fr(1))
+                r.wf(x, -r.rf(y, 1)[0], r.rf(x, 1)[0])
+
+            r.at("MathFunRotateAboutY__FPfT0f", rotate)
+            r.at(POLY, lambda: r.tracecall("draw", r.rr(3), r.rr(4), r.rr(5), r.rr(6)))
+            r.wr(FONT, 0x13579bdf)
+            r.wr(vertices + 96, 0xcafef00d)
+            for i, value in enumerate((7, -3, 20, 12, angle), 1):
+                r.fw(i, value)
+            r.call(SPRITE, HUD, PLAYER, FONT, int(centered))
+            turns = [("rotate", 24 * i + 8, angle) for i in range(4)] if angle else []
+            self.assertEqual(r.trace, turns + [("draw", PLAYER, vertices, 4, 5)])
+            for i, row in enumerate(expected):
+                self.assertEqual(r.rf(vertices + 24 * i, 5), row)
+                self.assertEqual(r.rd(vertices + 24 * i + 20), 0x13579bdf)
+            self.assertEqual(r.rd(vertices + 96), 0xcafef00d)
+
+        for centered in (False, True):
+            for angle in (0.0, 1.5):
+                for r in self.runs("compare_hud_draw_sprite"):
+                    draw(r, centered, angle)
+
     def test_constructor(self):
         for r in self.runs("compare_hud_ctor"):
             r.wr(HUD + 0x7AC, 0xF1234567)

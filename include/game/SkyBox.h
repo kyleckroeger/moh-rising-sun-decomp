@@ -6,18 +6,8 @@
 #include "SceneNode.h"
 #include "Screen.h"
 
-#include "DrawContext.h"
-
-class CStaticMesh {
-public:
-    ~CStaticMesh();
-    static void UnRegisterAllTextures();
-    void Update(float elapsed);
-    void Draw(CDrawContext &context, int, unsigned int, ERenderBins, ERenderBins);
-
-    unsigned char unknown00[32];
-    CMatrix transform;
-};
+#include "SceneNodeFields.h"
+#include "StaticMesh.h"
 
 class CSkyBox : public ISceneNode {
 public:
@@ -35,10 +25,12 @@ public:
     virtual int IsVisible(CDrawContext &context) const;
     virtual unsigned int IsDrawEnabled() const;
 
-    unsigned char unknown18[0x38 - 0x18];
+    SceneNodeField word18, word1c, word20, word24, word28, word2c, word30, word34;
     CScreen *screen;
     int enabled;
     CStaticMesh mesh;
+    unsigned char unknown_5c[4];
+    CMatrix transform;
 
     static CSkyBox *mspSingleton;
     static int mspInitialized;

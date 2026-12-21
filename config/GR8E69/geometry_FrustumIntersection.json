@@ -1,0 +1,46 @@
+{
+  "id": "geometry_FrustumIntersection",
+  "source": "src/geometry/FrustumIntersection.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8013ec8c",
+      "size": 516
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a82c0",
+      "size": 12
+    }
+  ],
+  "functions": [
+    {
+      "name": "FindIntersection__FRC6CPlaneRC6CLine3R8CVector3",
+      "address": "0x8013ec8c",
+      "size": 516,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GetLengthSquared__C6CLine3": "0x8027c878",
+    "sqrtf": "0x80270538"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "frustum.cpp",
+  "original_file_index": 1327
+}

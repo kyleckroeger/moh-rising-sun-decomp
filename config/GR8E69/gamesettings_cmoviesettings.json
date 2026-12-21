@@ -24,7 +24,7 @@
     {
       "name": ".rodata",
       "address": "0x802ac104",
-      "size": 652
+      "size": 484
     },
     {
       "name": ".rodata.format",
@@ -36,6 +36,18 @@
       "name": ".rodata.game",
       "address": "0x802ac0fc",
       "size": 8,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.default",
+      "address": "0x802ac2e8",
+      "size": 8,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.init",
+      "address": "0x802ac2f0",
+      "size": 160,
       "target_name": ".rodata"
     }
   ],

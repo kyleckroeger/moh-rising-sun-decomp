@@ -1,0 +1,52 @@
+{
+  "id": "compare_profile_total_reset",
+  "source": "src/shell/profile_total_reset.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801719f8",
+      "size": 708
+    },
+    {
+      "name": ".rodata.default",
+      "address": "0x802ac2e8",
+      "size": 8,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802ac458",
+      "size": 16
+    }
+  ],
+  "functions": [
+    {
+      "name": "TotalReset__14SPlayerProfile",
+      "address": "0x801719f8",
+      "size": 708,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "strncpy": "0x80266dd4",
+    "g_GameSettings": "0x802f80c8",
+    "g_cheats": "0x802f98e4",
+    "OSGetSoundMode": "0x802597b8",
+    "Reset__12SPlayerStats": "0x8016caa4",
+    "TotalReset__9SSaveData": "0x8016cc34"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "GameSettings.cpp",
+  "original_file_index": 1479,
+  "profile_from": "gamesettings_cmoviesettings.json",
+  "evidence": "docs/research/frontend-profile-reset.md",
+  "context_units": [
+    "gamesettings_cmoviesettings"
+  ],
+  "comparison_functions": [
+    "TotalReset__14SPlayerProfile"
+  ]
+}

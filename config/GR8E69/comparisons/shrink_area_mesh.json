@@ -1,0 +1,30 @@
+{
+  "id": "compare_shrink_area_mesh",
+  "source": "src/ai/shrink_area_mesh.cpp",
+  "category": "reconstructed_game",
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8009fc84",
+      "size": 12
+    }
+  ],
+  "functions": [
+    {
+      "name": "ShrinkAreaMesh__Fv",
+      "address": "0x8009fc84",
+      "size": 12,
+      "binding": 1
+    }
+  ],
+  "externals": {},
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "profile_from": "ai_BotManA.json",
+  "evidence": "docs/research/base-destructors.md",
+  "context_units": [],
+  "comparison_functions": [
+    "ShrinkAreaMesh__Fv"
+  ]
+}

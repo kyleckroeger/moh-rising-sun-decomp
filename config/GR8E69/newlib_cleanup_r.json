@@ -1,0 +1,48 @@
+{
+  "id": "newlib_cleanup_r",
+  "source": "src/newlib/stdio/findfp.c",
+  "category": "restored_library",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G8",
+    "-fsigned-char",
+    "-DMB_CAPABLE"
+  ],
+  "include_dirs": [
+    "include/newlib-compiler",
+    "include/newlib",
+    "src/newlib/stdio"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8026342c",
+      "size": 40
+    }
+  ],
+  "functions": [
+    {
+      "name": "_cleanup_r",
+      "address": "0x8026342c",
+      "size": 40,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_fwalk": "0x802635f4",
+    "fflush": "0x8026322c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "compiler_family": "ProDG",
+  "original_file": "findfp.c",
+  "upstream": {
+    "archive": "https://www.sourceware.org/ftp/newlib/newlib-1.8.2.tar.gz",
+    "sha256": "e52667ed78595dd1919f4a303f8b658b1d57b926e085e8021851b279143cf3ef",
+    "path": "newlib/libc/stdio/findfp.c"
+  },
+  "sda_externals": [],
+  "discarded_local_functions": []
+}
