@@ -6,7 +6,6 @@
 int PackageInitStateCB::Callback(FEObject *object) {
     object->SetCurrentScript(object->FindScript(0x1744b3));
     object->currentScript->time = 0;
-    object->unknownBit6 = 7;
-    object->changed = 1;
+    object->flags |= 0x03c00000;
     return 1;
 }

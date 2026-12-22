@@ -45,7 +45,7 @@ void ListBox::Update() {
                     font->GetRenderedSize(text, width, height);
                 }
                 display = text;
-                object->changed = 1;
+                object->flags |= 0x00400000;
             }
         }
     }

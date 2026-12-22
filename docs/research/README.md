@@ -52,6 +52,9 @@ Rising Sun reconstructions they helped prioritize.
 
 ## Applying the notes
 
+The [frontend follow-up](frontend-partials.md) links 96 more menu, FEng, HUD and
+save functions.
+
 The [library follow-up](library-partials.md) matches 77 former partials in the
 memory-card, sound and EA libraries and lists the source forms that closed them.
 

@@ -13,6 +13,7 @@ class FERefList {
     virtual ~FERefList() { if (!isReference) Purge(); } // table at +0xc
     void Purge();
     void ReferenceList(FERefList *);
+    void AddTail(FEMinNode *node) { AddNode(tail, node); }
     void AddNode(FEMinNode *, FEMinNode *);
     FEMinNode *RemNode(FEMinNode *);
     FEMinNode *RemHead();

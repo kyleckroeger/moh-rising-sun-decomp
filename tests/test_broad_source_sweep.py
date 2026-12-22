@@ -29,9 +29,8 @@ def initialize():
     ppc.symbols = {s["name"]: s for s in ppc.original.symbols() if s["section"]}
 
 
-def native(unit, partial=False):
-    folder = "comparisons" if partial else "reconstruction/units"
-    return ROOT / "build" / folder / (("compare_" if partial else "") + unit)
+def native(unit, _partial=False):
+    return ppc.built_unit(unit)
 
 
 def require(*paths):

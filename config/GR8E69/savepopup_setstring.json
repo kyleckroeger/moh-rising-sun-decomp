@@ -1,0 +1,42 @@
+{
+  "id": "savepopup_setstring",
+  "source": "src/frontend/savepopup_setstring.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801a2ccc",
+      "size": 272
+    }
+  ],
+  "functions": [
+    {
+      "name": "SetString__14CSaveGamePopupP8FEStringPCUwb",
+      "address": "0x801a2ccc",
+      "size": 272,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "USTR_length": "0x802175c4",
+    "USTR_copy": "0x802175ec",
+    "__as__12FEWideStringPCs": "0x80056a60"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "SaveGameCore.cpp",
+  "original_file_index": 2070
+}

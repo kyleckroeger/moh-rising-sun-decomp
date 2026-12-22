@@ -2,7 +2,7 @@
 #pragma interface
 class HandlerCoopGameOptions : public PackageHandler {
   public:
-    static int mSaveSlot;
+    static unsigned int mSaveSlot;
     int Init(const char *);
     int HandleEvent(unsigned int, FEObject *, unsigned long);
     void SetOptionsProperties();

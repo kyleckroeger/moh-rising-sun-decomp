@@ -13,6 +13,17 @@
       "name": ".rodata",
       "address": "0x802b3718",
       "size": 212
+    },
+    {
+      "name": ".bss",
+      "address": "0x803e8670",
+      "size": 8,
+      "type": 8
+    },
+    {
+      "name": ".data",
+      "address": "0x802c5c7c",
+      "size": 8
     }
   ],
   "functions": [
@@ -24,8 +35,6 @@
     }
   ],
   "externals": {
-    "_.tmp_0.3319": "0x803e8674",
-    "sEnableInputs.3318": "0x803e8670",
     "FEHashUpper__FPCc": "0x800499a4",
     "g_GameSettings": "0x802f80c8",
     "LevelExistsOnCurrentDisc__Fii": "0x80059130",
@@ -35,7 +44,6 @@
     "RestoreSaveData__13CGameSettingsUiUi": "0x80170054",
     "SetStartMPDataFromShell__12ShellManager": "0x80182898",
     "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8",
-    "splitSequence.3320": "0x802c5c7c",
     "GetNextEntryInSequence__22HandlerCoopGameOptionsPiUiii": "0x801942d4",
     "printf": "0x8026374c",
     "PlayShellSound__12ShellManager15EShellSoundType": "0x80181a44",
@@ -45,11 +53,6 @@
   "undefined_in_discarded_code": [],
   "original_file": "handlerCoopGameOptions.cpp",
   "original_file_index": 1834,
-  "local_externals": [
-    "_.tmp_0.3319",
-    "sEnableInputs.3318",
-    "splitSequence.3320"
-  ],
   "evidence": "docs/research/frontend-screens.md",
   "profile_from": "fecode_setcellcolor.json",
   "comparison_functions": [

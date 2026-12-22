@@ -71,13 +71,11 @@ Two guarded comparisons cover the remaining join-screen disconnect paths.
   the old mask. With one other player, the current package claims the
   remaining ports. With none, it looks up the other join or waiting
   package and assigns the original `0xaf` and `0xb0` masks by side.
-  The 456-byte target measures 90.57% similarity. Indexed stores and the
+  The 456-byte target measures 95.96% similarity. Indexed stores and the
   control flow around package lookup still differ.
 
-The four names at `0x802ae3ec` occupy the complete 68-byte literal pool
-also emitted by `compare_shell_control_masks`. Both comparisons declare
-that owner and the two exact units that supply portions of the same pool.
-The waiting hash and guard resolve under `shellManager.cpp` at file index
-1580. The tests in `tests/test_frontend_screens.py` compare original and
-candidate package state and call order for missing, active and disconnected
+The package names come from the 88-byte literal pool at `0x802ae3ec`, which the
+preceding `shellManager.cpp` functions in the same source emit. The tests in
+`tests/test_frontend_screens.py` compare original and candidate package state
+and call order for missing, active and disconnected
 controllers, one or two participating players and absent packages.

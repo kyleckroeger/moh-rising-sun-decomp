@@ -1,0 +1,70 @@
+# Frontend follow-up: FEng, menus, HUD and save popups
+
+This batch links 96 more functions: 52,224 original code bytes, from 2,104,856 to
+2,157,080 (86.559081%). The functions were already reconstructed and measured by
+earlier batches. The work was finding source forms that the recorded compiler
+profile turns into the original instructions. No compiler flags changed.
+
+| Area | Units |
+| --- | --- |
+| FEng packages, objects and scripts | `feobject_*`, `fepackage_*`, `fereader_*`, `fescript_copy`, `fekeytrack_*`, `fetype_create_*` |
+| FEng engine, input and math | `fengine_*`, `febutton_navigation`, `feng_matrix`, `feng_lerp_quaternion` |
+| List boxes and localization | `fecode_*`, `felistbox_*`, `felocale_*` |
+| Menu handlers and shell | `handler_*`, `bonusoptions_menu`, `shell_control_masks`, `shell_joypad_mask`, `slider_*` |
+| HUD, settings and saves | `hud_draw`, `hud_draw_compass`, `hud_draw_sprite`, `settings_*`, `savepopup_*`, `mc_generate_crc`, `mc_verify_crc` |
+
+## Fragments joined
+
+Some functions match only when built with their neighbors, because one literal pool
+serves all of them. Each group below is a contiguous run of functions from one
+original file, and now has one source. Their separate string sections are gone.
+
+| Source | Contents | Pool |
+| --- | --- | --- |
+| [`shell_control_masks`](../../src/frontend/shell_control_masks.cpp) | `shellManager.cpp`, `0x80181ce4` to `0x8018265c` | `0x802ae3ec`, 88 bytes |
+| [`handler_split_event`](../../src/frontend/handler_split_event.cpp) | `HandlerSplitScreen` | `0x802b1280`, 188 bytes |
+| [`handler_leaderboard`](../../src/frontend/handler_leaderboard.cpp) | `HandlerLeaderboard` | `0x802b4dec`, 344 bytes |
+| [`hud_draw`](../../src/ui/hud_draw.cpp) | `CHeadsUpDisplay`, constructor through `Draw` | `0x802ac848`, 1,028 bytes |
+
+`DoCoopUnjoin` follows the shell functions in the same source as a comparison. The
+last constant of `Draw` keeps its own section: the strings of the unfinished
+`DrawFragCount` follow it directly, without the padding a separate object adds.
+
+## What the instructions show
+
+- **Function statics.** Event hashes in the handlers are real function statics.
+  Their storage, guards and order match the original `.bss`.
+- **Vector copies.** `FEVector2` and `FEVector3` assign through out-of-line
+  operators, but many copies are expanded in place. Small inline helpers cover both.
+- **Aggregate quads.** `Draw` initializes its full-screen quads as arrays; the
+  compiler makes the `memset` calls itself.
+- **Object flags.** `FEObject::flags` is read and written as one word. The former
+  bit-field view did not produce the original accesses and is removed.
+- **Sprite paths.** The five default HUD paths are emitted before the constructor's
+  constants, as strings used by inline functions defined above it are.
+
+## Inferred
+
+Inline helper names, `FECellImageRect`, `FECellResource`, `PlayerBlock`, the named
+split-screen and sharing bits and the HUD path accessors are descriptive names that
+are not in the symbol table.
+
+## Remaining differences
+
+- `savepopup_draw` differs in 4 instructions. The original calls `sinf` and ignores
+  the result. Storing the result in a variable that is then overwritten matches
+  exactly, but it is a dead store without other evidence, so it is not used.
+- `memorycard_selections` has source that generates the original code. Its guard
+  numbers start at 1 in the original, after a static in an earlier function of the
+  file. An unfinished function lies between them, so it cannot be linked yet.
+- `handler_mpprofile_event` and `handler_save_game_event` have the same numbering
+  question and keep their earlier source.
+
+## Checks
+
+Every linked unit passed the exact byte, data, symbol and dependency checks, and the
+complete rebuilt image is identical. The behavior tests find units through one
+helper, so the existing cases for these functions still run after a unit is linked.
+No gameplay or hardware test was performed.
+
+Claude assisted with the source forms, integration and documentation.

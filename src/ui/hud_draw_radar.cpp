@@ -25,6 +25,8 @@ struct RadarOptions {
     unsigned int flags;
 };
 
+// Inferred inline helper.
+static inline float Scaled(float value, float factor) { return value * factor; }
 static inline float Dot(const CVector3 &a, const CVector3 &b) {
     return a.x * b.x + a.y * b.y + a.z * b.z;
 }
@@ -34,7 +36,8 @@ void CHeadsUpDisplay::DrawRadar() {
     if (g_bCoopMultiplayer)
         return;
     unsigned char *options = (unsigned char *)g_GameSettings.profile + 0x3201c;
-    if (!(((RadarOptions *)(options + player->GetPlayerIndex() * 20))->flags & 0x80000) || !g_bTeamDM)
+    options += player->GetPlayerIndex() * 20;
+    if (!(((RadarOptions *)options)->flags & 0x80000) || !g_bTeamDM)
         return;
     CVector3 position, forward, right;
     player->GetForward(forward);
@@ -64,7 +67,7 @@ void CHeadsUpDisplay::DrawRadar() {
         }
     }
     for (int i = 0; i < count; ++i) {
-        float half = 0.5f;
+        const float half = 0.5f;
         float x, y;
         GetCompassPosition(x, y, compassScale);
         CVector3 delta = radarObjects[i].position;
@@ -77,16 +80,16 @@ void CHeadsUpDisplay::DrawRadar() {
         if (!(distance <= 1.0f))
             distance = 1.0f;
         float angle = MathFunAtan2F(Dot(forward, delta), Dot(right, delta));
-        float radius = compassScale * half;
-        radius *= 96.0f;
+        float radius = Scaled(compassScale, half) * 96.0f;
+        float across = cosf(angle);
         radius *= 0.7f;
-        delta.x = x + distance * cosf(angle) * radius;
+        delta.x = x + distance * across * radius;
         delta.y = y + distance * sinf(angle) * radius;
         memcpy(TempVerts, DotSpriteVerts, sizeof(DotSpriteVerts));
         for (int j = 0; j < 4; ++j) {
             TempVerts[j].x += delta.x;
             TempVerts[j].y += delta.y;
-            TempVerts[j].color.a = (int)(unknown7d0 * (unknown7c8 * 128.0f));
+            TempVerts[j].color.a = (int)(unknown7d0 * 128.0f * unknown7c8);
         }
         if (bRadarBlips) {
             float width = compassScale * 96.0f;

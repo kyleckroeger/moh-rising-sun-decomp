@@ -14,12 +14,10 @@ from test_shortlist_partials import Run
 from test_feng_animation_lists import copy_stubs, allocation_stubs
 
 ROOT = Path(__file__).resolve().parents[1]
-EXACT = {"felocale_wide", "fe_stricmp", "felocale_copy_string", "fetype_find", "fengine_unload_library", "fetypenode_fields"}
 
 
 def native_directory(unit):
-    return (ROOT / "build/reconstruction/units" / unit if unit in EXACT else
-            ROOT / "build/comparisons" / ("compare_" + unit))
+    return ppc.built_unit(unit)
 
 
 OBJ, DATA, EXTRA, OUT, GAME, VT = [0x10020000 + i * 0x10000 for i in range(6)]
@@ -519,7 +517,7 @@ class FEngPackages(unittest.TestCase):
         inputs = [b"", b"Menu", b"MENU", b"\x7f", b"\xff", b"\x80"]
         self.cases("felocale_compare", itertools.product(
             ["upper", "prefix"], inputs, [b"", b"menu", b"MENU", b"\xff"]), strings)
-        self.cases("felocale_wide", itertools.product(["wide", "wide_invalid"], inputs, [b""]), strings)
+        self.cases("felocale_compare", itertools.product(["wide", "wide_invalid"], inputs, [b""]), strings)
 
     def test_length(self):
         self.cases("fe_wide_length", [("length", a, b) for a, b in itertools.product([b"", b"menu"], [b"", b"x"])], strings)

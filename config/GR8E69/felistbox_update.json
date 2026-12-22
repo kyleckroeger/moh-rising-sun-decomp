@@ -1,0 +1,46 @@
+{
+  "id": "felistbox_update",
+  "source": "src/frontend/felistbox_update.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8004a47c",
+      "size": 336
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029780c",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "Update__9FEListBoxf",
+      "address": "0x8004a47c",
+      "size": 336,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__as__9FEVector2RC9FEVector2": "0x80278264",
+    "CompleteScroll__9FEListBox": "0x8004a860"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "FEListBox.cpp",
+  "original_file_index": 294
+}

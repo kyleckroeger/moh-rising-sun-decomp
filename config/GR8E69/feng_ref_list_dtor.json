@@ -38,10 +38,12 @@
   ],
   "externals": {
     "Purge__9FERefList": "0x8027872c",
-    "__builtin_delete": "0x801a8990"
+    "__builtin_delete": "0x801a8990",
+    "AddNode__9FERefListP9FEMinNodeT1": "0x800550a0"
   },
   "discarded_functions": [
-    "__9FERefList"
+    "__9FERefList",
+    "AddTail__9FERefListP9FEMinNode"
   ],
   "undefined_in_discarded_code": []
 }

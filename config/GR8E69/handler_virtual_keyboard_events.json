@@ -1,0 +1,56 @@
+{
+  "id": "handler_virtual_keyboard_events",
+  "source": "src/frontend/handler_virtual_keyboard_events.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801967a4",
+      "size": 588
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b44dc",
+      "size": 104
+    },
+    {
+      "name": ".bss",
+      "address": "0x803e86a0",
+      "size": 32,
+      "type": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "HandleEvent__22HandlerVirtualKeyboardUiP8FEObjectUl",
+      "address": "0x801967a4",
+      "size": 588,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "FEHashUpper__FPCc": "0x800499a4",
+    "ClearStringField__22HandlerVirtualKeyboard": "0x801969f0",
+    "RemovePreviousLetter__22HandlerVirtualKeyboardPc": "0x80196adc",
+    "AddLetterToString__22HandlerVirtualKeyboardPcc": "0x80196a5c",
+    "sprintf": "0x80263a3c",
+    "SetObjectString__14PackageHandlerP9FEPackagePCcT2": "0x8018769c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "handlerVirtualKeyboard.cpp",
+  "original_file_index": 1862
+}

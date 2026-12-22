@@ -4,7 +4,8 @@
 // For a negative multiple it returns count, rather than zero, as the target does.
 static inline long FEWrapIndex(long index, long count) {
     if (index >= 0) return index % count;
-    long remainder = -index % count;
-    return count > 1 ? count - remainder : 0;
+    index = -index % count;
+    if (count > 1) return count - index;
+    return 0;
 }
 #endif

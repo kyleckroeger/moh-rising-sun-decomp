@@ -1,0 +1,44 @@
+{
+  "id": "fekeytrack_assign",
+  "source": "src/frontend/fekeytrack_assign.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80048df0",
+      "size": 364
+    }
+  ],
+  "functions": [
+    {
+      "name": "__as__10FEKeyTrackR10FEKeyTrack",
+      "address": "0x80048df0",
+      "size": 364,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "RemHead__9FERefList": "0x80055170",
+    "ReferenceList__9FERefListP9FERefList": "0x80055018",
+    "_vt.9FEKeyNode": "0x802e11b0",
+    "__nw__9FEKeyNodeUi": "0x80048f5c",
+    "AddNode__9FERefListP9FEMinNodeT1": "0x800550a0"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "FEKeyTrack.cpp",
+  "original_file_index": 287
+}

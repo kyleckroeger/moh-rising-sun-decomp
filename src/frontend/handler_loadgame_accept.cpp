@@ -1,5 +1,4 @@
 // AI-assisted GR8E69 reconstruction; see docs/research/frontend-screens.md.
-#ifdef DECOMP_COMPARE
 #include "PackageHandlers.h"
 #include "Shell.h"
 #include "GameSettings.h"
@@ -8,15 +7,18 @@ enum GcSwapDiscsMode { GcSwapDiscsMode0 = 0 };
 int LevelExistsOnCurrentDisc(int, int);
 int SwapDiscs(GcSwapDiscsMode);
 void HandlerLoadGame::OnAccept() {
-    unsigned int player = g_Shell.coopPausePlayer;
-    if (!g_bCoopMultiplayer && !g_Shell.inCoop) player = 0;
+    unsigned int player = (g_bCoopMultiplayer || g_Shell.inCoop) ? g_Shell.coopPausePlayer : 0;
     SSaveData *save = g_GameSettings.GetSaveData(GetSelection(), player);
     if (save->mission && save->level) {
         if (!IsValidLoadGameType(save->mission)) {
             engine->QueueMessage(FEHashUpper("Invalid Load Game"), 0, package, (FEObject *)-3, 0);
         } else {
-            bool different = g_GameFlow.levelIsShell || save->mission != g_GameSettings.profile->saveData.mission || save->level != g_GameSettings.profile->saveData.level;
-            if (LevelExistsOnCurrentDisc(save->mission, save->level) || !SwapDiscs((GcSwapDiscsMode)1)) {
+            bool different = false;
+            int shell = g_GameFlow.levelIsShell;
+            int mission = save->mission, level = save->level;
+            if (shell || mission != g_GameSettings.profile->saveData.mission || level != g_GameSettings.profile->saveData.level)
+                different = true;
+            if (LevelExistsOnCurrentDisc(mission, level) || !SwapDiscs((GcSwapDiscsMode)1)) {
                 if (save->mission == 5 && g_GameFlow.levelIsShell) HandlerCoopGameOptions::mSaveSlot = GetSelection();
                 else g_GameSettings.RestoreSaveData(GetSelection(), 0);
                 g_GameSettings.SetNextMissionAndLevel(save->mission, save->level, save->savePointID);
@@ -38,4 +40,3 @@ void HandlerLoadGame::OnAccept() {
         }
     }
 }
-#endif

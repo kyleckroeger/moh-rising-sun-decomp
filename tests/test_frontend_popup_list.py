@@ -13,12 +13,10 @@ from test_frontend_screens import common, addr, private, memory, hash_name, sign
 from test_feng_animation_lists import copy_stubs
 
 ROOT = Path(__file__).resolve().parents[1]
-EXACT = {'savepopup_background', 'savepopup_update', 'savepopup_events',
-         'favorites_remove_duplicates', 'savepopup_lifecycle', 'shell_render_contexts'}
 
 
 def directory(unit):
-    return ROOT / ('build/reconstruction/units' if unit in EXACT else 'build/comparisons') / (unit if unit in EXACT else 'compare_' + unit)
+    return ppc.built_unit(unit)
 
 
 def buttons(r, setting):

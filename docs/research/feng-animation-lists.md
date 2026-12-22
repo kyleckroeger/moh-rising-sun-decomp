@@ -55,6 +55,9 @@ These objdiff 3.8.3 values are weighted by original function size and exclude
 linked context. They measure instruction similarity, not semantic correctness.
 The snapshot retains per-function hashes, sizes, statuses and scores.
 
+Many of these fragments now link exactly after the [frontend follow-up](frontend-partials.md);
+the table keeps the original measurements.
+
 | Fragment | Functions | Target bytes | Weighted similarity |
 | --- | ---: | ---: | ---: |
 | `fecode_allocate_strings` | 1 | 488 | 87.54% |

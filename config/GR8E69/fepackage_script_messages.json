@@ -1,0 +1,43 @@
+{
+  "id": "fepackage_script_messages",
+  "source": "src/frontend/fepackage_script_messages.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8005131c",
+      "size": 516
+    }
+  ],
+  "functions": [
+    {
+      "name": "IssueScriptMessages__9FEPackageP7FEngineP8FEObjectP8FEScriptll",
+      "address": "0x8005131c",
+      "size": 516,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "SendMessageToGame__7FEngineUlP8FEObjectP9FEPackageUl": "0x8004ee78",
+    "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8",
+    "FindObjectByGUID__9FEPackageUl": "0x800512c8",
+    "SetCurrentButton__9FEPackageP7FEngineP8FEObjectb": "0x80051c44"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "FEPackage.cpp",
+  "original_file_index": 326
+}

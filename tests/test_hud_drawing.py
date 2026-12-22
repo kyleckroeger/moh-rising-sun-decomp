@@ -7,9 +7,6 @@ from pathlib import Path
 import test_explosion_grenade as ppc
 from test_shortlist_partials import Run
 
-BUILD = Path(__file__).resolve().parents[1] / "build"
-UNITS = BUILD / "reconstruction/units"
-COMPARISONS = BUILD / "comparisons"
 HUD, PLAYER, VTABLE, FONT = 0x10020000, 0x10022000, 0x10024000, 0x10026000
 POLY = "DrawPoly__7CSpriteP15_spritepolyvertiQ27CSprite13EPolyPrimType"
 SPRITE = "DrawSprite__15CHeadsUpDisplayffffR7CSpriteG6CColorbf"
@@ -31,7 +28,7 @@ class HudDrawing(unittest.TestCase):
         ppc.symbols = {s["name"]: s for s in ppc.original.symbols() if s["section"]}
 
     def runs(self, unit):
-        native = (COMPARISONS if unit.startswith("compare_") else UNITS) / unit
+        native = ppc.built_unit(unit)
         if not (native / "compiled.elf").is_file():
             self.skipTest(f"Build {unit} first")
         for variant in (None, native):
@@ -93,7 +90,7 @@ class HudDrawing(unittest.TestCase):
                     draw(r, centered, angle)
 
     def test_constructor(self):
-        for r in self.runs("compare_hud_ctor"):
+        for r in self.runs("compare_hud_draw"):
             r.wr(HUD + 0x7AC, 0xF1234567)
             r.wr(addr(DISPLAY + "bulletTextCount"), 2)
             r.call("__15CHeadsUpDisplay", HUD)
@@ -104,7 +101,7 @@ class HudDrawing(unittest.TestCase):
             self.assertEqual(r.rf(HUD + 0x7E4), (4.5, 4.5, 4.5))
 
     def test_init_shared_resources(self):
-        for r in self.runs("hud_init"):
+        for r in self.runs("hud_draw"):
             table = 0x10030000
             r.wr(addr("g_bInMultiplayerMode"), 1)
             r.wr(addr("bReady"), 1)

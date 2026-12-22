@@ -1,16 +1,19 @@
 // AI-assisted GR8E69 reconstruction; see docs/research/feng-packages.md.
-#ifdef DECOMP_COMPARE
 #include "FEngine.h"
 #include "FEScript.h"
 #include "FEMessageResponse.h"
 #include <string.h>
+// Inferred inline helpers.
+static inline unsigned long NextGUID() { return FEngine::SysGUID++; }
+static inline FEMinNode *Head(const FEMinList &list) { return list.head; }
+
 FEObject::FEObject() : hash(0), name(0), flags(0), renderContext(0),
     resourceData(0), resourceHandle(0), data(0), dataSize(0) {
-    guid = FEngine::SysGUID++;
+    guid = NextGUID();
 }
 FEObject::FEObject(const FEObject &other, bool referenceScripts)
     : hash(0), name(0), flags(0), resourceData(0), resourceHandle(0), data(0) {
-    guid = FEngine::SysGUID++;
+    guid = NextGUID();
     SetDataSize(other.dataSize);
     memset(data, 0, dataSize);
     type = other.type; flags = other.flags;
@@ -23,15 +26,17 @@ FEObject::FEObject(const FEObject &other, bool referenceScripts)
         unsigned long count = node->count;
         copy->SetCount(count); copy->message = node->message;
         for (unsigned long i = 0; i < count; ++i) copy->responses[i] = node->responses[i];
-        responseList.AddNode(responseList.tail, copy);
+        responseList.AddTail(copy);
     }
-    for (FEScript *node = (FEScript *)other.scriptList.head; node; node = (FEScript *)node->next)
-        scriptList.AddNode(scriptList.tail, new FEScript(*node, referenceScripts));
+    FEScript *copy;
+    for (FEScript *node = (FEScript *)Head(other.scriptList); node; node = (FEScript *)node->next) {
+        copy = new FEScript(*node, referenceScripts);
+        scriptList.AddTail(copy);
+    }
     SetCurrentScript(FindScript(other.currentScript->hash));
-    FEScript *copy = (FEScript *)scriptList.head;
-    for (FEScript *node = (FEScript *)other.scriptList.head; node; node = (FEScript *)node->next) {
+    copy = (FEScript *)Head(scriptList);
+    for (FEScript *node = (FEScript *)Head(other.scriptList); node; node = (FEScript *)node->next) {
         if (node->unknown_18) copy->unknown_18 = (unsigned long)FindScript(((FEScript *)node->unknown_18)->hash);
         copy = (FEScript *)copy->next;
     }
 }
-#endif

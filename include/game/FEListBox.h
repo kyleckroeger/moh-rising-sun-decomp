@@ -8,6 +8,17 @@
 struct FEPoint {
     float x, y;
     FEPoint(float px, float py) { x = px; y = py; }
+    FEPoint &operator=(const FEPoint &other) { x = other.x; y = other.y; return *this; }
+};
+
+// Four floats an image cell keeps at +0x20; read as an image's texture rectangle.
+// The type name and member names are inferred.
+struct FECellImageRect {
+    float left, top, right, bottom;
+    FECellImageRect &operator=(const FECellImageRect &other) {
+        left = other.left; top = other.top; right = other.right; bottom = other.bottom;
+        return *this;
+    }
 };
 
 // A column's or row's size and the cumulative position RecalculateCummulative gives it.
@@ -17,16 +28,22 @@ struct FEListEntryData {
     unsigned long unknown_8;
 };
 
+// A cell's link to a loaded resource; ConnectListBoxResources fills all three words.
+// The type name and member names are inferred.
+struct FECellResource {
+    long handle; // +0x0
+    long data;   // +0x4
+    long index;  // +0x8; -1 when no resource is wanted.
+    FECellResource() : handle(0), data(0), index(0) {}
+};
+
 // One cell; 48 bytes per the allocations and InitializeCell.
 struct FEListBoxCell {
     // The array constructors in both list-box classes initialize this subset.
-    FEListBoxCell() : resourceIndex(0), unknown_4(1.0f, 1.0f), unknown_c(0),
-        unknown_10(0), unknown_14(0), type(0), text(0), unknown_24_bits(-1) {}
+    FEListBoxCell() : resourceIndex(0), unknown_4(1.0f, 1.0f), type(0), text(0), unknown_24_bits(-1) {}
     long resourceIndex;  // +0x00
     FEPoint unknown_4;   // +0x04
-    long unknown_c;      // +0x0c
-    long unknown_10;     // +0x10
-    long unknown_14;     // +0x14
+    FECellResource resource; // +0x0c
     long type;           // +0x18; 2 for a string.
     long unknown_1c;     // +0x1c
     union {
@@ -39,6 +56,8 @@ struct FEListBoxCell {
     };
     float unknown_28;    // +0x28
     float unknown_2c;    // +0x2c
+    // An image cell's view of the last sixteen bytes.
+    FECellImageRect &ImageRect() { return *(FECellImageRect *)&text; }
 };
 
 class FEListBox : public FEObject {

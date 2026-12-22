@@ -47,7 +47,7 @@ void HandlerSaveProfile::SetDeviceText(unsigned int index) {
 
 #ifdef DECOMP_COMPARE
 void HandlerSaveProfile::HandleTick() {
-    int player = (g_bCoopMultiplayer || g_Shell.inCoop) ? g_Shell.coopPausePlayer : 0;
+    unsigned int player = (g_bCoopMultiplayer || g_Shell.inCoop) ? g_Shell.coopPausePlayer : 0;
     if (g_Shell.inCoop) {
         player = !shell->IsCoopOnTop(package->controlMask);
     } else if (g_Shell.inMultiplayer) {
@@ -55,9 +55,8 @@ void HandlerSaveProfile::HandleTick() {
         player = package->controlMask;
         unsigned char players = g_Shell.coopJoinBits;
         for (int i = 0; i < 4; ++i) {
-            if (players & (1 << i)) {
-                int bit = 1 << i;
-                if (player & bit) {
+            if ((players >> i) & 1) {
+                if (player & (1 << i)) {
                     player = slot;
                     break;
                 }
@@ -81,7 +80,8 @@ void HandlerSaveProfile::HandleTick() {
             profile->device = 0xbad;
         if (profile->device == 0xbad) {
             for (unsigned int i = 0; i < g_hMemoryCard->GetDeviceCount(); ++i) {
-                if (g_hMemoryCard->GetDevice(i)->IsAvailable()) {
+                const CMemoryCard::Device *device = g_hMemoryCard->GetDevice(i);
+                if (device->IsAvailable()) {
                     profile->device = i;
                     break;
                 }
@@ -91,7 +91,8 @@ void HandlerSaveProfile::HandleTick() {
     SetDeviceText(profile->device);
     if (profile->device != 0xbad && !g_hMemoryCard->GetDevice(profile->device)->IsAvailable()) {
         for (unsigned int i = 0; i < g_hMemoryCard->GetDeviceCount(); ++i) {
-            if (g_hMemoryCard->GetDevice(i)->IsAvailable()) {
+            const CMemoryCard::Device *device = g_hMemoryCard->GetDevice(i);
+            if (device->IsAvailable()) {
                 profile->device = i;
                 break;
             }
@@ -114,7 +115,8 @@ void HandlerSaveProfile::HandleTick() {
     if (g_GameFlow.levelIsShell || g_PauseScreen.inMenu) {
         int available = 0;
         for (unsigned int i = 0; i < g_hMemoryCard->GetDeviceCount(); ++i) {
-            if (g_hMemoryCard->GetDevice(i)->IsAvailable()) {
+            const CMemoryCard::Device *device = g_hMemoryCard->GetDevice(i);
+            if (device->IsAvailable()) {
                 available = 1;
                 break;
             }
@@ -128,24 +130,6 @@ void HandlerSaveProfile::HandleTick() {
     }
 }
 
-extern unsigned long uSET_PROFILE asm("uSET_PROFILE.3540");
-extern int uSET_PROFILEGuard asm("_.tmp_0.3541");
-extern unsigned long uKEYBOARD_DONE asm("uKEYBOARD_DONE.3542");
-extern int uKEYBOARD_DONEGuard asm("_.tmp_1.3543");
-extern unsigned long uPROFILE_INVALID asm("uPROFILE_INVALID.3544");
-extern int uPROFILE_INVALIDGuard asm("_.tmp_2.3545");
-extern unsigned long uSAVE asm("uSAVE.3546");
-extern int uSAVEGuard asm("_.tmp_3.3547");
-extern unsigned long uDECLINE_SAVE asm("uDECLINE_SAVE.3548");
-extern int uDECLINE_SAVEGuard asm("_.tmp_4.3549");
-extern unsigned long uPREV_DEVICE asm("uPREV_DEVICE.3550");
-extern int uPREV_DEVICEGuard asm("_.tmp_5.3551");
-extern unsigned long uNEXT_DEVICE asm("uNEXT_DEVICE.3552");
-extern int uNEXT_DEVICEGuard asm("_.tmp_6.3553");
-extern unsigned long uDeviceSelectButton asm("uDeviceSelectButton.3554");
-extern int uDeviceSelectButtonGuard asm("_.tmp_7.3555");
-extern unsigned long uBACK asm("uBACK.3556");
-extern int uBACKGuard asm("_.tmp_8.3557");
 
 static inline void PlayDeviceSound(unsigned int count) {
     int found = 0;
@@ -160,44 +144,17 @@ static inline void PlayDeviceSound(unsigned int count) {
 }
 
 int HandlerSaveProfile::HandleEvent(unsigned int event, FEObject *object, unsigned long) {
-    if (!uSET_PROFILEGuard) {
-        uSET_PROFILE = FEHashUpper("Set Profile");
-        uSET_PROFILEGuard = 1;
-    }
-    if (!uKEYBOARD_DONEGuard) {
-        uKEYBOARD_DONE = FEHashUpper("Keyboard Done");
-        uKEYBOARD_DONEGuard = 1;
-    }
-    if (!uPROFILE_INVALIDGuard) {
-        uPROFILE_INVALID = FEHashUpper("Profile Invalid");
-        uPROFILE_INVALIDGuard = 1;
-    }
-    if (!uSAVEGuard) {
-        uSAVE = FEHashUpper("Game Save Current Profile");
-        uSAVEGuard = 1;
-    }
-    if (!uDECLINE_SAVEGuard) {
-        uDECLINE_SAVE = FEHashUpper("Decline Save Profile");
-        uDECLINE_SAVEGuard = 1;
-    }
-    if (!uPREV_DEVICEGuard) {
-        uPREV_DEVICE = FEHashUpper("Previous Save Device");
-        uPREV_DEVICEGuard = 1;
-    }
-    if (!uNEXT_DEVICEGuard) {
-        uNEXT_DEVICE = FEHashUpper("Next Save Device");
-        uNEXT_DEVICEGuard = 1;
-    }
-    if (!uDeviceSelectButtonGuard) {
-        uDeviceSelectButton = FEHashUpper("DeviceSelectButton");
-        uDeviceSelectButtonGuard = 1;
-    }
-    if (!uBACKGuard) {
-        uBACK = FEHashUpper("Pad_Back");
-        uBACKGuard = 1;
-    }
+    static unsigned long uSET_PROFILE = FEHashUpper("Set Profile");
+    static unsigned long uKEYBOARD_DONE = FEHashUpper("Keyboard Done");
+    static unsigned long uPROFILE_INVALID = FEHashUpper("Profile Invalid");
+    static unsigned long uSAVE = FEHashUpper("Game Save Current Profile");
+    static unsigned long uDECLINE_SAVE = FEHashUpper("Decline Save Profile");
+    static unsigned long uPREV_DEVICE = FEHashUpper("Previous Save Device");
+    static unsigned long uNEXT_DEVICE = FEHashUpper("Next Save Device");
+    static unsigned long uDeviceSelectButton = FEHashUpper("DeviceSelectButton");
+    static unsigned long uBACK = FEHashUpper("Pad_Back");
 
-    int player = (g_bCoopMultiplayer || g_Shell.inCoop) ? g_Shell.coopPausePlayer : 0;
+    unsigned int player = (g_bCoopMultiplayer || g_Shell.inCoop) ? g_Shell.coopPausePlayer : 0;
     if (g_Shell.inCoop) {
         player = !shell->IsCoopOnTop(package->controlMask);
     } else if (g_Shell.inMultiplayer) {
@@ -236,26 +193,24 @@ int HandlerSaveProfile::HandleEvent(unsigned int event, FEObject *object, unsign
     } else if (event == uPREV_DEVICE) {
         SPlayerProfile *profile = g_GameSettings.GetProfile(player);
         int count = g_hMemoryCard->GetDeviceCount();
-        int start = profile->device == 0xbad ? count - 1 : profile->device - 1;
+        int i = profile->device == 0xbad ? count - 1 : profile->device - 1;
         profile->device = 0xbad;
-        for (int i = start; i >= 0; --i) {
-            if (g_hMemoryCard->GetDevice(i)->IsAvailable()) {
-                profile->device = i;
-                break;
-            }
+        for (; i >= 0; --i) {
+            if (!g_hMemoryCard->GetDevice(i)->IsAvailable()) continue;
+            profile->device = i;
+            break;
         }
         SetDeviceText(profile->device);
         PlayDeviceSound(count);
     } else if (event == uNEXT_DEVICE) {
         SPlayerProfile *profile = g_GameSettings.GetProfile(player);
         int count = g_hMemoryCard->GetDeviceCount();
-        int start = profile->device == 0xbad ? 0 : profile->device + 1;
+        int i = profile->device == 0xbad ? 0 : profile->device + 1;
         profile->device = 0xbad;
-        for (int i = start; i < count; ++i) {
-            if (g_hMemoryCard->GetDevice(i)->IsAvailable()) {
-                profile->device = i;
-                break;
-            }
+        for (; i < count; ++i) {
+            if (!g_hMemoryCard->GetDevice(i)->IsAvailable()) continue;
+            profile->device = i;
+            break;
         }
         SetDeviceText(profile->device);
         PlayDeviceSound(count);

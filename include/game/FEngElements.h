@@ -93,8 +93,7 @@ class FECodeListBox : public FEObject {
     unsigned long currentRow;    // +0x74
     unsigned long targetColumn;  // +0x78
     unsigned long targetRow;     // +0x7c
-    float unknown_80;            // +0x80
-    float unknown_84;            // +0x84
+    FEPoint unknown_80;          // +0x80
     FEListBoxCell *cells;        // +0x88
     unsigned long unknown_8c;    // +0x8c
     unsigned long unknown_90;    // +0x90

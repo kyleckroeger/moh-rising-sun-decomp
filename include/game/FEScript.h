@@ -7,7 +7,16 @@
 #include "FEEvent.h"
 
 // Sixteen bytes that a track reads as a vector, a colour or similar.
-struct FEKeyValue { unsigned long word[4]; };
+struct FEKeyValue {
+    unsigned long word[4];
+    FEKeyValue &operator=(const FEKeyValue &value) {
+        word[0] = value.word[0];
+        word[1] = value.word[1];
+        word[2] = value.word[2];
+        word[3] = value.word[3];
+        return *this;
+    }
+};
 struct FEVector3 {
     float x, y, z;
     FEVector3() {}
@@ -28,11 +37,7 @@ struct FEVector3 {
         return *this;
     }
     FEVector3 operator-(const FEVector3 &o) const {
-        FEVector3 r;
-        r.x = x - o.x;
-        r.y = y - o.y;
-        r.z = z - o.z;
-        return r;
+        return FEVector3(x - o.x, y - o.y, z - o.z);
     }
 };
 class FEColor;

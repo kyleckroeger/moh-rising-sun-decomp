@@ -12,22 +12,24 @@ static inline void PositionAmmoIcon(CSprite *sprite, float left, float top, floa
                                     float scale, float xRatio, float yRatio, float dx, float dy) {
     if (g_bCoopMultiplayer) {
         int width = (int)((TempVerts[1].x - TempVerts[0].x) * scale);
+        float halfY = yRatio * 0.5f;
+        float halfX = xRatio * 0.5f;
+        float y = g_viewport.top + (TempVerts[0].y + TempVerts[3].y) * halfY + yRatio * dy;
+        float x = g_viewport.left + (TempVerts[0].x + TempVerts[1].x) * halfX + xRatio * dx;
         int height = (int)((TempVerts[3].y - TempVerts[0].y) * scale);
-        float x = g_viewport.left + (TempVerts[0].x + TempVerts[1].x) * (xRatio * 0.5f) + xRatio * dx;
-        float y = g_viewport.top + (TempVerts[0].y + TempVerts[3].y) * (yRatio * 0.5f) + yRatio * dy;
         x -= width * 0.5f;
         y -= height * 0.5f;
         y -= 11.0f;
         TempVerts[0].x = TempVerts[3].x = x;
         TempVerts[1].x = TempVerts[2].x = x + width;
         TempVerts[0].y = TempVerts[1].y = y;
-        TempVerts[3].y = TempVerts[2].y = y + height - 11.0f;
+        TempVerts[2].y = TempVerts[3].y = y + height - 11.0f;
     } else if (g_bInMultiplayerMode) {
         TempVerts[0].x = TempVerts[3].x = left;
         TempVerts[1].x = TempVerts[2].x = left + size;
         TempVerts[0].y = TempVerts[1].y = top;
-        TempVerts[3].y = TempVerts[2].y = top + size;
-        sprite->field1c = sprite->field20 = 0;
+        TempVerts[2].y = TempVerts[3].y = top + size;
+        sprite->field20 = sprite->field1c = 0;
     }
     sprite->DrawPoly(TempVerts, 4, (CSprite::EPolyPrimType)5);
 }
@@ -61,7 +63,8 @@ void CHeadsUpDisplay::DrawBulletStats() {
     if (((CPlayerObject *)player)->GetCurrentWeapon()->weaponClass != 20) {
         unsigned short clip = ((CPlayerObject *)player)->GetCurrentWeaponClipAmoCount();
         unsigned short reserve = ((CPlayerObject *)player)->GetCurrentWeaponReserveAmoCount();
-        int opacity = (int)(unknown7d4 * (unknown7c8 * 255.0f));
+        float fade = unknown7c8 * 255.0f;
+        int opacity = (int)(unknown7d4 * fade);
         bulletText->SetColor(CColor(255, 255, 255, opacity));
         bulletText->GetScale(oldX, oldY);
         bulletText->SetScale(scale, scale);
@@ -85,7 +88,8 @@ void CHeadsUpDisplay::DrawBulletStats() {
         }
         if (g_bCoopMultiplayer) {
             float coopX = g_viewport.left + ((dx + 495.0f) * CScreen::m_sWidthScale) * xRatio;
-            coopY = g_viewport.top + (400.0f * CScreen::m_sHeightScale) * yRatio;
+            float line = 400.0f * CScreen::m_sHeightScale;
+            coopY = g_viewport.top + line * yRatio;
             bulletText->DrawText(coopX - width, coopY - 20.0f, text);
         } else if (g_bInMultiplayerMode) {
             bulletText->snapY = bulletText->snapX = 0;
@@ -136,9 +140,9 @@ void CHeadsUpDisplay::DrawBulletStats() {
     if (ammo) {
         memcpy(TempVerts, AmmoSpriteVerts, sizeof(AmmoSpriteVerts));
         for (int i = 0; i < 4; ++i) {
+            TempVerts[i].color.a = (int)((unsigned int)TempVerts[0].color.a * unknown7d4 * unknown7c8);
             TempVerts[i].x *= CScreen::m_sWidthScale;
             TempVerts[i].y *= CScreen::m_sHeightScale;
-            TempVerts[i].color.a = (int)((unsigned int)TempVerts[0].color.a * unknown7d4 * unknown7c8);
         }
         PositionAmmoIcon(ammo, ammoX, iconY, size, scale, xRatio, yRatio, dx, dy);
     }
@@ -147,9 +151,9 @@ void CHeadsUpDisplay::DrawBulletStats() {
         if (icon) {
             memcpy(TempVerts, GrenadeSpriteVerts, sizeof(GrenadeSpriteVerts));
             for (int i = 0; i < 4; ++i) {
+                TempVerts[i].color.a = (int)((unsigned int)TempVerts[0].color.a * unknown7d4 * unknown7c8);
                 TempVerts[i].x *= CScreen::m_sWidthScale;
                 TempVerts[i].y *= CScreen::m_sHeightScale;
-                TempVerts[i].color.a = (int)((unsigned int)TempVerts[0].color.a * unknown7d4 * unknown7c8);
             }
             PositionAmmoIcon(icon, grenadeX, iconY, size, scale, xRatio, yRatio, dx, dy);
         }

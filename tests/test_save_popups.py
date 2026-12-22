@@ -15,13 +15,11 @@ from test_feng_animation_lists import copy_stubs
 from test_save_flow import glob, gcglob, stub, CARD, DATA, HEAP
 
 ROOT = Path(__file__).resolve().parents[1]
-EXACT = {'savepopup_callbacks', 'savepopup_stack', 'memcardpopup_class', 'keyboardpopup_create',
-         'languagescreen_instance', 'languagescreen_ui', 'mcgc_init', 'mcgc_issue_start', 'mcgc_destructor', 'mc_scan_visibly', 'keyboardpopup_ui'}
 
 
 def directory(unit):
     unit = {'memcardpopup_ui':'memcardpopup_class', 'memcardpopup_push':'memcardpopup_class'}.get(unit, unit)
-    return ROOT / ('build/reconstruction/units' if unit in EXACT else 'build/comparisons') / (unit if unit in EXACT else 'compare_' + unit)
+    return ppc.built_unit(unit)
 
 
 def wide(r, pointer):

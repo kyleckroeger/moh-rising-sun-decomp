@@ -1,26 +1,26 @@
 // AI-assisted reconstruction from GR8E69; see docs/research/feng-animation-lists.md.
-#ifdef DECOMP_COMPARE
 #include "FEScript.h"
 #include "FEColor.h"
 
+// Inferred helper: both vector copies here are expanded in place, unlike FEVector3::operator=.
+static inline void SetVector(FEVector3 &out, const FEVector3 &in) {
+    out.x = in.x;
+    out.y = in.y;
+    out.z = in.z;
+}
+
 bool FEKeyTrack::SetKeyValueAt(long time, FEVector3 &value) {
     bool created = false;
-    FEVector3 &base = *(FEVector3 *)&baseKey.value;
     if (time == -1) {
-        base.x = value.x;
-        base.y = value.y;
-        base.z = value.z;
+        SetVector(*(FEVector3 *)&baseKey.value, value);
     } else {
         FEKeyNode *key = GetKeyAt(time);
         if (key->time != time) {
             key = CreateKeyAt(time);
             created = true;
         }
-        FEVector3 delta = value - base;
-        FEVector3 &out = *(FEVector3 *)&key->value;
-        out.x = delta.x;
-        out.y = delta.y;
-        out.z = delta.z;
+        FEVector3 delta = value - *(FEVector3 *)&baseKey.value;
+        SetVector(*(FEVector3 *)&key->value, delta);
     }
     flags &= 0x7f;
     return created;
@@ -28,19 +28,17 @@ bool FEKeyTrack::SetKeyValueAt(long time, FEVector3 &value) {
 
 bool FEKeyTrack::SetKeyValueAt(long time, FEColor &value) {
     bool created = false;
-    FEColor &base = *(FEColor *)&baseKey.value;
     if (time == -1) {
-        base = value;
+        *(FEColor *)&baseKey.value = value;
     } else {
         FEKeyNode *key = GetKeyAt(time);
         if (key->time != time) {
             key = CreateKeyAt(time);
             created = true;
         }
-        *(FEColor *)&key->value = value - base;
+        FEColor delta = value - *(FEColor *)&baseKey.value;
+        *(FEColor *)&key->value = delta;
     }
     flags &= 0x7f;
     return created;
 }
-
-#endif

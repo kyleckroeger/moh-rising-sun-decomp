@@ -86,12 +86,14 @@ void CHeadsUpDisplay::GetCompassPosition(float &x, float &y, float scale) {
 }
 
 // AI-assisted reconstruction from GR8E69. See docs/research/hud-drawing.md.
-#if defined(DECOMP_COMPARE)
 #include "ScriptRuntime.h"
 #include <string.h>
 
 extern _spritepolyvert CompassVerts[24];
 void MathFunRotateAboutY(float *, float *, float);
+
+// True while the player's health meter flashes. Name inferred.
+static inline bool Flashing(HudPlayerState *p) { return p->flashTime > 0.0f; }
 
 void CHeadsUpDisplay::DrawCompass() {
     if (unknown7d0 * unknown7c8 <= 0.0f)
@@ -105,22 +107,24 @@ void CHeadsUpDisplay::DrawCompass() {
         xRatio = 1.0f;
         scale = 0.75f;
     }
-    int alpha = (int)(unknown7d0 * (unknown7c8 * 255.0f));
+    float fade = unknown7c8 * 255.0f;
+    int alpha = (int)(unknown7d0 * fade);
     if (!g_bInMultiplayerMode) {
         memcpy(TempVerts, CompassVerts, sizeof(CompassVerts));
         for (int i = 0; i < 24; ++i) {
             _spritepolyvert &v = TempVerts[i];
-            v.x -= 72.0f;
-            v.y -= 384.0f;
-            MathFunRotateAboutY(&v.x, &v.y, compassAngle);
+            float *position = &v.x;
+            position[0] -= 72.0f;
+            position[1] -= 384.0f;
+            MathFunRotateAboutY(&position[0], &position[1], compassAngle);
             if (g_bCoopMultiplayer) {
                 float x = g_viewport.left + xRatio * 72.0f;
                 float y = g_viewport.top + yRatio * 384.0f - 16.0f;
-                v.x = v.x * scale + x;
-                v.y = v.y * scale + y;
+                position[0] = position[0] * scale + x;
+                position[1] = position[1] * scale + y;
             } else {
-                v.x = (v.x + 72.0f) * CScreen::m_sWidthScale;
-                v.y = (v.y + 384.0f) * CScreen::m_sHeightScale;
+                position[0] = (position[0] + 72.0f) * CScreen::m_sWidthScale;
+                position[1] = (position[1] + 384.0f) * CScreen::m_sHeightScale;
             }
             v.color.a = alpha;
         }
@@ -128,7 +132,7 @@ void CHeadsUpDisplay::DrawCompass() {
     } else {
         float x, y;
         GetCompassPosition(x, y, compassScale);
-        compassSprite->field1c = compassSprite->field20 = 0;
+        compassSprite->field20 = compassSprite->field1c = 0;
         float size = compassScale * 128.0f + 2.0f;
         DrawSprite(x, y, size, size, *compassSprite, CColor(128, 128, 128, alpha), true, compassAngle);
     }
@@ -150,30 +154,40 @@ void CHeadsUpDisplay::DrawCompass() {
     if (!g_bInMultiplayerMode) {
         memcpy(TempVerts, CompassVerts, sizeof(CompassVerts));
         for (int i = 0; i < 24; ++i) {
-            TempVerts[i].x *= CScreen::m_sWidthScale;
-            TempVerts[i].y *= CScreen::m_sHeightScale;
-            TempVerts[i].color.a = (int)(unknown7d0 * (unknown7c8 * 255.0f));
+            float widthScale = CScreen::m_sWidthScale;
+            TempVerts[i].x *= widthScale;
+            float heightScale = CScreen::m_sHeightScale;
+            TempVerts[i].y *= heightScale;
+            float fade = unknown7c8 * 255.0f;
+            TempVerts[i].color.a = (int)(unknown7d0 * fade);
         }
         compassEdgeSprite->DrawPoly(TempVerts, 24, (CSprite::EPolyPrimType)3);
-    } else if (!(((HudPlayerState *)player)->flags & 0x20000000)) {
-        float x, y;
-        GetCompassPosition(x, y, compassScale);
-        healthSprite->field1c = healthSprite->field20 = 0;
-        int opacity = (int)(unknown7d0 * (unknown7c8 * 255.0f));
-        float size = compassScale * 128.0f;
-        DrawSprite(x, y, size, size, *healthSprite, CColor(128, 128, 128, opacity), true, 0.0f);
+    } else {
+        int hidden = (((HudPlayerState *)player)->flags >> 29) & 1;
+        if (!hidden) {
+            float x, y;
+            GetCompassPosition(x, y, compassScale);
+            healthSprite->field20 = healthSprite->field1c = 0;
+            float fade = unknown7c8 * 255.0f;
+            int opacity = (int)(unknown7d0 * fade);
+            float size = compassScale * 128.0f;
+            DrawSprite(x, y, size, size, *healthSprite, CColor(128, 128, 128, opacity), true, 0.0f);
+        }
     }
 
     memcpy(TempVerts, CompassVerts, sizeof(CompassVerts));
-    int red, green;
+    int red, green, blue;
     if (!(health > 33.0f)) {
         red = 160;
         green = 0;
+        blue = 0;
     } else if (!(health > 67.0f)) {
-        red = green = 144;
+        green = red = 144;
+        blue = 0;
     } else {
         red = 0;
         green = 160;
+        blue = 0;
     }
     for (int i = 0; i < 24; ++i) {
         if (g_bInMultiplayerMode) {
@@ -182,17 +196,20 @@ void CHeadsUpDisplay::DrawCompass() {
             TempVerts[i].x = (TempVerts[i].x - 72.0f) * compassScale + x;
             TempVerts[i].y = (TempVerts[i].y - 384.0f) * compassScale + y;
         } else {
-            TempVerts[i].x *= CScreen::m_sWidthScale;
-            TempVerts[i].y *= CScreen::m_sHeightScale;
+            float widthScale = CScreen::m_sWidthScale;
+            float heightScale = CScreen::m_sHeightScale;
+            TempVerts[i].x *= widthScale;
+            TempVerts[i].y *= heightScale;
         }
         TempVerts[i].color.r = red;
         TempVerts[i].color.g = green;
-        TempVerts[i].color.b = 0;
-        TempVerts[i].color.a = (int)(unknown7d0 * (unknown7c8 * 255.0f));
-        float time = ((HudPlayerState *)player)->flashTime;
-        if (!(time <= 0.0f)) {
-            float flash = (unsigned int)time % 20 > 10 ? 1.0f : 0.0f;
-            TempVerts[i].color.a = (int)(flash * (unknown7c8 * 255.0f));
+        TempVerts[i].color.b = blue;
+        float fade = unknown7c8 * 255.0f;
+        TempVerts[i].color.a = (int)(unknown7d0 * fade);
+        if (Flashing((HudPlayerState *)player)) {
+            float flash = (unsigned int)((HudPlayerState *)player)->flashTime % 20 > 10 ? 1.0f : 0.0f;
+            float fade = unknown7c8 * 255.0f;
+            TempVerts[i].color.a = (int)(flash * fade);
         }
     }
     // The meter is an eight-triangle fan. Hide empty triangles and clip the next edge.
@@ -202,40 +219,47 @@ void CHeadsUpDisplay::DrawCompass() {
         int empty = 8 - full;
         float fraction = segments - full;
         if (empty > 0) {
-            int i;
-            for (i = 0; i < empty - 1; ++i) {
-                TempVerts[i * 3].color.a = 0;
-                TempVerts[i * 3 + 1].color.a = 0;
-                TempVerts[i * 3 + 2].color.a = 0;
+            for (int j = 1; j < empty; ++j) {
+                TempVerts[(j - 1) * 3].color.a = 0;
+                TempVerts[(j - 1) * 3 + 1].color.a = 0;
+                TempVerts[(j - 1) * 3 + 2].color.a = 0;
             }
+            int i = empty - 1;
             float part = 1.0f - fraction;
             switch (i) {
             case 0:
-            case 7:
-                TempVerts[i * 3 + 1].x += scale * (part * 64.0f);
+            case 7: {
+                float offset = part * 64.0f;
+                TempVerts[i * 3 + 1].x += scale * offset;
                 TempVerts[i * 3 + 1].u += part * 0.5f;
                 break;
+            }
             case 1:
-            case 2:
-                TempVerts[i * 3 + 1].y += scale * (part * 64.0f);
+            case 2: {
+                float offset = part * 64.0f;
+                TempVerts[i * 3 + 1].y += scale * offset;
                 TempVerts[i * 3 + 1].v += part * 0.5f;
                 break;
+            }
             case 3:
-            case 4:
-                TempVerts[i * 3 + 1].x -= scale * (part * 64.0f);
+            case 4: {
+                float offset = part * 64.0f;
+                TempVerts[i * 3 + 1].x -= scale * offset;
                 TempVerts[i * 3 + 1].u -= part * 0.5f;
                 break;
+            }
             case 5:
-            case 6:
-                TempVerts[i * 3 + 1].y -= scale * (part * 64.0f);
+            case 6: {
+                float offset = part * 64.0f;
+                TempVerts[i * 3 + 1].y -= scale * offset;
                 TempVerts[i * 3 + 1].v -= part * 0.5f;
                 break;
+            }
             }
         }
     }
     if (g_bInMultiplayerMode)
-        healthSprite->field1c = healthSprite->field20 = 0;
+        healthSprite->field20 = healthSprite->field1c = 0;
     if (!(health <= 0.0f))
         healthSprite->DrawPoly(TempVerts, 24, (CSprite::EPolyPrimType)3);
 }
-#endif

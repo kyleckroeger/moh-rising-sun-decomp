@@ -43,6 +43,6 @@ void CSaveGameKeyboardPopup::LocalizeString(const char *object, const char *labe
     if (string) {
         FEWideString *text = g_Shell.localizer->GetString(label, 0);
         string->text = text->text;
-        string->changed = 1;
+        string->flags |= 0x00400000;
     }
 }

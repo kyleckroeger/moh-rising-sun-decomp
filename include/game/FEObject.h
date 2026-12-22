@@ -40,15 +40,7 @@ class FEObject : public FEMinNode {
     unsigned long hash;           // +0x10
     char *name;                   // +0x14
     int type;                     // +0x18; 5 for a group, 2 for a string in SetGroupString.
-    union {
-        unsigned int flags;           // +0x1c, the object's flag word.
-        struct {
-            unsigned int unknownBits : 5;
-            unsigned int disabled : 1;    // Set by DisableButton.
-            unsigned int unknownBit6 : 3;
-            unsigned int changed : 1;     // Set whenever text or script is replaced.
-        };
-    };
+    unsigned long flags;
     unsigned short renderContext; // +0x20; the render context this object draws into.
     unsigned short resourceIndex; // +0x22; 0xffff when the object uses no resource.
     void *resourceData;           // +0x24

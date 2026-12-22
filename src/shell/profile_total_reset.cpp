@@ -3,21 +3,32 @@
 #include "DefaultProfileName.h"
 
 #if defined(DECOMP_COMPARE)
+// Inferred inline helper.
+static inline void ResetCheats(CheatsView &cheats) {
+    cheats.invincible = false;
+    cheats.unknown_10 = 0.0f;
+    cheats.infiniteAmmo = false;
+    cheats.unknown_8 = false;
+    cheats.unknown_c = false;
+    cheats.unknown_14 = false;
+    cheats.unknown_18 = false;
+    cheats.keepGrenadeSpeed = false;
+    cheats.headShotsOnly = false;
+    cheats.oneHitKills = false;
+    cheats.oneShotKillsEnemies = false;
+    cheats.unknown_2c = false;
+    cheats.hugeArms = false;
+    cheats.allReplayItems = false;
+}
+// Inferred inline helper.
+static inline void ClearLevel(SPlayerLevelData &data) {
+    data.level = 0;
+    data.mission = 0;
+    data.finished = 0;
+    data.health = 0.0f;
+}
 void SPlayerProfile::TotalReset() {
-    g_cheats.invincible = false;
-    g_cheats.unknown_10 = 0.0f;
-    g_cheats.infiniteAmmo = false;
-    g_cheats.unknown_8 = false;
-    g_cheats.unknown_c = false;
-    g_cheats.unknown_14 = false;
-    g_cheats.unknown_18 = false;
-    g_cheats.keepGrenadeSpeed = false;
-    g_cheats.headShotsOnly = false;
-    g_cheats.oneHitKills = false;
-    g_cheats.oneShotKillsEnemies = false;
-    g_cheats.unknown_2c = false;
-    g_cheats.hugeArms = false;
-    g_cheats.allReplayItems = false;
+    ResetCheats(g_cheats);
 
     device = 0xbad;
     volumeB = volumeA = 0.8f;
@@ -51,39 +62,34 @@ void SPlayerProfile::TotalReset() {
         coopLevelStats[i].Reset();
     }
 
-    unknown_c4e3a = 1;
-    unknown_c4e3b = 1;
-    unknown_c4e4 = 15;
-    unknown_c4e4a = 1;
-    unknown_c4e4b = 0;
-    unknown_c4e6 = 20;
-    coopPrevLevel = 1;
-    coopDifficulty = 2;
-    unknown_c4e1 = 0;
-    unknown_c4e2 = 15;
     medals = 0;
     unlockedLevels = 0;
+    coopPrevLevel = 1;
+    unknown_c4e3a = 1;
+    coopDifficulty = 2;
     filmCanisters[0] = 0;
     filmCanisters[1] = 0;
+    unknown_c4e4 = 15;
+    unknown_c4e3b = 1;
     replayItems = 0;
+    unknown_c4e4a = 1;
+    unknown_c4e4b = 0;
     cheats = 0;
     activeCheats = 0;
     unknown_bf65 = 0;
     coopMedals = 0;
     coopUnlockedLevels = 0;
-    unknown_c4e5 = 0;
     coopCheats = 0;
+    unknown_c4e5 = 0;
+    unknown_c4e6 = 20;
+    unknown_c4e1 = 0;
+    unknown_c4e2 = 15;
 
     for (int i = 0; i < 16; ++i) {
         for (int j = 16; j >= 0; --j) favorites[i][j] = 0;
     }
     strncpy(onlineName, defaultProfileName, 17);
 
-    for (unsigned short i = 0; i < 22; ++i) {
-        levelData[i].level = 0;
-        levelData[i].mission = 0;
-        levelData[i].finished = 0;
-        levelData[i].health = 0.0f;
-    }
+    for (int i = 0; i < 22; ++i) ClearLevel(levelData[i]);
 }
 #endif

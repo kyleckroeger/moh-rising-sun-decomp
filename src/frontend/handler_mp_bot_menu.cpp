@@ -36,21 +36,25 @@ static inline BotOptions *Options() { return (BotOptions *)g_GameSettings.profil
 static inline BotPlayer *Players() { return (BotPlayer *)Options(); }
 static inline BotEntry *Slots() { return (BotEntry *)g_GameSettings.profile->table_32140; }
 
+// One player of the block; name inferred.
+static inline BotPlayer &Player(int i) { return Players()[i]; }
+
 int HandlerMPBots::Init(const char *) {
+    int i;
     savedBots = Options()->bots;
     savedPlayers = Options()->players;
-    for (int i = 0; i < 4; ++i) {
+    for (i = 0; i < 4; ++i) {
         savedSkins[i].team = Players()[i].team;
         savedSkins[i].skin = Players()[i].skin;
     }
-    for (int i = 0; i < 8; ++i) {
+    for (i = 0; i < 8; ++i) {
         savedSlots[i].skin = Slots()[i].skin;
         savedSlots[i].human = Slots()[i].human;
     }
     HandlerMPGameOptions::mBalanceOnce = 1;
-    signed char mask = g_Shell.mpPlayerCount;
+    int mask = g_Shell.mpPlayerCount;
     int human = 0;
-    for (int i = 0; i < 8; ++i) {
+    for (i = 0; i < 8; ++i) {
         int pad;
         for (pad = 0; pad < 4; ++pad) {
             int bit = 1 << pad;
@@ -59,8 +63,8 @@ int HandlerMPBots::Init(const char *) {
                 sprintf(temp, "PlayerText%d", i);
                 SetScript(package, FEHashUpper(temp), "Show");
                 PlayerBoxes[i % 4][i / 4].bot = 0;
-                PlayerBoxes[i % 4][i / 4].skin = Players()[human].skin % 15 + 1;
-                PlayerBoxes[i % 4][i / 4].team = Players()[human].team;
+                PlayerBoxes[i % 4][i / 4].skin = Player(human).skin % 15 + 1;
+                PlayerBoxes[i % 4][i / 4].team = Player(human).team;
                 mask &= ~bit;
                 ++human;
                 break;
@@ -76,7 +80,7 @@ int HandlerMPBots::Init(const char *) {
                 PlayerBoxes[i % 4][i / 4].skin = 16;
             else
                 PlayerBoxes[i % 4][i / 4].skin = Slots()[i].skin % 15 + 1;
-            PlayerBoxes[i % 4][i / 4].team = (signed char)g_GameSettings.profile->table_32140[i].unknown_0 > 14;
+            PlayerBoxes[i % 4][i / 4].team = Slots()[i].skin > 14 ? 1 : 0;
         }
         if (PlayerBoxes[i % 4][i / 4].team) {
             if (i < human)
@@ -97,7 +101,7 @@ int HandlerMPBots::Init(const char *) {
         SetObjectListIndex(temp, PlayerBoxes[i % 4][i / 4].team + 1);
         PlayerBoxes[i % 4][i / 4].owner = 0;
     }
-    for (int i = 0; i < 4; ++i) {
+    for (i = 0; i < 4; ++i) {
         PlayerBoxes[i][2].owner = 0;
         PlayerBoxes[i][2].bot = 0;
         PlayerBoxes[i][2].skin = 0;

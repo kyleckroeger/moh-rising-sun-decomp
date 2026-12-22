@@ -15,6 +15,7 @@ public:
     enum ESpriteLoadType { LoadDefault = 0, LoadAlternate = 1 };
     enum EPolyPrimType { PolyUnknown = 0 };
     CSprite(const char *, ESpriteLoadType);
+    ~CSprite();
     void DrawPoly(_spritepolyvert *, int, EPolyPrimType);
     void Draw(float, float, CColor);
     char unknown00[8];

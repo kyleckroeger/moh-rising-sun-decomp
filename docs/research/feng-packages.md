@@ -142,6 +142,9 @@ Objdiff 3.8.3 results for the complete compared functions, weighted by original
 function size within each group. The byte-difference totals are a separate native
 byte comparison and include size changes; similarity is not an equivalence test.
 
+Many of these fragments now link exactly after the [frontend follow-up](frontend-partials.md);
+the table keeps the original measurements.
+
 | Source fragment | Functions | Original bytes | Similarity | Differing bytes |
 | --- | ---: | ---: | ---: | ---: |
 | `fe_wide_length` | 1 | 52 | 76.85% | 22 |

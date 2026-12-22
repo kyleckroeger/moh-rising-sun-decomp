@@ -49,7 +49,12 @@ struct SMPSetup {
         unsigned int flags;        // +0x58, SCoreGameSettings::field_32074.
         struct {
             unsigned int friendlyFire : 1;
-            unsigned int unknown : 6;
+            unsigned int unknown : 1;
+            unsigned int splitQuad : 1;     // Cooperative menu's split choice 2.
+            unsigned int splitVertical : 1; // Cooperative menu's split choice 1.
+            unsigned int unknown_4 : 1;
+            unsigned int shareHealth : 1;
+            unsigned int shareAmmo : 1;
             signed int teams : 1;
         };
     };
