@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 
 from code_map import bounds, build_code_map, validate_code_map
+from libgcc_gpr import shared_gpr_entries
 
 ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT = Path("progress/GR8E69.snapshot.json")
@@ -117,6 +118,8 @@ def export(snapshot, root):
     totals = {key: 0 for key in CATEGORIES}
     function_count = 0
     for manifest in manifests:
+        # Interior register entry points share their owners' byte ranges.
+        shared_gpr_entries(manifest)
         unit = by_id[manifest["id"]]
         functions = manifest["functions"]
         size = sum(f["size"] for f in functions)

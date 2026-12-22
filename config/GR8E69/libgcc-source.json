@@ -30,6 +30,18 @@
       "url": "https://raw.githubusercontent.com/gcc-mirror/gcc/releases/gcc-2.95.2/gcc/defaults.h",
       "sha256": "80a6d3ddc1d981789b99116a3316f807cb2e098bc0a8a4dc28cdc077148dd460",
       "modified": false
+    },
+    {
+      "path": "src/libgcc/eabi-gpr.S",
+      "url": "https://raw.githubusercontent.com/gcc-mirror/gcc/releases/gcc-2.95.2/gcc/config/rs6000/eabi.asm",
+      "sha256": "a0e1219cd8fb24c08f71aa558f36c4fbf5bf748b47c994f92175dabc32086eac",
+      "modified": true
+    },
+    {
+      "path": "src/libgcc/ppc-asm.h",
+      "url": "https://raw.githubusercontent.com/gcc-mirror/gcc/releases/gcc-2.95.2/gcc/ginclude/ppc-asm.h",
+      "sha256": "bc19bff8fdbbcb4f734382815451f31ccce620a484b64365a01de7fbc10d5aa5",
+      "modified": true
     }
   ],
   "target_configuration": "src/libgcc/tconfig.h"

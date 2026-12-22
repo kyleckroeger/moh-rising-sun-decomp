@@ -2111,13 +2111,15 @@
       "src/geometry/world_volume_head.cpp": "31516a14b19f32aa0282e5c3eb86f780ee2a70387ab2c5e0eb4a3709775c6623",
       "src/geometry/world_volume_tests.cpp": "ce7ec03a9ec3d3e2dc3416c086fc765ebd0b68bbc9eb28a31ff1009127451567",
       "src/libgcc/COPYING": "dcc100d4161cc0b7177545ab6e47216f84857cda3843847c792a25289852dcaa",
-      "src/libgcc/NOTICE": "716534e14c0b03a99df81151630430eb7611a3be6c7aef72d163d7755b25e328",
+      "src/libgcc/NOTICE": "fc56c156e338e1fc82cb205d6e1b42d46371f695275f10562bc7eb9fcbd3bbf3",
       "src/libgcc/defaults.h": "80a6d3ddc1d981789b99116a3316f807cb2e098bc0a8a4dc28cdc077148dd460",
+      "src/libgcc/eabi-gpr.S": "2d4e54f1fc9268b156515cd09d16ff8b9518e338575936bf1ed1a6ddc9899f16",
       "src/libgcc/gbl-ctors.h": "9b027b97e9fc558d0d965f16d9c293c5d24be49b78d124f4c807732545d2c277",
       "src/libgcc/libgcc2.c": "e502d2d9b8999578d713eea14fbf874a2d837ca737f04ffe1d409de09bf74e96",
       "src/libgcc/longlong.h": "1cae2b5f423f80cac204ca82c96e2e1950066d63bc9d505f27cb40fdc96fae42",
       "src/libgcc/machmode.def": "1cb3699a3e86c80ebd2b8698bbd0d098cb339369bbf3a7026282e71ca3a3009a",
       "src/libgcc/machmode.h": "23e978f62f9b1376677035581c3a1ae3aea5cdca88aff96934b4aa45a6e2e14b",
+      "src/libgcc/ppc-asm.h": "b8b296acbda115437fb3e1ac733c824f1a07aec9769c4dea16dd4e63b552f9f4",
       "src/libgcc/tconfig.h": "cb653912c0d78e81398d7ea015acd2622696a9b5022e710bcc0a4142e2088da3",
       "src/lighting/AnimLight.cpp": "8def4baf13e6bce46675282a6c6d99ee4f65fa180f3320cb09dc50e73aa137cf",
       "src/lighting/AnimLightManager.cpp": "b5e16de4ecc01b967c32130bdfee0420080515adeb488c8e066970aac64c9e16",
@@ -7340,12 +7342,13 @@
       "config/GR8E69/legacy_field_lookup.json": "391319d50fbbcd707b701aea8fb2af4d7708b48b8a772762ae2fb8fa28c42100",
       "config/GR8E69/lfunc.json": "e68ccf18bd5ced2bbb611c4baee777b6a9f72bf51067afaafdc9e71280dacf1c",
       "config/GR8E69/lgc.json": "89c726cb4f457a7dca3299e3716efbb7bca90bd8ce1a8e5bc555e45f1cca9a00",
-      "config/GR8E69/libgcc-source.json": "f91c4c97c8ce1ece70c4e36433e4bd18be55524e88610edd3376b57d8f6ec1d5",
+      "config/GR8E69/libgcc-source.json": "cf264bb62b0536c811959613523881a3f921352e9aa2b79539111c0df8261474",
       "config/GR8E69/libgcc_ashldi3.json": "124d57dba56be47002168c062d2d3a6a55d288560963c4a153421d34b2249142",
       "config/GR8E69/libgcc_ashrdi3.json": "946367819c298cff47906cc74b2548410f22d95092354b9ff0f4b434dedffb26",
       "config/GR8E69/libgcc_divdi3.json": "0c63e1cc731b0c316ed0909833a76e8e541f671dab8e464326b2c45c045b8e77",
       "config/GR8E69/libgcc_eh.json": "5a618fbe748e305e531030c2a3792229286327af24f0da741e7d234df7cd5ebf",
       "config/GR8E69/libgcc_floatdisf.json": "bd435a4ed298b581ec692a372198295589fb94d0287edce30db5f1379704bfff",
+      "config/GR8E69/libgcc_gpr.json": "da5fef2e41a72a5de20158072c595ed25ec2b361ae08d19f3c918f9c601459ec",
       "config/GR8E69/libgcc_lshrdi3.json": "b00b2cc4e33f5a1ea51cf19e268f11c21739f802782d30ca52820a07ea365c29",
       "config/GR8E69/libgcc_main.json": "dc32d443f514a3afcd16ee2b6f7513d8aac52e602b92c3ebb96cae45a232e2fc",
       "config/GR8E69/libgcc_moddi3.json": "e0e10bd4d216bc9e6decc62529f87b2299dd1d5d2d7e38fa85d028c85cd5c0fc",
@@ -7906,7 +7909,7 @@
       "config/GR8E69/popup_message_dtor.json": "ad615c2d02ccd9d8fdee2dcbab40f5598d04222fc26509841431b89f6c5c011b",
       "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
       "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
-      "config/GR8E69/project.json": "7b21ffeefcc671862208822d65ab040f0a2c529981c7ddd1ba55fa9aa4954d0e",
+      "config/GR8E69/project.json": "9832ed98947a0fa0b5f9fc9ed158730e3227f944b15a41035a9245c0306be751",
       "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
       "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
       "config/GR8E69/projectile_collision_id.json": "f5218fa896d09cc78c143f20c86bf74f21af1c0b47093737d74acd284b8c5bf5",
@@ -9568,12 +9571,13 @@
       "tools/code_map.py": "1bb7545aef44792f54bfe21539f3e1ca2a61f14c57b8ddb81c342cf44a525901",
       "tools/comparisons.py": "400ce797ee837ca14e01e3b9f8cb02db4891725fe46b455cc369f6f5f088e6cd",
       "tools/compilers.json": "a7d66ea0a76c35649ab1313e5c6d8257cbee1f2790e230fafbbfb47fd6fa0367",
-      "tools/dependencies.py": "88aacbfc314a897debda7ce707bb3e447d4deb83f26b00d11558f0e04fd2528e",
+      "tools/dependencies.py": "10bada4de0857c08b15263b496e49db7a27d3045dc79f2b9f845fbf1a28d7b07",
       "tools/formats.py": "3124d742d0518c913dfc575602bba63befbd9e0e78220e5a85059cda277f8f81",
       "tools/import_disc.py": "c4adacc1b86bf05f5fed84a3101c04a6815c5cba449883a9b555114b140b541c",
+      "tools/libgcc_gpr.py": "7357a071b239c7af73deabb8b87e4e8218d2911c7d9e3a27560acc8cc5be7153",
       "tools/matching_lab.py": "e5a42d84b3610c04d1911a1cd927e6c550084e23e3afdffdcba0bf97457c6d6d",
-      "tools/progress_report.py": "87b123d0c84f6d5f224884c09f35cca2a5e3cc5b3d62702bc9661ce4e861a198",
-      "tools/project_build.py": "35989bcf38b653d691dc3e5a5b0bb6782c8c6d1e5a5fd24ff3832be3efe418d0",
+      "tools/progress_report.py": "1c1952cb47ce92e76562168fda46ed3b4de34615d39083ca5cd1299a5a88da9c",
+      "tools/project_build.py": "dd327de9772131bc8d7f538f7738c4be050980e97b75c4ed0d2b905b1230ee93",
       "tools/reconstruct.py": "ae713fceeb3eef9f113af483ad5e3d5d6f1123fc424d0595099247e3e07a4cf2",
       "tools/sdk_build.py": "2ad6a71daaf9637dfad34e701e731c726fac45bc9fc10d784e90d47b2ec3ef75",
       "tools/setup.py": "18c3852095003a94fdd8c9b154e933fee8c62cb444751900775b4bd4709347f9",
@@ -21122,14 +21126,14 @@
   "dol_sha1": "6abed07aefb9be8cb2cd3c4e0fa53a1fde8db04d",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 2062984,
+    "matching_code_bytes": 2063136,
     "total_executable_code_bytes": 2492032,
-    "percent": 82.78320663619087,
+    "percent": 82.78930607632647,
     "categories": {
       "reconstructed_game": 1631764,
-      "restored_library": 431220
+      "restored_library": 431372
     },
-    "matching_functions": 9380
+    "matching_functions": 9382
   },
   "input_sha256": {
     "config/GR8E69/AICallbackStackSwitch.json": "18a48f20613c08ab0dd85bb0251179f36a4aa1270df4b6b44d19d90ece7d9831",
@@ -23264,12 +23268,13 @@
     "config/GR8E69/legacy_field_lookup.json": "391319d50fbbcd707b701aea8fb2af4d7708b48b8a772762ae2fb8fa28c42100",
     "config/GR8E69/lfunc.json": "e68ccf18bd5ced2bbb611c4baee777b6a9f72bf51067afaafdc9e71280dacf1c",
     "config/GR8E69/lgc.json": "89c726cb4f457a7dca3299e3716efbb7bca90bd8ce1a8e5bc555e45f1cca9a00",
-    "config/GR8E69/libgcc-source.json": "f91c4c97c8ce1ece70c4e36433e4bd18be55524e88610edd3376b57d8f6ec1d5",
+    "config/GR8E69/libgcc-source.json": "cf264bb62b0536c811959613523881a3f921352e9aa2b79539111c0df8261474",
     "config/GR8E69/libgcc_ashldi3.json": "124d57dba56be47002168c062d2d3a6a55d288560963c4a153421d34b2249142",
     "config/GR8E69/libgcc_ashrdi3.json": "946367819c298cff47906cc74b2548410f22d95092354b9ff0f4b434dedffb26",
     "config/GR8E69/libgcc_divdi3.json": "0c63e1cc731b0c316ed0909833a76e8e541f671dab8e464326b2c45c045b8e77",
     "config/GR8E69/libgcc_eh.json": "5a618fbe748e305e531030c2a3792229286327af24f0da741e7d234df7cd5ebf",
     "config/GR8E69/libgcc_floatdisf.json": "bd435a4ed298b581ec692a372198295589fb94d0287edce30db5f1379704bfff",
+    "config/GR8E69/libgcc_gpr.json": "da5fef2e41a72a5de20158072c595ed25ec2b361ae08d19f3c918f9c601459ec",
     "config/GR8E69/libgcc_lshrdi3.json": "b00b2cc4e33f5a1ea51cf19e268f11c21739f802782d30ca52820a07ea365c29",
     "config/GR8E69/libgcc_main.json": "dc32d443f514a3afcd16ee2b6f7513d8aac52e602b92c3ebb96cae45a232e2fc",
     "config/GR8E69/libgcc_moddi3.json": "e0e10bd4d216bc9e6decc62529f87b2299dd1d5d2d7e38fa85d028c85cd5c0fc",
@@ -23830,7 +23835,7 @@
     "config/GR8E69/popup_message_dtor.json": "ad615c2d02ccd9d8fdee2dcbab40f5598d04222fc26509841431b89f6c5c011b",
     "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
     "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
-    "config/GR8E69/project.json": "7b21ffeefcc671862208822d65ab040f0a2c529981c7ddd1ba55fa9aa4954d0e",
+    "config/GR8E69/project.json": "9832ed98947a0fa0b5f9fc9ed158730e3227f944b15a41035a9245c0306be751",
     "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
     "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
     "config/GR8E69/projectile_collision_id.json": "f5218fa896d09cc78c143f20c86bf74f21af1c0b47093737d74acd284b8c5bf5",
@@ -28405,13 +28410,15 @@
     "src/geometry/world_volume_head.cpp": "31516a14b19f32aa0282e5c3eb86f780ee2a70387ab2c5e0eb4a3709775c6623",
     "src/geometry/world_volume_tests.cpp": "ce7ec03a9ec3d3e2dc3416c086fc765ebd0b68bbc9eb28a31ff1009127451567",
     "src/libgcc/COPYING": "dcc100d4161cc0b7177545ab6e47216f84857cda3843847c792a25289852dcaa",
-    "src/libgcc/NOTICE": "716534e14c0b03a99df81151630430eb7611a3be6c7aef72d163d7755b25e328",
+    "src/libgcc/NOTICE": "fc56c156e338e1fc82cb205d6e1b42d46371f695275f10562bc7eb9fcbd3bbf3",
     "src/libgcc/defaults.h": "80a6d3ddc1d981789b99116a3316f807cb2e098bc0a8a4dc28cdc077148dd460",
+    "src/libgcc/eabi-gpr.S": "2d4e54f1fc9268b156515cd09d16ff8b9518e338575936bf1ed1a6ddc9899f16",
     "src/libgcc/gbl-ctors.h": "9b027b97e9fc558d0d965f16d9c293c5d24be49b78d124f4c807732545d2c277",
     "src/libgcc/libgcc2.c": "e502d2d9b8999578d713eea14fbf874a2d837ca737f04ffe1d409de09bf74e96",
     "src/libgcc/longlong.h": "1cae2b5f423f80cac204ca82c96e2e1950066d63bc9d505f27cb40fdc96fae42",
     "src/libgcc/machmode.def": "1cb3699a3e86c80ebd2b8698bbd0d098cb339369bbf3a7026282e71ca3a3009a",
     "src/libgcc/machmode.h": "23e978f62f9b1376677035581c3a1ae3aea5cdca88aff96934b4aa45a6e2e14b",
+    "src/libgcc/ppc-asm.h": "b8b296acbda115437fb3e1ac733c824f1a07aec9769c4dea16dd4e63b552f9f4",
     "src/libgcc/tconfig.h": "cb653912c0d78e81398d7ea015acd2622696a9b5022e710bcc0a4142e2088da3",
     "src/lighting/AnimLight.cpp": "8def4baf13e6bce46675282a6c6d99ee4f65fa180f3320cb09dc50e73aa137cf",
     "src/lighting/AnimLightManager.cpp": "b5e16de4ecc01b967c32130bdfee0420080515adeb488c8e066970aac64c9e16",
@@ -30696,12 +30703,13 @@
     "tools/code_map.py": "1bb7545aef44792f54bfe21539f3e1ca2a61f14c57b8ddb81c342cf44a525901",
     "tools/comparisons.py": "400ce797ee837ca14e01e3b9f8cb02db4891725fe46b455cc369f6f5f088e6cd",
     "tools/compilers.json": "a7d66ea0a76c35649ab1313e5c6d8257cbee1f2790e230fafbbfb47fd6fa0367",
-    "tools/dependencies.py": "88aacbfc314a897debda7ce707bb3e447d4deb83f26b00d11558f0e04fd2528e",
+    "tools/dependencies.py": "10bada4de0857c08b15263b496e49db7a27d3045dc79f2b9f845fbf1a28d7b07",
     "tools/formats.py": "3124d742d0518c913dfc575602bba63befbd9e0e78220e5a85059cda277f8f81",
     "tools/import_disc.py": "c4adacc1b86bf05f5fed84a3101c04a6815c5cba449883a9b555114b140b541c",
+    "tools/libgcc_gpr.py": "7357a071b239c7af73deabb8b87e4e8218d2911c7d9e3a27560acc8cc5be7153",
     "tools/matching_lab.py": "e5a42d84b3610c04d1911a1cd927e6c550084e23e3afdffdcba0bf97457c6d6d",
-    "tools/progress_report.py": "87b123d0c84f6d5f224884c09f35cca2a5e3cc5b3d62702bc9661ce4e861a198",
-    "tools/project_build.py": "35989bcf38b653d691dc3e5a5b0bb6782c8c6d1e5a5fd24ff3832be3efe418d0",
+    "tools/progress_report.py": "1c1952cb47ce92e76562168fda46ed3b4de34615d39083ca5cd1299a5a88da9c",
+    "tools/project_build.py": "dd327de9772131bc8d7f538f7738c4be050980e97b75c4ed0d2b905b1230ee93",
     "tools/reconstruct.py": "ae713fceeb3eef9f113af483ad5e3d5d6f1123fc424d0595099247e3e07a4cf2",
     "tools/sdk_build.py": "2ad6a71daaf9637dfad34e701e731c726fac45bc9fc10d784e90d47b2ec3ef75",
     "tools/setup.py": "18c3852095003a94fdd8c9b154e933fee8c62cb444751900775b4bd4709347f9",
@@ -78697,8 +78705,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "0800c3ebff6859e746beedd80cbdf79167fcdbfc7e34f6eee0ff0418404a273f",
-      "linked_sha256": "d31a7d17775f3285a88ede2967d0b80ee6969ecdd1650c3f9001eeb6edab3ce7"
+      "object_sha256": "5feb784b7e5ad8cbdd71509502ba2b3435b992d6a5153169705c95cbd87698eb",
+      "linked_sha256": "90098f761815e73c97280b8bb3e14b3b17cf5ac1ad27a37588a5d2972fa8db3e"
     },
     {
       "id": "handler_difficulty",
@@ -85689,8 +85697,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "e39997e1536e5c2297a632a56827bafa8ad57bfa0a50d6790de2f7e1549fa752",
-      "linked_sha256": "fc273fdc826ba131db5b24d6973c91b1414d8cb7d9d7b461582903042790251e"
+      "object_sha256": "2cbbb9ff6629265c32328d5232b7a12b9a3a465f21d9c9e890a38fbcef438503",
+      "linked_sha256": "cdabcf2ae2c3e137a2ca12ecfbd1a6d95a2a84a6b9a658d3b4bfef524de896d4"
     },
     {
       "id": "stl_80290350",
@@ -85707,8 +85715,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "d7b928afd1afa3ce8d71bb2e46190ff760ada6bd848c80468af4064a1d3e7d5d",
-      "linked_sha256": "0e1024cbb81bcd819d79faefce75c24e05431e2b1545075faf6e29bae8e0688c"
+      "object_sha256": "ad4746c4068ae0478ddf7be5cef49556870c8bf10df084b3987ddde39bd04f71",
+      "linked_sha256": "3d758cfe24f10de5c9b05d0731902ea64b7e56954d0945fbfaf2aaf5478e4876"
     },
     {
       "id": "stl_802908b8",
@@ -85725,8 +85733,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "c078d21368dc9cfc99ba560bc8b3d6648246e9bd472f5ad876ae91c7b7741606",
-      "linked_sha256": "6aa1e469aeb831e993615157db1f8f2de06c28ddfa03a4c8e8db3b1b10193747"
+      "object_sha256": "8f9020b32aef1a15dfae99e20b5d0d15bc2b20baed3bbc151368819c45738093",
+      "linked_sha256": "65894e5efd724ea830490bec86ada7175f531737aa9e0e58a573965ff75dfbc3"
     },
     {
       "id": "ai_OperationBase",
@@ -101600,8 +101608,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "e58b68069b4142de003b40363f1244e68cb72840e60a537a14a4781f7a605858",
-      "linked_sha256": "1d262a365616ff3a04f0372c1ecd98c1a762cf74579b50c812b2c4c2915bec12"
+      "object_sha256": "50d8d10fd6ca60b9674ccf7e06cc3a45c864f379ddcdcb15dfc5353d2b4e3b72",
+      "linked_sha256": "621a3383235f8a0e7a6b89b1a645625353e322a82f244155c66271794d074710"
     },
     {
       "id": "cdb_triangle_sphere",
@@ -106903,6 +106911,22 @@
       "discarded_functions": [],
       "object_sha256": "0cc0d25fc9294d1efb348112b0fdc8f70cf83a9dc463e650d1ed57010076c976",
       "linked_sha256": "f2b81570da2a69c7975318cf81165a1e046ca5609b84dbda7c946632d618f128"
+    },
+    {
+      "id": "libgcc_gpr",
+      "category": "restored_library",
+      "functions": 2,
+      "code_bytes": 152,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G8"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "12312bf459c28d081202dcd283e1cf6e4e097dad9d1129ac066c81cb57031528",
+      "linked_sha256": "909d47e1f28a013592b21755f9b3927f5b2e184e5122f711918671a6f180d715"
     }
   ],
   "code_map": {
@@ -112101,214 +112125,6 @@
         "marker_interval": [
           "0x80267080",
           "0x802691b0"
-        ]
-      },
-      {
-        "name": "Shared entry points/_savegpr_14 @ 8026d1a8",
-        "ranges": [
-          {
-            "address": "0x8026d1a8",
-            "size": 76,
-            "kind": "overlap",
-            "name": "Shared code: _savegpr_14 \u2026 _savegpr_31",
-            "evidence": "overlapping-function-symbols",
-            "symbols": [
-              {
-                "name": "_savegpr_14",
-                "address": "0x8026d1a8",
-                "size": 76
-              },
-              {
-                "name": "_savegpr_15",
-                "address": "0x8026d1ac",
-                "size": 72
-              },
-              {
-                "name": "_savegpr_16",
-                "address": "0x8026d1b0",
-                "size": 68
-              },
-              {
-                "name": "_savegpr_17",
-                "address": "0x8026d1b4",
-                "size": 64
-              },
-              {
-                "name": "_savegpr_18",
-                "address": "0x8026d1b8",
-                "size": 60
-              },
-              {
-                "name": "_savegpr_19",
-                "address": "0x8026d1bc",
-                "size": 56
-              },
-              {
-                "name": "_savegpr_20",
-                "address": "0x8026d1c0",
-                "size": 52
-              },
-              {
-                "name": "_savegpr_21",
-                "address": "0x8026d1c4",
-                "size": 48
-              },
-              {
-                "name": "_savegpr_22",
-                "address": "0x8026d1c8",
-                "size": 44
-              },
-              {
-                "name": "_savegpr_23",
-                "address": "0x8026d1cc",
-                "size": 40
-              },
-              {
-                "name": "_savegpr_24",
-                "address": "0x8026d1d0",
-                "size": 36
-              },
-              {
-                "name": "_savegpr_25",
-                "address": "0x8026d1d4",
-                "size": 32
-              },
-              {
-                "name": "_savegpr_26",
-                "address": "0x8026d1d8",
-                "size": 28
-              },
-              {
-                "name": "_savegpr_27",
-                "address": "0x8026d1dc",
-                "size": 24
-              },
-              {
-                "name": "_savegpr_28",
-                "address": "0x8026d1e0",
-                "size": 20
-              },
-              {
-                "name": "_savegpr_29",
-                "address": "0x8026d1e4",
-                "size": 16
-              },
-              {
-                "name": "_savegpr_30",
-                "address": "0x8026d1e8",
-                "size": 12
-              },
-              {
-                "name": "_savegpr_31",
-                "address": "0x8026d1ec",
-                "size": 8
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "name": "Shared entry points/_restgpr_14 @ 8026d1f4",
-        "ranges": [
-          {
-            "address": "0x8026d1f4",
-            "size": 76,
-            "kind": "overlap",
-            "name": "Shared code: _restgpr_14 \u2026 _restgpr_31",
-            "evidence": "overlapping-function-symbols",
-            "symbols": [
-              {
-                "name": "_restgpr_14",
-                "address": "0x8026d1f4",
-                "size": 76
-              },
-              {
-                "name": "_restgpr_15",
-                "address": "0x8026d1f8",
-                "size": 72
-              },
-              {
-                "name": "_restgpr_16",
-                "address": "0x8026d1fc",
-                "size": 68
-              },
-              {
-                "name": "_restgpr_17",
-                "address": "0x8026d200",
-                "size": 64
-              },
-              {
-                "name": "_restgpr_18",
-                "address": "0x8026d204",
-                "size": 60
-              },
-              {
-                "name": "_restgpr_19",
-                "address": "0x8026d208",
-                "size": 56
-              },
-              {
-                "name": "_restgpr_20",
-                "address": "0x8026d20c",
-                "size": 52
-              },
-              {
-                "name": "_restgpr_21",
-                "address": "0x8026d210",
-                "size": 48
-              },
-              {
-                "name": "_restgpr_22",
-                "address": "0x8026d214",
-                "size": 44
-              },
-              {
-                "name": "_restgpr_23",
-                "address": "0x8026d218",
-                "size": 40
-              },
-              {
-                "name": "_restgpr_24",
-                "address": "0x8026d21c",
-                "size": 36
-              },
-              {
-                "name": "_restgpr_25",
-                "address": "0x8026d220",
-                "size": 32
-              },
-              {
-                "name": "_restgpr_26",
-                "address": "0x8026d224",
-                "size": 28
-              },
-              {
-                "name": "_restgpr_27",
-                "address": "0x8026d228",
-                "size": 24
-              },
-              {
-                "name": "_restgpr_28",
-                "address": "0x8026d22c",
-                "size": 20
-              },
-              {
-                "name": "_restgpr_29",
-                "address": "0x8026d230",
-                "size": 16
-              },
-              {
-                "name": "_restgpr_30",
-                "address": "0x8026d234",
-                "size": 12
-              },
-              {
-                "name": "_restgpr_31",
-                "address": "0x8026d238",
-                "size": 8
-              }
-            ]
-          }
         ]
       },
       {

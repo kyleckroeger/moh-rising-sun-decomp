@@ -3944,7 +3944,8 @@
     "DBExceptionDestination.json",
     "ea_refsize.json",
     "OSInitHardware.json",
-    "ai_BotFindPickups.json"
+    "ai_BotFindPickups.json",
+    "libgcc_gpr.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

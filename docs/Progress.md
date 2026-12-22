@@ -101,6 +101,13 @@ categories. Accepted units may be fragments of an original translation unit.
 Their categories describe accepted ranges, so 100% within an accepted category
 does not mean all game code or all library code is done.
 
+The [GCC register helpers](Libgcc.md#shared-eabi-register-routines) have two
+nonoverlapping owners. Each owner has 17 additional entry labels for the
+same instructions. The `gpr_entries` list is restricted to those precise
+suffixes. The object, link and dependency checks include all of them.
+Only the two owners in `functions` enter the progress totals. Partial
+acceptance of an overlap group is rejected.
+
 Several fragments of one original ProDG file can emit the same literal pool.
 For example, the [sound initializers](Sound.md#event-pools-and-gunshots) all
 use one allocator label. The owner declares its complete `.rodata` section.

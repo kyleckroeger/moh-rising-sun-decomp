@@ -9,6 +9,7 @@ from pathlib import Path
 
 from audit import load_target
 from formats import Elf32, verify_load_image
+from libgcc_gpr import shared_gpr_entries
 from tool_runner import run, sha256
 from setup import ROOT, setup
 from setup_compiler import setup_compiler
@@ -237,7 +238,7 @@ def validate_units(original, units):
         text = code_section(unit)
         start, end = int(text["address"], 16), int(text["address"], 16) + text["size"]
         functions = manifest_functions(unit)
-        if functions != [f for f in original_functions if start <= f[1] < end]:
+        if sorted(functions + shared_gpr_entries(unit)) != [f for f in original_functions if start <= f[1] < end]:
             raise ValueError(f"Original function coverage differs: {unit['id']}")
         cursor = start
         for _, address, size, _ in sorted(functions, key=lambda f: f[1]):
@@ -294,6 +295,17 @@ def validate_object(obj, unit):
     symbols = list(obj.symbols())
     functions = [s for s in symbols if s["type"] == 2 and s["section"]]
     expected = {f["name"] for f in unit["functions"]} | set(unit["discarded_functions"])
+    entries = shared_gpr_entries(unit)
+    if entries:
+        records = sorted(manifest_functions(unit) + entries)
+        address = int(unit["sections"][0]["address"], 16)
+        expected_records = [(n, a - address, z, b) for n, a, z, b in records]
+        if (function_records(obj) != expected_records or
+                any(obj.sections[f["section"]]["name"] != ".text" for f in functions)):
+            raise ValueError("Unexpected GCC register entry symbols")
+        # Only the two outer functions own bytes. Every interior definition
+        # has already been checked against its original suffix above.
+        functions = [f for f in functions if f["name"] in expected]
     names = comparator_names(unit, [s["name"] for s in functions])
     if len(functions) != len(expected) or set(names) != expected:
         raise ValueError("Unexpected compiler function set")
@@ -386,7 +398,7 @@ def inspect_unit(original, linked, unit):
     records = function_records(linked)
     names = comparator_names(unit, [record[0] for record in records])
     actual = sorted((name, *rec[1:]) for name, rec in zip(names, records))
-    if actual != manifest_functions(unit):
+    if actual != sorted(manifest_functions(unit) + shared_gpr_entries(unit)):
         raise ValueError("Linked source functions differ from original")
     if any(s["type"] in (4, 9) and s["size"] for s in linked.sections):
         raise ValueError("Linked source still has relocations")
@@ -542,7 +554,8 @@ def compile_unit(unit, original, tools, compilers, work, *, comparison=False):
     elif family == "ProDG":
         execute("compile", wrapper, compiler / "ngccc.exe", "-v", *unit["compiler_flags"], *(["-DDECOMP_COMPARE"] if comparison else []),
                 *[f"-I{ROOT / path}" for path in unit["include_dirs"]],
-                "-S", source.name, "-o", "compiled.s")
+                *(["-x", "assembler-with-cpp", "-E"] if shared_gpr_entries(unit) else ["-S"]),
+                source.name, "-o", "compiled.s")
         assembler = next(p for p in compiler.iterdir() if p.name.lower() == "ngcas.exe")
         execute("assemble", wrapper, assembler, "compiled.s", "-o", "compiled.o")
     else:

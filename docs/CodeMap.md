@@ -51,10 +51,11 @@ inventory is stored in the public verification snapshot's `code_map` field.
   insufficient file evidence. Its boundaries are for navigation, not a proposed
   original translation unit. Do not assign ownership from a function's spelling
   alone or attach all global symbols to the final file record.
-- **`Shared entry points/…`** preserves the two overlapping `_savegpr_14`–`31` and
-  `_restgpr_14`–`31` symbol families. Each family occupies 76 distinct bytes. All 18
-  names, addresses and declared sizes remain in the snapshot, while the treemap
-  uses one union-sized function-range item per family to avoid double counting.
+- **`Shared entry points/…`** groups overlapping function symbols into
+  one range until the entire group is verified. The two original GCC
+  register groups now belong to the [restored EABI unit](Libgcc.md#shared-eabi-register-routines).
+  The unit manifest preserves all 36 symbols. Their two owners cover
+  76 bytes each.
 - **`Unidentified code or padding/…`** covers four gaps across `.init` and `.text`
   that have no sized function symbol. They remain executable-denominator bytes,
   not invented functions or automatically classified padding. Their address
@@ -66,11 +67,10 @@ prototype, class layout or claim of a complete original source-file boundary.
 
 ## Starting points
 
-Examples of remaining file groups include `player.cpp` (142 function ranges,
-62,976 bytes), `collision.cpp` (15 ranges, 11,832 bytes), `BotWeapon.cpp` (three
-ranges, 776 bytes) and `MathFun.cpp` (ten ranges, 1,268 bytes). These are candidates
-for investigation, not estimates of difficulty or promises of independent builds.
-The file attribution of their global functions is marked as inferred.
+For example, the inferred `player.cpp` and `collision.cpp` groups collect
+unfinished functions by address. Use the [verified snapshot](../progress/GR8E69.snapshot.json)
+to check which ranges remain. The grouping does not establish difficulty
+or guarantee that any one function can be built independently.
 
 Coordinate a unit or function in an issue before beginning. Treat the map as an
 index into the pinned executable and review the actual instructions and symbol
