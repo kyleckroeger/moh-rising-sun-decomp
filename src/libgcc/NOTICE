@@ -11,3 +11,9 @@ target configuration selecting 32-bit big-endian PowerPC, 64-bit long double,
 no libc dependencies and the upstream portable C arithmetic macros.
 Unselected runtime functions and inline assembly branches are not built or
 credited. See docs/Libgcc.md for the accepted profile and evidence.
+
+The complete integer register save and restore families in eabi-gpr.S
+come from gcc/config/rs6000/eabi.asm in the same release. The original
+copyright and runtime-linking exception are preserved. The assembler
+macros come from gcc/ginclude/ppc-asm.h. AI assistance was used to select
+these families, reproduce the native build and check each entry point.

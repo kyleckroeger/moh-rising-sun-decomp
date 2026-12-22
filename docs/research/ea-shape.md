@@ -8,12 +8,11 @@ descriptive field names cover only the observed operations.
 
 | Range, end exclusive | Functions | Code bytes | Status |
 | --- | ---: | ---: | --- |
-| `802064fc–80206744` | 4 | 584 | Linked |
-| `80206744–802069a8` | 1 | 612 | Comparison |
+| `802064fc–802069a8` | 5 | 1,196 | Linked |
 | `802069a8–8020701c` | 15 | 1,652 | Linked |
 
-The linked units reconstruct 2,236 code bytes using existing ProDG 3.8.1
-profiles. The `creates.cpp` fragments use the profile with strength
+The linked units reconstruct 2,848 code bytes using existing ProDG 3.8.1
+profiles. The `creates.cpp` unit uses the profile with strength
 reduction disabled. `SHAPE_name` is grouped with `shpsubs.cpp` based on its
 position between the size and type helpers. This part of the original
 source boundary remains inferred.
@@ -26,27 +25,27 @@ level to a 32-byte boundary. The swizzled size helpers count whole tiles.
 Indexed images can carry a palette, followed by optional chunks with
 types 111 and 105. Other helpers recognize hotspots and long names.
 
-The guarded `SHAPE_createat` body compares at its original size. One
-instruction differs by one byte. The compiler adds the initial image
-length to `r31` while the original uses the same pointer saved to `r29`.
-Both versions then advance `r31` to build subsequent chunks. The original
-implementation remains in the linked build. The manifest resolves both
-file-local helpers to their exact addresses in `ea_creates`.
+[`SHAPE_createat`](../../src/ea/creates.cpp) keeps a reference to the
+first image header and uses a separate pointer for the current chunk.
+This reproduces the original use of the saved image address in `r29`
+when computing the end of the pixel data in `r31`. The reference is an
+inferred source choice. All five functions in the unit now match together,
+including the private size and palette helpers.
 
 [Isolated PowerPC tests](../../tests/test_ea_shape.py) cover image sizes,
-tile rounding, palette traversal, and construction of a four-chunk buffer
-with a sentinel after the expected extent. They use a synthetic allocation
-and stub the memory fill in the constructor test.
+tile rounding, palette traversal, the default 32-bit image, 15-bit palette
+storage and construction of a four-chunk buffer. They use synthetic
+allocations with sentinels and stub the memory fill operation.
 
 ## Packed image length
 
-The [guarded RefPack helper](../../src/ea/refsize.cpp) follows the
+The [linked RefPack helper](../../src/ea/refsize.cpp) follows the
 `sizerefpack` symbol at `0x8020caf4`, the `refsize.cpp` record at index
 2892 and the existing `SHAPE_size` call. Its profile comes from the
-adjacent `ea_filedev` unit. Both bodies occupy 204 bytes. The final
-subtraction and store at offsets `0xbc` and `0xc0` use r9 where GR8E69
-uses r0. This changes four bytes across two instructions and measures
-99.80% in objdiff. The comparison contributes no matching code bytes.
+adjacent `ea_filedev` unit. The same variable holds the trailing
+literal count and then the number of bytes consumed. That choice reproduces
+the subtraction and store through `r0`. All 204 bytes match, bringing the
+total for these shape and RefPack routines to 3,052 linked code bytes.
 
 The low bit of the first header byte controls the optional three-byte packed length.
 The helper returns the next three bytes as a big-endian decoded length.

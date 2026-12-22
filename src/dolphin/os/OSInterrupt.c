@@ -1,4 +1,4 @@
-/* C fragment; privileged entry points remain original context. */
+/* See OSInterruptState.c and OSInterruptVector.c for the privileged entry points. */
 #include <dolphin/os.h>
 #include "__os.h"
 #include <dolphin.h>

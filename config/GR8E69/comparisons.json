@@ -220,7 +220,6 @@
     "comparisons/script_sound_dispatch.json",
     "comparisons/ai_GraphLookup.json",
     "comparisons/ai_BotRespawn.json",
-    "comparisons/ai_BotFindPickups.json",
     "comparisons/ai_BotFieldOfView.json",
     "comparisons/ai_BotAim.json",
     "comparisons/trigger_proximity_update.json",
@@ -271,7 +270,6 @@
     "comparisons/ai_MechanicCollisionVisit.json",
     "comparisons/popup_message_ctor.json",
     "comparisons/popup_message_reset.json",
-    "comparisons/ea_shape_createat.json",
     "comparisons/animation_pool_alloc.json",
     "comparisons/player_destructor.json",
     "comparisons/player_constructor.json",
@@ -311,7 +309,6 @@
     "comparisons/meshparticle_clear.json",
     "comparisons/ai_BotInit.json",
     "comparisons/ai_BotCoverVisibility.json",
-    "comparisons/ea_refsize.json",
     "comparisons/FnPoseAnimEval.json",
     "comparisons/ai_AnimationRoot.json",
     "comparisons/ai_PlaybackEval.json",
@@ -403,6 +400,7 @@
     "comparisons/ea_madidct_steps.json",
     "comparisons/mallocinit.json",
     "comparisons/mc_generate_crc.json",
-    "comparisons/sndvd_dispatch.json"
+    "comparisons/sndvd_dispatch.json",
+    "comparisons/VMRestoreVectors.json"
   ]
 }

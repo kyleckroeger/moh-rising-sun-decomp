@@ -167,11 +167,8 @@ class BotDecisions(unittest.TestCase):
             r.wr(GUN + 0x308, 17)
             r.slot(VT, 168, lambda: r.wf(r.rr(4), 0, 0, 0))
             r.slot(VT + 512, 168, lambda: r.wf(r.rr(4), *r.rf(r.rr(3) + 16)))
-            items = [ITEM + i * 64 for i in range(4)]
-            for i, (kind, crc, amount, pos) in enumerate([
-                (1, 17, 1, (-1, 0, 0)), (1, 17, 25, (5, 1, 0)),
-                (2, 17, 0, (-2, 0, 0)), (3, 17, 0, (4, 4, 0)),
-            ]):
+            items = [ITEM + i * 64 for i in range(len(candidates))]
+            for i, (kind, crc, amount, pos) in enumerate(candidates):
                 obj = DATA + i * 64
                 r.wr(items[i], obj, amount, crc)
                 r.wr(items[i] + 36, kind)
@@ -189,6 +186,10 @@ class BotDecisions(unittest.TestCase):
             self.assertEqual(r.rf(TARGET), expected)
             return r.trace, memory(r, TARGET, 16)
 
+        candidates = [
+            (1, 17, 1, (-1, 0, 0)), (1, 17, 25, (5, 1, 0)),
+            (2, 17, 0, (-2, 0, 0)), (3, 17, 0, (4, 4, 0)),
+        ]
         for kind_name, tracked, expected in [
             # With an enemy, the direction score ties the larger health pickup's
             # adjusted-distance bonus. The first item wins on equal scores.
@@ -196,6 +197,17 @@ class BotDecisions(unittest.TestCase):
             ('Ammo', 0, (-2, 0, 0)), ('Ammo', ENEMY, (-2, 0, 0)), ('Weapon', ENEMY, (4, 4, 0)),
         ]:
             with self.subTest(kind=kind_name, tracked=tracked):
+                self.check('BotFindPickups', run)
+
+        # The last slot wins. Health and ammo must ignore the even closer
+        # 51st candidate. Weapon has no cap in GR8E69, so stop at 50.
+        tracked, expected = ENEMY, (-1, 0, 0)
+        for kind_name, kind in [('Health', 1), ('Ammo', 2), ('Weapon', 3)]:
+            candidates = [(kind, 17, 0, (20 + i, 0, 0)) for i in range(49)]
+            candidates.append((kind, 17, 0, expected))
+            if kind_name != 'Weapon':
+                candidates.append((kind, 17, 0, (-0.5, 0, 0)))
+            with self.subTest(kind=kind_name, candidates=len(candidates)):
                 self.check('BotFindPickups', run)
 
     def test_posture_query_updates_capsule(self):

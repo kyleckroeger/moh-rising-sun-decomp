@@ -10,6 +10,46 @@ For local compiler experiments on partials, see the
 [matching lab](MatchingLab.md). Its diagnostics are separate from the
 progress report.
 
+## Startup code
+
+The GR8E69 executable has 908 bytes in `.init`. The 36-byte
+[`__init_hardware` function](Dolphin.md#restored-sdk-assembly-functions)
+is the only sized function there. The preceding 872 bytes remain original
+context. Labels such as `__start` alone do not establish function extents.
+
+A standalone SDK startup fragment must provide native `.init` code.
+CodeWarrior emits executable, read-only input. SN combines its permissions
+with an empty writable executable section to reproduce the original
+writable `.init` output. The verifier rejects an anchor containing any
+allocated bytes. The linked section must match the original permissions,
+type, address range, function records and bytes. Both `.init` and `.text`
+count toward the same fixed code denominator and are excluded from
+initialized data totals.
+
+## Skin matrix assembly
+
+The two [skin matrix routines](Rendering.md#skin-matrix-generation-evidence)
+have global `STT_NOTYPE` labels with size zero. Each manifest preserves
+that record in `assembly_entry` and leaves `functions` empty. The 216 and
+684 bytes are complete native `.text` sections. Each fills the interval
+between two independently sized functions. The [boundary tests](../tests/test_executable_boundaries.py)
+check direct calls, the alternate return path and the relocated table.
+Only these two sections qualify, and they must be linked together in the image.
+The normal C and C++ matching rules still apply to every compiler-built unit.
+
+The [verifier](../tools/skin_assembly.py) pins both manifests and checks
+the original labels, the native labels and all relocations. ProDG 3.8.1
+`NgcAs` assembles the sources directly. The table references use HA/LO
+relocations. The call uses REL24 and the two local branches use REL14.
+The [second-layout check](../tests/test_skin_assembly.py) relinks the same
+objects with `ngcld` at the addresses from `MOH3RDC.ELF`. Only the DVD
+layout enters the complete-image comparison and progress totals.
+
+The snapshot includes these 900 bytes once in reconstructed game code and
+identifies the subset as `unsized_assembly_bytes`. The public report uses
+section items for the two units. The sized function count is unchanged.
+No additional bytes from the external table, startup or SN runtime qualify.
+
 ## Native SN destructor sections
 
 For an implicitly generated virtual destructor, ProDG can emit the entire
@@ -79,11 +119,19 @@ python3 tools/progress_report.py
 
 Both discs of the US revision 0 release contain [the same `MOH3RDVD.ELF`](initial-audit.md#disc-comparison).
 The report counts its 2,492,032 allocated executable bytes once, so every
-match applies to both discs. Only nonoverlapping, verified source-built
-function bytes earn credit. Restored library code and reconstructed game code are distinct
+match applies to both discs. Credit requires verified, nonoverlapping source
+for a complete function or one of the two [skin matrix sections](#skin-matrix-assembly).
+Restored library code and reconstructed game code are distinct
 categories. Accepted units may be fragments of an original translation unit.
 Their categories describe accepted ranges, so 100% within an accepted category
 does not mean all game code or all library code is done.
+
+The [GCC register helpers](Libgcc.md#shared-eabi-register-routines) have two
+nonoverlapping owners. Each owner has 17 additional entry labels for the
+same instructions. The `gpr_entries` list is restricted to those precise
+suffixes. The object, link and dependency checks include all of them.
+Only the two owners in `functions` enter the progress totals. Partial
+acceptance of an overlap group is rejected.
 
 Several fragments of one original ProDG file can emit the same literal pool.
 For example, the [sound initializers](Sound.md#event-pools-and-gunshots) all
@@ -114,8 +162,9 @@ function/unit/data counts are omitted rather than inferred from overlapping
 symbol entries, synthetic navigation groups or partial source boundaries.
 The report distinguishes three measures:
 
-- `matched_code`: complete byte-exact functions, including exact-unlinked source.
-- `complete_code`: source functions linked into the verified image.
+- `matched_code` counts complete byte-exact functions, including exact-unlinked
+  source, and the two verified assembly sections.
+- `complete_code` counts source ranges linked into the verified image.
 - `fuzzy_match_percent`: pinned objdiff similarity, weighted by **target function
   size**, plus 100% for exact source and 0% for unmeasured ranges. This is not an
   estimate of completed code or proof of semantic equivalence.
@@ -149,8 +198,14 @@ Gameplay and disc swapping remain untested.
    publishes selected metadata only. CI validates those receipts and exports
    the report; it does not run the proprietary compiler or possess originals.
 
-The initial implementation supports ProDG profiles, a contiguous original text
-range, complete named function coverage and **exact generated data**. Code size
+Both ProDG and CodeWarrior (`GC`) can build comparison units. Each reuses the
+compiler family, version, flags and include directories of its accepted profile.
+The only added compiler definition is `DECOMP_COMPARE`. Both use the SN linker.
+For a CodeWarrior example, see the [VM vector restore](research/library-restoration.md#exception-vectors-and-page-tables).
+The small-data externals and their bindings pass the same checks as linked units.
+
+Comparisons require a contiguous original `.text` range, complete named function
+coverage and **exact generated data**. Code size
 may differ, provided all retained code is accounted for. Unchanged linked context
 must retain its original addresses and bytes; a size change that moves that
 context fails until the source is split into an independently evidenced fragment.

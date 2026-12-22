@@ -91,7 +91,17 @@
       "path": "src/dolphin/os/OSReboot.c",
       "upstream_path": "src/tww/dolphin/os/OSReboot.c",
       "upstream_sha256": "feae9cfa95a2a8b82339c8864bb2ad99e1fb5c20b683c238f3e90375b0a12322",
-      "modified": true
+      "modified": true,
+      "additional_sources": [
+        {
+          "upstream_path": "extern/sdk/dolphin/os/OSReboot.c",
+          "upstream_sha256": "dd438780057ae710cf2f355c5b10a4a95e006bec9d6294c2507ee2b6156a0ab7",
+          "repository": "https://github.com/PrimeDecomp/prime",
+          "commit": "693fa74f9a9a7cdbb97f09a09d30853415e40927",
+          "assembly_definitions_sha256": "93b1b7a5e8e3628e78e18701e6c6d34c6283d48bd6401261768911cc4d98a32e",
+          "purpose": "Run handoff with GR8E69 local binding"
+        }
+      ]
     },
     {
       "path": "src/dolphin/os/OSResetSystem.c",

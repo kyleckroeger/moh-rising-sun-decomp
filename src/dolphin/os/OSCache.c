@@ -1,4 +1,4 @@
-/* C fragment: privileged cache operations remain original context. */
+/* The privileged cache operations are built in OSCacheOperations.c. */
 #include <dolphin.h>
 #include <dolphin/db.h>
 #include <dolphin/os.h>

@@ -7,8 +7,6 @@
 #include <dolphin/dvd.h>
 #include <dolphin/ai.h>
 
-// The handoff routine is a separate low-level function in OSReboot.c.
-extern void Run(u32);
 extern void __DVDPrepareResetAsync(DVDCBCallback);
 extern void* SaveStart;
 extern void* SaveEnd;
@@ -30,6 +28,18 @@ typedef struct _ApploaderHeader {
 
 static ApploaderHeader Header ATTRIBUTE_ALIGN(32);
 static volatile BOOL Prepared;
+
+// AI-assisted selection from PrimeDecomp/prime, extern/sdk/dolphin/os/OSReboot.c.
+// GR8E69 gives Run local binding. See docs/Dolphin.md and LICENSE.PrimeDecomp.
+static asm void Run(void *entrypoint) {
+  // clang-format off
+  nofralloc
+  sync
+  isync
+  mtlr r3
+  blr
+  // clang-format on
+}
 
 static void Callback(s32 result, struct DVDCommandBlock* block) { Prepared = TRUE; }
 
@@ -92,5 +102,5 @@ void __OSReboot(u32 resetCode, u32 bootDol) {
     ICInvalidateRange((void*)OS_BOOTROM_ADDR, numBytes);
     OSDisableInterrupts();
     ICFlashInvalidate();
-    Run(OS_BOOTROM_ADDR);
+    Run((void*)OS_BOOTROM_ADDR);
 }

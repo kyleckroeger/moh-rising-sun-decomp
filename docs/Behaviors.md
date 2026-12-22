@@ -305,29 +305,24 @@ field.
 | --- | ---: | --- |
 | `CGraph::GetValue` | 69 | Pair indexing and interpolation loop |
 | `Respawn` | 404 | Matrix temporaries, failed spawn branch and path fields |
-| `FindHealth` | 8 | Scoring loop base register and field displacements |
-| `FindAmmo` | 8 | Same scoring loop |
-| `FindWeapon` | 8 | Same scoring loop |
 | `IsObjectInBotFieldOfView` | 546 | Direction, height and obstruction checks |
 | `UpdateTargetting` | 206 | Timer branches and graph input calculation |
 
-Each pickup search now has its original entry and size. The incrementally
-accumulated dot product and pointer indexing match the original insertion
-and selection passes. In scoring, the generated code uses the candidate
-array as its base. GR8E69 uses an address 32 bytes earlier and correspondingly
-larger offsets. Objdiff reports 99.96795%, 99.96645% and 99.96622% for the
-three searches in table order.
+The [three pickup searches](../src/ai/BotFindPickups.cpp) match together
+under the standard ProDG 3.8.1 profile. `FindHealth` contributes 1,248
+code bytes, `FindAmmo` 1,192 and `FindWeapon` 1,184. The 56-byte constant
+pool and separate four-byte distance limit also match. The unit keeps the
+`BotState.cpp` reference from the comparison. The global symbols do not
+prove the original file boundary.
 
-A diagnostic compile of `FindHealth` with the same profile and intermediate
-dumps shows the loop optimizer combining the alignment and score accesses
-with one induction variable. The source pointer keeps the array at stack
-offset +40 as the base with field offsets +20 and +24. GR8E69 starts at
-+8 and uses +52 and +56. Replacing the pointer with `choices[i].score`
-in the scoring pass instead selects the score field itself as the base.
-Direct pointer arithmetic, loop forms, references and inline scoring
-helpers did not recover the original choice. The actual record addresses
-agree, so all three remain guarded comparisons while the original source
-form stays unresolved.
+The scoring loop counts candidates and advances a byte offset by
+`sizeof(PickupChoice)` each time. `CHOICE_AT` accesses one existing
+32-byte array element at that offset. This lets the compiler use the
+original stack base at +8, with alignment at +52 and score at +56.
+The array itself still begins at +40. The earlier pointer loop produced
+the same effective addresses but selected the array start as its base.
+The offset loop reproduces all 3,624 code bytes without changing the
+record layout. The original source spelling remains unknown.
 
 The health and ammo searches cap candidate insertion at 50. The weapon search has the
 same storage and lacks that check. The scoring pass assumes at least one
@@ -338,8 +333,10 @@ retrying a previously visible point, advancing the index on each obstruction.
 Run `python3 tools/comparisons.py` to reproduce the differences.
 `tests/test_bot_decisions.py` compares isolated PowerPC execution with stubbed
 callees for recovery, health, weapon curves, pickup selection and posture.
-It exercises the compiled entry of each search even when an earlier body
-changes its address. No in-game behavior is established by these checks.
+Pickup cases include a tied score, selection of the last valid record and
+a closer 51st item that health and ammo must ignore. The weapon fixture
+stops at 50 candidates. These tests compare each linked function against
+the original with external calls stubbed. They do not run the game.
 
 ## Empty mesh pass
 

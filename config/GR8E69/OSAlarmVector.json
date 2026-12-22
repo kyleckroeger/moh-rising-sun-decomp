@@ -1,0 +1,78 @@
+{
+  "compiler_family": "GC",
+  "compiler_version": "1.2.5n",
+  "compiler_flags": [
+    "-char",
+    "unsigned",
+    "-O4,p",
+    "-inline",
+    "auto",
+    "-sym",
+    "on",
+    "-nodefaults",
+    "-proc",
+    "gekko",
+    "-fp",
+    "hard",
+    "-Cpp_exceptions",
+    "off",
+    "-enum",
+    "int",
+    "-warn",
+    "pragmas",
+    "-requireprotos",
+    "-pragma",
+    "cats off",
+    "-D__GEKKO__",
+    "-DSDK_REVISION=1",
+    "-DRELEASE"
+  ],
+  "include_dirs": [
+    "include/dolphin-sdk",
+    "include/dolphin-sdk/libc"
+  ],
+  "id": "OSAlarmVector",
+  "source": "src/dolphin/os/OSAlarmVector.c",
+  "original_file": "OSAlarm.c",
+  "category": "restored_library",
+  "strip_unused": false,
+  "functions": [
+    {
+      "name": "DecrementerExceptionHandler",
+      "address": "0x8025413c",
+      "size": 80,
+      "binding": 0
+    }
+  ],
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8025413c",
+      "size": 80,
+      "type": 1
+    }
+  ],
+  "externals": {
+    "DecrementerExceptionCallback": "0x80253f0c",
+    "__init_hardware": "0x80035668",
+    "__start": "0x80035300"
+  },
+  "undefined_in_discarded_code": [
+    "__flush_cache",
+    "__copy_rom_section",
+    "__init_bss_section",
+    "__init_registers",
+    "__init_data"
+  ],
+  "discarded_functions": [],
+  "sda_externals": [],
+  "original_file_index": 4314,
+  "upstream": {
+    "repository": "https://github.com/doldecomp/dolsdk2004",
+    "commit": "2328b4164b1a98422a2255d83ce9a5a7548990cc",
+    "path": "src/os/OSAlarm.c"
+  },
+  "local_externals": [
+    "DecrementerExceptionCallback"
+  ]
+}

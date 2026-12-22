@@ -1,4 +1,4 @@
-/* C fragment: DecrementerExceptionHandler remains original context. */
+/* DecrementerExceptionHandler is built separately in OSAlarmVector.c. */
 #include "dolphin/base/PPCArch.h"
 #include "__os.h"
 

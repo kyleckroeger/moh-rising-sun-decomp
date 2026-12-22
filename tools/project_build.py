@@ -9,10 +9,14 @@ from pathlib import Path
 
 from audit import load_target
 from formats import Elf32, verify_load_image
+from libgcc_gpr import shared_gpr_entries
+from skin_assembly import (assembly_ranges, assembly_section, check_native,
+                           check_original, source_ranges)
 from tool_runner import run, sha256
 from setup import ROOT, setup
 from setup_compiler import setup_compiler
-from sdk_build import compile_sdk, sdk_link_script, resolve_external
+from sdk_build import (compile_sdk, sdk_link_script, resolve_external,
+                       validate_string_fragment, place_string_fragment)
 
 
 def allocated(elf):
@@ -106,6 +110,17 @@ def small_bss_guard(elf, section, unit):
             or not re.fullmatch(r'_\.tmp_\d+\.\d+', symbol['name'])):
         raise ValueError('Invalid standalone small-BSS guard symbol')
     return object_record(dict(symbol, size=4))
+
+
+def code_section(unit):
+    """Require one native code range. Startup code keeps its own section."""
+    code = [s for s in unit["sections"] if s["name"] in (".text", ".init")]
+    if len(code) != 1:
+        raise ValueError("Expected one source code section")
+    if code[0]["name"] == ".init" and (unit.get("compiler_family") != "GC"
+            or unit["category"] != "restored_library" or len(unit["sections"]) != 1):
+        raise ValueError("Expected a standalone SDK startup fragment")
+    return code[0]
 
 
 def target_section(section):
@@ -203,6 +218,8 @@ def validate_units(original, units):
                 raise ValueError("Original source-file record differs")
         if unit["category"] not in ("reconstructed_game", "restored_library"):
             raise ValueError("Unknown source category")
+        if "sdk_string_fragment" in unit:
+            validate_string_fragment(unit, symbols, original.sections)
         guard = unit.get('standalone_small_bss_guard', False)
         if (not isinstance(guard, bool) or (guard and
                 (not unit.get('original_file') or file_index is None
@@ -220,17 +237,20 @@ def validate_units(original, units):
             raise ValueError("Private external dependency scope is missing")
         if len({s["name"] for s in unit["sections"]}) != len(unit["sections"]):
             raise ValueError("Duplicate source section")
-        text = next(s for s in unit["sections"] if s["name"] == ".text")
+        text = code_section(unit)
         start, end = int(text["address"], 16), int(text["address"], 16) + text["size"]
         functions = manifest_functions(unit)
-        if functions != [f for f in original_functions if start <= f[1] < end]:
+        if sorted(functions + shared_gpr_entries(unit)) != [f for f in original_functions if start <= f[1] < end]:
             raise ValueError(f"Original function coverage differs: {unit['id']}")
+        assembly = assembly_section(unit)
+        if assembly:
+            check_original(unit, symbols, original.sections)
         cursor = start
         for _, address, size, _ in sorted(functions, key=lambda f: f[1]):
             if address != cursor or size <= 0:
                 raise ValueError("Code coverage has gaps or overlaps")
             cursor += size
-        if cursor != end:
+        if cursor != end and not assembly:
             raise ValueError("Code coverage excludes part of a function")
         for section in unit["sections"]:
             address, size = int(section["address"], 16), section["size"]
@@ -239,6 +259,8 @@ def validate_units(original, units):
                        s["address"] <= address < address + size <= s["address"] + s["size"]]
             if len(matches) != 1:
                 raise ValueError("Source section is outside the original section")
+            if bool(matches[0]["flags"] & 4) != (section is text):
+                raise ValueError("Source code and data section kinds differ")
             if section["name"].startswith(".gnu.linkonce.d."):
                 obj = check_vtable_storage(original, section, address, (1, 2))
                 if obj["section"] != matches[0]["index"]:
@@ -278,6 +300,17 @@ def validate_object(obj, unit):
     symbols = list(obj.symbols())
     functions = [s for s in symbols if s["type"] == 2 and s["section"]]
     expected = {f["name"] for f in unit["functions"]} | set(unit["discarded_functions"])
+    entries = shared_gpr_entries(unit)
+    if entries:
+        records = sorted(manifest_functions(unit) + entries)
+        address = int(unit["sections"][0]["address"], 16)
+        expected_records = [(n, a - address, z, b) for n, a, z, b in records]
+        if (function_records(obj) != expected_records or
+                any(obj.sections[f["section"]]["name"] != ".text" for f in functions)):
+            raise ValueError("Unexpected GCC register entry symbols")
+        # Only the two outer functions own bytes. Every interior definition
+        # has already been checked against its original suffix above.
+        functions = [f for f in functions if f["name"] in expected]
     names = comparator_names(unit, [s["name"] for s in functions])
     if len(functions) != len(expected) or set(names) != expected:
         raise ValueError("Unexpected compiler function set")
@@ -303,7 +336,8 @@ def validate_object(obj, unit):
                 or func["name"] in unit["discarded_functions"]):
             raise ValueError("Expected one complete weak destructor in its own section")
         ordinary = [f for f in ordinary if f["section"] != section["index"]]
-    text = output.get(".text")
+    code_name = code_section(unit)["name"]
+    text = output.get(code_name)
     if text and (text["flags"] != 6 or text["type"] != 1 or text["address"] != 0):
         raise ValueError("Unexpected compiler text")
     cursor = 0
@@ -311,13 +345,15 @@ def validate_object(obj, unit):
         if not text or f["section"] != text["index"] or f["address"] != cursor or f["size"] <= 0:
             raise ValueError("Unaccounted compiler code")
         cursor += f["size"]
-    if text and cursor != text["size"]:
+    if assembly_section(unit):
+        check_native(unit, obj, text)
+    elif text and cursor != text["size"]:
         raise ValueError("Unaccounted compiler text bytes")
     for section in unit["sections"]:
         if weak and section["name"] == ".text":
             continue  # Only the complete destructors checked above are retained.
         actual = output[section["name"]]
-        if actual["type"] != section.get("type", 1) or (section["name"] != ".text" and actual["size"] != section["size"]):
+        if actual["type"] != section.get("type", 1) or (section["name"] != code_name and actual["size"] != section["size"]):
             raise ValueError("Compiler data layout differs from manifest")
         if unit.get('standalone_small_bss_guard') and section['name'] == '.sbss':
             small_bss_guard(obj, actual, unit)
@@ -366,10 +402,12 @@ def inspect_unit(original, linked, unit):
     expected = sorted((s["name"], int(s["address"], 16), s["size"]) for s in unit["sections"])
     if sorted((s["name"], s["address"], s["size"]) for s in actual_sections) != expected:
         raise ValueError("Linked source sections differ from manifest")
+    if assembly_section(unit):
+        check_native(unit, linked, actual_sections[0])
     records = function_records(linked)
     names = comparator_names(unit, [record[0] for record in records])
     actual = sorted((name, *rec[1:]) for name, rec in zip(names, records))
-    if actual != manifest_functions(unit):
+    if actual != sorted(manifest_functions(unit) + shared_gpr_entries(unit)):
         raise ValueError("Linked source functions differ from original")
     if any(s["type"] in (4, 9) and s["size"] for s in linked.sections):
         raise ValueError("Linked source still has relocations")
@@ -499,11 +537,13 @@ def progress(original, units, project):
     if sections != project["progress"]["executable_sections"] or total != project["progress"]["code_bytes"]:
         raise ValueError("Progress denominator differs from the original executable")
     validate_units(original, units)
-    categories = {category: sum(f["size"] for u in units if u["category"] == category for f in u["functions"])
+    assembly_bytes = sum(s["size"] for s in assembly_ranges(units))
+    categories = {category: sum(f["size"] for u in units if u["category"] == category for f in source_ranges(u))
                   for category in ("reconstructed_game", "restored_library")}
     matched = sum(categories.values())
     return dict(matching_code_bytes=matched, total_executable_code_bytes=total,
                 percent=100 * matched / total, categories=categories,
+                unsized_assembly_bytes=assembly_bytes,
                 matching_functions=sum(len(u["functions"]) for u in units))
 
 
@@ -521,17 +561,27 @@ def compile_unit(unit, original, tools, compilers, work, *, comparison=False):
         run(args, work, work / f"{stage}.log", env)
 
     if family == "GC":
-        compile_sdk(unit, compiler, wrapper, work, execute)
+        compile_sdk(unit, compiler, wrapper, work, execute, comparison=comparison)
     elif family == "ProDG":
-        execute("compile", wrapper, compiler / "ngccc.exe", "-v", *unit["compiler_flags"], *(["-DDECOMP_COMPARE"] if comparison else []),
-                *[f"-I{ROOT / path}" for path in unit["include_dirs"]],
-                "-S", source.name, "-o", "compiled.s")
+        if assembly_section(unit):
+            if comparison:
+                raise ValueError("Skin assembly requires the complete verified build")
+            assembly = source.name
+        else:
+            execute("compile", wrapper, compiler / "ngccc.exe", "-v", *unit["compiler_flags"], *(["-DDECOMP_COMPARE"] if comparison else []),
+                    *[f"-I{ROOT / path}" for path in unit["include_dirs"]],
+                    *(["-x", "assembler-with-cpp", "-E"] if shared_gpr_entries(unit) else ["-S"]),
+                    source.name, "-o", "compiled.s")
+            assembly = "compiled.s"
         assembler = next(p for p in compiler.iterdir() if p.name.lower() == "ngcas.exe")
-        execute("assemble", wrapper, assembler, "compiled.s", "-o", "compiled.o")
+        execute("assemble", wrapper, assembler, assembly, "-o", "compiled.o")
     else:
         raise ValueError("Unsupported compiler family")
     obj = Elf32((work / "compiled.o").read_bytes())
     validate_object(obj, unit)
+    if "sdk_string_fragment" in unit:
+        obj = place_string_fragment(unit, obj, tools, work, execute)
+        validate_object(obj, unit)
     use_small_data = family == "GC" or "sda_externals" in unit
     if use_small_data:
         script = sdk_link_script(unit, obj, original, tools, work, execute)
@@ -568,6 +618,7 @@ def build_project():
     project = json.loads(project_path.read_text())
     units = [json.loads((project_path.parent / name).read_text()) for name in project["units"]]
     validate_units(original, units)
+    assembly_ranges(units)
     tools = setup()
     compiler_keys = {(u.get("compiler_family", "ProDG"), u["compiler_version"]) for u in units}
     compiler_keys.add(("ProDG", "3.8.1"))
@@ -591,7 +642,7 @@ def build_project():
                 Path(blob["path"]).write_bytes(data)
             blobs.append(blob)
         reports.append(dict(id=unit["id"], category=unit["category"],
-                            functions=len(unit["functions"]), code_bytes=sum(f["size"] for f in unit["functions"]),
+                            functions=len(unit["functions"]), code_bytes=sum(f["size"] for f in source_ranges(unit)),
                             compiler_family=family, compiler_version=unit["compiler_version"], compiler_flags=unit["compiler_flags"],
                             strip_unused=unit["strip_unused"], discarded_functions=unit["discarded_functions"],
                             object_sha256=sha256(work / "compiled.o"),
@@ -620,7 +671,9 @@ def build_project():
     report = dict(status="identical", target=original_path.name, original_elf_sha256=sha256(original_path),
                   comparison="complete ELF-derived DOL and every allocated ELF byte, entry point and BSS extent",
                   progress=progress(original, units, project), units=reports,
-                  source_data_bytes=sum(b["size"] for b in blobs if b["section"] != ".text" and b["type"] != 8),
+                  source_data_bytes=sum(b["size"] for b in blobs
+                                        if b["section"] not in project["progress"]["executable_sections"]
+                                        and b["type"] != 8),
                   source_bss_bytes=sum(b["size"] for b in blobs if b["type"] == 8),
                   source_blobs=[dict(b, sha256=sha256(Path(b["path"]))) if "path" in b else b for b in blobs],
                   input_sha256={str(p.relative_to(ROOT)): sha256(p) for p in sorted(inputs)},

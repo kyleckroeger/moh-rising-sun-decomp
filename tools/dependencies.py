@@ -12,6 +12,7 @@ import struct
 
 from audit import load_target
 from code_map import cluster_functions
+from libgcc_gpr import shared_gpr_entries
 from setup import ROOT
 
 
@@ -114,9 +115,11 @@ def main():
     _, elf = load_target()
     config = ROOT / 'config/GR8E69'
     project = json.loads((config / 'project.json').read_text())
-    accepted = [(f['name'], int(f['address'], 16), f['size'])
-                for path in project['units']
-                for f in json.loads((config / path).read_text())['functions']]
+    accepted = []
+    for path in project['units']:
+        unit = json.loads((config / path).read_text())
+        accepted.extend((f['name'], int(f['address'], 16), f['size']) for f in unit['functions'])
+        accepted.extend((name, address, size) for name, address, size, _ in shared_gpr_entries(unit))
     result = dependency_graph(elf, accepted)
     result['target_sha256'] = hashlib.sha256(elf.data).hexdigest()
     output = ROOT / 'build/audit/dependencies.json'

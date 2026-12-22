@@ -1,5 +1,4 @@
 // AI-assisted reconstruction from GR8E69. See docs/Behaviors.md.
-#if defined(DECOMP_COMPARE)
 #include "AIBot.h"
 #include "ObjCreate.h"
 #include "Weapon.h"
@@ -14,6 +13,10 @@ struct PickupChoice {
     int score;
     unsigned char unknown1c[4];
 };
+
+// Scoring walks the same array by byte offset, one whole record per iteration.
+#define CHOICE_AT(array, offset) \
+    (*reinterpret_cast<PickupChoice *>(reinterpret_cast<unsigned char *>(&(array)) + (offset)))
 
 static inline float Dot(const CVector3 &a, const CVector3 &b) {
     float d = a.x * b.x;
@@ -68,15 +71,14 @@ int CBotObject::FindHealth(CVector3 *where) {
         }
     }
     if (enemyInView && count > 0) {
-        for (int i = 0; i < count; ++i) {
-            PickupChoice *choice = choices + i;
-            choice->score = 0;
-            if (!(choice->alignment >= 0.0f)) {
-                choice->score = 2;
-                if (!(choice->alignment <= -0.7071f))
-                    choice->score = 3;
+        for (int i = 0, offset = 0; i < count; ++i, offset += sizeof(PickupChoice)) {
+            CHOICE_AT(choices, offset).score = 0;
+            if (!(CHOICE_AT(choices, offset).alignment >= 0.0f)) {
+                CHOICE_AT(choices, offset).score = 2;
+                if (!(CHOICE_AT(choices, offset).alignment <= -0.7071f))
+                    CHOICE_AT(choices, offset).score = 3;
             } else
-                choice->score = 1;
+                CHOICE_AT(choices, offset).score = 1;
         }
         PickupChoice *nearest = 0;
         best = healthDistanceLimit[0];
@@ -139,15 +141,14 @@ int CBotObject::FindAmmo(CVector3 *where) {
         }
     }
     if (enemyInView && count > 0) {
-        for (int i = 0; i < count; ++i) {
-            PickupChoice *choice = choices + i;
-            choice->score = 0;
-            if (!(choice->alignment >= 0.0f)) {
-                choice->score = 3;
-                if (!(choice->alignment <= -0.7071f))
-                    choice->score = 4;
+        for (int i = 0, offset = 0; i < count; ++i, offset += sizeof(PickupChoice)) {
+            CHOICE_AT(choices, offset).score = 0;
+            if (!(CHOICE_AT(choices, offset).alignment >= 0.0f)) {
+                CHOICE_AT(choices, offset).score = 3;
+                if (!(CHOICE_AT(choices, offset).alignment <= -0.7071f))
+                    CHOICE_AT(choices, offset).score = 4;
             } else
-                choice->score = 1;
+                CHOICE_AT(choices, offset).score = 1;
         }
         PickupChoice *nearest = 0;
         best = 10000000.0f;
@@ -211,15 +212,14 @@ int CBotObject::FindWeapon(CVector3 *where, CWeapon *weapon) {
         }
     }
     if (enemyInView && count > 0) {
-        for (int i = 0; i < count; ++i) {
-            PickupChoice *choice = choices + i;
-            choice->score = 0;
-            if (!(choice->alignment >= 0.0f)) {
-                choice->score = 3;
-                if (!(choice->alignment <= -0.7071f))
-                    choice->score = 4;
+        for (int i = 0, offset = 0; i < count; ++i, offset += sizeof(PickupChoice)) {
+            CHOICE_AT(choices, offset).score = 0;
+            if (!(CHOICE_AT(choices, offset).alignment >= 0.0f)) {
+                CHOICE_AT(choices, offset).score = 3;
+                if (!(CHOICE_AT(choices, offset).alignment <= -0.7071f))
+                    CHOICE_AT(choices, offset).score = 4;
             } else
-                choice->score = 1;
+                CHOICE_AT(choices, offset).score = 1;
         }
         PickupChoice *nearest = 0;
         best = 10000000.0f;
@@ -241,4 +241,5 @@ int CBotObject::FindWeapon(CVector3 *where, CWeapon *weapon) {
     }
     return found;
 }
-#endif
+
+#undef CHOICE_AT

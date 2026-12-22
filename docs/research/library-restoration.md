@@ -1,6 +1,6 @@
 # Virtual memory and fatal error handling
 
-These AI-assisted C reconstructions add 53 complete functions and 6,812
+The initial AI-assisted C reconstructions added 53 complete functions and 6,812
 executable bytes to the restored library category. The evidence is the local
 GR8E69 executable. Matched code and data establish compatible compiler output.
 Historical compiler versions, local variable names and source spelling remain
@@ -36,8 +36,48 @@ has file-local storage here. Its original compiler suffix indicates a
 function-local static. Both have the same verified name stem, binding,
 address and size. Fragments refer to private storage through scoped externals.
 The later [forward LUT allocator](../Dolphin.md#audio-frame-viewport-hid0-and-forward-mapping)
-now verifies alongside the reverse allocator. Assembly-level TLB operations
-and exception entry code remain in original context.
+now verifies alongside the reverse allocator.
+
+## Exception vectors and page tables
+
+Ten more functions in `VMBase.c` account for **1,352 verified code bytes** under
+the same CodeWarrior GC 2.6 profile. Their names and the register storage
+symbols come from GR8E69. The source split and local variable names are inferred.
+AI assistance was used for the source, register analysis and tests.
+
+| Operation | Functions | Code bytes | Evidence |
+| --- | ---: | ---: | --- |
+| TLB invalidation | 2 | 104 | A single page selects bits 12–17. The full loop visits all 64 indices in 4 KiB steps. |
+| Segment and page-table registers | 3 | 224 | Setup saves SR7 and SDR1. The table address preserves the low half of SDR1. Restore requires `g_baseInitialized == TRUE`. |
+| Vector installation | 1 | 380 | Each vector, displaced instruction and return branch is written and flushed separately. |
+| DSI and ISI entry and service preparation | 4 | 644 | The fault address comes from DAR for DSI and SRR0 for ISI. The two preparation routines save the remaining registers before entering the existing C services. |
+
+CodeWarrior generates the TLB loop, register value calculations, calls, and
+vector writes from C. Inline hardware operations access registers and cache
+instructions. [VMSetSDR1.c](../../src/dolphin/vm/VMSetSDR1.c) uses two
+`rfi` transitions through named labels in a single frameless routine. The
+first runs without translation, the second returns to the cached address.
+The two labels carry no separate code credit.
+
+The [shared exception entry](../../src/dolphin/vm/VMFault.inc) runs before
+a C stack is available. Its context save adapts the repository's
+[OS exception vector](../../src/dolphin/os/OSExceptionVector.c) from
+[dolsdk2004](../../config/GR8E69/dolphin-source.json). The preparation
+routines use the existing SDK `OS_EXCEPTION_SAVE_GPRS` macro. The address
+filter, status tests, fallback and virtual handoffs follow the two original
+VM handlers. The spelling of the historical assembly is unknown.
+
+A missing translation in the half-open interval `[0x7e000000, 0x80000000)`
+goes to the VM service. Otherwise the handler restores the interrupted
+registers and executes the displaced instruction followed by a branch to
+the next vector word. The installer writes these words into the two named
+slots at the end of each handler. All four slots count within their owners.
+
+[VMRestoreVectors.c](../../src/dolphin/vm/VMRestoreVectors.c) remains a
+comparison under the `VMDSI` profile. Its 144 bytes at `0x80262680` differ
+in six bytes. The instructions preparing the first flush address and length
+are in the opposite order. The original code remains in the image and the
+comparison earns no exact or linked credit.
 
 ## Fatal errors
 
@@ -56,4 +96,8 @@ respectively, under `GC/1.2.5n`.
 The normal source build verifies the complete native functions and allocated
 sections. [Isolated PowerPC checks](../../tests/test_vm_library.py) cover
 mapping, lock handling, replacement and translation with synthetic memory.
-They do not exercise hardware DMA, exception entry or game runtime behavior.
+[Exception fixtures](../../tests/test_vm_vectors.py) run both paths against
+synthetic context buffers, including boundary addresses, missing-page flags,
+cache operation order, displaced instructions and conditional restoration.
+They model privileged operations. Hardware DMA, actual faults and gameplay
+remain untested.

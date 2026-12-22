@@ -1,7 +1,8 @@
-"""Evidence for unsized entries and possible alignment. No matching credit."""
+"""Boundary evidence for unsized entries and possible alignment."""
 
 import hashlib
 import json
+import struct
 from pathlib import Path
 import sys
 import unittest
@@ -9,6 +10,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from audit import load_target
+from dependencies import branch
 from formats import Elf32
 
 
@@ -78,6 +80,60 @@ class ExecutableBoundaries(unittest.TestCase):
                 self.assertEqual(prev, 0x4e800020)
                 self.assertEqual(executable(image, entry - length, length), bytes(length))
                 self.assertNotEqual(executable(image, entry, 4), bytes(4))
+
+    def test_skinning_operand_resolves_to_moved_fifo_table(self):
+        for image, labels in self.inventory[:2]:
+            start = labels["SkinGeneratePosAndNormalMatrices"]["address"]
+            high, low = struct.unpack(">II", executable(image, start + 0x48, 8))
+            self.assertEqual((high >> 16, low >> 16), (0x3dc0, 0x39ce))  # lis/addi r14
+            table = ((high & 0xffff) << 16) + ((low & 0x7fff) - (low & 0x8000))
+            symbol = labels["skin_constants"]
+            self.assertEqual(table, symbol["address"])
+            section = image.sections[symbol["section"]]
+            self.assertEqual(section["name"], ".data")
+            offset = table - section["address"]
+            # Only the three words read by these routines, without inferring a table size.
+            self.assertEqual(struct.unpack_from(">III", image.contents(section), offset),
+                             (0xcc008000, 0x10000b00, 0x10000804))
+
+    def test_skinning_windows_have_bounded_call_sites(self):
+        for image, labels in self.inventory[:2]:
+            outer = labels["SkinGeneratePosAndNormalMatrices"]["address"]
+            inner = labels["SkinGenerateMatrices"]["address"]
+            calls = {outer: [], inner: []}
+            windows = {outer: 216, inner: 684}
+            functions = [s for s in image.symbols() if s["type"] == 2 and s["size"]]
+            for start, length in windows.items():
+                # The window sits exactly between two independently sized functions.
+                self.assertTrue(any(f["address"] + f["size"] == start for f in functions))
+                self.assertTrue(any(f["address"] == start + length for f in functions))
+                self.assertFalse(any(f["address"] < start + length and
+                                     f["address"] + f["size"] > start for f in functions))
+            for section in image.sections:
+                if section["flags"] & 6 != 6:
+                    continue
+                for i, (word,) in enumerate(struct.iter_unpack(">I", image.contents(section))):
+                    if word >> 26 not in (16, 18):
+                        continue
+                    pc = section["address"] + i * 4
+                    edge = branch(word, pc)
+                    for start, length in windows.items():
+                        if start <= edge["target"] < start + length and not start <= pc < start + length:
+                            self.assertEqual(edge["target"], start)
+                            self.assertTrue(edge["linked"])
+                            calls[start].append(pc)
+            suffix = "_LitTextureObjectFog__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData"
+            expected = [labels["CompBlock000Moh3_" + kind + suffix]["address"] + 0x30
+                        for kind in ("Skin", "PlayerSkin")]
+            self.assertCountEqual(calls[outer], expected)
+            self.assertEqual(calls[inner], [outer + 0x58])
+            # The first return in the inner routine is followed by the second path.
+            words = struct.unpack(">171I", executable(image, inner, windows[inner]))
+            self.assertEqual([4 * i for i, w in enumerate(words) if w == 0x4e800020],
+                             [0x1bc, 0x2a8])
+            alternate = branch(words[6], inner + 24)
+            self.assertTrue(alternate["conditional"])
+            self.assertEqual(alternate["target"], inner + 0x1c0)
 
     def test_skinning_windows_in_second_program(self):
         for name, start, length, different in (

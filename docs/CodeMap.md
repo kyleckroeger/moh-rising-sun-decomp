@@ -22,10 +22,22 @@ The original's 9,883 function-symbol records are accounted for by 1,033 accepted
 records and 8,850 unfinished records. These are symbol counts, not a claim that
 there are 9,883 independent function bodies.
 
-The current verified snapshot has **462 accepted units/fragments (398,788 bytes)**
-and **726 grey groups (2,093,244 bytes)**. Its 1,483 accepted and 8,400 remaining
-function-symbol records still account for all 9,883 records. Grey groups can shrink, split or
-disappear as source is accepted. See the [reuse index](ReuseMap.md) for ways to turn
+The VM and DVD batch added source for the last fourteen previously
+unmeasured, sized function ranges. Thirteen joined the verified image.
+[VM vector restoration](research/library-restoration.md#exception-vectors-and-page-tables)
+is a measured partial. At that checkpoint, the 9,849 nonoverlapping sized
+ranges split into 9,395 exact matches and 454 partials. The subsequent
+[skin matrix work](Progress.md#skin-matrix-assembly) accounts for two more
+regions without changing those counts. The remaining unidentified ranges
+cover 872 bytes of startup and 12,096 bytes of SN runtime. Both ranges
+and the partials remain outside exact coverage.
+
+The [verified snapshot](../progress/GR8E69.snapshot.json) records the
+latest accepted units and remaining groups. Grey groups can shrink, split
+or disappear as source is accepted. For example, the hardware initializer
+now has its own [verified startup range](Progress.md#startup-code), while
+the 872 preceding bytes remain unidentified.
+See the [reuse index](ReuseMap.md) for ways to turn
 this coverage map into productive work, and the [dependency map](Dependencies.md)
 for shared helpers ranked by their unfinished callers.
 
@@ -49,14 +61,15 @@ inventory is stored in the public verification snapshot's `code_map` field.
   insufficient file evidence. Its boundaries are for navigation, not a proposed
   original translation unit. Do not assign ownership from a function's spelling
   alone or attach all global symbols to the final file record.
-- **`Shared entry points/…`** preserves the two overlapping `_savegpr_14`–`31` and
-  `_restgpr_14`–`31` symbol families. Each family occupies 76 distinct bytes. All 18
-  names, addresses and declared sizes remain in the snapshot, while the treemap
-  uses one union-sized function-range item per family to avoid double counting.
-- **`Unidentified code or padding/…`** covers four gaps across `.init` and `.text`
-  that have no sized function symbol. They remain executable-denominator bytes,
-  not invented functions or automatically classified padding. Their address
-  ranges are in the snapshot and the report's section items.
+- **`Shared entry points/…`** groups overlapping function symbols into
+  one range until the entire group is verified. The two original GCC
+  register groups now belong to the [restored EABI unit](Libgcc.md#shared-eabi-register-routines).
+  The unit manifest preserves all 36 symbols. Their two owners cover
+  76 bytes each.
+- **`Unidentified code or padding/…`** covers two gaps across `.init` and `.text`
+  that have no sized function symbol or verified source. Their bytes stay
+  in the denominator. The snapshot and the report's section items give
+  their address ranges.
 
 Repeated file basenames have a file-record ordinal to keep their groups distinct.
 No unfinished group receives a fabricated `source_path`, source credit, inferred
@@ -64,11 +77,10 @@ prototype, class layout or claim of a complete original source-file boundary.
 
 ## Starting points
 
-Examples of remaining file groups include `player.cpp` (142 function ranges,
-62,976 bytes), `collision.cpp` (15 ranges, 11,832 bytes), `BotWeapon.cpp` (three
-ranges, 776 bytes) and `MathFun.cpp` (ten ranges, 1,268 bytes). These are candidates
-for investigation, not estimates of difficulty or promises of independent builds.
-The file attribution of their global functions is marked as inferred.
+For example, the inferred `player.cpp` and `collision.cpp` groups collect
+unfinished functions by address. Use the [verified snapshot](../progress/GR8E69.snapshot.json)
+to check which ranges remain. The grouping does not establish difficulty
+or guarantee that any one function can be built independently.
 
 Coordinate a unit or function in an issue before beginning. Treat the map as an
 index into the pinned executable and review the actual instructions and symbol
@@ -94,8 +106,8 @@ rebuild remain part of local verification; public CI validates the captured map.
 
 [Local checks](../tests/test_executable_boundaries.py) compare the pinned
 `MOH3RDVD.ELF`, `MOH3RDC.ELF` and `STUBRDVD.ELF`. The first is the target.
-The others supply independent address and layout evidence. None of these
-observations changes the executable denominator or awards source credit.
+The others supply independent address and layout evidence. The observations
+below guide verification. Only a verified source build earns linked credit.
 
 - In all three programs, `__init_vm` and `__premain` are global, unsized,
   untyped labels on the same return instruction just before the 36-byte
@@ -115,14 +127,25 @@ observations changes the executable denominator or awards source credit.
   alignment, pending independent evidence of their origin.
 - The two unsized skinning entries in the game executables move by
   `0x5320`. Comparing the 216-byte window at `0x801eb800` finds a
-  one-byte difference. The 684 bytes at `0x801eb9ec` are identical.
-  Both windows end in a return. Identical code across binaries still
-  needs source and complete output verification.
+  one-byte difference. The `lis` and `addi` pair at offset `+0x48` resolves
+  to `skin_constants` at `0x802d2e38` in the target and `0x802cb638` in the
+  other game executable. This change accounts for the differing byte. Both
+  tables start with the same FIFO address and two command words. The 684
+  bytes at `0x801eb9ec` are identical.
+  Both windows exactly fill gaps between sized functions. In both binaries
+  the direct branches into the first window are calls from the two
+  [skin lighting blocks](Rendering.md#single-draw-particle-and-skin-dispatch)
+  at offset `+0x30`. The only direct branch into the second window is the
+  call at `+0x58` in the first. A conditional branch inside the second
+  window skips the return at `+0x1bc` and reaches the alternate path at
+  `+0x1c0`. That path returns at `+0x2a8`. A static branch scan cannot rule
+  out indirect entries. The [synthetic uploads](Rendering.md#skin-matrix-generation-evidence)
+  exercise both paths. The two native assembly sections match both
+  layouts and preserve the original zero-sized labels.
 - In each of the three executables the 18 entries in each register helper
   family advance by four bytes and shrink by four bytes per entry. The
-  addresses and sizes all give the same end within each family. Any future
-  verifier support must preserve those aliases and count each distinct
-  interval once.
+  addresses and sizes all give the same end within each family. The [verified GCC helpers](Libgcc.md#shared-eabi-register-routines)
+  preserve all 36 entries and count each 76-byte interval once.
 
 Run the checks locally with
 `python3 -m unittest discover -s tests -p test_executable_boundaries.py -v`.

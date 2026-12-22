@@ -1,0 +1,46 @@
+{
+  "id": "sndvd_breakpoint",
+  "source": "src/sn/sndvd_breakpoint.c",
+  "category": "restored_library",
+  "compiler_family": "ProDG",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "original_file": "sndvd.c",
+  "original_file_index": 2306,
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801b07e4",
+      "size": 68,
+      "type": 1
+    }
+  ],
+  "functions": [
+    {
+      "name": "DisDvdBP",
+      "address": "0x801b07e4",
+      "size": 32,
+      "binding": 0
+    },
+    {
+      "name": "EnaDvdBP",
+      "address": "0x801b0804",
+      "size": 36,
+      "binding": 0
+    }
+  ],
+  "externals": {},
+  "undefined_in_discarded_code": [],
+  "discarded_functions": []
+}

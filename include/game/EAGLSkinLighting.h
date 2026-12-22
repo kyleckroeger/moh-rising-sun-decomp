@@ -4,8 +4,9 @@
 #define MOH_EAGL_SKIN_LIGHTING_H
 #include "EAGLMaterialLighting.h"
 
-// The parameter at +16 is passed as a word. Its meaning is unknown.
-extern "C" void SkinGeneratePosAndNormalMatrices(void *, unsigned int, void *, void *);
+// The upload consumes one 16-byte record per iteration of the CTR loop.
+extern "C" void SkinGeneratePosAndNormalMatrices(void *records, unsigned int count,
+                                                 void *palette, void *transform);
 
 using namespace EAGLInternal;
 

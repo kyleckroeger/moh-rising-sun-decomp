@@ -1,0 +1,252 @@
+{
+  "id": "libgcc_gpr",
+  "source": "src/libgcc/eabi-gpr.S",
+  "category": "restored_library",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G8"
+  ],
+  "include_dirs": [
+    "src/libgcc",
+    "include/newlib-compiler"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8026d1a8",
+      "size": 152
+    }
+  ],
+  "functions": [
+    {
+      "name": "_savegpr_14",
+      "address": "0x8026d1a8",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "_restgpr_14",
+      "address": "0x8026d1f4",
+      "size": 76,
+      "binding": 1
+    }
+  ],
+  "externals": {},
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "upstream": {
+    "repository": "https://github.com/gcc-mirror/gcc",
+    "ref": "releases/gcc-2.95.2",
+    "path": "gcc/config/rs6000/eabi.asm"
+  },
+  "original_file": "eabi.asm",
+  "original_file_index": 4913,
+  "gpr_entries": [
+    {
+      "name": "_savegpr_15",
+      "address": "0x8026d1ac",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "_savegpr_16",
+      "address": "0x8026d1b0",
+      "size": 68,
+      "binding": 1
+    },
+    {
+      "name": "_savegpr_17",
+      "address": "0x8026d1b4",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "_savegpr_18",
+      "address": "0x8026d1b8",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "_savegpr_19",
+      "address": "0x8026d1bc",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "_savegpr_20",
+      "address": "0x8026d1c0",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "_savegpr_21",
+      "address": "0x8026d1c4",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "_savegpr_22",
+      "address": "0x8026d1c8",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "_savegpr_23",
+      "address": "0x8026d1cc",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "_savegpr_24",
+      "address": "0x8026d1d0",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "_savegpr_25",
+      "address": "0x8026d1d4",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "_savegpr_26",
+      "address": "0x8026d1d8",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "_savegpr_27",
+      "address": "0x8026d1dc",
+      "size": 24,
+      "binding": 1
+    },
+    {
+      "name": "_savegpr_28",
+      "address": "0x8026d1e0",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "_savegpr_29",
+      "address": "0x8026d1e4",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "_savegpr_30",
+      "address": "0x8026d1e8",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "_savegpr_31",
+      "address": "0x8026d1ec",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "_restgpr_15",
+      "address": "0x8026d1f8",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "_restgpr_16",
+      "address": "0x8026d1fc",
+      "size": 68,
+      "binding": 1
+    },
+    {
+      "name": "_restgpr_17",
+      "address": "0x8026d200",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "_restgpr_18",
+      "address": "0x8026d204",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "_restgpr_19",
+      "address": "0x8026d208",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "_restgpr_20",
+      "address": "0x8026d20c",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "_restgpr_21",
+      "address": "0x8026d210",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "_restgpr_22",
+      "address": "0x8026d214",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "_restgpr_23",
+      "address": "0x8026d218",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "_restgpr_24",
+      "address": "0x8026d21c",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "_restgpr_25",
+      "address": "0x8026d220",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "_restgpr_26",
+      "address": "0x8026d224",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "_restgpr_27",
+      "address": "0x8026d228",
+      "size": 24,
+      "binding": 1
+    },
+    {
+      "name": "_restgpr_28",
+      "address": "0x8026d22c",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "_restgpr_29",
+      "address": "0x8026d230",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "_restgpr_30",
+      "address": "0x8026d234",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "_restgpr_31",
+      "address": "0x8026d238",
+      "size": 8,
+      "binding": 1
+    }
+  ]
+}

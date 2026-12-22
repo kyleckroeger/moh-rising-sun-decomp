@@ -1,0 +1,30 @@
+{
+  "id": "eagl_skin_upload",
+  "source": "src/eagl/eagl_skin_upload.s",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [],
+  "include_dirs": [],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801eb800",
+      "size": 216
+    }
+  ],
+  "externals": {
+    "skin_constants": "0x802d2e38",
+    "SkinGenerateMatrices": "0x801eb9ec"
+  },
+  "assembly_entry": {
+    "name": "SkinGeneratePosAndNormalMatrices",
+    "address": "0x801eb800",
+    "type": 0,
+    "size": 0,
+    "binding": 1
+  },
+  "functions": [],
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

@@ -1,7 +1,6 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/ea-shape.md.
 #include "EAShape.h"
 
-#if defined(DECOMP_COMPARE)
 // Stream validity and a terminating command are assumed by the original.
 extern "C" int sizerefpack(const unsigned char *stream, int *packedSize) {
     int size = 0;
@@ -41,10 +40,11 @@ extern "C" int sizerefpack(const unsigned char *stream, int *packedSize) {
                     break;
                 }
             }
-            p += code & 3;
-            *packedSize = p - stream;
+            int length = code & 3;
+            p += length;
+            length = p - stream;
+            *packedSize = length;
         }
     }
     return size;
 }
-#endif
