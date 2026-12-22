@@ -11,6 +11,10 @@ The [port proposals](mac-port.md) link [isolated GameCube behavior tests](mac-po
 to [player reports and mission replays](mac-port-player-reports.md). Proposed
 gameplay changes are outside the matching build.
 
+The [campaign suite](mac-port-ai.md#running-the-campaign-tests) uses both
+US discs to investigate [buddy movement, cave routes and stalls](mac-port-pathing.md)
+and [shotgun hit credit, accuracy and medals](mac-port-hit-credit.md).
+
 ## PS2 investigations and GameCube comparisons
 
 These notes target PS2 SLUS-20753 and include scoped comparisons against the pinned

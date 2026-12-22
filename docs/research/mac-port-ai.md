@@ -42,6 +42,49 @@ and a proposed port test. Seven further cases isolate competing explanations.
 The names are searchable in [the test file](../../tests/test_mac_port_ai.py).
 Field references point into the [mission test plan](mac-port-player-reports.md).
 
+## Running the campaign tests
+
+The [campaign suite](../../tests/test_mac_port_campaign.py) uses the same
+verified GR8E69 revision 0 executable for both discs. These cases run the
+original PowerPC routines without source overlays. Use Python with assertions
+enabled and Unicorn 2.1.4. From the repository root, substitute local image
+paths and follow the [build guide](../Build.md#check-the-input) for the
+one-time Disc 1 import.
+
+```sh
+export MOHRS_DISC1="/path/to/Disc 1.nkit.iso"
+export MOHRS_DISC2="/path/to/Disc 2.ciso"
+python3 tools/import_disc.py "$MOHRS_DISC1"
+python3 -m unittest discover -s tests -p 'test_mac_port_campaign.py' -v
+```
+
+After import, set either image variable or both. Each missing variable skips
+its disc group. Both groups skip without Unicorn. Four synthetic reader tests
+need only Python. The [test reader](../../tests/mac_port/disc.py) handles
+the uncompressed NKit ISO and sparse 2 MiB GameCube CISO used here. It checks
+the game ID, disc number, revision and complete ELF against the pinned
+original. This leaves the Disc 1 build importer unchanged.
+
+To record the measurements, prefix the test command with
+`MOHRS_WRITE_TRACES=1`. It writes CSVs to ignored
+`scratch/mac-port/disc1/` and `scratch/mac-port/disc2/`, replacing files of
+the same name for the selected discs. A two-disc run produced 287 rows.
+
+| Test | Local trace | Rows | What to compare |
+| --- | --- | ---: | --- |
+| `test_navigation_layouts` | `layouts.csv` | 9 | Cells, connected components and paired links |
+| `test_buddy_bumps` | `bump.csv` | 12 | Event counts, deadline and move-away flag |
+| `test_door_height` | `doors.csv` | 144 | Requested height, network and A* startup |
+| `test_pistol_pete_routes` | `routes.csv` | 18 | Direct and staged orders in two trigger orders |
+| `test_stall_recovery` | `stalls.csv` | 32 | Progress, elapsed time and position changes |
+| `test_buddy_zone_backtracking` | `buddy_zones.csv` | 12 | Active zones and the ID returned to the caller |
+| `test_tank_trigger_membership` | `tank.csv` | 3 | Create and retirement trigger membership |
+| `test_hit_credit_and_medals` | `hits.csv` | 57 | Group counts, accuracy, stars, medal and cumulative totals |
+
+The cave, zone and tank cases use Disc 1 only. See the [pathing results](mac-port-pathing.md)
+and [scoring results](mac-port-hit-credit.md) for the supplied inputs, intercepted
+services and proposed Enhanced tests. Live replays remain open.
+
 ## Hearing and alert state
 
 ### Delayed events share the last sound · `test_hearing_context`
@@ -131,6 +174,13 @@ executable. The update's source remains a [partial reconstruction](../../config/
 Both the event receiver and statistics writer are observation stubs. The
 test reaches neither actual health changes nor final medal scoring.
 
+**Campaign follow-up.** The [scoring tests](mac-port-hit-credit.md) identify
+raw ID 21 as the NPC shotgun and 22 as the player shotgun. They follow
+credit through the results screen and in-memory medal award. Resetting
+both fields at expiry still allows an ally to consume credit during the
+active window. Test [shooter and shot identity](mac-port-hit-credit.md#proposed-mac-port-fix)
+alongside the expiry cases.
+
 **Port test.** In [the hit replay](mac-port-player-reports.md#hit-feedback-and-accuracy),
 capture real deltas, weapon type, shot grouping and final statistics. For an
 optional correction, clear both fields when the timer reaches or crosses
@@ -185,6 +235,12 @@ explicit cancellation clears it and the guard gains no information about
 subsequent hidden movement.
 
 ## Navigation and followers
+
+The [campaign follow-up](mac-port-pathing.md) tests these mechanisms with
+placed actors, triggers and navigation data. It follows pending relocation
+through the soldier's position setter and checks buddy movement requests
+against actual door cells. A live replay is still needed to establish
+collision, script response and what the player sees.
 
 ### Indirect routes favor the farther exit · `test_network`
 

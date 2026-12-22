@@ -2,11 +2,12 @@
 
 [PowerPC observations](mac-port-ai.md) · [Test source](../../tests/test_mac_port_ai.py) · [Port proposals](mac-port.md)
 
-**All mission tests below are open.** Reviews and player recollections identify
-places to look. The tests with `test_` names reproduce isolated behavior on
-GameCube GR8E69 US Disc 1 revision 0. No player report here has a confirmed
-cause in that executable. A PS2 forum, an Xbox playthrough and a GameCube
-review can describe different builds. Unknown platforms are left unspecified.
+**Live mission replays remain open.** Reviews and player recollections identify
+places to look. The [campaign tests](mac-port-ai.md#running-the-campaign-tests)
+exercise original GameCube routines with data from both US GR8E69 revision 0
+discs. No player report here has a confirmed cause in that executable.
+A PS2 forum, an Xbox playthrough and a GameCube review can describe
+different builds. Unknown platforms are left unspecified.
 Repeated posts by one player count as a single report. Codex assisted with
 source review and test design.
 
@@ -45,6 +46,10 @@ recalls a stopped escort tank. In [r/gaming](https://www.reddit.com/r/gaming/com
 a PS2 player specifically describes a town gate the tank would not pass.
 Another PS2 player recalls no such difficulty. The precise mission, gate and
 mode need confirmation.
+
+**Disc evidence.** [Three samples in Fall of the Philippines](mac-port-pathing.md#escort-tank-triggers)
+identify a possible handoff between two tank objects. Record both identities
+and the order in which the player enters and leaves the two triggers.
 
 **Replay.** Cross the gate before and after the tank. Clear enemies early and
 late. Block the lane briefly, leave it free, then reload before the gate. In
@@ -123,6 +128,12 @@ describes both sides stuck behind trees and running against walls in Pistol
 Pete Showdown. A [PS2 player review](https://www.neoseeker.com/mhonor-risingsun/user_reviews/26967/)
 also describes soldiers caught behind trees, without specifying that mission.
 
+**Disc evidence.** The [cave tests](mac-port-pathing.md#pistol-pete-cave-routes)
+reached three destinations in stages after single requests failed. The
+[stall tests](mac-port-pathing.md#stall-recovery) distinguish a failed route
+from an accepted walk whose actor stops moving. The fixtures impose the
+obstruction, so tree collision still needs a live trace.
+
 **Replay.** Follow a buddy and an enemy around the same tree from either
 side. Pause at the obstacle, then walk in short bursts. Record intended
 velocity, actual displacement, contact normal, current node and corridor
@@ -145,6 +156,12 @@ crossing a scoped shot at a tower](https://www.reddit.com/r/MedalofHonor/comment
 A [PS2 review](https://gamefaqs.gamespot.com/ps2/589715-medal-of-honor-rising-sun/reviews/176689)
 also describes allies ignoring incoming fire. Separate three reproductions.
 
+**Disc evidence.** Start at [Supercarrier door LD06](mac-port-pathing.md#buddy-movement-at-doors)
+to check the requested floor, then try the Singapore hotel as a control
+where changing only the height left one failure. On backtracking, compare
+[overlapping Guadalcanal zones](mac-port-pathing.md#overlapping-buddy-zones-on-guadalcanal)
+with the ID the follower retains.
+
 | Replay | Code and test | Proposed fix and pass condition |
 | --- | --- | --- |
 | Hold forward in a narrow door, release and bump again. | [Player collision](../../src/scene/SoldierOnCollision.cpp#L70-L78) calls the buddy behavior. `test_buddy_contact` shows the timer can extend without a second notification. Check who received event 268 and whether the destination was reachable. | Pick a reachable side step outside the doorway. Retry a failed move without a new event on every frame. Both actors pass without oscillation. |
@@ -156,21 +173,24 @@ also describes allies ignoring incoming fire. Separate three reproductions.
 **Reports.** A [walkthrough author](https://walkthrough.freeola.com/game/6133/ps2/medal-of-honour-rising-sun.html)
 describes repeated apparent hits with little reaction. A [PS2 reviewer](https://www.honestgamers.com/4065/playstation-2/medal-of-honor-rising-sun/review.html)
 found accuracy-based medals particularly punishing with automatic weapons.
-Neither establishes a scoring error. The [hit counter test](mac-port-ai.md#hit-credit-and-simulation-timing)
-shows a timing dependence in one specific projectile path.
+The [hit counter test](mac-port-ai.md#hit-credit-and-simulation-timing) isolated
+a timing dependence. The [campaign scoring tests](mac-port-hit-credit.md)
+then reproduced lost and excess credit through medal award. Raw IDs 21
+and 22 are the NPC and player shotguns. Health and reactions remain open.
 
 **Replay.** Disable cheats. Record shots fired, projectile ID, contact feature,
 helmet result, damage sent, health before and after, animation, hit count and
-recorded accuracy. Trace the weapon corresponding to raw ID 21 before testing
-`test_hit_counter_expiry` in play. Compare two separated shots with pellets
+recorded accuracy. [Replay Gunny's pellet followed by a player hit](mac-port-hit-credit.md#live-replay)
+on the same enemy, then a different one. Compare two separated shots with pellets
 from a single shot. Repeat near the timer boundary and across a frame hitch.
 Check both the mission summary and the resulting medal.
 
 **Proposed fix and pass condition.** If damage lands but the animation is
 suppressed, improve feedback without changing damage. For inconsistent
-credit, expire the timer and counter together and preserve deliberate
-per-shot grouping. Separated eligible hits should count independently at
-all display rates. A helmet block should remain distinguishable from a miss.
+credit, separate shooters and group pellets by shot. Expiring the
+timer and count together still loses credit during the active window.
+Separated eligible hits should count independently at all display rates.
+A helmet block should remain distinguishable from a miss.
 
 ## Mounted guns
 
