@@ -1,8 +1,38 @@
 {
-  "id": "compare_newlib_sf_tan",
+  "id": "newlib_sf_tan",
   "source": "src/newlib/libm/math/sf_tan.c",
-  "original_file": "sf_tan.c",
   "category": "restored_library",
+  "compiler_family": "ProDG",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G1024",
+    "-fno-builtin",
+    "-msafe-sda",
+    "-mstrict-align",
+    "-xc++",
+    "-D__ieee754_acos=acos",
+    "-D__ieee754_acosf=acosf",
+    "-D__ieee754_asin=asin",
+    "-D__ieee754_asinf=asinf",
+    "-D__ieee754_atan2=atan2",
+    "-D__ieee754_atan2f=atan2f",
+    "-D__ieee754_exp=exp",
+    "-D__ieee754_fmod=fmod",
+    "-D__ieee754_fmodf=fmodf",
+    "-D__ieee754_log=log",
+    "-D__ieee754_log10=log10",
+    "-D__ieee754_pow=pow",
+    "-D__ieee754_powf=powf",
+    "-D__ieee754_sqrt=sqrt",
+    "-D__ieee754_sqrtf=sqrtf"
+  ],
+  "include_dirs": [
+    "include/newlib-compiler",
+    "include/newlib",
+    "src/newlib/libm/common"
+  ],
+  "original_file": "sf_tan.c",
   "strip_unused": true,
   "upstream": {
     "archive": "https://www.sourceware.org/ftp/newlib/newlib-1.8.2.tar.gz",
@@ -37,11 +67,5 @@
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
-  "sda_externals": [],
-  "comparison_functions": [
-    "tanf"
-  ],
-  "context_units": [],
-  "evidence": "docs/research/frontline-library.md",
-  "profile_from": "newlib_sf_atan.json"
+  "sda_externals": []
 }

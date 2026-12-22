@@ -54,7 +54,7 @@ the complete rebuilt image is identical. The isolated PowerPC tests now find a u
 in the verified build once it is accepted, so the existing behavior cases for these
 functions still run. No gameplay or hardware test was performed.
 
-`cosf`, `sinf` and `tanf` also match if `-mstrict-align` is added to the libm
-profile. That is a library-wide setting, so they stay partial pending review.
+`cosf`, `sinf` and `tanf` match separately, with `-mstrict-align` added to the
+whole [libm profile](../Newlib.md#working-build-profile).
 
 Claude assisted with the source forms, integration and documentation.

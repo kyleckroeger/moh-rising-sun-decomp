@@ -4019,7 +4019,10 @@
     "sound_spktplay_start.json",
     "sound_stream_fade.json",
     "soundman_entries.json",
-    "mcdevice_init.json"
+    "mcdevice_init.json",
+    "newlib_sf_cos.json",
+    "newlib_sf_sin.json",
+    "newlib_sf_tan.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

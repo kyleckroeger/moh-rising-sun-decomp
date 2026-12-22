@@ -86,9 +86,6 @@ reproduce the compared code. The original compiler release is uncertain.
 
 | Function | Target bytes | Compiled bytes | objdiff similarity |
 | --- | ---: | ---: | ---: |
-| `cosf` | 220 | 232 | 93.1455% |
-| `sinf` | 220 | 232 | 93.1455% |
-| `tanf` | 128 | 140 | 89.8125% |
 | `malloc` | 60 | 64 | 80.2667% |
 | `free` | 60 | 64 | 80.2667% |
 
@@ -96,10 +93,11 @@ The reference names led to different implementations in Rising Sun.
 The original `sf_cos.c` marker and calls to the argument reducer and
 two kernels support the [Newlib 1.8.2 source](../../config/GR8E69/newlib-source.json).
 It retains Ian Lance Taylor's conversion credit and the Sun notice.
-The `newlib_sf_atan` profile retains the reduction buffer address in a
-saved register. The target uses stack-relative loads. The same 12-byte size
-difference occurs in both `sf_sin.c` and `sf_tan.c` from that archive.
-Only the comparison guard and whitespace changed in those sources.
+`cosf`, `sinf` and `tanf` now match, with the archive's source unchanged apart
+from whitespace. The math profile first kept the reduction buffer's address in
+a saved register, where the target uses stack-relative loads. Adding
+[`-mstrict-align`](../Newlib.md#working-build-profile) to the library's profile
+resolves the difference.
 All three four-byte zero literals match at `0x80451cac`, `0x80451cb8`
 and `0x80451cbc`, respectively.
 

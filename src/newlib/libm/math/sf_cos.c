@@ -15,8 +15,6 @@
 
 #include "fdlibm.h"
 
-#if defined(DECOMP_COMPARE)
-
 #ifdef __STDC__
 static const float one=1.0;
 #else
@@ -68,5 +66,3 @@ static float one=1.0;
 }
 
 #endif /* defined(_DOUBLE_IS_32BITS) */
-
-#endif /* DECOMP_COMPARE */
