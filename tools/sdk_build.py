@@ -130,7 +130,17 @@ def sdk_link_script(unit, obj, original, tools, work, execute):
     script = ["SECTIONS {"]
     for section in unit["sections"]:
         name = section["name"]
-        script.append(f"{name} {section['address']} : {{ {source}({name}) }}")
+        inputs = f"{source}({name})"
+        if name == ".init":
+            # The original startup section is writable. MW emits AX code.
+            # SN takes the union of the input flags, even for empty sections.
+            (work / "startup.s").write_text('.section .startup_permissions,"awx",@progbits\n')
+            execute("startup", tools / "powerpc-eabi-as", "startup.s", "-o", "startup.o")
+            startup = Elf32((work / "startup.o").read_bytes())
+            if any(s["size"] for s in startup.sections if s["flags"] & 2):
+                raise ValueError("Startup permission anchor unexpectedly contains bytes")
+            inputs += " startup.o(.startup_permissions)"
+        script.append(f"{name} {section['address']} : {{ {inputs} }}")
     originals = list(original.symbols())
     for index, (name, address) in enumerate(unit["externals"].items()):
         if name not in small:

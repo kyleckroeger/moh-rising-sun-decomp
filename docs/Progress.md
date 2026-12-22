@@ -10,6 +10,22 @@ For local compiler experiments on partials, see the
 [matching lab](MatchingLab.md). Its diagnostics are separate from the
 progress report.
 
+## Startup code
+
+The GR8E69 executable has 908 bytes in `.init`. The 36-byte
+[`__init_hardware` function](Dolphin.md#restored-sdk-assembly-functions)
+is the only sized function there. The preceding 872 bytes remain original
+context. Labels such as `__start` alone do not establish function extents.
+
+A standalone SDK startup fragment must provide native `.init` code.
+CodeWarrior emits executable, read-only input. SN combines its permissions
+with an empty writable executable section to reproduce the original
+writable `.init` output. The verifier rejects an anchor containing any
+allocated bytes. The linked section must match the original permissions,
+type, address range, function records and bytes. Both `.init` and `.text`
+count toward the same fixed code denominator and are excluded from
+initialized data totals.
+
 ## Native SN destructor sections
 
 For an implicitly generated virtual destructor, ProDG can emit the entire

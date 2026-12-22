@@ -1,9 +1,9 @@
 # Dolphin SDK matching evidence
 
-The accepted SDK contribution is **184,196 code bytes in 853 functions across 142 source units and fragments**. Current combined coverage is recorded in the [verified snapshot](../progress/GR8E69.snapshot.json) and [live progress map](https://decomp.dev/lifewillbeokay/moh-rising-sun). SDK code is reported as `restored_library`, separately from reconstructed game code. The coverage includes runtime libraries, not just gameplay logic.
+The accepted SDK contribution is **184,248 code bytes in 855 functions across 143 source units and fragments**. Current combined coverage is recorded in the [verified snapshot](../progress/GR8E69.snapshot.json) and [live progress map](https://decomp.dev/lifewillbeokay/moh-rising-sun). SDK code is reported as `restored_library`, separately from reconstructed game code. The coverage includes runtime libraries, not just gameplay logic.
 
 The 22 additional [network-library fragments](Network.md), totaling 50,660 code
-bytes, are tracked separately from the 142 SDK and runtime units below.
+bytes, are tracked separately from the 143 SDK and runtime units below.
 
 ## Source and attribution
 
@@ -11,7 +11,7 @@ Sources and headers derive from [doldecomp/dolsdk2004](https://github.com/doldec
 
 The older `__GXSetVAT` loop comes from [dolsdk2001/GXAttr.c](https://github.com/doldecomp/dolsdk2001/blob/eb1234c45e6df75757c652c835507ca89674f9a8/src/gx/GXAttr.c), with its `gx` reference renamed to `__GXData`. The pinned file SHA-256 is `24198fc8241505c87aaff62eb33542f90fc03e67db62cf58dab8b3a7a48ac180`.
 
-The seven GBA units, OSFont, GXFrameBuf, dvdqueue, OSInterrupt, OSAlarm and the older ClearArena implementation additionally derive from [PrimeDecomp/prime](https://github.com/PrimeDecomp/prime/tree/693fa74f9a9a7cdbb97f09a09d30853415e40927). Its unmodified CC0 notice is preserved as `LICENSE.PrimeDecomp`. The target's DWARF independently establishes the GBA structures and recovered field names.
+The seven GBA units, OSFont, GXFrameBuf, dvdqueue, OSInterrupt, OSAlarm, the older ClearArena implementation and the reboot handoff additionally derive from [PrimeDecomp/prime](https://github.com/PrimeDecomp/prime/tree/693fa74f9a9a7cdbb97f09a09d30853415e40927). Its unmodified CC0 notice is preserved as `LICENSE.PrimeDecomp`. The target's DWARF independently establishes the GBA structures and recovered field names.
 
 See [NOTICE](../src/dolphin/NOTICE) and [file provenance](../config/GR8E69/dolphin-source.json). Existing source comments are retained. No upstream license grant has been invented. Adaptation and verification used AI assistance; original source spelling and the exact compiler release remain unproven.
 
@@ -37,12 +37,12 @@ fragments directly from GR8E69. The VM sources use the existing SDK headers.
 | DB | 3 | 5 | 236 |
 | DSP | 3 | 15 | 2,916 |
 | DVD | 8 | 87 | 17,272 |
-| EABI | 1 | 5 | 264 |
+| EABI | 2 | 6 | 300 |
 | EXI | 2 | 27 | 8,112 |
 | GBA | 7 | 35 | 7,160 |
 | GX | 20 | 173 | 34,312 |
 | MTX | 3 | 5 | 656 |
-| OS | 46 | 162 | 34,768 |
+| OS | 46 | 163 | 34,784 |
 | PAD | 2 | 20 | 7,184 |
 | SI | 2 | 26 | 6,504 |
 | VI | 1 | 21 | 8,552 |
@@ -228,19 +228,19 @@ host instructions or physical hardware are involved.
 
 ## Restored SDK assembly functions
 
-The pinned SDK reference declares these **60 functions** as CodeWarrior
-`asm` definitions. They contribute **3,540 bytes of restored library code**
-across 21 fragments. The counts above include them. They are separate
-from reconstructed game C++.
+The pinned dolsdk2004 and PrimeDecomp references provide **62 CodeWarrior
+assembly definitions** totaling **3,592 bytes of restored library code**.
+The table above includes these bytes. The reboot handoff shares a unit
+with two C functions. The other 61 definitions occupy 22 fragments.
 
 The initial comparison used complete upstream files. It found 48
 relocation-free bodies matching 1,988 bytes and 13 names requiring
 relocation checks. One was a false lead. The reference's 60-byte `Run`
 in `OSExec.c` differs from the 16-byte `Run` in the game's `OSReboot.c`.
-That function remains original context. All twelve other candidates
-matched after linking, adding 1,552 bytes.
+All twelve other candidates matched after linking, adding 1,552 bytes.
+A follow-up found the startup routine and an older reboot handoff.
 
-| Upstream file under `src/` | Functions | Code bytes |
+| Upstream file under dolsdk2004 `src/` | Functions | Code bytes |
 | --- | ---: | ---: |
 | ai/ai.c | 1 | 88 |
 | base/PPCArch.c | 20 | 176 |
@@ -255,31 +255,54 @@ matched after linking, adding 1,552 bytes.
 | os/OSReset.c | 1 | 112 |
 | os/OSSync.c | 1 | 32 |
 | os/OSTime.c | 2 | 32 |
+| os/__ppc_eabi_init.c | 1 | 36 |
 
 AI assistance was used to select complete definitions from the
 [pinned reference](../config/GR8E69/dolphin-source.json), declare
 dependencies outside each fragment and verify the resulting native links.
 The definitions retain the reference's register names, instructions,
-labels and comments. No body was transcribed from the game. The compiler
-uses the [PPCDisableSpeculation profile](../config/GR8E69/PPCDisableSpeculation.json).
+labels and comments. No body was transcribed from the game. The initial 60 definitions
+use the [PPCDisableSpeculation profile](../config/GR8E69/PPCDisableSpeculation.json).
 Stripping is disabled so that local handlers referenced by original
 context keep their symbols. The manifests pin file records, including
 `OSAlarm.c` for the decrementer handler and `OSReset.c` for the local
 function `Reset`. No additional credit is given for interior entry labels.
 
+The [hardware initializer](../src/dolphin/os/OSInitHardware.c) retains
+the reference's explicit `.init` declaration. It sets the floating-point
+enable bit and calls `__OSPSInit`, `__OSFPRInit` and `__OSCacheInit` in
+that order. It uses the existing EABI profile with unused-code stripping.
+The global symbol at `0x80035668` covers the final 36 bytes of
+[`.init`](Progress.md#startup-code). Its association with the original
+`__ppc_eabi_init.cpp` file record is inferred from the SDK and the
+neighboring code.
+
+The [reboot handoff](../src/dolphin/os/OSReboot.c) comes from
+[PrimeDecomp's OSReboot.c](https://github.com/PrimeDecomp/prime/blob/693fa74f9a9a7cdbb97f09a09d30853415e40927/extern/sdk/dolphin/os/OSReboot.c).
+The only change to its definition is `static` for the original local
+binding. The caller casts the boot address to the reference's pointer
+type. All 860 code bytes, the header and the completion flag verify
+together under the existing reboot profile. The
+[unit's source record](../config/GR8E69/frontline-library-source.json)
+identifies both the Frontline C source and the PrimeDecomp handoff.
+
 The [source test](../tests/test_dolphin_arch.py) checks the
 `assembly_definitions_sha256` digest of the complete definitions in each
 manifest's function order. It strips trailing whitespace from each line,
 uses LF separators and joins the definitions with one LF. With a local
-checkout of dolsdk2004 at `2328b4164b1a98422a2255d83ce9a5a7548990cc`,
-the following also compares every definition directly to the reference
-after verifying each upstream file hash.
+checkout of dolsdk2004 at `2328b4164b1a98422a2255d83ce9a5a7548990cc`
+and PrimeDecomp at `693fa74f9a9a7cdbb97f09a09d30853415e40927`, the
+following verifies the upstream files and compares each definition
+directly, accounting for the local binding of `Run`.
 
 ```sh
-DOLSDK2004_ROOT=/path/to/dolsdk2004 python3 -m unittest discover -s tests -p test_dolphin_arch.py -v
+DOLSDK2004_ROOT=/path/to/dolsdk2004 PRIME_ROOT=/path/to/prime python3 -m unittest discover -s tests -p test_dolphin_arch.py -v
 ```
 
 Separate PowerPC fixtures compare original and linked routines for
 interrupt enable and restore, time-base rollover, and cache operations
-at line boundaries. They model privileged operations and the time base.
+at line boundaries. Startup tests stub the three SDK calls and inspect
+the machine state at each call. The reboot test checks both barriers
+and stops at the requested entry point. The fixtures model privileged
+operations and the time base.
 Hardware, exception delivery and full game execution remain untested.

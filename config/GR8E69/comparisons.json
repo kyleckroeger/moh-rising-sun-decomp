@@ -220,7 +220,6 @@
     "comparisons/script_sound_dispatch.json",
     "comparisons/ai_GraphLookup.json",
     "comparisons/ai_BotRespawn.json",
-    "comparisons/ai_BotFindPickups.json",
     "comparisons/ai_BotFieldOfView.json",
     "comparisons/ai_BotAim.json",
     "comparisons/trigger_proximity_update.json",

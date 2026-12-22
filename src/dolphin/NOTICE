@@ -27,8 +27,8 @@ The reference headers include facilities and SDK revisions beyond the accepted
 release build. Unused functions, debug configurations and unbuilt headers have
 not been reconstructed or verified for this game.
 
-The seven GBA units, their two headers, OSFont, GXFrameBuf, dvdqueue, OSInterrupt, OSAlarm and the ClearArena
-implementation in OS.c
+The seven GBA units, their two headers, OSFont, GXFrameBuf, dvdqueue,
+OSInterrupt, OSAlarm, ClearArena in OS.c and Run in OSReboot.c
 additionally derive from
 https://github.com/PrimeDecomp/prime
 commit 693fa74f9a9a7cdbb97f09a09d30853415e40927

@@ -109,6 +109,17 @@ def small_bss_guard(elf, section, unit):
     return object_record(dict(symbol, size=4))
 
 
+def code_section(unit):
+    """Require one native code range. Startup code keeps its own section."""
+    code = [s for s in unit["sections"] if s["name"] in (".text", ".init")]
+    if len(code) != 1:
+        raise ValueError("Expected one source code section")
+    if code[0]["name"] == ".init" and (unit.get("compiler_family") != "GC"
+            or unit["category"] != "restored_library" or len(unit["sections"]) != 1):
+        raise ValueError("Expected a standalone SDK startup fragment")
+    return code[0]
+
+
 def target_section(section):
     """Permit read-only subsections and named native SN vtables, never code/BSS."""
     name = section["name"]
@@ -223,7 +234,7 @@ def validate_units(original, units):
             raise ValueError("Private external dependency scope is missing")
         if len({s["name"] for s in unit["sections"]}) != len(unit["sections"]):
             raise ValueError("Duplicate source section")
-        text = next(s for s in unit["sections"] if s["name"] == ".text")
+        text = code_section(unit)
         start, end = int(text["address"], 16), int(text["address"], 16) + text["size"]
         functions = manifest_functions(unit)
         if functions != [f for f in original_functions if start <= f[1] < end]:
@@ -242,6 +253,8 @@ def validate_units(original, units):
                        s["address"] <= address < address + size <= s["address"] + s["size"]]
             if len(matches) != 1:
                 raise ValueError("Source section is outside the original section")
+            if bool(matches[0]["flags"] & 4) != (section is text):
+                raise ValueError("Source code and data section kinds differ")
             if section["name"].startswith(".gnu.linkonce.d."):
                 obj = check_vtable_storage(original, section, address, (1, 2))
                 if obj["section"] != matches[0]["index"]:
@@ -306,7 +319,8 @@ def validate_object(obj, unit):
                 or func["name"] in unit["discarded_functions"]):
             raise ValueError("Expected one complete weak destructor in its own section")
         ordinary = [f for f in ordinary if f["section"] != section["index"]]
-    text = output.get(".text")
+    code_name = code_section(unit)["name"]
+    text = output.get(code_name)
     if text and (text["flags"] != 6 or text["type"] != 1 or text["address"] != 0):
         raise ValueError("Unexpected compiler text")
     cursor = 0
@@ -320,7 +334,7 @@ def validate_object(obj, unit):
         if weak and section["name"] == ".text":
             continue  # Only the complete destructors checked above are retained.
         actual = output[section["name"]]
-        if actual["type"] != section.get("type", 1) or (section["name"] != ".text" and actual["size"] != section["size"]):
+        if actual["type"] != section.get("type", 1) or (section["name"] != code_name and actual["size"] != section["size"]):
             raise ValueError("Compiler data layout differs from manifest")
         if unit.get('standalone_small_bss_guard') and section['name'] == '.sbss':
             small_bss_guard(obj, actual, unit)
@@ -626,7 +640,9 @@ def build_project():
     report = dict(status="identical", target=original_path.name, original_elf_sha256=sha256(original_path),
                   comparison="complete ELF-derived DOL and every allocated ELF byte, entry point and BSS extent",
                   progress=progress(original, units, project), units=reports,
-                  source_data_bytes=sum(b["size"] for b in blobs if b["section"] != ".text" and b["type"] != 8),
+                  source_data_bytes=sum(b["size"] for b in blobs
+                                        if b["section"] not in project["progress"]["executable_sections"]
+                                        and b["type"] != 8),
                   source_bss_bytes=sum(b["size"] for b in blobs if b["type"] == 8),
                   source_blobs=[dict(b, sha256=sha256(Path(b["path"]))) if "path" in b else b for b in blobs],
                   input_sha256={str(p.relative_to(ROOT)): sha256(p) for p in sorted(inputs)},

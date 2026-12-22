@@ -1455,6 +1455,13 @@
       "assembly_definitions_sha256": "053a11507a846149a9ef173f8cb773e721334ea98acf124b029811764d4f5c6c"
     },
     {
+      "path": "src/dolphin/os/OSInitHardware.c",
+      "upstream_path": "src/os/__ppc_eabi_init.c",
+      "upstream_sha256": "e4d564c73a69165750850405ae21e97378d1d6814c19890b571311bf2ca91351",
+      "modified": true,
+      "assembly_definitions_sha256": "d1b8be6c9cf7ff2804ccde29d56e69e6b38f5f8b1e3cee86c3bee271662c880d"
+    },
+    {
       "path": "src/dolphin/os/OSInterrupt.c",
       "upstream_path": "extern/sdk/dolphin/os/OSInterrupt.c",
       "upstream_sha256": "c76e5a43181da61b1dd2f11bc866e97f8a135ee142379689ffd54c3c00e735af",

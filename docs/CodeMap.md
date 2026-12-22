@@ -22,10 +22,12 @@ The original's 9,883 function-symbol records are accounted for by 1,033 accepted
 records and 8,850 unfinished records. These are symbol counts, not a claim that
 there are 9,883 independent function bodies.
 
-The current verified snapshot has **462 accepted units/fragments (398,788 bytes)**
-and **726 grey groups (2,093,244 bytes)**. Its 1,483 accepted and 8,400 remaining
-function-symbol records still account for all 9,883 records. Grey groups can shrink, split or
-disappear as source is accepted. See the [reuse index](ReuseMap.md) for ways to turn
+The [verified snapshot](../progress/GR8E69.snapshot.json) records the
+latest accepted units and remaining groups. Grey groups can shrink, split
+or disappear as source is accepted. For example, the hardware initializer
+now has its own [verified startup range](Progress.md#startup-code), while
+the 872 preceding bytes remain unidentified.
+See the [reuse index](ReuseMap.md) for ways to turn
 this coverage map into productive work, and the [dependency map](Dependencies.md)
 for shared helpers ranked by their unfinished callers.
 

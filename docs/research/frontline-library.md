@@ -72,7 +72,9 @@ reproduce the compared code. The original compiler release is uncertain.
   the disc and a one-second deadline. The second read starts after the
   32-byte header and its reported image size. Its length rounds up to
   32 bytes. The callback owns a four-byte flag and the unit owns the
-  aligned 32-byte header. The final `Run` routine stays external.
+  aligned 32-byte header. The original audit left `Run` external.
+  The [PrimeDecomp follow-up](../Dolphin.md#restored-sdk-assembly-functions)
+  restores the 16-byte local handoff in the same unit.
 * The consecutive functions at `0x8025b3f8` through `0x8025b500`
   use the constructor and destructor lists. GR8E69's `abort` calls
   `_ExitProcess` directly. Its `exit` walks the remaining destructors

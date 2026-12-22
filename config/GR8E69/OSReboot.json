@@ -45,6 +45,12 @@
   },
   "functions": [
     {
+      "name": "Run",
+      "address": "0x8025b500",
+      "size": 16,
+      "binding": 0
+    },
+    {
       "name": "Callback",
       "address": "0x8025b510",
       "size": 12,
@@ -60,8 +66,8 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x8025b510",
-      "size": 844,
+      "address": "0x8025b500",
+      "size": 860,
       "type": 1
     },
     {
@@ -104,8 +110,7 @@
     "AISetStreamPlayState": "0x8022c0a8",
     "DVDReadAbsAsyncPrio": "0x8023b620",
     "ICInvalidateRange": "0x8025468c",
-    "ICFlashInvalidate": "0x802546c0",
-    "Run": "0x8025b500"
+    "ICFlashInvalidate": "0x802546c0"
   },
   "undefined_in_discarded_code": [
     "__flush_cache",
@@ -122,7 +127,12 @@
   ],
   "local_externals": [
     "SaveStart",
-    "SaveEnd",
-    "Run"
-  ]
+    "SaveEnd"
+  ],
+  "original_file_index": 4527,
+  "additional_upstream": {
+    "repository": "https://github.com/PrimeDecomp/prime",
+    "commit": "693fa74f9a9a7cdbb97f09a09d30853415e40927",
+    "path": "extern/sdk/dolphin/os/OSReboot.c"
+  }
 }

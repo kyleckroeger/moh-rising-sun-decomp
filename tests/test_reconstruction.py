@@ -34,11 +34,11 @@ class SourceVerification(unittest.TestCase):
         for unit in self.units:
             verify_unit(self.original, Elf32(self.linked(unit['id'])), unit)
         result = progress(self.original, self.units, self.project)
-        self.assertEqual(result['matching_code_bytes'], 2059308)
+        self.assertEqual(result['matching_code_bytes'], 2062984)
         self.assertEqual(result['total_executable_code_bytes'], 2492032)
         self.assertGreaterEqual(result['percent'], 70)
-        self.assertEqual(result['categories']['reconstructed_game'], 1628140)
-        self.assertEqual(result['categories']['restored_library'], 431168)
+        self.assertEqual(result['categories']['reconstructed_game'], 1631764)
+        self.assertEqual(result['categories']['restored_library'], 431220)
 
     def test_private_ppp_entry_point_requires_its_function_symbol(self):
         damaged = bytearray(self.linked('PPP'))
@@ -239,6 +239,52 @@ class SourceVerification(unittest.TestCase):
         damaged[text['offset']] ^= 1
         with self.assertRaisesRegex(ValueError, 'Compiled source bytes differ'):
             verify_unit(self.original, Elf32(damaged), self.by_name['MathFun'])
+
+    def test_startup_counts_only_sized_code_and_no_data(self):
+        unit = self.by_name['OSInitHardware']
+        self.assertEqual(validate_units(self.original, [unit]),
+                         [(0x80035668, 0x8003568c, 'OSInitHardware', '.init')])
+        report = json.loads((self.build / 'report.json').read_text())
+        blobs = report['source_blobs']
+        self.assertEqual([(b['unit'], b['size']) for b in blobs if b['section'] == '.init'],
+                         [('OSInitHardware', 36)])
+        self.assertEqual(report['source_data_bytes'], sum(
+            b['size'] for b in blobs if b['type'] != 8 and b['section'] not in ('.init', '.text')))
+        damaged = copy.deepcopy(unit)
+        damaged['sections'][0].update(address='0x80035300', size=908)
+        with self.assertRaisesRegex(ValueError, 'gaps or overlaps'):
+            validate_units(self.original, [damaged])
+        for change in ({'name': '.text'}, {'target_name': '.text'}):
+            damaged = copy.deepcopy(unit)
+            damaged['sections'][0].update(change)
+            with self.assertRaises(ValueError):
+                validate_units(self.original, [damaged])
+        damaged = copy.deepcopy(unit)
+        damaged['sections'].append(dict(name='.text', address='0x8025b500', size=16))
+        with self.assertRaisesRegex(ValueError, 'one source code section'):
+            validate_units(self.original, [damaged])
+
+    def test_startup_requires_native_code_and_exact_link_permissions(self):
+        unit = self.by_name['OSInitHardware']
+        work = self.build / 'units' / unit['id']
+        anchor = Elf32((work / 'startup.o').read_bytes())
+        self.assertFalse(any(s['size'] for s in anchor.sections if s['flags'] & 2))
+        obj = Elf32((work / 'compiled.o').read_bytes())
+        section, = (s for s in obj.sections if s['name'] == '.init')
+        self.assertEqual(section['flags'], 6)
+        section['flags'] = 7
+        with self.assertRaisesRegex(ValueError, 'Unexpected compiler text'):
+            validate_object(obj, unit)
+        linked = Elf32(self.linked(unit['id']))
+        section, = (s for s in linked.sections if s['name'] == '.init')
+        self.assertEqual(section['flags'], 7)
+        section['flags'] = 6
+        with self.assertRaisesRegex(ValueError, 'section flags or type differ'):
+            verify_unit(self.original, linked, unit)
+        damaged = bytearray(self.linked(unit['id']))
+        damaged[section['offset']] ^= 1
+        with self.assertRaisesRegex(ValueError, 'Compiled source bytes differ'):
+            verify_unit(self.original, Elf32(damaged), unit)
 
     def test_compiled_constant_change_rejected(self):
         damaged = bytearray(self.linked('lvm'))

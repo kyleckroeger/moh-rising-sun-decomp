@@ -18,7 +18,8 @@ def definitions(text, names):
     """Hash whole definitions in manifest order, ignoring line endings and trailing spaces."""
     bodies = []
     for name in names:
-        pattern = r"^(?:static )?asm [\w* ]+ " + re.escape(name) + r"\([\s\S]*?^}"
+        pattern = (r'^(?:__declspec\(section "\.init"\) )?(?:static )?asm [\w* ]+ '
+                   + re.escape(name) + r"\([^;{}]*\)\s*\{[\s\S]*?^}")
         body, = re.findall(pattern, text, re.MULTILINE)
         bodies.append("\n".join(line.rstrip() for line in body.splitlines()))
     return hashlib.sha256("\n".join(bodies).encode()).hexdigest()
@@ -54,13 +55,35 @@ class SDKAssemblySources(unittest.TestCase):
                     self.assertEqual(definitions(original.read_text(), names), digest)
                 count += len(names)
                 size += sum(f["size"] for f in unit["functions"])
-        self.assertEqual((count, size), (60, 3540))
+        self.assertEqual((count, size), (61, 3576))
+
+    def test_reboot_handoff_from_prime(self):
+        unit = json.loads((CONFIG / "OSReboot.json").read_text())
+        provenance = json.loads((CONFIG / "frontline-library-source.json").read_text())
+        record, = (f for f in provenance["files"] if f["path"] == unit["source"])
+        item, = record["additional_sources"]
+        self.assertEqual(unit["additional_upstream"], {
+            "repository": item["repository"], "commit": item["commit"], "path": item["upstream_path"],
+        })
+        self.assertEqual(unit["functions"][0], {
+            "name": "Run", "address": "0x8025b500", "size": 16, "binding": 0,
+        })
+        digest = definitions((ROOT / unit["source"]).read_text(), ["Run"])
+        self.assertEqual(digest, item["assembly_definitions_sha256"])
+        if os.environ.get("PRIME_ROOT"):
+            original = Path(os.environ["PRIME_ROOT"]) / item["upstream_path"]
+            self.assertEqual(hashlib.sha256(original.read_bytes()).hexdigest(), item["upstream_sha256"])
+            # GR8E69's function is local. Keep the complete definition otherwise.
+            scoped = original.read_text().replace("asm void Run(", "static asm void Run(")
+            self.assertEqual(definitions(scoped, ["Run"]), digest)
 
 
 class ArchitectureRun(Run):
     """Intercept only the machine-state, time-base and cache operations used below."""
 
     def hook(self, u, pc, size, data):
+        if pc in self.hooks:
+            return super().hook(u, pc, size, data)
         word = self.rd(pc)
         register = (word >> 21) & 31
         op = word & 0xFC1FFFFF
@@ -98,6 +121,28 @@ class SDKArchitecture(unittest.TestCase):
         for image in (None, UNITS / unit):
             with self.subTest(unit=unit, native=image is not None):
                 yield ArchitectureRun(image)
+
+    def test_hardware_init_enables_fp_before_sdk_calls(self):
+        calls = ("__OSPSInit", "__OSFPRInit", "__OSCacheInit")
+        for r in self.runs("OSInitHardware"):
+            for name in calls:
+                r.at(name, lambda name=name: r.tracecall(name, r.msr))
+            for old in (0x12348001, 0xFEDC3234):
+                r.trace.clear()
+                r.msr = old
+                r.call("__init_hardware")
+                self.assertEqual(r.msr, old | 0x2000)
+                self.assertEqual(r.trace, [(name, old | 0x2000) for name in calls])
+
+    def test_reboot_barriers_then_transfer_to_entrypoint(self):
+        for r in self.runs("OSReboot"):
+            entry = 0x81300000
+            r.rw(3, entry)
+            r.u.reg_write(ppc.R.UC_PPC_REG_LR, 0x10001000)
+            r.u.emu_start(r.entries["Run"]["address"], entry, count=4)
+            self.assertEqual(r.trace, [("sync",), ("isync",)])
+            self.assertEqual(r.u.reg_read(ppc.R.UC_PPC_REG_LR), entry)
+            self.assertEqual(r.u.reg_read(ppc.R.UC_PPC_REG_PC), entry)
 
     def test_interrupt_state_preserves_other_bits(self):
         for r in self.runs("OSInterruptState"):
