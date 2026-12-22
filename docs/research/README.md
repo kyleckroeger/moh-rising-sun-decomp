@@ -52,6 +52,9 @@ Rising Sun reconstructions they helped prioritize.
 
 ## Applying the notes
 
+The [library follow-up](library-partials.md) matches 77 former partials in the
+memory-card, sound and EA libraries and lists the source forms that closed them.
+
 The [explosion and grenade update follow-up](explosion-grenade-updates.md)
 records GR8E69 behavior and unresolved matching work for the explosion helpers
 and `CThrownBullet::CommitUpdate`, building on PR #47. It also identifies the

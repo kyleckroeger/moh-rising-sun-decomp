@@ -1,5 +1,8 @@
 # Sound, music and stream controls
 
+> The [library follow-up](library-partials.md) has since matched most of the partial
+> functions below. The measurements here record the original batch.
+
 The [Frontline v1.0 follow-up](frontline-batch.md#existing-comparisons) later
 matched and linked the 236-byte `_userdata_client`. The measurements below
 record the initial batch. The [game helper follow-up](frontline-schedules.md#other-verified-functions) also linked the 244-byte `LoadOneShotSound`.

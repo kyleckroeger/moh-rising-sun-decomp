@@ -1,0 +1,42 @@
+{
+  "id": "schedule_cleanup",
+  "source": "src/sound/ScheduleCleanup.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8015aa70",
+      "size": 476
+    }
+  ],
+  "functions": [
+    {
+      "name": "CleanListandCallBackObj__13SoundSchedule",
+      "address": "0x8015aa70",
+      "size": 476,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_bDisableSound": "0x802c4de0",
+    "DoNotifyCallback__10SoundEntry16SoundCBEventCode": "0x8015b940",
+    "Remove__13SoundScheduleGQ23dwit9list_iter1ZP10SoundEntry": "0x8015ae70"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "soundschedule.cpp",
+  "original_file_index": 1406
+}

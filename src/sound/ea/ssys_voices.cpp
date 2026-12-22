@@ -3,19 +3,16 @@
 
 #include "SndOptions.h"
 
-#ifdef DECOMP_COMPARE
 namespace Snd {
 int System::SetVoices(Device device, int count) {
     SNDSYSRECORDHEAD opts;
-    SNDSYSRECORDHEAD *record = &opts;
-    SNDSYS_getopts(record);
+    GetSystemOptions(&opts);
     switch (device) {
     case Device_Main: opts.mainVoices = count; break;
     case Device_Fast: opts.fastVoices = count; break;
     default: return -5;
     }
-    SNDSYS_setopts((SNDSYSRECORD *)record);
+    SetSystemOptions(&opts);
     return 0;
 }
 }
-#endif

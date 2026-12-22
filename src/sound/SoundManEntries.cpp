@@ -1,5 +1,4 @@
 // AI-assisted reconstruction from GR8E69. See docs/Sound.md.
-#if defined(DECOMP_COMPARE)
 #include "SoundManager.h"
 #include "SoundEntryPool.h"
 
@@ -53,10 +52,7 @@ int cSoundMan::GetSoundEntries(SoundEntryPool &pool, unsigned int crc) {
                     row++;
                 }
                 row--;
-                if (indices[0] == -1)
-                    selected = -1;
-                else
-                    selected = indices[SelectGroupEntry(weights, count)];
+                selected = indices[0] == -1 ? -1 : indices[SelectGroupEntry(weights, count)];
             } else {
                 selected = row;
                 if (weights[0] == -1)
@@ -85,4 +81,3 @@ int cSoundMan::GetSoundEntries(SoundEntryPool &pool, unsigned int crc) {
     }
     return status;
 }
-#endif

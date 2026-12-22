@@ -2,15 +2,14 @@
 #include "Moh3SoundEvents.h"
 
 #include "NPCVocal.h"
-#include "SoundQueue.h"
+#include "SoundEventLists.h"
 
-#ifdef DECOMP_COMPARE
 void NPCVocalMan::AddOrReplaceVocal(const NPCVocalData &voice, RecentSoundRecord *record) {
     for (Iterator it = playing.begin(); it != playing.end(); it++) {
-        if ((*it).object.Get() == voice.object.Get()) {
+        if (voice.object.Get() == (*it).object.Get()) {
             if ((*it).type == 3) ScriptSoundAliasEvent::DoScriptCallback((*it).handle);
             g_SoundMan.GetSchedule().RemoveSound((*it).handle);
-            EraseSoundCopy(playing, it);
+            playing.erase(it);
             break;
         }
     }
@@ -20,6 +19,5 @@ void NPCVocalMan::AddOrReplaceVocal(const NPCVocalData &voice, RecentSoundRecord
         record->bankMask = mask;
         recent.push_back(*record);
     }
-    AppendSoundCopy(playing, voice);
+    playing.push_back(voice);
 }
-#endif

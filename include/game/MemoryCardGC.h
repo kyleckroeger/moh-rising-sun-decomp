@@ -21,12 +21,34 @@ struct CardFileInfoView {
     Realmc::FileInfo prefix; // +0..0x23; original client copies 48 bytes.
     const unsigned short *unknown24, *unknown28;
     int unknown2c;
+    CardFileInfoView() {
+        prefix.name = 0;
+        prefix.size = 0;
+        *(const unsigned short **)prefix.unknown_08 = 0;
+        prefix.title = 0;
+        prefix.titleLength = 0;
+        prefix.comment = 0;
+        prefix.commentLength = 0;
+        prefix.icon = 0;
+        prefix.banner = 0;
+        unknown24 = 0;
+        unknown28 = 0;
+        unknown2c = 0;
+    }
 };
 struct CardStartInfoView {
     CardFileInfoView file;
     int blockCount; // +0x30
     Realmc::CardID card; // +0x34; zeroed with the record.
     int unknown38, unknown3c, requiredFiles, requiredBlocks, unknown48;
+    CardStartInfoView() {
+        blockCount = 0;
+        unknown3c = 0;
+        requiredFiles = 0;
+        requiredBlocks = 0;
+        unknown48 = 0;
+        unknown38 = 0;
+    }
 };
 typedef char CardStartInfoSizeCheck[sizeof(CardStartInfoView) == 76 ? 1 : -1];
 struct CardMessageView {

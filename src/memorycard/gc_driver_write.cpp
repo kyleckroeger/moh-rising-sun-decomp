@@ -3,7 +3,6 @@
 extern "C" void THREAD_yield(int);
 extern "C" void MEM_clear(void *, int);
 namespace Realmc {
-#ifdef DECOMP_COMPARE
 int GCDriver::WriteFile(OpenFileDescriptor *handle, void *data, int count, int *written) {
     GcFileDescriptor *file = ConvertFileHandleToDescriptor(handle);
     if (!file->onCard) return NGCSportsBioWrite(file, data, count, written);
@@ -25,8 +24,8 @@ int GCDriver::WriteFile(OpenFileDescriptor *handle, void *data, int count, int *
             int status = ConvertCardResult(result);
             if (status) return status;
             file->dirty = 0;
-            file->position = 0;
             file->offset += sectorSize;
+            file->position = 0;
             unsigned int capacity = GetFileBlocks(file->card, &file->info, 0) * sectorSize;
             // Preserve the original comparison, including its apparently unusual direction.
             if (capacity < (unsigned int)file->offset) {
@@ -42,5 +41,4 @@ int GCDriver::WriteFile(OpenFileDescriptor *handle, void *data, int count, int *
     }
     return 0;
 }
-#endif
 }

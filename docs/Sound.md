@@ -629,15 +629,14 @@ now match.
 a buss list linked through `next` at `+8`, and the `dwi::list`s of inactive (`+0xc`) and active (`+0x2c`) busses.
 A new sound takes the inactive busses it names by CRC in `bussCRCs` and then each active buss's retrofit.
 Member names are inferred. `Update`, `FindBuss`, `RetroFitNewSound`, `ApplyActiveBusses` and
-`AddBuss` have matching source. `ActivateBuss` and `ApplyInactiveBusses` have measured partials.
+`AddBuss`, `ActivateBuss` and `ApplyInactiveBusses` have matching source.
 The [lifetime and replacement functions](#schedule-and-mixer-storage) also match.
 
 ## Music and stream controls
 
 The [sound controls notes](research/sound-controls.md) cover sound startup and shutdown,
 level and one-shot loading, music commands, and the 240-byte `SoundEntryStream` view.
-All fourteen stream methods have source. Thirteen match exactly and `SetFade` remains
-a measured partial. The checks isolate individual calls and do not exercise audio hardware.
+All fourteen stream methods have matching source. The checks isolate individual calls and do not exercise audio hardware.
 
 ## Sound manager
 
@@ -667,8 +666,8 @@ The [stream controls and column settings](#schedule-and-mixer-storage) match.
 each setter copies the 212-byte record out, changes one field and writes it back. `SetHeap` keeps the
 main heap in `Snd::pheap` and `Snd::heapsize` and the fast heap in the record. The record's field names
 are inferred from these setters. [`SndOptions.h`](../include/game/SndOptions.h) now shares
-this view across the heap and option setters and the two measured partials for `SetVoices`
-and `System::Init`. Both originals set up `r3` for `SNDSYS_setopts` before their switch.
+this view across the heap and option setters, `SetVoices` and `System::Init`. The last two
+match when the record's address passes through small inline wrappers, whose names are inferred.
 
 `Snd::CMTBLKDecf` (`mtdecf.cpp`) derives from `UTALKSTATE_CODA`, whose layout is verified: bit reader
 at `+0`, a first-bit flag at `+0xc`, shift at `+0x10`, a 64-entry gain table at `+0x14`, reflection and
@@ -895,12 +894,11 @@ Type 4 maps to sound type 6 on the thrown path. The whiz routine normalizes both
 directions, uses twice the absolute projected distance for the second azimuth
 and sends the original distance. Both routines match with a running dot product.
 
-`GetAzimuthAndDistance` at `0x8015709c` remains comparison-only. Both versions
-are 516 bytes. Seven bytes differ in register selection for the two scale
-factors following `atan2f` (99.689926% objdiff similarity). The helper computes
+`GetAzimuthAndDistance` at `0x8015709c` matches with the turn scale held in a
+named constant. The helper computes
 distance in world space, rotates the displacement into the listener's frame,
 then uses the horizontal components for the angle. The 20 literal bytes at
-`0x802a9c98` match. The original code stays in the image and earns no credit.
+`0x802a9c98` match.
 
 [Gameplay sound tests](../tests/test_gameplay_sound.py) run both PowerPC
 versions with stubbed scene, math, and event calls. Cases cover null output

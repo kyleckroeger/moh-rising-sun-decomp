@@ -188,9 +188,9 @@ its address. The scoped handle shares the ownership rules used by
 
 Register assignment, address reuse and instruction scheduling in `main` remain
 open. The `mainloop_azimuth` comparison shares the listener rotation with
-`GetAzimuthAndDistance`. The instructions loading the turn scale near
-`atan2f` still differ. Neither comparison replaces the corresponding code in
-the verified image. The current measurements are in the progress snapshot.
+`GetAzimuthAndDistance`, which now matches. The instructions loading the turn
+scale near `atan2f` still differ here. Neither `main` nor `mainloop_azimuth`
+replaces the corresponding code in the verified image. The current measurements are in the progress snapshot.
 
 ## Game singleton and background worker
 

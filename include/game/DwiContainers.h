@@ -45,6 +45,15 @@ template <class T> class list_iter {
         ++*this;
         return old;
     }
+    list_iter &operator--() {
+        node = node->prev;
+        return *this;
+    }
+    list_iter operator--(int) {
+        list_iter old(*this);
+        --*this;
+        return old;
+    }
     bool operator!=(list_iter other) const { return node != other.node; }
     bool operator==(const list_iter &other) const { return node == other.node; }
 
@@ -154,6 +163,8 @@ template <class T> class list {
         return iterator(n);
     }
     void push_back(const T &value) { insert(end(), value); }
+    int size() const { return count; }
+    T &back() { return head.prev->data; }
     void pop_back() { erase(head.prev); }
     void pop_front() { erase(begin()); }
     void resize(int size, const T &value = T()) {

@@ -1,0 +1,38 @@
+{
+  "id": "sound_path_sort",
+  "source": "src/sound/ea/path_sort.c",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80035808",
+      "size": 412
+    }
+  ],
+  "functions": [
+    {
+      "name": "PATHI_sortprojects",
+      "address": "0x80035808",
+      "binding": 1,
+      "size": 412
+    }
+  ],
+  "externals": {
+    "pfstates": "0x802edd00"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

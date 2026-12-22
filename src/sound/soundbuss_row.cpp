@@ -9,13 +9,13 @@ long long MathFunRandomI64(long long, long long);
 float MathFunRandomRealSigned(float, float);
 
 int cSoundBuss::SetSoundBuss(unsigned int, unsigned char *row, ColumnMap *columns, int count) {
+    int byteValue = 0, shortValue = 0;
     int index = 0;
     BussEvent event;
     memset(&event, 0, sizeof(event));
-    int byteValue = 0, shortValue = 0;
     for (int i = 0; i < count; i++) {
         unsigned char *field = row + columns[i].offset;
-        switch (columns[i].type) {
+        switch ((unsigned int)columns[i].type) {
         case 0:
         case 1: byteValue = *(signed char *)field; break;
         case 2: shortValue = *(short *)field; break;

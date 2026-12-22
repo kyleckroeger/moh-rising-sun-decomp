@@ -1,5 +1,4 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/eagl-frame-setup.md.
-#ifdef DECOMP_COMPARE
 #include "EAFileSystemOptions.h"
 #include "StaticInitialization.h"
 
@@ -10,8 +9,9 @@ extern int ReadFileThreadStackSize;
 extern FILESYSOPTSVIEW gFileSysOpts;
 
 static inline void Defaults(FILESYSOPTSVIEW &options) {
-    memset(&options, 0, sizeof(options));
-    options.size = sizeof(options);
+    int size = sizeof(options);
+    memset(&options, 0, size);
+    options.size = size;
 }
 
 static void initialize(int, int) GAME_FILE_INITIALIZER;
@@ -24,4 +24,3 @@ static void initialize(int start, int priority) {
         gFileSysOpts = options;
     }
 }
-#endif

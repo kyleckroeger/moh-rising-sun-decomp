@@ -1,60 +1,92 @@
 // AI-assisted reconstruction; see docs/research/card-trc.md.
 #include "RealmcTrcUpdate.h"
 namespace Realmc {
-#ifdef DECOMP_COMPARE
+// Inferred: the machines switch on an enumeration whose smallest member is 0.
+enum TrcState { TrcState_Start = 0, TrcState_Last = 122 };
+
 void GCInterface::UpdateTaskTrcStartGame() {
-    TaskTrcStart &task = mTaskTrcStartGame;
-    if (!mMsgTimer.Ready()) return;
-    switch (task.state) {
+    if (!mMsgTimer.Ready())
+        return;
+    switch ((TrcState)mTaskTrcStartGame.state) {
     case 0:
-        task.Next(99); task.mounted = 0;
+        mTaskTrcStartGame.mounted = 0;
+        mTaskTrcStartGame.Next(99);
         // Fall through to mount.
     case 99:
-        if (!task.step) {
-            if (task.mounted) { mpDriver->Unmount(task.card); task.mounted = 0; }
-            task.step = 103;
-            mTaskTrcMount.Start(task.card, task.id);
-        } else if (task.step == 103) {
-            task.finalResult = mTaskTrcMount.result;
+        switch (mTaskTrcStartGame.step) {
+        case 0:
+            if (mTaskTrcStartGame.mounted) {
+                mpDriver->Unmount(mTaskTrcStartGame.card);
+                mTaskTrcStartGame.mounted = 0;
+            }
+            mTaskTrcStartGame.step = 103;
+            mTaskTrcMount.Start(mTaskTrcStartGame.card, mTaskTrcStartGame.id);
+            break;
+        case 103:
+            mTaskTrcStartGame.finalResult = mTaskTrcMount.result;
             if (mTaskTrcMount.result == 0 || mTaskTrcMount.result == 3) {
-                task.mounted = 1; task.card = mTaskTrcMount.card; task.Next(24);
-            } else { task.mounted = 0; task.Next(121); }
+                mTaskTrcStartGame.mounted = 1;
+                mTaskTrcStartGame.card = mTaskTrcMount.card;
+                mTaskTrcStartGame.Next(24);
+            } else {
+                mTaskTrcStartGame.mounted = 0;
+                mTaskTrcStartGame.Next(121);
+            }
+            break;
         }
         break;
     case 24:
-        if (!task.step) {
-            task.step = 25;
-            mTaskTrcCheckSpace.Start(task.card, task.info, task.id, true);
-        } else if (task.step == 25) {
-            task.Next(121); task.finalResult = mTaskTrcCheckSpace.result;
-            int choice = mTaskTrcCheckSpace.choice;
-            if (choice == 1 || ((choice == 0 || choice == 4 || choice == 16) && mTaskTrcCheckSpace.result == 3))
-                task.Next(99);
+        switch (mTaskTrcStartGame.step) {
+        case 0:
+            mTaskTrcStartGame.step = 25;
+            mTaskTrcCheckSpace.Start(mTaskTrcStartGame.card, mTaskTrcStartGame.info,
+                mTaskTrcStartGame.id, true);
+            break;
+        case 25:
+            mTaskTrcStartGame.Next(121);
+            mTaskTrcStartGame.finalResult = mTaskTrcCheckSpace.result;
+            switch (mTaskTrcCheckSpace.choice) {
+            case 1:
+                mTaskTrcStartGame.Next(99);
+                break;
+            case 0:
+            case 4:
+            case 16:
+                if (mTaskTrcCheckSpace.result == 3)
+                    mTaskTrcStartGame.Next(99);
+                break;
+            }
+            break;
         }
         break;
     case 121:
-        if (task.mounted) { mpDriver->Unmount(task.card); task.mounted = 0; }
-        task.End();
-        mTaskMsg.Set(1, task.finalResult);
+        if (mTaskTrcStartGame.mounted) {
+            mpDriver->Unmount(mTaskTrcStartGame.card);
+            mTaskTrcStartGame.mounted = 0;
+        }
+        mTaskTrcStartGame.End();
+        mTaskMsg.Set(1, mTaskTrcStartGame.finalResult);
         break;
     }
 }
 
 void GCInterface::UpdateTaskTrcCardExists() {
-    switch (mTaskTrcCardExists.state) {
+    switch ((TrcState)mTaskTrcCardExists.state) {
     case 0:
         mTaskTrcCardExists.mounted = 0;
+        mTaskTrcCardExists.Next(99);
         // Fall through to mount.
     case 99:
-        mTaskTrcCardExists.state = 103;
-        mTaskTrcCardExists.step = 0;
+        mTaskTrcCardExists.Next(103);
         mTaskTrcMount.Start(mTaskTrcCardExists.card, mTaskTrcCardExists.id);
         break;
     case 103:
-        mTaskTrcCardExists.mounted = mTaskTrcMount.result == 0 || mTaskTrcMount.result == 3;
+        if (mTaskTrcMount.result != 0 && mTaskTrcMount.result != 3)
+            mTaskTrcCardExists.mounted = 0;
+        else
+            mTaskTrcCardExists.mounted = 1;
         mTaskTrcCardExists.result = mTaskTrcMount.result;
-        mTaskTrcCardExists.state = 122;
-        mTaskTrcCardExists.step = 0;
+        mTaskTrcCardExists.Next(122);
         // Fall through to completion.
     case 122:
         if (mTaskTrcCardExists.mounted) {
@@ -62,40 +94,38 @@ void GCInterface::UpdateTaskTrcCardExists() {
             mTaskTrcCardExists.mounted = 0;
         }
         mTaskMsg.Set(2, mTaskTrcCardExists.result);
-        mTaskMsg.details.card = mTaskTrcCardExists.card;
+        mTaskMsg.details.cardInfo.card = mTaskTrcCardExists.card;
         mTaskTrcCardExists.manager->EndTask(&mTaskTrcCardExists);
         break;
     }
 }
 
 void GCInterface::UpdateTaskTrcGetCardInfo() {
-    switch (mTaskTrcGetCardInfo.state) {
+    switch ((TrcState)mTaskTrcGetCardInfo.state) {
     case 0:
         mTaskTrcGetCardInfo.mounted = 0;
+        mTaskTrcGetCardInfo.Next(99);
         // Fall through to mount.
     case 99:
-        mTaskTrcGetCardInfo.state = 103;
-        mTaskTrcGetCardInfo.step = 0;
+        mTaskTrcGetCardInfo.Next(103);
         mTaskTrcMount.Start(mTaskTrcGetCardInfo.card, mTaskTrcGetCardInfo.id);
         break;
     case 103:
-        mTaskTrcGetCardInfo.result = mTaskTrcMount.result;
         if (mTaskTrcMount.result != 0 && mTaskTrcMount.result != 3) {
-            mTaskTrcGetCardInfo.state = 122;
-            mTaskTrcGetCardInfo.step = 0;
+            mTaskTrcGetCardInfo.result = mTaskTrcMount.result;
             mTaskTrcGetCardInfo.mounted = 0;
+            mTaskTrcGetCardInfo.Next(122);
             break;
         }
         mTaskTrcGetCardInfo.mounted = 1;
-        mTaskTrcGetCardInfo.state = 21;
-        mTaskTrcGetCardInfo.step = 0;
+        mTaskTrcGetCardInfo.result = mTaskTrcMount.result;
+        mTaskTrcGetCardInfo.Next(21);
         // Fall through to query.
     case 21:
         if (!mpDriver->GetFreeCardSpace(mTaskTrcGetCardInfo.card,
-                &mTaskTrcGetCardInfo.freeBytes, &mTaskTrcGetCardInfo.freeFiles))
+            &mTaskTrcGetCardInfo.cardInfo.freeBytes, &mTaskTrcGetCardInfo.cardInfo.freeFiles))
             mTaskTrcGetCardInfo.result = 0;
-        mTaskTrcGetCardInfo.state = 122;
-        mTaskTrcGetCardInfo.step = 0;
+        mTaskTrcGetCardInfo.Next(122);
         // Fall through to completion.
     case 122:
         if (mTaskTrcGetCardInfo.mounted) {
@@ -103,398 +133,743 @@ void GCInterface::UpdateTaskTrcGetCardInfo() {
             mTaskTrcGetCardInfo.mounted = 0;
         }
         mTaskMsg.Set(3, mTaskTrcGetCardInfo.result);
-        mTaskMsg.details.card = mTaskTrcGetCardInfo.infoCard;
-        mTaskMsg.details.freeBytes = mTaskTrcGetCardInfo.freeBytes;
-        mTaskMsg.details.freeFiles = mTaskTrcGetCardInfo.freeFiles;
+        mTaskMsg.details.cardInfo = mTaskTrcGetCardInfo.cardInfo;
         mTaskTrcGetCardInfo.manager->EndTask(&mTaskTrcGetCardInfo);
         break;
     }
 }
 
 void GCInterface::UpdateTaskTrcLoadFile() {
-    TaskTrcLoad &task = mTaskTrcLoadFile;
-    if (!mMsgTimer.Ready()) return;
-    switch (task.state) {
+    if (!mMsgTimer.Ready())
+        return;
+    switch ((TrcState)mTaskTrcLoadFile.state) {
     case 0:
-        task.Next(99); task.mounted = 0;
+        mTaskTrcLoadFile.mounted = 0;
+        mTaskTrcLoadFile.Next(99);
         // Fall through to the initial mount.
     case 99:
-        if (!task.step) {
-            task.result = 27;
-            if (task.mounted) { mpDriver->Unmount(task.card); task.mounted = 0; }
-            task.step = 103;
-            mTaskTrcMount.Start(task.card, 4);
-        } else if (task.step == 103) {
-            if (mTaskTrcMount.result != 0 && mTaskTrcMount.result != 3) {
-                task.Next(121); task.result = mTaskTrcMount.result; task.mounted = 0;
-            } else { task.Next(98); task.mounted = 1; }
+        switch (mTaskTrcLoadFile.step) {
+        case 0:
+            mTaskTrcLoadFile.result = 27;
+            if (mTaskTrcLoadFile.mounted) {
+                mpDriver->Unmount(mTaskTrcLoadFile.card);
+                mTaskTrcLoadFile.mounted = 0;
+            }
+            mTaskTrcLoadFile.step = 103;
+            mTaskTrcMount.Start(mTaskTrcLoadFile.card, 4);
+            break;
+        case 103:
+            if (mTaskTrcMount.result == 0 || mTaskTrcMount.result == 3) {
+                mTaskTrcLoadFile.mounted = 1;
+                mTaskTrcLoadFile.Next(98);
+            } else {
+                mTaskTrcLoadFile.mounted = 0;
+                mTaskTrcLoadFile.result = mTaskTrcMount.result;
+                mTaskTrcLoadFile.Next(121);
+            }
+            break;
         }
         break;
     case 98:
-        if (CheckCard(task.card) == 3) { task.Next(116); return; }
-        if (!task.step) {
-            mTaskMsg.Prompt(23, 1);
-            mTaskMsg.args[1] = mTaskMsg.LcGetSlotString(task.card.slot);
-            Options1(mTaskMsg, 512, task.id);
-            task.step = 95; mUserMsg = UserMessage_None;
-        } else if (task.step == 95 && mUserMsg) task.Next(79);
+        if (CheckCard(mTaskTrcLoadFile.card) == 3) {
+            mTaskTrcLoadFile.Next(116);
+            return;
+        }
+        switch (mTaskTrcLoadFile.step) {
+        case 0:
+            mTaskMsg.AskSlot(23, mTaskTrcLoadFile.card.slot, 512, mTaskTrcLoadFile.id);
+            mUserMsg = UserMessage_None;
+            mTaskTrcLoadFile.step = 95;
+            break;
+        case 95:
+            if (mUserMsg) {
+                mTaskTrcLoadFile.Next(79);
+            }
+            break;
+        }
         break;
     case 79: {
         OpenFileDescriptor *file = 0;
-        task.opened = 0;
-        int result = mpDriver->OpenFile(task.card, &task.info, (FileOpenMode)1, &file);
-        switch (result) {
+        mTaskTrcLoadFile.opened = 0;
+        switch (mpDriver->OpenFile(mTaskTrcLoadFile.card, &mTaskTrcLoadFile.info, (FileOpenMode)1,
+            &file)) {
         case 0:
-            mTaskMsg.Set(13, 0); task.opened = 1; task.unknown20 = (int)file;
-            if (mpDriver->GetOpenFileSize(file) != -1) {
-                task.Next(75); mTaskMsg.result = 0;
-                mTaskMsg.details.file = task.Handle(); mTaskMsg.details.fileName = task.info.name;
-            } else { task.Next(112); task.result = 14; }
+            mTaskMsg.Set(13, 0);
+            mTaskTrcLoadFile.opened = 1;
+            mTaskTrcLoadFile.unknown20 = (int)file;
+            if (mpDriver->GetOpenFileSize(file) == -1) {
+                mTaskTrcLoadFile.result = 14;
+                mTaskTrcLoadFile.Next(112);
+            } else {
+                mTaskMsg.result = 0;
+                mTaskMsg.details.file = mTaskTrcLoadFile.Handle();
+                mTaskMsg.details.fileName = mTaskTrcLoadFile.info.name;
+                mTaskTrcLoadFile.Next(75);
+            }
             break;
-        case 4: task.Next(121); task.result = 10; break;
-        case 6: task.Next(112); task.result = 14; break;
-        default: task.Next(112); task.result = 1; break;
+        case 4:
+            mTaskTrcLoadFile.result = 10;
+            mTaskTrcLoadFile.Next(121);
+            break;
+        case 6:
+            mTaskTrcLoadFile.result = 14;
+            mTaskTrcLoadFile.Next(112);
+            break;
+        default:
+            mTaskTrcLoadFile.result = 1;
+            mTaskTrcLoadFile.Next(112);
+            break;
         }
         break;
     }
     case 75:
-        if (!task.step) {
-            mTaskMsg.Prompt(24, 1);
-            mTaskMsg.args[1] = mTaskMsg.LcGetSlotString(task.card.slot);
-            Options1(mTaskMsg, 0, task.id);
-            mMsgTimer.Start(); task.step = 74;
-        } else if (task.step == 74) {
-            task.step = 75; mTaskMsg.Set(26, 0);
-            mReadFailed = 0; mUserMsg = UserMessage_None;
-        } else if (task.step == 75) {
-            if (mReadFailed) { task.Next(112); task.result = 15; }
-            else if (mUserMsg == 2) task.Next(77);
+        switch (mTaskTrcLoadFile.step) {
+        case 0:
+            mTaskMsg.AskSlot(24, mTaskTrcLoadFile.card.slot, 0, mTaskTrcLoadFile.id);
+            mMsgTimer.Start();
+            mTaskTrcLoadFile.step = 74;
+            break;
+        case 74:
+            mTaskMsg.Send(26);
+            mTaskTrcLoadFile.step = 75;
+            mReadFailed = 0;
+            mUserMsg = UserMessage_None;
+            break;
+        case 75:
+            if (mReadFailed) {
+                mTaskTrcLoadFile.result = 15;
+                mTaskTrcLoadFile.Next(112);
+            } else if (mUserMsg == 2)
+                mTaskTrcLoadFile.Next(77);
+            break;
         }
         break;
     case 77:
-        if (!task.step) {
-            task.step = 78; mTaskMsg.Set(28, 0); mUserMsg = UserMessage_None;
-        } else if (task.step == 78) {
-            if (mUserMsg == 6) { task.Next(121); task.result = 0; }
-            else if (mUserMsg == 7) { task.Next(112); task.result = 14; }
+        switch (mTaskTrcLoadFile.step) {
+        case 0:
+            mTaskMsg.Send(28);
+            mTaskTrcLoadFile.step = 78;
+            mUserMsg = UserMessage_None;
+            break;
+        case 78:
+            if (mUserMsg == 6) {
+                mTaskTrcLoadFile.result = 0;
+                mTaskTrcLoadFile.Next(121);
+            } else if (mUserMsg == 7) {
+                mTaskTrcLoadFile.result = 14;
+                mTaskTrcLoadFile.Next(112);
+            }
+            break;
         }
         break;
     case 112:
-        if (CheckCard(task.card) == 3) { task.Next(116); return; }
-        if (!task.step) {
-            if (task.opened) { mpDriver->CloseFile(task.Handle()); task.opened = 0; }
-            if (task.result == 14) {
-                mTaskMsg.Prompt(22, 3);
-                mTaskMsg.args[1] = task.info.Label(); mTaskMsg.args[2] = task.info.text28;
-                mTaskMsg.args[3] = mTaskMsg.LcGetSlotString(task.card.slot);
-                Options3(mTaskMsg, 37, task.id);
+        if (CheckCard(mTaskTrcLoadFile.card) == 3) {
+            mTaskTrcLoadFile.Next(116);
+            return;
+        }
+        switch (mTaskTrcLoadFile.step) {
+        case 0:
+            if (mTaskTrcLoadFile.opened) {
+                mpDriver->CloseFile(mTaskTrcLoadFile.Handle());
+                mTaskTrcLoadFile.opened = 0;
+            }
+            if (mTaskTrcLoadFile.result == 14) {
+                mTaskMsg.AskNamed(22, mTaskTrcLoadFile.card.slot, 37, mTaskTrcLoadFile.id,
+                    mTaskTrcLoadFile.info.Label(), mTaskTrcLoadFile.info.text28);
+                mUserMsg = UserMessage_None;
             } else {
-                mTaskMsg.Prompt(25, 1);
-                mTaskMsg.args[1] = mTaskMsg.LcGetSlotString(task.card.slot);
-                Options1(mTaskMsg, 5, task.id);
+                mTaskMsg.AskSlot(25, mTaskTrcLoadFile.card.slot, 5, mTaskTrcLoadFile.id);
+                mUserMsg = UserMessage_None;
             }
-            task.step = 113; mUserMsg = UserMessage_None;
-        } else if (task.step == 113 && mUserMsg) {
-            switch (Choice(task.result == 14 ? 37 : 5, task.id)) {
-            case 1: task.Next(99); break;
-            case 4: task.Next(121); task.result = 20; break;
-            case 32: task.Next(85); break;
+            mTaskTrcLoadFile.step = 113;
+            break;
+        case 113:
+            if (mUserMsg) {
+                int choice;
+                if (mTaskTrcLoadFile.result == 14)
+                    choice = Choice(37, mTaskTrcLoadFile.id);
+                else
+                    choice = Choice(5, mTaskTrcLoadFile.id);
+                switch (choice) {
+                case 1:
+                    mTaskTrcLoadFile.Next(99);
+                    break;
+                case 32:
+                    mTaskTrcLoadFile.Next(85);
+                    break;
+                case 4:
+                    mTaskTrcLoadFile.result = 20;
+                    mTaskTrcLoadFile.Next(121);
+                    break;
+                }
             }
+            break;
         }
         break;
     case 85:
-        if (CheckCard(task.card) == 3) { task.Next(116); return; }
-        if (!task.step) {
-            mTaskMsg.Prompt(28, 0); mTaskMsg.LC_SetOptions(36, 6, 0);
-            task.step = 86; mUserMsg = UserMessage_None;
-        } else if (task.step == 86 && mUserMsg) {
-            int choice = Choice(36, task.id);
-            if (choice == 4) { task.Next(121); task.result = 20; }
-            else if (choice == 32) task.Next(87);
+        if (CheckCard(mTaskTrcLoadFile.card) == 3) {
+            mTaskTrcLoadFile.Next(116);
+            return;
+        }
+        switch (mTaskTrcLoadFile.step) {
+        case 0:
+            mTaskMsg.Ask(28, 36, 6);
+            mUserMsg = UserMessage_None;
+            mTaskTrcLoadFile.step = 86;
+            break;
+        case 86:
+            if (mUserMsg) {
+                switch (Choice(36, mTaskTrcLoadFile.id)) {
+                case 32:
+                    mTaskTrcLoadFile.Next(87);
+                    break;
+                case 4:
+                    mTaskTrcLoadFile.result = 20;
+                    mTaskTrcLoadFile.Next(121);
+                    break;
+                }
+            }
+            break;
         }
         break;
     case 87:
-        mTaskMsg.Prompt(29, 1);
-        mTaskMsg.args[1] = mTaskMsg.LcGetSlotString(task.card.slot);
-        Options1(mTaskMsg, 0, task.id); mMsgTimer.Start();
-        task.driverResult = mpDriver->DeleteFile(task.card, &task.info);
-        if (!task.driverResult) { task.Next(121); task.result = 21; }
-        else { task.Next(114); task.result = task.driverResult == 5 ? 5 : 1; }
+        mTaskMsg.AskSlot(29, mTaskTrcLoadFile.card.slot, 0, mTaskTrcLoadFile.id);
+        mMsgTimer.Start();
+        mTaskTrcLoadFile.driverResult = mpDriver->DeleteFile(mTaskTrcLoadFile.card,
+            &mTaskTrcLoadFile.info);
+        switch (mTaskTrcLoadFile.driverResult) {
+        case 0:
+            mTaskTrcLoadFile.result = 21;
+            mTaskTrcLoadFile.Next(121);
+            break;
+        case 5:
+            mTaskTrcLoadFile.result = 5;
+            mTaskTrcLoadFile.Next(114);
+            break;
+        default:
+            mTaskTrcLoadFile.result = 1;
+            mTaskTrcLoadFile.Next(114);
+            break;
+        }
         break;
     case 114:
-        if (CheckCard(task.card) == 3) { task.Next(116); return; }
-        if (!task.step) {
-            mTaskMsg.Prompt(task.result == 5 ? 14 : 30, 1);
-            mTaskMsg.args[1] = mTaskMsg.LcGetSlotString(task.card.slot);
-            Options1(mTaskMsg, 5, task.result == 5 ? task.id : 6);
-            task.step = 115; mUserMsg = UserMessage_None;
-        } else if (task.step == 115 && mUserMsg) {
-            if (Choice(5, task.id) == 4) { task.Next(121); task.result = 1; }
-            else task.Next(99);
+        if (CheckCard(mTaskTrcLoadFile.card) == 3) {
+            mTaskTrcLoadFile.Next(116);
+            return;
+        }
+        switch (mTaskTrcLoadFile.step) {
+        case 0:
+            if (mTaskTrcLoadFile.result == 5)
+                mTaskMsg.AskSlot(14, mTaskTrcLoadFile.card.slot, 5, mTaskTrcLoadFile.id);
+            else
+                mTaskMsg.AskSlot(30, mTaskTrcLoadFile.card.slot, 5, 6);
+            mUserMsg = UserMessage_None;
+            mTaskTrcLoadFile.step = 115;
+            break;
+        case 115:
+            if (mUserMsg) {
+                if (Choice(5, mTaskTrcLoadFile.id) == 4) {
+                    mTaskTrcLoadFile.result = 1;
+                    mTaskTrcLoadFile.Next(121);
+                } else
+                    mTaskTrcLoadFile.Next(99);
+            }
+            break;
         }
         break;
     case 116:
-        if (!task.step) {
-            mpDriver->Unmount(task.card); task.mounted = 0; task.step = 103;
-            mTaskTrcMount.Start(task.card, task.id);
-        } else if (task.step == 103) {
-            task.Next(121);
-            if (mTaskTrcMount.result != 0 && mTaskTrcMount.result != 3) {
-                task.result = 20; task.mounted = 0;
-            } else { task.result = 24; task.mounted = 1; }
+        switch (mTaskTrcLoadFile.step) {
+        case 0:
+            mpDriver->Unmount(mTaskTrcLoadFile.card);
+            mTaskTrcLoadFile.mounted = 0;
+            mTaskTrcLoadFile.step = 103;
+            mTaskTrcMount.Start(mTaskTrcLoadFile.card, mTaskTrcLoadFile.id);
+            break;
+        case 103:
+            mTaskTrcLoadFile.Next(121);
+            if (mTaskTrcMount.result == 0 || mTaskTrcMount.result == 3) {
+                mTaskTrcLoadFile.mounted = 1;
+                mTaskTrcLoadFile.result = 24;
+            } else {
+                mTaskTrcLoadFile.mounted = 0;
+                mTaskTrcLoadFile.result = 20;
+            }
+            break;
         }
         break;
     case 121:
-        if (task.opened) {
-            task.opened = 0;
-            if (mpDriver->CloseFile(task.Handle())) task.Next(112);
+        if (mTaskTrcLoadFile.opened) {
+            mTaskTrcLoadFile.opened = 0;
+            if (mpDriver->CloseFile(mTaskTrcLoadFile.Handle()))
+                mTaskTrcLoadFile.Next(112);
         }
         // Completion still runs when CloseFile changes the state above.
-        if (task.mounted) { mpDriver->Unmount(task.card); task.mounted = 0; }
-        mTaskMsg.Set(4, task.result); task.End();
+        if (mTaskTrcLoadFile.mounted) {
+            mpDriver->Unmount(mTaskTrcLoadFile.card);
+            mTaskTrcLoadFile.mounted = 0;
+        }
+        mTaskMsg.Set(4, mTaskTrcLoadFile.result);
+        mTaskTrcLoadFile.End();
         break;
     }
 }
 
 void GCInterface::UpdateTaskTrcSaveFile() {
-    TaskTrcSave &task = mTaskTrcSaveFile;
-    if (!mMsgTimer.Ready()) return;
-    switch (task.state) {
+    if (!mMsgTimer.Ready())
+        return;
+    switch ((TrcState)mTaskTrcSaveFile.state) {
     case 0:
-        task.Next(99); task.mounted = 0;
+        mTaskTrcSaveFile.mounted = 0;
+        mTaskTrcSaveFile.Next(99);
         // Fall through to mount.
     case 99:
-        if (!task.step) {
-            task.result = 27;
-            if (task.mounted) { mpDriver->Unmount(task.card); task.mounted = 0; }
-            task.step = 103; mTaskTrcMount.Start(task.card, task.id);
-        } else if (task.step == 103) {
-            if (mTaskTrcMount.result != 0 && mTaskTrcMount.result != 3) {
-                task.Next(121); task.result = mTaskTrcMount.result; task.mounted = 0;
-            } else { task.Next(24); task.mounted = 1; }
+        switch (mTaskTrcSaveFile.step) {
+        case 0:
+            mTaskTrcSaveFile.result = 27;
+            if (mTaskTrcSaveFile.mounted) {
+                mpDriver->Unmount(mTaskTrcSaveFile.card);
+                mTaskTrcSaveFile.mounted = 0;
+            }
+            mTaskTrcSaveFile.step = 103;
+            mTaskTrcMount.Start(mTaskTrcSaveFile.card, mTaskTrcSaveFile.id);
+            break;
+        case 103:
+            if (mTaskTrcMount.result == 0 || mTaskTrcMount.result == 3) {
+                mTaskTrcSaveFile.mounted = 1;
+                mTaskTrcSaveFile.Next(24);
+            } else {
+                mTaskTrcSaveFile.mounted = 0;
+                mTaskTrcSaveFile.result = mTaskTrcMount.result;
+                mTaskTrcSaveFile.Next(121);
+            }
+            break;
         }
         break;
     case 24:
-        if (!task.step) {
-            task.step = 25;
-            mTaskTrcCheckSpace.Start(task.card, task.info, task.id, false);
-        } else if (task.step == 25) {
+        switch (mTaskTrcSaveFile.step) {
+        case 0:
+            mTaskTrcSaveFile.step = 25;
+            mTaskTrcCheckSpace.Start(mTaskTrcSaveFile.card, mTaskTrcSaveFile.info,
+                mTaskTrcSaveFile.id, false);
+            break;
+        case 25:
+            mTaskTrcSaveFile.result = mTaskTrcCheckSpace.result;
             switch (mTaskTrcCheckSpace.choice) {
-            case 1: task.Next(99); task.result = mTaskTrcCheckSpace.result; break;
-            case 0:
-                task.Next(mTaskTrcCheckSpace.result == 3 ? 116 : mTaskTrcCheckSpace.exists ? 60 : 108);
-                task.result = mTaskTrcCheckSpace.result;
+            case 4:
+                mTaskTrcSaveFile.result = 20;
+                mTaskTrcSaveFile.Next(121);
                 break;
-            case 4: task.Next(121); task.result = 20; break;
-            default: task.Next(121); task.result = 1; break;
+            case 1:
+                mTaskTrcSaveFile.Next(99);
+                break;
+            case 0:
+                if (mTaskTrcCheckSpace.result == 3)
+                    mTaskTrcSaveFile.Next(116);
+                else if (mTaskTrcCheckSpace.exists)
+                    mTaskTrcSaveFile.Next(60);
+                else
+                    mTaskTrcSaveFile.Next(108);
+                break;
+            default:
+                mTaskTrcSaveFile.result = 1;
+                mTaskTrcSaveFile.Next(121);
+                break;
             }
+            break;
         }
         break;
     case 60:
-        if (CheckCard(task.card) == 3) { task.Next(116); return; }
-        if (!task.step) {
-            mTaskMsg.Prompt(18, 4);
-            mTaskMsg.args[1] = task.info.Label(); mTaskMsg.args[2] = task.info.text24;
-            mTaskMsg.args[3] = task.info.text28;
-            mTaskMsg.args[4] = mTaskMsg.LcGetSlotString(task.card.slot);
-            Options4(mTaskMsg, 12, task.id); task.step = 61; mUserMsg = UserMessage_None;
-        } else if (task.step == 61 && mUserMsg) {
-            int choice = Choice(12, task.id);
-            if (choice == 4) { task.Next(121); task.result = 20; }
-            else if (choice == 8) task.Next(108);
+        if (CheckCard(mTaskTrcSaveFile.card) == 3) {
+            mTaskTrcSaveFile.Next(116);
+            return;
+        }
+        switch (mTaskTrcSaveFile.step) {
+        case 0:
+            mTaskMsg.AskReplace(18, mTaskTrcSaveFile.card.slot, 12, mTaskTrcSaveFile.id,
+                mTaskTrcSaveFile.info.Label(), mTaskTrcSaveFile.info.text24,
+                mTaskTrcSaveFile.info.text28);
+            mUserMsg = UserMessage_None;
+            mTaskTrcSaveFile.step = 61;
+            break;
+        case 61:
+            if (mUserMsg) {
+                switch (Choice(12, mTaskTrcSaveFile.id)) {
+                case 8:
+                    mTaskTrcSaveFile.Next(108);
+                    break;
+                case 4:
+                    mTaskTrcSaveFile.result = 20;
+                    mTaskTrcSaveFile.Next(121);
+                    break;
+                }
+            }
+            break;
         }
         break;
     case 108:
-        if (CheckCard(task.card) == 3) { task.Next(116); return; }
-        if (!task.step) {
-            mTaskMsg.Prompt(19, 1); mTaskMsg.args[1] = mTaskMsg.LcGetSlotString(task.card.slot);
-            Options1(mTaskMsg, 512, task.id); task.step = 95; mUserMsg = UserMessage_None;
-        } else if (task.step == 95 && mUserMsg) task.Next(79);
+        if (CheckCard(mTaskTrcSaveFile.card) == 3) {
+            mTaskTrcSaveFile.Next(116);
+            return;
+        }
+        switch (mTaskTrcSaveFile.step) {
+        case 0:
+            mTaskMsg.AskSlot(19, mTaskTrcSaveFile.card.slot, 512, mTaskTrcSaveFile.id);
+            mUserMsg = UserMessage_None;
+            mTaskTrcSaveFile.step = 95;
+            break;
+        case 95:
+            if (mUserMsg) {
+                mTaskTrcSaveFile.Next(79);
+            }
+            break;
+        }
         break;
     case 79:
-        if (!task.step) {
-            mTaskMsg.Prompt(20, 1); mTaskMsg.args[1] = mTaskMsg.LcGetSlotString(task.card.slot);
-            Options1(mTaskMsg, 0, task.id); mMsgTimer.Start(); task.step = 79;
-        } else if (task.step == 79) {
-            if (mTaskTrcStartGame.useTemporary) task.info.name = mTaskTrcStartGame.temporaryName;
-            task.driverResult = mpDriver->OpenFile(task.card, &task.info, (FileOpenMode)512, &task.handle);
-            if (!task.driverResult) {
-                task.Next(66); task.result = 0; task.opened = 1;
-                mTaskMsg.Set(13, 0); mTaskMsg.details.file = task.handle;
-                mTaskMsg.details.fileName = task.info.name;
+        switch (mTaskTrcSaveFile.step) {
+        case 0:
+            mTaskMsg.AskSlot(20, mTaskTrcSaveFile.card.slot, 0, mTaskTrcSaveFile.id);
+            mMsgTimer.Start();
+            mTaskTrcSaveFile.step = 79;
+            break;
+        case 79:
+            if (mTaskTrcStartGame.useTemporary)
+                mTaskTrcSaveFile.info.name = mTaskTrcStartGame.temporaryName;
+            mTaskTrcSaveFile.driverResult = mpDriver->OpenFile(mTaskTrcSaveFile.card,
+                &mTaskTrcSaveFile.info, (FileOpenMode)512, &mTaskTrcSaveFile.handle);
+            if (!mTaskTrcSaveFile.driverResult) {
+                mTaskTrcSaveFile.opened = 1;
+                mTaskTrcSaveFile.result = 0;
+                mTaskMsg.Set(13, 0);
+                mTaskMsg.details.file = mTaskTrcSaveFile.handle;
+                mTaskMsg.details.fileName = mTaskTrcSaveFile.info.name;
+                mTaskTrcSaveFile.Next(66);
             } else {
-                task.result = task.driverResult == 5 ? 5 : 1;
+                if (mTaskTrcSaveFile.driverResult == 5)
+                    mTaskTrcSaveFile.result = 5;
+                else
+                    mTaskTrcSaveFile.result = 1;
                 if (mTaskTrcStartGame.useTemporary) {
-                    task.info.name = mTaskTrcStartGame.temporaryName;
-                    mpDriver->DeleteFile(task.card, &task.info);
+                    mTaskTrcSaveFile.info.name = mTaskTrcStartGame.temporaryName;
+                    mpDriver->DeleteFile(mTaskTrcSaveFile.card, &mTaskTrcSaveFile.info);
                 }
-                task.Next(121);
+                mTaskTrcSaveFile.Next(121);
             }
+            break;
         }
         break;
     case 66:
-        if (!task.step) {
-            task.step = 67; mTaskMsg.Set(27, 0); mWriteFailed = 0; mUserMsg = UserMessage_None;
-        } else if (task.step == 67) {
-            if (mWriteFailed) task.result = 1;
-            else if (mUserMsg == 1) task.result = 0;
-            else return;
-            task.Next(121);
+        switch (mTaskTrcSaveFile.step) {
+        case 0:
+            mTaskMsg.Send(27);
+            mTaskTrcSaveFile.step = 67;
+            mWriteFailed = 0;
+            mUserMsg = UserMessage_None;
+            break;
+        case 67:
+            if (mWriteFailed)
+                mTaskTrcSaveFile.result = 1;
+            else if (mUserMsg == 1)
+                mTaskTrcSaveFile.result = 0;
+            else
+                return;
+            mTaskTrcSaveFile.Next(121);
+            break;
         }
         break;
-    case 121:
-        if (task.opened) { mpDriver->CloseFile(task.handle); task.opened = 0; }
-        if (!task.result) {
-            if (mTaskTrcStartGame.useTemporary) {
-                task.info.name = task.originalName; mpDriver->DeleteFile(task.card, &task.info);
-                task.info.name = mTaskTrcStartGame.temporaryName;
-                mpDriver->RenameFile(task.card, &task.info, task.originalName);
-            }
-            task.Next(122);
-        } else if (task.result == 20 || task.result == 24) task.Next(122);
-        else task.Next(69);
-        break;
     case 69:
-        if (CheckCard(task.card) == 3) { task.Next(116); return; }
-        if (!task.step) {
-            if (task.driverResult == 5) task.result = 5;
-            mTaskMsg.Prompt(task.driverResult == 5 ? 14 : 21, 1);
-            mTaskMsg.args[1] = mTaskMsg.LcGetSlotString(task.card.slot);
-            Options1(mTaskMsg, 5, task.id); task.step = 70; mUserMsg = UserMessage_None;
-        } else if (task.step == 70 && mUserMsg) {
-            task.choice = Choice(5, task.id); task.Next(task.choice == 4 ? 122 : 99);
+        if (CheckCard(mTaskTrcSaveFile.card) == 3) {
+            mTaskTrcSaveFile.Next(116);
+            return;
+        }
+        switch (mTaskTrcSaveFile.step) {
+        case 0:
+            if (mTaskTrcSaveFile.driverResult == 5) {
+                mTaskTrcSaveFile.result = 5;
+                mTaskMsg.AskSlot(14, mTaskTrcSaveFile.card.slot, 5, mTaskTrcSaveFile.id);
+            } else {
+                mTaskMsg.AskSlot(21, mTaskTrcSaveFile.card.slot, 5, mTaskTrcSaveFile.id);
+            }
+            mUserMsg = UserMessage_None;
+            mTaskTrcSaveFile.step = 70;
+            break;
+        case 70:
+            if (mUserMsg) {
+                mTaskTrcSaveFile.choice = Choice(5, mTaskTrcSaveFile.id);
+                if (mTaskTrcSaveFile.choice == 4)
+                    mTaskTrcSaveFile.Next(122);
+                else
+                    mTaskTrcSaveFile.Next(99);
+            }
+            break;
         }
         break;
     case 116:
-        if (!task.step) {
-            mpDriver->Unmount(task.card); task.mounted = 0; task.step = 103;
-            mTaskTrcMount.Start(task.card, task.id);
-        } else if (task.step == 103) {
-            task.Next(121);
-            if (mTaskTrcMount.result != 0 && mTaskTrcMount.result != 3) {
-                task.result = 20; task.mounted = 0;
-            } else { task.result = 24; task.mounted = 1; }
+        switch (mTaskTrcSaveFile.step) {
+        case 0:
+            mpDriver->Unmount(mTaskTrcSaveFile.card);
+            mTaskTrcSaveFile.mounted = 0;
+            mTaskTrcSaveFile.step = 103;
+            mTaskTrcMount.Start(mTaskTrcSaveFile.card, mTaskTrcSaveFile.id);
+            break;
+        case 103:
+            mTaskTrcSaveFile.Next(121);
+            if (mTaskTrcMount.result == 0 || mTaskTrcMount.result == 3) {
+                mTaskTrcSaveFile.mounted = 1;
+                mTaskTrcSaveFile.result = 24;
+            } else {
+                mTaskTrcSaveFile.mounted = 0;
+                mTaskTrcSaveFile.result = 20;
+            }
+            break;
+        }
+        break;
+    case 121:
+        if (mTaskTrcSaveFile.opened) {
+            mpDriver->CloseFile(mTaskTrcSaveFile.handle);
+            mTaskTrcSaveFile.opened = 0;
+        }
+        switch (mTaskTrcSaveFile.result) {
+        case 0:
+            if (mTaskTrcStartGame.useTemporary) {
+                mTaskTrcSaveFile.info.name = mTaskTrcSaveFile.originalName;
+                mpDriver->DeleteFile(mTaskTrcSaveFile.card, &mTaskTrcSaveFile.info);
+                mTaskTrcSaveFile.info.name = mTaskTrcStartGame.temporaryName;
+                mpDriver->RenameFile(mTaskTrcSaveFile.card, &mTaskTrcSaveFile.info,
+                    mTaskTrcSaveFile.originalName);
+            }
+            mTaskTrcSaveFile.Next(122);
+            break;
+        case 20:
+        case 24:
+            mTaskTrcSaveFile.Next(122);
+            break;
+        case 1:
+        case 5:
+        case 10:
+        default:
+            mTaskTrcSaveFile.Next(69);
+            break;
         }
         break;
     case 122:
-        if (task.mounted) { mpDriver->Unmount(task.card); task.mounted = 0; }
-        mTaskMsg.Set(5, task.result); task.End();
+        if (mTaskTrcSaveFile.mounted) {
+            mpDriver->Unmount(mTaskTrcSaveFile.card);
+            mTaskTrcSaveFile.mounted = 0;
+        }
+        mTaskMsg.Set(5, mTaskTrcSaveFile.result);
+        mTaskTrcSaveFile.End();
         break;
     }
 }
 
 void GCInterface::UpdateTaskTrcDeleteFile() {
-    TaskTrcDelete &task = mTaskTrcDeleteFile;
-    if (!mMsgTimer.Ready()) return;
-    switch (task.state) {
+    if (!mMsgTimer.Ready())
+        return;
+    switch ((TrcState)mTaskTrcDeleteFile.state) {
     case 0:
-        task.Next(99); task.mounted = 0;
+        mTaskTrcDeleteFile.mounted = 0;
+        mTaskTrcDeleteFile.Next(99);
         // Fall through to mount.
     case 99:
-        if (!task.step) {
-            task.result = 27;
-            if (task.mounted) { mpDriver->Unmount(task.card); task.mounted = 0; }
-            task.step = 103; mTaskTrcMount.Start(task.card, 5);
-        } else if (task.step == 103) {
-            if (!mTaskTrcMount.result) { task.Next(85); task.mounted = 1; }
-            else if (mTaskTrcMount.result == 3) { task.Next(116); task.mounted = 1; }
-            else { task.Next(122); task.result = mTaskTrcMount.result; task.mounted = 0; }
+        switch (mTaskTrcDeleteFile.step) {
+        case 0:
+            mTaskTrcDeleteFile.result = 27;
+            if (mTaskTrcDeleteFile.mounted) {
+                mpDriver->Unmount(mTaskTrcDeleteFile.card);
+                mTaskTrcDeleteFile.mounted = 0;
+            }
+            mTaskTrcDeleteFile.step = 103;
+            mTaskTrcMount.Start(mTaskTrcDeleteFile.card, 5);
+            break;
+        case 103:
+            switch (mTaskTrcMount.result) {
+            case 0:
+                mTaskTrcDeleteFile.mounted = 1;
+                mTaskTrcDeleteFile.Next(85);
+                break;
+            case 3:
+                mTaskTrcDeleteFile.mounted = 1;
+                mTaskTrcDeleteFile.Next(116);
+                break;
+            default:
+                mTaskTrcDeleteFile.mounted = 0;
+                mTaskTrcDeleteFile.result = mTaskTrcMount.result;
+                mTaskTrcDeleteFile.Next(122);
+                break;
+            }
+            break;
         }
         break;
     case 85:
-        if (CheckCard(task.card) == 3) { task.Next(116); return; }
-        if (!task.step) {
-            mTaskMsg.Prompt(28, 0); mTaskMsg.LC_SetOptions(36, task.id, 0);
-            task.step = 86; mUserMsg = UserMessage_None;
-        } else if (task.step == 86 && mUserMsg) {
-            task.choice = Choice(36, task.id);
-            if (task.choice == 4) { task.Next(121); task.result = 20; }
-            else if (task.choice == 32) task.Next(87);
+        if (CheckCard(mTaskTrcDeleteFile.card) == 3) {
+            mTaskTrcDeleteFile.Next(116);
+            return;
+        }
+        switch (mTaskTrcDeleteFile.step) {
+        case 0:
+            mTaskMsg.Ask(28, 36, mTaskTrcDeleteFile.id);
+            mUserMsg = UserMessage_None;
+            mTaskTrcDeleteFile.step = 86;
+            break;
+        case 86:
+            if (mUserMsg) {
+                mTaskTrcDeleteFile.choice = Choice(36, mTaskTrcDeleteFile.id);
+                switch (mTaskTrcDeleteFile.choice) {
+                case 32:
+                    mTaskTrcDeleteFile.Next(87);
+                    break;
+                case 4:
+                    mTaskTrcDeleteFile.result = 20;
+                    mTaskTrcDeleteFile.Next(121);
+                    break;
+                }
+            }
+            break;
         }
         break;
-    case 87:
-        mTaskMsg.Prompt(29, 1); mTaskMsg.args[1] = mTaskMsg.LcGetSlotString(task.card.slot);
-        Options1(mTaskMsg, 0, task.id); mMsgTimer.Start();
-        task.driverResult = mpDriver->DeleteFile(task.card, &task.info);
-        task.Next(121);
-        if (task.driverResult == 3 || task.driverResult == 4) task.result = 10;
-        else if (task.driverResult == 0 || task.driverResult == 5) task.result = task.driverResult;
-        else task.result = 1;
+    case 87: {
+        mTaskMsg.AskSlot(29, mTaskTrcDeleteFile.card.slot, 0, mTaskTrcDeleteFile.id);
+        mMsgTimer.Start();
+        int status = mpDriver->DeleteFile(mTaskTrcDeleteFile.card, &mTaskTrcDeleteFile.info);
+        mTaskTrcDeleteFile.driverResult = status;
+        switch (status) {
+        case 3:
+        case 4:
+            mTaskTrcDeleteFile.result = 10;
+            break;
+        case 0:
+            mTaskTrcDeleteFile.result = 0;
+            break;
+        case 5:
+            mTaskTrcDeleteFile.result = 5;
+            break;
+        default:
+            mTaskTrcDeleteFile.result = 1;
+            break;
+        }
+        mTaskTrcDeleteFile.Next(121);
         break;
+    }
     case 121:
-        task.Next(task.result == 0 || task.result == 20 || task.result == 24 ? 122 : 114);
+        mTaskTrcDeleteFile.Next(122);
+        switch (mTaskTrcDeleteFile.result) {
+        case 0:
+        case 20:
+        case 24:
+            break;
+        case 1:
+        case 5:
+        case 10:
+        default:
+            mTaskTrcDeleteFile.Next(114);
+            break;
+        }
         break;
     case 114:
-        if (CheckCard(task.card) == 3) { task.Next(116); return; }
-        if (!task.step) {
-            mTaskMsg.Prompt(task.result == 5 ? 14 : 30, 1);
-            mTaskMsg.args[1] = mTaskMsg.LcGetSlotString(task.card.slot);
-            Options1(mTaskMsg, 5, task.result == 5 ? 5 : task.id);
-            task.step = 115; mUserMsg = UserMessage_None;
-        } else if (task.step == 115 && mUserMsg) {
-            task.choice = Choice(5, task.id);
-            if (task.choice == 4) { task.Next(122); task.result = 20; }
-            else task.Next(99);
+        if (CheckCard(mTaskTrcDeleteFile.card) == 3) {
+            mTaskTrcDeleteFile.Next(116);
+            return;
+        }
+        switch (mTaskTrcDeleteFile.step) {
+        case 0:
+            if (mTaskTrcDeleteFile.result == 5)
+                mTaskMsg.AskSlot(14, mTaskTrcDeleteFile.card.slot, 5, 5);
+            else
+                mTaskMsg.AskSlot(30, mTaskTrcDeleteFile.card.slot, 5, mTaskTrcDeleteFile.id);
+            mUserMsg = UserMessage_None;
+            mTaskTrcDeleteFile.step = 115;
+            break;
+        case 115:
+            if (mUserMsg) {
+                mTaskTrcDeleteFile.choice = Choice(5, mTaskTrcDeleteFile.id);
+                if (mTaskTrcDeleteFile.choice == 4) {
+                    mTaskTrcDeleteFile.result = 20;
+                    mTaskTrcDeleteFile.Next(122);
+                } else {
+                    mTaskTrcDeleteFile.Next(99);
+                }
+            }
+            break;
         }
         break;
     case 116:
-        if (!task.step) {
-            mpDriver->Unmount(task.card); task.mounted = 0; task.step = 103;
-            mTaskTrcMount.Start(task.card, task.id);
-        } else if (task.step == 103) {
-            task.Next(121);
-            if (mTaskTrcMount.result != 0 && mTaskTrcMount.result != 3) {
-                task.result = 20; task.mounted = 0;
-            } else { task.result = 24; task.mounted = 1; }
+        switch (mTaskTrcDeleteFile.step) {
+        case 0:
+            mpDriver->Unmount(mTaskTrcDeleteFile.card);
+            mTaskTrcDeleteFile.mounted = 0;
+            mTaskTrcDeleteFile.step = 103;
+            mTaskTrcMount.Start(mTaskTrcDeleteFile.card, mTaskTrcDeleteFile.id);
+            break;
+        case 103:
+            mTaskTrcDeleteFile.Next(121);
+            if (mTaskTrcMount.result == 0 || mTaskTrcMount.result == 3) {
+                mTaskTrcDeleteFile.mounted = 1;
+                mTaskTrcDeleteFile.result = 24;
+            } else {
+                mTaskTrcDeleteFile.mounted = 0;
+                mTaskTrcDeleteFile.result = 20;
+            }
+            break;
         }
         break;
     case 122:
-        if (task.mounted) { mpDriver->Unmount(task.card); task.mounted = 0; }
-        mTaskMsg.Set(6, task.result); task.End();
+        if (mTaskTrcDeleteFile.mounted) {
+            mpDriver->Unmount(mTaskTrcDeleteFile.card);
+            mTaskTrcDeleteFile.mounted = 0;
+        }
+        mTaskMsg.Set(6, mTaskTrcDeleteFile.result);
+        mTaskTrcDeleteFile.End();
         break;
     }
 }
 
 void GCInterface::UpdateTaskTrcListFiles() {
-    if (!mMsgTimer.Ready()) return;
+    if (!mMsgTimer.Ready())
+        return;
     GCMessage *found;
-    switch (mTaskTrcListFiles.state) {
+    switch ((TrcState)mTaskTrcListFiles.state) {
     case 0:
-        mTaskTrcListFiles.state = 99;
-        mTaskTrcListFiles.step = 0;
-        mTaskTrcListFiles.result = 27;
         mTaskTrcListFiles.mounted = 0;
+        mTaskTrcListFiles.result = 27;
+        mTaskTrcListFiles.Next(99);
         // Fall through to mount.
     case 99:
-        if (mTaskTrcListFiles.step == 0) {
+        switch (mTaskTrcListFiles.step) {
+        case 0:
             mTaskTrcListFiles.step = 103;
             mTaskTrcMount.Start(mTaskTrcListFiles.card, 7);
-        } else if (mTaskTrcListFiles.step == 103) {
-            mTaskTrcListFiles.result = mTaskTrcMount.result;
-            mTaskTrcListFiles.step = 0;
+            break;
+        case 103:
             if (mTaskTrcMount.result == 0) {
                 mTaskTrcListFiles.mounted = 1;
-                mTaskTrcListFiles.state = 12;
-            } else mTaskTrcListFiles.state = 121;
+                mTaskTrcListFiles.result = mTaskTrcMount.result;
+                mTaskTrcListFiles.Next(12);
+            } else {
+                mTaskTrcListFiles.result = mTaskTrcMount.result;
+                mTaskTrcListFiles.Next(121);
+            }
+            break;
         }
         break;
     case 12:
-        if (mTaskTrcListFiles.step == 0) {
+        switch (mTaskTrcListFiles.step) {
+        case 0:
             found = Find(mTaskTrcListFiles.card, mTaskTrcListFiles.info.name, true);
             if (found->result == 11) {
-                mTaskTrcListFiles.state = 121;
-                mTaskTrcListFiles.step = 0;
                 mTaskTrcListFiles.result = 11;
+                mTaskTrcListFiles.Next(121);
             } else {
                 mTaskMsg = *found;
                 mTaskTrcListFiles.step = 11;
             }
-        } else if (mTaskTrcListFiles.step == 11) {
+            break;
+        case 11:
             found = Find(mTaskTrcListFiles.card, mTaskTrcListFiles.info.name, false);
-            if (found->result == 11) {
-                mTaskTrcListFiles.state = 121;
-                mTaskTrcListFiles.step = 0;
-            } else mTaskMsg = *found;
+            if (found->result == 11)
+                mTaskTrcListFiles.Next(121);
+            else
+                mTaskMsg = *found;
+            break;
         }
         break;
     case 121:
@@ -509,249 +884,415 @@ void GCInterface::UpdateTaskTrcListFiles() {
 }
 
 void GCInterface::UpdateTaskTrcMountCard() {
-    TaskTrcMount &task = mTaskTrcMount;
-    TaskTrcMountOperation &operation = mTaskTrcMountOperation;
-    switch (task.state) {
-    case 0: task.Next(99); break;
+    switch ((TrcState)mTaskTrcMount.state) {
+    case 0:
+        mTaskTrcMount.Next(99);
+        break;
     case 99:
-        if (task.mounted) { mpDriver->Unmount(task.card); task.mounted = 0; }
-        task.Next(100); operation.Start(task.card, task.parentID);
+        if (mTaskTrcMount.mounted) {
+            mpDriver->Unmount(mTaskTrcMount.card);
+            mTaskTrcMount.mounted = 0;
+        }
+        mTaskTrcMount.Next(100);
+        mTaskTrcMountOperation.Start(mTaskTrcMount.card, mTaskTrcMount.parentID);
         break;
     case 100:
-        task.mounted = operation.mounted; task.keepMounted = operation.success;
-        task.choice = operation.choice; task.card = operation.card;
-        if (CheckCard(task.card) == 3) task.removed = 1;
-        if (task.choice == 2) {
-            mTaskMsg.Prompt(26, 0); mTaskMsg.LC_SetOptions(68, task.parentID, 0);
-            task.Next(63); mUserMsg = UserMessage_None;
-        } else task.Next(task.choice == 1 ? 99 : task.choice == 4 ? 121 : 101);
+        mTaskTrcMount.mounted = mTaskTrcMountOperation.mounted;
+        mTaskTrcMount.keepMounted = mTaskTrcMountOperation.success;
+        mTaskTrcMount.choice = mTaskTrcMountOperation.choice;
+        mTaskTrcMount.card = mTaskTrcMountOperation.card;
+        if (CheckCard(mTaskTrcMount.card) == 3)
+            mTaskTrcMount.removed = 1;
+        switch (mTaskTrcMount.choice) {
+        case 1:
+            mTaskTrcMount.Next(99);
+            break;
+        case 2:
+            mTaskMsg.Ask(26, 68, mTaskTrcMount.parentID);
+            mTaskTrcMount.Next(63);
+            mUserMsg = UserMessage_None;
+            break;
+        case 4:
+            mTaskTrcMount.Next(121);
+            break;
+        default:
+            mTaskTrcMount.Next(101);
+            break;
+        }
         break;
     case 63:
         if (!mUserMsg) {
-            if (CheckCard(task.card) == 3) { task.Next(116); task.result = 3; }
+            if (CheckCard(mTaskTrcMount.card) == 3) {
+                mTaskTrcMount.result = 3;
+                mTaskTrcMount.Next(116);
+            }
             return;
         }
-        task.choice = Choice(68, task.parentID);
-        if (task.choice != 64) { task.Next(121); return; }
-        mTaskMsg.Prompt(27, 1); mTaskMsg.args[1] = mTaskMsg.LcGetSlotString(task.card.slot);
-        Options1(mTaskMsg, 0, task.parentID); mMsgTimer.Start();
-        task.formatResult = mpDriver->FormatCard(task.card); task.Next(59);
+        mTaskTrcMount.choice = Choice(68, mTaskTrcMount.parentID);
+        if (mTaskTrcMount.choice == 64) {
+            mTaskMsg.AskSlot(27, mTaskTrcMount.card.slot, 0, mTaskTrcMount.parentID);
+            mMsgTimer.Start();
+            mTaskTrcMount.formatResult = mpDriver->FormatCard(mTaskTrcMount.card);
+            mTaskTrcMount.Next(59);
+        } else {
+            mTaskTrcMount.Next(121);
+        }
         break;
     case 59:
-        if (!mMsgTimer.Ready()) return;
+        if (!mMsgTimer.Ready())
+            return;
         mMsgTimer.active = 0;
-        if (task.formatResult == 3) task.Next(116);
-        else if (!task.formatResult) { task.Next(121); task.choice = 0; task.keepMounted = 1; }
-        else {
-            mTaskMsg.Prompt(14, 1); mTaskMsg.args[1] = mTaskMsg.LcGetSlotString(task.card.slot);
-            Options1(mTaskMsg, 5, task.parentID); task.Next(104); mUserMsg = UserMessage_None;
+        switch (mTaskTrcMount.formatResult) {
+        case 0:
+            mTaskTrcMount.choice = 0;
+            mTaskTrcMount.keepMounted = 1;
+            mTaskTrcMount.Next(121);
+            break;
+        case 3:
+            mTaskTrcMount.Next(116);
+            break;
+        case 5:
+        default:
+            mTaskMsg.AskSlot(14, mTaskTrcMount.card.slot, 5, mTaskTrcMount.parentID);
+            mTaskTrcMount.Next(104);
+            mUserMsg = UserMessage_None;
+            break;
         }
         break;
     case 104:
         if (!mUserMsg) {
-            if (CheckCard(task.card) == 3) task.Next(99);
+            if (CheckCard(mTaskTrcMount.card) == 3)
+                mTaskTrcMount.Next(99);
             return;
         }
-        task.choice = Choice(5, task.parentID); task.Next(101);
+        mTaskTrcMount.choice = Choice(5, mTaskTrcMount.parentID);
+        mTaskTrcMount.Next(101);
         break;
-    case 101: task.Next(task.choice == 1 ? 99 : 121); break;
+    case 101:
+        if (mTaskTrcMount.choice == 1)
+            mTaskTrcMount.Next(99);
+        else
+            mTaskTrcMount.Next(121);
+        break;
     case 116:
-        mTaskMsg.Prompt(35, 1); task.result = 1;
-        mTaskMsg.args[1] = mTaskMsg.LcGetSlotString(task.card.slot);
-        Options1(mTaskMsg, 512, task.id); task.Next(117); mUserMsg = UserMessage_None;
+        mTaskTrcMount.result = 1;
+        mTaskMsg.AskSlot(35, mTaskTrcMount.card.slot, 512, mTaskTrcMount.id);
+        mTaskTrcMount.Next(117);
+        mUserMsg = UserMessage_None;
         break;
     case 117:
-        if (mUserMsg) task.Next(99);
+        if (mUserMsg)
+            mTaskTrcMount.Next(99);
         break;
     case 121:
-        if (task.mounted && !task.keepMounted) { mpDriver->Unmount(task.card); task.mounted = 0; }
-        if (!task.choice) task.result = task.removed ? 3 : 0;
-        else if (task.choice == 4) task.result = 20;
-        else if (!operation.foundCard) task.result = operation.wrongDevice ? 6 : 2;
-        else if (operation.ioError) task.result = 5;
-        else task.result = task.keepMounted ? 1 : 4;
-        task.End();
+        if (mTaskTrcMount.mounted && !mTaskTrcMount.keepMounted) {
+            mpDriver->Unmount(mTaskTrcMount.card);
+            mTaskTrcMount.mounted = 0;
+        }
+        switch (mTaskTrcMount.choice) {
+        case 0:
+            if (mTaskTrcMount.removed)
+                mTaskTrcMount.result = 3;
+            else
+                mTaskTrcMount.result = 0;
+            break;
+        case 4:
+            mTaskTrcMount.result = 20;
+            break;
+        default:
+            if (!mTaskTrcMountOperation.foundCard) {
+                if (mTaskTrcMountOperation.wrongDevice)
+                    mTaskTrcMount.result = 6;
+                else
+                    mTaskTrcMount.result = 2;
+            } else if (mTaskTrcMountOperation.ioError) {
+                mTaskTrcMount.result = 5;
+            } else if (!mTaskTrcMount.keepMounted) {
+                mTaskTrcMount.result = 4;
+            } else {
+                mTaskTrcMount.result = 1;
+            }
+            break;
+        }
+        mTaskTrcMount.End();
         break;
     }
 }
 
 void GCInterface::UpdateTaskTrcMountCardOperation() {
-    TaskTrcMountOperation &task = mTaskTrcMountOperation;
-    switch (task.state) {
+    switch ((TrcState)mTaskTrcMountOperation.state) {
     case 0: {
-        unsigned short first = task.card.slot, last = task.card.slot;
-        if (task.parentID == 1 && mTaskTrcStartGame.scanBoth) { first = 0; last = 1; }
-        for (int retry = 0; retry < 5 && !task.foundCard; retry++) {
-            CardID card = {first, 0};
-            while (card.slot <= last && !task.foundCard) {
-                int result = mpDriver->CardExists(card);
-                if (!result) { task.foundCard = 1; task.card.slot = card.slot; }
-                else if (result == 2) { task.wrongDevice = 1; task.card.slot = card.slot; }
-                card.slot++;
+        unsigned short first = mTaskTrcMountOperation.card.slot;
+        unsigned short last = mTaskTrcMountOperation.card.slot;
+        if (mTaskTrcMountOperation.parentID == 1 && mTaskTrcStartGame.scanBoth) {
+            first = 0;
+            last = 1;
+        }
+        for (int retry = 0; retry < 5 && !mTaskTrcMountOperation.foundCard; retry++) {
+            CardID card;
+            for (card.slot = first; card.slot <= last
+                && !mTaskTrcMountOperation.foundCard; card.slot++) {
+                switch (mpDriver->CardExists(card)) {
+                case 0:
+                    mTaskTrcMountOperation.foundCard = 1;
+                    mTaskTrcMountOperation.card.slot = card.slot;
+                    break;
+                case 2:
+                    mTaskTrcMountOperation.wrongDevice = 1;
+                    mTaskTrcMountOperation.card.slot = card.slot;
+                    break;
+                }
             }
         }
-        if (task.wrongDevice) {
-            task.driverResult = 2; mTaskMsg.Prompt(12, 1);
-            mTaskMsg.args[1] = mTaskMsg.LcGetSlotString(task.card.slot);
-            Options1(mTaskMsg, 5, task.parentID); task.Next(105); mUserMsg = UserMessage_None;
-        } else if (task.foundCard) task.Next(99);
-        else {
-            task.driverResult = 3; mTaskMsg.Prompt(11, 1);
-            mTaskMsg.args[1] = mTaskMsg.LcGetSlotString(task.card.slot);
-            Options1(mTaskMsg, 5, task.parentID); task.Next(105); mUserMsg = UserMessage_None;
+        if (mTaskTrcMountOperation.wrongDevice) {
+            mTaskTrcMountOperation.driverResult = 2;
+            mTaskMsg.AskSlot(12, mTaskTrcMountOperation.card.slot, 5,
+                mTaskTrcMountOperation.parentID);
+            mTaskTrcMountOperation.Next(105);
+            mUserMsg = UserMessage_None;
+        } else if (mTaskTrcMountOperation.foundCard) {
+            mTaskTrcMountOperation.Next(99);
+        } else {
+            mTaskTrcMountOperation.driverResult = 3;
+            mTaskMsg.AskSlot(11, mTaskTrcMountOperation.card.slot, 5,
+                mTaskTrcMountOperation.parentID);
+            mTaskTrcMountOperation.Next(105);
+            mUserMsg = UserMessage_None;
         }
         break;
     }
-    case 99:
-        task.driverResult = mpDriver->Mount(task.card); mUserMsg = UserMessage_None;
-        switch (task.driverResult) {
-        case 2:
-            mTaskMsg.Prompt(12, 1); task.wrongDevice = 1;
-            mTaskMsg.args[1] = mTaskMsg.LcGetSlotString(task.card.slot);
-            Options1(mTaskMsg, 5, 5); task.Next(106);
-            break;
-        case 3:
-            task.Next(121); task.choice = 1; task.foundCard = 0;
-            break;
-        case 5: case 16:
-            mTaskMsg.Prompt(14, 1); task.ioError = 1;
-            mTaskMsg.args[1] = mTaskMsg.LcGetSlotString(task.card.slot);
-            Options1(mTaskMsg, 5, 5); task.Next(106);
-            break;
-        case 6: case 13:
-            mTaskMsg.Prompt(13, 1); task.mounted = 1;
-            mTaskMsg.args[1] = mTaskMsg.LcGetSlotString(task.card.slot);
-            Options1(mTaskMsg, 7, 5); task.Next(106);
-            break;
-        default:
-            task.success = 1; task.Next(121); task.mounted = 1; task.choice = 0;
-            break;
+    case 105:
+        if (!mUserMsg) {
+            if (mTaskTrcMountOperation.driverResult == 2
+                && mpDriver->CardExists(mTaskTrcMountOperation.card) == 3) {
+                mTaskTrcMountOperation.choice = 1;
+                mTaskTrcMountOperation.Next(121);
+            }
+        } else {
+            mTaskTrcMountOperation.choice = Choice(5, mTaskTrcMountOperation.parentID);
+            mTaskTrcMountOperation.Next(121);
         }
         break;
-    case 105:
-        if (mUserMsg) { task.choice = Choice(5, task.parentID); task.Next(121); }
-        else if (task.driverResult == 2 && mpDriver->CardExists(task.card) == 3) {
-            task.Next(121); task.choice = 1;
+    case 99:
+        mTaskTrcMountOperation.driverResult = mpDriver->Mount(mTaskTrcMountOperation.card);
+        mUserMsg = UserMessage_None;
+        switch (mTaskTrcMountOperation.driverResult) {
+        case 5:
+        case 16:
+            mTaskTrcMountOperation.ioError = 1;
+            mTaskMsg.AskSlot(14, mTaskTrcMountOperation.card.slot, 5, 5);
+            mTaskTrcMountOperation.Next(106);
+            break;
+        case 2:
+            mTaskTrcMountOperation.wrongDevice = 1;
+            mTaskMsg.AskSlot(12, mTaskTrcMountOperation.card.slot, 5, 5);
+            mTaskTrcMountOperation.Next(106);
+            break;
+        case 6:
+        case 13:
+            mTaskTrcMountOperation.mounted = 1;
+            mTaskMsg.AskSlot(13, mTaskTrcMountOperation.card.slot, 7, 5);
+            mTaskTrcMountOperation.Next(106);
+            break;
+        case 3:
+            mTaskTrcMountOperation.foundCard = 0;
+            mTaskTrcMountOperation.choice = 1;
+            mTaskTrcMountOperation.Next(121);
+            break;
+        default:
+            mTaskTrcMountOperation.mounted = 1;
+            mTaskTrcMountOperation.choice = 0;
+            mTaskTrcMountOperation.success = 1;
+            mTaskTrcMountOperation.Next(121);
+            break;
         }
         break;
     case 106:
         if (!mUserMsg) {
-            if (mpDriver->CardExists(task.card) == 3) { task.Next(121); task.choice = 1; }
+            if (mpDriver->CardExists(mTaskTrcMountOperation.card) == 3) {
+                mTaskTrcMountOperation.choice = 1;
+                mTaskTrcMountOperation.Next(121);
+            }
             return;
         }
-        switch (task.driverResult) {
-        case 2: case 5: case 16: task.choice = Choice(5, task.parentID); break;
-        case 6: case 13: task.choice = Choice(7, task.parentID); break;
+        switch (mTaskTrcMountOperation.driverResult) {
+        case 2:
+        case 5:
+        case 16:
+            mTaskTrcMountOperation.choice = Choice(5, mTaskTrcMountOperation.parentID);
+            break;
+        case 6:
+        case 13:
+            mTaskTrcMountOperation.choice = Choice(7, mTaskTrcMountOperation.parentID);
+            break;
         }
-        task.Next(121);
-        // User acknowledgement completes this state immediately.
-    case 121: task.End(); break;
+        mTaskTrcMountOperation.Next(121);
+        // The user's answer completes the task in the same update.
+    case 121:
+        mTaskTrcMountOperation.End();
+        break;
     }
 }
 
 void GCInterface::UpdateTaskTrcCheckSpace() {
-    TaskTrcCheckSpace &task = mTaskTrcCheckSpace;
-    const char *originalName = task.info.name;
-    switch (task.state) {
+    switch ((TrcState)mTaskTrcCheckSpace.state) {
     case 0:
-        task.choice = 0;
-        if (task.parentID == 1) {
-            task.totalFiles = mTaskTrcStartGame.requiredFiles;
-            task.totalBlocks = mTaskTrcStartGame.requiredBlocks;
+        mTaskTrcCheckSpace.choice = 0;
+        if (mTaskTrcCheckSpace.parentID == 1) {
+            mTaskTrcCheckSpace.totalBlocks = mTaskTrcStartGame.requiredBlocks;
+            mTaskTrcCheckSpace.totalFiles = mTaskTrcStartGame.requiredFiles;
         } else {
-            task.totalBlocks = mpDriver->GetFileBlocks(task.card, &task.info, 0); task.totalFiles = 1;
+            mTaskTrcCheckSpace.totalBlocks = mpDriver->GetFileBlocks(mTaskTrcCheckSpace.card,
+                &mTaskTrcCheckSpace.info, 0);
+            mTaskTrcCheckSpace.totalFiles = 1;
         }
-        task.neededBlocks = task.totalBlocks; task.neededFiles = task.totalFiles;
+        mTaskTrcCheckSpace.neededBlocks = mTaskTrcCheckSpace.totalBlocks;
+        mTaskTrcCheckSpace.neededFiles = mTaskTrcCheckSpace.totalFiles;
         if (mTaskTrcStartGame.useTemporary) {
-            task.Next(92); task.temporaryBlocks = mTaskTrcStartGame.temporaryBlocks; task.temporaryFiles = 1;
-        } else task.Next(18);
-        break;
-    case 92:
-        task.info.name = mTaskTrcStartGame.temporaryName;
-        mpDriver->DeleteFile(task.card, &task.info); task.Next(18);
-        // Fall through to query the newly available space.
-    case 18:
-        task.info.name = originalName;
-        if (mpDriver->GetFreeCardSpace(task.card, (int *)&task.freeBlocks, (int *)&task.freeFiles)) {
-            task.Next(121); task.choice = 1; return;
+            mTaskTrcCheckSpace.temporaryBlocks = mTaskTrcStartGame.temporaryBlocks;
+            mTaskTrcCheckSpace.temporaryFiles = 1;
+            mTaskTrcCheckSpace.Next(92);
+        } else {
+            mTaskTrcCheckSpace.Next(18);
         }
-        task.Next(10);
+        break;
+    case 92: {
+        const char *name = mTaskTrcCheckSpace.info.name;
+        mTaskTrcCheckSpace.info.name = mTaskTrcStartGame.temporaryName;
+        mpDriver->DeleteFile(mTaskTrcCheckSpace.card, &mTaskTrcCheckSpace.info);
+        mTaskTrcCheckSpace.info.name = name;
+        mTaskTrcCheckSpace.Next(18);
+        // Fall through to query the newly available space.
+    }
+    case 18:
+        if (mpDriver->GetFreeCardSpace(mTaskTrcCheckSpace.card,
+            (int *)&mTaskTrcCheckSpace.freeBlocks, (int *)&mTaskTrcCheckSpace.freeFiles)) {
+            mTaskTrcCheckSpace.choice = 1;
+            mTaskTrcCheckSpace.Next(121);
+            return;
+        }
+        mTaskTrcCheckSpace.Next(10);
         // Fall through to the first matching file.
     case 10:
-        task.choice = 128; task.found = Find(task.card, task.info.name, true);
-        task.Next(task.found->result == 11 ? 24 : 13);
-        break;
-    case 11:
-        task.found = Find(task.card, task.info.name, false);
-        task.Next(task.found->result == 11 ? 24 : 13);
+        mTaskTrcCheckSpace.choice = 128;
+        mTaskTrcCheckSpace.found = Find(mTaskTrcCheckSpace.card, mTaskTrcCheckSpace.info.name,
+            true);
+        if (mTaskTrcCheckSpace.found->result == 11)
+            mTaskTrcCheckSpace.Next(24);
+        else
+            mTaskTrcCheckSpace.Next(13);
         break;
     case 13:
-        if (!strcmp(task.found->details.foundName, task.info.name)) task.exists = 1;
-        if (task.enable) {
-            mTaskMsg.id = 23; mTaskMsg.details = task.found->details;
-            task.Next(5); mUserMsg = UserMessage_None;
-        } else if (task.exists) task.Next(109);
+        if (strcmp(mTaskTrcCheckSpace.found->details.foundName, mTaskTrcCheckSpace.info.name) == 0)
+            mTaskTrcCheckSpace.exists = 1;
+        if (mTaskTrcCheckSpace.enable) {
+            mTaskMsg.id = 23;
+            mTaskMsg.details = mTaskTrcCheckSpace.found->details;
+            mUserMsg = UserMessage_None;
+            mTaskTrcCheckSpace.Next(5);
+        } else if (mTaskTrcCheckSpace.exists) {
+            mTaskTrcCheckSpace.Next(109);
+        }
         break;
     case 5:
-        if (!mUserMsg) return;
-        task.choice = Choice(384, task.parentID); task.Next(task.choice == 128 ? 109 : 11);
+        if (mUserMsg) {
+            mTaskTrcCheckSpace.choice = Choice(384, mTaskTrcCheckSpace.parentID);
+            if (mTaskTrcCheckSpace.choice == 128)
+                mTaskTrcCheckSpace.Next(109);
+            else
+                mTaskTrcCheckSpace.Next(11);
+        }
         break;
     case 109: {
-        unsigned int sector = mpDriver->GetSectorSize(task.card);
-        task.reclaimedBlocks += (task.found->details.foundSize + sector - 1) / sector;
-        task.reclaimedFiles++; task.Next(11);
+        unsigned int sector = mpDriver->GetSectorSize(mTaskTrcCheckSpace.card);
+        mTaskTrcCheckSpace.reclaimedBlocks += (mTaskTrcCheckSpace.found->details.foundSize + sector - 1) / sector;
+        mTaskTrcCheckSpace.reclaimedFiles++;
+        mTaskTrcCheckSpace.Next(11);
         break;
     }
+    case 11:
+        mTaskTrcCheckSpace.found = Find(mTaskTrcCheckSpace.card, mTaskTrcCheckSpace.info.name,
+            false);
+        if (mTaskTrcCheckSpace.found->result == 11)
+            mTaskTrcCheckSpace.Next(24);
+        else
+            mTaskTrcCheckSpace.Next(13);
+        break;
     case 24: {
-        task.choice = 0;
-        task.neededBlocks = task.reclaimedBlocks < task.neededBlocks ? task.neededBlocks - task.reclaimedBlocks : 0;
-        task.neededFiles = task.reclaimedFiles < task.neededFiles ? task.neededFiles - task.reclaimedFiles : 0;
-        if (CheckCard(task.card) == 3) { task.Next(121); task.result = 3; }
+        mTaskTrcCheckSpace.choice = 0;
+        if (mTaskTrcCheckSpace.reclaimedBlocks >= mTaskTrcCheckSpace.neededBlocks)
+            mTaskTrcCheckSpace.neededBlocks = 0;
+        else
+            mTaskTrcCheckSpace.neededBlocks -= mTaskTrcCheckSpace.reclaimedBlocks;
+        if (mTaskTrcCheckSpace.reclaimedFiles >= mTaskTrcCheckSpace.neededFiles)
+            mTaskTrcCheckSpace.neededFiles = 0;
+        else
+            mTaskTrcCheckSpace.neededFiles -= mTaskTrcCheckSpace.reclaimedFiles;
+        if (CheckCard(mTaskTrcCheckSpace.card) == 3) {
+            mTaskTrcCheckSpace.result = 3;
+            mTaskTrcCheckSpace.Next(121);
+        }
         // The retail code continues the capacity calculation after the card check.
-        bool enough = false;
-        if (task.neededBlocks <= task.freeBlocks && task.neededFiles <= task.freeFiles) {
-            if (!mTaskTrcStartGame.useTemporary) enough = true;
-            else {
-                task.freeBlocks -= task.neededBlocks; task.freeFiles -= task.neededFiles;
-                enough = task.temporaryBlocks <= task.freeBlocks && task.temporaryFiles <= task.freeFiles;
-            }
+        bool full = false;
+        if (mTaskTrcCheckSpace.freeBlocks < mTaskTrcCheckSpace.neededBlocks
+            || mTaskTrcCheckSpace.freeFiles < mTaskTrcCheckSpace.neededFiles) {
+            full = true;
+        } else if (mTaskTrcStartGame.useTemporary) {
+            mTaskTrcCheckSpace.freeBlocks -= mTaskTrcCheckSpace.neededBlocks;
+            mTaskTrcCheckSpace.freeFiles -= mTaskTrcCheckSpace.neededFiles;
+            if (mTaskTrcCheckSpace.freeBlocks < mTaskTrcCheckSpace.temporaryBlocks
+                || mTaskTrcCheckSpace.freeFiles < mTaskTrcCheckSpace.temporaryFiles)
+                full = true;
         }
-        if (enough) { task.Next(121); task.result = 0; return; }
-        if (task.info.unknown2c) {
-            mTaskMsg.Prompt(17, 2); mTaskMsg.args[1] = mTaskMsg.LcGetSlotString(task.card.slot);
-            mTaskMsg.args[2] = task.info.Label(); Options2(mTaskMsg, 21, task.parentID);
-        } else if (!mTaskTrcStartGame.useTemporary) {
-            mTaskMsg.Prompt(15, 4); mTaskMsg.args[1] = mTaskMsg.LcGetSlotString(task.card.slot);
-            mTaskMsg.args[2] = task.info.Label(); mTaskMsg.args[3] = task.totalFiles;
-            mTaskMsg.args[4] = task.totalBlocks; OptionsSpace(mTaskMsg, 21, task.parentID);
+        if (full) {
+            if (mTaskTrcCheckSpace.info.unknown2c)
+                mTaskMsg.AskLabel(17, mTaskTrcCheckSpace.card.slot, 21,
+                    mTaskTrcCheckSpace.parentID, mTaskTrcCheckSpace.info.Label());
+            else if (mTaskTrcStartGame.useTemporary)
+                mTaskMsg.AskTemporarySpace(16, mTaskTrcCheckSpace.card.slot, 21,
+                    mTaskTrcCheckSpace.info.Label(), mTaskTrcCheckSpace.totalFiles,
+                    mTaskTrcCheckSpace.totalBlocks, mTaskTrcCheckSpace.info.text24,
+                    mTaskTrcCheckSpace.temporaryFiles, mTaskTrcCheckSpace.temporaryBlocks,
+                    mTaskTrcCheckSpace.parentID);
+            else
+                mTaskMsg.AskSpace(15, mTaskTrcCheckSpace.card.slot, 21,
+                    mTaskTrcCheckSpace.info.Label(), mTaskTrcCheckSpace.totalFiles,
+                    mTaskTrcCheckSpace.totalBlocks, mTaskTrcCheckSpace.parentID);
+            mUserMsg = UserMessage_None;
+            mTaskTrcCheckSpace.Next(28);
         } else {
-            mTaskMsg.Prompt(16, 7); mTaskMsg.args[1] = mTaskMsg.LcGetSlotString(task.card.slot);
-            mTaskMsg.args[2] = task.info.Label(); mTaskMsg.args[3] = task.totalFiles;
-            mTaskMsg.args[4] = task.totalBlocks; mTaskMsg.args[5] = task.info.text24;
-            mTaskMsg.args[6] = task.temporaryFiles; mTaskMsg.args[7] = task.temporaryBlocks;
-            OptionsTemporary(mTaskMsg, 21, task.parentID);
+            mTaskTrcCheckSpace.result = 0;
+            mTaskTrcCheckSpace.Next(121);
         }
-        task.Next(28); mUserMsg = UserMessage_None;
         break;
     }
     case 28:
         if (!mUserMsg) {
-            if (CheckCard(task.card) == 3) { task.Next(121); task.result = 3; }
+            if (CheckCard(mTaskTrcCheckSpace.card) == 3) {
+                mTaskTrcCheckSpace.result = 3;
+                mTaskTrcCheckSpace.Next(121);
+            }
             return;
         }
-        task.choice = Choice(21, task.parentID); task.Next(121);
+        mTaskTrcCheckSpace.choice = Choice(21, mTaskTrcCheckSpace.parentID);
+        mTaskTrcCheckSpace.Next(121);
         // Fall through to completion.
     case 121:
-        switch (task.choice) {
-        case 0: break;
-        case 4: task.result = 9; break;
-        case 16: task.result = 26; break;
-        default: task.result = 1; break;
+        switch (mTaskTrcCheckSpace.choice) {
+        case 0:
+            break;
+        case 4:
+            mTaskTrcCheckSpace.result = 9;
+            break;
+        case 16:
+            mTaskTrcCheckSpace.result = 26;
+            break;
+        default:
+            mTaskTrcCheckSpace.result = 1;
+            break;
         }
-        task.End();
+        mTaskTrcCheckSpace.End();
         break;
     }
 }
-
-#endif
 }

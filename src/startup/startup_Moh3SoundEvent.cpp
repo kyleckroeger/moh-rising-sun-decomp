@@ -23,12 +23,6 @@ inline VehicleMvmtSoundEvent::VehicleMvmtSoundEvent()
 inline WhizBySoundEvent::WhizBySoundEvent()
     : field_3c(0), field_40(0), field_44(0), field_48(field_0c), field_4c(0), field_50(field_0c) {}
 
-namespace dwi {
-template <> inline void list_node<VehicleMvmtSoundEvent>::CopyValue(const VehicleMvmtSoundEvent &event) {
-    new (&data) VehicleMvmtSoundEvent(event);
-}
-}
-
 inline VehicleMvmtSoundMan::VehicleMvmtSoundMan() : nextID(1) {
     sounds.reserve(64);
 }

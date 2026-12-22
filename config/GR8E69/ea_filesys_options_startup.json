@@ -1,0 +1,48 @@
+{
+  "id": "ea_filesys_options_startup",
+  "source": "src/ea/ea_filesys_options_startup.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G8",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8020884c",
+      "size": 152
+    }
+  ],
+  "functions": [
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x8020884c",
+      "size": 152,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "memset": "0x80266778",
+    "gFileSysOpts": "0x803ff480",
+    "ReadFileThreadStack": "0x8045124c",
+    "ReadFileThreadStackSize": "0x80451248"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "filesysopts.cpp",
+  "original_file_index": 2828,
+  "sda_externals": [
+    "ReadFileThreadStack",
+    "ReadFileThreadStackSize"
+  ]
+}

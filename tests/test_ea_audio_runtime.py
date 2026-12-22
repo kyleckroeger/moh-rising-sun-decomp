@@ -224,22 +224,22 @@ class AudioRuntime(unittest.TestCase):
                     ["free", "protected", "equal", "secondary", "wrap"])
 
     def test_voice_release(self):
-        self.paired(ppc.BASE / "compare_sound_salloc_free", release, range(4))
+        self.paired(ppc.built_unit("sound_salloc_free"), release, range(4))
 
     def test_equal_power(self):
         self.paired(EXACT / "sound_equalpower", equal_power,
                     [(16384, -16383, 0), (8192, 0, 0), (8192, 0, 8192), (32768, 49152, 36000)])
 
     def test_speaker_tables(self):
-        self.paired(ppc.BASE / "compare_sound_satospkr_table", speakers,
+        self.paired(ppc.built_unit("sound_satospkr_table"), speakers,
                     [(0,), (0x4000, 0xc000), (0x4000, 0x8000, 0xc000),
                      (0x2000, 0x6000, 0xa000, 0xe000)])
 
     def test_packet_creation(self):
-        self.paired(ppc.BASE / "compare_sound_spktplay_create", create, ["ok", "failed", "full"])
+        self.paired(ppc.built_unit("sound_spktplay_create"), create, ["ok", "failed", "full"])
 
     def test_packet_start(self):
-        self.paired(ppc.BASE / "compare_sound_spktplay_start", start, ["ok", "retry", "failed", "no-mode"])
+        self.paired(ppc.built_unit("sound_spktplay_start"), start, ["ok", "retry", "failed", "no-mode"])
 
     def test_print_channels(self):
         first, second = self.runs(EXACT / "ea_printstr")

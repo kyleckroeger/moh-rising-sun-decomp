@@ -37,7 +37,9 @@ extern "C" int SNDPKTPLAY_create(void (*release)(void*, void*),
     int i;
     SNDSYS_entercritical();
     for (i = 0; i < sndgs.packetplayercount; ++i) {
-        if (!sndpps.players[i])
+        SNDPKTPLAYER** slot = sndpps.players;
+        slot += i;
+        if (!*slot)
             goto found;
     }
     SNDSYS_leavecritical();

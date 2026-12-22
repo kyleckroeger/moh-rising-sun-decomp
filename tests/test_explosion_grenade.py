@@ -24,6 +24,15 @@ except ImportError:
     Uc = None
 
 BASE = ROOT / "build/comparisons"
+
+
+def built_unit(unit):
+    """Directory of a rebuilt unit: the verified build once accepted, otherwise its comparison."""
+    if (ROOT / "config/GR8E69" / (unit + ".json")).is_file():
+        return ROOT / "build/reconstruction/units" / unit
+    return BASE / ("compare_" + unit)
+
+
 original = None
 symbols = {}
 

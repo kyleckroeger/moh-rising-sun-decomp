@@ -1,7 +1,6 @@
 // AI-assisted reconstruction; see docs/research/card-tasks.md.
 #include "RealmcPublic.h"
 namespace Realmc {
-#ifdef DECOMP_COMPARE
 void GCInterface::TrcCardExists(const CardID &card) {
     MUTEX_lock(mMutex);
     mTaskTrcCardExists.Start();
@@ -18,5 +17,4 @@ void GCInterface::TrcGetCardInfo(const CardID &card) {
     mTaskTrcGetCardInfo.manager->StartTask(&mTaskTrcGetCardInfo);
     MUTEX_unlock(mMutex);
 }
-#endif
 }

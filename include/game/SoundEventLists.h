@@ -22,6 +22,9 @@ template <> inline void list_node<NPCVocalData>::CopyValue(const NPCVocalData &v
 template <> inline void list_node<VehicleMvmtSoundEvent>::DestroyValue() {
     data.VehicleMvmtSoundEvent::~VehicleMvmtSoundEvent();
 }
+template <> inline void list_node<VehicleMvmtSoundEvent>::CopyValue(const VehicleMvmtSoundEvent &value) {
+    new (&data) VehicleMvmtSoundEvent(value);
+}
 } // namespace dwi
 
 static inline void RemoveOldest(dwi::list<unsigned int> &handles) {

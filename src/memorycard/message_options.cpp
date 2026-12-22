@@ -8,14 +8,18 @@ unsigned short *GCMessage::LcGetSlotString(int slot) {
     if (slot == 1) return slotB;
     return slotA;
 }
-#ifdef DECOMP_COMPARE
 void GCMessage::LC_SetOptions(int options, int task, char *signature) {
     int choices[16];
     memset(choices, 0, sizeof(choices));
     int count = 0;
     if (options & 1) choices[count++] = 1;
     if (options & 2) choices[count++] = 5;
-    if (options & 4) choices[count++] = task == 6 ? 3 : 2;
+    if (options & 4) {
+        if (task == 6)
+            choices[count++] = 3;
+        else
+            choices[count++] = 2;
+    }
     if (options & 8) choices[count++] = 7;
     if ((options & 16) && task == 1) choices[count++] = 4;
     if (options & 32) choices[count++] = 6;
@@ -40,5 +44,4 @@ void GCMessage::LC_SetOptions(int options, int task, char *signature) {
     if (count > 2) optionText[2] = locale->GetString(optionIDs[2], 0);
     if (count > 3) optionText[3] = locale->GetString(optionIDs[3], 0);
 }
-#endif
 }

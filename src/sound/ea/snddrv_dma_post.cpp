@@ -2,7 +2,6 @@
 #include "SoundGlobals.h"
 #include "SoundDriverDMA.h"
 
-#if defined(DECOMP_COMPARE)
 int SNDDRV_dmaslotenter(int);
 
 // Restoring a request reuses the slot's id and saved parameters.
@@ -26,4 +25,3 @@ int SNDDRV_dmapost(unsigned long priority, void* source, void* dest, unsigned lo
     OSRestoreInterrupts(level);
     return snddrv.requests++;
 }
-#endif

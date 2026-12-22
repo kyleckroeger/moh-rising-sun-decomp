@@ -128,7 +128,7 @@ struct SNDGSVIEW {
     unsigned char voicequality;
     char pad17b[3];
     short voicecount;
-    unsigned int tick;
+    volatile unsigned int tick;
     void (*clients[1])();
     char pad188[44];
     struct SNDTimerView *timers;

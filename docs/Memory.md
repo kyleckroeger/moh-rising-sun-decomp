@@ -113,9 +113,10 @@ buffer at `+0x2c0`. A written file starts with a 4-byte size, a 32-byte title an
 images and a trailing additive checksum over the signed bytes, which `WriteHeaderData` writes. Member
 names, including those of `FileInfo` and `GcFileDescriptor`, are inferred from use; `CARDStatView` and the
 `CARDSetIcon*` macros follow the SDK's `card.h`, whose headers do not build under ProDG here. The [card-task batch](research/card-tasks.md)
-maintains `WriteFile`, `NGCSportsBioCreate` and `VerifyHeaderChecksum` as measured partials.
+first measured `WriteFile`, `NGCSportsBioCreate` and `VerifyHeaderChecksum`; the [library follow-up](research/library-partials.md)
+matches all three.
 The [driver/localization follow-up](research/card-support.md) adds exact `FindFirst`/`FindNext`
-and partial construction, destruction and `OpenFile`.
+and first measured construction, destruction and `OpenFile`, which now match.
 
 `Realmc::GCInterface` (`gc_interface.cpp`) owns the driver and a thread, `GCMCThread`, that dispatches the
 current task to its `UpdateTask*` function under `mMutex` and publishes `mTaskMsg` through `mpNewTaskMsg`. Its
@@ -123,14 +124,14 @@ state is static members named by the symbol table, also `-G8`. The small-data me
 `mpNewTaskMsg`. The member names of `GCMessage`, `MessageTimer` and `TaskManager`, and `GCMessage::Reset`, are
 inferred; the code writes `Clear`'s fields inline where the constructor calls `Clear` out of line.
 The [interface lifecycle follow-up](research/card-interface-lifecycle.md) adds the constructor
-as a measured partial and exact `GetMessage` with its static object and cleanup callback.
+(since matched) and exact `GetMessage` with its static object and cleanup callback.
 The file-level static initializer remains original.
 
 Public calls (`public.cpp`, `RealmcPublic.h`) take `mMutex`, set up a static task and hand it to its manager's
 `StartTask`. Verified: the task's fields from `GcTask::Init` and each class's `Clear`, `TaskManager`'s stack, the file
 descriptors' `Clear` and `Init`. Inferred: member names and the `ArgsTask` and `NameTask` shapes, which stand for the
 original concrete task classes. The [card-task batch](research/card-tasks.md) maintains
-`EndTask`, `TrcSingletonAssert` and the public TRC card queries as measured partials.
+`TrcSingletonAssert` as a measured partial. `EndTask` and the public TRC card queries now match.
 The [driver/localization follow-up](research/card-support.md) adds exact wide `GetCardName`
 wrappers and `GCMessage`, `BlockCalculator` and `DeviceDriver` base destructors,
 plus the partial derived `BlockCalculatorImp` destructor.

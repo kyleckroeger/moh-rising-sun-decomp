@@ -1,7 +1,6 @@
 // AI-assisted reconstruction; see docs/research/card-tasks.md.
 #include "RealmcTaskUpdate.h"
 namespace Realmc {
-#ifdef DECOMP_COMPARE
 void GCInterface::UpdateTaskRead() {
     int transferred = 0;
     int status;
@@ -17,14 +16,13 @@ void GCInterface::UpdateTaskRead() {
     case 9: status = 9; break;
     case 10: status = 8; break;
     case 11: status = 23; break;
-    default: status = 1; break;
+    case 12: default: status = 1; break;
     }
     if (status) mReadFailed = 1;
     if (mTaskRead.enable) {
-        mTaskMsg.readBytes = transferred;
         mTaskMsg.Set(18, status);
+        mTaskMsg.readBytes = transferred;
     }
     mTaskRead.manager->EndTask(&mTaskRead);
 }
-#endif
 }

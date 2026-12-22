@@ -4,7 +4,6 @@
 #include "NPCVocal.h"
 #include "SoundEntryPool.h"
 
-#ifdef DECOMP_COMPARE
 extern SoundEntryPool s_soundEntries;
 extern char s_szAliasStr[256];
 unsigned int GetStringCRC(const char *);
@@ -16,8 +15,9 @@ int AiVocalsSoundEvent::GetSoundEntries(bool &repeated) {
         s_soundEntries.Clear();
         result = g_SoundMan.GetSoundEntries(s_soundEntries, GetStringCRC(s_szAliasStr));
         dwi::list<SoundEntry *> &entries = s_soundEntries.GetEntries();
-        if (entries.begin() == entries.end() ||
-            !g_npcVocalMan.HasVocalPlayedRecently((*entries.begin())->patch, (*entries.begin())->bankMask)) {
+        dwi::list<SoundEntry *>::iterator first = entries.begin();
+        if (first == entries.end() ||
+            !g_npcVocalMan.HasVocalPlayedRecently((*first)->patch, (*first)->bankMask)) {
             repeated = false;
             break;
         }
@@ -26,4 +26,3 @@ int AiVocalsSoundEvent::GetSoundEntries(bool &repeated) {
     if (tries == 5) repeated = true;
     return result;
 }
-#endif

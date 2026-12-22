@@ -7,10 +7,10 @@
 extern "C" {
 void *memset(void *, int, unsigned int);
 int sprintf(char *, const char *, ...);
-int MUTEX_create(void *);
-int MUTEX_destroy(void *);
-int MUTEX_lock(void *);
-int MUTEX_unlock(void *);
+void MUTEX_create(void *);
+void MUTEX_destroy(void *);
+void MUTEX_lock(void *);
+void MUTEX_unlock(void *);
 int THREAD_create(void *, void (*)(), void *, int, int);
 int THREAD_waitexit(void *, int);
 void THREAD_yield(int);
@@ -47,6 +47,11 @@ class GCMessage : public Message {
   public:
     void *table; // +144
     void Clear();
+    // Clears the message and gives it the strings to use. The name is inferred.
+    void Init(Locale *strings) {
+        Clear();
+        locale = strings;
+    }
     // The fields Clear resets, as the code here writes them inline. The name is inferred.
     void Reset() {
         id = 0;

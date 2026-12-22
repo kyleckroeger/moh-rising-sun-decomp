@@ -3,7 +3,6 @@
 #include "SoundGlobals.h"
 #include "SoundDriverWork.h"
 
-#if defined(DECOMP_COMPARE)
 struct OSThread;
 extern "C" {
 unsigned long ARInit(unsigned long*, unsigned long);
@@ -37,7 +36,9 @@ static inline float limitRate(float rate, float low, float high) {
 }
 
 static inline unsigned int minimum(unsigned int a, unsigned int b) {
-    return a <= b ? a : b;
+    if (a > b)
+        return b;
+    return a;
 }
 
 int SNDPLATFORM_init() {
@@ -60,7 +61,8 @@ int SNDPLATFORM_init() {
         snddrv.dma[i].id = -1;
     if (!sndgs.memallochook || !sndgs.memfreehook) {
         int players = minimum(sndgs.packetplayercount, sndgs.firstvoice);
-        SNDARAM_init(sndgs.bankcount + (players + 2));
+        players += 2;
+        SNDARAM_init(sndgs.bankcount + players);
         SNDARAM_setpool(sndgs.arambase, sndgs.aramsize);
     }
     aram = (unsigned long)SNDPLATFORM_memalloc(0, 1280);
@@ -104,4 +106,3 @@ int SNDPLATFORM_init() {
     sndgs.inited = 1;
     return 0;
 }
-#endif

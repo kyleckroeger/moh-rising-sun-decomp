@@ -24,6 +24,13 @@ class GcTask : public Task {
 public:
     CardID card;
     int result, enable;
+    // Inferred helper: every nested task clears these before its own fields are set.
+    void Reset(int notify) {
+        card.slot = 0;
+        result = 27;
+        enable = notify;
+        state = 0;
+    }
 };
 class TaskTrc : public GcTask {
 public:
@@ -34,10 +41,14 @@ struct FullFileInfo : FileInfo {
     int text24, text28, unknown2c;
     int Label() const { return *(const int *)unknown_08; }
 };
+// Copied as one record from the task to the message.
+struct CardInfo {
+    CardID card;
+    int freeBytes, freeFiles;
+};
 class TaskTrcCardInfo : public TaskTrc {
 public:
-    CardID infoCard;
-    int freeBytes, freeFiles;
+    CardInfo cardInfo;
 };
 class TaskTrcFile : public TaskTrc {
 public:
@@ -72,8 +83,9 @@ class TaskTrcMount : public TaskTrc {
 public:
     int choice, formatResult, parentID, keepMounted, removed;
     void Start(const CardID &value, int parent) {
-        card = value; formatResult = 15; parentID = parent; removed = 0;
-        result = 27; enable = 0; state = 0; choice = 0; keepMounted = 0;
+        Reset(0);
+        card = value; choice = 0; keepMounted = 0;
+        parentID = parent; formatResult = 15; removed = 0;
         manager->StartTask(this);
     }
 };
@@ -81,17 +93,17 @@ class TaskTrcMountOperation : public TaskTrc {
 public:
     int choice, parentID, driverResult, foundCard, wrongDevice, success, ioError;
     void Start(const CardID &value, int parent) {
-        result = 27; card = value; parentID = parent; driverResult = 16;
-        ioError = 0; enable = 0; state = 0; choice = 0; mounted = 0;
-        foundCard = 0; wrongDevice = 0; success = 0;
+        Reset(0);
+        card = value; choice = 0; mounted = 0;
+        parentID = parent; driverResult = 16;
+        foundCard = 0; wrongDevice = 0; success = 0; ioError = 0;
         manager->StartTask(this);
     }
 };
 struct MessageDetail {
     int message;
     unsigned char unknown04[0x2c - 4];
-    CardID card;
-    int freeBytes, freeFiles;
+    CardInfo cardInfo;
     const char *foundName;
     unsigned int foundSize;
     unsigned char unknown40[0x4c - 0x40];
@@ -108,12 +120,20 @@ public:
     void *locale;
     int args[8];
     void Set(unsigned int value, int status) {
-        id = value; result = status;
+        id = value;
+        args[0] = 0; args[1] = 0; args[2] = 0; args[3] = 0;
+        args[4] = 0; args[5] = 0; args[6] = 0; args[7] = 0;
+        result = status;
+    }
+    void Send(unsigned int value) {
+        id = value;
+        result = 0;
         args[0] = 0; args[1] = 0; args[2] = 0; args[3] = 0;
         args[4] = 0; args[5] = 0; args[6] = 0; args[7] = 0;
     }
-    void Prompt(int message, int count) {
-        Set(24, 0); details.message = message; args[0] = count;
+    void Prompt(int message) {
+        Send(24);
+        details.message = message;
     }
 };
 class GCMessage : public Message {
@@ -121,6 +141,64 @@ public:
     virtual void Clear();
     int LcGetSlotString(int);
     void LC_SetOptions(int, int, char *);
+    // Inferred: compose a message box, its text arguments and its options.
+    void Ask(int message, int options, int task) {
+        Prompt(message);
+        args[0] = 0;
+        LC_SetOptions(options, task, 0);
+    }
+    void AskSlot(int message, int slot, int options, int task) {
+        Prompt(message);
+        args[0] = 1;
+        args[1] = LcGetSlotString(slot);
+        LC_SetOptions(options, task, "s");
+    }
+    void AskLabel(int message, int slot, int options, int task, int name) {
+        Prompt(message);
+        args[0] = 2;
+        args[1] = LcGetSlotString(slot);
+        args[2] = name;
+        LC_SetOptions(options, task, "ss");
+    }
+    void AskNamed(int message, int slot, int options, int task, int name, int detail) {
+        Prompt(message);
+        args[0] = 3;
+        args[1] = name;
+        args[2] = detail;
+        args[3] = LcGetSlotString(slot);
+        LC_SetOptions(options, task, "sss");
+    }
+    void AskReplace(int message, int slot, int options, int task, int name, int detail, int time) {
+        Prompt(message);
+        args[0] = 4;
+        args[1] = name;
+        args[2] = detail;
+        args[3] = time;
+        args[4] = LcGetSlotString(slot);
+        LC_SetOptions(options, task, "ssss");
+    }
+    void AskSpace(int message, int slot, int options, int name, int files, int blocks, int task) {
+        Prompt(message);
+        args[0] = 4;
+        args[1] = LcGetSlotString(slot);
+        args[2] = name;
+        args[3] = files;
+        args[4] = blocks;
+        LC_SetOptions(options, task, "ssdd");
+    }
+    void AskTemporarySpace(int message, int slot, int options, int name, int files, int blocks,
+            int temporaryName, int temporaryFiles, int temporaryBlocks, int task) {
+        Prompt(message);
+        args[0] = 7;
+        args[1] = LcGetSlotString(slot);
+        args[2] = name;
+        args[3] = files;
+        args[4] = blocks;
+        args[5] = temporaryName;
+        args[6] = temporaryFiles;
+        args[7] = temporaryBlocks;
+        LC_SetOptions(options, task, "ssddsdd");
+    }
 };
 class TaskTrcCheckSpace : public TaskTrcFile {
 public:
@@ -131,12 +209,11 @@ public:
     unsigned int totalBlocks, totalFiles, temporaryBlocks, temporaryFiles;
     int exists;
     void Start(const CardID &value, const FullFileInfo &file, int parent, bool notify) {
-        card = value; result = 27; enable = notify; state = 0;
-        info = file; parentID = parent; choice = 0; found = 0;
+        Reset(notify);
+        card = value; info = file; parentID = parent; choice = 0; exists = 0;
         freeBlocks = 0; reclaimedBlocks = 0; neededBlocks = 0;
-        freeFiles = 0; reclaimedFiles = 0; neededFiles = 0;
+        freeFiles = 0; reclaimedFiles = 0; neededFiles = 0; found = 0;
         totalBlocks = 0; totalFiles = 0; temporaryBlocks = 0; temporaryFiles = 0;
-        exists = 0;
         manager->StartTask(this);
     }
 };
@@ -145,9 +222,11 @@ struct MessageTimer {
     unsigned int elapsed, duration;
     int seconds;
     bool Ready() {
-        if (!active) return true;
-        if (duration < elapsed) { active = 0; return true; }
-        return false;
+        if (active) {
+            if (duration < elapsed) { active = 0; return true; }
+            return false;
+        }
+        return true;
     }
     void Start() { active = 1; elapsed = 0; duration = seconds * 1000; }
 };
@@ -187,12 +266,5 @@ public:
     static void UpdateTaskTrcMountCardOperation();
     static void UpdateTaskTrcCheckSpace();
 };
-// Argument signatures used by the localization calls. The helpers' names are inferred.
-inline void Options1(GCMessage &message, int options, int task) { message.LC_SetOptions(options, task, "s"); }
-inline void Options2(GCMessage &message, int options, int task) { message.LC_SetOptions(options, task, "ss"); }
-inline void Options3(GCMessage &message, int options, int task) { message.LC_SetOptions(options, task, "sss"); }
-inline void Options4(GCMessage &message, int options, int task) { message.LC_SetOptions(options, task, "ssss"); }
-inline void OptionsSpace(GCMessage &message, int options, int task) { message.LC_SetOptions(options, task, "ssdd"); }
-inline void OptionsTemporary(GCMessage &message, int options, int task) { message.LC_SetOptions(options, task, "ssddsdd"); }
 }
 #endif

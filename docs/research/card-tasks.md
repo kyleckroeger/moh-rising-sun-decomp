@@ -1,5 +1,8 @@
 # Realmc card tasks and buffered I/O
 
+> The [library follow-up](library-partials.md) has since matched most of the partial
+> functions below. The measurements here record the original batch.
+
 This AI-assisted batch reconstructs **35 functions / 7,536 original code bytes**
 underneath the save-screen work in [save-popups.md](save-popups.md). Fifteen
 functions / 1,088 bytes are exact source; twenty functions / 6,448 bytes remain

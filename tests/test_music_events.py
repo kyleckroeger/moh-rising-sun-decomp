@@ -7,7 +7,7 @@ import unittest
 import test_explosion_grenade as ppc
 
 EXACT = ppc.ROOT / "build/reconstruction/units/sound_path_start"
-SORT = ppc.BASE / "compare_sound_path_sort"
+SORT = ppc.built_unit("sound_path_sort")
 STATE, TRACK, MAP, INDEX = 0x10010000, 0x10012000, 0x10014000, 0x10016000
 
 

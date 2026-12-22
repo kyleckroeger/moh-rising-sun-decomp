@@ -1,0 +1,55 @@
+{
+  "id": "gc_driver_create_verify",
+  "source": "src/memorycard/gc_driver_create_verify.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G8",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x802163b0",
+      "size": 492
+    }
+  ],
+  "functions": [
+    {
+      "name": "NGCSportsBioCreate__Q26Realmc8GCDriverPQ26Realmc16GcFileDescriptor",
+      "address": "0x802163b0",
+      "size": 260,
+      "binding": 1
+    },
+    {
+      "name": "VerifyHeaderChecksum__Q26Realmc8GCDriverPQ26Realmc16GcFileDescriptor",
+      "address": "0x802164b4",
+      "size": 232,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "CARDCreate": "0x80235d30",
+    "THREAD_yield": "0x80217ce8",
+    "_Q26Realmc8GCDriver.MEMCARD_SECTOR_SIZE": "0x80451290",
+    "ReadFile__Q26Realmc8GCDriverPQ26Realmc18OpenFileDescriptorPviPi": "0x8021593c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "gc_driver.cpp",
+  "original_file_index": 2935,
+  "sda_externals": [
+    "_Q26Realmc8GCDriver.MEMCARD_SECTOR_SIZE"
+  ]
+}

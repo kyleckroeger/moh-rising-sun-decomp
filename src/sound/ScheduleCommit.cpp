@@ -1,7 +1,6 @@
 // AI-assisted reconstruction from GR8E69. See docs/research/audio-scheduling.md.
 #include "SoundManager.h"
 
-#ifdef DECOMP_COMPARE
 extern int g_bDisableSound;
 
 void SoundSchedule::CommitSNDSounds(float elapsed) {
@@ -35,4 +34,3 @@ void SoundSchedule::CommitSNDSounds(float elapsed) {
         }
     }
 }
-#endif

@@ -1,0 +1,55 @@
+{
+  "id": "soundman_entries",
+  "source": "src/sound/SoundManEntries.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8015d204",
+      "size": 844
+    }
+  ],
+  "functions": [
+    {
+      "name": "GetSoundEntries__9cSoundManR14SoundEntryPoolUi",
+      "address": "0x8015d204",
+      "size": 844,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "Clear__14SoundEntryPool": "0x80168720",
+    "SearchForAlias__9cSoundManUi": "0x8015cfc0",
+    "GetMultSettings__9cSoundManPUcRiN22": "0x8015d04c",
+    "MathFunRandomI64__Fxx": "0x801339dc",
+    "SelectGroupEntry__9cSoundManPii": "0x8015d550",
+    "__10SoundEntry": "0x8015b098",
+    "_vt.14SoundEntryBank": "0x802ea998",
+    "__16SoundEntryStream": "0x8015bffc",
+    "SetSoundEntry__10SoundEntryPUcP9ColumnMapi": "0x8015b45c",
+    "GetBankHandle__7BankManR14SoundEntryBank": "0x8015fe4c",
+    "ResolveSlotNum__14SoundEntryBank": "0x8015be98",
+    "AddEntry__14SoundEntryPoolRC10SoundEntry": "0x801687f0",
+    "_vt.16SoundEntryStream": "0x802eaa00",
+    "_._10SoundEntry": "0x8015b1cc"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "SoundMan.cpp",
+  "original_file_index": 1414
+}
