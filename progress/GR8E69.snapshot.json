@@ -1003,7 +1003,9 @@
       "src/eagl/eagl_set_array.cpp": "8d412490ae4e12a143c6526d2e3afc9a37a4bd04cabfe1a5c2196a7c27249c4a",
       "src/eagl/eagl_shape_iterator.cpp": "1af6a8c5b667c7d4ff88ba4ac6f06fc50b3d7fead508b015e9acc1dfaaa352db",
       "src/eagl/eagl_skin_lit.cpp": "71a9845fcbf355d11814488181da410c6c5b8150e5126260feb1c632a0e3f1d1",
+      "src/eagl/eagl_skin_matrices.s": "a3025eeda2a5c3643b7b0b39127e4da0db16714ad3553b4b019b76d98eab586a",
       "src/eagl/eagl_skin_render.cpp": "bcea01c78cfb338b39e255967723c98dc849247d5282d5ea296d86e5bff829b3",
+      "src/eagl/eagl_skin_upload.s": "89c423553800ca4249d77c1700763c72a3359bec9ccf54de76478ee19125d28c",
       "src/eagl/eagl_state_attribute_format.cpp": "b0a86202a9a433dc0a9093af5edd85d33abc8664145275978a1dcb803cbea79a",
       "src/eagl/eagl_state_context.cpp": "046635b42f51d220088a2bac5a1078c2d915ab9ab7eed8b764d0873b8390aadb",
       "src/eagl/eagl_state_ctor.cpp": "b7454abe69279d8f9cc7df126e5e93ee659915de40633424c8784e83ec8a43b3",
@@ -4755,7 +4757,7 @@
       "include/game/EAGLRenderContextBase.h": "f9fdb67f82bb9ed2d4f73b7540eadc6f0ef291da24d204eddf2abe63eb184974",
       "include/game/EAGLRenderContextExtensionBase.h": "f8814016d9be48284664c33390a9438076126ff0dd3ac1f1cdc9f353f2b37dd3",
       "include/game/EAGLRenderContextPrivateBase.h": "c2f43c1ffe271d4e1167aaaf8ffd998847975df7323053d8b4a07b2d1caae3e4",
-      "include/game/EAGLSkinLighting.h": "7cbb02b7768902cc03b3105847591892ffb1774e65fec08a8c070e43f0e4803a",
+      "include/game/EAGLSkinLighting.h": "8ddd68720f804fe333524c1c0c3ac8414165ed66701a35272d39d877a834bcb3",
       "include/game/EAGLTransform.h": "7ce196440877421747dff53d8d0d83b3306875bf40877f6f83ba1577c888ad33",
       "include/game/EAGLViewPort.h": "60465362eeadcad4fd00d560c1febb65a03b81df7e28146457af8650d7fcb8ec",
       "include/game/EAShape.h": "1bb9069a7f36528956d0f6f0fae57f860d755d493cbbd57846deff79e08d44d6",
@@ -6834,7 +6836,9 @@
       "config/GR8E69/eagl_set_array.json": "2e30c789030b9032dc98baf66190354a0623f9a7602dd18020a8a2d7fb8acdfb",
       "config/GR8E69/eagl_shape_iterator.json": "ca01864358ea15c66f7c11c0a2d66eaeb0b0ecb20a5655dd59b452c790654555",
       "config/GR8E69/eagl_skin_lit.json": "8a06462ffc498ed64e497d1c81f19d88d319469bd1b0529c5408a2f11b377aa2",
+      "config/GR8E69/eagl_skin_matrices.json": "1cc6bdd1833c6fdb0dc186ddc806e0ced2ea9c6e0839dabeadcc585b7f1f26db",
       "config/GR8E69/eagl_skin_render.json": "8406efe84cb987eadc6075c1b8671be86d6164cbee1d099d63a64a2d69c423fb",
+      "config/GR8E69/eagl_skin_upload.json": "0d23c58ea75b25807eea8d689ba957ed81d7efbc31df893e7fcd5998827d49b4",
       "config/GR8E69/eagl_state_attribute_format.json": "1bf3ba5c119fe012be456d92bfeae50864ccc770e9d6e27efa2e8663c0dfed98",
       "config/GR8E69/eagl_state_context.json": "70c497790b922bf6453d91d30599d6786f5d81dee8d0c3417285b206673b428b",
       "config/GR8E69/eagl_state_ctor.json": "45cfa79964cb3e05a0234bf8573e5dcb303407cf365d83f201ab82911205f7be",
@@ -7934,7 +7938,7 @@
       "config/GR8E69/popup_message_dtor.json": "ad615c2d02ccd9d8fdee2dcbab40f5598d04222fc26509841431b89f6c5c011b",
       "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
       "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
-      "config/GR8E69/project.json": "ce75dd946e7a5767cb0e2802d09557804db453f60317dbebb3a292ad94117628",
+      "config/GR8E69/project.json": "994de95e87ac8b84dd160da298086371e227ca769ee5c620b0e6e5545eaf158e",
       "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
       "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
       "config/GR8E69/projectile_collision_id.json": "f5218fa896d09cc78c143f20c86bf74f21af1c0b47093737d74acd284b8c5bf5",
@@ -9595,20 +9599,21 @@
       "config/GR8E69/world_volume_tests.json": "406a71b9072ae025d14ae013dc10c33665fee6d4b9cae31e52289ac4df7b4135",
       "tools/audit.py": "42f9dd301ef76d300f0cad2f791ddbcac862418b6532e252fc38c02d1a222245",
       "tools/baseline.py": "9705053a0b99d969062f336b609a5ea4e0e5bc354d5619ecb9be6698530b314c",
-      "tools/code_map.py": "1bb7545aef44792f54bfe21539f3e1ca2a61f14c57b8ddb81c342cf44a525901",
-      "tools/comparisons.py": "c4a51c16d4c7812fdf46eba87cb4dc56d85b78afeccf59f12bc6da89af803fd9",
+      "tools/code_map.py": "de8fefd30643be5e608a9fb871572e2dfa00b6268a9d2546c59c314004f8dc7d",
+      "tools/comparisons.py": "7b302e233ebd0384de572ecf8e751741a91eb423e3c43a83824193d7dc5634cc",
       "tools/compilers.json": "a7d66ea0a76c35649ab1313e5c6d8257cbee1f2790e230fafbbfb47fd6fa0367",
       "tools/dependencies.py": "10bada4de0857c08b15263b496e49db7a27d3045dc79f2b9f845fbf1a28d7b07",
       "tools/formats.py": "3124d742d0518c913dfc575602bba63befbd9e0e78220e5a85059cda277f8f81",
       "tools/import_disc.py": "c4adacc1b86bf05f5fed84a3101c04a6815c5cba449883a9b555114b140b541c",
       "tools/libgcc_gpr.py": "7357a071b239c7af73deabb8b87e4e8218d2911c7d9e3a27560acc8cc5be7153",
-      "tools/matching_lab.py": "394cc4a18e4f7b65133f2be3eb09dbbf1dd9ec875076efa228b089d839fd4f83",
-      "tools/progress_report.py": "1c1952cb47ce92e76562168fda46ed3b4de34615d39083ca5cd1299a5a88da9c",
-      "tools/project_build.py": "b0ffa8c3645bc3b5e7b8566c9a28385d0a0acc42fdef534de6d6c67d1232fab4",
+      "tools/matching_lab.py": "ba72db937e861f99735cb3d87bcf7a332fcc7533ce3f99413d3b2e67006f54de",
+      "tools/progress_report.py": "8b590fea70320881924bc0b4153ee6e2930f6ebede43ea1af9c0e6f728fa856c",
+      "tools/project_build.py": "09e5ce84b6d00ed8ceaa9b9d29f4f2fca5355d51c5825b3d68d41aec80044b83",
       "tools/reconstruct.py": "ae713fceeb3eef9f113af483ad5e3d5d6f1123fc424d0595099247e3e07a4cf2",
       "tools/sdk_build.py": "296a6bd5955d55e6a10c6d55543f632c89215be2ce083f07223807e59b7c2834",
       "tools/setup.py": "18c3852095003a94fdd8c9b154e933fee8c62cb444751900775b4bd4709347f9",
       "tools/setup_compiler.py": "4da101de7e8e2faf67f3130038312fdfa8152a6391d6b16ece437d22a93bd512",
+      "tools/skin_assembly.py": "8ae905a2ca09973e296362c6d1749ff3922a43d495b22c1469e9d5f40ee230a4",
       "tools/tool_runner.py": "bbbfef4ab75b86d03beea250ceeb3aafed4609bb2f0258d3db6c2ad1be9953f7",
       "tools/toolchain.json": "224f4d272eaf40364a4a3d162fb9beb62a3ab398c1f9640097d91ef800316a5e"
     },
@@ -21182,13 +21187,14 @@
   "dol_sha1": "6abed07aefb9be8cb2cd3c4e0fa53a1fde8db04d",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 2064736,
+    "matching_code_bytes": 2065636,
     "total_executable_code_bytes": 2492032,
-    "percent": 82.85351070933278,
+    "percent": 82.88962581539884,
     "categories": {
-      "reconstructed_game": 1631764,
+      "reconstructed_game": 1632664,
       "restored_library": 432972
     },
+    "unsized_assembly_bytes": 900,
     "matching_functions": 9395
   },
   "input_sha256": {
@@ -22802,7 +22808,9 @@
     "config/GR8E69/eagl_set_array.json": "2e30c789030b9032dc98baf66190354a0623f9a7602dd18020a8a2d7fb8acdfb",
     "config/GR8E69/eagl_shape_iterator.json": "ca01864358ea15c66f7c11c0a2d66eaeb0b0ecb20a5655dd59b452c790654555",
     "config/GR8E69/eagl_skin_lit.json": "8a06462ffc498ed64e497d1c81f19d88d319469bd1b0529c5408a2f11b377aa2",
+    "config/GR8E69/eagl_skin_matrices.json": "1cc6bdd1833c6fdb0dc186ddc806e0ced2ea9c6e0839dabeadcc585b7f1f26db",
     "config/GR8E69/eagl_skin_render.json": "8406efe84cb987eadc6075c1b8671be86d6164cbee1d099d63a64a2d69c423fb",
+    "config/GR8E69/eagl_skin_upload.json": "0d23c58ea75b25807eea8d689ba957ed81d7efbc31df893e7fcd5998827d49b4",
     "config/GR8E69/eagl_state_attribute_format.json": "1bf3ba5c119fe012be456d92bfeae50864ccc770e9d6e27efa2e8663c0dfed98",
     "config/GR8E69/eagl_state_context.json": "70c497790b922bf6453d91d30599d6786f5d81dee8d0c3417285b206673b428b",
     "config/GR8E69/eagl_state_ctor.json": "45cfa79964cb3e05a0234bf8573e5dcb303407cf365d83f201ab82911205f7be",
@@ -23902,7 +23910,7 @@
     "config/GR8E69/popup_message_dtor.json": "ad615c2d02ccd9d8fdee2dcbab40f5598d04222fc26509841431b89f6c5c011b",
     "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
     "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
-    "config/GR8E69/project.json": "ce75dd946e7a5767cb0e2802d09557804db453f60317dbebb3a292ad94117628",
+    "config/GR8E69/project.json": "994de95e87ac8b84dd160da298086371e227ca769ee5c620b0e6e5545eaf158e",
     "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
     "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
     "config/GR8E69/projectile_collision_id.json": "f5218fa896d09cc78c143f20c86bf74f21af1c0b47093737d74acd284b8c5bf5",
@@ -25903,7 +25911,7 @@
     "include/game/EAGLRenderContextBase.h": "f9fdb67f82bb9ed2d4f73b7540eadc6f0ef291da24d204eddf2abe63eb184974",
     "include/game/EAGLRenderContextExtensionBase.h": "f8814016d9be48284664c33390a9438076126ff0dd3ac1f1cdc9f353f2b37dd3",
     "include/game/EAGLRenderContextPrivateBase.h": "c2f43c1ffe271d4e1167aaaf8ffd998847975df7323053d8b4a07b2d1caae3e4",
-    "include/game/EAGLSkinLighting.h": "7cbb02b7768902cc03b3105847591892ffb1774e65fec08a8c070e43f0e4803a",
+    "include/game/EAGLSkinLighting.h": "8ddd68720f804fe333524c1c0c3ac8414165ed66701a35272d39d877a834bcb3",
     "include/game/EAGLTransform.h": "7ce196440877421747dff53d8d0d83b3306875bf40877f6f83ba1577c888ad33",
     "include/game/EAGLViewPort.h": "60465362eeadcad4fd00d560c1febb65a03b81df7e28146457af8650d7fcb8ec",
     "include/game/EAShape.h": "1bb9069a7f36528956d0f6f0fae57f860d755d493cbbd57846deff79e08d44d6",
@@ -27371,7 +27379,9 @@
     "src/eagl/eagl_set_array.cpp": "8d412490ae4e12a143c6526d2e3afc9a37a4bd04cabfe1a5c2196a7c27249c4a",
     "src/eagl/eagl_shape_iterator.cpp": "1af6a8c5b667c7d4ff88ba4ac6f06fc50b3d7fead508b015e9acc1dfaaa352db",
     "src/eagl/eagl_skin_lit.cpp": "71a9845fcbf355d11814488181da410c6c5b8150e5126260feb1c632a0e3f1d1",
+    "src/eagl/eagl_skin_matrices.s": "a3025eeda2a5c3643b7b0b39127e4da0db16714ad3553b4b019b76d98eab586a",
     "src/eagl/eagl_skin_render.cpp": "bcea01c78cfb338b39e255967723c98dc849247d5282d5ea296d86e5bff829b3",
+    "src/eagl/eagl_skin_upload.s": "89c423553800ca4249d77c1700763c72a3359bec9ccf54de76478ee19125d28c",
     "src/eagl/eagl_state_attribute_format.cpp": "b0a86202a9a433dc0a9093af5edd85d33abc8664145275978a1dcb803cbea79a",
     "src/eagl/eagl_state_context.cpp": "046635b42f51d220088a2bac5a1078c2d915ab9ab7eed8b764d0873b8390aadb",
     "src/eagl/eagl_state_ctor.cpp": "b7454abe69279d8f9cc7df126e5e93ee659915de40633424c8784e83ec8a43b3",
@@ -30783,20 +30793,21 @@
     "src/weapons/WeaponUpdate.cpp": "687b9bbfe5fc4ea0a47ab694d948e3f030955f11e29ef29996b162d3ee5215ef",
     "tools/audit.py": "42f9dd301ef76d300f0cad2f791ddbcac862418b6532e252fc38c02d1a222245",
     "tools/baseline.py": "9705053a0b99d969062f336b609a5ea4e0e5bc354d5619ecb9be6698530b314c",
-    "tools/code_map.py": "1bb7545aef44792f54bfe21539f3e1ca2a61f14c57b8ddb81c342cf44a525901",
-    "tools/comparisons.py": "c4a51c16d4c7812fdf46eba87cb4dc56d85b78afeccf59f12bc6da89af803fd9",
+    "tools/code_map.py": "de8fefd30643be5e608a9fb871572e2dfa00b6268a9d2546c59c314004f8dc7d",
+    "tools/comparisons.py": "7b302e233ebd0384de572ecf8e751741a91eb423e3c43a83824193d7dc5634cc",
     "tools/compilers.json": "a7d66ea0a76c35649ab1313e5c6d8257cbee1f2790e230fafbbfb47fd6fa0367",
     "tools/dependencies.py": "10bada4de0857c08b15263b496e49db7a27d3045dc79f2b9f845fbf1a28d7b07",
     "tools/formats.py": "3124d742d0518c913dfc575602bba63befbd9e0e78220e5a85059cda277f8f81",
     "tools/import_disc.py": "c4adacc1b86bf05f5fed84a3101c04a6815c5cba449883a9b555114b140b541c",
     "tools/libgcc_gpr.py": "7357a071b239c7af73deabb8b87e4e8218d2911c7d9e3a27560acc8cc5be7153",
-    "tools/matching_lab.py": "394cc4a18e4f7b65133f2be3eb09dbbf1dd9ec875076efa228b089d839fd4f83",
-    "tools/progress_report.py": "1c1952cb47ce92e76562168fda46ed3b4de34615d39083ca5cd1299a5a88da9c",
-    "tools/project_build.py": "b0ffa8c3645bc3b5e7b8566c9a28385d0a0acc42fdef534de6d6c67d1232fab4",
+    "tools/matching_lab.py": "ba72db937e861f99735cb3d87bcf7a332fcc7533ce3f99413d3b2e67006f54de",
+    "tools/progress_report.py": "8b590fea70320881924bc0b4153ee6e2930f6ebede43ea1af9c0e6f728fa856c",
+    "tools/project_build.py": "09e5ce84b6d00ed8ceaa9b9d29f4f2fca5355d51c5825b3d68d41aec80044b83",
     "tools/reconstruct.py": "ae713fceeb3eef9f113af483ad5e3d5d6f1123fc424d0595099247e3e07a4cf2",
     "tools/sdk_build.py": "296a6bd5955d55e6a10c6d55543f632c89215be2ce083f07223807e59b7c2834",
     "tools/setup.py": "18c3852095003a94fdd8c9b154e933fee8c62cb444751900775b4bd4709347f9",
     "tools/setup_compiler.py": "4da101de7e8e2faf67f3130038312fdfa8152a6391d6b16ece437d22a93bd512",
+    "tools/skin_assembly.py": "8ae905a2ca09973e296362c6d1749ff3922a43d495b22c1469e9d5f40ee230a4",
     "tools/tool_runner.py": "bbbfef4ab75b86d03beea250ceeb3aafed4609bb2f0258d3db6c2ad1be9953f7",
     "tools/toolchain.json": "224f4d272eaf40364a4a3d162fb9beb62a3ab398c1f9640097d91ef800316a5e"
   },
@@ -78788,8 +78799,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "c4b6decadb15b3813815cf57877cdce0c0512ae50f4c2ea18fdbe6c116f66ca7",
-      "linked_sha256": "909dd6b15f0f4224d92f918df428816f5464ebd42375408b40c7b6bfca7344f5"
+      "object_sha256": "0396d5f165e2fb94cf30b8d36289de9793f370e9c25c1f675225fe907776cd30",
+      "linked_sha256": "c23adbc5fd74c78586312fcac3f2a04a42ccaf51ac21db689bb39bdba68a33f3"
     },
     {
       "id": "handler_difficulty",
@@ -85780,8 +85791,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "14339d4d256735cee8f49ad664ce67706e2d1c9158e86d068cc3aafaa6467f25",
-      "linked_sha256": "e89fcb87620c541a75eb73f863266936e43bfc0340d6270c8e2843797b60186b"
+      "object_sha256": "06d7f6c034d53d2e609e8acc1e2ce5a0fa6763db3510d382561a1d840ed62a4f",
+      "linked_sha256": "f4272838262484b97279c2a801612541297af8f27a0b19aa54f20a42b7f5bd8a"
     },
     {
       "id": "stl_80290350",
@@ -85798,8 +85809,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "a8097aa73b95b498773fcc7e96f4c14321a4e24df5448f0fde56771f00a1b4e8",
-      "linked_sha256": "57a9d256e85994393dd4da97db14bbd8d2cad8327f0744cc56ab3cd15fc55511"
+      "object_sha256": "4709dba43451e35b173656deb2ebcee43fb9e1b88d28f8dee4042e6fe22c079a",
+      "linked_sha256": "46eff562dc4f3b7bc5e741025f784d29daa5a7d3d6b0bd2e76a0db8af089672d"
     },
     {
       "id": "stl_802908b8",
@@ -85816,8 +85827,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "5a74f693e41889a7cc828b70d76714c86464d97a9711016ffc06e8fa7f8ea2ea",
-      "linked_sha256": "148f749a65ec5b59babb87a96c5ea9ce3dfa26aa2226b4d4ffc116753ef5d4c6"
+      "object_sha256": "3cbf9f6517c2f349f7c5a2272cc14e2002a53d6326bb5e590a2d4c38bff062f2",
+      "linked_sha256": "98c60d6a85cfad8c6d800563ce69d38352326f60fdf5cbf9e94b281477ac5b55"
     },
     {
       "id": "ai_OperationBase",
@@ -101691,8 +101702,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "7ef92fb42dde3cb092b0ee57c1609ad7883f251d4bc8436d648380f7cc8c542e",
-      "linked_sha256": "6eab1a6d690ce1fc3eb1f603767b5e5aa1119ca2c32b8885051c29e98763afcc"
+      "object_sha256": "aea90d05ebe31c32a62c300ad14fe409d521a3e3773b0d0d9b249ca68954b4a7",
+      "linked_sha256": "17599a94f0735a5b20749622068f3c8f30b5a864f0b2843ec012717d62ac1372"
     },
     {
       "id": "cdb_triangle_sphere",
@@ -107426,6 +107437,32 @@
       "discarded_functions": [],
       "object_sha256": "1838a30382773c242a848d5ae7d9ed3bde3c78d4b9a2f6df60a531c554882814",
       "linked_sha256": "4cf2309ce34f7361c9288905f3de94495e1e60835229ff0cc013ae704a76e10c"
+    },
+    {
+      "id": "eagl_skin_upload",
+      "category": "reconstructed_game",
+      "functions": 0,
+      "code_bytes": 216,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "1927313537ea4a81680d13f6b28069e5ab8573e9b88cb89380eec8c3f6dee7e7",
+      "linked_sha256": "12aee65303e80ebfd02a8b44aa90b700a1cb1e6c5d9abcb478afee98fe4ee6fe"
+    },
+    {
+      "id": "eagl_skin_matrices",
+      "category": "reconstructed_game",
+      "functions": 0,
+      "code_bytes": 684,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "c00979aa3955055631186424ef84a16764c5d55cf0c8fc2a2682c9f25625c12b",
+      "linked_sha256": "c4e53b8c68923830068a17fbfe470ab659359144b84fe8b12c17dca7b4991b8e"
     }
   ],
   "code_map": {
@@ -112698,20 +112735,6 @@
             "name": "Unidentified bytes @ 801ad06c",
             "address": "0x801ad06c",
             "size": 12096,
-            "evidence": "no-sized-function-symbol"
-          },
-          {
-            "kind": "unidentified",
-            "name": "Unidentified bytes @ 801eb800",
-            "address": "0x801eb800",
-            "size": 216,
-            "evidence": "no-sized-function-symbol"
-          },
-          {
-            "kind": "unidentified",
-            "name": "Unidentified bytes @ 801eb9ec",
-            "address": "0x801eb9ec",
-            "size": 684,
             "evidence": "no-sized-function-symbol"
           }
         ]

@@ -1,4 +1,4 @@
-"""Evidence for unsized entries and possible alignment. No matching credit."""
+"""Boundary evidence for unsized entries and possible alignment."""
 
 import hashlib
 import json

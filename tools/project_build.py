@@ -10,6 +10,8 @@ from pathlib import Path
 from audit import load_target
 from formats import Elf32, verify_load_image
 from libgcc_gpr import shared_gpr_entries
+from skin_assembly import (assembly_ranges, assembly_section, check_native,
+                           check_original, source_ranges)
 from tool_runner import run, sha256
 from setup import ROOT, setup
 from setup_compiler import setup_compiler
@@ -240,12 +242,15 @@ def validate_units(original, units):
         functions = manifest_functions(unit)
         if sorted(functions + shared_gpr_entries(unit)) != [f for f in original_functions if start <= f[1] < end]:
             raise ValueError(f"Original function coverage differs: {unit['id']}")
+        assembly = assembly_section(unit)
+        if assembly:
+            check_original(unit, symbols, original.sections)
         cursor = start
         for _, address, size, _ in sorted(functions, key=lambda f: f[1]):
             if address != cursor or size <= 0:
                 raise ValueError("Code coverage has gaps or overlaps")
             cursor += size
-        if cursor != end:
+        if cursor != end and not assembly:
             raise ValueError("Code coverage excludes part of a function")
         for section in unit["sections"]:
             address, size = int(section["address"], 16), section["size"]
@@ -340,7 +345,9 @@ def validate_object(obj, unit):
         if not text or f["section"] != text["index"] or f["address"] != cursor or f["size"] <= 0:
             raise ValueError("Unaccounted compiler code")
         cursor += f["size"]
-    if text and cursor != text["size"]:
+    if assembly_section(unit):
+        check_native(unit, obj, text)
+    elif text and cursor != text["size"]:
         raise ValueError("Unaccounted compiler text bytes")
     for section in unit["sections"]:
         if weak and section["name"] == ".text":
@@ -395,6 +402,8 @@ def inspect_unit(original, linked, unit):
     expected = sorted((s["name"], int(s["address"], 16), s["size"]) for s in unit["sections"])
     if sorted((s["name"], s["address"], s["size"]) for s in actual_sections) != expected:
         raise ValueError("Linked source sections differ from manifest")
+    if assembly_section(unit):
+        check_native(unit, linked, actual_sections[0])
     records = function_records(linked)
     names = comparator_names(unit, [record[0] for record in records])
     actual = sorted((name, *rec[1:]) for name, rec in zip(names, records))
@@ -528,11 +537,13 @@ def progress(original, units, project):
     if sections != project["progress"]["executable_sections"] or total != project["progress"]["code_bytes"]:
         raise ValueError("Progress denominator differs from the original executable")
     validate_units(original, units)
-    categories = {category: sum(f["size"] for u in units if u["category"] == category for f in u["functions"])
+    assembly_bytes = sum(s["size"] for s in assembly_ranges(units))
+    categories = {category: sum(f["size"] for u in units if u["category"] == category for f in source_ranges(u))
                   for category in ("reconstructed_game", "restored_library")}
     matched = sum(categories.values())
     return dict(matching_code_bytes=matched, total_executable_code_bytes=total,
                 percent=100 * matched / total, categories=categories,
+                unsized_assembly_bytes=assembly_bytes,
                 matching_functions=sum(len(u["functions"]) for u in units))
 
 
@@ -552,12 +563,18 @@ def compile_unit(unit, original, tools, compilers, work, *, comparison=False):
     if family == "GC":
         compile_sdk(unit, compiler, wrapper, work, execute, comparison=comparison)
     elif family == "ProDG":
-        execute("compile", wrapper, compiler / "ngccc.exe", "-v", *unit["compiler_flags"], *(["-DDECOMP_COMPARE"] if comparison else []),
-                *[f"-I{ROOT / path}" for path in unit["include_dirs"]],
-                *(["-x", "assembler-with-cpp", "-E"] if shared_gpr_entries(unit) else ["-S"]),
-                source.name, "-o", "compiled.s")
+        if assembly_section(unit):
+            if comparison:
+                raise ValueError("Skin assembly requires the complete verified build")
+            assembly = source.name
+        else:
+            execute("compile", wrapper, compiler / "ngccc.exe", "-v", *unit["compiler_flags"], *(["-DDECOMP_COMPARE"] if comparison else []),
+                    *[f"-I{ROOT / path}" for path in unit["include_dirs"]],
+                    *(["-x", "assembler-with-cpp", "-E"] if shared_gpr_entries(unit) else ["-S"]),
+                    source.name, "-o", "compiled.s")
+            assembly = "compiled.s"
         assembler = next(p for p in compiler.iterdir() if p.name.lower() == "ngcas.exe")
-        execute("assemble", wrapper, assembler, "compiled.s", "-o", "compiled.o")
+        execute("assemble", wrapper, assembler, assembly, "-o", "compiled.o")
     else:
         raise ValueError("Unsupported compiler family")
     obj = Elf32((work / "compiled.o").read_bytes())
@@ -601,6 +618,7 @@ def build_project():
     project = json.loads(project_path.read_text())
     units = [json.loads((project_path.parent / name).read_text()) for name in project["units"]]
     validate_units(original, units)
+    assembly_ranges(units)
     tools = setup()
     compiler_keys = {(u.get("compiler_family", "ProDG"), u["compiler_version"]) for u in units}
     compiler_keys.add(("ProDG", "3.8.1"))
@@ -624,7 +642,7 @@ def build_project():
                 Path(blob["path"]).write_bytes(data)
             blobs.append(blob)
         reports.append(dict(id=unit["id"], category=unit["category"],
-                            functions=len(unit["functions"]), code_bytes=sum(f["size"] for f in unit["functions"]),
+                            functions=len(unit["functions"]), code_bytes=sum(f["size"] for f in source_ranges(unit)),
                             compiler_family=family, compiler_version=unit["compiler_version"], compiler_flags=unit["compiler_flags"],
                             strip_unused=unit["strip_unused"], discarded_functions=unit["discarded_functions"],
                             object_sha256=sha256(work / "compiled.o"),

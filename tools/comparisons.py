@@ -39,6 +39,8 @@ def load_comparisons(root):
         if any(k in unit for k in PROFILE_KEYS) or unit["profile_from"] not in project["units"]:
             raise ValueError("Comparison must reuse an accepted unit profile")
         profile = read(config / unit["profile_from"])
+        if "assembly_entry" in profile or "assembly_entry" in unit or source.suffix == ".s":
+            raise ValueError("Assembly sections cannot be comparison profiles or partials")
         unit.update({k: profile[k] for k in PROFILE_KEYS if k in profile})
         if unit.get("compiler_family", "ProDG") not in ("ProDG", "GC"):
             raise ValueError("Unsupported comparison compiler family")
@@ -90,7 +92,10 @@ def comparison_pool_owners(units):
 
 def validate_inventory(units, accepted):
     """Allow explicit exact context, never duplicate measured coverage."""
+    from skin_assembly import source_ranges
+
     accepted_by_id = {u["id"]: u for u in accepted}
+    owners_by_range = [(a, interval(af)) for a in accepted for af in source_ranges(a)]
     seen = []
     if len({u["id"] for u in units}) != len(units) or any(u["id"] in accepted_by_id for u in units):
         raise ValueError("Duplicate comparison identifier")
@@ -112,7 +117,7 @@ def validate_inventory(units, accepted):
                    other.get(k, "ProDG" if k == "compiler_family" else None) for k in PROFILE_KEYS):
                 raise ValueError("Comparison context compiler profile differs")
         for f in unit["functions"]:
-            owners = [a for a in accepted for af in a["functions"] if overlaps(interval(f), interval(af))]
+            owners = [a for a, span in owners_by_range if overlaps(interval(f), span)]
             if f["name"] in selected:
                 if owners or any(overlaps(interval(f), span) for span in seen):
                     raise ValueError("Overlapping comparison coverage")

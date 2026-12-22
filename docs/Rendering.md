@@ -352,8 +352,9 @@ They call block 0 directly. The skin variants additionally enable direct positio
 matrix indices. The two [skin lighting blocks](../include/game/EAGLSkinLighting.h) now
 verify separately. Each calls `SkinGeneratePosAndNormalMatrices` at
 `0x801eb800` before testing the reset flag. The second argument is the
-first word of parameter 2. Its meaning is unknown. On reset, Skin enables
-fog and PlayerSkin disables it. Both use three directional lights from
+first word of parameter 2. The upload uses it as the record count.
+On reset, Skin enables fog and PlayerSkin disables it. Both use three
+directional lights from
 parameter 5 and a translation-free copy of the view at parameter 4.
 Texture upload and display-list submission remain outside the reset test.
 
@@ -370,11 +371,28 @@ original named objects. These external objects earn no source credit.
 
 ### Skin matrix generation evidence
 
-The two [unsized matrix routines](CodeMap.md#boundaries-without-a-complete-function-inventory)
-still earn no source credit. [Isolated PowerPC checks](../tests/test_skin_matrix_windows.py)
-run the original entry on both `MOH3RDVD.ELF` and `MOH3RDC.ELF`. An independent
-scalar calculation predicts the resulting graphics FIFO bytes for one and
-three input records. The tests model only the paired-single loads, stores,
+The two [unsized entries](CodeMap.md#boundaries-without-a-complete-function-inventory)
+share a private register convention. The [upload loop](../src/eagl/eagl_skin_upload.s)
+sets up a 124-byte stack frame and saves f14 through f24, then f31, f30
+and f29. It loads CTR from the record count before the first iteration. There
+is no initial zero check. The [matrix calculation](../src/eagl/eagl_skin_matrices.s)
+keeps CTR live across the call and reads the command table through r14.
+It streams the position matrix, then leaves the FIFO address in r4,
+the normal offset in r11 and three rows in f14–15, f20–21 and f22–23.
+The caller uses those registers directly for the normal upload.
+
+This shared state, the interleaved paired-single operations and the two
+untyped entry labels support a Gekko assembly reconstruction. The original
+source language and file boundaries remain unknown. The two source files
+let the linker place each range independently. The same objects reproduce
+both game executables' [code windows](Progress.md#skin-matrix-assembly).
+The table in `.data` remains an external dependency.
+
+[Isolated PowerPC checks](../tests/test_skin_matrix_windows.py) run the
+original routines at their respective addresses in each executable. They
+also run the reconstructed pair at the DVD addresses.
+An independent scalar calculation predicts the graphics FIFO bytes for one
+and three input records. The tests model only the paired-single loads, stores,
 multiplies and multiply-adds needed for these small finite examples.
 
 Each record advances by 16 bytes. The first three words are read as floats.

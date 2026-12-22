@@ -53,7 +53,10 @@ link bits and conditional branch options. A destination must equal an original
 function entry to become a named dependency. Cross-function interior destinations
 and unknown destinations remain unresolved. Ordinary intra-function control flow
 is omitted. Unlinked inter-function branches are labeled `branch`, not proven
-tail calls.
+tail calls. The [skin assembly sections](Progress.md#skin-matrix-assembly)
+have no sized function symbols. The graph therefore leaves calls from
+the two lighting blocks unresolved. The [boundary tests](../tests/test_executable_boundaries.py)
+check those calls separately.
 
 This is not control-flow reachability analysis. A syntactic branch can be on a
 path never executed. Register-indirect calls are counted without inferring their

@@ -30,6 +30,7 @@ from comparisons import (
 from formats import Elf32
 from progress_report import fingerprints
 from project_build import compile_unit, validate_units
+from skin_assembly import source_ranges
 from setup import ROOT
 from tool_runner import sha256
 
@@ -249,7 +250,7 @@ class Examples:
             require("config/GR8E69/" + name)
             require(u["source"])
             record = accepted[u["id"]]
-            if record["code_bytes"] != sum(f["size"] for f in u["functions"]):
+            if record["code_bytes"] != sum(f["size"] for f in source_ranges(u)):
                 raise ValueError(u["id"])
             profile = profile_key(u)
             for f in u["functions"]:

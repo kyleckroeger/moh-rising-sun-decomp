@@ -75,6 +75,47 @@ class PublicProgress(unittest.TestCase):
     def write(self, name, value):
         (self.config / name).write_text(json.dumps(value))
 
+    def test_verified_assembly_is_section_coverage_only(self):
+        config = Path(__file__).resolve().parents[1] / "config/GR8E69"
+        files = ["eagl_skin_upload.json", "eagl_skin_matrices.json"]
+        total = 0x801ebc98 - 0x801eb800
+        self.write("project.json", {"units": files, "progress": {
+            "code_bytes": total, "executable_sections": {".text": total}}})
+        self.write("baseline.json", {"sections": {".text": "0x801eb800"}})
+        snapshot = self.snapshot
+        snapshot["units"] = []
+        for filename in files:
+            unit = json.loads((config / filename).read_text())
+            self.write(filename, unit)
+            snapshot["units"].append(dict(id=unit["id"], functions=0,
+                                          category="reconstructed_game", code_bytes=unit["sections"][0]["size"]))
+        snapshot["progress"] = dict(matching_code_bytes=900, total_executable_code_bytes=total,
+                                    matching_functions=0, unsized_assembly_bytes=900,
+                                    categories={"reconstructed_game": 900, "restored_library": 0})
+        snapshot["code_map"] = {"schema_version": 1,
+            "sections": [{"name": ".text", "address": "0x801eb800", "size": total}],
+            "units": [{"name": "other", "ranges": [
+                {"name": "other", "kind": "unidentified", "address": "0x801eb8d8", "size": total - 900}]}]}
+        self.refresh()
+        report = export(snapshot, self.root)
+        self.assertEqual(report["measures"]["complete_code"], "900")
+        self.assertEqual(report["measures"]["matched_code"], "900")
+        self.assertEqual(report["measures"]["total_code"], str(total))
+        for item, length in zip(report["units"], (216, 684)):
+            self.assertFalse(item["functions"])
+            self.assertTrue(item["metadata"]["complete"])
+            self.assertEqual(item["sections"][0]["size"], str(length))
+        for key, value in (("matching_functions", 2), ("unsized_assembly_bytes", 899)):
+            changed = copy.deepcopy(snapshot)
+            changed["progress"][key] = value
+            with self.assertRaises(ValueError):
+                export(changed, self.root)
+        unit["assembly_entry"]["size"] = 684
+        self.write(files[-1], unit)
+        self.refresh()
+        with self.assertRaisesRegex(ValueError, "assembly manifest"):
+            export(snapshot, self.root)
+
     def test_context_preserves_whole_executable_denominator(self):
         report = export(self.snapshot, self.root)
         self.assertEqual(report["version"], 2)

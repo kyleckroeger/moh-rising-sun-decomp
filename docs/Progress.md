@@ -26,6 +26,30 @@ type, address range, function records and bytes. Both `.init` and `.text`
 count toward the same fixed code denominator and are excluded from
 initialized data totals.
 
+## Skin matrix assembly
+
+The two [skin matrix routines](Rendering.md#skin-matrix-generation-evidence)
+have global `STT_NOTYPE` labels with size zero. Each manifest preserves
+that record in `assembly_entry` and leaves `functions` empty. The 216 and
+684 bytes are complete native `.text` sections. Each fills the interval
+between two independently sized functions. The [boundary tests](../tests/test_executable_boundaries.py)
+check direct calls, the alternate return path and the relocated table.
+Only these two sections qualify, and they must be linked together in the image.
+The normal C and C++ matching rules still apply to every compiler-built unit.
+
+The [verifier](../tools/skin_assembly.py) pins both manifests and checks
+the original labels, the native labels and all relocations. ProDG 3.8.1
+`NgcAs` assembles the sources directly. The table references use HA/LO
+relocations. The call uses REL24 and the two local branches use REL14.
+The [second-layout check](../tests/test_skin_assembly.py) relinks the same
+objects with `ngcld` at the addresses from `MOH3RDC.ELF`. Only the DVD
+layout enters the complete-image comparison and progress totals.
+
+The snapshot includes these 900 bytes once in reconstructed game code and
+identifies the subset as `unsized_assembly_bytes`. The public report uses
+section items for the two units. The sized function count is unchanged.
+No additional bytes from the external table, startup or SN runtime qualify.
+
 ## Native SN destructor sections
 
 For an implicitly generated virtual destructor, ProDG can emit the entire
@@ -95,8 +119,9 @@ python3 tools/progress_report.py
 
 Both discs of the US revision 0 release contain [the same `MOH3RDVD.ELF`](initial-audit.md#disc-comparison).
 The report counts its 2,492,032 allocated executable bytes once, so every
-match applies to both discs. Only nonoverlapping, verified source-built
-function bytes earn credit. Restored library code and reconstructed game code are distinct
+match applies to both discs. Credit requires verified, nonoverlapping source
+for a complete function or one of the two [skin matrix sections](#skin-matrix-assembly).
+Restored library code and reconstructed game code are distinct
 categories. Accepted units may be fragments of an original translation unit.
 Their categories describe accepted ranges, so 100% within an accepted category
 does not mean all game code or all library code is done.
@@ -137,8 +162,9 @@ function/unit/data counts are omitted rather than inferred from overlapping
 symbol entries, synthetic navigation groups or partial source boundaries.
 The report distinguishes three measures:
 
-- `matched_code`: complete byte-exact functions, including exact-unlinked source.
-- `complete_code`: source functions linked into the verified image.
+- `matched_code` counts complete byte-exact functions, including exact-unlinked
+  source, and the two verified assembly sections.
+- `complete_code` counts source ranges linked into the verified image.
 - `fuzzy_match_percent`: pinned objdiff similarity, weighted by **target function
   size**, plus 100% for exact source and 0% for unmeasured ranges. This is not an
   estimate of completed code or proof of semantic equivalence.

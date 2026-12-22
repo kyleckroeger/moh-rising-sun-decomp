@@ -3957,7 +3957,9 @@
     "VMISIPrep.json",
     "VMSetupVectors.json",
     "sndvd_breakpoint.json",
-    "sndvd_exception.json"
+    "sndvd_exception.json",
+    "eagl_skin_upload.json",
+    "eagl_skin_matrices.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

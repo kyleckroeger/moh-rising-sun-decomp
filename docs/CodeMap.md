@@ -26,9 +26,11 @@ The VM and DVD batch added source for the last fourteen previously
 unmeasured, sized function ranges. Thirteen joined the verified image.
 [VM vector restoration](research/library-restoration.md#exception-vectors-and-page-tables)
 is a measured partial. At that checkpoint, the 9,849 nonoverlapping sized
-ranges split into 9,395 exact matches and 454 partials. Four other regions
-still need boundary evidence. A draft for each sized range leaves both
-the partials and the unidentified bytes outside exact coverage.
+ranges split into 9,395 exact matches and 454 partials. The subsequent
+[skin matrix work](Progress.md#skin-matrix-assembly) accounts for two more
+regions without changing those counts. The remaining unidentified ranges
+cover 872 bytes of startup and 12,096 bytes of SN runtime. Both ranges
+and the partials remain outside exact coverage.
 
 The [verified snapshot](../progress/GR8E69.snapshot.json) records the
 latest accepted units and remaining groups. Grey groups can shrink, split
@@ -64,10 +66,10 @@ inventory is stored in the public verification snapshot's `code_map` field.
   register groups now belong to the [restored EABI unit](Libgcc.md#shared-eabi-register-routines).
   The unit manifest preserves all 36 symbols. Their two owners cover
   76 bytes each.
-- **`Unidentified code or padding/…`** covers four gaps across `.init` and `.text`
-  that have no sized function symbol. They remain executable-denominator bytes,
-  not invented functions or automatically classified padding. Their address
-  ranges are in the snapshot and the report's section items.
+- **`Unidentified code or padding/…`** covers two gaps across `.init` and `.text`
+  that have no sized function symbol or verified source. Their bytes stay
+  in the denominator. The snapshot and the report's section items give
+  their address ranges.
 
 Repeated file basenames have a file-record ordinal to keep their groups distinct.
 No unfinished group receives a fabricated `source_path`, source credit, inferred
@@ -104,8 +106,8 @@ rebuild remain part of local verification; public CI validates the captured map.
 
 [Local checks](../tests/test_executable_boundaries.py) compare the pinned
 `MOH3RDVD.ELF`, `MOH3RDC.ELF` and `STUBRDVD.ELF`. The first is the target.
-The others supply independent address and layout evidence. None of these
-observations changes the executable denominator or awards source credit.
+The others supply independent address and layout evidence. The observations
+below guide verification. Only a verified source build earns linked credit.
 
 - In all three programs, `__init_vm` and `__premain` are global, unsized,
   untyped labels on the same return instruction just before the 36-byte
@@ -136,10 +138,10 @@ observations changes the executable denominator or awards source credit.
   at offset `+0x30`. The only direct branch into the second window is the
   call at `+0x58` in the first. A conditional branch inside the second
   window skips the return at `+0x1bc` and reaches the alternate path at
-  `+0x1c0`. That path returns at `+0x2a8`. These are candidate boundaries.
-  A static branch scan cannot rule out indirect entries. The
-  [synthetic uploads](Rendering.md#skin-matrix-generation-evidence)
-  also exercise both paths inside the second window.
+  `+0x1c0`. That path returns at `+0x2a8`. A static branch scan cannot rule
+  out indirect entries. The [synthetic uploads](Rendering.md#skin-matrix-generation-evidence)
+  exercise both paths. The two native assembly sections match both
+  layouts and preserve the original zero-sized labels.
 - In each of the three executables the 18 entries in each register helper
   family advance by four bytes and shrink by four bytes per entry. The
   addresses and sizes all give the same end within each family. The [verified GCC helpers](Libgcc.md#shared-eabi-register-routines)

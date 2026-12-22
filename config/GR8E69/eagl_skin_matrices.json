@@ -1,0 +1,27 @@
+{
+  "id": "eagl_skin_matrices",
+  "source": "src/eagl/eagl_skin_matrices.s",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [],
+  "include_dirs": [],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801eb9ec",
+      "size": 684
+    }
+  ],
+  "externals": {},
+  "assembly_entry": {
+    "name": "SkinGenerateMatrices",
+    "address": "0x801eb9ec",
+    "type": 0,
+    "size": 0,
+    "binding": 1
+  },
+  "functions": [],
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

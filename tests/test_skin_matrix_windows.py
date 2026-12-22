@@ -1,7 +1,7 @@
 """Behavioral evidence for the two unsized GameCube skinning entries.
 
-Exercise both original game executables with synthetic inputs and a fake
-graphics FIFO. These tests do not credit either entry as compiled source.
+Exercise the two original programs and the source-built DVD entry with a fake
+graphics FIFO and an independent scalar computation.
 """
 
 import struct
@@ -75,7 +75,17 @@ def expected_uploads(records, palette, transform):
 
 @unittest.skipUnless(ppc.Uc, "requires Unicorn")
 class SkinMatrixWindows(unittest.TestCase):
+    def test_rebuilt_pair(self):
+        units = ppc.ROOT / "build/reconstruction/units"
+        paths = [units / ("eagl_skin_" + part) / "compiled.elf" for part in ("upload", "matrices")]
+        if not all(path.exists() for path in paths):
+            self.skipTest("Run reconstruct.py first")
+        self.check_uploads([ppc.Elf32(p.read_bytes()) for p in paths])
+
     def test_one_and_three_influence_paths(self):
+        self.check_uploads([])
+
+    def check_uploads(self, rebuilt):
         try:
             _, target = ppc.load_target()
         except (FileNotFoundError, ValueError) as exc:
@@ -88,13 +98,17 @@ class SkinMatrixWindows(unittest.TestCase):
         three = (weight_word(.25, 1), weight_word(.5, 2), weight_word(.25, 3))
         # A zero second weight selects the unscaled first matrix even with a third.
         sparse = (weight_word(.5, 255), 0., weight_word(.5, 1))
-        for image in (target, auxiliary("MOH3RDC.ELF")):
+        images = [target] if rebuilt else [target, auxiliary("MOH3RDC.ELF")]
+        for image in images:
             ppc.original = image
             ppc.symbols = {s["name"]: s for s in image.symbols() if s["section"]}
             entry = "SkinGeneratePosAndNormalMatrices"
             for records in ([one], [three], [one, three, sparse]):
                 with self.subTest(entry=hex(ppc.symbols[entry]["address"]), records=records):
                     r = SkinRun(None)
+                    for native in rebuilt:
+                        [text] = [s for s in native.sections if s["name"] == ".text"]
+                        r.u.mem_write(text["address"], native.contents(text))
                     for k, matrix in palette.items():
                         r.wf(PALETTE + 64 * k, *matrix)
                     for i, weights in enumerate(records):

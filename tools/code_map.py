@@ -6,6 +6,8 @@ Other functions keep unknown file ownership. This is not a linker split config.
 """
 from collections import Counter
 
+from skin_assembly import assembly_ranges
+
 
 def executable_sections(elf):
     return [{"name": s["name"], "address": hex(s["address"]), "size": s["size"]}
@@ -31,7 +33,11 @@ def cluster_functions(functions):
     return clusters
 
 
-def build_code_map(elf, accepted):
+def build_code_map(elf, accepted, manifests=()):
+    # Only separately verified, entire assembly sections can own a gap.
+    pending = {bounds(s) for s in assembly_ranges(manifests)}
+    if not pending.issubset(accepted):
+        raise ValueError("Unverified assembly range")
     sections = {s["index"]: s for s in elf.sections if s["flags"] & 6 == 6 and s["size"]}
     files, functions = [], []
     current_file = None
@@ -146,11 +152,16 @@ def build_code_map(elf, accepted):
             cursor = cluster["end"]
         if cursor < stop:
             gaps.append((cursor, stop))
+        covered = pending.intersection(gaps)
+        gaps = [gap for gap in gaps if gap not in covered]
+        pending -= covered
         if gaps:
             groups.append({"name": f"Unidentified code or padding/{section['name']}",
                            "ranges": [{"kind": "unidentified", "name": f"Unidentified bytes @ {a:08x}",
                                        "address": hex(a), "size": b - a, "evidence": "no-sized-function-symbol"}
                                       for a, b in gaps]})
+    if pending:
+        raise ValueError("Assembly section does not fill a gap")
     result = {"schema_version": 1, "sections": executable_sections(elf), "units": groups}
     validate_code_map(result, accepted, result["sections"])
     return result

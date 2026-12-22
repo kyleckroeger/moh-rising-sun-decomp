@@ -3,8 +3,9 @@
 [![Verified progress snapshot](https://github.com/lifewillbeokay/moh-rising-sun/actions/workflows/progress.yml/badge.svg)](https://github.com/lifewillbeokay/moh-rising-sun/actions/workflows/progress.yml)
 
 A matching decompilation of *Medal of Honor: Rising Sun* for Nintendo GameCube.
-We're reconstructing `MOH3RDVD.ELF` in C and C++. The decompilation covers
-**both discs** of the US release (`GR8E69`, revision 0) because they share
+We're reconstructing `MOH3RDVD.ELF` in C, C++ and PowerPC assembly.
+The decompilation covers **both discs** of the US release (`GR8E69`,
+revision 0) because they share
 [the same main executable](docs/initial-audit.md#disc-comparison).
 
 **[Explore progress on decomp.dev](https://decomp.dev/lifewillbeokay/moh-rising-sun)** · [Documentation](docs/README.md) · [Contributing](CONTRIBUTING.md)
@@ -15,8 +16,8 @@ The report counts the shared executable once and tracks reconstructed game
 code and restored libraries separately. Each disc has its own set of levels
 and assets, which fall outside these percentages.
 
-- **Matched** includes whole functions that compile to the original bytes, even
-  if they haven't been linked yet.
+- **Matched** includes byte-exact functions, even if they haven't been linked
+  yet, and two [verified assembly sections](docs/Progress.md#skin-matrix-assembly).
 - **Fully linked** includes only matches integrated into the verified build.
 - **Similarity** scores how closely the instructions match, weighted by the
   original function size. It includes partial matches.

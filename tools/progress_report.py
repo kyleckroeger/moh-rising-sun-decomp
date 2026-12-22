@@ -11,6 +11,7 @@ from pathlib import Path
 
 from code_map import bounds, build_code_map, validate_code_map
 from libgcc_gpr import shared_gpr_entries
+from skin_assembly import assembly_ranges, source_ranges
 
 ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT = Path("progress/GR8E69.snapshot.json")
@@ -47,7 +48,7 @@ def capture(root):
     # Import only on the local capture path; CI needs no originals or toolchains.
     from formats import verify_load_image
     from audit import load_target
-    from project_build import progress, verify_unit
+    from project_build import progress, validate_object, verify_unit
 
     report = read(root / "build/reconstruction/report.json")
     require_fresh(report, root)
@@ -76,17 +77,18 @@ def capture(root):
         for filename, key in (("compiled.o", "object_sha256"), ("compiled.elf", "linked_sha256")):
             if digest(work / filename) != expected[unit["id"]][key]:
                 raise ValueError("Source-built unit differs from verified build")
+        if "assembly_entry" in unit:
+            validate_object(Elf32((work / "compiled.o").read_bytes()), unit)
         verify_unit(original, Elf32((work / "compiled.elf").read_bytes()), unit)
     # Allow-list public fields. In particular, never copy source_blobs paths.
-    accepted = [(int(f["address"], 16), int(f["address"], 16) + f["size"])
-                for unit in units for f in unit["functions"]]
+    accepted = [bounds(f) for unit in units for f in source_ranges(unit)]
     from comparisons import measure
     comparisons = measure(root)
     return {"schema_version": 3, "comparisons": comparisons, "verification": "local-complete-image-match",
             "target": report["target"], "original_elf_sha256": report["original_elf_sha256"],
             "dol_sha1": report["dol_sha1"], "runtime_tested": False,
             "progress": report["progress"], "input_sha256": report["input_sha256"],
-            "units": report["units"], "code_map": build_code_map(original, accepted)}
+            "units": report["units"], "code_map": build_code_map(original, accepted, units)}
 
 
 def measures(total, matched, complete=None, fuzzy_bytes=None):
@@ -116,20 +118,22 @@ def export(snapshot, root):
     by_id = {u["id"]: u for u in verified}
     units, intervals = [], []
     totals = {key: 0 for key in CATEGORIES}
+    assembly_bytes = sum(s["size"] for s in assembly_ranges(manifests))
     function_count = 0
     for manifest in manifests:
         # Interior register entry points share their owners' byte ranges.
         shared_gpr_entries(manifest)
         unit = by_id[manifest["id"]]
         functions = manifest["functions"]
-        size = sum(f["size"] for f in functions)
+        ranges = source_ranges(manifest)
+        size = sum(f["size"] for f in ranges)
         category = manifest["category"]
-        if (category not in ("reconstructed_game", "restored_library") or
+        if (not ranges or category not in ("reconstructed_game", "restored_library") or
                 unit["category"] != category or unit["code_bytes"] != size or
                 unit["functions"] != len(functions)):
             raise ValueError("Verified unit measures differ from source manifest")
         items = []
-        for f in functions:
+        for f in ranges:
             start = int(f["address"], 16)
             if f["size"] <= 0:
                 raise ValueError("Nonpositive function size")
@@ -140,7 +144,8 @@ def export(snapshot, root):
         totals[category] += size
         function_count += len(functions)
         units.append({"name": manifest["id"], "measures": measures(size, size),
-                      "functions": items,
+                      "functions": items if functions else [],
+                      **({"sections": items} if not functions else {}),
                       "metadata": {"complete": True, "source_path": manifest["source"],
                                    "progress_categories": [category]}})
     intervals.sort()
@@ -152,6 +157,7 @@ def export(snapshot, root):
     if (total != sum(project["progress"]["executable_sections"].values()) or matched > total or
             p["matching_code_bytes"] != matched or p["total_executable_code_bytes"] != total or
             p["matching_functions"] != function_count or
+            p.get("unsized_assembly_bytes", 0) != assembly_bytes or
             p["categories"] != {k: totals[k] for k in ("reconstructed_game", "restored_library")}):
         raise ValueError("Snapshot totals differ from source coverage")
     baseline = read(config / "baseline.json")
