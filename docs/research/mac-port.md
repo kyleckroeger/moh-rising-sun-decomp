@@ -13,6 +13,11 @@ across modes. Give variants separate records and mark the active rules in
 saves and replays. Test a return to Classic after every option change. Keep
 original checkpoints, medals and secrets usable without enabling variants.
 
+The [campaign tests](mac-port-ai.md#running-the-campaign-tests) give Classic
+a reference for [pathfinding on both discs](mac-port-pathing.md) and
+[hit credit through medal award](mac-port-hit-credit.md). Keep their original
+expectations when writing separate Enhanced tests.
+
 ## Suggested order
 
 | When | First experiment | Evidence to advance |
@@ -20,6 +25,7 @@ original checkpoints, medals and secrets usable without enabling variants.
 | Before changing AI | Record original update cadence and replay the [hearing and threat tests](mac-port-ai.md#hearing-and-alert-state). | Two simultaneous sounds can be traced to specific listeners and script actions. Changing display refresh leaves simulation decisions stable. |
 | When missions run | Reproduce the [tank](mac-port-player-reports.md#escort-tank), [hotel](mac-port-player-reports.md#hotel-exit) and [fire](mac-port-player-reports.md#shipboard-fire) reports from fresh starts and saves. | The first failing condition is known. A negative control shows that required objectives cannot be skipped. |
 | When movement is observable | Test [Pistol Pete](mac-port-player-reports.md#pistol-pete), [buddy obstruction](mac-port-player-reports.md#buddy-obstruction) and [reinforcements](mac-port-player-reports.md#cleared-ground-and-reinforcement-waves). | Actors reach their goals without blocking the player or appearing in a watched area. Objective order and counts survive reload. |
+| When scoring is observable | Replay [Gunny and the player shotgun](mac-port-hit-credit.md#live-replay) near the 75% and 85% cutoffs. | Each qualifying shot at a single target receives one credit under Enhanced rules. Damage events, Classic records and existing medals survive the change. |
 | When both players can finish a section reliably | Try one optional encounter and one two-player finale compartment. | Players can describe how their decisions changed the encounter. Either player can advance it without losing the other at a transition. |
 
 ## Campaign experiments
