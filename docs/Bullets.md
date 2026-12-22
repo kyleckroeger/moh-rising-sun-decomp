@@ -40,7 +40,7 @@ argument at `+0xc8`; the scoped record views name only the fields read below.
 
 | Manifest | Functions | Code bytes |
 | --- | --- | ---: |
-| `projectile_collision_id`, `thrown_collision_id` | `GetCollisionId` (both) return the collision ID at `+0x40` | 16 |
+| `projectile_tracer`, `thrown_collision_id` | `GetCollisionId` (both) return the collision ID at `+0x40` | 16 |
 | `projectile_exclusion_pair` | `CProjectileBullet::SetExclusionPair` (empty) | 4 |
 | `projectile_set_damage` | `SetDamage` writes record `+76` | 12 |
 | `projectile_accessors` | `GetDamage` (record `+76`), `GetFiredBy` (`+0xe0`), `AsProjectile`, `SetDrawForward` (bit 28 of the word at `+0x10c`) | 40 |
@@ -120,14 +120,14 @@ used as a semantic reference under that project's CC0 license. Rising Sun's
 reference position, noise type, additional flag and all accepted bytes were
 checked independently against GR8E69. Parameter and field names are descriptive.
 
-`ShouldHeightCheckBeFlipped`, `TestRay` and `CheckForObstructions` are maintained
-as [registered partial source](research/explosion-grenade-updates.md#maintained-partial-source).
-They receive measured similarity but no exact or linked credit. The obstruction
+`TestRay` and `CheckForObstructions` match. `ShouldHeightCheckBeFlipped` is maintained
+as [registered partial source](research/explosion-grenade-updates.md#maintained-partial-source),
+with measured similarity but no exact or linked credit. The obstruction
 routine normalizes the horizontal direction and tests three rays, adjusting the sample heights for crouching players,
 soldier look positions and the height-flip predicate. Understanding these operations
-does not establish a byte match or complete class layouts.
+does not establish complete class layouts.
 
-`SetScaled` and `SetSum` in `ProjectileUpdate.cpp` are descriptive inline helpers; the
+`SetScaled` and `SetSum` in `projectile_tracer.cpp` are descriptive inline helpers; the
 original store and reload order requires a by-reference result, but their names and
 their existence as functions are inferred.
 
@@ -143,10 +143,8 @@ tests `AsWorldObject`/`AsSoldierObject` for script state 1, Rising Sun tests
 `CThrownBullet::Constrain` (bounce, friction and the optional keep-speed cheat word at
 `g_cheats` +0x1c, then a clamped time-of-impact position) and `CreateExplosionEffect` are
 reconstructed. `CExplosion` is 0x50 bytes: slot reuse across `CThrownBullet::CommitUpdate`
-fixes it. `CommitUpdate` is maintained as partial source alongside the explosion
-helpers, with its explosion/effect construction, grenade and bazooka sound aliases,
-event 141 notification, destruction and attached-light update. The four functions
-cover 3,968 target bytes; all remain original context in the verified image.
+fixes it. `CommitUpdate` matches all 1,988 bytes, with its explosion/effect construction, grenade and bazooka sound aliases,
+event 141 notification, destruction and attached-light update.
 See the linked research notes for measurements and reproducible isolated PPC checks.
 
 `thrown_bullet_penetrate` reconstructs the complete 396-byte `Penetrate` at
@@ -202,8 +200,8 @@ unordered comparisons. External queries, matrix `SetPos`, AI status, weapon
 lookup and `sqrtf` are stubbed. These are not game or Dolphin runtime tests.
 
 The [grenade response update and cleanup](Behaviors.md#grenade-responses) now match.
-The explosion height/ray/obstruction helpers and thrown-bullet `CommitUpdate`
-remain registered partials. The [follow-up behavior notes](research/explosion-grenade-updates.md)
+The explosion ray and obstruction helpers and thrown-bullet `CommitUpdate` match
+too; the height helper remains a registered partial. The [follow-up behavior notes](research/explosion-grenade-updates.md)
 record their branch conditions, isolated original/candidate execution comparisons
 and remaining compiler differences. The grenade/bazooka
 [sound dispatcher and supporting methods](Sound.md#grenade-and-bazooka-sound-events)
@@ -295,17 +293,18 @@ The tests stub matrix operations and mesh drawing.
 
 ## Projectile tracers
 
-The guarded AI-assisted [tracer comparison](../src/bullets/projectile_tracer.cpp)
-targets 1,836 bytes at `0x8014e41c`. It forms a strip from the projectile
+The AI-assisted [projectile source](../src/bullets/projectile_tracer.cpp) matches
+the 1,836-byte `ExecuteDraw` at `0x8014e41c`. It forms a strip from the projectile
 fiber and the camera direction. A near-parallel view switches to the camera
-up vector. The second initialization guard and arrays `v` and `c` use the
-original file-local symbols in `projectilebullet.cpp` at index 1351. The
-first guard in that file belongs to the texture archive. These objects
-remain in original storage. The same ProDG options with the EAGL texture
-headers reproduce the complete 92-byte UV and float pool.
+up vector. The source covers one contiguous run of `projectilebullet.cpp`, from the
+class setup at `0x8014d474` through this function, because they share the 192-byte
+constant pool at `0x802a8d90` and the guard numbering of one file. The texture
+archive has the first guard; the arrays `v` and `c` share the second. `v` starts on
+a 16-byte boundary, four bytes after the first guard. The source states that
+alignment, which is inferred from the gap. With it, the 240 bytes of
+uninitialized storage end exactly where `g_TracerColor` begins.
 
-The 1,844-byte candidate still differs in arithmetic scheduling, register
-choices, vertex stores and initialization. Eight isolated cases cover
+Eight isolated cases cover
 missing inputs, width and length cutoffs, long and short segments, forward
 extension and the parallel-view fallback. Fiber access, camera calls,
 square root and the renderer are stubbed. The tests compare the vertex

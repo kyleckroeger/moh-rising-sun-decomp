@@ -114,11 +114,9 @@ delete flag. The full tables for both bases, `PositionSoundEmitter` and
 `SoundAliasEvent` are verified data.
 
 Default event/emitter constructors and distance/azimuth methods are declared
-but not reconstructed as matching source here. The maintained partial
-`src/bullets/ThrownBulletCommit.cpp` supplies comparison-only inline initialization,
-destructor and emitter-setter bodies using these declarations. Its complete caller
-is measured under `DECOMP_COMPARE`; the shared header and accepted sound units
-remain unchanged. No standalone constructor receives exact or linked credit.
+but not reconstructed as separate functions here. `src/bullets/ThrownBulletCommit.cpp`
+matches with the inline initialization in `SoundEventInit.h`.
+No standalone constructor receives exact or linked credit.
 
 All allocated sections, function boundaries and external references are
 compared before complete-image verification. Sixty-three isolated PowerPC
@@ -135,7 +133,7 @@ A follow-up reconstructs **eight functions / 1,352 executable bytes** across six
 fragments. Codex assisted reconstruction directly from GR8E69, using the same
 ProDG 3.8.1 `-O2 -G0 -fno-exceptions -fno-implicit-templates` profile. These are
 dependencies of the sound dispatcher above and other events, rather than new
-matching bytes in the still-unmatched explosion helpers or `CommitUpdate`.
+matching bytes in the explosion helpers or `CommitUpdate`.
 
 | Manifest | Functions | Address | Code bytes | Generated data |
 | --- | --- | --- | ---: | --- |

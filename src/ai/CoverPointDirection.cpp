@@ -3,12 +3,16 @@
 #include "TriggerObject.h"
 #include "CMatrix.h"
 
-#if defined(DECOMP_COMPARE)
-void CCoverPoint::GetDirectionVector(CVector3 &direction) const {
-    CMatrix matrix;
+// Descriptive helper for the guarded class setup at a local matrix's construction.
+static inline CMatrix &InitMatrix(CMatrix &matrix) {
     if (!CMatrix::s_ClassInit)
         CMatrix::InitClass();
-    ((const TriggerObject *)this)->GetMatrix(matrix);
-    direction = matrix.GetFront();
+    return matrix;
 }
-#endif
+
+void CCoverPoint::GetDirectionVector(CVector3 &direction) const {
+    CMatrix matrix;
+    CMatrix &local = InitMatrix(matrix);
+    ((const TriggerObject *)this)->GetMatrix(local);
+    direction = CVector3(matrix.row[1].x, matrix.row[1].y, matrix.row[1].z);
+}

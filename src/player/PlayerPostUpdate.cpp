@@ -32,10 +32,10 @@ void CPlayerObject::PostUpdate(float dt) {
         if (mountedWeapon->field_30) {
             if (flags.bit18) {
                 char value = mountedShotSide;
-                int second = flags.bit17;
+                bool second = flags.bit17;
                 char side = value | 1;
                 if (second) side = value | 2;
-                flags.bit17 = second ^ 1;
+                flags.bit17 = !second;
                 mountedShotSide = side;
             }
             if (flags.bit19) EjectMountedMGShell();

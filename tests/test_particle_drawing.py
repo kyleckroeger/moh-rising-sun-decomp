@@ -8,7 +8,6 @@ import test_explosion_grenade as ppc
 from test_shortlist_partials import Run
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = ROOT / "build/comparisons"
 PS, VT, DEF, CONTENTS, TABLE, VALUES, CTX, CAM, CAM_VT, FOG = [
     0x10020000 + i * 0x1000 for i in range(10)
 ]
@@ -133,7 +132,7 @@ class ParticleDrawing(unittest.TestCase):
         ppc.symbols = {s["name"]: s for s in ppc.original.symbols() if s["section"]}
 
     def check_pair(self, unit, fn, *args):
-        path = BASE / ("compare_" + unit)
+        path = ppc.built_unit(unit)
         if not (path / "compiled.elf").exists():
             self.skipTest("Build comparison " + unit)
         expected = ppc.normalized(fn(Run(), *args))

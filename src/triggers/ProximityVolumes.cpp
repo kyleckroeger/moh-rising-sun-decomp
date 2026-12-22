@@ -1,5 +1,4 @@
 // AI-assisted reconstruction from GR8E69. See docs/TriggerObject.md.
-#if defined(DECOMP_COMPARE)
 #include "Proximity.h"
 #include "CQuaternion.h"
 
@@ -16,7 +15,10 @@ static inline void Difference(CVector3 &out, const CVector3 &a, const CVector3 &
 }
 
 static inline float Projection(const CVector3 &axis, const CVector3 &delta) {
-    return axis.x * delta.x + axis.y * delta.y + axis.z * delta.z;
+    float distance = axis.x * delta.x;
+    distance += axis.y * delta.y;
+    distance += axis.z * delta.z;
+    return distance;
 }
 
 static inline float HalfExtent(float value) {
@@ -28,17 +30,17 @@ static inline float HalfExtent(float value) {
 
 static inline int InsideBox(const CVector3 &point, const CMatrix &matrix,
                             float width, float depth, float height) {
-    float x = HalfExtent(width);
-    float y = HalfExtent(depth);
-    float z = HalfExtent(height);
+    width = HalfExtent(width);
+    depth = HalfExtent(depth);
+    height = HalfExtent(height);
     CVector3 center, delta, local;
     center = matrix.GetPos();
     Difference(delta, point, center);
     local.Set(Projection(matrix.GetRight(), delta),
               Projection(matrix.GetFront(), delta),
               Projection(matrix.GetUp(), delta));
-    if (local.x > x || local.x < -x || local.y > y || local.y < -y ||
-        local.z > z || local.z < -z)
+    if (local.x > width || local.x < -width || local.y > depth || local.y < -depth ||
+        local.z > height || local.z < -height)
         return 0;
     return 1;
 }
@@ -49,9 +51,9 @@ int IsPointInTrigger(const CVector3 &point, const MOH_core_Struct *data) {
     center.Set(property->field10, property->field14, property->field18);
     switch (data->field2c) {
     case 0: {
+        float radius = data->field2e * 0.0625f;
         CVector3 delta;
         Difference(delta, point, center);
-        float radius = data->field2e * 0.0625f;
         return delta.LengthSquared() <= radius * radius;
     }
     case 1: {
@@ -62,13 +64,16 @@ int IsPointInTrigger(const CVector3 &point, const MOH_core_Struct *data) {
         Difference(delta, point, center);
         if (delta.LengthSquaredXY() > radius * radius)
             return 0;
-        return !(delta.z > top) && delta.z >= bottom;
+        int inside = 0;
+        if (!(delta.z > top))
+            inside = delta.z >= bottom;
+        return inside;
     }
     case 2: {
-        CVector3 position;
         CMatrix matrix;
         CMatrix *m = InitLocalMatrix(&matrix);
         ((const CQuaternion *)&property->field1c)->GetMatrix(*m);
+        CVector3 position;
         position.Set(property->field10, property->field14, property->field18);
         m->SetPos(position);
         float x = data->field2e * 0.0625f;
@@ -106,7 +111,10 @@ int IsPointInFlexTrigger(const CVector3 &point, FlexProp *prop) {
         Difference(delta, point, center);
         if (delta.LengthSquaredXY() > radius * radius)
             return 0;
-        return !(delta.z > top) && delta.z >= bottom;
+        int inside = 0;
+        if (!(delta.z > top))
+            inside = delta.z >= bottom;
+        return inside;
     }
     if (type == 2) {
         CMatrix matrix;
@@ -119,4 +127,3 @@ int IsPointInFlexTrigger(const CVector3 &point, FlexProp *prop) {
     }
     return 0;
 }
-#endif

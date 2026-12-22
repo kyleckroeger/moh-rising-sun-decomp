@@ -36,15 +36,16 @@ void CThrownObject::Init() {
 
     CVector3 right, up, front;
     ((CStaticMesh *)model)->GetBasis(right, up, front);
-    float a = sqrtf(right.LengthSquared());
-    float b = sqrtf(up.LengthSquared());
-    float c = sqrtf(front.LengthSquared());
-    if (!(b >= a))
-        b = a;
-    if (!(c >= b))
-        c = b;
+    float width = sqrtf(right.LengthSquared());
+    float radius = sqrtf(up.LengthSquared());
+    float depth = sqrtf(front.LengthSquared());
+    if (!(radius >= width))
+        radius = width;
+    if (!(depth >= radius))
+        depth = radius;
+    radius = depth;
     CVolSphere *local = (CVolSphere *)AllocateSphereVolume();
-    local->SetRadius(c);
+    local->SetRadius(radius);
     CVector3 center;
     ((CStaticMesh *)model)->GetCenter(center);
     local->center = center;
@@ -57,14 +58,13 @@ void CThrownObject::Init() {
     SetWorldBoundingVolume((ISceneNode::EVolumeType)3, world);
     SetWorldBoundingVolume((ISceneNode::EVolumeType)0, world);
 
-    ThrownGameObject *go = (ThrownGameObject *)scriptNode;
-    go->proximity[1] = 0;
-    go->proximity[0] = 0;
-    go->proximity[3] = 0;
-    go->proximity[2] = 0;
-    go->script = 0;
-    go->target.Assign((ISceneNode *)this);
-    drawArgument = 0;
+    ((ThrownGameObject *)scriptNode)->proximity[1] = 0;
+    ((ThrownGameObject *)scriptNode)->proximity[0] = 0;
+    ((ThrownGameObject *)scriptNode)->proximity[3] = 0;
+    ((ThrownGameObject *)scriptNode)->proximity[2] = 0;
+    ((ThrownGameObject *)scriptNode)->script = 0;
+    ((ThrownGameObject *)scriptNode)->target.Assign((ISceneNode *)this);
     pendingSound = 0;
+    drawArgument = 0;
 }
 #endif

@@ -257,4 +257,4 @@ class FrontlineLibrary(unittest.TestCase):
             self.paired(EXACT / ("newlib_sf_" + name), trig_dispatch, cases)
 
     def test_allocation_diagnostics(self):
-        self.paired(ppc.BASE / "compare_sn_malloc", allocation, ["malloc", "free"])
+        self.paired(ppc.built_unit("sn_malloc"), allocation, ["malloc", "free"])

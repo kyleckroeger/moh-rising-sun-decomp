@@ -1,7 +1,6 @@
 // AI-assisted reconstruction from GR8E69. See docs/Behaviors.md.
 #include "AIPathSearch.h"
 
-#if defined(DECOMP_COMPARE)
 CAreaSearchNode *CAIAreaPathFinding::GetSearchNode(CAreaPathNode *area, CAreaPathNode *goal,
         const CVector3 &start, const CVector3 &target) {
     if (!area) {
@@ -16,9 +15,11 @@ CAreaSearchNode *CAIAreaPathFinding::GetSearchNode(CAreaPathNode *area, CAreaPat
     if (goal == goalNode && first) {
         solutionPath.RemoveElement(first);
         CAreaSearchNode::DeleteNode(first);
-        currentPathNode = solutionPath.head;
-        if (!currentPathNode)
-            return 0;
+        CLinkedListElement *next = solutionPath.head;
+        if (next)
+            currentPathNode = next;
+        else
+            currentPathNode = 0;
         return (CAreaSearchNode *)currentPathNode;
     }
     if (goal)
@@ -31,4 +32,3 @@ CAreaSearchNode *CAIAreaPathFinding::GetSearchNode(CAreaPathNode *area, CAreaPat
         return 0;
     return (CAreaSearchNode *)currentPathNode;
 }
-#endif

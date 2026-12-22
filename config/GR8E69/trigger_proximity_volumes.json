@@ -1,0 +1,65 @@
+{
+  "id": "trigger_proximity_volumes",
+  "source": "src/triggers/ProximityVolumes.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80124974",
+      "size": 2408
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a6bf8",
+      "size": 96
+    },
+    {
+      "name": ".bss",
+      "address": "0x8032cd48",
+      "size": 56,
+      "type": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "IsPointInTrigger__FRC8CVector3PC15MOH_core_Struct",
+      "address": "0x80124974",
+      "size": 1104,
+      "binding": 1
+    },
+    {
+      "name": "IsPointInFlexTrigger__FRC8CVector3P8FlexProp",
+      "address": "0x80124dc4",
+      "size": 1304,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "GetMatrix__C11CQuaternionR7CMatrix": "0x8007cd64",
+    "SetPos__7CMatrixRC8CVector3": "0x8007ae7c",
+    "GetStringCRC__FPCc": "0x801acb98",
+    "GetFieldOffset__C8FlexPropi": "0x80126294",
+    "GetData__C8FlexPropi": "0x801262cc",
+    "GetPosition__C8FlexPropR8CVector3": "0x801267d8",
+    "GetMatrix__C8FlexPropR7CMatrix": "0x801266e8"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "proxtrig.cpp",
+  "original_file_index": 1215
+}

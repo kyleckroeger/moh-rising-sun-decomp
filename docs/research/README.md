@@ -52,6 +52,9 @@ Rising Sun reconstructions they helped prioritize.
 
 ## Applying the notes
 
+The [game follow-up](game-partials.md) links 38 more player, AI, weapon, bullet,
+script and input functions.
+
 The [frontend follow-up](frontend-partials.md) links 96 more menu, FEng, HUD and
 save functions.
 

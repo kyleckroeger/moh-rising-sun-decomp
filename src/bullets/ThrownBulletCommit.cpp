@@ -1,28 +1,21 @@
 // AI-assisted partial reconstruction from GR8E69.
 // See docs/research/explosion-grenade-updates.md.
+#include "MatrixInit.h"
 #include "Bullet.h"
 #include "Light.h"
 #include "StringCRC.h"
-#include "SoundEvents.h"
+#include "SoundEventInit.h"
 class BSObject;
 class TriggerObject;
 int BSSendMessage(unsigned short, BSObject *, TriggerObject *, BSObject *, void *);
 void DebugMsg(const char *, ...);
 extern "C" float sqrtf(float);
 
-#if defined(DECOMP_COMPARE)
 // Comparison-only inline lifetime/initialization bodies. The zeroed fields and
 // table stores follow CommitUpdate; their original constructor spelling is unknown.
-inline PositionSoundEmitter::PositionSoundEmitter() { x = y = z = 0.0f; }
+inline PositionSoundEmitter::PositionSoundEmitter() { x = 0.0f; y = 0.0f; z = 0.0f; }
 inline PositionSoundEmitter::~PositionSoundEmitter() {}
-inline SoundEvent::SoundEvent() : emitter(0), listener(0), field_08(0), field_1c(0) {
-    int *p = field_10;
-    for (int i = 3; i != 0; --i)
-        *p++ = 0;
-    field_0c = 0.0f;
-}
 inline void SoundEvent::SetEmitter(SoundEmitter *p) { emitter = p; }
-inline SoundAliasEvent::SoundAliasEvent() : SoundEvent(), alias(0) {}
 inline SoundAliasEvent::~SoundAliasEvent() {}
 
 static inline void SetScaled(CVector3 &r, const CVector3 &v, float s) {
@@ -51,8 +44,7 @@ void CThrownBullet::CommitUpdate() {
                         (EScriptBulletType)GetScriptBulletType(), GetFiredBy(), false, true);
                 }
                 CMatrix matrix;
-                if (!CMatrix::s_ClassInit)
-                    CMatrix::InitClass();
+                InitMatrix(matrix);
                 matrix.BuildTrans(pos);
                 CreateExplosionEffect(matrix, bit31);
                 PositionSoundEmitter emitter;
@@ -81,8 +73,7 @@ void CThrownBullet::CommitUpdate() {
             CExplosion explosion(g_scene, pos, properties->blastRadius, 1.0f, GetDamage(),
                 (EScriptBulletType)GetScriptBulletType(), GetFiredBy(), false, true);
             CMatrix matrix;
-            if (!CMatrix::s_ClassInit)
-                CMatrix::InitClass();
+            InitMatrix(matrix);
             matrix.BuildTrans(pos);
             CreateExplosionEffect(matrix, field_b0 > 0.0f);
             PositionSoundEmitter emitter;
@@ -101,10 +92,8 @@ void CThrownBullet::CommitUpdate() {
     }
     if (light) {
         CMatrix matrix;
-        if (!CMatrix::s_ClassInit)
-            CMatrix::InitClass();
+        InitMatrix(matrix);
         GetTMLocalToWorld(matrix);
         light->SetTMLocalToWorld(matrix);
     }
 }
-#endif

@@ -186,14 +186,14 @@ class CThrownBullet : public CBullet {
     unsigned char worldVolume[0x240 - 0x1f0];       // +0x1f0; a CVolFiber.
     WeakPtr<CLight, 8> light;                       // +0x240; the pointer is at +0x254.
     IParticleSystem *trail;                         // +0x258
-    unsigned int bit31 : 1;
-    unsigned int bit30 : 1;
-    unsigned int bit29 : 1;       // Bit 29; AttemptUpdate applies gravity while set.
-    unsigned int explodeNow : 1;  // Bit 28; Explode sets it to the inverse of bit 27.
-    unsigned int caught : 1;      // Bit 27; set by SomebodyCaughtYou.
-    unsigned int bit26 : 1;
-    unsigned int beingHandled : 1; // Bit 25, cleared when the response ends.
-    unsigned int noCatch : 1;     // Bit 24; SomebodyCaughtYou does nothing while set.
+    bool bit31 : 1;
+    bool bit30 : 1;
+    bool bit29 : 1;       // Bit 29; AttemptUpdate applies gravity while set.
+    bool explodeNow : 1;  // Bit 28; Explode sets it to the inverse of bit 27.
+    bool caught : 1;      // Bit 27; set by SomebodyCaughtYou.
+    bool bit26 : 1;
+    bool beingHandled : 1; // Bit 25, cleared when the response ends.
+    bool noCatch : 1;     // Bit 24; SomebodyCaughtYou does nothing while set.
     unsigned int unknown_low : 24;
     int impactCount; // +0x260; PlayBackgroundImpactSound increments this before checking its limit.
     // Four observed slots at +0x264..+0x270, initialized by CThrownBullet::Init.

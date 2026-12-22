@@ -12,7 +12,7 @@ bool Shell_LoadLevelMovieCallback(CMoviePlayer *) {
     g_inputMgr.Update(1.0f);
     for (int i = 0; ; ++i) {
         CInputManager *input = &g_inputMgr;
-        if (i >= (unsigned char)input->GetNumDevices())
+        if (i >= input->GetDeviceCount())
             break;
         if (input->GetValue(i, 112) || input->GetValue(i, 119))
             return false;

@@ -1,7 +1,7 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/player-lifecycle.md.
-#ifdef DECOMP_COMPARE
 #include "PlayerMatrixInit.h"
 #include "MatrixProduct.h"
+#include "BasisRotation.h"
 extern CVector3 g_CameraOffset;
 extern "C" float sqrtf(float);
 extern "C" float atan2f(float, float);
@@ -11,6 +11,15 @@ static inline float MaxTime(float remaining, float step) {
     if (!(remaining >= step))
         remaining = step;
     return remaining;
+}
+
+// Component stores into a temporary, as in PeekLeftRight; helper names descriptive.
+static inline void TransformPoint(CVector3 &out, const CMatrix &m, const CVector3 &v) {
+    CVector3 r;
+    r.x = v.x * m.row[0].x + v.y * m.row[1].x + v.z * m.row[2].x + m.row[3].x;
+    r.y = v.x * m.row[0].y + v.y * m.row[1].y + v.z * m.row[2].y + m.row[3].y;
+    r.z = v.x * m.row[0].z + v.y * m.row[1].z + v.z * m.row[2].z + m.row[3].z;
+    out = r;
 }
 
 static inline void Normalize(CVector3 &v) {
@@ -23,12 +32,12 @@ void CPlayerObject::LookAtTarget::UpdatePlayer(const CMatrix &world, float &yaw,
     if (!active || time <= 0.0f)
         return;
     float duration = MaxTime(time, dt);
-    float fraction = dt / duration;
     time -= dt;
+    float fraction = dt / duration;
     CMatrix eyeStorage;
     CMatrix &eye = InitMatrix(eyeStorage);
     eye.BuildTrans(g_CameraOffset);
-    RotatePlayerView(eye, CVector3(1.0f, 0.0f, 0.0f), -pitch);
+    RotatePitch(eye, pitch);
     CMatrix view;
     if (!CMatrix::s_ClassInit)
         CMatrix::InitClass();
@@ -44,12 +53,7 @@ void CPlayerObject::LookAtTarget::UpdatePlayer(const CMatrix &world, float &yaw,
     inverse.Orthonormalize();
 
     CVector3 direction;
-    const CMatrixRow *r = inverse.row;
-    CVector3 local;
-    local.Set(target.x * r[0].x + target.y * r[1].x + target.z * r[2].x + r[3].x,
-              target.x * r[0].y + target.y * r[1].y + target.z * r[2].y + r[3].y,
-              target.x * r[0].z + target.y * r[1].z + target.z * r[2].z + r[3].z);
-    direction = local;
+    TransformPoint(direction, inverse, target);
     Normalize(direction);
     float z = direction.z;
     direction.z = 0.0f;
@@ -57,7 +61,8 @@ void CPlayerObject::LookAtTarget::UpdatePlayer(const CMatrix &world, float &yaw,
     if (length != 0.0f) direction *= 1.0f / length;
     float angle = atan2f(direction.x, direction.y);
     float elevation = asinf(z);
-    yaw -= angle * fraction;
-    pitch -= elevation * fraction;
+    angle *= fraction;
+    elevation *= fraction;
+    yaw -= angle;
+    pitch -= elevation;
 }
-#endif

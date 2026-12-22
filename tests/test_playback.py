@@ -167,7 +167,7 @@ class PlaybackTests(unittest.TestCase):
         ppc.symbols = {s["name"]: s for s in ppc.original.symbols() if s["section"]}
 
     def paired(self, unit, fn, cases, partial=False):
-        path = ppc.BASE / ("compare_ai_" + unit) if partial else (
+        path = ppc.built_unit("ai_" + unit) if partial else (
             ppc.ROOT / "build/reconstruction/units" / ("ai_" + unit)
         )
         if not (path / "compiled.elf").exists():

@@ -1,5 +1,4 @@
 // AI-assisted partial reconstruction from GR8E69. See docs/TriggerObject.md.
-#if defined(DECOMP_COMPARE)
 #include "PlayerStartDistance.h"
 
 #include "CameraShake.h"
@@ -49,7 +48,8 @@ void RestartPlayer(CPlayerObject *player, bool create, unsigned char team) {
     int chosen = -1;
     float best = 0.0f;
     for (int i = 0; i < g_numPlayerStarts; ++i) {
-        if (!(g_playerDistances[i] <= best) && !(g_playerDistances[i] >= startDistanceLimit) && i != ((PlayerStartView *)player)->last) {
+        bool farther = !(g_playerDistances[i] <= best);
+        if (farther && !(g_playerDistances[i] >= startDistanceLimit) && i != ((PlayerStartView *)player)->last) {
             best = g_playerDistances[i];
             chosen = i;
         }
@@ -73,4 +73,3 @@ void RestartPlayer(CPlayerObject *player, bool create, unsigned char team) {
         ((IMovingSceneNode *)player)->SetTMLocalToWorld(matrix);
     }
 }
-#endif

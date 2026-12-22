@@ -1,0 +1,49 @@
+{
+  "id": "ai_AreaPathSearch",
+  "source": "src/ai/AreaPathSearch.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800eb458",
+      "size": 328
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a4464",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "GetSearchNode__18CAIAreaPathFindingP13CAreaPathNodeT1RC8CVector3T3",
+      "address": "0x800eb458",
+      "size": 328,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GetClosestPathNode__13AIPathFindingRC8CVector3i": "0x800e75ac",
+    "ContainsPoint__C13CAreaPathNodeRC8CVector3": "0x800e7890",
+    "RemoveElement__11CLinkedListP18CLinkedListElement": "0x800e0da0",
+    "DeleteNode__15CAreaSearchNodeP15CAreaSearchNode": "0x800e12f4",
+    "ComputeAStarPath__18CAIAreaPathFindingP13CAreaPathNodePC13CAreaPathNodefR20CAreaSearchNodeQueueR19CAreaSearchNodeListRC8CVector3T6": "0x800eb5a0"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AIAreaPathFinding.cpp",
+  "original_file_index": 1063
+}

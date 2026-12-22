@@ -2,7 +2,6 @@
 #include "ScriptMuzzle.h"
 #include "SoundEventInit.h"
 
-#ifdef DECOMP_COMPARE
 
 extern float g_numTicks;
 unsigned short GetAzimuth(const CVector3 &, const CPlayerObject *);
@@ -34,7 +33,7 @@ void BIFunc_FireAllGuns(int **stack, void *) {
         if (!props->projectile)
             projectile = false;
     }
-    AttachMesh **meshRef = (AttachMesh **)GunObject(source, index)->model;
+    AttachMesh **meshRef = GunMesh(source, index);
     CStaticObject *base = source->gameObject->GetSceneNode()->AsStaticObject();
     if (base) {
         CVector3 velocity = ((ISceneNode *)base)->GetWorldLinearVelocity();
@@ -67,19 +66,21 @@ void BIFunc_FireAllGuns(int **stack, void *) {
         CBullet *shot = g_pBulletFactory->CreateBullet(bullet, projectile, position, direction, speed,
                                                       (EClsnId)4, scale, source->gameObject->GetSceneNode());
         if (shot) {
-            lastShot = shot;
             g_scene.ExcludeCollision(*source->gameObject->GetSceneNode(), *shot, -1);
+            lastShot = shot;
         }
-        ShowGunFlash(position, world);
+        if (g_camera.IsPointVisible(position, *g_pDrawContext))
+            ShowGunFlash(world);
     }
 
     if (sound) {
-        GunshotSoundEvent event;
+        GunshotSoundEvent shot;
+        GunshotSoundEvent &event = shot;
         CVector3 point;
         CPlayerObject *player = g_scene.GetPlayer(0);
         if (base) {
             ((ISceneNode *)base)->GetPosition(point);
-            event.field_24 = GetAzimuth(point, player);
+            shot.field_24 = GetAzimuth(point, player);
             event.field_38 = 0;
         } else {
             event.field_24 = 0;
@@ -88,18 +89,16 @@ void BIFunc_FireAllGuns(int **stack, void *) {
         CVector3 listener;
         ((ISceneNode *)player)->GetPosition(listener);
         point -= listener;
-        event.field_28 = sqrtf(point.LengthSquared());
+        shot.field_28 = sqrtf(point.LengthSquared());
         if (lastShot)
             lastShot->GetPosition(point);
-        event.field_40 = GetAzimuth(point, player);
+        shot.field_40 = GetAzimuth(point, player);
         point -= listener;
-        event.field_44 = (int)sqrtf(point.LengthSquared());
-        event.field_3c = props->soundType;
-        event.field_4c = 0;
+        shot.field_44 = (int)sqrtf(point.LengthSquared());
+        shot.field_3c = props->soundType;
         event.field_48 = 0;
-        event.SendEvent();
+        event.field_4c = 0;
+        shot.SendEvent();
     }
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].stackAdjustment;
 }
-
-#endif

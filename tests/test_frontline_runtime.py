@@ -12,7 +12,6 @@ from pathlib import Path
 import test_explosion_grenade as ppc
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = ROOT / "build/comparisons"
 UNITS = ROOT / "build/reconstruction/units"
 SDA = int(
     json.loads((ROOT / "config/GR8E69/baseline.json").read_text())["sda_base"], 16
@@ -243,7 +242,7 @@ class RuntimeComparisons(unittest.TestCase):
         ppc.symbols = {s["name"]: s for s in ppc.original.symbols() if s["section"]}
 
     def cases(self, unit, body, cases):
-        candidate = BASE / ("compare_" + unit)
+        candidate = ppc.built_unit(unit)
         if not (candidate / "compiled.elf").exists():
             candidate = UNITS / unit
         if not (candidate / "compiled.elf").exists():

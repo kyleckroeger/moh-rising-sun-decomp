@@ -1,4 +1,5 @@
 // AI-assisted reconstruction from GR8E69. See docs/SceneNode.md.
+#include "MatrixInit.h"
 #include "CharacterSkeleton.h"
 #include "Projector.h"
 #include "EffectAttachment.h"
@@ -9,10 +10,8 @@ int CProjector::Attach(ISceneNode &parent, CMatrix *relative, unsigned int id) {
     offset.GetSlot(0);
     if (relative)
         offset = *relative;
-    CMatrix storage;
-    CMatrix &world = storage;
-    if (!CMatrix::s_ClassInit)
-        CMatrix::InitClass();
+    CMatrix world;
+    InitMatrix(world);
     parent.GetTMLocalToWorld(world);
     SetTMLocalToWorld(world);
     Assign(&parent);

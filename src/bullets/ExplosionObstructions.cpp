@@ -5,13 +5,15 @@
 #include "SceneObjects.h"
 extern "C" float sqrtf(float);
 
-#if defined(DECOMP_COMPARE)
-// Descriptive helper; its returned copy preserves the observed temporaries.
-static inline CVector3 SetCross(CVector3 &out, const CVector3 &a, const CVector3 &b) {
-    out.x = a.y * b.z - a.z * b.y;
-    out.y = a.z * b.x - a.x * b.z;
-    out.z = a.x * b.y - a.y * b.x;
-    return out;
+// Descriptive helper; the product is built in a temporary and copied by component.
+static inline void SetCross(CVector3 &out, const CVector3 &a, const CVector3 &b) {
+    CVector3 r;
+    r.x = a.y * b.z - a.z * b.y;
+    r.y = a.z * b.x - a.x * b.z;
+    r.z = a.x * b.y - a.y * b.x;
+    out.x = r.x;
+    out.y = r.y;
+    out.z = r.z;
 }
 
 bool CExplosion::CheckForObstructions(ISceneNode &node) {
@@ -59,21 +61,19 @@ bool CExplosion::CheckForObstructions(ISceneNode &node) {
         scale = offset / height;
     }
 
-    int directionSign = ShouldHeightCheckBeFlipped(node) ? -1 : 1;
-    float sign = directionSign;
-    height *= scale;
-    start.Set(0.0f, 0.0f, height * sign);
-    end.Set(width, 0.0f, height);
+    int sign = ShouldHeightCheckBeFlipped(node) ? -1 : 1;
+    float reach = height * scale;
+    start.Set(0.0f, 0.0f, reach * sign);
+    end.Set(width, 0.0f, reach);
     if (!TestRay(position, start, end, matrix))
         return false;
-    start.Set(0.0f, 0.0f, height * (sign * half));
-    end.Set(-width, 0.0f, height * half);
+    start.Set(0.0f, 0.0f, reach * (sign * half));
+    end.Set(-width, 0.0f, reach * half);
     if (!TestRay(position, start, end, matrix))
         return false;
-    start.Set(0.0f, 0.0f, height * (sign * low));
-    end.Set(0.0f, 0.0f, height * low);
+    start.Set(0.0f, 0.0f, reach * (sign * low));
+    end.Set(0.0f, 0.0f, reach * low);
     if (TestRay(position, start, end, matrix))
         return true;
     return false;
 }
-#endif

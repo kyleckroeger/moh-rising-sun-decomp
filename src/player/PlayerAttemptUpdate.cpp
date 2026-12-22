@@ -1,12 +1,21 @@
 // Adapted from kyleckroeger/moh-frontline-decomp (CC0). See docs/research/frontline-player.md.
-#ifdef DECOMP_COMPARE
 #include "PlayerFacing.h"
 #include "Camera.h"
+#include "CollisionConstraints.h"
 #include "MatrixProduct.h"
 
 extern int g_bInMultiplayerMode;
 extern int g_bCoopMultiplayer;
 extern float g_MPAnimMeshZOffset;
+
+// Descriptive helpers for the component writes.
+static inline void Raise(CVector3 &position, float offset) { position.z += offset; }
+
+static inline void Scale(CVector3 &out, const CVector3 &v, float scale) {
+    out.x = v.x * scale;
+    out.y = v.y * scale;
+    out.z = v.z * scale;
+}
 
 static inline void CopyMatrix(CMatrix &to, const CMatrix &from) { to = from; }
 
@@ -15,7 +24,7 @@ void CPlayerObject::AttemptUpdate(float dt) {
         // The target prepares a temporary but does not submit it here.
         if (flags.headingOverride) {
             CVector3 position = localToWorld.GetPos();
-            position.z += g_MPAnimMeshZOffset;
+            Raise(position, g_MPAnimMeshZOffset);
         } else {
             CMatrix tm;
             CopyMatrix(tm, localToWorld);
@@ -34,9 +43,9 @@ void CPlayerObject::AttemptUpdate(float dt) {
             float pitchAdjust = 0.0f;
             localToWorld.BuildRotZ(yaw + field_288);
             localToWorld.SetPos(field_10a0);
+            const CMatrix &eye = cameraMatrix;
             CMatrix tm;
             CopyMatrix(tm, localToWorld);
-            const CMatrix &eye = cameraMatrix;
             CMatrix view;
             if (!CMatrix::s_ClassInit)
                 CMatrix::InitClass();
@@ -62,7 +71,7 @@ void CPlayerObject::AttemptUpdate(float dt) {
                 velocity.z = -0.3f;
         }
         CVector3 step;
-        step.Set(velocity.x * dt, velocity.y * dt, velocity.z * dt);
+        Scale(step, velocity, dt);
         AttemptUpdateFacing(dt);
         localToWorld.BuildRotZ(yaw + field_288);
         localToWorld.SetPos(position);
@@ -70,10 +79,10 @@ void CPlayerObject::AttemptUpdate(float dt) {
     }
     UpdateHeight(dt);
     ((ISceneNode *)this)->UpdateCollisionVolumes();
-    *(int *)(constraints + 12) = 0;
+    CClsnConstraintsBase &contacts = *(CClsnConstraintsBase *)constraints;
+    contacts.first.clear();
     pathFlags &= 0x1fffffff;
-    *(int *)(constraints + 36) = 0;
-    *(int *)(constraints + 60) = 0;
+    contacts.second.clear();
+    contacts.actors.clear();
     field_d40 = 0.0f;
 }
-#endif

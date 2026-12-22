@@ -181,5 +181,5 @@ class ShellResources(unittest.TestCase):
                      itertools.product([SHELL], [0, 2], ["simple"]))
 
     def test_string_renderers(self):
-        for ui, unit in [(FENG, EXACT / "fenginterface_string"), (SHELL, ppc.BASE / "compare_shell_render_string")]:
+        for ui, unit in [(FENG, EXACT / "fenginterface_string"), (SHELL, ppc.built_unit("shell_render_string"))]:
             self.compare(unit, string, itertools.product([ui], [0, 2], [0, 1], [0, 1]))

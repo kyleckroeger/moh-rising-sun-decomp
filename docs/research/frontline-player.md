@@ -13,18 +13,18 @@ Frontline equivalent.
 
 All addresses and measurements refer to Disc 1, GR8E69 revision 0. Exact
 means the complete source unit verified against its assigned original bytes.
-The six comparison-only functions span 11,088 bytes. Percentages show
+The two comparison-only functions span 2,224 bytes. Percentages show
 objdiff similarity. The [progress workflow](../Progress.md) accounts for
 verified linking separately.
 
 | Function | Start | Original bytes | Compiled bytes | Unit comparison |
 | --- | --- | ---: | ---: | --- |
 | `StartPlayerCrouched` | `800ad64c` | 388 | 388 | Exact |
-| `AttemptUpdateFacing` | `800b09c8` | 1,216 | 1,204 | Partial, 93.61% |
+| `AttemptUpdateFacing` | `800b09c8` | 1,216 | 1,216 | Exact |
 | `UpdateHeight` | `800b0e88` | 476 | 476 | Partial, 99.90% |
-| `AttemptUpdate` | `800b1064` | 1,956 | 1,908 | Partial, 85.68% |
-| `SetUsingMountedMachineGun` | `800b4f3c` | 4,884 | 4,852 | Partial, 94.90% |
-| `PeekLeftRight` | `800b6be4` | 808 | 808 | Partial, 89.05% |
+| `AttemptUpdate` | `800b1064` | 1,956 | 1,956 | Exact |
+| `SetUsingMountedMachineGun` | `800b4f3c` | 4,884 | 4,884 | Exact |
+| `PeekLeftRight` | `800b6be4` | 808 | 808 | Exact |
 | `PlaySounds` | `800b6f6c` | 1,748 | 1,748 | Partial, 80.58% |
 
 ## Findings
@@ -37,8 +37,7 @@ verified linking separately.
   stack stores.
 - The peek input is control 7 scaled by 1/127. Binoculars skip the entire
   path. A fresh peek needs bit 30 of the path flags, and ending a peek
-  restores the position from `+0xde0`. The remaining differences include
-  vector temporary placement and scheduling.
+  restores the position from `+0xde0`.
 - The global `angVelX` and `angVelZ` stores identify the angular rates
   at `+0x27c` and `+0x280`. Facing updates use `LookAtTarget` at
   `+0x1cf0` and call the multiplayer `TargetFind` methods at `+0x1d30`.
@@ -48,18 +47,16 @@ verified linking separately.
   sites establish receiver offsets. The full layout remains unknown.
 - The mounted branch in `AttemptUpdate` uses the global camera and the
   fields at `+0x10b0` and `+0x10b4`. Both update methods share the
-  rotation around the local camera position. The register choices,
-  stack temporaries and pitch recovery branches still need work.
+  rotation around the local camera position.
 - Gun setup reads the two angle limits at `+0xe14` and `+0xe18`, saves
   the original collision ID and weapon properties at `+0xfa0` through
   `+0xfac`, and selects the property overrides from the trigger. A busy
   matching gun raises event 170. Releasing a turret raises event 23.
   Separate branches restore the position from the saved transform at
   `+0xf20` or from a moving hierarchy’s position minus the saved offset.
-  The comparison verifies all 264 bytes of the string and float pool at
+  The build verifies all 264 bytes of the string and float pool at
   `0x8029f264` and the shared literals at `0x8029edf4` and
-  `0x8029eeb0`. Inlining and scheduling in the camera and property paths
-  differ. The gun comparison uses the existing `ai_SetupMMG` profile to
+  `0x8029eeb0`. The gun setup uses the existing `ai_SetupMMG` profile to
   share the trigger entry header.
 - The playback path defaults a missing surface to 40 and sends landing
   events 18, 18, 9 and 20 through `OpCodesSoundEvent`. Only horizontal

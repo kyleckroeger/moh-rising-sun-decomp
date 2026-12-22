@@ -1104,15 +1104,14 @@ draw calls. This does not test hardware rendering.
 
 ## Material animation and partition visibility
 
-The two remaining comparisons below use the established native profiles
-and the `DECOMP_COMPARE` guard. Similarities are objdiff measurements of
-isolated builds against GR8E69 Disc 1. The retained constants are checked
-separately. None of these comparisons earns matching-code credit.
+The remaining comparison below uses the established native profile
+and the `DECOMP_COMPARE` guard. Its similarity is an objdiff measurement of
+an isolated build against GR8E69 Disc 1. The retained constants are checked
+separately. It does not earn matching-code credit.
 
 | Function | Address | Original bytes | Similarity |
 | --- | --- | ---: | ---: |
 | CCompartment::CullTreeNodes | `0x80070d50` | 1,596 | 69.86% |
-| CVolFrustum::Set | `0x8013f000` | 964 | 97.93% |
 
 [MaterialAnim::Update](../src/staticmesh/material_anim_update.cpp) matches all
 2,040 bytes at `0x8006c3cc`. It reads a rate, mode, reverse flag, floating-point frame and
@@ -1171,7 +1170,7 @@ follows the same interface as `CStaticMesh::DrawMesh` above.
 `CVolFrustum::Set` stores the projection dimensions and clip distances at
 +276 through +288 and constructs six planes. It intersects the far plane
 with a ray along the cross product of side normals to derive a bounding
-radius. Its generated frame and register assignments still differ.
+radius. It matches all 964 bytes at `0x8013f000`.
 
 `test_animation_materials.py`, `test_partition_visibility.py` and
 `test_volume_bounds.py` compare original and rebuilt PowerPC execution on

@@ -1,5 +1,4 @@
 // AI-assisted reconstruction from GR8E69. See docs/research/frontline-player.md.
-#ifdef DECOMP_COMPARE
 #include "PlayerFacing.h"
 #include "MathFun.h"
 
@@ -10,8 +9,8 @@ extern "C" double fabs(double);
 float MathFunRandomRealSigned(float, float);
 
 void CPlayerObject::AttemptUpdateFacing(float dt) {
-    angVelZ = angularVelocityZ;
     angVelX = angularVelocityX;
+    angVelZ = angularVelocityZ;
     if (!pathBits.meleeImmune) {
         lookAt.UpdatePlayer(localToWorld, yaw, pitch, dt);
         if (g_bInMultiplayerMode) {
@@ -29,10 +28,10 @@ void CPlayerObject::AttemptUpdateFacing(float dt) {
         else if (!(yaw >= -3.141592741f))
             yaw += 6.283185482f;
 
+        float recovery = 0.0f;
         if (!(field_1130 >= 0.0f)) {
             if (!(pitch <= field_1134))
                 field_1130 += pitch - field_1134;
-            float recovery = 0.0f;
             if (!(field_1130 >= 0.0f) && GetCurrentPlayerWeapon()) {
                 recovery = GetCurrentPlayerWeapon()->field_394 * (dt * 0.003f);
                 if (!(-recovery >= field_1130)) {
@@ -42,6 +41,7 @@ void CPlayerObject::AttemptUpdateFacing(float dt) {
                     field_1130 += recovery;
                 }
             } else {
+                recovery = 0.0f;
                 field_1130 = 0.0f;
             }
             pitch += recovery;
@@ -69,4 +69,3 @@ void CPlayerObject::AttemptUpdateFacing(float dt) {
     UpdateMovePath(dt);
     BuildPlayerView(*this);
 }
-#endif

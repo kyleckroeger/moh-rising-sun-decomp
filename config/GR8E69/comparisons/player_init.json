@@ -69,10 +69,9 @@
   "comparison_functions": [
     "Init__13CPlayerObject"
   ],
-  "context_units": [],
+  "context_units": [
+    "player_set_mounted"
+  ],
   "evidence": "docs/research/player-lifecycle.md",
-  "profile_from": "player_mounted_gun.json",
-  "shared_rodata": {
-    ".rodata.muzzle": "compare_player_set_mounted"
-  }
+  "profile_from": "player_mounted_gun.json"
 }

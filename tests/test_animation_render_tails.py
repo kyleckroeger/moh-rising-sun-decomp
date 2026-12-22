@@ -101,7 +101,7 @@ class CharacterAndRender(unittest.TestCase):
         if (ROOT / "config/GR8E69" / (unit + ".json")).exists():
             path = ROOT / "build/reconstruction/units" / unit
         else:
-            path = ROOT / "build/comparisons" / ("compare_" + unit)
+            path = ppc.built_unit(unit)
         if not (path / "compiled.elf").exists():
             self.skipTest("requires local build of " + unit)
         expected = ppc.normalized(run(Run(), *args))

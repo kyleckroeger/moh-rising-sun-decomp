@@ -1,5 +1,4 @@
 // AI-assisted reconstruction from GR8E69. See docs/GameLoop.md.
-#ifdef DECOMP_COMPARE
 #include "SceneNode.h"
 #include "ListenerDirection.h"
 extern "C" float atan2f(float, float);
@@ -23,8 +22,9 @@ int CalculateAzimuth(const CVector3 &position, const CPlayerObject *player) {
     RotateDirection(rotated, delta, inverse);
     delta = rotated;
     delta.z = 0.0f;
-    if (!(delta.LengthSquaredXY() <= 0.0001f))
-        azimuth = (unsigned short)(int)(atan2f(delta.x, delta.y) * (1.0f / 6.283185307179586f) * 65536.0f);
+    if (!(delta.LengthSquaredXY() <= 0.0001f)) {
+        const float turnsPerRadian = 1.0f / 6.283185307179586f;
+        azimuth = (unsigned short)(int)(atan2f(delta.x, delta.y) * turnsPerRadian * 65536.0f);
+    }
     return azimuth;
 }
-#endif

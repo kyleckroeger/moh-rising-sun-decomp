@@ -18,9 +18,10 @@ static inline const char *ReadString(LevelFileContentsStruct_ *level, int i) {
 }
 
 static inline CSprite *MakeSprite(void *storage, const char *name) {
-    if (!storage)
-        return 0;
-    return ::new (storage) CSprite(name, CSprite::SpriteLoadUnknown1);
+    CSprite *sprite = 0;
+    if (storage)
+        sprite = ::new (storage) CSprite(name, CSprite::SpriteLoadUnknown1);
+    return sprite;
 }
 
 void CPlayerWeaponObject::InitProperties(LevelFileContentsStruct_ *level) {
@@ -63,9 +64,9 @@ void CPlayerWeaponObject::InitProperties(LevelFileContentsStruct_ *level) {
     if (scale == 0.0f)
         scale = 1.0f;
     if (g_bInMultiplayerMode) {
-        scale *= 0.75f;
         yaw *= 0.75f;
         pitch *= 0.75f;
+        scale *= 0.75f;
     }
     recoilYaw = yaw;
     recoilPitch = pitch;

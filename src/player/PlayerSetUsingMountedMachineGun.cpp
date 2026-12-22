@@ -1,11 +1,11 @@
 // Adapted from kyleckroeger/moh-frontline-decomp (CC0). See docs/research/frontline-player.md.
-#ifdef DECOMP_COMPARE
 #include "PlayerFacing.h"
 #include "Camera.h"
 #include "MatrixProduct.h"
 #include "ScriptRuntime.h"
 #include "../../src/triggers/mg_entries.h"
 #include "MathFun.h"
+#include "BasisRotation.h"
 #include "StringCRC.h"
 
 class CWeaponFactory {
@@ -24,30 +24,26 @@ extern CVector3 CAMERA_STAND_OFFSET;
 int SearchForClosestMachineGun(ISceneNode *, float);
 int BSObjectTriggerEvent(BSObject *, unsigned short, void *, BSObject *, bool);
 
+// Descriptive helper: the constructor missing in CMatrix.h, returning its object.
+static inline CMatrix &InitMatrix(CMatrix &matrix) {
+    if (!CMatrix::s_ClassInit)
+        CMatrix::InitClass();
+    return matrix;
+}
+
 // Shared literals used earlier in player.cpp.
 static const char defaultMuzzle[] __attribute__((section(".rodata.muzzle"), aligned(4))) = "Muzzle_puff_MG";
 static const char rightHand[] __attribute__((section(".rodata.hand"), aligned(4))) = { 'r', 't', '_', 'h', 'a', 'n', 'd', 0 };
 
 typedef CAttachableObject::AttachMesh GunMesh;
 
-// The two release paths restore different positions, then perform the same camera update.
-static inline void RestoreCamera(CPlayerObject &player, const CVector3 &position) {
-    float roll;
-    player.localToWorld.ToEulerXYZ(player.pitch, roll, player.yaw);
-    player.pitch = MathFunClamp(player.pitch, -1.45f, 1.45f);
-    player.localToWorld.BuildRotZ(player.yaw);
-    player.localToWorld.SetPos(position);
+// Descriptive setters; the flag words are written from a bool register.
+static inline void SetDisabled(CHierObject &object, bool disabled) {
+    object.hierFlags.disabled = disabled;
+}
 
-    CMatrix view;
-    if (!CMatrix::s_ClassInit)
-        CMatrix::InitClass();
-    player.cameraOffset = CAMERA_STAND_OFFSET;
-    player.cameraMatrix.BuildTrans(player.cameraOffset);
-    RotatePlayerView(player.cameraMatrix, CVector3(1.0f, 0.0f, 0.0f), -player.pitch);
-    MultiplyRows(view.row, player.cameraMatrix, player.localToWorld);
-    CCamera &camera = *(CCamera *)&player.clip;
-    camera.CCamera::SetTMLocalToWorld(view);
-    camera.CCamera::AttemptUpdate(1.0f);
+static inline void SetMountedGun(CHierObject &object, bool mounted) {
+    object.hierFlags.mountedGun = mounted;
 }
 
 void CPlayerObject::SetUsingMountedMachineGun(bool use, CStaticObject *gun) {
@@ -62,8 +58,10 @@ void CPlayerObject::SetUsingMountedMachineGun(bool use, CStaticObject *gun) {
                 sub = hier->GetSubObject(i);
                 if (sub) {
                     GunMesh *mesh = *((CAttachableObject *)sub)->mesh;
-                    for (int j = 0; j < mesh->nodeCount; ++j) {
-                        if (mesh->nodes[j].id == 0x48c00881) {
+                    int count = mesh->nodeCount;
+                    GunMesh::Node *node = mesh->nodes;
+                    for (int j = 0; j < count; ++j, ++node) {
+                        if (node->id == 0x48c00881) {
                             found = true;
                             break;
                         }
@@ -75,11 +73,10 @@ void CPlayerObject::SetUsingMountedMachineGun(bool use, CStaticObject *gun) {
             TriggerObject *trigger = ((BSObject *)((ISceneNode *)sub)->GetScriptObject())->nativeObject;
             flags.mmgFreeDown = trigger->GetBool("MMGDontRestrictAimDown");
             flags.mmgRotateWithMech = trigger->GetBool("MMGRotatesWithMech");
-            mmgHierarchy->hierFlags.disabled = 1;
-            ((CHierObject *)sub)->hierFlags.mountedGun = 1;
-            CMatrix mount;
-            if (!CMatrix::s_ClassInit)
-                CMatrix::InitClass();
+            SetDisabled(*mmgHierarchy, true);
+            SetMountedGun(*(CHierObject *)sub, true);
+            CMatrix mountStorage;
+            CMatrix &mount = InitMatrix(mountStorage);
             mount = ((CHierObject *)sub)->inheritedMatrix;
             mmgDirection = mount.GetFront();
         } else {
@@ -137,21 +134,21 @@ void CPlayerObject::SetUsingMountedMachineGun(bool use, CStaticObject *gun) {
             mmgMuzzleScale.Set(1.0f, 1.0f, 1.0f);
 
         pathBits.bit11 = 1;
+        int count = (*mesh)->nodeCount;
+        GunMesh::Node *node = (*mesh)->nodes;
         flags.bit19 = 0;
         flags.bit18 = 0;
         flags.bit17 = 0;
-        bool first = true;
-        int count = (*mesh)->nodeCount;
-        GunMesh::Node *node = (*mesh)->nodes;
+        bool found = false;
         for (int j = 0; j < count; ++j, ++node) {
             if (node->id == (int)0xe6e804d5) {
-                if (first)
+                if (!found)
                     mountedOffset = node->matrix;
                 else {
                     mountedOffsetAlt = node->matrix;
                     flags.bit18 = 1;
                 }
-                first = false;
+                found = true;
             } else if (node->id == 0x48c00881) {
                 mountedPlayerOffset = node->matrix;
                 if (g_bInMultiplayerMode && g_NumPlayers == 2)
@@ -207,20 +204,34 @@ void CPlayerObject::SetUsingMountedMachineGun(bool use, CStaticObject *gun) {
                 int slot = soldier->GetAttachPoint(rightHand);
                 soldier->attachSlots[slot].active = 1;
             }
-            currentWeapon->visible = 1;
-            currentWeapon->SetDrawDelay(1);
+            CPlayerWeaponObject *weapon = currentWeapon;
+            weapon->visible = 1;
+            weapon->SetDrawDelay(1);
         }
 
         if (!pathBits.bit12) {
             if (!pathBits.bit11) {
                 CVector3 position(0.0f, 0.0f, 0.01f);
                 position += mountedSaved.GetPos();
-                RestoreCamera(*this, position);
+                float roll;
+                localToWorld.ToEulerXYZ(pitch, roll, yaw);
+                pitch = MathFunClamp(pitch, -1.45f, 1.45f);
+                localToWorld.BuildRotZ(yaw);
+                localToWorld.SetPos(position);
+                CMatrix view;
+                if (!CMatrix::s_ClassInit)
+                    CMatrix::InitClass();
+                cameraOffset = CAMERA_STAND_OFFSET;
+                cameraMatrix.BuildTrans(cameraOffset);
+                RotatePitch(cameraMatrix, pitch);
+                MultiplyRows(view.row, cameraMatrix, localToWorld);
+                CCamera &camera = *(CCamera *)&clip;
+                camera.CCamera::SetTMLocalToWorld(view);
+                camera.CCamera::AttemptUpdate(1.0f);
             }
             ((ISceneNode *)mountedGun)->SetCollisionId(mmgSavedId);
-            CMatrix mount;
-            if (!CMatrix::s_ClassInit)
-                CMatrix::InitClass();
+            CMatrix mountStorage;
+            CMatrix &mount = InitMatrix(mountStorage);
             ((BSObject *)((ISceneNode *)mountedGun)->GetScriptObject())->nativeObject->GetMatrix(mount);
             ((IMovingSceneNode *)mountedGun)->SetTMLocalToWorld(mount);
         } else {
@@ -229,12 +240,26 @@ void CPlayerObject::SetUsingMountedMachineGun(bool use, CStaticObject *gun) {
                 ((ISceneNode *)mmgHierarchy)->GetPosition(position);
                 position -= mountedSaved.GetPos();
                 position += CVector3(0.0f, 0.0f, 0.01f);
-                RestoreCamera(*this, position);
+                float roll;
+                localToWorld.ToEulerXYZ(pitch, roll, yaw);
+                pitch = MathFunClamp(pitch, -1.45f, 1.45f);
+                localToWorld.BuildRotZ(yaw);
+                localToWorld.SetPos(position);
+                CMatrix view;
+                if (!CMatrix::s_ClassInit)
+                    CMatrix::InitClass();
+                cameraOffset = CAMERA_STAND_OFFSET;
+                cameraMatrix.BuildTrans(cameraOffset);
+                RotatePitch(cameraMatrix, pitch);
+                MultiplyRows(view.row, cameraMatrix, localToWorld);
+                CCamera &camera = *(CCamera *)&clip;
+                camera.CCamera::SetTMLocalToWorld(view);
+                camera.CCamera::AttemptUpdate(1.0f);
             }
             ((ISceneNode *)mmgHierarchy)->SetCollisionId(mmgSavedId);
-            mmgHierarchy->hierFlags.disabled = 0;
+            SetDisabled(*mmgHierarchy, false);
             CHierObject *hier = ((ISceneNode *)mountedGun)->AsHierObject();
-            hier->hierFlags.mountedGun = 0;
+            SetMountedGun(*hier, false);
             CQuaternion identity;
             identity.Set(0.0f, 0.0f, 0.0f, 1.0f);
             hier->SetRotation(identity);
@@ -251,4 +276,3 @@ void CPlayerObject::SetUsingMountedMachineGun(bool use, CStaticObject *gun) {
         mountedWeapon = 0;
     }
 }
-#endif

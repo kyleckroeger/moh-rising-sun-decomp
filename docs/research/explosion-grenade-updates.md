@@ -9,38 +9,30 @@ Frontline comparison remains attributed in [Bullets.md](../Bullets.md).
 
 ## Maintained partial source
 
-**The four functions below are registered partial source**, covering 3,968
-original executable bytes. Their complete bodies live in `src/bullets/` under
-`DECOMP_COMPARE`; `config/GR8E69/comparisons.json` registers the measurements.
-Their original bytes remain in the verified image. Similarity is reported
-separately; none of these functions earns exact or linked credit yet.
+**One of the four functions below is still registered partial source.** `TestRay`,
+`CheckForObstructions` and `CommitUpdate` now match and are linked; see the
+[game follow-up](game-partials.md). The height predicate stays under
+`DECOMP_COMPARE`, with its original bytes in the verified image and no exact or
+linked credit.
 
 | Function / source | Original address | Original bytes | Compiled bytes | Objdiff similarity | Remaining difference |
 | --- | --- | ---: | ---: | ---: | --- |
 | `ShouldHeightCheckBeFlipped` / `ExplosionHeight.cpp` | `0x80154e54` | 216 | 216 | 95.19% | The true-result load is scheduled before the vector copies instead of after the comparison. |
-| `TestRay` / `ExplosionRay.cpp` | `0x80154770` | 588 | 588 | 68.35% | Matrix arithmetic, temporary lifetimes and register scheduling. |
-| `CheckForObstructions` / `ExplosionObstructions.cpp` | `0x801549bc` | 1,176 | 1,184 | 91.74% | Cross-product temporaries, saved registers and height/sign lifetimes. |
-| `CommitUpdate` / `ThrownBulletCommit.cpp` | `0x80152bf4` | 1,988 | 1,972 | 96.04% | Sound-constructor zero initialization, flag registers and the final matrix address lifetime. |
+| `TestRay` / `ExplosionRay.cpp` | `0x80154770` | 588 | 588 | Exact | None |
+| `CheckForObstructions` / `ExplosionObstructions.cpp` | `0x801549bc` | 1,176 | 1,176 | Exact | None |
+| `CommitUpdate` / `ThrownBulletCommit.cpp` | `0x80152bf4` | 1,988 | 1,988 | Exact | None |
 
-The comparisons inherit `explosion_constructor.json`'s established ProDG 3.8.1
-`-O2 -G0 -fno-exceptions -fno-implicit-templates` profile. Their complete
-read-only sections match: 8 bytes at `0x802a9840`, 4 at `0x802a9814`, 40 at
-`0x802a9818` and 112 at `0x802a959c`, respectively. Matching constants earn
-no code credit. Alternate return forms, vector accesses, constructor spellings
-and compiler comparisons have not established an acceptable match; no compiler
-profile changes or instruction patches were accepted. Generated data and native
-dependencies are verified in full, with no discarded functions or borrowed
-storage. The 8-byte overrun of the obstruction draft is isolated in its comparison
-output; it never overwrites the following height predicate in the verified image.
+All four use the ProDG 3.8.1 `-O2 -G0 -fno-exceptions -fno-implicit-templates`
+profile of `explosion_constructor.json`. Their complete read-only sections match:
+8 bytes at `0x802a9840`, 4 at `0x802a9814`, 40 at `0x802a9818` and 112 at
+`0x802a959c`, respectively. Alternate return forms and vector accesses have not
+closed the height predicate.
 
-The maintained source uses the current `Bullet.h`/`SoundEvents.h` interfaces.
-`CommitUpdate` reads the existing `explodeNow`/`caught` fields instead of the
-scratch draft's raw flag-word helpers. Its comparison-only inline sound bodies
-initialize the observed fields and reproduce the destructor/table transitions.
-They live in this source file, leaving the shared declarations and accepted sound
-units unchanged. Their original constructor signatures and spelling remain
-unconfirmed. The height helper's raw component view and other local vector
-helpers are descriptive reconstruction choices, not recovered original names.
+`CommitUpdate` reads the `explodeNow` and `caught` fields of `Bullet.h` and
+initializes its sound events with `SoundEventInit.h`. The original constructor
+signatures and spelling remain unconfirmed. The height helper's raw component view
+and the local vector helpers are descriptive reconstruction choices, not recovered
+original names.
 
 ## Height predicate
 

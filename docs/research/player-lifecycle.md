@@ -15,9 +15,9 @@ shares [the camera initializer](../Camera.md#embedded-camera-initialization)
 with the EAGL screen comparison. It compiles to 1,924 bytes with 1,643
 differing bytes and remains outside the linked image.
 
-The five exact functions below contribute 1,788 linked code bytes.
+The eight exact functions below contribute 5,656 linked code bytes.
 [Target detection](player-detect-targets.md) contributes another 2,296.
-The six partials use `DECOMP_COMPARE` with their complete native data.
+The three partials use `DECOMP_COMPARE` with their complete native data.
 The large [frame update](player-begin-update.md) is measured separately.
 
 | Function | GR8E69 address | Target bytes | Compiled bytes | Result |
@@ -26,11 +26,11 @@ The large [frame update](player-begin-update.md) is measured separately.
 | CPlayerObject constructor | 800aacfc | 1,996 | 1,916 | 56.88% |
 | Init | 800ab6d8 | 2,080 | 2,064 | 89.08% |
 | CPlayerObject destructor | 800aca50 | 592 | 572 | 93.49% |
-| Draw | 800acca0 | 1,264 | 1,268 | 83.85% |
+| Draw | 800acca0 | 1,264 | 1,264 | Exact |
 | PlaySoundAlias | 800b240c | 324 | 324 | Exact |
 | HitPickup | 800b2550 | 1,100 | 1,100 | Exact |
-| EjectMountedMGShell | 800b7674 | 1,080 | 1,080 | 87.36% |
-| LookAtTarget::UpdatePlayer | 800b8688 | 1,524 | 1,500 | 91.04% |
+| EjectMountedMGShell | 800b7674 | 1,080 | 1,080 | Exact |
+| LookAtTarget::UpdatePlayer | 800b8688 | 1,524 | 1,524 | Exact |
 | File initializer | 800ba090 | 256 | 256 | Exact |
 | Startup entry for MP_SPEED_SCALE | 800ba240 | 44 | 44 | Exact |
 
@@ -53,7 +53,7 @@ The large [frame update](player-begin-update.md) is measured separately.
   weapons, applies explosion settings, and can start the player crouched.
   The HUD owner at player `+0x1c50` is the pointer at HUD `+0x840`.
   The muzzle string at `0x8029eeb0` is the same complete literal emitted
-  by `compare_player_set_mounted`. Flag updates, register allocation and
+  by `player_set_mounted`. Flag updates, register allocation and
   the setup of constructor arguments differ in the comparison.
 - `HitPickup` distinguishes weapon, grenade, message and health pickups.
   Acquiring an unselectable weapon may cycle the active weapon before
@@ -67,8 +67,7 @@ The large [frame update](player-begin-update.md) is measured separately.
   rotation per update. `Draw` caches the owning view's projection and
   selects the mounted muzzle transform using the shot-side bits.
   Shell ejection draws six random values before computing the velocity
-  and orientation. Matrix temporaries, register choices and branches
-  still differ in these three comparisons.
+  and orientation.
 
 [The PPC tests](../../tests/test_player_lifecycle.py) compare original
 and compiled memory, call sequences and numeric results under controlled

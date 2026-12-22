@@ -6,9 +6,9 @@
 #include "ScriptProjectile.h"
 #include "Bullet.h"
 #include "Camera.h"
+#include "BasisRotation.h"
 #include "MatrixProduct.h"
 
-#ifdef DECOMP_COMPARE
 
 struct PickupInfo;
 class CStaticObjectFactory {
@@ -24,10 +24,10 @@ float MathFunRandomReal(float, float);
 
 // A negative index uses the main object. A nonnegative one selects a
 // hierarchy child. The original assumes the requested object is present.
-static inline CStaticObject *GunObject(BSObject *source, int index) {
+static inline AttachMesh **GunMesh(BSObject *source, int index) {
     if (index < 0)
-        return source->gameObject->GetSceneNode()->AsStaticObject();
-    return source->gameObject->GetSceneNode()->AsHierObject()->GetSubObject(index);
+        return (AttachMesh **)source->gameObject->GetSceneNode()->AsStaticObject()->model;
+    return (AttachMesh **)source->gameObject->GetSceneNode()->AsHierObject()->GetSubObject(index)->model;
 }
 
 static inline void GunTransform(CMatrix &world, BSObject *source, int index,
@@ -46,22 +46,7 @@ static inline void SetFlashLifetime(CStaticObject *flash, float ticks) {
     flash->destructionTimer = -ticks;
 }
 
-static inline void RotateFlash(CMatrix &local, const CVector3 &axis, float angle) {
-    CMatrix storage;
-    CMatrix &rotation = storage;
-    if (!CMatrix::s_ClassInit)
-        CMatrix::InitClass();
-    CVector3 origin = local.GetPos();
-    local.SetPos(CVector3(0.0f, 0.0f, 0.0f));
-    rotation.BuildRot(axis, angle);
-    CMatrix::s_TempMat = local;
-    local.Multiply(rotation, CMatrix::s_TempMat);
-    local.SetPos(origin);
-}
-
-static inline void ShowGunFlash(const CVector3 &position, const CMatrix &world) {
-    if (!g_camera.IsPointVisible(position, *g_pDrawContext))
-        return;
+static inline void ShowGunFlash(const CMatrix &world) {
     CStaticObject *flash = CStaticObjectFactory::AllocateStaticObject(0xb095be01, -1, 0);
     if (!flash)
         return;
@@ -69,17 +54,16 @@ static inline void ShowGunFlash(const CVector3 &position, const CMatrix &world) 
     const float size = 4.0f;
     float angle = MathFunRandomReal(0.0f, 6.28f);
     CMatrix scaleStorage;
-    CMatrix &scale = scaleStorage;
     if (!CMatrix::s_ClassInit)
         CMatrix::InitClass();
+    CMatrix &scale = scaleStorage;
     scale.BuildScale(size);
     CMatrix local;
     if (!CMatrix::s_ClassInit)
         CMatrix::InitClass();
     local.GetSlot(0);
 
-    const CVector3 &axis = CVector3(0.0f, 1.0f, 0.0f);
-    RotateFlash(local, axis, -angle);
+    RotateRoll(local, angle);
     CMatrix::s_TempMat = local;
     local.Multiply(scale, CMatrix::s_TempMat);
 
@@ -93,5 +77,4 @@ static inline void ShowGunFlash(const CVector3 &position, const CMatrix &world) 
     SetFlashLifetime(flash, 1.0f);
 }
 
-#endif
 #endif

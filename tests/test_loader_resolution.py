@@ -297,7 +297,7 @@ class LoaderResolution(unittest.TestCase):
         return actual
 
     def test_resolve(self):
-        folder = BASE / "compare_loading_DynamicLoaderResolve"
+        folder = ppc.built_unit("loading_DynamicLoaderResolve")
         for mode in ("null", "done", "live"):
             with self.subTest(mode=mode):
                 trace, done, head, de, words, symbols, _ = self.compare(folder, resolve, mode)

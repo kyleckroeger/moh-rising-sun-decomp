@@ -167,11 +167,9 @@
   ],
   "context_units": [
     "player_mounted_gun",
-    "player_start_crouched"
+    "player_start_crouched",
+    "player_set_mounted"
   ],
   "evidence": "docs/research/player-begin-update.md",
-  "profile_from": "player_mounted_gun.json",
-  "shared_rodata": {
-    ".rodata.hand": "compare_player_set_mounted"
-  }
+  "profile_from": "player_mounted_gun.json"
 }

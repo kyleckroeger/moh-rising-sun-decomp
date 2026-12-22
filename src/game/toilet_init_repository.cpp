@@ -4,7 +4,6 @@
 extern "C" int BIG_count(void *);
 extern int MVDExists;
 
-#if defined(DECOMP_COMPARE)
 namespace dwi {
     extern const unsigned int dwi_prime_list[27];
 }
@@ -21,15 +20,20 @@ static inline unsigned int NextPrime(unsigned int size) {
     return dwi::dwi_prime_list[26];
 }
 
+// Writes through the reference; the compiler then keeps it ordered against global loads.
+static inline void SetKey(char *&key, char *value) {
+    key = value;
+}
+
 inline void FileRepository::Init(unsigned int count) {
     capacity = count;
     entries = (Entry *)DWI_allocalign("source/tl/dwi_memory.h:56",
                                      (capacity + 2) * sizeof(Entry), 16, 1024) + 1;
     for (Entry *e = entries; e != entries + capacity; ++e)
-        e->key = (char *)-1;
+        SetKey(e->key, (char *)-1);
     // The two sentinel entries sit just outside the usable interval.
-    entries[-1].key = (char *)-2;
-    entries[capacity].key = (char *)-2;
+    SetKey(entries[-1].key, (char *)-2);
+    SetKey(entries[capacity].key, (char *)-2);
     used = 0;
 }
 
@@ -42,4 +46,3 @@ static int TLT_Load_InitRepository() {
     g_toilet.mvdFiles.Init(NextPrime(count + 1));
     return 1;
 }
-#endif

@@ -1,6 +1,5 @@
 // AI-assisted reconstruction from GR8E69 with CC0 Frontline research.
 // See docs/research/frontline-gameplay.md.
-#ifdef DECOMP_COMPARE
 #include "CameraShake.h"
 #include "AIBot.h"
 #include "CDBObject.h"
@@ -32,13 +31,17 @@ void CPlayerObject::OnCollision(const CCollision &collision) {
             const CDBTri *surface = (const CDBTri *)hit->feature;
             if (hit->separation >= 0.0f)
                 continue;
-            if (!(sign * hit->normal.z <= 0.642f))
+            if (!(sign * hit->normal.z <= 0.642f)) {
                 pathBits.peekAllowed = 1;
-            else if (surface && CSurfaceType::IsClimbable(surface->surface, surface->flags >= 0) &&
-                 !(hit->normal.z <= 0.01f))
-                pathBits.peekAllowed = 1;
-            else if (!(sign * hit->normal.z <= 0.01f))
+            } else if (surface) {
+                if (CSurfaceType::IsClimbable(surface->surface, surface->flags >= 0) &&
+                    !(hit->normal.z <= 0.01f))
+                    pathBits.peekAllowed = 1;
+                else if (!(sign * hit->normal.z <= 0.01f))
+                    pathBits.bit29 = 1;
+            } else if (!(sign * hit->normal.z <= 0.01f)) {
                 pathBits.bit29 = 1;
+            }
 
             if (other->AsWorldObject() && !(hit->normal.z <= field_d40)) {
                 field_d40 = hit->normal.z;
@@ -64,4 +67,3 @@ void CPlayerObject::OnCollision(const CCollision &collision) {
     }
     pathBits.unknown_31 = 1;
 }
-#endif

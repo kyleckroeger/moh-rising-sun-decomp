@@ -6,7 +6,6 @@
 #include "Weapon.h"
 #include "Objectives.h"
 
-#if defined(DECOMP_COMPARE)
 void BIFunc_AddPlayerAmmo(int **stack, void *) {
     int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     int crc = *(*stack - (count - 1));
@@ -25,24 +24,25 @@ void BIFunc_AddPlayerAmmo(int **stack, void *) {
         if (weapon->crc != crc)
             weapon = 0;
     }
-    if (weapon) {
-        weapon->AddAmo(amount);
-        if (object) {
-            if (!object->IsSelectable() && notify) {
-                object->flags |= 0x20000000;
-                object->DoneReloading();
-                if (message >= 0) {
-                    appendMessageToPrompt(g_pPopUpMessageHandler->tables[0].GetString(message), slot);
-                    displayPromptBuffer(slot, -1.0f);
-                }
+    if (!weapon) {
+        *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].stackAdjustment;
+        return;
+    }
+    weapon->AddAmo(amount);
+    if (object) {
+        if (!object->IsSelectable() && notify) {
+            object->flags |= 0x20000000;
+            object->DoneReloading();
+            if (message >= 0) {
+                appendMessageToPrompt(g_pPopUpMessageHandler->tables[0].GetString(message), slot);
+                displayPromptBuffer(slot, -1.0f);
             }
-            if (!player->GetCurrentWeapon()) {
-                object->state = 3;
-                ((ISceneNode *)player)->TriggerScriptEvent(164, 0, false);
-                player->CycleWeapon(1, 0);
-            }
+        }
+        if (!player->GetCurrentWeapon()) {
+            object->state = 3;
+            ((ISceneNode *)player)->TriggerScriptEvent(164, 0, false);
+            player->CycleWeapon(1, 0);
         }
     }
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].stackAdjustment;
 }
-#endif

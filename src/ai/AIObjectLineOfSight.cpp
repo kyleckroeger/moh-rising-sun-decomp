@@ -201,7 +201,8 @@ int CAIObject::IsObjectInLineOfSight(const CVector3 &eye, const CVector3 &point,
     int count = 2;
     for (int i = 0; i < count; ++i) {
         raised = point;
-        raised.z += heights[i];
+        CVector3 &r = raised;
+        r.z += heights[i];
         if (!CAIFilterGlobal::CheckVisionLineToEnvironment(eye, raised, sceneNode, 0))
             return 1;
     }

@@ -15,7 +15,7 @@ import test_explosion_grenade as ppc
 def native(name):
     directory = ppc.ROOT / "build/reconstruction/units" / name
     if name in ("sound_sfilter_remove", "sound_sfir_coeffs", "sound_sst_parsedata"):
-        directory = ppc.BASE / ("compare_" + name)
+        directory = ppc.built_unit(name)
     if not (directory / "compiled.elf").is_file():
         raise unittest.SkipTest("Run reconstruct.py and comparisons.py first")
     return directory

@@ -1,0 +1,77 @@
+{
+  "id": "script_fire_all_turret",
+  "source": "src/script/fire_all_turret.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8010e5f4",
+      "size": 2964
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a5cd4",
+      "size": 36
+    }
+  ],
+  "functions": [
+    {
+      "name": "BIFunc_FireAllTurret01s__FPPiPv",
+      "address": "0x8010e5f4",
+      "size": 2964,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_iCurrentBIFIndex": "0x803263e4",
+    "g_pBuiltInFunctions": "0x8032638c",
+    "AssetCRC__FPc": "0x800f8d80",
+    "g_pWeaponFactory": "0x803e756c",
+    "GetWeaponPropertiesByCRC__14CWeaponFactoryiPi": "0x8014f21c",
+    "GetSubObject__11CHierObjecti": "0x800d078c",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "MathFunGetRandomPercent__Fv": "0x80133b6c",
+    "g_bFakeBulletsEnabled": "0x802c47a4",
+    "_7CMatrix.s_TempMat": "0x802fbf00",
+    "__as__7CMatrixRC7CMatrix": "0x8007aa38",
+    "Multiply__7CMatrixRC7CMatrixT1": "0x802794b8",
+    "sqrtf": "0x80270538",
+    "acosf": "0x8026f5e4",
+    "AdjustAim__FR8CVector3f": "0x8010cf24",
+    "g_pBulletFactory": "0x803e7568",
+    "CreateBullet__14CBulletFactoryibRC8CVector3T3f7EClsnIdfP10ISceneNode": "0x80150154",
+    "g_scene": "0x803e6d90",
+    "ExcludeCollision__6CSceneRC10ISceneNodeT1i": "0x801476b0",
+    "g_pDrawContext": "0x802c5268",
+    "g_camera": "0x803e6f00",
+    "IsPointVisible__C7CCameraRC8CVector3R12CDrawContext": "0x8012c5b0",
+    "AllocateStaticObject__20CStaticObjectFactoryiiP10PickupInfo": "0x800cc91c",
+    "MathFunRandomReal__Fff": "0x80133a54",
+    "BuildScale__7CMatrixf": "0x8007aae8",
+    "GetSlot__7CMatrixUi": "0x802790e0",
+    "SetPos__7CMatrixRC8CVector3": "0x8007ae7c",
+    "BuildRot__7CMatrixRC8CVector3f": "0x8007ab7c",
+    "Add__6CSceneR10ISceneNodeP10ISceneNode": "0x80146e08"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "bsbifunc.cpp",
+  "original_file_index": 1146,
+  "local_externals": [
+    "AdjustAim__FR8CVector3f"
+  ]
+}

@@ -16,7 +16,7 @@ bool MovieCallBack(CMoviePlayer *movie) {
         g_inputMgr.Update(1.0f);
         // Recheck the device count after each pair of button tests.
         CInputManager *input;
-        for (int i = 0; i < (unsigned char)(input = &g_inputMgr)->GetNumDevices(); ++i)
+        for (int i = 0; i < (input = &g_inputMgr)->GetDeviceCount(); ++i)
             if (input->GetValue(i, 112) || input->GetValue(i, 119))
                 return false;
     }

@@ -93,13 +93,14 @@ static inline float DirectionDot(const CVector3 &a, const CVector3 &b) {
     return result;
 }
 
-static inline CVector3 TransformDirection(const CMatrix &matrix, const CVector3 &v) {
-    const CMatrixRow *r = matrix.row;
-    return CVector3(v.x * r[0].x + v.y * r[1].x + v.z * r[2].x,
-                    v.x * r[0].y + v.y * r[1].y + v.z * r[2].y,
-                    v.x * r[0].z + v.y * r[1].z + v.z * r[2].z);
+static inline void YawBy(CMatrix &m, float a) { RotatePlayerView(m, CVector3(0.0f, 0.0f, 1.0f), a); }
+static inline void TransformVector(CVector3 &out, const CMatrix &m, const CVector3 &v) {
+    CVector3 r;
+    r.x = v.x * m.row[0].x + v.y * m.row[1].x + v.z * m.row[2].x;
+    r.y = v.x * m.row[0].y + v.y * m.row[1].y + v.z * m.row[2].y;
+    r.z = v.x * m.row[0].z + v.y * m.row[1].z + v.z * m.row[2].z;
+    out = r;
 }
-
 static inline float WrapGunYaw(float yaw) {
     if (!(yaw <= 3.141592741f))
         yaw -= 6.283185482f;
@@ -436,7 +437,7 @@ void CPlayerObject::BeginUpdate(float dt) {
             view = localToWorld;
             view.SetPos(position);
             lookAt.UpdatePlayer(view, field_e1c, field_e20, dt);
-            RotatePlayerView(mount, CVector3(0.0f, 0.0f, 1.0f), field_288 + field_e1c);
+            YawBy(mount, field_288 + field_e1c);
             CMatrix axis;
             axis = mount;
             PreMultiply(axis, mountedPlayerOffset);
@@ -454,7 +455,7 @@ void CPlayerObject::BeginUpdate(float dt) {
                 CMatrix::InitClass();
             ((ISceneNode *)mountedGun)->GetTMLocalToWorld(view);
             lookAt.UpdatePlayer(view, field_e1c, field_e20, dt);
-            RotatePlayerView(mount, CVector3(0.0f, 0.0f, 1.0f), field_288 + field_e1c);
+            YawBy(mount, field_288 + field_e1c);
             CMatrix axis;
             axis = mount;
             PreMultiply(axis, mountedPlayerOffset);
@@ -474,7 +475,7 @@ void CPlayerObject::BeginUpdate(float dt) {
                     CMatrix::InitClass();
                 CHierObject *baseGun = ((ISceneNode *)mmgBase)->AsHierObject();
                 base.GetSlot(0);
-                RotatePlayerView(base, CVector3(0.0f, 0.0f, 1.0f), field_288 + field_e1c);
+                YawBy(base, field_288 + field_e1c);
                 CQuaternion baseRotation;
                 baseRotation.SetFromMatrix(base);
                 baseGun->SetRotation(baseRotation);
@@ -594,7 +595,9 @@ void CPlayerObject::BeginUpdate(float dt) {
         if (!CMatrix::s_ClassInit)
             CMatrix::InitClass();
         inverse.FastInverse(localToWorld);
-        acceleration += TransformDirection(inverse, force);
+        CVector3 local;
+        TransformVector(local, inverse, force);
+        acceleration += local;
         acceleration.z = LimitVerticalSpeed(acceleration.z);
     }
     if (onGround && jump && !pathBits.mmgBlocked && !pathBits.crouched && !pathBits.crouching) {
@@ -610,7 +613,7 @@ void CPlayerObject::BeginUpdate(float dt) {
         acceleration.x = acceleration.y = 0.0f;
     if (flags.bit20)
         ((IMovingSceneNode *)this)->Halt();
-    velocity = TransformDirection(localToWorld, acceleration);
+    TransformVector(velocity, localToWorld, acceleration);
     angularVelocityX = pitchRate;
     angularVelocityZ = yawRate;
     if (field_dc0 > 0.0f || flags.headingOverride) {

@@ -18,7 +18,13 @@ extern CPlayerObject *g_pTriggeringPlayer;
 void ReplacePromptIfNecessary(int, int &);
 
 static const float horizontal[] __attribute__((section(".rodata.x"), aligned(4))) = {320.0f};
+
 static const float displayTimes[] __attribute__((section(".rodata.times"), aligned(4))) = {3.5f, 1.0f, 5.0f};
+
+// The row is taken by reference; the original keeps its value in a register instead of folding it.
+static inline unsigned short LineY(const int &line) {
+    return (line + 1.0) * CScreen::m_sHeightScale;
+}
 
 void BIFunc_DisplayPrompt(int **stack, void *) {
     int *args = *stack - g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
@@ -63,11 +69,10 @@ void BIFunc_DisplayPrompt(int **stack, void *) {
             else
                 SetUpMessage(-1);
             int i = slot ? slot - 1 : 19;
-            int line = 2;
             while (--count >= 0) {
+                int line = 2;
                 g_popUpMessage.Set_placement(4);
-                g_popUpMessage.Set_screenLocs((unsigned short)(horizontal[0] * CScreen::m_sWidthScale),
-                                             (unsigned short)((line + 1.0) * CScreen::m_sHeightScale));
+                g_popUpMessage.Set_screenLocs((unsigned short)(horizontal[0] * CScreen::m_sWidthScale), LineY(line));
                 g_popUpMessage.Set_property(1);
                 float duration;
                 if (g_bCoopMultiplayer)

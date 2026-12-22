@@ -23,7 +23,7 @@ The table omits the `BIFunc_` prefix on built-ins.
 | `AttachToWaypoint` | 8010f484 | 740 | Exact |
 | `SetBlinkState` | 80110fbc | 536 | Exact |
 | `HierObjectGetAimAngle` | 80115ab0 | 504 | Exact |
-| `AddPlayerAmmo` | 8010c060 | 416 | Partial |
+| `AddPlayerAmmo` | 8010c060 | 416 | Exact |
 | `MechFollowPath` | 80114388 | 400 | Exact |
 | `GiveEnemyGrenadeWeapon` | 80111b90 | 232 | Unregistered |
 | `BSUtilPreLoadScriptCallback` | 800f8bf4 | 84 | Exact |
@@ -77,15 +77,13 @@ the class list. Normal startup registers `BSUtilPreLoadScriptCallback` for
 resource type 9. This callback copies the name into a 64-byte buffer and
 removes the last four characters before class lookup.
 
-## Comparison and remaining blocker
+## Ammunition and grenade handlers
 
 `AddPlayerAmmo` resolves the inventory object or compares the thrown weapon
 CRC. The latter path assumes a valid weapon pointer. For a previously
 unselectable weapon, notification enables the weapon and may display a
 prompt. With no current weapon the handler sets state 3, sends event 164
-and cycles forward. Six instruction bytes differ because the native compiler
-exchanges registers r27 and r28 for the stack pointer argument and amount.
-The original routine remains in the reconstructed image.
+and cycles forward. Without a weapon object it pops its arguments and returns early.
 
 `GiveEnemyGrenadeWeapon` produced matching instructions and literals in an
 isolated probe. Its local CRC and initialization guard occupy four bytes each

@@ -1,15 +1,29 @@
 // Adapted from kyleckroeger/moh-frontline-decomp (CC0). See docs/research/frontline-player.md.
-#ifdef DECOMP_COMPARE
 #include "CameraShake.h"
 #include "Shell.h"
 
 extern "C" float sqrtf(float);
 extern "C" double fabs(double);
 
-static inline CVector3 TransformDirection(const CMatrix &m, const CVector3 &d) {
-    return CVector3(d.x * m.row[0].x + d.y * m.row[1].x + d.z * m.row[2].x,
-                    d.x * m.row[0].y + d.y * m.row[1].y + d.z * m.row[2].y,
-                    d.x * m.row[0].z + d.y * m.row[1].z + d.z * m.row[2].z);
+// Vector helpers are descriptive; the component stores and the temporary follow the original.
+static inline void Subtract(CVector3 &out, const CVector3 &a, const CVector3 &b) {
+    out.x = a.x - b.x;
+    out.y = a.y - b.y;
+    out.z = a.z - b.z;
+}
+
+static inline void Scale(CVector3 &out, const CVector3 &v, float scale) {
+    out.x = v.x * scale;
+    out.y = v.y * scale;
+    out.z = v.z * scale;
+}
+
+static inline void TransformVector(CVector3 &out, const CMatrix &m, const CVector3 &v) {
+    CVector3 result;
+    result.x = v.x * m.row[0].x + v.y * m.row[1].x + v.z * m.row[2].x;
+    result.y = v.x * m.row[0].y + v.y * m.row[1].y + v.z * m.row[2].y;
+    result.z = v.x * m.row[0].z + v.y * m.row[1].z + v.z * m.row[2].z;
+    out = result;
 }
 
 void CPlayerObject::PeekLeftRight() {
@@ -32,12 +46,11 @@ void CPlayerObject::PeekLeftRight() {
 
     peekRight = localToWorld.GetRight();
     peekYaw = yaw;
-    CVector3 target(peekRight.x * peek, peekRight.y * peek, peekRight.z * peek);
+    CVector3 target;
+    Scale(target, peekRight, peek);
     target += peekBase;
     CVector3 direction;
-    CVector3 pos = localToWorld.GetPos();
-    direction.x = target.x - pos.x;
-    direction.y = target.y - pos.y;
+    Subtract(direction, target, localToWorld.GetPos());
     direction.z = 0.0f;
     float length = sqrtf(direction.LengthSquaredXY());
     if (!(length <= 0.1f))
@@ -50,8 +63,7 @@ void CPlayerObject::PeekLeftRight() {
         CMatrix::InitClass();
     inverse.FastInverse(localToWorld);
     CVector3 local;
-    local = TransformDirection(inverse, direction);
+    TransformVector(local, inverse, direction);
     acceleration.x = local.x;
     acceleration.y = local.y;
 }
-#endif

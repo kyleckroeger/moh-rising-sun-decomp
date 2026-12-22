@@ -31,21 +31,7 @@ void CAIFilterSoldierObject::SetOneTimeVars() {
         break;
     }
 
-    object->targeting.blindFireMode = script->nativeObject->GetInt("Accuracy");
-    switch (object->targeting.blindFireMode) {
-    case 0:
-        ai->accuracyNear = 3.0f * 0.017453294f;
-        ai->accuracyFar = 2.5f;
-        break;
-    case 1:
-        ai->accuracyNear = 2.0f * 0.017453294f;
-        ai->accuracyFar = 1.8f;
-        break;
-    case 2:
-        ai->accuracyNear = 0.017453294f;
-        ai->accuracyFar = 0.666f;
-        break;
-    }
+    ai->SetAccuracy(script->nativeObject->GetInt("Accuracy"));
     ai->team = script->nativeObject->GetInt("Team");
     ai->unknown599 = 4;
     ai->id = script->nativeObject->GetInt("ID");
@@ -53,17 +39,28 @@ void CAIFilterSoldierObject::SetOneTimeVars() {
     ((CAIObjectInterface *)ai)->UpdateFromGameObject((IMovingSceneNode *)doodad->GetSceneNode());
 }
 
-void CAIFilterSoldierObject::UpdateManualUpdateVars() {
-    CAISoldierDoodad *doodad = (CAISoldierDoodad *)gameObject;
-    CAITargeting &targeting = object->targeting;
-    CSoldierObject *soldier = doodad->soldier;
-    CWeapon *weapon = soldier->weapons[soldier->currentWeaponSlot];
+static inline CWeapon *GetWeapon(const CSoldierObject *soldier) {
+    return soldier->weapons[soldier->currentWeaponSlot];
+}
+
+static inline float GetBulletSpeed(CWeapon *weapon) {
     float speed = 1.0f;
     if (weapon)
         speed = weapon->GetBulletSpeed();
-    targeting.inverseBulletSpeed = 1.0f / speed;
-    weapon = doodad->soldier->GetCurrentWeapon();
-    targeting.weapon = !weapon ? -1 : weapon->weaponClass;
+    return speed;
+}
+
+static inline int GetWeaponClass(const CWeapon *weapon) {
+    if (!weapon)
+        return -1;
+    return weapon->GetClass();
+}
+
+void CAIFilterSoldierObject::UpdateManualUpdateVars() {
+    CAISoldierDoodad *doodad = (CAISoldierDoodad *)gameObject;
+    CAITargeting &targeting = object->targeting;
+    targeting.inverseBulletSpeed = 1.0f / GetBulletSpeed(GetWeapon(doodad->soldier));
+    targeting.weapon = GetWeaponClass(doodad->soldier->GetCurrentWeapon());
 }
 
 // Byte-verified context from AIFilterTank.cpp.
@@ -107,26 +104,12 @@ void CAIFilterTankObject::SetOneTimeVars() {
         break;
     }
 
-    ai->targeting.blindFireMode = script->nativeObject->GetInt("Accuracy");
-    switch (ai->targeting.blindFireMode) {
-    case 0:
-        ai->accuracyNear = 3.0f * 0.017453294f;
-        ai->accuracyFar = 2.5f;
-        break;
-    case 1:
-        ai->accuracyNear = 2.0f * 0.017453294f;
-        ai->accuracyFar = 1.8f;
-        break;
-    case 2:
-        ai->accuracyNear = 0.017453294f;
-        ai->accuracyFar = 0.666f;
-        break;
-    }
+    ai->SetAccuracy(script->nativeObject->GetInt("Accuracy"));
     ai->team = script->nativeObject->GetInt("Team");
     ai->unknown599 = 7;
     ai->id = script->nativeObject->GetInt("ID");
     ai->hitPoints = ai->maxHitPoints = script->nativeObject->GetInt("HitPoints");
-    ai->targeting.weapon = 21;
+    ai->GetTargeting().weapon = 21;
     ((CAIObjectInterface *)ai)->UpdateFromGameObject((IMovingSceneNode *)doodad->GetSceneNode());
 }
 #endif

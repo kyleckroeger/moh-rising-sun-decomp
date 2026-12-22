@@ -44,7 +44,12 @@ class CVector3 {
     }
     // Member name descriptive; the chained assignment gives the original store order.
     void Zero() { x = y = z = 0.0f; }
-    float LengthSquared() const { return x * x + y * y + z * z; }
+    float LengthSquared() const {
+        float sum = x * x;
+        sum += y * y;
+        sum += z * z;
+        return sum;
+    }
     float LengthSquaredXY() const { return x * x + y * y; }
 
     void Constrain(CVector3 &, float);
