@@ -22,6 +22,14 @@ The original's 9,883 function-symbol records are accounted for by 1,033 accepted
 records and 8,850 unfinished records. These are symbol counts, not a claim that
 there are 9,883 independent function bodies.
 
+The VM and DVD batch added source for the last fourteen previously
+unmeasured, sized function ranges. Thirteen joined the verified image.
+[VM vector restoration](research/library-restoration.md#exception-vectors-and-page-tables)
+is a measured partial. At that checkpoint, the 9,849 nonoverlapping sized
+ranges split into 9,395 exact matches and 454 partials. Four other regions
+still need boundary evidence. A draft for each sized range leaves both
+the partials and the unidentified bytes outside exact coverage.
+
 The [verified snapshot](../progress/GR8E69.snapshot.json) records the
 latest accepted units and remaining groups. Grey groups can shrink, split
 or disappear as source is accepted. For example, the hardware initializer
@@ -117,14 +125,25 @@ observations changes the executable denominator or awards source credit.
   alignment, pending independent evidence of their origin.
 - The two unsized skinning entries in the game executables move by
   `0x5320`. Comparing the 216-byte window at `0x801eb800` finds a
-  one-byte difference. The 684 bytes at `0x801eb9ec` are identical.
-  Both windows end in a return. Identical code across binaries still
-  needs source and complete output verification.
+  one-byte difference. The `lis` and `addi` pair at offset `+0x48` resolves
+  to `skin_constants` at `0x802d2e38` in the target and `0x802cb638` in the
+  other game executable. This change accounts for the differing byte. Both
+  tables start with the same FIFO address and two command words. The 684
+  bytes at `0x801eb9ec` are identical.
+  Both windows exactly fill gaps between sized functions. In both binaries
+  the direct branches into the first window are calls from the two
+  [skin lighting blocks](Rendering.md#single-draw-particle-and-skin-dispatch)
+  at offset `+0x30`. The only direct branch into the second window is the
+  call at `+0x58` in the first. A conditional branch inside the second
+  window skips the return at `+0x1bc` and reaches the alternate path at
+  `+0x1c0`. That path returns at `+0x2a8`. These are candidate boundaries.
+  A static branch scan cannot rule out indirect entries. The
+  [synthetic uploads](Rendering.md#skin-matrix-generation-evidence)
+  also exercise both paths inside the second window.
 - In each of the three executables the 18 entries in each register helper
   family advance by four bytes and shrink by four bytes per entry. The
-  addresses and sizes all give the same end within each family. Any future
-  verifier support must preserve those aliases and count each distinct
-  interval once.
+  addresses and sizes all give the same end within each family. The [verified GCC helpers](Libgcc.md#shared-eabi-register-routines)
+  preserve all 36 entries and count each 76-byte interval once.
 
 Run the checks locally with
 `python3 -m unittest discover -s tests -p test_executable_boundaries.py -v`.

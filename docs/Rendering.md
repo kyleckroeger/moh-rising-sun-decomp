@@ -368,6 +368,28 @@ arrays, whose two/three-element declarations agree with their 8/12-byte symbols.
 Their default PCode arrays and last-source arrays are likewise bounded by the
 original named objects. These external objects earn no source credit.
 
+### Skin matrix generation evidence
+
+The two [unsized matrix routines](CodeMap.md#boundaries-without-a-complete-function-inventory)
+still earn no source credit. [Isolated PowerPC checks](../tests/test_skin_matrix_windows.py)
+run the original entry on both `MOH3RDVD.ELF` and `MOH3RDC.ELF`. An independent
+scalar calculation predicts the resulting graphics FIFO bytes for one and
+three input records. The tests model only the paired-single loads, stores,
+multiplies and multiply-adds needed for these small finite examples.
+
+Each record advances by 16 bytes. The first three words are read as floats.
+The low byte of each also indexes a matrix with a 64-byte stride. A zero
+second weight selects the first matrix without scaling, even with a nonzero
+third weight in the fixture. Otherwise the code blends three matrices in
+order. Each index remains part of the float used for the blend.
+
+The next product uses the first three columns of the transform passed in
+the fourth argument. Each record emits 94 bytes. The position command
+writes three rows of four floats. The normal command writes the first
+three floats of each row. The byte following each command advances in
+steps of 12 or 9 respectively. These traces establish neither a complete
+on-disc type nor GPU behavior.
+
 ## Single-draw buffers
 
 The compiler marker for `singledraw.cpp` (file record 2668) starts at
