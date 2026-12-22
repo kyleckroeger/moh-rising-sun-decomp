@@ -1,5 +1,8 @@
 # Collision, weapon parameters and AI filters
 
+The later [scene and collision follow-up](scene-partials.md) matches the animated volume's line
+collision test.
+
 Codex assisted with the comparison against GR8E69 Disc 1 revision 0. The
 semantic reference was the [Frontline reconstruction by kyleckroeger and
 contributors](https://github.com/kyleckroeger/moh-frontline-decomp/tree/0c72cd69ec2edfdf286e1ebfe90cb466daaca801/src/game)
@@ -12,8 +15,8 @@ The relevant files under `src/game` are `cdbobject.cpp`, `animated_volume.cpp`,
 
 ## Verified scope
 
-The four exact functions cover 3,192 original code bytes. The six partial
-functions span 3,744 original bytes. Percentages below are objdiff
+The five exact functions cover 4,184 original code bytes. The five partial
+functions span 2,752 original bytes. Percentages below are objdiff
 similarities, with linking tracked separately under [Progress](../Progress.md).
 
 | Method | Address | Original bytes | Native bytes | Result |
@@ -26,7 +29,7 @@ similarities, with linking tracked separately under [Progress](../Progress.md).
 | `CAIFilterSoldierObject::SetOneTimeVars` | `800d8f90` | 592 | 592 | Unlinked match |
 | `CAIFilterSoldierObject::UpdateManualUpdateVars` | `800d91e0` | 132 | 132 | Unlinked match |
 | `CAIFilterTankObject::SetOneTimeVars` | `800d9350` | 632 | 632 | Unlinked match |
-| `CAnimatedVolume::TestCollision` with a line | `8013e570` | 992 | 992 | Partial, 91.29% |
+| `CAnimatedVolume::TestCollision` with a line | `8013e570` | 992 | 992 | Exact |
 | `CWeaponFactory::LoadWeaponParameters` | `8014f4bc` | 636 | 636 | Partial, 95.85% |
 
 ### Collision and movement
@@ -45,7 +48,7 @@ similarities, with linking tracked separately under [Progress](../Progress.md).
   feature but leaves the contact's subvolume word untouched. After the
   sphere passes, an empty result can dispatch `LineAlmostCollided` through
   the owner. Its table entry at +788 and `AsBullet` at +452 identify the
-  two receivers. Register allocation and hit selection still differ.
+  two receivers.
 - Player collisions use 0.642 as the main walkable slope threshold.
   The climbable test uses the raw normal, while the fallback slope test
   accounts for collision order. The highest world contact chooses the

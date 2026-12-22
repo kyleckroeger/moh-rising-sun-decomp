@@ -1,5 +1,10 @@
 # Frontline-derived collision batch
 
+The later [scene and collision follow-up](scene-partials.md) matches `BoxBoxTest`, `boxline_testaxis`, the box and plane
+test, the CDB box tests against spheres and triangles, and the triangle tests
+against boxes, capsules and lines.
+Measurements below are those of the original batch.
+
 The [Frontline v1.0 follow-up](frontline-batch.md#existing-comparisons) later
 matched and linked the 308-byte box–line test. A [second pass](frontline-retune.md)
 matched the 244-byte box constructor and improved the 388-byte triangle–sphere

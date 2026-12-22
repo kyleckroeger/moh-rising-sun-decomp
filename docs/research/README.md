@@ -52,6 +52,9 @@ Rising Sun reconstructions they helped prioritize.
 
 ## Applying the notes
 
+The [scene and collision follow-up](scene-partials.md) links 44 more functions,
+including constraint solving, collision tests and compartment drawing.
+
 The [game follow-up](game-partials.md) links 38 more player, AI, weapon, bullet,
 script and input functions.
 

@@ -1,0 +1,45 @@
+{
+  "id": "scene_StaticObjectAnimUpdate",
+  "source": "src/scene/StaticObjectAnimUpdate.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800a63d8",
+      "size": 452
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029eb98",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "AnimUpdate__13CStaticObjectf",
+      "address": "0x800a63d8",
+      "size": 452,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "TriggerScriptEvent__13CStaticObjectUsPvb": "0x800aa98c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "static_obj.cpp",
+  "original_file_index": 833
+}

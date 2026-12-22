@@ -1,0 +1,52 @@
+{
+  "id": "animated_volume_line",
+  "source": "src/geometry/animated_volume_line.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8013e570",
+      "size": 992
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a81f4",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "TestCollision__C15CAnimatedVolumeRC6CLine3R10CCollisionb",
+      "address": "0x8013e570",
+      "size": 992,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__10CCollisionRC10CCollision": "0x80133c24",
+    "TestCollision__C10CVolSphereRC6CLine3R10CCollisionb": "0x801371a8",
+    "_._10CCollision": "0x80133d10",
+    "__10CCollision": "0x80133bd4",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "TransformSubVols__15CAnimatedVolumePC7CMatrixUiRC7CMatrix": "0x8013e348",
+    "AddContact__10CCollisionRC12SClsnContact": "0x80133f5c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "animated_volume.cpp",
+  "original_file_index": 1325
+}

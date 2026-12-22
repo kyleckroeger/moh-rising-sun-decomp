@@ -1,5 +1,4 @@
-// AI-assisted partial GR8E69 reconstruction. See docs/Rendering.md.
-#ifdef DECOMP_COMPARE
+// AI-assisted GR8E69 reconstruction. See docs/Rendering.md.
 #include "DecalStorage.h"
 #include "DrawContext.h"
 
@@ -7,16 +6,23 @@ using namespace EAGL;
 using namespace EAGLInternal;
 
 // GameCube write-gather pipe. See the particle and sprite drawing units.
-volatile float decalFifo __attribute__((address(0xcc008000)));
+union DecalPort {
+    unsigned char byte;
+    float real;
+};
+volatile DecalPort decalFifo __attribute__((address(0xcc008000)));
 static inline void Position(float x, float y, float z) {
-    decalFifo = x;
-    decalFifo = y;
-    decalFifo = z;
+    decalFifo.real = x;
+    decalFifo.real = y;
+    decalFifo.real = z;
+}
+static inline void TexCoord(float u, float t) {
+    decalFifo.real = u;
+    decalFifo.real = t;
 }
 static inline void Point(const COORD3 &v, float u, float t) {
     Position(v.x, v.y, v.z);
-    decalFifo = u;
-    decalFifo = t;
+    TexCoord(u, t);
 }
 void CDecalManager::ExecuteDraw(CDrawContext &, void **parameters) {
     CDecalManager *manager = (CDecalManager *)parameters[0];
@@ -75,9 +81,8 @@ void CDecalManager::ExecuteDraw(CDrawContext &, void **parameters) {
         set->texture->Use();
         TevStage::SetHardware();
         GXBegin(GX_QUADS, GX_VTXFMT0, set->decals.size() * 4);
-        _STL::list<Decal>::iterator it;
-        for (it = set->decals.begin(); it != set->decals.end(); ++it) {
-            Decal &decal = *it;
+        for (_STL::list<Decal>::const_iterator it = set->decals.begin(); it != set->decals.end(); ++it) {
+            const Decal &decal = *it;
             Point(decal.vertices[0], 0.0f, 0.0f);
             Point(decal.vertices[2], 1.0f, 0.0f);
             Point(decal.vertices[3], 1.0f, 1.0f);
@@ -85,5 +90,3 @@ void CDecalManager::ExecuteDraw(CDrawContext &, void **parameters) {
         }
     }
 }
-
-#endif

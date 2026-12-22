@@ -1,5 +1,4 @@
-// AI-assisted partial reconstruction from GR8E69. See docs/SceneObjects.md.
-#if defined(DECOMP_COMPARE)
+// AI-assisted reconstruction from GR8E69. See docs/SceneObjects.md.
 #include "SceneObjects.h"
 #include "AITargeting.h"
 
@@ -21,14 +20,12 @@ void CSoldierObject::GetAimTarget(CVector3 &out) const {
     }
     ((CAIObject *)aiObject)->targeting.GetAdjustedAimTargetPosition(out);
     CVector3 offset(-0.15f, 0.0f, -0.15f);
-    const CMatrix &m = ((const CAnimObject *)this)->transform;
-    RotateVector(offset, m);
+    RotateVector(offset, ((const CAnimObject *)this)->transform);
     CVector3 delta(out);
-    delta -= m.GetPos();
+    delta -= ((const CAnimObject *)this)->transform.GetPos();
     float distance = sqrtf(delta.LengthSquared());
     if (!(distance >= 2.0f))
         distance = 2.0f;
     offset *= 2.0f / distance;
     out += offset;
 }
-#endif

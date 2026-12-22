@@ -267,11 +267,11 @@ descriptive. These observations apply to the paths in these functions.
 - `BindHeadMesh` assigns a by-value resource pointer at `+0xf78`. Its local
   view confines the inferred owning member and its destructor to that unit.
 
-Two comparisons retain original code in the verified image.
+`GetAimTarget` matches all 544 bytes. One comparison retains original code
+in the verified image.
 
 | Method | Target bytes | Objdiff | Differing bytes | Remaining differences |
 | --- | ---: | ---: | ---: | --- |
-| `GetAimTarget` | 544 | 93.375000% | 75 | Scheduling and registers in the rotated offset |
 | `SetCurrentWeapon` | 444 | 92.432434% | 79 | Slot lookup, early return and hand selection |
 
 Multiplayer aiming copies the last seen position. Single-player aiming

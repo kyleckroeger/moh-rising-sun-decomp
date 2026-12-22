@@ -5,6 +5,11 @@ class CActiveLightIndices {
   public:
     int index[4];
     void SetLightIndex(int, int);
-    void Clear() { index[0] = index[1] = index[2] = index[3] = -1; }
+    void Clear() {
+        index[0] = -1;
+        index[1] = -1;
+        index[2] = -1;
+        index[3] = -1;
+    }
 };
 #endif

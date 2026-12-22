@@ -75,7 +75,7 @@ static void CompBlock003Moh3_Cpt_Texture1Envmap(PCodeData& data, StaticData& sta
     PointLight *lights = (PointLight *)data.parameters[3].value;
     int *indices = (int *)data.parameters[13].value;
     Transform lightView = *(Transform *)data.parameters[2].value;
-    SetPointLights(lights, indices, lightView);
+    EAGL_SET_POINT_LIGHTS(lights, indices, lightView)
 #else
     if (state.vertexColours) {
         GXSetChanCtrl(GX_COLOR0A0, 0, GX_SRC_VTX, GX_SRC_VTX, 0, GX_DF_CLAMP, GX_AF_NONE);

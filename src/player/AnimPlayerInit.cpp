@@ -39,8 +39,8 @@ void CAnimatedPlayer::Init() {
     volume->SetRadius(1.2f);
     SetCenter(*volume, CVector3(0.0f, 0.0f, 0.9f));
     volume->unknown_30 = anim;
-    anim->localVolumeType0 = volume;
     anim->animatedVolume = volume;
+    anim->localVolumeType0 = volume;
     anim->worldVolumeType0 = new CAnimatedVolume;
     CVolSphere &lowerSphere = *(CVolSphere *)soldier->localVolumeType1;
     CVolSphere &upperSphere = *(CVolSphere *)soldier->localVolumeType2;
@@ -76,10 +76,10 @@ void CAnimatedPlayer::Init() {
         matrix.SetPos(origin);
     }
     soldier->emitterActive = 0;
-    soldier->helmetDamageScale = 0.75f;
-    soldier->helmetChance = 40;
     soldier->voiceHandle = -1;
+    soldier->helmetDamageScale = 0.75f;
     soldier->field_1054 = 1;
+    soldier->helmetChance = 40;
     CCharacterShadow *shadow = (CCharacterShadow *)soldier->shadowStorage;
     shadow->SetShadowCaster(anim);
     shadow->scale = 1.0f;
@@ -92,8 +92,8 @@ void CAnimatedPlayer::Init() {
     soldier->mmgFired = 0;
     soldier->mountedGun = 0;
     soldier->otherWeapon = 0;
-    soldier->hitCount = 0;
     soldier->hitTimer = 0.0f;
+    soldier->hitCount = 0;
     soldier->field_1110.Zero();
     const Skeleton *skeleton = ((WeaponAnimOwner *)((char *)this + 0x38))->GetSkeleton();
     soldier->fireJoint = skeleton->FindJoint("JO_gun");

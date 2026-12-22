@@ -2,7 +2,6 @@
 #include "profile.h"
 #include "AnimationPool.h"
 
-#if defined(DECOMP_COMPARE)
 void *AllocateAnimationBlock(AnimationPool *pool, unsigned int size) {
     size += sizeof(AnimationBlock) + sizeof(AnimationBlock *);
     unsigned int remainder = size & 15;
@@ -13,9 +12,13 @@ void *AllocateAnimationBlock(AnimationPool *pool, unsigned int size) {
             continue;
         unsigned int spare = p->Size() - size;
         if (spare >= 32) {
-            AnimationBlock *block = (AnimationBlock *)((char *)p + spare);
-            block->flagsAndSize = size | AnimationBlock::Allocated;
-            *(AnimationBlock **)((char *)block + size - 4) = block;
+            char *cursor = (char *)p + spare;
+            AnimationBlock *block = (AnimationBlock *)cursor;
+            block->SetSize(size);
+            block->flagsAndSize |= AnimationBlock::Allocated;
+            // Step to the end of the new block; the footer before it points back to the header.
+            cursor += size;
+            ((AnimationBlock **)cursor)[-1] = block;
             p->SetSize(p->Size() - size);
             *(AnimationBlock **)((char *)block - 4) = p;
             return block + 1;
@@ -31,4 +34,3 @@ void *AllocateAnimationBlock(AnimationPool *pool, unsigned int size) {
     }
     return 0;
 }
-#endif

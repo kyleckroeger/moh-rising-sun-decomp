@@ -45,6 +45,9 @@ public:
         needsDearchive = 0;
         freeFunction = 0;
     }
+    // Inferred from the copy in CWorldObject::StartLoadingCompartment, which clears the archive pointer.
+    CRtcFile(const CRtcFile &other)
+        : archive(0), dearchived(other.dearchived), needsDearchive(other.needsDearchive), freeFunction(other.freeFunction) {}
     ~CRtcFile();
     void SetArchiveBuffer(char *buffer, void (*freeFunction)(void *));
     void DeallocateArchiveBuffer();

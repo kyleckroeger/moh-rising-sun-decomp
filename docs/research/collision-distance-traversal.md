@@ -1,5 +1,10 @@
 # Collision distances and database traversal
 
+The later [scene and collision follow-up](scene-partials.md) matches the triangle nearest point, both box queries,
+sphere visibility and the four volume traversals. The line distance, capsule
+visibility and line query remain comparisons with higher scores.
+Measurements below are those of the original batch.
+
 This follow-up reconstructs eleven complete GR8E69 functions spanning **14,920
 target code bytes**: two shared distance helpers, two box queries, two visibility
 functions, and five collision-database traversal/query functions. All eleven are

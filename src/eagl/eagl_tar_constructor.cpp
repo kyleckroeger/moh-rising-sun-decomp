@@ -1,5 +1,4 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/eagl-frame-setup.md.
-#ifdef DECOMP_COMPARE
 #include "TARExtension.h"
 #include <stdio.h>
 
@@ -18,15 +17,19 @@ struct StoredTAR {
 };
 typedef char StoredTarSize[sizeof(StoredTAR) == sizeof(TAR) ? 1 : -1];
 
-static inline const SHAPE *FindShape(DynamicLoader *loader, const char *name) {
+// Inferred helpers. The shape comes back through a reference, as the original keeps it
+// in the caller's variable from the search on.
+static inline void *GetAddress(DynamicLoader *loader, const char *name) {
+    void *address = 0;
+    loader->GetAddr(DynamicLoader::ShapeType, name, address);
+    return address;
+}
+
+static inline void FindShape(const SHAPE *&shape, DynamicLoader *loader, const char *name) {
     bool found;
-    const SHAPE *shape = (const SHAPE *)DynamicLoader::gSymbolPool.Search(name, found);
-    if (!found) {
-        void *address = 0;
-        loader->GetAddr(DynamicLoader::ShapeType, name, address);
-        shape = (const SHAPE *)address;
-    }
-    return shape;
+    shape = (const SHAPE *)DynamicLoader::gSymbolPool.Search(name, found);
+    if (!found)
+        shape = (const SHAPE *)GetAddress(loader, name);
 }
 
 static inline void SetWrap(TAR *tar, const StoredTAR &info) {
@@ -45,19 +48,23 @@ void TARConstructor(void *data, DynamicLoader *loader, const char *) {
     StoredTAR saved = *source;
     char name[24], clutName[24];
     sprintf(name, "shape_%.4s", source->code);
-    const SHAPE *shape = FindShape(loader, name);
+    const SHAPE *shape;
+    FindShape(shape, loader, name);
     TAR *tar;
-    if (shape)
-        tar = new (data) TAR(shape);
-    else {
+    if (shape) {
+        tar = (TAR *)source;
+        new (tar) TAR(shape);
+    } else {
         PrintMessage(11, "Shape %4.4s not found. Using dummy texture!\n", saved.code);
-        tar = new (data) TAR(GetFailedShape());
+        tar = (TAR *)source;
+        new (tar) TAR(GetFailedShape());
     }
     SetWrap(tar, saved);
 
     if (saved.hasClut) {
         sprintf(clutName, "shape_%.4s", saved.clutCode);
-        const SHAPE *palette = FindShape(loader, clutName);
+        const SHAPE *palette;
+        FindShape(palette, loader, clutName);
         if (palette) {
             unsigned char format = ShapeHeader(palette).format;
             if (format < '0' || format > '2')
@@ -68,4 +75,3 @@ void TARConstructor(void *data, DynamicLoader *loader, const char *) {
     }
 }
 } // namespace EAGLInternal
-#endif

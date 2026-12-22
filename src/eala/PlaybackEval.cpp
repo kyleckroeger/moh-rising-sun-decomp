@@ -4,7 +4,6 @@
 #include "PlaybackMath.h"
 #include "EAGLAnim/Skeleton.h"
 
-#if defined(DECOMP_COMPARE)
 namespace EALA {
 namespace Character {
 static inline void Difference(COORD3 &out, const COORD3 &a, const COORD3 &b) {
@@ -88,4 +87,3 @@ void Playback::EvalPose(float step, float *pose) {
 
 } // namespace Character
 } // namespace EALA
-#endif

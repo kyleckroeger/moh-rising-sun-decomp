@@ -3,23 +3,23 @@
 // docs/research/collision-distance-traversal.md.
 
 #include "CLine3.h"
-#include "CollisionMath.h"
+#include "CollisionVector.h"
 
 #ifdef DECOMP_COMPARE
+// One inline level further out than VisibilityDot: the sum stays in the result's register.
+static inline float Dot(const CVector3 &a, const CVector3 &b) { return VisibilityDot(a, b); }
 bool CLine3::GetSquaredDistanceBetweenSegments(const CLine3 &other, float &fS,
                                                float &fT,
                                                float *pfSqrDist) const {
   CVector3 kDiff;
-  kDiff.x = start.x - other.start.x;
-  kDiff.y = start.y - other.start.y;
-  kDiff.z = start.z - other.start.z;
+  CollisionSub(kDiff, start, other.start);
   float fA00 = CachedLengthSquared();
-  float fA01 = -CollisionDot(direction, other.direction);
+  float fA01 = -VisibilityDot(direction, other.direction);
   float fA11 = other.CachedLengthSquared();
-  float fB0 = CollisionDot(direction, kDiff);
-  float fB1 = -CollisionDot(other.direction, kDiff);
-  float fC = CollisionDot(kDiff, kDiff);
-  float fDet = fabs(fA00 * fA11 - fA01 * fA01);
+  float fB0 = Dot(direction, kDiff);
+  float fB1 = -Dot(other.direction, kDiff);
+  float fC = Dot(kDiff, kDiff);
+  float fDet = (float)fabs(fA00 * fA11 - fA01 * fA01);
   float fSqrDist;
   bool parallel;
   float fTmp;
@@ -240,7 +240,7 @@ bool CLine3::GetSquaredDistanceBetweenSegments(const CLine3 &other, float &fS,
     }
   }
   if (pfSqrDist)
-    *pfSqrDist = fabs(fSqrDist);
+    *pfSqrDist = (float)fabs(fSqrDist);
   return parallel;
 }
 

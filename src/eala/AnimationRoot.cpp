@@ -2,7 +2,6 @@
 #include "profile.h"
 #include "CharacterTasks.h"
 #include "EAGLAnim/Skeleton.h"
-#if defined(DECOMP_COMPARE)
 namespace EALA {
 namespace Character {
 
@@ -17,4 +16,3 @@ void Animation::GetRootTransform(float *pose, Skeleton *skeleton, float time, CO
 
 } // namespace Character
 } // namespace EALA
-#endif

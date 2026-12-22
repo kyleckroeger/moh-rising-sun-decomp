@@ -28,8 +28,9 @@ class Resource {
                 ++reinterpret_cast<Resource *>(value)->field_00;
         }
         Pointer(const Pointer &other) : value(other.value) {
-            if (value)
-                ++reinterpret_cast<Resource *>(value)->field_00;
+            if (!value)
+                return;
+            ++reinterpret_cast<Resource *>(value)->field_00;
         }
         template <class U> Pointer(const Pointer<U> &other) : value(other) {
             if (value)

@@ -36,7 +36,7 @@ UNITS = (
     "capsule_visibility",
 )
 TARGETS = {
-    n: json.loads((ROOT / "config/GR8E69/comparisons" / (n + ".json")).read_text())[
+    n: json.loads(ppc.unit_manifest(n).read_text())[
         "functions"
     ][0]
     for n in UNITS

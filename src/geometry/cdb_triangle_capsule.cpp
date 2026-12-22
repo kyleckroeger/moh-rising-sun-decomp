@@ -3,14 +3,26 @@
 
 #include "CDBGeom.h"
 #include "Capsule.h"
-#include "CollisionMath.h"
+#include "CollisionVector.h"
 
-#ifdef DECOMP_COMPARE
+// A dot product one inline level further out: the five coefficients keep their running sums in the variable itself.
+static inline float Dot(const CVector3 &a, const CVector3 &b) { return VisibilityDot(a, b); }
+// The difference through Set: all three components are computed before any is stored.
+static inline void SetDifference(CVector3 &r, const CVector3 &a, const CVector3 &b) {
+    r.Set(a.x - b.x, a.y - b.y, a.z - b.z);
+}
+// r = a + v * k.
+static inline void AddScaled(CVector3 &r, const CVector3 &a, const CVector3 &v, float k) {
+    r.x = a.x + v.x * k;
+    r.y = a.y + v.y * k;
+    r.z = a.z + v.z * k;
+}
 static inline void SetStartDirection(CLine3 &line, const CVector3 &start, const CVector3 &direction) {
     line.start = start;
     line.direction = direction;
     CollisionSum(line.end, start, direction);
-    line.lengthValid = line.lengthSquaredValid = 0;
+    line.lengthValid = 0;
+    line.lengthSquaredValid = 0;
 }
 #define EDGE0(rparam, sparam, dist)                                                                          \
     SetStartDirection(seg, this->a, e0);                                                                     \
@@ -24,9 +36,9 @@ static inline void SetStartDirection(CLine3 &line, const CVector3 &start, const 
 #define POINT(p)                                                                                             \
     pt = GetNearestPoint(p, &fS0, &fT0);                                                                     \
     CollisionSub(delta, p, pt);                                                                              \
-    fSqrDist0 = delta.LengthSquared()
+    fSqrDist0 = VisibilityDot(delta, delta)
 #define TAKE()                                                                                               \
-    if (fSqrDist0 < fSqrDist) {                                                                              \
+    if (!(fSqrDist0 >= fSqrDist)) {                                                                           \
         fSqrDist = fSqrDist0;                                                                                \
         fR = fR0;                                                                                            \
         fS = fS0;                                                                                            \
@@ -44,40 +56,33 @@ EClsnState CCDBTriangle::TestCollision(const CVolCapsule &capsule, CCollision &c
     float fS0;
     float fT0;
     CLine3 seg;
-    SClsnContact contact;
     CVector3 pt;
     CVector3 delta;
     const CLine3 &line = capsule.line;
-    CVector3 start = line.GetStart();
-    CVector3 end = line.GetEnd();
-    CVector3 dir = line.direction;
+    const CVector3 &lineStart = line.start, &lineEnd = line.end, &lineDirection = line.direction;
+    CVector3 start(lineStart), end(lineEnd), dir(lineDirection);
     CVector3 diff;
-    CVector3 e0;
-    CVector3 e1;
-    CVector3 e2;
-    CVector3 normal;
-    CollisionSub(diff, a, start);
+    SetDifference(diff, a, start);
+    CVector3 e0, e1, e2;
     CollisionSub(e0, b, a);
     CollisionSub(e1, c, a);
     CollisionSub(e2, c, b);
-    CollisionCross(normal, e0, e1);
-    float n2 = normal.LengthSquared();
-    // Preserve the separately rounded direction products in the distance solver.
-    float directionSquares[3] = {dir.x * dir.x, dir.y * dir.y, dir.z * dir.z};
-    float d2 = (directionSquares[0] + directionSquares[1]) + directionSquares[2];
-    float nd = CollisionDot(normal, dir);
+    CVector3 normal;
+    CrossProduct(normal, e0, e1);
+    float n2 = normal.LengthSquared(), d2 = VisibilityDot(dir, dir);
+    float nd = VisibilityDot(normal, dir);
     if (!(nd * nd <= (n2 * d2) * 3.0461696951533668e-6f)) {
         CVector3 a;
-        CollisionProjections(a, dir, e0, e1, dir);
-        float fA00 = d2;
+        DotDotDot(a, dir, e0, e1, dir);
+        float fA00 = a.x;
         float fA01 = -a.y;
         float fA02 = -a.z;
-        float fA11 = e0.LengthSquared();
-        float fA12 = CollisionDot(e0, e1);
-        float fA22 = e1.LengthSquared();
-        float fB0 = -CollisionDot(diff, dir);
-        float fB1 = CollisionDot(diff, e0);
-        float fB2 = CollisionDot(diff, e1);
+        float fA11 = Dot(e0, e0);
+        float fA12 = Dot(e0, e1);
+        float fA22 = Dot(e1, e1);
+        float fB0 = -VisibilityDot(diff, dir);
+        float fB1 = Dot(diff, e0);
+        float fB2 = Dot(diff, e1);
         float fCof00 = fA11 * fA22 - fA12 * fA12;
         float fCof01 = fA12 * fA02 - fA01 * fA22;
         float fCof02 = fA01 * fA12 - fA11 * fA02;
@@ -91,10 +96,10 @@ EClsnState CCDBTriangle::TestCollision(const CVolCapsule &capsule, CCollision &c
         fR = fCof00 * fRhs0 + fCof01 * fRhs1 + fCof02 * fRhs2;
         fS = fCof01 * fRhs0 + fCof11 * fRhs1 + fCof12 * fRhs2;
         fT = fCof02 * fRhs0 + fCof12 * fRhs1 + fCof22 * fRhs2;
-        if (fR < 0.0f) {
-            if (fS + fT <= 1.0f) {
-                if (fS < 0.0f) {
-                    if (fT < 0.0f) {
+        if (!(fR >= 0.0f)) {
+            if (!(fS + fT > 1.0f)) {
+                if (!(fS >= 0.0f)) {
+                    if (!(fT >= 0.0f)) {
                         EDGE1(fR, fT, fSqrDist);
                         fS = 0.0f;
                         EDGE0(fR0, fS0, fSqrDist0);
@@ -110,7 +115,7 @@ EClsnState CCDBTriangle::TestCollision(const CVolCapsule &capsule, CCollision &c
                         fR0 = 0.0f;
                         TAKE();
                     }
-                } else if (fT < 0.0f) {
+                } else if (!(fT >= 0.0f)) {
                     EDGE0(fR, fS, fSqrDist);
                     fT = 0.0f;
                     POINT(start);
@@ -119,11 +124,11 @@ EClsnState CCDBTriangle::TestCollision(const CVolCapsule &capsule, CCollision &c
                 } else {
                     pt = GetNearestPoint(start, &fS, &fT);
                     CollisionSub(delta, start, pt);
-                    fSqrDist = delta.LengthSquared();
+                    fSqrDist = VisibilityDot(delta, delta);
                     fR = 0.0f;
                 }
             } else {
-                if (fS < 0.0f) {
+                if (!(fS >= 0.0f)) {
                     EDGE1(fR, fT, fSqrDist);
                     fS = 0.0f;
                     EDGE2(fR0, fT0, fSqrDist0);
@@ -131,10 +136,10 @@ EClsnState CCDBTriangle::TestCollision(const CVolCapsule &capsule, CCollision &c
                     TAKE();
                     pt = GetNearestPoint(start, &fS0, &fT0);
                     CollisionSub(diff, start, pt);
-                    fSqrDist0 = diff.LengthSquared();
+                    fSqrDist0 = VisibilityDot(diff, diff);
                     fR0 = 0.0f;
                     TAKE();
-                } else if (fT < 0.0f) {
+                } else if (!(fT >= 0.0f)) {
                     EDGE0(fR, fS, fSqrDist);
                     fT = 0.0f;
                     EDGE2(fR0, fT0, fSqrDist0);
@@ -151,10 +156,10 @@ EClsnState CCDBTriangle::TestCollision(const CVolCapsule &capsule, CCollision &c
                     TAKE();
                 }
             }
-        } else if (fR <= 1.0f) {
-            if (fS + fT <= 1.0f) {
-                if (fS < 0.0f) {
-                    if (fT < 0.0f) {
+        } else if (!(fR > 1.0f)) {
+            if (!(fS + fT > 1.0f)) {
+                if (!(fS >= 0.0f)) {
+                    if (!(fT >= 0.0f)) {
                         EDGE1(fR, fT, fSqrDist);
                         fS = 0.0f;
                         EDGE0(fR0, fS0, fSqrDist0);
@@ -164,7 +169,7 @@ EClsnState CCDBTriangle::TestCollision(const CVolCapsule &capsule, CCollision &c
                         EDGE1(fR, fT, fSqrDist);
                         fS = 0.0f;
                     }
-                } else if (fT < 0.0f) {
+                } else if (!(fT >= 0.0f)) {
                     EDGE0(fR, fS, fSqrDist);
                     fT = 0.0f;
                 } else {
@@ -173,13 +178,13 @@ EClsnState CCDBTriangle::TestCollision(const CVolCapsule &capsule, CCollision &c
                                fT * (fA02 * fR + fA12 * fS + fA22 * fT + 2.0f * fB2) + diff.LengthSquared();
                 }
             } else {
-                if (fS < 0.0f) {
+                if (!(fS >= 0.0f)) {
                     EDGE1(fR, fT, fSqrDist);
                     fS = 0.0f;
                     EDGE2(fR0, fT0, fSqrDist0);
                     fS0 = 1.0f - fT0;
                     TAKE();
-                } else if (fT < 0.0f) {
+                } else if (!(fT >= 0.0f)) {
                     EDGE0(fR, fS, fSqrDist);
                     fT = 0.0f;
                     EDGE2(fR0, fT0, fSqrDist0);
@@ -191,9 +196,9 @@ EClsnState CCDBTriangle::TestCollision(const CVolCapsule &capsule, CCollision &c
                 }
             }
         } else {
-            if (fS + fT <= 1.0f) {
-                if (fS < 0.0f) {
-                    if (fT < 0.0f) {
+            if (!(fS + fT > 1.0f)) {
+                if (!(fS >= 0.0f)) {
+                    if (!(fT >= 0.0f)) {
                         EDGE1(fR, fT, fSqrDist);
                         fS = 0.0f;
                         EDGE0(fR0, fS0, fSqrDist0);
@@ -209,7 +214,7 @@ EClsnState CCDBTriangle::TestCollision(const CVolCapsule &capsule, CCollision &c
                         fR0 = 1.0f;
                         TAKE();
                     }
-                } else if (fT < 0.0f) {
+                } else if (!(fT >= 0.0f)) {
                     EDGE0(fR, fS, fSqrDist);
                     fT = 0.0f;
                     POINT(end);
@@ -218,11 +223,11 @@ EClsnState CCDBTriangle::TestCollision(const CVolCapsule &capsule, CCollision &c
                 } else {
                     pt = GetNearestPoint(end, &fS, &fT);
                     CollisionSub(delta, end, pt);
-                    fSqrDist = delta.LengthSquared();
+                    fSqrDist = VisibilityDot(delta, delta);
                     fR = 1.0f;
                 }
             } else {
-                if (fS < 0.0f) {
+                if (!(fS >= 0.0f)) {
                     EDGE1(fR, fT, fSqrDist);
                     fS = 0.0f;
                     EDGE2(fR0, fT0, fSqrDist0);
@@ -231,7 +236,7 @@ EClsnState CCDBTriangle::TestCollision(const CVolCapsule &capsule, CCollision &c
                     POINT(end);
                     fR0 = 1.0f;
                     TAKE();
-                } else if (fT < 0.0f) {
+                } else if (!(fT >= 0.0f)) {
                     EDGE0(fR, fS, fSqrDist);
                     fT = 0.0f;
                     EDGE2(fR0, fT0, fSqrDist0);
@@ -270,19 +275,16 @@ EClsnState CCDBTriangle::TestCollision(const CVolCapsule &capsule, CCollision &c
     float radius = capsule.GetRadius();
     int code = CollisionClassify(fSqrDist - radius * radius);
     if (flag) {
-        if (code > collision.result)
-            collision.result = code;
+        collision.RaiseResult(code);
         if (code == 2) {
-            CVector3 point;
-            point.x = (e0.x * fS + a.x) + e1.x * fT;
-            point.y = (e0.y * fS + a.y) + e1.y * fT;
-            point.z = (e0.z * fS + a.z) + e1.z * fT;
-            CVector3 rv;
-            CollisionScale(rv, dir, fR);
-            diff.x = start.x + rv.x - point.x;
-            diff.y = start.y + rv.y - point.y;
-            diff.z = start.z + rv.z - point.z;
+            CVector3 point, onLine, offset;
+            AddScaled(point, a, e0, fS);
+            AddScaled(point, point, e1, fT);
+            CollisionScale(offset, dir, fR);
+            CollisionSum(onLine, start, offset);
+            CollisionSub(diff, onLine, point);
             CollisionNormalize(diff);
+            SClsnContact contact;
             float radius = capsule.GetRadius();
             contact.separation = sqrtf(fSqrDist) - radius;
             contact.position = point;
@@ -293,5 +295,3 @@ EClsnState CCDBTriangle::TestCollision(const CVolCapsule &capsule, CCollision &c
     }
     return (EClsnState)code;
 }
-
-#endif

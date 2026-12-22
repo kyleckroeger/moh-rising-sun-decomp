@@ -125,11 +125,26 @@ static inline MeshImage *ReadMesh(Serialize::In &stream) {
     return image;
 }
 
+static inline void FindVariable(EAGL::Model::VariableTable *table, const char *name, void *&value) {
+    EAGL::Model::VariableTable::Iterator it = table->find_first(name);
+    EAGL::Model::VariableTable::Iterator end = table->end();
+    if (it.variable != end.variable) {
+        EAGL::Model::Variable *variable = it.variable;
+        void *data;
+        bool found;
+        if (variable->IsModifiable()) {
+            data = variable->data;
+            found = true;
+        } else {
+            data = 0;
+            found = false;
+        }
+        if (found)
+            value = data;
+    }
+}
 static inline void FindMatrix(EAGL::Model *model, const char *name, void *&matrix) {
-    EAGL::Model::VariableTable &table = model->variableTable;
-    EAGL::Model::VariableTable::Iterator it = table.find_first(name);
-    if (it != table.end() && it.variable->IsModifiable())
-        matrix = it.variable->data;
+    FindVariable(&model->variableTable, name, matrix);
 }
 
 void CStaticMesh::Init() {
@@ -159,11 +174,12 @@ void CStaticMesh::Init() {
             EAGL::DynamicLoader::UnRegisterVar(key);
     }
     for (int i = 0; i < 2; ++i) {
-        (i ? unknown14 : unknown10) = -1; // Invalidate the cached drawing mode for each part.
+        drawModes[i] = -1; // Invalidate the cached drawing mode for each part.
         if (Image(mesh)->blocks[i].data) {
             void *relocations = TLT_GetRelocationTable(Image(mesh)->relocation[i]);
+            MeshImage::Block &block = Image(mesh)->blocks[i];
             Image(mesh)->loaders[i] = EALA::EAGLLoader::LoadFromMemory(
-                Image(mesh)->blocks[i].data, Image(mesh)->blocks[i].size, relocations,
+                block.data, block.size, relocations,
                 (const char *)m_pSingleFrameTextures);
             EAGL::DynamicLoader::Symbol symbol;
             int iterator = 0;
@@ -179,7 +195,8 @@ void CStaticMesh::Init() {
         for (AnimShape *shape = Shapes(animShapes)->begin();
              shape != Shapes(animShapes)->end(); ++shape) {
             for (int part = 0; part < 2; ++part) {
-                EAGL::Model *model = Image(mesh)->models[part];
+                EAGL::Model **models = Image(mesh)->models;
+                EAGL::Model *model = models[part];
                 if (model) {
                     EAGL::Model::TARList list = model->GetTARList(shape->name);
                     for (int i = 0; i < list.count; ++i)

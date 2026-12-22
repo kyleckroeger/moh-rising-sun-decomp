@@ -41,6 +41,7 @@ class SkeletonData : public Resource {
     AttachMap attachMap;        // +48
     JointMap jointMap;          // +64
     _STL::vector<int> excluded; // +80
+    EAGLAnim::Skeleton *GetAnimSkeleton() const { return skeleton; } // Inferred accessor.
     int GetBoneCount() const;
     int FindAttachPoint(const char *) const;
     void GatherAttachPoints();
@@ -87,7 +88,7 @@ class Skeleton {
     Partition wholeBody;                  // +4
     EAGL::Transform *matrices;            // +52
     unsigned int boneCount;               // +56
-    EAGLAnim::Skeleton *GetAnimSkeleton() const { return data.IsValid() ? data->skeleton : 0; }
+    EAGLAnim::Skeleton *GetAnimSkeleton() const { return data.IsValid() ? data->GetAnimSkeleton() : 0; }
     bool HasData() const { return data.IsValid(); }
     int FindJoint(const char *) const;
     int FindJoint(unsigned int) const;

@@ -1,5 +1,9 @@
 # Script schedules, player updates and game helpers
 
+The later [scene and collision follow-up](scene-partials.md) matches `GetWorldLinearVelocity` and
+`CCompartment::GetLocalBoundingVolume`.
+Measurements below are those of the original batch.
+
 These AI-assisted reconstructions use the [Frontline game sources](https://github.com/kyleckroeger/moh-frontline-decomp/tree/0c72cd69ec2edfdf286e1ebfe90cb466daaca801/src/game)
 by kyleckroeger and contributors at revision `0c72cd69ec2edfdf286e1ebfe90cb466daaca801`.
 See [licensing](../Licensing.md). Thanks to the contributors for sharing

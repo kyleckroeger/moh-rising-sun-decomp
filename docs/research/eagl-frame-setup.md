@@ -1,5 +1,8 @@
 # EAGL frame setup, profiling and material commands
 
+The later [scene and collision follow-up](scene-partials.md) matches `TARConstructor`.
+Measurements below are those of the original batch.
+
 This AI-assisted work uses the pinned GR8E69 ELF, including its symbols,
 file records, data references and instruction order. The new rendering units
 reuse the neighboring ProDG 3.8.1 profile with `-O2 -G0 -fno-exceptions

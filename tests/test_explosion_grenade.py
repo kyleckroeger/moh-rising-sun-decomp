@@ -34,6 +34,12 @@ def built_unit(unit):
     return BASE / ("compare_" + unit)
 
 
+def unit_manifest(unit):
+    """Manifest path of a unit: the accepted one if it exists, otherwise its comparison."""
+    accepted = ROOT / "config/GR8E69" / (unit + ".json")
+    return accepted if accepted.is_file() else ROOT / "config/GR8E69/comparisons" / (unit + ".json")
+
+
 original = None
 symbols = {}
 

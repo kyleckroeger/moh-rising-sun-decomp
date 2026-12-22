@@ -2,27 +2,27 @@
 // Provenance, target changes and validation: docs/research/collision-batch.md.
 
 #include "CDBGeom.h"
-#include "CollisionMath.h"
+#include "CollisionVector.h"
 #include "Sphere.h"
 
-#ifdef DECOMP_COMPARE
 EClsnState CCDBVolBox::TestCollision(const CVolSphere &sphere, CCollision &, bool) const {
     CVector3 p;
     CVector3 diff;
     CollisionSub(diff, sphere.GetCenter(), center);
-    CollisionProjections(p, axisX, axisY, axisZ, diff);
-    float remaining = sphere.radius * sphere.radius;
-    float d = (float)fabs(p.x);
+    DotDotDot(p, axisX, axisY, axisZ, diff);
+    float remaining = sphere.radius;
+    remaining *= remaining;
+    float d = (float)fabs(Component(p, 0));
     if (!(d <= halfWidth)) {
         d -= halfWidth;
         remaining -= d * d;
     }
-    d = (float)fabs(p.y);
+    d = (float)fabs(Component(p, 1));
     if (!(d <= halfDepth)) {
         d -= halfDepth;
         remaining -= d * d;
     }
-    d = (float)fabs(p.z);
+    d = (float)fabs(Component(p, 2));
     if (!(d <= halfHeight)) {
         d -= halfHeight;
         remaining -= d * d;
@@ -32,5 +32,3 @@ EClsnState CCDBVolBox::TestCollision(const CVolSphere &sphere, CCollision &, boo
         result = 1;
     return (EClsnState)result;
 }
-
-#endif

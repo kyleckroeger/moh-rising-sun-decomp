@@ -1,5 +1,9 @@
 # Frontline references for the script VM, HUD and scene objects
 
+The later [scene and collision follow-up](scene-partials.md) matches `CCompartment::IsVisible`,
+`CQuaternion::SetFromMatrix` and `CStaticObject::AnimUpdate`.
+Measurements below are those of the original batch.
+
 Codex assisted this review of 41 candidates against the pinned GR8E69 image.
 The [Frontline reconstruction](https://github.com/kyleckroeger/moh-frontline-decomp/tree/0c72cd69ec2edfdf286e1ebfe90cb466daaca801/src/game)
 by kyleckroeger and contributors provided source leads at revision

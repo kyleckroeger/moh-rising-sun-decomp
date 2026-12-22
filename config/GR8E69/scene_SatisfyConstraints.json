@@ -1,0 +1,50 @@
+{
+  "id": "scene_SatisfyConstraints",
+  "source": "src/geometry/SatisfyConstraints.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80134628",
+      "size": 8872
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a7e54",
+      "size": 12
+    }
+  ],
+  "functions": [
+    {
+      "name": "SatisfyConstraints__20CClsnConstraintsBaseR7CMatrixfff",
+      "address": "0x80134628",
+      "size": 8872,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "CompareConstraints__FRC15SClsnConstraintT0": "0x8013439c",
+    "sort___H3ZP15SClsnConstraintZ15SClsnConstraintZPFRC15SClsnConstraintRC15SClsnConstraint_b_3dwiX01X01X21PX11_v": "0x802893fc",
+    "Translate__7CMatrixRC8CVector3": "0x8007af2c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "collision.cpp",
+  "original_file_index": 1307,
+  "local_externals": [
+    "CompareConstraints__FRC15SClsnConstraintT0"
+  ]
+}

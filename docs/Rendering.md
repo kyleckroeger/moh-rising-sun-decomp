@@ -1104,14 +1104,7 @@ draw calls. This does not test hardware rendering.
 
 ## Material animation and partition visibility
 
-The remaining comparison below uses the established native profile
-and the `DECOMP_COMPARE` guard. Its similarity is an objdiff measurement of
-an isolated build against GR8E69 Disc 1. The retained constants are checked
-separately. It does not earn matching-code credit.
-
-| Function | Address | Original bytes | Similarity |
-| --- | --- | ---: | ---: |
-| CCompartment::CullTreeNodes | `0x80070d50` | 1,596 | 69.86% |
+`CCompartment::CullTreeNodes` matches all 1,596 bytes at `0x80070d50`.
 
 [MaterialAnim::Update](../src/staticmesh/material_anim_update.cpp) matches all
 2,040 bytes at `0x8006c3cc`. It reads a rate, mode, reverse flag, floating-point frame and
@@ -1136,8 +1129,6 @@ Bit 0x800 remembers visibility.
 at `0x80070c24`. Local pointers to the per-part group and model entries
 preserve the original base and index order. The loop skips absent groups,
 clears the referenced visibility bytes and preserves all other node flags.
-Register allocation, float temporaries and control flow still differ in
-the culling pass.
 
 [InitClass](../src/geometry/compartment_class.cpp) checks the file-local
 `bReady.4954`, stores the screen pointer and registers `Compartment::Lights`
@@ -1200,16 +1191,15 @@ and literal placement without exercising hardware rendering.
 
 These functions compile under existing unit profiles with `DECOMP_COMPARE`.
 Native similarity measures instruction correspondence. The original code
-remains in the verified image for each of these paths.
+remains in the verified image for each path in the table. `ExecuteDraw` and
+`CCompartment::Draw`, also described here, now match.
 
 | Function | Similarity | Main remaining differences |
 | --- | ---: | --- |
 | CDecalManager::AcquireDecal | 99.62% | Registers for the list-size walk |
 | CDecalManager::InitDecalFromCollision | 66.37% | Vector temporaries, cross products and transformed corner stores |
-| CDecalManager::ExecuteDraw | 97.52% | List iterator stack slots and ordering of vertex loads relative to FIFO writes |
 | CGlareResource::Init | 99.85% | The first zero constant uses f0 instead of f11 |
 | CGlare::IsVisible | 77.36% | Stack addresses and copying the temporary position into COORD3 |
-| CCompartment::Draw | 87.85% | Cache search, root-box projections and matrix temporary allocation |
 
 AcquireDecal selects the first set with the requested CRC. At 256 live
 decals it removes the oldest member from a largest set, keeping the first

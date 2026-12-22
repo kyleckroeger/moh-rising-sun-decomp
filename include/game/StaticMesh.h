@@ -68,8 +68,7 @@ public:
     bool lighting;      // +0x04
     bool fogging;       // +0x08
     struct AnimShapeList *animShapes; // +0x0c
-    int unknown10;      // +0x10
-    int unknown14;      // +0x14
+    int drawModes[2];   // +0x10, the cached mode of each part; the name is inferred
 };
 
 class CStaticAnimMesh : public CStaticMesh {
@@ -97,6 +96,9 @@ inline CStaticAnimMesh::CStaticAnimMesh() : frames(0), numFrames(0) {}
 inline
 #endif
 CStaticMesh::CStaticMesh()
-    : mesh(0), lighting(1), fogging(1), animShapes(0), unknown10(-1), unknown14(-1) {}
+    : mesh(0), lighting(1), fogging(1), animShapes(0) {
+    drawModes[0] = -1;
+    drawModes[1] = -1;
+}
 #endif
 #endif

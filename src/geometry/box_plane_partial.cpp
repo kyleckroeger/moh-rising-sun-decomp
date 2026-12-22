@@ -2,41 +2,39 @@
 // Provenance, target changes and validation: docs/research/collision-batch.md.
 
 #include "Box.h"
-#include "CollisionMath.h"
+#include "CollisionVector.h"
 #include "Frustum.h"
 
-#ifdef DECOMP_COMPARE
+// The signed distance of a point from the plane; out receives its projection.
 static inline float Project(const CPlane &plane, const CVector3 &point, CVector3 &out) {
-    float d = CollisionDot(plane.normal, point) - plane.distance;
-    out.x = plane.normal.x * (-d) + point.x;
-    out.y = plane.normal.y * (-d) + point.y;
-    out.z = plane.normal.z * (-d) + point.z;
-    return d;
+    float distance = VisibilityDot(plane.normal, point) - plane.distance;
+    CollisionScale(out, plane.normal, -distance);
+    CollisionAdd(out, point);
+    return distance;
 }
 EClsnState CVolBox::TestCollision(const CPlane &plane, CCollision &collision, bool flag) const {
-    CVector3 a;
-    CVector3 b;
-    CVector3 c;
+    CVector3 a, b, c;
     CollisionScale(a, axisX, halfWidth);
     CollisionScale(b, axisY, halfDepth);
     CollisionScale(c, axisZ, halfHeight);
+    SClsnContact contact;
+    contact.normal.Set(-plane.normal.x, -plane.normal.y, -plane.normal.z);
     CVector3 point;
-    CVector3 corner = center;
+    CVector3 corner;
+    corner = center;
     corner -= a;
     corner -= b;
     corner -= c;
-    SClsnContact contact;
-    CollisionScale(contact.normal, plane.normal, -1.0f);
-    contact.separation = Project(plane, corner, contact.position);
+    contact.separation = Project(plane, corner, point);
+    contact.position = point;
+    float distance;
 #define STEP(v, op)                                                                                          \
     corner op v;                                                                                             \
     corner op v;                                                                                             \
-    {                                                                                                        \
-        float distance = Project(plane, corner, point);                                                      \
-        if (distance < contact.separation) {                                                                 \
-            contact.separation = distance;                                                                   \
-            contact.position = point;                                                                        \
-        }                                                                                                    \
+    distance = Project(plane, corner, point);                                                                \
+    if (!(distance >= contact.separation)) {                                                                 \
+        contact.separation = distance;                                                                       \
+        contact.position = point;                                                                            \
     }
     STEP(a, +=)
     STEP(b, +=)
@@ -47,8 +45,7 @@ EClsnState CVolBox::TestCollision(const CPlane &plane, CCollision &collision, bo
     STEP(b, +=)
     int result = CollisionClassify(contact.separation);
     if (flag) {
-        if (result > collision.result)
-            collision.result = result;
+        collision.RaiseResult(result);
         if (result == 2) {
             contact.feature = 0;
             collision.AddContact(contact);
@@ -56,5 +53,3 @@ EClsnState CVolBox::TestCollision(const CPlane &plane, CCollision &collision, bo
     }
     return (EClsnState)result;
 }
-
-#endif

@@ -4,9 +4,8 @@
 namespace EAGL {
 static inline unsigned short Swap16(unsigned short v) { return (v << 8) | (v >> 8); }
 static inline unsigned Swap32(unsigned v) {
-    return (unsigned)Swap16(v & 65535) << 16 | Swap16(v >> 16);
+    return Swap16(v >> 16) | (unsigned)Swap16(v & 65535) << 16;
 }
-static inline void NoSectionWork() {}
 void DynamicLoader::Initialize(DynamicUserCallback search) {
     HashPointer *h = (HashPointer *)EAGLInternal::EAGLMalloc(sizeof(HashPointer), 0);
     h->pSearchFunction = 0;
@@ -54,8 +53,9 @@ void DynamicLoader::Initialize(DynamicUserCallback search) {
         s->sh_voffset = ELFAddr(s->sh_offset);
     }
     char *names = (char *)sections[e->e_shstrndx].sh_voffset;
+    ELFSectionHeader *next = sections;
     for (i = 0; i < e->e_shnum; i++) {
-        ELFSectionHeader *s = &sections[i];
+        ELFSectionHeader *s = next++;
         switch (s->sh_type) {
         case 0:
         case 1:
@@ -63,7 +63,6 @@ void DynamicLoader::Initialize(DynamicUserCallback search) {
         case 0x70000006:
         case 0x7ffff420:
         case 0x7ffff421:
-            NoSectionWork();
             break;
         case 2:
             s->sh_vlink = sections[s->sh_link].sh_voffset;
@@ -103,6 +102,8 @@ void DynamicLoader::Initialize(DynamicUserCallback search) {
                 PrintMessage(0, "dlopen: non empty SHT_RELA section seen. Not supported.\n");
             break;
         case 5:
+            PrintMessage(0, "dlopen: SHT_HASH section seen. Not supported.\n");
+            break;
         case 6:
             PrintMessage(0, "dlopen: SHT_HASH section seen. Not supported.\n");
             break;
