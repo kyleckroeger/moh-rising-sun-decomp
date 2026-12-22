@@ -1,0 +1,61 @@
+{
+  "id": "VMDSIVector",
+  "source": "src/dolphin/vm/VMDSIVector.c",
+  "category": "restored_library",
+  "compiler_family": "GC",
+  "compiler_version": "2.6",
+  "compiler_flags": [
+    "-char",
+    "unsigned",
+    "-O4,p",
+    "-inline",
+    "auto",
+    "-sym",
+    "on",
+    "-nodefaults",
+    "-proc",
+    "gekko",
+    "-fp",
+    "hard",
+    "-Cpp_exceptions",
+    "off",
+    "-enum",
+    "int",
+    "-warn",
+    "pragmas",
+    "-requireprotos",
+    "-pragma",
+    "cats off",
+    "-D__GEKKO__",
+    "-DSDK_REVISION=1",
+    "-DRELEASE"
+  ],
+  "include_dirs": [
+    "include/dolphin-sdk",
+    "include/dolphin-sdk/libc"
+  ],
+  "original_file": "VMBase.c",
+  "original_file_index": 4687,
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80262340",
+      "size": 244,
+      "type": 1
+    }
+  ],
+  "functions": [
+    {
+      "name": "__VMBASEDSIExceptionHandler",
+      "address": "0x80262340",
+      "size": 244,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "__VMBASEDSIServiceExceptionPrep": "0x80262434"
+  },
+  "undefined_in_discarded_code": [],
+  "discarded_functions": []
+}

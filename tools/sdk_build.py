@@ -29,9 +29,9 @@ def resolve_external(original, unit, name):
     return matches[0]
 
 
-def compile_sdk(unit, compiler, wrapper, work, execute):
+def compile_sdk(unit, compiler, wrapper, work, execute, *, comparison=False):
     execute("compile", wrapper, compiler / "mwcceppc.exe", "-c",
-            *unit["compiler_flags"], "-I-",
+            *unit["compiler_flags"], *(["-DDECOMP_COMPARE"] if comparison else []), "-I-",
             *[f"-I{ROOT / path}" for path in unit["include_dirs"]],
             "-ir", ROOT / "src/dolphin", ROOT / unit["source"], "-o", "compiled.o")
 

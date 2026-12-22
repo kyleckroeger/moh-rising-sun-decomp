@@ -1642,6 +1642,12 @@
       "upstream_path": "src/vi/vi.c",
       "upstream_sha256": "d32fb1f2c96016f06353a6a6461af7ef58780c1bd81f2d9b8cf6bab0a5b0564b",
       "modified": true
+    },
+    {
+      "path": "src/dolphin/vm/VMFault.inc",
+      "upstream_path": "src/os/OS.c",
+      "upstream_sha256": "6947478948831f23881fe744bd3a6850a37b09677ab8f0dc601d58512a2a8caf",
+      "modified": true
     }
   ]
 }

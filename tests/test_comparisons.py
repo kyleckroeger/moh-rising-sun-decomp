@@ -13,6 +13,28 @@ from formats import Elf32
 from project_build import validate_units, verify_unit
 
 
+class CodeWarriorComparisons(unittest.TestCase):
+    def test_vector_restore_keeps_sda_and_fails_exact_verification(self):
+        work = ROOT / "build/comparisons/compare_VMRestoreVectors"
+        if not (work / "compiled.elf").is_file():
+            self.skipTest("Run comparisons.py first")
+        from audit import load_target
+        _, original = load_target()
+        unit, = [u for u in load_comparisons(ROOT) if u["id"] == work.name]
+        self.assertEqual(unit["compiler_family"], "GC")
+        obj = Elf32((work / "compiled.o").read_bytes())
+        linked = Elf32((work / "compiled.elf").read_bytes())
+        row, = inspect_comparison(original, obj, linked, unit)
+        self.assertEqual(row["status"], "partial")
+        self.assertEqual((row["compiled_address"], row["compiled_size"]),
+                         (row["address"], row["size"]))
+        self.assertGreater(row["differing_bytes"], 0)
+        with self.assertRaisesRegex(ValueError, "Compiled source bytes differ"):
+            verify_unit(original, linked, unit)
+        with self.assertRaisesRegex(ValueError, "Small-data external dependencies"):
+            inspect_comparison(original, obj, linked, dict(unit, sda_externals=[]))
+
+
 class NativeComparisons(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

@@ -7,7 +7,9 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+from comparisons import comparison_compilers, load_comparisons
 from progress_report import export, fingerprints
+from sdk_build import compile_sdk
 
 
 class PublicProgress(unittest.TestCase):
@@ -147,6 +149,33 @@ class PublicProgress(unittest.TestCase):
         self.refresh()
         with self.assertRaisesRegex(ValueError, "Overlapping"):
             export(self.snapshot, self.root)
+
+    def test_codewarrior_comparison_reuses_profile_and_linker(self):
+        self.add_comparison()
+        self.manifest.update(compiler_family="GC", compiler_version="2.6",
+                             compiler_flags=["-O4,p"], include_dirs=[])
+        self.write("example.json", self.manifest)
+        units = load_comparisons(self.root)
+        self.assertEqual(comparison_compilers(units), {("GC", "2.6"), ("ProDG", "3.8.1")})
+        calls = []
+        for compare in (False, True):
+            compile_sdk(units[0], Path("compiler"), "runner", self.root,
+                        lambda *args: calls.append(list(args)), comparison=compare)
+        self.assertIn("-O4,p", calls[0])
+        self.assertNotIn("-DDECOMP_COMPARE", calls[0])
+        calls[1].remove("-DDECOMP_COMPARE")
+        self.assertEqual(*calls)
+        self.partial["compiler_family"] = "GC"
+        self.write("partial.json", self.partial)
+        with self.assertRaisesRegex(ValueError, "reuse"):
+            load_comparisons(self.root)
+
+    def test_unknown_comparison_compiler_is_rejected(self):
+        self.add_comparison()
+        self.manifest["compiler_family"] = "unknown"
+        self.write("example.json", self.manifest)
+        with self.assertRaisesRegex(ValueError, "compiler family"):
+            load_comparisons(self.root)
 
     def test_comparison_cannot_select_private_compiler_flags(self):
         self.add_comparison()

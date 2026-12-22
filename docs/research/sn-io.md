@@ -28,9 +28,8 @@ The local `DoFSReadHeader` zeroes a 24-byte request, selects operation 9
 or 11 from the ACK flag and sends the handle, offset and length. The
 [byte-level tests](../../tests/test_runtime_completion.py) check both
 requests including reserved bytes with the DVD writes stubbed.
-The low-level transfer functions, exception
-entry, breakpoint operations and aligned DVD buffer stay in original
-context. The scoped externals in each manifest identify the dependencies.
+The remaining low-level transfer functions and aligned DVD buffer stay in
+original context. The scoped externals in each manifest identify the dependencies.
 
 [Isolated PowerPC tests](../../tests/test_sn_io.py) cover valid and
 misaligned reads, transfer count boundaries, callback outcomes and
@@ -53,6 +52,30 @@ at offset four of the status buffer is known to be written. It receives
 the character-device mode. The [isolated tests](../../tests/test_sn_io.py)
 stub the underlying calls, check argument forwarding and verify the one-time
 initialization and status-buffer bounds. No device I/O is performed.
+
+## DVD breakpoint and exception entry
+
+Three additional functions restore **248 bytes** using the same compiler
+profile. The [breakpoint helpers](../../src/sn/sndvd_breakpoint.c) at
+`0x801b07e4` and `0x801b0804` disable the data address breakpoint or set it
+to watch writes to the disc interface control register. Their PowerPC
+interface loads a memory operand into r3, writes DABR and synchronizes.
+The compiler emits the frame and materializes each value in a stack slot.
+The assembly operand spelling is inferred from both routines.
+
+The [exception entry](../../src/sn/sndvd_exception.c) starts at
+`0x801b0994`. The ProDG `naked` attribute preserves the interrupted stack
+and link register. The assembly uses the OS exception convention to save
+the remaining GPRs and GQR1–7. DSISR bit `0x00400000` selects the DVD
+handler, with DSISR and DAR as its last two arguments. Otherwise the local
+`NotDvdDsi` label restores the saved machine state and branches to
+`DSIentry`. Neither branch falls through. The final unreachable C call to
+`DSIHandler` is present in the original 180 bytes and compiled with the rest
+of the function. The source form of that reference is uncertain.
+
+[Isolated tests](../../tests/test_vm_vectors.py) model DABR, check the
+synchronization order and stop at each handoff. These tests do not trigger
+a hardware watchpoint, exercise the debugger or transfer disc data.
 
 ## DVD command dispatch
 

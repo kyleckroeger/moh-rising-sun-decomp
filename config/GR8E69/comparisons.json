@@ -400,6 +400,7 @@
     "comparisons/ea_madidct_steps.json",
     "comparisons/mallocinit.json",
     "comparisons/mc_generate_crc.json",
-    "comparisons/sndvd_dispatch.json"
+    "comparisons/sndvd_dispatch.json",
+    "comparisons/VMRestoreVectors.json"
   ]
 }

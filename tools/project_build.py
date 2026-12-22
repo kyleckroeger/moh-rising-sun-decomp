@@ -550,7 +550,7 @@ def compile_unit(unit, original, tools, compilers, work, *, comparison=False):
         run(args, work, work / f"{stage}.log", env)
 
     if family == "GC":
-        compile_sdk(unit, compiler, wrapper, work, execute)
+        compile_sdk(unit, compiler, wrapper, work, execute, comparison=comparison)
     elif family == "ProDG":
         execute("compile", wrapper, compiler / "ngccc.exe", "-v", *unit["compiler_flags"], *(["-DDECOMP_COMPARE"] if comparison else []),
                 *[f"-I{ROOT / path}" for path in unit["include_dirs"]],

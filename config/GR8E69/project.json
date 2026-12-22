@@ -3945,7 +3945,19 @@
     "ea_refsize.json",
     "OSInitHardware.json",
     "ai_BotFindPickups.json",
-    "libgcc_gpr.json"
+    "libgcc_gpr.json",
+    "VMClearTLB.json",
+    "VMInvalidateTLB.json",
+    "VMSetupRegisters.json",
+    "VMRestoreRegisters.json",
+    "VMSetSDR1.json",
+    "VMDSIVector.json",
+    "VMDSIPrep.json",
+    "VMISIVector.json",
+    "VMISIPrep.json",
+    "VMSetupVectors.json",
+    "sndvd_breakpoint.json",
+    "sndvd_exception.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

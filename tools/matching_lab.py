@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local search for reviewable source changes in registered ProDG comparisons.
+"""Local search for reviewable source changes in registered comparisons.
 
 Only writes diagnostics below scratch/. Never substitutes compiled output into
 the game or records credit. Verify reviewed changes with the ordinary build.
@@ -23,6 +23,7 @@ from audit import load_target
 from comparisons import (
     function_bytes,
     inspect_comparison,
+    comparison_compilers,
     load_comparisons,
     validate_inventory,
 )
@@ -107,8 +108,8 @@ class Lab:
         self.profiles = {}
         compiler = ROOT / "build/compiler"
         self.compilers = {
-            "ProDG/" + v: (compiler / "ProDG" / v, compiler / "wibo")
-            for v in {"3.8.1"} | {u["compiler_version"] for u in self.units.values()}
+            f"{family}/{version}": (compiler / family / version, compiler / "wibo")
+            for family, version in comparison_compilers(units)
         }
         for v, (folder, runner) in self.compilers.items():
             self.profiles[v] = {

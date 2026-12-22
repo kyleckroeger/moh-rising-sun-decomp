@@ -172,8 +172,14 @@ Gameplay and disc swapping remain untested.
    publishes selected metadata only. CI validates those receipts and exports
    the report; it does not run the proprietary compiler or possess originals.
 
-The initial implementation supports ProDG profiles, a contiguous original text
-range, complete named function coverage and **exact generated data**. Code size
+Both ProDG and CodeWarrior (`GC`) can build comparison units. Each reuses the
+compiler family, version, flags and include directories of its accepted profile.
+The only added compiler definition is `DECOMP_COMPARE`. Both use the SN linker.
+For a CodeWarrior example, see the [VM vector restore](research/library-restoration.md#exception-vectors-and-page-tables).
+The small-data externals and their bindings pass the same checks as linked units.
+
+Comparisons require a contiguous original `.text` range, complete named function
+coverage and **exact generated data**. Code size
 may differ, provided all retained code is accounted for. Unchanged linked context
 must retain its original addresses and bytes; a size change that moves that
 context fails until the source is split into an independently evidenced fragment.

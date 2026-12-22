@@ -40,12 +40,19 @@ def load_comparisons(root):
             raise ValueError("Comparison must reuse an accepted unit profile")
         profile = read(config / unit["profile_from"])
         unit.update({k: profile[k] for k in PROFILE_KEYS if k in profile})
-        if unit.get("compiler_family", "ProDG") != "ProDG":
-            raise ValueError("Comparison mode currently supports ProDG profiles")
+        if unit.get("compiler_family", "ProDG") not in ("ProDG", "GC"):
+            raise ValueError("Unsupported comparison compiler family")
         if not re.fullmatch(r"[A-Za-z0-9_]+", unit["id"]) or not unit.get("evidence"):
             raise ValueError("Comparison identifier/evidence is missing")
         units.append(unit)
     return units
+
+
+def comparison_compilers(units):
+    """Include the SN linker even for a CodeWarrior-only comparison."""
+    return {("ProDG", "3.8.1")} | {
+        (unit.get("compiler_family", "ProDG"), unit["compiler_version"]) for unit in units
+    }
 
 
 def interval(item):
@@ -321,7 +328,7 @@ def measure(root=ROOT):
     inputs = fingerprints(root)
     tools = setup()
     objdiff, spec = setup_objdiff(root)
-    keys = {('ProDG', '3.8.1')} | {(u.get('compiler_family','ProDG'), u['compiler_version']) for u in units}
+    keys = comparison_compilers(units)
     compilers = {f'{family}/{version}': setup_compiler(version, family) for family, version in sorted(keys)}
     records = []
     for unit in units:
