@@ -8,7 +8,6 @@ from test_shortlist_partials import Run
 
 BUILD = Path(__file__).resolve().parents[1] / "build"
 UNITS = BUILD / "reconstruction/units"
-CMP = BUILD / "comparisons"
 BUFFER = 0x10020000
 
 
@@ -63,7 +62,7 @@ class EAShapeTests(unittest.TestCase):
             0xc1, 0, 0, 0, 9,
             0xfe, 10, 11,
         ])
-        for r in self.runs(CMP / "compare_ea_refsize"):
+        for r in self.runs(UNITS / "ea_refsize"):
             packed = BUFFER + 0x100
             r.wr(packed, 0xdeadbeef)
             self.assertEqual(r.call("sizerefpack", 0, packed), 0)
@@ -75,12 +74,35 @@ class EAShapeTests(unittest.TestCase):
                 self.assertEqual(r.call("sizerefpack", BUFFER, packed), 0x12345)
                 self.assertEqual(r.rd(packed), len(stream))
 
-    def test_create_at(self):
-        for r in self.runs(CMP / "compare_ea_shape_createat"):
+    def constructors(self):
+        for r in self.runs(UNITS / "ea_creates"):
             def fill():
                 r.u.mem_write(r.rr(3), bytes([r.rr(4) & 255]) * r.rr(5))
 
             r.at("MEM_fill", fill)
+            yield r
+
+    def test_default_depth_skips_palette(self):
+        for r in self.constructors():
+            r.u.mem_write(BUFFER, b"\xCC" * 24)
+            r.call("SHAPE_createat", BUFFER, 1, 1, 0, 32, 0, 0, 0)
+            self.assertEqual(r.rd(BUFFER), 22 << 24)
+            self.assertEqual(r.rd(BUFFER + 4), (1 << 16) | 1)
+            self.assertEqual(bytes(r.u.mem_read(BUFFER + 16, 8)), b"\xCC" * 8)
+
+    def test_palette_15_uses_two_bytes_per_colour(self):
+        for r in self.constructors():
+            r.u.mem_write(BUFFER, b"\xCC" * 116)
+            r.call("SHAPE_createat", BUFFER, 8, 8, 4, 15, 0, 0, 0)
+            self.assertEqual(r.rd(BUFFER), (24 << 24) | 64)
+            self.assertEqual(r.rd(BUFFER + 48), 0xCCCCCCCC)
+            self.assertEqual(r.rd(BUFFER + 64), 50 << 24)
+            self.assertEqual(r.rd(BUFFER + 68), (16 << 16) | 1)
+            self.assertEqual(bytes(r.u.mem_read(BUFFER + 80, 32)), b"\xFF" * 32)
+            self.assertEqual(r.rd(BUFFER + 112), 0xCCCCCCCC)
+
+    def test_create_at(self):
+        for r in self.constructors():
             r.u.mem_write(BUFFER, b"\xCC" * 192)
             r.call("SHAPE_createat", BUFFER, 8, 8, 4, 32, 0, 8, 12)
             self.assertEqual(r.rd(BUFFER), (24 << 24) | 64)

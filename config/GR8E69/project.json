@@ -3941,7 +3941,8 @@
     "PPCArch.json",
     "PPCHid2.json",
     "PPCNonIEEE.json",
-    "DBExceptionDestination.json"
+    "DBExceptionDestination.json",
+    "ea_refsize.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",
