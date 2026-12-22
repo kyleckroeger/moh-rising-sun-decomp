@@ -1,4 +1,4 @@
-/* C fragment; private stack switch and SRC initialization remain context. */
+/* The stack switch and sample-rate setup are built in AICallbackStackSwitch.c and ai_src.c. */
 #include <dolphin/ai.h>
 #include <dolphin/gx.h>
 #include <dolphin/os.h>

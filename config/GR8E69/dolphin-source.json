@@ -758,6 +758,13 @@
       "modified": false
     },
     {
+      "path": "src/dolphin/ai/AICallbackStackSwitch.c",
+      "upstream_path": "src/ai/ai.c",
+      "upstream_sha256": "bf87d37206d7a5c5aa4b51e2ce832355b5462b869ddc5746037e94637a4f53f4",
+      "modified": true,
+      "assembly_definitions_sha256": "5a5dca4c2344e6af966318d736679ba61936dbbb5887c754130ba021868ffd16"
+    },
+    {
       "path": "src/dolphin/ai/ai.c",
       "upstream_path": "src/ai/ai.c",
       "upstream_sha256": "bf87d37206d7a5c5aa4b51e2ce832355b5462b869ddc5746037e94637a4f53f4",
@@ -860,6 +867,13 @@
       "modified": false
     },
     {
+      "path": "src/dolphin/base/PPCArch.c",
+      "upstream_path": "src/base/PPCArch.c",
+      "upstream_sha256": "e26f80e234006c55db21badab9e21260a3c28891a58a737075b0362520740443",
+      "modified": true,
+      "assembly_definitions_sha256": "fbed534bc6746c6d20ef73525ed53e7e872d14357a0c3a2b1d9b2639e0c6600f"
+    },
+    {
       "path": "src/dolphin/base/PPCDisableSpeculation.c",
       "upstream_path": "src/base/PPCArch.c",
       "upstream_sha256": "e26f80e234006c55db21badab9e21260a3c28891a58a737075b0362520740443",
@@ -870,6 +884,20 @@
       "upstream_path": "src/base/PPCArch.c",
       "upstream_sha256": "e26f80e234006c55db21badab9e21260a3c28891a58a737075b0362520740443",
       "modified": true
+    },
+    {
+      "path": "src/dolphin/base/PPCHid2.c",
+      "upstream_path": "src/base/PPCArch.c",
+      "upstream_sha256": "e26f80e234006c55db21badab9e21260a3c28891a58a737075b0362520740443",
+      "modified": true,
+      "assembly_definitions_sha256": "f48fe66c47308dd31f5df15a9e06c9328916bb98c9594ea3010e2213d3ec02dd"
+    },
+    {
+      "path": "src/dolphin/base/PPCNonIEEE.c",
+      "upstream_path": "src/base/PPCArch.c",
+      "upstream_sha256": "e26f80e234006c55db21badab9e21260a3c28891a58a737075b0362520740443",
+      "modified": true,
+      "assembly_definitions_sha256": "f9e582dcbbfa83e2460fd6a8664dc4a1f904df66c3acede6275e844dd107cc81"
     },
     {
       "path": "src/dolphin/card/CARDBios.c",
@@ -978,6 +1006,13 @@
       "upstream_path": "src/card/__card.h",
       "upstream_sha256": "816a5b93b6785e51d283d53d3b9e106d3a8951f4db22120e566b7df1c73ccfc7",
       "modified": false
+    },
+    {
+      "path": "src/dolphin/db/DBExceptionDestination.c",
+      "upstream_path": "src/db/db.c",
+      "upstream_sha256": "64c663e7726bbe868514025a7cbeefd035c22614aae927af1f5181ea87da1294",
+      "modified": true,
+      "assembly_definitions_sha256": "d7c040c5192e429fc13da56280754bda4596b328e22dd1a2b4745c99980b599c"
     },
     {
       "path": "src/dolphin/demo/__demo.h",
@@ -1259,6 +1294,13 @@
       "modified": true
     },
     {
+      "path": "src/dolphin/mtx/PSMTXConcat.c",
+      "upstream_path": "src/mtx/mtx.c",
+      "upstream_sha256": "32b7a996496d986f736f3eaf6c423a132c3867cf5df52a30e2080b78a85729c3",
+      "modified": true,
+      "assembly_definitions_sha256": "df32b03ea08c92f1c7e51290c973c648812417d891f63b6b03946afc49d84019"
+    },
+    {
       "path": "src/dolphin/mtx/PSMtx.c",
       "upstream_path": "src/mtx/mtx.c",
       "upstream_sha256": "32b7a996496d986f736f3eaf6c423a132c3867cf5df52a30e2080b78a85729c3",
@@ -1294,6 +1336,13 @@
       "commit": "693fa74f9a9a7cdbb97f09a09d30853415e40927"
     },
     {
+      "path": "src/dolphin/os/OSAlarmVector.c",
+      "upstream_path": "src/os/OSAlarm.c",
+      "upstream_sha256": "1d38f9aa95dea2932452e060dc22809f31eda60ca9339924416a9e80a6d695bb",
+      "modified": true,
+      "assembly_definitions_sha256": "9ef29bacd3de845f350af2568fa758c1a74c100228b8695a9b3ecf20d6c1b48c"
+    },
+    {
       "path": "src/dolphin/os/OSAlloc.c",
       "upstream_path": "src/os/OSAlloc.c",
       "upstream_sha256": "973c896549d15693041f2c44817dddf62c054896adb8ecbe9352deee6aebc4f6",
@@ -1318,6 +1367,33 @@
       "modified": true
     },
     {
+      "path": "src/dolphin/os/OSCacheOperations.c",
+      "upstream_path": "src/os/OSCache.c",
+      "upstream_sha256": "9734dc9af6a81ab358e257313479b84cae4db8c0468c9e7cf62c6b7ea00c89ed",
+      "modified": true,
+      "assembly_definitions_sha256": "c38183a8f68dab4b0fa470ce253468b1f9327431793118c5d4d656e28db61048"
+    },
+    {
+      "path": "src/dolphin/os/OSContextInit.c",
+      "upstream_path": "src/os/OSContext.c",
+      "upstream_sha256": "456e43f94d38575b70546c7e9a103cbbac3fc540172710746c43a86c474b1469",
+      "modified": true
+    },
+    {
+      "path": "src/dolphin/os/OSContextSwitch.c",
+      "upstream_path": "src/os/OSContext.c",
+      "upstream_sha256": "456e43f94d38575b70546c7e9a103cbbac3fc540172710746c43a86c474b1469",
+      "modified": true,
+      "assembly_definitions_sha256": "79ce17f07660c5fe5265300a019a005eb0b0cef78bf75ba102f5bd1ab650fa45"
+    },
+    {
+      "path": "src/dolphin/os/OSDebugVectors.c",
+      "upstream_path": "src/os/OS.c",
+      "upstream_sha256": "6947478948831f23881fe744bd3a6850a37b09677ab8f0dc601d58512a2a8caf",
+      "modified": true,
+      "assembly_definitions_sha256": "51922a8b066fad527a9f91b9503d11a059012813ecf2993f1e14b3679a173094"
+    },
+    {
       "path": "src/dolphin/os/OSDumpContext.c",
       "upstream_path": "src/os/OSContext.c",
       "upstream_sha256": "456e43f94d38575b70546c7e9a103cbbac3fc540172710746c43a86c474b1469",
@@ -1328,6 +1404,34 @@
       "upstream_path": "src/os/OSError.c",
       "upstream_sha256": "5e03f95da7a21b9b9de8de421a9611006e9bd16212a6207c2bc63e29297f3b00",
       "modified": false
+    },
+    {
+      "path": "src/dolphin/os/OSExceptionVector.c",
+      "upstream_path": "src/os/OS.c",
+      "upstream_sha256": "6947478948831f23881fe744bd3a6850a37b09677ab8f0dc601d58512a2a8caf",
+      "modified": true,
+      "assembly_definitions_sha256": "976ba646814d0c72cedf459757c4533816772261ef94a39279cd3dabc7695da3"
+    },
+    {
+      "path": "src/dolphin/os/OSFPRInit.c",
+      "upstream_path": "src/os/OS.c",
+      "upstream_sha256": "6947478948831f23881fe744bd3a6850a37b09677ab8f0dc601d58512a2a8caf",
+      "modified": true,
+      "assembly_definitions_sha256": "362f17ba8a7ff98ba4e0d07ba62dbea9dcebc54a64034c87a444950534c3d54c"
+    },
+    {
+      "path": "src/dolphin/os/OSFPUContext.c",
+      "upstream_path": "src/os/OSContext.c",
+      "upstream_sha256": "456e43f94d38575b70546c7e9a103cbbac3fc540172710746c43a86c474b1469",
+      "modified": true,
+      "assembly_definitions_sha256": "629d459f18c1103c89c786a74ad42efb496a992270eb5841415e8e1b20b4fb22"
+    },
+    {
+      "path": "src/dolphin/os/OSFPUHandler.c",
+      "upstream_path": "src/os/OSContext.c",
+      "upstream_sha256": "456e43f94d38575b70546c7e9a103cbbac3fc540172710746c43a86c474b1469",
+      "modified": true,
+      "assembly_definitions_sha256": "74c2a4162ea726913b41bf0f16f21c05e95c304e00e12af1ea91cd251a3f7c80"
     },
     {
       "path": "src/dolphin/os/OSFatalScreen.c",
@@ -1344,12 +1448,33 @@
       "commit": "693fa74f9a9a7cdbb97f09a09d30853415e40927"
     },
     {
+      "path": "src/dolphin/os/OSInitContext.c",
+      "upstream_path": "src/os/OSContext.c",
+      "upstream_sha256": "456e43f94d38575b70546c7e9a103cbbac3fc540172710746c43a86c474b1469",
+      "modified": true,
+      "assembly_definitions_sha256": "053a11507a846149a9ef173f8cb773e721334ea98acf124b029811764d4f5c6c"
+    },
+    {
       "path": "src/dolphin/os/OSInterrupt.c",
       "upstream_path": "extern/sdk/dolphin/os/OSInterrupt.c",
       "upstream_sha256": "c76e5a43181da61b1dd2f11bc866e97f8a135ee142379689ffd54c3c00e735af",
       "modified": true,
       "repository": "https://github.com/PrimeDecomp/prime",
       "commit": "693fa74f9a9a7cdbb97f09a09d30853415e40927"
+    },
+    {
+      "path": "src/dolphin/os/OSInterruptState.c",
+      "upstream_path": "src/os/OSInterrupt.c",
+      "upstream_sha256": "4ff00e6adaf460a132d4db2dff603d8dc58eadf381368b140b9b243582b35e59",
+      "modified": true,
+      "assembly_definitions_sha256": "8a74fcbd384caf46b5e27eccf62c07624bca24b2dbcfb80ad16bc654b3b5f5a6"
+    },
+    {
+      "path": "src/dolphin/os/OSInterruptVector.c",
+      "upstream_path": "src/os/OSInterrupt.c",
+      "upstream_sha256": "4ff00e6adaf460a132d4db2dff603d8dc58eadf381368b140b9b243582b35e59",
+      "modified": true,
+      "assembly_definitions_sha256": "c3b96c66e3e09edaf51d63b2f6a1fbd1274ef1ca3f669b5c3fa264e86bf9256a"
     },
     {
       "path": "src/dolphin/os/OSLink.c",
@@ -1362,6 +1487,13 @@
       "upstream_path": "src/os/OSMemory.c",
       "upstream_sha256": "abe9a81ecc79c247b734ec2340414ade53ee74b70ee3834bdad4a6d566c7705e",
       "modified": true
+    },
+    {
+      "path": "src/dolphin/os/OSMemoryConfig.c",
+      "upstream_path": "src/os/OSMemory.c",
+      "upstream_sha256": "abe9a81ecc79c247b734ec2340414ade53ee74b70ee3834bdad4a6d566c7705e",
+      "modified": true,
+      "assembly_definitions_sha256": "37f83fdda3b7b6c725b16a8ac436da1dba366506f3f01de59f9cb06dec4ad6b2"
     },
     {
       "path": "src/dolphin/os/OSMessage.c",
@@ -1382,10 +1514,23 @@
       "modified": true
     },
     {
+      "path": "src/dolphin/os/OSRegisterVersion.c",
+      "upstream_path": "src/os/OS.c",
+      "upstream_sha256": "6947478948831f23881fe744bd3a6850a37b09677ab8f0dc601d58512a2a8caf",
+      "modified": true
+    },
+    {
       "path": "src/dolphin/os/OSReset.c",
       "upstream_path": "src/os/OSReset.c",
       "upstream_sha256": "65e308f432e21c5b49045391fedcd22c1bbed103d13f8a3994cde27353ea34f8",
       "modified": true
+    },
+    {
+      "path": "src/dolphin/os/OSResetHardware.c",
+      "upstream_path": "src/os/OSReset.c",
+      "upstream_sha256": "65e308f432e21c5b49045391fedcd22c1bbed103d13f8a3994cde27353ea34f8",
+      "modified": true,
+      "assembly_definitions_sha256": "8fc50653ea53c956b4b4b128cc6d8443bc94d991fc1457c1477bf7f0db4bc2ed"
     },
     {
       "path": "src/dolphin/os/OSResetSW.c",
@@ -1406,6 +1551,13 @@
       "modified": true
     },
     {
+      "path": "src/dolphin/os/OSSystemCallVector.c",
+      "upstream_path": "src/os/OSSync.c",
+      "upstream_sha256": "cc7d830686769f32bebb0e15a12e1a47a0743e9534ab3921bd6203aefd4021e6",
+      "modified": true,
+      "assembly_definitions_sha256": "d52234f45f60b05526c18d38928366c003ba2a722f0ac6f3166e44e9b8e3fb84"
+    },
+    {
       "path": "src/dolphin/os/OSThread.c",
       "upstream_path": "src/os/OSThread.c",
       "upstream_sha256": "0cb186937e515974a464a69d2d579dc2dd0e84d4df5884c64b95d6ce5c126e57",
@@ -1416,6 +1568,13 @@
       "upstream_path": "src/os/OSTime.c",
       "upstream_sha256": "0f1a238bc8c3f12867adc599df1f51b90ac0c40c7651110dab15a3f064def444",
       "modified": true
+    },
+    {
+      "path": "src/dolphin/os/OSTimeBase.c",
+      "upstream_path": "src/os/OSTime.c",
+      "upstream_sha256": "0f1a238bc8c3f12867adc599df1f51b90ac0c40c7651110dab15a3f064def444",
+      "modified": true,
+      "assembly_definitions_sha256": "2e0d38e5a6fb0cd226bd3211baa2905f9f7816edba67b518fc8424cce984818b"
     },
     {
       "path": "src/dolphin/os/__os.h",

@@ -1,0 +1,90 @@
+{
+  "id": "OSContextInit",
+  "source": "src/dolphin/os/OSContextInit.c",
+  "category": "restored_library",
+  "compiler_family": "GC",
+  "compiler_version": "1.2.5n",
+  "compiler_flags": [
+    "-char",
+    "unsigned",
+    "-O4,p",
+    "-inline",
+    "auto",
+    "-sym",
+    "on",
+    "-nodefaults",
+    "-proc",
+    "gekko",
+    "-fp",
+    "hard",
+    "-Cpp_exceptions",
+    "off",
+    "-enum",
+    "int",
+    "-warn",
+    "pragmas",
+    "-requireprotos",
+    "-pragma",
+    "cats off",
+    "-D__GEKKO__",
+    "-DSDK_REVISION=1",
+    "-DRELEASE",
+    "-opt",
+    "nopeep"
+  ],
+  "include_dirs": [
+    "include/dolphin-sdk",
+    "include/dolphin-sdk/libc"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80255250",
+      "size": 72,
+      "type": 1
+    },
+    {
+      "name": ".data",
+      "address": "0x802deaf4",
+      "size": 35,
+      "type": 1
+    }
+  ],
+  "functions": [
+    {
+      "name": "__OSContextInit",
+      "address": "0x80255250",
+      "size": 72,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "OSSwitchFPUContext": "0x802551cc",
+    "__OSSetExceptionHandler": "0x802538a8",
+    "DBPrintf": "0x802389cc",
+    "__init_hardware": "0x80035668",
+    "__start": "0x80035300"
+  },
+  "undefined_in_discarded_code": [
+    "__flush_cache",
+    "__copy_rom_section",
+    "__init_bss_section",
+    "__init_registers",
+    "__init_data"
+  ],
+  "discarded_functions": [],
+  "original_file": "OSContext.c",
+  "discarded_local_functions": [],
+  "sda_externals": [],
+  "local_externals": [
+    "OSSwitchFPUContext"
+  ],
+  "upstream": {
+    "repository": "https://github.com/doldecomp/dolsdk2004",
+    "commit": "2328b4164b1a98422a2255d83ce9a5a7548990cc",
+    "path": "src/os/OSContext.c"
+  },
+  "original_file_index": 4372,
+  "sdk_string_fragment": ".data"
+}

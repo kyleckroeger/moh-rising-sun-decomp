@@ -1,9 +1,9 @@
 # Dolphin SDK matching evidence
 
-The accepted SDK contribution is **180,540 code bytes in 791 functions across 119 source units and fragments**. Current combined coverage is recorded in the [verified snapshot](../progress/GR8E69.snapshot.json) and [live progress map](https://decomp.dev/lifewillbeokay/moh-rising-sun). SDK code is reported as `restored_library`, separately from reconstructed game code. The coverage includes runtime libraries, not just gameplay logic.
+The accepted SDK contribution is **184,196 code bytes in 853 functions across 142 source units and fragments**. Current combined coverage is recorded in the [verified snapshot](../progress/GR8E69.snapshot.json) and [live progress map](https://decomp.dev/lifewillbeokay/moh-rising-sun). SDK code is reported as `restored_library`, separately from reconstructed game code. The coverage includes runtime libraries, not just gameplay logic.
 
 The 22 additional [network-library fragments](Network.md), totaling 50,660 code
-bytes, are tracked separately from the 119 SDK and runtime units below.
+bytes, are tracked separately from the 142 SDK and runtime units below.
 
 ## Source and attribution
 
@@ -28,21 +28,21 @@ fragments directly from GR8E69. The VM sources use the existing SDK headers.
 
 | Library | Units | Functions | Matching code bytes |
 | --- | ---: | ---: | ---: |
-| AI | 2 | 18 | 2,188 |
+| AI | 3 | 19 | 2,276 |
 | AMCSTUBS | 1 | 7 | 40 |
 | AR | 2 | 15 | 8,028 |
 | AX | 8 | 61 | 11,780 |
-| BASE | 2 | 3 | 112 |
+| BASE | 5 | 23 | 288 |
 | CARD | 17 | 98 | 29,176 |
-| DB | 2 | 4 | 220 |
+| DB | 3 | 5 | 236 |
 | DSP | 3 | 15 | 2,916 |
 | DVD | 8 | 87 | 17,272 |
 | EABI | 1 | 5 | 264 |
 | EXI | 2 | 27 | 8,112 |
 | GBA | 7 | 35 | 7,160 |
 | GX | 20 | 173 | 34,312 |
-| MTX | 2 | 4 | 452 |
-| OS | 29 | 123 | 31,596 |
+| MTX | 3 | 5 | 656 |
+| OS | 46 | 162 | 34,768 |
 | PAD | 2 | 20 | 7,184 |
 | SI | 2 | 26 | 6,504 |
 | VI | 1 | 21 | 8,552 |
@@ -59,6 +59,22 @@ OSInterrupt, ai_src, OSCache, GXInit, OSTime, OSDumpContext, OS, OSSync and the 
 CodeWarrior emits relocatable objects directly. ProDG 3.8.1's linker resolves their relocations at pinned original addresses, using `--strip-unused` and `--fix-sda`. The original initialization and symbols establish `r13 = 0x80459220` and `r2 = 0x80469220`. The game places SDK `.sdata2` within the r13 bank; section names alone cannot select the register.
 
 MW `R_PPC_EMB_SDA21` references need section-relative external definitions for this linker. `sdk_build.py` supplies zero-size input sections containing symbol labels only, at validated original addresses. These anchors contain no instructions or data. Explicit input selectors prevent them from being absorbed into a source unit's data. The linker removes empty anchor sections while retaining resolved symbol values, so the verifier checks those exact values separately. All final relocations must be gone, and all compiled code/data must match. Emitted instructions are never patched.
+
+### Diagnostic strings in split OS files
+
+`OSRegisterVersion` and `__OSContextInit` use the OS compiler profile and
+restore 44 and 72 bytes of code respectively. The target places their local
+strings at `0x8045168c` in `OS.c` and `0x802deaf4` in `OSContext.c`. Both
+strings start four bytes past an eight-byte boundary. Compiling either
+function separately makes its string the first object in a new eight-byte
+aligned section. The SN linker would insert four bytes before it.
+
+The `sdk_string_fragment` field identifies a lone literal in a split SDK
+file. The build checks the original file record, local symbol and extent.
+A relocatable GNU link applies `SUBALIGN(4)` to that string section before
+the usual SN link. The build rejects changes to allocated bytes, definitions
+or relocation targets in the intermediate object. The final code and strings
+must still match the target byte for byte. The strings earn no code credit.
 
 ## Adaptations to the target
 
@@ -210,53 +226,60 @@ twelve matrix words. CPU control calls are stubbed. Gekko quantization
 writes and paired stores of a replicated zero are modeled. No privileged
 host instructions or physical hardware are involved.
 
-## Independent check of the remaining assembly routines
+## Restored SDK assembly functions
 
-This is a provenance check only. It adds no source coverage. Of the
-remaining named functions with a like-named definition in the pinned
-reference, 61 are declared as assembly functions rather than C functions
-with inline hardware operations. The full unedited reference files were
-compiled separately. Of the 61, 48 have identical instruction bytes,
-lengths and symbol binding without relocations. They account for 1,988
-bytes. Thirteen have relocations and account for another 1,568 target
-bytes. A name alone is insufficient evidence. For example, the local
-`Run` belongs to `OSReboot.c` in GR8E69 and to `OSExec.c` in this
-reference.
+The pinned SDK reference declares these **60 functions** as CodeWarrior
+`asm` definitions. They contribute **3,540 bytes of restored library code**
+across 21 fragments. The counts above include them. They are separate
+from reconstructed game C++.
 
-| Upstream file under `src/` | Identical unlinked bodies | Identical bytes | Bytes requiring relocation |
-| --- | ---: | ---: | ---: |
-| ai/ai.c | 0 | 0 | 88 |
-| base/PPCArch.c | 20 | 176 | 0 |
-| db/db.c | 0 | 0 | 16 |
-| mtx/mtx.c | 0 | 0 | 204 |
-| os/OS.c | 2 | 40 | 540 |
-| os/OSAlarm.c | 0 | 0 | 80 |
-| os/OSCache.c | 10 | 376 | 0 |
-| os/OSContext.c | 6 | 864 | 544 |
-| os/OSExec.c | 0 | 0 | 16 |
-| os/OSInterrupt.c | 3 | 76 | 80 |
-| os/OSMemory.c | 3 | 280 | 0 |
-| os/OSReset.c | 1 | 112 | 0 |
-| os/OSSync.c | 1 | 32 | 0 |
-| os/OSTime.c | 2 | 32 | 0 |
+The initial comparison used complete upstream files. It found 48
+relocation-free bodies matching 1,988 bytes and 13 names requiring
+relocation checks. One was a false lead. The reference's 60-byte `Run`
+in `OSExec.c` differs from the 16-byte `Run` in the game's `OSReboot.c`.
+That function remains original context. All twelve other candidates
+matched after linking, adding 1,552 bytes.
 
-To reproduce the check, use the full files at dolsdk2004 commit
-`2328b4164b1a98422a2255d83ce9a5a7548990cc` with the compiler flags
-and include paths from [PPCDisableSpeculation](../config/GR8E69/PPCDisableSpeculation.json).
-Use the project's recursive SDK source include path followed by the
-reference's `src` directory. Compare sized function symbols of the same
-name to the pinned game, choosing the `OSAlarm.c` definition of
-`DecrementerExceptionHandler` by the file record. Exclude any function
-whose input section has a relocation inside its extent. This comparison
-cannot establish a final link, ownership of the surrounding sections or
-the historical compiler release. All these functions remain original
-context in the verified reconstruction.
+| Upstream file under `src/` | Functions | Code bytes |
+| --- | ---: | ---: |
+| ai/ai.c | 1 | 88 |
+| base/PPCArch.c | 20 | 176 |
+| db/db.c | 1 | 16 |
+| mtx/mtx.c | 1 | 204 |
+| os/OS.c | 5 | 580 |
+| os/OSAlarm.c | 1 | 80 |
+| os/OSCache.c | 10 | 376 |
+| os/OSContext.c | 10 | 1,408 |
+| os/OSInterrupt.c | 4 | 156 |
+| os/OSMemory.c | 3 | 280 |
+| os/OSReset.c | 1 | 112 |
+| os/OSSync.c | 1 | 32 |
+| os/OSTime.c | 2 | 32 |
 
-Of the thirteen relocation cases, the 60-byte `Run` in the reference
-does not match the game's 16-byte routine. For the other twelve, a
-second experiment compiled the unchanged function bodies individually
-with the necessary declarations and SDK header constants. The project
-linker resolved their references against the game's symbols. All twelve
-isolated functions (1,552 bytes) passed native verification. This is
-evidence for the origin of the routines. None of the assembly entries
-contribute to the source or linked totals.
+AI assistance was used to select complete definitions from the
+[pinned reference](../config/GR8E69/dolphin-source.json), declare
+dependencies outside each fragment and verify the resulting native links.
+The definitions retain the reference's register names, instructions,
+labels and comments. No body was transcribed from the game. The compiler
+uses the [PPCDisableSpeculation profile](../config/GR8E69/PPCDisableSpeculation.json).
+Stripping is disabled so that local handlers referenced by original
+context keep their symbols. The manifests pin file records, including
+`OSAlarm.c` for the decrementer handler and `OSReset.c` for the local
+function `Reset`. No additional credit is given for interior entry labels.
+
+The [source test](../tests/test_dolphin_arch.py) checks the
+`assembly_definitions_sha256` digest of the complete definitions in each
+manifest's function order. It strips trailing whitespace from each line,
+uses LF separators and joins the definitions with one LF. With a local
+checkout of dolsdk2004 at `2328b4164b1a98422a2255d83ce9a5a7548990cc`,
+the following also compares every definition directly to the reference
+after verifying each upstream file hash.
+
+```sh
+DOLSDK2004_ROOT=/path/to/dolsdk2004 python3 -m unittest discover -s tests -p test_dolphin_arch.py -v
+```
+
+Separate PowerPC fixtures compare original and linked routines for
+interrupt enable and restore, time-base rollover, and cache operations
+at line boundaries. They model privileged operations and the time base.
+Hardware, exception delivery and full game execution remain untested.

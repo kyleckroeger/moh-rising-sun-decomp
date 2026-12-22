@@ -12,7 +12,8 @@ from formats import Elf32, verify_load_image
 from tool_runner import run, sha256
 from setup import ROOT, setup
 from setup_compiler import setup_compiler
-from sdk_build import compile_sdk, sdk_link_script, resolve_external
+from sdk_build import (compile_sdk, sdk_link_script, resolve_external,
+                       validate_string_fragment, place_string_fragment)
 
 
 def allocated(elf):
@@ -203,6 +204,8 @@ def validate_units(original, units):
                 raise ValueError("Original source-file record differs")
         if unit["category"] not in ("reconstructed_game", "restored_library"):
             raise ValueError("Unknown source category")
+        if "sdk_string_fragment" in unit:
+            validate_string_fragment(unit, symbols, original.sections)
         guard = unit.get('standalone_small_bss_guard', False)
         if (not isinstance(guard, bool) or (guard and
                 (not unit.get('original_file') or file_index is None
@@ -532,6 +535,9 @@ def compile_unit(unit, original, tools, compilers, work, *, comparison=False):
         raise ValueError("Unsupported compiler family")
     obj = Elf32((work / "compiled.o").read_bytes())
     validate_object(obj, unit)
+    if "sdk_string_fragment" in unit:
+        obj = place_string_fragment(unit, obj, tools, work, execute)
+        validate_object(obj, unit)
     use_small_data = family == "GC" or "sda_externals" in unit
     if use_small_data:
         script = sdk_link_script(unit, obj, original, tools, work, execute)

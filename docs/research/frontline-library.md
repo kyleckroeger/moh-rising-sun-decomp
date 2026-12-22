@@ -112,8 +112,10 @@ receive no allocation. These five comparison bodies use
 
 ## Remaining candidates and checks
 
-Fifty-two reference routines include low-level assembly. Six other GX
-functions need paired-single transfers absent from the available C
+The original survey identified 52 routines with low-level assembly.
+The [SDK follow-up](../Dolphin.md#restored-sdk-assembly-functions)
+tracks the definitions verified against the pinned reference. Six other GX
+functions needed paired-single transfers absent from the available C
 bodies. Two additional candidates had storage constraints in this survey.
 
 * `__AXOutNewFrame` accesses a 56-byte profile at `0x80426c90`, overlapping
@@ -121,8 +123,10 @@ bodies. Two additional candidates had storage constraints in this survey.
   [AXOut work](../Dolphin.md#ax-profile-storage) verifies this function
   with an address view over the existing storage.
 * `__OSContextInit` uses a string at `0x802deaf4`. The isolated GC object
-  requires eight-byte data alignment, moving the diagnostic four bytes.
-  One code byte differs. Its data and function stay in original context.
+  initially moved the diagnostic four bytes because of its eight-byte
+  section alignment. The [split string link](../Dolphin.md#diagnostic-strings-in-split-os-files)
+  now places the unmodified literal at its original address and verifies
+  both the function and the string.
 
 [Optional PowerPC tests](../../tests/test_frontline_library.py) compare
 the original and native routines on synthetic data. They cover both

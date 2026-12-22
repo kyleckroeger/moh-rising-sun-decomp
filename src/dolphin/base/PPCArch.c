@@ -1,0 +1,97 @@
+// AI-assisted selection from dolsdk2004 src/base/PPCArch.c. See docs/Dolphin.md.
+#include <dolphin.h>
+#include <dolphin/base/PPCArch.h>
+
+asm u32 PPCMfmsr() {
+    nofralloc
+    mfmsr r3
+    blr
+}
+
+asm void PPCMtmsr(register u32 newMSR) {
+    nofralloc
+    mtmsr newMSR
+    blr
+}
+
+asm u32 PPCMfhid0() {
+    nofralloc
+    mfspr r3, HID0
+    blr
+}
+
+asm void PPCMthid0(register u32 newHID0) {
+    nofralloc
+    mtspr HID0, newHID0
+    blr
+}
+
+asm u32 PPCMfl2cr() {
+    nofralloc
+    mfspr r3, L2CR
+    blr
+}
+
+asm void PPCMtl2cr(register u32 newL2cr) {
+    nofralloc
+    mtspr L2CR, newL2cr
+    blr
+}
+
+asm void PPCMtdec(register u32 newDec) {
+    nofralloc
+    mtdec newDec
+    blr
+}
+
+asm void PPCSync() {
+    nofralloc
+    sc
+    blr
+}
+
+asm void PPCHalt() {
+    nofralloc
+    sync
+loop:
+    nop
+    li r3, 0
+    nop
+    b loop
+}
+
+asm void PPCMtmmcr0(register u32 newMmcr0) {
+    nofralloc
+    mtspr MMCR0, newMmcr0
+    blr
+}
+
+asm void PPCMtmmcr1(register u32 newMmcr1) {
+    nofralloc
+    mtspr MMCR1, newMmcr1
+    blr
+}
+
+asm void PPCMtpmc1(register u32 newPmc1) {
+    nofralloc
+    mtspr PMC1, newPmc1
+    blr
+}
+
+asm void PPCMtpmc2(register u32 newPmc2) {
+    nofralloc
+    mtspr PMC2, newPmc2
+    blr
+}
+
+asm void PPCMtpmc3(register u32 newPmc3) {
+    nofralloc
+    mtspr PMC3, newPmc3
+    blr
+}
+
+asm void PPCMtpmc4(register u32 newPmc4) {
+    nofralloc
+    mtspr PMC4, newPmc4
+    blr
+}

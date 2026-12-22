@@ -1,0 +1,82 @@
+{
+  "compiler_family": "GC",
+  "compiler_version": "1.2.5n",
+  "compiler_flags": [
+    "-char",
+    "unsigned",
+    "-O4,p",
+    "-inline",
+    "auto",
+    "-sym",
+    "on",
+    "-nodefaults",
+    "-proc",
+    "gekko",
+    "-fp",
+    "hard",
+    "-Cpp_exceptions",
+    "off",
+    "-enum",
+    "int",
+    "-warn",
+    "pragmas",
+    "-requireprotos",
+    "-pragma",
+    "cats off",
+    "-D__GEKKO__",
+    "-DSDK_REVISION=1",
+    "-DRELEASE"
+  ],
+  "include_dirs": [
+    "include/dolphin-sdk",
+    "include/dolphin-sdk/libc"
+  ],
+  "id": "OSFPRInit",
+  "source": "src/dolphin/os/OSFPRInit.c",
+  "original_file": "OS.c",
+  "category": "restored_library",
+  "strip_unused": false,
+  "functions": [
+    {
+      "name": "__OSFPRInit",
+      "address": "0x80252f74",
+      "size": 296,
+      "binding": 1
+    }
+  ],
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80252f74",
+      "size": 296,
+      "type": 1
+    }
+  ],
+  "externals": {
+    "ZeroPS": "0x80452328",
+    "ZeroF": "0x80452320",
+    "__init_hardware": "0x80035668",
+    "__start": "0x80035300"
+  },
+  "undefined_in_discarded_code": [
+    "__flush_cache",
+    "__copy_rom_section",
+    "__init_bss_section",
+    "__init_registers",
+    "__init_data"
+  ],
+  "discarded_functions": [],
+  "sda_externals": [
+    "ZeroF"
+  ],
+  "original_file_index": 4275,
+  "upstream": {
+    "repository": "https://github.com/doldecomp/dolsdk2004",
+    "commit": "2328b4164b1a98422a2255d83ce9a5a7548990cc",
+    "path": "src/os/OS.c"
+  },
+  "local_externals": [
+    "ZeroPS",
+    "ZeroF"
+  ]
+}
