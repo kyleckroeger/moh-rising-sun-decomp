@@ -1,7 +1,8 @@
 # Frontline references for the script VM, HUD and scene objects
 
 The later [scene and collision follow-up](scene-partials.md) matches `CCompartment::IsVisible`,
-`CQuaternion::SetFromMatrix` and `CStaticObject::AnimUpdate`.
+`CQuaternion::SetFromMatrix`, `CStaticObject::AnimUpdate` and
+`CSoldierObject::UpdateAnimation`.
 Measurements below are those of the original batch.
 
 Codex assisted this review of 41 candidates against the pinned GR8E69 image.

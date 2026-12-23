@@ -1,7 +1,19 @@
 {
-  "id": "compare_cdb_object_line",
+  "id": "cdb_object_line",
   "source": "src/geometry/cdb_object_line.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -33,11 +45,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "cdbobject.cpp",
-  "original_file_index": 533,
-  "evidence": "docs/research/collision-distance-traversal.md",
-  "profile_from": "cdbgeom_box_plane.json",
-  "comparison_functions": [
-    "TestCollision__C10CCDBObjectRC6CLine3R10CCollisionb"
-  ],
-  "context_units": []
+  "original_file_index": 533
 }

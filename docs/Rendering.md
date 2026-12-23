@@ -1191,13 +1191,12 @@ and literal placement without exercising hardware rendering.
 
 These functions compile under existing unit profiles with `DECOMP_COMPARE`.
 Native similarity measures instruction correspondence. The original code
-remains in the verified image for each path in the table. `ExecuteDraw` and
-`CCompartment::Draw`, also described here, now match.
+remains in the verified image for each path in the table. `ExecuteDraw`,
+`InitDecalFromCollision` and `CCompartment::Draw`, also described here, now match.
 
 | Function | Similarity | Main remaining differences |
 | --- | ---: | --- |
 | CDecalManager::AcquireDecal | 99.62% | Registers for the list-size walk |
-| CDecalManager::InitDecalFromCollision | 66.37% | Vector temporaries, cross products and transformed corner stores |
 | CGlareResource::Init | 99.85% | The first zero constant uses f0 instead of f11 |
 | CGlare::IsVisible | 77.36% | Stack addresses and copying the temporary position into COORD3 |
 

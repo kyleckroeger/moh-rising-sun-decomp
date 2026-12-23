@@ -1,7 +1,19 @@
 {
-  "id": "compare_box_box_partial",
+  "id": "box_box_partial",
   "source": "src/geometry/box_box_partial.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -34,11 +46,5 @@
   "original_file_index": 1316,
   "local_externals": [
     "BoxBoxTest__Fff5EAxisRfT3R5EAxis"
-  ],
-  "evidence": "docs/research/collision-batch.md",
-  "profile_from": "cdbgeom_box_plane.json",
-  "comparison_functions": [
-    "TestCollision__C7CVolBoxRC7CVolBoxR10CCollisionb"
-  ],
-  "context_units": []
+  ]
 }

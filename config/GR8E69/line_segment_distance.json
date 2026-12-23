@@ -1,7 +1,20 @@
 {
-  "id": "compare_line_segment_distance",
+  "id": "line_segment_distance",
   "source": "src/geometry/line_segment_distance.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-ffast-math"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -27,11 +40,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "line.cpp",
-  "original_file_index": 552,
-  "evidence": "docs/research/collision-distance-traversal.md",
-  "profile_from": "cdbgeom_box_plane.json",
-  "comparison_functions": [
-    "GetSquaredDistanceBetweenSegments__C6CLine3RC6CLine3RfT2Pf"
-  ],
-  "context_units": []
+  "original_file_index": 552
 }

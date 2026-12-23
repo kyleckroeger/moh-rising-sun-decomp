@@ -1,7 +1,22 @@
 {
-  "id": "compare_compartment_geom_ext",
+  "id": "compartment_geom_ext",
   "source": "src/geometry/compartment_geom_ext.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/stlport-runtime",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -36,11 +51,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "compartment.cpp",
-  "original_file_index": 517,
-  "comparison_functions": [
-    "InitGeomExt__12CCompartmentP13PartitionNode"
-  ],
-  "context_units": [],
-  "evidence": "docs/research/level-setup.md",
-  "profile_from": "compartment_instance_storage.json"
+  "original_file_index": 517
 }

@@ -1,7 +1,22 @@
 {
-  "id": "compare_mesh_init",
+  "id": "mesh_init",
   "source": "src/staticmesh/mesh_init.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -66,11 +81,5 @@
   "local_externals": [
     "g_animShapesMap",
     "SHAPE_SYMBOLPREFIX"
-  ],
-  "comparison_functions": [
-    "Init__11CStaticMesh"
-  ],
-  "context_units": [],
-  "profile_from": "ai_AnimationBank.json",
-  "evidence": "docs/research/static-mesh-init.md"
+  ]
 }

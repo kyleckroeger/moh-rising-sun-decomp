@@ -1,6 +1,7 @@
 # Procedural particle bounds and drawing
 
-The later [scene and collision follow-up](scene-partials.md) matches `CParticleSystem::UpdateBoundingBox`.
+The later [scene and collision follow-up](scene-partials.md) matches `CParticleSystem::UpdateBoundingBox` and
+`CParticleSystem::Render`.
 Measurements below are those of the original batch.
 
 Codex reconstructed the GR8E69 Disc 1 revision 0 game functions with AI assistance. The particle views in [ParticleRecipes.md](../ParticleRecipes.md) supply the recipe getters, flag ordering and the 400-byte pool stride. The camera slots at table offsets 168, 184, 192 and 200 return position, right, forward and up. The distinction between the observed virtual table offsets and the inferred helper names matters for the checks below.
@@ -24,7 +25,7 @@ The draw context reads the fog pointer at +0xd8. Mode 1 at fog offset +0x48 sele
 
 The bounds routine adapts [Frontline's CC0 particle bounds](https://github.com/kyleckroeger/moh-frontline-decomp/blob/0c72cd69ec2edfdf286e1ebfe90cb466daaca801/src/game/particlesystem.cpp#L458) by kyleckroeger and contributors. Rising Sun uses its own getters, screen tick rate, clock and flag bit 0x20000000. The vectors at +0x40 and +0x50 store the final extents, +0x60 and +0x70 cache local bounds and +0x80 holds the center. Axis extrema follow v⋅t + a⋅t² over the lifetime. The moving pass checks a second set of extrema and adds the local bounds. All 28 constant bytes verify. Register allocation, stack temporaries and floating-point scheduling differ.
 
-The renderer reads the same center and stores squared camera distance at +0x148. It uses three emission tick fields at +0x154 through +0x15c. Each emitted quad consumes eleven successive random values, including a rotation value even when rotation is disabled. The draft preserves the scale applied to alpha, the repeated last alpha endpoint, render-type blend selection and the four 32-byte slots in m_PVerts. The single final random scale at 0x80299cb0 is a separate four-byte section after the complete 80-byte conversion and literal pool. This keeps its natural alignment independent of double literals and preserves the next getter's pool. All generated data bytes verify. Private state is bound to the original particlesystem.cpp file record. Temporary lifetimes, member names, inline boundaries, scheduling and floating-point evaluation order remain uncertain.
+The renderer reads the same center and stores squared camera distance at +0x148. It uses three emission tick fields at +0x154 through +0x15c. Each emitted quad consumes eleven successive random values, including a rotation value even when rotation is disabled. The draft preserves the scale applied to alpha, the repeated last alpha endpoint, render-type blend selection and the four 32-byte slots in m_PVerts. The routine and the three getters after it are one unit, because their literals form one pool that ends at 0x80299cc0. Private state is bound to the original particlesystem.cpp file record. Member names and inline boundaries remain uncertain.
 
 ## Pool, timing and visibility
 
@@ -51,4 +52,4 @@ instruction order. The helper boundaries and temporary names are inferred.
 
 ## Checks
 
-After building exact units and comparisons, run `python3 -m unittest discover -s tests -p test_particle_drawing.py -v` with Unicorn available. The tests compare the original and native PowerPC functions, including cached and moving bounds, fog clamping, throttled and inactive emission, rotation, the final seed and the sequence of quad FIFO writes. The render probes stub engine, device, rotation and GX calls and retain the original recipe getters. They supply explicit seed and matrix getter stubs because the longer draft overlaps those entry points in isolation. The probes compare floating traces rounded to six decimal places. They do not exercise real graphics hardware, arbitrary recipe contents or gameplay.
+After building exact units and comparisons, run `python3 -m unittest discover -s tests -p test_particle_drawing.py -v` with Unicorn available. The tests compare the original and native PowerPC functions, including cached and moving bounds, fog clamping, throttled and inactive emission, rotation, the final seed and the sequence of quad FIFO writes. The render probes stub engine, device, rotation and GX calls and retain the original recipe getters. They supply explicit seed and matrix getter stubs so both builds receive the same values. The probes compare floating traces rounded to six decimal places. They do not exercise real graphics hardware, arbitrary recipe contents or gameplay.

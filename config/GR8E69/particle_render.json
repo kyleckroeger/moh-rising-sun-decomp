@@ -1,26 +1,33 @@
 {
-  "id": "compare_particle_render",
+  "id": "particle_render",
   "source": "src/particles/ParticleRender.cpp",
   "category": "reconstructed_game",
-  "profile_from": "particlesystem_draw.json",
-  "evidence": "docs/research/particle-drawing.md",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-ffast-math"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
       "address": "0x8005f8d8",
-      "size": 6084
+      "size": 6264
     },
     {
       "name": ".rodata",
       "address": "0x80299c60",
-      "size": 80
-    },
-    {
-      "name": ".rodata.seed",
-      "address": "0x80299cb0",
-      "size": 4,
-      "target_name": ".rodata"
+      "size": 96
     }
   ],
   "functions": [
@@ -29,12 +36,32 @@
       "address": "0x8005f8d8",
       "size": 6084,
       "binding": 1
+    },
+    {
+      "name": "GetSeed__C15CParticleSystem",
+      "address": "0x8006109c",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "GetLocalToWorld__C15CParticleSystemR7CMatrix",
+      "address": "0x800610a4",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "GetSystemInitialVelocity__C15CParticleSystemR8CVector3",
+      "address": "0x800610d0",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "GetSystemAcceleration__C15CParticleSystemR8CVector3",
+      "address": "0x80061110",
+      "size": 64,
+      "binding": 1
     }
   ],
-  "comparison_functions": [
-    "Render__15CParticleSystemR12CDrawContext"
-  ],
-  "context_units": [],
   "externals": {
     "GetState__Q24EAGL12DrawTextured": "0x801e84fc",
     "SetTransparencyMethod__Q24EAGL12GeoPrimStateQ24EAGL18TransparencyMethod": "0x801df238",
@@ -45,7 +72,6 @@
     "SetCullEnable__Q24EAGL12GeoPrimStateb": "0x801df1e0",
     "GetRenderType__C15CParticleSystem": "0x80061150",
     "InitClass__7CMatrix": "0x8007a9b4",
-    "GetLocalToWorld__C15CParticleSystemR7CMatrix": "0x800610a4",
     "GetFogEnable__C15CParticleSystem": "0x8006157c",
     "sqrtf": "0x80270538",
     "GetFogValue__12CDrawContextfRf": "0x8012e8d8",
@@ -56,12 +82,9 @@
     "GetEmmisionDelay__C15CParticleSystem": "0x80061180",
     "GetEmmisionRate__C15CParticleSystem": "0x80061168",
     "GetParticleLifetime__C15CParticleSystem": "0x800611b0",
-    "GetSeed__C15CParticleSystem": "0x8006109c",
     "GetParticleSize__C15CParticleSystemR8CVector3T1Rf": "0x80061400",
     "GetParticlePosition__C15CParticleSystemR8CVector3T1": "0x80061474",
     "GetParticleVelocity__C15CParticleSystemR8CVector3T1": "0x800614d8",
-    "GetSystemInitialVelocity__C15CParticleSystemR8CVector3": "0x800610d0",
-    "GetSystemAcceleration__C15CParticleSystemR8CVector3": "0x80061110",
     "GetParticleAcceleration__C15CParticleSystemR8CVector3": "0x8006153c",
     "GetParticleColor__C15CParticleSystemR6CColorN31": "0x800612e8",
     "GetParticleRotation__C15CParticleSystemRfT1": "0x800611c8",
@@ -109,20 +132,21 @@
     "_12EAGLInternal.gGlobalModelViewProjectionMatrix": "0x803ff2f4",
     "_12EAGLInternal.gGlobalViewMatrix": "0x803ff1f4",
     "_12EAGLInternal.gGlobalModelViewMatrix": "0x803ff274",
-    "_Q24EAGL9TevStages.gTevStages": "0x802d2470"
+    "_Q24EAGL9TevStages.gTevStages": "0x802d2470",
+    "__as__7CMatrixRC7CMatrix": "0x8007aa38"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "particlesystem.cpp",
   "original_file_index": 426,
   "local_externals": [
-    "g_pContext",
-    "g_DefaultCameraHalfWidth",
     "eagl_draw_tex",
+    "g_DefaultCameraHalfWidth",
+    "g_FogValue",
     "g_bThrottleParticles.6061",
-    "throttleThreshold.6062",
-    "missedFramesAverage.6063",
     "g_fSizeScale",
-    "g_FogValue"
+    "g_pContext",
+    "missedFramesAverage.6063",
+    "throttleThreshold.6062"
   ]
 }

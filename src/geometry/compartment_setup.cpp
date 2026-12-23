@@ -4,7 +4,7 @@
 #include "SerializeInput.h"
 #include "EAGLDynamicLoader.h"
 #include "EAGLLoader.h"
-#include "Compartment.h"
+#include "CompartmentStorage.h"
 #include "CompartmentGeometry.h"
 #include "CompartmentInstanceData.h"
 #include "CompartmentSymbols.h"
@@ -43,7 +43,20 @@ typedef char CheckInstanceRecord[sizeof(InstanceDef) == 96 ? 1 : -1];
 typedef char CheckMaterialSize[sizeof(CompartmentMaterials::Material) == 68 ? 1 : -1];
 typedef char CheckAnimatedShape[sizeof(AnimShape) == 60 ? 1 : -1];
 
-static inline void ReadBlock(Serialize::Any &stream, const SerializedBlock &block) {
+// Inferred: one 128-byte aligned block in the stream; the size is rounded up to the alignment.
+struct FileBlock {
+    void *pointer;
+    void *data;
+    unsigned int size;
+    unsigned int align;
+    FileBlock(void *&pointer, unsigned int size, unsigned int alignment) : pointer(&pointer), data(pointer), size(size) {
+        align = alignment;
+        this->size = RoundUp(this->size, align);
+    }
+};
+
+static inline void ReadBlock(Serialize::Any &stream, void *&data, unsigned int size) {
+    FileBlock block(data, size, 128);
     if (stream.serialize_ptr(block.pointer, block.data)) {
         stream.start(block.data, block.size, block.align);
         stream.serialize(block.data, 1, block.size);
@@ -51,74 +64,89 @@ static inline void ReadBlock(Serialize::Any &stream, const SerializedBlock &bloc
     }
 }
 
-static inline void ReadFiles(Serialize::Any &stream, CompartmentModelData *&files) {
+// Inferred: the file tables are padded to whole words.
+static inline unsigned int PadSize(const unsigned int &size, const unsigned int &align) {
+    unsigned int padded = size + align - 1;
+    return padded - padded % align;
+}
+
+static inline Serialize::Any &operator<<(Serialize::Any &stream, CompartmentModelData *&files) {
     if (!stream.serialize_ptr(&files, files))
-        return;
-    stream.start(files, 4 + 8 * files->count, 4);
+        return stream;
+    stream.start(files, PadSize(sizeof(CompartmentModelData) + (files->count - 1) * sizeof(CompartmentModelData::Entry), 4), 4);
     CompartmentModelData &table = *files;
     stream << table.count;
     for (int i = 0; i < table.count; ++i) {
         CompartmentModelData::Entry &entry = table.entries[i];
         stream << entry.size;
-        ReadBlock(stream, SerializedBlock(&entry.data, entry.data, entry.size, 128));
+        ReadBlock(stream, entry.data, entry.size);
     }
     stream.finish(files);
+    return stream;
 }
 
-static inline void ReadMaterials(Serialize::Any &stream, CompartmentMaterials *&materials) {
+static inline void ReadMaterial(Serialize::Any &stream, CompartmentMaterials::Material *&slot) {
+    if (stream.serialize_ptr(&slot, slot)) {
+        stream.start(slot, sizeof(*slot), 4);
+        CompartmentMaterials::Material &m = *slot;
+        stream << m.unknown00[0] << m.unknown00[1] << m.unknown00[2] << m.unknown00[3];
+        stream << m.updateFrame << m.bindings << m.model << m.firstGroup << m.index << m.count;
+        for (int j = 0; j < m.count; ++j) {
+            unsigned int *words = m.entries[j].words;
+            stream << words[0] << words[1] << words[2] << words[3] << words[4] << words[5] << words[6];
+        }
+        stream.finish(slot);
+    }
+}
+
+static inline Serialize::Any &operator<<(Serialize::Any &stream, CompartmentMaterials *&materials) {
     if (!stream.serialize_ptr(&materials, materials))
-        return;
+        return stream;
     stream.start(materials, 4 + 4 * materials->count, 4);
     CompartmentMaterials &table = *materials;
     stream << table.count;
     for (int i = 0; i < table.count; ++i) {
-        CompartmentMaterials::Material *&slot = table.entries[i];
-        if (stream.serialize_ptr(&slot, slot)) {
-            stream.start(slot, sizeof(*slot), 4);
-            CompartmentMaterials::Material &m = *slot;
-            stream << m.unknown00[0] << m.unknown00[1] << m.unknown00[2] << m.unknown00[3];
-            stream << m.updateFrame << m.bindings << m.model << m.firstGroup << m.index << m.count;
-            for (int j = 0; j < m.count; ++j) {
-                unsigned int *words = m.entries[j].words;
-                stream << words[0] << words[1] << words[2] << words[3] << words[4] << words[5] << words[6];
-            }
-            stream.finish(slot);
-        }
+        ReadMaterial(stream, table.entries[i]);
     }
     stream.finish(materials);
+    return stream;
 }
 
-static inline void ReadInstances(Serialize::Any &stream, CompartmentInstanceTable *&instances) {
+static inline void ReadInstance(Serialize::Any &stream, InstanceDef *&slot) {
+    if (stream.serialize_ptr(&slot, slot)) {
+        stream.start(slot, sizeof(InstanceDef), 4);
+        InstanceDef &def = *slot;
+        stream << def.models;
+        stream << def.variationCount << def.type;
+        for (int j = 0; j < def.variationCount; ++j) {
+            InstanceDef::Variation &v = def.variations[j];
+            unsigned int *m = v.matrix;
+            stream << m[0] << m[1] << m[2] << m[3];
+            stream << m[4] << m[5] << m[6] << m[7];
+            stream << m[8] << m[9] << m[10] << m[11];
+            stream << m[12] << m[13] << m[14] << m[15];
+            stream << v.extra[0] << v.extra[1];
+        }
+        stream.finish(slot);
+    }
+}
+
+static inline Serialize::Any &operator<<(Serialize::Any &stream, CompartmentInstanceTable *&instances) {
     if (!stream.serialize_ptr(&instances, instances))
-        return;
+        return stream;
     stream.start(instances, 4 + 4 * instances->count, 4);
     CompartmentInstanceTable &table = *instances;
     stream << table.count;
     for (int i = 0; i < table.count; ++i) {
-        InstanceDef *&slot = table.entries[i];
-        if (stream.serialize_ptr(&slot, slot)) {
-            stream.start(slot, sizeof(InstanceDef), 4);
-            InstanceDef &def = *slot;
-            ReadFiles(stream, def.models);
-            stream << def.variationCount << def.type;
-            for (int j = 0; j < def.variationCount; ++j) {
-                InstanceDef::Variation &v = def.variations[j];
-                unsigned int *m = v.matrix;
-                stream << m[0] << m[1] << m[2] << m[3];
-                stream << m[4] << m[5] << m[6] << m[7];
-                stream << m[8] << m[9] << m[10] << m[11];
-                stream << m[12] << m[13] << m[14] << m[15];
-                stream << v.extra[0] << v.extra[1];
-            }
-            stream.finish(slot);
-        }
+        ReadInstance(stream, table.entries[i]);
     }
     stream.finish(instances);
+    return stream;
 }
 
-static inline void ReadPrimers(Serialize::Any &stream, PrimerTable *&primers) {
+static inline Serialize::Any &operator<<(Serialize::Any &stream, PrimerTable *&primers) {
     if (!stream.serialize_ptr(&primers, primers))
-        return;
+        return stream;
     // The stream reserves 20 bytes per range but visits pairs of consecutive words.
     stream.start(primers, 12 + 20 * primers->count, 4);
     PrimerTable &table = *primers;
@@ -126,74 +154,74 @@ static inline void ReadPrimers(Serialize::Any &stream, PrimerTable *&primers) {
     for (int i = 0; i < table.count; ++i)
         stream << table.ranges[i].unknown00 << table.ranges[i].start;
     stream.finish(primers);
+    return stream;
 }
 
+// Inferred: visits every part of the compartment file and returns its header.
 static inline CPTHeader *ReadCompartment(Serialize::In &stream) {
     Serialize::In::Ranges ranges;
     stream.ranges = &ranges;
     CPTHeader *header = (CPTHeader *)stream.base;
     stream.start(header, sizeof(CPTHeader), 4);
-    stream << header->unknown00 << header->size << header->textureSize;
-    ReadBlock(stream, SerializedBlock(&header->textures, (void *)header->textures, header->textureSize, 128));
-    stream << header->unknown10;
-    ReadFiles(stream, header->animated);
-    stream << header->unknown18;
-    ReadFiles(stream, header->registered);
-    stream << header->unknown20;
-    ReadFiles(stream, header->swaps);
-    stream << header->unknown28;
-    ReadFiles(stream, header->models);
-    stream << header->unknown38;
-    ReadMaterials(stream, header->materials);
-    stream << header->unknown30;
-    ReadInstances(stream, header->instances);
+    stream << header->unknown00;
+    stream << header->size;
+    stream << header->textureSize;
+    ReadBlock(stream, (void *&)header->textures, header->textureSize);
+    stream << header->unknown10 << header->animated;
+    stream << header->unknown18 << header->registered;
+    stream << header->unknown20 << header->swaps;
+    stream << header->unknown28 << header->models;
+    stream << header->unknown38 << header->materials;
+    stream << header->unknown30 << header->instances;
     stream << header->unknown40;
-    ReadPrimers(stream, header->primers[0]);
-    ReadPrimers(stream, header->primers[1]);
-    stream << header->root << header->detailOffset;
+    stream << header->primers[0];
+    stream << header->primers[1];
+    stream << header->root;
+    stream << header->detailOffset;
     stream.finish(header);
     stream.ranges = 0;
     return header;
 }
 
 typedef _STL::vector<AnimShape> ShapeList;
-typedef _STL::vector<EAGL::Model *> ModelList;
-typedef _STL::vector<EALA::Resource::Pointer<EALA::EAGLLoader> > LoaderList;
 
-static inline void RegisterFile(char *name, ShapeFile *file) {
-    SHAPE_name(file, 0, name + 6);
-    name[10] = 0;
-    SHAPE *first = file->Shape(0);
-    bool found = false;
-    EAGL::DynamicLoader::GetRegisteredVar(name, found);
-    if (!found)
-        EAGL::DynamicLoader::RegisterVar(name, first);
+typedef EAGL::Model::VariableTable::Iterator VariableIterator;
+static inline bool operator==(const VariableIterator &a, const VariableIterator &b) { return a.variable == b.variable; }
+
+// Inferred: helpers that look up a model variable by name; Init uses them to find texture bindings.
+static inline bool GetData(EAGL::Model::Variable *variable, void *&data) {
+    if (variable->IsModifiable()) {
+        data = variable->data;
+        return true;
+    }
+    return false;
 }
 
-static inline void BindSwap(AnimShape &shape, EAGL::Model *model, const char *pattern, const char *group) {
-    EAGL::TAR *tar = 0;
-    const char *groupName = model->GroupName(atoi(group));
-    char text[256];
-    if (groupName) {
-        sprintf(text, pattern, groupName);
+static inline void FindVariable(EAGL::Model::VariableTable &table, const char *const &name, void *&value) {
+    void *data = 0;
+    VariableIterator it = table.find_first(name);
+    if (!(it == table.end())) {
+        if (GetData(it.variable, data))
+            value = data;
+    }
+}
+
+static inline const char *GroupVariableName(char *text, const char *pattern, const char *group) {
+    if (group) {
+        sprintf(text, pattern, group);
         pattern = text;
     }
-    EAGL::Model::VariableTable &table = model->variableTable;
-    EAGL::Model::VariableTable::Iterator it = table.find_first(pattern);
-    if (it != table.end() && it.variable->IsModifiable())
-        tar = (EAGL::TAR *)it.variable->data;
-    if (tar)
-        shape.RegisterTAR(*tar);
+    return pattern;
 }
 
-static inline void BindShapes(ShapeList &shapes, ModelList &models) {
-    for (ShapeList::iterator it = shapes.begin(); it != shapes.end(); ++it) {
-        for (unsigned int i = 0; i < models.size(); ++i) {
-            EAGL::Model::TARList tars = models[i]->GetTARList(it->name);
-            for (int j = 0; j < tars.count; ++j)
-                it->RegisterTAR(tars[j]);
-        }
-    }
+static inline void FindGroupVariable(EAGL::Model *model, const char *pattern, const char *group, void *&value) {
+    char text[256];
+    value = 0;
+    FindVariable(model->variableTable, GroupVariableName(text, pattern, group), value);
+}
+
+static inline int TextureCount(const EAGL::Model::TARList &list) {
+    return list.count;
 }
 
 static inline void RemoveFiles(CompartmentModelData *table) {
@@ -205,44 +233,58 @@ static inline void RemoveFiles(CompartmentModelData *table) {
 
 void CCompartment::Init(CRtcFile *file) {
     LevelAllocationScope allocation("CCompartment::Init");
-    unsigned int detailSize = 0;
+    unsigned int detailSize;
     if (primerTable->detailOffset) {
         detailDatabase = (CDB *)((char *)primerTable + primerTable->detailOffset);
         detailVolume.Init(detailDatabase);
         detailSize = detailDatabase->byteSize;
     } else {
         detailDatabase = 0;
+        detailSize = 0;
     }
     Serialize::In stream((char *)primerTable, primerTable->size - detailSize);
     primerTable = ReadCompartment(stream);
     char textureName[16];
     strcpy(textureName, SHAPE_SYMBOLPREFIX);
-    ShapeList &animated = (ShapeList &)animShapes;
-    ShapeList &swaps = (ShapeList &)swapShapes;
-    ModelList &loaded = (ModelList &)models;
-    LoaderList &loaders = *(LoaderList *)unknowncc;
     if (primerTable->animated) {
         int count = primerTable->animated->count;
-        animated.reserve(count);
+        animShapes.reserve(count);
         CompartmentModelData::Entry *files = primerTable->animated->entries;
         for (int i = 0; i < count; ++i) {
-            RegisterFile(textureName, (ShapeFile *)files[i].data);
-            animated.push_back(AnimShape(*(ShapeFile *)files[i].data));
+            CompartmentModelData::Entry &entry = files[i];
+            SHAPE_name(entry.data, 0, textureName + 6);
+            textureName[10] = 0;
+            ShapeFile *shapes = (ShapeFile *)entry.data;
+            SHAPE *first = shapes->Shape(0);
+            bool found = false;
+            EAGL::DynamicLoader::GetRegisteredVar(textureName, found);
+            if (!found)
+                EAGL::DynamicLoader::RegisterVar(textureName, first);
+            animShapes.push_back(AnimShape(*(ShapeFile *)entry.data));
         }
     }
     if (primerTable->registered) {
         int count = primerTable->registered->count;
         CompartmentModelData::Entry *files = primerTable->registered->entries;
-        for (int i = 0; i < count; ++i)
-            RegisterFile(textureName, (ShapeFile *)files[i].data);
+        for (int i = 0; i < count; ++i) {
+            SHAPE_name(files[i].data, 0, textureName + 6);
+            textureName[10] = 0;
+            ShapeFile *shapes = (ShapeFile *)files[i].data;
+            SHAPE *first = shapes->Shape(0);
+            bool found = false;
+            EAGL::DynamicLoader::GetRegisteredVar(textureName, found);
+            if (!found)
+                EAGL::DynamicLoader::RegisterVar(textureName, first);
+        }
     }
     if (primerTable->models) {
         int count = primerTable->models->count;
-        loaded.reserve(count);
+        models.reserve(count);
         loaders.reserve(count);
         CompartmentModelData::Entry *entries = primerTable->models->entries;
         for (int i = 0; i < count; ++i) {
-            if (!entries[i].size)
+            CompartmentModelData::Entry &entry = entries[i];
+            if (!entry.size)
                 continue;
             void *relocations = 0;
             if (file) {
@@ -251,13 +293,13 @@ void CCompartment::Init(CRtcFile *file) {
                 file->GetRelocationTable(table);
                 relocations = table.data;
             }
-            loaders.push_back(EALA::EAGLLoader::LoadFromMemory(entries[i].data, entries[i].size,
+            loaders.push_back(EALA::EAGLLoader::LoadFromMemory(entry.data, entry.size,
                                                              relocations, primerTable->textures));
             EAGL::DynamicLoader *loader = loaders.back()->dynamicLoader;
             EAGL::DynamicLoader::Symbol symbol;
             int cursor = 0;
             loader->GetNextSymbol(EAGL::DynamicLoader::ModelType, cursor, symbol);
-            loaded.push_back((EAGL::Model *)symbol.data);
+            models.push_back((EAGL::Model *)symbol.data);
             loader->Release();
         }
         InitGeomExt((PartitionNode *)primerTable->root);
@@ -271,37 +313,44 @@ void CCompartment::Init(CRtcFile *file) {
         int count = primerTable->swaps->count;
         int registeredCount = primerTable->registered->count;
         CompartmentModelData::Entry *registered = primerTable->registered->entries;
-        swaps.reserve(count);
+        swapShapes.reserve(count);
         CompartmentModelData::Entry *entries = primerTable->swaps->entries;
         for (int i = 0; i < count; ++i) {
             CompartmentSwap *swap = (CompartmentSwap *)entries[i].data;
             ShapeFile *source = 0;
+            bool found = false;
             for (int j = 0; j < registeredCount; ++j) {
-                union { unsigned int tag; char text[8]; } name;
-                ShapeFile *candidate = (ShapeFile *)registered[j].data;
-                SHAPE_name(candidate, 0, name.text);
-                if (name.tag == swap->name) {
-                    source = candidate;
+                unsigned int name;
+                source = (ShapeFile *)registered[j].data;
+                SHAPE_name(source, 0, (char *)&name);
+                if (name == swap->name) {
+                    found = true;
                     break;
                 }
             }
-            if (!source)
+            if (!found)
                 continue;
-            swap->shapeIndex = swaps.size();
-            swaps.push_back(AnimShape());
-            AnimShape &shape = swaps.back();
+            swap->shapeIndex = swapShapes.size();
+            swapShapes.push_back(AnimShape());
+            AnimShape &shape = swapShapes.back();
             shape.Init(*source);
             shape.state = AnimShape::StateO;
             shape.StepToNextFrame();
-            for (unsigned int j = 0; j < loaded.size(); ++j) {
+            for (unsigned int j = 0; j < models.size(); ++j) {
                 int model = swap->model;
                 ChangeEndian(model);
                 if (model == j) {
                     static const char *tarVarNames[] = {
                         "TAR::VId_0::%s::Texture", "TAR::VId_0::%s::Texture1", "TAR::VId_0::%s::Texture2"
                     };
-                    for (const char **p = tarVarNames; p <= tarVarNames + 2; ++p)
-                        BindSwap(shape, loaded[j], *p, swap->group);
+                    for (int k = 0; k < 3; ++k) {
+                        void *tar = 0;
+                        int index = atoi(swap->group);
+                        const char *group = models[j]->GroupName(index);
+                        FindGroupVariable(models[j], tarVarNames[k], group, tar);
+                        if (tar)
+                            shape.RegisterTAR(*(EAGL::TAR *)tar);
+                    }
                 }
             }
         }
@@ -310,8 +359,22 @@ void CCompartment::Init(CRtcFile *file) {
         RemoveFiles(primerTable->animated);
     if (primerTable->registered && primerTable->models)
         RemoveFiles(primerTable->registered);
-    BindShapes(animated, loaded);
-    BindShapes((ShapeList &)g_GlobalCpt.animShapes, loaded);
+    for (ShapeList::iterator it = animShapes.begin(); it != animShapes.end(); ++it) {
+        for (unsigned int i = 0; i < models.size(); ++i) {
+            EAGL::Model::TARList tars = models[i]->GetTARList(it->name);
+            for (int j = 0; j < TextureCount(tars); ++j)
+                it->RegisterTAR(tars[j]);
+        }
+    }
+    if (!g_GlobalCpt.animShapes.empty()) {
+        for (ShapeList::iterator it = g_GlobalCpt.animShapes.begin(); it != g_GlobalCpt.animShapes.end(); ++it) {
+            for (unsigned int i = 0; i < models.size(); ++i) {
+                EAGL::Model::TARList tars = models[i]->GetTARList(it->name);
+                for (int j = 0; j < TextureCount(tars); ++j)
+                    it->RegisterTAR(tars[j]);
+            }
+        }
+    }
 
     if (this != &g_GlobalCpt && primerTable->materials) {
         BuildSymbolLookup();
@@ -324,7 +387,8 @@ void CCompartment::Init(CRtcFile *file) {
             primerTable->materials->entries[i]->bindings->reserve(end - first);
             for (int j = first; j < end; ++j) {
                 char variable[80];
-                sprintf(variable, "MOHMatrix::%s::MatAnim%d", loaded[model]->GroupName(j), m->index);
+                const char *group = models[model]->GroupName(j);
+                sprintf(variable, "MOHMatrix::%s::MatAnim%d", group, m->index);
                 void *data = 0;
                 GetVariableFromSymbolLookup(data, variable, 0, model);
                 primerTable->materials->entries[i]->bindings->push_back(data);
@@ -335,10 +399,10 @@ void CCompartment::Init(CRtcFile *file) {
             symbols = 0;
         }
     }
-    for (int i = 0; i < (int)loaded.size(); ++i) {
-        int count = loaded[i]->groupCount;
+    for (int i = 0; i < (int)models.size(); ++i) {
+        int count = models[i]->groupCount;
         for (int j = 0; j < count; ++j)
-            loaded[i]->GetGroup(j)->visible = 0;
+            models[i]->GetGroup(j)->visible = 0;
     }
     drawEnabled = 1;
 }
