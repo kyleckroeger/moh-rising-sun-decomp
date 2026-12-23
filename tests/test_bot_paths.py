@@ -515,10 +515,11 @@ class BotPaths(unittest.TestCase):
             r.wf(START, 1, 2, 3)
             r.wf(END, 4, 5, 6)
             r.at('CheckVisionLineToEnvironment__15CAIFilterGlobalRC8CVector3T1P10ISceneNodeT3', check_line)
-            self.assertEqual(r.call('IsPointVisible__FRC8CVector3T0', START, END), 1 - blocked)
+            self.assertEqual(r.call('IsPointVisible__FRC8CVector3T0', START, END), blocked ^ 1)
             return r.trace
 
-        for blocked in (0, 1):
+        # Environment queries return an integer. The original toggles only bit zero.
+        for blocked in (0, 1, 2, 3):
             self.check('BotPointVisible', run)
 
     def test_cover_direction(self):

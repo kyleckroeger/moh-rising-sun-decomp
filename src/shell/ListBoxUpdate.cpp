@@ -1,5 +1,4 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/frontend-online-menus.md.
-#ifdef DECOMP_COMPARE
 #include "ListBoxDisplay.h"
 
 struct RowScripts { char hide[8], highlight[12], idle[8]; };
@@ -45,11 +44,15 @@ void ListBox::Update() {
                 int length = strlen(value);
                 float width, height;
                 font->GetRenderedSize(value, width, height);
-                float limit = fieldWidth;
-                while (!(width <= limit)) {
-                    --length;
-                    Shorten(text, value, length);
-                    font->GetRenderedSize(text, width, height);
+                float available;
+                if (!(width <= fieldWidth)) {
+                    do {
+                        char *buffer = text;
+                        --length;
+                        available = fieldWidth;
+                        Shorten(buffer, value, length);
+                        font->GetRenderedSize(buffer, width, height);
+                    } while (width > available);
                 }
                 SetString((FEStringObject *)object, text);
                 object->flags |= 0x00400000;
@@ -57,4 +60,3 @@ void ListBox::Update() {
         }
     }
 }
-#endif

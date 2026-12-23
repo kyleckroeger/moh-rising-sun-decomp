@@ -1,7 +1,21 @@
 {
-  "id": "compare_shell_ListBoxUpdate",
+  "id": "shell_ListBoxUpdate",
   "source": "src/shell/ListBoxUpdate.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/stlport-runtime",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-containers"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -18,13 +32,15 @@
       "name": ".rodata.field",
       "address": "0x802b0698",
       "size": 16,
-      "target_name": ".rodata"
+      "target_name": ".rodata",
+      "shared_from": "shell_ListBoxScripts"
     },
     {
       "name": ".rodata.dots",
       "address": "0x802b06a8",
       "size": 4,
-      "target_name": ".rodata"
+      "target_name": ".rodata",
+      "shared_from": "shell_ListBoxScripts"
     },
     {
       "name": ".rodata.styles",
@@ -64,13 +80,5 @@
   "original_file_index": 1601,
   "local_externals": [
     "s_xsNull"
-  ],
-  "profile_from": "shell_ListBoxScripts.json",
-  "evidence": "docs/research/frontend-online-menus.md",
-  "comparison_functions": [
-    "Update__7ListBox"
-  ],
-  "context_units": [
-    "shell_ListBoxScripts"
   ]
 }

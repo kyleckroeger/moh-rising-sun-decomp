@@ -415,21 +415,18 @@ The destructor, `Display` and the rest of the class remain original.
 
 ## Maintained partial loading functions
 
-Two previously parked functions remain registered comparisons using the accepted
-`eagl_loading_dynamic_loader_symbol.json` ProDG profile. They retain the existing
-NFS attribution and native ELF/loader declarations; no fake callback cast or
-function-specific compiler setting is used.
+The dynamic loader uses the accepted `eagl_loading_dynamic_loader_symbol.json`
+ProDG profile and retains the existing NFS attribution and ELF declarations.
 
 | Function | Target bytes | Compiled bytes | Objdiff similarity |
 | --- | ---: | ---: | ---: |
-| `DynamicLoader::GetAddr` | 476 | 476 | 99.92% |
 | `DynamicLoader::Initialize` | 2,752 | 2,848 | 73.14% |
 
 `GetAddr` distinguishes the name and optional `0x7f`-prefixed type, returns either
 an absolute symbol or section-relative address, and falls back to the user callback.
-A failed callback can still set the output pointer. Its remaining two byte
-differences select registers in the final hash-index shift/load pair. The original
-out-of-range-index diagnostic continues through the chain; this is not repaired.
+A failed callback can still set the output pointer. All 476 bytes match
+with the ELF hash inlined beside the four-byte bucket lookup. The original
+out-of-range-index diagnostic continues through the chain.
 
 `Initialize` swaps the ELF header, section and symbol fields in place, resolves
 section offsets through `ELFAddr`, rewrites `__type:::name` strings into
@@ -441,7 +438,7 @@ retains its original private `dlopen.cpp` file scope. Register allocation, loop
 induction and instruction scheduling remain unresolved.
 
 The complete 80-byte pool at `0x802be900` and 456-byte pool at `0x802be738` match.
-Both bodies stay out of the verified image and earn similarity only.
+Only `Initialize` remains a comparison and earns similarity credit only.
 [The batch verification notes](research/shortlist-partials.md) record the original checks.
 
 ## Symbol lookup and model loading

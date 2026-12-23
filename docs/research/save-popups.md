@@ -82,9 +82,9 @@ and virtual tables remain context unless explicitly owned by a manifest.
   Its frustum transformation uses `g_camera.localToWorld` at `+0x50`.
 - Draw preserves the double angle scale, float rounding, both trig calls,
   frame-counter rollover, video-mode placement, texture coordinates and RGBA
-  bytes. Its native partial builds the two quads directly; the original also
-  copies temporary vertex arrays. The 24-byte vertex fields and primitive value
-  5 are observed interfaces, not recovered member or enum names.
+  bytes. The [follow-up](frontend-partials.md#remaining-differences) matches
+  all 1,128 bytes, including the copies of temporary vertex arrays. The
+  24-byte vertex fields and primitive value 5 describe observed interfaces.
 - SetString wraps at the most recent ordinary space after 37 characters, then
   converts nonbreaking spaces. It preserves the original 1,024-element stack
   buffer and assumptions about input length. Display distinguishes label-object

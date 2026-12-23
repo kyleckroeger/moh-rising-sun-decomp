@@ -1,7 +1,20 @@
 {
-  "id": "compare_ea_stream_restart",
+  "id": "ea_stream_restart",
   "source": "src/ea/stream_restart.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G8",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -28,20 +41,14 @@
     "FILESYS_read": "0x802079e8",
     "FILESYS_callbackop": "0x80207330"
   },
-  "discarded_functions": [],
-  "undefined_in_discarded_code": [],
-  "original_file": "stream.cpp",
-  "original_file_index": 2853,
   "local_externals": [
     "freerequest__FP15STREAMHEADERtagP16REQUESTSTRUCTtag",
     "inbetween__FPcN20",
     "readcallback__FiiPv"
   ],
   "sda_externals": [],
-  "comparison_functions": [
-    "restartstream__FP15STREAMHEADERtagi"
-  ],
-  "context_units": [],
-  "evidence": "docs/research/frontline-runtime.md",
-  "profile_from": "ea_stream_api.json"
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "stream.cpp",
+  "original_file_index": 2853
 }

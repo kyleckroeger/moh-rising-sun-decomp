@@ -4214,7 +4214,14 @@
     "sound_alias_search.json",
     "memorycard_selections.json",
     "ai_BotCalcMove.json",
-    "toilet_find_value.json"
+    "toilet_find_value.json",
+    "savepopup_draw.json",
+    "scene_SoldierInit.json",
+    "loading_DynamicLoaderGetAddr.json",
+    "ai_BotPointVisible.json",
+    "shell_ListBoxUpdate.json",
+    "ea_stream_restart.json",
+    "feresponse_branch_target.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

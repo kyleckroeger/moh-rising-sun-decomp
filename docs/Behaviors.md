@@ -236,7 +236,11 @@ nearest usable point must pass team, zone, path network and obstruction
 checks. The separate out-of-area pass has a budget of four iterations,
 or two in multiplayer. Wrapping the list iterator consumes one iteration.
 
-The six comparisons below remain outside the linked build.
+`IsPointVisible` matches all 144 bytes. It raises both endpoints by
+1.4 and flips the low bit of the integer visibility result. The PowerPC
+tests include results 2 and 3 to distinguish this from logical negation.
+
+The comparisons below remain outside the linked build.
 `CalculateOpenRatio`, `GetCapabilities`, `GetDirectionVector`, `GetPeekLocation` and
 `CGraph::GetValue` now [match](research/game-partials.md). Reproduce
 these measurements with `python3 tools/comparisons.py` on GR8E69.
@@ -245,7 +249,6 @@ these measurements with `python3 tools/comparisons.py` on GR8E69.
 | --- | ---: | --- |
 | `SetJumpLinks` | 37 | Copies of the start and destination vectors |
 | `FindMatchingXYEdge` | 93 | Vertex loads and XY tolerance arithmetic |
-| `IsPointVisible` | 73 | Setup of the raised endpoints and return value |
 | `WalkToCoverPoint` | 121 | Approach and collision segment temporaries |
 | `ChooseCoverPointByType` | 403 | Direction arithmetic and selector branches |
 
@@ -282,8 +285,8 @@ observed accesses. Field names and helper boundaries remain inferred.
   `GetEnemyAI` supplies a `CAIObject` to the status and visibility queries.
   `HandleEvent` ignores self and team sounds before updating the sound position.
   `BelowAStarCheck` compares the bot's height against the lowest node vertex
-  minus 1.5. The bot's `IsPointVisible` flips the low result bit. The two-vector
-  free function of the same name is a separate partial.
+  minus 1.5. Both the bot's `IsPointVisible` method and the two-vector
+  free function flip the low result bit.
 
 [`CBotObject::GetValue`, `BotEvent` and `UpdateEnemyInfo`](research/gameplay-linking.md)
 link together with their complete literal pool. Asking for `PostureType` also

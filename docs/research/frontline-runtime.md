@@ -47,8 +47,9 @@ flags of its neighboring Rising Sun units.
 - `stream.cpp` uses the layouts in `stream_tail.cpp`. The chunk words are
   little endian. `STREAM_get` clears the high tag byte of the returned
   chunk’s size and scans for the next matching tag, handling wrap markers.
-  `restartstream` calls `inbetween` during request reclamation. Its remaining
-  32 differing bytes involve registers around the wrap check and marker stores.
+  `restartstream` calls `inbetween` during request reclamation. It now matches
+  all 844 bytes. One marker pointer tracks the read header, the wrap marker
+  and the relocated chunk start. The subsequent read pointer stays separate.
 - `memalloc.cpp` calls class hooks at offsets 92 and 96. The candidate saves
   the old block links after removing it from the free list, supports allocation
   from either end and passes a null name. Its post-allocation path reuses a

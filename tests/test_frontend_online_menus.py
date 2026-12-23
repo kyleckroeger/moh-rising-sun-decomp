@@ -436,7 +436,7 @@ class OnlineMenuTests(unittest.TestCase):
             self.assertEqual(r.trace, [("slot",), ("devices",), ("switch", ENG, "SaveSlotSelect.fng", PKG)])
 
     def test_listbox_width_clipping(self):
-        for r in self.machines("compare_shell_ListBoxUpdate"):
+        for r in self.machines("shell_ListBoxUpdate"):
             r.cstring(OBJ, "P_")
             r.wr(OBJ + 0x14, 0, 0)
             r.wr(OBJ + 0x9C, ENG)
@@ -462,3 +462,9 @@ class OnlineMenuTests(unittest.TestCase):
             self.assertIn(("row", 0, hash_name("Highlight")), r.trace)
             self.assertIn(("row", 1, hash_name("Hide")), r.trace)
             self.assertEqual(r.rd(BUTTON + 28), 0x400000)
+
+            # An unordered first width enters the loop. An unordered second width ends it.
+            r.trace.clear()
+            r.at("GetRenderedSize__5CFontPCcRfT2", lambda: r.wf(r.rr(5), float("nan")))
+            r.call("Update__7ListBox", OBJ)
+            self.assertIn(("clip", "ABCDEFGHI..."), r.trace)

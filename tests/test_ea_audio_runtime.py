@@ -236,7 +236,7 @@ class AudioRuntime(unittest.TestCase):
                      (0x2000, 0x6000, 0xa000, 0xe000)])
 
     def test_packet_creation(self):
-        self.paired(ppc.built_unit("sound_spktplay_create"), create, ["ok", "failed", "full"])
+        self.paired(ppc.built_unit("sound_spktplay"), create, ["ok", "failed", "full"])
 
     def test_packet_start(self):
         self.paired(ppc.built_unit("sound_spktplay_start"), start, ["ok", "retry", "failed", "no-mode"])

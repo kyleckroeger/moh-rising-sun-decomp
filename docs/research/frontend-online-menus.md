@@ -26,8 +26,10 @@ reproduces the exact fragments. The original compiler version remains unknown.
 It uses the [joined-controller loop](frontend-mp-options.md#controller-loops)
 to handle sparse controller masks.
 
-`ListBox::Update` at `0x80186168` remains a comparison. The truncation
-loop still differs in vector access and register allocation.
+`ListBox::Update` at `0x80186168` matches all 812 bytes. The first
+width check enters the truncation loop on an unordered result. A
+subsequent unordered result ends the loop. The script unit owns the
+shared field name and ellipsis literals.
 
 Name entry retains the original menu's use of a keyboard string as a format
 string. Its input restrictions have not been established. ListBox assumes that

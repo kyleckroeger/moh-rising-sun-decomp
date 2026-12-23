@@ -1,7 +1,20 @@
 {
-  "id": "compare_scene_SoldierInit",
+  "id": "scene_SoldierInit",
   "source": "src/scene/SoldierInit.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-ffast-math"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -23,13 +36,15 @@
       "name": ".rodata.name_gun",
       "address": "0x8029f7b4",
       "size": 8,
-      "target_name": ".rodata"
+      "target_name": ".rodata",
+      "shared_from": "scene_SoldierWeapons"
     },
     {
       "name": ".rodata.name_prop",
       "address": "0x8029f7bc",
       "size": 8,
-      "target_name": ".rodata"
+      "target_name": ".rodata",
+      "shared_from": "scene_SoldierWeapons"
     }
   ],
   "functions": [
@@ -76,14 +91,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "Soldier_object.cpp",
-  "original_file_index": 875,
-  "comparison_functions": [
-    "Init__14CSoldierObject"
-  ],
-  "context_units": [
-    "scene_SoldierWeapons",
-    "scene_SoldierSave"
-  ],
-  "profile_from": "scene_SoldierWeapons.json",
-  "evidence": "docs/SceneObjects.md#soldier-and-mounted-object-drawing"
+  "original_file_index": 875
 }

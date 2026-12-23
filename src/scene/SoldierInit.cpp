@@ -1,5 +1,4 @@
-// AI-assisted partial reconstruction from GR8E69. See docs/SceneObjects.md.
-#if defined(DECOMP_COMPARE)
+// AI-assisted reconstruction from GR8E69. See docs/SceneObjects.md.
 #include "SoldierInitialize.h"
 #include "Capsule.h"
 
@@ -15,6 +14,12 @@ extern CWeaponFactory g_WeaponFactory;
 static const char nameGun[] __attribute__((section(".rodata.name_gun"), aligned(4))) = { 'J', 'O', '_', 'g', 'u', 'n', 0 };
 static const char nameProp[] __attribute__((section(".rodata.name_prop"), aligned(4))) = { 'J', 'O', '_', 'p', 'r', 'o', 'p', 0 };
 
+static inline void ResetExpression(CSoldierObject *soldier) {
+    soldier->expression.currentTime = soldier->expression.pendingTime = 0.0f;
+    soldier->expression.currentRate = soldier->expression.pendingRate = 0.0f;
+    soldier->SetExpression((EExpressionType)4, 1.0f);
+}
+
 void CSoldierObject::Init() {
     CAnimObject *anim = (CAnimObject *)this;
     anim->Init();
@@ -22,9 +27,7 @@ void CSoldierObject::Init() {
     field_f74 = -1;
     expression.current = expression.pending = -1;
     expression.currentBlend = expression.pendingBlend = 0.0f;
-    expression.currentTime = expression.pendingTime = 0.0f;
-    expression.currentRate = expression.pendingRate = 0.0f;
-    SetExpression((EExpressionType)4, 1.0f);
+    ResetExpression(this);
     int choice = rand() % 100;
     if (choice < 50)
         jaw.SetMotionType((EJawType)5);
@@ -168,4 +171,3 @@ void CSoldierObject::Init() {
     }
     lipSyncSamples = lipSyncSum = 0.0f;
 }
-#endif

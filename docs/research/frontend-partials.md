@@ -50,9 +50,9 @@ are not in the symbol table.
 
 ## Remaining differences
 
-- `savepopup_draw` differs in 4 instructions. The original calls `sinf` and ignores
-  the result. Storing the result in a variable that is then overwritten matches
-  exactly, but it is a dead store without other evidence, so it is not used.
+- [`savepopup_draw`](save-popups.md) now matches all 1,128 bytes. It takes
+  a reference to the height scale next to the width load and reads the
+  height after the original `sinf` call. The sine result is unused.
 - [`memorycard_selections`](frontend-popup-list.md) now links both methods.
   The original file's local guards and event slots are resolved by their
   existing names and file index, so the earlier static can stay separate.

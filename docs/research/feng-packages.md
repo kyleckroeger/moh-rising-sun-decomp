@@ -1,5 +1,9 @@
 # FEng packages, objects and localization
 
+`FEMessageResponse::FindConditionBranchTarget` now matches all 144 bytes.
+It copies the starting index after the last-item check and tracks nested
+conditions with a signed depth. The table below records the initial results.
+
 This batch builds on kyleckroeger's frontend interfaces and reconstructed callees
 from [PR #64](https://github.com/lifewillbeokay/moh-rising-sun/pull/64) and
 [PR #65](https://github.com/lifewillbeokay/moh-rising-sun/pull/65), plus the

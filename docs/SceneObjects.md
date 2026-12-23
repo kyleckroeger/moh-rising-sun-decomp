@@ -626,10 +626,13 @@ around local Y and apply an extra scale for weapon CRC `0x2b31aa85`.
 
 `DrawTeamFlag` is a comparison. The two guarded vectors use the original
 soldier unit's local storage. The native function has the original size
-and vertex tables, with differences in register use. Soldier initialization
-is also a comparison. Its capsule and animated-volume paths converge on box,
-shadow, joint and partition setup. The native function is 44 bytes shorter.
-Both comparisons keep the original executable code in place.
+and vertex tables, with differences in register use.
+
+`CSoldierObject::Init` matches all 3,452 bytes. The inline expression reset
+clears the current and pending times and rates before setting expression 4.
+The capsule and animated-volume paths converge on box, shadow, joint and
+partition setup. The gun and prop joint strings share the complete pools
+already owned by `scene_SoldierWeapons`.
 
 `UpdateSingleAttachedObject` drops a child when its script queue identity
 has changed. Mounted player pitch uses the inverse of the base matrix at
