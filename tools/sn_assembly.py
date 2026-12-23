@@ -264,10 +264,151 @@ def resume_relocations():
     return sorted(branches + relocations(".text", {}, local, conditional, pairs))
 
 
+MONITOR = 0x801ad070
+MONITOR_END = 0x801adc04
+
+
+def monitor_section(unit):
+    section = dict(name=".text", address=hex(MONITOR), size=MONITOR_END - MONITOR)
+    labels = [label("EnableMetroTRKInterrupts", MONITOR + 0x178),
+              label("SNDebugInit", MONITOR + 0x1dc), label("SNDebugBoot", MONITOR + 0x42c),
+              label("cmdNop", MONITOR + 0x554), label("cmdRecvMem", MONITOR + 0x628),
+              label("cmdSendMem", MONITOR + 0x6c4), label("cmdThreadList", MONITOR + 0x8a0, 0),
+              label("cmdReset", MONITOR + 0x9c4), label("tunerprotocol", MONITOR + 0xa14)]
+    externals = {
+        "SN_ISI": "0x802cc088", "g_nRWasyncPhase": "0x802cc330", "PCrwAsyncNextPh": "0x801b05c4",
+        "g_hHandle": "0x803fee80", "__RAS_OSDisableInterrupts_begin": "0x80257798",
+        "__RAS_OSDisableInterrupts_end": "0x802577a4", "OSReport": "0x80255298",
+        "SNInitEXI2TCHandler": "0x801b0774", "SNDVDEmuInitDSIHandler": "0x801b0cdc",
+        "WriteUARTN": "0x8023f68c", "InitializeUART": "0x8023f61c", "SNDVDEmuInit": "0x801b0cbc",
+        "SN_DSI": "0x802cc08c", "SN_ALIGNMENT": "0x802cc090", "checkexternal": "0x801ae78c",
+        "PPCHalt": "0x80231658", "snInitFileserver": "0x801af2e0", "DCFlushRange": "0x802545d4",
+        "PCinit": "0x801af3d0", "ICInvalidateRange": "0x8025468c", "proviewtty": "0x801addb8",
+        "bConnected": "0x802cc09c", "cmdGo": "0x801adc04", "DCInvalidateRange": "0x802545a8",
+        "SNDVDEmuControl": "0x801b0d58",
+    }
+    if unit != dict(id="sn_monitor", source="src/sn/monitor.s", category="restored_library",
+                    compiler_version="3.8.1", compiler_flags=[], include_dirs=[], strip_unused=False,
+                    sections=[section], externals=externals, assembly_entry=label("DBcallback", MONITOR + 0x88, 0),
+                    assembly_labels=labels, local_externals=["g_hHandle"],
+                    local_external_files={"g_hHandle": "FSasync.c"},
+                    functions=[], discarded_functions=[], undefined_in_discarded_code=[]):
+        raise ValueError("Invalid SN monitor manifest")
+    return section
+
+
+def monitor_relocations():
+    calls = {0xc4: "PCrwAsyncNextPh", 0x1b0: "OSReport", 0x1c0: "SNInitEXI2TCHandler",
+             0x1c4: "SNDVDEmuInitDSIHandler", 0x284: "SNDVDEmuInit", 0x394: "snInitFileserver",
+             0x528: "cmdGo", 0x698: "DCFlushRange", 0x6a4: "ICInvalidateRange",
+             0x788: "DCFlushRange", 0xa60: "DCInvalidateRange", 0xb14: "SNDVDEmuControl"}
+    local = {0xc8: 0x164, 0x288: 0x2a0, 0x380: 0x360, 0x4a8: 0x51c, 0x4b0: 0x51c,
+             0x4e8: 0x51c, 0x4f0: 0x51c, 0x544: 0x54c, 0x678: 0x6ac, 0x730: 0x798,
+             0x75c: 0x78c, 0x934: 0x920, 0x960: 0x94c, 0x9dc: 0x9c4, 0xa4c: 0xa1c, 0xaa4: 0xa34}
+    for site in (0x2a8, 0x5b8, 0x5fc, 0x684, 0x734, 0x764, 0xad8):
+        local[site] = 0  # Private copy helper at the start of this window.
+    conditional = {
+        0xc: 0x4c, 0x14: 0x4c, 0x1c: 0x4c, 0x38: 0x2c, 0x64: 0x58,
+        0xac: 0x164, 0xc0: 0xcc, 0xdc: 0xfc, 0xe4: 0xfc, 0xf8: 0x164,
+        0x124: 0x140, 0x134: 0x140, 0x154: 0x164, 0x1bc: 0x1c8,
+        0x20c: 0x2a0, 0x21c: 0x2a0, 0x22c: 0x28c, 0x368: 0x384, 0x374: 0x394,
+        0x458: 0x448, 0x464: 0x470, 0x48c: 0x4b4, 0x4cc: 0x4f4, 0x524: 0x440,
+        0x648: 0x67c, 0x654: 0x67c, 0x660: 0x67c, 0x68c: 0x690, 0x6dc: 0x6e8,
+        0x700: 0x760, 0x70c: 0x734, 0x718: 0x734, 0x73c: 0x78c, 0x758: 0x74c,
+        0x770: 0x780, 0x77c: 0x78c, 0x814: 0x860, 0x850: 0x860, 0x85c: 0x828,
+        0x8b4: 0x988, 0x924: 0x938, 0x950: 0x964, 0x978: 0x988, 0x984: 0x8dc,
+        0xa10: 0xa14, 0xa3c: 0xa34, 0xa50: 0xaa8, 0xb20: 0xb34,
+    }
+    for site in (0x61c, 0x7a8, 0x7f0, 0x890, 0x9b8, 0xb00, 0xb58):
+        conditional[site] = 0x52c  # Common send error path.
+    for site in (0x4a0, 0x4e0, 0x53c):
+        conditional[site] = site + 12
+        calls[site + 4] = "OSReport"
+        calls[site + 12] = "proviewtty"
+    pairs = [(0xb0, "g_nRWasyncPhase", 0), (0x118, "__RAS_OSDisableInterrupts_begin", 0),
+             (0x128, "__RAS_OSDisableInterrupts_end", 0), (0x238, "WriteUARTN", 0),
+             (0x254, "InitializeUART", 0), (0x2bc, ".text", 0x88), (0x350, "PPCHalt", 0),
+             (0x384, "PPCHalt", 0), (0x4f4, "bConnected", 0), (0x9e0, "bConnected", 0)]
+    pairs.extend((site, "g_hHandle", -0x8860) for site in (0xcc, 0x188, 0x1ec, 0x42c))
+    pairs.extend((site, "g_hHandle", -64) for site in (0xa54, 0xa88, 0xacc))
+    pairs.extend((site, "SN_ISI", offset) for site, offset in (
+        (0x9c, -8), (0x1a8, 0xe0), (0x200, 0x18), (0x210, 0x34), (0x220, 0x50),
+        (0x358, 0x6c), (0x490, 0xf4), (0x4d0, 0x10d), (0x508, 0x88), (0x52c, 0x16a), (0x570, 0xd8)))
+    for site, name in ((0x2e8, "SN_DSI"), (0x304, "SN_ISI"), (0x320, "SN_ALIGNMENT")):
+        pairs.append((site, name, 0))
+        conditional[site + 16] = site + 28
+    for base, call in ((0x398, "DCFlushRange"), (0x3d8, "ICInvalidateRange")):
+        for i, name in enumerate(("WriteUARTN", "InitializeUART", "PCinit", "PPCHalt")):
+            pairs.append((base + 16 * i, name, 0))
+            calls[base + 16 * i + 12] = call
+    # The vector installer starts 64 bytes after the checkexternal label.
+    return sorted([(0x33c, 10, "checkexternal", 0x40)] +
+                  relocations(".text", calls, local, conditional, pairs))
+
+
+VECTORS = 0x801ae3f4
+VECTORS_END = 0x801aeaa4
+# Both copied templates include a 16-byte zero tail following rfi.
+VECTOR_ZEROS = ((VECTORS + 0x44, VECTORS + 0x54), (VECTORS + 0xf4, VECTORS + 0x104))
+
+
+def vectors_section(unit):
+    section = dict(name=".text", address=hex(VECTORS), size=VECTORS_END - VECTORS)
+    externals = {
+        "SN_FPE": "0x802cc098", "g_hHandle": "0x803fee80", "cmdGo": "0x801adc04",
+        "_SDA2_BASE_": "0x80469220", "_SDA_BASE_": "0x80459220", "CompleteAsync": "0x801b0570",
+        "SN_ISI": "0x802cc088", "OSReport": "0x80255298", "proviewtty": "0x801addb8",
+        "snFileserver": "0x801af0e0", "snIsSNTDEV": "0x801aeaa4", "SNDebugBoot": "0x801ad49c",
+        "PPCHalt": "0x80231658", "DCFlushRange": "0x802545d4", "ICInvalidateRange": "0x8025468c",
+        "EnableMetroTRKInterrupts": "0x801ad1e8",
+    }
+    labels = [label("ISIentry", VECTORS + 0x56c), label("DSIentry", VECTORS + 0x584)]
+    if unit != dict(id="sn_vectors", source="src/sn/vectors.s", category="restored_library",
+                    compiler_version="3.8.1", compiler_flags=[], include_dirs=[], strip_unused=False,
+                    sections=[section], externals=externals, assembly_entry=label("checkexternal", VECTORS + 0x398),
+                    assembly_labels=labels, local_externals=["g_hHandle"],
+                    local_external_files={"g_hHandle": "FSasync.c"},
+                    functions=[], discarded_functions=[], undefined_in_discarded_code=[]):
+        raise ValueError("Invalid SN vector manifest")
+    return section
+
+
+def vectors_relocations():
+    calls = {0x244: "cmdGo", 0x278: "CompleteAsync", 0x2cc: "OSReport", 0x2d4: "proviewtty",
+             0x344: "snFileserver", 0x38c: "cmdGo", 0x4f0: "OSReport", 0x4f4: "PPCHalt",
+             0x4f8: "proviewtty", 0x4fc: "PPCHalt", 0x53c: "DCFlushRange",
+             0x54c: "ICInvalidateRange", 0x558: "ICInvalidateRange"}
+    # The copied program vector branches to NOA_ProgramExc in BSS.
+    branches = [(0xb0, 10, "g_hHandle", -0x158), (0x35c, 10, "snIsSNTDEV", 0x29c),
+                (0x3d4, 10, "SNDebugBoot", 0x14), (0x2e0, 11, "cmdGo", 0x188),
+                (0x2e8, 11, "cmdGo", 0xd8), (0x30c, 11, "cmdGo", 0), (0x3b8, 11, "SNDebugBoot", 0x14)]
+    for site in (0x1a0, 0x690):
+        branches.extend([(site, 10, "cmdGo", 0x5dc), (site + 4, 10, "cmdGo", 0x41c)])
+    local = {0x34: 0x38, 0xe4: 0xe8, 0x274: 0x3a0, 0x2d0: 0x2d8,
+             0x2d8: 0x398, 0x318: 0x3a0, 0x580: 0x5f8, 0x6ac: 0x1d8}
+    conditional = {0x80: 0xb4, 0x98: 0xb4, 0x224: 0x278, 0x230: 0x248, 0x250: 0x3a0,
+                   0x284: 0x348, 0x2a4: 0x2dc, 0x2c8: 0x2d4, 0x2f0: 0x31c, 0x328: 0x340,
+                   0x364: 0x390, 0x3f8: 0x42c, 0x43c: 0x460, 0x45c: 0x450, 0x468: 0x438,
+                   0x48c: 0x480, 0x4b0: 0x4a4, 0x4d0: 0x500, 0x4d8: 0x4c8, 0x4ec: 0x4f8, 0x5b8: 0x5d8}
+    for site in (0x294, 0x29c, 0x320, 0x334, 0x33c, 0x34c, 0x358):
+        conditional[site] = 0x398
+    pairs = [(0x20, ".text", 0x104), (0x84, "SN_FPE", 0), (0xd0, ".text", 0x104),
+             (0x188, "g_hHandle", -0x8880), (0x1d8, "_SDA2_BASE_", 0), (0x1e0, "_SDA_BASE_", 0),
+             (0x2b8, "SN_ISI", 0x12d), (0x3a0, "SN_ISI", -8), (0x3bc, "SN_ISI", 0xd8),
+             (0x3fc, ".text", 0x584), (0x440, ".text", -4), (0x46c, ".text", 0x50),
+             (0x498, "g_hHandle", -0x15c), (0x4bc, "g_hHandle", -0x15c), (0x4dc, "SN_ISI", 0x144),
+             (0x51c, ".text", 0x54), (0x590, ".text", 0x5a0),
+             (0x5c4, "EnableMetroTRKInterrupts", -0x100), (0x674, "g_hHandle", -0x8880)]
+    pairs.extend((site, "g_hHandle", -0x8860) for site in (0x104, 0x578, 0x5a8, 0x5f0))
+    return sorted(branches + relocations(".text", calls, local, conditional, pairs))
+
+
 # Complete section, required relocation table and adjacent original labels.
 # Every tuple is specific to the US DVD build. No inferred function lengths.
 SN_UNITS = {
     "sn_startup": (startup_section, startup_relocations, ()),
+    "sn_monitor": (monitor_section, monitor_relocations, (("cmdGo", MONITOR_END),)),
+    "sn_vectors": (vectors_section, vectors_relocations, (("cmdGo", RESUME), ("snIsSNTDEV", CONTEXT))),
     "sn_resume": (resume_section, resume_relocations, (("tunerprotocol", RESUME - 0x180),)),
     "sn_context": (context_section, context_relocations,
                    (("DSIentry", CONTEXT - 0x12c), ("snFileserver", FILESERVER))),

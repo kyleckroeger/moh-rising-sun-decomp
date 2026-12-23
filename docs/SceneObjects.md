@@ -495,17 +495,15 @@ reconstruction choices. The pool supplies the storage sizes.
   (784 bytes) reads its own table layout, including the radius and the
   two displaced center coordinates. The two comparators add 32 and 68 bytes.
 
-The following comparisons use the same ProDG 3.8.1 optimization profile as
-the linked code. Neither contributes any exact or linked bytes.
+`InitAnimObject` matches all 760 bytes. Its optional helmet replacement
+loop visits type 24 resources and counts only names ending in `msh`,
+ignoring case. It stops at the selected match or the end of the list.
+Non-null names are assumed to contain at least three characters.
+The setup unit owns the four-byte suffix. Both units emit and verify it.
 
-| Function | Original / compiled bytes | Different bytes | objdiff |
-| --- | ---: | ---: | ---: |
-| `InitAnimObject` | 760 / 760 | 157 | 88.889470% |
-| `LoadCollisionData` | 564 / 568 | 288 | 98.758865% |
-
-`InitAnimObject` shares the four-byte `msh` suffix with setup. The optional
-helmet replacement loop assumes non-null names are at least three characters
-long. Register allocation and loop layout differ. The collision loader
+`LoadCollisionData` remains a partial under the same ProDG 3.8.1 profile.
+It compiles to 568 bytes against 564 in the original, with 288 differing
+bytes and 98.758865% similarity. The collision loader
 requires the hard slot before choosing a difficulty. Multiplayer directly
 selects the first slot. A missing single-player choice falls back to hard.
 An uncached load uses a temporary serialization range map as in `StateLoad.cpp`.

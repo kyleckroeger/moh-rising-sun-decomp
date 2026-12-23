@@ -1,7 +1,19 @@
 {
-  "id": "compare_sound_alias_search",
+  "id": "sound_alias_search",
   "source": "src/sound/SoundAliasSearch.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -22,11 +34,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "SoundMan.cpp",
-  "original_file_index": 1414,
-  "profile_from": "sound_schedule_add.json",
-  "context_units": [],
-  "comparison_functions": [
-    "SearchForAlias__9cSoundManUi"
-  ],
-  "evidence": "docs/research/audio-scheduling.md"
+  "original_file_index": 1414
 }

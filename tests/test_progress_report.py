@@ -105,7 +105,7 @@ class PublicProgress(unittest.TestCase):
             self.assertFalse(item["functions"])
             self.assertTrue(item["metadata"]["complete"])
             self.assertEqual(item["sections"][0]["size"], str(length))
-        for key, value in (("matching_functions", 2), ("unsized_assembly_bytes", 899)):
+        for key, value in (("matching_functions", 2), ("unsized_assembly_bytes", 899), ("unsized_c_bytes", 244)):
             changed = copy.deepcopy(snapshot)
             changed["progress"][key] = value
             with self.assertRaises(ValueError):

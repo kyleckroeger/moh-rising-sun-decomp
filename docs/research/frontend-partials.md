@@ -53,10 +53,10 @@ are not in the symbol table.
 - `savepopup_draw` differs in 4 instructions. The original calls `sinf` and ignores
   the result. Storing the result in a variable that is then overwritten matches
   exactly, but it is a dead store without other evidence, so it is not used.
-- `memorycard_selections` has source that generates the original code. Its guard
-  numbers start at 1 in the original, after a static in an earlier function of the
-  file. An unfinished function lies between them, so it cannot be linked yet.
-- `handler_save_game_event` has the same numbering question.
+- [`memorycard_selections`](frontend-popup-list.md) now links both methods.
+  The original file's local guards and event slots are resolved by their
+  existing names and file index, so the earlier static can stay separate.
+- `handler_save_game_event` also links with the original file’s local guard symbols.
   [The multiplayer profile event](frontend-menu-events.md#comparison-boundaries-and-checks)
   now builds with the preceding tick and its own static hashes.
 

@@ -1,5 +1,4 @@
-// AI-assisted partial reconstruction from GR8E69. See docs/Behaviors.md.
-#if defined(DECOMP_COMPARE)
+// AI-assisted reconstruction from GR8E69. See docs/Behaviors.md.
 #include "AIBot.h"
 #include "SceneObjects.h"
 #include "ScriptTimers.h"
@@ -38,7 +37,8 @@ static inline void NormalizeXY(CVector3 &v) {
         v *= 1.0f / length;
 }
 
-static inline float WrapYaw(float low, float high, float turn) {
+static inline float WrapYaw(float low, float turn) {
+    const float high = 3.14159265f;
     if (!(turn <= high)) {
         do {
             turn -= 6.28318531f;
@@ -141,8 +141,7 @@ void CBotObject::CalcMove(float dt) {
     turn -= anim->yaw;
     const float maxRate = 0.05235988f;
     const float low = -3.14159265f;
-    const float high = 3.14159265f;
-    turn = WrapYaw(low, high, turn);
+    turn = WrapYaw(low, turn);
     goalWalking = __builtin_fabsf(turn) < SpreadAngle;
     turn /= dt;
     if (!(turn <= maxRate))
@@ -158,12 +157,18 @@ void CBotObject::CalcMove(float dt) {
     speed.z = 0.0f;
     float current = sqrtf(speed.LengthSquaredXY());
     int notify = 0;
-    if ((!(current > 0.1f) && field1ee8 > 0.1f) || (!(current <= 0.1f) && field1ee8 <= 0.1f))
+    if (!(current > 0.1f)) {
+        if (field1ee8 > 0.1f) {
+            notify = 1;
+            goto done;
+        }
+        if (current <= 0.1f)
+            goto done;
+    }
+    if (field1ee8 <= 0.1f || (!(current <= 0.1f) && oldMove != moveType))
         notify = 1;
-    else if (!(current <= 0.1f) && oldMove != moveType)
-        notify = 1;
+done:
     if (notify)
         BSObjectTriggerEvent(scriptObject, 132, 0, 0, false);
     field1ee8 = current;
 }
-#endif

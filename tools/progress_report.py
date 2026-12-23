@@ -11,6 +11,7 @@ from pathlib import Path
 
 from code_map import bounds, build_code_map, validate_code_map
 from libgcc_gpr import shared_gpr_entries
+from runtime_c import runtime_ranges
 from native_assembly import assembly_ranges, source_ranges
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -77,7 +78,7 @@ def capture(root):
         for filename, key in (("compiled.o", "object_sha256"), ("compiled.elf", "linked_sha256")):
             if digest(work / filename) != expected[unit["id"]][key]:
                 raise ValueError("Source-built unit differs from verified build")
-        if "assembly_entry" in unit:
+        if "assembly_entry" in unit or "runtime_entry" in unit:
             validate_object(Elf32((work / "compiled.o").read_bytes()), unit)
         verify_unit(original, Elf32((work / "compiled.elf").read_bytes()), unit)
     # Allow-list public fields. In particular, never copy source_blobs paths.
@@ -158,6 +159,7 @@ def export(snapshot, root):
             p["matching_code_bytes"] != matched or p["total_executable_code_bytes"] != total or
             p["matching_functions"] != function_count or
             p.get("unsized_assembly_bytes", 0) != assembly_bytes or
+            p.get("unsized_c_bytes", 0) != sum(s["size"] for s in runtime_ranges(manifests)) or
             p["categories"] != {k: totals[k] for k in ("reconstructed_game", "restored_library")}):
         raise ValueError("Snapshot totals differ from source coverage")
     baseline = read(config / "baseline.json")

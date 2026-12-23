@@ -1,7 +1,19 @@
 {
-  "id": "compare_memorycard_selections",
+  "id": "memorycard_selections",
   "source": "src/frontend/memorycard_selections.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -54,12 +66,5 @@
     "event.3432",
     "_.tmp_4.3438",
     "event.3437"
-  ],
-  "profile_from": "fecode_setcellcolor.json",
-  "comparison_functions": [
-    "ShowSelections__16CMemoryCardPopup",
-    "HideSelections__16CMemoryCardPopup"
-  ],
-  "context_units": [],
-  "evidence": "docs/research/frontend-popup-list.md"
+  ]
 }

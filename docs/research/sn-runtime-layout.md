@@ -5,12 +5,14 @@ in GR8E69 span 12,968 bytes. The [layout tests](../../tests/test_sn_runtime_layo
 compare the same windows in three pinned executables. Only the DVD game image
 is the reconstruction target. The layout checks alone establish no credit.
 The [native assembly checks](../../tests/test_sn_assembly.py) cover the
-following six sections in the [verified build](../Progress.md#sn-runtime-assembly).
+following eight sections in the [verified build](../Progress.md#sn-runtime-assembly).
 
-| Entry | Start | End, exclusive | Instruction bytes | Embedded bytes |
+| Region | Start | End, exclusive | Instruction bytes | Embedded bytes |
 | --- | --- | --- | ---: | ---: |
 | `__start` | `80035300` | `80035668` | 860 | 12 |
+| Copy helper before `DBcallback` | `801ad070` | `801adc04` | 2,964 | 0 |
 | `cmdGo` | `801adc04` | `801ae3f4` | 2,032 | 0 |
+| Vector templates before `checkexternal` | `801ae3f4` | `801aeaa4` | 1,680 | 32 |
 | `snIsSNTDEV` | `801aeaa4` | `801af0d8` | 1,588 | 0 |
 | `snFileserver` | `801af0e0` | `801af430` | 848 | 0 |
 | `SNInitComm` | `801af430` | `801afe54` | 2,596 | 0 |
@@ -256,3 +258,91 @@ before `EnableMetroTRKInterrupts`. Four other calls reach the private
 save and restore entries at offsets `0x138` and `0x10` from
 `snIsSNTDEV`. The names anchor addresses only. All 35 native relocations
 and all bytes were checked, with the same object linked for each layout.
+
+### Monitor and command dispatch
+
+[The monitor](../../src/sn/monitor.s) starts with an unnamed copy helper,
+136 bytes before the first label, `DBcallback`. It ends with a fallthrough
+into `cmdGo`. Its 2,964 instruction bytes begin at `0x801ad070`,
+`0x801a7d50` and `0x805027a0` respectively in the DVD game, DC game
+and stub. The zero words before the helper remain outside the section.
+The entry labels have the same positions and bindings in all three
+layouts. Two are local and eight are global. None has a size.
+
+The [layout tests](../../tests/test_sn_runtime_layout.py) check the
+seven SN transport callbacks and the 20 command table targets using
+`SN_ISI` as an address anchor. Command 5 enters `cmdGo`. Command 12
+begins one instruction before `cmdThreadList`, so it also saves LR
+in r30. These relationships establish entry points without assigning a
+function to every label. The callback and command tables remain external
+data.
+
+The private command convention uses r31 for the saved machine state
+and LR in r30 across calls. The drive helper deliberately returns a
+condition in CR0, and the vector handler can redirect execution into
+the copy helper's failure path. Several commands share the send error
+exit. These conventions, the unsized symbols and direct fallthrough
+support a native assembly reconstruction. They do not prove the source
+language of each entry or a historical file boundary.
+
+The UART stubs and halt check in `SNDebugInit` describe operations
+performed by the original program at runtime. The build verifies the
+original initial state. It never applies those operations during linking.
+The native object has 189 relocations and reproduces all three layouts.
+
+### Exception vectors
+
+[The vector section](../../src/sn/vectors.s) begins immediately after
+the register-saving routines in [resume.s](../../src/sn/resume.s).
+Its addresses are `0x801ae3f4`, `0x801a90d4` and `0x80503b24`.
+The three global labels `checkexternal`, `ISIentry` and `DSIentry`
+follow the two templates and common dispatch code. Only the private
+labels in the assembly name the templates. Their extents come from
+the installer at `checkexternal + 0x40`.
+
+| Template | Section offset | Bytes copied | Instruction bytes | Zero tail |
+| --- | ---: | ---: | ---: | ---: |
+| Standard | `0x00` | 84 | 68 | 16 |
+| Program | `0x54` | 176 | 160 | 16 |
+
+The installer uses update loads, starting one word before each template.
+Both templates end in `rfi` followed by four zero words. The build
+verifies all 1,712 bytes. It excludes both zero tails, leaving 1,680
+instruction bytes. No claim is made about the purpose of the zeros.
+
+The program template branches to `NOA_ProgramExc`, a local unsized
+BSS label 0x158 bytes before `g_hHandle` in each image. The installer
+copies 260 bytes to that address and adjusts the branch after moving
+the template. Neither the BSS copy nor any inferred object size earns
+credit. The two direct storage exception entries preserve state in
+special registers and rejoin the copied-vector path. Their register
+conventions agree with the private save helpers in `resume.s`.
+The native object has 106 relocations and matches all three layouts.
+The checks do not execute the monitor or exercise exception hardware.
+
+## Variable argument helper
+
+The [C reconstruction](../../src/sn/va_arg.c) adapts
+[PrimeDecomp's runtime helper](https://github.com/PrimeDecomp/prime/blob/693fa74f9a9a7cdbb97f09a09d30853415e40927/extern/sdk/runtime/__va_arg.c)
+under its [preserved CC0 notice](../../src/dolphin/LICENSE.PrimeDecomp).
+The GR8E69 version uses the SDK header's unsigned byte argument type
+and handles type 4 by aligning the input pointer to 16 bytes and advancing
+it by 16. The type name describes this alignment. No particular source
+language type is inferred for that case.
+
+The original global `__va_arg` at `0x801afeb8` has type NOTYPE and size
+zero. The preceding `__mod2u` branch occupies four bytes. The next sized
+function, `PCwriteAsyncInit`, begins at `0x801affac`. CodeWarrior GC
+1.2.5n with the existing `OSFont` profile generates a single 244-byte
+function that fills this interval exactly. The instruction bytes require
+no relocations and recur at the same label in all three executables.
+This profile establishes a reproducible build. It does not identify
+the original compiler version.
+
+[PowerPC tests](../../tests/test_runtime_c.py) check the returned
+address and both register indexes and the stack pointer after each
+call. They cover indirect and direct arguments, an odd register pair,
+the transition to stack arguments, floating-point arguments and the
+16-byte case. The adjacent `__cvt_fp2unsigned` routine is still open.
+A native C cast with ProDG combines the low part of the constant address
+with the load, producing 68 bytes where the target uses 72.

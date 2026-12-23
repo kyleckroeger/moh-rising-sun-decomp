@@ -17,7 +17,8 @@ code and restored libraries separately. Each disc has its own set of levels
 and assets, which fall outside these percentages.
 
 - **Matched** includes byte-exact functions, even if they haven't been linked
-  yet, and two [verified assembly sections](docs/Progress.md#skin-matrix-assembly).
+  yet, and verified instructions in the [skin matrix](docs/Progress.md#skin-matrix-assembly)
+  and [SN runtime](docs/Progress.md#sn-runtime-assembly) assembly sections.
 - **Fully linked** includes only matches integrated into the verified build.
 - **Similarity** scores how closely the instructions match, weighted by the
   original function size. It includes partial matches.

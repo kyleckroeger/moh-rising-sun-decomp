@@ -143,14 +143,11 @@ The tables at +0x16c and +0x178 each contain a base pointer, capacity and
 used count. Insertion stores the file address as both key and value.
 Collisions advance by one eight-byte entry and wrap at the end. The two
 insertions, both file lookups and `TLT_Load_InitRepository` link exactly.
-The following function remains comparison-only. Run `python3 tools/comparisons.py` to reproduce the measurements.
+`TLT_FindNextResourceByTypeAndVal` also matches all 104 bytes.
+It ignores its fourth argument and always starts with a null previous
+entry. The loop stops at a matching field value or the end of the list.
 
-| Function | Bytes | Differing bytes | objdiff similarity |
-| --- | ---: | ---: | ---: |
-| `TLT_FindNextResourceByTypeAndVal` | 104 | 7 | 98.846150% |
-
-The value search differs in register choices. It starts with a null previous entry even when passed a non-null fourth
-argument. The initializer picks a prime at least one larger than the archive
+The initializer picks a prime at least one larger than the archive
 entry count, capped at the final list element. It sets empty keys to -1 and
 both outer sentinels to -2.
 

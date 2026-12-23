@@ -254,8 +254,7 @@ the repository validation suite and the captured progress snapshot are separate
 checks; existing matched function records must remain unchanged.
 
 `SoundEntry::GetOpts` was left as research in that batch; it is now matched in
-the bank-playback work below. The scheduler's `Add` and the manager's
-`SearchForAlias` now have partial source. Pool and bus initialization are covered
+the bank-playback work below. The manager's `SearchForAlias` also matches. Pool and bus initialization are covered
 [below](#schedule-and-mixer-storage). Neither batch promotes the
 explosion/update drafts documented in
 [the previous research](research/explosion-grenade-updates.md).
@@ -654,8 +653,8 @@ counts each empty slot in the entry's signed byte at `+0xdc`. Member names are i
 Observed quirks, kept as they are: `RemoveLevelStreamFile` passes the stream handle word where
 `FILESYS_delbigsync` takes a name, and `VerifyLevelBanks` builds its bank file names and never uses them.
 The [stream controls and column settings](#schedule-and-mixer-storage) match.
-`LoadLevelBus` now matches. `GetSoundEntries` and `SearchForAlias` have
-[measured partials](research/audio-scheduling.md).
+`LoadLevelBus` and `SearchForAlias` now match.
+See the [original measurements](research/audio-scheduling.md).
 
 ## Sound system front end and block decoders
 

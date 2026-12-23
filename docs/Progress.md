@@ -53,11 +53,11 @@ external table contributes no code credit.
 
 ## SN runtime assembly
 
-The [six SN sections](research/sn-runtime-layout.md#native-entry-and-exi-transfers)
-contribute 7,952 instruction bytes to restored library code. Each is an
+The [eight SN sections](research/sn-runtime-layout.md#native-entry-and-exi-transfers)
+contribute 12,596 instruction bytes to restored library code. Each is an
 explicitly reviewed region with no sized function records. The
 [manifest checks](../tools/sn_assembly.py) pin every label, local binding,
-dependency and relocation. A local address from `FSasync.c` anchors two
+dependency and relocation. A local address from `FSasync.c` anchors
 references to unnamed storage. The anchor identifies the address only.
 It conveys no ownership of that file's code or data.
 
@@ -68,8 +68,19 @@ The original layout and complete image check remain mandatory.
 
 The snapshot's `unsized_assembly_bytes` is a subset of the matching total.
 The public report shows section items for these units. It counts neither
-the entry labels nor their aliases as sized functions. Embedded constants
-remain visible as a separate uncredited range in the fixed denominator.
+the entry labels nor their aliases as sized functions. The 12 bytes of startup
+constants and two 16-byte vector tails remain visible as separate
+uncredited ranges in the fixed denominator.
+
+## Unsized runtime C helper
+
+The [variable argument helper](research/sn-runtime-layout.md#variable-argument-helper)
+has a global, unsized label in the original ELF. The [verifier](../tools/runtime_c.py)
+checks the label and both neighbors. It requires a single 244-byte compiler
+function, no code relocations and the same compiler profile as `OSFont`.
+The original label stays unsized. The public report presents the verified
+code as section coverage, recorded separately in `unsized_c_bytes` and
+included once in the restored library total.
 
 ## Native SN destructor sections
 
@@ -141,8 +152,9 @@ python3 tools/progress_report.py
 Both discs of the US revision 0 release contain [the same `MOH3RDVD.ELF`](initial-audit.md#disc-comparison).
 The report counts its 2,492,032 allocated executable bytes once, so every
 match applies to both discs. Credit requires verified, nonoverlapping source
-for a complete function or a reviewed assembly region from the
-[skin pair](#skin-matrix-assembly) or [SN runtime](#sn-runtime-assembly).
+for a complete function, the [runtime C helper](#unsized-runtime-c-helper)
+or a reviewed assembly region from the [skin pair](#skin-matrix-assembly)
+or [SN runtime](#sn-runtime-assembly).
 Restored library code and reconstructed game code are distinct
 categories. Accepted units may be fragments of an original translation unit.
 Their categories describe accepted ranges, so 100% within an accepted category

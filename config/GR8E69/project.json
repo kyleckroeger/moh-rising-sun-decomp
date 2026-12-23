@@ -4205,7 +4205,16 @@
     "sn_eabi.json",
     "sn_context.json",
     "weapon_factory_load.json",
-    "sn_resume.json"
+    "sn_resume.json",
+    "scene_AnimFactoryInit.json",
+    "sn_monitor.json",
+    "sn_vectors.json",
+    "ai_MechanicCollisionVisit.json",
+    "sn_va_arg.json",
+    "sound_alias_search.json",
+    "memorycard_selections.json",
+    "ai_BotCalcMove.json",
+    "toilet_find_value.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",
