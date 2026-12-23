@@ -1,8 +1,11 @@
 # Scene initialization, sweeps and collision constraints
 
 The later [scene and collision follow-up](scene-partials.md) matches `SweepAllExtents`, `SatisfyConstraints` and
-both sort instances.
-Measurements below are those of the original batch.
+both sort instances. The [vector overload of AddConstraints](../../src/geometry/AddConstraints.cpp)
+now matches all 292 bytes and its four-byte literal. Assigning the record
+before appending it lets the compiler reuse the temporary storage for the
+by-value assignment result. The historical C++ spelling remains unknown.
+The measurements below describe the original batch.
 
 This AI-assisted reconstruction follows the GR8E69 Disc 1 revision 0 instructions
 and existing [scene](../SceneNode.md), [collision](../Collision.md) and

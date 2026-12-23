@@ -15,7 +15,6 @@ int HandlerNameEntry::Init(const char *) {
     return 0;
 }
 
-#ifdef DECOMP_COMPARE
 int HandlerNameEntry::HandleEvent(unsigned int event, FEObject *object, unsigned long value) {
     HandlerProfileSelect::InKeyboard();
     HandlerMPProfile::InKeyboard();
@@ -31,7 +30,8 @@ int HandlerNameEntry::HandleEvent(unsigned int event, FEObject *object, unsigned
                 } else if (manager->inMultiplayer) {
                     unsigned char players = manager->coopJoinBits;
                     int slot = 0;
-                    for (int i = 0; i < 4; ++i) {
+                    int i = 0;
+                    for (i = 0; i < 4; ++i) {
                         if (players & (1 << i)) {
                             int bit = 1 << i;
                             if (player & bit) {
@@ -88,4 +88,3 @@ int HandlerNameEntry::HandleEvent(unsigned int event, FEObject *object, unsigned
     HandlerVirtualKeyboard::HandleEvent(event, object, value);
     return 0;
 }
-#endif

@@ -6,7 +6,8 @@ Other functions keep unknown file ownership. This is not a linker split config.
 """
 from collections import Counter
 
-from skin_assembly import assembly_ranges
+from native_assembly import assembly_ranges
+from sn_assembly import STARTUP, STARTUP_END, ZERO_START, ZERO_END
 
 
 def executable_sections(elf):
@@ -34,7 +35,7 @@ def cluster_functions(functions):
 
 
 def build_code_map(elf, accepted, manifests=()):
-    # Only separately verified, entire assembly sections can own a gap.
+    # Only reviewed instruction ranges from complete native sections can own a gap.
     pending = {bounds(s) for s in assembly_ranges(manifests)}
     if not pending.issubset(accepted):
         raise ValueError("Unverified assembly range")
@@ -152,6 +153,31 @@ def build_code_map(elf, accepted, manifests=()):
             cursor = cluster["end"]
         if cursor < stop:
             gaps.append((cursor, stop))
+        if (STARTUP, ZERO_START) in pending and (STARTUP, STARTUP_END) in gaps:
+            # The assembled .init prefix includes two overlapping zero operands.
+            # Verify their bytes in the image but exclude them from code credit.
+            gaps.remove((STARTUP, STARTUP_END))
+            pending.remove((STARTUP, ZERO_START))
+            pending.remove((ZERO_END, STARTUP_END))
+            groups.append({"name": "Embedded constants/.init",
+                           "ranges": [{"kind": "unidentified", "name": "FPR initialization constants",
+                                       "address": hex(ZERO_START), "size": ZERO_END - ZERO_START,
+                                       "evidence": "overlapping-lfd-and-psq_l"}]})
+        # The SN library has no sized function symbols. Subtract only
+        # individually verified ranges inside its pinned enclosing gap.
+        runtime = (0x801ad06c, 0x801ad06c + 12096)
+        if runtime in gaps:
+            gaps.remove(runtime)
+            cursor, stop = runtime
+            for start, end in sorted(pending):
+                if cursor <= start < end <= stop:
+                    if cursor < start:
+                        gaps.append((cursor, start))
+                    pending.remove((start, end))
+                    cursor = end
+            if cursor < stop:
+                gaps.append((cursor, stop))
+            gaps.sort()
         covered = pending.intersection(gaps)
         gaps = [gap for gap in gaps if gap not in covered]
         pending -= covered

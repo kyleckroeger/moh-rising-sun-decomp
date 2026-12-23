@@ -1,7 +1,19 @@
 {
-  "id": "compare_thrown_init",
+  "id": "thrown_init",
   "source": "src/bullets/ThrownInit.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -36,11 +48,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "thrown_obj.cpp",
-  "original_file_index": 933,
-  "comparison_functions": [
-    "Init__13CThrownObject"
-  ],
-  "context_units": [],
-  "evidence": "docs/research/frontline-gameplay.md",
-  "profile_from": "thrown_cleanup.json"
+  "original_file_index": 933
 }

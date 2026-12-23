@@ -28,15 +28,15 @@ unmeasured, sized function ranges. Thirteen joined the verified image.
 is a measured partial. At that checkpoint, the 9,849 nonoverlapping sized
 ranges split into 9,395 exact matches and 454 partials. The subsequent
 [skin matrix work](Progress.md#skin-matrix-assembly) accounts for two more
-regions without changing those counts. The remaining unidentified ranges
-cover 872 bytes of startup and 12,096 bytes of SN runtime. Both ranges
-and the partials remain outside exact coverage.
+regions without changing those counts. The [SN reconstruction](Progress.md#sn-runtime-assembly)
+verifies the full 872-byte startup prefix and 7,092 bytes in the
+12,096-byte runtime window. It credits 860 startup instruction bytes and
+keeps 12 bytes of embedded constants visible without code credit.
+The remaining runtime gaps total 5,004 bytes, including possible alignment.
 
 The [verified snapshot](../progress/GR8E69.snapshot.json) records the
 latest accepted units and remaining groups. Grey groups can shrink, split
-or disappear as source is accepted. For example, the hardware initializer
-now has its own [verified startup range](Progress.md#startup-code), while
-the 872 preceding bytes remain unidentified.
+or disappear as source is accepted.
 See the [reuse index](ReuseMap.md) for ways to turn
 this coverage map into productive work, and the [dependency map](Dependencies.md)
 for shared helpers ranked by their unfinished callers.

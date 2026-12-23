@@ -19,12 +19,12 @@
     {
       "name": ".text",
       "address": "0x8019aa5c",
-      "size": 148
+      "size": 388
     },
     {
       "name": ".rodata",
       "address": "0x802b5424",
-      "size": 20
+      "size": 36
     }
   ],
   "functions": [
@@ -45,13 +45,25 @@
       "address": "0x8019aac8",
       "size": 40,
       "binding": 1
+    },
+    {
+      "name": "OnAccept__21HandlerSaveSlotSelect",
+      "address": "0x8019aaf0",
+      "size": 240,
+      "binding": 1
     }
   ],
   "externals": {
     "Push__19HandlerSaveSlotBasePCc": "0x80199864",
     "_._19HandlerSaveSlotBase": "0x801998d4",
     "__19HandlerSaveSlotBase": "0x801998c0",
-    "_vt.21HandlerSaveSlotSelect": "0x802ebac8"
+    "_vt.21HandlerSaveSlotSelect": "0x802ebac8",
+    "IsCoopOnTop__12ShellManagerUc": "0x80182600",
+    "GetSelection__C19HandlerSaveSlotBase": "0x8019a028",
+    "StoreSaveData__13CGameSettingsUiUi": "0x801707ec",
+    "Swap__19HandlerSaveSlotBasePCcP9FEPackage": "0x80199890",
+    "g_GameSettings": "0x802f80c8",
+    "g_Shell": "0x802f4420"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

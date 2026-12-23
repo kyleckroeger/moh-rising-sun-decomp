@@ -1,7 +1,19 @@
 {
-  "id": "compare_handler_save_game_event",
+  "id": "handler_save_game_event",
   "source": "src/frontend/handler_save_game_event.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -59,11 +71,5 @@
     "_.tmp_21.3610",
     "uSHOW.3611",
     "_.tmp_22.3612"
-  ],
-  "profile_from": "handler_package_sound.json",
-  "evidence": "docs/research/frontend-mp-options.md",
-  "comparison_functions": [
-    "HandleSaveGameEvent__14PackageHandlerUiP8FEObject"
-  ],
-  "context_units": []
+  ]
 }

@@ -1,5 +1,4 @@
-// AI-assisted partial reconstruction from GR8E69. See docs/Targeting.md.
-#if defined(DECOMP_COMPARE)
+// AI-assisted reconstruction from GR8E69. See docs/Targeting.md.
 #include "profile.h"
 #include "AITargeting.h"
 #include "ScriptRuntime.h"
@@ -11,6 +10,13 @@ extern TargetMap g_registered_targets;
 float ScoreTarget(CAIObject *, CAIObject *);
 float ScoreTargetByDistance(const CVector3 &, const CVector3 &);
 
+static inline void ScoreCurrentTarget(CAIObject *self, CAIObject *&best, float &score, bool keep) {
+    if (keep) {
+        best = self->targeting.GetTarget().aiObject;
+        score = ScoreTarget(best, self) - 2.0f;
+    }
+}
+
 int CAISoldierObject::ChooseTarget(float range) {
     CAIObject *self = (CAIObject *)this;
     CAIObject *start = CAIObject::GetGlobalListStart();
@@ -19,12 +25,11 @@ int CAISoldierObject::ChooseTarget(float range) {
     _LocationTargetInfo selection;
     selection.object = 0;
     CVector3 point, eye;
-    if (self->targeting.GetTarget().aiObject &&
+    ScoreCurrentTarget(self, best, score,
+        self->targeting.GetTarget().aiObject &&
         self->targeting.GetTarget().aiObject->GetAIStatusVar((aistatus_var)0) > 0 &&
-        self->targeting.GetTarget().aiObject->GetAIStatusVar((aistatus_var)11) != 15) {
-        best = self->targeting.GetTarget().aiObject;
-        score = ScoreTarget(best, self) - 2.0f;
-    }
+        self->targeting.GetTarget().aiObject->GetAIStatusVar((aistatus_var)11) != 15);
+
     for (CAIObject *other = start; other; other = other->nextGlobal) {
         if (other == self || other == best || !self->IsValidTargetTeam(other->team))
             continue;
@@ -54,9 +59,8 @@ int CAISoldierObject::ChooseTarget(float range) {
     // stays fixed throughout this scan.
     TargetMap::iterator it;
     CAITarget target;
-    _LocationTargetInfo info;
     for (it = g_registered_targets.begin(); it != g_registered_targets.end(); it++) {
-        info = it->second;
+        _LocationTargetInfo info = it->second;
         if (!info.object)
             continue;
         if (info.object->gameObject && info.object->gameObject->GetSceneNode())
@@ -85,4 +89,3 @@ int CAISoldierObject::ChooseTarget(float range) {
     self->targeting.SetTarget(0);
     return 0;
 }
-#endif

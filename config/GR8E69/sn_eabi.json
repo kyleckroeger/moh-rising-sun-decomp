@@ -1,0 +1,79 @@
+{
+  "id": "sn_eabi",
+  "source": "src/sn/eabi.s",
+  "category": "restored_library",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [],
+  "include_dirs": [],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801afe9c",
+      "size": 28
+    }
+  ],
+  "externals": {
+    "__lshrdi3": "0x8026c298",
+    "__divdi3": "0x8026bc6c",
+    "__ashldi3": "0x8026bbec",
+    "__moddi3": "0x8026c2d8",
+    "__ashrdi3": "0x8026bc2c",
+    "__udivdi3": "0x8026c82c",
+    "__umoddi3": "0x8026cd10"
+  },
+  "assembly_entry": {
+    "name": "__shr2u",
+    "address": "0x801afe9c",
+    "size": 0,
+    "type": 0,
+    "binding": 1
+  },
+  "assembly_labels": [
+    {
+      "name": "__div2i",
+      "address": "0x801afea0",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    },
+    {
+      "name": "__shl2i",
+      "address": "0x801afea4",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    },
+    {
+      "name": "__mod2i",
+      "address": "0x801afea8",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    },
+    {
+      "name": "__shr2i",
+      "address": "0x801afeac",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    },
+    {
+      "name": "__div2u",
+      "address": "0x801afeb0",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    },
+    {
+      "name": "__mod2u",
+      "address": "0x801afeb4",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    }
+  ],
+  "functions": [],
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

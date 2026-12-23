@@ -1,0 +1,156 @@
+{
+  "id": "sn_fileserver",
+  "source": "src/sn/fileserver.s",
+  "category": "restored_library",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [],
+  "include_dirs": [],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801af0e0",
+      "size": 848
+    }
+  ],
+  "externals": {
+    "g_nRWasyncPhase": "0x802cc330",
+    "OSReport": "0x80255298",
+    "proviewtty": "0x801addb8",
+    "cmdGo": "0x801adc04",
+    "PCreadAsyncInit": "0x801b0128",
+    "PCwriteAsyncInit": "0x801affac",
+    "CompleteAsync": "0x801b0570"
+  },
+  "assembly_entry": {
+    "name": "snFileserver",
+    "address": "0x801af0e0",
+    "size": 0,
+    "type": 0,
+    "binding": 1
+  },
+  "assembly_labels": [
+    {
+      "name": "cmdFS_ACK",
+      "address": "0x801af1f4",
+      "size": 0,
+      "type": 0,
+      "binding": 0
+    },
+    {
+      "name": "FS_Continue",
+      "address": "0x801af214",
+      "size": 0,
+      "type": 0,
+      "binding": 0
+    },
+    {
+      "name": "cmdFS_STOP",
+      "address": "0x801af248",
+      "size": 0,
+      "type": 0,
+      "binding": 0
+    },
+    {
+      "name": "cmdFS_HostDisconnect",
+      "address": "0x801af25c",
+      "size": 0,
+      "type": 0,
+      "binding": 0
+    },
+    {
+      "name": "snInitFileserver",
+      "address": "0x801af2e0",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    },
+    {
+      "name": "PCinit",
+      "address": "0x801af3d0",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    },
+    {
+      "name": "PCcreat",
+      "address": "0x801af3d8",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    },
+    {
+      "name": "PCopen",
+      "address": "0x801af3e0",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    },
+    {
+      "name": "PCclose",
+      "address": "0x801af3e8",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    },
+    {
+      "name": "PCread",
+      "address": "0x801af3f0",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    },
+    {
+      "name": "PCwrite",
+      "address": "0x801af3f8",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    },
+    {
+      "name": "PClseek",
+      "address": "0x801af400",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    },
+    {
+      "name": "PCsync",
+      "address": "0x801af408",
+      "size": 0,
+      "type": 0,
+      "binding": 0
+    },
+    {
+      "name": "PCreadAsync",
+      "address": "0x801af410",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    },
+    {
+      "name": "PCwriteAsync",
+      "address": "0x801af418",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    },
+    {
+      "name": "PCreadAsync2",
+      "address": "0x801af420",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    },
+    {
+      "name": "PCwriteAsync2",
+      "address": "0x801af428",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    }
+  ],
+  "functions": [],
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

@@ -11,7 +11,7 @@ from pathlib import Path
 
 from code_map import bounds, build_code_map, validate_code_map
 from libgcc_gpr import shared_gpr_entries
-from skin_assembly import assembly_ranges, source_ranges
+from native_assembly import assembly_ranges, source_ranges
 
 ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT = Path("progress/GR8E69.snapshot.json")

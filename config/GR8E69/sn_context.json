@@ -1,0 +1,35 @@
+{
+  "id": "sn_context",
+  "source": "src/sn/context.s",
+  "category": "restored_library",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [],
+  "include_dirs": [],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801aeaa4",
+      "size": 1588
+    }
+  ],
+  "externals": {
+    "g_hHandle": "0x803fee80"
+  },
+  "assembly_entry": {
+    "name": "snIsSNTDEV",
+    "address": "0x801aeaa4",
+    "size": 0,
+    "type": 0,
+    "binding": 1
+  },
+  "local_externals": [
+    "g_hHandle"
+  ],
+  "local_external_files": {
+    "g_hHandle": "FSasync.c"
+  },
+  "functions": [],
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

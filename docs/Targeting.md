@@ -291,23 +291,22 @@ component parallel to the line of sight and adds the minimum offset.
 An alert updates that minimum and clears both flags. The original
 `UpdatePostionOffsetMin` spelling is retained.
 
-| Measured comparison | Target bytes | Native bytes | Differing bytes | Objdiff |
-| --- | ---: | ---: | ---: | ---: |
-| `CAISoldierObject::ChooseTarget` | 1,384 | 1,384 | 15 | 98.82370% |
+[CAISoldierObject::ChooseTarget](../src/ai/AISoldierChooseTarget.cpp) matches
+all 1,384 bytes. Evaluating the eligibility checks as an argument to an inline
+scoring helper keeps the target copies alive through the call. Scoping the
+registered record to each loop iteration lets the compiler reuse its stack
+storage for iterator temporaries. The helper boundary is inferred.
 
 The soldier keeps a two-point bias for a valid current target. The later
 script scan uses a fixed threshold and the last qualifying entry wins.
 The first word of the registered record blocks selection when it is set
 and an AI target already exists. The exact historical name and purpose of
-that word are unknown. Current differences are temporary lifetimes in
-target copies and map traversal, plus early store order.
+that word are unknown.
 
 The two sight routines match and share the height arrays with the other functions
 of the `ai_AIObjectSightProbes` unit. Both reject status bit 8 and out-of-range
 points. The overload with a target ignores its scene node and raises the
 probe only for an AI target. The other always uses the two heights.
-Address hoisting changes the first frame and register allocation. The
-second differs in Z addressing and instruction scheduling.
 
 [`test_aim_and_selection.py`](../tests/test_aim_and_selection.py) compares
 original and native PowerPC execution for snapping, initial aim, tracking

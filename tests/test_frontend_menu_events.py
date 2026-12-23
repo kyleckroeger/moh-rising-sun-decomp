@@ -103,7 +103,7 @@ class MenuEventTests(unittest.TestCase):
             self.assertEqual(r.trace.count(("sound", 10)), 38)
 
     def test_save_without_cards(self):
-        for r in self.machines("compare_handler_saveprofile_tick"):
+        for r in self.machines("handler_saveprofile"):
             r.wr(OBJ + 0x50, 1, 1)
             r.wr(EXTRA + 12, 0xbad)
             r.wr(addr("g_hMemoryCard"), CORE)
@@ -167,7 +167,7 @@ class MenuEventTests(unittest.TestCase):
                 self.assertEqual(sum(x[0] == "hash" for x in r.trace), 0 if index else 3)
 
     def test_slot_accept(self):
-        for r in self.machines("compare_handler_slot_accept"):
+        for r in self.machines("handler_saveslotselect"):
             r.at("IsCoopOnTop__12ShellManagerUc", lambda: top)
             r.at("GetSelection__C19HandlerSaveSlotBase", lambda: 13)
             r.at("StoreSaveData__13CGameSettingsUiUi",

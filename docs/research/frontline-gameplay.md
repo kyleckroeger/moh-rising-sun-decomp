@@ -15,9 +15,8 @@ The relevant files under `src/game` are `cdbobject.cpp`, `animated_volume.cpp`,
 
 ## Verified scope
 
-The eight linked functions cover 5,540 original code bytes. The two partial
-functions span 1,396 original bytes. Percentages below are objdiff
-similarities, with linking tracked separately under [Progress](../Progress.md).
+All ten functions now match and link, covering 6,936 original code bytes.
+See [Progress](../Progress.md) for the verification process.
 
 | Method | Address | Original bytes | Native bytes | Result |
 | --- | --- | ---: | ---: | --- |
@@ -25,12 +24,12 @@ similarities, with linking tracked separately under [Progress](../Progress.md).
 | `CBulletFactory::LoadBulletParameters` | `80150318` | 664 | 664 | Exact |
 | `CCDBObject::Init` | `80073064` | 796 | 796 | Exact |
 | `CPlayerObject::OnCollision` | `800b299c` | 996 | 996 | Exact |
-| `CThrownObject::Init` | `800cedf0` | 760 | 760 | Partial, 98.61% |
+| `CThrownObject::Init` | `800cedf0` | 760 | 760 | Exact |
 | `CAIFilterSoldierObject::SetOneTimeVars` | `800d8f90` | 592 | 592 | Exact |
 | `CAIFilterSoldierObject::UpdateManualUpdateVars` | `800d91e0` | 132 | 132 | Exact |
 | `CAIFilterTankObject::SetOneTimeVars` | `800d9350` | 632 | 632 | Exact |
 | `CAnimatedVolume::TestCollision` with a line | `8013e570` | 992 | 992 | Exact |
-| `CWeaponFactory::LoadWeaponParameters` | `8014f4bc` | 636 | 636 | Partial, 95.85% |
+| `CWeaponFactory::LoadWeaponParameters` | `8014f4bc` | 636 | 636 | Exact |
 
 ### Collision and movement
 
@@ -59,8 +58,8 @@ similarities, with linking tracked separately under [Progress](../Progress.md).
 - Thrown objects read lifetime and a flag through definition slots 20 and
   18. The longest mesh basis vector supplies the radius. Each local and
   world sphere is installed for volume types 3 and 0. The embedded script
-  object registers its observer with the scene node. One register choice
-  in the third basis length still differs.
+  object registers its observer with the scene node. Computing the three
+  lengths before choosing the radius reproduces the original register use.
 
 ### Parameters and targeting
 
@@ -71,7 +70,9 @@ similarities, with linking tracked separately under [Progress](../Progress.md).
   signed 16-bit cursor. Frontline's record sizes and endian conversion
   do not apply. The bullet loader converts the sprite suffix even on a
   skipped weapon. The weapon loader keeps the first property for a CRC.
-  The order of its parameter map load still differs.
+  Reading the CRC through the record view matches the map lookup order.
+  All three record strides, including the type and index, are multiples
+  of four. The file base is assumed to have word alignment.
 - Each AI filter reads six named trigger fields. The soldier keeps its
   existing script pointer, while the tank obtains it from the scene node.
   The tracking periods are 0.2, 0.66 and 0.99. The accuracy selector also

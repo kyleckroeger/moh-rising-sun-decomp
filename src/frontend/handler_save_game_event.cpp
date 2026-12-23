@@ -1,5 +1,4 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/frontend-mp-options.md.
-#ifdef DECOMP_COMPARE
 #include "PackageHandlers.h"
 #include "GameSettings.h"
 #include "MemoryCardDevice.h"
@@ -25,7 +24,8 @@ int PackageHandler::HandleSaveGameEvent(unsigned int event, FEObject *) {
             int joined = g_Shell.coopJoinBits;
             int index = 0;
             player = package->controlMask;
-            for (int i = 0; i < 4; ++i) {
+            int i = 0;
+            for (i = 0; i < 4; ++i) {
                 if ((joined >> i) & 1) {
                     if (player & (1 << i)) {
                         player = index;
@@ -87,4 +87,3 @@ int PackageHandler::HandleSaveGameEvent(unsigned int event, FEObject *) {
     }
     return 0;
 }
-#endif

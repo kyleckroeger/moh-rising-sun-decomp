@@ -4192,7 +4192,20 @@
     "player_AnimPlayerInit.json",
     "player_update_height.json",
     "fengine_render.json",
-    "explosion_height.json"
+    "explosion_height.json",
+    "sn_startup.json",
+    "ai_AISoldierChooseTarget.json",
+    "sn_exi.json",
+    "scene_AddConstraints.json",
+    "handler_mp_options_event.json",
+    "handler_save_game_event.json",
+    "thrown_init.json",
+    "hud_frag_count.json",
+    "sn_fileserver.json",
+    "sn_eabi.json",
+    "sn_context.json",
+    "weapon_factory_load.json",
+    "sn_resume.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

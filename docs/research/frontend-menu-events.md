@@ -53,9 +53,8 @@ do not. All four base callbacks at `0x8019aa20` are empty in the target.
 single player. Co-op uses the opposite of the top-player test. Multiplayer
 counts joined controller ports before the selected one, falling back to
 the package's mask if no joined port matches. It stores the selected slot
-before switching to SaveProfile. The guarded comparison produces 240 bytes,
-11 different bytes in the controller loop and 98.42% objdiff similarity.
-The three adjacent exact functions supply the original string pool context.
+before switching to SaveProfile. All 240 bytes match. The three
+adjacent functions and the string pool are verified in the same unit.
 
 `tests/test_frontend_menu_events.py` covers cold and warm event caches,
 package matching, slot boundaries, hidden saves and the player argument
@@ -99,9 +98,9 @@ verifies 140 bytes of BSS at `0x803e837c`, including all 16 hash and guard
 pairs, the eight-byte label and its guard. The multiplayer-load test
 checks both the initial selection and a repeat while loading.
 
-`HandlerSaveProfile::HandleTick` at `0x8019b160` compiles eight bytes
-shorter. The player-mask loop uses different registers, and the inserted
-device scan and its update branch have different block placement.
+`HandlerSaveProfile::HandleTick` at `0x8019b160` and `HandleEvent` at
+`0x8019b5c0` now match in the same unit as the constructor, destructor
+and device text helper. See the [controller loop notes](frontend-mp-options.md#controller-loops).
 
 [Isolated PowerPC tests](../../tests/test_frontend_menu_events.py) run
 the original and native functions against the same expectations. Cases

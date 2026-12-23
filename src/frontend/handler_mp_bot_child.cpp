@@ -6,6 +6,8 @@
 #include "PlacementNew.h"
 #include <stdio.h>
 
+#include "handlers/MPBotBox.h"
+
 extern char temp[64];
 extern int MoveMe(int, int, int, int);
 
@@ -44,6 +46,40 @@ extern FEColor mywhite asm("mywhite.3312");
 extern int whiteGuard asm("_.tmp_0.3313");
 extern unsigned long readyHash asm("uREADY.3314");
 extern int readyGuard asm("_.tmp_1.3315");
+
+int HandlerMPBotChild::Init(const char *) {
+    int mask = g_Shell.mpPlayerCount;
+    int number = -1;
+    int i = 0;
+    int count = 0;
+    for (count = i = 0; i < 4; ++i) {
+        int bit = 1 << i;
+        if (mask & bit) {
+            ++count;
+            if (package->controlMask & bit) number = count;
+        }
+    }
+    player = number;
+    sprintf(temp, common.ColorFormat, number);
+    SetScript(package, common.ButtonGroup, temp);
+    sprintf(temp, common.PlayerButtonFormat, number);
+    --number;
+    FEObject *button = package->FindObjectByName(temp);
+    package->SetCurrentButton(engine, button, false);
+    SetScript(package, temp, common.NoFlash);
+    editing = 0;
+    column = number % 4;
+    row = number / 4;
+    int owner = package->controlMask;
+    PlayerBoxes[column][row].owner = owner;
+    for (int i = 0; i < 4; ++i) {
+        PlayerBoxes[i][2].owner = 0;
+        PlayerBoxes[i][2].bot = 0;
+        PlayerBoxes[i][2].skin = 0;
+        PlayerBoxes[i][2].team = 0;
+    }
+    return 0;
+}
 
 int HandlerMPBotChild::HandleEvent(unsigned int event, FEObject *, unsigned long) {
     if (!whiteGuard) {

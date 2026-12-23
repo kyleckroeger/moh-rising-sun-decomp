@@ -6,10 +6,8 @@
 #include "PlacementNew.h"
 #include <stdio.h>
 
-struct MPBotBox {
-    signed char owner, bot, skin, team;
-};
-extern MPBotBox PlayerBoxes[4][3];
+#include "handlers/MPBotBox.h"
+
 extern char temp[64];
 extern char temp2[64];
 
@@ -49,14 +47,6 @@ static const struct { char text[20]; } UndoChanges __attribute__((section(".roda
 static const struct { char text[20]; } MPBotParentClose __attribute__((section(".rodata.MPBotParentClose"))) = {"MPBot Parent Close"};
 #ifdef DECOMP_COMPARE
 static const struct { char text[12]; } PlayerName __attribute__((section(".rodata.player_name"))) = {"PLAYER_%d"};
-static const struct {
-    char ColorFormat[8];
-    char ButtonGroup[12];
-    char PlayerButtonFormat[16];
-    char NoFlash[8];
-} common __attribute__((section(".rodata.common"))) = {
-    "Color%d", "ButtonGroup", "PlayerButton%d", "NoFlash"
-};
 #endif
 
 int HandlerMPBots::Init(const char *) {
@@ -369,38 +359,5 @@ void HandlerMPBots::SetOptionsProperties() {
             }
         }
     }
-}
-
-int HandlerMPBotChild::Init(const char *) {
-    int mask = g_Shell.mpPlayerCount;
-    int number = -1;
-    int count = 0;
-    for (int i = 0; i < 4; ++i) {
-        int bit = 1 << i;
-        if (mask & bit) {
-            ++count;
-            if (package->controlMask & bit) number = count;
-        }
-    }
-    player = number;
-    sprintf(temp, common.ColorFormat, number);
-    SetScript(package, common.ButtonGroup, temp);
-    sprintf(temp, common.PlayerButtonFormat, number);
-    --number;
-    FEObject *button = package->FindObjectByName(temp);
-    package->SetCurrentButton(engine, button, false);
-    SetScript(package, temp, common.NoFlash);
-    editing = 0;
-    column = number % 4;
-    row = number / 4;
-    int owner = package->controlMask;
-    PlayerBoxes[column][row].owner = owner;
-    for (int i = 0; i < 4; ++i) {
-        PlayerBoxes[i][2].owner = 0;
-        PlayerBoxes[i][2].bot = 0;
-        PlayerBoxes[i][2].skin = 0;
-        PlayerBoxes[i][2].team = 0;
-    }
-    return 0;
 }
 #endif

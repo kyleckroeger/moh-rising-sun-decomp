@@ -14,8 +14,11 @@ progress report.
 
 The GR8E69 executable has 908 bytes in `.init`. The 36-byte
 [`__init_hardware` function](Dolphin.md#restored-sdk-assembly-functions)
-is the only sized function there. The preceding 872 bytes remain original
-context. Labels such as `__start` alone do not establish function extents.
+is the only sized function there. The [entry sequence](../src/sn/startup.s)
+supplies the preceding 872 bytes. Its native section has the same writable
+and executable flags as the target. The build checks all 908 bytes.
+Code coverage excludes the 12 bytes of overlapping zero constants read
+by the floating-point initialization code.
 
 A standalone SDK startup fragment must provide native `.init` code.
 CodeWarrior emits executable, read-only input. SN combines its permissions
@@ -34,10 +37,10 @@ that record in `assembly_entry` and leaves `functions` empty. The 216 and
 684 bytes are complete native `.text` sections. Each fills the interval
 between two independently sized functions. The [boundary tests](../tests/test_executable_boundaries.py)
 check direct calls, the alternate return path and the relocated table.
-Only these two sections qualify, and they must be linked together in the image.
+These two sections must be linked together in the image.
 The normal C and C++ matching rules still apply to every compiler-built unit.
 
-The [verifier](../tools/skin_assembly.py) pins both manifests and checks
+The [verifier](../tools/native_assembly.py) pins both manifests and checks
 the original labels, the native labels and all relocations. ProDG 3.8.1
 `NgcAs` assembles the sources directly. The table references use HA/LO
 relocations. The call uses REL24 and the two local branches use REL14.
@@ -45,10 +48,28 @@ The [second-layout check](../tests/test_skin_assembly.py) relinks the same
 objects with `ngcld` at the addresses from `MOH3RDC.ELF`. Only the DVD
 layout enters the complete-image comparison and progress totals.
 
-The snapshot includes these 900 bytes once in reconstructed game code and
-identifies the subset as `unsized_assembly_bytes`. The public report uses
-section items for the two units. The sized function count is unchanged.
-No additional bytes from the external table, startup or SN runtime qualify.
+The skin sections contribute 900 bytes to reconstructed game code. The
+external table contributes no code credit.
+
+## SN runtime assembly
+
+The [six SN sections](research/sn-runtime-layout.md#native-entry-and-exi-transfers)
+contribute 7,952 instruction bytes to restored library code. Each is an
+explicitly reviewed region with no sized function records. The
+[manifest checks](../tools/sn_assembly.py) pin every label, local binding,
+dependency and relocation. A local address from `FSasync.c` anchors two
+references to unnamed storage. The anchor identifies the address only.
+It conveys no ownership of that file's code or data.
+
+[Native tests](../tests/test_sn_assembly.py) relink the same objects at the
+addresses of both companion executables. They also check that changes to
+the labels, relocation targets and embedded constants fail verification.
+The original layout and complete image check remain mandatory.
+
+The snapshot's `unsized_assembly_bytes` is a subset of the matching total.
+The public report shows section items for these units. It counts neither
+the entry labels nor their aliases as sized functions. Embedded constants
+remain visible as a separate uncredited range in the fixed denominator.
 
 ## Native SN destructor sections
 
@@ -120,7 +141,8 @@ python3 tools/progress_report.py
 Both discs of the US revision 0 release contain [the same `MOH3RDVD.ELF`](initial-audit.md#disc-comparison).
 The report counts its 2,492,032 allocated executable bytes once, so every
 match applies to both discs. Credit requires verified, nonoverlapping source
-for a complete function or one of the two [skin matrix sections](#skin-matrix-assembly).
+for a complete function or a reviewed assembly region from the
+[skin pair](#skin-matrix-assembly) or [SN runtime](#sn-runtime-assembly).
 Restored library code and reconstructed game code are distinct
 categories. Accepted units may be fragments of an original translation unit.
 Their categories describe accepted ranges, so 100% within an accepted category
@@ -163,7 +185,7 @@ symbol entries, synthetic navigation groups or partial source boundaries.
 The report distinguishes three measures:
 
 - `matched_code` counts complete byte-exact functions, including exact-unlinked
-  source, and the two verified assembly sections.
+  source, and the verified assembly instruction ranges.
 - `complete_code` counts source ranges linked into the verified image.
 - `fuzzy_match_percent`: pinned objdiff similarity, weighted by **target function
   size**, plus 100% for exact source and 0% for unmeasured ranges. This is not an
