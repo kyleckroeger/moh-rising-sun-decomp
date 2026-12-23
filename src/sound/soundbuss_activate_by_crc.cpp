@@ -3,13 +3,15 @@
 
 #include "SoundBuss.h"
 
-#ifdef DECOMP_COMPARE
 int cSoundBussMan::ActivateBuss(unsigned int crc) {
     cSoundBuss *buss = FindBuss(crc);
-    if (buss && inactive.head.prev->data != buss) {
-        buss->ActivateBuss();
-        AddActiveBusses(buss);
+    if (buss) {
+        dwi::list<cSoundBuss *>::iterator last = inactive.end();
+        last--;
+        if (*last != buss) {
+            buss->ActivateBuss();
+            AddActiveBusses(buss);
+        }
     }
     return 1;
 }
-#endif

@@ -1,0 +1,57 @@
+{
+  "id": "ai_ChoreoEval",
+  "source": "src/eala/ChoreoEval.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8007fef0",
+      "size": 1644
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029b33c",
+      "size": 12
+    }
+  ],
+  "functions": [
+    {
+      "name": "EvalPose__Q34EALA9Character13Choreographerf",
+      "address": "0x8007fef0",
+      "size": 1644,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_Q251_GLOBAL_.N.source_Character_Choreographer.cppMLaaaa13ChoreoContext.m_uChoreoStackCount": "0x802c2160",
+    "_Q251_GLOBAL_.N.source_Character_Choreographer.cppMLaaaa13ChoreoContext.m_pChoreoStack": "0x80449d94",
+    "GetMask__CQ44EALA9Character8Skeleton9Partition": "0x8008235c",
+    "Output__Q34EALA9Character10PoseBuffer": "0x8008a7dc",
+    "SetCurrent__Q44EALA9Character8Skeleton9PartitionPCQ44EALA9Character8Skeleton9Partition": "0x800822f4",
+    "sqrtf": "0x80270538",
+    "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base": "0x8027a1dc",
+    "ApplyMotion__Q34EALA9Character13Choreographer": "0x80081008",
+    "StorePose__Q34EALA9Character8SkeletonPf": "0x80082a68",
+    "memcpy": "0x802665e8"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Choreographer.cpp",
+  "original_file_index": 577
+}

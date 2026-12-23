@@ -58,8 +58,8 @@ void CSoldierObject::Init() {
         volume->SetRadius(1.2f);
         SetCenter(*volume, CVector3(0.0f, 0.0f, 0.9f));
         volume->unknown_30 = anim;
-        anim->localVolumeType0 = volume;
         anim->animatedVolume = volume;
+        anim->localVolumeType0 = volume;
         anim->worldVolumeType0 = new CAnimatedVolume;
     }
     CVolSphere &lowerSphere = *(CVolSphere *)localVolumeType1;
@@ -96,10 +96,10 @@ void CSoldierObject::Init() {
         matrix.SetPos(origin);
     }
     emitterActive = 0;
-    helmetDamageScale = 0.75f;
-    helmetChance = 40;
     voiceHandle = -1;
+    helmetDamageScale = 0.75f;
     field_1054 = 1;
+    helmetChance = 40;
     CCharacterShadow *shadow = (CCharacterShadow *)shadowStorage;
     shadow->SetShadowCaster(anim);
     shadow->scale = 1.0f;
@@ -111,9 +111,9 @@ void CSoldierObject::Init() {
     mmgFired = 0;
     mountedGun = 0;
     otherWeapon = g_WeaponFactory.CreateWeapon(0x2767fdd3, (ISceneNode *)this, 999);
-    headTransState = 0;
-    hitCount = 0;
     hitTimer = 0.0f;
+    hitCount = 0;
+    headTransState = 0;
     field_1110.Zero();
     const Skeleton *skeleton = ((WeaponAnimOwner *)((char *)this + 0x38))->GetSkeleton();
     fireJoint = skeleton->FindJoint(nameGun);
@@ -129,9 +129,9 @@ void CSoldierObject::Init() {
     choreographer->AddPoseModifier((Choreographer::PoseModifier *)propAimModifier);
     choreographer->AddPoseModifier((Choreographer::PoseModifier *)headTrackModifier);
     japanese = 1;
-    weaponsRemoved = 0;
-    turnAnglePending = 0;
     turnAngle = 0.0f;
+    turnAnglePending = 0;
+    weaponsRemoved = 0;
     if (!SOLDIER_LOWER.Initialized()) {
         SOLDIER_LOWER.Initialize((Skeleton *)anim->skeleton, 1, true);
         SOLDIER_LOWER += "character_root";

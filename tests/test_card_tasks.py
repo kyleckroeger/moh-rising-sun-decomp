@@ -12,15 +12,13 @@ from test_frontend_screens import addr, private, memory, signed
 from test_feng_animation_lists import copy_stubs
 
 ROOT = Path(__file__).resolve().parents[1]
-EXACT = {'gc_task_close', 'gc_task_seek', 'gc_task_attribute', 'mc_memvectors',
-         'mc_block_calculator', 'mc_block_result'}
 DRIVER, MANAGER, VT, DATA, FILE, FOUND = [0x10100000 + n * 0x10000 for n in range(6)]
 
 
 def directory(unit):
     if unit in {'gc_task_trc_exists', 'gc_task_trc_info', 'gc_task_trc_list'}:
         unit = 'gc_trc_updates'
-    return ROOT / ('build/reconstruction/units' if unit in EXACT else 'build/comparisons') / (unit if unit in EXACT else 'compare_' + unit)
+    return ppc.built_unit(unit)
 
 
 def glob(name): return addr('_Q26Realmc11GCInterface.' + name)

@@ -2,7 +2,6 @@
 #include "SoundGlobals.h"
 #include "SoundPacket.h"
 
-#if defined(DECOMP_COMPARE)
 int SNDPKTPLAYI_gethighchannel(int, int);
 
 struct SNDSAMPLEATTR {
@@ -131,4 +130,3 @@ extern "C" int SNDPKTPLAY_start(int index, SNDSAMPLEFORMAT* format,
     }
     return player->handle;
 }
-#endif

@@ -219,7 +219,7 @@ class GameplaySetup(unittest.TestCase):
                                    lambda r: r.call(name, TRIGGER, SCRIPT, STATE, 5, 6, OBJ)), 0xffffffff)
 
     def test_tracer_lifetime(self):
-        calls = self.check('bullets_projectile_setup', tracer)
+        calls = self.check('projectile_tracer', tracer)
         self.assertEqual(calls.count(('init', OBJ, NODE)), 3)
         self.assertEqual(calls.count(('close', 0, 0)), 3)
         self.assertEqual(calls.count(('load', 'data\\tracer.gsh', 0, 0)), 3)

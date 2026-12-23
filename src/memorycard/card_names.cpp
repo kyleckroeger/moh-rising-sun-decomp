@@ -1,8 +1,8 @@
 // AI-assisted reconstruction; preserve the original mixed-width/count behavior.
 #include "RealmcLocale.h"
 #include "RealmcDriver.h"
-extern "C" int MUTEX_lock(void *);
-extern "C" int MUTEX_unlock(void *);
+extern "C" void MUTEX_lock(void *);
+extern "C" void MUTEX_unlock(void *);
 extern "C" void MEM_clear(void *, unsigned int);
 extern "C" void *memcpy(void *, const void *, unsigned int);
 namespace Realmc {

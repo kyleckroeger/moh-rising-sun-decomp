@@ -7,8 +7,8 @@ CStaticMesh::CStaticMesh(StaticMesh *newMesh, bool load) {
     lighting = true;
     fogging = true;
     animShapes = 0;
-    unknown10 = -1;
-    unknown14 = -1;
+    drawModes[0] = -1;
+    drawModes[1] = -1;
     if (load)
         Init();
     else

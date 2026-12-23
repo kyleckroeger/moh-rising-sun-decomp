@@ -1,5 +1,4 @@
 // AI-assisted partial GR8E69 reconstruction. See docs/Rendering.md.
-#ifdef DECOMP_COMPARE
 #include "CompartmentStorage.h"
 #include "CompartmentInstanceData.h"
 #include "PartitionNodes.h"
@@ -41,7 +40,7 @@ struct CompartmentLights {
     Entry *start;
     int unknown, count, capacity, owned, unknown14;
 
-    CompartmentLights() : start(0), unknown(0), count(0), capacity(0), owned(1), unknown14(-1) {}
+    CompartmentLights(int grow = -1) : start(0), unknown(0), count(0), capacity(0), owned(1), unknown14(grow) {}
     ~CompartmentLights() {
         if (owned && start) {
             DWI_free(start);
@@ -52,8 +51,8 @@ struct CompartmentLights {
             DWI_free(start);
         }
         start = storage;
-        owned = 0;
         capacity = limit;
+        owned = 0;
     }
     void Add(const Entry &entry) { start[count++] = entry; }
 };
@@ -67,7 +66,28 @@ struct CompartmentBounds {
 };
 
 static inline float Dot(const CVector3 &a, const CVector3 &b) {
-    return a.x * b.x + a.y * b.y + a.z * b.z;
+    float d = a.x * b.x;
+    d += a.y * b.y;
+    d += a.z * b.z;
+    return d;
+}
+
+static inline bool FarFrom(float x, float y, float z, float hx, float hy, float hz, float radius) {
+    float distance = 0.0f;
+    float d;
+    if (!(x <= hx)) {
+        d = x - hx;
+        distance = d * d;
+    }
+    if (!(y <= hy)) {
+        d = y - hy;
+        distance += d * d;
+    }
+    if (!(z <= hz)) {
+        d = z - hz;
+        distance += d * d;
+    }
+    return distance > radius * radius;
 }
 
 static inline bool OutsideLight(const CompartmentBounds &bounds, CLight &light) {
@@ -79,65 +99,57 @@ static inline bool OutsideLight(const CompartmentBounds &bounds, CLight &light) 
     CVector3 x(bounds.right[0], bounds.right[1], bounds.right[2]);
     CVector3 y(bounds.front[0], bounds.front[1], bounds.front[2]);
     CVector3 z(bounds.up[0], bounds.up[1], bounds.up[2]);
-    projected.x = __builtin_fabsf(Dot(x, delta));
-    projected.y = __builtin_fabsf(Dot(y, delta));
-    projected.z = __builtin_fabsf(Dot(z, delta));
-    float distance = 0;
-    if (!(projected.x <= bounds.half[0])) {
-        float d = projected.x - bounds.half[0];
-        distance = d * d;
-    }
-    if (!(projected.y <= bounds.half[1])) {
-        float d = projected.y - bounds.half[1];
-        distance += d * d;
-    }
-    if (!(projected.z <= bounds.half[2])) {
-        float d = projected.z - bounds.half[2];
-        distance += d * d;
-    }
-    float radius = light.radius;
-    return distance > radius * radius;
-}
-
-static inline bool FindLightSlot(int key) {
-    for (int i = 0; i < 4; ++i) {
-        if (key == CLightCache::ms_slots[i].index) {
-            CLightCache::ms_iCurrSlot = i;
-            CLightCache::ms_slots[i].block.Reset();
-            return true;
-        }
-    }
-    return false;
+    float dx = Dot(x, delta);
+    float dy = Dot(y, delta);
+    float dz = Dot(z, delta);
+    projected.x = __builtin_fabsf(dx);
+    projected.y = __builtin_fabsf(dy);
+    projected.z = __builtin_fabsf(dz);
+    return FarFrom(projected.x, projected.y, projected.z, bounds.half[0], bounds.half[1], bounds.half[2], light.radius);
 }
 
 static inline void BeginLightSlot(int key) {
-
     if (CLightCache::ms_iCurrFrame != GetFrameCount()) {
         CLightCache::ms_iCurrFrame = GetFrameCount();
-        CLightCache::ms_iCurrSlot = 0;
-        CLightCache::ms_iLastSlot = 0;
-        for (int i = 3; i >= 0; --i) {
+        CLightCache::ms_iCurrSlot = CLightCache::ms_iLastSlot = 0;
+        for (int i = 3; i >= 0; --i)
             CLightCache::ms_slots[i].index = 0;
-        }
     } else {
-        if (FindLightSlot(key)) {
-            return;
+        // The compiled code still tests this flag, which no path here sets.
+        bool found = false;
+        for (int i = 0; i < 4; ++i) {
+            CLightCache::Slot &slot = CLightCache::ms_slots[i];
+            if (key == slot.index) {
+                CLightCache::ms_iCurrSlot = i;
+                slot.block.Reset();
+                return;
+            }
         }
-        CLightCache::ms_iCurrSlot = ++CLightCache::ms_iLastSlot;
+        if (!found)
+            CLightCache::ms_iCurrSlot = ++CLightCache::ms_iLastSlot;
     }
     CLightCache::Slot &slot = CLightCache::ms_slots[CLightCache::ms_iCurrSlot];
     slot.index = key;
     slot.block.Reset();
 }
 
+// A matrix with the in-place multiply inlined; the name is descriptive.
+struct ViewMatrix : public CMatrix {
+    CMatrix &operator=(const CMatrix &other) { return CMatrix::operator=(other); }
+    void MultiplyBy(const CMatrix &other) {
+        CMatrix::s_TempMat = *this;
+        Multiply(CMatrix::s_TempMat, other);
+    }
+};
+static inline void GetCenter(const EAGL::Model *model, CVector3 &out) {
+    out.x = model->boundCenter.x;
+    out.y = model->boundCenter.y;
+    out.z = model->boundCenter.z;
+}
 static inline void Delta(CVector3 &delta, const CVector3 &a, const CVector3 &b) {
     delta.x = a.x - b.x;
     delta.y = a.y - b.y;
     delta.z = a.z - b.z;
-}
-static inline void AddLight(const int &index, const CNormColor &color, const CVector3 &position,
-                            float radius) {
-    CLightCache::ms_slots[index].block.AddLight(color, position, radius);
 }
 
 void CCompartment::Draw(CDrawContext &context) {
@@ -159,11 +171,10 @@ void CCompartment::Draw(CDrawContext &context) {
             unsigned int mask = 0;
             int index = 0;
             PartitionNode *root = (PartitionNode *)primerTable->root;
-            const CompartmentBounds &bounds = *(const CompartmentBounds *)&root->words[2];
             for (CLight **it = ((VisibleLights *)context.visibleLists[0])->begin();
                  it != ((VisibleLights *)context.visibleLists[0])->end(); ++it) {
                 CLight *light = *it;
-                if (OutsideLight(bounds, *light)) {
+                if (OutsideLight(*(const CompartmentBounds *)&root->words[2], *light)) {
                     continue;
                 }
                 CompartmentLights::Entry entry;
@@ -174,7 +185,7 @@ void CCompartment::Draw(CDrawContext &context) {
                 CVector3 position;
                 light->GetPosition(position);
                 CNormColor color = *(CNormColor *)&light->color;
-                AddLight(CLightCache::ms_iCurrSlot, color, position, light->radius);
+                CLightCache::ms_slots[CLightCache::ms_iCurrSlot].block.AddLight(color, position, light->radius);
             }
             CullTreeNodes((PartitionNode *)primerTable->root, 1023, mask);
             EnableOrDisablePrimers(0);
@@ -187,11 +198,8 @@ void CCompartment::Draw(CDrawContext &context) {
             command.model = models[i];
             command.modelIndex = i;
             if (i) {
-                CVector3 point;
-                point.x = models[i]->boundCenter.x;
-                point.y = models[i]->boundCenter.y;
-                point.z = models[i]->boundCenter.z;
-                CVector3 delta;
+                CVector3 point, delta;
+                GetCenter(models[i], point);
                 Delta(delta, point, context.sceneCamera->localToWorld.GetPos());
                 command.key = (int)delta.LengthSquared();
                 command.second = (unsigned int)models[i];
@@ -210,12 +218,10 @@ void CCompartment::Draw(CDrawContext &context) {
             int count = primerTable->instances->entries[i]->variationCount;
             for (int j = 0; j < count; ++j) {
                 COORD3 center;
-                CMatrix view;
+                ViewMatrix view;
                 context.modelView = (CMatrix *)&primerTable->instances->entries[i]->variations[j];
                 view = *context.modelView;
-                const CMatrix &camera = *context.camera;
-                CMatrix::s_TempMat = view;
-                view.Multiply(CMatrix::s_TempMat, camera);
+                view.MultiplyBy(*context.camera);
                 instanceModels[i].SetModelMatrix(*(MATRIX4 *)&view);
                 float radius;
                 instanceModels[i].GetBoundingSphere(center, radius);
@@ -238,5 +244,3 @@ void CCompartment::Draw(CDrawContext &context) {
         context.modelView = saved;
     }
 }
-
-#endif

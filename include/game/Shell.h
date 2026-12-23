@@ -57,7 +57,7 @@ class CDeviceManager {
     CDeviceManager();
     void Update();
     void SetPort(unsigned char, signed char);
-    int GetNumDevices() const;
+    unsigned char GetNumDevices() const;
     int GetNumPorts() const;
     const void *GetDeviceState(unsigned char) const;
     void UpdateActuators(float);
@@ -79,6 +79,7 @@ class CDeviceManager {
 class CInputManager : public CDeviceManager {
   public:
     CInputManager();
+    unsigned char GetDeviceCount() const { return GetNumDevices(); }
     void Init();
     void Shutdown();
     int CheckControllers(bool);

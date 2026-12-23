@@ -5,8 +5,8 @@
 #ifndef GAME_REALMC_PUBLIC_H
 #define GAME_REALMC_PUBLIC_H
 extern "C" {
-int MUTEX_lock(void *);
-int MUTEX_unlock(void *);
+void MUTEX_lock(void *);
+void MUTEX_unlock(void *);
 char *strncpy(char *, const char *, unsigned int);
 void *memset(void *, int, unsigned int);
 }

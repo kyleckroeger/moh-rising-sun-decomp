@@ -1,0 +1,44 @@
+{
+  "id": "felocale_numbers",
+  "source": "src/frontend/felocale_numbers.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8004a958",
+      "size": 200
+    }
+  ],
+  "functions": [
+    {
+      "name": "AtoI__FPCc",
+      "address": "0x8004a958",
+      "size": 92,
+      "binding": 0
+    },
+    {
+      "name": "ItoA__FPcUl",
+      "address": "0x8004a9b4",
+      "size": 108,
+      "binding": 0
+    }
+  ],
+  "externals": {},
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "FELocalizer.cpp",
+  "original_file_index": 295
+}

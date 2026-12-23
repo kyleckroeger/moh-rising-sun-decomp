@@ -9,7 +9,6 @@ from test_shortlist_partials import Run
 
 ROOT = Path(__file__).resolve().parents[1]
 UNITS = ROOT / "build/reconstruction/units"
-COMPARISONS = ROOT / "build/comparisons"
 PLAYER, VT, NODE, OTHER, WEAPON, TABLE = (0x10010000 + i * 0x4000 for i in range(6))
 IDENTITY = (1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
 
@@ -256,7 +255,7 @@ class PlayerLifecycle(unittest.TestCase):
     def check(self, unit, body, case):
         candidate = UNITS / unit
         if not (candidate / "compiled.elf").exists():
-            candidate = COMPARISONS / ("compare_" + unit)
+            candidate = ppc.built_unit(unit)
         if not (candidate / "compiled.elf").exists():
             self.skipTest("Run reconstruct.py and comparisons.py first")
         expected = ppc.normalized(body(Run(), case))

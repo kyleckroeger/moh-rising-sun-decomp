@@ -142,22 +142,17 @@ and returns the pointer without checking the success flag.
 The tables at +0x16c and +0x178 each contain a base pointer, capacity and
 used count. Insertion stores the file address as both key and value.
 Collisions advance by one eight-byte entry and wrap at the end. The two
-insertions link exactly. The following functions remain comparison-only.
-Run `python3 tools/comparisons.py` to reproduce the measurements.
+insertions, both file lookups and `TLT_Load_InitRepository` link exactly.
+The following function remains comparison-only. Run `python3 tools/comparisons.py` to reproduce the measurements.
 
 | Function | Bytes | Differing bytes | objdiff similarity |
 | --- | ---: | ---: | ---: |
-| `TLT_IsFileInRepository` | 216 | 8 | 99.259260% |
-| `TLT_IsFileInMVDRepository` | 216 | 8 | 99.259260% |
-| `TLT_Load_InitRepository` | 504 | 32 | 94.777780% |
 | `TLT_FindNextResourceByTypeAndVal` | 104 | 7 | 98.846150% |
 
-The two file lookups and value search differ in register choices. The value
-search starts with a null previous entry even when passed a non-null fourth
+The value search differs in register choices. It starts with a null previous entry even when passed a non-null fourth
 argument. The initializer picks a prime at least one larger than the archive
 entry count, capped at the final list element. It sets empty keys to -1 and
-both outer sentinels to -2. Scheduling and register use around the first
-pair of sentinels and the MVD flag still differ.
+both outer sentinels to -2.
 
 [`test_loader_runtime.py`](../tests/test_loader_runtime.py) compares isolated
 PowerPC runs for both tables, capacity boundaries, relocation keys, resource

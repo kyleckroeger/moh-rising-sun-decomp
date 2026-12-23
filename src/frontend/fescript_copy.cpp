@@ -1,5 +1,4 @@
 // AI-assisted GR8E69 reconstruction; see docs/research/feng-packages.md.
-#ifdef DECOMP_COMPARE
 #include "FEScript.h"
 FEScript::FEScript(FEScript &other, bool reference) {
     Init(); SetName(other.name);
@@ -7,16 +6,17 @@ FEScript::FEScript(FEScript &other, bool reference) {
     SetTrackCount(other.trackCount);
     if (reference) {
         for (unsigned long i = 0; i < (unsigned long)trackCount; ++i) {
-            FEKeyTrack &out = tracks[i], &in = other.tracks[i];
-            out.unknown_0 = in.unknown_0; out.valueSize = in.valueSize;
-            out.unknown_2 = in.unknown_2; out.flags = in.flags;
-            out.lastKeyTime = in.lastKeyTime; out.dataOffset = in.dataOffset;
-            out.baseKey = in.baseKey;
-            out.keys.ReferenceList(&in.keys);
+            tracks[i].unknown_0 = other.tracks[i].unknown_0;
+            tracks[i].valueSize = other.tracks[i].valueSize;
+            tracks[i].unknown_2 = other.tracks[i].unknown_2;
+            tracks[i].flags = other.tracks[i].flags;
+            tracks[i].lastKeyTime = other.tracks[i].lastKeyTime;
+            tracks[i].dataOffset = other.tracks[i].dataOffset;
+            tracks[i].baseKey = other.tracks[i].baseKey;
+            tracks[i].keys.ReferenceList(&other.tracks[i].keys);
         }
     } else {
         for (unsigned long i = 0; i < (unsigned long)trackCount; ++i) tracks[i] = other.tracks[i];
     }
     events = other.events;
 }
-#endif

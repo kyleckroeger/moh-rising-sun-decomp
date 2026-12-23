@@ -12,7 +12,6 @@ from unittest.mock import patch
 import test_explosion_grenade as ppc
 
 ROOT = Path(__file__).resolve().parents[1]
-COMPARE = ROOT / "build/comparisons"
 UNITS = ROOT / "build/reconstruction/units"
 OBJ, OTHER, VT, TABLE, DATA, EXTRA, ENTRY, TEMP = [
     0x10010000 + i * 0x3000 for i in range(8)
@@ -283,7 +282,7 @@ class GameplayComparisons(unittest.TestCase):
     def check(self, unit, body, cases):
         # A promoted unit can still have a stale comparison object on disk.
         exact = ROOT / "config/GR8E69" / (unit + ".json")
-        candidate = UNITS / unit if exact.exists() else COMPARE / ("compare_" + unit)
+        candidate = UNITS / unit if exact.exists() else ppc.built_unit(unit)
         if not (candidate / "compiled.elf").exists():
             self.skipTest("Run reconstruct.py and comparisons.py first")
         # The first two AI functions have different lengths. Read the native

@@ -1,0 +1,43 @@
+{
+  "id": "mcdevice_init",
+  "source": "src/memorycard/device_init.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G8",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801a70a4",
+      "size": 232
+    }
+  ],
+  "functions": [
+    {
+      "name": "Init__9CMCDevicePQ26Realmc9Interface",
+      "address": "0x801a70a4",
+      "size": 232,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "gs_cards": "0x803f520c",
+    "__9CMCDevicePQ26Realmc9InterfaceUiUi": "0x801a7048",
+    "_vt.9CMCDevice": "0x802ec040"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

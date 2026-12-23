@@ -1,5 +1,8 @@
 # Card interface lifecycle and REAL support
 
+> The [library follow-up](library-partials.md) has since matched most of the partial
+> functions below. The measurements here record the original batch.
+
 This AI-assisted continuation of [card-support.md](card-support.md) reconstructs
 **20 functions / 2,848 original code bytes**: eleven exact functions (1,148 bytes)
 and nine measured partials (1,700 bytes). It connects interface startup, message

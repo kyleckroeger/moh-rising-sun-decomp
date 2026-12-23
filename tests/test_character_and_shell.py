@@ -249,7 +249,7 @@ class CharacterAndShellTests(unittest.TestCase):
             self.assertEqual((result, name), (int(script != 'Show'), 'FlagF1'))
 
     def test_join(self):
-        unit = 'shell_mp_join_screen'
+        unit = 'shell_control_masks'
         for args in [(0, 0), (1, 1)]:
             self.assertEqual(self.check(unit, join, *args), (2, []))
         count, log = self.check(unit, join, 1, 0)

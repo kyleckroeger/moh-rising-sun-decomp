@@ -43,7 +43,7 @@ struct SNDPKTPLAYER {
     volatile short read[6];
     volatile short queued[6];
     volatile short maxpackets;
-    signed char primary;
+    volatile signed char primary;
     signed char active;
     volatile short released;
     volatile short write;

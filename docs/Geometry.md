@@ -68,9 +68,8 @@ silently reversed to fit a conventional interpolation API. There is no extra
 clamping or final normalization. Unordered comparisons retain their original
 behavior; the code is not a general-purpose numerical robustness guarantee.
 
-[`SetFromMatrix`](research/frontline-mid.md) has a maintained native comparison.
-Its original bytes remain in the verified image. Quaternion multiplication
-and vector rotation remain research candidates.
+[`SetFromMatrix`](research/frontline-mid.md) and vector rotation match.
+Quaternion multiplication is a registered comparison.
 
 ## Three-dimensional line view
 

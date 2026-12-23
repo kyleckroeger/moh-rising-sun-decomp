@@ -1,10 +1,9 @@
 // AI-assisted partial GR8E69 reconstruction. See docs/Rendering.md.
-#ifdef DECOMP_COMPARE
 #include "VolFrustum.h"
 #include "CLine3.h"
 bool FindIntersection(const CPlane &, const CLine3 &, CVector3 &);
-static inline void Normalize(CVector3 &v, bool xy = false) {
-    float length = sqrtf(xy ? v.x * v.x + v.y * v.y : v.x * v.x + v.y * v.y + v.z * v.z);
+static inline void NormalizeXY(CVector3 &v) {
+    float length = sqrtf(v.LengthSquaredXY());
     if (length != 0.0f) {
         float inverse = 1.0f / length;
         v.x *= inverse;
@@ -12,7 +11,15 @@ static inline void Normalize(CVector3 &v, bool xy = false) {
         v.z *= inverse;
     }
 }
-
+static inline void Normalize(CVector3 &v) {
+    float length = sqrtf(v.LengthSquared());
+    if (length != 0.0f) {
+        float inverse = 1.0f / length;
+        v.x *= inverse;
+        v.y *= inverse;
+        v.z *= inverse;
+    }
+}
 static inline void Cross(CVector3 &out, const CVector3 &a, const CVector3 &b) {
     CVector3 v;
     v.x = a.y * b.z - a.z * b.y;
@@ -55,10 +62,10 @@ void CVolFrustum::Set(float x, float y, float n, float f) {
     planes[1].normal.Set(0.0f, 1.0f, 0.0f);
     planes[1].distance = f;
     planes[2].normal.Set(-1.0f, -halfX, 0.0f);
-    Normalize(planes[2].normal, true);
+    NormalizeXY(planes[2].normal);
     planes[2].distance = 0.0f;
     planes[3].normal.Set(1.0f, -halfX, 0.0f);
-    Normalize(planes[3].normal, true);
+    NormalizeXY(planes[3].normal);
     planes[3].distance = 0.0f;
     planes[4].normal.Set(0.0f, -halfY, 1.0f);
     Normalize(planes[4].normal);
@@ -75,5 +82,3 @@ void CVolFrustum::Set(float x, float y, float n, float f) {
     FindIntersection(planes[1], ray, corner);
     boundRadius = point48.Distance(corner);
 }
-
-#endif

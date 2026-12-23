@@ -23,7 +23,7 @@ class CompartmentSymbols {
         memset(entries, 0, sizeof(entries));
         memset(buckets, 0, sizeof(buckets));
     }
-    static int Accumulate(int h, const char *text) {
+    static int Accumulate(const char *text, int h) {
         while (*text) {
             h = (unsigned int)h + *text++;
             h += (unsigned int)h << 10;
@@ -31,22 +31,31 @@ class CompartmentSymbols {
         }
         return h;
     }
-    static int Hash(const char *digits, const char *name) {
-        int h = Accumulate(0, digits);
-        h = Accumulate(h, name);
+    // The name's hash includes the final mixing; the digits' does not.
+    static int Finish(const char *text, int h) {
+        while (*text) {
+            h = (unsigned int)h + *text++;
+            h += (unsigned int)h << 10;
+            h ^= h >> 6;
+        }
         h += (unsigned int)h << 3;
         h ^= h >> 11;
         return h + ((unsigned int)h << 15);
     }
+    static int Hash(const char *digits, const char *name) {
+        int h = Accumulate(digits, 0);
+        return Finish(name, h);
+    }
     Entry *&Bucket(int key) {
         // A negative remainder addresses the tail of the entry storage.
-        int index = key % 4096;
+        int offset = key % 4096 * (int)sizeof(Entry *);
         char *base = (char *)this + sizeof(count) + sizeof(entries);
-        return *(Entry **)(base + index * (int)sizeof(Entry *));
+        return *(Entry **)(base + offset);
     }
-    void Insert(int key, Variable *v) {
+    void Insert(int key, Variable *const &v) {
         Entry *&slot = Bucket(key);
-        Entry *entry = &entries[count++];
+        int n = count++;
+        Entry *entry = &entries[n];
         entry->hash = key;
         entry->variable = v;
         entry->next = slot;
@@ -66,10 +75,11 @@ class CompartmentSymbols {
         bool operator!=(const Iterator &other) const { return entry != other.entry; }
     };
     Iterator Find(int key) {
-        Entry *entry = Bucket(key);
-        while (entry && entry->hash != key)
-            entry = entry->next;
-        return entry ? Iterator(key, entry) : Iterator();
+        for (Entry *entry = Bucket(key); entry; entry = entry->next) {
+            if (entry->hash == key)
+                return Iterator(key, entry);
+        }
+        return Iterator();
     }
 };
 #endif

@@ -481,7 +481,7 @@ class CharacterRuntime(unittest.TestCase):
         ppc.symbols = {s["name"]: s for s in ppc.original.symbols() if s["section"]}
 
     def paired(self, name, fn, cases=(None,), partial=False):
-        unit = (ppc.BASE / ("compare_ai_" + name)) if partial else EXACT / ("ai_" + name)
+        unit = (ppc.built_unit("ai_" + name)) if partial else EXACT / ("ai_" + name)
         if not (unit / "compiled.elf").exists():
             self.skipTest("Build " + unit.name + " first")
         for case in cases:

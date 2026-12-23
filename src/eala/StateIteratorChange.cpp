@@ -2,7 +2,6 @@
 #include "profile.h"
 #include "CharacterTasks.h"
 
-#if defined(DECOMP_COMPARE)
 namespace EALA {
 namespace Character {
 
@@ -31,4 +30,3 @@ void StateIterator::Set(unsigned int substate, float time) {
 
 } // namespace Character
 } // namespace EALA
-#endif

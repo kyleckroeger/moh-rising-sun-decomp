@@ -1,7 +1,7 @@
 // AI-assisted GR8E69 reconstruction; see docs/research/save-flow.md.
 #include "MemoryCardFlow.h"
 
-#if defined(DECOMP_COMPARE)
+struct SaveTrailer { unsigned int crc, version; };
 static void GenerateScratchpadCRC() {
     CCRC *crc = new ("source/system/crc.h:241") CCRC;
     crc->width = 32;
@@ -21,8 +21,7 @@ static void GenerateScratchpadCRC() {
         value = crc->finalXor ^ crc->u4Reflect(crc->value, crc->width);
     else
         value = crc->finalXor ^ crc->value;
-    trailer[0] = value;
-    trailer[1] = (unsigned int)SPlayerProfile::VERSION;
+    ((SaveTrailer *)trailer)->crc = value;
+    ((SaveTrailer *)trailer)->version = (unsigned int)SPlayerProfile::VERSION;
     delete crc;
 }
-#endif

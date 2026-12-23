@@ -1,5 +1,9 @@
 # Scene initialization, sweeps and collision constraints
 
+The later [scene and collision follow-up](scene-partials.md) matches `SweepAllExtents`, `SatisfyConstraints` and
+both sort instances.
+Measurements below are those of the original batch.
+
 This AI-assisted reconstruction follows the GR8E69 Disc 1 revision 0 instructions
 and existing [scene](../SceneNode.md), [collision](../Collision.md) and
 [vector](../Matrix.md) interfaces. The seven complete functions use ProDG 3.8.1

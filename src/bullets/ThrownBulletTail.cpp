@@ -103,7 +103,7 @@ int CThrownBullet::GetScriptBulletType() const {
     }
 }
 
-void CThrownBullet::Explode() { explodeNow = caught ^ 1; }
+void CThrownBullet::Explode() { explodeNow = !caught; }
 void CThrownBullet::SetDetonationTime(float time) {
     if (properties->IsTimed()) field_b0 = time;
 }

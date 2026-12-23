@@ -4,9 +4,17 @@
 #include "CameraShake.h"
 #include "ScriptRuntime.h"
 
+// Descriptive helpers; the flag writes go through bool parameters in the original.
+static inline void SetMountBlocked(CPlayerObject &player, bool blocked) {
+    player.pathBits.mmgBlocked = blocked;
+}
+
+static inline void SetPitchWhileMounted(CPlayerObject &player, bool enabled) {
+    player.flags.pitchWhileMounted = enabled;
+}
+
 int CAttachableObject::DetachObject(ISceneNode *object) {
     int detached = 0;
-    int zero = 0;
     for (int i = 0; i < 20; i++) {
         if (children[i] == object) {
             g_scene.IncludeCollision(*(ISceneNode *)this, *children[i]);
@@ -14,22 +22,20 @@ int CAttachableObject::DetachObject(ISceneNode *object) {
             if (childTypes[i] == 2) {
                 children[i]->AsAnimObject()->SetAttached(false);
             } else if (childTypes[i] == 3) {
-                children[i]->AsPlayerObject()->pathBits.mmgBlocked = zero;
-                children[i]->AsPlayerObject()->field_d48 = zero;
-                children[i]->AsPlayerObject()->flags.pitchWhileMounted = detached;
+                SetMountBlocked(*children[i]->AsPlayerObject(), false);
+                children[i]->AsPlayerObject()->field_d48 = 0;
+                SetPitchWhileMounted(*children[i]->AsPlayerObject(), true);
                 children[i]->AsPlayerObject()->SetHideWeapon(false);
             }
-            children[i] = (ISceneNode *)zero;
-            childTypes[i] = zero;
-            childNodes[i] = zero;
+            children[i] = 0;
+            childTypes[i] = 0;
+            childNodes[i] = 0;
         }
     }
     return detached;
 }
 
 void CAttachableObject::DetachAllObjects() {
-    int zero = 0;
-    int cleared = 1;
     for (int i = 0; i < 20; i++) {
         ISceneNode *child = children[i];
         if (child) {
@@ -37,14 +43,14 @@ void CAttachableObject::DetachAllObjects() {
             if (childTypes[i] == 2) {
                 child->AsAnimObject()->SetAttached(false);
             } else if (childTypes[i] == 3) {
-                child->AsPlayerObject()->pathBits.mmgBlocked = zero;
-                child->AsPlayerObject()->flags.pitchWhileMounted = cleared;
-                child->AsPlayerObject()->field_d48 = zero;
+                SetMountBlocked(*child->AsPlayerObject(), false);
+                SetPitchWhileMounted(*child->AsPlayerObject(), true);
+                child->AsPlayerObject()->field_d48 = 0;
                 child->AsPlayerObject()->SetHideWeapon(false);
             }
-            children[i] = (ISceneNode *)zero;
-            childTypes[i] = zero;
-            childNodes[i] = zero;
+            children[i] = 0;
+            childTypes[i] = 0;
+            childNodes[i] = 0;
         }
     }
 }

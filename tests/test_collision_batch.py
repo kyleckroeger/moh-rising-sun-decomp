@@ -38,16 +38,10 @@ UNITS = (
     "cdb_boxline_axis",
     "box_box_axis",
 )
-EXACT = {"cdb_triangle_sphere", "cdb_separate1", "cdb_separate2", "cdb_separate3", "cdb_box_line", "cdb_box_ctor", "box_visibility"}
 
 
 def native(unit):
-    return (
-        ROOT
-        / "build"
-        / ("reconstruction/units" if unit in EXACT else "comparisons")
-        / (unit if unit in EXACT else "compare_" + unit)
-    )
+    return ppc.built_unit(unit)
 
 
 def initialize():
@@ -67,13 +61,7 @@ B = 0x10021000
 C = 0x10022000
 T = 0x10023000
 NAMES = {
-    n: json.loads(
-        (
-            ROOT
-            / "config/GR8E69"
-            / ((n + ".json") if n in EXACT else ("comparisons/" + n + ".json"))
-        ).read_text()
-    )["functions"][0]["name"]
+    n: json.loads(ppc.unit_manifest(n).read_text())["functions"][0]["name"]
     for n in UNITS
 }
 

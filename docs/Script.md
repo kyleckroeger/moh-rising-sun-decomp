@@ -1145,8 +1145,8 @@ complete generated-data verification through the literal placement described
 
 Three earlier near-matches remain [maintained partial source](#maintained-partial-built-ins).
 The [Frontline script adaptations](research/frontline-scripts.md) add exact
-`SetBlinkState` and `MechFollowPath` source and a maintained `AddPlayerAmmo`
-partial. `TeleportToPlayerByNavPoint`, `CanMeleeTarget`, `SetDefaultFogParams`,
+`SetBlinkState`, `MechFollowPath` and `AddPlayerAmmo` source.
+`CanMeleeTarget`, `SetDefaultFogParams`,
 `GetSpeedRelativeToPlayer` and `MoveFromObjToObj` still have no registered
 source.
 
@@ -2375,19 +2375,17 @@ They cover repeated firing angles, rejected pitches, attachment lookup,
 impact visitation, the order of teleport attempts and the stack behavior
 of ejection. In-game results remain untested.
 
-Four additional handlers are comparison-only. The attachment explosion
+Two of the four handlers described here are comparison-only. The attachment explosion
 still constructs an explosion when its position was never filled in.
 `AIGetDistanceToTargetXY` copies a 12-byte target and returns a squared
 distance. `SetAccuracy` writes the selector even outside levels 0–2.
 `TeleportToPlayerByNavPoint` detaches a soldier, sets its position and
-passes the trigger's Euler Z angle to the yaw slot.
+passes the trigger's Euler Z angle to the yaw slot. The last two match.
 
 | Comparison-only handler | Original size | Differing bytes | Objdiff | Remaining difference |
 | --- | ---: | ---: | ---: | --- |
 | `CreateExplosionAtAttachPoint` | 656 | 7 | 99.79% | Stack and script object register selection |
 | `AIGetDistanceToTargetXY` | 184 | 108 | 94.07% | Target copy and call setup |
-| `SetAccuracy` | 272 | 119 | 93.97% | The compiler merges two stores across cases |
-| `TeleportToPlayerByNavPoint` | 352 | 290 | 86.26% | Euler output pointers, frame size and register allocation |
 
 ## Object information setter
 

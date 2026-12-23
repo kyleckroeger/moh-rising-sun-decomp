@@ -1,5 +1,8 @@
 # Procedural particle bounds and drawing
 
+The later [scene and collision follow-up](scene-partials.md) matches `CParticleSystem::UpdateBoundingBox`.
+Measurements below are those of the original batch.
+
 Codex reconstructed the GR8E69 Disc 1 revision 0 game functions with AI assistance. The particle views in [ParticleRecipes.md](../ParticleRecipes.md) supply the recipe getters, flag ordering and the 400-byte pool stride. The camera slots at table offsets 168, 184, 192 and 200 return position, right, forward and up. The distinction between the observed virtual table offsets and the inferred helper names matters for the checks below.
 
 | Function | Target | Original bytes | Native bytes | Objdiff | Differing bytes |

@@ -3,83 +3,57 @@
 // docs/research/collision-distance-traversal.md.
 
 #include "AnimatedVolume.h"
-#include "CDBGeom.h"
 #include "Capsule.h"
-#include "CollisionMath.h"
-#include "Sphere.h"
+#include "CDBTraversal.h"
 
-#ifdef DECOMP_COMPARE
-EClsnState CCDBObject::TestCDBBranchNodeCollision(
-    const CDBBranchNode &root, const CVolCapsule &volume, CCollision &collision,
-    bool, dwi::fast_vec<CDBTriGroup *> &groups) const {
-  const CDBBranchNode *storage[20];
-  dwi::fast_vec<const CDBBranchNode *> stack(storage, 20, 11);
-  int result = 1;
-  stack.push_back(&root);
-  while (stack.count != 0) {
-    const CDBBranchNode *node = stack.back();
-    stack.pop_back();
-    CVector3 normal(node->normal.x, node->normal.y, node->normal.z);
+// Whichever end lies nearer the plane decides, unless the capsule crosses it.
+static inline float NodeSide(const CDBBranchNode &node, const CVolCapsule &volume) {
+    CVector3 normal(node.normal.x, node.normal.y, node.normal.z);
+    float distance = node.distance;
     float radius = volume.GetRadius();
-    CVector3 a(volume.line.GetStart()), b(volume.line.GetEnd());
-    float da = CollisionDot(a, normal) - node->distance;
-    float db = CollisionDot(b, normal) - node->distance;
-    float side;
+    const CLine3 &line = volume.line;
+    const CVector3 &start = line.start, &end = line.end;
+    CVector3 a(start), b(end);
+    float da = VisibilityDot(a, normal) - distance;
+    float db = VisibilityDot(b, normal) - distance;
     if (!(da * db <= radius * radius)) {
-      float d = ((float)fabs(da) <= (float)fabs(db))
-                    ? CollisionDot(normal, a) - node->distance
-                    : CollisionDot(normal, b) - node->distance;
-      side = d - radius;
-      if (!(side > 0.0f)) {
-        side = d + radius;
-        if (!(side <= 0.0f))
-          side = 0.0f;
-      }
-    } else
-      side = 0.0f;
-
-    if (node->front && !(side < 0.0f)) {
-      if (node->front->type == 1)
-        stack.push_back(node->front);
-      else {
-        const CDBLeafNode &leaf = *(const CDBLeafNode *)node->front;
-        CCDBVolBox box(leaf.box);
-        int r = box.TestCollision(volume, collision, false);
-        if (r != 1) {
-          for (int i = 0; i < leaf.groupCount; ++i) {
-            CDBTriGroup *group = leaf.groups[i];
-            if (group->mark > 0) {
-              group->mark = -group->mark;
-              groups.push_back(group);
-            }
-          }
-        }
-        if (r > result)
-          result = r;
-      }
+        if (!((float)fabs(da) > (float)fabs(db)))
+            return SideDistance(PlaneDistance(normal, distance, a), radius);
+        return SideDistance(PlaneDistance(normal, distance, b), radius);
     }
-    if (node->back && !(side > 0.0f)) {
-      if (node->back->type == 1)
-        stack.push_back(node->back);
-      else {
-        const CDBLeafNode &leaf = *(const CDBLeafNode *)node->back;
-        CCDBVolBox box(leaf.box);
-        int r = box.TestCollision(volume, collision, false);
-        if (r != 1) {
-          for (int i = 0; i < leaf.groupCount; ++i) {
-            CDBTriGroup *group = leaf.groups[i];
-            if (group->mark > 0) {
-              group->mark = -group->mark;
-              groups.push_back(group);
-            }
-          }
-        }
-        if (r > result)
-          result = r;
-      }
-    }
-  }
-  return (EClsnState)result;
+    return 0.0f;
 }
 
-#endif
+EClsnState CCDBObject::TestCDBBranchNodeCollision(const CDBBranchNode &root, const CVolCapsule &volume,
+                                                  CCollision &collision, bool,
+                                                  dwi::fast_vec<CDBTriGroup *> &groups) const {
+    const CDBBranchNode *storage[20];
+    dwi::fast_vec<const CDBBranchNode *> stack(storage, 20, 11);
+    int result = 1;
+    stack.push_back(&root);
+    while (stack.count != 0) {
+        const CDBBranchNode *node = stack.back();
+        stack.pop_back();
+        float side = NodeSide(*node, volume);
+        int r = 0;
+        if (node->front && !(side < 0.0f)) {
+            if (node->front->type == 1)
+                stack.push_back(node->front);
+            else {
+                r = TestCDBLeaf(*(const CDBLeafNode *)node->front, volume, collision, groups);
+                if (r > result)
+                    result = r;
+            }
+        }
+        if (node->back && !(side > 0.0f)) {
+            if (node->back->type == 1)
+                stack.push_back(node->back);
+            else {
+                r = TestCDBLeaf(*(const CDBLeafNode *)node->back, volume, collision, groups);
+                if (r > result)
+                    result = r;
+            }
+        }
+    }
+    return (EClsnState)result;
+}

@@ -16,7 +16,7 @@ void ShellManager::UpdateUnplugged() {
         signed char none = -1;
         badPort = none;
         controllerBad = 0;
-        if ((unsigned char)input->GetNumDevices() == 0) {
+        if (input->GetDeviceCount() == 0) {
             badPort = none;
             controllerBad = 1;
             input->SetBadControllerPort(255);

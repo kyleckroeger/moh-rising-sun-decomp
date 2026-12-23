@@ -9,7 +9,6 @@ from test_frontend_screens import (
 )
 from test_shortlist_partials import Run
 
-BUILD = Path(__file__).resolve().parents[1] / "build"
 PLAY = "PlayMovie__12ShellManager10EMovieTypeib"
 
 
@@ -24,7 +23,7 @@ class MenuEventTests(unittest.TestCase):
         ppc.symbols = {s["name"]: s for s in ppc.original.symbols() if s["section"]}
 
     def machines(self, unit):
-        path = BUILD / ("comparisons" if unit.startswith("compare_") else "reconstruction/units") / unit
+        path = ppc.built_unit(unit)
         if not (path / "compiled.elf").exists():
             self.skipTest("Build " + unit + " first")
         for candidate in (None, path):

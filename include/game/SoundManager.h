@@ -85,7 +85,11 @@ class SoundEntry {
     void SetAzimuth(int value) { azimuth = value; updates |= 4; }
     void SetDistance(float value) { distance = value; updates |= 2; }
     void SetPitch(int value) { pitch = value; updates |= 8; }
-    bool WantsCallback(int mask) const { return field_84 && (field_88 & mask); }
+    bool WantsCallback(int mask) const {
+        if (field_84)
+            return (field_88 & mask) != 0;
+        return false;
+    }
     void SetEmitter(const SoundEmitter *);
     void DoNotifyCallback(SoundCBEventCode);
     int SetSoundEntry(unsigned char *, ColumnMap *, int);

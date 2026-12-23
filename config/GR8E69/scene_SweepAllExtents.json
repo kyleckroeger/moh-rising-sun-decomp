@@ -1,0 +1,47 @@
+{
+  "id": "scene_SweepAllExtents",
+  "source": "src/scene/SweepAllExtents.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8014934c",
+      "size": 4340
+    }
+  ],
+  "functions": [
+    {
+      "name": "SweepAllExtents__6CScene",
+      "address": "0x8014934c",
+      "size": 4340,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "CmpExtents__FRCQ210ISceneNode7SExtentT0": "0x80148a08",
+    "SweepExtents__FRQ23dwit4list1ZQ210ISceneNode7SExtentRQ23dwit8fast_vec1ZQ26CScene9UNodePairRQ23dwit8fast_vec1ZQ26CScene15SExclusionEntry": "0x80148fd0",
+    "CmpNodePairs__FRCQ26CScene9UNodePairT0": "0x80289e3c",
+    "sort___H3ZPQ26CScene9UNodePairZQ26CScene9UNodePairZPFRCQ26CScene9UNodePairRCQ26CScene9UNodePair_b_3dwiX01X01X21PX11_v": "0x80289e74"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "scene.cpp",
+  "original_file_index": 1338,
+  "local_externals": [
+    "CmpExtents__FRCQ210ISceneNode7SExtentT0",
+    "SweepExtents__FRQ23dwit4list1ZQ210ISceneNode7SExtentRQ23dwit8fast_vec1ZQ26CScene9UNodePairRQ23dwit8fast_vec1ZQ26CScene15SExclusionEntry"
+  ]
+}

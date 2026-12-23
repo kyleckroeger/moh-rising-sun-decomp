@@ -4,133 +4,93 @@
 #include "CDBCollisionInternals.h"
 #include "CDBGeom.h"
 #include "CTriangle.h"
-#include "CollisionMath.h"
+#include "CollisionVector.h"
 
-#ifdef DECOMP_COMPARE
 EClsnState CCDBVolBox::TestCollision(const CTriangle &tri, CCollision &, bool) const {
-    float b2e1;
-    float a0e2;
-    float b1e0;
-    float b0e0;
-    float a2e0;
-    float nd;
-    float b2e0;
-    float gx;
-    float dx;
-    float b1e1;
-    float c21;
-    float a1e1;
-    float gz;
-    float fy;
-    float a1n;
-    float c10;
-    float fz;
-    float a1e2;
-    float a2e1;
-    CVector3 diff;
-    CVector3 e0;
-    CVector3 e1;
-    CVector3 normal;
-    CVector3 c;
+    CVector3 e0, e1, normal, diff, p;
     float best = 3.4028235e38f;
-    EBoxTriSeperatingAxis bestAxis;
-    dx = tri.a.x - center.x;
-    float dy = tri.a.y - center.y;
-    float dz = tri.a.z - center.z;
-    float fx = tri.b.x - tri.a.x;
-    fy = tri.b.y - tri.a.y;
-    fz = tri.b.z - tri.a.z;
-    gx = tri.c.x - tri.a.x;
-    float gy = tri.c.y - tri.a.y;
-    gz = tri.c.z - tri.a.z;
-    diff.x = dx;
-    diff.y = dy;
-    diff.z = dz;
-    e0.x = fx;
-    e0.y = fy;
-    e0.z = fz;
-    e1.x = gx;
-    e1.y = gy;
-    e1.z = gz;
-    float a0d = CollisionDot(diff, axisX);
-    float a0e0 = CollisionDot(e0, axisX);
-    float a0e1 = CollisionDot(e1, axisX);
-    if (separate(halfWidth, a0d, a0e0, a0e1, (EBoxTriSeperatingAxis)1, best, bestAxis))
+    EBoxTriSeperatingAxis bestAxis = (EBoxTriSeperatingAxis)0;
+    CollisionSub(diff, tri.a, center);
+    CollisionSub(e0, tri.b, tri.a);
+    CollisionSub(e1, tri.c, tri.a);
+    DotDotDot(p, diff, e0, e1, axisX);
+    float a0e0 = p.y;
+    float a0e1 = p.z;
+    if (separate(halfWidth, p.x, a0e0, a0e1, (EBoxTriSeperatingAxis)1, best, bestAxis))
         return (EClsnState)1;
-    float a1d = CollisionDot(diff, axisY);
-    a1e1 = CollisionDot(e1, axisY);
-    float a1e0 = CollisionDot(e0, axisY);
-    if (separate(halfDepth, a1d, a1e0, a1e1, (EBoxTriSeperatingAxis)2, best, bestAxis))
+    DotDotDot(p, diff, e0, e1, axisY);
+    float a1e0 = p.y;
+    float a1e1 = p.z;
+    if (separate(halfDepth, p.x, a1e0, a1e1, (EBoxTriSeperatingAxis)2, best, bestAxis))
         return (EClsnState)1;
-    float a2d = CollisionDot(diff, axisZ);
-    a2e1 = CollisionDot(e1, axisZ);
-    a2e0 = CollisionDot(e0, axisZ);
-    if (separate(halfHeight, a2d, a2e0, a2e1, (EBoxTriSeperatingAxis)3, best, bestAxis))
+    DotDotDot(p, diff, e0, e1, axisZ);
+    float a2e0 = p.y;
+    float a2e1 = p.z;
+    if (separate(halfHeight, p.x, a2e0, a2e1, (EBoxTriSeperatingAxis)3, best, bestAxis))
         return (EClsnState)1;
-    CollisionCross(normal, e0, e1);
+    CrossProduct(normal, e0, e1);
     CollisionNormalize(normal);
-    nd = CollisionDot(normal, diff);
-    a1n = CollisionDot(axisY, normal);
-    float a2n = CollisionDot(axisZ, normal);
-    float a0n = CollisionDot(axisX, normal);
-    if (separate((float)fabs(a0n) * halfWidth + (float)fabs(a1n) * halfDepth +
-                     (float)fabs(a2n) * halfHeight,
-                 nd, (EBoxTriSeperatingAxis)4, best, bestAxis))
+    DotDotDot(p, axisX, axisY, axisZ, normal);
+    float a0n = p.x, a1n = p.y, a2n = p.z;
+    p.Set((float)fabs(p.x), (float)fabs(p.y), (float)fabs(p.z));
+    if (separate(VisibilityDot(p, CVector3(halfWidth, halfDepth, halfHeight)), VisibilityDot(normal, diff), (EBoxTriSeperatingAxis)4, best, bestAxis))
         return (EClsnState)1;
-    float c00;
-    float c01;
-    float c02;
-    b1e0 = (float)fabs(a1e0);
-    b2e0 = (float)fabs(a2e0);
-    CollisionCross(c, axisX, e0);
-    c00 = CollisionDot(c, diff);
-    if (separate(halfDepth * b2e0 + halfHeight * b1e0, c00, a0n, (EBoxTriSeperatingAxis)5, best, bestAxis))
+    CVector3 cross00;
+    CrossProduct(cross00, axisX, e0);
+    float c00 = VisibilityDot(cross00, diff);
+    float b2e0 = (float)fabs(a2e0);
+    float b1e0 = (float)fabs(a1e0);
+    float r5 = halfDepth * b2e0 + halfHeight * b1e0;
+    if (separate(r5, c00, a0n, (EBoxTriSeperatingAxis)5, best, bestAxis))
         return (EClsnState)1;
-    b1e1 = (float)fabs(a1e1);
-    b2e1 = (float)fabs(a2e1);
-    CollisionCross(c, axisX, e1);
-    c01 = CollisionDot(c, diff);
-    if (separate(halfDepth * b2e1 + halfHeight * b1e1, c01, -a0n, (EBoxTriSeperatingAxis)6, best,
-                 bestAxis))
+    CVector3 cross01;
+    CrossProduct(cross01, axisX, e1);
+    float c01 = VisibilityDot(cross01, diff);
+    float b2e1 = (float)fabs(a2e1);
+    float b1e1 = (float)fabs(a1e1);
+    float r6 = halfDepth * b2e1 + halfHeight * b1e1;
+    if (separate(r6, c01, -a0n, (EBoxTriSeperatingAxis)6, best, bestAxis))
         return (EClsnState)1;
-    a1e2 = a1e1 - a1e0;
+    float a1e2 = a1e1 - a1e0;
     float a2e2 = a2e1 - a2e0;
-    float b1e2 = (float)fabs(a1e2);
     float b2e2 = (float)fabs(a2e2);
-    c02 = c01 - c00;
-    if (separate(halfDepth * b2e2 + halfHeight * b1e2, c02, -a0n, (EBoxTriSeperatingAxis)7, best,
-                 bestAxis))
+    float b1e2 = (float)fabs(a1e2);
+    float r7 = halfDepth * b2e2 + halfHeight * b1e2;
+    if (separate(r7, c01 - c00, -a0n, (EBoxTriSeperatingAxis)7, best, bestAxis))
         return (EClsnState)1;
-    b0e0 = (float)fabs(a0e0);
-    CollisionCross(c, axisY, e0);
-    c10 = CollisionDot(c, diff);
-    if (separate(halfWidth * b2e0 + halfHeight * b0e0, c10, a1n, (EBoxTriSeperatingAxis)8, best, bestAxis))
+    CVector3 cross10;
+    CrossProduct(cross10, axisY, e0);
+    float c10 = VisibilityDot(cross10, diff);
+    float b0e0 = (float)fabs(a0e0);
+    float r8 = halfWidth * b2e0 + halfHeight * b0e0;
+    if (separate(r8, c10, a1n, (EBoxTriSeperatingAxis)8, best, bestAxis))
         return (EClsnState)1;
+    CVector3 cross11;
+    CrossProduct(cross11, axisY, e1);
+    float c11 = VisibilityDot(cross11, diff);
     float b0e1 = (float)fabs(a0e1);
-    CollisionCross(c, axisY, e1);
-    float c11 = CollisionDot(c, diff);
-    if (separate(halfWidth * b2e1 + halfHeight * b0e1, c11, -a1n, (EBoxTriSeperatingAxis)9, best,
-                 bestAxis))
+    float r9 = halfWidth * b2e1 + halfHeight * b0e1;
+    if (separate(r9, c11, -a1n, (EBoxTriSeperatingAxis)9, best, bestAxis))
         return (EClsnState)1;
-    a0e2 = a0e1 - a0e0;
+    float a0e2 = a0e1 - a0e0;
     float b0e2 = (float)fabs(a0e2);
-    if (separate(halfWidth * b2e2 + halfHeight * b0e2, c11 - c10, -a1n, (EBoxTriSeperatingAxis)10, best,
-                 bestAxis))
+    float r10 = halfWidth * b2e2 + halfHeight * b0e2;
+    if (separate(r10, c11 - c10, -a1n, (EBoxTriSeperatingAxis)10, best, bestAxis))
         return (EClsnState)1;
-    CollisionCross(c, axisZ, e0);
-    float c20 = CollisionDot(c, diff);
-    if (separate(halfWidth * b1e0 + halfDepth * b0e0, c20, a2n, (EBoxTriSeperatingAxis)11, best,
-                 bestAxis))
+    CVector3 cross20;
+    CrossProduct(cross20, axisZ, e0);
+    float c20 = VisibilityDot(cross20, diff);
+    float r11 = halfWidth * b1e0 + halfDepth * b0e0;
+    if (separate(r11, c20, a2n, (EBoxTriSeperatingAxis)11, best, bestAxis))
         return (EClsnState)1;
-    CollisionCross(c, axisZ, e1);
-    c21 = CollisionDot(c, diff);
-    if (separate(halfWidth * b1e1 + halfDepth * b0e1, c21, -a2n, (EBoxTriSeperatingAxis)12, best,
-                 bestAxis))
+    CVector3 cross21;
+    CrossProduct(cross21, axisZ, e1);
+    float c21 = VisibilityDot(cross21, diff);
+    float r12 = halfWidth * b1e1 + halfDepth * b0e1;
+    if (separate(r12, c21, -a2n, (EBoxTriSeperatingAxis)12, best, bestAxis))
         return (EClsnState)1;
-    if (separate(halfWidth * b1e2 + halfDepth * b0e2, c21 - c20, -a2n, (EBoxTriSeperatingAxis)13, best,
-                 bestAxis))
+    float r13 = halfWidth * b1e2 + halfDepth * b0e2;
+    if (separate(r13, c21 - c20, -a2n, (EBoxTriSeperatingAxis)13, best, bestAxis))
         return (EClsnState)1;
     return (EClsnState)CollisionClassify(best);
 }
-
-#endif

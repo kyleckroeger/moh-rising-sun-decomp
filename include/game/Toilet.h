@@ -45,6 +45,9 @@ public:
         needsDearchive = 0;
         freeFunction = 0;
     }
+    // Inferred from the copy in CWorldObject::StartLoadingCompartment, which clears the archive pointer.
+    CRtcFile(const CRtcFile &other)
+        : archive(0), dearchived(other.dearchived), needsDearchive(other.needsDearchive), freeFunction(other.freeFunction) {}
     ~CRtcFile();
     void SetArchiveBuffer(char *buffer, void (*freeFunction)(void *));
     void DeallocateArchiveBuffer();
@@ -89,26 +92,24 @@ struct FileRepository {
     void Init(unsigned int count);
 
     Iterator End() const { return entries + capacity; }
+    Entry *Next(Entry *e) const {
+        ++e;
+        if (e == entries + capacity)
+            e = entries;
+        return e;
+    }
+
     // Only the first empty slot stops a failed search. The archive count
     // plus one determines the requested capacity during initialization.
     Iterator Find(char *key) const {
         if (used == 0)
             return End();
         Entry *e = entries + (unsigned int)key % capacity;
-        while (e->key != (char *)-1) {
+        for (; e->key != (char *)-1; e = Next(e)) {
             if (e->key == key)
                 return e;
-            if (++e == entries + capacity)
-                e = entries;
         }
         return End();
-    }
-
-    Entry *Next(Entry *e) const {
-        ++e;
-        if (e == entries + capacity)
-            e = entries;
-        return e;
     }
 
     Iterator Insert(char *key, char *value) {

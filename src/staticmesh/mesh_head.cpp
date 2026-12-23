@@ -5,8 +5,8 @@
 void CStaticMesh::Init(void *newMesh, bool load) {
     mesh = (StaticMesh *)newMesh;
     animShapes = 0;
-    unknown10 = -1;
-    unknown14 = -1;
+    drawModes[0] = -1;
+    drawModes[1] = -1;
     if (load)
         Init();
     else

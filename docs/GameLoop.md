@@ -187,10 +187,9 @@ its address. The scoped handle shares the ownership rules used by
 128-byte read of `opening.bnr` precedes shutdown.
 
 Register assignment, address reuse and instruction scheduling in `main` remain
-open. The `mainloop_azimuth` comparison shares the listener rotation with
-`GetAzimuthAndDistance`. The instructions loading the turn scale near
-`atan2f` still differ. Neither comparison replaces the corresponding code in
-the verified image. The current measurements are in the progress snapshot.
+open, so it does not replace the corresponding code in the verified image.
+`mainloop_azimuth` shares the listener rotation with `GetAzimuthAndDistance`.
+Both now match. The current measurements are in the progress snapshot.
 
 ## Game singleton and background worker
 

@@ -1,5 +1,4 @@
 // AI-assisted partial reconstruction from GR8E69. See docs/Weapons.md.
-#if defined(DECOMP_COMPARE)
 #include "CameraShake.h"
 #include "BasisRotation.h"
 #include "MatrixProduct.h"
@@ -7,6 +6,23 @@
 #include "ParticleClock.h"
 #include "StringCRC.h"
 float MathFunRandomReal(float, float);
+
+// Descriptive helpers; the first matrix keeps the reference its inline initialization returns.
+static inline CMatrix &InitMatrixReference(CMatrix &matrix) {
+    if (!CMatrix::s_ClassInit)
+        CMatrix::InitClass();
+    return matrix;
+}
+
+static inline void PostMultiply(CMatrix &a, const CMatrix &b) {
+    CMatrix::s_TempMat = a;
+    a.Multiply(CMatrix::s_TempMat, b);
+}
+
+static inline void PreMultiply(CMatrix &a, const CMatrix &b) {
+    CMatrix::s_TempMat = a;
+    a.Multiply(b, CMatrix::s_TempMat);
+}
 
 static inline void InitMatrix(CMatrix &m) {
     if (!CMatrix::s_ClassInit)
@@ -22,25 +38,21 @@ void CPlayerWeaponObject::UpdateMuzzleFlash() {
     if (!muzzleFlash)
         return;
 
-    CMatrix scale;
-    if (!CMatrix::s_ClassInit)
-        CMatrix::InitClass();
+    CMatrix scaleStorage;
+    CMatrix &scale = InitMatrixReference(scaleStorage);
     scale.BuildScale(size);
     CMatrix local;
     InitMatrix(local);
     RotateRoll(local, field_39c);
-    CMatrix::s_TempMat = local;
-    local.Multiply(scale, CMatrix::s_TempMat);
+    PreMultiply(local, scale);
 
     CMatrix world;
     if (!CMatrix::s_ClassInit)
         CMatrix::InitClass();
     MultiplyRows(world.row, local, jointMatrices[muzzleJoint]);
     scale.BuildScale(field_360);
-    CMatrix::s_TempMat = world;
-    world.Multiply(CMatrix::s_TempMat, scale);
-    CMatrix::s_TempMat = world;
-    world.Multiply(CMatrix::s_TempMat, transform);
+    PostMultiply(world, scale);
+    PostMultiply(world, transform);
     muzzleMatrix = world;
 
     unsigned int effect = field_3a0;
@@ -50,4 +62,3 @@ void CPlayerWeaponObject::UpdateMuzzleFlash() {
     if (puff)
         puff->SetTMLocalToWorld(world);
 }
-#endif

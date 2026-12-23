@@ -18,6 +18,7 @@ namespace Character {
 // Scoped views of the data and partition members in CharacterSkeleton.h.
 class SkeletonData : public Resource {
   public:
+    const EAGLAnim::Skeleton *GetSkeleton() const { return skeleton; }
     void *file;
     EAGLAnim::Skeleton *skeleton;
 };
@@ -59,7 +60,7 @@ static inline void SetCenter(CVolSphere &sphere, const CVector3 &center) { spher
 static inline const EAGLAnim::Skeleton *AnimSkeleton(const Skeleton *skeleton) {
     const EALA::Resource::Pointer<EALA::Character::SkeletonData> &data =
         *(const EALA::Resource::Pointer<EALA::Character::SkeletonData> *)skeleton;
-    return data.IsValid() ? data->skeleton : 0;
+    return data.IsValid() ? data->GetSkeleton() : 0;
 }
 
 }

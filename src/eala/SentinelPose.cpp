@@ -3,7 +3,6 @@
 #include "EAGLAnim/Skeleton.h"
 #include "CharacterTasks.h"
 
-#if defined(DECOMP_COMPARE)
 namespace EALA {
 namespace Character {
 
@@ -16,4 +15,3 @@ void Sentinel::EvalPose(float, float *pose) {
 
 } // namespace Character
 } // namespace EALA
-#endif

@@ -8,16 +8,10 @@ enum GcSwapDiscsMode { GcSwapDiscsMode0 = 0 };
 int LevelExistsOnCurrentDisc(int, int);
 int SwapDiscs(GcSwapDiscsMode);
 
-extern unsigned long sEnableInputs asm("sEnableInputs.3336");
-extern int sEnableInputsGuard asm("_.tmp_0.3337");
 
 int HandlerMPGameOptions::HandleEvent(unsigned int event, FEObject *, unsigned long value) {
     int direction = 0;
-    if (!sEnableInputsGuard) {
-        unsigned long id = FEHashUpper("Enable_All_Inputs");
-        sEnableInputs = id;
-        sEnableInputsGuard = 1;
-    }
+    static unsigned int sEnableInputs = FEHashUpper("Enable_All_Inputs");
     if (event == FEHashUpper("Start Multiplayer")) {
         int failed = 0;
         if (!LevelExistsOnCurrentDisc(2, mapIndex)) failed = SwapDiscs((GcSwapDiscsMode)1);

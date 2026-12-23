@@ -1,0 +1,55 @@
+{
+  "id": "moh_vehicle_send",
+  "source": "src/sound/VehicleSend.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80165da4",
+      "size": 200
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802ab6c0",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "SendEvent__21VehicleMvmtSoundEvent",
+      "address": "0x80165da4",
+      "size": 200,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "CheckValidInputs__21VehicleMvmtSoundEvent": "0x80165a50",
+    "GetObjSpeed__C21VehicleMvmtSoundEvent": "0x80166554",
+    "UpdateVehicleSound__21VehicleMvmtSoundEventi": "0x80165e6c",
+    "PlayOneshotSound__21VehicleMvmtSoundEvent": "0x80166264",
+    "s_vehSoundMan": "0x803e2e70",
+    "AddVehicleMvmtSound__19VehicleMvmtSoundManR21VehicleMvmtSoundEvent": "0x80166bfc"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Moh3SoundEvent.cpp",
+  "original_file_index": 1427,
+  "local_externals": [
+    "s_vehSoundMan"
+  ]
+}

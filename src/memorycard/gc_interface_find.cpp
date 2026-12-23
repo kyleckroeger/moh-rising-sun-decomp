@@ -33,10 +33,16 @@ struct FindResult {
     int args[8];
     void *table;
     char filename[36];
-    void Set(int nextID, int nextResult) {
-        id=nextID; result=nextResult;
+    void Reset(int nextID) {
+        id=nextID; result=0;
         args[0]=0;args[1]=0;args[2]=0;args[3]=0;
         args[4]=0;args[5]=0;args[6]=0;args[7]=0;
+    }
+    void Set(int nextID, int nextResult) {
+        id=nextID;
+        args[0]=0;args[1]=0;args[2]=0;args[3]=0;
+        args[4]=0;args[5]=0;args[6]=0;args[7]=0;
+        result=nextResult;
     }
 };
 class GCInterface {
@@ -45,16 +51,15 @@ public:
     static GCDriver *mpDriver;
     static FindResult *Find(const CardID &,const char *,bool);
 };
-#ifdef DECOMP_COMPARE
 FindResult *GCInterface::Find(const CardID &card, const char *pattern, bool first) {
-    mFindResult.Set(0,0);
+    mFindResult.Reset(0);
     memset(mFindResult.filename,0,sizeof(mFindResult.filename));
     mFindResult.Set(25,11);
     static FindInfoStruct findFileInfo;
     int result;
     if (first) {
-        findFileInfo.index=0; findFileInfo.name=0;
-        findFileInfo.length=0; findFileInfo.time=0;
+        findFileInfo.name=0; findFileInfo.length=0;
+        findFileInfo.time=0; findFileInfo.index=0;
         memset(&findFileInfo.game,0,4); memset(&findFileInfo.company,0,2);
         result=mpDriver->FindFirst(card,&findFileInfo);
     } else result=mpDriver->FindNext();
@@ -63,16 +68,15 @@ FindResult *GCInterface::Find(const CardID &card, const char *pattern, bool firs
         int match=WildCardCompare((char *)pattern,(char *)findFileInfo.name);
         if (!match) {
             found=true;
+            mFindResult.result=match;
             mFindResult.length=findFileInfo.length;
             mFindResult.time=findFileInfo.time;
             mFindResult.company=findFileInfo.company;
             *(unsigned int *)mFindResult.game=findFileInfo.game;
             mFindResult.name=findFileInfo.name;
-            mFindResult.result=match;
             strcpy(mFindResult.filename,findFileInfo.name);
         } else result=mpDriver->FindNext();
     }
     return &mFindResult;
 }
-#endif
 }

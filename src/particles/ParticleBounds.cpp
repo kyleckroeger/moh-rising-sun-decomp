@@ -4,10 +4,8 @@
 #include "ParticleRecipe.h"
 #include "ParticleClock.h"
 
-#ifdef DECOMP_COMPARE
 #include "Screen.h"
 #include "EAGLDraw.h"
-#endif
 
 void CParticleSystem::DeActivate() {
     flags.active = 0;
@@ -20,26 +18,30 @@ void CParticleSystem::Terminate() {
     MarkForDestruction(1);
 }
 
-#ifdef DECOMP_COMPARE
 static inline void Scale(CVector3 &out, const CVector3 &v, float t) {
     out.x = v.x * t;
     out.y = v.y * t;
     out.z = v.z * t;
 }
 
+static inline float MinF(float b, float a) { if (!(b <= a)) b = a; return b; }
+static inline float MaxF(float b, float a) { if (!(b >= a)) b = a; return b; }
 static inline void IncludeMin(CVector3 &low, const CVector3 &p) {
-    low.x = !(p.x <= low.x) ? low.x : p.x;
-    low.y = !(p.y <= low.y) ? low.y : p.y;
-    low.z = !(p.z <= low.z) ? low.z : p.z;
+    low.x = MinF(p.x, low.x);
+    low.y = MinF(p.y, low.y);
+    low.z = MinF(p.z, low.z);
 }
-
 static inline void IncludeMax(CVector3 &high, const CVector3 &p) {
-    high.x = !(p.x >= high.x) ? high.x : p.x;
-    high.y = !(p.y >= high.y) ? high.y : p.y;
-    high.z = !(p.z >= high.z) ? high.z : p.z;
+    high.x = MaxF(p.x, high.x);
+    high.y = MaxF(p.y, high.y);
+    high.z = MaxF(p.z, high.z);
+}
+// The stored acceleration is the quadratic coefficient, with no extra 1/2.
+// Inferred: a component by its index. The original computes v0's third component from a pointer to v0.
+static inline float Component(const CVector3 &v, int index) {
+    return (&v.x)[index];
 }
 
-// The stored acceleration is the quadratic coefficient, with no extra 1/2.
 static inline void IncludeTurn(float a, float v, float limit, float &low, float &high) {
     float t = v * -0.5f / a;
     if (!(t <= 0.0f) && !(t >= limit)) {
@@ -51,11 +53,21 @@ static inline void IncludeTurn(float a, float v, float limit, float &low, float 
     }
 }
 
-static inline void Center(CVector3 &out, const CVector3 &low, const CVector3 &high) {
-    out.x = high.x - low.x;
-    out.y = high.y - low.y;
-    out.z = high.z - low.z;
-    out *= 0.5f;
+static inline void Sum(CVector3 &out, const CVector3 &a, const CVector3 &b) {
+    out.x = a.x + b.x;
+    out.y = a.y + b.y;
+    out.z = a.z + b.z;
+}
+
+static inline void Sub(CVector3 &out, const CVector3 &a, const CVector3 &b) {
+    out.x = a.x - b.x;
+    out.y = a.y - b.y;
+    out.z = a.z - b.z;
+}
+
+static inline void Lerp(CVector3 &out, const CVector3 &low, const CVector3 &high, float t) {
+    Sub(out, high, low);
+    out *= t;
     out += low;
 }
 
@@ -80,16 +92,16 @@ void CParticleSystem::UpdateBoundingBox() {
 
         CVector3 lo(0, 0, 0), hi(0, 0, 0);
         if (!(__builtin_fabsf(a.x) <= epsilon)) {
-            IncludeTurn(a.x, v0.x, life, lo.x, hi.x);
-            IncludeTurn(a.x, v1.x, life, lo.x, hi.x);
+            IncludeTurn(a.x, Component(v0, 0), life, lo.x, hi.x);
+            IncludeTurn(a.x, Component(v1, 0), life, lo.x, hi.x);
         }
         if (!(__builtin_fabsf(a.y) <= epsilon)) {
-            IncludeTurn(a.y, v0.y, life, lo.y, hi.y);
-            IncludeTurn(a.y, v1.y, life, lo.y, hi.y);
+            IncludeTurn(a.y, Component(v0, 1), life, lo.y, hi.y);
+            IncludeTurn(a.y, Component(v1, 1), life, lo.y, hi.y);
         }
         if (!(__builtin_fabsf(a.z) <= epsilon)) {
-            IncludeTurn(a.z, v0.z, life, lo.z, hi.z);
-            IncludeTurn(a.z, v1.z, life, lo.z, hi.z);
+            IncludeTurn(a.z, Component(v0, 2), life, lo.z, hi.z);
+            IncludeTurn(a.z, Component(v1, 2), life, lo.z, hi.z);
         }
         IncludeMin(vector40, lo);
         IncludeMax(vector50, hi);
@@ -115,7 +127,7 @@ void CParticleSystem::UpdateBoundingBox() {
         }
         vector60 = vector40;
         vector70 = vector50;
-        Center(vector80, vector40, vector50);
+        Lerp(vector80, vector40, vector50, 0.5f);
         flags.unknown_29 = 1;
     }
 
@@ -129,10 +141,9 @@ void CParticleSystem::UpdateBoundingBox() {
         Scale(at, sa, t * t);
         Scale(start, sv, t);
         start += at;
+        CVector3 lo = start, hi = start;
         Scale(velocity, sa, t + t);
         velocity += sv;
-
-        CVector3 lo = start, hi = start;
         Scale(end, velocity, age);
         end += start;
         Scale(at, sa, age * age);
@@ -148,9 +159,8 @@ void CParticleSystem::UpdateBoundingBox() {
             IncludeTurn(sa.z, velocity.z, age, lowTurn.z, highTurn.z);
         IncludeMin(lo, lowTurn);
         IncludeMax(hi, highTurn);
-        vector40.Set(lo.x + vector60.x, lo.y + vector60.y, lo.z + vector60.z);
-        vector50.Set(hi.x + vector70.x, hi.y + vector70.y, hi.z + vector70.z);
-        Center(vector80, vector40, vector50);
+        Sum(vector40, lo, vector60);
+        Sum(vector50, hi, vector70);
+        Lerp(vector80, vector40, vector50, 0.5f);
     }
 }
-#endif

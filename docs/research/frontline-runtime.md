@@ -1,5 +1,8 @@
 # Rising Sun file I/O, streams, allocation and music paths
 
+> The [library follow-up](library-partials.md) has since matched most of the partial
+> functions below. The measurements here record the original batch.
+
 Codex assisted in adapting `filedev.cpp`, `stream.cpp`, `memalloc.cpp` and
 `path.c` from [kyleckroeger and contributors’ Frontline reconstruction](https://github.com/kyleckroeger/moh-frontline-decomp/tree/0c72cd69ec2edfdf286e1ebfe90cb466daaca801/src/ea).
 The pinned revision is `0c72cd69ec2edfdf286e1ebfe90cb466daaca801`.

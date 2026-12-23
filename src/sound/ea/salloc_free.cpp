@@ -1,7 +1,6 @@
 // AI-assisted reconstruction from GR8E69. See docs/Sound.md.
 #include "SoundGlobals.h"
 
-#if defined(DECOMP_COMPARE)
 static inline void ClearVoice(SNDVOICEVIEW* entry) {
     entry->state = 0;
     entry->patch = 0;
@@ -42,4 +41,3 @@ void SNDVOICEI_free(int voice) {
         ClearVoice(entry);
     }
 }
-#endif

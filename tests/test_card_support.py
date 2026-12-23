@@ -13,9 +13,6 @@ from test_frontend_screens import addr, memory, signed
 from test_feng_animation_lists import copy_stubs
 
 ROOT=Path(__file__).resolve().parents[1]
-EXACT={'locale_lifecycle','locale_file','locale_length','message_destructor',
-       'card_names','device_driver_destructor','block_calculator_constructor',
-       'block_base_destructor','interface_refs','gc_driver_find'}
 OBJ,DATA,VT,FILE,INFO,OUT,CFG=[0x10100000+n*0x10000 for n in range(7)]
 
 class Run(PartialRun):
@@ -32,7 +29,7 @@ class Run(PartialRun):
         super().hook(u, address, size, data)
 
 def native(unit):
-    return ROOT/('build/reconstruction/units' if unit in EXACT else 'build/comparisons')/(unit if unit in EXACT else 'compare_'+unit)
+    return ppc.built_unit(unit)
 
 def prepare(r):
     r.rw(13,addr('_SDA_BASE_'));r.rw(2,addr('_SDA2_BASE_'));copy_stubs(r);r.string_stubs()

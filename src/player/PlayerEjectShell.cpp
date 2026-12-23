@@ -1,6 +1,7 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/player-lifecycle.md.
-#ifdef DECOMP_COMPARE
+#include "BasisRotation.h"
 #include "PlayerMatrixInit.h"
+#include "SceneObjectDraw.h"
 #include "Thrown.h"
 #include "MathFun.h"
 
@@ -24,9 +25,7 @@ void CPlayerObject::EjectMountedMGShell() {
     CMatrix worldStorage;
     CMatrix &world = InitMatrix(worldStorage);
     ((ISceneNode *)mountedGun)->GetTMLocalToWorld(world);
-    CMatrix::s_TempMat = world;
-    const CMatrix &offset = mmgShellOffset;
-    world.Multiply(offset, CMatrix::s_TempMat);
+    PreMultiply(world, mmgShellOffset);
 
     float x = MathFunRandomReal(-0.5f, 0.5f);
     float y = MathFunRandomReal(-0.5f, 0.5f);
@@ -40,11 +39,10 @@ void CPlayerObject::EjectMountedMGShell() {
     shell->SetVelocity(velocity);
 
     CMatrix orientation;
-    orientation = world;
-    RotatePlayerView(orientation, CVector3(1.0f, 0.0f, 0.0f), -x);
-    RotatePlayerView(orientation, CVector3(0.0f, 1.0f, 0.0f), -y);
-    RotatePlayerView(orientation, CVector3(0.0f, 0.0f, 1.0f), -z);
+    CopyMatrix(orientation, world);
+    RotatePitch(orientation, x);
+    RotateRoll(orientation, y);
+    RotateYaw(orientation, z);
     shell->rollOrientation.SetFromMatrix(orientation);
     node->BeginUpdate(1.0f);
 }
-#endif

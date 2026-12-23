@@ -1,5 +1,4 @@
 // AI-assisted partial reconstruction from GR8E69. See docs/research/gameplay-linking.md.
-#if defined(DECOMP_COMPARE)
 #include "Shell.h"
 #include "ShellManager.h"
 
@@ -21,4 +20,3 @@ int CInputManager::CheckControllers(bool changedOnly) {
     }
     return GetNumDevices();
 }
-#endif

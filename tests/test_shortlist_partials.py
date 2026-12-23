@@ -26,7 +26,7 @@ PROMOTED = {
 def native_directory(unit):
     if unit in PROMOTED:
         return ROOT / "build/reconstruction/units" / PROMOTED[unit]
-    return BASE / ("compare_" + unit)
+    return ppc.built_unit(unit)
 
 
 class Run(ppc.Run):

@@ -1,7 +1,7 @@
 // Target-derived scoped views; see docs/research/broad-source-sweep.md.
 #ifndef GAME_MEMORY_CARD_DEVICE_H
 #define GAME_MEMORY_CARD_DEVICE_H
-#include "MemoryCard.h"
+#include "CardHandle.h"
 namespace Realmc {
 class Interface;
 }
@@ -51,5 +51,5 @@ class CMCDevice {
     int GetStatus() const;
 };
 extern CMCDevice gs_cards[2];
-extern CMemoryCard *g_hMemoryCard;
+extern CardHandle g_hMemoryCard;
 #endif

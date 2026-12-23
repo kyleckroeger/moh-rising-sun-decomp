@@ -47,6 +47,14 @@ struct ArmSkeleton {
     ArmJointTable *GetTable() const { return data.IsValid() ? data->joints : 0; }
 };
 
+struct JointRow {
+    float x, y, z, w;
+};
+struct JointMatrix {
+    JointRow row[4];
+};
+// Inferred: a row as three floats; the original addresses the row before indexing it.
+static inline float *RowP(JointMatrix &m, int i) { return &m.row[i].x; }
 class SoldierChoreographerClient {
   public:
     virtual void MoveTo(const COORD3 &, float);
@@ -117,14 +125,14 @@ void CSoldierObject::BeginUpdate(float dt) {
             }
         }
         // The original stores the last occupied index and stops before that index.
-        float (*matrices)[4][4] = (float (*)[4][4])current->matrices;
+        JointMatrix *matrices = (JointMatrix *)current->matrices;
         for (int j = 0; j < numJoints; ++j) {
-            matrices[modJoints[j]][1][0] *= 2.5f;
-            matrices[modJoints[j]][1][1] *= 2.5f;
-            matrices[modJoints[j]][1][2] *= 2.5f;
-            matrices[modJoints[j]][2][0] *= 2.5f;
-            matrices[modJoints[j]][2][1] *= 2.5f;
-            matrices[modJoints[j]][2][2] *= 2.5f;
+            RowP(matrices[modJoints[j]], 1)[0] *= 2.5f;
+            RowP(matrices[modJoints[j]], 1)[1] *= 2.5f;
+            RowP(matrices[modJoints[j]], 1)[2] *= 2.5f;
+            RowP(matrices[modJoints[j]], 2)[0] *= 2.5f;
+            RowP(matrices[modJoints[j]], 2)[1] *= 2.5f;
+            RowP(matrices[modJoints[j]], 2)[2] *= 2.5f;
         }
     }
 }

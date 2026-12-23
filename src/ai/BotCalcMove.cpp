@@ -158,9 +158,9 @@ void CBotObject::CalcMove(float dt) {
     speed.z = 0.0f;
     float current = sqrtf(speed.LengthSquaredXY());
     int notify = 0;
-    if (!(current > 0.1f) && field1ee8 > 0.1f)
+    if ((!(current > 0.1f) && field1ee8 > 0.1f) || (!(current <= 0.1f) && field1ee8 <= 0.1f))
         notify = 1;
-    else if (!(current <= 0.1f) && (field1ee8 <= 0.1f || oldMove != moveType))
+    else if (!(current <= 0.1f) && oldMove != moveType)
         notify = 1;
     if (notify)
         BSObjectTriggerEvent(scriptObject, 132, 0, 0, false);

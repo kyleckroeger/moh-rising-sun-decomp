@@ -1,6 +1,5 @@
 // AI-assisted adaptation of CC0 Frontline research, verified against GR8E69.
 // See docs/research/frontline-gameplay.md.
-#ifdef DECOMP_COMPARE
 #include "AnimatedVolume.h"
 #include "Box.h"
 #include "SceneObjects.h"
@@ -18,6 +17,7 @@ struct LineCollisionData {
         int priority, feature;
         unsigned char name[8];
     } entries[1];
+    const Entry &GetEntry(unsigned char index) const { return entries[index]; }
 };
 
 EClsnState CAnimatedVolume::TestCollision(const CLine3 &line, CCollision &collision, bool flag) const {
@@ -37,8 +37,9 @@ EClsnState CAnimatedVolume::TestCollision(const CLine3 &line, CCollision &collis
         if (!CMatrix::s_ClassInit)
             CMatrix::InitClass();
         ((ISceneNode *)unknown_30)->GetTMLocalToWorld(transform);
-        ((CAnimatedVolume *)this)->TransformSubVols(unknown_30->JointMatrices(),
-                                                   *(unsigned int *)(unknown_30->skeleton + 0x38), transform);
+        const unsigned char *skeleton = unknown_30->skeleton;
+        ((CAnimatedVolume *)this)->TransformSubVols(*(CMatrix **)(skeleton + 0x34), *(unsigned int *)(skeleton + 0x38),
+                                                   transform);
     }
     for (int i = 0; i < ((const LineCollisionData *)data)->count; i++) {
         if (subVolumes[i].TestCollision(line, hits[i], true) == 2) {
@@ -49,11 +50,11 @@ EClsnState CAnimatedVolume::TestCollision(const CLine3 &line, CCollision &collis
 
     int best = -1;
     int priority = 0;
-    int feature = 0;
     float bestDepth = 1.0e30f;
+    int feature = 0;
     for (int j = 0; j < count; j++) {
         int index = indices[j];
-        int rank = ((const LineCollisionData *)data)->entries[(unsigned char)index].priority;
+        int rank = ((const LineCollisionData *)data)->GetEntry(index).priority;
         bool better = false;
         if (rank > priority)
             better = true;
@@ -63,7 +64,7 @@ EClsnState CAnimatedVolume::TestCollision(const CLine3 &line, CCollision &collis
             best = index;
             bestDepth = depths[j];
             priority = rank;
-            feature = ((const LineCollisionData *)data)->entries[(unsigned char)best].feature;
+            feature = ((const LineCollisionData *)data)->GetEntry(best).feature;
         }
     }
     int result;
@@ -79,10 +80,11 @@ EClsnState CAnimatedVolume::TestCollision(const CLine3 &line, CCollision &collis
         if (flag) {
             collision.RaiseResult(result);
             if (result == 2) {
+                const SClsnContact *first = hit.contacts;
                 SClsnContact contact;
-                contact.separation = hit.contacts->separation;
-                contact.normal = hit.contacts->normal;
-                contact.position = hit.contacts->position;
+                contact.separation = first->separation;
+                contact.normal = first->normal;
+                contact.position = first->position;
                 contact.feature = feature;
                 // The original leaves contact.subVolume untouched.
                 collision.AddContact(contact);
@@ -91,8 +93,7 @@ EClsnState CAnimatedVolume::TestCollision(const CLine3 &line, CCollision &collis
     }
     if (result == 1) {
         ((CAnimObjectInterface *)unknown_30)->LineAlmostCollided(
-            ((ISceneNode *)(((ISceneNode *)collision.first)->AsBullet() ? collision.first : collision.second))->AsBullet());
+            ((ISceneNode *)collision.first)->AsBullet() ? ((ISceneNode *)collision.first)->AsBullet() : ((ISceneNode *)collision.second)->AsBullet());
     }
     return (EClsnState)result;
 }
-#endif

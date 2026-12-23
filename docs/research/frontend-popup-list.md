@@ -35,6 +35,9 @@ The other **15 functions / 4,512 bytes** are maintained partial source. The
 comparison registry retains their complete native outputs; the verified image
 continues to use original code at their ranges.
 
+Many of these fragments now link exactly after the [frontend follow-up](frontend-partials.md);
+the table keeps the original measurements.
+
 | Comparison fragment | Functions | Target bytes | Objdiff similarity |
 | --- | ---: | ---: | --- |
 | `settings_button_config` | 1 | 368 | 86.858696% |
@@ -127,12 +130,8 @@ copy of the same bytes elsewhere in the executable.
 | Bonus menu plus constructor context | `0x802b3d1c`, 140 bytes |
 | Memory-card selections | `0x802b68e4`, 112 bytes |
 
-The bonus event handler was previously deferred because its strings share the
-preceding constructor's pool. The comparison now emits that already accepted
-116-byte constructor as explicit `handler_bonusoptions_ctor` context, retaining
-its original address and exact bytes. Its code and previously owned data receive
-no second credit. The native pool includes all strings and padding; reordering
-source branches preserves behavior while reproducing the original pool order.
+The bonus event handler shares its strings with the preceding constructor, so
+`bonusoptions_menu` builds both and owns the complete pool.
 
 The five adjacent shell rendering functions similarly retain their complete
 shared pool. Emitting the dispatcher with the context functions accounts for the

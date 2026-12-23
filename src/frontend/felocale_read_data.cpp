@@ -1,26 +1,31 @@
 // AI-assisted GR8E69 reconstruction; see docs/research/feng-lifecycle.md.
-#ifdef DECOMP_COMPARE
 #include "FELocalizer.h"
 #include <string.h>
 int CompareUpper(const short *, const char *);
 int CompareUpperSubst(const short *, const char *);
 int WideToCharString(char *, const short *);
 int AtoI(const char *);
+// Inferred helper.
+static inline FENode *Head(const FEMinList &l) { return (FENode *)l.head; }
 int FELocalizer::ReadLocaleData(void *buffer, unsigned long size) {
     short wide[2048]; char text[2048], label[256];
     unsigned long offset = 0;
     int index = 0;
     FEWideString value;
     char *data = (char *)buffer;
-    if (!ReadNextString(wide, data, offset, size) || CompareUpper(wide, "[HEADER]")) return 0;
-    do { if (!ReadNextString(wide, data, offset, size)) return 0; }
-    while (CompareUpperSubst(wide, "Languages"));
+    if (!ReadNextString(wide, data, offset, size)) return 0;
+    if (CompareUpper(wide, "[HEADER]")) return 0;
+    int read;
+    do {
+        read = ReadNextString(wide, data, offset, size);
+    } while (read && CompareUpperSubst(wide, "Languages"));
+    if (!read) return 0;
+    unsigned long i = 9;
     WideToCharString(text, wide);
-    int digit = 9;
-    while (text[digit] && (unsigned long)(text[digit] - '0') > 9) ++digit;
-    SetNumLanguages(AtoI(text + digit));
-    for (unsigned long language = 0; language < numLanguages; ++language)
-        if (ReadNextString(wide, data, offset, size) && WideToCharString(text, wide)) SetLanguageName(text, language);
+    while (text[i] && (unsigned long)(text[i] - '0') > 9) ++i;
+    SetNumLanguages(AtoI(text + i));
+    for (i = 0; i < numLanguages; ++i)
+        if (ReadNextString(wide, data, offset, size) && WideToCharString(text, wide)) SetLanguageName(text, i);
     int more;
     do {
         wide[0] = 0;
@@ -40,16 +45,17 @@ int FELocalizer::ReadLocaleData(void *buffer, unsigned long size) {
         } else if (!CompareUpperSubst(wide, "[MAX_SIZE]")) {
             WideToEscapeString(text, wide + 11); entries[index].SetSize(text);
         } else {
-            int language = 0;
-            for (FENode *node = (FENode *)languages.head; node; node = (FENode *)node->next, ++language) {
-                if (!CompareUpperSubst(wide + 1, node->name)) {
-                    value = wide + 3 + strlen(node->name);
-                    entries[index].strings[language] = value;
-                    break;
-                }
+            FENode *node = Head(languages);
+            unsigned long language = 0;
+            while (node && CompareUpperSubst(wide + 1, node->name)) {
+                node = (FENode *)node->next;
+                ++language;
+            }
+            if (node) {
+                value = wide + strlen(node->name) + 3;
+                entries[index].strings[language] = value;
             }
         }
     } while (more);
     return 1;
 }
-#endif

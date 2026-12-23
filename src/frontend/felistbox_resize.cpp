@@ -1,7 +1,6 @@
 // AI-assisted reconstruction from GR8E69; see docs/research/feng-animation-lists.md.
-#ifdef DECOMP_COMPARE
 #include "FEListBox.h"
-#include <string.h>
+#include "FEngMemory.h"
 
 void FEListBox::SetNumColumns(unsigned long count) {
     if (!count) { CleanupColumns(); CleanupCells(); return; }
@@ -9,7 +8,7 @@ void FEListBox::SetNumColumns(unsigned long count) {
     unsigned long keep = 0;
     if (numColumns) {
         keep = numColumns < count ? numColumns : count;
-        memcpy(entries, columns, keep * sizeof(FEListEntryData));
+        FECopyMemory(entries, columns, keep * sizeof(FEListEntryData));
         if (columns) delete[] columns;
     }
     InitializeListEntry(entries + keep, count - keep);
@@ -20,15 +19,15 @@ void FEListBox::SetNumColumns(unsigned long count) {
         if (cells) {
             for (unsigned long row = 0; row < numRows; ++row) {
                 // This is a byte count in the original, not keep * sizeof(cell).
-                memcpy(replacement + row * count, cells + row * numColumns, keep);
+                FECopyMemory(replacement + row * count, cells + row * numColumns, keep);
                 InitializeCell(replacement + row * count + keep, count - keep);
             }
             if (cells) delete[] cells;
         } else InitializeCell(replacement, total);
     }
-    cells = replacement;
     numColumns = count;
     columns = entries;
+    cells = replacement;
 }
 
 void FEListBox::SetNumRows(unsigned long count) {
@@ -37,7 +36,7 @@ void FEListBox::SetNumRows(unsigned long count) {
     unsigned long keep = 0;
     if (numRows) {
         keep = numRows < count ? numRows : count;
-        memcpy(entries, rows, keep * sizeof(FEListEntryData));
+        FECopyMemory(entries, rows, keep * sizeof(FEListEntryData));
         if (rows) delete[] rows;
     }
     InitializeListEntry(entries + keep, count - keep);
@@ -47,14 +46,12 @@ void FEListBox::SetNumRows(unsigned long count) {
         replacement = new ("source/FEngine/FEListBox.cpp:363") FEListBoxCell[total];
         if (cells) {
             // Preserve the original byte-count behavior, including partial cells.
-            memcpy(replacement, cells, keep * numColumns);
+            FECopyMemory(replacement, cells, keep * numColumns);
             InitializeCell(replacement + keep * numColumns, (count - keep) * numColumns);
             if (cells) delete[] cells;
         } else InitializeCell(replacement, total);
     }
-    cells = replacement;
     numRows = count;
     rows = entries;
+    cells = replacement;
 }
-
-#endif

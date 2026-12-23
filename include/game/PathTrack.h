@@ -7,7 +7,18 @@
 
 #include <stdio.h>
 #include <string.h>
-struct PATHNODEVIEW;
+
+/* Named without the tag so that the C units can include this header as well. */
+typedef struct PATHQUEUEVIEW PATHQUEUEVIEW;
+typedef struct PATHTRACKVIEW PATHTRACKVIEW;
+typedef struct PATHBRANCHVIEW PATHBRANCHVIEW;
+typedef struct PATHNODEVIEW PATHNODEVIEW;
+typedef struct PATHMAPVIEW PATHMAPVIEW;
+typedef struct PATHEVENTVIEW PATHEVENTVIEW;
+typedef struct PATHCELLVIEW PATHCELLVIEW;
+typedef struct PATHSAMPLEVIEW PATHSAMPLEVIEW;
+typedef struct PATHSTATEVIEW PATHSTATEVIEW;
+struct SNDPLAYOPTS;
 struct PATHQUEUEVIEW {
     int node;
     int length;
@@ -137,7 +148,9 @@ extern PATHSTATEVIEW pfstates[4];
 extern unsigned char bankservice;
 extern int milliseconds;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 int PATHX_milliseconds(void);
 void PATHI_servicetask(void);
 void PATHI_servicetimer(void);
@@ -145,8 +158,7 @@ int PATHI_destroyall(void);
 int PATHI_init(void);
 unsigned int PATHI_switchvoice(unsigned int voice);
 void PATHX_initservice(void (*service)(), void (*timer)(), void (*cleanup)());
-struct SNDPLAYOPTS;
-int PATHX_createtrack(char* filename, char* name, SNDPLAYOPTS* opts, int count, int streamSize, void* memory, int memorySize, char* bankData);
+int PATHX_createtrack(char* filename, char* name, struct SNDPLAYOPTS* opts, int count, int streamSize, void* memory, int memorySize, char* bankData);
 int PATHX_readyfornewrequest(int track);
 void PATHX_modifyhold(int track, int hold);
 void PATHI_setvolumes(int mask);
@@ -185,6 +197,8 @@ PATHTRACKVIEW* PATH_destroy(unsigned int handle);
 int PATHX_getvolume(int track);
 int PATHI_routenode(int from, int node);
 int PATHI_nextnode(int node, int value);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

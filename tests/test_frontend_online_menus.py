@@ -11,7 +11,6 @@ from test_frontend_screens import (
 from test_shortlist_partials import Run
 from test_sound_lists import allocator
 
-BUILD = Path(__file__).resolve().parents[1] / "build"
 PROFILE = CORE + 4
 SETUP = CORE + 0x3201C
 
@@ -45,7 +44,7 @@ class OnlineMenuTests(unittest.TestCase):
         ppc.symbols = {s["name"]: s for s in ppc.original.symbols() if s["section"]}
 
     def machines(self, unit):
-        path = BUILD / ("comparisons" if unit.startswith("compare_") else "reconstruction/units") / unit
+        path = ppc.built_unit(unit)
         if not (path / "compiled.elf").exists():
             self.skipTest("Build " + unit + " first")
         for candidate in (None, path):

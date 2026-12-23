@@ -1,22 +1,21 @@
 // AI-assisted partial reconstruction from GR8E69. See docs/Behaviors.md.
-#if defined(DECOMP_COMPARE)
 #include "AITargeting.h"
 
 int CAIObject::ComputeStatusThreatValue(CAITarget *target) {
-    int value;
+    int threat;
     if (target->aiObject) {
         CAIStatus &status = target->aiObject->status;
-        value = status.GetVarValue((aistatus_var)2);
+        int value = status.GetVarValue((aistatus_var)2);
         int distance = ComputeStatusExponentialDistance(target);
-        int modifier = status.GetVarValue((aistatus_var)6);
-        value = (value + (15 - distance) * 2) / (modifier + 3);
-        if (value < 0)
-            value = 0;
-        else if (value > 15)
-            value = 15;
+        int count = status.GetVarValue((aistatus_var)6);
+        threat = value + (15 - distance) * 2;
+        threat /= count + 3;
+        if (threat < 0)
+            threat = 0;
+        else if (threat > 15)
+            threat = 15;
     } else {
-        value = 0;
+        threat = 0;
     }
-    return value;
+    return threat;
 }
-#endif

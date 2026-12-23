@@ -14,13 +14,10 @@ import test_explosion_grenade as ppc
 from test_shortlist_partials import Run
 
 ROOT = Path(__file__).resolve().parents[1]
-EXACT = {"feng_interp_dispatch", "feng_interp_linear", "feng_interp_none", "feng_matrix_identity", "feng_lerp_values", "feng_lerp_color", "feng_interp_linear_wrapper",
-         "fecode_scroll_axes", "felistbox_ctor", "fekeytrack_lookup"}
 
 
 def native_directory(unit):
-    return (ROOT / "build/reconstruction/units" / unit if unit in EXACT else
-            ROOT / "build/comparisons" / ("compare_" + unit))
+    return ppc.built_unit(unit)
 
 
 def compare(unit, case, body):
@@ -490,7 +487,7 @@ class FEngAnimationLists(unittest.TestCase):
         self.cases("fekeytrack_set_values", itertools.product([False, True], [-1, 0, 2, 7]), key_values)
 
     def test_matrices(self):
-        self.cases("feng_matrix_identity", itertools.product(["identity"], [0, 1, 2], [False]), matrix)
+        self.cases("feng_matrix", itertools.product(["identity"], [0, 1, 2], [False]), matrix)
         self.cases("feng_matrix", itertools.product(["matrix", "vector", "quaternion"],
             [0, 1, 2], [False, True]), matrix)
 

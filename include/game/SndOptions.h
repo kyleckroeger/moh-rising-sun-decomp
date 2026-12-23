@@ -22,5 +22,9 @@ extern "C" int SNDSYS_getopts(SNDSYSRECORDHEAD *);
 extern "C" int SNDSYS_setopts(SNDSYSRECORD *);
 extern "C" int SNDSYS_restore();
 extern "C" int SNDSYSI_init(void *, int, int);
+// Descriptive inline wrappers: SetVoices and Init pass the record's address through one argument
+// copy per call. The class or function they belonged to is not known.
+static inline void GetSystemOptions(SNDSYSRECORDHEAD *opts) { SNDSYS_getopts(opts); }
+static inline void SetSystemOptions(SNDSYSRECORDHEAD *opts) { SNDSYS_setopts((SNDSYSRECORD *)opts); }
 typedef char SoundOptionSize[sizeof(SNDSYSRECORDHEAD) == 212 ? 1 : -1];
 #endif

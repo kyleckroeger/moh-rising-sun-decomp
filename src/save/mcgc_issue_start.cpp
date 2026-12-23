@@ -15,17 +15,14 @@ void CMemoryCardGC::IssueStart() {
     MEM_clear(&start, sizeof(start));
     MEM_copy(&start, &fileInfo, sizeof(fileInfo));
 
-    Realmc::CardID card;
-    Realmc::CardID *id = &card;
-    id->slot = 0;
     startInfo.unknown38 = 0;
     startInfo.unknown48 = 0;
     startInfo.unknown3c = 0;
-    id->type = 0;
+    Realmc::CardID card;
 
     CardBlockCalculatorView *calculator = (CardBlockCalculatorView *)interface->GetBlockCalculator();
     calculator->Clear();
-    calculator->SetFileInfo(*id, fileInfo);
+    calculator->SetFileInfo(card, fileInfo);
     int blocks = calculator->GetResult();
     startInfo.blockCount = blocks;
     startInfo.requiredBlocks = blocks;

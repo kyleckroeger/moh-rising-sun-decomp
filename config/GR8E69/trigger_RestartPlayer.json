@@ -1,0 +1,72 @@
+{
+  "id": "trigger_RestartPlayer",
+  "source": "src/triggers/RestartPlayer.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801217c8",
+      "size": 1116
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a6578",
+      "size": 72
+    },
+    {
+      "name": ".rodata.id_name",
+      "address": "0x802a6574",
+      "size": 4,
+      "target_name": ".rodata",
+      "shared_from": "trigger_identity"
+    }
+  ],
+  "functions": [
+    {
+      "name": "RestartPlayer__FP13CPlayerObjectbUc",
+      "address": "0x801217c8",
+      "size": 1116,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "FindPlayerStarts__Fv": "0x80121654",
+    "g_bTeamDM": "0x802c1b34",
+    "g_numPlayerStarts": "0x802c47cc",
+    "g_playerStartIndices": "0x8032cca8",
+    "g_pTriggerObjects": "0x80326d68",
+    "g_playerDistances": "0x8032ccf8",
+    "g_BotMan": "0x803032f0",
+    "GetPosition__C13TriggerObjectR8CVector3": "0x80122c4c",
+    "GetInt__C13TriggerObjectPCc": "0x80122844",
+    "g_NumPlayers": "0x802c1b3c",
+    "g_NumBotsCreated": "0x802c21d0",
+    "g_scene": "0x803e6d90",
+    "GetPlayer__C6CScenei": "0x8014ac08",
+    "sqrtf": "0x80270538",
+    "DebugMsg__FPCce": "0x80279094",
+    "GetNativeBindingType__C13TriggerObject": "0x80122e9c",
+    "GetChildType__C13TriggerObject": "0x80122f98",
+    "CreateObject__FP13TriggerObjectiiiPv": "0x801274bc",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "GetMatrix__C13TriggerObjectR7CMatrix": "0x80122d30"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "propdat.cpp",
+  "original_file_index": 1204
+}

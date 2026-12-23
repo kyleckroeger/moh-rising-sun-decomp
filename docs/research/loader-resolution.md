@@ -1,5 +1,9 @@
 # Loading a level resource from memory
 
+The later [scene and collision follow-up](scene-partials.md) matches `DynamicLoader::Resolve` and brings
+`Initialize` to 95.07%.
+Measurements below are those of the original batch.
+
 These AI-assisted reconstructions use the GR8E69 executable. The
 [loader declarations](../Loading.md#reference-and-storage-evidence) retain
 the CC0 NFS Most Wanted attribution in [NOTICE](../../src/eagl_loading/NOTICE).

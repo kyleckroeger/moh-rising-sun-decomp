@@ -1,5 +1,8 @@
 # Collision, weapon parameters and AI filters
 
+The later [scene and collision follow-up](scene-partials.md) matches the animated volume's line
+collision test.
+
 Codex assisted with the comparison against GR8E69 Disc 1 revision 0. The
 semantic reference was the [Frontline reconstruction by kyleckroeger and
 contributors](https://github.com/kyleckroeger/moh-frontline-decomp/tree/0c72cd69ec2edfdf286e1ebfe90cb466daaca801/src/game)
@@ -12,8 +15,8 @@ The relevant files under `src/game` are `cdbobject.cpp`, `animated_volume.cpp`,
 
 ## Verified scope
 
-The three exact functions cover 2,196 original code bytes. The seven partial
-functions span 4,740 original bytes. Percentages below are objdiff
+The five exact functions cover 4,184 original code bytes. The five partial
+functions span 2,752 original bytes. Percentages below are objdiff
 similarities, with linking tracked separately under [Progress](../Progress.md).
 
 | Method | Address | Original bytes | Native bytes | Result |
@@ -21,13 +24,13 @@ similarities, with linking tracked separately under [Progress](../Progress.md).
 | `CStaticObject::AttemptCollisionDamage` | `800aa5d8` | 736 | 736 | Exact |
 | `CBulletFactory::LoadBulletParameters` | `80150318` | 664 | 664 | Exact |
 | `CCDBObject::Init` | `80073064` | 796 | 796 | Exact |
-| `CPlayerObject::OnCollision` | `800b299c` | 996 | 996 | Partial, 99.70% |
-| `CThrownObject::Init` | `800cedf0` | 760 | 772 | Partial, 94.18% |
-| `CAIFilterSoldierObject::SetOneTimeVars` | `800d8f90` | 592 | 596 | Partial, 94.53% |
-| `CAIFilterSoldierObject::UpdateManualUpdateVars` | `800d91e0` | 132 | 128 | Partial, 92.12% |
-| `CAIFilterTankObject::SetOneTimeVars` | `800d9350` | 632 | 616 | Partial, 89.54% |
-| `CAnimatedVolume::TestCollision` with a line | `8013e570` | 992 | 992 | Partial, 91.29% |
-| `CWeaponFactory::LoadWeaponParameters` | `8014f4bc` | 636 | 636 | Partial, 94.46% |
+| `CPlayerObject::OnCollision` | `800b299c` | 996 | 996 | Exact |
+| `CThrownObject::Init` | `800cedf0` | 760 | 760 | Partial, 98.61% |
+| `CAIFilterSoldierObject::SetOneTimeVars` | `800d8f90` | 592 | 592 | Unlinked match |
+| `CAIFilterSoldierObject::UpdateManualUpdateVars` | `800d91e0` | 132 | 132 | Unlinked match |
+| `CAIFilterTankObject::SetOneTimeVars` | `800d9350` | 632 | 632 | Unlinked match |
+| `CAnimatedVolume::TestCollision` with a line | `8013e570` | 992 | 992 | Exact |
+| `CWeaponFactory::LoadWeaponParameters` | `8014f4bc` | 636 | 636 | Partial, 95.85% |
 
 ### Collision and movement
 
@@ -45,20 +48,19 @@ similarities, with linking tracked separately under [Progress](../Progress.md).
   feature but leaves the contact's subvolume word untouched. After the
   sphere passes, an empty result can dispatch `LineAlmostCollided` through
   the owner. Its table entry at +788 and `AsBullet` at +452 identify the
-  two receivers. Register allocation and hit selection still differ.
+  two receivers.
 - Player collisions use 0.642 as the main walkable slope threshold.
   The climbable test uses the raw normal, while the fallback slope test
   accounts for collision order. The highest world contact chooses the
   surface sound copied to the multiplayer body. Low ceilings can reverse
-  the height rate and start crouching. One branch and float register
-  choices differ. The static-object path dispatches event 193, checks
+  the height rate and start crouching. The static-object path dispatches event 193, checks
   tank target teams and suppresses damage to an invincible player in
   the ordinary path.
 - Thrown objects read lifetime and a flag through definition slots 20 and
   18. The longest mesh basis vector supplies the radius. Each local and
   world sphere is installed for volume types 3 and 0. The embedded script
-  object registers its observer with the scene node. The maximum selection
-  and the order of the proximity stores still differ.
+  object registers its observer with the scene node. One register choice
+  in the third basis length still differs.
 
 ### Parameters and targeting
 
@@ -69,13 +71,15 @@ similarities, with linking tracked separately under [Progress](../Progress.md).
   signed 16-bit cursor. Frontline's record sizes and endian conversion
   do not apply. The bullet loader converts the sprite suffix even on a
   skipped weapon. The weapon loader keeps the first property for a CRC.
-  Hoisting of the allocation label and register choices still differ.
+  The order of its parameter map load still differs.
 - Each AI filter reads six named trigger fields. The soldier keeps its
   existing script pointer, while the tank obtains it from the scene node.
   The tracking periods are 0.2, 0.66 and 0.99. The accuracy selector also
   writes the targeting word at +0xfc. The tank selects weapon 21. The
   soldier's manual update stores inverse bullet speed and uses -1 for
-  a missing current weapon. Selector stores and branches still differ.
+  a missing current weapon. All three reconstructed methods generate the
+  original instructions, but stay unlinked: the player filter's constructor
+  uses the same pool and still differs.
 - These AI methods share the literal pool at `0x802a22c0`. The combined
   comparison includes the four already linked `ai_AIFilterTank` methods
   and their table as byte-checked context. The player filter owns the

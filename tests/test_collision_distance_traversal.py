@@ -36,7 +36,7 @@ UNITS = (
     "capsule_visibility",
 )
 TARGETS = {
-    n: json.loads((ROOT / "config/GR8E69/comparisons" / (n + ".json")).read_text())[
+    n: json.loads(ppc.unit_manifest(n).read_text())[
         "functions"
     ][0]
     for n in UNITS
@@ -421,14 +421,14 @@ class CollisionDistanceTraversal(unittest.TestCase):
         ppc.symbols = {s["name"]: s for s in ppc.original.symbols() if s["section"]}
         if any(
             not (
-                ROOT / "build/comparisons" / ("compare_" + n) / "compiled.elf"
+                ppc.built_unit(n) / "compiled.elf"
             ).is_file()
             for n in UNITS
         ):
             raise unittest.SkipTest("Run comparisons.py with the collision batch first")
 
     def compare_cases(self, unit, inputs, body=run):
-        runners = [Run(), Run(ROOT / "build/comparisons" / ("compare_" + unit))]
+        runners = [Run(), Run(ppc.built_unit(unit))]
         for i, c in enumerate(inputs):
             with self.subTest(unit=unit, case=i):
                 a, b = [body(r, unit, c) for r in runners]

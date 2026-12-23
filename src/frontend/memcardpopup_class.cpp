@@ -17,7 +17,7 @@ CMemoryCardPopup::CMemoryCardPopup() : CSaveGamePopup("MemoryCardPopup.fng") {
     FEString *object = (FEString *)engine->FindObject("Message", 0);
     message = object;
     object->text = "";
-    object->changed = 1;
+    object->flags |= 0x00400000;
     for (unsigned int i = 0; i < 4; i++) {
         char name[16];
         sprintf(name, "Label%d", i);
@@ -25,7 +25,7 @@ CMemoryCardPopup::CMemoryCardPopup() : CSaveGamePopup("MemoryCardPopup.fng") {
         labels[i] = label;
         if (label) {
             label->text = "";
-            label->changed = 1;
+            label->flags |= 0x00400000;
         }
         selectable[i] = 0;
     }

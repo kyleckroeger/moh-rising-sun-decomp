@@ -18,29 +18,24 @@ void GBALink::Init() {
     }
 }
 
-#ifdef DECOMP_COMPARE
 extern "C" double acos(double);
-// Original file-local storage for the lazy +Y vector and PI.
-extern CVector3 yaxis asm("yaxis.6513");
-extern int yaxisGuard asm("_.tmp_0.6514");
-extern float kPI asm("kPI.6515");
-
-static inline void Cross(CVector3 &out, const CVector3 &a, const CVector3 &b) {
-    CVector3 temp(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
-    out.Set(temp.x, temp.y, temp.z);
+static inline CVector3 &Cross(CVector3 &out, const CVector3 &a, const CVector3 &b) {
+    CVector3 r;
+    r.x = a.y * b.z - a.z * b.y;
+    r.y = a.z * b.x - a.x * b.z;
+    r.z = a.x * b.y - a.y * b.x;
+    out.x = r.x;
+    out.y = r.y;
+    out.z = r.z;
+    return out;
 }
 
 static int mapDirection(const CVector3 &forward) {
     float angle = acos(forward.y);
-    if (!yaxisGuard) {
-        yaxisGuard = 1;
-        yaxis.x = 0.0f;
-        yaxis.y = 1.0f;
-        yaxis.z = 0.0f;
-        yaxis.w = 1.0f;
-    }
-    CVector3 side;
-    Cross(side, forward, yaxis);
+    static CVector3 yaxis(0.0f, 1.0f, 0.0f);
+    static float kPI = 3.1415927f;
+    CVector3 cross;
+    const CVector3 &side = Cross(cross, forward, yaxis);
     if (!(side.z >= 0.0f))
         angle = 2 * kPI - angle;
     angle += kPI * 0.125f;
@@ -51,4 +46,3 @@ static int mapDirection(const CVector3 &forward) {
     }
     return (int)(angle / (kPI * 0.25f));
 }
-#endif

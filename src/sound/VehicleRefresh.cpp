@@ -3,15 +3,15 @@
 
 #include "SoundEntryPool.h"
 
-#ifdef DECOMP_COMPARE
 extern SoundEntryPool s_soundEntries;
 
 void VehicleMvmtSoundEvent::UpdateVehicleSound(int flags) {
     typedef dwi::list<SoundEntry *>::iterator Iter;
     if (flags & 1) {
         s_soundEntries.Clear();
-        g_SoundMan.GetSchedule().GetSoundEntries(handle, s_entries);
-        for (Iter it = s_entries.begin(); it != s_entries.end(); it++)
+        dwi::list<SoundEntry *> &active = s_entries;
+        g_SoundMan.GetSchedule().GetSoundEntries(handle, active);
+        for (Iter it = active.begin(); it != s_entries.end(); it++)
             (*it)->field_4c = 1;
         handle = 0;
     }
@@ -20,11 +20,9 @@ void VehicleMvmtSoundEvent::UpdateVehicleSound(int flags) {
         handle = AddSoundsToScheduler(s_soundEntries);
         if (handle) {
             basePitch = 0;
-            dwi::list<SoundEntry *> &entries = s_soundEntries.GetEntries();
-            for (Iter it = entries.begin(); it != entries.end(); it++)
+            for (Iter it = s_soundEntries.begin(); it != s_soundEntries.end(); it++)
                 basePitch += (*it)->pitch;
-            basePitch /= entries.count;
+            basePitch /= s_soundEntries.count;
         }
     }
 }
-#endif

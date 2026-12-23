@@ -11,7 +11,7 @@ from types import SimpleNamespace
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tools'))
 from project_build import small_bss_guard,validate_units,verify_unit
-from comparisons import inspect_comparison,load_comparisons,write_target,write_diff_object
+from comparisons import inspect_comparison,write_target,write_diff_object
 from formats import Elf32
 
 class SmallBssGuard(unittest.TestCase):
@@ -42,19 +42,21 @@ class SmallBssGuard(unittest.TestCase):
 class NativeBssComparisons(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.work=ROOT/'build/comparisons/compare_gc_interface_find'
-        if not (cls.work/'compiled.elf').exists():raise unittest.SkipTest('Run comparisons.py first')
+        cls.work=ROOT/'build/reconstruction/units/gc_interface_find'
+        if not (cls.work/'compiled.elf').exists():raise unittest.SkipTest('Run reconstruct.py first')
         from audit import load_target
         try:_,cls.original=load_target()
         except (FileNotFoundError,ValueError) as exc:raise unittest.SkipTest(str(exc))
-        cls.unit=next(u for u in load_comparisons(ROOT) if u['id']=='compare_gc_interface_find')
+        # Find is exact now. Checking it as a comparison still exercises the BSS and guard ownership rules.
+        cls.unit=json.loads((ROOT/'config/GR8E69/gc_interface_find.json').read_text())
+        cls.unit.update(comparison_functions=[f['name'] for f in cls.unit['functions']],context_units=[])
         cls.obj=Elf32((cls.work/'compiled.o').read_bytes());cls.data=(cls.work/'compiled.elf').read_bytes()
     def symbol_offset(self,data,name):
         elf=Elf32(data);table=next(s for s in elf.sections if s['type']==2)
         return table['offset']+16*next(i for i,s in enumerate(elf.symbols()) if s['name']==name)
-    def test_partial_bss_still_requires_full_original_ownership(self):
+    def test_comparison_bss_still_requires_full_original_ownership(self):
         rows=inspect_comparison(self.original,self.obj,Elf32(self.data),self.unit)
-        self.assertEqual([r['status'] for r in rows],['partial'])
+        self.assertEqual([r['status'] for r in rows],['exact_unlinked'])
         for mutation in ['name','address','size','binding','type','object_size','no_opt_in','scope','guard_index']:
             with self.subTest(mutation=mutation):
                 data=bytearray(self.data);unit=copy.deepcopy(self.unit);elf=Elf32(data)

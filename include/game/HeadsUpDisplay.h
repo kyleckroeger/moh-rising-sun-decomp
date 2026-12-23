@@ -65,8 +65,7 @@ public:
     unsigned char unknown000[0x10];
     SRect rect10;                // +0x10
     unsigned char unknown020[0x7ac - 0x20];
-    unsigned int state7ac : 4;   // +0x7ac
-    unsigned int unknown7ac : 28;
+    unsigned int unknown7ac;     // +0x7ac; the constructor clears the top four bits.
     float hitStatus[4];          // +0x7b0
     float unknown7c0;
     float unknown7c4;            // +0x7c4

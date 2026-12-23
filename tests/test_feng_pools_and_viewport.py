@@ -26,7 +26,7 @@ class ObjectAndViewChecks(unittest.TestCase):
         ppc.symbols = {s["name"]: s for s in ppc.original.symbols() if s["section"]}
 
     def compare(self, unit, run, partial=False):
-        directory = ROOT / "build" / ("comparisons" if partial else "reconstruction/units") / unit
+        directory = ppc.built_unit(unit)
         if not (directory / "compiled.elf").exists():
             self.skipTest(f"Build {unit} first")
         target = run(Run())

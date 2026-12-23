@@ -1104,15 +1104,7 @@ draw calls. This does not test hardware rendering.
 
 ## Material animation and partition visibility
 
-The two remaining comparisons below use the established native profiles
-and the `DECOMP_COMPARE` guard. Similarities are objdiff measurements of
-isolated builds against GR8E69 Disc 1. The retained constants are checked
-separately. None of these comparisons earns matching-code credit.
-
-| Function | Address | Original bytes | Similarity |
-| --- | --- | ---: | ---: |
-| CCompartment::CullTreeNodes | `0x80070d50` | 1,596 | 69.86% |
-| CVolFrustum::Set | `0x8013f000` | 964 | 97.93% |
+`CCompartment::CullTreeNodes` matches all 1,596 bytes at `0x80070d50`.
 
 [MaterialAnim::Update](../src/staticmesh/material_anim_update.cpp) matches all
 2,040 bytes at `0x8006c3cc`. It reads a rate, mode, reverse flag, floating-point frame and
@@ -1137,8 +1129,6 @@ Bit 0x800 remembers visibility.
 at `0x80070c24`. Local pointers to the per-part group and model entries
 preserve the original base and index order. The loop skips absent groups,
 clears the referenced visibility bytes and preserves all other node flags.
-Register allocation, float temporaries and control flow still differ in
-the culling pass.
 
 [InitClass](../src/geometry/compartment_class.cpp) checks the file-local
 `bReady.4954`, stores the screen pointer and registers `Compartment::Lights`
@@ -1171,7 +1161,7 @@ follows the same interface as `CStaticMesh::DrawMesh` above.
 `CVolFrustum::Set` stores the projection dimensions and clip distances at
 +276 through +288 and constructs six planes. It intersects the far plane
 with a ray along the cross product of side normals to derive a bounding
-radius. Its generated frame and register assignments still differ.
+radius. It matches all 964 bytes at `0x8013f000`.
 
 `test_animation_materials.py`, `test_partition_visibility.py` and
 `test_volume_bounds.py` compare original and rebuilt PowerPC execution on
@@ -1201,16 +1191,15 @@ and literal placement without exercising hardware rendering.
 
 These functions compile under existing unit profiles with `DECOMP_COMPARE`.
 Native similarity measures instruction correspondence. The original code
-remains in the verified image for each of these paths.
+remains in the verified image for each path in the table. `ExecuteDraw` and
+`CCompartment::Draw`, also described here, now match.
 
 | Function | Similarity | Main remaining differences |
 | --- | ---: | --- |
 | CDecalManager::AcquireDecal | 99.62% | Registers for the list-size walk |
 | CDecalManager::InitDecalFromCollision | 66.37% | Vector temporaries, cross products and transformed corner stores |
-| CDecalManager::ExecuteDraw | 97.52% | List iterator stack slots and ordering of vertex loads relative to FIFO writes |
 | CGlareResource::Init | 99.85% | The first zero constant uses f0 instead of f11 |
 | CGlare::IsVisible | 77.36% | Stack addresses and copying the temporary position into COORD3 |
-| CCompartment::Draw | 87.85% | Cache search, root-box projections and matrix temporary allocation |
 
 AcquireDecal selects the first set with the requested CRC. At 256 live
 decals it removes the oldest member from a largest set, keeping the first

@@ -1,0 +1,54 @@
+{
+  "id": "locale_string",
+  "source": "src/memorycard/locale_string.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G8",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x802169e0",
+      "size": 1044
+    }
+  ],
+  "functions": [
+    {
+      "name": "GetString__Q26Realmc6LocaleiPce",
+      "address": "0x802169e0",
+      "size": 1044,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "strlen": "0x80266b70",
+    "LOCALE_getstr": "0x80217378",
+    "_6Realmc.gTrcMsgBufferIndex": "0x804512b0",
+    "_6Realmc.gTrcMsgBuffer": "0x8040a398",
+    "atoi": "0x80264f14"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "locale.cpp",
+  "original_file_index": 2948,
+  "local_externals": [
+    "_6Realmc.gTrcMsgBufferIndex",
+    "_6Realmc.gTrcMsgBuffer"
+  ],
+  "sda_externals": [
+    "_6Realmc.gTrcMsgBufferIndex"
+  ]
+}

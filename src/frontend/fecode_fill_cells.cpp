@@ -1,14 +1,15 @@
 // AI-assisted reconstruction from GR8E69; see docs/research/feng-animation-lists.md.
-#ifdef DECOMP_COMPARE
 #include "FEngElements.h"
 #include "FEListIndex.h"
 #include "ShellManager.h"
 
 void FECodeListBox::FillAllCells() {
     if (!totalColumns || !totalRows || !numRows || !numColumns) return;
-    long firstColumn = currentColumn, row = currentRow;
-    unsigned long rows = numRows < totalRows ? numRows : totalRows;
-    unsigned long columns = numColumns < totalColumns ? numColumns : totalColumns;
+    long row = currentRow, firstColumn = currentColumn;
+    unsigned long rows = numRows;
+    if (rows > totalRows) rows = totalRows;
+    unsigned long columns = numColumns;
+    if (columns > totalColumns) columns = totalColumns;
     typedef void (*FillCallback)(void *, FECodeListBox *, unsigned long, unsigned long);
     if (unknown_bc) {
         for (unsigned long y = 0; y < rows; ++y) {
@@ -30,5 +31,3 @@ void FECodeListBox::FillAllCells() {
         }
     }
 }
-
-#endif

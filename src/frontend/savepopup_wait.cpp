@@ -17,25 +17,33 @@ extern float g_frameDel;
 void Gameloop_Draw(float); void SoundSync(); void WaitScreen();
 namespace GBALink { void Update(); }
 extern "C" { void SNDSYS_entercritical(); void SNDSYS_leavecritical(); float SNDPROFILE_iopcpu(); void SYNCTASK_run(int); }
-#ifdef DECOMP_COMPARE
+// Inferred inline helpers.
+static inline void UpdateFrustum(CCamera &camera, CScreen &screen, CViewport &viewport) {
+    camera.frustum.Set(camera, screen, viewport);
+    camera.frustum.Transform(camera.localToWorld);
+}
+static inline void UpdateSound(cSoundMan &sound, float delta) {
+    if (!g_bDisableSound) {
+        SNDSYS_entercritical();
+        sound.ServiceStreams();
+        sound.schedule.Update(delta);
+        SNDSYS_leavecritical();
+        if (sound.field_86f8 % 20 == 0) sound.field_86f4 = SNDPROFILE_iopcpu();
+        ++sound.field_86f8;
+    }
+}
 void CSaveGamePopup::Wait() {
     if (g_bBackgroundEnabled) Gameloop_Draw(g_frameDel);
     g_inputMgr.Update(g_frameDel);
     if (g_listPopups.front()) g_listPopups.front()->Update(g_frameDel);
     g_viewport.SetRect(0.0f, 0.0f, (float)CScreen::m_sWidth, (float)CScreen::m_sHeight);
-    g_camera.frustum.Set(g_camera, (CScreen &)g_screen, g_viewport);
-    g_camera.frustum.Transform(g_camera.localToWorld);
+    UpdateFrustum(g_camera, (CScreen &)g_screen, g_viewport);
     g_screen.GetOrthographicDrawContext()->Begin(0);
     _STL::list<CSaveGamePopup *>::reverse_iterator i = g_listPopups.rbegin(), end = g_listPopups.rend();
     for (; i != end; ++i) (*i)->Draw();
-    if (!g_GameFlow.levelIsShell) { g_PauseScreen.UpdateUnplugged(); g_PauseScreen.DrawUnplugged(); }
-    else { g_Shell.UpdateUnplugged(); g_Shell.DrawUnplugged(); }
+    if (g_GameFlow.levelIsShell) { g_Shell.UpdateUnplugged(); g_Shell.DrawUnplugged(); }
+    else { g_PauseScreen.UpdateUnplugged(); g_PauseScreen.DrawUnplugged(); }
     g_screen.GetOrthographicDrawContext()->End();
-    if (!g_bDisableSound) {
-        SNDSYS_entercritical(); g_SoundMan.ServiceStreams(); g_SoundMan.schedule.Update(1.0f); SNDSYS_leavecritical();
-        if (g_SoundMan.field_86f8 % 20 == 0) g_SoundMan.field_86f4 = SNDPROFILE_iopcpu();
-        ++g_SoundMan.field_86f8;
-    }
+    UpdateSound(g_SoundMan, 1.0f);
     SYNCTASK_run(0); SoundSync(); GBALink::Update(); WaitScreen();
 }
-#endif

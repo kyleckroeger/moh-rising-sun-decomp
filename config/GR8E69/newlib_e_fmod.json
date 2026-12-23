@@ -9,6 +9,7 @@
     "-G1024",
     "-fno-builtin",
     "-msafe-sda",
+    "-mstrict-align",
     "-D__ieee754_acos=acos",
     "-D__ieee754_acosf=acosf",
     "-D__ieee754_asin=asin",

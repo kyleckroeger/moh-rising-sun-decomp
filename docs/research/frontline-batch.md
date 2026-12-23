@@ -1,5 +1,8 @@
 # Frontline v1.0 follow-up
 
+> The [library follow-up](library-partials.md) has since matched most of the partial
+> functions below. The measurements here record the original batch.
+
 Codex and three subagents compared the [Frontline reconstruction at
 0c72cd6](https://github.com/kyleckroeger/moh-frontline-decomp/tree/0c72cd69ec2edfdf286e1ebfe90cb466daaca801)
 with the GR8E69 Disc 1 main executable. Thanks to kyleckroeger and the upstream
@@ -65,6 +68,8 @@ field was declared with an unsigned byte base. At the 70% milestone,
 was outside this candidate set.
 
 The other 12 candidates below retained their existing source after compiler trials.
+The [game follow-up](game-partials.md) later matched `CommitUpdate` and
+`FindAllMGPointsInBPDFile`.
 
 | Candidates | Remaining evidence |
 | --- | --- |

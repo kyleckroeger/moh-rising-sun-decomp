@@ -1,5 +1,8 @@
 # Frontline sound driver and mixer comparisons
 
+> The [library follow-up](library-partials.md) has since matched most of the partial
+> functions below. The measurements here record the original batch.
+
 These AI-assisted reconstructions target Rising Sun GR8E69 Disc 1, revision 0.
 Nine functions reproduce 3,884 executable bytes. The driver startup routine
 remains a separate comparison.

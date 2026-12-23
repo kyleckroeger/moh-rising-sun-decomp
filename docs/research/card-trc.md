@@ -1,5 +1,8 @@
 # Realmc TRC load, save and recovery state machines
 
+> The [library follow-up](library-partials.md) has since matched most of the partial
+> functions below. The measurements here record the original batch.
+
 This AI-assisted continuation of [card-tasks.md](card-tasks.md) reconstructs
 **seven new functions / 13,724 original code bytes**. The three earlier TRC
 queries are consolidated with them into one ten-function comparison covering

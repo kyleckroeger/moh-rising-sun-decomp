@@ -211,6 +211,25 @@ struct AIBehaviorList {
 class CAIObject {
 public:
     CAIPhysics *Physics() { return (CAIPhysics *)physicsPrefix; }
+    CAITargeting &GetTargeting() { return targeting; }
+    // Selects blind fire and the two accuracy angles/ranges for a script level.
+    void SetAccuracy(int level) {
+        GetTargeting().blindFireMode = level;
+        switch (level) {
+        case 0:
+            accuracyNear = 3.0f * 0.017453294f;
+            accuracyFar = 2.5f;
+            break;
+        case 1:
+            accuracyNear = 2.0f * 0.017453294f;
+            accuracyFar = 1.8f;
+            break;
+        case 2:
+            accuracyNear = 0.017453294f;
+            accuracyFar = 0.666f;
+            break;
+        }
+    }
     CAIObject *nextGlobal;   // +0x00; the global AI object list.
     CAIFilterObject *filter; // +0x04; the owning filter.
     IMovingSceneNode *sceneNode; // +0x08; set by UpdateFromGameObject.

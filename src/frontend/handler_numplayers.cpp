@@ -49,7 +49,7 @@ int HandlerNumPlayers::HandleEvent(unsigned int event, FEObject *, unsigned long
         SetScript(package, "box 4", "Hide");
         DisableButton(package, "box 4");
         FEObject *button;
-        switch ((unsigned char)g_inputMgr.GetNumDevices()) {
+        switch (g_inputMgr.GetDeviceCount()) {
         case 0:
             package->SetCurrentButton(engine, 0, true);
             break;

@@ -2,7 +2,6 @@
 #include "ScriptMuzzle.h"
 #include "CameraShake.h"
 
-#ifdef DECOMP_COMPARE
 
 extern "C" float acosf(float);
 
@@ -44,7 +43,7 @@ void BIFunc_FireAllTurret01s(int **stack, void *) {
             projectile = false;
         spread = props->turretSpread;
     }
-    AttachMesh *mesh = *(AttachMesh **)GunObject(source, index)->model;
+    AttachMesh *mesh = *GunMesh(source, index);
     int n = mesh->nodeCount;
     AttachMesh::Node *node = mesh->nodes;
     CMatrix world;
@@ -60,7 +59,7 @@ void BIFunc_FireAllTurret01s(int **stack, void *) {
             continue;
         GunTransform(world, source, index, *node);
         position = world.GetPos();
-        CVector3 direction(position);
+        CVector3 direction;
         if (!aim) {
             direction = world.GetFront();
             fire = true;
@@ -70,10 +69,11 @@ void BIFunc_FireAllTurret01s(int **stack, void *) {
                 sceneNode->GetPosition(destination);
                 if (sceneNode->AsMovingNode()) {
                     CPlayerObject *player = target->gameObject->GetSceneNode()->AsPlayerObject();
-                    if (player && (player->pathFlags & 0x8000) && player->mmgHierarchy) {
-                        direction -= destination;
+                    CHierObject *gun;
+                    if (player && (player->pathFlags & 0x8000) && (gun = player->mmgHierarchy) != 0) {
+                        Difference(direction, position, destination);
                         float time = sqrtf(direction.LengthSquared()) / speed;
-                        CVector3 velocity = ((ISceneNode *)player->mmgHierarchy)->GetWorldLinearVelocity();
+                        CVector3 velocity = ((ISceneNode *)gun)->GetWorldLinearVelocity();
                         velocity *= time;
                         destination += velocity;
                     }
@@ -83,10 +83,12 @@ void BIFunc_FireAllTurret01s(int **stack, void *) {
             if (unrestricted) {
                 fire = true;
             } else {
-                CVector3 flat(direction.x, direction.y, 0.0f);
+                CVector3 flat(direction);
+                flat.z = 0.0f;
                 Normalize(flat, sqrtf(flat.LengthSquaredXY()));
                 Normalize(direction, sqrtf(direction.LengthSquared()));
-                CVector3 front(world.row[1].x, world.row[1].y, 0.0f);
+                CVector3 front(world.GetFront());
+                front.z = 0.0f;
                 Normalize(front, sqrtf(front.LengthSquaredXY()));
                 float angle = acosf(front.x * flat.x + front.y * flat.y + front.z * flat.z) * 57.295776f;
                 if (!(angle <= -90.0f) && !(angle >= 90.0f))
@@ -99,11 +101,10 @@ void BIFunc_FireAllTurret01s(int **stack, void *) {
                                                           (EClsnId)4, scale, source->gameObject->GetSceneNode());
             if (shot)
                 g_scene.ExcludeCollision(*source->gameObject->GetSceneNode(), *shot, -1);
-            ShowGunFlash(position, world);
+            if (g_camera.IsPointVisible(position, *g_pDrawContext))
+                ShowGunFlash(world);
         }
         fire = false;
     }
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].stackAdjustment;
 }
-
-#endif

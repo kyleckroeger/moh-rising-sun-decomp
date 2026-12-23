@@ -1,0 +1,47 @@
+{
+  "id": "moh_vehicle_pitch",
+  "source": "src/sound/VehiclePitch.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80165ca4",
+      "size": 256
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802ab6b0",
+      "size": 16
+    }
+  ],
+  "functions": [
+    {
+      "name": "ComputePitch__21VehicleMvmtSoundEventf",
+      "address": "0x80165ca4",
+      "size": 256,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_21VehicleMvmtSoundEvent.s_pitchAdjustTable": "0x802c518c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Moh3SoundEvent.cpp",
+  "original_file_index": 1427
+}

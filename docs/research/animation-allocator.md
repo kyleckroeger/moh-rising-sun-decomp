@@ -1,5 +1,8 @@
 # Character animation allocator
 
+The later [scene and collision follow-up](scene-partials.md) matches the pool's `Alloc`.
+Measurements below are those of the original batch.
+
 AI-assisted reconstruction from the GR8E69 `AnimationAllocator.cpp` symbol group.
 These source fragments share the character task compiler profile. The local
 `Pool` uses explicit receivers and the anonymous namespace's original linker

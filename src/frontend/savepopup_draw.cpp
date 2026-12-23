@@ -9,6 +9,11 @@ struct _spritepolyvert {
     unsigned char r, g, b, a;
 };
 #ifdef DECOMP_COMPARE
+// Corner positions of the turning icon, centered on cx and 110 lines down.
+#define ICON_LEFT(cx) (cx) * CScreen::m_sWidthScale - halfWidth
+#define ICON_RIGHT(cx) (cx) * CScreen::m_sWidthScale + halfWidth
+#define ICON_TOP CScreen::m_sHeightScale * 110.0f - halfHeight
+#define ICON_BOTTOM CScreen::m_sHeightScale * 110.0f + halfHeight
 void CSaveGamePopup::Draw() {
     if (!displayed) return;
     engine->Render();
@@ -22,56 +27,18 @@ void CSaveGamePopup::Draw() {
     sinf(angle);
     float halfHeight = CScreen::m_sHeightScale * 16.0f;
     float center = CScreen::m_sVideoMode == 0 ? 95.0f : 75.0f;
-    _spritepolyvert left[4], right[4];
-    memset(&left[0], 0, sizeof(_spritepolyvert));
-    left[0].x = center * CScreen::m_sWidthScale - halfWidth;
-    left[0].y = CScreen::m_sHeightScale * 110.0f - halfHeight;
-    left[0].z = 1.0f;
-    left[0].r = left[0].g = left[0].b = 128; left[0].a = 255;
-    memset(&left[1], 0, sizeof(_spritepolyvert));
-    left[1].x = center * CScreen::m_sWidthScale + halfWidth;
-    left[1].y = CScreen::m_sHeightScale * 110.0f - halfHeight;
-    left[1].s = 1.0f;
-    left[1].z = 1.0f;
-    left[1].r = left[1].g = left[1].b = 128; left[1].a = 255;
-    memset(&left[2], 0, sizeof(_spritepolyvert));
-    left[2].x = center * CScreen::m_sWidthScale + halfWidth;
-    left[2].y = CScreen::m_sHeightScale * 110.0f + halfHeight;
-    left[2].s = 1.0f;
-    left[2].t = 1.0f;
-    left[2].z = 1.0f;
-    left[2].r = left[2].g = left[2].b = 128; left[2].a = 255;
-    memset(&left[3], 0, sizeof(_spritepolyvert));
-    left[3].x = center * CScreen::m_sWidthScale - halfWidth;
-    left[3].y = CScreen::m_sHeightScale * 110.0f + halfHeight;
-    left[3].t = 1.0f;
-    left[3].z = 1.0f;
-    left[3].r = left[3].g = left[3].b = 128; left[3].a = 255;
-    center = (640.0f - center) - 5.0f;
-    memset(&right[0], 0, sizeof(_spritepolyvert));
-    right[0].x = center * CScreen::m_sWidthScale - halfWidth;
-    right[0].y = CScreen::m_sHeightScale * 110.0f - halfHeight;
-    right[0].z = 1.0f;
-    right[0].r = right[0].g = right[0].b = 128; right[0].a = 255;
-    memset(&right[1], 0, sizeof(_spritepolyvert));
-    right[1].x = center * CScreen::m_sWidthScale + halfWidth;
-    right[1].y = CScreen::m_sHeightScale * 110.0f - halfHeight;
-    right[1].s = 1.0f;
-    right[1].z = 1.0f;
-    right[1].r = right[1].g = right[1].b = 128; right[1].a = 255;
-    memset(&right[2], 0, sizeof(_spritepolyvert));
-    right[2].x = center * CScreen::m_sWidthScale + halfWidth;
-    right[2].y = CScreen::m_sHeightScale * 110.0f + halfHeight;
-    right[2].s = 1.0f;
-    right[2].t = 1.0f;
-    right[2].z = 1.0f;
-    right[2].r = right[2].g = right[2].b = 128; right[2].a = 255;
-    memset(&right[3], 0, sizeof(_spritepolyvert));
-    right[3].x = center * CScreen::m_sWidthScale - halfWidth;
-    right[3].y = CScreen::m_sHeightScale * 110.0f + halfHeight;
-    right[3].t = 1.0f;
-    right[3].z = 1.0f;
-    right[3].r = right[3].g = right[3].b = 128; right[3].a = 255;
+    _spritepolyvert left[4] = {
+        {0.0f, 0.0f, ICON_LEFT(center), ICON_TOP, 1.0f, 128, 128, 128, 255},
+        {1.0f, 0.0f, ICON_RIGHT(center), ICON_TOP, 1.0f, 128, 128, 128, 255},
+        {1.0f, 1.0f, ICON_RIGHT(center), ICON_BOTTOM, 1.0f, 128, 128, 128, 255},
+        {0.0f, 1.0f, ICON_LEFT(center), ICON_BOTTOM, 1.0f, 128, 128, 128, 255},
+    };
+    _spritepolyvert right[4] = {
+        {0.0f, 0.0f, ICON_LEFT(640.0f - center - 5.0f), ICON_TOP, 1.0f, 128, 128, 128, 255},
+        {1.0f, 0.0f, ICON_RIGHT(640.0f - center - 5.0f), ICON_TOP, 1.0f, 128, 128, 128, 255},
+        {1.0f, 1.0f, ICON_RIGHT(640.0f - center - 5.0f), ICON_BOTTOM, 1.0f, 128, 128, 128, 255},
+        {0.0f, 1.0f, ICON_LEFT(640.0f - center - 5.0f), ICON_BOTTOM, 1.0f, 128, 128, 128, 255},
+    };
     sprite->DrawPoly(left, 4, (CSprite::EPolyPrimType)5);
     sprite->DrawPoly(right, 4, (CSprite::EPolyPrimType)5);
 }

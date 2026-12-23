@@ -11,7 +11,6 @@ from pathlib import Path
 import test_explosion_grenade as ppc
 
 ROOT = Path(__file__).resolve().parents[1]
-COMPARE = ROOT / "build/comparisons"
 UNITS = ROOT / "build/reconstruction/units"
 PLAYER = 0x10010000
 WORLD = PLAYER + 0x50
@@ -447,7 +446,7 @@ class PlayerComparisons(unittest.TestCase):
         ppc.symbols = {s["name"]: s for s in ppc.original.symbols() if s["section"]}
 
     def check(self, unit):
-        candidate = COMPARE / ("compare_" + unit)
+        candidate = ppc.built_unit(unit)
         if not (candidate / "compiled.elf").exists():
             candidate = UNITS / unit
         if not (candidate / "compiled.elf").exists():

@@ -2,6 +2,7 @@
 #define GAME_PLAYER_FACING_H
 
 // Inferred inline rotation, shared by the two player update paths.
+#include "BasisRotation.h"
 #include "CameraShake.h"
 
 static inline void RotatePlayerView(CMatrix &matrix, const CVector3 &axis, float angle) {
@@ -19,9 +20,9 @@ static inline void RotatePlayerView(CMatrix &matrix, const CVector3 &axis, float
 static inline void BuildPlayerView(CPlayerObject &player) {
     player.cameraMatrix.BuildTrans(player.cameraOffset);
     if (!player.pathBits.mmgBlocked || player.flags.pitchWhileMounted)
-        RotatePlayerView(player.cameraMatrix, CVector3(1.0f, 0.0f, 0.0f), -(player.pitch + player.field_284));
+        RotatePitch(player.cameraMatrix, player.pitch + player.field_284);
     else
-        RotatePlayerView(player.cameraMatrix, CVector3(1.0f, 0.0f, 0.0f), -player.field_284);
+        RotatePitch(player.cameraMatrix, player.field_284);
 }
 
 #endif

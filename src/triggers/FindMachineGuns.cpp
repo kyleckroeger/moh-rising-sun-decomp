@@ -1,5 +1,4 @@
 // AI-assisted reconstruction from GR8E69. See docs/TriggerObject.md.
-#if defined(DECOMP_COMPARE)
 #include "mg_entries.h"
 
 extern unsigned int g_pNumTriggers;
@@ -34,7 +33,8 @@ void FindAllMGPointsInBPDFile() {
                 }
             }
             if (closest) {
-                if (!(best <= 10.0f)) {
+                bool close = best <= 10.0f;
+                if (!close) {
                     CVector3 position;
                     point->GetPosition(position);
                     DebugMsg("++++++++++++++++++++++++ START MMG WARNING ++++++++++++++++++++++++\n");
@@ -52,4 +52,3 @@ void FindAllMGPointsInBPDFile() {
         }
     }
 }
-#endif

@@ -10,34 +10,7 @@ extern char g_sIconData[2048], g_sBannerData[6144];
 extern Realmc::IconInfo g_sIconDataInfo;
 extern Realmc::BannerInfo g_sBannerDataInfo;
 
-static inline void ClearFile(CardFileInfoView &file) {
-    file.prefix.name = 0;
-    file.prefix.size = 0;
-    *(const unsigned short **)file.prefix.unknown_08 = 0;
-    file.prefix.title = 0;
-    file.prefix.titleLength = 0;
-    file.prefix.comment = 0;
-    file.prefix.commentLength = 0;
-    file.prefix.icon = 0;
-    file.prefix.banner = 0;
-    file.unknown24 = 0;
-    file.unknown28 = 0;
-    file.unknown2c = 0;
-}
-
 CMemoryCardGC::CMemoryCardGC() {
-    CardStartInfoView *start = &startInfo;
-    ClearFile(start->file);
-    Realmc::CardID *card = &startInfo.card;
-    card->slot = 0;
-    card->type = 0;
-    start->blockCount = 0;
-    start->unknown3c = 0;
-    start->requiredFiles = 0;
-    start->requiredBlocks = 0;
-    start->unknown48 = 0;
-    start->unknown38 = 0;
-    ClearFile(fileInfo);
     saveSuccess = 0;
     loadSuccess = 0;
     operationActive = 0;

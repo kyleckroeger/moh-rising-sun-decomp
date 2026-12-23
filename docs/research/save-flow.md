@@ -156,11 +156,9 @@ helpers in more integrated tests.
 
 ## Scratchpad writer follow-up
 
-The [GenerateScratchpadCRC comparison](../../src/save/mc_generate_crc.cpp)
-at `0x801a3028` now uses the shared read-only pool check with
-`compare_mc_verify_crc`. Both compile and independently verify the entire
-24-byte label at `0x802b6688`. The 252-byte writer still differs in
-scheduling around the two trailer stores. It writes the CRC followed by
-the current profile version. [Isolated tests](../../tests/test_runtime_completion.py)
+[GenerateScratchpadCRC](../../src/save/mc_generate_crc.cpp) at `0x801a3028` and
+the matching check in `mc_verify_crc` now both link exactly. They share the
+24-byte label at `0x802b6688`. The writer stores the CRC followed by the
+current profile version. [Isolated tests](../../tests/test_runtime_completion.py)
 exercise zero-length, aligned and unaligned data, including a guard word
 after the trailer and the allocation and release calls.

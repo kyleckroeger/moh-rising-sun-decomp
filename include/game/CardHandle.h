@@ -14,6 +14,7 @@ struct CardHandle {
     }
     enum Init { Allocate };
     explicit CardHandle(Init);
+    CMemoryCard *operator->() const { return card; }
     ~CardHandle() {
         CMemoryCard *old = card;
         if (old && --old->unknown00 == 0)

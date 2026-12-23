@@ -7,13 +7,13 @@
 struct _AXVPB;
 struct SNDDRVVOICE {
     char pad00[24];
-    int start;
+    volatile int start;
     signed char player;
     char pad1d[2];
     unsigned char freeing;
     char pad20[4];
-    unsigned char playing;
-    unsigned char idle;
+    volatile unsigned char playing;
+    volatile unsigned char idle;
     char pad26[22];
     _AXVPB *axvoice;
 };

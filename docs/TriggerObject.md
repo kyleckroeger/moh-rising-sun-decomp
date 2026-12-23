@@ -504,14 +504,12 @@ for [all five entries](Paths.md#bsp-loader-and-remaining-fixups).
 both sides and all 32 combinations of present and empty lists. They
 check the complete leaf record and neighboring words.
 
-The following comparison builds receive no exact or linked credit.
+`IsPointInTrigger`, `IsPointInFlexTrigger` and `FindAllMGPointsInBPDFile` match.
+The following comparison build receives no exact or linked credit.
 
 | Function | objdiff | Remaining differences |
 | --- | ---: | --- |
 | `UpdateProximityTriggerStatus` | 97.68% | Initial player-loop comparison and register setup |
-| `IsPointInTrigger` (legacy record) | 93.69% | Float scheduling, comparisons and box projections |
-| `IsPointInFlexTrigger` | 98.10% | Cylinder comparisons and box temporaries |
-| `FindAllMGPointsInBPDFile` | 99.88% | Registers for the next index and trigger pointer |
 
 Both point tests handle spheres, cylinders and oriented boxes. Legacy dimensions
 are signed sixteenths. The legacy box reads X, Y and Z from `+0x2e`, `+0x32`

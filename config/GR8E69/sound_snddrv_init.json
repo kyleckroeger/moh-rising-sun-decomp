@@ -1,0 +1,72 @@
+{
+  "id": "sound_snddrv_init",
+  "source": "src/sound/ea/snddrv_init.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8021c210",
+      "size": 776
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bf7ec",
+      "size": 16
+    },
+    {
+      "name": ".data",
+      "address": "0x802d5498",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "SNDPLATFORM_init__Fv",
+      "address": "0x8021c210",
+      "size": 776,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "sndgs": "0x804108fc",
+    "SNDDRV_DSPMixerInit__Fi": "0x80223a30",
+    "snddrv": "0x80410c40",
+    "ARInit": "0x8022ca28",
+    "ARQInit": "0x8022e560",
+    "SNDARAM_init__Fi": "0x802228bc",
+    "SNDARAM_setpool__FUii": "0x8022290c",
+    "SNDPLATFORM_memalloc__Fii": "0x8021e138",
+    "SNDDRV_dmapost__FUlPvT1Uli": "0x8021b734",
+    "ARGetBaseAddress": "0x8022caec",
+    "AIInit": "0x8022c3c0",
+    "AXInit": "0x8022e814",
+    "AXSetCompressor": "0x8022f944",
+    "AXSetMode": "0x8022f930",
+    "SNDDRV_initmixer__Fv": "0x8021ba34",
+    "SNDDOWNMIX_inittables__Fv": "0x802236dc",
+    "SNDDRV_thread__FPv": "0x8021bdd4",
+    "OSCreateThread": "0x8025a398",
+    "OSInitThreadQueue": "0x80259d80",
+    "OSResumeThread": "0x8025a820",
+    "SNDDRV_audiocallback__FPvT0": "0x8021b8ec",
+    "AXRegisterAuxACallback": "0x8022f208"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "snddrv.c",
+  "original_file_index": 3064
+}

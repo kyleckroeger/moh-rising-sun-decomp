@@ -1,0 +1,41 @@
+{
+  "id": "animation_pool_alloc",
+  "source": "src/eala/AnimationPoolAlloc.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8007f428",
+      "size": 220
+    }
+  ],
+  "functions": [
+    {
+      "name": "Alloc__Q256_GLOBAL_.N.source_Character_AnimationAllocator.cppQFaaaa4PoolUi",
+      "address": "0x8007f428",
+      "size": 220,
+      "binding": 1
+    }
+  ],
+  "externals": {},
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AnimationAllocator.cpp",
+  "original_file_index": 569
+}

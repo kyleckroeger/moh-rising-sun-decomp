@@ -14,9 +14,10 @@ class CUIObjectSet {
     typedef _STL::_Rb_tree<CUIObject *, CUIObject *, _STL::_Identity<CUIObject *>, _STL::less<CUIObject *>,
                            _STL::allocator<CUIObject *> > Tree;
     typedef Tree::iterator iterator;
+    typedef Tree::const_iterator const_iterator;
     CUIObjectSet() : tree(_STL::less<CUIObject *>()) {}
     iterator begin() { return tree.begin(); }
-    iterator end() { return tree.end(); }
+    const_iterator end() const { return tree.end(); }
     _STL::pair<iterator, bool> insert(CUIObject *const &object) {
         _STL::pair<iterator, bool> result = tree.insert_unique(object);
         return result;

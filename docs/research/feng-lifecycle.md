@@ -133,6 +133,9 @@ Complete-function measurements from objdiff 3.8.3, weighted by original function
 size within each fragment. Differing bytes are a separate byte/size comparison;
 a high similarity score is not a claim of exactness or behavioral equivalence.
 
+Many of these fragments now link exactly after the [frontend follow-up](frontend-partials.md);
+the table keeps the original measurements.
+
 | Source fragment | Functions | Original bytes | Similarity | Differing bytes |
 | --- | ---: | ---: | ---: | ---: |
 | `febutton_navigation` | 2 | 820 | 62.69% | 654 |

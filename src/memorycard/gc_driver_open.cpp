@@ -11,7 +11,6 @@ public:
     virtual void Clear();
     virtual void Init(const CardID &, const FileInfo &, FileOpenMode);
 };
-#ifdef DECOMP_COMPARE
 int GCDriver::OpenFile(const CardID &card, const FileInfo *info, FileOpenMode mode, OpenFileDescriptor **out) {
     GcFileDescriptor *file = FindFreeFileDescriptor();
     if (!file) return 15;
@@ -20,7 +19,22 @@ int GCDriver::OpenFile(const CardID &card, const FileInfo *info, FileOpenMode mo
     ((FileInitView *)file)->Init(card, *info, mode);
     if (card.type != 1) blocks = GetFileBlocks(card, &file->info, (unsigned int *)&file->headerSize);
     bool convert = true;
-    if (!(mode & 512)) {
+    if (mode & 512) {
+        if (card.type == 1) {
+            result = NGCSportsBioCreate(file);
+        } else {
+            status = DeleteFile(card, info);
+            if (status != 5) {
+                int size = blocks * sectorSize;
+                do {
+                    result = CARDCreate(card.slot, info->name, size, &file->cardFile);
+                    THREAD_yield(1);
+                } while (result == CARD_RESULT_BUSY);
+            } else {
+                result = CARD_RESULT_IOERROR;
+            }
+        }
+    } else {
         do {
             if (card.type == 1) {
                 int number = -1;
@@ -30,15 +44,6 @@ int GCDriver::OpenFile(const CardID &card, const FileInfo *info, FileOpenMode mo
             } else result = CARDOpen(card.slot, info->name, &file->cardFile);
             THREAD_yield(1);
         } while (result == CARD_RESULT_BUSY);
-    } else if (card.type == 1) result = NGCSportsBioCreate(file);
-    else {
-        status = DeleteFile(card, info);
-        if (status == 5) result = CARD_RESULT_IOERROR;
-        else {
-            int size = blocks * sectorSize;
-            do { result = CARDCreate(card.slot, info->name, size, &file->cardFile); THREAD_yield(1); }
-            while (result == CARD_RESULT_BUSY);
-        }
     }
     if (convert) status = ConvertCardResult(result);
     if (!status) {
@@ -49,12 +54,14 @@ int GCDriver::OpenFile(const CardID &card, const FileInfo *info, FileOpenMode mo
         if (card.type == 1) file->onCard = 0;
         else {
             file->onCard = 1;
-            if (!(mode & 512)) status = VerifyHeaderChecksum(file);
-            else if (WriteHeaderData(file)) status = 15;
+            if (mode & 512) {
+                if (WriteHeaderData(file)) status = 15;
+            } else {
+                status = VerifyHeaderChecksum(file);
+            }
             if (status) { CARDClose(&file->cardFile); file->inUse = 0; *out = 0; }
         }
     }
     return status;
 }
-#endif
 }

@@ -1,5 +1,4 @@
 // AI-assisted partial reconstruction from GR8E69. See docs/Weapons.md.
-#if defined(DECOMP_COMPARE)
 #include "Weapon.h"
 #include "ScriptStartup.h"
 #include "ScriptTimers.h"
@@ -23,28 +22,32 @@ class State : public Resource {
 }
 }
 
+// Descriptive helper.
+static inline void Clear(CVector3 &v) { v.x = v.y = v.z = 0.0f; }
+
 void CWeapon::Init(int id, WeaponProperties_struct *data, ISceneNode *owner, short ammo) {
     CStaticObject::Init();
     if (!data)
         DebugMsg("no properties for weapon with crc: 0x%x \n", id);
     field_30 = 0;
-    infiniteAmmo = 0;
     shootType = (EWeaponShootType)1;
-    field_310 = field_354 = 0.0f;
-    field_358 = 4.0f;
     crc = id;
+    field_310 = 0.0f;
+    infiniteAmmo = 0;
+    field_358 = 4.0f;
     holder = owner;
     properties = data;
     weaponClass = data->weaponType;
     model = data->model;
+    field_354 = 0.0f;
     forceProximityUpdate = 0;
     field_27 = 0;
     muzzleFlashStatus = 0;
-    field_24 = 0;
     field_36c = 1.0f;
+    field_24 = 0;
     reserveAmmo = ammo > data->infoValue1 ? data->infoValue1 : ammo;
     DoneReloading();
-    position.x = position.y = position.z = 0.0f;
+    Clear(position);
     if (holder) {
         int collision = holder->GetCollisionId();
         switch (collision) {
@@ -108,4 +111,3 @@ void CWeapon::Init(int id, WeaponProperties_struct *data, ISceneNode *owner, sho
     trigger.script = 0;
     ((IObserver *)trigger.node)->Assign((ISceneNode *)this);
 }
-#endif

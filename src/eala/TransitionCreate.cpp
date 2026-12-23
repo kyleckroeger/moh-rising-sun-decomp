@@ -2,7 +2,6 @@
 #include "profile.h"
 #include "CharacterTasks.h"
 
-#if defined(DECOMP_COMPARE)
 namespace EALA {
 namespace Character {
 
@@ -12,4 +11,3 @@ Resource::Pointer<Task> Transition::Create(Task *parent, Pointer<Task> from, Poi
 
 } // namespace Character
 } // namespace EALA
-#endif

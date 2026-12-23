@@ -1,0 +1,46 @@
+{
+  "id": "sound_path_event",
+  "source": "src/sound/ea/path_event.c",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80037ea4",
+      "size": 976
+    }
+  ],
+  "functions": [
+    {
+      "name": "PATH_event",
+      "address": "0x80037ea4",
+      "size": 976,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "inited": "0x802c1688",
+    "pfactive": "0x802c168c",
+    "PATHI_switchproject": "0x80035728",
+    "PATHI_eventrestore": "0x80036590",
+    "pfstates": "0x802edd00",
+    "pfstate": "0x802c1680",
+    "PATHI_getmastertrack": "0x80035a84",
+    "PATH_stop": "0x800386dc",
+    "PATH_pause": "0x800385b4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

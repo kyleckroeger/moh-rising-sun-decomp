@@ -26,8 +26,7 @@ class RuntimeCompletion(unittest.TestCase):
         ppc.symbols = {s["name"]: s for s in ppc.original.symbols() if s["section"]}
 
     def runs(self, unit):
-        directory = "comparisons" if unit.startswith("compare_") else "reconstruction/units"
-        native = ROOT / "build" / directory / unit
+        native = ppc.built_unit(unit)
         if not (native / "compiled.elf").is_file():
             self.skipTest(f"Build {unit} first")
         for image in (None, native):

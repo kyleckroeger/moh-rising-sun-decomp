@@ -12,11 +12,10 @@ from test_frontend_screens import addr, memory
 from test_feng_animation_lists import copy_stubs
 
 ROOT=Path(__file__).resolve().parents[1]
-EXACT={'base_interface_destructor','gc_message_delivery','wildcard','device_destructor','ustr','codec_destructor'}
 OBJ,DATA,CFG,OTHER=[0x10100000+n*0x10000 for n in range(4)]
 
 def native(name):
-    return ROOT/('build/reconstruction/units' if name in EXACT else 'build/comparisons')/(name if name in EXACT else 'compare_'+name)
+    return ppc.built_unit(name)
 
 def setup(r):
     r.rw(13,addr('_SDA_BASE_'));r.rw(2,addr('_SDA2_BASE_'));copy_stubs(r);r.string_stubs()
@@ -181,7 +180,7 @@ class CardLifecycleTests(unittest.TestCase):
     def test_devices(self):
         self.cases('device_constructors',devices,itertools.product(['default','params'],[0,1,0xffffffff],[0,1,65535,65536]))
         self.cases('device_destructor',devices,[('dtor',i,0) for i in range(4)])
-    def test_device_init(self):self.cases('device_init',device_init,[0,17,253])
+    def test_device_init(self):self.cases('mcdevice_init',device_init,[0,17,253])
     def test_find(self):self.cases('gc_interface_find',find,itertools.product([0,1],[False,True],['*.sav','p?','*','','none','x'*35],[[],['a','p1','b.sav'],['x'*35]],[-4,4,15]))
     def test_wildcard(self):
         patterns=[b'',b'*',b'?',b'a',b'*a*',b'a*b?c',b'**ab**',b'?.sav',b'\xff*',b'*\xff']

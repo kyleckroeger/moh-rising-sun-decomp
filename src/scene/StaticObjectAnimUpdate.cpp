@@ -1,6 +1,5 @@
 // Codex-assisted adaptation from Frontline src/game/static_obj.cpp (CC0).
 // See docs/research/frontline-mid.md for GR8E69 evidence.
-#if defined(DECOMP_COMPARE)
 #include "SceneObjects.h"
 
 static inline int ReversePlayback(const CStaticObject &o) { return o.flags.playReverse; }
@@ -10,8 +9,9 @@ void CStaticObject::AnimUpdate(float dt) {
     if (motionFrameCount && motionSpeed) {
         motionElapsed += dt;
         if (!(motionElapsed < (float)motionSpeed)) {
-            float interval = motionSpeed;
+            float interval;
             do {
+                interval = motionSpeed;
                 motionElapsed -= interval;
                 if (flags.playReverse)
                     motionStart--;
@@ -44,4 +44,3 @@ void CStaticObject::AnimUpdate(float dt) {
         }
     }
 }
-#endif

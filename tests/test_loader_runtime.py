@@ -236,13 +236,13 @@ class LoaderRuntime(unittest.TestCase):
     def test_repository_wraparound(self):
         for mvd, suffix in [(False, ""), (True, "_mvd")]:
             self.paired(EXACT / ("toilet_insert" + suffix), repository, [mvd])
-            self.paired(ppc.BASE / ("compare_toilet_find" + suffix), repository, [mvd])
+            self.paired(ppc.built_unit("toilet_find" + suffix), repository, [mvd])
 
     def test_repository_capacity(self):
-        self.paired(ppc.BASE / "compare_toilet_init_repository", capacity, [False, True])
+        self.paired(ppc.built_unit("toilet_init_repository"), capacity, [False, True])
 
     def test_resource_values(self):
-        self.paired(ppc.BASE / "compare_toilet_find_value", by_value, [0, 1, 2, 99])
+        self.paired(ppc.built_unit("toilet_find_value"), by_value, [0, 1, 2, 99])
 
     def test_relocation(self):
         for name in ("rtc_lookup", "toilet_relocation"):

@@ -289,12 +289,11 @@ even when parsing fails. [`PlayShellSound`](../src/frontend/shell_play_sound.cpp
 uses individual aliases in the shell and groups the same supported event codes
 under `MenuSelect` and `Pause` outside it. Codes 12 and 13 send no event.
 
-[`DoMPJoinScreenUpdate`](../src/frontend/shell_mp_join_screen.cpp) pushes a join
+[`DoMPJoinScreenUpdate`](../src/frontend/shell_control_masks.cpp) pushes a join
 package for an active port without one and pops the package for a port that went
 inactive. The byte at `+0x3bd5` tracks these pushes and pops. The join and waiting
-package names share the complete 32-byte literal pool at `0x802ae410` with
-`shell_dompcontrollerchecks`. The control-mask comparison declares both fragments
-as context. The package names earn no executable code credit.
+package names belong to the 88-byte literal pool at `0x802ae3ec`, emitted by the
+seventeen adjacent `shellManager.cpp` functions built from that source.
 
 In `handlerMPBots.cpp`, [`MoveMe`](../src/frontend/handler_mpbots_move.cpp) wraps a
 four-column, three-row grid, skips occupied cells and treats the last row as a

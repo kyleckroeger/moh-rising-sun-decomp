@@ -1,7 +1,7 @@
 // AI-assisted reconstruction; see docs/research/card-interface-lifecycle.md.
 #include "RealmcMessageDelivery.h"
-extern "C" int MUTEX_lock(void *);
-extern "C" int MUTEX_unlock(void *);
+extern "C" void MUTEX_lock(void *);
+extern "C" void MUTEX_unlock(void *);
 namespace Realmc {
 Message *GCInterface::GetMessage(int delta) {
     if (mMsgTimer.active) mMsgTimer.elapsed += delta;

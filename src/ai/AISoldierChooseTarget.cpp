@@ -14,8 +14,8 @@ float ScoreTargetByDistance(const CVector3 &, const CVector3 &);
 int CAISoldierObject::ChooseTarget(float range) {
     CAIObject *self = (CAIObject *)this;
     CAIObject *start = CAIObject::GetGlobalListStart();
-    CAIObject *best = 0;
     float score = 0.0f;
+    CAIObject *best = 0;
     _LocationTargetInfo selection;
     selection.object = 0;
     CVector3 point, eye;

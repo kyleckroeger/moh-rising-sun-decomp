@@ -1,6 +1,5 @@
 // AI-assisted GR8E69 reconstruction using the CC0 loader declarations. See NOTICE
 // and docs/research/loader-resolution.md.
-#if defined(DECOMP_COMPARE)
 #include "EAGLDynamicLoader.h"
 
 extern void *dlsym(void *, const char *);
@@ -10,6 +9,14 @@ namespace EAGL {
 static inline unsigned short Swap16(unsigned short v) { return (v << 8) | (v >> 8); }
 static inline unsigned Swap32(unsigned v) {
     return Swap16(v >> 16) | (unsigned)Swap16(v & 65535) << 16;
+}
+
+// Inferred: the entry's initialization in one step, from values already read.
+static inline void InitEntry(RuntimeAllocDestructorEntry *entry, RuntimeAllocDestructor destroy, void *data, int auxData) {
+    entry->d = destroy;
+    entry->data = data;
+    entry->auxData = auxData;
+    entry->next = 0;
 }
 
 void DynamicLoader::Resolve() {
@@ -28,9 +35,9 @@ void DynamicLoader::Resolve() {
         if (sections[i].sh_type != 9) // SHT_REL
             continue;
         int count = (int)sections[i].sh_size / (int)sizeof(ELF32_Rel);
-        ELF32_Sym *symbols = (ELF32_Sym *)sections[i].sh_vlink;
-        ELF32_Rel *rel = (ELF32_Rel *)sections[i].sh_voffset;
         char *base = (char *)sections[i].sh_vinfo;
+        ELF32_Rel *rel = (ELF32_Rel *)sections[i].sh_voffset;
+        ELF32_Sym *symbols = (ELF32_Sym *)sections[i].sh_vlink;
         while (count--) {
             rel->r_offset = Swap32(rel->r_offset);
             rel->r_info = Swap32(rel->r_info);
@@ -96,11 +103,7 @@ void DynamicLoader::Resolve() {
                             if (owned && symbol.data) {
                                 RuntimeAllocDestructorEntry *entry = (RuntimeAllocDestructorEntry *)
                                     EAGLInternal::EAGLMalloc(sizeof(RuntimeAllocDestructorEntry), 0);
-                                entry->data = symbol.data;
-                                entry->auxData = auxData;
-                                // The original initializes the link before prepending the node.
-                                entry->next = 0;
-                                entry->d = destroy;
+                                InitEntry(entry, destroy, symbol.data, auxData);
                                 entry->next = RuntimeAllocDestructors;
                                 RuntimeAllocDestructors = entry;
                             }
@@ -177,6 +180,9 @@ void DynamicLoader::Resolve() {
                 break;
             case 10:
             case 11:
+            // The original's branch tree is balanced for at least two more unhandled types. 13 and 14 are inferred.
+            case 13:
+            case 14:
             default:
                 PrintMessage(0, "dlopen: Cannot deal with relocation type %d yet\n", rel->r_info & 255);
                 break;
@@ -201,4 +207,3 @@ void DynamicLoader::Resolve() {
     mIsResolved = true;
 }
 } // namespace EAGL
-#endif

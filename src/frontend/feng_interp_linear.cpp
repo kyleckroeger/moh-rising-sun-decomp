@@ -5,6 +5,7 @@
 static const float zero[] __attribute__((section(".rodata.zero"))) = {0.0f};
 
 struct FEKeyTriple { long data[3]; };
+struct FEKeyQuad { long data[4]; };
 
 static inline FEQuaternion ComposeKey(const FEQuaternion &a, const FEQuaternion &b) {
     FEQuaternion r;
@@ -83,7 +84,7 @@ void FEInterpLinear(FEKeyTrack *track, long time, void *out) {
         }
         case 4: *(FEKeyTriple *)out = *(FEKeyTriple *)value; break;
         case 5:
-        case 6: *(FEKeyValue *)out = *(FEKeyValue *)value; break;
+        case 6: *(FEKeyQuad *)out = *(FEKeyQuad *)value; break;
         }
     } else if (t == zero[0] || t == 1.0f) {
         // With flag 2 and a nonempty lookup the original addresses +0x10

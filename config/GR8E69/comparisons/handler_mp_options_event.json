@@ -19,6 +19,12 @@
       "address": "0x802b1974",
       "size": 36,
       "target_name": ".rodata"
+    },
+    {
+      "name": ".bss",
+      "address": "0x803e8408",
+      "size": 8,
+      "type": 8
     }
   ],
   "functions": [
@@ -46,18 +52,12 @@
     "g_GameSettings": "0x802f80c8",
     "g_Shell": "0x802f4420",
     "g_GameFlow": "0x802f9ce0",
-    "_20HandlerMPGameOptions.mBalanceOnce": "0x802c5a30",
-    "sEnableInputs.3336": "0x803e8408",
-    "_.tmp_0.3337": "0x803e840c"
+    "_20HandlerMPGameOptions.mBalanceOnce": "0x802c5a30"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "handlerMPGameOptions.cpp",
   "original_file_index": 1707,
-  "local_externals": [
-    "sEnableInputs.3336",
-    "_.tmp_0.3337"
-  ],
   "profile_from": "handler_mp_properties.json",
   "evidence": "docs/research/frontend-mp-options.md",
   "comparison_functions": [

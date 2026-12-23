@@ -1,0 +1,45 @@
+{
+  "id": "input_check_controllers",
+  "source": "src/game/input_check_controllers.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800d7190",
+      "size": 236
+    }
+  ],
+  "functions": [
+    {
+      "name": "CheckControllers__13CInputManagerb",
+      "address": "0x800d7190",
+      "size": 236,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GetNumPorts__C14CDeviceManager": "0x800d66c0",
+    "IsActive__C13CInputManagerSc": "0x800d702c",
+    "SetController__13CInputManagerUcSc": "0x800d6ea8",
+    "GetNumDevices__C14CDeviceManager": "0x800d66b8",
+    "g_Shell": "0x802f4420",
+    "SetNumberJoyPads__12ShellManagerUc": "0x801815a4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "input.cpp",
+  "original_file_index": 951
+}

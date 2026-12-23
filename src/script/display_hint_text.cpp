@@ -16,7 +16,13 @@ extern CPlayerObject *g_pTriggeringPlayer;
 extern int g_iHintBufferIndex;
 extern char g_szHintBuffer[8][80];
 
+
 static const float displayTimes[] __attribute__((section(".rodata.times"), aligned(4))) = {3.5f, 1.0f, 5.0f};
+
+// The row is taken by reference; the original keeps its value in a register instead of folding it.
+static inline unsigned short LineY(const int &line) {
+    return (line + 1.0) * CScreen::m_sHeightScale;
+}
 
 void DisplayHintText(const char *text) {
     int count = 0;
@@ -29,9 +35,10 @@ void DisplayHintText(const char *text) {
         while (cursor - text <= g_promptLineWidth) {
             const char *space = strchr(cursor, ' ');
             if (space) {
-                if (space + 1 - text > g_promptMaxSize)
+                ++space;
+                if (space - text > g_promptMaxSize)
                     break;
-                cursor = space + 1;
+                cursor = space;
             } else {
                 if (length <= g_promptMaxSize)
                     cursor = text + length;
@@ -55,11 +62,10 @@ void DisplayHintText(const char *text) {
     else
         SetUpMessage(-1);
     int i = g_iHintBufferIndex ? g_iHintBufferIndex - 1 : 7;
-    int line = 2;
     while (--count >= 0) {
+        int line = 2;
         g_popUpMessage.Set_placement(4);
-        g_popUpMessage.Set_screenLocs((unsigned short)(320.0f * CScreen::m_sWidthScale),
-                                     (unsigned short)((line + 1.0) * CScreen::m_sHeightScale));
+        g_popUpMessage.Set_screenLocs((unsigned short)(320.0f * CScreen::m_sWidthScale), LineY(line));
         g_popUpMessage.Set_property(1);
         float duration;
         if (g_bCoopMultiplayer)

@@ -1,7 +1,7 @@
 // AI-assisted GR8E69 reconstruction. See docs/Rendering.md.
 #include "Shell.h"
 
-int CDeviceManager::GetNumDevices() const {
+unsigned char CDeviceManager::GetNumDevices() const {
     return numDevices;
 }
 

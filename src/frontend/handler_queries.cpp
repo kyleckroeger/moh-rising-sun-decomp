@@ -3,7 +3,8 @@
 #include "QuickMemcardScan.h"
 #include "Shell.h"
 
-extern CMemoryCard *g_hMemoryCard;
+#include "CardHandle.h"
+extern CardHandle g_hMemoryCard;
 
 int PackageHandler::HandleFEngQueries(unsigned int event, FEObject *) {
     if (event == FEHashUpper("Query Game Profiles Exist")) {

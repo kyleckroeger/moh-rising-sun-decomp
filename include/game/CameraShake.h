@@ -351,53 +351,53 @@ class CPlayerObject {
 
     // Member-only view; unknown bytes retain their original ownership.
     struct Flags {
-        unsigned int pitchWhileMounted : 1; // Bit 31; name inferred from SetTMLocalToWorld.
-        unsigned int hideWeapon : 1;    // Bit 30: IsDrawEnabled answers no while set; name inferred.
-        unsigned int headingOverride : 1; // Bit 29: GetHeading reads +0x1c8c; name inferred.
-        unsigned int fallingDamage : 1; // Bit 28: SetFallingDamageState.
-        unsigned int flag27 : 1;
+        bool pitchWhileMounted : 1; // Bit 31; name inferred from SetTMLocalToWorld.
+        bool hideWeapon : 1;    // Bit 30: IsDrawEnabled answers no while set; name inferred.
+        bool headingOverride : 1; // Bit 29: GetHeading reads +0x1c8c; name inferred.
+        bool fallingDamage : 1; // Bit 28: SetFallingDamageState.
+        bool flag27 : 1;
         unsigned int canCrouch : 1;     // Bit 26: BIFunc_PlayerCanCrouch.
-        unsigned int motionShake : 1;   // Bit 25: set by DoMotionShake for a positive amount.
-        unsigned int flag24 : 1;
+        bool motionShake : 1;   // Bit 25: set by DoMotionShake for a positive amount.
+        bool flag24 : 1;
         unsigned int wielding : 1;      // Bit 23: BIFunc_SetPlayerWielding.
-        unsigned int triggerChecks : 1; // Bit 22: BIFunc_TogglePlayerVsTriggerChecks.
+        bool triggerChecks : 1; // Bit 22: BIFunc_TogglePlayerVsTriggerChecks.
         unsigned int superAimMode : 1;  // Bit 21: BIFunc_PlayerSuperAimMode.
         unsigned int bit20 : 1;
-        unsigned int bit19 : 1;
-        unsigned int bit18 : 1;
-        unsigned int bit17 : 1;
-        unsigned int mmgFreeDown : 1; // MMGDontRestrictAimDown.
-        unsigned int mmgRotateWithMech : 1; // MMGRotatesWithMech.
-        unsigned int bit14 : 1;
-        unsigned int flag13 : 1;
-        unsigned int flag12 : 1;
+        bool bit19 : 1;
+        bool bit18 : 1;
+        bool bit17 : 1;
+        bool mmgFreeDown : 1; // MMGDontRestrictAimDown.
+        bool mmgRotateWithMech : 1; // MMGRotatesWithMech.
+        bool bit14 : 1;
+        bool flag13 : 1;
+        bool flag12 : 1;
         unsigned int invincible : 1;    // Bit 11: BIFunc_MakePlayerInvincible.
         unsigned int unknown_low : 11;
     };
     struct PathFlagBits {
-        unsigned int unknown_31 : 1;
-        unsigned int peekAllowed : 1;   // Bit 30; set for a floor contact too.
-        unsigned int bit29 : 1;         // Bit 29; a shallower contact.
-        unsigned int bit28 : 1;
-        unsigned int bit27 : 1;
-        unsigned int bit26 : 1;
-        unsigned int bit25 : 1;
-        unsigned int binoculars : 1;    // Bit 24: BIFunc_UseBinoculars.
-        unsigned int climbing : 1;      // Bit 23: SetClimbingState.
-        unsigned int crouched : 1;      // Bit 22; names from Frontline.
-        unsigned int crouching : 1;     // Bit 21.
-        unsigned int peeking : 1;       // Bit 20.
-        unsigned int bit19 : 1;
-        unsigned int bit18 : 1;
-        unsigned int bit17 : 1;
-        unsigned int climbCleared : 1;  // Bit 16: cleared when climbing starts.
-        unsigned int meleeImmune : 1;   // Bit 15: BIFunc_CanMeleeTarget returns 0.
-        unsigned int noShells : 1;      // Bit 14: suppresses BIFunc_PlayerEjectShell.
-        unsigned int peekStarted : 1;   // Bit 13.
-        unsigned int bit12 : 1;
-        unsigned int bit11 : 1;
-        unsigned int bit10 : 1;
-        unsigned int mmgBlocked : 1;    // Bit 9: skips BIFunc_AttachPlayerToMountedMachineGun in multiplayer.
+        bool unknown_31 : 1;
+        bool peekAllowed : 1;   // Bit 30; set for a floor contact too.
+        bool bit29 : 1;         // Bit 29; a shallower contact.
+        bool bit28 : 1;
+        bool bit27 : 1;
+        bool bit26 : 1;
+        bool bit25 : 1;
+        bool binoculars : 1;    // Bit 24: BIFunc_UseBinoculars.
+        bool climbing : 1;      // Bit 23: SetClimbingState.
+        bool crouched : 1;      // Bit 22; names from Frontline.
+        bool crouching : 1;     // Bit 21.
+        bool peeking : 1;       // Bit 20.
+        bool bit19 : 1;
+        bool bit18 : 1;
+        bool bit17 : 1;
+        bool climbCleared : 1;  // Bit 16: cleared when climbing starts.
+        bool meleeImmune : 1;   // Bit 15: BIFunc_CanMeleeTarget returns 0.
+        bool noShells : 1;      // Bit 14: suppresses BIFunc_PlayerEjectShell.
+        bool peekStarted : 1;   // Bit 13.
+        bool bit12 : 1;
+        bool bit11 : 1;
+        bool bit10 : 1;
+        bool mmgBlocked : 1;    // Bit 9: skips BIFunc_AttachPlayerToMountedMachineGun in multiplayer.
         unsigned int unknown_8_0 : 9;
     };
     unsigned char unknown_0[0x20];

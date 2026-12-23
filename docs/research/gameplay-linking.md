@@ -60,20 +60,16 @@ The duty cycle divides a tenth of a second between on and off phases.
 
 | Guarded comparison | Target bytes | Native bytes | Differing bytes | Objdiff |
 | --- | ---: | ---: | ---: | ---: |
-| `CGcDevice::Update` | 656 | 656 | 76 | 97.29878% |
-| `CInputManager::CheckControllers` | 236 | 236 | 3 | 98.98305% |
 | `CInputManager::Update` | 1,448 | 1,428 | 918 | 96.95304% |
 
 The device update at `0x800d5a38` applies the square stick clamps at 44
 and 34, scales the two pairs of axes and expands individual buttons to
 full bytes. A neutral trigger difference selects the horizontal substick.
-The remaining differences are register allocation, scheduling and the
-equivalent low byte of an addition. Controller checking at `0x800d7190`
+It matches all 656 bytes. Controller checking at `0x800d7190`
 compacts active ports, assigns minus one to the rest and updates the
-shell count. The narrowing operation for the count still differs. A
-byte return declaration for `GetNumDevices` reproduced this call but
-changed four other verified callers, so the shared integer declaration
-remains.
+shell count. It matches with a byte return declaration for `GetNumDevices`.
+Four other verified callers narrow that value again; they call an inline
+accessor, `GetDeviceCount`, whose name is inferred.
 
 The manager update at `0x800d68fc` clears event values before applying
 the active key map. Its first halfword selects the event and the second

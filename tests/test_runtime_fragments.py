@@ -206,11 +206,11 @@ class RuntimeFragments(unittest.TestCase):
         values = [("", ""), ("1", "1"), ("123", "123"), ("1234", "1,234"),
                   ("1234567", "1,234,567"), ("123456.78901", "123,456.78901"),
                   ("12345.6e+12", "12345.6e+12"), ("1234E8", "1234E8")]
-        self.paired(ppc.BASE / "compare_sn_add_separators", grouping,
+        self.paired(ppc.built_unit("sn_add_separators"), grouping,
                     [(value, expected, same) for value, expected in values for same in (False, True)])
 
     def test_dma(self):
-        self.paired(ppc.BASE / "compare_sound_dma_post", dma, itertools.product((-1, 0, 63), (0, 31, 32, 33)))
+        self.paired(ppc.built_unit("sound_dma_post"), dma, itertools.product((-1, 0, 63), (0, 31, 32, 33)))
 
     def test_xa_loop(self):
         self.paired(EXACT / "sound_supxalf", xa_loop, itertools.product(

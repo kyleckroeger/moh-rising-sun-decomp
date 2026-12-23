@@ -16,6 +16,11 @@ class CWeaponFactory {
     void LoadWeaponParameters();
 };
 
+// Descriptive stand-in for the labelled allocation operator.
+static inline void *Allocate(unsigned int size, const char *label) {
+    return DWI_alloc(label, size, 1024);
+}
+
 void CWeaponFactory::LoadWeaponParameters() {
     char *file = OpenParameterFile();
     memcpy(&count, file, 4);
@@ -32,8 +37,7 @@ void CWeaponFactory::LoadWeaponParameters() {
             int crc;
             memcpy(&crc, file + offset, 4);
             if (properties.find(crc) == properties.end()) {
-                WeaponProperties_struct *record = (WeaponProperties_struct *)DWI_alloc(
-                    "source/weapons/weaponfactory.cpp:328", sizeof(*record), 1024);
+                WeaponProperties_struct *record = (WeaponProperties_struct *)Allocate(sizeof(*record), "source/weapons/weaponfactory.cpp:328");
                 properties.insert(_STL::make_pair(crc, record));
                 memcpy(record, file + offset, sizeof(*record));
             }

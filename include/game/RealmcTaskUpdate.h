@@ -78,9 +78,9 @@ public:
     int args[8];
     void Set(unsigned int message, int status) {
         id = message;
-        result = status;
         args[0] = 0; args[1] = 0; args[2] = 0; args[3] = 0;
         args[4] = 0; args[5] = 0; args[6] = 0; args[7] = 0;
+        result = status;
     }
 };
 class GCMessage : public Message {

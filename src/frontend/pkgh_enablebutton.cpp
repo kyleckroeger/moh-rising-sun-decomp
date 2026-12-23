@@ -32,8 +32,8 @@ void PackageHandler::SetObjectString(FEPackage *package, const char *name, const
     }
 }
 
-void PackageHandler::EnableButton(FEObject *object) { ((FEStringObject *)object)->disabled = 0; }
-void PackageHandler::DisableButton(FEObject *object) { ((FEStringObject *)object)->disabled = 1; }
+void PackageHandler::EnableButton(FEObject *object) { ((FEStringObject *)object)->flags &= ~0x04000000; }
+void PackageHandler::DisableButton(FEObject *object) { ((FEStringObject *)object)->flags |= 0x04000000; }
 void PackageHandler::EnableButton(FEPackage *package, const char *name) {
     FEObject *object = package->FindObjectByName(name);
     if (!object) DebugMsg("Unmatched Feng object:%s", name);

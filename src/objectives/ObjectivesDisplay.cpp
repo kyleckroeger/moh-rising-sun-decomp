@@ -44,7 +44,7 @@ void CPlayerObjectives::UpdateUI(FEPackage *package) {
         FEStringObject *text = (FEStringObject *)package->FindObjectByName(label);
         if (text) {
             text->text = objectives[i].prompt;
-            text->changed = 1;
+            text->flags |= 0x00400000;
             UpdateObjectBaseKeyColor(text, color);
             RunScript(text, "Display");
         }

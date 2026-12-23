@@ -8,6 +8,16 @@
 using namespace EAGL;
 using namespace EAGLInternal;
 
+// Inferred helper.
+struct Rect {
+    Rect(float l, float t, float r, float b) : left(l), top(t), right(r), bottom(b) {}
+    float left, top, right, bottom;
+};
+
+static inline float Radians(float degrees) {
+    return degrees * 0.017453292f;
+}
+
 void ViewPort::SetShape(float x, float y, float width, float height, float near, float far) {
     float screenWidth, screenHeight;
     privateData.x = (int)x;
@@ -21,11 +31,7 @@ void ViewPort::SetShape(float x, float y, float width, float height, float near,
     privateData.scissorWidth = (unsigned int)width;
     privateData.scissorHeight = (unsigned int)height;
 
-    struct { float left, top, right, bottom; } bounds;
-    bounds.left = x;
-    bounds.top = y;
-    bounds.right = x + width;
-    bounds.bottom = y + height;
+    Rect bounds(x, y, x + width, y + height);
     privateData.context->GetSize(screenWidth, screenHeight);
     if (bounds.left < 0.0f) bounds.left = 0.0f;
     if (bounds.top < 0.0f) bounds.top = 0.0f;
@@ -76,7 +82,7 @@ void ViewPort::SetPerspective(float fov, float aspect, float near, float far) {
     GXSetProjection(privateData.projectionMatrix, GX_PERSPECTIVE);
     privateData.projectionType = 0;
 
-    float slope = tanf(fov * 0.5f * 0.017453292f);
+    float slope = tanf(Radians(fov * 0.5f));
     float left = atanf(-slope * privateData.sideScale[0]);
     float right = atanf(slope * privateData.sideScale[1]);
     float top = atanf(slope * privateData.sideScale[2] / aspect);

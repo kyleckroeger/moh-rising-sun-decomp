@@ -17,7 +17,6 @@ class CStaticMesh {
 };
 
 static const char meshExt[] __attribute__((section(".rodata.mesh"), aligned(4))) = "msh";
-
 void CAnimObjectFactory::InitAnimObject(LevelFileContentsStruct_ *level, int index) {
     CAnimObjDef *def = definitions + index;
     definitions[index].contents = level;
@@ -36,24 +35,23 @@ void CAnimObjectFactory::InitAnimObject(LevelFileContentsStruct_ *level, int ind
         if (g_cheats.unknown_18 && g_staticObjCount > 0) {
             int which = MathFunRandomI64(1, g_staticObjCount);
             int count = 1;
-            LevelFileContentsStruct_ *entry = 0;
-            // The original assumes at least three characters for non-null names.
-            do {
-                entry = TLT_FindNextResourceByType((TLTResourceID)24, entry);
-                if (!entry)
-                    break;
+            LevelFileContentsStruct_ *entry = TLT_FindNextResourceByType((TLTResourceID)24, 0);
+            goto test;
+        skip:
+            count++;
+        next:
+            entry = TLT_FindNextResourceByType((TLTResourceID)24, entry);
+        test:
+            if (entry) {
                 const char *name = (const char *)entry->data[1]->value;
-                if (name && !strcasecmp(name + (strlen(name) - 3), meshExt)) {
-                    if (count >= which) {
-                        StaticMesh *mesh = (StaticMesh *)TLT_LoadFromRepository((const char *)entry->data[1]->value,
-                                                                              &size, &cached);
-                        definitions[index].helmet = new ("source/object/AnimObjFactory.cpp:608") CStaticMesh(mesh, !cached);
-                        loaded = true;
-                        break;
-                    }
-                    count++;
-                }
-            } while (entry);
+                if (!(name && !strcasecmp(name + (strlen(name) - 3), meshExt)))
+                    goto next;
+                if (count < which)
+                    goto skip;
+                StaticMesh *mesh = (StaticMesh *)TLT_LoadFromRepository((const char *)entry->data[1]->value, &size, &cached);
+                definitions[index].helmet = new ("source/object/AnimObjFactory.cpp:608") CStaticMesh(mesh, !cached);
+                loaded = true;
+            }
         }
         if (!loaded) {
             StaticMesh *mesh = (StaticMesh *)TLT_LoadFromRepository((const char *)level->data[7]->value, &size, &cached);

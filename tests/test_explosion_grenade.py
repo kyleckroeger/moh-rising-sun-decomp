@@ -24,6 +24,22 @@ except ImportError:
     Uc = None
 
 BASE = ROOT / "build/comparisons"
+
+
+def built_unit(unit):
+    """Directory of a rebuilt unit: the verified build once accepted, otherwise its comparison."""
+    unit = unit.removeprefix("compare_")
+    if (ROOT / "config/GR8E69" / (unit + ".json")).is_file():
+        return ROOT / "build/reconstruction/units" / unit
+    return BASE / ("compare_" + unit)
+
+
+def unit_manifest(unit):
+    """Manifest path of a unit: the accepted one if it exists, otherwise its comparison."""
+    accepted = ROOT / "config/GR8E69" / (unit + ".json")
+    return accepted if accepted.is_file() else ROOT / "config/GR8E69/comparisons" / (unit + ".json")
+
+
 original = None
 symbols = {}
 
@@ -38,7 +54,8 @@ class Run:
                 self.u.mem_write(sec["address"], original.contents(sec))
         self.candidate_ranges = []
         if candidate:
-            e = Elf32((BASE / candidate / "compiled.elf").read_bytes())
+            folder = built_unit(candidate) if isinstance(candidate, str) else candidate
+            e = Elf32((folder / "compiled.elf").read_bytes())
             self.candidate_ranges = [
                 (s["address"], s["address"] + s["size"])
                 for s in e.symbols()
@@ -411,7 +428,7 @@ class ExplosionGrenadeComparisons(unittest.TestCase):
             "thrown_bullet_commit",
         )
         if not (ROOT / "orig/GR8E69/MOH3RDVD.ELF").exists() or not all(
-            (BASE / ("compare_" + name) / "compiled.elf").exists() for name in names
+            (built_unit(name) / "compiled.elf").exists() for name in names
         ):
             raise unittest.SkipTest("Run comparisons.py with the pinned original first")
         _, original = load_target()

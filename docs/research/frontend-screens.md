@@ -67,13 +67,11 @@ The complete generated string pools are placed at the original addresses:
 | `handler_special_features_events` | `0x802b35b4` | 32 |
 | `handler_two_player_events` | `0x802b3af8` | 208 |
 | `handler_virtual_keyboard_events` | `0x802b44dc` | 104 |
-| `shell_control_masks` | `0x802ae3ec` | 68 |
+| `shell_control_masks` | `0x802ae3ec` | 88 |
 | `slider_initialize` | `0x802ad934` | 8 |
 
-The control-mask comparison explicitly lists `shell_dompcontrollerchecks` as
-data context. Its complete 68-byte pool contains that accepted unit's entire
-32-byte pool at `0x802ae410`. It emits no context functions and earns no second
-credit for the strings or accepted code. The two-player handler is associated
+The control-mask unit now contains the neighboring `shellManager.cpp` functions
+that use the same strings, so one source emits the whole pool. The two-player handler is associated
 with `handlerCoopProfile.cpp`, which contains the surrounding co-op profile
 code; the symbol table does not record a separate `handler_2P_Menu.cpp` file.
 These fragments are not claims about complete original translation units.
@@ -125,11 +123,9 @@ this batch. The multiplayer global-options handler now builds alongside
 its initializer. The co-op outro shares the other pause outro's labels.
 The bonus handler compares with its constructor as exact context.
 
-`DoMPJoinScreenUpdate` at `0x80182060` now builds exactly with the two
-join-package names also owned by `shell_dompcontrollerchecks`.
-The [co-op disconnect paths](frontend-shell-state.md#co-op-disconnects)
-use the full 68-byte package-name pool from `shell_control_masks`.
-Each comparison independently emits and verifies its own complete pool.
+`DoMPJoinScreenUpdate` at `0x80182060` builds exactly as part of
+`shell_control_masks`. The [co-op disconnect paths](frontend-shell-state.md#co-op-disconnects)
+follow it in the same source and are measured as a comparison.
 
 ## Validation
 
@@ -162,6 +158,10 @@ similarity is **58.465601%**. The snapshot records the verified inputs.
 Complete-function objdiff 3.8.3 measurements, weighted by target function size
 within each fragment. Differing bytes include size differences and are separate
 from similarity. Exact-unlinked source earns exact credit, but not linked credit.
+
+Many of these now link exactly after the
+[frontend follow-up](frontend-partials.md). The table records the original
+measurements.
 
 | Source fragment | Functions | Original bytes | Similarity | Differing bytes |
 | --- | ---: | ---: | ---: | ---: |

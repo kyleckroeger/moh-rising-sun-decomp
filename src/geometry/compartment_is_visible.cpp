@@ -1,6 +1,5 @@
 // Codex-assisted adaptation from Frontline src/game/compartment.cpp (CC0).
 // See docs/research/frontline-mid.md for GR8E69 evidence.
-#if defined(DECOMP_COMPARE)
 #include "Compartment.h"
 #include "Frustum.h"
 
@@ -25,7 +24,10 @@ class CPTHeader {
 };
 
 static inline float Dot(const CVector3 &a, const CVector3 &b) {
-    return a.x * b.x + a.y * b.y + a.z * b.z;
+    float d = a.x * b.x;
+    d += a.y * b.y;
+    d += a.z * b.z;
+    return d;
 }
 
 static inline int Outside(const CompartmentBounds &bounds, unsigned int mask, unsigned int *intersecting) {
@@ -38,14 +40,19 @@ static inline int Outside(const CompartmentBounds &bounds, unsigned int mask, un
     CVector3 axisZ(bounds.up[0], bounds.up[1], bounds.up[2]);
     CVector3 center(bounds.center[0], bounds.center[1], bounds.center[2]);
     const CPlane *plane = g_pFrustum->planes;
-    for (int i = 0; i < 10; ++i, ++plane) {
+    for (int i = 0; i < 10; ++plane, ++i) {
         unsigned int bit = 1U << i;
         if (mask & bit) {
             CVector3 projected;
-            projected.x = __builtin_fabsf(Dot(axisX, plane->normal));
-            projected.y = __builtin_fabsf(Dot(axisY, plane->normal));
-            projected.z = __builtin_fabsf(Dot(axisZ, plane->normal));
-            float reach = Dot(projected, half);
+            float x = Dot(axisX, plane->normal);
+            float y = Dot(axisY, plane->normal);
+            float z = Dot(axisZ, plane->normal);
+            projected.x = __builtin_fabsf(x);
+            projected.y = __builtin_fabsf(y);
+            projected.z = __builtin_fabsf(z);
+            float reach = projected.x * half.x;
+            reach += projected.y * half.y;
+            reach += projected.z * half.z;
             float distance = Dot(plane->normal, center) - plane->distance;
             if (distance > reach)
                 return 1;
@@ -60,4 +67,3 @@ int CCompartment::IsVisible(CDrawContext &) const {
     unsigned int intersecting;
     return !Outside(primerTable->bounds->box, 0x3ff, &intersecting);
 }
-#endif

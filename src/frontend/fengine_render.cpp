@@ -3,7 +3,7 @@
 #include "FEngine.h"
 #include "ShellManager.h"
 void FEngine::Render() {
-    FEMatrix4 world, view;
+    FEMatrix4 view, world;
     world.Identify();
     game->GetViewTransformation(&view);
     for (FEPackage *package = (FEPackage *)packages.head; package; package = (FEPackage *)package->next) {

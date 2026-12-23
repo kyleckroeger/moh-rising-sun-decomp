@@ -12,7 +12,7 @@ from test_shortlist_partials import Run
 def native(name):
     directory = ppc.ROOT / "build/reconstruction/units" / name
     if name == "script_add_player_ammo":
-        directory = ppc.BASE / ("compare_" + name)
+        directory = ppc.built_unit(name)
     if not (directory / "compiled.elf").is_file():
         raise unittest.SkipTest("Run reconstruct.py and comparisons.py first")
     return directory

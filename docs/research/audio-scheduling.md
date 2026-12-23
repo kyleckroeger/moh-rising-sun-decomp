@@ -1,5 +1,8 @@
 # Sound scheduling, dialogue and vehicle audio
 
+> The [library follow-up](library-partials.md) has since matched most of the partial
+> functions below. The measurements here record the original batch.
+
 This follow-up to [the music and stream controls](sound-controls.md) covers
 **66 functions and 11,580 original code bytes** on GameCube GR8E69 Disc 1.
 It connects the stream and bank entry implementations to the schedule that owns

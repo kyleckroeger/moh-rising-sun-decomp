@@ -115,12 +115,12 @@ draws. Half the player's world velocity carries into the shell. A
 separate output vector for that contribution preserves the original
 temporary's lifetime.
 
-These additional GR8E69 routines use the comparison-only build.
+These additional GR8E69 routines also match.
 
-| Routine | Observed behavior | Remaining difference |
-| --- | --- | --- |
-| `CWeapon::Init` at `0x8014b498` | Caps reserve ammo before reloading, derives bullet class from the holder and projectile flag, loads optional script and character state resources and binds an observer at `+0x388`. | The compiler keeps the zero constant in a floating-point register across the reload, affecting stack layout and store scheduling. |
-| `CPlayerWeaponObject::UpdateMuzzleFlash` at `0x800c7f08` | Composes a randomized roll with the joint matrix, weapon scale and transform. Stores the result at `+0x300` and requests the configured particle or `muzzle_puff`. | Register allocation for the zero constant and the scale and local matrices. |
+| Routine | Observed behavior |
+| --- | --- |
+| `CWeapon::Init` at `0x8014b498` | Caps reserve ammo before reloading, derives bullet class from the holder and projectile flag, loads optional script and character state resources and binds an observer at `+0x388`. |
+| `CPlayerWeaponObject::UpdateMuzzleFlash` at `0x800c7f08` | Composes a randomized roll with the joint matrix, weapon scale and transform. Stores the result at `+0x300` and requests the configured particle or `muzzle_puff`. |
 
 The scoped weapon declarations retain the existing offsets. The initial
 weapon observer and player joint matrix array are views of storage used

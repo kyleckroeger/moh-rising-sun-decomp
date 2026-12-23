@@ -53,6 +53,7 @@ namespace Realmc {
 struct CardID {
     unsigned short slot;
     unsigned short type; // 1 selects the NGC sports BIOS file paths.
+    CardID() : slot(0), type(0) {}
 };
 // An icon is a count of images, 1536 or 2048 bytes each by the flag at +0x28.
 struct IconInfo {

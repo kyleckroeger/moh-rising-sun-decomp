@@ -52,6 +52,18 @@ Rising Sun reconstructions they helped prioritize.
 
 ## Applying the notes
 
+The [scene and collision follow-up](scene-partials.md) links 44 more functions,
+including constraint solving, collision tests and compartment drawing.
+
+The [game follow-up](game-partials.md) links 38 more player, AI, weapon, bullet,
+script and input functions.
+
+The [frontend follow-up](frontend-partials.md) links 96 more menu, FEng, HUD and
+save functions.
+
+The [library follow-up](library-partials.md) matches 77 former partials in the
+memory-card, sound and EA libraries and lists the source forms that closed them.
+
 The [explosion and grenade update follow-up](explosion-grenade-updates.md)
 records GR8E69 behavior and unresolved matching work for the explosion helpers
 and `CThrownBullet::CommitUpdate`, building on PR #47. It also identifies the

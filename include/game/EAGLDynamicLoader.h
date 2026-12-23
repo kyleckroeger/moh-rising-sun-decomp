@@ -52,7 +52,7 @@ class DynamicLoader {
         if (offset < mDataLen)
             return mpData + offset;
         if (mpReloc)
-            return mpReloc + offset - mDataLen;
+            return mpReloc + (offset - mDataLen);
         if (offset > mDataLen)
             return 0;
         return mpData + offset;

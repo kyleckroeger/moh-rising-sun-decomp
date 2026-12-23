@@ -1,5 +1,4 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/hud-drawing.md.
-#if defined(DECOMP_COMPARE)
 #include "HudDrawing.h"
 #include <string.h>
 
@@ -13,11 +12,12 @@ void CHeadsUpDisplay::DrawSprite(float x, float y, float width, float height,
     else
         memcpy(TempVerts, standardTopLeftVerts, sizeof(standardTopLeftVerts));
 
-    for (int i = 0; i < 4; ++i) {
-        TempVerts[i].color.r = color.r;
-        TempVerts[i].color.g = color.g;
-        TempVerts[i].color.b = color.b;
-        TempVerts[i].color.a = color.a;
+    _spritepolyvert *vertex = TempVerts;
+    for (int i = 0; i < 4; ++i, ++vertex) {
+        vertex->color.r = color.r;
+        vertex->color.g = color.g;
+        vertex->color.b = color.b;
+        vertex->color.a = color.a;
     }
 
     if (!centered) {
@@ -43,4 +43,3 @@ void CHeadsUpDisplay::DrawSprite(float x, float y, float width, float height,
     }
     sprite.DrawPoly(TempVerts, 4, (CSprite::EPolyPrimType)5);
 }
-#endif

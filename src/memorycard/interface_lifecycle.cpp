@@ -10,7 +10,5 @@ InterfaceImp::InterfaceImp(const ConfigSettings &config) {
     memset(mutex, 0, sizeof(mutex));
     MUTEX_create(mutex);
 }
-#ifdef DECOMP_COMPARE
 InterfaceImp::~InterfaceImp() { MUTEX_destroy(mutex); }
-#endif
 }

@@ -106,7 +106,7 @@ class MixerInitialization(unittest.TestCase):
                 self.assertEqual(fn(Run(), case), fn(Run(unit), case))
 
     def test_platform_setup(self):
-        self.paired(ppc.BASE / "compare_sound_snddrv_init", platform, [
+        self.paired(ppc.built_unit("sound_snddrv_init"), platform, [
             (-1, 2, 3, 7, 1, (0, 0), 0),
             (8, 6, 12, 4, 0, (1, 0), 1),
             (60, 4, 4, 4, 1, (0, 1), 0),

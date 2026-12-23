@@ -14,13 +14,11 @@ import test_explosion_grenade as ppc
 from test_shortlist_partials import Run
 
 ROOT = Path(__file__).resolve().parents[1]
-EXACT = {'shell_accept_pad', 'handler_mp_skin', 'handler_special_features_events',
-         'shell_start_mp', 'handler_coop_level_start', 'handler_coop_next'}
 OBJ, PKG, ENG, BUTTON, CORE, EXTRA, VT = [0x10020000, 0x10030000, 0x10040000, 0x10050000, 0x10060000, 0x100a0000, 0x100b0000]
 
 
 def native_directory(unit):
-    return ROOT / ('build/reconstruction/units' if unit in EXACT else 'build/comparisons') / (unit if unit in EXACT else 'compare_' + unit)
+    return ppc.built_unit(unit)
 
 
 def addr(name): return ppc.symbols[name]['address']
@@ -363,7 +361,7 @@ class ScreenTests(unittest.TestCase):
     def test_coop_join_screen(self):
         cases = [('screen', active, 0, 0, other) for active in range(4)
                  for other in ('MPJoin.fng', 'MPWaitingJoin.fng')]
-        self.cases('shell_coop_join_screen', cases, coop_packages)
+        self.cases('shell_control_masks', cases, coop_packages)
 
     def test_coop_unjoin(self):
         cases = itertools.product(['unjoin'], [-1, 0], [0, 1], [0, 1, 2],
@@ -376,10 +374,10 @@ class ScreenTests(unittest.TestCase):
 
     def test_join_records(self):
         cases=itertools.product(['reset','set'],[(-1,-1),(0,2),(2,2)],[(0,0),(1,0),(1,1)],[0,2,255],[0,3,255])
-        self.cases('shell_coop_join_records', cases, join_records)
+        self.cases('shell_control_masks', cases, join_records)
 
     def test_join_update(self):
-        self.cases('shell_coop_join_update', [('update',ports,(1,1),0,0) for ports in [(-1,-1),(0,-1),(-1,2),(0,2)]], join_records)
+        self.cases('shell_control_masks', [('update',ports,(1,1),0,0) for ports in [(-1,-1),(0,-1),(-1,2),(0,2)]], join_records)
 
     def test_accept(self):
         self.cases('shell_accept_pad',itertools.product([0,1],[0,3,127,128,255]),accept_pad)
@@ -392,7 +390,7 @@ class ScreenTests(unittest.TestCase):
 
     def test_split(self):
         self.cases('handler_coop_split', [1], coop_split)
-        self.cases('handler_coop_next', [0], coop_split)
+        self.cases('handler_coop_split', [0], coop_split)
 
     def test_level_start(self):
         self.cases('handler_coop_level_start',['Select Coop Level %02d'%i for i in range(13)],level_start)

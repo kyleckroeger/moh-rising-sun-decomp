@@ -1,5 +1,8 @@
 # Memory-card driver and localization support
 
+> The [library follow-up](library-partials.md) has since matched most of the partial
+> functions below. The measurements here record the original batch.
+
 This AI-assisted continuation of the [TRC task work](card-trc.md) reconstructs
 **21 functions / 4,088 original code bytes**: 15 exact functions (1,124 bytes)
 and six measured partials (2,964 bytes). These are supporting routines called by

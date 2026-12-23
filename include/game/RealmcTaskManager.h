@@ -33,8 +33,11 @@ struct TaskStack {
         if (count <= 15)
             tasks[count++] = task;
     }
-    Task *Pop() {
-        return count > 0 ? tasks[--count] : 0;
+    void Pop(Task *&task) {
+        if (count > 0)
+            task = tasks[--count];
+        else
+            task = 0;
     }
 };
 

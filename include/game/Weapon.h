@@ -97,6 +97,7 @@ class CWeapon : public CStaticObject {
     void Draw(CDrawContext &);
     float GetBulletSpeed() const;
     int GetWeaponSoundType() const;
+    int GetClass() const { return weaponClass; }
     void SetInfiniteAmo(bool);
     void Update(float, bool);
     void ConfigMuzzleFlash();

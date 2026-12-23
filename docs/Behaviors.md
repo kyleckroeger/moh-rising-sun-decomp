@@ -153,10 +153,9 @@ are at +8 and +128. Link traversal uses a flag and two trigger pointers at
 +164 through +172. The [network and volume notes](Paths.md#path-networks-and-volumes)
 describe their selection.
 
-`GetSearchNode` is a registered partial. A cache hit consumes the first
+`GetSearchNode` matches all 328 bytes. A cache hit consumes the first
 solution node and returns the new head. Fresh searches can leave a fallback
-head even when they return zero. The generated branches and return-value
-loads differ. `tests/test_area_path_search.py` checks both paths, heap
+head even when they return zero. `tests/test_area_path_search.py` checks both paths, heap
 updates, edge selection, success and fallback, linked networks and destination
 status codes on original and source-built PowerPC with stubbed callees.
 
@@ -237,25 +236,23 @@ nearest usable point must pass team, zone, path network and obstruction
 checks. The separate out-of-area pass has a budget of four iterations,
 or two in multiplayer. Wrapping the list iterator consumes one iteration.
 
-The nine comparisons below remain outside the linked build. Reproduce
+The six comparisons below remain outside the linked build.
+`CalculateOpenRatio`, `GetCapabilities` and `GetDirectionVector` now [match](research/game-partials.md). Reproduce
 these measurements with `python3 tools/comparisons.py` on GR8E69.
 
 | Function | Differing bytes | Remaining differences |
 | --- | ---: | --- |
-| `CalculateOpenRatio` | 16 | Vertex address registers and load order |
 | `SetJumpLinks` | 37 | Copies of the start and destination vectors |
 | `FindMatchingXYEdge` | 93 | Vertex loads and XY tolerance arithmetic |
 | `IsPointVisible` | 73 | Setup of the raised endpoints and return value |
 | `WalkToCoverPoint` | 121 | Approach and collision segment temporaries |
-| `GetCapabilities` | 3 | Branch layout for capability 10 |
-| `GetDirectionVector` | 65 | Matrix and front vector temporaries |
 | `GetPeekLocation` | 16 | Registers for the output and direction |
 | `ChooseCoverPointByType` | 403 | Direction arithmetic and selector branches |
 
 `tests/test_bot_paths.py` compares the original and rebuilt PowerPC routines
 with stubbed callees. It covers curve clipping, jump links, cover selection,
 teammate and threat filtering, the copied record, and list traversal across
-calls. All nine partials have isolated test cases, including edge pairing in
+calls. All nine routines have isolated test cases, including edge pairing in
 both directions, fallback area lookups, the three arrival events and all
 seven selectors. These checks do not establish in-game behavior.
 
@@ -304,7 +301,6 @@ field.
 | Partial routine | Differing bytes | Outstanding work |
 | --- | ---: | --- |
 | `CGraph::GetValue` | 69 | Pair indexing and interpolation loop |
-| `Respawn` | 404 | Matrix temporaries, failed spawn branch and path fields |
 | `IsObjectInBotFieldOfView` | 546 | Direction, height and obstruction checks |
 | `UpdateTargetting` | 206 | Timer branches and graph input calculation |
 
@@ -559,19 +555,18 @@ right, scaling diagonals by 0.707. Collision style 3 probes at heights
 return value of -1 as the next distance. The downward probe uses -0.8
 and a miss there returns zero.
 
-Three additional methods are guarded by `DECOMP_COMPARE`. They do not
+Two additional methods are guarded by `DECOMP_COMPARE`. They do not
 contribute to exact coverage. Run `python3 tools/comparisons.py` to
 reproduce the native comparisons.
 
 | Method | Address | Original bytes | Compiled bytes | Differing bytes | Objdiff |
 | --- | --- | ---: | ---: | ---: | ---: |
-| `CBotObject::CalcMove` | `0x80099438` | 1,688 | 1,680 | 123 | 98.77962% |
-| `CAIObject::ComputeStatusThreatValue` | `0x800dae20` | 156 | 156 | 27 | 96.410255% |
+| `CBotObject::CalcMove` | `0x80099438` | 1,688 | 1,688 | 33 | 98.92% |
 | `CAIObject::SearchNonAITargetsInFieldOfView` | `0x800db54c` | 420 | 420 | 33 | 93.95238% |
 
 `CalcMove` differs around the rate clamp and speed notification.
-`ComputeStatusThreatValue` reads status variables 2 and 6 and clamps
-the result to 0 through 15. Register choices differ. The target search
+`ComputeStatusThreatValue`, which reads status variables 2 and 6 and clamps
+the result to 0 through 15, now matches. The target search
 walks the registered map, falling back to a native object's position
 when a script scene node is unavailable. Initialization order and virtual
 call registers differ.
@@ -787,13 +782,12 @@ raises the point by that distance plus 0.01.
 
 ## Movement comparisons
 
-These three guarded sources remain outside the exact build.
+These two guarded sources remain outside the exact build.
 
 | Function | Target bytes | Native bytes | Differing bytes | Objdiff |
 | --- | ---: | ---: | ---: | ---: |
 | `CBotObject::RetreatForHealth` | 164 | 128 | 144 | 63.19512% |
 | `CAILaggedVector::Update` | 36 | 28 | 28 | 77.77778% |
-| `CFloodSearch::AddConnectedAreas` | 124 | 120 | 70 | 74.61290% |
 
 Retreat tests a health ratio below `0.65 * (1 - skills[1])` and the low
 12 random bits against the static chance of 32 at `0x802c2380`. The source
@@ -802,8 +796,8 @@ overwritten before branching. This assumes finite health and positive
 maximum health. The original also has zero and 0.5 constants absent here.
 
 The lagged vector copies xyz only. The observed 72-byte stack frame remains
-unexplained. Flood traversal rechecks link count and the overall limit,
-masking node indices to 14 bits. Index updates and branches differ.
+unexplained. `CFloodSearch::AddConnectedAreas` now matches. It rechecks
+the link count and the overall limit, masking node indices to 14 bits.
 [Gameplay fixtures](../tests/test_gameplay_geometry.py) exercise these
 paths and the cover height guard, sweeps and thresholds with stubbed calls.
 They do not establish in-game equivalence.

@@ -15,8 +15,6 @@
 
 #include "fdlibm.h"
 
-#if defined(DECOMP_COMPARE)
-
 #ifdef __STDC__
 	float tanf(float x)
 #else
@@ -57,5 +55,3 @@
 }
 
 #endif /* defined(_DOUBLE_IS_32BITS) */
-
-#endif /* DECOMP_COMPARE */
