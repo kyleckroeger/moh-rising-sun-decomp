@@ -1,5 +1,4 @@
-// AI-assisted partial reconstruction from GR8E69. See docs/SceneObjects.md.
-#if defined(DECOMP_COMPARE)
+// AI-assisted reconstruction from GR8E69. See docs/SceneObjects.md.
 #include "AnimFactoryDefinition.h"
 #include "GameSettings.h"
 
@@ -36,18 +35,16 @@ void CAnimObjectFactory::InitAnimObject(LevelFileContentsStruct_ *level, int ind
             int which = MathFunRandomI64(1, g_staticObjCount);
             int count = 1;
             LevelFileContentsStruct_ *entry = TLT_FindNextResourceByType((TLTResourceID)24, 0);
-            goto test;
-        skip:
-            count++;
-        next:
-            entry = TLT_FindNextResourceByType((TLTResourceID)24, entry);
-        test:
-            if (entry) {
+            while (entry) {
                 const char *name = (const char *)entry->data[1]->value;
-                if (!(name && !strcasecmp(name + (strlen(name) - 3), meshExt)))
-                    goto next;
-                if (count < which)
-                    goto skip;
+                if (name && !strcasecmp(name + (strlen(name) - 3), meshExt)) {
+                    if (count >= which)
+                        break;
+                    ++count;
+                }
+                entry = TLT_FindNextResourceByType((TLTResourceID)24, entry);
+            }
+            if (entry) {
                 StaticMesh *mesh = (StaticMesh *)TLT_LoadFromRepository((const char *)entry->data[1]->value, &size, &cached);
                 definitions[index].helmet = new ("source/object/AnimObjFactory.cpp:608") CStaticMesh(mesh, !cached);
                 loaded = true;
@@ -69,4 +66,3 @@ void CAnimObjectFactory::InitAnimObject(LevelFileContentsStruct_ *level, int ind
     else
         definitions[index].scale = 1.0f;
 }
-#endif

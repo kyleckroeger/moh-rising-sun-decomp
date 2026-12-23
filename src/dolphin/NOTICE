@@ -34,3 +34,8 @@ https://github.com/PrimeDecomp/prime
 commit 693fa74f9a9a7cdbb97f09a09d30853415e40927
 The reference project's unmodified CC0 notice is in LICENSE.PrimeDecomp.
 The GBA layouts are also supported by the target's preserved GBA DWARF data.
+
+The C implementation in src/sn/va_arg.c derives from
+extern/sdk/runtime/__va_arg.c at the same PrimeDecomp/prime revision.
+It uses the existing SDK header and the GR8E69 argument tag and alignment
+behavior. See docs/research/sn-runtime-layout.md for the changes.

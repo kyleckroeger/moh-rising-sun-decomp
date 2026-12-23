@@ -13,6 +13,11 @@ function boundaries and loaded bytes. No implementation from another game was
 copied. Original binaries, bulk exports and unsuccessful experiments remain
 under ignored directories.
 
+Both memory-card selection methods now match all 568 bytes, including
+the four-hash temporary array copy in `ShowSelections`. The linker uses
+the local event and guard symbols of `MemoryCardPopup.cpp` (record 2094).
+The table below records the initial comparison results.
+
 ## Scope and accounting
 
 This section records the original batch. The five `shell_render_contexts`

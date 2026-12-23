@@ -29,10 +29,13 @@ is a measured partial. At that checkpoint, the 9,849 nonoverlapping sized
 ranges split into 9,395 exact matches and 454 partials. The subsequent
 [skin matrix work](Progress.md#skin-matrix-assembly) accounts for two more
 regions without changing those counts. The [SN reconstruction](Progress.md#sn-runtime-assembly)
-verifies the full 872-byte startup prefix and 7,092 bytes in the
-12,096-byte runtime window. It credits 860 startup instruction bytes and
-keeps 12 bytes of embedded constants visible without code credit.
-The remaining runtime gaps total 5,004 bytes, including possible alignment.
+verifies the full 872-byte startup prefix and 12,012 bytes in the
+12,096-byte runtime window. It credits 860 startup and 11,980 runtime
+instruction bytes. The 12 bytes of startup constants and 32 bytes of
+vector tails remain visible without code credit. The runtime total
+includes 244 bytes of [compiled C](Progress.md#unsized-runtime-c-helper).
+The other 84 bytes comprise `__cvt_fp2unsigned` (72 bytes) and two
+possible alignment gaps (4 and 8 bytes).
 
 The [verified snapshot](../progress/GR8E69.snapshot.json) records the
 latest accepted units and remaining groups. Grey groups can shrink, split

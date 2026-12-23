@@ -46,6 +46,7 @@ symbol table.
 | `PlayBulletWhizBys` | 800c7b34 | 216 | Reads position and forward direction from the bullet. Co-op and multiplayer use the closest player. Other modes use player zero. |
 | `CScreen::SetCurrent` | 8005b96c | 188 | Reads unsigned width and signed height at offsets 12 and 16. Always updates the 640 × 448 scale factors. The return register holds the previous screen, including when unchanged. |
 | `CCompartment::LoadShared` | 800709e0 | 184 | Looks for resource types 5 and 4. Missing either stops the load. The final surface initialization receives both database pointers at `+0xac` and `+0xb0`. |
+| `MechanicCollisionChecker::Visit` | 800d8728 | 380 | Skips both supplied nodes and IDs −1, 16, 22 and 14. Vision checks also skip 15 and 17. A hit can shorten the nearest distance. Reusing one boolean for both skip checks and the fallback result gives the original return sequence. |
 
 ## Comparison-only functions
 
@@ -59,7 +60,6 @@ functions. They do not add linked source coverage.
 | `CQuaternion::SetFromMatrix` | 8007ce2c | 460 | 94.31% | Uses the positive trace or largest diagonal, the local `next` index table at `0x8029b124` and a final normalization. The alternate path uses different indexed addressing. |
 | `CStaticObject::AnimUpdate` | 800a63d8 | 452 | 98.94% | Advances the frame at `+0x24c`, wraps unbounded playback and sends the completion event once. The compiler keeps the frame interval in a different register. |
 | `CSoldierObject::UpdateAnimation` | 800bc948 | 444 | 79.83% | Promotes a pending expression, clamps two weights and advances blink and jaw state. Native code omits two comparisons with unused results after resetting the blink timer and schedules the blend loop differently. |
-| `MechanicCollisionChecker::Visit` | 800d8728 | 380 | 97.89% | Skips both supplied nodes and IDs −1, 16, 22 and 14. Vision checks also skip 15 and 17. A hit can shorten the nearest distance. The second skip test schedules its return value differently. |
 | `CAnimObject::Yaw` | 800a50d8 | 356 | 95.44% | Turns around Z while preserving translation. Heading wraps to ±π. The axis construction stores are reordered. |
 | `PopUpMessage constructor` | 80178294 | 348 | 69.70% | Co-op takes priority over multiplayer for display time. The 3.5-second literal at `0x802acf7c` precedes the aligned scaling constants. Conversion and store order differ. |
 | `PopUpMessage::Reset` | 80178418 | 344 | 73.22% | Resets both IDs to −1 and clears 48 text bytes. Both popup routines scale X from 320 and use 3 and 89 as the unscaled vertical bounds. Scalar conversion and field stores are scheduled differently. |

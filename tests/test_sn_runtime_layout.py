@@ -169,3 +169,43 @@ class SNRuntimeLayout(unittest.TestCase):
             self.assertEqual(incoming, dict(SNDVDRead_init=2, SNDVDReadAsync_next=2,
                                             SNDVDReadSync_next=5, SNDVDWrite_init=1,
                                             SNDVDWriteNoDMA_next=1))
+
+    def test_monitor_callback_and_command_tables(self):
+        handlers = ("SNInitComm", "SNInitInterrupts", "SNQueryData", "SNRead", "SNWrite", "SNOpen", "SNClose")
+        offsets = [0x554, 0x598, 0x5d8, 0x628, 0x6c4, 0xb94, 0x558, 0x554, 0x7b4, 0x554,
+                   0x554, 0x7fc, 0x89c, 0x554, 0xb64, 0x9c4, 0x9e0, 0x9f4, 0xa48, 0xb0c]
+        for image, labels in zip(self.images, self.labels):
+            start = labels["DBcallback"]["address"] - 0x88
+            self.assertEqual(start, labels["EnableMetroTRKInterrupts"]["address"] - 0x178)
+            self.assertEqual(executable(image, start - 4, 4), bytes(4))
+            data = image.sections[labels["SN_ISI"]["section"]]
+            anchor = labels["SN_ISI"]["address"] - data["address"]
+            raw = image.contents(data)
+            self.assertEqual(struct.unpack_from(">7I", raw, anchor + 0x50),
+                             tuple(labels[name]["address"] for name in handlers))
+            table = struct.unpack_from(">20I", raw, anchor + 0x88)
+            self.assertEqual([target - start for target in table], offsets)
+            self.assertEqual(table[5], labels["cmdGo"]["address"])
+            self.assertEqual(table[12] + 4, labels["cmdThreadList"]["address"])
+
+    def test_vector_copy_spans_and_saved_program_handler(self):
+        for image, labels in zip(self.images, self.labels):
+            start = labels["checkexternal"]["address"] - 0x398
+            self.assertEqual(start + 1712, labels["snIsSNTDEV"]["address"])
+            block = executable(image, start, 1712)
+            # The installer uses lwzu with a +4 update. Its two pointers
+            # begin one word before the respective vector templates.
+            for site, first, size in ((0x440, 0, 84), (0x46c, 84, 176)):
+                hi, lo = struct.unpack_from(">II", block, site)
+                self.assertEqual(((hi & 0xffff) << 16 | (lo & 0xffff)) + 4, start + first)
+                end = first + size
+                self.assertEqual(struct.unpack_from(">I", block, end - 20)[0], 0x4c000064)  # rfi
+                self.assertEqual(block[end - 16:end], bytes(16))
+            self.assertEqual(struct.unpack_from(">I", block, 0x44c)[0] & 0xffff, 84)
+            self.assertEqual(struct.unpack_from(">I", block, 0x47c)[0] & 0xffff, 176)
+            saved = labels["NOA_ProgramExc"]
+            self.assertEqual((saved["type"], saved["size"], saved["binding"]), (0, 0, 0))
+            self.assertEqual(image.sections[saved["section"]]["name"], ".bss")
+            self.assertEqual(saved["address"], labels["g_hHandle"]["address"] - 0x158)
+            word = struct.unpack_from(">I", block, 0xb0)[0]
+            self.assertEqual(branch(word, start + 0xb0)["target"], saved["address"])

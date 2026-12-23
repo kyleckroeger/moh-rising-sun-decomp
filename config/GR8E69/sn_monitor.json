@@ -1,0 +1,124 @@
+{
+  "id": "sn_monitor",
+  "source": "src/sn/monitor.s",
+  "category": "restored_library",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [],
+  "include_dirs": [],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801ad070",
+      "size": 2964
+    }
+  ],
+  "externals": {
+    "SN_ISI": "0x802cc088",
+    "g_nRWasyncPhase": "0x802cc330",
+    "PCrwAsyncNextPh": "0x801b05c4",
+    "g_hHandle": "0x803fee80",
+    "__RAS_OSDisableInterrupts_begin": "0x80257798",
+    "__RAS_OSDisableInterrupts_end": "0x802577a4",
+    "OSReport": "0x80255298",
+    "SNInitEXI2TCHandler": "0x801b0774",
+    "SNDVDEmuInitDSIHandler": "0x801b0cdc",
+    "WriteUARTN": "0x8023f68c",
+    "InitializeUART": "0x8023f61c",
+    "SNDVDEmuInit": "0x801b0cbc",
+    "SN_DSI": "0x802cc08c",
+    "SN_ALIGNMENT": "0x802cc090",
+    "checkexternal": "0x801ae78c",
+    "PPCHalt": "0x80231658",
+    "snInitFileserver": "0x801af2e0",
+    "DCFlushRange": "0x802545d4",
+    "PCinit": "0x801af3d0",
+    "ICInvalidateRange": "0x8025468c",
+    "proviewtty": "0x801addb8",
+    "bConnected": "0x802cc09c",
+    "cmdGo": "0x801adc04",
+    "DCInvalidateRange": "0x802545a8",
+    "SNDVDEmuControl": "0x801b0d58"
+  },
+  "assembly_entry": {
+    "name": "DBcallback",
+    "address": "0x801ad0f8",
+    "size": 0,
+    "type": 0,
+    "binding": 0
+  },
+  "assembly_labels": [
+    {
+      "name": "EnableMetroTRKInterrupts",
+      "address": "0x801ad1e8",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    },
+    {
+      "name": "SNDebugInit",
+      "address": "0x801ad24c",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    },
+    {
+      "name": "SNDebugBoot",
+      "address": "0x801ad49c",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    },
+    {
+      "name": "cmdNop",
+      "address": "0x801ad5c4",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    },
+    {
+      "name": "cmdRecvMem",
+      "address": "0x801ad698",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    },
+    {
+      "name": "cmdSendMem",
+      "address": "0x801ad734",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    },
+    {
+      "name": "cmdThreadList",
+      "address": "0x801ad910",
+      "size": 0,
+      "type": 0,
+      "binding": 0
+    },
+    {
+      "name": "cmdReset",
+      "address": "0x801ada34",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    },
+    {
+      "name": "tunerprotocol",
+      "address": "0x801ada84",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    }
+  ],
+  "local_externals": [
+    "g_hHandle"
+  ],
+  "local_external_files": {
+    "g_hHandle": "FSasync.c"
+  },
+  "functions": [],
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

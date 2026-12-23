@@ -554,15 +554,12 @@ right, scaling diagonals by 0.707. Collision style 3 probes at heights
 return value of -1 as the next distance. The downward probe uses -0.8
 and a miss there returns zero.
 
-Two additional methods are guarded by `DECOMP_COMPARE`. They do not
-contribute to exact coverage. Run `python3 tools/comparisons.py` to
-reproduce the native comparisons.
+`CBotObject::CalcMove` at `0x80099438` now matches all 1,688 bytes.
+The yaw wrapper uses a local positive π bound. The speed test checks
+both sides of the 0.1 threshold before deciding whether to send event
+132. Preserving the separate comparisons also preserves the branch
+taken for an unordered floating-point result.
 
-| Method | Address | Original bytes | Compiled bytes | Differing bytes | Objdiff |
-| --- | --- | ---: | ---: | ---: | ---: |
-| `CBotObject::CalcMove` | `0x80099438` | 1,688 | 1,688 | 33 | 98.92% |
-
-`CalcMove` differs around the rate clamp and speed notification.
 `SearchNonAITargetsInFieldOfView` at `0x800db54c` now matches all 420 bytes.
 `ComputeStatusThreatValue`, which reads status variables 2 and 6 and clamps
 the result to 0 through 15, now matches. The target search

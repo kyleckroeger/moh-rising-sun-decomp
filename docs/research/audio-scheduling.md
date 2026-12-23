@@ -15,6 +15,9 @@ them, then follows the callbacks into scripted dialogue and vehicle audio.
 
 The table records this batch's original scope. The [audio follow-up](audio-exact.md)
 later matched all 168 bytes of `LoadLevelBus` and retired its comparison.
+`SearchForAlias` now matches all 140 bytes. Its signed 16-bit midpoint
+starts at zero. Comparing the table CRC to the requested CRC in that
+order reproduces the original binary search.
 
 ## Evidence and scope
 

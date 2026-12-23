@@ -32,10 +32,13 @@ class SNManifests(unittest.TestCase):
             if unit["id"] == "sn_startup":
                 self.assertEqual([(s["address"], s["size"]) for s in source_ranges(unit)],
                                  [("0x80035300", 552), ("0x80035534", 308)])
+            elif unit["id"] == "sn_vectors":
+                self.assertEqual([(s["address"], s["size"]) for s in source_ranges(unit)],
+                                 [("0x801ae3f4", 68), ("0x801ae448", 160), ("0x801ae4f8", 1452)])
             else:
                 self.assertEqual(source_ranges(unit), unit["sections"])
         self.assertEqual(sum(s["size"] for s in assembly_ranges(UNITS)),
-                         sum(u["sections"][0]["size"] for u in UNITS) - 12)
+                         sum(u["sections"][0]["size"] for u in UNITS) - 44)
         with self.assertRaises(ValueError):
             assembly_ranges(UNITS + UNITS)
 
@@ -94,6 +97,8 @@ class NativeSNAssembly(unittest.TestCase):
             offsets = [0, section["size"] - 1]
             if unit["id"] == "sn_startup":
                 offsets.extend((0x228, 0x22c, 0x230))
+            elif unit["id"] == "sn_vectors":
+                offsets.extend((0x44, 0x53, 0xf4, 0x103))
             for offset in offsets:
                 damaged = bytearray(linked.data)
                 damaged[section["offset"] + offset] ^= 1
@@ -113,7 +118,10 @@ class NativeSNAssembly(unittest.TestCase):
                     shutil.copyfile(BUILD / unit["id"] / "compiled.o", work / "compiled.o")
                     section = unit["sections"][0]
                     name = section["name"]
-                    address = labels[unit["assembly_entry"]["name"]]["address"]
+                    entry = unit["assembly_entry"]
+                    # The monitor and vectors have instructions before the first named label.
+                    prefix = int(entry["address"], 16) - int(section["address"], 16)
+                    address = labels[entry["name"]]["address"] - prefix
                     if unit["id"] == "sn_startup":
                         self.assertEqual(image.entry, address)
                     script = f"SECTIONS {{ {name} {address:#x} : {{ *({name}) }}\n"

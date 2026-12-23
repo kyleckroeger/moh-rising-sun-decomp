@@ -1,16 +1,20 @@
 {
-  "id": "compare_scene_AnimFactoryInit",
+  "id": "scene_AnimFactoryInit",
   "source": "src/scene/AnimFactoryInit.cpp",
   "category": "reconstructed_game",
-  "profile_from": "scene_AnimFactorySetup.json",
-  "evidence": "docs/SceneObjects.md#object-factory-allocation",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
-  "comparison_functions": [
-    "InitAnimObject__18CAnimObjectFactoryP24LevelFileContentsStruct_i"
-  ],
-  "context_units": [
-    "scene_AnimFactorySetup"
-  ],
   "sections": [
     {
       "name": ".text",
@@ -26,7 +30,8 @@
       "name": ".rodata.mesh",
       "address": "0x802a0dcc",
       "size": 4,
-      "target_name": ".rodata"
+      "target_name": ".rodata",
+      "shared_from": "scene_AnimFactorySetup"
     }
   ],
   "functions": [

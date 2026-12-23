@@ -1,7 +1,8 @@
 """Verify reviewed native assembly without inventing sized function symbols."""
 import struct
 
-from sn_assembly import PC_STUBS, SN_UNITS, STARTUP, STARTUP_END, ZERO_START, ZERO_END
+from runtime_c import runtime_section
+from sn_assembly import PC_STUBS, SN_UNITS, STARTUP, STARTUP_END, VECTOR_ZEROS, ZERO_START, ZERO_END
 
 OUTER = "SkinGeneratePosAndNormalMatrices"
 INNER = "SkinGenerateMatrices"
@@ -35,11 +36,18 @@ def assembly_section(unit):
 
 def source_ranges(unit):
     """Return exclusive code owners. A section never becomes a function."""
-    section = assembly_section(unit)
-    if unit.get("id") == "sn_startup":
-        return [dict(section, size=ZERO_START - STARTUP),
-                dict(section, address=hex(ZERO_END), size=STARTUP_END - ZERO_END)]
-    return [section] if section else unit["functions"]
+    section = assembly_section(unit) or runtime_section(unit)
+    if not section:
+        return unit["functions"]
+    embedded = {"sn_startup": ((ZERO_START, ZERO_END),), "sn_vectors": VECTOR_ZEROS}
+    cursor = int(section["address"], 16)
+    stop = cursor + section["size"]
+    ranges = []
+    for start, end in embedded.get(unit["id"], ()):
+        ranges.append(dict(section, address=hex(cursor), size=start - cursor))
+        cursor = end
+    ranges.append(dict(section, address=hex(cursor), size=stop - cursor))
+    return ranges
 
 
 def assembly_ranges(units):
@@ -72,7 +80,7 @@ def check_entry(unit, symbols, text, address):
 def check_original(unit, symbols, sections):
     section = assembly_section(unit)
     [text] = [s for s in sections if s["name"] == section["name"]]
-    address = int(unit["assembly_entry"]["address"], 16)
+    address = int(section["address"], 16)
     check_entry(unit, symbols, text, address)
     functions = [s for s in symbols if s["section"] == text["index"] and s["type"] == 2 and s["size"]]
     if unit["id"] == "sn_startup":

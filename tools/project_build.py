@@ -12,6 +12,7 @@ from formats import Elf32, verify_load_image
 from libgcc_gpr import shared_gpr_entries
 from native_assembly import (assembly_ranges, assembly_section, check_native,
                            check_original, source_ranges)
+from runtime_c import check_runtime_original, runtime_ranges, runtime_section
 from tool_runner import run, sha256
 from setup import ROOT, setup
 from setup_compiler import setup_compiler
@@ -31,6 +32,15 @@ def function_records(elf):
 def manifest_functions(unit):
     return sorted((f["name"], int(f["address"], 16), f["size"], f["binding"])
                   for f in unit["functions"])
+
+
+def compiled_functions(unit):
+    """A compiler can emit a sized function for a reviewed unsized original label."""
+    section = runtime_section(unit)
+    if section:
+        entry = unit["runtime_entry"]
+        return [(entry["name"], int(entry["address"], 16), section["size"], entry["binding"])]
+    return manifest_functions(unit)
 
 
 def comparator_names(unit, names):
@@ -234,10 +244,11 @@ def validate_units(original, units):
         local_externals = set(unit.get("local_externals", []))
         # The SN runtime references a neighboring file's local anchor. The
         # reviewed assembly manifest pins its scope and the relocation addend.
-        if "local_external_files" in unit and unit["id"] not in ("sn_exi", "sn_context"):
+        cross_file = "local_external_files" in unit
+        if cross_file and (not assembly_section(unit) or set(unit["local_external_files"]) != local_externals):
             raise ValueError("Unreviewed cross-file assembly anchor")
         if (not local_externals <= set(unit["externals"])
-                or (local_externals and not unit.get("original_file") and unit["id"] not in ("sn_exi", "sn_context"))):
+                or (local_externals and not unit.get("original_file") and not cross_file)):
             raise ValueError("Private external dependency scope is missing")
         if len({s["name"] for s in unit["sections"]}) != len(unit["sections"]):
             raise ValueError("Duplicate source section")
@@ -249,8 +260,10 @@ def validate_units(original, units):
         assembly = assembly_section(unit)
         if assembly:
             check_original(unit, symbols, original.sections)
+        if runtime_section(unit):
+            check_runtime_original(unit, symbols, original.sections)
         cursor = start
-        for _, address, size, _ in sorted(functions, key=lambda f: f[1]):
+        for _, address, size, _ in sorted(compiled_functions(unit), key=lambda f: f[1]):
             if address != cursor or size <= 0:
                 raise ValueError("Code coverage has gaps or overlaps")
             cursor += size
@@ -303,7 +316,13 @@ def validate_object(obj, unit):
         raise ValueError("Expected a relocatable compiler object")
     symbols = list(obj.symbols())
     functions = [s for s in symbols if s["type"] == 2 and s["section"]]
-    expected = {f["name"] for f in unit["functions"]} | set(unit["discarded_functions"])
+    expected = {f[0] for f in compiled_functions(unit)} | set(unit["discarded_functions"])
+    runtime = runtime_section(unit)
+    if runtime and (function_records(obj) != [(unit["runtime_entry"]["name"], 0, runtime["size"], 1)]
+                    or any(s["type"] in (4, 9) and s["size"] and
+                           (s["info"] >= len(obj.sections) or obj.sections[s["info"]]["flags"] & 2)
+                           for s in obj.sections)):
+        raise ValueError("Unexpected runtime C object")
     entries = shared_gpr_entries(unit)
     if entries:
         records = sorted(manifest_functions(unit) + entries)
@@ -412,7 +431,7 @@ def inspect_unit(original, linked, unit):
     records = function_records(linked)
     names = comparator_names(unit, [record[0] for record in records])
     actual = sorted((name, *rec[1:]) for name, rec in zip(names, records))
-    if actual != sorted(manifest_functions(unit) + shared_gpr_entries(unit)):
+    if actual != sorted(compiled_functions(unit) + shared_gpr_entries(unit)):
         raise ValueError("Linked source functions differ from original")
     if any(s["type"] in (4, 9) and s["size"] for s in linked.sections):
         raise ValueError("Linked source still has relocations")
@@ -549,6 +568,7 @@ def progress(original, units, project):
     return dict(matching_code_bytes=matched, total_executable_code_bytes=total,
                 percent=100 * matched / total, categories=categories,
                 unsized_assembly_bytes=assembly_bytes,
+                unsized_c_bytes=sum(s["size"] for s in runtime_ranges(units)),
                 matching_functions=sum(len(u["functions"]) for u in units))
 
 

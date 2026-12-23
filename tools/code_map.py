@@ -7,7 +7,8 @@ Other functions keep unknown file ownership. This is not a linker split config.
 from collections import Counter
 
 from native_assembly import assembly_ranges
-from sn_assembly import STARTUP, STARTUP_END, ZERO_START, ZERO_END
+from runtime_c import runtime_ranges
+from sn_assembly import STARTUP, STARTUP_END, VECTORS, VECTOR_ZEROS, ZERO_START, ZERO_END
 
 
 def executable_sections(elf):
@@ -36,7 +37,7 @@ def cluster_functions(functions):
 
 def build_code_map(elf, accepted, manifests=()):
     # Only reviewed instruction ranges from complete native sections can own a gap.
-    pending = {bounds(s) for s in assembly_ranges(manifests)}
+    pending = {bounds(s) for s in assembly_ranges(manifests) + runtime_ranges(manifests)}
     if not pending.issubset(accepted):
         raise ValueError("Unverified assembly range")
     sections = {s["index"]: s for s in elf.sections if s["flags"] & 6 == 6 and s["size"]}
@@ -168,6 +169,7 @@ def build_code_map(elf, accepted, manifests=()):
         runtime = (0x801ad06c, 0x801ad06c + 12096)
         if runtime in gaps:
             gaps.remove(runtime)
+            vectors = (VECTORS, VECTOR_ZEROS[0][0]) in pending
             cursor, stop = runtime
             for start, end in sorted(pending):
                 if cursor <= start < end <= stop:
@@ -177,6 +179,13 @@ def build_code_map(elf, accepted, manifests=()):
                     cursor = end
             if cursor < stop:
                 gaps.append((cursor, stop))
+            if vectors:
+                for gap in VECTOR_ZEROS:
+                    gaps.remove(gap)
+                groups.append({"name": "Embedded zeros/.text",
+                               "ranges": [{"kind": "unidentified", "name": f"Vector tail @ {a:08x}",
+                                           "address": hex(a), "size": b - a, "evidence": "copied-vector-tail"}
+                                          for a, b in VECTOR_ZEROS]})
             gaps.sort()
         covered = pending.intersection(gaps)
         gaps = [gap for gap in gaps if gap not in covered]
@@ -187,7 +196,7 @@ def build_code_map(elf, accepted, manifests=()):
                                        "address": hex(a), "size": b - a, "evidence": "no-sized-function-symbol"}
                                       for a, b in gaps]})
     if pending:
-        raise ValueError("Assembly section does not fill a gap")
+        raise ValueError("Unsized section does not fill a gap")
     result = {"schema_version": 1, "sections": executable_sections(elf), "units": groups}
     validate_code_map(result, accepted, result["sections"])
     return result

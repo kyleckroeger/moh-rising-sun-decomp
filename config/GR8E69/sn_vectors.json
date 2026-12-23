@@ -1,0 +1,66 @@
+{
+  "id": "sn_vectors",
+  "source": "src/sn/vectors.s",
+  "category": "restored_library",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [],
+  "include_dirs": [],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801ae3f4",
+      "size": 1712
+    }
+  ],
+  "externals": {
+    "SN_FPE": "0x802cc098",
+    "g_hHandle": "0x803fee80",
+    "cmdGo": "0x801adc04",
+    "_SDA2_BASE_": "0x80469220",
+    "_SDA_BASE_": "0x80459220",
+    "CompleteAsync": "0x801b0570",
+    "SN_ISI": "0x802cc088",
+    "OSReport": "0x80255298",
+    "proviewtty": "0x801addb8",
+    "snFileserver": "0x801af0e0",
+    "snIsSNTDEV": "0x801aeaa4",
+    "SNDebugBoot": "0x801ad49c",
+    "PPCHalt": "0x80231658",
+    "DCFlushRange": "0x802545d4",
+    "ICInvalidateRange": "0x8025468c",
+    "EnableMetroTRKInterrupts": "0x801ad1e8"
+  },
+  "assembly_entry": {
+    "name": "checkexternal",
+    "address": "0x801ae78c",
+    "size": 0,
+    "type": 0,
+    "binding": 1
+  },
+  "assembly_labels": [
+    {
+      "name": "ISIentry",
+      "address": "0x801ae960",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    },
+    {
+      "name": "DSIentry",
+      "address": "0x801ae978",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    }
+  ],
+  "local_externals": [
+    "g_hHandle"
+  ],
+  "local_external_files": {
+    "g_hHandle": "FSasync.c"
+  },
+  "functions": [],
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}
