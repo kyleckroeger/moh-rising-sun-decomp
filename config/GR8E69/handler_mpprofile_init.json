@@ -19,12 +19,18 @@
     {
       "name": ".text",
       "address": "0x8018a234",
-      "size": 796
+      "size": 3680
     },
     {
       "name": ".rodata",
       "address": "0x802b14f4",
-      "size": 112
+      "size": 428
+    },
+    {
+      "name": ".bss",
+      "address": "0x803e837c",
+      "size": 140,
+      "type": 8
     }
   ],
   "functions": [
@@ -63,6 +69,12 @@
       "address": "0x8018a524",
       "size": 44,
       "binding": 0
+    },
+    {
+      "name": "HandleEvent__16HandlerMPProfileUiP8FEObjectUl",
+      "address": "0x8018a550",
+      "size": 2884,
+      "binding": 1
     }
   ],
   "externals": {
@@ -81,20 +93,36 @@
     "Update__Q211CMemoryCard6Deviceb": "0x801a6e7c",
     "ChangeOfState__Q211CMemoryCard6Device": "0x801a6e68",
     "QueueMessage__14PackageHandlerUi": "0x80189044",
+    "GetDevice__C11CMemoryCardUi": "0x801a3ce0",
+    "ScanVisibly__11CMemoryCardRQ211CMemoryCard8ScanTaski": "0x801a374c",
+    "GetDeviceCount__C11CMemoryCard": "0x801a3cc0",
+    "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8",
+    "PlayShellSound__12ShellManager15EShellSoundType": "0x80181a44",
+    "GetProfile__13CGameSettingsUi": "0x801719cc",
+    "CopyNameIntoSettings__13CGameSettingsPCci": "0x8016f560",
+    "printf": "0x8026374c",
+    "GetCurrentLanguage__14PackageHandler": "0x80188c8c",
+    "GetString__C11FELocalizerPCcUl": "0x8004afd0",
+    "SetGroupString__14PackageHandlerUiUiP12FEWideString": "0x80188dc0",
+    "SetGroupString__14PackageHandlerUiUiPCc": "0x80188e48",
+    "EnableButton__14PackageHandlerP9FEPackagePCc": "0x8018780c",
+    "__12FEWideString": "0x800568ec",
+    "atexit": "0x80264e58",
+    "__as__12FEWideStringPCs": "0x80056a60",
+    "DisableButton__14PackageHandlerP9FEPackagePCc": "0x8018786c",
+    "SetCurrentButton__9FEPackageP7FEngineP8FEObjectb": "0x80051c44",
     "_._12FEWideString": "0x800569bc",
+    "g_GameSettings": "0x802f80c8",
+    "g_hMemoryCard": "0x802f9884",
     "g_bAutoJumpToKeyboard": "0x802c5a24",
-    "uDEVICE_CHANGED.3399": "0x803e837c",
-    "_.tmp_0.3400": "0x803e8380",
-    "deviceName.3437": "0x803e83fc"
+    "_16HandlerMPProfile.m_lastProfile": "0x802c5a20",
+    "_16HandlerMPProfile.m_profiles": "0x80449e14"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "handlerMPProfile.cpp",
   "original_file_index": 1665,
   "local_externals": [
-    "g_bAutoJumpToKeyboard",
-    "uDEVICE_CHANGED.3399",
-    "_.tmp_0.3400",
-    "deviceName.3437"
+    "g_bAutoJumpToKeyboard"
   ]
 }

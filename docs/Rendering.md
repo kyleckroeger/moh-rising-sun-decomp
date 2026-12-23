@@ -83,7 +83,7 @@ variant's rendering path is complete. Four Falloff_Texture1/Texture2 `CompBlock0
 Their behavior matches the corresponding block 3 routines, verified independently
 at each original address. Eight further [directional mesh blocks](#directional-mesh-lighting)
 add 27,264 exact bytes. Eight [CPT point-light blocks](#cpt-point-lights)
-remain registered comparisons.
+add 23,636 exact bytes.
 
 Twenty outer mesh/CPT `Render` fragments add another 20,280 bytes. Each retained local function is
 scoped to its original file record and binding. Each generated constant pool is
@@ -240,22 +240,24 @@ for GPU calls. They do not render frames.
 
 ## CPT point lights
 
-Eight block-4 partials share the established block-3 material source under
-`DECOMP_COMPARE`. The shared [point-light helper](../include/game/EAGLPointLighting.h)
-is an AI-assisted reconstruction from GR8E69. Each material has its own comparison
-manifest, original file symbol scope and constant pool. The eight functions span
-23,636 target bytes and receive zero exact or linked credit.
+Each of the eight source files now compiles its two contiguous material
+blocks together. Block 3 selects a channel layout for unlit geometry. Block 4
+adds the normal matrix and point lights. Both use the same
+[draw helper](../include/game/EAGLCptDraw.h) for display lists, batch reuse
+and immediate FIFO submissions. The file record and binding of each local
+entry are checked separately. The complete generated constant pool is
+verified once for the pair.
 
-| CPT material | Original entry | Index-list slot | Bytes | Objdiff |
-| --- | --- | ---: | ---: | ---: |
-| Color | `0x801b5f04` | 8 | 2,388 | 94.294810% |
-| Texture1 | `0x801b73c0` | 12 | 2,612 | 93.924965% |
-| Texture1Lightmap | `0x801b8c28` | 14 | 3,084 | 94.954605% |
-| Texture1Envmap | `0x801ba778` | 13 | 3,200 | 96.032500% |
-| Texture2 | `0x801bc22c` | 14 | 3,084 | 94.954605% |
-| Texture2Lightmap | `0x801bdff0` | 16 | 3,840 | 95.891670% |
-| Texture2Envmap | `0x801bfd30` | 14 | 2,816 | 94.281250% |
-| Falloff_Texture1Envmap | `0x801c4c5c` | 12 | 2,612 | 93.924965% |
+| CPT material | Block 4 entry | Index-list slot | Bytes |
+|---|---|---:|---:|
+| Color | `0x801b5f04` | 8 | 2,388 |
+| Texture1 | `0x801b73c0` | 12 | 2,612 |
+| Texture1Lightmap | `0x801b8c28` | 14 | 3,084 |
+| Texture1Envmap | `0x801ba778` | 13 | 3,200 |
+| Texture2 | `0x801bc22c` | 14 | 3,084 |
+| Texture2Lightmap | `0x801bdff0` | 16 | 3,840 |
+| Texture2Envmap | `0x801bfd30` | 14 | 2,816 |
+| Falloff_Texture1Envmap | `0x801c4c5c` | 12 | 2,612 |
 
 Parameter 3 supplies 32-byte light records. Three floats at the start supply
 the color channels, the float at `+12` supplies the radius factor and three
@@ -267,46 +269,47 @@ Spot setup uses 360 degrees and flat falloff. Steep distance attenuation
 uses half the recorded radius and 0.25. Record names and helper boundaries
 are inferred. No bounds checks on other indices are implied.
 
-All eight original loops issue three single-element `psq_st` conversions with
-GQR2. The shared ProDG 3.8.1 profiles for these material units now enable
-`-mfast-cast` in both builds. All eight previously accepted block-3 functions
-and their complete data still match. The new functions reproduce the complete
-constant pools and direct-call sequences. The compiler uses a temporary and
-reloads the converted bytes while the original stores directly into the color.
-Register allocation, scheduling and some frame sizes also differ. No original
-flag set or SDK helper implementation has been identified conclusively.
+### Quantized color conversion
 
-A separate ProDG 3.9.3 experiment enabled `-mps-float` on both blocks and
-used `__builtin_psq_st(&colour.r, point.rgb[0], 1, 2)` and the corresponding
-green and blue calls. The intrinsic produces direct GQR2 stores, including
-stack-relative destinations where the original uses three separate address
-registers. The point-light functions were still 8 to 20 bytes short.
-Color block 3 stayed exact. The other seven block-3 functions reserved
-eight additional stack bytes. On Texture1, `-mps-nodf` restored the frame size
-but changed the floating-register saves and restores to paired operations.
-A follow-up kept the color object and distinct red, green and blue pointers
-outside the light loop, along with a pointer to the light object. With the
-same 3.9.3 intrinsic each of the eight loops then produced all three direct
-zero-displacement stores through separate registers. The bodies were still
-four or eight bytes short. Again only Color block 3 remained exact. The
-3.8.1 casts with hoisted pointers still used a temporary.
+All eight original loops issue three single-element `psq_st` stores through
+separate address registers directly to the red, green and blue channels.
+[Device initialization](research/device-and-queue.md#device-initialization)
+sets GQR2 to `0x00040004`, selecting unsigned bytes with zero scale. The
+[point-light helper](../include/game/EAGLPointLighting.h) exposes this
+saturating hardware operation as `StoreColorChannel`. A C++ conversion to
+`unsigned char` cannot express saturation for out-of-range values.
 
-A small independent 3.9.3 test kept one or three floats live across calls
-to an external function. Enabling `-mps-float` increased its stack frames
-from 16 and 32 bytes to 24 and 56 respectively, shifting the double saves
-by eight bytes per saved register. With `-mps-nodf`, both frames returned to
-their initial sizes but used paired saves. In Color block 4 the original
-has three saved floating registers and only twelve bytes between the end
-of the color and the integer saves. Finding a compatible save layout remains
-an independent constraint even with direct conversions. The verified
-material profiles remain unchanged.
+The helper is an AI-assisted reconstruction from GR8E69. Its single
+instruction uses compiler-selected floating-point and address operands
+and declares a memory side effect. C++ computes the channel addresses,
+selects the light and supplies all arithmetic and control flow. The
+[SDK matrix upload](research/particle-drawing.md#sdk-upload) likewise
+inlines a hardware store. The
+[PrimeDecomp SDK header](https://github.com/PrimeDecomp/prime/blob/693fa74f9a9a7cdbb97f09a09d30853415e40927/extern/sdk/include/dolphin/os/OSFastCast.h)
+independently identifies GQR2 as the unsigned-byte fast-cast register.
+The helper name and original SDK interface are unknown.
 
-[`test_point_lighting.py`](../tests/test_point_lighting.py) compares the
-original and compiled functions in 32 isolated PowerPC cases. It exercises
-empty, terminated, repeated and full lists on the display-list path. External
-calls are stubbed, including an identity point transform. The fixture models
-the unsigned-byte conversion at scale zero for finite inputs. It does not
-establish actual GQR state, out-of-range behavior or in-game rendering.
+ProDG 3.8.1's `-mfast-cast` used a temporary and then copied each byte.
+ProDG 3.9.3's `__builtin_psq_st` with `-mps-float` allowed direct stores,
+but enlarged seven of the eight block 3 stack frames. The shared 3.8.1
+profile now uses `-O2 -G0 -fno-exceptions -fno-implicit-templates
+-fno-rerun-loop-opt` for both blocks and the corresponding render and
+registration fragments in all eight files.
+
+Removing only `-fno-rerun-loop-opt` moved constant address calculations out
+of the light loop. Color block 4 stayed the same length with 180 differing
+bytes. The other seven block 4 functions each grew by eight bytes. All
+block 3 and render fragments stayed exact either way. With the flag all
+40 functions across the 16 units reproduce 52,152 code bytes. This
+establishes a working profile. The original flags remain unknown.
+
+[The point-light tests](../tests/test_point_lighting.py) verify complete
+native objects, both blocks and their constants. They compare original
+and linked code in 40 isolated PowerPC cases covering empty, terminated,
+repeated and full lists plus fractional and out-of-range colors. The
+fixture models the GQR2 store for finite inputs, uses an identity transform
+and stubs the graphics calls. It does not test hardware, nonfinite inputs
+or in-game rendering.
 
 ## Render dispatch and state caching
 

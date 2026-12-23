@@ -1,11 +1,20 @@
 // AI-assisted adaptation of CC0 Frontline research, verified against GR8E69.
 // See docs/research/frontline-gameplay.md.
-#ifdef DECOMP_COMPARE
 #include "AIDoodad.h"
 #include "SceneObjects.h"
 #include "TriggerObject.h"
 #include "ScriptRuntime.h"
 #include "Weapon.h"
+
+// Team, ID and HitPoints also appear in the player filter fragment.
+// The first reaction scale precedes the double-aligned conversion constants.
+static const struct { char name[16]; } reaction __attribute__((section(".rodata.fields"))) = {"ReactionDelay"};
+static const struct { char name[16]; } tracking __attribute__((section(".rodata.fields"))) = {"TrackingDelay"};
+static const struct { char name[12]; } accuracy __attribute__((section(".rodata.fields"))) = {"Accuracy"};
+static const struct { char name[8]; } fieldTeam __attribute__((section(".rodata.field_team"))) = {"Team"};
+static const struct { char name[4]; } fieldID __attribute__((section(".rodata.field_id"))) = {"ID"};
+static const struct { char name[12]; } fieldHitPoints __attribute__((section(".rodata.field_hitpoints"))) = {"HitPoints"};
+static const struct { float interval; } reactionScale __attribute__((section(".rodata.reaction"))) = {0.1f};
 
 void CAIFilterSoldierObject::SetOneTimeVars() {
     CAISoldierDoodad *doodad = (CAISoldierDoodad *)gameObject;
@@ -14,12 +23,12 @@ void CAIFilterSoldierObject::SetOneTimeVars() {
     bsgo = *(void **)((char *)scriptObject + 0x20);
     BSObject *script = (BSObject *)((ISceneNode *)doodad->soldier)->GetScriptObject();
 
-    unsigned char delay = script->nativeObject->GetInt("ReactionDelay");
+    unsigned char delay = script->nativeObject->GetInt(reaction.name);
     if (delay == 0)
-        ai->reactionDelay = 0.1f;
+        ai->reactionDelay = reactionScale.interval;
     else
-        ai->reactionDelay = (unsigned int)delay * 0.1f;
-    switch ((unsigned char)script->nativeObject->GetInt("TrackingDelay")) {
+        ai->reactionDelay = (unsigned int)delay * reactionScale.interval;
+    switch ((unsigned char)script->nativeObject->GetInt(tracking.name)) {
     case 0:
         ai->trackingDelay = 0.2f;
         break;
@@ -31,11 +40,11 @@ void CAIFilterSoldierObject::SetOneTimeVars() {
         break;
     }
 
-    ai->SetAccuracy(script->nativeObject->GetInt("Accuracy"));
-    ai->team = script->nativeObject->GetInt("Team");
+    ai->SetAccuracy(script->nativeObject->GetInt(accuracy.name));
+    ai->team = script->nativeObject->GetInt(fieldTeam.name);
     ai->unknown599 = 4;
-    ai->id = script->nativeObject->GetInt("ID");
-    ai->hitPoints = ai->maxHitPoints = script->nativeObject->GetInt("HitPoints");
+    ai->id = script->nativeObject->GetInt(fieldID.name);
+    ai->hitPoints = ai->maxHitPoints = script->nativeObject->GetInt(fieldHitPoints.name);
     ((CAIObjectInterface *)ai)->UpdateFromGameObject((IMovingSceneNode *)doodad->GetSceneNode());
 }
 
@@ -63,7 +72,6 @@ void CAIFilterSoldierObject::UpdateManualUpdateVars() {
     targeting.weapon = GetWeaponClass(doodad->soldier->GetCurrentWeapon());
 }
 
-// Byte-verified context from AIFilterTank.cpp.
 CAIFilterTankObject::CAIFilterTankObject(BSObject *script) : CAIFilterObject(script) {
     char *place = (char *)this + 20;
     if ((unsigned int)place & 15)
@@ -87,12 +95,12 @@ void CAIFilterTankObject::SetOneTimeVars() {
     bsgo = *(void **)((char *)scriptObject + 0x20);
     BSObject *script = (BSObject *)((ISceneNode *)doodad->tank)->GetScriptObject();
 
-    unsigned char delay = script->nativeObject->GetInt("ReactionDelay");
+    unsigned char delay = script->nativeObject->GetInt(reaction.name);
     if (delay == 0)
         ai->reactionDelay = 0.1f;
     else
         ai->reactionDelay = (unsigned int)delay * 0.1f;
-    switch ((unsigned char)script->nativeObject->GetInt("TrackingDelay")) {
+    switch ((unsigned char)script->nativeObject->GetInt(tracking.name)) {
     case 0:
         ai->trackingDelay = 0.2f;
         break;
@@ -104,12 +112,11 @@ void CAIFilterTankObject::SetOneTimeVars() {
         break;
     }
 
-    ai->SetAccuracy(script->nativeObject->GetInt("Accuracy"));
-    ai->team = script->nativeObject->GetInt("Team");
+    ai->SetAccuracy(script->nativeObject->GetInt(accuracy.name));
+    ai->team = script->nativeObject->GetInt(fieldTeam.name);
     ai->unknown599 = 7;
-    ai->id = script->nativeObject->GetInt("ID");
-    ai->hitPoints = ai->maxHitPoints = script->nativeObject->GetInt("HitPoints");
+    ai->id = script->nativeObject->GetInt(fieldID.name);
+    ai->hitPoints = ai->maxHitPoints = script->nativeObject->GetInt(fieldHitPoints.name);
     ai->GetTargeting().weapon = 21;
     ((CAIObjectInterface *)ai)->UpdateFromGameObject((IMovingSceneNode *)doodad->GetSceneNode());
 }
-#endif

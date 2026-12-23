@@ -180,3 +180,18 @@ measurements.
 | `shell_coop_join_update` | 1 | 168 | 82.24% | 98 |
 | `shell_start_mp` | 1 | 124 | 93.42% | 90 |
 | `slider_initialize` | 1 | 152 | 73.42% | 36 |
+
+## Object list follow-up
+
+[`SetObjectListIndex`](../../src/frontend/handler_list_set.cpp) and
+[`GetObjectListIndex`](../../src/frontend/handler_list_get.cpp) now link as
+independent fragments of `packageHandler.cpp`, adding 224 and 144 linked
+bytes. The setter owns the eight-byte format string. Both fragments use
+the original `Show` string, and the setter also uses `Hide`. Each of the
+latter two has a complete eight-byte owner in `pkgh_setgroupshowonly`.
+
+The [next and previous methods](../../src/frontend/handler_object_lists.cpp)
+remain in the comparison build at `0x80187a6c`. Each differs in the order
+of seven instructions around hiding the current item and formatting the
+next name. The [screen tests](../../tests/test_frontend_screens.py) select
+the built object for each operation independently.

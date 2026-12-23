@@ -1,7 +1,19 @@
 {
-  "id": "compare_ai_filter_combat",
+  "id": "ai_filter_combat",
   "source": "src/ai/AIFilterCombat.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -11,8 +23,41 @@
     },
     {
       "name": ".rodata",
+      "address": "0x802a2308",
+      "size": 120
+    },
+    {
+      "name": ".rodata.fields",
       "address": "0x802a22c0",
-      "size": 192
+      "size": 44,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.field_team",
+      "address": "0x802a22ec",
+      "size": 8,
+      "target_name": ".rodata",
+      "shared_from": "ai_AIFilterPlayerVars"
+    },
+    {
+      "name": ".rodata.field_id",
+      "address": "0x802a22f4",
+      "size": 4,
+      "target_name": ".rodata",
+      "shared_from": "ai_AIFilterPlayerVars"
+    },
+    {
+      "name": ".rodata.field_hitpoints",
+      "address": "0x802a22f8",
+      "size": 12,
+      "target_name": ".rodata",
+      "shared_from": "ai_AIFilterPlayerVars"
+    },
+    {
+      "name": ".rodata.reaction",
+      "address": "0x802a2304",
+      "size": 4,
+      "target_name": ".rodata"
     },
     {
       "name": ".gnu.linkonce.d._vt.19CAIFilterTankObject",
@@ -78,16 +123,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "AIFilter.cpp",
-  "original_file_index": 970,
-  "comparison_functions": [
-    "SetOneTimeVars__22CAIFilterSoldierObject",
-    "UpdateManualUpdateVars__22CAIFilterSoldierObject",
-    "SetOneTimeVars__19CAIFilterTankObject"
-  ],
-  "context_units": [
-    "ai_AIFilterTank",
-    "ai_AIFilterPlayerVars"
-  ],
-  "evidence": "docs/research/frontline-gameplay.md",
-  "profile_from": "ai_AIFilterPlayerVars.json"
+  "original_file_index": 970
 }

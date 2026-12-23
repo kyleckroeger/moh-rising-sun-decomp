@@ -2,7 +2,6 @@
 #include "PackageHandlers.h"
 #include "MemoryCardDevice.h"
 #include "GameSettings.h"
-#include <stdlib.h>
 #include "Shell.h"
 #include <stdio.h>
 #include <string.h>
@@ -62,123 +61,31 @@ int HandlerMPProfile::Init(const char *name) {
     return PackageHandler::Init(name);
 }
 
-extern unsigned long tickChanged asm("uDEVICE_CHANGED.3399");
-extern int tickChangedGuard asm("_.tmp_0.3400");
-extern unsigned long uDEVICE_CHANGED asm("uDEVICE_CHANGED.3404");
-extern int uDEVICE_CHANGEDGuard asm("_.tmp_1.3405");
-extern unsigned long uSETUP_MENU asm("uSETUP_MENU.3406");
-extern int uSETUP_MENUGuard asm("_.tmp_2.3407");
-extern unsigned long uSCROLL_UP asm("uSCROLL_UP.3408");
-extern int uSCROLL_UPGuard asm("_.tmp_3.3409");
-extern unsigned long uSCROLL_DOWN asm("uSCROLL_DOWN.3410");
-extern int uSCROLL_DOWNGuard asm("_.tmp_4.3411");
-extern unsigned long uLOAD_PROFILE asm("uLOAD_PROFILE.3412");
-extern int uLOAD_PROFILEGuard asm("_.tmp_5.3413");
-extern unsigned long uNO_PROFILES asm("uNO_PROFILES.3414");
-extern int uNO_PROFILESGuard asm("_.tmp_6.3415");
-extern unsigned long uAPPEAR asm("uAPPEAR.3416");
-extern int uAPPEARGuard asm("_.tmp_7.3417");
-extern unsigned long uDISAPPEAR asm("uDISAPPEAR.3418");
-extern int uDISAPPEARGuard asm("_.tmp_8.3419");
-extern unsigned long uIDLE asm("uIDLE.3420");
-extern int uIDLEGuard asm("_.tmp_9.3421");
-extern unsigned long uHIDE asm("uHIDE.3422");
-extern int uHIDEGuard asm("_.tmp_10.3423");
-extern unsigned long uHIGHLIGHT asm("uHIGHLIGHT.3424");
-extern int uHIGHLIGHTGuard asm("_.tmp_11.3425");
-extern unsigned long uSHOW asm("uSHOW.3426");
-extern int uSHOWGuard asm("_.tmp_12.3427");
-extern unsigned long uLOADWAIT asm("uLOADWAIT.3428");
-extern int uLOADWAITGuard asm("_.tmp_13.3429");
-extern unsigned long uPROFILENAME asm("uPROFILENAME.3430");
-extern int uPROFILENAMEGuard asm("_.tmp_14.3431");
-extern unsigned long uMEMCARDNAME asm("uMEMCARDNAME.3432");
-extern int uMEMCARDNAMEGuard asm("_.tmp_15.3433");
-
 void HandlerMPProfile::HandleTick() {
     InSelection();
     CMemoryCard::Device::Update(false);
     if (CMemoryCard::Device::ChangeOfState()) {
-        if (!tickChangedGuard) {
-            unsigned long id = FEHashUpper("Device Changed");
-            tickChanged = id;
-            tickChangedGuard = 1;
-        }
-        QueueMessage(tickChanged);
+        static const unsigned long uDEVICE_CHANGED = FEHashUpper("Device Changed");
+        QueueMessage(uDEVICE_CHANGED);
     }
 }
 
-// File-local storage for the shared card label and its once-only teardown.
-extern FEWideString deviceName asm("deviceName.3437");
-extern int deviceNameGuard asm("_.tmp_16.3438");
-extern "C" void ConstructDeviceName(FEWideString *) asm("__12FEWideString");
-static void DestroyDeviceName() asm("__tcf_0");
-static void DestroyDeviceName() { deviceName.FEWideString::~FEWideString(); }
-
-#ifdef DECOMP_COMPARE
 int HandlerMPProfile::HandleEvent(unsigned int event, FEObject *object, unsigned long) {
-    if (!uDEVICE_CHANGEDGuard) {
-        unsigned long id = FEHashUpper("Device Changed");
-        uDEVICE_CHANGED = id;
-        uDEVICE_CHANGEDGuard = 1;
-    }
-    if (!uSETUP_MENUGuard) {
-        unsigned long id = FEHashUpper("Setup Menu");
-        uSETUP_MENU = id;
-        uSETUP_MENUGuard = 1;
-    }
-    if (!uSCROLL_UPGuard) {
-        uSCROLL_UP = FEHashUpper("Game Scroll Up");
-        uSCROLL_UPGuard = 1;
-    }
-    if (!uSCROLL_DOWNGuard) {
-        uSCROLL_DOWN = FEHashUpper("Game Scroll Down");
-        uSCROLL_DOWNGuard = 1;
-    }
-    if (!uLOAD_PROFILEGuard) {
-        uLOAD_PROFILE = FEHashUpper("Game Load Selected Profile");
-        uLOAD_PROFILEGuard = 1;
-    }
-    if (!uNO_PROFILESGuard) {
-        uNO_PROFILES = FEHashUpper("Game No Profiles");
-        uNO_PROFILESGuard = 1;
-    }
-    if (!uAPPEARGuard) {
-        uAPPEAR = FEHashUpper("Appear");
-        uAPPEARGuard = 1;
-    }
-    if (!uDISAPPEARGuard) {
-        uDISAPPEAR = FEHashUpper("Disappear");
-        uDISAPPEARGuard = 1;
-    }
-    if (!uIDLEGuard) {
-        uIDLE = FEHashUpper("Idle");
-        uIDLEGuard = 1;
-    }
-    if (!uHIDEGuard) {
-        uHIDE = FEHashUpper("Hide");
-        uHIDEGuard = 1;
-    }
-    if (!uHIGHLIGHTGuard) {
-        uHIGHLIGHT = FEHashUpper("Highlight");
-        uHIGHLIGHTGuard = 1;
-    }
-    if (!uSHOWGuard) {
-        uSHOW = FEHashUpper("Show");
-        uSHOWGuard = 1;
-    }
-    if (!uLOADWAITGuard) {
-        uLOADWAIT = FEHashUpper("Load Wait");
-        uLOADWAITGuard = 1;
-    }
-    if (!uPROFILENAMEGuard) {
-        uPROFILENAME = FEHashUpper("Profile Name");
-        uPROFILENAMEGuard = 1;
-    }
-    if (!uMEMCARDNAMEGuard) {
-        uMEMCARDNAME = FEHashUpper("Memcard Name");
-        uMEMCARDNAMEGuard = 1;
-    }
+    static const unsigned long uDEVICE_CHANGED = FEHashUpper("Device Changed");
+    static const unsigned long uSETUP_MENU = FEHashUpper("Setup Menu");
+    static const unsigned long uSCROLL_UP = FEHashUpper("Game Scroll Up");
+    static const unsigned long uSCROLL_DOWN = FEHashUpper("Game Scroll Down");
+    static const unsigned long uLOAD_PROFILE = FEHashUpper("Game Load Selected Profile");
+    static const unsigned long uNO_PROFILES = FEHashUpper("Game No Profiles");
+    static const unsigned long uAPPEAR = FEHashUpper("Appear");
+    static const unsigned long uDISAPPEAR = FEHashUpper("Disappear");
+    static const unsigned long uIDLE = FEHashUpper("Idle");
+    static const unsigned long uHIDE = FEHashUpper("Hide");
+    static const unsigned long uHIGHLIGHT = FEHashUpper("Highlight");
+    static const unsigned long uSHOW = FEHashUpper("Show");
+    static const unsigned long uLOADWAIT = FEHashUpper("Load Wait");
+    static const unsigned long uPROFILENAME = FEHashUpper("Profile Name");
+    static const unsigned long uMEMCARDNAME = FEHashUpper("Memcard Name");
 
     if (event == uDEVICE_CHANGED || event == uSETUP_MENU) {
         unknown_58 = 4;
@@ -296,11 +203,7 @@ int HandlerMPProfile::HandleEvent(unsigned int event, FEObject *object, unsigned
                 else
                     SetScript(package, groupName, "Idle");
             }
-            if (!deviceNameGuard) {
-                ConstructDeviceName(&deviceName);
-                deviceNameGuard = 1;
-                atexit(DestroyDeviceName);
-            }
+            static FEWideString deviceName;
             deviceName = (const short *)g_hMemoryCard->GetDevice(entry.size)->GetName();
             SetGroupString(groupHashes[i], uPROFILENAME, entry.name);
             SetGroupString(groupHashes[i], uMEMCARDNAME, &deviceName);
@@ -323,4 +226,3 @@ int HandlerMPProfile::HandleEvent(unsigned int event, FEObject *object, unsigned
     else SetScript(package, "Down arrow", "Hide");
     return 0;
 }
-#endif

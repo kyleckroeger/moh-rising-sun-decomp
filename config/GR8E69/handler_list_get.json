@@ -1,0 +1,55 @@
+{
+  "id": "handler_list_get",
+  "source": "src/frontend/handler_list_get.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80187cc4",
+      "size": 144
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b0908",
+      "size": 8,
+      "shared_from": "handler_list_set"
+    },
+    {
+      "name": ".rodata.show",
+      "address": "0x802b0918",
+      "size": 8,
+      "target_name": ".rodata",
+      "shared_from": "pkgh_setgroupshowonly"
+    }
+  ],
+  "functions": [
+    {
+      "name": "GetObjectListIndex__14PackageHandlerPc",
+      "address": "0x80187cc4",
+      "size": 144,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "sprintf": "0x80263a3c",
+    "FindObjectByName__9FEPackagePCc": "0x80051238",
+    "strcasecmp": "0x8026680c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "packageHandler.cpp",
+  "original_file_index": 1605
+}

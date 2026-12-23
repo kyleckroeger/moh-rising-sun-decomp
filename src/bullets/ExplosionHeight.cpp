@@ -16,8 +16,7 @@ bool CExplosion::ShouldHeightCheckBeFlipped(ISceneNode &node) {
         CVector3 position, center;
         node.GetPosition(position);
         center = sphere.GetCenter();
-        if (Z(center) - Z(position) > 2.0f)
-            return true;
+        return Z(center) - Z(position) > 2.0f;
     }
     }
     return false;

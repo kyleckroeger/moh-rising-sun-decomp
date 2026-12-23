@@ -17,7 +17,7 @@ linked credit.
 
 | Function / source | Original address | Original bytes | Compiled bytes | Objdiff similarity | Remaining difference |
 | --- | --- | ---: | ---: | ---: | --- |
-| `ShouldHeightCheckBeFlipped` / `ExplosionHeight.cpp` | `0x80154e54` | 216 | 216 | 95.19% | The true-result load is scheduled before the vector copies instead of after the comparison. |
+| `ShouldHeightCheckBeFlipped` / `ExplosionHeight.cpp` | `0x80154e54` | 216 | 216 | 95.83% | A direct comparison now returns the predicate. The result uses a different condition register and extraction sequence. |
 | `TestRay` / `ExplosionRay.cpp` | `0x80154770` | 588 | 588 | Exact | None |
 | `CheckForObstructions` / `ExplosionObstructions.cpp` | `0x801549bc` | 1,176 | 1,176 | Exact | None |
 | `CommitUpdate` / `ThrownBulletCommit.cpp` | `0x80152bf4` | 1,988 | 1,988 | Exact | None |

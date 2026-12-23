@@ -45,9 +45,8 @@ by ordering independent assignments, so another order may match as well.
 
 ## Remaining differences
 
-- `ai_filter_combat` generates the original instructions for all of its functions but
-  is not linked. Its pool also serves `CAIFilterPlayerObject`'s constructor, which
-  reserves one register more than the original.
+- [The combat filters](frontline-gameplay.md) now link with their shared
+  trigger names. `CAIFilterPlayerObject`'s constructor remains partial.
 - `LoadWeaponParameters`, `InitProperties`, `ChooseTarget`, `CThrownObject::Init`,
   `CProjector::Attach` and `CalcMove` are closer but still differ.
 

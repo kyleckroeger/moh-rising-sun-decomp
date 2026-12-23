@@ -1161,13 +1161,14 @@ addresses for complete, empty and partial final bins.
 
 ## Animated texture settings by CRC
 
-The comparison for `AnimShape::InitByCRC` at `0x8006a2c0` uses the original
-eight-byte InitParams type named by the STLport insertion symbol. The class
-lookup and cached settings use the same signed key. If an animated shape is
+[`AnimShape::InitByCRC`](../src/animshape/animshape_init_crc.cpp) at `0x8006a2c0`
+uses the eight-byte InitParams type named by the STLport insertion symbol.
+The class lookup and cached settings use the same signed key. If a shape is
 already loaded, its state and frame rate change immediately and both frame
-fields become minus one. The settings map is updated even when lookup fails.
+fields become minus one. The settings map updates even when lookup fails.
 
-The native output has the original 304-byte size. The stores to the loaded
-shape at offsets 5 and 20 move after the two frame resets, giving 86.76%
-similarity. The [PowerPC fixture](../tests/test_geometry_effects.py) checks
-both lookup results with an existing map node. This remains comparison-only.
+The 304 code bytes and four-byte constant now match. Inlining the settings
+update with the frame assignment before the update-frame assignment restores
+the original store order under the existing ProDG profile. The helper name
+and boundary are inferred. The [PowerPC fixture](../tests/test_geometry_effects.py)
+checks both lookup results with an existing map node.

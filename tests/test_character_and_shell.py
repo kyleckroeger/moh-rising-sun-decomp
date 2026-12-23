@@ -245,7 +245,7 @@ class CharacterAndShellTests(unittest.TestCase):
 
     def test_flag(self):
         for script in ['Show', 'Hide', None]:
-            result, name, _ = self.check('handler_mpbots_whichflag', flag, script)
+            result, name, _ = self.check('handler_mp_bot_menu', flag, script)
             self.assertEqual((result, name), (int(script != 'Show'), 'FlagF1'))
 
     def test_join(self):

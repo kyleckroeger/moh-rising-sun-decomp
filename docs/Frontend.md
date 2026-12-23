@@ -298,7 +298,7 @@ seventeen adjacent `shellManager.cpp` functions built from that source.
 In `handlerMPBots.cpp`, [`MoveMe`](../src/frontend/handler_mpbots_move.cpp) wraps a
 four-column, three-row grid, skips occupied cells and treats the last row as a
 shared selection. Leaving that row assumes a free destination exists.
-[`WhichFlag`](../src/frontend/handler_mpbots_whichflag.cpp) uses the file's own
+[`WhichFlag`](../src/frontend/handler_mp_bot_menu.cpp) uses the file's own
 64-byte `temp` buffer to find a flag by letter and tests the active script
 against `Show`. Its eight-byte literal is separate from the format string.
 The [bot child event handler](research/frontend-mp-bots.md) builds separately

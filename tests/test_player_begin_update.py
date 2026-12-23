@@ -5,6 +5,7 @@ order, arguments and side effects of calls. No scene or hardware is emulated.
 """
 
 import math
+import struct
 import unittest
 from pathlib import Path
 
@@ -143,7 +144,7 @@ def frame(r, case):
     r.wr(world, world + 0x100)
     r.wr(volume, volume + 0x100)
     r.slot(world + 0x100, 0x90, lambda: volume)
-    r.slot(volume + 0x100, 0x48, lambda: int(mode == "air"))
+    r.slot(volume + 0x100, 0x48, lambda: int(mode in ("air", "multi_air")))
     r.at("Set__6CLine3RC8CVector3T1", lambda: r.tracecall("probe", r.rf(r.rr(4)), r.rf(r.rr(5))))
     for name in ("__9CVolFiberRC6CLine3", "__10CCollision", "_._10CCollision", "_._9CVolFiber"):
         r.at(name, lambda: None)
@@ -151,7 +152,7 @@ def frame(r, case):
 
     if mode in ("acquire", "reject", "turret", "hierarchy", "fixed"):
         mounted(r, mode)
-    elif mode == "air":
+    elif mode in ("air", "multi_air"):
         r.wr(PATH, 0)
         r.wf(PLAYER + 0x240, 0.2, 0.1, -0.1)
     elif mode == "climb":
@@ -208,7 +209,8 @@ def frame(r, case):
     elif mode == "death":
         r.wf(PLAYER + 0xDC0, 5)
         r.at("UpdateDeathSequence__13CPlayerObjectf", lambda: r.tracecall("death", r.fr(1)))
-    elif mode == "multi":
+
+    if mode in ("multi", "multi_air"):
         r.wr(addr("g_bInMultiplayerMode"), 1)
         r.wf(addr("MP_SPEED_SCALE"), 0.7)
         r.wr(PLAYER + 0x1C88, 3)
@@ -251,6 +253,9 @@ class PlayerBeginUpdate(unittest.TestCase):
         self.assertEqual(original[0], candidate[0])
         for first, second in zip(original[1:], candidate[1:]):
             self.assertEqual([i for i, (x, y) in enumerate(zip(first, second)) if x != y], [])
+        if mode == "multi_air":
+            x, y = struct.unpack_from(">ff", original[1], 0x240)
+            self.assertAlmostEqual(math.hypot(x, y), 0.12 * 0.7)
         return original[0]
 
     def test_movement(self):
@@ -260,6 +265,11 @@ class PlayerBeginUpdate(unittest.TestCase):
                 self.assertEqual(trace[-1], ("hint",))
                 self.assertEqual("probe" in [e[0] for e in trace], mode != "climb")
         self.assertIn(("sound", 1, 1, 0, 1), self.check("jump", {10: 1}))
+
+    def test_multiplayer_air(self):
+        trace = self.check("multi_air", {6: -100, 7: 48, 8: 12, 9: -32, 113: 1})
+        self.assertIn(("sound", 0, 0, 0, 1), trace)
+        self.assertNotIn(("hint",), trace)
 
     def test_fall_damage(self):
         trace = self.check("landing", {})

@@ -1,7 +1,19 @@
 {
-  "id": "compare_fepackage_lifetime",
+  "id": "fepackage_lifetime",
   "source": "src/frontend/fepackage_lifetime.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -37,12 +49,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "FEPackage.cpp",
-  "original_file_index": 326,
-  "evidence": "docs/research/feng-lifecycle.md",
-  "profile_from": "fecode_setcellcolor.json",
-  "comparison_functions": [
-    "__9FEPackage",
-    "_._9FEPackage"
-  ],
-  "context_units": []
+  "original_file_index": 326
 }

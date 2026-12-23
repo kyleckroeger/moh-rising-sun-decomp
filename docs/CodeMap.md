@@ -117,7 +117,8 @@ below guide verification. Only a verified source build earns linked credit.
   alias produced one matching four-byte body. The definition becomes a
   sized function in the new ELF. The original does not identify a primary
   name or a source prototype.
-- The 12,096-byte window at `0x801ad06c` contains 66 labels. Cutting it at
+- The [three-layout comparison](research/sn-runtime-layout.md) accounts for every changed
+  address pair and direct branch across both unsized ranges. The 12,096-byte window at `0x801ad06c` contains 66 labels. Cutting it at
   every label would miss interior targets. For instance eight direct calls
   target `0x801ad070`, four bytes into that window. There is a zero word
   between the preceding return and this 16-byte-aligned entry. The other

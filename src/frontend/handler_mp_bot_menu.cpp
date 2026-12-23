@@ -1,5 +1,4 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/frontend-mp-bots.md.
-#ifdef DECOMP_COMPARE
 #include "PackageHandlers.h"
 #include "GameSettings.h"
 #include "FEngine.h"
@@ -38,6 +37,27 @@ static inline BotEntry *Slots() { return (BotEntry *)g_GameSettings.profile->tab
 
 // One player of the block; name inferred.
 static inline BotPlayer &Player(int i) { return Players()[i]; }
+
+// Keep the original four-byte string alignment and the two labels shared with the child handler.
+static const struct { char text[8]; } Hide __attribute__((section(".rodata.Hide"))) = {"Hide"};
+static const struct { char text[16]; } AmericanHuman __attribute__((section(".rodata.options"))) = {"American%cN%d"};
+static const struct { char text[16]; } AmericanBot __attribute__((section(".rodata.options"))) = {"American%c%d"};
+static const struct { char text[8]; } NonPlayerTeam __attribute__((section(".rodata.options"))) = {"NTeam%d"};
+static const struct { char text[8]; } PlayerCharacter __attribute__((section(".rodata.options"))) = {"PChar%d"};
+static const struct { char text[8]; } NonPlayerCharacter __attribute__((section(".rodata.options"))) = {"NChar%d"};
+static const struct { char text[20]; } UndoChanges __attribute__((section(".rodata.options"))) = {"MPBot Undo Changes"};
+static const struct { char text[20]; } MPBotParentClose __attribute__((section(".rodata.MPBotParentClose"))) = {"MPBot Parent Close"};
+#ifdef DECOMP_COMPARE
+static const struct { char text[12]; } PlayerName __attribute__((section(".rodata.player_name"))) = {"PLAYER_%d"};
+static const struct {
+    char ColorFormat[8];
+    char ButtonGroup[12];
+    char PlayerButtonFormat[16];
+    char NoFlash[8];
+} common __attribute__((section(".rodata.common"))) = {
+    "Color%d", "ButtonGroup", "PlayerButton%d", "NoFlash"
+};
+#endif
 
 int HandlerMPBots::Init(const char *) {
     int i;
@@ -111,7 +131,6 @@ int HandlerMPBots::Init(const char *) {
     return 0;
 }
 
-// Keep the three linked helpers here for the original literal pool and call sites.
 int HandlerMPBots::WhichFlag(int index) {
     sprintf(temp, "Flag%c1", 'A' + (signed char)index);
     FEObject *flag = package->FindObjectByName(temp);
@@ -163,7 +182,7 @@ int HandlerMPBots::HandleEvent(unsigned int event, FEObject *, unsigned long) {
                 skin = GetObjectListIndex(temp2);
                 if (i < players) sprintf(temp2, "Japanese%cN%d", 'A' + (signed char)i, skin);
                 else sprintf(temp2, "Japanese%c%d", 'A' + (signed char)i, skin);
-                SetScript(package, FEHashUpper(temp2), "Hide");
+                SetScript(package, FEHashUpper(temp2), Hide.text);
                 if (i < players) sprintf(temp2, "American%cN", 'A' + (signed char)i);
                 else sprintf(temp2, "American%c", 'A' + (signed char)i);
                 SetObjectListIndex(temp2, skin);
@@ -179,9 +198,9 @@ int HandlerMPBots::HandleEvent(unsigned int event, FEObject *, unsigned long) {
                 if (i < players) sprintf(temp2, "American%cN", 'A' + (signed char)i);
                 else sprintf(temp2, "American%c", 'A' + (signed char)i);
                 skin = GetObjectListIndex(temp2);
-                if (i < players) sprintf(temp2, "American%cN%d", 'A' + (signed char)i, skin);
-                else sprintf(temp2, "American%c%d", 'A' + (signed char)i, skin);
-                SetScript(package, FEHashUpper(temp2), "Hide");
+                if (i < players) sprintf(temp2, AmericanHuman.text, 'A' + (signed char)i, skin);
+                else sprintf(temp2, AmericanBot.text, 'A' + (signed char)i, skin);
+                SetScript(package, FEHashUpper(temp2), Hide.text);
                 if (i < players) sprintf(temp2, "Japanese%cN", 'A' + (signed char)i);
                 else sprintf(temp2, "Japanese%c", 'A' + (signed char)i);
                 SetObjectListIndex(temp2, skin);
@@ -199,7 +218,7 @@ int HandlerMPBots::HandleEvent(unsigned int event, FEObject *, unsigned long) {
             changed = 1;
             break;
         }
-        sprintf(temp, "NTeam%d", i);
+        sprintf(temp, NonPlayerTeam.text, i);
         if (event == FEHashUpper(temp)) {
             if (WhichFlag(i)) {
                 if (i < players) sprintf(temp2, "Japanese%cN", 'A' + (signed char)i);
@@ -207,7 +226,7 @@ int HandlerMPBots::HandleEvent(unsigned int event, FEObject *, unsigned long) {
                 skin = GetObjectListIndex(temp2);
                 if (i < players) sprintf(temp2, "Japanese%cN%d", 'A' + (signed char)i, skin);
                 else sprintf(temp2, "Japanese%c%d", 'A' + (signed char)i, skin);
-                SetScript(package, FEHashUpper(temp2), "Hide");
+                SetScript(package, FEHashUpper(temp2), Hide.text);
                 if (i < players) sprintf(temp2, "American%cN", 'A' + (signed char)i);
                 else sprintf(temp2, "American%c", 'A' + (signed char)i);
                 SetObjectListIndex(temp2, skin);
@@ -223,9 +242,9 @@ int HandlerMPBots::HandleEvent(unsigned int event, FEObject *, unsigned long) {
                 if (i < players) sprintf(temp2, "American%cN", 'A' + (signed char)i);
                 else sprintf(temp2, "American%c", 'A' + (signed char)i);
                 skin = GetObjectListIndex(temp2);
-                if (i < players) sprintf(temp2, "American%cN%d", 'A' + (signed char)i, skin);
-                else sprintf(temp2, "American%c%d", 'A' + (signed char)i, skin);
-                SetScript(package, FEHashUpper(temp2), "Hide");
+                if (i < players) sprintf(temp2, AmericanHuman.text, 'A' + (signed char)i, skin);
+                else sprintf(temp2, AmericanBot.text, 'A' + (signed char)i, skin);
+                SetScript(package, FEHashUpper(temp2), Hide.text);
                 if (i < players) sprintf(temp2, "Japanese%cN", 'A' + (signed char)i);
                 else sprintf(temp2, "Japanese%c", 'A' + (signed char)i);
                 SetObjectListIndex(temp2, skin);
@@ -246,7 +265,7 @@ int HandlerMPBots::HandleEvent(unsigned int event, FEObject *, unsigned long) {
     }
     if (i > 7) {
         for (i = 0; i < 8; ++i) {
-            sprintf(temp, "PChar%d", i);
+            sprintf(temp, PlayerCharacter.text, i);
             if (event == FEHashUpper(temp)) {
                 int team = WhichFlag(i);
                 if (team) {
@@ -266,7 +285,7 @@ int HandlerMPBots::HandleEvent(unsigned int event, FEObject *, unsigned long) {
                 changed = 1;
                 break;
             }
-            sprintf(temp, "NChar%d", i);
+            sprintf(temp, NonPlayerCharacter.text, i);
             if (event == FEHashUpper(temp)) {
                 int team = WhichFlag(i);
                 if (team) {
@@ -289,7 +308,7 @@ int HandlerMPBots::HandleEvent(unsigned int event, FEObject *, unsigned long) {
         }
     }
 
-    if (event == FEHashUpper("MPBot Undo Changes")) {
+    if (event == FEHashUpper(UndoChanges.text)) {
         Options()->bots = savedBots;
         Options()->players = savedPlayers;
         for (int j = 0; j < 4; ++j) {
@@ -300,7 +319,7 @@ int HandlerMPBots::HandleEvent(unsigned int event, FEObject *, unsigned long) {
             Slots()[j].skin = savedSlots[j].skin;
             Slots()[j].human = savedSlots[j].human;
         }
-        engine->QueueMessage(FEHashUpper("MPBot Parent Close"), 0, package, (FEObject *)-3, 0);
+        engine->QueueMessage(FEHashUpper(MPBotParentClose.text), 0, package, (FEObject *)-3, 0);
     }
     if (changed) {
         SetOptionsProperties();
@@ -309,6 +328,7 @@ int HandlerMPBots::HandleEvent(unsigned int event, FEObject *, unsigned long) {
     return 0;
 }
 
+#ifdef DECOMP_COMPARE
 void HandlerMPBots::SetOptionsProperties() {
     int mask = g_Shell.mpPlayerCount;
     int human = 0;
@@ -327,7 +347,7 @@ void HandlerMPBots::SetOptionsProperties() {
                     for (int pad = 0; pad < 4; ++pad) {
                         int bit = 1 << pad;
                         if (mask & bit) {
-                            sprintf(temp, "PLAYER_%d", pad + 1);
+                            sprintf(temp, PlayerName.text, pad + 1);
                             int lang = GetCurrentLanguage();
                             FEWideString *text = g_Shell.localizer->GetString(temp, lang);
                             sprintf(temp, "PlayerText%d", index);
@@ -363,13 +383,13 @@ int HandlerMPBotChild::Init(const char *) {
         }
     }
     player = number;
-    sprintf(temp, "Color%d", number);
-    SetScript(package, "ButtonGroup", temp);
-    sprintf(temp, "PlayerButton%d", number);
+    sprintf(temp, common.ColorFormat, number);
+    SetScript(package, common.ButtonGroup, temp);
+    sprintf(temp, common.PlayerButtonFormat, number);
     --number;
     FEObject *button = package->FindObjectByName(temp);
     package->SetCurrentButton(engine, button, false);
-    SetScript(package, temp, "NoFlash");
+    SetScript(package, temp, common.NoFlash);
     editing = 0;
     column = number % 4;
     row = number / 4;
