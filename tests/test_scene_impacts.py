@@ -310,6 +310,46 @@ class SceneImpacts(unittest.TestCase):
 
         self.check('scene_HierObjectInit', execute)
 
+    def test_hierarchy_child_attaches_without_owning_the_root_table(self):
+        def execute(r):
+            r.at('Init__13CStaticObject', lambda: None)
+            r.at('GetSlot__7CMatrixUi', lambda: r.wf(r.rr(3), *IDENTITY))
+            r.at('InitClass__7CMatrix', lambda: None)
+            r.at('Init__10CCSGVolumeiP11CHierObject', lambda: self.fail('child initialized a root volume'))
+            r.at('DWI_free', lambda: self.fail('child freed borrowed contact storage'))
+
+            def get_parent():
+                r.tracecall('parent', r.rr(3), r.rr(4))
+                return OTHER
+
+            def attachment():
+                r.tracecall('point', r.rr(3), r.rr(4))
+                r.wf(r.rr(5), *IDENTITY)
+
+            r.at('GetSubObject__11CHierObjecti', get_parent)
+            r.at('GetAttachPointMatrix__11CHierObjectiR7CMatrix', attachment)
+            r.at('SetAttachPointMatrix__11CHierObjectR7CMatrix',
+                 lambda: r.tracecall('matrix', r.rr(3), r.rf(r.rr(4), 16)))
+            r.at('AddObjectToTree__11CHierObjectP11CHierObjectii',
+                 lambda: r.tracecall('add', r.rr(3), r.rr(4), r.rr(5), r.rr(6)))
+            r.wr(OBJ + 2440, 0xf0001234)
+            r.wr(OBJ + 2464, DATA)
+            r.wr(OBJ + 2704, DATA)
+            r.wr(OBJ + 2720, 0)
+            r.wf(INFO, 3, 5, 7)
+            r.call('Init__11CHierObjectP11CHierObjectiiiR8CVector3', OBJ, WORLD, 5, 2, 8, INFO)
+            self.assertEqual(r.trace, [('parent', WORLD, 2), ('point', OTHER, 8),
+                                       ('matrix', OBJ, IDENTITY), ('add', WORLD, OBJ, 5, 2)])
+            self.assertEqual(r.rd(OBJ + 2440), 0x40001234)
+            self.assertEqual(r.rd(OBJ + 2444), 5)
+            self.assertEqual(r.rd(OBJ + 2448), WORLD)
+            self.assertEqual(r.rd(OBJ + 2464), DATA)
+            self.assertEqual(r.rf(OBJ + 2672), (3, 5, 7))
+            self.assertEqual(r.rd(OBJ + 2704), OBJ + 2728)
+            return memory(r, OBJ + 2432, 448)
+
+        self.check('scene_HierObjectInit', execute)
+
     def test_factory_resource_variants_and_pool_sizes(self):
         def execute(r):
             r.wr(DATA + 8, INFO)

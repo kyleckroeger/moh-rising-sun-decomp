@@ -1,7 +1,20 @@
 {
-  "id": "compare_sound_sst_parsedata",
+  "id": "sound_sst_parsedata",
   "source": "src/sound/ea/sst_parsedata.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G8",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -25,11 +38,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "sst.c",
-  "original_file_index": 3091,
-  "comparison_functions": [
-    "SNDSTRMI_parsedata__FP16SNDSTREAMCHANNELP14STREAMCHUNKHDR"
-  ],
-  "context_units": [],
-  "evidence": "docs/research/frontline-audio.md",
-  "profile_from": "sound_sst_service.json"
+  "original_file_index": 3091
 }
