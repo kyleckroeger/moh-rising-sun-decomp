@@ -30,17 +30,19 @@ extern "C" int SNDPKTPLAY_overhead(int packets) {
     return size + SNDPLATFORM_packetoverhead();
 }
 
-#if defined(DECOMP_COMPARE)
 extern "C" int SNDPKTPLAY_create(void (*release)(void*, void*),
                                  void (*framesdone)(int, int, void*), void* data,
                                  void* memory, unsigned int size) {
     int i;
     SNDSYS_entercritical();
-    for (i = 0; i < sndgs.packetplayercount; ++i) {
-        SNDPKTPLAYER** slot = sndpps.players;
-        slot += i;
-        if (!*slot)
-            goto found;
+    i = 0;
+    if (i < sndgs.packetplayercount) {
+        SNDPKTPLAYER** table = sndpps.players;
+        for (; i < sndgs.packetplayercount; ++i) {
+            SNDPKTPLAYER** slot = (SNDPKTPLAYER**)((char*)table + (i << 2));
+            if (!*slot)
+                goto found;
+        }
     }
     SNDSYS_leavecritical();
     return -9;
@@ -64,4 +66,3 @@ found:
     SNDSYS_leavecritical();
     return i;
 }
-#endif

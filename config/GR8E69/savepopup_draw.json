@@ -1,7 +1,22 @@
 {
-  "id": "compare_savepopup_draw",
+  "id": "savepopup_draw",
   "source": "src/frontend/savepopup_draw.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -36,11 +51,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "SaveGameCore.cpp",
-  "original_file_index": 2070,
-  "profile_from": "fenginterface_files.json",
-  "comparison_functions": [
-    "Draw__14CSaveGamePopup"
-  ],
-  "context_units": [],
-  "evidence": "docs/research/save-popups.md"
+  "original_file_index": 2070
 }

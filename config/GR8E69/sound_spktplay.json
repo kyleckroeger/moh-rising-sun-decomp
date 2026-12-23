@@ -20,7 +20,7 @@
     {
       "name": ".text",
       "address": "0x8021e9b8",
-      "size": 148
+      "size": 392
     }
   ],
   "functions": [
@@ -41,11 +41,21 @@
       "address": "0x8021ea18",
       "size": 52,
       "binding": 1
+    },
+    {
+      "name": "SNDPKTPLAY_create",
+      "address": "0x8021ea4c",
+      "size": 244,
+      "binding": 1
     }
   ],
   "externals": {
     "sndgs": "0x804108fc",
-    "SNDPLATFORM_packetoverhead__Fv": "0x8021cf08"
+    "SNDPLATFORM_packetoverhead__Fv": "0x8021cf08",
+    "SNDSYS_entercritical": "0x8021f948",
+    "sndpps": "0x8041cd00",
+    "SNDSYS_leavecritical": "0x8021f988",
+    "SNDPLATFORM_packetplaycreate__FiPv": "0x8021cf10"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

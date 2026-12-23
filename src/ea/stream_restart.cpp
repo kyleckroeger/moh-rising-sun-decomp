@@ -1,5 +1,4 @@
 // Adapted from kyleckroeger/moh-frontline-decomp (CC0). See docs/research/frontline-runtime.md.
-#ifdef DECOMP_COMPARE
 #include "EAStreamView.h"
 
 extern "C" {
@@ -13,12 +12,15 @@ void freerequest(STREAMHEADERtag*, REQUESTSTRUCTtag*);
 void readcallback(int, int, void*);
 
 static void restartstream(STREAMHEADERtag* header, int priority) {
+    unsigned char* read;
+    unsigned char* marker;
     int space;
     int length;
     REQUESTSTRUCTtag* request;
 
     while (header->read != header->requestStart) {
-        int id = STREAM_GET32(header->read);
+        marker = header->read;
+        int id = STREAM_GET32(marker);
 
         if (id == -1)
             header->read = header->chunkStart;
@@ -43,8 +45,6 @@ static void restartstream(STREAMHEADERtag* header, int priority) {
     } else {
         space = header->bufferEnd - header->write - 32;
         if (space < header->minimum) {
-            unsigned char* marker;
-
             length = header->write - header->requestStart;
             if (header->current->type == 1) {
                 if (header->read - header->chunkStart < length + 1) {
@@ -64,13 +64,15 @@ static void restartstream(STREAMHEADERtag* header, int priority) {
             marker = header->requestStart;
             put32(marker, -1);
             put32(marker + 4, 8);
-            header->requestStart = header->chunkStart;
-            header->write = header->requestStart + length;
-            if (STREAM_GET32(header->read) == -1) {
-                header->read = header->chunkStart;
+            marker = header->chunkStart;
+            header->requestStart = marker;
+            header->write = marker + length;
+            read = header->read;
+            if (STREAM_GET32(read) == -1) {
+                header->read = marker;
                 space = header->bufferEnd - header->write - 32;
             } else {
-                space = header->read - header->write - 1;
+                space = read - header->write - 1;
             }
         }
     }
@@ -94,4 +96,3 @@ static void restartstream(STREAMHEADERtag* header, int priority) {
             FILESYS_callbackop(header->fileOp, readcallback);
     }
 }
-#endif

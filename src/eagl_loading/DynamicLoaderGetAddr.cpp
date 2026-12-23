@@ -1,5 +1,4 @@
-// AI-assisted partial reconstruction from GR8E69; see docs/Loading.md and src/eagl_loading/NOTICE.
-#if defined(DECOMP_COMPARE)
+// AI-assisted reconstruction from GR8E69. See docs/Loading.md and src/eagl_loading/NOTICE.
 #include "EAGLDynamicLoader.h"
 namespace EAGL {
 bool DynamicLoader::GetAddr(const char *type, const char *name, void *&result) const {
@@ -7,9 +6,21 @@ bool DynamicLoader::GetAddr(const char *type, const char *name, void *&result) c
     HashPointer *h = (HashPointer *)handle;
     if (!h)
         return false;
+    const char *text = name;
     ELF32_Sym *s = h->symtab;
-    unsigned long i = elfhash(name);
-    i = h->hash[i];
+    unsigned long bin = 0;
+    unsigned long table = (unsigned long)h->hash;
+    // Same ELF hash as elfhash(), kept next to the four-byte bucket lookup.
+    while (*text) {
+        bin = bin * 16 + *text;
+        text++;
+        unsigned long bits = bin & 0xf0000000;
+        if (bits)
+            bin ^= bits >> 24;
+        bin &= ~bits;
+    }
+    bin &= 255;
+    unsigned long i = *(unsigned long *)(table + (bin << 2));
     while (i != (unsigned long)-1) {
         if (i > h->symbols_num) {
             PrintMessage(
@@ -44,5 +55,3 @@ bool DynamicLoader::GetAddr(const char *type, const char *name, void *&result) c
     return false;
 }
 } // namespace EAGL
-
-#endif

@@ -575,11 +575,15 @@ three constants start. The two units retain the same satospkr profile.
 [The PPC fixtures](../tests/test_ea_audio_runtime.py) check endpoints,
 reversed and wrapped intervals, and one through four channels.
 
+`SNDPKTPLAY_create` now matches all 244 bytes. It enters the critical
+section before consulting the player count. A positive count enables
+the table lookup with a four-byte stride. The tests cover a free slot,
+a failed platform call and a full table.
+
 | Registered comparison | Target bytes | Differing bytes | Remaining difference |
 | --- | ---: | ---: | --- |
 | `SNDI_precalcaztospkrvol` | 1,044 | 8 | Two independent instructions change order before the azimuth loop. |
 | `SNDVOICEI_free` | 416 | 37 | Direct tick load in one branch shortens the routine by four bytes. |
-| `SNDPKTPLAY_create` | 244 | 84 | The compiler retains the player-table base across calls. The generated function is 232 bytes. |
 | `SNDPKTPLAY_start` | 792 | 9 | Voice-index registers. |
 
 The [Frontline follow-up](research/frontline-batch.md) also matched and linked
