@@ -26,18 +26,25 @@ except ImportError:
 BASE = ROOT / "build/comparisons"
 
 
-def built_unit(unit):
-    """Directory of a rebuilt unit: the verified build once accepted, otherwise its comparison."""
-    unit = unit.removeprefix("compare_")
-    if (ROOT / "config/GR8E69" / (unit + ".json")).is_file():
-        return ROOT / "build/reconstruction/units" / unit
-    return BASE / ("compare_" + unit)
-
-
 def unit_manifest(unit):
-    """Manifest path of a unit: the accepted one if it exists, otherwise its comparison."""
-    accepted = ROOT / "config/GR8E69" / (unit + ".json")
-    return accepted if accepted.is_file() else ROOT / "config/GR8E69/comparisons" / (unit + ".json")
+    """Honor an explicit comparison while it still has a manifest.
+
+    Some partials share a basename with a linked unit containing only their
+    context. A fully promoted unit has only the linked manifest left.
+    """
+    name = unit.removeprefix("compare_")
+    linked = ROOT / "config/GR8E69" / (name + ".json")
+    partial = linked.parent / "comparisons" / linked.name
+    if unit != name and partial.is_file():
+        return partial
+    return linked if linked.is_file() else partial
+
+
+def built_unit(unit):
+    manifest = unit_manifest(unit)
+    if manifest.parent.name == "comparisons":
+        return BASE / ("compare_" + manifest.stem)
+    return ROOT / "build/reconstruction/units" / manifest.stem
 
 
 original = None

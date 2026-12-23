@@ -31,10 +31,12 @@ def native_directory(unit):
 
 class Run(ppc.Run):
     def __init__(self, candidate=None):
+        if isinstance(candidate, str):
+            candidate = ppc.built_unit(candidate)
         super().__init__(candidate)
         self.entries = dict(ppc.symbols)
         if candidate:
-            linked = ppc.Elf32((BASE / candidate / "compiled.elf").read_bytes())
+            linked = ppc.Elf32((candidate / "compiled.elf").read_bytes())
             self.entries.update(
                 {s["name"]: s for s in linked.symbols() if s["type"] == 2}
             )
