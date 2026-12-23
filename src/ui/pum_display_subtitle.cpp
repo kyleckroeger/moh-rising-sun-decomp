@@ -1,5 +1,6 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/frontend-popup-display.md.
 #ifdef DECOMP_COMPARE
+static const float decimalBase[] __attribute__((section(".rodata.decimal"), aligned(4))) = {10.0f};
 #include "Objectives.h"
 #include "GameSettings.h"
 #include "SubtitleAllocation.h"
@@ -11,7 +12,6 @@ extern int MAX_SUBTITLE_LINES;
 extern int g_NumPlayers;
 extern char strError[256] asm("strError.8180");
 
-static const float decimalBase[] __attribute__((section(".rodata.decimal"), aligned(4))) = {10.0f};
 
 int DisplaySubtitle(int id, CColor color) {
     if (id < 0) return 0;
@@ -25,13 +25,16 @@ int DisplaySubtitle(int id, CColor color) {
         if (!enabled) return 0;
     }
 
-    float duration = MAX_SUBTITLE_LINES * 1.5f;
+    float lines = MAX_SUBTITLE_LINES;
+    float lineTime = 1.5f;
+    float duration = lines * lineTime;
     if (!text) {
         memset(strError, 0, 256);
         sprintf(strError, "DisplaySubtitle: No message found for index # %d.\n", id);
         return 0;
     }
     if (*text == '^') ++text;
+    int fraction = 0;
     if (!g_subtitle_queue_initialized) {
         g_subtitle_queue.reserve(20);
         g_subtitle_queue_initialized = 1;
@@ -40,23 +43,30 @@ int DisplaySubtitle(int id, CColor color) {
     int previous = g_subtitle_queue.count;
     float delay = 0.0f;
     const char *next = text;
-    while (next && *next) {
+    while (text && *text) {
         float nextDelay = delay;
         next = strpbrk(text, "[\\");
         const char *end;
         if (next && next - text < 40) {
             end = next;
-            while (end > text && end[-1] == ' ') --end;
+            while (end > text) {
+                if (end[-1] == ' ') --end;
+                else break;
+            }
             while (strchr(" \\[", *next)) {
                 switch (*next++) {
+                case ' ':
+                    break;
                 case '\\':
                     if (*next == 'n') ++next;
                     break;
                 case '[': {
                     float scale = 1.0f;
-                    int fraction = 0;
+                    fraction = 0;
+                    // The original tests a flag here that nothing sets.
+                    bool done = false;
                     nextDelay = 0.0f;
-                    for (;;) {
+                    while (!done) {
                         if (isdigit(*next)) {
                             int digit = *next - '0';
                             if (fraction) {
@@ -110,9 +120,10 @@ int DisplaySubtitle(int id, CColor color) {
             if (i == previous) start = (*it).delay;
             if (!((*it).delay >= (*it).unknown00 + start))
                 (*it).delay = (*it).unknown00 + start;
-            if (!i || (*it).delay > ends[i - 1]) (*it).time = MAX_SUBTITLE_LINES * 1.5f;
-            else (*it).time = ends[i - 1] + 1.5f - (*it).delay;
-            ends[i] = (*it).time + (*it).delay;
+            if (i == 0) (*it).time = MAX_SUBTITLE_LINES * lineTime;
+            else if (!((*it).delay <= ends[i - 1])) (*it).time = MAX_SUBTITLE_LINES * lineTime;
+            else (*it).time = ends[i - 1] + lineTime - (*it).delay;
+            ends[i] = (*it).delay + (*it).time;
         }
     }
     return 1;

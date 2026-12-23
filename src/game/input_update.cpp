@@ -1,5 +1,4 @@
-// AI-assisted partial reconstruction from GR8E69. See docs/research/gameplay-linking.md.
-#if defined(DECOMP_COMPARE)
+// AI-assisted reconstruction from GR8E69. See docs/research/gameplay-linking.md.
 #include "Shell.h"
 #include "GameSettingsViews.h"
 
@@ -15,6 +14,11 @@ struct DeviceInput {
 
 // The observed first float is at 0x802a1cfc, before the aligned pool.
 static const float minimumSensitivity[] __attribute__((section(".rodata.sensitivity"), aligned(4))) = {0.01f};
+
+// A key map is a table of 64 key and event pairs. The table view is inferred from Frontline.
+struct KeymapTable {
+    KEYMAP entries[64];
+};
 
 void CInputManager::Update(float dt) {
     CDeviceManager::Update();
@@ -32,18 +36,19 @@ void CInputManager::Update(float dt) {
     field2400 = -1;
     for (int i = 0; i < GetNumDevices(); ++i) {
         CInputEvent *table = GetEventTable(i);
+        unsigned long j;
         const DeviceInput *state = (const DeviceInput *)GetDeviceState(i);
         if (table && !state) {
-            for (int j = 0; j < 181; ++j) {
+            for (j = 0; j < 181; ++j) {
                 table[j].field04 = 0;
                 table[j].value = 0;
             }
             continue;
         }
-        for (int j = 0; j < 181; ++j)
+        for (j = 0; j < 181; ++j)
             table[j].value = 0;
         if (!IsReady(i)) {
-            for (int j = 0; j < 181; ++j) {
+            for (j = 0; j < 181; ++j) {
                 table[j].field04 = 0;
                 table[j].value = 0;
             }
@@ -53,15 +58,17 @@ void CInputManager::Update(float dt) {
             keymap = portKeymaps[i];
         if (!keymap)
             continue;
-        for (int k = 0; keymap[k].key != 0xffff; ++k) {
-            unsigned short id = keymap[k].key;
-            int code = keymap[k].event;
+        for (int k = 0;; ++k) {
+            unsigned long id = ((KeymapTable *)keymap)->entries[k].key;
+            if (id == 0xffff)
+                break;
+            int code = ((KeymapTable *)keymap)->entries[k].event;
             if (code == 0xffff) {
                 table[id].value = 0;
                 continue;
             }
             int flags = table[id].flags;
-            int raw;
+            unsigned char raw;
             if (flags & 1)
                 raw = state->values[code];
             else if (flags & 16)
@@ -74,8 +81,8 @@ void CInputManager::Update(float dt) {
             if (flags & 1) {
                 int dead = table[id].deadZone;
                 int limit = (flags & 4) ? 127 : 255;
-                if (keymap[k].event > 18)
-                    value *= 2;
+                if (((KeymapTable *)keymap)->entries[k].event > 18)
+                    value <<= 1;
                 if (g_bPadInput_RampFromZero) {
                     if (value > 0) {
                         value = (value - dead) * limit / (limit - dead);
@@ -134,4 +141,3 @@ void CInputManager::Update(float dt) {
     }
     UpdateActuators(dt);
 }
-#endif

@@ -1,0 +1,56 @@
+{
+  "id": "hud_draw_target",
+  "source": "src/ui/hud_draw_target.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-ffast-math"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "original_file": "HeadsUpDisplay.cpp",
+  "original_file_index": 1509,
+  "strip_unused": false,
+  "functions": [
+    {
+      "name": "DrawTargetName__15CHeadsUpDisplayf",
+      "address": "0x80177ee0",
+      "size": 668,
+      "binding": 1
+    }
+  ],
+  "undefined_in_discarded_code": [],
+  "discarded_functions": [],
+  "externals": {
+    "DrawText__5CFontffPCc": "0x80067338",
+    "FONT_getrecta": "0x802061e0",
+    "GetColor__5CFont": "0x80067508",
+    "GetJustification__5CFont": "0x800675ac",
+    "GetScale__5CFontRfT1": "0x80067574",
+    "SetColor__5CFontG6CColor": "0x800674f8",
+    "SetJustification__5CFontUi": "0x800675a4",
+    "SetScale__5CFontff": "0x80067590",
+    "_15CHeadsUpDisplay.bulletText": "0x802c5320",
+    "g_NumPlayers": "0x802c1b3c",
+    "g_viewport": "0x803e71c0"
+  },
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80177ee0",
+      "size": 668
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802acf40",
+      "size": 32
+    }
+  ]
+}

@@ -201,7 +201,9 @@ int ShellManager::IsCoopOnTop(unsigned char mask) {
 }
 int ShellManager::IsCoopOnTopFromPortNum(unsigned char port) { return coopJoin[0].port == port; }
 
-#ifdef DECOMP_COMPARE
+// The two helpers below are inferred: a package's group setter and the ports a control mask leaves free.
+static inline void SetGroupId(FEPackage *package, signed char group) { package->groupId = group; }
+static inline unsigned char OtherPorts(unsigned char mask) { return ~mask & 15; }
 // Inferred inline setter; the index is a parameter.
 static inline void SetQuadrantUsed(ShellManager *shell, int quadrant, int used) { shell->quadrantUsed[quadrant] = used; }
 
@@ -228,13 +230,12 @@ void ShellManager::DoCoopUnjoin(FEPackage *current, signed char controller) {
         FEList *list = &engine->packages;
         if (list) {
             unsigned long hash = FEHashUpper("MPWaitingJoin.fng");
-            FEPackage *other = (FEPackage *)list->head;
-            while (other && (other->hash != hash || other == current))
-                other = (FEPackage *)other->next;
-            if (other) {
-                unsigned char remaining = other->controlMask;
-                current->groupId = -1;
-                current->controlMask = ~remaining & 15;
+            for (FEPackage *other = (FEPackage *)list->head; other; other = (FEPackage *)other->next) {
+                if (other->hash == hash && other != current) {
+                    current->controlMask = OtherPorts(other->controlMask);
+                    SetGroupId(current, -1);
+                    break;
+                }
             }
         }
     } else if (players == 0) {
@@ -266,4 +267,3 @@ void ShellManager::DoCoopUnjoin(FEPackage *current, signed char controller) {
         }
     }
 }
-#endif

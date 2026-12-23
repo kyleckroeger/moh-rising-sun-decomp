@@ -76,7 +76,7 @@ def draw(r, rate, active, rotate, fog, throttle, mode):
                            (192, (0, 0, 1)), (200, (0, 1, 0))]:
         r.slot(CAM_VT, offset, lambda v=values: r.wf(r.rr(4), *v))
     r.wr(addr("_7CMatrix.s_ClassInit"), 1)
-    m = json.loads((ROOT / "config/GR8E69/comparisons/particle_render.json").read_text())
+    m = json.loads(ppc.unit_manifest("particle_render").read_text())
     externals = {k: int(v, 16) for k, v in m["externals"].items()}
     r.wr(externals["g_bThrottleParticles.6061"], int(throttle))
     r.wf(externals["throttleThreshold.6062"], 0)

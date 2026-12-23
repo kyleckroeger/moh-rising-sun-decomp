@@ -45,9 +45,11 @@ struct SFengColor {
     }
 };
 // One object's drawing state, indexed by its render context number. Name inferred.
+// The 32-byte alignment is inferred. It accounts for the 96-byte stride, the array offsets in both
+// owners and the address and size of g_Shell. ShellManager::RenderString also needs an alignment
+// above 4 to keep the color's offset in its loads.
 struct SFengRenderContext {
     EAGL::Transform transform;  // +0x00
     SFengColor color;           // +0x40
-    unsigned char unknown_50[16];
-};
+} __attribute__((aligned(32)));
 #endif

@@ -1,5 +1,4 @@
 // AI-assisted reconstruction from GR8E69. See docs/Rendering.md.
-#if defined(DECOMP_COMPARE)
 #include <math.h>
 #include <dolphin/mtx.h>
 #include <dolphin/gx/GXTransform.h>
@@ -8,11 +7,8 @@
 using namespace EAGL;
 using namespace EAGLInternal;
 
-// Inferred helper.
-struct Rect {
-    Rect(float l, float t, float r, float b) : left(l), top(t), right(r), bottom(b) {}
-    float left, top, right, bottom;
-};
+// Inferred: the clipped rectangle is kept as two corner points.
+struct Point { float x, y; };
 
 static inline float Radians(float degrees) {
     return degrees * 0.017453292f;
@@ -20,6 +16,7 @@ static inline float Radians(float degrees) {
 
 void ViewPort::SetShape(float x, float y, float width, float height, float near, float far) {
     float screenWidth, screenHeight;
+    Point low, high;
     privateData.x = (int)x;
     privateData.y = (int)y;
     privateData.width = (int)width;
@@ -31,19 +28,21 @@ void ViewPort::SetShape(float x, float y, float width, float height, float near,
     privateData.scissorWidth = (unsigned int)width;
     privateData.scissorHeight = (unsigned int)height;
 
-    Rect bounds(x, y, x + width, y + height);
+    low.x = x; low.y = y; high.x = x + width; high.y = y + height;
     privateData.context->GetSize(screenWidth, screenHeight);
-    if (bounds.left < 0.0f) bounds.left = 0.0f;
-    if (bounds.top < 0.0f) bounds.top = 0.0f;
-    if (bounds.right < 0.0f) bounds.right = 0.0f;
-    if (bounds.bottom < 0.0f) bounds.bottom = 0.0f;
-    if (bounds.left > screenWidth) bounds.left = screenWidth;
-    if (bounds.top > screenHeight) bounds.top = screenHeight;
-    if (bounds.right > screenWidth) bounds.right = screenWidth;
-    if (bounds.bottom > screenHeight) bounds.bottom = screenHeight;
-    privateData.fullScreen = bounds.left == 0.0f && bounds.top == 0.0f &&
-                             bounds.right == screenWidth && bounds.bottom == screenHeight;
-    float clippedWidth = bounds.right - bounds.left, clippedHeight = bounds.bottom - bounds.top;
+    if (low.x < 0.0f) low.x = 0.0f;
+    if (low.y < 0.0f) low.y = 0.0f;
+    if (high.x < 0.0f) high.x = 0.0f;
+    if (high.y < 0.0f) high.y = 0.0f;
+    if (low.x > screenWidth) low.x = screenWidth;
+    if (low.y > screenHeight) low.y = screenHeight;
+    if (high.x > screenWidth) high.x = screenWidth;
+    if (high.y > screenHeight) high.y = screenHeight;
+    if (low.x == 0.0f && low.y == 0.0f && high.x == screenWidth && high.y == screenHeight)
+        privateData.fullScreen = 1;
+    else
+        privateData.fullScreen = 0;
+    float clippedWidth = high.x - low.x, clippedHeight = high.y - low.y;
     if ((clippedWidth == width && clippedHeight == height) || clippedWidth * clippedHeight == 0.0f) {
         privateData.sideScale[0] = 1.0f;
         privateData.sideScale[1] = 1.0f;
@@ -52,10 +51,10 @@ void ViewPort::SetShape(float x, float y, float width, float height, float near,
     } else {
         float halfWidth = width * 0.5f, halfHeight = height * 0.5f;
         float cx = x + halfWidth, cy = y + halfHeight;
-        privateData.sideScale[0] = (cx - bounds.left) / halfWidth;
-        privateData.sideScale[1] = (bounds.right - cx) / halfWidth;
-        privateData.sideScale[2] = (cy - bounds.top) / halfHeight;
-        privateData.sideScale[3] = (bounds.bottom - cy) / halfHeight;
+        privateData.sideScale[0] = (cx - low.x) / halfWidth;
+        privateData.sideScale[1] = (high.x - cx) / halfWidth;
+        privateData.sideScale[2] = (cy - low.y) / halfHeight;
+        privateData.sideScale[3] = (high.y - cy) / halfHeight;
     }
     if (GetProjectionType() == 0)
         SetPerspective(privateData.fieldOfView, privateData.aspect,
@@ -96,4 +95,3 @@ void ViewPort::SetPerspective(float fov, float aspect, float near, float far) {
     privateData.sidePlanes[3].tangent = tanf(bottom);
     privateData.sidePlanes[3].sine = sinf(1.570796327f - bottom);
 }
-#endif

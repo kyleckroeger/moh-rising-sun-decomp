@@ -1,5 +1,4 @@
 // AI-assisted partial reconstruction from GR8E69; see docs/Animation.md and src/eagl_anim/NOTICE.
-#if defined(DECOMP_COMPARE)
 #include "EAGLAnim/FnStatelessQ.h"
 namespace EAGLAnim {
 union QuaternionBits {
@@ -8,6 +7,14 @@ union QuaternionBits {
 };
 static inline unsigned int ExpandComponent(unsigned short val) {
     return ((val & 0x8000) << 16) | ((val & 0x7fff) << 15);
+}
+// Stores the expanded bit pattern without a float conversion; helper names here are inferred.
+static inline void StoreComponent(float &out, unsigned short val) {
+    *reinterpret_cast<unsigned int *>(&out) = ExpandComponent(val);
+}
+static inline COORD4 &StatelessQuaternion(unsigned int slot, float *out) {
+    unsigned int byteOffset = sizeof(float) * slot;
+    return *reinterpret_cast<COORD4 *>(byteOffset + reinterpret_cast<unsigned int>(out));
 }
 bool FnStatelessQ::EvalSQT(float currTime, float *sqt, const BoneMask *boneMask) {
     if (mUseFPS)
@@ -26,13 +33,17 @@ bool FnStatelessQ::EvalSQT(float currTime, float *sqt, const BoneMask *boneMask)
             floorKey = floorTime;
         lerpReqd = currTime != floorTime;
         scale = currTime - floorTime;
+        if (floorKey >= anim->mNumKeys - 1)
+            lerpReqd = false;
     } else {
         if (floorTime < anim->mTimes[0])
             floorKey = 0;
         else {
-            int timeIndex = 0;
+            int timeIndex;
             if (mPrevKey != 0)
                 timeIndex = mPrevKey - 1;
+            else
+                timeIndex = 0;
             if (anim->mTimes[timeIndex] <= floorTime) {
                 while (timeIndex < anim->mNumKeys - 2 && anim->mTimes[timeIndex + 1] <= floorTime)
                     timeIndex++;
@@ -53,9 +64,9 @@ bool FnStatelessQ::EvalSQT(float currTime, float *sqt, const BoneMask *boneMask)
                 scale = (currTime - floorKeyTime) /
                         (static_cast<float>(anim->mTimes[floorKey]) - floorKeyTime);
         }
+        if (floorKey >= anim->mNumKeys - 1)
+            lerpReqd = false;
     }
-    if (floorKey >= anim->mNumKeys - 1)
-        lerpReqd = false;
     mPrevKey = floorKey;
     if (!boneMask) {
         if (mBoneMask)
@@ -83,7 +94,7 @@ bool FnStatelessQ::EvalSQT(float currTime, float *sqt, const BoneMask *boneMask)
                 float y = scale * (b.q.y - a.q.y) + a.q.y;
                 float z = scale * (b.q.z - a.q.z) + a.q.z;
                 float w = scale * (b.q.w - a.q.w) + a.q.w;
-                COORD4 &q = *reinterpret_cast<COORD4 *>(&out[dofIdx]);
+                COORD4 &q = StatelessQuaternion(dofIdx, out);
                 q.x = x;
                 q.y = y;
                 q.z = z;
@@ -92,22 +103,22 @@ bool FnStatelessQ::EvalSQT(float currTime, float *sqt, const BoneMask *boneMask)
         } else {
             for (i = 0; i < numBones; i++) {
                 dofIdx = boneIdxs[i] * 12;
-                out[dofIdx++] = anim->Uncompress2Float(*floorData++);
-                out[dofIdx++] = anim->Uncompress2Float(*floorData++);
-                out[dofIdx++] = anim->Uncompress2Float(*floorData++);
-                out[dofIdx++] = anim->Uncompress2Float(*floorData++);
+                StoreComponent(out[dofIdx++], *floorData++);
+                StoreComponent(out[dofIdx++], *floorData++);
+                StoreComponent(out[dofIdx++], *floorData++);
+                StoreComponent(out[dofIdx++], *floorData++);
             }
         }
-        numBones = anim->mNumConstBones;
-        if (numBones > 0) {
+        int numConst = anim->mNumConstBones;
+        if (numConst > 0) {
             unsigned short *constData = anim->GetConstData(data);
             unsigned char *constIdxs = anim->GetConstBoneIdx();
-            for (i = 0; i < numBones; i++) {
+            for (i = 0; i < numConst; i++) {
                 dofIdx = constIdxs[i] * 12;
-                out[dofIdx++] = anim->Uncompress2Float(*constData++);
-                out[dofIdx++] = anim->Uncompress2Float(*constData++);
-                out[dofIdx++] = anim->Uncompress2Float(*constData++);
-                out[dofIdx++] = anim->Uncompress2Float(*constData++);
+                StoreComponent(out[dofIdx++], *constData++);
+                StoreComponent(out[dofIdx++], *constData++);
+                StoreComponent(out[dofIdx++], *constData++);
+                StoreComponent(out[dofIdx++], *constData++);
             }
         }
     } else {
@@ -128,11 +139,12 @@ bool FnStatelessQ::EvalSQTMask(float currTime, float *sqt, const BoneMask *boneM
     unsigned short *floorData = anim->GetFrameData(data, floorKey);
     unsigned char *boneIdxs = anim->mBoneIdxs;
     int i, dofIdx;
+    unsigned short *floorPtr;
     if (lerpReqd && floorKey < anim->mNumKeys - 1) {
         unsigned short *ceilData = anim->GetFrameData(data, floorKey + 1);
         for (i = 0; i < numBones; i++) {
             if (boneMask->GetBone(boneIdxs[i])) {
-                unsigned short *floorPtr = floorData + i * 4;
+                floorPtr = floorData + i * 4;
                 unsigned short *ceilPtr = ceilData + i * 4;
                 QuaternionBits a, b;
                 a.bits[0] = ExpandComponent(*floorPtr++);
@@ -148,7 +160,7 @@ bool FnStatelessQ::EvalSQTMask(float currTime, float *sqt, const BoneMask *boneM
                 float y = scale * (b.q.y - a.q.y) + a.q.y;
                 float z = scale * (b.q.z - a.q.z) + a.q.z;
                 float w = scale * (b.q.w - a.q.w) + a.q.w;
-                COORD4 &q = *reinterpret_cast<COORD4 *>(&out[dofIdx]);
+                COORD4 &q = StatelessQuaternion(dofIdx, out);
                 q.x = x;
                 q.y = y;
                 q.z = z;
@@ -158,31 +170,29 @@ bool FnStatelessQ::EvalSQTMask(float currTime, float *sqt, const BoneMask *boneM
     } else {
         for (i = 0; i < numBones; i++) {
             if (boneMask->GetBone(boneIdxs[i])) {
-                unsigned short *floorPtr = floorData + i * 4;
+                floorPtr = floorData + i * 4;
                 dofIdx = boneIdxs[i] * 12;
-                out[dofIdx++] = anim->Uncompress2Float(*floorPtr++);
-                out[dofIdx++] = anim->Uncompress2Float(*floorPtr++);
-                out[dofIdx++] = anim->Uncompress2Float(*floorPtr++);
-                out[dofIdx++] = anim->Uncompress2Float(*floorPtr++);
+                StoreComponent(out[dofIdx++], *floorPtr++);
+                StoreComponent(out[dofIdx++], *floorPtr++);
+                StoreComponent(out[dofIdx++], *floorPtr++);
+                StoreComponent(out[dofIdx++], *floorPtr++);
             }
         }
     }
-    numBones = anim->mNumConstBones;
-    if (numBones > 0) {
+    int numConst = anim->mNumConstBones;
+    if (numConst > 0) {
         unsigned short *constData = anim->GetConstData(data);
         unsigned char *constIdxs = anim->GetConstBoneIdx();
-        for (i = 0; i < numBones; i++) {
+        for (i = 0; i < numConst; i++) {
             if (boneMask->GetBone(constIdxs[i])) {
                 dofIdx = constIdxs[i] * 12;
-                out[dofIdx++] = anim->Uncompress2Float(*constData++);
-                out[dofIdx++] = anim->Uncompress2Float(*constData++);
-                out[dofIdx++] = anim->Uncompress2Float(*constData++);
-                out[dofIdx++] = anim->Uncompress2Float(*constData++);
+                StoreComponent(out[dofIdx++], *constData++);
+                StoreComponent(out[dofIdx++], *constData++);
+                StoreComponent(out[dofIdx++], *constData++);
+                StoreComponent(out[dofIdx++], *constData++);
             }
         }
     }
     return true;
 }
 } // namespace EAGLAnim
-
-#endif

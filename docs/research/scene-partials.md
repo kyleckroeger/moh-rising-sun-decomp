@@ -37,15 +37,35 @@ inferred from one copy that clears the archive pointer.
 
 ## Remaining differences
 
-Twenty-two comparisons are closer, among them `CVolCapsule::TestVisibility` (58.76%
-to 96.13%), the collision database line query (65.92% to 93.09%),
+The first batch left these comparisons closer, among them `CVolCapsule::TestVisibility` (58.76%
+to 96.13%),
 `DynamicLoader::Initialize` (73.14% to 95.07%) and `CSoldierObject::Init` (92.00% to
 99.04%). The eight lit compartment drawing functions are closer too. The original
 converts light colors with quantized stores written straight into the color, which
 suggests the SDK's inline assembly helper; the source does not use it.
 
-`GetSquaredDistanceBetweenSegments` generates the original code only with
-`-ffast-math`. Nothing else shows that flag for its file, so it stays a comparison.
+## Second batch
+
+Eight more functions add 27,224 bytes, to 2,289,088 (91.856284%): the box and box test
+(9,940 bytes), `CParticleSystem::Render` (6,084), `CStaticMesh::Init` (5,264), the
+collision database line query, `GetSquaredDistanceBetweenSegments`,
+`InitDecalFromCollision`, the `InitGeomExt` model loop and
+`CSoldierObject::UpdateAnimation`. `CCompartment::Init` rises from 86.36% to 99.95%:
+it has every original instruction, and only some register numbers differ.
+
+### `-ffast-math` by file
+
+Three of these match only with `-ffast-math`. As with `hierobject.cpp` and
+`HeadsUpDisplay.cpp`, the flag is applied to the whole file, never to one function:
+
+| File | Linked units with the flag | Evidence |
+| --- | ---: | --- |
+| `Soldier_object.cpp` | 53 | `UpdateAnimation` needs it. All other units stay exact. `HandleBulletCollision` and `LipSyncFilterUpdate` had negated comparisons such as `!(side >= -0.7071f)`; with the flag, plain comparisons match. |
+| `particlesystem.cpp` | 40 | `Render` needs it. All other units stay exact. |
+| `line.cpp` | 6 | The segment distance needs it. The five neighboring line units stay exact. Only the segment function has a recorded file, so their membership is inferred from address and class. |
+
+A unit that is exact with and without the flag says nothing about it, so the evidence is
+weakest for the last two files.
 
 ## Checks
 

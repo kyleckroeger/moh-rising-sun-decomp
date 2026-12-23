@@ -794,14 +794,11 @@ projection and the viewport centre. `EndView` also appears inline in `ReBegin`, 
 gives an inline body, emitted through the same `#pragma interface` and `#pragma implementation`
 arrangement as the render context bases.
 
-`SetShape` and `SetPerspective` are maintained together as a comparison
-with their complete constant pool. The shape stores integer coordinates,
+`SetShape` and `SetPerspective` match together with their complete constant pool. The shape stores integer coordinates,
 clips each edge to the context dimensions, and uses the clipped spans to
 derive four side scales. A full-size or zero-area intersection uses unit
 scales. Perspective setup writes both projection views and updates each
-side's tangent and complementary sine. Stack temporaries, instruction
-order and the internal call displacement differ. `SetShape` scores
-80.216350% and `SetPerspective` scores 96.347824% in objdiff. PowerPC fixtures cover
+side's tangent and complementary sine. PowerPC fixtures cover
 partially visible, full, empty and fractional rectangles in both projection
 modes, with stubbed context, matrix, trigonometry and GX calls.
 
@@ -1047,11 +1044,10 @@ Three comparisons remain in this record.
 - The safe-area calculation rounds each edge toward zero. Its X inset
   literal at 0x8029956c precedes the double-aligned pool at 0x80299570.
   The X multiplication exchanges two input registers.
-- The EAGL constructor shares [camera initialization](../include/game/CameraInit.h)
-  with the player constructor. Intermediate table stores, scheduling,
-  stack use and register allocation differ.
-- The file initializer writes to the existing fog storage. Its generated
-  register and store sequence differs. The separate startup entry and
+- The EAGL constructor matches with a real [camera member](Camera.md#embedded-camera-initialization)
+  and two viewports. The inferred viewport constructor stores its width and height
+  arguments as the right and bottom edges.
+- The file initializer builds the fog object and matches. The separate startup entry and
   its four-byte pointer at 0x802959bc call the original initializer.
 
 [Isolated PowerPC tests](../tests/test_gamecube_screen.py) compare the
@@ -1191,13 +1187,12 @@ and literal placement without exercising hardware rendering.
 
 These functions compile under existing unit profiles with `DECOMP_COMPARE`.
 Native similarity measures instruction correspondence. The original code
-remains in the verified image for each path in the table. `ExecuteDraw` and
-`CCompartment::Draw`, also described here, now match.
+remains in the verified image for each path in the table. `ExecuteDraw`,
+`InitDecalFromCollision` and `CCompartment::Draw`, also described here, now match.
 
 | Function | Similarity | Main remaining differences |
 | --- | ---: | --- |
 | CDecalManager::AcquireDecal | 99.62% | Registers for the list-size walk |
-| CDecalManager::InitDecalFromCollision | 66.37% | Vector temporaries, cross products and transformed corner stores |
 | CGlareResource::Init | 99.85% | The first zero constant uses f0 instead of f11 |
 | CGlare::IsVisible | 77.36% | Stack addresses and copying the temporary position into COORD3 |
 

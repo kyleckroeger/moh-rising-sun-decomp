@@ -1,5 +1,4 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/level-setup.md.
-#ifdef DECOMP_COMPARE
 #include "Compartment.h"
 #include "CompartmentGeometry.h"
 #include "EAGLModel.h"
@@ -7,19 +6,23 @@
 
 extern "C" void *DWI_alloc(const char *, int, int);
 
+// Inferred: same accessor as in compartment_symbol_build.cpp.
+static inline EAGL::Model *&ModelAt(EAGL::Model **start, int n) { return start[n]; }
+
 void CCompartment::InitGeomExt(PartitionNode *root) {
     int total = models.end() - models.begin();
     for (int i = 0; i < total; ++i) {
-        EAGL::Model *model = models.start[i];
+        EAGL::Model *model = ModelAt(models.start, i);
         VariableMap map(model->groupCount);
         VariableMap &m = map;
         m.slots = (unsigned int **)DWI_alloc("source/compartment/compartment.cpp:1057", m.capacity(), 1024);
         g_pGeomExtMap = &map;
         int count = 0;
         InitGeomExt(root, i, model, count);
-        EAGL::Model::Variable *v = model->variableTable.variables;
-        EAGL::Model::Variable *end = v + model->variableTable.count;
-        for (; v != end; ++v) {
+        EAGL::Model::VariableTable::Iterator it(model->variableTable.variables);
+        EAGL::Model::VariableTable::Iterator end = model->variableTable.end();
+        for (; it.variable != end.variable; ++it.variable) {
+            EAGL::Model::Variable *v = it.variable;
             const char *text = v->name;
             int side;
             switch (*text) {
@@ -51,4 +54,3 @@ void CCompartment::InitGeomExt(PartitionNode *root) {
         g_pGeomExtMap = 0;
     }
 }
-#endif

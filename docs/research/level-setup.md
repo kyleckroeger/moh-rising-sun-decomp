@@ -1,7 +1,8 @@
 # Level images, model variables and texture binding
 
-The later [scene and collision follow-up](scene-partials.md) matches `BuildSymbolLookup` and
-`GetVariableFromSymbolLookup`.
+The later [scene and collision follow-up](scene-partials.md) matches `BuildSymbolLookup`,
+`GetVariableFromSymbolLookup` and the `InitGeomExt` model loop. `CCompartment::Init`
+is at 99.95%.
 Measurements below are those of the original batch.
 
 This AI-assisted reconstruction uses the GR8E69 Disc 1 revision 0 executable, its symbols and the project's existing ProDG 3.8.1 profiles. Field names describe accesses in the executable. The headers expose the portions used here and do not establish complete disc formats. The EAGL loader declarations retain the [NFS attribution](../../src/eagl_loading/NOTICE).

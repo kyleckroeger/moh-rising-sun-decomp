@@ -1,0 +1,47 @@
+{
+  "id": "ai_CoverPointPeek",
+  "source": "src/ai/CoverPointPeek.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800e21d8",
+      "size": 332
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a31b4",
+      "size": 12
+    }
+  ],
+  "functions": [
+    {
+      "name": "GetPeekLocation__11CCoverPoint",
+      "address": "0x800e21d8",
+      "size": 332,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "GetDirectionVector__C11CCoverPointR8CVector3": "0x800e2148",
+    "GetStyle__C11CCoverPoint": "0x800e1b48",
+    "GetModifiedPosition__C11CCoverPointR8CVector3": "0x800e1c18"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "CoverPoint.cpp",
+  "original_file_index": 1006
+}

@@ -1,5 +1,4 @@
-// AI-assisted partial reconstruction from GR8E69; see docs/Script.md.
-#if defined(DECOMP_COMPARE)
+// AI-assisted reconstruction from GR8E69; see docs/Script.md.
 #include "CameraShake.h"
 #include "SceneNode.h"
 #include "SceneObjects.h"
@@ -16,14 +15,16 @@ void BIFunc_PlayVibrationEvent(int **stack, void *) {
     float strength = *(float *)(*stack - (count - 3));
     int flags = *(*stack - (count - 4));
     int player;
+    IMovingSceneNode *object;
     if (g_bInMultiplayerMode) {
         if (!g_pBSObject->gameObject->GetSceneNode()->AsPlayerObject()) {
             CVector3 position;
             g_pBSObject->gameObject->GetSceneNode()->GetPosition(position);
-            player = ((IMovingSceneNode *)g_scene.FindClosestPlayer(position))->GetPlayerIndex();
+            object = (IMovingSceneNode *)g_scene.FindClosestPlayer(position);
+            player = object->GetPlayerIndex();
         } else {
-            player = ((IMovingSceneNode *)g_pBSObject->gameObject->GetSceneNode()->AsPlayerObject())
-                         ->GetPlayerIndex();
+            object = (IMovingSceneNode *)g_pBSObject->gameObject->GetSceneNode()->AsPlayerObject();
+            player = object->GetPlayerIndex();
         }
     } else {
         player = ((IMovingSceneNode *)g_scene.GetPlayer(0))->GetPlayerIndex();
@@ -31,5 +32,3 @@ void BIFunc_PlayVibrationEvent(int **stack, void *) {
     g_inputMgr.SetFeedback(player, effect, flags, strength, duration);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].stackAdjustment;
 }
-
-#endif

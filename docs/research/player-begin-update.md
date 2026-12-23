@@ -2,8 +2,9 @@
 
 The guarded source for `CPlayerObject::BeginUpdate(float)` covers GR8E69 Disc 1
 at `0x800ad7d0` through `0x800b098f`. The original spans 12,736 bytes.
-ProDG 3.8.1 emits 12,572 bytes with the `player_mounted_gun` profile.
-The whole-function objdiff score is 88.62%. This is a comparison only.
+ProDG 3.8.1 emits all 12,736 bytes with the `player_mounted_gun` profile, and
+13 of the 3,184 instructions differ. The whole-function objdiff score is 99.92%.
+This is a comparison only.
 The exact linked image continues to use the original routine.
 
 Codex adapted [Frontline’s player.cpp](https://github.com/kyleckroeger/moh-frontline-decomp/blob/0c72cd69ec2edfdf286e1ebfe90cb466daaca801/src/game/player.cpp)
@@ -55,8 +56,10 @@ the complete eight bytes. The four mutable oscillation values occupy
 `0x802c2614` through `0x802c2623`.
 
 The candidate preserves the sequence of direct and indirect call sites.
-Differences include a 584-byte stack frame versus the original 616 bytes,
-register allocation, temporary vector stores and conditional branches.
+Three differences remain: two exchanged registers, the order of two constant
+loads in the multiplayer air branch and the position of one address calculation.
+An earlier draft had the two grounded forward arms of single player exchanged.
+The original multiplies by `PHYS_RUNSPEED` when moving forward.
 [The frame fixtures](../../tests/test_player_begin_update.py) use the
 pinned original and optional Unicorn to compare 23 complete calls with
 controlled inputs and dependencies. They compare the player bytes,

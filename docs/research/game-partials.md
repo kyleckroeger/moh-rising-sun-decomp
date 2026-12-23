@@ -48,12 +48,35 @@ by ordering independent assignments, so another order may match as well.
 - `ai_filter_combat` generates the original instructions for all of its functions but
   is not linked. Its pool also serves `CAIFilterPlayerObject`'s constructor, which
   reserves one register more than the original.
-- `IsObjectInLineOfSight` with three arguments and a flag matches in
-  `AIObjectLineOfSight.cpp`. The other overload does not, so the file stays a
-  comparison.
 - `LoadWeaponParameters`, `InitProperties`, `ChooseTarget`, `CThrownObject::Init`,
-  `DisplayHintText`, `DisplayPrompt`, `CProjector::Attach`, `CalcMove` and
-  the player's `BeginUpdate` are closer but still differ.
+  `CProjector::Attach` and `CalcMove` are closer but still differ.
+
+## Second batch
+
+Nineteen more functions add 19,736 bytes, to 2,308,824 (92.648248%): the object query
+`GetObjInfo` (6,228 bytes), the player's `Init`, constructor, destructor and
+`PlaySounds`, `CInputManager::Update`, both remaining `IsObjectInLineOfSight`
+overloads, the EAGL screen constructor and fog initializer, the prompt and hint
+display functions, `PlayVibrationEvent`, `Soldier_GetObjInfo`,
+`SearchNonAITargetsInFieldOfView`, `GetPeekLocation`, `AIGetDistanceToTargetXY` and
+`CGraph::GetValue`. The player's `BeginUpdate` rises from 91.64% to 99.92% and
+`GbaThreadMain` from 79.38% to 99.11%.
+
+- **Real classes.** The player and screen constructors use classes with bases and
+  members in place of storage and helper calls. The members of `ISceneNode` appear only
+  under the `SCENE_NODE_MEMBERS` macro, so other units are unaffected.
+- **Joined source.** [`display_prompts.cpp`](../../src/script/display_prompts.cpp) holds
+  four neighboring functions that share one constant pool.
+- **Named flag.** The three prompt functions name `g_bCoopMultiplayer` through a
+  reference before the text is placed. The original forms its address that early, but
+  how the source did so is unknown.
+- **Initial null.** `Soldier_GetObjInfo` starts its node at null and always replaces it.
+  The original keeps that zero in the node's register, and Frontline's sibling function
+  has the same line.
+- **Order found by search.** Some runs of independent assignments in the player's
+  constructor and `Init` were ordered by trying permutations. Other orders may match.
+- **Filter constructor.** `CAIFilterPlayerObject`'s constructor is still unmatched. A
+  draft matches only with a calculation whose result is unused, so it was not accepted.
 
 ## Checks
 

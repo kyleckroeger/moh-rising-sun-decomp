@@ -1,6 +1,5 @@
 // Codex-assisted adaptation from Frontline src/game/Soldier_object.cpp (CC0).
 // See docs/research/frontline-mid.md for GR8E69 evidence.
-#if defined(DECOMP_COMPARE)
 #include "SceneObjects.h"
 #include "MathFun.h"
 
@@ -21,12 +20,13 @@ void CSoldierObject::UpdateAnimation(float dt) {
     if (faceAnimationPending)
         faceAnimationPending = 0;
     if (expression.current >= 0) {
+        int none = -1;
         if (expression.currentBlend == 0.0f && expression.pending >= 0) {
             expression.current = expression.pending;
             expression.currentBlend = expression.pendingBlend;
             expression.currentRate = 0.0f;
             expression.currentTime = expression.pendingTime;
-            expression.pending = -1;
+            expression.pending = none;
         }
         for (int i = 0; i < 2; ++i)
             AdvanceBlend(&expression.currentBlend, &expression.currentRate, (&expression.currentTime)[i], i);
@@ -53,4 +53,3 @@ void CSoldierObject::UpdateAnimation(float dt) {
         blink = blinkTimer / blinkPhaseEnd[0];
     jaw.Update(dt);
 }
-#endif

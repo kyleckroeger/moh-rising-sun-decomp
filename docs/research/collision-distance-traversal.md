@@ -1,8 +1,9 @@
 # Collision distances and database traversal
 
 The later [scene and collision follow-up](scene-partials.md) matches the triangle nearest point, both box queries,
-sphere visibility and the four volume traversals. The line distance, capsule
-visibility and line query remain comparisons with higher scores.
+sphere visibility and the four volume traversals. It also matches the
+line distance and the line query. Capsule visibility remains a comparison with a
+higher score.
 Measurements below are those of the original batch.
 
 This follow-up reconstructs eleven complete GR8E69 functions spanning **14,920

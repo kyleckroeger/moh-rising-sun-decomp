@@ -1,8 +1,9 @@
 // AI-assisted partial GR8E69 reconstruction. See docs/Rendering.md.
-#ifdef DECOMP_COMPARE
 #include "DecalStorage.h"
 #include "Volume.h"
 #include "CMatrix.h"
+#include "CollisionProjection.h"
+#include "CollisionVector.h"
 
 float MathFunRandomRealSigned(float, float);
 float MathFunRandomReal(float, float);
@@ -15,23 +16,16 @@ struct DecalFrame : CMatrix {
     }
 };
 
-static inline CVector3 Cross(const CVector3 &a, const CVector3 &b) {
-    return CVector3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
+// Helper names are inferred.
+static inline void Negate(CVector3 &v) {
+    v.x = -v.x;
+    v.y = -v.y;
+    v.z = -v.z;
 }
-static inline void Vertex(COORD3 &v, float x, float y) {
+static inline void SetCoord(COORD3 &v, float x, float y, float z) {
     v.x = x;
     v.y = y;
-    v.z = 0.005f;
-}
-static inline void ToWorld(COORD3 &point, const CMatrix &frame) {
-    CVector3 in(point.x, point.y, point.z);
-    CVector3 out;
-    out.Set(in.x * frame.row[0].x + in.y * frame.row[1].x + in.z * frame.row[2].x + frame.row[3].x,
-            in.x * frame.row[0].y + in.y * frame.row[1].y + in.z * frame.row[2].y + frame.row[3].y,
-            in.x * frame.row[0].z + in.y * frame.row[1].z + in.z * frame.row[2].z + frame.row[3].z);
-    point.x = out.x;
-    point.y = out.y;
-    point.z = out.z;
+    v.z = z;
 }
 
 void CDecalManager::InitDecalFromCollision(Decal &decal, const SClsnContact *contact, bool reverse) {
@@ -56,18 +50,18 @@ void CDecalManager::InitDecalFromCollision(Decal &decal, const SClsnContact *con
 
     CVector3 normal(contact->normal);
     if (reverse) {
-        normal.x = -normal.x;
-        normal.y = -normal.y;
-        normal.z = -normal.z;
+        Negate(normal);
     }
-    CVector3 right, front, axis;
-    if (!(__builtin_fabsf(normal.z) >= __builtin_fabsf(normal.x))) {
-        axis.Set(0, 0, -1);
+    CVector3 right, front;
+    if (!((float)fabs(Component(normal, 2)) >= (float)fabs(Component(normal, 0)))) {
+        CVector3 axis(0, 0, -1);
+        CrossProduct(front, normal, axis);
+        CrossProduct(right, front, normal);
     } else {
-        axis.Set(-1, 0, 0);
+        CVector3 axis(-1, 0, 0);
+        CrossProduct(front, normal, axis);
+        CrossProduct(right, front, normal);
     }
-    front = Cross(normal, axis);
-    right = Cross(front, normal);
 
     DecalFrame frame, spin;
     frame.SetRight(right);
@@ -80,16 +74,23 @@ void CDecalManager::InitDecalFromCollision(Decal &decal, const SClsnContact *con
 
     // The stored corners follow the original strip layout. Submission uses 0, 2, 3, 1.
     float scale = MathFunRandomReal(minimum, maximum);
-    width *= scale;
-    height *= scale;
-    Vertex(decal.vertices[0], -width, height);
-    Vertex(decal.vertices[2], width, height);
-    Vertex(decal.vertices[3], width, -height);
-    Vertex(decal.vertices[1], -width, -height);
-    ToWorld(decal.vertices[0], frame);
-    ToWorld(decal.vertices[2], frame);
-    ToWorld(decal.vertices[3], frame);
-    ToWorld(decal.vertices[1], frame);
+    float w = width * scale;
+    float h = height * scale;
+    SetCoord(decal.vertices[0], -w, h, 0.005f);
+    SetCoord(decal.vertices[2], w, h, 0.005f);
+    SetCoord(decal.vertices[3], w, -h, 0.005f);
+    SetCoord(decal.vertices[1], -w, -h, 0.005f);
+    CVector3 in, out;
+    in.Set(decal.vertices[0].x, decal.vertices[0].y, decal.vertices[0].z);
+    CollisionViewPoint(out, frame, in);
+    SetCoord(decal.vertices[0], out.x, out.y, out.z);
+    in.Set(decal.vertices[2].x, decal.vertices[2].y, decal.vertices[2].z);
+    CollisionViewPoint(out, frame, in);
+    SetCoord(decal.vertices[2], out.x, out.y, out.z);
+    in.Set(decal.vertices[3].x, decal.vertices[3].y, decal.vertices[3].z);
+    CollisionViewPoint(out, frame, in);
+    SetCoord(decal.vertices[3], out.x, out.y, out.z);
+    in.Set(decal.vertices[1].x, decal.vertices[1].y, decal.vertices[1].z);
+    CollisionViewPoint(out, frame, in);
+    SetCoord(decal.vertices[1], out.x, out.y, out.z);
 }
-
-#endif

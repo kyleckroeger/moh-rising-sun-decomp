@@ -916,7 +916,7 @@ result order are written with their case groups in that order.
 | `script_load_one_shot_sound_bank` | `LoadOneShotSoundBank` | `0x801060ac` | 172 |
 | `script_set_sound_zone` | `SetSoundZone` | `0x80106158` | 84 |
 | `script_debug_init_from_trigger` | `DebugInitFromTrigger` | `0x801061ac` | 48 |
-| `script_display_prompt_text` | `DisplayPromptText`, `DisplayPromptInteger` | `0x80106cfc` | 676 |
+| `script_display_hint_text` | `DisplayHintText`, `DisplayPrompt`, `DisplayPromptText`, `DisplayPromptInteger` | `0x80106644` | 2,396 |
 | `script_tutorial_text` | `DisplayBIGPromptText`, `DisplayTutorialText`, `KillTutorialText` and 2 more | `0x80106fa0` | 240 |
 | `script_play_sound_from_input_trigger` | `PlaySoundFromInputTrigger`, `PlaySoundAtOffset`, `PlaySound` | `0x80107098` | 604 |
 | `script_play_sound_from_input_trigger2` | `PlaySoundFromInputTrigger2`, `PlaySoundAtOffset2` | `0x80107500` | 412 |
@@ -1219,19 +1219,13 @@ emitter. The script caller assumes a recognized layout and a valid position
 when needed. Actions 0 and 1 send and convert a zero result to -1. Actions
 2 and 3 require a positive handle. Action 4 skips scaling and returns -12.
 
-Four more functions remain comparison-only. The first three differ in
-register allocation and instruction order around the display and wrapping
-loops. The explicit read-only sections map the observed horizontal position
-and duration constants. All generated data is verified. The sound wrapper
-also differs in its argument loads and stack layout. Its comparison includes
-the three linked dispatchers as exact context. The results below come from
-`python3 tools/comparisons.py`.
+`displayPromptBuffer`, `DisplayHintText` and `BIFunc_DisplayPrompt` [match](research/game-partials.md#second-batch).
+The sound wrapper remains comparison-only. It differs in its argument loads and
+stack layout. Its comparison includes the three linked dispatchers as exact
+context.
 
 | Function | Target bytes | Compiled bytes | Objdiff similarity |
 | --- | ---: | ---: | ---: |
-| `displayPromptBuffer` | 592 | 592 | 96.378380% |
-| `BIFunc_DisplayPrompt` | 924 | 912 | 91.363640% |
-| `DisplayHintText` | 796 | 784 | 91.944725% |
 | `BIFunc_AEMSEvent` | 540 | 552 | 91.681480% |
 
 `tests/test_scheduled_scripts.py` runs bounded original and native PowerPC
@@ -1239,16 +1233,10 @@ cases for distance, lost targets, angular checks, ID and slot rollover,
 wrapping, display order and sound actions. Scene access, presentation,
 math and sound calls use stubs. These tests do not boot the game.
 
-## Maintained partial built-ins
+## Soldier query and vibration
 
-Two wrappers from the earlier PR #31 follow-up remain registered comparisons
-using the accepted ProDG 3.8.1 built-in profile. Their 844 target bytes
-earn similarity only.
-
-| Built-in (`BIFunc_` omitted) | Target bytes | Compiled bytes | Objdiff similarity |
-| --- | ---: | ---: | ---: |
-| `Soldier_GetObjInfo` | 312 | 312 | 99.81% |
-| `PlayVibrationEvent` | 532 | 484 | 90.90% |
+`Soldier_GetObjInfo` (312 bytes) and `PlayVibrationEvent` (532 bytes) [match](research/game-partials.md#second-batch)
+with the ProDG 3.8.1 built-in profile.
 
 `Soldier_GetObjInfo` resolves the explicit soldier script object's node and uses
 the same query helper and integer/float return protocol as the accepted
@@ -1267,8 +1255,7 @@ duration without adding validation. Its separate four-byte pool at `0x802a5ecc`
 does not overlap the accepted path-scale storage. The soldier query verifies
 its complete four-byte pool at `0x802a5a54`.
 
-Argument/output scheduling and vibration temporaries
-remain unmatched. [Batch verification](research/shortlist-partials.md) records
+[Batch verification](research/shortlist-partials.md) records
 isolated original/native checks for these paths; external callees are stubbed
 and the game has not been tested.
 
@@ -1292,8 +1279,7 @@ bytes**, with the same ProDG 3.8.1 profile:
 `GetObjInfo`'s integer local precedes its boolean local, reproducing the original
 initialization-store order. A plain, function-scope float temporary and a
 `volatile int` read reproduce the by-reference result's store/load sequence.
-This accepts only the 256-byte wrapper; the 6,228-byte query helper at
-`0x80103960` and `Soldier_GetObjInfo` remain original context. The trigger-noise
+The 6,228-byte query helper at `0x80103960` was matched later. The trigger-noise
 wrapper reuses the flag local for the selected noise type, preserving its lifetime
 across vector construction. `EjectHelmet` uses a descriptive inline `ClearVector`
 helper and a local vector pointer; these are reconstruction choices, not recovered
@@ -2375,17 +2361,16 @@ They cover repeated firing angles, rejected pitches, attachment lookup,
 impact visitation, the order of teleport attempts and the stack behavior
 of ejection. In-game results remain untested.
 
-Two of the four handlers described here are comparison-only. The attachment explosion
+One of the four handlers described here is comparison-only. The attachment explosion
 still constructs an explosion when its position was never filled in.
 `AIGetDistanceToTargetXY` copies a 12-byte target and returns a squared
 distance. `SetAccuracy` writes the selector even outside levels 0–2.
 `TeleportToPlayerByNavPoint` detaches a soldier, sets its position and
-passes the trigger's Euler Z angle to the yaw slot. The last two match.
+passes the trigger's Euler Z angle to the yaw slot. The last three match.
 
 | Comparison-only handler | Original size | Differing bytes | Objdiff | Remaining difference |
 | --- | ---: | ---: | ---: | --- |
 | `CreateExplosionAtAttachPoint` | 656 | 7 | 99.79% | Stack and script object register selection |
-| `AIGetDistanceToTargetXY` | 184 | 108 | 94.07% | Target copy and call setup |
 
 ## Object information setter
 
@@ -2411,7 +2396,7 @@ stubbed scene, trigger, weapon and targeting calls.
 
 The 6,228-byte helper at `0x80103960` takes a numeric selector, a target
 slot, a float argument and a receiver. It writes the caller's output slots
-selectively. The two script wrappers provide the defaults. The guarded
+selectively. The two script wrappers provide the defaults. The matched
 [source](../src/script/object_query.cpp) follows the dispatch and calls in
 GR8E69, including the second scene-node resolution in selector 10.
 
@@ -2430,13 +2415,14 @@ Selector 37 needs special care. `GetScriptPosition` fills the vector at
 stack offset `+0x18`, but the subtraction reads a different local at
 `+0x48`. Only its fourth component has been initialized. The result depends
 on previous stack contents. Reading those uninitialized coordinates in C++
-has undefined behavior. The comparison keeps this discrepancy visible.
+has undefined behavior. The source keeps this discrepancy visible.
 [The isolated tests](../tests/test_object_query.py) run that path on fresh
 zeroed stacks and check its call sequence. They cannot establish a portable
 result for this selector. Selectors 4, 36, 50 and 51 leave the outputs alone.
 
-The native comparison emits 6,196 bytes with 96.98% objdiff similarity.
-Dispatch branches and later instruction positions differ. The property
+The function matches all 6,228 bytes. The source lists selectors 39 to 43 as one
+range that returns: the branch tree is balanced for one range there, but its exact
+bounds are inferred. The property
 names share storage with neighboring built-ins, including the object setter.
 Run `python3 tools/comparisons.py` to reproduce this measurement. The
 verified image still uses the original helper.

@@ -1,6 +1,6 @@
 # Frontline-derived collision batch
 
-The later [scene and collision follow-up](scene-partials.md) matches `BoxBoxTest`, `boxline_testaxis`, the box and plane
+The later [scene and collision follow-up](scene-partials.md) matches the box and box test, `BoxBoxTest`, `boxline_testaxis`, the box and plane
 test, the CDB box tests against spheres and triangles, and the triangle tests
 against boxes, capsules and lines.
 Measurements below are those of the original batch.

@@ -294,8 +294,6 @@ An alert updates that minimum and clears both flags. The original
 | Measured comparison | Target bytes | Native bytes | Differing bytes | Objdiff |
 | --- | ---: | ---: | ---: | ---: |
 | `CAISoldierObject::ChooseTarget` | 1,384 | 1,384 | 15 | 98.82370% |
-| `CAIObject::IsObjectInLineOfSight` with target | 480 | 484 | 132 | 97.00000% |
-| `CAIObject::IsObjectInLineOfSight` with eye | 312 | 312 | 16 | 97.07692% |
 
 The soldier keeps a two-point bias for a valid current target. The later
 script scan uses a fixed threshold and the last qualifying entry wins.
@@ -304,8 +302,8 @@ and an AI target already exists. The exact historical name and purpose of
 that word are unknown. Current differences are temporary lifetimes in
 target copies and map traversal, plus early store order.
 
-The sight routines share the two height arrays with the already linked
-`ai_AIObjectLineOfSight` unit. Both reject status bit 8 and out-of-range
+The two sight routines match and share the height arrays with the other functions
+of the `ai_AIObjectSightProbes` unit. Both reject status bit 8 and out-of-range
 points. The overload with a target ignores its scene node and raises the
 probe only for an AI target. The other always uses the two heights.
 Address hoisting changes the first frame and register allocation. The

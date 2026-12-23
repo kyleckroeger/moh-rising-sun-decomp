@@ -1,5 +1,4 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/static-mesh-init.md.
-#ifdef DECOMP_COMPARE
 #include "profile.h"
 #include <string.h>
 #include "StaticMeshShapes.h"
@@ -62,11 +61,38 @@ static inline ShapeVector *Shapes(AnimShapeList *list) {
     return reinterpret_cast<ShapeVector *>(list);
 }
 
-static inline void ReadBlock(Serialize::Any &stream, const SerializedBlock &block) {
+// Inferred: one 128-byte aligned block in the stream; the size is rounded up to the alignment.
+struct MeshBlock {
+    void *pointer;
+    void *data;
+    unsigned int size;
+    unsigned int align;
+    MeshBlock(void *&pointer, unsigned int size, unsigned int alignment) : pointer(&pointer), data(pointer), size(size) {
+        align = alignment;
+        this->size = RoundUp(this->size, align);
+    }
+};
+
+static inline void ReadBlock(Serialize::Any &stream, void *&data, unsigned int size) {
+    MeshBlock block(data, size, 128);
     if (stream.serialize_ptr(block.pointer, block.data)) {
         stream.start(block.data, block.size, block.align);
         stream.serialize(block.data, 1, block.size);
         stream.finish(block.data);
+    }
+}
+
+static inline void ReadMaterial(Serialize::Any &stream, MaterialAnim *&slot) {
+    if (stream.serialize_ptr(&slot, slot)) {
+        stream.start(slot, sizeof(MeshMaterial), 4);
+        MeshMaterial &m = *(MeshMaterial *)slot;
+        stream << m.unknown00[0] << m.unknown00[1] << m.unknown00[2] << m.unknown00[3];
+        stream << m.updateFrame << m.bindings << m.part << m.group << m.index << m.count;
+        for (int j = 0; j < m.count; ++j) {
+            unsigned int *words = m.entries[j].words;
+            stream << words[0] << words[1] << words[2] << words[3] << words[4] << words[5] << words[6];
+        }
+        stream.finish(slot);
     }
 }
 
@@ -77,18 +103,7 @@ static inline void ReadMaterials(Serialize::Any &stream, MaterialAnimList *&list
     MaterialAnimList &table = *list;
     stream << table.count;
     for (int i = 0; i < table.count; ++i) {
-        MaterialAnim *&slot = table.anims[i];
-        if (stream.serialize_ptr(&slot, slot)) {
-            stream.start(slot, sizeof(MeshMaterial), 4);
-            MeshMaterial &m = *(MeshMaterial *)slot;
-            stream << m.unknown00[0] << m.unknown00[1] << m.unknown00[2] << m.unknown00[3];
-            stream << m.updateFrame << m.bindings << m.part << m.group << m.index << m.count;
-            for (int j = 0; j < m.count; ++j) {
-                unsigned int *words = m.entries[j].words;
-                stream << words[0] << words[1] << words[2] << words[3] << words[4] << words[5] << words[6];
-            }
-            stream.finish(slot);
-        }
+        ReadMaterial(stream, table.anims[i]);
     }
     stream.finish(list);
 }
@@ -103,11 +118,10 @@ static inline MeshImage *ReadMesh(Serialize::In &stream) {
     MeshImage *image = (MeshImage *)stream.base;
     stream.start(image, 80 + image->nodeCount * sizeof(MeshImage::Node), 4);
     stream << image->unknown00 << image->size << image->nodeCount << image->shapeBytes;
-    ReadBlock(stream, SerializedBlock(&image->shapes, image->shapes, image->shapeBytes, 128));
+    ReadBlock(stream, (void *&)image->shapes, image->shapeBytes);
     for (int i = 0; i < 2; ++i) {
         stream << image->blocks[i].size;
-        ReadBlock(stream, SerializedBlock(&image->blocks[i].data, image->blocks[i].data,
-                                          image->blocks[i].size, 128));
+        ReadBlock(stream, image->blocks[i].data, image->blocks[i].size);
         stream << image->relocation[i];
     }
     stream << image->unknown3c;
@@ -147,15 +161,25 @@ static inline void FindMatrix(EAGL::Model *model, const char *name, void *&matri
     FindVariable(&model->variableTable, name, matrix);
 }
 
+// Inferred: fetches one of the two models.
+static inline EAGL::Model *MeshModel(MeshImage *image, int part) {
+    EAGL::Model **models = image->models;
+    return models[part];
+}
+
+static inline int TextureCount(const EAGL::Model::TARList &list) {
+    return list.count;
+}
+
 void CStaticMesh::Init() {
     RegisterAllTextures();
     Serialize::In stream((char *)mesh, Image(mesh)->size);
     mesh = (StaticMesh *)ReadMesh(stream);
     if (Image(mesh)->shapeBytes > 0) {
         animShapes = (AnimShapeList *)&g_animShapesMap[mesh];
-        MeshImage::ShapeNames *files = Image(mesh)->shapes;
-        int count = files->count;
-        char *name = files->names;
+        char *name = (char *)Image(mesh)->shapes;
+        int count = *(int *)name;
+        name += sizeof(int);
         for (int i = 0; i < count; ++i) {
             AnimShape shape(*(ShapeFile *)TLT_LoadFileFromLevelBigFile(name, 0));
             Shapes(animShapes)->push_back(shape);
@@ -177,10 +201,12 @@ void CStaticMesh::Init() {
         drawModes[i] = -1; // Invalidate the cached drawing mode for each part.
         if (Image(mesh)->blocks[i].data) {
             void *relocations = TLT_GetRelocationTable(Image(mesh)->relocation[i]);
-            MeshImage::Block &block = Image(mesh)->blocks[i];
-            Image(mesh)->loaders[i] = EALA::EAGLLoader::LoadFromMemory(
-                block.data, block.size, relocations,
-                (const char *)m_pSingleFrameTextures);
+            {
+                EALA::Resource::Pointer<EALA::EAGLLoader> loader = EALA::EAGLLoader::LoadFromMemory(
+                    Image(mesh)->blocks[i].data, Image(mesh)->blocks[i].size, relocations,
+                    (const char *)m_pSingleFrameTextures);
+                Image(mesh)->loaders[i] = loader;
+            }
             EAGL::DynamicLoader::Symbol symbol;
             int iterator = 0;
             if (Image(mesh)->loaders[i]->dynamicLoader->GetNextSymbol(EAGL::DynamicLoader::ModelType,
@@ -199,7 +225,7 @@ void CStaticMesh::Init() {
                 EAGL::Model *model = models[part];
                 if (model) {
                     EAGL::Model::TARList list = model->GetTARList(shape->name);
-                    for (int i = 0; i < list.count; ++i)
+                    for (int i = 0; i < TextureCount(list); ++i)
                         shape->RegisterTAR(list[i]);
                 }
             }
@@ -210,11 +236,12 @@ void CStaticMesh::Init() {
             MeshMaterial *material = (MeshMaterial *)mesh->materialAnims->anims[i];
             material->bindings = new ("source/staticmesh/staticmesh.cpp:333") _STL::vector<void *>;
             int part = material->part;
-            char name[512];
-            sprintf(name, "MOHMatrix::%s::MatAnim%d", Image(mesh)->models[part]->GroupName(material->group),
+            char buffer[512];
+            char *name = buffer;
+            sprintf(name, "MOHMatrix::%s::MatAnim%d", MeshModel(Image(mesh), part)->GroupName(material->group),
                     material->index);
             void *matrix = 0;
-            FindMatrix(Image(mesh)->models[part], name, matrix);
+            FindMatrix(MeshModel(Image(mesh), part), name, matrix);
             ((MeshMaterial *)mesh->materialAnims->anims[i])->bindings->push_back(matrix);
         }
     }
@@ -222,4 +249,3 @@ void CStaticMesh::Init() {
     for (int i = 0; i < Image(mesh)->nodeCount; ++i, ++node)
         node->matrix.Orthonormalize();
 }
-#endif

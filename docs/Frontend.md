@@ -358,10 +358,10 @@ also matches. Data adds no executable progress.
 constant pool. A reference to the local sprite preserves the setup order for
 the first two arguments to `DrawQuadNoTex`.
 
-`RenderString` at `0x80180aa0` remains in comparison builds. It has the
-original length and matching data, with 234 differing bytes of 884 and
-77.502266% objdiff similarity. The remaining differences involve context-color
-loads, channel conversions and register allocation. The shell uses the input Z
+`RenderString` at `0x80180aa0` matches all 884 bytes. Its loads need the render
+contexts to be aligned more strictly than a float. The declared 32 bytes are
+inferred from their 96-byte stride, both array offsets and the address and size
+of `g_Shell`. The shell uses the input Z
 coordinate, clamps the tinted channels and consults the font flag before
 applying the width correction. CFengInterface starts at Z zero and always
 applies that correction in mode 1.
@@ -399,8 +399,9 @@ field meanings below describe the observed accesses.
   bytes into a linked channel and queues command 10. The worker comparison
   probes the device, retries opens and sends 128 words after the command
   and acknowledgement. It converts milliseconds using the bus clock at
-  `0x800000f8` divided by four and then by 1,000. Its control flow and
-  instruction count still differ. The thread, context, pad and buffer
+  `0x800000f8` divided by four and then by 1,000. It is at 99.11%.
+  The original addresses the clock through an absolute symbol. `GBA.cpp` has no
+  such symbol of its own, so the source reads the address through a pointer. The thread, context, pad and buffer
   storage remain in the original image.
 
 [PowerPC probes](../tests/test_gba_link.py) compare the original and

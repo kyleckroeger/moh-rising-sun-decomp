@@ -1,5 +1,4 @@
 // Adapted from kyleckroeger/moh-frontline-decomp (CC0). See docs/research/frontline-player.md.
-#ifdef DECOMP_COMPARE
 #include "SoundPlaybackInit.h"
 #include "Moh3SoundEvents.h"
 #include "CameraShake.h"
@@ -17,45 +16,38 @@ inline Moh3SoundEvent::Moh3SoundEvent() : field_24(0), field_28(0.0f), field_2c(
     field_30(0), volume(1.0f), field_38(1) {}
 inline OpCodesSoundEvent::OpCodesSoundEvent() {}
 
-static inline void StepEvent(int code, const CPlayerObject *player) {
-    if (!g_bCoopMultiplayer) {
-        OpCodesSoundEvent instance;
-        OpCodesSoundEvent &event = instance;
-        event.field_30 = code;
-        event.field_2c = (short)player->surfaceSound;
-        event.field_38 = 1;
-        event.field_24 = 0;
-        event.field_28 = 0.0f;
-        event.SendEvent();
-    }
+// Inferred: every footstep event is filled through one inline that takes it by reference.
+static inline void SetStep(OpCodesSoundEvent &event, int surface, float value28 = 0.0f) {
+    event.field_2c = surface;
+    event.field_38 = 1;
+    event.field_24 = 0;
+    event.field_28 = value28;
 }
+
+static inline void SetCode(OpCodesSoundEvent &event, int code) { event.field_30 = code; }
+
+static inline void SetZ(CVector3 &v, float z) { v.z = z; }
 
 void CPlayerObject::PlaySounds(bool moving, bool start, float landSpeed, float dt) {
     if (!surfaceSound)
         surfaceSound = 40;
     if (start) {
         OpCodesSoundEvent event;
-        event.field_2c = (short)surfaceSound;
-        event.field_38 = 1;
-        event.field_28 = 0.0f;
-        event.field_30 = 0;
-        event.field_24 = 0;
+        SetStep(event, surfaceSound);
+        SetCode(event, 0);
         event.SendEvent();
     }
     if (!(landSpeed <= 0.25f)) {
         if (!(landSpeed <= 4.0f)) {
             field_10c2 = 10;
             OpCodesSoundEvent event;
-            event.field_30 = 18;
-            event.field_2c = (short)surfaceSound;
-            event.field_24 = 0;
-            event.field_28 = 0.0f;
-            event.field_38 = 1;
+            SetStep(event, surfaceSound);
+            SetCode(event, 18);
             event.SendEvent();
             event.SendEvent();
-            event.field_30 = 9;
+            SetCode(event, 9);
             event.SendEvent();
-            event.field_30 = 20;
+            SetCode(event, 20);
             event.SendEvent();
         } else {
             field_10c2 = 1;
@@ -66,13 +58,10 @@ void CPlayerObject::PlaySounds(bool moving, bool start, float landSpeed, float d
         field_10c2 -= (int)(dt + 0.5f);
         if (field_10c2 <= 0) {
             OpCodesSoundEvent event;
-            event.field_24 = 0;
-            event.field_2c = (short)surfaceSound;
-            event.field_38 = 1;
-            event.field_28 = 0.0f;
-            event.field_30 = 9;
+            SetStep(event, surfaceSound);
+            SetCode(event, 9);
             event.SendEvent();
-            event.field_30 = 20;
+            SetCode(event, 20);
             event.SendEvent();
             field_10c2 = 0;
         }
@@ -80,11 +69,17 @@ void CPlayerObject::PlaySounds(bool moving, bool start, float landSpeed, float d
 
     if (g_bInMultiplayerMode)
         return;
-    CVector3 horizontal(velocity.x, velocity.y, 0.0f);
+    CVector3 horizontal = velocity;
+    SetZ(horizontal, 0.0f);
     float speed = horizontal.LengthSquaredXY();
     if (pathBits.bit19 || !(speed >= 0.00001f)) {
         if (!(field_d50 <= 0.0f) && (moving || pathBits.climbing)) {
-            StepEvent(4, this);
+            if (!g_bCoopMultiplayer) {
+                OpCodesSoundEvent event;
+                SetCode(event, 4);
+                SetStep(event, surfaceSound);
+                event.SendEvent();
+            }
             MakeNoise((ISceneNode *)this, 48, 0.0f, 1);
         }
         flags.flag27 = 1;
@@ -107,13 +102,19 @@ void CPlayerObject::PlaySounds(bool moving, bool start, float landSpeed, float d
         if (moving || pathBits.climbing) {
             int code = (int)(4.0f * scale + 4.5f);
             float noise = speed + speed;
-            StepEvent(code, this);
+            if (!g_bCoopMultiplayer) {
+                OpCodesSoundEvent event;
+                SetCode(event, code);
+                SetStep(event, surfaceSound);
+                event.SendEvent();
+            }
             flags.flag27 = 0;
-            float run = PHYS_RUNSPEED * PHYS_RUNSPEED;
-            if (g_bInMultiplayerMode)
-                run = run * MP_SPEED_SCALE * MP_SPEED_SCALE;
+            float run;
+            if (!g_bInMultiplayerMode)
+                run = PHYS_RUNSPEED * PHYS_RUNSPEED;
+            else
+                run = PHYS_RUNSPEED * PHYS_RUNSPEED * MP_SPEED_SCALE * MP_SPEED_SCALE;
             MakeNoise((ISceneNode *)this, 48, noise / run, 1);
         }
     }
 }
-#endif

@@ -6,14 +6,16 @@ int FELocalizer::ReadString(short *out, char *data, unsigned long &offset, unsig
     short value = 0;
     unsigned long i;
     for (i = offset; i < size; ++i) {
-        unsigned char c = data[i];
-        if (c == '\r' || c == '\n') break;
+        if (data[i] == '\r' || data[i] == '\n') break;
+        unsigned char u = data[i];
         if (escaped) {
-            if (c == '\\') { *out++ = value; escaped = false; }
-            else if ((unsigned long)(c - '0') < 10) value = value * 10 + (char)c - '0';
-        } else if (c == '\\' && (i + 1 >= size || data[i + 1] != '\\')) {
-            escaped = true; value = 0;
-        } else *out++ = (signed char)c;
+            if ((unsigned char)data[i] == '\\') { *out++ = value; escaped = false; }
+            else if ((unsigned char)data[i] >= '0' && (unsigned char)data[i] <= '9') value = value * 10 + ((char)u - '0');
+        } else if (data[i] == '\\') {
+            char next;
+            if (i + 1 < size && (next = data[i + 1]) == '\\') *out++ = next;
+            else { escaped = true; value = 0; }
+        } else *out++ = data[i];
     }
     *out = 0;
     while (i < size && (data[i] == '\r' || data[i] == '\n')) ++i;

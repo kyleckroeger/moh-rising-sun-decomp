@@ -19,7 +19,7 @@
     {
       "name": ".text",
       "address": "0x80181ce4",
-      "size": 2424
+      "size": 2880
     },
     {
       "name": ".rodata",
@@ -123,6 +123,12 @@
       "address": "0x80182644",
       "size": 24,
       "binding": 1
+    },
+    {
+      "name": "DoCoopUnjoin__12ShellManagerP9FEPackageSc",
+      "address": "0x8018265c",
+      "size": 456,
+      "binding": 1
     }
   ],
   "externals": {
@@ -138,7 +144,6 @@
     "QueuePackagePush__7FEnginePCcP9FEPackageUl": "0x8004ef58",
     "QueuePackagePop__7FEngineP9FEPackage": "0x8004eff8",
     "FindPackage__C13FEPackageListPCcUc": "0x8005209c",
-    "DoCoopUnjoin__12ShellManagerP9FEPackageSc": "0x8018265c",
     "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8",
     "GetDeviceIndexFromControlMask__12ShellManagerUl": "0x80182824",
     "GetPortNum__C14CDeviceManagerUc": "0x800d6840",

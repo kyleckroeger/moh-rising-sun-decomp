@@ -78,7 +78,7 @@ void CSoldierObject::HandleBulletCollision(CBullet *bullet, const CCollision &co
         info->damage = bullet->GetDamage();
         if (info->bulletType == 1 && hitTimer == 0.0f)
             hitTimer = 0.25f;
-        if (!(hitTimer <= 0.0f))
+        if (hitTimer > 0.0f)
             info->hitCount = ++hitCount;
         else
             info->hitCount = 1;
@@ -93,11 +93,11 @@ void CSoldierObject::HandleBulletCollision(CBullet *bullet, const CCollision &co
         ((ISceneNode *)this)->GetRightward(right);
         float front = Dot(forward, direction);
         float side = Dot(right, direction);
-        if (!(side >= -0.7071f))
+        if (side < -0.7071f)
             info->direction = 3;
-        else if (!(side <= 0.7071f))
+        else if (side > 0.7071f)
             info->direction = 2;
-        else if (!(front >= 0.0f))
+        else if (front < 0.0f)
             info->direction = 0;
         else
             info->direction = 1;
@@ -119,7 +119,7 @@ void CSoldierObject::HandleBulletCollision(CBullet *bullet, const CCollision &co
                         scale = helmetDamageScale;
                 }
             }
-            info->damage *= scale * 3.0f;
+            info->damage = info->damage * 3.0f * scale;
             break;
         }
         case 2: case 9: case 10: case 11: case 12:
@@ -168,7 +168,7 @@ void CSoldierObject::HandleBulletCollision(CBullet *bullet, const CCollision &co
             InitMatrix(matrix);
             CVector3 up, across;
             CVector3 xAxis(1.0f, 0.0f, 0.0f);
-            if (!(__builtin_fabsf(Dot(contact->normal, xAxis)) > 0.9999f)) {
+            if (__builtin_fabsf(Dot(contact->normal, xAxis)) <= 0.9999f) {
                 SetCross(across, contact->normal, xAxis);
                 Normalize(across);
                 SetCross(up, across, contact->normal);

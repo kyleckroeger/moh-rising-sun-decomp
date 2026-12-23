@@ -1,0 +1,108 @@
+{
+  "id": "script_display_hint_text",
+  "source": "src/script/display_prompts.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80106644",
+      "size": 2396
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a5aa8",
+      "size": 88
+    }
+  ],
+  "functions": [
+    {
+      "name": "DisplayHintText__FPCc",
+      "address": "0x80106644",
+      "size": 796,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_DisplayPrompt__FPPiPv",
+      "address": "0x80106960",
+      "size": 924,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_DisplayPromptText__FPPiPv",
+      "address": "0x80106cfc",
+      "size": 340,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_DisplayPromptInteger__FPPiPv",
+      "address": "0x80106e50",
+      "size": 336,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "strlen": "0x80266b70",
+    "g_promptLineWidth": "0x802c4794",
+    "g_szHintBuffer": "0x803263ec",
+    "g_promptMaxSize": "0x802c4798",
+    "g_iHintBufferIndex": "0x802c4774",
+    "strchr": "0x80266918",
+    "strncpy": "0x80266dd4",
+    "strcpy": "0x80266a7c",
+    "g_pTriggeringPlayer": "0x802c4760",
+    "SetUpMessage__Fs": "0x801061dc",
+    "g_popUpMessage": "0x8032633c",
+    "_7CScreen.m_sWidthScale": "0x8045257c",
+    "Set_placement__12PopUpMessageUc": "0x80178570",
+    "_7CScreen.m_sHeightScale": "0x80452580",
+    "Set_screenLocs__12PopUpMessageUsUs": "0x80178578",
+    "Set_property__12PopUpMessageUc": "0x80178584",
+    "g_bCoopMultiplayer": "0x802c1b2c",
+    "Set_onScreenTime__12PopUpMessagef": "0x8017858c",
+    "Set_textSize__12PopUpMessageUc": "0x80178594",
+    "Set_rgba__12PopUpMessageUcUcUcUc": "0x801785ac",
+    "SetString__12PopUpMessagePCc": "0x801785d8",
+    "g_pPopUpMessageHandler": "0x80326390",
+    "PromptUserMessage__FPcP19PopUpMessageHandlerP12PopUpMessage": "0x8017a5e4",
+    "g_iCurrentBIFIndex": "0x803263e4",
+    "g_pBuiltInFunctions": "0x8032638c",
+    "ReplacePromptIfNecessary__FiRi": "0x8017bde0",
+    "GetString__17CUserMessageTablei": "0x8017bc10",
+    "g_prompt": "0x802c4788",
+    "g_promptBuffer": "0x803266c0",
+    "FindClosestPlayer__6CSceneRC8CVector3": "0x80148914",
+    "appendMessageToPrompt__FPCci": "0x8010652c",
+    "displayPromptBuffer__Fsf": "0x801062dc",
+    "g_promptCursor": "0x802c4790",
+    "g_scene": "0x803e6d90",
+    "sprintf": "0x80263a3c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "bsbifunc.cpp",
+  "original_file_index": 1146,
+  "local_externals": [
+    "g_iHintBufferIndex",
+    "g_popUpMessage",
+    "g_prompt",
+    "g_promptBuffer",
+    "g_promptCursor",
+    "g_promptLineWidth",
+    "g_promptMaxSize",
+    "g_szHintBuffer"
+  ]
+}

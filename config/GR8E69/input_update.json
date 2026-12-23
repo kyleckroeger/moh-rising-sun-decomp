@@ -1,0 +1,72 @@
+{
+  "id": "input_update",
+  "source": "src/game/input_update.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800d68fc",
+      "size": 1448
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a1d00",
+      "size": 32
+    },
+    {
+      "name": ".data",
+      "address": "0x802c3434",
+      "size": 4
+    },
+    {
+      "name": ".rodata.sensitivity",
+      "address": "0x802a1cfc",
+      "size": 4,
+      "target_name": ".rodata"
+    }
+  ],
+  "functions": [
+    {
+      "name": "Update__13CInputManagerf",
+      "address": "0x800d68fc",
+      "size": 1448,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "Update__14CDeviceManager": "0x800d63c8",
+    "g_GameFlow": "0x802f9ce0",
+    "CheckControllers__13CInputManagerb": "0x800d7190",
+    "GetNumDevices__C14CDeviceManager": "0x800d66b8",
+    "GetCurrentState__14CDeviceManagerUc": "0x800d684c",
+    "GetEventTable__14CDeviceManagerUc": "0x800d67c0",
+    "GetDeviceState__C14CDeviceManagerUc": "0x800d66cc",
+    "IsReady__C13CInputManagerSc": "0x800d6ff8",
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "g_bCoopMultiplayer": "0x802c1b2c",
+    "g_bPadInput_RampFromZero": "0x802c3430",
+    "MathFunClamp__H1Zi_X01X01X01_X01": "0x80283878",
+    "g_GameSettings": "0x802f80c8",
+    "TurnRateToTurnRateMultiplier__Ff": "0x800aacbc",
+    "powf": "0x8026fe44",
+    "GetPortNum__C14CDeviceManagerUc": "0x800d6840",
+    "UpdateActuators__14CDeviceManagerf": "0x800d6724"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "input.cpp",
+  "original_file_index": 951
+}

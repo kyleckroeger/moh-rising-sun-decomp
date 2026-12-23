@@ -149,63 +149,96 @@ void HandlerMPBots::ValidateSkin(char *list, int team, PackageHandler *handler, 
     }
 }
 
-static inline bool PreviousTeam(unsigned int event, int i) {
-    sprintf(temp, "PTeam%d", i);
-    return event == FEHashUpper(temp);
-}
-
-static inline void ChangeTeam(HandlerMPBots *menu, int i, int players) {
-    if (menu->WhichFlag(i)) {
-        if (i < players) sprintf(temp2, "Japanese%cN", 'A' + (signed char)i);
-        else sprintf(temp2, "Japanese%c", 'A' + (signed char)i);
-        int skin = menu->GetObjectListIndex(temp2);
-        if (i < players) sprintf(temp2, "Japanese%cN%d", 'A' + (signed char)i, skin);
-        else sprintf(temp2, "Japanese%c%d", 'A' + (signed char)i, skin);
-        menu->SetScript(menu->package, FEHashUpper(temp2), "Hide");
-        if (i < players) sprintf(temp2, "American%cN", 'A' + (signed char)i);
-        else sprintf(temp2, "American%c", 'A' + (signed char)i);
-        menu->SetObjectListIndex(temp2, skin);
-        menu->ValidateSkin(temp2, 0, menu, 0);
-        PlayerBoxes[i % 4][i / 4].team = 0;
-        if (i < Options()->players && menu->GetObjectListIndex(temp2) == 16) {
-            menu->SetNextObjectListIndex(temp2);
-            menu->ValidateSkin(temp2, 0, menu, 0);
-        }
-    } else {
-        if (i < players) sprintf(temp2, "American%cN", 'A' + (signed char)i);
-        else sprintf(temp2, "American%c", 'A' + (signed char)i);
-        int skin = menu->GetObjectListIndex(temp2);
-        if (i < players) sprintf(temp2, "American%cN%d", 'A' + (signed char)i, skin);
-        else sprintf(temp2, "American%c%d", 'A' + (signed char)i, skin);
-        menu->SetScript(menu->package, FEHashUpper(temp2), "Hide");
-        if (i < players) sprintf(temp2, "Japanese%cN", 'A' + (signed char)i);
-        else sprintf(temp2, "Japanese%c", 'A' + (signed char)i);
-        menu->SetObjectListIndex(temp2, skin);
-        menu->ValidateSkin(temp2, 1, menu, 0);
-        PlayerBoxes[i % 4][i / 4].team = 1;
-        if (i < Options()->players && menu->GetObjectListIndex(temp2) == 16) {
-            menu->SetNextObjectListIndex(temp2);
-            menu->ValidateSkin(temp2, 1, menu, 0);
-        }
-    }
-    PlayerBoxes[i % 4][i / 4].skin = menu->GetObjectListIndex(temp2);
-    sprintf(temp2, "Flag%c", 'A' + i);
-}
-
 int HandlerMPBots::HandleEvent(unsigned int event, FEObject *, unsigned long) {
     int players = Options()->players;
     int changed = 0;
     int i;
+    int skin;
     for (i = 0; i < 8; ++i) {
-        if (PreviousTeam(event, i)) {
-            ChangeTeam(this, i, players);
+        sprintf(temp, "PTeam%d", i);
+        if (event == FEHashUpper(temp)) {
+            if (WhichFlag(i)) {
+                if (i < players) sprintf(temp2, "Japanese%cN", 'A' + (signed char)i);
+                else sprintf(temp2, "Japanese%c", 'A' + (signed char)i);
+                skin = GetObjectListIndex(temp2);
+                if (i < players) sprintf(temp2, "Japanese%cN%d", 'A' + (signed char)i, skin);
+                else sprintf(temp2, "Japanese%c%d", 'A' + (signed char)i, skin);
+                SetScript(package, FEHashUpper(temp2), "Hide");
+                if (i < players) sprintf(temp2, "American%cN", 'A' + (signed char)i);
+                else sprintf(temp2, "American%c", 'A' + (signed char)i);
+                SetObjectListIndex(temp2, skin);
+                char *list = temp2;
+                ValidateSkin(list, 0, this, 0);
+                PlayerBoxes[i % 4][i / 4].team = 0;
+                if (i < Options()->players && GetObjectListIndex(list) == 16) {
+                    SetNextObjectListIndex(list);
+                    ValidateSkin(list, 0, this, 0);
+                }
+                PlayerBoxes[i % 4][i / 4].skin = GetObjectListIndex(temp2);
+            } else {
+                if (i < players) sprintf(temp2, "American%cN", 'A' + (signed char)i);
+                else sprintf(temp2, "American%c", 'A' + (signed char)i);
+                skin = GetObjectListIndex(temp2);
+                if (i < players) sprintf(temp2, "American%cN%d", 'A' + (signed char)i, skin);
+                else sprintf(temp2, "American%c%d", 'A' + (signed char)i, skin);
+                SetScript(package, FEHashUpper(temp2), "Hide");
+                if (i < players) sprintf(temp2, "Japanese%cN", 'A' + (signed char)i);
+                else sprintf(temp2, "Japanese%c", 'A' + (signed char)i);
+                SetObjectListIndex(temp2, skin);
+                char *list = temp2;
+                ValidateSkin(list, 1, this, 0);
+                PlayerBoxes[i % 4][i / 4].team = 1;
+                if (i < Options()->players && GetObjectListIndex(list) == 16) {
+                    SetNextObjectListIndex(list);
+                    ValidateSkin(list, 1, this, 0);
+                }
+                PlayerBoxes[i % 4][i / 4].skin = GetObjectListIndex(temp2);
+            }
+            sprintf(temp2, "Flag%c", 'A' + (signed char)i);
             SetPrevObjectListIndex(temp2);
             changed = 1;
             break;
         }
         sprintf(temp, "NTeam%d", i);
         if (event == FEHashUpper(temp)) {
-            ChangeTeam(this, i, players);
+            if (WhichFlag(i)) {
+                if (i < players) sprintf(temp2, "Japanese%cN", 'A' + (signed char)i);
+                else sprintf(temp2, "Japanese%c", 'A' + (signed char)i);
+                skin = GetObjectListIndex(temp2);
+                if (i < players) sprintf(temp2, "Japanese%cN%d", 'A' + (signed char)i, skin);
+                else sprintf(temp2, "Japanese%c%d", 'A' + (signed char)i, skin);
+                SetScript(package, FEHashUpper(temp2), "Hide");
+                if (i < players) sprintf(temp2, "American%cN", 'A' + (signed char)i);
+                else sprintf(temp2, "American%c", 'A' + (signed char)i);
+                SetObjectListIndex(temp2, skin);
+                char *list = temp2;
+                ValidateSkin(list, 0, this, 0);
+                PlayerBoxes[i % 4][i / 4].team = 0;
+                if (i < Options()->players && GetObjectListIndex(list) == 16) {
+                    SetNextObjectListIndex(list);
+                    ValidateSkin(list, 0, this, 0);
+                }
+                PlayerBoxes[i % 4][i / 4].skin = GetObjectListIndex(temp2);
+            } else {
+                if (i < players) sprintf(temp2, "American%cN", 'A' + (signed char)i);
+                else sprintf(temp2, "American%c", 'A' + (signed char)i);
+                skin = GetObjectListIndex(temp2);
+                if (i < players) sprintf(temp2, "American%cN%d", 'A' + (signed char)i, skin);
+                else sprintf(temp2, "American%c%d", 'A' + (signed char)i, skin);
+                SetScript(package, FEHashUpper(temp2), "Hide");
+                if (i < players) sprintf(temp2, "Japanese%cN", 'A' + (signed char)i);
+                else sprintf(temp2, "Japanese%c", 'A' + (signed char)i);
+                SetObjectListIndex(temp2, skin);
+                char *list = temp2;
+                ValidateSkin(list, 1, this, 0);
+                PlayerBoxes[i % 4][i / 4].team = 1;
+                if (i < Options()->players && GetObjectListIndex(list) == 16) {
+                    SetNextObjectListIndex(list);
+                    ValidateSkin(list, 1, this, 0);
+                }
+                PlayerBoxes[i % 4][i / 4].skin = GetObjectListIndex(temp2);
+            }
+            sprintf(temp2, "Flag%c", 'A' + (signed char)i);
             SetNextObjectListIndex(temp2);
             changed = 1;
             break;

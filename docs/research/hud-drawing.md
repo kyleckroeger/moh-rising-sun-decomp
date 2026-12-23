@@ -13,9 +13,9 @@ follow Rising Sun's symbol boundaries, memory accesses, arithmetic and calls.
 ## Native measurements
 
 All ten methods use the existing `hud_hit.json` settings, ProDG 3.8.1 with
-`-O2 -G0 -fno-exceptions -fno-implicit-templates -ffast-math`. Five of
+`-O2 -G0 -fno-exceptions -fno-implicit-templates -ffast-math`. Seven of
 them link exactly, and their generated data also matches.
-The other five methods are guarded with `DECOMP_COMPARE`. Their objdiff
+The other three methods are guarded with `DECOMP_COMPARE`. Their objdiff
 scores measure similarity only. They keep the original code in the normal build.
 
 | CHeadsUpDisplay method | GR8E69 entry | Target bytes | Native bytes | Result | Evidence and remaining differences |
@@ -23,13 +23,13 @@ scores measure similarity only. They keep the original code in the normal build.
 | Constructor | `80172440` | 184 | 184 | Exact | Increments the shared text count, sets the four rect components and clears the high nibble at `+0x7ac`. |
 | `Init` | `801727bc` | 1,528 | 1,528 | Exact | Resource type 27 supplies HUD overrides. Type 25 provides the font entry. Two-player and three-or-more-player layouts use separate scale factors. |
 | `Draw` | `80172dc0` | 3,036 | 3,036 | Exact | Updates before skipping shell and level exit. Gates the first frame, world HUD, scope overlay, binoculars and letterbox. |
-| `DrawFragCount` | `8017399c` | 2,900 | 2,928 | 93.06% | The second flag stops after the background. Team and free-for-all lists use the existing score sort. Player indexing, sorting call setup and text layout arithmetic differ. |
+| `DrawFragCount` | `8017399c` | 2,900 | 2,900 | 99.72% | The second flag stops after the background. Team and free-for-all lists use the existing score sort. Two instructions before the second sort are exchanged. |
 | `DrawBulletStats` | `80174930` | 3,060 | 3,064 | 98.64% | Separate co-op and competitive placement for clip, reserve, grenades and icons. Scratch variables, scale arithmetic and the icon placement paths differ in generated code. |
 | `DrawCompass` | `80175944` | 2,580 | 2,580 | Exact | Rotates the dial, reads script health and clips an eight-triangle meter. |
-| `DrawHitStatus` | `80176358` | 496 | 504 | 82.85% | Draws up to four directional triangles. Clamps opacity before conversion to a byte. Loop indexing and position arithmetic differ. |
+| `DrawHitStatus` | `80176358` | 496 | 496 | 95.48% | Draws up to four directional triangles. Clamps opacity before conversion to a byte. One address is formed outside the loop in the original, which changes register numbers. |
 | `DrawTimeRemaining` | `80176c94` | 540 | 540 | Exact | Uses the fractional minute to derive seconds. Positions the text relative to the compass and the bottom of the viewport, then restores the font. |
-| `DrawRadar` | `80176eb0` | 1,684 | 1,684 | 99.97% | Checks a per-player settings bit and filters teammates. A settings address and floating-point loads around the angle calculation differ. |
-| `DrawTargetName` | `80177ee0` | 668 | 668 | 94.03% | Fades the last half second, scales for the player count and restores justification. Register assignment and arithmetic order differ. |
+| `DrawRadar` | `80176eb0` | 1,684 | 1,684 | Exact | Checks a per-player settings bit and filters teammates. |
+| `DrawTargetName` | `80177ee0` | 668 | 668 | Exact | Fades the last half second, scales for the player count and restores justification. |
 
 ## Data and layout
 

@@ -45,9 +45,8 @@ static void restartstream(STREAMHEADERtag* header, int priority) {
         if (space < header->minimum) {
             unsigned char* marker;
 
-            request = header->current;
             length = header->write - header->requestStart;
-            if (request->type == 1) {
+            if (header->current->type == 1) {
                 if (header->read - header->chunkStart < length + 1) {
                     header->state = 2;
                     return;

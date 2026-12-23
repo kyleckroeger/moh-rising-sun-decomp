@@ -1,0 +1,55 @@
+{
+  "id": "shell_render_string",
+  "source": "src/frontend/shell_render_string.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80180aa0",
+      "size": 884
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802ae0d0",
+      "size": 24
+    }
+  ],
+  "functions": [
+    {
+      "name": "RenderString__12ShellManagerP8FEString",
+      "address": "0x80180aa0",
+      "size": 884,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "Convert__C12FEWideStringPc": "0x80056bd8",
+    "memset": "0x80266778",
+    "TransformPoint__CQ24EAGL9TransformRC6COORD4R6COORD4": "0x801e1c0c",
+    "SetColor__5CFontG6CColor": "0x800674f8",
+    "_7CScreen.m_sVideoMode": "0x802c1b8c",
+    "SetScale__5CFontff": "0x80067590",
+    "SetJustification__5CFontUi": "0x800675a4",
+    "DrawText__5CFontffPCc": "0x80067338"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "shellManager.cpp",
+  "original_file_index": 1580
+}

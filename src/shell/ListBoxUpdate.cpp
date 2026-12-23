@@ -7,6 +7,15 @@ static const RowScripts styles __attribute__((section(".rodata.styles"))) = {
     "Hide", "Highlight", "Idle"
 };
 
+// The two helpers are inferred: one cuts the text and appends dots, the other fills a string object.
+static inline void Shorten(char *out, const char *text, int length) {
+    strncpy(out, text, length);
+    out[length] = 0;
+    strcat(out, dots.name);
+}
+
+static inline void SetString(FEStringObject *object, const char *text) { object->text = text; }
+
 void ListBox::Update() {
     char label[128];
     for (int row = 0; row < GetNumScreenRows(); ++row) {
@@ -31,20 +40,18 @@ void ListBox::Update() {
                 const char *value = item->Field((unsigned char)i);
                 char text[128];
                 strcpy(text, value);
-                int limit = GetRowFieldWidth(i);
-                FEWideString &display = ((FEStringObject *)object)->text;
+                int fieldWidth = GetRowFieldWidth(i);
                 CFont *font = (CFont *)object->resourceData;
                 int length = strlen(value);
                 float width, height;
                 font->GetRenderedSize(value, width, height);
-                while (width > limit) {
+                float limit = fieldWidth;
+                while (!(width <= limit)) {
                     --length;
-                    strncpy(text, value, length);
-                    text[length] = 0;
-                    strcat(text, dots.name);
+                    Shorten(text, value, length);
                     font->GetRenderedSize(text, width, height);
                 }
-                display = text;
+                SetString((FEStringObject *)object, text);
                 object->flags |= 0x00400000;
             }
         }

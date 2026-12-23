@@ -237,7 +237,8 @@ checks. The separate out-of-area pass has a budget of four iterations,
 or two in multiplayer. Wrapping the list iterator consumes one iteration.
 
 The six comparisons below remain outside the linked build.
-`CalculateOpenRatio`, `GetCapabilities` and `GetDirectionVector` now [match](research/game-partials.md). Reproduce
+`CalculateOpenRatio`, `GetCapabilities`, `GetDirectionVector`, `GetPeekLocation` and
+`CGraph::GetValue` now [match](research/game-partials.md). Reproduce
 these measurements with `python3 tools/comparisons.py` on GR8E69.
 
 | Function | Differing bytes | Remaining differences |
@@ -246,7 +247,6 @@ these measurements with `python3 tools/comparisons.py` on GR8E69.
 | `FindMatchingXYEdge` | 93 | Vertex loads and XY tolerance arithmetic |
 | `IsPointVisible` | 73 | Setup of the raised endpoints and return value |
 | `WalkToCoverPoint` | 121 | Approach and collision segment temporaries |
-| `GetPeekLocation` | 16 | Registers for the output and direction |
 | `ChooseCoverPointByType` | 403 | Direction arithmetic and selector branches |
 
 `tests/test_bot_paths.py` compares the original and rebuilt PowerPC routines
@@ -300,7 +300,6 @@ field.
 
 | Partial routine | Differing bytes | Outstanding work |
 | --- | ---: | --- |
-| `CGraph::GetValue` | 69 | Pair indexing and interpolation loop |
 | `IsObjectInBotFieldOfView` | 546 | Direction, height and obstruction checks |
 | `UpdateTargetting` | 206 | Timer branches and graph input calculation |
 
@@ -562,9 +561,9 @@ reproduce the native comparisons.
 | Method | Address | Original bytes | Compiled bytes | Differing bytes | Objdiff |
 | --- | --- | ---: | ---: | ---: | ---: |
 | `CBotObject::CalcMove` | `0x80099438` | 1,688 | 1,688 | 33 | 98.92% |
-| `CAIObject::SearchNonAITargetsInFieldOfView` | `0x800db54c` | 420 | 420 | 33 | 93.95238% |
 
 `CalcMove` differs around the rate clamp and speed notification.
+`SearchNonAITargetsInFieldOfView` at `0x800db54c` now matches all 420 bytes.
 `ComputeStatusThreatValue`, which reads status variables 2 and 6 and clamps
 the result to 0 through 15, now matches. The target search
 walks the registered map, falling back to a native object's position

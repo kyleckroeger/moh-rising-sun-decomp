@@ -1,0 +1,52 @@
+{
+  "id": "ai_AINonAITargets",
+  "source": "src/ai/AINonAITargets.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800db54c",
+      "size": 420
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a2788",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "SearchNonAITargetsInFieldOfView__9CAIObjectR9CAITarget",
+      "address": "0x800db54c",
+      "size": 420,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "g_registered_targets": "0x8031cfc4",
+    "GetPosition__C13TriggerObjectR8CVector3": "0x80122c4c",
+    "IsObjectInFieldOfView__9CAIObjectRC8CVector3ffbP10ISceneNode": "0x800db800",
+    "SetAsNonAITarget__9CAITargetP8BSObject": "0x800eed44",
+    "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base": "0x8027a1dc"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AIObject.cpp",
+  "original_file_index": 977
+}

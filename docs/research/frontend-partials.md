@@ -21,13 +21,12 @@ original file, and now has one source. Their separate string sections are gone.
 
 | Source | Contents | Pool |
 | --- | --- | --- |
-| [`shell_control_masks`](../../src/frontend/shell_control_masks.cpp) | `shellManager.cpp`, `0x80181ce4` to `0x8018265c` | `0x802ae3ec`, 88 bytes |
+| [`shell_control_masks`](../../src/frontend/shell_control_masks.cpp) | `shellManager.cpp`, `0x80181ce4` to `0x80182824` | `0x802ae3ec`, 88 bytes |
 | [`handler_split_event`](../../src/frontend/handler_split_event.cpp) | `HandlerSplitScreen` | `0x802b1280`, 188 bytes |
 | [`handler_leaderboard`](../../src/frontend/handler_leaderboard.cpp) | `HandlerLeaderboard` | `0x802b4dec`, 344 bytes |
 | [`hud_draw`](../../src/ui/hud_draw.cpp) | `CHeadsUpDisplay`, constructor through `Draw` | `0x802ac848`, 1,028 bytes |
 
-`DoCoopUnjoin` follows the shell functions in the same source as a comparison. The
-last constant of `Draw` keeps its own section: the strings of the unfinished
+The last constant of `Draw` keeps its own section: the strings of the unfinished
 `DrawFragCount` follow it directly, without the padding a separate object adds.
 
 ## What the instructions show
@@ -59,6 +58,23 @@ are not in the symbol table.
   file. An unfinished function lies between them, so it cannot be linked yet.
 - `handler_mpprofile_event` and `handler_save_game_event` have the same numbering
   question and keep their earlier source.
+
+## Second batch
+
+Thirteen more functions in ten units add 11,932 bytes, to 2,320,756 (93.127055%): the
+stateless F3 and quaternion evaluators, `FnPoseAnim::EvalPose`, `ViewPort::SetShape` and
+`SetPerspective`, `DrawRadar`, `DrawTargetName`, the shell's `RenderString` and
+`DoCoopUnjoin`, `GetRCMPChunk` and the matrix `SerializeDelta`. `HandlerMPBots` now
+generates the original code for `Init` and `HandleEvent` (2,944 bytes), but two later
+functions of the unit still differ, so it is not linked.
+
+Some drafts generate the original code only with a test that has no effect. They are
+not used, because no instruction shows the test:
+
+- `FnDeltaQ` and `FnDeltaQFast` (15,228 bytes) need a second comparison of the key
+  direction with the same assignment in both arms. The evidence is indirect: the
+  first comparison uses `cr7` in all four evaluators.
+- `CMemoryCardPopup::Display` needs four empty tests of its option strings.
 
 ## Checks
 

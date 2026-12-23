@@ -3,7 +3,7 @@
 #ifdef DECOMP_COMPARE
 
 #include "CameraShake.h"
-#include "PlayerFacing.h"
+#include "PlayerMatrixInit.h"
 #include "Camera.h"
 #include "CLine3.h"
 #include "Capsule.h"
@@ -40,6 +40,7 @@ extern float STAND_TO_WALK_TRANSITION, WALK_TO_RUN_TRANSITION;
 
 // Scoped view of the map used by PlayerLightVolumes.cpp. The header lives
 // at +4 inside the map. Keep the include profile of the two exact functions.
+// The user-written iterator copy constructor is inferred from the dead end() slot.
 #include "../../src/stlport/tree.h"
 struct PlayerWeaponEntry : _STL::_Rb_tree_node_base {
     int key;
@@ -48,6 +49,7 @@ struct PlayerWeaponEntry : _STL::_Rb_tree_node_base {
 struct PlayerWeaponIterator {
     _STL::_Rb_tree_node_base *node;
     PlayerWeaponIterator(_STL::_Rb_tree_node_base *n) : node(n) {}
+    PlayerWeaponIterator(const PlayerWeaponIterator &o) : node(o.node) {}
     void operator++() { node = _STL::_Rb_global<bool>::_M_increment(node); }
     PlayerWeaponEntry *operator->() const { return (PlayerWeaponEntry *)node; }
     bool operator!=(const PlayerWeaponIterator &rhs) const { return node != rhs.node; }
@@ -62,6 +64,56 @@ struct PlayerWeaponMapView {
 static const float hierarchyRecoil[] __attribute__((section(".rodata.recoil"), aligned(4))) = { 0.02f };
 static const char rightHand[] __attribute__((section(".rodata.hand"), aligned(4))) = { 'r', 't', '_', 'h', 'a', 'n', 'd', 0 };
 
+// Every helper below is inferred, including its name and its boundary.
+// The matrix helpers take a constant pointer because the original recomputes
+// the frame address at each use, as it does for an inlined member's this.
+static inline const PlayerWeaponMapView &Weapons(const CPlayerObject &player) {
+    return *(const PlayerWeaponMapView *)player.weaponMap;
+}
+
+static inline CVolCapsule &Capsule(CPlayerObject &player) { return *(CVolCapsule *)player.localVolume; }
+
+static inline int IsLooking(const CPlayerObject::LookAtTarget &target) { return target.active; }
+
+static inline void SetZ(CVector3 &v, float z) { v.z = z; }
+
+static inline void SetPlanar(CVector3 *const out, const CVector3 &v) {
+    out->x = v.x;
+    out->y = v.y;
+    out->z = 0.0f;
+}
+
+static inline void SetScaled(CVector3 &out, const CVector3 &v, float scale) {
+    out.x = v.x * scale;
+    out.y = v.y * scale;
+    out.z = v.z * scale;
+}
+
+static inline float &Component(CVector3 &v, int i) { return (&v.x)[i]; }
+
+static inline void SetBinoculars(CPlayerObject &player, bool on) { player.pathBits.binoculars = on; }
+
+static inline void CopyMatrix(CMatrix *const matrix, const CMatrix &other) { *matrix = other; }
+
+static inline void LoadIdentity(CMatrix *const matrix) { matrix->GetSlot(0); }
+
+static inline void MultiplyLeft(CMatrix *const matrix, const CMatrix &left) {
+    CMatrix::s_TempMat = *matrix;
+    matrix->Multiply(left, CMatrix::s_TempMat);
+}
+
+static inline void RotateInPlace(CMatrix *const matrix, const CVector3 &axis, float angle) {
+    CMatrix storage;
+    CMatrix &rotation = InitMatrix(storage);
+    CVector3 position = matrix->GetPos();
+    matrix->SetPos(CVector3(0.0f, 0.0f, 0.0f));
+    rotation.BuildRot(axis, angle);
+    MultiplyLeft(matrix, rotation);
+    matrix->SetPos(position);
+}
+
+static inline CVector3 EndCopy(const CLine3 &line) { return line.end; }
+
 static inline int Input(const CPlayerObject &player, unsigned short key) {
     return g_inputMgr.GetValue((unsigned char)player.playerIndex, key);
 }
@@ -75,16 +127,22 @@ static inline const SPlayerProfile &Profile(const CPlayerObject &player) {
     return settings->profiles[settings->profileIndex[player.playerIndex]];
 }
 
-static inline float PitchSign(const CPlayerObject &player) {
-    if (g_bInMultiplayerMode || g_bCoopMultiplayer)
-        return Profile(player).unknown_28 ? -1.0f : 1.0f;
-    return g_inputMgr.padOption ? -1.0f : 1.0f;
-}
 
 static inline void UnitDirection(CVector3 &v) {
     float length = sqrtf(v.LengthSquared());
     if (length != 0.0f)
         v *= 1.0f / length;
+}
+
+static inline void UnitDirectionXY(CVector3 &v) {
+    float length = sqrtf(v.LengthSquaredXY());
+    if (length != 0.0f)
+        v *= 1.0f / length;
+}
+
+static inline void HideWeapon(CPlayerWeaponObject *weapon) {
+    weapon->visible = 0;
+    weapon->SetDrawDelay(1);
 }
 
 static inline float DirectionDot(const CVector3 &a, const CVector3 &b) {
@@ -93,7 +151,10 @@ static inline float DirectionDot(const CVector3 &a, const CVector3 &b) {
     return result;
 }
 
-static inline void YawBy(CMatrix &m, float a) { RotatePlayerView(m, CVector3(0.0f, 0.0f, 1.0f), a); }
+static inline void RotateYaw(CMatrix *const matrix, float angle) {
+    RotateInPlace(matrix, CVector3(0.0f, 0.0f, 1.0f), angle);
+}
+
 static inline void TransformVector(CVector3 &out, const CMatrix &m, const CVector3 &v) {
     CVector3 r;
     r.x = v.x * m.row[0].x + v.y * m.row[1].x + v.z * m.row[2].x;
@@ -101,57 +162,37 @@ static inline void TransformVector(CVector3 &out, const CMatrix &m, const CVecto
     r.z = v.x * m.row[0].z + v.y * m.row[1].z + v.z * m.row[2].z;
     out = r;
 }
-static inline float WrapGunYaw(float yaw) {
-    if (!(yaw <= 3.141592741f))
-        yaw -= 6.283185482f;
-    else if (!(yaw >= -3.141592741f))
-        yaw += 6.283185482f;
-    return yaw;
+
+static inline float Min(float a, float b) {
+    if (!(a <= b))
+        a = b;
+    return a;
 }
 
-static inline float ApplySpin(float rate, float turn, float multiplier, float dt) {
-    if (!((float)fabs(turn) < SPIN_THRESHOLD * multiplier)) {
-        ACCUM_PUSH += SPIN_PUSH * dt;
-        if (!(turn >= 0.0f))
-            rate -= ACCUM_PUSH;
-        else
-            rate += ACCUM_PUSH;
-    } else {
-        ACCUM_PUSH = 0.0f;
-    }
-    return MathFunClamp(rate, MIN_ANG_VEL_Z * multiplier, MAX_ANG_VEL_Z * multiplier);
-}
-
-static inline float LimitVerticalSpeed(float z) {
-    float low, high;
-    if (!(z >= 0.0f)) {
-        low = -0.21f;
-        high = 0.0f;
-    } else {
-        low = 0.0f;
-        high = 0.21f;
-    }
-    return MathFunClamp(z, low, high);
+static inline float Max(float a, float b) {
+    if (!(a >= b))
+        a = b;
+    return a;
 }
 
 void CPlayerObject::BeginUpdate(float dt) {
     CVector3 previous = velocity;
-    previous.z = 0.0f;
+    SetZ(previous, 0.0f);
+
     float priorSpeed = sqrtf(previous.LengthSquaredXY());
     float turnMultiplier = TurnRateToTurnRateMultiplier(Profile(*this).unknown_24);
-    const PlayerWeaponMapView &weapons = *(const PlayerWeaponMapView *)weaponMap;
-    PlayerWeaponIterator it = weapons.begin();
-    for (; it != weapons.end(); ++it)
+    for (PlayerWeaponIterator it = Weapons(*this).begin(); it != Weapons(*this).end(); ++it)
         ((CAnimObject *)it->weapon)->lightVolumes.Update(dt);
 
     bool onGround = false;
     float pitchRate = 0.0f;
     float yawRate = 0.0f;
-    CVolCapsule &capsule = *(CVolCapsule *)localVolume;
+
     if (!pathBits.climbing) {
+        const float margin = 0.05f;
         IVolume *world = (IVolume *)((ISceneNode *)g_scene.world)->GetWorldBoundingVolume((ISceneNode::EVolumeType)0);
         CVector3 start = localToWorld.GetPos();
-        CLine3 line(start, CVector3(start.x, start.y, start.z - capsule.radius - 0.05f));
+        CLine3 line(start, CVector3(start.x, start.y, start.z - Capsule(*this).radius - margin));
         CVolFiber fiber(line);
         CCollision collision;
         CCDBObject::DisablePassThru(true);
@@ -211,10 +252,14 @@ void CPlayerObject::BeginUpdate(float dt) {
     pathBits.bit26 = pathBits.bit27;
     float aim = Input(*this, 15);
     if (((GetCurrentPlayerWeapon() && ZoomType(GetCurrentPlayerWeapon()) && !flags.wielding) || pathBits.meleeImmune) &&
-        (pathBits.peekAllowed || onGround || pathBits.mmgBlocked || pathBits.bit26))
-        pathBits.bit27 = aim > (pathBits.bit27 ? 16.0f : 32.0f);
-    else
+        (pathBits.peekAllowed || onGround || pathBits.mmgBlocked || pathBits.bit26)) {
+        if (pathBits.bit27)
+            pathBits.bit27 = aim > 16.0f;
+        else
+            pathBits.bit27 = aim > 32.0f;
+    } else {
         pathBits.bit27 = 0;
+    }
     if (!pathBits.bit27) {
         if (pathBits.peeking)
             localToWorld.SetPos(peekBase);
@@ -256,25 +301,38 @@ void CPlayerObject::BeginUpdate(float dt) {
     } else {
         short buttons[14];
         g_GameSettings.GetControllerButtons(playerIndex, scheme - 3, buttons, 14);
-        if (buttons[0] == 18)
-            alternate = buttons[3] != 17;
-        else if (buttons[0] == 16) {
+        if (buttons[0] == 18) {
+            if (buttons[3] != 17)
+                alternate = true;
+        } else if (buttons[0] == 16) {
             firstAxis = false;
-            alternate = buttons[3] != 15;
+            alternate = false;
+            if (buttons[3] != 15)
+                alternate = true;
         }
     }
     if (!pathBits.crouching && flags.pitchWhileMounted) {
         if (pathBits.crouched) {
             float peek = 0.0f;
-            if (pathBits.bit27 && !alternate)
-                peek = -Input(*this, 6) * (1.0f / 127.0f);
+            if (pathBits.bit27) {
+                if (g_bInMultiplayerMode) {
+                    if (!alternate)
+                        peek = -Input(*this, 6) * (1.0f / 127.0f);
+                } else if (!alternate) {
+                    peek = -Input(*this, 6) * (1.0f / 127.0f);
+                }
+            }
             if (!(peek >= 0.01f))
                 peek = 0.0f;
             PeekUp(peek);
         } else if (flags.canCrouch) {
             float duck = 0.0f;
-            if (pathBits.bit27 && onGround && !alternate)
-                duck = Input(*this, 6) * (1.0f / 127.0f);
+            if (pathBits.bit27 && onGround && !alternate) {
+                if (g_bInMultiplayerMode)
+                    duck = Input(*this, 6) * (1.0f / 127.0f);
+                else
+                    duck = Input(*this, 6) * (1.0f / 127.0f);
+            }
             if (!(duck >= 0.01f))
                 duck = 0.0f;
             DuckDown(duck);
@@ -285,13 +343,20 @@ void CPlayerObject::BeginUpdate(float dt) {
             field_28c = -0.04000000283f;
         field_28c /= dt;
     }
-    cameraOffset.z = CVector3(capsule.line.GetEnd()).z + CAMERA_CROUCH_OFFSET.z;
+    cameraOffset.z = EndCopy(Capsule(*this).line).z + CAMERA_CROUCH_OFFSET.z;
     if (pathBits.bit27) {
         if (flags.pitchWhileMounted) {
-            float sign = PitchSign(*this);
-            if (alternate)
-                pitchRate = sign * Input(*this, firstAxis ? 130 : 132) * (1.0f / 127.0f) * PHYS_TURNSPEED;
+            float sign;
+            if (g_bInMultiplayerMode || g_bCoopMultiplayer)
+                sign = Profile(*this).unknown_28 ? -1.0f : 1.0f;
             else
+                sign = g_inputMgr.padOption ? -1.0f : 1.0f;
+            if (alternate) {
+                if (firstAxis)
+                    pitchRate = sign * Input(*this, 130) * (1.0f / 127.0f) * PHYS_TURNSPEED;
+                else
+                    pitchRate = sign * Input(*this, 132) * (1.0f / 127.0f) * PHYS_TURNSPEED;
+            } else
                 pitchRate = sign * Input(*this, 9) * (1.0f / 127.0f) * (PHYS_TURNSPEED * PHYS_UPDOWN_PERCENT);
             yawRate = -Input(*this, 8) * (1.0f / 127.0f) * PHYS_TURNSPEED;
             CPlayerWeaponObject *gun = GetCurrentPlayerWeapon();
@@ -306,20 +371,22 @@ void CPlayerObject::BeginUpdate(float dt) {
                     } else if (g_bInMultiplayerMode) {
                         minimum = 0.06f;
                     }
-                    scale = ((fov - 5.0f) / (35.0f - low)) * (0.3f - minimum) + minimum;
+                    float range = 35.0f - low;
+                    scale = ((fov - 5.0f) / range) * (0.3f - minimum) + minimum;
                 } else if (!pathBits.meleeImmune && ZoomType(gun) == 2) {
                     scale = gun->field_388;
                 }
                 if (flags.superAimMode)
                     scale += scale;
-                yawRate *= scale;
                 pitchRate *= scale;
+                yawRate *= scale;
             }
         } else {
             yawRate = pitchRate = 0.0f;
         }
         if (!pathBits.bit17) {
-            acceleration.x = acceleration.y = 0.0f;
+            acceleration.x = 0.0f;
+            acceleration.y = 0.0f;
             if (!pathBits.mmgBlocked)
                 PeekLeftRight();
             else
@@ -332,22 +399,22 @@ void CPlayerObject::BeginUpdate(float dt) {
             acceleration.z = 0.0f;
         }
         jump = false;
-    } else if (pathBits.bit11) {
+    }
+    if (pathBits.bit11) {
         CVector3 target, front;
         ((ISceneNode *)mountedGun)->GetPosition(target);
         CMatrix matrix;
         if (!CMatrix::s_ClassInit)
             CMatrix::InitClass();
         ((ISceneNode *)mountedGun)->GetTMLocalToWorld(matrix);
-        CMatrix::s_TempMat = matrix;
-        matrix.Multiply(mountedPlayerOffset, CMatrix::s_TempMat);
+        MultiplyLeft(&matrix, mountedPlayerOffset);
         front = matrix.GetFront();
         CVector3 direction;
         direction = localToWorld.GetPos();
         direction.x = target.x - direction.x;
         direction.y = target.y - direction.y;
         direction.z = 0.0f;
-        UnitDirection(direction);
+        UnitDirectionXY(direction);
         if (!(DirectionDot(direction, front) >= cosf(mmgYawLimit)) &&
             !(mmgYawLimit >= 3.141592741f) && !pathBits.bit12) {
             BSObjectTriggerEvent(script, 170, 0, 0, true);
@@ -360,14 +427,15 @@ void CPlayerObject::BeginUpdate(float dt) {
                     int slot = soldier->GetAttachPoint(rightHand);
                     soldier->attachSlots[slot].active = 0;
                 }
-                currentWeapon->visible = 0;
-                currentWeapon->SetDrawDelay(1);
+                HideWeapon(currentWeapon);
             }
-            field_e1c = field_e20 = 0.0f;
+            field_e20 = field_e1c = 0.0f;
             acceleration.Zero();
             pitch = 0.0f;
             localToWorld = matrix;
-            cameraOffset.Set(0.0f, 0.0f, 0.0f);
+            Component(cameraOffset, 0) = 0.0f;
+            Component(cameraOffset, 1) = 0.0f;
+            Component(cameraOffset, 2) = 0.0f;
             if (g_bInMultiplayerMode) {
                 CVector3 heading;
                 heading = localToWorld.GetFront();
@@ -382,27 +450,49 @@ void CPlayerObject::BeginUpdate(float dt) {
             if (!CMatrix::s_ClassInit)
                 CMatrix::InitClass();
             mmgHierarchy->DoBeginUpdate(dt, true);
-            inherited = gun->inheritedMatrix;
+            CopyMatrix(&inherited, gun->inheritedMatrix);
             CVector3 front = inherited.GetFront();
             if (!flags.mmgRotateWithMech) {
                 float oldAngle = MathFunAtan2F(mmgDirection.x, mmgDirection.y);
                 field_e1c -= MathFunAtan2F(front.x, front.y) - oldAngle;
             }
             mmgDirection = front;
-            field_e1c = WrapGunYaw(field_e1c);
+            if (!(field_e1c <= 3.141592741f))
+                field_e1c -= 6.283185482f;
+            else if (!(field_e1c >= -3.141592741f))
+                field_e1c += 6.283185482f;
         }
 
         float speed = mountedWeapon == turretWeapon ? PHYS_TURNSPEED : MMG_TURNSPEED;
-        float sign = PitchSign(*this);
-        float elevation = sign * Input(*this, alternate ? (firstAxis ? 130 : 132) : 9) * (1.0f / 127.0f);
-        pitchRate = mmgTurnScale * (elevation * (speed * PHYS_UPDOWN_PERCENT));
-        if (lookAt.active)
+        float sign;
+        if (g_bInMultiplayerMode || g_bCoopMultiplayer)
+            sign = Profile(*this).unknown_28 ? -1.0f : 1.0f;
+        else
+            sign = g_inputMgr.padOption ? -1.0f : 1.0f;
+        if (alternate) {
+            if (firstAxis)
+                pitchRate = mmgTurnScale * (sign * Input(*this, 130) * (1.0f / 127.0f) * (speed * PHYS_UPDOWN_PERCENT));
+            else
+                pitchRate = mmgTurnScale * (sign * Input(*this, 132) * (1.0f / 127.0f) * (speed * PHYS_UPDOWN_PERCENT));
+        } else {
+            pitchRate = mmgTurnScale * (sign * Input(*this, 9) * (1.0f / 127.0f) * (speed * PHYS_UPDOWN_PERCENT));
+        }
+        if (IsLooking(lookAt))
             pitchRate = 0.0f;
         float turn = -Input(*this, 8);
-        if (lookAt.active)
+        if (IsLooking(lookAt))
             turn = 0.0f;
         yawRate = mmgTurnScale * turn * (1.0f / 127.0f) * speed;
-        yawRate = ApplySpin(yawRate, turn, turnMultiplier, dt);
+        if (!((float)fabs(turn) < SPIN_THRESHOLD * turnMultiplier)) {
+            ACCUM_PUSH += SPIN_PUSH * dt;
+            if (!(turn >= 0.0f))
+                yawRate -= ACCUM_PUSH;
+            else
+                yawRate += ACCUM_PUSH;
+        } else {
+            ACCUM_PUSH = 0.0f;
+        }
+        yawRate = MathFunClamp(yawRate, MIN_ANG_VEL_Z * turnMultiplier, MAX_ANG_VEL_Z * turnMultiplier);
         if (mountedWeapon == turretWeapon) {
             if (pitchRate == 0.0f && yawRate == 0.0f) {
                 if (flags.flag24) {
@@ -418,12 +508,26 @@ void CPlayerObject::BeginUpdate(float dt) {
         field_e1c += yawRate * dt;
         field_e20 += pitchRate * dt;
         if (!(mmgYawLimit >= 3.141592741f)) {
-            field_e1c = mmgYawLimit <= field_e1c ? mmgYawLimit : field_e1c;
-            field_e1c = -mmgYawLimit >= field_e1c ? -mmgYawLimit : field_e1c;
+            field_e1c = Min(mmgYawLimit, field_e1c);
+            field_e1c = Max(-mmgYawLimit, field_e1c);
         }
-        field_e20 = mmgPitchLimit <= field_e20 ? mmgPitchLimit : field_e20;
-        field_e20 = -mmgPitchLimit >= field_e20 ? -mmgPitchLimit : field_e20;
-        field_e1c = WrapGunYaw(field_e1c);
+        {
+            float limited = mmgPitchLimit;
+            if (!(limited <= field_e20))
+                limited = field_e20;
+            field_e20 = limited;
+        }
+        {
+            float limited = -mmgPitchLimit;
+            if (!(limited >= field_e20))
+                limited = field_e20;
+            field_e20 = limited;
+        }
+
+        if (!(field_e1c <= 3.141592741f))
+            field_e1c -= 6.283185482f;
+        else if (!(field_e1c >= -3.141592741f))
+            field_e1c += 6.283185482f;
 
         CMatrix mount;
         if (!CMatrix::s_ClassInit)
@@ -434,20 +538,22 @@ void CPlayerObject::BeginUpdate(float dt) {
             CVector3 position;
             object->nativeObject->GetPosition(position);
             CMatrix view;
-            view = localToWorld;
+            CopyMatrix(&view, localToWorld);
             view.SetPos(position);
             lookAt.UpdatePlayer(view, field_e1c, field_e20, dt);
-            YawBy(mount, field_288 + field_e1c);
+            float yaw = field_e1c;
+            RotateYaw(&mount, field_288 + yaw);
+
             CMatrix axis;
-            axis = mount;
-            PreMultiply(axis, mountedPlayerOffset);
+            CopyMatrix(&axis, mount);
+            MultiplyLeft(&axis, mountedPlayerOffset);
             mount.Rotate(axis.GetRight(), -field_e20 - field_284);
             mount.SetPos(position);
             ((IMovingSceneNode *)mountedGun)->SetTMLocalToWorld(mount);
             SetPlayersMountedMGPositions(&mount);
         } else {
             CHierObject *gun = ((ISceneNode *)mountedGun)->AsHierObject();
-            mount.GetSlot(0);
+            LoadIdentity(&mount);
             CVector3 position;
             ((ISceneNode *)gun)->GetPosition(position);
             CMatrix view;
@@ -455,10 +561,12 @@ void CPlayerObject::BeginUpdate(float dt) {
                 CMatrix::InitClass();
             ((ISceneNode *)mountedGun)->GetTMLocalToWorld(view);
             lookAt.UpdatePlayer(view, field_e1c, field_e20, dt);
-            YawBy(mount, field_288 + field_e1c);
+            float yaw = field_e1c;
+            RotateYaw(&mount, field_288 + yaw);
+
             CMatrix axis;
-            axis = mount;
-            PreMultiply(axis, mountedPlayerOffset);
+            CopyMatrix(&axis, mount);
+            MultiplyLeft(&axis, mountedPlayerOffset);
             CVector3 right = axis.GetRight();
             if (!flags.mmgFreeDown && !(field_e20 <= 0.0f))
                 field_e20 = 0.0f;
@@ -474,8 +582,9 @@ void CPlayerObject::BeginUpdate(float dt) {
                 if (!CMatrix::s_ClassInit)
                     CMatrix::InitClass();
                 CHierObject *baseGun = ((ISceneNode *)mmgBase)->AsHierObject();
-                base.GetSlot(0);
-                YawBy(base, field_288 + field_e1c);
+                LoadIdentity(&base);
+                float yaw = field_e1c;
+                RotateYaw(&base, field_288 + yaw);
                 CQuaternion baseRotation;
                 baseRotation.SetFromMatrix(base);
                 baseGun->SetRotation(baseRotation);
@@ -483,9 +592,9 @@ void CPlayerObject::BeginUpdate(float dt) {
             }
         }
         acceleration.Zero();
-        cameraOffset.Zero();
+        cameraOffset.z = cameraOffset.y = cameraOffset.x = 0.0f;
     } else if (!pathBits.bit27) {
-        field_e58 = field_e5c = 0.0f;
+        field_e5c = field_e58 = 0.0f;
         if (onGround)
             pathBits.bit17 = 0;
         if (!pathBits.mmgBlocked) {
@@ -497,29 +606,31 @@ void CPlayerObject::BeginUpdate(float dt) {
                 else
                     acceleration.x = lateral * PHYS_STRAFESPEED * MP_SPEED_SCALE * 0.1f;
                 acceleration.y *= 0.5f;
-                acceleration.z = pitch < 0.0f ? forward : -forward;
-                acceleration.z *= !(acceleration.z <= 0.0f) ? 0.04170837998f : 0.02502502687f;
+                Component(acceleration, 2) = pitch < 0.0f ? forward : -forward;
+                Component(acceleration, 2) *= !(acceleration.z <= 0.0f) ? 0.04170837998f : 0.02502502687f;
             } else if (!pathBits.bit17) {
                 if (onGround) {
                     if (!g_bInMultiplayerMode)
                         acceleration.x = lateral * PHYS_STRAFESPEED;
                     else
                         acceleration.x = lateral * PHYS_STRAFESPEED * MP_SPEED_SCALE;
-                    acceleration.y = forward;
+                    Component(acceleration, 1) = forward;
                     if (g_bInMultiplayerMode)
-                        acceleration.y *= PHYS_RUNSPEED * MP_SPEED_SCALE;
+                        Component(acceleration, 1) *= PHYS_RUNSPEED * MP_SPEED_SCALE;
                     else
-                        acceleration.y *= forward <= 0.0f ? 0.06673340499f : PHYS_RUNSPEED;
+                        Component(acceleration, 1) *= !(forward <= 0.0f) ? PHYS_RUNSPEED : 0.06673340499f;
                     field_10cc = 1.0f;
                 } else {
                     if (!g_bInMultiplayerMode) {
-                        acceleration.x += lateral * (PHYS_STRAFESPEED * 0.1f);
-                        acceleration.y += forward * (PHYS_STRAFESPEED * 0.1f);
+                        float airSpeed = PHYS_STRAFESPEED * 0.1f;
+                        Component(acceleration, 0) += lateral * airSpeed;
+                        Component(acceleration, 1) += forward * airSpeed;
                     } else {
-                        acceleration.x += lateral * (PHYS_STRAFESPEED * 0.1f) * MP_SPEED_SCALE;
-                        acceleration.y += forward * (PHYS_STRAFESPEED * 0.1f) * MP_SPEED_SCALE;
+                        float airSpeed = 0.1f * PHYS_STRAFESPEED;
+                        Component(acceleration, 0) += lateral * airSpeed * MP_SPEED_SCALE;
+                        Component(acceleration, 1) += forward * airSpeed * MP_SPEED_SCALE;
                     }
-                    float speed2 = acceleration.LengthSquaredXY();
+                    float speed2 = acceleration.x * acceleration.x + acceleration.y * acceleration.y;
                     if (!g_bInMultiplayerMode) {
                         if (!(speed2 <= PHYS_RUNSPEED * PHYS_RUNSPEED)) {
                             float scale = PHYS_RUNSPEED / sqrtf(speed2);
@@ -553,11 +664,24 @@ void CPlayerObject::BeginUpdate(float dt) {
             acceleration.y *= 0.25f;
         }
         if (flags.pitchWhileMounted) {
-            float sign = PitchSign(*this);
+            float sign;
+            if (g_bInMultiplayerMode || g_bCoopMultiplayer)
+                sign = Profile(*this).unknown_28 ? -1.0f : 1.0f;
+            else
+                sign = g_inputMgr.padOption ? -1.0f : 1.0f;
             pitchRate = sign * Input(*this, 9) * (1.0f / 127.0f) * (PHYS_TURNSPEED * PHYS_UPDOWN_PERCENT);
             float turn = -Input(*this, 8);
             yawRate = turn * (1.0f / 127.0f) * PHYS_TURNSPEED;
-            yawRate = ApplySpin(yawRate, turn, turnMultiplier, dt);
+            if (!((float)fabs(turn) < SPIN_THRESHOLD * turnMultiplier)) {
+                ACCUM_PUSH += SPIN_PUSH * dt;
+                if (!(turn >= 0.0f))
+                    yawRate -= ACCUM_PUSH;
+                else
+                    yawRate += ACCUM_PUSH;
+            } else {
+                ACCUM_PUSH = 0.0f;
+            }
+            yawRate = MathFunClamp(yawRate, MIN_ANG_VEL_Z * turnMultiplier, MAX_ANG_VEL_Z * turnMultiplier);
         } else {
             yawRate = pitchRate = 0.0f;
         }
@@ -591,20 +715,26 @@ void CPlayerObject::BeginUpdate(float dt) {
     if (pathBits.bit18 && !pathBits.mmgBlocked) {
         pathBits.bit18 = 0;
         pathBits.bit17 = 1;
+        CVector3 local;
         CMatrix inverse;
         if (!CMatrix::s_ClassInit)
             CMatrix::InitClass();
         inverse.FastInverse(localToWorld);
-        CVector3 local;
         TransformVector(local, inverse, force);
         acceleration += local;
-        acceleration.z = LimitVerticalSpeed(acceleration.z);
+        if (!(acceleration.z >= 0.0f))
+            acceleration.z = MathFunClamp(acceleration.z, -0.21f, 0.0f);
+        else
+            acceleration.z = MathFunClamp(acceleration.z, 0.0f, 0.21f);
     }
     if (onGround && jump && !pathBits.mmgBlocked && !pathBits.crouched && !pathBits.crouching) {
         BSObjectTriggerEvent(script, 360, 0, 0, false);
         acceleration.z += PHYS_JUMPSPEED;
         if (pathBits.bit17) {
-            acceleration.z = LimitVerticalSpeed(acceleration.z);
+            if (!(acceleration.z >= 0.0f))
+                acceleration.z = MathFunClamp(acceleration.z, -0.21f, 0.0f);
+            else
+                acceleration.z = MathFunClamp(acceleration.z, 0.0f, 0.21f);
         }
     } else {
         jump = false;
@@ -617,8 +747,10 @@ void CPlayerObject::BeginUpdate(float dt) {
     angularVelocityX = pitchRate;
     angularVelocityZ = yawRate;
     if (field_dc0 > 0.0f || flags.headingOverride) {
-        velocity.x = velocity.y = 0.0f;
-        acceleration.x = acceleration.y = 0.0f;
+        velocity.x = 0.0f;
+        velocity.y = 0.0f;
+        acceleration.x = 0.0f;
+        acceleration.y = 0.0f;
         if (!(field_dc0 <= 0.0f))
             UpdateDeathSequence(dt);
     }
@@ -627,7 +759,7 @@ void CPlayerObject::BeginUpdate(float dt) {
 
     bool secondary = (float)Input(*this, 22) > 0.0f;
     bool fire = (float)Input(*this, 13) > 0.0f;
-    if (lookAt.active)
+    if (IsLooking(lookAt))
         fire = false;
     if (!flags.headingOverride) {
         if (!g_scene.GetPlayer(0)->letterbox) {
@@ -647,15 +779,13 @@ void CPlayerObject::BeginUpdate(float dt) {
                                 CVector3 offset;
                                 if (!pathBits.bit12) {
                                     ((ISceneNode *)mountedGun)->GetTMLocalToWorld(matrix);
-                                    offset = matrix.GetFront();
-                                    offset *= osc_dist * osc;
+                                    SetScaled(offset, matrix.GetFront(), osc_dist * osc);
                                     offset += matrix.GetPos();
                                     matrix.SetPos(offset);
                                     ((IMovingSceneNode *)mountedGun)->SetTMLocalToWorld(matrix);
                                 } else {
                                     osc_dist = hierarchyRecoil[0];
-                                    offset = mountedPlayerOffset.GetFront();
-                                    offset *= osc_dist * osc;
+                                    SetScaled(offset, mountedPlayerOffset.GetFront(), osc * osc_dist);
                                     offset += mountedPlayerOffset.GetPos();
                                     mountedPlayerOffset.SetPos(offset);
                                 }
@@ -698,24 +828,30 @@ void CPlayerObject::BeginUpdate(float dt) {
                 if (flags.triggerChecks)
                     TriggerActivateMessages(script->gameObject.Get(), false);
                 lookAt.Disable();
-                pathBits.binoculars = 0;
+                SetBinoculars(*this, false);
                 SetHideWeapon(false);
                 FreeBinocularOverlay();
             }
         }
 
         CVector3 planar;
-        planar.Set(velocity.x, velocity.y, 0.0f);
+        SetPlanar(&planar, velocity);
+
         float speed = sqrtf(planar.LengthSquaredXY());
-        if (priorSpeed != speed && !(speed <= WALK_TO_RUN_TRANSITION)) {
-            if (field_112c != 2) {
-                BSObjectTriggerEvent(script, 132, (void *)2, 0, false);
-                field_112c = 2;
-            }
-        } else if (priorSpeed != speed && !(speed <= STAND_TO_WALK_TRANSITION)) {
-            if (field_112c != 1) {
-                BSObjectTriggerEvent(script, 132, (void *)1, 0, false);
-                field_112c = 1;
+        if (priorSpeed != speed) {
+            if (!(speed <= WALK_TO_RUN_TRANSITION)) {
+                if (field_112c != 2) {
+                    BSObjectTriggerEvent(script, 132, (void *)2, 0, false);
+                    field_112c = 2;
+                }
+            } else if (!(speed <= STAND_TO_WALK_TRANSITION)) {
+                if (field_112c != 1) {
+                    BSObjectTriggerEvent(script, 132, (void *)1, 0, false);
+                    field_112c = 1;
+                }
+            } else if (field_112c) {
+                BSObjectTriggerEvent(script, 132, 0, 0, false);
+                field_112c = 0;
             }
         } else if (!(speed > STAND_TO_WALK_TRANSITION) && field_112c) {
             BSObjectTriggerEvent(script, 132, 0, 0, false);
@@ -736,18 +872,21 @@ void CPlayerObject::BeginUpdate(float dt) {
         CVector3 target;
         trigger->GetPosition(target);
         CVector3 front;
-        CMatrix matrix;
-        if (!CMatrix::s_ClassInit)
-            CMatrix::InitClass();
-        trigger->GetMatrix(matrix);
-        front = matrix.GetFront();
+        {
+            CMatrix matrix;
+            if (!CMatrix::s_ClassInit)
+                CMatrix::InitClass();
+            trigger->GetMatrix(matrix);
+            front = matrix.GetFront();
+        }
         UnitDirection(front);
         front *= lookatValue;
         target += front;
 
         CVector3 origin;
         ((ISceneNode *)this)->GetPosition(origin);
-        CVector3 delta(target.x - origin.x, target.y - origin.y, target.z - origin.z);
+        CVector3 delta;
+        delta.Set(target.x - origin.x, target.y - origin.y, target.z - origin.z);
         UnitDirection(delta);
         CVector3 forward;
         ((ISceneNode *)this)->GetForward(forward);
@@ -757,7 +896,8 @@ void CPlayerObject::BeginUpdate(float dt) {
     }
 
     position = localToWorld.GetPos();
-    field_270 = CVector3(capsule.line.GetEnd()).z;
+    field_270 = EndCopy(Capsule(*this).line).z;
+
     ((CAIObjectInterface *)aiObject)->PreUpdate();
     PlaySounds(onGround, jump, fall, dt);
     if (!g_bInMultiplayerMode && !g_bCoopMultiplayer && !g_GameFlow.levelIsShell && Input(*this, 113))

@@ -39,17 +39,17 @@ int CSoldierObject::LipSyncFilterUpdate(void *filter, int count, void *arg, void
     soldier->lipSyncSamples += count;
     for (int i = 0; i < count; i++) {
         float sample = ((float *)buffer)[i];
-        if (!(sample >= 0.0f))
+        if (sample < 0.0f)
             sample = -sample;
-        if (!(sample <= g_MaxLipSyncSample))
+        if (sample > g_MaxLipSyncSample)
             g_MaxLipSyncSample = sample;
         soldier->lipSyncSum += sample;
     }
-    if (!(soldier->lipSyncSamples < samplesPerUpdate)) {
+    if (soldier->lipSyncSamples >= samplesPerUpdate) {
         float average = soldier->lipSyncSum / soldier->lipSyncSamples;
-        if (!(average <= g_MaxLipSyncAvg))
+        if (average > g_MaxLipSyncAvg)
             g_MaxLipSyncAvg = average;
-        soldier->SetLipsynchBlendWeight(average * scale * blendScaleFactor);
+        soldier->SetLipsynchBlendWeight(average * (scale * blendScaleFactor));
         soldier->lipSyncSamples = 0.0f;
         soldier->lipSyncSum = 0.0f;
     }

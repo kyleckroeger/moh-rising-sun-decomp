@@ -5,7 +5,6 @@
 #include "CLine3.h"
 #include "CollisionVector.h"
 
-#ifdef DECOMP_COMPARE
 // One inline level further out than VisibilityDot: the sum stays in the result's register.
 static inline float Dot(const CVector3 &a, const CVector3 &b) { return VisibilityDot(a, b); }
 bool CLine3::GetSquaredDistanceBetweenSegments(const CLine3 &other, float &fS,
@@ -243,5 +242,3 @@ bool CLine3::GetSquaredDistanceBetweenSegments(const CLine3 &other, float &fS,
     *pfSqrDist = (float)fabs(fSqrDist);
   return parallel;
 }
-
-#endif

@@ -170,7 +170,8 @@ class ScheduledScripts(unittest.TestCase):
             return r.trace
 
         for unit in ('display_prompt_buffer', 'display_prompt', 'display_hint_text'):
-            self.check(unit, case, [('xy', 320, 6), ('duration', 5), ('text', 'three'),
+            built = 'display_hint_text' if unit == 'display_prompt' else unit  # One joined source.
+            self.check(built, case, [('xy', 320, 6), ('duration', 5), ('text', 'three'),
                                     ('xy', 320, 6), ('duration', 5), ('text', 'one two ')])
 
     def test_aems_actions(self):
