@@ -7,17 +7,14 @@ PowerPC execution checks. Thanks to kyleckroeger for
 the bullet/scene reconstruction that made this follow-up possible. The previous
 Frontline comparison remains attributed in [Bullets.md](../Bullets.md).
 
-## Maintained partial source
+## Verified source
 
-**One of the four functions below is still registered partial source.** `TestRay`,
-`CheckForObstructions` and `CommitUpdate` now match and are linked; see the
-[game follow-up](game-partials.md). The height predicate stays under
-`DECOMP_COMPARE`, with its original bytes in the verified image and no exact or
-linked credit.
+All four functions now match and link. The [game follow-up](game-partials.md)
+covers `TestRay`, `CheckForObstructions` and `CommitUpdate`.
 
 | Function / source | Original address | Original bytes | Compiled bytes | Objdiff similarity | Remaining difference |
 | --- | --- | ---: | ---: | ---: | --- |
-| `ShouldHeightCheckBeFlipped` / `ExplosionHeight.cpp` | `0x80154e54` | 216 | 216 | 95.83% | A direct comparison now returns the predicate. The result uses a different condition register and extraction sequence. |
+| `ShouldHeightCheckBeFlipped` / `ExplosionHeight.cpp` | `0x80154e54` | 216 | 216 | Exact | None |
 | `TestRay` / `ExplosionRay.cpp` | `0x80154770` | 588 | 588 | Exact | None |
 | `CheckForObstructions` / `ExplosionObstructions.cpp` | `0x801549bc` | 1,176 | 1,176 | Exact | None |
 | `CommitUpdate` / `ThrownBulletCommit.cpp` | `0x80152bf4` | 1,988 | 1,988 | Exact | None |
@@ -25,8 +22,7 @@ linked credit.
 All four use the ProDG 3.8.1 `-O2 -G0 -fno-exceptions -fno-implicit-templates`
 profile of `explosion_constructor.json`. Their complete read-only sections match:
 8 bytes at `0x802a9840`, 4 at `0x802a9814`, 40 at `0x802a9818` and 112 at
-`0x802a959c`, respectively. Alternate return forms and vector accesses have not
-closed the height predicate.
+`0x802a959c`, respectively.
 
 `CommitUpdate` reads the `explodeNow` and `caught` fields of `Bullet.h` and
 initializes its sound events with `SoundEventInit.h`. The original constructor
@@ -41,6 +37,10 @@ the result is whether `sphere.center.z - node.position.z` is strictly greater
 than 2. Other types return false without querying the position. Equality and an
 unordered comparison return false. The vector getter/assignment temporaries
 are relevant to matching even though only the final z difference is used.
+In [the height helper](../../src/bullets/ExplosionHeight.cpp) the default
+case returns false immediately. The three handled types return true on
+a successful comparison and otherwise exit the switch. This preserves
+the original floating comparison and branch on CR0.
 
 ## Ray helper
 
@@ -138,7 +138,7 @@ unknown type. The initial bit-24 return is the exception.
 ## Verification and accepted dependencies
 
 `tests/test_explosion_grenade.py` executes both original PowerPC instructions and
-the native comparison output on **750 scenarios**: 48 height cases, 10
+the linked source in **750 scenarios** covering 48 height cases, 10
 transformed-ray cases, 96 obstruction cases, 560 update cases and 36 additional
 bazooka backoff cases. They cover type boundaries, equality
 and unordered height/timer inputs, matrix scale/rotation/translation, collision
@@ -150,7 +150,7 @@ selected expected results and untouched object bytes. Integer results, object
 bytes and call order compare exactly; floating-point traces round to six decimal
 places, so these checks do not establish bitwise floating-point equivalence.
 
-After `python3 tools/comparisons.py`, run the tests in an environment with the
+After `python3 tools/reconstruct.py`, run the tests in an environment with the
 optional `unicorn` package (tested with 2.1.4):
 
 ```sh
@@ -163,21 +163,14 @@ Exploratory variants and generated native output remain ignored.
 These are isolated function checks. Virtual queries, scene/effect construction,
 matrix setters, square root, collision bodies, sound scheduling, script
 notification and destruction are stubbed as needed. The obstruction tests stub
-the ray/height helpers individually. This is neither exhaustive equivalence nor
-an integrated Dolphin/game test. A draft extending past its original function
-boundary is handled by the research harness; it is not overlaid into the
-accepted image and receives no exact or linked credit.
+the ray/height helpers individually. These tests do not cover the complete
+game or a Dolphin run.
 
-The previously accepted matching result of this investigation is the separate
-[sound-event reconstruction](../Sound.md#grenade-and-bazooka-sound-events):
-`SoundAliasEvent::SendEvent` and eleven supporting methods, 556 matching bytes.
+The separate [sound-event reconstruction](../Sound.md#grenade-and-bazooka-sound-events)
+covers `SoundAliasEvent::SendEvent` and eleven supporting methods, totaling
+556 matching bytes.
 Its complete generated sections and twelve function boundaries are verified,
 and 63 additional original/production-linked scenarios exercise those functions.
 The pool, sound manager and unknown entry fields remain scoped views. The
-unresolved default sound constructors are included only in the guarded partial
-caller; no standalone constructor is promoted with them.
-
-For the next matching attempt, use the branch conditions above as constraints,
-then resolve the vector return/temporary forms and sound initialization
-lifetimes. Do not move the height predicate's one differing instruction by
-hand or count a behaviorally similar draft as matching source.
+sound event initialization is part of the caller. No separate constructor
+receives code credit here.

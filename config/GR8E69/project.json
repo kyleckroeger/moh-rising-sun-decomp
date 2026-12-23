@@ -4186,7 +4186,13 @@
     "handler_mp_bot_menu.json",
     "handler_list_set.json",
     "handler_list_get.json",
-    "animshape_init_crc.json"
+    "animshape_init_crc.json",
+    "audio_poll.json",
+    "handler_object_lists.json",
+    "player_AnimPlayerInit.json",
+    "player_update_height.json",
+    "fengine_render.json",
+    "explosion_height.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

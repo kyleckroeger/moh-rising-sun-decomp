@@ -1,7 +1,19 @@
 {
-  "id": "compare_audio_poll",
+  "id": "audio_poll",
   "source": "src/sound/OneShotPoll.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -43,11 +55,5 @@
     "g_OneShotStreamBuf",
     "g_OneShotBankID",
     "g_OneShotMemOffset"
-  ],
-  "profile_from": "sound_getters.json",
-  "context_units": [],
-  "comparison_functions": [
-    "UpdateOneShotSoundStatus__Fv"
-  ],
-  "evidence": "docs/research/sound-controls.md"
+  ]
 }

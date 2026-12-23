@@ -1,7 +1,19 @@
 {
-  "id": "compare_fengine_render",
+  "id": "fengine_render",
   "source": "src/frontend/fengine_render.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -27,11 +39,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "FEngine.cpp",
-  "original_file_index": 313,
-  "evidence": "docs/research/feng-packages.md",
-  "profile_from": "fecode_setcellcolor.json",
-  "comparison_functions": [
-    "Render__7FEngine"
-  ],
-  "context_units": []
+  "original_file_index": 313
 }

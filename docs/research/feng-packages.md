@@ -14,6 +14,15 @@ was copied. Ghidra 12.1.4 exports were checked against the original bytes and
 function boundaries; inferred casts, member names and floating comparisons were
 treated as leads. Bulk exports, original bytes and compiled objects stay ignored.
 
+## Render follow-up
+
+[`FEngine::Render`](../../src/frontend/fengine_render.cpp) now matches and
+links all 332 bytes at `0x8004e990`. It takes the addresses of the sorter and
+its entry array before the package callback. The count passed to
+`RenderObjectList` comes from the sorter after collection and sorting.
+The [isolated package tests](../../tests/test_feng_packages.py) use stubbed
+game callbacks. The batch measurements below are historical.
+
 ## Scope and accounting
 
 The batch covers **39 functions / 11,012 original code bytes**:

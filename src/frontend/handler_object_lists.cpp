@@ -1,5 +1,4 @@
 // AI-assisted GR8E69 reconstruction; see docs/research/frontend-screens.md.
-#ifdef DECOMP_COMPARE
 #include "FEngObjects.h"
 #include <stdio.h>
 
@@ -14,9 +13,11 @@ int PackageHandler::SetNextObjectListIndex(char *prefix) {
     for (i = 1; ; ++i) {
         sprintf(name, "%s%d", prefix, i);
         FEObject *object = package->FindObjectByName(name);
-        if (object && object->currentScript && !strcasecmp(object->currentScript->name, show.name)) break;
+        if (object && object->currentScript && !strcasecmp(object->currentScript->name, show.name)) {
+            SetScript(package, name, hide.name);
+            break;
+        }
     }
-    SetScript(package, name, hide.name);
     sprintf(name, "%s%d", prefix, i + 1);
     if (SetScript(package, name, show.name)) {
         sprintf(name, "%s%d", prefix, 1);
@@ -24,15 +25,18 @@ int PackageHandler::SetNextObjectListIndex(char *prefix) {
     }
     return 0;
 }
+
 int PackageHandler::SetPrevObjectListIndex(char *prefix) {
     char name[64];
     int i;
     for (i = 1; ; ++i) {
         sprintf(name, "%s%d", prefix, i);
         FEObject *object = package->FindObjectByName(name);
-        if (object && object->currentScript && !strcasecmp(object->currentScript->name, show.name)) break;
+        if (object && object->currentScript && !strcasecmp(object->currentScript->name, show.name)) {
+            SetScript(package, name, hide.name);
+            break;
+        }
     }
-    SetScript(package, name, hide.name);
     sprintf(name, "%s%d", prefix, i - 1);
     if (SetScript(package, name, show.name)) {
         i = 1;
@@ -46,4 +50,3 @@ int PackageHandler::SetPrevObjectListIndex(char *prefix) {
     }
     return 0;
 }
-#endif

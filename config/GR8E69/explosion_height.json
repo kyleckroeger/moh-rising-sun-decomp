@@ -1,9 +1,19 @@
 {
-  "id": "compare_explosion_height",
+  "id": "explosion_height",
   "source": "src/bullets/ExplosionHeight.cpp",
   "category": "reconstructed_game",
-  "profile_from": "explosion_constructor.json",
-  "evidence": "docs/research/explosion-grenade-updates.md#maintained-partial-source",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -25,10 +35,6 @@
       "binding": 1
     }
   ],
-  "comparison_functions": [
-    "ShouldHeightCheckBeFlipped__10CExplosionR10ISceneNode"
-  ],
-  "context_units": [],
   "externals": {},
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

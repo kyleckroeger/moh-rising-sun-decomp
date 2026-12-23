@@ -1,8 +1,7 @@
-// AI-assisted partial reconstruction from GR8E69.
+// AI-assisted reconstruction from GR8E69.
 // See docs/research/explosion-grenade-updates.md.
 #include "Bullet.h"
 
-#if defined(DECOMP_COMPARE)
 // Descriptive raw-component view; preserves the original vector-copy lifetimes.
 static inline float Z(const CVector3 &v) {
     return *reinterpret_cast<const float *>(reinterpret_cast<const char *>(&v) + 8);
@@ -16,9 +15,12 @@ bool CExplosion::ShouldHeightCheckBeFlipped(ISceneNode &node) {
         CVector3 position, center;
         node.GetPosition(position);
         center = sphere.GetCenter();
-        return Z(center) - Z(position) > 2.0f;
+        if (Z(center) - Z(position) > 2.0f)
+            return true;
+        break;
     }
+    default:
+        return false;
     }
     return false;
 }
-#endif

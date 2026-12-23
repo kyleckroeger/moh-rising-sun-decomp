@@ -1,7 +1,12 @@
 // Adapted from kyleckroeger/moh-frontline-decomp (CC0). See docs/research/frontline-player.md.
-#ifdef DECOMP_COMPARE
 #include "CameraShake.h"
 #include "Capsule.h"
+
+static inline void SetCapsuleEndpoints(CVector3 &start, CVector3 &end, float height) {
+    start.y = start.z = 0.0f;
+    end.z = height;
+    end.y = end.x = start.x = 0.0f;
+}
 
 static inline void Lift(CVector3 &v, float z, float height) {
     v.z = z;
@@ -19,12 +24,9 @@ void CPlayerObject::UpdateHeight(float dt) {
     }
     CVector3 start;
     CVector3 end;
-    start.Zero();
-    end.z = height;
-    end.y = end.x = 0.0f;
+    SetCapsuleEndpoints(start, end, height);
     if (pathBits.peeking) {
         Lift(start, ((CVolCapsule *)localVolume)->radius * 0.5f, height);
     }
     ((CVolCapsule *)localVolume)->line = CLine3(start, end);
 }
-#endif

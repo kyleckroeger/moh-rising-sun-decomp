@@ -108,6 +108,10 @@ def frame(r, case):
 
     def input_value():
         r.tracecall("input", r.rr(4), r.rr(5))
+        if mode in ("resize", "resize_air") and r.rr(5) == 7:
+            # This axis is read after computing camera Z, before refreshing +0x270.
+            r.tracecall("resize", *r.rf(PLAYER + 0xDB8, 1))
+            r.wf(PLAYER + 0x1A8, 2.75)
         return controls.get(r.rr(5), 0)
 
     def clamp():
@@ -144,7 +148,7 @@ def frame(r, case):
     r.wr(world, world + 0x100)
     r.wr(volume, volume + 0x100)
     r.slot(world + 0x100, 0x90, lambda: volume)
-    r.slot(volume + 0x100, 0x48, lambda: int(mode in ("air", "multi_air")))
+    r.slot(volume + 0x100, 0x48, lambda: int(mode in ("air", "multi_air", "resize_air")))
     r.at("Set__6CLine3RC8CVector3T1", lambda: r.tracecall("probe", r.rf(r.rr(4)), r.rf(r.rr(5))))
     for name in ("__9CVolFiberRC6CLine3", "__10CCollision", "_._10CCollision", "_._9CVolFiber"):
         r.at(name, lambda: None)
@@ -152,7 +156,7 @@ def frame(r, case):
 
     if mode in ("acquire", "reject", "turret", "hierarchy", "fixed"):
         mounted(r, mode)
-    elif mode in ("air", "multi_air"):
+    elif mode in ("air", "multi_air", "resize_air"):
         r.wr(PATH, 0)
         r.wf(PLAYER + 0x240, 0.2, 0.1, -0.1)
     elif mode == "climb":
@@ -253,6 +257,8 @@ class PlayerBeginUpdate(unittest.TestCase):
         self.assertEqual(original[0], candidate[0])
         for first, second in zip(original[1:], candidate[1:]):
             self.assertEqual([i for i, (x, y) in enumerate(zip(first, second)) if x != y], [])
+        if mode in ("resize", "resize_air"):
+            self.assertEqual(struct.unpack_from(">f", original[1], 0x270)[0], 2.75)
         if mode == "multi_air":
             x, y = struct.unpack_from(">ff", original[1], 0x240)
             self.assertAlmostEqual(math.hypot(x, y), 0.12 * 0.7)
@@ -265,6 +271,13 @@ class PlayerBeginUpdate(unittest.TestCase):
                 self.assertEqual(trace[-1], ("hint",))
                 self.assertEqual("probe" in [e[0] for e in trace], mode != "climb")
         self.assertIn(("sound", 1, 1, 0, 1), self.check("jump", {10: 1}))
+
+    def test_capsule_end_is_read_again_after_movement(self):
+        for mode, grounded in (("resize", 1), ("resize_air", 0)):
+            with self.subTest(mode=mode):
+                trace = self.check(mode, {})
+                self.assertIn(("resize", 1.625), trace)
+                self.assertIn(("sound", grounded, 0, 0, 1), trace)
 
     def test_multiplayer_air(self):
         trace = self.check("multi_air", {6: -100, 7: 48, 8: 12, 9: -32, 113: 1})
