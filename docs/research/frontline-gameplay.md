@@ -15,8 +15,8 @@ The relevant files under `src/game` are `cdbobject.cpp`, `animated_volume.cpp`,
 
 ## Verified scope
 
-The five exact functions cover 4,184 original code bytes. The five partial
-functions span 2,752 original bytes. Percentages below are objdiff
+The eight linked functions cover 5,540 original code bytes. The two partial
+functions span 1,396 original bytes. Percentages below are objdiff
 similarities, with linking tracked separately under [Progress](../Progress.md).
 
 | Method | Address | Original bytes | Native bytes | Result |
@@ -26,9 +26,9 @@ similarities, with linking tracked separately under [Progress](../Progress.md).
 | `CCDBObject::Init` | `80073064` | 796 | 796 | Exact |
 | `CPlayerObject::OnCollision` | `800b299c` | 996 | 996 | Exact |
 | `CThrownObject::Init` | `800cedf0` | 760 | 760 | Partial, 98.61% |
-| `CAIFilterSoldierObject::SetOneTimeVars` | `800d8f90` | 592 | 592 | Unlinked match |
-| `CAIFilterSoldierObject::UpdateManualUpdateVars` | `800d91e0` | 132 | 132 | Unlinked match |
-| `CAIFilterTankObject::SetOneTimeVars` | `800d9350` | 632 | 632 | Unlinked match |
+| `CAIFilterSoldierObject::SetOneTimeVars` | `800d8f90` | 592 | 592 | Exact |
+| `CAIFilterSoldierObject::UpdateManualUpdateVars` | `800d91e0` | 132 | 132 | Exact |
+| `CAIFilterTankObject::SetOneTimeVars` | `800d9350` | 632 | 632 | Exact |
 | `CAnimatedVolume::TestCollision` with a line | `8013e570` | 992 | 992 | Exact |
 | `CWeaponFactory::LoadWeaponParameters` | `8014f4bc` | 636 | 636 | Partial, 95.85% |
 
@@ -77,13 +77,16 @@ similarities, with linking tracked separately under [Progress](../Progress.md).
   The tracking periods are 0.2, 0.66 and 0.99. The accuracy selector also
   writes the targeting word at +0xfc. The tank selects weapon 21. The
   soldier's manual update stores inverse bullet speed and uses -1 for
-  a missing current weapon. All three reconstructed methods generate the
-  original instructions, but stay unlinked: the player filter's constructor
-  uses the same pool and still differs.
-- These AI methods share the literal pool at `0x802a22c0`. The combined
-  comparison includes the four already linked `ai_AIFilterTank` methods
-  and their table as byte-checked context. The player filter owns the
-  shared Team, ID and HitPoints strings. Neither context earns new credit.
+  a missing current weapon. The three methods add 1,356 linked bytes.
+- [AIFilterCombat.cpp](../../src/ai/AIFilterCombat.cpp) includes the four
+  previously linked tank methods and retains their complete class table.
+  The 192-byte pool from `0x802a22c0` ends just before the player constructor's
+  label at `0x802a2380`. Separate read-only sections preserve each of the
+  three strings shared with the player filter, including their alignment.
+  Both fragments produce and verify the same Team, ID and HitPoints bytes.
+  Only the player fragment supplies those 24 bytes to the image.
+  The separate scale at `0x802a2304` keeps the following double aligned.
+  These section boundaries are reconstruction choices.
 
 ## Further Frontline leads
 

@@ -114,6 +114,9 @@ similarity. The byte difference column counts unequal positions and length delta
   path copies that value to the volume. That order is deliberate.
 - A bank load already in progress stores a pending ID and name. The poller treats
   statuses 0 and 2 as completion and can start the pending request immediately.
+  Restoring the load state before copying and clearing the pending ID
+  matches the final store order. The current guarded comparison differs
+  by 25 bytes (91.64%) in the call setup.
   The 256-byte name, 51,200-byte stream buffer and 471,040-byte storage area are
   sized from the original symbols. `OneShotMalloc` advances the cursor without a
   capacity check.

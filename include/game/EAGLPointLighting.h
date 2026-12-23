@@ -4,6 +4,14 @@
 #include "EAGLMaterial.h"
 
 namespace EAGLInternal {
+// GR8E69 sets GQR2 to 0x00040004 in Device::Init. Store a single channel
+// directly at the destination with unsigned-byte quantization and zero scale.
+// ProDG 3.8.1 has no store intrinsic that exposes the destination. A C++
+// floating-to-integer cast also lacks the hardware's saturation behavior.
+static inline void StoreColorChannel(float value, unsigned char *dst) {
+    __asm__ volatile ("psq_st %0,0(%1),1,2" : : "f"(value), "b"(dst) : "memory");
+}
+
 struct PointLight {
     float rgb[3];
     float radius;
@@ -29,16 +37,15 @@ struct PointLight {
         COORD4 positionIn, positionOut; \
         int lightIndex; \
         for (int index = 0; index < 4 && (lightIndex = indices[index]) != -1; ++index) { \
-            const PointLight &point = lights[lightIndex]; \
             GXColor colour; \
             colour.a = 255; \
-            colour.r = (unsigned char)point.rgb[0]; \
-            colour.g = (unsigned char)point.rgb[1]; \
-            colour.b = (unsigned char)point.rgb[2]; \
-            float radius = point.radius; \
+            StoreColorChannel(lights[lightIndex].rgb[0], &colour.r); \
+            StoreColorChannel(lights[lightIndex].rgb[1], &colour.g); \
+            StoreColorChannel(lights[lightIndex].rgb[2], &colour.b); \
+            float radius = lights[lightIndex].radius; \
             mask |= bit; \
             GXInitLightColor(&light, colour); \
-            const float *pos = point.position; \
+            const float *pos = lights[lightIndex].position; \
             positionIn.x = pos[0]; \
             positionIn.y = pos[1]; \
             positionIn.z = pos[2]; \

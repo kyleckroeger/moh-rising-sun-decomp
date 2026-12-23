@@ -15,10 +15,10 @@ void UpdateOneShotSoundStatus() {
             g_OneShotBankHandle = g_SoundMan.GetBankManager().LoadAsyncSoundBank(
                 g_OneShotBankPendingID, g_OneShotBankPendingName, g_OneShotStreamBuf,
                 sizeof(g_OneShotStreamBuf), OneShotMalloc);
+            g_OneShotLoadState = 1;
             g_OneShotBankID = g_OneShotBankPendingID;
             g_OneShotBankPendingID = -1;
             g_OneShotMemOffset = 0;
-            g_OneShotLoadState = 1;
         }
     }
 }

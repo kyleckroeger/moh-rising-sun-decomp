@@ -353,10 +353,13 @@ class ScreenTests(unittest.TestCase):
 
     def test_skin(self):
         for online in [0,1]:
-            self.cases('handler_online_skin' if online else 'handler_mp_skin', [(online,*c) for c in itertools.product([-1,0,1,4],[-1,0,1,2,14,15,16,29,30],[-1,0,1],[0,1])], skin)
+            self.cases('handler_online_skin' if online else 'handler_mp_bot_menu', [(online,*c) for c in itertools.product([-1,0,1,4],[-1,0,1,2,14,15,16,29,30],[-1,0,1],[0,1])], skin)
 
     def test_object_lists(self):
-        self.cases('handler_object_lists', itertools.product(['set','next','prev','get'],[1,2,3],[0,1,3,4],[3]), object_lists)
+        for unit, operations in [('handler_list_set', ['set']),
+                                 ('handler_list_get', ['get']),
+                                 ('handler_object_lists', ['next', 'prev'])]:
+            self.cases(unit, itertools.product(operations, [1, 2, 3], [0, 1, 3, 4], [3]), object_lists)
 
     def test_coop_join_screen(self):
         cases = [('screen', active, 0, 0, other) for active in range(4)

@@ -8,7 +8,7 @@
     "-G0",
     "-fno-exceptions",
     "-fno-implicit-templates",
-    "-mfast-cast"
+    "-fno-rerun-loop-opt"
   ],
   "include_dirs": [
     "include/game",
@@ -22,12 +22,12 @@
     {
       "name": ".text",
       "address": "0x801bf450",
-      "size": 2272
+      "size": 5088
     },
     {
       "name": ".rodata",
       "address": "0x802b9748",
-      "size": 8
+      "size": 28
     }
   ],
   "functions": [
@@ -35,6 +35,12 @@
       "name": "CompBlock003Moh3_Cpt_Texture2Envmap__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData",
       "address": "0x801bf450",
       "size": 2272,
+      "binding": 0
+    },
+    {
+      "name": "CompBlock004Moh3_Cpt_Texture2Envmap__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData",
+      "address": "0x801bfd30",
+      "size": 2816,
       "binding": 0
     }
   ],
@@ -65,7 +71,16 @@
     "gDisplayListSize": "0x802d2dfc",
     "DCStoreRange": "0x80254604",
     "IncrementArrays__Q24EAGL12RenderMethodi": "0x801dd658",
-    "GXBegin": "0x8024504c"
+    "GXBegin": "0x8024504c",
+    "GXLoadNrmMtxImm": "0x80248b80",
+    "GXSetChanMatColor": "0x802463c8",
+    "GXInitLightColor": "0x80246250",
+    "TransformPoint__CQ24EAGL9TransformRC6COORD4R6COORD4": "0x801e1c0c",
+    "GXInitLightPos": "0x80246224",
+    "GXInitLightDir": "0x80246234",
+    "GXInitLightSpot": "0x80245fc4",
+    "GXInitLightDistAttn": "0x80246154",
+    "GXLoadLightObjImm": "0x8024625c"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

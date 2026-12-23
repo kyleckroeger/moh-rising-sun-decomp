@@ -27,13 +27,18 @@ section match. The label groups model adjacent literals with four-byte
 alignment. Their grouping is inferred, with script `Highlight` kept separate
 from the Ready button so each address is taken independently.
 
-The guarded comparison retains the first 304 bytes of the original 424-byte
-pool at `0x802b1c74`. It shares `Hide`, `MPBot Parent Close` and the 44-byte
-range starting at `0x802b1d78` with the child. The child owns the remaining
-120 bytes from `0x802b1da4`. WhichFlag, IsSkinUnlocked and ValidateSkin
-remain linked context. The parent event handler now generates the
-original code. The options method and the child initializer still differ. The
-child initializer and event tests run in separate machines.
+The [parent unit](../../src/frontend/handler_mp_bot_menu.cpp) links the
+4,708 bytes from `Init` through `HandleEvent`, including the previously
+linked `WhichFlag`, `IsSkinUnlocked` and `ValidateSkin`. The two newly
+linked methods account for 4,236 bytes. `SetOptionsProperties` and the
+child initializer remain partial. Their comparison also checks the five
+linked methods in place.
+
+The parent emits 248 bytes of the string pool at `0x802b1c74`. The child
+owns the shared `Hide` and `MPBot Parent Close` labels. Both fragments
+verify each complete label. The comparison adds the 12-byte player format
+and the child's 44-byte group at `0x802b1d78`. These declarations preserve
+the original addresses and assume no additional string storage.
 
 `tests/test_mp_bot_menu.py` runs original and compiled PPC in Unicorn with
 UI, string, movement and localization stubs. It compares traces and state for

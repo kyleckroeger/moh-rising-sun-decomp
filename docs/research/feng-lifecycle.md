@@ -150,3 +150,12 @@ the table keeps the original measurements.
 | `fereader_script_tags` | 1 | 2,132 | 33.18% | 1,855 |
 | `fetype_create_base` | 1 | 452 | 74.21% | 333 |
 | `fetype_create_image` | 1 | 216 | 63.30% | 192 |
+
+## FEPackage lifetime follow-up
+
+The [constructor and destructor](../../src/frontend/fepackage_lifetime.cpp)
+now link together at `0x80050d38`. Moving the `executing` store ahead of the
+other zeroed fields and setting the group ID last gives the original
+constructor order. This adds 256 matching bytes and links the already
+exact 372-byte destructor. The existing lifetime tests cover construction,
+deletion and pending-list cleanup with stubbed allocation services.

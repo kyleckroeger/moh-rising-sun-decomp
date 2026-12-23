@@ -119,7 +119,7 @@ class MenuEventTests(unittest.TestCase):
                 self.assertEqual(r.rd(EXTRA + 12), 0xbad)
 
     def test_multiplayer_load(self):
-        for r in self.machines("compare_handler_mpprofile_event"):
+        for r in self.machines("handler_mpprofile_init"):
             # A cached entry is selected just as the list shrinks to zero.
             r.wr(OBJ + 0x58, 1)
             r.wr(addr("_16HandlerMPProfile.m_lastProfile"), 0)
@@ -139,6 +139,14 @@ class MenuEventTests(unittest.TestCase):
             self.assertEqual(r.rd(OBJ + 0x54), 1)
             self.assertEqual(r.rd(OBJ + 0x58), 0)
             self.assertEqual([t[2] for t in r.trace if t[0] == "message"], [hash_name("Load Wait")])
+            self.assertEqual(r.trace.count(("hash", "Load Wait")), 1)
+            # A repeat selection while a load is pending must reuse the cache
+            # and must not queue a second load.
+            r.wr(OBJ + 0x58, 1)
+            r.trace.clear()
+            events(r, "HandlerMPProfile", "Game Load Selected Profile")
+            self.assertNotIn(("hash", "Load Wait"), r.trace)
+            self.assertFalse(any(t[0] in ("player", "name", "message") for t in r.trace))
 
     def test_slot_sounds(self):
         for r in self.machines("handler_slot_events"):

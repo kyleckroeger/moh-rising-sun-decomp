@@ -2,7 +2,8 @@
 
 The later [scene and collision follow-up](scene-partials.md) matches `BuildSymbolLookup`,
 `GetVariableFromSymbolLookup` and the `InitGeomExt` model loop. `CCompartment::Init`
-is at 99.95%.
+is at 99.95%. The [register comparison](#register-allocation-in-ccompartmentinit)
+locates the remaining differences.
 Measurements below are those of the original batch.
 
 This AI-assisted reconstruction uses the GR8E69 Disc 1 revision 0 executable, its symbols and the project's existing ProDG 3.8.1 profiles. Field names describe accesses in the executable. The headers expose the portions used here and do not establish complete disc formats. The EAGL loader declarations retain the [NFS attribution](../../src/eagl_loading/NOTICE).
@@ -89,3 +90,26 @@ The GR8E69 constructor, destructor and DeInit at `0x8007062c`, `0x80070774` and 
 DeInit disables drawing and unregisters each loaded model's matching texture references from the global animated and swap lists. The local animated list is destroyed and reconstructed between these walks. The two loops have distinct native texture iterator temporaries. An inline count accessor taking the list by reference preserves those lifetimes. The global object's symbol is resolved in the original `compartment.cpp` file scope.
 
 Only nonshared compartments delete the per-material binding vectors. The two shape collections and texture image are unregistered when the packed model table is absent. The header pointer is then cleared, instance loaders released, and any symbol table deleted and cleared. [PowerPC checks](../../tests/test_geometry_effects.py) exercise the shared and nonshared paths with and without packed models.
+
+## Register allocation in CCompartment::Init
+
+The 10,592-byte function at `0x8006d60c` differs in 29 words (37 bytes).
+All differences lie between `+0x1ff8` and `+0x23a0`, in the texture swap
+loop. The register assignments change together across the nested loops.
+
+| Value | First differing offset | GR8E69 | ProDG 3.8.1 |
+| --- | --- | --- | --- |
+| Address of the swap shape vector | `+0x1ff8` | r25 | r26 |
+| Allocation size when the vector grows | `+0x2154` | r26 | r25 |
+| Newly appended shape | `+0x2258` | r24 | r25 |
+| Model index scaled by four | `+0x22b0` | r26 | r31 |
+| Return storage for `find_first` | `+0x22c4` | r31 | r23 |
+| Zero stored to the TAR output | `+0x22c8` | r23 | r24 |
+
+Run `python3 tools/comparisons.py` and compare the native and target
+disassemblies under `build/comparisons/compare_compartment_setup`.
+The register names describe the values at the specified offsets. They
+are not global substitutions. The scaled index and iterator return slot
+are both live across the three texture lookups. Spelling out the iterator
+accesses, changing loop induction syntax and introducing model accessors
+did not recover the original allocation. The comparison remains partial.

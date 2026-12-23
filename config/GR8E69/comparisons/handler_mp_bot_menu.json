@@ -12,7 +12,37 @@
     {
       "name": ".rodata",
       "address": "0x802b1c74",
-      "size": 304
+      "size": 144
+    },
+    {
+      "name": ".rodata.Hide",
+      "address": "0x802b1d04",
+      "size": 8,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.options",
+      "address": "0x802b1d0c",
+      "size": 76,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.MPBotParentClose",
+      "address": "0x802b1d58",
+      "size": 20,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.player_name",
+      "address": "0x802b1d6c",
+      "size": 12,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.common",
+      "address": "0x802b1d78",
+      "size": 44,
+      "target_name": ".rodata"
     }
   ],
   "functions": [
@@ -99,15 +129,11 @@
     "temp2"
   ],
   "comparison_functions": [
-    "Init__13HandlerMPBotsPCc",
-    "HandleEvent__13HandlerMPBotsUiP8FEObjectUl",
     "SetOptionsProperties__13HandlerMPBots",
     "Init__17HandlerMPBotChildPCc"
   ],
   "context_units": [
-    "handler_mpbots_whichflag",
-    "handler_mp_skin",
-    "handler_mpbots_validateskin",
+    "handler_mp_bot_menu",
     "handler_mp_bot_child"
   ],
   "evidence": "docs/research/frontend-mp-bots.md",

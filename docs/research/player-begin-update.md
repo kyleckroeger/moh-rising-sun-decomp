@@ -3,7 +3,8 @@
 The guarded source for `CPlayerObject::BeginUpdate(float)` covers GR8E69 Disc 1
 at `0x800ad7d0` through `0x800b098f`. The original spans 12,736 bytes.
 ProDG 3.8.1 emits all 12,736 bytes with the `player_mounted_gun` profile, and
-13 of the 3,184 instructions differ. The whole-function objdiff score is 99.92%.
+eight of the 3,184 instructions differ. The whole-function objdiff score is
+99.987434%.
 This is a comparison only.
 The exact linked image continues to use the original routine.
 
@@ -56,13 +57,25 @@ the complete eight bytes. The four mutable oscillation values occupy
 `0x802c2614` through `0x802c2623`.
 
 The candidate preserves the sequence of direct and indirect call sites.
-Three differences remain: two exchanged registers, the order of two constant
-loads in the multiplayer air branch and the position of one address calculation.
+Using the same inline speed calculation for both airborne movement paths
+reproduces the order of the two constant loads at `+0x1e9c` and `+0x1ea4`.
+In the look-at path, passing a local reference to `InitMatrix` and reading the
+front vector from its storage moves the matrix address calculation to
+`+0x2e40`, before the trigger's position call. These source forms are inferred.
+
+The remaining nine differing bytes come from one register exchange.
+The original keeps the ground-contact flag in `r17` and the capsule line's
+endpoint address in `r18`. The compiler assigns them in reverse. The affected
+instructions are at `+0x120`, `+0x230`, `+0x5f8`, `+0x608`, `+0xa88`,
+`+0x30e4`, `+0x30ec` and `+0x311c`. Run `python3 tools/comparisons.py`
+to reproduce the comparison in `build/comparisons/compare_player_begin_update`.
+
 An earlier draft had the two grounded forward arms of single player exchanged.
 The original multiplies by `PHYS_RUNSPEED` when moving forward.
 [The frame fixtures](../../tests/test_player_begin_update.py) use the
-pinned original and optional Unicorn to compare 23 complete calls with
-controlled inputs and dependencies. They compare the player bytes,
+pinned original and optional Unicorn to compare 24 complete calls with
+controlled inputs and dependencies. The multiplayer air case checks the speed cap and hint suppression.
+They compare the player bytes,
 thrown-weapon vectors, recoil state and call traces. Float trace arguments
 round to six decimal places. The tests exercise movement, damage, weapon
 handling, both mounted paths, activation and the AI and sound handoff.

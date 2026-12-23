@@ -1,10 +1,10 @@
 // AI-assisted GR8E69 reconstruction; see docs/research/feng-lifecycle.md.
-#ifdef DECOMP_COMPARE
 #include "FEngLists.h"
 // The pending list destructor observes a separately owned string at +0x10.
 struct FEPendingNodeView : FEMinNode { unsigned long unknown_c; char *text; };
 FEPackage::FEPackage() {
     controlMask = 255;
+    executing = 0;
     unknown_18 = 0;
     unknown_1c = 0;
     unknown_20 = 0;
@@ -17,11 +17,10 @@ FEPackage::FEPackage() {
     messageTargetCount = 0;
     messageTargets = 0;
     currentButton = 0;
-    libraryRefs = 0;
-    groupId = -1;
     resourceNames = 0;
     libraryRefCount = 0;
-    executing = 0;
+    libraryRefs = 0;
+    groupId = -1;
 }
 FEPackage::~FEPackage() {
     if (fileName) delete[] fileName;
@@ -35,4 +34,3 @@ FEPackage::~FEPackage() {
     }
     if (libraryRefs) delete[] libraryRefs;
 }
-#endif

@@ -6,22 +6,28 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x8018798c",
-      "size": 968
+      "address": "0x80187a6c",
+      "size": 600
     },
     {
       "name": ".rodata",
       "address": "0x802b0908",
-      "size": 24
+      "size": 8
+    },
+    {
+      "name": ".rodata.show",
+      "address": "0x802b0918",
+      "size": 8,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.hide",
+      "address": "0x802b0910",
+      "size": 8,
+      "target_name": ".rodata"
     }
   ],
   "functions": [
-    {
-      "name": "SetObjectListIndex__14PackageHandlerPcUi",
-      "address": "0x8018798c",
-      "size": 224,
-      "binding": 1
-    },
     {
       "name": "SetNextObjectListIndex__14PackageHandlerPc",
       "address": "0x80187a6c",
@@ -32,12 +38,6 @@
       "name": "SetPrevObjectListIndex__14PackageHandlerPc",
       "address": "0x80187b7c",
       "size": 328,
-      "binding": 1
-    },
-    {
-      "name": "GetObjectListIndex__14PackageHandlerPc",
-      "address": "0x80187cc4",
-      "size": 144,
       "binding": 1
     }
   ],
@@ -51,15 +51,15 @@
   "undefined_in_discarded_code": [],
   "original_file": "packageHandler.cpp",
   "original_file_index": 1605,
-  "evidence": "docs/research/frontend-screens.md",
-  "profile_from": "fecode_setcellcolor.json",
   "comparison_functions": [
-    "SetObjectListIndex__14PackageHandlerPcUi",
     "SetNextObjectListIndex__14PackageHandlerPc",
-    "SetPrevObjectListIndex__14PackageHandlerPc",
-    "GetObjectListIndex__14PackageHandlerPc"
+    "SetPrevObjectListIndex__14PackageHandlerPc"
   ],
   "context_units": [
-    "pkgh_setgroupshowonly"
-  ]
+    "pkgh_setgroupshowonly",
+    "handler_list_set",
+    "handler_list_get"
+  ],
+  "profile_from": "handler_list_set.json",
+  "evidence": "docs/research/frontend-screens.md"
 }

@@ -9,7 +9,7 @@ snapshotted revisions so the examples describe the linked build.
 ```sh
 python3 tools/matching_lab.py FnDeltaQFast
 python3 tools/matching_lab.py VMRestoreVectors
-python3 tools/matching_lab.py handler_mpprofile_event --trials 12
+python3 tools/matching_lab.py handler_mp_options_init --trials 12
 python3 tools/matching_lab.py --addresses scratch/targets.json --trials 16
 ```
 

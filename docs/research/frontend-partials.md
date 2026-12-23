@@ -56,17 +56,17 @@ are not in the symbol table.
 - `memorycard_selections` has source that generates the original code. Its guard
   numbers start at 1 in the original, after a static in an earlier function of the
   file. An unfinished function lies between them, so it cannot be linked yet.
-- `handler_mpprofile_event` and `handler_save_game_event` have the same numbering
-  question and keep their earlier source.
+- `handler_save_game_event` has the same numbering question.
+  [The multiplayer profile event](frontend-menu-events.md#comparison-boundaries-and-checks)
+  now builds with the preceding tick and its own static hashes.
 
 ## Second batch
 
 Thirteen more functions in ten units add 11,932 bytes, to 2,320,756 (93.127055%): the
 stateless F3 and quaternion evaluators, `FnPoseAnim::EvalPose`, `ViewPort::SetShape` and
 `SetPerspective`, `DrawRadar`, `DrawTargetName`, the shell's `RenderString` and
-`DoCoopUnjoin`, `GetRCMPChunk` and the matrix `SerializeDelta`. `HandlerMPBots` now
-generates the original code for `Init` and `HandleEvent` (2,944 bytes), but two later
-functions of the unit still differ, so it is not linked.
+`DoCoopUnjoin`, `GetRCMPChunk` and the matrix `SerializeDelta`. [The multiplayer bot menu](frontend-mp-bots.md) now links
+`Init` and `HandleEvent` while keeping the two following functions partial.
 
 Some drafts generate the original code only with a test that has no effect. They are
 not used, because no instruction shows the test:

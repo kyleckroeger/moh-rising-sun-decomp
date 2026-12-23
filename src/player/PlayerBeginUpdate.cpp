@@ -175,6 +175,8 @@ static inline float Max(float a, float b) {
     return a;
 }
 
+static inline float AirSpeed(float speed) { return 0.1f * speed; }
+
 void CPlayerObject::BeginUpdate(float dt) {
     CVector3 previous = velocity;
     SetZ(previous, 0.0f);
@@ -622,11 +624,11 @@ void CPlayerObject::BeginUpdate(float dt) {
                     field_10cc = 1.0f;
                 } else {
                     if (!g_bInMultiplayerMode) {
-                        float airSpeed = PHYS_STRAFESPEED * 0.1f;
+                        float airSpeed = AirSpeed(PHYS_STRAFESPEED);
                         Component(acceleration, 0) += lateral * airSpeed;
                         Component(acceleration, 1) += forward * airSpeed;
                     } else {
-                        float airSpeed = 0.1f * PHYS_STRAFESPEED;
+                        float airSpeed = AirSpeed(PHYS_STRAFESPEED);
                         Component(acceleration, 0) += lateral * airSpeed * MP_SPEED_SCALE;
                         Component(acceleration, 1) += forward * airSpeed * MP_SPEED_SCALE;
                     }
@@ -873,11 +875,10 @@ void CPlayerObject::BeginUpdate(float dt) {
         trigger->GetPosition(target);
         CVector3 front;
         {
-            CMatrix matrix;
-            if (!CMatrix::s_ClassInit)
-                CMatrix::InitClass();
-            trigger->GetMatrix(matrix);
-            front = matrix.GetFront();
+            CMatrix storage;
+            CMatrix &matrix = storage;
+            trigger->GetMatrix(InitMatrix(matrix));
+            front = storage.GetFront();
         }
         UnitDirection(front);
         front *= lookatValue;

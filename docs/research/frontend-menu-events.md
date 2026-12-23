@@ -85,17 +85,23 @@ The existing whole-word view remains available to collision code.
 
 ## Comparison boundaries and checks
 
-Two functions stay under `DECOMP_COMPARE` in the same translation units
-as their linked neighbors. Each comparison reuses the corresponding
-unit's compiler profile.
+`HandlerMPProfile::HandleEvent` at `0x8018a550` matches all 2,884 bytes
+with the existing ProDG 3.8.1 profile. The tick and event methods each
+initialize a separate function-local `Device Changed` hash. Defining
+the event hashes as `static const unsigned long` lets the compiler
+schedule the Load Wait read after it prepares the pending-load flag.
+With mutable hashes those two instructions trade places. Both variants
+use the same hash values.
 
-- `HandlerMPProfile::HandleEvent` at `0x8018a550` has the original size.
-  The integrated build differs in register assignment and the order of
-  loads and stores around the Load Wait hash and pending-load flag. The adjacent
-  file-local wide-string teardown callback matches independently.
-- `HandlerSaveProfile::HandleTick` at `0x8019b160` compiles eight bytes
-  shorter. The player-mask loop uses different registers, and the inserted
-  device scan and its update branch have different block placement.
+A local `static FEWideString` now supplies the shared card label. ProDG
+generates its once-only initialization and `__tcf_0` teardown. The unit
+verifies 140 bytes of BSS at `0x803e837c`, including all 16 hash and guard
+pairs, the eight-byte label and its guard. The multiplayer-load test
+checks both the initial selection and a repeat while loading.
+
+`HandlerSaveProfile::HandleTick` at `0x8019b160` compiles eight bytes
+shorter. The player-mask loop uses different registers, and the inserted
+device scan and its update branch have different block placement.
 
 [Isolated PowerPC tests](../../tests/test_frontend_menu_events.py) run
 the original and native functions against the same expectations. Cases
