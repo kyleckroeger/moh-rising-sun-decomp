@@ -1,7 +1,20 @@
 {
-  "id": "compare_scene_HierObjectInit",
+  "id": "scene_HierObjectInit",
   "source": "src/scene/HierObjectInit.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-ffast-math"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -38,11 +51,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "hierobject.cpp",
-  "original_file_index": 935,
-  "comparison_functions": [
-    "Init__11CHierObjectP11CHierObjectiiiR8CVector3"
-  ],
-  "context_units": [],
-  "profile_from": "scene_HierObjectMotion.json",
-  "evidence": "docs/SceneObjects.md#scene-motion-and-impact-response"
+  "original_file_index": 935
 }

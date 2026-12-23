@@ -82,7 +82,7 @@ following groups entered this batch.
 | `CAnimObject constructor` | 800a24f0 | 356 | The three table pointers at offsets 0, 56 and 64 cover the node, choreography client and game object. Two matrix checks surround other member construction. |
 | `CAnimObject destructor` | 800a324c | 220 | Releases light volumes, weak observer state and mesh ownership before the skeleton and choreographer. Pair this with the three constructor subobjects. |
 | `CPlayerWeaponObject constructor` | 800c7c1c | 192 | After base construction the client table at 56 is retained, the other two tables change and the collision ID at 292 becomes −1. |
-| `CHierObject::Init` | 800d0578 | 452 | The node attaches to a parent through an attachment matrix, joins the hierarchy and initializes a collision volume. The conditional allocation cleanup still needs a typed owner. |
+| `CHierObject::Init` | 800d0578 | 452 | The [verified implementation](../SceneObjects.md) initializes the root collision volume or attaches a child. The contact list releases its storage only when it owns it. |
 | `CHierObject constructor` | 800d0440 | 172 | The attachable base precedes an embedded CSG volume. Two matrix initialization checks and the tail past offset 2704 constrain its layout. |
 | `CWorldObject destructor` | 800c473c | 388 | After releasing the world, two RTC file destructors and separate free paths precede observer cleanup. Establish both archive owners. |
 | `CCompartment constructor` | 8007062c | 328 | Constructs two collision databases at offsets 64 and 112. The index at 160 starts at −1. The vector tails still need constructor evidence. |

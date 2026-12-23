@@ -10,19 +10,19 @@ field offsets, constants and measurements below come from GR8E69.
 | Function | Reference in `src/ea/` | GR8E69 entry | Original bytes | Unit check |
 | --- | --- | --- | ---: | --- |
 | `SNDSTRMI_calcdatarate` | sst.c | 8021fa40 | 120 | Exact |
-| `SNDSTRMI_parsedata` | sst.c | 8021fed0 | 280 | Partial, 84.07% |
+| `SNDSTRMI_parsedata` | sst.c | 8021fed0 | 280 | Exact |
 | `SNDSTRMI_create` | sst.c | 80220304 | 592 | Exact |
 | `SNDSTRM_purge` | sst.c | 8022075c | 312 | Exact |
 | `SNDBANKI_playtimbre` | stagpat.c | 802218d4 | 1,080 | Exact |
 | `SNDI_parsetimbre` | stpparse.c | 80222044 | 1,692 | Exact |
 | `iSNDcalcvol` | slib.c | 802251e4 | 380 | Exact |
 | `iSNDrandom` | srandom.c | 80226c9c | 264 | Exact |
-| `SFILTER_remove` | sfilter.c | 80227ed4 | 124 | Partial, 95.65% |
+| `SFILTER_remove` | sfilter.c | 80227ed4 | 124 | Partial, 99.68% |
 | `calcFIRCoeffs` | sfir.c | 80228018 | 936 | Partial, 86.43% |
 
-The seven exact functions account for 4,440 code bytes. Their data checks
+The eight exact functions account for 4,720 code bytes. Their data checks
 include the 8-byte default envelope at `0x802d54c0` and 32 bytes of volume
-constants at `0x802bfa98`. The three percentages are objdiff similarities
+constants at `0x802bfa98`. The two percentages are objdiff similarities
 for comparison-only sources. The [verification process](../Progress.md)
 checks the complete linked image separately.
 
@@ -50,16 +50,20 @@ checks the complete linked image separately.
   The stream view keeps critical state accesses volatile to preserve the
   observed order. Rate types 22 and 23 use distinct paths, respectively
   scaling by 102/256 and returning eight times the channel count.
+- `SNDSTRMI_parsedata` checks byte 37 of the request before reading the
+  frame count and each channel offset. Both paths read native-endian words
+  on GameCube. Reusing the same temporary for the flagged reads keeps the
+  branches separate. The flag's original purpose remains uncertain.
+  A zero frame count releases the chunk. Otherwise the parser records the
+  chunk pointer just before the first channel and submits the packet.
 
 ## Remaining comparison differences
 
-- `SNDSTRMI_parsedata` produces 240 bytes. The original tests request byte
-  37 for both the frame count and the offset table. Both paths load native
-  words on GameCube. ProDG merges the equivalent paths in this source.
-  The original purpose of the flag remains uncertain.
-- `SFILTER_remove` produces 120 bytes. Register allocation and the first
-  link load differ. The head case only changes the head pointer. A later
-  removal also updates the next stage's back link when present.
+- `SFILTER_remove` produces 124 bytes. Keeping the next traversal pointer
+  separate and reusing the filter argument for the following link leaves
+  two differing bytes. The comparisons at +0x28 and +0x54 read r0 in the
+  draft and r9 in the target. The head case only changes the head pointer.
+  Later removals also update the next stage's back link when present.
 - `calcFIRCoeffs` produces 940 bytes. All 48 bytes of constants at
   `0x802bfc48` match. Outstanding differences include the switch exits,
   midpoint address calculations and register choices. Types 2, 3 and 4

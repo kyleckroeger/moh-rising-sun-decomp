@@ -10,7 +10,7 @@ public:
     int capacity;
     MemStack(int);
     ~MemStack();
-    void *Alloc(int, int); // Guarded comparison in memstack_alloc.cpp.
+    void *Alloc(int, int);
     static void *operator new(unsigned int size, const char *label) {
         return DWI_alloc(label, size, 1024);
     }

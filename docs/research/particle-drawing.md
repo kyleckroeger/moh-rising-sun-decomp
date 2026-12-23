@@ -21,7 +21,11 @@ The SDK fragment enters the verified image. The three game functions in the tabl
 
 ## Game functions
 
-The draw context reads the fog pointer at +0xd8. Mode 1 at fog offset +0x48 selects linear interpolation between the existing start and end fields. The lower and upper clamps retain the target's unordered-input behavior. The native draft reuses the zero register where the target copies it before the lower clamp.
+The draw context reads the fog pointer at +0xd8. Mode 1 at fog offset +0x48 selects linear interpolation between the existing start and end fields. The lower and upper clamps retain the target's unordered-input behavior. The current comparison reuses a single bound variable for both clamps.
+The compiler now copies zero before the lower clamp and emits the original
+124-byte length. The upper clamp and final comparison exchange f12
+and f13 at +0x54, +0x58, +0x64 and +0x6c. These four differing bytes leave
+the function at 99.354836% similarity with no linked credit.
 
 The bounds routine adapts [Frontline's CC0 particle bounds](https://github.com/kyleckroeger/moh-frontline-decomp/blob/0c72cd69ec2edfdf286e1ebfe90cb466daaca801/src/game/particlesystem.cpp#L458) by kyleckroeger and contributors. Rising Sun uses its own getters, screen tick rate, clock and flag bit 0x20000000. The vectors at +0x40 and +0x50 store the final extents, +0x60 and +0x70 cache local bounds and +0x80 holds the center. Axis extrema follow v⋅t + a⋅t² over the lifetime. The moving pass checks a second set of extrema and adds the local bounds. All 28 constant bytes verify. Register allocation, stack temporaries and floating-point scheduling differ.
 

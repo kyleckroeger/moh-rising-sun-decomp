@@ -1,7 +1,19 @@
 {
-  "id": "compare_memstack_alloc",
+  "id": "memstack_alloc",
   "source": "src/memory/memstack_alloc.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -20,11 +32,5 @@
   ],
   "externals": {},
   "discarded_functions": [],
-  "undefined_in_discarded_code": [],
-  "profile_from": "memstack_lifecycle.json",
-  "evidence": "docs/Memory.md",
-  "context_units": [],
-  "comparison_functions": [
-    "Alloc__8MemStackii"
-  ]
+  "undefined_in_discarded_code": []
 }

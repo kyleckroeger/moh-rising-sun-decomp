@@ -597,15 +597,18 @@ for the related game’s collision and motion code.
   Type 35 expands variants and sets flag 8 after storing the index and
   level. Flag 16 skips mesh setup. Seven factory pools and five cached
   objects follow.
+- `CHierObject::Init` at `0x800d0578` uses the root flag to choose between
+  initializing a 20-slot hierarchy and attaching a child to its parent.
+  Both paths release any owned contact storage before binding the list to
+  32 internal slots. They reset the minimum damage class in both records.
+  All 452 code bytes and the four-byte constant match.
 
-Two other units remain comparison-only. The table records the GR8E69
-entry points and the work left to match them. Their manifests inherit
-the compiler profiles from the corresponding object files.
-
-| Comparison | Original behavior | Remaining difference |
-| --- | --- | --- |
-| `scene_HierObjectInit` at `0x800d0578` | Distinguishes a root from a child, assigns the attach transform, rebinds the contact list to 32 internal slots and clears two damage limits. | Flag updates and the final capacity and ownership stores. |
-| `scene_SoldierBeginUpdate` at `0x800bd864` | Checks teleport and fade state, updates weapons and lip sync and optionally expands shoulder descendants. The original joint counter starts at −1 and the final loop stops before its last index. | Scheduling near the lip sync transition, skeleton lookup and joint loop. The three initialized words and 128-byte joint array retain their original ranges. |
+`scene_SoldierBeginUpdate` at `0x800bd864` remains comparison-only. It checks
+teleport and fade state, updates weapons and lip sync and optionally expands
+shoulder descendants. The original joint counter starts at −1 and the loop
+stops before its last index. Scheduling differs near the lip sync transition,
+skeleton lookup and joint loop. The three initialized words and 128-byte
+joint array retain their original ranges.
 
 `tests/test_scene_impacts.py` compares original and native PowerPC paths.
 It checks event order, the signed movement selector, linked contacts,

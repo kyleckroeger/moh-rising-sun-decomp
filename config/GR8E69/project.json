@@ -4221,7 +4221,10 @@
     "ai_BotPointVisible.json",
     "shell_ListBoxUpdate.json",
     "ea_stream_restart.json",
-    "feresponse_branch_target.json"
+    "feresponse_branch_target.json",
+    "memstack_alloc.json",
+    "scene_HierObjectInit.json",
+    "sound_sst_parsedata.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

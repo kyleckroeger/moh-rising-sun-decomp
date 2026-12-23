@@ -1,23 +1,32 @@
-// AI-assisted partial reconstruction from GR8E69. See docs/SceneObjects.md.
-#if defined(DECOMP_COMPARE)
+// AI-assisted reconstruction from GR8E69. See docs/SceneObjects.md.
 #include "SceneObjects.h"
 #include "CSGVolume.h"
+
+static inline bool IsHierarchyRoot(const CHierObject::HierFlags &flags) { return flags.root; }
+
+static inline void ResetListItems(CHierObject::AttachedList &list, ISceneNode **storage, int capacity) {
+    if (list.ownsItems && list.items)
+        DWI_free(list.items);
+    list.items = storage;
+    list.capacity = capacity;
+    list.ownsItems = 0;
+}
 
 void CHierObject::Init(CHierObject *parent, int index, int parentIndex, int point, CVector3 &offset) {
     CStaticObject::Init();
     root = parent;
     hierFlags.root = this == parent;
-    nextSibling = 0;
     firstChild = 0;
+    nextSibling = 0;
     hierFlags.collided = 0;
     hierFlags.disabled = 0;
-    if (hierFlags.root) {
+    if (IsHierarchyRoot(hierFlags)) {
         for (int i = 19; i >= 0; --i)
             subObjects[i] = 0;
     }
     inheritedMatrix.GetSlot(0);
     treeIndex = index;
-    if (!hierFlags.root) {
+    if (!IsHierarchyRoot(hierFlags)) {
         CMatrix tmp;
         CMatrix &matrix = tmp;
         if (!CMatrix::s_ClassInit)
@@ -29,18 +38,11 @@ void CHierObject::Init(CHierObject *parent, int index, int parentIndex, int poin
         attachPointMatrix.GetSlot(0);
     }
     attachOffset = offset;
-    if (hierFlags.root) {
+    if (IsHierarchyRoot(hierFlags)) {
         subObjects[0] = this;
         ((CCSGVolume *)csgVolume)->Init(20, this);
     }
-    AttachedList &list = touching;
-    ISceneNode **storage = touchingStorage;
-    if (list.ownsItems && list.items)
-        DWI_free(list.items);
-    list.items = storage;
-    list.ownsItems = 0;
-    list.capacity = 32;
+    ResetListItems(touching, touchingStorage, 32);
     for (int i = 1; i >= 0; --i)
         bulletDamage[i].minClass = -1;
 }
-#endif
