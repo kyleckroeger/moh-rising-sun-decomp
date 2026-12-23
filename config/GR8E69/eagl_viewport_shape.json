@@ -1,15 +1,22 @@
 {
-  "id": "compare_eagl_viewport_shape",
+  "id": "eagl_viewport_shape",
   "source": "src/eagl/eagl_viewport_shape.cpp",
   "category": "reconstructed_game",
-  "profile_from": "eagl_viewport_getshape.json",
-  "evidence": "docs/Rendering.md#viewport",
-  "strip_unused": false,
-  "comparison_functions": [
-    "SetShape__Q24EAGL8ViewPortffffff",
-    "SetPerspective__Q24EAGL8ViewPortffff"
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
   ],
-  "context_units": [],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
   "sections": [
     {
       "name": ".text",

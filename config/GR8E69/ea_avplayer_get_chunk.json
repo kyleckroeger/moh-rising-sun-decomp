@@ -1,16 +1,21 @@
 {
-  "id": "compare_ea_avplayer_get_chunk",
+  "id": "ea_avplayer_get_chunk",
   "source": "src/ea/avplayer_get_chunk.cpp",
   "category": "reconstructed_game",
-  "profile_from": "ea_avplayer_time.json",
-  "evidence": "docs/Loading.md#rcmp-playback-and-subtitle-parsing",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
-  "comparison_functions": [
-    "GetRCMPChunk__Q24RCMP9AV_PLAYERPQ24RCMP7DECODERPPQ24RCMP5CHUNK"
-  ],
-  "context_units": [
-    "ea_avplayer_first_frame"
-  ],
   "sections": [
     {
       "name": ".text",
@@ -20,7 +25,8 @@
     {
       "name": ".rodata",
       "address": "0x802b8520",
-      "size": 4
+      "size": 4,
+      "shared_from": "ea_avplayer_first_frame"
     }
   ],
   "functions": [

@@ -218,20 +218,17 @@ F3 frame-count conversion retains unsigned-halfword truncation; Q uses a signed
 integer result. These differences are established by the original instructions.
 All formats remain runtime untested.
 
-### Partial stateless quaternion evaluators
+### Stateless quaternion evaluators
 
-`src/eagl_anim/FnStatelessQEval.cpp` maintains `EvalSQT` and `EvalSQTMask` under
-`DECOMP_COMPARE`, inheriting the accepted Q control profile. Their original sizes
-are 1,480 and 900 bytes; native output is 1,476 and 900 bytes, with the second
-entry four bytes early. Objdiff similarity is 92.24% and 97.22%, respectively.
-Both remain partial, with no exact or linked credit. The full 24-byte constant
-pool at `0x802bf228` matches; there are no discarded functions or emitted vtables.
+`src/eagl_anim/FnStatelessQEval.cpp` matches `EvalSQT` (1,480 bytes) and
+`EvalSQTMask` (900 bytes) with the Q control profile, along with the 24-byte
+constant pool at `0x802bf228`.
 
 The existing 24-byte Q map is followed by four unsigned halfwords per animated
 bone per key, then constant-bone data. Constant indices follow animated indices.
 Each component expands to float bits as
-`((value & 0x8000) << 16) | ((value & 0x7fff) << 15)`. The guarded helpers and
-temporary union are reconstruction choices. The pinned NFS reference supplies
+`((value & 0x8000) << 16) | ((value & 0x7fff) << 15)`. The components are
+stored as integer bit patterns. The helpers are reconstruction choices. The pinned NFS reference supplies
 attributed names/interfaces, but its corresponding evaluator/format bodies are
 empty; these bodies follow GR8E69 instructions.
 
@@ -1025,12 +1022,8 @@ triples start at the next word boundary after those samples. Output halfwords
 are float-slot indices into the SQT buffer. Interpolation takes place after
 each triple has been scaled.
 
-`FnStatelessF3Eval.cpp` keeps time selection and masked sampling under
-`DECOMP_COMPARE`. The comparison owns the complete 32-byte constant pool at
-`0x802bf248`. Its first body is 1,460 bytes against 1,476 original bytes.
-The 1,052-byte masked body starts sixteen bytes early in the native comparison.
-The observed differences include register allocation and control flow. Both
-original bodies remain in the verified image. The sparse path uses a previous
+`FnStatelessF3Eval.cpp` matches time selection (1,476 bytes) and masked sampling
+(1,052 bytes), with the complete 32-byte constant pool at `0x802bf248`. The sparse path uses a previous
 key hint and stored timestamps. A masked-out vector consumes no packed input.
 The constant pass tests the mask indices derived from the animated slots.
 The caller must supply a valid map, including suitable channel counts for the

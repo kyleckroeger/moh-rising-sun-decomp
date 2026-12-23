@@ -1,14 +1,23 @@
 {
-  "id": "compare_shell_render_string",
+  "id": "shell_render_string",
   "source": "src/frontend/shell_render_string.cpp",
   "category": "reconstructed_game",
-  "profile_from": "shell_render_image.json",
-  "evidence": "docs/Frontend.md#shell-resources-and-drawing",
-  "strip_unused": false,
-  "comparison_functions": [
-    "RenderString__12ShellManagerP8FEString"
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
   ],
-  "context_units": [],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
   "sections": [
     {
       "name": ".text",

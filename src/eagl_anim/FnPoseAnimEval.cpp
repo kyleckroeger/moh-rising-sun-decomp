@@ -1,5 +1,4 @@
 // AI-assisted partial reconstruction from GR8E69. See docs/Animation.md and NOTICE.
-#if defined(DECOMP_COMPARE)
 #include "EAGLAnim/FnPoseAnim.h"
 #include "EAGLAnim/RawPoseMath.h"
 
@@ -15,22 +14,25 @@ bool FnPoseAnim::EvalPose(float currTime, const PosePaletteBank *bank, float *sq
     } else if (currTime >= anim->mTimes[anim->mNumKeys - 1]) {
         floorKey = anim->mNumKeys - 1;
     } else {
-        const unsigned short *times = anim->mTimes;
-        floorKey = mPrevKey;
-        if (times[floorKey] <= floorTime) {
-            while (floorKey < anim->mNumKeys - 1 && times[floorKey + 1] <= floorTime) {
+        if (mPrevKey < 1) {
+            floorKey = 0;
+        } else {
+            floorKey = mPrevKey;
+        }
+        if (anim->mTimes[floorKey] <= floorTime) {
+            while (floorKey < anim->mNumKeys - 1 && anim->mTimes[floorKey + 1] <= floorTime) {
                 floorKey++;
             }
         } else {
-            while (floorKey > 0 && times[floorKey] > floorTime) {
+            while (floorKey > 0 && anim->mTimes[floorKey] > floorTime) {
                 floorKey--;
             }
         }
         if (anim->mNumKeys) {
-            float keyTime = times[floorKey];
+            float keyTime = anim->mTimes[floorKey];
             lerpReqd = currTime != keyTime;
             if (lerpReqd) {
-                float next = times[floorKey + 1];
+                float next = anim->mTimes[floorKey + 1];
                 scale = (currTime - keyTime) / (next - keyTime);
             }
         }
@@ -84,4 +86,3 @@ bool FnPoseAnim::EvalPose(float currTime, const PosePaletteBank *bank, float *sq
     return true;
 }
 } // namespace EAGLAnim
-#endif

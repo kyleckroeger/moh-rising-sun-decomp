@@ -1,5 +1,4 @@
 // AI-assisted reconstruction from GR8E69. See docs/research/hud-drawing.md.
-#if defined(DECOMP_COMPARE)
 #include "HudDrawing.h"
 
 void CHeadsUpDisplay::DrawTargetName(float elapsed) {
@@ -11,14 +10,16 @@ void CHeadsUpDisplay::DrawTargetName(float elapsed) {
             alpha = 255.0f;
         CFont *font = bulletText;
         CColor old = font->GetColor();
-        font->SetColor(CColor(192, 192, 192, (int)alpha));
         float x, y, width, height, sx, sy;
+        font->SetColor(CColor(192, 192, 192, (int)alpha));
         FONT_getrecta(font->handle, (const unsigned char *)targetName, &x, &y, &width, &height);
         font->GetScale(sx, sy);
         float scale = g_NumPlayers > 2 ? 0.5f : 0.75f;
         font->SetScale(scale, scale);
         float posX = (int)(g_viewport.left + g_viewport.width * 0.5f);
-        float posY = (int)(g_viewport.top + g_viewport.height * 0.5f - scale * 24.0f);
+        float top = g_viewport.top;
+        float viewHeight = g_viewport.height;
+        float posY = (int)(top + viewHeight * 0.5f - scale * 24.0f);
         font->SetColor(CColor(192, 192, 192, (int)alpha));
         font->SetScale(scale, scale);
         int justification = font->GetJustification();
@@ -30,4 +31,3 @@ void CHeadsUpDisplay::DrawTargetName(float elapsed) {
         font->SetColor(old);
     }
 }
-#endif

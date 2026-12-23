@@ -1,7 +1,19 @@
 {
-  "id": "compare_settings_matrix_delta",
+  "id": "settings_matrix_delta",
   "source": "src/frontend/settings_matrix_delta.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -26,11 +38,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "GameSettings.cpp",
-  "original_file_index": 1479,
-  "profile_from": "fecode_setcellcolor.json",
-  "comparison_functions": [
-    "SerializeDelta__13CGameSettingsRC7CMatrixR7CMatrix"
-  ],
-  "context_units": [],
-  "evidence": "docs/research/frontend-popup-list.md"
+  "original_file_index": 1479
 }

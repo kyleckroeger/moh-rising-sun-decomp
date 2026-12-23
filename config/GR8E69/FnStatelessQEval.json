@@ -1,9 +1,19 @@
 {
-  "id": "compare_FnStatelessQEval",
+  "id": "FnStatelessQEval",
   "source": "src/eagl_anim/FnStatelessQEval.cpp",
   "category": "reconstructed_game",
-  "profile_from": "eagl_anim_fn_stateless_q_control.json",
-  "evidence": "docs/Animation.md#partial-stateless-quaternion-evaluators",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -31,11 +41,6 @@
       "binding": 1
     }
   ],
-  "comparison_functions": [
-    "EvalSQT__Q28EAGLAnim12FnStatelessQfPfPCQ28EAGLAnim8BoneMask",
-    "EvalSQTMask__Q28EAGLAnim12FnStatelessQfPfPCQ28EAGLAnim8BoneMaskbif"
-  ],
-  "context_units": [],
   "externals": {
     "EvalSQTfast__Q28EAGLAnim13FnStatelessF3fPfPCQ28EAGLAnim8BoneMaskbif": "0x80205438"
   },

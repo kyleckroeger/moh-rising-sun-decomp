@@ -31,10 +31,9 @@ The guarded comparison retains the first 304 bytes of the original 424-byte
 pool at `0x802b1c74`. It shares `Hide`, `MPBot Parent Close` and the 44-byte
 range starting at `0x802b1d78` with the child. The child owns the remaining
 120 bytes from `0x802b1da4`. WhichFlag, IsSkinUnlocked and ValidateSkin
-remain linked context. The parent event handler still emits 44 extra bytes,
-moving the options and child initialization methods. The child initializer
-and event tests therefore run in separate machines to avoid overlapping
-their compiled code.
+remain linked context. The parent event handler now generates the
+original code. The options method and the child initializer still differ. The
+child initializer and event tests run in separate machines.
 
 `tests/test_mp_bot_menu.py` runs original and compiled PPC in Unicorn with
 UI, string, movement and localization stubs. It compares traces and state for

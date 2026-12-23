@@ -31,10 +31,14 @@ void CHeadsUpDisplay::DrawFragCount(bool endOfGame, bool backgroundOnly) {
     static float flagWidth = 30.0f;
     static float vertOffset_After_Flag = 20.0f;
     static int bSubtitleFont = 1;
-    float centerX = g_viewport.left + g_viewport.width * 0.5f;
-    float centerY = g_viewport.top + g_viewport.height * 0.5f;
-    int alpha = backgroundOnly || (endOfGame && !g_bMPEndLevel) ? 255 : 176;
-    DrawSprite(g_viewport.left, g_viewport.top, g_viewport.width, g_viewport.height,
+    float left = g_viewport.left;
+    float top = g_viewport.top;
+    float viewWidth = g_viewport.width;
+    float viewHeight = g_viewport.height;
+    float centerX = left + viewWidth * 0.5f;
+    float centerY = top + viewHeight * 0.5f;
+    unsigned char alpha = backgroundOnly || (endOfGame && !g_bMPEndLevel) ? 255 : 176;
+    DrawSprite(left, top, viewWidth, viewHeight,
                *blackSprite, CColor(128, 128, 128, alpha), false, 0.0f);
     if (backgroundOnly)
         return;
@@ -102,12 +106,12 @@ void CHeadsUpDisplay::DrawFragCount(bool endOfGame, bool backgroundOnly) {
             ++teams;
         if (count[1] > 0)
             ++teams;
-        float total = (count[0] + count[1]) * vertSpacing * scale +
-                      teams * (vertOffset_After_Flag * scale + height);
+        float total = teams * (vertOffset_After_Flag * scale + height) +
+                      (count[0] + count[1]) * vertSpacing * scale;
         float offset = 0.0f;
         if (!endOfGame) {
             offset = scale * 12.0f;
-            if (g_viewport.top == 0.0f)
+            if (top == 0.0f)
                 offset += floorf(CScreen::m_2dYDisp + 0.5f);
         }
         float line = centerY - total * 0.5f + offset;
@@ -146,10 +150,11 @@ void CHeadsUpDisplay::DrawFragCount(bool endOfGame, bool backgroundOnly) {
         }
     } else {
         float line = centerY - count[0] * (vertSpacing * scale) * 0.5f;
-        float width = h + h;
+        float height = h;
+        float width = height + height;
         for (int i = 0; i < count[0]; ++i) {
             CSprite *flag = g_Scores[0][i].team == 0 ? g_pAlliedIcon : g_pJapaneseIcon;
-            DrawSprite(nameX - width - scale * 8.0f, line, width, h, *flag,
+            DrawSprite(nameX - width - scale * 8.0f, line, width, height, *flag,
                        CColor(128, 128, 128, 128), false, 0.0f);
             if (g_Scores[0][i].localPlayer == player->GetPlayerIndex())
                 font->SetColor(CColor(192, 192, 192, 255));

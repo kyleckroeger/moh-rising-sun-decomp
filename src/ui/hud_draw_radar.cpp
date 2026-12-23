@@ -1,5 +1,4 @@
 // AI-assisted reconstruction from GR8E69. See docs/research/hud-drawing.md.
-#if defined(DECOMP_COMPARE)
 #include "HudDrawing.h"
 #include "GameSettings.h"
 #include "AIBot.h"
@@ -66,8 +65,8 @@ void CHeadsUpDisplay::DrawRadar() {
             ++count;
         }
     }
+    const float half = 0.5f;
     for (int i = 0; i < count; ++i) {
-        const float half = 0.5f;
         float x, y;
         GetCompassPosition(x, y, compassScale);
         CVector3 delta = radarObjects[i].position;
@@ -80,7 +79,7 @@ void CHeadsUpDisplay::DrawRadar() {
         if (!(distance <= 1.0f))
             distance = 1.0f;
         float angle = MathFunAtan2F(Dot(forward, delta), Dot(right, delta));
-        float radius = Scaled(compassScale, half) * 96.0f;
+        float radius = Scaled(compassScale * half, 96.0f);
         float across = cosf(angle);
         radius *= 0.7f;
         delta.x = x + distance * across * radius;
@@ -105,4 +104,3 @@ void CHeadsUpDisplay::DrawRadar() {
         }
     }
 }
-#endif

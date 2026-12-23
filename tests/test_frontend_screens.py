@@ -366,7 +366,7 @@ class ScreenTests(unittest.TestCase):
     def test_coop_unjoin(self):
         cases = itertools.product(['unjoin'], [-1, 0], [0, 1], [0, 1, 2],
                                   ['MPJoin.fng', 'MPWaitingJoin.fng', 'none'])
-        self.cases('shell_coop_unjoin', cases, coop_packages)
+        self.cases('shell_control_masks', cases, coop_packages)
 
     def test_mp_team_balance(self):
         cases = [teams for n in range(5) for teams in itertools.product((0, 1), repeat=n)]

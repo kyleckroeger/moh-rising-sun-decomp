@@ -1,5 +1,4 @@
 // AI-assisted reconstruction from GR8E69. See docs/Loading.md.
-#if defined(DECOMP_COMPARE)
 #include "AvPlayer.h"
 
 extern "C" {
@@ -13,8 +12,12 @@ namespace RCMP {
 int MAD_CODEC_is_chunk_for_codec(unsigned int);
 CODEC *MAD_CODEC_create();
 
+static inline void *Allocate(RCMP_SYSTEM &sys, const char *name, unsigned int size) {
+    return sys.allocate(name, size, 0, 0, (int)sys.field8);
+}
+
 inline void *CHUNK::operator new(unsigned int size) {
-    return rcmp_sys.allocate("", size, 0, 0, (int)rcmp_sys.field8);
+    return Allocate(rcmp_sys, "", size);
 }
 
 static inline unsigned int LittleWord(const unsigned char *p) {
@@ -65,4 +68,3 @@ void AV_PLAYER::GetRCMPChunk(DECODER *decoder, CHUNK **out) {
     } while (!STREAM_isendofstream(stream));
 }
 } // namespace RCMP
-#endif

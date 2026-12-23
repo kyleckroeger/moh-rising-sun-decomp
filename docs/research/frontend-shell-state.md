@@ -59,7 +59,7 @@ The tests stub external input, loader and localization calls.
 
 ## Co-op disconnects
 
-Two guarded comparisons cover the remaining join-screen disconnect paths.
+The first function below is a guarded comparison. The second matches.
 
 * `DoCoopJoinScreenUpdate` at `0x801822dc` checks the split package and
   two occupied controller slots. A disconnected port can match a waiting
@@ -71,8 +71,7 @@ Two guarded comparisons cover the remaining join-screen disconnect paths.
   the old mask. With one other player, the current package claims the
   remaining ports. With none, it looks up the other join or waiting
   package and assigns the original `0xaf` and `0xb0` masks by side.
-  The 456-byte target measures 95.96% similarity. Indexed stores and the
-  control flow around package lookup still differ.
+  All 456 bytes match.
 
 The package names come from the 88-byte literal pool at `0x802ae3ec`, which the
 preceding `shellManager.cpp` functions in the same source emit. The tests in

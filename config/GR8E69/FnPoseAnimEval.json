@@ -1,7 +1,19 @@
 {
-  "id": "compare_FnPoseAnimEval",
+  "id": "FnPoseAnimEval",
   "source": "src/eagl_anim/FnPoseAnimEval.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -29,11 +41,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "FnPoseAnim.cpp",
-  "original_file_index": 2767,
-  "comparison_functions": [
-    "EvalPose__Q28EAGLAnim10FnPoseAnimfPCQ28EAGLAnim15PosePaletteBankPf"
-  ],
-  "context_units": [],
-  "evidence": "docs/Animation.md#phase-and-pose-palette-channels",
-  "profile_from": "eagl_anim_fn_pose_anim_control.json"
+  "original_file_index": 2767
 }

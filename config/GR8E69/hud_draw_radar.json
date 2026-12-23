@@ -1,9 +1,22 @@
 {
-  "id": "compare_hud_draw_radar",
+  "id": "hud_draw_radar",
   "source": "src/ui/hud_draw_radar.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-ffast-math"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "original_file": "HeadsUpDisplay.cpp",
   "original_file_index": 1509,
-  "category": "reconstructed_game",
   "strip_unused": false,
   "functions": [
     {
@@ -59,11 +72,5 @@
       "address": "0x802c5974",
       "size": 4
     }
-  ],
-  "profile_from": "hud_hit.json",
-  "comparison_functions": [
-    "DrawRadar__15CHeadsUpDisplay"
-  ],
-  "context_units": [],
-  "evidence": "docs/research/hud-drawing.md"
+  ]
 }

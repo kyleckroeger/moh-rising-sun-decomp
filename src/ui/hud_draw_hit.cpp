@@ -6,29 +6,28 @@
 extern _spritepolyvert HitSpriteVerts[4][3];
 
 void CHeadsUpDisplay::DrawHitStatus() {
-    float limit = 1.0f;
+    const float limit = 1.0f;
     for (int i = 0; i < 4; ++i) {
         if (!(hitStatus[i] <= 0.0f)) {
             memcpy(TempVerts, HitSpriteVerts[i], sizeof(HitSpriteVerts[i]));
+            float fade = unknown7d0 * unknown7c8;
             float opacity = hitStatus[i];
             if (!(opacity <= limit))
                 opacity = limit;
-            int alpha = (int)(unknown7d0 * unknown7c8 * opacity * 255.0f);
             for (int j = 0; j < 3; ++j) {
-                _spritepolyvert &v = TempVerts[j];
-                v.color.a = alpha;
+                TempVerts[j].color.a = (int)(fade * opacity * 255.0f);
                 if (g_bInMultiplayerMode) {
                     float x, y;
                     GetCompassPosition(x, y, compassScale);
-                    v.x = (v.x - 72.0f) * compassScale + x;
-                    v.y = (v.y - 384.0f) * compassScale + y;
+                    TempVerts[j].x = (TempVerts[j].x - 72.0f) * compassScale + x;
+                    TempVerts[j].y = (TempVerts[j].y - 384.0f) * compassScale + y;
                 } else {
-                    v.x *= CScreen::m_sWidthScale;
-                    v.y *= CScreen::m_sHeightScale;
+                    TempVerts[j].x *= CScreen::m_sWidthScale;
+                    TempVerts[j].y *= CScreen::m_sHeightScale;
                 }
             }
             if (g_bInMultiplayerMode)
-                hitMeterSprite->field1c = hitMeterSprite->field20 = 0;
+                hitMeterSprite->field20 = hitMeterSprite->field1c = 0;
             hitMeterSprite->DrawPoly(TempVerts, 3, (CSprite::EPolyPrimType)3);
         }
     }

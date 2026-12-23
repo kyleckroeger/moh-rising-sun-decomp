@@ -1,7 +1,19 @@
 {
-  "id": "compare_eagl_anim_fn_stateless_f3_eval",
+  "id": "eagl_anim_fn_stateless_f3_eval",
   "source": "src/eagl_anim/FnStatelessF3Eval.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -31,12 +43,5 @@
   ],
   "externals": {},
   "discarded_functions": [],
-  "undefined_in_discarded_code": [],
-  "comparison_functions": [
-    "EvalSQT__Q28EAGLAnim13FnStatelessF3fPfPCQ28EAGLAnim8BoneMask",
-    "EvalSQTMask__Q28EAGLAnim13FnStatelessF3fPfPCQ28EAGLAnim8BoneMaskbif"
-  ],
-  "context_units": [],
-  "evidence": "docs/Animation.md#stateless-f3-sampling",
-  "profile_from": "eagl_anim_fn_stateless_f3_control.json"
+  "undefined_in_discarded_code": []
 }

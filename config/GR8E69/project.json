@@ -4066,7 +4066,6 @@
     "savepopup_wait.json",
     "settings_button_config.json",
     "settings_restore_slot.json",
-    "shell_control_masks.json",
     "shell_joypad_mask.json",
     "slider_initialize.json",
     "slider_value.json",
@@ -4175,7 +4174,17 @@
     "script_object_query.json",
     "script_soldier_obj_info.json",
     "script_vibration.json",
-    "startup_Screen.json"
+    "startup_Screen.json",
+    "FnPoseAnimEval.json",
+    "FnStatelessQEval.json",
+    "ea_avplayer_get_chunk.json",
+    "eagl_anim_fn_stateless_f3_eval.json",
+    "eagl_viewport_shape.json",
+    "hud_draw_radar.json",
+    "hud_draw_target.json",
+    "settings_matrix_delta.json",
+    "shell_control_masks.json",
+    "shell_render_string.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

@@ -358,10 +358,10 @@ also matches. Data adds no executable progress.
 constant pool. A reference to the local sprite preserves the setup order for
 the first two arguments to `DrawQuadNoTex`.
 
-`RenderString` at `0x80180aa0` remains in comparison builds. It has the
-original length and matching data, with 234 differing bytes of 884 and
-77.502266% objdiff similarity. The remaining differences involve context-color
-loads, channel conversions and register allocation. The shell uses the input Z
+`RenderString` at `0x80180aa0` matches all 884 bytes. Its loads need the render
+contexts to be aligned more strictly than a float. The declared 32 bytes are
+inferred from their 96-byte stride, both array offsets and the address and size
+of `g_Shell`. The shell uses the input Z
 coordinate, clamps the tinted channels and consults the font flag before
 applying the width correction. CFengInterface starts at Z zero and always
 applies that correction in mode 1.

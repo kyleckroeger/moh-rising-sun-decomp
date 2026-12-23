@@ -794,14 +794,11 @@ projection and the viewport centre. `EndView` also appears inline in `ReBegin`, 
 gives an inline body, emitted through the same `#pragma interface` and `#pragma implementation`
 arrangement as the render context bases.
 
-`SetShape` and `SetPerspective` are maintained together as a comparison
-with their complete constant pool. The shape stores integer coordinates,
+`SetShape` and `SetPerspective` match together with their complete constant pool. The shape stores integer coordinates,
 clips each edge to the context dimensions, and uses the clipped spans to
 derive four side scales. A full-size or zero-area intersection uses unit
 scales. Perspective setup writes both projection views and updates each
-side's tangent and complementary sine. Stack temporaries, instruction
-order and the internal call displacement differ. `SetShape` scores
-80.216350% and `SetPerspective` scores 96.347824% in objdiff. PowerPC fixtures cover
+side's tangent and complementary sine. PowerPC fixtures cover
 partially visible, full, empty and fractional rectangles in both projection
 modes, with stubbed context, matrix, trigonometry and GX calls.
 

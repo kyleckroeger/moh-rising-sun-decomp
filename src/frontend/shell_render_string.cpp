@@ -3,7 +3,6 @@
 #include "Screen.h"
 #include "Color.h"
 
-#if defined(DECOMP_COMPARE)
 // Inferred inline helpers.
 static inline int AtLeastZero(int value) { return value < 0 ? 0 : value; }
 static inline int ClampChannel(int value) { return value > 255 ? 255 : AtLeastZero(value); }
@@ -18,15 +17,10 @@ void ShellManager::RenderString(FEString *label) {
     memcpy(&color, data, sizeof(color));
     if (label->renderContext) {
         contexts[label->renderContext].transform.TransformPoint(point, point);
-        const SFengRenderContext &context = contexts[label->renderContext];
-        float r = context.color.r;
-        float g = context.color.g;
-        float b = context.color.b;
-        float a = context.color.a;
-        color.r = (int)(r * color.r);
-        color.g = (int)(g * color.g);
-        color.b = (int)(b * color.b);
-        color.a = (int)(a * color.a);
+        color.r = (int)(contexts[label->renderContext].color.r * color.r);
+        color.g = (int)(contexts[label->renderContext].color.g * color.g);
+        color.b = (int)(contexts[label->renderContext].color.b * color.b);
+        color.a = (int)(contexts[label->renderContext].color.a * color.a);
     }
     viewTransform.TransformPoint(point, point);
 
@@ -51,4 +45,3 @@ void ShellManager::RenderString(FEString *label) {
     font->SetJustification(justify);
     font->DrawText(point.x, point.y, buffer);
 }
-#endif
