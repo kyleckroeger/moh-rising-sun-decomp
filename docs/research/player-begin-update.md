@@ -70,12 +70,23 @@ instructions are at `+0x120`, `+0x230`, `+0x5f8`, `+0x608`, `+0xa88`,
 `+0x30e4`, `+0x30ec` and `+0x311c`. Run `python3 tools/comparisons.py`
 to reproduce the comparison in `build/comparisons/compare_player_begin_update`.
 
+ProDG 3.8.1’s `cc1plus -da` output counts five uses of the ground flag
+over 6,570 compiler instructions and three uses of the endpoint pointer
+over 2,598 during local register allocation. These lengths describe the
+compiler’s intermediate representation. The global pass allocates the two
+values consecutively. Keeping a pointer to the endpoint in the source across the two
+reads also changes the earlier copy and displaces other long-lived values.
+
 An earlier draft had the two grounded forward arms of single player exchanged.
 The original multiplies by `PHYS_RUNSPEED` when moving forward.
 [The frame fixtures](../../tests/test_player_begin_update.py) use the
-pinned original and optional Unicorn to compare 24 complete calls with
-controlled inputs and dependencies. The multiplayer air case checks the speed cap and hint suppression.
-They compare the player bytes,
+pinned original and optional Unicorn to compare 26 complete calls with
+controlled inputs and dependencies. The multiplayer air case checks the speed
+cap and hint suppression. Two frames change the capsule endpoint from 1.5
+to 2.75 in the movement input stub. In each case the camera has already
+used the earlier height plus 0.125, while the final store at player
+`+0x270` reads the new height. The sound call receives the corresponding
+grounded or airborne flag. The tests compare the player bytes,
 thrown-weapon vectors, recoil state and call traces. Float trace arguments
 round to six decimal places. The tests exercise movement, damage, weapon
 handling, both mounted paths, activation and the AI and sound handoff.

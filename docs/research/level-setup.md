@@ -113,3 +113,11 @@ are not global substitutions. The scaled index and iterator return slot
 are both live across the three texture lookups. Spelling out the iterator
 accesses, changing loop induction syntax and introducing model accessors
 did not recover the original allocation. The comparison remains partial.
+
+The [isolated swap test](../../tests/test_compartment_setup.py) loads two
+models and selects the second with a byte-swapped index. Its three texture
+lookups return a valid variable, the end iterator and a read-only variable,
+in order. Both the pinned routine and the comparison build check the
+modifiability of the two valid iterators and register only the first
+texture. This exercises the scaled index, iterator and cleared TAR output
+with distinct values. Loader and texture services are stubbed.

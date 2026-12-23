@@ -13,15 +13,14 @@ Frontline equivalent.
 
 All addresses and measurements refer to Disc 1, GR8E69 revision 0. Exact
 means the complete source unit verified against its assigned original bytes.
-The two comparison-only functions span 2,224 bytes. Percentages show
-objdiff similarity. The [progress workflow](../Progress.md) accounts for
-verified linking separately.
+All seven functions in the table now match and link. See the
+[progress workflow](../Progress.md) for verification details.
 
 | Function | Start | Original bytes | Compiled bytes | Unit comparison |
 | --- | --- | ---: | ---: | --- |
 | `StartPlayerCrouched` | `800ad64c` | 388 | 388 | Exact |
 | `AttemptUpdateFacing` | `800b09c8` | 1,216 | 1,216 | Exact |
-| `UpdateHeight` | `800b0e88` | 476 | 476 | Partial, 99.90% |
+| `UpdateHeight` | `800b0e88` | 476 | 476 | Exact |
 | `AttemptUpdate` | `800b1064` | 1,956 | 1,956 | Exact |
 | `SetUsingMountedMachineGun` | `800b4f3c` | 4,884 | 4,884 | Exact |
 | `PeekLeftRight` | `800b6be4` | 808 | 808 | Exact |
@@ -33,8 +32,10 @@ verified linking separately.
   capsule line and refreshes the transformed copy. The subsequent height
   calculation clamps the proposed value to 0.5 through 1.1, clears the
   transition bit at either limit and raises the bottom of the capsule while
-  peeking. The remaining difference in `UpdateHeight` is the order of two
-  stack stores.
+  peeking. [`UpdateHeight`](../../src/player/PlayerUpdateHeight.cpp) initializes
+  both endpoints through a shared inline helper before applying the peek
+  adjustment. This reproduces the original stack stores and all 16 bytes of
+  constants. The helper name and boundary are inferred.
 - The peek input is control 7 scaled by 1/127. Binoculars skip the entire
   path. A fresh peek needs bit 30 of the path flags, and ending a peek
   restores the position from `+0xde0`.
@@ -62,7 +63,7 @@ verified linking separately.
   events 18, 18, 9 and 20 through `OpCodesSoundEvent`. Only horizontal
   speed drives the step timer. Multiplayer skips the step logic after
   landing, and co-op suppresses step sounds while retaining AI noise
-  type 48. Event construction and temporary allocation still differ.
+  type 48.
 
 ## Behavioral checks
 

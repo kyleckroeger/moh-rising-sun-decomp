@@ -191,7 +191,10 @@ the original `Show` string, and the setter also uses `Hide`. Each of the
 latter two has a complete eight-byte owner in `pkgh_setgroupshowonly`.
 
 The [next and previous methods](../../src/frontend/handler_object_lists.cpp)
-remain in the comparison build at `0x80187a6c`. Each differs in the order
-of seven instructions around hiding the current item and formatting the
-next name. The [screen tests](../../tests/test_frontend_screens.py) select
-the built object for each operation independently.
+now link at `0x80187a6c` and `0x80187b7c` for another 272 and 328 code
+bytes. Each hides the current object inside the successful search branch,
+then breaks out of the loop to format the adjacent name. Each keeps its own
+wraparound behavior. The two methods share the complete format string
+with the setter and both script names with `pkgh_setgroupshowonly`.
+The [screen tests](../../tests/test_frontend_screens.py) select the built
+object for each operation independently.

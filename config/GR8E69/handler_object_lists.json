@@ -1,7 +1,19 @@
 {
-  "id": "compare_handler_object_lists",
+  "id": "handler_object_lists",
   "source": "src/frontend/handler_object_lists.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -12,19 +24,22 @@
     {
       "name": ".rodata",
       "address": "0x802b0908",
-      "size": 8
+      "size": 8,
+      "shared_from": "handler_list_set"
     },
     {
       "name": ".rodata.show",
       "address": "0x802b0918",
       "size": 8,
-      "target_name": ".rodata"
+      "target_name": ".rodata",
+      "shared_from": "pkgh_setgroupshowonly"
     },
     {
       "name": ".rodata.hide",
       "address": "0x802b0910",
       "size": 8,
-      "target_name": ".rodata"
+      "target_name": ".rodata",
+      "shared_from": "pkgh_setgroupshowonly"
     }
   ],
   "functions": [
@@ -50,16 +65,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "packageHandler.cpp",
-  "original_file_index": 1605,
-  "comparison_functions": [
-    "SetNextObjectListIndex__14PackageHandlerPc",
-    "SetPrevObjectListIndex__14PackageHandlerPc"
-  ],
-  "context_units": [
-    "pkgh_setgroupshowonly",
-    "handler_list_set",
-    "handler_list_get"
-  ],
-  "profile_from": "handler_list_set.json",
-  "evidence": "docs/research/frontend-screens.md"
+  "original_file_index": 1605
 }

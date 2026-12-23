@@ -21,7 +21,8 @@ class CompartmentRun(Run):
         super().hook(u, address, size, data)
 
 
-def run(r, *, detail=False, texture=False, model=False, material=False, skip=False, rtc=RTC, swap=None):
+def run(r, *, detail=False, texture=False, model=False, material=False, skip=False,
+        rtc=RTC, swap=None, second_model=False):
     r.string_stubs()
     r.wr(OBJ + 0xa8, IMAGE)
     r.wr(IMAGE, 9, 4096, MAIN if detail else 0, 17 if detail else 0)
@@ -31,7 +32,7 @@ def run(r, *, detail=False, texture=False, model=False, material=False, skip=Fal
     r.wr(SWAPS, 1, SWAP, 52)
     r.cstring(SWAP, swap or '')
     r.cstring(SWAP + 4, '1')
-    r.wr(SWAP + 44, 0, -1)
+    r.wr(SWAP + 44, 0x01000000 if second_model else 0, -1)
     r.wr(IMAGE + 44, PARTS if model else 0)
     r.wr(IMAGE + 52, INSTANCES if detail else 0)
     r.wr(IMAGE + 60, ANIMS if material else 0)
@@ -39,9 +40,13 @@ def run(r, *, detail=False, texture=False, model=False, material=False, skip=Fal
     r.wr(IMAGE + 2048 + 4, 512)
     r.wr(TEXTURES, 1, FILE, 44)
     r.wr(FILE + 20, 28)
-    r.wr(PARTS, 1, BLOCK, 129)
-    r.wr(MODEL, VARIABLE, 1)
+    if second_model:
+        r.wr(PARTS, 2, BLOCK, 129, BLOCK + 256, 129)
+    else:
+        r.wr(PARTS, 1, BLOCK, 129)
+    r.wr(MODEL, VARIABLE, 2 if second_model else 1)
     r.wr(VARIABLE + 12, FILE + 96)
+    r.wr(VARIABLE + 28, FILE + 128)
     r.wr(MODEL + 156, 2, GROUPS + 32)
     r.wr(MODEL + 196, GROUPS)
     r.wr(GROUPS, 0x10001, 0x20001, 0x30001)
@@ -117,9 +122,12 @@ def run(r, *, detail=False, texture=False, model=False, material=False, skip=Fal
         r.wr(r.rr(3), LOADER)
         r.wr(LOADER, 1, 0, DYNAMIC)
 
+    # The optional first model has no groups. Only the second model owns the swap.
+    model_addresses = iter((MODEL + 512, MODEL) if second_model else (MODEL,))
+
     def lookup():
         r.tracecall('lookup', r.rr(3), r.text(r.rr(4)), r.rd(r.rr(5)))
-        r.wr(r.rr(6) + 8, MODEL)
+        r.wr(r.rr(6) + 8, next(model_addresses))
         return 1
 
     r.at('GetRelocationTable__C8CRtcFileR15RelocationTable', relocate)
@@ -143,16 +151,29 @@ def run(r, *, detail=False, texture=False, model=False, material=False, skip=Fal
         args = (r.text(r.rr(5)), r.rr(6)) if '%d' in spec else (r.text(r.rr(5)),)
         r.cstring(r.rr(3), spec % args)
 
+    variables = iter((VARIABLE, VARIABLE + 32, VARIABLE + 16))
+
     def texture_variable():
-        r.tracecall('texture', r.text(r.rr(5)))
-        r.wr(r.rr(3), VARIABLE)
+        name = r.text(r.rr(5))
+        r.tracecall('texture', name)
+        if second_model:
+            r.tracecall('table', r.rr(4))
+            # A valid binding, the end iterator, then a read-only variable.
+            r.wr(r.rr(3), next(variables))
+        else:
+            r.wr(r.rr(3), VARIABLE)
 
     r.at('Init__9AnimShapeR9ShapeFile', shape)
     r.at('StepToNextFrame__9AnimShape',
          lambda: r.tracecall('step', r.rr(3), memory(r, r.rr(3) + 5, 1)))
     r.at('atoi', lambda: int(r.text(r.rr(3))))
     r.at('find_first__CQ34EAGL5Model13VariableTablePCc', texture_variable)
-    r.at('IsModifiable__CQ34EAGL5Model8Variable', lambda: 1)
+
+    def modifiable():
+        r.tracecall('modifiable', r.rr(3))
+        return r.rr(3) == VARIABLE
+
+    r.at('IsModifiable__CQ34EAGL5Model8Variable', modifiable)
 
     def find():
         r.tracecall('variable', r.text(r.rr(5)), r.rr(6), r.rr(7))
@@ -234,6 +255,14 @@ class CompartmentSetup(unittest.TestCase):
                 self.assertEqual(calls.count(('bind', SHAPES, FILE + 96)), 3)
             else:
                 self.assertFalse(any(c[0] in ('step', 'texture', 'bind') for c in calls))
+
+    def test_texture_swap_second_model(self):
+        calls = self.check(model=True, swap='LEAF', second_model=True)[0]
+        self.assertEqual([c[1] for c in calls if c[0] == 'texture'],
+                         ['TAR::VId_0::door::Texture' + suffix for suffix in ('', '1', '2')])
+        self.assertEqual([c[1] for c in calls if c[0] == 'table'], [MODEL] * 3)
+        self.assertEqual([c for c in calls if c[0] in ('modifiable', 'bind')],
+                         [('modifiable', VARIABLE), ('bind', SHAPES, FILE + 96), ('modifiable', VARIABLE + 16)])
 
     def test_material_range(self):
         calls, _, _, _, _, first, second = self.check(model=True, material=True)

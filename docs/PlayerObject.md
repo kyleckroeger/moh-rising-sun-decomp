@@ -175,8 +175,11 @@ aim paths against the original PowerPC code with external calls stubbed.
 volume, box and shadow setup. It finds the gun and prop joints, enables
 one aim modifier and sets up the lower and upper skeleton partitions.
 The final matrix slot at `+0x1620` follows player and locomotion state.
-This comparison preserves the native constant pool. Its generated body is
-16 bytes shorter, with differences in register use and instruction selection.
+[The initialization routine](../src/player/AnimPlayerInit.cpp) matches
+and links all 2,400 bytes at `0x800d3cc8` and its 212-byte constant pool.
+`StartExpression` groups the time and rate resets with the call to
+`SetExpression`. Its name and inline boundary are inferred. The identifier
+and blend resets precede that group.
 
 ### Disabling a look target
 

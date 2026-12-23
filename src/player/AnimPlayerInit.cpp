@@ -1,8 +1,13 @@
-// AI-assisted partial reconstruction from GR8E69. See docs/PlayerObject.md.
-#if defined(DECOMP_COMPARE)
+// AI-assisted reconstruction from GR8E69. See docs/PlayerObject.md.
 #include "SoldierInitialize.h"
 
 using namespace SoldierSetup;
+
+static inline void StartExpression(CSoldierObject *soldier) {
+    soldier->expression.currentTime = soldier->expression.pendingTime = 0.0f;
+    soldier->expression.currentRate = soldier->expression.pendingRate = 0.0f;
+    soldier->SetExpression((EExpressionType)4, 1.0f);
+}
 
 void CAnimatedPlayer::Init() {
     CAnimObject *anim = (CAnimObject *)this;
@@ -10,9 +15,7 @@ void CAnimatedPlayer::Init() {
     anim->Init();
     soldier->expression.current = soldier->expression.pending = soldier->field_f74 = -1;
     soldier->expression.currentBlend = soldier->expression.pendingBlend = 0.0f;
-    soldier->expression.currentTime = soldier->expression.pendingTime = 0.0f;
-    soldier->expression.currentRate = soldier->expression.pendingRate = 0.0f;
-    soldier->SetExpression((EExpressionType)4, 1.0f);
+    StartExpression(soldier);
     int choice = rand() % 100;
     if (choice < 50)
         soldier->jaw.SetMotionType((EJawType)5);
@@ -126,4 +129,3 @@ void CAnimatedPlayer::Init() {
     flocoCount = 0;
     field_1620.GetSlot(0);
 }
-#endif

@@ -120,11 +120,10 @@ used as a semantic reference under that project's CC0 license. Rising Sun's
 reference position, noise type, additional flag and all accepted bytes were
 checked independently against GR8E69. Parameter and field names are descriptive.
 
-`TestRay` and `CheckForObstructions` match. `ShouldHeightCheckBeFlipped` is maintained
-as [registered partial source](research/explosion-grenade-updates.md#maintained-partial-source),
-with measured similarity but no exact or linked credit. The obstruction
-routine normalizes the horizontal direction and tests three rays, adjusting the sample heights for crouching players,
-soldier look positions and the height-flip predicate. Understanding these operations
+[`TestRay`, `CheckForObstructions` and `ShouldHeightCheckBeFlipped`](research/explosion-grenade-updates.md#verified-source)
+all match and link. The obstruction routine normalizes the horizontal direction
+and tests three rays, adjusting the sample heights for crouching players, soldier
+look positions and the height-flip predicate. Understanding these operations
 does not establish complete class layouts.
 
 `SetScaled` and `SetSum` in `projectile_tracer.cpp` are descriptive inline helpers; the

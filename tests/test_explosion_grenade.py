@@ -1,6 +1,6 @@
-"""Original/native comparison checks for the explosion/grenade partial sources.
+"""Compare the linked explosion and grenade helpers against the original PowerPC code.
 
-Requires the pinned original, tools/comparisons.py output and optional unicorn
+Requires the pinned original, tools/reconstruct.py output and optional unicorn
 (tested with 2.1.4). Public CI skips these checks. External callees are stubbed;
 this is not a game/runtime test. Float traces round to six decimal places while
 returned integers, byte snapshots, flags and call ordering compare exactly.
@@ -437,7 +437,7 @@ class ExplosionGrenadeComparisons(unittest.TestCase):
         if not (ROOT / "orig/GR8E69/MOH3RDVD.ELF").exists() or not all(
             (built_unit(name) / "compiled.elf").exists() for name in names
         ):
-            raise unittest.SkipTest("Run comparisons.py with the pinned original first")
+            raise unittest.SkipTest("Run reconstruct.py with the pinned original first")
         _, original = load_target()
         symbols = {s["name"]: s for s in original.symbols() if s["section"]}
 
@@ -446,7 +446,7 @@ class ExplosionGrenadeComparisons(unittest.TestCase):
         for typ in [-1, 0, 20, 21, 22, 23, 24, 0x7FFFFFFF]:
             for z in [4.999, 5, 5.001, 100, float("nan"), float("inf")]:
                 with self.subTest(typ=typ, z=z):
-                    compare("compare_explosion_height", (typ, z), height)
+                    compare("explosion_height", (typ, z), height)
 
     def test_ray_transforms_and_collision_results(self):
         # 10 cases; translated/scaled/rotated offsets and raw collision results.
@@ -457,7 +457,7 @@ class ExplosionGrenadeComparisons(unittest.TestCase):
         for state in [-1, 0, 1, 2, 3]:
             for mat in mats:
                 with self.subTest(state=state, matrix=mat):
-                    compare("compare_explosion_ray", (state, mat), ray)
+                    compare("explosion_ray", (state, mat), ray)
 
     def test_commit_types_timers_flags_and_light(self):
         # 560 cases; lifetime ordering and writes outside the changed fields too.
@@ -469,7 +469,7 @@ class ExplosionGrenadeComparisons(unittest.TestCase):
                             typ=typ, timer=timer, flags=flags, light=with_light
                         ):
                             compare(
-                                "compare_thrown_bullet_commit",
+                                "thrown_bullet_commit",
                                 (typ, timer, flags, (3.0, 4.0, 0.0), with_light),
                                 commit,
                             )
@@ -489,7 +489,7 @@ class ExplosionGrenadeComparisons(unittest.TestCase):
                 for with_light in [False, True]:
                     with self.subTest(typ=typ, velocity=velocity, light=with_light):
                         compare(
-                            "compare_thrown_bullet_commit",
+                            "thrown_bullet_commit",
                             (typ, 0.0, 0, velocity, with_light),
                             commit,
                         )
@@ -514,7 +514,7 @@ class ExplosionGrenadeComparisons(unittest.TestCase):
                     for position in [(3.0, 4.0, 10.0), (0.0, 0.0, 10.0)]:
                         case = (kind, crouch, headheight, flipped, outcomes, position)
                         with self.subTest(case=case):
-                            compare("compare_explosion_obstructions", case, obstruction)
+                            compare("explosion_obstructions", case, obstruction)
 
 
 if __name__ == "__main__":
