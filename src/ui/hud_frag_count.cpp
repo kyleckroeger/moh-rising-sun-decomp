@@ -1,5 +1,4 @@
 // AI-assisted reconstruction from GR8E69. See docs/research/hud-drawing.md.
-#if defined(DECOMP_COMPARE)
 #include "HudDrawing.h"
 #include "GameSettings.h"
 #include "AIBot.h"
@@ -80,8 +79,12 @@ void CHeadsUpDisplay::DrawFragCount(bool endOfGame, bool backgroundOnly) {
     }
 
     if (g_bTeamDM) {
-        _STL::sort(g_Scores[0], g_Scores[0] + count[0]);
-        _STL::sort(g_Scores[1], g_Scores[1] + count[1]);
+        ScoreInfo *first = g_Scores[0];
+        int n = count[0];
+        _STL::sort(first, first + n);
+        n = count[1];
+        first = g_Scores[1];
+        _STL::sort(first, first + n);
     } else {
         _STL::sort(g_Scores[0], g_Scores[0] + count[0]);
     }
@@ -171,4 +174,3 @@ void CHeadsUpDisplay::DrawFragCount(bool endOfGame, bool backgroundOnly) {
     font->SetColor(old);
     font->SetScale(sx, sy);
 }
-#endif

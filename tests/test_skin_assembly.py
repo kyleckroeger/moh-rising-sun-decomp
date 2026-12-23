@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from audit import load_target
 from formats import Elf32
 from project_build import validate_object, validate_units, verify_unit
-from skin_assembly import assembly_ranges, assembly_section, check_original
+from native_assembly import assembly_ranges, assembly_section, check_original
 from tool_runner import run
 
 BUILD = ROOT / "build/reconstruction/units"

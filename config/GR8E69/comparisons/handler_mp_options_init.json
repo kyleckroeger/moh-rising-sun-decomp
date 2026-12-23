@@ -86,9 +86,7 @@
     "Init__20HandlerMPGameOptionsPCc"
   ],
   "context_units": [
-    "handler_mp_properties"
-  ],
-  "shared_rodata": {
-    ".rodata.lists": "compare_handler_mp_options_event"
-  }
+    "handler_mp_properties",
+    "handler_mp_options_event"
+  ]
 }

@@ -1,6 +1,5 @@
 // AI-assisted adaptation of CC0 Frontline research, verified against GR8E69.
 // See docs/research/frontline-gameplay.md.
-#ifdef DECOMP_COMPARE
 #include "profile.h"
 #include <map>
 #include <string.h>
@@ -34,8 +33,8 @@ void CWeaponFactory::LoadWeaponParameters() {
             short index;
             memcpy(&index, file + offset, 2);
             offset += 2;
-            int crc;
-            memcpy(&crc, file + offset, 4);
+            const WeaponProperties_struct *source = (const WeaponProperties_struct *)(file + offset);
+            int crc = source->crc;
             if (properties.find(crc) == properties.end()) {
                 WeaponProperties_struct *record = (WeaponProperties_struct *)Allocate(sizeof(*record), "source/weapons/weaponfactory.cpp:328");
                 properties.insert(_STL::make_pair(crc, record));
@@ -55,4 +54,3 @@ void CWeaponFactory::LoadWeaponParameters() {
     }
     TLT_CloseFile(file);
 }
-#endif

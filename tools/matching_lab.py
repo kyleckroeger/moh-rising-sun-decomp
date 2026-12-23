@@ -30,7 +30,7 @@ from comparisons import (
 from formats import Elf32
 from progress_report import fingerprints
 from project_build import compile_unit, validate_units
-from skin_assembly import source_ranges
+from native_assembly import source_ranges
 from setup import ROOT
 from tool_runner import sha256
 

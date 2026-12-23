@@ -1,7 +1,19 @@
 {
-  "id": "compare_scene_AddConstraints",
+  "id": "scene_AddConstraints",
   "source": "src/geometry/AddConstraints.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -27,11 +39,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "collision.cpp",
-  "original_file_index": 1307,
-  "comparison_functions": [
-    "AddConstraints__20CClsnConstraintsBaseRQ23dwit8fast_vec1Z15SClsnConstraintRC10CCollisionb"
-  ],
-  "context_units": [],
-  "evidence": "docs/research/scene-constraints.md",
-  "profile_from": "collision.json"
+  "original_file_index": 1307
 }

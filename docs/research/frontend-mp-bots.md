@@ -20,24 +20,22 @@ character cycling skips. Active entries encode as `index + 15 * team - 1`.
 The counts at profile +0x3201c and +0x32022 and the per-player bytes at
 +0x32024 and +0x32025 precede the eight 20-byte slots at +0x32140.
 
-The [child event handler](../../src/frontend/handler_mp_bot_child.cpp) now
-builds independently at `0x8018e648`. Moving it back to its own address
-restores all relative call offsets. Its 1,524 code bytes and each string
-section match. The label groups model adjacent literals with four-byte
+The [child unit](../../src/frontend/handler_mp_bot_child.cpp) links the
+372-byte initializer at `0x8018e4d4` and the 1,524-byte event handler at
+`0x8018e648`. Both functions and every string section match. The label groups model adjacent literals with four-byte
 alignment. Their grouping is inferred, with script `Highlight` kept separate
 from the Ready button so each address is taken independently.
 
 The [parent unit](../../src/frontend/handler_mp_bot_menu.cpp) links the
 4,708 bytes from `Init` through `HandleEvent`, including the previously
-linked `WhichFlag`, `IsSkinUnlocked` and `ValidateSkin`. The two newly
-linked methods account for 4,236 bytes. `SetOptionsProperties` and the
-child initializer remain partial. Their comparison also checks the five
-linked methods in place.
+linked `WhichFlag`, `IsSkinUnlocked` and `ValidateSkin`. Only
+`SetOptionsProperties` remains partial. Its comparison checks the five
+linked parent methods in place.
 
 The parent emits 248 bytes of the string pool at `0x802b1c74`. The child
 owns the shared `Hide` and `MPBot Parent Close` labels. Both fragments
-verify each complete label. The comparison adds the 12-byte player format
-and the child's 44-byte group at `0x802b1d78`. These declarations preserve
+verify each complete label. The comparison adds the 12-byte player format.
+The child owns the 44-byte group at `0x802b1d78`. These declarations preserve
 the original addresses and assume no additional string storage.
 
 `tests/test_mp_bot_menu.py` runs original and compiled PPC in Unicorn with

@@ -27,21 +27,25 @@ triggers and sends message 393 after closing the bit buffer. The colour
 conversion keeps the original four bytes in the fog object and halves each
 channel for the render context.
 
-## Comparison-only methods
+## Controller loops
 
-| Method | Address | objdiff | Open difference |
-| --- | --- | ---: | --- |
-| PackageHandler::HandleSaveGameEvent | 0x8018882c | 99.66% | Joined controller loop register allocation |
-| HandlerSplitScreen::Init | 0x80189918 | 95.45% | Two adjacent instructions scheduled in reverse order |
-| HandlerSplitScreen::HandleEvent | 0x801899f8 | 87.12% | Loop peeling, register lifetimes and retry paths |
-| HandlerMPGameOptions::Init | 0x8018bb04 | 73.83% | Human and bot loop layout, slot indexing and register allocation |
-| HandlerMPGameOptions::HandleEvent | 0x8018c054 | 99.78% | Compact controller index loop |
-| HandlerSaveProfile::HandleEvent | 0x8019b5c0 | 97.81% | Device iteration and joined controller loop |
+The save-game event, save-slot acceptance, both save-profile handlers,
+name entry and multiplayer options now match in the verified build. Each
+counts joined ports below the controlling port to obtain a player index.
+Declaring the initialized loop counter separately and resetting it in the
+`for` initializer reproduces the register copy on the shared ProDG profile.
+The bot child uses the same pattern for its one-based player number.
+This is a source spelling that matches, with no claim about the original
+declarations.
 
-The save-profile comparison extends the existing HandleTick measurement.
-Both use the exact constructor, destructor and device-text helper as context.
-The MP list labels and button strings are independently emitted and checked
-against their original shared addresses. `MPMenuSetup.h` gives scoped views of
+`HandlerMPGameOptions::HandleEvent` shares three complete button literals
+with the global options handler. The two fragments emit the same named
+read-only sections. The global handler owns the copies in the rebuilt image.
+The comparison for `HandlerMPGameOptions::Init` uses the event handler's
+four list names as context.
+
+`HandlerMPGameOptions::Init` remains partial in the human and bot loops.
+`MPMenuSetup.h` gives scoped views of
 20-byte strides from settings +0x3201c and +0x32140. The split screen writes
 port pairs at +0x32033 and +0x32034 with the same stride. Full slot boundaries
 and the meanings of both port bytes are still uncertain.

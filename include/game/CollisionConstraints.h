@@ -11,6 +11,7 @@ class ISceneNode;
 // The fourth word is separation, unlike the fourth word of CVector3.
 struct SClsnConstraint {
     float x, y, z, separation;
+    SClsnConstraint() {}
     SClsnConstraint(const CVector3 &normal, float d)
         : x(normal.x), y(normal.y), z(normal.z), separation(d) {}
     SClsnConstraint(const SClsnConstraint &other)

@@ -45,7 +45,6 @@ void HandlerSaveProfile::SetDeviceText(unsigned int index) {
     SetScript(package, uARROW_DOWN, down ? "Init" : "Hide");
 }
 
-#ifdef DECOMP_COMPARE
 void HandlerSaveProfile::HandleTick() {
     unsigned int player = (g_bCoopMultiplayer || g_Shell.inCoop) ? g_Shell.coopPausePlayer : 0;
     if (g_Shell.inCoop) {
@@ -54,7 +53,8 @@ void HandlerSaveProfile::HandleTick() {
         int slot = 0;
         player = package->controlMask;
         unsigned char players = g_Shell.coopJoinBits;
-        for (int i = 0; i < 4; ++i) {
+        int i = 0;
+        for (i = 0; i < 4; ++i) {
             if ((players >> i) & 1) {
                 if (player & (1 << i)) {
                     player = slot;
@@ -161,7 +161,8 @@ int HandlerSaveProfile::HandleEvent(unsigned int event, FEObject *object, unsign
         int joined = g_Shell.coopJoinBits;
         int slot = 0;
         player = package->controlMask;
-        for (int i = 0; i < 4; ++i) {
+        int i = 0;
+        for (i = 0; i < 4; ++i) {
             if ((joined >> i) & 1) {
                 if (player & (1 << i)) {
                     player = slot;
@@ -230,4 +231,3 @@ int HandlerSaveProfile::HandleEvent(unsigned int event, FEObject *object, unsign
     g_hMemoryCard->TellTheGamecubeToShutUp(true);
     return 0;
 }
-#endif

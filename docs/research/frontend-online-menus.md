@@ -20,12 +20,14 @@ reproduces the exact fragments. The original compiler version remains unknown.
   probes the first field of successive rows, measuring columns from row zero.
   The formatted narrow-column warning has no observed consumer.
 
-## Comparison-only code
+## Controller assignment
 
-| Function | Address | objdiff | Remaining differences |
-| --- | --- | ---: | --- |
-| HandlerNameEntry::HandleEvent | 0x80190df8 | 99.78% | One instruction initializes a loop counter with an immediate instead of a register copy. |
-| ListBox::Update | 0x80186168 | 92.33% | Vector access, stack spills and floating-point branches in the truncation loop. |
+`HandlerNameEntry::HandleEvent` at `0x80190df8` matches all 1,092 bytes.
+It uses the [joined-controller loop](frontend-mp-options.md#controller-loops)
+to handle sparse controller masks.
+
+`ListBox::Update` at `0x80186168` remains a comparison. The truncation
+loop still differs in vector access and register allocation.
 
 Name entry retains the original menu's use of a keyboard string as a format
 string. Its input restrictions have not been established. ListBox assumes that

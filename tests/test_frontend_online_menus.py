@@ -180,7 +180,7 @@ class OnlineMenuTests(unittest.TestCase):
             self.assertEqual([item for item in r.trace if item[0] == "store"], [("store", "new")])
 
     def test_mp_limits_and_sparse_controller_mask(self):
-        for r in self.machines("compare_handler_mp_options_event"):
+        for r in self.machines("handler_mp_options_event"):
             r.at("SetOptionsProperties__20HandlerMPGameOptions", lambda: r.tracecall("refresh"))
             for name, offset, start, step, end in (
                 ("Kill", 5, 255, "Right", 0), ("Kill", 5, 0, "Left", 255),
@@ -330,7 +330,7 @@ class OnlineMenuTests(unittest.TestCase):
 
     def test_multiplayer_name_and_save_use_joined_player_index(self):
         method = "HandleSaveGameEvent__14PackageHandlerUiP8FEObject"
-        for unit in ("compare_handler_nameentry_init", "compare_handler_save_game_event"):
+        for unit in ("handler_nameentry_init", "handler_save_game_event"):
             for r in self.machines(unit):
                 r.wr(addr("g_Shell") + 0x18BC, 1)
                 byte(r, addr("g_Shell") + 0x18A1, 0b1010)
@@ -412,7 +412,7 @@ class OnlineMenuTests(unittest.TestCase):
             self.assertEqual(seen[0], seen[1])
 
     def test_save_profile_device_cycle_and_decline(self):
-        for r in self.machines("compare_handler_saveprofile_tick"):
+        for r in self.machines("handler_saveprofile"):
             r.wr(addr("g_hMemoryCard"), EXTRA + 32)
             r.wr(EXTRA + 36, VT + 128)
             r.slot(VT + 128, 16, lambda: r.tracecall("quiet", r.rr(4)))

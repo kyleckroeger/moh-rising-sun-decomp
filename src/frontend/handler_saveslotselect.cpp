@@ -9,7 +9,6 @@ HandlerSaveSlotSelect::HandlerSaveSlotSelect() {}
 HandlerSaveSlotSelect::~HandlerSaveSlotSelect() {}
 void HandlerSaveSlotSelect::Push() { HandlerSaveSlotBase::Push("SaveSlotSelect.fng"); }
 
-#ifdef DECOMP_COMPARE
 void HandlerSaveSlotSelect::OnAccept() {
     unsigned int player = 0;
     if (g_Shell.inCoop) {
@@ -18,7 +17,8 @@ void HandlerSaveSlotSelect::OnAccept() {
         int joined = g_Shell.coopJoinBits;
         int index = 0;
         player = package->controlMask;
-        for (int i = 0; i < 4; ++i) {
+        int i = 0;
+        for (i = 0; i < 4; ++i) {
             if ((joined >> i) & 1) {
                 if (player & (1 << i)) {
                     player = index;
@@ -31,4 +31,3 @@ void HandlerSaveSlotSelect::OnAccept() {
     g_GameSettings.StoreSaveData(GetSelection(), player);
     Swap("SaveProfile.fng", package);
 }
-#endif

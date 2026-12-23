@@ -1,0 +1,41 @@
+{
+  "id": "sn_resume",
+  "source": "src/sn/resume.s",
+  "category": "restored_library",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [],
+  "include_dirs": [],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801adc04",
+      "size": 2032
+    }
+  ],
+  "externals": {
+    "SN_ISI": "0x802cc088",
+    "SN_BUFFERED_TTY": "0x802cc094",
+    "EnableMetroTRKInterrupts": "0x801ad1e8",
+    "snIsSNTDEV": "0x801aeaa4"
+  },
+  "assembly_entry": {
+    "name": "cmdGo",
+    "address": "0x801adc04",
+    "size": 0,
+    "type": 0,
+    "binding": 1
+  },
+  "assembly_labels": [
+    {
+      "name": "proviewtty",
+      "address": "0x801addb8",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    }
+  ],
+  "functions": [],
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

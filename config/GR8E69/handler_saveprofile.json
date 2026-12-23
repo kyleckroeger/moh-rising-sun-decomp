@@ -19,12 +19,18 @@
     {
       "name": ".text",
       "address": "0x8019aea4",
-      "size": 700
+      "size": 3640
     },
     {
       "name": ".rodata",
       "address": "0x802b5600",
-      "size": 44
+      "size": 336
+    },
+    {
+      "name": ".bss",
+      "address": "0x803e8940",
+      "size": 72,
+      "type": 8
     }
   ],
   "functions": [
@@ -45,6 +51,18 @@
       "address": "0x8019af9c",
       "size": 452,
       "binding": 1
+    },
+    {
+      "name": "HandleTick__18HandlerSaveProfile",
+      "address": "0x8019b160",
+      "size": 1120,
+      "binding": 1
+    },
+    {
+      "name": "HandleEvent__18HandlerSaveProfileUiP8FEObjectUl",
+      "address": "0x8019b5c0",
+      "size": 1820,
+      "binding": 1
     }
   ],
   "externals": {
@@ -63,7 +81,22 @@
     "SetScript__14PackageHandlerP9FEPackageUlPCc": "0x80187dcc",
     "g_pPopUpMessageHandler": "0x80326390",
     "uARROW_UP": "0x803e8988",
-    "uARROW_DOWN": "0x803e898c"
+    "uARROW_DOWN": "0x803e898c",
+    "IsCoopOnTop__12ShellManagerUc": "0x80182600",
+    "Update__Q211CMemoryCard6Deviceb": "0x801a6e7c",
+    "GetProfile__13CGameSettingsUi": "0x801719cc",
+    "GetNameFromSettings__13CGameSettingsi": "0x8016f5ac",
+    "sprintf": "0x80263a3c",
+    "FEHashUpper__FPCc": "0x800499a4",
+    "HandleSaveGameEvent__14PackageHandlerUiP8FEObject": "0x8018882c",
+    "g_Shell": "0x802f4420",
+    "g_GameFlow": "0x802f9ce0",
+    "g_bCoopMultiplayer": "0x802c1b2c",
+    "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8",
+    "PlayShellSound__12ShellManager15EShellSoundType": "0x80181a44",
+    "GetProfilesCRCValue__13CGameSettings": "0x8017180c",
+    "RestoreSlotBackup__13CGameSettings": "0x801703b4",
+    "QueuePackageSwitch__7FEnginePCcP9FEPackage": "0x8004eebc"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

@@ -92,7 +92,7 @@ def comparison_pool_owners(units):
 
 def validate_inventory(units, accepted):
     """Allow explicit exact context, never duplicate measured coverage."""
-    from skin_assembly import source_ranges
+    from native_assembly import source_ranges
 
     accepted_by_id = {u["id"]: u for u in accepted}
     owners_by_range = [(a, interval(af)) for a in accepted for af in source_ranges(a)]

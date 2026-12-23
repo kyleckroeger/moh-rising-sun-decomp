@@ -1,6 +1,5 @@
 // AI-assisted adaptation of CC0 Frontline research, verified against GR8E69.
 // See docs/research/frontline-gameplay.md.
-#ifdef DECOMP_COMPARE
 #include "Thrown.h"
 #include "Sphere.h"
 #include "BSGameObject.h"
@@ -37,8 +36,9 @@ void CThrownObject::Init() {
     CVector3 right, up, front;
     ((CStaticMesh *)model)->GetBasis(right, up, front);
     float width = sqrtf(right.LengthSquared());
-    float radius = sqrtf(up.LengthSquared());
+    float height = sqrtf(up.LengthSquared());
     float depth = sqrtf(front.LengthSquared());
+    float radius = height;
     if (!(radius >= width))
         radius = width;
     if (!(depth >= radius))
@@ -67,4 +67,3 @@ void CThrownObject::Init() {
     pendingSound = 0;
     drawArgument = 0;
 }
-#endif

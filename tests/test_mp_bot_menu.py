@@ -116,8 +116,10 @@ class BotMenuTests(unittest.TestCase):
         self.assertIn(("script", PKG, "ButtonGroup", "Color2"), r.trace)
 
     def test_child_init(self):
+        if not (CHILD / "compiled.elf").exists():
+            self.skipTest("Build handler_mp_bot_child first")
         results = []
-        for r in (Run(), Run(UNIT)):
+        for r in (Run(), Run(CHILD)):
             self.start_child(r)
             results.append((memory(r, OBJ + 0x50, 16), r.trace))
         self.assertEqual(*results)

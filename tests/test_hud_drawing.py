@@ -172,7 +172,7 @@ class HudDrawing(unittest.TestCase):
             ])
 
     def test_scoreboard(self):
-        for r in self.runs("compare_hud_frag_count"):
+        for r in self.runs("hud_frag_count"):
             r.string_stubs()
             _, _, text = self.font_stubs(r)
             profile, popup, label = 0x10040000, 0x10030000, 0x10032000
@@ -206,7 +206,7 @@ class HudDrawing(unittest.TestCase):
                 self.assertEqual(text, expected)
 
     def test_background_only(self):
-        for r in self.runs("compare_hud_frag_count"):
+        for r in self.runs("hud_frag_count"):
             fills = []
             r.at(SPRITE, lambda: fills.append((r.fr(3), r.fr(4), r.rd(r.rr(5)))))
             r.call("DrawFragCount__15CHeadsUpDisplaybT1", HUD, 0, 1)

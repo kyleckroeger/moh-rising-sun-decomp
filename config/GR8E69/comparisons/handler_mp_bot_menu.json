@@ -7,7 +7,7 @@
     {
       "name": ".text",
       "address": "0x8018cfc4",
-      "size": 5764
+      "size": 5392
     },
     {
       "name": ".rodata",
@@ -36,12 +36,6 @@
       "name": ".rodata.player_name",
       "address": "0x802b1d6c",
       "size": 12,
-      "target_name": ".rodata"
-    },
-    {
-      "name": ".rodata.common",
-      "address": "0x802b1d78",
-      "size": 44,
       "target_name": ".rodata"
     }
   ],
@@ -81,12 +75,6 @@
       "address": "0x8018e228",
       "size": 684,
       "binding": 1
-    },
-    {
-      "name": "Init__17HandlerMPBotChildPCc",
-      "address": "0x8018e4d4",
-      "size": 372,
-      "binding": 1
     }
   ],
   "externals": {
@@ -113,9 +101,7 @@
     "GetCurrentLanguage__14PackageHandler": "0x80188c8c",
     "GetString__C11FELocalizerPCcUl": "0x8004afd0",
     "Convert__C12FEWideStringPc": "0x80056bd8",
-    "__as__12FEWideStringPCc": "0x80056ab8",
-    "SetScript__14PackageHandlerP9FEPackagePCcT2": "0x80187d54",
-    "SetCurrentButton__9FEPackageP7FEngineP8FEObjectb": "0x80051c44"
+    "__as__12FEWideStringPCc": "0x80056ab8"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
@@ -129,8 +115,7 @@
     "temp2"
   ],
   "comparison_functions": [
-    "SetOptionsProperties__13HandlerMPBots",
-    "Init__17HandlerMPBotChildPCc"
+    "SetOptionsProperties__13HandlerMPBots"
   ],
   "context_units": [
     "handler_mp_bot_menu",

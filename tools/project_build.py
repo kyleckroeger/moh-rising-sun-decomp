@@ -10,7 +10,7 @@ from pathlib import Path
 from audit import load_target
 from formats import Elf32, verify_load_image
 from libgcc_gpr import shared_gpr_entries
-from skin_assembly import (assembly_ranges, assembly_section, check_native,
+from native_assembly import (assembly_ranges, assembly_section, check_native,
                            check_original, source_ranges)
 from tool_runner import run, sha256
 from setup import ROOT, setup
@@ -117,8 +117,8 @@ def code_section(unit):
     code = [s for s in unit["sections"] if s["name"] in (".text", ".init")]
     if len(code) != 1:
         raise ValueError("Expected one source code section")
-    if code[0]["name"] == ".init" and (unit.get("compiler_family") != "GC"
-            or unit["category"] != "restored_library" or len(unit["sections"]) != 1):
+    if (code[0]["name"] == ".init" and not assembly_section(unit) and
+            (unit.get("compiler_family") != "GC" or unit["category"] != "restored_library" or len(unit["sections"]) != 1)):
         raise ValueError("Expected a standalone SDK startup fragment")
     return code[0]
 
@@ -232,8 +232,12 @@ def validate_units(original, units):
         if not set(unit.get("sda_externals", [])) <= set(unit["externals"]):
             raise ValueError("Small-data external lacks an original definition")
         local_externals = set(unit.get("local_externals", []))
+        # The SN runtime references a neighboring file's local anchor. The
+        # reviewed assembly manifest pins its scope and the relocation addend.
+        if "local_external_files" in unit and unit["id"] not in ("sn_exi", "sn_context"):
+            raise ValueError("Unreviewed cross-file assembly anchor")
         if (not local_externals <= set(unit["externals"])
-                or (local_externals and not unit.get("original_file"))):
+                or (local_externals and not unit.get("original_file") and unit["id"] not in ("sn_exi", "sn_context"))):
             raise ValueError("Private external dependency scope is missing")
         if len({s["name"] for s in unit["sections"]}) != len(unit["sections"]):
             raise ValueError("Duplicate source section")
@@ -338,7 +342,8 @@ def validate_object(obj, unit):
         ordinary = [f for f in ordinary if f["section"] != section["index"]]
     code_name = code_section(unit)["name"]
     text = output.get(code_name)
-    if text and (text["flags"] != 6 or text["type"] != 1 or text["address"] != 0):
+    code_flags = 7 if unit.get("id") == "sn_startup" else 6
+    if text and (text["flags"] != code_flags or text["type"] != 1 or text["address"] != 0):
         raise ValueError("Unexpected compiler text")
     cursor = 0
     for f in sorted(ordinary, key=lambda s: s["address"]):
@@ -565,7 +570,7 @@ def compile_unit(unit, original, tools, compilers, work, *, comparison=False):
     elif family == "ProDG":
         if assembly_section(unit):
             if comparison:
-                raise ValueError("Skin assembly requires the complete verified build")
+                raise ValueError("Native assembly requires the complete verified build")
             assembly = source.name
         else:
             execute("compile", wrapper, compiler / "ngccc.exe", "-v", *unit["compiler_flags"], *(["-DDECOMP_COMPARE"] if comparison else []),

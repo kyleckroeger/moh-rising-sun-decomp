@@ -34,13 +34,13 @@ class SourceVerification(unittest.TestCase):
         for unit in self.units:
             verify_unit(self.original, Elf32(self.linked(unit['id'])), unit)
         result = progress(self.original, self.units, self.project)
-        self.assertEqual(result['matching_code_bytes'], 2358412)
-        self.assertEqual(result['unsized_assembly_bytes'], 900)
-        self.assertEqual(result['matching_functions'], 9719)
+        self.assertEqual(result['matching_code_bytes'], 2379788)
+        self.assertEqual(result['unsized_assembly_bytes'], 8852)
+        self.assertEqual(result['matching_functions'], 9731)
         self.assertEqual(result['total_executable_code_bytes'], 2492032)
         self.assertGreaterEqual(result['percent'], 70)
-        self.assertEqual(result['categories']['reconstructed_game'], 1924872)
-        self.assertEqual(result['categories']['restored_library'], 433540)
+        self.assertEqual(result['categories']['reconstructed_game'], 1938296)
+        self.assertEqual(result['categories']['restored_library'], 441492)
 
     def test_private_ppp_entry_point_requires_its_function_symbol(self):
         damaged = bytearray(self.linked('PPP'))
@@ -242,14 +242,17 @@ class SourceVerification(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Compiled source bytes differ'):
             verify_unit(self.original, Elf32(damaged), self.by_name['MathFun'])
 
-    def test_startup_counts_only_sized_code_and_no_data(self):
+    def test_startup_separates_assembly_instructions_from_constants(self):
         unit = self.by_name['OSInitHardware']
         self.assertEqual(validate_units(self.original, [unit]),
                          [(0x80035668, 0x8003568c, 'OSInitHardware', '.init')])
         report = json.loads((self.build / 'report.json').read_text())
         blobs = report['source_blobs']
-        self.assertEqual([(b['unit'], b['size']) for b in blobs if b['section'] == '.init'],
-                         [('OSInitHardware', 36)])
+        self.assertCountEqual([(b['unit'], b['size']) for b in blobs if b['section'] == '.init'],
+                              [('OSInitHardware', 36), ('sn_startup', 872)])
+        startup = {u['id']: (u['functions'], u['code_bytes']) for u in report['units']
+                   if u['id'] in ('OSInitHardware', 'sn_startup')}
+        self.assertEqual(startup, {'OSInitHardware': (1, 36), 'sn_startup': (0, 860)})
         self.assertEqual(report['source_data_bytes'], sum(
             b['size'] for b in blobs if b['type'] != 8 and b['section'] not in ('.init', '.text')))
         damaged = copy.deepcopy(unit)

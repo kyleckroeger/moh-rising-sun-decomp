@@ -1,0 +1,62 @@
+{
+  "id": "sn_startup",
+  "source": "src/sn/startup.s",
+  "category": "restored_library",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [],
+  "include_dirs": [],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".init",
+      "address": "0x80035300",
+      "size": 872
+    }
+  ],
+  "externals": {
+    "_stack_addr": "0x8049c1e0",
+    "_SDA2_BASE_": "0x80469220",
+    "_SDA_BASE_": "0x80459220",
+    "__init_hardware": "0x80035668",
+    "__bss_start": "0x802edd00",
+    "__bss_end": "0x80451220",
+    "memset": "0x80266778",
+    "__sbss_start": "0x80451f20",
+    "__sbss_end": "0x8045279c",
+    "SNDebugInit": "0x801ad24c",
+    "DBInit": "0x80238930",
+    "OSInit": "0x80253228",
+    "__init_user": "0x8025b3f8",
+    "__SN_Libsn_version": "0x802cc074",
+    "OSReport": "0x80255298",
+    "main": "0x8005a5b8",
+    "exit": "0x8025b48c",
+    "OSResetSystem": "0x80258920"
+  },
+  "assembly_entry": {
+    "name": "__start",
+    "address": "0x80035300",
+    "size": 0,
+    "type": 0,
+    "binding": 1
+  },
+  "assembly_labels": [
+    {
+      "name": "__init_vm",
+      "address": "0x80035664",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    },
+    {
+      "name": "__premain",
+      "address": "0x80035664",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    }
+  ],
+  "functions": [],
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}

@@ -1,7 +1,22 @@
 {
-  "id": "compare_ai_AISoldierChooseTarget",
+  "id": "ai_AISoldierChooseTarget",
   "source": "src/ai/AISoldierChooseTarget.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -44,11 +59,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "AISoldierObject.cpp",
-  "original_file_index": 982,
-  "comparison_functions": [
-    "ChooseTarget__16CAISoldierObjectf"
-  ],
-  "context_units": [],
-  "profile_from": "ai_AITargetLocation.json",
-  "evidence": "docs/Targeting.md#soldier-target-selection-and-line-of-sight"
+  "original_file_index": 982
 }

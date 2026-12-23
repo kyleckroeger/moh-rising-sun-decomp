@@ -1,5 +1,4 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/frontend-mp-options.md.
-#ifdef DECOMP_COMPARE
 #include "PackageHandlers.h"
 #include "GameSettingsViews.h"
 #include "handlers/MPOptionLabels.h"
@@ -8,11 +7,21 @@ enum GcSwapDiscsMode { GcSwapDiscsMode0 = 0 };
 int LevelExistsOnCurrentDisc(int, int);
 int SwapDiscs(GcSwapDiscsMode);
 
+static const char padBack[12] __attribute__((section(".rodata.padBack"))) = "Pad_Back";
+static const char padLeft[12] __attribute__((section(".rodata.padLeft"))) = "Pad_Left";
+static const char padRight[12] __attribute__((section(".rodata.padRight"))) = "Pad_Right";
+
+static const char enableInputs[20] __attribute__((section(".rodata.enableInputs"))) = "Enable_All_Inputs";
+static const char startMultiplayer[20] __attribute__((section(".rodata.startMultiplayer"))) = "Start Multiplayer";
+static const char controllerLayout[24] __attribute__((section(".rodata.controllerLayout"))) = "Goto Controller Layout";
+static const char controllerOptions[24] __attribute__((section(".rodata.controllerOptions"))) = "Goto Controller Options";
+static const char mainMenu[20] __attribute__((section(".rodata.mainMenu"))) = "Launch Main Menu";
+static const char splitScreen[20] __attribute__((section(".rodata.splitScreen"))) = "Launch 4Way Split";
 
 int HandlerMPGameOptions::HandleEvent(unsigned int event, FEObject *, unsigned long value) {
     int direction = 0;
-    static unsigned int sEnableInputs = FEHashUpper("Enable_All_Inputs");
-    if (event == FEHashUpper("Start Multiplayer")) {
+    static unsigned int sEnableInputs = FEHashUpper(enableInputs);
+    if (event == FEHashUpper(startMultiplayer)) {
         int failed = 0;
         if (!LevelExistsOnCurrentDisc(2, mapIndex)) failed = SwapDiscs((GcSwapDiscsMode)1);
         if (!failed) {
@@ -24,10 +33,11 @@ int HandlerMPGameOptions::HandleEvent(unsigned int event, FEObject *, unsigned l
             g_GameSettings.profile->unknown_321e6 = g_GameSettings.profile->teams;
             g_GameSettings.profile->unknown_321e5 = g_Shell.mpPlayerCount;
         } else engine->QueueMessage(sEnableInputs, 0, 0, (FEObject *)-2, 0);
-    } else if (event == FEHashUpper("Goto Controller Layout") || event == FEHashUpper("Goto Controller Options")) {
+    } else if (event == FEHashUpper(controllerLayout) || event == FEHashUpper(controllerOptions)) {
         int slot = 0;
         unsigned char players = g_Shell.mpPlayerCount;
-        for (int i = 0; i < 4; ++i) {
+        int i = 0;
+        for (i = 0; i < 4; ++i) {
             unsigned int bit = 1 << i;
             if (players & bit) {
                 if (value & bit) {
@@ -37,14 +47,14 @@ int HandlerMPGameOptions::HandleEvent(unsigned int event, FEObject *, unsigned l
                 ++slot;
             }
         }
-    } else if (event == FEHashUpper("Pad_Back")) {
+    } else if (event == FEHashUpper(padBack)) {
         if (g_GameFlow.levelIsShell && !g_GameSettings.WasLastGameSinglePlayer())
-            engine->QueueMessage(FEHashUpper("Launch Main Menu"), 0, package, (FEObject *)-3, 0);
+            engine->QueueMessage(FEHashUpper(mainMenu), 0, package, (FEObject *)-3, 0);
         else
-            engine->QueueMessage(FEHashUpper("Launch 4Way Split"), 0, package, (FEObject *)-3, 0);
+            engine->QueueMessage(FEHashUpper(splitScreen), 0, package, (FEObject *)-3, 0);
     }
-    if (event == FEHashUpper("Pad_Left")) direction = -1;
-    else if (event == FEHashUpper("Pad_Right")) direction = 1;
+    if (event == FEHashUpper(padLeft)) direction = -1;
+    else if (event == FEHashUpper(padRight)) direction = 1;
 
     if (direction) {
         FEObject *button = package->currentButton;
@@ -105,4 +115,3 @@ int HandlerMPGameOptions::HandleEvent(unsigned int event, FEObject *, unsigned l
     SetOptionsProperties();
     return 0;
 }
-#endif

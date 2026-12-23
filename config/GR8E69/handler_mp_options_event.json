@@ -1,7 +1,19 @@
 {
-  "id": "compare_handler_mp_options_event",
+  "id": "handler_mp_options_event",
   "source": "src/frontend/handler_mp_options_event.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -11,8 +23,8 @@
     },
     {
       "name": ".rodata",
-      "address": "0x802b19f8",
-      "size": 320
+      "address": "0x802b1a9c",
+      "size": 156
     },
     {
       "name": ".rodata.lists",
@@ -25,6 +37,63 @@
       "address": "0x803e8408",
       "size": 8,
       "type": 8
+    },
+    {
+      "name": ".rodata.padBack",
+      "address": "0x802b1a50",
+      "size": 12,
+      "target_name": ".rodata",
+      "shared_from": "handler_mpglobal_init"
+    },
+    {
+      "name": ".rodata.padLeft",
+      "address": "0x802b1a84",
+      "size": 12,
+      "target_name": ".rodata",
+      "shared_from": "handler_mpglobal_init"
+    },
+    {
+      "name": ".rodata.padRight",
+      "address": "0x802b1a90",
+      "size": 12,
+      "target_name": ".rodata",
+      "shared_from": "handler_mpglobal_init"
+    },
+    {
+      "name": ".rodata.enableInputs",
+      "size": 20,
+      "address": "0x802b19f8",
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.startMultiplayer",
+      "size": 20,
+      "address": "0x802b1a0c",
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.controllerLayout",
+      "size": 24,
+      "address": "0x802b1a20",
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.controllerOptions",
+      "size": 24,
+      "address": "0x802b1a38",
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.mainMenu",
+      "size": 20,
+      "address": "0x802b1a5c",
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.splitScreen",
+      "size": 20,
+      "address": "0x802b1a70",
+      "target_name": ".rodata"
     }
   ],
   "functions": [
@@ -57,13 +126,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "handlerMPGameOptions.cpp",
-  "original_file_index": 1707,
-  "profile_from": "handler_mp_properties.json",
-  "evidence": "docs/research/frontend-mp-options.md",
-  "comparison_functions": [
-    "HandleEvent__20HandlerMPGameOptionsUiP8FEObjectUl"
-  ],
-  "context_units": [
-    "handler_mpglobal_init"
-  ]
+  "original_file_index": 1707
 }

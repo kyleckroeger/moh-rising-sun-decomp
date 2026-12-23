@@ -22,7 +22,8 @@ def external_symbol_index(original):
 def resolve_external(original, unit, name):
     """Resolve a context dependency, including explicitly scoped private symbols."""
     local = name in unit.get("local_externals", [])
-    key = (name, 0 if local else 1, unit.get("original_file") if local else None)
+    scope = unit.get("local_external_files", {}).get(name, unit.get("original_file"))
+    key = (name, 0 if local else 1, scope if local else None)
     matches = external_symbol_index(original).get(key, [])
     if len(matches) != 1 or matches[0]["address"] != int(unit["externals"][name], 16):
         raise ValueError(f"External is not an original definition: {name}")

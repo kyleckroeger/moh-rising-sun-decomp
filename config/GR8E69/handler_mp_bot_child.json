@@ -18,8 +18,8 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x8018e648",
-      "size": 1524
+      "address": "0x8018e4d4",
+      "size": 1896
     },
     {
       "name": ".rodata.Hide",
@@ -53,6 +53,12 @@
   ],
   "functions": [
     {
+      "name": "Init__17HandlerMPBotChildPCc",
+      "address": "0x8018e4d4",
+      "size": 372,
+      "binding": 1
+    },
+    {
       "name": "HandleEvent__17HandlerMPBotChildUiP8FEObjectUl",
       "address": "0x8018e648",
       "size": 1524,
@@ -75,7 +81,8 @@
     "_.tmp_1.3315": "0x803e8474",
     "uREADY.3314": "0x803e8470",
     "g_Shell": "0x802f4420",
-    "temp": "0x803e84a8"
+    "temp": "0x803e84a8",
+    "PlayerBoxes": "0x803e8478"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
@@ -87,6 +94,7 @@
     "mywhite.3312",
     "_.tmp_1.3315",
     "uREADY.3314",
-    "MoveMe__Fiiii"
+    "MoveMe__Fiiii",
+    "PlayerBoxes"
   ]
 }

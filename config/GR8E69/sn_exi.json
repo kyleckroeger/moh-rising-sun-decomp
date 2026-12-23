@@ -1,0 +1,199 @@
+{
+  "id": "sn_exi",
+  "source": "src/sn/exi.s",
+  "category": "restored_library",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [],
+  "include_dirs": [],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801af430",
+      "size": 2596
+    }
+  ],
+  "externals": {
+    "OSDisableInterrupts": "0x80257798",
+    "g_nRWasyncPhase": "0x802cc330",
+    "__OSMaskInterrupts": "0x80257b60",
+    "g_hHandle": "0x803fee80",
+    "OSRestoreInterrupts": "0x802577c0",
+    "__OSSetInterruptHandler": "0x802577e4",
+    "__OSUnmaskInterrupts": "0x80257be8",
+    "DCInvalidateRange": "0x802545a8",
+    "DCFlushRange": "0x802545d4"
+  },
+  "assembly_entry": {
+    "name": "SNInitComm",
+    "address": "0x801af430",
+    "size": 0,
+    "type": 0,
+    "binding": 1
+  },
+  "assembly_labels": [
+    {
+      "name": "SNInitInterrupts",
+      "address": "0x801af584",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    },
+    {
+      "name": "SNQueryData",
+      "address": "0x801af5cc",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    },
+    {
+      "name": "SNRead",
+      "address": "0x801af654",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    },
+    {
+      "name": "SNWrite",
+      "address": "0x801af810",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    },
+    {
+      "name": "SNOpen",
+      "address": "0x801af9a8",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    },
+    {
+      "name": "SNClose",
+      "address": "0x801af9ac",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    },
+    {
+      "name": "SNHandler",
+      "address": "0x801af9b0",
+      "size": 0,
+      "type": 0,
+      "binding": 0
+    },
+    {
+      "name": "SNSelect",
+      "address": "0x801afa04",
+      "size": 0,
+      "type": 0,
+      "binding": 0
+    },
+    {
+      "name": "SNDeselect",
+      "address": "0x801afa1c",
+      "size": 0,
+      "type": 0,
+      "binding": 0
+    },
+    {
+      "name": "SNWiggleSelect",
+      "address": "0x801afa30",
+      "size": 0,
+      "type": 0,
+      "binding": 0
+    },
+    {
+      "name": "SNSync",
+      "address": "0x801afa58",
+      "size": 0,
+      "type": 0,
+      "binding": 0
+    },
+    {
+      "name": "SNRead8",
+      "address": "0x801afa6c",
+      "size": 0,
+      "type": 0,
+      "binding": 0
+    },
+    {
+      "name": "SNWrite8",
+      "address": "0x801afaac",
+      "size": 0,
+      "type": 0,
+      "binding": 0
+    },
+    {
+      "name": "SNRead32",
+      "address": "0x801afae0",
+      "size": 0,
+      "type": 0,
+      "binding": 0
+    },
+    {
+      "name": "SNWrite32",
+      "address": "0x801afb1c",
+      "size": 0,
+      "type": 0,
+      "binding": 0
+    },
+    {
+      "name": "SNDVDRead_init",
+      "address": "0x801afb4c",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    },
+    {
+      "name": "SNDVDReadAsync_next",
+      "address": "0x801afb9c",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    },
+    {
+      "name": "SNDVDReadSync_next",
+      "address": "0x801afc0c",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    },
+    {
+      "name": "SNDVDWrite_init",
+      "address": "0x801afc74",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    },
+    {
+      "name": "SNDVDWriteAsync_next",
+      "address": "0x801afcd8",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    },
+    {
+      "name": "SNDVDWriteSync_next",
+      "address": "0x801afd48",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    },
+    {
+      "name": "SNDVDWriteNoDMA_next",
+      "address": "0x801afdb0",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    }
+  ],
+  "local_externals": [
+    "g_hHandle"
+  ],
+  "local_external_files": {
+    "g_hHandle": "FSasync.c"
+  },
+  "functions": [],
+  "discarded_functions": [],
+  "undefined_in_discarded_code": []
+}
