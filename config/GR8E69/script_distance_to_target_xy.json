@@ -1,14 +1,20 @@
 {
-  "id": "compare_script_distance_to_target_xy",
+  "id": "script_distance_to_target_xy",
   "source": "src/script/distance_to_target_xy.cpp",
   "category": "reconstructed_game",
-  "profile_from": "script_fire_projectile.json",
-  "evidence": "docs/Script.md#projectiles-impacts-and-movement",
-  "strip_unused": false,
-  "comparison_functions": [
-    "BIFunc_AIGetDistanceToTargetXY__FPPiPv"
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
   ],
-  "context_units": [],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
   "sections": [
     {
       "name": ".text",

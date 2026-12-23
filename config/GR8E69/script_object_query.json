@@ -1,7 +1,19 @@
 {
-  "id": "compare_script_object_query",
+  "id": "script_object_query",
   "source": "src/script/object_query.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -18,25 +30,29 @@
       "name": ".rodata.hp",
       "address": "0x802a59d8",
       "size": 12,
-      "target_name": ".rodata"
+      "target_name": ".rodata",
+      "shared_from": "script_object_set"
     },
     {
       "name": ".rodata.team_field",
       "address": "0x802a59e4",
       "size": 8,
-      "target_name": ".rodata"
+      "target_name": ".rodata",
+      "shared_from": "script_enemy_count"
     },
     {
       "name": ".rodata.id_field",
       "address": "0x802a59ec",
       "size": 4,
-      "target_name": ".rodata"
+      "target_name": ".rodata",
+      "shared_from": "script_soldier_attach"
     },
     {
       "name": ".rodata.retrigger_time",
       "address": "0x802a59fc",
       "size": 16,
-      "target_name": ".rodata"
+      "target_name": ".rodata",
+      "shared_from": "script_get_waypoint_info"
     },
     {
       "name": ".rodata.retrigger",
@@ -94,17 +110,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "bsbifunc.cpp",
-  "original_file_index": 1146,
-  "comparison_functions": [
-    "GetObjInfo__FiP8BSObjectfP10ISceneNodeRbRiRf"
-  ],
-  "context_units": [
-    "script_soldier_attach",
-    "script_get_prop_by_id",
-    "script_object_set",
-    "script_enemy_count",
-    "script_get_waypoint_info"
-  ],
-  "profile_from": "script_get_obj_info.json",
-  "evidence": "docs/Script.md#object-information-query"
+  "original_file_index": 1146
 }

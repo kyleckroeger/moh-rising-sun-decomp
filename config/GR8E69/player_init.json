@@ -1,7 +1,19 @@
 {
-  "id": "compare_player_init",
+  "id": "player_init",
   "source": "src/player/PlayerInit.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -18,7 +30,8 @@
       "name": ".rodata.muzzle",
       "address": "0x8029eeb0",
       "size": 16,
-      "target_name": ".rodata"
+      "target_name": ".rodata",
+      "shared_from": "player_set_mounted"
     }
   ],
   "functions": [
@@ -65,13 +78,5 @@
     "g_cScreenWidth",
     "g_cScreenHeight",
     "g_pMGCrossHairMem"
-  ],
-  "comparison_functions": [
-    "Init__13CPlayerObject"
-  ],
-  "context_units": [
-    "player_set_mounted"
-  ],
-  "evidence": "docs/research/player-lifecycle.md",
-  "profile_from": "player_mounted_gun.json"
+  ]
 }

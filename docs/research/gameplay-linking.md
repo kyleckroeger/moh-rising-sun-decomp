@@ -60,7 +60,7 @@ The duty cycle divides a tenth of a second between on and off phases.
 
 | Guarded comparison | Target bytes | Native bytes | Differing bytes | Objdiff |
 | --- | ---: | ---: | ---: | ---: |
-| `CInputManager::Update` | 1,448 | 1,428 | 918 | 96.95304% |
+| `CInputManager::Update`, later [exact](game-partials.md#second-batch) | 1,448 | 1,428 | 918 | 96.95304% |
 
 The device update at `0x800d5a38` applies the square stick clamps at 44
 and 34, scales the two pairs of axes and expands individual buttons to

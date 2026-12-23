@@ -1,7 +1,19 @@
 {
-  "id": "compare_input_update",
+  "id": "input_update",
   "source": "src/game/input_update.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -56,11 +68,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "input.cpp",
-  "original_file_index": 951,
-  "comparison_functions": [
-    "Update__13CInputManagerf"
-  ],
-  "context_units": [],
-  "profile_from": "input_ports.json",
-  "evidence": "docs/research/gameplay-linking.md#controller-input-and-motor-updates"
+  "original_file_index": 951
 }

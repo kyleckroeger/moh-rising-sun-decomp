@@ -399,8 +399,9 @@ field meanings below describe the observed accesses.
   bytes into a linked channel and queues command 10. The worker comparison
   probes the device, retries opens and sends 128 words after the command
   and acknowledgement. It converts milliseconds using the bus clock at
-  `0x800000f8` divided by four and then by 1,000. Its control flow and
-  instruction count still differ. The thread, context, pad and buffer
+  `0x800000f8` divided by four and then by 1,000. It is at 99.11%.
+  The original addresses the clock through an absolute symbol. `GBA.cpp` has no
+  such symbol of its own, so the source reads the address through a pointer. The thread, context, pad and buffer
   storage remain in the original image.
 
 [PowerPC probes](../tests/test_gba_link.py) compare the original and

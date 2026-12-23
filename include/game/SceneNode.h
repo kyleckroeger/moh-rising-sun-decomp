@@ -47,7 +47,17 @@ class ISceneNode : public IObserver {
         float position;
         int unknown0c;
     };
+#ifdef SCENE_NODE_MEMBERS
+    // Construction view, for units whose derived classes do not declare these words themselves.
+    // The original constructor clears them after storing this class's table.
+    int field_18, field_1c;
+    void *lowX, *highX, *lowY, *highY; // Collision-sort entries, as in CBullet.
+    int field_30, field_34;
+    ISceneNode() : field_18(0), field_1c(0), lowX(0), highX(0), lowY(0), highY(0), field_30(0), field_34(0) {}
+    virtual ~ISceneNode() {}
+#else
     virtual ~ISceneNode();
+#endif
     virtual void BeginUpdate(float);
     virtual void UpdateAI(float);
     virtual void CommitAI();
@@ -117,6 +127,9 @@ class ISceneNode : public IObserver {
 // emitted; the order comes from derived tables such as IParticleSystem's.
 class IMovingSceneNode : public ISceneNode {
   public:
+#ifdef SCENE_NODE_MEMBERS
+    virtual ~IMovingSceneNode() {}
+#endif
     IMovingSceneNode *AsMovingNode();
     const IMovingSceneNode *AsMovingNode() const;
     virtual void Reset();

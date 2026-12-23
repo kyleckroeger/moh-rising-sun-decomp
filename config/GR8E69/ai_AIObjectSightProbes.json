@@ -1,5 +1,5 @@
 {
-  "id": "ai_AIObjectLineOfSight",
+  "id": "ai_AIObjectSightProbes",
   "source": "src/ai/AIObjectLineOfSight.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
@@ -19,12 +19,12 @@
     {
       "name": ".text",
       "address": "0x800db6f0",
-      "size": 2196
+      "size": 2988
     },
     {
       "name": ".rodata",
       "address": "0x802a278c",
-      "size": 124
+      "size": 132
     }
   ],
   "functions": [
@@ -80,6 +80,18 @@
       "name": "IsTargetInLineOfSight__9CAIObjectf",
       "address": "0x800dbef4",
       "size": 144,
+      "binding": 1
+    },
+    {
+      "name": "IsObjectInLineOfSight__9CAIObjectRC8CVector3fbPC9CAITarget",
+      "address": "0x800dbf84",
+      "size": 480,
+      "binding": 1
+    },
+    {
+      "name": "IsObjectInLineOfSight__C9CAIObjectRC8CVector3T1fb",
+      "address": "0x800dc164",
+      "size": 312,
       "binding": 1
     }
   ],

@@ -1,7 +1,19 @@
 {
-  "id": "compare_startup_Screen",
+  "id": "startup_Screen",
   "source": "src/startup/startup_Screen.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -29,11 +41,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "Screen.cpp",
-  "original_file_index": 396,
-  "comparison_functions": [
-    "__static_initialization_and_destruction_0"
-  ],
-  "context_units": [],
-  "profile_from": "screen_current.json",
-  "evidence": "docs/Rendering.md#gamecube-screen"
+  "original_file_index": 396
 }

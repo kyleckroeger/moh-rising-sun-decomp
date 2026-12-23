@@ -6,6 +6,7 @@
 
 class BSGO_Player : public BSGO_Basic {
   public:
+    BSGO_Player(); // Inline body in ObjCreatePlayerInit.h.
     void Destroy();
     virtual void *GetScriptData();
     virtual ISceneNode *GetSceneNode();

@@ -1,7 +1,19 @@
 {
-  "id": "compare_player_play_sounds",
+  "id": "player_play_sounds",
   "source": "src/player/PlayerPlaySounds.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -33,7 +45,8 @@
     "sqrtf": "0x80270538",
     "PLAYERS_VELOCITY_SOUND_RATE": "0x80306b98",
     "PHYS_RUNSPEED": "0x802c25dc",
-    "MP_SPEED_SCALE": "0x802c25d4"
+    "MP_SPEED_SCALE": "0x802c25d4",
+    "_vt.14Moh3SoundEvent": "0x802ead28"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
@@ -41,11 +54,5 @@
   "original_file_index": 835,
   "local_externals": [
     "PLAYERS_VELOCITY_SOUND_RATE"
-  ],
-  "comparison_functions": [
-    "PlaySounds__13CPlayerObjectbT1ff"
-  ],
-  "context_units": [],
-  "evidence": "docs/research/frontline-player.md",
-  "profile_from": "player_respawn.json"
+  ]
 }

@@ -4,16 +4,20 @@
 #ifndef GAME_CAMERA_CONSTRUCTION_H
 #define GAME_CAMERA_CONSTRUCTION_H
 #pragma interface
-#include "MovingNodeStorage.h"
+#include "MovingNodeConstruction.h"
 #include "Frustum.h"
 
 struct BSObject;
-class CCamera : public MovingNodeStorage {
+class CCamera : public ActorMovingNode {
   public:
     struct Matrix : CMatrix {
-        Matrix() { if (!s_ClassInit) InitClass(); }
+        // Inferred: one constructor with a flag; the two transforms start as the identity.
+        Matrix(bool identity = false) { if (!s_ClassInit) InitClass(); if (identity) GetSlot(0); }
         Matrix(const Matrix &other) { CMatrix::operator=(other); }
     };
+    CCamera()
+        : nearClip(0.001f), farClip(1000.0f), projectionX(0.5f), projectionY(0.5f), localToWorld(true), worldToCamera(true),
+          worldToCameraValid(1), cameraToClipValid(0), worldToClipValid(0), field_160(1), script(0) {}
     CCamera(const CCamera &);
     virtual ~CCamera();
 

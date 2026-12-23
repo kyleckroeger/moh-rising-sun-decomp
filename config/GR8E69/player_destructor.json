@@ -1,7 +1,21 @@
 {
-  "id": "compare_player_destructor",
+  "id": "player_destructor",
   "source": "src/player/PlayerDestructor.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/stlport-runtime",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-containers"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -43,11 +57,5 @@
   "original_file_index": 835,
   "local_externals": [
     "g_pMGCrossHair"
-  ],
-  "comparison_functions": [
-    "_._13CPlayerObject"
-  ],
-  "context_units": [],
-  "evidence": "docs/research/player-lifecycle.md",
-  "profile_from": "player_add_weapon.json"
+  ]
 }

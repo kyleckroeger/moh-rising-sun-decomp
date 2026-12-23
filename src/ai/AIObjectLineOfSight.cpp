@@ -155,7 +155,6 @@ int CAIObject::IsTargetInLineOfSight(float range) {
 
 // AI-assisted comparison of the two further overloads sharing the height tables.
 // See docs/Targeting.md.
-#if defined(DECOMP_COMPARE)
 int CAIObject::IsObjectInLineOfSight(const CVector3 &point, float range, bool crouching, const CAITarget *target) {
     CVector3 direction, eye, raised;
     if (statusFlags & 8)
@@ -165,6 +164,7 @@ int CAIObject::IsObjectInLineOfSight(const CVector3 &point, float range, bool cr
     ((CAIObjectInterface *)this)->GetLookDirection(direction, eye);
     float standingHeights[2] = {0.8f, 1.2f};
     float crouchingHeights[2] = {0.8f, 0.1f};
+    int count = 2;
     float *heights = crouching ? crouchingHeights : standingHeights;
     BSObject *script = 0;
     if (target) {
@@ -178,7 +178,6 @@ int CAIObject::IsObjectInLineOfSight(const CVector3 &point, float range, bool cr
     ISceneNode *ignore = 0;
     if (script && script->gameObject)
         ignore = script->gameObject->GetSceneNode();
-    int count = 2;
     for (int i = 0; i < count; ++i) {
         raised = point;
         if (target && !target->nonAI)
@@ -208,4 +207,3 @@ int CAIObject::IsObjectInLineOfSight(const CVector3 &eye, const CVector3 &point,
     }
     return 0;
 }
-#endif

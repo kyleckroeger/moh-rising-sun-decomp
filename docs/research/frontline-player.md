@@ -25,7 +25,7 @@ verified linking separately.
 | `AttemptUpdate` | `800b1064` | 1,956 | 1,956 | Exact |
 | `SetUsingMountedMachineGun` | `800b4f3c` | 4,884 | 4,884 | Exact |
 | `PeekLeftRight` | `800b6be4` | 808 | 808 | Exact |
-| `PlaySounds` | `800b6f6c` | 1,748 | 1,748 | Partial, 80.58% |
+| `PlaySounds` | `800b6f6c` | 1,748 | 1,748 | Exact |
 
 ## Findings
 

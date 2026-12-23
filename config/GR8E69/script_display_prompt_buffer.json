@@ -1,14 +1,20 @@
 {
-  "id": "compare_script_display_prompt_buffer",
+  "id": "script_display_prompt_buffer",
   "source": "src/script/display_prompt_buffer.cpp",
   "category": "reconstructed_game",
-  "profile_from": "script_register_distance_to_target.json",
-  "evidence": "docs/Script.md#scheduled-checks-and-gameplay-messages",
-  "strip_unused": false,
-  "comparison_functions": [
-    "displayPromptBuffer__Fsf"
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
   ],
-  "context_units": [],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
   "sections": [
     {
       "name": ".text",

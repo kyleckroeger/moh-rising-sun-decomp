@@ -564,7 +564,7 @@ class ShortlistComparisons(unittest.TestCase):
             raise unittest.SkipTest("Install optional unicorn for isolated PPC checks")
         if (
             not (ROOT / "orig/GR8E69/MOH3RDVD.ELF").exists()
-            or not (BASE / "compare_script_vibration/compiled.elf").exists()
+            or not (native_directory("script_vibration") / "compiled.elf").exists()
             or any(
                 not (native_directory(u) / "compiled.elf").exists() for u in PROMOTED
             )

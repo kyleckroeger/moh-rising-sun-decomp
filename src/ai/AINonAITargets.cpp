@@ -1,5 +1,4 @@
-// AI-assisted partial reconstruction from GR8E69. See docs/Behaviors.md.
-#if defined(DECOMP_COMPARE)
+// AI-assisted reconstruction from GR8E69. See docs/Behaviors.md.
 #include "profile.h"
 #include "AITargeting.h"
 #include "ScriptRuntime.h"
@@ -11,19 +10,21 @@ extern TargetMap g_registered_targets;
 
 int CAIObject::SearchNonAITargetsInFieldOfView(CAITarget &out) {
     _LocationTargetInfo info;
+    BSObject *object = 0;
+    info.object = 0;
     CVector3 point;
     TargetMap::iterator it;
-    info.object = 0;
     for (it = g_registered_targets.begin(); it != g_registered_targets.end(); it++) {
         info = it->second;
-        BSObject *object = info.object;
+        object = info.object;
         if (!object)
             continue;
         ISceneNode *node = 0;
         WeakPtr<BSGO_Basic, 8> &game = object->gameObject;
         if (game && game->GetSceneNode()) {
-            node = game->GetSceneNode();
-            node->GetPosition(point);
+            ISceneNode *scene = game->GetSceneNode();
+            scene->GetPosition(point);
+            node = scene;
         } else if (object->nativeObject) {
             object->nativeObject->GetPosition(point);
         } else {
@@ -36,4 +37,3 @@ int CAIObject::SearchNonAITargetsInFieldOfView(CAITarget &out) {
     }
     return 0;
 }
-#endif

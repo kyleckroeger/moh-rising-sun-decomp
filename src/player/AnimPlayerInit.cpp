@@ -8,7 +8,7 @@ void CAnimatedPlayer::Init() {
     CAnimObject *anim = (CAnimObject *)this;
     CSoldierObject *soldier = (CSoldierObject *)this;
     anim->Init();
-    soldier->field_f74 = soldier->expression.current = soldier->expression.pending = -1;
+    soldier->expression.current = soldier->expression.pending = soldier->field_f74 = -1;
     soldier->expression.currentBlend = soldier->expression.pendingBlend = 0.0f;
     soldier->expression.currentTime = soldier->expression.pendingTime = 0.0f;
     soldier->expression.currentRate = soldier->expression.pendingRate = 0.0f;
@@ -83,17 +83,17 @@ void CAnimatedPlayer::Init() {
     CCharacterShadow *shadow = (CCharacterShadow *)soldier->shadowStorage;
     shadow->SetShadowCaster(anim);
     shadow->scale = 1.0f;
-    soldier->headTransState = 0;
     soldier->headTrackPlayer = 0;
     soldier->field_1078 = 0;
     soldier->field_107c = 0;
     soldier->nonVisDestructDisabled = 0;
     soldier->field_338 = 0;
     soldier->mmgFired = 0;
+    soldier->hitTimer = 0.0f;
     soldier->mountedGun = 0;
     soldier->otherWeapon = 0;
-    soldier->hitTimer = 0.0f;
     soldier->hitCount = 0;
+    soldier->headTransState = 0;
     soldier->field_1110.Zero();
     const Skeleton *skeleton = ((WeaponAnimOwner *)((char *)this + 0x38))->GetSkeleton();
     soldier->fireJoint = skeleton->FindJoint("JO_gun");

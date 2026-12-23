@@ -1,14 +1,20 @@
 {
-  "id": "compare_ai_GraphLookup",
+  "id": "ai_GraphLookup",
   "source": "src/ai/GraphLookup.cpp",
   "category": "reconstructed_game",
-  "profile_from": "ai_BotObjectWeaponQueries.json",
-  "evidence": "docs/Behaviors.md#bot-decisions-and-pickups",
-  "strip_unused": false,
-  "comparison_functions": [
-    "GetValue__6CGraphf"
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
   ],
-  "context_units": [],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
   "sections": [
     {
       "name": ".text",

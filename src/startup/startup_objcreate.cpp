@@ -1,6 +1,7 @@
 // AI-assisted GR8E69 reconstruction. See docs/Startup.md.
 #include "StaticInitialization.h"
 #include "ObjCreate.h"
+#include "ObjCreatePlayerInit.h"
 #include "StartupStorage.h"
 
 extern BSGO_Player g_BSGOPlayer;
@@ -13,6 +14,5 @@ static void initialize(int start, int priority) {
         do {} while (remaining-- != 0);
         new (StartupStorage(g_DumpObjectContainer)) CDumpObjectContainer;
         new (StartupStorage(g_BSGOPlayer)) BSGO_Player;
-        g_BSGOPlayer.sceneNode = 0;
     }
 }

@@ -58,8 +58,8 @@ class IObserver : public ISubject {
     void Assign(ISubject *s) {
         link.Unlink();
         subject = s;
-        if (s)
-            s->AddObserver(this);
+        if (subject)
+            subject->AddObserver(this);
     }
 };
 

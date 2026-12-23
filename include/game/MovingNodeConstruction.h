@@ -13,6 +13,9 @@ class CObjectFadeManager {
 
 #include "IGameObject.h"
 
+#ifdef SCENE_NODE_MEMBERS
+typedef IMovingSceneNode ActorMovingNode;
+#else
 // Scoped moving-node storage through the secondary table at +0x38.
 class ActorMovingNode : public IMovingSceneNode {
   public:
@@ -22,14 +25,13 @@ class ActorMovingNode : public IMovingSceneNode {
     ActorMovingNode()
         : field_18(0), field_1c(0), lowX(0), highX(0), lowY(0), highY(0), field_30(0), field_34(0) {}
 };
+#endif
 
-// All observed calls use the default. A defaulted initial matrix is a
-// working model for member construction across soldier and weapon callers.
-// The type and behavior of any non-default argument are unconfirmed.
+// Inferred: one default constructor with a flag. CCamera's two transforms pass true and start as the identity.
 struct ActorTransform : public CMatrix {
-    ActorTransform(const CMatrix *initial = 0) {
+    ActorTransform(bool identity = false) {
         if (!s_ClassInit) InitClass();
-        if (initial) CMatrix::operator=(*initial);
+        if (identity) GetSlot(0);
     }
 };
 

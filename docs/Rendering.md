@@ -1047,11 +1047,10 @@ Three comparisons remain in this record.
 - The safe-area calculation rounds each edge toward zero. Its X inset
   literal at 0x8029956c precedes the double-aligned pool at 0x80299570.
   The X multiplication exchanges two input registers.
-- The EAGL constructor shares [camera initialization](../include/game/CameraInit.h)
-  with the player constructor. Intermediate table stores, scheduling,
-  stack use and register allocation differ.
-- The file initializer writes to the existing fog storage. Its generated
-  register and store sequence differs. The separate startup entry and
+- The EAGL constructor matches with a real [camera member](Camera.md#embedded-camera-initialization)
+  and two viewports. The inferred viewport constructor stores its width and height
+  arguments as the right and bottom edges.
+- The file initializer builds the fog object and matches. The separate startup entry and
   its four-byte pointer at 0x802959bc call the original initializer.
 
 [Isolated PowerPC tests](../tests/test_gamecube_screen.py) compare the

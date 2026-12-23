@@ -2,7 +2,9 @@
 #include "AIBehavior.h"
 #include "TriggerObject.h"
 
-#if defined(DECOMP_COMPARE)
+// Inferred setter: the original stores this z through the vector's saved address.
+static inline void SetZ(CVector3 &v, float z) { v.z = z; }
+
 static inline void Add(CVector3 &out, const CVector3 &a, const CVector3 &b) {
     out.x = a.x + b.x;
     out.y = a.y + b.y;
@@ -24,7 +26,7 @@ CVector3 CCoverPoint::GetPeekLocation() {
     } else if (style == 3 || style == 4 || style == 5) {
         offset.x = 0.0f;
         offset.y = 0.0f;
-        offset.z = 1.0f;
+        SetZ(offset, 1.0f);
     }
     offset *= 0.8f;
     CVector3 point;
@@ -33,4 +35,3 @@ CVector3 CCoverPoint::GetPeekLocation() {
     result.z += 1.0f;
     return result;
 }
-#endif

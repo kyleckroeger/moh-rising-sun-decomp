@@ -1,7 +1,21 @@
 {
-  "id": "compare_player_constructor",
+  "id": "player_constructor",
   "source": "src/player/PlayerConstructor.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/stlport-runtime",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-containers"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -40,16 +54,12 @@
     "GetSlot__7CMatrixUi": "0x802790e0",
     "__15CHeadsUpDisplay": "0x80172440",
     "_vt.t7WeakPtr2Z10ISceneNodei8": "0x802e48b0",
-    "_vt.t7WeakPtr2Z13CPlayerObjecti8": "0x802e5000"
+    "_vt.t7WeakPtr2Z13CPlayerObjecti8": "0x802e5000",
+    "_vt.10BSGO_Basic": "0x802e5048",
+    "_vt.10ISceneNode": "0x802e1680"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "player.cpp",
-  "original_file_index": 835,
-  "comparison_functions": [
-    "__13CPlayerObject"
-  ],
-  "context_units": [],
-  "evidence": "docs/research/player-lifecycle.md",
-  "profile_from": "player_add_weapon.json"
+  "original_file_index": 835
 }

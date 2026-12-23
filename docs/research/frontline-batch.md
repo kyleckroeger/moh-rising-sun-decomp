@@ -68,8 +68,8 @@ field was declared with an unsigned byte base. At the 70% milestone,
 was outside this candidate set.
 
 The other 12 candidates below retained their existing source after compiler trials.
-The [game follow-up](game-partials.md) later matched `CommitUpdate` and
-`FindAllMGPointsInBPDFile`.
+The [game follow-up](game-partials.md) later matched `CommitUpdate`,
+`FindAllMGPointsInBPDFile` and `GetPeekLocation`.
 
 | Candidates | Remaining evidence |
 | --- | --- |

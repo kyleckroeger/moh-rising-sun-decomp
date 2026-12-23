@@ -513,7 +513,7 @@ class CPlayerObject {
     float field_10b0, field_10b4; // Yaw and pitch offsets in AttemptUpdate.
     unsigned char unknown_10b8[4];
     int cameraPitchUnhinged; // +0x10bc
-    unsigned short surfaceSound; // +0x10c0; name from Frontline.
+    short surfaceSound; // +0x10c0; name from Frontline.
     short field_10c2;        // +0x10c2
     float field_10c4;        // +0x10c4
     float field_10c8;        // +0x10c8; the height OnCollision passes to UpdateHeight.

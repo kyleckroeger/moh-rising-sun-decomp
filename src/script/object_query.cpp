@@ -1,5 +1,4 @@
 // AI-assisted partial reconstruction from GR8E69. See docs/Script.md.
-#if defined(DECOMP_COMPARE)
 #include "ScriptRuntime.h"
 #include "SceneNode.h"
 #include "SceneObjects.h"
@@ -42,15 +41,8 @@ static inline void ResolveTarget(BSObject *target, BSGO_Basic *&game, ISceneNode
         node = game->GetSceneNode();
 }
 
-static inline float DistanceSquaredXY(const CVector3 &from, const CVector3 &to) {
-    float x = from.x - to.x, y = from.y - to.y;
-    return x * x + y * y;
-}
-
-static inline float DistanceSquared(const CVector3 &from, const CVector3 &to) {
-    float z = from.z - to.z;
-    return DistanceSquaredXY(from, to) + z * z;
-}
+// Inferred: heights are read through an indexed component, x and y by name.
+static inline float Component(const CVector3 &v, int i) { return (&v.x)[i]; }
 
 static inline void Difference(CVector3 &to, const CVector3 &a, const CVector3 &b) {
     to.Set(a.x - b.x, a.y - b.y, a.z - b.z);
@@ -72,10 +64,12 @@ static inline BSObject *FirstPlayerScript() {
 }
 
 void GetObjInfo(int kind, BSObject *target, float input, ISceneNode *self, bool &isFloat, int &integer, float &real) {
-    CVector3 origin, point, position;
+    CVector3 origin;
     CAIObject *ai = 0;
     BSGO_Basic *game = 0;
     ISceneNode *node = 0;
+    CVector3 point, position;
+    float dx, dy, dz; // Shared by the distance selectors.
     if (self)
         ai = self->GetAIObject();
 
@@ -98,8 +92,10 @@ void GetObjInfo(int kind, BSObject *target, float input, ISceneNode *self, bool 
         ResolveTarget(target, game, node);
         GetScriptPosition(target, node, point);
         GetScriptPosition(g_pBSObject, self, origin);
+        dx = origin.x - point.x;
+        dy = origin.y - point.y;
         isFloat = true;
-        real = sqrtf(DistanceSquaredXY(origin, point));
+        real = sqrtf(dx * dx + dy * dy);
         break;
     case 11:
         ResolveTarget(target, game, node);
@@ -113,21 +109,28 @@ void GetObjInfo(int kind, BSObject *target, float input, ISceneNode *self, bool 
         ResolveTarget(target, game, node);
         GetScriptPosition(target, node, point);
         GetScriptPosition(g_pBSObject, self, origin);
+        dx = origin.x - point.x;
+        dy = origin.y - point.y;
         isFloat = true;
-        real = DistanceSquaredXY(origin, point);
+        real = dx * dx + dy * dy;
         break;
     case 73:
         GetScriptPosition(FirstPlayerScript(), 0, point);
         GetScriptPosition(g_pBSObject, self, origin);
+        dx = origin.x - point.x;
+        dy = origin.y - point.y;
         isFloat = true;
-        real = DistanceSquaredXY(origin, point);
+        real = dx * dx + dy * dy;
         break;
     case 13:
         ResolveTarget(target, game, node);
         GetScriptPosition(target, node, point);
         GetScriptPosition(g_pBSObject, self, origin);
+        dx = origin.x - point.x;
+        dy = origin.y - point.y;
         isFloat = true;
-        real = DistanceSquared(origin, point);
+        dz = Component(origin, 2) - Component(point, 2);
+        real = dx * dx + dy * dy + dz * dz;
         break;
     case 14: {
         ResolveTarget(target, game, node);
@@ -157,7 +160,7 @@ void GetObjInfo(int kind, BSObject *target, float input, ISceneNode *self, bool 
         self->GetPosition(origin);
         GetScriptPosition(target, node, point);
         isFloat = true;
-        real = point.z - origin.z;
+        real = Component(point, 2) - Component(origin, 2);
         break;
     case 17: {
         CVector3 right, guess;
@@ -179,8 +182,7 @@ void GetObjInfo(int kind, BSObject *target, float input, ISceneNode *self, bool 
         self->GetForward(forward);
         MathFunRotateAboutZ(&forward.x, &forward.y, -heading);
         guess -= origin;
-        float direction = MathFunAtan2F(guess.x, guess.y);
-        MathFunRotateAboutZ(&guess.x, &guess.y, -direction);
+        MathFunRotateAboutZ(&guess.x, &guess.y, -MathFunAtan2F(guess.x, guess.y));
         float pitch = MathFunAtan2F(-forward.z, forward.y);
         float angle = MathFunNormalizeAngleNegativePiToPi(MathFunAtan2F(-guess.z, guess.y) - pitch);
         isFloat = true;
@@ -345,6 +347,14 @@ void GetObjInfo(int kind, BSObject *target, float input, ISceneNode *self, bool 
         isFloat = true;
         break;
     }
+    case 39:
+    case 40:
+    case 41:
+    case 42:
+    case 43:
+        // Selectors with no action. The compare tree needs one range between
+        // 38 and 44; its exact bounds are inferred.
+        return;
     case 50:
     case 51:
         return;
@@ -425,4 +435,3 @@ void GetObjInfo(int kind, BSObject *target, float input, ISceneNode *self, bool 
         break;
     }
 }
-#endif

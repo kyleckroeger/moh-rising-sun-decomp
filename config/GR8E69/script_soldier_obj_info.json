@@ -1,9 +1,19 @@
 {
-  "id": "compare_script_soldier_obj_info",
+  "id": "script_soldier_obj_info",
   "source": "src/script/soldier_obj_info_partial.cpp",
   "category": "reconstructed_game",
-  "profile_from": "script_alias_playback.json",
-  "evidence": "docs/Script.md#maintained-partial-built-ins",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -25,10 +35,6 @@
       "binding": 1
     }
   ],
-  "comparison_functions": [
-    "BIFunc_Soldier_GetObjInfo__FPPiPv"
-  ],
-  "context_units": [],
   "externals": {
     "g_iCurrentBIFIndex": "0x803263e4",
     "g_pBuiltInFunctions": "0x8032638c",
