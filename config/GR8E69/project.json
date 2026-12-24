@@ -4299,13 +4299,12 @@
     "hud_draw_hit.json"
   ],
   "progress": {
-    "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",
+    "metric": "matching reconstructed or restored instructions / executable bytes excluding reviewed embedded data and linker alignment",
     "executable_sections": {
       ".init": 908,
       ".text": 2491124
     },
-    "code_bytes": 2492032,
-    "goal_percent": 15
+    "executable_section_bytes": 2492032
   },
   "library_source": {
     "name": "Lua 4.0.1",

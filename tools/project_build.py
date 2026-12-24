@@ -8,6 +8,7 @@ import struct
 from pathlib import Path
 
 from audit import load_target
+from code_map import code_counts, sn_layout_groups
 from formats import Elf32, verify_load_image
 from initialized_data import data_units
 from libgcc_gpr import shared_gpr_entries
@@ -572,15 +573,18 @@ def write_context(original_path, original, blobs, directory):
 
 def progress(original, units, project):
     sections = {s["name"]: s["size"] for s in original.sections if s["flags"] & 6 == 6}
-    total = sum(sections.values())
-    if sections != project["progress"]["executable_sections"] or total != project["progress"]["code_bytes"]:
+    if sections != project["progress"]["executable_sections"]:
         raise ValueError("Progress denominator differs from the original executable")
     validate_units(original, units)
+    counts = code_counts(project["progress"], sn_layout_groups({u["id"] for u in units}))
+    total = counts["total_executable_code_bytes"]
     assembly_bytes = sum(s["size"] for s in assembly_ranges(units))
     categories = {category: sum(f["size"] for u in units if u["category"] == category for f in source_ranges(u))
                   for category in ("reconstructed_game", "restored_library")}
     matched = sum(categories.values())
-    return dict(matching_code_bytes=matched, total_executable_code_bytes=total,
+    if matched > total:
+        raise ValueError("Matching instructions exceed code size")
+    return dict(matching_code_bytes=matched, **counts,
                 percent=100 * matched / total, categories=categories,
                 unsized_assembly_bytes=assembly_bytes,
                 unsized_c_bytes=sum(s["size"] for s in runtime_ranges(units)),
