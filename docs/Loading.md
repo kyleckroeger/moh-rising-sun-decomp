@@ -371,12 +371,21 @@ unreduced. Verified: all of `maddec.cpp` and `maddeca.cpp`, `idctcompute` and `f
 helper names, and the mode bit meanings. The code tables remain external. The verified driver defines the 64-word
 input and 64-word local workspace at `0x80448eac` and `0x80448fac`.
 
-The [two transform steps](../src/ea/ea_madidct_steps.cpp) compile as comparisons with the driver's profile.
-They preserve the original 416- and 308-byte lengths. Register allocation and scheduling still differ.
-The column shortcut replicates the DC term when the other seven inputs are zero. The shared butterfly makes
-five calls to `fixedmult`. [Isolated tests](../tests/test_runtime_completion.py) compare both steps to the
-original on zero, DC-only, basis and mixed-sign vectors, including untouched output gaps. These checks
-use the original multiply and do not establish overflow behavior or playback correctness.
+The [MAD transform](../src/ea/madidct.cpp) links `IdctColumn` (416 bytes),
+`IdctRow` (308 bytes) and the existing `idctcompute` driver (356 bytes)
+as one 1,080-byte unit beginning at `0x802746c4`. The next file marker
+is `fixdmult.cpp` at `0x80274afc`. Its multiply remains separate.
+The column shortcut copies the DC term when the other seven inputs are zero.
+The shared butterfly computes the sum of inputs 1 and 7 before their
+difference. Reusing the odd accumulators and then the two spent sums for
+the even differences reproduces both instruction schedules.
+
+[Isolated tests](../tests/test_runtime_completion.py) check each step on
+zero, DC-only, basis and mixed-sign vectors. Full 8×8 blocks exercise
+both stages through the driver with row strides of 8 and 13. The tests
+compare input, workspace, output and untouched gaps against the original.
+They use the original multiply. Overflow behavior and movie playback
+remain untested.
 
 ## RCMP flags
 

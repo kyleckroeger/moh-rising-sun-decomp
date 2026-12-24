@@ -11,7 +11,7 @@ pitch `+0x278`, collision id `+0xfc0`. `ApplyForceTo` scales the force by `1/512
 and sets bit 18 of the flag word at `+0xd44`.
 
 See [player lifetime and pickups](research/player-lifecycle.md) for construction,
-destruction, initialization and mounted drawing. The [frame setup comparison](research/player-begin-update.md)
+destruction, initialization and mounted drawing. The [linked frame setup](research/player-begin-update.md)
 covers `BeginUpdate`, including movement, mounted weapons and activation.
 
 ## Code-generation notes

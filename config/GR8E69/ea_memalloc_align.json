@@ -1,7 +1,20 @@
 {
-  "id": "compare_ea_memalloc_align",
+  "id": "ea_memalloc_align",
   "source": "src/ea/memalloc_align.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G8",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -31,18 +44,12 @@
     "MEM_allocfailcallback": "0x80451250",
     "MUTEX_unlock": "0x80217fa0"
   },
-  "discarded_functions": [],
-  "undefined_in_discarded_code": [],
-  "original_file": "memalloc.cpp",
-  "original_file_index": 2897,
   "sda_externals": [
     "MEM_allocfailcallback",
     "mb_default"
   ],
-  "comparison_functions": [
-    "MEM_allocaligna__FPCciiiib"
-  ],
-  "context_units": [],
-  "evidence": "docs/research/frontline-runtime.md",
-  "profile_from": "ea_memalloc.json"
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "memalloc.cpp",
+  "original_file_index": 2897
 }

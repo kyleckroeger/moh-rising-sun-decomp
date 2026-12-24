@@ -120,6 +120,7 @@ def allocation(r, case):
                 label, bytes(r.u.mem_read(r.rr(3), 24))
             )
 
+    r.u.mem_write(0x10014000, b"player\0")
     result = r.call(
         "MEM_allocaligna__FPCciiiib", 0x10014000, size, align, offset, flags, 1
     )
@@ -296,6 +297,20 @@ class RuntimeComparisons(unittest.TestCase):
                 (0x401, 1, 0, 0, 320, False, "post"),
             ],
         )
+
+    def test_post_only_allocator_retry(self):
+        candidate = ppc.built_unit("ea_memalloc_align")
+        if not (candidate / "compiled.elf").exists():
+            self.skipTest("Run reconstruct.py first")
+        case = (1, 16, 32, 4, 96, True, "post")
+        result, trace, *_ = ppc.compare(candidate, case, allocation)
+        self.assertNotEqual(result, 0)
+        self.assertEqual((result + 4) % 32, 0)
+        self.assertEqual([e[1] for e in trace if e[0] == "retry"], [0])
+        self.assertEqual([e[1] for e in trace if e[0].startswith("MEM_tailsize")], [0, 0])
+        self.assertEqual([e[2] for e in trace if e[0].startswith("MEM_initblock")], [0])
+        self.assertEqual([e[1] for e in trace if e[0] == "post"],
+                         [struct.pack(">6I", 0, 16, 32, 4, 1, result)])
 
     def test_music_event(self):
         self.cases(

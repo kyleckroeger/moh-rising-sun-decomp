@@ -1,14 +1,21 @@
 {
-  "id": "compare_sound_satospkr_table",
+  "id": "sound_satospkr_table",
   "source": "src/sound/ea/satospkr_table.cpp",
   "category": "reconstructed_game",
-  "profile_from": "sound_satospkr_vol.json",
-  "evidence": "docs/Sound.md#voice-allocation-and-packet-playback",
-  "strip_unused": false,
-  "comparison_functions": [
-    "SNDI_precalcaztospkrvol__Fv"
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
   ],
-  "context_units": [],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
   "sections": [
     {
       "name": ".text",

@@ -1,7 +1,19 @@
 {
-  "id": "compare_player_begin_update",
+  "id": "player_begin_update",
   "source": "src/player/PlayerBeginUpdate.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -29,7 +41,8 @@
       "name": ".rodata.hand",
       "address": "0x8029edf4",
       "size": 8,
-      "target_name": ".rodata"
+      "target_name": ".rodata",
+      "shared_from": "player_set_mounted"
     }
   ],
   "functions": [
@@ -161,15 +174,5 @@
     "PHYS_STRAFESPEED",
     "WALK_TO_RUN_TRANSITION",
     "STAND_TO_WALK_TRANSITION"
-  ],
-  "comparison_functions": [
-    "BeginUpdate__13CPlayerObjectf"
-  ],
-  "context_units": [
-    "player_mounted_gun",
-    "player_start_crouched",
-    "player_set_mounted"
-  ],
-  "evidence": "docs/research/player-begin-update.md",
-  "profile_from": "player_mounted_gun.json"
+  ]
 }

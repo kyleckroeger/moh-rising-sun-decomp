@@ -1772,7 +1772,6 @@
     "player_constrain.json",
     "player_shot_location.json",
     "player_move_path.json",
-    "player_mounted_gun.json",
     "player_health_max.json",
     "player_level_data.json",
     "player_aim_enable.json",
@@ -2542,7 +2541,6 @@
     "ea_rcmp_mad_codec.json",
     "ea_rcmp_mad_chunk_types.json",
     "ea_maddec.json",
-    "ea_madidct_compute.json",
     "ea_fixedmult.json",
     "ea_maddeca.json",
     "fenginterface_resources.json",
@@ -3073,7 +3071,6 @@
     "font_getcolor.json",
     "rcmp_system_dtor.json",
     "audio_load.json",
-    "player_start_crouched.json",
     "script_get_waypoint_info.json",
     "script_get_prop_by_id.json",
     "script_init_scripting_system.json",
@@ -4263,7 +4260,11 @@
     "compartment_setup.json",
     "ai_AreaPathEdge.json",
     "ai_BotAim.json",
-    "handler_coop_options_events.json"
+    "handler_coop_options_events.json",
+    "player_begin_update.json",
+    "ea_memalloc_align.json",
+    "sound_satospkr_table.json",
+    "ea_madidct.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",
