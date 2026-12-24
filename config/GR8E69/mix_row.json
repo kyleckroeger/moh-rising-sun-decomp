@@ -1,6 +1,6 @@
 {
-  "id": "soundbuss_activate",
-  "source": "src/sound/soundbuss_activate.cpp",
+  "id": "mix_row",
+  "source": "src/sound/soundbuss_row.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
@@ -20,16 +20,22 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x8015e3bc",
-      "size": 56
+      "address": "0x8015e1fc",
+      "size": 504
     },
     {
       "name": ".rodata",
-      "address": "0x802aa434",
-      "size": 4
+      "address": "0x802aa428",
+      "size": 16
     }
   ],
   "functions": [
+    {
+      "name": "SetSoundBuss__10cSoundBussUiPUcP9ColumnMapi",
+      "address": "0x8015e1fc",
+      "size": 448,
+      "binding": 1
+    },
     {
       "name": "ActivateBuss__10cSoundBuss",
       "address": "0x8015e3bc",
@@ -37,7 +43,12 @@
       "binding": 1
     }
   ],
-  "externals": {},
+  "externals": {
+    "memset": "0x80266778",
+    "MathFunRandomI64__Fxx": "0x801339dc",
+    "MathFunRandomRealSigned__Fff": "0x80133ac0",
+    "InsertSoundBus__10cSoundBussP9BussEventi": "0x8015e660"
+  },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "cSoundBuss.cpp",

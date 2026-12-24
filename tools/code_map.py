@@ -8,7 +8,8 @@ from collections import Counter
 
 from native_assembly import assembly_ranges
 from runtime_c import runtime_ranges
-from sn_assembly import STARTUP, STARTUP_END, VECTORS, VECTOR_ZEROS, ZERO_START, ZERO_END
+from sn_assembly import (SN_ALIGNMENT, STARTUP, STARTUP_END, VECTORS, VECTOR_ZEROS,
+                         ZERO_START, ZERO_END, check_alignment)
 
 
 def executable_sections(elf):
@@ -186,6 +187,17 @@ def build_code_map(elf, accepted, manifests=()):
                                "ranges": [{"kind": "unidentified", "name": f"Vector tail @ {a:08x}",
                                            "address": hex(a), "size": b - a, "evidence": "copied-vector-tail"}
                                           for a, b in VECTOR_ZEROS]})
+            owners = {u["id"] for u in manifests}
+            alignment = []
+            for unit, (previous, start, end) in SN_ALIGNMENT.items():
+                if {previous, unit} <= owners and (start, end) in gaps:
+                    check_alignment(elf, start, end)
+                    gaps.remove((start, end))
+                    alignment.append({"kind": "unidentified", "name": f"Alignment before {unit}",
+                                      "address": hex(start), "size": end - start,
+                                      "evidence": "inferred-linker-alignment"})
+            if alignment:
+                groups.append({"name": "Linker alignment/.text", "ranges": alignment})
             gaps.sort()
         covered = pending.intersection(gaps)
         gaps = [gap for gap in gaps if gap not in covered]

@@ -131,9 +131,14 @@ similarity. The byte difference column counts unequal positions and length delta
 
 - A 216-byte bus has eight 24-byte events. The row reader selects fields by column
   CRC, scales signed target bytes by 0.01 and calls the two existing random helpers.
-  The trailing alignment word of its constant pool coincides with the existing
-  `soundbuss_activate` constant at `0x802aa434`. The manifest declares that exact
-  data as context. No extra code or data earns credit.
+  [`SetSoundBuss` and `ActivateBuss`](../../src/sound/soundbuss_row.cpp)
+  now match together. Their 504 bytes of code use a single 16-byte literal
+  pool at `0x802aa428`. The last word supplies the zero for the clock reset.
+- The row decoder uses one float temporary for type 5 and the two percentage
+  conversions. The type follows [`SoundEntry::SetSoundEntry`](../../src/sound/SoundEntry.cpp).
+  A copy permits unaligned fields. No bus CRC consumes that column directly,
+  so the compiler retains the type comparison and removes the unused load.
+  The source-level type is inferred.
 - `InsertSoundBus` is the weakest instruction match. The compiler inlines the
   fixed-size `memcpy` while the original calls it. Both sign-extend the duration
   and increment the event count. The original checks only the upper bound of

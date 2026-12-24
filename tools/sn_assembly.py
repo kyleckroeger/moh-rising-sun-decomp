@@ -411,6 +411,31 @@ def vectors_relocations():
     return sorted(branches + relocations(".text", calls, local, conditional, pairs))
 
 
+# Only these two input boundaries have evidence for 16-byte linker alignment.
+# The leading gap changes length in the stub executable.
+SN_ALIGNMENT = {
+    "sn_monitor": ("startup_MallocInit", 0x801ad06c, MONITOR),
+    "sn_fileserver": ("sn_context", CONTEXT_END, FILESERVER),
+}
+
+
+def check_alignment(image, start, end):
+    """Require an unlabelled zero interval after blr up to the next 16-byte boundary."""
+    [text] = [s for s in image.sections if s["name"] == ".text"]
+    offset = start - text["address"]
+    if (start % 4 or start >= end or ((start + 15) & ~15) != end or
+            offset < 4 or end + 4 > text["address"] + text["size"]):
+        raise ValueError("Invalid SN alignment extent")
+    data = image.contents(text)
+    stop = offset + end - start
+    if (data[offset - 4:offset] != bytes.fromhex("4e800020") or
+            any(data[offset:stop]) or not any(data[stop:stop + 4])):
+        raise ValueError("SN alignment bytes differ")
+    if any(s["section"] == text["index"] and s["type"] != 3 and s["address"] < end
+           and s["address"] + max(1, s["size"]) > start for s in image.symbols()):
+        raise ValueError("SN alignment overlaps a symbol")
+
+
 # Complete section, required relocation table and adjacent original labels.
 # Every tuple is specific to the US DVD build. No inferred function lengths.
 SN_UNITS = {

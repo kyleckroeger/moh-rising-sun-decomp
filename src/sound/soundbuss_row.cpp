@@ -1,15 +1,14 @@
 // AI-assisted reconstruction from GR8E69. See docs/research/sound-controls.md.
 #include "SoundManager.h"
-
 #include "SoundBuss.h"
+#include <string.h>
 
-#ifdef DECOMP_COMPARE
-extern "C" void *memset(void *, int, unsigned int);
 long long MathFunRandomI64(long long, long long);
 float MathFunRandomRealSigned(float, float);
 
 int cSoundBuss::SetSoundBuss(unsigned int, unsigned char *row, ColumnMap *columns, int count) {
     int byteValue = 0, shortValue = 0;
+    float realValue;
     int index = 0;
     BussEvent event;
     memset(&event, 0, sizeof(event));
@@ -19,13 +18,19 @@ int cSoundBuss::SetSoundBuss(unsigned int, unsigned char *row, ColumnMap *column
         case 0:
         case 1: byteValue = *(signed char *)field; break;
         case 2: shortValue = *(short *)field; break;
-        case 5: break;
+        case 5: memcpy(&realValue, field, sizeof(realValue)); break;
         }
         switch (columns[i].nameCRC) {
         case 0x93aa5f9d: event.minTime = shortValue; break;
         case 0xafa760c4: event.maxTime = shortValue; break;
-        case 0x4598fa70: event.minTarget = byteValue * 0.01f; break;
-        case 0x7995c529: event.maxTarget = byteValue * 0.01f; break;
+        case 0x4598fa70:
+            realValue = byteValue * 0.01f;
+            event.minTarget = realValue;
+            break;
+        case 0x7995c529:
+            realValue = byteValue * 0.01f;
+            event.maxTarget = realValue;
+            break;
         case 0xa6f1530e: index = byteValue; break;
         }
     }
@@ -34,4 +39,14 @@ int cSoundBuss::SetSoundBuss(unsigned int, unsigned char *row, ColumnMap *column
     InsertSoundBus(&event, index);
     return 1;
 }
-#endif
+
+bool cSoundBuss::ActivateBuss() {
+    short wasActive = active;
+    if (!wasActive) {
+        currentEvent = wasActive;
+        active = 1;
+        clock = 0.0f;
+        return true;
+    }
+    return false;
+}
