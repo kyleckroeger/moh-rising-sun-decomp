@@ -29,7 +29,9 @@ fall outside these percentages.
 - **Similarity** scores how closely the instructions match, weighted by the
   original function size. It includes partial matches.
 
-The analysis image still uses original data from other sections. We
+The build also reconstructs [initialized data](docs/InitializedData.md),
+including virtual tables and script registrations. It still needs the
+original ELF for the remaining data and for verification. We
 [verify it locally](docs/Progress.md#verification-boundary) byte for byte
 against a reference derived from the ELF. Gameplay and disc swapping remain
 untested. GitHub Actions checks the [snapshot](progress/GR8E69.snapshot.json)

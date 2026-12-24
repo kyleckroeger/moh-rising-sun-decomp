@@ -35,6 +35,11 @@ and `scratch/`.
 | `reconstruct.py` | `Complete image identical` confirms that the [accepted source](../config/GR8E69/project.json) and remaining original data reproduce the entire reference, including its header. | `build/reconstruction/report.json`, `rebuilt.dol`, and per-unit files in `units/` |
 | `comparisons.py` | Each [registered comparison](../config/GR8E69/comparisons.json) reports its status, instruction similarity, and differing bytes. Partial matches can pass this step. | Native objects, logs, and objdiff results in `build/comparisons/` |
 
+The rebuild assembles [standalone data](InitializedData.md) with the
+same pinned GNU binutils used for the image link. Artifacts live in
+`build/reconstruction/data/<group>/`. The public progress command
+prints the initialized byte count separately from executable coverage.
+
 The [comparison registry](../config/GR8E69/comparisons.json) is now empty.
 In this state `comparisons.py` writes a report with no comparison units.
 The [section accounting](Progress.md#executable-section-accounting) explains

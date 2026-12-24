@@ -9,6 +9,7 @@ from pathlib import Path
 
 from audit import load_target
 from formats import Elf32, verify_load_image
+from initialized_data import data_units
 from libgcc_gpr import shared_gpr_entries
 from native_assembly import (assembly_ranges, assembly_section, check_native,
                            check_original, source_ranges)
@@ -687,6 +688,9 @@ def build_project():
                             object_sha256=sha256(work / "compiled.o"),
                             linked_sha256=sha256(work / "compiled.elf")))
         print(f"Verified {unit['id']}: {reports[-1]['code_bytes']} code bytes", flush=True)
+    # Standalone data does not create code units or contribute function bytes.
+    receipts, data = data_units(ROOT, original, units, directory, tools)
+    blobs.extend(data)
     layout = write_context(original_path, original, blobs, directory)
     for stage, args in [
         ("context-assemble", [tools / "powerpc-eabi-as", "context.s", "-o", "context.o"]),
@@ -708,6 +712,7 @@ def build_project():
     inputs = [p for folder in ("src", "include", "config", "tools")
               for p in (ROOT / folder).rglob("*") if p.is_file() and "__pycache__" not in p.parts]
     report = dict(status="identical", target=original_path.name, original_elf_sha256=sha256(original_path),
+                  initialized_data=receipts,
                   comparison="complete ELF-derived DOL and every allocated ELF byte, entry point and BSS extent",
                   progress=progress(original, units, project), units=reports, executable_layout=layout,
                   source_data_bytes=sum(b["size"] for b in blobs

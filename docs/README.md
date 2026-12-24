@@ -1,6 +1,6 @@
 # Rising Sun documentation
 
-[Project overview](../README.md) · [Build and verification](Build.md) · [Contributing](../CONTRIBUTING.md) · [Licensing](Licensing.md)
+[Project overview](../README.md) · [Build and verification](Build.md) · [Initialized data](InitializedData.md) · [Contributing](../CONTRIBUTING.md) · [Licensing](Licensing.md)
 
 Both US GameCube discs (`GR8E69`, revision 0) share the same main executable.
 The [disc comparison](initial-audit.md#disc-comparison) shows which files

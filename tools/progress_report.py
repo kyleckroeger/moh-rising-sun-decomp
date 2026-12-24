@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 
 from code_map import bounds, build_code_map, sn_layout_groups, validate_code_map
+from initialized_data import check_receipts, data_counts, data_units
 from libgcc_gpr import shared_gpr_entries
 from runtime_c import runtime_ranges
 from native_assembly import assembly_ranges, source_ranges
@@ -82,6 +83,10 @@ def capture(root):
         if "assembly_entry" in unit or "runtime_entry" in unit:
             validate_object(Elf32((work / "compiled.o").read_bytes()), unit)
         verify_unit(original, Elf32((work / "compiled.elf").read_bytes()), unit)
+    data, _ = data_units(root, original, units, root / "build/reconstruction")
+    counts = data_counts(units, data)
+    if data != report["initialized_data"] or counts["source"] != report["source_data_bytes"]:
+        raise ValueError("Data artifacts differ from verified build")
     # Allow-list public fields. In particular, never copy source_blobs paths.
     accepted = [bounds(f) for unit in units for f in source_ranges(unit)]
     from comparisons import measure
@@ -90,7 +95,8 @@ def capture(root):
             "target": report["target"], "original_elf_sha256": report["original_elf_sha256"],
             "dol_sha1": report["dol_sha1"], "runtime_tested": False,
             "progress": report["progress"], "input_sha256": report["input_sha256"],
-            "units": report["units"], "code_map": build_code_map(original, accepted, units)}
+            "units": report["units"], "initialized_data": data, "data_bytes": counts,
+            "code_map": build_code_map(original, accepted, units)}
 
 
 def measures(total, matched, complete=None, fuzzy_bytes=None):
@@ -114,6 +120,11 @@ def export(snapshot, root):
     config = root / "config/GR8E69"
     project = read(config / "project.json")
     manifests = [read(config / name) for name in project["units"]]
+    if (config / "initialized_data.json").is_file() or "initialized_data" in snapshot:
+        receipts = snapshot.get("initialized_data", {})
+        check_receipts(root, manifests, receipts)
+        if snapshot.get("data_bytes") != data_counts(manifests, receipts):
+            raise ValueError("Initialized data totals differ from source")
     verified = snapshot["units"]
     if len(verified) != len(manifests) or len({u["id"] for u in verified}) != len(verified):
         raise ValueError("Duplicate or missing verified units")
@@ -250,13 +261,17 @@ def main():
         (ROOT / SNAPSHOT).parent.mkdir(parents=True, exist_ok=True)
         (ROOT / SNAPSHOT).write_text(json.dumps(snapshot, indent=2) + "\n")
     else:
-        report = export(read(ROOT / SNAPSHOT), ROOT)
+        snapshot = read(ROOT / SNAPSHOT)
+        report = export(snapshot, ROOT)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2) + "\n")
     m = report["measures"]
     print(f"Verified snapshot: {m['matched_code']} / {m['total_code']} exact code bytes; "
           f"{m['complete_code']} linked; {m['fuzzy_match_percent']:.6f}% similarity")
 
+    counts = snapshot["data_bytes"]
+    print(f"Initialized data: {counts['source']:,} / {counts['total']:,} bytes from source, "
+          f"{counts['total'] - counts['source']:,} original bytes remaining")
     layout = next(int(c["measures"]["total_code"]) for c in report["categories"] if c["id"] == "noncode")
     original = int(m["total_code"]) - int(m["complete_code"]) - layout
     print(f"Executable sections: {layout} bytes of embedded data and linker alignment (no code credit), "

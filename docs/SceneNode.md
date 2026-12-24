@@ -6,8 +6,11 @@ executable. Claude Code assisted the analysis and verification.
 
 ## Evidence
 
-These scene-node tables have no vtable symbols, but constructors store their
-addresses and each entry's function pointer resolves to a named original function.
+The pinned ELF names these tables, including `_vt.10ISceneNode` and
+`_vt.15IParticleSystem`. Constructors store their addresses and each
+method pointer resolves to a named function. The
+[standalone tables](InitializedData.md#prodg-virtual-tables) link those
+pointers against verified code symbols.
 Entries are eight bytes: a signed 16-bit `this` adjustment at offset 0, two unused
 bytes, then the function pointer at offset 4.
 Calls load the adjustment with `lha` and the target with `lwz` at the same slot.

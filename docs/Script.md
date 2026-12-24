@@ -1143,12 +1143,13 @@ orientation handlers are also reconstructed.
 complete generated-data verification through the literal placement described
 [below](#sound-playback-path-flags-and-location-damage).
 
-Three earlier near-matches remain [maintained partial source](#maintained-partial-built-ins).
 The [Frontline script adaptations](research/frontline-scripts.md) add exact
 `SetBlinkState`, `MechFollowPath` and `AddPlayerAmmo` source.
-`CanMeleeTarget`, `SetDefaultFogParams`,
-`GetSpeedRelativeToPlayer` and `MoveFromObjToObj` still have no registered
-source.
+The [dispatch table](../src/data/script.s) also references matching source for
+[`CanMeleeTarget`](../src/script/melee_target.cpp),
+[`SetDefaultFogParams`](../src/script/set_default_fog_params.cpp),
+[`GetSpeedRelativeToPlayer`](../src/script/speed_relative_to_player.cpp)
+and [`MoveFromObjToObj`](../src/script/move_from_obj_to_obj.cpp).
 
 ## Scheduled checks and gameplay messages
 
@@ -1182,8 +1183,24 @@ reuse the primary callbacks. Target search uses 3 in co-op and 5 otherwise.
 Reset reloads the resource but skips table conversion and registration.
 Initialization allocates the popup handler with `DWI_alloc` and placement new.
 Reset deletes an existing handler and uses ordinary new. Cleanup deletes
-without clearing the global. The scheduler objects and CRC array retain their
-original storage.
+without clearing the global. The scheduler objects retain their original
+storage.
+
+**Built-in dispatch data.** The [registration list](../src/data/script.s)
+reproduces the complete 4,664-byte `g_BIFCRCArray` at `0x802c3528`.
+Each registration takes the stem of a `BIFunc_<name>__FPPiPv` symbol,
+converts its ASCII letters to upper case, computes CRC-32 at assembly
+time and emits a relocation to the callback. The order comes from the
+pinned GameCube table. All 583 names and CRCs are distinct. This confirms
+[kyleckroeger's PS2 research](research/ps2/script-opcodes.md) against the
+GameCube target. It does not establish where the original toolchain
+converted names to upper case.
+
+[Independent checks](../tests/test_script_tables.py) use zlib for the CRCs
+and check the callback list against the accepted functions. The same
+object also reproduces this table at `0x802bbc10` in `MOH3RDC.ELF`
+after relinking with that image's symbols. All 583 callback addresses
+change. Only the DVD layout enters the verified image.
 
 **Boundaries.** A lost target unregisters the distance callback and triggers
 event 67. With a valid target, equality at either squared limit fires the
