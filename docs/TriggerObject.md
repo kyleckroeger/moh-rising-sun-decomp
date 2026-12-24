@@ -509,7 +509,14 @@ The following comparison build receives no exact or linked credit.
 
 | Function | objdiff | Remaining differences |
 | --- | ---: | --- |
-| `UpdateProximityTriggerStatus` | 97.68% | Initial player-loop comparison and register setup |
+| `UpdateProximityTriggerStatus` | 98.86% | Player-loop index and register setup |
+
+The [status loop](../src/triggers/ProximityUpdate.cpp) keeps a reference
+to the current player index and advances to a saved next index. The
+compiled body matches the original size of 560 bytes with 17 differing
+bytes. The count is read again after each player. PowerPC checks cover
+zero players, missing and disabled players, and a callback that reduces
+the player count during traversal.
 
 Both point tests handle spheres, cylinders and oriented boxes. Legacy dimensions
 are signed sixteenths. The legacy box reads X, Y and Z from `+0x2e`, `+0x32`

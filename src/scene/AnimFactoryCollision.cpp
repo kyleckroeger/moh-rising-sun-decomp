@@ -1,5 +1,4 @@
-// AI-assisted partial reconstruction from GR8E69. See docs/SceneObjects.md.
-#if defined(DECOMP_COMPARE)
+// AI-assisted reconstruction from GR8E69. See docs/SceneObjects.md.
 #include "profile.h"
 #include "SerializeInput.h"
 #include "CharacterCollisionData.h"
@@ -24,6 +23,12 @@ static inline CollisionData *ReadCollision(Serialize::In &stream) {
     return data;
 }
 
+// On a missing choice the original reads the table pointer again for the
+// hard slot. Limit the qualified access to the difficulty lookup.
+static inline const char *DifficultyName(TLTResourceEntry **const volatile &table, int index) {
+    return (const char *)table[index]->value;
+}
+
 void CAnimObjectFactory::LoadCollisionData(LevelFileContentsStruct_ *level, CAnimObjDef *def, bool light) {
     int slot[3];
     if (light) {
@@ -38,21 +43,19 @@ void CAnimObjectFactory::LoadCollisionData(LevelFileContentsStruct_ *level, CAni
     if (level->data[slot[2]]->value) {
         const char *name;
         if (!g_bInMultiplayerMode) {
-            int index;
             switch (g_GameSettings.Get_currentDifficulty()) {
             case 1:
-                index = slot[0];
+                name = DifficultyName(level->data, slot[0]);
                 break;
             case 2:
-                index = slot[1];
+                name = DifficultyName(level->data, slot[1]);
                 break;
             default:
                 DebugMsg("Unknown difficulty level.  Assuming Level Hard\n");
             case 3:
-                index = slot[2];
+                name = DifficultyName(level->data, slot[2]);
                 break;
             }
-            name = (const char *)level->data[index]->value;
             if (!name)
                 name = (const char *)level->data[slot[2]]->value;
         } else {
@@ -70,4 +73,3 @@ void CAnimObjectFactory::LoadCollisionData(LevelFileContentsStruct_ *level, CAni
         def->collision = 0;
     }
 }
-#endif

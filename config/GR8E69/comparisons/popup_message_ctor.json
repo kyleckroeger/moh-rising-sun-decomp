@@ -12,12 +12,18 @@
     {
       "name": ".rodata",
       "address": "0x802acf80",
-      "size": 40
+      "size": 32
     },
     {
       "name": ".rodata.coop_time",
       "address": "0x802acf7c",
       "size": 4,
+      "target_name": ".rodata"
+    },
+    {
+      "name": ".rodata.bottom",
+      "address": "0x802acfa0",
+      "size": 8,
       "target_name": ".rodata"
     }
   ],

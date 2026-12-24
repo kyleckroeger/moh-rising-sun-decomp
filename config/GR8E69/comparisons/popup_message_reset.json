@@ -12,7 +12,13 @@
     {
       "name": ".rodata",
       "address": "0x802acfa8",
-      "size": 40
+      "size": 32
+    },
+    {
+      "name": ".rodata.bottom",
+      "address": "0x802acfc8",
+      "size": 8,
+      "target_name": ".rodata"
     }
   ],
   "functions": [

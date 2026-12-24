@@ -25,6 +25,52 @@ class BootRecovery(unittest.TestCase):
         self.assertEqual(result, probe(Run(path)))
         return result
 
+    def test_main_intro(self):
+        def run(r):
+            profile, card = 0x10200000, 0x10300000
+            r.wr(addr("g_GameSettings"), profile)
+            r.wr(profile + 0x31664, (mission << 24) | (level << 16))
+            r.wr(addr("g_hMemoryCard"), 0)
+            r.wr(card, 1)
+            r.wr(LOADER + 84, valid, resume)
+            r.wr(addr("g_pScreen"), BUFFER)
+            r.wr(BUFFER + 100, BUFFER + 256)
+            r.slot(BUFFER + 256, 48, lambda: r.tracecall("clear", r.rr(4)))
+            r.at("Instance__9MohLoader", lambda: LOADER)
+            r.at("Alloc__11CMemoryCard", lambda: r.wr(r.rr(3), card) or r.rr(3))
+            for name in ("__main", "ClearReturningFlag__11MohLoaderGc", "InitRomFont__Fv", "InitCORE__Fv",
+                         "RestoreCheats__Fv", "GetLoadImageFileName__FPciiii", "strncpy", "GcDisplayLoadingScreen__FPCc",
+                         "MEM_totalunused", "MEM_largestunused", "LUAInit__Fv", "InitAILuaInterface__Fv",
+                         "DisableBackground__14CSaveGamePopup", "DrawScreensFull__13CStaticScreen",
+                         "DrawScreens__13CStaticScreen", "InitClass__16CMemoryCardPopup"):
+                trace(r, name)
+            trace(r, "OnStartup__11CMemoryCard", 1)
+            trace(r, "StartLoading__13CStaticScreenii10ELanguagesb", 5)
+            trace(r, "SetCurrentMissionAndLevel__13CGameSettingsUiUi", 3)
+            r.at("DrawLoadingProgress__13CStaticScreenfPc", lambda: r.tracecall("progress", r.fr(1), r.text(r.rr(4))))
+            r.rw(1, 0x10ff0000)
+            # Stop before level selection. The remainder of main needs the game loop.
+            stop = addr("CurrentLevelIsShell__C13CGameSettings")
+            r.u.emu_start(addr("main"), stop, count=600)
+            self.assertEqual(r.u.reg_read(ppc.R.UC_PPC_REG_PC), stop)
+            self.assertEqual(r.rd(addr("g_hMemoryCard")), card)
+            self.assertEqual(r.rd(card), 1)
+            return r.trace, r.rd(addr("g_StaticScreen") + 84)
+
+        cases = [(0, 0, 0, 0), (0, 1, 1, 16), (1, 0, 1, 1),
+                 (1, 1, 5, 4), (1, 0, 5, 16), (2, 0, 2, 1)]
+        for valid, resume, mission, level in cases:
+            with self.subTest(valid=valid, resume=resume, mission=mission, level=level):
+                events, intro = self.pair("moh_main", run)
+                cold = valid != 1 and not resume
+                self.assertEqual(intro, int(cold))
+                missions = [e[2:] for e in events if e[0].startswith("SetCurrentMission")]
+                self.assertEqual(missions, [(1, 16)] if cold else [])
+                self.assertIn(("OnStartup__11CMemoryCard", 0x10300000), events)
+                full = valid == 1 and mission in (1, 5) and level != 16
+                self.assertEqual(("DrawScreensFull__13CStaticScreen",) in events, full)
+                self.assertEqual(events.count(("GcDisplayLoadingScreen__FPCc",)), 0 if valid == 1 else 2)
+
     def test_module(self):
         def run(r):
             attempts = iter([-1, 7, 8])

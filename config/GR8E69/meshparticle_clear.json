@@ -1,7 +1,22 @@
 {
-  "id": "compare_meshparticle_clear",
+  "id": "meshparticle_clear",
   "source": "src/particles/meshparticle_clear.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -24,11 +39,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "meshparticlesystem.cpp",
-  "original_file_index": 443,
-  "profile_from": "meshparticle_list.json",
-  "evidence": "docs/ParticleRecipes.md#mesh-particle-pool-and-lifetime",
-  "comparison_functions": [
-    "ReleaseParticles__18MeshParticleSystem"
-  ],
-  "context_units": []
+  "original_file_index": 443
 }

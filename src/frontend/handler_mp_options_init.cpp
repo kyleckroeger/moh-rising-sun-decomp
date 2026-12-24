@@ -50,12 +50,12 @@ int HandlerMPGameOptions::Init(const char *) {
                 int bit = 1 << pad;
                 if (mask & bit) {
                     SPlayerProfile *selected = g_GameSettings.GetProfile(player);
-                    g_GameSettings.profile->players[player].data.bodyIndex = selected->unknown_c4e5 % 15;
+                    g_GameSettings.profile->entries[player].data.bodyIndex = selected->unknown_c4e5 % 15;
                     if (selected->unknown_c4e5 >= 15)
-                        g_GameSettings.profile->players[player].data.restartIndex = 1;
+                        g_GameSettings.profile->entries[player].data.restartIndex = 1;
                     else
-                        g_GameSettings.profile->players[player].data.restartIndex = 0;
-                    strcpy(g_GameSettings.profile->players[player].data.name, GetName(player));
+                        g_GameSettings.profile->entries[player].data.restartIndex = 0;
+                    strcpy(g_GameSettings.profile->entries[player].data.name, GetName(player));
                     mask &= ~bit;
                     ++player;
                     Slots()[slot].human = 1;
@@ -66,7 +66,7 @@ int HandlerMPGameOptions::Init(const char *) {
                 if (slot < 2) {
                     ++MPSetup()->bots;
                     Slots()[slot].human = 0;
-                    if (g_GameSettings.profile->players[0].data.restartIndex) Slots()[slot].skin = 6;
+                    if (g_GameSettings.profile->entries[0].data.restartIndex) Slots()[slot].skin = 6;
                     else Slots()[slot].skin = 25;
                 } else Slots()[slot].skin = -1;
             }

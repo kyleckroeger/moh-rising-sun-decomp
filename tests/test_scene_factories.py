@@ -285,6 +285,8 @@ class SceneFactories(unittest.TestCase):
             self.check('AnimFactoryLight', run, scale, present)
 
     def test_collision_difficulty_and_cache(self):
+        from unicorn import UC_HOOK_MEM_READ
+
         def run(r, light, multi, difficulty, missing, cached, expected):
             level_data(r)
             for i, index in enumerate((5, 6, 4) if light else (12, 13, 11)):
@@ -313,7 +315,18 @@ class SceneFactories(unittest.TestCase):
             r.slot(VT, 32, lambda: r.tracecall('start', r.rr(4), r.rr(5), r.rr(6)))
             r.slot(VT, 40, lambda: r.tracecall('finish', r.rr(4)))
             trace(r, 'DoSerialize__Q34EALA9Character13CollisionDataRQ29Serialize3Any', 2)
+            table_reads = []
+            r.u.hook_add(UC_HOOK_MEM_READ,
+                         lambda uc, access, address, size, value, user_data: table_reads.append(size),
+                         begin=LEVEL + 8, end=LEVEL + 8)
             r.call(COLLISION, FACTORY, LEVEL, DEF, light)
+            # Initial hard-slot check, single-player lookup, then an optional hard fallback.
+            reads = 1
+            if not multi and missing != 2:
+                reads += 1
+                if (difficulty, missing) in ((1, 0), (2, 1)):
+                    reads += 1
+            self.assertEqual(table_reads, [4] * reads)
             self.assertEqual(r.rd(DEF + 40), 0 if expected is None else DATA)
             self.assertEqual([t for t in r.trace if t[0] == 'load'],
                              [] if expected is None else [('load', TEXT + expected)])
@@ -324,7 +337,7 @@ class SceneFactories(unittest.TestCase):
 
         for case in [(0, 0, 1, None, 1, 0), (1, 0, 2, None, 0, 1), (1, 0, 3, None, 1, 2),
                      (0, 0, 2, 1, 1, 2), (0, 0, 8, None, 0, 2), (1, 1, 2, None, 1, 0),
-                     (1, 0, 1, 2, 1, None)]:
+                     (1, 0, 1, 0, 0, 2), (0, 1, 3, 2, 1, None), (1, 0, 1, 2, 1, None)]:
             with self.subTest(case=case):
                 self.check('AnimFactoryCollision', run, *case)
 

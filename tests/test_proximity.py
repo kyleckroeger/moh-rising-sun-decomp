@@ -255,6 +255,35 @@ class Proximity(unittest.TestCase):
         self.assertEqual(data, struct.pack('>6I', first, first + 36, 123, 0, 0, 456))
         self.assertEqual(len(warnings), 5)
 
+    def test_status_player_checks_and_count_reload(self):
+        def run(r):
+            count = addr('g_scene') + 92
+            r.wr(count, initial)
+            r.wr(OBJ + 0xd4c, 0xffbfffff)
+            r.wr(DATA + 0xd4c, 0x00400000)
+            r.wr(A + 0xd4c, 0x00400000)
+
+            def get_player():
+                index = r.rr(4)
+                r.tracecall('player', index)
+                return (0, OBJ, DATA, A)[index]
+
+            def update():
+                r.tracecall('update', r.rr(3), r.rr(4), r.rr(5), r.rr(6))
+                if shrink:
+                    r.wr(count, 3)
+
+            r.at('GetPlayer__C6CScenei', get_player)
+            r.at('UpdateProximityTriggerState__FP10BSGO_BasicbN21', update)
+            r.call('UpdateProximityTriggerStatus__Fv')
+            return r.trace
+
+        first = [('player', 0), ('player', 1), ('player', 2), ('update', DATA + 0x10e0, 0, 0, 0)]
+        both = first + [('player', 3), ('update', A + 0x10e0, 0, 0, 0)]
+        for initial, shrink, expected in ((0, False, []), (4, True, first), (4, False, both)):
+            with self.subTest(initial=initial, shrink=shrink):
+                self.assertEqual(self.check('trigger_proximity_update', run), expected)
+
     def test_status_lists(self):
         def run(r):
             r.wr(addr('g_scene') + 92, 2)

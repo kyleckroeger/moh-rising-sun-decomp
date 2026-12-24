@@ -190,11 +190,16 @@ the list. Its base destructor also matches. Those four functions account for 456
 The mesh constructor, destructor, placement operators and `AddParticles` match together, including
 their shared literals. The constructor initializes the STLport allocator proxy and a circular list
 sentinel after the two matrix checks. See [STLport](STLport.md) for the container source and license.
-The base constructor and `ReleaseParticles` remain comparisons. The base constructor differs in the
-order of its final zero and virtual table stores.
-`ReleaseParticles` saves the successor before erasing an element and differs in register allocation
-and scheduling. `tests/test_mesh_particle_lifetime.py` exercises the original and compiled paths with
-stubbed calls, including a destruction callback that changes the active list.
+The [base constructor](../src/particles/iparticle_ctor.cpp) also matches all
+92 bytes at `0x80066438`.
+
+[ReleaseParticles](../src/particles/meshparticle_clear.cpp) matches all
+136 bytes at `0x80065788`. It saves the successor before erasing a node.
+Reading the end iterator directly from the list at +208 reproduces the
+register allocation and instruction order. The same list view is used by
+the constructor. [PowerPC tests](../tests/test_mesh_particle_lifetime.py)
+clear empty, single-node and four-node lists with an erase stub that
+invalidates the removed node's next link.
 
 ## Particle system construction
 

@@ -509,13 +509,20 @@ ignoring case. It stops at the selected match or the end of the list.
 Non-null names are assumed to contain at least three characters.
 The setup unit owns the four-byte suffix. Both units emit and verify it.
 
-`LoadCollisionData` remains a partial under the same ProDG 3.8.1 profile.
-It compiles to 568 bytes against 564 in the original, with 288 differing
-bytes and 98.758865% similarity. The collision loader
-requires the hard slot before choosing a difficulty. Multiplayer directly
-selects the first slot. A missing single-player choice falls back to hard.
-An uncached load uses a temporary serialization range map as in `StateLoad.cpp`.
-One extra instruction in the table lookup shifts most of the remaining code.
+[LoadCollisionData](../src/scene/AnimFactoryCollision.cpp) matches all 564
+code bytes at `0x800cb284` and the 48-byte literal pool at `0x802a0e30`
+with the same ProDG 3.8.1 profile. It requires the hard slot before choosing
+a difficulty. Multiplayer uses the first slot directly. In single-player
+mode each switch arm looks up a name, falling back to hard if that name
+is missing. An uncached load uses a temporary serialization range map as
+in `StateLoad.cpp`.
+
+The initial hard-slot check reads the resource table pointer at level +8.
+The single-player path reads it again at +0xc8 and, on fallback, at +0xe4.
+A scoped `const volatile` reference in the difficulty helper preserves that
+last reload. The qualifier models the observed reads. The historical
+declaration and any concurrent access are unknown. A PowerPC memory hook
+checks all three paths, including the single read for multiplayer.
 
 `tests/test_scene_factories.py` compares isolated PowerPC state, output and
 call traces with stubbed dependencies. It exercises lookup, exhaustion,
