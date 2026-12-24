@@ -32,8 +32,13 @@ and `scratch/`.
 | Step | What to look for | Local output |
 | --- | --- | --- |
 | `baseline.py` | `Baseline verified` confirms that relinking original objects reproduces the reference DOL. This earns zero source credit. | `build/baseline/report.json` and `relinked.dol` |
-| `reconstruct.py` | `Complete image identical` confirms that the [accepted source](../config/GR8E69/project.json) and remaining original bytes reproduce the entire reference, including its header. | `build/reconstruction/report.json`, `rebuilt.dol`, and per-unit files in `units/` |
+| `reconstruct.py` | `Complete image identical` confirms that the [accepted source](../config/GR8E69/project.json) and remaining original data reproduce the entire reference, including its header. | `build/reconstruction/report.json`, `rebuilt.dol`, and per-unit files in `units/` |
 | `comparisons.py` | Each [registered comparison](../config/GR8E69/comparisons.json) reports its status, instruction similarity, and differing bytes. Partial matches can pass this step. | Native objects, logs, and objdiff results in `build/comparisons/` |
+
+The [comparison registry](../config/GR8E69/comparisons.json) is now empty.
+In this state `comparisons.py` writes a report with no comparison units.
+The [section accounting](Progress.md#executable-section-accounting) explains
+the small difference between linked instruction bytes and executable section size.
 
 The reference is a DOL derived from the ELF. The verifier also checks allocated
 ELF bytes, the entry point, and BSS against the load layout. Rebuilding the

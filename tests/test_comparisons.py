@@ -84,12 +84,31 @@ class NativeComparisons(unittest.TestCase):
             for row in records:
                 if row['status'] == 'partial':
                     partials[row['name']] = (row['size'], row['differing_bytes'])
-        self.assertEqual(partials, {'DrawHitStatus__15CHeadsUpDisplay': (496, 10)})
+        self.assertEqual(partials, {})
 
         validate_inventory([self.unit], self.context)
         rows = inspect_comparison(self.original, self.obj, Elf32(self.linked_data), self.unit)
         self.assertEqual([r['status'] for r in rows], ['linked_context'] * 3 + ['exact_unlinked'])
         self.assertEqual((rows[-1]['size'], rows[-1]['differing_bytes']), (540, 0))
+
+    def test_hit_indicator_setup_order_is_part_of_the_match(self):
+        unit = next(u for u in self.accepted if u['id'] == 'hud_draw_hit')
+        work = ROOT / 'build/reconstruction/units' / unit['id']
+        obj = Elf32((work / 'compiled.o').read_bytes())
+        data = bytearray((work / 'compiled.elf').read_bytes())
+        linked = Elf32(bytes(data))
+        verify_unit(self.original, linked, unit)
+
+        # Recreate the old three-word rotation in a private copy. Having
+        # every instruction present once still fails the exact verifier.
+        start = next(s['offset'] for s in linked.sections if s['name'] == '.text') + 0x30
+        data[start:start + 12] = data[start + 4:start + 12] + data[start:start + 4]
+        rotated = Elf32(data)
+        comparison = dict(unit, comparison_functions=['DrawHitStatus__15CHeadsUpDisplay'])
+        row, = inspect_comparison(self.original, obj, rotated, comparison)
+        self.assertEqual((row['status'], row['differing_bytes']), ('partial', 10))
+        with self.assertRaisesRegex(ValueError, 'Compiled source bytes differ'):
+            verify_unit(self.original, rotated, unit)
 
     def test_partial_unit_still_fails_exact_build_verification(self):
         data = bytearray(self.linked_data)

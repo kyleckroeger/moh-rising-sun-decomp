@@ -9,7 +9,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from code_map import bounds, build_code_map, validate_code_map
+from code_map import bounds, build_code_map, sn_layout_groups, validate_code_map
 from libgcc_gpr import shared_gpr_entries
 from runtime_c import runtime_ranges
 from native_assembly import assembly_ranges, source_ranges
@@ -22,6 +22,7 @@ CATEGORIES = {
     "unlinked_game": "Unlinked game source comparisons",
     "unlinked_library": "Unlinked library source comparisons",
     "unreconstructed": "Unreconstructed code (symbol map)",
+    "noncode": "Embedded data and linker alignment",
 }
 
 
@@ -194,8 +195,11 @@ def export(snapshot, root):
                                          "metadata": {"virtual_address": str(int(f["address"],16))}} for f in fs],
                           "metadata": {"complete": False, "source_path": fs[0]["source"],
                                        "progress_categories": [category]}})
-    totals["unreconstructed"] = total - matched - sum(f["size"] for f in comparisons)
-    category_measures["unreconstructed"] = measures(totals["unreconstructed"], 0)
+    # A complete section partition alone cannot distinguish generated zeros from unknown code.
+    layout = sn_layout_groups(set(by_id))
+    mapped_layout = {u["name"]: u["ranges"] for u in code_map["units"] if u["name"] in layout}
+    if mapped_layout != {name: items for name, items in layout.items() if items}:
+        raise ValueError("SN embedded data or linker alignment differs from reviewed layout")
     for mapped in code_map["units"]:
         functions, mapped_sections = [], []
         remaining = []
@@ -212,13 +216,20 @@ def export(snapshot, root):
             (mapped_sections if item["kind"] == "unidentified" else functions).append(record)
         if not remaining:
             continue
+        category = "noncode" if mapped["name"] in layout else "unreconstructed"
+        size = sum(r["size"] for r in remaining)
+        totals[category] += size
         units.append({"name": mapped["name"],
-                      "measures": measures(sum(r["size"] for r in remaining), 0),
+                      "measures": measures(size, 0),
                       "functions": functions, "sections": mapped_sections,
                       "metadata": {"complete": False, "auto_generated": True,
-                                   "progress_categories": ["unreconstructed"]}})
+                                   "progress_categories": [category]}})
+    for category in ("unreconstructed", "noncode"):
+        category_measures[category] = measures(totals[category], 0)
     if found != set(by_range):
         raise ValueError("Comparison function is not a complete mapped target range")
+    if sum(totals.values()) != total:
+        raise ValueError("Report categories do not partition executable sections")
     if len({u["name"] for u in units}) != len(units):
         raise ValueError("Duplicate accepted/mapped unit name")
     # Unknown function/unit/data denominators are intentionally not fabricated.
@@ -245,6 +256,11 @@ def main():
     m = report["measures"]
     print(f"Verified snapshot: {m['matched_code']} / {m['total_code']} exact code bytes; "
           f"{m['complete_code']} linked; {m['fuzzy_match_percent']:.6f}% similarity")
+
+    layout = next(int(c["measures"]["total_code"]) for c in report["categories"] if c["id"] == "noncode")
+    original = int(m["total_code"]) - int(m["complete_code"]) - layout
+    print(f"Executable sections: {layout} bytes of embedded data and linker alignment (no code credit), "
+          f"{original} bytes of original context")
 
 
 if __name__ == "__main__":

@@ -13,10 +13,8 @@ follow Rising Sun's symbol boundaries, memory accesses, arithmetic and calls.
 ## Native measurements
 
 All ten methods use the existing `hud_hit.json` settings, ProDG 3.8.1 with
-`-O2 -G0 -fno-exceptions -fno-implicit-templates -ffast-math`. Nine of
-them link exactly, and their generated data also matches.
-Only `DrawHitStatus` remains guarded by `DECOMP_COMPARE`. Its objdiff
-score measures similarity. The normal build retains its original bytes.
+`-O2 -G0 -fno-exceptions -fno-implicit-templates -ffast-math`. All ten
+methods link exactly, including their generated data.
 
 | CHeadsUpDisplay method | GR8E69 entry | Target bytes | Native bytes | Result | Evidence and remaining differences |
 | --- | --- | ---: | ---: | --- | --- |
@@ -26,18 +24,35 @@ score measures similarity. The normal build retains its original bytes.
 | `DrawFragCount` | `8017399c` | 2,900 | 2,900 | Exact | The second flag stops after the background. Team and free-for-all lists use the existing score sort. Reusing the score pointer and count reproduces the order of the loads before the second sort. |
 | `DrawBulletStats` | `80174930` | 3,060 | 3,060 | Exact | Separate co-op and competitive placement for clip, reserve, grenades and icons. |
 | `DrawCompass` | `80175944` | 2,580 | 2,580 | Exact | Rotates the dial, reads script health and clips an eight-triangle meter. |
-| `DrawHitStatus` | `80176358` | 496 | 496 | 98.29% | Draws up to four triangles and clamps their opacity. Only the order of three setup instructions at +0x30 through +0x38 differs. |
+| `DrawHitStatus` | `80176358` | 496 | 496 | Exact | Draws up to four triangles, clamps their opacity and reloads multiplayer mode before submission. |
 | `DrawTimeRemaining` | `80176c94` | 540 | 540 | Exact | Uses the fractional minute to derive seconds. Positions the text relative to the compass and the bottom of the viewport, then restores the font. |
 | `DrawRadar` | `80176eb0` | 1,684 | 1,684 | Exact | Checks a per-player settings bit and filters teammates. |
 | `DrawTargetName` | `80177ee0` | 668 | 668 | Exact | Fades the last half second, scales for the player count and restores justification. |
 
-`DrawHitStatus` reads the multiplayer flag before transforming each vertex
-and again before submitting the triangle. A local read through a
-`const volatile` reference preserves those loads without changing the global
-declaration. The tests count four reads per active triangle and compare the
-submitted vertices with the original even when a callback changes the mode.
-The flag read precedes each alpha byte store. The compass callback receives
-the current scale, but the coordinate calculation reloads it afterward.
+[`DrawHitStatus`](../../src/ui/hud_draw_hit.cpp) reproduces all 124
+instructions and its 20-byte constant pool at `0x802acdb0`. At
+`4a0bd0b4` the same three setup words appeared in a different order
+at +0x30 through +0x38. The target sets up the high half of the address
+of `g_bInMultiplayerMode`, clears the direction index and then sets up
+the high half of the floating zero address.
+
+A discarded comparison of the flag with its Boolean conversion gives
+ProDG an early reference to the address. Compiler diagnostics show that
+global common subexpression elimination places the address setup before
+the index initialization. A later pass removes the branch, then the
+unused load disappears. The comparison is a reconstruction choice.
+There is no evidence that the original source validated the flag.
+The [negative test](../../tests/test_comparisons.py) rotates those three
+words in a private copy and checks that the ten differing bytes still
+fail exact verification.
+
+The generated function reads the flag once per vertex and once more
+before submitting the triangle. Inactive directions cause no reads.
+[Isolated tests](../../tests/test_hud_drawing.py) check nonzero values
+other than one and compare the submitted vertices even when a callback
+changes the mode. The flag read precedes each alpha byte store.
+The compass callback receives the current scale, and the coordinate
+calculation reloads it afterward.
 A second test enables the compass transform for only the middle vertex
 and independently enables the sprite field reset on the fourth read.
 

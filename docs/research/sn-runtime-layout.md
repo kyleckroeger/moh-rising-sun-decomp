@@ -42,9 +42,10 @@ contains a label or overlaps a sized symbol. These observations support
 The DVD reconstruction uses `ALIGN(16)` with zero fill at these two
 boundaries. It checks the neighboring source units, the reference bytes
 and the final addresses. A [link test](../../tests/test_reconstruction.py)
-changes both intervals in a private copy used for original fragments.
-The result still reproduces the entire original text section. Neither
-alignment interval contributes instruction bytes.
+overwrites both executable sections of a temporary input for original
+fragments. The link still reproduces every byte of `.init` and `.text`,
+including the [five non-instruction ranges](../Progress.md#executable-section-accounting).
+Neither alignment interval contributes instruction bytes.
 
 ## What moves
 

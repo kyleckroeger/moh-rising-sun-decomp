@@ -217,7 +217,7 @@ class HudDrawing(unittest.TestCase):
 
         flag = addr("g_bInMultiplayerMode")
         vertices = addr("TempVerts")
-        for r in self.runs("compare_hud_draw_hit"):
+        for r in self.runs("hud_draw_hit"):
             events, positions = [], []
             r.wr(flag, 1)
             r.wr(addr(DISPLAY + "hitMeterSprite"), FONT)
@@ -260,7 +260,7 @@ class HudDrawing(unittest.TestCase):
         from unicorn import UC_HOOK_MEM_READ
 
         flag = addr("g_bInMultiplayerMode")
-        for r in self.runs("compare_hud_draw_hit"):
+        for r in self.runs("hud_draw_hit"):
             r.wr(addr(DISPLAY + "hitMeterSprite"), FONT)
             r.wr(FONT + 28, 5, 7)
             r.wf(HUD + 0x7B0, 1, 0, 0, 0)
@@ -292,7 +292,7 @@ class HudDrawing(unittest.TestCase):
             self.assertEqual((r.rd(FONT + 28), r.rd(FONT + 32)), (0, 0))
 
     def test_hit_alpha(self):
-        for r in self.runs("compare_hud_draw_hit"):
+        for r in self.runs("hud_draw_hit"):
             alpha = []
             r.wf(HUD + 0x7B0, -1, 0, 0.5, 1.5)
             r.wf(HUD + 0x7C8, 1, 0, 1)
@@ -311,10 +311,15 @@ class HudDrawing(unittest.TestCase):
             (1, True, (-1, 0, 0.5, 1.5)),
             (0, True, (0, 1, 1, 1)),
             (1, False, (-1, 0, 0, 0)),
+            # Probe noncanonical flag values. Each use tests the whole word
+            # against zero, and skipped indicators must never read it.
+            (2, False, (0, 0, 0, 0)),
+            (2, False, (1, 0, 0, 0)),
+            (0x80000000, False, (0, 0, 1, 1)),
         )
         for initial, change, levels in cases:
             results = []
-            for r in self.runs("compare_hud_draw_hit"):
+            for r in self.runs("hud_draw_hit"):
                 reads, calls, triangles = [], [], []
                 r.wr(flag, initial)
                 r.wr(addr(DISPLAY + "hitMeterSprite"), FONT)
@@ -350,7 +355,7 @@ class HudDrawing(unittest.TestCase):
                 self.assertEqual([t[0] for t in triangles], list(range(4, active * 4 + 1, 4)))
                 # In the switching cases, the first compass lookup switches the
                 # mode off and the draw callback restores it for the next triangle.
-                expected_calls = max(0, active - 1 + initial) if change else active * 3 * initial
+                expected_calls = max(0, active - 1 + bool(initial)) if change else active * 3 * bool(initial)
                 self.assertEqual(len(calls), expected_calls)
                 expected = (0, 0) if initial and not change and active else (5, 7)
                 self.assertEqual((r.rd(FONT + 28), r.rd(FONT + 32)), expected)

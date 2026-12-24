@@ -1,10 +1,12 @@
 # Executable code map
 
 The [decomp.dev treemap](https://decomp.dev/lifewillbeokay/moh-rising-sun)
-includes the unfinished executable as grey boxes. Click a box to inspect its
-function ranges. This inventory helps choose work; it is not reconstructed source
-or an accepted linker split. Existing matched source units remain separate green
-boxes, so a grey file group contains only that file's still-unmatched ranges.
+shows all 9,849 sized function ranges in linked source units. The three
+remaining inventory groups contain only [embedded data and linker alignment](Progress.md#executable-section-accounting).
+They account for five ranges totaling 56 bytes. All five are reproduced
+in the verified image and receive zero code credit.
+
+## How the map evolved
 
 At the initial 10.000995% snapshot, the map replaced the single remaining-code placeholder with **725 units**:
 
@@ -41,11 +43,9 @@ and file server to 16 bytes. The map groups these two inferred boundaries
 under `Linker alignment/.text` and gives them no code credit.
 
 The [verified snapshot](../progress/GR8E69.snapshot.json) records the
-latest accepted units and remaining groups. Grey groups can shrink, split
-or disappear as source is accepted.
-See the [reuse index](ReuseMap.md) for ways to turn
-this coverage map into productive work, and the [dependency map](Dependencies.md)
-for shared helpers ranked by their unfinished callers.
+current linked units and remaining groups. The map originally helped
+identify unfinished code. The following conventions also apply when
+reading earlier snapshots.
 
 ## Evidence and uncertainty
 
@@ -72,33 +72,27 @@ inventory is stored in the public verification snapshot's `code_map` field.
   register groups now belong to the [restored EABI unit](Libgcc.md#shared-eabi-register-routines).
   The unit manifest preserves all 36 symbols. Their two owners cover
   76 bytes each.
-- **`Unidentified code or padding/…`** covers two gaps across `.init` and `.text`
-  that have no sized function symbol or verified source. Their bytes stay
-  in the denominator. The snapshot and the report's section items give
-  their address ranges.
+- **`Unidentified code or padding/…`** covered gaps without sized function
+  symbols or verified source. Later work identified their contents.
+  The remaining uncredited ranges have separate section items.
 
 Repeated file basenames have a file-record ordinal to keep their groups distinct.
 No unfinished group receives a fabricated `source_path`, source credit, inferred
 prototype, class layout or claim of a complete original source-file boundary.
 
-## Starting points
+## Reading older snapshots
 
-For example, the inferred `player.cpp` and `collision.cpp` groups collect
-unfinished functions by address. Use the [verified snapshot](../progress/GR8E69.snapshot.json)
-to check which ranges remain. The grouping does not establish difficulty
-or guarantee that any one function can be built independently.
-
-Coordinate a unit or function in an issue before beginning. Treat the map as an
-index into the pinned executable and review the actual instructions and symbol
-evidence before creating a source manifest. New matching credit still requires
-the full-image verification described in [Progress.md](Progress.md).
+The inferred `player.cpp` and `collision.cpp` groups collected unfinished
+functions by address. These groups alone could not establish original
+file boundaries. The [dependency map](Dependencies.md) and
+[reuse index](ReuseMap.md) provide additional evidence about related code.
 
 ## Updating and validating the map
 
 `python3 tools/progress_report.py --capture` regenerates the map from the pinned
 original after a fresh source build. It removes accepted source coverage, unions
 overlapping function ranges, and retains all remaining bytes. The public exporter
-checks accepted plus unfinished ranges against the pinned section addresses and
+checks accepted and mapped ranges against the pinned section addresses and
 sizes, rejecting missing bytes, overlaps, out-of-section ranges and invalid shared
 entry-point evidence. CI can perform these checks without the original game.
 
@@ -130,8 +124,8 @@ below guide verification. Only a verified source build earns linked credit.
   between the preceding return and this 16-byte-aligned entry. The other
   game program has the same four-byte gap, while the stub has eight bytes.
   All three have eight zero bytes between a return and the aligned
-  `snFileserver` label. The target's 12 zero bytes are candidates for
-  alignment, pending independent evidence of their origin.
+  `snFileserver` label. The [linker reproduces both gaps](research/sn-runtime-layout.md)
+  with 16-byte alignment. The original linker script is unknown.
 - The two unsized skinning entries in the game executables move by
   `0x5320`. Comparing the 216-byte window at `0x801eb800` finds a
   one-byte difference. The `lis` and `addi` pair at offset `+0x48` resolves

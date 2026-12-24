@@ -4306,7 +4306,7 @@
       "src/ui/hud_bullet_stats.cpp": "657d9ad4d648833f0f08c1f8fe8719617240ae69679b8537651d78fa656e3c3f",
       "src/ui/hud_compass.cpp": "af84287f5cc6481bd0b64ffb7cc17d92aa343a11b02e7bd9bd129b37a79d5f08",
       "src/ui/hud_draw.cpp": "da796dcabb33ce3db5ba67170951c58b91cd6837c9e1df5b86836bcfbdc760e0",
-      "src/ui/hud_draw_hit.cpp": "61380b9e40a136c34531f7c2111a5c2e1be015782f08aa3588ec34a3e1033566",
+      "src/ui/hud_draw_hit.cpp": "c9e48556ac76ddb22d31a403bab676acc683ec30a3ecf17d5531f3c15c03a083",
       "src/ui/hud_draw_radar.cpp": "a06df24c16a0dd75fbc7c95cf0e353ac7b813f749b0ed91e82223f725b869db7",
       "src/ui/hud_draw_sprite.cpp": "15bb893704c1fa5710b765fd29d85b99ab849224b1b2f02798a87e71093a853e",
       "src/ui/hud_draw_target.cpp": "bf7df19bc27100378cba4b61226403f5fcecb4bd803929a9645ea2345670cabb",
@@ -6066,8 +6066,7 @@
       "config/GR8E69/collision_volume_dtor.json": "8ebaf1c5711afddd21143366432d5a93e3cab4955a64a536079595e7df961ad1",
       "config/GR8E69/collisionvolume.json": "a360590b9e54eb2830ee70b8ccb7bd1ab64783469d91bd35518a796bb4d4ff7f",
       "config/GR8E69/collisionvolume_ctor.json": "1cd7798c387aced98950eda6770d628d8e632260c24bad508e72302c54580be7",
-      "config/GR8E69/comparisons/hud_draw_hit.json": "775e172f309051f25337bc977320d27b957b6996eca8a4a147e06e64e843b4eb",
-      "config/GR8E69/comparisons.json": "3a8161f3f254e713295f4c8c0897baca237fad180a61a417522dc21902edefb4",
+      "config/GR8E69/comparisons.json": "85a374b51e5b9ef97ade2a9ea6ebeb9b8c29f7d1a2c4809656cc6807cbcf2f39",
       "config/GR8E69/compartment_clamp_color.json": "57e8fc5d6c7f26900bc695bde6dc0f6058bbe17ab71d8f31bc140d28e98665a1",
       "config/GR8E69/compartment_class.json": "e200db3922574fea1fda296621d88f1032c34b49d2d8771f4ecd73d2ffb94f23",
       "config/GR8E69/compartment_cull.json": "76339ab5143d324a2731d507b3fac8662e1726a65a1e1d18b515cefb192e3a5a",
@@ -7082,6 +7081,7 @@
       "config/GR8E69/hud_bullet_stats.json": "509953cfdfb50c2847fa4332851730372758a1665cdc8651d03ff76493e8f85c",
       "config/GR8E69/hud_draw.json": "ac478c8557e3ab06367b832aedc64335afc13a56155b7584eae6c87ef2d8f262",
       "config/GR8E69/hud_draw_compass.json": "e8cfa4241338b8194c9b0b86848a8677c479589b9610e4a09b01f6ef70046181",
+      "config/GR8E69/hud_draw_hit.json": "b5bcd447066966585b5a7695c1ca133d22c2c7d9b89f855b7cff38d8afd42d8b",
       "config/GR8E69/hud_draw_radar.json": "17ef3e1ab9be7237514f324c97003c3dccee7340f52e16630313dcd2d613a732",
       "config/GR8E69/hud_draw_sprite.json": "17164a593eb068fce8921da8b2e04a0739863b2c2036e719a0fadb82adec76b3",
       "config/GR8E69/hud_draw_target.json": "52d5b17bbd50d26419955bc540a207392586a8914fc8d79a2338bd3eb2aee87e",
@@ -7765,7 +7765,7 @@
       "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
       "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
       "config/GR8E69/profile_total_reset.json": "cfeb7e9dbec7b72dd096428c97077c7904b7037279d65ac6ba9eefa256011412",
-      "config/GR8E69/project.json": "a7ef873bad7ed18d66ba9eded0f1b88f72b6be2ac83c9f53c2064d6ff9520564",
+      "config/GR8E69/project.json": "33184441beaa47fbb37120eccc259315a7a4eb517deed5ffa2c05061333bfaa1",
       "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
       "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
       "config/GR8E69/projectile_exclusion_pair.json": "99afd0db09aa6eccc73fda17bb9ac1d24a6fe107780f8cf54fb758360cd20ef0",
@@ -9514,7 +9514,7 @@
       "config/GR8E69/world_volume_tests.json": "406a71b9072ae025d14ae013dc10c33665fee6d4b9cae31e52289ac4df7b4135",
       "tools/audit.py": "42f9dd301ef76d300f0cad2f791ddbcac862418b6532e252fc38c02d1a222245",
       "tools/baseline.py": "9705053a0b99d969062f336b609a5ea4e0e5bc354d5619ecb9be6698530b314c",
-      "tools/code_map.py": "f448522e12dfc535f6ccdd5259a585cde8b71296cd5e1fe94f8b2744395d1cbe",
+      "tools/code_map.py": "1393a36d371ace9e3a3eb109441c73485e5e90db3200e075b3e4792a56a75412",
       "tools/comparisons.py": "63bac9364580db42fd12aa6436f91bf6716fa4048bd3402dca96950fcb84828e",
       "tools/compilers.json": "a7d66ea0a76c35649ab1313e5c6d8257cbee1f2790e230fafbbfb47fd6fa0367",
       "tools/dependencies.py": "10bada4de0857c08b15263b496e49db7a27d3045dc79f2b9f845fbf1a28d7b07",
@@ -9523,7 +9523,7 @@
       "tools/libgcc_gpr.py": "7357a071b239c7af73deabb8b87e4e8218d2911c7d9e3a27560acc8cc5be7153",
       "tools/matching_lab.py": "ecd73eaf7fdd90b572a24147f189fe151a1edcfa05a14b90fb14449c2f495240",
       "tools/native_assembly.py": "6054b67ef1bcf0b62582da7d916b620b508770450fd136c1f5f30effc2198eb5",
-      "tools/progress_report.py": "1d3ac78f4d230f81554d2f6d6afec334ac39436f8b8ee6710fc43c9b3fe5ca50",
+      "tools/progress_report.py": "6e929da8cf6b874c6397ee9cdd26da0b3615d5f912753fba714b5758e8752b9c",
       "tools/project_build.py": "c3233dd3837535da596433f5ca65465b454f62805f7513e2aeb55227be0e8921",
       "tools/reconstruct.py": "ae713fceeb3eef9f113af483ad5e3d5d6f1123fc424d0595099247e3e07a4cf2",
       "tools/runtime_c.py": "82e3c9c4824f0dfb1b879e375a84d0cf4bf8ad4848a4a72a45c0ba3c984812fc",
@@ -9548,32 +9548,7 @@
         "ngcld.exe": "254a33cb6e760e9e5f44d538d398851ec4d381f99e9a51dc2f13c85bd586a7cd"
       }
     },
-    "units": [
-      {
-        "id": "compare_hud_draw_hit",
-        "functions": [
-          {
-            "name": "DrawHitStatus__15CHeadsUpDisplay",
-            "address": "0x80176358",
-            "size": 496,
-            "binding": 1,
-            "compiled_address": "0x80176358",
-            "compiled_size": 496,
-            "target_sha256": "37b7a6264593c412f6829c4f4a4050f32598a2cf8cc7baa2d256aebd030f76ce",
-            "compiled_sha256": "1b29025a056e47ee7f0776d43a91e5bc1e9b6ccda1c2e28c96e3f5556de5bfe9",
-            "differing_bytes": 10,
-            "status": "partial",
-            "objdiff_percent": 98.29032,
-            "fuzzy_match_percent": 98.29032
-          }
-        ],
-        "object_sha256": "91566afdfb03e42b2eed7b651cfb1d969f5e19266c2599b61641b52eedc7066c",
-        "linked_sha256": "2a1cb73cb076d53a8c1503ce67c263535075be3a05848a820f0c65ab9ea0b098",
-        "target_object_sha256": "d2ee232ad93484df8c84c8d066fd964728ed018aed276c0bcf163903b4ed580a",
-        "diff_object_sha256": "f72a60ebee86c06276d222275d96dbac03e31d6b54738bedd0eb4d0d285e7895",
-        "diff_sha256": "252fa893a3daa8749e6ef89ed5eff7e0c1164dda736ecb0d80e36d50b06cbaac"
-      }
-    ]
+    "units": []
   },
   "verification": "local-complete-image-match",
   "target": "MOH3RDVD.ELF",
@@ -9581,16 +9556,16 @@
   "dol_sha1": "6abed07aefb9be8cb2cd3c4e0fa53a1fde8db04d",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 2491480,
+    "matching_code_bytes": 2491976,
     "total_executable_code_bytes": 2492032,
-    "percent": 99.97784940161281,
+    "percent": 99.99775283784479,
     "categories": {
-      "reconstructed_game": 2043744,
+      "reconstructed_game": 2044240,
       "restored_library": 447736
     },
     "unsized_assembly_bytes": 13568,
     "unsized_c_bytes": 244,
-    "matching_functions": 9848
+    "matching_functions": 9849
   },
   "input_sha256": {
     "config/GR8E69/AICallbackStackSwitch.json": "18a48f20613c08ab0dd85bb0251179f36a4aa1270df4b6b44d19d90ece7d9831",
@@ -10454,8 +10429,7 @@
     "config/GR8E69/collision_volume_dtor.json": "8ebaf1c5711afddd21143366432d5a93e3cab4955a64a536079595e7df961ad1",
     "config/GR8E69/collisionvolume.json": "a360590b9e54eb2830ee70b8ccb7bd1ab64783469d91bd35518a796bb4d4ff7f",
     "config/GR8E69/collisionvolume_ctor.json": "1cd7798c387aced98950eda6770d628d8e632260c24bad508e72302c54580be7",
-    "config/GR8E69/comparisons/hud_draw_hit.json": "775e172f309051f25337bc977320d27b957b6996eca8a4a147e06e64e843b4eb",
-    "config/GR8E69/comparisons.json": "3a8161f3f254e713295f4c8c0897baca237fad180a61a417522dc21902edefb4",
+    "config/GR8E69/comparisons.json": "85a374b51e5b9ef97ade2a9ea6ebeb9b8c29f7d1a2c4809656cc6807cbcf2f39",
     "config/GR8E69/compartment_clamp_color.json": "57e8fc5d6c7f26900bc695bde6dc0f6058bbe17ab71d8f31bc140d28e98665a1",
     "config/GR8E69/compartment_class.json": "e200db3922574fea1fda296621d88f1032c34b49d2d8771f4ecd73d2ffb94f23",
     "config/GR8E69/compartment_cull.json": "76339ab5143d324a2731d507b3fac8662e1726a65a1e1d18b515cefb192e3a5a",
@@ -11470,6 +11444,7 @@
     "config/GR8E69/hud_bullet_stats.json": "509953cfdfb50c2847fa4332851730372758a1665cdc8651d03ff76493e8f85c",
     "config/GR8E69/hud_draw.json": "ac478c8557e3ab06367b832aedc64335afc13a56155b7584eae6c87ef2d8f262",
     "config/GR8E69/hud_draw_compass.json": "e8cfa4241338b8194c9b0b86848a8677c479589b9610e4a09b01f6ef70046181",
+    "config/GR8E69/hud_draw_hit.json": "b5bcd447066966585b5a7695c1ca133d22c2c7d9b89f855b7cff38d8afd42d8b",
     "config/GR8E69/hud_draw_radar.json": "17ef3e1ab9be7237514f324c97003c3dccee7340f52e16630313dcd2d613a732",
     "config/GR8E69/hud_draw_sprite.json": "17164a593eb068fce8921da8b2e04a0739863b2c2036e719a0fadb82adec76b3",
     "config/GR8E69/hud_draw_target.json": "52d5b17bbd50d26419955bc540a207392586a8914fc8d79a2338bd3eb2aee87e",
@@ -12153,7 +12128,7 @@
     "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
     "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
     "config/GR8E69/profile_total_reset.json": "cfeb7e9dbec7b72dd096428c97077c7904b7037279d65ac6ba9eefa256011412",
-    "config/GR8E69/project.json": "a7ef873bad7ed18d66ba9eded0f1b88f72b6be2ac83c9f53c2064d6ff9520564",
+    "config/GR8E69/project.json": "33184441beaa47fbb37120eccc259315a7a4eb517deed5ffa2c05061333bfaa1",
     "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
     "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
     "config/GR8E69/projectile_exclusion_pair.json": "99afd0db09aa6eccc73fda17bb9ac1d24a6fe107780f8cf54fb758360cd20ef0",
@@ -19027,7 +19002,7 @@
     "src/ui/hud_bullet_stats.cpp": "657d9ad4d648833f0f08c1f8fe8719617240ae69679b8537651d78fa656e3c3f",
     "src/ui/hud_compass.cpp": "af84287f5cc6481bd0b64ffb7cc17d92aa343a11b02e7bd9bd129b37a79d5f08",
     "src/ui/hud_draw.cpp": "da796dcabb33ce3db5ba67170951c58b91cd6837c9e1df5b86836bcfbdc760e0",
-    "src/ui/hud_draw_hit.cpp": "61380b9e40a136c34531f7c2111a5c2e1be015782f08aa3588ec34a3e1033566",
+    "src/ui/hud_draw_hit.cpp": "c9e48556ac76ddb22d31a403bab676acc683ec30a3ecf17d5531f3c15c03a083",
     "src/ui/hud_draw_radar.cpp": "a06df24c16a0dd75fbc7c95cf0e353ac7b813f749b0ed91e82223f725b869db7",
     "src/ui/hud_draw_sprite.cpp": "15bb893704c1fa5710b765fd29d85b99ab849224b1b2f02798a87e71093a853e",
     "src/ui/hud_draw_target.cpp": "bf7df19bc27100378cba4b61226403f5fcecb4bd803929a9645ea2345670cabb",
@@ -19103,7 +19078,7 @@
     "src/weapons/WeaponUpdate.cpp": "687b9bbfe5fc4ea0a47ab694d948e3f030955f11e29ef29996b162d3ee5215ef",
     "tools/audit.py": "42f9dd301ef76d300f0cad2f791ddbcac862418b6532e252fc38c02d1a222245",
     "tools/baseline.py": "9705053a0b99d969062f336b609a5ea4e0e5bc354d5619ecb9be6698530b314c",
-    "tools/code_map.py": "f448522e12dfc535f6ccdd5259a585cde8b71296cd5e1fe94f8b2744395d1cbe",
+    "tools/code_map.py": "1393a36d371ace9e3a3eb109441c73485e5e90db3200e075b3e4792a56a75412",
     "tools/comparisons.py": "63bac9364580db42fd12aa6436f91bf6716fa4048bd3402dca96950fcb84828e",
     "tools/compilers.json": "a7d66ea0a76c35649ab1313e5c6d8257cbee1f2790e230fafbbfb47fd6fa0367",
     "tools/dependencies.py": "10bada4de0857c08b15263b496e49db7a27d3045dc79f2b9f845fbf1a28d7b07",
@@ -19112,7 +19087,7 @@
     "tools/libgcc_gpr.py": "7357a071b239c7af73deabb8b87e4e8218d2911c7d9e3a27560acc8cc5be7153",
     "tools/matching_lab.py": "ecd73eaf7fdd90b572a24147f189fe151a1edcfa05a14b90fb14449c2f495240",
     "tools/native_assembly.py": "6054b67ef1bcf0b62582da7d916b620b508770450fd136c1f5f30effc2198eb5",
-    "tools/progress_report.py": "1d3ac78f4d230f81554d2f6d6afec334ac39436f8b8ee6710fc43c9b3fe5ca50",
+    "tools/progress_report.py": "6e929da8cf6b874c6397ee9cdd26da0b3615d5f912753fba714b5758e8752b9c",
     "tools/project_build.py": "c3233dd3837535da596433f5ca65465b454f62805f7513e2aeb55227be0e8921",
     "tools/reconstruct.py": "ae713fceeb3eef9f113af483ad5e3d5d6f1123fc424d0595099247e3e07a4cf2",
     "tools/runtime_c.py": "82e3c9c4824f0dfb1b879e375a84d0cf4bf8ad4848a4a72a45c0ba3c984812fc",
@@ -66848,8 +66823,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "e56af1579c3ddcc6c4e13b10e9245e9432128318a0419ef8c8464b36a5b5986b",
-      "linked_sha256": "327a5f4332389c45111bb47d385689dcf6b5e0899be8b5755f00f8a58324fd46"
+      "object_sha256": "1ec262781af2fe53dbf76b2599fa9ede6904ae9fb583c81ecd46e8288922aa56",
+      "linked_sha256": "c8b45c1b0ff4d143857836a775a54a78e9b63c364d2f52db2af34d3f1d620ae7"
     },
     {
       "id": "handler_difficulty",
@@ -73675,8 +73650,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "09f4b8ee9228a731d6d3901840825878f03ee443d57f186d4749969c40e0fc62",
-      "linked_sha256": "2e09c21128fb0ff0d4260059a71236454e446f11ad85919c868d39cb9a9295ea"
+      "object_sha256": "4d81def5ca71e027ece5fdf1bd5189df08c67920b3719a4a33eb22e844484e8b",
+      "linked_sha256": "3eb2699c7cd97deb74deb47a22a6a6dbb250ca42661b9f212399073e11344d0a"
     },
     {
       "id": "stl_80290350",
@@ -73693,8 +73668,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "0352fa0102994e5511752f4850d4748ac04f23c99c2e194d05067826c6a30e0a",
-      "linked_sha256": "368071584b1f1323f4177b6c4e9d0814b20b87b50874bb94cc229e364f69b8b0"
+      "object_sha256": "9b68ca6cbd367c3b2fe391947f52611f6f925b4b18d8cb849faaf90cd70c62cc",
+      "linked_sha256": "5fcf3afc9040aae3aa7c323e8ebaad261333908defd901af928e94f69cb13521"
     },
     {
       "id": "stl_802908b8",
@@ -73711,8 +73686,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "db4705a2a6042c80000d60e14aafee496e89538bf0c9d6e440b486ba29a4b278",
-      "linked_sha256": "ed8e261a571ccd508743b95d210c0abaa4b501b2ab183df8c98796ebba6a6244"
+      "object_sha256": "3da1f9375e21a364943a28633d02de98ef876671dddb76ea90327a25648cfda8",
+      "linked_sha256": "870d2a4ee0cdc30bb71427d5d5c3af28a0e36504863c5b02eed6c605011f10c0"
     },
     {
       "id": "ai_OperationBase",
@@ -89459,8 +89434,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "50cff62a3dec86670528c7c8d3968d3d994e880c6ccc39efc3d7e4b8df023f0e",
-      "linked_sha256": "2513f8fe70ece9cf8da2efb3d41d21edcff75090ee95e8a3cf1c979fa7ac4d21"
+      "object_sha256": "2b325836ce6c58a3d94817706bdc6b67bea908303c27af9dccec92c51e4ac76c",
+      "linked_sha256": "81df3b0cee337d4621e1c8ffbea0ab63321f8d2531c35a0adf1af7cf4696c4f6"
     },
     {
       "id": "cdb_triangle_sphere",
@@ -102075,6 +102050,25 @@
       "discarded_functions": [],
       "object_sha256": "45f943778540defa8c72f37f066e037dfc4005b362b7f26baafdde9c01a221dd",
       "linked_sha256": "c4d1579b872aad6958fd2923bd8a3305a2bf9ddf333c4b31a6fa0b097cb89fd5"
+    },
+    {
+      "id": "hud_draw_hit",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 496,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates",
+        "-ffast-math"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "440162df86ffde0ead02c33fa60fc111ad114c9b0ead003d52e1106ac9a92e16",
+      "linked_sha256": "f27c1bfd991a3862421c15db0bc0ffcf74b10142b050ad7f15dce84a04cd743f"
     }
   ],
   "code_map": {
@@ -102092,24 +102086,6 @@
       }
     ],
     "units": [
-      {
-        "name": "Unmatched files/HeadsUpDisplay.cpp [inferred file group]",
-        "file_record": 254,
-        "file_name": "HeadsUpDisplay.cpp",
-        "ranges": [
-          {
-            "address": "0x80176358",
-            "size": 496,
-            "kind": "function",
-            "name": "DrawHitStatus__15CHeadsUpDisplay",
-            "evidence": "adjacent-compiler-markers"
-          }
-        ],
-        "marker_interval": [
-          "0x80172440",
-          "0x80178294"
-        ]
-      },
       {
         "name": "Embedded constants/.init",
         "ranges": [

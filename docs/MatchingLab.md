@@ -1,10 +1,11 @@
 # Searching existing comparisons
 
-Use [matching_lab.py](../tools/matching_lab.py) to inspect a partial and try
-small source edits locally. Start with a verified checkout, the pinned
-original, and the compiler and tools installed by the normal build.
-Keep the accepted sources, headers and project manifests at their
-snapshotted revisions so the examples describe the linked build.
+Use [matching_lab.py](../tools/matching_lab.py) to inspect a registered
+partial and try small source edits locally. All comparisons have now
+matched and linked. To reproduce the HUD example below, use a separate
+checkout at `4a0bd0b4`, the last revision with that partial. Follow its
+[local setup](../README.md#local-setup) with the pinned original before
+running the lab.
 
 ```sh
 python3 tools/matching_lab.py hud_draw_hit
@@ -16,7 +17,7 @@ The lab selects the ProDG or CodeWarrior compiler from the shared comparison
 profile and checks its executables against the snapshot. Both paths use the
 SN linker.
 
-Choose an entry from the [current comparison list](../config/GR8E69/comparisons.json).
+Choose an entry from the [comparison list](../config/GR8E69/comparisons.json) at the revision under study.
 Unit names accept the optional `compare_` prefix. The address file is a
 JSON array of hex strings such as `["0x80176358"]`. An address selects its
 whole comparison unit. An address owned only by linked context is rejected.
@@ -82,7 +83,7 @@ registered profile is used for verification.
   produces r9 but adds a branch and memory access absent from the target.
   The original compares only the pointer before overwriting the condition.
 
-Two of these comparisons subsequently matched and were linked. The
+All three comparisons subsequently matched and linked. The
 retreat check groups the pointer and a null terminator in a local array.
 The compiler selects r9 for its first element and removes the unused
 second element. Glare uses a GNU C++ local register declaration for the
@@ -95,7 +96,10 @@ For the HUD, moving the zero used to clear the sprite fields into a
 local before the direction loop changes a three-instruction rotation
 into a swap at +0x30 and +0x3c. The number of unequal bytes drops from
 ten to eight, but objdiff similarity falls from 98.29032% to 96.67742%.
-The current comparison retains the shorter reordering.
+The final match instead uses a discarded comparison of the multiplayer
+flag with its Boolean conversion. ProDG moves the address setup before
+the index initialization, then eliminates the comparison and the extra
+load. See the [HUD compiler notes](research/hud-drawing.md#native-measurements).
 
 ## Calibration on the pre-97 checkout
 

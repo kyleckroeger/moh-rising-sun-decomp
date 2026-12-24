@@ -4295,7 +4295,8 @@
     "popup_message_ctor.json",
     "popup_message_reset.json",
     "game_glare_resource.json",
-    "ai_BotRetreatHealth.json"
+    "ai_BotRetreatHealth.json",
+    "hud_draw_hit.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",
