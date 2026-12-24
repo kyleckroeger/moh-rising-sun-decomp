@@ -1,6 +1,6 @@
 # Newlib restoration evidence
 
-The 110 accepted units and fragments restore **57,448 code bytes in 134 functions**. The 62 libc units contribute 17,256 bytes in 76 functions and 42 libm units contribute 22,808 bytes in 42 functions. Six SN library variants and fragments add 17,384 bytes in 16 functions. Every retained function and generated data section matches the original executable. These bytes are `restored_library`, separately from reconstructed game code. Source adaptation and verification used AI assistance; upstream implementation credit remains with the original authors.
+The 114 accepted units and fragments restore **58,136 code bytes in 139 functions**. The 62 libc units contribute 17,256 bytes in 76 functions and 45 libm units contribute 23,376 bytes in 45 functions. Seven SN library variants and fragments add 17,504 bytes in 18 functions. Every retained function and generated data section matches the original executable. These bytes are `restored_library`, separately from reconstructed game code. Source adaptation and verification used AI assistance; upstream implementation credit remains with the original authors.
 
 ## Provenance
 
@@ -55,7 +55,7 @@ table values are unchanged. The 1,780-byte function, 144 bytes of `.sdata` and 2
 
 `python3 tools/reconstruct.py` recompiles the accepted sources, verifies complete linked sections and function boundaries, and replaces each owned interval exactly once in the full analysis image. The resulting 2,860,576-byte DOL must match SHA-1 `6abed07aefb9be8cb2cd3c4e0fa53a1fde8db04d`; every allocated ELF byte, entry point and BSS extent is also checked. Generated data earns no code credit. Mutation tests cover source inclusion, constants, coverage and resolved small-data anchors for both compiler families.
 
-The `add_separators` formatter helper and the single-precision trigonometric wrappers remain comparison-only. The isolated checks below do not boot the game. A matching analysis image is not yet a replacement game disc.
+The [single-precision trigonometric wrappers and allocation diagnostics](research/frontline-library.md#math-and-allocation-wrappers) match. The `add_separators` formatter helper remains comparison-only. The isolated checks below do not boot the game. A matching analysis image is not yet a replacement game disc.
 
 ## SN formatting and math support
 

@@ -2,7 +2,6 @@
  * These entry points trap unexpected calls from external library code. */
 #include <stddef.h>
 
-#if defined(DECOMP_COMPARE)
 // OSPanic halts the target. Neither wrapper services the allocation request.
 extern void OSPanic(const char* file, int line, const char* msg, ...);
 
@@ -12,13 +11,17 @@ extern void OSPanic(const char* file, int line, const char* msg, ...);
     "Calling function address: 0x%X\n" \
     "Please See the ProDG manual\n"
 
+/* Capture the incoming LR before the first call changes it. */
+static inline unsigned int ReadLinkRegister(void) {
+    unsigned int value;
+    __asm__ volatile ("mflr %0" : "=r"(value));
+    return value;
+}
+
 void* malloc(size_t size) {
-    OSPanic(NULL, 0, ALLOCATION_DIAGNOSTIC("malloc"),
-            (unsigned int)__builtin_return_address(0) - 4);
+    OSPanic(NULL, 0, ALLOCATION_DIAGNOSTIC("malloc"), ReadLinkRegister() - 4);
 }
 
 void free(void* ptr) {
-    OSPanic(NULL, 0, ALLOCATION_DIAGNOSTIC("free"),
-            (unsigned int)__builtin_return_address(0) - 4);
+    OSPanic(NULL, 0, ALLOCATION_DIAGNOSTIC("free"), ReadLinkRegister() - 4);
 }
-#endif

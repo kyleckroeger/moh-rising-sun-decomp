@@ -189,8 +189,10 @@ its predecessor. Empty and single-node paths cost zero.
 Two registered comparisons keep the remaining differences visible.
 
 - `LineEndsAtLinkEdge` differs in floating-point registers for the second endpoint.
-- `GetNextNode` moves the intersection tolerance address out of the loop.
-  The comparison of the two-bit link type against 4 is present in the executable.
+- `GetNextNode` reads the Y then X coordinate of each indexed endpoint.
+  Only loop setup at +0x30 through +0x3c differs. The 304-byte comparison
+  has eight differing bytes and 98.26316% similarity. The original also
+  compares the two-bit link type against 4.
 
 `tests/test_area_path_walk.py` checks the original and source-built routines
 with isolated PowerPC calls and stubbed dependencies. Cases include supplied
@@ -240,6 +242,11 @@ or two in multiplayer. Wrapping the list iterator consumes one iteration.
 1.4 and flips the low bit of the integer visibility result. The PowerPC
 tests include results 2 and 3 to distinguish this from logical negation.
 
+`FindMatchingXYEdge` matches 676 code bytes. It computes the XY distances
+from both source endpoints to one candidate endpoint before moving to the
+other. The tests check edge pairs in both orientations. The four-byte
+tolerance and four-byte constant are verified separately.
+
 The comparisons below remain outside the linked build.
 `CalculateOpenRatio`, `GetCapabilities`, `GetDirectionVector`, `GetPeekLocation` and
 `CGraph::GetValue` now [match](research/game-partials.md). Reproduce
@@ -248,7 +255,6 @@ these measurements with `python3 tools/comparisons.py` on GR8E69.
 | Function | Differing bytes | Remaining differences |
 | --- | ---: | --- |
 | `SetJumpLinks` | 37 | Copies of the start and destination vectors |
-| `FindMatchingXYEdge` | 93 | Vertex loads and XY tolerance arithmetic |
 | `WalkToCoverPoint` | 121 | Approach and collision segment temporaries |
 | `ChooseCoverPointByType` | 403 | Direction arithmetic and selector branches |
 

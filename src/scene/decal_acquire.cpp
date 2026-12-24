@@ -1,5 +1,4 @@
-// AI-assisted partial GR8E69 reconstruction. See docs/Rendering.md.
-#ifdef DECOMP_COMPARE
+// AI-assisted GR8E69 reconstruction. See docs/Rendering.md.
 #include "DecalStorage.h"
 
 // This call site uses the variadic convention for the original memset.
@@ -16,8 +15,8 @@ Decal *CDecalManager::AcquireDecal(int crc) {
     if (set != sets.end()) {
         if (decalCount == 256) {
             DecalSet *candidate = sets.begin();
-            DecalSet *largest = candidate;
             DecalSet *end = sets.end();
+            DecalSet *largest = candidate;
             for (; candidate != end; ++candidate) {
                 if (largest->decals.size() < candidate->decals.size()) {
                     largest = candidate;
@@ -36,5 +35,3 @@ Decal *CDecalManager::AcquireDecal(int crc) {
     }
     return decal;
 }
-
-#endif

@@ -1,8 +1,8 @@
-"""Compare the queue and the software portions of two EAGL routines on PPC.
+"""Isolated PowerPC checks for queue cleanup and EAGL device setup.
 
-The game writes Gekko quantization registers and executes a debugger-only
-breakpoint. Record those boundaries in the original and resume immediately
-after them. The comparison bodies do not implement either hardware operation.
+Observe the operands of the quantization writes in both images and skip
+their hardware effects. The original draw-token path also has a debugger
+breakpoint which the comparison currently omits.
 """
 import struct
 import unittest
@@ -30,15 +30,17 @@ class DeviceRun(Run):
         super().__init__(candidate)
 
     def hook(self, u, a, size, data):
-        if self.original:
-            if a in (0x801DB0A4, 0x801DB0B0, 0x801DB0BC, 0x801DB0C8):
-                self.hardware.append(("GQR", self.rr(3)))
+        if 0x801DB09C <= a <= 0x801DB0C8:
+            word = self.rd(a)
+            if word & 0xfc0007ff == 0x7c0003a6:  # mtspr
+                spr = ((word >> 16) & 31) | (((word >> 11) & 31) << 5)
+                self.hardware.append((spr, self.rr((word >> 21) & 31)))
                 u.reg_write(ppc.R.UC_PPC_REG_PC, a + 4)
                 return
-            if a == 0x801DC998:
-                self.hardware.append(("breakpoint", self.rd(a)))
-                u.reg_write(ppc.R.UC_PPC_REG_PC, a + 4)
-                return
+        if self.original and a == 0x801DC998:
+            self.hardware.append(("breakpoint", self.rd(a)))
+            u.reg_write(ppc.R.UC_PPC_REG_PC, a + 4)
+            return
         super().hook(u, a, size, data)
 
 
@@ -118,6 +120,8 @@ class DeviceAndQueue(unittest.TestCase):
         original, native = DeviceRun(), DeviceRun(path)
         expected = action(original, *args)
         self.assertEqual(action(native, *args), expected)
+        if unit == "eagl_device_init":
+            self.assertEqual(native.hardware, original.hardware)
         return expected, original.hardware
 
     def test_queue_destructor_modes(self):
@@ -130,9 +134,8 @@ class DeviceAndQueue(unittest.TestCase):
             self.assertEqual(calls, expected)
 
     def test_device_constructor_table(self):
-        # Exercise the wrapper, the exact initializer and its comparison
-        # context independently, leaving the other original code in place.
-        for unit in ("startup_deviceEntry", "startup_device", "eagl_device_init"):
+        # Exercise the wrapper and the device unit independently.
+        for unit in ("startup_deviceEntry", "eagl_device_init"):
             values, hardware = self.check(unit, startup)
             self.assertEqual(values, (0x801DB208, (3, 3, 1)))
             self.assertEqual(hardware, [])
@@ -140,7 +143,7 @@ class DeviceAndQueue(unittest.TestCase):
     def test_device_pool_and_render_method_order(self):
         for n in (0, 3):
             (result, calls), hardware = self.check("eagl_device_init", device, n)
-            self.assertEqual(hardware, [("GQR", value * 0x10001) for value in range(4, 8)])
+            self.assertEqual(hardware, [(914 + i, (4 + i) * 0x10001) for i in range(4)])
             self.assertEqual(result, 1)
             self.assertEqual(calls[0], ("init", 1, 0))
             self.assertEqual([entry[2] for entry in calls[1:5]],

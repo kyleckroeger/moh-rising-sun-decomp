@@ -1,14 +1,24 @@
 {
-  "id": "compare_projector_attach",
+  "id": "projector_attach",
   "source": "src/camera/projector_attach.cpp",
   "category": "reconstructed_game",
-  "profile_from": "projector_detach.json",
-  "evidence": "docs/SceneNode.md#effect-attachments",
-  "strip_unused": false,
-  "comparison_functions": [
-    "Attach__10CProjectorR10ISceneNodeP7CMatrixUi"
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
   ],
-  "context_units": [],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers"
+  ],
+  "strip_unused": false,
   "sections": [
     {
       "name": ".text",

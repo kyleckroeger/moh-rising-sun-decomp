@@ -1,7 +1,7 @@
 # Frontline SDK and runtime follow-up
 
-The GR8E69 Disc 1 revision 0 audit covered 99 library functions. Of those,
-36 have exact C or C++ reconstructions covering 5,684 executable bytes.
+The GR8E69 Disc 1 revision 0 audit covered 99 library functions. In the original batch,
+36 had exact C or C++ reconstructions covering 5,684 executable bytes.
 The audit also produced three native comparisons covering 340 target bytes.
 Following the cosine lead added two more comparisons covering 348 bytes.
 All are in the restored-library category.
@@ -82,12 +82,9 @@ reproduce the compared code. The original compiler release is uncertain.
   `__ppc_eabi_init.cpp` file record. The grouping of adjacent global
   functions is inferred.
 
-## Maintained comparisons
+## Math and allocation wrappers
 
-| Function | Target bytes | Compiled bytes | objdiff similarity |
-| --- | ---: | ---: | ---: |
-| `malloc` | 60 | 64 | 80.2667% |
-| `free` | 60 | 64 | 80.2667% |
+All five follow-up functions now match, contributing 688 code bytes.
 
 The reference names led to different implementations in Rising Sun.
 The original `sf_cos.c` marker and calls to the argument reducer and
@@ -104,11 +101,14 @@ and `0x80451cbc`, respectively.
 Both allocation wrappers were reconstructed directly from GR8E69's
 `sn_malloc.c` interval. They report an unexpected library call through
 `OSPanic` using the caller's return address minus four. The target reads
-the link register directly. The `newlib_rand` profile implements
-`__builtin_return_address(0)` with a stack reload. The complete 252-byte
-diagnostic pool at `0x802bff64` matches. The panic path halts, so callers
-receive no allocation. These five comparison bodies use
-`DECOMP_COMPARE` and remain outside the exact build.
+the link register directly. With the shared `newlib_rand` profile,
+`__builtin_return_address(0)` uses the caller's stack frame. The
+[reconstructed wrappers](../../src/newlib/stdlib/sn_malloc.c) instead
+read the incoming link register with one volatile `mflr` before the first
+call. ProDG chooses the output register and generates the subtraction,
+argument setup, call and return. The two 60-byte functions match, as does
+their 252-byte diagnostic pool at `0x802bff64`. The real panic path halts.
+The tests stub the panic service and verify the reported call site.
 
 ## Remaining candidates and checks
 

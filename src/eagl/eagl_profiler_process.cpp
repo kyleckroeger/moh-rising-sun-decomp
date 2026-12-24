@@ -1,5 +1,4 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/eagl-frame-setup.md.
-#ifdef DECOMP_COMPARE
 #include "EAGLProfiler.h"
 #include "EAGLFrameCycles.h"
 
@@ -23,4 +22,3 @@ void Profiler::ProcessProfile() {
     for (ProfilerRegion *p = ProfilerRegion::gFirstRegion; p; p = p->next)
         p->elapsed = 0;
 }
-#endif

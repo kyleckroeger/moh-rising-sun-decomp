@@ -627,9 +627,16 @@ drawing the shadow. The common command and context views in
 flashes use a separate eight-entry mapping into three weapons. They rotate
 around local Y and apply an extra scale for weapon CRC `0x2b31aa85`.
 
-`DrawTeamFlag` is a comparison. The two guarded vectors use the original
-soldier unit's local storage. The native function has the original size
-and vertex tables, with differences in register use.
+`DrawTeamFlag` at `0x800bcb04` matches all 1,024 code bytes and 164 bytes
+of constants, including the position and texture coordinate tables. The
+two guarded vectors use the original soldier unit's local storage. The
+renderer reference is taken after texture selection. The cross product
+uses `CVector3::Set` for each component of the right vector.
+
+[Isolated PowerPC tests](../tests/test_respawn_and_drawing.py) check
+suppression outside multiplayer, at level end and for a soldier without
+a flag. Both team textures, the distance-dependent alpha and the four
+vertices in triangle-strip order are checked with stubbed graphics calls.
 
 `CSoldierObject::Init` matches all 3,452 bytes. The inline expression reset
 clears the current and pending times and rates before setting expression 4.

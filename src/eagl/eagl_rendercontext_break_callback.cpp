@@ -1,5 +1,4 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/eagl-frame-setup.md.
-#ifdef DECOMP_COMPARE
 #include "EAGLEndFrame.h"
 
 void EAGLInternal::RenderContextPrivate::BreakPtCallback(unsigned int) {
@@ -10,4 +9,3 @@ void EAGLInternal::RenderContextPrivate::BreakPtCallback(unsigned int) {
         gDrawsDone = 1;
     }
 }
-#endif

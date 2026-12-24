@@ -1,20 +1,23 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/eagl-frame-setup.md.
-#ifdef DECOMP_COMPARE
 #include "EAGLProfileTiming.h"
 #include "StaticInitialization.h"
 
 using namespace EAGL;
 
+static inline void ClearHistory(ProfilerRegion::History *history) {
+    history[1].total = history[0].total = 0.0f;
+    for (int i = 0; i < 32; ++i)
+        history[0].samples[i] = history[1].samples[i] = 0.0f;
+}
+
 static inline void InitRegion(ProfilerRegion &r, const char *name, unsigned int colour) {
     r.name = name;
-    r.history[0].total = r.history[1].total = 0.0f;
-    for (int i = 0; i < 32; ++i)
-        r.history[0].samples[i] = r.history[1].samples[i] = 0.0f;
+    ClearHistory(r.history);
     r.colour.packed = colour;
     r.inactive = 32;
-    r.lastHidden = 0;
     r.elapsed = 0;
     r.peakCycles = 0;
+    r.lastHidden = 0;
     r.peakScaled = 0.0f;
     r.AddRegionToList();
 }
@@ -42,4 +45,3 @@ static void initialize(int start, int priority) {
         Profiler::gProfiler.RemoveRegionFromList();
     }
 }
-#endif

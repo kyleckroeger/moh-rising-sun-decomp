@@ -19,11 +19,10 @@ with mode 2. The low bit of the queue's own mode controls the final
 The file record for `device.cpp` (2608) starts at the `gcc2_compiled.`
 marker at `0x801daea0`. The next file, `device_cmn.cpp` (2612), starts at
 `0x801db234`. This places the device destructor, file initializer, constructor
-and member functions together. The comparison includes the first three
-exact bodies in address order to reproduce the shared 260-byte literal pool
-at `0x802bbeec`. The destructor still owns the pool. The initializer uses
-the device include order, and both its independent code and the wrapper's
-entry at `0x80295b74` verify unchanged.
+and member functions together. The combined unit reproduces 764 bytes of text through
+`Device::Init` and the shared 260-byte literal pool at `0x802bbeec`.
+The local initializer remains at `0x801db004`. Its independent wrapper
+and the entry at `0x80295b74` verify unchanged.
 
 `Device::Init` at `0x801db080` sets the initialized flag at +16, initializes
 the symbol pool, publishes the current device, and saves the render-method
@@ -38,8 +37,26 @@ quantization values into r3 and writes them to GQR2 through GQR5 in order.
 The values are `0x00040004`, `0x00050005`, `0x00060006` and `0x00070007`.
 See the register numbers and quantization types in
 [PPCArch.h](../../include/dolphin-sdk/dolphin/base/PPCArch.h).
-The guarded comparison omits those 48 bytes. It cannot set up fast casts
-on the console. Some address loads also move around the first registration.
+Each triplet loads the store type, inserts the same type in the load field
+and writes the resulting pair to its register. Both scales are zero. The
+types are unsigned byte, unsigned halfword, signed byte and signed halfword.
+
+The [PrimeDecomp SDK reference](https://github.com/PrimeDecomp/prime/blob/693fa74f9a9a7cdbb97f09a09d30853415e40927/extern/sdk/include/dolphin/os/OSFastCast.h#L36)
+independently documents the same twelve instructions in `OSInitFastCast`,
+including the use of r3 as scratch. That header implements the primitive
+only under Metrowerks. The ProDG helper here is independently written from
+the GR8E69 sequence. Its assembly is limited to the repeated hardware
+operation with an explicit r3 clobber. No C++ variable has an assigned
+register. The fields, calls, registration loop and all normal address
+calculations come from C++.
+
+With the same 3.8.1 profile, computing the paired word in C++ and supplying
+an unrestricted operand for `mtspr` gave `lis` and `ori` with 34 differing
+bytes. Letting ProDG select the scratch register in the three-instruction
+primitive left 45 differing bytes. The documented SDK sequence and
+capturing the render-method head before assigning the current device
+reproduce the full 284-byte function. The original header and macro names
+are unknown.
 
 ## Render-context token
 
@@ -51,20 +68,16 @@ the target prints the diagnostic from `0x802bc1fc` and executes the debugger
 word `0x00000001` at `0x801dc998`. The comparison prints the same diagnostic
 and returns without executing the breakpoint.
 
-Both hardware routines stay behind `DECOMP_COMPARE`. The linked image keeps
-their original instructions. Native measurements from `tools/comparisons.py`
-include any size difference in the differing-byte column.
-
-| Routine | Target bytes | Native bytes | Differing bytes | objdiff |
-| --- | ---: | ---: | ---: | ---: |
-| Device::Init | 284 | 236 | 248 | 73.423% |
-| RenderContextExtension::SendDebugToken | 156 | 152 | 23 | 97.436% |
+Only the token path remains behind `DECOMP_COMPARE`. Its original instructions
+remain in the linked image. The 156-byte target and 152-byte comparison
+differ in 23 bytes including the size difference, with 97.436% similarity.
 
 [Isolated PowerPC checks](../../tests/test_device_and_queue.py) cover all
 four queue destruction modes, the constructor-table pointer and verbosity
 settings, zero and three render methods, registration order and callback
 arguments, token wrap, post-sync token changes and countdown expiry. The
-fixture records the original register operands and breakpoint word and
-resumes execution after each hardware operation. It compares the surrounding
+fixture decodes each `mtspr` and compares the destination and value in
+both images. It also records the original breakpoint word and resumes
+execution after each hardware operation. It compares the surrounding
 software with external services stubbed. It cannot verify hardware state
 or debugger behavior.

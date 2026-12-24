@@ -22,12 +22,19 @@ def addresses(data):
 class StartupTables(unittest.TestCase):
     def test_entries_are_scoped_to_their_initializers(self):
         by_file = {}
+        embedded = {}
         for name in json.loads((CONFIG / "project.json").read_text())["units"]:
-            if not name.startswith("startup_"):
-                continue
             unit = json.loads((CONFIG / name).read_text())
-            scope = unit["original_file"], unit["original_file_index"]
-            by_file.setdefault(scope, []).append(unit)
+            if name.startswith("startup_"):
+                scope = unit["original_file"], unit["original_file_index"]
+                by_file.setdefault(scope, []).append(unit)
+            else:
+                # A completed translation unit may own the private initializer
+                # alongside public methods. Only that local symbol forms a pair.
+                for fn in unit["functions"]:
+                    if fn["name"] == INIT:
+                        scope = unit["original_file"], unit["original_file_index"]
+                        embedded.setdefault(scope, []).append(fn)
         self.assertTrue(by_file)
         # A linked .ctors entry can still call a separately measured initializer.
         # Require its standalone comparison in the same original file scope.
@@ -43,13 +50,14 @@ class StartupTables(unittest.TestCase):
         for scope, units in by_file.items():
             with self.subTest(scope=scope):
                 functions = [f for u in units for f in u["functions"]]
+                functions.extend(embedded.get(scope, []))
                 self.assertEqual(len(functions), 2)
                 self.assertTrue(all(f["binding"] == 0 for f in functions))
                 init, = [f for f in functions if f["name"] == INIT]
                 entry, = [u for u in units if any(f["name"].startswith("_GLOBAL_.I.") for f in u["functions"])]
                 table, = [s for s in entry["sections"] if s["name"] == ".ctors"]
                 self.assertEqual(table["size"], 4)
-                if len(units) == 2:
+                if init not in entry["functions"]:
                     self.assertIn(INIT, entry["local_externals"])
                     self.assertEqual(entry["externals"][INIT], init["address"])
 

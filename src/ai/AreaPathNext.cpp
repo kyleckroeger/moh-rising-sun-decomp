@@ -16,8 +16,17 @@ int CAreaPathNode::GetNextNode(CLine2 &line, int previous) const {
             continue;
         CLine2 edge;
         CVector2 a, b;
-        a.Set(g_pAreaVertices[vertexIndices[links[i].vertex0]].x, g_pAreaVertices[vertexIndices[links[i].vertex0]].y);
-        b.Set(g_pAreaVertices[vertexIndices[links[i].vertex1]].x, g_pAreaVertices[vertexIndices[links[i].vertex1]].y);
+        const BPDLinkEdge &link = links[i];
+        int indexA = vertexIndices[link.vertex0];
+        float ya = g_pAreaVertices[indexA].y;
+        float xa = g_pAreaVertices[indexA].x;
+        a.x = xa;
+        a.y = ya;
+        int indexB = vertexIndices[link.vertex1];
+        float yb = g_pAreaVertices[indexB].y;
+        float xb = g_pAreaVertices[indexB].x;
+        b.x = xb;
+        b.y = yb;
         SetEdge(edge, a, b);
         CVector2 hit;
         if (line.Intersect(edge, 0.01f, &hit))

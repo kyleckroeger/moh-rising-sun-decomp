@@ -1,7 +1,19 @@
 {
-  "id": "compare_eagl_print",
+  "id": "eagl_print",
   "source": "src/eagl/eagl_print.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -20,7 +32,6 @@
   ],
   "externals": {
     "_4EAGL.gPrintVerboseness": "0x802d2e14",
-    "memcpy": "0x802665e8",
     "gPrintHandler": "0x802d2e10",
     "_impure_ptr": "0x8045171c",
     "vfprintf": "0x80267760"
@@ -34,11 +45,5 @@
   ],
   "sda_externals": [
     "_impure_ptr"
-  ],
-  "comparison_functions": [
-    "PrintMessage__4EAGLiPCce"
-  ],
-  "context_units": [],
-  "evidence": "docs/research/level-setup.md",
-  "profile_from": "eagl_loading_dynamic_loader_construct.json"
+  ]
 }

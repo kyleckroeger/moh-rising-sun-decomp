@@ -36,14 +36,15 @@ The breakpoint callback either marks draws complete for the retrace callback
 or clears the pending token and finishes immediately. Both callbacks share
 the `ProcessEndFrame` logic. It releases the GP breakpoint, counts down black
 frames, records an unsigned cycle delta and sends the completion message.
-The original reads the low time base with `mftb` and multiplies by twelve.
-The comparison uses `OSGetTick` at `0x8025af94`, whose target body is precisely
-a low time-base read and return. The call changes register saves, timing and
-scheduling. All affected functions stay comparison-only.
+All three entry points reload the black-frame countdown before decrementing
+and again before testing the result. Its volatile qualifier preserves these
+accesses. The previous timestamp and frame delta are volatile as well.
+They are shared across callback paths. The qualifiers preserve the load and
+store sequence, without implying thread synchronization.
 
-The [device and draw-token comparisons](device-and-queue.md) cover the
-surrounding software in two neighboring functions. The original quantization
-register writes and debugger breakpoint remain in the linked image.
+[Device initialization](device-and-queue.md#device-initialization) also
+matches, including the four quantization register writes. The separate
+debug token comparison still omits the debugger breakpoint.
 
 ## Material commands
 
@@ -94,13 +95,20 @@ cycles to the region and resume the parent as appropriate. The per-frame
 operation skips sampling on the first frame, wraps the history index after
 32 samples and always clears the region counters. Startup initializes the
 two named regions and the root scope. Its shutdown path releases the scope
-and removes the regions in reverse order. The local startup entry and its
-constructor pointer are exact. The section operations, destructor, frame
-processing and two-mode initializer remain comparisons. In particular
-`OpenProfileSection` and `CloseProfileSection` are tiny leaf functions in
-the target. Replacing a direct time-base read with the SDK call requires
-a saved link register and stack frame, yielding low similarity even though
-the isolated state tests agree.
+and removes the regions in reverse order. The initializer clears both history totals
+before filling the two sample arrays in parallel. The section operations,
+destructor, frame processor and two-mode initializer now match the original,
+including the two strings and floating zero in the initializer's literal pool.
+
+The callbacks and profiler share [FrameCycles](../../include/game/EAGLFrameCycles.h).
+The target contains eleven inline PowerPC low time-base reads across the eight
+functions. For instance, the leaf operations at `0x801e4fec` and `0x801e5018`
+read into r0 and r9 respectively. The ProDG 3.8.1 compiler did not recognize
+the tested time-base builtins, including `__builtin_ppc_mftb` and
+`__builtin_ppc_get_timebase`. One volatile `mftb` with a compiler-selected
+output register models the hardware read. Unsigned C++ multiplication by
+twelve converts ticks to cycles, with the product and elapsed differences
+wrapping modulo 2³². There is no SDK call or manually chosen register.
 
 ## Animation and file options
 
@@ -149,20 +157,12 @@ produce many byte differences despite similar instruction choices.
 
 | Function | Target | Compiled | Different | objdiff |
 | --- | ---: | ---: | ---: | ---: |
-| BreakPtCallback | 240 | 232 | 123 | 82.983% |
-| ProcessEndFrame | 200 | 192 | 113 | 76.280% |
-| VSyncCallback | 220 | 212 | 110 | 82.073% |
 | TARConstructor | 564 | 560 | 211 | 91.986% |
-| ProcessProfile | 256 | 256 | 32 | 93.594% |
-| Profiler file initializer | 548 | 544 | 406 | 83.577% |
-| OpenProfileSection | 44 | 80 | 76 | 3.182% |
-| CloseProfileSection | 56 | 92 | 87 | 21.429% |
-| Profiler destructor | 176 | 196 | 159 | 77.864% |
 | InitAnimMemoryMapAux | 156 | 148 | 78 | 83.615% |
 | EvalState | 480 | 476 | 226 | 83.792% |
 | File-options initializer | 152 | 152 | 11 | 99.079% |
 
-The remaining differences outside the clock paths concern constructor branch
+The remaining differences concern constructor branch
 sharing and lookup temporaries in TAR, decision-tree shape for map dispatch,
 key-address arithmetic in the evaluator and register allocation on two
 small-data reads during options startup. The original code remains in the
@@ -174,6 +174,8 @@ growth and reuse, material cache hits and misses, all three overlay passes,
 texture fallbacks, startup and teardown, memory-manager overrides, map
 dispatch and forward and backward key scans. The timing fixtures observe
 the low time base immediately after each target read and replay that sample
-at the candidate's SDK boundary. They compare state and call ordering.
+at the corresponding candidate instruction boundary. A deterministic case
+opens at tick 0xffffffff and closes at tick 2 to check a 36-cycle increment
+and verify that closing twice does not double-charge the region.
 These checks use stubbed external services and do not measure real GX
 rendering, cycle accuracy or frame pacing.

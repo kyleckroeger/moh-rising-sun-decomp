@@ -4,7 +4,6 @@
 #include "Projector.h"
 #include "EffectAttachment.h"
 
-#if defined(DECOMP_COMPARE)
 int CProjector::Attach(ISceneNode &parent, CMatrix *relative, unsigned int id) {
     EffectAttachment::Resolve(*this, parent, id);
     offset.GetSlot(0);
@@ -19,4 +18,3 @@ int CProjector::Attach(ISceneNode &parent, CMatrix *relative, unsigned int id) {
     g_scene.Add(*this, &parent);
     return 1;
 }
-#endif

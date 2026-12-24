@@ -1,7 +1,21 @@
 {
-  "id": "compare_scene_SoldierDrawFlag",
+  "id": "scene_SoldierDrawFlag",
   "source": "src/scene/SoldierDrawFlag.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -53,12 +67,6 @@
   "undefined_in_discarded_code": [],
   "original_file": "Soldier_object.cpp",
   "original_file_index": 875,
-  "comparison_functions": [
-    "DrawTeamFlag__14CSoldierObjectR12CDrawContextPPv"
-  ],
-  "context_units": [],
-  "profile_from": "game_sprite_draw.json",
-  "evidence": "docs/SceneObjects.md#soldier-and-mounted-object-drawing",
   "local_externals": [
     "_.tmp_0.9005",
     "drawOffset.9004",
