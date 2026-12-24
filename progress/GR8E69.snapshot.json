@@ -2791,7 +2791,7 @@
       "src/scene/SoldierAttachMesh.cpp": "9cc38f1493c3eb00cbee1c042b1ac5f4a74b03756afb89dff025a292bcd81f78",
       "src/scene/SoldierAttachObject.cpp": "ae0e9561debf8c8fc0c3181c0284862fec811489f660d54cb9ef05060e959c0f",
       "src/scene/SoldierAttachPoint.cpp": "8f9d34e48de87f4be37c25d7e415844b2cced720c335121e2a057d41f4c07956",
-      "src/scene/SoldierBeginUpdate.cpp": "d9c2308703a61e2f77fd5b6927ad7c656c0cdc506060285b4fbab932cb098ef9",
+      "src/scene/SoldierBeginUpdate.cpp": "67fc979dc4e36fe35aae5cc85a63101c0cd300d0d17cd3cb849aa0c6c3f53960",
       "src/scene/SoldierBindHeadMesh.cpp": "c86e1a7b340157eb8746abd07a9f3fb758eb28ff6b1367081653b2029a0ecfcd",
       "src/scene/SoldierBlendWeight.cpp": "d157fe696ad35dd28c562e433683e6fb92a9cda77a1eb304b414d5913a0db45b",
       "src/scene/SoldierBulletEmitter.cpp": "0ba3fa8ab7afa5371e3fdc87acaf67d639c46373ad407754d5c7ed3a7aed05ec",
@@ -6080,7 +6080,6 @@
       "config/GR8E69/comparisons/popup_message_reset.json": "6d44d8cede4ce8ba8b5b765121aae639555be72afafd6eb6e52c2b9375bebfb4",
       "config/GR8E69/comparisons/pum_display_subtitle.json": "d0180726bc1c46c7d029f4665cca6b7bfc33f7c4b1411dbd9921ced066b33bf5",
       "config/GR8E69/comparisons/scene_AnimFactoryCollision.json": "bc1d7cd61fc26d24592a177c6447c834dde93c66144ec6e91e2c7cfe3f22ab8f",
-      "config/GR8E69/comparisons/scene_SoldierBeginUpdate.json": "64af6b16fc682ab0299805f18059fd81afe9753b4f28bc29e00bc63f7143c802",
       "config/GR8E69/comparisons/scene_WorldObjectStream.json": "81176fa2730b4c141fe11c46c3c109cd7d1b898b14f44e1d9731a00b1c3c3166",
       "config/GR8E69/comparisons/script_sound_dispatch.json": "275d6fc978e4bca35e0f643d57a5f6756ae1ebb609a3ab13bb1cd8138cac2759",
       "config/GR8E69/comparisons/sn_add_separators.json": "e24effadf79ec967887fa7d33f310245855290835eacdaadbf997aa334583c9b",
@@ -6088,7 +6087,7 @@
       "config/GR8E69/comparisons/sound_sfir_coeffs.json": "6f146072530fd3cd0c4cbfb3d3678eeeba37d75095350fd59def94cc698e8be9",
       "config/GR8E69/comparisons/startup_mainloop.json": "f303e39082a2aa93bd63fac8c9a7e3538d7ed29e91c983a9671cae96f7d3a511",
       "config/GR8E69/comparisons/trigger_proximity_update.json": "5b7865e9f631827d7f947c4e4316d480d273c5112cfa522c70a819d0c0ba70c6",
-      "config/GR8E69/comparisons.json": "c168344e2cd861cc8e3690b05189022a051e224efbfd15e48b081289fa67c2f1",
+      "config/GR8E69/comparisons.json": "52045c0e6b82fea626a4b4f0633d140830f6125e1f947a6dc4f112f1e4f193cd",
       "config/GR8E69/compartment_clamp_color.json": "57e8fc5d6c7f26900bc695bde6dc0f6058bbe17ab71d8f31bc140d28e98665a1",
       "config/GR8E69/compartment_class.json": "e200db3922574fea1fda296621d88f1032c34b49d2d8771f4ecd73d2ffb94f23",
       "config/GR8E69/compartment_cull.json": "76339ab5143d324a2731d507b3fac8662e1726a65a1e1d18b515cefb192e3a5a",
@@ -7778,7 +7777,7 @@
       "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
       "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
       "config/GR8E69/profile_total_reset.json": "cfeb7e9dbec7b72dd096428c97077c7904b7037279d65ac6ba9eefa256011412",
-      "config/GR8E69/project.json": "faa1185b2b05aab20710d81ef64cb1f47addd50d3d2a2a9122f9b7dac80e677f",
+      "config/GR8E69/project.json": "70fa25f3e0377202574f2b59186eed263d57db54603cadc0418ec11fa524542f",
       "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
       "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
       "config/GR8E69/projectile_exclusion_pair.json": "99afd0db09aa6eccc73fda17bb9ac1d24a6fe107780f8cf54fb758360cd20ef0",
@@ -7986,6 +7985,7 @@
       "config/GR8E69/scene_SoldierAttachMesh.json": "03c2afc2c76de91c5cf09c630132457bc831307ef5035a2d6b7b39c85b54d076",
       "config/GR8E69/scene_SoldierAttachObject.json": "362f522615c968c99ea766b4b731d41da7b1eeb7b5e07a5337a9dadf563fba5f",
       "config/GR8E69/scene_SoldierAttachPoint.json": "0e102a43e4c283a21a078d8e091f915b48d2fae68eba4f7640c50f4a803b0a2a",
+      "config/GR8E69/scene_SoldierBeginUpdate.json": "57401f99190ac11fabe5c3e3d7ee9ef1478c7dc1861eef383cbed0a3f098a0bd",
       "config/GR8E69/scene_SoldierBindHeadMesh.json": "f03c92c470907b5e1649a54c90dd8a9ddc69bd21c8f292f6f5ae5010fbdf0b23",
       "config/GR8E69/scene_SoldierBlendWeight.json": "212569db864b9b31ef20b6905752c14373fa9913d597daebebbc70d0d7334d31",
       "config/GR8E69/scene_SoldierBulletEmitter.json": "63311f9dcebb124e322446c78e7654d73b51ac1bcc943d74f0032e876627eb54",
@@ -10163,30 +10163,6 @@
         "diff_sha256": "6dcf022eca41daa712984dbd9b76ddb9f8ec549e75de76403fcccf11e314d732"
       },
       {
-        "id": "compare_scene_SoldierBeginUpdate",
-        "functions": [
-          {
-            "name": "BeginUpdate__14CSoldierObjectf",
-            "address": "0x800bd864",
-            "size": 1336,
-            "binding": 1,
-            "compiled_address": "0x800bd864",
-            "compiled_size": 1312,
-            "target_sha256": "459b310faedae7a2b0601033cf7dbd31b3707611e17d875f49e1110109f05458",
-            "compiled_sha256": "761318652568dc2c7b0095913c6e7a58ae18315488282b3231832f074b84d31e",
-            "differing_bytes": 739,
-            "status": "partial",
-            "objdiff_percent": 93.446106,
-            "fuzzy_match_percent": 93.446106
-          }
-        ],
-        "object_sha256": "fa955bfb53b0d3404fdbc1464f232d43d911fcbd18851dfe5087a77e2f41a515",
-        "linked_sha256": "9976aec671f5b00aaf98afcc444cff46abfcb5a7ea1b000c9d639a01874f8c09",
-        "target_object_sha256": "ecc0d075886eab73bc6348479020403e7e9402409dd148ccb7d5890b0549a6e5",
-        "diff_object_sha256": "d39d1e51c9bcf7d1025fa41d78238049ded302bbf78207cc577110176900750f",
-        "diff_sha256": "260e7b19591c9ea9c411334ad8421b5621f13577fd7f88b4515b15ffce84e748"
-      },
-      {
         "id": "compare_scene_WorldObjectStream",
         "functions": [
           {
@@ -10314,16 +10290,16 @@
   "dol_sha1": "6abed07aefb9be8cb2cd3c4e0fa53a1fde8db04d",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 2470972,
+    "matching_code_bytes": 2472308,
     "total_executable_code_bytes": 2492032,
-    "percent": 99.15490651805435,
+    "percent": 99.20851738661462,
     "categories": {
-      "reconstructed_game": 2023628,
+      "reconstructed_game": 2024964,
       "restored_library": 447344
     },
     "unsized_assembly_bytes": 13568,
     "unsized_c_bytes": 244,
-    "matching_functions": 9823
+    "matching_functions": 9824
   },
   "input_sha256": {
     "config/GR8E69/AICallbackStackSwitch.json": "18a48f20613c08ab0dd85bb0251179f36a4aa1270df4b6b44d19d90ece7d9831",
@@ -11200,7 +11176,6 @@
     "config/GR8E69/comparisons/popup_message_reset.json": "6d44d8cede4ce8ba8b5b765121aae639555be72afafd6eb6e52c2b9375bebfb4",
     "config/GR8E69/comparisons/pum_display_subtitle.json": "d0180726bc1c46c7d029f4665cca6b7bfc33f7c4b1411dbd9921ced066b33bf5",
     "config/GR8E69/comparisons/scene_AnimFactoryCollision.json": "bc1d7cd61fc26d24592a177c6447c834dde93c66144ec6e91e2c7cfe3f22ab8f",
-    "config/GR8E69/comparisons/scene_SoldierBeginUpdate.json": "64af6b16fc682ab0299805f18059fd81afe9753b4f28bc29e00bc63f7143c802",
     "config/GR8E69/comparisons/scene_WorldObjectStream.json": "81176fa2730b4c141fe11c46c3c109cd7d1b898b14f44e1d9731a00b1c3c3166",
     "config/GR8E69/comparisons/script_sound_dispatch.json": "275d6fc978e4bca35e0f643d57a5f6756ae1ebb609a3ab13bb1cd8138cac2759",
     "config/GR8E69/comparisons/sn_add_separators.json": "e24effadf79ec967887fa7d33f310245855290835eacdaadbf997aa334583c9b",
@@ -11208,7 +11183,7 @@
     "config/GR8E69/comparisons/sound_sfir_coeffs.json": "6f146072530fd3cd0c4cbfb3d3678eeeba37d75095350fd59def94cc698e8be9",
     "config/GR8E69/comparisons/startup_mainloop.json": "f303e39082a2aa93bd63fac8c9a7e3538d7ed29e91c983a9671cae96f7d3a511",
     "config/GR8E69/comparisons/trigger_proximity_update.json": "5b7865e9f631827d7f947c4e4316d480d273c5112cfa522c70a819d0c0ba70c6",
-    "config/GR8E69/comparisons.json": "c168344e2cd861cc8e3690b05189022a051e224efbfd15e48b081289fa67c2f1",
+    "config/GR8E69/comparisons.json": "52045c0e6b82fea626a4b4f0633d140830f6125e1f947a6dc4f112f1e4f193cd",
     "config/GR8E69/compartment_clamp_color.json": "57e8fc5d6c7f26900bc695bde6dc0f6058bbe17ab71d8f31bc140d28e98665a1",
     "config/GR8E69/compartment_class.json": "e200db3922574fea1fda296621d88f1032c34b49d2d8771f4ecd73d2ffb94f23",
     "config/GR8E69/compartment_cull.json": "76339ab5143d324a2731d507b3fac8662e1726a65a1e1d18b515cefb192e3a5a",
@@ -12898,7 +12873,7 @@
     "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
     "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
     "config/GR8E69/profile_total_reset.json": "cfeb7e9dbec7b72dd096428c97077c7904b7037279d65ac6ba9eefa256011412",
-    "config/GR8E69/project.json": "faa1185b2b05aab20710d81ef64cb1f47addd50d3d2a2a9122f9b7dac80e677f",
+    "config/GR8E69/project.json": "70fa25f3e0377202574f2b59186eed263d57db54603cadc0418ec11fa524542f",
     "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
     "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
     "config/GR8E69/projectile_exclusion_pair.json": "99afd0db09aa6eccc73fda17bb9ac1d24a6fe107780f8cf54fb758360cd20ef0",
@@ -13106,6 +13081,7 @@
     "config/GR8E69/scene_SoldierAttachMesh.json": "03c2afc2c76de91c5cf09c630132457bc831307ef5035a2d6b7b39c85b54d076",
     "config/GR8E69/scene_SoldierAttachObject.json": "362f522615c968c99ea766b4b731d41da7b1eeb7b5e07a5337a9dadf563fba5f",
     "config/GR8E69/scene_SoldierAttachPoint.json": "0e102a43e4c283a21a078d8e091f915b48d2fae68eba4f7640c50f4a803b0a2a",
+    "config/GR8E69/scene_SoldierBeginUpdate.json": "57401f99190ac11fabe5c3e3d7ee9ef1478c7dc1861eef383cbed0a3f098a0bd",
     "config/GR8E69/scene_SoldierBindHeadMesh.json": "f03c92c470907b5e1649a54c90dd8a9ddc69bd21c8f292f6f5ae5010fbdf0b23",
     "config/GR8E69/scene_SoldierBlendWeight.json": "212569db864b9b31ef20b6905752c14373fa9913d597daebebbc70d0d7334d31",
     "config/GR8E69/scene_SoldierBulletEmitter.json": "63311f9dcebb124e322446c78e7654d73b51ac1bcc943d74f0032e876627eb54",
@@ -18249,7 +18225,7 @@
     "src/scene/SoldierAttachMesh.cpp": "9cc38f1493c3eb00cbee1c042b1ac5f4a74b03756afb89dff025a292bcd81f78",
     "src/scene/SoldierAttachObject.cpp": "ae0e9561debf8c8fc0c3181c0284862fec811489f660d54cb9ef05060e959c0f",
     "src/scene/SoldierAttachPoint.cpp": "8f9d34e48de87f4be37c25d7e415844b2cced720c335121e2a057d41f4c07956",
-    "src/scene/SoldierBeginUpdate.cpp": "d9c2308703a61e2f77fd5b6927ad7c656c0cdc506060285b4fbab932cb098ef9",
+    "src/scene/SoldierBeginUpdate.cpp": "67fc979dc4e36fe35aae5cc85a63101c0cd300d0d17cd3cb849aa0c6c3f53960",
     "src/scene/SoldierBindHeadMesh.cpp": "c86e1a7b340157eb8746abd07a9f3fb758eb28ff6b1367081653b2029a0ecfcd",
     "src/scene/SoldierBlendWeight.cpp": "d157fe696ad35dd28c562e433683e6fb92a9cda77a1eb304b414d5913a0db45b",
     "src/scene/SoldierBulletEmitter.cpp": "0ba3fa8ab7afa5371e3fdc87acaf67d639c46373ad407754d5c7ed3a7aed05ec",
@@ -67569,8 +67545,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "48aad1d8a587b99313c78a1791591c2e774dcb908072e8d0540f07819dae4340",
-      "linked_sha256": "eab0a1e8b631e3e4c4a183ebb20e64ace1da274fa70977521224b6a4395fd097"
+      "object_sha256": "91aa31c85c819866e846d63530edf043b79e67ded126e9915b93cdb31571ee6b",
+      "linked_sha256": "5500d13b2f6a4efd8b8da3210f4d6739f4185d97b54c18bf88c318cfa81f9c68"
     },
     {
       "id": "handler_difficulty",
@@ -74396,8 +74372,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "d4c135bb7ea02b56d019b7f7a60697069c460006ddf7d0c644f019ebc5450531",
-      "linked_sha256": "8683e3703ad06bc996aea11660c10f7c936b223a5b9df716d8908465f0f52c40"
+      "object_sha256": "2b9f35f901687d2c007eda051c19da80696760fa962fbba653743053a30954ec",
+      "linked_sha256": "46a227dc4e089b880d8728c81646672dd95bee27ffee6f36709f2cfbbe23bbb1"
     },
     {
       "id": "stl_80290350",
@@ -74414,8 +74390,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "3beff30575fb1f9288c68e5005b237b26d1c9cf3615c69e13e83d8531279081e",
-      "linked_sha256": "2ce8cc17debc06367c408d90d5e4d8c7f720f2189ed6428dc344a81f28a551b5"
+      "object_sha256": "6570184ccc29832cb8086f65dcc95929b02fd55556feaa18aab3a38f1ae872da",
+      "linked_sha256": "73e209e3cc640002870711c3310cc7d6c4bc1ffaca202f3ef15a7dfa13182a4d"
     },
     {
       "id": "stl_802908b8",
@@ -74432,8 +74408,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "e7319ac51b1ec47b6a44fccd62a2b3b25ba2805230062a931dbe29c4f9e305c9",
-      "linked_sha256": "3db2c8118fd8a2d324136e37b2b6318dee36d9c9d04888977fc03652178221c4"
+      "object_sha256": "46d42a17588356bbb078038b46cbe139b521a8951341c30d09bfc8ecb5a86e08",
+      "linked_sha256": "bb75935998b27228814a41cb4049dc9c906412ef78feb7ced9eecad739ab722e"
     },
     {
       "id": "ai_OperationBase",
@@ -90162,8 +90138,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "6a804241329f43d651ace4daad75c0d7c61bb6a0acc84c4e274d4e84c6738f4f",
-      "linked_sha256": "9cb2cb9fed5d98f2d5cfdd63884c27475a0d499086d23375de36e0aa9e997f19"
+      "object_sha256": "46aaadd84b80ec238466423c91b9e96ca16d0061c30c148625774e0585b4dfcf",
+      "linked_sha256": "2462eb72ab77c15f483c1802e73f31f9fdc4b945eafeab254e4a04b6e16480bc"
     },
     {
       "id": "cdb_triangle_sphere",
@@ -102468,6 +102444,25 @@
       "discarded_functions": [],
       "object_sha256": "928fe841ff99088f4bc30b77e02e9de24e94cdc5dc5def2b1200740df2070899",
       "linked_sha256": "f3d5f7794dce0037f91c3e1b33130675b522fdfe88d2b81d21c7c940918f638f"
+    },
+    {
+      "id": "scene_SoldierBeginUpdate",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 1336,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates",
+        "-ffast-math"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "c8d02b9e9b5295925228ad223ec084fabb4fe54b8d990134453123fd1af94a7f",
+      "linked_sha256": "dc203435c569a485a486dcb0830fcbcbae1c1c74133932d6388af4fabaeafdc3"
     }
   ],
   "code_map": {
@@ -102573,24 +102568,6 @@
         "marker_interval": [
           "0x8009f320",
           "0x800a19ac"
-        ]
-      },
-      {
-        "name": "Unmatched files/Soldier_object.cpp [inferred file group]",
-        "file_record": 132,
-        "file_name": "Soldier_object.cpp",
-        "ranges": [
-          {
-            "address": "0x800bd864",
-            "size": 1336,
-            "kind": "function",
-            "name": "BeginUpdate__14CSoldierObjectf",
-            "evidence": "adjacent-compiler-markers"
-          }
-        ],
-        "marker_interval": [
-          "0x800bb104",
-          "0x800c31ec"
         ]
       },
       {

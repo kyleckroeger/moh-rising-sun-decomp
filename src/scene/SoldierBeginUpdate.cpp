@@ -1,5 +1,4 @@
-// AI-assisted partial reconstruction from GR8E69. See docs/SceneObjects.md.
-#if defined(DECOMP_COMPARE)
+// AI-assisted reconstruction from GR8E69. See docs/SceneObjects.md.
 #include "SceneObjects.h"
 #include "Camera.h"
 #include "CameraShake.h"
@@ -38,13 +37,14 @@ struct ArmJointTable {
 struct ArmJointData {
     unsigned char unknown_00[12];
     ArmJointTable *joints;
+    ArmJointTable *GetJoints() const { return joints; }
 };
 
 struct ArmSkeleton {
     EALA::Resource::Pointer<ArmJointData> data;
     unsigned char partition[0x30];
     EAGL::Transform *matrices;
-    ArmJointTable *GetTable() const { return data.IsValid() ? data->joints : 0; }
+    ArmJointTable *GetTable() const { return data.IsValid() ? data->GetJoints() : 0; }
 };
 
 struct JointRow {
@@ -60,6 +60,8 @@ class SoldierChoreographerClient {
     virtual void MoveTo(const COORD3 &, float);
     virtual EALA::Character::Skeleton *GetSkeleton();
 };
+
+static inline unsigned char IsAnimationDone(int state) { return state == 1; }
 
 void CSoldierObject::BeginUpdate(float dt) {
     CAnimObject *anim = (CAnimObject *)this;
@@ -86,7 +88,7 @@ void CSoldierObject::BeginUpdate(float dt) {
         hitTimer = 0.0f;
         hitCount = 0;
     }
-    if (anim->stateDone != 1 || (lipsynchEnabled && lipsyncBlendWeight == 0.0f)) {
+    if (!IsAnimationDone(anim->stateDone) || (lipsynchEnabled && lipsyncBlendWeight == 0.0f)) {
         lipsynchEnabled = 0;
         ((EALA::Character::Choreographer *)anim->choreographer)->Disable((EALA::Character::Skeleton::Partition *)m_partitionLipsynch);
     } else if (!lipsynchEnabled && lipsyncBlendWeight != 0.0f) {
@@ -107,15 +109,14 @@ void CSoldierObject::BeginUpdate(float dt) {
         static int rArmJoint = -1, lArmJoint = -1;
         static int modJoints[32];
         static int numJoints = -1;
-        ArmSkeleton *current = (ArmSkeleton *)anim->skeleton;
         if (numJoints < 0) {
             SoldierChoreographerClient *client = (SoldierChoreographerClient *)((char *)this + 0x38);
             EALA::Character::Skeleton *skeleton = client->GetSkeleton();
             rArmJoint = skeleton->FindJoint("JO_shoulder_R");
             lArmJoint = skeleton->FindJoint("JO_shoulder_L");
             ArmJointTable *table = ((ArmSkeleton *)skeleton)->GetTable();
-            int count = table->count;
             ArmJointTable::Joint *joints = table->entries;
+            int count = table->count;
             for (int i = 0; i < count; ++i) {
                 int parent = i;
                 while (parent >= 0 && parent != rArmJoint && parent != lArmJoint)
@@ -124,8 +125,9 @@ void CSoldierObject::BeginUpdate(float dt) {
                     modJoints[++numJoints] = i;
             }
         }
-        // The original stores the last occupied index and stops before that index.
+        ArmSkeleton *current = (ArmSkeleton *)anim->skeleton;
         JointMatrix *matrices = (JointMatrix *)current->matrices;
+        // The original stores the last occupied index and stops before that index.
         for (int j = 0; j < numJoints; ++j) {
             RowP(matrices[modJoints[j]], 1)[0] *= 2.5f;
             RowP(matrices[modJoints[j]], 1)[1] *= 2.5f;
@@ -136,4 +138,3 @@ void CSoldierObject::BeginUpdate(float dt) {
         }
     }
 }
-#endif

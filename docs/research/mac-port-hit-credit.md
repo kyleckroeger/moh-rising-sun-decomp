@@ -64,7 +64,7 @@ placed pickups for a [live replay](#live-replay).
   second. Each schedule has 30 updates. The first seven are
   `2 2 2 3 2 2 2` or `2 2 2 2 3 2 2`, followed by 23 updates of two ticks. The first leaves about −7.45 × 10⁻⁹
   seconds at tick 15 and clears the group on the next update. The second lands at zero,
-  where the [update](../../src/scene/SoldierBeginUpdate.cpp#L75-L80) leaves the previous
+  where the [update](../../src/scene/SoldierBeginUpdate.cpp#L85-L90) leaves the previous
   count intact. The second shell loses credit even at 601 ticks. Three pellets per shell
   gave the same result. Steady 30 and 60 Hz updates cleared the group before the next
   shell at tick 62. Ordinary bullets still count at exact zero.

@@ -165,12 +165,12 @@ differs.
 
 [Soldier hit handling](../../src/scene/SoldierBulletHit.cpp#L75-L84)
 starts a 0.25 timer and increments a grouped hit count. The
-[update](../../src/scene/SoldierBeginUpdate.cpp#L75-L80) clears the count
+[update](../../src/scene/SoldierBeginUpdate.cpp#L85-L90) clears the count
 when it encounters a negative timer. Landing exactly on zero leaves the
 count intact. A later shot can then increment it to 2, failing the
 [credit check](../../src/scene/SoldierBulletHit.cpp#L135-L140).
 The test overlays only the hit handler. The update runs from the original
-executable. The update's source remains a [partial reconstruction](../../config/GR8E69/comparisons/scene_SoldierBeginUpdate.json).
+executable. Its [linked reconstruction](../../config/GR8E69/scene_SoldierBeginUpdate.json) matches all 1,336 code bytes.
 Both the event receiver and statistics writer are observation stubs. The
 test reaches neither actual health changes nor final medal scoring.
 

@@ -388,31 +388,34 @@ class SceneImpacts(unittest.TestCase):
 
         self.check('scene_StaticFactoryInit', execute)
 
+    @staticmethod
+    def setup_soldier_update(r):
+        r.wr(OBJ, VT)
+        r.wr(OBJ + 5544, OTHER)
+        r.wr(OTHER + 1836, SRC)
+        r.wr(OBJ + 732, 1)
+        r.wr(addr('g_bHulkArms'), 0)
+        r.at('SetAttached__11CAnimObjectb', lambda: r.tracecall('detach', r.rr(4)))
+        r.slot(VT, 632, lambda: r.tracecall('move', r.rf(r.rr(4))))
+        r.slot(SRC, 40, lambda: r.tracecall('pre'))
+        r.at('BeginUpdate__11CAnimObjectf', lambda: None)
+        r.at('Update__16CCharacterShadowf', lambda: None)
+        r.at('Update__18CObjectFadeManagerf', lambda: None)
+        r.at('AreFading__18CObjectFadeManager', lambda: 1)
+        ch = '__Q34EALA9Character13Choreographer'
+        partition = 'PQ44EALA9Character8Skeleton9Partition'
+        r.at('SetState' + ch + 'PCcPQ24EALA4TaskfPCQ44EALA9Character8Skeleton9Partition',
+             lambda: r.tracecall('state', r.text(r.rr(4))))
+        r.at('Enable' + ch + partition, lambda: r.tracecall('enable'))
+        r.at('Disable' + ch + partition, lambda: r.tracecall('disable'))
+
     def test_soldier_teleport_fade_and_lipsynch(self):
         def execute(r):
-            r.wr(OBJ, VT)
-            r.wr(OBJ + 5544, OTHER)
-            r.wr(OTHER + 1836, SRC)
+            self.setup_soldier_update(r)
             r.wr(OTHER + 544, 1)
             r.wf(OTHER + 528, 6, 7, 8)
             r.wf(OBJ + 416, 4, 5, 6)
             r.wf(OBJ + 4344, 0.5)
-            r.wr(OBJ + 732, 1)
-            r.wf(OBJ + 5600, 0.5)
-            r.wr(addr('g_bHulkArms'), 0)
-            r.at('SetAttached__11CAnimObjectb', lambda: r.tracecall('detach', r.rr(4)))
-            r.slot(VT, 632, lambda: r.tracecall('move', r.rf(r.rr(4))))
-            r.slot(SRC, 40, lambda: r.tracecall('pre'))
-            r.at('BeginUpdate__11CAnimObjectf', lambda: None)
-            r.at('Update__16CCharacterShadowf', lambda: None)
-            r.at('Update__18CObjectFadeManagerf', lambda: None)
-            r.at('AreFading__18CObjectFadeManager', lambda: 1)
-            ch = '__Q34EALA9Character13Choreographer'
-            partition = 'PQ44EALA9Character8Skeleton9Partition'
-            r.at('SetState' + ch + 'PCcPQ24EALA4TaskfPCQ44EALA9Character8Skeleton9Partition',
-                 lambda: r.tracecall('state', r.text(r.rr(4))))
-            r.at('Enable' + ch + partition, lambda: r.tracecall('enable'))
-            r.at('Disable' + ch + partition, lambda: r.tracecall('disable'))
             for weight in [0.5, 0]:
                 r.wf(OBJ + 5600, weight)
                 r.fw(1, 3)
@@ -423,6 +426,64 @@ class SceneImpacts(unittest.TestCase):
             self.assertEqual(r.trace, [('detach', 0), ('move', (6, 7, 8)), ('pre',), ('state', 'lipsynch:normal'),
                                        ('enable',), ('pre',), ('disable',)])
             return r.trace
+
+        self.check('scene_SoldierBeginUpdate', execute)
+
+    def test_soldier_lipsynch_state_transitions(self):
+        def execute(r):
+            self.setup_soldier_update(r)
+            # Only the full word 1 enables lip sync. Other nonzero states disable it.
+            r.wf(OBJ + 5600, 0.5)
+            for state, enabled in [(0x101, 0), (1, 1), (1, 1), (2, 0)]:
+                r.wr(OBJ + 732, state)
+                r.fw(1, 3)
+                r.call('BeginUpdate__14CSoldierObjectf', OBJ)
+                self.assertEqual(r.rd(OBJ + 0x15e4), enabled)
+            self.assertEqual(r.trace, [('pre',), ('disable',), ('pre',), ('state', 'lipsynch:normal'),
+                                       ('enable',), ('pre',), ('pre',), ('disable',)])
+            return r.trace
+
+        self.check('scene_SoldierBeginUpdate', execute)
+
+    def test_soldier_shoulder_descendants_and_cached_indices(self):
+        def execute(r):
+            self.setup_soldier_update(r)
+            r.wr(addr('g_bHulkArms'), 1)
+            r.wr(OBJ + 0x38, VT + 0x400)
+            r.wr(OBJ + 0x88 + 0x34, DST)
+            # Look up joints on the client skeleton and scale matrices on the current one.
+            r.wr(PLAYER, DATA)
+            r.wr(DATA + 12, INFO)
+            parents = (-1, 0, 1, 2, 0, 0, 5, 6)
+            r.wr(INFO + 8, len(parents))
+            for i, parent in enumerate(parents):
+                r.wr(INFO + 16 + i * 112 + 12, parent)
+                r.wf(DST + i * 64, *range(1, 17))
+
+            def skeleton():
+                self.assertEqual(r.rr(3), OBJ + 0x38)
+                r.tracecall('skeleton')
+                return PLAYER
+
+            def find_joint():
+                self.assertEqual(r.rr(3), PLAYER)
+                name = r.text(r.rr(4))
+                r.tracecall('find', name)
+                return {'JO_shoulder_R': 1, 'JO_shoulder_L': 5}[name]
+
+            r.slot(VT + 0x400, 16, skeleton)
+            r.at('FindJoint__CQ34EALA9Character8SkeletonPCc', find_joint)
+            for frame in (1, 2):
+                r.fw(1, 3)
+                r.call('BeginUpdate__14CSoldierObjectf', OBJ)
+                # The counter holds the last occupied index, so joint 7 stays untouched.
+                for i in range(len(parents)):
+                    factor = 2.5 ** frame if i in (1, 2, 3, 5, 6) else 1
+                    expected = tuple(n * factor if n in (5, 6, 7, 9, 10, 11) else n for n in range(1, 17))
+                    self.assertEqual(r.rf(DST + i * 64, 16), expected, (frame, i))
+            self.assertEqual(r.trace, [('pre',), ('skeleton',), ('find', 'JO_shoulder_R'),
+                                       ('find', 'JO_shoulder_L'), ('pre',)])
+            return memory(r, DST, 64 * len(parents)), r.trace
 
         self.check('scene_SoldierBeginUpdate', execute)
 

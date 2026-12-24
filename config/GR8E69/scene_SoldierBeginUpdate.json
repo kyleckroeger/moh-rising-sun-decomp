@@ -1,7 +1,20 @@
 {
-  "id": "compare_scene_SoldierBeginUpdate",
+  "id": "scene_SoldierBeginUpdate",
   "source": "src/scene/SoldierBeginUpdate.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-ffast-math"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -55,11 +68,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "Soldier_object.cpp",
-  "original_file_index": 875,
-  "comparison_functions": [
-    "BeginUpdate__14CSoldierObjectf"
-  ],
-  "context_units": [],
-  "profile_from": "scene_SoldierShouldDrawFlag.json",
-  "evidence": "docs/SceneObjects.md#scene-motion-and-impact-response"
+  "original_file_index": 875
 }

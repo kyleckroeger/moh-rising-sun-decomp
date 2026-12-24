@@ -4276,7 +4276,8 @@
     "compartment_draw_shadows.json",
     "shrink_area_mesh.json",
     "pausemenu_movie_waits.json",
-    "ai_LaggedUpdate.json"
+    "ai_LaggedUpdate.json",
+    "scene_SoldierBeginUpdate.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",
