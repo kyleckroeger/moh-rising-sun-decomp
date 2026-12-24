@@ -9,7 +9,7 @@ bool DrawGouraud::Init() {
     colours = (Colour*)AllocateDrawBuffer(192 * sizeof(Colour), colourLabel);
     state.SetPrimitiveType(primitive);
     array.SetGeoPrim(&geo);
-    array.SetPrimitiveType(primitive);
+    SetArrayPrimitive(array, primitive);
     array.SetParamName(fields.parameters);
     array.SetVar(fields.positions, positions, sizeof(COORD3), -1);
     array.SetVar(fields.colours, colours, sizeof(Colour), -1);

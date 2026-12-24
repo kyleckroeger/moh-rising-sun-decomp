@@ -4270,7 +4270,9 @@
     "cpu_detect.json",
     "fengine_render_object.json",
     "screen_safe.json",
-    "eagl_anim_raw_state_eval.json"
+    "eagl_anim_raw_state_eval.json",
+    "sndvd_dispatch.json",
+    "eagl_draw_primitive.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

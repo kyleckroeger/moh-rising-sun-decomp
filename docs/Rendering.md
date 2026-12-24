@@ -496,13 +496,18 @@ original bytes, with the Gouraud unit owning the linked copy. The coordinate
 labels differ by a space. The allocation label for the variable table belongs
 to the geometry binding unit. The texture name belongs to the texture setter.
 
-The [primitive switch](../include/game/EAGLDrawPrimitive.h) uses a local count
-of shared vertices initialized to zero. This places the zero before the switch
-in all four inline copies in `Init` and `Begin`. The 0xa0 case takes the
-default path. The setter rejects 0xb0 even though the vertex paths handle it.
-The standalone setter remains a comparison. ProDG loads a separate zero
-instead of reusing the register holding the false result. This changes 57 of
-160 bytes (94.375% objdiff) and leaves the original standalone code in the image.
+The [primitive switch](../include/game/EAGLDrawPrimitive.h) now matches
+in the 160-byte standalone `DrawArray::SetPrimitiveType` at `0x801e7f98`
+and in all four `Init` and `Begin` callers. The public method returns a
+success flag. Its initial false value and the zero overlap share a
+register. The four callers ignore the result and initialize the overlap
+separately. Both forms share the same switch and batch-limit calculation.
+The helper boundaries are inferred.
+
+Triangle strips keep two vertices. The explicit 0xa0 case takes the
+default path. The setter also rejects 0xb0 even though the vertex paths
+handle it. Rejection writes -1 to the overlap field and preserves the
+previous primitive and limits.
 
 [Isolated PowerPC tests](../tests/test_single_draw.py) compare the switch
 with the original across nine primitive values. They also check parameter

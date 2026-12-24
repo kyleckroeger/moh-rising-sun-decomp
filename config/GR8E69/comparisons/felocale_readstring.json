@@ -1,16 +1,22 @@
 {
   "id": "compare_felocale_readstring",
-  "source": "src/frontend/felocale_readstring.cpp",
+  "source": "src/frontend/felocalizer_widetoescape.cpp",
   "category": "reconstructed_game",
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
-      "address": "0x8004b8ac",
-      "size": 288
+      "address": "0x8004b818",
+      "size": 436
     }
   ],
   "functions": [
+    {
+      "name": "WideToEscapeString__11FELocalizerPcPCs",
+      "address": "0x8004b818",
+      "size": 148,
+      "binding": 1
+    },
     {
       "name": "ReadString__11FELocalizerPsPcRUlUl",
       "address": "0x8004b8ac",
@@ -18,15 +24,22 @@
       "binding": 1
     }
   ],
-  "externals": {},
+  "externals": {
+    "ItoA__FPcUl": "0x8004a9b4"
+  },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "FELocalizer.cpp",
   "original_file_index": 295,
   "evidence": "docs/research/feng-packages.md",
-  "profile_from": "fecode_setcellcolor.json",
+  "profile_from": "felocalizer_widetoescape.json",
   "comparison_functions": [
     "ReadString__11FELocalizerPsPcRUlUl"
   ],
-  "context_units": []
+  "context_units": [
+    "felocalizer_widetoescape"
+  ],
+  "local_externals": [
+    "ItoA__FPcUl"
+  ]
 }

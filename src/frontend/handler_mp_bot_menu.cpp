@@ -320,6 +320,7 @@ int HandlerMPBots::HandleEvent(unsigned int event, FEObject *, unsigned long) {
 
 #ifdef DECOMP_COMPARE
 void HandlerMPBots::SetOptionsProperties() {
+    int pad = 0;
     int mask = g_Shell.mpPlayerCount;
     int human = 0;
     Options()->bots = 0;
@@ -334,12 +335,13 @@ void HandlerMPBots::SetOptionsProperties() {
             } else {
                 Slots()[index].skin = -1;
                 if (!PlayerBoxes[x][y].bot) {
-                    for (int pad = 0; pad < 4; ++pad) {
+                    for (pad = 0; pad < 4; ++pad) {
                         int bit = 1 << pad;
                         if (mask & bit) {
                             sprintf(temp, PlayerName.text, pad + 1);
+                            FELocalizer *const &localizer = g_Shell.localizer;
                             int lang = GetCurrentLanguage();
-                            FEWideString *text = g_Shell.localizer->GetString(temp, lang);
+                            FEWideString *text = localizer->GetString(temp, lang);
                             sprintf(temp, "PlayerText%d", index);
                             FEStringObject *object = (FEStringObject *)package->FindObjectByName(temp);
                             char *name = text->Convert(temp);

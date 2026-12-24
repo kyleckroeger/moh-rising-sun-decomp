@@ -1,5 +1,4 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/sn-io.md.
-#if defined(DECOMP_COMPARE)
 #include "SNDebugBreak.h"
 
 typedef unsigned int u32;
@@ -28,6 +27,7 @@ extern int g_hDVD;
 extern int g_nBaseOffset;
 
 static void DSIHandler(u8 exception, struct OSContext *context, u32 status, u32 address) {
+    u32 *nextInstruction;
     u32 instruction = *context->srr0;
     u32 effective = instruction & 0xffff;
     u32 regs[10];
@@ -58,7 +58,9 @@ static void DSIHandler(u8 exception, struct OSContext *context, u32 status, u32 
             }
             if (g_nDvdError)
                 ForceDvdDeIrq();
-            break;
+            /* The read path rejoins the saved-context restore after calculating its resume address. */
+            nextInstruction = context->srr0 + 1;
+            goto restore;
         case 0xe000:
             *(volatile u32 *)0xcc006020 = g_nDvdError;
             g_nDvdError &= 0xff000000;
@@ -87,7 +89,8 @@ passthrough:
         *(volatile u32 *)effective = context->gpr[(instruction >> 21) & 31];
         EnaDvdBP();
     }
-    ++context->srr0;
+    nextInstruction = context->srr0 + 1;
+restore:
+    context->srr0 = nextInstruction;
     OSLoadContext(context);
 }
-#endif

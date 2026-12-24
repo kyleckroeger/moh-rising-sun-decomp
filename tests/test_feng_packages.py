@@ -531,6 +531,12 @@ class FEngPackages(unittest.TestCase):
     def test_read_string(self):
         self.cases("felocale_readstring", [(s, o) for s in [b"", b"abc", b"abc\r\n\rnext", b"\n", b"a\x80\xff", b"\\65\\b", b"\\a12b3\\!", b"\\\\65\\", b"\\65537\\", b"\\unfinished"] for o in [0, len(s)//2, len(s)]], read_string)
 
+    def test_read_string_all_byte_values(self):
+        # Check both literal sign extension and the unsigned decimal digit test.
+        cases = ((start + bytes([byte]) + end, 0) for byte in range(256)
+                 for start, end in ((b"AB", b"C\nD"), (b"\\1", b"3\\C\r\nD")))
+        self.cases("felocale_readstring", cases, read_string)
+
     def test_copy_string(self):
         self.cases("felocale_copy_string", itertools.product([False, True], [None, "", "menu"]), copy_string)
 

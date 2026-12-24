@@ -4,7 +4,7 @@ import struct
 import unittest
 
 import test_explosion_grenade as ppc
-from test_shortlist_partials import ROOT, Run
+from test_shortlist_partials import Run
 from test_dolphin_frames import addr, UNITS
 
 BUFFER = 0x10080000
@@ -15,9 +15,8 @@ DI = 0xCC006000
 class HardwareRun(Run):
     def hook(self, u, pc, size, data):
         word = self.rd(pc)
-        # Model a debugger resuming the unknown-command path. The comparison
-        # can place the breakpoint at a different offset within DSIHandler.
-        if 0x801B0A48 <= pc < 0x801B0CBC and word == 1:
+        # Model a debugger resuming at the verified unknown-command breakpoint.
+        if pc == 0x801B0C64 and word == 1:
             self.tracecall("breakpoint", word)
             u.reg_write(ppc.R.UC_PPC_REG_PC, pc + 4)
             return
@@ -51,10 +50,9 @@ class SDKLowLevel(unittest.TestCase):
         ppc.symbols = {s["name"]: s for s in ppc.original.symbols() if s["section"]}
 
     def runs(self, unit):
-        folder = ROOT / "build/comparisons" if unit.startswith("compare_") else UNITS
-        if not (folder / unit / "compiled.elf").is_file():
+        if not (UNITS / unit / "compiled.elf").is_file():
             self.skipTest(f"Build {unit} first")
-        for image in (None, folder / unit):
+        for image in (None, UNITS / unit):
             with self.subTest(unit=unit, native=image is not None):
                 r = HardwareRun(image)
                 r.rw(13, addr("_SDA_BASE_"))
@@ -91,7 +89,7 @@ class SDKLowLevel(unittest.TestCase):
                 self.assertEqual(r.fr(31), -3.125)
 
     def test_dvd_register_dispatch(self):
-        for r in self.runs("compare_sndvd_dispatch"):
+        for r in self.runs("sndvd_dispatch"):
             r.u.mem_map(DI, 0x1000)
             r.at("ForceDvdTcIrq", lambda: r.tracecall("complete", r.rr(3)))
             r.at("ForceDvdDeIrq", lambda: r.tracecall("error"))
