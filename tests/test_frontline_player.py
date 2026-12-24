@@ -388,7 +388,7 @@ cases = {
             (1, 0, 0, 1, 0.3, 0.2, 0x80000, 0, 0),
         ],
     ),
-    "player_start_crouched": (capsule, [(1, 1.1, 0, 0.39, 0)]),
+    "player_begin_update": (capsule, [(1, 1.1, 0, 0.39, 0)]),
     "player_update_height": (
         capsule,
         [
@@ -460,7 +460,7 @@ class PlayerComparisons(unittest.TestCase):
         self.check("player_play_sounds")
 
     def test_start_crouched(self):
-        self.check("player_start_crouched")
+        self.check("player_begin_update")
 
     def test_update_height(self):
         self.check("player_update_height")

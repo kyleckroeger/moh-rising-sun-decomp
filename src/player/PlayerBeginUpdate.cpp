@@ -1,6 +1,5 @@
 // AI-assisted adaptation of kyleckroeger/moh-frontline-decomp (CC0).
 // GR8E69-specific evidence and limitations are in docs/research/player-begin-update.md.
-#ifdef DECOMP_COMPARE
 
 #include "CameraShake.h"
 #include "PlayerMatrixInit.h"
@@ -33,10 +32,53 @@ extern float PHYS_STRAFESPEED, PHYS_RUNSPEED, PHYS_JUMPSPEED, MP_SPEED_SCALE;
 extern float SPIN_THRESHOLD, SPIN_PUSH, ACCUM_PUSH, MIN_ANG_VEL_Z, MAX_ANG_VEL_Z;
 extern float STAND_TO_WALK_TRANSITION, WALK_TO_RUN_TRANSITION;
 
-// The preceding player functions supply the original alignment of the literal pool.
-// They remain separate exact units and do not contribute to this comparison.
-#include "../../src/player/PlayerMountedGun.cpp"
-#include "../../src/player/PlayerStartCrouched.cpp"
+// These two methods precede BeginUpdate in player.cpp and share its literal pool.
+// AI-assisted reconstruction from GR8E69; see docs/PlayerObject.md.
+#define E(i, j) (a.row[i].x * b.row[0].j + a.row[i].y * b.row[1].j + a.row[i].z * b.row[2].j + a.row[i].w * b.row[3].j)
+static inline void Concat(CMatrix &r, const CMatrix &a, const CMatrix &b) {
+    r.row[0].x = E(0, x); r.row[0].y = E(0, y); r.row[0].z = E(0, z); r.row[0].w = E(0, w);
+    r.row[1].x = E(1, x); r.row[1].y = E(1, y); r.row[1].z = E(1, z); r.row[1].w = E(1, w);
+    r.row[2].x = E(2, x); r.row[2].y = E(2, y); r.row[2].z = E(2, z); r.row[2].w = E(2, w);
+    r.row[3].x = E(3, x); r.row[3].y = E(3, y); r.row[3].z = E(3, z); r.row[3].w = E(3, w);
+}
+#undef E
+static inline void SetVector(CVector3 &to, const CVector3 &from) { to = from; }
+static inline void CopyMatrix(CMatrix &to, const CMatrix &from) { to = from; }
+static inline void PreMultiply(CMatrix &m, const CMatrix &o) {
+    CMatrix::s_TempMat = m;
+    m.Multiply(o, CMatrix::s_TempMat);
+}
+void CPlayerObject::SetPlayersMountedMGPositions(CMatrix *matrix) {
+    localToWorld = *matrix;
+    PreMultiply(localToWorld, mountedPlayerOffset);
+    CMatrix world;
+    CMatrix *w = &world;
+    if (!CMatrix::s_ClassInit) CMatrix::InitClass();
+    const CMatrix *offset = &mountedOffset;
+    Concat(*w, cameraMatrix, localToWorld);
+    ((CCamera *)&clip)->CCamera::SetTMLocalToWorld(*w);
+    ((CCamera *)&clip)->CCamera::AttemptUpdate(1.0f);
+    CMatrix gun;
+    CopyMatrix(gun, *matrix);
+    if (flags.bit18) {
+        if (flags.bit17) offset = &mountedOffsetAlt;
+    }
+    PreMultiply(gun, *offset);
+    SetVector(mountedWeapon->direction, gun.GetFront());
+    SetVector(mountedWeapon->position, gun.GetPos());
+}
+
+// Adapted from kyleckroeger/moh-frontline-decomp (CC0). See docs/research/frontline-player.md.
+
+static inline void Assign(CVolCapsule &capsule, const CLine3 &line) { capsule.line = line; }
+
+void CPlayerObject::StartPlayerCrouched() {
+    pathBits.crouched = 1;
+    pathBits.crouching = 0;
+    field_270 = 0.0f;
+    Assign(*(CVolCapsule *)localVolume, CLine3(CVector3(0.0f, 0.0f, 0.0f), CVector3(0.0f, 0.0f, field_270)));
+    ((CVolCapsule *)worldVolume)->CVolCapsule::TransformedCopy(*(IVolume *)localVolume, localToWorld);
+}
 
 // Scoped view of the map used by PlayerLightVolumes.cpp. The header lives
 // at +4 inside the map. Keep the include profile of the two exact functions.
@@ -177,6 +219,22 @@ static inline float Max(float a, float b) {
 
 static inline float AirSpeed(float speed) { return 0.1f * speed; }
 
+// Inferred local helper. While climbing the default is retained without a probe.
+struct PlayerGroundContact {
+    bool supported;
+
+    PlayerGroundContact() : supported(false) {}
+
+    void Test(const CPlayerObject &player, int result) {
+        if (result == 1) {
+            supported = false;
+            if (!player.pathBits.peekAllowed)
+                return;
+        }
+        supported = true;
+    }
+};
+
 void CPlayerObject::BeginUpdate(float dt) {
     CVector3 previous = velocity;
     SetZ(previous, 0.0f);
@@ -186,7 +244,7 @@ void CPlayerObject::BeginUpdate(float dt) {
     for (PlayerWeaponIterator it = Weapons(*this).begin(); it != Weapons(*this).end(); ++it)
         ((CAnimObject *)it->weapon)->lightVolumes.Update(dt);
 
-    bool onGround = false;
+    PlayerGroundContact contact;
     float pitchRate = 0.0f;
     float yawRate = 0.0f;
 
@@ -200,9 +258,10 @@ void CPlayerObject::BeginUpdate(float dt) {
         CCDBObject::DisablePassThru(true);
         int result = world->TestCollision(fiber, collision, false);
         CCDBObject::DisablePassThru(false);
-        if (result != 1 || pathBits.peekAllowed)
-            onGround = true;
+        contact.Test(*this, result);
     }
+    bool onGround = contact.supported;
+
     if (Input(*this, 20)) {
         if (pathBits.meleeImmune)
             field_e20 = 0.0f;
@@ -904,4 +963,3 @@ void CPlayerObject::BeginUpdate(float dt) {
     if (!g_bInMultiplayerMode && !g_bCoopMultiplayer && !g_GameFlow.levelIsShell && Input(*this, 113))
         DisplayHint();
 }
-#endif

@@ -1,5 +1,4 @@
 // Adapted from kyleckroeger/moh-frontline-decomp (CC0). See docs/research/frontline-runtime.md.
-#ifdef DECOMP_COMPARE
 // The flag bits and free-list algorithm agree. Rising Sun also invokes the
 // class allocation hooks, and passes a null name even when the caller supplies one.
 struct MEMBLOCK {
@@ -58,8 +57,8 @@ MEMBLOCK* FREE_findlargest(MEMCLASS*, int, int);
 void FREE_remove(MEMBLOCK*);
 void FREE_add(MEMCLASS*, MEMBLOCK*);
 
-static inline MEMHOOKINFO* AllocationInfo(MEMHOOKINFO* info, int size, int align, int offset, int flags, void* address) {
-    info->name = 0;
+static inline MEMHOOKINFO* AllocationInfo(MEMHOOKINFO* info, const char* name, int size, int align, int offset, int flags, void* address) {
+    info->name = name;
     info->size = size;
     info->field08 = align;
     info->field0c = offset;
@@ -68,7 +67,7 @@ static inline MEMHOOKINFO* AllocationInfo(MEMHOOKINFO* info, int size, int align
     return info;
 }
 
-static void* MEM_allocaligna(const char*, int size, int align, int offset, int flags, bool) {
+static void* MEM_allocaligna(const char* name, int size, int align, int offset, int flags, bool) {
     MEMBLOCK* block;
     int needed;
     char* result = 0;
@@ -84,6 +83,7 @@ static void* MEM_allocaligna(const char*, int size, int align, int offset, int f
     MEMBLOCK saved;
     MEMHOOKINFO* pinfo;
 
+    name = 0;
     if (!flags)
         flags = mb_default;
     cls = memclass[flags & 0x3f];
@@ -91,7 +91,7 @@ static void* MEM_allocaligna(const char*, int size, int align, int offset, int f
         return 0;
     pinfo = 0;
     if (cls->prealloc) {
-        pinfo = AllocationInfo(&info, size, align, offset, flags, result);
+        pinfo = AllocationInfo(&info, name, size, align, offset, flags, result);
         cls->prealloc(pinfo);
     }
     if (size < 0)
@@ -105,7 +105,7 @@ static void* MEM_allocaligna(const char*, int size, int align, int offset, int f
             alignmask = (flags & MB_ALIGN2 ? cls->alignment : cls->field28) - 1;
         else
             alignmask = align - 1;
-        needed = size + MEM_tailsize(0, flags);
+        needed = size + MEM_tailsize(name, flags);
         needed = needed < 8 ? 8 : needed;
         total = needed + 16 + alignmask;
         if (flags & MB_LARGEST)
@@ -146,19 +146,18 @@ static void* MEM_allocaligna(const char*, int size, int align, int offset, int f
                 header->next->prev = header;
                 header->prev->next = header;
             }
-            MEM_initblock((MEMBLOCK*)(result - 16), 0, size, cls->field30, flags, header->prev, header->next);
+            MEM_initblock((MEMBLOCK*)(result - 16), name, size, cls->field30, flags, header->prev, header->next);
         } else if (MEM_allocfailcallback) {
-            retry = MEM_allocfailcallback(0, size, flags);
+            retry = MEM_allocfailcallback(name, size, flags);
         }
         if (cls->locked)
             MUTEX_unlock(cls->mutex);
     } while (retry == 1);
     if (cls->postalloc) {
         if (!pinfo)
-            pinfo = AllocationInfo(&info, size, align, offset, flags, result);
+            pinfo = AllocationInfo(&info, name, size, align, offset, flags, result);
         info.address = result;
         cls->postalloc(pinfo);
     }
     return result;
 }
-#endif

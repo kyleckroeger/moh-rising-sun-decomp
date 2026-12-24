@@ -503,7 +503,7 @@ since it is not reconstructed yet. `TIMER_init` reads the bus clock from low mem
 inferred view.
 
 `MEM_free` passes a record to two class hooks at `+100` and `+104` around the free; the alloc hooks at `+92` and `+96`
-are the same pattern in `MEM_allocaligna`, which is not reconstructed yet. The record's members are inferred from their
+follow the same pattern in [`MEM_allocaligna`](research/frontline-runtime.md). The record's members are inferred from their
 stores. `openfile` opens host files through `PCopen` and `PCcreat`, with the file number stored as an `int`, as
 `openfile_plat`'s mangled name shows; `MyStrCmpi`, despite its name, returns the prefix's length when the name starts
 with it. The name also belongs to a different function near `0x801b1448`.
@@ -580,11 +580,15 @@ section before consulting the player count. A positive count enables
 the table lookup with a four-byte stride. The tests cover a free slot,
 a failed platform call and a full table.
 
-| Registered comparison | Target bytes | Differing bytes | Remaining difference |
-| --- | ---: | ---: | --- |
-| `SNDI_precalcaztospkrvol` | 1,044 | 8 | Two independent instructions change order before the azimuth loop. |
-| `SNDVOICEI_free` | 416 | 37 | Direct tick load in one branch shortens the routine by four bytes. |
-| `SNDPKTPLAY_start` | 792 | 9 | Voice-index registers. |
+[`SNDI_precalcaztospkrvol`](../src/sound/ea/satospkr_table.cpp) matches
+1,044 code bytes at `0x80222d48` and 12 bytes of constants at `0x802bf9e4`.
+Both wrap paths load the last speaker angle first. Assigning the turn
+length and subtracting it in one expression preserves the compiler's
+instruction order before the loop. The wrap length is 65,535. Synthetic
+five- and six-channel cases also check the separate low-angle branch for
+more than four outputs. These cases do not establish console support.
+`SNDVOICEI_free` and `SNDPKTPLAY_start` also link, with 416 and 792
+code bytes respectively.
 
 The [Frontline follow-up](research/frontline-batch.md) also matched and linked
 all 48 bytes of `SNDDRV_getmastervoice`.

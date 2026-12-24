@@ -233,7 +233,10 @@ class AudioRuntime(unittest.TestCase):
     def test_speaker_tables(self):
         self.paired(ppc.built_unit("sound_satospkr_table"), speakers,
                     [(0,), (0x4000, 0xc000), (0x4000, 0x8000, 0xc000),
-                     (0x2000, 0x6000, 0xa000, 0xe000)])
+                     (0x2000, 0x6000, 0xa000, 0xe000),
+                     # Exercise the branch for more than four channels with synthetic layouts.
+                     (0x2000, 0x5000, 0x8000, 0xb000, 0xe000),
+                     (0x1000, 0x3000, 0x5000, 0x7000, 0x9000, 0xb000)])
 
     def test_packet_creation(self):
         self.paired(ppc.built_unit("sound_spktplay"), create, ["ok", "failed", "full"])

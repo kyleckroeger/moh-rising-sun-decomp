@@ -50,11 +50,16 @@ flags of its neighboring Rising Sun units.
   `restartstream` calls `inbetween` during request reclamation. It now matches
   all 844 bytes. One marker pointer tracks the read header, the wrap marker
   and the relocated chunk start. The subsequent read pointer stays separate.
-- `memalloc.cpp` calls class hooks at offsets 92 and 96. The candidate saves
-  the old block links after removing it from the free list, supports allocation
-  from either end and passes a null name. Its post-allocation path reuses a
-  zero register where the target materializes a fresh zero for the name.
-  This changes the final stores and branch displacements.
+- [`MEM_allocaligna`](../../src/ea/memalloc_align.cpp) now matches all 824
+  bytes at `0x8020ceec`. The class hooks live at offsets 92 and 96. The
+  allocator saves the block links after removal from the free list and
+  can allocate from either end. It clears the incoming name before using
+  it for the hooks, tail size, block initialization and retry callback.
+  Keeping this cleared argument separate from the hook-record pointer
+  reproduces the last missing zero load on the post-allocation path.
+  A [retry test](../../tests/test_frontline_runtime.py) supplies a nonempty
+  name and just the post-allocation hook. It checks the null name in
+  each callback and the 32-byte alignment with a four-byte offset.
 - The music functions have no reliable Rising Sun source-file association.
   `path.c` identifies the Frontline reference. Rising Sun accepts PFDx
   maps with version prefix 3.2. The sample table immediately follows the
@@ -78,7 +83,7 @@ python3 tools/comparisons.py
 python3 -m unittest discover -s tests -p test_frontline_runtime.py
 ```
 
-The six tests exercise 36 cases against both native PPC bodies. They compare
+The seven tests exercise 37 cases against both native PPC bodies. They compare
 selected memory, return values and call traces for disc scheduling, stream
 wrapping, allocation and retries, map loading, track startup and event
 insertion. External calls are stubbed. These checks leave hardware timing,

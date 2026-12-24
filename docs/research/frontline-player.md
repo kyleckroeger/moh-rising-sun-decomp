@@ -86,7 +86,7 @@ untested.
 
 `CPlayerObject::BeginUpdate` at `0x800ad7d0` spans 12,736 bytes, ending
 at `0x800b098f`. The following offsets are relative
-to that entry. The [follow-up comparison](player-begin-update.md) covers the
+to that entry. The [linked reconstruction](player-begin-update.md) covers the
 whole routine.
 
 | Offset | Rising Sun behavior |
@@ -105,6 +105,5 @@ whole routine.
 
 The [frame setup reconstruction](player-begin-update.md) follows both
 mounted rotation paths and identifies the virtual call at `+0x2638` as
-`Halt`. The comparison uses two preceding, already verified functions as
-context for the conversion double at `0x8029f058`. Their bytes retain
-their existing credit.
+`Halt`. The unit includes the two preceding verified functions so the
+conversion double stays at `0x8029f058`. Both are counted once.

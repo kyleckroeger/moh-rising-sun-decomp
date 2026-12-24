@@ -1,12 +1,9 @@
 # Player frame setup
 
-The guarded source for `CPlayerObject::BeginUpdate(float)` covers GR8E69 Disc 1
-at `0x800ad7d0` through `0x800b098f`. The original spans 12,736 bytes.
-ProDG 3.8.1 emits all 12,736 bytes with the `player_mounted_gun` profile, and
-eight of the 3,184 instructions differ. The whole-function objdiff score is
-99.987434%.
-This is a comparison only.
-The exact linked image continues to use the original routine.
+[`CPlayerObject::BeginUpdate(float)`](../../src/player/PlayerBeginUpdate.cpp)
+matches all 12,736 bytes at `0x800ad7d0` through `0x800b098f` in the shared
+GR8E69 executable. The `player_begin_update` unit uses the existing player
+profile with ProDG 3.8.1.
 
 Codex adapted [Frontline’s player.cpp](https://github.com/kyleckroeger/moh-frontline-decomp/blob/0c72cd69ec2edfdf286e1ebfe90cb466daaca801/src/game/player.cpp)
 by kyleckroeger and contributors. Their [licensing notes](https://github.com/kyleckroeger/moh-frontline-decomp/blob/0c72cd69ec2edfdf286e1ebfe90cb466daaca801/docs/Licensing.md)
@@ -45,49 +42,47 @@ it left open. Field names and inline helper boundaries remain inferred.
 
 ## Storage and verification
 
-The two preceding exact methods `SetPlayersMountedMGPositions` and
-`StartPlayerCrouched` provide unmeasured context. Their 12 literal bytes
+The unit also contains the preceding methods `SetPlayersMountedMGPositions`
+and `StartPlayerCrouched`. Their 1,076 and 388 bytes were already linked
+separately and remain counted once. Their 12 literal bytes
 let the seven floats starting at `0x8029f03c` lead into the aligned signed
 conversion constant at `0x8029f058`. Both methods verify byte for byte.
 The final hierarchy recoil distance occupies a separate four-byte section at
 `0x8029f0d0` to avoid widening the double-aligned pool into the following
 routine. The right-hand attachment string at `0x8029edf4` is shared with
-`compare_player_set_mounted`. Both units independently emit and verify
+`player_set_mounted`. Both units independently emit and verify
 the complete eight bytes. The four mutable oscillation values occupy
 `0x802c2614` through `0x802c2623`.
 
-The candidate preserves the sequence of direct and indirect call sites.
+The reconstruction preserves the sequence of direct and indirect call sites.
 Using the same inline speed calculation for both airborne movement paths
 reproduces the order of the two constant loads at `+0x1e9c` and `+0x1ea4`.
 In the look-at path, passing a local reference to `InitMatrix` and reading the
 front vector from its storage moves the matrix address calculation to
 `+0x2e40`, before the trigger's position call. These source forms are inferred.
 
-The remaining nine differing bytes come from one register exchange.
-The original keeps the ground-contact flag in `r17` and the capsule line's
-endpoint address in `r18`. The compiler assigns them in reverse. The affected
-instructions are at `+0x120`, `+0x230`, `+0x5f8`, `+0x608`, `+0xa88`,
-`+0x30e4`, `+0x30ec` and `+0x311c`. Run `python3 tools/comparisons.py`
-to reproduce the comparison in `build/comparisons/compare_player_begin_update`.
+The last nine differing bytes were eight instructions using the wrong
+registers for the ground flag and capsule endpoint. The inferred
+`PlayerGroundContact` helper initializes the flag to false. Climbing skips
+the probe. A collision result of 1 clears the flag and returns early
+unless the player has bit 30 set at `+0xd44`. With that bit set, or for
+any other result, the flag becomes true. Keeping the reset inside this
+helper lets ProDG assign the flag to r17 and the endpoint address to r18.
+The input manager stays in r19. This resolves all eight instructions,
+including the sound argument at `+0x311c`.
 
-ProDG 3.8.1’s `cc1plus -da` output counts five uses of the ground flag
-over 6,570 compiler instructions and three uses of the endpoint pointer
-over 2,598 during local register allocation. These lengths describe the
-compiler’s intermediate representation. The global pass allocates the two
-values consecutively. Keeping a pointer to the endpoint in the source across the two
-reads also changes the earlier copy and displaces other long-lived values.
-
-An earlier draft had the two grounded forward arms of single player exchanged.
-The original multiplies by `PHYS_RUNSPEED` when moving forward.
 [The frame fixtures](../../tests/test_player_begin_update.py) use the
-pinned original and optional Unicorn to compare 26 complete calls with
+pinned original and optional Unicorn to compare complete calls with
 controlled inputs and dependencies. The multiplayer air case checks the speed
 cap and hint suppression. Two frames change the capsule endpoint from 1.5
 to 2.75 in the movement input stub. In each case the camera has already
 used the earlier height plus 0.125, while the final store at player
 `+0x270` reads the new height. The sound call receives the corresponding
-grounded or airborne flag. The tests compare the player bytes,
-thrown-weapon vectors, recoil state and call traces. Float trace arguments
+grounded or airborne flag. Additional cases check the sound argument
+for a miss with and without bit 30, a result of 2 and a skipped probe.
+They also verify the pair of pass-through calls around the probe.
+The tests compare the player bytes, thrown-weapon vectors, recoil state
+and call traces. Float trace arguments
 round to six decimal places. The tests exercise movement, damage, weapon
 handling, both mounted paths, activation and the AI and sound handoff.
 They do not simulate a live hierarchy, collision scene or game loop.

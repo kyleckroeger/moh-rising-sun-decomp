@@ -1,4 +1,4 @@
-"""Run isolated BeginUpdate frames against GR8E69 and the guarded native build.
+"""Run isolated BeginUpdate frames against GR8E69 and the linked player unit.
 
 The original game and optional Unicorn are required. Dependency stubs expose the
 order, arguments and side effects of calls. No scene or hardware is emulated.
@@ -14,7 +14,7 @@ from test_frontline_player import initialize, addr, data, PLAYER, PATH, FLAGS, T
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CANDIDATE = ROOT / "build/comparisons/compare_player_begin_update"
+CANDIDATE = ROOT / "build/reconstruction/units/player_begin_update"
 SETTINGS = 0x10100000
 HEADER = 0x10023000
 SCRIPT = 0x10025000
@@ -148,7 +148,10 @@ def frame(r, case):
     r.wr(world, world + 0x100)
     r.wr(volume, volume + 0x100)
     r.slot(world + 0x100, 0x90, lambda: volume)
-    r.slot(volume + 0x100, 0x48, lambda: int(mode in ("air", "multi_air", "resize_air")))
+    collision_result = int(mode in ("air", "multi_air", "resize_air", "peek_contact"))
+    if mode == "other_contact":
+        collision_result = 2
+    r.slot(volume + 0x100, 0x48, lambda: collision_result)
     r.at("Set__6CLine3RC8CVector3T1", lambda: r.tracecall("probe", r.rf(r.rr(4)), r.rf(r.rr(5))))
     for name in ("__9CVolFiberRC6CLine3", "__10CCollision", "_._10CCollision", "_._9CVolFiber"):
         r.at(name, lambda: None)
@@ -159,6 +162,10 @@ def frame(r, case):
     elif mode in ("air", "multi_air", "resize_air"):
         r.wr(PATH, 0)
         r.wf(PLAYER + 0x240, 0.2, 0.1, -0.1)
+    elif mode == "peek_contact":
+        r.wr(PATH, 1 << 30)
+    elif mode == "other_contact":
+        r.wr(PATH, 0)
     elif mode == "climb":
         r.wr(PATH, 1 << 23)
     elif mode == "landing":
@@ -246,7 +253,7 @@ class PlayerBeginUpdate(unittest.TestCase):
         if ppc.Uc is None or not (ROOT / "orig/GR8E69/MOH3RDVD.ELF").exists():
             raise unittest.SkipTest("Requires original GR8E69 and optional Unicorn")
         if not (CANDIDATE / "compiled.elf").exists():
-            raise unittest.SkipTest("Run comparisons.py first")
+            raise unittest.SkipTest("Run reconstruct.py first")
         _, ppc.original = ppc.load_target()
         ppc.symbols = {s["name"]: s for s in ppc.original.symbols() if s["section"]}
 
@@ -271,6 +278,13 @@ class PlayerBeginUpdate(unittest.TestCase):
                 self.assertEqual(trace[-1], ("hint",))
                 self.assertEqual("probe" in [e[0] for e in trace], mode != "climb")
         self.assertIn(("sound", 1, 1, 0, 1), self.check("jump", {10: 1}))
+
+    def test_ground_contact_sound_flag(self):
+        for mode, expected in (("air", 0), ("peek_contact", 1), ("other_contact", 1), ("climb", 0)):
+            with self.subTest(mode=mode):
+                trace = self.check(mode, {})
+                self.assertEqual([c[1] for c in trace if c[0] == "sound"], [expected])
+                self.assertEqual([c[1] for c in trace if c[0] == "pass"], [] if mode == "climb" else [1, 0])
 
     def test_capsule_end_is_read_again_after_movement(self):
         for mode, grounded in (("resize", 1), ("resize_air", 0)):

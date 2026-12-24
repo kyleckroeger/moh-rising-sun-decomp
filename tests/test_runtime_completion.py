@@ -84,7 +84,7 @@ class RuntimeCompletion(unittest.TestCase):
         vectors.extend([0] * i + [65536] + [0] * (7 - i) for i in range(8))
         vectors.extend([rng.randrange(-262144, 262144) for _ in range(8)] for _ in range(20))
         expected = {}
-        for r in self.runs("compare_ea_madidct_steps"):
+        for r in self.runs("ea_madidct"):
             for name, stride in (("IdctColumn", 8), ("IdctRow", 1)):
                 for i, vector in enumerate(vectors):
                     with self.subTest(name=name, vector=i):
@@ -100,6 +100,32 @@ class RuntimeCompletion(unittest.TestCase):
                                 self.assertEqual(r.rd(out + j * 4), 0x55555555)
                             elif i < 2:
                                 self.assertEqual(r.rd(out + j * 4), vector[0] & 0xFFFFFFFF)
+
+    def test_idct_blocks(self):
+        rng = random.Random(0x74998)
+        blocks = [[0] * 64, [-12345] + [0] * 63, [0] * 63 + [65536]]
+        blocks.append([rng.randrange(-262144, 262144) for _ in range(64)])
+        inputs = address("idctinput")
+        work = inputs + 256
+        expected = {}
+        for r in self.runs("ea_madidct"):
+            for index, block in enumerate(blocks):
+                for stride in (8, 13):
+                    with self.subTest(block=index, stride=stride):
+                        r.wr(inputs, *block)
+                        r.u.mem_write(work, b"\x55" * 256)
+                        length = 8 * stride + 2
+                        r.u.mem_write(BASE - 4, b"\x55" * (4 * length))
+                        r.call("idctcompute", BASE, stride)
+                        self.assertEqual(r.u.mem_read(inputs, 256), struct.pack(">64i", *block))
+                        output = struct.unpack(f">{length}i", r.u.mem_read(BASE - 4, 4 * length))
+                        result = bytes(r.u.mem_read(work, 256)), output
+                        self.assertEqual(result, expected.setdefault((index, stride), result))
+                        for pos, value in enumerate(output, -1):
+                            if pos < 0 or pos >= 8 * stride or pos % stride >= 8:
+                                self.assertEqual(value, 0x55555555)
+                            elif index < 2:
+                                self.assertEqual(value, block[0])
 
     def test_small_pool_setup(self):
         pools = [(928, 1), (544, 2), (3328, 4), (3680, 8), (5088, 16)]

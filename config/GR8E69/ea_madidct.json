@@ -1,6 +1,6 @@
 {
-  "id": "ea_madidct_compute",
-  "source": "src/ea/madidct_compute.cpp",
+  "id": "ea_madidct",
+  "source": "src/ea/madidct.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
@@ -19,8 +19,8 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x80274998",
-      "size": 356
+      "address": "0x802746c4",
+      "size": 1080
     },
     {
       "name": ".bss",
@@ -31,6 +31,18 @@
   ],
   "functions": [
     {
+      "name": "IdctColumn",
+      "address": "0x802746c4",
+      "size": 416,
+      "binding": 0
+    },
+    {
+      "name": "IdctRow",
+      "address": "0x80274864",
+      "size": 308,
+      "binding": 0
+    },
+    {
       "name": "idctcompute",
       "address": "0x80274998",
       "size": 356,
@@ -38,13 +50,8 @@
     }
   ],
   "externals": {
-    "IdctColumn": "0x802746c4",
-    "IdctRow": "0x80274864"
+    "fixedmult": "0x80274afc"
   },
-  "local_externals": [
-    "IdctColumn",
-    "IdctRow"
-  ],
   "sda_externals": [],
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

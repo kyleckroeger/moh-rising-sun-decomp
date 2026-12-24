@@ -1,7 +1,5 @@
 // AI-assisted reconstruction from GR8E69. See docs/Sound.md.
 #include "SoundGlobals.h"
-
-#if defined(DECOMP_COMPARE)
 #include "SoundGainPair.h"
 
 extern unsigned char* sndaztospkr[6];
@@ -45,14 +43,19 @@ void SNDI_precalcaztospkrvol() {
                 sndaztospkr[0][index] = SpeakerLevel(gains.sine);
                 sndaztospkr[1][index] = SpeakerLevel(gains.cosine);
             } else {
-                int turn = 65535;
-                SNDI_equalpower(&gains, pan[0], pan[sndgs.channels - 1] - turn, angle);
+                int last = pan[sndgs.channels - 1];
+                int turn;
+                turn = 65535, last -= turn;
+                SNDI_equalpower(&gains, pan[0], last, angle);
                 sndaztospkr[0][index] = SpeakerLevel(gains.sine);
                 sndaztospkr[sndgs.channels - 1][index] = SpeakerLevel(gains.cosine);
             }
         } else if (angle >= pan[sndgs.channels - 1]) {
-            int turn = 65535;
-            SNDI_equalpower(&gains, pan[0], pan[sndgs.channels - 1] - turn, angle - turn);
+            int last = pan[sndgs.channels - 1];
+            int turn;
+            turn = 65535, last -= turn;
+            angle -= turn;
+            SNDI_equalpower(&gains, pan[0], last, angle);
             sndaztospkr[0][index] = SpeakerLevel(gains.sine);
             sndaztospkr[sndgs.channels - 1][index] = SpeakerLevel(gains.cosine);
         } else {
@@ -66,4 +69,3 @@ void SNDI_precalcaztospkrvol() {
         }
     }
 }
-#endif
