@@ -100,9 +100,8 @@ allocation sizes. They substitute the actor, allocator and UI services.
 
 `PlayHistoricalMovie` and `PlayLettersMovie` at `0x8017ee44` and
 `0x8017ee6c` each call `WaitScreen` three times and return. Neither calls
-a playback routine here. The linked comparison for each callback emits
-40 bytes and scores 99.60% similarity. Four stack-related instructions
-differ because the original reserves 336 bytes while the reconstructed
-body needs only eight. There is no evidence for the missing local objects,
-so the guarded sources leave the frame size unresolved. The isolated
-checks verify the three calls for both symbols.
+a playback routine here. Both 40-byte
+callbacks match. Each reserves a [336-byte frame](../Build.md#stack-frames-with-unknown-locals).
+The [isolated checks](../../tests/test_frontend_online_menus.py) confirm
+the frame depth and backchain at all three calls and the restored stack
+pointer on return.

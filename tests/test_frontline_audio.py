@@ -57,18 +57,23 @@ class FrontlineAudio(unittest.TestCase):
                 self.assertEqual(self.compare("sound_sfilter_remove", execute), expected)
 
     def test_fir_coefficients(self):
+        history = struct.pack(">8f", *range(-4, 4))
+
         def execute(r):
             state = 0x10010000
+            r.u.mem_write(state, history + b"\xa5" * 20)
             r.wf(state + 52, low, high)
             r.call("calcFIRCoeffs__FP11SNDFIRSTATEi", state, kind)
             return bytes(r.u.mem_read(state, 60))
 
-        # Exercise both sides of the 0.8 clamp, including equality.
-        for kind, low in itertools.product((2, 3, 4), (0.1, 0.75, 0.8, 0.9)):
-            high = 0.95
-            with self.subTest(kind=kind, low=low):
+        # Exercise the 0.8 clamp, a narrow band, and both frequency endpoints.
+        bands = [(low, high) for low in (0.1, 0.75, 0.8, 0.9) for high in (0.95, 1.0)]
+        bands.extend([(0.0, 0.8), (0.125, 0.126), (0.25, 0.5)])
+        for kind, (low, high) in itertools.product((2, 3, 4), bands):
+            with self.subTest(kind=kind, low=low, high=high):
                 state = self.compare("sound_sfir_coeffs", execute)
                 cutoff = low if kind == 2 else min(low, 0.8)
+                self.assertEqual(state[:32], history)
                 self.assertEqual(state[52:], struct.pack(">ff", cutoff, high))
 
     def test_stream_packet_and_release(self):

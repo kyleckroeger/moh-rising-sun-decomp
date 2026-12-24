@@ -1,7 +1,19 @@
 {
-  "id": "compare_ai_LaggedUpdate",
+  "id": "ai_LaggedUpdate",
   "source": "src/ai/LaggedUpdate.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -22,11 +34,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "AILaggedVector.cpp",
-  "original_file_index": 1077,
-  "comparison_functions": [
-    "Update__15CAILaggedVectorRC8CVector3T1f"
-  ],
-  "context_units": [],
-  "profile_from": "ai_AILaggedVector.json",
-  "evidence": "docs/Behaviors.md#movement-comparisons"
+  "original_file_index": 1077
 }

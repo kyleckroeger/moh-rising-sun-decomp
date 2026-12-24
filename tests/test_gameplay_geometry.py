@@ -177,6 +177,10 @@ class GameplayGeometry(unittest.TestCase):
             r.wf(DATA, 3, -2, 5, 1)
             r.wf(SECOND, 1, 2, 3, 4)
             r.fw(1, 16)
+            sp = 0x10FF0000
+            r.u.mem_write(sp - 72, b'\xa5' * 72)
             r.call('Update__15CAILaggedVectorRC8CVector3T1f', OBJ, DATA, SECOND)
+            self.assertEqual(r.rr(1), sp)
+            self.assertEqual(memory(r, sp - 72, 72), sp.to_bytes(4, 'big') + b'\xa5' * 68)
             return r.rf(OBJ), memory(r, OBJ + 12, 28)
         self.assertEqual(self.check('ai_LaggedUpdate', run), ((3, -2, 5), b'\xa5' * 28))

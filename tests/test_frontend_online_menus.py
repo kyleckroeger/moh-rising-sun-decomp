@@ -55,12 +55,20 @@ class OnlineMenuTests(unittest.TestCase):
                 yield r
 
     def test_pause_movie_waits(self):
-        for r in self.machines("compare_pausemenu_movie_waits"):
-            r.at("WaitScreen__Fv", lambda: r.tracecall("wait"))
+        sp = 0x10FF0000
+        depth = 336
+        for r in self.machines("pausemenu_movie_waits"):
+            def wait():
+                r.tracecall("wait", r.rr(1), r.rd(r.rr(1)))
+
+            r.at("WaitScreen__Fv", wait)
             for what in ("Historical", "Letters"):
                 r.trace.clear()
+                r.u.mem_write(sp - depth, b"\xa5" * depth)
                 r.call("Play" + what + "Movie__10CPauseMenu", OBJ)
-                self.assertEqual(r.trace, [("wait",)] * 3)
+                self.assertEqual(r.trace, [("wait", sp - depth, sp)] * 3)
+                self.assertEqual(r.rr(1), sp)
+                self.assertEqual(r.u.mem_read(sp - depth + 4, depth - 4), b"\xa5" * (depth - 4))
 
     def test_leaderboard_overlay(self):
         for r in self.machines("compare_handler_leaderboard"):

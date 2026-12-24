@@ -243,12 +243,11 @@ class SceneStartup(unittest.TestCase):
 
         path = native("compartment_draw_shadows")
         if not (path / "compiled.elf").is_file():
-            self.skipTest("Build the shadow comparison first")
-        # Only the original saves the stack backchain in its 56-byte frame.
+            self.skipTest("Build the compartment shadow pass first")
         initial_sp = 0x10FF0000
-        for r, expected in ((Run(), [(initial_sp - 56, 4, initial_sp)]), (Run(path), [])):
+        for r in (Run(), Run(path)):
             stores = []
             r.u.hook_add(UC_HOOK_MEM_WRITE, lambda u, access, a, size, v, user: stores.append((a, size, v)))
             r.call("DrawShadows__12CCompartmentR12CDrawContext", NODE, NODE + 0x1000)
             self.assertEqual((r.rr(1), r.rr(3), r.rr(4)), (initial_sp, NODE, NODE + 0x1000))
-            self.assertEqual(stores, expected)
+            self.assertEqual(stores, [(initial_sp - 56, 4, initial_sp)])

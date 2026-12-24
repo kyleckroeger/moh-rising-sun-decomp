@@ -103,6 +103,8 @@ class FrontlineMid(unittest.TestCase):
             )
 
     def test_popups(self):
+        from unicorn import UC_HOOK_MEM_WRITE
+
         obj = 0x10030000
 
         def execute(r):
@@ -112,7 +114,13 @@ class FrontlineMid(unittest.TestCase):
             r.wf(address("_7CScreen.m_sWidthScale"), 1.25)
             r.wf(address("_7CScreen.m_sHeightScale"), 1.5)
             r.at("memset", lambda: r.u.mem_write(r.rr(3), bytes([r.rr(4)]) * r.rr(5)))
+            # Both IDs finish at -1. Record the two halfword writes to distinguish their order.
+            writes = []
+            r.u.hook_add(UC_HOOK_MEM_WRITE,
+                         lambda u, access, a, size, v, user: writes.append((a - obj, size)),
+                         begin=obj + 26, end=obj + 29)
             r.call(symbol, obj)
+            self.assertEqual(writes, [(28, 2), (26, 2)])
             return snapshot(r, obj, 80)
 
         for name, symbol in (

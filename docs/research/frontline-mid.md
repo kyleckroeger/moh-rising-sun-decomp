@@ -61,8 +61,8 @@ functions. They do not add linked source coverage.
 | `CStaticObject::AnimUpdate` | 800a63d8 | 452 | 98.94% | Advances the frame at `+0x24c`, wraps unbounded playback and sends the completion event once. The compiler keeps the frame interval in a different register. |
 | `CSoldierObject::UpdateAnimation` | 800bc948 | 444 | 79.83% | Promotes a pending expression, clamps two weights and advances blink and jaw state. Native code omits two comparisons with unused results after resetting the blink timer and schedules the blend loop differently. |
 | `CAnimObject::Yaw` | 800a50d8 | 356 | 95.44% | Turns around Z while preserving translation. Heading wraps to ±π. The axis construction stores are reordered. |
-| `PopUpMessage constructor` | 80178294 | 348 | 69.70% | Co-op takes priority over multiplayer for display time. The 3.5-second literal at `0x802acf7c` precedes the aligned scaling constants. Conversion and store order differ. |
-| `PopUpMessage::Reset` | 80178418 | 344 | 73.22% | Resets both IDs to −1 and clears 48 text bytes. Both popup routines scale X from 320 and use 3 and 89 as the unscaled vertical bounds. Scalar conversion and field stores are scheduled differently. |
+| `PopUpMessage constructor` | 80178294 | 348 | 69.72% | Co-op takes priority over multiplayer for display time. The 3.5-second literal at `0x802acf7c` precedes the aligned scaling constants. Conversion and store order differ. |
+| `PopUpMessage::Reset` | 80178418 | 344 | 73.24% | The compiler stores −1 to the message ID before the viewport ID in both routines. Reset clears 48 text bytes. Both popup routines scale X from 320 and use 3 and 89 as the unscaled vertical bounds. Scalar conversion and field stores are scheduled differently. |
 | `CPlayerObject::Yaw` | 800b3b8c | 276 | 94.12% | Uses the same negative Z rotation as the animated object but accumulates yaw without wrapping. The axis construction stores are reordered. |
 | `CPropertyAnimLight constructor` | 80130c54 | 196 | 72.10% | Builds the position from three floats at record offset `+0x10`. The signed halfword at `+0x2e` scales by 1/16 for the radius. Position loads and stores differ. |
 

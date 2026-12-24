@@ -1,7 +1,7 @@
-// AI-assisted GR8E69 partial reconstruction. See docs/Geometry.md.
-#ifdef DECOMP_COMPARE
+// AI-assisted GR8E69 reconstruction. See docs/Geometry.md.
 #include "Compartment.h"
 
-// The target reserves a frame but performs no work. Its local types are unknown.
-void CCompartment::DrawShadows(CDrawContext &) {}
-#endif
+void CCompartment::DrawShadows(CDrawContext &) {
+    // Opaque stack storage outside the eight-byte linkage area. Local types are unknown.
+    unsigned char frameStorage[56 - 8];
+}

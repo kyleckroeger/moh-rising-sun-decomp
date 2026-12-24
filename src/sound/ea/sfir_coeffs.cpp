@@ -44,14 +44,15 @@ void calcFIRCoeffs(SNDFIRSTATE* state, int type) {
         }
         break;
     }
-    float angle = 0.7853982f;
+    float *taps = state->coeffs;
+    x = 0.7853982f;
     sum = 0.0f;
     for (i = 0; i <= mid; i++) {
         if (type == 2 || type == 4) {
-            state->coeffs[i] *= 0.54f - 0.46f * SNDI_cos(angle * (float)i);
+            state->coeffs[i] *= 0.54f - 0.46f * SNDI_cos(x * (float)i);
             sum += state->coeffs[i];
         } else if (type == 3) {
-            state->coeffs[i] *= SNDI_cos(angle * (float)i) * 0.46f - 0.54f;
+            state->coeffs[i] *= SNDI_cos(x * (float)i) * 0.46f - 0.54f;
             if (i % 2 == 0)
                 sum += state->coeffs[i];
             else
@@ -59,13 +60,13 @@ void calcFIRCoeffs(SNDFIRSTATE* state, int type) {
         }
     }
     if (type == 3) {
-        state->coeffs[mid] += 1.0f;
+        taps[mid] += 1.0f;
         sum += 1.0f;
     }
-    sum = 2.0f * sum - state->coeffs[mid];
+    sum = 2.0f * sum - taps[mid];
     if (!(sum >= 0.0f))
         sum *= -1.0f;
     for (i = 0; i <= mid; i++)
-        state->coeffs[i] /= sum;
+        taps[i] /= sum;
 }
 #endif
