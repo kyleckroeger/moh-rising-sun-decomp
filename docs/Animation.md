@@ -324,75 +324,62 @@ the game remains untested.
 
 ## Quaternion support and control fragments
 
-### Maintained partial evaluators
+### Quaternion evaluators
 
-The registered `src/eagl_anim/FnDeltaQFast.cpp` and `FnDeltaQ.cpp`
-comparison units reproduce the earlier drafts against the pinned original. Their
-four unfinished evaluators total 15,228
-bytes, all still original context. Both fast evaluators differ at the same
-reverse-playback guard: the draft selects CR0 where the original selects CR7,
-changing three bytes per function. Both regular evaluators also differ in
-instruction scheduling, for fifteen differing bytes each. Function addresses,
-sizes and the full generated constant/vtable sections agree in these drafts.
-These are maintained partial source, measured by `tools/comparisons.py` and the
-public snapshot. They earn similarity credit, zero exact or linked credit, and
-have not been tested in the game.
+All four evaluators now match the pinned GameCube code. Each decoder builds
+as one unit under the existing ProDG 3.8.1 animation profile. The 16 support
+functions previously built as separate fragments are counted once. The four
+evaluators add **15,228 executable bytes**.
 
-| Evaluator | Target bytes | Objdiff similarity | Differing bytes |
-| --- | ---: | ---: | ---: |
-| `FnDeltaQFast::EvalSQT` | 2,692 | 99.82169% | 3 |
-| `FnDeltaQFast::EvalSQTMask` | 2,020 | 99.762375% | 3 |
-| `FnDeltaQ::EvalSQT` | 5,040 | 99.42857% | 15 |
-| `FnDeltaQ::EvalSQTMasked` | 5,476 | 99.47407% | 15 |
+| Decoder | Unmasked | Masked | Support | Total code |
+| --- | ---: | ---: | ---: | ---: |
+| [FnDeltaQFast](../src/eagl_anim/FnDeltaQFast.cpp) | 2,692 | 2,020 | 4,104 | 8,816 |
+| [FnDeltaQ](../src/eagl_anim/FnDeltaQ.cpp) | 5,040 | 5,476 | 636 | 11,152 |
 
-The full comparison units retain sixteen already-linked support functions as
-explicit exact context, without double counting. Their complete pools/vtables
-(224/184 bytes for Fast, 88/192 bytes for regular) match. `DECOMP_COMPARE` enables
-the unfinished evaluator bodies and their inline helpers under the same ProDG
-3.8.1 animation profile. No optimization settings change. The independent exact
-fragments remain the source of linked code; a context drift fails comparison.
+The earlier comparisons used CR0 for the reverse-playback check. The target
+uses CR7 in all four evaluators. After the physical-sample reset cases, the
+source now distinguishes a repeated key from a change of key. A hit takes
+the requested key's offset in the bin. When the key changes, accumulation
+starts at the previous key's offset. The regular decoder copies the floor
+key before masking it in place.
 
-Regular `DeltaQ` comparison declarations add scoped packed storage views:
-twelve-byte range records hold three unsigned halfword minima and ranges;
-six-byte physical samples use a fifteen-bit x plus a sign bit for w, then
+In local compiler dumps the direction test and the equality test reuse one
+comparison. This keeps its result live across the intervening checks. The
+optimizer later folds the two offsets together on the equal path and removes
+the separate branch. This explains how the source produces the observed
+register choice. The exact wording of the original cache logic is unknown.
+
+The [PowerPC tests](../tests/test_aim_and_stateless.py) compare output poses
+and cache contents with the original for two bones across two bins. They
+exercise repeated keys, forward and reverse movement, interpolation and a
+bin change, with masking and reverse accumulation independently enabled or
+disabled. The tests use preallocated buffers and a stub for `sqrtf`. They
+do not exercise gameplay or establish safety for arbitrary animation data.
+
+The regular `DeltaQ` packed storage views are scoped to these decoders.
+Each twelve-byte range record holds three unsigned halfword minima and ranges.
+Six-byte physical samples use a fifteen-bit x plus a sign bit for w, then
 sixteen-bit y/z. Three-byte deltas use seven-bit x plus w sign and eight-bit y/z.
 The decoded x/y/z determine w through a square root; if their squared length
-exceeds one, the draft normalizes them and sets w to zero. Interpolation normalizes
-the result. These operations and access strides follow the target instructions,
-not an implemented NFS reference. Helper boundaries and historical field names
+exceeds one, the decoder normalizes them and sets w to zero. Interpolation normalizes
+the result. These operations and access strides follow the target instructions. Helper boundaries and historical field names
 remain unproven, and the bitfield views are compiler-specific.
 
 The masked regular evaluator intentionally tests constant-bone selection through
 `mBoneIdxs`, writes through `mConstBoneIdxs`, and invalidates `mPrevKey` afterward.
-The existing wrapper still passes a null mask to the masked virtual method.
-Do not silently change these observed quirks or infer safe input ranges from a
-high similarity score. Tests here verify native output and reporting safeguards;
-they do not establish runtime safety for arbitrary animation data.
+Its generic wrapper passes a null mask to the masked virtual method.
+The tests cover the two evaluator paths with valid buffers. They make no
+claim that the generic wrapper is safe with arbitrary inputs.
 
-ProDG 3.5, 3.5b140, 3.7, 3.8.1 and 3.9.3 reproduced the same differences.
-Equivalent guard rewrites and tested whole-file optimization variations did not
-resolve them while preserving the rest of each unit. A compiler-version switch
-alone is therefore not the next useful experiment. Investigate the condition's
-source lifetime and surrounding cache logic; retain complete comparisons and
-avoid register constraints or instruction patches. The reference quaternion
-implementation bodies remain empty, so they cannot supply the missing fix.
+### Decoder support
 
-### Accepted support
-
-Three `FnDeltaQFast` fragments add ten functions and **4,104 code bytes**:
-map binding and buffer initialization, unmasked next-key reconstruction, three
-masked delta/next-key helpers, construction/destruction, length lookup, the generic
-`Eval` wrapper and animated-bone enumeration. Their three complete constant pools
-occupy 24 bytes at `0x802bebf0`, 24 at `0x802bec28` and 80 at `0x802bec60`.
-The complete native virtual table occupies 184 bytes at `0x802ec948`.
-
-These are independent source fragments, not a completed decoder translation unit.
-The two main quaternion evaluators still have unresolved compiler differences and
-remain original context, with zero exact or linked credit; their partial source is measured above. The masked/control fragment's
-native link discards the separately emitted inline `InitBuffers` body. That helper
-is used by the accepted map-binding fragment; its generated constant pool is fully
-retained and compared in the masked/control fragment. No mismatching target
-function is compiled and then stripped, and no pool or padding is clipped. The unfinished accumulation helper bodies are enabled only for comparison builds.
+The fast decoder includes map binding and buffer initialization, next-key
+reconstruction, three masked delta and next-key helpers, construction,
+destruction, length lookup, the generic `Eval` wrapper and animated-bone
+enumeration. Its full 224-byte constant pool begins at `0x802bebf0` and its
+184-byte virtual table at `0x802ec948`. The native linker strips the separately
+emitted inline copies of `InitBuffers`, `AddDelta` and `SubDelta`. Their inlined
+instructions are checked within the retained functions.
 
 The `FnDeltaQFast` object has 64 bytes and type value 18, supported by constructor,
 deleting destructor and field accesses. It allocates one block containing a
@@ -418,14 +405,10 @@ encoded sample position for every bone. Forward and reverse accumulation preserv
 the target's component order and frame/bone traversal. These support routines add
 no normalization or interpolation behavior beyond their matched instructions.
 
-A separate `FnDeltaQ` control fragment adds six functions and **636 bytes**, plus
-an eight-byte conversion pool at `0x802bed70` and the complete 192-byte virtual table
-at `0x802ecab8`. Construction and deletion establish its 48-byte extent and type
-value 17. Its encoded range/sample types remain opaque in exact builds; comparison mode
-adds the scoped views above. The two main evaluators and buffer initialization
-remain original context in the verified image. The
-wrapper calls the protected virtual masked evaluator with a null mask, preserving
-the original call without asserting that this is a safe runtime entry point.
+The regular decoder includes the six control functions, both evaluators
+and inlined buffer initialization. Its complete 88-byte constant pool starts
+at `0x802bed20` and its 192-byte virtual table at `0x802ecab8`. Construction
+and deletion establish a 48-byte object and type value 17.
 Both decoder families enumerate animated bone indices and derive length from the
 key count or the final stored key time. Existing valid-map/count preconditions are
 preserved.

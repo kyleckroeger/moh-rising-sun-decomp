@@ -148,23 +148,23 @@ snapshot CI.
 
 The GR8E69 line routines at `0x8007c21c` and `0x8007c4c0` match under the same profile as GetClosestPointSquared. Intersect tests the two segment parameters against the supplied margin and one minus that margin. The bounds are inclusive. It scales the first direction and adds the first endpoint only when an output pointer is supplied. Parallel directions retain the original floating-point divisions and unordered comparisons. IsDegenerate computes both coordinate differences and tests each against zero. Calling the inline Set helper for the pair preserves the original temporary. [PowerPC checks](../tests/test_geometry_effects.py) cover an endpoint of the allowed interval, rejection, and a null output pointer.
 
-## Quaternion comparisons
+## Quaternion product and rotation
 
 The GR8E69 quaternion product at `0x8007d260` subtracts the vector dot
 product from the scalar product. The vector part starts with the ordered
 cross product, followed by the two scaled operands. Saving the original
 left scalar is necessary because the scalar result is stored first.
-A separate inline dot helper and a named result in the cross helper
-reproduce the original stack extent. Float allocation and scheduling
-still differ, with 89.00% native similarity.
+The inline dot helper and named cross-product result reproduce the original
+stack extent. Qualifying the by-value right operand as `const` in the
+definition preserves its ABI and fixes the order of two loads. All 340
+code bytes and the four-byte constant match. The original declaration's
+qualifiers remain unknown.
 
-Rotate at `0x8007d3b4` uses the products from GetMatrix directly and
-builds an intermediate vector before assigning the output. This preserves
-the fourth component and allows the input and output to alias. Scheduling
-of the doubled terms, a saved floating register and the final vector
-copies differ, with 70.29% native similarity. Both functions are
-comparison-only. [PowerPC checks](../tests/test_geometry_effects.py)
-include ordered basis products and in-place rotation.
+`Rotate` at `0x8007d3b4` also matches. It uses the products from
+`GetMatrix` directly and builds an intermediate vector before assigning
+the output. This preserves the fourth component and allows the input and
+output to alias. [PowerPC checks](../tests/test_geometry_effects.py)
+include an ordered basis product and in-place rotation.
 
 ## Capsule axis and frustum line tests
 

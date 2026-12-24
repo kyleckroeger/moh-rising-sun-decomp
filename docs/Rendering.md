@@ -1196,7 +1196,6 @@ remains in the verified image for each path in the table. `ExecuteDraw`,
 | Function | Similarity | Main remaining differences |
 | --- | ---: | --- |
 | CGlareResource::Init | 99.85% | The first zero constant uses f0 instead of f11 |
-| CGlare::IsVisible | 77.36% | Stack addresses and copying the temporary position into COORD3 |
 
 `AcquireDecal` now matches all 576 code bytes and its four-byte literal.
 The end pointer is saved before choosing the first candidate for eviction.
@@ -1218,8 +1217,11 @@ of one quad, the empty-list case and fog state changes.
 
 The glare resource keeps signed fade distances for the original comparisons.
 Nonzero cone settings are corrected before conversion to cosines.
-Visibility passes the position and the radius in the third level record to
-the active viewport's sphere test.
+[CGlare::IsVisible](../src/game/game_glare_visible.cpp) now matches all
+168 bytes. The routine clears a 12-byte position, copies XYZ and passes a
+separate coordinate copy and the third record's radius to the active
+viewport. The [PowerPC fixture](../tests/test_geometry_effects.py) checks the
+viewport, position, radius and return value with the sphere test stubbed.
 
 The compartment draw entry refreshes the active frustum and rebinds
 animated and swapped textures. Model drawing can reset the four light

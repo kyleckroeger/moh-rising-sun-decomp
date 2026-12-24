@@ -68,13 +68,12 @@ stateless F3 and quaternion evaluators, `FnPoseAnim::EvalPose`, `ViewPort::SetSh
 `DoCoopUnjoin`, `GetRCMPChunk` and the matrix `SerializeDelta`. [The multiplayer bot menu](frontend-mp-bots.md) now links
 `Init` and `HandleEvent` while keeping the two following functions partial.
 
-Some drafts generate the original code only with a test that has no effect. They are
-not used, because no instruction shows the test:
-
-- `FnDeltaQ` and `FnDeltaQFast` (15,228 bytes) need a second comparison of the key
-  direction with the same assignment in both arms. The evidence is indirect: the
-  first comparison uses `cr7` in all four evaluators.
-- `CMemoryCardPopup::Display` needs four empty tests of its option strings.
+The early quaternion drafts used the same assignment on both branches of a
+second direction check and were left out of this batch. The later
+[quaternion matches](../Animation.md#quaternion-evaluators) distinguish a
+cache hit from a key change and reproduce CR7 in all four evaluators.
+The draft of `CMemoryCardPopup::Display` with four empty tests of option
+strings remains excluded.
 
 ## Checks
 

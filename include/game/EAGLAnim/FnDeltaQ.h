@@ -51,7 +51,6 @@ class FnDeltaQ : public FnAnimMemoryMap {
 
   protected:
     virtual bool EvalSQTMasked(float, const BoneMask *, float *);
-#if defined(DECOMP_COMPARE)
     void InitBuffersAsRequired() {
         if (!mBins) {
             DeltaQ *deltaQ = reinterpret_cast<DeltaQ *>(mpAnim);
@@ -68,7 +67,6 @@ class FnDeltaQ : public FnAnimMemoryMap {
             }
         }
     }
-#endif
     DeltaQMinRange *mMinRanges;
     unsigned char *mBins;
     int mBinSize, mPrevKey;

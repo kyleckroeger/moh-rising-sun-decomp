@@ -1,7 +1,5 @@
 // Scoped target reconstruction; names adapted from CC0 nfsmw.
 // See docs/Animation.md and src/eagl_anim/NOTICE for evidence and limits.
-// Comparison unit: unfinished evaluators plus verified context; not linked.
-#if defined(DECOMP_COMPARE)
 #pragma implementation "FnDeltaQFast.h"
 #include "EAGLAnim/FnDeltaQFast.h"
 namespace EAGLAnim {
@@ -89,8 +87,11 @@ bool FnDeltaQFast::EvalSQT(float currTime, float *sqt, const BoneMask *boneMask)
                         floorPhys[ibone].UnQuantize(mPrevQs[ibone]);
                     }
                     prevDeltaIdx = 0;
-                } else
-                    prevDeltaIdx = prevKey & binLenModMask;
+                } else if (floorKey == prevKey) {
+                    prevDeltaIdx = floorKey & binLenModMask;
+                } else {
+                    prevDeltaIdx = mPrevKey & binLenModMask;
+                }
                 if (prevDeltaIdx < floorDeltaIdx)
                     AddDelta(floorPhys, deltaQ, prevDeltaIdx, floorDeltaIdx, mPrevQs);
                 else if (prevDeltaIdx > floorDeltaIdx)
@@ -242,8 +243,11 @@ bool FnDeltaQFast::EvalSQTMask(float currTime, float *sqt, const BoneMask *boneM
                         floorPhys[ibone].UnQuantize(mPrevQs[ibone]);
                 }
                 prevDeltaIdx = 0;
-            } else
-                prevDeltaIdx = prevKey & binLenModMask;
+            } else if (floorKey == prevKey) {
+                prevDeltaIdx = floorKey & binLenModMask;
+            } else {
+                prevDeltaIdx = mPrevKey & binLenModMask;
+            }
             if (prevDeltaIdx < floorDeltaIdx)
                 AddDeltaMask(floorPhys, deltaQ, prevDeltaIdx, floorDeltaIdx, mPrevQs, boneMask);
             else if (prevDeltaIdx > floorDeltaIdx)
@@ -364,5 +368,3 @@ void FnDeltaQFast::UpdateNextQsMask(DeltaQFast *deltaQ, int ceilKey, int floorBi
     }
 }
 } // namespace EAGLAnim
-
-#endif

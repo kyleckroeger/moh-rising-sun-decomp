@@ -68,7 +68,6 @@ class FnDeltaQFast : public FnAnimMemoryMap {
         return true;
     }
 
-#if defined(DECOMP_COMPARE)
     void AddDelta(DeltaQFastPhysical *floorPhys, DeltaQFast *deltaQ, int prevDeltaIdx,
                   int floorDeltaIdx, COORD4 *prevQs) {
         DeltaQFastDelta *d = reinterpret_cast<DeltaQFastDelta *>(floorPhys + deltaQ->mNumBones) +
@@ -101,7 +100,6 @@ class FnDeltaQFast : public FnAnimMemoryMap {
             }
         }
     }
-#endif
     void UpdateNextQs(DeltaQFast *, int, int, int);
     bool EvalSQTMask(float, float *, const BoneMask *);
     void AddDeltaMask(DeltaQFastPhysical *, DeltaQFast *, int, int, COORD4 *, const BoneMask *);

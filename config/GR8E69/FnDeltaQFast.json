@@ -1,9 +1,19 @@
 {
-  "id": "compare_FnDeltaQFast",
+  "id": "FnDeltaQFast",
   "source": "src/eagl_anim/FnDeltaQFast.cpp",
   "category": "reconstructed_game",
-  "profile_from": "eagl_anim_delta_q_fast_masked.json",
-  "evidence": "docs/Animation.md#maintained-partial-evaluators",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": true,
   "sections": [
     {
@@ -97,10 +107,6 @@
       "binding": 1
     }
   ],
-  "comparison_functions": [
-    "EvalSQT__Q28EAGLAnim12FnDeltaQFastfPfPCQ28EAGLAnim8BoneMask",
-    "EvalSQTMask__Q28EAGLAnim12FnDeltaQFastfPfPCQ28EAGLAnim8BoneMask"
-  ],
   "externals": {
     "GetConstBoneIdx__Q28EAGLAnim10DeltaQFast": "0x80293188",
     "GetConstPhysical__Q28EAGLAnim10DeltaQFast": "0x802931f8",
@@ -131,10 +137,5 @@
     "AddDelta__Q28EAGLAnim12FnDeltaQFastPQ28EAGLAnim18DeltaQFastPhysicalPQ28EAGLAnim10DeltaQFastiiP6COORD4",
     "SubDelta__Q28EAGLAnim12FnDeltaQFastPQ28EAGLAnim18DeltaQFastPhysicalPQ28EAGLAnim10DeltaQFastiiP6COORD4"
   ],
-  "undefined_in_discarded_code": [],
-  "context_units": [
-    "eagl_anim_delta_q_fast_setup",
-    "eagl_anim_delta_q_fast_next",
-    "eagl_anim_delta_q_fast_masked"
-  ]
+  "undefined_in_discarded_code": []
 }

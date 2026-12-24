@@ -4,11 +4,8 @@
 #define MOH_DELTAQ_H
 #include "AnimCore.h"
 #include "EAGLTransform.h"
-#if defined(DECOMP_COMPARE)
 extern "C" float sqrtf(float);
-#endif
 namespace EAGLAnim {
-#if defined(DECOMP_COMPARE)
 inline void DeltaQRecoverW(int signBit, COORD4 &q) {
     float ndotn = q.x * q.x + q.y * q.y + q.z * q.z;
     if (ndotn > 1.0f) {
@@ -73,7 +70,6 @@ struct DeltaQDelta {
         q.z = f.mRange.z * (1.0f / 255.0f) * mZ + f.mMin.z;
     }
 };
-#endif
 struct DeltaQMinRange;
 struct DeltaQPhysical;
 struct DeltaQ : AnimMemoryMap {
@@ -88,7 +84,6 @@ struct DeltaQ : AnimMemoryMap {
         else
             return mTimes[mNumKeys - 2] + 1;
     }
-#if defined(DECOMP_COMPARE)
     unsigned int GetBinLength() const { return 1 << mBinLengthPower; }
     unsigned char GetBinLengthPower() const { return mBinLengthPower; }
     unsigned int GetBinLengthModMask() const {
@@ -102,7 +97,6 @@ struct DeltaQ : AnimMemoryMap {
     DeltaQPhysical *GetPhysical(unsigned char *binData) {
         return reinterpret_cast<DeltaQPhysical *>(binData);
     }
-#endif
     unsigned char *GetConstBoneIdx();
     DeltaQPhysical *GetConstPhysical();
 };

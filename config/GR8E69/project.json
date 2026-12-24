@@ -725,10 +725,6 @@
     "script_message_execute.json",
     "script_message_groups.json",
     "script_message_find.json",
-    "eagl_anim_delta_q_fast_setup.json",
-    "eagl_anim_delta_q_fast_next.json",
-    "eagl_anim_delta_q_fast_masked.json",
-    "eagl_anim_delta_q_control.json",
     "eagl_anim_raw_state_decode.json",
     "eagl_anim_raw_state_control.json",
     "eagl_anim_fn_turn_blender.json",
@@ -4236,7 +4232,12 @@
     "eagl_device_init.json",
     "eagl_print.json",
     "decal_acquire.json",
-    "scene_SoldierDrawFlag.json"
+    "scene_SoldierDrawFlag.json",
+    "game_glare_visible.json",
+    "FnDeltaQFast.json",
+    "FnDeltaQ.json",
+    "quaternion_product.json",
+    "loading_DynamicLoaderInitialize.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

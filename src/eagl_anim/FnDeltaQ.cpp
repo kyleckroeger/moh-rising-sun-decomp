@@ -1,7 +1,5 @@
 // Scoped target reconstruction; names adapted from CC0 nfsmw.
 // See docs/Animation.md and src/eagl_anim/NOTICE for evidence and limits.
-// Comparison unit: unfinished evaluators plus verified context; not linked.
-#if defined(DECOMP_COMPARE)
 #pragma implementation "FnDeltaQ.h"
 #include "EAGLAnim/FnDeltaQ.h"
 namespace EAGLAnim {
@@ -51,7 +49,8 @@ bool FnDeltaQ::EvalSQT(float currTime, float *sqt, const BoneMask *boneMask) {
         unsigned char *binData = mBins + floorBinIdx * mBinSize;
         DeltaQPhysical *floorPhys = deltaQ->GetPhysical(binData);
         unsigned int binLenModMask = 0x7fffffffu >> (31 - binLenPower);
-        int floorDeltaIdx = floorKey & binLenModMask;
+        int floorDeltaIdx = floorKey;
+        floorDeltaIdx &= binLenModMask;
         int prevBinIdx = mPrevKey >> binLenPower;
         unsigned char *boneIdxs = deltaQ->mBoneIdxs;
         int prevDeltaIdx;
@@ -61,8 +60,11 @@ bool FnDeltaQ::EvalSQT(float currTime, float *sqt, const BoneMask *boneMask) {
                 floorPhys[ibone].UnQuantize(mPrevQs[ibone]);
             }
             prevDeltaIdx = 0;
-        } else
+        } else if (floorKey == mPrevKey) {
+            prevDeltaIdx = floorKey & binLenModMask;
+        } else {
             prevDeltaIdx = mPrevKey & binLenModMask;
+        }
         int ceilKey = floorKey + 1;
         if (prevDeltaIdx < floorDeltaIdx) {
             DeltaQDelta *d = reinterpret_cast<DeltaQDelta *>(floorPhys + deltaQ->mNumBones) +
@@ -214,7 +216,8 @@ bool FnDeltaQ::EvalSQTMasked(float currTime, const BoneMask *boneMask, float *sq
         unsigned char *binData = mBins + floorBinIdx * mBinSize;
         DeltaQPhysical *floorPhys = deltaQ->GetPhysical(binData);
         unsigned int binLenModMask = 0x7fffffffu >> (31 - binLenPower);
-        int floorDeltaIdx = floorKey & binLenModMask;
+        int floorDeltaIdx = floorKey;
+        floorDeltaIdx &= binLenModMask;
         int prevBinIdx = mPrevKey >> binLenPower;
         unsigned char *boneIdxs = deltaQ->mBoneIdxs;
         int prevDeltaIdx;
@@ -225,8 +228,11 @@ bool FnDeltaQ::EvalSQTMasked(float currTime, const BoneMask *boneMask, float *sq
                     floorPhys[ibone].UnQuantize(mPrevQs[ibone]);
             }
             prevDeltaIdx = 0;
-        } else
+        } else if (floorKey == mPrevKey) {
+            prevDeltaIdx = floorKey & binLenModMask;
+        } else {
             prevDeltaIdx = mPrevKey & binLenModMask;
+        }
         int ceilKey = floorKey + 1;
         if (prevDeltaIdx < floorDeltaIdx) {
             DeltaQDelta *d = reinterpret_cast<DeltaQDelta *>(floorPhys + deltaQ->mNumBones) +
@@ -351,5 +357,3 @@ bool FnDeltaQ::EvalSQTMasked(float currTime, const BoneMask *boneMask, float *sq
     return true;
 }
 } // namespace EAGLAnim
-
-#endif

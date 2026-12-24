@@ -3,9 +3,9 @@
 The loader fragments reconstruct symbol-pool insertion/removal and lifecycle,
 constructor registration, dynamic-loader lifecycle, constructor dispatch, symbol
 inspection and lookup iteration. They adapt the public NFS Most Wanted
-reconstruction to Rising Sun's older `EAGL` interface. The remaining initializer,
-resolver and unfinished lookup bodies stay original context. Current accepted
-ranges are recorded in the project manifest and verified progress snapshot.
+reconstruction to Rising Sun's older `EAGL` interface. The dynamic loader's
+initializer, [resolver](research/loader-resolution.md) and symbol lookup now
+match. The project manifest and verified progress snapshot list the accepted ranges.
 
 ## Shape registration
 
@@ -413,14 +413,12 @@ need `main` in the same unit, because an unreferenced private function is not em
 construction and creates locale data from each. The small reconstructed accessors read file globals.
 The destructor, `Display` and the rest of the class remain original.
 
-## Maintained partial loading functions
+## Dynamic loader initialization and lookup
 
-The dynamic loader uses the accepted `eagl_loading_dynamic_loader_symbol.json`
-ProDG profile and retains the existing NFS attribution and ELF declarations.
-
-| Function | Target bytes | Compiled bytes | Objdiff similarity |
-| --- | ---: | ---: | ---: |
-| `DynamicLoader::Initialize` | 2,752 | 2,848 | 73.14% |
+[Initialize](../src/eagl_loading/DynamicLoaderInitialize.cpp) matches all
+2,752 code bytes under the existing `eagl_loading_dynamic_loader_symbol.json`
+ProDG profile. The reconstruction retains the NFS attribution and ELF
+declarations described above.
 
 `GetAddr` distinguishes the name and optional `0x7f`-prefixed type, returns either
 an absolute symbol or section-relative address, and falls back to the user callback.
@@ -434,11 +432,18 @@ section offsets through `ELFAddr`, rewrites `__type:::name` strings into
 the handle into the global doubly-linked list. Unsupported section diagnostics
 continue as in the target; this is not a general-purpose validated ELF parser.
 Both contiguous and separate relocation storage are exercised. `_4EAGL.hashhead`
-retains its original private `dlopen.cpp` file scope. Register allocation, loop
-induction and instruction scheduling remain unresolved.
+retains its original private `dlopen.cpp` file scope.
 
-The complete 80-byte pool at `0x802be900` and 456-byte pool at `0x802be738` match.
-Only `Initialize` remains a comparison and earns similarity credit only.
+Both passes walk the section headers by index. The second pass saves the
+section index for the lookup and diagnostic and restores the counter before
+the loop increments it. Restoring it is redundant in C++. Without that
+assignment, the compiler advances the section earlier and changes the
+generated loop. The temporary and the precise loop spelling are inferred.
+
+Both complete pools match, 80 bytes at `0x802be900` and 456 bytes at
+`0x802be738`. [The PowerPC tests](../tests/test_shortlist_partials.py)
+compare the loader on 14 additional-section types with contiguous and split
+storage, including the two hash diagnostics and four special section IDs.
 [The batch verification notes](research/shortlist-partials.md) record the original checks.
 
 ## Symbol lookup and model loading
