@@ -195,7 +195,7 @@
       "src/ai/BotReset.cpp": "8bbcff44cfd4566a47e340d61825d67c5a1834341cc7109698c62277df49500d",
       "src/ai/BotRespawn.cpp": "05604d98db95c79ea2d0f326e906fa0c038c9e83237dbdce8ea4a6a1cfc3e497",
       "src/ai/BotRetreatAmmo.cpp": "7df08fe2b50022d0a047412762b742197b68b6439bf1d8a6e170776e4dab8ee8",
-      "src/ai/BotRetreatHealth.cpp": "eb91c446700abdb6d40521583068e20799456ecf20db50aeea3425dc69ef0cd3",
+      "src/ai/BotRetreatHealth.cpp": "db03e0d866774efdd7e58c37beee06af80a44d1d83b78d7e2f5c9c5924579482",
       "src/ai/BotRetreatWeapons.cpp": "e96f4dedfb1fce156cf7c31700b81e9409a50f90ea7f7df0cd1c7b98b7801eeb",
       "src/ai/BotShadow.cpp": "80b8ae98af089dacb030e7dd03bd292bc44cbd8f9af50e1f0375aa8472b72486",
       "src/ai/BotShootEnemy.cpp": "7424792db07ae6447226ffb254175b342c1d2b92e984b96ba3361c7f28b8fa6a",
@@ -1791,7 +1791,7 @@
       "src/game/framecount.cpp": "7b76621f1a2f5b452b4ee73c31317598062c4e3c5a4b7693d71b5f1371ef7931",
       "src/game/game_glare_node.cpp": "7b0edc8eb3e361aaf407a9fb90e1b84d205a573e2635040be10b270b574fa6c9",
       "src/game/game_glare_position.cpp": "c5251cb2d6b9c2094980c7638d4c5a38b632e3e6ffa49df9450c56a898cc5df8",
-      "src/game/game_glare_resource.cpp": "1e5f21fed24658cc7621d739657586f00adf9affc0569d8302b57efc707027f6",
+      "src/game/game_glare_resource.cpp": "40f7016bc39edc9ba98107544da9167e33deffc07768e5f6b9670239c449f97d",
       "src/game/game_glare_visible.cpp": "a6fcd03b452b3b2b5baeb1e6fb2152e044f0bf4e82bbe9643c969c5cdd12b286",
       "src/game/game_lifetime.cpp": "6361b6d49917cd74cffcd084457833fd73614c289fb249f7340a684bbf52bc1c",
       "src/game/game_sprite_coord.cpp": "d670987b66d11a2d6575c1445a391235effa21a768045209f5969e29464e16d3",
@@ -5590,6 +5590,7 @@
       "config/GR8E69/ai_BotReset.json": "35b3c9e2f6337c1bace44b411e34788ebd42c0ccd851e0bc1f09a6aa34294e13",
       "config/GR8E69/ai_BotRespawn.json": "52cca0a54290e270a8fb7076d6b11540ead3bf1e91cc3af79e5a63b8490774a2",
       "config/GR8E69/ai_BotRetreatAmmo.json": "7504af64b657498b0d660f9c9470f9fefbd919204b29fbca64b1e813926faf27",
+      "config/GR8E69/ai_BotRetreatHealth.json": "e910b6b1f89072dca7ec752b7907bbfe0b86d213374c066f512c4f28005773d1",
       "config/GR8E69/ai_BotRetreatWeapons.json": "967280ee1352ec17ac3abba0eb75a6dd8b7c23ff828b8deea6de4032c6b30278",
       "config/GR8E69/ai_BotShadow.json": "00e1b38f6acd0d98a43d65b1b5be6f745e0b37bf950d5407ee4bece5c295fae1",
       "config/GR8E69/ai_BotShootEnemy.json": "25bff54bbd749f153ce93626b5d475192f221bc96779a2c5067e81ab279430f1",
@@ -6065,10 +6066,8 @@
       "config/GR8E69/collision_volume_dtor.json": "8ebaf1c5711afddd21143366432d5a93e3cab4955a64a536079595e7df961ad1",
       "config/GR8E69/collisionvolume.json": "a360590b9e54eb2830ee70b8ccb7bd1ab64783469d91bd35518a796bb4d4ff7f",
       "config/GR8E69/collisionvolume_ctor.json": "1cd7798c387aced98950eda6770d628d8e632260c24bad508e72302c54580be7",
-      "config/GR8E69/comparisons/ai_BotRetreatHealth.json": "6091b177a3cdef67fb0d657c6efb563d8fa073cab1ecd7ae11d1da2828ebc978",
-      "config/GR8E69/comparisons/game_glare_resource.json": "9185d6f70f49fa6ce7cd3da0308828499e9cbd6d4d3a3ed8f2c432cb63f1a135",
       "config/GR8E69/comparisons/hud_draw_hit.json": "775e172f309051f25337bc977320d27b957b6996eca8a4a147e06e64e843b4eb",
-      "config/GR8E69/comparisons.json": "2af861354d5ec1459d2e4dddf1a8be8300ae2f57144c3957239a42d18f5e4085",
+      "config/GR8E69/comparisons.json": "3a8161f3f254e713295f4c8c0897baca237fad180a61a417522dc21902edefb4",
       "config/GR8E69/compartment_clamp_color.json": "57e8fc5d6c7f26900bc695bde6dc0f6058bbe17ab71d8f31bc140d28e98665a1",
       "config/GR8E69/compartment_class.json": "e200db3922574fea1fda296621d88f1032c34b49d2d8771f4ecd73d2ffb94f23",
       "config/GR8E69/compartment_cull.json": "76339ab5143d324a2731d507b3fac8662e1726a65a1e1d18b515cefb192e3a5a",
@@ -6859,6 +6858,7 @@
       "config/GR8E69/game_glare_manager.json": "b5aebb19cbe04324ffd755f57d2f550f69d0ea39a320e5606ddc40abbc63e326",
       "config/GR8E69/game_glare_node.json": "571e74aad85a7af43da4960952c4709b6126898097593cdc607fe38fa24e5acb",
       "config/GR8E69/game_glare_position.json": "18183e8bc7641bfa5058c4826de822f2808cdaf08e7481a6d126e8cc5e9377b2",
+      "config/GR8E69/game_glare_resource.json": "f481f6d6bcb658459919b4ac105c2dcbeb216be53265d98dd8b627491154da2e",
       "config/GR8E69/game_glare_static.json": "a7e30bb094c380ab94e99c596dc6f9513f2f2ffc3a0afa22a574cdf0c2b280d0",
       "config/GR8E69/game_glare_visible.json": "a154910772659a68cc7f238df21cc730cdaed339deb73d0db6620366580930d9",
       "config/GR8E69/game_lifetime.json": "73ea90c23c991387c96846c566da20339717d37be9766857eeb591d0f7e52708",
@@ -7765,7 +7765,7 @@
       "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
       "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
       "config/GR8E69/profile_total_reset.json": "cfeb7e9dbec7b72dd096428c97077c7904b7037279d65ac6ba9eefa256011412",
-      "config/GR8E69/project.json": "e37e74aee0449871486effab51d9b23008bd07d4379dcdbed1a2748c655050dc",
+      "config/GR8E69/project.json": "a7ef873bad7ed18d66ba9eded0f1b88f72b6be2ac83c9f53c2064d6ff9520564",
       "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
       "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
       "config/GR8E69/projectile_exclusion_pair.json": "99afd0db09aa6eccc73fda17bb9ac1d24a6fe107780f8cf54fb758360cd20ef0",
@@ -9572,54 +9572,6 @@
         "target_object_sha256": "d2ee232ad93484df8c84c8d066fd964728ed018aed276c0bcf163903b4ed580a",
         "diff_object_sha256": "f72a60ebee86c06276d222275d96dbac03e31d6b54738bedd0eb4d0d285e7895",
         "diff_sha256": "252fa893a3daa8749e6ef89ed5eff7e0c1164dda736ecb0d80e36d50b06cbaac"
-      },
-      {
-        "id": "compare_game_glare_resource",
-        "functions": [
-          {
-            "name": "Init__14CGlareResourceP24LevelFileContentsStruct_",
-            "address": "0x8006d208",
-            "size": 396,
-            "binding": 1,
-            "compiled_address": "0x8006d208",
-            "compiled_size": 396,
-            "target_sha256": "bff1489b6445e2d7ca7a9cd5636e111e902e2fb7f45602a0805236f12eee8807",
-            "compiled_sha256": "f74fc9480119da4c8dafb38ea409e289a1c24e323de8485b9c4dbbef1de08a05",
-            "differing_bytes": 1,
-            "status": "partial",
-            "objdiff_percent": 99.94949,
-            "fuzzy_match_percent": 99.94949
-          }
-        ],
-        "object_sha256": "0c715fbe3f288db9524b941d7d0bae0f20f427e3aa3c99cf845c5597ddc2c6f0",
-        "linked_sha256": "2e2c13565a5e506126eee042bd9b633f8c170e8ea13518b7959c0128a36d8eb5",
-        "target_object_sha256": "27e01abefed3658fb41f1b94ff0ba27df3000dfb54e64d57f8c6ec04135aa095",
-        "diff_object_sha256": "39a8a3e0f330f43423ae60e97dbeea9d1faa5fc07fd6f60abccfcdfa2798e5cc",
-        "diff_sha256": "b84d2b2dc6c8bc1116d6106392abb98830d22ab685b8abaec985aa2ac9f80b2d"
-      },
-      {
-        "id": "compare_ai_BotRetreatHealth",
-        "functions": [
-          {
-            "name": "RetreatForHealth__10CBotObject",
-            "address": "0x8009898c",
-            "size": 164,
-            "binding": 1,
-            "compiled_address": "0x8009898c",
-            "compiled_size": 164,
-            "target_sha256": "46a5f470ea56064da9df58fd0e293c157a83c2e6938f983d3fe7814fe0e34538",
-            "compiled_sha256": "39e6aab4570a00382a921abd530e53c25485e993af9a1cd86798119413c04582",
-            "differing_bytes": 3,
-            "status": "partial",
-            "objdiff_percent": 99.756096,
-            "fuzzy_match_percent": 99.756096
-          }
-        ],
-        "object_sha256": "6ce4468b568e7d249e76db4641fd5a93a496422fb1e929a53394c594e1905231",
-        "linked_sha256": "260d022ecffffbb526ff86cea728b48be7ef331ac124c1d083d39c4f18a195a3",
-        "target_object_sha256": "12764670231135bf3d2ab1a3520e9b286e128a563945521f7dcc5be1bb9eedde",
-        "diff_object_sha256": "e424fa9660908d652da8d027de534bf9aca98b9e1e3fffdcc5392798c1b33b26",
-        "diff_sha256": "c9f56a825e42959c76e619290b7feb8f8f8e37292f62a24aade8f3e1051baa63"
       }
     ]
   },
@@ -9629,16 +9581,16 @@
   "dol_sha1": "6abed07aefb9be8cb2cd3c4e0fa53a1fde8db04d",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 2490920,
+    "matching_code_bytes": 2491480,
     "total_executable_code_bytes": 2492032,
-    "percent": 99.95537778006062,
+    "percent": 99.97784940161281,
     "categories": {
-      "reconstructed_game": 2043184,
+      "reconstructed_game": 2043744,
       "restored_library": 447736
     },
     "unsized_assembly_bytes": 13568,
     "unsized_c_bytes": 244,
-    "matching_functions": 9846
+    "matching_functions": 9848
   },
   "input_sha256": {
     "config/GR8E69/AICallbackStackSwitch.json": "18a48f20613c08ab0dd85bb0251179f36a4aa1270df4b6b44d19d90ece7d9831",
@@ -10026,6 +9978,7 @@
     "config/GR8E69/ai_BotReset.json": "35b3c9e2f6337c1bace44b411e34788ebd42c0ccd851e0bc1f09a6aa34294e13",
     "config/GR8E69/ai_BotRespawn.json": "52cca0a54290e270a8fb7076d6b11540ead3bf1e91cc3af79e5a63b8490774a2",
     "config/GR8E69/ai_BotRetreatAmmo.json": "7504af64b657498b0d660f9c9470f9fefbd919204b29fbca64b1e813926faf27",
+    "config/GR8E69/ai_BotRetreatHealth.json": "e910b6b1f89072dca7ec752b7907bbfe0b86d213374c066f512c4f28005773d1",
     "config/GR8E69/ai_BotRetreatWeapons.json": "967280ee1352ec17ac3abba0eb75a6dd8b7c23ff828b8deea6de4032c6b30278",
     "config/GR8E69/ai_BotShadow.json": "00e1b38f6acd0d98a43d65b1b5be6f745e0b37bf950d5407ee4bece5c295fae1",
     "config/GR8E69/ai_BotShootEnemy.json": "25bff54bbd749f153ce93626b5d475192f221bc96779a2c5067e81ab279430f1",
@@ -10501,10 +10454,8 @@
     "config/GR8E69/collision_volume_dtor.json": "8ebaf1c5711afddd21143366432d5a93e3cab4955a64a536079595e7df961ad1",
     "config/GR8E69/collisionvolume.json": "a360590b9e54eb2830ee70b8ccb7bd1ab64783469d91bd35518a796bb4d4ff7f",
     "config/GR8E69/collisionvolume_ctor.json": "1cd7798c387aced98950eda6770d628d8e632260c24bad508e72302c54580be7",
-    "config/GR8E69/comparisons/ai_BotRetreatHealth.json": "6091b177a3cdef67fb0d657c6efb563d8fa073cab1ecd7ae11d1da2828ebc978",
-    "config/GR8E69/comparisons/game_glare_resource.json": "9185d6f70f49fa6ce7cd3da0308828499e9cbd6d4d3a3ed8f2c432cb63f1a135",
     "config/GR8E69/comparisons/hud_draw_hit.json": "775e172f309051f25337bc977320d27b957b6996eca8a4a147e06e64e843b4eb",
-    "config/GR8E69/comparisons.json": "2af861354d5ec1459d2e4dddf1a8be8300ae2f57144c3957239a42d18f5e4085",
+    "config/GR8E69/comparisons.json": "3a8161f3f254e713295f4c8c0897baca237fad180a61a417522dc21902edefb4",
     "config/GR8E69/compartment_clamp_color.json": "57e8fc5d6c7f26900bc695bde6dc0f6058bbe17ab71d8f31bc140d28e98665a1",
     "config/GR8E69/compartment_class.json": "e200db3922574fea1fda296621d88f1032c34b49d2d8771f4ecd73d2ffb94f23",
     "config/GR8E69/compartment_cull.json": "76339ab5143d324a2731d507b3fac8662e1726a65a1e1d18b515cefb192e3a5a",
@@ -11295,6 +11246,7 @@
     "config/GR8E69/game_glare_manager.json": "b5aebb19cbe04324ffd755f57d2f550f69d0ea39a320e5606ddc40abbc63e326",
     "config/GR8E69/game_glare_node.json": "571e74aad85a7af43da4960952c4709b6126898097593cdc607fe38fa24e5acb",
     "config/GR8E69/game_glare_position.json": "18183e8bc7641bfa5058c4826de822f2808cdaf08e7481a6d126e8cc5e9377b2",
+    "config/GR8E69/game_glare_resource.json": "f481f6d6bcb658459919b4ac105c2dcbeb216be53265d98dd8b627491154da2e",
     "config/GR8E69/game_glare_static.json": "a7e30bb094c380ab94e99c596dc6f9513f2f2ffc3a0afa22a574cdf0c2b280d0",
     "config/GR8E69/game_glare_visible.json": "a154910772659a68cc7f238df21cc730cdaed339deb73d0db6620366580930d9",
     "config/GR8E69/game_lifetime.json": "73ea90c23c991387c96846c566da20339717d37be9766857eeb591d0f7e52708",
@@ -12201,7 +12153,7 @@
     "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
     "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
     "config/GR8E69/profile_total_reset.json": "cfeb7e9dbec7b72dd096428c97077c7904b7037279d65ac6ba9eefa256011412",
-    "config/GR8E69/project.json": "e37e74aee0449871486effab51d9b23008bd07d4379dcdbed1a2748c655050dc",
+    "config/GR8E69/project.json": "a7ef873bad7ed18d66ba9eded0f1b88f72b6be2ac83c9f53c2064d6ff9520564",
     "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
     "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
     "config/GR8E69/projectile_exclusion_pair.json": "99afd0db09aa6eccc73fda17bb9ac1d24a6fe107780f8cf54fb758360cd20ef0",
@@ -14964,7 +14916,7 @@
     "src/ai/BotReset.cpp": "8bbcff44cfd4566a47e340d61825d67c5a1834341cc7109698c62277df49500d",
     "src/ai/BotRespawn.cpp": "05604d98db95c79ea2d0f326e906fa0c038c9e83237dbdce8ea4a6a1cfc3e497",
     "src/ai/BotRetreatAmmo.cpp": "7df08fe2b50022d0a047412762b742197b68b6439bf1d8a6e170776e4dab8ee8",
-    "src/ai/BotRetreatHealth.cpp": "eb91c446700abdb6d40521583068e20799456ecf20db50aeea3425dc69ef0cd3",
+    "src/ai/BotRetreatHealth.cpp": "db03e0d866774efdd7e58c37beee06af80a44d1d83b78d7e2f5c9c5924579482",
     "src/ai/BotRetreatWeapons.cpp": "e96f4dedfb1fce156cf7c31700b81e9409a50f90ea7f7df0cd1c7b98b7801eeb",
     "src/ai/BotShadow.cpp": "80b8ae98af089dacb030e7dd03bd292bc44cbd8f9af50e1f0375aa8472b72486",
     "src/ai/BotShootEnemy.cpp": "7424792db07ae6447226ffb254175b342c1d2b92e984b96ba3361c7f28b8fa6a",
@@ -16560,7 +16512,7 @@
     "src/game/framecount.cpp": "7b76621f1a2f5b452b4ee73c31317598062c4e3c5a4b7693d71b5f1371ef7931",
     "src/game/game_glare_node.cpp": "7b0edc8eb3e361aaf407a9fb90e1b84d205a573e2635040be10b270b574fa6c9",
     "src/game/game_glare_position.cpp": "c5251cb2d6b9c2094980c7638d4c5a38b632e3e6ffa49df9450c56a898cc5df8",
-    "src/game/game_glare_resource.cpp": "1e5f21fed24658cc7621d739657586f00adf9affc0569d8302b57efc707027f6",
+    "src/game/game_glare_resource.cpp": "40f7016bc39edc9ba98107544da9167e33deffc07768e5f6b9670239c449f97d",
     "src/game/game_glare_visible.cpp": "a6fcd03b452b3b2b5baeb1e6fb2152e044f0bf4e82bbe9643c969c5cdd12b286",
     "src/game/game_lifetime.cpp": "6361b6d49917cd74cffcd084457833fd73614c289fb249f7340a684bbf52bc1c",
     "src/game/game_sprite_coord.cpp": "d670987b66d11a2d6575c1445a391235effa21a768045209f5969e29464e16d3",
@@ -66896,8 +66848,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "84f00af64469981fc1cde2eee9288d34df7b546abb4e335eefc03345e4ee694c",
-      "linked_sha256": "cfb9f5e1d00a74cfebd9ef72e2b41fe2de2df8da09b843a08c1217f69a546683"
+      "object_sha256": "e56af1579c3ddcc6c4e13b10e9245e9432128318a0419ef8c8464b36a5b5986b",
+      "linked_sha256": "327a5f4332389c45111bb47d385689dcf6b5e0899be8b5755f00f8a58324fd46"
     },
     {
       "id": "handler_difficulty",
@@ -73723,8 +73675,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "8ed07eb39cf6a1a196740ca07ed31859800adb486739153381797716b316156d",
-      "linked_sha256": "b57a8e0a18c573e3f9490f39792d137d43e59c9755c28621790a0585a33f9219"
+      "object_sha256": "09f4b8ee9228a731d6d3901840825878f03ee443d57f186d4749969c40e0fc62",
+      "linked_sha256": "2e09c21128fb0ff0d4260059a71236454e446f11ad85919c868d39cb9a9295ea"
     },
     {
       "id": "stl_80290350",
@@ -73741,8 +73693,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "a52fb2b6207a5690cf1a5001c9dbb46d6869e4981aab42dd9609c2a58a1f64de",
-      "linked_sha256": "0c4f4e9a5d0103fdb8fc627fe5ad192e603d55edfe2f788416a418777e1c7406"
+      "object_sha256": "0352fa0102994e5511752f4850d4748ac04f23c99c2e194d05067826c6a30e0a",
+      "linked_sha256": "368071584b1f1323f4177b6c4e9d0814b20b87b50874bb94cc229e364f69b8b0"
     },
     {
       "id": "stl_802908b8",
@@ -73759,8 +73711,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "c436e118fd0d558956a29bc656e36b492ce4b4f242faddebd3030f3d59b7c21d",
-      "linked_sha256": "34f4cb3d2a8b0e5e7be17306f08c1961ea786e4c6cd57c88aaf3d1c77cf69187"
+      "object_sha256": "db4705a2a6042c80000d60e14aafee496e89538bf0c9d6e440b486ba29a4b278",
+      "linked_sha256": "ed8e261a571ccd508743b95d210c0abaa4b501b2ab183df8c98796ebba6a6244"
     },
     {
       "id": "ai_OperationBase",
@@ -89507,8 +89459,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "4e2769d7311dafae804f55d4cbe143916425978792273e4caee44b2b9a8c5047",
-      "linked_sha256": "8e35e63417593ea71de0022fb188629007389654c6c19a3cb928e842b5866a7f"
+      "object_sha256": "50cff62a3dec86670528c7c8d3968d3d994e880c6ccc39efc3d7e4b8df023f0e",
+      "linked_sha256": "2513f8fe70ece9cf8da2efb3d41d21edcff75090ee95e8a3cf1c979fa7ac4d21"
     },
     {
       "id": "cdb_triangle_sphere",
@@ -102087,6 +102039,42 @@
       "discarded_functions": [],
       "object_sha256": "fbe6714dddc4ba400bef8a9d32abec654a0d6166058680eb20db75084ea54342",
       "linked_sha256": "9e45b20ad64b4ee9e2288d85f49f9dd931ce9e89fff10e176e8c1799491c42d8"
+    },
+    {
+      "id": "game_glare_resource",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 396,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "beb2a91960f3f50d59c255d2bfc7226cf48c917770c253516186892f544dfece",
+      "linked_sha256": "f94630537e1e5edd0156b3766bbeba5944d8e0e6dffb3f89bd4ad190e0fe8ffd"
+    },
+    {
+      "id": "ai_BotRetreatHealth",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 164,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "45f943778540defa8c72f37f066e037dfc4005b362b7f26baafdde9c01a221dd",
+      "linked_sha256": "c4d1579b872aad6958fd2923bd8a3305a2bf9ddf333c4b31a6fa0b097cb89fd5"
     }
   ],
   "code_map": {
@@ -102104,30 +102092,6 @@
       }
     ],
     "units": [
-      {
-        "name": "Unknown file/.text @ 8006d208",
-        "ranges": [
-          {
-            "address": "0x8006d208",
-            "size": 396,
-            "kind": "function",
-            "name": "Init__14CGlareResourceP24LevelFileContentsStruct_",
-            "evidence": "unknown-file"
-          }
-        ]
-      },
-      {
-        "name": "Unknown file/.text @ 8009898c",
-        "ranges": [
-          {
-            "address": "0x8009898c",
-            "size": 164,
-            "kind": "function",
-            "name": "RetreatForHealth__10CBotObject",
-            "evidence": "unknown-file"
-          }
-        ]
-      },
       {
         "name": "Unmatched files/HeadsUpDisplay.cpp [inferred file group]",
         "file_record": 254,

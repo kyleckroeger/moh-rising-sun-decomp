@@ -1,8 +1,6 @@
 {
   "schema_version": 1,
   "units": [
-    "comparisons/hud_draw_hit.json",
-    "comparisons/game_glare_resource.json",
-    "comparisons/ai_BotRetreatHealth.json"
+    "comparisons/hud_draw_hit.json"
   ]
 }

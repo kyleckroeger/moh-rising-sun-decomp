@@ -821,15 +821,21 @@ raises the point by that distance plus 0.01.
 
 ## Movement comparisons
 
-`CBotObject::RetreatForHealth` is a [guarded comparison](../src/ai/BotRetreatHealth.cpp).
-The compiled function and the target both occupy 164 bytes. Three bytes
-differ (99.756096% objdiff similarity). The load at +0x24 and comparison
-at +0x28 use r0 where the original uses r9.
+[`CBotObject::RetreatForHealth`](../src/ai/BotRetreatHealth.cpp) matches
+all 164 code bytes at `0x8009898c`. The local pair contains the current
+enemy pointer and a null terminator. ProDG allocates the pair together
+and uses r9 for the pointer load at +0x24 and the comparison at +0x28.
+It eliminates the initialization of the second slot. A scalar or a
+one-element array uses r0 instead. This is an inferred local variable,
+with no evidence of a second enemy read or an array in the original
+source.
 
-GR8E69 samples health, then compares `enemyInView` to null. The health
-comparison overwrites that result before any branch uses it. Giving both
-paths the same inline health check reproduces the unused comparison.
-The original purpose of that check and the zero adjustment is unknown.
+GR8E69 samples health, then compares `enemyInView` to null without
+dereferencing it. Both branches in the reconstruction apply the same
+inline health test. ProDG's final jump optimization merges those tests
+and leaves the pointer comparison in place. The floating-point comparison
+overwrites its result before any branch uses it. The original purpose of
+that check and the zero adjustment is unknown.
 
 The health check adds zero times 0.5 to the sample in a fused operation,
 then divides by maximum hit points. A ratio at or above

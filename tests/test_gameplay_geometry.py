@@ -157,21 +157,49 @@ class GameplayGeometry(unittest.TestCase):
             self.assertEqual([c[1] for c in calls[1:]], [2, 16, 3][:min(count, limit)])
 
     def test_retreat(self):
-        def run(r, health, enemy, random):
+        from unicorn import UC_HOOK_MEM_READ
+
+        def run(r, health, maximum, skill, enemy, random):
+            seen = []
             r.wr(OBJ + 5544, DATA)
             r.wr(OBJ + 6672, enemy)
-            r.wf(DATA + 1844, 100)
-            r.wf(OBJ + 6884, 0.5)
-            r.at('GetHealth__10CBotObject', lambda: r.fw(1, health))
-            trace(r, 'rand', 0, random)
-            return r.call('RetreatForHealth__10CBotObject', OBJ), r.trace
+            r.wf(DATA + 1844, maximum)
+            r.wf(OBJ + 6884, skill)
 
-        for enemy in (0, SECOND):
-            # 65% of half the maximum is exactly 32.5 after single-precision rounding.
-            for health, random, retreat in [(90, 0, 0), (32.5, 0, 0), (32.49, 31, 1),
-                                             (20, 31, 1), (20, 32, 0), (20, 4097, 1)]:
-                result, calls = self.check('ai_BotRetreatHealth', run, health, enemy, random)
-                self.assertEqual((result, len(calls)), (retreat, int(health < 32.5)))
+            def sample():
+                seen.append('health')
+                r.fw(1, health)
+
+            r.at('GetHealth__10CBotObject', sample)
+            r.u.hook_add(UC_HOOK_MEM_READ, lambda *args: seen.append('enemy'),
+                         begin=OBJ + 6672, end=OBJ + 6672)
+            trace(r, 'rand', 0, random)
+            return r.call('RetreatForHealth__10CBotObject', OBJ), seen, r.trace
+
+        # Health at the threshold skips the roll. Only its low twelve bits count.
+        cases = (
+            # health, maximum, skill, random, roll expected, retreat
+            (90, 100, 0.5, 0, False, 0),
+            (32.5, 100, 0.5, 0, False, 0),
+            (32.49, 100, 0.5, 31, True, 1),
+            (20, 100, 0.5, 31, True, 1),
+            (20, 100, 0.5, 32, True, 0),
+            (20, 100, 0.5, 4097, True, 1),
+            (20, 50, 0.5, 0, False, 0),
+            (20, 50, 0, 0, True, 1),
+            (0, 100, 1, 0, False, 0),
+            (float('nan'), 100, 0.5, 31, True, 1),
+        )
+        # The game reads the pointer but never dereferences it. Use an unmapped
+        # address to catch any extra attempt to load the enemy record.
+        for enemy in (0, SECOND, 0x13572468):
+            for health, maximum, skill, random, roll, retreat in cases:
+                with self.subTest(enemy=enemy, health=health, maximum=maximum, skill=skill, random=random):
+                    result, seen, calls = self.check(
+                        'ai_BotRetreatHealth', run, health, maximum, skill, enemy, random)
+                    self.assertEqual(seen, ['health', 'enemy'])
+                    self.assertEqual(calls, [('rand',)] if roll else [])
+                    self.assertEqual(result, retreat)
 
     def test_lagged_vector(self):
         def run(r):
