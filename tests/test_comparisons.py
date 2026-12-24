@@ -54,9 +54,9 @@ class NativeComparisons(unittest.TestCase):
         from audit import load_target
         _, cls.original = load_target()
         cls.units = [u for u in load_comparisons(ROOT)
-                     if u["id"] in ("compare_handler_mp_bot_menu", "compare_script_sound_dispatch",
+                     if u["id"] in ("compare_game_glare_resource", "compare_script_sound_dispatch",
                                      "compare_handler_mp_options_init")]
-        cls.unit = next(u for u in cls.units if u['id'] == 'compare_handler_mp_bot_menu')
+        cls.unit = next(u for u in cls.units if u['id'] == 'compare_script_sound_dispatch')
         cls.work = ROOT / 'build/comparisons' / cls.unit['id']
         cls.obj = Elf32((cls.work / 'compiled.o').read_bytes())
         cls.linked_data = (cls.work / 'compiled.elf').read_bytes()
@@ -74,11 +74,17 @@ class NativeComparisons(unittest.TestCase):
                                          Elf32((work/'compiled.elf').read_bytes()), unit)
             partials += [f for f in records if f['status'] == 'partial']
         self.assertCountEqual([(f['size'], f['differing_bytes']) for f in partials],
-                              [(684, 246), (540, 367), (1360, 185)])
+                              [(396, 1), (540, 367), (1360, 185)])
 
     def test_partial_unit_still_fails_exact_build_verification(self):
-        with self.assertRaisesRegex(ValueError, 'Compiled source bytes differ'):
+        # The sound dispatcher has an extra three words. Glare has the
+        # original section sizes and differs in a single register field.
+        with self.assertRaisesRegex(ValueError, 'Linked source sections differ'):
             verify_unit(self.original, Elf32(self.linked_data), self.unit)
+        glare = next(u for u in self.units if u['id'] == 'compare_game_glare_resource')
+        path = ROOT / 'build/comparisons' / glare['id'] / 'compiled.elf'
+        with self.assertRaisesRegex(ValueError, 'Compiled source bytes differ'):
+            verify_unit(self.original, Elf32(path.read_bytes()), glare)
 
     def test_context_may_not_be_reclassified_as_new_source(self):
         unit = copy.deepcopy(self.unit)

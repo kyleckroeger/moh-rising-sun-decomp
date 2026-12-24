@@ -45,9 +45,7 @@ static const struct { char text[8]; } PlayerCharacter __attribute__((section(".r
 static const struct { char text[8]; } NonPlayerCharacter __attribute__((section(".rodata.options"))) = {"NChar%d"};
 static const struct { char text[20]; } UndoChanges __attribute__((section(".rodata.options"))) = {"MPBot Undo Changes"};
 static const struct { char text[20]; } MPBotParentClose __attribute__((section(".rodata.MPBotParentClose"))) = {"MPBot Parent Close"};
-#ifdef DECOMP_COMPARE
 static const struct { char text[12]; } PlayerName __attribute__((section(".rodata.player_name"))) = {"PLAYER_%d"};
-#endif
 
 int HandlerMPBots::Init(const char *) {
     int i;
@@ -318,14 +316,14 @@ int HandlerMPBots::HandleEvent(unsigned int event, FEObject *, unsigned long) {
     return 0;
 }
 
-#ifdef DECOMP_COMPARE
 void HandlerMPBots::SetOptionsProperties() {
     int pad = 0;
     int mask = g_Shell.mpPlayerCount;
     int human = 0;
     Options()->bots = 0;
     Options()->players = 0;
-    for (unsigned int y = 0; y < 2; ++y) {
+    unsigned int y;
+    for (y = human = 0; y < 2; ++y) {
         for (unsigned int x = 0; x < 4; ++x) {
             int index = x + 4 * y;
             if (PlayerBoxes[x][y].bot && PlayerBoxes[x][y].skin != 16) {
@@ -336,12 +334,13 @@ void HandlerMPBots::SetOptionsProperties() {
                 Slots()[index].skin = -1;
                 if (!PlayerBoxes[x][y].bot) {
                     for (pad = 0; pad < 4; ++pad) {
+                        ShellManager &shell = g_Shell;
                         int bit = 1 << pad;
                         if (mask & bit) {
                             sprintf(temp, PlayerName.text, pad + 1);
-                            FELocalizer *const &localizer = g_Shell.localizer;
+                            mask &= ~bit;
                             int lang = GetCurrentLanguage();
-                            FEWideString *text = localizer->GetString(temp, lang);
+                            FEWideString *text = shell.localizer->GetString(temp, lang);
                             sprintf(temp, "PlayerText%d", index);
                             FEStringObject *object = (FEStringObject *)package->FindObjectByName(temp);
                             char *name = text->Convert(temp);
@@ -351,10 +350,12 @@ void HandlerMPBots::SetOptionsProperties() {
                             Slots()[index].skin = Players()[human].skin =
                                 PlayerBoxes[x][y].skin + 15 * PlayerBoxes[x][y].team - 1;
                             Players()[human].team = PlayerBoxes[x][y].team;
-                            ++Options()->players;
-                            mask &= ~bit;
                             ++human;
-                            pad = 4; // Consume just one controller per human slot.
+                            // Keep the count update separate for ProDG register allocation.
+                            do {
+                                ++Options()->players;
+                            } while (false);
+                            break;
                         }
                     }
                 }
@@ -362,4 +363,3 @@ void HandlerMPBots::SetOptionsProperties() {
         }
     }
 }
-#endif

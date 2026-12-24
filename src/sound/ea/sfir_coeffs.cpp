@@ -1,7 +1,6 @@
 // Adapted from Frontline src/ea/sfir.c (CC0) with Codex. See docs/research/frontline-audio.md.
 // FIR coefficient design for the sound filters: a windowed-sinc low-pass,
 // high-pass or band-pass response for the 8-tap symmetric filter.
-#if defined(DECOMP_COMPARE)
 struct SNDFIRSTATE {
     float history[8];
     float coeffs[5];
@@ -30,27 +29,28 @@ void calcFIRCoeffs(SNDFIRSTATE* state, int type) {
 
     const SNDFIRSTATE &band = *state;
     SetupFIR(half, mid, type, state);
+    SNDFIRSTATE &filter = *state;
     switch (type) {
     case 2:
-        state->coeffs[mid] = state->high;
+        filter.coeffs[mid] = state->high;
         for (i = 1; i <= HalfOrder; i++) {
             x = 3.1415927f * (float)i;
-            state->coeffs[HalfOrder - i] = SNDI_sin(state->high * x) / x;
+            filter.coeffs[HalfOrder - i] = SNDI_sin(state->high * x) / x;
         }
         break;
     case 3:
-        state->coeffs[mid] = state->low;
+        filter.coeffs[mid] = state->low;
         for (i = 1; i <= HalfOrder; i++) {
             x = 3.1415927f * (float)i;
-            state->coeffs[HalfOrder - i] = SNDI_sin(state->low * x) / x;
+            filter.coeffs[HalfOrder - i] = SNDI_sin(state->low * x) / x;
         }
         break;
     case 4:
-        state->coeffs[mid] = band.high - band.low;
+        filter.coeffs[mid] = band.high - band.low;
         for (i = 1; i <= HalfOrder; i++) {
             x = 3.1415927f * (float)i;
-            state->coeffs[HalfOrder - i] = 2.0f * SNDI_sin((band.high - band.low) * (x * 0.5f))
-                                   * SNDI_cos((band.high + band.low) * (x * 0.5f)) / x;
+            filter.coeffs[HalfOrder - i] = 2.0f * SNDI_sin((band.high - band.low) * (x * 0.5f))
+                                    * SNDI_cos((band.high + band.low) * (x * 0.5f)) / x;
         }
         break;
     }
@@ -80,7 +80,9 @@ void calcFIRCoeffs(SNDFIRSTATE* state, int type) {
     } while (false);
     if (!(sum >= 0.0f))
         sum *= -1.0f;
-    for (i = 0; i <= half; i++)
-        state->coeffs[i] /= sum;
+    // Walk the stored half of the response from its left edge to the center.
+    float *center = &state->coeffs[half];
+    float *left = center - HalfOrder;
+    for (i = 0; i <= HalfOrder; ++i)
+        left[i] /= sum;
 }
-#endif

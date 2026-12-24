@@ -186,19 +186,21 @@ its address. The scoped handle shares the ownership rules used by
 `RestartGame`. Its allocation constructor models that observed ABI. The
 128-byte read of `opening.bnr` precedes shutdown.
 
-The [entry point](../src/game/moh_main.cpp) groups the shell mission and
-intro movie in a local `TitleSetup` before starting the memory card. This
-inferred grouping keeps the value 1 live across the startup calls. It does
-not establish a historical type. The compiled function has the original
-size of 2,264 bytes. The number of differing bytes drops from 202 to 72
-and similarity rises from 98.28622% to 98.630745%. The register holding
-the intro choice and later instruction scheduling still differ.
+The [entry point](../src/game/moh_main.cpp) sets the shell mission and
+intro movie after the card popup class initializes. Single-pass scopes
+keep both values live through startup and preserve the order of operations
+on the restart paths. Those scopes are inferred. All 2,264 bytes line up
+except for seven register fields at offsets +0x59c through +0x5c8. The
+profile lookup for `SoundSetVolumes` uses r9 and r11 in the opposite roles.
+The current comparison measures 99.91166% similarity.
 
 The [PowerPC fixture](../tests/test_moh_boot.py) runs six cases up to the
 first `CurrentLevelIsShell` call. It checks the cold-start mission and movie,
 the alternate path through the loader word at +0x58, and valid game data
 with both loading-screen branches. A validity word of 2 takes the same path
-as zero. The rest of the game loop is outside this check. The verified
+as zero. A separate check enters the block at +0x584, changes the settings
+pointer during `ClearTimer` and compares both volume arguments for each
+of the four profiles. The complete loop remains untested. The verified
 image retains the original `main`.
 
 `mainloop_azimuth` shares the listener rotation with `GetAzimuthAndDistance`.

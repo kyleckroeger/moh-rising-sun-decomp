@@ -13,12 +13,15 @@ int CBotObject::RetreatForHealth() {
     static int RetreatChance = 32;
     const float &base = Adjustment;
     float adjustment = base;
-    float health = GetHealth();
-    const float &weight = Weight;
-    float ratio = (health + adjustment * weight) / aiObject->maxHitPoints;
-    const float &scale = Scale;
-    const float &full = Full;
-    float threshold = scale * (full - character.skills[1]);
+    float ratio, threshold;
+    do {
+        float health = GetHealth();
+        const float &weight = Weight;
+        ratio = (health + adjustment * weight) / aiObject->maxHitPoints;
+        const float &scale = Scale;
+        const float &full = Full;
+        threshold = (full - character.skills[1]) * scale;
+    } while (false);
     if (!(ratio >= threshold) && (rand() & 4095) < RetreatChance)
         return 1;
     return 0;

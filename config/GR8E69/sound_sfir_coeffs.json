@@ -1,7 +1,20 @@
 {
-  "id": "compare_sound_sfir_coeffs",
+  "id": "sound_sfir_coeffs",
   "source": "src/sound/ea/sfir_coeffs.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G8",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -30,11 +43,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "sfir.c",
-  "original_file_index": 3240,
-  "comparison_functions": [
-    "calcFIRCoeffs__FP11SNDFIRSTATEi"
-  ],
-  "context_units": [],
-  "evidence": "docs/research/frontline-audio.md",
-  "profile_from": "sound_sfir8.json"
+  "original_file_index": 3240
 }
