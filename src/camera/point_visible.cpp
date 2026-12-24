@@ -2,7 +2,6 @@
 #include "Camera.h"
 #include "DrawContext.h"
 
-#ifdef DECOMP_COMPARE
 extern "C" double fabs(double);
 
 // Projection retains clip-space w. CVector3 assignment would reset the
@@ -27,6 +26,11 @@ static inline void ProjectPoint(ClipPoint &out, const CVector3 &p, const CMatrix
     out.w = p.x * m.row[0].w + p.y * m.row[1].w + p.z * m.row[2].w + m.row[3].w;
 }
 
+static inline void ClearPoint(float *out) {
+    out[0] = 0.0f;
+    out[1] = 0.0f;
+}
+
 int CCamera::IsPointVisible(const CVector3 &point, CDrawContext &context) const {
     if (!worldToClipValid)
         const_cast<CCamera *>(this)->UpdateWorldToClip();
@@ -47,10 +51,8 @@ int CCamera::IsPointVisible(const CVector3 &point, CDrawContext &context) const 
     if (!(p.z >= -limit))
         code |= 32;
     context.clipFlags = code & 63;
-    context.screenLowX = 0.0f;
-    context.screenLowY = 0.0f;
-    context.screenHighX = 0.0f;
-    context.screenHighY = 0.0f;
-    return !((unsigned char)context.clipFlags);
+    context.screenLow[0] = 0.0f;
+    context.screenLow[1] = 0.0f;
+    ClearPoint(context.screenHigh);
+    return !context.clipFlags;
 }
-#endif

@@ -25,18 +25,32 @@ index is at least ten. This also rejects zero by unsigned wraparound.
 Sharing the check in a statement macro reproduces the argument scheduling
 for both message-table lookups.
 
-## Guarded comparisons
+## Subtitle queue
 
-- `DisplaySubtitle` at 0x8017af0c measures 97.88% in objdiff. The leading
-  caret bypasses the language preference check. Backslash-n, bracketed
-  decimal delays and a 40-character boundary determine line breaks. The
-  20-entry queue retains existing end times before scheduling new lines.
-  Queue insertion, parsing and floating-point scheduling still differ.
-  The input is assumed to contain well-formed markers and a positive line
-  limit. No additional malformed-input policy is inferred.
+[DisplaySubtitle](../../src/ui/pum_messages.cpp) at `0x8017af0c` remains a
+guarded comparison. The leading caret bypasses the language preference
+check. Backslash-n, bracketed decimal delays and a 40-character boundary
+determine line breaks. The 20-entry queue retains existing end times before
+scheduling new lines. The code assumes well-formed markers and a positive
+line limit.
+
+Passing the end sentinel explicitly to the insertion helper keeps its
+address outside the parser loop and restores the 408-byte frame. The trim
+loop checks for an empty span before reading the previous character.
+
+The next three functions in `pumhandler.cpp` are the constructor, destructor
+and `Load` method of `CUserMessageTable`. Compiling them with the parser
+reproduces the contiguous 152-byte constant pool at `0x802ad360` with an
+ordinary `10.0f` multiplier. This restores the floating-point register
+allocation. All 636 bytes of the three message-table functions stay exact
+and linked. The parser itself matches the original size of 2,524 bytes
+and measures 99.96831% in objdiff. Four bytes differ from +0x550 through
++0x674 where the compiler swaps r24 and r26. It earns no linked credit.
 
 [Isolated PowerPC checks](../../tests/test_frontend_online_menus.py) cover
 five placements, clipping and duplicate refresh, subtitle suppression,
-forced text, line delays, queue allocation and objective index bounds. The
+forced text, line delays, queue allocation and objective index bounds.
+Eleven further cases check timing, color and queue links across repeated
+calls, including the 40-character boundary and the 20-entry limit. The
 checks stub allocation, UI services and string functions. They do not test
 in-game presentation.

@@ -165,14 +165,15 @@ class FontAndConversions(unittest.TestCase):
                     self.assertEqual(self.wrap(wide, text, 4),
                                      (BUFFER if owned else TEXT, owned, expected, trace))
 
-    def subtitle(self, path, wide, owned, pair, valid):
+    def subtitle(self, path, wide, owned, pair, valid, *, coordinates=(42, 9, 80, 33),
+                 shape_index=0, shapes=True):
         r = Run(path)
-        r.wr(OBJ + 16, DRIVER, BUFFER, TABLE, TABLE, OUT, 1, int(wide))
+        r.wr(OBJ + 16, DRIVER, BUFFER, TABLE if shapes else 0, TABLE, OUT, 1, int(wide))
         r.wr(TABLE + 8, 0x80000000)
         r.wr(TABLE + 16, 2 if valid else 3)
-        r.wr(TABLE + 32, 0, 0, 0, 0x1111, 0x2222)
+        r.wr(TABLE + 32, shape_index, 0, 0, 0x1111, 0x2222)
         r.wr(OUT, BUFFER)
-        r.wr(OUT + 4, 2 if pair else 1, 42, 9, 80)
+        r.wr(OUT + 4, 2 if pair else 1, *coordinates)
         r.at('GetNumberOfSubtitle__Q24RCMP17AV_SUBTITLE_ARRAY', lambda: 1)
         r.at('GetSubtitle__Q24RCMP17AV_SUBTITLE_ARRAYUi', lambda: TABLE)
         r.at('GetShape__CQ24EAGL3TAR', lambda: DRIVER)
@@ -189,6 +190,15 @@ class FontAndConversions(unittest.TestCase):
         r.at('WordWrapString__FP4FONTf' + suffix, wrap)
         r.call('CreateWrappedStrings__Q24RCMP11VD_SUBTITLE', OBJ)
         return r.trace, r.rd(TABLE + 40), r.rd(TABLE + 44), r.rd(TABLE + 48)
+
+    def test_subtitle_hotspot_width_and_fallback(self):
+        for shapes, index, width in ((True, 0, -35), (False, 0, 2**31), (True, 1, 2**31)):
+            with self.subTest(shapes=shapes, index=index):
+                for path in (None, self.path('ea_subtitle_wrap')):
+                    result = self.subtitle(path, False, False, True, True, coordinates=(12, 7, -23, 40),
+                                           shape_index=index, shapes=shapes)
+                    self.assertEqual(result, ([('narrow', BUFFER, TEXT, width)], BUFFER if index == 0 else 0,
+                                              TEXT, 0))
 
     def test_subtitle_ownership(self):
         for wide in (False, True):

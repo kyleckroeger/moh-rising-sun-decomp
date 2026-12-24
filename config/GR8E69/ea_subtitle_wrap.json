@@ -1,14 +1,23 @@
 {
-  "id": "compare_ea_subtitle_wrap",
+  "id": "ea_subtitle_wrap",
   "source": "src/ea/subtitle_wrap.cpp",
   "category": "reconstructed_game",
-  "profile_from": "ea_subtitle_display.json",
-  "evidence": "docs/Loading.md#subtitle-text-and-wrapping",
-  "strip_unused": false,
-  "comparison_functions": [
-    "CreateWrappedStrings__Q24RCMP11VD_SUBTITLE"
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
   ],
-  "context_units": [],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sn",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
   "sections": [
     {
       "name": ".text",

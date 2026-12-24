@@ -1,23 +1,22 @@
 # Collision distances and database traversal
 
-The later [scene and collision follow-up](scene-partials.md) matches the triangle nearest point, both box queries,
-sphere visibility and the four volume traversals. It also matches the
-line distance and the line query. Capsule visibility remains a comparison with a
-higher score.
-Measurements below are those of the original batch.
+All eleven GR8E69 functions in this batch now match and link. The
+[scene and collision follow-up](scene-partials.md) matched ten. The
+[capsule visibility follow-up](#capsule-visibility-follow-up) completes
+the set. The measurements and contact differences below describe the
+original partials.
 
-This follow-up reconstructs eleven complete GR8E69 functions spanning **14,920
-target code bytes**: two shared distance helpers, two box queries, two visibility
-functions, and five collision-database traversal/query functions. All eleven are
-maintained partial source. They use the shared ProDG 3.8.1 game profile
-(`-O2 -G0 -fno-exceptions -fno-implicit-templates`), inherited from
-`cdbgeom_box_plane.json`, and `DECOMP_COMPARE` body guards. Their original bytes
-remain in the verified image; this batch adds no exact or linked code credit.
+The original batch covered **14,920 target code bytes** across two
+shared distance helpers, two box queries, two visibility functions and
+five collision-database traversal and query functions. It used the shared
+ProDG 3.8.1 game profile (`-O2 -G0 -fno-exceptions -fno-implicit-templates`)
+from `cdbgeom_box_plane.json`. The guarded partials earned no exact
+or linked credit at that stage.
 
 AI assisted the source reconstruction, independent GameCube analysis and tests.
 Source filenames, helper names, locals and newly named storage fields are project
-choices, not recovered historical declarations. Original method names, parameter
-types and constness come from GR8E69 symbols.
+choices. Original method names, parameter types and constness come from
+GR8E69 symbols.
 
 ## References and attribution
 
@@ -192,10 +191,18 @@ CI validates the public snapshot and tests; it does not rebuild the game.
 ## Capsule visibility follow-up
 
 The [capsule projection](../../src/geometry/capsule_visibility.cpp) at
-`0x8014402c` still uses original bytes in the linked image. Its measured
-source now builds to 2,264 of the original 2,284 bytes. Scaling the four
-temporary points in the order A, C, D, B and passing the first operand
-of each bound by reference reduces differing bytes from 401 to 334.
-Similarity rises from 96.129600% to 96.352010%. The minimum and maximum
-comparisons still select the second operand on a tie and the first for an
-unordered comparison. Projected component reloads and register use differ.
+`0x8014402c` matches all 2,284 code bytes and its eight-byte constant pool.
+The four projected points are scaled in order A, B, C, D. The clipping
+tests visit them in reverse order, reusing a local for the absolute
+value of each point's W coordinate. The minimum and maximum comparisons
+select the second operand on a tie and the first for an unordered pair.
+
+The [draw context](../../include/game/DrawContext.h) represents the bounds
+as two X/Y pairs at +0x104 and +0x10c. Their offsets are unchanged.
+Storing the pairs through a helper reproduces the component reloads.
+The sphere projection still matches with this shared view. The
+[point visibility routine](script-firing.md) uses the same fields.
+
+The PowerPC visibility test compares projected bounds and clipping flags
+for both volumes over 2,000 randomized inputs, 2,000 camera cases and the
+boundary cases. The original Frontline attribution above still applies.

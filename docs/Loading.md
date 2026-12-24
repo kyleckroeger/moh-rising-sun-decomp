@@ -336,23 +336,28 @@ subtitle therefore still selects the first. `Coord` returns four floats.
 The choice of `COORD4` follows the return storage and does not establish a
 historical type name.
 
-[CreateWrappedStrings](../src/ea/subtitle_wrap.cpp) remains a comparison.
-The shape index selects a texture, and two hotspots override the subtitle
-width with the difference of their horizontal coordinates. A valid locale
-index selects the narrow or wide wrapper according to the display mode.
-The record keeps the texture at +40, borrowed text at +44 and only an
-owned result at +48. The original converts the unsigned width before the
-shape test. The draft retains that value and performs the conversion on the
-fallback path. Constant loading, register use and the stack frame still
-differ. Both bodies are 496 bytes, with 167 differing bytes and 86.258064%
-initial objdiff similarity. The 16-byte pool at `0x802b85d8` matches.
-Only the original function is in the verified image. It earns no exact credit.
+[CreateWrappedStrings](../src/ea/subtitle_wrap.cpp) now matches all 496
+code bytes at `0x801b36a4` and the 16-byte constant pool at `0x802b85d8`.
+The shape index selects a texture. The code converts the unsigned subtitle
+width before the shape test. A pair of hotspots replaces that width with
+the signed difference between their horizontal coordinates.
 
-[Isolated PowerPC tests](../tests/test_font_and_conversions.py) cover glyph
-fallback, newline spacing, 128+1 batching, frame boundaries, both text
-widths, wrapping and ownership. The partial is checked against the original
-with stubbed locale, shape and text services. These checks do not exercise
-the in-game renderer or original game assets.
+The inferred rectangle helper follows the field order used by
+[Draw](../src/ea/subtitle_draw.cpp). Converting signed positions before
+unsigned dimensions preserves the order of the two conversion constants.
+The compiler drops the unused coordinates and height from the wrapping
+path. The helper's historical name and interface are unknown.
+
+A valid locale index selects the narrow or wide wrapper according to the
+display mode. The record keeps the texture at +40, borrowed text at +44
+and only an owned result at +48.
+
+[Isolated PowerPC tests](../tests/test_font_and_conversions.py) cover
+glyph fallback, newline spacing, 128+1 batching, frame boundaries, both
+text widths, wrapping and ownership. They check negative hotspot widths,
+the unsigned fallback width, missing shapes and an out-of-range texture
+index. The tests use stubbed locale, shape and text services and do not
+exercise the in-game renderer.
 
 ## MAD movie codec
 

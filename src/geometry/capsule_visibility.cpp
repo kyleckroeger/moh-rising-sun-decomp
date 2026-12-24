@@ -8,11 +8,9 @@
 #include "CollisionProjection.h"
 #include "DrawContext.h"
 
-#ifdef DECOMP_COMPARE
 static inline CVector3 Copy(const CVector3 &v) { return v; }
 static inline CVector3 XYZ(const ClipPoint &p) { return CVector3(p.x, p.y, p.z); }
-static inline void AddCode(int &code, const ClipPoint &p, int shift) {
-    float limit = (float)fabs(p.w);
+static inline void AddCode(int &code, const ClipPoint &p, int shift, float limit) {
     if (!(p.x <= limit))
         code |= 1 << shift;
     if (!(p.x >= -limit))
@@ -26,8 +24,7 @@ static inline void AddCode(int &code, const ClipPoint &p, int shift) {
     if (!(p.z >= -limit))
         code |= 32 << shift;
 }
-static inline void FirstCode(int &code, const ClipPoint &p) {
-    float limit = (float)fabs(p.w);
+static inline void FirstCode(int &code, const ClipPoint &p, float limit) {
     code = p.x > limit;
     if (!(p.x >= -limit))
         code |= 2;
@@ -40,14 +37,26 @@ static inline void FirstCode(int &code, const ClipPoint &p) {
     if (!(p.z >= -limit))
         code |= 32;
 }
+static inline void StoreXY(float *out, const CVector3 &point) {
+    out[0] = point.x;
+    out[1] = point.y;
+}
 static inline void Scale(ClipPoint &p, float s) {
     p.x *= s;
     p.y *= s;
     p.z *= s;
     p.w *= s;
 }
-static inline float MinF(const float &a, float b) { return b <= a ? b : a; }
-static inline float MaxF(const float &a, float b) { return b >= a ? b : a; }
+static inline float MinF(const float &a, float b) {
+    if (!(b <= a))
+        b = a;
+    return b;
+}
+static inline float MaxF(const float &a, float b) {
+    if (!(b >= a))
+        b = a;
+    return b;
+}
 static inline void Minimum(CVector3 &r, const CVector3 &a, const CVector3 &b) {
     r.x = MinF(a.x, b.x);
     r.y = MinF(a.y, b.y);
@@ -74,10 +83,14 @@ int CVolCapsule::TestVisibility(CDrawContext &context) const {
     CollisionClipPoint(c, camera.cameraToClip, lowEnd);
     CollisionClipPoint(d, camera.cameraToClip, highEnd);
     int code;
-    FirstCode(code, d);
-    AddCode(code, c, 6);
-    AddCode(code, b, 12);
-    AddCode(code, a, 18);
+    float limit = (float)fabs(d.w);
+    FirstCode(code, d, limit);
+    limit = (float)fabs(c.w);
+    AddCode(code, c, 6, limit);
+    limit = (float)fabs(b.w);
+    AddCode(code, b, 12, limit);
+    limit = (float)fabs(a.w);
+    AddCode(code, a, 18, limit);
     int visible = 1;
     if (code) {
         int codeD = code & 63;
@@ -91,16 +104,12 @@ int CVolCapsule::TestVisibility(CDrawContext &context) const {
             visible = 0;
     }
     Scale(a, 1.0f / a.w);
+    Scale(b, 1.0f / b.w);
     Scale(c, 1.0f / c.w);
     Scale(d, 1.0f / d.w);
-    Scale(b, 1.0f / b.w);
     Minimum(point, XYZ(a), XYZ(c));
-    context.screenLowX = point.x;
-    context.screenLowY = point.y;
+    StoreXY(context.screenLow, point);
     Maximum(point, XYZ(b), XYZ(d));
-    context.screenHighX = point.x;
-    context.screenHighY = point.y;
+    StoreXY(context.screenHigh, point);
     return visible;
 }
-
-#endif

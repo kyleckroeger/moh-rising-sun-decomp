@@ -4,11 +4,11 @@ These AI-assisted reconstructions use the GR8E69 executable, its symbols and the
 
 | GR8E69 entry | Original bytes | ProDG 3.8.1 bytes | Native objdiff |
 | --- | ---: | ---: | ---: |
-| `CCamera::IsPointVisible` at `0x8012c5b0` | 440 | 440 | 97.61% |
+| `CCamera::IsPointVisible` at `0x8012c5b0` | 440 | 440 | Exact |
 | `BIFunc_FireAllGuns` at `0x8010daac` | 2,888 | 2,888 | Exact |
 | `BIFunc_FireAllTurret01s` at `0x8010e5f4` | 2,964 | 2,964 | Exact |
 
-The two firing routines are linked. The camera remains comparison-only. It still differs in register selection, ordering of stores and the final flag test. The constant sections match at `0x802a76b4`, `0x802a5cbc` and `0x802a5cd4` respectively.
+All three routines match and link. The camera writes the low X/Y pair directly and clears the high pair through an inline helper. Testing the complete masked word reproduces the return sequence. The constant sections match at `0x802a76b4`, `0x802a5cbc` and `0x802a5cd4` respectively.
 
 ## Evidence and limits
 

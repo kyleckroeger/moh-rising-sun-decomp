@@ -131,19 +131,31 @@ and all four texture-coordinate pairs.
 
 ## Main loop camera and viewports
 
-The `g_frameDel` entry at `0x8016ca78` and its constructor-table slot at
-`0x80295ac4` are linked. The local initializer at `0x8016c710` remains a
-comparison. Its instruction scheduling and register choices differ. It
-constructs the animation, bullet and weapon factories, then the scene,
-camera, primary viewport and seven multiplayer views. The primary view is
-640 by 448. Each multiplayer view starts at zero size. All eight initialize
-the words at +0x60 and +0x64 to zero and one respectively.
+The [main loop unit](../src/startup/startup_mainloop.cpp) reproduces the
+872-byte initializer at `0x8016c710`, its 44-byte entry at `0x8016ca78`
+and the constructor-table slot at `0x80295ac4`. The entry was already
+linked separately. Only the initializer adds code coverage.
 
-The reconstruction reuses the [camera initialization](Camera.md) from
-the player and screen work. The PowerPC test compares the resulting
-camera and viewport storage with the original using stubbed factory,
-scene and matrix calls. The view dimensions come from this initializer
-and may change during a level.
+The global declarations construct the animation, bullet and weapon
+factories, then the scene, camera, primary viewport and seven multiplayer
+views. File-scope array initialization preserves the original order of
+the final viewport stores. The primary view starts at 640 by 448 and
+the multiplayer views start at zero size. All eight set the words at
++0x60 and +0x64 to zero and one respectively.
+
+The unit owns the four-byte `g_frameDel` initial value of 1.0 and 2,448
+bytes of zero-initialized storage starting at `0x803e6bb0`. The factory
+declarations describe only the constructor calls and measured sizes.
+Placement construction in the original scene and [camera](Camera.md)
+slots avoids adding destructor registration. The camera constructor view
+covers only part of its 704-byte allocation. These are inferred source
+choices. The symbol sizes and initialization order come from GR8E69.
+
+The [PowerPC test](../tests/test_static_initialization.py) checks all
+eight global symbols, the priority guards and the constructor-table
+entry. It compares the resulting camera and viewport storage with the
+original using stubbed factory, scene and matrix calls. View dimensions
+may change during a level.
 
 ## Card tasks, sound events and save slots
 

@@ -1754,7 +1754,6 @@
     "camera_begin.json",
     "camera_commit.json",
     "camera_visible.json",
-    "usermessages_lifetime.json",
     "usermessages_access.json",
     "gchw_vd_setters.json",
     "gchw_vd_draw.json",
@@ -3574,7 +3573,7 @@
     "mainloop_settings.json",
     "mainloop_draw.json",
     "ai_BotStateCombat.json",
-    "startup_mainloopEntry.json",
+    "startup_mainloop.json",
     "scene_AnimObjectPathing.json",
     "scene_StaticObjectMovementTime.json",
     "scene_StaticObjectOnCollision.json",
@@ -4277,7 +4276,10 @@
     "shrink_area_mesh.json",
     "pausemenu_movie_waits.json",
     "ai_LaggedUpdate.json",
-    "scene_SoldierBeginUpdate.json"
+    "scene_SoldierBeginUpdate.json",
+    "ea_subtitle_wrap.json",
+    "capsule_visibility.json",
+    "camera_point_visible.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",
