@@ -1,5 +1,4 @@
-// AI-assisted partial reconstruction from GR8E69. See docs/SceneObjects.md.
-#if defined(DECOMP_COMPARE)
+// AI-assisted reconstruction from GR8E69. See docs/SceneObjects.md.
 #include "WorldRequest.h"
 #include "WorldVolume.h"
 
@@ -29,8 +28,15 @@ static inline bool Available(const CWorldObject::BlockPool &pool) {
 }
 
 void CWorldObject::ServiceDataStreamer(float) {
-    int wait = 0;
-    while (!wait && Requests(this).count) {
+    int wait, queued;
+    // Group the initial queue read with flag initialization to preserve load order.
+    do {
+        queued = Requests(this).count;
+        wait = 0;
+    } while (false);
+    if (!queued)
+        return;
+    do {
         SRequest &r = Requests(this).head.next->data;
         switch (r.state) {
         // Acquire a block or arrange to recycle a compartment marked for release.
@@ -134,11 +140,15 @@ void CWorldObject::ServiceDataStreamer(float) {
                 r.state = 9;
                 r.operation = 0;
                 if (r.file) {
-                    if (archiveBuffer) {
+                    do {
+                        if (!archiveBuffer)
+                            break;
                         r.rtc.SetArchiveBuffer(archiveBuffer, NullDeallocateArchiveBuffer);
                         r.cursor = ArchiveBuffer(r.rtc);
-                    } else
-                        r.rtc.SetArchiveBuffer(r.cursor, NullDeallocateArchiveBuffer);
+                        goto archiveReady;
+                    } while (false);
+                    r.rtc.SetArchiveBuffer(r.cursor, NullDeallocateArchiveBuffer);
+                archiveReady:
                     r.position = 0;
                 } else {
                     r.file = 0;
@@ -242,6 +252,5 @@ void CWorldObject::ServiceDataStreamer(float) {
             wait = 1;
             break;
         }
-    }
+    } while (!wait && Requests(this).count);
 }
-#endif

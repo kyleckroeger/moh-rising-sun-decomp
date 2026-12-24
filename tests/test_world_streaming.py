@@ -247,6 +247,20 @@ class WorldStreaming(unittest.TestCase):
         for streaming in (0, 1):
             self.check('scene_WorldObjectUpdate', run)
 
+    def test_service_empty_queue(self):
+        def run(r):
+            r.u.mem_write(WORLD, b'\xa5' * 512)
+            r.wr(WORLD + 112, 0)
+            r.wr(WORLD + 128, WORLD + 128, WORLD + 128)
+            before = memory(r, WORLD, 512)
+            r.fw(1, 0.016)
+            r.call('ServiceDataStreamer__12CWorldObjectf', WORLD)
+            self.assertEqual(r.trace, [])
+            self.assertEqual(memory(r, WORLD, 512), before)
+            return r.trace, memory(r, WORLD, 512)
+
+        self.check('scene_WorldObjectStream', run)
+
     def test_service_reads_and_installs_compartment(self):
         def run(r):
             # Use a deliberately unaligned block and a separate optional RTC

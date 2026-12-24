@@ -148,8 +148,12 @@ up to `0xffffffff`.
 
 Pad restoration runs only when `giPADStarted` is zero. It restores sampling
 state, clears both four-controller arrays and marks every error byte as -1.
-Keeping the raw array base outside the loop brings `iPAD_restore` to
-99.44% similarity. Two address setup instructions still exchange places.
+[`iPAD_restore`](../../src/ea/ipad_restore.cpp) now matches all 156 bytes
+at `0x80217068`. A single-pass block groups the raw array base and
+signed error value with the four assignments to each array. ProDG sets
+up the visible array address before the raw address. Tests compare both
+arrays and the call sequence even if the callback changes the start flag.
+
 CODEC destruction uses the free callback at `rcmp_sys + 4` when the hidden deleting-destructor flag
 requires it. These scoped views do not establish complete library APIs.
 

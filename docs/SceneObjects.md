@@ -401,9 +401,10 @@ at `0x800c4f78` matches and links all 460 bytes. Taking the address of
 original order relative to request initialization. The list still starts
 at world offset `+0x70`.
 
-`ServiceDataStreamer` remains a comparison. Its 2,484 bytes differ in
-12 places (99.64251% similarity), involving scheduling and the base
-used to address the embedded RTC.
+[`ServiceDataStreamer`](../src/scene/WorldObjectStream.cpp) matches and
+links all 2,484 code bytes. Its 40-byte read-only section at `0x802a0310`
+also matches. See the [request states](#servicing-world-streaming-requests)
+for the buffer selection and callback sequence.
 
 `tests/test_world_streaming.py` runs original and compiled PowerPC paths
 with deterministic callbacks. It covers read continuation, cancellation
@@ -694,12 +695,15 @@ from request offset +4.
 The callback-owned states 5, 10 and 16 always yield. The original assumes
 pool capacity for the new compartment and a valid primary volume during
 installation. A reference-taking cursor alignment helper reproduces both
-alignment sequences. Four instruction words still differ at offsets
-`+0x14`, `+0x18`, `+0x4d8` and `+0x4dc`. The latter pair computes the
-same embedded RTC address from the list node or the request eight bytes
-inside it. The [comparison](../src/scene/WorldObjectStream.cpp) remains
-outside the verified image. [PowerPC tests](../tests/test_world_streaming.py)
-exercise pending operations, all three callback registrations, both buffer
+alignment sequences. Grouping the first queue read with wait flag
+initialization restores the original entry order. The separate-buffer
+path exits to `archiveReady` after saving the new cursor. The fallback
+uses the current cursor and addresses the RTC at request + 52. This
+keeps the request as the base register on that path.
+
+[PowerPC tests](../tests/test_world_streaming.py)
+exercise an empty queue, pending operations, all three callback registrations,
+both buffer
 choices, an absent RTC, volume insertion, slot reuse and cancellation.
 The fixture supplies the close events that the callbacks would post.
 

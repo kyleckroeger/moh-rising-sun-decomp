@@ -1,8 +1,7 @@
 # Popup placement, subtitle timing and objective display
 
 These AI-assisted reconstructions use GR8E69 PowerPC instructions, symbols and
-literal references. Exact fragments and guarded comparisons share established
-ProDG 3.8.1 profiles. The full storage layouts remain open.
+literal references. They use the established ProDG 3.8.1 profiles. The full storage layouts remain open.
 
 ## Exact fragments
 
@@ -27,8 +26,8 @@ for both message-table lookups.
 
 ## Subtitle queue
 
-[DisplaySubtitle](../../src/ui/pum_messages.cpp) at `0x8017af0c` remains a
-guarded comparison. The leading caret bypasses the language preference
+[DisplaySubtitle](../../src/ui/pum_messages.cpp) at `0x8017af0c` matches
+all 2,524 bytes. The leading caret bypasses the language preference
 check. Backslash-n, bracketed decimal delays and a 40-character boundary
 determine line breaks. The 20-entry queue retains existing end times before
 scheduling new lines. The code assumes well-formed markers and a positive
@@ -42,15 +41,19 @@ The next three functions in `pumhandler.cpp` are the constructor, destructor
 and `Load` method of `CUserMessageTable`. Compiling them with the parser
 reproduces the contiguous 152-byte constant pool at `0x802ad360` with an
 ordinary `10.0f` multiplier. This restores the floating-point register
-allocation. All 636 bytes of the three message-table functions stay exact
-and linked. The parser itself matches the original size of 2,524 bytes
-and measures 99.96831% in objdiff. Four bytes differ from +0x550 through
-+0x674 where the compiler swaps r24 and r26. It earns no linked credit.
+allocation. The parser and the three table functions now link as a
+single 3,160-byte unit. The startup unit still owns the 28-byte allocator
+literal at `0x802acfe4`. Both copies are checked.
+
+The numeric parser checks a flag that stays false and exits on a
+non-numeric character. The single-pass `do` block around `strchr`
+changes how ProDG allocates the marker address and flag to r26 and r24.
+It performs one lookup per test. The block structure is inferred.
 
 [Isolated PowerPC checks](../../tests/test_frontend_online_menus.py) cover
 five placements, clipping and duplicate refresh, subtitle suppression,
 forced text, line delays, queue allocation and objective index bounds.
-Eleven further cases check timing, color and queue links across repeated
-calls, including the 40-character boundary and the 20-entry limit. The
-checks stub allocation, UI services and string functions. They do not test
-in-game presentation.
+Fourteen further cases check timing, color and queue links across repeated
+calls, including adjacent delays, repeated line breaks, the 40-character
+boundary and the 20-entry limit. The checks stub allocation, UI services
+and string functions. They do not test in-game presentation.

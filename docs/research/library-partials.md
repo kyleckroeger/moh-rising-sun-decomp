@@ -15,7 +15,8 @@ No compiler flags changed.
 | Pathfinder music player, EA runtime, animation pools | `sound_path_*`, `ea_filesys_options_startup`, `real_exit_callbacks`, `eagl_anim_memory_pool_map_init` |
 
 This batch left `mix_row`, `sound_spktplay_create` and `ipad_restore` partial.
-[`mix_row` now matches](sound-controls.md#buses-and-system-options).
+[`mix_row`](sound-controls.md#buses-and-system-options) and
+[`iPAD_restore`](card-interface-lifecycle.md) now match.
 
 ## What the instructions show
 

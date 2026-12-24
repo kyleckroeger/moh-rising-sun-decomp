@@ -4,7 +4,6 @@
 #include "StringCRC.h"
 #include <string.h>
 
-#ifdef DECOMP_COMPARE
 #include "GameSettings.h"
 #include "SubtitleAllocation.h"
 #include <stdio.h>
@@ -63,7 +62,12 @@ int DisplaySubtitle(int id, CColor color) {
             CheckSpace:
                 if (end <= text) break;
             } while (end[-1] == ' ');
-            while (strchr(" \\[", *next)) {
+
+            // The numeric loop tests a flag that the original never sets.
+            bool done = false;
+            const char *marker;
+            goto CheckMarker;
+            do {
                 switch (*next++) {
                 case ' ':
                     break;
@@ -73,10 +77,8 @@ int DisplaySubtitle(int id, CColor color) {
                 case '[': {
                     float scale = 1.0f;
                     int fraction = 0;
-                    // The original tests a flag here that nothing sets.
-                    bool done = false;
                     float seconds = 0.0f;
-                    while (!done) {
+                    do {
                         if (isdigit(*next)) {
                             int digit = *next - '0';
                             if (fraction) {
@@ -86,13 +88,19 @@ int DisplaySubtitle(int id, CColor color) {
                         } else if (*next == '.') fraction = 1;
                         else break;
                         ++next;
-                    }
+                    } while (!done);
                     nextDelay = seconds;
                     if (*next == ']') ++next;
                     break;
                 }
                 }
-            }
+            CheckMarker:
+                // A single pass gives ProDG the original register order for the
+                // marker lookup and the numeric loop flag.
+                do {
+                    marker = strchr(" \\[", *next);
+                } while (false);
+            } while (marker);
         } else {
             int length = strlen(text);
             if (length > 40) {
@@ -141,7 +149,6 @@ int DisplaySubtitle(int id, CColor color) {
     }
     return 1;
 }
-#endif
 
 extern "C" void *DWI_alloc(const char *, int, int);
 void *TLT_LoadFileFromSystemBigFile(const char *, int *);

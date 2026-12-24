@@ -18,7 +18,7 @@ field offsets, constants and measurements below come from GR8E69.
 | `iSNDcalcvol` | slib.c | 802251e4 | 380 | Exact |
 | `iSNDrandom` | srandom.c | 80226c9c | 264 | Exact |
 | `SFILTER_remove` | sfilter.c | 80227ed4 | 124 | Partial, 99.68% |
-| `calcFIRCoeffs` | sfir.c | 80228018 | 936 | Partial, 95.73% |
+| `calcFIRCoeffs` | sfir.c | 80228018 | 936 | Partial, 98.56% |
 
 The eight exact functions account for 4,720 code bytes. Their data checks
 include the 8-byte default envelope at `0x802d54c0` and 32 bytes of volume
@@ -64,13 +64,16 @@ checks the complete linked image separately.
   two differing bytes. The comparisons at +0x28 and +0x54 read r0 in the
   draft and r9 in the target. The head case only changes the head pointer.
   Later removals also update the next stage's back link when present.
-- `calcFIRCoeffs` compiles to the original length of 936 bytes, with 422
+- `calcFIRCoeffs` compiles to the original length of 936 bytes, with 20
   differing. The inferred `SetupFIR` helper selects the center tap and
-  caps the low cutoff for types 3 and 4. Keeping the center index separate
-  from the window bound restores all five shifted center accesses. All
-  48 bytes of constants at `0x802bfc48` match. The stack frame is still
-  96 bytes versus the original 104, and the band-pass loop contains an
-  extra register copy. Types 2, 3 and 4
+  caps the low cutoff for types 3 and 4. A read-only reference to the
+  filter state provides both band-pass cutoffs, including the updated
+  low cutoff. Grouping the impulse correction with the gain calculation
+  restores the load order and subtraction of the center tap.
+  The 104-byte frame, center register and all 48 bytes of
+  constants at `0x802bfc48` match. Two instructions at +0x188 and +0x18c
+  exchange places. The normalization loop also differs in register use
+  and its bound comparison. Types 2, 3 and 4
   cover low-pass, high-pass and band-pass filters. The 33 test cases
   check all five coefficients, the cutoff values and the untouched history.
 

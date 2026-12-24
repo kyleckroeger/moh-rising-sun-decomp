@@ -1,8 +1,6 @@
 {
   "schema_version": 1,
   "units": [
-    "comparisons/felocale_readstring.json",
-    "comparisons/ipad_restore.json",
     "comparisons/script_sound_dispatch.json",
     "comparisons/trigger_proximity_update.json",
     "comparisons/sound_sfilter_remove.json",
@@ -12,10 +10,8 @@
     "comparisons/handler_mp_bot_menu.json",
     "comparisons/hud_draw_hit.json",
     "comparisons/handler_mp_options_init.json",
-    "comparisons/pum_display_subtitle.json",
     "comparisons/ai_BotInitJumps.json",
     "comparisons/moh_main.json",
-    "comparisons/scene_WorldObjectStream.json",
     "comparisons/game_glare_resource.json",
     "comparisons/ai_BotRetreatHealth.json"
   ]

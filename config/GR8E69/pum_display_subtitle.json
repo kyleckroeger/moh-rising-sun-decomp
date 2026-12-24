@@ -1,7 +1,19 @@
 {
-  "id": "compare_pum_display_subtitle",
+  "id": "pum_display_subtitle",
   "source": "src/ui/pum_messages.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -18,7 +30,8 @@
       "name": ".rodata.allocator",
       "address": "0x802acfe4",
       "size": 28,
-      "target_name": ".rodata"
+      "target_name": ".rodata",
+      "shared_from": "pum_startup"
     }
   ],
   "functions": [
@@ -80,14 +93,5 @@
   "local_externals": [
     "MAX_SUBTITLE_LINES",
     "strError.8180"
-  ],
-  "profile_from": "pum_startup.json",
-  "evidence": "docs/research/frontend-popup-display.md",
-  "comparison_functions": [
-    "DisplaySubtitle__FiG6CColor"
-  ],
-  "context_units": [
-    "pum_startup",
-    "pum_message_load"
   ]
 }
