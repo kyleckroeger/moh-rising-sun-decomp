@@ -1,9 +1,9 @@
 # Dolphin SDK matching evidence
 
-The accepted SDK contribution is **184,248 code bytes in 855 functions across 143 source units and fragments**. Current combined coverage is recorded in the [verified snapshot](../progress/GR8E69.snapshot.json) and [live progress map](https://decomp.dev/lifewillbeokay/moh-rising-sun). SDK code is reported as `restored_library`, separately from reconstructed game code. The coverage includes runtime libraries, not just gameplay logic.
+The accepted SDK contribution is **185,744 code bytes in 866 functions across 154 source units and fragments**. Current combined coverage is recorded in the [verified snapshot](../progress/GR8E69.snapshot.json) and [live progress map](https://decomp.dev/lifewillbeokay/moh-rising-sun). SDK code is reported as `restored_library`, separately from reconstructed game code. The coverage includes runtime libraries, not just gameplay logic.
 
 The 22 additional [network-library fragments](Network.md), totaling 50,660 code
-bytes, are tracked separately from the 143 SDK and runtime units below.
+bytes, are tracked separately from the 154 SDK and runtime units below.
 
 ## Source and attribution
 
@@ -21,7 +21,7 @@ and [source mappings](../config/GR8E69/frontline-library-source.json) for these
 adaptations, including EABI initialization and termination.
 
 The [fatal-error and virtual memory work](research/library-restoration.md)
-extends OSFatalScreen, adds dvdFatal and reconstructs eight VM units and
+extends OSFatalScreen, adds dvdFatal and reconstructs 19 VM units and
 fragments directly from GR8E69. The VM sources use the existing SDK headers.
 
 ## Accepted coverage
@@ -46,7 +46,7 @@ fragments directly from GR8E69. The VM sources use the existing SDK headers.
 | PAD | 2 | 20 | 7,184 |
 | SI | 2 | 26 | 6,504 |
 | VI | 1 | 21 | 8,552 |
-| VM | 8 | 49 | 4,672 |
+| VM | 19 | 60 | 6,168 |
 
 Each manifest records original function names, bindings, addresses, sizes, section ownership, dependencies and the compiler profile. Each accepted text interval contains precisely the original functions covering that interval. Unused library functions are stripped by the native linker and earn no credit. The [GX position matrix upload](research/particle-drawing.md#sdk-upload) retains the reference SDK's paired-single load and store helper. The compiler inlines it into the C FIFO routine and the linker discards the private out-of-line copy. Only the verified 80-byte public function earns credit.
 

@@ -105,10 +105,9 @@ class VMHardware(unittest.TestCase):
         ppc.symbols = {s["name"]: s for s in ppc.original.symbols() if s["section"]}
 
     def runs(self, *units):
-        paths = [BUILD / "comparisons/compare_VMRestoreVectors" if unit == "VMRestoreVectors"
-                 else UNITS / unit for unit in units]
+        paths = [UNITS / unit for unit in units]
         if not all((path / "compiled.elf").is_file() for path in paths):
-            self.skipTest("Build the VM and DVD fragments and comparisons first")
+            self.skipTest("Build the VM and DVD fragments first")
         for sources in ([], paths):
             with self.subTest(native=bool(sources)):
                 yield Machine(sources)
@@ -170,6 +169,8 @@ class VMHardware(unittest.TestCase):
         for r in self.runs("VMSetupVectors", "VMRestoreVectors", "VMDSIVector", "VMISIVector"):
             r.install()
             install, restore = [], []
+            # Distinct saved instructions catch swapping the two slots.
+            displaced = {"DSI": 0x38e70001, "ISI": 0x38e70002}
 
             def store(trace, dest, value):
                 trace.extend([("flush", dest, 4, value), ("sync",), ("isync",), ("icbi", dest)])
@@ -181,15 +182,16 @@ class VMHardware(unittest.TestCase):
                 store(install, vector, 0x48000000 | (address(handler) - vector))
                 store(install, saved, 0x38e70001)
                 store(install, back, 0x48000000 | ((vector + 4 - back) & 0x3ffffff))
-                store(restore, vector, 0x38e70001)
+                r.wr(saved, displaced[fault])
+                store(restore, vector, displaced[fault])
             self.assertEqual(r.trace, install)
             for flag in (0, 2, 1):
                 r.trace.clear()
                 r.wr(address("g_baseInitialized"), flag)
                 r.call("__VMBASERestoreExceptionHandlers")
                 self.assertEqual(r.trace, restore if flag == 1 else [])
-            for vector in VECTORS.values():
-                self.assertEqual(r.rd(vector), 0x38e70001)
+            for fault, vector in VECTORS.items():
+                self.assertEqual(r.rd(vector), displaced[fault])
 
     def test_fault_filter_and_context_save(self):
         for fault, vector in VECTORS.items():

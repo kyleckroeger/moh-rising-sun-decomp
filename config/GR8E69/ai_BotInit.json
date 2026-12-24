@@ -1,7 +1,19 @@
 {
-  "id": "compare_ai_BotInit",
+  "id": "ai_BotInit",
   "source": "src/ai/BotInit.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -29,11 +41,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "Bot_Object.cpp",
-  "original_file_index": 735,
-  "comparison_functions": [
-    "Init__10CBotObject"
-  ],
-  "context_units": [],
-  "profile_from": "ai_BotStrafeEnemy.json",
-  "evidence": "docs/Behaviors.md#bot-edge-and-navigation-tests"
+  "original_file_index": 735
 }

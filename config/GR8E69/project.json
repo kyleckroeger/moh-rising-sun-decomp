@@ -4257,7 +4257,9 @@
     "ai_BotCoverVisibility.json",
     "ai_CoverpointByType.json",
     "ai_CoverpointWalk.json",
-    "memcardpopup_display.json"
+    "memcardpopup_display.json",
+    "ai_BotInit.json",
+    "VMRestoreVectors.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

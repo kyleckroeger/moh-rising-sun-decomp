@@ -512,16 +512,15 @@ enemy information with twice the frame interval, selects a weapon, checks
 grenades, advances the state and handles firing. Movement, mounted gun timing
 and event clearing run on both frame parities.
 
-The guarded `Init` comparison has the original size and data. Run
-`python3 tools/comparisons.py` to reproduce these measurements.
+[`CBotObject::Init`](../src/ai/BotInit.cpp) matches 164 bytes at `0x8009b960`
+and 16 bytes of constants. After initializing the soldier, it sets the
+embedded volume's radius to 1.2 and its center to (0, 0, 0.9). It stores
+only the three spatial components in the volume. The fourth word is
+untouched. Returning the volume pointer from the inline radius setter
+allows the vector assignment to finish before the owner and volume
+pointers are written. The helper name and boundary are inferred.
 
-| Method | Address | Bytes | Differing bytes | Objdiff |
-| --- | --- | ---: | ---: | ---: |
-| `Init` | `0x8009b960` | 164 | 14 | 89.95122% |
-
-`Init` installs an animated volume with radius 1.2 and center height 0.9.
-The owner and temporary stores are reordered. `PathUpdate` at `0x8009d230`
-now verifies for all 1,192 bytes, its 232-byte constant pool, 24 writable
+`PathUpdate` at `0x8009d230` now verifies for all 1,192 bytes, its 232-byte constant pool, 24 writable
 bytes and 32 bytes of recovery state. In the jump block the AI object owns
 the pending counter and the pathfinding module provides the jump record.
 

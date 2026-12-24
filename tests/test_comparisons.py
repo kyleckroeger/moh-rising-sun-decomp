@@ -14,23 +14,34 @@ from project_build import validate_units, verify_unit
 
 
 class CodeWarriorComparisons(unittest.TestCase):
-    def test_vector_restore_keeps_sda_and_fails_exact_verification(self):
-        work = ROOT / "build/comparisons/compare_VMRestoreVectors"
+    def test_vector_restore_requires_sda_and_exact_bytes(self):
+        work = ROOT / "build/reconstruction/units/VMRestoreVectors"
         if not (work / "compiled.elf").is_file():
-            self.skipTest("Run comparisons.py first")
+            self.skipTest("Run reconstruct.py first")
         from audit import load_target
         _, original = load_target()
-        unit, = [u for u in load_comparisons(ROOT) if u["id"] == work.name]
+        unit = json.loads((ROOT / "config/GR8E69/VMRestoreVectors.json").read_text())
+        # Exercise the comparison verifier with the accepted CodeWarrior
+        # function, then corrupt one instruction in a private copy.
         self.assertEqual(unit["compiler_family"], "GC")
         obj = Elf32((work / "compiled.o").read_bytes())
-        linked = Elf32((work / "compiled.elf").read_bytes())
+        data = bytearray((work / "compiled.elf").read_bytes())
+        linked = Elf32(bytes(data))
+        verify_unit(original, linked, unit)
+        unit["comparison_functions"] = ["__VMBASERestoreExceptionHandlers"]
         row, = inspect_comparison(original, obj, linked, unit)
+        self.assertEqual(row["status"], "exact_unlinked")
+        self.assertEqual(row["differing_bytes"], 0)
+        text = next(s for s in linked.sections if s["name"] == ".text")
+        data[text["offset"]] ^= 1
+        damaged = Elf32(bytes(data))
+        row, = inspect_comparison(original, obj, damaged, unit)
         self.assertEqual(row["status"], "partial")
         self.assertEqual((row["compiled_address"], row["compiled_size"]),
                          (row["address"], row["size"]))
-        self.assertGreater(row["differing_bytes"], 0)
+        self.assertEqual(row["differing_bytes"], 1)
         with self.assertRaisesRegex(ValueError, "Compiled source bytes differ"):
-            verify_unit(original, linked, unit)
+            verify_unit(original, damaged, unit)
         with self.assertRaisesRegex(ValueError, "Small-data external dependencies"):
             inspect_comparison(original, obj, linked, dict(unit, sda_externals=[]))
 

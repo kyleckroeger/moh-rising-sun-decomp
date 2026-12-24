@@ -235,7 +235,8 @@ Gameplay and disc swapping remain untested.
 Both ProDG and CodeWarrior (`GC`) can build comparison units. Each reuses the
 compiler family, version, flags and include directories of its accepted profile.
 The only added compiler definition is `DECOMP_COMPARE`. Both use the SN linker.
-For a CodeWarrior example, see the [VM vector restore](research/library-restoration.md#exception-vectors-and-page-tables).
+The [VM vector restore](research/library-restoration.md#exception-vectors-and-page-tables)
+moved from a CodeWarrior comparison into the verified build.
 The small-data externals and their bindings pass the same checks as linked units.
 
 Comparisons require a contiguous original `.text` range, complete named function

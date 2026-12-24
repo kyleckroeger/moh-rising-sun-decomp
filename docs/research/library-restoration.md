@@ -40,7 +40,7 @@ now verifies alongside the reverse allocator.
 
 ## Exception vectors and page tables
 
-Ten more functions in `VMBase.c` account for **1,352 verified code bytes** under
+Eleven more functions in `VMBase.c` account for **1,496 verified code bytes** under
 the same CodeWarrior GC 2.6 profile. Their names and the register storage
 symbols come from GR8E69. The source split and local variable names are inferred.
 AI assistance was used for the source, register analysis and tests.
@@ -50,6 +50,7 @@ AI assistance was used for the source, register analysis and tests.
 | TLB invalidation | 2 | 104 | A single page selects bits 12–17. The full loop visits all 64 indices in 4 KiB steps. |
 | Segment and page-table registers | 3 | 224 | Setup saves SR7 and SDR1. The table address preserves the low half of SDR1. Restore requires `g_baseInitialized == TRUE`. |
 | Vector installation | 1 | 380 | Each vector, displaced instruction and return branch is written and flushed separately. |
+| Vector restoration | 1 | 144 | Restores the displaced words only when `g_baseInitialized == TRUE`. |
 | DSI and ISI entry and service preparation | 4 | 644 | The fault address comes from DAR for DSI and SRR0 for ISI. The two preparation routines save the remaining registers before entering the existing C services. |
 
 CodeWarrior generates the TLB loop, register value calculations, calls, and
@@ -73,11 +74,14 @@ registers and executes the displaced instruction followed by a branch to
 the next vector word. The installer writes these words into the two named
 slots at the end of each handler. All four slots count within their owners.
 
-[VMRestoreVectors.c](../../src/dolphin/vm/VMRestoreVectors.c) remains a
-comparison under the `VMDSI` profile. Its 144 bytes at `0x80262680` differ
-in six bytes. The instructions preparing the first flush address and length
-are in the opposite order. The original code remains in the image and the
-comparison earns no exact or linked credit.
+[VMRestoreVectors.c](../../src/dolphin/vm/VMRestoreVectors.c) matches
+all 144 bytes at `0x80262680` under the existing `VMDSI` profile.
+The data fault path loads the saved instruction with a displacement.
+The instruction fault path constructs its address before the load.
+An inline one-word copy for DSI and a direct store for ISI reproduce
+both sequences and the argument order at the first cache flush. The
+helper boundaries are inferred. Each restored word is flushed, followed
+by synchronization and instruction cache invalidation.
 
 ## Fatal errors
 
