@@ -7,8 +7,8 @@ Keep the accepted sources, headers and project manifests at their
 snapshotted revisions so the examples describe the linked build.
 
 ```sh
-python3 tools/matching_lab.py game_glare_resource
-python3 tools/matching_lab.py ai_BotRetreatHealth --trials 12
+python3 tools/matching_lab.py hud_draw_hit
+python3 tools/matching_lab.py hud_draw_hit --trials 12
 python3 tools/matching_lab.py --addresses scratch/targets.json --trials 16
 ```
 
@@ -18,7 +18,7 @@ SN linker.
 
 Choose an entry from the [current comparison list](../config/GR8E69/comparisons.json).
 Unit names accept the optional `compare_` prefix. The address file is a
-JSON array of hex strings such as `["0x8006d208"]`. An address selects its
+JSON array of hex strings such as `["0x80176358"]`. An address selects its
 whole comparison unit. An address owned only by linked context is rejected.
 Without `--trials`, the command recompiles the current source once per unit
 and retrieves examples. Add `--float-field volume` only after checking that
@@ -61,7 +61,7 @@ The tool neither applies patches nor changes the snapshot.
 
 ## Register and scheduling differences in GR8E69
 
-The following probes used the shared flags from each unit. Compiling the
+The probes at `0ff3d041` used the shared flags from each unit. Compiling the
 same sources to assembly under ProDG 3.5, 3.5b140, 3.7, 3.8.1 and 3.9.3
 reproduced the same instruction differences in each case. Only the
 registered profile is used for verification.
@@ -81,6 +81,21 @@ registered profile is used for verification.
   the enemy pointer. Testing the enemy record's visibility flag as well
   produces r9 but adds a branch and memory access absent from the target.
   The original compares only the pointer before overwriting the condition.
+
+Two of these comparisons subsequently matched and were linked. The
+retreat check groups the pointer and a null terminator in a local array.
+The compiler selects r9 for its first element and removes the unused
+second element. Glare uses a GNU C++ local register declaration for the
+fade zero (fr11). This declaration contains no instruction template.
+ProDG emits the entire function, including the comparisons. The register
+name is target-specific. Neither reconstruction establishes the original
+source spelling.
+
+For the HUD, moving the zero used to clear the sprite fields into a
+local before the direction loop changes a three-instruction rotation
+into a swap at +0x30 and +0x3c. The number of unequal bytes drops from
+ten to eight, but objdiff similarity falls from 98.29032% to 96.67742%.
+The current comparison retains the shorter reordering.
 
 ## Calibration on the pre-97 checkout
 

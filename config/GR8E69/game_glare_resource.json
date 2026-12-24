@@ -1,7 +1,21 @@
 {
-  "id": "compare_game_glare_resource",
+  "id": "game_glare_resource",
   "source": "src/game/game_glare_resource.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sn",
+    "include/dolphin-sdk"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -30,11 +44,5 @@
     "SetClampMode__Q24EAGL3TARQ24EAGL9ClampMode": "0x801e0b6c"
   },
   "discarded_functions": [],
-  "undefined_in_discarded_code": [],
-  "comparison_functions": [
-    "Init__14CGlareResourceP24LevelFileContentsStruct_"
-  ],
-  "context_units": [],
-  "evidence": "docs/Rendering.md",
-  "profile_from": "game_glare_manager.json"
+  "undefined_in_discarded_code": []
 }

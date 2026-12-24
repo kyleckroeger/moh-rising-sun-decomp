@@ -277,24 +277,55 @@ class GeometryEffects(unittest.TestCase):
             self.assertEqual(('__builtin_delete', NODE) in calls, full)
 
     def test_glare_resource(self):
-        def init(r, inner, outer):
+        def init(r, near, far, inner, outer):
             r.wr(FILE + 8, HEADER)
             r.wr(HEADER, 0, DEF, 0, DEF + 16, DEF + 32, DEF + 48, DEF + 64)
             r.wr(DEF + 8, TEXTURE)
-            for i, x in enumerate([5, 2, inner, outer], 1):
+            for i, x in enumerate((near, far, inner, outer), 1):
                 r.wf(DEF + 16 * i + 8, x)
             r.wr(SHAPE + 20, 48)
-            r.at('cosf', lambda: r.fw(1, math.cos(r.fr(1))))
+            angles = []
+
+            def cosine():
+                angles.append(r.fr(1))
+                r.fw(1, math.cos(angles[-1]))
+
+            r.at('cosf', cosine)
             trace(r, 'TLT_LoadFromRepository__FPCcPiPb', 1, SHAPE)
             trace(r, 'SwapShape__Q24EAGL3TARPC5SHAPE', 2)
             trace(r, 'SetClampMode__Q24EAGL3TARQ24EAGL9ClampMode', 2)
             r.call('Init__14CGlareResourceP24LevelFileContentsStruct_', OBJ, FILE)
-            return r.trace, r.rf(DEF + 40, 1), r.rf(DEF + 56, 1), r.rf(DEF + 72, 1)
+            values = tuple(r.rf(DEF + 16 * i + 8, 1)[0] for i in range(1, 5))
+            return r.rd(OBJ + 88), r.trace, angles, values
 
-        for inner, outer in [(0, 0), (15, 10), (95, 20)]:
-            calls, far, _, _ = self.check('game_glare_resource', init, inner, outer)
-            self.assertEqual(far, (6,))
-            self.assertEqual(calls[1][1:], (OBJ, SHAPE + 48))
+        # The end comparison uses the original signed start, even after the write.
+        fades = (
+            (0, 0, (0, 0)), (0, -1, (0, -1)), (5, 2, (5, 6)), (5, 5, (5, 6)),
+            (5, 8, (5, 8)), (-5, 2, (5, 2)), (-5, -6, (5, 6)),
+        )
+        cones = (
+            (0, 0, ()), (0, 15, (0, 15)), (15, 0, (15, 45)), (15, 10, (15, 45)),
+            (15, 15, (15, 45)), (-1, 0, (0, 30)), (89, 95, (89, 95)),
+            (90, 0, (0, 30)), (95, 20, (0, 20)),
+        )
+        for near, far, distances in fades:
+            for inner, outer, degrees in cones:
+                with self.subTest(near=near, far=far, inner=inner, outer=outer):
+                    ptr, calls, angles, values = self.check(
+                        'game_glare_resource', init, near, far, inner, outer)
+                    self.assertEqual(ptr, FILE)
+                    self.assertEqual(calls, [
+                        ('TLT_LoadFromRepository__FPCcPiPb', TEXTURE),
+                        ('SwapShape__Q24EAGL3TARPC5SHAPE', OBJ, SHAPE + 48),
+                        ('SetClampMode__Q24EAGL3TARQ24EAGL9ClampMode', OBJ, 0),
+                    ])
+                    self.assertEqual(values[:2], distances)
+                    self.assertEqual(len(angles), len(degrees))
+                    if not degrees:
+                        self.assertEqual(values[2:], (0, 0))
+                    for angle, arg, stored in zip(degrees, angles, values[2:]):
+                        self.assertAlmostEqual(arg, math.radians(angle), places=6)
+                        self.assertAlmostEqual(stored, math.cos(arg), places=6)
 
     def test_glare_sphere(self):
         def visible(r):

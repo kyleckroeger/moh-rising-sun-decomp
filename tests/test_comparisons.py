@@ -84,11 +84,7 @@ class NativeComparisons(unittest.TestCase):
             for row in records:
                 if row['status'] == 'partial':
                     partials[row['name']] = (row['size'], row['differing_bytes'])
-        self.assertEqual(partials, {
-            'DrawHitStatus__15CHeadsUpDisplay': (496, 10),
-            'Init__14CGlareResourceP24LevelFileContentsStruct_': (396, 1),
-            'RetreatForHealth__10CBotObject': (164, 3),
-        })
+        self.assertEqual(partials, {'DrawHitStatus__15CHeadsUpDisplay': (496, 10)})
 
         validate_inventory([self.unit], self.context)
         rows = inspect_comparison(self.original, self.obj, Elf32(self.linked_data), self.unit)

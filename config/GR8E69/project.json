@@ -4293,7 +4293,9 @@
     "trigger_proximity_update.json",
     "sound_sfilter_remove.json",
     "popup_message_ctor.json",
-    "popup_message_reset.json"
+    "popup_message_reset.json",
+    "game_glare_resource.json",
+    "ai_BotRetreatHealth.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

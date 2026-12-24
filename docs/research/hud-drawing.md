@@ -36,6 +36,10 @@ and again before submitting the triangle. A local read through a
 `const volatile` reference preserves those loads without changing the global
 declaration. The tests count four reads per active triangle and compare the
 submitted vertices with the original even when a callback changes the mode.
+The flag read precedes each alpha byte store. The compass callback receives
+the current scale, but the coordinate calculation reloads it afterward.
+A second test enables the compass transform for only the middle vertex
+and independently enables the sprite field reset on the fourth read.
 
 [`DrawBulletStats`](../../src/ui/hud_bullet_stats.cpp) also reproduces
 104 bytes of read-only data. In co-op mode, the reserve and grenade

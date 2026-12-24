@@ -1195,16 +1195,7 @@ viewport offsets from the shot grid and add either a subpixel grid offset
 or the indexed Poisson sample. These exact matches verify compiled code
 and literal placement without exercising hardware rendering.
 
-## Further GR8E69 draw comparisons
-
-These functions compile under existing unit profiles with `DECOMP_COMPARE`.
-Native similarity measures instruction correspondence. The original code
-remains in the verified image for each path in the table. `ExecuteDraw`,
-`InitDecalFromCollision` and `CCompartment::Draw`, also described here, now match.
-
-| Function | Similarity | Main remaining differences |
-| --- | ---: | --- |
-| CGlareResource::Init | 99.95% | The outer cone comparison at +0xb0 uses the earlier zero in f11 instead of f13. One of 396 bytes differs. |
+## Further GR8E69 draw matches
 
 `AcquireDecal` now matches all 576 code bytes and its four-byte literal.
 The end pointer is saved before choosing the first candidate for eviction.
@@ -1224,8 +1215,21 @@ vertex writes three positions and two texture coordinates through the
 GameCube FIFO. The order is 0, 2, 3, 1. The tests trace all twenty writes
 of one quad, the empty-list case and fog state changes.
 
-The glare resource keeps signed fade distances for the original comparisons.
-Nonzero cone settings are corrected before conversion to cosines.
+[`CGlareResource::Init`](../src/game/game_glare_resource.cpp) matches all
+396 code bytes at `0x8006d208` and 20 bytes of constants at `0x8029a848`.
+The two fade comparisons use zero in f11. The cone checks reuse another
+zero in f13. A GNU C++ local register declaration for the fade value
+reproduces the allocation on the shared ProDG profile. The original
+source spelling is unknown.
+
+The initializer corrects a negative fade start in the resource but still
+compares the end with the original signed start. For example, a start of
+−5 and an end of 2 become 5 and 2. When both cone angles are zero the
+cosine calls are skipped. Otherwise an inner angle outside [0, 90) resets
+to zero. An outer angle at or below the corrected inner angle becomes
+the inner angle plus 30 degrees. The tests cover 63 combinations and
+check the arguments of the cosine, texture and clamp calls.
+
 [CGlare::IsVisible](../src/game/game_glare_visible.cpp) now matches all
 168 bytes. The routine clears a 12-byte position, copies XYZ and passes a
 separate coordinate copy and the third record's radius to the active

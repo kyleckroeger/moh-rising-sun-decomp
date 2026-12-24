@@ -212,6 +212,85 @@ class HudDrawing(unittest.TestCase):
             r.call("DrawFragCount__15CHeadsUpDisplaybT1", HUD, 0, 1)
             self.assertEqual(fills, [(640, 480, 0x808080FF)])
 
+    def test_hit_scale_reload_after_compass(self):
+        from unicorn import UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE
+
+        flag = addr("g_bInMultiplayerMode")
+        vertices = addr("TempVerts")
+        for r in self.runs("compare_hud_draw_hit"):
+            events, positions = [], []
+            r.wr(flag, 1)
+            r.wr(addr(DISPLAY + "hitMeterSprite"), FONT)
+            r.wf(HUD + 0x7B0, 0, -1, 0.5, 0)
+            r.wf(HUD + 0x7C8, 1, 0, 1)
+            r.wf(HUD + 0x848, 0.5)
+            for i in range(3):
+                r.wf(addr("HitSpriteVerts") + (6 + i) * 24 + 8, 80, 368)
+
+            def write(uc, access, address, size, value, user):
+                # Ignore the initial word copies of the template's color.
+                if size == 1:
+                    events.append(("alpha", address - vertices, value))
+
+            def compass():
+                events.append(("compass", r.fr(1)))
+                r.wf(r.rr(4), 44)
+                r.wf(r.rr(5), 101)
+                r.wf(HUD + 0x848, r.fr(1) * 2)
+
+            def draw():
+                events.append("draw")
+                positions.extend(r.rf(r.rr(4) + i * 24 + 8, 2) for i in range(r.rr(5)))
+
+            r.u.hook_add(UC_HOOK_MEM_READ, lambda *args: events.append("mode"), begin=flag, end=flag)
+            r.u.hook_add(UC_HOOK_MEM_WRITE, write, begin=vertices, end=vertices + 71)
+            r.at("GetCompassPosition__15CHeadsUpDisplayRfT1f", compass)
+            r.at(POLY, draw)
+            r.call("DrawHitStatus__15CHeadsUpDisplay", HUD)
+            self.assertEqual(events, [
+                "mode", ("alpha", 23, 127), ("compass", 0.5),
+                "mode", ("alpha", 47, 127), ("compass", 1.0),
+                "mode", ("alpha", 71, 127), ("compass", 2.0),
+                "mode", "draw",
+            ])
+            # Each vertex uses the new scale returned through the HUD field.
+            self.assertEqual(positions, [(52, 85), (60, 69), (76, 37)])
+
+    def test_hit_mode_changes_between_vertices(self):
+        from unicorn import UC_HOOK_MEM_READ
+
+        flag = addr("g_bInMultiplayerMode")
+        for r in self.runs("compare_hud_draw_hit"):
+            r.wr(addr(DISPLAY + "hitMeterSprite"), FONT)
+            r.wr(FONT + 28, 5, 7)
+            r.wf(HUD + 0x7B0, 1, 0, 0, 0)
+            r.wf(HUD + 0x7C8, 1, 0, 1)
+            r.wf(HUD + 0x848, 0.5)
+            for i in range(3):
+                r.wf(addr("HitSpriteVerts") + i * 24 + 8, 80, 368)
+
+            # Only the middle vertex gets the compass transform. The last read
+            # independently controls whether the two sprite fields are cleared.
+            modes = iter((0, 1, 0, 1))
+            positions = []
+
+            def change_mode(uc, access, address, size, value, user):
+                r.wr(flag, next(modes))
+
+            def compass():
+                r.wf(r.rr(4), 44)
+                r.wf(r.rr(5), 101)
+
+            def draw():
+                positions.extend(r.rf(r.rr(4) + i * 24 + 8, 2) for i in range(r.rr(5)))
+
+            r.u.hook_add(UC_HOOK_MEM_READ, change_mode, begin=flag, end=flag)
+            r.at("GetCompassPosition__15CHeadsUpDisplayRfT1f", compass)
+            r.at(POLY, draw)
+            r.call("DrawHitStatus__15CHeadsUpDisplay", HUD)
+            self.assertEqual(positions, [(80, 368), (48, 93), (80, 368)])
+            self.assertEqual((r.rd(FONT + 28), r.rd(FONT + 32)), (0, 0))
+
     def test_hit_alpha(self):
         for r in self.runs("compare_hud_draw_hit"):
             alpha = []
