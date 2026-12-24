@@ -3,10 +3,10 @@
 > The [library follow-up](library-partials.md) has since matched most of the partial
 > functions below. The measurements here record the original batch.
 
-This AI-assisted batch reconstructs **35 functions / 7,536 original code bytes**
+The initial AI-assisted batch reconstructed **35 functions / 7,536 original code bytes**
 underneath the save-screen work in [save-popups.md](save-popups.md). Fifteen
-functions / 1,088 bytes are exact source; twenty functions / 6,448 bytes remain
-registered partials. Partial source is compiled with `DECOMP_COMPARE`, measured
+functions / 1,088 bytes matched at the time. Twenty functions / 6,448 bytes
+were registered as partials. Partial source is compiled with `DECOMP_COMPARE`, measured
 as complete functions and excluded from the verified image.
 
 | Area | Functions | Original bytes | Status |
@@ -17,7 +17,7 @@ as complete functions and excluded from the verified image.
 | Buffered WriteFile, sports BIOS creation and header checksum | 3 | 960 | Partial |
 | Allocation callback setters and dispatch | 8 | 264 | Exact |
 | Block calculator Init, Clear, SetFileInfo and GetResult | 4 | 192 | Exact |
-| Task-manager EndTask and retail singleton assertion | 2 | 120 | Partial |
+| Task-manager EndTask and retail singleton assertion | 2 | 120 | Initially partial, both now linked |
 
 ## Evidence and ownership
 
@@ -92,10 +92,16 @@ The calculator clears block/file counts, accumulates driver-reported blocks and
 preserves virtual `this` adjustments. The task-manager header factors out the
 same scoped declarations previously embedded in the accepted StartTask source;
 that earlier function must still match in the complete build. EndTask restores
-the interrupted-task stack and adjusts the public-TRC count. The retail singleton
-assertion has no ABI-visible side effect: its original null comparison updates a
-volatile condition register, while the maintained empty partial emits only a
-return. It is not counted as exact source.
+the interrupted-task stack and adjusts the public-TRC count.
+
+The eight-byte [retail assertion](../../src/memorycard/mc_task_singleton.cpp)
+matches and links. It tests the task pointer in register 4, updates CR0
+and returns without touching task or manager memory. A disabled assertion
+guarded by the public task ID range reproduces those two instructions.
+The range comes from the adjacent `IsPublicTrcTask`. `StartTask` invokes
+the assertion before pushing the current task. The precise debug check
+is unknown, including which tasks it covered. The tests check CR0 for
+null and non-null pointers, the other condition fields and manager memory.
 
 ## Validation
 

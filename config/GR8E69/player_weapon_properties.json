@@ -1,14 +1,20 @@
 {
-  "id": "compare_player_weapon_properties",
+  "id": "player_weapon_properties",
   "source": "src/weapons/PlayerWeaponProperties.cpp",
   "category": "reconstructed_game",
-  "profile_from": "player_weapon_init.json",
-  "evidence": "docs/Weapons.md#player-weapon-animation-and-properties",
-  "strip_unused": false,
-  "comparison_functions": [
-    "InitProperties__19CPlayerWeaponObjectP24LevelFileContentsStruct_"
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
   ],
-  "context_units": [],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
   "sections": [
     {
       "name": ".text",

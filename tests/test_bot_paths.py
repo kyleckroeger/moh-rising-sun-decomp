@@ -466,10 +466,15 @@ class BotPaths(unittest.TestCase):
     def test_jump_areas(self):
         def run(r):
             jump = addr('s_JumpData') + 3 * 48
-            r.wf(jump, 1, 2, 3)
-            r.wf(jump + 16, 4, 5, 6)
-            r.at('GetClosestPathNode__13AIPathFindingRC8CVector3i',
-                 lambda: AREA if r.rf(r.rr(3))[0] == 1 else GOAL)
+            r.wf(jump, 1, 2, 3, -7)
+            r.wf(jump + 16, 4, 5, 6, 8)
+            endpoints = []
+
+            def closest():
+                endpoints.append(r.rf(r.rr(3), 4))
+                return AREA if len(endpoints) == 1 else GOAL
+
+            r.at('GetClosestPathNode__13AIPathFindingRC8CVector3i', closest)
             r.at('ContainsPoint__C13CAreaPathNodeRC8CVector3', lambda: int(r.rr(3) != fallback))
             r.at('FindContainingArea__FR8CVector3', lambda: 7)
             r.at(LOOKUP, lambda: NEXT)
@@ -477,6 +482,8 @@ class BotPaths(unittest.TestCase):
                  lambda: {AREA: 2, GOAL: 5, NEXT: 7}[r.rr(3)])
             r.at('GetBotArea__Fs', lambda: OUT)
             r.call('SetJumpLinks__FP8JumpData', jump)
+            self.assertEqual(endpoints, [(1, 2, 3, 1), (4, 5, 6, 1)])
+            self.assertEqual(r.rf(jump, 8), (1, 2, 3, -7, 4, 5, 6, 8))
             self.assertEqual(memory(r, OUT, 1), b'\x03')
             self.assertEqual(r.rd(jump + 32), indices)
             return memory(r, jump, 48)

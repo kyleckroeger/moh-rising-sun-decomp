@@ -84,11 +84,14 @@ initializes the alternate partition with `jo_Hop` and `jo_Strip1` through
 `jo_Strip6`, sets up the state task and calls the choreographer with
 0.25. It returns zero. The method declarations describe these calls only.
 
-`InitProperties` at `0x800c9944` remains a comparison. Its 852-byte build
-has 47 differing bytes and 97.126760% objdiff similarity. The differences
-include the sprite storage checks and scheduling of multiplayer scale
-operations. The source reads three triples from entries 11 through 19,
-substitutes one for zero components of the last triple, and defaults
+[`InitProperties`](../src/weapons/PlayerWeaponProperties.cpp) at
+`0x800c9944` matches and links all 852 code bytes. The 88 bytes of
+read-only data are verified separately. Reusing a typed sprite pointer
+for both placement constructions reproduces the original pointer checks
+and stores. The local variable and its scope are inferred.
+
+The source reads three triples from entries 11 through 19, substitutes
+one for zero components of the last triple, and defaults
 entry 21 to one unless positive. Overlay and crosshair share a region
 starting at `+0x400`. When both are present, the crosshair follows the
 36-byte overlay. Multiplayer multiplies recoil yaw, pitch and the value

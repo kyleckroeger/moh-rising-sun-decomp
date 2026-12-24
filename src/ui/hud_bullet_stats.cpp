@@ -1,5 +1,4 @@
 // AI-assisted reconstruction from GR8E69. See docs/research/hud-drawing.md.
-#if defined(DECOMP_COMPARE)
 #include "HudDrawing.h"
 #include "HudPlayer.h"
 #include <string.h>
@@ -22,8 +21,10 @@ static inline void PositionAmmoIcon(CSprite *sprite, float left, float top, floa
         y -= 11.0f;
         TempVerts[0].x = TempVerts[3].x = x;
         TempVerts[1].x = TempVerts[2].x = x + width;
-        TempVerts[0].y = TempVerts[1].y = y;
-        TempVerts[2].y = TempVerts[3].y = y + height - 11.0f;
+        float bottom = y + height - 11.0f;
+        TempVerts[0].y = y;
+        TempVerts[1].y = y;
+        TempVerts[2].y = TempVerts[3].y = bottom;
     } else if (g_bInMultiplayerMode) {
         TempVerts[0].x = TempVerts[3].x = left;
         TempVerts[1].x = TempVerts[2].x = left + size;
@@ -40,10 +41,22 @@ void CHeadsUpDisplay::DrawBulletStats() {
 
     char text[80];
     float right, bottom, oldX, oldY;
-    float clipWidth = 0.0f, textHeight = 0.0f, reserveWidth = 0.0f, dummy, digitWidth = 0.0f;
-    float x, y, width, height;
-    float textY = 0.0f, iconY = 0.0f, ammoX = 0.0f, grenadeX = 0.0f;
-    float clipX = 0.0f, reserveX = 0.0f, countX = 0.0f;
+    float textY = 0.0f;
+    float clipX = 0.0f;
+    float iconY = 0.0f;
+    float clipWidth = 0.0f;
+    float textHeight = 0.0f;
+    float reserveWidth = 0.0f;
+    float dummy;
+    float digitWidth = 0.0f;
+    float ammoX = 0.0f;
+    float reserveX = 0.0f;
+    float grenadeX = 0.0f;
+    float countX = 0.0f;
+    float x;
+    float y;
+    float width;
+    float height;
     float size = 48.0f;
     GetBulletStatsRightBottom(right, bottom);
     if (((CPlayerObject *)player)->GetCurrentWeapon()->crc == (int)0xafaa5cf9)
@@ -82,9 +95,9 @@ void CHeadsUpDisplay::DrawBulletStats() {
             iconY = bottom - size - 2.0f;
             ammoX = right - reserveWidth - size - 2.0f;
             grenadeX = ammoX - size - clipWidth - 2.0f;
-            countX = grenadeX - 2.0f;
             reserveX = ammoX + size;
             clipX = ammoX - 2.0f;
+            countX = grenadeX - 2.0f;
         }
         if (g_bCoopMultiplayer) {
             float coopX = g_viewport.left + ((dx + 495.0f) * CScreen::m_sWidthScale) * xRatio;
@@ -92,7 +105,7 @@ void CHeadsUpDisplay::DrawBulletStats() {
             coopY = g_viewport.top + line * yRatio;
             bulletText->DrawText(coopX - width, coopY - 20.0f, text);
         } else if (g_bInMultiplayerMode) {
-            bulletText->snapY = bulletText->snapX = 0;
+            bulletText->snapX = bulletText->snapY = 0;
             int justification = bulletText->GetJustification();
             bulletText->SetJustification(1);
             bulletText->DrawText(clipX, textY, text);
@@ -104,14 +117,14 @@ void CHeadsUpDisplay::DrawBulletStats() {
 
         if (g_bCoopMultiplayer) {
             sprintf(text, "%d", reserve);
-            float coopX = g_viewport.left + ((dx + 554.0f) * CScreen::m_sWidthScale) * xRatio;
-            coopY -= 20.0f;
-            bulletText->DrawText(coopX, coopY, text);
+            float reserveY = coopY - 20.0f;
+            float coopX = g_viewport.left + (dx + 554.0f) * CScreen::m_sWidthScale * xRatio;
+            bulletText->DrawText(coopX, reserveY, text);
             if (grenades) {
                 sprintf(text, "%d", ((CPlayerObject *)player)->GetNumGrenades());
                 FONT_getrecta(bulletText->handle, (const unsigned char *)text, &x, &y, &width, &height);
                 coopX = g_viewport.left + ((dx + 349.0f) * CScreen::m_sWidthScale) * xRatio;
-                bulletText->DrawText(coopX - width, coopY, text);
+                bulletText->DrawText(coopX - width, reserveY, text);
             }
         } else if (g_bInMultiplayerMode) {
             sprintf(text, "%2d", reserve);
@@ -159,4 +172,3 @@ void CHeadsUpDisplay::DrawBulletStats() {
         }
     }
 }
-#endif

@@ -303,11 +303,15 @@ class HudDrawing(unittest.TestCase):
             self.assertEqual(text, [(320, 228, "target")])
             self.assertAlmostEqual(r.rf(HUD + 0x7F0, 1)[0], 0.25 - 0.0166833512)
 
-    def test_ammo(self):
-        for r in self.runs("compare_hud_bullet_stats"):
-            colors, _, text = self.font_stubs(r)
+    def check_ammo(self, players, coop, expected):
+        for r in self.runs("hud_bullet_stats"):
+            colors, scales, text = self.font_stubs(r)
             r.wf(HUD + 0x7C8, 1, 0, 1, 1)
-            r.wr(addr("g_NumPlayers"), 1)
+            r.wr(addr("g_NumPlayers"), players)
+            r.wr(addr("g_bCoopMultiplayer"), int(coop))
+            r.wr(addr("g_bInMultiplayerMode"), int(players > 1 and not coop))
+            if coop:
+                r.wf(addr("g_viewport"), 10, 20, 330, 260, 320, 240)
             r.at("GetCurrentWeapon__C13CPlayerObject", lambda: 0x10030000)
             r.at("GetBulletStatsRightBottom__15CHeadsUpDisplayRfT1", lambda: r.wf(r.rr(4), 640, 480))
             r.at("GetCurrentWeaponClipAmoCount__C13CPlayerObject", lambda: 6)
@@ -318,7 +322,18 @@ class HudDrawing(unittest.TestCase):
             r.wr(PLAYER + 0xE78, 0x10032000)
             r.call("DrawBulletStats__15CHeadsUpDisplay", HUD)
             self.assertEqual(colors, [0xFFFFFFFF])
-            self.assertEqual(text, [(476, 400, "6"), (554, 400, "48"), (408, 400, "3")])
+            scale = 0.75 if players > 2 else 1
+            self.assertEqual(scales[0], (scale, scale))
+            self.assertEqual(text, expected)
+
+    def test_ammo(self):
+        self.check_ammo(1, False, [(476, 400, "6"), (554, 400, "48"), (408, 400, "3")])
+
+    def test_ammo_coop(self):
+        self.check_ammo(2, True, [(227.5, 200, "6"), (287, 200, "48"), (154.5, 200, "3")])
+
+    def test_ammo_competitive(self):
+        self.check_ammo(4, False, [(570, 464, "6"), (608, 464, "48"), (502, 464, "3")])
 
 
 if __name__ == "__main__":
