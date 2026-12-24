@@ -21,7 +21,6 @@
     "comparisons/ai_BotInitJumps.json",
     "comparisons/moh_main.json",
     "comparisons/startup_mainloop.json",
-    "comparisons/scene_SoldierBeginUpdate.json",
     "comparisons/scene_WorldObjectStream.json",
     "comparisons/ai_AIFilterPlayerCtor.json",
     "comparisons/game_glare_resource.json",

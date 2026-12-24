@@ -152,7 +152,7 @@ intentionally locked gate alongside these successes. Never bypass a scripted bar
 The [progress check](../../src/ai/AreaPathUpdate.cpp#L144-L158) accumulates failed
 checks across periods of progress. The same-cell branch returns before reaching it. The
 experiment follows a pending request into the [soldier
-update](../../src/scene/SoldierBeginUpdate.cpp#L56-L63), through the original virtual
+update](../../src/scene/SoldierBeginUpdate.cpp#L66-L74), through the original virtual
 position setter, and reads the changed transform before animation runs.
 
 | Controlled motion | Pistol Pete, cell 594 toward the tree-area trigger | River Kwai, Bromley position 426 toward 334 |

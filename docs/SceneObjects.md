@@ -611,19 +611,29 @@ for the related game’s collision and motion code.
   32 internal slots. They reset the minimum damage class in both records.
   All 452 code bytes and the four-byte constant match.
 
-`scene_SoldierBeginUpdate` at `0x800bd864` remains comparison-only. It checks
-teleport and fade state, updates weapons and lip sync and optionally expands
-shoulder descendants. The original joint counter starts at −1 and the loop
-stops before its last index. Scheduling differs near the lip sync transition,
-skeleton lookup and joint loop. The three initialized words and 128-byte
-joint array retain their original ranges.
+`scene_SoldierBeginUpdate` at `0x800bd864` matches all 1,336 code bytes.
+It checks teleport and fade state, updates weapons and lip sync and
+optionally expands shoulder descendants. The lip sync predicate compares
+the entire animation state word with 1. Returning a byte keeps the compiler
+from reusing that state word when setting the enable flag.
+
+The shoulder path gets its joint table through the animation resource and
+takes the address of the joint entries before reading the count. It caches
+the two shoulder indices separately. A 32-entry array holds indices for the
+shoulders and their descendants. The original does not check the array
+bound. The counter starts at −1 and holds the last occupied index. The
+scaling loop stops before that index and uses the current skeleton's
+matrices.
 
 `tests/test_scene_impacts.py` compares original and native PowerPC paths.
 It checks event order, the signed movement selector, linked contacts,
 motion indexing, hierarchy storage, resource variants, bullet branches,
 mounted flash and soldier update state. Its deterministic substitutes
-cover scene services, math calls, particles and script events. It does
-not exercise a live level or the shoulder expansion path.
+cover scene services, math calls, particles and script events. The soldier
+fixtures check lip sync transitions and run the shoulder expansion twice
+on a synthetic hierarchy. Joint lookup happens once. Both frames scale
+the same six matrix components on each selected joint except the last.
+These checks run without a live level.
 
 ## Soldier and mounted object drawing
 
