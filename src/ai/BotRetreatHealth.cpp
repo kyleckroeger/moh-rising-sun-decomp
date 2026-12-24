@@ -4,13 +4,20 @@
 
 extern "C" int rand();
 
+static const float Adjustment = 0.0f;
+static const float Weight = 0.5f;
+static const float Scale = 0.65f;
+static const float Full = 1.0f;
+
 int CBotObject::RetreatForHealth() {
     static int RetreatChance = 32;
-    // The original adds zero times 0.5 to health. Its enemy pointer
-    // comparison has no branch and is overwritten by the ratio comparison.
-    const float scale = 0.65f;
-    const float full = 1.0f;
-    float ratio = GetHealth() / aiObject->maxHitPoints;
+    const float &base = Adjustment;
+    float adjustment = base;
+    float health = GetHealth();
+    const float &weight = Weight;
+    float ratio = (health + adjustment * weight) / aiObject->maxHitPoints;
+    const float &scale = Scale;
+    const float &full = Full;
     float threshold = scale * (full - character.skills[1]);
     if (!(ratio >= threshold) && (rand() & 4095) < RetreatChance)
         return 1;

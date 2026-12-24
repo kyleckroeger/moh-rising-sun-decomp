@@ -9,20 +9,8 @@ from test_sound_controls import Run, memory, native
  INSTANCES, SWAPS, SWAP, VARIABLE) = [0x10100000 + i * 0x10000 for i in range(27)]
 
 
-class CompartmentRun(Run):
-    def hook(self, u, address, size, data):
-        # A longer native candidate can place a loop target at the original
-        # InitGeomExt entry. Only a linked call to that address invokes the stub.
-        if (address in self.hooks and self.previous_pc is not None
-                and any(start <= address < end for start, end in self.candidate_ranges)
-                and u.reg_read(ppc.R.UC_PPC_REG_LR) != self.previous_pc + 4):
-            self.previous_pc = address
-            return
-        super().hook(u, address, size, data)
-
-
 def run(r, *, detail=False, texture=False, model=False, material=False, skip=False,
-        rtc=RTC, swap=None, second_model=False):
+        rtc=RTC, swap=None, second_model=False, group=1, binding=FILE + 96):
     r.string_stubs()
     r.wr(OBJ + 0xa8, IMAGE)
     r.wr(IMAGE, 9, 4096, MAIN if detail else 0, 17 if detail else 0)
@@ -31,7 +19,7 @@ def run(r, *, detail=False, texture=False, model=False, material=False, skip=Fal
     r.wr(IMAGE + 36, SWAPS if swap else 0)
     r.wr(SWAPS, 1, SWAP, 52)
     r.cstring(SWAP, swap or '')
-    r.cstring(SWAP + 4, '1')
+    r.cstring(SWAP + 4, str(group))
     r.wr(SWAP + 44, 0x01000000 if second_model else 0, -1)
     r.wr(IMAGE + 44, PARTS if model else 0)
     r.wr(IMAGE + 52, INSTANCES if detail else 0)
@@ -45,7 +33,7 @@ def run(r, *, detail=False, texture=False, model=False, material=False, skip=Fal
     else:
         r.wr(PARTS, 1, BLOCK, 129)
     r.wr(MODEL, VARIABLE, 2 if second_model else 1)
-    r.wr(VARIABLE + 12, FILE + 96)
+    r.wr(VARIABLE + 12, binding)
     r.wr(VARIABLE + 28, FILE + 128)
     r.wr(MODEL + 156, 2, GROUPS + 32)
     r.wr(MODEL + 196, GROUPS)
@@ -204,7 +192,7 @@ class CompartmentSetup(unittest.TestCase):
         if not (path / 'compiled.elf').exists():
             self.skipTest('Build compartment_setup first')
         original = run(Run(), **options)
-        self.assertEqual(original, run(CompartmentRun(path), **options))
+        self.assertEqual(original, run(Run(path), **options))
         return original
 
     def test_empty_tables(self):
@@ -263,6 +251,18 @@ class CompartmentSetup(unittest.TestCase):
         self.assertEqual([c[1] for c in calls if c[0] == 'table'], [MODEL] * 3)
         self.assertEqual([c for c in calls if c[0] in ('modifiable', 'bind')],
                          [('modifiable', VARIABLE), ('bind', SHAPES, FILE + 96), ('modifiable', VARIABLE + 16)])
+
+    def test_texture_swap_missing_group(self):
+        for group in (-1, 2):
+            with self.subTest(group=group):
+                calls = self.check(model=True, swap='LEAF', group=group)[0]
+                self.assertEqual([c[1] for c in calls if c[0] == 'texture'],
+                                 ['TAR::VId_0::%s::Texture' + suffix for suffix in ('', '1', '2')])
+
+    def test_texture_swap_no_binding(self):
+        calls = self.check(model=True, swap='LEAF', second_model=True, binding=0)[0]
+        self.assertEqual([c for c in calls if c[0] in ('modifiable', 'bind')],
+                         [('modifiable', VARIABLE), ('modifiable', VARIABLE + 16)])
 
     def test_material_range(self):
         calls, _, _, _, _, first, second = self.check(model=True, material=True)

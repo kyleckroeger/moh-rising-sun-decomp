@@ -50,8 +50,9 @@ Eight more functions add 27,224 bytes, to 2,289,088 (91.856284%): the box and bo
 (9,940 bytes), `CParticleSystem::Render` (6,084), `CStaticMesh::Init` (5,264), the
 collision database line query, `GetSquaredDistanceBetweenSegments`,
 `InitDecalFromCollision`, the `InitGeomExt` model loop and
-`CSoldierObject::UpdateAnimation`. `CCompartment::Init` rises from 86.36% to 99.95%:
-it has every original instruction, and only some register numbers differ.
+`CSoldierObject::UpdateAnimation`. At this point `CCompartment::Init` reached
+99.95% similarity. The [texture lookup follow-up](level-setup.md#register-allocation-in-ccompartmentinit)
+resolved the remaining differences and linked the whole function.
 
 ### `-ffast-math` by file
 

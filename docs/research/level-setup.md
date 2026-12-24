@@ -2,8 +2,7 @@
 
 The later [scene and collision follow-up](scene-partials.md) matches `BuildSymbolLookup`,
 `GetVariableFromSymbolLookup` and the `InitGeomExt` model loop. `CCompartment::Init`
-is at 99.99018% similarity. The [register comparison](#register-allocation-in-ccompartmentinit)
-locates the remaining differences.
+has since [matched and linked](#register-allocation-in-ccompartmentinit).
 Measurements below are those of the original batch.
 
 This AI-assisted reconstruction uses the GR8E69 Disc 1 revision 0 executable, its symbols and the project's existing ProDG 3.8.1 profiles. Field names describe accesses in the executable. The headers expose the portions used here and do not establish complete disc formats. The EAGL loader declarations retain the [NFS attribution](../../src/eagl_loading/NOTICE).
@@ -104,30 +103,32 @@ Only nonshared compartments delete the per-material binding vectors. The two sha
 
 ## Register allocation in CCompartment::Init
 
-The 10,592-byte function at `0x8006d60c` remains a comparison. Moving
-the registration of a successful texture lookup into the group lookup
-helper reduced the differences from 29 instructions to five (11 bytes).
-The scaled model index and the shape vector now use the same registers
-as GR8E69. The compiler exchanges the addresses of two adjacent stack
-slots in the texture swap loop.
+[`CCompartment::Init`](../../src/geometry/compartment_setup.cpp) now
+matches all 10,592 bytes at `0x8006d60c`, plus 168 read-only bytes and
+12 writable bytes under the same ProDG 3.8.1 profile.
 
-| Offset | Operation | GR8E69 | ProDG 3.8.1 |
-| --- | --- | --- | --- |
-| `+0x22c0` | Address of TAR output at frame +436 | r22 | r31 |
-| `+0x22c4` | Address of iterator result at frame +440 | r31 | r22 |
-| `+0x2338` | Pass iterator result address to `find_first` | r31 | r22 |
-| `+0x2390` | Store the texture pointer | 0(r22) | 0(r31) |
-| `+0x2394` | Read the texture pointer | 436(r1) | 0(r31) |
+In the texture swap loop, `GetData` returns the variable's data when
+modifiable and clears its output on failure. The lookup passes a local
+pointer initialized to null and copies it out only on success. The caller
+checks the result before registering the texture. A missing group leaves
+the format string unchanged. The local names and helper boundaries are
+inferred.
 
-Both versions load the iterator from `440(r1)` at `+0x2354`. The final
-texture load is frame-relative only in the original. To inspect the
-differences, run `python3 tools/comparisons.py` and compare the native
-and target disassemblies in `build/comparisons/compare_compartment_setup`.
+Those two details affect code outside the helper. In the compiler's
+allocation dump the scaled model index stays live for 69 instructions,
+one longer than in the earlier separate lookup. It can now reuse r26
+with a later material lookup. The iterator address uses r31 and the
+texture output address uses r22. Keeping registration in the caller
+makes the load at `+0x2394` use the stack slot directly at `436(r1)`.
+This resolves the last five instruction differences from the previous
+comparison.
 
 The [isolated swap test](../../tests/test_compartment_setup.py) loads two
 models and selects the second with a byte-swapped index. Its three texture
 lookups return a valid variable, the end iterator and a read-only variable,
-in order. Both the pinned routine and the comparison build check the
+in order. Both the pinned routine and the linked build check the
 modifiability of the two valid iterators and register only the first
 texture. This exercises the scaled index, iterator and cleared TAR output
-with distinct values. Loader and texture services are stubbed.
+with distinct values. Additional cases exercise both out-of-range group
+indices and a modifiable variable whose data pointer is null. Loader and
+texture services are stubbed.

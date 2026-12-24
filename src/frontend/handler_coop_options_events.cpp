@@ -1,5 +1,4 @@
 // AI-assisted GR8E69 reconstruction; see docs/research/frontend-screens.md.
-#ifdef DECOMP_COMPARE
 #include "PackageHandlers.h"
 #include "Shell.h"
 #include "GameSettingsViews.h"
@@ -7,6 +6,19 @@
 enum GcSwapDiscsMode { GcSwapDiscsMode0 = 0 };
 int LevelExistsOnCurrentDisc(int, int);
 int SwapDiscs(GcSwapDiscsMode);
+
+static inline int SplitMode() {
+    const SMPSetup *setup = MPSetup();
+    if (!setup->splitQuad)
+        return setup->splitVertical;
+    return 2;
+}
+
+static inline void StoreSplit(const int &split) {
+    MPSetup()->splitQuad = split == 2;
+    MPSetup()->splitVertical = split == 1;
+}
+
 int HandlerCoopGameOptions::HandleEvent(unsigned int event, FEObject *, unsigned long) {
     int direction = 0; unsigned int sound = 17;
     static unsigned int sEnableInputs = FEHashUpper("Enable_All_Inputs");
@@ -31,11 +43,9 @@ int HandlerCoopGameOptions::HandleEvent(unsigned int event, FEObject *, unsigned
                 MPSetup()->friendlyFire = !MPSetup()->friendlyFire;
                 sound = MPSetup()->friendlyFire;
             } else if (button->hash == FEHashUpper("SplitButton")) {
-                int split = MPSetup()->splitVertical;
-                if (MPSetup()->splitQuad) split = 2;
+                int split = SplitMode();
                 split = GetNextEntryInSequence(splitSequence, 2, direction, split);
-                MPSetup()->splitQuad = split == 2;
-                MPSetup()->splitVertical = split == 1;
+                StoreSplit(split);
                 sound = MPSetup()->splitVertical;
             } else if (button->hash == FEHashUpper("ShareHealthButton")) {
                 MPSetup()->shareHealth = !MPSetup()->shareHealth;
@@ -49,4 +59,3 @@ int HandlerCoopGameOptions::HandleEvent(unsigned int event, FEObject *, unsigned
     if (sound != 17) g_Shell.PlayShellSound((EShellSoundType)sound);
     SetOptionsProperties(); return 0;
 }
-#endif

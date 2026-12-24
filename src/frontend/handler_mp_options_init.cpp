@@ -14,14 +14,15 @@ int HandlerMPGameOptions::Init(const char *) {
     mBalanceOnce = 0;
     if (g_GameFlow.levelIsShell && !g_GameSettings.WasLastGameSinglePlayer()) {
         signed char players = g_GameSettings.profile->unknown_321e5;
-        g_Shell.mpPlayerCount = (g_Shell.mpPlayerCount & ~15) | players;
+        g_Shell.mpPlayerCount &= ~15;
+        g_Shell.mpPlayerCount |= players;
         unsigned char count = 0;
         for (int i = 0; i < 4; ++i) {
             if (players & (1 << i)) ++count;
         }
         g_GameSettings.profile->unknown_3201c[0] = count;
     }
-    unsigned char mask = g_Shell.mpPlayerCount;
+    int mask = g_Shell.mpPlayerCount;
     if (shell->inMultiplayer || (g_GameFlow.levelIsShell && !g_GameSettings.WasLastGameSinglePlayer()))
         package->controlMask = mask;
 
@@ -35,32 +36,39 @@ int HandlerMPGameOptions::Init(const char *) {
         validProNames = 0;
         int player = 0;
         for (int i = 0; i < 4; ++i) {
-            if (mask & (1 << i)) AddName(g_GameSettings.GetProfile(player++)->name);
+            int bit = 1 << i;
+            if (mask & bit) {
+                AddName(g_GameSettings.GetProfile(player)->name);
+                ++player;
+            }
         }
         g_GameSettings.profile->players[0].unknown_2[0] = 0;
         player = 0;
-        for (int i = 0; i < 8; ++i) {
+        for (int slot = 0; slot < 8; ++slot) {
             int pad;
             for (pad = 0; pad < 4; ++pad) {
                 int bit = 1 << pad;
                 if (mask & bit) {
                     SPlayerProfile *selected = g_GameSettings.GetProfile(player);
                     g_GameSettings.profile->players[player].data.bodyIndex = selected->unknown_c4e5 % 15;
-                    g_GameSettings.profile->players[player].data.restartIndex = selected->unknown_c4e5 >= 15;
+                    if (selected->unknown_c4e5 >= 15)
+                        g_GameSettings.profile->players[player].data.restartIndex = 1;
+                    else
+                        g_GameSettings.profile->players[player].data.restartIndex = 0;
                     strcpy(g_GameSettings.profile->players[player].data.name, GetName(player));
                     mask &= ~bit;
                     ++player;
-                    Slots()[i].human = 1;
+                    Slots()[slot].human = 1;
                     break;
                 }
             }
             if (pad > 3) {
-                if (i < 2) {
+                if (slot < 2) {
                     ++MPSetup()->bots;
-                    Slots()[i].human = 0;
-                    if (g_GameSettings.profile->players[0].data.restartIndex) Slots()[i].skin = 6;
-                    else Slots()[i].skin = 25;
-                } else Slots()[i].skin = -1;
+                    Slots()[slot].human = 0;
+                    if (g_GameSettings.profile->players[0].data.restartIndex) Slots()[slot].skin = 6;
+                    else Slots()[slot].skin = 25;
+                } else Slots()[slot].skin = -1;
             }
         }
         mapIndex = 1;

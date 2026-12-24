@@ -44,7 +44,13 @@ read-only sections. The global handler owns the copies in the rebuilt image.
 The comparison for `HandlerMPGameOptions::Init` uses the event handler's
 four list names as context.
 
-`HandlerMPGameOptions::Init` remains partial in the human and bot loops.
+[`HandlerMPGameOptions::Init`](../../src/frontend/handler_mp_options_init.cpp)
+remains partial. Keeping the controller mask in an integer and assigning
+the restart index in separate branches restores the original 1,360-byte
+size. Differing bytes drop from 1,019 to 262 and similarity rises from
+73.83% to 85.07%. Register allocation in the player loop and the team
+comparison after the name copy still differ.
+
 `MPMenuSetup.h` gives scoped views of
 20-byte strides from settings +0x3201c and +0x32140. The split screen writes
 port pairs at +0x32033 and +0x32034 with the same stride. Full slot boundaries

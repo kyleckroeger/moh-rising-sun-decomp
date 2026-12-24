@@ -1,14 +1,20 @@
 {
-  "id": "compare_ai_AreaPathEdge",
+  "id": "ai_AreaPathEdge",
   "source": "src/ai/AreaPathEdge.cpp",
   "category": "reconstructed_game",
-  "profile_from": "ai_AreaPathDirect.json",
-  "evidence": "docs/Behaviors.md#area-path-walking",
-  "strip_unused": false,
-  "comparison_functions": [
-    "LineEndsAtLinkEdge__C13CAreaPathNodeRC6CLine2P13CAreaPathNode"
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
   ],
-  "context_units": [],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
   "sections": [
     {
       "name": ".text",

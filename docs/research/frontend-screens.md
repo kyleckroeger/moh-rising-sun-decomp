@@ -208,3 +208,17 @@ ProDG load the co-op flag inside the briefing path. The handler formats
 12 labels and uses empty text when localization fails. The
 [screen tests](../../tests/test_frontend_screens.py) exercise briefing,
 history and unknown screen names, including co-op and missing strings.
+
+## Co-op options follow-up
+
+[`HandlerCoopGameOptions::HandleEvent`](../../src/frontend/handler_coop_options_events.cpp)
+matches 916 code bytes at `0x80193d50`, 212 read-only bytes and eight
+initialized bytes. The two static words in BSS occupy another eight bytes.
+The split-screen selector reads one settings pointer. Quad mode takes
+precedence over vertical mode. After calling the sequence helper, passing
+the selected mode by reference reproduces the settings reload and both
+flag assignments. The helper boundaries are inferred.
+
+The [screen tests](../../tests/test_frontend_screens.py) compare the
+original and linked handler across button and input combinations,
+including the level-start and disc-swap paths with stubbed services.

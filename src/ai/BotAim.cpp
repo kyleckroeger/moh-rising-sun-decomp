@@ -1,5 +1,4 @@
 // AI-assisted reconstruction from GR8E69. See docs/Behaviors.md.
-#if defined(DECOMP_COMPARE)
 #include "AIBot.h"
 
 extern float g_ftAimOffsetFactor;
@@ -10,27 +9,30 @@ void CBotObject::UpdateTargetting() {
         return;
     }
     float now = GetClock();
-    float zero = 0.0f;
+    float elapsed = 0.0f;
     float period = 4.0f;
     float start;
+    float newStart;
     if (enemyInView->inView) {
         start = aimStart;
-        if (start != zero)
+        if (start != elapsed)
             goto active;
         aimStart = now;
     } else {
-        if (aimStart == zero)
+        if (aimStart == elapsed)
             return;
-        aimStart = zero;
+        aimStart = elapsed;
     }
     start = aimStart;
-    if (start == 0.0f)
+    newStart = 0.0f;
+    if (start == newStart)
         return;
 
 active:
-    float elapsed = now - aimStart;
+    elapsed = now - aimStart;
     if (!(elapsed <= period)) {
-        aimStart = start + period * 0.5f;
+        newStart = aimStart + period * 0.5f;
+        aimStart = newStart;
         elapsed -= period * 0.5f;
     }
     float scale = character.aimSkill;
@@ -39,4 +41,3 @@ active:
     float offset = aimResponse.GetValue(elapsed * scale);
     aimOffset = offset * ((1.0f - character.aimSkill) * g_ftAimOffsetFactor);
 }
-#endif

@@ -34,13 +34,13 @@ class SourceVerification(unittest.TestCase):
         for unit in self.units:
             verify_unit(self.original, Elf32(self.linked(unit['id'])), unit)
         result = progress(self.original, self.units, self.project)
-        self.assertEqual(result['matching_code_bytes'], 2437312)
+        self.assertEqual(result['matching_code_bytes'], 2449488)
         self.assertEqual(result['unsized_assembly_bytes'], 13496)
         self.assertEqual(result['unsized_c_bytes'], 244)
-        self.assertEqual(result['matching_functions'], 9797)
+        self.assertEqual(result['matching_functions'], 9801)
         self.assertEqual(result['total_executable_code_bytes'], 2492032)
         self.assertGreaterEqual(result['percent'], 70)
-        self.assertEqual(result['categories']['reconstructed_game'], 1990668)
+        self.assertEqual(result['categories']['reconstructed_game'], 2002844)
         self.assertEqual(result['categories']['restored_library'], 446644)
 
     def test_private_ppp_entry_point_requires_its_function_symbol(self):
