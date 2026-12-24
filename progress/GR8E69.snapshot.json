@@ -534,14 +534,20 @@
       "src/camera/world_to_clip.cpp": "291ee3d9b216585f1d3a9a710fa8a283765d8f07a257d59bc0317e4ba92137e3",
       "src/crc.cpp": "6736f2715ded88eedcb87aa7eece4de1874d9c52fe091cebaeffa6d9ba67d6ac",
       "src/data/constants.s": "0940bd4f49804f5d7ced3dec17355b1b6cdbde8c8cc62ce0db0a90cfee731e46",
+      "src/data/defaults.s": "8f315233e02b08b581931bcb8cf6341b658af278f447e57c535941336a1f5f8d",
       "src/data/eagl.s": "2b16441a2d9f13392bbb5837a1a0b6db4a06e39c207b288f8c2ac4acd9021aa5",
+      "src/data/gains.s": "8a9f424b5fbc2b9edd80f2896d1c351cd8b7cd838abdbcf2ca3c9f6975cf44b7",
       "src/data/gameplay.s": "7b08d407470667b69c3f0b2215a2a6b799239ed64ca88109e11adc64d093c73f",
       "src/data/hud.s": "766d8200e01b5351d668505732644b7e8d6d838ce4803e0971ad619628c01d0b",
       "src/data/lists.s": "999aa1dddcb31b76b40e41276bfdaad0f188208f573331a233912b87bc158606",
       "src/data/literals.s": "d1168fb263b1f88ed11e04d0588a2c6f5edec7f0282400dd7f6d68917203edb5",
       "src/data/mad.s": "c3008138ae1ad8c6cfb66b2788f71c7ac49915d2cf4cc8bee8ddfe78a0ab9e17",
       "src/data/pppoe.s": "13bed9733f24f10e9e5578a36466cbea9cd6c4b258147276436203c153af7ec9",
+      "src/data/reentrancy.s": "a0f68c2ba3849df9562e22e82674833ecf87bc2d71a15a0b34de761991b19957",
+      "src/data/routing.s": "a4fc4fd6c4889912b812f01613e65f799a5e7d195006277b8d380363c08333c6",
+      "src/data/scalars.s": "7c78149d36652262e24b9a893d67f5c48932539b5f06bdac6f949c88bd7c8b9b",
       "src/data/script.s": "7ab4b10a487b15136d4d6e8c7b9d8056ed4fedee6a354038be78889f93284f5f",
+      "src/data/video_modes.s": "f49d9ec3ee02fad236d76ff2ba2bee054b7883cc9eafb1b3396e5f69de160541",
       "src/data/vtables.s": "4e12227268ad165d8e3cbbaa812078065d8bc2d80837beb7dc3299264fc92bd3",
       "src/dolphin/FRONTLINE_NOTICE": "41209bf96bc8d82a06f0c94b1cf1d23f691878bd7fda879060dd14834f8e95a9",
       "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -7108,7 +7114,7 @@
       "config/GR8E69/hud_update.json": "d27f4b4f31b44a3c72cf613683ed58b7068d4ba1c4f83a6f50716109acbae289",
       "config/GR8E69/idebug_msg.json": "16c0dcce743bd3b126556004c13231aa6e0843c77c928bdc22771526826b83ed",
       "config/GR8E69/impact_dtor.json": "71d65f0b44b5d5035f81a8582116a03ffef5a17517ee872fba8aff2fcc0b4409",
-      "config/GR8E69/initialized_data.json": "657e13320029dab53be05a1a049d16208c55e0b7da9c6832cd6aea547222c161",
+      "config/GR8E69/initialized_data.json": "b9abb3d03e0a36310efe349e5a09bb428a49645472b886868e8b0435dcc29411",
       "config/GR8E69/input_any_device.json": "d846dbcba65f4d6bf6f953a8740bdb25dcffefb944d7d84607a28588928be392",
       "config/GR8E69/input_check_controllers.json": "42f16806beb028802990a878f626eda4600ba59f9d55a5b077c933db9761d7f3",
       "config/GR8E69/input_init.json": "b6f5dc06d034cbacefd3e7578633720cbbe556f37fd31b197115ed2905dab52e",
@@ -9531,7 +9537,7 @@
       "tools/dependencies.py": "10bada4de0857c08b15263b496e49db7a27d3045dc79f2b9f845fbf1a28d7b07",
       "tools/formats.py": "3124d742d0518c913dfc575602bba63befbd9e0e78220e5a85059cda277f8f81",
       "tools/import_disc.py": "c4adacc1b86bf05f5fed84a3101c04a6815c5cba449883a9b555114b140b541c",
-      "tools/initialized_data.py": "85eaf4f70432eed16eb21f5c89ac7d695bf407bb874477b026470e7b9078e6d4",
+      "tools/initialized_data.py": "5ed28357065399e6a084f4dd535609ec2aa54a91e91e28d38078be05d5995123",
       "tools/libgcc_gpr.py": "7357a071b239c7af73deabb8b87e4e8218d2911c7d9e3a27560acc8cc5be7153",
       "tools/matching_lab.py": "ecd73eaf7fdd90b572a24147f189fe151a1edcfa05a14b90fb14449c2f495240",
       "tools/native_assembly.py": "6054b67ef1bcf0b62582da7d916b620b508770450fd136c1f5f30effc2198eb5",
@@ -11475,7 +11481,7 @@
     "config/GR8E69/hud_update.json": "d27f4b4f31b44a3c72cf613683ed58b7068d4ba1c4f83a6f50716109acbae289",
     "config/GR8E69/idebug_msg.json": "16c0dcce743bd3b126556004c13231aa6e0843c77c928bdc22771526826b83ed",
     "config/GR8E69/impact_dtor.json": "71d65f0b44b5d5035f81a8582116a03ffef5a17517ee872fba8aff2fcc0b4409",
-    "config/GR8E69/initialized_data.json": "657e13320029dab53be05a1a049d16208c55e0b7da9c6832cd6aea547222c161",
+    "config/GR8E69/initialized_data.json": "b9abb3d03e0a36310efe349e5a09bb428a49645472b886868e8b0435dcc29411",
     "config/GR8E69/input_any_device.json": "d846dbcba65f4d6bf6f953a8740bdb25dcffefb944d7d84607a28588928be392",
     "config/GR8E69/input_check_controllers.json": "42f16806beb028802990a878f626eda4600ba59f9d55a5b077c933db9761d7f3",
     "config/GR8E69/input_init.json": "b6f5dc06d034cbacefd3e7578633720cbbe556f37fd31b197115ed2905dab52e",
@@ -15245,14 +15251,20 @@
     "src/camera/world_to_clip.cpp": "291ee3d9b216585f1d3a9a710fa8a283765d8f07a257d59bc0317e4ba92137e3",
     "src/crc.cpp": "6736f2715ded88eedcb87aa7eece4de1874d9c52fe091cebaeffa6d9ba67d6ac",
     "src/data/constants.s": "0940bd4f49804f5d7ced3dec17355b1b6cdbde8c8cc62ce0db0a90cfee731e46",
+    "src/data/defaults.s": "8f315233e02b08b581931bcb8cf6341b658af278f447e57c535941336a1f5f8d",
     "src/data/eagl.s": "2b16441a2d9f13392bbb5837a1a0b6db4a06e39c207b288f8c2ac4acd9021aa5",
+    "src/data/gains.s": "8a9f424b5fbc2b9edd80f2896d1c351cd8b7cd838abdbcf2ca3c9f6975cf44b7",
     "src/data/gameplay.s": "7b08d407470667b69c3f0b2215a2a6b799239ed64ca88109e11adc64d093c73f",
     "src/data/hud.s": "766d8200e01b5351d668505732644b7e8d6d838ce4803e0971ad619628c01d0b",
     "src/data/lists.s": "999aa1dddcb31b76b40e41276bfdaad0f188208f573331a233912b87bc158606",
     "src/data/literals.s": "d1168fb263b1f88ed11e04d0588a2c6f5edec7f0282400dd7f6d68917203edb5",
     "src/data/mad.s": "c3008138ae1ad8c6cfb66b2788f71c7ac49915d2cf4cc8bee8ddfe78a0ab9e17",
     "src/data/pppoe.s": "13bed9733f24f10e9e5578a36466cbea9cd6c4b258147276436203c153af7ec9",
+    "src/data/reentrancy.s": "a0f68c2ba3849df9562e22e82674833ecf87bc2d71a15a0b34de761991b19957",
+    "src/data/routing.s": "a4fc4fd6c4889912b812f01613e65f799a5e7d195006277b8d380363c08333c6",
+    "src/data/scalars.s": "7c78149d36652262e24b9a893d67f5c48932539b5f06bdac6f949c88bd7c8b9b",
     "src/data/script.s": "7ab4b10a487b15136d4d6e8c7b9d8056ed4fedee6a354038be78889f93284f5f",
+    "src/data/video_modes.s": "f49d9ec3ee02fad236d76ff2ba2bee054b7883cc9eafb1b3396e5f69de160541",
     "src/data/vtables.s": "4e12227268ad165d8e3cbbaa812078065d8bc2d80837beb7dc3299264fc92bd3",
     "src/dolphin/FRONTLINE_NOTICE": "41209bf96bc8d82a06f0c94b1cf1d23f691878bd7fda879060dd14834f8e95a9",
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -19109,7 +19121,7 @@
     "tools/dependencies.py": "10bada4de0857c08b15263b496e49db7a27d3045dc79f2b9f845fbf1a28d7b07",
     "tools/formats.py": "3124d742d0518c913dfc575602bba63befbd9e0e78220e5a85059cda277f8f81",
     "tools/import_disc.py": "c4adacc1b86bf05f5fed84a3101c04a6815c5cba449883a9b555114b140b541c",
-    "tools/initialized_data.py": "85eaf4f70432eed16eb21f5c89ac7d695bf407bb874477b026470e7b9078e6d4",
+    "tools/initialized_data.py": "5ed28357065399e6a084f4dd535609ec2aa54a91e91e28d38078be05d5995123",
     "tools/libgcc_gpr.py": "7357a071b239c7af73deabb8b87e4e8218d2911c7d9e3a27560acc8cc5be7153",
     "tools/matching_lab.py": "ecd73eaf7fdd90b572a24147f189fe151a1edcfa05a14b90fb14449c2f495240",
     "tools/native_assembly.py": "6054b67ef1bcf0b62582da7d916b620b508770450fd136c1f5f30effc2198eb5",
@@ -102157,11 +102169,47 @@
       "size": 4336,
       "object_sha256": "6eace724bc08553ec16a7d6b3d52d8f064265ddae8d7b6ec25dd7364892a00b1",
       "linked_sha256": "c5290f24a3305d838ac9ed4b89f69fe7305aeab406b5bba151c0b5cb4980397a"
+    },
+    "gains": {
+      "objects": 3,
+      "size": 8000,
+      "object_sha256": "1aa094062e9a453a4269bad812d081497f94a455fc854c55972edbab764deb56",
+      "linked_sha256": "3c3d4eee0329e85a3cff99d85ad4800547b02a8e23a5102ed91b9cf91d2616dc"
+    },
+    "routing": {
+      "objects": 2,
+      "size": 1512,
+      "object_sha256": "90842637eeb39e411fec1107a803f95ad0acb5c69296a01b94b959273d549e2e",
+      "linked_sha256": "750722cc0b16bfba041f66bed8b46b3f01a6238d6a6b50081f79b5200473cce5"
+    },
+    "defaults": {
+      "objects": 394,
+      "size": 1772,
+      "object_sha256": "6b0fe89528afb626aa28a284befdd6921305bba55dac7872eda9f882ebb6b80b",
+      "linked_sha256": "81c7f457be50bc0ad8f8b071c4b3a0048418b775326d350a45d49fb41b20ef70"
+    },
+    "scalars": {
+      "objects": 23,
+      "size": 120,
+      "object_sha256": "88cb95cde7d7aa32acbdc5e8cf4e760210e2d6672879e0cbe9120753feaa6598",
+      "linked_sha256": "fe3cd34aa3b4e430f9b4bfdc08968a1ef82f30f4ea80508fc1463f609337b7b4"
+    },
+    "video_modes": {
+      "objects": 4,
+      "size": 240,
+      "object_sha256": "40880c5dec6975b26fb96053a26467f20c1396f66c23e496ac69fbe3cdd8ce53",
+      "linked_sha256": "1bc87d235de8a6e855e85b051db4fe104158c0a15f615497059bd442b3138f7f"
+    },
+    "reentrancy": {
+      "objects": 3,
+      "size": 780,
+      "object_sha256": "dcc4daed7462063d1693488010f7560db367f9d3102afcdad113f946a2ac1156",
+      "linked_sha256": "2b5f5c91e3a916195bf8f7ef19c85767b8633a45f68cbed646d65dc4e9be0b9a"
     }
   },
   "data_bytes": {
     "total": 368188,
-    "source": 263362
+    "source": 275786
   },
   "code_map": {
     "schema_version": 1,

@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from audit import load_target
 from formats import Elf32
-from initialized_data import check_receipts, data_counts, dependencies, inventory, verify
+from initialized_data import PRIVATE_PAYLOADS, check_receipts, data_counts, dependencies, inventory, verify
 from project_build import write_context
 from tool_runner import run
 
@@ -58,6 +58,18 @@ class DataInventory(unittest.TestCase):
             self.source.write_text(directive + ' "other"\n')
             with self.assertRaisesRegex(ValueError, "self-contained"):
                 inventory(self.root, [])
+
+    def test_embedded_payloads_stay_out_of_both_source_inventories(self):
+        self.assertEqual(sum(size for _, size in PRIVATE_PAYLOADS), 56400)
+        for start, size in PRIVATE_PAYLOADS:
+            with self.subTest(address=hex(start)):
+                self.write((".data.test", [hex(start - 1), 2]))
+                with self.assertRaisesRegex(ValueError, "private disc payload"):
+                    inventory(self.root, [])
+                self.write(self.row)
+                owner = dict(name=".data", address=hex(start + size - 1), size=2)
+                with self.assertRaisesRegex(ValueError, "private disc payload"):
+                    inventory(self.root, [dict(sections=[owner])])
 
     def test_receipts_count_unique_initialized_bytes_only(self):
         sections = [dict(name=".data", size=8, address="0x802c16a0"),
@@ -164,8 +176,8 @@ class NativeInitializers(unittest.TestCase):
             damaged[offset:offset + size] = bytes([0xa5]) * size
             erased += size
         self.assertEqual(len(damaged), self.path.stat().st_size)
-        self.assertEqual(erased, 123847)
-        self.assertEqual(report["source_data_bytes"], 263362)
+        self.assertEqual(erased, 136271)
+        self.assertEqual(report["source_data_bytes"], 275786)
         with tempfile.TemporaryDirectory() as temporary:
             work = Path(temporary)
             path = work / "damaged.elf"
