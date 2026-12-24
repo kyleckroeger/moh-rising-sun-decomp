@@ -79,8 +79,9 @@ a hardware watchpoint, exercise the debugger or transfer disc data.
 
 ## DVD command dispatch
 
-The [DSIHandler comparison](../../src/sn/sndvd_dispatch.c) covers 628
-target bytes starting at `0x801b0a48`. The handler decodes a register
+[`DSIHandler`](../../src/sn/sndvd_dispatch.c) now matches and links 628
+bytes at `0x801b0a48` and its 24-byte diagnostic string pool at
+`0x802b8418`. The handler decodes a register
 store from the saved instruction at context offset 408. It snapshots ten
 disc interface registers for commands at `0xcc00601c`. Read commands
 convert word offsets to bytes and use the existing asynchronous transfer
@@ -98,10 +99,11 @@ inline assembly emits only the breakpoint, leaving the compiler to
 generate both diagnostics and the code that follows. The original
 macro name and the debugger's response are unknown.
 
-The 624-byte comparison shares an error interrupt call between two
-paths. The original has separate calls. Register allocation and the
-order of operations when advancing the saved instruction pointer also
-differ. The handler remains outside the source link.
+The read command computes its resume address before joining the final
+context restore. This preserves separate calls to `ForceDvdDeIrq` for
+read errors and unknown commands. Every path advances the saved program
+counter by one instruction before calling `OSLoadContext`. The local
+variable and the placement of the join are inferred.
 
 [Isolated tests](../../tests/test_sdk_low_level.py) cover the eight
 recognized commands, zero and nonzero lengths, invalid seek, transfer

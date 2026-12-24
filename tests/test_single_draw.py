@@ -36,7 +36,7 @@ class SingleDraw(unittest.TestCase):
     def linked(self, unit, *dependencies):
         path = native('eagl_' + unit)
         if not (path / 'compiled.elf').exists():
-            self.skipTest('Build the draw units and comparisons first')
+            self.skipTest('Build the draw units first')
         r = Run(path)
         for name in dependencies:
             # Additional exact fragments retain their original entry points.
@@ -280,10 +280,17 @@ class SingleDraw(unittest.TestCase):
         types = (-4, 0x80, 0x90, 0x98, 0xa0, 0xa8, 0xb0, 0xb8, 0xff)
         for primitive in types:
             states = []
+            supported = primitive in (-4, 0x80, 0x90, 0x98, 0xa8, 0xb8)
+            overlap = 2 if primitive == 0x98 else 0
             for r in (Run(), self.linked('draw_primitive')):
                 array(r, OBJ)
                 result = r.call('SetPrimitiveType__Q24EAGL9DrawArrayQ24EAGL13PrimitiveType',
                                 OBJ, primitive)
+                self.assertEqual(result, int(supported))
+                self.assertEqual(r.rd(OBJ + 48), overlap if supported else 0xffffffff)
+                self.assertEqual(r.rd(OBJ), (primitive & 0xffffffff) if supported else 0x90)
+                limits = (65535, 65535 - overlap, 65535) if supported else (6, 4, 6)
+                self.assertEqual(tuple(r.rd(OBJ + i) for i in (32, 36, 40)), limits)
                 states.append((result, memory(r, OBJ, 60)))
             self.assertEqual(*states)
         for (kind, symbol, offset), primitive in product(KINDS, types):

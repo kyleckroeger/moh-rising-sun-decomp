@@ -7,7 +7,7 @@ void DrawTextured::Begin(PrimitiveType type) {
     if (type != primitive) {
         InternalFlush();
         primitive = type;
-        array.SetPrimitiveType(primitive);
+        SetArrayPrimitive(array, primitive);
         state.SetPrimitiveType(primitive);
     }
     array.BeginEdit();

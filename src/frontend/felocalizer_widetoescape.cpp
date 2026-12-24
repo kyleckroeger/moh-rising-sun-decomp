@@ -19,3 +19,28 @@ void FELocalizer::WideToEscapeString(char *out, const short *in) {
     }
     *out = 0;
 }
+
+// AI-assisted GR8E69 reconstruction. See docs/research/feng-packages.md.
+#ifdef DECOMP_COMPARE
+int FELocalizer::ReadString(short *out, char *data, unsigned long &offset, unsigned long size) {
+    bool escaped = false;
+    short value = 0;
+    unsigned long i;
+    for (i = offset; i < size; ++i) {
+        unsigned char u = data[i];
+        if (u == '\r' || u == '\n') break;
+        if (escaped) {
+            if (u == '\\') { *out++ = value; escaped = false; }
+            else if (u >= '0' && u <= '9') value = value * 10 + ((char)u - '0');
+        } else if (data[i] == '\\') {
+            char next;
+            if (i + 1 < size && (next = data[i + 1]) == '\\') *out++ = next;
+            else { escaped = true; value = 0; }
+        } else *out++ = data[i];
+    }
+    *out = 0;
+    while (i < size && (data[i] == '\r' || data[i] == '\n')) ++i;
+    offset = i;
+    return i < size;
+}
+#endif

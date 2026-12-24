@@ -4,7 +4,6 @@
     "comparisons/capsule_visibility.json",
     "comparisons/felocale_readstring.json",
     "comparisons/ipad_restore.json",
-    "comparisons/eagl_draw_primitive.json",
     "comparisons/ea_subtitle_wrap.json",
     "comparisons/script_sound_dispatch.json",
     "comparisons/trigger_proximity_update.json",
@@ -31,7 +30,6 @@
     "comparisons/ai_BotRetreatHealth.json",
     "comparisons/ai_LaggedUpdate.json",
     "comparisons/compartment_draw_shadows.json",
-    "comparisons/shrink_area_mesh.json",
-    "comparisons/sndvd_dispatch.json"
+    "comparisons/shrink_area_mesh.json"
   ]
 }

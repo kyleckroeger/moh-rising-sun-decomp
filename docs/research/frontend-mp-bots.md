@@ -30,7 +30,12 @@ The [parent unit](../../src/frontend/handler_mp_bot_menu.cpp) links the
 4,708 bytes from `Init` through `HandleEvent`, including the previously
 linked `WhichFlag`, `IsSkinUnlocked` and `ValidateSkin`. Only
 `SetOptionsProperties` remains partial. Its comparison checks the five
-linked parent methods in place.
+linked parent methods in place. The current 684-byte comparison uses a
+function-scoped controller index and restarts the scan for each human
+slot. It keeps a reference to the shell's localizer pointer across the
+language query, so the pointer value is read after the call. This reduces
+the difference from 495 to 246 bytes and raises similarity from 88.50%
+to 88.65%.
 
 The parent emits 248 bytes of the string pool at `0x802b1c74`. The child
 owns the shared `Hide` and `MPBot Parent Close` labels. Both fragments

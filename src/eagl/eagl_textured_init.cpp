@@ -16,7 +16,7 @@ bool DrawTextured::Init() {
     texcoords = (COORD2*)AllocateDrawBuffer(192 * sizeof(COORD2), uv.label);
     state.SetPrimitiveType(primitive);
     array.SetGeoPrim(&geo);
-    array.SetPrimitiveType(primitive);
+    SetArrayPrimitive(array, primitive);
     array.SetParamName(fields.parameters);
     array.SetVar(fields.positions, positions, sizeof(COORD3), -1);
     array.SetVar(fields.colours, colours, sizeof(Colour), -1);

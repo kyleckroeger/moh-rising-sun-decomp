@@ -1,7 +1,22 @@
 {
-  "id": "compare_sndvd_dispatch",
+  "id": "sndvd_dispatch",
   "source": "src/sn/sndvd_dispatch.c",
   "category": "restored_library",
+  "compiler_family": "ProDG",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "original_file": "sndvd.c",
+  "original_file_index": 2306,
   "strip_unused": false,
   "sections": [
     {
@@ -41,10 +56,6 @@
     "OSReport": "0x80255298",
     "OSLoadContext": "0x80254d34"
   },
-  "discarded_functions": [],
-  "undefined_in_discarded_code": [],
-  "original_file": "sndvd.c",
-  "original_file_index": 2306,
   "local_externals": [
     "g_nDvdReadLength",
     "g_nDvdError",
@@ -59,10 +70,6 @@
     "DisDvdBP",
     "EnaDvdBP"
   ],
-  "profile_from": "sndvd_control.json",
-  "evidence": "docs/research/sn-io.md",
-  "context_units": [],
-  "comparison_functions": [
-    "DSIHandler"
-  ]
+  "undefined_in_discarded_code": [],
+  "discarded_functions": []
 }

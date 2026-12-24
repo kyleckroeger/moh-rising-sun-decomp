@@ -1,8 +1,8 @@
 """Isolated bot-menu checks for GR8E69 and the native builds.
 
 Requires the pinned original and Unicorn. UI, input movement, string and
-localization callbacks are stubbed. Child events use their own linked build since
-the partial parent shifts the child initializer into the event code.
+localization callbacks are stubbed. Child events use their own linked build.
+The parent comparison also includes the five linked parent methods.
 """
 from pathlib import Path
 import unittest
@@ -63,6 +63,23 @@ class BotMenuTests(unittest.TestCase):
         ppc.symbols = {s["name"]: s for s in ppc.original.symbols() if s["section"]}
         if not (UNIT / "compiled.elf").exists():
             raise unittest.SkipTest("Build compare_handler_mp_bot_menu first")
+
+    def test_player_assignment(self):
+        skins = (1, 15, 16, 7, 12, 16, 1, 15)
+        for mask in (*range(16), 0x10, 0x40, 0x55, 0xff):
+            for layout in ("human", "bot", "mixed"):
+                with self.subTest(mask=mask, layout=layout):
+                    results = []
+                    for r in (Run(), Run(UNIT)):
+                        boxes, _ = menu(r, mask)
+                        for index, skin in enumerate(skins):
+                            x, y = index % 4, index // 4
+                            bot = index % 2 if layout == "mixed" else int(layout == "bot")
+                            box = bytes((0, bot, skin, (index + y) % 2))
+                            r.u.mem_write(boxes + x * 12 + y * 4, box)
+                        r.call("SetOptionsProperties__13HandlerMPBots", OBJ)
+                        results.append((memory(r, OPTIONS, 88), memory(r, SLOTS, 160), r.trace))
+                    self.assertEqual(*results)
 
     def test_parent(self):
         results = []
