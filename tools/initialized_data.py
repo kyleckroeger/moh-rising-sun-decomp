@@ -23,6 +23,17 @@ SECTIONS = {
 LISTS = {".ctors.ctor_count": (0x802959a0, 4), ".ctors.ctor_end": (0x80295bbc, 4),
          ".dtors.dtor_list": (0x80295bc0, 8)}
 
+# Keep these embedded payloads on the user's disc. Only their extents are
+# public. Test both code-unit and standalone initializers against the spans.
+PRIVATE_PAYLOADS = (
+    (0x802c5d94, 2048),   # icon
+    (0x802c6594, 6144),   # banner
+    (0x802c7fc0, 16464),  # loader texture
+    (0x802ce360, 16464),  # renderer texture
+    (0x802d3360, 7408),   # font
+    (0x802d8ae0, 7872),   # DSP program
+)
+
 
 def inventory(root, units):
     """Check declared ownership, including existing code-unit data ranges."""
@@ -45,7 +56,9 @@ def inventory(root, units):
         rows = {}
         for name, spec in objects.items():
             section, _, label = name[1:].partition(".")
-            section = "." + section
+            # GNU as reserves .sdata2 for read-only input. The GR8E69
+            # linker made it writable, so use a neutral input name.
+            section = ".sdata2" if section == "rwconst" else "." + section
             if (not name.startswith(".") or section not in SECTIONS or
                     not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.]*", label) or len(spec) not in (2, 3)):
                 raise ValueError("Invalid data section or label")
@@ -64,6 +77,9 @@ def inventory(root, units):
             rows[name] = dict(label=label, section=section, address=start, size=size, symbol=symbol)
         result[key] = rows
     occupied.sort()
+    for address, size in PRIVATE_PAYLOADS:
+        if any(start < address + size and address < end for start, end in occupied):
+            raise ValueError("Source overlaps a private disc payload")
     if any(a[1] > b[0] for a, b in zip(occupied, occupied[1:])):
         raise ValueError("Overlapping initialized data ownership")
     return result
@@ -117,16 +133,24 @@ def check_sections(image, rows, linked):
 
 
 def dependencies(obj, rows, functions):
-    """Require a native ADDR32 relocation per callback or virtual method."""
+    """Require one native ADDR32 relocation per reviewed pointer slot."""
     check_sections(obj, rows, False)
     symbols = list(obj.symbols())
     targets = {}
     slots = set()
+    local = {}
     for name, row in rows.items():
         if name.startswith(".data._vt."):
             slots.update((name, i) for i in range(12, row["size"] - 8, 8))
         if name == ".data.g_BIFCRCArray":
             slots.update((name, i) for i in range(4, row["size"], 8))
+        if name == ".data.impure_data":
+            # The three FILE objects are members of the 32-bit Newlib state.
+            for i in range(3):
+                local[name, 4 + i * 4] = (name, 484 + i * 96)
+            local[name, 52] = (".rodata.pool_802bfeb0", 0)
+        if name == ".sdata._impure_ptr":
+            local[name, 0] = (".data.impure_data", 0)
     for section in obj.sections:
         if section["type"] not in (4, 9):
             continue
@@ -138,17 +162,26 @@ def dependencies(obj, rows, functions):
         raw = obj.contents(owner)
         for offset, info, addend in struct.iter_unpack(">IIi", obj.contents(section)):
             slot = owner["name"], offset
-            if (slot not in slots or info & 255 != 1 or addend or info >> 8 >= len(symbols)
+            if (info & 255 != 1 or info >> 8 >= len(symbols)
                     or raw[offset:offset + 4] != bytes(4)):
                 raise ValueError("Invalid data pointer relocation")
-            slots.remove(slot)
             sym = symbols[info >> 8]
+            if slot in local:
+                target, displacement = local.pop(slot)
+                if (target not in rows or addend != displacement or sym["type"] != 1 or
+                        sym["name"] != rows[target]["label"] or not 0 < sym["section"] < len(obj.sections)
+                        or obj.sections[sym["section"]]["name"] != target):
+                    raise ValueError("Invalid Newlib state pointer relocation")
+                continue
+            if slot not in slots or addend:
+                raise ValueError("Invalid data pointer relocation")
+            slots.remove(slot)
             name = sym["name"]
             if (sym["section"] or sym["binding"] != 1 or name not in functions
                     or not re.fullmatch(r"[A-Za-z_.$][A-Za-z0-9_.$]*", name)):
                 raise ValueError(f"Unverified function pointer: {name}")
             targets[name] = functions[name]
-    if slots or set(targets) != {s["name"] for s in symbols if s["name"] and not s["section"]}:
+    if slots or local or set(targets) != {s["name"] for s in symbols if s["name"] and not s["section"]}:
         raise ValueError("Missing data relocation or extra dependency")
     return targets
 

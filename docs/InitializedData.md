@@ -2,8 +2,8 @@
 
 Both US discs share the DVD executable. The [progress command](Progress.md)
 counts initialized bytes in its six allocated, non-executable file sections.
-At the first standalone data checkpoint the build supplies 263,362 of
-368,188 bytes. The remaining 104,826 bytes come from the pinned original.
+The build supplies 275,786 of 368,188 bytes from source. The remaining
+92,402 bytes come from the pinned original.
 This measurement excludes BSS, executable sections, debug information,
 disc assets and padding between sections.
 
@@ -11,15 +11,14 @@ disc assets and padding between sections.
 | --- | ---: | ---: | ---: |
 | `.ctors` | 544 | 544 | 0 |
 | `.dtors` | 8 | 8 | 0 |
-| `.rodata` | 178,834 | 158,120 | 20,714 |
-| `.data` | 181,880 | 98,608 | 83,272 |
-| `.sdata` | 3,308 | 2,630 | 678 |
-| `.sdata2` | 3,614 | 3,452 | 162 |
+| `.rodata` | 178,834 | 158,124 | 20,710 |
+| `.data` | 181,880 | 110,759 | 71,121 |
+| `.sdata` | 3,308 | 2,779 | 529 |
+| `.sdata2` | 3,614 | 3,572 | 42 |
 
 Code units already emit 139,515 initialized bytes. Their shared pools
-count once. Ten [data sources](../src/data/) supply another 123,847 bytes,
-including 66,928 read-only bytes, 56,903 writable bytes and the sixteen
-boundary bytes of the constructor and destructor lists. The names of
+count once. Sixteen [data sources](../src/data/) supply another 136,271
+bytes across 1,134 objects and literal ranges. The names of
 these groups describe their purpose. The historical file boundaries
 and source spelling remain unknown. AI assisted with analysis, source,
 compiler checks, tests and documentation.
@@ -29,7 +28,9 @@ compiler checks, tests and documentation.
 The [manifest](../config/GR8E69/initialized_data.json) groups input sections
 by source basename. Each entry gives the destination address and size.
 The input section starts with the target section and ends in a unique
-assembler label. An optional third field names the original object when
+assembler label. One exception is `.rwconst`, which maps to `.sdata2`.
+The target marks this section writable, while GNU as reserves the
+original name for read-only input. An optional third field names the original object when
 it differs from the assembler label. A null field marks a range without
 a sized symbol. The verifier only permits this for the list boundaries
 and four-byte-aligned literal runs with no overlapping objects.
@@ -40,13 +41,15 @@ have one complete object, the expected flags and the declared size.
 The standalone labels are global to make each object independently
 addressable, including those with local symbols in the original.
 The original ELF supplies verification evidence. The linker obtains
-addresses from the manifests. Only the script and virtual method slots
-accept relocations, each a zero-addend `R_PPC_ADDR32` to a verified
-global function. A literal address cannot stand in for a relocation.
+addresses from the manifests. Script and virtual method slots require
+zero-addend `R_PPC_ADDR32` relocations to verified global functions.
+The five [Newlib pointers](#runtime-state-and-video-modes) instead require
+local object targets with specific offsets. Literal addresses cannot
+stand in for either kind of relocation.
 
 Each output must match the original at its declared extent. The image
 link rejects overlap and excludes that extent from the original input.
-[A relink test](../tests/test_initialized_data.py) overwrites all 123,847
+[A relink test](../tests/test_initialized_data.py) overwrites all 136,271
 standalone bytes in a temporary copy and requires the resulting DOL
 to match the unchanged reference. Snapshot capture rechecks object
 and linked hashes, labels, relocations, linked bytes and the individual
@@ -154,11 +157,63 @@ object exposes global labels so the linker can place each section.
 The four read-only symbols are local in the original, while the writable
 `idctprescale` is global.
 
+## Numerical audio tables
+
+The [gain source](../src/data/gains.s) constructs 8,000 bytes at assembly
+time. The AX compressor uses a 160-sample ramp per row. The first eleven
+rows begin at 0 through 4 dB of attenuation in 0.4 dB steps and reach
+4 dB. The last ten release 0.4 dB from each nonzero starting level.
+Each row omits its starting point and includes its endpoint. The Q36
+recurrence steps by 1/400 dB. All 3,360 unsigned coefficients agree
+with `floor(32768 * 10^(-attenuation_dB / 20))`.
+
+The [pitch conversion](../src/sound/ea/scalcpitch.cpp) uses a fractional
+octave in 256 steps. The assembly uses a Q30 recurrence and saturates
+the final byte. The XA scale factors are signed nibbles multiplied by
+successive powers of two from 4096 down to 1, then three unused zero
+rows. These formulas reproduce the values. The original tools used to
+compute them are unknown.
+
+The [routing source](../src/data/routing.s) generates both the one-based
+slots used by [remap](../src/sound/ea/smixwet.cpp) and the zero-based
+destination lists for the [effects mixer](../src/sound/ea/smixfx_modlap.cpp).
+Each active slot fills the following unused slots up to the next active
+destination. Only mono duplicates into a sixth output. The two tables
+occupy 1,512 bytes. The slot numbers alone do not establish speaker names.
+
+## Runtime state and video modes
+
+The [Newlib initializer](../src/data/reentrancy.s) follows the 32-bit
+[`_reent` layout](../include/newlib/sys/reent.h). State offsets 4, 8 and
+12 point to three 96-byte file records beginning at offset 484. The
+locale pointer at offset 52 selects the C locale, and `_impure_ptr`
+selects the state itself. All five targets move in the companion layout.
+See [Newlib provenance](Newlib.md#provenance).
+
+[Storage declarations](../src/data/defaults.s) reproduce 394 sized,
+file-backed objects initialized uniformly to zero or all bits set.
+Duplicate local names retain distinct locations. A separate
+[scalar source](../src/data/scalars.s) covers 23 floating constants,
+including a signed conversion bias and the radians-per-degree factor.
+All remaining gaps in `.sdata2` contain zeros. Their ownership remains
+unverified, so the link still takes those 42 bytes from the original.
+
+The four [video descriptors](../src/data/video_modes.s) supply interlaced
+display timings for [GXInit](../src/dolphin/gx/GXInit.c). They share a
+centered 640-pixel framebuffer, centered sample positions and a
+symmetric seven-tap vertical filter with weights summing to 64.
+[Independent tests](../tests/test_derived_initializers.py) check the
+numeric formulas, routing and geometry. They also compare the audio
+and timing tables with the companion executable and relink the Newlib
+state at that executable's addresses.
+
 ## Remaining original data
 
 The original imports in `build/reconstruction/context.s` name
-`MOH3RDVD.ELF` and give the input file offset and length. These still
-include unique literal pools, sound and runtime tables, DSP code stored
-in the data section and embedded graphics such as the two 16,464-byte
-`failed_shape` objects. Keep original assets and private dumps out of
-the repository. These intervals receive no source credit.
+`MOH3RDVD.ELF` and give the input file offset and length. The source
+inventory rejects overlap with six private payloads totaling 56,400
+bytes. These are the save icon, banner, two textures, font and DSP
+program. The other 36,002 bytes include unique text, tables, pointers
+and gaps of uncertain origin. Keep original assets, text dumps and
+proprietary binaries local. All these intervals receive zero source
+credit.
