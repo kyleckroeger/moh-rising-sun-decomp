@@ -4248,7 +4248,12 @@
     "player_weapon_properties.json",
     "mc_task_singleton.json",
     "ai_BotJumpLinks.json",
-    "hud_bullet_stats.json"
+    "hud_bullet_stats.json",
+    "script_explosion_at_attach_point.json",
+    "handler_briefing_events.json",
+    "scene_SoldierSetCurrentWeapon.json",
+    "ai_BotFieldOfView.json",
+    "ai_AreaPathNext.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

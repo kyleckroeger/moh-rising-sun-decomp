@@ -1,5 +1,4 @@
 // AI-assisted GR8E69 reconstruction; see docs/research/frontend-screens.md.
-#ifdef DECOMP_COMPARE
 #include "PackageHandlers.h"
 #include "GameSettings.h"
 #include <stdio.h>
@@ -28,11 +27,13 @@ int HandlerPauseBriefingOverlay::HandleEvent(unsigned int event, FEObject *, uns
         char label[32], name[32];
         unsigned char level = g_GameSettings.profile->saveData.level;
         for (int i = 1; i < 13; ++i) {
-            if (!isHistory) {
+            bool briefing = !isHistory;
+            if (briefing) {
                 if (g_bCoopMultiplayer) sprintf(label, "BRIEFING_TEXT_COOP%d_%d", i, level);
                 else sprintf(label, "BRIEFING_TEXT%d_%d", i, level);
+            } else {
+                sprintf(label, "HISTORY_TEXT%d_%d", i, level);
             }
-            else sprintf(label, "HISTORY_TEXT%d_%d", i, level);
             sprintf(name, "text %d", i);
             FEWideString *localized = Localize(g_Shell, label, language);
             if (localized) SetText(package, name, localized);
@@ -41,4 +42,3 @@ int HandlerPauseBriefingOverlay::HandleEvent(unsigned int event, FEObject *, uns
     }
     return 0;
 }
-#endif
