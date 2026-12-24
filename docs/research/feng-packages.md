@@ -106,6 +106,14 @@ Several behaviors are deliberately preserved:
   check. Release drains the same lists as the original; it does not drain the
   command queue. Library unload keeps callback and shutdown ordering.
 
+[`FEngine::RenderObject`](../../src/frontend/fengine_render_object.cpp) at
+`0x8004ecac` now links all 252 bytes. The corner and projected vector start
+at stack offsets 8 and 24. The sort key passes through a float store and
+integer load at offset 40. The preceding `RenderGroup` also uses 16-byte
+slots for two 12-byte vectors at offsets 200 and 216. The local projection
+record models the key with eight-byte alignment. Its grouping is inferred
+and leaves the shared `FEVector3` layout unchanged.
+
 ## Validation and limits
 
 `tests/test_feng_packages.py` adds **31 test groups / 822 scenarios** comparing

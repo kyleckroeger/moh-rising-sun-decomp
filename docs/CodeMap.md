@@ -31,13 +31,12 @@ has since matched and linked.
 
 The [skin matrix work](Progress.md#skin-matrix-assembly) accounts for two
 regions without sized symbols. The [SN reconstruction](Progress.md#sn-runtime-assembly)
-verifies the full 872-byte startup prefix and 12,012 bytes in the
-12,096-byte runtime window. It credits 860 startup and 11,980 runtime
+verifies the full 872-byte startup prefix and 12,084 bytes in the
+12,096-byte runtime window. It credits 860 startup and 12,052 runtime
 instruction bytes. The 12 bytes of startup constants and 32 bytes of
 vector tails remain visible without code credit. The runtime total
 includes 244 bytes of [compiled C](Progress.md#unsized-runtime-c-helper).
-The other 84 bytes comprise `__cvt_fp2unsigned` (72 bytes) and two
-possible alignment gaps (4 and 8 bytes).
+The remaining 12 bytes lie in two possible alignment gaps (4 and 8 bytes).
 
 The [verified snapshot](../progress/GR8E69.snapshot.json) records the
 latest accepted units and remaining groups. Grey groups can shrink, split

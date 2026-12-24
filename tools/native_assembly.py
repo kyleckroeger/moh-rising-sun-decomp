@@ -106,6 +106,12 @@ def check_native(unit, elf, text):
         raise ValueError("Invalid native assembly text")
     symbols = list(elf.symbols())
     check_entry(unit, symbols, text, text["address"])
+    if unit["id"] == "sn_eabi":
+        # The only data dependency in the conversion is the 2^31 double.
+        [split] = [s for s in elf.sections if s["name"] == ".rodata"]
+        if (split["flags"] != 2 or split["type"] != 1 or split["size"] != 8
+                or elf.contents(split) != struct.pack(">d", 2**31)):
+            raise ValueError("Invalid SN EABI conversion constant")
     if elf.kind == 2:
         # ngcld defines the external names as absolute symbols in the script.
         resolved = [(s["name"], s["address"]) for s in symbols if s["binding"] and s["section"] == 0xfff1]
@@ -134,6 +140,10 @@ def check_native(unit, elf, text):
             symbol = symbols[info >> 8]
             if symbol["type"] == 3 and symbol["section"] == text["index"]:
                 name = text["name"]
+            elif (unit["id"] == "sn_eabi" and symbol["type"] == 3
+                  and symbol["section"] == split["index"] and symbol["binding"] == 0
+                  and symbol["address"] == 0):
+                name = split["name"]
             elif (symbol["section"] == text["index"] and (
                     (unit["id"] == "sn_exi" and symbol["name"] == "SNHandler") or
                     (unit["id"] == "sn_fileserver" and symbol["name"] in PC_STUBS))):

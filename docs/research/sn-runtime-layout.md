@@ -16,7 +16,7 @@ following eight sections in the [verified build](../Progress.md#sn-runtime-assem
 | `snIsSNTDEV` | `801aeaa4` | `801af0d8` | 1,588 | 0 |
 | `snFileserver` | `801af0e0` | `801af430` | 848 | 0 |
 | `SNInitComm` | `801af430` | `801afe54` | 2,596 | 0 |
-| `__shr2u` | `801afe9c` | `801afeb8` | 28 | 0 |
+| `__cvt_fp2unsigned` and EABI branches | `801afe54` | `801afeb8` | 100 | 0 |
 
 ## Original windows
 
@@ -207,7 +207,43 @@ leaving the return in place. The assembly source models both the entry
 stubs and this run-time behavior. The build compares the initial image.
 No file server or debugger connection was exercised.
 
-### EABI branches
+### Unsigned conversion and EABI branches
+
+The [SN EABI unit](../../src/sn/eabi.s) starts with the 72-byte
+`__cvt_fp2unsigned`. It takes a double in `f1` and returns an unsigned
+word in `r3`. Below 2³¹ the signed truncation fits. In the upper half of
+the range it subtracts 2³¹, truncates and restores the high bit. The
+temporary doubleword at stack offset eight exposes the integer in its
+low word at offset twelve. [PowerPC tests](../../tests/test_runtime_completion.py)
+cover fractional inputs, both sides of the split, and the last representable
+double below 2³². These checks stay within the defined C conversion domain.
+
+| Layout | Conversion | 2³¹ double | First veneer |
+| --- | --- | --- | --- |
+| MOH3RDVD | `801afe54` | `802b8410` | `801afe9c` |
+| MOH3RDC | `801aab34` | `802b10e8` | `801aab7c` |
+| STUBRDVD | `80505584` | `8052c0c8` | `805055cc` |
+
+The three pinned files carry a `tea151.tmp` file record immediately before
+`FSasync.c`. The conversion and seven branch labels have global binding,
+type NOTYPE and size zero. Their order and displacements are invariant.
+The [RE4 project’s SN library analysis](https://github.com/adonis-singh/re4/blob/9b76ff003081d6ece8b838453fb8310743a972c7/src/lib/tealeaf.c)
+associates the same temporary file name with the assembler object
+`tealeaf.o`. Its [unit inventory](https://github.com/adonis-singh/re4/blob/9b76ff003081d6ece8b838453fb8310743a972c7/config/G4BE08/splits.txt#L300-L306)
+records 344 bytes of text and an eight-byte constant pool immediately
+before the async library. That matches the layout here across the conversion,
+the 28-byte veneers and the 244-byte argument helper. This supports an
+assembly origin for the SN unit. File markers alone cannot establish its
+source spelling or how the vendor produced the assembly. The existing
+verified C implementation of `__va_arg` stays separate.
+
+The conversion was reconstructed from GR8E69. A direct ProDG C cast folds
+the low part of the constant address into the load and emits 68 bytes.
+The native SN object uses an adjusted high and signed low relocation for
+the split address, two local branch relocations and seven library branches.
+The same object reproduces all three layouts. The read-only double is
+verified separately and earns no code credit.
+
 
 [Seven entry veneers](../../src/sn/eabi.s) occupy 28 bytes between
 the return of `__cvt_fp2unsigned` and `__va_arg`. Each entry consists
@@ -343,6 +379,4 @@ the original compiler version.
 address and both register indexes and the stack pointer after each
 call. They cover indirect and direct arguments, an odd register pair,
 the transition to stack arguments, floating-point arguments and the
-16-byte case. The adjacent `__cvt_fp2unsigned` routine is still open.
-A native C cast with ProDG combines the low part of the constant address
-with the load, producing 68 bytes where the target uses 72.
+16-byte case.

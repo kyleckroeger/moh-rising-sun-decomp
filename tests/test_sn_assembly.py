@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import struct
 import tempfile
 import unittest
 
@@ -35,6 +36,11 @@ class SNManifests(unittest.TestCase):
             elif unit["id"] == "sn_vectors":
                 self.assertEqual([(s["address"], s["size"]) for s in source_ranges(unit)],
                                  [("0x801ae3f4", 68), ("0x801ae448", 160), ("0x801ae4f8", 1452)])
+            elif unit["id"] == "sn_eabi":
+                self.assertEqual(source_ranges(unit), [dict(name=".text", address="0x801afe54", size=100)])
+                self.assertEqual(unit["sections"][1], dict(name=".rodata", address="0x802b8410", size=8))
+                with self.assertRaises(ValueError):
+                    assembly_section(dict(unit, sections=unit["sections"][:1]))
             else:
                 self.assertEqual(source_ranges(unit), unit["sections"])
         self.assertEqual(sum(s["size"] for s in assembly_ranges(UNITS)),
@@ -105,6 +111,29 @@ class NativeSNAssembly(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "bytes differ"):
                     verify_unit(self.original, Elf32(damaged), unit)
 
+    def test_conversion_constant_and_library_markers(self):
+        unit = next(u for u in UNITS if u["id"] == "sn_eabi")
+        for filename in ("compiled.o", "compiled.elf"):
+            raw = (BUILD / unit["id"] / filename).read_bytes()
+            [pool] = [s for s in Elf32(raw).sections if s["name"] == ".rodata"]
+            altered = bytearray(raw)
+            altered[pool["offset"] + 7] ^= 1
+            with self.assertRaisesRegex(ValueError, "conversion constant"):
+                if filename.endswith(".o"):
+                    validate_object(Elf32(altered), unit)
+                else:
+                    verify_unit(self.original, Elf32(altered), unit)
+        for image in (self.original, auxiliary("MOH3RDC.ELF"), auxiliary("STUBRDVD.ELF")):
+            labels = unique_labels(image)
+            start = labels["__cvt_fp2unsigned"]["address"]
+            self.assertEqual(labels["__shr2u"]["address"] - start, 72)
+            self.assertEqual(labels["__va_arg"]["address"] - start, 100)
+            self.assertEqual(labels["PCwriteAsyncInit"]["address"] - start, 344)
+            files = [s["name"].replace("\\", "/").rsplit("/", 1)[-1]
+                     for s in image.symbols() if s["type"] == 4]
+            self.assertEqual(files.count("tea151.tmp"), 1)
+            self.assertEqual(files[files.index("tea151.tmp") + 1], "FSasync.c")
+
     def test_same_objects_relocate_to_both_companions(self):
         compiler = ROOT / "build/compiler/ProDG/3.8.1"
         wrapper = ROOT / "build/compiler/wibo"
@@ -125,6 +154,17 @@ class NativeSNAssembly(unittest.TestCase):
                     if unit["id"] == "sn_startup":
                         self.assertEqual(image.entry, address)
                     script = f"SECTIONS {{ {name} {address:#x} : {{ *({name}) }}\n"
+                    if unit["id"] == "sn_eabi":
+                        # Recover the address from this image's lis/addi pair, including
+                        # the sign of the low half. Keep the pool out of code coverage.
+                        high, low = struct.unpack(">xxHxxh", executable(image, address + 4, 8))
+                        split = (high << 16) + low
+                        [pool] = [s for s in image.sections if s["name"] == ".rodata"]
+                        offset = split - pool["address"]
+                        self.assertGreaterEqual(offset, 0)
+                        expected = image.contents(pool)[offset:offset + 8]
+                        self.assertEqual(expected, struct.pack(">d", 2**31))
+                        script += f".rodata {split:#x} : {{ *(.rodata) }}\n"
                     for external in unit["externals"]:
                         script += f"{external} = {labels[external]['address']:#x};\n"
                     (work / "other.ld").write_text(script + "}\n")
@@ -134,6 +174,9 @@ class NativeSNAssembly(unittest.TestCase):
                     [output] = [s for s in linked.sections if s["name"] == name]
                     self.assertEqual(output["address"], address)
                     self.assertEqual(linked.contents(output), executable(image, address, section["size"]))
+                    if unit["id"] == "sn_eabi":
+                        [data] = [s for s in linked.sections if s["name"] == ".rodata"]
+                        self.assertEqual((data["address"], linked.contents(data)), (split, expected))
                     generated = unique_labels(linked)
                     for label in [unit["assembly_entry"], *unit.get("assembly_labels", [])]:
                         key = label["name"]

@@ -4267,7 +4267,9 @@
     "ea_madidct.json",
     "draw_context_fog.json",
     "mallocinit.json",
-    "cpu_detect.json"
+    "cpu_detect.json",
+    "fengine_render_object.json",
+    "screen_safe.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

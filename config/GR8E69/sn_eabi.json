@@ -9,8 +9,13 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x801afe9c",
-      "size": 28
+      "address": "0x801afe54",
+      "size": 100
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b8410",
+      "size": 8
     }
   ],
   "externals": {
@@ -23,13 +28,20 @@
     "__umoddi3": "0x8026cd10"
   },
   "assembly_entry": {
-    "name": "__shr2u",
-    "address": "0x801afe9c",
+    "name": "__cvt_fp2unsigned",
+    "address": "0x801afe54",
     "size": 0,
     "type": 0,
     "binding": 1
   },
   "assembly_labels": [
+    {
+      "name": "__shr2u",
+      "address": "0x801afe9c",
+      "size": 0,
+      "type": 0,
+      "binding": 1
+    },
     {
       "name": "__div2i",
       "address": "0x801afea0",

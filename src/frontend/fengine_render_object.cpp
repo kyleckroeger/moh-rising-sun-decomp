@@ -1,26 +1,35 @@
-// AI-assisted GR8E69 reconstruction; see docs/research/feng-packages.md.
-#ifdef DECOMP_COMPARE
+// AI-assisted GR8E69 reconstruction. See docs/research/feng-packages.md.
 #include "FEngine.h"
-// Inferred: a vector copied through the out-of-line FEVector3 assignment when it is constructed.
+
+// Copy the corner through FEVector3's out-of-line assignment operator.
 struct FECorner : FEVector3 {
     FECorner(const FEVector3 &other) { *(FEVector3 *)this = other; }
 };
+
+// FEMultMatrix writes the projected point into the beginning of this stack record.
+// Its depth sort key has its own stack slot at +0x10. The record type is inferred.
+struct FEProjection {
+    FEVector3 point;
+    union {
+        float value;
+        int bits;
+    } depth __attribute__((aligned(8)));
+};
+
 void FEngine::RenderObject(FEObject *object, FEMatrix4 &view, unsigned short context) {
     FEObjData *data = (FEObjData *)object->data;
     if (data->visible) {
         FECorner corner(data->pivot);
-        FEVector3 projected;
-        projected.x = projected.y = projected.z = 0.0f;
+        FEProjection projected;
+        projected.point.x = projected.point.y = projected.point.z = 0.0f;
         corner += data->position;
-        FEMultMatrix(&projected, &view, &corner);
+        FEMultMatrix(&projected.point, &view, &corner);
         object->renderContext = context;
-        if (!(projected.z <= 0.0f)) {
-            union { float value; int bits; } depth;
-            depth.value = projected.z;
+        if (!(projected.point.z <= 0.0f)) {
+            projected.depth.value = projected.point.z;
             sorter.entries[sorter.count].object = object;
-            sorter.entries[sorter.count].depthBits = depth.bits;
+            sorter.entries[sorter.count].depthBits = projected.depth.bits;
             ++sorter.count;
         }
     }
 }
-#endif

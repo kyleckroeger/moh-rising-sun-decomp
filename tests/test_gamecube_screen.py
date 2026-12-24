@@ -50,7 +50,7 @@ class GameCubeScreen(unittest.TestCase):
             r.call("SetupSafeArea__7CScreen", SCREEN)
             return r.rf(addr("_7CScreen.m_2dXScale"), 4)
 
-        for w, h in [(512, 528), (640, 448), (641, 447)]:
+        for w, h in [(512, 528), (640, 448), (641, 447), (720, 480), (720, 576)]:
             x, y, dx, dy = self.pair("screen_safe", run)
             self.assertAlmostEqual(x, (int(w - w * 0.03515625) - int(w * 0.03515625)) / w, places=6)
             self.assertGreater(y, 0.8)

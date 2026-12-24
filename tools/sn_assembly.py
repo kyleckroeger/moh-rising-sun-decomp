@@ -171,7 +171,8 @@ def fileserver_relocations():
     return sorted([(0x154, 11, "cmdGo", 0)] + relocations(".text", calls, local, conditional, pairs))
 
 
-EABI = 0x801afe9c
+EABI = EXI_END
+VENEER_START = 0x801afe9c
 EABI_END = 0x801afeb8
 VENEERS = [
     ("__shr2u", "__lshrdi3", "0x8026c298"), ("__div2i", "__divdi3", "0x8026bc6c"),
@@ -183,18 +184,25 @@ VENEERS = [
 
 def eabi_section(unit):
     section = dict(name=".text", address=hex(EABI), size=EABI_END - EABI)
-    labels = [label(name, EABI + 4 * i) for i, (name, _, _) in enumerate(VENEERS)]
+    split = dict(name=".rodata", address="0x802b8410", size=8)
+    labels = [label(name, VENEER_START + 4 * i) for i, (name, _, _) in enumerate(VENEERS)]
     externals = {name: address for _, name, address in VENEERS}
     if unit != dict(id="sn_eabi", source="src/sn/eabi.s", category="restored_library",
                     compiler_version="3.8.1", compiler_flags=[], include_dirs=[], strip_unused=False,
-                    sections=[section], externals=externals, assembly_entry=labels[0],
-                    assembly_labels=labels[1:], functions=[], discarded_functions=[], undefined_in_discarded_code=[]):
+                    sections=[section, split], externals=externals,
+                    assembly_entry=label("__cvt_fp2unsigned", EABI), assembly_labels=labels,
+                    functions=[], discarded_functions=[], undefined_in_discarded_code=[]):
         raise ValueError("Invalid SN EABI manifest")
     return section
 
 
 def eabi_relocations():
-    return [(4 * i, 10, name, 0) for i, (_, name, _) in enumerate(VENEERS)]
+    # The double uses a signed low half. Both paths branch within this object.
+    result = [(6, 6, ".rodata", 0), (10, 4, ".rodata", 0),
+              (0x18, 11, ".text", 0x2c), (0x28, 10, ".text", 0x40)]
+    for i, (_, name, _) in enumerate(VENEERS):
+        result.append((VENEER_START - EABI + 4 * i, 10, name, 0))
+    return result
 
 
 CONTEXT = 0x801aeaa4
@@ -414,5 +422,5 @@ SN_UNITS = {
                    (("DSIentry", CONTEXT - 0x12c), ("snFileserver", FILESERVER))),
     "sn_fileserver": (fileserver_section, fileserver_relocations, (("SNInitComm", EXI),)),
     "sn_exi": (exi_section, exi_relocations, (("PCwriteAsync2", EXI - 8), ("__cvt_fp2unsigned", EXI_END))),
-    "sn_eabi": (eabi_section, eabi_relocations, (("__cvt_fp2unsigned", EXI_END), ("__va_arg", EABI_END))),
+    "sn_eabi": (eabi_section, eabi_relocations, (("SNDVDWriteNoDMA_next", 0x801afdb0), ("__va_arg", EABI_END))),
 }
