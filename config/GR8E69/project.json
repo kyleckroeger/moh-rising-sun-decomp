@@ -4259,7 +4259,11 @@
     "ai_CoverpointWalk.json",
     "memcardpopup_display.json",
     "ai_BotInit.json",
-    "VMRestoreVectors.json"
+    "VMRestoreVectors.json",
+    "compartment_setup.json",
+    "ai_AreaPathEdge.json",
+    "ai_BotAim.json",
+    "handler_coop_options_events.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

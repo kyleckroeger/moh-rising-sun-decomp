@@ -11,8 +11,8 @@
     },
     {
       "name": ".rodata",
-      "address": "0x8029dcc0",
-      "size": 8
+      "address": "0x8029dcb8",
+      "size": 16
     },
     {
       "name": ".data",

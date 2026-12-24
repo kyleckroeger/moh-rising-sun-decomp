@@ -1,5 +1,4 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/level-setup.md.
-#ifdef DECOMP_COMPARE
 #include "AnimShapeSetup.h"
 #include "SerializeInput.h"
 #include "EAGLDynamicLoader.h"
@@ -189,11 +188,12 @@ typedef EAGL::Model::VariableTable::Iterator VariableIterator;
 static inline bool operator==(const VariableIterator &a, const VariableIterator &b) { return a.variable == b.variable; }
 
 // Inferred: helpers that look up a model variable by name; Init uses them to find texture bindings.
-static inline bool GetData(EAGL::Model::Variable *variable, void *&data) {
+static inline bool GetData(EAGL::Model::Variable *variable, void *&output) {
     if (variable->IsModifiable()) {
-        data = variable->data;
+        output = variable->data;
         return true;
     }
+    output = 0;
     return false;
 }
 
@@ -214,13 +214,10 @@ static inline const char *GroupVariableName(char *text, const char *pattern, con
     return pattern;
 }
 
-static inline void RegisterGroupTexture(AnimShape &shape, EAGL::Model *model,
-                                        const char *pattern, const char *group, void *&value) {
+static inline void FindGroupVariable(EAGL::Model *model, const char *pattern, const char *group, void *&value) {
     char text[256];
     value = 0;
     FindVariable(model->variableTable, GroupVariableName(text, pattern, group), value);
-    if (value)
-        shape.RegisterTAR(*(EAGL::TAR *)value);
 }
 
 static inline int TextureCount(const EAGL::Model::TARList &list) {
@@ -350,7 +347,9 @@ void CCompartment::Init(CRtcFile *file) {
                         void *tar = 0;
                         int index = atoi(swap->group);
                         const char *group = models[j]->GroupName(index);
-                        RegisterGroupTexture(shape, models[j], tarVarNames[k], group, tar);
+                        FindGroupVariable(models[j], tarVarNames[k], group, tar);
+                        if (tar)
+                            shape.RegisterTAR(*(EAGL::TAR *)tar);
                     }
                 }
             }
@@ -407,4 +406,3 @@ void CCompartment::Init(CRtcFile *file) {
     }
     drawEnabled = 1;
 }
-#endif

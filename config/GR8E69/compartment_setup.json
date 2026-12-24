@@ -1,7 +1,22 @@
 {
-  "id": "compare_compartment_setup",
+  "id": "compartment_setup",
   "source": "src/geometry/compartment_setup.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/stlport-runtime",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -85,11 +100,5 @@
     "SHAPE_SYMBOLPREFIX",
     "g_GlobalCpt",
     "_GetGeomRangeEnd__FRC11PrimerTablei"
-  ],
-  "comparison_functions": [
-    "Init__12CCompartmentP8CRtcFile"
-  ],
-  "context_units": [],
-  "evidence": "docs/research/level-setup.md",
-  "profile_from": "compartment_instance_storage.json"
+  ]
 }

@@ -189,9 +189,12 @@ its predecessor. Empty and single-node paths cost zero.
 `GetNextNode` matches all 304 bytes and the four-byte intersection tolerance.
 It checks the two-bit link type against 4, skips the previous node and reads
 each endpoint's Y coordinate before X. Local references to the Y components
-and separate boolean tests reproduce the original loop setup. The
-`LineEndsAtLinkEdge` comparison still differs in floating-point registers
-for the second endpoint.
+and separate boolean tests reproduce the original loop setup.
+
+[`LineEndsAtLinkEdge`](../src/ai/AreaPathEdge.cpp) matches all 376 bytes at
+`0x800e7d58` and the four-byte tolerance. It checks both vertices of the
+link to the requested neighbor. Reusing a local squared distance for both
+tests reproduces the floating-point registers for the second vertex.
 
 `tests/test_area_path_walk.py` checks the original and source-built routines
 with isolated PowerPC calls and stubbed dependencies. Cases include supplied
@@ -326,10 +329,12 @@ with the offset selected at entry. With the cycle disabled, it tries two
 heights and leaves the index alone. The [vision tests](../tests/test_bot_vision.py)
 compare both the sampled points and the changing index with the original.
 
-[`UpdateTargetting`](../src/ai/BotAim.cpp) remains a comparison. Once the
-enemy is visible and the timer is running, the branch at +0x68 jumps to
-+0x9c, past the timer initialization checks. Preserving that path brings
-the 292-byte function to 35 differing bytes. [PowerPC tests](../tests/test_bot_aim.py)
+[`UpdateTargetting`](../src/ai/BotAim.cpp) matches all 292 bytes at
+`0x8009ec08` and 20 bytes of constants. Once the enemy is visible and the
+timer is running, the branch at +0x68 jumps to +0x9c, past the timer
+initialization checks. Reusing the elapsed time and next start locals
+for the zero checks reproduces the floating-point register choices.
+The local names and lifetimes are inferred. [PowerPC tests](../tests/test_bot_aim.py)
 stub the clock and graph to compare target loss, visibility, timer resets,
 the four-second boundary and the minimum skill factor.
 
@@ -816,14 +821,17 @@ These two guarded sources remain outside the exact build.
 
 | Function | Target bytes | Native bytes | Differing bytes | Objdiff |
 | --- | ---: | ---: | ---: | ---: |
-| `CBotObject::RetreatForHealth` | 164 | 128 | 144 | 63.19512% |
+| `CBotObject::RetreatForHealth` | 164 | 156 | 124 | 81.39024% |
 | `CAILaggedVector::Update` | 36 | 28 | 28 | 77.77778% |
 
 Retreat tests a health ratio below `0.65 * (1 - skills[1])` and the low
-12 random bits against the static chance of 32 at `0x802c2380`. The source
-omits the original zero times 0.5 term and an enemy pointer comparison
-overwritten before branching. This assumes finite health and positive
-maximum health. The original also has zero and 0.5 constants absent here.
+12 random bits against the static chance of 32 at `0x802c2380`. The
+[comparison](../src/ai/BotRetreatHealth.cpp) now reproduces the fused
+addition of zero times 0.5 to health and the entire 16-byte constant
+pool at `0x8029dcb8`. The original also compares the enemy pointer to
+null. Its result is overwritten before branching. That comparison is
+still missing, and register allocation differs. The adjustment's purpose
+is unknown.
 
 The lagged vector copies xyz only. The observed 72-byte stack frame remains
 unexplained. `CFloodSearch::AddConnectedAreas` now matches. It rechecks

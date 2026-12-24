@@ -374,7 +374,12 @@ class OnlineMenuTests(unittest.TestCase):
             self.assertEqual(memory(r, OBJ + 184, 1), b"\7")
 
     def test_mp_initialization_from_single_player_and_resumed_match(self):
-        for single, players in ((1, 1), (1, 0xB), (0, 0xA)):
+        cases = (
+            (1, 1, (21, 2, 17, 14)), (1, 0xB, (21, 2, 17, 14)),
+            (1, 0x83, (14, 15, 29, 30)), (1, 0xF, (0, 15, 30, 255)),
+            (0, 0xA, (21, 2, 17, 14)), (0, 0x83, (14, 15, 29, 30)),
+        )
+        for single, players, skins in cases:
             seen = []
             for r in self.machines("compare_handler_mp_options_init"):
                 r.wr(addr("g_GameFlow") + 4, 1)
@@ -383,7 +388,7 @@ class OnlineMenuTests(unittest.TestCase):
                 byte(r, CORE + 0x321E5, players)
                 byte(r, CORE + 0x321E6, 1)
                 byte(r, SETUP + 3, 5)
-                for i, skin in enumerate((21, 2, 17, 14)):
+                for i, skin in enumerate(skins):
                     profile = PROFILE + i * 50584
                     r.cstring(profile, "User%d" % i)
                     r.u.mem_write(profile + 0xC4E3, bytes([3, 21, skin, 12]))
@@ -402,9 +407,12 @@ class OnlineMenuTests(unittest.TestCase):
                 self.assertEqual(r.rd(PKG + 0x28), players)
                 if single:
                     self.assertEqual(memory(r, SETUP + 4, 2), bytes([5, 12]))
-                    self.assertEqual(memory(r, SETUP + 8, 2), bytes([1, 6]))
-                    self.assertEqual(r.text(SETUP + 10), "User0")
-                    self.assertEqual(memory(r, SETUP + 6, 1), bytes([int(players == 1)]))
+                    count = bin(players & 15).count("1")
+                    for i, skin in enumerate(skins[:count]):
+                        entry = SETUP + 8 + 20 * i
+                        self.assertEqual(memory(r, entry, 2), bytes([skin >= 15, skin % 15]))
+                        self.assertEqual(r.text(entry + 2), "User%d" % i)
+                    self.assertEqual(memory(r, SETUP + 6, 1), bytes([int(count == 1)]))
                 else:
                     self.assertEqual(memory(r, SETUP, 1), bytes([2]))
                     self.assertEqual(memory(r, SETUP + 4, 1), bytes([15]))
