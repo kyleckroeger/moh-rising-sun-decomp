@@ -4,7 +4,7 @@ import struct
 import unittest
 
 import test_explosion_grenade as ppc
-from test_sound_controls import Run, memory, native, trace
+from test_sound_controls import Run, addr, memory, native, trace
 
 OBJ, MAP, SLOTS, TIMES, OUTPUT, MASK = [0x10100000 + i * 0x10000 for i in range(6)]
 AIM = 'Q34EALA9Character11AimModifier'
@@ -152,6 +152,61 @@ class AimAndStateless(unittest.TestCase):
                     self.assertAlmostEqual(sum(x * x for x in q), 1, places=5)
                 changed = any(q != (0, 0, 0, 1) for q in rotations)
                 self.assertEqual(changed, bool(count and (enabled or reset)))
+
+    def test_quaternion_key_cache(self):
+        def evaluate(r, fast, masked, reverse):
+            bins = MAP + (50 if fast else 42)
+            ranges = MAP + 256 if fast else MAP + 18
+            prev, following = MAP + 320, MAP + 352
+            # Two animated bones, two four-key bins. Each bin starts with two
+            # six-byte samples, then three pairs of three-byte deltas.
+            r.u.mem_write(MAP + 4, struct.pack('>HBBIIBB', 8, 2, 0, 0, SLOTS, 2, 0))
+            r.u.mem_write(SLOTS, bytes([0, 1]))
+            r.u.mem_write(bins, bytes(range(60)))
+            r.wr(OBJ + 12, MAP, ranges, bins, 30, -1, prev, prev)
+            if fast:
+                r.wf(ranges, *([0.0] * 4 + [0.125] * 4) * 2)
+                r.wr(OBJ + 40, -1, following, following, 0, 0, 0)
+                kind = '12FnDeltaQFast'
+            else:
+                r.at('sqrtf', r.sqrt)
+                r.u.mem_write(ranges, struct.pack('>12H', *([32768] * 3 + [4096] * 3) * 2))
+                r.wr(OBJ + 40, 0, 0)
+                kind = '8FnDeltaQ'
+            r.wr(OBJ, addr('_vt.Q28EAGLAnim' + kind))
+            symbol = 'EvalSQT__Q28EAGLAnim' + kind + 'fPfPCQ28EAGLAnim8BoneMask'
+            r.wr(MASK, 1)
+            r.wr(addr('_Q28EAGLAnim6FnAnim.gReverseDeltaSumEnabled'), reverse)
+            r.u.mem_write(prev, bytes(64))
+            samples = []
+            # Reuse the same key, advance, rewind, interpolate, consume the
+            # next-key cache and finally cross the bin boundary.
+            for time in (1, 1, 3, 1, 1.5, 2, 4):
+                r.u.mem_write(OUTPUT, b'\x55' * 96)
+                r.fw(1, time)
+                result = r.call(symbol, OBJ, OUTPUT, MASK if masked else 0)
+                samples.append((result, r.rd(OBJ + 28), r.rd(OBJ + 40),
+                                memory(r, OUTPUT, 96), memory(r, prev, 64)))
+            return samples
+
+        for unit in ('FnDeltaQ', 'FnDeltaQFast'):
+            fast = unit == 'FnDeltaQFast'
+            for masked in (False, True):
+                for reverse in (False, True):
+                    with self.subTest(unit=unit, masked=masked, reverse=reverse):
+                        args = fast, masked, reverse
+                        samples = evaluate(self.linked(unit), *args)
+                        self.assertEqual(samples, evaluate(Run(), *args))
+                        # Only regular masked evaluation invalidates the previous key.
+                        keys = [0xffffffff] * 7 if masked and not fast else [1, 1, 3, 1, 1, 2, 4]
+                        self.assertEqual([s[1] for s in samples], keys)
+                        self.assertEqual(samples[0], samples[1])
+                        self.assertNotEqual(samples[1][3], samples[2][3])
+                        if fast:
+                            self.assertEqual(samples[4][2], 2)
+                        for result, _, _, output, _ in samples:
+                            self.assertEqual(result, 1)
+                            self.assertEqual(output[64:80] == b'\x55' * 16, masked)
 
     def test_stateless_vectors(self):
         for entry, suffix, masks in [('EvalSQTfast', 'fast', (None, 5)),

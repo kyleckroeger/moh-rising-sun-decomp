@@ -1,5 +1,4 @@
-// AI-assisted partial reconstruction from GR8E69; see docs/Loading.md and src/eagl_loading/NOTICE.
-#if defined(DECOMP_COMPARE)
+// AI-assisted reconstruction from GR8E69; see docs/Loading.md and src/eagl_loading/NOTICE.
 #include "EAGLDynamicLoader.h"
 namespace EAGL {
 static inline unsigned short Swap16(unsigned short v) { return (v << 8) | (v >> 8); }
@@ -7,8 +6,8 @@ static inline unsigned Swap32(unsigned v) {
     return Swap16(v >> 16) | (unsigned)Swap16(v & 65535) << 16;
 }
 void DynamicLoader::Initialize(DynamicUserCallback search) {
+    int i;
     HashPointer *h = (HashPointer *)EAGLInternal::EAGLMalloc(sizeof(HashPointer), 0);
-    h->pSearchFunction = 0;
     h->e = 0;
     h->mpDynamicLoader = this;
     h->next = 0;
@@ -19,6 +18,7 @@ void DynamicLoader::Initialize(DynamicUserCallback search) {
     h->sections = 0;
     h->chain = 0;
     h->isOriginal = 0;
+    h->pSearchFunction = 0;
     ELFHeader *e = (ELFHeader *)mpData;
     h->e = e;
     e->e_type = Swap16(e->e_type);
@@ -37,7 +37,6 @@ void DynamicLoader::Initialize(DynamicUserCallback search) {
     ELFSectionHeader *sections = (ELFSectionHeader *)ELFAddr(e->e_shoff);
     h->symtab = 0;
     h->sections = sections;
-    int i;
     for (i = 0; i < e->e_shnum; i++) {
         ELFSectionHeader *s = &sections[i];
         s->sh_name = Swap32(s->sh_name);
@@ -53,9 +52,9 @@ void DynamicLoader::Initialize(DynamicUserCallback search) {
         s->sh_voffset = ELFAddr(s->sh_offset);
     }
     char *names = (char *)sections[e->e_shstrndx].sh_voffset;
-    ELFSectionHeader *next = sections;
-    for (i = 0; i < e->e_shnum; i++) {
-        ELFSectionHeader *s = next++;
+    for (i = 0; i < e->e_shnum; ++i) {
+        const int index = i;
+        ELFSectionHeader *s = &sections[index];
         switch (s->sh_type) {
         case 0:
         case 1:
@@ -76,20 +75,22 @@ void DynamicLoader::Initialize(DynamicUserCallback search) {
                 h->strtab = (char *)s->sh_voffset;
                 char *p = h->strtab;
                 int remaining = s->sh_size;
-                const char *delimiter = ":::";
                 while (remaining > 0) {
+                    const char *delimiter = ":::";
                     int len = strlen(p);
                     if (p[0] == '_' && p[1] == '_') {
-                        char *separator = strstr(p + 2, delimiter);
+                        char *name = p + 2;
+                        char *separator = strstr(name, delimiter);
                         if (separator) {
                             char type[128];
                             *separator = 0;
-                            strcpy(type, p + 2);
-                            char *name = separator + strlen(delimiter);
+                            strcpy(type, name);
+                            name = separator + strlen(delimiter);
                             int n = strlen(name) + 1;
                             memmove(p, name, n);
-                            p[n] = 127;
-                            strcpy(p + n + 1, type);
+                            name = p + n;
+                            *name = 127;
+                            strcpy(name + 1, type);
                         }
                     }
                     p += len + 1;
@@ -123,9 +124,11 @@ void DynamicLoader::Initialize(DynamicUserCallback search) {
             break;
         default:
             PrintMessage(0, "Unknown section type %d (section %d). Aborting dynamic loading.\n",
-                         s->sh_type, i);
+                         s->sh_type, index);
             break;
         }
+        // Restoring the section cursor here keeps the increment after dispatch.
+        i = index;
     }
     if (!h->symtab)
         PrintMessage(0, "dlopen: Failed to find a symbol table. Aborting\n");
@@ -159,5 +162,3 @@ void DynamicLoader::Initialize(DynamicUserCallback search) {
     handle = h;
 }
 } // namespace EAGL
-
-#endif

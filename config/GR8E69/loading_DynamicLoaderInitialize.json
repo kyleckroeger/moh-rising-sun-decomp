@@ -1,9 +1,19 @@
 {
-  "id": "compare_loading_DynamicLoaderInitialize",
+  "id": "loading_DynamicLoaderInitialize",
   "source": "src/eagl_loading/DynamicLoaderInitialize.cpp",
   "category": "reconstructed_game",
-  "profile_from": "eagl_loading_dynamic_loader_symbol.json",
-  "evidence": "docs/Loading.md#maintained-partial-loading-functions",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -25,10 +35,6 @@
       "binding": 1
     }
   ],
-  "comparison_functions": [
-    "Initialize__Q24EAGL13DynamicLoaderPFPCcRb_Pv"
-  ],
-  "context_units": [],
   "externals": {
     "_12EAGLInternal.EAGLMalloc": "0x802d2e08",
     "strcmp": "0x802669b4",

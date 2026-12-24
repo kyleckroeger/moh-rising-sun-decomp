@@ -7,7 +7,7 @@ Keep the accepted sources, headers and project manifests at their
 snapshotted revisions so the examples describe the linked build.
 
 ```sh
-python3 tools/matching_lab.py FnDeltaQFast
+python3 tools/matching_lab.py handler_mp_bot_menu
 python3 tools/matching_lab.py VMRestoreVectors
 python3 tools/matching_lab.py handler_mp_options_init --trials 12
 python3 tools/matching_lab.py --addresses scratch/targets.json --trials 16
@@ -18,7 +18,7 @@ profile and checks its executables against the snapshot. Both paths use the
 SN linker. The VM example needs the GC 2.6 tools installed by the build.
 
 Unit names accept the optional `compare_` prefix. The address file is a
-JSON array of hex strings such as `["0x801ef6a8"]`. An address selects its
+JSON array of hex strings such as `["0x8018e228"]`. An address selects its
 whole comparison unit. An address owned only by linked context is rejected.
 Without `--trials`, the command recompiles the current source once per unit
 and retrieves examples. Add `--float-field volume` only after checking that

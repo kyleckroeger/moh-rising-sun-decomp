@@ -1,9 +1,6 @@
 {
   "schema_version": 1,
   "units": [
-    "comparisons/FnDeltaQFast.json",
-    "comparisons/FnDeltaQ.json",
-    "comparisons/loading_DynamicLoaderInitialize.json",
     "comparisons/capsule_visibility.json",
     "comparisons/felocale_readstring.json",
     "comparisons/fengine_render_object.json",
@@ -62,9 +59,7 @@
     "comparisons/scene_WorldObjectStream.json",
     "comparisons/ai_AIFilterPlayerCtor.json",
     "comparisons/pausemenu_movie_waits.json",
-    "comparisons/quaternion_product.json",
     "comparisons/game_glare_resource.json",
-    "comparisons/game_glare_visible.json",
     "comparisons/eagl_anim_raw_state_eval.json",
     "comparisons/sn_add_separators.json",
     "comparisons/ai_BotRetreatHealth.json",

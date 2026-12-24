@@ -1,7 +1,19 @@
 {
-  "id": "compare_quaternion_product",
+  "id": "quaternion_product",
   "source": "src/quaternion/quaternion_product.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -25,11 +37,5 @@
   ],
   "externals": {},
   "discarded_functions": [],
-  "undefined_in_discarded_code": [],
-  "comparison_functions": [
-    "Multiply__11CQuaternionT0"
-  ],
-  "context_units": [],
-  "evidence": "docs/Geometry.md",
-  "profile_from": "quaternion_get_matrix.json"
+  "undefined_in_discarded_code": []
 }

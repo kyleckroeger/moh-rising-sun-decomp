@@ -7,13 +7,15 @@ and verification. The candidates were compiled and reviewed together before one
 complete source build and snapshot refresh. At introduction they all remained partial. PR #59 subsequently replaced the three
 scene partials (860 bytes) with accepted exact source and removed their duplicate
 comparison registrations. A [Frontline follow-up](frontline-retune.md) matched
-`BIFunc_SetExpression` (348 bytes). The other eight functions remain partial.
+`BIFunc_SetExpression` (348 bytes). Later work matched the loader and symbol pool functions,
+including [DynamicLoader::Initialize](../Loading.md#dynamic-loader-initialization-and-lookup).
+The table and measurements below describe the original batch.
 Similarity is separate from exact and linked coverage.
 
 | Group | New functions | Target bytes | Evidence |
 | --- | ---: | ---: | --- |
-| Loader and symbol pool | 3 | 3,508 | [Loading](../Loading.md#maintained-partial-loading-functions) |
-| Stateless quaternion evaluators | 2 | 2,380 | [Animation](../Animation.md#partial-stateless-quaternion-evaluators) |
+| Loader and symbol pool | 3 | 3,508 | [Loading](../Loading.md#dynamic-loader-initialization-and-lookup) |
+| Stateless quaternion evaluators | 2 | 2,380 | [Animation](../Animation.md#stateless-quaternion-evaluators) |
 | Script built-ins | 4 | 1,428 | [Script](../Script.md#maintained-partial-built-ins) |
 | Static-object and tank helpers | 3 | 860 | [Scene objects](../SceneObjects.md#maintained-partial-scene-helpers) |
 
