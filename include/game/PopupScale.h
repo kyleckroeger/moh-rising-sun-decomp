@@ -9,4 +9,8 @@ static const double popupBottom __attribute__((section(".rodata.bottom"), aligne
 static inline unsigned short ScalePopupY(const double &value) {
     return (unsigned short)(CScreen::m_sHeightScale * value);
 }
+
+static inline unsigned short ScalePopupTop(int margin, double scale) {
+    return (unsigned short)(scale * (margin + 1.0));
+}
 #endif

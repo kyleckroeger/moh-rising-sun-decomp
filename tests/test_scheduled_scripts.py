@@ -192,3 +192,21 @@ class ScheduledScripts(unittest.TestCase):
                                                 (3, 7, 0, [('EndSoundEvent__FPvi', DATA, 7)]),
                                                 (4, 7, -12, [])]:
             self.check('sound_dispatch', case, (result & 0xffffffff, 88 if action == 4 else 44, events))
+
+    def test_aems_sender_survives_soldier_query(self):
+        def case(r):
+            r.wr(DATA, 6, 0, 0, 88)
+            r.wr(NODE, NVT)
+            r.slot(NVT, 352, lambda: r.tracecall('soldier', r.rr(3)) or soldier)
+            r.at('__10SoundEntry', lambda: r.rr(3))
+            r.at('_._10SoundEntry', lambda: None)
+            r.at('SendSoundEvent__FPvP10ISceneNodeR8CVector3',
+                 lambda: r.tracecall('send', r.rr(3), r.rr(4)) or 7)
+            stack, slots = r.script([1, DATA, 0, 1, 0, 0x3f000000])
+            r.call('BIFunc_AEMSEvent__FPPiPv', stack, NODE)
+            self.assertEqual(r.rd(stack), slots)
+            return r.rd(slots), r.trace
+
+        for soldier in (0, NODE, RIGHT):
+            with self.subTest(soldier=soldier):
+                self.check('sound_dispatch', case, (7, [('soldier', NODE), ('send', DATA, NODE)]))

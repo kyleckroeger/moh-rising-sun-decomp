@@ -8,8 +8,7 @@ snapshotted revisions so the examples describe the linked build.
 
 ```sh
 python3 tools/matching_lab.py game_glare_resource
-python3 tools/matching_lab.py script_sound_dispatch
-python3 tools/matching_lab.py handler_mp_options_init --trials 12
+python3 tools/matching_lab.py ai_BotRetreatHealth --trials 12
 python3 tools/matching_lab.py --addresses scratch/targets.json --trials 16
 ```
 
@@ -17,6 +16,7 @@ The lab selects the ProDG or CodeWarrior compiler from the shared comparison
 profile and checks its executables against the snapshot. Both paths use the
 SN linker.
 
+Choose an entry from the [current comparison list](../config/GR8E69/comparisons.json).
 Unit names accept the optional `compare_` prefix. The address file is a
 JSON array of hex strings such as `["0x8006d208"]`. An address selects its
 whole comparison unit. An address owned only by linked context is rejected.
@@ -58,6 +58,29 @@ The tool neither applies patches nor changes the snapshot.
   A cached result is a search hint. Follow the [ordinary verification
   workflow](Progress.md) on reviewed source, including a fresh image
   check before reporting any linked gain.
+
+## Register and scheduling differences in GR8E69
+
+The following probes used the shared flags from each unit. Compiling the
+same sources to assembly under ProDG 3.5, 3.5b140, 3.7, 3.8.1 and 3.9.3
+reproduced the same instruction differences in each case. Only the
+registered profile is used for verification.
+
+- [Hit indicators](research/hud-drawing.md) need the high half of the
+  multiplayer flag address before the index initialization and the high
+  half of the floating zero address. Binding the flag to a pointer early
+  can move the high half but also materialize the low half too soon.
+  Preserve all four reads for each active triangle, including the one
+  after the vertex callbacks.
+- [Glare initialization](Rendering.md) needs the first zero in f11 and
+  both cone comparisons against f13. With two literal end checks the
+  first zero can use f0. Sharing the end value keeps it live across an
+  absolute value calculation, giving the desired f11 early but also
+  selecting f11 for the outer cone at +0xb0.
+- [Retreat for health](Behaviors.md#movement-comparisons) needs r9 for
+  the enemy pointer. Testing the enemy record's visibility flag as well
+  produces r9 but adds a branch and memory access absent from the target.
+  The original compares only the pointer before overwriting the condition.
 
 ## Calibration on the pre-97 checkout
 

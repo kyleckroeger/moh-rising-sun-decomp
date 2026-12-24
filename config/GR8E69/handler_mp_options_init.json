@@ -1,7 +1,19 @@
 {
-  "id": "compare_handler_mp_options_init",
+  "id": "handler_mp_options_init",
   "source": "src/frontend/handler_mp_options_init.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -18,37 +30,43 @@
       "name": ".rodata.timeText",
       "address": "0x802b1998",
       "size": 16,
-      "target_name": ".rodata"
+      "target_name": ".rodata",
+      "shared_from": "handler_mp_properties"
     },
     {
       "name": ".rodata.show",
       "address": "0x802b19a8",
       "size": 8,
-      "target_name": ".rodata"
+      "target_name": ".rodata",
+      "shared_from": "handler_mp_properties"
     },
     {
       "name": ".rodata.killText",
       "address": "0x802b19b0",
       "size": 16,
-      "target_name": ".rodata"
+      "target_name": ".rodata",
+      "shared_from": "handler_mp_properties"
     },
     {
       "name": ".rodata.ffOn",
       "address": "0x802b19e8",
       "size": 8,
-      "target_name": ".rodata"
+      "target_name": ".rodata",
+      "shared_from": "handler_mp_properties"
     },
     {
       "name": ".rodata.ffOff",
       "address": "0x802b19f0",
       "size": 8,
-      "target_name": ".rodata"
+      "target_name": ".rodata",
+      "shared_from": "handler_mp_properties"
     },
     {
       "name": ".rodata.lists",
       "address": "0x802b1974",
       "size": 36,
-      "target_name": ".rodata"
+      "target_name": ".rodata",
+      "shared_from": "handler_mp_options_event"
     }
   ],
   "functions": [
@@ -79,14 +97,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "handlerMPGameOptions.cpp",
-  "original_file_index": 1707,
-  "profile_from": "handler_mp_properties.json",
-  "evidence": "docs/research/frontend-mp-options.md",
-  "comparison_functions": [
-    "Init__20HandlerMPGameOptionsPCc"
-  ],
-  "context_units": [
-    "handler_mp_properties",
-    "handler_mp_options_event"
-  ]
+  "original_file_index": 1707
 }

@@ -145,7 +145,6 @@ int EndSoundEvent(void *data, int handle) {
     return 0;
 }
 
-#if defined(DECOMP_COMPARE)
 #include "ScriptBuiltins.h"
 #include "ScriptRuntime.h"
 #include "TriggerObject.h"
@@ -162,16 +161,13 @@ void BIFunc_AEMSEvent(int **stack, void *object) {
     int handle = *(*stack - (count - 3));
     int usePosition = *(*stack - (count - 4));
     float scale = *(float *)(*stack - (count - 6));
+    ISceneNode *node = (ISceneNode *)object;
     int result = -12;
     // Construction and destruction are observable even for ignored requests.
     SoundEntryBank bank;
-    ISceneNode *node;
-    if (object) {
-        ((ISceneNode *)object)->AsSoldierObject();
-        node = (ISceneNode *)object;
-    } else {
-        node = 0;
-    }
+    // Preserve the virtual soldier query. The emitter remains the original
+    // scene node even when the query returns a different object.
+    object = node ? node->AsSoldierObject() : 0;
     CVector3 position;
     int type = data[0];
     if (action != 4) {
@@ -186,7 +182,7 @@ void BIFunc_AEMSEvent(int **stack, void *object) {
     switch (action) {
     case 0:
     case 1:
-        result = SendSoundEvent(data, (ISceneNode *)object, position);
+        result = SendSoundEvent(data, node, position);
         if (!result)
             result = -1;
         break;
@@ -202,4 +198,3 @@ void BIFunc_AEMSEvent(int **stack, void *object) {
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].stackAdjustment;
     **stack = result;
 }
-#endif

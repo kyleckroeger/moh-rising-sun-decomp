@@ -167,9 +167,11 @@ class GameplayGeometry(unittest.TestCase):
             return r.call('RetreatForHealth__10CBotObject', OBJ), r.trace
 
         for enemy in (0, SECOND):
-            for health, random, retreat in [(90, 0, 0), (20, 31, 1), (20, 32, 0), (20, 4097, 1)]:
+            # 65% of half the maximum is exactly 32.5 after single-precision rounding.
+            for health, random, retreat in [(90, 0, 0), (32.5, 0, 0), (32.49, 31, 1),
+                                             (20, 31, 1), (20, 32, 0), (20, 4097, 1)]:
                 result, calls = self.check('ai_BotRetreatHealth', run, health, enemy, random)
-                self.assertEqual((result, len(calls)), (retreat, int(health == 20)))
+                self.assertEqual((result, len(calls)), (retreat, int(health < 32.5)))
 
     def test_lagged_vector(self):
         def run(r):

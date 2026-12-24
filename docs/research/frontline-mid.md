@@ -69,13 +69,17 @@ for later promotions. Similarity alone earns no linked source coverage.
 
 ### Popup scaling follow-up
 
-The constructor and `Reset` share a [vertical scaling helper](../../include/game/PopupScale.h).
-It multiplies the screen scale by a double passed by reference. The
-bottom value of 89 has separate eight-byte copies at `0x802acfa0` and
-`0x802acfc8`. The manifests verify both against the original constant
-pools. Assigning the scaled Y coordinate before copying it to `top`
-reduces the differences to 112 bytes in the constructor and 121 in
-`Reset`. Both remain comparison-only.
+The [constructor](../../src/frontend/popup_message_ctor.cpp) and
+[`Reset`](../../src/frontend/popup_message_reset.cpp) now match all 348 and
+344 bytes respectively. Choosing the duration first and then assigning
+`onScreenTime` in a single-pass scope reproduces the order of the scale
+loads in both functions. Co-op takes precedence when both flags are set.
+
+The [scaling helpers](../../include/game/PopupScale.h) multiply the height
+scale by the top margin plus 1.0 and by a double passed by reference for
+the bottom edge. The two copies of 89.0 at `0x802acfa0` and `0x802acfc8`
+are verified independently. The constructor also owns the separate
+3.5-second float at `0x802acf7c`.
 
 [Isolated PowerPC tests](../../tests/test_frontline_mid.py) compare the
 entire 80-byte message at four screen scales and all four combinations of

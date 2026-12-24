@@ -1,5 +1,4 @@
 // AI-assisted reconstruction from GR8E69 Moh3.cpp. See docs/GameLoop.md.
-#ifdef DECOMP_COMPARE
 #include "GameSettings.h"
 #include "MohLoader.h"
 #include "BootCardHandle.h"
@@ -36,6 +35,10 @@ extern CScreen *g_pScreen;
 extern int g_bInMultiplayerMode;
 extern int g_bMPEndLevel;
 extern float g_mpTimeLimit;
+
+// Keep the time scale separate so the aligned pool ends before the
+// neighboring zero constant used by CShippingCheats::Reset.
+static const struct { float scale; } MPTime __attribute__((section(".rodata.mpTimeScale"))) = {3596.4f};
 
 extern "C" int MEM_totalunused(int);
 extern "C" int MEM_largestunused(int);
@@ -191,7 +194,7 @@ restart:
     if (g_bInMultiplayerMode) {
         int limit = g_GameSettings.profile->players[0].unknown_0;
         if (limit)
-            g_mpTimeLimit = limit * 3596.4f;
+            g_mpTimeLimit = limit * MPTime.scale;
         g_GameSettings.profile->ResetDMStats();
         MUSIC_Start(0, 500, 0);
         AmbientTrack_Select(GetStringCRC("DM_Amb"));
@@ -205,18 +208,19 @@ restart:
         StopFeedback(g_inputMgr, i);
         g_inputMgr.Update(1.0f);
     }
-    PlayDemoMovie_Reset();
-    g_GameFlow.unknown_0 = 1;
-    ClearTimer();
-    int player = g_GameSettings.profile->profileIndex[0];
-    SoundSetVolumes(g_GameSettings.profile->profiles[player].volumeA,
-                    g_GameSettings.profile->profiles[player].volumeB);
-    while (!g_GameFlow.levelEnding && !g_GameFlow.startingMP && !g_GameFlow.unknown_10) {
-        Gameloop_Update(&g_StaticScreen);
-        GBALink::Update();
-        NightRunnerLoop();
-    }
-
+    do {
+        PlayDemoMovie_Reset();
+        g_GameFlow.unknown_0 = 1;
+        ClearTimer();
+        int player = g_GameSettings.profile->profileIndex[0];
+        SoundSetVolumes(g_GameSettings.profile->profiles[player].volumeA,
+                        g_GameSettings.profile->profiles[player].volumeB);
+        while (!g_GameFlow.levelEnding && !g_GameFlow.startingMP && !g_GameFlow.unknown_10) {
+            Gameloop_Update(&g_StaticScreen);
+            GBALink::Update();
+            NightRunnerLoop();
+        }
+    } while (false);
     g_GameFlow.unknown_0 = 0;
     for (int i = 0; i < (unsigned char)GetNumDevices(g_inputMgr); ++i)
         StopFeedback(g_inputMgr, i);
@@ -281,4 +285,3 @@ restart:
     RestartGame();
     for (;;) {}
 }
-#endif

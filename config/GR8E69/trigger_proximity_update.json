@@ -1,14 +1,20 @@
 {
-  "id": "compare_trigger_proximity_update",
+  "id": "trigger_proximity_update",
   "source": "src/triggers/ProximityUpdate.cpp",
   "category": "reconstructed_game",
-  "profile_from": "trigger_point_test.json",
-  "evidence": "docs/TriggerObject.md#proximity-triggers",
-  "strip_unused": false,
-  "comparison_functions": [
-    "UpdateProximityTriggerStatus__Fv"
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
   ],
-  "context_units": [],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
   "sections": [
     {
       "name": ".text",

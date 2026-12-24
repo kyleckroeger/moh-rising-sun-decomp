@@ -14,10 +14,8 @@ import test_explosion_grenade as ppc
 
 def native(name):
     directory = ppc.ROOT / "build/reconstruction/units" / name
-    if name == "sound_sfilter_remove":
-        directory = ppc.built_unit(name)
     if not (directory / "compiled.elf").is_file():
-        raise unittest.SkipTest("Run reconstruct.py and comparisons.py first")
+        raise unittest.SkipTest("Run reconstruct.py first")
     return directory
 
 
@@ -52,9 +50,23 @@ class FrontlineAudio(unittest.TestCase):
             (second, (first, third, third, first)),
             (third, (first, second, 0, second)),
             (third + 256, (first, second, third, second)),
+            (0, (first, second, third, second)),
         ):
             with self.subTest(target=target):
                 self.assertEqual(self.compare("sound_sfilter_remove", execute), expected)
+
+    def test_single_filter_chain(self):
+        head, first = 0x10010000, 0x10010100
+
+        def execute(r):
+            r.wr(head, first)
+            r.wr(first + 8, 0)
+            r.call("SFILTER_remove", head, target)
+            return r.rd(head), r.rd(first + 8)
+
+        for target, expected in ((first, 0), (first + 256, first), (0, first)):
+            with self.subTest(target=target):
+                self.assertEqual(self.compare("sound_sfilter_remove", execute), (expected, 0))
 
     def test_fir_coefficients(self):
         history = struct.pack(">8f", *range(-4, 4))

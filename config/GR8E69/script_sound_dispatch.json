@@ -19,12 +19,12 @@
     {
       "name": ".text",
       "address": "0x80107d38",
-      "size": 1336
+      "size": 1876
     },
     {
       "name": ".rodata",
       "address": "0x802a5b48",
-      "size": 4
+      "size": 16
     }
   ],
   "functions": [
@@ -44,6 +44,12 @@
       "name": "EndSoundEvent__FPvi",
       "address": "0x801080ec",
       "size": 388,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AEMSEvent__FPPiPv",
+      "address": "0x80108270",
+      "size": 540,
       "binding": 1
     }
   ],
@@ -75,7 +81,15 @@
     "EndEvent__17GunshotSoundEventUi": "0x8016278c",
     "EndEvent__14Moh3SoundEventUi": "0x80160238",
     "EndEvent__18AiVocalsSoundEventUi": "0x8016476c",
-    "EndEvent__21VehicleMvmtSoundEventUi": "0x8016645c"
+    "EndEvent__21VehicleMvmtSoundEventUi": "0x8016645c",
+    "g_iCurrentBIFIndex": "0x803263e4",
+    "g_pBuiltInFunctions": "0x8032638c",
+    "__10SoundEntry": "0x8015b098",
+    "_vt.14SoundEntryBank": "0x802ea998",
+    "GetAEMSStructureValues__FiPiN31": "0x8011b98c",
+    "g_pBSObject": "0x8031d100",
+    "GetPosition__C13TriggerObjectR8CVector3": "0x80122c4c",
+    "_._10SoundEntry": "0x8015b1cc"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

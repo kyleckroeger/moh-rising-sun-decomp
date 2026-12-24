@@ -133,7 +133,8 @@ class FrontlineMid(unittest.TestCase):
                 (1, 0, 3.5),
                 (1, 1, 3.5),
             ):
-                for width, height in ((1.25, 1.5), (1.0, 1.0), (0.5, 0.75), (1.75, 0.0)):
+                for width, height in ((1.25, 1.5), (1.0, 1.0), (0.5, 0.75),
+                                      (1.75, 0.0), (1.0625, 0.984375)):
                     with self.subTest(name=name, coop=coop, multiplayer=mp, width=width, height=height):
                         data = self.compare(name, execute)
                         y = int(3 * height)

@@ -505,18 +505,13 @@ both sides and all 32 combinations of present and empty lists. They
 check the complete leaf record and neighboring words.
 
 `IsPointInTrigger`, `IsPointInFlexTrigger` and `FindAllMGPointsInBPDFile` match.
-The following comparison build receives no exact or linked credit.
 
-| Function | objdiff | Remaining differences |
-| --- | ---: | --- |
-| `UpdateProximityTriggerStatus` | 98.86% | Player-loop index and register setup |
-
-The [status loop](../src/triggers/ProximityUpdate.cpp) keeps a reference
-to the current player index and advances to a saved next index. The
-compiled body matches the original size of 560 bytes with 17 differing
-bytes. The count is read again after each player. PowerPC checks cover
-zero players, missing and disabled players, and a callback that reduces
-the player count during traversal.
+The [status loop](../src/triggers/ProximityUpdate.cpp) at `0x801239c8`
+matches all 560 code bytes and its four-byte timer. It initializes the
+first index before the timer decrement, then tests the player count
+before starting the iterator. The loop reads that count again after each
+player. PowerPC checks cover zero players, missing and disabled players,
+and a callback that reduces the count during traversal.
 
 Both point tests handle spheres, cylinders and oriented boxes. Legacy dimensions
 are signed sixteenths. The legacy box reads X, Y and Z from `+0x2e`, `+0x32`

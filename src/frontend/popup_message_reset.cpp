@@ -1,6 +1,5 @@
 // Codex-assisted adaptation from Frontline src/game/popup.cpp (CC0).
 // See docs/research/frontline-mid.md for GR8E69 evidence.
-#if defined(DECOMP_COMPARE)
 #include "PopUpMessage.h"
 #include "PopupScale.h"
 #include <string.h>
@@ -9,15 +8,22 @@ extern int g_bCoopMultiplayer;
 extern int g_bInMultiplayerMode;
 
 void PopUpMessage::Reset() {
+    float time;
     if (g_bCoopMultiplayer)
-        onScreenTime = 3.5f;
+        time = 3.5f;
     else if (g_bInMultiplayerMode)
-        onScreenTime = 1.0f;
+        time = 1.0f;
     else
-        onScreenTime = 5.0f;
-    screenLocX = (unsigned short)(320.0f * CScreen::m_sWidthScale);
+        time = 5.0f;
+
+    do {
+        onScreenTime = time;
+    } while (false);
+
+    float width = CScreen::m_sWidthScale;
+    screenLocX = (unsigned short)(320.0f * width);
     int margin = 2;
-    screenLocY = ScalePopupY(margin + 1.0);
+    screenLocY = ScalePopupTop(margin, CScreen::m_sHeightScale);
     top = screenLocY;
     bottom = ScalePopupY(popupBottom);
     field16 = 4;
@@ -30,4 +36,3 @@ void PopUpMessage::Reset() {
     messageID = viewportID = -1;
     memset(string, 0, sizeof(string));
 }
-#endif

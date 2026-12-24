@@ -1220,17 +1220,15 @@ when needed. Actions 0 and 1 send and convert a zero result to -1. Actions
 2 and 3 require a positive handle. Action 4 skips scaling and returns -12.
 
 `displayPromptBuffer`, `DisplayHintText` and `BIFunc_DisplayPrompt` [match](research/game-partials.md#second-batch).
-The sound wrapper remains comparison-only. Assigning the scene node after
-the soldier query and scaling through the indexed word pointer reproduce
-the 328-byte frame and argument offsets. The position fallback tests the
-node, and the send path passes the original object as the emitter. This
-restores the argument registers. Three extra instructions and a different
-comparison operand remain. The three linked
-dispatchers still match in this comparison.
-
-| Function | Target bytes | Compiled bytes | Objdiff similarity |
-| --- | ---: | ---: | ---: |
-| `BIFunc_AEMSEvent` | 540 | 552 | 97.703705% |
+[`BIFunc_AEMSEvent`](../src/script/sound_dispatch.cpp) matches all 540
+bytes at `0x80108270`. The complete 1,876-byte unit includes the three
+dispatchers and verifies a separate 16-byte constant pool. The wrapper
+saves the original scene node before constructing the sound entry bank.
+It still queries a non-null node for its soldier object. Even if the
+query returns another object, the emitter remains the original node.
+A trigger supplies the position only for a requested fallback without a
+node, and action 4 skips that lookup. The role of the unused query result
+is unknown.
 
 `tests/test_scheduled_scripts.py` runs bounded original and native PowerPC
 cases for distance, lost targets, angular checks, ID and slot rollover,
