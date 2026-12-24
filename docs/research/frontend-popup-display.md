@@ -19,18 +19,21 @@ same RGB values with zero alpha. The UI numbers only visible objectives,
 selects green for bonus entries and toggles checked and clear boxes separately.
 The word at +208 clears once the choreography object is found.
 
+`AddObjective`, `ShowObjective` and `ChangeObjectivePrompt` match all 292
+bytes at 0x8017bf80. Each decrements the unsigned ID and returns when the
+index is at least ten. This also rejects zero by unsigned wraparound.
+Sharing the check in a statement macro reproduces the argument scheduling
+for both message-table lookups.
+
 ## Guarded comparisons
 
-- `DisplaySubtitle` at 0x8017af0c measures 89.49% in objdiff. The leading
+- `DisplaySubtitle` at 0x8017af0c measures 97.88% in objdiff. The leading
   caret bypasses the language preference check. Backslash-n, bracketed
   decimal delays and a 40-character boundary determine line breaks. The
   20-entry queue retains existing end times before scheduling new lines.
   Queue insertion, parsing and floating-point scheduling still differ.
   The input is assumed to contain well-formed markers and a positive line
   limit. No additional malformed-input policy is inferred.
-- `AddObjective` at 0x8017bf80 and `ChangeObjectivePrompt` at 0x8017c054
-  measure 95.56% and 79.50%. Index and incoming argument scheduling differ.
-  The exact intervening ShowObjective method supplies comparison context.
 
 [Isolated PowerPC checks](../../tests/test_frontend_online_menus.py) cover
 five placements, clipping and duplicate refresh, subtitle suppression,

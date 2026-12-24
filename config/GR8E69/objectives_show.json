@@ -18,19 +18,37 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x8017c034",
-      "size": 32
+      "address": "0x8017bf80",
+      "size": 292
     }
   ],
   "functions": [
+    {
+      "name": "AddObjective__17CPlayerObjectivesUiUibN23",
+      "address": "0x8017bf80",
+      "size": 180,
+      "binding": 1
+    },
     {
       "name": "ShowObjective__17CPlayerObjectivesUi",
       "address": "0x8017c034",
       "size": 32,
       "binding": 1
+    },
+    {
+      "name": "ChangeObjectivePrompt__17CPlayerObjectivesUiUi",
+      "address": "0x8017c054",
+      "size": 80,
+      "binding": 1
     }
   ],
-  "externals": {},
+  "externals": {
+    "GetString__17CUserMessageTablei": "0x8017bc10",
+    "GetStringLength__17CUserMessageTablei": "0x8017bccc",
+    "g_pPopUpMessageHandler": "0x80326390"
+  },
   "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "original_file": "Objectives.cpp",
+  "original_file_index": 1555
 }

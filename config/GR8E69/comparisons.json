@@ -4,7 +4,6 @@
     "comparisons/capsule_visibility.json",
     "comparisons/felocale_readstring.json",
     "comparisons/fengine_render_object.json",
-    "comparisons/cpu_detect.json",
     "comparisons/ipad_restore.json",
     "comparisons/mix_row.json",
     "comparisons/eagl_draw_primitive.json",
@@ -12,7 +11,6 @@
     "comparisons/script_sound_dispatch.json",
     "comparisons/trigger_proximity_update.json",
     "comparisons/scene_AnimFactoryCollision.json",
-    "comparisons/ea_subtitle_parser.json",
     "comparisons/sound_sfilter_remove.json",
     "comparisons/sound_sfir_coeffs.json",
     "comparisons/popup_message_ctor.json",
@@ -20,12 +18,10 @@
     "comparisons/handler_mp_bot_menu.json",
     "comparisons/hud_draw_hit.json",
     "comparisons/camera_point_visible.json",
-    "comparisons/draw_context_fog.json",
     "comparisons/meshparticle_clear.json",
     "comparisons/screen_safe.json",
     "comparisons/handler_mp_options_init.json",
     "comparisons/pum_display_subtitle.json",
-    "comparisons/objectives_show.json",
     "comparisons/ai_BotInitJumps.json",
     "comparisons/moh_main.json",
     "comparisons/startup_mainloop.json",
@@ -40,7 +36,6 @@
     "comparisons/ai_LaggedUpdate.json",
     "comparisons/compartment_draw_shadows.json",
     "comparisons/shrink_area_mesh.json",
-    "comparisons/mallocinit.json",
     "comparisons/sndvd_dispatch.json"
   ]
 }

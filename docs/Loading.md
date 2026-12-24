@@ -240,18 +240,20 @@ including the subtitle lookup, private viewport and player callback loop.
 This AI-assisted reconstruction uses the [RCMP profile](#rcmp-flags). The
 [parser](../src/ea/subtitle_parser.cpp) reads a writable tab-separated
 buffer. It recognizes 13 column names by a case-sensitive search and compares
-alignment values without regard to case. The newline count controls the
+alignment values without regard to case. The search can cross a newline,
+so a preamble can be treated as the header. The newline count controls the
 array allocation. Each newline copies the current entry to the next slot,
 clamped to the last slot. Empty or unrecognized values can inherit settings
 from the previous row. `ReadNumber` reduces the remaining byte count after
 `strtol` without advancing the caller's pointer. It compares the delimiter
 index against that reduced count before putting the delimiter back.
 
-The verified parser unit covers only the helpers and their 76-byte pool.
-`AV_SUBTITLE_ARRAY::Init` is a comparison with those helpers as context.
-Its 2,528-byte body differs in 16 bytes (99.636080% objdiff) across the
-column register initializations and two reordered comparisons. The field
-names are inferred from setters, accesses and the command table.
+`AV_SUBTITLE_ARRAY::Init` matches all 2,528 bytes. With the five helpers,
+the verified unit contains 3,616 bytes of code and 224 bytes of read-only
+data. Declaring the row counters before the column indices and advancing
+the input separately on the newline and ordinary character paths restores
+the register allocation and loop comparison order. The field names are
+inferred from setters, accesses and the command table.
 
 [Player initialization](../src/ea/avplayer_init.cpp) selects a separate
 audio stream or a tap on the video stream. It can queue files, queue memory

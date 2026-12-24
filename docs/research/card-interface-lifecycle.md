@@ -141,14 +141,16 @@ even for zero/negative limits.
 [`CPU_detect`](../../src/ea/cpu_detect.cpp) reads the core clock word at
 `0x800000fc` using the ProDG absolute address attribute. A zero high word
 followed by the unsigned rate suggests a 64-bit field. The original type
-is uncertain. Tests compare the complete 24-byte record, including the
-name, for four rates up to `0xffffffff`. Register choice and instruction
-order still differ in five instructions (16 bytes).
+is uncertain. Returning the unsigned rate in `r3` matches all 80 code bytes
+and the 16-byte name literal. The boot caller ignores the result. Tests
+compare the return value and complete 24-byte record for four clock rates
+up to `0xffffffff`.
 
 Pad restoration runs only when `giPADStarted` is zero. It restores sampling
 state, clears both four-controller arrays and marks every error byte as -1.
-CODEC destruction uses
-the free callback at `rcmp_sys + 4` when the hidden deleting-destructor flag
+Keeping the raw array base outside the loop brings `iPAD_restore` to
+99.44% similarity. Two address setup instructions still exchange places.
+CODEC destruction uses the free callback at `rcmp_sys + 4` when the hidden deleting-destructor flag
 requires it. These scoped views do not establish complete library APIs.
 
 ## Validation

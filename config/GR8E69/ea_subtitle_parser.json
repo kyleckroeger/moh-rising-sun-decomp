@@ -22,12 +22,12 @@
     {
       "name": ".text",
       "address": "0x801b13ec",
-      "size": 1088
+      "size": 3616
     },
     {
       "name": ".rodata",
-      "address": "0x802b8440",
-      "size": 76
+      "address": "0x802b843c",
+      "size": 224
     }
   ],
   "functions": [
@@ -60,11 +60,33 @@
       "address": "0x801b16fc",
       "size": 304,
       "binding": 0
+    },
+    {
+      "name": "Init__Q24RCMP17AV_SUBTITLE_ARRAYPvUi",
+      "address": "0x801b182c",
+      "size": 2528,
+      "binding": 1
     }
   ],
   "externals": {
     "_ctype_": "0x802bfdac",
-    "strtol": "0x8026aab0"
+    "strtol": "0x8026aab0",
+    "strlen": "0x80266b70",
+    "_4RCMP.rcmp_sys": "0x803fef20",
+    "__Q24RCMP11AV_SUBTITLE": "0x801b220c",
+    "SetFrameNumber__Q24RCMP11AV_SUBTITLEUi": "0x801b229c",
+    "SetStrID__Q24RCMP11AV_SUBTITLEUi": "0x801b2294",
+    "SetWidth__Q24RCMP11AV_SUBTITLEUi": "0x801b2284",
+    "SetHeight__Q24RCMP11AV_SUBTITLEUi": "0x801b228c",
+    "SetJustifyX__Q24RCMP11AV_SUBTITLEQ34RCMP11AV_SUBTITLE12JUSTIFY_ENUM": "0x801b22a4",
+    "SetJustifyY__Q24RCMP11AV_SUBTITLEQ34RCMP11AV_SUBTITLE12JUSTIFY_ENUM": "0x801b22ac",
+    "SetShapeIndex__Q24RCMP11AV_SUBTITLEUi": "0x801b22b4",
+    "SetPosX__Q24RCMP11AV_SUBTITLEi": "0x801b2274",
+    "SetPosY__Q24RCMP11AV_SUBTITLEi": "0x801b227c",
+    "SetA__Q24RCMP11AV_SUBTITLEUi": "0x801b22bc",
+    "SetR__Q24RCMP11AV_SUBTITLEUi": "0x801b22c4",
+    "SetG__Q24RCMP11AV_SUBTITLEUi": "0x801b22cc",
+    "SetB__Q24RCMP11AV_SUBTITLEUi": "0x801b22d4"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

@@ -18,7 +18,7 @@ descriptive.
 | Manifest | Functions | Code bytes |
 | --- | --- | ---: |
 | `objectives_init` | constructor (calls `Reset`), `Reset` | 112 |
-| `objectives_show` | `ShowObjective` | 32 |
+| `objectives_show` | `AddObjective`, `ShowObjective`, `ChangeObjectivePrompt` | 292 |
 | `objectives_display` | `UpdateObjectBaseKeyColor`, `UpdateUI` | 788 |
 | `objectives_status` | `SetObjectiveStatus`, `GetObjectiveStatus`, `GetNumCompletedObjectives`, `CheckIfAllMainObjectivsAreCompleted`, `GetNumBonusObjectives`, `GetNumCompletedBonusObjectives` | 252 |
 
@@ -28,8 +28,8 @@ descriptive.
   with the main-objective count kept by `AddObjective`.
 - `AddObjective(id, message, bonus, shown, completed)` stores the prompt and its
   length from the message table and increments the bonus or main count.
-  `AddObjective` and `ChangeObjectivePrompt` remain guarded comparisons.
-  Parameter copies and index computation differ from the original.
+  `ChangeObjectivePrompt` replaces only the prompt pointer. The original
+  length and the completion, bonus and visibility flags stay unchanged.
 
 Three [script built-ins](Script.md#objective-ambient-sound-and-value-built-ins)
 now call the accepted visibility and status methods through the original shared

@@ -21,7 +21,7 @@ The SDK fragment enters the verified image. The three game functions in the tabl
 
 ## Game functions
 
-The draw context reads the fog pointer at +0xd8. Mode 1 at fog offset +0x48 selects linear interpolation between the existing start and end fields. The lower and upper clamps retain the target's unordered-input behavior. The current comparison reuses a single bound variable for both clamps.
+The draw context reads the fog pointer at +0xd8. Mode 1 at fog offset +0x48 selects linear interpolation between the existing start and end fields. The lower and upper clamps retain the target's unordered-input behavior. [GetFogValue](../../src/camera/DrawContextFog.cpp) now matches all 124 code bytes and eight bytes of constants. Initializing the result directly and reusing the clamp bound for the final positive test reproduces the floating-point register choices.
 The compiler now copies zero before the lower clamp and emits the original
 124-byte length. The upper clamp and final comparison exchange f12
 and f13 at +0x54, +0x58, +0x64 and +0x6c. These four differing bytes leave

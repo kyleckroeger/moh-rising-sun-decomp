@@ -1,7 +1,20 @@
 {
-  "id": "compare_cpu_detect",
+  "id": "cpu_detect",
   "source": "src/ea/cpu_detect.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G8",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -32,11 +45,5 @@
   "original_file_index": 2972,
   "local_externals": [
     "cpuinfo"
-  ],
-  "profile_from": "ea_exit.json",
-  "context_units": [],
-  "comparison_functions": [
-    "CPU_detect"
-  ],
-  "evidence": "docs/research/card-interface-lifecycle.md"
+  ]
 }

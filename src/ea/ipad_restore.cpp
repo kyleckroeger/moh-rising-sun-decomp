@@ -14,9 +14,11 @@ int iPAD_restore() {
         PADSetSamplingCallback(OldCallBack); SISetSamplingRate(0);
         MEM_fill(vgPadStatus,0,sizeof(vgPadStatus));
         MEM_fill(gPadStatus,0,sizeof(gPadStatus));
-        for (int i=0;i<4;i++) {
-            PadStatusView *raw=&gPadStatus[i], *pad=&vgPadStatus[i];
-            pad->error=-1; raw->error=-1;
+        PadStatusView *raw = gPadStatus;
+        for (int i = 0; i < 4; ++i) {
+            PadStatusView *pad = &vgPadStatus[i];
+            pad->error = -1;
+            raw[i].error = -1;
         }
     }
     return 1;

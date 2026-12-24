@@ -141,7 +141,7 @@ def exits(r,case):
 
 def cpu(r,clock):
     setup(r);p=addr('cpuinfo');r.wr(0x800000fc,clock);r.u.mem_write(p,b'\xa5'*24)
-    r.call('CPU_detect');return memory(r,p,24)
+    return r.call('CPU_detect'),memory(r,p,24)
 
 def pads(r,case):
     started,mutate=case;setup(r);a=addr('vgPadStatus');b=addr('gPadStatus');flag=addr('giPADStarted')

@@ -127,9 +127,23 @@ class RuntimeCompletion(unittest.TestCase):
                             elif index < 2:
                                 self.assertEqual(value, block[0])
 
+    def test_arena_result(self):
+        # MEM_initadr forwards the main arena and preserves the size returned
+        # by MEMCLASS_create, even though mallocinit ignores that result.
+        for r in self.runs("ea_meminitadr"):
+            def create():
+                self.assertEqual((r.rr(3), r.text(r.rr(4))), (0, "RAM"))
+                self.assertEqual((r.rr(5), r.rr(6)), (BASE, 0x100000))
+                self.assertEqual(tuple(r.rr(i) for i in range(7, 11)), (32, 32, 0, 0))
+                self.assertEqual((r.rd(r.rr(1) + 8), r.rd(r.rr(1) + 12)), (0, 1))
+                return 0xFFEE0
+
+            r.at("MEMCLASS_create", create)
+            self.assertEqual(r.call("MEM_initadr", BASE, 0x100000), 0xFFEE0)
+
     def test_small_pool_setup(self):
         pools = [(928, 1), (544, 2), (3328, 4), (3680, 8), (5088, 16)]
-        for r in self.runs("compare_mallocinit"):
+        for r in self.runs("mallocinit"):
             table = address("g_smallPool")
             names = ["SetupVM__Fv", "OSGetArenaHi", "OSGetArenaLo", "OSInit",
                      "DVDInit", "VIInit", "PADInit"]

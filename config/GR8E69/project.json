@@ -4264,7 +4264,10 @@
     "player_begin_update.json",
     "ea_memalloc_align.json",
     "sound_satospkr_table.json",
-    "ea_madidct.json"
+    "ea_madidct.json",
+    "draw_context_fog.json",
+    "mallocinit.json",
+    "cpu_detect.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",
