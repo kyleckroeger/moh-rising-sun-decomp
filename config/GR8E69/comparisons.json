@@ -26,7 +26,6 @@
     "comparisons/script_explosion_at_attach_point.json",
     "comparisons/player_weapon_properties.json",
     "comparisons/scene_SoldierSetCurrentWeapon.json",
-    "comparisons/scene_WorldObjectStartLoading.json",
     "comparisons/scene_AnimFactoryCollision.json",
     "comparisons/ea_subtitle_parser.json",
     "comparisons/ea_memalloc_align.json",
@@ -44,7 +43,6 @@
     "comparisons/meshparticle_clear.json",
     "comparisons/ai_BotInit.json",
     "comparisons/ai_BotCoverVisibility.json",
-    "comparisons/gba_packet.json",
     "comparisons/screen_safe.json",
     "comparisons/handler_mp_options_init.json",
     "comparisons/pum_display_subtitle.json",
@@ -62,12 +60,10 @@
     "comparisons/ai_BotRetreatHealth.json",
     "comparisons/ai_LaggedUpdate.json",
     "comparisons/compartment_draw_shadows.json",
-    "comparisons/profile_total_reset.json",
     "comparisons/shrink_area_mesh.json",
     "comparisons/ea_madidct_steps.json",
     "comparisons/mallocinit.json",
     "comparisons/sndvd_dispatch.json",
-    "comparisons/VMRestoreVectors.json",
-    "comparisons/gba_worker.json"
+    "comparisons/VMRestoreVectors.json"
   ]
 }

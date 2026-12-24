@@ -1,8 +1,8 @@
 // AI-assisted GR8E69 reconstruction. See docs/Frontend.md.
 #include "GbaThread.h"
 
-#ifdef DECOMP_COMPARE
-#include "BootClock.h"
+// SDK bus clock word in the OS low-memory block.
+unsigned int __OSBusClock __attribute__((address(0x800000f8)));
 
 extern "C" {
 int OSReceiveMessage(OSMessageQueue *, OSMessage *, long);
@@ -13,7 +13,7 @@ unsigned long SIProbe(long);
 }
 
 // Same arithmetic as the SDK's OSMillisecondsToTicks.
-#define MILLISECONDS(ms) ((ms) * (((BootClock *)0x80000000)->busClock / 4 / 1000))
+#define MILLISECONDS(ms) ((ms) * (__OSBusClock / 4 / 1000))
 
 void *GbaThreadMain(void *arg) {
     GbaThreadParam *p = (GbaThreadParam *)arg;
@@ -242,4 +242,3 @@ void *GbaThreadMain(void *arg) {
         }
     }
 }
-#endif

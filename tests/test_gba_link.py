@@ -164,6 +164,47 @@ class GbaLink(unittest.TestCase):
             expected = [(0x10000000,)] + [(int.from_bytes(BLOCK[i:i + 4], "big"),) for i in range(0, 512, 4)]
             self.assertEqual(calls, expected if command == 10 and not expired else [])
 
+    def test_worker_retry_deadline(self):
+        def run(r):
+            r.wr(0x800000F8, bus_clock)
+            byte(r, PARAM + 616, 2)
+            queue = iter((command, 1))
+            start = 0xFFFFFFF0
+            times = iter((start, start, start + deadline + late))
+            replies = iter((0, 1) if command == 3 else (128, 0x40000))
+
+            def receive():
+                r.wr(r.rr(4), next(queue))
+                return 1
+
+            def time():
+                tick = next(times)
+                r.rw(4, tick & 0xFFFFFFFF)
+                return tick >> 32
+
+            def device():
+                r.tracecall("device", r.rr(3))
+                return next(replies)
+
+            r.at("OSReceiveMessage", receive)
+            r.at("OSGetTime", time)
+            r.at("GBAReset" if command == 3 else "SIProbe", device)
+            r.at("GbaThreadSleep__Fx", lambda: r.tracecall("sleep", r.rr(3), r.rr(4)))
+            r.call("GbaThreadMain__FPv", PARAM)
+            return r.trace, memory(r, PARAM + 619, 1)
+
+        for command, milliseconds, timeout_state in ((3, 500, 3), (6, 1000, 1)):
+            for bus_clock in (162000000, 120003999):
+                ticks = bus_clock // 4000
+                deadline = milliseconds * ticks
+                for late in (0, 1):
+                    with self.subTest(command=command, clock=bus_clock, late=late):
+                        expected = [("device", 2), ("sleep", 0, 15 * ticks)]
+                        if not late:
+                            expected.append(("device", 2))
+                        self.assertEqual(self.pair("gba_worker", run),
+                                         (expected, bytes([timeout_state if late else 0])))
+
     def test_packet(self):
         def run(r):
             r.wr(addr("gPacketCounter"), 15)
@@ -175,7 +216,7 @@ class GbaLink(unittest.TestCase):
             r.call("CreateCommsDataFromObjectList__FPUl", PARAM)
             return memory(r, PARAM, 512), r.rd(addr("gPacketCounter"))
 
-        payload, counter = self.pair("gba_packet", run)
+        payload, counter = self.pair("gba_object_list", run)
         self.assertEqual(counter, 79)
         self.assertEqual(payload[:4], bytes.fromhex("4dffecfa"))
         self.assertEqual(payload[8:12], bytes.fromhex("4101230a"))

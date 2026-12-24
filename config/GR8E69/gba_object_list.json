@@ -19,7 +19,7 @@
     {
       "name": ".text",
       "address": "0x800583f4",
-      "size": 216
+      "size": 476
     }
   ],
   "functions": [
@@ -58,11 +58,19 @@
       "address": "0x800584bc",
       "size": 16,
       "binding": 1
+    },
+    {
+      "name": "CreateCommsDataFromObjectList__FPUl",
+      "address": "0x800584cc",
+      "size": 260,
+      "binding": 1
     }
   ],
   "externals": {
     "GameObjects": "0x802f3fe8",
-    "gCurrentMapNumber": "0x802f43ec"
+    "gCurrentMapNumber": "0x802f43ec",
+    "GBAComms_GetPacketCounter__Fv": "0x800581f8",
+    "GBAComms_IncPacketCounter__Fv": "0x800581b8"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

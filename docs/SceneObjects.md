@@ -400,12 +400,15 @@ Inlining the compartment event and update helpers changed the order
 in which the optimizer considered those addresses. The helper names
 and reference parameters are reconstruction choices.
 
-Two comparisons remain outside the verified image.
+[StartLoadingCompartment](../src/scene/WorldObjectStartLoading.cpp)
+at `0x800c4f78` matches and links all 460 bytes. Taking the address of
+`streaming` directly at the final append keeps the free-list load in the
+original order relative to request initialization. The list still starts
+at world offset `+0x70`.
 
-| Method | Code bytes | Objdiff | Differing bytes | Remaining differences |
-| --- | ---: | ---: | ---: | --- |
-| `StartLoadingCompartment` | 460 | 94.58261% | 42 | Scheduling of request initialization and pooled list insertion |
-| `ServiceDataStreamer` | 2,484 | 99.64251% | 12 | Scheduling and the base used to address the embedded RTC |
+`ServiceDataStreamer` remains a comparison. Its 2,484 bytes differ in
+12 places (99.64251% similarity), involving scheduling and the base
+used to address the embedded RTC.
 
 `tests/test_world_streaming.py` runs original and compiled PowerPC paths
 with deterministic callbacks. It covers read continuation, cancellation

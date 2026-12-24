@@ -1,7 +1,19 @@
 {
-  "id": "compare_profile_total_reset",
+  "id": "profile_total_reset",
   "source": "src/shell/profile_total_reset.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -13,7 +25,8 @@
       "name": ".rodata.default",
       "address": "0x802ac2e8",
       "size": 8,
-      "target_name": ".rodata"
+      "target_name": ".rodata",
+      "shared_from": "gamesettings_cmoviesettings"
     },
     {
       "name": ".rodata",
@@ -40,13 +53,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "GameSettings.cpp",
-  "original_file_index": 1479,
-  "profile_from": "gamesettings_cmoviesettings.json",
-  "evidence": "docs/research/frontend-profile-reset.md",
-  "context_units": [
-    "gamesettings_cmoviesettings"
-  ],
-  "comparison_functions": [
-    "TotalReset__14SPlayerProfile"
-  ]
+  "original_file_index": 1479
 }

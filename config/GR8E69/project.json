@@ -4241,7 +4241,10 @@
     "eagl_rendercontext_debug_token.json",
     "scene_WorldObjectUpdate.json",
     "scene_WorldObjectAcquire.json",
-    "eagl_model_textures.json"
+    "eagl_model_textures.json",
+    "gba_worker.json",
+    "scene_WorldObjectStartLoading.json",
+    "profile_total_reset.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

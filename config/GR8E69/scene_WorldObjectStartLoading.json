@@ -1,14 +1,20 @@
 {
-  "id": "compare_scene_WorldObjectStartLoading",
+  "id": "scene_WorldObjectStartLoading",
   "source": "src/scene/WorldObjectStartLoading.cpp",
   "category": "reconstructed_game",
-  "profile_from": "scene_WorldObjectCompartments.json",
-  "evidence": "docs/SceneObjects.md#world-streaming-requests",
-  "strip_unused": false,
-  "comparison_functions": [
-    "StartLoadingCompartment__12CWorldObjecti"
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
   ],
-  "context_units": [],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
   "sections": [
     {
       "name": ".text",

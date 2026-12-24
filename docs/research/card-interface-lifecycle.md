@@ -49,7 +49,7 @@ comparison context for their partial neighbors, without duplicate credit.
 | `CMCDevice::Init` | 232 | 232 | 54.53% |
 | `REAL_addexit` | 112 | 92 | 51.75% |
 | `REAL_removeexit` | 80 | 56 | 48.75% |
-| `CPU_detect` | 80 | 80 | 62.05% |
+| `CPU_detect` | 80 | 80 | 86.20% |
 | `iPAD_restore` | 156 | 148 | 61.54% |
 | `GCInterface::Find` | 452 | 452 | 97.91% |
 
@@ -136,10 +136,18 @@ stub when checking assignment, rather than asserting arbitrary stack contents.
 
 The REAL helpers preserve first-free callback registration, duplicate suppression
 and first-match removal across 64 slots; UTF-16 copy always writes a terminator,
-even for zero/negative limits. CPU_detect reads the boot clock word at
-`0x800000fc` and fills the existing CPU description. Pad restoration deliberately
-runs only when `giPADStarted` is zero, restores sampling state, clears both
-four-controller arrays and marks every error byte as -1. CODEC destruction uses
+even for zero/negative limits.
+
+[`CPU_detect`](../../src/ea/cpu_detect.cpp) reads the core clock word at
+`0x800000fc` using the ProDG absolute address attribute. A zero high word
+followed by the unsigned rate suggests a 64-bit field. The original type
+is uncertain. Tests compare the complete 24-byte record, including the
+name, for four rates up to `0xffffffff`. Register choice and instruction
+order still differ in five instructions (16 bytes).
+
+Pad restoration runs only when `giPADStarted` is zero. It restores sampling
+state, clears both four-controller arrays and marks every error byte as -1.
+CODEC destruction uses
 the free callback at `rcmp_sys + 4` when the hidden deleting-destructor flag
 requires it. These scoped views do not establish complete library APIs.
 
