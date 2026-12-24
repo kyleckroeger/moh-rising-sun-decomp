@@ -29,7 +29,6 @@
     "comparisons/draw_context_fog.json",
     "comparisons/compartment_setup.json",
     "comparisons/meshparticle_clear.json",
-    "comparisons/ai_BotInit.json",
     "comparisons/screen_safe.json",
     "comparisons/handler_mp_options_init.json",
     "comparisons/pum_display_subtitle.json",
@@ -50,7 +49,6 @@
     "comparisons/shrink_area_mesh.json",
     "comparisons/ea_madidct_steps.json",
     "comparisons/mallocinit.json",
-    "comparisons/sndvd_dispatch.json",
-    "comparisons/VMRestoreVectors.json"
+    "comparisons/sndvd_dispatch.json"
   ]
 }

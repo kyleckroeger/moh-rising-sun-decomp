@@ -23,12 +23,14 @@ records and 8,850 unfinished records. These are symbol counts, not a claim that
 there are 9,883 independent function bodies.
 
 The VM and DVD batch added source for the last fourteen previously
-unmeasured, sized function ranges. Thirteen joined the verified image.
-[VM vector restoration](research/library-restoration.md#exception-vectors-and-page-tables)
-is a measured partial. At that checkpoint, the 9,849 nonoverlapping sized
-ranges split into 9,395 exact matches and 454 partials. The subsequent
-[skin matrix work](Progress.md#skin-matrix-assembly) accounts for two more
-regions without changing those counts. The [SN reconstruction](Progress.md#sn-runtime-assembly)
+unmeasured, sized function ranges. Thirteen joined the verified image
+at that checkpoint, when the 9,849 nonoverlapping sized ranges split into
+9,395 exact matches and 454 partials. The last of the fourteen,
+[VM vector restoration](research/library-restoration.md#exception-vectors-and-page-tables),
+has since matched and linked.
+
+The [skin matrix work](Progress.md#skin-matrix-assembly) accounts for two
+regions without sized symbols. The [SN reconstruction](Progress.md#sn-runtime-assembly)
 verifies the full 872-byte startup prefix and 12,012 bytes in the
 12,096-byte runtime window. It credits 860 startup and 11,980 runtime
 instruction bytes. The 12 bytes of startup constants and 32 bytes of

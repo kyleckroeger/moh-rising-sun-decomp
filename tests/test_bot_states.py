@@ -421,13 +421,23 @@ class BotStates(unittest.TestCase):
 
     def test_volume_init(self):
         def execute(r):
-            r.at('Init__14CSoldierObject', lambda: r.tracecall('base', r.rr(3)))
+            def init_soldier():
+                r.tracecall('base', r.rr(3))
+                # The base call precedes the volume writes. Seed every word
+                # so a missing store and a write past the center are visible.
+                r.wr(BOT + 0x128, 0)
+                r.wr(BOT + 0x1740, 0)
+                r.wf(BOT + 0x171c, -1, 2, 3, 4, 5)
+
+            r.at('Init__14CSoldierObject', init_soldier)
             r.call('Init__10CBotObject', BOT)
             self.assertEqual(r.trace, [('base', BOT)])
             self.assertEqual(r.rd(BOT + 0x128), BOT + 0x1710)
             self.assertEqual(r.rd(BOT + 0x1740), BOT)
             self.assertAlmostEqual(r.rf(BOT + 0x171c, 1)[0], 1.2)
-            self.assertAlmostEqual(r.rf(BOT + 0x1720)[2], 0.9)
+            x, y, z, w = r.rf(BOT + 0x1720, 4)
+            self.assertEqual((x, y, w), (0, 0, 5))
+            self.assertAlmostEqual(z, 0.9)
             return r.trace, memory(r, BOT, 0x2000)
 
         self.check('Init', execute)

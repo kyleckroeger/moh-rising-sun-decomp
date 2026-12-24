@@ -8,14 +8,14 @@ snapshotted revisions so the examples describe the linked build.
 
 ```sh
 python3 tools/matching_lab.py handler_mp_bot_menu
-python3 tools/matching_lab.py VMRestoreVectors
+python3 tools/matching_lab.py objectives_show
 python3 tools/matching_lab.py handler_mp_options_init --trials 12
 python3 tools/matching_lab.py --addresses scratch/targets.json --trials 16
 ```
 
 The lab selects the ProDG or CodeWarrior compiler from the shared comparison
 profile and checks its executables against the snapshot. Both paths use the
-SN linker. The VM example needs the GC 2.6 tools installed by the build.
+SN linker.
 
 Unit names accept the optional `compare_` prefix. The address file is a
 JSON array of hex strings such as `["0x8018e228"]`. An address selects its

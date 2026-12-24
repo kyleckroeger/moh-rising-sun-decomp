@@ -1,5 +1,4 @@
 // AI-assisted C reconstruction. See docs/research/library-restoration.md.
-#ifdef DECOMP_COMPARE
 #include "vm_private.h"
 
 #define VM_DSI_VECTOR ((u32 *)0x80000300)
@@ -14,6 +13,16 @@ static inline void InvalidateInstruction(register u32 *address, register u32 off
     asm { icbi address, offset }
 }
 
+static inline void CopyInstructions(u32 *vector, const u32 *source, u32 size) {
+    u32 count = size / sizeof(u32);
+    u32 *address = vector;
+    while (count--)
+        *address++ = *source++;
+    DCFlushRangeNoSync(vector, size);
+    __sync();
+    InvalidateInstruction(vector, 0);
+}
+
 static inline void StoreInstruction(u32 *address, u32 instruction) {
     *address = instruction;
     DCFlushRangeNoSync(address, sizeof(u32));
@@ -23,8 +32,7 @@ static inline void StoreInstruction(u32 *address, u32 instruction) {
 
 void __VMBASERestoreExceptionHandlers(void) {
     if (g_baseInitialized == TRUE) {
-        StoreInstruction(VM_DSI_VECTOR, *((u32 *)__VMBASEDSIExceptionHandler_SetOriginalInstruction));
+        CopyInstructions(VM_DSI_VECTOR, (const u32 *)__VMBASEDSIExceptionHandler_SetOriginalInstruction, sizeof(u32));
         StoreInstruction(VM_ISI_VECTOR, *((u32 *)__VMBASEISIExceptionHandler_SetOriginalInstruction));
     }
 }
-#endif
