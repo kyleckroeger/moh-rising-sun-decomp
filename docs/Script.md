@@ -2361,16 +2361,24 @@ They cover repeated firing angles, rejected pitches, attachment lookup,
 impact visitation, the order of teleport attempts and the stack behavior
 of ejection. In-game results remain untested.
 
-One of the four handlers described here is comparison-only. The attachment explosion
-still constructs an explosion when its position was never filled in.
+All 656 bytes of `CreateExplosionAtAttachPoint` at `0x801116e0` now match.
+The attachment search checks the first ID before advancing. On a miss it
+passes the address just past the last node to the matrix multiply. The
+original also constructs an explosion on paths that never fill in the
+position. The [script tests](../tests/test_script_actions.py) stub the
+multiply to check the selected address for first, later and missing IDs
+without reading beyond the array. They also check the transformed position,
+explosion arguments, destructor call and script stack adjustment.
+
+The loop form matters for matching. One candidate assigned the expected
+registers but branched to the count comparison at `+0x13c`. The original
+branches to the node ID load at `+0x144`. The local helper keeps the
+existing projectile handlers and their shared lookup unchanged.
+
 `AIGetDistanceToTargetXY` copies a 12-byte target and returns a squared
 distance. `SetAccuracy` writes the selector even outside levels 0–2.
 `TeleportToPlayerByNavPoint` detaches a soldier, sets its position and
-passes the trigger's Euler Z angle to the yaw slot. The last three match.
-
-| Comparison-only handler | Original size | Differing bytes | Objdiff | Remaining difference |
-| --- | ---: | ---: | ---: | --- |
-| `CreateExplosionAtAttachPoint` | 656 | 7 | 99.79% | Stack and script object register selection |
+passes the trigger's Euler Z angle to the yaw slot. All three match.
 
 ## Object information setter
 

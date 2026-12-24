@@ -89,7 +89,8 @@ python3 tools/matching_lab.py script_alias_looping mix_update_entry --float-fiel
 On the post-97 source the paired-pointer pattern reproduced the manually
 discovered `CCompartment::HideNodes` fix. In a separate sweep of the other
 317 comparison units, no automatic edit recovered another whole function.
-The slot pointer suggestion for `CSoldierObject::SetCurrentWeapon` became
-useful after manually adjusting how the choreographer is accessed. Its
-guard remains. A smaller raw byte difference in `GetJoyPadMask` lowered
+The slot pointer suggestion helped narrow the differences in
+`CSoldierObject::SetCurrentWeapon`. The [linked version](../src/scene/SoldierSetCurrentWeapon.cpp)
+uses a direct slot lookup and an explicit state validity flag.
+A smaller raw byte difference in `GetJoyPadMask` lowered
 objdiff similarity, so that suggestion was discarded.

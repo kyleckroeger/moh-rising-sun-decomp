@@ -1,5 +1,4 @@
-// AI-assisted partial reconstruction from GR8E69. See docs/SceneObjects.md.
-#if defined(DECOMP_COMPARE)
+// AI-assisted reconstruction from GR8E69. See docs/SceneObjects.md.
 #include "SceneObjects.h"
 #include "Weapon.h"
 #include "AIDoodad.h"
@@ -23,8 +22,7 @@ static const char nameLeftHand[] __attribute__((section(".rodata.name_lt_hand"),
 static const char nameRightHand[] __attribute__((section(".rodata.name_rt_hand"), aligned(4))) = { 'r', 't', '_', 'h', 'a', 'n', 'd', 0 };
 
 void CSoldierObject::SetCurrentWeapon(int index, int side, bool detachBoth) {
-    CWeapon **slot = &weapons[currentWeaponSlot];
-    CWeapon *current = *slot;
+    CWeapon *current = weapons[currentWeaponSlot];
     if (current)
         current->Update(1.0f, false);
     else {
@@ -34,7 +32,7 @@ void CSoldierObject::SetCurrentWeapon(int index, int side, bool detachBoth) {
     currentWeaponSlot = index;
     char *hand;
     int id;
-    if (!((weapons[index]->properties->field_62 + side) & 1)) {
+    if (((weapons[index]->properties->field_62 + side) & 1) == 0) {
         hand = (char *)nameLeftHand;
         id = 0x4c83c769;
     } else {
@@ -55,9 +53,9 @@ void CSoldierObject::SetCurrentWeapon(int index, int side, bool detachBoth) {
     typedef EALA::Resource::Pointer<EALA::Character::State> StatePointer;
     StatePointer &state = *(StatePointer *)&weapons[currentWeaponSlot]->state;
     typedef EALA::Character::Choreographer Choreographer;
-    if (state.IsValid())
+    bool valid = weapons[currentWeaponSlot]->state != 0;
+    if (valid)
         ((Choreographer *)((CAnimObject *)this)->choreographer)->SetAuthoredTransitionState(state);
     else
         ((Choreographer *)((CAnimObject *)this)->choreographer)->SetAuthoredTransitionState(0);
 }
-#endif

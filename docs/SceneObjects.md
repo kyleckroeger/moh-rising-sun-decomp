@@ -267,22 +267,17 @@ descriptive. These observations apply to the paths in these functions.
 - `BindHeadMesh` assigns a by-value resource pointer at `+0xf78`. Its local
   view confines the inferred owning member and its destructor to that unit.
 
-`GetAimTarget` matches all 544 bytes. One comparison retains original code
-in the verified image.
-
-| Method | Target bytes | Objdiff | Differing bytes | Remaining differences |
-| --- | ---: | ---: | ---: | --- |
-| `SetCurrentWeapon` | 444 | 92.432434% | 79 | Slot lookup, early return and hand selection |
+`GetAimTarget` matches all 544 bytes. `SetCurrentWeapon` matches all 444 bytes.
 
 Multiplayer aiming copies the last seen position. Single-player aiming
 rotates `(-0.15, 0, -0.15)` and scales that offset by two divided by
 distance with a minimum distance of two. Switching from an empty slot only
 changes the slot index. Otherwise the low bit of the property at `+0x62`
-plus the side argument selects the hand. The comparison checks the two
-hand strings as context from `scene_SoldierWeapons`. A null state selects
-the null string overload of `SetAuthoredTransitionState`. Taking the address of
-the current slot and resolving the choreographer in each branch restores
-the 444-byte length. The pointer table's full extent remains unknown.
+plus the side argument selects the hand. The unit verifies both
+hand strings against their shared storage in `scene_SoldierWeapons`.
+An explicit validity flag preserves the early return and hand selection
+in the compiled code. A null state selects the null string overload of
+`SetAuthoredTransitionState`. The pointer table's full extent remains unknown.
 
 `tests/test_soldier_equipment.py` compares original and compiled PowerPC
 paths for mesh references, current-weapon firing, targeting and switching

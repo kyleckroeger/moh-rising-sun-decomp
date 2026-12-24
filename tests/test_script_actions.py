@@ -121,6 +121,42 @@ class ScriptActions(unittest.TestCase):
 
         self.check('fire_projectile_at_path', run)
 
+    def test_explosion_at_attach_point(self):
+        def run(r):
+            soldier(r)
+            r.slot(VT, 288, lambda: PROP)
+            r.wr(PROP + 76, DATA)
+            r.wr(DATA, ITEM)
+            r.wr(ITEM + 48, 2)
+            r.wr(ITEM + 80 + 64, 6)
+            r.wr(ITEM + 160 + 64, 77)
+            r.wr(addr('_7CMatrix.s_ClassInit'), 1)
+            r.slot(VT, 152, lambda: r.tracecall('matrix', r.rr(3)))
+            r.at('__as__7CMatrixRC7CMatrix', lambda: r.rr(3))
+
+            def multiply():
+                r.tracecall('attachment', r.rr(4))
+                r.wf(r.rr(3) + 48, 3, 5, 7)
+
+            def explode():
+                r.tracecall('explode', r.rf(r.rr(5)), r.fr(1), r.fr(2), r.fr(3),
+                            r.rr(6), r.rr(7), r.rr(8), r.rr(9))
+
+            r.at('Multiply__7CMatrixRC7CMatrixT1', multiply)
+            r.at('__10CExplosionR6CSceneRC8CVector3fff17EScriptBulletTypeP10ISceneNodebT8', explode)
+            r.at('_._10CExplosion', lambda: r.tracecall('destroy'))
+            stack, slots = r.script([0xffffffff, bits(2), bits(4), bits(8), attachment, OWNER])
+            r.call('BIFunc_CreateExplosionAtAttachPoint__FPPiPv', stack, NODE)
+            self.assertEqual(r.rd(stack), slots)
+            self.assertEqual(r.trace, [('matrix', NODE), ('attachment', ITEM + offset),
+                                       ('explode', (3, 5, 7), 2, 4, 8, 21, 0, 1, 1), ('destroy',)])
+            return r.trace
+
+        # A miss passes the address just beyond the array to Multiply.
+        for attachment, offset in [(6, 80), (77, 160), (90, 240)]:
+            with self.subTest(attachment=attachment):
+                self.check('explosion_at_attach_point', run)
+
     def test_impact_visitor(self):
         def run(r):
             soldier(r)

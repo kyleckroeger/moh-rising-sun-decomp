@@ -186,13 +186,12 @@ in single-player.
 node as the previous endpoint and charges each subsequent node's cost against
 its predecessor. Empty and single-node paths cost zero.
 
-Two registered comparisons keep the remaining differences visible.
-
-- `LineEndsAtLinkEdge` differs in floating-point registers for the second endpoint.
-- `GetNextNode` reads the Y then X coordinate of each indexed endpoint.
-  Only loop setup at +0x30 through +0x3c differs. The 304-byte comparison
-  has eight differing bytes and 98.26316% similarity. The original also
-  compares the two-bit link type against 4.
+`GetNextNode` matches all 304 bytes and the four-byte intersection tolerance.
+It checks the two-bit link type against 4, skips the previous node and reads
+each endpoint's Y coordinate before X. Local references to the Y components
+and separate boolean tests reproduce the original loop setup. The
+`LineEndsAtLinkEdge` comparison still differs in floating-point registers
+for the second endpoint.
 
 `tests/test_area_path_walk.py` checks the original and source-built routines
 with isolated PowerPC calls and stubbed dependencies. Cases include supplied
@@ -312,9 +311,17 @@ stub the graphs, check both inputs and compare the returned score and
 the two stored values. A missing weapon returns −1 without changing either
 field.
 
+[`IsObjectInBotFieldOfView`](../src/ai/BotFieldOfView.cpp) matches 1,156
+bytes at `0x8009cb74`, plus 28 read-only bytes and 68 data bytes. After the
+range and facing checks, the bot selects a standing or crouching sample.
+A blocked line advances the index, wrapping from three to zero. If the
+target was visible on the previous check, the bot can try four times, all
+with the offset selected at entry. With the cycle disabled, it tries two
+heights and leaves the index alone. The [vision tests](../tests/test_bot_vision.py)
+compare both the sampled points and the changing index with the original.
+
 | Partial routine | Differing bytes | Outstanding work |
 | --- | ---: | --- |
-| `IsObjectInBotFieldOfView` | 546 | Direction, height and obstruction checks |
 | `UpdateTargetting` | 206 | Timer branches and graph input calculation |
 
 The [three pickup searches](../src/ai/BotFindPickups.cpp) match together

@@ -198,3 +198,13 @@ wraparound behavior. The two methods share the complete format string
 with the setter and both script names with `pkgh_setgroupshowonly`.
 The [screen tests](../../tests/test_frontend_screens.py) select the built
 object for each operation independently.
+
+## Briefing and history overlay follow-up
+
+[`HandlerPauseBriefingOverlay::HandleEvent`](../../src/frontend/handler_briefing_events.cpp)
+now matches all 424 code bytes at `0x80199080` and the 128 bytes of read-only
+data listed above. Keeping the briefing decision in a local boolean makes
+ProDG load the co-op flag inside the briefing path. The handler formats
+12 labels and uses empty text when localization fails. The
+[screen tests](../../tests/test_frontend_screens.py) exercise briefing,
+history and unknown screen names, including co-op and missing strings.

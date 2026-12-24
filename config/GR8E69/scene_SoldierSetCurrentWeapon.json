@@ -1,16 +1,21 @@
 {
-  "id": "compare_scene_SoldierSetCurrentWeapon",
+  "id": "scene_SoldierSetCurrentWeapon",
   "source": "src/scene/SoldierSetCurrentWeapon.cpp",
   "category": "reconstructed_game",
-  "profile_from": "scene_SoldierAnimState.json",
-  "evidence": "docs/SceneObjects.md#soldier-fire-and-equipment",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-ffast-math"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
-  "comparison_functions": [
-    "SetCurrentWeapon__14CSoldierObjectiib"
-  ],
-  "context_units": [
-    "scene_SoldierWeapons"
-  ],
   "sections": [
     {
       "name": ".text",
@@ -26,13 +31,15 @@
       "name": ".rodata.name_lt_hand",
       "address": "0x8029f954",
       "size": 8,
-      "target_name": ".rodata"
+      "target_name": ".rodata",
+      "shared_from": "scene_SoldierWeapons"
     },
     {
       "name": ".rodata.name_rt_hand",
       "address": "0x8029f73c",
       "size": 8,
-      "target_name": ".rodata"
+      "target_name": ".rodata",
+      "shared_from": "scene_SoldierWeapons"
     }
   ],
   "functions": [
