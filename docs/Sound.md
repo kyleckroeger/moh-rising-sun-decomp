@@ -624,10 +624,9 @@ largest float. `GetFilterDef` returns the soldier's lip-sync filter. The destruc
 `cSoundBuss` records are 216 bytes: the free list threads `g_AllBusses` (32 records) through `+0`,
 with eight 24-byte events from `+4`. The clock at `+208` advances on each update, and when it passes
 the current event's time the buss moves on or stops and takes that event's level as its volume. Member
-names in [`SoundBuss.h`](../include/game/SoundBuss.h) are inferred from use. The
-[sound controls batch](research/sound-controls.md) measures `InsertSoundBus`
-and `SetSoundBuss` as partials. [`UpdateBussEntry` and `RetroFit`](research/audio-exact.md)
-now match.
+names in [`SoundBuss.h`](../include/game/SoundBuss.h) are inferred from use. [`SetSoundBuss` and `ActivateBuss`](research/sound-controls.md#buses-and-system-options)
+now compile together and share their literal pool. [`UpdateBussEntry`
+and `RetroFit`](research/audio-exact.md) also match.
 
 `cSoundBussMan` is 76 bytes, bounded by `soundZone` after the schedule in `g_SoundMan`: an active count at `+4`,
 a buss list linked through `next` at `+8`, and the `dwi::list`s of inactive (`+0xc`) and active (`+0x2c`) busses.

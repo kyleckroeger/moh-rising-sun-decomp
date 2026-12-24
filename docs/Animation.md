@@ -427,7 +427,7 @@ packed-field decoder, deleting destructor, length lookup and generic `Eval`
 wrapper. The control fragment also verifies its eight-byte conversion pool at
 `0x802beb98` and complete 184-byte native virtual table at `0x802ec720`.
 The separately emitted inline metadata accessor is natively stripped; it generates
-no extra constant pool and is used in the accepted decoder. The [comparison for `EvalState`](research/eagl-frame-setup.md#animation-and-file-options)
+no extra constant pool and is used in the accepted decoder. The [linked source for `EvalState`](research/eagl-frame-setup.md#animation-and-file-options)
 retains the original backward-search behavior at `0x801edb4c`. The target stores
 the key pointer to a stack slot and loads the pointer bits as a float.
 Isolated PowerPC tests check forward and backward selection, including a case

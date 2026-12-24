@@ -129,6 +129,14 @@ The candidate retains that unusual target behavior. A positive timestamp
 on a small positive pointer bit pattern distinguishes it from comparing
 the key's timestamp.
 
+[`EvalState`](../../src/eagl_anim/RawStateEval.cpp) now matches all 480 bytes
+at `0x801ed9f4`. Both search loops compute the key base from the end
+of the decode table. Even field counts require one additional halfword.
+Reading the byte stride through an inline accessor in both loops recovers
+the register copy at `0x801edb1c`. A cached integer stride led the compiler
+to mask the value again. These helpers are inferred. The pointer-bit
+comparison relies on the target's 32-bit representation and compiler.
+
 The file-options getter at `0x802087e8` refreshes the stack pointer and size
 from the existing small-data symbols. The 20-byte options object extends
 the callback prefix used by `filesys.cpp`. When the signed request exceeds

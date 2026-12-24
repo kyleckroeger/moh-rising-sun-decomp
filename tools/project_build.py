@@ -12,6 +12,7 @@ from formats import Elf32, verify_load_image
 from libgcc_gpr import shared_gpr_entries
 from native_assembly import (assembly_ranges, assembly_section, check_native,
                            check_original, source_ranges)
+from sn_assembly import SN_ALIGNMENT, check_alignment
 from runtime_c import check_runtime_original, runtime_ranges, runtime_section
 from tool_runner import run, sha256
 from setup import ROOT, setup
@@ -505,6 +506,7 @@ def verify_unit(original, linked, unit):
 
 def write_context(original_path, original, blobs, directory):
     """Include each source blob once and omit its entire original interval."""
+    layout = {"original": [], "alignment": []}
     assembly = []
     script = [f"ENTRY(__start)\n__start = {original.entry:#x};\nSECTIONS {{"]
     assertions = []
@@ -519,6 +521,8 @@ def write_context(original_path, original, blobs, directory):
         kind = "nobits" if nobits else "progbits"
 
         def original_fragment(label, address, size):
+            if section["flags"] & 4 and size:
+                layout["original"].append(dict(section=name, address=address, size=size))
             body = f'.space {size}' if nobits else (
                 f'.incbin "{original_path}",{section["offset"] + address - section["address"]},{size}')
             assembly.append(f'.section {label},"{flags}",@{kind}\n{body}')
@@ -530,7 +534,16 @@ def write_context(original_path, original, blobs, directory):
         for index, blob in enumerate(fragments):
             if blob["address"] < cursor or blob["address"] + blob["size"] > section["address"] + section["size"]:
                 raise ValueError("Invalid source context interval")
-            if blob["address"] > cursor:
+            if name == ".text" and blob["unit"] in SN_ALIGNMENT:
+                previous, start, end = SN_ALIGNMENT[blob["unit"]]
+                if (not index or fragments[index - 1]["unit"] != previous or
+                        cursor != start or blob["address"] != end):
+                    raise ValueError("SN alignment boundaries differ")
+                check_alignment(original, start, end)
+                # The source-start assertion below checks the result of ALIGN.
+                script.append("FILL(0x00) . = ALIGN(16);")
+                layout["alignment"].append(dict(section=name, address=start, size=end - start))
+            elif blob["address"] > cursor:
                 label = f'.orig{name}_{index}'
                 original_fragment(label, cursor, blob["address"] - cursor)
             source_name = blob.get("source_section", name)
@@ -553,6 +566,7 @@ def write_context(original_path, original, blobs, directory):
         script.append('}')
     (directory / "context.s").write_text("\n".join(assembly) + "\n")
     (directory / "context.ld").write_text("\n".join(script + ["}"] + assertions) + "\n")
+    return layout
 
 
 def progress(original, units, project):
@@ -673,7 +687,7 @@ def build_project():
                             object_sha256=sha256(work / "compiled.o"),
                             linked_sha256=sha256(work / "compiled.elf")))
         print(f"Verified {unit['id']}: {reports[-1]['code_bytes']} code bytes", flush=True)
-    write_context(original_path, original, blobs, directory)
+    layout = write_context(original_path, original, blobs, directory)
     for stage, args in [
         ("context-assemble", [tools / "powerpc-eabi-as", "context.s", "-o", "context.o"]),
         ("context-link", [tools / "powerpc-eabi-ld", "-T", "context.ld", "-o", "rebuilt.elf", "context.o"]),
@@ -695,7 +709,7 @@ def build_project():
               for p in (ROOT / folder).rglob("*") if p.is_file() and "__pycache__" not in p.parts]
     report = dict(status="identical", target=original_path.name, original_elf_sha256=sha256(original_path),
                   comparison="complete ELF-derived DOL and every allocated ELF byte, entry point and BSS extent",
-                  progress=progress(original, units, project), units=reports,
+                  progress=progress(original, units, project), units=reports, executable_layout=layout,
                   source_data_bytes=sum(b["size"] for b in blobs
                                         if b["section"] not in project["progress"]["executable_sections"]
                                         and b["type"] != 8),

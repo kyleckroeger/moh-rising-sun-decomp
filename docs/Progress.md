@@ -74,6 +74,15 @@ the entry labels nor their aliases as sized functions. The 12 bytes of startup
 constants and two 16-byte vector tails remain visible as separate
 uncredited ranges in the fixed denominator.
 
+The linker aligns the monitor and file server starts to 16 bytes. This
+generates four and eight bytes respectively. Both intervals are excluded
+from code credit. The private reconstruction report records these ranges
+under `executable_layout.alignment` and every original executable fragment
+under `executable_layout.original`. Tests check that the latter cover
+exactly the registered partial functions, including adjacent ones that
+share a fragment. This check covers executable sections only. The build
+still reads original data from other sections.
+
 ## Unsized runtime C helper
 
 The [variable argument helper](research/sn-runtime-layout.md#variable-argument-helper)

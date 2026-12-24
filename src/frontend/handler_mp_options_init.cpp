@@ -11,6 +11,7 @@ void AddName(char *);
 extern int validProNames;
 
 int HandlerMPGameOptions::Init(const char *) {
+    int pad = 0;
     mBalanceOnce = 0;
     if (g_GameFlow.levelIsShell && !g_GameSettings.WasLastGameSinglePlayer()) {
         signed char players = g_GameSettings.profile->unknown_321e5;
@@ -35,8 +36,8 @@ int HandlerMPGameOptions::Init(const char *) {
         MPSetup()->friendlyFire = profile->unknown_c4e4b;
         validProNames = 0;
         int player = 0;
-        for (int i = 0; i < 4; ++i) {
-            int bit = 1 << i;
+        for (pad = 0; pad < 4; ++pad) {
+            int bit = 1 << pad;
             if (mask & bit) {
                 AddName(g_GameSettings.GetProfile(player)->name);
                 ++player;
@@ -45,7 +46,6 @@ int HandlerMPGameOptions::Init(const char *) {
         g_GameSettings.profile->players[0].unknown_2[0] = 0;
         player = 0;
         for (int slot = 0; slot < 8; ++slot) {
-            int pad;
             for (pad = 0; pad < 4; ++pad) {
                 int bit = 1 << pad;
                 if (mask & bit) {

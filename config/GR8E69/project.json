@@ -2165,7 +2165,7 @@
     "meshparticle_state.json",
     "character_skeleton_joints.json",
     "soundbuss_ctor.json",
-    "soundbuss_activate.json",
+    "mix_row.json",
     "soundbuss_clock.json",
     "soundbuss_freelist.json",
     "scene_GameObjectFactory.json",
@@ -4269,7 +4269,8 @@
     "mallocinit.json",
     "cpu_detect.json",
     "fengine_render_object.json",
-    "screen_safe.json"
+    "screen_safe.json",
+    "eagl_anim_raw_state_eval.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

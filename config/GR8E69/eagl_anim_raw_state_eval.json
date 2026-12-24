@@ -1,9 +1,19 @@
 {
-  "id": "compare_eagl_anim_raw_state_eval",
+  "id": "eagl_anim_raw_state_eval",
   "source": "src/eagl_anim/RawStateEval.cpp",
   "category": "reconstructed_game",
-  "profile_from": "eagl_anim_raw_state_find.json",
-  "evidence": "docs/research/eagl-frame-setup.md",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -20,10 +30,6 @@
       "binding": 1
     }
   ],
-  "comparison_functions": [
-    "EvalState__Q28EAGLAnim14FnRawStateChanfPQ28EAGLAnim5State"
-  ],
-  "context_units": [],
   "externals": {
     "Decode__CQ28EAGLAnim14FnRawStateChanPUcT1": "0x801ed898"
   },

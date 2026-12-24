@@ -47,9 +47,12 @@ four list names as context.
 [`HandlerMPGameOptions::Init`](../../src/frontend/handler_mp_options_init.cpp)
 remains partial. Keeping the controller mask in an integer and assigning
 the restart index in separate branches restores the original 1,360-byte
-size. Differing bytes drop from 1,019 to 262 and similarity rises from
-73.83% to 85.07%. Register allocation in the player loop and the team
-comparison after the name copy still differ.
+size. Reusing an initialized controller index for both the name scan
+and the per-slot scan also recovers the initial register used to clear
+`mBalanceOnce`. Each loop still restarts at controller zero. This reduces
+the difference from 262 to 205 bytes and raises similarity from 85.07%
+to 86.00%. Register allocation in the player loop and the team comparison
+after the name copy still differ.
 
 `MPMenuSetup.h` gives scoped views of
 20-byte strides from settings +0x3201c and +0x32140. The split screen writes

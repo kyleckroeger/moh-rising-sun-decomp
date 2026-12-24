@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from audit import load_target
 from dependencies import branch
 from formats import Elf32
+from sn_assembly import check_alignment
 
 
 def auxiliary(name):
@@ -75,6 +76,7 @@ class ExecutableBoundaries(unittest.TestCase):
             copy_entry = labels["DBcallback"]["address"] - 136
             server = labels["snFileserver"]["address"]
             for entry, length in ((copy_entry, (4, 4, 8)[i]), (server, 8)):
+                check_alignment(image, entry - length, entry)
                 self.assertEqual(entry % 16, 0)
                 prev = int.from_bytes(executable(image, entry - length - 4, 4), "big")
                 self.assertEqual(prev, 0x4e800020)

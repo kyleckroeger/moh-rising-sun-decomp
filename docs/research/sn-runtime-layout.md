@@ -31,7 +31,20 @@ four bytes later by `__SN_Libsn_version` with value 58. This identifies a
 library version marker. The original compiler settings and source boundaries
 remain unknown. Aligning the runtime by its end includes the last four bytes
 of an eight-byte run of zeros in the stub. The two games have four leading
-zero bytes each. The alignment question remains open.
+zero bytes each.
+
+In all three executables the next 16-byte boundary after a return
+instruction is the monitor entry. The same pattern occurs at the file
+server, with eight intervening zeros in each image. Neither interval
+contains a label or overlaps a sized symbol. These observations support
+16-byte alignment, though the original link script is unknown.
+
+The DVD reconstruction uses `ALIGN(16)` with zero fill at these two
+boundaries. It checks the neighboring source units, the reference bytes
+and the final addresses. A [link test](../../tests/test_reconstruction.py)
+changes both intervals in a private copy used for original fragments.
+The result still reproduces the entire original text section. Neither
+alignment interval contributes instruction bytes.
 
 ## What moves
 
