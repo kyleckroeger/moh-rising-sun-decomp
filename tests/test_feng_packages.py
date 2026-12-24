@@ -149,8 +149,10 @@ def unload(r, case):
 
 
 def render_object(r, case):
-    visible, depth = case
-    r.wr(OBJ + 0x124, 2)
+    visible, depth, count = case
+    r.wr(OBJ + 0x124, count)
+    entry = OBJ + 0x128 + 8 * count
+    r.wr(entry, 0x12345678, 0x87654321)
     r.wr(DATA + 0x2c, EXTRA)
     r.wr(EXTRA + 12, visible)
     r.wf(EXTRA + 16, 1, 2, 3, 4, 5, 6)
@@ -160,6 +162,10 @@ def render_object(r, case):
         r.wf(r.rr(3), 1, 2, depth)
     r.at("FEMultMatrix__FP9FEVector3PC9FEMatrix4PC9FEVector3", transform)
     r.call("RenderObject__7FEngineP8FEObjectR9FEMatrix4Us", OBJ, DATA, OUT, 7)
+    queued = visible and not depth <= 0.0
+    assert r.rd(OBJ + 0x124) == count + int(queued)
+    expected = struct.pack(">If", DATA, depth) if queued else struct.pack(">II", 0x12345678, 0x87654321)
+    assert bytes(r.u.mem_read(entry, 8)) == expected
     return bytes(r.u.mem_read(DATA, 0x58)), bytes(r.u.mem_read(OBJ + 0x124, 32)), r.trace
 
 
@@ -553,7 +559,8 @@ class FEngPackages(unittest.TestCase):
         self.cases("fengine_unload_library", itertools.product([0, 1], [0, 1], [False, True]), unload)
 
     def test_render_object(self):
-        self.cases("fengine_render_object", itertools.product([0, 1], [-1, 0, 1, float("nan")]), render_object)
+        depths = [-1, -0.0, 0.0, 1, 1.25, float("inf"), float("nan")]
+        self.cases("fengine_render_object", itertools.product([0, 1], depths, [0, 2, 1023]), render_object)
 
     def test_track_update(self):
         self.cases("fepackage_tracks", itertools.product([0, 1], [0, 1], [0, 4], [0, 0x80], [0, 0x1800000], [0, 3]), track_update)

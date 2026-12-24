@@ -1043,11 +1043,14 @@ both original diagnostic tests. The retrace callback tests the private
 draw completion flag and its own frame count. The wait path restarts the
 frame on a swap and clamps the elapsed count to at least one.
 
-Three comparisons remain in this record.
+The safe area, viewport setup and fog initialization now match.
 
 - The safe-area calculation rounds each edge toward zero. Its X inset
   literal at 0x8029956c precedes the double-aligned pool at 0x80299570.
-  The X multiplication exchanges two input registers.
+  [`CScreen::SetupSafeArea`](../src/game/screen_safe.cpp) matches 412 bytes
+  of code and 28 bytes of constants. Modeling both axes and their insets
+  with a local single-float dimension type reproduces the original operand
+  order. This type is inferred and leaves the screen layout unchanged.
 - The EAGL constructor matches with a real [camera member](Camera.md#embedded-camera-initialization)
   and two viewports. The inferred viewport constructor stores its width and height
   arguments as the right and bottom edges.

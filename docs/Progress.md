@@ -54,12 +54,14 @@ external table contributes no code credit.
 ## SN runtime assembly
 
 The [eight SN sections](research/sn-runtime-layout.md#native-entry-and-exi-transfers)
-contribute 12,596 instruction bytes to restored library code. Each is an
+contribute 12,668 instruction bytes to restored library code. Each is an
 explicitly reviewed region with no sized function records. The
 [manifest checks](../tools/sn_assembly.py) pin every label, local binding,
 dependency and relocation. A local address from `FSasync.c` anchors
 references to unnamed storage. The anchor identifies the address only.
-It conveys no ownership of that file's code or data.
+It conveys no ownership of that file's code or data. The
+[SN EABI section](research/sn-runtime-layout.md#unsigned-conversion-and-eabi-branches)
+also owns a separate, uncredited eight-byte floating-point constant.
 
 [Native tests](../tests/test_sn_assembly.py) relink the same objects at the
 addresses of both companion executables. They also check that changes to

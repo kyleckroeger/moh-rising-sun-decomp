@@ -1,5 +1,6 @@
 """Original/native GR8E69 checks for startup, library transfers and movie decoding."""
 
+import math
 import random
 import struct
 import unittest
@@ -32,6 +33,23 @@ class RuntimeCompletion(unittest.TestCase):
         for image in (None, native):
             with self.subTest(unit=unit, native=image is not None):
                 yield Run(image)
+
+    def test_cvt_fp2unsigned(self):
+        # Stay within the C cast's defined domain. Exercise both conversion
+        # paths, their immediate neighbors at 2**31, and fractional inputs.
+        values = [-0.75, -0.0, 0.0, 0.75, 1.0, 3.875, 65535.5]
+        for boundary in (2**31, 2**32):
+            values.extend([boundary - 1.0, math.nextafter(float(boundary), 0.0)])
+        values.extend([float(2**31), math.nextafter(float(2**31), math.inf), 2**31 + 1.5])
+        rng = random.Random(0x1AFE54)
+        values.extend(rng.random() * 2**32 for _ in range(64))
+
+        for r in self.runs("sn_eabi"):
+            for value in values:
+                with self.subTest(value=value):
+                    r.fw(1, value)
+                    self.assertEqual(r.call("__cvt_fp2unsigned"), int(value))
+                    self.assertEqual(r.rr(1), 0x10FF0000)
 
     def test_global_constructor_list(self):
         for r in self.runs("libgcc_main"):

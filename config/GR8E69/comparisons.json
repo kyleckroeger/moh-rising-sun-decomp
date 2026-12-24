@@ -3,7 +3,6 @@
   "units": [
     "comparisons/capsule_visibility.json",
     "comparisons/felocale_readstring.json",
-    "comparisons/fengine_render_object.json",
     "comparisons/ipad_restore.json",
     "comparisons/mix_row.json",
     "comparisons/eagl_draw_primitive.json",
@@ -19,7 +18,6 @@
     "comparisons/hud_draw_hit.json",
     "comparisons/camera_point_visible.json",
     "comparisons/meshparticle_clear.json",
-    "comparisons/screen_safe.json",
     "comparisons/handler_mp_options_init.json",
     "comparisons/pum_display_subtitle.json",
     "comparisons/ai_BotInitJumps.json",
