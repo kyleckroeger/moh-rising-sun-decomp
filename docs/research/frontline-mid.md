@@ -50,8 +50,9 @@ symbol table.
 
 ## Comparison-only functions
 
-The percentages are native objdiff similarity measurements for the indicated
-functions. They do not add linked source coverage.
+These native objdiff measurements describe the original comparison batch
+with the popup follow-up below. See the [current snapshot](../../progress/GR8E69.snapshot.json)
+for later promotions. Similarity alone earns no linked source coverage.
 
 
 | Routine | Entry | Target bytes | Similarity | GR8E69 observations |
@@ -61,10 +62,24 @@ functions. They do not add linked source coverage.
 | `CStaticObject::AnimUpdate` | 800a63d8 | 452 | 98.94% | Advances the frame at `+0x24c`, wraps unbounded playback and sends the completion event once. The compiler keeps the frame interval in a different register. |
 | `CSoldierObject::UpdateAnimation` | 800bc948 | 444 | 79.83% | Promotes a pending expression, clamps two weights and advances blink and jaw state. Native code omits two comparisons with unused results after resetting the blink timer and schedules the blend loop differently. |
 | `CAnimObject::Yaw` | 800a50d8 | 356 | 95.44% | Turns around Z while preserving translation. Heading wraps to ±π. The axis construction stores are reordered. |
-| `PopUpMessage constructor` | 80178294 | 348 | 69.72% | Co-op takes priority over multiplayer for display time. The 3.5-second literal at `0x802acf7c` precedes the aligned scaling constants. Conversion and store order differ. |
-| `PopUpMessage::Reset` | 80178418 | 344 | 73.24% | The compiler stores −1 to the message ID before the viewport ID in both routines. Reset clears 48 text bytes. Both popup routines scale X from 320 and use 3 and 89 as the unscaled vertical bounds. Scalar conversion and field stores are scheduled differently. |
+| `PopUpMessage constructor` | 80178294 | 348 | 86.15% | Co-op takes priority over multiplayer for display time. The 3.5-second literal at `0x802acf7c` precedes the aligned scaling constants. Conversion and store order differ. |
+| `PopUpMessage::Reset` | 80178418 | 344 | 87.78% | The compiler stores −1 to the message ID before the viewport ID in both routines. Reset clears 48 text bytes. Both popup routines scale X from 320 and use 3 and 89 as the unscaled vertical bounds. Scalar conversion and field stores are scheduled differently. |
 | `CPlayerObject::Yaw` | 800b3b8c | 276 | 94.12% | Uses the same negative Z rotation as the animated object but accumulates yaw without wrapping. The axis construction stores are reordered. |
 | `CPropertyAnimLight constructor` | 80130c54 | 196 | 72.10% | Builds the position from three floats at record offset `+0x10`. The signed halfword at `+0x2e` scales by 1/16 for the radius. Position loads and stores differ. |
+
+### Popup scaling follow-up
+
+The constructor and `Reset` share a [vertical scaling helper](../../include/game/PopupScale.h).
+It multiplies the screen scale by a double passed by reference. The
+bottom value of 89 has separate eight-byte copies at `0x802acfa0` and
+`0x802acfc8`. The manifests verify both against the original constant
+pools. Assigning the scaled Y coordinate before copying it to `top`
+reduces the differences to 112 bytes in the constructor and 121 in
+`Reset`. Both remain comparison-only.
+
+[Isolated PowerPC tests](../../tests/test_frontline_mid.py) compare the
+entire 80-byte message at four screen scales and all four combinations of
+co-op and multiplayer flags. They also check the two ID writes in order.
 
 ## Leads for follow-up
 

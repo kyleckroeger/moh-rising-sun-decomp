@@ -97,6 +97,12 @@ static inline void StartCard() {
     g_hMemoryCard = card;
 }
 
+// Inferred local grouping of the shell mission and its intro.
+struct TitleSetup {
+    EPlayIntroMovie movie;
+    unsigned int mission;
+};
+
 int main() {
     MohLoaderGc *loader = (MohLoaderGc *)MohLoader::Instance();
     loader->ClearReturningFlag();
@@ -130,6 +136,9 @@ int main() {
             g_StaticScreen.DrawLoadingProgress(progress, "Before MemCard::OnStartup()");
         }
     }
+    TitleSetup title;
+    title.movie = LegalMovie;
+    title.mission = 1;
     CMemoryCardPopup::InitClass();
     g_hMemoryCard.card->OnStartup();
     if (loader->gameDataValid != true)
@@ -139,8 +148,8 @@ int main() {
         OnePassScanTask scan;
         g_pScreen->SetClear(false);
         if (!loader->unknown58) {
-            g_GameSettings.SetCurrentMissionAndLevel(1, 16);
-            g_StaticScreen.intro = LegalMovie;
+            g_GameSettings.SetCurrentMissionAndLevel(title.mission, 16);
+            g_StaticScreen.intro = title.movie;
         } else {
             StartLoading();
             g_StaticScreen.DrawScreens();

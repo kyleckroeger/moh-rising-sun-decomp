@@ -186,8 +186,21 @@ its address. The scoped handle shares the ownership rules used by
 `RestartGame`. Its allocation constructor models that observed ABI. The
 128-byte read of `opening.bnr` precedes shutdown.
 
-Register assignment, address reuse and instruction scheduling in `main` remain
-open, so it does not replace the corresponding code in the verified image.
+The [entry point](../src/game/moh_main.cpp) groups the shell mission and
+intro movie in a local `TitleSetup` before starting the memory card. This
+inferred grouping keeps the value 1 live across the startup calls. It does
+not establish a historical type. The compiled function has the original
+size of 2,264 bytes. The number of differing bytes drops from 202 to 72
+and similarity rises from 98.28622% to 98.630745%. The register holding
+the intro choice and later instruction scheduling still differ.
+
+The [PowerPC fixture](../tests/test_moh_boot.py) runs six cases up to the
+first `CurrentLevelIsShell` call. It checks the cold-start mission and movie,
+the alternate path through the loader word at +0x58, and valid game data
+with both loading-screen branches. A validity word of 2 takes the same path
+as zero. The rest of the game loop is outside this check. The verified
+image retains the original `main`.
+
 `mainloop_azimuth` shares the listener rotation with `GetAzimuthAndDistance`.
 Both now match. The current measurements are in the progress snapshot.
 

@@ -22,10 +22,14 @@ static inline int Moving(const CStaticObject *object) {
 void UpdateProximityTriggerStatus() {
     if (g_PopUpMsgTimer > 0)
         --g_PopUpMsgTimer;
-    for (int i = 0; i < g_scene.playerCount; ++i) {
-        CPlayerObject *player = g_scene.GetPlayer(i);
+    int i = 0;
+    while (i < g_scene.playerCount) {
+        const int &slot = i;
+        CPlayerObject *player = g_scene.GetPlayer(slot);
+        const int next = slot + 1;
         if (player && player->flags.triggerChecks)
             UpdateProximityTriggerState((BSGO_Basic *)((char *)player + 0x10e0), false, false, false);
+        i = next;
     }
     for (BSGO_Basic *p = (BSGO_Basic *)g_pGermanList; p; p = p->next)
         UpdateProximityTriggerState(p, true, false, false);

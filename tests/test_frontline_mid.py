@@ -111,8 +111,8 @@ class FrontlineMid(unittest.TestCase):
             r.u.mem_write(obj, b"\xca" * 80)
             r.wr(address("g_bCoopMultiplayer"), coop)
             r.wr(address("g_bInMultiplayerMode"), mp)
-            r.wf(address("_7CScreen.m_sWidthScale"), 1.25)
-            r.wf(address("_7CScreen.m_sHeightScale"), 1.5)
+            r.wf(address("_7CScreen.m_sWidthScale"), width)
+            r.wf(address("_7CScreen.m_sHeightScale"), height)
             r.at("memset", lambda: r.u.mem_write(r.rr(3), bytes([r.rr(4)]) * r.rr(5)))
             # Both IDs finish at -1. Record the two halfword writes to distinguish their order.
             writes = []
@@ -133,11 +133,14 @@ class FrontlineMid(unittest.TestCase):
                 (1, 0, 3.5),
                 (1, 1, 3.5),
             ):
-                with self.subTest(name=name, coop=coop, multiplayer=mp):
-                    data = self.compare(name, execute)
-                    self.assertEqual(struct.unpack_from(">HH", data, 2), (400, 4))
-                    self.assertEqual(struct.unpack_from(">f", data, 8)[0], duration)
-                    self.assertEqual(data[26:78], b"\xff" * 4 + bytes(48))
+                for width, height in ((1.25, 1.5), (1.0, 1.0), (0.5, 0.75), (1.75, 0.0)):
+                    with self.subTest(name=name, coop=coop, multiplayer=mp, width=width, height=height):
+                        data = self.compare(name, execute)
+                        y = int(3 * height)
+                        self.assertEqual(struct.unpack_from(">HH", data, 2), (int(320 * width), y))
+                        self.assertEqual(struct.unpack_from(">HH", data, 18), (y, int(89 * height)))
+                        self.assertEqual(struct.unpack_from(">f", data, 8)[0], duration)
+                        self.assertEqual(data[26:78], b"\xff" * 4 + bytes(48))
 
     def test_quaternion_trace_and_largest_diagonal(self):
         obj, mat = 0x10030000, 0x10040000

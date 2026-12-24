@@ -2,7 +2,7 @@
 // See docs/research/frontline-mid.md for GR8E69 evidence.
 #if defined(DECOMP_COMPARE)
 #include "PopUpMessage.h"
-#include "Screen.h"
+#include "PopupScale.h"
 #include <string.h>
 
 extern int g_bCoopMultiplayer;
@@ -17,9 +17,9 @@ void PopUpMessage::Reset() {
         onScreenTime = 5.0f;
     screenLocX = (unsigned short)(320.0f * CScreen::m_sWidthScale);
     int margin = 2;
-    top = (unsigned short)((margin + 1.0) * CScreen::m_sHeightScale);
-    screenLocY = top;
-    bottom = (unsigned short)(89.0 * CScreen::m_sHeightScale);
+    screenLocY = ScalePopupY(margin + 1.0);
+    top = screenLocY;
+    bottom = ScalePopupY(popupBottom);
     field16 = 4;
     r = g = b = 35;
     a = 70;

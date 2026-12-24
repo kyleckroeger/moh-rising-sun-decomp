@@ -4279,7 +4279,9 @@
     "scene_SoldierBeginUpdate.json",
     "ea_subtitle_wrap.json",
     "capsule_visibility.json",
-    "camera_point_visible.json"
+    "camera_point_visible.json",
+    "scene_AnimFactoryCollision.json",
+    "meshparticle_clear.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",
