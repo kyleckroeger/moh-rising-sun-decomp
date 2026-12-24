@@ -4237,7 +4237,11 @@
     "FnDeltaQFast.json",
     "FnDeltaQ.json",
     "quaternion_product.json",
-    "loading_DynamicLoaderInitialize.json"
+    "loading_DynamicLoaderInitialize.json",
+    "eagl_rendercontext_debug_token.json",
+    "scene_WorldObjectUpdate.json",
+    "scene_WorldObjectAcquire.json",
+    "eagl_model_textures.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

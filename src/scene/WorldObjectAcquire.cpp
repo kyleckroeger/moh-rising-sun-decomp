@@ -1,11 +1,14 @@
-// AI-assisted partial reconstruction from GR8E69. See docs/SceneObjects.md.
-#if defined(DECOMP_COMPARE)
+// AI-assisted reconstruction from GR8E69. See docs/SceneObjects.md.
 #include "WorldRequest.h"
 #include "GameSettings.h"
 
 struct BSObject;
 class TriggerObject;
 int BSSendMessage(unsigned short, BSObject *, TriggerObject *, BSObject *, void *);
+
+static inline void SendCompartmentEvent(const unsigned short &event, int index) {
+    BSSendMessage(event, 0, 0, 0, (void *)index);
+}
 
 void CWorldObject::Acquire(const SAcquireSet &set, bool reset, bool notify) {
     if (!sharedLoaded) {
@@ -45,7 +48,7 @@ void CWorldObject::Acquire(const SAcquireSet &set, bool reset, bool notify) {
             missing = compartment->index != set.compartments[j];
         compartment->releasePending = missing;
         if (compartment->releasePending != 0)
-            BSSendMessage(51, 0, 0, 0, (void *)index);
+            SendCompartmentEvent(51, index);
     }
     for (int i = 0; i < 4; i++) {
         int index = set.compartments[i];
@@ -61,7 +64,6 @@ void CWorldObject::Acquire(const SAcquireSet &set, bool reset, bool notify) {
                 StartLoadingCompartment(index);
         }
         if (!pending || notify)
-            BSSendMessage(50, 0, 0, 0, (void *)index);
+            SendCompartmentEvent(50, index);
     }
 }
-#endif

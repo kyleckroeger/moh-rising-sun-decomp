@@ -382,20 +382,30 @@ at `0x803075b0` and the streaming block to the world's separate pool when
 present. `ReleaseAll` removes the local collision volumes for selectors
 0 and 5 before destroying the remaining compartments and returning storage.
 
-Four comparisons remain outside the verified image.
-
-| Method | Code bytes | Objdiff | Differing bytes | Remaining differences |
-| --- | ---: | ---: | ---: | --- |
-| `Acquire` | 752 | 99.893616% | 5 | Registers for the compartment list and sentinel |
-| `BeginUpdate` | 284 | 99.718310% | 6 | Registers for the low and high extent vectors |
-| `StartLoadingCompartment` | 460 | 75.626080% | 319 | Stack layout and copying the request into a pooled node |
-| `ServiceDataStreamer` | 2,484 | 99.64251% | 12 | Scheduling and the base used to address the embedded RTC |
+[Acquire](../src/scene/WorldObjectAcquire.cpp) at `0x800c49b0` and
+[BeginUpdate](../src/scene/WorldObjectUpdate.cpp) at `0x800c6850` now
+match and link. Their 752 and 284 code bytes exclude the four bytes of
+read-only data verified with each function.
 
 `Acquire` checks four IDs, skips cancelled requests and spares the
 compartment currently being loaded. It sends message 51 for a compartment
 marked for release. An already pending load suppresses message 50 unless
 the second flag is set. `BeginUpdate` updates the shared compartment and
 the active list, then writes the low and high X and Y sort keys.
+
+ProDG assigned the two list addresses in `Acquire` and the two extent
+addresses in `BeginUpdate` to opposite registers in earlier builds. The
+compiler dumps showed equal use counts and lifetimes within each pair.
+Inlining the compartment event and update helpers changed the order
+in which the optimizer considered those addresses. The helper names
+and reference parameters are reconstruction choices.
+
+Two comparisons remain outside the verified image.
+
+| Method | Code bytes | Objdiff | Differing bytes | Remaining differences |
+| --- | ---: | ---: | ---: | --- |
+| `StartLoadingCompartment` | 460 | 94.58261% | 42 | Scheduling of request initialization and pooled list insertion |
+| `ServiceDataStreamer` | 2,484 | 99.64251% | 12 | Scheduling and the base used to address the embedded RTC |
 
 `tests/test_world_streaming.py` runs original and compiled PowerPC paths
 with deterministic callbacks. It covers read continuation, cancellation

@@ -70,6 +70,8 @@ was outside this candidate set.
 The other 12 candidates below retained their existing source after compiler trials.
 The [game follow-up](game-partials.md) later matched `CommitUpdate`,
 `FindAllMGPointsInBPDFile` and `GetPeekLocation`.
+The [world streaming follow-up](../SceneObjects.md#world-streaming-requests)
+matched `CWorldObject::BeginUpdate`.
 
 | Candidates | Remaining evidence |
 | --- | --- |

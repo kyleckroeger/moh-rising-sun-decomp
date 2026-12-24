@@ -1,7 +1,21 @@
 {
-  "id": "compare_eagl_model_textures",
+  "id": "eagl_model_textures",
   "source": "src/eagl/eagl_model_textures.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -32,11 +46,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "model.cpp",
-  "original_file_index": 2604,
-  "comparison_functions": [
-    "SetTextures__Q24EAGL5ModelPCc"
-  ],
-  "context_units": [],
-  "evidence": "docs/research/level-setup.md",
-  "profile_from": "eagl_tar_swap_shape.json"
+  "original_file_index": 2604
 }

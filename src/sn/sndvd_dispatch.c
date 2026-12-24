@@ -1,5 +1,7 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/sn-io.md.
 #if defined(DECOMP_COMPARE)
+#include "SNDebugBreak.h"
+
 typedef unsigned int u32;
 typedef unsigned char u8;
 
@@ -74,7 +76,7 @@ static void DSIHandler(u8 exception, struct OSContext *context, u32 status, u32 
             break;
         default:
             OSReport("Unknown DVD cmd (%08X)\n", regs[2]);
-            /* GR8E69 has an SN debugger word here, omitted in this comparison. */
+            SNDebugBreak();
             g_nDvdError = 0x52000;
             ForceDvdDeIrq();
             break;
