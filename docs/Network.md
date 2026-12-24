@@ -22,6 +22,12 @@ described below; individual upstream hashes and paths are recorded in
 The two Cuyler36 reference repositories supply no repository-wide license; no broader grant
 is asserted. See [NETWORK_NOTICE](../src/dolphin/NETWORK_NOTICE).
 
+The [standalone PPPoE initializer](../src/data/pppoe.s) reproduces
+the 1,576 bytes of the local `Conf` in `IPPPPoE.c`. The session and
+last session start at `0xffff` and the other bytes are zero. Member
+names follow the pinned Cuyler36 reference above. The original symbol
+remains local. This object contributes only to initialized data.
+
 ## Retained coverage
 
 | Unit | Text start | Retained functions | Code bytes | Other generated storage |

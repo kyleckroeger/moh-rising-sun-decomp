@@ -22,7 +22,13 @@ Position accesses confirm floats at format offsets `0x30`, `0x34` and `0x38`, wi
 
 The matching `GetStringCRC` operates on unsigned string bytes, stops before the terminating zero, and performs no case conversion or other normalization. Null and empty inputs return zero. Nonempty inputs start at `0xffffffff`, update as `table[(byte ^ crc) & 255] ^ (crc >> 8)`, and complement the final result.
 
-The original private `crcTable` is a 256-word read-only object at `0x802b7fc0`, scoped to `crc.cpp`. All 256 original values were independently compared with a table generated from reflected polynomial `0xedb88320`; they agree. The implementation keeps that table external and receives no data credit. This establishes the exact GameCube hash convention, but a matching CRC alone still does not uniquely establish a setting’s spelling or semantics.
+The private `crcTable` at `0x802b7fc0` belongs to the original `crc.cpp`
+file record. A [data-only object](../src/data/script.s) now generates
+all 256 read-only words from the reflected polynomial `0xedb88320`.
+The public label in that object lets the verifier locate the table.
+The original symbol remains local. The [script registrations](Script.md#scheduled-checks-and-gameplay-messages)
+use the same polynomial after upper-casing each callback name.
+A matching CRC alone cannot establish a setting’s spelling or semantics.
 
 ## String-table and database extension
 

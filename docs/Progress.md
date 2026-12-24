@@ -103,14 +103,11 @@ overwrites both executable sections of a temporary input for original
 fragments. It requires the generated sections to match the untouched
 reference byte for byte.
 
-Other sections still depend on original data. At this milestone the
-linker imports 228,673 initialized bytes from the original ELF. Most
-come from `.data` (140,175 bytes) and `.rodata` (87,642 bytes).
-The rest come from the constructor and destructor tables and the two
-small data sections. These imports can be inspected in
-`build/reconstruction/context.s` by looking for `.incbin` directives
-that name `MOH3RDVD.ELF`. Zero-filled storage and disc assets are
-outside this count.
+The linker also builds [initialized data](InitializedData.md) outside
+the executable sections. The snapshot records the verified object and
+linked hashes under `initialized_data` and counts their bytes alongside
+initializers from the code units under `data_bytes`. The progress command
+prints these totals separately. Data never increases the executable scores.
 
 ## Unsized runtime C helper
 

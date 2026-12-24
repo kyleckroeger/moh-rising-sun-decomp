@@ -27,6 +27,13 @@ describe the observed reads and writes.
 
 `CGcDevice::Reset` clears 28 bytes beginning at `+2`, copies 181 event records
 from the 2,172-byte `masterEventTable` symbol and clears the final 16 bytes.
+The [controller defaults](../../src/data/script.s) reproduce that table
+at `0x802c26b0` using the 12-byte `CInputEvent` layout in `Shell.h`.
+Only the flags and dead-zone bytes can start nonzero. The companion
+`MOH3RDC.ELF` has a different flags byte in event 12 (zero-based),
+`0x22` instead of the DVD target's `0x02`. The build preserves the DVD
+defaults.
+
 The stick helpers at `0x800d58d8` and `0x800d5988` read signed axes at offsets
 2–3 and 4–5. The shared status view also exposes the triggers and the device error byte.
 

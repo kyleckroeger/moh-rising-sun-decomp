@@ -533,6 +533,16 @@
       "src/camera/world_to_camera.cpp": "9c8631b1a6b92af8fece7a1b109bb61c516f6bc69bd7eccee0c678bbf1b8c1c3",
       "src/camera/world_to_clip.cpp": "291ee3d9b216585f1d3a9a710fa8a283765d8f07a257d59bc0317e4ba92137e3",
       "src/crc.cpp": "6736f2715ded88eedcb87aa7eece4de1874d9c52fe091cebaeffa6d9ba67d6ac",
+      "src/data/constants.s": "0940bd4f49804f5d7ced3dec17355b1b6cdbde8c8cc62ce0db0a90cfee731e46",
+      "src/data/eagl.s": "2b16441a2d9f13392bbb5837a1a0b6db4a06e39c207b288f8c2ac4acd9021aa5",
+      "src/data/gameplay.s": "7b08d407470667b69c3f0b2215a2a6b799239ed64ca88109e11adc64d093c73f",
+      "src/data/hud.s": "766d8200e01b5351d668505732644b7e8d6d838ce4803e0971ad619628c01d0b",
+      "src/data/lists.s": "999aa1dddcb31b76b40e41276bfdaad0f188208f573331a233912b87bc158606",
+      "src/data/literals.s": "d1168fb263b1f88ed11e04d0588a2c6f5edec7f0282400dd7f6d68917203edb5",
+      "src/data/mad.s": "c3008138ae1ad8c6cfb66b2788f71c7ac49915d2cf4cc8bee8ddfe78a0ab9e17",
+      "src/data/pppoe.s": "13bed9733f24f10e9e5578a36466cbea9cd6c4b258147276436203c153af7ec9",
+      "src/data/script.s": "7ab4b10a487b15136d4d6e8c7b9d8056ed4fedee6a354038be78889f93284f5f",
+      "src/data/vtables.s": "4e12227268ad165d8e3cbbaa812078065d8bc2d80837beb7dc3299264fc92bd3",
       "src/dolphin/FRONTLINE_NOTICE": "41209bf96bc8d82a06f0c94b1cf1d23f691878bd7fda879060dd14834f8e95a9",
       "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
       "src/dolphin/LICENSE.bfbb": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
@@ -7098,6 +7108,7 @@
       "config/GR8E69/hud_update.json": "d27f4b4f31b44a3c72cf613683ed58b7068d4ba1c4f83a6f50716109acbae289",
       "config/GR8E69/idebug_msg.json": "16c0dcce743bd3b126556004c13231aa6e0843c77c928bdc22771526826b83ed",
       "config/GR8E69/impact_dtor.json": "71d65f0b44b5d5035f81a8582116a03ffef5a17517ee872fba8aff2fcc0b4409",
+      "config/GR8E69/initialized_data.json": "657e13320029dab53be05a1a049d16208c55e0b7da9c6832cd6aea547222c161",
       "config/GR8E69/input_any_device.json": "d846dbcba65f4d6bf6f953a8740bdb25dcffefb944d7d84607a28588928be392",
       "config/GR8E69/input_check_controllers.json": "42f16806beb028802990a878f626eda4600ba59f9d55a5b077c933db9761d7f3",
       "config/GR8E69/input_init.json": "b6f5dc06d034cbacefd3e7578633720cbbe556f37fd31b197115ed2905dab52e",
@@ -9520,11 +9531,12 @@
       "tools/dependencies.py": "10bada4de0857c08b15263b496e49db7a27d3045dc79f2b9f845fbf1a28d7b07",
       "tools/formats.py": "3124d742d0518c913dfc575602bba63befbd9e0e78220e5a85059cda277f8f81",
       "tools/import_disc.py": "c4adacc1b86bf05f5fed84a3101c04a6815c5cba449883a9b555114b140b541c",
+      "tools/initialized_data.py": "85eaf4f70432eed16eb21f5c89ac7d695bf407bb874477b026470e7b9078e6d4",
       "tools/libgcc_gpr.py": "7357a071b239c7af73deabb8b87e4e8218d2911c7d9e3a27560acc8cc5be7153",
       "tools/matching_lab.py": "ecd73eaf7fdd90b572a24147f189fe151a1edcfa05a14b90fb14449c2f495240",
       "tools/native_assembly.py": "6054b67ef1bcf0b62582da7d916b620b508770450fd136c1f5f30effc2198eb5",
-      "tools/progress_report.py": "6e929da8cf6b874c6397ee9cdd26da0b3615d5f912753fba714b5758e8752b9c",
-      "tools/project_build.py": "c3233dd3837535da596433f5ca65465b454f62805f7513e2aeb55227be0e8921",
+      "tools/progress_report.py": "95848b5c1ededea39bbf9489a5272251a5d31824bd1a502d9ecbcd8597f4fb80",
+      "tools/project_build.py": "76fef701770a95270e89717dac31cbdf8946651772eecae960b60ece7ba2d9b0",
       "tools/reconstruct.py": "ae713fceeb3eef9f113af483ad5e3d5d6f1123fc424d0595099247e3e07a4cf2",
       "tools/runtime_c.py": "82e3c9c4824f0dfb1b879e375a84d0cf4bf8ad4848a4a72a45c0ba3c984812fc",
       "tools/sdk_build.py": "597009dcfdbc349aca812666bbb6af657cd3b82a965dd465057cd47d35efb3d9",
@@ -11461,6 +11473,7 @@
     "config/GR8E69/hud_update.json": "d27f4b4f31b44a3c72cf613683ed58b7068d4ba1c4f83a6f50716109acbae289",
     "config/GR8E69/idebug_msg.json": "16c0dcce743bd3b126556004c13231aa6e0843c77c928bdc22771526826b83ed",
     "config/GR8E69/impact_dtor.json": "71d65f0b44b5d5035f81a8582116a03ffef5a17517ee872fba8aff2fcc0b4409",
+    "config/GR8E69/initialized_data.json": "657e13320029dab53be05a1a049d16208c55e0b7da9c6832cd6aea547222c161",
     "config/GR8E69/input_any_device.json": "d846dbcba65f4d6bf6f953a8740bdb25dcffefb944d7d84607a28588928be392",
     "config/GR8E69/input_check_controllers.json": "42f16806beb028802990a878f626eda4600ba59f9d55a5b077c933db9761d7f3",
     "config/GR8E69/input_init.json": "b6f5dc06d034cbacefd3e7578633720cbbe556f37fd31b197115ed2905dab52e",
@@ -15229,6 +15242,16 @@
     "src/camera/world_to_camera.cpp": "9c8631b1a6b92af8fece7a1b109bb61c516f6bc69bd7eccee0c678bbf1b8c1c3",
     "src/camera/world_to_clip.cpp": "291ee3d9b216585f1d3a9a710fa8a283765d8f07a257d59bc0317e4ba92137e3",
     "src/crc.cpp": "6736f2715ded88eedcb87aa7eece4de1874d9c52fe091cebaeffa6d9ba67d6ac",
+    "src/data/constants.s": "0940bd4f49804f5d7ced3dec17355b1b6cdbde8c8cc62ce0db0a90cfee731e46",
+    "src/data/eagl.s": "2b16441a2d9f13392bbb5837a1a0b6db4a06e39c207b288f8c2ac4acd9021aa5",
+    "src/data/gameplay.s": "7b08d407470667b69c3f0b2215a2a6b799239ed64ca88109e11adc64d093c73f",
+    "src/data/hud.s": "766d8200e01b5351d668505732644b7e8d6d838ce4803e0971ad619628c01d0b",
+    "src/data/lists.s": "999aa1dddcb31b76b40e41276bfdaad0f188208f573331a233912b87bc158606",
+    "src/data/literals.s": "d1168fb263b1f88ed11e04d0588a2c6f5edec7f0282400dd7f6d68917203edb5",
+    "src/data/mad.s": "c3008138ae1ad8c6cfb66b2788f71c7ac49915d2cf4cc8bee8ddfe78a0ab9e17",
+    "src/data/pppoe.s": "13bed9733f24f10e9e5578a36466cbea9cd6c4b258147276436203c153af7ec9",
+    "src/data/script.s": "7ab4b10a487b15136d4d6e8c7b9d8056ed4fedee6a354038be78889f93284f5f",
+    "src/data/vtables.s": "4e12227268ad165d8e3cbbaa812078065d8bc2d80837beb7dc3299264fc92bd3",
     "src/dolphin/FRONTLINE_NOTICE": "41209bf96bc8d82a06f0c94b1cf1d23f691878bd7fda879060dd14834f8e95a9",
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
     "src/dolphin/LICENSE.bfbb": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
@@ -19084,11 +19107,12 @@
     "tools/dependencies.py": "10bada4de0857c08b15263b496e49db7a27d3045dc79f2b9f845fbf1a28d7b07",
     "tools/formats.py": "3124d742d0518c913dfc575602bba63befbd9e0e78220e5a85059cda277f8f81",
     "tools/import_disc.py": "c4adacc1b86bf05f5fed84a3101c04a6815c5cba449883a9b555114b140b541c",
+    "tools/initialized_data.py": "85eaf4f70432eed16eb21f5c89ac7d695bf407bb874477b026470e7b9078e6d4",
     "tools/libgcc_gpr.py": "7357a071b239c7af73deabb8b87e4e8218d2911c7d9e3a27560acc8cc5be7153",
     "tools/matching_lab.py": "ecd73eaf7fdd90b572a24147f189fe151a1edcfa05a14b90fb14449c2f495240",
     "tools/native_assembly.py": "6054b67ef1bcf0b62582da7d916b620b508770450fd136c1f5f30effc2198eb5",
-    "tools/progress_report.py": "6e929da8cf6b874c6397ee9cdd26da0b3615d5f912753fba714b5758e8752b9c",
-    "tools/project_build.py": "c3233dd3837535da596433f5ca65465b454f62805f7513e2aeb55227be0e8921",
+    "tools/progress_report.py": "95848b5c1ededea39bbf9489a5272251a5d31824bd1a502d9ecbcd8597f4fb80",
+    "tools/project_build.py": "76fef701770a95270e89717dac31cbdf8946651772eecae960b60ece7ba2d9b0",
     "tools/reconstruct.py": "ae713fceeb3eef9f113af483ad5e3d5d6f1123fc424d0595099247e3e07a4cf2",
     "tools/runtime_c.py": "82e3c9c4824f0dfb1b879e375a84d0cf4bf8ad4848a4a72a45c0ba3c984812fc",
     "tools/sdk_build.py": "597009dcfdbc349aca812666bbb6af657cd3b82a965dd465057cd47d35efb3d9",
@@ -66823,8 +66847,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "1ec262781af2fe53dbf76b2599fa9ede6904ae9fb583c81ecd46e8288922aa56",
-      "linked_sha256": "c8b45c1b0ff4d143857836a775a54a78e9b63c364d2f52db2af34d3f1d620ae7"
+      "object_sha256": "853b99339af5af121da70439a200547b8713490f6a919f73483a52459ef5ce64",
+      "linked_sha256": "5dbfdf3a58a51c26d1229a830961f4a1d873b8c64347ce49021972cc969276ee"
     },
     {
       "id": "handler_difficulty",
@@ -73650,8 +73674,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "4d81def5ca71e027ece5fdf1bd5189df08c67920b3719a4a33eb22e844484e8b",
-      "linked_sha256": "3eb2699c7cd97deb74deb47a22a6a6dbb250ca42661b9f212399073e11344d0a"
+      "object_sha256": "91d24dac1e0619a85a37dd5914032e1d28d2df85af25cc9bff25bd9f77e3130a",
+      "linked_sha256": "21059d08aef25a433bd082d5cc888a418fd194a389aded9e698654d286ba4843"
     },
     {
       "id": "stl_80290350",
@@ -73668,8 +73692,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "9b68ca6cbd367c3b2fe391947f52611f6f925b4b18d8cb849faaf90cd70c62cc",
-      "linked_sha256": "5fcf3afc9040aae3aa7c323e8ebaad261333908defd901af928e94f69cb13521"
+      "object_sha256": "2799a89ee1f31bbad121cee2ac7e95101fb91df514ef9d5cc62b1a2c5374e7b5",
+      "linked_sha256": "42dc676e6f1136c39ffac8ce580f2f243af4abab974b451867e7ee4fceece336"
     },
     {
       "id": "stl_802908b8",
@@ -73686,8 +73710,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "3da1f9375e21a364943a28633d02de98ef876671dddb76ea90327a25648cfda8",
-      "linked_sha256": "870d2a4ee0cdc30bb71427d5d5c3af28a0e36504863c5b02eed6c605011f10c0"
+      "object_sha256": "9767e493802c3150dd5500cc3602349995416b0bae8239875fae02abbc0d8cb4",
+      "linked_sha256": "ec6b9fc4a9d880b9944b212cbb98513ebcac6ba534b4458d436201d277893db0"
     },
     {
       "id": "ai_OperationBase",
@@ -89434,8 +89458,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "2b325836ce6c58a3d94817706bdc6b67bea908303c27af9dccec92c51e4ac76c",
-      "linked_sha256": "81df3b0cee337d4621e1c8ffbea0ab63321f8d2531c35a0adf1af7cf4696c4f6"
+      "object_sha256": "3fe99c4934ee5b2a5b1dbc86062c52e4e207cd81483cbdf2405290cf4c32bc54",
+      "linked_sha256": "837e1e69068ecc8b9d7658258ca4ab74c1265f50d1c2897c2f6b3fa042f47fc6"
     },
     {
       "id": "cdb_triangle_sphere",
@@ -102071,6 +102095,72 @@
       "linked_sha256": "f27c1bfd991a3862421c15db0bc0ffcf74b10142b050ad7f15dce84a04cd743f"
     }
   ],
+  "initialized_data": {
+    "lists": {
+      "objects": 3,
+      "size": 16,
+      "object_sha256": "ee71607b2b334d46d1ac30931354f7adf2c1ad78fcc030244c4db8b9b73525a5",
+      "linked_sha256": "b76447ae2df79e137ace80e521f6f2128162283652aafcb467d67e542fbfae08"
+    },
+    "literals": {
+      "objects": 376,
+      "size": 61292,
+      "object_sha256": "619fc3d7e429a0c38ded9b93c04af2a667588ce9c469e09a7cb7bef6e3eb4e44",
+      "linked_sha256": "9ce50ca575c5243bf7f84a94f21e0513a61aa6165519e73fbc838089e5f4dcb2"
+    },
+    "script": {
+      "objects": 3,
+      "size": 7860,
+      "object_sha256": "8b112399b808d14978ed23b40a6a0efbd4d02da9a03349ff6ac0d6a053e73945",
+      "linked_sha256": "9e11664226a44253c2a3f3e4927e2936b80fb8596e837bc15ed8a7e9ced1297e"
+    },
+    "vtables": {
+      "objects": 193,
+      "size": 35496,
+      "object_sha256": "ac5ed2b4d02e41065909a97373a84a9861443d450d9055bc5a5b72386c88520d",
+      "linked_sha256": "569308be660bd23cbd87963650232263b3dd06d0c3c945baee317addf6e49e5f"
+    },
+    "eagl": {
+      "objects": 88,
+      "size": 8146,
+      "object_sha256": "3902c6f669e15eabe449b771e3b7375091701a1625459cad7d86c11af838bab0",
+      "linked_sha256": "f839762808af7a5ff21e6133dca54e602037c6cf695946fd8584f6197de7d134"
+    },
+    "hud": {
+      "objects": 10,
+      "size": 2816,
+      "object_sha256": "395dacde31f65d6839f06e48fd9bbecbc4b36f088644bd9143f9866a7c62f060",
+      "linked_sha256": "ceaa3b737a3618f87642964f7fa0467d7111cb5b5d14186d9e0719d48d264974"
+    },
+    "pppoe": {
+      "objects": 1,
+      "size": 1576,
+      "object_sha256": "b58b0fda5043191c8dcc2aa1c67c58304815b78328bcaabf6340a48772d0022a",
+      "linked_sha256": "645fcbc59ad8294aea0d631c4c65127ec1a0e7bac4c7d8ff907ca681d84d0e8b"
+    },
+    "gameplay": {
+      "objects": 10,
+      "size": 1777,
+      "object_sha256": "ddb69fae86361f77a97b63502fee83778bd719b8d5e47bec79250a1256420595",
+      "linked_sha256": "11ffcf0f31f5f46022880f10232136de126d0b6cc045a4fb7dbefebc4334fe42"
+    },
+    "constants": {
+      "objects": 16,
+      "size": 532,
+      "object_sha256": "4712bc2f2855e4a885701a70e4904bd506c8054bc7e24d42ee48018ac3b410fb",
+      "linked_sha256": "4a2ce85f30cd01ea24bdf486b49b17a80a3b170412d711146c3214f8e0b001ad"
+    },
+    "mad": {
+      "objects": 5,
+      "size": 4336,
+      "object_sha256": "6eace724bc08553ec16a7d6b3d52d8f064265ddae8d7b6ec25dd7364892a00b1",
+      "linked_sha256": "c5290f24a3305d838ac9ed4b89f69fe7305aeab406b5bba151c0b5cb4980397a"
+    }
+  },
+  "data_bytes": {
+    "total": 368188,
+    "source": 263362
+  },
   "code_map": {
     "schema_version": 1,
     "sections": [

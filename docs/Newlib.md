@@ -32,8 +32,9 @@ The original five libc adaptations are `sys/reent.h`, `stdio/local.h`, `stdio/fr
 
 The signed-character profile produces the original conversions in `strlwr`, `strcasecmp` and
 `strncasecmp` when the code calls `_tolower` directly. These adaptations keep the unsigned casts
-on the final subtraction. `isprint` uses the upstream classification mask and the original
-`_ctype_` table. The unused `isgraph` body is stripped.
+on the final subtraction. `isprint` uses the upstream classification mask and the
+[`_ctype_` table](../src/data/constants.s) rebuilt from the ASCII
+classes in [ctype.h](../include/newlib/ctype.h). The unused `isgraph` body is stripped.
 
 The wide-string routines are independent reconstructions from the GR8E69 executable.
 They use 16-bit elements. `wcslen` checks two successive elements per iteration, with an early

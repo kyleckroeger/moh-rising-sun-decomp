@@ -375,7 +375,8 @@ each come from the previous frame (`mode` set), a DC value, or the inverse trans
 coefficients through the run-length tables, and `madidct.cpp` holds the transform, with `fixedmult` the 16.16 multiply. These
 units use small data for the bit reader's three words, so they build with `-G8 -fno-strength-reduce`; their loops are
 unreduced. Verified: all of `maddec.cpp` and `maddeca.cpp`, `idctcompute` and `fixedmult`. Inferred: parameter, local and
-helper names, and the mode bit meanings. The code tables remain external. The verified driver defines the 64-word
+helper names, and the mode bit meanings. The [MAD tables](InitializedData.md#mad-video-decoder)
+now link as standalone data. The verified driver defines the 64-word
 input and 64-word local workspace at `0x80448eac` and `0x80448fac`.
 
 The [MAD transform](../src/ea/madidct.cpp) links `IdctColumn` (416 bytes),
