@@ -24,12 +24,8 @@
     "comparisons/scene_SoldierBeginUpdate.json",
     "comparisons/scene_WorldObjectStream.json",
     "comparisons/ai_AIFilterPlayerCtor.json",
-    "comparisons/pausemenu_movie_waits.json",
     "comparisons/game_glare_resource.json",
     "comparisons/sn_add_separators.json",
-    "comparisons/ai_BotRetreatHealth.json",
-    "comparisons/ai_LaggedUpdate.json",
-    "comparisons/compartment_draw_shadows.json",
-    "comparisons/shrink_area_mesh.json"
+    "comparisons/ai_BotRetreatHealth.json"
   ]
 }

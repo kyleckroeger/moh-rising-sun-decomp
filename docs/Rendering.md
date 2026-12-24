@@ -1204,7 +1204,7 @@ remains in the verified image for each path in the table. `ExecuteDraw`,
 
 | Function | Similarity | Main remaining differences |
 | --- | ---: | --- |
-| CGlareResource::Init | 99.85% | The first zero constant uses f0 instead of f11 |
+| CGlareResource::Init | 99.95% | The outer cone comparison at +0xb0 uses the earlier zero in f11 instead of f13. One of 396 bytes differs. |
 
 `AcquireDecal` now matches all 576 code bytes and its four-byte literal.
 The end pointer is saved before choosing the first candidate for eviction.

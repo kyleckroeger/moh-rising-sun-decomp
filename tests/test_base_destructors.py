@@ -34,7 +34,7 @@ class BaseDestructors(unittest.TestCase):
     def test_empty_callbacks_and_backchain(self):
         for unit, name, depth in [
             ("null_archive_deallocator", "NullDeallocateArchiveBuffer__FPv", 0),
-            ("compare_shrink_area_mesh", "ShrinkAreaMesh__Fv", 224),
+            ("shrink_area_mesh", "ShrinkAreaMesh__Fv", 224),
         ]:
             for r in self.machines(unit):
                 sp = 0x10ff0000
@@ -43,7 +43,7 @@ class BaseDestructors(unittest.TestCase):
                 r.call(name, OBJ)
                 self.assertEqual((r.rr(1), r.rd(OBJ)), (sp, 0x12345678))
                 frame = bytearray(b"\xa5" * 224)
-                if depth and not r.candidate_ranges:
+                if depth:
                     frame[:4] = sp.to_bytes(4, "big")
                 self.assertEqual(r.u.mem_read(sp - 224, 224), frame)
 

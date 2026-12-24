@@ -4272,7 +4272,11 @@
     "screen_safe.json",
     "eagl_anim_raw_state_eval.json",
     "sndvd_dispatch.json",
-    "eagl_draw_primitive.json"
+    "eagl_draw_primitive.json",
+    "compartment_draw_shadows.json",
+    "shrink_area_mesh.json",
+    "pausemenu_movie_waits.json",
+    "ai_LaggedUpdate.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

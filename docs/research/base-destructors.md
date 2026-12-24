@@ -38,8 +38,9 @@ restoring both tables. The test records its arguments at that boundary.
 The local archive deallocator at `0x800c3d30` in `world_object.cpp` returns
 immediately. The streaming code passes it with a borrowed buffer.
 `ShrinkAreaMesh` at `0x8009fc84` reserves and releases a 224-byte frame.
-Its guarded source returns immediately. The comparison emits four bytes against a
-twelve-byte target and scores 33.333332% similarity.
-The tests check the original backchain write and the absence of that
-write in the compiled version. No local variable was inferred just to
-reproduce the stack reservation.
+The complete 12-byte function matches. Its only store saves the incoming
+stack pointer at the bottom of the frame. The [storage model](../Build.md#stack-frames-with-unknown-locals)
+preserves this write without assigning a purpose to the other bytes.
+The [test](../../tests/test_base_destructors.py) checks the backchain and
+restored stack pointer, and verifies that the archive callback leaves
+the stack unchanged.

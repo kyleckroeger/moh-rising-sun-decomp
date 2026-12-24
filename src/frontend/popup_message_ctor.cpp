@@ -29,7 +29,7 @@ PopUpMessage::PopUpMessage() {
     property = 1;
     placement = 4;
     available = 1;
-    viewportID = messageID = -1;
+    messageID = viewportID = -1;
     memset(string, 0, sizeof(string));
 }
 #endif

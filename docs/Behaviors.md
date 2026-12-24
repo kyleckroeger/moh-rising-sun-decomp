@@ -370,9 +370,9 @@ the original with external calls stubbed. They do not run the game.
 
 ## Empty mesh pass
 
-The [ShrinkAreaMesh comparison](research/base-destructors.md#empty-callbacks)
-preserves the empty body. The original reserves a 224-byte stack frame.
-The locals that led to that reservation are unknown.
+[ShrinkAreaMesh](research/base-destructors.md#empty-callbacks) saves
+the caller's stack pointer in a 224-byte frame and immediately restores
+it. All 12 bytes match. The purpose of the reserved space is unknown.
 
 ## Inferred
 
@@ -817,12 +817,9 @@ raises the point by that distance plus 0.01.
 
 ## Movement comparisons
 
-These two guarded sources remain outside the exact build.
-
-| Function | Target bytes | Native bytes | Differing bytes | Objdiff |
-| --- | ---: | ---: | ---: | ---: |
-| `CBotObject::RetreatForHealth` | 164 | 156 | 124 | 81.39024% |
-| `CAILaggedVector::Update` | 36 | 28 | 28 | 77.77778% |
+`CBotObject::RetreatForHealth` remains a guarded comparison. It compiles
+to 156 bytes against a 164-byte target with 124 differing bytes and
+81.39024% similarity.
 
 Retreat tests a health ratio below `0.65 * (1 - skills[1])` and the low
 12 random bits against the static chance of 32 at `0x802c2380`. The
@@ -833,8 +830,10 @@ null. Its result is overwritten before branching. That comparison is
 still missing, and register allocation differs. The adjustment's purpose
 is unknown.
 
-The lagged vector copies xyz only. The observed 72-byte stack frame remains
-unexplained. `CFloodSearch::AddConnectedAreas` now matches. It rechecks
+`CAILaggedVector::Update` copies xyz only. All 36 bytes match, including
+the [72-byte frame](Build.md#stack-frames-with-unknown-locals). The test
+checks the backchain, the untouched fourth component and the remaining
+object storage. `CFloodSearch::AddConnectedAreas` now matches. It rechecks
 the link count and the overall limit, masking node indices to 14 bits.
 [Gameplay fixtures](../tests/test_gameplay_geometry.py) exercise these
 paths and the cover height guard, sweeps and thresholds with stubbed calls.

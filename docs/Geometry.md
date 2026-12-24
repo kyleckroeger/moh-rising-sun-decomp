@@ -193,9 +193,9 @@ and both near-parallel paths.
 `0x80071e24` enters a 56-byte frame, restores the stack pointer and
 returns. The only memory write is the stack backchain. The
 [world traversal](../src/scene/WorldObjectDraw.cpp) calls it for visible
-compartments with drawing enabled. No evidence identifies locals or
-additional shadow work. Under the existing compartment profile, the empty
-C++ body emits a single four-byte return. This is a guarded comparison
-with 33.33% similarity and no exact credit. The
-[PowerPC test](../tests/test_scene_startup.py) checks the write trace
+compartments with drawing enabled. Its 48 bytes of
+[opaque stack storage](Build.md#stack-frames-with-unknown-locals) account
+for the space beyond the linkage area. No evidence identifies particular
+locals or additional shadow work. The complete 12-byte function matches.
+The [PowerPC test](../tests/test_scene_startup.py) checks the write trace
 and restored stack and argument registers for both versions.

@@ -82,3 +82,33 @@ Each unit's manifest records its working compiler settings. For example,
 cannot identify the original compiler release. See the individual notes for
 [Lua](Lua.md), [Newlib](Newlib.md), and [GCC runtime helpers](Libgcc.md) for
 library-specific flags and source provenance.
+
+## Stack frames with unknown locals
+
+Five functions reserve stack space that the surviving instructions never
+access as local variables. The entry store updates `r1` and writes the
+incoming stack pointer to the new frame. The return path restores `r1`
+by the same amount. The three calls to `WaitScreen` in each pause callback
+also expose that frame to a callee.
+
+| Function | Frame bytes | Bytes outside the linkage area |
+| --- | ---: | ---: |
+| [CCompartment::DrawShadows](Geometry.md#empty-compartment-shadow-pass) | 56 | 48 |
+| [ShrinkAreaMesh](research/base-destructors.md#empty-callbacks) | 224 | 216 |
+| [CAILaggedVector::Update](Behaviors.md#movement-comparisons) | 72 | 64 |
+| [CPauseMenu::PlayHistoricalMovie](research/frontend-mp-options.md#pause-movie-callbacks) | 336 | 328 |
+| [CPauseMenu::PlayLettersMovie](research/frontend-mp-options.md#pause-movie-callbacks) | 336 | 328 |
+
+The C++ declarations use uninitialized byte storage for the entire
+interval outside the eight-byte linkage area, including any alignment
+space. The frame sizes come from the executable. The number, types and
+purpose of the original locals are unknown. The byte array is a storage
+model. ProDG 3.8.1 retains it under the existing unit profiles. Removing
+it loses the backchain write in the leaf functions and reduces both
+pause callbacks to eight-byte frames.
+
+The PowerPC tests check the saved stack pointers and untouched bytes or
+the complete store trace. They also check the three calls in each movie
+callback with a stubbed `WaitScreen`. The companion `MOH3RDC.ELF` has
+the same frame sizes for the four methods. We found no corresponding
+`ShrinkAreaMesh` symbol there.

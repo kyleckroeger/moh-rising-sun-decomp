@@ -1,9 +1,19 @@
 {
-  "id": "compare_pausemenu_movie_waits",
+  "id": "pausemenu_movie_waits",
   "source": "src/frontend/pausemenu_movie_waits.cpp",
   "category": "reconstructed_game",
-  "profile_from": "pausemenu_processuievent.json",
-  "evidence": "docs/research/frontend-mp-options.md",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -26,11 +36,6 @@
       "binding": 1
     }
   ],
-  "comparison_functions": [
-    "PlayHistoricalMovie__10CPauseMenu",
-    "PlayLettersMovie__10CPauseMenu"
-  ],
-  "context_units": [],
   "externals": {
     "WaitScreen__Fv": "0x8016c650"
   },
