@@ -188,3 +188,14 @@ python3 tools/progress_report.py
 
 Original executables, disassembly, probes and raw comparison objects stay ignored.
 CI validates the public snapshot and tests; it does not rebuild the game.
+
+## Capsule visibility follow-up
+
+The [capsule projection](../../src/geometry/capsule_visibility.cpp) at
+`0x8014402c` still uses original bytes in the linked image. Its measured
+source now builds to 2,264 of the original 2,284 bytes. Scaling the four
+temporary points in the order A, C, D, B and passing the first operand
+of each bound by reference reduces differing bytes from 401 to 334.
+Similarity rises from 96.129600% to 96.352010%. The minimum and maximum
+comparisons still select the second operand on a tie and the first for an
+unordered comparison. Projected component reloads and register use differ.

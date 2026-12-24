@@ -26,7 +26,7 @@ score measures similarity. The normal build retains its original bytes.
 | `DrawFragCount` | `8017399c` | 2,900 | 2,900 | Exact | The second flag stops after the background. Team and free-for-all lists use the existing score sort. Reusing the score pointer and count reproduces the order of the loads before the second sort. |
 | `DrawBulletStats` | `80174930` | 3,060 | 3,060 | Exact | Separate co-op and competitive placement for clip, reserve, grenades and icons. |
 | `DrawCompass` | `80175944` | 2,580 | 2,580 | Exact | Rotates the dial, reads script health and clips an eight-triangle meter. |
-| `DrawHitStatus` | `80176358` | 496 | 496 | 95.48% | Draws up to four directional triangles. Clamps opacity before conversion to a byte. One address is formed outside the loop in the original, which changes register numbers. |
+| `DrawHitStatus` | `80176358` | 496 | 496 | 98.10% | Draws up to four directional triangles. Clamps opacity before conversion to a byte. Loading both screen scales before storing either coordinate restores the inner loop order. The original forms the multiplayer flag address before the outer loop, changing register allocation. |
 | `DrawTimeRemaining` | `80176c94` | 540 | 540 | Exact | Uses the fractional minute to derive seconds. Positions the text relative to the compass and the bottom of the viewport, then restores the font. |
 | `DrawRadar` | `80176eb0` | 1,684 | 1,684 | Exact | Checks a per-player settings bit and filters teammates. |
 | `DrawTargetName` | `80177ee0` | 668 | 668 | Exact | Fades the last half second, scales for the player count and restores justification. |

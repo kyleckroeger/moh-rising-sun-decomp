@@ -160,3 +160,25 @@ Further work can connect the new popup bodies to the existing save/load tests or
 extend GameCube card allocation/construction. The CRC-generator draft described
 in the prior batch still needs joint ownership of its shared label pool; this
 batch does not change that limitation.
+
+## Display follow-up
+
+[`CMemoryCardPopup::Display`](../../src/frontend/memcardpopup_display.cpp)
+now matches all 340 bytes at `0x801a42e0`. After setting the main text it
+clears the four selection flags. Before calling `SetString` for any label,
+it compares all four option pointers with null. The first three results
+survive in CR4, CR2 and CR3. The fourth is saved from CR0 in r26.
+A label object controls whether its text is updated. The option string
+alone controls whether that slot becomes selectable after the calls.
+
+The local assertion expresses an inferred contract that each supplied
+option should have a label. The diagnostic in a `DEBUG` build is a
+reconstruction aid. No retail diagnostic or original assertion text
+has been identified. The retail object uses the existing ProDG profile
+and has no assertion dependency. It tolerates a missing label even when
+a string is supplied.
+
+The [PowerPC tests](../../tests/test_save_popups.py) check the condition
+bits and cleared flags during label callbacks, the final selection flags
+and callback order over all 16 string masks, four label masks and both
+waiting states. They use stubbed UI services.

@@ -120,7 +120,7 @@
       "src/ai/BotAddHealth.cpp": "c89cf194780251322ebf735a8bc5e76ed6850b762b014aa47de9dd3b1e44fbfa",
       "src/ai/BotAddLink.cpp": "b27cedb7624595b6d4218e6a4e93e0f7d90f63834198e6d6b94b2d7cdd1c73fd",
       "src/ai/BotAdjacentEdge.cpp": "2bcf0feab1ab03b2da6005e2be77b9a790f3546d5eb59097a5eb94c150a54100",
-      "src/ai/BotAim.cpp": "940e553072ba1f3416dfed50e317fde01755a22dca24f0f3d34364311e551d79",
+      "src/ai/BotAim.cpp": "44cab2ce13ec0e9dc7745be83658d22cd114508a7ed12e137dd55d882aaaa84c",
       "src/ai/BotAreaA.cpp": "a6616d650ebb578871dd8b2d575cd7c03b9a18a1589a38e4a0946845410e6150",
       "src/ai/BotAreaContain.cpp": "d2221b8dfa555737846a62c47bbc2d850b7de6907659dd740ecc3d8af00baa1e",
       "src/ai/BotAreaHeight.cpp": "8be5d6a73b5d00c0584759cb92a5090694579f73cbc3c08dc3cec801433cd16a",
@@ -140,7 +140,7 @@
       "src/ai/BotCollision.cpp": "dadb9b47a475e574662a88d1f0c1c4a1a98b9bab5c8f19922364d110ffd394c2",
       "src/ai/BotCoverMovement.cpp": "8b90737c2b179c16674b5c98adbd1e0a9eca1138b8358425010a3c0a2de56540",
       "src/ai/BotCoverTeammate.cpp": "83588fd0fb163c9b1d65d43d37f966115802c3d2e31de84c10a7da8c0e3156ec",
-      "src/ai/BotCoverVisibility.cpp": "3ff15c5aae2b348f5732191bfea35af835e9b948021f14d26a654fa5c785d85d",
+      "src/ai/BotCoverVisibility.cpp": "0085f5670772e9824f20da9ab96a80d6aff834a6ac0c50e4aa09c57c3d279640",
       "src/ai/BotDead.cpp": "f437308e7897021a39876453cad1222c43fc1e97ff6a8275c78fec4fe4b26612",
       "src/ai/BotDirectPath.cpp": "3e06d296ef0d3a3d41f123b9169db437ccc172a2d1a28c942a4df351975aed19",
       "src/ai/BotEdgeGeometry.cpp": "112197d46918bc5d6649e1c6d841fd350af72ca816aeb86750d84235e1415732",
@@ -164,7 +164,7 @@
       "src/ai/BotInit.cpp": "779fcdfd03734ae002846f66bfcee63420bb2bd9a443517d677a723a86d6debb",
       "src/ai/BotInitAI.cpp": "f9c49c92aec9f0621bbc200714212b974cf88ba61168f4b24e5e6821cc31b940",
       "src/ai/BotInitEdges.cpp": "1cb89b1cbd57b966d1c77a5aba692aa0f2f096d742afba92424ba13a5349dae6",
-      "src/ai/BotInitJumps.cpp": "a961b25fa5ef75ee4c6ca25d870124a94cdac929b3bfda93d57c8a341458ab2c",
+      "src/ai/BotInitJumps.cpp": "83f43a37e51843f212c09c8ae04a2b009ae9df1d8cd92b6910470c2efe2679e7",
       "src/ai/BotInitStates.cpp": "7bbdd0d328a47155b31e84f85cd5617949b48ab5f76fd12727def85355f2f52b",
       "src/ai/BotJumpLinks.cpp": "9a8a5e3033238ccda854978d72c566d7566bd32d9a8b114fa5c4d596ef972463",
       "src/ai/BotJumpScan.cpp": "7440ed3be9b70e87880ce71649c764cc72954994be4a054eaa7190103c16368f",
@@ -242,7 +242,7 @@
       "src/ai/CoverPointPosition.cpp": "333234fd88788c5835b2f43937aaed755373007d6b45c9bd368cca74cd49e572",
       "src/ai/CoverPointProtection.cpp": "6094c5f4fe22672d04a9aa2887ad535c380104ec157f94622c98746dc8b8b43d",
       "src/ai/CoverpointArrived.cpp": "f9743664202244a90d58a54182b030a5e1e5527086ad0e3c5ab3e47d1d9a2e6d",
-      "src/ai/CoverpointByType.cpp": "d3d7c4bf7ebe8ad937848175c015bbd2287879f0eec26858e74dafc724ed6a9b",
+      "src/ai/CoverpointByType.cpp": "2da56bdc242423f8d3f0f11d944b3570e9e41a4e3ba0b912291c57259236976f",
       "src/ai/CoverpointCapabilities.cpp": "0fe0f52ed2314a99c2a4ed3634b0ffd5da211acca26166e13568334c74eb61d9",
       "src/ai/CoverpointChoose.cpp": "b8502479923d2310caa57bf06729caaadbd0d00b42de6940bb0c66cb48dd0031",
       "src/ai/CoverpointCtor.cpp": "c39600cf3a80cd6e33e214c98cc787d4cc3815b724f3117570a7877b9636eb34",
@@ -260,7 +260,7 @@
       "src/ai/CoverpointTail.cpp": "6fb11951571ebb7e0b7908a3be5c707933ad9af91fc6431e847aea3796d946f9",
       "src/ai/CoverpointUsefulness.cpp": "739a3ce022e09f8c95f7e5b0442ff9349ecd61193f3ee06b78749d284cf6731c",
       "src/ai/CoverpointValues.cpp": "df2fd5811cb87141c6588240fb2a897bb78c7281f4d79aaf91dacd879593f730",
-      "src/ai/CoverpointWalk.cpp": "d11ef031a4f0f4450a837442ed2b6861cad89310f2252468ade68277cf27811f",
+      "src/ai/CoverpointWalk.cpp": "55c7fee3da6c40f875d00bf7ac6ef42c744d184a0c234effcc54e524fa6582b1",
       "src/ai/CreateBot.cpp": "8f0296a0631c1a945fc4895b8408e4254523ee5e48159967700d57dc6fad8c9b",
       "src/ai/CreateBots.cpp": "bca969cd0e9f1de0f18edb93480d5bf0feadedea51d79bc00d1e3cc7e84c137f",
       "src/ai/DestroyBots.cpp": "ef8871c40db76d5422a2362054089efce52aa772246d97bde7c8ecea339d30c0",
@@ -1684,7 +1684,7 @@
       "src/frontend/languagescreen_ui.cpp": "e5d143de93c660193a4e1179ce45bbe02352c6981584af3e1c65d28829652c93",
       "src/frontend/mc_getname.cpp": "117e60c8a600ab7d5eb1733d4c259ba7cf2c65a94b0ff58dd99ecc1a0ceb515e",
       "src/frontend/memcardpopup_class.cpp": "64f354488c3bee5a69e322b33373e7f2d9e3b5ff1a89120910db1754f8b87b47",
-      "src/frontend/memcardpopup_display.cpp": "ed25847b63f5a9c3d071a045b2fef4a5658c6a4a1c86dba3beffffcfab9f8a8e",
+      "src/frontend/memcardpopup_display.cpp": "ae464deae6e4ae498f67f0fbd33444de7658bdea0e9306e7a2adedeb870a4059",
       "src/frontend/memcardpopup_reply.cpp": "354aba7911fc8c62b93fe6ffd6ef445d0731f8cb4473aa9bfc5e5a9affb124ec",
       "src/frontend/memorycard_selections.cpp": "459a9a643eb0bdb147ce62138e083e065cb122e9230be9624a454d9cafa8fe1c",
       "src/frontend/package_handler_dtor.cpp": "1ab0df43042e994c787328d5435273b8939304da50419f64a89b7242b8a31012",
@@ -1983,7 +1983,7 @@
       "src/geometry/capsule_test_sphere.cpp": "8f88e07898331ef5141f86396afe7df6784eb36364908f210dc2bc0f48ffaca9",
       "src/geometry/capsule_test_triangle.cpp": "27bfc2ce10e795fd1806f01c35add2ce90df492bde1c463d6bf9cb676b1bd660",
       "src/geometry/capsule_transformed_copy.cpp": "10864e2980ad6e5dba02775d5e66d8bafc4aa3eef89f347279dc9f1079bd8d15",
-      "src/geometry/capsule_visibility.cpp": "4d50aacbf8c81b1ce751bdb679754fd30eee2532d02b42f9a77105553175c74e",
+      "src/geometry/capsule_visibility.cpp": "fdf3659464442eed63de6af070ce8712ffe53301940611d48c88fff8ec334de6",
       "src/geometry/cdb_box_ctor.cpp": "68662f064fb827bb40c5713b131f3f52d8c9bcea158fd5e8af66b806234dbde6",
       "src/geometry/cdb_box_line.cpp": "c72f6d7be7ff822d73e6e280bf355560e48b79797b2aca1df1cb6a0596b4603d",
       "src/geometry/cdb_box_sphere.cpp": "f3e96a0c81f803058286d3469b87c57ec4a2af33bb2c051e018ab9899f4ccf14",
@@ -3360,7 +3360,7 @@
       "src/script/soldier_set_current_weapon.cpp": "489c5c81a3647a0d1139da3496858e16a273e032bcfc5c2bffc66aefb75faa74",
       "src/script/soldier_setup_grenade_shot.cpp": "c660d95c5dfa68c2b6686e62adfe022329f7408e1790288130453000f6666185",
       "src/script/soldier_suspend_aiming.cpp": "774f3d830ce341209c47d872b2f6d7c6ea2a89e69c14711441564074dc2d2bb1",
-      "src/script/sound_dispatch.cpp": "4835014cb4068f8f5a1a6e0a10e76069ed40c54bc9e66d83bb2b47bc83d0b11e",
+      "src/script/sound_dispatch.cpp": "346d5f4c2c3b37c1d47239e68db26c0e93d7ada1bf268e3253b6113facf569d6",
       "src/script/sound_from_trigger.cpp": "cf2fa499cd74e53035502d43d2f270740db43d690f868b4c6e51e62c4c2e1c6f",
       "src/script/sound_from_trigger_stub.cpp": "d3fb79500fdba4bb141fac55df0ca179b259de9074fcba232a9ddd3db78445d7",
       "src/script/speed_relative_to_player.cpp": "f1e92b268dc1c192ee2a1e567d9ad9130b89066598aac8b7907fd01332b90340",
@@ -4313,7 +4313,7 @@
       "src/ui/hud_bullet_stats.cpp": "657d9ad4d648833f0f08c1f8fe8719617240ae69679b8537651d78fa656e3c3f",
       "src/ui/hud_compass.cpp": "af84287f5cc6481bd0b64ffb7cc17d92aa343a11b02e7bd9bd129b37a79d5f08",
       "src/ui/hud_draw.cpp": "da796dcabb33ce3db5ba67170951c58b91cd6837c9e1df5b86836bcfbdc760e0",
-      "src/ui/hud_draw_hit.cpp": "884339c5ab6c490f45928716ea3eab0db7ed500dc7a5a557e4e253a930f453ad",
+      "src/ui/hud_draw_hit.cpp": "88c43d55ac4702f23e5649e0de057a3ad2cabdfbda5ca3aca9c9fe86dcdcca44",
       "src/ui/hud_draw_radar.cpp": "a06df24c16a0dd75fbc7c95cf0e353ac7b813f749b0ed91e82223f725b869db7",
       "src/ui/hud_draw_sprite.cpp": "15bb893704c1fa5710b765fd29d85b99ab849224b1b2f02798a87e71093a853e",
       "src/ui/hud_draw_target.cpp": "bf7df19bc27100378cba4b61226403f5fcecb4bd803929a9645ea2345670cabb",
@@ -5536,6 +5536,7 @@
       "config/GR8E69/ai_BotCollision.json": "bb6e440f3fe3aec7b91a026877cba13d279bf1897cbacde80a58806fa425d34a",
       "config/GR8E69/ai_BotCoverMovement.json": "44d27769d8602db022436f20f19156a909c2e29805100cec32bffab95a088aa2",
       "config/GR8E69/ai_BotCoverTeammate.json": "4b5e29e770edee213e25d6198a304a74cc3096270b3c5b2d74bab0ba4c4203cc",
+      "config/GR8E69/ai_BotCoverVisibility.json": "b42d34c3b8a3d4648dc94b8abebc15c504fbd0f83b50203a80a327b3c7dacdd4",
       "config/GR8E69/ai_BotDead.json": "88dcb10053942219df22c2875a79621bb070ec8c260cdf25280d85e9362481ab",
       "config/GR8E69/ai_BotDirectPath.json": "0a90f57027687d653fc5fcf95e89fadd2cf32cd16ef62a3e92f55176ba4ce8af",
       "config/GR8E69/ai_BotEdgeGeometry.json": "aebf4b7cef70fa948afb69f5541b27a62e8964fbd884018aaf414c54fd224006",
@@ -5643,6 +5644,7 @@
       "config/GR8E69/ai_CoverPointPosition.json": "02f8910512e55b591834a28b253bc2d94888feee8570d9c927ec53270706982b",
       "config/GR8E69/ai_CoverPointProtection.json": "7b605624612d5ea2a02255a997adbbfdbb9c92a3c7d3670e270d3ca70317882d",
       "config/GR8E69/ai_CoverpointArrived.json": "464a1f398b83c33ee3a466ba0d2c4ad674b1f5e4f0857accfa949d56754227be",
+      "config/GR8E69/ai_CoverpointByType.json": "4f33ee08c64cd2337a61d44331a842fe2668611feaf44c3a03678060266c68be",
       "config/GR8E69/ai_CoverpointCapabilities.json": "b3d80445166308f69165356256ffed1f4983fb5b6d1540f4f1bda31bffa7c91a",
       "config/GR8E69/ai_CoverpointChoose.json": "cc6a36a8828b62bb80c18396fb68f92def0d95468a37767a1190aec9fa54dc6a",
       "config/GR8E69/ai_CoverpointCtor.json": "ffc2f342faa217ff22e804b17c51a5f05bb10a62b0fdcc63d9efcbae53f1ffe4",
@@ -5660,6 +5662,7 @@
       "config/GR8E69/ai_CoverpointTail.json": "453cd5fa372b6aec333c359bf5b748f323d1ebf7780d6c62434ee188a83d62cf",
       "config/GR8E69/ai_CoverpointUsefulness.json": "ef3a87e61908f94127a1408da92740bbd278de9b914231d768b44920c4a42e92",
       "config/GR8E69/ai_CoverpointValues.json": "5aefc45ac6e414c2ba1f71b5bc8726aeb9e628b0738cbf2623f2dc4a3dfaea41",
+      "config/GR8E69/ai_CoverpointWalk.json": "bab3ed67e969cbcb158044511517e3e9d0b37b425856a18586596e5925ed4792",
       "config/GR8E69/ai_CreateBot.json": "beac65f45cf55208c3b6bb6e974b1a78ac4500f068aeebb79be688b7fc680fb5",
       "config/GR8E69/ai_CreateBots.json": "1ebf3eeeea8de075fa29bdf125e4538e7f6e9d315f4b67b0c8a78ac45e977915",
       "config/GR8E69/ai_DestroyBots.json": "1112658bec60fafa67357368fe2a26be29f5ad006d36ff8e34b403b868cfec02",
@@ -6063,12 +6066,9 @@
       "config/GR8E69/comparisons/ai_AIFilterPlayerCtor.json": "9966e9f351734b75008ba34920d95d94317a8c6de89fb9f021e75d6236d7ae29",
       "config/GR8E69/comparisons/ai_AreaPathEdge.json": "2f8aa81fff14fbdb8fce7689c567a9d06e73765e69c43b6a667f522b1f2b8c96",
       "config/GR8E69/comparisons/ai_BotAim.json": "d95fe32c06c6d78b0dfec9db2b71139782a091ca35ff94b09a99c52322cdbaf1",
-      "config/GR8E69/comparisons/ai_BotCoverVisibility.json": "87792ec8df755a73fb8d86b4efa6503df14eaa1b77ba25fb04f1fc45f23b4df5",
       "config/GR8E69/comparisons/ai_BotInit.json": "636c00127e67dee5cad9fa948ae65ae2850a3d6ac17f7558fc8e675f7d69a3dd",
       "config/GR8E69/comparisons/ai_BotInitJumps.json": "32f7c7defa3017ab400d48a294443f3d2e9449d4d7a189f63feea550b639f454",
       "config/GR8E69/comparisons/ai_BotRetreatHealth.json": "e3611c2c4c4d267afa98c6921af573c5899762268ca249f97455fc45bacb87f7",
-      "config/GR8E69/comparisons/ai_CoverpointByType.json": "bf2080687462aff24a044b40511c2c79c38d0fcc31a123f15bbcdda394b6f8c0",
-      "config/GR8E69/comparisons/ai_CoverpointWalk.json": "79408169197e466ffa14b641a4f7cc22fbc1935ade78741fbc709b09c8067372",
       "config/GR8E69/comparisons/ai_LaggedUpdate.json": "e7ddafa984fa32ef331e641f1c864effbfc4ebdd32aa873731ff8c01e8fbd12c",
       "config/GR8E69/comparisons/camera_point_visible.json": "21410cb30fad13a2993b86eb58d77e1363eb4cb274f820f940bc39a51bea7981",
       "config/GR8E69/comparisons/capsule_visibility.json": "365e54e674d10ef480abfe10d4a598fd7edf4d651d85bcb1c57201b45df1cf3c",
@@ -6091,7 +6091,6 @@
       "config/GR8E69/comparisons/hud_draw_hit.json": "775e172f309051f25337bc977320d27b957b6996eca8a4a147e06e64e843b4eb",
       "config/GR8E69/comparisons/ipad_restore.json": "b51af5f2ac332630cbecbde069182a4ceac3c6cf5f4325d4460d82de70129eb0",
       "config/GR8E69/comparisons/mallocinit.json": "ef32152272b34de91e401bb80a79abba89f95d2a5ab2c176364b644b17d38d67",
-      "config/GR8E69/comparisons/memcardpopup_display.json": "ec3635be8ec0b99058e0796ab22c25f34f3372264fa0cabb317cf7053f2df2a5",
       "config/GR8E69/comparisons/meshparticle_clear.json": "b831dab457fbc8b5b82e2fcd663c77fbeb5f85991b83921d8ea8ebb04a23f1bc",
       "config/GR8E69/comparisons/mix_row.json": "9df5c78ae6e7fca49ddb92a31170fe47d8baff05a175149251c40e012dbb6e51",
       "config/GR8E69/comparisons/moh_main.json": "54a0878be5a3647331a4cf50e5342a7f20a7c4766abae2172442f69aacf9a0d1",
@@ -6114,7 +6113,7 @@
       "config/GR8E69/comparisons/sound_sfir_coeffs.json": "6f146072530fd3cd0c4cbfb3d3678eeeba37d75095350fd59def94cc698e8be9",
       "config/GR8E69/comparisons/startup_mainloop.json": "f303e39082a2aa93bd63fac8c9a7e3538d7ed29e91c983a9671cae96f7d3a511",
       "config/GR8E69/comparisons/trigger_proximity_update.json": "5b7865e9f631827d7f947c4e4316d480d273c5112cfa522c70a819d0c0ba70c6",
-      "config/GR8E69/comparisons.json": "4cd9514e0ab4bd94545c665ffc3823955f19c29d1fe6164936c451565838663a",
+      "config/GR8E69/comparisons.json": "7f6c507e58088412f0253bcaa847820802d94a9ff84f2c598ab2270cdeb2fa25",
       "config/GR8E69/compartment_clamp_color.json": "57e8fc5d6c7f26900bc695bde6dc0f6058bbe17ab71d8f31bc140d28e98665a1",
       "config/GR8E69/compartment_class.json": "e200db3922574fea1fda296621d88f1032c34b49d2d8771f4ecd73d2ffb94f23",
       "config/GR8E69/compartment_cull.json": "76339ab5143d324a2731d507b3fac8662e1726a65a1e1d18b515cefb192e3a5a",
@@ -7325,6 +7324,7 @@
       "config/GR8E69/md5.json": "c8e6e2f4eb9c41f917626bf7924787fa4654c663dd466d4377f67313eee22506",
       "config/GR8E69/mechanic_checker_dtor.json": "8fc876c81a9cd288b92bd4ef7c46ca29aa3dd18df8e5b3a658a17a82fe8c850b",
       "config/GR8E69/memcardpopup_class.json": "0c7904e38b3a77bd1992d0cb0941e261e17df7de5fb0bc71cbf5728ed7514d00",
+      "config/GR8E69/memcardpopup_display.json": "cc77e7808eaca9c09c0742f9dc8689009f41edf144c1e832493a5abbbf9e0dc0",
       "config/GR8E69/memcardpopup_reply.json": "2c5628e6f282c3b60d19c58c404f68aae61b1ecc8fb84d4d4f83d2bec9cbb2af",
       "config/GR8E69/memory_pool_reset.json": "77f3cf9188854b61e09b135abb9ae563e3ad46da0b0d3ed894aedf75a184ada0",
       "config/GR8E69/memorycard_selections.json": "c47a9303250c8f710dd1766902a5312755982edc5af64ec525059a48d61e6bbf",
@@ -7792,7 +7792,7 @@
       "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
       "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
       "config/GR8E69/profile_total_reset.json": "cfeb7e9dbec7b72dd096428c97077c7904b7037279d65ac6ba9eefa256011412",
-      "config/GR8E69/project.json": "f5132726a1718fbcd4b89b9dbf0ebdb881c398f4c89973cc70af32b7c0eb1d12",
+      "config/GR8E69/project.json": "170140f763f05a7eb4f5b16eeca0eab3101078c9aef2a7be7289b3d10495b2b7",
       "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
       "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
       "config/GR8E69/projectile_exclusion_pair.json": "99afd0db09aa6eccc73fda17bb9ac1d24a6fe107780f8cf54fb758360cd20ef0",
@@ -9581,20 +9581,20 @@
             "size": 2284,
             "binding": 1,
             "compiled_address": "0x8014402c",
-            "compiled_size": 2248,
+            "compiled_size": 2264,
             "target_sha256": "9308ec3fe86a6b4a3f903e754285764fe973ec2d8563190dd603d817834cb01a",
-            "compiled_sha256": "e333aafa47eed95c660abcfc431067114f76d15b471002e4cdc2397ae6da809a",
-            "differing_bytes": 401,
+            "compiled_sha256": "c9b625bbe53bea3cc08c8d0adac50c3364a7373fad8c4a0c6c42327d8f58930b",
+            "differing_bytes": 334,
             "status": "partial",
-            "objdiff_percent": 96.1296,
-            "fuzzy_match_percent": 96.1296
+            "objdiff_percent": 96.35201,
+            "fuzzy_match_percent": 96.35201
           }
         ],
-        "object_sha256": "64975ea1ea2c2f44de85c50759e5afa3ddec8fb469b537bbb6710681432c87cc",
-        "linked_sha256": "177c6c75f21ac3b4b22ecb6b8326ba1f53ee9abd4ef69607480e1bc0728a779b",
+        "object_sha256": "3ec6097b0aeeb117717beebe25d8cf29c8cadcb36c906deabbb8fb960cddd911",
+        "linked_sha256": "8198111c9b03e5037a7eed967ca05c34ca21180bfc2e0426c233107c62f4a3e5",
         "target_object_sha256": "9f92b0f76e97c0cf0b12a8f451cdc098d1c732fdb557601145d6f4d09dab07a4",
-        "diff_object_sha256": "95225ae3769b37b7cb315ae4af2736c8d2acbf79ebf3ef2c9414c884885efb68",
-        "diff_sha256": "9733278d46bfcc6f6875ed60441416707d97c52e4107662fa01ac36ec59844fd"
+        "diff_object_sha256": "44912f895df0e8f189060363b2dde224f9127c5cb2b6890936c75d06208a7d4d",
+        "diff_sha256": "aa4743a2041c8d21250dd2b298f62a68ee6eb27db763b6133b876f5ed77bfaba"
       },
       {
         "id": "compare_felocale_readstring",
@@ -9667,30 +9667,6 @@
         "target_object_sha256": "3e83186607bf6d71439d7e930ddcf2efdfa2e6134162718cd41744a01b9b0200",
         "diff_object_sha256": "61066ac49bd273ba743714741f68c0004c558aefb9669106969b0df0348adda3",
         "diff_sha256": "7022bc2af6cfeab86e95c13837591695e1ee48dc8d2c977a348894f510332e5d"
-      },
-      {
-        "id": "compare_memcardpopup_display",
-        "functions": [
-          {
-            "name": "Display__16CMemoryCardPopupPCUwN41",
-            "address": "0x801a42e0",
-            "size": 340,
-            "binding": 1,
-            "compiled_address": "0x801a42e0",
-            "compiled_size": 316,
-            "target_sha256": "caaf160def9cbd32baba97b84c11cceb372c71e3c5892f5baf69810cef80770d",
-            "compiled_sha256": "bf9167d945e6daff01b3b4ebe56d2fac2ae48ab644c97cc02b95b64ffc8fb3e5",
-            "differing_bytes": 220,
-            "status": "partial",
-            "objdiff_percent": 77.08235,
-            "fuzzy_match_percent": 77.08235
-          }
-        ],
-        "object_sha256": "a0c6fdf5e8a5d8c66f268cd22f484016db7bf24c37e0d065ba2db01bc44db7be",
-        "linked_sha256": "b491b5ad67de244d5a40b407a2795483a1c3a69f6b70b68b654487379d8e7525",
-        "target_object_sha256": "7be3efb2c1d8634ce1b738c1a93b564a78f752c9016441ee324486a9050cbb8f",
-        "diff_object_sha256": "cfb6deebd7b6455931f497626c0d0cdbde8902da883a3468f400d54cb20b04cd",
-        "diff_sha256": "b1f8ddb8b286e44b005b82de1d4bb0f00bf1f121cfa53e36e8d26d666e9bb02a"
       },
       {
         "id": "compare_cpu_detect",
@@ -9861,54 +9837,6 @@
         "diff_sha256": "31a090874bd7b1583a206f6911db73c3c7703ddc6db32e35974c8ef9c9d59a82"
       },
       {
-        "id": "compare_ai_CoverpointWalk",
-        "functions": [
-          {
-            "name": "WalkToCoverPoint__19CCoverpointBehavior",
-            "address": "0x800f1f08",
-            "size": 1164,
-            "binding": 1,
-            "compiled_address": "0x800f1f08",
-            "compiled_size": 1164,
-            "target_sha256": "11759870f560eea77fda3d48365d29445dee9de901f1bff7e5d0fc17a71cd142",
-            "compiled_sha256": "b77ddb8caf8112f56b3aa87d03c6c9e784563379113e3009459286eacc25647c",
-            "differing_bytes": 121,
-            "status": "partial",
-            "objdiff_percent": 93.621994,
-            "fuzzy_match_percent": 93.621994
-          }
-        ],
-        "object_sha256": "0d21834609692a7e66156c043e6309c2d765eb8dff23cd9a67729f263bf73a8f",
-        "linked_sha256": "f23a2b324486c537afbf7e7d05fd2c9152cb60fd42afe3cac535e3180c06d853",
-        "target_object_sha256": "fb4cfd08431b5e2ac6dd2b00bdb8b8c9a6ec0a71478e756134333c590aacb8fd",
-        "diff_object_sha256": "4f3e87b3caa9a42a2ef5f15f5722d33aee3f90f156b84dc333da8b1aae2ab632",
-        "diff_sha256": "5e6f27b00214d8839b2939d0a4f7f9a2a9a3459d98950681e945cb0e4089b92f"
-      },
-      {
-        "id": "compare_ai_CoverpointByType",
-        "functions": [
-          {
-            "name": "ChooseCoverPointByType__FRC8CVector3PC8CVector324ECoverPointSelectionTypeffP9CAIObject",
-            "address": "0x800f2bac",
-            "size": 1068,
-            "binding": 1,
-            "compiled_address": "0x800f2bac",
-            "compiled_size": 1084,
-            "target_sha256": "34561764c816bbe653832a906ac3617820b55e325b32ca52163b83cad0f5e70d",
-            "compiled_sha256": "c7c75a00a46872ccb5fd68e3ec16858019102959b535e4dec8a279215d83f35b",
-            "differing_bytes": 403,
-            "status": "partial",
-            "objdiff_percent": 91.644196,
-            "fuzzy_match_percent": 91.644196
-          }
-        ],
-        "object_sha256": "aee4cd736551386e1a8737db728e46c0b00bf31df70a0c5b4603b233dcddaad2",
-        "linked_sha256": "2870f1a189bc4f69550ddad208d7b8692395785326f00d006bbddad54ed2733b",
-        "target_object_sha256": "b33f5113286aacff20c783d54614d468408fb87dea5447b1e319f88fe1203c6f",
-        "diff_object_sha256": "ac1a877f8831761f71394abaf54662b603c6b6cc446347566117aa624c3f5e30",
-        "diff_sha256": "4a46d6b037ca36dde7bfd200df7dba69bfa520edfe0eeb231969aef3c93a0bc8"
-      },
-      {
         "id": "compare_script_sound_dispatch",
         "functions": [
           {
@@ -9961,18 +9889,18 @@
             "compiled_address": "0x80108270",
             "compiled_size": 552,
             "target_sha256": "e583ec232161583bdc00acab24df1a35a9c120a8bb2fae42ba03c8cc85c32aa6",
-            "compiled_sha256": "76f8618c9bdd7e21002e00b80574966c972d719d23761c25c280d887f0f1b596",
-            "differing_bytes": 488,
+            "compiled_sha256": "0f0ae93213fcac844056836ff3f42ceb62e5dfff8b07e6e6fe5197ae6aa08b8e",
+            "differing_bytes": 371,
             "status": "partial",
-            "objdiff_percent": 91.68148,
-            "fuzzy_match_percent": 91.68148
+            "objdiff_percent": 97.25926,
+            "fuzzy_match_percent": 97.25926
           }
         ],
-        "object_sha256": "0ea5bc46f21e6281d3e10e1252db477bfa2fe041e5c81dcbb4b4f39950718c33",
-        "linked_sha256": "3066c7804a0e0fad9d760d0680f8edbd90e4e7b5bb6375dd8403502e2c964299",
+        "object_sha256": "5256f211a88741ed0d3572a3f82521d77724a3729ffaf47608bb19adaaab9d3a",
+        "linked_sha256": "1def4255ee29b4fb9446ee4ae66b79a8b5ed45087c720c650728735dee12bda3",
         "target_object_sha256": "14a4ea6aec56d2a55b1ad0542db6caa0e27b01ef6e97886838505d9d6edf67ee",
-        "diff_object_sha256": "2abaa3a05013b7392441657706c948fce35f7a29ab25a4c858a32dd3f632ee49",
-        "diff_sha256": "33511088e1d63c7939eb25be4f00f3f71b8115eb4f3cfa8611f9c03261cf273f"
+        "diff_object_sha256": "c9304d16ffeea984a5e43991fed437b02f22dcda551d013c3cc62e9600bf6d69",
+        "diff_sha256": "4a9841f6352932c8078c26080cbfc2f27c5d0201d6d72dad2493c40b25959abe"
       },
       {
         "id": "compare_ai_BotAim",
@@ -9983,20 +9911,20 @@
             "size": 292,
             "binding": 1,
             "compiled_address": "0x8009ec08",
-            "compiled_size": 288,
+            "compiled_size": 292,
             "target_sha256": "d75dff5fefdad29a1df6b2a4ae3166c882e8c158ee2a7833fa133c195f7a2d57",
-            "compiled_sha256": "fa5f378dfb5853ff5bd65bfde63b43ecd784484da95881cb9bf9d46360941313",
-            "differing_bytes": 206,
+            "compiled_sha256": "34649df00fc4c065f15a38c40324143252c3c343e5c3f862691dff109886e6ba",
+            "differing_bytes": 35,
             "status": "partial",
-            "objdiff_percent": 83.328766,
-            "fuzzy_match_percent": 83.328766
+            "objdiff_percent": 95.72603,
+            "fuzzy_match_percent": 95.72603
           }
         ],
-        "object_sha256": "9b5bc3d477bb1d62b2664b3ad3f7087955a640cc687a64a5c45d6a65b2a4bf5b",
-        "linked_sha256": "ba83d15c26def23cd48183bbbef69efb9b10cfb2872e92f621e6b155236026ca",
+        "object_sha256": "eb93c69619a64aa1b904147ca280985097c7d22f9953266c2bff2051602d4112",
+        "linked_sha256": "25697a2fbf1bed68f4be37dc074ad2dc7d9e999012489962af828ab691fe855e",
         "target_object_sha256": "963d80e06110ecb20cc5ec29de87a696510cac46ea65c16e2d12d2e9cac2b0cc",
-        "diff_object_sha256": "d1d7d5d95397005b4454f9e35cd4afe567512572362f6b29a7c015377420fca1",
-        "diff_sha256": "6e82850e46df7f068a918dac44272023e062441faee41beeb2d907389bf1c89b"
+        "diff_object_sha256": "27aadf5738bfe7e95a5e4af2d2d1db8fc1c51c8c51705e602da31199ec9e47f0",
+        "diff_sha256": "624ece1fc078c13e2c761a2cb1c27be52b2490e0c702e7d26b665a616d5e6864"
       },
       {
         "id": "compare_trigger_proximity_update",
@@ -10417,18 +10345,18 @@
             "compiled_address": "0x80176358",
             "compiled_size": 496,
             "target_sha256": "37b7a6264593c412f6829c4f4a4050f32598a2cf8cc7baa2d256aebd030f76ce",
-            "compiled_sha256": "55237fb1aba19fe5b204489079e6a4b0102a4f313887d5c6401b2fbfe3e2cc72",
-            "differing_bytes": 82,
+            "compiled_sha256": "6b13a5887e06f12241915de06798e69b2a52934115425376ea2bb99198a62534",
+            "differing_bytes": 73,
             "status": "partial",
-            "objdiff_percent": 95.48387,
-            "fuzzy_match_percent": 95.48387
+            "objdiff_percent": 98.104836,
+            "fuzzy_match_percent": 98.104836
           }
         ],
-        "object_sha256": "82eda26e0f0bbc005c4a5e6a57b46e74168fb03f5d0a2c6e2b61aad2cbaed55c",
-        "linked_sha256": "6d17dbc72a3678b1df2fe83a3b627618aa70123ad6fb7893a5d9b08c6030258a",
+        "object_sha256": "c82e24ac1b5dd0bde82401314db97062f4d832b61b3b68e176981f180f3d77a4",
+        "linked_sha256": "5f6131dbd62ce09e4d056402718b88fc6542d3b16899e1687225a6b7f4b950b3",
         "target_object_sha256": "d2ee232ad93484df8c84c8d066fd964728ed018aed276c0bcf163903b4ed580a",
-        "diff_object_sha256": "7369533c1f0346b772deab69808d618dc6627fe7314664aed140f145638c73cb",
-        "diff_sha256": "cddca50408fddc762bc6dfae0d2ce64b5c96c8451a00560341582e885a7c52f2"
+        "diff_object_sha256": "70a07d9f8558633b86a7f89e1f5550f20acfabdaf9c3a5dcc83c618480f3aa82",
+        "diff_sha256": "578150e37c7f5751ef2d177febcef63ea8231bbf04e853b94c742118f85ace6c"
       },
       {
         "id": "compare_camera_point_visible",
@@ -10549,30 +10477,6 @@
         "target_object_sha256": "3d43c71a1d71cce36738022d59a8f3aa661e82a9e32d13486eee12794f646d4d",
         "diff_object_sha256": "6bb57a78789c3222f678def8d6d7cee34b19e83f7ae20ff3b92e5ff314a5476f",
         "diff_sha256": "f2e2d00cf44dfee4f87d7628101ff63f32d3c97cc9233776cd1e9f1c29269beb"
-      },
-      {
-        "id": "compare_ai_BotCoverVisibility",
-        "functions": [
-          {
-            "name": "CoverPointHasVisibility__10CBotObjectRC8CVector3",
-            "address": "0x8009e3ec",
-            "size": 376,
-            "binding": 1,
-            "compiled_address": "0x8009e3ec",
-            "compiled_size": 376,
-            "target_sha256": "85d1874532482e8cba2d811741a043e93d916e3998cc71d2f978f673164e2f12",
-            "compiled_sha256": "54ae246b9eb517e19bd31daafcc9d4090c48faef5195379d8a234fb124239743",
-            "differing_bytes": 107,
-            "status": "partial",
-            "objdiff_percent": 83.52128,
-            "fuzzy_match_percent": 83.52128
-          }
-        ],
-        "object_sha256": "726f703397d2a3e2a9f9f2ef15c8824aca61cf7b61f3a9bdbdc5c613bd6692d5",
-        "linked_sha256": "634dbf0680dc8d81e83fc834ea9acb85ddab439f776c51bf2454a0b4fbdf36b3",
-        "target_object_sha256": "92ee273f38a2f0c1a00b08390ce93c11400f9df60d749a20089caf04fb97bbfa",
-        "diff_object_sha256": "e179034114d8473e08fb8705c85731d9eda107e8c25a0801c1c9cee23493e07a",
-        "diff_sha256": "1ed2e0c192190c547160d748d7007b475ef277ef1d25aee0a58832f99d5b7f7d"
       },
       {
         "id": "compare_screen_safe",
@@ -10707,20 +10611,20 @@
             "size": 724,
             "binding": 1,
             "compiled_address": "0x800a0380",
-            "compiled_size": 708,
+            "compiled_size": 724,
             "target_sha256": "09e3e3bc8da4d7c312332c8136fb265e09ab733edd81dabc0c14813f66855490",
-            "compiled_sha256": "914296b27a74bae7fd9d7556cb44a6cacfbb8942be8954cc2bb0d89af3345e8d",
-            "differing_bytes": 331,
+            "compiled_sha256": "218d24397c574a867899cec57e1afd88866e539d7c68558acceaa92d4ae63bb8",
+            "differing_bytes": 60,
             "status": "partial",
-            "objdiff_percent": 92.67956,
-            "fuzzy_match_percent": 92.67956
+            "objdiff_percent": 96.093925,
+            "fuzzy_match_percent": 96.093925
           }
         ],
-        "object_sha256": "34dbe9d7c67f6782275c8fadbb7b43c8d2ff9fdbad6f47c47b7530b34508cedb",
-        "linked_sha256": "46e13ee77157d850678580d52bcc4d0eb621c047e0236d9ad2b74e42a4266404",
+        "object_sha256": "945b6ffd388028b6993f386fa3bb7ffe8e0c3cea4455f0674226d57a1eb62af6",
+        "linked_sha256": "f04a0eca8999f8e9fe193b803616332b9013ed0b90e754fa145aa0e1d1f529c9",
         "target_object_sha256": "5cb9cf47cd0629799cf219987a8d150de058b683aec882d635a7675a4b89d125",
-        "diff_object_sha256": "4298cc5e1c518c5232a5304d921156fdaa9fdcdbcbfe7ea4162625a0397c1d00",
-        "diff_sha256": "fdaab503915b7994dacd4bed82d2a24955f41e9fe0bc7dab0cc997392d450612"
+        "diff_object_sha256": "c2fdd204dcd042c9a961f61057c17208aeb75850f6b3a41d507c3273c0a5be14",
+        "diff_sha256": "c322bde65533ba14dcfe005550c73f027a70de9858344fdd52985bd6265f53a1"
       },
       {
         "id": "compare_moh_main",
@@ -11166,16 +11070,16 @@
   "dol_sha1": "6abed07aefb9be8cb2cd3c4e0fa53a1fde8db04d",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 2434056,
+    "matching_code_bytes": 2437004,
     "total_executable_code_bytes": 2492032,
-    "percent": 97.67354512301608,
+    "percent": 97.79184215933022,
     "categories": {
-      "reconstructed_game": 1987556,
+      "reconstructed_game": 1990504,
       "restored_library": 446500
     },
     "unsized_assembly_bytes": 13496,
     "unsized_c_bytes": 244,
-    "matching_functions": 9791
+    "matching_functions": 9795
   },
   "input_sha256": {
     "config/GR8E69/AICallbackStackSwitch.json": "18a48f20613c08ab0dd85bb0251179f36a4aa1270df4b6b44d19d90ece7d9831",
@@ -11503,6 +11407,7 @@
     "config/GR8E69/ai_BotCollision.json": "bb6e440f3fe3aec7b91a026877cba13d279bf1897cbacde80a58806fa425d34a",
     "config/GR8E69/ai_BotCoverMovement.json": "44d27769d8602db022436f20f19156a909c2e29805100cec32bffab95a088aa2",
     "config/GR8E69/ai_BotCoverTeammate.json": "4b5e29e770edee213e25d6198a304a74cc3096270b3c5b2d74bab0ba4c4203cc",
+    "config/GR8E69/ai_BotCoverVisibility.json": "b42d34c3b8a3d4648dc94b8abebc15c504fbd0f83b50203a80a327b3c7dacdd4",
     "config/GR8E69/ai_BotDead.json": "88dcb10053942219df22c2875a79621bb070ec8c260cdf25280d85e9362481ab",
     "config/GR8E69/ai_BotDirectPath.json": "0a90f57027687d653fc5fcf95e89fadd2cf32cd16ef62a3e92f55176ba4ce8af",
     "config/GR8E69/ai_BotEdgeGeometry.json": "aebf4b7cef70fa948afb69f5541b27a62e8964fbd884018aaf414c54fd224006",
@@ -11610,6 +11515,7 @@
     "config/GR8E69/ai_CoverPointPosition.json": "02f8910512e55b591834a28b253bc2d94888feee8570d9c927ec53270706982b",
     "config/GR8E69/ai_CoverPointProtection.json": "7b605624612d5ea2a02255a997adbbfdbb9c92a3c7d3670e270d3ca70317882d",
     "config/GR8E69/ai_CoverpointArrived.json": "464a1f398b83c33ee3a466ba0d2c4ad674b1f5e4f0857accfa949d56754227be",
+    "config/GR8E69/ai_CoverpointByType.json": "4f33ee08c64cd2337a61d44331a842fe2668611feaf44c3a03678060266c68be",
     "config/GR8E69/ai_CoverpointCapabilities.json": "b3d80445166308f69165356256ffed1f4983fb5b6d1540f4f1bda31bffa7c91a",
     "config/GR8E69/ai_CoverpointChoose.json": "cc6a36a8828b62bb80c18396fb68f92def0d95468a37767a1190aec9fa54dc6a",
     "config/GR8E69/ai_CoverpointCtor.json": "ffc2f342faa217ff22e804b17c51a5f05bb10a62b0fdcc63d9efcbae53f1ffe4",
@@ -11627,6 +11533,7 @@
     "config/GR8E69/ai_CoverpointTail.json": "453cd5fa372b6aec333c359bf5b748f323d1ebf7780d6c62434ee188a83d62cf",
     "config/GR8E69/ai_CoverpointUsefulness.json": "ef3a87e61908f94127a1408da92740bbd278de9b914231d768b44920c4a42e92",
     "config/GR8E69/ai_CoverpointValues.json": "5aefc45ac6e414c2ba1f71b5bc8726aeb9e628b0738cbf2623f2dc4a3dfaea41",
+    "config/GR8E69/ai_CoverpointWalk.json": "bab3ed67e969cbcb158044511517e3e9d0b37b425856a18586596e5925ed4792",
     "config/GR8E69/ai_CreateBot.json": "beac65f45cf55208c3b6bb6e974b1a78ac4500f068aeebb79be688b7fc680fb5",
     "config/GR8E69/ai_CreateBots.json": "1ebf3eeeea8de075fa29bdf125e4538e7f6e9d315f4b67b0c8a78ac45e977915",
     "config/GR8E69/ai_DestroyBots.json": "1112658bec60fafa67357368fe2a26be29f5ad006d36ff8e34b403b868cfec02",
@@ -12030,12 +11937,9 @@
     "config/GR8E69/comparisons/ai_AIFilterPlayerCtor.json": "9966e9f351734b75008ba34920d95d94317a8c6de89fb9f021e75d6236d7ae29",
     "config/GR8E69/comparisons/ai_AreaPathEdge.json": "2f8aa81fff14fbdb8fce7689c567a9d06e73765e69c43b6a667f522b1f2b8c96",
     "config/GR8E69/comparisons/ai_BotAim.json": "d95fe32c06c6d78b0dfec9db2b71139782a091ca35ff94b09a99c52322cdbaf1",
-    "config/GR8E69/comparisons/ai_BotCoverVisibility.json": "87792ec8df755a73fb8d86b4efa6503df14eaa1b77ba25fb04f1fc45f23b4df5",
     "config/GR8E69/comparisons/ai_BotInit.json": "636c00127e67dee5cad9fa948ae65ae2850a3d6ac17f7558fc8e675f7d69a3dd",
     "config/GR8E69/comparisons/ai_BotInitJumps.json": "32f7c7defa3017ab400d48a294443f3d2e9449d4d7a189f63feea550b639f454",
     "config/GR8E69/comparisons/ai_BotRetreatHealth.json": "e3611c2c4c4d267afa98c6921af573c5899762268ca249f97455fc45bacb87f7",
-    "config/GR8E69/comparisons/ai_CoverpointByType.json": "bf2080687462aff24a044b40511c2c79c38d0fcc31a123f15bbcdda394b6f8c0",
-    "config/GR8E69/comparisons/ai_CoverpointWalk.json": "79408169197e466ffa14b641a4f7cc22fbc1935ade78741fbc709b09c8067372",
     "config/GR8E69/comparisons/ai_LaggedUpdate.json": "e7ddafa984fa32ef331e641f1c864effbfc4ebdd32aa873731ff8c01e8fbd12c",
     "config/GR8E69/comparisons/camera_point_visible.json": "21410cb30fad13a2993b86eb58d77e1363eb4cb274f820f940bc39a51bea7981",
     "config/GR8E69/comparisons/capsule_visibility.json": "365e54e674d10ef480abfe10d4a598fd7edf4d651d85bcb1c57201b45df1cf3c",
@@ -12058,7 +11962,6 @@
     "config/GR8E69/comparisons/hud_draw_hit.json": "775e172f309051f25337bc977320d27b957b6996eca8a4a147e06e64e843b4eb",
     "config/GR8E69/comparisons/ipad_restore.json": "b51af5f2ac332630cbecbde069182a4ceac3c6cf5f4325d4460d82de70129eb0",
     "config/GR8E69/comparisons/mallocinit.json": "ef32152272b34de91e401bb80a79abba89f95d2a5ab2c176364b644b17d38d67",
-    "config/GR8E69/comparisons/memcardpopup_display.json": "ec3635be8ec0b99058e0796ab22c25f34f3372264fa0cabb317cf7053f2df2a5",
     "config/GR8E69/comparisons/meshparticle_clear.json": "b831dab457fbc8b5b82e2fcd663c77fbeb5f85991b83921d8ea8ebb04a23f1bc",
     "config/GR8E69/comparisons/mix_row.json": "9df5c78ae6e7fca49ddb92a31170fe47d8baff05a175149251c40e012dbb6e51",
     "config/GR8E69/comparisons/moh_main.json": "54a0878be5a3647331a4cf50e5342a7f20a7c4766abae2172442f69aacf9a0d1",
@@ -12081,7 +11984,7 @@
     "config/GR8E69/comparisons/sound_sfir_coeffs.json": "6f146072530fd3cd0c4cbfb3d3678eeeba37d75095350fd59def94cc698e8be9",
     "config/GR8E69/comparisons/startup_mainloop.json": "f303e39082a2aa93bd63fac8c9a7e3538d7ed29e91c983a9671cae96f7d3a511",
     "config/GR8E69/comparisons/trigger_proximity_update.json": "5b7865e9f631827d7f947c4e4316d480d273c5112cfa522c70a819d0c0ba70c6",
-    "config/GR8E69/comparisons.json": "4cd9514e0ab4bd94545c665ffc3823955f19c29d1fe6164936c451565838663a",
+    "config/GR8E69/comparisons.json": "7f6c507e58088412f0253bcaa847820802d94a9ff84f2c598ab2270cdeb2fa25",
     "config/GR8E69/compartment_clamp_color.json": "57e8fc5d6c7f26900bc695bde6dc0f6058bbe17ab71d8f31bc140d28e98665a1",
     "config/GR8E69/compartment_class.json": "e200db3922574fea1fda296621d88f1032c34b49d2d8771f4ecd73d2ffb94f23",
     "config/GR8E69/compartment_cull.json": "76339ab5143d324a2731d507b3fac8662e1726a65a1e1d18b515cefb192e3a5a",
@@ -13292,6 +13195,7 @@
     "config/GR8E69/md5.json": "c8e6e2f4eb9c41f917626bf7924787fa4654c663dd466d4377f67313eee22506",
     "config/GR8E69/mechanic_checker_dtor.json": "8fc876c81a9cd288b92bd4ef7c46ca29aa3dd18df8e5b3a658a17a82fe8c850b",
     "config/GR8E69/memcardpopup_class.json": "0c7904e38b3a77bd1992d0cb0941e261e17df7de5fb0bc71cbf5728ed7514d00",
+    "config/GR8E69/memcardpopup_display.json": "cc77e7808eaca9c09c0742f9dc8689009f41edf144c1e832493a5abbbf9e0dc0",
     "config/GR8E69/memcardpopup_reply.json": "2c5628e6f282c3b60d19c58c404f68aae61b1ecc8fb84d4d4f83d2bec9cbb2af",
     "config/GR8E69/memory_pool_reset.json": "77f3cf9188854b61e09b135abb9ae563e3ad46da0b0d3ed894aedf75a184ada0",
     "config/GR8E69/memorycard_selections.json": "c47a9303250c8f710dd1766902a5312755982edc5af64ec525059a48d61e6bbf",
@@ -13759,7 +13663,7 @@
     "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
     "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
     "config/GR8E69/profile_total_reset.json": "cfeb7e9dbec7b72dd096428c97077c7904b7037279d65ac6ba9eefa256011412",
-    "config/GR8E69/project.json": "f5132726a1718fbcd4b89b9dbf0ebdb881c398f4c89973cc70af32b7c0eb1d12",
+    "config/GR8E69/project.json": "170140f763f05a7eb4f5b16eeca0eab3101078c9aef2a7be7289b3d10495b2b7",
     "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
     "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
     "config/GR8E69/projectile_exclusion_pair.json": "99afd0db09aa6eccc73fda17bb9ac1d24a6fe107780f8cf54fb758360cd20ef0",
@@ -16436,7 +16340,7 @@
     "src/ai/BotAddHealth.cpp": "c89cf194780251322ebf735a8bc5e76ed6850b762b014aa47de9dd3b1e44fbfa",
     "src/ai/BotAddLink.cpp": "b27cedb7624595b6d4218e6a4e93e0f7d90f63834198e6d6b94b2d7cdd1c73fd",
     "src/ai/BotAdjacentEdge.cpp": "2bcf0feab1ab03b2da6005e2be77b9a790f3546d5eb59097a5eb94c150a54100",
-    "src/ai/BotAim.cpp": "940e553072ba1f3416dfed50e317fde01755a22dca24f0f3d34364311e551d79",
+    "src/ai/BotAim.cpp": "44cab2ce13ec0e9dc7745be83658d22cd114508a7ed12e137dd55d882aaaa84c",
     "src/ai/BotAreaA.cpp": "a6616d650ebb578871dd8b2d575cd7c03b9a18a1589a38e4a0946845410e6150",
     "src/ai/BotAreaContain.cpp": "d2221b8dfa555737846a62c47bbc2d850b7de6907659dd740ecc3d8af00baa1e",
     "src/ai/BotAreaHeight.cpp": "8be5d6a73b5d00c0584759cb92a5090694579f73cbc3c08dc3cec801433cd16a",
@@ -16456,7 +16360,7 @@
     "src/ai/BotCollision.cpp": "dadb9b47a475e574662a88d1f0c1c4a1a98b9bab5c8f19922364d110ffd394c2",
     "src/ai/BotCoverMovement.cpp": "8b90737c2b179c16674b5c98adbd1e0a9eca1138b8358425010a3c0a2de56540",
     "src/ai/BotCoverTeammate.cpp": "83588fd0fb163c9b1d65d43d37f966115802c3d2e31de84c10a7da8c0e3156ec",
-    "src/ai/BotCoverVisibility.cpp": "3ff15c5aae2b348f5732191bfea35af835e9b948021f14d26a654fa5c785d85d",
+    "src/ai/BotCoverVisibility.cpp": "0085f5670772e9824f20da9ab96a80d6aff834a6ac0c50e4aa09c57c3d279640",
     "src/ai/BotDead.cpp": "f437308e7897021a39876453cad1222c43fc1e97ff6a8275c78fec4fe4b26612",
     "src/ai/BotDirectPath.cpp": "3e06d296ef0d3a3d41f123b9169db437ccc172a2d1a28c942a4df351975aed19",
     "src/ai/BotEdgeGeometry.cpp": "112197d46918bc5d6649e1c6d841fd350af72ca816aeb86750d84235e1415732",
@@ -16480,7 +16384,7 @@
     "src/ai/BotInit.cpp": "779fcdfd03734ae002846f66bfcee63420bb2bd9a443517d677a723a86d6debb",
     "src/ai/BotInitAI.cpp": "f9c49c92aec9f0621bbc200714212b974cf88ba61168f4b24e5e6821cc31b940",
     "src/ai/BotInitEdges.cpp": "1cb89b1cbd57b966d1c77a5aba692aa0f2f096d742afba92424ba13a5349dae6",
-    "src/ai/BotInitJumps.cpp": "a961b25fa5ef75ee4c6ca25d870124a94cdac929b3bfda93d57c8a341458ab2c",
+    "src/ai/BotInitJumps.cpp": "83f43a37e51843f212c09c8ae04a2b009ae9df1d8cd92b6910470c2efe2679e7",
     "src/ai/BotInitStates.cpp": "7bbdd0d328a47155b31e84f85cd5617949b48ab5f76fd12727def85355f2f52b",
     "src/ai/BotJumpLinks.cpp": "9a8a5e3033238ccda854978d72c566d7566bd32d9a8b114fa5c4d596ef972463",
     "src/ai/BotJumpScan.cpp": "7440ed3be9b70e87880ce71649c764cc72954994be4a054eaa7190103c16368f",
@@ -16558,7 +16462,7 @@
     "src/ai/CoverPointPosition.cpp": "333234fd88788c5835b2f43937aaed755373007d6b45c9bd368cca74cd49e572",
     "src/ai/CoverPointProtection.cpp": "6094c5f4fe22672d04a9aa2887ad535c380104ec157f94622c98746dc8b8b43d",
     "src/ai/CoverpointArrived.cpp": "f9743664202244a90d58a54182b030a5e1e5527086ad0e3c5ab3e47d1d9a2e6d",
-    "src/ai/CoverpointByType.cpp": "d3d7c4bf7ebe8ad937848175c015bbd2287879f0eec26858e74dafc724ed6a9b",
+    "src/ai/CoverpointByType.cpp": "2da56bdc242423f8d3f0f11d944b3570e9e41a4e3ba0b912291c57259236976f",
     "src/ai/CoverpointCapabilities.cpp": "0fe0f52ed2314a99c2a4ed3634b0ffd5da211acca26166e13568334c74eb61d9",
     "src/ai/CoverpointChoose.cpp": "b8502479923d2310caa57bf06729caaadbd0d00b42de6940bb0c66cb48dd0031",
     "src/ai/CoverpointCtor.cpp": "c39600cf3a80cd6e33e214c98cc787d4cc3815b724f3117570a7877b9636eb34",
@@ -16576,7 +16480,7 @@
     "src/ai/CoverpointTail.cpp": "6fb11951571ebb7e0b7908a3be5c707933ad9af91fc6431e847aea3796d946f9",
     "src/ai/CoverpointUsefulness.cpp": "739a3ce022e09f8c95f7e5b0442ff9349ecd61193f3ee06b78749d284cf6731c",
     "src/ai/CoverpointValues.cpp": "df2fd5811cb87141c6588240fb2a897bb78c7281f4d79aaf91dacd879593f730",
-    "src/ai/CoverpointWalk.cpp": "d11ef031a4f0f4450a837442ed2b6861cad89310f2252468ade68277cf27811f",
+    "src/ai/CoverpointWalk.cpp": "55c7fee3da6c40f875d00bf7ac6ef42c744d184a0c234effcc54e524fa6582b1",
     "src/ai/CreateBot.cpp": "8f0296a0631c1a945fc4895b8408e4254523ee5e48159967700d57dc6fad8c9b",
     "src/ai/CreateBots.cpp": "bca969cd0e9f1de0f18edb93480d5bf0feadedea51d79bc00d1e3cc7e84c137f",
     "src/ai/DestroyBots.cpp": "ef8871c40db76d5422a2362054089efce52aa772246d97bde7c8ecea339d30c0",
@@ -18000,7 +17904,7 @@
     "src/frontend/languagescreen_ui.cpp": "e5d143de93c660193a4e1179ce45bbe02352c6981584af3e1c65d28829652c93",
     "src/frontend/mc_getname.cpp": "117e60c8a600ab7d5eb1733d4c259ba7cf2c65a94b0ff58dd99ecc1a0ceb515e",
     "src/frontend/memcardpopup_class.cpp": "64f354488c3bee5a69e322b33373e7f2d9e3b5ff1a89120910db1754f8b87b47",
-    "src/frontend/memcardpopup_display.cpp": "ed25847b63f5a9c3d071a045b2fef4a5658c6a4a1c86dba3beffffcfab9f8a8e",
+    "src/frontend/memcardpopup_display.cpp": "ae464deae6e4ae498f67f0fbd33444de7658bdea0e9306e7a2adedeb870a4059",
     "src/frontend/memcardpopup_reply.cpp": "354aba7911fc8c62b93fe6ffd6ef445d0731f8cb4473aa9bfc5e5a9affb124ec",
     "src/frontend/memorycard_selections.cpp": "459a9a643eb0bdb147ce62138e083e065cb122e9230be9624a454d9cafa8fe1c",
     "src/frontend/package_handler_dtor.cpp": "1ab0df43042e994c787328d5435273b8939304da50419f64a89b7242b8a31012",
@@ -18299,7 +18203,7 @@
     "src/geometry/capsule_test_sphere.cpp": "8f88e07898331ef5141f86396afe7df6784eb36364908f210dc2bc0f48ffaca9",
     "src/geometry/capsule_test_triangle.cpp": "27bfc2ce10e795fd1806f01c35add2ce90df492bde1c463d6bf9cb676b1bd660",
     "src/geometry/capsule_transformed_copy.cpp": "10864e2980ad6e5dba02775d5e66d8bafc4aa3eef89f347279dc9f1079bd8d15",
-    "src/geometry/capsule_visibility.cpp": "4d50aacbf8c81b1ce751bdb679754fd30eee2532d02b42f9a77105553175c74e",
+    "src/geometry/capsule_visibility.cpp": "fdf3659464442eed63de6af070ce8712ffe53301940611d48c88fff8ec334de6",
     "src/geometry/cdb_box_ctor.cpp": "68662f064fb827bb40c5713b131f3f52d8c9bcea158fd5e8af66b806234dbde6",
     "src/geometry/cdb_box_line.cpp": "c72f6d7be7ff822d73e6e280bf355560e48b79797b2aca1df1cb6a0596b4603d",
     "src/geometry/cdb_box_sphere.cpp": "f3e96a0c81f803058286d3469b87c57ec4a2af33bb2c051e018ab9899f4ccf14",
@@ -19676,7 +19580,7 @@
     "src/script/soldier_set_current_weapon.cpp": "489c5c81a3647a0d1139da3496858e16a273e032bcfc5c2bffc66aefb75faa74",
     "src/script/soldier_setup_grenade_shot.cpp": "c660d95c5dfa68c2b6686e62adfe022329f7408e1790288130453000f6666185",
     "src/script/soldier_suspend_aiming.cpp": "774f3d830ce341209c47d872b2f6d7c6ea2a89e69c14711441564074dc2d2bb1",
-    "src/script/sound_dispatch.cpp": "4835014cb4068f8f5a1a6e0a10e76069ed40c54bc9e66d83bb2b47bc83d0b11e",
+    "src/script/sound_dispatch.cpp": "346d5f4c2c3b37c1d47239e68db26c0e93d7ada1bf268e3253b6113facf569d6",
     "src/script/sound_from_trigger.cpp": "cf2fa499cd74e53035502d43d2f270740db43d690f868b4c6e51e62c4c2e1c6f",
     "src/script/sound_from_trigger_stub.cpp": "d3fb79500fdba4bb141fac55df0ca179b259de9074fcba232a9ddd3db78445d7",
     "src/script/speed_relative_to_player.cpp": "f1e92b268dc1c192ee2a1e567d9ad9130b89066598aac8b7907fd01332b90340",
@@ -20629,7 +20533,7 @@
     "src/ui/hud_bullet_stats.cpp": "657d9ad4d648833f0f08c1f8fe8719617240ae69679b8537651d78fa656e3c3f",
     "src/ui/hud_compass.cpp": "af84287f5cc6481bd0b64ffb7cc17d92aa343a11b02e7bd9bd129b37a79d5f08",
     "src/ui/hud_draw.cpp": "da796dcabb33ce3db5ba67170951c58b91cd6837c9e1df5b86836bcfbdc760e0",
-    "src/ui/hud_draw_hit.cpp": "884339c5ab6c490f45928716ea3eab0db7ed500dc7a5a557e4e253a930f453ad",
+    "src/ui/hud_draw_hit.cpp": "88c43d55ac4702f23e5649e0de057a3ad2cabdfbda5ca3aca9c9fe86dcdcca44",
     "src/ui/hud_draw_radar.cpp": "a06df24c16a0dd75fbc7c95cf0e353ac7b813f749b0ed91e82223f725b869db7",
     "src/ui/hud_draw_sprite.cpp": "15bb893704c1fa5710b765fd29d85b99ab849224b1b2f02798a87e71093a853e",
     "src/ui/hud_draw_target.cpp": "bf7df19bc27100378cba4b61226403f5fcecb4bd803929a9645ea2345670cabb",
@@ -68450,8 +68354,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "05a428c08af3de9d6473cf2c96e8ca97ba2491795c87c428af6d20425301c573",
-      "linked_sha256": "279c66c32b761d95a01184351184ba1a2a142c26635df3f4a7876bb9f63c00b3"
+      "object_sha256": "fda3e921f3664ad3957889de12975a75710705c37d1f5c72fa815fdfdf192785",
+      "linked_sha256": "136a78bf3abe9d35424de7efbbc3f83f76f12bf63be83e116f913db217e5694d"
     },
     {
       "id": "handler_difficulty",
@@ -75296,8 +75200,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "5c684170708a6f5a03f7a5a52a657df32e11951f47910a5ce8848efbf710903b",
-      "linked_sha256": "d068adb73db8c09fb6b671da6592ba5ac3c37ca70c2318c14114c6b1b01ebf4d"
+      "object_sha256": "7169d0b7c350f911d9946349a7ab17e08a1c3ff193dda82a47f31a2d2923914f",
+      "linked_sha256": "09420ce7a5e0577938ad6aa6a9471c40cca53fd0e46ab8a515b4dcb97d59f010"
     },
     {
       "id": "stl_80290350",
@@ -75314,8 +75218,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "9d0fbbc7d12fee1e8f5a22f4199497f562e2c2282ff76d8b41e59ce5480c660b",
-      "linked_sha256": "b2da01e426a09e97463f883cf0a52497870a50dc9f750e5ad583c71f56c3ef35"
+      "object_sha256": "4ff174d26c625c6e2c5f65168047e9cfd59ea29c5ef290ae20dd397fe1430030",
+      "linked_sha256": "82ad07ad7b5381909685b92e0fec4d6a91abc0ad41860aec96088c0b82b8f2d4"
     },
     {
       "id": "stl_802908b8",
@@ -75332,8 +75236,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "58f6ef1f0c2b446561246776f9d71df1298a54513a2512ac95dafcc88f02d437",
-      "linked_sha256": "0dd1564059a3d2154489ff93ae6590f19cb94650b2a17f52873e9e33684d38ef"
+      "object_sha256": "104a864a84b23cb0de0a616bcae22142f455d2f24e4f37ce1d6672d120d85287",
+      "linked_sha256": "d16ef691e7d0aea138501f6044dc897af291ca3493059f8d3d85b2bc5ddb4e80"
     },
     {
       "id": "ai_OperationBase",
@@ -91080,8 +90984,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "f6e1076b1f723322b2497d46c855dcd1a9a841e16edfc7f14b3121b7d885023c",
-      "linked_sha256": "7ee9635afaf05db71563784290b3f9ab0d395be708dc2b3086b41d8c06cc788e"
+      "object_sha256": "a3ca71e2ae5ed31ce67d4c51e6871f7aa2d97dfb8d3c62f4c5260db63401486f",
+      "linked_sha256": "d0743d39353f08714346c8122f23f89845b85808620d2a24de96585b1ae5ff78"
     },
     {
       "id": "cdb_triangle_sphere",
@@ -102894,6 +102798,78 @@
       "discarded_functions": [],
       "object_sha256": "02e9266120abb71fbf8bda080f3920754a4d053d85881d730b0c5cf8d748ed13",
       "linked_sha256": "ec93dec74015f2f0f2759243eba0bffc850b1803c41dc45cc1ed3b00067a3d84"
+    },
+    {
+      "id": "ai_BotCoverVisibility",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 376,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "9aafd90517720317821a8b6e03e29e9aad1e923430ed88aff57bfa8371ce313d",
+      "linked_sha256": "74621084b2ad72dad91429dcba74d1b9d519e9160362aef1577ec6fcc7e19620"
+    },
+    {
+      "id": "ai_CoverpointByType",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 1068,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "018a92a6d8fba92fc04f3b849faee1bdb42ce020d08b2a4df96fc4414c94a12c",
+      "linked_sha256": "6ac8723799ae34bcfea42122692c33c9ca9b06c13d31ce195743863ea08ebd02"
+    },
+    {
+      "id": "ai_CoverpointWalk",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 1164,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "332ba64b7564c7d93a185864d5b59b8f3c387300dee6f253352e126d9329dcf6",
+      "linked_sha256": "b8401bf57a7f98925cda6d13deb2e4ccd168e1c6428241c41fb7dd42f1634f3c"
+    },
+    {
+      "id": "memcardpopup_display",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 340,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G0",
+        "-fno-exceptions",
+        "-fno-implicit-templates"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "9fc9a8c759a90ee21ffd4fda8e1f7d005e754df24b4181a7a667cd6fd081f67a",
+      "linked_sha256": "b3c8ddd8e8aa84efc7d6a613a63eddd5c725869c726124fe3c12816985461c11"
     }
   ],
   "code_map": {
@@ -103045,18 +103021,6 @@
             "size": 164,
             "kind": "function",
             "name": "Init__10CBotObject",
-            "evidence": "unknown-file"
-          }
-        ]
-      },
-      {
-        "name": "Unknown file/.text @ 8009e3ec",
-        "ranges": [
-          {
-            "address": "0x8009e3ec",
-            "size": 376,
-            "kind": "function",
-            "name": "CoverPointHasVisibility__10CBotObjectRC8CVector3",
             "evidence": "unknown-file"
           }
         ]
@@ -103222,31 +103186,6 @@
         "marker_interval": [
           "0x800ef3a0",
           "0x800ef444"
-        ]
-      },
-      {
-        "name": "Unmatched files/CoverpointBehavior.cpp [inferred file group]",
-        "file_record": 189,
-        "file_name": "CoverpointBehavior.cpp",
-        "ranges": [
-          {
-            "address": "0x800f1f08",
-            "size": 1164,
-            "kind": "function",
-            "name": "WalkToCoverPoint__19CCoverpointBehavior",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x800f2bac",
-            "size": 1068,
-            "kind": "function",
-            "name": "ChooseCoverPointByType__FRC8CVector3PC8CVector324ECoverPointSelectionTypeffP9CAIObject",
-            "evidence": "adjacent-compiler-markers"
-          }
-        ],
-        "marker_interval": [
-          "0x800f1134",
-          "0x800f3074"
         ]
       },
       {
@@ -103522,24 +103461,6 @@
         "marker_interval": [
           "0x80193c78",
           "0x80194364"
-        ]
-      },
-      {
-        "name": "Unmatched files/MemoryCardPopup.cpp [inferred file group]",
-        "file_record": 320,
-        "file_name": "MemoryCardPopup.cpp",
-        "ranges": [
-          {
-            "address": "0x801a42e0",
-            "size": 340,
-            "kind": "function",
-            "name": "Display__16CMemoryCardPopupPCUwN41",
-            "evidence": "adjacent-compiler-markers"
-          }
-        ],
-        "marker_interval": [
-          "0x801a3de8",
-          "0x801a46d8"
         ]
       },
       {
