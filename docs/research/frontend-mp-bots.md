@@ -26,25 +26,24 @@ The [child unit](../../src/frontend/handler_mp_bot_child.cpp) links the
 alignment. Their grouping is inferred, with script `Highlight` kept separate
 from the Ready button so each address is taken independently.
 
-The [parent unit](../../src/frontend/handler_mp_bot_menu.cpp) links the
-4,708 bytes from `Init` through `HandleEvent`, including the previously
-linked `WhichFlag`, `IsSkinUnlocked` and `ValidateSkin`. Only
-`SetOptionsProperties` remains partial. Its comparison checks the five
-linked parent methods in place. The current 684-byte comparison uses a
-function-scoped controller index and restarts the scan for each human
-slot. It keeps a reference to the shell's localizer pointer across the
-language query, so the pointer value is read after the call. This reduces
-the difference from 495 to 246 bytes and raises similarity from 88.50%
-to 88.65%.
+The [parent unit](../../src/frontend/handler_mp_bot_menu.cpp) links all
+5,392 bytes from `Init` through `SetOptionsProperties`. The latter accounts
+for the last 684 bytes. Like the child initializer, it resets the row and
+human counters together at the start of the traversal. Each human slot
+restarts the controller scan and consumes the first remaining low bit.
+The localizer is read after the language query. Keeping the player count
+increment in a single-pass block preserves ProDG's register allocation
+when the scan exits early.
 
-The parent emits 248 bytes of the string pool at `0x802b1c74`. The child
-owns the shared `Hide` and `MPBot Parent Close` labels. Both fragments
-verify each complete label. The comparison adds the 12-byte player format.
+The parent verifies 260 bytes of the string pool at `0x802b1c74`, including
+the 12-byte player format. The child owns the shared `Hide` and
+`MPBot Parent Close` labels. Both fragments verify each complete label.
 The child owns the 44-byte group at `0x802b1d78`. These declarations preserve
 the original addresses and assume no additional string storage.
 
 `tests/test_mp_bot_menu.py` runs original and compiled PPC in Unicorn with
 UI, string, movement and localization stubs. It compares traces and state for
-noncontiguous controller assignments, empty slots, team and skin changes,
+noncontiguous controller assignments, localizer changes during the language
+query, empty slots, team and skin changes,
 undo, edit-mode navigation, blocked movement and Ready. The checks do not
 exercise rendering or actual controller input.

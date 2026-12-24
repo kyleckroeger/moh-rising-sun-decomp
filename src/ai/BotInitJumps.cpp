@@ -34,24 +34,30 @@ void InitJumpPoints() {
 
     for (i = 0; i < g_pNumTriggers; ++i) {
         TriggerObject &trigger = g_pTriggerObjects[i];
+        JumpData *jumps = s_JumpData;
         if (strcmp(trigger.GetClassName(), "JumpTo") == 0) {
             CVector3 position;
             trigger.GetPosition(position);
+            int found;
+            do {
+                found = 0;
+            } while (false);
+            int j = 0;
+            const CVector3 *landing = &position;
             int id = trigger.GetInt("ID");
-            int found = 0;
-            JumpData *jumps = s_JumpData;
-            for (int j = 0; j < s_nJumpPoints; ++j) {
-                float distance = jumps[j].StartPoint().DistanceSquaredXY(position);
+            for (; j < s_nJumpPoints; ++j) {
+                JumpData *entry = jumps + j;
+                float distance = entry->StartPoint().DistanceSquaredXY(position);
                 if (id == s_JumpPtID[j] && !(distance >= 100.0f)) {
-                    (s_JumpData + j)->JumpPoint() = position;
-                    SetJumpLinks(&jumps[j]);
+                    jumps[j].JumpPoint() = position;
+                    SetJumpLinks(entry);
                     found = 1;
                     break;
                 }
             }
             if (!found)
                 DebugMsg("Failed to find matching JumpFrom for JumpTo ID = %d at (%.2f, %.2f, %.2f)\n",
-                         id, position.x, position.y, position.z);
+                         id, position.x, position.y, landing->z);
         }
     }
 }

@@ -639,7 +639,7 @@ If no early return occurs, the routine still reports the last crossing.
 | --- | ---: | ---: | ---: | ---: |
 | `SetStrafeTarget` | 732 | 732 | 0 | 100% |
 | `CalcCoverScore` | 828 | 828 | 0 | 100% |
-| `InitJumpPoints` | 724 | 724 | 60 | 96.093925% |
+| `InitJumpPoints` | 724 | 724 | 16 | 98.45304% |
 
 `SetStrafeTarget` now links with its contiguous `CanThrowGrenade` and
 `StrafeEnemy` neighbors in one 1,740-byte unit. The signed random direction
@@ -656,11 +656,12 @@ longitudinal direction. The fourth attempt can issue a path even if invalid.
 current endpoint pointer for the debug call. `InitJumpPoints` first indexes JumpFrom
 triggers in a 32-entry signed-byte table, then searches for matching
 JumpTo IDs less than ten horizontal units away. The original assumes
-the table fits. Keeping a local pointer to the jump array restores the
-original function size. Register choices, where the array base is loaded
-and the order of the debug coordinate loads still differ. The original
-36 bytes of local BSS, including
-the count, are verified separately.
+the table fits. Taking the jump-array base before the class check and
+reusing the entry pointer for the distance and link calls preserves the
+original size. A local pointer for the landing height reproduces the debug
+load order. Two instruction pairs around `GetPosition` still differ
+(+0x1a4/+0x1ac and +0x1b0/+0x1b4). The original 36 bytes of local BSS,
+including the count, are verified separately.
 
 [`test_spline_and_cover.py`](../tests/test_spline_and_cover.py) compares
 original and native PowerPC runs with stubbed visibility, paths and trigger
@@ -820,8 +821,9 @@ raises the point by that distance plus 0.01.
 ## Movement comparisons
 
 `CBotObject::RetreatForHealth` remains a guarded comparison. It compiles
-to 156 bytes against a 164-byte target with 124 differing bytes and
-81.39024% similarity.
+to 156 bytes against a 164-byte target with 117 differing bytes and
+90.80488% similarity. The health sample, ratio and threshold share a
+single-pass block to preserve the floating-point evaluation order.
 
 Retreat tests a health ratio below `0.65 * (1 - skills[1])` and the low
 12 random bits against the static chance of 32 at `0x802c2380`. The

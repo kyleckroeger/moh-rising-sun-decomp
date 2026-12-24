@@ -2,7 +2,7 @@
 
 Requires the pinned original and Unicorn. UI, input movement, string and
 localization callbacks are stubbed. Child events use their own linked build.
-The parent comparison also includes the five linked parent methods.
+The parent unit includes all six methods from Init through SetOptionsProperties.
 """
 from pathlib import Path
 import unittest
@@ -13,7 +13,7 @@ from test_frontend_screens import (
 )
 from test_shortlist_partials import Run
 
-UNIT = Path(__file__).resolve().parents[1] / "build/comparisons/compare_handler_mp_bot_menu"
+UNIT = Path(__file__).resolve().parents[1] / "build/reconstruction/units/handler_mp_bot_menu"
 CHILD = Path(__file__).resolve().parents[1] / "build/reconstruction/units/handler_mp_bot_child"
 OPTIONS = CORE + 0x3201C
 SLOTS = CORE + 0x32140
@@ -62,7 +62,7 @@ class BotMenuTests(unittest.TestCase):
             raise unittest.SkipTest(str(exc))
         ppc.symbols = {s["name"]: s for s in ppc.original.symbols() if s["section"]}
         if not (UNIT / "compiled.elf").exists():
-            raise unittest.SkipTest("Build compare_handler_mp_bot_menu first")
+            raise unittest.SkipTest("Build handler_mp_bot_menu first")
 
     def test_player_assignment(self):
         skins = (1, 15, 16, 7, 12, 16, 1, 15)
@@ -80,6 +80,30 @@ class BotMenuTests(unittest.TestCase):
                         r.call("SetOptionsProperties__13HandlerMPBots", OBJ)
                         results.append((memory(r, OPTIONS, 88), memory(r, SLOTS, 160), r.trace))
                     self.assertEqual(*results)
+
+    def test_localizer_is_read_after_language_query(self):
+        # Change the localizer on each callback. Only controllers two and four are present.
+        for image in (None, UNIT):
+            with self.subTest(image=image):
+                r = Run(image)
+                boxes, _ = menu(r, 0x0a)
+                r.u.mem_write(boxes, bytes(48))
+                calls = []
+
+                def language():
+                    code = len(calls) + 1
+                    r.wr(addr("g_Shell") + 0x4c, EXTRA + 0x800 + code * 4)
+                    return code
+
+                def label():
+                    calls.append((r.rr(3), r.text(r.rr(4)), r.rr(5)))
+                    return EXTRA
+
+                r.at("GetCurrentLanguage__14PackageHandler", language)
+                r.at("GetString__C11FELocalizerPCcUl", label)
+                r.call("SetOptionsProperties__13HandlerMPBots", OBJ)
+                self.assertEqual(calls, [(EXTRA + 0x804, "PLAYER_2", 1),
+                                         (EXTRA + 0x808, "PLAYER_4", 2)])
 
     def test_parent(self):
         results = []

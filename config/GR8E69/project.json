@@ -4285,7 +4285,8 @@
     "capsule_visibility.json",
     "camera_point_visible.json",
     "scene_AnimFactoryCollision.json",
-    "meshparticle_clear.json"
+    "meshparticle_clear.json",
+    "sound_sfir_coeffs.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

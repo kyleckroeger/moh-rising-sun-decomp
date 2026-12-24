@@ -71,6 +71,28 @@ class BootRecovery(unittest.TestCase):
                 self.assertEqual(("DrawScreensFull__13CStaticScreen",) in events, full)
                 self.assertEqual(events.count(("GcDisplayLoadingScreen__FPCc",)), 0 if valid == 1 else 2)
 
+    def test_main_profile_volumes(self):
+        # Enter the independent block after controller setup. ClearTimer changes
+        # the current settings so a profile fetched too early would be stale.
+        def run(r):
+            settings = 0x10200000
+            r.wr(addr("g_GameSettings"), 0x10300000)
+            r.u.mem_write(settings + 0x321e0, bytes([player, 0, 0, 0]))
+            for i in range(4):
+                r.wf(settings + 4 + 0xc598 * i + 0x14, i + 0.25, i + 0.75)
+            trace(r, "PlayDemoMovie_Reset__Fv")
+            r.at("ClearTimer__Fv", lambda: r.wr(addr("g_GameSettings"), settings))
+            r.rw(1, 0x10ff0000)
+            stop = addr("SoundSetVolumes__Fff")
+            r.u.emu_start(addr("main") + 0x584, stop, count=60)
+            self.assertEqual(r.u.reg_read(ppc.R.UC_PPC_REG_PC), stop)
+            self.assertEqual(r.rd(addr("g_GameFlow")), 1)
+            return r.fr(1), r.fr(2)
+
+        for player in range(4):
+            with self.subTest(player=player):
+                self.assertEqual(self.pair("moh_main", run), (player + 0.25, player + 0.75))
+
     def test_module(self):
         def run(r):
             attempts = iter([-1, 7, 8])

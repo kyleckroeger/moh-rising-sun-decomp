@@ -97,12 +97,8 @@ static inline void StartCard() {
     g_hMemoryCard = card;
 }
 
-// Inferred local grouping of the shell mission and its intro.
-struct TitleSetup {
-    EPlayIntroMovie movie;
-    unsigned int mission;
-};
-
+// Single-pass scopes preserve ProDG scheduling across the startup calls
+// and register lifetimes through the level restart paths.
 int main() {
     MohLoaderGc *loader = (MohLoaderGc *)MohLoader::Instance();
     loader->ClearReturningFlag();
@@ -118,7 +114,9 @@ int main() {
 
     bool restarting = false;
     MEM_totalunused(0);
-    MEM_largestunused(0);
+    do {
+        MEM_largestunused(0);
+    } while (false);
     LUAInit();
     InitAILuaInterface();
     CSaveGamePopup::DisableBackground();
@@ -126,8 +124,12 @@ int main() {
         StartLoading();
         SCoreGameSettings *settings = g_GameSettings.profile;
         float progress = 0.0f;
-        if ((settings->saveData.mission == 1 || settings->saveData.mission == 5) && settings->saveData.level != 16)
-            progress = 1.0f;
+        if ((settings->saveData.mission == 1 || settings->saveData.mission == 5) &&
+            settings->saveData.level != 16) {
+            do {
+                progress = 1.0f;
+            } while (false);
+        }
         if (progress == 1.0f)
             g_StaticScreen.DrawScreensFull();
         else {
@@ -136,10 +138,13 @@ int main() {
             g_StaticScreen.DrawLoadingProgress(progress, "Before MemCard::OnStartup()");
         }
     }
-    TitleSetup title;
-    title.movie = LegalMovie;
-    title.mission = 1;
+    EPlayIntroMovie intro;
+    unsigned int mission;
     CMemoryCardPopup::InitClass();
+    do {
+        intro = LegalMovie;
+        mission = 1;
+    } while (false);
     g_hMemoryCard.card->OnStartup();
     if (loader->gameDataValid != true)
         GcDisplayLoadingScreen(image);
@@ -148,8 +153,8 @@ int main() {
         OnePassScanTask scan;
         g_pScreen->SetClear(false);
         if (!loader->unknown58) {
-            g_GameSettings.SetCurrentMissionAndLevel(title.mission, 16);
-            g_StaticScreen.intro = title.movie;
+            g_GameSettings.SetCurrentMissionAndLevel(mission, 16);
+            g_StaticScreen.intro = intro;
         } else {
             StartLoading();
             g_StaticScreen.DrawScreens();
@@ -176,7 +181,9 @@ int main() {
     CSaveGamePopup::EnableBackground();
 
 restart:
-    CFader::FadeIn(CFader::BLACK, 30.0f);
+    do {
+        CFader::FadeIn(CFader::BLACK, 30.0f);
+    } while (false);
     if (g_GameSettings.GetCurrentSavePointID())
         g_GameSettings.RestoreLevelAudio();
     if (!restarting && g_GameSettings.GetCurrentSavePointID())
@@ -227,21 +234,27 @@ restart:
         g_GameFlow.unknown_10 = 0;
         goto restart;
     }
-    CSaveGamePopup::EnableBackground();
-    if (g_scene.GetPlayer(0) && !g_GameFlow.unknown_10 && !g_bInMultiplayerMode)
-        g_scene.GetPlayer(0)->SetFinishedLevelData();
+    do {
+        CSaveGamePopup::EnableBackground();
+        if (g_scene.GetPlayer(0) && !g_GameFlow.unknown_10 && !g_bInMultiplayerMode)
+            g_scene.GetPlayer(0)->SetFinishedLevelData();
+    } while (false);
     Gameloop_Level_Epilogue();
-    if (g_bInMultiplayerMode && g_PauseScreen.restartPending) {
-        g_PauseScreen.restartPending = 0;
-        CFader::FadeOut(CFader::BLACK, 0.0f);
-        g_screen.SetClear(true);
-        g_StaticScreen.DrawLoadingText();
-        Gameloop_Restart();
-        g_bMPEndLevel = 0;
-        g_GameFlow.levelEnding = 0;
-        g_GameFlow.unknown_10 = 0;
-        goto restart;
-    }
+    do {
+        if (g_bInMultiplayerMode && g_PauseScreen.restartPending) {
+            do {
+                g_PauseScreen.restartPending = 0;
+                CFader::FadeOut(CFader::BLACK, 0.0f);
+                g_screen.SetClear(true);
+                g_StaticScreen.DrawLoadingText();
+                Gameloop_Restart();
+                g_bMPEndLevel = 0;
+                g_GameFlow.levelEnding = 0;
+                g_GameFlow.unknown_10 = 0;
+            } while (false);
+            goto restart;
+        }
+    } while (false);
 
     g_GameSettings.SetPrevMissionAndLevel(g_GameSettings.profile->saveData.mission,
                                           g_GameSettings.profile->saveData.level);
@@ -249,12 +262,14 @@ restart:
     g_GameSettings.SaveData();
     if (!LevelOnDisc() && SwapDiscs(SwapNext))
         g_GameSettings.SetCurrentMissionAndLevel(1, 16);
-    DVDFileInfo file;
-    DVDFastOpen(DVDConvertPathToEntrynum("opening.bnr"), &file);
-    // Read the first 128 bytes into an aligned range in the stack buffer.
-    char buffer[160];
-    DVDSafeRead(&file, (void *)(((unsigned int)buffer + 31) & ~31), 128, 0);
-    DVDClose(&file);
+    do {
+        DVDFileInfo file;
+        DVDFastOpen(DVDConvertPathToEntrynum("opening.bnr"), &file);
+        // Read the first 128 bytes into an aligned range in the stack buffer.
+        char buffer[160];
+        DVDSafeRead(&file, (void *)(((unsigned int)buffer + 31) & ~31), 128, 0);
+        DVDClose(&file);
+    } while (false);
     Gameloop_Shutdown();
     loader->gameDataValid = true;
     g_GameFlow.startingMP = false;

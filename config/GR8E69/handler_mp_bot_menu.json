@@ -19,7 +19,7 @@
     {
       "name": ".text",
       "address": "0x8018cfc4",
-      "size": 4708
+      "size": 5392
     },
     {
       "name": ".rodata",
@@ -45,6 +45,12 @@
       "size": 20,
       "target_name": ".rodata",
       "shared_from": "handler_mp_bot_child"
+    },
+    {
+      "name": ".rodata.player_name",
+      "address": "0x802b1d6c",
+      "size": 12,
+      "target_name": ".rodata"
     }
   ],
   "functions": [
@@ -77,6 +83,12 @@
       "address": "0x8018d6a8",
       "size": 2944,
       "binding": 1
+    },
+    {
+      "name": "SetOptionsProperties__13HandlerMPBots",
+      "address": "0x8018e228",
+      "size": 684,
+      "binding": 1
     }
   ],
   "externals": {
@@ -100,7 +112,10 @@
     "temp2": "0x803e84e8",
     "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8",
     "PlayShellSound__12ShellManager15EShellSoundType": "0x80181a44",
-    "SetOptionsProperties__13HandlerMPBots": "0x8018e228"
+    "GetCurrentLanguage__14PackageHandler": "0x80188c8c",
+    "GetString__C11FELocalizerPCcUl": "0x8004afd0",
+    "Convert__C12FEWideStringPc": "0x80056bd8",
+    "__as__12FEWideStringPCc": "0x80056ab8"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
