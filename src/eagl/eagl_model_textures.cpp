@@ -1,5 +1,4 @@
-// AI-assisted partial GR8E69 reconstruction. See docs/research/level-setup.md.
-#ifdef DECOMP_COMPARE
+// AI-assisted GR8E69 reconstruction. See docs/research/level-setup.md.
 #include "EAGLModelShapes.h"
 #include "TARExtension.h"
 #include <string.h>
@@ -30,13 +29,22 @@ static inline const SHAPE *FindShape(const char *file, const char *wanted) {
     }
     return 0;
 }
-static inline TAR *Current(Model::ModelShape::TAR_iterator &tar) {
+
+static inline TAR *Current(const Model::ModelShape::TAR_iterator &tar, char **const &items) {
     int offset = tar.mask->GetBit(tar.index) ? tar.stride : 0;
-    return reinterpret_cast<TAR *>(tar.items[tar.index] + offset);
+    return reinterpret_cast<TAR *>(items[tar.index] + offset);
 }
+
+static inline bool NotAtEnd(const Model::ModelShape::TAR_iterator &tar,
+                            const Model::ModelShape::TAR_iterator &other, char **const &items) {
+    TAR *left = tar.index >= tar.count ? (TAR *)tar.items : Current(tar, items);
+    return left != other.current();
+}
+
 static inline void Next(Model::ModelShape::TAR_iterator &tar) {
     ++tar.index;
 }
+
 void Model::SetTextures(const char *file) {
     ModelShape_iterator it = FirstShape(this), last = LastShape(this);
     for (; it != last; AdvanceShapeRecord(it.record)) {
@@ -45,8 +53,11 @@ void Model::SetTextures(const char *file) {
         if (file) {
             match = FindShape(file, wanted);
         }
-        for (ModelShape::TAR_iterator tar = (*it).begin(); tar != (*it).end(); Next(tar)) {
-            TAR *target = Current(tar);
+        ModelShape::TAR_iterator tar = (*it).begin();
+        // The item table is read through the same iterator slot after each variation test.
+        char **const &items = tar.items;
+        for (; NotAtEnd(tar, (*it).end(), items); Next(tar)) {
+            TAR *target = Current(tar, items);
             if (match) {
                 target->SwapShape(match);
             } else if (!file) {
@@ -56,5 +67,3 @@ void Model::SetTextures(const char *file) {
     }
 }
 } // namespace EAGL
-
-#endif

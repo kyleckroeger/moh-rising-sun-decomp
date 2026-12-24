@@ -65,19 +65,17 @@ before incrementing, so the next token sent is `0x8001`. The volatile
 halfword declaration preserves the observed reloads, including the one
 after `GXSetDrawSync`. A match decrements a signed counter. At zero or below,
 the target prints the diagnostic from `0x802bc1fc` and executes the debugger
-word `0x00000001` at `0x801dc998`. The comparison prints the same diagnostic
-and returns without executing the breakpoint.
-
-Only the token path remains behind `DECOMP_COMPARE`. Its original instructions
-remain in the linked image. The 156-byte target and 152-byte comparison
-differ in 23 bytes including the size difference, with 97.436% similarity.
+word `0x00000001` at `0x801dc998`. The same word follows the unknown DVD
+command diagnostic in [DSIHandler](sn-io.md#dvd-command-dispatch).
+Both use the [shared breakpoint](../../include/game/SNDebugBreak.h).
+The entire 156-byte token routine and its 92-byte string match and link.
 
 [Isolated PowerPC checks](../../tests/test_device_and_queue.py) cover all
 four queue destruction modes, the constructor-table pointer and verbosity
 settings, zero and three render methods, registration order and callback
 arguments, token wrap, post-sync token changes and countdown expiry. The
 fixture decodes each `mtspr` and compares the destination and value in
-both images. It also records the original breakpoint word and resumes
+both images. It also records the breakpoint word in both and resumes
 execution after each hardware operation. It compares the surrounding
 software with external services stubbed. It cannot verify hardware state
 or debugger behavior.

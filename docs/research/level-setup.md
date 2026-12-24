@@ -2,7 +2,7 @@
 
 The later [scene and collision follow-up](scene-partials.md) matches `BuildSymbolLookup`,
 `GetVariableFromSymbolLookup` and the `InitGeomExt` model loop. `CCompartment::Init`
-is at 99.95%. The [register comparison](#register-allocation-in-ccompartmentinit)
+is at 99.99018% similarity. The [register comparison](#register-allocation-in-ccompartmentinit)
 locates the remaining differences.
 Measurements below are those of the original batch.
 
@@ -34,10 +34,14 @@ The bit field has a two-byte bit count followed by the packed bytes. Bit zero us
 The AI-assisted `GetTARList` reconstruction at `0x801d9e78` now matches.
 It scans to the null name by advancing over each packed record and rounding
 the variation mask size to whole words. A null or missing name leaves the
-empty return value. The related `SetTextures` comparison at `0x801d9a94`
-has four differing instruction bytes. Two pointer loads use the stack
-address directly instead of the equivalent iterator base. The original
-and native tests check null, missing, long and short names and variations.
+empty return value.
+
+[Model::SetTextures](../../src/eagl/eagl_model_textures.cpp) at `0x801d9a94`
+now matches and links all 996 bytes. A reference to the iterator's item
+table keeps both loads after the variation test relative to the iterator
+base. The end comparison still uses the table address as the sentinel.
+The [PowerPC cases](../../tests/test_level_setup.py) check null, missing,
+long and short names and a nonzero variation offset.
 
 The matching model variable lookups used by
 [DrawInstance](../Rendering.md#material-animation-and-partition-visibility)
@@ -57,9 +61,9 @@ the same ABI as `font_drawf.cpp`. The earlier `va_start` expansion called
 `memcpy`. [PowerPC tests](../../tests/test_level_setup.py) cover suppressed
 output, an installed handler and the `vfprintf` fallback.
 
-## Remaining comparisons
+## Original comparisons
 
-The [mesh initializer](static-mesh-init.md) and the [loader constructor and resolver](loader-resolution.md) have separate measurements. The remaining functions use the same guarded comparison workflow. Each row counts original executable bytes. Native sizes may differ.
+The [mesh initializer](static-mesh-init.md) and the [loader constructor and resolver](loader-resolution.md) have separate measurements. The original batch used the guarded comparison workflow for each row. Each row counts original executable bytes. Native sizes may differ.
 
 | Function | Target bytes | Native similarity |
 | --- | ---: | ---: |
@@ -67,7 +71,7 @@ The [mesh initializer](static-mesh-init.md) and the [loader constructor and reso
 | CCompartment::InitGeomExt, model loop | 444 | 82.85% |
 | CCompartment::BuildSymbolLookup | 592 | 84.70% |
 | CCompartment::GetVariableFromSymbolLookup for void pointers | 688 | 77.86% |
-| Model::SetTextures | 996 | 99.95% |
+| Model::SetTextures | 996 | 99.95%, later exact |
 | CStaticMesh::RegisterAllTextures | 248 | 86.02%, later [exact](static-mesh-init.md#shape-map-and-texture-registration) |
 
 The animated texture initializer reads the saved state as a word and stores its low byte. A missing entry selects looping playback at 30 frames per second. The first shape supplies the compression flag. For compressed data the last two offsets select swap buffers and the frame count excludes both. The uncompressed path clears both pointers.
@@ -100,26 +104,25 @@ Only nonshared compartments delete the per-material binding vectors. The two sha
 
 ## Register allocation in CCompartment::Init
 
-The 10,592-byte function at `0x8006d60c` differs in 29 words (37 bytes).
-All differences lie between `+0x1ff8` and `+0x23a0`, in the texture swap
-loop. The register assignments change together across the nested loops.
+The 10,592-byte function at `0x8006d60c` remains a comparison. Moving
+the registration of a successful texture lookup into the group lookup
+helper reduced the differences from 29 instructions to five (11 bytes).
+The scaled model index and the shape vector now use the same registers
+as GR8E69. The compiler exchanges the addresses of two adjacent stack
+slots in the texture swap loop.
 
-| Value | First differing offset | GR8E69 | ProDG 3.8.1 |
+| Offset | Operation | GR8E69 | ProDG 3.8.1 |
 | --- | --- | --- | --- |
-| Address of the swap shape vector | `+0x1ff8` | r25 | r26 |
-| Allocation size when the vector grows | `+0x2154` | r26 | r25 |
-| Newly appended shape | `+0x2258` | r24 | r25 |
-| Model index scaled by four | `+0x22b0` | r26 | r31 |
-| Return storage for `find_first` | `+0x22c4` | r31 | r23 |
-| Zero stored to the TAR output | `+0x22c8` | r23 | r24 |
+| `+0x22c0` | Address of TAR output at frame +436 | r22 | r31 |
+| `+0x22c4` | Address of iterator result at frame +440 | r31 | r22 |
+| `+0x2338` | Pass iterator result address to `find_first` | r31 | r22 |
+| `+0x2390` | Store the texture pointer | 0(r22) | 0(r31) |
+| `+0x2394` | Read the texture pointer | 436(r1) | 0(r31) |
 
-Run `python3 tools/comparisons.py` and compare the native and target
-disassemblies under `build/comparisons/compare_compartment_setup`.
-The register names describe the values at the specified offsets. They
-are not global substitutions. The scaled index and iterator return slot
-are both live across the three texture lookups. Spelling out the iterator
-accesses, changing loop induction syntax and introducing model accessors
-did not recover the original allocation. The comparison remains partial.
+Both versions load the iterator from `440(r1)` at `+0x2354`. The final
+texture load is frame-relative only in the original. To inspect the
+differences, run `python3 tools/comparisons.py` and compare the native
+and target disassemblies in `build/comparisons/compare_compartment_setup`.
 
 The [isolated swap test](../../tests/test_compartment_setup.py) loads two
 models and selects the second with a byte-swapped index. Its three texture

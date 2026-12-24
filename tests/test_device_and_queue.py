@@ -1,8 +1,8 @@
 """Isolated PowerPC checks for queue cleanup and EAGL device setup.
 
 Observe the operands of the quantization writes in both images and skip
-their hardware effects. The original draw-token path also has a debugger
-breakpoint which the comparison currently omits.
+their hardware effects. Record the draw-token breakpoint in both images
+and model a debugger resuming at the following instruction.
 """
 import struct
 import unittest
@@ -26,7 +26,6 @@ def sym(name):
 class DeviceRun(Run):
     def __init__(self, candidate=None):
         self.hardware = []
-        self.original = candidate is None
         super().__init__(candidate)
 
     def hook(self, u, a, size, data):
@@ -37,7 +36,7 @@ class DeviceRun(Run):
                 self.hardware.append((spr, self.rr((word >> 21) & 31)))
                 u.reg_write(ppc.R.UC_PPC_REG_PC, a + 4)
                 return
-        if self.original and a == 0x801DC998:
+        if a == 0x801DC998:
             self.hardware.append(("breakpoint", self.rd(a)))
             u.reg_write(ppc.R.UC_PPC_REG_PC, a + 4)
             return
@@ -120,8 +119,7 @@ class DeviceAndQueue(unittest.TestCase):
         original, native = DeviceRun(), DeviceRun(path)
         expected = action(original, *args)
         self.assertEqual(action(native, *args), expected)
-        if unit == "eagl_device_init":
-            self.assertEqual(native.hardware, original.hardware)
+        self.assertEqual(native.hardware, original.hardware)
         return expected, original.hardware
 
     def test_queue_destructor_modes(self):

@@ -88,13 +88,26 @@ entry and completion callback. Other stores use the effective address
 formed from the saved base register and signed displacement. The view
 describes only the fields needed along these paths.
 
-The candidate still differs in register allocation, the shared error
-callback path and the final instruction-pointer advance. The original
-unknown-command path reports the command and has word `0x00000001`
-at `0x801b0c64`. The comparison omits this debugger operation. It earns
-no verified credit. [Isolated tests](../../tests/test_sdk_low_level.py)
-cover the eight recognized command values, zero and nonzero lengths,
-invalid seek, transfer failure, error readback, audio pass-through and
-an unrelated store with a negative displacement. They stub the interrupt,
-breakpoint, asynchronous read and context restore calls. They do not
-exercise the unknown command, hardware trap entry or real disc access.
+The unknown-command path calls `OSReport` with the full command word,
+then reaches `0x00000001` at `0x801b0c64`. The only other aligned
+instance in the DVD executable's `.text` follows the explicit
+[render-token breakpoint message](device-and-queue.md#render-context-token)
+at `0x801dc998`. Both sites use the [same debugger operation](../../include/game/SNDebugBreak.h).
+The compiler's standard trap produces a different instruction. The
+inline assembly emits only the breakpoint, leaving the compiler to
+generate both diagnostics and the code that follows. The original
+macro name and the debugger's response are unknown.
+
+The 624-byte comparison shares an error interrupt call between two
+paths. The original has separate calls. Register allocation and the
+order of operations when advancing the saved instruction pointer also
+differ. The handler remains outside the source link.
+
+[Isolated tests](../../tests/test_sdk_low_level.py) cover the eight
+recognized commands, zero and nonzero lengths, invalid seek, transfer
+failure, error readback, audio pass-through and an unrelated store
+with a negative displacement. The unknown-command case records the
+diagnostic and breakpoint in both images and simulates resumption.
+The handler sets error `0x52000`, signals the error interrupt and
+advances the saved instruction pointer by four. The tests stub hardware
+and context services and do not exercise trap entry or real disc access.

@@ -15,6 +15,12 @@ DI = 0xCC006000
 class HardwareRun(Run):
     def hook(self, u, pc, size, data):
         word = self.rd(pc)
+        # Model a debugger resuming the unknown-command path. The comparison
+        # can place the breakpoint at a different offset within DSIHandler.
+        if 0x801B0A48 <= pc < 0x801B0CBC and word == 1:
+            self.tracecall("breakpoint", word)
+            u.reg_write(ppc.R.UC_PPC_REG_PC, pc + 4)
+            return
         # GQR0 pair stores in PSMTXTrans and PSMTXScale only use the
         # replicated +0.0 constant. Verify that operand before modeling it.
         if word & 0xFC00F000 == 0xF0000000:
@@ -91,6 +97,7 @@ class SDKLowLevel(unittest.TestCase):
             r.at("ForceDvdDeIrq", lambda: r.tracecall("error"))
             r.at("DisDvdBP", lambda: r.tracecall("disable"))
             r.at("EnaDvdBP", lambda: r.tracecall("enable"))
+            r.at("OSReport", lambda: r.tracecall("report", r.text(r.rr(3)), r.rr(4)))
             r.at("OSLoadContext", lambda: r.tracecall("resume", r.rr(3)))
             r.at("PCreadAsyncInit", lambda: r.tracecall("read", *(r.rr(i) for i in range(3, 9))) or result)
             scratch = addr("g_aBuffer")
@@ -126,6 +133,11 @@ class SDKLowLevel(unittest.TestCase):
             self.assertEqual(r.rd(addr("g_nDvdError")), 0x52100)
             self.assertEqual(dispatch(0xE000, error=0x22112233), [("complete", scratch)])
             self.assertEqual((r.rd(DI + 32), r.rd(addr("g_nDvdError"))), (0x22112233, 0x22000000))
+            self.assertEqual(dispatch(0xDEAD, error=0x1234), [
+                ("report", "Unknown DVD cmd (%08X)\n", 0xDEAD0000),
+                ("breakpoint", 1), ("error",),
+            ])
+            self.assertEqual(r.rd(addr("g_nDvdError")), 0x52000)
             for command in (0xAB00, 0xE100, 0xE200, 0xE300, 0xE401):
                 self.assertEqual(dispatch(command), [("complete", scratch)])
             for command in (0xE100, 0xE200, 0xE401):
