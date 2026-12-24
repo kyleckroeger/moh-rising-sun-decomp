@@ -1,5 +1,4 @@
-// AI-assisted partial reconstruction from GR8E69. See docs/SceneObjects.md.
-#if defined(DECOMP_COMPARE)
+// AI-assisted reconstruction from GR8E69. See docs/SceneObjects.md.
 #include "SceneObjects.h"
 #include "SpriteDraw.h"
 #include "Camera.h"
@@ -27,9 +26,10 @@ static inline void Difference(CVector3 &delta, const CVector3 &position, const C
 }
 
 static inline void Cross(CVector3 &right, const CVector3 &front, const CVector3 &up) {
-    CVector3 result(front.y * up.z - front.z * up.y,
-                    front.z * up.x - front.x * up.z,
-                    front.x * up.y - front.y * up.x);
+    CVector3 result;
+    result.Set(front.y * up.z - front.z * up.y,
+               front.z * up.x - front.x * up.z,
+               front.x * up.y - front.y * up.x);
     right.Set(result.x, result.y, result.z);
 }
 
@@ -84,20 +84,20 @@ void CSoldierObject::DrawTeamFlag(CDrawContext &context, void **parameters) {
         InitVector(up, 0.0f, 0.0f, 1.0f);
         upReady = 1;
     }
+    CVector3 right;
     front.x = -front.x;
     front.y = -front.y;
     front.z = -front.z;
-    CVector3 right;
     Cross(right, front, up);
     float length = sqrtf(right.LengthSquared());
     if (length != 0.0f)
         right *= 1.0f / length;
     matrix.SetFront(front);
-    EAGL::DrawTextured &draw = eagl_draw_tex;
     matrix.SetRight(right);
     matrix.SetUp(up);
     matrix.PreTranslate(drawOffset);
-    draw.SetTexture(icon->texture);
+    eagl_draw_tex.SetTexture(icon->texture);
+    EAGL::DrawTextured &draw = eagl_draw_tex;
     draw.SetModelMatrix((const MATRIX4 &)matrix);
     draw.Begin(EAGL::PRIMITIVE_TRIANGLE_STRIP);
     const COORD4 *positions = pos;
@@ -109,4 +109,3 @@ void CSoldierObject::DrawTeamFlag(CDrawContext &context, void **parameters) {
     draw.End();
     draw.InternalFlush();
 }
-#endif

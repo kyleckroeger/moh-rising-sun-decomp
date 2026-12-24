@@ -49,6 +49,14 @@ It tests a 32-bit address sentinel before reading any candidate. Both return
 the table end on a miss. The [PowerPC cases](../../tests/test_level_setup.py)
 cover both records, an absent prefix, an empty prefix and a zero-length table.
 
+## Message logging
+
+[`EAGL::PrintMessage`](../../src/eagl/eagl_print.cpp) now matches all 212 bytes.
+It copies the argument record from `__builtin_saveregs()` directly, using
+the same ABI as `font_drawf.cpp`. The earlier `va_start` expansion called
+`memcpy`. [PowerPC tests](../../tests/test_level_setup.py) cover suppressed
+output, an installed handler and the `vfprintf` fallback.
+
 ## Remaining comparisons
 
 The [mesh initializer](static-mesh-init.md) and the [loader constructor and resolver](loader-resolution.md) have separate measurements. The remaining functions use the same guarded comparison workflow. Each row counts original executable bytes. Native sizes may differ.
@@ -61,7 +69,6 @@ The [mesh initializer](static-mesh-init.md) and the [loader constructor and reso
 | CCompartment::GetVariableFromSymbolLookup for void pointers | 688 | 77.86% |
 | Model::SetTextures | 996 | 99.95% |
 | CStaticMesh::RegisterAllTextures | 248 | 86.02%, later [exact](static-mesh-init.md#shape-map-and-texture-registration) |
-| EAGL::PrintMessage | 212 | 66.92% |
 
 The animated texture initializer reads the saved state as a word and stores its low byte. A missing entry selects looping playback at 30 frames per second. The first shape supplies the compression flag. For compressed data the last two offsets select swap buffers and the frame count excludes both. The uncompressed path clears both pointers.
 
@@ -77,7 +84,7 @@ After loading, the routine binds animated shapes from the level and the shared c
 
 A leaf contributes two slots per group record. Branches visit both non-null children. Model variable names beginning with I or C select a slot and a numeric suffix. The lookup builder starts at the first MOHM prefix and skips intervening names. The lookup checks hash and spelling, then falls back to a model prefix search when it has no modifiable value. Both the compartment and loader maps use signed remainders. Negative values address the tail of the entry storage before the bucket array. The fixed capacity and valid-input assumptions follow the executable. No validation for arbitrary input is implied.
 
-The recursive walk computes a byte offset from the part index. The group pointer is one pointer width beyond that offset, after the table count. The other overload still differs in the model loop. Stream inlining, live ranges, iterator temporaries, loop exits and allocation paths account for many differences in larger bodies. The print routine uses the shared variadic headers and emits a copy call where the target inlines it. All allocated constant sections are checked separately.
+The recursive walk computes a byte offset from the part index. The group pointer is one pointer width beyond that offset, after the table count. The other overload still differs in the model loop. Stream inlining, live ranges, iterator temporaries, loop exits and allocation paths account for many differences in larger bodies. All allocated constant sections are checked separately.
 
 ## Runtime checks
 

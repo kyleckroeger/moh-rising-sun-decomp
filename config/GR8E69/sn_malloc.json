@@ -1,0 +1,54 @@
+{
+  "id": "sn_malloc",
+  "source": "src/newlib/stdlib/sn_malloc.c",
+  "category": "restored_library",
+  "compiler_family": "ProDG",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G8",
+    "-fsigned-char",
+    "-DMB_CAPABLE"
+  ],
+  "include_dirs": [
+    "include/newlib-compiler",
+    "include/newlib",
+    "src/newlib/stdlib"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80265cbc",
+      "size": 120,
+      "type": 1
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bff64",
+      "size": 252,
+      "type": 1
+    }
+  ],
+  "functions": [
+    {
+      "name": "malloc",
+      "address": "0x80265cbc",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "free",
+      "address": "0x80265cf8",
+      "size": 60,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "OSPanic": "0x80255318"
+  },
+  "undefined_in_discarded_code": [],
+  "discarded_functions": [],
+  "original_file": "sn_malloc.c",
+  "sda_externals": []
+}

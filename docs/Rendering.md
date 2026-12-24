@@ -1195,11 +1195,12 @@ remains in the verified image for each path in the table. `ExecuteDraw`,
 
 | Function | Similarity | Main remaining differences |
 | --- | ---: | --- |
-| CDecalManager::AcquireDecal | 99.62% | Registers for the list-size walk |
 | CGlareResource::Init | 99.85% | The first zero constant uses f0 instead of f11 |
 | CGlare::IsVisible | 77.36% | Stack addresses and copying the temporary position into COORD3 |
 
-AcquireDecal selects the first set with the requested CRC. At 256 live
+`AcquireDecal` now matches all 576 code bytes and its four-byte literal.
+The end pointer is saved before choosing the first candidate for eviction.
+It selects the first set with the requested CRC. At 256 live
 decals it removes the oldest member from a largest set, keeping the first
 set on ties. The new decal is cleared, belongs to the requested set and
 starts with a fade of minus one. The collision path optionally reverses

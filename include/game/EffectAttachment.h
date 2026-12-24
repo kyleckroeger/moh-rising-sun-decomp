@@ -11,34 +11,37 @@ typedef CAttachableObject::AttachMesh Mesh;
 inline int FindNode(Mesh **mesh, unsigned int id) {
     int index = -1;
     if ((*mesh)->nodeCount > 0) {
-        for (int i = 0; i < (*mesh)->nodeCount; ++i) {
+        int next = 0;
+        while (next < (*mesh)->nodeCount) {
+            int i = next;
             Mesh::Node *first = (*mesh)->nodes;
             if (id == (unsigned int)first[i].id) {
                 index = i;
                 break;
             }
+            next = ++i;
         }
     }
     return index;
 }
 
-inline CMatrix *NodeMatrix(Mesh **mesh, int index) {
+inline CMatrix *NodeMatrix(Mesh **mesh, int index, CMatrix *fallback) {
     if ((*mesh)->nodeCount > 0) {
-        CMatrix *result = 0;
-        if (index >= 0)
-            result = &(*mesh)->nodes[index].matrix;
-        return result;
+        if (index < 0)
+            return fallback;
+        return &(*mesh)->nodes[index].matrix;
     }
-    return 0;
+    return fallback;
 }
 
 template <class Effect>
 inline void Resolve(Effect &effect, ISceneNode &parent, unsigned int id) {
-    effect.attachMatrix = 0;
+    CMatrix *fallback = 0;
+    effect.attachMatrix = fallback;
     if (parent.AsStaticObject() && parent.AsStaticObject()->model) {
         // The parent is queried again after the search, even on a miss.
         int index = FindNode((Mesh **)parent.AsStaticObject()->model, id);
-        effect.attachMatrix = NodeMatrix((Mesh **)parent.AsStaticObject()->model, index);
+        effect.attachMatrix = NodeMatrix((Mesh **)parent.AsStaticObject()->model, index, fallback);
     } else if (parent.AsAnimObject()) {
         EALA::Character::Skeleton *skeleton = (EALA::Character::Skeleton *)parent.AsAnimObject()->skeleton;
         int index = skeleton->FindJoint(id);

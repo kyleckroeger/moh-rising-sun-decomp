@@ -1,4 +1,4 @@
-"""Compare all three unlinked effect attachments under the isolated PPC fixture."""
+"""Compare all three linked effect attachments under the isolated PPC fixture."""
 
 import itertools
 import unittest
@@ -88,9 +88,9 @@ class EffectAttachments(unittest.TestCase):
     def test_parent_types_and_offsets(self):
         cases = ("static", "missing_node", "empty", "animated", "missing_joint", "no_model", "neither")
         for (unit, symbol, offset, matrix), case, relative in itertools.product(EFFECTS, cases, (False, True)):
-            native = ppc.BASE / ("compare_" + unit + "_attach")
+            native = ppc.ROOT / "build/reconstruction/units" / (unit + "_attach")
             if not (native / "compiled.elf").exists():
-                self.skipTest("Run tools/comparisons.py first")
+                self.skipTest("Run tools/reconstruct.py first")
             with self.subTest(unit=unit, case=case, relative=relative):
                 args = symbol, offset, matrix, case, relative
                 self.assertEqual(attach(Run(), *args), attach(Run(native), *args))

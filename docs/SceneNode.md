@@ -263,13 +263,12 @@ unequal pairs, signed orders, hit replacement and pass-through toggling.
 
 ## Effect attachments
 
-Three AI-assisted `Attach` reconstructions share an
-[attachment lookup](../include/game/EffectAttachment.h). Each produces 720
-code bytes using the corresponding `Detach` profile. Each has 127 differing
-bytes and 96.450000% objdiff similarity in `tools/comparisons.py`. All three
-remain outside the verified image. The compiler places the zero initializers
-for the search and observer unlink in different registers and schedules them
-at different points.
+All three `Attach` methods share the [attachment lookup](../include/game/EffectAttachment.h).
+Each matches 720 code bytes with its corresponding `Detach` profile. The
+lookup clears the attachment pointer before querying the parent. A missing
+node returns the same null fallback after the second model lookup. Each
+method uses `InitMatrix` to initialize the temporary world matrix.
+AI assisted the reconstruction and verification.
 
 | Class | Entry | Relative matrix | Attachment pointer |
 | --- | --- | --- | --- |

@@ -175,8 +175,8 @@ from `Terminate` clearing it.
 `MeshParticleSystem::Init` sizes its pool from level resource type 27, entry 110, with a minimum of ten systems
 of 272 bytes each, and tags the allocation `source/system/freepool.h:38`. Its pool logic is written as a local
 inline here; the header line suggests the original had a pool template. `Detach` in both particle classes clears
-the attached node and the attach matrix (`+220` and `+0x144`). Both particle systems have measured
-[Attach](SceneNode.md#effect-attachments) comparison bodies that use the same
+the attached node and the attach matrix (`+220` and `+0x144`). The verified
+[Attach methods](SceneNode.md#effect-attachments) use the same
 static-node and animated-joint lookups as the projector.
 
 The placement call in `Create` requests 256 bytes. A pool slot holds that object followed by a link

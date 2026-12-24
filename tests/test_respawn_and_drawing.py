@@ -195,6 +195,58 @@ class RespawnAndDrawing(unittest.TestCase):
 
         self.check('scene_AnimObjectBindMesh', execute)
 
+    def test_team_flag_visibility_texture_and_fade(self):
+        def execute(r):
+            r.wr(addr('_7CMatrix.s_ClassInit'), 1)
+            r.wr(addr('g_pAlliedIcon'), VT)
+            r.wr(addr('g_pJapaneseIcon'), WEAPON)
+            r.wr(VT + 4, BOX)
+            r.wr(WEAPON + 4, VOL)
+            r.wr(DATA, OBJ, MATRIX)
+            r.wr(VIEW + 0xd4, OTHER)
+            r.wf(OTHER + 0x40, 1)
+            r.wf(OTHER + 0x60, 0, 1, 0)
+            r.wf(OTHER + 0x80, 0, 0, 0)
+            r.at('sqrtf', lambda: r.fw(1, math.sqrt(r.fr(1))))
+            r.at('GetSlot__7CMatrixUi', lambda: None)
+            for method in ('SetPos', 'SetFront', 'SetRight', 'SetUp', 'PreTranslate'):
+                r.at(method + '__7CMatrixRC8CVector3', lambda: None)
+            draw = '__Q24EAGL12DrawTextured'
+            r.at('SetTexture' + draw + 'PQ24EAGL3TAR', lambda: r.tracecall('texture', r.rr(4)))
+            r.at('SetModelMatrix' + draw + 'RC7MATRIX4', lambda: None)
+            r.at('Begin' + draw + 'Q24EAGL13PrimitiveType', lambda: r.tracecall('begin', r.rr(4)))
+            r.at('AddVertex' + draw + 'RC6COORD3RCQ24EAGL6ColourRC6COORD2',
+                 lambda: r.tracecall('vertex', r.rf(r.rr(4)), r.rd(r.rr(5)), r.rf(r.rr(6), 2)))
+            r.at('End' + draw, lambda: r.tracecall('end'))
+            r.at('InternalFlush' + draw, lambda: r.tracecall('flush'))
+
+            def flag(team, distance, multiplayer=1, ended=0):
+                r.wr(addr('g_bInMultiplayerMode'), multiplayer)
+                r.wr(addr('g_bMPEndLevel'), ended)
+                r.wr(OBJ + 0x15a4, team)
+                r.wf(MATRIX + 48, distance, 0, 0)
+                start = len(r.trace)
+                r.call('DrawTeamFlag__14CSoldierObjectR12CDrawContextPPv', VIEW, DATA)
+                return r.trace[start:]
+
+            self.assertEqual(flag(0, 10, multiplayer=0), [])
+            self.assertEqual(flag(0, 10, ended=1), [])
+            self.assertEqual(flag(-1, 10), [])
+            self.assertEqual(flag(1, 1), [])
+            for team, distance, texture in [(0, 3, BOX), (1, 10, VOL)]:
+                events = flag(team, distance)
+                self.assertEqual(events[:2], [('texture', texture), ('begin', 0x98)])
+                self.assertEqual(events[6:], [('end',), ('flush',)])
+                vertices = events[2:6]
+                self.assertEqual([v[0] for v in vertices], ['vertex'] * 4)
+                alpha = 255 if distance == 10 else int(distance * 1.428148 * 39.23077 - 58.84616)
+                self.assertEqual([v[2] for v in vertices], [0xffffff00 | alpha] * 4)
+                self.assertEqual([(v[1][0] > 0, v[1][2] > 0) for v in vertices],
+                                 [(False, True), (True, True), (False, False), (True, False)])
+            return r.trace
+
+        self.check('scene_SoldierDrawFlag', execute)
+
     def test_soldier_draw_pose_guard_and_shadow(self):
         def execute(r):
             r.wr(addr('g_cheats') + 44, 0)

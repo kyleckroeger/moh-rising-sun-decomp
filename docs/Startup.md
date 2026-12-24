@@ -25,7 +25,9 @@ A pair occupies one fragment where the functions are adjacent. For the
 other 30 pairs, intervening code belongs to separate ranges. The file ending
 in `Entry.cpp` then binds its initializer through a private external with the
 same file name, ELF file index and address. The two manifests together own
-the pair. Five initializers consist of an empty return, with a caller and
+the pair. For `device.cpp` (file index 2608) the local initializer lives
+alongside the methods in the [device unit](../src/eagl/eagl_device_init.cpp).
+The wrapper still calls it at `0x801db004`. Five initializers consist of an empty return, with a caller and
 table entry in each case. The RCMP system and EAGL font state also retain
 their observed destruction paths.
 

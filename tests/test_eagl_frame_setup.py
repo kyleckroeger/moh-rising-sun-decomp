@@ -21,15 +21,16 @@ def words(r, address, count):
 
 
 def replay_clock(r, name, readings, samples):
-    # Observe the low time base *after* each original mftb. Replay each sample
-    # at the candidate's SDK boundary without changing either instruction stream.
-    if r.candidate_ranges:
-        r.at("OSGetTick", lambda: samples.pop(0))
-    else:
-        for offset, register in readings:
-            pc = r.entries[name]["address"] + offset
-            r.u.hook_add(ppc.UC_HOOK_CODE, lambda *_, n=register: samples.append(r.rr(n)),
-                         begin=pc, end=pc)
+    # Both images read TBL inline. Observe the target register immediately
+    # after each mftb and replay the same sample at the candidate's next PC.
+    for offset, register in readings:
+        pc = r.entries[name]["address"] + offset
+        assert r.rd(pc - 4) == 0x7c0c42e6 | (register << 21)
+        if r.candidate_ranges:
+            hook = lambda *_, n=register: r.rw(n, samples.pop(0))
+        else:
+            hook = lambda *_, n=register: samples.append(r.rr(n))
+        r.u.hook_add(ppc.UC_HOOK_CODE, hook, begin=pc, end=pc)
 
 
 def setup_frame(r, tv, aa, alpha, old_size):
@@ -333,6 +334,30 @@ class FrameSetup(unittest.TestCase):
                 self.assertEqual(parent[-1], 1)
             elif not active:
                 self.assertEqual(elapsed, 100)
+
+    def test_profiler_low_time_base_wrap(self):
+        def run(r):
+            obj, region = 0x10020000, 0x10024000
+            current = sym("_Q24EAGL8Profiler.gCurrentProfile")
+            r.wr(obj, region, 0, 0, 0, 0)
+            r.wr(region + 272, 100)
+
+            def sample(method, offset, register, tick):
+                name = method + "ProfileSection__Q24EAGL8Profiler"
+                pc = r.entries[name]["address"] + offset
+                r.u.hook_add(ppc.UC_HOOK_CODE, lambda *_: r.rw(register, tick),
+                             begin=pc, end=pc)
+                r.call(name, obj)
+
+            sample("Open", 0x18, 0, 0xffffffff)
+            opened = r.rd(current), r.rd(obj + 12), r.rd(obj + 16)
+            sample("Close", 0x10, 9, 2)
+            r.call("CloseProfileSection__Q24EAGL8Profiler", obj)
+            return opened, r.rd(region + 272), r.rd(obj + 16)
+
+        opened, elapsed, active = self.check("eagl_profiler_section", run)
+        self.assertEqual(opened, (0x10020000, 0xfffffff4, 1))
+        self.assertEqual((elapsed, active), (100 + 3 * 12, 0))
 
     def test_filesys_stack_and_requested_length(self):
         def options(r, size):

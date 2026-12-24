@@ -1,9 +1,21 @@
 {
-  "id": "compare_eagl_device_init",
+  "id": "eagl_device_init",
   "source": "src/eagl/eagl_device_init.cpp",
   "category": "reconstructed_game",
-  "profile_from": "eagl_device_ctor.json",
-  "evidence": "docs/research/device-and-queue.md",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -42,14 +54,6 @@
       "size": 284,
       "binding": 1
     }
-  ],
-  "comparison_functions": [
-    "Init__Q24EAGL6Device"
-  ],
-  "context_units": [
-    "eagl_device_dtor",
-    "startup_device",
-    "eagl_device_ctor"
   ],
   "externals": {
     "SymbolInit__4EAGLv": "0x801eb8d8",

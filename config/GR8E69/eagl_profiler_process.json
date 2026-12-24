@@ -1,9 +1,21 @@
 {
-  "id": "compare_eagl_profiler_process",
+  "id": "eagl_profiler_process",
   "source": "src/eagl/eagl_profiler_process.cpp",
   "category": "reconstructed_game",
-  "profile_from": "eagl_profiler_draw.json",
-  "evidence": "docs/research/eagl-frame-setup.md",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -20,10 +32,6 @@
       "binding": 1
     }
   ],
-  "comparison_functions": [
-    "ProcessProfile__Q24EAGL8Profiler"
-  ],
-  "context_units": [],
   "externals": {
     "__Q24EAGL8ProfilerRQ24EAGL14ProfilerRegion": "0x801e5050",
     "ProcessRegion__Q24EAGL14ProfilerRegionUi": "0x801e4408",
@@ -34,14 +42,13 @@
     "first.1368": "0x802d2ae8",
     "_Q24EAGL14ProfilerRegion.gFirstRegion": "0x802d2ad0",
     "_Q24EAGL14ProfilerRegion.gBufferHead": "0x802d2ab0",
-    "_Q24EAGL8Profiler.gDrawProfile": "0x802d2ad8",
-    "OSGetTick": "0x8025af94"
+    "_Q24EAGL8Profiler.gDrawProfile": "0x802d2ad8"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
+  "original_file": "profiler_cmn.cpp",
+  "original_file_index": 2657,
   "local_externals": [
     "first.1368"
-  ],
-  "original_file": "profiler_cmn.cpp",
-  "original_file_index": 2657
+  ]
 }

@@ -1,7 +1,6 @@
 // AI-assisted reconstruction from GR8E69. See docs/Behaviors.md.
 #include "BotArea.h"
 
-#if defined(DECOMP_COMPARE)
 float GetHeightDiff(CVector3 &, CVector3 &, CVector3 &, CVector3 &);
 void SetJumpConnections2(float, CAreaPathNode *, CAreaPathNode *, int);
 
@@ -32,12 +31,12 @@ void FindMatchingXYEdge(CAreaPathNode *area, int edge) {
             Vertex(d, v3);
             float ax = __builtin_fabsf(c.x - a.x);
             float ay = __builtin_fabsf(c.y - a.y);
-            float bx = __builtin_fabsf(d.x - b.x);
-            float by = __builtin_fabsf(d.y - b.y);
             float cx = __builtin_fabsf(c.x - b.x);
             float cy = __builtin_fabsf(c.y - b.y);
             float dx = __builtin_fabsf(d.x - a.x);
             float dy = __builtin_fabsf(d.y - a.y);
+            float bx = __builtin_fabsf(d.x - b.x);
+            float by = __builtin_fabsf(d.y - b.y);
             if ((!(ax >= MAX_DIFF) && !(ay >= MAX_DIFF) && !(bx >= MAX_DIFF) && by < MAX_DIFF) ||
                 (!(cx >= MAX_DIFF) && !(cy >= MAX_DIFF) && !(dx >= MAX_DIFF) && !(dy >= MAX_DIFF))) {
                 float height = GetHeightDiff(a, b, c, d);
@@ -46,4 +45,3 @@ void FindMatchingXYEdge(CAreaPathNode *area, int edge) {
         }
     }
 }
-#endif

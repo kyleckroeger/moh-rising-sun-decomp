@@ -43,7 +43,7 @@ class RenderContextPrivate : public RenderContextPrivateBase {
     GXRenderModeObj adjustedMode; // +64
     void *fifo;                  // +124
     void *externalFrameBuffer;   // +128
-    int blackFrameCount;         // +132: inferred, counts down to VISetBlack(0).
+    volatile int blackFrameCount; // +132: inferred, counts down to VISetBlack(0).
     GXFifoObj *fifoObject;       // +136
     unsigned int fifoSize;       // +140
     unsigned int unknown_90;     // +144
@@ -76,8 +76,8 @@ class RenderContextPrivate : public RenderContextPrivateBase {
     void ProcessEndFrame();
     static bool gUseVSyncCallback;
     static int gVSyncCallbackRefCount;
-    static unsigned int gFrameCycles;
-    static unsigned int gLastCycleCount;
+    static volatile unsigned int gFrameCycles;
+    static volatile unsigned int gLastCycleCount;
     static GXRenderModeObj *gRenderMode;
     static unsigned short gOverScanYAdjust;
     static int gFrameBuffersInitialized;

@@ -1,9 +1,21 @@
 {
-  "id": "compare_eagl_rendercontext_finish_frame",
+  "id": "eagl_rendercontext_finish_frame",
   "source": "src/eagl/eagl_rendercontext_finish_frame.cpp",
   "category": "reconstructed_game",
-  "profile_from": "eagl_rendercontext_private.json",
-  "evidence": "docs/research/eagl-frame-setup.md",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -26,11 +38,6 @@
       "binding": 1
     }
   ],
-  "comparison_functions": [
-    "ProcessEndFrame__Q212EAGLInternal20RenderContextPrivate",
-    "VSyncCallback__Q212EAGLInternal20RenderContextPrivateUl"
-  ],
-  "context_units": [],
   "externals": {
     "ReleaseGPBreakPoint__Q212EAGLInternal20RenderContextPrivate": "0x801dca50",
     "VISetBlack": "0x802609fc",
@@ -42,7 +49,6 @@
     "_Q212EAGLInternal20RenderContextPrivate.gLastCycleCount": "0x802cdb44",
     "_Q212EAGLInternal20RenderContextPrivate.gMessageQueue": "0x802cdbe0",
     "_Q212EAGLInternal20RenderContextPrivate.gFrameCycles": "0x802cdb40",
-    "OSGetTick": "0x8025af94",
     "Get__Q24EAGL6Device": "0x801db480",
     "GetCurrentRenderContext__CQ24EAGL6Device": "0x801db43c"
   },
