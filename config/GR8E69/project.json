@@ -4286,7 +4286,14 @@
     "camera_point_visible.json",
     "scene_AnimFactoryCollision.json",
     "meshparticle_clear.json",
-    "sound_sfir_coeffs.json"
+    "sound_sfir_coeffs.json",
+    "moh_main.json",
+    "ai_BotInitJumps.json",
+    "handler_mp_options_init.json",
+    "trigger_proximity_update.json",
+    "sound_sfilter_remove.json",
+    "popup_message_ctor.json",
+    "popup_message_reset.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

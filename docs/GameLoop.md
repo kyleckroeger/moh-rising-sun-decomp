@@ -174,10 +174,11 @@ names and complete class declarations are unknown.
 with isolated state and stubbed callees. This checks call order and
 branch effects without a real drive, reset, controller or display.
 
-## Open comparisons
+## Entry point and restart paths
 
-The guarded `moh_main` comparison follows the GameCube executable's entry,
-checkpoint, restart, disc-switch and handoff paths. The loader validity check
+The [entry point](../src/game/moh_main.cpp) matches all 2,264 code bytes
+at `0x8005a5b8`. It handles startup, checkpoints, level restarts, disc
+switching and the final handoff. The loader validity check
 compares the stored word to one. The byte at profile +0x32020 supplies the
 multiplayer time limit, scaled by 3596.4. The scan object is constructed and
 destroyed around the cold-start branch even though no scan is issued here.
@@ -186,13 +187,13 @@ its address. The scoped handle shares the ownership rules used by
 `RestartGame`. Its allocation constructor models that observed ABI. The
 128-byte read of `opening.bnr` precedes shutdown.
 
-The [entry point](../src/game/moh_main.cpp) sets the shell mission and
-intro movie after the card popup class initializes. Single-pass scopes
-keep both values live through startup and preserve the order of operations
-on the restart paths. Those scopes are inferred. All 2,264 bytes line up
-except for seven register fields at offsets +0x59c through +0x5c8. The
-profile lookup for `SoundSetVolumes` uses r9 and r11 in the opposite roles.
-The current comparison measures 99.91166% similarity.
+The shell mission and intro movie are set after the card popup class
+initializes. The single-pass scopes are inferred. In particular, keeping
+the demo reset, volume selection and update loop in the same scope
+reproduces the allocation of r9 and r11 in the profile lookup. The native
+unit emits 96 bytes of strings and constants at `0x80299388` and a separate
+four-byte time scale at `0x802993e8`. This leaves the neighboring
+[cheat reset constant](Startup.md) with its own owner.
 
 The [PowerPC fixture](../tests/test_moh_boot.py) runs six cases up to the
 first `CurrentLevelIsShell` call. It checks the cold-start mission and movie,
@@ -200,8 +201,7 @@ the alternate path through the loader word at +0x58, and valid game data
 with both loading-screen branches. A validity word of 2 takes the same path
 as zero. A separate check enters the block at +0x584, changes the settings
 pointer during `ClearTimer` and compares both volume arguments for each
-of the four profiles. The complete loop remains untested. The verified
-image retains the original `main`.
+of the four profiles. The complete loop remains untested.
 
 `mainloop_azimuth` shares the listener rotation with `GetAzimuthAndDistance`.
 Both now match. The current measurements are in the progress snapshot.

@@ -53,50 +53,70 @@ class NativeComparisons(unittest.TestCase):
             raise unittest.SkipTest('Run comparisons.py first')
         from audit import load_target
         _, cls.original = load_target()
-        cls.units = [u for u in load_comparisons(ROOT)
-                     if u["id"] in ("compare_game_glare_resource", "compare_script_sound_dispatch",
-                                     "compare_handler_mp_options_init")]
-        cls.unit = next(u for u in cls.units if u['id'] == 'compare_script_sound_dispatch')
-        cls.work = ROOT / 'build/comparisons' / cls.unit['id']
-        cls.obj = Elf32((cls.work / 'compiled.o').read_bytes())
-        cls.linked_data = (cls.work / 'compiled.elf').read_bytes()
         config = ROOT / 'config/GR8E69'
         cls.accepted = [json.loads((config/n).read_text())
                         for n in json.loads((config/'project.json').read_text())['units']]
 
+        # Recreate the former dispatch comparison in memory, with the three
+        # original dispatchers as context and only the script wrapper measured.
+        dispatch = next(u for u in cls.accepted if u['id'] == 'script_sound_dispatch')
+        work = ROOT / 'build/reconstruction/units' / dispatch['id']
+        cls.obj = Elf32((work / 'compiled.o').read_bytes())
+        cls.linked_data = (work / 'compiled.elf').read_bytes()
+        cls.unit = dict(dispatch, id='compare_script_sound_dispatch',
+                        comparison_functions=['BIFunc_AEMSEvent__FPPiPv'],
+                        context_units=[dispatch['id']])
+        context = copy.deepcopy(dispatch)
+        wrapper = context['functions'].pop()
+        cls.wrapper_size = wrapper['size']
+        context['sections'][0]['size'] -= cls.wrapper_size
+        cls.context = [context]
+
     def test_registered_full_outputs_and_exact_context(self):
-        validate_inventory(self.units, self.accepted)
-        partials = []
-        for unit in self.units:
+        units = load_comparisons(ROOT)
+        validate_inventory(units, self.accepted)
+        partials = {}
+        for unit in units:
             validate_units(self.original, [unit])
             work = ROOT / 'build/comparisons' / unit['id']
             records = inspect_comparison(self.original, Elf32((work/'compiled.o').read_bytes()),
                                          Elf32((work/'compiled.elf').read_bytes()), unit)
-            partials += [f for f in records if f['status'] == 'partial']
-        self.assertCountEqual([(f['size'], f['differing_bytes']) for f in partials],
-                              [(396, 1), (540, 367), (1360, 185)])
+            for row in records:
+                if row['status'] == 'partial':
+                    partials[row['name']] = (row['size'], row['differing_bytes'])
+        self.assertEqual(partials, {
+            'DrawHitStatus__15CHeadsUpDisplay': (496, 10),
+            'Init__14CGlareResourceP24LevelFileContentsStruct_': (396, 1),
+            'RetreatForHealth__10CBotObject': (164, 3),
+        })
+
+        validate_inventory([self.unit], self.context)
+        rows = inspect_comparison(self.original, self.obj, Elf32(self.linked_data), self.unit)
+        self.assertEqual([r['status'] for r in rows], ['linked_context'] * 3 + ['exact_unlinked'])
+        self.assertEqual((rows[-1]['size'], rows[-1]['differing_bytes']), (540, 0))
 
     def test_partial_unit_still_fails_exact_build_verification(self):
-        # The sound dispatcher has an extra three words. Glare has the
-        # original section sizes and differs in a single register field.
-        with self.assertRaisesRegex(ValueError, 'Linked source sections differ'):
-            verify_unit(self.original, Elf32(self.linked_data), self.unit)
-        glare = next(u for u in self.units if u['id'] == 'compare_game_glare_resource')
-        path = ROOT / 'build/comparisons' / glare['id'] / 'compiled.elf'
+        data = bytearray(self.linked_data)
+        text = next(s for s in Elf32(data).sections if s['name'] == '.text')
+        data[text['offset'] + text['size'] - self.wrapper_size] ^= 1
+        damaged = Elf32(data)
+        rows = inspect_comparison(self.original, self.obj, damaged, self.unit)
+        self.assertEqual([r['status'] for r in rows], ['linked_context'] * 3 + ['partial'])
+        self.assertEqual(rows[-1]['differing_bytes'], 1)
         with self.assertRaisesRegex(ValueError, 'Compiled source bytes differ'):
-            verify_unit(self.original, Elf32(path.read_bytes()), glare)
+            verify_unit(self.original, damaged, self.unit)
 
     def test_context_may_not_be_reclassified_as_new_source(self):
         unit = copy.deepcopy(self.unit)
         unit['comparison_functions'].append(unit['functions'][0]['name'])
         with self.assertRaisesRegex(ValueError, 'Overlapping'):
-            validate_inventory([unit], self.accepted)
+            validate_inventory([unit], self.context)
 
     def test_undeclared_shared_storage_is_rejected(self):
         unit = copy.deepcopy(self.unit)
         unit['context_units'] = []
         with self.assertRaisesRegex(ValueError, 'context'):
-            validate_inventory([unit], self.accepted)
+            validate_inventory([unit], self.context)
 
     def test_partial_does_not_allow_context_or_data_drift(self):
         for name, expected in (('.text', 'context differs'), ('.rodata', 'data must match')):
@@ -113,6 +133,8 @@ class NativeComparisons(unittest.TestCase):
         section = next(s for s in elf.sections if s['name'] == '.text')
         shoff = struct.unpack_from('>I', data, 32)[0]
         struct.pack_into('>I', data, shoff + section['index']*40 + 20, section['size']+4)
+        with self.assertRaisesRegex(ValueError, 'Linked source sections differ'):
+            verify_unit(self.original, Elf32(data), self.unit)
         with self.assertRaisesRegex(ValueError, 'Unaccounted linked'):
             inspect_comparison(self.original, self.obj, Elf32(data), self.unit)
 

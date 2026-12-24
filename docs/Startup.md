@@ -291,9 +291,9 @@ The [main initializer](../src/startup/startup_Moh3.cpp) calls
 [`CheatsView`](../include/game/GameSettings.h). That accounts for all 56
 bytes of the named storage. Flag purposes remain inferred. The 72-byte
 function and its four-byte floating zero at `0x802993ec` verify separately.
-The float occupies the last four bytes of the [main comparison's
-constant pool](../config/GR8E69/comparisons/moh_main.json). Both units
-compile and check this word with the same profile. Only the reset unit
-owns it in the linked image.
+The [entry point](../config/GR8E69/moh_main.json) places its multiplayer
+time scale at `0x802993e8` in a separate four-byte section. The aligned
+constant pool ends before the scale, avoiding overlap with the reset's
+floating zero.
 An [isolated PowerPC test](../tests/test_scene_cleanup.py) starts with
 nonzero storage and checks that both neighboring words survive.

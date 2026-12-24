@@ -17,13 +17,13 @@ field offsets, constants and measurements below come from GR8E69.
 | `SNDI_parsetimbre` | stpparse.c | 80222044 | 1,692 | Exact |
 | `iSNDcalcvol` | slib.c | 802251e4 | 380 | Exact |
 | `iSNDrandom` | srandom.c | 80226c9c | 264 | Exact |
-| `SFILTER_remove` | sfilter.c | 80227ed4 | 124 | Partial, 99.68% |
+| `SFILTER_remove` | sfilter.c | 80227ed4 | 124 | Exact |
 | `calcFIRCoeffs` | sfir.c | 80228018 | 936 | Exact |
 
-The nine exact functions account for 5,656 code bytes. Their data checks
+The ten exact functions account for 5,780 code bytes. Their data checks
 include the 8-byte default envelope at `0x802d54c0`, 32 bytes of volume
 constants at `0x802bfa98` and 48 bytes of filter constants at `0x802bfc48`.
-The percentage for `SFILTER_remove` is its objdiff similarity. The [verification process](../Progress.md)
+The [verification process](../Progress.md)
 checks the complete linked image separately.
 
 ## Porting the bank and stream records
@@ -71,15 +71,15 @@ The 33 PowerPC cases cover low-pass, high-pass and band-pass filters.
 They check all five stored coefficients, both cutoffs and the untouched
 history using the game's sine and cosine routines.
 
-## Remaining comparison
+## Removing a filter
 
-- `SFILTER_remove` produces 124 bytes. Keeping the next traversal pointer
-  separate and reusing the filter argument for the following link leaves
-  two differing bytes. The comparisons at +0x28 and +0x54 read r0 in the
-  draft and r9 in the target. The head case only changes the head pointer.
-  Later removals also update the next stage's back link when present.
+`SFILTER_remove` matches all 124 bytes. The initial link check and each
+cursor advance use separate single-pass blocks. This keeps the input link
+in r9 for the comparisons at +0x28 and +0x54 while preserving the copy
+used as the cursor. Removing the head changes only the head pointer.
+Later removals also update the next stage's back link when present.
 
-Run `python3 tools/reconstruct.py` and `python3 tools/comparisons.py` with
-the pinned original. With optional Unicorn installed, run
+Run `python3 tools/reconstruct.py` with the pinned original. With optional
+Unicorn installed, run
 `python3 -m unittest discover -s tests -p test_frontline_audio.py -v` to
 compare isolated PowerPC executions. The checks do not exercise audio hardware.

@@ -639,7 +639,7 @@ If no early return occurs, the routine still reports the last crossing.
 | --- | ---: | ---: | ---: | ---: |
 | `SetStrafeTarget` | 732 | 732 | 0 | 100% |
 | `CalcCoverScore` | 828 | 828 | 0 | 100% |
-| `InitJumpPoints` | 724 | 724 | 16 | 98.45304% |
+| `InitJumpPoints` | 724 | 724 | 0 | 100% |
 
 `SetStrafeTarget` now links with its contiguous `CanThrowGrenade` and
 `StrafeEnemy` neighbors in one 1,740-byte unit. The signed random direction
@@ -656,12 +656,13 @@ longitudinal direction. The fourth attempt can issue a path even if invalid.
 current endpoint pointer for the debug call. `InitJumpPoints` first indexes JumpFrom
 triggers in a 32-entry signed-byte table, then searches for matching
 JumpTo IDs less than ten horizontal units away. The original assumes
-the table fits. Taking the jump-array base before the class check and
-reusing the entry pointer for the distance and link calls preserves the
-original size. A local pointer for the landing height reproduces the debug
-load order. Two instruction pairs around `GetPosition` still differ
-(+0x1a4/+0x1ac and +0x1b0/+0x1b4). The original 36 bytes of local BSS,
-including the count, are verified separately.
+the table fits. The [724-byte initializer](../src/ai/BotInitJumps.cpp)
+matches at `0x800a0380`. It takes the jump-array base before the class
+check, reuses the entry pointer for distance and link calls and selects
+the landing height through a pointer to the z member. This last expression
+is inferred from the load order in the failure diagnostic. The unit also
+verifies 108 bytes of constants, four initialized data bytes and 36 bytes
+of local BSS.
 
 [`test_spline_and_cover.py`](../tests/test_spline_and_cover.py) compares
 original and native PowerPC runs with stubbed visibility, paths and trigger
@@ -820,19 +821,21 @@ raises the point by that distance plus 0.01.
 
 ## Movement comparisons
 
-`CBotObject::RetreatForHealth` remains a guarded comparison. It compiles
-to 156 bytes against a 164-byte target with 117 differing bytes and
-90.80488% similarity. The health sample, ratio and threshold share a
-single-pass block to preserve the floating-point evaluation order.
+`CBotObject::RetreatForHealth` is a [guarded comparison](../src/ai/BotRetreatHealth.cpp).
+The compiled function and the target both occupy 164 bytes. Three bytes
+differ (99.756096% objdiff similarity). The load at +0x24 and comparison
+at +0x28 use r0 where the original uses r9.
 
-Retreat tests a health ratio below `0.65 * (1 - skills[1])` and the low
-12 random bits against the static chance of 32 at `0x802c2380`. The
-[comparison](../src/ai/BotRetreatHealth.cpp) now reproduces the fused
-addition of zero times 0.5 to health and the entire 16-byte constant
-pool at `0x8029dcb8`. The original also compares the enemy pointer to
-null. Its result is overwritten before branching. That comparison is
-still missing, and register allocation differs. The adjustment's purpose
-is unknown.
+GR8E69 samples health, then compares `enemyInView` to null. The health
+comparison overwrites that result before any branch uses it. Giving both
+paths the same inline health check reproduces the unused comparison.
+The original purpose of that check and the zero adjustment is unknown.
+
+The health check adds zero times 0.5 to the sample in a fused operation,
+then divides by maximum hit points. A ratio at or above
+`0.65 * (1 - skills[1])` prevents a retreat. Otherwise, the low 12 bits
+of the random result must be below the static chance of 32 at `0x802c2380`.
+The 16-byte constant pool at `0x8029dcb8` matches in full.
 
 `CAILaggedVector::Update` copies xyz only. All 36 bytes match, including
 the [72-byte frame](Build.md#stack-frames-with-unknown-locals). The test

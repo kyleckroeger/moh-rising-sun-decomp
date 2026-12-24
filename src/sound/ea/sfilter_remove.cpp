@@ -1,5 +1,4 @@
 // Adapted from Frontline src/ea/sfilter.c (CC0) with Codex. See docs/research/frontline-audio.md.
-#if defined(DECOMP_COMPARE)
 struct SFILTER {
     char field0[8];
     SFILTER* in[2];
@@ -10,33 +9,42 @@ struct SFILTER {
 
 extern "C" void SFILTER_remove(SFILTER** list, SFILTER* filter) {
     SFILTER* prev = *list;
-    SFILTER* cur;
-    SFILTER* next;
 
     if (filter == prev) {
         *list = prev->in[0];
         return;
     }
 
-    cur = next = prev->in[0];
-    if (!cur)
+    // Keep the initial link check and each cursor advance as single passes.
+    // The original tests the loaded input and the cursor separately.
+    SFILTER* cur;
+    SFILTER* input;
+    bool end;
+    do {
+        SFILTER* first = prev->in[0];
+        end = !first;
+        cur = first;
+    } while (false);
+    if (end)
         return;
-    if (next != filter) {
+    if (cur != filter) {
         do {
-            prev = next;
-            cur = prev->in[0];
-            if (!cur)
-                return;
-            next = cur;
-        } while (next != filter);
+            prev = cur;
+            do {
+                input = prev->in[0];
+                if (!input)
+                    return;
+                cur = input;
+            } while (false);
+        } while (input != filter);
     }
-    if (!next)
+    if (!cur)
         return;
     if (cur == filter) {
         filter = filter->in[0];
         if (filter)
             filter->out[0] = prev;
-        prev->in[0] = prev->in[0]->in[0];
+        input = prev->in[0]->in[0];
+        prev->in[0] = input;
     }
 }
-#endif

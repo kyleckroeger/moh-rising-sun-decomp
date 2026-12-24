@@ -41,24 +41,25 @@ declarations.
 `HandlerMPGameOptions::HandleEvent` shares three complete button literals
 with the global options handler. The two fragments emit the same named
 read-only sections. The global handler owns the copies in the rebuilt image.
-The comparison for `HandlerMPGameOptions::Init` uses the event handler's
-four list names as context.
+The initializer shares the event handler's four list names and five
+labels owned by the properties routine. All six shared sections are
+verified independently. Only their owners contribute them to the image.
 
 [`HandlerMPGameOptions::Init`](../../src/frontend/handler_mp_options_init.cpp)
-remains partial. Keeping the controller mask in an integer and assigning
-the restart index in separate branches restores the original 1,360-byte
-size. Reusing an initialized controller index for both the name scan
-and the per-slot scan also recovers the initial register used to clear
-`mBalanceOnce`. Each loop still restarts at controller zero. The skin,
-team and name use the existing `PlayerResetEntry` view at +0x32024,
-with a 20-byte stride. This reproduces the byte store for the selected
-skin. When resuming, the shell clears only its low four bits before
-combining the remaining bits with the full saved byte. The controller
-count uses only the low four bits. The signed byte conversion inside the
-loop reproduces the sign extension in the original. The routine now
-differs in 185 bytes and measures 86.838234% in
-objdiff. Register allocation in the player loop and the team comparison
-after the name copy still differ.
+matches all 1,360 code bytes at `0x8018bb04`. It reloads the shell flag
+after updating the controller mask. This preserves the branch to the
+second check at +0xf0. When resuming, the shell clears its low four bits
+and combines the remaining bits with the full saved byte. Only the low
+four controller bits contribute to the player count.
+
+The name scan and the per-slot scan each start at port zero. The selected
+profile's skin byte supplies both the skin index modulo 15 and the team.
+The binary reads the byte again and compares it with 14 immediately after
+the name copy at +0x2a8. The comparison survives without a branch that
+uses its result. A two-element team tally reproduces this sequence on the
+shared compiler profile. The counters are inferred and the build retains
+no observable total. The single-pass scopes preserve register lifetimes
+through the human assignment, bot fallback and final refresh.
 
 `MPMenuSetup.h` gives scoped views of
 20-byte strides from settings +0x3201c and +0x32140. The split screen writes

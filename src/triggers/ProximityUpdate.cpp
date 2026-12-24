@@ -1,5 +1,4 @@
 // AI-assisted reconstruction from GR8E69. See docs/TriggerObject.md.
-#if defined(DECOMP_COMPARE)
 #include "Proximity.h"
 #include "CameraShake.h"
 #include "SceneObjects.h"
@@ -20,16 +19,18 @@ static inline int Moving(const CStaticObject *object) {
 }
 
 void UpdateProximityTriggerStatus() {
+    int first = 0;
     if (g_PopUpMsgTimer > 0)
         --g_PopUpMsgTimer;
-    int i = 0;
-    while (i < g_scene.playerCount) {
-        const int &slot = i;
-        CPlayerObject *player = g_scene.GetPlayer(slot);
-        const int next = slot + 1;
-        if (player && player->flags.triggerChecks)
-            UpdateProximityTriggerState((BSGO_Basic *)((char *)player + 0x10e0), false, false, false);
-        i = next;
+    bool hasPlayers = first < g_scene.playerCount;
+    int i = first;
+    if (hasPlayers) {
+        do {
+            CPlayerObject *player = g_scene.GetPlayer(i);
+            if (player && player->flags.triggerChecks)
+                UpdateProximityTriggerState((BSGO_Basic *)((char *)player + 0x10e0), false, false, false);
+            ++i;
+        } while (i < g_scene.playerCount);
     }
     for (BSGO_Basic *p = (BSGO_Basic *)g_pGermanList; p; p = p->next)
         UpdateProximityTriggerState(p, true, false, false);
@@ -46,4 +47,3 @@ void UpdateProximityTriggerStatus() {
             UpdateProximityTriggerState(p, true, false, false);
     }
 }
-#endif

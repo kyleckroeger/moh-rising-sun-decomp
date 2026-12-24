@@ -443,7 +443,7 @@ class OnlineMenuTests(unittest.TestCase):
         )
         for single, players, initial, skins in cases:
             seen = []
-            for r in self.machines("compare_handler_mp_options_init"):
+            for r in self.machines("handler_mp_options_init"):
                 r.wr(addr("g_GameFlow") + 4, 1)
                 r.wr(addr("g_Shell") + 0x18BC, 1)
                 byte(r, addr("g_Shell") + 0x18A0, initial)

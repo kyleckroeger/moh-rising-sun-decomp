@@ -1,5 +1,4 @@
-// AI-assisted partial reconstruction from GR8E69. See docs/Behaviors.md.
-#if defined(DECOMP_COMPARE)
+// AI-assisted reconstruction from GR8E69. See docs/Behaviors.md.
 #include "BotArea.h"
 #include "TriggerObject.h"
 #include <string.h>
@@ -38,12 +37,10 @@ void InitJumpPoints() {
         if (strcmp(trigger.GetClassName(), "JumpTo") == 0) {
             CVector3 position;
             trigger.GetPosition(position);
-            int found;
-            do {
-                found = 0;
-            } while (false);
+            // Naming the height member separately preserves the debug load order.
+            float CVector3::*height = &CVector3::z;
+            int found = 0;
             int j = 0;
-            const CVector3 *landing = &position;
             int id = trigger.GetInt("ID");
             for (; j < s_nJumpPoints; ++j) {
                 JumpData *entry = jumps + j;
@@ -57,8 +54,7 @@ void InitJumpPoints() {
             }
             if (!found)
                 DebugMsg("Failed to find matching JumpFrom for JumpTo ID = %d at (%.2f, %.2f, %.2f)\n",
-                         id, position.x, position.y, landing->z);
+                         id, position.x, position.y, position.*height);
         }
     }
 }
-#endif
