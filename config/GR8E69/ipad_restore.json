@@ -1,7 +1,20 @@
 {
-  "id": "compare_ipad_restore",
+  "id": "ipad_restore",
   "source": "src/ea/ipad_restore.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G8",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -27,18 +40,12 @@
     "MEM_fill": "0x8021866c",
     "gPadStatus": "0x8040f398"
   },
-  "discarded_functions": [],
-  "undefined_in_discarded_code": [],
-  "original_file": "ipad.cpp",
-  "original_file_index": 2960,
   "sda_externals": [
     "OldCallBack",
     "giPADStarted"
   ],
-  "profile_from": "ea_ipad.json",
-  "context_units": [],
-  "comparison_functions": [
-    "iPAD_restore__Fv"
-  ],
-  "evidence": "docs/research/card-interface-lifecycle.md"
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "ipad.cpp",
+  "original_file_index": 2960
 }

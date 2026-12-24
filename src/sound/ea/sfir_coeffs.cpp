@@ -28,6 +28,7 @@ void calcFIRCoeffs(SNDFIRSTATE* state, int type) {
     float sum;
     float x;
 
+    const SNDFIRSTATE &band = *state;
     SetupFIR(half, mid, type, state);
     switch (type) {
     case 2:
@@ -45,11 +46,11 @@ void calcFIRCoeffs(SNDFIRSTATE* state, int type) {
         }
         break;
     case 4:
-        state->coeffs[mid] = state->high - state->low;
+        state->coeffs[mid] = band.high - band.low;
         for (i = 1; i <= HalfOrder; i++) {
             x = 3.1415927f * (float)i;
-            state->coeffs[HalfOrder - i] = 2.0f * SNDI_sin((state->high - state->low) * (x * 0.5f))
-                                   * SNDI_cos((state->high + state->low) * (x * 0.5f)) / x;
+            state->coeffs[HalfOrder - i] = 2.0f * SNDI_sin((band.high - band.low) * (x * 0.5f))
+                                   * SNDI_cos((band.high + band.low) * (x * 0.5f)) / x;
         }
         break;
     }
@@ -67,14 +68,19 @@ void calcFIRCoeffs(SNDFIRSTATE* state, int type) {
                 sum -= state->coeffs[i];
         }
     }
-    if (type == 3) {
-        state->coeffs[mid] += 1.0f;
-        sum += 1.0f;
-    }
-    sum = 2.0f * sum - state->coeffs[mid];
+    // Account for the high-pass impulse, then count the center tap only
+    // once in the symmetric sum. This single pass preserves the load order.
+    do {
+        if (type == 3) {
+            state->coeffs[mid] += 1.0f;
+            sum += 1.0f;
+        }
+        float center = state->coeffs[mid];
+        sum = 2.0f * sum - center;
+    } while (false);
     if (!(sum >= 0.0f))
         sum *= -1.0f;
-    for (i = 0; i <= HalfOrder; i++)
+    for (i = 0; i <= half; i++)
         state->coeffs[i] /= sum;
 }
 #endif

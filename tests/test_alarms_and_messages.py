@@ -188,4 +188,4 @@ class AlarmsAndMessages(unittest.TestCase):
 
         for mode in ('loaded', TEXT, LENGTHS, NAMES, 'success'):
             with self.subTest(mode=mode):
-                self.check('pum_message_load', run)
+                self.check('pum_display_subtitle', run)

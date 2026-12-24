@@ -157,14 +157,14 @@ It validates each input code unit before narrowing, so failure can leave a
 partially written output without a terminator. The native tests include an
 out-of-range code unit following a valid prefix.
 
-The [`ReadString` comparison](../../src/frontend/felocalizer_widetoescape.cpp)
-now starts with the adjacent 148-byte `WideToEscapeString` from the same
-`FELocalizer.cpp` record. This keeps the preceding function exact and
-changes how ProDG widens the input bytes. The parser uses an unsigned
-byte for delimiters and digits and preserves the signed character for
-plain output. Of 288 bytes, 14 still differ, down from 77. Similarity
-rose from 96.53% to 98.75%. Tests exercise line endings, non-ASCII bytes,
-escaped numbers, incomplete escapes and different starting positions.
+[`ReadString`](../../src/frontend/felocalizer_widetoescape.cpp) matches all
+288 bytes at `0x8004b8ac`. It links with the adjacent 148-byte
+`WideToEscapeString` in one unit from `FELocalizer.cpp`. The inferred
+`LocaleInputByte` helper distinguishes unsigned digit tests from signed
+character widening on this target. Ordinary characters retain their sign
+when copied to the 16-bit output. PowerPC tests compare all 256 input
+bytes in ordinary text and inside an escape, plus line endings, incomplete
+escapes and different starting offsets.
 
 ## Recorded comparison measurements
 

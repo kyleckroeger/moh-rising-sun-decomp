@@ -55,7 +55,7 @@ class NativeComparisons(unittest.TestCase):
         _, cls.original = load_target()
         cls.units = [u for u in load_comparisons(ROOT)
                      if u["id"] in ("compare_handler_mp_bot_menu", "compare_script_sound_dispatch",
-                                     "compare_felocale_readstring")]
+                                     "compare_handler_mp_options_init")]
         cls.unit = next(u for u in cls.units if u['id'] == 'compare_handler_mp_bot_menu')
         cls.work = ROOT / 'build/comparisons' / cls.unit['id']
         cls.obj = Elf32((cls.work / 'compiled.o').read_bytes())
@@ -74,7 +74,7 @@ class NativeComparisons(unittest.TestCase):
                                          Elf32((work/'compiled.elf').read_bytes()), unit)
             partials += [f for f in records if f['status'] == 'partial']
         self.assertCountEqual([(f['size'], f['differing_bytes']) for f in partials],
-                              [(684, 246), (540, 371), (288, 14)])
+                              [(684, 246), (540, 367), (1360, 185)])
 
     def test_partial_unit_still_fails_exact_build_verification(self):
         with self.assertRaisesRegex(ValueError, 'Compiled source bytes differ'):

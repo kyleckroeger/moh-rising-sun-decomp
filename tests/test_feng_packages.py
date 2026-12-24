@@ -529,13 +529,18 @@ class FEngPackages(unittest.TestCase):
         self.cases("fe_wide_length", [("length", a, b) for a, b in itertools.product([b"", b"menu"], [b"", b"x"])], strings)
 
     def test_read_string(self):
-        self.cases("felocale_readstring", [(s, o) for s in [b"", b"abc", b"abc\r\n\rnext", b"\n", b"a\x80\xff", b"\\65\\b", b"\\a12b3\\!", b"\\\\65\\", b"\\65537\\", b"\\unfinished"] for o in [0, len(s)//2, len(s)]], read_string)
+        inputs = [b"", b"abc", b"abc\r\n\rnext", b"\n", b"a\x80\xff", b"\\65\\b",
+                  b"\\a12b3\\!", b"\\\\65\\", b"\\65537\\", b"\\unfinished"]
+        cases = ((s, offset) for s in inputs for offset in (0, len(s) // 2, len(s)))
+        self.cases("felocalizer_widetoescape", cases, read_string)
 
     def test_read_string_all_byte_values(self):
-        # Check both literal sign extension and the unsigned decimal digit test.
-        cases = ((start + bytes([byte]) + end, 0) for byte in range(256)
-                 for start, end in ((b"AB", b"C\nD"), (b"\\1", b"3\\C\r\nD")))
-        self.cases("felocale_readstring", cases, read_string)
+        # Include the first escaped byte and a digit that can overflow a 16-bit result.
+        patterns = [(b"AB", b"C\nD", 0), (b"\\1", b"3\\C\r\nD", 0),
+                    (b"B\\", b"\\\r\nD", 1), (b"B\\6553", b"\\C\n", 1)]
+        cases = ((start + bytes([byte]) + end, offset) for byte in range(256)
+                 for start, end, offset in patterns)
+        self.cases("felocalizer_widetoescape", cases, read_string)
 
     def test_copy_string(self):
         self.cases("felocale_copy_string", itertools.product([False, True], [None, "", "menu"]), copy_string)

@@ -180,13 +180,13 @@ void BIFunc_AEMSEvent(int **stack, void *object) {
         GetAEMSStructureValues(type, &a, &index, &c, &size);
         int *word = &data[index];
         *word *= scale;
-        if (usePosition && !object)
+        if (usePosition && !node)
             g_pBSObject->nativeObject->GetPosition(position);
     }
     switch (action) {
     case 0:
     case 1:
-        result = SendSoundEvent(data, node, position);
+        result = SendSoundEvent(data, (ISceneNode *)object, position);
         if (!result)
             result = -1;
         break;

@@ -21,17 +21,29 @@ void FELocalizer::WideToEscapeString(char *out, const short *in) {
 }
 
 // AI-assisted GR8E69 reconstruction. See docs/research/feng-packages.md.
-#ifdef DECOMP_COMPARE
+struct LocaleInputByte {
+    unsigned char byte;
+
+    char Character() const { return (char)byte; }
+    bool IsDigit() const { return byte >= '0' && byte <= '9'; }
+    int Digit() const { return Character() - '0'; }
+};
+
 int FELocalizer::ReadString(short *out, char *data, unsigned long &offset, unsigned long size) {
     bool escaped = false;
     short value = 0;
     unsigned long i;
     for (i = offset; i < size; ++i) {
-        unsigned char u = data[i];
-        if (u == '\r' || u == '\n') break;
+        LocaleInputByte input = { (unsigned char)data[i] };
+        if (input.Character() == '\r' || input.Character() == '\n') break;
         if (escaped) {
-            if (u == '\\') { *out++ = value; escaped = false; }
-            else if (u >= '0' && u <= '9') value = value * 10 + ((char)u - '0');
+            if (input.byte == '\\') {
+                *out++ = value;
+                escaped = false;
+            } else if (input.IsDigit()) {
+                int digit = input.Digit();
+                value = value * 10 + digit;
+            }
         } else if (data[i] == '\\') {
             char next;
             if (i + 1 < size && (next = data[i + 1]) == '\\') *out++ = next;
@@ -43,4 +55,3 @@ int FELocalizer::ReadString(short *out, char *data, unsigned long &offset, unsig
     offset = i;
     return i < size;
 }
-#endif

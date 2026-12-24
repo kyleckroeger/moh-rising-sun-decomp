@@ -157,8 +157,8 @@ inferred from use. Verified: `ReadLocaleData` parses `[HEADER]`, a `Languages` l
 The unit's helpers `FECopyString`, `ItoA` and the rest are private symbols of the original file `FELocalizer.cpp`,
 which the symbol table names beside them and which the DWI labels in `SetNumLanguages`, `AllocStrings` and
 `SetString` repeat as `source/FEngine/FELocalizer.cpp`. The fragments that call them record that file. The helpers
-now have exact or measured partial source, including `ReadLocaleData` and `ReadString`;
-see the package/localization and lifecycle notes above for their verification and limits.
+include `ReadLocaleData` and [`ReadString`](research/feng-packages.md), which now both
+link exactly. The package and lifecycle notes above describe the verification limits.
 
 ### FEPackageReader
 

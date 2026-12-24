@@ -1222,13 +1222,15 @@ when needed. Actions 0 and 1 send and convert a zero result to -1. Actions
 `displayPromptBuffer`, `DisplayHintText` and `BIFunc_DisplayPrompt` [match](research/game-partials.md#second-batch).
 The sound wrapper remains comparison-only. Assigning the scene node after
 the soldier query and scaling through the indexed word pointer reproduce
-the 328-byte frame and argument offsets. The compiler emits three extra
-instructions for the node and swaps two registers. The three linked
+the 328-byte frame and argument offsets. The position fallback tests the
+node, and the send path passes the original object as the emitter. This
+restores the argument registers. Three extra instructions and a different
+comparison operand remain. The three linked
 dispatchers still match in this comparison.
 
 | Function | Target bytes | Compiled bytes | Objdiff similarity |
 | --- | ---: | ---: | ---: |
-| `BIFunc_AEMSEvent` | 540 | 552 | 97.259260% |
+| `BIFunc_AEMSEvent` | 540 | 552 | 97.703705% |
 
 `tests/test_scheduled_scripts.py` runs bounded original and native PowerPC
 cases for distance, lost targets, angular checks, ID and slot rollover,
