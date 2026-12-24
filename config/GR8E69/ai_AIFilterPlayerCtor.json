@@ -1,7 +1,19 @@
 {
-  "id": "compare_ai_AIFilterPlayerCtor",
+  "id": "ai_AIFilterPlayerCtor",
   "source": "src/ai/AIFilterPlayerCtor.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -32,11 +44,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "AIFilter.cpp",
-  "original_file_index": 970,
-  "comparison_functions": [
-    "__21CAIFilterPlayerObjectP8BSObject"
-  ],
-  "context_units": [],
-  "profile_from": "ai_AIFilterPlayer.json",
-  "evidence": "docs/Behaviors.md#bot-manager-and-ai-construction"
+  "original_file_index": 970
 }

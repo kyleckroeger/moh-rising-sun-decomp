@@ -5,6 +5,12 @@
 
 extern _spritepolyvert HitSpriteVerts[4][3];
 
+static inline int InMultiplayerMode() {
+    // Each active triangle reads the flag at all three vertices and again before submission.
+    const volatile int &mode = g_bInMultiplayerMode;
+    return mode;
+}
+
 void CHeadsUpDisplay::DrawHitStatus() {
     const float limit = 1.0f;
     for (int i = 0; i < 4; ++i) {
@@ -16,7 +22,7 @@ void CHeadsUpDisplay::DrawHitStatus() {
                 opacity = limit;
             for (int j = 0; j < 3; ++j) {
                 TempVerts[j].color.a = (int)(fade * opacity * 255.0f);
-                if (g_bInMultiplayerMode) {
+                if (InMultiplayerMode()) {
                     float x, y;
                     GetCompassPosition(x, y, compassScale);
                     TempVerts[j].x = (TempVerts[j].x - 72.0f) * compassScale + x;
@@ -28,7 +34,7 @@ void CHeadsUpDisplay::DrawHitStatus() {
                     TempVerts[j].y *= heightScale;
                 }
             }
-            if (g_bInMultiplayerMode)
+            if (InMultiplayerMode())
                 hitMeterSprite->field20 = hitMeterSprite->field1c = 0;
             hitMeterSprite->DrawPoly(TempVerts, 3, (CSprite::EPolyPrimType)3);
         }

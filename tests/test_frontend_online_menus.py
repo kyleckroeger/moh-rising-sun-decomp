@@ -431,17 +431,19 @@ class OnlineMenuTests(unittest.TestCase):
                 self.assertEqual(memory(r, OBJ - 40, 280), before)
 
     def test_mp_initialization_from_single_player_and_resumed_match(self):
+        # Source mode, saved mask, initial shell byte and four player skins.
         cases = (
-            (1, 1, (21, 2, 17, 14)), (1, 0xB, (21, 2, 17, 14)),
-            (1, 0x83, (14, 15, 29, 30)), (1, 0xF, (0, 15, 30, 255)),
-            (0, 0xA, (21, 2, 17, 14)), (0, 0x83, (14, 15, 29, 30)),
+            (1, 1, 1, (21, 2, 17, 14)), (1, 0xB, 0xB, (21, 2, 17, 14)),
+            (1, 0x83, 0x83, (14, 15, 29, 30)), (1, 0xF, 0xF, (0, 15, 30, 255)),
+            (0, 0xA, 0, (21, 2, 17, 14)), (0, 0x83, 0, (14, 15, 29, 30)),
+            (0, 0x91, 0x4E, (21, 2, 17, 14)), (0, 0x2F, 0xC0, (14, 15, 29, 30)),
         )
-        for single, players, skins in cases:
+        for single, players, initial, skins in cases:
             seen = []
             for r in self.machines("compare_handler_mp_options_init"):
                 r.wr(addr("g_GameFlow") + 4, 1)
                 r.wr(addr("g_Shell") + 0x18BC, 1)
-                byte(r, addr("g_Shell") + 0x18A0, players if single else 0)
+                byte(r, addr("g_Shell") + 0x18A0, initial)
                 byte(r, CORE + 0x321E5, players)
                 byte(r, CORE + 0x321E6, 1)
                 byte(r, SETUP + 3, 5)
@@ -461,7 +463,8 @@ class OnlineMenuTests(unittest.TestCase):
                 r.at("SetOptionsProperties__20HandlerMPGameOptions", lambda: r.tracecall("refresh"))
                 self.assertEqual(r.call("Init__20HandlerMPGameOptionsPCc", OBJ, EXTRA), 0)
                 self.assertIn(("mission", 2, 1 if single else 5, 0), r.trace)
-                self.assertEqual(r.rd(PKG + 0x28), players)
+                expected_mask = initial if single else (initial & 0xF0) | players
+                self.assertEqual(r.rd(PKG + 0x28), expected_mask)
                 if single:
                     self.assertEqual(memory(r, SETUP + 4, 2), bytes([5, 12]))
                     count = bin(players & 15).count("1")
@@ -471,7 +474,7 @@ class OnlineMenuTests(unittest.TestCase):
                         self.assertEqual(r.text(entry + 2), "User%d" % i)
                     self.assertEqual(memory(r, SETUP + 6, 1), bytes([int(count == 1)]))
                 else:
-                    self.assertEqual(memory(r, SETUP, 1), bytes([2]))
+                    self.assertEqual(memory(r, SETUP, 1), bytes([bin(players & 15).count("1")]))
                     self.assertEqual(memory(r, SETUP + 4, 1), bytes([15]))
                 seen.append((r.trace, memory(r, SETUP, 0x1D0), memory(r, OBJ + 0x50, 12)))
             self.assertEqual(seen[0], seen[1])

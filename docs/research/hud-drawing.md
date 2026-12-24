@@ -26,10 +26,16 @@ score measures similarity. The normal build retains its original bytes.
 | `DrawFragCount` | `8017399c` | 2,900 | 2,900 | Exact | The second flag stops after the background. Team and free-for-all lists use the existing score sort. Reusing the score pointer and count reproduces the order of the loads before the second sort. |
 | `DrawBulletStats` | `80174930` | 3,060 | 3,060 | Exact | Separate co-op and competitive placement for clip, reserve, grenades and icons. |
 | `DrawCompass` | `80175944` | 2,580 | 2,580 | Exact | Rotates the dial, reads script health and clips an eight-triangle meter. |
-| `DrawHitStatus` | `80176358` | 496 | 496 | 98.10% | Draws up to four directional triangles. Clamps opacity before conversion to a byte. Loading both screen scales before storing either coordinate restores the inner loop order. The original forms the multiplayer flag address before the outer loop, changing register allocation. |
+| `DrawHitStatus` | `80176358` | 496 | 496 | 98.29% | Draws up to four triangles and clamps their opacity. Only the order of three setup instructions at +0x30 through +0x38 differs. |
 | `DrawTimeRemaining` | `80176c94` | 540 | 540 | Exact | Uses the fractional minute to derive seconds. Positions the text relative to the compass and the bottom of the viewport, then restores the font. |
 | `DrawRadar` | `80176eb0` | 1,684 | 1,684 | Exact | Checks a per-player settings bit and filters teammates. |
 | `DrawTargetName` | `80177ee0` | 668 | 668 | Exact | Fades the last half second, scales for the player count and restores justification. |
+
+`DrawHitStatus` reads the multiplayer flag before transforming each vertex
+and again before submitting the triangle. A local read through a
+`const volatile` reference preserves those loads without changing the global
+declaration. The tests count four reads per active triangle and compare the
+submitted vertices with the original even when a callback changes the mode.
 
 [`DrawBulletStats`](../../src/ui/hud_bullet_stats.cpp) also reproduces
 104 bytes of read-only data. In co-op mode, the reserve and grenade

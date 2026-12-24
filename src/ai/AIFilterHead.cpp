@@ -1,7 +1,7 @@
 // AI-assisted reconstruction from GR8E69, with Medal of Honor: Frontline as a semantic
 // reference. A fragment of the original source/ai_core/Filter/AIFilter.cpp; member names
 // and the trigger-field meanings are descriptive.
-#include "AIDoodad.h"
+#include "AIFilterStorage.h"
 #include "SceneObjects.h"
 #include "TriggerObject.h"
 #include "ScriptRuntime.h"
@@ -14,9 +14,7 @@ CAIFilterObject::~CAIFilterObject() {}
 void CAIFilterObject::LinkGameObject(void *game) { gameObject = game; }
 
 CAIFilterSoldierObject::CAIFilterSoldierObject(BSObject *script) : CAIFilterObject(script) {
-    char *place = (char *)this + 20;
-    if ((unsigned int)place & 15)
-        place = (char *)((unsigned int)place & ~15) + 16;
+    void *place = FilterObjectStorage(this, EmbeddedAIObject);
     object = (CAIObject *)new (place) CAISoldierObject(this);
 }
 

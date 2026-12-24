@@ -752,11 +752,13 @@ destructor. `ThreatEvaluationDispatch` models that leading table pointer.
 The name and the use of inheritance to express this layout are reconstruction
 choices. The original class hierarchy is unknown.
 
-The player filter constructor at `0x800d95cc` initializes the base filter,
-allocates 1,856 bytes with the original source label and passes the filter
-to the player AI constructor. It remains a guarded comparison at 76% objdiff
-similarity with the original 92-byte length. The saved register, scheduling
-around the allocation and 31 code bytes still differ. The existing filter
+The 92-byte player filter constructor at `0x800d95cc` matches. It initializes
+the base filter, allocates 1,856 bytes with the original source label and
+passes the filter to the player AI constructor. The [shared storage helper](../include/game/AIFilterStorage.h)
+selects a separate allocation for the player. For soldiers and tanks, it
+rounds the address after the 20-byte filter up to a 16-byte boundary. Tests
+exercise all four word-aligned offsets within that boundary. The storage
+policy and helper name are reconstruction choices. The existing filter
 destructor supplies the dispatch table. The isolated tests in
 [`test_gameplay_setup.py`](../tests/test_gameplay_setup.py) check all three
 constructors, including untouched storage in the manager's arrays and the

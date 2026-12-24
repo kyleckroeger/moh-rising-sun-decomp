@@ -55,7 +55,7 @@ table values are unchanged. The 1,780-byte function, 144 bytes of `.sdata` and 2
 
 `python3 tools/reconstruct.py` recompiles the accepted sources, verifies complete linked sections and function boundaries, and replaces each owned interval exactly once in the full analysis image. The resulting 2,860,576-byte DOL must match SHA-1 `6abed07aefb9be8cb2cd3c4e0fa53a1fde8db04d`; every allocated ELF byte, entry point and BSS extent is also checked. Generated data earns no code credit. Mutation tests cover source inclusion, constants, coverage and resolved small-data anchors for both compiler families.
 
-The [single-precision trigonometric wrappers and allocation diagnostics](research/frontline-library.md#math-and-allocation-wrappers) match. The `add_separators` formatter helper remains comparison-only. The isolated checks below do not boot the game. A matching analysis image is not yet a replacement game disc.
+The [single-precision trigonometric wrappers and allocation diagnostics](research/frontline-library.md#math-and-allocation-wrappers) match. The `add_separators` formatter helper also matches. The isolated checks below do not boot the game. A matching analysis image is not yet a replacement game disc.
 
 ## SN formatting and math support
 
@@ -75,8 +75,8 @@ license. Newlib/Berkeley and Sun notices remain with their implementations.
 The formatter is compiled as C with the existing libc profile, once normally and once
 with `INTEGER_ONLY`. Rising Sun bounds string-stream copies by `FILE._w`, decrements
 that capacity, and ends formatting when it is exhausted. The apostrophe flag selects
-`add_separators` for decimal integers and floating output. The original helper stays in the exact image. A guarded
-comparison below checks the reconstructed helper. Both complete formatter bodies, the dispatch/helper functions, private buffers,
+`add_separators` for decimal integers and floating output. The helper matches.
+Both complete formatter bodies, the dispatch/helper functions, private buffers,
 strings and constants match. `strround` and `itoa` retain their original global binding.
 
 The two original file records both say `vfprintf.c`. Their symbol-table indices, 4840
@@ -124,9 +124,10 @@ byte. The original allocates space for ten extra bytes before checking
 the pointers. The integer formatter passes the end of its buffer and
 the scan includes that position. The isolated tests use a readable
 end byte, valid spans and sufficient output space. They establish no
-safety guarantee for other callers. The comparison uses the existing
-formatter profile. The compiled length matches, with register and
-scheduling differences (96.22449% objdiff similarity).
+safety guarantee for other callers. The helper matches at `0x80269028` under the
+existing formatter profile. Keeping the number kind and decimal point
+in one local record reproduces register allocation across the scan and
+copy loops. This is a reconstruction choice.
 
 ## Reentrant initialization and cleanup
 

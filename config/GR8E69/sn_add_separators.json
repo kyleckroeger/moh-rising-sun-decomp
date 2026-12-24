@@ -1,7 +1,19 @@
 {
-  "id": "compare_sn_add_separators",
+  "id": "sn_add_separators",
   "source": "src/newlib/stdio/sn_add_separators.c",
   "category": "restored_library",
+  "compiler_family": "ProDG",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G8",
+    "-fsigned-char",
+    "-DMB_CAPABLE"
+  ],
+  "include_dirs": [
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": true,
   "sections": [
     {
@@ -21,12 +33,6 @@
   "externals": {
     "memcpy": "0x802665e8"
   },
-  "discarded_functions": [],
   "undefined_in_discarded_code": [],
-  "profile_from": "newlib_vfprintf.json",
-  "comparison_functions": [
-    "add_separators"
-  ],
-  "context_units": [],
-  "evidence": "docs/Newlib.md"
+  "discarded_functions": []
 }
