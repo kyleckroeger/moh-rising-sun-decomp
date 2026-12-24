@@ -4,11 +4,9 @@
 #include <stdlib.h>
 #include <string.h>
 
-#if defined(DECOMP_COMPARE)
 inline void *RCMP::AV_SUBTITLE::operator new[](unsigned int size) {
     return RCMP::rcmp_sys.allocate("", size, 0, 0, (int)RCMP::rcmp_sys.field8);
 }
-#endif
 
 static void SkipWhiteSpace(char **input, unsigned int *size) {
     char *s = *input;
@@ -104,10 +102,11 @@ static void FindFirstCommand(char **input, unsigned int *size, char **commands,
     *command = -1;
 }
 
-#if defined(DECOMP_COMPARE)
 namespace RCMP {
 void AV_SUBTITLE_ARRAY::Init(void *buffer, unsigned int size) {
     char *data = (char *)buffer;
+    int headerRow = -1;
+    int lines = 0;
     int frameNumberColumn = -1;
     int strIDColumn = -1;
     int widthColumn = -1;
@@ -115,14 +114,12 @@ void AV_SUBTITLE_ARRAY::Init(void *buffer, unsigned int size) {
     int justifyXColumn = -1;
     int justifyYColumn = -1;
     int shapeIndexColumn = -1;
-    int headerRow = -1;
-    int lines = 0;
+    int posXColumn = -1;
     int posYColumn = -1;
     int aColumn = -1;
     int rColumn = -1;
     int gColumn = -1;
     int bColumn = -1;
-    int posXColumn = -1;
     char *commands[] = {
         "FRAME", "STRINGID", "X", "Y", "WIDTH", "HEIGHT", "JUSTIFY_X",
         "JUSTIFY_Y", "SHAPE", "A", "R", "G", "B"
@@ -135,7 +132,7 @@ void AV_SUBTITLE_ARRAY::Init(void *buffer, unsigned int size) {
     int first = 1;
     char saved = 0;
     unsigned int command;
-    for (i = 0; i < size; ++i) {
+    for (i = 0; i < size;) {
         if (data[i] == '\t' || first == 1) {
             first = 0;
             if (headerRow == -1) {
@@ -147,10 +144,14 @@ void AV_SUBTITLE_ARRAY::Init(void *buffer, unsigned int size) {
                     headerRow = lines;
             }
         }
-        if (data[i] == '\n') {
-            ++lines;
-            first = 1;
+        // Keep the two advances separate for the original loop comparison order.
+        if (data[i] != '\n') {
+            ++i;
+            continue;
         }
+        ++lines;
+        first = 1;
+        ++i;
     }
     if (headerRow == -1) {
         subtitles = 0;
@@ -323,4 +324,3 @@ void AV_SUBTITLE_ARRAY::Init(void *buffer, unsigned int size) {
     }
 }
 } // namespace RCMP
-#endif

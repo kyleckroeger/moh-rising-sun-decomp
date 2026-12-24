@@ -14,7 +14,7 @@ void DCFlushRangeNoSync(void *start, unsigned int length);
 void ICInvalidateRange(void *start, unsigned int length);
 void PPCSync();
 void OSResetSystem(int reset, unsigned int resetCode, int forceMenu);
-void CPU_detect();
+unsigned int CPU_detect();
 int TIMER_init(int rate);
 void THREAD_init();
 void SYNCTASK_init();

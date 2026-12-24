@@ -8,12 +8,11 @@ struct CPUInfoView {
 
 extern CPUInfoView cpuinfo;
 
-#ifdef DECOMP_COMPARE
 unsigned int coreClock __attribute__((address(0x800000fc)));
 
-extern "C" void CPU_detect() {
+extern "C" unsigned int CPU_detect() {
     unsigned int rate = coreClock;
     cpuinfo.clock = rate;
     strcpy(cpuinfo.name, "Gekko PowerPC");
+    return rate;
 }
-#endif

@@ -1,9 +1,22 @@
 {
-  "id": "compare_draw_context_fog",
+  "id": "draw_context_fog",
   "source": "src/camera/DrawContextFog.cpp",
   "category": "reconstructed_game",
-  "profile_from": "draw_context_commands.json",
-  "evidence": "docs/research/particle-drawing.md",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/stlport-runtime",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -25,10 +38,6 @@
       "binding": 1
     }
   ],
-  "comparison_functions": [
-    "GetFogValue__12CDrawContextfRf"
-  ],
-  "context_units": [],
   "externals": {},
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

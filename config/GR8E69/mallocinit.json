@@ -1,7 +1,19 @@
 {
-  "id": "compare_mallocinit",
+  "id": "mallocinit",
   "source": "src/memory/mallocinit.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -46,11 +58,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "MallocInit.cpp",
-  "original_file_index": 2258,
-  "profile_from": "setup_vm.json",
-  "evidence": "docs/Memory.md",
-  "context_units": [],
-  "comparison_functions": [
-    "mallocinit"
-  ]
+  "original_file_index": 2258
 }

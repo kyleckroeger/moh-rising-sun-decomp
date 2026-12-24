@@ -164,16 +164,24 @@ stubbed. These three additions account for 60, 88 and 8 matching code bytes.
 
 ## Pool reset, clock and card startup
 
-The [mallocinit comparison](../src/memory/mallocinit.cpp) at `0x801acddc`
+The [mallocinit implementation](../src/memory/mallocinit.cpp) at `0x801acddc`
 uses the same profile as `SetupVM`. It samples both arena bounds, starts
 the OS and devices and initializes five pools with elements of 1, 2, 4,
 8 and 16 words. The free bitmap follows each allocation's element area.
 All five counts are multiples of 32, so rounding for other sizes is unknown.
-The 572-byte candidate differs in two instruction pairs setting up the
-arena call and the third pool. [PowerPC fixtures](../tests/test_runtime_completion.py)
-check initialization order, allocations, fill lengths, bitmap positions
-and reset calls with platform services stubbed. The pool storage and
-label remain comparison-only.
+
+The 84-byte `MEM_initadr` wrapper forwards the return value of
+`MEMCLASS_create`. Its inferred integer result matches the call pattern in
+Frontline. Using that signature reproduces the arena argument moves even
+though `mallocinit` ignores the result.
+
+The inline helper takes a byte-size exponent and converts it to words with
+a one-word minimum. This inferred convention gives the original third-pool
+instruction order. All 572 code bytes, the 32-byte allocation label and the
+120-byte pool array now link in the verified build.
+[PowerPC fixtures](../tests/test_runtime_completion.py) check the arena call
+and result, initialization order, allocations, fill lengths, bitmap positions
+and reset calls with platform services stubbed.
 
 The exact `MemPool::Reset` at `0x80291b24` fills the free bitmap with one
 bits using four bytes per word, then clears the used count at +16. Its

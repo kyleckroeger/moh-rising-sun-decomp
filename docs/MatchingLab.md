@@ -8,7 +8,7 @@ snapshotted revisions so the examples describe the linked build.
 
 ```sh
 python3 tools/matching_lab.py handler_mp_bot_menu
-python3 tools/matching_lab.py objectives_show
+python3 tools/matching_lab.py script_sound_dispatch
 python3 tools/matching_lab.py handler_mp_options_init --trials 12
 python3 tools/matching_lab.py --addresses scratch/targets.json --trials 16
 ```

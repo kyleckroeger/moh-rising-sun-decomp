@@ -192,6 +192,24 @@ class Playback(unittest.TestCase):
                                 (0, 22, 240, 32, 9, 25, 2, 1, 0, 255, 0, 66, 77, 0, 0, 0)])
         self.assertEqual(self.check('ea_subtitle_parser', parse, '  \n'), (0, [], b'  \n', []))
 
+    def test_subtitle_header_scan(self):
+        unit = 'ea_subtitle_parser'
+        self.assertEqual(self.check(unit, parse, ''), (0, [], b'', []))
+        script = 'B\tY\tX\tSTRINGID\tFRAME\n33\t-6\t18\t41\t7\n'
+        entries, rows, data, log = self.check(unit, parse, script)
+        self.assertEqual((entries, data), (POOL + 8, script.encode()))
+        self.assertEqual(log, [('allocate', '', 60, POOL)])
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0][:2], (18, -6))
+        self.assertEqual(rows[0][4:6], (41, 7))
+        self.assertEqual(rows[0][12], 33)
+
+        # The search crosses newlines. A preamble becomes the header row.
+        _, rows, _, log = self.check(unit, parse, 'intro\n\n' + script)
+        self.assertEqual(log, [('allocate', '', 164, POOL)])
+        self.assertEqual([row[12] for row in rows], [255, 255, 33])
+        self.assertEqual(rows[2][4:6], (0xFFFFFFFF, 0xFFFFFFFF))
+
     def test_stream_modes(self):
         for separate in (0, 1):
             for load, service in enumerate(('STREAM_queuefile', 'ASYNCFILE_load', 'STREAM_queuemem')):

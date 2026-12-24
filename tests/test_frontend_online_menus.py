@@ -359,19 +359,30 @@ class OnlineMenuTests(unittest.TestCase):
                 self.assertIn(("profile", 1), r.trace)
 
     def test_objective_prompt_bounds(self):
-        for r in self.machines("compare_objectives_show"):
+        for r in self.machines("objectives_show"):
             r.wr(addr("g_pPopUpMessageHandler"), EXTRA)
             r.at("GetString__17CUserMessageTablei", lambda: EXTRA + r.rr(4))
             r.at("GetStringLength__17CUserMessageTablei", lambda: 7)
             add = "AddObjective__17CPlayerObjectivesUiUibN23"
             change = "ChangeObjectivePrompt__17CPlayerObjectivesUiUi"
-            for i in (0, 1, 10, 11):
-                r.call(add, OBJ, i, 50, int(i != 1), 1, 0)
+            show = "ShowObjective__17CPlayerObjectivesUi"
+            for i in (1, 10):
+                r.call(add, OBJ, i, 50, int(i != 1), 0, 0)
             self.assertEqual((r.rd(OBJ + 200), r.rd(OBJ + 204)), (1, 1))
-            for i in (0, 10, 11):
-                r.call(change, OBJ, i, 132)
+            r.call(change, OBJ, 10, 132)
             self.assertEqual((r.rd(OBJ), r.rd(OBJ + 180)), (EXTRA + 50, EXTRA + 132))
             self.assertEqual(memory(r, OBJ + 184, 1), b"\7")
+            self.assertEqual(r.rd(OBJ + 196), 0)
+            r.call(show, OBJ, 10)
+            self.assertEqual((r.rd(OBJ + 16), r.rd(OBJ + 196)), (0, 1))
+
+            # Include the slots on either side of the ten objective records.
+            before = memory(r, OBJ - 40, 280)
+            for i in (0, 11, 0xFFFFFFFF):
+                r.call(add, OBJ, i, 101, 1, 1, 1)
+                r.call(change, OBJ, i, 144)
+                r.call(show, OBJ, i)
+                self.assertEqual(memory(r, OBJ - 40, 280), before)
 
     def test_mp_initialization_from_single_player_and_resumed_match(self):
         cases = (

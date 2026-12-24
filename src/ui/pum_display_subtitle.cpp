@@ -34,7 +34,7 @@ int DisplaySubtitle(int id, CColor color) {
         return 0;
     }
     if (*text == '^') ++text;
-    int fraction = 0;
+    const char *end = 0;
     if (!g_subtitle_queue_initialized) {
         g_subtitle_queue.reserve(20);
         g_subtitle_queue_initialized = 1;
@@ -46,7 +46,6 @@ int DisplaySubtitle(int id, CColor color) {
     while (text && *text) {
         float nextDelay = delay;
         next = strpbrk(text, "[\\");
-        const char *end;
         if (next && next - text < 40) {
             end = next;
             while (end > text) {
@@ -62,21 +61,22 @@ int DisplaySubtitle(int id, CColor color) {
                     break;
                 case '[': {
                     float scale = 1.0f;
-                    fraction = 0;
+                    int fraction = 0;
                     // The original tests a flag here that nothing sets.
                     bool done = false;
-                    nextDelay = 0.0f;
+                    float seconds = 0.0f;
                     while (!done) {
                         if (isdigit(*next)) {
                             int digit = *next - '0';
                             if (fraction) {
                                 scale *= 0.1;
-                                nextDelay += scale * digit;
-                            } else nextDelay = nextDelay * decimalBase[0] + digit;
+                                seconds += scale * digit;
+                            } else seconds = seconds * decimalBase[0] + digit;
                         } else if (*next == '.') fraction = 1;
                         else break;
                         ++next;
                     }
+                    nextDelay = seconds;
                     if (*next == ']') ++next;
                     break;
                 }
@@ -100,7 +100,7 @@ int DisplaySubtitle(int id, CColor color) {
             line.unknown00 = delay;
             line.time = duration;
             line.color = color;
-            if (g_subtitle_queue.count != 20) g_subtitle_queue.push_back(line);
+            if (g_subtitle_queue.size() != 20) g_subtitle_queue.push_back(line);
         }
         delay = nextDelay;
         text = next;

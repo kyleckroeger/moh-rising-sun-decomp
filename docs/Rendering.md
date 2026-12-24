@@ -910,7 +910,8 @@ queue with the same members. `ExecCommands` swaps bins 8 and 9 when
 `b_ReverseParticleVsTranslucentSorting` is set. `CDrawContextEAGL` keeps its viewport at
 `+0x234`. Verified: command queuing, the EAGL constructor, `BeginDraw`, `EndDraw`, class
 setup and shutdown. Member names and the small `Rebuild` helper are inferred.
-The two destructors and `GetFogValue` remain outside the verified build.
+[`GetFogValue`](research/particle-drawing.md) also matches. It clamps the linear fog
+factor to the unit interval and returns whether that factor is positive.
 
 [`DrawContextMatrices.cpp`](../src/camera/DrawContextMatrices.cpp) adds two
 verified setters, reconstructed with AI assistance from GR8E69. `SetCamera`
