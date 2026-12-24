@@ -22,8 +22,10 @@ void CHeadsUpDisplay::DrawHitStatus() {
                     TempVerts[j].x = (TempVerts[j].x - 72.0f) * compassScale + x;
                     TempVerts[j].y = (TempVerts[j].y - 384.0f) * compassScale + y;
                 } else {
-                    TempVerts[j].x *= CScreen::m_sWidthScale;
-                    TempVerts[j].y *= CScreen::m_sHeightScale;
+                    const float widthScale = CScreen::m_sWidthScale;
+                    const float heightScale = CScreen::m_sHeightScale;
+                    TempVerts[j].x *= widthScale;
+                    TempVerts[j].y *= heightScale;
                 }
             }
             if (g_bInMultiplayerMode)

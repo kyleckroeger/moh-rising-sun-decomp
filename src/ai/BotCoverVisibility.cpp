@@ -1,19 +1,19 @@
-// AI-assisted partial reconstruction from GR8E69. See docs/Behaviors.md.
-#if defined(DECOMP_COMPARE)
+// AI-assisted reconstruction from GR8E69. See docs/Behaviors.md.
 #include "AIBot.h"
 
 int CBotObject::CoverPointHasVisibility(const CVector3 &position) {
     CVector3 target(cover.positions[3]);
     CVector3 origin(position);
     CVector3 height;
-    height.x = 0.0f;
-    height.y = 0.0f;
-    height.z = 1.0f;
+    CVector3 &up = height;
+    up.x = 0.0f;
+    up.y = 0.0f;
+    up.z = 1.0f;
     target -= cover.positions[2];
-    target.Set(-target.y, target.x, target.z);
+    const CVector3 &offset = target;
+    target.Set(-target.y, target.x, offset.z);
     target += origin;
     target += height;
     origin += height;
     return IsPointVisible(&origin, &target);
 }
-#endif

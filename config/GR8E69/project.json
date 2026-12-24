@@ -4253,7 +4253,11 @@
     "handler_briefing_events.json",
     "scene_SoldierSetCurrentWeapon.json",
     "ai_BotFieldOfView.json",
-    "ai_AreaPathNext.json"
+    "ai_AreaPathNext.json",
+    "ai_BotCoverVisibility.json",
+    "ai_CoverpointByType.json",
+    "ai_CoverpointWalk.json",
+    "memcardpopup_display.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

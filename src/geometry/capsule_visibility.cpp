@@ -46,20 +46,8 @@ static inline void Scale(ClipPoint &p, float s) {
     p.z *= s;
     p.w *= s;
 }
-static inline void Homog(ClipPoint &p) {
-    float s = 1.0f / p.w;
-    p.x *= s;
-    p.y *= s;
-    p.z *= s;
-    p.w *= s;
-}
-static inline void HomogR(ClipPoint &p) {
-    const float &w = p.w;
-    float s = 1.0f / w;
-    Scale(p, s);
-}
-static inline float MinF(float a, float b) { if (!(b <= a)) b = a; return b; }
-static inline float MaxF(float a, float b) { if (!(b >= a)) b = a; return b; }
+static inline float MinF(const float &a, float b) { return b <= a ? b : a; }
+static inline float MaxF(const float &a, float b) { return b >= a ? b : a; }
 static inline void Minimum(CVector3 &r, const CVector3 &a, const CVector3 &b) {
     r.x = MinF(a.x, b.x);
     r.y = MinF(a.y, b.y);
@@ -103,9 +91,9 @@ int CVolCapsule::TestVisibility(CDrawContext &context) const {
             visible = 0;
     }
     Scale(a, 1.0f / a.w);
-    Scale(b, 1.0f / b.w);
-    Scale(d, 1.0f / d.w);
     Scale(c, 1.0f / c.w);
+    Scale(d, 1.0f / d.w);
+    Scale(b, 1.0f / b.w);
     Minimum(point, XYZ(a), XYZ(c));
     context.screenLowX = point.x;
     context.screenLowY = point.y;

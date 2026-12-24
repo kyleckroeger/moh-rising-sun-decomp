@@ -87,6 +87,23 @@ def popup_display(r, case):
     for i in range(4): r.wr(OBJ + 0x30 + i * 4, BUTTON + 0x100 * (i+1) if labels & (1 << i) else 0)
     options = [EXTRA + i * 16 if choices & (1 << i) else 0 for i in range(4)]
     r.at('HideSelections__16CMemoryCardPopup', lambda: r.tracecall('hide', r.rr(3)))
+
+    # All four presence tests run before the first label call. The first
+    # three equal bits stay in CR4, CR2 and CR3, the last in a saved CR0.
+    r.wr(OBJ + 0x40, 1, 1, 1, 1)
+    setter = 'SetString__14CSaveGamePopupP8FEStringPCUwb'
+    original_set = r.hooks[addr(setter)]
+
+    def set_label():
+        if not r.rr(6):
+            cr = r.u.reg_read(ppc.R.UC_PPC_REG_CR)
+            checks = [(cr, 13), (cr, 21), (cr, 17), (r.rr(26), 29)]
+            absent = [bool(word & (1 << bit)) for word, bit in checks]
+            assert absent == [not option for option in options]
+            assert memory(r, OBJ + 0x40, 16) == bytes(16)
+        return original_set()
+
+    r.at(setter, set_label)
     r.call('Display__16CMemoryCardPopupPCUwN41', OBJ, DATA, *options)
     assert r.rd(OBJ + 0x18) == 1
     assert [r.rd(OBJ + 0x40 + i * 4) for i in range(4)] == [bool(x) for x in options]

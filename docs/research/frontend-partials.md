@@ -73,7 +73,8 @@ second direction check and were left out of this batch. The later
 [quaternion matches](../Animation.md#quaternion-evaluators) distinguish a
 cache hit from a key change and reproduce CR7 in all four evaluators.
 The draft of `CMemoryCardPopup::Display` with four empty tests of option
-strings remains excluded.
+strings was excluded. The [later reconstruction](save-popups.md#display-follow-up)
+models an inferred label check and tests the saved conditions at each callback.
 
 ## Checks
 

@@ -5,7 +5,6 @@
 #include "SceneNode.h"
 #include <list>
 
-#if defined(DECOMP_COMPARE)
 typedef _STL::list<CCoverPoint *> CoverPointList;
 extern CoverPointList g_Coverpoints;
 
@@ -51,28 +50,47 @@ CCoverPoint *ChooseCoverPointByType(const CVector3 &origin, const CVector3 *targ
         float distance = origin.DistanceSquared(point);
         if (distance >= best || distance >= toTarget || cover->IsBlocked(point))
             continue;
-        Direction(approach, point, origin);
+        const CVector3 &destination = point;
+        approach.x = destination.x - origin.x;
+        approach.y = point.y - origin.y;
+        approach.z = destination.z - origin.z;
+        float length = sqrtf(approach.LengthSquared());
+        if (length != 0.0f)
+            approach *= 1.0f / length;
         float dot = Dot(direction, approach);
+        const float threshold = 0.38f;
         int match;
         switch (type) {
         // The first case repeats the distance test with the operands reversed.
         case CoverSelection0:
-            match = !(dot <= 0.38f) && !(toTarget >= distance) && distance < separation;
+            match = 0;
+            if (!(dot <= threshold) && !(toTarget >= distance))
+                match = distance < separation;
             break;
         case CoverSelection1:
-            match = !(dot <= 0.38f) && !(distance >= toTarget) && distance < separation;
+            match = 0;
+            if (!(dot <= threshold) && !(distance >= toTarget))
+                match = distance < separation;
             break;
         case CoverSelection2:
-            match = !(__builtin_fabsf(dot) >= 0.38f) && !(distance >= toTarget) && separation < distance;
+            match = 0;
+            if (!(__builtin_fabsf(dot) >= threshold) && !(distance >= toTarget))
+                match = separation < distance;
             break;
         case CoverSelection3:
-            match = !(__builtin_fabsf(dot) >= 0.38f) && !(distance >= toTarget) && distance < separation;
-            break;
-        case CoverSelection4:
-            match = !(dot >= -0.38f) && !(distance >= toTarget) && separation < distance;
+            match = 0;
+            if (!(__builtin_fabsf(dot) >= threshold) && !(distance >= toTarget))
+                match = distance < separation;
             break;
         case CoverSelection5:
-            match = !(dot >= -0.38f) && !(distance >= toTarget) && distance < separation;
+            match = 0;
+            if (!(dot >= -threshold) && !(distance >= toTarget))
+                match = distance < separation;
+            break;
+        case CoverSelection4:
+            match = 0;
+            if (!(dot >= -threshold) && !(distance >= toTarget))
+                match = separation < distance;
             break;
         case CoverSelection6:
             match = 1;
@@ -91,4 +109,3 @@ CCoverPoint *ChooseCoverPointByType(const CVector3 &origin, const CVector3 *targ
     }
     return chosen;
 }
-#endif

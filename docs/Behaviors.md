@@ -252,15 +252,21 @@ with `w = 1`, leaving the source records untouched. If a closest node
 does not contain its point, the routine looks up the containing area
 before saving the link indices. The copy helper is inferred.
 
-The comparisons below remain outside the linked build.
-`CalculateOpenRatio`, `GetCapabilities`, `GetDirectionVector`, `GetPeekLocation` and
-`CGraph::GetValue` now [match](research/game-partials.md). Reproduce
-these measurements with `python3 tools/comparisons.py` on GR8E69.
+[`WalkToCoverPoint`](../src/ai/CoverpointWalk.cpp) matches 1,164 code bytes
+at `0x800f1f08` and a 52-byte constant pool. Passing the position and move
+target by reference to the distance helper preserves the load order in
+the approach and collision checks.
 
-| Function | Differing bytes | Remaining differences |
-| --- | ---: | --- |
-| `WalkToCoverPoint` | 121 | Approach and collision segment temporaries |
-| `ChooseCoverPointByType` | 403 | Direction arithmetic and selector branches |
+[`ChooseCoverPointByType`](../src/ai/CoverpointByType.cpp) matches 1,068
+code bytes at `0x800f2bac` and 20 read-only bytes. It normalizes the approach
+vector before testing the direction against 0.38 or −0.38. Selector zero
+reverses the earlier distance comparison, so an ordinary finite candidate
+that survived the first check fails this one. Cases five and four apply
+opposite separation tests. The register and stack accesses support this
+evaluation order. The original helper boundaries are unknown.
+
+`CalculateOpenRatio`, `GetCapabilities`, `GetDirectionVector`, `GetPeekLocation` and
+`CGraph::GetValue` also [match](research/game-partials.md).
 
 `tests/test_bot_paths.py` compares the original and rebuilt PowerPC routines
 with stubbed callees. It covers curve clipping, jump links, cover selection,
@@ -320,9 +326,12 @@ with the offset selected at entry. With the cycle disabled, it tries two
 heights and leaves the index alone. The [vision tests](../tests/test_bot_vision.py)
 compare both the sampled points and the changing index with the original.
 
-| Partial routine | Differing bytes | Outstanding work |
-| --- | ---: | --- |
-| `UpdateTargetting` | 206 | Timer branches and graph input calculation |
+[`UpdateTargetting`](../src/ai/BotAim.cpp) remains a comparison. Once the
+enemy is visible and the timer is running, the branch at +0x68 jumps to
++0x9c, past the timer initialization checks. Preserving that path brings
+the 292-byte function to 35 differing bytes. [PowerPC tests](../tests/test_bot_aim.py)
+stub the clock and graph to compare target loss, visibility, timer resets,
+the four-second boundary and the minimum skill factor.
 
 The [three pickup searches](../src/ai/BotFindPickups.cpp) match together
 under the standard ProDG 3.8.1 profile. `FindHealth` contributes 1,248
@@ -503,23 +512,26 @@ enemy information with twice the frame interval, selects a weapon, checks
 grenades, advances the state and handles firing. Movement, mounted gun timing
 and event clearing run on both frame parities.
 
-Two further bot functions remain guarded comparisons. Their native data
-matches the original and each generated function has the target size. Run
+The guarded `Init` comparison has the original size and data. Run
 `python3 tools/comparisons.py` to reproduce these measurements.
 
 | Method | Address | Bytes | Differing bytes | Objdiff |
 | --- | --- | ---: | ---: | ---: |
 | `Init` | `0x8009b960` | 164 | 14 | 89.95122% |
-| `CoverPointHasVisibility` | `0x8009e3ec` | 376 | 107 | 83.52128% |
 
 `Init` installs an animated volume with radius 1.2 and center height 0.9.
 The owner and temporary stores are reordered. `PathUpdate` at `0x8009d230`
 now verifies for all 1,192 bytes, its 232-byte constant pool, 24 writable
 bytes and 32 bytes of recovery state. In the jump block the AI object owns
 the pending counter and the pathfinding module provides the jump record.
-`CoverPointHasVisibility` rotates the horizontal offset between cover
-positions 2 and 3 by a quarter turn and raises both sight-line endpoints by
-one unit. Vector construction, store ordering and register allocation differ.
+
+[`CoverPointHasVisibility`](../src/ai/BotCoverVisibility.cpp) matches 376 bytes
+at `0x8009e3ec` and eight bytes of constants. It rotates the horizontal
+offset between cover positions 2 and 3 by a quarter turn and raises both
+sight-line endpoints by one unit. A reference to the offset keeps the
+original height during the rotation. The [probe tests](../tests/test_bot_cover_visibility.py)
+compare the endpoints and return values for an inclined edge and a
+zero-length edge.
 
 [`test_bot_states.py`](../tests/test_bot_states.py) compares isolated original
 and source-built PowerPC execution for every method listed above. It checks
@@ -623,7 +635,7 @@ If no early return occurs, the routine still reports the last crossing.
 | --- | ---: | ---: | ---: | ---: |
 | `SetStrafeTarget` | 732 | 732 | 0 | 100% |
 | `CalcCoverScore` | 828 | 828 | 0 | 100% |
-| `InitJumpPoints` | 724 | 708 | 331 | 92.67956% |
+| `InitJumpPoints` | 724 | 724 | 60 | 96.093925% |
 
 `SetStrafeTarget` now links with its contiguous `CanThrowGrenade` and
 `StrafeEnemy` neighbors in one 1,740-byte unit. The signed random direction
@@ -640,8 +652,10 @@ longitudinal direction. The fourth attempt can issue a path even if invalid.
 current endpoint pointer for the debug call. `InitJumpPoints` first indexes JumpFrom
 triggers in a 32-entry signed-byte table, then searches for matching
 JumpTo IDs less than ten horizontal units away. The original assumes
-the table fits. Address calculation for the end point and stores in the
-second pass still differ. The original 36 bytes of local BSS, including
+the table fits. Keeping a local pointer to the jump array restores the
+original function size. Register choices, where the array base is loaded
+and the order of the debug coordinate loads still differ. The original
+36 bytes of local BSS, including
 the count, are verified separately.
 
 [`test_spline_and_cover.py`](../tests/test_spline_and_cover.py) compares

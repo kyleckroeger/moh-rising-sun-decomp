@@ -1,7 +1,19 @@
 {
-  "id": "compare_memcardpopup_display",
+  "id": "memcardpopup_display",
   "source": "src/frontend/memcardpopup_display.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -25,11 +37,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "MemoryCardPopup.cpp",
-  "original_file_index": 2094,
-  "profile_from": "fecode_setcellcolor.json",
-  "comparison_functions": [
-    "Display__16CMemoryCardPopupPCUwN41"
-  ],
-  "context_units": [],
-  "evidence": "docs/research/save-popups.md"
+  "original_file_index": 2094
 }

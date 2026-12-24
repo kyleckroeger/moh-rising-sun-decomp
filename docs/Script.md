@@ -1220,13 +1220,15 @@ when needed. Actions 0 and 1 send and convert a zero result to -1. Actions
 2 and 3 require a positive handle. Action 4 skips scaling and returns -12.
 
 `displayPromptBuffer`, `DisplayHintText` and `BIFunc_DisplayPrompt` [match](research/game-partials.md#second-batch).
-The sound wrapper remains comparison-only. It differs in its argument loads and
-stack layout. Its comparison includes the three linked dispatchers as exact
-context.
+The sound wrapper remains comparison-only. Assigning the scene node after
+the soldier query and scaling through the indexed word pointer reproduce
+the 328-byte frame and argument offsets. The compiler emits three extra
+instructions for the node and swaps two registers. The three linked
+dispatchers still match in this comparison.
 
 | Function | Target bytes | Compiled bytes | Objdiff similarity |
 | --- | ---: | ---: | ---: |
-| `BIFunc_AEMSEvent` | 540 | 552 | 91.681480% |
+| `BIFunc_AEMSEvent` | 540 | 552 | 97.259260% |
 
 `tests/test_scheduled_scripts.py` runs bounded original and native PowerPC
 cases for distance, lost targets, angular checks, ID and slot rollover,

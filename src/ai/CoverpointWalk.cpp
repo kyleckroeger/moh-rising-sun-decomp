@@ -5,7 +5,6 @@
 #include "AIBehavior.h"
 #include "ScriptTimers.h"
 
-#if defined(DECOMP_COMPARE)
 extern "C" float sqrtf(float);
 int MathFunCloseToZero(float, float);
 
@@ -22,6 +21,10 @@ static inline void Subtract(CVector3 &delta, const CVector3 &a, const CVector3 &
     delta.z = a.z - b.z;
 }
 
+static inline float TargetDistance(const CVector3 &position, const CVector3 &goal) {
+    return position.Distance(goal);
+}
+
 void CCoverpointBehavior::WalkToCoverPoint() {
     CAILocomotion &movement = aiObject->locomotion;
     if (!(g_aigAIFilterGlobalObject.time < movement.updateTime)) {
@@ -35,7 +38,7 @@ void CCoverpointBehavior::WalkToCoverPoint() {
     aiObject->areaPathFinding.UpdateAStarPathWalk();
     if (!coverPoint)
         return;
-    float distance = aiObject->position.Distance(moveTarget);
+    float distance = TargetDistance(aiObject->position, moveTarget);
     CVector3 direction;
     coverPoint->GetDirectionVector(direction);
     CVector3 forward;
@@ -80,4 +83,3 @@ void CCoverpointBehavior::WalkToCoverPoint() {
         BSObjectTriggerEvent(aiObject->scriptObject, 54, 0, 0, true);
     }
 }
-#endif

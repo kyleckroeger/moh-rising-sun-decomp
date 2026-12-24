@@ -165,17 +165,22 @@ void BIFunc_AEMSEvent(int **stack, void *object) {
     int result = -12;
     // Construction and destruction are observable even for ignored requests.
     SoundEntryBank bank;
-    ISceneNode *node = (ISceneNode *)object;
-    if (node)
-        node->AsSoldierObject();
+    ISceneNode *node;
+    if (object) {
+        ((ISceneNode *)object)->AsSoldierObject();
+        node = (ISceneNode *)object;
+    } else {
+        node = 0;
+    }
     CVector3 position;
     int type = data[0];
     if (action != 4) {
         // The caller must supply a recognized event type with the indexed word.
         int a, index, c, size;
         GetAEMSStructureValues(type, &a, &index, &c, &size);
-        data[index] *= scale;
-        if (usePosition && !node)
+        int *word = &data[index];
+        *word *= scale;
+        if (usePosition && !object)
             g_pBSObject->nativeObject->GetPosition(position);
     }
     switch (action) {
