@@ -2,7 +2,6 @@
 #include "GameSettingsViews.h"
 #include "DefaultProfileName.h"
 
-#if defined(DECOMP_COMPARE)
 // Inferred inline helper.
 static inline void ResetCheats(CheatsView &cheats) {
     cheats.invincible = false;
@@ -21,8 +20,8 @@ static inline void ResetCheats(CheatsView &cheats) {
     cheats.allReplayItems = false;
 }
 // Inferred inline helper.
-static inline void ClearLevel(SPlayerLevelData &data) {
-    data.level = 0;
+static inline void ClearLevel(SPlayerLevelData &data, int initialLevel) {
+    data.level = initialLevel;
     data.mission = 0;
     data.finished = 0;
     data.health = 0.0f;
@@ -89,7 +88,7 @@ void SPlayerProfile::TotalReset() {
         for (int j = 16; j >= 0; --j) favorites[i][j] = 0;
     }
     strncpy(onlineName, defaultProfileName, 17);
+    int initialLevel = 0;
 
-    for (int i = 0; i < 22; ++i) ClearLevel(levelData[i]);
+    for (int i = 0; i < 22; ++i) ClearLevel(levelData[i], initialLevel);
 }
-#endif

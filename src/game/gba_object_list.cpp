@@ -47,24 +47,24 @@ void ObjectList_SetCurrentGBAMap(int map) {
     gCurrentMapNumber = map & 15;
 }
 
-#ifdef DECOMP_COMPARE
 unsigned int GBAComms_GetPacketCounter();
 void GBAComms_IncPacketCounter();
 
 // Each map object occupies a pair of words, even when its type has been cleared.
 void CreateCommsDataFromObjectList(unsigned long *dest) {
+    int pos = 0;
     for (int i = 0; i < 64; ++i) {
-        dest[0] = 0;
-        dest[1] = 0;
-        dest[0] = (unsigned long)(GameObjects[i].type + 64) << 24;
-        dest[0] |= (unsigned int)ApplyXScaling(GameObjects[i].x) << 8;
-        dest[0] = dest[0] | ((GBAComms_GetPacketCounter() & 15) << 4) | (gCurrentMapNumber & 15);
-        dest[1] = (unsigned long)(GameObjects[i].type + 64) << 24;
-        dest[1] |= (unsigned int)ApplyYScaling(GameObjects[i].y) << 8;
-        dest[1] |= (GameObjects[i].z & 15) << 4;
-        dest[1] |= CalcCrc(dest[0], dest[1]) & 15;
+        dest[pos] = 0;
+        dest[pos + 1] = 0;
+        dest[pos] = (unsigned long)(GameObjects[i].type + 64) << 24;
+        dest[pos] |= (unsigned int)ApplyXScaling(GameObjects[i].x) << 8;
+        dest[pos] |= (GBAComms_GetPacketCounter() & 15) << 4;
+        dest[pos] |= gCurrentMapNumber & 15;
+        dest[pos + 1] = (unsigned long)(GameObjects[i].type + 64) << 24;
+        dest[pos + 1] |= (unsigned int)ApplyYScaling(GameObjects[i].y) << 8;
+        dest[pos + 1] |= (GameObjects[i].z & 15) << 4;
+        dest[pos + 1] |= CalcCrc(dest[pos], dest[pos + 1]) & 15;
         GBAComms_IncPacketCounter();
-        dest += 2;
+        pos += 2;
     }
 }
-#endif

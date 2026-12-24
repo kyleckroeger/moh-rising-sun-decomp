@@ -45,9 +45,9 @@ class MovieShellTests(unittest.TestCase):
                 yield r
 
     def test_player_profile_reset(self):
-        path = ROOT / "build/comparisons/compare_profile_total_reset"
+        path = ROOT / "build/reconstruction/units/profile_total_reset"
         if not (path / "compiled.elf").exists():
-            self.skipTest("Build the profile reset comparison first")
+            self.skipTest("Build the profile reset unit first")
 
         def reset(candidate, sku, language, stereo):
             r = Run(candidate)

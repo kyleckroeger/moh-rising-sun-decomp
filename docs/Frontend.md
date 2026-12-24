@@ -384,30 +384,34 @@ field meanings below describe the observed accesses.
   players first, then nearby soldiers (icon 12 for team 1, 13 otherwise)
   and static objects with a positive icon word at +0x2f0. It stops at 64
   entries. Coordinates scale by eight before conversion to signed shorts.
-  The direction comparison uses the original local +Y vector, its guard
-  and the PI constant to quantize the heading. Its cross product still
-  differs in temporary storage and instruction order.
+  The direction calculation uses the local +Y vector, its guard and
+  the PI constant to quantize the heading.
 - `ObjectList.cpp` emits two words per slot, including slots whose type
   was cleared. Each high byte contains the type plus 64. The middle 16
   bits carry X then Y. The first low byte combines the packet counter and
   map number. The second combines direction and the four-bit result of
-  `CalcCrc`. The packet writer remains a comparison because its loop uses
-  different addressing and registers.
+  `CalcCrc`. The [packet writer](../src/game/gba_object_list.cpp) advances
+  a word index by two for each object. Its 260 bytes link in the same
+  unit as the six existing helpers.
 - `GBA.cpp` uses four 628-byte thread records, each with a one-message
   queue. The open path accepts the version word or `0x424f524b`, reads a
   32-byte context and checks the session. The polling loop copies 512
-  bytes into a linked channel and queues command 10. The worker comparison
-  probes the device, retries opens and sends 128 words after the command
-  and acknowledgement. It converts milliseconds using the bus clock at
-  `0x800000f8` divided by four and then by 1,000. It is at 99.11%.
-  The original addresses the clock through an absolute symbol. `GBA.cpp` has no
-  such symbol of its own, so the source reads the address through a pointer. The thread, context, pad and buffer
-  storage remain in the original image.
+  bytes into a linked channel and queues command 10. The 1,600-byte
+  [worker](../src/game/gba_worker.cpp) probes the device, retries opens
+  and sends 128 words after the command and acknowledgement. It converts
+  milliseconds to ticks using the bus clock divided by four and then
+  by 1,000. Binding the clock to the SDK address `0x800000f8` with
+  ProDG's `address` attribute reproduces the retry loads without
+  allocating storage. The name comes from SDK symbols in other units.
+  The thread, context, pad and buffer storage remain in the original
+  image.
 
 [PowerPC probes](../tests/test_gba_link.py) compare the original and
 compiled code across map edges, capacity, packet contents, version and
-session checks, queueing, a timeout and a complete transfer. The probes
-stub the scene, OS and device calls. Hardware behavior is untested.
+session checks, queueing and a complete transfer. Reset and probe tests
+check the timeout boundary and the next tick across a low-word rollover
+at two clock rates. The probes stub the scene, OS and device calls.
+Hardware behavior is untested.
 
 ## Loading screen filenames
 

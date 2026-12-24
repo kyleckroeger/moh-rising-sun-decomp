@@ -47,16 +47,16 @@ It clears 16 favorite names and copies `DEFAULT` into the 17-byte online
 name. The 22 level records end at offset `0xc598`. The language bit is set
 only for SKU 1 with a nonzero language, including the sentinel -1.
 
-The movie settings fragment still owns the entire original literal range.
-Its 652-byte pool is now split into 484 bytes preceding the name, the
-eight-byte name at `0x802ac2e8` and 160 bytes of following strings with
-four-byte alignment. The shared declaration lets the comparison reproduce
-the complete name independently and place the four floats at `0x802ac458`.
-The existing 3,076-byte code section and all of its data remain identical.
+All 708 code bytes now match and link. Passing the initial level into
+`ClearLevel` from outside the loop lets ProDG keep it in a separate
+register from the mission reset. The inline helper is inferred.
 
-The comparison builds to 708 bytes, with 93 differing bytes and 93.45198%
-objdiff similarity. Register allocation and the order of stores still
-differ. The [PowerPC fixture](../../tests/test_movie_shell.py) compares
-the full record, including untouched bytes, for both sound modes and
-four SKU/language cases. It stubs the reset methods and name copy and
-checks their arguments. This function earns no exact credit.
+The reset emits four floats at `0x802ac458` and reproduces the eight-byte
+`DEFAULT` literal at `0x802ac2e8`. The movie settings fragment owns the
+literal within its 652-byte pool. Both copies are verified, and the link
+uses the shared bytes once.
+
+The [PowerPC fixture](../../tests/test_movie_shell.py) compares the full
+record, including untouched bytes, for both sound modes and four
+SKU/language cases. It stubs the reset methods and name copy and
+checks their arguments.

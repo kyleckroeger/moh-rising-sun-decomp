@@ -1,5 +1,4 @@
-// AI-assisted partial reconstruction from GR8E69. See docs/SceneObjects.md.
-#if defined(DECOMP_COMPARE)
+// AI-assisted reconstruction from GR8E69. See docs/SceneObjects.md.
 #include "WorldRequest.h"
 
 void CWorldObject::StartLoadingCompartment(int index) {
@@ -25,7 +24,6 @@ void CWorldObject::StartLoadingCompartment(int index) {
     r.cpt = 0;
     r.cdb = 0;
     r.compartment = 0;
-    Requests(this).push_back(r);
+    ((WorldRequests *)&streaming)->push_back(r);
     compartmentCount++;
 }
-#endif
