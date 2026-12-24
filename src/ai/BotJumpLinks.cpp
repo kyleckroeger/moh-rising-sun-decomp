@@ -1,14 +1,17 @@
 // AI-assisted reconstruction from GR8E69. See docs/Behaviors.md.
 #include "BotArea.h"
 
-#if defined(DECOMP_COMPARE)
 int FindContainingArea(CVector3 &);
 CBotArea *GetBotArea(short);
 extern JumpData s_JumpData[];
 
+static inline CVector3 CopyPoint(const float *point) {
+    return *(const CVector3 *)point;
+}
+
 void SetJumpLinks(JumpData *jump) {
     CVector3 start(jump->StartPoint());
-    CVector3 end(jump->JumpPoint());
+    CVector3 end(CopyPoint(jump->pointStorage));
     CAreaPathNode *from = AIPathFinding::GetClosestPathNode(start, -1);
     CAreaPathNode *to = AIPathFinding::GetClosestPathNode(end, -1);
     if (!from->ContainsPoint(start))
@@ -20,4 +23,3 @@ void SetJumpLinks(JumpData *jump) {
     jump->startIndex = index;
     jump->destinationIndex = AIPathFinding::GetIndexByPathNode(to);
 }
-#endif

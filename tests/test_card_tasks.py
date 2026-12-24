@@ -197,8 +197,12 @@ def task_end(r, case):
 
 def singleton(r, task):
     base(r);r.wr(MANAGER,*range(20));before=memory(r,MANAGER,80)
+    r.u.reg_write(ppc.R.UC_PPC_REG_CR, 0x01234567)
     r.call('TrcSingletonAssert__Q26Realmc11TaskManagerPQ26Realmc4Task',MANAGER,task)
     assert memory(r,MANAGER,80)==before
+    # mr. tests the pointer in r4 and leaves the other condition fields alone.
+    expected = 0x41234567 if task else 0x21234567
+    assert r.u.reg_read(ppc.R.UC_PPC_REG_CR) == expected
     return before
 
 

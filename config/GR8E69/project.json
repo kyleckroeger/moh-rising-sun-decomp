@@ -4244,7 +4244,11 @@
     "eagl_model_textures.json",
     "gba_worker.json",
     "scene_WorldObjectStartLoading.json",
-    "profile_total_reset.json"
+    "profile_total_reset.json",
+    "player_weapon_properties.json",
+    "mc_task_singleton.json",
+    "ai_BotJumpLinks.json",
+    "hud_bullet_stats.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

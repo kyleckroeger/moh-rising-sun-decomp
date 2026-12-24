@@ -13,10 +13,10 @@ follow Rising Sun's symbol boundaries, memory accesses, arithmetic and calls.
 ## Native measurements
 
 All ten methods use the existing `hud_hit.json` settings, ProDG 3.8.1 with
-`-O2 -G0 -fno-exceptions -fno-implicit-templates -ffast-math`. Eight of
+`-O2 -G0 -fno-exceptions -fno-implicit-templates -ffast-math`. Nine of
 them link exactly, and their generated data also matches.
-The other two methods are guarded with `DECOMP_COMPARE`. Their objdiff
-scores measure similarity only. They keep the original code in the normal build.
+Only `DrawHitStatus` remains guarded by `DECOMP_COMPARE`. Its objdiff
+score measures similarity. The normal build retains its original bytes.
 
 | CHeadsUpDisplay method | GR8E69 entry | Target bytes | Native bytes | Result | Evidence and remaining differences |
 | --- | --- | ---: | ---: | --- | --- |
@@ -24,12 +24,19 @@ scores measure similarity only. They keep the original code in the normal build.
 | `Init` | `801727bc` | 1,528 | 1,528 | Exact | Resource type 27 supplies HUD overrides. Type 25 provides the font entry. Two-player and three-or-more-player layouts use separate scale factors. |
 | `Draw` | `80172dc0` | 3,036 | 3,036 | Exact | Updates before skipping shell and level exit. Gates the first frame, world HUD, scope overlay, binoculars and letterbox. |
 | `DrawFragCount` | `8017399c` | 2,900 | 2,900 | Exact | The second flag stops after the background. Team and free-for-all lists use the existing score sort. Reusing the score pointer and count reproduces the order of the loads before the second sort. |
-| `DrawBulletStats` | `80174930` | 3,060 | 3,064 | 98.64% | Separate co-op and competitive placement for clip, reserve, grenades and icons. Scratch variables, scale arithmetic and the icon placement paths differ in generated code. |
+| `DrawBulletStats` | `80174930` | 3,060 | 3,060 | Exact | Separate co-op and competitive placement for clip, reserve, grenades and icons. |
 | `DrawCompass` | `80175944` | 2,580 | 2,580 | Exact | Rotates the dial, reads script health and clips an eight-triangle meter. |
 | `DrawHitStatus` | `80176358` | 496 | 496 | 95.48% | Draws up to four directional triangles. Clamps opacity before conversion to a byte. One address is formed outside the loop in the original, which changes register numbers. |
 | `DrawTimeRemaining` | `80176c94` | 540 | 540 | Exact | Uses the fractional minute to derive seconds. Positions the text relative to the compass and the bottom of the viewport, then restores the font. |
 | `DrawRadar` | `80176eb0` | 1,684 | 1,684 | Exact | Checks a per-player settings bit and filters teammates. |
 | `DrawTargetName` | `80177ee0` | 668 | 668 | Exact | Fades the last half second, scales for the player count and restores justification. |
+
+[`DrawBulletStats`](../../src/ui/hud_bullet_stats.cpp) also reproduces
+104 bytes of read-only data. In co-op mode, the reserve and grenade
+counts share a vertical position 20 units above the projected baseline.
+Keeping that coordinate in a separate local reproduces the register
+assignment. The ordering of font snapping and icon vertex updates also
+affects the generated code. The original local variables are unknown.
 
 ## Data and layout
 
@@ -54,11 +61,12 @@ scores measure similarity only. They keep the original code in the normal build.
 ## Behavior checks
 
 With Unicorn installed and both builds available, run
-`python3 tests/test_hud_drawing.py`. The twelve tests run against the
+`python3 tests/test_hud_drawing.py`. The tests run against the
 original functions and the compiled units in isolation. They check initial
 state and scale selection, first-frame suppression, letterbox geometry,
 split-screen scope coordinates, background-only and scored lists, ammunition
-text, hit opacity, a missing script, radar settings, timer formatting and
+text for solo, two-player co-op and four-player competitive layouts,
+hit opacity, a missing script, radar settings, timer formatting and
 target fading. The tests stub engine calls and draw submissions. They do
 not establish rendering fidelity or cover every player, bot and resource
 combination.

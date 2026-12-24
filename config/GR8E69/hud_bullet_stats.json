@@ -1,10 +1,33 @@
 {
-  "id": "compare_hud_bullet_stats",
+  "id": "hud_bullet_stats",
   "source": "src/ui/hud_bullet_stats.cpp",
-  "original_file": "HeadsUpDisplay.cpp",
-  "original_file_index": 1509,
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-ffast-math"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80174930",
+      "size": 3060
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802accb8",
+      "size": 104
+    }
+  ],
   "functions": [
     {
       "name": "DrawBulletStats__15CHeadsUpDisplay",
@@ -12,13 +35,6 @@
       "size": 3060,
       "binding": 1
     }
-  ],
-  "undefined_in_discarded_code": [],
-  "discarded_functions": [],
-  "local_externals": [
-    "AmmoSpriteVerts",
-    "GrenadeSpriteVerts",
-    "TempVerts"
   ],
   "externals": {
     "AmmoSpriteVerts": "0x802c576c",
@@ -51,22 +67,13 @@
     "g_viewport": "0x803e71c0",
     "sprintf": "0x80263a3c"
   },
-  "sections": [
-    {
-      "name": ".text",
-      "address": "0x80174930",
-      "size": 3060
-    },
-    {
-      "name": ".rodata",
-      "address": "0x802accb8",
-      "size": 104
-    }
-  ],
-  "profile_from": "hud_hit.json",
-  "comparison_functions": [
-    "DrawBulletStats__15CHeadsUpDisplay"
-  ],
-  "context_units": [],
-  "evidence": "docs/research/hud-drawing.md"
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "HeadsUpDisplay.cpp",
+  "original_file_index": 1509,
+  "local_externals": [
+    "AmmoSpriteVerts",
+    "GrenadeSpriteVerts",
+    "TempVerts"
+  ]
 }

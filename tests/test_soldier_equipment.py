@@ -170,6 +170,12 @@ class SoldierEquipment(unittest.TestCase):
             r.at('printf', lambda: r.tracecall('warning', r.text(r.rr(4))))
             r.at('SetWeaponName__19CPlayerWeaponObjectPCc', lambda: r.tracecall('name', r.text(r.rr(4))))
             r.call('InitProperties__19CPlayerWeaponObjectP24LevelFileContentsStruct_', OBJ, AI)
+            expected_sprites = []
+            if overlay:
+                expected_sprites.append(('sprite', OBJ + 0x400, 'field3', 1))
+            if sight:
+                expected_sprites.append(('sprite', OBJ + 0x400 + 36 * overlay, 'field4', 1))
+            self.assertEqual([call for call in r.trace if call[0] == 'sprite'], expected_sprites)
             self.assertEqual(r.rd(OBJ + 0x2F0), OBJ + 0x400 if overlay else 0)
             self.assertEqual(r.rd(OBJ + 0x2F4), OBJ + 0x400 + 36 * overlay if sight else 0)
             self.assertEqual(r.rf(OBJ + 0x360), (1, 18, 1))

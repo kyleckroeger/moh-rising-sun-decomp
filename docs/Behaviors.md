@@ -247,6 +247,12 @@ from both source endpoints to one candidate endpoint before moving to the
 other. The tests check edge pairs in both orientations. The four-byte
 tolerance and four-byte constant are verified separately.
 
+[`SetJumpLinks`](../src/ai/BotJumpLinks.cpp) matches all 296 code bytes
+and its four-byte constant. It copies both endpoints to temporary vectors
+with `w = 1`, leaving the source records untouched. If a closest node
+does not contain its point, the routine looks up the containing area
+before saving the link indices. The copy helper is inferred.
+
 The comparisons below remain outside the linked build.
 `CalculateOpenRatio`, `GetCapabilities`, `GetDirectionVector`, `GetPeekLocation` and
 `CGraph::GetValue` now [match](research/game-partials.md). Reproduce
@@ -254,7 +260,6 @@ these measurements with `python3 tools/comparisons.py` on GR8E69.
 
 | Function | Differing bytes | Remaining differences |
 | --- | ---: | --- |
-| `SetJumpLinks` | 37 | Copies of the start and destination vectors |
 | `WalkToCoverPoint` | 121 | Approach and collision segment temporaries |
 | `ChooseCoverPointByType` | 403 | Direction arithmetic and selector branches |
 

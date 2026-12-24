@@ -1,7 +1,19 @@
 {
-  "id": "compare_mc_task_singleton",
+  "id": "mc_task_singleton",
   "source": "src/memorycard/mc_task_singleton.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -20,11 +32,5 @@
   ],
   "externals": {},
   "discarded_functions": [],
-  "undefined_in_discarded_code": [],
-  "profile_from": "mc_task_manager_start.json",
-  "comparison_functions": [
-    "TrcSingletonAssert__Q26Realmc11TaskManagerPQ26Realmc4Task"
-  ],
-  "context_units": [],
-  "evidence": "docs/research/card-tasks.md"
+  "undefined_in_discarded_code": []
 }

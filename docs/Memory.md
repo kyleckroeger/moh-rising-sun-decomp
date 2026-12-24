@@ -131,8 +131,8 @@ The file-level static initializer remains original.
 Public calls (`public.cpp`, `RealmcPublic.h`) take `mMutex`, set up a static task and hand it to its manager's
 `StartTask`. Verified: the task's fields from `GcTask::Init` and each class's `Clear`, `TaskManager`'s stack, the file
 descriptors' `Clear` and `Init`. Inferred: member names and the `ArgsTask` and `NameTask` shapes, which stand for the
-original concrete task classes. The [card-task batch](research/card-tasks.md) maintains
-`TrcSingletonAssert` as a measured partial. `EndTask` and the public TRC card queries now match.
+original concrete task classes. The [card-task notes](research/card-tasks.md) cover the matching
+`TrcSingletonAssert`, `EndTask` and public TRC card queries.
 The [driver/localization follow-up](research/card-support.md) adds exact wide `GetCardName`
 wrappers and `GCMessage`, `BlockCalculator` and `DeviceDriver` base destructors,
 plus the partial derived `BlockCalculatorImp` destructor.

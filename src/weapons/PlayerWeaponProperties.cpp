@@ -1,5 +1,4 @@
-// AI-assisted partial reconstruction from GR8E69. See docs/Weapons.md.
-#if defined(DECOMP_COMPARE)
+// AI-assisted reconstruction from GR8E69. See docs/Weapons.md.
 #include "CameraShake.h"
 #include "Toilet.h"
 #include "StringCRC.h"
@@ -15,13 +14,6 @@ static inline float ReadFloat(LevelFileContentsStruct_ *level, int i) {
 
 static inline const char *ReadString(LevelFileContentsStruct_ *level, int i) {
     return *(const char **)level->data[i]->values;
-}
-
-static inline CSprite *MakeSprite(void *storage, const char *name) {
-    CSprite *sprite = 0;
-    if (storage)
-        sprite = ::new (storage) CSprite(name, CSprite::SpriteLoadUnknown1);
-    return sprite;
 }
 
 void CPlayerWeaponObject::InitProperties(LevelFileContentsStruct_ *level) {
@@ -47,16 +39,22 @@ void CPlayerWeaponObject::InitProperties(LevelFileContentsStruct_ *level) {
     field_3ac = level->data[22]->value;
 
     unsigned char *storage = (unsigned char *)this + 0x400;
+    CSprite *sprite;
     aimOverlay = 0;
     const char *overlay = ReadString(level, 3);
     if (overlay) {
-        aimOverlay = MakeSprite(storage, overlay);
-        storage = (unsigned char *)this + 0x400 + sizeof(CSprite);
+        sprite = (CSprite *)storage;
+        sprite = sprite ? ::new (sprite) CSprite(overlay, CSprite::SpriteLoadUnknown1) : sprite;
+        aimOverlay = sprite;
+        storage += sizeof(CSprite);
     }
     crosshair = 0;
     const char *sight = ReadString(level, 4);
-    if (sight)
-        crosshair = MakeSprite(storage, sight);
+    if (sight) {
+        sprite = (CSprite *)storage;
+        sprite = sprite ? ::new (sprite) CSprite(sight, CSprite::SpriteLoadUnknown1) : sprite;
+        crosshair = sprite;
+    }
 
     float pitch = ReadFloat(level, 24);
     float yaw = ReadFloat(level, 25);
@@ -84,4 +82,3 @@ void CPlayerWeaponObject::InitProperties(LevelFileContentsStruct_ *level) {
     }
     SetWeaponName(label);
 }
-#endif
