@@ -1,7 +1,19 @@
 {
-  "id": "compare_camera_point_visible",
+  "id": "camera_point_visible",
   "source": "src/camera/point_visible.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -29,11 +41,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "camera.cpp",
-  "original_file_index": 1264,
-  "comparison_functions": [
-    "IsPointVisible__C7CCameraRC8CVector3R12CDrawContext"
-  ],
-  "context_units": [],
-  "profile_from": "camera_attempt.json",
-  "evidence": "docs/research/script-firing.md"
+  "original_file_index": 1264
 }

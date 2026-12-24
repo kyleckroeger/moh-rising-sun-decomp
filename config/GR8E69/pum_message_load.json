@@ -1,6 +1,6 @@
 {
   "id": "pum_message_load",
-  "source": "src/ui/pum_message_load.cpp",
+  "source": "src/ui/pum_messages.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
@@ -18,8 +18,8 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x8017b948",
-      "size": 540
+      "address": "0x8017b8e8",
+      "size": 636
     },
     {
       "name": ".rodata",
@@ -28,6 +28,18 @@
     }
   ],
   "functions": [
+    {
+      "name": "__17CUserMessageTable",
+      "address": "0x8017b8e8",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "_._17CUserMessageTable",
+      "address": "0x8017b908",
+      "size": 64,
+      "binding": 1
+    },
     {
       "name": "Load__17CUserMessageTablePcN21",
       "address": "0x8017b948",
@@ -43,7 +55,8 @@
     "DWI_alloc": "0x801a8670",
     "memset": "0x80266778",
     "strpbrk": "0x80266ea0",
-    "GetStringCRC__FPCc": "0x801acb98"
+    "GetStringCRC__FPCc": "0x801acb98",
+    "__builtin_delete": "0x801a8990"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

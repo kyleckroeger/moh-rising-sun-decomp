@@ -32,11 +32,11 @@ int CVolSphere::TestVisibility(CDrawContext &context) const {
     CollisionClipPoint(clipLow, camera.cameraToClip, low);
     CollisionClipPoint(clipHigh, camera.cameraToClip, high);
     float inverse = 1.0f / clipLow.w;
-    context.screenLowX = clipLow.x * inverse;
-    context.screenLowY = clipLow.y * inverse;
+    context.screenLow[0] = clipLow.x * inverse;
+    context.screenLow[1] = clipLow.y * inverse;
     inverse = 1.0f / clipHigh.w;
-    context.screenHighX = clipHigh.x * inverse;
-    context.screenHighY = clipHigh.y * inverse;
+    context.screenHigh[0] = clipHigh.x * inverse;
+    context.screenHigh[1] = clipHigh.y * inverse;
     SphereClipFlags outside;
     outside.all = 0;
     SphereClipFlags &inside = *(SphereClipFlags *)&context.clipFlags;

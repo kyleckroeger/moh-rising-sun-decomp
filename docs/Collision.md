@@ -198,8 +198,10 @@ image; their similarity is not linked or exact credit.
 The [distance and traversal follow-up](research/collision-distance-traversal.md)
 maintains the segment-distance and triangle nearest-point helpers, box/sphere and
 box/capsule queries, sphere/capsule visibility, the four volume branch traversals,
-and the CDB line query. These remain partial, with the box/capsule contact limitation
-explicitly documented; its tests do not claim equivalence at true intersections.
+and the CDB line query. All eleven now match and link. The original
+[box/capsule contact limitation](research/collision-distance-traversal.md#known-boxcapsule-contact-limitation)
+describes the earlier partial. Its test still checks a narrower set of outputs
+at true intersections.
 
 ## Extents and joint-space boxes
 

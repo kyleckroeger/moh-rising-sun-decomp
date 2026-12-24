@@ -110,14 +110,18 @@ class StaticInitialization(unittest.TestCase):
             self.assertEqual(run.u.mem_read(fog, 72), expected)
 
     def test_mainloop_entry_and_viewports(self):
-        r, entry, symbols = self.instance("mainloopEntry")
-        init = symbols[INIT]
+        r, entry, _ = self.instance("mainloop")
+        init = int(manifest("mainloop")["functions"][0]["address"], 16)
         r.callback(init, lambda: r.tracecall("init", r.rr(3), r.rr(4)))
         r.call(entry)
         self.assertEqual(r.trace, [("init", 1, 65535)])
         binary = native("startup_mainloop")
-        if not (binary / "compiled.elf").exists():
-            self.skipTest("Build the main loop initializer comparison first")
+        linked = ppc.Elf32((binary / "compiled.elf").read_bytes())
+        globals_by_name = {s["name"]: s for s in linked.symbols() if s["section"]}
+        for name in ("g_frameDel", "g_AnimObjFactory", "g_BulletFactory", "g_WeaponFactory",
+                     "g_scene", "g_camera", "g_viewport", "g_mpViewports"):
+            for key in ("address", "size", "binding", "type"):
+                self.assertEqual(globals_by_name[name][key], ppc.symbols[name][key], (name, key))
         calls = ["__18CAnimObjectFactory", "__14CBulletFactory", "__14CWeaponFactory",
                  "__6CScene", "GetSlot__7CMatrixUi"]
         camera, primary, multi = [ppc.symbols[n]["address"] for n in
@@ -126,16 +130,20 @@ class StaticInitialization(unittest.TestCase):
         snapshots = []
         for run in (Run(), Run(binary)):
             run.entries[INIT] = {"address": init}
-            run.u.mem_write(camera, bytes([0xA5]) * size)
+            self.assertEqual(run.rf(ppc.symbols["g_frameDel"]["address"], 1), (1.0,))
+            initial = bytes([0xA5]) * size
+            run.u.mem_write(camera, initial)
             run.wr(ppc.symbols["_7CMatrix.s_ClassInit"]["address"], 1)
             for name in calls:
                 trace(run, name, 1)
             run.call(INIT, 0, 65535)
             run.call(INIT, 1, 65534)
             self.assertFalse(run.trace)
-            run.call(INIT, 1, 65535)
+            self.assertEqual(run.u.mem_read(camera, size), initial)
+            run.call(entry)
             self.assertEqual([e[0] for e in run.trace], calls + [calls[-1]])
             self.assertEqual(run.rf(primary, 6), (0, 0, 640, 448, 640, 448))
+            self.assertEqual((run.rd(primary + 96), run.rd(primary + 100)), (0, 1))
             for i in range(7):
                 view = multi + i * 112
                 self.assertEqual(run.rf(view, 6), (0,) * 6)

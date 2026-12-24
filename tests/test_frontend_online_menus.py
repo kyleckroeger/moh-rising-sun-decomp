@@ -286,35 +286,37 @@ class OnlineMenuTests(unittest.TestCase):
             r.call(method, OBJ, EXTRA, 4, 37, 23, 7, 8, 1)
             self.assertEqual(r.trace, [("seconds", 1.25)])
 
+    @staticmethod
+    def setup_subtitles(r):
+        base = addr("g_subtitle_queue")
+        chain(r, base, [])
+        r.wr(base + 4, 0)
+        r.wr(addr("g_subtitle_queue_initialized"), 0)
+        r.wr(addr("g_pPopUpMessageHandler"), OBJ)
+        r.wr(addr("MAX_SUBTITLE_LINES"), 2)
+        r.wr(addr("g_NumPlayers"), 1)
+        r.wr(EXTRA, 0xAABBCCFF)
+        sizes = allocator(r)
+        text = EXTRA + 64
+        r.at("GetString__17CUserMessageTablei", lambda: text)
+        r.at("isdigit", lambda: int(48 <= r.rr(3) <= 57))
+        def first_of():
+            chars = r.text(r.rr(4))
+            for i, ch in enumerate(r.text(r.rr(3))):
+                if ch in chars:
+                    return r.rr(3) + i
+            return 0
+        def find():
+            offset = (r.text(r.rr(3)) + "\0").find(chr(r.rr(4)))
+            return 0 if offset < 0 else r.rr(3) + offset
+        r.at("strpbrk", first_of)
+        r.at("strchr", find)
+        method = "DisplaySubtitle__FiG6CColor"
+        return base, text, sizes, method
+
     def test_subtitle_queue(self):
-        for r in self.machines("compare_pum_display_subtitle"):
-            base = addr("g_subtitle_queue")
-            chain(r, base, [])
-            r.wr(base + 4, 0)
-            r.wr(addr("g_subtitle_queue_initialized"), 0)
-            r.wr(addr("g_pPopUpMessageHandler"), OBJ)
-            r.wr(addr("MAX_SUBTITLE_LINES"), 2)
-            r.wr(addr("g_NumPlayers"), 1)
-            r.wr(EXTRA, 0xAABBCCFF)
-            sizes = allocator(r)
-            text = EXTRA + 64
-            r.at("GetString__17CUserMessageTablei", lambda: text)
-            r.at("isdigit", lambda: int(48 <= r.rr(3) <= 57))
-
-            def first_of():
-                chars = r.text(r.rr(4))
-                for i, ch in enumerate(r.text(r.rr(3))):
-                    if ch in chars:
-                        return r.rr(3) + i
-                return 0
-
-            def find():
-                offset = (r.text(r.rr(3)) + "\0").find(chr(r.rr(4)))
-                return 0 if offset < 0 else r.rr(3) + offset
-
-            r.at("strpbrk", first_of)
-            r.at("strchr", find)
-            method = "DisplaySubtitle__FiG6CColor"
+        for r in self.machines("pum_display_subtitle"):
+            base, text, sizes, method = self.setup_subtitles(r)
             r.cstring(text, "Hidden")
             self.assertEqual(r.call(method, -1, EXTRA), 0)
             self.assertEqual(r.call(method, 12, EXTRA), 0)
@@ -335,6 +337,42 @@ class OnlineMenuTests(unittest.TestCase):
                 ("Second", 2.5, 2.5, 2.0),
                 ("Third", 2.5, 3.0, 3.0),
             ])
+
+    def test_subtitle_markers_line_lengths_and_capacity(self):
+        cases = [
+            ["^"],
+            ["^" + " " * 21 + "[2.25]Word"],
+            ["^Hello[1]there"],
+            ["^First   [0.15]Second[5.0]Third"],
+            ["^" + "A" * k + "[2.25]word" for k in (38, 39, 40, 41)],
+            ["^" + "A" * k for k in (39, 40, 41, 81)],
+            ["^" + "abc " * 18],
+            ["^abc[0.05]def"] * 12,
+            ["^" + "Line\\n" * 21 + "tail"],
+            ["^abc\\nxyz"],
+            ["^a\\nb[1.0001]c\\nd"],
+        ]
+        for messages in cases:
+            with self.subTest(messages=messages):
+                traces = []
+                for r in self.machines("pum_display_subtitle"):
+                    base, text, sizes, method = self.setup_subtitles(r)
+                    frames = []
+                    for message in messages:
+                        r.cstring(text, message)
+                        result = r.call(method, 12, EXTRA)
+                        count = r.rd(base)
+                        self.assertLessEqual(count, 20)
+                        node = r.rd(base + 20)
+                        lines = []
+                        for _ in range(count):
+                            lines.append((r.text(node + 28), *r.rf(node + 8), r.rd(node + 24)))
+                            node = r.rd(node + 4)
+                        self.assertEqual(node, base + 16)
+                        frames.append((result, lines, tuple(sizes)))
+                    traces.append(frames)
+                self.assertEqual(len(traces), 2)
+                self.assertEqual(*traces)
 
     def test_multiplayer_name_and_save_use_joined_player_index(self):
         method = "HandleSaveGameEvent__14PackageHandlerUiP8FEObject"

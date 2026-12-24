@@ -1,17 +1,24 @@
-// AI-assisted GR8E69 reconstruction. See docs/research/frontend-popup-display.md.
-#ifdef DECOMP_COMPARE
-static const float decimalBase[] __attribute__((section(".rodata.decimal"), aligned(4))) = {10.0f};
+// AI-assisted GR8E69 reconstruction from pumhandler.cpp.
+// See docs/research/frontend-popup-display.md and docs/Objectives.md.
 #include "Objectives.h"
+#include "StringCRC.h"
+#include <string.h>
+
+#ifdef DECOMP_COMPARE
 #include "GameSettings.h"
 #include "SubtitleAllocation.h"
 #include <stdio.h>
-#include <string.h>
 
 extern "C" int isdigit(int);
 extern int MAX_SUBTITLE_LINES;
 extern int g_NumPlayers;
 extern char strError[256] asm("strError.8180");
 
+static inline void InsertSubtitle(dwi::list<QueuedSubtitle> &queue,
+                                  dwi::list_node<QueuedSubtitle> *position,
+                                  const QueuedSubtitle &line) {
+    queue.insert(position, line);
+}
 
 int DisplaySubtitle(int id, CColor color) {
     if (id < 0) return 0;
@@ -34,7 +41,7 @@ int DisplaySubtitle(int id, CColor color) {
         return 0;
     }
     if (*text == '^') ++text;
-    const char *end = 0;
+    bool full = false;
     if (!g_subtitle_queue_initialized) {
         g_subtitle_queue.reserve(20);
         g_subtitle_queue_initialized = 1;
@@ -46,12 +53,16 @@ int DisplaySubtitle(int id, CColor color) {
     while (text && *text) {
         float nextDelay = delay;
         next = strpbrk(text, "[\\");
+        const char *end;
         if (next && next - text < 40) {
             end = next;
-            while (end > text) {
-                if (end[-1] == ' ') --end;
-                else break;
-            }
+            // Check the span before looking one character back, even for an empty line.
+            goto CheckSpace;
+            do {
+                --end;
+            CheckSpace:
+                if (end <= text) break;
+            } while (end[-1] == ' ');
             while (strchr(" \\[", *next)) {
                 switch (*next++) {
                 case ' ':
@@ -71,7 +82,7 @@ int DisplaySubtitle(int id, CColor color) {
                             if (fraction) {
                                 scale *= 0.1;
                                 seconds += scale * digit;
-                            } else seconds = seconds * decimalBase[0] + digit;
+                            } else seconds = seconds * 10.0f + digit;
                         } else if (*next == '.') fraction = 1;
                         else break;
                         ++next;
@@ -100,7 +111,9 @@ int DisplaySubtitle(int id, CColor color) {
             line.unknown00 = delay;
             line.time = duration;
             line.color = color;
-            if (g_subtitle_queue.size() != 20) g_subtitle_queue.push_back(line);
+            full = g_subtitle_queue.size() == 20;
+            if (!full)
+                InsertSubtitle(g_subtitle_queue, &g_subtitle_queue.head, line);
         }
         delay = nextDelay;
         text = next;
@@ -129,3 +142,57 @@ int DisplaySubtitle(int id, CColor color) {
     return 1;
 }
 #endif
+
+extern "C" void *DWI_alloc(const char *, int, int);
+void *TLT_LoadFileFromSystemBigFile(const char *, int *);
+
+CUserMessageTable::CUserMessageTable() {
+    records = 0;
+    field08 = 0;
+    field04 = 0;
+    crcTable = 0;
+    count = 0;
+}
+
+CUserMessageTable::~CUserMessageTable() {
+    Unload();
+}
+
+void CUserMessageTable::Load(char *strings, char *lengths, char *names) {
+    if (Loaded())
+        return;
+    field04 = TLT_LoadFileFromSystemBigFile(strings, 0);
+    field08 = TLT_LoadFileFromSystemBigFile(lengths, 0);
+    if (!field04 || !field08) {
+        Unload();
+        return;
+    }
+    CreateUMStructFromFile();
+    if (names && count > 0) {
+        char *source = (char *)TLT_LoadFileFromSystemBigFile(names, 0);
+        if (source) {
+            crcTable = (unsigned int *)DWI_alloc("source/UserInterface/pumhandler.cpp:1374", count * 4, 1024);
+            int index = 0;
+            // The target assumes short, whitespace-terminated names.
+            char token[128];
+            char *out = token;
+            memset(token, 0, 128);
+            while (*source != ' ' && *source != '\t' && *source != '\n' && *source != '\r')
+                *out++ = *source++;
+            while (index < count && token[0]) {
+                char *end = strpbrk(token, " \t\n\r");
+                if (end)
+                    *end = 0;
+                crcTable[index++] = GetStringCRC(token);
+                if (index == count)
+                    break;
+                while (*source == ' ' || *source == '\t' || *source == '\n' || *source == '\r')
+                    ++source;
+                memset(token, 0, 128);
+                out = token;
+                while (*source != ' ' && *source != '\t' && *source != '\n' && *source != '\r')
+                    *out++ = *source++;
+            }
+        }
+    }
+}
