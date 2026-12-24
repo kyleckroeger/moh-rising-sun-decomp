@@ -222,6 +222,62 @@ class HudDrawing(unittest.TestCase):
             r.call("DrawHitStatus__15CHeadsUpDisplay", HUD)
             self.assertEqual(alpha, [[127] * 3, [255] * 3])
 
+    def test_hit_coordinates_and_mode_reads(self):
+        from unicorn import UC_HOOK_MEM_READ
+
+        flag = addr("g_bInMultiplayerMode")
+        cases = (
+            (0, False, (0.4, 0.7, 1, 1.25)),
+            (1, False, (0.4, 0.7, 1, 1.25)),
+            (1, True, (-1, 0, 0.5, 1.5)),
+            (0, True, (0, 1, 1, 1)),
+            (1, False, (-1, 0, 0, 0)),
+        )
+        for initial, change, levels in cases:
+            results = []
+            for r in self.runs("compare_hud_draw_hit"):
+                reads, calls, triangles = [], [], []
+                r.wr(flag, initial)
+                r.wr(addr(DISPLAY + "hitMeterSprite"), FONT)
+                r.wr(FONT + 28, 5, 7)
+                r.wf(addr("_7CScreen.m_sWidthScale"), 1.25)
+                r.wf(addr("_7CScreen.m_sHeightScale"), 0.75)
+                r.wf(HUD + 0x7B0, *levels)
+                r.wf(HUD + 0x7C8, 1, 0, 1)
+                r.wf(HUD + 0x848, 0.5)
+
+                def compass():
+                    calls.append((len(reads), r.fr(1)))
+                    r.wf(r.rr(4), 44)
+                    r.wf(r.rr(5), 101)
+                    if change:
+                        r.wr(flag, 0)
+
+                def draw():
+                    triangles.append((len(reads), r.rd(FONT + 28), r.rd(FONT + 32),
+                                      bytes(r.u.mem_read(r.rr(4), 24 * r.rr(5)))))
+                    if change:
+                        r.wr(flag, 1)
+
+                r.u.hook_add(UC_HOOK_MEM_READ,
+                             lambda uc, access, address, size, value, user_data: reads.append(size),
+                             begin=flag, end=flag)
+                r.at("GetCompassPosition__15CHeadsUpDisplayRfT1f", compass)
+                r.at(POLY, draw)
+                r.call("DrawHitStatus__15CHeadsUpDisplay", HUD)
+                active = sum(level > 0 for level in levels)
+                self.assertEqual(len(triangles), active)
+                self.assertEqual(reads, [4] * (active * 4))
+                self.assertEqual([t[0] for t in triangles], list(range(4, active * 4 + 1, 4)))
+                # In the switching cases, the first compass lookup switches the
+                # mode off and the draw callback restores it for the next triangle.
+                expected_calls = max(0, active - 1 + initial) if change else active * 3 * initial
+                self.assertEqual(len(calls), expected_calls)
+                expected = (0, 0) if initial and not change and active else (5, 7)
+                self.assertEqual((r.rd(FONT + 28), r.rd(FONT + 32)), expected)
+                results.append((triangles, calls))
+            self.assertEqual(*results)
+
     def test_compass_without_script(self):
         for r in self.runs("compare_hud_draw_compass"):
             polys = []

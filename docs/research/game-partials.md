@@ -46,7 +46,7 @@ by ordering independent assignments, so another order may match as well.
 ## Remaining differences
 
 - [The combat filters](frontline-gameplay.md) now link with their shared
-  trigger names. `CAIFilterPlayerObject`'s constructor remains partial.
+  trigger names. The player filter constructor also links.
 - `LoadWeaponParameters`, `InitProperties`, `ChooseTarget`, `CThrownObject::Init`,
   `CProjector::Attach` and `CalcMove` are closer but still differ.
 
@@ -74,8 +74,10 @@ display functions, `PlayVibrationEvent`, `Soldier_GetObjInfo`,
   has the same line.
 - **Order found by search.** Some runs of independent assignments in the player's
   constructor and `Init` were ordered by trying permutations. Other orders may match.
-- **Filter constructor.** `CAIFilterPlayerObject`'s constructor is still unmatched. A
-  draft matches only with a calculation whose result is unused, so it was not accepted.
+- **Filter constructor.** An early draft computed an unused aligned address.
+  The [shared helper](../../include/game/AIFilterStorage.h) now supplies the
+  actual placement address to the soldier and tank constructors and selects
+  separate storage for the player. All three compile exactly.
 
 ## Checks
 

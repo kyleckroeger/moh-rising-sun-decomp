@@ -1,6 +1,6 @@
 // AI-assisted adaptation of CC0 Frontline research, verified against GR8E69.
 // See docs/research/frontline-gameplay.md.
-#include "AIDoodad.h"
+#include "AIFilterStorage.h"
 #include "SceneObjects.h"
 #include "TriggerObject.h"
 #include "ScriptRuntime.h"
@@ -73,9 +73,7 @@ void CAIFilterSoldierObject::UpdateManualUpdateVars() {
 }
 
 CAIFilterTankObject::CAIFilterTankObject(BSObject *script) : CAIFilterObject(script) {
-    char *place = (char *)this + 20;
-    if ((unsigned int)place & 15)
-        place = (char *)((unsigned int)place & ~15) + 16;
+    void *place = FilterObjectStorage(this, EmbeddedAIObject);
     object = (CAIObject *)new (place) CAITankObject(this);
 }
 

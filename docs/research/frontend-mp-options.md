@@ -52,7 +52,11 @@ and the per-slot scan also recovers the initial register used to clear
 `mBalanceOnce`. Each loop still restarts at controller zero. The skin,
 team and name use the existing `PlayerResetEntry` view at +0x32024,
 with a 20-byte stride. This reproduces the byte store for the selected
-skin. The routine now differs in 201 bytes and measures 86.01471% in
+skin. When resuming, the shell clears only its low four bits before
+combining the remaining bits with the full saved byte. The controller
+count uses only the low four bits. The signed byte conversion inside the
+loop reproduces the sign extension in the original. The routine now
+differs in 185 bytes and measures 86.838234% in
 objdiff. Register allocation in the player loop and the team comparison
 after the name copy still differ.
 

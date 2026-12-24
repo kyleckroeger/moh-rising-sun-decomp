@@ -2,42 +2,40 @@
  * See docs/Newlib.md for the inclusive scan and the caller's size contract. */
 extern void *memcpy();
 
-#if defined(DECOMP_COMPARE)
 char *add_separators(char *out, char *begin, char *end, int *size) {
     /* The original reserves ten extra bytes before checking the pointers. */
     int length = end - begin + 10;
+    struct { int kind; char *point; } fmt;
     char *buffer = (char *)__builtin_alloca(length);
     char *dst = buffer + length - 1;
     char *p;
-    char *point;
-    int kind;
     int digits = 0;
 
     if (!out || !begin || !end)
         return 0;
 
-    kind = 0;
-    point = end;
-    for (p = begin; p <= end && kind != 2; ++p) {
+    fmt.kind = 0;
+    fmt.point = end;
+    for (p = begin; p <= end && fmt.kind != 2; ++p) {
         switch (*p) {
         case '.':
-            point = p;
-            if (!kind)
-                kind = 1;
+            fmt.point = p;
+            if (!fmt.kind)
+                fmt.kind = 1;
             break;
         case 'e':
         case 'E':
-            kind = 2;
+            fmt.kind = 2;
             break;
         }
     }
-    if (kind == 2)
+    if (fmt.kind == 2)
         return begin;
 
     /* Copy the end byte too, then omit it from the final byte count. */
     for (p = end; p > begin; --p) {
         *dst-- = *p;
-        if (p <= point) {
+        if (p <= fmt.point) {
             if (digits % 3 == 0 && digits != 0) {
                 *dst-- = ',';
                 ++length;
@@ -51,4 +49,3 @@ char *add_separators(char *out, char *begin, char *end, int *size) {
     *size = length;
     return out;
 }
-#endif

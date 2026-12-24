@@ -18,7 +18,7 @@ field offsets, constants and measurements below come from GR8E69.
 | `iSNDcalcvol` | slib.c | 802251e4 | 380 | Exact |
 | `iSNDrandom` | srandom.c | 80226c9c | 264 | Exact |
 | `SFILTER_remove` | sfilter.c | 80227ed4 | 124 | Partial, 99.68% |
-| `calcFIRCoeffs` | sfir.c | 80228018 | 936 | Partial, 88.82% |
+| `calcFIRCoeffs` | sfir.c | 80228018 | 936 | Partial, 95.73% |
 
 The eight exact functions account for 4,720 code bytes. Their data checks
 include the 8-byte default envelope at `0x802d54c0` and 32 bytes of volume
@@ -64,11 +64,13 @@ checks the complete linked image separately.
   two differing bytes. The comparisons at +0x28 and +0x54 read r0 in the
   draft and r9 in the target. The head case only changes the head pointer.
   Later removals also update the next stage's back link when present.
-- `calcFIRCoeffs` now produces the original 936 bytes, with 689 differing.
-  The window reuses the angle variable and the gain pass indexes a local
-  pointer to the coefficients. All 48 bytes of constants at
-  `0x802bfc48` match. Outstanding differences include the switch exits,
-  midpoint address calculations and register choices. Types 2, 3 and 4
+- `calcFIRCoeffs` compiles to the original length of 936 bytes, with 422
+  differing. The inferred `SetupFIR` helper selects the center tap and
+  caps the low cutoff for types 3 and 4. Keeping the center index separate
+  from the window bound restores all five shifted center accesses. All
+  48 bytes of constants at `0x802bfc48` match. The stack frame is still
+  96 bytes versus the original 104, and the band-pass loop contains an
+  extra register copy. Types 2, 3 and 4
   cover low-pass, high-pass and band-pass filters. The 33 test cases
   check all five coefficients, the cutoff values and the untouched history.
 

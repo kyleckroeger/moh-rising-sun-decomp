@@ -259,6 +259,35 @@ class GameplaySetup(unittest.TestCase):
         calls, _ = self.check('ai_AIThreatsCtor', construct)
         self.assertEqual(calls, [('threat', OBJ + 32 + i * 64) for i in range(15)])
 
+    def test_embedded_filter_storage(self):
+        def construct(r, filter_type, object_type, obj):
+            def placement():
+                r.tracecall('placement', r.rr(3), r.rr(4))
+                return r.rr(4)
+
+            def build():
+                r.tracecall('construct', r.rr(3), r.rr(4))
+                return r.rr(3)
+
+            trace(r, '__15CAIFilterObjectP8BSObject', 2, obj)
+            r.at('__nw__' + object_type + 'UiPv', placement)
+            r.at('__' + object_type + 'Pv', build)
+            result = r.call('__' + filter_type + 'P8BSObject', obj, SCRIPT)
+            return result, r.rd(obj + 4), r.rd(obj + 16), r.trace
+
+        for unit, filter_type, object_type, size in [
+            ('ai_AIFilterHead', '22CAIFilterSoldierObject', '16CAISoldierObject', 3536),
+            ('ai_filter_combat', '19CAIFilterTankObject', '13CAITankObject', 1968),
+        ]:
+            for offset in (0, 4, 8, 12):
+                with self.subTest(unit=unit, offset=offset):
+                    obj = OBJ + offset
+                    expected = (obj + 20 + 15) & ~15
+                    result, place, table, calls = self.check(unit, construct, filter_type, object_type, obj)
+                    self.assertEqual((result, place, table), (obj, expected, addr('_vt.' + filter_type)))
+                    self.assertEqual(calls, [('__15CAIFilterObjectP8BSObject', obj, SCRIPT),
+                                             ('placement', size, expected), ('construct', expected, obj)])
+
     def test_player_filter(self):
         def construct(r):
             def allocate():

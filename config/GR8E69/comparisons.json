@@ -16,9 +16,7 @@
     "comparisons/ai_BotInitJumps.json",
     "comparisons/moh_main.json",
     "comparisons/scene_WorldObjectStream.json",
-    "comparisons/ai_AIFilterPlayerCtor.json",
     "comparisons/game_glare_resource.json",
-    "comparisons/sn_add_separators.json",
     "comparisons/ai_BotRetreatHealth.json"
   ]
 }

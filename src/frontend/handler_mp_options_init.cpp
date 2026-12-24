@@ -14,12 +14,12 @@ int HandlerMPGameOptions::Init(const char *) {
     int pad = 0;
     mBalanceOnce = 0;
     if (g_GameFlow.levelIsShell && !g_GameSettings.WasLastGameSinglePlayer()) {
-        signed char players = g_GameSettings.profile->unknown_321e5;
-        g_Shell.mpPlayerCount &= ~15;
-        g_Shell.mpPlayerCount |= players;
+        const unsigned char saved = g_GameSettings.profile->unknown_321e5;
+        int maskBits = g_Shell.mpPlayerCount & ~15;
+        g_Shell.mpPlayerCount = maskBits | saved;
         unsigned char count = 0;
         for (int i = 0; i < 4; ++i) {
-            if (players & (1 << i)) ++count;
+            if ((signed char)saved & (1 << i)) ++count;
         }
         g_GameSettings.profile->unknown_3201c[0] = count;
     }

@@ -251,11 +251,12 @@ before its table pointer at `+4`, and the derived classes keep their game object
 `+0x1610`, `+8000` and `+0xbf0`. Medal of Honor: Frontline's versions of these files
 were the semantic reference. `CAIFilterObject` keeps its table pointer at `+0x10`.
 
-Parts of `source/ai_core/Filter/AIFilter.cpp` match as four separate units around
-functions that are still original: the soldier and tank `SetOneTimeVars`, the soldier
-`UpdateManualUpdateVars`, the player filter constructor and `SetOneTimeVars`, and the
-tank `UpdateManualUpdateVars`. The trigger-field names are shared literals owned by the
-soldier function. `SetOneTimeVars` reads the trigger's `ReactionDelay`,
+The soldier, tank and player filter constructors in
+`source/ai_core/Filter/AIFilter.cpp` match. They share the
+[storage rules](Behaviors.md#bot-manager-and-ai-construction) for embedded
+objects and separately allocated players. All three filters also match
+`SetOneTimeVars` and `UpdateManualUpdateVars`. The soldier function owns
+the shared trigger-field names. `SetOneTimeVars` reads the trigger's `ReactionDelay`,
 `TrackingDelay`, `Accuracy`, `Team`, `ID` and `HitPoints` into the AI object; `+0x599`
 holds 5 for players. Field names are descriptive.
 
