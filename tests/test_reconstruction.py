@@ -38,8 +38,10 @@ class SourceVerification(unittest.TestCase):
         self.assertEqual(result['unsized_assembly_bytes'], 13568)
         self.assertEqual(result['unsized_c_bytes'], 244)
         self.assertEqual(result['matching_functions'], 9849)
-        self.assertEqual(result['total_executable_code_bytes'], 2492032)
-        self.assertEqual(result['total_executable_code_bytes'] - result['matching_code_bytes'], 56)
+        self.assertEqual(result['executable_section_bytes'], 2492032)
+        self.assertEqual(result['noncode_bytes'], 56)
+        self.assertEqual(result['total_executable_code_bytes'], 2491976)
+        self.assertEqual(result['percent'], 100)
         self.assertEqual(result['categories']['reconstructed_game'], 2044240)
         self.assertEqual(result['categories']['restored_library'], 447736)
 
@@ -386,7 +388,7 @@ class SourceVerification(unittest.TestCase):
 
     def test_smaller_denominator_rejected(self):
         project = copy.deepcopy(self.project)
-        project['progress']['code_bytes'] -= project['progress']['executable_sections'].pop('.init')
+        project['progress']['executable_section_bytes'] -= project['progress']['executable_sections'].pop('.init')
         with self.assertRaisesRegex(ValueError, 'denominator differs'):
             progress(self.original, self.units, project)
 

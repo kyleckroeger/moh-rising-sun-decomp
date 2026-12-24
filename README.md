@@ -12,11 +12,11 @@ revision 0) because they share
 
 ## Progress
 
-**All identified functions in the shared executable match and link.**
-The build reproduces both executable sections, `.init` and `.text`, without
-copying original instructions. The [56 bytes outside the instruction count](docs/Progress.md#executable-section-accounting)
-are embedded data and linker alignment. They keep the reported percentage
-just below 100%.
+**The shared executable's code is 100% matched and linked.** All 9,849
+identified functions and the reviewed instruction ranges without function
+sizes match byte for byte. The build also reproduces the [56 bytes of
+embedded data and linker alignment](docs/Progress.md#executable-section-accounting)
+in `.init` and `.text`. These bytes are verified separately from code progress.
 
 The report counts the shared executable once and tracks reconstructed game
 code and restored libraries separately. Disc-specific levels and assets
@@ -29,9 +29,9 @@ fall outside these percentages.
 - **Similarity** scores how closely the instructions match, weighted by the
   original function size. It includes partial matches.
 
-The build also reconstructs [initialized data](docs/InitializedData.md),
-including virtual tables and script registrations. It still needs the
-original ELF for the remaining data and for verification. We
+Work continues on [initialized data](docs/InitializedData.md), including
+audio tables and runtime records. A clean build still reads some data
+from the original ELF and uses it as the verification reference. We
 [verify it locally](docs/Progress.md#verification-boundary) byte for byte
 against a reference derived from the ELF. Gameplay and disc swapping remain
 untested. GitHub Actions checks the [snapshot](progress/GR8E69.snapshot.json)

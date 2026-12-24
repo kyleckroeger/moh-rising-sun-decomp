@@ -27,19 +27,20 @@ class PublicProgress(unittest.TestCase):
                          "functions": [{"name": "example", "address": "0x80001000", "size": 8}]}
         self.write("example.json", self.manifest)
         self.write("project.json", {"units": ["example.json"],
-                                   "progress": {"code_bytes": 100, "executable_sections": {".text": 100}}})
+                                   "progress": {"executable_section_bytes": 100, "executable_sections": {".text": 100}}})
         self.write("baseline.json", {"sections": {".text": "0x80001000"}})
         self.write("comparisons.json", {"schema_version": 1, "units": []})
         (self.root / "tools").mkdir()
         self.tool_hash = "a" * 64
         (self.root / "tools/toolchain.json").write_text(json.dumps({"objdiff": {
             "version": "test", "platforms": {"test": {"sha256": self.tool_hash}}}}))
-        self.snapshot = {"schema_version": 3, "verification": "local-complete-image-match",
+        self.snapshot = {"schema_version": 4, "verification": "local-complete-image-match",
                          "input_sha256": fingerprints(self.root),
                          "units": [{"id": "example", "category": "reconstructed_game",
                                     "functions": 1, "code_bytes": 8}],
                          "progress": {"matching_code_bytes": 8, "total_executable_code_bytes": 100,
-                                      "matching_functions": 1,
+                                      "executable_section_bytes": 100, "noncode_bytes": 0,
+                                      "matching_functions": 1, "percent": 8,
                                       "categories": {"reconstructed_game": 8, "restored_library": 0}},
                          "code_map": {"schema_version": 1,
                                       "sections": [{"name": ".text", "address": "0x80001000", "size": 100}],
@@ -81,7 +82,7 @@ class PublicProgress(unittest.TestCase):
         files = ["eagl_skin_upload.json", "eagl_skin_matrices.json"]
         total = 0x801ebc98 - 0x801eb800
         self.write("project.json", {"units": files, "progress": {
-            "code_bytes": total, "executable_sections": {".text": total}}})
+            "executable_section_bytes": total, "executable_sections": {".text": total}}})
         self.write("baseline.json", {"sections": {".text": "0x801eb800"}})
         snapshot = self.snapshot
         snapshot["units"] = []
@@ -91,6 +92,7 @@ class PublicProgress(unittest.TestCase):
             snapshot["units"].append(dict(id=unit["id"], functions=0,
                                           category="reconstructed_game", code_bytes=unit["sections"][0]["size"]))
         snapshot["progress"] = dict(matching_code_bytes=900, total_executable_code_bytes=total,
+                                    executable_section_bytes=total, noncode_bytes=0, percent=100 * 900 / total,
                                     matching_functions=0, unsized_assembly_bytes=900,
                                     categories={"reconstructed_game": 900, "restored_library": 0})
         snapshot["code_map"] = {"schema_version": 1,
@@ -117,7 +119,7 @@ class PublicProgress(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "assembly manifest"):
             export(snapshot, self.root)
 
-    def test_context_preserves_whole_executable_denominator(self):
+    def test_unknown_context_stays_in_the_code_denominator(self):
         report = export(self.snapshot, self.root)
         self.assertEqual(report["version"], 2)
         self.assertEqual(report["measures"]["matched_code_percent"], 8)
@@ -147,12 +149,12 @@ class PublicProgress(unittest.TestCase):
         self.write("promoted.json", {"id": "promoted", "source": "src/example.c",
                                    "category": "reconstructed_game", "functions": self.partial["functions"]})
         self.write("project.json", {"units": ["example.json", "promoted.json"],
-                                   "progress": {"code_bytes": 100, "executable_sections": {".text": 100}}})
+                                   "progress": {"executable_section_bytes": 100, "executable_sections": {".text": 100}}})
         self.write("comparisons.json", {"schema_version": 1, "units": []})
         self.snapshot["comparisons"]["units"] = []
         self.snapshot["units"].append({"id": "promoted", "category": "reconstructed_game",
                                        "functions": 1, "code_bytes": 92})
-        self.snapshot["progress"].update(matching_code_bytes=100, matching_functions=2,
+        self.snapshot["progress"].update(matching_code_bytes=100, matching_functions=2, percent=100,
                                          categories={"reconstructed_game": 100, "restored_library": 0})
         self.snapshot["code_map"]["units"] = []
         self.refresh()
@@ -289,15 +291,32 @@ class PublicProgress(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "pinned"):
             export(self.snapshot, self.root)
 
-    def test_sn_layout_bytes_are_separate_from_original_context_and_code(self):
+    def test_one_unknown_instruction_prevents_full_credit(self):
+        self.manifest["functions"][0]["size"] = 96
+        self.write("example.json", self.manifest)
+        self.snapshot["units"][0]["code_bytes"] = 96
+        self.snapshot["progress"].update(matching_code_bytes=96, percent=96,
+                                         categories={"reconstructed_game": 96, "restored_library": 0})
+        gap = self.snapshot["code_map"]["units"][0]["ranges"][0]
+        gap.update(kind="unidentified", name="padding", address="0x80001060", size=4)
+        self.refresh()
+        measures = export(self.snapshot, self.root)["measures"]
+        for metric in ("matched_code_percent", "complete_code_percent", "fuzzy_match_percent"):
+            self.assertEqual(measures[metric], 96)
+        self.snapshot["progress"].update(noncode_bytes=4, total_executable_code_bytes=96, percent=100)
+        with self.assertRaisesRegex(ValueError, "totals"):
+            export(self.snapshot, self.root)
+
+    def startup_snapshot(self):
         config = Path(__file__).resolve().parents[1] / "config/GR8E69"
         self.write("sn_startup.json", json.loads((config / "sn_startup.json").read_text()))
         self.write("project.json", {"units": ["sn_startup.json"], "progress": {
-            "code_bytes": 908, "executable_sections": {".init": 908}}})
+            "executable_section_bytes": 908, "executable_sections": {".init": 908}}})
         self.write("baseline.json", {"sections": {".init": "0x80035300"}})
         snapshot = self.snapshot
         snapshot["units"] = [dict(id="sn_startup", functions=0, category="restored_library", code_bytes=860)]
-        snapshot["progress"] = dict(matching_code_bytes=860, total_executable_code_bytes=908,
+        snapshot["progress"] = dict(matching_code_bytes=860, total_executable_code_bytes=896,
+                                    executable_section_bytes=908, noncode_bytes=12, percent=100 * 860 / 896,
                                     matching_functions=0, unsized_assembly_bytes=860,
                                     categories={"reconstructed_game": 0, "restored_library": 860})
         name = "Embedded constants/.init"
@@ -307,19 +326,43 @@ class PublicProgress(unittest.TestCase):
             "units": [{"name": name, "ranges": constants}, {"name": "other", "ranges": [
                 {"name": "__init_hardware", "kind": "function", "address": "0x80035668", "size": 36}]}]}
         self.refresh()
+        return snapshot
+
+    def test_sn_layout_bytes_are_separate_from_original_context_and_code(self):
+        snapshot = self.startup_snapshot()
         report = export(snapshot, self.root)
         categories = {c["id"]: c["measures"] for c in report["categories"]}
-        self.assertEqual(categories["noncode"]["total_code"], "12")
+        self.assertNotIn("noncode", categories)
+        self.assertEqual(report["measures"]["total_code"], "896")
+        self.assertEqual(sum(int(c["total_code"]) for c in categories.values()), 896)
+        self.assertEqual(sum(int(u["measures"]["total_code"]) for u in report["units"]), 896)
         self.assertEqual(categories["unreconstructed"]["total_code"], "36")
         self.assertEqual(report["measures"]["matched_code"], "860")
         self.assertEqual(report["measures"]["complete_code"], "860")
-        self.assertAlmostEqual(report["measures"]["fuzzy_match_percent"], 100 * 860 / 908)
-        self.assertEqual(report["units"][1]["metadata"]["progress_categories"], ["noncode"])
-        self.assertFalse(report["units"][1]["functions"])
-        self.assertEqual(report["units"][1]["measures"]["matched_code"], "0")
-        constants[0]["kind"] = "function"
+        for metric in ("matched_code_percent", "complete_code_percent", "fuzzy_match_percent"):
+            self.assertAlmostEqual(report["measures"][metric], 100 * 860 / 896)
+        snapshot["code_map"]["units"][0]["ranges"][0]["kind"] = "function"
         with self.assertRaisesRegex(ValueError, "reviewed layout"):
             export(snapshot, self.root)
+
+    def test_fully_linked_startup_keeps_constants_in_inventory_only(self):
+        snapshot = self.startup_snapshot()
+        hardware = snapshot["code_map"]["units"].pop()["ranges"][0]
+        self.write("example.json", dict(self.manifest, functions=[hardware], category="restored_library"))
+        project = json.loads((self.config / "project.json").read_text())
+        project["units"].append("example.json")
+        self.write("project.json", project)
+        snapshot["units"].append(dict(id="example", functions=1, category="restored_library", code_bytes=36))
+        snapshot["progress"].update(matching_code_bytes=896, matching_functions=1, percent=100,
+                                    categories={"reconstructed_game": 0, "restored_library": 896})
+        self.refresh()
+        report = export(snapshot, self.root)
+        self.assertEqual(len(report["units"]), 2)
+        self.assertEqual(snapshot["code_map"]["units"][0]["ranges"][0]["size"], 12)
+        for metric in ("total_code", "matched_code", "complete_code"):
+            self.assertEqual(report["measures"][metric], "896")
+        for metric in ("matched_code_percent", "complete_code_percent", "fuzzy_match_percent"):
+            self.assertEqual(report["measures"][metric], 100)
 
     def test_layout_group_requires_its_reviewed_owners(self):
         self.snapshot["code_map"]["units"][0]["name"] = "Linker alignment/.text"

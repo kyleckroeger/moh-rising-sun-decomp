@@ -10,8 +10,8 @@ match and which content varies. Use [Disc 1 for local builds](Build.md#check-the
 
 - Explore the [live map](https://decomp.dev/lifewillbeokay/moh-rising-sun)
   or browse the table below. All identified functions in the shared
-  executable match. The [remaining grey ranges](Progress.md#executable-section-accounting)
-  are embedded data and alignment. Look for inferred names, layouts,
+  executable match. The [code inventory](Progress.md#executable-section-accounting)
+  tracks embedded data and alignment separately. Look for inferred names, layouts,
   original data dependencies and behavior that still needs tests.
 - Use the [dependency map](Dependencies.md) to find shared helpers, or the
   [reuse index](ReuseMap.md) to see which libraries and related games have

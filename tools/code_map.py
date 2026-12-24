@@ -52,6 +52,16 @@ def sn_layout_groups(owners):
     }
 
 
+def code_counts(progress, layout):
+    """Keep the entire executable inventory, excluding only reviewed layout from code."""
+    section_bytes = sum(progress["executable_sections"].values())
+    noncode = sum(r["size"] for group in layout.values() for r in group)
+    if section_bytes != progress["executable_section_bytes"] or not 0 <= noncode < section_bytes:
+        raise ValueError("Invalid executable section or layout size")
+    return dict(executable_section_bytes=section_bytes, noncode_bytes=noncode,
+                total_executable_code_bytes=section_bytes - noncode)
+
+
 def build_code_map(elf, accepted, manifests=()):
     # Only reviewed instruction ranges from complete native sections can own a gap.
     pending = {bounds(s) for s in assembly_ranges(manifests) + runtime_ranges(manifests)}

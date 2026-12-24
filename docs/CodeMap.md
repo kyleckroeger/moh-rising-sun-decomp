@@ -1,10 +1,11 @@
 # Executable code map
 
 The [decomp.dev treemap](https://decomp.dev/lifewillbeokay/moh-rising-sun)
-shows all 9,849 sized function ranges in linked source units. The three
-remaining inventory groups contain only [embedded data and linker alignment](Progress.md#executable-section-accounting).
-They account for five ranges totaling 56 bytes. All five are reproduced
-in the verified image and receive zero code credit.
+shows all 9,849 sized function ranges in linked source units. The
+[snapshot](../progress/GR8E69.snapshot.json) also retains three groups of
+[embedded data and linker alignment](Progress.md#executable-section-accounting).
+The build reproduces all five ranges totaling 56 bytes. The exporter checks
+them against their owners and leaves them out of the code treemap.
 
 ## How the map evolved
 
@@ -36,7 +37,7 @@ regions without sized symbols. The [SN reconstruction](Progress.md#sn-runtime-as
 verifies the full 872-byte startup prefix and 12,096-byte runtime
 window. It credits 860 startup and 12,052 runtime
 instruction bytes. The 12 bytes of startup constants and 32 bytes of
-vector tails remain visible without code credit. The runtime total
+vector tails remain in the snapshot without code credit. The runtime total
 includes 244 bytes of [compiled C](Progress.md#unsized-runtime-c-helper).
 The linker generates the remaining 12 bytes by aligning the monitor
 and file server to 16 bytes. The map groups these two inferred boundaries
@@ -74,7 +75,7 @@ inventory is stored in the public verification snapshot's `code_map` field.
   76 bytes each.
 - **`Unidentified code or padding/…`** covered gaps without sized function
   symbols or verified source. Later work identified their contents.
-  The remaining uncredited ranges have separate section items.
+  The map keeps the reviewed non-instruction ranges in separate groups.
 
 Repeated file basenames have a file-record ordinal to keep their groups distinct.
 No unfinished group receives a fabricated `source_path`, source credit, inferred
@@ -96,8 +97,9 @@ checks accepted and mapped ranges against the pinned section addresses and
 sizes, rejecting missing bytes, overlaps, out-of-section ranges and invalid shared
 entry-point evidence. CI can perform these checks without the original game.
 
-Mapping changes alone must not change the matched-byte numerator or executable
-denominator. The tests include missing file markers, conflicting ownership,
+Renaming or regrouping unknown ranges cannot change code progress. Only the
+reviewed layout entries are excluded from the instruction count. The tests
+include missing file markers, conflicting ownership,
 out-of-order marker intervals, shared entry points, repeated file names, corrupted
 coverage and source/map overlaps. Original-dependent tests and a full source
 rebuild remain part of local verification; public CI validates the captured map.

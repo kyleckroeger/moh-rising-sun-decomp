@@ -9,7 +9,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from code_map import bounds, build_code_map, sn_layout_groups, validate_code_map
+from code_map import bounds, build_code_map, code_counts, sn_layout_groups, validate_code_map
 from initialized_data import check_receipts, data_counts, data_units
 from libgcc_gpr import shared_gpr_entries
 from runtime_c import runtime_ranges
@@ -23,7 +23,6 @@ CATEGORIES = {
     "unlinked_game": "Unlinked game source comparisons",
     "unlinked_library": "Unlinked library source comparisons",
     "unreconstructed": "Unreconstructed code (symbol map)",
-    "noncode": "Embedded data and linker alignment",
 }
 
 
@@ -91,7 +90,7 @@ def capture(root):
     accepted = [bounds(f) for unit in units for f in source_ranges(unit)]
     from comparisons import measure
     comparisons = measure(root)
-    return {"schema_version": 3, "comparisons": comparisons, "verification": "local-complete-image-match",
+    return {"schema_version": 4, "comparisons": comparisons, "verification": "local-complete-image-match",
             "target": report["target"], "original_elf_sha256": report["original_elf_sha256"],
             "dol_sha1": report["dol_sha1"], "runtime_tested": False,
             "progress": report["progress"], "input_sha256": report["input_sha256"],
@@ -115,7 +114,7 @@ def measures(total, matched, complete=None, fuzzy_bytes=None):
 
 def export(snapshot, root):
     require_fresh(snapshot, root)
-    if snapshot["schema_version"] != 3 or snapshot["verification"] != "local-complete-image-match":
+    if snapshot["schema_version"] != 4 or snapshot["verification"] != "local-complete-image-match":
         raise ValueError("Unsupported verification snapshot")
     config = root / "config/GR8E69"
     project = read(config / "project.json")
@@ -164,22 +163,29 @@ def export(snapshot, root):
     intervals.sort()
     if any(b[0] < a[1] for a, b in zip(intervals, intervals[1:])):
         raise ValueError("Overlapping source coverage")
-    total = project["progress"]["code_bytes"]
-    matched = sum(totals.values())
-    p = snapshot["progress"]
-    if (total != sum(project["progress"]["executable_sections"].values()) or matched > total or
-            p["matching_code_bytes"] != matched or p["total_executable_code_bytes"] != total or
-            p["matching_functions"] != function_count or
-            p.get("unsized_assembly_bytes", 0) != assembly_bytes or
-            p.get("unsized_c_bytes", 0) != sum(s["size"] for s in runtime_ranges(manifests)) or
-            p["categories"] != {k: totals[k] for k in ("reconstructed_game", "restored_library")}):
-        raise ValueError("Snapshot totals differ from source coverage")
     baseline = read(config / "baseline.json")
     sections = sorted([{"name": name, "address": baseline["sections"][name], "size": size}
                        for name, size in project["progress"]["executable_sections"].items()],
                       key=lambda s: int(s["address"], 16))
     code_map = snapshot["code_map"]
     validate_code_map(code_map, intervals, sections)
+    # Even an unidentified or all-zero range counts as code unless its full
+    # record matches the reviewed layout of the verified assembly owners.
+    layout = sn_layout_groups(set(by_id))
+    mapped_layout = {u["name"]: u["ranges"] for u in code_map["units"] if u["name"] in layout}
+    if mapped_layout != {name: items for name, items in layout.items() if items}:
+        raise ValueError("SN embedded data or linker alignment differs from reviewed layout")
+    counts = code_counts(project["progress"], layout)
+    total = counts["total_executable_code_bytes"]
+    matched = sum(totals.values())
+    p = snapshot["progress"]
+    if (any(p.get(k) != v for k, v in counts.items()) or matched > total or
+            p["matching_code_bytes"] != matched or p["percent"] != 100 * matched / total or
+            p["matching_functions"] != function_count or
+            p.get("unsized_assembly_bytes", 0) != assembly_bytes or
+            p.get("unsized_c_bytes", 0) != sum(s["size"] for s in runtime_ranges(manifests)) or
+            p["categories"] != {k: totals[k] for k in ("reconstructed_game", "restored_library")}):
+        raise ValueError("Snapshot totals differ from source coverage")
     from comparisons import validate_receipt
     comparisons = validate_receipt(snapshot["comparisons"], root, manifests, snapshot["original_elf_sha256"])
     by_range = {(f["name"], f["address"], f["size"]): f for f in comparisons}
@@ -206,12 +212,9 @@ def export(snapshot, root):
                                          "metadata": {"virtual_address": str(int(f["address"],16))}} for f in fs],
                           "metadata": {"complete": False, "source_path": fs[0]["source"],
                                        "progress_categories": [category]}})
-    # A complete section partition alone cannot distinguish generated zeros from unknown code.
-    layout = sn_layout_groups(set(by_id))
-    mapped_layout = {u["name"]: u["ranges"] for u in code_map["units"] if u["name"] in layout}
-    if mapped_layout != {name: items for name, items in layout.items() if items}:
-        raise ValueError("SN embedded data or linker alignment differs from reviewed layout")
     for mapped in code_map["units"]:
+        if mapped["name"] in mapped_layout:
+            continue
         functions, mapped_sections = [], []
         remaining = []
         for item in mapped["ranges"]:
@@ -227,20 +230,18 @@ def export(snapshot, root):
             (mapped_sections if item["kind"] == "unidentified" else functions).append(record)
         if not remaining:
             continue
-        category = "noncode" if mapped["name"] in layout else "unreconstructed"
         size = sum(r["size"] for r in remaining)
-        totals[category] += size
+        totals["unreconstructed"] += size
         units.append({"name": mapped["name"],
                       "measures": measures(size, 0),
                       "functions": functions, "sections": mapped_sections,
                       "metadata": {"complete": False, "auto_generated": True,
-                                   "progress_categories": [category]}})
-    for category in ("unreconstructed", "noncode"):
-        category_measures[category] = measures(totals[category], 0)
+                                   "progress_categories": ["unreconstructed"]}})
+    category_measures["unreconstructed"] = measures(totals["unreconstructed"], 0)
     if found != set(by_range):
         raise ValueError("Comparison function is not a complete mapped target range")
     if sum(totals.values()) != total:
-        raise ValueError("Report categories do not partition executable sections")
+        raise ValueError("Report categories do not partition the instruction bytes")
     if len({u["name"] for u in units}) != len(units):
         raise ValueError("Duplicate accepted/mapped unit name")
     # Unknown function/unit/data denominators are intentionally not fabricated.
@@ -272,9 +273,9 @@ def main():
     counts = snapshot["data_bytes"]
     print(f"Initialized data: {counts['source']:,} / {counts['total']:,} bytes from source, "
           f"{counts['total'] - counts['source']:,} original bytes remaining")
-    layout = next(int(c["measures"]["total_code"]) for c in report["categories"] if c["id"] == "noncode")
-    original = int(m["total_code"]) - int(m["complete_code"]) - layout
-    print(f"Executable sections: {layout} bytes of embedded data and linker alignment (no code credit), "
+    layout = snapshot["progress"]["noncode_bytes"]
+    original = int(m["total_code"]) - int(m["complete_code"])
+    print(f"Executable sections: {layout} bytes of embedded data and linker alignment outside code totals, "
           f"{original} bytes of original context")
 
 
