@@ -34,13 +34,13 @@ class SourceVerification(unittest.TestCase):
         for unit in self.units:
             verify_unit(self.original, Elf32(self.linked(unit['id'])), unit)
         result = progress(self.original, self.units, self.project)
-        self.assertEqual(result['matching_code_bytes'], 2491480)
+        self.assertEqual(result['matching_code_bytes'], 2491976)
         self.assertEqual(result['unsized_assembly_bytes'], 13568)
         self.assertEqual(result['unsized_c_bytes'], 244)
-        self.assertEqual(result['matching_functions'], 9848)
+        self.assertEqual(result['matching_functions'], 9849)
         self.assertEqual(result['total_executable_code_bytes'], 2492032)
-        self.assertGreaterEqual(result['percent'], 70)
-        self.assertEqual(result['categories']['reconstructed_game'], 2043744)
+        self.assertEqual(result['total_executable_code_bytes'] - result['matching_code_bytes'], 56)
+        self.assertEqual(result['categories']['reconstructed_game'], 2044240)
         self.assertEqual(result['categories']['restored_library'], 447736)
 
     def test_private_ppp_entry_point_requires_its_function_symbol(self):
@@ -409,38 +409,39 @@ class SourceVerification(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Retained code or data references an absent'):
             validate_object(Elf32(damaged), self.by_name['ldebug'])
 
-    def test_only_partial_functions_still_use_original_executable_bytes(self):
-        from comparisons import load_comparisons
-
+    def test_executable_sections_have_no_original_fragments(self):
         report = json.loads((self.build / 'report.json').read_text())
         layout = report['executable_layout']
+        self.assertEqual(layout['original'], [])
         self.assertEqual(layout['alignment'], [
             dict(section='.text', address=0x801ad06c, size=4),
             dict(section='.text', address=0x801af0d8, size=8),
         ])
-        # Adjacent partials can share one input fragment.
-        partials = sorted((int(f['address'], 16), f['size'])
-                          for u in load_comparisons(ROOT) for f in u['functions']
-                          if f['name'] in u['comparison_functions'])
-        expected = []
-        for address, size in partials:
-            if expected and expected[-1]['address'] + expected[-1]['size'] == address:
-                expected[-1]['size'] += size
-            else:
-                expected.append(dict(section='.text', address=address, size=size))
-        self.assertEqual(layout['original'], expected)
         source = sum(b['size'] for b in report['source_blobs'] if b['section'] in ('.text', '.init'))
         self.assertEqual(source, report['progress']['matching_code_bytes'] + 12 + 2 * 16)
-        self.assertEqual(source + 12 + sum(size for _, size in partials), 2492032)
+        self.assertEqual(source + sum(r['size'] for r in layout['alignment']), 2492032)
 
-    def test_sn_alignment_is_generated_by_the_linker(self):
+    def test_relink_without_original_executable_contents(self):
+        from code_map import bounds, sn_layout_groups
+
         blobs = json.loads((self.build / 'report.json').read_text())['source_blobs']
-        text = next(s for s in self.original.sections if s['name'] == '.text')
+        sections = {s['name']: s for s in self.original.sections if s['flags'] & 6 == 6}
+        ranges = sorted(bounds(r) for group in sn_layout_groups(set(self.by_name)).values() for r in group)
+        self.assertEqual([(a, b - a) for a, b in ranges], [
+            (0x80035528, 12), (0x801ad06c, 4), (0x801ae438, 16), (0x801ae4e8, 16), (0x801af0d8, 8)])
         with tempfile.TemporaryDirectory() as temporary:
             directory = Path(temporary)
             data = bytearray(self.original_path.read_bytes())
-            for address in (0x801ad06c, 0x801af0d8):
-                data[text['offset'] + address - text['address']] ^= 1
+            for start, end in ranges:
+                [section] = [s for s in sections.values() if s['address'] <= start < end <= s['address'] + s['size']]
+                offset = section['offset'] + start - section['address']
+                self.assertEqual(data[offset:offset + end - start], bytes(end - start))
+            # Remove every instruction and all five non-code intervals from the
+            # temporary input for original fragments. Keep other sections intact.
+            self.assertEqual(set(sections), {'.init', '.text'})
+            for section in sections.values():
+                begin, size = section['offset'], section['size']
+                data[begin:begin + size] = b'\xa5' * size
             damaged = directory / 'damaged.elf'
             damaged.write_bytes(data)
             with self.assertRaisesRegex(ValueError, 'SN alignment bytes differ'):
@@ -452,8 +453,9 @@ class SourceVerification(unittest.TestCase):
             run([tools / 'powerpc-eabi-ld', '-T', 'context.ld', '-o', 'test.elf', 'context.o'],
                 directory, directory / 'ld.log')
             linked = Elf32((directory / 'test.elf').read_bytes())
-            rebuilt = next(s for s in linked.sections if s['name'] == '.text')
-            self.assertEqual(linked.contents(rebuilt), self.original.contents(text))
+            for name, section in sections.items():
+                rebuilt = next(s for s in linked.sections if s['name'] == name)
+                self.assertEqual(linked.contents(rebuilt), self.original.contents(section))
 
     def test_sn_alignment_requires_the_adjacent_source_units(self):
         blobs = json.loads((self.build / 'report.json').read_text())['source_blobs']

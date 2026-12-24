@@ -1,34 +1,21 @@
 {
-  "id": "compare_hud_draw_hit",
+  "id": "hud_draw_hit",
   "source": "src/ui/hud_draw_hit.cpp",
-  "original_file": "HeadsUpDisplay.cpp",
-  "original_file_index": 1509,
   "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-ffast-math"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
   "strip_unused": false,
-  "functions": [
-    {
-      "name": "DrawHitStatus__15CHeadsUpDisplay",
-      "address": "0x80176358",
-      "size": 496,
-      "binding": 1
-    }
-  ],
-  "undefined_in_discarded_code": [],
-  "discarded_functions": [],
-  "local_externals": [
-    "HitSpriteVerts",
-    "TempVerts"
-  ],
-  "externals": {
-    "DrawPoly__7CSpriteP15_spritepolyvertiQ27CSprite13EPolyPrimType": "0x8005de08",
-    "GetCompassPosition__15CHeadsUpDisplayRfT1f": "0x80175830",
-    "HitSpriteVerts": "0x802c582c",
-    "TempVerts": "0x803e7c68",
-    "_15CHeadsUpDisplay.hitMeterSprite": "0x802c5308",
-    "_7CScreen.m_sHeightScale": "0x80452580",
-    "_7CScreen.m_sWidthScale": "0x8045257c",
-    "g_bInMultiplayerMode": "0x802c1b30"
-  },
   "sections": [
     {
       "name": ".text",
@@ -41,10 +28,30 @@
       "size": 20
     }
   ],
-  "profile_from": "hud_hit.json",
-  "comparison_functions": [
-    "DrawHitStatus__15CHeadsUpDisplay"
+  "functions": [
+    {
+      "name": "DrawHitStatus__15CHeadsUpDisplay",
+      "address": "0x80176358",
+      "size": 496,
+      "binding": 1
+    }
   ],
-  "context_units": [],
-  "evidence": "docs/research/hud-drawing.md"
+  "externals": {
+    "DrawPoly__7CSpriteP15_spritepolyvertiQ27CSprite13EPolyPrimType": "0x8005de08",
+    "GetCompassPosition__15CHeadsUpDisplayRfT1f": "0x80175830",
+    "HitSpriteVerts": "0x802c582c",
+    "TempVerts": "0x803e7c68",
+    "_15CHeadsUpDisplay.hitMeterSprite": "0x802c5308",
+    "_7CScreen.m_sHeightScale": "0x80452580",
+    "_7CScreen.m_sWidthScale": "0x8045257c",
+    "g_bInMultiplayerMode": "0x802c1b30"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "HeadsUpDisplay.cpp",
+  "original_file_index": 1509,
+  "local_externals": [
+    "HitSpriteVerts",
+    "TempVerts"
+  ]
 }

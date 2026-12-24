@@ -12,9 +12,15 @@ revision 0) because they share
 
 ## Progress
 
+**All identified functions in the shared executable match and link.**
+The build reproduces both executable sections, `.init` and `.text`, without
+copying original instructions. The [56 bytes outside the instruction count](docs/Progress.md#executable-section-accounting)
+are embedded data and linker alignment. They keep the reported percentage
+just below 100%.
+
 The report counts the shared executable once and tracks reconstructed game
-code and restored libraries separately. Each disc has its own set of levels
-and assets, which fall outside these percentages.
+code and restored libraries separately. Disc-specific levels and assets
+fall outside these percentages.
 
 - **Matched** includes byte-exact functions, even if they haven't been linked
   yet, and verified instructions in the [skin matrix](docs/Progress.md#skin-matrix-assembly)
@@ -23,10 +29,10 @@ and assets, which fall outside these percentages.
 - **Similarity** scores how closely the instructions match, weighted by the
   original function size. It includes partial matches.
 
-The build produces an analysis image that keeps the original bytes for unfinished
-functions. We [verify it locally](docs/Progress.md#verification-boundary) byte
-for byte against a reference derived from the ELF. Gameplay and disc swapping
-remain untested. GitHub Actions checks the [snapshot](progress/GR8E69.snapshot.json)
+The analysis image still uses original data from other sections. We
+[verify it locally](docs/Progress.md#verification-boundary) byte for byte
+against a reference derived from the ELF. Gameplay and disc swapping remain
+untested. GitHub Actions checks the [snapshot](progress/GR8E69.snapshot.json)
 and publishes the report.
 
 ## Contributing
@@ -34,9 +40,10 @@ and publishes the report.
 AI-assisted and pseudonymous contributions are welcome. You can help with
 documentation, research, and tooling without a disc image.
 
-To work on game code, [choose a function](docs/README.md#find-a-function-to-work-on)
-and [open an issue](https://github.com/lifewillbeokay/moh-rising-sun/issues/new)
-to coordinate. We accept [measured partial matches](docs/Progress.md#partial-source-workflow).
+You can also [choose a function](docs/README.md#find-a-function-to-work-on)
+to improve names and types, document its data dependencies or add behavior
+tests. [Open an issue](https://github.com/lifewillbeokay/moh-rising-sun/issues/new)
+to coordinate. Preserve the existing matches and the complete image check.
 Include your evidence, checks, open questions, and any AI assistance in the pull request.
 
 For an example, see how [kyleckroeger's PS2 research](docs/research/README.md)

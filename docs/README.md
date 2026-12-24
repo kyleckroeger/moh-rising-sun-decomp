@@ -8,9 +8,11 @@ match and which content varies. Use [Disc 1 for local builds](Build.md#check-the
 
 ## Find a function to work on
 
-- Explore the [live map](https://decomp.dev/lifewillbeokay/moh-rising-sun).
-  The [code map guide](CodeMap.md) explains how grey boxes group unfinished
-  functions and where file ownership is inferred.
+- Explore the [live map](https://decomp.dev/lifewillbeokay/moh-rising-sun)
+  or browse the table below. All identified functions in the shared
+  executable match. The [remaining grey ranges](Progress.md#executable-section-accounting)
+  are embedded data and alignment. Look for inferred names, layouts,
+  original data dependencies and behavior that still needs tests.
 - Use the [dependency map](Dependencies.md) to find shared helpers, or the
   [reuse index](ReuseMap.md) to see which libraries and related games have
   useful reference code.

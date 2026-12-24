@@ -7,6 +7,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+from code_map import sn_layout_groups
 from comparisons import comparison_compilers, load_comparisons
 from progress_report import export, fingerprints
 from sdk_build import compile_sdk
@@ -286,6 +287,43 @@ class PublicProgress(unittest.TestCase):
     def test_map_cannot_move_the_original_section(self):
         self.snapshot["code_map"]["sections"][0]["address"] = "0x80002000"
         with self.assertRaisesRegex(ValueError, "pinned"):
+            export(self.snapshot, self.root)
+
+    def test_sn_layout_bytes_are_separate_from_original_context_and_code(self):
+        config = Path(__file__).resolve().parents[1] / "config/GR8E69"
+        self.write("sn_startup.json", json.loads((config / "sn_startup.json").read_text()))
+        self.write("project.json", {"units": ["sn_startup.json"], "progress": {
+            "code_bytes": 908, "executable_sections": {".init": 908}}})
+        self.write("baseline.json", {"sections": {".init": "0x80035300"}})
+        snapshot = self.snapshot
+        snapshot["units"] = [dict(id="sn_startup", functions=0, category="restored_library", code_bytes=860)]
+        snapshot["progress"] = dict(matching_code_bytes=860, total_executable_code_bytes=908,
+                                    matching_functions=0, unsized_assembly_bytes=860,
+                                    categories={"reconstructed_game": 0, "restored_library": 860})
+        name = "Embedded constants/.init"
+        constants = sn_layout_groups({"sn_startup"})[name]
+        snapshot["code_map"] = {"schema_version": 1,
+            "sections": [{"name": ".init", "address": "0x80035300", "size": 908}],
+            "units": [{"name": name, "ranges": constants}, {"name": "other", "ranges": [
+                {"name": "__init_hardware", "kind": "function", "address": "0x80035668", "size": 36}]}]}
+        self.refresh()
+        report = export(snapshot, self.root)
+        categories = {c["id"]: c["measures"] for c in report["categories"]}
+        self.assertEqual(categories["noncode"]["total_code"], "12")
+        self.assertEqual(categories["unreconstructed"]["total_code"], "36")
+        self.assertEqual(report["measures"]["matched_code"], "860")
+        self.assertEqual(report["measures"]["complete_code"], "860")
+        self.assertAlmostEqual(report["measures"]["fuzzy_match_percent"], 100 * 860 / 908)
+        self.assertEqual(report["units"][1]["metadata"]["progress_categories"], ["noncode"])
+        self.assertFalse(report["units"][1]["functions"])
+        self.assertEqual(report["units"][1]["measures"]["matched_code"], "0")
+        constants[0]["kind"] = "function"
+        with self.assertRaisesRegex(ValueError, "reviewed layout"):
+            export(snapshot, self.root)
+
+    def test_layout_group_requires_its_reviewed_owners(self):
+        self.snapshot["code_map"]["units"][0]["name"] = "Linker alignment/.text"
+        with self.assertRaisesRegex(ValueError, "reviewed layout"):
             export(self.snapshot, self.root)
 
     def test_unidentified_bytes_are_not_reported_as_functions(self):

@@ -1,17 +1,15 @@
 // AI-assisted reconstruction from GR8E69. See docs/research/hud-drawing.md.
-#if defined(DECOMP_COMPARE)
 #include "HudDrawing.h"
 #include <string.h>
 
 extern _spritepolyvert HitSpriteVerts[4][3];
 
-static inline int InMultiplayerMode() {
-    // Each active triangle reads the flag at all three vertices and again before submission.
-    const volatile int &mode = g_bInMultiplayerMode;
-    return mode;
-}
-
 void CHeadsUpDisplay::DrawHitStatus() {
+    // This discarded comparison makes ProDG set up the flag address before
+    // the loop index. The first load still occurs at the first active vertex.
+    const bool nonBooleanMode = g_bInMultiplayerMode != static_cast<bool>(g_bInMultiplayerMode);
+    (void)nonBooleanMode;
+
     const float limit = 1.0f;
     for (int i = 0; i < 4; ++i) {
         if (!(hitStatus[i] <= 0.0f)) {
@@ -22,7 +20,7 @@ void CHeadsUpDisplay::DrawHitStatus() {
                 opacity = limit;
             for (int j = 0; j < 3; ++j) {
                 TempVerts[j].color.a = (int)(fade * opacity * 255.0f);
-                if (InMultiplayerMode()) {
+                if (g_bInMultiplayerMode) {
                     float x, y;
                     GetCompassPosition(x, y, compassScale);
                     TempVerts[j].x = (TempVerts[j].x - 72.0f) * compassScale + x;
@@ -34,10 +32,9 @@ void CHeadsUpDisplay::DrawHitStatus() {
                     TempVerts[j].y *= heightScale;
                 }
             }
-            if (InMultiplayerMode())
+            if (g_bInMultiplayerMode)
                 hitMeterSprite->field20 = hitMeterSprite->field1c = 0;
             hitMeterSprite->DrawPoly(TempVerts, 3, (CSprite::EPolyPrimType)3);
         }
     }
 }
-#endif
