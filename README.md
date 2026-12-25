@@ -12,7 +12,7 @@
 Both discs share [the same executable](docs/initial-audit.md#disc-comparison),
 `MOH3RDVD.ELF`. We’ve reconstructed its code in C, C++ and PowerPC assembly.
 
-[Local setup](#local-setup) · [Live progress](https://decomp.dev/lifewillbeokay/moh-rising-sun) · [Documentation](docs/README.md) · [Contributing](#contributing)
+[Local setup](#local-setup) · [OpenDecomp](https://opendecomp.com/lifewillbeokay/moh-rising-sun) · [Documentation](docs/README.md) · [Contributing](#contributing)
 
 ## Local setup
 
@@ -43,7 +43,7 @@ optional tests and verification.
 **All 9,849 identified functions match and link.** We also verified the
 instructions outside those functions, including the [skin matrix](docs/Progress.md#skin-matrix-assembly)
 and [SN runtime](docs/Progress.md#sn-runtime-assembly) routines. The
-[live report](https://decomp.dev/lifewillbeokay/moh-rising-sun) tracks
+[OpenDecomp report](https://opendecomp.com/lifewillbeokay/moh-rising-sun) tracks
 reconstructed game code and restored libraries separately.
 
 | Measure | What it counts |
@@ -57,7 +57,9 @@ reconstructed game code and restored libraries separately.
 We [verify the rebuilt image locally](docs/Progress.md#verification-boundary)
 byte for byte against a reference derived from the original ELF. GitHub
 Actions checks the [snapshot](progress/GR8E69.snapshot.json) and publishes
-the report. Gameplay and disc swapping remain untested.
+the same report to [decomp.dev](https://decomp.dev/lifewillbeokay/moh-rising-sun)
+and [decmp.dev](https://decmp.dev/lifewillbeokay/moh-rising-sun) on `main`.
+Gameplay and disc swapping remain untested.
 
 ## Frequently asked questions
 
