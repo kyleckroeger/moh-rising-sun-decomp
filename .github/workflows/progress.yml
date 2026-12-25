@@ -46,9 +46,12 @@ jobs:
           name: GR8E69_report
           path: build/progress
       - name: Publish verified report to decmp.dev
-        uses: decmp/upload-action@ef3c6d68fd96100709612900f6ec6d26c602feb2 # v1.1.0
-        with:
-          report: build/progress/report.json
-          version: GR8E69
-          name: "Medal of Honor: Rising Sun"
-          platform: gc
+        env:
+          DECMP_REPORT: build/progress/report.json
+          DECMP_VERSION: GR8E69
+          DECMP_NAME: "Medal of Honor: Rising Sun"
+          DECMP_PLATFORM: gc
+        run: |
+          curl --fail --silent --show-error --retry 3 https://api.decmp.dev/action/v1.1.0.mjs -o "$RUNNER_TEMP/decmp.mjs"
+          echo "10fb0039a067b4ffe67510959356a691efa6efbb0aae16450c04f8c64da0a5f8  $RUNNER_TEMP/decmp.mjs" | sha256sum --check
+          node "$RUNNER_TEMP/decmp.mjs"
