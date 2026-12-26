@@ -59,7 +59,7 @@ class GbaLink(unittest.TestCase):
             return result, r.trace, memory(r, PARAM + 40, 32), r.rd(PARAM + 92)
 
         for version in (12, 0x424F524B, 123):
-            result, calls, data, pending = self.pair("gba_initial", run)
+            result, calls, data, pending = self.pair("GBA_game", run)
             self.assertEqual(result, int(version == 123))
             self.assertEqual(pending, int(version != 12))
             self.assertEqual(calls, [] if result else [(12,), (0x60000000,)])
@@ -84,7 +84,7 @@ class GbaLink(unittest.TestCase):
                     memory(r, addr("InputValid") + 3, 1), r.rd(addr("InputData") + 12))
 
         base = addr("Param")
-        self.assertEqual(self.pair("gba_poll", run), (
+        self.assertEqual(self.pair("GBA_game", run), (
             [("OSSendMessage", base, 10, 1), ("OSSendMessage", base + 628, 7, 1),
              ("PADReset", 0x20000000), ("GBAGetStatus", 1)], BLOCK, 0, b"\x01", 0xD01))
 
@@ -113,7 +113,7 @@ class GbaLink(unittest.TestCase):
             return r.trace, r.rd(PARAM + 72), memory(r, PARAM + 624, 1)
 
         for reply in (123, 321):
-            self.assertEqual(self.pair("gba_open", run),
+            self.assertEqual(self.pair("GBA_game", run),
                              ([("write", 123)], 123 if reply == 123 else 9, bytes([reply == 123])))
 
     def test_worker(self):
@@ -157,7 +157,7 @@ class GbaLink(unittest.TestCase):
             return r.trace, r.rd(PARAM + 84), memory(r, PARAM + 619, 1), memory(r, PARAM + 622, 1)
 
         for command, expired in [(6, False), (10, True), (10, False)]:
-            calls, device, state, sent = self.pair("gba_worker", run)
+            calls, device, state, sent = self.pair("GBA_game", run)
             self.assertEqual(device, 0x40000 if command == 6 else 0)
             self.assertEqual(state, bytes([expired]))
             self.assertEqual(sent, bytes([command == 10 and not expired]))
@@ -202,7 +202,7 @@ class GbaLink(unittest.TestCase):
                         expected = [("device", 2), ("sleep", 0, 15 * ticks)]
                         if not late:
                             expected.append(("device", 2))
-                        self.assertEqual(self.pair("gba_worker", run),
+                        self.assertEqual(self.pair("GBA_game", run),
                                          (expected, bytes([timeout_state if late else 0])))
 
     def test_packet(self):

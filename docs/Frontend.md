@@ -399,7 +399,7 @@ field meanings below describe the observed accesses.
   queue. The open path accepts the version word or `0x424f524b`, reads a
   32-byte context and checks the session. The polling loop copies 512
   bytes into a linked channel and queues command 10. The 1,600-byte
-  [worker](../src/game/gba_worker.cpp) probes the device, retries opens
+  [worker](../src/game/GBA.cpp) probes the device, retries opens
   and sends 128 words after the command and acknowledgement. It converts
   milliseconds to ticks using the bus clock divided by four and then
   by 1,000. Binding the clock to the SDK address `0x800000f8` with

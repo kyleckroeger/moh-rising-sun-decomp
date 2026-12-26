@@ -1,0 +1,164 @@
+{
+  "id": "GBA_game",
+  "source": "src/game/GBA.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800573cc",
+      "size": 4136
+    },
+    {
+      "name": ".data",
+      "address": "0x802c18a8",
+      "size": 4
+    },
+    {
+      "name": ".bss",
+      "address": "0x802ee710",
+      "size": 22744,
+      "type": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "GbaThreadInitGbaContext__FP14GbaThreadParami",
+      "address": "0x800573cc",
+      "size": 128,
+      "binding": 1
+    },
+    {
+      "name": "GbaThreadAlarmHandler__FP7OSAlarmP9OSContext",
+      "address": "0x8005744c",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "GbaThreadSleep__Fx",
+      "address": "0x80057470",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "GbaThreadReadInitialCode__FP14GbaThreadParam",
+      "address": "0x800574dc",
+      "size": 136,
+      "binding": 1
+    },
+    {
+      "name": "GbaThreadWriteInitialCode__FP14GbaThreadParam",
+      "address": "0x80057564",
+      "size": 164,
+      "binding": 1
+    },
+    {
+      "name": "GbaThreadReadContext__FP14GbaThreadParam",
+      "address": "0x80057608",
+      "size": 284,
+      "binding": 1
+    },
+    {
+      "name": "GbaThreadMain__FPv",
+      "address": "0x80057724",
+      "size": 1600,
+      "binding": 1
+    },
+    {
+      "name": "GbaThreadInit__FlP14GbaThreadParamP8OSThreadPUcUllPFP14GbaThreadParamPv_vT3l",
+      "address": "0x80057d64",
+      "size": 164,
+      "binding": 1
+    },
+    {
+      "name": "OpenCallback__FP14GbaThreadParamPv",
+      "address": "0x80057e08",
+      "size": 776,
+      "binding": 1
+    },
+    {
+      "name": "GBAComms_Init__Fv",
+      "address": "0x80058110",
+      "size": 168,
+      "binding": 1
+    },
+    {
+      "name": "GBAComms_IncPacketCounter__Fv",
+      "address": "0x800581b8",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "GBAComms_ResetPacketCounter__Fv",
+      "address": "0x800581cc",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "GBAComms_GetPacketCounter__Fv",
+      "address": "0x800581f8",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "GBAComms_GetCommsBuffer__Fv",
+      "address": "0x80058204",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "GBAComms_Loop__FP9PADStatus",
+      "address": "0x80058210",
+      "size": 484,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "memset": "0x80266778",
+    "OSResumeThread": "0x8025a820",
+    "OSCreateAlarm": "0x80253aac",
+    "OSGetCurrentThread": "0x80259d90",
+    "OSDisableInterrupts": "0x80257798",
+    "OSSetAlarm": "0x80253d0c",
+    "OSSuspendThread": "0x8025aaa8",
+    "OSRestoreInterrupts": "0x802577c0",
+    "GBAGetStatus": "0x8023fa04",
+    "GBARead": "0x80240b70",
+    "GBAWrite": "0x80240cc8",
+    "OSReceiveMessage": "0x80258144",
+    "OSGetTime": "0x8025af7c",
+    "GBAReset": "0x8023faf8",
+    "SIProbe": "0x8025eca8",
+    "GBAJoyBoot": "0x80240a5c",
+    "OSInitMessageQueue": "0x8025801c",
+    "OSCreateThread": "0x8025a398",
+    "OSSendMessage": "0x8025807c",
+    "memcmp": "0x80266558",
+    "OSGetTick": "0x8025af94",
+    "GBAInit": "0x8023f8fc",
+    "PADReset": "0x8025c300"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "GBA.cpp",
+  "original_file_index": 365
+}
