@@ -50,7 +50,7 @@ class EAAudioService(unittest.TestCase):
                 self.assertEqual(r.rd(addr("sndbas") + 4), priority)
 
     def test_resolve_patches(self):
-        for r in self.runs("sound_sbasync_finish"):
+        for r in self.runs("sound_sbasync"):
             header, slots, samples = BUFFER + 256, BUFFER + 512, BUFFER + 1024
             r.wr(addr("sndbas"), BUFFER)
             r.wr(addr("sndgs") + 500, slots)

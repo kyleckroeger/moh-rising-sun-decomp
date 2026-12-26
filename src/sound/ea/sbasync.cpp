@@ -1,99 +1,85 @@
-// Asynchronous sound-bank loading (sbasync.c). SNDBANKI_asynccompletereads and
-// SNDBANKI_asyncissuereads run a ring of four file reads,
-// SNDBANKI_asyncxferhdr copies completed reads into the bank header, and
-// SNDBANKI_asynccompletedownload and SNDBANKI_asyncissuedownloads move the rest
-// to sound memory. SNDBANKI_asyncservice waits for the file to open and the
-// first read, allocates the header and data and hands over to
-// SNDBANKI_asyncserver, which closes the file when everything is down and
-// resolves the bank. SNDBANK_asyncloadi lays a load out in the caller's memory
-// and claims a bank slot. The function names and sndbas come from the symbols;
-// the load, read, slot and sndgs views are inferred from offsets. The loops are
-// written with an explicit guard and a bottom test, which is the shape in the
+// Asynchronous sound-bank loading (sbasync.c). SNDBANKI_asynccompletereads and SNDBANKI_asyncissuereads run a ring of
+// four file reads, SNDBANKI_asyncxferhdr copies completed reads into the bank header, and
+// SNDBANKI_asynccompletedownload and SNDBANKI_asyncissuedownloads move the rest to sound memory. SNDBANKI_asyncservice
+// waits for the file to open and the first read, allocates the header and data and hands over to SNDBANKI_asyncserver,
+// which closes the file when everything is down and resolves the bank. SNDBANK_asyncloadi lays a load out in the
+// caller's memory and claims a bank slot. The function names and sndbas come from the symbols; the load and read views
+// are inferred from offsets. The loops are written with an explicit guard and a bottom test, which is the shape in the
 // original instructions.
+// AI-assisted GR8E69 reconstruction. See docs/research/ea-audio-service.md.
+#include "SNDBank.h"
+#include "SNDGlobals.h"
+#include "SoundBankAsync.h"
+
+struct TAGGEDPATCH;
+struct HANDLE_def;
+
+SndBankAsyncView sndbas = {0, 100, 0};
+
+int SNDBANKI_asyncresolvepatch(int, TAGGEDPATCH*, char*, int*);
+void SNDBANKI_asynccompletereads();
+void SNDBANKI_asynccompletedownload();
+void SNDBANKI_asyncservice();
+void iSNDserverremoveclient(void (*)());
+
+extern "C" {
+int FILESYS_close(HANDLE_def*, int, void*);
+int FILESYS_opstatus(int);
+int FILESYS_completeop(int);
+}
+
+void SNDBANKI_abortload() {
+    SNDBANKI_asynccompletereads();
+    SNDBANKI_asynccompletedownload();
+    if (sndbas.load->completed < sndbas.load->issued ||
+        sndbas.load->downloadBase < sndbas.load->downloaded)
+        return;
+    if (sndbas.load->opened) {
+        if (!sndbas.load->closeOp)
+            sndbas.load->closeOp = FILESYS_close((HANDLE_def*)sndbas.load->file, sndbas.priority, 0);
+        if (sndbas.load->closeOp) {
+            if (FILESYS_opstatus(sndbas.load->closeOp) != 1)
+                return;
+            FILESYS_completeop(sndbas.load->closeOp);
+        }
+    }
+    if (sndbas.load->state)
+        iSNDserverremoveclient(SNDBANKI_asyncservice);
+    sndgs.banks[sndbas.load->bank].header = 0;
+    sndgs.banks[sndbas.load->bank].loading = 0;
+    sndbas.load = 0;
+}
+
+void SNDBANKI_asyncresolve() {
+    SNDBANKSLOT* slot = &sndgs.banks[sndbas.load->bank];
+    BANKVER5* header = sndbas.load->header;
+    int resolved = 0;
+    int i = 0;
+    slot->header = header;
+    slot->samples = sndbas.load->dest;
+    if (header->samplesize) {
+        resolved = 0;
+        for (; i < header->patchcount; ++i) {
+            if (header->patches[i]) {
+                char* patch = (char*)&header->patches[i] + header->patches[i];
+                SNDBANKI_asyncresolvepatch(512, (TAGGEDPATCH*)patch, slot->samples, &resolved);
+            }
+        }
+    }
+    slot->loading = 0;
+}
+
 extern "C" {
 void SNDI_memcpy(void*, const void*, int);
-int FILESYS_completeop(int);
-int FILESYS_opstatus(int);
 int FILESYS_read(int, int, void*, int, int, void*);
 }
 
-struct SndBankReadView {
-    int op;
-    int download;
-    char* buffer;
-    signed char state;
-    unsigned char unknown0d[3];
-};
-
-struct SndBankHeaderView {
-    unsigned char unknown00[8];
-    int headersize;
-    int datasize;
-};
-
-struct SndBankLoadView {
-    int state;
-    int aborted;
-    int opened;
-    int background;
-    int openOp;
-    int closeOp;
-    SndBankHeaderView* header;
-    void* (*alloc)(int);
-    int fileOffset;
-    int file;
-    int partial;
-    int size;
-    int headerRemaining;
-    char* dest;
-    int destOffset;
-    int remaining;
-    unsigned short chunkSize;
-    unsigned short bank;
-    unsigned short issued;
-    unsigned short completed;
-    unsigned short downloaded;
-    unsigned short downloadBase;
-    SndBankReadView reads[4];
-};
-
-struct SndBankAsyncView {
-    SndBankLoadView* load;
-    int priority;
-    int error;
-};
-
-extern SndBankAsyncView sndbas;
-
-struct HANDLE_def;
-
-/* inferred: the sound globals' bank count and slots */
-struct SndBankSlotView {
-    int header;
-    char* dest;
-    unsigned char loading;
-    unsigned char unknown09[3];
-};
-
-struct SndGlobalsView {
-    unsigned char unknown000[40];
-    unsigned short bankcount;
-    unsigned char unknown02a[458];
-    SndBankSlotView* banks;
-};
-
-extern SndGlobalsView sndgs;
-
-void SNDBANKI_abortload();
-void SNDBANKI_asyncresolve();
-void SNDBANKI_asyncservice();
 void SNDBANKI_asyncserver();
 int SNDPLATFORM_downloadcomplete(int);
 int SNDPLATFORM_download(int, void*, void*, int);
 void* SNDPLATFORM_memalloc(int, int);
-void iSNDserverremoveclient(void (*)());
+
 extern "C" {
-int FILESYS_close(HANDLE_def*, int, void*);
 void SNDSYS_remove100hzclient(void (*)());
 void SNDSYS_add100hzclient(void (*)());
 }
@@ -302,12 +288,12 @@ void SNDBANKI_asyncservice(void) {
         FILESYS_completeop(load->reads[0].op);
         read->state = 2;
         sndbas.load->completed++;
-        sndbas.load->header = (SndBankHeaderView*)read->buffer;
+        sndbas.load->header = (BANKVER5*)read->buffer;
         sndbas.load->headerRemaining = sndbas.load->header->headersize;
         sndbas.load->size = sndbas.load->header->headersize;
-        sndbas.load->remaining = sndbas.load->header->datasize;
-        sndbas.load->size += sndbas.load->header->datasize;
-        sndbas.load->header = (SndBankHeaderView*)sndbas.load->alloc(sndbas.load->headerRemaining);
+        sndbas.load->remaining = sndbas.load->header->samplesize;
+        sndbas.load->size += sndbas.load->header->samplesize;
+        sndbas.load->header = (BANKVER5*)sndbas.load->alloc(sndbas.load->headerRemaining);
         {
             SndBankLoadView* current = sndbas.load;
             int remaining;
@@ -371,13 +357,13 @@ int SNDBANK_asyncloadi(char* name, int offset, void* memory, int size, void* (*a
         read->state = 0;
         read->buffer = (char*)(((sndbas.load->chunkSize + 64) * i + (unsigned int)memory + 268) & ~63);
     }
-    for (i = 0; i < sndgs.bankcount; i++) {
-        SndBankSlotView* slot = &sndgs.banks[i];
+    for (i = 0; i < sndgs.opts.bankCount; i++) {
+        SNDBANKSLOT* slot = &sndgs.banks[i];
 
         if (slot->header)
             continue;
         slot->loading = 1;
-        slot->header = 1;
+        slot->header = (BANKVER5*)1;
         sndbas.load->bank = i;
         break;
     }

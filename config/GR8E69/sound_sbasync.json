@@ -19,11 +19,28 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x80219a00",
-      "size": 2596
+      "address": "0x80219824",
+      "size": 3072
+    },
+    {
+      "name": ".data",
+      "address": "0x802d5484",
+      "size": 12
     }
   ],
   "functions": [
+    {
+      "name": "SNDBANKI_abortload__Fv",
+      "address": "0x80219824",
+      "size": 280,
+      "binding": 1
+    },
+    {
+      "name": "SNDBANKI_asyncresolve__Fv",
+      "address": "0x8021993c",
+      "size": 196,
+      "binding": 1
+    },
     {
       "name": "SNDBANKI_asynccompletereads__Fv",
       "address": "0x80219a00",
@@ -93,25 +110,24 @@
   ],
   "externals": {
     "FILESYS_close": "0x8020795c",
-    "FILESYS_completeop": "0x802076f4",
-    "FILESYS_open": "0x802078cc",
     "FILESYS_opstatus": "0x802072e4",
+    "FILESYS_completeop": "0x802076f4",
+    "iSNDserverremoveclient__FPFv_v": "0x8022173c",
+    "sndgs": "0x804108fc",
+    "SNDBANKI_asyncresolvepatch__FiP11TAGGEDPATCHPcPi": "0x8021f5bc",
     "FILESYS_read": "0x802079e8",
-    "SNDBANKI_abortload__Fv": "0x80219824",
-    "SNDBANKI_asyncresolve__Fv": "0x8021993c",
     "SNDI_memcpy": "0x8021ab84",
-    "SNDPLATFORM_download__FiPvT1i": "0x8021e1c8",
     "SNDPLATFORM_downloadcomplete__Fi": "0x8021e21c",
+    "SNDPLATFORM_download__FiPvT1i": "0x8021e1c8",
+    "SNDSYS_remove100hzclient": "0x8021a96c",
     "SNDPLATFORM_memalloc__Fii": "0x8021e138",
     "SNDSYS_add100hzclient": "0x8021a934",
-    "SNDSYS_remove100hzclient": "0x8021a96c",
-    "iSNDserveraddclient__FPFv_v": "0x80221710",
-    "iSNDserverremoveclient__FPFv_v": "0x8022173c",
-    "sndbas": "0x802d5484",
-    "sndgs": "0x804108fc"
+    "FILESYS_open": "0x802078cc",
+    "iSNDserveraddclient__FPFv_v": "0x80221710"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "sbasync.c",
-  "original_file_index": 3035
+  "original_file_index": 3035,
+  "compiler_family": "ProDG"
 }
