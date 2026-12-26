@@ -3,8 +3,8 @@
 // particlesystem.cpp.
 #pragma implementation "ParticleSystem.h"
 #include "profile.h"
-#include <math.h>
 #include <map>
+#include <math.h>
 #include "EAGLGCBuffer.h"
 #include "EAGLDrawObject.h"
 #include "MorphNames.h"
