@@ -40,7 +40,6 @@ storage g_bIsRubberGrenadeCheatEnabled
 storage g_pDirectHitNode
 storage g_pMCInstance
 storage comment2.3246, 1
-storage _Q24EAGL12TARExtension.sVerbosityControl, 12
 storage gpDisplayList
 storage gDisplayListSize
 storage gPrintHandler

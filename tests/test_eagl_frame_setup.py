@@ -415,7 +415,7 @@ class FrameSetup(unittest.TestCase):
             return r.trace
 
         for missing, fmt in ((False, b"1"), (True, b"A")):
-            trace = self.check("eagl_tar_constructor", construct, missing, fmt)
+            trace = self.check("eagl_tar", construct, missing, fmt)
             self.assertEqual(("missing", "abcd") in trace, missing)
             self.assertIn(("U", 0x10030004, 0), trace)
             self.assertIn(("V", 0x10030004, 1), trace)

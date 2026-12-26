@@ -61,7 +61,6 @@
     ".data._vt.23CSaveGameLanguageScreen": ["0x802ebf50", 80]
   },
   "eagl": {
-    ".data._Q24EAGL12TARExtension.gTexGens": ["0x802d23b0", 136],
     ".data._Q28EAGLAnim17MemoryPoolManager.gFreeList": ["0x802d2ea4", 104],
     ".data._Q28EAGLAnim17MemoryPoolManager.gSizeFreeList": ["0x802d2f0c", 1024]
   },
@@ -115,7 +114,6 @@
     ".data.g_pDirectHitNode": ["0x802c4d88", 4],
     ".data.g_pMCInstance": ["0x802c7d94", 4],
     ".data.comment2.3246": ["0x802c7d98", 1],
-    ".data._Q24EAGL12TARExtension.sVerbosityControl": ["0x802d2438", 12],
     ".data.gpDisplayList": ["0x802d2df8", 4],
     ".data.gDisplayListSize": ["0x802d2dfc", 4],
     ".data.gPrintHandler": ["0x802d2e10", 4],

@@ -1,30 +1,200 @@
 {
   "id": "eagl_tar",
-  "source": "src/eagl/eagl_tar.cpp",
+  "source": "src/eagl/tar.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-DGAME_WHOLE_FILE",
+    "-finline-functions"
   ],
   "include_dirs": [
     "include/game",
     "include/dolphin-sn",
     "include/newlib-compiler",
     "include/newlib",
-    "include/dolphin-sdk"
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
-      "address": "0x801e0ecc",
-      "size": 228
+      "address": "0x801df394",
+      "size": 7344
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bd488",
+      "size": 776
+    },
+    {
+      "name": ".data",
+      "address": "0x802ce340",
+      "size": 8
+    },
+    {
+      "name": ".data.behind_failed_shape",
+      "address": "0x802d23b0",
+      "size": 148,
+      "target_name": ".data"
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295b8c",
+      "size": 4
     }
   ],
   "functions": [
+    {
+      "name": "RuntimeAllocTARConstructor__12EAGLInternalPCcPQ24EAGL13DynamicLoaderRiRbT1",
+      "address": "0x801df394",
+      "size": 3648,
+      "binding": 1
+    },
+    {
+      "name": "TARConstructor__12EAGLInternalPvPQ24EAGL13DynamicLoaderPCc",
+      "address": "0x801e01d4",
+      "size": 564,
+      "binding": 1
+    },
+    {
+      "name": "InitFromShape__Q24EAGL12TARExtensionPC5SHAPE",
+      "address": "0x801e0408",
+      "size": 604,
+      "binding": 1
+    },
+    {
+      "name": "SetTextureLODStates__Q24EAGL12TARExtension",
+      "address": "0x801e0664",
+      "size": 548,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x801e0888",
+      "size": 132,
+      "binding": 0
+    },
+    {
+      "name": "RuntimeAllocTARDestructor__12EAGLInternalPvi",
+      "address": "0x801e090c",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "TARDestructor__12EAGLInternalPv",
+      "address": "0x801e0974",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "__Q24EAGL3TAR",
+      "address": "0x801e0998",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "__Q24EAGL3TARPC5SHAPE",
+      "address": "0x801e09cc",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "__Q24EAGL3TARRCQ24EAGL3TAR",
+      "address": "0x801e0a44",
+      "size": 156,
+      "binding": 1
+    },
+    {
+      "name": "_._Q24EAGL3TAR",
+      "address": "0x801e0ae0",
+      "size": 88,
+      "binding": 1
+    },
+    {
+      "name": "Use__Q24EAGL3TAR",
+      "address": "0x801e0b38",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "GetShape__CQ24EAGL3TAR",
+      "address": "0x801e0b64",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "SetClampMode__Q24EAGL3TARQ24EAGL9ClampMode",
+      "address": "0x801e0b6c",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "SetClampModeU__Q24EAGL12TARExtensionQ24EAGL11GCClampMode",
+      "address": "0x801e0bdc",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "SetClampModeV__Q24EAGL12TARExtensionQ24EAGL11GCClampMode",
+      "address": "0x801e0c30",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "Use__Q24EAGL12TARExtension11_GXTexMapIDUi",
+      "address": "0x801e0c84",
+      "size": 236,
+      "binding": 1
+    },
+    {
+      "name": "SetLODBiasClamp__Q24EAGL12TARExtensionb",
+      "address": "0x801e0d70",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "SetFilterMode__Q24EAGL3TARQ24EAGL10FilterMode",
+      "address": "0x801e0d78",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "SetMIPMAPLODBias__Q24EAGL3TARf",
+      "address": "0x801e0d94",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "SetMIPMAPMode__Q24EAGL3TARQ24EAGL10MIPMAPMode",
+      "address": "0x801e0dcc",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "SwapClut__Q24EAGL3TARPC5SHAPE",
+      "address": "0x801e0dd8",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "SwapShape__Q24EAGL3TARPC5SHAPE",
+      "address": "0x801e0dfc",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "SetClut__Q24EAGL12TARExtensionPC5SHAPE",
+      "address": "0x801e0e30",
+      "size": 156,
+      "binding": 1
+    },
     {
       "name": "SetNumTexGens__Q24EAGL12TARExtensioni",
       "address": "0x801e0ecc",
@@ -42,14 +212,71 @@
       "address": "0x801e0f60",
       "size": 80,
       "binding": 1
+    },
+    {
+      "name": "__Q24EAGL12TARExtension",
+      "address": "0x801e0fb0",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "_._Q24EAGL12TARExtension",
+      "address": "0x801e0ff0",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "_GLOBAL_.I._Q24EAGL12TARExtension.gNumTexGens",
+      "address": "0x801e1018",
+      "size": 44,
+      "binding": 0
     }
   ],
   "externals": {
-    "_Q24EAGL12TARExtension.gNumTexGens": "0x802ce340",
+    "strlen": "0x80266b70",
+    "_12EAGLInternal.EAGLMalloc": "0x802d2e08",
+    "_12EAGLInternal.EAGLFree": "0x802d2e0c",
+    "strcpy": "0x80266a7c",
+    "strcmp": "0x802669b4",
+    "atoi": "0x80264f14",
+    "_Q24EAGL13DynamicLoader.gSymbolPool": "0x803ff390",
+    "Search__Q24EAGL10SymbolPoolPCcRb": "0x801eb418",
+    "_Q24EAGL13DynamicLoader.ShapeType": "0x802be27c",
+    "GetAddr__CQ24EAGL13DynamicLoaderPCcT1RPv": "0x801ea670",
+    "_12EAGLInternal.failed_shape": "0x802ce360",
+    "SHAPE_clut": "0x80206a74",
+    "strncmp": "0x80266cf4",
+    "PrintMessage__4EAGLiPCce": "0x801e8890",
+    "atof": "0x80264ef0",
+    "sprintf": "0x80263a3c",
+    "GXInitTexObjCI": "0x80246a80",
+    "GXInitTexObj": "0x80246834",
+    "Get__Q24EAGL6Device": "0x801db480",
+    "GetCurrentRenderContext__CQ24EAGL6Device": "0x801db43c",
+    "GetMipMapModeOverride__Q24EAGL26RenderContextExtensionBaseRQ24EAGL18MipMapModeOverride": "0x801dd158",
+    "GetFilterModeOverride__Q24EAGL26RenderContextExtensionBaseRQ24EAGL18FilterModeOverride": "0x801dd130",
+    "GetMipmapLODBiasOverride__Q24EAGL26RenderContextExtensionBaseRf": "0x801dd11c",
+    "GetMaxAnisotropyOverride__Q24EAGL26RenderContextExtensionBaseRQ24EAGL18AnisotropyOverride": "0x801dd16c",
+    "GXInitTexObjLOD": "0x80246ac8",
+    "GXInitTexObjWrapMode": "0x80246c2c",
+    "GXLoadTlut": "0x80246e98",
+    "GXInitTexObjTlut": "0x80246c48",
+    "GXLoadTexObj": "0x80246e0c",
+    "GXInitTlutObj": "0x80246e60",
     "GXSetNumTexGens": "0x80244744",
-    "_Q24EAGL12TARExtension.gTexGens": "0x802d23b0",
-    "GXSetTexCoordGen2": "0x802444c4"
+    "GXSetTexCoordGen2": "0x802444c4",
+    "__builtin_delete": "0x801a8990"
   },
   "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "original_file": "tar.cpp",
+  "original_file_index": 2632,
+  "weak_copies": [
+    "MAXINT__Q212EAGLInternal14PropertyParserii",
+    "SkipDelims__Q212EAGLInternal14PropertyParserPc",
+    "FindTokenEnd__Q212EAGLInternal14PropertyParserPcRPc"
+  ],
+  "local_externals": [
+    "_12EAGLInternal.failed_shape"
+  ]
 }

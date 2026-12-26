@@ -1,6 +1,7 @@
 #ifndef GAME_EAGL_TAR_H
 #define GAME_EAGL_TAR_H
 #include "EAGLMemory.h"
+#include "VerbosityControl.h"
 #ifndef GAME_WHOLE_FILE // Whole files read <new> where the original did; its string's place in their pools depends on it.
 #include "PlacementNew.h"
 #endif
@@ -36,6 +37,17 @@ struct TexGenState {
     unsigned int matrix[8];
     unsigned char normalize[8];
     unsigned int postMatrix[8];
+#ifdef GAME_WHOLE_FILE
+    TexGenState() {
+        for (int i = 0; i < 8; ++i) {
+            type[i] = GX_TG_MTX2x4;
+            source[i] = (GXTexGenSrc)(i + GX_TG_TEX0);
+            matrix[i] = GX_IDENTITY;
+            normalize[i] = 0;
+            postMatrix[i] = GX_PTIDENTITY;
+        }
+    }
+#endif
 };
 // Instance storage: 84-byte copy constructor extent; owning TAR is 88 bytes.
 class TARExtension {
@@ -53,7 +65,9 @@ class TARExtension {
     unsigned char unknown_4d[3];
     bool usesPalette;
     static int gNumTexGens;
+    static int gUnknown; // 4, and never used.
     static TexGenState gTexGens;
+    static VerbosityControl sVerbosityControl;
     static void SetNumTexGens(int);
     static void SetTexCoordGen(GXTexCoordID, GXTexGenType, GXTexGenSrc, unsigned int, unsigned char,
                                unsigned int);

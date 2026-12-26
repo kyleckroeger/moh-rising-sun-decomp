@@ -47,7 +47,7 @@ class RuntimeInitialization(unittest.TestCase):
 
     def test_tar_extension_defaults(self):
         obj = 0x10020000
-        for r in self.machines("eagl_tar_extension_ctor"):
+        for r in self.machines("eagl_tar"):
             r.u.mem_write(obj, b"\xaa" * 84)
             r.call("__Q24EAGL12TARExtension", obj)
             first = struct.unpack(">8I", r.u.mem_read(obj, 32))
