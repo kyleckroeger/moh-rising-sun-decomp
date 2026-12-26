@@ -52,7 +52,7 @@ and verified linked bytes follow the separate [progress rules](../Progress.md).
   next baseline. The [destructor](../../src/game/screen_dtor.cpp) restores
   the previous screen when releasing the active screen. Otherwise it
   clears a matching previous pointer.
-- The [device manager constructor](../../src/game/device_init.cpp) initializes
+- The [device manager constructor](../../src/game/devicemgr.cpp) initializes
   four 2,284-byte records, clearing the final four fields and setting each
   port to −1. The two four-entry state arrays and the last good port are
   file-local to `devicemgr.cpp`. The field types follow the loads and stores.

@@ -116,7 +116,7 @@ class FrontlineHelpers(unittest.TestCase):
                 pattern * 4 + bytes(32) + b"\xff" + pattern * 3,
             )
 
-        self.check("device_init", [(0xA5,), (0x5A,)], execute)
+        self.check("devicemgr", [(0xA5,), (0x5A,)], execute)
 
     def test_weapon_factory_init(self):
         def execute(r, npc_result, player_result):

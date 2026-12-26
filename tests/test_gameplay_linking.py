@@ -77,7 +77,7 @@ class GameplayLinking(unittest.TestCase):
             r.call(name + "__FP11GCPADStatusRfT1f", BOT, SELF, SELF + 4)
             self.assertEqual(r.rf(SELF, 2), (-limit, 27) if name == "ClampStickSquare" else (limit, -12))
 
-        self.check("device_clamp", [("ClampStickSquare", 44), ("ClampSubstickSquare", 34)], run)
+        self.check("devicemgr", [("ClampStickSquare", 44), ("ClampSubstickSquare", 34)], run)
 
     def test_device_reset(self):
         def run(r):
@@ -93,7 +93,7 @@ class GameplayLinking(unittest.TestCase):
             self.assertEqual(r.call("Reset__9CGcDevice", BOT), 1)
             self.assertEqual(r.u.mem_read(BOT, len(expected)), expected)
 
-        self.check("device_reset", [()], run)
+        self.check("devicemgr", [()], run)
 
     def test_actuator(self):
         def run(r, effect, channel, expected):
@@ -103,4 +103,4 @@ class GameplayLinking(unittest.TestCase):
             data = bytes(64) if expected is None else struct.pack(">I5fII", expected[0], 2, expected[1], 2, 0, 0, 1, 0) + bytes(32)
             self.assertEqual(r.u.mem_read(BOT + 32, 64), data)
 
-        self.check("device_set_actuator", [(3, 1, (10, 177)), (13, 0, (13, 127)), (13, 1, None), (99, 0, None)], run)
+        self.check("devicemgr", [(3, 1, (10, 177)), (13, 0, (13, 127)), (13, 1, None), (99, 0, None)], run)

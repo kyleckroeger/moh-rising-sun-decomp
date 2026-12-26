@@ -64,7 +64,7 @@ class DeviceInput(unittest.TestCase):
             self.assertEqual(memory(r, OBJ + 25, 1), bytes([191]))
             return r.trace, memory(r, OBJ, 30)
 
-        self.check('device_update', execute)
+        self.check('devicemgr', execute)
 
     def test_motor_duty_cycle_pause_and_timeout(self):
         def execute(r):
@@ -107,7 +107,7 @@ class DeviceInput(unittest.TestCase):
                 self.assertAlmostEqual(r.rf(OBJ + 48)[0], expected * 0.1 / 255, places=6)
             return r.trace, memory(r, OBJ + 32, 32), memory(r, OBJ + 0x8dc, 16)
 
-        self.check('device_actuators', execute)
+        self.check('devicemgr', execute)
 
     def test_controller_check_and_remaining_ports(self):
         def execute(r):

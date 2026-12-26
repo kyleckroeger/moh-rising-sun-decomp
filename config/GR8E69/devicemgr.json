@@ -1,0 +1,196 @@
+{
+  "id": "devicemgr",
+  "source": "src/game/devicemgr.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800d5814",
+      "size": 4188
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a1be8",
+      "size": 160
+    },
+    {
+      "name": ".data",
+      "address": "0x802c26a8",
+      "size": 8
+    },
+    {
+      "name": ".bss",
+      "address": "0x803077a0",
+      "size": 36,
+      "type": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "Reset__9CGcDevice",
+      "address": "0x800d5814",
+      "size": 196,
+      "binding": 1
+    },
+    {
+      "name": "ClampStickSquare__FP11GCPADStatusRfT1f",
+      "address": "0x800d58d8",
+      "size": 176,
+      "binding": 1
+    },
+    {
+      "name": "ClampSubstickSquare__FP11GCPADStatusRfT1f",
+      "address": "0x800d5988",
+      "size": 176,
+      "binding": 1
+    },
+    {
+      "name": "Update__9CGcDevice",
+      "address": "0x800d5a38",
+      "size": 656,
+      "binding": 1
+    },
+    {
+      "name": "GetInputState__C9CGcDevice",
+      "address": "0x800d5cc8",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "GetEventTable__9CGcDevice",
+      "address": "0x800d5d1c",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "GetEventTable__C9CGcDevice",
+      "address": "0x800d5d38",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "SetActuatorFX__9CGcDeviceUcUcff",
+      "address": "0x800d5d54",
+      "size": 416,
+      "binding": 1
+    },
+    {
+      "name": "UpdateActuators__9CGcDevicef",
+      "address": "0x800d5ef4",
+      "size": 1092,
+      "binding": 1
+    },
+    {
+      "name": "__14CDeviceManager",
+      "address": "0x800d6338",
+      "size": 144,
+      "binding": 1
+    },
+    {
+      "name": "Update__14CDeviceManager",
+      "address": "0x800d63c8",
+      "size": 620,
+      "binding": 1
+    },
+    {
+      "name": "SetPort__14CDeviceManagerUcSc",
+      "address": "0x800d6634",
+      "size": 132,
+      "binding": 1
+    },
+    {
+      "name": "GetNumDevices__C14CDeviceManager",
+      "address": "0x800d66b8",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "GetNumPorts__C14CDeviceManager",
+      "address": "0x800d66c0",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "GetDeviceState__C14CDeviceManagerUc",
+      "address": "0x800d66cc",
+      "size": 88,
+      "binding": 1
+    },
+    {
+      "name": "UpdateActuators__14CDeviceManagerf",
+      "address": "0x800d6724",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "SetActuatorState__14CDeviceManagerUcUcUcff",
+      "address": "0x800d678c",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "GetEventTable__14CDeviceManagerUc",
+      "address": "0x800d67c0",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "GetEventTable__C14CDeviceManagerUc",
+      "address": "0x800d67e8",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "IsActive__C14CDeviceManagerSc",
+      "address": "0x800d6810",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "GetPortNum__C14CDeviceManagerUc",
+      "address": "0x800d6840",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "GetCurrentState__14CDeviceManagerUc",
+      "address": "0x800d684c",
+      "size": 36,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "memset": "0x80266778",
+    "masterEventTable": "0x802c26b0",
+    "PAD_getdataptr": "0x80216e64",
+    "PAD_active": "0x80216e78",
+    "g_PauseScreen": "0x802f8040",
+    "PADControlMotor": "0x8025c9c4",
+    "GetVSyncs__7CScreen": "0x8005bae8",
+    "PAD_update": "0x80216f28"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "devicemgr.cpp",
+  "original_file_index": 944
+}
