@@ -14,7 +14,11 @@ struct SCRC_Ammo {
     unsigned short ammoB;  // +0x6
     unsigned int selectable : 1; // +0x8, top bit
     SCRC_Ammo() { Reset(); }
-    void Reset();
+    void Reset() {
+        weaponId = 0;
+        ammoB = ammoA = 0;
+        selectable = 0;
+    }
 };
 
 struct SPlayerStatsEntry {

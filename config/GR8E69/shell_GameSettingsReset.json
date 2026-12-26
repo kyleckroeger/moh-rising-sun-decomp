@@ -36,6 +36,12 @@
       "name": ".data",
       "address": "0x802c527c",
       "size": 52
+    },
+    {
+      "name": ".gnu.linkonce.t.Reset__9SCRC_Ammo",
+      "address": "0x8028b974",
+      "size": 32,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -74,10 +80,15 @@
       "address": "0x8016ce6c",
       "size": 84,
       "binding": 1
+    },
+    {
+      "name": "Reset__9SCRC_Ammo",
+      "address": "0x8028b974",
+      "size": 32,
+      "binding": 1
     }
   ],
   "externals": {
-    "Reset__9SCRC_Ammo": "0x8028b974",
     "sprintf": "0x80263a3c",
     "TotalReset__14SPlayerProfile": "0x801719f8"
   },

@@ -5,8 +5,29 @@
 #include "FEngStandard.h"
 
 unsigned long GetStringLength(const short *);
-template <class T> void CopyString(short *, const T *);
-template <class T> void CopyString(short *, const T *, unsigned long);
+template <class T> void CopyString(short *out, const T *in) {
+    if (out) {
+        if (in) {
+            while (*in)
+                *out++ = *in++;
+        }
+        *out = 0;
+    }
+}
+template <class T> void CopyString(short *out, const T *in, unsigned long capacity) {
+    if (out && capacity) {
+        if (in) {
+            unsigned long i = 0;
+            --capacity; // Room for the terminator.
+            while (*in) {
+                if (capacity == i) break;
+                *out++ = *in++;
+                i++;
+            }
+        }
+        *out = 0;
+    }
+}
 
 class FEWideString {
   public:

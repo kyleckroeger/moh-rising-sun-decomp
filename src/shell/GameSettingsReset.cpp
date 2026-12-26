@@ -41,13 +41,6 @@ void SSaveData::TotalReset() {
     level = 0;
     LevelReset();
 }
-// SCRC_Ammo::Reset's statements, inlined here but called out of line by the constructor.
-static inline void ClearAmmo(SCRC_Ammo &a) {
-    a.weaponId = 0;
-    a.ammoA = 0;
-    a.selectable = 0;
-    a.ammoB = 0;
-}
 void SSaveData::LevelReset() {
     savePointID = 0;
     levelWon = 0;
@@ -58,7 +51,7 @@ void SSaveData::LevelReset() {
     for (unsigned int player = 0; player < 2; player++) {
         currentWeapon[player] = 0;
         health[player] = 0.0f;
-        for (int i = 0; i < 8; i++) ClearAmmo(ammo[player][i]);
+        for (int i = 0; i < 8; i++) ammo[player][i].Reset();
     }
     stats.Reset();
 }

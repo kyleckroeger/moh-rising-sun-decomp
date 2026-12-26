@@ -108,9 +108,9 @@ including padding, match at `0x802a8998` (40 bytes) and `0x802a89c0` (72 bytes).
 fixes the destination to `short*` and templates the source element type. The
 retained short specialization returns immediately for a null destination, copies
 until a zero source element, and appends a zero. A null source produces an empty
-destination. It takes no capacity argument. The bounded overload is separate source in
-[feng_copy_bounded.cpp](../src/frontend/feng_copy_bounded.cpp). No complete string class or original source ownership is
-inferred from this helper.
+destination. It takes no capacity argument. Both it and the bounded overload are templates in
+[FEngStrings.h](../include/game/FEngStrings.h). FECodeListBox.cpp emits the kept copies: it is the first file that uses
+them, and compiling it with implicit templates gives both functions exactly.
 
 ## Verification boundary
 

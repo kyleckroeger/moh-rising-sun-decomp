@@ -7,7 +7,6 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates",
     "-fno-static-dtors",
     "-DGAME_WHOLE_FILE"
   ],
@@ -37,6 +36,18 @@
       "name": ".data",
       "address": "0x802c1730",
       "size": 4
+    },
+    {
+      "name": ".gnu.linkonce.t.CopyString__H1Zs_PsPCX01_v",
+      "address": "0x80277f18",
+      "size": 60,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.CopyString__H1Zs_PsPCX01Ul_v",
+      "address": "0x80277f54",
+      "size": 100,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -105,6 +116,18 @@
       "address": "0x80046830",
       "size": 100,
       "binding": 1
+    },
+    {
+      "name": "CopyString__H1Zs_PsPCX01_v",
+      "address": "0x80277f18",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "CopyString__H1Zs_PsPCX01Ul_v",
+      "address": "0x80277f54",
+      "size": 100,
+      "binding": 1
     }
   ],
   "externals": {
@@ -115,7 +138,6 @@
     "__8FEObjectRC8FEObjectb": "0x8005002c",
     "__builtin_vec_delete": "0x801a89b0",
     "AllocateString__13FECodeListBox": "0x8004698c",
-    "CopyString__H1Zs_PsPCX01_v": "0x80277f18",
     "_._8FEObject": "0x80050280",
     "DWI_alloc": "0x801a8670",
     "InitializeCell__9FEListBoxP13FEListBoxCellUl": "0x8004a61c",
@@ -123,7 +145,6 @@
     "DeallocateString__13FECodeListBoxPs": "0x800469b4",
     "CalculateCurrentFromTarget__13FECodeListBoxUlUlUl": "0x800476f8",
     "memset": "0x80266778",
-    "CopyString__H1Zs_PsPCX01Ul_v": "0x80277f54",
     "ScrollSelection__13FECodeListBoxlRUlT2UlUlb": "0x80046d94"
   },
   "discarded_functions": [],

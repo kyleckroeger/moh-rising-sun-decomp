@@ -31,6 +31,12 @@
       "name": ".rodata",
       "address": "0x802ac390",
       "size": 76
+    },
+    {
+      "name": ".gnu.linkonce.t.iDebugMsg__FPCce",
+      "address": "0x8028b928",
+      "size": 76,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -351,6 +357,12 @@
       "address": "0x80170708",
       "size": 228,
       "binding": 1
+    },
+    {
+      "name": "iDebugMsg__FPCce",
+      "address": "0x8028b928",
+      "size": 76,
+      "binding": 1
     }
   ],
   "externals": {
@@ -364,7 +376,6 @@
     "g_bCoopMultiplayer": "0x802c1b2c",
     "SetNextMissionAndLevel__13CGameSettingsUiUii": "0x8016d8d4",
     "g_cheats": "0x802f98e4",
-    "iDebugMsg__FPCce": "0x8028b928",
     "g_Objectives": "0x803e81a4",
     "GetNumBonusObjectives__17CPlayerObjectives": "0x8017c15c",
     "GetNumCompletedBonusObjectives__17CPlayerObjectives": "0x8017c164",

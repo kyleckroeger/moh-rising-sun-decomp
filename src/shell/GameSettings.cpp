@@ -17,7 +17,8 @@
 #include "TriggerObject.h"
 #include "SoundAmbience.h"
 
-void iDebugMsg(const char *, ...);
+// Like DebugMsg, this discards its arguments.
+inline void iDebugMsg(const char *, ...) {}
 void DebugMsg(const char *, ...);
 extern int g_bMPEndLevel;
 extern KEYMAP g_keymap[64];
