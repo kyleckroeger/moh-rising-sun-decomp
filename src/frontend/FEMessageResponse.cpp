@@ -1,6 +1,11 @@
 // FEMessageResponse.cpp: a message's list of responses, and its pooled allocation.
+// AI-assisted GR8E69 reconstruction; see docs/research/feng-packages.md.
+// AI-assisted GR8E69 reconstruction. See docs/Startup.md.
 #include "FEMessageResponse.h"
 #include <string.h>
+#include "FEMinList.h"
+
+FEMinList FEMessageResponse::NodePool;
 
 typedef FEPoolNode<FEMessageResponse, 64> FEMessageResponsePoolNode;
 
@@ -83,3 +88,19 @@ long FEMessageResponse::FindResponse(unsigned long id) const {
     }
     return -1;
 }
+
+long FEMessageResponse::FindConditionBranchTarget(unsigned long index) const {
+    if (index == count - 1) return count;
+    unsigned long i = index;
+    int depth = 1;
+    do {
+        unsigned long id = responses[++i].id;
+        switch (id) {
+        case 0x300: case 0x301: ++depth; break;
+        case 0x500: if (depth == 1) depth = 0; break;
+        case 0x501: --depth; break;
+        }
+    } while (i < count && depth);
+    return i;
+}
+

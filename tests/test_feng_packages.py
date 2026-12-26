@@ -555,7 +555,7 @@ class FEngPackages(unittest.TestCase):
         self.cases("fereader_readtypes", itertools.product([False, True], [0, 8, 17, 32]), read_types)
 
     def test_branch(self):
-        self.cases("feresponse_branch_target", [(ids, start) for ids in [[0x300], [0x300, 0, 0x500, 0x501], [0x301, 0x300, 0x500, 0x501, 0x501], [0x300, 0, 0]] for start in range(len(ids))], branch)
+        self.cases("frontend_FEMessageResponse", [(ids, start) for ids in [[0x300], [0x300, 0, 0x500, 0x501], [0x301, 0x300, 0x500, 0x501, 0x501], [0x300, 0, 0]] for start in range(len(ids))], branch)
 
     def test_marker(self):
         self.cases("fengine_record_marker", [0, 1, 15, 16], marker)

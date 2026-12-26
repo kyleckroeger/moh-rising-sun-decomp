@@ -201,6 +201,6 @@ the table keeps the original measurements.
 | `fereader_readtypes` | 1 | 124 | 90.00% | 68 |
 | `fereader_referenced_packages` | 1 | 444 | 81.37% | 316 |
 | `feresource_listbox` | 1 | 316 | 56.11% | 267 |
-| `feresponse_branch_target` | 1 | 144 | 35.47% | 103 |
+| `frontend_FEMessageResponse` | 1 | 144 | 35.47% | 103 |
 | `fescript_copy` | 1 | 556 | 59.46% | 339 |
 | `fetypenode_fields` | 4 | 408 | 99.70% | 9 |

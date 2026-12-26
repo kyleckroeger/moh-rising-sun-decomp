@@ -1,30 +1,48 @@
 {
-  "id": "femessageresponse",
-  "source": "src/frontend/femessageresponse.cpp",
+  "id": "frontend_FEMessageResponse",
+  "source": "src/frontend/FEMessageResponse.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
       "address": "0x8004be7c",
-      "size": 1548
+      "size": 1800
     },
     {
       "name": ".rodata",
-      "address": "0x80297a3c",
-      "size": 116
+      "address": "0x80297a18",
+      "size": 152
+    },
+    {
+      "name": ".bss",
+      "address": "0x802ee5f8",
+      "size": 16,
+      "type": 8
+    },
+    {
+      "name": ".ctors",
+      "address": "0x802959ac",
+      "size": 4
     }
   ],
   "functions": [
@@ -87,22 +105,39 @@
       "address": "0x8004c444",
       "size": 68,
       "binding": 1
+    },
+    {
+      "name": "FindConditionBranchTarget__C17FEMessageResponseUl",
+      "address": "0x8004c488",
+      "size": 144,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x8004c518",
+      "size": 64,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I._._10FEResponse",
+      "address": "0x8004c558",
+      "size": 44,
+      "binding": 0
     }
   ],
   "externals": {
-    "AddNode__9FEMinListP9FEMinNodeT1": "0x80049790",
-    "DWI_alloc": "0x801a8670",
-    "RemHead__9FEMinList": "0x80049878",
-    "RemNode__9FEMinListP9FEMinNode": "0x800497fc",
-    "_17FEMessageResponse.NodePool": "0x802ee5f8",
     "__builtin_delete": "0x801a8990",
+    "strlen": "0x80266b70",
+    "DWI_alloc": "0x801a8670",
+    "strcpy": "0x80266a7c",
     "__builtin_vec_delete": "0x801a89b0",
     "_vt.17FEMessageResponse": "0x802e1248",
-    "_vt.9FEMinList": "0x802e1180",
     "_vt.9FEMinNode": "0x802e11c8",
     "_vt.t10FEPoolNode2Z17FEMessageResponsei64": "0x802e1230",
-    "strcpy": "0x80266a7c",
-    "strlen": "0x80266b70"
+    "_vt.9FEMinList": "0x802e1180",
+    "AddNode__9FEMinListP9FEMinNodeT1": "0x80049790",
+    "RemHead__9FEMinList": "0x80049878",
+    "RemNode__9FEMinListP9FEMinNode": "0x800497fc"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
