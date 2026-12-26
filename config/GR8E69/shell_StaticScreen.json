@@ -1,0 +1,109 @@
+{
+  "id": "shell_StaticScreen",
+  "source": "src/shell/StaticScreen.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8019fb08",
+      "size": 3084
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b5e30",
+      "size": 600
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.13CStaticScreen",
+      "address": "0x802ebda8",
+      "size": 24,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "__13CStaticScreen",
+      "address": "0x8019fb08",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "_._13CStaticScreen",
+      "address": "0x8019fb38",
+      "size": 128,
+      "binding": 1
+    },
+    {
+      "name": "Init__13CStaticScreenP7CScreen",
+      "address": "0x8019fbb8",
+      "size": 88,
+      "binding": 1
+    },
+    {
+      "name": "StartLoading__13CStaticScreenii10ELanguagesb",
+      "address": "0x8019fc10",
+      "size": 704,
+      "binding": 1
+    },
+    {
+      "name": "DrawScreensFull__13CStaticScreen",
+      "address": "0x8019fed0",
+      "size": 124,
+      "binding": 1
+    },
+    {
+      "name": "DrawLoadingScreenFull__13CStaticScreenR7CSprite",
+      "address": "0x8019ff4c",
+      "size": 1868,
+      "binding": 1
+    },
+    {
+      "name": "DrawScreens__13CStaticScreen",
+      "address": "0x801a0698",
+      "size": 124,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__udivdi3": "0x8026c82c",
+    "_._7CSprite": "0x8005d1f4",
+    "__builtin_delete": "0x801a8990",
+    "DWI_alloc": "0x801a8670",
+    "g_GameSettings": "0x802f80c8",
+    "sprintf": "0x80263a3c",
+    "__7CSpritePCcQ27CSprite15ESpriteLoadType": "0x8005d140",
+    "_7CScreen.m_sWidth": "0x80452574",
+    "_7CScreen.m_sHeight": "0x80452578",
+    "memset": "0x80266778",
+    "DrawPoly__7CSpriteP15_spritepolyvertiQ27CSprite13EPolyPrimType": "0x8005de08",
+    "_7CScreen.m_sHeightScale": "0x80452580",
+    "_7CScreen.m_sWidthScale": "0x8045257c",
+    "_7CScreen.m_sVideoMode": "0x802c1b8c",
+    "WaitScreen__Fv": "0x8016c650",
+    "DrawLoadingScreen__13CStaticScreenR7CSprite": "0x801a0714"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "StaticScreen.cpp",
+  "original_file_index": 2065
+}
