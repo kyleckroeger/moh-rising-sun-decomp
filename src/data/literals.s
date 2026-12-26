@@ -244,7 +244,7 @@ pool 802b7f60, CrcHeader
 pool 8029b95c, BasicString
 pool 802ae6a8, BasicString, FrontEnd, BadAlloc, FESimpleImage
 
-.irp addr, 802bf530, 802bf5b8, 802bf600
+.irp addr, 802bf530, 802bf600
     pool \addr, Formats
 .endr
 pool 80298984, CRC241, CRC250, CRC259, CRC268

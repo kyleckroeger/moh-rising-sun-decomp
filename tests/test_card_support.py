@@ -232,7 +232,7 @@ class CardSupportTests(unittest.TestCase):
     def test_small_helpers(self):
         for unit,kind,values in [('realmc_locale','locale_ctor',[0]),('realmc_locale','locale_dtor',range(4)),('realmc_locale','file',[0,DATA]),('realmc_locale','length',[None,[],[1],[0x10000,65,0x1ffff]]),('trctasks','slot',[-1,0,1,2]),('message_destructor','message_dtor',range(4)),('gc_driver','device_dtor',range(4)),('blockcalculator','block_ctor',[0]),('blockcalculator','block_dtor',range(4)),('block_base_destructor','block_base_dtor',range(4))]:
             self.cases(unit,simple,[(kind,v) for v in values])
-    def test_card_names(self):self.cases('card_names',card_name,itertools.product([False,True],[0,1,7],[0,1,4,16,192],[0,1,3,50]))
+    def test_card_names(self):self.cases('realmc_public',card_name,itertools.product([False,True],[0,1,7],[0,1,4,16,192],[0,1,3,50]))
     def test_driver_lifecycle(self):self.cases('gc_driver',lifecycle,itertools.product([False,True],range(4),[False,True],[False,True]))
     def test_interface_refs(self):self.cases('interfaceimp',references,itertools.product([False,True],[0,1,2,17],[-4,0,8],[-1,0,1],[False,True]))
     def test_driver_find(self):self.cases('gc_driver',enumeration,itertools.product([False,True],[-1,0,125,126,127],['found','busy_skip','missing']))

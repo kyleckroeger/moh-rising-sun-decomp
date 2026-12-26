@@ -45,7 +45,7 @@ imported for this batch. Original exports and compiler experiments remain ignore
 The shared `gc_interface_thread.json` ProDG 3.8.1 profile is used for the library
 updates/helpers: `-O2 -G8 -fno-exceptions -fno-implicit-templates
 -fno-strength-reduce`. Public query and late task-manager comparisons inherit the
-existing `mc_public_calls.json` and `mc_task_manager_start.json` G0 profiles.
+existing `realmc_public.json` and `mc_task_manager_start.json` G0 profiles.
 These are working profiles, not proof of the historical compiler release.
 There are no function-specific flags, native instruction patches or discarded
 function bodies. Remaining differences include register allocation, store and
