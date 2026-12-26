@@ -212,7 +212,6 @@ pool 802aa894, BadAlloc, CrcHeader, Buffer, MorphOps, Volume
 pool 802a7d14, BadAlloc, CrcHeader, Sphere, Buffer, MorphOps, Frustum, RightHand
 pool 8029a7a0, BadAlloc, CrcHeader, Memory
 pool 802a78a0, BadAlloc, CrcHeader, Memory, Sphere
-pool 8029b634, BadAlloc, CharacterTypes, CrcHeader
 
 .irp addr, 802a9e58, 802aa480, 802b78b0
     pool \addr, Buffer, MorphOps, Volume

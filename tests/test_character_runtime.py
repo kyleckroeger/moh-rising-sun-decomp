@@ -519,7 +519,7 @@ class CharacterRuntime(unittest.TestCase):
                                              (1, 0.5, 0.75), (0, 0.5, 0.25)], partial=True)
 
     def test_state_files(self):
-        self.paired("StateLoad", state_load, [("Idle", False, False), ("path/Idle.aso", True, False),
+        self.paired("State", state_load, [("Idle", False, False), ("path/Idle.aso", True, False),
                                               ("alt\\Idle.xxx", False, True)])
 
     def test_joint_names(self):

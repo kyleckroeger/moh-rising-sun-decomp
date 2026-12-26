@@ -50,6 +50,8 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `DoMMGPointCheck` in `bsbifunc.cpp` | Its message, `"DoMMGPointCheck is deprecated!\n"`. Frontline has the function. |
 | `AnimShape::StepToPreviousFrame` in `anim_texture.cpp` | A `-1.0f` right after `StepToNextFrame`'s `1.0f`. |
 | `TurnOperand::UnknownBeforeGetTaskDuration` in `Operations.cpp` | A `0.0f` between the string of `ScriptOperator::Eval` and the constant of `GetTaskDuration`. |
+| `State::UnknownBeforeLoad` in `State.cpp` | An allocation label, `"source/Character/State.cpp:182"`, between the strings of `Init` and `Load`. |
+| `State::UnknownBeforeGetSubstateIndex` in `State.cpp` | The string `")"` between the strings of `Load` and `GetSubstateIndex`. |
 | `CAIPhysics::GetPosition` in `AIPhysics.cpp` | A `1.0f` between the constants of `UpdatePositionFrom` and `CalculateDirectionsFromCoord`. |
 | `CAILocomotion::GetArbitraryPoint` in `AILocomotion.cpp` | A `1.0f` between the constants of `UpdateArbitraryPoint` and `GetCurrentObjectivePosition`. |
 | `RemovedFunction` in `bsutil.cpp` | A `1.0f` between the constants of `BSUtilUpdate` and the next allocation label. |

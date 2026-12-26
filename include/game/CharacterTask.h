@@ -84,6 +84,10 @@ class State : public Resource {
     void operator delete(void *);
     static unsigned int SizeOf(unsigned int substates);
     static void UnloadAll();
+#ifdef GAME_WHOLE_FILE
+    static State *UnknownBeforeLoad(unsigned int substates); // Stand-ins; see State.cpp.
+    static const char *UnknownBeforeGetSubstateIndex();
+#endif
     Resource::Pointer<Animation> Cache(unsigned int index);
     Resource::Pointer<Task> EvalSubstate(unsigned int substate, Task *parent);
     unsigned int GetSubstateIndex(const char *name);
