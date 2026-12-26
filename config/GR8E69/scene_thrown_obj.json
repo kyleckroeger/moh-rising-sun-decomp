@@ -1,0 +1,320 @@
+{
+  "id": "scene_thrown_obj",
+  "source": "src/scene/thrown_obj.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800cec9c",
+      "size": 6052
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a13a8",
+      "size": 304
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.13CThrownObject.11IGameObject",
+      "address": "0x802e6bd0",
+      "size": 32,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.13CThrownObject",
+      "address": "0x802e6878",
+      "size": 856,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "__13CThrownObject",
+      "address": "0x800cec9c",
+      "size": 236,
+      "binding": 1
+    },
+    {
+      "name": "_._13CThrownObject",
+      "address": "0x800ced88",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "Init__13CThrownObject",
+      "address": "0x800cedf0",
+      "size": 760,
+      "binding": 1
+    },
+    {
+      "name": "CleanUp__13CThrownObject",
+      "address": "0x800cf0e8",
+      "size": 144,
+      "binding": 1
+    },
+    {
+      "name": "OnCollision__13CThrownObjectRC10CCollision",
+      "address": "0x800cf178",
+      "size": 1040,
+      "binding": 1
+    },
+    {
+      "name": "UpdateCollisionVolumes__13CThrownObject",
+      "address": "0x800cf588",
+      "size": 280,
+      "binding": 1
+    },
+    {
+      "name": "Constrain__13CThrownObjectf",
+      "address": "0x800cf6a0",
+      "size": 816,
+      "binding": 1
+    },
+    {
+      "name": "Draw__13CThrownObjectR12CDrawContext",
+      "address": "0x800cf9d0",
+      "size": 620,
+      "binding": 1
+    },
+    {
+      "name": "BeginUpdate__13CThrownObjectf",
+      "address": "0x800cfc3c",
+      "size": 332,
+      "binding": 1
+    },
+    {
+      "name": "AttemptUpdate__13CThrownObjectf",
+      "address": "0x800cfd88",
+      "size": 416,
+      "binding": 1
+    },
+    {
+      "name": "CommitUpdate__13CThrownObject",
+      "address": "0x800cff28",
+      "size": 360,
+      "binding": 1
+    },
+    {
+      "name": "HandleBulletCollision__13CThrownObjectP7CBulletRC10CCollision",
+      "address": "0x800d0090",
+      "size": 236,
+      "binding": 1
+    },
+    {
+      "name": "SetVelocity__13CThrownObjectR8CVector3",
+      "address": "0x800d017c",
+      "size": 172,
+      "binding": 1
+    },
+    {
+      "name": "AddVelocity__13CThrownObjectR8CVector3",
+      "address": "0x800d0228",
+      "size": 160,
+      "binding": 1
+    },
+    {
+      "name": "LimitSpeed__13CThrownObject",
+      "address": "0x800d02c8",
+      "size": 180,
+      "binding": 1
+    },
+    {
+      "name": "MarkForDestruction__13CThrownObjecti",
+      "address": "0x800d037c",
+      "size": 68,
+      "binding": 1
+    },
+    {
+      "name": "Destroy__13CThrownObject",
+      "address": "0x800d03c0",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "IGO_Recycle__13CThrownObject",
+      "address": "0x800d03f0",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "GetObjectType__C13CThrownObject",
+      "address": "0x800d0428",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AsThrownObject__13CThrownObject",
+      "address": "0x800d0430",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "TranslateFromScript__13CThrownObjectRC8CVector3T112EBSEventEnum",
+      "address": "0x800d0434",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "RotateFromScript__13CThrownObjectRC8CVector3T112EBSEventEnum",
+      "address": "0x800d0438",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "ScaleFromScript__13CThrownObjectff12EBSEventEnum",
+      "address": "0x800d043c",
+      "size": 4,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__13CStaticObject": "0x800a5e88",
+    "_vt.10BSGO_Basic": "0x802e5048",
+    "_vt.10BSGO_Dummy": "0x802e6bf0",
+    "_vt.9IObserver": "0x802e9aa0",
+    "_vt.t7WeakPtr2Z10ISceneNodei8": "0x802e48b0",
+    "_._9IObserver": "0x8014ad64",
+    "_._8ISubject": "0x8014acd0",
+    "_._13CStaticObject": "0x800a6094",
+    "Init__13CStaticObject": "0x800a6348",
+    "GetBasis__C11CStaticMeshR8CVector3N21": "0x8019f064",
+    "sqrtf": "0x80270538",
+    "AllocateSphereVolume__Fv": "0x8012b650",
+    "GetCenter__C11CStaticMeshR8CVector3": "0x8019f010",
+    "SetLocalBoundingVolume__13CStaticObjectQ210ISceneNode11EVolumeTypeP7IVolume": "0x800a619c",
+    "SetWorldBoundingVolume__13CStaticObjectQ210ISceneNode11EVolumeTypeP7IVolume": "0x800a61d0",
+    "AddObserver__8ISubjectP9IObserver": "0x8014ae44",
+    "FreeSphereVolume__FPv": "0x8012b698",
+    "GetSoundIndex__12CSurfaceTypeUsb": "0x8005cd40",
+    "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90",
+    "g_scene": "0x803e6d90",
+    "ExcludeCollision__6CSceneRC10ISceneNodeT1i": "0x801476b0",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "BuildRot__7CMatrixRC8CVector3f": "0x8007ab7c",
+    "SetFromMatrix__11CQuaternionRC7CMatrix": "0x8007ce2c",
+    "Multiply__11CQuaternionT0": "0x8007d260",
+    "_7CMatrix.s_TempMat": "0x802fbf00",
+    "GetMatrix__C11CQuaternionR7CMatrix": "0x8007cd64",
+    "__as__7CMatrixRC7CMatrix": "0x8007aa38",
+    "Multiply__7CMatrixRC7CMatrixT1": "0x802794b8",
+    "Update__19CLightVolumeManagerf": "0x80131808",
+    "ForceUpdateProximityTriggerStatus__FP10BSGO_Basicb": "0x80123bf8",
+    "PlayImpactSound__FUsUsRC8CVector3b": "0x80157958",
+    "SetPos__7CMatrixRC8CVector3": "0x8007ae7c",
+    "MarkForDestruction__13CStaticObjecti": "0x800aa8b8",
+    "DeleteSpecialThrownObject__FP13CThrownObject": "0x801291d8",
+    "HandleEvent__9IObserverP8ISubject13ESubjectEvent": "0x8014ae84",
+    "GetLocalBoundingVolume__C13CStaticObjectQ210ISceneNode11EVolumeType": "0x800a62c0",
+    "GetWorldBoundingVolume__C13CStaticObjectQ210ISceneNode11EVolumeType": "0x800a6304",
+    "GetTMLocalToWorld__C13CStaticObjectR7CMatrix": "0x800a8d40",
+    "GetWorldLinearVelocity__C13CStaticObject": "0x800aabf8",
+    "GetPosition__C13CStaticObjectR8CVector3": "0x800a8d6c",
+    "GetRightward__C13CStaticObjectR8CVector3": "0x800a8dbc",
+    "GetForward__C13CStaticObjectR8CVector3": "0x800a8e0c",
+    "GetUpward__C13CStaticObjectR8CVector3": "0x800a8e5c",
+    "IsVisible__C13CStaticObjectR12CDrawContext": "0x800a8cf0",
+    "IsDrawEnabled__C13CStaticObject": "0x800aac38",
+    "SetDrawEnabled__13CStaticObjectb": "0x800aabe0",
+    "GetCollisionId__C13CStaticObject": "0x800a8d38",
+    "SetCollisionId__13CStaticObject7EClsnId": "0x800aabd8",
+    "GetScriptObject__C13CStaticObject": "0x800aac30",
+    "AsStaticObject__13CStaticObject": "0x800aac28",
+    "AsStaticObject__C13CStaticObject": "0x800aac2c",
+    "SetAttachedLight__13CStaticObjectP6CLightRC8CVector3": "0x800a9ef8",
+    "GetAttachedLight__C13CStaticObject": "0x800aac5c",
+    "SerializeSaveData__13CStaticObject": "0x800aaa48",
+    "SetTMLocalToWorld__13CStaticObjectRC7CMatrix": "0x800a8eac",
+    "SetPosition__13CStaticObjectRC8CVector3": "0x800a8eec",
+    "SetBasis__13CStaticObjectRC8CVector3N21": "0x800a8f10",
+    "EnterLightVolume__13CStaticObjectP14BPDLightVolume": "0x800a8f70",
+    "ExitLightVolume__13CStaticObjectP14BPDLightVolume": "0x800a8fac",
+    "GetLightVolume__13CStaticObject": "0x800a8fe8",
+    "SetLightVolumeTransitionDuration__13CStaticObjectf": "0x800aac44",
+    "SetScript__13CStaticObjectP8BSObject": "0x800aabd0",
+    "StartMotionPlayback__13CStaticObjectii12EBSEventEnum": "0x800a9170",
+    "AsWeaponObject__13CStaticObject": "0x800aac54",
+    "AsHierTankObject__13CStaticObject": "0x800aac64",
+    "AttemptScriptMotionUpdate__13CStaticObjectf": "0x800a6ee8",
+    "AttemptAnimMotionUpdate__13CStaticObjectf": "0x800a7344",
+    "AttemptPathMotionUpdate__13CStaticObjectf": "0x800a7568",
+    "CommitScriptMotionUpdate__13CStaticObject": "0x800a7ea4",
+    "CommitAnimMotionUpdate__13CStaticObject": "0x800a7ff4",
+    "CommitPathMotionUpdate__13CStaticObject": "0x800a80cc"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "thrown_obj.cpp",
+  "original_file_index": 933,
+  "weak_copies": [
+    "UpdateAI__10ISceneNodef",
+    "CommitAI__10ISceneNode",
+    "PostUpdate__10ISceneNodef",
+    "Attach__10ISceneNodeR10ISceneNodeP7CMatrixUi",
+    "Detach__10ISceneNode",
+    "GetCentroid__C10ISceneNodeR8CVector3",
+    "TriggerScriptEvent__10ISceneNodeiPvb",
+    "AsMovingNode__16IMovingSceneNode",
+    "AsMovingNode__C16IMovingSceneNode",
+    "AsHierObject__10ISceneNode",
+    "AsHierObject__C10ISceneNode",
+    "AsWorldObject__10ISceneNode",
+    "AsWorldObject__C10ISceneNode",
+    "AsAnimObject__10ISceneNode",
+    "AsAnimObject__C10ISceneNode",
+    "AsSoldierObject__10ISceneNode",
+    "AsSoldierObject__C10ISceneNode",
+    "AsPlayerObject__10ISceneNode",
+    "AsPlayerObject__C10ISceneNode",
+    "AsAnimatedPlayerObject__10ISceneNode",
+    "AsAnimatedPlayerObject__C10ISceneNode",
+    "AsPlayerWeaponObject__10ISceneNode",
+    "AsPlayerWeaponObject__C10ISceneNode",
+    "AsLight__10ISceneNode",
+    "AsLight__C10ISceneNode",
+    "AsProjector__10ISceneNode",
+    "AsProjector__C10ISceneNode",
+    "AsBullet__10ISceneNode",
+    "AsBullet__C10ISceneNode",
+    "AsCollisionVolume__10ISceneNode",
+    "AsCollisionVolume__C10ISceneNode",
+    "AsBotObject__10ISceneNode",
+    "AsBotObject__C10ISceneNode",
+    "GetAIDoodad__10ISceneNode",
+    "GetAIDoodad__C10ISceneNode",
+    "GetAIObject__10ISceneNode",
+    "Reset__16IMovingSceneNode",
+    "Halt__16IMovingSceneNode",
+    "ApplyForceTo__16IMovingSceneNodeRC8CVector3f",
+    "PreTransform__16IMovingSceneNodeRC7CMatrix",
+    "Transform__16IMovingSceneNodeRC7CMatrix",
+    "Move__16IMovingSceneNodeRC8CVector3",
+    "Rotate__16IMovingSceneNodeRC8CVector3f",
+    "Pitch__16IMovingSceneNodef",
+    "Roll__16IMovingSceneNodef",
+    "Yaw__16IMovingSceneNodef",
+    "Orthonormalize__16IMovingSceneNode",
+    "GetName__16IMovingSceneNode",
+    "GetTeam__16IMovingSceneNode",
+    "GetPlayerIndex__16IMovingSceneNode"
+  ]
+}

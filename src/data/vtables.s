@@ -875,37 +875,6 @@ begin_table _vt.16CCollisionVolume
     method SetScript__16CCollisionVolumeP8BSObject
 end_table _vt.16CCollisionVolume
 
-begin_table _vt.13CThrownObject
-    scene_lifetime mark=13CThrownObject, type=13CThrownObject, destroy=13CThrownObject
-    scene_begin begin=13CThrownObject
-    scene_collision attempt=13CThrownObject, volumes=13CThrownObject, contact=13CThrownObject, constrain=13CThrownObject
-    scene_commit commit=13CThrownObject, draw=13CThrownObject
-    scene_bounds local=13CStaticObject, world=13CStaticObject, transform=13CStaticObject, velocity=13CStaticObject
-    scene_axes position=13CStaticObject, right=13CStaticObject, forward=13CStaticObject, up=13CStaticObject
-    scene_visibility visible=13CStaticObject, get=13CStaticObject, set=13CStaticObject
-    scene_script id=13CStaticObject, change=13CStaticObject, script=13CStaticObject, bullet=13CThrownObject
-    scene_node_casts moving=16IMovingSceneNode, static=13CStaticObject
-    scene_player_casts
-    scene_other_casts
-    scene_properties setLight=13CStaticObject, getLight=13CStaticObject, save=13CStaticObject
-    moving_forces
-    moving_transform set=13CStaticObject
-    moving_rotate
-    moving_basis position=13CStaticObject, basis=13CStaticObject
-    moving_light enter=13CStaticObject, exit=13CStaticObject, get=13CStaticObject, duration=13CStaticObject
-    moving_player
-    static_init init=13CThrownObject, type=13CThrownObject
-    static_script translate=13CThrownObject, rotate=13CThrownObject, scale=13CThrownObject
-    static_casts thrown=13CThrownObject
-    static_motion
-    method CleanUp__13CThrownObject
-end_table _vt.13CThrownObject
-
-begin_table _vt.13CThrownObject.11IGameObject, -56
-    method _._13CThrownObject, -56
-    method IGO_Recycle__13CThrownObject, -56
-end_table _vt.13CThrownObject.11IGameObject
-
 begin_table _vt.11CHierObject.11IGameObject, -56
     method _._11CHierObject, -56
     method IGO_Recycle__11IGameObject

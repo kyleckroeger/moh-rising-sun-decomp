@@ -149,7 +149,7 @@ class CStaticObject : public IMovingSceneNode, public IGameObject {
     };
     CStaticObject *nextFree; // +0x40; the allocation factory's free list.
     CStaticObject *previousStatic, *nextStatic; // +0x44; the scene's list of static objects.
-    void *model;            // +0x4c; drawing is skipped while it is null.
+    CStaticMesh *model;     // +0x4c; drawing is skipped while it is null.
     CheckedMatrix transform; // +0x50
     float field_90;
     unsigned char unknown_94[0xa0 - 0x94];

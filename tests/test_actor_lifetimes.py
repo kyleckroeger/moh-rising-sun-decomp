@@ -285,7 +285,7 @@ class ActorLifetimes(unittest.TestCase):
             r.call('_._13CThrownObject', OBJ, 0)
             return result, state, r.trace
 
-        result, _, calls = self.check('scene_ThrownObjectLifetime', run)
+        result, _, calls = self.check('scene_thrown_obj', run)
         self.assertEqual(result, ((1, 0, 0, 0), 0xF3FFFFFF, 0, 0))
         self.assertEqual([c[1] for c in calls], [OBJ, OBJ + 876, OBJ + 856, OBJ])
 

@@ -151,4 +151,4 @@ class SceneResponse(unittest.TestCase):
                 states.append(memory(r, OBJ, 0x3a4))
             return states
 
-        self.check('bullets_ThrownConstrain', execute)
+        self.check('scene_thrown_obj', execute)

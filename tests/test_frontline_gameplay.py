@@ -343,7 +343,7 @@ class GameplayComparisons(unittest.TestCase):
 
     def test_thrown(self):
         self.check(
-            "thrown_init", thrown, [((3, 1, 2), 1), ((1, 3, 2), 0), ((1, 2, 3), 1)]
+            "scene_thrown_obj", thrown, [((3, 1, 2), 1), ((1, 3, 2), 0), ((1, 2, 3), 1)]
         )
 
     def test_weapons(self):

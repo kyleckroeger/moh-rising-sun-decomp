@@ -23,7 +23,7 @@ struct WeaponProperties_struct {
     short bulletsPerShot; // +0x10; FireBullet loop bound.
     short infoValue1; // +0x12; returned for EWeaponInfo 1; caps the reserve in AddAmo.
     char modelName[0x34 - 0x14]; // +0x14; loaded by LoadWeaponObjects.
-    void *model;      // +0x34; copied to the static object by Init.
+    CStaticMesh *model; // +0x34; copied to the static object by Init.
     char iconName[0x58 - 0x38]; // +0x38; loaded by LoadWeaponGUISprites.
     CSprite *icon;    // +0x58
     float turretSpread; // +0x5c; passed to AdjustAim by FireAllTurret01s.
