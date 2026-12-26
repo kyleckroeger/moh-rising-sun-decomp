@@ -1,10 +1,17 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/frontend-menu-events.md.
+// HandlerSaveSlotSelect, the save slot screen; see docs/Frontend.md.
+#include "FEString.h"
+#include "FESimpleImage.h"
+#include "profile.h"
+#include <map>
+#include "FEImage.h"
 #include "PackageHandlers.h"
 #include "GameSettings.h"
 #include "GameSettingsViews.h"
 #include "PauseMenu.h"
 #include <string.h>
 #include <stdio.h>
+
 HandlerSaveSlotSelect::HandlerSaveSlotSelect() {}
 HandlerSaveSlotSelect::~HandlerSaveSlotSelect() {}
 void HandlerSaveSlotSelect::Push() { HandlerSaveSlotBase::Push("SaveSlotSelect.fng"); }
@@ -31,3 +38,6 @@ void HandlerSaveSlotSelect::OnAccept() {
     g_GameSettings.StoreSaveData(GetSelection(), player);
     Swap("SaveProfile.fng", package);
 }
+
+void HandlerSaveSlotSelect::OnCancel() { Pop(); }
+void HandlerSaveSlotSelect::OnPop() { g_PauseScreen.inMenu = 0; }

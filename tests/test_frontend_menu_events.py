@@ -167,7 +167,7 @@ class MenuEventTests(unittest.TestCase):
                 self.assertEqual(sum(x[0] == "hash" for x in r.trace), 0 if index else 3)
 
     def test_slot_accept(self):
-        for r in self.machines("handler_saveslotselect"):
+        for r in self.machines("frontend_handlerSaveSlotSelect"):
             r.at("IsCoopOnTop__12ShellManagerUc", lambda: top)
             r.at("GetSelection__C19HandlerSaveSlotBase", lambda: 13)
             r.at("StoreSaveData__13CGameSettingsUiUi",

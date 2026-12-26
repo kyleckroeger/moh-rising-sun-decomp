@@ -1,30 +1,37 @@
 {
-  "id": "handler_saveslotselect",
-  "source": "src/frontend/handler_saveslotselect.cpp",
+  "id": "frontend_handlerSaveSlotSelect",
+  "source": "src/frontend/handlerSaveSlotSelect.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
       "address": "0x8019aa5c",
-      "size": 388
+      "size": 436
     },
     {
       "name": ".rodata",
-      "address": "0x802b5424",
-      "size": 36
+      "address": "0x802b5394",
+      "size": 180
     }
   ],
   "functions": [
@@ -51,19 +58,33 @@
       "address": "0x8019aaf0",
       "size": 240,
       "binding": 1
+    },
+    {
+      "name": "OnCancel__21HandlerSaveSlotSelect",
+      "address": "0x8019abe0",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "OnPop__21HandlerSaveSlotSelect",
+      "address": "0x8019ac00",
+      "size": 16,
+      "binding": 1
     }
   ],
   "externals": {
-    "Push__19HandlerSaveSlotBasePCc": "0x80199864",
-    "_._19HandlerSaveSlotBase": "0x801998d4",
     "__19HandlerSaveSlotBase": "0x801998c0",
     "_vt.21HandlerSaveSlotSelect": "0x802ebac8",
+    "_._19HandlerSaveSlotBase": "0x801998d4",
+    "Push__19HandlerSaveSlotBasePCc": "0x80199864",
+    "g_Shell": "0x802f4420",
     "IsCoopOnTop__12ShellManagerUc": "0x80182600",
     "GetSelection__C19HandlerSaveSlotBase": "0x8019a028",
+    "g_GameSettings": "0x802f80c8",
     "StoreSaveData__13CGameSettingsUiUi": "0x801707ec",
     "Swap__19HandlerSaveSlotBasePCcP9FEPackage": "0x80199890",
-    "g_GameSettings": "0x802f80c8",
-    "g_Shell": "0x802f4420"
+    "Pop__19HandlerSaveSlotBase": "0x80199fc4",
+    "g_PauseScreen": "0x802f8040"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

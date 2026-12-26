@@ -1961,7 +1961,7 @@
     "frontend_handlerNameEntry.json",
     "frontend_handlerCoopGameOptions.json",
     "frontend_handlerSaveSlotBase.json",
-    "handler_saveslotselect.json",
+    "frontend_handlerSaveSlotSelect.json",
     "handler_saveslotselect_pop.json",
     "handler_loadslotselect_cancel.json",
     "frontend_handlerVirtualKeyboard.json",
