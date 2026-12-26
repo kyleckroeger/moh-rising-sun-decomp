@@ -154,7 +154,7 @@ class SoundLists(unittest.TestCase):
         for action, value in [('pause', 1), ('pause', 0), ('service', 0),
                               ('gain', -1), ('gain', 0.25), ('gain', 1.75)]:
             with self.subTest(action=action, value=value):
-                self.check('sound_SoundMan' if action == 'gain' else 'sound_SoundMan', run)
+                self.check('sound_SoundMan', run)
 
 
     def test_pool_slots(self):
@@ -205,7 +205,7 @@ class SoundLists(unittest.TestCase):
 
         for active in (False, True):
             for count in (0, 2, 3):
-                self.check('sound_cSoundBussMan' if active else 'sound_cSoundBussMan', run)
+                self.check('sound_cSoundBussMan', run)
 
     def test_column_settings(self):
         def run(r):

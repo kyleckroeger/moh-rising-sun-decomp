@@ -125,7 +125,7 @@ checkout at the older revision with its own local build inputs. Copy only
 `tools/matching_lab.py` from this revision into that checkout and run
 
 ```sh
-python3 tools/matching_lab.py script_alias_looping mix_update_entry --float-field volume --trials 12
+python3 tools/matching_lab.py script_alias_looping sound_cSoundBussMan --float-field volume --trials 12
 ```
 
 On the post-97 source the paired-pointer pattern reproduced the manually
