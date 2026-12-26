@@ -192,7 +192,7 @@ and both near-parallel paths.
 [DrawShadows](../src/geometry/compartment_draw_shadows.cpp) at
 `0x80071e24` enters a 56-byte frame, restores the stack pointer and
 returns. The only memory write is the stack backchain. The
-[world traversal](../src/scene/WorldObjectDraw.cpp) calls it for visible
+[world traversal](../src/scene/world_object.cpp) calls it for visible
 compartments with drawing enabled. Its 48 bytes of
 [opaque stack storage](Build.md#stack-frames-with-unknown-locals) account
 for the space beyond the linkage area. No evidence identifies particular

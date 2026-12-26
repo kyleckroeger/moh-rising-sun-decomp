@@ -8,5 +8,5 @@
 #include "Compartment.h"
 struct InstanceDef;
 #include "CompartmentInstanceModel.h"
-typedef char CompartmentStorageSizeCheck[sizeof(CCompartment) == 300 ? 1 : -1];
+typedef char CompartmentStorageSizeCheck[sizeof(CCompartment) == 304 ? 1 : -1];
 #endif

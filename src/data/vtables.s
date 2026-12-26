@@ -802,21 +802,6 @@ begin_table _vt.Q214CSoldierObject17AimModifierClient
     method __pure_virtual
 end_table _vt.Q214CSoldierObject17AimModifierClient
 
-begin_table _vt.12CWorldObject
-    scene_lifetime type=12CWorldObject
-    scene_begin begin=12CWorldObject
-    scene_collision
-    scene_commit draw=12CWorldObject
-    scene_bounds local=12CWorldObject, world=12CWorldObject
-    scene_axes
-    scene_visibility visible=12CWorldObject, get=12CWorldObject
-    scene_script id=12CWorldObject, bullet=12CWorldObject
-    scene_node_casts world=12CWorldObject
-    scene_player_casts
-    scene_other_casts
-    scene_properties
-end_table _vt.12CWorldObject
-
 begin_table _vt.16CCollisionVolume
     scene_lifetime mark=16CCollisionVolume, type=16CCollisionVolume, destroy=16CCollisionVolume
     scene_begin begin=16CCollisionVolume

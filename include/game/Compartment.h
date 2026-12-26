@@ -91,6 +91,7 @@ class CCompartment : public ISceneNode {
     VectorView<AnimShape> animShapes;          // +0x10c; updated each frame.
     VectorView<AnimShape> swapShapes;          // +0x11c; stepped by DoTextureSwap.
 #endif
+    unsigned char unknown_12c[4]; // The world's array of compartments has a stride of 304.
 };
 
 #endif

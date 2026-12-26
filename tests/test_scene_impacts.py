@@ -286,7 +286,7 @@ class SceneImpacts(unittest.TestCase):
                 traces.append(list(r.trace))
             return traces
 
-        self.check('scene_WorldObjectBullet', execute)
+        self.check('scene_world_object', execute)
 
     def test_hierarchy_root_rebinds_touching_storage(self):
         def execute(r):

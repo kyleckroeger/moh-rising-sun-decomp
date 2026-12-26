@@ -170,7 +170,7 @@ class ActorLifetimes(unittest.TestCase):
                 ([], False, False, 0, 1210144)):
             with self.subTest(records=records):
                 result, calls, block, links, fields = self.check(
-                    'scene_WorldConstructor', init_world, records, special, ready)
+                    'scene_world_object', init_world, records, special, ready)
                 count = min(4, len(records))
                 self.assertEqual((result, block), (OBJ, size))
                 self.assertEqual(links, [BLOCKS + i * block for i in range(1, count)] + ([0] if count else []))
@@ -180,7 +180,7 @@ class ActorLifetimes(unittest.TestCase):
                 self.assertIn(('__12CWorldVolumei', OBJ + 208, 8), calls)
 
     def test_world_release_order(self):
-        calls, _ = self.check('scene_WorldConstructor', drop_world)
+        calls, _ = self.check('scene_world_object', drop_world)
         self.assertEqual([p for name, p in calls if name == 'DWI_free'], [ARCHIVE, REQUESTS, NODES, BLOCKS])
         self.assertEqual([p for name, p in calls if name == '_._8CRtcFile'], [REQUESTS + 60, OBJ + 188])
 

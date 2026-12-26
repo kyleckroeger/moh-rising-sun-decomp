@@ -11,7 +11,7 @@
 #include "Endian.h"
 #include "OffsetPtr.h"
 #include "CLine2.h"
-#include "WorldRequest.h"
+#include "WorldObject.h"
 #include "IVolume.h"
 
 PropVec3 *g_pAreaVertices = 0;
@@ -384,8 +384,8 @@ void CAreaPathNode::UpdateOutOfArea() {
         float x = g_pAreaVertices[vertexIndices[i]].x;
         float y = g_pAreaVertices[vertexIndices[i]].y;
         int inside = 0;
-        WorldCompartments::iterator it(0);
-        for (it = Compartments(g_scene.world).begin(); it != Compartments(g_scene.world).end(); it++) {
+        CWorldObject::CompartmentList::iterator it(0);
+        for (it = g_scene.world->compartments.begin(); it != g_scene.world->compartments.end(); it++) {
             ISceneNode *compartment = (ISceneNode *)*it;
             IVolume *volume = (IVolume *)compartment->GetWorldBoundingVolume((ISceneNode::EVolumeType)0);
             volume->GetExtents(low, high);

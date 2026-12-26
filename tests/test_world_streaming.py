@@ -68,7 +68,7 @@ class WorldStreaming(unittest.TestCase):
             for status, count, cancelled in [(0, 256, 0), (1, 256, 0), (1, 256, 1),
                                               (1, 768, 0), (1, 896, 1)]:
                 with self.subTest(kind=kind, status=status, count=count, cancelled=cancelled):
-                    self.check('scene_WorldObjectRead', run)
+                    self.check('scene_world_object', run)
 
     def test_atomic_cancel(self):
         def run(r):
@@ -88,7 +88,7 @@ class WorldStreaming(unittest.TestCase):
             (5, 45, 1, 45, ['cancelop']),
         ]:
             with self.subTest(state=state, status=status):
-                self.check('scene_WorldObjectCancel', run)
+                self.check('scene_world_object', run)
 
     def test_cancel_request(self):
         def run(r):
@@ -107,7 +107,7 @@ class WorldStreaming(unittest.TestCase):
             (0, 13, 0, 19, ['FILESYS_close']), (1, 13, 18, 5, ['duplicate']),
         ]:
             with self.subTest(already=already, file=file, op=op):
-                self.check('scene_WorldObjectCancel', run)
+                self.check('scene_world_object', run)
 
     def test_cancel_immediately(self):
         def run(r):
@@ -144,7 +144,7 @@ class WorldStreaming(unittest.TestCase):
 
         for already, loaded in [(0, 0), (0, 1), (1, 1)]:
             with self.subTest(already=already, loaded=loaded):
-                self.check('scene_WorldObjectCancel', run)
+                self.check('scene_world_object', run)
 
     def test_acquire(self):
         def run(r):
@@ -177,7 +177,7 @@ class WorldStreaming(unittest.TestCase):
             (0, 1, 0, 11, 4), (1, 0, 1, 11, 4), (1, 1, 0, 99, 4), (1, 0, 0, 99, 1),
         ]:
             with self.subTest(shared=shared, queued=queued, capacity=capacity):
-                self.check('scene_WorldObjectAcquire', run)
+                self.check('scene_world_object', run)
 
     def test_start_loading(self):
         def run(r):
@@ -192,7 +192,7 @@ class WorldStreaming(unittest.TestCase):
             self.assertEqual((r.rd(REQ), memory(r, REQ + 4, 64)), (17, bytes(64)))
             return memory(r, WORLD, 320), memory(r, NODE, 76)
 
-        self.check('scene_WorldObjectStartLoading', run)
+        self.check('scene_world_object', run)
 
     def test_release_all(self):
         def run(r):
@@ -218,7 +218,7 @@ class WorldStreaming(unittest.TestCase):
             return r.trace, memory(r, WORLD, 224), memory(r, NODE, 12)
 
         for detail in (False, True):
-            self.check('scene_WorldObjectRelease', run)
+            self.check('scene_world_object', run)
 
     def test_begin_update(self):
         def run(r):
@@ -245,7 +245,7 @@ class WorldStreaming(unittest.TestCase):
             return r.trace, memory(r, DATA, 48)
 
         for streaming in (0, 1):
-            self.check('scene_WorldObjectUpdate', run)
+            self.check('scene_world_object', run)
 
     def test_service_empty_queue(self):
         def run(r):
@@ -259,7 +259,7 @@ class WorldStreaming(unittest.TestCase):
             self.assertEqual(memory(r, WORLD, 512), before)
             return r.trace, memory(r, WORLD, 512)
 
-        self.check('scene_WorldObjectStream', run)
+        self.check('scene_world_object', run)
 
     def test_service_reads_and_installs_compartment(self):
         def run(r):
@@ -344,7 +344,7 @@ class WorldStreaming(unittest.TestCase):
 
         for rtc, separate, detail in [(False, False, False), (True, False, True), (True, True, False)]:
             with self.subTest(rtc=rtc, separate=separate, detail=detail):
-                self.check('scene_WorldObjectStream', run)
+                self.check('scene_world_object', run)
 
     def test_service_wait_recycle_and_cancel(self):
         def run(r):
@@ -392,4 +392,4 @@ class WorldStreaming(unittest.TestCase):
 
         for resume in [False, True]:
             with self.subTest(resume=resume):
-                self.check('scene_WorldObjectStream', run)
+                self.check('scene_world_object', run)

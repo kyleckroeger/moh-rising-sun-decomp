@@ -54,7 +54,6 @@ storage angVelX
 storage angVelZ
 storage g_bHulkArms
 storage g_nextLipSyncSoldier
-storage _12CWorldObject.m_sCompartmentSize
 storage _9CAIStatus.s_paioAttacker
 storage _9CAIStatus.s_pTarget
 storage g_iGermanCreationQueueHeadIndex

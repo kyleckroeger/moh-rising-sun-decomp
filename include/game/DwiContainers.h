@@ -184,6 +184,8 @@ template <class T> class list {
     }
     void push_back(const T &value) { insert(end(), value); }
     int size() const { return count; }
+    int max_size() const { return capacity; } // The list never grows on its own. Name inferred.
+    T &front() { return head.next->data; }
     T &back() { return head.prev->data; }
     void pop_back() { erase(head.prev); }
     void pop_front() { erase(begin()); }

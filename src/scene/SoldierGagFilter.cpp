@@ -45,9 +45,9 @@ void CSoldierObject::SaveGagState() {
 }
 
 int CSoldierObject::IsInAnyOtherCompartment(int current) {
-    CWorldObject::CompartmentIterator it = g_scene.world->BeginCompartments();
-    CWorldObject::CompartmentIterator end = g_scene.world->EndCompartments();
-    for (; it != CWorldObject::CompartmentIterator(end); ++it) {
+    CWorldObject::CompartmentList::iterator it = g_scene.world->compartments.begin();
+    CWorldObject::CompartmentList::iterator end = g_scene.world->compartments.end();
+    for (; it != CWorldObject::CompartmentList::iterator(end); ++it) {
         if ((*it)->index != current) {
             CCollision collision;
             collision.first = *it;

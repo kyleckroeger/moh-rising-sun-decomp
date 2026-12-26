@@ -369,7 +369,7 @@ void LoadLevelPlayMovie_ForegroundThread() {
     }
     case 4: {
         float initial = 0.0f;
-        if (g_pWorld->streaming > 0) {
+        if (g_pWorld->requests.size() > 0) {
             ((ISceneNode *)g_pWorld)->BeginUpdate(1.0f);
             float percent = g_pWorld->compartmentCount ?
                 g_pWorld->progress / (float)(g_pWorld->compartmentCount * 3) : initial;
@@ -955,7 +955,7 @@ void Gameloop_Restart() {
     } else {
         g_OneShotLoadState = 2;
     }
-    while (g_pWorld->streaming > 0 || g_OneShotLoadState == 1) {
+    while (g_pWorld->requests.size() > 0 || g_OneShotLoadState == 1) {
         SYNCTASK_run(0);
         SoundSync();
         ((ISceneNode *)g_pWorld)->BeginUpdate(1.0f);

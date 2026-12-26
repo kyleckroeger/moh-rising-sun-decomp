@@ -353,7 +353,7 @@ the following runtime layout in `world_object.cpp`.
   `+0x70`. Their sentinel nodes start at `+0x60` and `+0x80`. The count
   of requests is the word already used as `streaming` by the foreground
   worker. The request begins eight bytes into its node.
-- `WorldRequest.h` uses the original nested name `CWorldObject::SRequest`
+- `WorldObject.h` uses the original nested name `CWorldObject::SRequest`
   and a scoped 68-byte view with a `CRtcFile` at `+0x34`. The field names
   and remaining types are inferred. The two pointers at `+0x2c` and
   `+0x30` expose only a byte count at offset four in the referenced data.
@@ -382,8 +382,8 @@ at `0x803075b0` and the streaming block to the world's separate pool when
 present. `ReleaseAll` removes the local collision volumes for selectors
 0 and 5 before destroying the remaining compartments and returning storage.
 
-[Acquire](../src/scene/WorldObjectAcquire.cpp) at `0x800c49b0` and
-[BeginUpdate](../src/scene/WorldObjectUpdate.cpp) at `0x800c6850` now
+[Acquire](../src/scene/world_object.cpp) at `0x800c49b0` and
+[BeginUpdate](../src/scene/world_object.cpp) at `0x800c6850` now
 match and link. Their 752 and 284 code bytes exclude the four bytes of
 read-only data verified with each function.
 
@@ -400,13 +400,13 @@ Inlining the compartment event and update helpers changed the order
 in which the optimizer considered those addresses. The helper names
 and reference parameters are reconstruction choices.
 
-[StartLoadingCompartment](../src/scene/WorldObjectStartLoading.cpp)
+[StartLoadingCompartment](../src/scene/world_object.cpp)
 at `0x800c4f78` matches and links all 460 bytes. Taking the address of
 `streaming` directly at the final append keeps the free-list load in the
 original order relative to request initialization. The list still starts
 at world offset `+0x70`.
 
-[`ServiceDataStreamer`](../src/scene/WorldObjectStream.cpp) matches and
+[`ServiceDataStreamer`](../src/scene/world_object.cpp) matches and
 links all 2,484 code bytes. Its 40-byte read-only section at `0x802a0310`
 also matches. See the [request states](#servicing-world-streaming-requests)
 for the buffer selection and callback sequence.
@@ -794,11 +794,11 @@ receiver addresses and flags.
 
 ## World object allocation
 
-The AI-assisted [world object unit](../src/scene/WorldConstructor.cpp)
+The AI-assisted [world object unit](../src/scene/world_object.cpp)
 covers the 2,568-byte constructor at `0x800c3d34` and the adjacent
 388-byte destructor. The
 [Frontline world object reference by kyleckroeger and contributors, CC0-1.0](https://github.com/kyleckroeger/moh-frontline-decomp/blob/9ce7833e4dab6dd788bb86b43216159d6b628b35/src/game/world_object_dtor.cpp)
-helped identify the pool and list roles. The [lifetime view](../include/game/WorldConstruction.h)
+helped identify the pool and list roles. The [class](../include/game/WorldObject.h)
 uses the existing DWI lists. It reserves four compartment nodes and five
 request nodes, and constructs the world volume with capacity eight.
 Both list specializations and the block pool share the allocator label

@@ -245,7 +245,7 @@ The six named BSS objects owned by these fragments are `g_GlobalCpt`
 `g_AnimLightManager` (108), `g_ProjectorSystemsDefs` (16) and
 `g_aClsnContacts` (14,400). Their addresses and extents are checked
 against the original symbols. The shared allocation label at `0x802a018c`
-belongs to `scene_WorldConstructor`. The 36-byte model-view lookup string
+belongs to `world_object.cpp`. The 36-byte model-view lookup string
 pool at `0x802a7838` belongs to `draw_context`. Both consumers
 recompile and verify their full pools using the respective owner's profile.
 

@@ -17,7 +17,11 @@ public:
         stream << words[16];
     }
     PartitionNode(const Serializable::NoInit&) {}
+#ifdef GAME_WHOLE_FILE
+    virtual const char* ClassName() const { return "PartitionNode"; }
+#else
     virtual const char* ClassName() const;
+#endif
     virtual void Serialize(Serialize::Any&);
     virtual unsigned int SizeOf() const;
 };
@@ -26,7 +30,11 @@ class BranchNode : public PartitionNode {
 public:
     Serializable* children[2];
     BranchNode(const Serializable::NoInit& tag) : PartitionNode(tag) {}
+#ifdef GAME_WHOLE_FILE
+    virtual const char* ClassName() const { return "BranchNode"; }
+#else
     virtual const char* ClassName() const;
+#endif
     virtual void Serialize(Serialize::Any&);
     virtual unsigned int SizeOf() const;
 };
@@ -39,7 +47,11 @@ public:
     Table* table;
     unsigned int unknown_4c;
     LeafNode(const Serializable::NoInit& tag) : PartitionNode(tag) {}
+#ifdef GAME_WHOLE_FILE
+    virtual const char* ClassName() const { return "LeafNode"; }
+#else
     virtual const char* ClassName() const;
+#endif
     virtual void Serialize(Serialize::Any&);
     virtual unsigned int SizeOf() const;
 };
