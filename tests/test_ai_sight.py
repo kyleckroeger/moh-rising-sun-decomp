@@ -83,7 +83,7 @@ class AISight(unittest.TestCase):
             ("Sniper", [(1, None, 1.2), (1, 1, 0.4), (2, 0, 1), (2, 1, 0.2)]),
             ("Bazooka", [(6, 0, 0.5), (6, 1, -0.3), (7, 1, -0.5), (8, 1, 0.5)]),
         ]:
-            self.check("ai_AITargeting" + kind, cases, run)
+            self.check("ai_AITargeting", cases, run)
 
     def test_grenade_segments(self):
         def run(r, distance, elevation, blocked, segments):
