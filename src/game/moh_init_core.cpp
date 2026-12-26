@@ -1,5 +1,6 @@
 // AI-assisted reconstruction from GR8E69 Moh3.cpp. See docs/GameLoop.md.
 #include "GameSettingsViews.h"
+#include "SceneNode.h"
 #include "LevelAllocationScope.h"
 #include "MohCore.h"
 #include "Color.h"

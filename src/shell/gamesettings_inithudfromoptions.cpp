@@ -1,5 +1,6 @@
 // CGameSettings: the settings singleton and its saved data.
 #include "GameSettingsViews.h"
+#include "SceneNode.h"
 
 void CGameSettings::InitHUDFromOptions(int player) {
     CPlayerHudView *view = (CPlayerHudView *)g_scene.GetPlayer(player);

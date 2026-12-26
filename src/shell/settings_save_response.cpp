@@ -1,5 +1,6 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/frontend-profile-reset.md.
 #include "GameSettingsViews.h"
+#include "SaveGameKeyboardPopup.h"
 
 void CGameSettings::PerformSavePointResponse() {
     if (savePointPending) {

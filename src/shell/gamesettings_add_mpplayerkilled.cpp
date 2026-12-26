@@ -1,5 +1,6 @@
 // CGameSettings: statistics and level records.
 #include "GameSettingsViews.h"
+#include "SceneNode.h"
 #include "Objectives.h"
 #include "Toilet.h"
 void iDebugMsg(const char *, ...);

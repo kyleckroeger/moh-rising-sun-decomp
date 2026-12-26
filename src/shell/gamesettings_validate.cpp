@@ -1,5 +1,7 @@
 // CGameSettings: the settings singleton and its saved data.
 #include "GameSettingsViews.h"
+#include "CVector3.h"
+#include "CQuaternion.h"
 
 void CGameSettings::Validate() {}
 void CGameSettings::SerializeValue(unsigned int &value, unsigned int bits) {

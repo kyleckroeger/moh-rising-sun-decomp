@@ -1,5 +1,6 @@
 // PauseMenu.cpp: pausing, restarting and leaving a level.
 #include "GameSettingsViews.h"
+#include "SceneNode.h"
 #include "Shell.h"
 extern "C" void *DWI_alloc(const char *, int, int);
 void SOUND_PauseAll(bool);
