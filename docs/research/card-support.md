@@ -14,7 +14,7 @@ The target is GR8E69 Disc 1 `MOH3RDVD.ELF`, SHA-256
 `fc9aeb766e79f58d2db8e6bd205c76a385952eab7e532c2f13809d3371283073`.
 Original symbols, instructions, static data and local Ghidra exports establish
 the functions and accessed fields. Exports and compiler experiments stay ignored.
-All units use the accepted `gc_interface_thread.json` ProDG 3.8.1 profile:
+All units use the accepted `gc_interface.json` ProDG 3.8.1 profile:
 `-O2 -G8 -fno-exceptions -fno-implicit-templates -fno-strength-reduce`.
 The historical compiler release remains unproven.
 

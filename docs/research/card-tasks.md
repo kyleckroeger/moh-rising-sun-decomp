@@ -42,10 +42,10 @@ imported for this batch. Original exports and compiler experiments remain ignore
   `0x802953d8`. They are weak copies of in-class functions, placed after all
   ordinary code; the link order gives them to `gc_interface.cpp`.
 
-The shared `gc_interface_thread.json` ProDG 3.8.1 profile is used for the library
+The shared `gc_interface.json` ProDG 3.8.1 profile is used for the library
 updates/helpers: `-O2 -G8 -fno-exceptions -fno-implicit-templates
 -fno-strength-reduce`. Public query and late task-manager comparisons inherit the
-existing `realmc_public.json` and `mc_task_manager_start.json` G0 profiles.
+existing `realmc_public.json` and `gc_interface.json` G0 profiles.
 These are working profiles, not proof of the historical compiler release.
 There are no function-specific flags, native instruction patches or discarded
 function bodies. Remaining differences include register allocation, store and
@@ -93,7 +93,7 @@ same scoped declarations previously embedded in the accepted StartTask source;
 that earlier function must still match in the complete build. EndTask restores
 the interrupted-task stack and adjusts the public-TRC count.
 
-The eight-byte [retail assertion](../../src/memorycard/mc_task_singleton.cpp)
+The eight-byte [retail assertion](../../src/memorycard/gc_interface.cpp)
 matches and links. It tests the task pointer in register 4, updates CR0
 and returns without touching task or manager memory. A disabled assertion
 guarded by the public task ID range reproduces those two instructions.

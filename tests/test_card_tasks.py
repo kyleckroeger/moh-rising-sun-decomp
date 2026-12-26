@@ -285,8 +285,8 @@ class CardTaskTests(unittest.TestCase):
     def test_memvectors(self):self.cases('memvectors',itertools.product(['SetMemVectors','SetSizeMemVectors','DefaultSizeAlloc','DefaultSizeFree','AllocateMem','AllocateMemSize','FreeMem','FreeMemSize'],[0,1,4096]),memvectors)
     def test_block(self):self.cases('blockcalculator',itertools.product(['Init','Clear','SetFileInfo'],[0,3,-1],[-4,0,8]),block)
     def test_block_result(self):self.cases('blockcalculator',[('GetResult',n,0) for n in [0,3,-1]],block)
-    def test_task_end(self):self.cases('mc_task_end',itertools.product([-1,0,1,3,16],[0,1]),task_end)
-    def test_singleton(self):self.cases('mc_task_singleton',[0,FILE],singleton)
+    def test_task_end(self):self.cases('gc_interface',itertools.product([-1,0,1,3,16],[0,1]),task_end)
+    def test_singleton(self):self.cases('gc_interface',[0,FILE],singleton)
     def test_create(self):self.cases('gc_driver',itertools.product([0,-2,-3,-4,-5,-6,-7,-8,-9,-10,-11,-12,-13,-14,-128],[0,2]),create)
     def test_checksum(self):self.cases('gc_driver',itertools.product([0,1,7,8,9,24],[0,1,2,4],[0,1]),checksum)
     def test_buffered_write(self):

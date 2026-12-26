@@ -185,17 +185,6 @@ storage _Q24EAGL7GeoPrim.gLastCompBlockIdx, 4, -1
 small FONTstand
 small MEM_allocfailcallback
 small mb_default
-small _6Realmc.ROOT_DIRECTORY_NAME
-small _Q26Realmc11GCInterface.mReadFailed
-small _Q26Realmc11GCInterface.mWriteFailed
-small _Q26Realmc11GCInterface.mNoCheckingCardWarning
-small _Q26Realmc11GCInterface.mpDriver
-small _Q26Realmc11GCInterface.mUserMsg
-small _Q26Realmc11GCInterface.mpLocale
-small _Q26Realmc11GCInterface.mStackBuffer
-small _Q26Realmc11GCInterface.mStackSize
-small _Q26Realmc11GCInterface.mExitThread
-small _Q26Realmc11GCInterface.mpNewTaskMsg
 small giPADStarted
 small OldCallBack
 small vblticks

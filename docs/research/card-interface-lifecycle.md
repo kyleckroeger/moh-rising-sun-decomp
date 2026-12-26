@@ -19,7 +19,7 @@ exports used as research aids. Bulk exports, native objects and experiments stay
 ignored. Names of fields, helper views and unknown virtual slots are descriptive;
 they are not recovered historical declarations.
 
-The card units use the accepted `gc_interface_thread.json` ProDG 3.8.1 profile:
+The card units use the accepted `gc_interface.json` ProDG 3.8.1 profile:
 `-O2 -G8 -fno-exceptions -fno-implicit-templates -fno-strength-reduce`.
 The REAL utilities use the existing `ea_exit.json` / `ea_ipad.json` profiles with
 the same flags and their established include paths. The CODEC destructor uses

@@ -168,10 +168,10 @@ verified with its four-byte constructor-table slot.
 | `Moh3SoundEvent.cpp` 1427 | `0x80166e54` | `0x80167984` | 2,200 | `0x80295ab8` |
 | `handlerSaveSlotBase.cpp` 1924 | `0x8019a82c` | `0x8019aa30` | 544 | `0x80295adc` |
 
-The [GameCube interface](../src/startup/startup_gc_interface.cpp) follows the
+The [GameCube interface](../src/memorycard/gc_interface.cpp) follows the
 existing [card profile](Memory.md). It initializes the small-data default card,
 block calculator, timer, manager, find result, 23 task objects and final message.
-The [startup view](../include/game/RealmcStartup.h) names task storage after the
+The [library header](../include/game/RealmcGCInterface.h) names task storage after the
 symbols in the target. It distinguishes tasks by their card operations, IDs and
 initialized tails. The field names and shared constructor shapes are inferred.
 The compiler emits the table changes as each base or derived constructor runs.

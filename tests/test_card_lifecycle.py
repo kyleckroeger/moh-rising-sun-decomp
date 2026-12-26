@@ -175,8 +175,8 @@ class CardLifecycleTests(unittest.TestCase):
     def test_interface(self):
         self.cases('interfaceimp',interface,itertools.product(['ctor','dtor'],range(4)))
         self.cases('interfaceimp',interface,[('base',i) for i in range(4)])
-    def test_constructor(self):self.cases('gc_interface_constructor',constructor,itertools.product([False,True],repeat=2))
-    def test_delivery(self):self.cases('gc_message_delivery',delivery,itertools.product([0,1],[0,1,2],[0,5,-3,0x7fffffff],range(4),[0,1]))
+    def test_constructor(self):self.cases('gc_interface',constructor,itertools.product([False,True],repeat=2))
+    def test_delivery(self):self.cases('gc_interface',delivery,itertools.product([0,1],[0,1,2],[0,5,-3,0x7fffffff],range(4),[0,1]))
     def test_devices(self):
         self.cases('MemoryCardDeviceGC',devices,itertools.product(['default','params'],[0,1,0xffffffff],[0,1,65535,65536]))
         self.cases('MemoryCardDeviceGC',devices,[('dtor',i,0) for i in range(4)])

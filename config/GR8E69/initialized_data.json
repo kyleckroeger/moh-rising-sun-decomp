@@ -70,8 +70,7 @@
     ".rodata.pool_802bdafc": ["0x802bdafc", 32, null],
     ".rodata.pool_802bdc20": ["0x802bdc20", 60, null],
     ".rodata.pool_802be210": ["0x802be210", 92, null],
-    ".rodata.pool_802beae0": ["0x802beae0", 24, null],
-    ".rodata.pool_802bf530": ["0x802bf530", 28, null]
+    ".rodata.pool_802beae0": ["0x802beae0", 24, null]
   },
   "script": {
     ".rodata.crcTable": ["0x802b7fc0", 1024],
@@ -142,17 +141,7 @@
     ".data._vt.Q28EAGLAnim15FnDeltaLerpChan": ["0x802ecfd0", 184],
     ".data._vt.Q28EAGLAnim11FnDeltaChan": ["0x802ed088", 184],
     ".data._vt.Q28EAGLAnim16FnRawPoseChannel": ["0x802ed1e0", 184],
-    ".data._vt.Q28EAGLAnim13FnPoseBlender": ["0x802ed298", 160],
-    ".data._vt.Q26Realmc11GCInterface": ["0x802ed758", 264],
-    ".data._vt.Q26Realmc17TaskTrcDeleteFile": ["0x802ed878", 32],
-    ".data._vt.Q26Realmc15TaskTrcLoadFile": ["0x802ed898", 32],
-    ".data._vt.Q26Realmc16TaskTrcListFiles": ["0x802ed8b8", 32],
-    ".data._vt.Q26Realmc15TaskTrcSaveFile": ["0x802ed8d8", 32],
-    ".data._vt.Q26Realmc18TaskTrcGetCardInfo": ["0x802ed8f8", 32],
-    ".data._vt.Q26Realmc16TaskTrcStartGame": ["0x802ed918", 32],
-    ".data._vt.Q26Realmc7TaskTrc": ["0x802ed938", 32],
-    ".data._vt.Q26Realmc6GcTask": ["0x802ed958", 24],
-    ".data._vt.Q26Realmc11TaskManager": ["0x802ed970", 40]
+    ".data._vt.Q28EAGLAnim13FnPoseBlender": ["0x802ed298", 160]
   },
   "eagl": {
     ".data._Q212EAGLInternal20RenderContextPrivate.gMessageQueue": ["0x802cdbe0", 32],
@@ -368,17 +357,6 @@
     ".sdata.FONTstand": ["0x80451224", 4],
     ".sdata.MEM_allocfailcallback": ["0x80451250", 4],
     ".sdata.mb_default": ["0x80451254", 4],
-    ".sdata._6Realmc.ROOT_DIRECTORY_NAME": ["0x80451258", 4],
-    ".sdata._Q26Realmc11GCInterface.mReadFailed": ["0x80451260", 4],
-    ".sdata._Q26Realmc11GCInterface.mWriteFailed": ["0x80451264", 4],
-    ".sdata._Q26Realmc11GCInterface.mNoCheckingCardWarning": ["0x80451268", 4],
-    ".sdata._Q26Realmc11GCInterface.mpDriver": ["0x8045126c", 4],
-    ".sdata._Q26Realmc11GCInterface.mUserMsg": ["0x80451270", 4],
-    ".sdata._Q26Realmc11GCInterface.mpLocale": ["0x80451274", 4],
-    ".sdata._Q26Realmc11GCInterface.mStackBuffer": ["0x80451278", 4],
-    ".sdata._Q26Realmc11GCInterface.mStackSize": ["0x8045127c", 4],
-    ".sdata._Q26Realmc11GCInterface.mExitThread": ["0x80451280", 4],
-    ".sdata._Q26Realmc11GCInterface.mpNewTaskMsg": ["0x80451284", 4],
     ".sdata.giPADStarted": ["0x804512b8", 4],
     ".sdata.OldCallBack": ["0x804512bc", 4],
     ".sdata.vblticks": ["0x804512c0", 4],

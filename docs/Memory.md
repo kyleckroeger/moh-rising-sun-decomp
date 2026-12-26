@@ -152,7 +152,7 @@ The library has one definition of each class, in four headers:
 
 The split follows the string pools: `gc_interface.cpp`, `public.cpp`, `trctasks.cpp`, `tasks.cpp` and
 `gc_driver.cpp` each repeat the signatures `s` to `ssddsdd` of the inline message helpers, and the library's other
-files and `MemoryCardGC.cpp` have none. The header names are ours.
+files and `MemoryCardGC.cpp` have none. The header names are ours. All ten library files are whole.
 
 The FILE symbols place `UpdateTaskTrc*` in `trctasks.cpp`, `UpdateTask*` and `Find` in `tasks.cpp`, and
 `InterfaceImp` in `interfaceimp.cpp`. The functions at `0x80294f2c-0x80295954` are weak copies of in-class

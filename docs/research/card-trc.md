@@ -31,7 +31,7 @@ Original exports, diagnostic objects and compiler experiments remain ignored.
 `trctasks.cpp` interval `0x8020f9f4–0x80213700`. The previously separate
 CardExists, GetCardInfo and ListFiles comparisons are removed from the registry
 and maintained in this unit. Its compiler profile is inherited from
-`gc_interface_thread.json`: ProDG 3.8.1 with
+`gc_interface.json`: ProDG 3.8.1 with
 `-O2 -G8 -fno-exceptions -fno-implicit-templates -fno-strength-reduce`.
 This is a working profile, not proof of the historical compiler release.
 

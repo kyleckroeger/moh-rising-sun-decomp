@@ -230,7 +230,7 @@ class CardSupportTests(unittest.TestCase):
         cases += [(mask,task,n,mutate) for mask,task,n,mutate in itertools.product([0,21,68,384,1023],[1,6],[-1,0,1,3,4,5,6,7,8],[False,True])]
         self.cases('trctasks',options,cases)
     def test_small_helpers(self):
-        for unit,kind,values in [('realmc_locale','locale_ctor',[0]),('realmc_locale','locale_dtor',range(4)),('realmc_locale','file',[0,DATA]),('realmc_locale','length',[None,[],[1],[0x10000,65,0x1ffff]]),('trctasks','slot',[-1,0,1,2]),('message_destructor','message_dtor',range(4)),('gc_driver','device_dtor',range(4)),('blockcalculator','block_ctor',[0]),('blockcalculator','block_dtor',range(4)),('block_base_destructor','block_base_dtor',range(4))]:
+        for unit,kind,values in [('realmc_locale','locale_ctor',[0]),('realmc_locale','locale_dtor',range(4)),('realmc_locale','file',[0,DATA]),('realmc_locale','length',[None,[],[1],[0x10000,65,0x1ffff]]),('trctasks','slot',[-1,0,1,2]),('gc_interface','message_dtor',range(4)),('gc_driver','device_dtor',range(4)),('blockcalculator','block_ctor',[0]),('blockcalculator','block_dtor',range(4)),('gc_interface','block_base_dtor',range(4))]:
             self.cases(unit,simple,[(kind,v) for v in values])
     def test_card_names(self):self.cases('realmc_public',card_name,itertools.product([False,True],[0,1,7],[0,1,4,16,192],[0,1,3,50]))
     def test_driver_lifecycle(self):self.cases('gc_driver',lifecycle,itertools.product([False,True],range(4),[False,True],[False,True]))

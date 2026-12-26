@@ -327,9 +327,9 @@ class StaticInitialization(unittest.TestCase):
         self.assertEqual((r.rd(pool), r.rd(pool + 4)), (start, 1228))
 
     def test_card_task_startup(self):
-        binary = native("startup_gc_interface")
+        binary = native("gc_interface")
         if not (binary / "compiled.elf").exists():
-            self.skipTest("Build startup_gc_interface first")
+            self.skipTest("Build gc_interface first")
         r = Run(binary)
         r.rw(13, ppc.symbols["_SDA_BASE_"]["address"])
         symbols = addresses(manifest("gc_interface"))
