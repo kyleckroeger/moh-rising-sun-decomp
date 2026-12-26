@@ -38,10 +38,10 @@ argument at `+0xc8`; the scoped record views name only the fields read below.
 
 | Manifest | Functions | Code bytes |
 | --- | --- | ---: |
-| `projectile_tracer`, `thrown_collision_id` | `GetCollisionId` (both) return the collision ID at `+0x40` | 16 |
-| `projectile_exclusion_pair` | `CProjectileBullet::SetExclusionPair` (empty) | 4 |
-| `projectile_set_damage` | `SetDamage` writes record `+76` | 12 |
-| `projectile_accessors` | `GetDamage` (record `+76`), `GetFiredBy` (`+0xe0`), `AsProjectile`, `SetDrawForward` (bit 28 of the word at `+0x10c`) | 40 |
+| `projectilebullet`, `thrown_collision_id` | `GetCollisionId` (both) return the collision ID at `+0x40` | 16 |
+| `projectilebullet` | `CProjectileBullet::SetExclusionPair` (empty) | 4 |
+| `projectilebullet` | `SetDamage` writes record `+76` | 12 |
+| `projectilebullet` | `GetDamage` (record `+76`), `GetFiredBy` (`+0xe0`), `AsProjectile`, `SetDrawForward` (bit 28 of the word at `+0x10c`) | 40 |
 | `thrown_setters` | `SetDamage` (record `+92`), `SetBlastRadius` (record `+96`), `SetExplosionParticleSystem` (word array at `+0x264` indexed by type) | 40 |
 | `thrown_collision_light` | `IsCollisionEnabled` (returns 1), `GetAttachedLight` (`+0x254`) | 16 |
 | `thrown_accessors` | `GetDamage` (record `+92`), `GetFiredBy` (`+0xe0`), `AsThrown` | 24 |
@@ -123,7 +123,7 @@ and tests three rays, adjusting the sample heights for crouching players, soldie
 look positions and the height-flip predicate. Understanding these operations
 does not establish complete class layouts.
 
-`SetScaled` and `SetSum` in `projectile_tracer.cpp` are descriptive inline helpers; the
+`SetScaled` and `SetSum` in `projectilebullet.cpp` are descriptive inline helpers; the
 original store and reload order requires a by-reference result, but their names and
 their existence as functions are inferred.
 
@@ -288,16 +288,13 @@ The tests stub matrix operations and mesh drawing.
 
 ## Projectile tracers
 
-The AI-assisted [projectile source](../src/bullets/projectile_tracer.cpp) matches
+The AI-assisted [projectile source](../src/bullets/projectilebullet.cpp) matches
 the 1,836-byte `ExecuteDraw` at `0x8014e41c`. It forms a strip from the projectile
 fiber and the camera direction. A near-parallel view switches to the camera
-up vector. The source covers one contiguous run of `projectilebullet.cpp`, from the
-class setup at `0x8014d474` through this function, because they share the 192-byte
-constant pool at `0x802a8d90` and the guard numbering of one file. The texture
-archive has the first guard; the arrays `v` and `c` share the second. `v` starts on
-a 16-byte boundary, four bytes after the first guard. The source states that
-alignment, which is inferred from the gap. With it, the 240 bytes of
-uninitialized storage end exactly where `g_TracerColor` begins.
+up vector. The texture
+archive has the first guard; the arrays `v` and `c` share the second. `v`, `g_TracerColor`
+and `g_pTracerRenderer` start on 16-byte boundaries behind gaps in the uninitialized
+storage. The source states that alignment, which is inferred from the gaps.
 
 Eight isolated cases cover
 missing inputs, width and length cutoffs, long and short segments, forward
@@ -363,7 +360,7 @@ by the single smoke or three-effect variants retain their old values.
 
 ## Bullet lifetimes
 
-[Base](../src/bullets/bullet.cpp), [projectile](../src/bullets/ProjectileLifetime.cpp) and
+[Base](../src/bullets/bullet.cpp), [projectile](../src/bullets/projectilebullet.cpp) and
 [thrown](../src/bullets/ThrownLifetime.cpp) constructors and destructors
 are complete. [Bullet.h](../include/game/Bullet.h) gives the classes
 their second base, whose `IGameObject` table is at +0x3c, and the two inline fibers.

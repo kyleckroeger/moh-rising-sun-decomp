@@ -165,15 +165,25 @@ class CProjectileBullet : public CBullet {
     virtual void OnCollision(const CCollision &);
     virtual int IsVisible(CDrawContext &) const;
     virtual void GetVelocity(CVector3 &);
+    virtual EClsnId GetCollisionId() const;
+    virtual void SetExclusionPair(ISceneNode *);
+    virtual void SetDamage(float);
+
+#ifdef GAME_WHOLE_FILE
+    virtual IVolume *GetLocalBoundingVolume(ISceneNode::EVolumeType) const { return (IVolume *)&localVolume; }
+    virtual IVolume *GetWorldBoundingVolume(ISceneNode::EVolumeType) const { return (IVolume *)&worldVolume; }
+    virtual float GetDamage() const { return properties->damage; }
+    virtual ISceneNode *GetFiredBy() const { return owner.Get(); }
+    virtual CProjectileBullet *AsProjectile() { return this; }
+    virtual void SetDrawForward(bool forward) { flags.drawForward = forward; }
+#else
     virtual IVolume *GetLocalBoundingVolume(ISceneNode::EVolumeType) const;
     virtual IVolume *GetWorldBoundingVolume(ISceneNode::EVolumeType) const;
-    virtual EClsnId GetCollisionId() const;
     virtual float GetDamage() const;
     virtual ISceneNode *GetFiredBy() const;
     virtual CProjectileBullet *AsProjectile();
-    virtual void SetExclusionPair(ISceneNode *);
-    virtual void SetDamage(float);
     virtual void SetDrawForward(bool);
+#endif
 };
 
 class CThrownBullet : public CBullet {

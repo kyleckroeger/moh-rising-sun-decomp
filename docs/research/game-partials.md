@@ -15,7 +15,7 @@ profile turns into the original instructions. No compiler flags changed.
 
 ## Projectile source joined
 
-[`projectile_tracer.cpp`](../../src/bullets/projectile_tracer.cpp) now holds one
+[`projectilebullet.cpp`](../../src/bullets/projectilebullet.cpp) now holds one
 contiguous run of `projectilebullet.cpp`, `0x8014d474` to `0x8014eb48`. Seven former
 units are joined there because they share the constant pool at `0x802a8d90` and one
 sequence of static guards. [Bullets.md](../Bullets.md#projectile-tracers) describes

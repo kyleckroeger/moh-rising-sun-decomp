@@ -107,4 +107,4 @@ class BulletDrawing(unittest.TestCase):
 
         for case in ('null', 'camera', 'hidden', 'short', 'normal', 'ahead', 'limited', 'parallel'):
             with self.subTest(case=case):
-                self.check('projectile_tracer', execute)
+                self.check('projectilebullet', execute)

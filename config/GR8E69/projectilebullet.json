@@ -1,0 +1,391 @@
+{
+  "id": "projectilebullet",
+  "source": "src/bullets/projectilebullet.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8014d31c",
+      "size": 6840
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a8c68",
+      "size": 576
+    },
+    {
+      "name": ".bss",
+      "address": "0x80330b20",
+      "size": 272,
+      "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.17CProjectileBullet.11IGameObject",
+      "address": "0x802ea1f0",
+      "size": 32,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.17CProjectileBullet",
+      "address": "0x802ea210",
+      "size": 840,
+      "target_name": ".data"
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295aac",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__17CProjectileBullet",
+      "address": "0x8014d31c",
+      "size": 220,
+      "binding": 1
+    },
+    {
+      "name": "_._17CProjectileBullet",
+      "address": "0x8014d3f8",
+      "size": 124,
+      "binding": 1
+    },
+    {
+      "name": "__tcf_0",
+      "address": "0x8014d474",
+      "size": 44,
+      "binding": 0
+    },
+    {
+      "name": "InitClass__17CProjectileBulletP7CScreen",
+      "address": "0x8014d4a0",
+      "size": 288,
+      "binding": 1
+    },
+    {
+      "name": "ShutdownClass__17CProjectileBullet",
+      "address": "0x8014d5c0",
+      "size": 68,
+      "binding": 1
+    },
+    {
+      "name": "Init__17CProjectileBullet22EProjectileBulletTypesP33ProjectileBulletProperties_structRC8CVector3T3f7EClsnIdfP10ISceneNodeb",
+      "address": "0x8014d604",
+      "size": 1688,
+      "binding": 1
+    },
+    {
+      "name": "MarkForDestruction__17CProjectileBulleti",
+      "address": "0x8014dc9c",
+      "size": 116,
+      "binding": 1
+    },
+    {
+      "name": "Destroy__17CProjectileBullet",
+      "address": "0x8014dd10",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "Shutdown__17CProjectileBullet",
+      "address": "0x8014dd3c",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "OnCollision__17CProjectileBulletRC10CCollision",
+      "address": "0x8014dd6c",
+      "size": 152,
+      "binding": 1
+    },
+    {
+      "name": "BeginUpdate__17CProjectileBulletf",
+      "address": "0x8014de04",
+      "size": 276,
+      "binding": 1
+    },
+    {
+      "name": "AttemptUpdate__17CProjectileBulletf",
+      "address": "0x8014df18",
+      "size": 400,
+      "binding": 1
+    },
+    {
+      "name": "CommitUpdate__17CProjectileBullet",
+      "address": "0x8014e0a8",
+      "size": 220,
+      "binding": 1
+    },
+    {
+      "name": "Penetrate__17CProjectileBulletRC10CCollision",
+      "address": "0x8014e184",
+      "size": 392,
+      "binding": 1
+    },
+    {
+      "name": "GetCollisionId__C17CProjectileBullet",
+      "address": "0x8014e30c",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "Draw__17CProjectileBulletR12CDrawContext",
+      "address": "0x8014e314",
+      "size": 264,
+      "binding": 1
+    },
+    {
+      "name": "ExecuteDraw__17CProjectileBulletR12CDrawContextPPv",
+      "address": "0x8014e41c",
+      "size": 1836,
+      "binding": 1
+    },
+    {
+      "name": "IsVisible__C17CProjectileBulletR12CDrawContext",
+      "address": "0x8014eb48",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "GetScriptBulletType__C17CProjectileBullet",
+      "address": "0x8014eb6c",
+      "size": 368,
+      "binding": 1
+    },
+    {
+      "name": "SetExclusionPair__17CProjectileBulletP10ISceneNode",
+      "address": "0x8014ecdc",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "GetVelocity__17CProjectileBulletR8CVector3",
+      "address": "0x8014ece0",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "SetDamage__17CProjectileBulletf",
+      "address": "0x8014ed3c",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x8014ed48",
+      "size": 40,
+      "binding": 0
+    },
+    {
+      "name": "GetLocalBoundingVolume__C17CProjectileBulletQ210ISceneNode11EVolumeType",
+      "address": "0x8014ed70",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "GetWorldBoundingVolume__C17CProjectileBulletQ210ISceneNode11EVolumeType",
+      "address": "0x8014ed78",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "GetDamage__C17CProjectileBullet",
+      "address": "0x8014ed80",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "GetFiredBy__C17CProjectileBullet",
+      "address": "0x8014ed8c",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AsProjectile__17CProjectileBullet",
+      "address": "0x8014ed94",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "SetDrawForward__17CProjectileBulletb",
+      "address": "0x8014ed98",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "_GLOBAL_.I.__17CProjectileBullet",
+      "address": "0x8014eda8",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "__7CBullet": "0x8014cfbc",
+    "_vt.9IObserver": "0x802e9aa0",
+    "_vt.t7WeakPtr2Z10ISceneNodei12": "0x802ea558",
+    "_vt.9CVolFiber": "0x802e9890",
+    "_._9CVolFiber": "0x80140e54",
+    "_._9IObserver": "0x8014ad64",
+    "_._7CBullet": "0x8014d070",
+    "_._Q24EAGL3TAR": "0x801e0ae0",
+    "_12EAGLInternal.EAGLMalloc": "0x802d2e08",
+    "__Q24EAGL12DrawTextured": "0x801e6de0",
+    "Init__Q24EAGL12DrawTextured": "0x801e6fec",
+    "GetState__Q24EAGL12DrawTextured": "0x801e84fc",
+    "SetTransparencyMethod__Q24EAGL12GeoPrimStateQ24EAGL18TransparencyMethod": "0x801df238",
+    "SetAlphaBlendMode__Q24EAGL12GeoPrimStateQ24EAGL14AlphaBlendMode": "0x801df1f8",
+    "SetDepthTestMethod__Q24EAGL12GeoPrimStateQ24EAGL15DepthTestMethod": "0x801df1ec",
+    "SetAlphaCompareValue__Q24EAGL12GeoPrimStatei": "0x801df210",
+    "SetAlphaTestMethod__Q24EAGL12GeoPrimStateQ24EAGL15AlphaTestMethod": "0x801df21c",
+    "SetZWritesEnable__Q24EAGL21GeoPrimStateExtensionb": "0x801df2d0",
+    "TLT_LoadFileNormal__FPCcPii": "0x801a9abc",
+    "__Q24EAGL3TARPC5SHAPE": "0x801e09cc",
+    "atexit": "0x80264e58",
+    "SetClampMode__Q24EAGL3TARQ24EAGL9ClampMode": "0x801e0b6c",
+    "SetTexture__Q24EAGL12DrawTexturedPQ24EAGL3TAR": "0x801e7bf0",
+    "_._Q24EAGL12DrawTextured": "0x801e6ed8",
+    "g_scene": "0x803e6d90",
+    "Init__7CBulletb": "0x8014d0ac",
+    "IncludeCollision__6CSceneRC10ISceneNodeT1": "0x8014792c",
+    "MathFunRandomReal__Fff": "0x80133a54",
+    "AddObserver__8ISubjectP9IObserver": "0x8014ae44",
+    "BuildTrans__7CMatrixRC8CVector3": "0x8007ade8",
+    "sqrtf": "0x80270538",
+    "SetFront__7CMatrixRC8CVector3": "0x8007ae44",
+    "SetRight__7CMatrixRC8CVector3": "0x8007ae28",
+    "SetUp__7CMatrixRC8CVector3": "0x8007ae60",
+    "Add__6CSceneR10ISceneNodeP10ISceneNode": "0x80146e08",
+    "Set__9CVolFiberRC8CVector3T1": "0x801411c8",
+    "GetPlayer__C6CScenei": "0x8014ac08",
+    "TransformedCopy__9CVolFiberRC7IVolumeRC7CMatrix": "0x80140ed4",
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "g_bCoopMultiplayer": "0x802c1b2c",
+    "g_NumPlayers": "0x802c1b3c",
+    "__10CCollision": "0x80133bd4",
+    "ExcludeCollision__6CSceneRC10ISceneNodeT1i": "0x801476b0",
+    "_._10CCollision": "0x80133d10",
+    "MarkForDestruction__8ISubjecti": "0x8014ad2c",
+    "Remove__6CSceneR10ISceneNode": "0x80146e9c",
+    "g_pBulletFactory": "0x803e7568",
+    "DestroyBullet__14CBulletFactoryP7CBullet": "0x801501c8",
+    "Shutdown__7CBullet": "0x8014d114",
+    "SetPos__7CMatrixRC8CVector3": "0x8007ae7c",
+    "GetExtents__C9CVolFiberR8CVector3T1": "0x80142150",
+    "AddCommand__12CDrawContext11ERenderBinsRC11DrawCommand": "0x8012ea14",
+    "GetStart__C9CVolFiber": "0x8014128c",
+    "GetEnd__C9CVolFiber": "0x801412bc",
+    "Begin__Q24EAGL12DrawTexturedQ24EAGL13PrimitiveType": "0x801e7578",
+    "AddVertex__Q24EAGL12DrawTexturedRC6COORD3RCQ24EAGL6ColourRC6COORD2": "0x801e7974",
+    "End__Q24EAGL12DrawTextured": "0x801e772c",
+    "InternalFlush__Q24EAGL12DrawTextured": "0x801e8414",
+    "TestVisibility__C9CVolFiberR12CDrawContext": "0x80142004",
+    "DebugMsg__FPCce": "0x80279094",
+    "IGO_Recycle__11IGameObject": "0x8028160c",
+    "HandleEvent__9IObserverP8ISubject13ESubjectEvent": "0x8014ae84",
+    "GetTMLocalToWorld__C7CBulletR7CMatrix": "0x8014d2a4",
+    "GetPosition__C7CBulletR8CVector3": "0x8014d164",
+    "GetRightward__C7CBulletR8CVector3": "0x8014d1b4",
+    "GetForward__C7CBulletR8CVector3": "0x8014d204",
+    "IsDrawEnabled__C7CBullet": "0x8014d15c",
+    "AsBullet__7CBullet": "0x8014d2d0",
+    "AsBullet__C7CBullet": "0x8014d2d4",
+    "GetUp__C7CBulletR8CVector3": "0x8014d254",
+    "AsThrown__7CBullet": "0x8014d2f4",
+    "SetBlastRadius__7CBulletf": "0x8014d314",
+    "SetExplosionParticleSystem__7CBulletUlQ27CBullet23EXPLOSION_PARTICLE_TYPE": "0x8014d318"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "projectilebullet.cpp",
+  "original_file_index": 1351,
+  "weak_copies": [
+    "UpdateAI__10ISceneNodef",
+    "CommitAI__10ISceneNode",
+    "UpdateCollisionVolumes__10ISceneNode",
+    "Constrain__10ISceneNodef",
+    "PostUpdate__10ISceneNodef",
+    "Attach__10ISceneNodeR10ISceneNodeP7CMatrixUi",
+    "Detach__10ISceneNode",
+    "GetWorldLinearVelocity__C10ISceneNode",
+    "GetCentroid__C10ISceneNodeR8CVector3",
+    "GetUpward__C10ISceneNodeR8CVector3",
+    "SetDrawEnabled__10ISceneNodeb",
+    "SetCollisionId__10ISceneNode7EClsnId",
+    "GetScriptObject__C10ISceneNode",
+    "TriggerScriptEvent__10ISceneNodeiPvb",
+    "HandleBulletCollision__10ISceneNodeP7CBulletRC10CCollision",
+    "AsMovingNode__16IMovingSceneNode",
+    "AsMovingNode__C16IMovingSceneNode",
+    "AsStaticObject__10ISceneNode",
+    "AsStaticObject__C10ISceneNode",
+    "AsHierObject__10ISceneNode",
+    "AsHierObject__C10ISceneNode",
+    "AsWorldObject__10ISceneNode",
+    "AsWorldObject__C10ISceneNode",
+    "AsAnimObject__10ISceneNode",
+    "AsAnimObject__C10ISceneNode",
+    "AsSoldierObject__10ISceneNode",
+    "AsSoldierObject__C10ISceneNode",
+    "AsPlayerObject__10ISceneNode",
+    "AsPlayerObject__C10ISceneNode",
+    "AsAnimatedPlayerObject__10ISceneNode",
+    "AsAnimatedPlayerObject__C10ISceneNode",
+    "AsPlayerWeaponObject__10ISceneNode",
+    "AsPlayerWeaponObject__C10ISceneNode",
+    "AsLight__10ISceneNode",
+    "AsLight__C10ISceneNode",
+    "AsProjector__10ISceneNode",
+    "AsProjector__C10ISceneNode",
+    "AsCollisionVolume__10ISceneNode",
+    "AsCollisionVolume__C10ISceneNode",
+    "AsBotObject__10ISceneNode",
+    "AsBotObject__C10ISceneNode",
+    "GetAIDoodad__10ISceneNode",
+    "GetAIDoodad__C10ISceneNode",
+    "GetAIObject__10ISceneNode",
+    "SetAttachedLight__10ISceneNodeP6CLightRC8CVector3",
+    "GetAttachedLight__C10ISceneNode",
+    "SerializeSaveData__10ISceneNode",
+    "Reset__16IMovingSceneNode",
+    "Halt__16IMovingSceneNode",
+    "ApplyForceTo__16IMovingSceneNodeRC8CVector3f",
+    "SetTMLocalToWorld__16IMovingSceneNodeRC7CMatrix",
+    "PreTransform__16IMovingSceneNodeRC7CMatrix",
+    "Transform__16IMovingSceneNodeRC7CMatrix",
+    "Move__16IMovingSceneNodeRC8CVector3",
+    "Rotate__16IMovingSceneNodeRC8CVector3f",
+    "Pitch__16IMovingSceneNodef",
+    "Roll__16IMovingSceneNodef",
+    "Yaw__16IMovingSceneNodef",
+    "SetPosition__16IMovingSceneNodeRC8CVector3",
+    "SetBasis__16IMovingSceneNodeRC8CVector3N21",
+    "Orthonormalize__16IMovingSceneNode",
+    "EnterLightVolume__16IMovingSceneNodeP14BPDLightVolume",
+    "ExitLightVolume__16IMovingSceneNodeP14BPDLightVolume",
+    "GetLightVolume__16IMovingSceneNode",
+    "SetLightVolumeTransitionDuration__16IMovingSceneNodef",
+    "GetName__16IMovingSceneNode",
+    "GetTeam__16IMovingSceneNode",
+    "GetPlayerIndex__16IMovingSceneNode"
+  ]
+}

@@ -1,16 +1,36 @@
-// Projectile bullets, from their class setup through the tracer draw.
-// AI-assisted reconstruction from GR8E69; see docs/Bullets.md.
+// AI-assisted reconstruction from GR8E69 projectilebullet.cpp: bullets that fly straight, and their tracers. See docs/Bullets.md.
+#include "EAGLGCBuffer.h"
+#include "EAGLDrawObject.h"
+#include "profile.h"
+#include <map>
+#include "DwiContainers.h"
+#include "Sphere.h"
+#include "GameObjects.h"
+#include "CRC.h"
 #include "Bullet.h"
-#include "SpriteDraw.h"
-#include "Fiber.h"
-#include "Volume.h"
+#include "BulletFactory.h"
 #include "DrawContext.h"
 #include "EAGLDraw.h"
-#include "BulletFactory.h"
-extern CScreen *g_pScreen;
+#include "Fiber.h"
+#include "PlayerObject.h"
+#include "SpriteDraw.h"
+#include "Volume.h"
 
-extern EAGL::DrawTextured *g_pTracerRenderer;
 void *TLT_LoadFileNormal(const char *, int *, int);
+void DebugMsg(const char *, ...);
+extern "C" float sqrtf(float);
+float MathFunRandomReal(float, float);
+extern int g_bInMultiplayerMode;
+extern int g_bCoopMultiplayer;
+extern int g_NumPlayers;
+
+// The gaps the original leaves before the first two show their alignment; 16 is inferred.
+static EAGL::Colour g_TracerColor __attribute__((aligned(16))) = EAGL::Colour(255, 255, 255, 255);
+static EAGL::DrawTextured *g_pTracerRenderer __attribute__((aligned(16)));
+static CScreen *g_pScreen;
+
+CProjectileBullet::CProjectileBullet() { bulletKind = 1; }
+CProjectileBullet::~CProjectileBullet() {}
 
 void CProjectileBullet::InitClass(CScreen *screen) {
     g_pScreen = screen;
@@ -39,11 +59,6 @@ void CProjectileBullet::ShutdownClass() {
     g_pTracerRenderer = 0;
 }
 
-extern "C" float sqrtf(float);
-float MathFunRandomReal(float, float);
-extern int g_bInMultiplayerMode;
-extern int g_bCoopMultiplayer;
-extern int g_NumPlayers;
 static inline void Normalize(CVector3 &v) {
     float length = sqrtf(v.LengthSquared());
     if (length != 0.0f) v *= 1.0f / length;
@@ -107,14 +122,14 @@ void CProjectileBullet::Init(EProjectileBulletTypes type_, ProjectileBulletPrope
     if (g_bInMultiplayerMode || g_bCoopMultiplayer) {
         for (int i = 0; i < g_NumPlayers; i++) {
             player = g_scene.GetPlayer(i);
-            ISceneNode *body = (ISceneNode *)((char *)player + 3168);
+            ISceneNode *body = &player->hearing;
             if (keep) g_scene.IncludeCollision(*this, *body);
             IVolume *volume = (IVolume *)body->GetWorldBoundingVolume((ISceneNode::EVolumeType)0);
             CCollision collision;
             if (volume->TestCollision(worldVolume, collision, false) != 1) g_scene.ExcludeCollision(*this, *body, -1);
         }
     } else {
-        ISceneNode *body = (ISceneNode *)((char *)player + 3168);
+        ISceneNode *body = &player->hearing;
         if (keep) g_scene.IncludeCollision(*this, *body);
         IVolume *volume = (IVolume *)body->GetWorldBoundingVolume((ISceneNode::EVolumeType)0);
         CCollision collision;
@@ -221,7 +236,6 @@ void CProjectileBullet::Penetrate(const CCollision &collision) {
 
 EClsnId CProjectileBullet::GetCollisionId() const { return collisionId; }
 
-void DebugMsg(const char *, ...);
 // A view's camera matrix at +0x50.
 struct DrawView {
     unsigned char unknown_0[0x50];
@@ -242,8 +256,6 @@ void CProjectileBullet::Draw(CDrawContext &context) {
     command.parameters[0] = this;
     context.AddCommand((ERenderBins)9, command);
 }
-
-extern EAGL::Colour g_TracerColor;
 
 static inline void Scale(CVector3 &r, const CVector3 &a, float k) {
     r.x = a.x * k;
@@ -340,3 +352,67 @@ void CProjectileBullet::ExecuteDraw(CDrawContext &context, void **params) {
     g_pTracerRenderer->End();
     g_pTracerRenderer->InternalFlush();
 }
+
+int CProjectileBullet::IsVisible(CDrawContext &context) const { return worldVolume.CVolFiber::TestVisibility(context); }
+
+int CProjectileBullet::GetScriptBulletType() const {
+    switch (type) {
+    case 5:
+    case 7:
+        return 0;
+    case 10:
+        return 12;
+    case 11:
+    case 12:
+        return 13;
+    case 13:
+        return 11;
+    case 15:
+    case 16:
+        return 5;
+    case 18:
+    case 20:
+        return 6;
+    case 21:
+    case 22:
+        return 1;
+    case 23:
+    case 24:
+        return 20;
+    case 28:
+    case 29:
+    case 33:
+        return 2;
+    case 19:
+    case 27:
+        return 17;
+    case 34:
+        return 27;
+    case 14:
+        return 28;
+    case 6:
+        return 29;
+    case 26:
+        return 30;
+    case 25:
+        return 31;
+    default:
+        DebugMsg("WARNING: Unknown proj bullet type in GetScriptBulletType.  Type %d\n", type);
+    case 8:
+    case 9:
+        return 4;
+    }
+}
+
+void CProjectileBullet::SetExclusionPair(ISceneNode *) {}
+
+void CProjectileBullet::GetVelocity(CVector3 &value) {
+    CVector3 direction(localToWorld.GetFront());
+    const CVector3 &front = direction;
+    float scale = speed;
+    value.x = front.x * scale;
+    value.y = front.y * scale;
+    value.z = front.z * scale;
+}
+
+void CProjectileBullet::SetDamage(float damage) { properties->damage = damage; }

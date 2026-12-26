@@ -992,35 +992,6 @@ begin_table _vt.13IDestructible
     method Destroy__13IDestructible
 end_table _vt.13IDestructible
 
-begin_table _vt.17CProjectileBullet.11IGameObject, -56
-    method _._17CProjectileBullet, -56
-    method IGO_Recycle__11IGameObject
-end_table _vt.17CProjectileBullet.11IGameObject
-
-begin_table _vt.17CProjectileBullet
-    scene_lifetime mark=17CProjectileBullet, type=17CProjectileBullet, destroy=17CProjectileBullet
-    scene_begin begin=17CProjectileBullet
-    scene_collision attempt=17CProjectileBullet, contact=17CProjectileBullet
-    scene_commit commit=17CProjectileBullet, draw=17CProjectileBullet
-    scene_bounds local=17CProjectileBullet, world=17CProjectileBullet, transform=7CBullet
-    scene_axes position=7CBullet, right=7CBullet, forward=7CBullet
-    scene_visibility visible=17CProjectileBullet, get=7CBullet
-    scene_script id=17CProjectileBullet
-    scene_node_casts moving=16IMovingSceneNode
-    scene_player_casts
-    scene_other_casts bullet=7CBullet
-    scene_properties
-    moving_forces
-    moving_transform
-    moving_rotate
-    moving_basis
-    moving_light
-    moving_player
-    bullet_identity shutdown=17CProjectileBullet, damage=17CProjectileBullet, type=17CProjectileBullet, owner=17CProjectileBullet, projectile=17CProjectileBullet
-    bullet_impacts velocity=17CProjectileBullet, exclude=17CProjectileBullet, penetrate=17CProjectileBullet, damage=17CProjectileBullet
-    method SetDrawForward__17CProjectileBulletb
-end_table _vt.17CProjectileBullet
-
 begin_table _vt.13CThrownBullet.11IGameObject, -56
     method _._13CThrownBullet, -56
     method IGO_Recycle__11IGameObject

@@ -302,7 +302,7 @@ a connection to the two-human co-op tether from this AI helper.
   mode and restored door state in the [hotel replay](mac-port-player-reports.md#hotel-exit).
 - `test_static_hit_type` passes two projectiles to a [scripted static object](../../src/scene/StaticObjectBullet.cpp).
   With a stubbed contact and no firer, event 40 contains type 28 for raw
-  projectile 14 and type 2 for raw projectile 28. The [mapper](../../src/bullets/ProjectileScriptType.cpp)
+  projectile 14 and type 2 for raw projectile 28. The [mapper](../../src/bullets/projectilebullet.cpp)
   runs inside both impact tests. Confirm which class actually receives the
   hit and what the extinguisher emits in the [ship replay](mac-port-player-reports.md#shipboard-fire).
 - `test_soldier_hit_direction` sends the same pair to a [soldier](../../src/scene/SoldierBulletHit.cpp#L70-L132)
