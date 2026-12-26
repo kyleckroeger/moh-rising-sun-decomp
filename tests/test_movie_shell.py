@@ -352,7 +352,7 @@ class MovieShellTests(unittest.TestCase):
 
     def test_pause_loop_transition(self):
         for present in (0, 1):
-            for r in self.machines("pausemenu_processuievent"):
+            for r in self.machines("PauseMenu"):
                 r.wr(OBJ + 4, 1)
                 r.wr(OBJ + 16, 5)
                 r.wr(OBJ + 116, FONT)

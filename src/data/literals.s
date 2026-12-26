@@ -211,11 +211,10 @@ pool 802a8720, Memory, Sphere, BadAlloc, Buffer, MorphOps
     pool \addr, FrontEnd, FESimpleImage, BadAlloc, FEImage
 .endr
 
-pool 802ad9c0, FrontEnd, FESimpleImage, BadAlloc, FEImage, Memory, Sphere, Buffer, MorphOps, Frustum, RightHand
 pool 80297614, FEStandard, FEListBox
 pool 802abfac, CRC250, CRC259, CRC268, FrontEnd, FESimpleImage, FEImage
 
-.irp addr, 8029edfc, 8029f744, 802a7c10, 802adb0c
+.irp addr, 8029edfc, 8029f744, 802a7c10
     pool \addr, CrcHeader
 .endr
 

@@ -1,0 +1,270 @@
+{
+  "id": "PauseMenu",
+  "source": "src/ui/PauseMenu.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8017deb0",
+      "size": 4236
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802ad9c0",
+      "size": 696
+    },
+    {
+      "name": ".data",
+      "address": "0x802c5a00",
+      "size": 4
+    },
+    {
+      "name": ".bss",
+      "address": "0x803e8278",
+      "size": 4,
+      "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.10CPauseMenu",
+      "address": "0x802eaf98",
+      "size": 56,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.9CUIObject",
+      "address": "0x802eafd0",
+      "size": 56,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._9CUIObject",
+      "address": "0x8028c940",
+      "size": 52,
+      "target_name": ".text"
+    }
+  ],
+  "functions": [
+    {
+      "name": "__10CPauseMenu",
+      "address": "0x8017deb0",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "_._10CPauseMenu",
+      "address": "0x8017defc",
+      "size": 88,
+      "binding": 1
+    },
+    {
+      "name": "Shutdown__10CPauseMenu",
+      "address": "0x8017df54",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "Init__10CPauseMenu",
+      "address": "0x8017df9c",
+      "size": 244,
+      "binding": 1
+    },
+    {
+      "name": "Reset__10CPauseMenuPCcb",
+      "address": "0x8017e090",
+      "size": 228,
+      "binding": 1
+    },
+    {
+      "name": "QuitToShell__10CPauseMenub",
+      "address": "0x8017e174",
+      "size": 128,
+      "binding": 1
+    },
+    {
+      "name": "RestartLevel__10CPauseMenu",
+      "address": "0x8017e1f4",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "MPRestartLevel__10CPauseMenu",
+      "address": "0x8017e230",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "UnpauseGame__10CPauseMenu",
+      "address": "0x8017e27c",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "DoGameloop__10CPauseMenuPCc",
+      "address": "0x8017e2a8",
+      "size": 712,
+      "binding": 1
+    },
+    {
+      "name": "ProcessUIEvent__10CPauseMenuUiUiP8FEObjectP9FEPackage",
+      "address": "0x8017e570",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "ProcessSoundEvent__10CPauseMenuUiUiP8FEObjectP9FEPackage",
+      "address": "0x8017e574",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "UpdateUnplugged__10CPauseMenu",
+      "address": "0x8017e5bc",
+      "size": 580,
+      "binding": 1
+    },
+    {
+      "name": "Update__10CPauseMenuf",
+      "address": "0x8017e800",
+      "size": 348,
+      "binding": 1
+    },
+    {
+      "name": "DrawUnplugged__10CPauseMenu",
+      "address": "0x8017e95c",
+      "size": 156,
+      "binding": 1
+    },
+    {
+      "name": "Draw__10CPauseMenu",
+      "address": "0x8017e9f8",
+      "size": 192,
+      "binding": 1
+    },
+    {
+      "name": "CheckCheatCodes__10CPauseMenu",
+      "address": "0x8017eab8",
+      "size": 908,
+      "binding": 1
+    },
+    {
+      "name": "PlayHistoricalMovie__10CPauseMenu",
+      "address": "0x8017ee44",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "PlayLettersMovie__10CPauseMenu",
+      "address": "0x8017ee6c",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "PushSaveScreen__10CPauseMenu",
+      "address": "0x8017ee94",
+      "size": 156,
+      "binding": 1
+    },
+    {
+      "name": "BeginSaving__10CPauseMenu",
+      "address": "0x8017ef30",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "_._9CUIObject",
+      "address": "0x8028c940",
+      "size": 52,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__builtin_delete": "0x801a8990",
+    "_._10CUnplugged": "0x8017c5b4",
+    "g_Shell": "0x802f4420",
+    "Startup__12ShellManagerPc": "0x8017f1f4",
+    "DWI_alloc": "0x801a8670",
+    "__10CUnplugged": "0x8017c5a0",
+    "Init__10CUnplugged": "0x8017c5dc",
+    "g_StaticScreen": "0x802f9888",
+    "g_GameSettings": "0x802f80c8",
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "g_NumPlayers": "0x802c1b3c",
+    "Reset__12ShellManagerPCc": "0x801818ec",
+    "g_GameFlow": "0x802f9ce0",
+    "SetPrevMissionAndLevel__13CGameSettingsUiUi": "0x8016d82c",
+    "SetNextMissionAndLevel__13CGameSettingsUiUii": "0x8016d8d4",
+    "RestoreLevelStartData__13CGameSettings": "0x80170248",
+    "SOUND_PauseAll__Fb": "0x80156660",
+    "g_camera": "0x803e6f00",
+    "g_SoundMan": "0x80330c60",
+    "g_screen": "0x802f9920",
+    "g_frameDel": "0x802c51e8",
+    "g_viewport": "0x803e71c0",
+    "g_inputMgr": "0x803077c4",
+    "Update__13CInputManagerf": "0x800d68fc",
+    "g_bDisableSound": "0x802c4de0",
+    "SNDSYS_entercritical": "0x8021f948",
+    "ServiceStreams__9cSoundMan": "0x8015d8fc",
+    "Update__13SoundSchedulef": "0x8015a6d4",
+    "SNDSYS_leavecritical": "0x8021f988",
+    "SNDPROFILE_iopcpu": "0x8021f4e0",
+    "HasScreen__12ShellManagerPCc": "0x80181984",
+    "Process__12ShellManagerUi": "0x8017f7bc",
+    "_7CScreen.m_sWidth": "0x80452574",
+    "_7CScreen.m_sHeight": "0x80452578",
+    "SetRect__9CViewportffff": "0x8012f5bc",
+    "Set__8CFrustumRC7CCameraR7CScreenR9CViewport": "0x8012cd20",
+    "Transform__8CFrustumRC7CMatrix": "0x8012d100",
+    "GetOrthographicDrawContext__C11CScreenEAGL": "0x8005ca60",
+    "Draw__12ShellManager": "0x8017f994",
+    "PerformPostDrawUpdates__12ShellManager": "0x8017fd44",
+    "SYNCTASK_run": "0x8021811c",
+    "SoundSync__Fv": "0x80156aac",
+    "WaitScreen__Fv": "0x8016c650",
+    "PlayScriptedSoundFromCode__FPc": "0x80156f9c",
+    "g_bCoopMultiplayer": "0x802c1b2c",
+    "GetPortNum__C14CDeviceManagerUc": "0x800d6840",
+    "GetCurrentState__14CDeviceManagerUc": "0x800d684c",
+    "GetValue__C13CInputManagerUcUs": "0x800d6f08",
+    "CheckControllers__13CInputManagerb": "0x800d7190",
+    "SetSPLockedPort__13CInputManagerUc": "0x800d727c",
+    "Display__10CUnpluggediQ210CUnplugged7ePrompt": "0x8017c5e0",
+    "GetPauseScreen__12ShellManager": "0x80181564",
+    "FindObjectByName__9FEPackagePCc": "0x80051238",
+    "__as__12FEWideStringPCs": "0x80056a60",
+    "strncmp": "0x80266cf4",
+    "g_cheats": "0x802f98e4",
+    "DebugMsg__FPCce": "0x80279094",
+    "g_pPlayers": "0x803e7554",
+    "SetHealthMax__13CPlayerObject": "0x800b8f9c",
+    "g_pTriggeringPlayer": "0x802c4760",
+    "Push__21HandlerSaveSlotSelect": "0x8019aac8",
+    "__pure_virtual": "0x8026c80c"
+  },
+  "discarded_functions": [
+    "SetMovieExtension__FPc"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "PauseMenu.cpp",
+  "original_file_index": 1571
+}

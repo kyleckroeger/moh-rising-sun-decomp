@@ -57,7 +57,7 @@ class OnlineMenuTests(unittest.TestCase):
     def test_pause_movie_waits(self):
         sp = 0x10FF0000
         depth = 336
-        for r in self.machines("pausemenu_movie_waits"):
+        for r in self.machines("PauseMenu"):
             def wait():
                 r.tracecall("wait", r.rr(1), r.rd(r.rr(1)))
 
@@ -231,7 +231,7 @@ class OnlineMenuTests(unittest.TestCase):
                              ["FFOn", "SplitVertical", "ShareHealthOn", "ShareAmmoOff"])
 
     def test_pause_sequences_toggle_invincibility(self):
-        for r in self.machines("pausemenu_cheat_codes"):
+        for r in self.machines("PauseMenu"):
             r.wr(addr("g_NumPlayers"), 2)
             r.wr(addr("g_pPlayers"), EXTRA + 32, EXTRA + 64)
             r.wr(addr("g_cheats"), 0)

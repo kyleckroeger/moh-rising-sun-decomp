@@ -111,4 +111,5 @@ a playback routine here. Both 40-byte
 callbacks match. Each reserves a [336-byte frame](../Build.md#stack-frames-with-unknown-locals).
 The [isolated checks](../../tests/test_frontend_online_menus.py) confirm
 the frame depth and backchain at all three calls and the restored stack
-pointer on return.
+pointer on return. `PauseMenu.cpp`'s string pool still has the header string of the movie player
+and the `.MAD` extension, so an earlier version probably played the movies here.

@@ -734,14 +734,6 @@ end_table _vt.13IDestructible
 
 # User interface and memory card
 
-begin_table _vt.10CPauseMenu
-    method _._10CPauseMenu
-    method Update__10CPauseMenuf
-    method Draw__10CPauseMenu
-    method ProcessUIEvent__10CPauseMenuUiUiP8FEObjectP9FEPackage
-    method ProcessSoundEvent__10CPauseMenuUiUiP8FEObjectP9FEPackage
-end_table _vt.10CPauseMenu
-
 begin_table _vt.18HandlerSplitScreen
     method _._18HandlerSplitScreen
     method Init__18HandlerSplitScreenPCc

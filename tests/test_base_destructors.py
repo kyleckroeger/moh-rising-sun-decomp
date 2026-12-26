@@ -63,7 +63,7 @@ class BaseDestructors(unittest.TestCase):
             ("SerializeAnyDtor", "Q29Serialize3Any", 0, None),
             ("ai_serialize", "Q29Serialize2In", 0, "Q29Serialize3Any"),
             ("IGameObjectDtor", "11IGameObject", 4, None),
-            ("pausemenu_cpausemenu", "9CUIObject", 0, None),
+            ("PauseMenu", "9CUIObject", 0, None),
             ("CameraShakeDtor", "Q213CPlayerObject12CCameraShake", 32, None),
             ("Moh3", "9MohLoader", 96, None),
             ("Moh3", "11MohLoaderGc", 96, "9MohLoader"),

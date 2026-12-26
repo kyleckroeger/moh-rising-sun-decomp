@@ -80,7 +80,6 @@ storage timestampFont
 storage bReady
 storage LocalCoopVerticalSplit
 storage g_subtitle_queue_initialized
-storage g_iWaitCount
 storage g_pMCInstance
 storage comment2.3246, 1
 storage _12EAGLInternal.CurrentVariation
