@@ -1,7 +1,12 @@
 // HandlerDifficulty, the difficulty menu; see docs/Frontend.md.
+#include "FEString.h"
+#include "profile.h"
+#include <map>
+#include "FESimpleImage.h"
 #include "PackageHandlers.h"
 #include "GameSettings.h"
 #include <stdio.h>
+
 void DebugMsg(const char *, ...);
 
 HandlerDifficulty::HandlerDifficulty() {

@@ -1,18 +1,25 @@
 {
   "id": "handler_difficulty",
-  "source": "src/frontend/handler_difficulty.cpp",
+  "source": "src/frontend/handlerDifficulty.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
@@ -23,8 +30,8 @@
     },
     {
       "name": ".rodata",
-      "address": "0x802b259c",
-      "size": 472
+      "address": "0x802b2528",
+      "size": 588
     }
   ],
   "functions": [
@@ -42,22 +49,22 @@
     }
   ],
   "externals": {
-    "DebugMsg__FPCce": "0x80279094",
+    "_vt.17HandlerDifficulty": "0x802eb468",
     "FEHashUpper__FPCc": "0x800499a4",
-    "FindObjectByName__9FEPackagePCc": "0x80051238",
-    "GetString__C11FELocalizerPCcUl": "0x8004afd0",
+    "g_Shell": "0x802f4420",
+    "g_GameSettings": "0x802f80c8",
+    "g_GameFlow": "0x802f9ce0",
+    "WasLastGameSinglePlayer__13CGameSettings": "0x801719bc",
+    "SetProfileNameOnScreen__14PackageHandleri": "0x80188c94",
     "Get_currentDifficulty__C13CGameSettings": "0x80171798",
+    "FindObjectByName__9FEPackagePCc": "0x80051238",
     "SetCurrentButton__9FEPackageP7FEngineP8FEObjectb": "0x80051c44",
+    "Set_currentDifficulty__13CGameSettingsUc": "0x8017152c",
+    "DebugMsg__FPCce": "0x80279094",
+    "GetString__C11FELocalizerPCcUl": "0x8004afd0",
     "SetObjectString__14PackageHandlerP9FEPackagePCcP12FEWideString": "0x8018770c",
     "SetObjectString__14PackageHandlerP9FEPackagePCcT2": "0x8018769c",
-    "SetProfileNameOnScreen__14PackageHandleri": "0x80188c94",
     "SetScript__14PackageHandlerP9FEPackagePCcT2": "0x80187d54",
-    "Set_currentDifficulty__13CGameSettingsUc": "0x8017152c",
-    "WasLastGameSinglePlayer__13CGameSettings": "0x801719bc",
-    "_vt.17HandlerDifficulty": "0x802eb468",
-    "g_GameFlow": "0x802f9ce0",
-    "g_GameSettings": "0x802f80c8",
-    "g_Shell": "0x802f4420",
     "printf": "0x8026374c"
   },
   "discarded_functions": [],
