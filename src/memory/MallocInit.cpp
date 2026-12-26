@@ -42,18 +42,23 @@ void *DWI_alloc(const char *, int, int);
 
 MemPool g_smallPool[5];
 
-static inline void InitPool(MemPool &pool, int width, int count) {
-    // The width comes in as log2(bytes). Even the smallest element occupies one word.
+// The width comes in as log2(bytes). Even the smallest element occupies one word.
+inline void MemPool::Init(int width, int elements) {
     width = width <= 2 ? 1 : 1 << (width - 2);
-    pool.elementWords = width;
-    pool.count = count;
-    pool.freeWordCount = count / 32;
-    pool.memory = (char *)DWI_alloc("source/system/sys_mempool.h:39",
-                                    (count * width + pool.freeWordCount) * 4, 1024);
-    int length = pool.count * pool.elementWords * 4;
-    pool.freeBits = (unsigned int *)(pool.memory + length);
-    memset(pool.memory, 0xaa, length);
-    pool.Reset();
+    elementWords = width;
+    count = elements;
+    freeWordCount = elements / 32;
+    memory = (char *)DWI_alloc("source/system/sys_mempool.h:39", (elements * width + freeWordCount) * 4, 1024);
+    int length = count * elementWords * 4;
+    freeBits = (unsigned int *)(memory + length);
+    memset(memory, 0xaa, length);
+    Reset();
+}
+
+// Comes after Init, which calls it out of line.
+inline void MemPool::Reset() {
+    memset(freeBits, 0xff, freeWordCount * 4);
+    used = 0;
 }
 
 extern "C" void mallocinit() {
@@ -66,10 +71,10 @@ extern "C" void mallocinit() {
     VIInit();
     PADInit();
     MEM_initadr(low, size);
-    InitPool(g_smallPool[0], 2, 928);
-    InitPool(g_smallPool[1], 3, 544);
-    InitPool(g_smallPool[2], 4, 3328);
-    InitPool(g_smallPool[3], 5, 3680);
-    InitPool(g_smallPool[4], 6, 5088);
+    g_smallPool[0].Init(2, 928);
+    g_smallPool[1].Init(3, 544);
+    g_smallPool[2].Init(4, 3328);
+    g_smallPool[3].Init(5, 3680);
+    g_smallPool[4].Init(6, 5088);
     CScreenEAGL::MemInit();
 }

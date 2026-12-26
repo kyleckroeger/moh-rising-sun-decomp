@@ -57,7 +57,7 @@ class RuntimeInitialization(unittest.TestCase):
 
     def test_memory_pool_reset(self):
         obj, words = 0x10020000, 0x10021000
-        for r in self.machines("memory_pool_reset"):
+        for r in self.machines("startup_MallocInit"):
             r.wr(obj + 4, words)
             r.wr(obj + 12, 3)
             r.wr(obj + 16, 17)

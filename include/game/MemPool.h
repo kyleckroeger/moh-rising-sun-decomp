@@ -11,6 +11,10 @@ struct MemPool {
     int elementWords;       // +0x14
 
     MemPool() {}
+
+    // Inferred from its label, which names this header. Both definitions are with their only user, MallocInit.cpp, because the
+    // other file that includes this has no such label in its pool.
+    void Init(int width, int elements);
     void Reset();
 
     bool Contains(void *p) const {

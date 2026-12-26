@@ -1818,7 +1818,6 @@
     "eagl_device_members.json",
     "eagl_geo_prim_optimize.json",
     "eagl_render_method_ctor.json",
-    "memory_pool_reset.json",
     "eagl_transform_quat.json",
     "eagl_transform_extract.json",
     "material_anim_update.json",
