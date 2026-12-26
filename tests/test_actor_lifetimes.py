@@ -301,7 +301,7 @@ class ActorLifetimes(unittest.TestCase):
             r.call('_._19CPlayerWeaponObject', OBJ, 0)
             return state, r.trace
 
-        state, calls = self.check('weapons_PlayerWeaponLifetime', run)
+        state, calls = self.check('player_weapon_object', run)
         self.assertEqual(state[272:296], bytes(20) + b'\xff' * 4)
         self.assertEqual(state[736:764], bytes(8) + b'\xa5' * 4 + bytes(16))
         self.assertEqual([c[0] for c in calls[-3:]], ['FreeAimOverlay__19CPlayerWeaponObject',

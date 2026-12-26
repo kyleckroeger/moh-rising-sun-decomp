@@ -33,7 +33,7 @@ void CPlayerObject::AttemptUpdateFacing(float dt) {
             if (!(pitch <= field_1134))
                 field_1130 += pitch - field_1134;
             if (!(field_1130 >= 0.0f) && GetCurrentPlayerWeapon()) {
-                recovery = GetCurrentPlayerWeapon()->field_394 * (dt * 0.003f);
+                recovery = GetCurrentPlayerWeapon()->recoilRecovery * (dt * 0.003f);
                 if (!(-recovery >= field_1130)) {
                     recovery = -field_1130;
                     field_1130 = 0.0f;

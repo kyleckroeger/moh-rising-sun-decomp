@@ -71,6 +71,7 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `GetHighLevelStateName` in `AIObject.cpp` | The strings `other`, `idle`, `curious`, `alert` and `attack`, between the constants of the functions around it. |
 | `RemovedFunction` in `AIObject.cpp` | A `1.0f` and a `0.0f` between the constants of `PerformCollisionTest` and `ComputeStatusDistance`. |
 | `CanFire`, `SetFireDirection`, `SetFirePosition` and `ClearFireTimer` in `Weapon.h` | `0, 1, 1` before the constant of `CWeapon::GetPosition` and `0` after it. Callers repeat their code. |
+| `SetModelOffset`, `SetModelRotation` and `SetModelScale` in `PlayerWeaponObject.h` | Three `1.0f`s that end `player_weapon_object.cpp`'s pool, behind `CMatrix::GetSlot`'s. The order of the three is a guess. |
 | `RemovedFunction` in `bsutil.cpp` | A `1.0f` between the constants of `BSUtilUpdate` and the next allocation label. |
 | `RemovedFunction` in `motionblur.cpp` | A `0.0f` between the constants of `Update` and `Pause`. |
 | `CFont::CFont()` in `font.cpp` | The startup function's name, which is taken from the file's first function. |

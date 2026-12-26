@@ -189,7 +189,7 @@ class SoldierEquipment(unittest.TestCase):
             (0, 0, 0, 1), (1, 0, 1, 0), (0, 1, 0, 0), (1, 1, 1, 1),
         ]:
             with self.subTest(overlay=overlay, sight=sight):
-                self.check('player_weapon_properties', run)
+                self.check('player_weapon_object', run)
 
     def test_hopper_partition(self):
         def run(r):
@@ -218,4 +218,4 @@ class SoldierEquipment(unittest.TestCase):
 
         for enabled, alternate, initialized in [(0, 1, 0), (1, 0, 0), (1, 1, 0), (1, 1, 1)]:
             with self.subTest(enabled=enabled, alternate=alternate, initialized=initialized):
-                self.check('player_weapon_animation', run)
+                self.check('player_weapon_object', run)

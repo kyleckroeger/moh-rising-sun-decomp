@@ -535,7 +535,7 @@ class SceneImpacts(unittest.TestCase):
             self.assertAlmostEqual(results[1][2], 2.94, places=5)
             return results, r.trace
 
-        self.check('weapons_PlayerWeaponTransforms', execute)
+        self.check('player_weapon_object', execute)
 
     def test_weapon_class_ammo_and_trigger(self):
         def execute(r):
@@ -589,7 +589,7 @@ class SceneImpacts(unittest.TestCase):
             self.assertEqual(r.rf(OBJ + 768, 1), (2,))
             return memory(r, OBJ + 768, 64), r.trace
 
-        self.check('weapons_PlayerWeaponFlash', execute)
+        self.check('player_weapon_object', execute)
 
     def test_soldier_flash_status_and_mount_override(self):
         def execute(r):
@@ -661,4 +661,4 @@ class SceneImpacts(unittest.TestCase):
                 self.assertEqual(r.trace[-1], ('begin', 1))
             return r.trace
 
-        self.check('weapons_PlayerWeaponEject', execute)
+        self.check('player_weapon_object', execute)

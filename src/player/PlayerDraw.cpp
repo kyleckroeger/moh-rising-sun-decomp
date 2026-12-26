@@ -37,7 +37,7 @@ void CPlayerObject::Draw(CDrawContext &context) {
             if (!weapon->reloading || !weapon->reserveAmmo) {
                 int state = 3;
                 if (!g_cheats.unknown_8)
-                    state = held->field_3ac;
+                    state = held->zoomType;
                 pathBits.noShells = state == 3;
             }
         } else if (pathBits.meleeImmune && weapon && (mountedGun->flags & 0x80000)) {

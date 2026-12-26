@@ -87,7 +87,7 @@ initializes the alternate partition with `jo_Hop` and `jo_Strip1` through
 `jo_Strip6`, sets up the state task and calls the choreographer with
 0.25. It returns zero. The method declarations describe these calls only.
 
-[`InitProperties`](../src/weapons/PlayerWeaponProperties.cpp) at
+[`InitProperties`](../src/weapons/player_weapon_object.cpp) at
 `0x800c9944` matches and links all 852 code bytes. The 88 bytes of
 read-only data are verified separately. Reusing a typed sprite pointer
 for both placement constructions reproduces the original pointer checks

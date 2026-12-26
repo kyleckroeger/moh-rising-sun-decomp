@@ -65,10 +65,22 @@ class CPlayerWeaponObject : public CAnimObject {
     virtual int SetAnimationState(const char *, EALA::Task *);
     int SetAnimationState(const char *, int, Partition);
     void InitProperties(LevelFileContentsStruct_ *);
+#ifdef GAME_WHOLE_FILE
+    virtual void Init() { CAnimObject::Init(); }
+    void SetDrawDelay(int delay) { state = delay; }
+    virtual CPlayerWeaponObject *AsPlayerWeaponObject() { return this; }
+    virtual const CPlayerWeaponObject *AsPlayerWeaponObject() const { return this; }
+    // Inferred: the class table's file keeps a 1.0f of each of three more inlines behind the constants of GetSlot. The
+    // fourth words of three vectors give them.
+    void SetModelOffset(const CVector3 &v) { modelOffset = v; }
+    void SetModelRotation(const CVector3 &v) { modelRotation = v; }
+    void SetModelScale(const CVector3 &v) { modelScale = v; }
+#else
     virtual void Init();
     void SetDrawDelay(int);
     virtual CPlayerWeaponObject *AsPlayerWeaponObject();
     virtual const CPlayerWeaponObject *AsPlayerWeaponObject() const;
+#endif
 
     static CPlayerWeaponObject *m_pPlayerWeaponFirst;
     static EALA::Character::Skeleton::Partition m_partitionT11Hopper;
@@ -82,29 +94,34 @@ class CPlayerWeaponObject : public CAnimObject {
     CStaticObject *muzzleFlash; // +0x2f8
     unsigned char unknown_2fc[4];
     CheckedMatrix muzzleMatrix; // +0x300
-    CVector3 field_340, field_350, field_360;
-    CVector3 field_370; // +0x370; cleared by Init.
-    float field_380, field_384, field_388;
+    // The names from here to lastReserve follow Frontline's members of the same use.
+    CVector3 modelOffset, modelRotation, modelScale; // +0x340; from the weapon's record.
+    CVector3 flashPosition; // +0x370; cleared by Init.
+    float fovScale;      // +0x380; degrees of the weapon's own field of view for each unit of the player's.
+    float zoomFov;       // +0x384
+    float zoomTurnScale; // +0x388
     float recoilYaw;   // +0x38c; added to the player's by FireMyWeapon.
     float recoilPitch; // +0x390
-    float field_394, field_398;
-    float field_39c;    // Muzzle roll in radians.
-    int field_3a0, field_3a4;
+    float recoilRecovery; // +0x394
+    float flashScale;    // +0x398
+    float flashAngle;    // +0x39c; the muzzle flash's roll in radians.
+    int flashEffect;     // +0x3a0; a particle effect's name CRC, or zero for the common one.
+    int field_3a4;
     int muzzleJoint;   // +0x3a8; the "jo_fire" joint found by GetBulletEmitterMatrix.
-    int field_3ac;
+    int zoomType;      // +0x3ac; 3 under the zoom cheat.
     int state;       // +0x3b0; set to 3 by BIFunc_AddPlayerAmmo, stored by SetDrawDelay.
     char weaponName[0x3d2 - 0x3b4]; // +0x3b4; set by SetWeaponName (extent unknown).
     char name[0x3f0 - 0x3d2]; // +0x3d2; animation folder name (extent unknown).
     union {
         unsigned int flags; // +0x3f0; bit 29 set by BIFunc_AddPlayerAmmo before DoneReloading.
         struct {
-            unsigned int flag31 : 1;
+            unsigned int aiming : 1;
             unsigned int visible : 1; // Bit 30; cleared when the player dies. Name inferred.
             unsigned int enabled : 1; // Bit 29; SetWeaponEnable. Name inferred.
-            unsigned int flag28 : 1;
+            unsigned int hasMuzzleFlash : 1;
         };
     };
-    int field_3f4;     // +0x3f4; follows the weapon's reserve ammunition outside multiplayer.
+    int lastReserve;   // +0x3f4; follows the weapon's reserve ammunition outside multiplayer.
 };
 // The factory allocates more: InitProperties builds up to two sprites from +0x400 on.
 typedef char PlayerWeaponObjectSizeCheck[sizeof(CPlayerWeaponObject) == 0x3f8 ? 1 : -1];

@@ -161,7 +161,7 @@ static inline int Input(const CPlayerObject &player, unsigned short key) {
 }
 
 static inline int ZoomType(const CPlayerWeaponObject *weapon) {
-    return g_cheats.unknown_8 ? 3 : weapon->field_3ac;
+    return g_cheats.unknown_8 ? 3 : weapon->zoomType;
 }
 
 static inline const SPlayerProfile &Profile(const CPlayerObject &player) {
@@ -303,7 +303,7 @@ void CPlayerObject::BeginUpdate(float dt) {
     } else if (pathBits.bit27) {
         CPlayerWeaponObject *gun = GetCurrentPlayerWeapon();
         if (gun && ZoomType(gun) == 2)
-            TransitionFOV(gun->field_384, 140.0f);
+            TransitionFOV(gun->zoomFov, 140.0f);
         else
             TransitionFOV(35.0f, 140.0f);
     } else if (!fovMode) {
@@ -435,7 +435,7 @@ void CPlayerObject::BeginUpdate(float dt) {
                     float range = 35.0f - low;
                     scale = ((fov - 5.0f) / range) * (0.3f - minimum) + minimum;
                 } else if (!pathBits.meleeImmune && ZoomType(gun) == 2) {
-                    scale = gun->field_388;
+                    scale = gun->zoomTurnScale;
                 }
                 if (flags.superAimMode)
                     scale += scale;

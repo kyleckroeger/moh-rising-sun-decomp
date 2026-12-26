@@ -899,36 +899,6 @@ begin_table _vt.12CWorldObject
     scene_properties
 end_table _vt.12CWorldObject
 
-begin_table _vt.19CPlayerWeaponObject.11IGameObject, -60
-    method _._19CPlayerWeaponObject, -60
-    method IGO_Recycle__11IGameObject
-end_table _vt.19CPlayerWeaponObject.11IGameObject
-
-begin_table _vt.19CPlayerWeaponObject
-    scene_lifetime mark=11CAnimObject, type=19CPlayerWeaponObject, destroy=19CPlayerWeaponObject
-    scene_begin begin=19CPlayerWeaponObject
-    scene_collision attempt=19CPlayerWeaponObject, contact=11CAnimObject
-    scene_commit commit=19CPlayerWeaponObject, draw=19CPlayerWeaponObject
-    scene_bounds local=11CAnimObject, world=11CAnimObject, transform=11CAnimObject, velocity=11CAnimObject
-    scene_axes position=11CAnimObject, right=11CAnimObject, forward=11CAnimObject, up=11CAnimObject
-    scene_visibility visible=11CAnimObject, get=19CPlayerWeaponObject
-    scene_script id=11CAnimObject, change=11CAnimObject, script=11CAnimObject, event=11CAnimObject, bullet=11CAnimObject
-    scene_node_casts moving=16IMovingSceneNode
-    scene_player_casts anim=11CAnimObject, weapon=19CPlayerWeaponObject
-    scene_other_casts
-    scene_properties
-    moving_forces reset=11CAnimObject, halt=11CAnimObject, force=11CAnimObject
-    moving_transform set=11CAnimObject, pre=11CAnimObject, transform=11CAnimObject, move=11CAnimObject
-    moving_rotate rotate=11CAnimObject, pitch=11CAnimObject, roll=11CAnimObject, yaw=11CAnimObject
-    moving_basis position=11CAnimObject, basis=11CAnimObject, normalize=11CAnimObject
-    moving_light enter=11CAnimObject, exit=11CAnimObject, get=11CAnimObject, duration=11CAnimObject
-    moving_player
-    anim_state init=19CPlayerWeaponObject, shutdown=19CPlayerWeaponObject, set=19CPlayerWeaponObject, state=19CPlayerWeaponObject
-    anim_collision
-    anim_attachments
-    anim_fade
-end_table _vt.19CPlayerWeaponObject
-
 begin_table _vt.16CCollisionVolume
     scene_lifetime mark=16CCollisionVolume, type=16CCollisionVolume, destroy=16CCollisionVolume
     scene_begin begin=16CCollisionVolume
