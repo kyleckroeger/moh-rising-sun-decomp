@@ -115,8 +115,9 @@
     "WasLastGameSinglePlayer__13CGameSettings": "0x801719bc",
     "IsCoopOnTop__12ShellManagerUc": "0x80182600",
     "_vt.18HandlerCoopProfile": "0x802eb778",
-    "_vt.Q211CMemoryCard8ScanTask": "0x802e1550",
-    "_._14PackageHandler": "0x80187050"
+    "_._14PackageHandler": "0x80187050",
+    "__pure_virtual": "0x8026c80c",
+    "__builtin_delete": "0x801a8990"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
@@ -143,5 +144,9 @@
       "address": "0x8044ae14",
       "size": 4096
     }
-  }
+  },
+  "weak_copies": [
+    "_vt.Q211CMemoryCard8ScanTask",
+    "_._Q211CMemoryCard8ScanTask"
+  ]
 }

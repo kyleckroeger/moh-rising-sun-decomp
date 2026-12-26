@@ -309,7 +309,7 @@ int g_bBotsActive = 0;
 int g_NumPlayers = 1;
 int g_levelWeaponSetID = 1;
 float g_mpTimeLimit = 0;
-static int unknown_802c1b48 = 0;
+int g_iMsgVerbosityLevel = 0;
 CScreen *g_pScreen = &g_screen;
 
 ShellManager g_Shell;
