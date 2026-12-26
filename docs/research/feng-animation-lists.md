@@ -60,12 +60,12 @@ the table keeps the original measurements.
 
 | Fragment | Functions | Target bytes | Weighted similarity |
 | --- | ---: | ---: | ---: |
-| `fecode_allocate_strings` | 1 | 488 | 87.54% |
-| `fecode_copy` | 2 | 780 | 87.62% |
+| `frontend_FECodeListBox` | 1 | 488 | 87.54% |
+| `frontend_FECodeListBox` | 2 | 780 | 87.62% |
 | `fecode_current_from_target` | 1 | 112 | 78.57% |
-| `fecode_fill_cells` | 1 | 584 | 93.72% |
+| `frontend_FECodeListBox` | 1 | 584 | 93.72% |
 | `fecode_indices` | 2 | 240 | 88.17% |
-| `fecode_initialize` | 1 | 556 | 90.86% |
+| `frontend_FECodeListBox` | 1 | 556 | 90.86% |
 | `fecode_movement` | 2 | 724 | 87.40% |
 | `fecode_scroll_selection` | 1 | 2,404 | 37.03% |
 | `fecode_select_callback` | 1 | 112 | 53.82% |

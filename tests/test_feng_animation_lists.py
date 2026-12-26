@@ -513,7 +513,7 @@ class FEngAnimationLists(unittest.TestCase):
             ["override", "game", "none"]), code_scroll)
 
     def test_fill_cells(self):
-        self.cases("fecode_fill_cells", [(mode, *shape) for mode, shape in itertools.product(
+        self.cases("frontend_FECodeListBox", [(mode, *shape) for mode, shape in itertools.product(
             ["override", "game", "none"], [(3, 2, 7, 5), (5, 4, 2, 3), (0, 2, 7, 5), (3, 2, 0, 5)])], fill_cells)
 
     def test_list_scroll(self):
@@ -531,13 +531,13 @@ class FEngAnimationLists(unittest.TestCase):
         self.cases("frontend_FEListBoxCells", itertools.product(["Columns", "Rows"], [0, 1, 3, 5], [False, True]), resize)
 
     def test_code_initialize(self):
-        self.cases("fecode_initialize", itertools.product([1, 3, 4], [1, 2, 3], [False, True], [False, True]), code_initialize)
+        self.cases("frontend_FECodeListBox", itertools.product([1, 3, 4], [1, 2, 3], [False, True], [False, True]), code_initialize)
 
     def test_allocate_strings(self):
-        self.cases("fecode_allocate_strings", itertools.product([0, 6, 8], [0, 2, 8], [False, True]), allocate_strings)
+        self.cases("frontend_FECodeListBox", itertools.product([0, 6, 8], [0, 2, 8], [False, True]), allocate_strings)
 
     def test_copy_properties(self):
-        self.cases("fecode_copy", itertools.product([False, True], [False, True]), copy_properties)
+        self.cases("frontend_FECodeListBox", itertools.product([False, True], [False, True]), copy_properties)
 
     def test_track_assignment(self):
         self.cases("frontend_FEKeyTrack", itertools.product([False, True], [False, True], [False, True]), track_assign)
