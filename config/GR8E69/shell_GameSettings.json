@@ -8,7 +8,8 @@
     "-G0",
     "-fno-exceptions",
     "-fno-implicit-templates",
-    "-fno-static-dtors"
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
@@ -20,26 +21,204 @@
     "include/stlport-containers",
     "include/game-containers"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "sections": [
     {
       "name": ".text",
-      "address": "0x8016dac4",
-      "size": 11560
+      "address": "0x8016caa4",
+      "size": 21140
     },
     {
       "name": ".rodata",
-      "address": "0x802ac390",
-      "size": 76
+      "address": "0x802abed0",
+      "size": 1436
+    },
+    {
+      "name": ".data",
+      "address": "0x802c527c",
+      "size": 52
+    },
+    {
+      "name": ".bss",
+      "address": "0x803e7580",
+      "size": 260,
+      "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.t.Reset__9SCRC_Ammo",
+      "address": "0x8028b974",
+      "size": 32,
+      "target_name": ".text"
     },
     {
       "name": ".gnu.linkonce.t.iDebugMsg__FPCce",
       "address": "0x8028b928",
       "size": 76,
       "target_name": ".text"
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295ac8",
+      "size": 4
     }
   ],
   "functions": [
+    {
+      "name": "Reset__12SPlayerStats",
+      "address": "0x8016caa4",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "__9SSaveData",
+      "address": "0x8016cb10",
+      "size": 292,
+      "binding": 1
+    },
+    {
+      "name": "TotalReset__9SSaveData",
+      "address": "0x8016cc34",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "LevelReset__9SSaveData",
+      "address": "0x8016cc64",
+      "size": 172,
+      "binding": 1
+    },
+    {
+      "name": "TotalReset__17SCoreGameSettings",
+      "address": "0x8016cd10",
+      "size": 348,
+      "binding": 1
+    },
+    {
+      "name": "ResetDMStats__17SCoreGameSettings",
+      "address": "0x8016ce6c",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "__14CMovieSettings",
+      "address": "0x8016cec0",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "Reset__14CMovieSettings",
+      "address": "0x8016cec4",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "Load__14CMovieSettingsR11CConfigFileii",
+      "address": "0x8016cf00",
+      "size": 180,
+      "binding": 1
+    },
+    {
+      "name": "LoadSection__14CMovieSettingsR11CConfigFilePCc",
+      "address": "0x8016cfb4",
+      "size": 592,
+      "binding": 1
+    },
+    {
+      "name": "__13CGameSettings",
+      "address": "0x8016d204",
+      "size": 152,
+      "binding": 1
+    },
+    {
+      "name": "PerformTotalReset__13CGameSettingsPCc",
+      "address": "0x8016d29c",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "PerformTotalReset__13CGameSettings",
+      "address": "0x8016d2dc",
+      "size": 236,
+      "binding": 1
+    },
+    {
+      "name": "Init__13CGameSettings",
+      "address": "0x8016d3c8",
+      "size": 912,
+      "binding": 1
+    },
+    {
+      "name": "InvalidateSlotBackup__13CGameSettings",
+      "address": "0x8016d758",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "PerformLevelReset__13CGameSettings",
+      "address": "0x8016d764",
+      "size": 200,
+      "binding": 1
+    },
+    {
+      "name": "SetPrevMissionAndLevel__13CGameSettingsUiUi",
+      "address": "0x8016d82c",
+      "size": 168,
+      "binding": 1
+    },
+    {
+      "name": "SetNextMissionAndLevel__13CGameSettingsUiUii",
+      "address": "0x8016d8d4",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "SetCurrentMissionAndLevel__13CGameSettingsUiUi",
+      "address": "0x8016d8f4",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "Set_Language__13CGameSettings10ELanguages",
+      "address": "0x8016d910",
+      "size": 156,
+      "binding": 1
+    },
+    {
+      "name": "ResetCurrentLevelStats__13CGameSettings",
+      "address": "0x8016d9ac",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "Set_shotsFired__13CGameSettingsUib",
+      "address": "0x8016d9f4",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "Set_hits__13CGameSettingsUib",
+      "address": "0x8016da1c",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "Set_hitsTaken__13CGameSettingsUib",
+      "address": "0x8016da44",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "Set_enemiesKilled__13CGameSettingsUib",
+      "address": "0x8016da6c",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "Set_shotLocation__13CGameSettingsUi14EShotLocationsb",
+      "address": "0x8016da94",
+      "size": 48,
+      "binding": 1
+    },
     {
       "name": "Add_MPPlayerKilled__13CGameSettingsP16IMovingSceneNodeT1",
       "address": "0x8016dac4",
@@ -359,53 +538,301 @@
       "binding": 1
     },
     {
+      "name": "StoreSaveData__13CGameSettingsUiUi",
+      "address": "0x801707ec",
+      "size": 428,
+      "binding": 1
+    },
+    {
+      "name": "StoreSaveData__13CGameSettingsb",
+      "address": "0x80170998",
+      "size": 512,
+      "binding": 1
+    },
+    {
+      "name": "Validate__13CGameSettings",
+      "address": "0x80170b98",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "SerializeValue__13CGameSettingsRUiUi",
+      "address": "0x80170b9c",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "SerializeValue__13CGameSettingsRiUi",
+      "address": "0x80170c14",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "SerializeValue__13CGameSettingsRUc",
+      "address": "0x80170c34",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "SerializeValue__13CGameSettingsRb",
+      "address": "0x80170c7c",
+      "size": 136,
+      "binding": 1
+    },
+    {
+      "name": "SerializeValue__13CGameSettingsRf",
+      "address": "0x80170d04",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "SerializeValue__13CGameSettingsR8CVector3",
+      "address": "0x80170d28",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "SerializeValue__13CGameSettingsR11CQuaternion",
+      "address": "0x80170d70",
+      "size": 88,
+      "binding": 1
+    },
+    {
+      "name": "SerializeDelta__13CGameSettingsRC7CMatrixR7CMatrix",
+      "address": "0x80170dc8",
+      "size": 280,
+      "binding": 1
+    },
+    {
+      "name": "SerializingIn__C13CGameSettings",
+      "address": "0x80170ee0",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "SerializingOut__C13CGameSettings",
+      "address": "0x80170ef4",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "findSavePointSlot__Fi",
+      "address": "0x80170f08",
+      "size": 100,
+      "binding": 0
+    },
+    {
+      "name": "RegisterSavePoint__13CGameSettingsib",
+      "address": "0x80170f6c",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "TriggerSavePointResponse__13CGameSettingsib",
+      "address": "0x80170fbc",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "PerformSavePointResponse__13CGameSettings",
+      "address": "0x80171020",
+      "size": 208,
+      "binding": 1
+    },
+    {
+      "name": "GetSaveData__C13CGameSettingsUiUi",
+      "address": "0x801710f0",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "SetCurrentCompartmentID__13CGameSettingsUii",
+      "address": "0x80171128",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "GetCurrentCompartmentID__C13CGameSettingsUi",
+      "address": "0x8017113c",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "GetCurrentOneShotBankID__13CGameSettings",
+      "address": "0x80171150",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "GetCurrentSavePointID__C13CGameSettings",
+      "address": "0x80171160",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "SetSkuType__13CGameSettingsR11CConfigFile",
+      "address": "0x80171174",
+      "size": 392,
+      "binding": 1
+    },
+    {
+      "name": "HasBeenUnlocked__C13CGameSettingsi",
+      "address": "0x801712fc",
+      "size": 132,
+      "binding": 1
+    },
+    {
+      "name": "AddCheat__13CGameSettingsi",
+      "address": "0x80171380",
+      "size": 192,
+      "binding": 1
+    },
+    {
+      "name": "UnlockLevel__13CGameSettingsib",
+      "address": "0x80171440",
+      "size": 236,
+      "binding": 1
+    },
+    {
+      "name": "Set_currentDifficulty__13CGameSettingsUc",
+      "address": "0x8017152c",
+      "size": 140,
+      "binding": 1
+    },
+    {
+      "name": "HasMedal__C13CGameSettingsi",
+      "address": "0x801715b8",
+      "size": 136,
+      "binding": 1
+    },
+    {
+      "name": "HasCheat__C13CGameSettingsi",
+      "address": "0x80171640",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "IsCheatActive__C13CGameSettingsi",
+      "address": "0x8017169c",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "ActivateCheat__13CGameSettingsib",
+      "address": "0x801716f8",
+      "size": 160,
+      "binding": 1
+    },
+    {
+      "name": "Get_currentDifficulty__C13CGameSettings",
+      "address": "0x80171798",
+      "size": 116,
+      "binding": 1
+    },
+    {
+      "name": "GetProfilesCRCValue__13CGameSettings",
+      "address": "0x8017180c",
+      "size": 216,
+      "binding": 1
+    },
+    {
+      "name": "GetProfileIndexFromPlayerID__13CGameSettingsi",
+      "address": "0x801718e4",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "GetPlayerIDFromProfileIndex__13CGameSettingsi",
+      "address": "0x80171944",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "WasLastGameSinglePlayer__13CGameSettings",
+      "address": "0x801719bc",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "GetProfile__13CGameSettingsUi",
+      "address": "0x801719cc",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "TotalReset__14SPlayerProfile",
+      "address": "0x801719f8",
+      "size": 708,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x80171cbc",
+      "size": 80,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.emptyString",
+      "address": "0x80171d0c",
+      "size": 44,
+      "binding": 0
+    },
+    {
       "name": "iDebugMsg__FPCce",
       "address": "0x8028b928",
       "size": 76,
       "binding": 1
+    },
+    {
+      "name": "Reset__9SCRC_Ammo",
+      "address": "0x8028b974",
+      "size": 32,
+      "binding": 1
     }
   ],
   "externals": {
+    "sprintf": "0x80263a3c",
+    "SetSection__11CConfigFilePCc": "0x801a8c98",
+    "AsBool__11CConfigFilePCcRb": "0x801a8e04",
+    "g_GameSettings": "0x802f80c8",
+    "AsInt__11CConfigFilePCcRi": "0x801a8dbc",
+    "AsString__11CConfigFilePCcPci": "0x801a8e6c",
+    "GameData__9MohLoader": "0x80059434",
+    "GameSettingReserve": "0x000321f8",
+    "Instance__9MohLoader": "0x80059414",
+    "printf": "0x8026374c",
+    "g_GameFlow": "0x802f9ce0",
+    "__11CConfigFilePCc": "0x801a8aac",
+    "_._11CConfigFile": "0x801a8c4c",
+    "OSGetLanguage": "0x802598dc",
+    "g_Shell": "0x802f4420",
+    "InitMovies__12ShellManager": "0x801819e8",
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "g_bCoopMultiplayer": "0x802c1b2c",
+    "g_bTeamDM": "0x802c1b34",
+    "g_NumPlayers": "0x802c1b3c",
     "g_bMPEndLevel": "0x803e7570",
     "DebugMsg__FPCce": "0x80279094",
-    "g_bTeamDM": "0x802c1b34",
     "memset": "0x80266778",
-    "UnlockLevel__13CGameSettingsib": "0x80171440",
-    "AddCheat__13CGameSettingsi": "0x80171380",
-    "g_Shell": "0x802f4420",
-    "g_bCoopMultiplayer": "0x802c1b2c",
-    "SetNextMissionAndLevel__13CGameSettingsUiUii": "0x8016d8d4",
     "g_cheats": "0x802f98e4",
     "g_Objectives": "0x803e81a4",
     "GetNumBonusObjectives__17CPlayerObjectives": "0x8017c15c",
     "GetNumCompletedBonusObjectives__17CPlayerObjectives": "0x8017c164",
     "GetNumCompletedObjectives__17CPlayerObjectives": "0x8017c0e4",
     "TLT_FindNextResourceByType__F13TLTResourceIDP24LevelFileContentsStruct_": "0x801a9690",
-    "Instance__9MohLoader": "0x80059414",
     "strncpy": "0x80266dd4",
-    "GetProfileIndexFromPlayerID__13CGameSettingsi": "0x801718e4",
     "g_inputMgr": "0x803077c4",
     "g_keymap": "0x802c2f2c",
     "g_config_keymap": "0x802c302c",
     "SetMasterBlockVibrations__13CInputManagerbUc": "0x800d7118",
     "g_scene": "0x803e6d90",
     "GetPlayer__C6CScenei": "0x8014ac08",
-    "g_GameSettings": "0x802f80c8",
     "SoundSetVolumes__Fff": "0x801569ac",
-    "HasCheat__C13CGameSettingsi": "0x80171640",
-    "IsCheatActive__C13CGameSettingsi": "0x8017169c",
     "OSGetSoundMode": "0x802597b8",
     "OSSetSoundMode": "0x80259838",
-    "GetProfile__13CGameSettingsUi": "0x801719cc",
-    "Reset__12SPlayerStats": "0x8016caa4",
-    "SetCurrentCompartmentID__13CGameSettingsUii": "0x80171128",
     "LoadBegin__9BitBuffer": "0x80172078",
-    "g_NumPlayers": "0x802c1b3c",
     "Serialize__17CPlayerObjectives": "0x8017c4b4",
-    "SerializeValue__13CGameSettingsRiUi": "0x80170c14",
     "RestoreSaveData__13CPlayerObject": "0x800b696c",
-    "SerializeValue__13CGameSettingsRf": "0x80170d04",
-    "SerializeValue__13CGameSettingsRUc": "0x80170c34",
     "g_fog": "0x802fad40",
     "SetW__4CFog": "0x802793ec",
     "Get__Q24EAGL6Device": "0x801db480",
@@ -415,12 +842,36 @@
     "SetFogColour__Q24EAGL26RenderContextExtensionBaseGQ24EAGL6Colour": "0x801dd098",
     "Load__13TriggerObject": "0x80121288",
     "LoadEnd__9BitBuffer": "0x8017209c",
-    "GetCurrentSavePointID__C13CGameSettings": "0x80171160",
     "BSSendMessage__FUsP8BSObjectP13TriggerObjectT1Pv": "0x800f76e8",
     "AmbientTrack_Select__Fi": "0x80156e80",
-    "MUSIC_SendEvent__Fi": "0x801591f0"
+    "MUSIC_SendEvent__Fi": "0x801591f0",
+    "Now__9Timestamp": "0x801accc8",
+    "SoundGetOneShotBankID__FRi": "0x80156a7c",
+    "SoundGetAmbientTrackEvent__FRi": "0x80156a8c",
+    "SoundGetMusicEventID__FRi": "0x80156a9c",
+    "SaveBegin__9BitBuffer": "0x80172020",
+    "StoreSaveData__13CPlayerObject": "0x800b6848",
+    "Save__13TriggerObject": "0x80121210",
+    "Used__C9BitBuffer": "0x80172258",
+    "SaveEnd__9BitBuffer": "0x80172068",
+    "Save__9BitBufferUiUi": "0x8017219c",
+    "Load__9BitBufferUi": "0x801720ac",
+    "APlayerStartExistsForSavePoint__Fi": "0x80121720",
+    "g_PauseScreen": "0x802f8040",
+    "Instance__22CSaveGameKeyboardPopup": "0x801a46d8",
+    "CreateName__22CSaveGameKeyboardPopup": "0x801a4800",
+    "PushSaveScreen__10CPauseMenu": "0x8017ee94",
+    "strcasecmp": "0x8026680c",
+    "DWI_alloc": "0x801a8670",
+    "Reset__4CCRC": "0x802868f8",
+    "__apl__4CCRCUc": "0x80286904",
+    "u4Reflect__4CCRCUiUi": "0x802869b4",
+    "__builtin_delete": "0x801a8990",
+    "atoi": "0x80264f14"
   },
-  "discarded_functions": [],
+  "discarded_functions": [
+    "RemovedFunction__FPPCc"
+  ],
   "undefined_in_discarded_code": [],
   "original_file": "GameSettings.cpp",
   "original_file_index": 1479

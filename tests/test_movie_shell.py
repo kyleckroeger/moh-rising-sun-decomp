@@ -45,7 +45,7 @@ class MovieShellTests(unittest.TestCase):
                 yield r
 
     def test_player_profile_reset(self):
-        path = ROOT / "build/reconstruction/units/profile_total_reset"
+        path = ROOT / "build/reconstruction/units/shell_GameSettings"
         if not (path / "compiled.elf").exists():
             self.skipTest("Build the profile reset unit first")
 
@@ -227,7 +227,7 @@ class MovieShellTests(unittest.TestCase):
             self.assertEqual(r.rd(addr("g_pSlowMohBSObject")), 0)
 
     def test_save_response(self):
-        for r in self.machines("shell_GameSettingsSave"):
+        for r in self.machines("shell_GameSettings"):
             pending, paused = OBJ + 0xC0, addr("g_PauseScreen") + 16
             r.at("StoreSaveData__13CGameSettingsb", lambda: r.tracecall("soft", r.rr(4)))
             r.at("Instance__22CSaveGameKeyboardPopup", lambda: DATA)
@@ -247,7 +247,7 @@ class MovieShellTests(unittest.TestCase):
             self.assertEqual(r.trace[-1], ("soft", 1))
 
     def test_sku_and_difficulty(self):
-        for r in self.machines("settings_sku"):
+        for r in self.machines("shell_GameSettings"):
             r.at("SetSection__11CConfigFilePCc", lambda: r.tracecall("section", r.text(r.rr(4))))
             r.at("strcasecmp", lambda: int(r.text(r.rr(3)).lower() != r.text(r.rr(4)).lower()))
             r.at("DebugMsg__FPCce", lambda: r.tracecall("warning"))
@@ -256,7 +256,7 @@ class MovieShellTests(unittest.TestCase):
                 r.call("SetSkuType__13CGameSettingsR11CConfigFile", OBJ, DATA)
                 self.assertEqual(r.rd(OBJ + 176), result)
             self.assertEqual(r.trace, [("section", "game")] * 3 + [("warning",)])
-        for r in self.machines("shell_GameSettingsUnlocks"):
+        for r in self.machines("shell_GameSettings"):
             r.u.mem_write(CORE + 0x321E0, bytes([1, 3]))
             settings = addr("g_GameSettings")
             r.call("Set_currentDifficulty__13CGameSettingsUc", settings, 4)

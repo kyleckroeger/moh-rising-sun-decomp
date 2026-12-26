@@ -45,7 +45,7 @@ static void GenerateScratchpadCRC() {
     else
         value = crc->finalXor ^ crc->value;
     trailer->crc = value;
-    trailer->version = (unsigned int)SPlayerProfile::VERSION;
+    trailer->version = SPlayerProfile::VERSION;
     delete crc;
 }
 
@@ -267,7 +267,7 @@ bool CMemoryCard::ScratchpadDataOkay() const {
     else value = crc->finalXor ^ crc->value;
     delete crc;
     if (trailer->crc != value) return false;
-    return trailer->version == (unsigned int)SPlayerProfile::VERSION;
+    return trailer->version == SPlayerProfile::VERSION;
 }
 
 void CMemoryCard::Free(void *p) {

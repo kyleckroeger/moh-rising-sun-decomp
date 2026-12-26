@@ -82,7 +82,7 @@ without reloading and loading the nearest save. Check the actual reel flag,
 [queries](../../src/script/bsbifunc.cpp), trigger identity, guard
 conditions, lock state, collision and geometry.
 
-**Specific trace.** [Save](../../src/shell/GameSettingsSave.cpp)
+**Specific trace.** [Save](../../src/shell/GameSettings.cpp)
 and [restore](../../src/shell/GameSettings.cpp) process
 objectives before triggers. `test_checkpoint_triggers` verifies that both
 [trigger walks](../../src/bpd/propdat.cpp#L298-L312) send event 422 to

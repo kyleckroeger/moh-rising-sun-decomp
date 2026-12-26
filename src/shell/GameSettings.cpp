@@ -1,11 +1,17 @@
-// GameSettings.cpp: CGameSettings, the settings singleton. This part has the multiplayer scores, finished levels, weapons
-// carried between levels, cheats, medals, level statistics, controller and sound options, and restoring a save.
-// The string pool at the head of the original file has a " " that nothing in the game uses, and a function the original
-// linker dropped left "Typewriter" and 0.0f in the middle. Several strings are also shared across the file ("game",
-// "DEFAULT" and CRC.h's label), so it stays in parts: GameSettingsReset.cpp, gamesettings_cmoviesettings.cpp, this file,
-// GameSettingsSave.cpp, settings_sku.cpp, GameSettingsUnlocks.cpp, gamesettings_getprofilescrcvalue.cpp,
-// gamesettings_getprofileindexfromplayerid.cpp and profile_total_reset.cpp, in the original order.
-// AI-assisted GR8E69 reconstruction. See docs/research/frontend-mp-options.md and docs/research/frontend-popup-list.md.
+// GameSettings.cpp: CGameSettings, the settings singleton: the names of the language directories, the movie settings of
+// game.cfg, statistics, levels, weapons carried between levels, cheats, medals, controller and sound options, saves and
+// save points, and the profiles.
+// AI-assisted GR8E69 reconstruction. See docs/research/frontend-mp-options.md, docs/research/frontend-popup-list.md and
+// docs/research/frontend-profile-reset.md.
+#include "profile.h"
+#include "DwiContainers.h"
+#include <map>
+#include "Sphere.h"
+#include "GameObjects.h"
+#include "CRC.h"
+#include "FEString.h"
+#include "FESimpleImage.h"
+#include "FEImage.h"
 #include "GameSettingsViews.h"
 #include <stdio.h>
 #include <string.h>
@@ -16,6 +22,11 @@
 #include "ScriptFog.h"
 #include "TriggerObject.h"
 #include "SoundControls.h"
+#include "Fog.h"
+#include "CVector3.h"
+#include "CQuaternion.h"
+#include "CMatrix.h"
+#include "SaveGameKeyboardPopup.h"
 
 // Like DebugMsg, this discards its arguments.
 inline void iDebugMsg(const char *, ...) {}
@@ -25,6 +36,332 @@ extern KEYMAP g_keymap[64];
 extern KEYMAP g_config_keymap[4][64];
 // A resource record holding a counted list of compartment IDs.
 struct CompartmentListEntry { int unknown_0; unsigned int count; int ids[1]; };
+extern "C" int strcasecmp(const char *, const char *);
+extern "C" int atoi(const char *);
+
+// Nothing left in the game uses this. It is a public constant because the startup function has its name.
+extern const char emptyString[] = " ";
+
+char *g_LanguageDir[] = {
+    "ENGLISH", "ENGLISH", "SPANISH", "ITALIAN", "GERMAN", "FRENCH", "DUTCH", "SWEDISH", "DANISH", "KOREAN", "TCHINESE", "SCHINESE",
+    "JAPANESE",
+};
+unsigned int SPlayerProfile::VERSION = atoi("411");
+
+void SPlayerStats::Reset() {
+    dirty = 0;
+    enemiesKilled = 0;
+    hits = 0;
+    hitsTaken = 0;
+    unknown_a = 0;
+    objectives = 0;
+    bonusObjectives = 0;
+    shotLocation[0] = 0;
+    shotLocation[3] = 0;
+    shotLocation[6] = 0;
+    shotLocation[4] = 0;
+    shotLocation[1] = 0;
+    shotLocation[5] = 0;
+    shotLocation[2] = 0;
+    for (int i = 0; i < 8; i++) {
+        entries[i].value = 0;
+        entries[i].count = 0;
+    }
+    shotsFired = 0;
+    levelTimer = 0;
+}
+SSaveData::SSaveData()
+    : level(0), mission(0), ambientTrack(-12), savePointID(0), levelWon(0), unknownBits(0), musicEvent(-1), oneShotBank(-1), unknown_144(0) {
+    for (unsigned int i = 0; i < 4; i++) compartmentID[i] = i;
+    TotalReset();
+}
+void SSaveData::TotalReset() {
+    mission = 0;
+    level = 0;
+    LevelReset();
+}
+void SSaveData::LevelReset() {
+    savePointID = 0;
+    levelWon = 0;
+    unknownBits = 0;
+    ambientTrack = -12;
+    oneShotBank = -1;
+    musicEvent = -1;
+    for (unsigned int player = 0; player < 2; player++) {
+        currentWeapon[player] = 0;
+        health[player] = 0.0f;
+        for (int i = 0; i < 8; i++) ammo[player][i].Reset();
+    }
+    stats.Reset();
+}
+
+void SCoreGameSettings::TotalReset() {
+    int one = 1;
+    wasLastGameSinglePlayer = one;
+    field_32074 &= ~0x40000000;
+    unknown_3201c[0] = one;
+    unknown_3201c[1] = one;
+    for (int i = 0; i < 4; ++i)
+        profileIndex[i] = i;
+    teamScore[0] = teamScore[1] = 0;
+
+    for (int i = 0; i < 4; ++i) {
+        entries[i].data.restartIndex = 0;
+        entries[i].data.bodyIndex = 0;
+        entries[i].data.maxHealth = 100;
+        entries[i].data.unknown_e[0] = 0;
+        entries[i].data.unknown_e[1] = i;
+        entries[i].bit8 = 0;
+        entries[i].bit9 = 1;
+        entries[i].bit10 = 0;
+        entries[i].bit11 = 1;
+        entries[i].bit12 = 1;
+        entries[i].index = i;
+        sprintf(entries[i].data.name, "Player %d", i + 1);
+    }
+    for (int i = 7; i >= 0; --i)
+        (table_32140 + i)->unknown_1 = 0;
+    for (unsigned int i = 0; i < 4; ++i)
+        profiles[i].TotalReset();
+
+    saveData.TotalReset();
+    saveData.mission = 1;
+    saveData.level = 16;
+    unknown_321e4 = -1;
+    unknown_321e6 = 0;
+}
+
+static inline void ResetStats(SDMStats *stats) {
+    stats->unknown_0 = 0;
+    stats->kills = 0;
+    stats->deaths = 0;
+    stats->score = 0;
+    stats->teamKills = 0;
+    stats->unknown_14 = 0;
+}
+
+void SCoreGameSettings::ResetDMStats() {
+    for (int i = 0; i < 8; ++i)
+        ResetStats(&dmStats[i]);
+    teamScore[0] = teamScore[1] = 0;
+}
+
+CMovieSettings::CMovieSettings() {}
+void CMovieSettings::Reset() {
+    movieLoad = 0;
+    movieMemory = 0;
+    introMovie[0] = 0;
+    introText[0] = 0;
+    introTime[0] = 0;
+    outroMovie[0] = 0;
+    outroText[0] = 0;
+    outroTime[0] = 0;
+    creditsMovie[0] = 0;
+    creditsText[0] = 0;
+    creditsTime[0] = 0;
+    movieFont[0] = 0;
+    movieBack[0] = 0;
+}
+void CMovieSettings::Load(CConfigFile &config, int mission, int level) {
+    char name[64];
+    sprintf(name, "%s", "game");
+    LoadSection(config, name);
+    sprintf(name, "%d", mission);
+    LoadSection(config, name);
+    sprintf(name, "%d_%d", mission, level);
+    LoadSection(config, name);
+}
+void CMovieSettings::LoadSection(CConfigFile &config, const char *section) {
+    if (config.SetSection(section)) {
+        config.AsBool("movie_load", movieLoad);
+        config.AsInt("movie_memory", movieMemory);
+        config.AsString("intro_movie", introMovie, 64);
+        config.AsString("intro_text", introText, 64);
+        config.AsString("intro_time", introTime, 64);
+        config.AsString("outro_movie", outroMovie, 64);
+        config.AsString("outro_text", outroText, 64);
+        config.AsString("outro_time", outroTime, 64);
+        config.AsString("credits_movie", creditsMovie, 64);
+        config.AsString("credits_text", creditsText, 64);
+        config.AsString("credits_time", creditsTime, 64);
+        config.AsString("historical_movie", historicalMovie, 64);
+        config.AsString("historical_text", historicalText, 64);
+        config.AsString("historical_time", historicalTime, 64);
+        config.AsString("letter_movie", letterMovie, 64);
+        config.AsString("letter_text", letterText, 64);
+        config.AsString("letter_time", letterTime, 64);
+        config.AsString("movie_font", movieFont, 64);
+        config.AsString("movie_back", movieBack, 64);
+        int mission, level;
+        config.AsInt("next_mission", mission);
+        config.AsInt("next_level", level);
+        g_GameSettings.SetNextMissionAndLevel(mission, level, g_GameSettings.GetCurrentSavePointID());
+    }
+}
+CGameSettings::CGameSettings() : profile((SCoreGameSettings *)MohLoader::GameData()), unknown_a8(1) {
+    if ((unsigned int)GameSettingReserve < sizeof(SCoreGameSettings)) {
+        char message[512];
+        sprintf(message, "\n\nERROR!\n\nThere is not enough memory reserved\nin the loader for a copy of\nSCoreGameSettings.  Please fix.\n\nsizeof( settings reserve  ) = %6d.\nsizeof( SCoreGameSettings ) = %6d.\n", GameSettingReserve, sizeof(SCoreGameSettings));
+    }
+    serializeMode = 0;
+    savePointPending = 0;
+    savePointSoft = 0;
+}
+void CGameSettings::PerformTotalReset(const char *name) {
+    PerformTotalReset();
+    CopyNameIntoSettings(name, 0);
+}
+void CGameSettings::PerformTotalReset() {
+    profile->TotalReset();
+    for (unsigned int i = 0; i <= 3; i++) {
+        SetUpButtonConfig(0, profile->profiles[i].buttons[0]);
+        SetUpButtonConfig(0, profile->profiles[i].buttons[1]);
+    }
+    loadedData = 0;
+    unknown_a8 = 1;
+    unknown_ac = 0;
+    nextMission = 1;
+    nextLevel = 16;
+    CopyNameIntoSettings("DEFAULT", 0);
+    for (int p = 0; p <= 3; p++) InitializeFinishedLevelData(p);
+    UnlockLevel(1, false);
+    UnlockLevel(1, true);
+}
+
+void CGameSettings::Init() {
+    if (MohLoader::Instance()->gameDataValid != 1) {
+        g_GameSettings.profile->language = -1;
+        g_GameSettings.PerformTotalReset();
+    }
+    printf("(FYI) sizeof( SCoreGameSettings ) = %d bytes.  Reserved = %d bytes\n", sizeof(SCoreGameSettings), GameSettingReserve);
+    printf("(FYI) sizeof( SPlayerProfile    ) = %d bytes.\n", sizeof(SPlayerProfile));
+    LoadData();
+    g_GameFlow.levelIsShell = CurrentLevelIsShell();
+    {
+        CConfigFile config("data\\game.cfg");
+        movies.Load(config, g_GameSettings.profile->saveData.mission, g_GameSettings.profile->saveData.level);
+        SetSkuType(config);
+    }
+    if (profile->language == -1) {
+        switch (skuType) {
+        case 0: Set_Language((ELanguages)0); break;
+        case 2: Set_Language((ELanguages)5); break;
+        case 3: Set_Language((ELanguages)4); break;
+        case 7: Set_Language((ELanguages)12); break;
+        case 6: Set_Language((ELanguages)10); break;
+        case 5: Set_Language((ELanguages)9); break;
+        case 4: Set_Language((ELanguages)2); break;
+        case 1:
+            profile->profiles[profile->profileIndex[0]].languageSelected = skuType;
+            switch (OSGetLanguage()) {
+            case 3: Set_Language((ELanguages)2); break;
+            case 4: Set_Language((ELanguages)3); break;
+            case 5: Set_Language((ELanguages)6); break;
+            case 2:
+            default:
+                Set_Language((ELanguages)1);
+                profile->profiles[profile->profileIndex[0]].languageSelected = 0;
+                break;
+            }
+            break;
+        default: Set_Language((ELanguages)0); break;
+        }
+    }
+    g_Shell.InitMovies();
+    if (loadedData && profile->saveData.levelWon) {
+        SCoreGameSettings *core = profile;
+        int shell = 0;
+        if (core->saveData.mission == 1) shell = core->saveData.level == 16;
+        if (!shell) {
+            unsigned int bits = core->field_32074;
+            int multiplayer = (bits >> 30) & 1;
+            int coop = (bits >> 27) & 1;
+            int teamDM = (bits >> 24) & 1;
+            g_bInMultiplayerMode = multiplayer;
+            g_bCoopMultiplayer = coop;
+            g_bTeamDM = teamDM;
+            if (multiplayer) {
+                core->wasLastGameSinglePlayer = shell;
+                g_NumPlayers = profile->unknown_3201c[0];
+            } else if (coop) {
+                core->wasLastGameSinglePlayer = multiplayer;
+                g_NumPlayers = 2;
+            } else g_NumPlayers = 1;
+        }
+        printf("Beat level %d\n", profile->profiles[profile->profileIndex[0]].prevLevel);
+    }
+    ResetCurrentLevelStats();
+    ResetLevelTimer();
+    profile->saveData.levelWon = 0;
+    InitControllerFromOptions(0);
+    InvalidateSlotBackup();
+}
+void CGameSettings::InvalidateSlotBackup() { slotBackupValid = 0; }
+void CGameSettings::PerformLevelReset() {
+    movies.Reset();
+    {
+        CConfigFile config("data\\game.cfg");
+        movies.Load(config, g_GameSettings.profile->saveData.mission, g_GameSettings.profile->saveData.level);
+    }
+    if (profile->saveData.savePointID == 0) {
+        ResetCurrentLevelStats();
+        profile->saveData.levelWon = 0;
+        profile->saveData.LevelReset();
+        g_GameSettings.SetNextMissionAndLevel(1, 16, 0);
+    }
+}
+void CGameSettings::SetPrevMissionAndLevel(unsigned int mission, unsigned int level) {
+    profile->profiles[profile->profileIndex[0]].prevMission = mission;
+    if (IsCoop()) {
+        profile->profiles[profile->profileIndex[0]].coopPrevLevel = level;
+        profile->profiles[profile->profileIndex[1]].coopPrevLevel = level;
+    } else profile->profiles[profile->profileIndex[0]].prevLevel = level;
+}
+void CGameSettings::SetNextMissionAndLevel(unsigned int mission, unsigned int level, int savePoint) {
+    nextMission = mission;
+    nextLevel = level;
+    profile->saveData.savePointID = savePoint;
+}
+void CGameSettings::SetCurrentMissionAndLevel(unsigned int mission, unsigned int level) {
+    profile->saveData.mission = mission;
+    profile->saveData.level = level;
+}
+void CGameSettings::Set_Language(ELanguages language) {
+    profile->language = language;
+    switch (language) {
+    case 0: languageIndex = 0; languageCode = ""; break;
+    case 2: languageIndex = 1; languageCode = "s"; break;
+    case 3: languageIndex = 2; languageCode = "i"; break;
+    case 4: languageIndex = 0; languageCode = ""; break;
+    case 5: languageIndex = 3; languageCode = ""; break;
+    default: languageIndex = 0; languageCode = ""; break;
+    }
+    languageCode = "";
+}
+void CGameSettings::ResetCurrentLevelStats() {
+    profile->saveData.stats.Reset();
+    profile->levelStats.Reset();
+}
+void CGameSettings::Set_shotsFired(unsigned int count, bool) {
+    profile->saveData.stats.dirty = 1;
+    profile->saveData.stats.shotsFired += count;
+}
+void CGameSettings::Set_hits(unsigned int count, bool) {
+    profile->saveData.stats.dirty = 1;
+    profile->saveData.stats.hits += count;
+}
+void CGameSettings::Set_hitsTaken(unsigned int count, bool) {
+    profile->saveData.stats.dirty = 1;
+    profile->saveData.stats.hitsTaken += count;
+}
+void CGameSettings::Set_enemiesKilled(unsigned int count, bool) {
+    profile->saveData.stats.dirty = 1;
+    profile->saveData.stats.enemiesKilled += count;
+}
+void CGameSettings::Set_shotLocation(unsigned int count, EShotLocations location, bool) {
+    profile->saveData.stats.dirty = 1;
+    profile->saveData.stats.shotLocation[location] += count;
+}
 
 void CGameSettings::Add_MPPlayerKilled(IMovingSceneNode *killer, IMovingSceneNode *victim) {
     if (g_bMPEndLevel) return;
@@ -725,4 +1062,339 @@ void CGameSettings::RestoreCoreLevelStats() {
     SPlayerProfile *p = &profile->profiles[profile->profileIndex[0]];
     profile->saveData.stats = p->saves[p->currentSaveSlot].stats;
     profile->levelStats = profile->saveData.stats;
+}
+
+// Stand-in for a function the original linker dropped: the pool holds this name and a 0.0 between the strings of
+// CalculateCumulativeStats and StoreSaveData. The typewriter is a shell sound; what the function did with it is unknown.
+float RemovedFunction(const char **name) {
+    *name = "Typewriter";
+    return 0.0f;
+}
+
+void CGameSettings::StoreSaveData(unsigned int slot, unsigned int player) {
+    slotBackupSlot = slot;
+    slotBackupPlayer = player;
+    profile->profiles[profile->profileIndex[player]].currentSaveSlot = slot;
+    StoreSaveData(true);
+    profile->saveData.saveTime = Timestamp::Now();
+    slotBackup = profile->profiles[profile->profileIndex[player]].saves[slot];
+    slotBackupValid = 1;
+    profile->profiles[profile->profileIndex[player]].saves[slot] = profile->saveData;
+}
+void CGameSettings::StoreSaveData(bool serialize) {
+    SoundGetOneShotBankID(profile->saveData.oneShotBank);
+    SoundGetAmbientTrackEvent(profile->saveData.ambientTrack);
+    SoundGetMusicEventID(profile->saveData.musicEvent);
+    if (serialize && profile->saveData.savePointID) {
+        serializeMode = 1;
+        profile->saveData.buffer.SaveBegin();
+        g_Objectives.Serialize();
+        SerializeValue(g_NumPlayers, 4);
+        for (int i = 0; i < g_NumPlayers; i++) g_scene.GetPlayer(i)->StoreSaveData();
+        float start = g_fog.start;
+        float end = g_fog.end;
+        CColor colour = g_fog.colour;
+        SerializeValue(start);
+        SerializeValue(end);
+        SerializeValue(((unsigned char *)&colour)[0]);
+        SerializeValue(((unsigned char *)&colour)[1]);
+        SerializeValue(((unsigned char *)&colour)[2]);
+        SerializeValue(((unsigned char *)&colour)[3]);
+        TriggerObject::Save();
+        printf("<!!!> The bitstream required %d bytes.\n", profile->saveData.buffer.Used());
+        profile->saveData.buffer.SaveEnd();
+        serializeMode = 0;
+    }
+    levelStartData = profile->saveData;
+}
+
+void CGameSettings::Validate() {}
+void CGameSettings::SerializeValue(unsigned int &value, unsigned int bits) {
+    if (serializeMode == 1 || serializeMode == 3) profile->saveData.buffer.Save(value, bits);
+    else if (serializeMode == 2) value = profile->saveData.buffer.Load(bits);
+}
+void CGameSettings::SerializeValue(int &value, unsigned int bits) { SerializeValue((unsigned int &)value, bits); }
+void CGameSettings::SerializeValue(unsigned char &value) {
+    unsigned int temp = value;
+    unsigned int &ref = temp;
+    SerializeValue(ref, 9);
+    value = ref;
+}
+void CGameSettings::SerializeValue(bool &value) {
+    if (serializeMode == 1 || serializeMode == 3) profile->saveData.buffer.Save(value, 1);
+    else if (serializeMode == 2) value = profile->saveData.buffer.Load(1) != 0;
+}
+void CGameSettings::SerializeValue(float &value) { SerializeValue((unsigned int &)value, 32); }
+void CGameSettings::SerializeValue(CVector3 &v) {
+    SerializeValue(v.x);
+    SerializeValue(v.y);
+    SerializeValue(v.z);
+}
+void CGameSettings::SerializeValue(CQuaternion &q) {
+    SerializeValue(q.x);
+    SerializeValue(q.y);
+    SerializeValue(q.z);
+    SerializeValue(q.w);
+}
+
+// Inferred view of a matrix as its sixteen numbers.
+struct MatrixValues { float value[16]; };
+
+void CGameSettings::SerializeDelta(const CMatrix &base, CMatrix &value) {
+    const MatrixValues &defaults = reinterpret_cast<const MatrixValues &>(base);
+    MatrixValues &values = reinterpret_cast<MatrixValues &>(value);
+    bool same = true;
+    if (SerializingOut()) {
+        for (unsigned int i = 0; i < 16; ++i) {
+            if (defaults.value[i] != values.value[i]) { same = false; break; }
+        }
+    }
+    SerializeValue(same);
+    if (!same) {
+        for (unsigned int i = 0; i < 16; ++i) {
+            bool changed = false;
+            if (SerializingOut() && defaults.value[i] != values.value[i]) changed = true;
+            SerializeValue(changed);
+            if (changed) SerializeValue(values.value[i]);
+        }
+    }
+}
+
+int CGameSettings::SerializingIn() const { return serializeMode == 2; }
+int CGameSettings::SerializingOut() const { return serializeMode == 1; }
+static int g_bSavePointSoft[32];
+static int g_uSavePointID[32];
+static int findSavePointSlot(int id) {
+    int i;
+    for (i = 0; i < 32; i++) if (g_uSavePointID[i] == id) return i;
+    for (i = 0; i < 32; i++) if (g_uSavePointID[i] == 0) return i;
+    return -1;
+}
+void CGameSettings::RegisterSavePoint(int id, bool soft) {
+    int slot = findSavePointSlot(id);
+    g_bSavePointSoft[slot] = soft;
+    g_uSavePointID[slot] = id;
+}
+void CGameSettings::TriggerSavePointResponse(int id, bool soft) {
+    if (APlayerStartExistsForSavePoint(id)) {
+        savePointPending = 1;
+        savePointSoft = soft;
+        profile->saveData.savePointID = (unsigned char)id;
+    }
+}
+
+void CGameSettings::PerformSavePointResponse() {
+    if (savePointPending) {
+        if (savePointSoft) {
+            StoreSaveData(true);
+        } else {
+            if (g_PauseScreen.paused)
+                return;
+            int saved = g_GameSettings.profile->profiles[g_GameSettings.profile->profileIndex[0]].saveNamed;
+            if (!saved)
+                CSaveGameKeyboardPopup::Instance()->CreateName();
+            if (g_GameSettings.profile->profiles[g_GameSettings.profile->profileIndex[0]].saveNamed)
+                g_PauseScreen.PushSaveScreen();
+        }
+        savePointPending = 0;
+        savePointSoft = 0;
+    }
+}
+
+SSaveData *CGameSettings::GetSaveData(unsigned int slot, unsigned int player) const {
+    return &profile->profiles[profile->profileIndex[player]].saves[slot];
+}
+void CGameSettings::SetCurrentCompartmentID(unsigned int player, int id) { profile->saveData.compartmentID[player] = id; }
+int CGameSettings::GetCurrentCompartmentID(unsigned int player) const { return profile->saveData.compartmentID[player]; }
+int CGameSettings::GetCurrentOneShotBankID() { return profile->saveData.oneShotBank; }
+int CGameSettings::GetCurrentSavePointID() const { return profile->saveData.savePointID; }
+
+void CGameSettings::SetSkuType(CConfigFile &config) {
+    char sku[40];
+    config.SetSection("game");
+    config.AsString("sku", sku, sizeof(sku));
+    if (!strcasecmp(sku, "us")) skuType = 0;
+    else if (!strcasecmp(sku, "multi")) skuType = 1;
+    else if (!strcasecmp(sku, "fre")) skuType = 2;
+    else if (!strcasecmp(sku, "ger")) skuType = 3;
+    else if (!strcasecmp(sku, "spa")) skuType = 4;
+    else if (!strcasecmp(sku, "kr")) skuType = 5;
+    else if (!strcasecmp(sku, "tw")) skuType = 6;
+    else if (!strcasecmp(sku, "jp")) skuType = 7;
+    else {
+        skuType = 0;
+        DebugMsg("Invalid SKU in game.cfg!\n");
+    }
+}
+
+int CGameSettings::HasBeenUnlocked(int level) const {
+    int mask = 1 << level;
+    int unlocked;
+    if (IsCoop()) unlocked = profile->profiles[profile->profileIndex[0]].coopUnlockedLevels;
+    else unlocked = profile->profiles[profile->profileIndex[0]].unlockedLevels;
+    if (unlocked & mask) return 1;
+    return 0;
+}
+void CGameSettings::AddCheat(int cheat) {
+    if (IsCoop()) {
+        int mask = 1 << cheat;
+        profile->profiles[profile->profileIndex[0]].coopCheats |= mask;
+        profile->profiles[profile->profileIndex[1]].coopCheats |= mask;
+    } else profile->profiles[profile->profileIndex[0]].cheats |= 1 << cheat;
+}
+void CGameSettings::UnlockLevel(int level, bool invert) {
+    int coop = 0;
+    if (IsCoop()) coop = 1;
+    if (invert) coop ^= 1;
+    if (coop) {
+        profile->profiles[profile->profileIndex[0]].coopUnlockedLevels |= 1 << level;
+        profile->profiles[profile->profileIndex[1]].coopUnlockedLevels |= profile->profiles[profile->profileIndex[0]].coopUnlockedLevels;
+    } else profile->profiles[profile->profileIndex[0]].unlockedLevels |= 1 << level;
+}
+
+void CGameSettings::Set_currentDifficulty(unsigned char level) {
+    if (IsCoop()) {
+        profile->profiles[profile->profileIndex[0]].coopDifficulty =
+            profile->profiles[profile->profileIndex[1]].coopDifficulty = level;
+    } else {
+        profile->profiles[profile->profileIndex[0]].difficulty = level;
+    }
+}
+
+int CGameSettings::HasMedal(int medal) const {
+    if (IsCoop()) return (profile->profiles[profile->profileIndex[0]].coopMedals >> medal) & 1;
+    return (profile->profiles[profile->profileIndex[0]].medals >> medal) & 1;
+}
+int CGameSettings::HasCheat(int cheat) const {
+    if (IsCoop()) return 0;
+    return (profile->profiles[profile->profileIndex[0]].cheats >> cheat) & 1;
+}
+int CGameSettings::IsCheatActive(int cheat) const {
+    if (IsCoop()) return 0;
+    return (profile->profiles[profile->profileIndex[0]].activeCheats >> cheat) & 1;
+}
+void CGameSettings::ActivateCheat(int cheat, bool active) {
+    if (IsCoop()) return;
+    if (active) profile->profiles[profile->profileIndex[0]].activeCheats |= 1 << cheat;
+    else profile->profiles[profile->profileIndex[0]].activeCheats &= ~(1 << cheat);
+}
+int CGameSettings::Get_currentDifficulty() const {
+    if (IsCoop()) return profile->profiles[profile->profileIndex[0]].coopDifficulty;
+    return profile->profiles[profile->profileIndex[0]].difficulty;
+}
+
+int CGameSettings::GetProfilesCRCValue() {
+    CCRC *crc = NewCRC32();
+    unsigned char *bytes = (unsigned char *)profile->profiles;
+    for (int i = 0x31660; i != 0; i--) *crc += *bytes++;
+    unsigned int result;
+    if (crc->reflect) result = crc->finalXor ^ crc->u4Reflect(crc->value, crc->width);
+    else result = crc->finalXor ^ crc->value;
+    delete crc;
+    return result;
+}
+
+int CGameSettings::GetProfileIndexFromPlayerID(int player) {
+    if (g_bCoopMultiplayer || g_Shell.inCoop) return profile->profileIndex[player];
+    if (g_bInMultiplayerMode || g_Shell.inMultiplayer) return profile->profileIndex[player];
+    return 0;
+}
+int CGameSettings::GetPlayerIDFromProfileIndex(int index) {
+    if (g_bCoopMultiplayer || g_Shell.inCoop || g_bInMultiplayerMode || g_Shell.inMultiplayer) {
+        for (int i = 0; i < 4; i++) if (profile->profileIndex[i] == index) return i;
+    }
+    return 0;
+}
+int CGameSettings::WasLastGameSinglePlayer() { return profile->wasLastGameSinglePlayer; }
+SPlayerProfile *CGameSettings::GetProfile(unsigned int player) { return &profile->profiles[profile->profileIndex[player]]; }
+
+// Inferred inline helper.
+static inline void ResetCheats(CShippingCheats &cheats) {
+    cheats.invincible = false;
+    cheats.unknown_10 = 0.0f;
+    cheats.infiniteAmmo = false;
+    cheats.unknown_8 = false;
+    cheats.unknown_c = false;
+    cheats.unknown_14 = false;
+    cheats.unknown_18 = false;
+    cheats.keepGrenadeSpeed = false;
+    cheats.headShotsOnly = false;
+    cheats.oneHitKills = false;
+    cheats.oneShotKillsEnemies = false;
+    cheats.unknown_2c = false;
+    cheats.hugeArms = false;
+    cheats.allReplayItems = false;
+}
+// Inferred inline helper.
+static inline void ClearLevel(SPlayerLevelData &data, int initialLevel) {
+    data.level = initialLevel;
+    data.mission = 0;
+    data.finished = 0;
+    data.health = 0.0f;
+}
+void SPlayerProfile::TotalReset() {
+    ResetCheats(g_cheats);
+
+    device = 0xbad;
+    volumeB = volumeA = 0.8f;
+    if (OSGetSoundMode() == 0) soundMode = 2;
+    else soundMode = 0;
+    unknown_29 = 1;
+    unknown_28 = 0;
+    noVibration = 1;
+    unknown_20 = 0.3f;
+    unknown_24 = 0.5f;
+
+    if (g_GameSettings.skuType == 1 && g_GameSettings.profile->language != 0)
+        languageSelected = 1;
+    else
+        languageSelected = 0;
+    prevMission = 1;
+    unknown_66 = 0;
+    currentSaveSlot = 0;
+    prevLevel = 1;
+    unknownBit1 = 0;
+    unknownBit2 = 0;
+    hudOption = 1;
+    saveNamed = 0;
+    unknownBit3 = 0;
+    controllerSetting = 0;
+    difficulty = 2;
+
+    for (unsigned int i = 0; i < 20; ++i) saves[i].TotalReset();
+    for (unsigned int i = 0; i < 11; ++i) {
+        levelStats[i].Reset();
+        coopLevelStats[i].Reset();
+    }
+
+    medals = 0;
+    unlockedLevels = 0;
+    coopPrevLevel = 1;
+    unknown_c4e3a = 1;
+    coopDifficulty = 2;
+    filmCanisters[0] = 0;
+    filmCanisters[1] = 0;
+    unknown_c4e4 = 15;
+    unknown_c4e3b = 1;
+    replayItems = 0;
+    unknown_c4e4a = 1;
+    unknown_c4e4b = 0;
+    cheats = 0;
+    activeCheats = 0;
+    unknown_bf65 = 0;
+    coopMedals = 0;
+    coopUnlockedLevels = 0;
+    coopCheats = 0;
+    unknown_c4e5 = 0;
+    unknown_c4e6 = 20;
+    unknown_c4e1 = 0;
+    unknown_c4e2 = 15;
+
+    for (int i = 0; i < 16; ++i) {
+        for (int j = 16; j >= 0; --j) favorites[i][j] = 0;
+    }
+    strncpy(onlineName, "DEFAULT", 17);
+    int initialLevel = 0;
+
+    for (int i = 0; i < 22; ++i) ClearLevel(levelData[i], initialLevel);
 }

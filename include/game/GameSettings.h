@@ -164,7 +164,8 @@ struct SPlayerProfile {
     unsigned char unknown_c4e6;      // +0xc4e6
     SPlayerLevelData levelData[22];  // +0xc4e8
     void TotalReset();
-    static int VERSION;              // Name from its symbol; set from the string "411" at startup.
+    // Name from its symbol; set from the string "411" at startup. Its startup code rules out a plain int.
+    static unsigned int VERSION;
 };
 
 // The per-player multiplayer entry; 20 bytes. restartIndex (first byte, RestartPlayer's
