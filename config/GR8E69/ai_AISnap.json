@@ -31,7 +31,7 @@
     {
       "name": ".rodata",
       "address": "0x802a2cd4",
-      "size": 204
+      "size": 208
     },
     {
       "name": ".gnu.linkonce.d._vt.7CAISnap",
@@ -73,6 +73,7 @@
     "SetYaw__11CAnimObjectf": "0x800a5244"
   },
   "discarded_functions": [
+    "RemovedFunction__Fv",
     "SetPhysics__7CAISnapP10CAIPhysics"
   ],
   "undefined_in_discarded_code": [],

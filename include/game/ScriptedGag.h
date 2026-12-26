@@ -19,6 +19,7 @@ class CScriptedGag {
     static void StartGag(BSObject *, unsigned int, int);
     void RegisterAction(BSObject *, int);
     void StartAction(BSObject *, int);
+    void UnregisterAction(int); // Stand-in; see ScriptedGag.cpp.
 
     ScriptActionMap actions;
 };

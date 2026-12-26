@@ -21,7 +21,7 @@
     "include/stlport-containers",
     "include/game-containers"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "sections": [
     {
       "name": ".text",
@@ -31,7 +31,7 @@
     {
       "name": ".rodata",
       "address": "0x802a2150",
-      "size": 608
+      "size": 640
     },
     {
       "name": ".data",
@@ -343,7 +343,6 @@
     "_._20CAISplinePathManager": "0x800e0820",
     "__10CCollision": "0x80133bd4",
     "_._10CCollision": "0x80133d10",
-    "Set__6CLine3RC8CVector3T1": "0x80281690",
     "g_scene": "0x803e6d90",
     "__9CVolFiberRC6CLine3": "0x80140db0",
     "_vt.24MechanicCollisionChecker": "0x802e7850",
@@ -359,10 +358,19 @@
     "GetCurrentWeapon__C14CSoldierObject": "0x800c2f6c",
     "__nw__13CAITankObjectUiPv": "0x800de400",
     "__13CAITankObjectPv": "0x800de340",
-    "__15CAIPlayerObjectPv": "0x800dcf20"
+    "__15CAIPlayerObjectPv": "0x800dcf20",
+    "HasValidTarget__C12CAITargeting": "0x800edb64",
+    "TestGrenadeShot__12CAITargetingf": "0x800ee018"
   },
-  "discarded_functions": [],
+  "discarded_functions": [
+    "RemovedFunction1__Fv",
+    "RemovedFunction2__FP9CAIObjectiRf",
+    "RemovedFunction3__Fv"
+  ],
   "undefined_in_discarded_code": [],
   "original_file": "AIFilter.cpp",
-  "original_file_index": 970
+  "original_file_index": 970,
+  "weak_copies": [
+    "Set__6CLine3RC8CVector3T1"
+  ]
 }

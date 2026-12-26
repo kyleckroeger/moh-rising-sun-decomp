@@ -36,3 +36,8 @@ void CAIPlayerDoodad::CleanUp() {
 
 CAIObject *CAIPlayerDoodad::GetAIObject() const { return filter->object; }
 ISceneNode *CAIPlayerDoodad::GetSceneNode() const { return (ISceneNode *)player; }
+
+// Two stand-ins. Proven: the original's constant pool ends with two more 100.0f, and no surviving function uses them. A function
+// never repeats a constant, so the linker removed two. Their names and bodies are unknown.
+static float RemovedFunction1() { return 100.0f; }
+static float RemovedFunction2() { return 100.0f; }

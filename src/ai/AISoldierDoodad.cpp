@@ -51,3 +51,7 @@ ISceneNode *CAISoldierDoodad::GetSceneNode() const { return (ISceneNode *)soldie
 void CAISoldierDoodad::SetUpperTranslation(const CVector3 &v) { soldier->SetUpperTranslation(v); }
 void CAISoldierDoodad::SetUpperXAngleDifference(float a, float b) { soldier->SetUpperXAngleDifference(a, b); }
 void CAISoldierDoodad::SetUpperZAngleDifference(float a, float b) { soldier->SetUpperZAngleDifference(a, b); }
+
+// Stand-in. Proven: the original's constant pool ends with one more 1.0f, and no surviving function uses it, so the linker
+// removed one. Its name and body are unknown; most likely an inline member of the class above.
+static float RemovedFunction() { return 1.0f; }

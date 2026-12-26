@@ -66,6 +66,7 @@
 #include "MatrixInit.h"
 #include "PopUpMessage.h"
 #include "bsbifunc.h"
+#include "CAIObjectSetup.h"
 #include "ShellManager.h"
 #include "DwiNew.h"
 
@@ -8175,7 +8176,7 @@ void BIFunc_SetAccuracy(int **stack, void *object) {
     int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     int level = *(*stack - (count - 1));
     if (object) {
-        SetAccuracy(((ISceneNode *)object)->GetAIObject(), level);
+        ((ISceneNode *)object)->GetAIObject()->SetAccuracy(level);
     }
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].stackAdjustment;
 }

@@ -39,6 +39,13 @@ class CAIObject {
     virtual float GetAIValueByName(const char *);
     virtual int IsObjectInLineOfSight(const CVector3 &, float, bool, const CAITarget *);
     virtual ISceneNode *GetSceneNode() = 0;
+    // Inline; see CAIObjectSetup.h.
+    CAITargeting &GetTargeting();
+    void SetReactionDelay(unsigned char);
+    void SetTrackingDelay(unsigned char);
+    void SetAccuracy(int);
+    int ChooseGrenadeShot(int, float &);
+    CVector3 GetUnknownVector() const;
     static CAIObject *GetGlobalListStart();
     void Init();
     void SetAIStatusVar(aistatus_var, int);
@@ -175,28 +182,6 @@ class CAIObject {
         }
     } matchList; // +0x6ec
 };
-
-static inline CAITargeting &GetTargeting(CAIObject *object) { return object->targeting; }
-
-// Selects blind fire and the two accuracy angles/ranges for a script level. Not a member: AIObject.cpp would then have
-// kept a copy.
-static inline void SetAccuracy(CAIObject *object, int level) {
-    GetTargeting(object).blindFireMode = level;
-    switch (level) {
-    case 0:
-        object->parameters.accuracyNear = 3.0f * 0.017453294f;
-        object->parameters.accuracyFar = 2.5f;
-        break;
-    case 1:
-        object->parameters.accuracyNear = 2.0f * 0.017453294f;
-        object->parameters.accuracyFar = 1.8f;
-        break;
-    case 2:
-        object->parameters.accuracyNear = 0.017453294f;
-        object->parameters.accuracyFar = 0.666f;
-        break;
-    }
-}
 
 typedef char AIObjectSizeCheck[sizeof(CAIObject) == 0x730 ? 1 : -1];
 

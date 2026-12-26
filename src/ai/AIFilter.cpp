@@ -19,6 +19,7 @@
 #include "Weapon.h"
 #include "AIDoodad.h"
 #include "AIPathSearch.h"
+#include "CAIObjectSetup.h"
 
 extern unsigned int GetFrameCount();
 
@@ -117,8 +118,7 @@ bool MechanicCollisionChecker::Visit(ISceneNode &node) {
 }
 
 int CAIFilterGlobal::CheckVisionLineToEnvironment(const CVector3 &start, const CVector3 &end, ISceneNode *skipA, ISceneNode *skipB) {
-    CLine3 line;
-    line.Set(start, end);
+    CLine3 line(start, end);
     CScene *scene = &g_scene;
     ISceneNode *world = (ISceneNode *)scene->world;
     CCollision collision;
@@ -143,8 +143,7 @@ int CAIFilterGlobal::CheckVisionLineToEnvironment(const CVector3 &start, const C
 }
 
 int CAIFilterGlobal::CheckCollisionLineToEnvironment(const CVector3 &start, const CVector3 &end, ISceneNode *skipA, ISceneNode *skipB) {
-    CLine3 line;
-    line.Set(start, end);
+    CLine3 line(start, end);
     CScene *scene = &g_scene;
     ISceneNode *world = (ISceneNode *)scene->world;
     CCollision collision;
@@ -168,8 +167,7 @@ int CAIFilterGlobal::CheckCollisionLineToEnvironment(const CVector3 &start, cons
 }
 
 float CAIFilterGlobal::GetCollisionDistLineToEnvironment(const CVector3 &start, const CVector3 &end, CAIFilterObject *filter, float distance) {
-    CLine3 line;
-    line.Set(start, end);
+    CLine3 line(start, end);
     CCollision collision;
     CScene *scene = &g_scene;
     ISceneNode *world = (ISceneNode *)scene->world;
@@ -229,24 +227,9 @@ void CAIFilterSoldierObject::SetOneTimeVars() {
     bsgo = *(void **)((char *)scriptObject + 0x20);
     BSObject *script = (BSObject *)((ISceneNode *)doodad->soldier)->GetScriptObject();
 
-    unsigned char delay = script->nativeObject->GetInt("ReactionDelay");
-    if (delay == 0)
-        ai->parameters.reactionDelay = 0.1f;
-    else
-        ai->parameters.reactionDelay = (unsigned int)delay * 0.1f;
-    switch ((unsigned char)script->nativeObject->GetInt("TrackingDelay")) {
-    case 0:
-        ai->parameters.trackingDelay = 0.2f;
-        break;
-    case 1:
-        ai->parameters.trackingDelay = 0.66f;
-        break;
-    case 2:
-        ai->parameters.trackingDelay = 0.99f;
-        break;
-    }
-
-    SetAccuracy(ai, script->nativeObject->GetInt("Accuracy"));
+    ai->SetReactionDelay(script->nativeObject->GetInt("ReactionDelay"));
+    ai->SetTrackingDelay(script->nativeObject->GetInt("TrackingDelay"));
+    ai->SetAccuracy(script->nativeObject->GetInt("Accuracy"));
     ai->team = script->nativeObject->GetInt("Team");
     ai->unknown599 = 4;
     ai->id = script->nativeObject->GetInt("ID");
@@ -299,29 +282,14 @@ void CAIFilterTankObject::SetOneTimeVars() {
     bsgo = *(void **)((char *)scriptObject + 0x20);
     BSObject *script = (BSObject *)((ISceneNode *)doodad->tank)->GetScriptObject();
 
-    unsigned char delay = script->nativeObject->GetInt("ReactionDelay");
-    if (delay == 0)
-        ai->parameters.reactionDelay = 0.1f;
-    else
-        ai->parameters.reactionDelay = (unsigned int)delay * 0.1f;
-    switch ((unsigned char)script->nativeObject->GetInt("TrackingDelay")) {
-    case 0:
-        ai->parameters.trackingDelay = 0.2f;
-        break;
-    case 1:
-        ai->parameters.trackingDelay = 0.66f;
-        break;
-    case 2:
-        ai->parameters.trackingDelay = 0.99f;
-        break;
-    }
-
-    SetAccuracy(ai, script->nativeObject->GetInt("Accuracy"));
+    ai->SetReactionDelay(script->nativeObject->GetInt("ReactionDelay"));
+    ai->SetTrackingDelay(script->nativeObject->GetInt("TrackingDelay"));
+    ai->SetAccuracy(script->nativeObject->GetInt("Accuracy"));
     ai->team = script->nativeObject->GetInt("Team");
     ai->unknown599 = 7;
     ai->id = script->nativeObject->GetInt("ID");
     ai->health = ai->maxHealth = script->nativeObject->GetInt("HitPoints");
-    ai->targeting.weapon = 21;
+    ai->GetTargeting().weapon = 21;
     ai->UpdateFromGameObject((IMovingSceneNode *)doodad->GetSceneNode());
 }
 
@@ -352,6 +320,16 @@ void CAIFilterPlayerObject::SetOneTimeVars() {
 }
 
 void CAIFilterPlayerObject::UpdateManualUpdateVars() {}
+
+// Three stand-ins. Proven: besides the 1.0f of CLine3::Set's weak copy, the original's pool ends with two 1.0f, the
+// constants of the grenade throws, and another 1.0f. No surviving function uses them, so the linker removed at least three.
+// Their names, bodies and places are unknown; these are the least that leave the same constants.
+static float RemovedFunction1() { return 1.0f; }
+static int RemovedFunction2(CAIObject *object, int throws, float &shot) {
+    shot = 1.0f;
+    return object->ChooseGrenadeShot(throws, shot);
+}
+static float RemovedFunction3() { return 1.0f; }
 
 // Inline in the original: the compiler put them after the file's startup code. Other files call them, so the definitions
 // were here and not in the class.

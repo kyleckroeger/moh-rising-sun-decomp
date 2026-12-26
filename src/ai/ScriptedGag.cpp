@@ -112,3 +112,16 @@ void CScriptedGag::StartAction(BSObject *object, int id) {
         BSObjectTriggerEvent(object, 336, it->second, it->second, true);
     }
 }
+
+// Stand-in. Proven: the original's strings end with this message, and no surviving function uses it, so the linker removed
+// one. The counterpart of RegisterAction; its name and body are guessed from the message.
+void CScriptedGag::UnregisterAction(int id) {
+    ScriptActionMap::iterator it;
+    it = actions.find(id);
+    if (it == actions.end()) {
+        char message[256];
+        sprintf(message, "Trying to unregister a Gag Action that doesn't exist, index=%d\n", id);
+    } else {
+        actions.erase(it);
+    }
+}

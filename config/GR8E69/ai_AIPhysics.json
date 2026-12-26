@@ -31,7 +31,7 @@
     {
       "name": ".rodata",
       "address": "0x802a2bec",
-      "size": 224
+      "size": 232
     },
     {
       "name": ".gnu.linkonce.d._vt.10CAIPhysics",
@@ -80,7 +80,9 @@
     "RotateAboutZ__8CVector3f": "0x8007bc68"
   },
   "discarded_functions": [
-    "GetPosition__C10CAIPhysics"
+    "GetPosition__C10CAIPhysics",
+    "RemovedFunction1__Fv",
+    "RemovedFunction2__Fv"
   ],
   "undefined_in_discarded_code": [],
   "original_file": "AIPhysics.cpp",

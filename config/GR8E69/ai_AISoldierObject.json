@@ -21,7 +21,7 @@
     "include/stlport-containers",
     "include/game-containers"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "sections": [
     {
       "name": ".text",
@@ -31,7 +31,7 @@
     {
       "name": ".rodata",
       "address": "0x802a29d8",
-      "size": 272
+      "size": 280
     },
     {
       "name": ".gnu.linkonce.d._vt.16CAISoldierObject",
@@ -261,7 +261,10 @@
     "IsCrouching__C9CAIObject": "0x800dcc40",
     "IsPlayer__C9CAIObject": "0x800dcc48"
   },
-  "discarded_functions": [],
+  "discarded_functions": [
+    "RemovedFunction1__Fv",
+    "RemovedFunction2__Fv"
+  ],
   "undefined_in_discarded_code": [],
   "original_file": "AISoldierObject.cpp",
   "original_file_index": 982

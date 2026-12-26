@@ -31,7 +31,7 @@
     {
       "name": ".rodata",
       "address": "0x802a2498",
-      "size": 1036
+      "size": 1104
     },
     {
       "name": ".data",
@@ -610,10 +610,18 @@
     "GetFurthestVertex__C13CAreaPathNodeRC8CVector3T1P8CVector3b": "0x800e8070",
     "BiasTowardCentroid__C13CAreaPathNodeP8CVector3f": "0x800e83ec",
     "__pure_virtual": "0x8026c80c",
-    "SetVarValue__9CAIStatus12aistatus_vari": "0x80283a80"
+    "SetVarValue__9CAIStatus12aistatus_vari": "0x80283a80",
+    "HasValidTarget__C12CAITargeting": "0x800edb64",
+    "TestGrenadeShot__12CAITargetingf": "0x800ee018"
   },
   "discarded_functions": [
-    "RemovedFunction__FPf"
+    "ChooseGrenadeShot__9CAIObjectiRf",
+    "GetTargeting__9CAIObject",
+    "GetUnknownVector__C9CAIObject",
+    "RemovedFunction__FPf",
+    "SetAccuracy__9CAIObjecti",
+    "SetReactionDelay__9CAIObjectUc",
+    "SetTrackingDelay__9CAIObjectUc"
   ],
   "undefined_in_discarded_code": [],
   "original_file": "AIObject.cpp",

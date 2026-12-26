@@ -58,6 +58,10 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `CCoverPoint::CheckLineCollision` in `CoverPoint.cpp` | `1.0f, 1.5f, 0.8f` in the middle of the pool. Frontline has the function, with these distances. |
 | `CAreaPathNode::ContainsPoint(const CVector2 &)` in `AreaPathNode.cpp` | A `0.0f` and a `1.0f` between the constants of the functions around it. |
 | `CAreaPathNode::GetClosestLink` in `AreaPathNode.cpp` | `1000000000.0f, 1.0f` between the constants of the functions around it. |
+| `CAIObject::GetUnknownVector` in `CAIObjectSetup.h` | The `1.0f` that ends `AIObject.cpp`'s pool, after the constants of the four inline members before it. Those four are inlined into other files, so their bodies are known. |
+| `RemovedFunction1` to `3` in `AIFilter.cpp` | `1, 1`, the grenade throws' `0.349, -1, 0.785, 0.087`, and `1` at the end of the pool, besides `CLine3::Set`'s weak copy. |
+| `CScriptedGag::UnregisterAction` in `ScriptedGag.cpp` | Its message, the last string of the file. |
+| `RemovedFunction`s in `AIPlayerDoodad.cpp` (2), `AISoldierDoodad.cpp`, `AITankDoodad.cpp`, `AISoldierObject.cpp` (2), `AIPhysics.cpp` (2), `AISnap.cpp` and `AIActivityZone.cpp` | `100.0f` twice in the first, and `1.0f` for each of the others, at the end of the pools. |
 | `RemovedFunction` in `AISplinePath.cpp` | A `1.0f` and a `0.0f` between the constants of `CAISplinePathBreakdownPoint`'s constructor and `WasCrossedDistance`. |
 | `GetHighLevelStateName` in `AIObject.cpp` | The strings `other`, `idle`, `curious`, `alert` and `attack`, between the constants of the functions around it. |
 | `RemovedFunction` in `AIObject.cpp` | A `1.0f` and a `0.0f` between the constants of `PerformCollisionTest` and `ComputeStatusDistance`. |

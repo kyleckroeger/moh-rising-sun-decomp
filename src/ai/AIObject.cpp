@@ -96,6 +96,8 @@ inline int CAIObject::IsValidTargetTeam(unsigned char other) {
     return 0;
 }
 
+#include "CAIObjectSetup.h"
+
 CAIObjectParameters::CAIObjectParameters() {
     reactionDelay = 0.4f;
     accuracyNear = 0.0872664749622345f;

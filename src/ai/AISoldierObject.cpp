@@ -295,3 +295,8 @@ void CAISoldierObject::OnDeath() {
 }
 
 CAISoldierObject *CAISoldierObject::AsAISoldierObject() { return this; }
+
+// Two stand-ins. Proven: the original's constant pool ends with two more 1.0f, and no surviving function uses them. A function
+// never repeats a constant, so the linker removed two. Their names and bodies are unknown.
+static float RemovedFunction1() { return 1.0f; }
+static float RemovedFunction2() { return 1.0f; }

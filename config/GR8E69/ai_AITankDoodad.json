@@ -21,7 +21,7 @@
     "include/stlport-containers",
     "include/game-containers"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "sections": [
     {
       "name": ".text",
@@ -31,7 +31,7 @@
     {
       "name": ".rodata",
       "address": "0x802a1fb4",
-      "size": 196
+      "size": 200
     },
     {
       "name": ".gnu.linkonce.d._vt.13CAITankDoodad",
@@ -90,7 +90,9 @@
     "GetAIObject__C19CAIFilterTankObject": "0x800d987c",
     "Init__13CAITankObject": "0x800de600"
   },
-  "discarded_functions": [],
+  "discarded_functions": [
+    "RemovedFunction__Fv"
+  ],
   "undefined_in_discarded_code": [],
   "original_file": "AITankDoodad.cpp",
   "original_file_index": 962

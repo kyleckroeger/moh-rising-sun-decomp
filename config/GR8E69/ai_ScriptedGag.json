@@ -21,7 +21,7 @@
     "include/stlport-containers",
     "include/game-containers"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "sections": [
     {
       "name": ".text",
@@ -31,7 +31,7 @@
     {
       "name": ".rodata",
       "address": "0x802a3da4",
-      "size": 496
+      "size": 560
     },
     {
       "name": ".bss",
@@ -141,9 +141,12 @@
     "Disable__15CAIActivityZone": "0x800ecdd0",
     "__builtin_new": "0x801a8910",
     "__builtin_delete": "0x801a8990",
-    "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90"
+    "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90",
+    "_Rebalance_for_erase__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_baseN22": "0x8027de58"
   },
-  "discarded_functions": [],
+  "discarded_functions": [
+    "UnregisterAction__12CScriptedGagi"
+  ],
   "undefined_in_discarded_code": [],
   "original_file": "ScriptedGag.cpp",
   "original_file_index": 1047

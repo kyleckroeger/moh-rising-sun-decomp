@@ -39,3 +39,7 @@ void CAISnap::Update(float dt) {
         }
     }
 }
+
+// Stand-in. Proven: the original's constant pool ends with one more 1.0f, and no surviving function uses it, so the linker
+// removed one. Its name and body are unknown; most likely an inline member of the class above.
+static float RemovedFunction() { return 1.0f; }

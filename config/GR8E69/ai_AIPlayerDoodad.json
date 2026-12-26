@@ -21,7 +21,7 @@
     "include/stlport-containers",
     "include/game-containers"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "sections": [
     {
       "name": ".text",
@@ -31,7 +31,7 @@
     {
       "name": ".rodata",
       "address": "0x802a1dec",
-      "size": 248
+      "size": 256
     },
     {
       "name": ".gnu.linkonce.d._vt.15CAIPlayerDoodad",
@@ -90,7 +90,10 @@
     "GetAIObject__C21CAIFilterPlayerObject": "0x800d9884",
     "Init__15CAIPlayerObject": "0x800dd17c"
   },
-  "discarded_functions": [],
+  "discarded_functions": [
+    "RemovedFunction1__Fv",
+    "RemovedFunction2__Fv"
+  ],
   "undefined_in_discarded_code": [],
   "original_file": "AIPlayerDoodad.cpp",
   "original_file_index": 958
