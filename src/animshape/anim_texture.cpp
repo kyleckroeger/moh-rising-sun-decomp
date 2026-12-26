@@ -269,8 +269,10 @@ void AnimShape::SetFrame(float value) {
 
 void AnimShape::StepToNextFrame() { AdvanceFrames(1.0f); }
 
-// Stand-in. Proven: the original's constant pool has a -1.0f right after the 1.0f above, and no surviving function
-// uses it, so the linker removed one here. Guessed: its name, and that it was the reverse of the function above.
+// Stand-in. Proven: the original's constant pool ends with a -1.0f after the 1.0f above, and no surviving function
+// uses it, so the linker removed something here. Guessed: its name, and that it was the reverse of the function above.
+// A dropped copy of IVolume::GetRadius, which returns -1.0f, is no simpler: the compiler only emits one in a file that
+// uses a volume, and nothing that survives here does.
 void AnimShape::StepToPreviousFrame() { AdvanceFrames(-1.0f); }
 
 void AnimShape::RebindTARs() {
