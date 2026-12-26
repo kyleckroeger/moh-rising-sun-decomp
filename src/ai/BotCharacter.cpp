@@ -1,7 +1,6 @@
-// AI-assisted reconstruction from GR8E69. A fragment of the original bot object source: the
-// original file name is not known. Method names come from the symbol table; the attribute
+// AI-assisted reconstruction from GR8E69. Method names come from the symbol table; the attribute
 // members are numbered because their meanings are not established.
-#include "AIBot.h"
+#include "BotCharacter.h"
 
 CBotCharacter::CBotCharacter() { Init(); }
 

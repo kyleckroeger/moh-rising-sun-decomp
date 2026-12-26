@@ -56,7 +56,7 @@ class AreaPathSearch(unittest.TestCase):
             self.assertEqual((r.rd(QUEUE), r.rd(THIRD)), (1, 0))
             return memory(r, QUEUE, 16), r.trace
 
-        self.check('AreaSearchQueue', run)
+        self.check('SearchNodeList', run)
 
     def test_edge_choice(self):
         def run(r):

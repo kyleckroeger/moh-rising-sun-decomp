@@ -1461,7 +1461,7 @@
     "pum_subtitle_index.json",
     "pum_message_records.json",
     "pum_display_subtitle.json",
-    "ai_AreaSearchQueue.json",
+    "ai_SearchNodeList.json",
     "ai_SplinePath.json",
     "audio_playback.json",
     "audio_script_azimuth.json",
