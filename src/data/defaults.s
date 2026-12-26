@@ -31,7 +31,6 @@ storage g_curShot
 storage g_curSamplesPerPixel
 storage g_poissonDiscSamples
 storage g_poissonNumSamples
-storage _8FEObject.pDestructorCallback
 storage _11MohLoaderGc.m_pLoaderGc
 storage got_reset.9270, 16
 storage reset_time.9271, 16
