@@ -163,7 +163,6 @@
     ".rodata.pool_802ae6a8": ["0x802ae6a8", 132, null],
     ".rodata.pool_802b05d0": ["0x802b05d0", 172, null],
     ".rodata.pool_802b0700": ["0x802b0700", 172, null],
-    ".rodata.pool_802b2894": ["0x802b2894", 144, null],
     ".rodata.pool_802b4a74": ["0x802b4a74", 144, null],
     ".rodata.pool_802b4d34": ["0x802b4d34", 184, null],
     ".rodata.pool_802b5c58": ["0x802b5c58", 252, null],
@@ -392,7 +391,6 @@
     ".data.Aim_Response": ["0x802c23a0", 168],
     ".data.g_DefaultLights": ["0x802c4b54", 192],
     ".data.padFlags": ["0x802c59a8", 72],
-    ".data.analogEquivalence": ["0x802c5c50", 36],
     ".data._Q28EAGLAnim17MemoryPoolManager.gFreeListSize": ["0x802d2e60", 50]
   },
   "constants": {

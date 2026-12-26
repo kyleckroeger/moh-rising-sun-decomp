@@ -1,17 +1,49 @@
+// HandlerCustomController, the custom controller screen: construction; see docs/Frontend.md.
 // AI-assisted GR8E69 reconstruction. See docs/research/frontend-options-handlers.md.
+// HandlerCustomController::AreButtonsEqual; see docs/Frontend.md.
+#include "FEString.h"
+#include "profile.h"
+#include <map>
+#include "FESimpleImage.h"
+#include "FEImage.h"
 #include "PackageHandlers.h"
 #include "GameSettings.h"
 #include <stdio.h>
 
-extern unsigned long sREVERT_CONFIG asm("sREVERT_CONFIG.3516");
-extern int sREVERT_CONFIGGuard asm("_.tmp_0.3517");
+// The assignable functions, in the screen's order; each starts on the first key of its table.
+SFunctionNames controllerFunctionNames[] = {
+    {7, 0, "Fire button", "Fire button group", "Fire_TEXT", EShellButtonAnalog},
+    {6, 0, "Aim button", "Aim button group", "AimMode_TEXT", EShellButtonAnalog},
+    {8, 0, "Reload button", "Reload button group", "Reload_TEXT", EShellButtonDigital},
+    {11, 0, "Action button", "Action button group", "Action_TEXT", EShellButtonDigital},
+    {9, 0, "Change Weapon button", "Change Weapon button group", "ChangeWeapon_TEXT", EShellButtonDigital},
+    {10, 0, "Melee button", "Melee button group", "Melee_TEXT", EShellButtonDigital},
+    {4, 0, "Jump button", "Jump button group", "Jump_TEXT", EShellButtonDigital},
+    {5, 0, "Crouch button", "Crouch button group", "Crouch_TEXT", EShellButtonDigital},
+    {13, 0, "Throw Grenade button", "Throw Grenade button group", "GrenadeThrow_TEXT", EShellButtonDigital},
+    {0, 0, "Analog stick button", "Analog stick string", "Move_TEXT", EShellButtonStick}
+};
+SKeyName analogStickNames[] = {
+    {0, "LEFT_STICK_MOVE"}, {1, "RIGHT_STICK_MOVE"}, {2, "ONE_HANDED_LEFT"}, {3, "ONE_HANDED_RIGHT"}
+};
+SKeyName controllerKeyNames[] = {
+    {0x800, "Squ_button"}, {0x200, "Tri_button"}, {0x400, "Cir_button"}, {0x100, "X_button"}, {0x40, "L1_button"},
+    {0x20, "R1_button"}, {0x10, "R2_button"}, {1, "DPad_left"}, {2, "DPad_right"}
+};
+SKeyName analogKeyNames[] = {
+    {10, "Squ_button"}, {8, "Tri_button"}, {9, "Cir_button"}, {7, "X_button"}, {0, "L1_button"},
+    {1, "R1_button"}, {6, "R2_button"}, {13, "DPad_left"}, {14, "DPad_right"}
+};
+SAnalogEquivalence analogEquivalence[] = {
+    {10, 0x800}, {8, 0x200}, {9, 0x400}, {7, 0x100}, {0, 0x40}, {1, 0x20}, {6, 0x10}, {13, 1}, {14, 2}
+};
+
+HandlerCustomController::HandlerCustomController() {}
+
 
 int HandlerCustomController::HandleEvent(unsigned int event, FEObject *, unsigned long) {
     int direction = 0;
-    if (!sREVERT_CONFIGGuard) {
-        sREVERT_CONFIG = FEHashUpper("Revert Config");
-        sREVERT_CONFIGGuard = 1;
-    }
+    static unsigned long sREVERT_CONFIG = FEHashUpper("Revert Config");
     if (event == FEHashUpper("Pad_Left")) {
         direction = -1;
     } else if (event == FEHashUpper("Pad_Right")) {
@@ -53,56 +85,16 @@ int HandlerCustomController::HandleEvent(unsigned int event, FEObject *, unsigne
     return 0;
 }
 
-extern unsigned long sLEFT_STICK_X_AXIS asm("sLEFT_STICK_X_AXIS.3521");
-extern int sLEFT_STICK_X_AXISGuard asm("_.tmp_1.3522");
-extern unsigned long sLEFT_STICK_Y_AXIS asm("sLEFT_STICK_Y_AXIS.3523");
-extern int sLEFT_STICK_Y_AXISGuard asm("_.tmp_2.3524");
-extern unsigned long sRIGHT_STICK_X_AXIS asm("sRIGHT_STICK_X_AXIS.3525");
-extern int sRIGHT_STICK_X_AXISGuard asm("_.tmp_3.3526");
-extern unsigned long sRIGHT_STICK_Y_AXIS asm("sRIGHT_STICK_Y_AXIS.3527");
-extern int sRIGHT_STICK_Y_AXISGuard asm("_.tmp_4.3528");
-extern unsigned long sMOVE_X_AXIS asm("sMOVE_X_AXIS.3529");
-extern int sMOVE_X_AXISGuard asm("_.tmp_5.3530");
-extern unsigned long sMOVE_Y_AXIS asm("sMOVE_Y_AXIS.3531");
-extern int sMOVE_Y_AXISGuard asm("_.tmp_6.3532");
-extern unsigned long sROTATE_X_AXIS asm("sROTATE_X_AXIS.3533");
-extern int sROTATE_X_AXISGuard asm("_.tmp_7.3534");
-extern unsigned long sROTATE_Y_AXIS asm("sROTATE_Y_AXIS.3535");
-extern int sROTATE_Y_AXISGuard asm("_.tmp_8.3536");
 
 void HandlerCustomController::UpdateOneButtonUI(FEPackage *screen, int index, short *keys, bool conflict) {
-    if (!sLEFT_STICK_X_AXISGuard) {
-        sLEFT_STICK_X_AXIS = FEHashUpper("Left Stick X Axis group");
-        sLEFT_STICK_X_AXISGuard = 1;
-    }
-    if (!sLEFT_STICK_Y_AXISGuard) {
-        sLEFT_STICK_Y_AXIS = FEHashUpper("Left Stick Y Axis group");
-        sLEFT_STICK_Y_AXISGuard = 1;
-    }
-    if (!sRIGHT_STICK_X_AXISGuard) {
-        sRIGHT_STICK_X_AXIS = FEHashUpper("Right Stick X Axis group");
-        sRIGHT_STICK_X_AXISGuard = 1;
-    }
-    if (!sRIGHT_STICK_Y_AXISGuard) {
-        sRIGHT_STICK_Y_AXIS = FEHashUpper("Right Stick Y Axis group");
-        sRIGHT_STICK_Y_AXISGuard = 1;
-    }
-    if (!sMOVE_X_AXISGuard) {
-        sMOVE_X_AXIS = FEHashUpper("Move_leftright");
-        sMOVE_X_AXISGuard = 1;
-    }
-    if (!sMOVE_Y_AXISGuard) {
-        sMOVE_Y_AXIS = FEHashUpper("Move_updown");
-        sMOVE_Y_AXISGuard = 1;
-    }
-    if (!sROTATE_X_AXISGuard) {
-        sROTATE_X_AXIS = FEHashUpper("Rotate_leftright");
-        sROTATE_X_AXISGuard = 1;
-    }
-    if (!sROTATE_Y_AXISGuard) {
-        sROTATE_Y_AXIS = FEHashUpper("Rotate_updown");
-        sROTATE_Y_AXISGuard = 1;
-    }
+    static unsigned long sLEFT_STICK_X_AXIS = FEHashUpper("Left Stick X Axis group");
+    static unsigned long sLEFT_STICK_Y_AXIS = FEHashUpper("Left Stick Y Axis group");
+    static unsigned long sRIGHT_STICK_X_AXIS = FEHashUpper("Right Stick X Axis group");
+    static unsigned long sRIGHT_STICK_Y_AXIS = FEHashUpper("Right Stick Y Axis group");
+    static unsigned long sMOVE_X_AXIS = FEHashUpper("Move_leftright");
+    static unsigned long sMOVE_Y_AXIS = FEHashUpper("Move_updown");
+    static unsigned long sROTATE_X_AXIS = FEHashUpper("Rotate_leftright");
+    static unsigned long sROTATE_Y_AXIS = FEHashUpper("Rotate_updown");
 
     const char *group = controllerFunctionNames[index].keyGroup;
     const char *indicator = controllerFunctionNames[index].indicator;
@@ -329,4 +321,31 @@ int HandlerCustomController::UpdateAllUIButtons() {
         }
     }
     return anyConflict;
+}
+
+int HandlerCustomController::AreButtonsEqual(SFunctionNames *a, SFunctionNames *b) {
+    if (a->type == b->type) {
+        return buttons[a->button] == buttons[b->button];
+    }
+    if (a->type == EShellButtonStick || b->type == EShellButtonStick) {
+        return 0;
+    }
+    int analog;
+    int digital;
+    if (a->type == EShellButtonAnalog) {
+        analog = buttons[a->button];
+        digital = buttons[b->button];
+    } else {
+        analog = buttons[b->button];
+        digital = buttons[a->button];
+    }
+    if (analog == -1 || digital == -1) {
+        return 0;
+    }
+    for (int i = 0; i < 9; i++) {
+        if (analogEquivalence[i].analog == analog) {
+            return analogEquivalence[i].digital == digital;
+        }
+    }
+    return 0;
 }

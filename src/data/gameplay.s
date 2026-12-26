@@ -117,12 +117,6 @@ begin_table padFlags
     pad 126,0x010
 .size padFlags,.-padFlags
 
-# SAnalogEquivalence pairs an analog identifier with its digital mask.
-begin_table analogEquivalence
-    .short 10,0x0800, 8,0x0200, 9,0x0400, 7,0x0100
-    .short  0,0x0040, 1,0x0020, 6,0x0010,13,0x0001, 14,0x0002
-.size analogEquivalence,.-analogEquivalence
-
 # MemoryPoolManager::NewBlockByIdxAux reads a block size by free list index.
 begin_table _Q28EAGLAnim17MemoryPoolManager.gFreeListSize
     .short 20,24,20,28,44,20,160,32,128,92

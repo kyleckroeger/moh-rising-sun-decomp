@@ -101,7 +101,7 @@ class OptionScreenTests(unittest.TestCase):
             self.assertEqual(r.trace.count(("apply", 0)), 4)
 
     def test_custom(self):
-        for r in self.machines("handler_customcontroller_keys"):
+        for r in self.machines("frontend_handlerCustomController"):
             common(r)
             r.wr(addr("g_GameFlow") + 4, 0)
             r.wr(addr("g_Shell") + 0x18B8, 0, 0)
