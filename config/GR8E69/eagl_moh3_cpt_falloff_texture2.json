@@ -1,32 +1,53 @@
 {
-  "id": "eagl_cpt_falloff_texture2",
-  "source": "src/eagl/eagl_cpt_falloff_texture2.cpp",
+  "id": "eagl_moh3_cpt_falloff_texture2",
+  "source": "src/eagl/Moh3_Cpt_Falloff_Texture2.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
     "include/dolphin-sn",
     "include/newlib-compiler",
     "include/newlib",
-    "include/dolphin-sdk"
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
       "address": "0x801c26a0",
-      "size": 6352
+      "size": 7592
     },
     {
       "name": ".rodata",
-      "address": "0x802b9c3c",
-      "size": 16
+      "address": "0x802b9aac",
+      "size": 676
+    },
+    {
+      "name": ".data",
+      "address": "0x802ccb60",
+      "size": 272
+    },
+    {
+      "name": ".bss",
+      "address": "0x803fefd0",
+      "size": 20,
+      "type": 8
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295b2c",
+      "size": 4
     }
   ],
   "functions": [
@@ -40,6 +61,24 @@
       "name": "CompBlock004Moh3_Cpt_Falloff_Texture2__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData",
       "address": "0x801c3308",
       "size": 3176,
+      "binding": 0
+    },
+    {
+      "name": "RenderMoh3_Cpt_Falloff_Texture2__FPQ24EAGL7GeoPrim",
+      "address": "0x801c3f70",
+      "size": 1100,
+      "binding": 0
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x801c43bc",
+      "size": 96,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I._33GeoPrim_Moh3_Cpt_Falloff_Texture2.gNumVolatiles",
+      "address": "0x801c441c",
+      "size": 44,
       "binding": 0
     }
   ],
@@ -85,10 +124,24 @@
     "gDisplayListSize": "0x802d2dfc",
     "DCStoreRange": "0x80254604",
     "IncrementArrays__Q24EAGL12RenderMethodi": "0x801dd658",
-    "GXBegin": "0x8024504c"
+    "GXBegin": "0x8024504c",
+    "_33GeoPrim_Moh3_Cpt_Falloff_Texture2.gIdentifier": "0x8045263c",
+    "_33GeoPrim_Moh3_Cpt_Falloff_Texture2.gLastVolatileSource": "0x80452640",
+    "_33GeoPrim_Moh3_Cpt_Falloff_Texture2.gVolatileData": "0x80452644",
+    "_33GeoPrim_Moh3_Cpt_Falloff_Texture2.gNoUploadsConstantSize": "0x80452648",
+    "_33GeoPrim_Moh3_Cpt_Falloff_Texture2.gNoUploadsVariableSize": "0x8045264c",
+    "ProcessPCode__12EAGLInternalRQ212EAGLInternal9PCodeDataPQ24EAGL7GeoPrimi": "0x801e5ae8",
+    "ResetToDefault__Q24EAGL8TevStage": "0x801e11bc",
+    "ResetTexCoordGens__Q24EAGL12TARExtension": "0x801e0f60",
+    "GXClearVtxDesc": "0x80243bf8",
+    "GXSetVtxDesc": "0x80243370",
+    "SetAttributeFormat__Q24EAGL21GeoPrimStateExtensioni7_GXAttr10_GXCompCnt11_GXCompTypeUc": "0x801df348",
+    "SetArray__Q24EAGL12RenderMethod7_GXAttrPvUc": "0x801dd938",
+    "_12EAGLInternal.CurrentVariation": "0x802cdae0",
+    "__Q24EAGL12RenderMethodPFPQ24EAGL7GeoPrim_vPPcPiPc": "0x801dd910"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
-  "original_file_index": 2437,
-  "original_file": "Moh3_Cpt_Falloff_Texture2.cpp"
+  "original_file": "Moh3_Cpt_Falloff_Texture2.cpp",
+  "original_file_index": 2437
 }
