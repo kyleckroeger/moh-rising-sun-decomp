@@ -453,6 +453,12 @@
       "target_name": ".text"
     },
     {
+      "name": ".gnu.linkonce.t.SetW__4CFog",
+      "address": "0x802793ec",
+      "size": 4,
+      "target_name": ".text"
+    },
+    {
       "name": ".ctors",
       "address": "0x802959bc",
       "size": 4
@@ -1040,6 +1046,12 @@
       "address": "0x802793e8",
       "size": 4,
       "binding": 1
+    },
+    {
+      "name": "SetW__4CFog",
+      "address": "0x802793ec",
+      "size": 4,
+      "binding": 1
     }
   ],
   "externals": {
@@ -1095,7 +1107,6 @@
     "SetRect__9CViewportffff": "0x8012f5bc",
     "SetOrthographic__7CCameraff": "0x8012c53c",
     "SetFogColour__Q24EAGL26RenderContextExtensionBaseGQ24EAGL6Colour": "0x801dd098",
-    "SetW__4CFog": "0x802793ec",
     "SetFogStart__Q24EAGL26RenderContextExtensionBasef": "0x801dd050",
     "SetFogEnd__Q24EAGL26RenderContextExtensionBasef": "0x801dd074",
     "SetFogEnable__Q24EAGL26RenderContextExtensionBaseb": "0x801dcffc",

@@ -417,3 +417,6 @@ void CScreenEAGL::DeleteDrawContext(CDrawContext *draw) const {
     }
     delete draw;
 }
+
+// Also inline in the original, and never expanded: the linker kept this file's copy. The calls above must come first.
+inline void CFog::SetW() {}
