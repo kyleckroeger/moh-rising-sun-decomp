@@ -191,10 +191,10 @@ class GameplaySetup(unittest.TestCase):
             self.assertEqual(calls[-2:], [('SetPlayerIndex__10CBotObjectUc', NODE, 5), ('pool', 'Character')])
 
     def test_compartment_union_and_early_exit(self):
-        self.assertEqual(self.check('ai_AreaPathUpdateBounds', bounds, []), [('in',)])
-        self.assertEqual(self.check('ai_AreaPathUpdateBounds', bounds, [(0, 0), (30, 10)]),
+        self.assertEqual(self.check('ai_AreaPathNode', bounds, []), [('in',)])
+        self.assertEqual(self.check('ai_AreaPathNode', bounds, [(0, 0), (30, 10)]),
                          [('box', 0), ('box', 0), ('box', 20), ('in',)])
-        self.assertEqual(self.check('ai_AreaPathUpdateBounds', bounds, [(11, 1), (2, 2)]),
+        self.assertEqual(self.check('ai_AreaPathNode', bounds, [(11, 1), (2, 2)]),
                          [('box', 0), ('box', 20), ('out',)])
 
     def test_signed_xy_movement_and_stack(self):

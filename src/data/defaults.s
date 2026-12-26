@@ -118,12 +118,6 @@ storage g_iAIObjectCount
 storage g_paioAIObjectListStart
 storage _9CAIStatus.s_paioAttacker
 storage _9CAIStatus.s_pTarget
-storage g_pAreaVertices
-storage g_iNumAreaVertices
-storage g_pPathFindingAreas
-storage g_iNumPathFindingAreas
-storage g_pPathFindingBSPs
-storage g_iNumPathFindingBSP
 storage g_CoverpointsOutOfAreaValid
 storage g_pRawPropertyData
 storage g_pBPDHeader

@@ -191,7 +191,7 @@ It checks the two-bit link type against 4, skips the previous node and reads
 each endpoint's Y coordinate before X. Local references to the Y components
 and separate boolean tests reproduce the original loop setup.
 
-[`LineEndsAtLinkEdge`](../src/ai/AreaPathEdge.cpp) matches all 376 bytes at
+[`LineEndsAtLinkEdge`](../src/ai/AreaPathNode.cpp) matches all 376 bytes at
 `0x800e7d58` and the four-byte tolerance. It checks both vertices of the
 link to the requested neighbor. Reusing a local squared distance for both
 tests reproduces the floating-point registers for the second vertex.

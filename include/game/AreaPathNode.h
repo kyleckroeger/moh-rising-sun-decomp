@@ -32,6 +32,10 @@ class CAreaPathNode {
     float GetFurthestVertex(const CVector3 &, const CVector3 &, CVector3 *, bool) const;
     void BiasTowardCentroid(CVector3 *, float) const;
     bool ContainsPoint(const CVector3 &) const;
+#ifdef GAME_WHOLE_FILE
+    bool ContainsPoint(const CVector2 &) const;                // Stand-in; see AreaPathNode.cpp.
+    CAreaPathNode *GetClosestLink(const CVector3 &) const; // Stand-in; see AreaPathNode.cpp.
+#endif
     void UpdateOutOfArea();
     void ResetOutOfArea();
     void MarkAsOutOfArea();
@@ -61,7 +65,7 @@ class CAreaPathNode {
 // no-argument class static without one (`f__1A`), and `_13AIPathFinding.g_iLastPathNodeUpdatedOutOfArea`
 // has local binding, which a class static data member cannot have.
 namespace AIPathFinding {
-void ResetAreaPathNodes();
+    void ResetAreaPathNodes();
     BPDPathFindingBSPBranch *GetBSP(int);
     void ImportAreaPathNodeNetwork(BPDHeader *);
     CAreaPathNode *GetClosestPathNode(const CVector3 &, int);
@@ -77,7 +81,5 @@ extern CLine2 g_BorderLine;
 extern CAreaPathNode *g_pPathFindingAreas;
 extern int g_iNumPathFindingAreas;
 extern int g_iNumAreaVertices;
-extern BPDPathFindingBSP *g_pPathFindingBSPs;
-extern int g_iNumPathFindingBSP;
 
 #endif

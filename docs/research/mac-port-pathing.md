@@ -52,7 +52,7 @@ option zero through built-in 110.
 The test invokes [the movement
 request](../../src/script/bsbifunc.cpp) and then independently
 calls the A* start routine using the point it wrote. The [vertex
-search](../../src/ai/AreaPathGeometryB.cpp#L35-L52) sets candidate Z to zero and uses
+search](../../src/ai/AreaPathNode.cpp#L35-L52) sets candidate Z to zero and uses
 **3D distance**. At high or low elevations the vertical difference alone can satisfy the
 [six-unit threshold](../../src/ai/AreaPathGreedy.cpp). A small adjustment toward the
 cell center leaves Z close to zero. That can also change which network the destination

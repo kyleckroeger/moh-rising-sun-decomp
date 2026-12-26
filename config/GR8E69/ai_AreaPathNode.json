@@ -1,0 +1,269 @@
+{
+  "id": "ai_AreaPathNode",
+  "source": "src/ai/AreaPathNode.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800e72d0",
+      "size": 6840
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a40a0",
+      "size": 352
+    },
+    {
+      "name": ".data",
+      "address": "0x802c3470",
+      "size": 28
+    },
+    {
+      "name": ".bss",
+      "address": "0x8031cf9c",
+      "size": 16,
+      "type": 8
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295a68",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "GetBSP__13AIPathFindingi",
+      "address": "0x800e72d0",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "ImportAreaPathNodeNetwork__13AIPathFindingP9BPDHeader",
+      "address": "0x800e7320",
+      "size": 652,
+      "binding": 1
+    },
+    {
+      "name": "GetClosestPathNode__13AIPathFindingRC8CVector3i",
+      "address": "0x800e75ac",
+      "size": 128,
+      "binding": 1
+    },
+    {
+      "name": "GetPathNodeByIndex__13AIPathFindingUs",
+      "address": "0x800e762c",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "GetIndexByPathNode__13AIPathFindingP13CAreaPathNode",
+      "address": "0x800e7640",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "IsPointOnNetwork__13AIPathFindingRC8CVector3",
+      "address": "0x800e7654",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "UpdateAStarNodesOutOfArea__13AIPathFindingv",
+      "address": "0x800e769c",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "ResetAreaPathNodes__13AIPathFindingv",
+      "address": "0x800e7714",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "GetClosestPosition__C13CAreaPathNodeRC8CVector3R8CVector3",
+      "address": "0x800e7784",
+      "size": 268,
+      "binding": 1
+    },
+    {
+      "name": "ContainsPoint__C13CAreaPathNodeRC8CVector3",
+      "address": "0x800e7890",
+      "size": 256,
+      "binding": 1
+    },
+    {
+      "name": "GetEdgeVertices__C13CAreaPathNodeP13CAreaPathNodeR8CVector3T2",
+      "address": "0x800e7990",
+      "size": 296,
+      "binding": 1
+    },
+    {
+      "name": "LineIntersectsBorderEdges__C13CAreaPathNodeRC6CLine2P8CVector2",
+      "address": "0x800e7ab8",
+      "size": 360,
+      "binding": 1
+    },
+    {
+      "name": "LineIntersectsLinkEdges__C13CAreaPathNodeRC6CLine2P8CVector2P13CAreaPathNode",
+      "address": "0x800e7c20",
+      "size": 312,
+      "binding": 1
+    },
+    {
+      "name": "LineEndsAtLinkEdge__C13CAreaPathNodeRC6CLine2P13CAreaPathNode",
+      "address": "0x800e7d58",
+      "size": 376,
+      "binding": 1
+    },
+    {
+      "name": "GetClosestPointOnBorder__C13CAreaPathNodeRC8CVector3R8CVector3",
+      "address": "0x800e7ed0",
+      "size": 416,
+      "binding": 1
+    },
+    {
+      "name": "GetFurthestVertex__C13CAreaPathNodeRC8CVector3T1P8CVector3b",
+      "address": "0x800e8070",
+      "size": 336,
+      "binding": 1
+    },
+    {
+      "name": "IsEdgeConnected__C13CAreaPathNodei",
+      "address": "0x800e81c0",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "GetCurrentNode__11AreaPathBSPRC8CVector3i",
+      "address": "0x800e8208",
+      "size": 164,
+      "binding": 1
+    },
+    {
+      "name": "GetCentroid__C13CAreaPathNode",
+      "address": "0x800e82ac",
+      "size": 320,
+      "binding": 1
+    },
+    {
+      "name": "BiasTowardCentroid__C13CAreaPathNodeP8CVector3f",
+      "address": "0x800e83ec",
+      "size": 364,
+      "binding": 1
+    },
+    {
+      "name": "GetClosestPointSquared__C13CAreaPathNodeRC8CVector3P8CVector3",
+      "address": "0x800e8558",
+      "size": 620,
+      "binding": 1
+    },
+    {
+      "name": "GetCloserLink__C13CAreaPathNodeRC8CVector3",
+      "address": "0x800e87c4",
+      "size": 164,
+      "binding": 1
+    },
+    {
+      "name": "UpdateOutOfArea__13CAreaPathNode",
+      "address": "0x800e8868",
+      "size": 392,
+      "binding": 1
+    },
+    {
+      "name": "ResetOutOfArea__13CAreaPathNode",
+      "address": "0x800e89f0",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "MarkAsOutOfArea__13CAreaPathNode",
+      "address": "0x800e8a10",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "MarkAsInArea__13CAreaPathNode",
+      "address": "0x800e8a1c",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "GetNextNode__C13CAreaPathNodeR6CLine2i",
+      "address": "0x800e8a28",
+      "size": 304,
+      "binding": 1
+    },
+    {
+      "name": "DirectPath__FP13CAreaPathNodeR6CLine2",
+      "address": "0x800e8b58",
+      "size": 188,
+      "binding": 1
+    },
+    {
+      "name": "ClipLineToBorderEdge__FP13CAreaPathNodeR8CVector3T1PP13CAreaPathNode",
+      "address": "0x800e8c14",
+      "size": 324,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x800e8d58",
+      "size": 4,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.g_pAreaVertices",
+      "address": "0x800e8d5c",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "offsetPtr__H1Z18BPDPathFindingArea_RPX01i_v": "0x802853fc",
+    "offsetPtr__H1Z8PropVec3_RPX01i_v": "0x80285414",
+    "offsetPtr__H1Z17BPDPathFindingBSP_RPX01i_v": "0x8028542c",
+    "ChangeEndian__FRf": "0x800585fc",
+    "ChangeEndian__H1ZP11BPDLinkEdge_RX01_v": "0x80285444",
+    "ChangeEndian__H1ZPUs_RX01_v": "0x80285470",
+    "offsetPtr__H1ZUs_RPX01i_v": "0x8028549c",
+    "offsetPtr__H1Z11BPDLinkEdge_RPX01i_v": "0x802854b4",
+    "ChangeEndian__FRUs": "0x8005863c",
+    "ChangeEndian__H1ZP23BPDPathFindingBSPBranch_RX01_v": "0x802854cc",
+    "ChangeEndian__FRi": "0x8005861c",
+    "offsetPtr__H1Z23BPDPathFindingBSPBranch_RPX01i_v": "0x802854f8",
+    "WhichNetwork__18CAIAreaPathFindingRC8CVector3": "0x800ec3f4",
+    "DistanceSquaredXY__C8CVector3RC8CVector3": "0x8007be08",
+    "sqrtf": "0x80270538",
+    "Intersect__C6CLine2RC6CLine2fP8CVector2": "0x8007c21c",
+    "GetClosestPointSquared__C6CLine2RC8CVector2P8CVector2": "0x8007c358",
+    "DistanceSquared__C8CVector3RC8CVector3": "0x8007bdac",
+    "g_scene": "0x803e6d90"
+  },
+  "discarded_functions": [
+    "ContainsPoint__C13CAreaPathNodeRC8CVector2",
+    "GetClosestLink__C13CAreaPathNodeRC8CVector3"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "AreaPathNode.cpp",
+  "original_file_index": 1056
+}

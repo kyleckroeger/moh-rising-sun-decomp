@@ -293,7 +293,7 @@ class AreaPathWalk(unittest.TestCase):
             r.wr(NODE, 0xc0050001)
             r.wr(TARGET, 0x00000001)
             r.wf(BODY, 3, 4, 0, 6, 8, 0)
-            if unit == 'AreaPathEdge':
+            if unit == 'AreaPathNode':
                 trace(r, 'GetPathNodeByIndex__13AIPathFindingUs', 1, GOAL)
                 symbol = 'LineEndsAtLinkEdge__C13CAreaPathNodeRC6CLine2P13CAreaPathNode'
                 for x, y, result in [(3, 4, 1), (6, 8, 1), (4, 5, 0)]:
@@ -306,5 +306,5 @@ class AreaPathWalk(unittest.TestCase):
                 self.assertEqual(r.call(symbol, AREA, POINT, -1), 5)
                 self.assertEqual(len(r.trace), 1)
 
-        for unit in ('AreaPathEdge', 'AreaPathNext'):
+        for unit in ('AreaPathNode', 'AreaPathNode'):
             self.check(unit, case)
