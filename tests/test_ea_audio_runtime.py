@@ -242,7 +242,7 @@ class AudioRuntime(unittest.TestCase):
         self.paired(ppc.built_unit("sound_spktplay"), create, ["ok", "failed", "full"])
 
     def test_packet_start(self):
-        self.paired(ppc.built_unit("sound_spktplay_start"), start, ["ok", "retry", "failed", "no-mode"])
+        self.paired(ppc.built_unit("sound_spktplay"), start, ["ok", "retry", "failed", "no-mode"])
 
     def test_print_channels(self):
         first, second = self.runs(EXACT / "ea_printstr")

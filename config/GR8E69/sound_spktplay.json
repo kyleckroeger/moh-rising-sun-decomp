@@ -20,7 +20,13 @@
     {
       "name": ".text",
       "address": "0x8021e9b8",
-      "size": 392
+      "size": 2708
+    },
+    {
+      "name": ".bss",
+      "address": "0x8041cd00",
+      "size": 900,
+      "type": 8
     }
   ],
   "functions": [
@@ -47,18 +53,89 @@
       "address": "0x8021ea4c",
       "size": 244,
       "binding": 1
+    },
+    {
+      "name": "SNDPKTPLAY_start",
+      "address": "0x8021eb40",
+      "size": 792,
+      "binding": 1
+    },
+    {
+      "name": "SNDPKTPLAY_submit",
+      "address": "0x8021ee58",
+      "size": 296,
+      "binding": 1
+    },
+    {
+      "name": "SNDPKTPLAY_submitspace",
+      "address": "0x8021ef80",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "SNDPKTPLAY_framesoutstanding",
+      "address": "0x8021efe0",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "SNDPKTPLAY_purge",
+      "address": "0x8021f004",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "SNDPKTPLAY_stop",
+      "address": "0x8021f00c",
+      "size": 160,
+      "binding": 1
+    },
+    {
+      "name": "SNDPKTPLAY_destroy",
+      "address": "0x8021f0ac",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "SNDPKTPLAYI_get__FiiPiT2",
+      "address": "0x8021f0f4",
+      "size": 572,
+      "binding": 1
+    },
+    {
+      "name": "SNDPKTPLAYI_freeframes__Fiii",
+      "address": "0x8021f330",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "SNDPKTPLAYI_flushcallbackdata__Fv",
+      "address": "0x8021f39c",
+      "size": 176,
+      "binding": 1
     }
   ],
   "externals": {
     "sndgs": "0x804108fc",
     "SNDPLATFORM_packetoverhead__Fv": "0x8021cf08",
     "SNDSYS_entercritical": "0x8021f948",
-    "sndpps": "0x8041cd00",
     "SNDSYS_leavecritical": "0x8021f988",
-    "SNDPLATFORM_packetplaycreate__FiPv": "0x8021cf10"
+    "SNDPLATFORM_packetplaycreate__FiPv": "0x8021cf10",
+    "SNDPLATFORM_getvoicerange__FiPiT1": "0x8021c940",
+    "SNDVOICEI_alloc__FiiPiii": "0x80218efc",
+    "iSNDcalcpitch__Fi": "0x802233bc",
+    "iSNDcalcvol__Fi": "0x802251e4",
+    "SNDI_calcfxlevel__Fii": "0x802232b8",
+    "SNDPLATFORM_packetplay__FiiiiiiP15SNDSAMPLEFORMATP13SNDSAMPLEATTR": "0x8021cfd4",
+    "SNDVOICEI_free__Fi": "0x802192bc",
+    "SNDI_validrendermode__FPiP15SNDIPATCHHEADER": "0x8021f4ec",
+    "SNDstop": "0x80220a5c",
+    "SNDMEMI_free__FPv": "0x8021b034",
+    "SNDPLATFORM_packetplaydestroy__Fi": "0x8021d2a0"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "spktplay.c",
-  "original_file_index": 3076
+  "original_file_index": 3076,
+  "sda_externals": []
 }
