@@ -125,7 +125,7 @@ class NativeComparisons(unittest.TestCase):
         self.assertEqual((rows[self.wrapper]['size'], rows[self.wrapper]['differing_bytes']), (540, 0))
 
     def test_hit_indicator_setup_order_is_part_of_the_match(self):
-        unit = next(u for u in self.accepted if u['id'] == 'hud_draw_hit')
+        unit = next(u for u in self.accepted if u['id'] == 'HeadsUpDisplay')
         work = ROOT / 'build/reconstruction/units' / unit['id']
         obj = Elf32((work / 'compiled.o').read_bytes())
         data = bytearray((work / 'compiled.elf').read_bytes())
@@ -134,12 +134,16 @@ class NativeComparisons(unittest.TestCase):
 
         # Recreate the old three-word rotation in a private copy. Having
         # every instruction present once still fails the exact verifier.
-        start = next(s['offset'] for s in linked.sections if s['name'] == '.text') + 0x30
+        text = next(s for s in linked.sections if s['name'] == '.text')
+        function = next(s for s in linked.symbols() if s['name'] == 'DrawHitStatus__15CHeadsUpDisplay')
+        start = text['offset'] + function['address'] - text['address'] + 0x30
         data[start:start + 12] = data[start + 4:start + 12] + data[start:start + 4]
         rotated = Elf32(data)
         comparison = dict(unit, comparison_functions=['DrawHitStatus__15CHeadsUpDisplay'])
-        row, = inspect_comparison(self.original, obj, rotated, comparison)
+        rows = inspect_comparison(self.original, obj, rotated, comparison)
+        row, = [r for r in rows if r['name'] == 'DrawHitStatus__15CHeadsUpDisplay']
         self.assertEqual((row['status'], row['differing_bytes']), ('partial', 10))
+        self.assertEqual({r['status'] for r in rows if r is not row}, {'linked_context'})
         with self.assertRaisesRegex(ValueError, 'Compiled source bytes differ'):
             verify_unit(self.original, rotated, unit)
 

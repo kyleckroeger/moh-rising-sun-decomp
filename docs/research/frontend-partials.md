@@ -11,7 +11,7 @@ profile turns into the original instructions. No compiler flags changed.
 | FEng engine, input and math | `fengine_*`, `frontend_FEButtonMap`, `feng_matrix`, `frontend_FEKeyInterpLinear` |
 | List boxes and localization | `fecode_*`, `felistbox_*`, `felocale_*` |
 | Menu handlers and shell | `handler_*`, `frontend_handlerBonusOptions`, `frontend_shellManagerScreens`, `frontend_shellManager`, `slider_*` |
-| HUD, settings and saves | `hud_draw`, `hud_draw_compass`, `hud_draw_sprite`, `settings_*`, `savepopup_*`, `MemoryCard` |
+| HUD, settings and saves | `HeadsUpDisplay`, `settings_*`, `savepopup_*`, `MemoryCard` |
 
 ## Fragments joined
 
@@ -24,7 +24,7 @@ original file, and now has one source. Their separate string sections are gone.
 | [`frontend_shellManagerScreens`](../../src/frontend/shellManagerScreens.cpp) | `shellManager.cpp`, `0x80181ce4` to `0x80182824` | `0x802ae3ec`, 88 bytes |
 | [`handler_split_event`](../../src/frontend/handlerSplitScreen.cpp) | `HandlerSplitScreen` | `0x802b1280`, 188 bytes |
 | [`frontend_handlerPauseOutro`](../../src/frontend/handlerPauseOutro.cpp) | `HandlerLeaderboard` | `0x802b4dec`, 344 bytes |
-| [`hud_draw`](../../src/ui/hud_draw.cpp) | `CHeadsUpDisplay`, constructor through `Draw` | `0x802ac848`, 1,028 bytes |
+| [`HeadsUpDisplay`](../../src/ui/HeadsUpDisplay.cpp) | `CHeadsUpDisplay`, constructor through `Draw` | `0x802ac848`, 1,028 bytes |
 
 The last constant of `Draw` keeps its own section: the strings of the unfinished
 `DrawFragCount` follow it directly, without the padding a separate object adds.

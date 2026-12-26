@@ -120,14 +120,14 @@ also resolve the callbacks at the companion executable's addresses.
 The [EAGL records](../src/data/eagl.s) include the 128-entry graphics
 break queue, free lists, profiler regions, material field sizes and
 command sequences. The 25 private 116-byte material buffers retain
-separate addresses and original object names. The [HUD templates](../src/data/hud.s)
-use 24-byte vertices. The hit and compass triangles share a dial center
-and the four player keymaps start with the same bindings as the shared map.
+separate addresses and original object names. The HUD's vertex templates belong to
+[HeadsUpDisplay.cpp](../src/ui/HeadsUpDisplay.cpp). The four player
+[keymaps](../src/data/hud.s) start with the same bindings as the shared map.
 
 [Gameplay defaults](../src/data/gameplay.s) include the 45 lower-triangular
 collision rows, 21 aim-response pairs and four [lighting records](LightVolumes.md).
 Together with the [network initializer](Network.md), these four files
-supply 109 objects. Of these, 107 also match the companion layout.
+supplied 109 objects at first. Of these, 107 also match the companion layout.
 The companion collision table has 31 rows and its symbols omit
 `Aim_Response`.
 

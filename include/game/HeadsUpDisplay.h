@@ -42,7 +42,12 @@ public:
     void UpdateAmmo(float);
     void LetterboxTransition(float, _LetterboxTransitionStyle);
     void DrawSprite(float, float, float, float, CSprite &, CColor, bool, float);
-    struct RadarObject;
+    // A blip of the radar.
+    struct RadarObject {
+        CVector3 position;
+        unsigned char team; // +0x10
+        unsigned char unknown11[15];
+    };
     static RadarObject radarObjects[8];
     static CSprite *healthSprite;
     static CSprite *compassSprite;

@@ -86,11 +86,11 @@ class HudDrawing(unittest.TestCase):
 
         for centered in (False, True):
             for angle in (0.0, 1.5):
-                for r in self.runs("compare_hud_draw_sprite"):
+                for r in self.runs("HeadsUpDisplay"):
                     draw(r, centered, angle)
 
     def test_constructor(self):
-        for r in self.runs("compare_hud_draw"):
+        for r in self.runs("HeadsUpDisplay"):
             r.wr(HUD + 0x7AC, 0xF1234567)
             r.wr(addr(DISPLAY + "bulletTextCount"), 2)
             r.call("__15CHeadsUpDisplay", HUD)
@@ -101,7 +101,7 @@ class HudDrawing(unittest.TestCase):
             self.assertEqual(r.rf(HUD + 0x7E4), (4.5, 4.5, 4.5))
 
     def test_init_shared_resources(self):
-        for r in self.runs("hud_draw"):
+        for r in self.runs("HeadsUpDisplay"):
             table = 0x10030000
             r.wr(addr("g_bInMultiplayerMode"), 1)
             r.wr(addr("bReady"), 1)
@@ -125,7 +125,7 @@ class HudDrawing(unittest.TestCase):
                 self.assertEqual(r.rf(HUD + 0x7B0, 4), (0, 0, 0, 0))
 
     def test_first_frame_and_letterbox(self):
-        for r in self.runs("compare_hud_draw"):
+        for r in self.runs("HeadsUpDisplay"):
             quads = []
             r.at("Update__15CHeadsUpDisplayf", lambda: None)
             r.at("CurrentLevelIsShell__C13CGameSettings", lambda: 0)
@@ -142,7 +142,7 @@ class HudDrawing(unittest.TestCase):
             ])
 
     def test_split_screen_scope(self):
-        for r in self.runs("compare_hud_draw"):
+        for r in self.runs("HeadsUpDisplay"):
             quads = []
             weapon, gun, props, sprite = 0x10030000, 0x10031000, 0x10032000, 0x10033000
             r.at("Update__15CHeadsUpDisplayf", lambda: None)
@@ -172,7 +172,7 @@ class HudDrawing(unittest.TestCase):
             ])
 
     def test_scoreboard(self):
-        for r in self.runs("hud_frag_count"):
+        for r in self.runs("HeadsUpDisplay"):
             r.string_stubs()
             _, _, text = self.font_stubs(r)
             profile, popup, label = 0x10040000, 0x10030000, 0x10032000
@@ -206,7 +206,7 @@ class HudDrawing(unittest.TestCase):
                 self.assertEqual(text, expected)
 
     def test_background_only(self):
-        for r in self.runs("hud_frag_count"):
+        for r in self.runs("HeadsUpDisplay"):
             fills = []
             r.at(SPRITE, lambda: fills.append((r.fr(3), r.fr(4), r.rd(r.rr(5)))))
             r.call("DrawFragCount__15CHeadsUpDisplaybT1", HUD, 0, 1)
@@ -217,7 +217,7 @@ class HudDrawing(unittest.TestCase):
 
         flag = addr("g_bInMultiplayerMode")
         vertices = addr("TempVerts")
-        for r in self.runs("hud_draw_hit"):
+        for r in self.runs("HeadsUpDisplay"):
             events, positions = [], []
             r.wr(flag, 1)
             r.wr(addr(DISPLAY + "hitMeterSprite"), FONT)
@@ -260,7 +260,7 @@ class HudDrawing(unittest.TestCase):
         from unicorn import UC_HOOK_MEM_READ
 
         flag = addr("g_bInMultiplayerMode")
-        for r in self.runs("hud_draw_hit"):
+        for r in self.runs("HeadsUpDisplay"):
             r.wr(addr(DISPLAY + "hitMeterSprite"), FONT)
             r.wr(FONT + 28, 5, 7)
             r.wf(HUD + 0x7B0, 1, 0, 0, 0)
@@ -292,7 +292,7 @@ class HudDrawing(unittest.TestCase):
             self.assertEqual((r.rd(FONT + 28), r.rd(FONT + 32)), (0, 0))
 
     def test_hit_alpha(self):
-        for r in self.runs("hud_draw_hit"):
+        for r in self.runs("HeadsUpDisplay"):
             alpha = []
             r.wf(HUD + 0x7B0, -1, 0, 0.5, 1.5)
             r.wf(HUD + 0x7C8, 1, 0, 1)
@@ -319,7 +319,7 @@ class HudDrawing(unittest.TestCase):
         )
         for initial, change, levels in cases:
             results = []
-            for r in self.runs("hud_draw_hit"):
+            for r in self.runs("HeadsUpDisplay"):
                 reads, calls, triangles = [], [], []
                 r.wr(flag, initial)
                 r.wr(addr(DISPLAY + "hitMeterSprite"), FONT)
@@ -363,7 +363,7 @@ class HudDrawing(unittest.TestCase):
             self.assertEqual(*results)
 
     def test_compass_without_script(self):
-        for r in self.runs("compare_hud_draw_compass"):
+        for r in self.runs("HeadsUpDisplay"):
             polys = []
             r.wf(HUD + 0x7C4, 100, 1, 0, 1)
             r.slot(VTABLE, 248, lambda: 0)
@@ -374,7 +374,7 @@ class HudDrawing(unittest.TestCase):
             self.assertEqual(r.rf(HUD + 0x7C4, 1), (0,))
 
     def test_radar_settings(self):
-        for r in self.runs("compare_hud_draw_radar"):
+        for r in self.runs("HeadsUpDisplay"):
             reads = []
             profile = 0x10040000
             r.wr(addr("g_GameSettings"), profile)
@@ -418,7 +418,7 @@ class HudDrawing(unittest.TestCase):
         return colors, scales, text
 
     def test_timer(self):
-        for r in self.runs("hud_draw_timer"):
+        for r in self.runs("HeadsUpDisplay"):
             colors, scales, text = self.font_stubs(r)
             r.at("GetCompassPosition__15CHeadsUpDisplayRfT1f", lambda: r.wf(r.rr(4), 48, 32))
             r.wr(addr("g_bInMultiplayerMode"), 1)
@@ -431,7 +431,7 @@ class HudDrawing(unittest.TestCase):
             self.assertEqual(text, [(72, 464, "03:15")])
 
     def test_target_fade(self):
-        for r in self.runs("compare_hud_draw_target"):
+        for r in self.runs("HeadsUpDisplay"):
             colors, scales, text = self.font_stubs(r)
             r.wr(addr("g_NumPlayers"), 4)
             r.wf(HUD + 0x7F0, 0.25)
@@ -444,7 +444,7 @@ class HudDrawing(unittest.TestCase):
             self.assertAlmostEqual(r.rf(HUD + 0x7F0, 1)[0], 0.25 - 0.0166833512)
 
     def check_ammo(self, players, coop, expected):
-        for r in self.runs("hud_bullet_stats"):
+        for r in self.runs("HeadsUpDisplay"):
             colors, scales, text = self.font_stubs(r)
             r.wf(HUD + 0x7C8, 1, 0, 1, 1)
             r.wr(addr("g_NumPlayers"), players)

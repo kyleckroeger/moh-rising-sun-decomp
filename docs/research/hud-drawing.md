@@ -12,9 +12,9 @@ follow Rising Sun's symbol boundaries, memory accesses, arithmetic and calls.
 
 ## Native measurements
 
-All ten methods use the existing `hud_hit.json` settings, ProDG 3.8.1 with
-`-O2 -G0 -fno-exceptions -fno-implicit-templates -ffast-math`. All ten
-methods link exactly, including their generated data.
+All ten methods link exactly, including their generated data. They were matched as separate units
+with ProDG 3.8.1; the whole file uses the [settings of merged files](../WholeFiles.md#compiler-setting)
+and `-ffast-math`.
 
 | CHeadsUpDisplay method | GR8E69 entry | Target bytes | Native bytes | Result | Evidence and remaining differences |
 | --- | --- | ---: | ---: | --- | --- |
@@ -29,7 +29,7 @@ methods link exactly, including their generated data.
 | `DrawRadar` | `80176eb0` | 1,684 | 1,684 | Exact | Checks a per-player settings bit and filters teammates. |
 | `DrawTargetName` | `80177ee0` | 668 | 668 | Exact | Fades the last half second, scales for the player count and restores justification. |
 
-[`DrawHitStatus`](../../src/ui/hud_draw_hit.cpp) reproduces all 124
+[`DrawHitStatus`](../../src/ui/HeadsUpDisplay.cpp) reproduces all 124
 instructions and its 20-byte constant pool at `0x802acdb0`. At
 `4a0bd0b4` the same three setup words appeared in a different order
 at +0x30 through +0x38. The target sets up the high half of the address
@@ -56,7 +56,7 @@ calculation reloads it afterward.
 A second test enables the compass transform for only the middle vertex
 and independently enables the sprite field reset on the fourth read.
 
-[`DrawBulletStats`](../../src/ui/hud_bullet_stats.cpp) also reproduces
+[`DrawBulletStats`](../../src/ui/HeadsUpDisplay.cpp) also reproduces
 104 bytes of read-only data. In co-op mode, the reserve and grenade
 counts share a vertical position 20 units above the projected baseline.
 Keeping that coordinate in a separate local reproduces the register
@@ -65,12 +65,11 @@ affects the generated code. The original local variables are unknown.
 
 ## Data and layout
 
-- The functions from the constructor through `Draw` share one pool at
-  `802ac848`. It starts with 116 bytes of default sprite paths.
-  The timer owns 20 bytes of text at `802ace44`, 24 bytes of numeric
-  constants at `802ace58` and a four-byte margin at `802ace70`.
-- `DrawCompass` shares the end of the compass constant pool, so it builds
-  with the two preceding compass routines.
+- The file owns its string pool, its data at `802c52e8-802c5980` and its storage at `803e7a40-803e7fe8`.
+  The constructor's constants follow 116 bytes of default sprite paths.
+- Ten words of the data have no name and no user: a zero among the sprite pointers, two after the text
+  count, `1` and `424, 448, 472, 496, 516` before the letterbox vertices, and `2` before `bReady`.
+- `DrawSprite` lies among the inline functions, away from the rest of the file. It is written `inline`, after its callers.
 - A sprite vertex occupies 24 bytes with texture coordinates at the start,
   position at `+8` and color at `+20`. The 576-byte `TempVerts` array can
   hold 24 vertices. The default letterbox path scales all 24 after copying
@@ -98,7 +97,7 @@ combination.
 
 ## Shared sprite drawing
 
-The exact [DrawSprite](../../src/ui/hud_draw_sprite.cpp) at
+The exact [DrawSprite](../../src/ui/HeadsUpDisplay.cpp) at
 `0x8028c450` copies four 24-byte vertices from one of two original local
 tables. Centered mode scales the template about its origin. Top-left mode
 sets the right and bottom edges. Both fill the four color channels,

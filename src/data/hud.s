@@ -1,4 +1,4 @@
-# AI-assisted GR8E69 HUD geometry and input defaults.
+# AI-assisted GR8E69 input defaults.
 .macro start_table label
     .section .data.\label,"aw",@progbits
     .globl \label
@@ -9,90 +9,6 @@
 .macro finish_table label
     .size \label,.-\label
 .endm
-
-# _spritepolyvert stores two texture coordinates, XYZ and RGBA.
-.macro vertex u, v, x, y
-    .float \u,\v, \x,\y,0
-    .byte 128,128,128,255
-.endm
-
-.macro rectangle left, top, right, bottom
-    vertex 0,0, \left,\top
-    vertex 1,0, \right,\top
-    vertex 1,1, \right,\bottom
-    vertex 0,1, \left,\bottom
-.endm
-
-.macro quad label, left, top, right, bottom
-    start_table \label
-    rectangle \left,\top,\right,\bottom
-    finish_table \label
-.endm
-
-start_table LetterBoxVerts
-    rectangle 0,0,640,83
-    rectangle 0,364,640,448
-finish_table LetterBoxVerts
-
-# Compass and hit triangles share a 128-pixel square around (72,384).
-# Spell out each textured point once and walk the perimeter clockwise.
-.macro dial_center
-    vertex 0.5,0.5, 72,384
-.endm
-.macro dial_n
-    vertex 0.5,0, 72,320
-.endm
-.macro dial_ne
-    vertex 1,0, 136,320
-.endm
-.macro dial_e
-    vertex 1,0.5, 136,384
-.endm
-.macro dial_se
-    vertex 1,1, 136,448
-.endm
-.macro dial_s
-    vertex 0.5,1, 72,448
-.endm
-.macro dial_sw
-    vertex 0,1, 8,448
-.endm
-.macro dial_w
-    vertex 0,0.5, 8,384
-.endm
-.macro dial_nw
-    vertex 0,0, 8,320
-.endm
-
-.macro triangle from, to
-    dial_center
-    dial_\from
-    dial_\to
-.endm
-
-start_table CompassVerts
-    triangle n,ne
-    triangle ne,e
-    triangle e,se
-    triangle se,s
-    triangle s,sw
-    triangle sw,w
-    triangle w,nw
-    triangle nw,n
-finish_table CompassVerts
-
-quad standardCenteredVerts, -0.5,-0.5,0.5,0.5
-quad standardTopLeftVerts, 0,0,1,1
-quad DotSpriteVerts, -4,-4,4,4
-quad AmmoSpriteVerts, 506,380,554,428
-quad GrenadeSpriteVerts, 360,380,408,428
-
-start_table HitSpriteVerts
-    triangle nw,ne
-    triangle ne,se
-    triangle se,sw
-    triangle sw,nw
-finish_table HitSpriteVerts
 
 # KEYMAP is a pair of unsigned halfwords. Each map has 40 bindings,
 # a terminator and space for 23 more entries. The four player maps

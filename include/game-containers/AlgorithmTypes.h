@@ -3,12 +3,7 @@
 #ifndef MOH_GAME_ALGORITHM_TYPES_H
 #define MOH_GAME_ALGORITHM_TYPES_H
 #include "ContainerTypes.h"
-struct ScoreInfo {
-    unsigned char unresolved_00[12] __attribute__((aligned(4)));
-    int field_0c;
-    unsigned char unresolved_10[4];
-    bool operator<(const ScoreInfo &other) const { return field_0c > other.field_0c; }
-};
+#include "../game/ScoreInfo.h"
 class SortByTeamAndScore {
     int field_00;
 

@@ -645,14 +645,13 @@ The screen object owns two sprites at `+0x04` and `+0x08` and a 16-byte block at
 
 ## CHeadsUpDisplay and the X-Files text
 
-All ten accepted `HeadsUpDisplay.cpp` fragments share `-ffast-math`.
+`HeadsUpDisplay.cpp` is a whole file and compiles with `-ffast-math`.
 The compass damping loop's first test is `i >= time` and its bottom test `i < time`;
 this profile reproduces the reversal. `DrawWeaponName` names the inner alpha and
 vertical-offset products to preserve their evaluation steps under that shared
-profile. Every fragment still verifies byte-for-byte. This is a working profile,
-not evidence of the original setting.
+profile. This is a working profile, not evidence of the original setting.
 
-`HeadsUpDisplay.h` is a scoped view holding only the small state functions. `UpdateHitStatus`
+`UpdateHitStatus`
 reduces four hit-direction timers at `+0x7b0` by the elapsed time scaled by `0.0166834`, and
 `ChangeHitStatus` sets a direction's timer to 3 for directions 1 through 4. Interface state setters
 store a state with a time: the compass gets 5 when turned on and 4.5 otherwise, and ammo always
