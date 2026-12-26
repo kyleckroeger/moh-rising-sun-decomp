@@ -340,7 +340,7 @@ class MovieShellTests(unittest.TestCase):
 
     def test_deleting_destructors(self):
         for unit, dtor, offset in [("shell_lifetime", "_._12ShellManager", 0x28),
-                                   ("fenginterface_dtor", "_._14CFengInterface", 0x1874)]:
+                                   ("frontend_FengInterfaceDraw", "_._14CFengInterface", 0x1874)]:
             for r in self.machines(unit):
                 r.at("Shutdown__12ShellManager", lambda: r.tracecall("shutdown"))
                 r.at("_._19CShellMovieSettings", lambda: r.tracecall("movie"))

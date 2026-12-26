@@ -173,13 +173,13 @@ class ShellResources(unittest.TestCase):
         self.compare(EXACT / "shell_loader", resources, [0, 1])
 
     def test_image_renderers(self):
-        for ui, unit in [(FENG, "fenginterface_images"), (SHELL, "shell_render_image")]:
+        for ui, unit in [(FENG, "frontend_FengInterfaceDraw"), (SHELL, "shell_render_image")]:
             self.compare(EXACT / unit, image, itertools.product([ui], [0, 2], ["missing", "image"]))
-        self.compare(EXACT / "fenginterface_images", image,
+        self.compare(EXACT / "frontend_FengInterfaceDraw", image,
                      itertools.product([FENG], [0, 2], ["simple"]))
         self.compare(EXACT / "shell_render_simple_image", image,
                      itertools.product([SHELL], [0, 2], ["simple"]))
 
     def test_string_renderers(self):
-        for ui, unit in [(FENG, EXACT / "fenginterface_string"), (SHELL, ppc.built_unit("shell_render_string"))]:
+        for ui, unit in [(FENG, EXACT / "frontend_FengInterfaceDraw"), (SHELL, ppc.built_unit("shell_render_string"))]:
             self.compare(unit, string, itertools.product([ui], [0, 2], [0, 1], [0, 1]))

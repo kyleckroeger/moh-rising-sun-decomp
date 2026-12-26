@@ -1,7 +1,16 @@
-// AI-assisted reconstruction from GR8E69. See docs/Frontend.md.
-#include "FengImage.h"
-#include "FEImage.h"
+// FengInterface.cpp's transforms, drawing and debug prints: its third part. See FengInterface.cpp for why the file is in parts.
+#include "FEString.h"
 #include "FESimpleImage.h"
+#include "profile.h"
+#include <map>
+#include "FEImage.h"
+#include "FEGroup.h"
+#include "FengInterface.h"
+#include "Screen.h"
+#include "Shell.h"
+#include "FEColor.h"
+#include "FengImage.h"
+#include "Color.h"
 
 void CFengInterface::GenerateXformMatrix(EAGL::Transform *transform, FEObjData *data, unsigned short parent) {
     transform->BuildScale(data->scale.x, data->scale.y, data->scale.z, 1.0f);
@@ -94,3 +103,52 @@ void CFengInterface::RenderImage(FEImage *image) {
     memcpy(uv, corners, sizeof(uv));
     sprite->DrawQuad(points, colors, uv);
 }
+
+void CFengInterface::RenderString(FEString *label) {
+    char buffer[1024];
+    label->text.Convert(buffer);
+    FEObjData *data = (FEObjData *)label->data;
+    COORD4 point;
+    {
+        COORD4 position;
+        ((FengClearMemory)memset)(&position, 0, sizeof(position));
+        position.x = data->position.x;
+        position.y = data->position.y;
+        position.w = 1.0f;
+        point = position;
+    }
+    FEColor *color = (FEColor *)data;
+    if (label->renderContext) {
+        contexts[label->renderContext].transform.TransformPoint(point, point);
+    }
+    viewTransform.TransformPoint(point, point);
+
+    CFont *font = (CFont *)label->resourceData;
+    font->SetColor(CColor(color->r, color->g, color->b, color->a));
+    if (CScreen::m_sVideoMode == 1) {
+        font->SetScale(data->scale.x * 0.76f, data->scale.y * 1.15f);
+    } else {
+        font->SetScale(data->scale.x, data->scale.y);
+    }
+    // Reverse the two bits in each justification pair.
+    unsigned long flags = label->unknown_68;
+    unsigned int justify = 0;
+    if (flags & 1) justify |= 2;
+    if (flags & 2) justify |= 1;
+    if (flags & 4) justify |= 8;
+    if (flags & 8) justify |= 4;
+    font->SetJustification(justify);
+    font->DrawText(point.x, point.y, buffer);
+}
+
+void CFengInterface::DebugMessageQueued(unsigned long message, FEObject *from, FEPackage *, FEObject *to, unsigned long mask) {
+    printf("FEng Queued msg %X, from %X to %X, mask is %X\n", message, from, to, mask);
+}
+void CFengInterface::DebugMessageProcessed(unsigned long message, FEObject *from, FEObject *to, FEPackage *, unsigned long mask) {
+    printf("FEng Processed msg %X, from %X to %X, mask is %X\n", message, to, from, mask);
+}
+
+CFengInterface::~CFengInterface() {}
+
+int CFengInterface::LocalizePackage(FEPackage *) { return 1; }
+void CFengInterface::GetMouseInfo(FEMouseInfo &) {}
