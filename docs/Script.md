@@ -2277,8 +2277,8 @@ points, keyed by ID, and the gags, keyed by the CRC of the gag's name. A `CScrip
 a map from action index to script object. Verified: all function bodies, and the event
 numbers 316 (no such action), 317 and 336 sent by `StartAction`. Inferred: member names,
 and the small scope object that saves and restores the allocation id. The original's
-initializer registers no destructor for the two maps, while a file-scope map here would, so
-[ScriptedGag.cpp](../src/ai/ScriptedGag.cpp) constructs them in place.
+initializer registers no destructor for the two maps; [ScriptedGag.cpp](../src/ai/ScriptedGag.cpp)
+is compiled with `-fno-static-dtors`, which gives the same.
 The unreferenced "Trying to unregister" string is not reconstructed.
 
 ## Movement, grenade selection and held items
