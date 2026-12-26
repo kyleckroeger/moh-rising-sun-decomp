@@ -12,6 +12,7 @@
 #define MOH_EAGLANIM_ANIMCORE_H
 #pragma interface
 #include "AttributeSupport.h"
+#include "FnAnimSuper.h"
 
 namespace EAGLInternal {
 extern void *(*EAGLMalloc)(unsigned int, const char *);
@@ -91,16 +92,6 @@ class StateTest;
 class AttributeBlock;
 struct State;
 
-// Original symbols: _vt.Q28EAGLAnim11FnAnimSuper (24 bytes: one virtual), _._Q28EAGLAnim11FnAnimSuper.
-struct FnAnimSuper {
-    FnAnimSuper() {}
-#ifdef FN_ANIM_SUPER_DESTRUCTOR_IMPLEMENTATION
-    virtual ~FnAnimSuper();
-#else
-    virtual ~FnAnimSuper() {}
-#endif
-};
-
 // Virtual order verified from the FnDeltaF1 vtable. Default bodies are
 // reconstructed in src/eagl_anim/FnAnim.cpp (0x801ee140..0x801ee1bf).
 // Offsets: vptr 0, unknown word 4 (zeroed by the base constructor), mType 8.
@@ -160,52 +151,8 @@ class FnAnimMemoryMap : public FnAnim {
     AnimMemoryMap *mpAnim;
 };
 
-// Original symbols: _Q28EAGLAnim17MemoryPoolManager.gMemoryManager (0x802d2e5c)
-// and the *Aux virtual methods. Slot order verified from _vt.Q28EAGLAnim17MemoryPoolManager.
-// FnDeltaF1 calls NewBlockAux (slot +48) and DeleteBlockAux (slot +56) through gMemoryManager.
-class MemoryPoolManager {
-  public:
-#include "AnimAllocation.h"
-    virtual ~MemoryPoolManager();
-    virtual void InitAux(unsigned int poolSize);
-    virtual void CleanupAux();
-    virtual unsigned int GetMemoryPoolUsageAux();
-    virtual unsigned int GetFreePoolSizeAux();
-    virtual void *NewBlockAux(unsigned int size);
-    virtual void DeleteBlockAux(void *ptr);
-    virtual void *NewBlockByIdxAux(unsigned short idx);
-    virtual void DeleteBlockByIdxAux(unsigned short idx, void *ptr);
-    virtual FnAnim *NewFnAnimAux(AnimTypeId::Type type);
-    virtual FnAnimMemoryMap *NewFnAnimAux(AnimMemoryMap *anim);
-    virtual void DeleteFnAnimAux(FnAnim *fnAnim);
-    virtual void InitAnimMemoryMapAux(AnimMemoryMap *memMap);
-    virtual void ResetPoolAux();
-
-    static FnAnim *NewFnAnim(AnimTypeId::Type t) { return gMemoryManager->NewFnAnimAux(t); }
-    static void *NewBlockByIdx(unsigned short idx) { return gMemoryManager->NewBlockByIdxAux(idx); }
-    static unsigned int GetMemoryPoolUsage() { return gMemoryManager->GetMemoryPoolUsageAux(); }
-    static void ResetPool() { gMemoryManager->ResetPoolAux(); }
-    static void DeleteBlockByIdx(unsigned short idx, void *p) { gMemoryManager->DeleteBlockByIdxAux(idx, p); }
-    static void *NewBlock(unsigned int size) { return gMemoryManager->NewBlockAux(size); }
-    static void DeleteBlock(void *p) { gMemoryManager->DeleteBlockAux(p); }
-    static FnAnimMemoryMap *NewFnAnim(AnimMemoryMap *a) { return gMemoryManager->NewFnAnimAux(a); }
-    static void DeleteFnAnim(FnAnim *a) { gMemoryManager->DeleteFnAnimAux(a); }
-    static void InitAnimMemoryMap(AnimMemoryMap *a) { gMemoryManager->InitAnimMemoryMapAux(a); }
-
-  protected:
-    static MemoryPoolManager *gMemoryManager;
-    static MemoryPoolManager *gDefaultMemoryManager;
-    friend class Initializer;
-    static void *operator new(unsigned int n) { return EAGLInternal::EAGLMalloc(n, 0); }
-    static char *gMemoryPool;
-    static char *gMemoryPoolFree;
-    static unsigned int gMemoryPoolSize;
-    static unsigned short gMaxIdx;
-    static unsigned short gFreeListSize[25];
-    static char *gFreeList[26];
-    static char *gSizeFreeList[256];
-};
-
 } // namespace EAGLAnim
+
+#include "MemoryPoolManager.h"
 
 #endif

@@ -1,7 +1,6 @@
 // CC0 nfsmw names and target-reconstructed methods; see docs/Animation.md.
 #ifndef MOH_RAW_LINEAR_H
 #define MOH_RAW_LINEAR_H
-#pragma interface
 #include "EAGLAnim/AnimCore.h"
 namespace EAGLAnim {
 class RawLinearChannel : public AnimMemoryMap {
@@ -46,14 +45,21 @@ class RawLinearChannel : public AnimMemoryMap {
 };
 class FnRawLinearChannel : public FnAnimMemoryMap {
   public:
-    FnRawLinearChannel();
-    virtual ~FnRawLinearChannel();
-    static void operator delete(void *, unsigned int);
+    FnRawLinearChannel() : mInterp(true) {
+        mType = static_cast<AnimTypeId::Type>(2);
+    }
+    virtual ~FnRawLinearChannel() {}
+    static void operator delete(void *p, unsigned int size) { EAGLInternal::EAGLFree(p, size); }
     const RawLinearChannel *GetRawLinearChannel() const {
         return reinterpret_cast<const RawLinearChannel *>(mpAnim);
     }
-    virtual void Eval(float, float, float *);
-    virtual bool GetLength(float &) const;
+    virtual void Eval(float, float time, float *output) {
+        GetRawLinearChannel()->Eval(time, output, mInterp);
+    }
+    virtual bool GetLength(float &length) const {
+        length = GetRawLinearChannel()->GetNumFrames();
+        return true;
+    }
 
   private:
     bool mInterp;

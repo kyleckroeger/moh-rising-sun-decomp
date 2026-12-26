@@ -15,16 +15,18 @@ This shows the setting reproduces the original bytes. It does not prove which co
 ## The EAGL libraries and -O3
 
 The EAGL animation library was probably built with `-O3`, which is `-O2` with `-finline-functions`: the compiler then
-inlines small ordinary functions too, and writes them after the file's large ones, each group in source order. Two files
+inlines small ordinary functions too, and writes them after the file's large ones, each group in source order. Three files
 show it. In `BoneMask.cpp`, `operator~` has two ordinary constructors inlined. In `FnTurnBlender.cpp` the methods can
 stand in an ordinary order only with the flag; one of them was inlined in its only caller, and the linker dropped its copy.
+`MemoryPoolManager.cpp` stores the string of its small `InitAux` before the constant of its large `NewFnAnimAux`, but has
+their code the other way round.
 Constants that no function owns can come from such a copy, so try this before adding a stand-in.
 
 | Exact | Files |
 | --- | --- |
-| only with the flag | `BoneMask.cpp`, `FnTurnBlender.cpp` in its present order |
+| only with the flag | `BoneMask.cpp`, `MemoryPoolManager.cpp`, `FnTurnBlender.cpp` in its present order |
 | only without it | `FnRunBlender.cpp`: with the flag the ordinary methods give the same code, but its smallest stand-ins move to the end; `CompoundChannel.cpp`: the code is the same, but `Eval` comes before the small methods |
-| either way | `sympool.cpp`, `dlopen.cpp`, `RawStateChan.cpp`, `RawPoseChannel.cpp`, `FnPoseBlender.cpp`, `FnStatelessQ.cpp`, `FnStatelessF3.cpp`, `ScratchBuffer.cpp`, `MemoryPoolManager.cpp` |
+| either way | `sympool.cpp`, `dlopen.cpp`, `RawStateChan.cpp`, `RawPoseChannel.cpp`, `FnPoseBlender.cpp`, `FnStatelessQ.cpp`, `FnStatelessF3.cpp`, `ScratchBuffer.cpp` |
 
 ## Shared strings
 

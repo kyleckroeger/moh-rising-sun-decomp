@@ -269,7 +269,7 @@ class AimAndStateless(unittest.TestCase):
             return value, r.trace
 
         for enabled, success in ((0, 1), (1, 1), (1, 0)):
-            actual = evaluate(self.linked('eagl_anim_pose_adapters'), enabled, success)
+            actual = evaluate(self.linked('eagl_anim_MemoryPoolManager'), enabled, success)
             self.assertEqual(actual, evaluate(Run(), enabled, success))
             self.assertEqual(actual[0], success)
             self.assertEqual(len(actual[1]), 1 + (enabled and success))
@@ -291,7 +291,7 @@ class AimAndStateless(unittest.TestCase):
             return r.trace
 
         for time, mode, count in [(3, 2, 1), (4, 0, 1), (4, 1, 1), (4, 2, 2), (5, 2, 1)]:
-            r = self.linked('eagl_anim_FnEventBlender', 'eagl_anim_pose_adapters')
+            r = self.linked('eagl_anim_FnEventBlender', 'eagl_anim_MemoryPoolManager')
             actual = evaluate(r, time, mode)
             self.assertEqual(actual, evaluate(Run(), time, mode))
             self.assertEqual(len(actual), count + 2)

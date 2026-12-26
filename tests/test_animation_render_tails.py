@@ -243,7 +243,7 @@ class CharacterAndRender(unittest.TestCase):
         for unit, suffix, offset in (
             ("scene_visitor_dtor", "Q23dwit8IVisitor1Z10ISceneNode", 0),
             ("eala_resource_dtor", "Q24EALA8Resource", 4),
-            ("eagl_fn_anim_super_dtor", "Q28EAGLAnim11FnAnimSuper", 0),
+            ("eagl_anim_MemoryPoolManager", "Q28EAGLAnim11FnAnimSuper", 0),
         ):
             for mode in (2, 3):
                 trace, table = self.check(unit, destroy, suffix, offset, mode)

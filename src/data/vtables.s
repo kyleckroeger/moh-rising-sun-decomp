@@ -823,58 +823,6 @@ end_table _vt.23CSaveGameLanguageScreen
 
 # EAGL and video
 
-begin_table _vt.Q28EAGLAnim7FnCycle
-    channel_header type=7FnCycle
-    channel_motion eval=7FnCycle, sqt=7FnCycle, phase=7FnCycle
-    channel_events event=7FnCycle
-    channel_attributes
-end_table _vt.Q28EAGLAnim7FnCycle
-
-begin_table _vt.Q28EAGLAnim18FnRawLinearChannel
-    channel_header type=18FnRawLinearChannel, checksum=15FnAnimMemoryMap
-    channel_motion eval=18FnRawLinearChannel, length=18FnRawLinearChannel
-    channel_events
-    channel_attributes
-    channel_map
-end_table _vt.Q28EAGLAnim18FnRawLinearChannel
-
-begin_table _vt.Q28EAGLAnim18FnCsisEventChannel
-    channel_header type=18FnCsisEventChannel, checksum=15FnAnimMemoryMap
-    channel_motion eval=18FnCsisEventChannel
-    channel_events event=18FnCsisEventChannel
-    channel_attributes
-    channel_map set=18FnCsisEventChannel
-end_table _vt.Q28EAGLAnim18FnCsisEventChannel
-
-begin_table _vt.Q28EAGLAnim17FnRawEventChannel
-    channel_header type=17FnRawEventChannel, checksum=15FnAnimMemoryMap
-    channel_motion eval=17FnRawEventChannel
-    channel_events event=17FnRawEventChannel
-    channel_attributes
-    channel_map set=17FnRawEventChannel
-end_table _vt.Q28EAGLAnim17FnRawEventChannel
-
-begin_table _vt.Q28EAGLAnim17MemoryPoolManager
-    method _._Q28EAGLAnim17MemoryPoolManager
-    method InitAux__Q28EAGLAnim17MemoryPoolManagerUi
-    method CleanupAux__Q28EAGLAnim17MemoryPoolManager
-    method GetMemoryPoolUsageAux__Q28EAGLAnim17MemoryPoolManager
-    method GetFreePoolSizeAux__Q28EAGLAnim17MemoryPoolManager
-    method NewBlockAux__Q28EAGLAnim17MemoryPoolManagerUi
-    method DeleteBlockAux__Q28EAGLAnim17MemoryPoolManagerPv
-    method NewBlockByIdxAux__Q28EAGLAnim17MemoryPoolManagerUs
-    method DeleteBlockByIdxAux__Q28EAGLAnim17MemoryPoolManagerUsPv
-    method NewFnAnimAux__Q28EAGLAnim17MemoryPoolManagerQ38EAGLAnim10AnimTypeId4Type
-    method NewFnAnimAux__Q28EAGLAnim17MemoryPoolManagerPQ28EAGLAnim13AnimMemoryMap
-    method DeleteFnAnimAux__Q28EAGLAnim17MemoryPoolManagerPQ28EAGLAnim6FnAnim
-    method InitAnimMemoryMapAux__Q28EAGLAnim17MemoryPoolManagerPQ28EAGLAnim13AnimMemoryMap
-    method ResetPoolAux__Q28EAGLAnim17MemoryPoolManager
-end_table _vt.Q28EAGLAnim17MemoryPoolManager
-
-begin_table _vt.Q28EAGLAnim11FnAnimSuper
-    method _._Q28EAGLAnim11FnAnimSuper
-end_table _vt.Q28EAGLAnim11FnAnimSuper
-
 begin_table _vt.Q28EAGLAnim15FnAnimMemoryMap
     channel_header type=15FnAnimMemoryMap, checksum=15FnAnimMemoryMap
     channel_motion

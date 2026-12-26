@@ -1,6 +1,8 @@
-// AI-assisted GR8E69 reconstruction. See docs/Animation.md and NOTICE.
+// AI-assisted reconstruction from GR8E69. The whole file; see docs/Animation.md and NOTICE.
+#define FN_ANIM_SUPER_COPY
 #include "EAGLAnim/RawPoseChannel.h"
 #include "EAGLAnim/FnRawEventChannel.h"
+#include "EAGLAnim/FnCsisEventChannel.h"
 #include "EAGLAnim/RawLinearChannel.h"
 #include "EAGLAnim/FnCycle.h"
 #include "EAGLAnim/EventBlend.h"
@@ -12,12 +14,10 @@
 #include "EAGLAnim/FnPhaseChan.h"
 #include "EAGLAnim/CompoundChannel.h"
 #include "EAGLAnim/RawStateChan.h"
-#include "EAGLAnim/FnCsisEventChannel.h"
 #include "EAGLAnim/AnimCore.h"
 #include "EAGLAnim/StatelessQ.h"
 #include "EAGLAnim/StatelessF3.h"
 #include "EAGLAnim/PoseAnim.h"
-
 
 inline void *operator new(unsigned int, void *storage) {
     return storage;
@@ -68,23 +68,8 @@ inline FnKeyDeltaChan::FnKeyDeltaChan()
 inline FnRawPoseChannel::FnRawPoseChannel() : mInterp(true) {
     mType = static_cast<AnimTypeId::Type>(0);
 }
-inline FnRawEventChannel::FnRawEventChannel() : mCurrentIdx(0), mCurrentTime(0.0f) {
-    mType = static_cast<AnimTypeId::Type>(1);
-}
-inline FnRawLinearChannel::FnRawLinearChannel() : mInterp(true) {
-    mType = static_cast<AnimTypeId::Type>(2);
-}
-inline FnCycle::FnCycle() {
-    mType = static_cast<AnimTypeId::Type>(3);
-}
 inline FnEventBlender::FnEventBlender() {
     mType = static_cast<AnimTypeId::Type>(4);
-}
-inline FnGraft::FnGraft() {
-    mType = static_cast<AnimTypeId::Type>(5);
-}
-inline FnPoseMirror::FnPoseMirror() : source(0), skeleton(0), local(false), enabled(true) {
-    mType = static_cast<AnimTypeId::Type>(7);
 }
 inline FnPoseBlender::FnPoseBlender() : mSkeleton(0), mAlignRootBoneIdx(-1) {
     mPose[0] = mPose[1] = 0;
@@ -109,8 +94,102 @@ inline FnPhaseChan::FnPhaseChan() : mIdx(0), mSampleRate(1) {
 inline FnRawStateChan::FnRawStateChan() : mKeyIdx(0) {
     mType = static_cast<AnimTypeId::Type>(16);
 }
-inline FnCsisEventChannel::FnCsisEventChannel() : mCurrentIdx(0), mCurrentTime(0.0f) {
-    mType = static_cast<AnimTypeId::Type>(24);
+
+void MemoryPoolManager::InitAnimMemoryMapAux(AnimMemoryMap *map) {
+    switch (map->GetType().GetType()) {
+    case AnimTypeId::ANIM_RAWPOSE:
+        RawPoseChannel::InitAnimMemoryMap(map);
+        break;
+    case 1:
+    case 2:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+    case 11:
+    case 12:
+    case 13:
+    case 14:
+        break;
+    case AnimTypeId::ANIM_COMPOUND:
+        CompoundChannel::InitAnimMemoryMap(map);
+        break;
+    case AnimTypeId::ANIM_STATELESSQ:
+        StatelessQ::InitAnimMemoryMap(map);
+        break;
+    case AnimTypeId::ANIM_STATELESSF3:
+        StatelessF3::InitAnimMemoryMap(map);
+        break;
+    case 16:
+    case 17:
+    case 18:
+    case 19:
+    case AnimTypeId::ANIM_DELTAF3:
+    case AnimTypeId::ANIM_DELTAF1:
+    case 24:
+        break;
+    case AnimTypeId::ANIM_POSEANIM:
+        PoseAnim::InitAnimMemoryMap(map);
+        break;
+    }
+}
+
+MemoryPoolManager::~MemoryPoolManager() {}
+
+unsigned int MemoryPoolManager::GetMemoryPoolUsageAux() { return gMemoryPoolFree - gMemoryPool; }
+
+unsigned int MemoryPoolManager::GetFreePoolSizeAux() { return gMemoryPoolSize - GetMemoryPoolUsage(); }
+
+void *MemoryPoolManager::NewBlockByIdxAux(unsigned short idx) {
+
+    char *p = gFreeList[idx];
+    if (p) {
+        gFreeList[idx] = *reinterpret_cast<char **>(p);
+    } else {
+        unsigned int size = gFreeListSize[idx];
+        *reinterpret_cast<char **>(gMemoryPoolFree) = 0;
+        char *base = gMemoryPoolFree;
+        gFreeList[idx] = base;
+        gMemoryPoolFree += size;
+        p = base;
+        gFreeList[idx] = *reinterpret_cast<char **>(p);
+    }
+    return p;
+}
+void *MemoryPoolManager::NewBlockAux(unsigned int size) {
+    // The bucket number occupies the four bytes preceding a newly carved block.
+    unsigned int idx = (size >> 4) & 255;
+    char *p = gSizeFreeList[idx];
+    if (p) {
+        gSizeFreeList[idx] = *reinterpret_cast<char **>(p);
+    } else {
+        *reinterpret_cast<unsigned int *>(gMemoryPoolFree) = idx;
+        char *base = gMemoryPoolFree;
+        gMemoryPoolFree += ((idx + 1) << 4) + 4;
+        p = base + 4;
+    }
+    return p;
+}
+
+void MemoryPoolManager::ResetPoolAux() {
+    gMemoryPoolFree = gMemoryPool;
+    int i;
+    for (i = 255; i >= 0; i--) {
+        gSizeFreeList[i] = 0;
+    }
+    for (i = 25; i >= 0; i--) {
+        gFreeList[i] = 0;
+    }
+}
+
+void MemoryPoolManager::InitAux(unsigned int poolSize) {
+    gMemoryPoolSize = poolSize;
+    gMemoryPool = (char *)EAGLInternal::EAGLMalloc(poolSize, "EAGLAnim Memory Pool");
+    gMaxIdx = 0;
+    ResetPool();
 }
 
 FnAnim *MemoryPoolManager::NewFnAnimAux(AnimTypeId::Type type) {
@@ -190,9 +269,7 @@ FnAnim *MemoryPoolManager::NewFnAnimAux(AnimTypeId::Type type) {
     }
     return static_cast<FnAnim *>(storage);
 }
-} // namespace EAGLAnim
 
-namespace EAGLAnim {
 FnAnimMemoryMap *MemoryPoolManager::NewFnAnimAux(AnimMemoryMap *anim) {
     FnAnimMemoryMap *fnMemMap;
     switch (anim->GetType().GetType()) {
@@ -212,90 +289,32 @@ FnAnimMemoryMap *MemoryPoolManager::NewFnAnimAux(AnimMemoryMap *anim) {
     fnMemMap->SetAnimMemoryMap(anim);
     return fnMemMap;
 }
-} // namespace EAGLAnim
 
-namespace EAGLAnim {
-void MemoryPoolManager::InitAnimMemoryMapAux(AnimMemoryMap *map) {
-    switch (map->GetType().GetType()) {
-    case AnimTypeId::ANIM_RAWPOSE:
-        RawPoseChannel::InitAnimMemoryMap(map);
-        break;
-    case 1:
-    case 2:
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-    case 8:
-    case 9:
-    case 10:
-    case 11:
-    case 12:
-    case 13:
-    case 14:
-        break;
-    case AnimTypeId::ANIM_COMPOUND:
-        CompoundChannel::InitAnimMemoryMap(map);
-        break;
-    case AnimTypeId::ANIM_STATELESSQ:
-        StatelessQ::InitAnimMemoryMap(map);
-        break;
-    case AnimTypeId::ANIM_STATELESSF3:
-        StatelessF3::InitAnimMemoryMap(map);
-        break;
-    case 16:
-    case 17:
-    case 18:
-    case 19:
-    case AnimTypeId::ANIM_DELTAF3:
-    case AnimTypeId::ANIM_DELTAF1:
-    case 24:
-        break;
-    case AnimTypeId::ANIM_POSEANIM:
-        PoseAnim::InitAnimMemoryMap(map);
-        break;
-    }
+void MemoryPoolManager::CleanupAux() { EAGLInternal::EAGLFree(gMemoryPool, gMemoryPoolSize); }
+
+void MemoryPoolManager::DeleteBlockByIdxAux(unsigned short idx, void *ptr) {
+    *reinterpret_cast<char **>(ptr) = gFreeList[idx];
+    gFreeList[idx] = reinterpret_cast<char *>(ptr);
 }
-} // namespace EAGLAnim
 
-namespace EAGLAnim {
-MemoryPoolManager::~MemoryPoolManager() {}
+void MemoryPoolManager::DeleteBlockAux(void *ptr) {
+    unsigned int idx = reinterpret_cast<int *>(ptr)[-1];
 
-unsigned int MemoryPoolManager::GetMemoryPoolUsageAux() { return gMemoryPoolFree - gMemoryPool; }
-
-unsigned int MemoryPoolManager::GetFreePoolSizeAux() { return gMemoryPoolSize - GetMemoryPoolUsage(); }
-
-} // namespace EAGLAnim
-
-namespace EAGLAnim {
-void *MemoryPoolManager::NewBlockByIdxAux(unsigned short idx) {
-
-    char *p = gFreeList[idx];
-    if (p) {
-        gFreeList[idx] = *reinterpret_cast<char **>(p);
-    } else {
-        unsigned int size = gFreeListSize[idx];
-        *reinterpret_cast<char **>(gMemoryPoolFree) = 0;
-        char *base = gMemoryPoolFree;
-        gFreeList[idx] = base;
-        gMemoryPoolFree += size;
-        p = base;
-        gFreeList[idx] = *reinterpret_cast<char **>(p);
-    }
-    return p;
+    *reinterpret_cast<char **>(ptr) = gSizeFreeList[idx];
+    gSizeFreeList[idx] = reinterpret_cast<char *>(ptr);
 }
-void *MemoryPoolManager::NewBlockAux(unsigned int size) {
-    // The bucket number occupies the four bytes preceding a newly carved block.
-    unsigned int idx = (size >> 4) & 255;
-    char *p = gSizeFreeList[idx];
-    if (p) {
-        gSizeFreeList[idx] = *reinterpret_cast<char **>(p);
-    } else {
-        *reinterpret_cast<unsigned int *>(gMemoryPoolFree) = idx;
-        char *base = gMemoryPoolFree;
-        gMemoryPoolFree += ((idx + 1) << 4) + 4;
-        p = base + 4;
+
+void MemoryPoolManager::DeleteFnAnimAux(FnAnim *fnAnim) {
+    if (fnAnim->GetType() == AnimTypeId::ANIM_STATELESSQ) {
+        return;
     }
-    return p;
+    if (fnAnim->GetType() == AnimTypeId::ANIM_STATELESSF3) {
+        return;
+    }
+    if (fnAnim->GetType() == AnimTypeId::ANIM_POSEANIM) {
+        return;
+    }
+    fnAnim->~FnAnim();
+    DeleteBlockByIdx(fnAnim->GetType(), fnAnim);
 }
 } // namespace EAGLAnim
