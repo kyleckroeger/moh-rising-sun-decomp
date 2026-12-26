@@ -1,36 +1,48 @@
 {
-  "id": "handler_saveprofile",
-  "source": "src/frontend/handler_saveprofile.cpp",
+  "id": "frontend_handlerSaveProfile",
+  "source": "src/frontend/handlerSaveProfile.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
       "address": "0x8019aea4",
-      "size": 3640
+      "size": 3784
     },
     {
       "name": ".rodata",
-      "address": "0x802b5600",
-      "size": 336
+      "address": "0x802b5570",
+      "size": 500
     },
     {
       "name": ".bss",
       "address": "0x803e8940",
-      "size": 72,
+      "size": 80,
       "type": 8
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295ae0",
+      "size": 4
     }
   ],
   "functions": [
@@ -63,35 +75,45 @@
       "address": "0x8019b5c0",
       "size": 1820,
       "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x8019bcdc",
+      "size": 100,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.__18HandlerSaveProfile",
+      "address": "0x8019bd40",
+      "size": 44,
+      "binding": 0
     }
   ],
   "externals": {
-    "RememberProfileDevices__13CGameSettings": "0x8017045c",
-    "RestoreProfileDevices__13CGameSettings": "0x80170490",
-    "_._14PackageHandler": "0x80187050",
     "_vt.18HandlerSaveProfile": "0x802ebbc0",
     "g_GameSettings": "0x802f80c8",
-    "g_PauseScreen": "0x802f8040",
+    "RememberProfileDevices__13CGameSettings": "0x8017045c",
     "g_hMemoryCard": "0x802f9884",
+    "g_PauseScreen": "0x802f8040",
+    "RestoreProfileDevices__13CGameSettings": "0x80170490",
+    "_._14PackageHandler": "0x80187050",
     "GetDevice__C11CMemoryCardUi": "0x801a3ce0",
     "SetObjectString__14PackageHandlerP9FEPackagePCcPCUw": "0x8018777c",
     "SetObjectString__14PackageHandlerP9FEPackagePCcT2": "0x8018769c",
+    "g_pPopUpMessageHandler": "0x80326390",
     "GetString__17CUserMessageTablei": "0x8017bc10",
     "GetDeviceCount__C11CMemoryCard": "0x801a3cc0",
     "SetScript__14PackageHandlerP9FEPackageUlPCc": "0x80187dcc",
-    "g_pPopUpMessageHandler": "0x80326390",
-    "uARROW_UP": "0x803e8988",
-    "uARROW_DOWN": "0x803e898c",
+    "g_bCoopMultiplayer": "0x802c1b2c",
+    "g_Shell": "0x802f4420",
     "IsCoopOnTop__12ShellManagerUc": "0x80182600",
     "Update__Q211CMemoryCard6Deviceb": "0x801a6e7c",
     "GetProfile__13CGameSettingsUi": "0x801719cc",
     "GetNameFromSettings__13CGameSettingsi": "0x8016f5ac",
     "sprintf": "0x80263a3c",
+    "g_GameFlow": "0x802f9ce0",
     "FEHashUpper__FPCc": "0x800499a4",
     "HandleSaveGameEvent__14PackageHandlerUiP8FEObject": "0x8018882c",
-    "g_Shell": "0x802f4420",
-    "g_GameFlow": "0x802f9ce0",
-    "g_bCoopMultiplayer": "0x802c1b2c",
     "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8",
     "PlayShellSound__12ShellManager15EShellSoundType": "0x80181a44",
     "GetProfilesCRCValue__13CGameSettings": "0x8017180c",
@@ -101,9 +123,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "handlerSaveProfile.cpp",
-  "original_file_index": 1985,
-  "local_externals": [
-    "uARROW_UP",
-    "uARROW_DOWN"
-  ]
+  "original_file_index": 1985
 }

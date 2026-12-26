@@ -483,7 +483,7 @@ class OnlineMenuTests(unittest.TestCase):
             self.assertEqual(seen[0], seen[1])
 
     def test_save_profile_device_cycle_and_decline(self):
-        for r in self.machines("handler_saveprofile"):
+        for r in self.machines("frontend_handlerSaveProfile"):
             r.wr(addr("g_hMemoryCard"), EXTRA + 32)
             r.wr(EXTRA + 36, VT + 128)
             r.slot(VT + 128, 16, lambda: r.tracecall("quiet", r.rr(4)))

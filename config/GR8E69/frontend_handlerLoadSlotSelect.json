@@ -1,0 +1,83 @@
+{
+  "id": "frontend_handlerLoadSlotSelect",
+  "source": "src/frontend/handlerLoadSlotSelect.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8019ac10",
+      "size": 448
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b5448",
+      "size": 144
+    }
+  ],
+  "functions": [
+    {
+      "name": "__21HandlerLoadSlotSelect",
+      "address": "0x8019ac10",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "_._21HandlerLoadSlotSelect",
+      "address": "0x8019ac4c",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "OnAccept__21HandlerLoadSlotSelect",
+      "address": "0x8019ac7c",
+      "size": 308,
+      "binding": 1
+    },
+    {
+      "name": "OnCancel__21HandlerLoadSlotSelect",
+      "address": "0x8019adb0",
+      "size": 32,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__19HandlerSaveSlotBase": "0x801998c0",
+    "_vt.21HandlerLoadSlotSelect": "0x802ebb20",
+    "_._19HandlerSaveSlotBase": "0x801998d4",
+    "g_bCoopMultiplayer": "0x802c1b2c",
+    "g_Shell": "0x802f4420",
+    "GetSelection__C19HandlerSaveSlotBase": "0x8019a028",
+    "g_GameSettings": "0x802f80c8",
+    "GetSaveData__C13CGameSettingsUiUi": "0x801710f0",
+    "g_GameFlow": "0x802f9ce0",
+    "RestoreSaveData__13CGameSettingsUiUi": "0x80170054",
+    "SetNextMissionAndLevel__13CGameSettingsUiUii": "0x8016d8d4",
+    "g_PauseScreen": "0x802f8040",
+    "UnpauseGame__10CPauseMenu": "0x8017e27c",
+    "Pop__19HandlerSaveSlotBase": "0x80199fc4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "handlerLoadSlotSelect.cpp",
+  "original_file_index": 1981
+}

@@ -1,10 +1,20 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/frontend-menu-events.md.
+// AI-assisted GR8E69 reconstruction. See docs/Startup.md.
+#include "FEString.h"
+#include "profile.h"
+#include <map>
+#include "FESimpleImage.h"
+#include "FEImage.h"
 #include "PackageHandlers.h"
 #include "Objectives.h"
 #include <stdio.h>
 #include "GameSettings.h"
 #include "MemoryCardDevice.h"
 #include "PauseMenu.h"
+
+static const unsigned long uARROW_UP = FEHashUpper("UpArrow");
+static const unsigned long uARROW_DOWN = FEHashUpper("DownArrow");
+
 HandlerSaveProfile::HandlerSaveProfile() {
     unknown_54 = 1;
     unknown_50 = 1;
@@ -18,7 +28,6 @@ HandlerSaveProfile::~HandlerSaveProfile() {
     g_hMemoryCard->TellTheGamecubeToShutUp(false);
 }
 
-extern unsigned long uARROW_UP, uARROW_DOWN;
 extern int g_bCoopMultiplayer;
 
 void HandlerSaveProfile::SetDeviceText(unsigned int index) {

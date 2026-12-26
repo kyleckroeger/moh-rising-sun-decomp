@@ -103,7 +103,7 @@ class MenuEventTests(unittest.TestCase):
             self.assertEqual(r.trace.count(("sound", 10)), 38)
 
     def test_save_without_cards(self):
-        for r in self.machines("handler_saveprofile"):
+        for r in self.machines("frontend_handlerSaveProfile"):
             r.wr(OBJ + 0x50, 1, 1)
             r.wr(EXTRA + 12, 0xbad)
             r.wr(addr("g_hMemoryCard"), CORE)
