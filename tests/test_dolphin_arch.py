@@ -158,7 +158,7 @@ class SDKArchitecture(unittest.TestCase):
                     self.assertEqual(r.msr, (old & ~0x8000) | (enabled << 15))
 
     def test_time_base_retries_on_rollover(self):
-        for r in self.runs("OSTimeBase"):
+        for r in self.runs("OSTime"):
             r.high, r.low = iter([4, 5, 5, 5]), iter([0xFFFFFFFF, 3, 7])
             self.assertEqual(r.call("OSGetTime"), 5)
             self.assertEqual(r.rr(4), 3)

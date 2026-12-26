@@ -1,11 +1,37 @@
-#include <dolphin/exi.h>
+// AI-assisted adaptation of dolsdk2004 src/os/OSTime.c. See docs/Dolphin.md.
+#include <dolphin.h>
 #include <dolphin/os.h>
-
+#include "os/__os.h"
+#include <dolphin/exi.h>
 #include "__os.h"
+
+
+asm OSTime OSGetTime(void) {
+jump:
+    nofralloc
+
+    mftbu r3
+    mftb r4
+
+    // Check for possible carry from TBL to TBU
+    mftbu r5
+    cmpw r3, r5
+    bne jump
+
+    blr
+}
+
+asm OSTick OSGetTick(void){
+    nofralloc
+
+    mftb r3
+    blr
+}
 
 // End of each month in standard year
 static int YearDays[MONTH_MAX] = {0,   31,  59,  90,  120, 151,
                                   181, 212, 243, 273, 304, 334};
+
 // End of each month in leap year
 static int LeapYearDays[MONTH_MAX] = {0,   31,  60,  91,  121, 152,
                                       182, 213, 244, 274, 305, 335};

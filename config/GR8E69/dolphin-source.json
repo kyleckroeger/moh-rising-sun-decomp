@@ -1501,13 +1501,11 @@
       "path": "src/dolphin/os/OSTime.c",
       "upstream_path": "src/os/OSTime.c",
       "upstream_sha256": "0f1a238bc8c3f12867adc599df1f51b90ac0c40c7651110dab15a3f064def444",
-      "modified": true
-    },
-    {
-      "path": "src/dolphin/os/OSTimeBase.c",
-      "upstream_path": "src/os/OSTime.c",
-      "upstream_sha256": "0f1a238bc8c3f12867adc599df1f51b90ac0c40c7651110dab15a3f064def444",
       "modified": true,
+      "assembly_functions": [
+        "OSGetTime",
+        "OSGetTick"
+      ],
       "assembly_definitions_sha256": "2e0d38e5a6fb0cd226bd3211baa2905f9f7816edba67b518fc8424cce984818b"
     },
     {

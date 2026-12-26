@@ -3705,7 +3705,6 @@
     "string_table_lookup.json",
     "ai_BotWeaponRating.json",
     "OSSystemCallVector.json",
-    "OSTimeBase.json",
     "PPCArch.json",
     "ea_refsize.json",
     "OSInitHardware.json",
