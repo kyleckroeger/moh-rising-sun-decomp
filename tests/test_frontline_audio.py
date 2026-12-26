@@ -53,7 +53,7 @@ class FrontlineAudio(unittest.TestCase):
             (0, (first, second, third, second)),
         ):
             with self.subTest(target=target):
-                self.assertEqual(self.compare("sound_sfilter_remove", execute), expected)
+                self.assertEqual(self.compare("sound_sfilter", execute), expected)
 
     def test_single_filter_chain(self):
         head, first = 0x10010000, 0x10010100
@@ -66,7 +66,7 @@ class FrontlineAudio(unittest.TestCase):
 
         for target, expected in ((first, 0), (first + 256, first), (0, first)):
             with self.subTest(target=target):
-                self.assertEqual(self.compare("sound_sfilter_remove", execute), (expected, 0))
+                self.assertEqual(self.compare("sound_sfilter", execute), (expected, 0))
 
     def test_fir_coefficients(self):
         history = struct.pack(">8f", *range(-4, 4))

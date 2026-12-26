@@ -1,6 +1,6 @@
 {
-  "id": "sound_sfilter_connect",
-  "source": "src/sound/ea/sfilter_connect.cpp",
+  "id": "sound_sfilter",
+  "source": "src/sound/ea/sfilter.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
@@ -19,11 +19,23 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x80227f50",
-      "size": 200
+      "address": "0x80227e6c",
+      "size": 428
     }
   ],
   "functions": [
+    {
+      "name": "SFILTER_add",
+      "address": "0x80227e6c",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "SFILTER_remove",
+      "address": "0x80227ed4",
+      "size": 124,
+      "binding": 1
+    },
     {
       "name": "SFILTER_connect",
       "address": "0x80227f50",
@@ -32,9 +44,9 @@
     }
   ],
   "externals": {},
-  "sda_externals": [],
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "sfilter.c",
-  "original_file_index": 3238
+  "original_file_index": 3238,
+  "sda_externals": []
 }
