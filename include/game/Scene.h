@@ -16,6 +16,7 @@ template <class T> class IVisitor {
 extern template class dwi::IVisitor<ISceneNode>;
 #endif
 class IVolume;
+class CShadow;
 // Member-only prefix of the scene container; visitor routines establish the list
 // heads below. This does not establish the complete CScene allocation.
 class CScene {
@@ -27,14 +28,14 @@ class CScene {
     CWorldObject *world; // +0x18
     CCamera *camera;     // +0x1c
     CSkyBox *skyBox;     // +0x20
-    ISceneNode *firstStaticObject; // +0x24
-    ISceneNode *lastStaticObject;  // +0x28
-    ISceneNode *firstAnimObject;   // +0x2c
-    ISceneNode *lastAnimObject;    // +0x30
-    ISceneNode *firstLight;        // +0x34
-    ISceneNode *lastLight;         // +0x38
-    ISceneNode *firstProjector;    // +0x3c
-    ISceneNode *lastProjector;     // +0x40
+    CStaticObject *firstStaticObject; // +0x24
+    CStaticObject *lastStaticObject;  // +0x28
+    CAnimObject *firstAnimObject;   // +0x2c
+    CAnimObject *lastAnimObject;    // +0x30
+    CLight *firstLight;        // +0x34
+    CLight *lastLight;         // +0x38
+    CProjector *firstProjector;    // +0x3c
+    CProjector *lastProjector;     // +0x40
     int nodeCount;                 // +0x44
     int staticObjectCount;         // +0x48
     int animObjectCount;           // +0x4c
@@ -42,8 +43,10 @@ class CScene {
     int projectorCount;            // +0x54
     int locked; // +0x58: changes queue while set; see Lock and Unlock.
     int playerCount; // +0x5c
-    // +0x60, +0x78, +0x90: the visible lights, an unused list and the visible projectors, filled by Draw.
-    dwi::fast_vec<ISceneNode *> fast60, fast78, fast90;
+    // +0x60, +0x78, +0x90: what the last Draw found; the shadows add themselves while they draw.
+    dwi::fast_vec<CLight *> visibleLights;
+    dwi::fast_vec<CShadow *> visibleShadows;
+    dwi::fast_vec<CProjector *> visibleProjectors;
     // +0xa8, +0xd4: the two sweep lists.
     dwi::list<ISceneNode::SExtent> extents0, extents1;
     // A node pair met by a sweep, kept in address order. Only the fields used here are known.

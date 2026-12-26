@@ -62,8 +62,8 @@ static inline void PreMultiply(CMatrix &a, const CMatrix &b) {
 }
 
 CPlayerWeaponObject::CPlayerWeaponObject() {
-    field_44 = 0;
-    field_48 = 0;
+    previousAnim = 0;
+    nextAnim = 0;
     weapon = 0;
     localVolumeType3 = 0;
     localVolumeType0 = 0;

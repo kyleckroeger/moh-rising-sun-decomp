@@ -15,8 +15,8 @@ class Choreographer {
 void CAnimObject::Init() {
     AO_OpcodeHandler *handler = &opcodeHandler;
     handler->owner = this;
-    field_44 = 0;
-    field_48 = 0;
+    previousAnim = 0;
+    nextAnim = 0;
     animatedVolume = 0;
     transform.GetSlot(0);
     velocity.Zero();

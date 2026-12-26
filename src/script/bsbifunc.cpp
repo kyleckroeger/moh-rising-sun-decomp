@@ -69,6 +69,7 @@
 #include "CAIObjectSetup.h"
 #include "ShellManager.h"
 #include "DwiNew.h"
+#include "Projector.h"
 
 extern "C" char *strlwr(char *);
 extern "C" char *strncpy(char *, const char *, unsigned int);

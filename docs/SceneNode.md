@@ -71,9 +71,8 @@ routines below; the view is not a complete allocation declaration.
 
 ## Scene visitors
 
-`scene_visitors` reconstructs three adjacent functions from the original
-`scene.cpp` (file record 1338), using ProDG 3.8.1 with the existing
-`-O2 -G0 -fno-exceptions -fno-implicit-templates` profile. Codex assisted this work.
+The original `scene.cpp` (file record 1338) is one [source file](../src/scene/scene.cpp). Codex assisted the
+work on these three functions.
 
 | Function | Address | Code bytes | Traversal |
 | --- | --- | ---: | --- |
@@ -90,10 +89,7 @@ is destroyed on both early success and normal iteration.
 
 The visitor result fixes the earlier `void` declaration and permits the
 [explosion constructor](Bullets.md#explosions-and-projectile-updates) to match.
-The next-link structures in `SceneVisitors.cpp` are deliberately member-only views:
-the observed offsets do not establish which historical base class owned each
-link or the complete size of any node. The fragment also verifies the four-byte
-vector constant at `0x802a8944`, which earns no code credit.
+The links are members of `CStaticObject` and `CLight`; `CAnimObject` and `CProjector` have the like.
 
 Thirteen isolated PowerPC fixtures executed the production-linked constructor
 and visitor fragments: empty/exhausted lists, early exits, adjusted virtual calls,
@@ -176,7 +172,7 @@ sky box and every enabled visible node between `InitCommands` and `ExecCommands`
 
 ## Scene update and extent sweep
 
-The AI-assisted [scene unit](../src/scene/SceneUpdate.cpp) covers nine
+The AI-assisted [scene source](../src/scene/scene.cpp) covers nine
 consecutive functions from `scene.cpp` in the GR8E69 symbol table (file
 index 1338). The update, comparator and sweep add 3,460 matching bytes.
 The other six functions retain their prior credit. Building them together
@@ -228,7 +224,7 @@ stubbed. The two detector bodies have separate comparisons below.
 
 ## Scene collision passes
 
-`SceneDetectCollisions.cpp` contains two AI-assisted reconstructions.
+The two passes in `scene.cpp` are AI-assisted reconstructions.
 The control flow draws on kyleckroeger's CC0 1.0 Medal of Honor: Frontline
 [fast pass](https://github.com/kyleckroeger/moh-frontline-decomp/blob/9ce7833e4dab6dd788bb86b43216159d6b628b35/src/game/scene_fast.cpp)
 and [slow pass](https://github.com/kyleckroeger/moh-frontline-decomp/blob/9ce7833e4dab6dd788bb86b43216159d6b628b35/src/game/scene_query.cpp).
@@ -257,8 +253,7 @@ The [collision declaration](https://github.com/kyleckroeger/moh-frontline-decomp
 and [scene code](https://github.com/kyleckroeger/moh-frontline-decomp/blob/0c72cd69ec2edfdf286e1ebfe90cb466daaca801/src/game/scene.cpp)
 from kyleckroeger and the Frontline contributors (CC0 1.0) suggested an
 `unsigned char` base for the two-bit field and a direct conditional assignment.
-With those changes the two branches match GR8E69 under the existing
-`scene_reset` profile. The 36-byte collision layout and the other bitfields
+With those changes the two branches match GR8E69. The 36-byte collision layout and the other bitfields
 are unchanged. The precise meaning of `unknown_10b` remains unresolved.
 
 `tests/test_soldier_state.py` compares the original and compiled PowerPC

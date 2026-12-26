@@ -55,7 +55,6 @@
     ".rodata.pool_802a8200": ["0x802a8200", 96, null],
     ".rodata.pool_802a85f8": ["0x802a85f8", 68, null],
     ".rodata.pool_802a8720": ["0x802a8720", 160, null],
-    ".rodata.pool_802a87f4": ["0x802a87f4", 264, null],
     ".rodata.pool_802a8980": ["0x802a8980", 24, null],
     ".rodata.pool_802a8c68": ["0x802a8c68", 292, null],
     ".rodata.pool_802a9084": ["0x802a9084", 16, null],

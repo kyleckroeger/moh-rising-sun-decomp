@@ -53,6 +53,7 @@ class CCollision {
     CCollision();
     CCollision(const CCollision &);
     ~CCollision();
+    static void *operator new(unsigned int, void *storage) { return storage; }
     CCollision &operator=(const CCollision &);
     CCollision &operator+=(const CCollision &);
     EClsnState Test();

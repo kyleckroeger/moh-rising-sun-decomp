@@ -85,6 +85,7 @@ extern int g_bAudioIsDone;
 #include "Thread.h"
 #include "Toilet.h"
 #include "WorldObject.h"
+#include "Projector.h"
 // No header has this class yet.
 namespace EALA { namespace Character { class Animation { public: static void Update(); static void Shutdown(); }; } }
 

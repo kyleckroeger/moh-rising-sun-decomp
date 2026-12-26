@@ -41,16 +41,6 @@ struct BoundingVolumeView {
     unsigned char unknown_0[0x40];
     CVector3 center;
 };
-// Static creators; the returned nodes are used through the scene-node tables.
-// Projector.h supplies the fuller view to the attachment unit.
-#ifndef GAME_PROJECTOR_H
-class CProjector {
-  public:
-    static IMovingSceneNode *Create(unsigned int, bool);
-    static void InitClass(CScene *);
-    static void ShutdownClass();
-};
-#endif
 #include "Glare.h"
 
 #include "AnimShape.h"

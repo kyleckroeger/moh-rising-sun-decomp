@@ -328,4 +328,4 @@ class GameplaySetup(unittest.TestCase):
                 results.append(r.call('CmpNodePairs__FRCQ26CScene9UNodePairT0', OBJ, NODE))
             return results
 
-        self.assertEqual(self.check('scene_SceneComparePairs', compare), [0, 0, 1, 1])
+        self.assertEqual(self.check('scene_scene', compare), [0, 0, 1, 1])

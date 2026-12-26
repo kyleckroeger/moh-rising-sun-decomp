@@ -154,8 +154,7 @@ class CAnimObject : public IMovingSceneNode, public EALA::Character::Choreograph
     void SetAttached(bool);
     void StartAnimAdjust(const CVector3 &, float, bool);
 
-    int field_44; // +0x44; cleared by Init.
-    int field_48; // +0x48; cleared by Init.
+    CAnimObject *previousAnim, *nextAnim; // +0x44; the scene's list of animated objects.
     float scale;         // +0x4c; multiplies the animation's motion and bounds. Descriptive.
     int alwaysVisible;   // +0x50; IsVisible returns 1 while set. Descriptive.
 #ifdef GAME_ANIMATION_TYPES

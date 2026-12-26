@@ -10,6 +10,7 @@
 #include "ParticleClock.h"
 #include "TriggerObject.h"
 #include "ObjCreate.h"
+#include "Projector.h"
 #include "Toilet.h"
 #include <string.h>
 

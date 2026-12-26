@@ -934,7 +934,7 @@ The constructor at `0x8012d400` obtains the screen matrix via the slot at
 returns the address of `CScreen+32`, and callers read its full matrix. The
 shared declaration models this as a const reference. The historical return
 spelling, the four initial factors at `+0xe0` and the meaning of `+0xfc` remain
-uncertain. Of the three visible-list pointers identified in `SceneUpdate.cpp`,
+uncertain. Of the three visible-list pointers filled by `CScene::Draw`,
 only the first and third are zeroed during construction.
 
 The constructor now matches its full 2,776-byte body and four-byte constant

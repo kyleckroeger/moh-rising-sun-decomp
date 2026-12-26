@@ -104,9 +104,9 @@ class SceneUpdate(unittest.TestCase):
         except (FileNotFoundError, ValueError):
             raise unittest.SkipTest('Pinned executable unavailable')
         ppc.symbols = {s['name']: s for s in ppc.original.symbols() if s['section']}
-        cls.path = native('scene_SceneUpdate')
+        cls.path = native('scene_scene')
         if not (cls.path / 'compiled.elf').exists():
-            raise unittest.SkipTest('Build scene_SceneUpdate first')
+            raise unittest.SkipTest('Build scene_scene first')
 
     def check(self, run, *args):
         original = run(Run(), *args)
