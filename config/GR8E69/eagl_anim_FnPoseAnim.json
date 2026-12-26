@@ -1,6 +1,6 @@
 {
-  "id": "eagl_anim_fn_pose_anim_control",
-  "source": "src/eagl_anim/FnPoseAnimControl.cpp",
+  "id": "eagl_anim_FnPoseAnim",
+  "source": "src/eagl_anim/FnPoseAnim.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
@@ -18,16 +18,22 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x8020601c",
-      "size": 156
+      "address": "0x80205af0",
+      "size": 1480
     },
     {
       "name": ".rodata",
-      "address": "0x802bf298",
-      "size": 8
+      "address": "0x802bf278",
+      "size": 40
     }
   ],
   "functions": [
+    {
+      "name": "EvalPose__Q28EAGLAnim10FnPoseAnimfPCQ28EAGLAnim15PosePaletteBankPf",
+      "address": "0x80205af0",
+      "size": 1324,
+      "binding": 1
+    },
     {
       "name": "GetTargetCheckSum__CQ28EAGLAnim10FnPoseAnim",
       "address": "0x8020601c",
@@ -54,6 +60,7 @@
     }
   ],
   "externals": {
+    "sqrtf": "0x80270538",
     "__Q28EAGLAnim15FnAnimMemoryMap": "0x801ee1c0",
     "_vt.Q28EAGLAnim10FnPoseAnim": "0x802ed6a0"
   },

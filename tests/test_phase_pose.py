@@ -100,7 +100,7 @@ class PhaseAndPose(unittest.TestCase):
     def test_palette_selection_and_smoothstep(self):
         frames = [-3, 1, 5, 6, 7, 10, 14, 2]
         expected = [(0, 32), (0, 32), (1, 0), (1, 2.5), (1, 8), (2, 21), (3, 48), (0, 27)]
-        result = self.compare('FnPoseAnimEval', palette, frames)
+        result = self.compare('eagl_anim_FnPoseAnim', palette, frames)
         for (ok, key, pose), (index, x) in zip(result, expected):
             self.assertEqual((ok, key, pose[8], pose[20]), (1, index, x, x * 2))
             self.assertEqual((pose[0], pose[11], pose[12], pose[23]), (-99,) * 4)
@@ -108,7 +108,7 @@ class PhaseAndPose(unittest.TestCase):
 
     def test_pose_map_and_length(self):
         table = addr('_vt.' + POSE)
-        self.assertEqual(self.compare('eagl_anim_fn_pose_anim_control', lifecycle),
+        self.assertEqual(self.compare('eagl_anim_FnPoseAnim', lifecycle),
                          (table, 25, DATA, 0x1234, 1, 0))
         self.assertEqual(self.compare('eagl_anim_pose_anim_init', init_map), (table, bytes([0xAA]) * 28))
 
