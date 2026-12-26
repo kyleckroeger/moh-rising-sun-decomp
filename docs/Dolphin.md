@@ -1,9 +1,9 @@
 # Dolphin SDK matching evidence
 
-The accepted SDK contribution is **185,744 code bytes in 866 functions across 154 source units and fragments**. Current combined coverage is recorded in the [verified snapshot](../progress/GR8E69.snapshot.json) and [live progress map](https://decomp.dev/lifewillbeokay/moh-rising-sun). SDK code is reported as `restored_library`, separately from reconstructed game code. The coverage includes runtime libraries, not just gameplay logic.
+The accepted SDK contribution is **185,744 code bytes in 866 functions across 100 source files**. Current combined coverage is recorded in the [verified snapshot](../progress/GR8E69.snapshot.json) and [live progress map](https://decomp.dev/lifewillbeokay/moh-rising-sun). SDK code is reported as `restored_library`, separately from reconstructed game code. The coverage includes runtime libraries, not just gameplay logic.
 
-The 22 additional [network-library fragments](Network.md), totaling 50,660 code
-bytes, are tracked separately from the 154 SDK and runtime units below.
+The 22 additional [network-library files](Network.md), totaling 50,660 code
+bytes, are tracked separately from the 100 SDK and runtime files below.
 
 ## Source and attribution
 

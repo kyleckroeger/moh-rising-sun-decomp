@@ -44,8 +44,8 @@ class SourceVerification(unittest.TestCase):
         self.assertEqual(result['noncode_bytes'], 56)
         self.assertEqual(result['total_executable_code_bytes'], 2491976)
         self.assertEqual(result['percent'], 100)
-        self.assertEqual(result['categories']['reconstructed_game'], 2044240)
-        self.assertEqual(result['categories']['restored_library'], 447736)
+        self.assertEqual(result['categories']['reconstructed_game'], 2119824)
+        self.assertEqual(result['categories']['restored_library'], 372152)
 
     def test_private_ppp_entry_point_requires_its_function_symbol(self):
         damaged = bytearray(self.linked('PPP'))

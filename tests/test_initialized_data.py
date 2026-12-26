@@ -180,7 +180,7 @@ class NativeInitializers(unittest.TestCase):
         self.assertEqual(len(damaged), self.path.stat().st_size)
         # Merging fragments moves data from the standalone sources to code units, so only the total below is fixed.
         self.assertEqual(erased, sum(row["size"] for rows in self.rows.values() for row in rows.values()))
-        self.assertEqual(report["source_data_bytes"], 275786)
+        self.assertEqual(report["source_data_bytes"], 297425)
         with tempfile.TemporaryDirectory() as temporary:
             work = Path(temporary)
             path = work / "damaged.elf"

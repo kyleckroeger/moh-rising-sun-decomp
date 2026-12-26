@@ -2,8 +2,8 @@
 
 Both US discs share the DVD executable. The [progress command](Progress.md)
 counts initialized bytes in its six allocated, non-executable file sections.
-The build supplies 275,786 of 368,188 bytes from source. The remaining
-92,402 bytes come from the pinned original.
+The build supplies 297,425 of 368,188 bytes from source. The remaining
+70,763 bytes come from the pinned original.
 This measurement excludes BSS, executable sections, debug information,
 disc assets and padding between sections.
 
@@ -11,14 +11,14 @@ disc assets and padding between sections.
 | --- | ---: | ---: | ---: |
 | `.ctors` | 544 | 544 | 0 |
 | `.dtors` | 8 | 8 | 0 |
-| `.rodata` | 178,834 | 158,124 | 20,710 |
-| `.data` | 181,880 | 110,759 | 71,121 |
-| `.sdata` | 3,308 | 2,779 | 529 |
+| `.rodata` | 178,834 | 172,781 | 6,053 |
+| `.data` | 181,880 | 117,715 | 64,165 |
+| `.sdata` | 3,308 | 2,805 | 503 |
 | `.sdata2` | 3,614 | 3,572 | 42 |
 
-Code units already emit 139,515 initialized bytes. Their shared pools
-count once. Sixteen [data sources](../src/data/) supply another 136,271
-bytes across 1,134 objects and literal ranges. The names of
+Code units already emit 271,729 initialized bytes. Their shared pools
+count once. Fifteen [data sources](../src/data/) supply another 25,696
+bytes across 148 objects and literal ranges. The names of
 these groups describe their purpose. The historical file boundaries
 and source spelling remain unknown. AI assisted with analysis, source,
 compiler checks, tests and documentation.
@@ -49,7 +49,7 @@ stand in for either kind of relocation.
 
 Each output must match the original at its declared extent. The image
 link rejects overlap and excludes that extent from the original input.
-[A relink test](../tests/test_initialized_data.py) overwrites all 136,271
+[A relink test](../tests/test_initialized_data.py) overwrites all 25,696
 standalone bytes in a temporary copy and requires the resulting DOL
 to match the unchanged reference. Snapshot capture rechecks object
 and linked hashes, labels, relocations, linked bytes and the individual
