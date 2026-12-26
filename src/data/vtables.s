@@ -1605,18 +1605,6 @@ begin_table _vt.15HandlerLoadGame
     method OnPop__19HandlerSaveSlotBase
 end_table _vt.15HandlerLoadGame
 
-begin_table _vt.19HandlerSaveSlotBase
-    method _._19HandlerSaveSlotBase
-    method Init__14PackageHandlerPCc
-    method HandleTick__14PackageHandler
-    method HandleEvent__19HandlerSaveSlotBaseUiP8FEObjectUl
-    method HandleSoundEvent__19HandlerSaveSlotBaseUiP8FEObject
-    method OnCancel__19HandlerSaveSlotBase
-    method OnAccept__19HandlerSaveSlotBase
-    method OnPush__19HandlerSaveSlotBase
-    method OnPop__19HandlerSaveSlotBase
-end_table _vt.19HandlerSaveSlotBase
-
 begin_table _vt.21HandlerSaveSlotSelect
     method _._21HandlerSaveSlotSelect
     method Init__14PackageHandlerPCc

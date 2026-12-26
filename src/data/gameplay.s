@@ -100,27 +100,6 @@ begin_table g_DefaultLights
     default_light 2,1,0,128
 .size g_DefaultLights,.-g_DefaultLights
 
-# The two handlers use the same cheat and team columns. Each bot
-# menu skin number is one higher than its online-options counterpart.
-.macro skin_locks handler, base
-    begin_table \handler\()_skinLock
-    .long 12, 14+\base, 0
-    .long 13,  5+\base, 0
-    .long 14,  3+\base, 0
-    .long 15, 12+\base, 0
-    .long 16,  6+\base, 1
-    .long 18,  9+\base, 0
-    .long 19,  8+\base, 0
-    .long 20,  1+\base, 1
-    .long 31,  2+\base, 0
-    .size \handler\()_skinLock,.-\handler\()_skinLock
-    begin_table \handler\()_NumLockSkins
-    .long 9
-    .size \handler\()_NumLockSkins,.-\handler\()_NumLockSkins
-.endm
-skin_locks handlerMPBots, 1
-skin_locks handlerOnlineOptions, 0
-
 # The first matching pad entry wins. Keep the second occurrence of 120.
 .macro pad key, mask
     .short 0,\key
