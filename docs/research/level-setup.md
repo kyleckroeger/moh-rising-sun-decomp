@@ -35,7 +35,7 @@ It scans to the null name by advancing over each packed record and rounding
 the variation mask size to whole words. A null or missing name leaves the
 empty return value.
 
-[Model::SetTextures](../../src/eagl/eagl_model_textures.cpp) at `0x801d9a94`
+[Model::SetTextures](../../src/eagl/model.cpp) at `0x801d9a94`
 now matches and links all 996 bytes. A reference to the iterator's item
 table keeps both loads after the variation test relative to the iterator
 base. The end comparison still uses the table address as the sentinel.
@@ -44,9 +44,9 @@ long and short names and a nonzero variation offset.
 
 The matching model variable lookups used by
 [DrawInstance](../Rendering.md#material-animation-and-partition-visibility)
-walk 16-byte records. [find_first](../../src/eagl/eagl_model_variables.cpp)
+walk 16-byte records. [find_first](../../src/eagl/model.cpp)
 at `0x801dad94` matches 144 bytes and returns the first prefix match.
-[find_end](../../src/eagl/eagl_model_variable_end.cpp) at `0x801da9fc` matches
+[find_end](../../src/eagl/model.cpp) at `0x801da9fc` matches
 156 bytes. It searches backward, returning one past the last matching name.
 It tests a 32-bit address sentinel before reading any candidate. Both return
 the table end on a miss. The [PowerPC cases](../../tests/test_level_setup.py)

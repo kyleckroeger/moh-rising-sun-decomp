@@ -203,14 +203,14 @@ class ModelTests(unittest.TestCase):
         return result
 
     def test_create(self):
-        matrix, tail = self.check('eagl_dynamic_model_init', create)
+        matrix, tail = self.check('eagl_model', create)
         self.assertEqual(matrix, tuple(int(i % 5 == 0) for i in range(16)))
         self.assertEqual(tail, bytes(20) + b'\x55' * 4)
 
     def test_add_primitive(self):
         for cap, n in ((0, 0), (16, 3), (16, 16)):
             index, new, size, p, a, primitives, arrays, log = self.check(
-                'eagl_dynamic_model_add', grow, cap, n)
+                'eagl_model', grow, cap, n)
             self.assertEqual((index, new, size), (n, 32 if n == 16 else 16, n + 1))
             self.assertEqual((p, a), (LIST, OTHER) if n < cap else (PRIMS, ARRAYS))
             self.assertEqual(primitives, list(range(n)) + [GEO])
@@ -221,21 +221,21 @@ class ModelTests(unittest.TestCase):
                 self.assertEqual(log, [])
 
     def test_destroy(self):
-        matrix, slots, deleted, log = self.check('eagl_dynamic_model_destroy', release)
+        matrix, slots, deleted, log = self.check('eagl_model', release)
         self.assertEqual(matrix, tuple(range(16)))
         self.assertEqual((slots, deleted), (bytes(8), 0))
         self.assertEqual(log, [('free', PRIMS, 64), ('_._Q24EAGL9DrawArray', ARRAY, 3),
                                ('free', ARRAYS, 64), ('free', MODEL, 88)])
 
     def test_dynamic_draw(self):
-        clean, variant, log = self.check('eagl_dynamic_model_draw', dynamic_draw)
+        clean, variant, log = self.check('eagl_model', dynamic_draw)
         self.assertEqual((clean, variant), (0, 0))
         self.assertEqual(log[-4:], [('direct', GEO), ('SetLocalMatrix__Q24EAGL9DrawArrayRC7MATRIX4',
                                                       ARRAY, MODEL), (ARRAY_DRAW, ARRAY, 27), ('clean',)])
 
     def test_draw(self):
         for enabled, sphere, grouped in [(0, None, 0), (1, False, 0), (1, True, 0), (1, None, 1)]:
-            frame, variation, cleanup, log = self.check('eagl_model_draw', draw, enabled, sphere, grouped)
+            frame, variation, cleanup, log = self.check('eagl_model', draw, enabled, sphere, grouped)
             if sphere is not None:
                 self.assertIn(('sphere', 6, 9, 12, 4), log)
             if not enabled or sphere is False:
@@ -250,7 +250,7 @@ class ModelTests(unittest.TestCase):
 
     def test_model_load(self):
         for groups, skip in [(0, 0), (2, 0), (2, 1)]:
-            frame, x, y, log = self.check('eagl_model_optimize', optimize, groups, skip)
+            frame, x, y, log = self.check('eagl_model', optimize, groups, skip)
             self.assertEqual((frame, x, y), (0xFFFFFFFE, 23, 32))
             calls = [(GEO_OPT, GEO, 0), (GEO_OPT, OTHER, 1)]
             if groups:
@@ -260,7 +260,7 @@ class ModelTests(unittest.TestCase):
 
     def test_wait_before_delete(self):
         for frame in (0, -1, -2):
-            self.assertEqual(len(self.check('eagl_model_wait', wait, frame)), int(frame >= -1))
+            self.assertEqual(len(self.check('eagl_model', wait, frame)), int(frame >= -1))
 
     def test_shape_symbols(self):
         self.assertEqual(self.check('eagl_loader_shapes', shapes, False),

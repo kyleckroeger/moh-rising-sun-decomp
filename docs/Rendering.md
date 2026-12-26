@@ -100,7 +100,7 @@ value. The field-name and size tables stay external and file-scoped.
 The original constructor at `0x801dd910` prepends the registration to
 `EAGLInternal::gpRenderMethodList`. The constructor itself remains original.
 
-Three [render-method helpers](../src/eagl/eagl_increment_arrays.cpp) from
+Three [render-method helpers](../src/eagl/rendermethod.cpp) from
 `rendermethod.cpp` (record 2624) add 888 code bytes. `SetArray` forwards
 the binding to GX and records its address and stride. `IncrementArrays`
 advances selected bases by the signed vertex count times each byte stride.
@@ -450,9 +450,9 @@ The allocation strings include an unused spelling between the two referenced lab
 The destructor deletes owned draw arrays, then frees their pointer storage. It frees
 only the pointer storage for the primitive list.
 
-[Dynamic drawing](../src/eagl/eagl_dynamic_model_draw.cpp) dispatches through each
+[Dynamic drawing](../src/eagl/model.cpp) dispatches through each
 primitive's render method unless a draw array replaces it. Both paths use the current
-model matrix. [Model drawing](../src/eagl/eagl_model_draw.cpp) also supports sphere
+model matrix. [Model drawing](../src/eagl/model.cpp) also supports sphere
 culling, variation patches and groups. Each group in the command stream has a count
 followed by that many primitive pointers. A hidden group advances over the same number of
 words. The optimization pass starts its primitive indices at zero for each group.
@@ -809,7 +809,7 @@ side's tangent and complementary sine. PowerPC fixtures cover
 partially visible, full, empty and fractional rectangles in both projection
 modes, with stubbed context, matrix, trigonometry and GX calls.
 
-[BeginView and ClearViewPort](../src/eagl/eagl_viewport_sphere_private.cpp)
+[BeginView and ClearViewPort](../src/eagl/viewport.cpp)
 build with the adjacent sphere, constructor and fog routines. This keeps
 their full 56-byte pool at `0x802bd8b0` under one owner. Beginning a view
 preserves the previous view chain and clips the scissor bounds before
@@ -817,10 +817,10 @@ setting projection and fog. Both global matrix copies use the view matrix,
 even though one destination is named `gGlobalViewProjectionMatrix`.
 Field rendering selects the jittered viewport call. Clearing both buffers
 on the first full-screen view can avoid a quad if the cached color matches.
-The two low flag bits select color and depth. [DeleteViewPort](../src/eagl/eagl_rendercontext_deleteviewport.cpp)
+The two low flag bits select color and depth. [DeleteViewPort](../src/eagl/rendercontext_cmn.cpp)
 expects a member of the context list and clears the current pointer if needed.
 
-[SetOrthographicScreenSpace](../src/eagl/eagl_viewport_ortho.cpp) uses
+[SetOrthographicScreenSpace](../src/eagl/viewport.cpp) uses
 the signed pixel dimensions to build an orthographic projection. Its 24
 literal bytes at `0x802bd8fc` include a double at `0x802bd908`. Separate
 zero and one literals preserve the alignment of the intervening pool.

@@ -1,0 +1,221 @@
+{
+  "id": "eagl_model",
+  "source": "src/eagl/model.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE",
+    "-finline-functions"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801d9a94",
+      "size": 5076
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bbd90",
+      "size": 256
+    },
+    {
+      "name": ".data",
+      "address": "0x802cdae0",
+      "size": 4
+    },
+    {
+      "name": ".bss",
+      "address": "0x803ff124",
+      "size": 12,
+      "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.t.CheckIfSafeToDelete__Q24EAGL5Model",
+      "address": "0x801dae68",
+      "size": 56,
+      "target_name": ".text"
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295b70",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "SetTextures__Q24EAGL5ModelPCc",
+      "address": "0x801d9a94",
+      "size": 996,
+      "binding": 1
+    },
+    {
+      "name": "GetTARList__CQ24EAGL5ModelPCc",
+      "address": "0x801d9e78",
+      "size": 564,
+      "binding": 1
+    },
+    {
+      "name": "Draw__Q24EAGL5ModelRC7MATRIX4",
+      "address": "0x801da0ac",
+      "size": 1268,
+      "binding": 1
+    },
+    {
+      "name": "__Q24EAGL12DynamicModel",
+      "address": "0x801da5a0",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "AddGeoPrim__Q24EAGL12DynamicModelPQ24EAGL7GeoPrim",
+      "address": "0x801da610",
+      "size": 372,
+      "binding": 1
+    },
+    {
+      "name": "Draw__Q24EAGL12DynamicModel",
+      "address": "0x801da784",
+      "size": 632,
+      "binding": 1
+    },
+    {
+      "name": "find_end__CQ34EAGL5Model13VariableTablePCc",
+      "address": "0x801da9fc",
+      "size": 156,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x801daa98",
+      "size": 56,
+      "binding": 0
+    },
+    {
+      "name": "ModelConstructor__12EAGLInternalPvPQ24EAGL13DynamicLoaderPCc",
+      "address": "0x801daad0",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "ModelDestructor__12EAGLInternalPv",
+      "address": "0x801dab04",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "Optimize__Q24EAGL5Model",
+      "address": "0x801dab24",
+      "size": 212,
+      "binding": 1
+    },
+    {
+      "name": "Patch__Q24EAGL5ModelPQ24EAGL9Variation",
+      "address": "0x801dabf8",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "_._Q24EAGL12DynamicModel",
+      "address": "0x801dac38",
+      "size": 244,
+      "binding": 1
+    },
+    {
+      "name": "SetModelMatrix__Q24EAGL12DynamicModelRC7MATRIX4",
+      "address": "0x801dad2c",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "find_first__CQ34EAGL5Model13VariableTablePCc",
+      "address": "0x801dad94",
+      "size": 144,
+      "binding": 1
+    },
+    {
+      "name": "IsModifiable__CQ34EAGL5Model8Variable",
+      "address": "0x801dae24",
+      "size": 24,
+      "binding": 1
+    },
+    {
+      "name": "_GLOBAL_.I._Q24EAGL5Model.DEFAULT_BASE_VERBOSITY",
+      "address": "0x801dae3c",
+      "size": 44,
+      "binding": 0
+    },
+    {
+      "name": "CheckIfSafeToDelete__Q24EAGL5Model",
+      "address": "0x801dae68",
+      "size": 56,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__Q34EAGL5Model19ModelShape_iteratorPii": "0x8028ffe0",
+    "GetMemoryImageSize__CQ212EAGLInternal8BitField": "0x801eb7c4",
+    "SHAPE_longname": "0x80206ba4",
+    "strlen": "0x80266b70",
+    "SHAPE_name": "0x80206e94",
+    "strcmp": "0x802669b4",
+    "GetBit__CQ212EAGLInternal8BitFieldi": "0x801eb78c",
+    "SwapShape__Q24EAGL3TARPC5SHAPE": "0x801e0dfc",
+    "Get__Q24EAGL6Device": "0x801db480",
+    "GetCurrentContext__CQ24EAGL6Device": "0x801db448",
+    "GetCurrentViewPort__CQ24EAGL17RenderContextBase": "0x801dd5a4",
+    "GetEnableModelSphereCull__Q24EAGL8ViewPort": "0x801e40f4",
+    "IsSphereInView__Q24EAGL8ViewPortRC6COORD3f": "0x801e37e4",
+    "_Q24EAGL13RenderContext.gCurrentFrameNumber": "0x802ce208",
+    "_12EAGLInternal.gGlobalModelMatrix": "0x803ff234",
+    "_12EAGLInternal.gGlobalViewProjectionMatrix": "0x803ff2b4",
+    "BuildMatrix__Q24EAGL9TransformPC7MATRIX4": "0x801e21dc",
+    "PrependMatrix__Q24EAGL9TransformPC7MATRIX4": "0x801e24fc",
+    "_12EAGLInternal.gGlobalModelViewProjectionMatrix": "0x803ff2f4",
+    "_12EAGLInternal.gGlobalViewMatrix": "0x803ff1f4",
+    "_12EAGLInternal.gGlobalModelViewMatrix": "0x803ff274",
+    "ModelSetScale__12EAGLInternalRC6COORD4T1": "0x801dd5e4",
+    "GetDebugTokenEnable__Q24EAGL22RenderContextExtension": "0x801dd190",
+    "SendDebugToken__Q24EAGL22RenderContextExtension": "0x801dc914",
+    "_Q24EAGL7GeoPrim.gLastIdentifier": "0x802ce210",
+    "_Q24EAGL7GeoPrim.gLastCompBlockIdx": "0x802ce214",
+    "_Q24EAGL12RenderMethod.gCleanUpFunction": "0x802ce218",
+    "_12EAGLInternal.EAGLMalloc": "0x802d2e08",
+    "_12EAGLInternal.EAGLFree": "0x802d2e0c",
+    "memset": "0x80266778",
+    "SetLocalMatrix__Q24EAGL9DrawArrayRC7MATRIX4": "0x801e82fc",
+    "Draw__Q24EAGL9DrawArrayi": "0x801e8224",
+    "strncmp": "0x80266cf4",
+    "Optimize__Q24EAGL7GeoPrimi": "0x801dd988",
+    "_._Q24EAGL9DrawArray": "0x801e7df0",
+    "WaitForDrawsToComplete__Q24EAGL22RenderContextExtension": "0x801dcc5c"
+  },
+  "discarded_functions": [
+    "UnknownIdentity__Q24EAGL12DynamicModelPf",
+    "UnknownDisplayList__Q24EAGL12DynamicModel",
+    "UnknownDrawName__Q24EAGL12DynamicModel",
+    "UnknownUnsigned__Q24EAGL12DynamicModelUi",
+    "UnknownSigned__Q24EAGL12DynamicModeli"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "model.cpp",
+  "original_file_index": 2604,
+  "weak_copies": [
+    "__Q44EAGL5Model10ModelShape12TAR_iteratorPPciiiPQ212EAGLInternal8BitField"
+  ]
+}

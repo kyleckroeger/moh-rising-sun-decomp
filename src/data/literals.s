@@ -173,7 +173,7 @@ pool 802a1b58, BadAlloc, FrontEnd, FESimpleImage, FEImage
     pool \addr, GCBuffer
 .endr
 
-.irp addr, 802bbd90, 802bbe90, 802be210
+.irp addr, 802bbe90, 802be210
     pool \addr, Buffer, MorphOps
 .endr
 

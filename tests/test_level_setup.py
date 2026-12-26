@@ -126,12 +126,12 @@ class LevelSetup(unittest.TestCase):
 
     def test_texture_list(self):
         for mode in ('null', 'absent', 'hit'):
-            words = self.check('eagl_model_tars', shapes, 'list', mode)
+            words = self.check('eagl_model', shapes, 'list', mode)
             self.assertEqual(words, (NAMES, 2, 96, TABLE + 8, TABLE + 16) if mode == 'hit' else (0,) * 5)
 
     def test_shape_assignment(self):
         for mode in ('clear', 'short', 'long', 'miss'):
-            events = self.check('eagl_model_textures', shapes, 'set', mode)
+            events = self.check('eagl_model', shapes, 'set', mode)
             self.assertEqual(len(events), 0 if mode == 'miss' else 2)
             if events:
                 self.assertEqual([x[1] for x in events], [0x10160000, 0x10170060])
@@ -155,9 +155,9 @@ class LevelSetup(unittest.TestCase):
         for count, name, first, end in [(2, 'PRE', 0, 16), (2, 'MOHM', 16, 32),
                                         (2, 'missing', 32, 32), (2, '', 0, 32), (0, 'PRE', 0, 0)]:
             with self.subTest(name=name, count=count):
-                self.assertEqual(self.check('eagl_model_variables', find_variable, name, 'find_first', count),
+                self.assertEqual(self.check('eagl_model', find_variable, name, 'find_first', count),
                                  MODEL + first)
-                self.assertEqual(self.check('eagl_model_variable_end', find_variable, name, 'find_end', count),
+                self.assertEqual(self.check('eagl_model', find_variable, name, 'find_end', count),
                                  MODEL + end)
 
     def test_print_dispatch(self):

@@ -52,7 +52,6 @@ storage g_bIsRubberGrenadeCheatEnabled
 storage g_pDirectHitNode
 storage g_pMCInstance
 storage comment2.3246, 1
-storage _12EAGLInternal.CurrentVariation
 storage _Q24EAGL21GeoPrimStateExtension.gStateInitialized
 storage _Q24EAGL21GeoPrimStateExtension.gCullClockwise
 storage _Q24EAGL21GeoPrimStateExtension.gVertexFormat
