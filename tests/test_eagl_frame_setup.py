@@ -372,7 +372,7 @@ class FrameSetup(unittest.TestCase):
             return r.call("FILESYS_getopts", buf), r.trace
 
         for size in (12, 20, 24):
-            result, trace = self.check("ea_filesys_options", options, size)
+            result, trace = self.check("ea_filesysopts", options, size)
             self.assertEqual(result, 1)
             self.assertEqual(trace[-1], ("copy", size, (20, 2, 3, 0x10024000, 0x1400)))
             self.assertEqual(("clear", size) in trace, size > 20)
@@ -490,7 +490,7 @@ class FrameSetup(unittest.TestCase):
             # The local symbol name is repeated in many files.
             if not r.candidate_ranges:
                 r.entries[name] = {"address": address}
-            if unit == "ea_filesys_options_startup":
+            if unit == "ea_filesysopts":
                 r.rw(13, sym("_SDA_BASE_"))
                 r.wr(sym("ReadFileThreadStack"), 0x10024000)
                 r.wr(sym("ReadFileThreadStackSize"), 0x1400)
@@ -514,7 +514,7 @@ class FrameSetup(unittest.TestCase):
             return r.trace, words(r, a, 74), words(r, b, 74), words(r, root, 5), words(r, parent, 5)
 
         for mode, priority in ((1, 65535), (0, 65535), (1, 7)):
-            unit = "ea_filesys_options_startup"
+            unit = "ea_filesysopts"
             options = self.check(unit, startup, unit, mode, priority, [])
             self.assertEqual(options, (20, 0, 0, 0x10024000, 0x1400)
                              if mode and priority == 65535 else (1, 2, 3, 4, 5))
@@ -554,7 +554,7 @@ class FrameSetup(unittest.TestCase):
             return r.rd(ctor), r.trace
 
         for unit, suffix, address, ctor in (
-            ("ea_filesys_options_entry", "FILESYS_getopts", 0x8020884c, 0x80295bb4),
+            ("ea_filesysopts", "FILESYS_getopts", 0x8020884c, 0x80295bb4),
             ("eagl_profiler_entry", "_Q24EAGL14ProfilerRegion.gBufferHead", 0x801e4d60, 0x80295ba0),
         ):
             name = "_GLOBAL_.I." + suffix

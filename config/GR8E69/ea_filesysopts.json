@@ -1,6 +1,6 @@
 {
-  "id": "ea_filesys_options_startup",
-  "source": "src/ea/ea_filesys_options_startup.cpp",
+  "id": "ea_filesysopts",
+  "source": "src/ea/filesysopts.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
@@ -19,23 +19,47 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x8020884c",
-      "size": 152
+      "address": "0x802087e8",
+      "size": 296
+    },
+    {
+      "name": ".bss",
+      "address": "0x803ff480",
+      "size": 20,
+      "type": 8
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295bb4",
+      "size": 4
     }
   ],
   "functions": [
+    {
+      "name": "FILESYS_getopts",
+      "address": "0x802087e8",
+      "size": 100,
+      "binding": 1
+    },
     {
       "name": "__static_initialization_and_destruction_0",
       "address": "0x8020884c",
       "size": 152,
       "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.FILESYS_getopts",
+      "address": "0x802088e4",
+      "size": 44,
+      "binding": 0
     }
   ],
   "externals": {
-    "memset": "0x80266778",
-    "gFileSysOpts": "0x803ff480",
+    "MEM_clear": "0x802184a4",
     "ReadFileThreadStack": "0x8045124c",
-    "ReadFileThreadStackSize": "0x80451248"
+    "ReadFileThreadStackSize": "0x80451248",
+    "MEM_copy": "0x802187b0",
+    "memset": "0x80266778"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

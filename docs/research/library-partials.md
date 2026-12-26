@@ -12,7 +12,7 @@ No compiler flags changed.
 | Realmc interface, locale and messages | `interfaceimp`, `blockcalculator`, `realmc_locale`, `trctasks`, `device_constructors`, `mcdevice_init` |
 | Sound scheduler, vehicle, vocal and dialogue events | `schedule_*`, `moh_*`, `soundman_entries`, `audio_azimuth_distance`, `sound_stream_fade` |
 | Mixer busses and EA sound driver | `mix_*`, `sound_snddrv`, `sound_salloc`, `sound_spktplay` |
-| Pathfinder music player, EA runtime, animation pools | `sound_path_*`, `ea_filesys_options_startup`, `real_exit_callbacks`, `eagl_anim_MemoryPoolManager` |
+| Pathfinder music player, EA runtime, animation pools | `sound_path_*`, `ea_filesysopts`, `real_exit_callbacks`, `eagl_anim_MemoryPoolManager` |
 
 This batch left `mix_row`, `sound_spktplay_create` and `ipad_restore` partial.
 [`mix_row`](sound-controls.md#buses-and-system-options) and
