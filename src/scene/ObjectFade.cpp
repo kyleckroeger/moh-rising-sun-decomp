@@ -1,6 +1,6 @@
-// A fragment of the original object fade code: a timed fade out or in of an object. Names as in
-// SceneObjects.h, inferred from what these methods do.
-#include "SceneObjects.h"
+// The object fade code: a timed fade out or in of an object. Names as in
+// ObjectFade.h, inferred from what these methods do.
+#include "ObjectFade.h"
 
 CObjectFadeManager::CObjectFadeManager() {
     state = 0;

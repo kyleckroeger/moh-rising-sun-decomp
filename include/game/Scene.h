@@ -4,17 +4,9 @@
 #define GAME_SCENE_H
 #pragma interface
 #include "SceneNode.h"
+#include "IVisitor.h"
 
-namespace dwi {
-template <class T> class IVisitor {
-  public:
-    virtual ~IVisitor() {}
-    virtual bool Visit(T &) = 0;
-};
-}
-#ifndef SCENE_VISITOR_INSTANTIATION
 extern template class dwi::IVisitor<ISceneNode>;
-#endif
 class IVolume;
 class CShadow;
 // Member-only prefix of the scene container; visitor routines establish the list

@@ -41,8 +41,11 @@ The compiler stores the strings of an ordinary inline function when it reads the
 the function is never called. The string pool at the start of a file therefore records which headers it
 included, and in what order. `include/game/GameObjects.h` reproduces the pool most gameplay files share.
 
-`GAME_WHOLE_FILE` enables those inlines. Units that are still fragments leave it undefined, because their
-pool is supplied by `src/data/literals.s`. The guard can go once no fragments remain.
+An empty string leaves one zero word, which is easy to take for padding. The movie player's files that read
+`RcmpSubtitle.h` all have one, from `AV_SUBTITLE`'s allocation operator.
+
+`GAME_WHOLE_FILE` enables those inlines. Only a fragment that would get strings or functions of another part of its
+file leaves it undefined. The guard can go once no such fragments remain.
 
 ## Inlines of a class whose table a file owns
 
@@ -56,6 +59,9 @@ before it in the class. The compiler finishes in-class bodies in order, so the f
 expanded in it; the caller then expands the first and keeps the call. `cSoundMan::Shutdown` before `RemoveSoundBanks`
 and the helpers before `CCRC::Reset` are examples. Likewise, an inline virtual only comes out if every ordinary virtual
 before it is pure or also inline, as in `ChoreographerClient`.
+
+A template instance that a file owns but never calls can come from an in-class body it doesn't use: `Moh3.cpp` has the
+`_M_erase` of `CFengInterface`'s set only because the header defines that class's destructor.
 
 Inlines of base classes and helpers come out the same way, as weak copies (see the last section), in the order their
 headers were read. Common ones, with the constants they leave:

@@ -1,5 +1,5 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/animation-render-tails.md.
-#define SCENE_VISITOR_INSTANTIATION
-#include "SceneNode.h"
+#include "IVisitor.h"
+class ISceneNode;
 
 inline template class dwi::IVisitor<ISceneNode>;

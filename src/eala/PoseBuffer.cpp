@@ -1,6 +1,5 @@
 // AI-assisted reconstruction from GR8E69. See docs/Animation.md.
-#include "profile.h"
-#include "CharacterTasks.h"
+#include "PoseBuffer.h"
 
 static float OutputPoseBuffer[1024];
 static float TmpPoseBuffer[3][1024];

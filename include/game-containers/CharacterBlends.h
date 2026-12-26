@@ -5,6 +5,7 @@
 #ifndef GAME_WHOLE_FILE
 #pragma interface
 #endif
+#include "PoseBuffer.h"
 namespace EALA {
 namespace Character {
 class MatrixBlendOperator;
@@ -32,14 +33,6 @@ class MatrixBlend : public Task {
     int first, second, third;
     unsigned int count;      // +0x4c
     SubTaskInfo tasks[7];    // +0x50
-};
-// A scratch pose taken from a small pool for the length of a blend.
-class PoseBuffer {
-  public:
-    PoseBuffer();
-    ~PoseBuffer();
-    static float *Output();
-    float *pose; // +0x00
 };
 // Blends the two tasks whose ranges of a client value hold the value's current reading.
 class LinearBlend : public Task {
