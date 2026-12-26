@@ -453,6 +453,12 @@
       "target_name": ".text"
     },
     {
+      "name": ".gnu.linkonce.t.DebugMsg__FPCce",
+      "address": "0x80279094",
+      "size": 76,
+      "target_name": ".text"
+    },
+    {
       "name": ".gnu.linkonce.t.SetW__4CFog",
       "address": "0x802793ec",
       "size": 4,
@@ -656,6 +662,12 @@
       "address": "0x8005cc68",
       "size": 44,
       "binding": 0
+    },
+    {
+      "name": "DebugMsg__FPCce",
+      "address": "0x80279094",
+      "size": 76,
+      "binding": 1
     },
     {
       "name": "GetSlot__7CMatrixUi",
@@ -1066,7 +1078,6 @@
     "VIGetRetraceCount": "0x80260a78",
     "SetScreenClearOptimization__Q24EAGL22RenderContextExtensionb": "0x801dd278",
     "BuildTrans__7CMatrixRC8CVector3": "0x8007ade8",
-    "DebugMsg__FPCce": "0x80279094",
     "_vt.9IObserver": "0x802e9aa0",
     "_vt.7CCamera": "0x802e8410",
     "_._7CCamera": "0x8012bb7c",

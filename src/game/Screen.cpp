@@ -22,7 +22,9 @@
 extern "C" void *DWI_alloc(const char *, int, int);
 extern "C" int DWI_free(void *);
 extern const char *g_memLabel;
-void DebugMsg(const char *, ...);
+// Inline in the original, where some header held it, but a function with "..." is never expanded. The linker kept this
+// file's copy. The release build drops the message.
+inline void DebugMsg(const char *, ...) {}
 
 static CScreen *g_prevScreen = 0;
 static unsigned int g_WaitFrameNum = 0;
