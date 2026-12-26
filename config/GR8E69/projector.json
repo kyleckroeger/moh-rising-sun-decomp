@@ -7,7 +7,6 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates",
     "-fno-static-dtors",
     "-DGAME_WHOLE_FILE"
   ],
@@ -54,6 +53,30 @@
       "name": ".ctors",
       "address": "0x80295aa4",
       "size": 4
+    },
+    {
+      "name": ".gnu.linkonce.t._M_insert__Q24_STLt8_Rb_tree5ZUiZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefZQ24_STLt4less1ZUiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefPQ24_STL18_Rb_tree_node_baseT1RCQ24_STLt4pair2ZCUiZ19CProjectorSystemDefT1",
+      "address": "0x80288ee8",
+      "size": 300,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.insert_unique__Q24_STLt8_Rb_tree5ZUiZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefZQ24_STLt4less1ZUiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefRCQ24_STLt4pair2ZCUiZ19CProjectorSystemDef",
+      "address": "0x80289014",
+      "size": 280,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.insert_unique__Q24_STLt8_Rb_tree5ZUiZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefZQ24_STLt4less1ZUiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefRCQ24_STLt4pair2ZCUiZ19CProjectorSystemDef",
+      "address": "0x8028912c",
+      "size": 620,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._M_erase__Q24_STLt8_Rb_tree5ZUiZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefZQ24_STLt4less1ZUiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCUiZ19CProjectorSystemDef",
+      "address": "0x80289398",
+      "size": 100,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -290,6 +313,30 @@
       "address": "0x80133564",
       "size": 44,
       "binding": 0
+    },
+    {
+      "name": "_M_insert__Q24_STLt8_Rb_tree5ZUiZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefZQ24_STLt4less1ZUiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefPQ24_STL18_Rb_tree_node_baseT1RCQ24_STLt4pair2ZCUiZ19CProjectorSystemDefT1",
+      "address": "0x80288ee8",
+      "size": 300,
+      "binding": 1
+    },
+    {
+      "name": "insert_unique__Q24_STLt8_Rb_tree5ZUiZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefZQ24_STLt4less1ZUiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefRCQ24_STLt4pair2ZCUiZ19CProjectorSystemDef",
+      "address": "0x80289014",
+      "size": 280,
+      "binding": 1
+    },
+    {
+      "name": "insert_unique__Q24_STLt8_Rb_tree5ZUiZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefZQ24_STLt4less1ZUiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefRCQ24_STLt4pair2ZCUiZ19CProjectorSystemDef",
+      "address": "0x8028912c",
+      "size": 620,
+      "binding": 1
+    },
+    {
+      "name": "_M_erase__Q24_STLt8_Rb_tree5ZUiZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefZQ24_STLt4less1ZUiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCUiZ19CProjectorSystemDef",
+      "address": "0x80289398",
+      "size": 100,
+      "binding": 1
     }
   ],
   "externals": {
@@ -307,13 +354,11 @@
     "Set__11CVolFrustumffff": "0x8013f000",
     "_._11CVolFrustum": "0x8013ef38",
     "_._9IObserver": "0x8014ad64",
-    "insert_unique__Q24_STLt8_Rb_tree5ZUiZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefZQ24_STLt4less1ZUiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefRCQ24_STLt4pair2ZCUiZ19CProjectorSystemDef": "0x8028912c",
     "g_scene": "0x803e6d90",
     "Add__6CSceneR10ISceneNodeP10ISceneNode": "0x80146e08",
     "Remove__6CSceneR10ISceneNode": "0x80146e9c",
     "DWI_alloc": "0x801a8670",
     "TLT_FindNextResourceByType__F13TLTResourceIDP24LevelFileContentsStruct_": "0x801a9690",
-    "_M_erase__Q24_STLt8_Rb_tree5ZUiZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefZQ24_STLt4less1ZUiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCUiZ19CProjectorSystemDef": "0x80289398",
     "DWI_free": "0x801a8894",
     "SetRight__7CMatrixRC8CVector3": "0x8007ae28",
     "SetFront__7CMatrixRC8CVector3": "0x8007ae44",
@@ -445,7 +490,12 @@
     "AsMovingNode__10ISceneNode",
     "AsMovingNode__C10ISceneNode",
     "AsProjector__10ISceneNode",
-    "AsProjector__C10ISceneNode"
+    "AsProjector__C10ISceneNode",
+    "_Rotate_left__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
+    "_Rotate_right__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
+    "_Rebalance__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
+    "_M_decrement__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base",
+    "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base"
   ],
   "commons": {
     "_10CProjector.m_pScene": {
