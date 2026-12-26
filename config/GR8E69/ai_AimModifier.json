@@ -1,0 +1,108 @@
+{
+  "id": "ai_AimModifier",
+  "source": "src/eala/AimModifier.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8007d4c4",
+      "size": 5524
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029b154",
+      "size": 64
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q34EALA9Character11AimModifier",
+      "address": "0x802e2e80",
+      "size": 32,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q44EALA9Character13Choreographer12PoseModifier",
+      "address": "0x802e2ea0",
+      "size": 32,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._Q44EALA9Character13Choreographer12PoseModifier",
+      "address": "0x8027c8b4",
+      "size": 52,
+      "target_name": ".text"
+    }
+  ],
+  "functions": [
+    {
+      "name": "__Q34EALA9Character11AimModifierPQ44EALA9Character11AimModifier6Client",
+      "address": "0x8007d4c4",
+      "size": 156,
+      "binding": 1
+    },
+    {
+      "name": "SetEnabled__Q34EALA9Character11AimModifierb",
+      "address": "0x8007d560",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "Init__Q34EALA9Character11AimModifierPCQ28EAGLAnim8Skeletonffiii",
+      "address": "0x8007d58c",
+      "size": 788,
+      "binding": 1
+    },
+    {
+      "name": "ModifyPose__Q34EALA9Character11AimModifierfPf",
+      "address": "0x8007d8a0",
+      "size": 4396,
+      "binding": 1
+    },
+    {
+      "name": "_._Q34EALA9Character11AimModifier",
+      "address": "0x8007e9cc",
+      "size": 140,
+      "binding": 1
+    },
+    {
+      "name": "_._Q44EALA9Character13Choreographer12PoseModifier",
+      "address": "0x8027c8b4",
+      "size": 52,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "cosf": "0x80270840",
+    "sinf": "0x80270a08",
+    "DWI_free": "0x801a8894",
+    "sqrtf": "0x80270538",
+    "OrthoInverse__Q24EAGL9Transform": "0x801e25c8",
+    "TransformPoint__CQ24EAGL9TransformRC6COORD3R6COORD3": "0x801e1ad0",
+    "BuildQT__Q24EAGL9Transformfffffff": "0x801e2764",
+    "__builtin_delete": "0x801a8990",
+    "__pure_virtual": "0x8026c80c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AimModifier.cpp",
+  "original_file_index": 558
+}

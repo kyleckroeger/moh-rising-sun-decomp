@@ -119,7 +119,7 @@ class AimAndStateless(unittest.TestCase):
     def test_aim_joint_order_and_disable(self):
         for case in ((1, 4, 5, 0), (3, 3, -1, 1)):
             with self.subTest(case=case):
-                code = self.linked('ai_AimBase', 'ai_AimInit', 'ai_AimDtor', 'ai_AimPose')
+                code = self.linked('ai_AimModifier')
                 result = aim_lifecycle(code, *case)
                 self.assertEqual(aim_lifecycle(Run(), *case), result)
                 states, _ = result
@@ -137,7 +137,7 @@ class AimAndStateless(unittest.TestCase):
         for case in cases:
             with self.subTest(case=case):
                 enabled, reset, active, step, _, count = case
-                result = modify_pose(self.linked('ai_AimModify'), *case)
+                result = modify_pose(self.linked('ai_AimModifier'), *case)
                 self.assertEqual(result, modify_pose(Run(), *case))
                 state, pose, log = result
                 expected = [('target', SLOTS), ('transform', SLOTS)] if enabled and not active else []

@@ -1,12 +1,86 @@
-// AI-assisted GR8E69 reconstruction. See docs/Animation.md.
+// AI-assisted reconstruction of source/Character/AimModifier.cpp; see docs/Animation.md.
+#pragma implementation "AimModifier.h"
 #include "profile.h"
-#include "AimModifierClient.h"
-#include "PlaybackMath.h"
+#include <map>
 #include <math.h>
 #include <string.h>
+#include "AimModifier.h"
+#include "PlaybackMath.h"
 
 namespace EALA {
 namespace Character {
+AimModifier::AimModifier(Client *c)
+    : enabled(0), reset(0), active(0), firstJoint(-1), lastJoint(-1), targetJoint(-1), speed(0.0f),
+      weight(0.0f), halfCos(0.0f), halfSin(0.0f), damping(0.9f), client(c) {}
+void AimModifier::SetEnabled(bool value) {
+    enabled = value;
+    active = 0;
+    if (!enabled) {
+        reset = 1;
+        weight = 1.0f;
+    }
+}
+
+static inline void ShiftJointsRight(int *first, int *src, int *dst) {
+    do {
+        *--dst = *--src;
+    } while (first != src);
+}
+static inline void InsertJoint(dwi::fast_vec<int> &path, int *where, const int &index) {
+    int *last = path.end();
+    if (where != last) {
+        ShiftJointsRight(where, last, last + 1);
+    }
+    *where = index;
+    path.count++;
+}
+
+void AimModifier::Init(const EAGLAnim::Skeleton *skeleton, float rate, float angle, int first, int last,
+                       int tip) {
+    speed = rate;
+    limit = angle;
+    halfCos = cosf(angle * 0.5f);
+    halfSin = sinf(angle * 0.5f);
+    firstJoint = first;
+    lastJoint = last;
+    targetJoint = tip;
+    const EAGLAnim::BoneData *bones = skeleton->GetBoneData();
+    int bone = targetJoint;
+    path.UseBuffer(pathStorage, 24);
+    int *start = path.end();
+    while (bone >= 0) {
+        InsertJoint(path, start, bone);
+        bone = bones[bone].mParentIdx;
+    }
+
+    dwi::fast_vec<int> indices;
+    int storage[24];
+    indices.UseBuffer(storage, 24);
+    bone = lastJoint;
+    while (bone != firstJoint) {
+        indices.push_back(bone);
+        bone = bones[bone].mParentIdx;
+    }
+    indices.push_back(firstJoint);
+    joints.clear();
+    joints.UseBuffer(jointStorage, 8);
+    for (int i = 0; i < indices.size(); i++) {
+        COORD4 rotation;
+        rotation.x = rotation.y = rotation.z = 0.0f;
+        rotation.w = 1.0f;
+        Joint item;
+        item.index = indices[i];
+        item.rotation = rotation;
+        joints.push_back(item);
+    }
+}
+
+// Slots +8 and +16 appear in both soldier AimClient and LookAtClient tables.
+class AimModifier::Client {
+  public:
+    virtual void GetTMLocalToWorld(EAGL::Transform &) const;
+    virtual void GetTarget(COORD3 &) const;
+};
 
 static inline float Dot(const COORD3 &a, const COORD3 &b) {
     return a.x * b.x + a.y * b.y + a.z * b.z;
@@ -212,5 +286,7 @@ void AimModifier::ModifyPose(float step, float *pose) {
         }
     }
 }
+
+AimModifier::~AimModifier() {}
 } // namespace Character
 } // namespace EALA

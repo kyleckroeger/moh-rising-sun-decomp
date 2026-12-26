@@ -4,7 +4,7 @@
 #pragma interface
 #include "ResourceTypes.h"
 #include "EAGLAnim/Skeleton.h"
-#include "DwiContainers.h"
+#include "DwiFastVec.h"
 
 namespace EALA {
 namespace Character {

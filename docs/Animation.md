@@ -1056,7 +1056,7 @@ joint to the first joint, inclusive. Each record starts with an identity
 quaternion after its four-byte index. Valid skeleton links and capacities
 of 24 path entries and eight joint records are caller preconditions.
 
-[ModifyPose](../src/eala/AimModify.cpp) matches the 4,396 bytes at
+[ModifyPose](../src/eala/AimModifier.cpp) matches the 4,396 bytes at
 `0x8007d8a0` and the 28-byte constant pool at `0x8029b178`. Each bone has a
 48-byte record with a quaternion at +16 and position at +32. When enabled,
 the modifier reapplies saved joint rotations. With the flag at +16 clear it
