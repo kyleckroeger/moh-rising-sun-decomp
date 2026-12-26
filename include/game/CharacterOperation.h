@@ -6,14 +6,6 @@
 #endif
 #include "CharacterOperationBase.h"
 
-// The small members are defined in the classes, as in the original: their names' strings are in the pool of every file
-// that includes this header. Units that are still fragments only see them declared.
-#ifdef GAME_WHOLE_FILE
-#define IN_CLASS(body) body
-#else
-#define IN_CLASS(body) ;
-#endif
-
 namespace EALA {
 namespace Character {
 class AnimationOperation : public Operation {
