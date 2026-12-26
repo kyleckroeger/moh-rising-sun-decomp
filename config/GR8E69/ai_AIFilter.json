@@ -1,0 +1,368 @@
+{
+  "id": "ai_AIFilter",
+  "source": "src/ai/AIFilter.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800d84d0",
+      "size": 5096
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a2150",
+      "size": 608
+    },
+    {
+      "name": ".data",
+      "address": "0x802c3440",
+      "size": 4
+    },
+    {
+      "name": ".bss",
+      "address": "0x80309bfc",
+      "size": 20,
+      "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.19CAIFilterTankObject",
+      "address": "0x802e7890",
+      "size": 32,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.22CAIFilterSoldierObject",
+      "address": "0x802e78b0",
+      "size": 32,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.21CAIFilterPlayerObject",
+      "address": "0x802e7870",
+      "size": 32,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.15CAIFilterObject",
+      "address": "0x802e78d0",
+      "size": 32,
+      "target_name": ".data"
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295a50",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__15CAIFilterGlobal",
+      "address": "0x800d84d0",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "UpdateFromGlobals__15CAIFilterGlobalf",
+      "address": "0x800d84f8",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "UpdateToGlobals__15CAIFilterGlobal",
+      "address": "0x800d8548",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "CreateSplinePathManager__15CAIFilterGlobalPvP11BPDPolyPathi",
+      "address": "0x800d854c",
+      "size": 272,
+      "binding": 1
+    },
+    {
+      "name": "ResetSplinePathManager__15CAIFilterGlobalPvP11BPDPolyPathi",
+      "address": "0x800d865c",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "ShutdownSplinePathManager__15CAIFilterGlobal",
+      "address": "0x800d8680",
+      "size": 68,
+      "binding": 1
+    },
+    {
+      "name": "GetSplinePath__C15CAIFilterGlobalUib",
+      "address": "0x800d86c4",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "EnableAllAStarPathNodes__15CAIFilterGlobal",
+      "address": "0x800d8720",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "DisableCollidingAStarPathNodes__15CAIFilterGlobalPC7IVolume",
+      "address": "0x800d8724",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "Visit__24MechanicCollisionCheckerR10ISceneNode",
+      "address": "0x800d8728",
+      "size": 380,
+      "binding": 1
+    },
+    {
+      "name": "CheckVisionLineToEnvironment__15CAIFilterGlobalRC8CVector3T1P10ISceneNodeT3",
+      "address": "0x800d88a4",
+      "size": 480,
+      "binding": 1
+    },
+    {
+      "name": "CheckCollisionLineToEnvironment__15CAIFilterGlobalRC8CVector3T1P10ISceneNodeT3",
+      "address": "0x800d8a84",
+      "size": 468,
+      "binding": 1
+    },
+    {
+      "name": "GetCollisionDistLineToEnvironment__15CAIFilterGlobalRC8CVector3T1P15CAIFilterObjectf",
+      "address": "0x800d8c58",
+      "size": 508,
+      "binding": 1
+    },
+    {
+      "name": "__15CAIFilterObjectP8BSObject",
+      "address": "0x800d8e54",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "_._15CAIFilterObject",
+      "address": "0x800d8e68",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "LinkGameObject__15CAIFilterObjectPv",
+      "address": "0x800d8e9c",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "__22CAIFilterSoldierObjectP8BSObject",
+      "address": "0x800d8ea4",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "_._22CAIFilterSoldierObject",
+      "address": "0x800d8f08",
+      "size": 124,
+      "binding": 1
+    },
+    {
+      "name": "__nw__22CAIFilterSoldierObjectUiPv",
+      "address": "0x800d8f84",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "__dl__22CAIFilterSoldierObjectPv",
+      "address": "0x800d8f8c",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "SetOneTimeVars__22CAIFilterSoldierObject",
+      "address": "0x800d8f90",
+      "size": 592,
+      "binding": 1
+    },
+    {
+      "name": "UpdateManualUpdateVars__22CAIFilterSoldierObject",
+      "address": "0x800d91e0",
+      "size": 132,
+      "binding": 1
+    },
+    {
+      "name": "__19CAIFilterTankObjectP8BSObject",
+      "address": "0x800d9264",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "_._19CAIFilterTankObject",
+      "address": "0x800d92c8",
+      "size": 124,
+      "binding": 1
+    },
+    {
+      "name": "__nw__19CAIFilterTankObjectUiPv",
+      "address": "0x800d9344",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "__dl__19CAIFilterTankObjectPv",
+      "address": "0x800d934c",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "SetOneTimeVars__19CAIFilterTankObject",
+      "address": "0x800d9350",
+      "size": 632,
+      "binding": 1
+    },
+    {
+      "name": "UpdateManualUpdateVars__19CAIFilterTankObject",
+      "address": "0x800d95c8",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "__21CAIFilterPlayerObjectP8BSObject",
+      "address": "0x800d95cc",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "_._21CAIFilterPlayerObject",
+      "address": "0x800d9628",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "SetOneTimeVars__21CAIFilterPlayerObject",
+      "address": "0x800d9694",
+      "size": 308,
+      "binding": 1
+    },
+    {
+      "name": "UpdateManualUpdateVars__21CAIFilterPlayerObject",
+      "address": "0x800d97c8",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x800d97cc",
+      "size": 64,
+      "binding": 0
+    },
+    {
+      "name": "GetScriptObject__C15CAIFilterObject",
+      "address": "0x800d980c",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "GetBSGO__C15CAIFilterObject",
+      "address": "0x800d9814",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "SetMoveTarget__15CAIFilterObjectRC8CVector3",
+      "address": "0x800d981c",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "SetMoveTarget__22CAIFilterSoldierObjectRC8CVector3",
+      "address": "0x800d9820",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "GetAIDoodad__C22CAIFilterSoldierObject",
+      "address": "0x800d986c",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "GetAIObject__C22CAIFilterSoldierObject",
+      "address": "0x800d9874",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "GetAIObject__C19CAIFilterTankObject",
+      "address": "0x800d987c",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "GetAIObject__C21CAIFilterPlayerObject",
+      "address": "0x800d9884",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "_GLOBAL_.I._15CAIFilterGlobal.s_rNextSoundPropagateTime",
+      "address": "0x800d988c",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "GetFrameCount__Fv": "0x80168a40",
+    "DWI_alloc": "0x801a8670",
+    "__20CAISplinePathManagerUi": "0x800e078c",
+    "AllocateGenerateBuffers__20CAISplinePathManager": "0x800e08ac",
+    "ChangeEndian__FRi": "0x8005861c",
+    "ChangeEndian__H1ZP8PropVec3_RX01_v": "0x8028389c",
+    "ChangeEndian__FRf": "0x800585fc",
+    "GenerateSplinePath__20CAISplinePathManagerUiUiUiPC8PropVec3": "0x800e0980",
+    "FreeGenerateBuffers__20CAISplinePathManager": "0x800e0924",
+    "Reset__15CAreaSearchNode": "0x800e1334",
+    "ResetGlobalList__9CAIObject": "0x800d9e54",
+    "_._20CAISplinePathManager": "0x800e0820",
+    "__10CCollision": "0x80133bd4",
+    "_._10CCollision": "0x80133d10",
+    "Set__6CLine3RC8CVector3T1": "0x80281690",
+    "g_scene": "0x803e6d90",
+    "__9CVolFiberRC6CLine3": "0x80140db0",
+    "_vt.24MechanicCollisionChecker": "0x802e7850",
+    "_vt.Q23dwit8IVisitor1Z10ISceneNode": "0x802e18a8",
+    "__9CVolFiberRC9CVolFiber": "0x80140ca0",
+    "VisitAllStaticObjects__6CSceneRQ23dwit8IVisitor1Z10ISceneNode": "0x80147a1c",
+    "_._9CVolFiber": "0x80140e54",
+    "__builtin_delete": "0x801a8990",
+    "__nw__16CAISoldierObjectUiPv": "0x800dd38c",
+    "__16CAISoldierObjectPv": "0x800dd398",
+    "GetInt__C13TriggerObjectPCc": "0x80122844",
+    "GetBulletSpeed__C7CWeapon": "0x8014ce7c",
+    "GetCurrentWeapon__C14CSoldierObject": "0x800c2f6c",
+    "__nw__13CAITankObjectUiPv": "0x800de400",
+    "__13CAITankObjectPv": "0x800de340",
+    "__15CAIPlayerObjectPv": "0x800dcf20"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AIFilter.cpp",
+  "original_file_index": 970
+}

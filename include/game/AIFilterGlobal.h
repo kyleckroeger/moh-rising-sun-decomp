@@ -11,6 +11,7 @@ class CVector3;
 class CAIFilterObject;
 class CAIFilterGlobal {
 public:
+    static float s_rNextSoundPropagateTime; // Known only from the name of the file's startup function.
     unsigned int frameCount;
     float time; // Accumulated delta / 60; not a wall-clock timestamp.
     unsigned char unknown08[4];

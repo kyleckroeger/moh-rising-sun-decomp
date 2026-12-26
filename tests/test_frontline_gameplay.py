@@ -332,7 +332,7 @@ class GameplayComparisons(unittest.TestCase):
 
     def test_combat(self):
         self.check(
-            "ai_filter_combat",
+            "ai_AIFilter",
             combat,
             [
                 (kind, level)

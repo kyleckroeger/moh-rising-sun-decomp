@@ -276,8 +276,8 @@ class GameplaySetup(unittest.TestCase):
             return result, r.rd(obj + 4), r.rd(obj + 16), r.trace
 
         for unit, filter_type, object_type, size in [
-            ('ai_AIFilterHead', '22CAIFilterSoldierObject', '16CAISoldierObject', 3536),
-            ('ai_filter_combat', '19CAIFilterTankObject', '13CAITankObject', 1968),
+            ('ai_AIFilter', '22CAIFilterSoldierObject', '16CAISoldierObject', 3536),
+            ('ai_AIFilter', '19CAIFilterTankObject', '13CAITankObject', 1968),
         ]:
             for offset in (0, 4, 8, 12):
                 with self.subTest(unit=unit, offset=offset):
@@ -300,7 +300,7 @@ class GameplaySetup(unittest.TestCase):
             result = r.call('__21CAIFilterPlayerObjectP8BSObject', OBJ, SCRIPT)
             return result, r.rd(OBJ + 4), r.rd(OBJ + 16), r.trace
 
-        result, player, table, calls = self.check('ai_AIFilterPlayerCtor', construct)
+        result, player, table, calls = self.check('ai_AIFilter', construct)
         self.assertEqual((result, player, table), (OBJ, AI, addr('_vt.21CAIFilterPlayerObject')))
         self.assertEqual(calls, [('__15CAIFilterObjectP8BSObject', OBJ, SCRIPT),
                                  ('allocate', 'source/ai_core/Filter/AIFilter.cpp:1265', 1856, 1024),

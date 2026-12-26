@@ -348,6 +348,6 @@ class FrontlineMid(unittest.TestCase):
             (17, 0, 0, 1),
         ):
             self.assertEqual(
-                self.compare("ai_MechanicCollisionVisit", execute),
+                self.compare("ai_AIFilter", execute),
                 (hit, 25 if hit else 70),
             )

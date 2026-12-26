@@ -14,7 +14,7 @@ establish these GameCube layouts or bodies.
 | --- | --- | ---: | --- |
 | `propdat` (loader) | `LoadPropertyBPD` | 272 | None |
 | `propdat` | `LoadPropBSPTree` | 84 | None |
-| `ai_filter_splines` | `CAIFilterGlobal::CreateSplinePathManager`, `ResetSplinePathManager`, `ShutdownSplinePathManager`, `GetSplinePath` | 468 | 40-byte allocation-label pool at `0x802a227c` |
+| `ai_AIFilter` | `CAIFilterGlobal::CreateSplinePathManager`, `ResetSplinePathManager`, `ShutdownSplinePathManager`, `GetSplinePath` | 468 | 40-byte allocation-label pool at `0x802a227c` |
 | `ai_spline_manager` | `CAISplinePathManager` constructor/destructor, `AllocateGenerateBuffers`, `FreeGenerateBuffers`, `GenerateSplinePath` | 660 | 48-byte allocation-label pool at `0x802a2f28` |
 
 The manifests preserve original function symbols, addresses, sizes, bindings,
@@ -380,7 +380,7 @@ The AI fragments use `AILocomotion.cpp` (1075) and `AIFilter.cpp` (970).
 | `ai_AILocomotion` | `WalkToArbitraryPoint`: 1 / 256 at `0x800ef180` | 12 bytes at `0x802a4984` |
 | `ai_AILocomotion` | `RegisterWalkType`, `StopWalkByType`: 2 / 144 at `0x800ef280` | None |
 | `ai_AILocomotion` | `CantReachTarget`, `SetArbitraryWalkMPType`, `TeleportTo`: 3 / 144 at `0x800ef310` | 4 bytes at `0x802a4990` |
-| `ai_filter_clock` | Constructor, `UpdateFromGlobals`, `UpdateToGlobals`: 3 / 124 at `0x800d84d0` | 8 bytes at `0x802a2274` |
+| `ai_AIFilter` | Constructor, `UpdateFromGlobals`, `UpdateToGlobals`: 3 / 124 at `0x800d84d0` | 8 bytes at `0x802a2274` |
 
 ### Player controls and evaluation
 

@@ -79,7 +79,7 @@ See [Progress](../Progress.md) for the verification process.
   writes the targeting word at +0xfc. The tank selects weapon 21. The
   soldier's manual update stores inverse bullet speed and uses -1 for
   a missing current weapon. The three methods add 1,356 linked bytes.
-- [AIFilterCombat.cpp](../../src/ai/AIFilterCombat.cpp) includes the four
+- [AIFilter.cpp](../../src/ai/AIFilter.cpp) includes the four
   previously linked tank methods and retains their complete class table.
   The 192-byte pool from `0x802a22c0` ends just before the player constructor's
   label at `0x802a2380`. Separate read-only sections preserve each of the
