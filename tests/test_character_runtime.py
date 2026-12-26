@@ -523,7 +523,7 @@ class CharacterRuntime(unittest.TestCase):
                                               ("alt\\Idle.xxx", False, True)])
 
     def test_joint_names(self):
-        self.paired("SkeletonDataJoints", joint_table, ["hip", "model.root.knee", "last."])
+        self.paired("SkeletonData", joint_table, ["hip", "model.root.knee", "last."])
 
     def test_transition_time(self):
         self.paired("Transition", transition_time, [0.25, 0.4995, 0.5, 1.0])

@@ -126,7 +126,7 @@ class AnimationMaterials(unittest.TestCase):
             r.call('GatherBvExcludedJoints__Q34EALA9Character12SkeletonData', OBJ)
             return r.rd(OBJ + 84), r.rd(TARGET)
 
-        self.assertEqual(self.check('skeletondata_cache', gather), (TARGET + 4, 9))
+        self.assertEqual(self.check('ai_SkeletonData', gather), (TARGET + 4, 9))
 
     def test_root_translation(self):
         def apply(r):
