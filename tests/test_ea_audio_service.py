@@ -96,7 +96,7 @@ class EAAudioService(unittest.TestCase):
                 self.assertEqual(r.u.mem_read(target + i * 24, 24), expected)
 
     def test_echo_wraps(self):
-        for r in self.runs("sound_sfecho_process"):
+        for r in self.runs("sound_sfecho"):
             delay, source, dest = BUFFER + 128, BUFFER + 256, BUFFER + 384
             r.wr(BUFFER + 28, delay, 0, 0, 4)
             r.wf(BUFFER + 44, 0.5, -0.5)

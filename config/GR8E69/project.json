@@ -2538,7 +2538,6 @@
     "sound_sdspmix_reset.json",
     "sound_smixer_stop_hook.json",
     "sound_smixfilt.json",
-    "sound_sfecho_process.json",
     "ea_creates.json",
     "ea_shape_create.json",
     "ea_shpclut.json",
