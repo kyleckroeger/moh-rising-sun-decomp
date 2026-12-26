@@ -288,8 +288,6 @@
     ".rodata.pool_802b7f44": ["0x802b7f44", 124, null],
     ".rodata.pool_802b83e4": ["0x802b83e4", 12, null],
     ".rodata.pool_802b8594": ["0x802b8594", 60, null],
-    ".rodata.pool_802b9fa8": ["0x802b9fa8", 260, null],
-    ".rodata.pool_802ba0bc": ["0x802ba0bc", 92, null],
     ".rodata.pool_802ba128": ["0x802ba128", 192, null],
     ".rodata.pool_802ba1ec": ["0x802ba1ec", 116, null],
     ".rodata.pool_802ba278": ["0x802ba278", 184, null],
@@ -549,9 +547,6 @@
   },
   "eagl": {
     ".data._Mat_Data": ["0x802c2104", 64],
-    ".data.Moh3_Msh_Color_FieldSizes": ["0x802ccd8c", 32],
-    ".data.Moh3_Msh_Color_DefaultPCode": ["0x802ccdb0", 2, "_22GeoPrim_Moh3_Msh_Color.gDefaultPCode"],
-    ".data.Moh3_Msh_Color_StaticData": ["0x802ccdb4", 116, "staticdata.1302"],
     ".data.Moh3_Msh_Texture1_FieldSizes": ["0x802cce60", 52],
     ".data.Moh3_Msh_Texture1_DefaultPCode": ["0x802cce98", 4, "_25GeoPrim_Moh3_Msh_Texture1.gDefaultPCode"],
     ".data.Moh3_Msh_Texture1_StaticData": ["0x802cce9c", 116, "staticdata.1302"],

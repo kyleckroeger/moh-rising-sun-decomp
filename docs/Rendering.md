@@ -188,7 +188,7 @@ local binding and original file record. The same ProDG 3.8.1 profile as block 3
 
 | Variant | Source | Entry | Exact bytes |
 | --- | --- | --- | ---: |
-| Color | [source](../src/eagl/eagl_msh_color_slots_lit.cpp) | `0x801c61c8` | 2,944 |
+| Color | [source](../src/eagl/Moh3_Msh_Color.cpp) | `0x801c61c8` | 2,944 |
 | Texture1 | [source](../src/eagl/eagl_msh_texture1_lit.cpp) | `0x801c7884` | 3,164 |
 | Texture2 | [source](../src/eagl/eagl_msh_texture2_lit.cpp) | `0x801cafb4` | 3,636 |
 | Texture1Lightmap | [source](../src/eagl/eagl_msh_texture1_lightmap_lit.cpp) | `0x801c92e8` | 3,636 |
