@@ -142,6 +142,9 @@ supplies them, only where the pool holds a value that no surviving function uses
 - **Weak functions.** SN puts an inline function that is emitted out of line in a section of its own, and the
   original linker gathered these away from the file's code. A section named `.gnu.linkonce.t.SYMBOL`, with
   `target_name` `.text`, owns that one complete function.
+- **Template instances.** Without `-fno-implicit-templates` a whole-file unit emits the STLport
+  templates it uses, as weak functions. The first file in link order that emits one owns it, and its bytes count as
+  that game file's and no longer as library code.
 - **Weak copies.** Many files emit the same inline function or class table. The original linker kept one copy
   and dropped the rest, but each file's own float constants stayed in its pool. `weak_copies` names the ones a
   unit emits and doesn't own. Each must equal the kept copy word for word, or use an equal number or string from the
