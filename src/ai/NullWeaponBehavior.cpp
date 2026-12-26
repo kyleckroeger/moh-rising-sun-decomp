@@ -1,5 +1,9 @@
 // AI-assisted reconstruction from GR8E69. Fragments of the original NullWeaponBehavior.cpp;
 // method names come from the symbol table, member names are inferred.
+#include "profile.h"
+#include <map>
+#include "GameObjects.h"
+#include "CRC.h"
 #include "AIBehavior.h"
 #include "ScriptTimers.h"
 #include "StringCRC.h"
