@@ -73,6 +73,8 @@ void FILESYS_priorityop(int op, int priority);
 void FILESYS_cancelop(int op);
 int FILESYS_waitop(int op);
 int FILESYS_completeop(int op);
+/* runs the function with other operations of a lower priority held back */
+int FILESYS_atomic(int (*function)(int, void*), int, int priority, void* data);
 int FILESYS_exists(const char* name, int priority, void* data);
 int FILESYS_open(const char* name, int mode, int priority, void* data);
 int FILESYS_close(int handle, int priority, void* data);
@@ -88,7 +90,7 @@ int FILESYS_readsync(int handle, int offset, void* buffer, int size, int priorit
 int FILESYS_writesync(int handle, int offset, void* buffer, int size, int priority);
 int FILESYS_sizesync(int handle, int priority);
 bool FILESYS_addbigsync(const char* name, int mode, int priority, int* handle);
-bool FILESYS_delbigsync(const char* name, int priority);
+bool FILESYS_delbigsync(int handle, int priority);
 
 /* whole files; the ...z forms unpack compressed ones */
 bool FILE_exists(const char* name);

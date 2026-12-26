@@ -1,4 +1,3 @@
-#include "EAFileSystemOptions.h"
 // EA's file system: operations and handles as fixed record pools, a priority
 // queue of operations run one at a time on the file device, and big-file
 // (archive) entries opened through linked header buffers. Operation handles
@@ -6,48 +5,21 @@
 // in the low byte. FILEOPERATION_def and HANDLE_def are named by the mangled
 // helper symbols; their members and the option, big-file and device views are
 // inferred from offsets and calls.
-struct OSMutex {
-    unsigned char unknown00[24];
-};
+#include "EACore.h"
+#include "EAFileDevice.h"
+#include <dolphin/os/OSMutex.h>
+#include <string.h>
 
 extern "C" {
-void OSInitMutex(OSMutex*);
-void OSLockMutex(OSMutex*);
-void OSUnlockMutex(OSMutex*);
-bool THREAD_iscurrent(int);
-void SYNCTASK_run(int);
-void THREAD_yield(int);
-char* strchr(const char*, int);
-char* strcpy(char*, const char*);
-int strcmp(const char*, const char*);
-char* strncpy(char*, const char*, unsigned long);
-int strncmp(const char*, const char*, unsigned long);
 int BIG_typeofheader(void*);
 int BIG_sizeofheader(void*);
-void MEM_copy(void*, const void*, int);
-int FILESYS_completeop(int);
 void* BIG_locateentryz(void*, const char*, int, int*, int*);
-void MEM_fill(void*, int, int);
 void REAL_abortmessage(const char*, ...);
-int FILESYS_overhead(int, int, int);
-int FILESYS_initadr(int, int, int, void*);
 }
 
-struct BIGFILEVIEW;
-
-struct HANDLE_def {
-    int unknown000;
-    unsigned char unknown004;
-    char name[255];
-    int unknown104;
-    BIGFILEVIEW* big;
-    int unknown10c;
-    unsigned char unknown110[52];
-};
 
 struct FILEOPERATION_def;
 
-void initfiledev();
 static void freehandle(HANDLE_def*);
 static void freeop(FILEOPERATION_def*);
 void iFILE_addbigreadcallback(int, int, void*);
@@ -55,14 +27,6 @@ static FILEOPERATION_def* reserveop();
 static HANDLE_def* reservehandle();
 static void iFILE_perror(FILEOPERATION_def*);
 static void iFILE_ExecCommand(FILEOPERATION_def*);
-void iFILE_CommandCompleteCallback(int);
-int openfile(const char*, unsigned int, HANDLE_def*);
-int closefile(HANDLE_def*);
-int getfilesize(HANDLE_def*);
-int readfile(HANDLE_def*, void*, int, int);
-int writefile(HANDLE_def*, void*, int, int);
-void deletefile(const char*);
-void killfiledev();
 
 /* inferred: an operation handle (serial in the high half, slot in the low
    byte) and the 48-byte operation record it names */
@@ -74,8 +38,6 @@ union FILEOPID {
         unsigned char slot;
     } parts;
 };
-
-typedef void (*FILEOPCALLBACK)(int, int, void*);
 
 struct FILEOPERATION_def {
     FILEOPID id;
@@ -123,7 +85,7 @@ struct FILEDEVICEVIEW {
     BIGFILEVIEW* links;
 };
 
-extern FILESYSOPTSVIEW gFileSysOpts;
+extern FILESYSOPTS gFileSysOpts;
 
 FILEDEVICEVIEW gFileDevice;
 static OSMutex FileMutex;
@@ -343,8 +305,8 @@ extern "C" int FILESYS_completeop(int op) {
 
             result = record->unknown1c;
             end = record->unknown1c + record->unknown18;
-            if (end > record->handle->unknown104)
-                record->handle->unknown104 = end;
+            if (end > record->handle->size)
+                record->handle->size = end;
             break;
         }
         case 11:
@@ -394,7 +356,8 @@ extern "C" int FILESYS_open(const char* name, int mode, int priority, void* call
     return op->id.value;
 }
 
-extern "C" int FILESYS_close(HANDLE_def* handle, int priority, void* callbackData) {
+extern "C" int FILESYS_close(int id, int priority, void* callbackData) {
+    HANDLE_def* handle = (HANDLE_def*)id;
     FILEOPERATION_def* op = reserveop();
     BIGFILEVIEW* link = gFileDevice.links;
 
@@ -424,8 +387,8 @@ extern "C" int FILESYS_read(int handle, int position, void* buffer, int count, i
         iFILE_perror(op);
     }
     op->handle = (HANDLE_def*)handle;
-    if (position + count > op->handle->unknown104)
-        count = op->handle->unknown104 - position;
+    if (position + count > op->handle->size)
+        count = op->handle->size - position;
     op->unknown1c = count;
     op->buffer = buffer;
     op->unknown18 = position;
@@ -542,7 +505,8 @@ void iFILE_delbigclosecallback(int op, int, void* data) {
     iFILE_ExecCommand((FILEOPERATION_def*)data);
 }
 
-extern "C" int FILESYS_delbig(HANDLE_def* handle, int priority, void* callbackData) {
+extern "C" int FILESYS_delbig(int id, int priority, void* callbackData) {
+    HANDLE_def* handle = (HANDLE_def*)id;
     BIGFILEVIEW* prev;
     BIGFILEVIEW* link = gFileDevice.links;
     FILEOPERATION_def* op;
@@ -555,10 +519,10 @@ extern "C" int FILESYS_delbig(HANDLE_def* handle, int priority, void* callbackDa
     op->id.parts.unknown2 = 10;
     op->callbackData = callbackData;
     op->priority = priority;
-    if (handle->unknown000 == 1)
+    if (handle->type == 1)
         op->error = 1;
     for (i = 0; i < gFileDevice.handles; i++, other++) {
-        if (other && other->unknown000 == 1 && other->big->handle == handle) {
+        if (other && other->type == 1 && other->entry.big->handle == handle) {
             op->status = -2;
             op->error = 1;
             break;
@@ -574,16 +538,16 @@ extern "C" int FILESYS_delbig(HANDLE_def* handle, int priority, void* callbackDa
         gFileDevice.links = gFileDevice.links->next;
     gFileSysOpts.mfree(link->buffer);
     gFileSysOpts.mfree(link);
-    FILESYS_callbackop(FILESYS_close(handle, priority, op), iFILE_delbigclosecallback);
+    FILESYS_callbackop(FILESYS_close(id, priority, op), iFILE_delbigclosecallback);
     return op->id.value;
 }
 
-extern "C" int FILESYS_atomic(int (*function)(int, int), int, int a, int b) {
+extern "C" int FILESYS_atomic(int (*function)(int, void*), int, int priority, void* data) {
     int result;
     int saved = gFileDevice.unknown08;
 
-    gFileDevice.unknown08 = a;
-    result = function(a, b);
+    gFileDevice.unknown08 = priority;
+    result = function(priority, data);
     gFileDevice.unknown08 = saved;
     iFILE_ExecCommand(0);
     return result;
@@ -659,7 +623,7 @@ static void iFILE_ExecCommand(FILEOPERATION_def* op) {
                     if (op->id.parts.unknown2 == 8)
                         closefile(op->handle);
                     else
-                        op->handle->unknown104 = getfilesize(op->handle);
+                        op->handle->size = getfilesize(op->handle);
                 }
             }
             if (!done && (flags & 6)) {
@@ -669,10 +633,10 @@ static void iFILE_ExecCommand(FILEOPERATION_def* op) {
                         big = big->next;
                     } else {
                         if (BIG_locateentryz(big->buffer, path, 0, &offset, &size)) {
-                            op->handle->big = big;
-                            op->handle->unknown104 = size;
-                            op->handle->unknown10c = offset;
-                            op->handle->unknown000 = 1;
+                            op->handle->entry.big = big;
+                            op->handle->size = size;
+                            op->handle->entry.offset = offset;
+                            op->handle->type = 1;
                             done = 1;
                         }
                         big = big->next;
@@ -689,7 +653,7 @@ static void iFILE_ExecCommand(FILEOPERATION_def* op) {
         case 3:
             op->error = 1;
             if (op->handle) {
-                if (op->handle->unknown000 != 1)
+                if (op->handle->type != 1)
                     op->error = closefile(op->handle);
                 else
                     op->error = 0;
@@ -700,8 +664,8 @@ static void iFILE_ExecCommand(FILEOPERATION_def* op) {
             break;
         case 4:
             if (op->unknown1c > 0) {
-                if (op->handle->unknown000 == 1)
-                    readfile(op->handle->big->handle, op->buffer, op->handle->unknown10c + op->unknown18, op->unknown1c);
+                if (op->handle->type == 1)
+                    readfile(op->handle->entry.big->handle, op->buffer, op->handle->entry.offset + op->unknown18, op->unknown1c);
                 else
                     readfile(op->handle, op->buffer, op->unknown18, op->unknown1c);
             } else {
@@ -713,7 +677,7 @@ static void iFILE_ExecCommand(FILEOPERATION_def* op) {
             iFILE_CommandCompleteCallback(1);
             break;
         case 6:
-            op->unknown18 = op->handle->unknown104;
+            op->unknown18 = op->handle->size;
             iFILE_CommandCompleteCallback(1);
             break;
         case 7:
@@ -784,8 +748,8 @@ static HANDLE_def* reservehandle() {
 
     OSLockMutex(&FileMutex);
     for (i = 0; i < gFileDevice.handles; i++) {
-        if (gFileDevice.handleList[i].unknown004 == 0) {
-            gFileDevice.handleList[i].unknown004 = 1;
+        if (gFileDevice.handleList[i].used == 0) {
+            gFileDevice.handleList[i].used = 1;
             break;
         }
     }

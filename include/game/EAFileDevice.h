@@ -8,16 +8,17 @@
 struct BIGFILEVIEW;
 
 struct HANDLE_def {
-    int type;                        /* 2 a file on the disc, 3 one on the debugging host */
-    unsigned char unknown04;
+    int type;                        /* 1 an entry of a big file, 2 a file on the disc, 3 one on the
+                                        debugging host */
+    unsigned char used;
     char name[255];
-    int unknown104;
+    int size;
     union {
         int file;                    /* the host's descriptor */
         DVDFileInfo dvd;
         struct {
             BIGFILEVIEW* big;
-            int unknown10c;
+            int offset;              /* in the big file */
         } entry;
     };
 };

@@ -15,33 +15,9 @@
 // options view and the queue members are inferred; the operation handle is
 // volatile (completion callbacks clear it, and the target reloads it). The
 // mutex and the request table pointer are defined here.
-extern "C" {
-int FILESYS_waitop(int);
-int FILESYS_cancelop(int);
-void MUTEX_lock(void*);
-void MUTEX_unlock(void*);
-void MUTEX_destroy(void*);
-void MUTEX_create(void*);
-bool THREAD_iscurrent(int);
-void SYNCTASK_run(int);
-void THREAD_yield(int);
-int FILESYS_open(const char*, int, int, void*);
-int FILESYS_read(int, int, void*, int, int, void*);
-void FILESYS_callbackop(int, void (*)(int, int, void*));
-int ASYNCFILE_cancel(int);
-int FILESYS_completeop(int);
-int FILESYS_close(int, int, void*);
-int FILESYS_size(int, int, void*);
-}
+#include "EACore.h"
 
-
-struct FILESYSOPTSVIEW {
-    int unknown00;
-    void* (*malloc)(const char*, int, int);
-    int (*mfree)(void*);
-};
-
-extern FILESYSOPTSVIEW gFileSysOpts;
+extern FILESYSOPTS gFileSysOpts;
 
 struct REQUESTSTRUCTtag {
     int id;
@@ -70,29 +46,29 @@ extern int numrequests;
 extern REQUESTQUEUE freequeue;
 extern int requestidcounter;
 static REQUESTSTRUCTtag* request = 0;
-static unsigned char mutex[28];
+static MUTEX mutex;
 
 static void queueadd(REQUESTQUEUE* queue, REQUESTSTRUCTtag* r) {
-    MUTEX_lock(mutex);
+    MUTEX_lock(&mutex);
     if (queue->head == 0)
         queue->head = r;
     else
         queue->tail->next = r;
     queue->tail = r;
     r->next = 0;
-    MUTEX_unlock(mutex);
+    MUTEX_unlock(&mutex);
 }
 
 static REQUESTSTRUCTtag* queuefetch(REQUESTQUEUE* queue) {
     REQUESTSTRUCTtag* r;
-    MUTEX_lock(mutex);
+    MUTEX_lock(&mutex);
     if (queue->head == 0) {
         r = 0;
     } else {
         r = queue->head;
         queue->head = r->next;
     }
-    MUTEX_unlock(mutex);
+    MUTEX_unlock(&mutex);
     return r;
 }
 
@@ -128,12 +104,12 @@ static void finishrequest(REQUESTSTRUCTtag* r) {
     void (*callback)(int);
     int cancelled;
     int released;
-    MUTEX_lock(mutex);
+    MUTEX_lock(&mutex);
     callback = (void (*)(int))r->unknown18;
     cancelled = r->cancelled;
     released = r->released;
     r->op = 0;
-    MUTEX_unlock(mutex);
+    MUTEX_unlock(&mutex);
     if (cancelled) {
         if (!released)
             releaserequest(r);
@@ -219,7 +195,7 @@ extern "C" void ASYNCFILE_init(int count, int flags) {
         request = (REQUESTSTRUCTtag*)gFileSysOpts.malloc("ASYNCFILE", count * sizeof(REQUESTSTRUCTtag), flags);
         freequeue.head = request;
         freequeue.tail = request + (count - 1);
-        MUTEX_create(mutex);
+        MUTEX_create(&mutex);
         for (i = 0; i < count; i++) {
             REQUESTSTRUCTtag* r = &request[i];
             r->id = i;
@@ -249,7 +225,7 @@ extern "C" void ASYNCFILE_restore() {
             }
         } while (busy);
         gFileSysOpts.mfree(request);
-        MUTEX_destroy(mutex);
+        MUTEX_destroy(&mutex);
         request = 0;
     }
 }
@@ -277,27 +253,27 @@ extern "C" int ASYNCFILE_load(const char* name, int size) {
 extern "C" int ASYNCFILE_getstatus(int id) {
     REQUESTSTRUCTtag* r;
     int status;
-    MUTEX_lock(mutex);
+    MUTEX_lock(&mutex);
     r = locaterequest(id);
     if (r == 0)
         status = -1;
     else
         status = r->op == 0;
-    MUTEX_unlock(mutex);
+    MUTEX_unlock(&mutex);
     return status;
 }
 
 extern "C" int ASYNCFILE_release(int id, char** buffer, int* done) {
     REQUESTSTRUCTtag* r;
     int cancelled = 0;
-    MUTEX_lock(mutex);
+    MUTEX_lock(&mutex);
     r = locaterequest(id);
     if (r) {
         cancelled = r->cancelled;
         if (!cancelled)
             r->released = 1;
     }
-    MUTEX_unlock(mutex);
+    MUTEX_unlock(&mutex);
     if (r == 0 || cancelled)
         return -1;
     while (r->op != 0)
@@ -323,7 +299,7 @@ extern "C" int ASYNCFILE_cancel(int id) {
     int op = 0;
     int cancelled = 0;
     int released = 0;
-    MUTEX_lock(mutex);
+    MUTEX_lock(&mutex);
     r = locaterequest(id);
     if (r) {
         op = r->op;
@@ -332,7 +308,7 @@ extern "C" int ASYNCFILE_cancel(int id) {
         if (op != 0 || released == 0)
             r->cancelled = 1;
     }
-    MUTEX_unlock(mutex);
+    MUTEX_unlock(&mutex);
     if (r == 0 || cancelled != 0 || r->cancelled == 0)
         return -1;
     if (op != 0)
