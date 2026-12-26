@@ -212,9 +212,9 @@ class ActorLifetimes(unittest.TestCase):
         self.assertEqual([c[1] for c in calls[-3:]], [OBJ + 5968, OBJ + 5904, OBJ])
 
     def test_bullets(self):
-        for expected, (unit, name) in enumerate((('Bullet', '7CBullet'), ('Projectile', '17CProjectileBullet'),
-                                                ('Thrown', '13CThrownBullet'))):
-            result, kind, state, calls = self.check('bullets_' + unit + 'Lifetime', bullets, name)
+        for expected, (unit, name) in enumerate((('bullet', '7CBullet'), ('projectilebullet', '17CProjectileBullet'),
+                                                ('thrownbullet', '13CThrownBullet'))):
+            result, kind, state, calls = self.check(unit, bullets, name)
             self.assertEqual((result, kind), (OBJ, expected))
             if kind:
                 self.assertEqual(int.from_bytes(state[204:208], 'big'), addr('_vt.t7WeakPtr2Z10ISceneNodei12'))
@@ -259,19 +259,19 @@ class ActorLifetimes(unittest.TestCase):
                 r.call('_._' + name, OBJ, 0)
             return result, state, r.trace
 
-        for unit, name, destroy in [('Attachable', '17CAttachableObject', False), ('Hierarchy', '11CHierObject', True),
-                                    ('HierAnim', '15CHierAnimObject', True), ('Tank', '11CTankObject', False)]:
-            result, state, calls = self.check('scene_' + unit + 'Lifetime', run, name, destroy)
+        for unit, name, destroy in [('scene_attachobject', '17CAttachableObject', False), ('scene_HierarchyLifetime', '11CHierObject', True),
+                                    ('scene_hierAnimobject', '15CHierAnimObject', True), ('scene_Tank_object', '11CTankObject', False)]:
+            result, state, calls = self.check(unit, run, name, destroy)
             self.assertEqual(result, OBJ)
-            if unit == 'Attachable':
+            if unit == 'scene_attachobject':
                 self.assertEqual(state[768:848], bytes(80))
-            if unit == 'Hierarchy':
+            if unit == 'scene_HierarchyLifetime':
                 self.assertIn(('__10CCSGVolume', OBJ + 2452), calls)
                 self.assertEqual(state[2704:2720], bytes(16))
                 self.assertIn(('_._10CCSGVolume', OBJ + 2452), calls)
-            if unit == 'HierAnim':
+            if unit == 'scene_hierAnimobject':
                 self.assertIn(('__Q215CHierAnimObject9StateDone', OBJ + 2960), calls)
-            if unit == 'Tank':
+            if unit == 'scene_Tank_object':
                 self.assertEqual(calls[-1], ('CommonInit__11CTankObject', OBJ))
 
     def test_thrown_object(self):
