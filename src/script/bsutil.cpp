@@ -10,12 +10,8 @@
 #include "Toilet.h"
 #include <stdio.h>
 #include <string.h>
+#include "EACore.h"
 
-extern "C" int MEM_largestunused(int);
-extern "C" int MEM_totalunused(int);
-void DebugMsg(const char *, ...);
-void FreePropertyMemory();
-void TLT_InitResourceType(void (*)(LevelFileContentsStruct_ *), TLTResourceID);
 void UpdateProximityTriggerStatus();
 void BSUtilPreLoadScriptCallback(LevelFileContentsStruct_ *);
 

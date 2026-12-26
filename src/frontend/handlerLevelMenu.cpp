@@ -5,10 +5,10 @@
 #include "FESimpleImage.h"
 #include "PackageHandlers.h"
 #include "Shell.h"
-#include "GameSettingsViews.h"
+#include "GameSettings.h"
 #include "SwapDiscs.h"
+#include <string.h>
 
-extern "C" int strcasecmp(const char *, const char *);
 int LevelExistsOnCurrentDisc(int, int);
 
 HandlerLevelMenu::HandlerLevelMenu() { selection = -1; }

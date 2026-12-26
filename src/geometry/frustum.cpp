@@ -9,6 +9,7 @@
 #include "DrawContext.h"
 #include "Frustum.h"
 #include <math.h>
+#include "DebugMsg.h"
 
 static inline CVector3 StartCopy(const CLine3 &line) { return CVector3(line.start); }
 
@@ -175,7 +176,6 @@ IVolume *CVolFrustum::Create() const {
     return new CVolFrustum;
 }
 
-void DebugMsg(const char *, ...);
 
 void CVolFrustum::TransformedCopy(const IVolume &other, const CMatrix &matrix) {
     CVolFrustum source = (const CVolFrustum &)other;

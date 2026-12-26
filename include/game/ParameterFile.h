@@ -3,10 +3,9 @@
 #ifndef GAME_PARAMETER_FILE_H
 #define GAME_PARAMETER_FILE_H
 #include "GameSettings.h"
+#include "DebugMsg.h"
 #include "ParticleDef.h"
+#include "Toilet.h"
 
-extern int g_bInMultiplayerMode;
 extern "C" void *DWI_alloc(const char *, int, int);
-void DebugMsg(const char *, ...);
-void TLT_CloseFile(void *);
 #endif

@@ -1,5 +1,5 @@
+#include <math.h>
 // Angles in 1/16777216 of a turn. See docs/Geometry.md.
-extern "C" float sinf(float), cosf(float);
 
 // The two numbered functions stand in for ones that the linker dropped: the constants of an angle's conversion stand twice
 // before MathSinCos's own. That they took the sine and the cosine is a guess.

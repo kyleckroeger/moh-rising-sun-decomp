@@ -6,11 +6,10 @@
 #include "FEImage.h"
 #include "PackageHandlers.h"
 #include "GameSettings.h"
-#include "GameSettingsViews.h"
 #include "PauseMenu.h"
 #include "Objectives.h"
+#include "DebugMsg.h"
 
-void DebugMsg(const char *, ...);
 int HandlerPausePreferences::HandleEvent(unsigned int event, FEObject *, unsigned long) {
     if (event == FEHashUpper("Quit Game")) {
         g_PauseScreen.QuitToShell(false);

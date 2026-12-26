@@ -3,6 +3,12 @@
 #define GAME_GAME_SETTINGS_H
 #include "BitBuffer.h"
 
+// How many people play and how. Defined in Moh3.cpp.
+extern int g_bInMultiplayerMode;
+extern int g_bCoopMultiplayer;
+extern int g_bTeamDM;
+extern int g_NumPlayers;
+
 // Class and struct tags SPlayerStats, SSaveData, SCRC_Ammo, SPlayerProfile, SCoreGameSettings
 // and CMovieSettings come from method symbols. Member names are descriptive unless a method
 // symbol names them (shotsFired, hits, hitsTaken, enemiesKilled, shotLocation).
@@ -309,7 +315,11 @@ class CMovieSettings {
 // Member view of the game-settings singleton.
 class CWeapon;
 class IMovingSceneNode;
-struct KEYMAP;
+// A controller button and the game event it sends.
+struct KEYMAP {
+    unsigned short key;
+    unsigned short event;
+};
 enum ELanguages { LanguageUnknown0 = 0 };
 #include "SoundMode.h"
 class CGameSettings {

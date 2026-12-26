@@ -2,6 +2,7 @@
 #ifndef MOH_DESTRUCTOR_QUEUE_H
 #define MOH_DESTRUCTOR_QUEUE_H
 #include "ObserverTypes.h"
+#include "DebugMsg.h"
 #include "../stlport-runtime/profile.h"
 #include <map>
 #include <new>
@@ -20,7 +21,6 @@ class CDestructorQueue {
     static void Add(IDestructible &, int);
     static void Execute();
 };
-void DebugMsg(const char *, ...);
 
 typedef char DestructorQueueStorageCheck[sizeof(CDestructorQueue) == 16 ? 1 : -1];
 #endif

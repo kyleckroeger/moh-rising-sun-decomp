@@ -18,9 +18,9 @@
 #include <dolphin/gx/GXTransform.h>
 #include <dolphin/os/OSCache.h>
 #include <dolphin/vi/vifuncs.h>
+#include "EACore.h"
 
 extern "C" void OSPanic(const char *, int, const char *, ...);
-extern "C" void MEM_fill(void *, int, int);
 extern "C" int OSDisableInterrupts();
 extern "C" int OSRestoreInterrupts(int);
 extern "C" SHAPE *SHAPE_create(int, int, int, int, int, int, int, int);

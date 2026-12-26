@@ -9,7 +9,6 @@
 #include <dolphin/os/OSThread.h>
 
 extern "C" {
-void REAL_abortmessage(const char*, ...);
 void PCinit();
 int PCopen(const char*, int, int);
 int PCcreat(const char*, int);

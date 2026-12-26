@@ -11,11 +11,8 @@ class CViewport;
 struct GameLoopView;
 class CPlayerObject;
 class CWorldObject;
-extern CAnimObjectFactory g_AnimObjFactory;
 extern CBulletFactory g_BulletFactory;
 extern CWeaponFactory g_WeaponFactory;
-extern CScene g_scene;
-extern CCamera g_camera;
 extern CViewport g_viewport;
 extern CViewport g_mpViewports[7];
 extern GameLoopView g_GameLoop;
@@ -59,7 +56,6 @@ extern int g_bAudioIsDone;
 #include "Game.h"
 #include "GameLoop.h"
 #include "GameSettings.h"
-#include "GameSettingsViews.h"
 #include "HeadsUpDisplay.h"
 #include "LevelAllocationScope.h"
 #include "LevelFactories.h"
@@ -87,51 +83,34 @@ extern int g_bAudioIsDone;
 #include "WorldObject.h"
 #include "Projector.h"
 #include "SoundControls.h"
+#include "AnimObjectFactory.h"
+#include "EACore.h"
+#include "LoadingScreenDrawing.h"
+#include "Scene.h"
+#include "ScriptSystem.h"
 
-extern "C" void THREAD_yieldticks(int);
-void TLT_Async_Start();
-int TLT_Async_Load();
-float TLT_Async_PercentComplete();
-const char *TLT_Async_CurrentFilename();
-extern "C" void SYNCTASK_run(int);
 void SetupSpecificHeap(void *, int);
 void ReleaseSpecificHeap();
-void TLT_ForceLoadFileNormalLocked(bool);
 void StartupSubtitles();
-int BSSendMessage(unsigned short, BSObject *, TriggerObject *, BSObject *, void *);
-void BSUtilInitScriptingSystem(bool);
 void RestartPlayer(CPlayerObject *, bool, unsigned char);
 void FindPlayerStartTriggerAndCreatePlayer(int, unsigned int);
-void TLT_UnLoadLevelRelocationFile();
 void BotRestart();
-void BSUtilShutdownScriptingSystem();
 void ShutdownSubtitles();
-void TLT_Shutdown();
-void TLT_LoadFileNormal_UnLock();
 extern "C" int ScreenshotIsActive();
-void BSUtilUpdate(float);
 void SlowMOH_Update(float &);
 void UpdateSubtitles(float);
 void RestartSubtitles();
-extern "C" float sqrtf(float);
 void SetLandmarkStampString(const char *);
 void SetTimeStampString(const char *);
 void UpdateXFilesText(float);
 extern KEYMAP g_config_keymap[4][64];
 extern const float DEFAULT_FOV;
-extern int g_NumPlayers;
-extern int g_bInMultiplayerMode;
-extern CBotMan g_BotMan;
 extern float g_mpTimeLimit;
 extern int g_OneShotLoadState;
-extern int g_bCoopMultiplayer;
-extern PopUpMessageHandler *g_pPopUpMessageHandler;
 
 // This file's own functions.
 void LoadLevelSettings();
-void WaitScreen();
 void PlayDemoMovie_Reset();
-bool TLT_FileExists(const char *);
 void PlayDemoMovie_Update(float, CStaticScreen *);
 void UpdateCameras(float);
 void Gameloop_Draw(float);

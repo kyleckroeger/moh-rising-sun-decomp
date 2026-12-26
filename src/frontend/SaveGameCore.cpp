@@ -21,6 +21,8 @@
 #include "DrawContext.h"
 #include "SoundManager.h"
 #include "SpriteDraw.h"
+#include "SoundControls.h"
+#include "Toilet.h"
 
 static unsigned int g_uInstanceCount = 0;
 static char *g_pAssets = 0;
@@ -31,12 +33,10 @@ void CSaveGamePopup::EnableBackground() { g_bBackgroundEnabled = 1; }
 void CSaveGamePopup::DisableBackground() { g_bBackgroundEnabled = 0; }
 int CSaveGamePopup::IsBackgroundEnabled() { return g_bBackgroundEnabled; }
 
-char *TLT_LoadFileNormal(const char *, int *, int);
-void TLT_ForceLoadFileNormalLocked(bool);
 CSaveGamePopup::CSaveGamePopup(const char *name) {
     static const char *filename = "data\\SaveGame\\SaveGame.viv";
     displayed = 1;
-    if (g_uInstanceCount == 0) g_pAssets = TLT_LoadFileNormal(filename, 0, 0);
+    if (g_uInstanceCount == 0) g_pAssets = (char *)TLT_LoadFileNormal(filename, 0, 0);
     engine = new ("source/SaveGame/SaveGameCore.cpp:103") FEngine;
     interface = new ("source/SaveGame/SaveGameCore.cpp:106") CFengInterface(engine);
     engine->game = interface;
@@ -112,7 +112,6 @@ void CSaveGamePopup::ProcessSoundEvent(unsigned int event, unsigned int, FEObjec
 void CSaveGamePopup::Push() { g_listPopups.push_front(this); unknown_14 = 0; OnPush(); }
 void CSaveGamePopup::Pop() { g_listPopups.pop_front(); }
 
-extern int g_bDisableSound;
 extern float g_frameDel;
 void Gameloop_Draw(float); void SoundSync(); void WaitScreen();
 namespace GBALink { void Update(); }

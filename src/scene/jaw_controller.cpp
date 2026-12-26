@@ -2,9 +2,9 @@
 // methods and EJawType are named by the symbols; member names are descriptive. Medal of Honor: Frontline's jaw controller
 // (CC0) is a semantic reference and corroborates the phase order and the 59.94 Hz conversion in Update.
 #include "JawController.h"
+#include <math.h>
+#include "MathFun.h"
 
-extern "C" float sinf(float);
-unsigned int MathFunRandomUI32Raw();
 
 CJawController::CJawController()
     : closeStart(0.0f), closeEnd(0.0f), riseTime(0.0f), holdTime(0.0f), fallTime(0.0f), cyclesLeft(0),

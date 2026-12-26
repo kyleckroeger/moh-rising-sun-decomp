@@ -16,26 +16,21 @@
 #include "GameSettings.h"
 #include "EAGLDraw.h"
 #include "GCHWFrame.h"
+#include "EACore.h"
+#include "MemClass.h"
+#include "Toilet.h"
 
 extern "C" {
 void *DWI_alloc(const char *, int, int);
 void *DWI_allocalign(const char *, unsigned int, int, int);
 int DWI_free(void *);
 int DWI_setclassid(int);
-int MEMCLASS_getfree();
 int MEMCLASS_create(int index, const char *name, void *address, int size, int arg4, int alignment, int arg6, bool sentinel, bool named, bool locked);
-int MEMCLASS_remove(int index);
 FONT *FONT_create(void *);
 void FONT_destroy(void *);
 void LOCALE_create(void *, int);
 void LOCALE_setstate(void *, int, int);
-void STREAM_setgreedylevel(int, int);
-void SYNCTASK_run(int);
-void THREAD_yieldticks(int);
 }
-int TLT_FileExists(const char *);
-void *TLT_LoadFileNormal(const char *, int *, int);
-void TLT_ForceLoadFileNormalLocked(bool);
 void ClearTimer();
 
 namespace RCMP {

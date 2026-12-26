@@ -6,7 +6,7 @@
 #include "GameObjects.h"
 #include "CRC.h"
 #include "PackageHandlers.h"
-#include "GameSettingsViews.h"
+#include "GameSettings.h"
 
 
 int HandlerOnlineNetConfWarning::HandleEvent(unsigned int event, FEObject *, unsigned long) {

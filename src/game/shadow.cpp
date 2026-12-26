@@ -18,8 +18,6 @@
 #include "ParticleDef.h"
 #include "SceneObjects.h"
 
-unsigned int AssetCRC(char *);
-
 static float g_FadeDistance = 30.0f;
 static float g_ShadowAlpha = 0.5f;
 static float g_ProjectionDistance = 3.0f;

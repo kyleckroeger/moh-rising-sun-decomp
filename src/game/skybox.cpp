@@ -8,8 +8,8 @@
 #include "MorphNames.h"
 #include "SkyBox.h"
 #include "Toilet.h"
+#include "DebugMsg.h"
 
-void DebugMsg(const char *, ...);
 
 CSkyBox *CSkyBox::mspSingleton = 0;
 int CSkyBox::mspInitialized = 0;

@@ -28,16 +28,13 @@
 #include "StaticMesh.h"
 #include "StringCRC.h"
 #include "Viewport.h"
+#include "Proximity.h"
+#include "ScriptSystem.h"
 
 class BSGO_Basic;
 class TriggerObject;
 extern "C" int rand();
-extern "C" float sqrtf(float);
-void DebugMsg(const char *, ...);
-void ForceUpdateProximityTriggerStatus(BSGO_Basic *, bool);
-int BSSendMessage(unsigned short, BSObject *, TriggerObject *, BSObject *, void *);
 extern bool g_bIsRubberGrenadeCheatEnabled;
-extern int g_bInMultiplayerMode;
 extern CStaticObject *g_pStaticObjectGrenade, *g_pStaticObjectBazooka, *g_pStaticObjectStickGrenade;
 extern CStaticObject *g_pStaticObjectKnife, *g_pStaticObjectWrench;
 

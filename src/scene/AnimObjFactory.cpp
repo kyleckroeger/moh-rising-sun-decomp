@@ -26,14 +26,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "MathFun.h"
 
 inline void *operator new[](unsigned int size, const char *label) { return DWI_alloc(label, size, 1024); }
-extern int g_bInMultiplayerMode;
 extern int g_NumBotsCreated;
 void *GetBotMem();
-void *TLT_LoadFromRepository(const char *, int *, bool *);
 CVolSphere *AllocateSphereVolume();
-long long MathFunRandomI64(long long, long long);
 
 static int g_staticObjCount = 0;
 

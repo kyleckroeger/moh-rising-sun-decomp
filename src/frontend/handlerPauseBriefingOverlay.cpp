@@ -6,9 +6,8 @@
 #include "PackageHandlers.h"
 #include "GameSettings.h"
 #include <stdio.h>
+#include <string.h>
 
-extern int g_bCoopMultiplayer;
-extern "C" int strcasecmp(const char *, const char *);
 // Inferred inline helpers.
 static inline FEWideString *Localize(ShellManager &shell, const char *name, unsigned long language) {
     return shell.localizer->GetString(name, language);

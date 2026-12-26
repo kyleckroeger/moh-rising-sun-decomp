@@ -13,8 +13,6 @@
 extern "C" {
 int BIG_typeofheader(void*);
 int BIG_sizeofheader(void*);
-void* BIG_locateentryz(void*, const char*, int, int*, int*);
-void REAL_abortmessage(const char*, ...);
 }
 
 

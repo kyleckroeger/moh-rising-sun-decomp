@@ -16,14 +16,8 @@
 #include "SpriteDraw.h"
 #include "Volume.h"
 #include "Camera.h"
-
-void *TLT_LoadFileNormal(const char *, int *, int);
-void DebugMsg(const char *, ...);
-extern "C" float sqrtf(float);
-float MathFunRandomReal(float, float);
-extern int g_bInMultiplayerMode;
-extern int g_bCoopMultiplayer;
-extern int g_NumPlayers;
+#include "MathFun.h"
+#include "GameSettings.h"
 
 // The gaps the original leaves before the first two show their alignment; 16 is inferred.
 static EAGL::Colour g_TracerColor __attribute__((aligned(16))) = EAGL::Colour(255, 255, 255, 255);
@@ -48,7 +42,7 @@ void CProjectileBullet::InitClass(CScreen *screen) {
     int size = 0;
     ShapeFile *file = (ShapeFile *)TLT_LoadFileNormal("data\\tracer.gsh", &size, 0);
     if (file) {
-        static EAGL::TAR tar((SHAPE *)((char *)file + (int)file->first));
+        static EAGL::TAR tar(file->Shape(0));
         tar.SetClampMode(EAGL::CM_CLAMP);
         g_pTracerRenderer->SetTexture(&tar);
     }

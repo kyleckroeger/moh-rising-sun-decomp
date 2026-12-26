@@ -37,9 +37,6 @@
 
 extern int g_NumPlayers, g_NumBotsCreated;
 extern int g_bInMultiplayerMode, g_bCoopMultiplayer, g_bTeamDM, g_bMPEndLevel;
-void MathFunRotateAboutY(float *, float *, float);
-float MathFunAtan2F(float, float);
-unsigned int GetStringCRC(const char *);
 void InitTimeStampStuff();
 void ResetTimeStampStuff();
 void DisplayLandmarkStamp(float);

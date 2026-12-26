@@ -5,12 +5,11 @@
 #include <string.h>
 #include <stdio.h>
 
-extern "C" void *MEM_allocalign(const char *, int, int, int, int);
-extern "C" int MEM_free(void *);
-extern "C" int MEM_size(void *);
 extern "C" void mallocinit();
 
 #include "MemPool.h"
+#include "EACore.h"
+extern "C" void DWI_charfill(void *, int, int);
 extern int g_numSmallPools;
 extern int g_maxSmallSize;
 
@@ -57,7 +56,6 @@ extern "C" void DWI_setallocid(const char *label) { g_memLabel = label; }
 
 extern "C" const char *DWI_getallocid() { return g_memLabel; }
 
-extern "C" void DWI_charfill(void *, int, int);
 
 extern "C" void *DWI_alloc(const char *label, int size, int flags) {
     if (!g_bMemInitialized) {

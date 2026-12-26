@@ -27,7 +27,6 @@ int lua_dobuffer(lua_State *, const char *, unsigned int, const char *);
 void lua_setgcthreshold(lua_State *, int);
 void lua_error(lua_State *, const char *);
 }
-void DebugMsg(const char *, ...);
 lua_State *LUAGetState();
 CAnimObject *LUAGetCurrentObject();
 static int LUAGetWeaponType(lua_State *);

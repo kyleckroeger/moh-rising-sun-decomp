@@ -7,10 +7,9 @@
 #include "FEImage.h"
 #include "PackageHandlers.h"
 #include "SaveGamePopups.h"
-#include "GameSettingsViews.h"
+#include "GameSettings.h"
 #include <string.h>
 #include <stdio.h>
-#include "GameSettings.h"
 #include "PauseMenu.h"
 
 static inline int *GetFlags(ShellManager *manager) {

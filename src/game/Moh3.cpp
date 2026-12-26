@@ -10,14 +10,7 @@ class CStaticScreen;
 class CShippingCheats;
 class CScreenEAGL;
 struct GameFlowView;
-extern ShellManager g_Shell;
-extern CPauseMenu g_PauseScreen;
-extern CGameSettings g_GameSettings;
-extern CardHandle g_hMemoryCard;
-extern CStaticScreen g_StaticScreen;
-extern CShippingCheats g_cheats;
 extern CScreenEAGL g_screen;
-extern GameFlowView g_GameFlow;
 
 #include "profile.h"
 #include <map>
@@ -50,7 +43,6 @@ extern GameFlowView g_GameFlow;
 #include "GCPADStatus.h"
 #include "Game.h"
 #include "GameSettings.h"
-#include "GameSettingsViews.h"
 #include "LevelAllocationScope.h"
 #include "Light.h"
 #include "LoopScreen.h"
@@ -76,6 +68,9 @@ extern GameFlowView g_GameFlow;
 #include "StaticScreen.h"
 #include "SwapDiscs.h"
 #include "SoundControls.h"
+#include "LoadingScreenDrawing.h"
+#include "MathFun.h"
+#include "MemoryCardDevice.h"
 
 extern "C" {
 int DVDSetAutoFatalMessaging(int);
@@ -102,7 +97,6 @@ void SYNCTASK_run(int);
 void PAD_init();
 void PAD_update();
 void PAD_restore();
-int DWI_free(void *);
 void FILESYS_setmemcallbacks(void *(*)(const char *, int, int), int (*)(void *));
 int FILESYS_init(int, int, int);
 void FILESYS_restore();
@@ -123,15 +117,11 @@ void GetLoadImageFileName(char *, int, int, int, int);
 void BuildLoadingScreenFileName(char *, int, bool, bool, bool, int, int, int);
 void InitRomFont();
 void DrawMessage(int, int, const char *);
-void WaitScreen();
 void LUAInit();
 void LUAShutdown();
 void InitAILuaInterface();
 void NightRunnerInit();
 void NightRunnerLoop();
-void TLT_Async_StartSystem();
-int TLT_Async_LoadSystem();
-void TLT_Init(int, int);
 void Gameloop_LoadLevel(CStaticScreen *);
 void Gameloop_Update(CStaticScreen *);
 void Gameloop_Restart();
@@ -142,9 +132,6 @@ void ClearTimer();
 void SlowMOH_Stop();
 unsigned char *CollisionTableEntry(EClsnId, EClsnId);
 void MathLLAngleInit();
-void MathFunSRandom(unsigned int);
-extern CCamera g_camera;
-extern CScene g_scene;
 extern KEYMAP g_keymap[];
 extern MATRIX4 identitymatrix4;
 extern int g_beginEndNestLevel;

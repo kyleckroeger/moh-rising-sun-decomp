@@ -28,7 +28,6 @@ HandlerSaveProfile::~HandlerSaveProfile() {
     g_hMemoryCard->TellTheGamecubeToShutUp(false);
 }
 
-extern int g_bCoopMultiplayer;
 
 void HandlerSaveProfile::SetDeviceText(unsigned int index) {
     int up = 0, down = 0;

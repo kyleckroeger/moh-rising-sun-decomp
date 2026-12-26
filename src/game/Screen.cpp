@@ -19,7 +19,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-extern "C" void *DWI_alloc(const char *, int, int);
 extern "C" int DWI_free(void *);
 extern const char *g_memLabel;
 // Inline in the original, where some header held it, but a function with "..." is never expanded. The linker kept this

@@ -2,10 +2,8 @@
 // Frontline decompilation (CC0); see docs/research/frontline-mid.md.
 #include "CQuaternion.h"
 #include "CollisionVector.h"
+#include <math.h>
 
-extern "C" float sqrtf(float);
-extern "C" float sinf(float);
-extern "C" float cosf(float);
 extern "C" float acosf(float);
 
 void CQuaternion::Set(float ax,float ay,float az,float aw) {

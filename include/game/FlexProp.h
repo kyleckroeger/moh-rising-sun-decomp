@@ -1,6 +1,7 @@
 #ifndef GAME_FLEXPROP_H
 #define GAME_FLEXPROP_H
 #include "CMatrix.h"
+#include "DebugMsg.h"
 #include "StringCRC.h"
 
 // Scoped storage views reconstructed from GR8E69. Member names are descriptive;
@@ -61,5 +62,4 @@ class FlexProp {
     const char *GetClassName() const;
     bool IsA(const char *) const;
 };
-void DebugMsg(const char *, ...);
 #endif

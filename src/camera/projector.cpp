@@ -19,7 +19,6 @@
 #include "TARExtension.h"
 #include "Toilet.h"
 
-void *TLT_LoadFromRepository(const char *, int *, bool *);
 
 typedef _STL::map<unsigned int, CProjectorSystemDef> ProjectorDefMap;
 

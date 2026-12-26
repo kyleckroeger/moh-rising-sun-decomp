@@ -12,7 +12,6 @@
 #include <stdio.h>
 #include <string.h>
 #include "PackageHandlers.h"
-#include "GameSettingsViews.h"
 #include "PauseMenu.h"
 
 static const unsigned long SLOT0 = FEHashUpper("Slot0");
@@ -129,7 +128,6 @@ void HandlerSaveSlotBase::Swap(const char *name, FEPackage *package) { g_Shell.S
 HandlerSaveSlotBase::HandlerSaveSlotBase() {}
 HandlerSaveSlotBase::~HandlerSaveSlotBase() {}
 
-extern int g_bCoopMultiplayer;
 
 int HandlerSaveSlotBase::HandleEvent(unsigned int event, FEObject *, unsigned long) {
     static unsigned long ACCEPT = FEHashUpper("Accept");

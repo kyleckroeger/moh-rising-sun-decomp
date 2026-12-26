@@ -2,9 +2,9 @@
 // See docs/Matrix.md.
 #include "CMatrix.h"
 #include <string.h>
+#include <math.h>
 
 void MathSinCos(int, float *, float *);
-extern "C" float sqrtf(float);
 extern "C" float asinf(float), atan2f(float, float);
 
 int CMatrix::s_ClassInit = 0;

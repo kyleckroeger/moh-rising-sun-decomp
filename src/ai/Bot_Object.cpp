@@ -28,25 +28,18 @@
 #include "Toilet.h"
 #include "WeaponFactory.h"
 #include "Volume.h"
+#include <math.h>
 
-extern "C" float sqrtf(float);
 extern "C" float atan2f(float, float);
-extern "C" float cosf(float);
-extern "C" int strcasecmp(const char *, const char *);
 extern "C" int printf(const char *, ...);
-void DebugMsg(const char *, ...);
 void MakeNoise(ISceneNode *, int, float, int);
-int MathFunRandomSign();
 int IsPointVisible(const CVector3 &, const CVector3 &);
 bool ClipLineToBorderEdge(CAreaPathNode *, CVector3 &, CVector3 &, CAreaPathNode **);
 bool DirectPath(CAreaPathNode *, CLine2 &);
 DumpObject *HitDumpObject(CStaticObject *, PickupInfo *);
 
-extern int g_bTeamDM;
-extern int g_NumPlayers;
 extern int g_logicalFrameNum;
 extern int g_levelWeaponSetID;
-extern CLine2 g_BorderLine;
 extern float PHYS_RUNSPEED, PHYS_JUMPSPEED, MP_SPEED_SCALE;
 
 int g_bUseWeaponSet = 1;

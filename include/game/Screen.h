@@ -63,4 +63,6 @@ public:
     static float m_2dYDisp;
     static volatile int m_sFrameNum;
 };
+// In Screen.cpp.
+void WaitScreen();
 #endif

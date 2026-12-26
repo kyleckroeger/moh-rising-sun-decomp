@@ -7,7 +7,6 @@
 #include <dolphin/os/OSTime.h>
 
 extern "C" {
-extern int TIMERhz;
 extern volatile int ticks;
 extern volatile int libticks;
 extern void (*tmrsub[8])(void);

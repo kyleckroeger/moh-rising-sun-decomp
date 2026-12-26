@@ -7,6 +7,7 @@
 #include "PackageHandlers.h"
 #include "GameSettings.h"
 #include <stdio.h>
+#include "DebugMsg.h"
 
 HandlerBonusOptions::HandlerBonusOptions() {
     char name[64];
@@ -67,7 +68,6 @@ int HandlerBonusOptions::HandleEvent(unsigned int event, FEObject *object, unsig
     return 0;
 }
 
-void DebugMsg(const char *, ...);
 bool HandlerBonusOptions::GetCheatByIndex(int index) {
     switch (index) {
     case 0: return g_cheats.allReplayItems;

@@ -3,8 +3,8 @@
 #include "EAGLMaterial.h"
 #include <dolphin/gx/GXTransform.h>
 #include <dolphin/mtx.h>
+#include "EACore.h"
 
-extern "C" void *MEM_alloc(const char *, int, int);
 namespace EAGL {
 struct TextureFormat {
     GXTexFmt gx;

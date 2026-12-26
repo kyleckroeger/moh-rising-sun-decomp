@@ -5,7 +5,7 @@
 #include "FEngStandard.h"
 #include "FEString.h"
 #include "FESimpleImage.h"
-#include "GameSettingsViews.h"
+#include "GameSettings.h"
 #include "Shell.h"
 #include "ShellManager.h"
 #include "MathFun.h"

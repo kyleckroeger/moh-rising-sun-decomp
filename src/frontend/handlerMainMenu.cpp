@@ -5,7 +5,6 @@
 #include <map>
 #include "PackageHandlers.h"
 #include "GameSettings.h"
-#include "GameSettingsViews.h"
 #include "Shell.h"
 
 int HandlerMainMenu::HandleEvent(unsigned int event, FEObject *object, unsigned long) {

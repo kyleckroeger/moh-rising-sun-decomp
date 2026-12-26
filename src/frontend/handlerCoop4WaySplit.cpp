@@ -8,8 +8,8 @@
 #include "Shell.h"
 #include "GameSettings.h"
 #include "CardHandle.h"
+#include "MemoryCardDevice.h"
 
-extern CardHandle g_hMemoryCard;
 void HandlerCoop4WaySplit::GotoNextScreen() {
     engine->QueuePackageSwitch("CoopTwoPlayerCampaign.fng", package);
 }

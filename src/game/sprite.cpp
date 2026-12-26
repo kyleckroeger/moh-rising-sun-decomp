@@ -7,10 +7,7 @@
 #include "OffsetPtr.h"
 #include "Toilet.h"
 #include <math.h>
-
-void *TLT_LoadFileNormal(const char *, int *, int);
-void TLT_CloseFile(void *);
-void DebugMsg(const char *, ...);
+#include "DebugMsg.h"
 
 static CScreen *g_pScreen = 0;
 static float unknown_802c1bcc[3] = {1.0f, 0.0f, 0.0f};
@@ -118,7 +115,7 @@ void CSprite::ShutdownClass() {
     pEaglDrawTex = 0;
 }
 void CSprite::Init(ShapeFile *input) {
-    SHAPE *shape = input->first;
+    SHAPE *shape = (SHAPE *)input->entries[0].offset;
     offsetPtr(shape, (int)input);
     texture = new EAGL::TAR(shape);
     texture->SetClampMode((EAGL::ClampMode)0);

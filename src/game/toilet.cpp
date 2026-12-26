@@ -14,36 +14,17 @@
 #include <stdio.h>
 #include <string.h>
 #include "SoundControls.h"
+#include "EACore.h"
+#include "DebugMsg.h"
 
-extern "C" int ASYNCFILE_load(const char *name, int size);
-extern "C" int ASYNCFILE_getstatus(int id);
-extern "C" int ASYNCFILE_release(int id, char **buffer, int *done);
-extern "C" bool FILE_exists(const char *name);
-extern "C" void *FILE_loadz(const char *, int);
-extern "C" int FILE_size(const char *);
-extern "C" int FILE_sizez(const char *);
-extern "C" void *FILE_loadbigheader(const char *, int);
-extern "C" bool FILESYS_addbigsync(const char *, int, int, int *);
-extern "C" bool FILESYS_delbigsync(int, int);
 extern "C" void *BIG_locate(void *, const char *);
 extern "C" void *BIG_locatez(void *, const char *);
 extern "C" void *BIG_locateentry(void *, const char *, int, int *, int *);
-extern "C" void *BIG_locateentryz(void *, const char *, int, int *, int *);
 extern "C" int BIG_count(void *);
-extern "C" int strcasecmp(const char *, const char *);
 extern "C" int DVDConvertPathToEntrynum(const char *);
-void DebugMsg(const char *, ...);
-extern int g_bInMultiplayerMode;
 extern int g_bAudioIsDone;
 extern char *VMStartLoc;
 extern char *g_LanguageDir[];
-
-void TLT_InitLang();
-int TLT_Async_LoadSystem();
-bool TLT_IsFileInRepository(char *);
-void TLT_InsertFileInRepository(char *);
-bool TLT_IsFileInMVDRepository(char *);
-void TLT_InsertFileInMVDRepository(char *);
 
 static int TLT_Load_Begin();
 static int TLT_Load_StartRelo();

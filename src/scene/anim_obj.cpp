@@ -39,16 +39,11 @@
 #include "IVolume.h"
 #include "BasisRotation.h"
 #include "Shell.h"
+#include "ScriptSystem.h"
+#include <stdio.h>
 
-extern int BSObjectTriggerEvent(BSObject *, unsigned short, void *, BSObject *, bool);
 extern "C" float atan2f(float, float);
 extern void FreeSphereVolume(void *);
-extern "C" float sqrtf(float);
-void DebugMsg(const char *, ...);
-void *BSEventGetEventMemoryBlock(unsigned int);
-extern "C" int sprintf(char *, const char *, ...);
-extern int g_bInMultiplayerMode;
-extern int g_bCoopMultiplayer;
 
 static inline void Transform(CVector3 &out, const CMatrix &m, const CVector3 &p) {
     CVector3 r;

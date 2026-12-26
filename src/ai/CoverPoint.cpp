@@ -8,10 +8,8 @@
 #include "CMatrix.h"
 #include "AIFilterGlobal.h"
 #include "ScriptRuntime.h"
+#include <math.h>
 
-extern "C" float sqrtf(float);
-extern "C" float cosf(float);
-void DebugMsg(const char *, ...);
 
 static const float cosCoverPointEffectiveAngle = cosf(0.52359885f);
 

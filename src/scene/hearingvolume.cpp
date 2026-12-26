@@ -125,9 +125,6 @@ void CHearingVolume::HandleBulletCollision(CBullet *bullet, const CCollision &co
     callback(owner, bullet);
 }
 
-extern int g_bInMultiplayerMode;
-extern int g_bCoopMultiplayer;
-
 void PlayBulletWhizBys(IMovingSceneNode *, CBullet *bullet) {
     CVector3 position;
     bullet->GetPosition(position);

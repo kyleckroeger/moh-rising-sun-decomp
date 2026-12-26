@@ -370,11 +370,11 @@ static inline void ReadMaterial(Serialize::Any &stream, MaterialAnim *&slot) {
     if (stream.serialize_ptr(&slot, slot)) {
         stream.start(slot, sizeof(MaterialAnim), 4);
         MaterialAnim &m = *slot;
-        stream << m.unknown00[0] << m.unknown00[1] << m.unknown00[2] << m.unknown00[3];
+        stream << m.rate << m.mode << m.reverse << m.frame;
         stream << m.updateFrame << m.bindings << m.part << m.group << m.index << m.count;
         for (int j = 0; j < m.count; ++j) {
-            unsigned int *words = m.entries[j].words;
-            stream << words[0] << words[1] << words[2] << words[3] << words[4] << words[5] << words[6];
+            MaterialAnim::Key &key = m.entries[j];
+            stream << key.u << key.v << key.scaleU << key.scaleV << key.x << key.y << key.z;
         }
         stream.finish(slot);
     }

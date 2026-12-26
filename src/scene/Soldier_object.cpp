@@ -58,34 +58,24 @@
 #include "WorldObject.h"
 #include "Compartment.h"
 #include "../game-containers/TargetTypes.h"
+#include <math.h>
+#include "ScriptSystem.h"
+#include "CDB.h"
 
 extern "C" int MUTEX_create(void *);
 extern "C" void MUTEX_lock(void *);
 extern "C" void MUTEX_unlock(void *);
-extern int g_bInMultiplayerMode;
 extern "C" int MUTEX_destroy(void *);
 void *AllocateBoxVolume();
 void FreeBoxVolume(void *);
 extern CSprite *g_pAlliedIcon, *g_pJapaneseIcon;
-extern "C" float sqrtf(float);
-extern int g_bTeamDM;
 extern int g_bMPEndLevel;
-void DebugMsg(const char *, ...);
-extern int g_bCoopMultiplayer;
 extern float LARGEST_MOVE_PER_TICK;
 extern const float COLLISION_TOLERANCE;
-void *BSEventGetEventMemoryBlock(unsigned int);
-extern int BSObjectTriggerEvent(BSObject *, unsigned short, void *, BSObject *, bool);
 extern ISceneNode *g_pDirectHitNode;
 extern "C" float acosf(float);
-extern "C" float sinf(float);
-extern "C" int strcasecmp(const char *, const char *);
 extern "C" float atan2f(float, float);
 extern "C" float fmodf(float, float);
-float MathFunAtan2F(float, float);
-float MathFunNormalizeAngleNegativePiToPi(float);
-float MathFunGetTiltAngleDiffNoRoll(CVector3 *, CVector3 *, CVector3 *, CVector3 *);
-int MathFunTestPercent(long long, long long);
 int LUAEvaluateState(void *, const char *, int, const char *);
 
 // The sound library's filter state. The input callback uses the channel byte.
@@ -1029,12 +1019,6 @@ int CSoldierObject::Constrain(float) {
     return satisfied;
 }
 
-struct SurfaceRef {
-    unsigned char unknown_0[12];
-    short material;
-    unsigned short surface;
-};
-
 void CSoldierObject::OnCollision(const CCollision &collision) {
     CAnimObject::OnCollision(collision);
     int bumped = 0;
@@ -1047,19 +1031,19 @@ void CSoldierObject::OnCollision(const CCollision &collision) {
         if (contact->separation > COLLISION_TOLERANCE)
             continue;
         const float walkable = 0.642f;
-        const SurfaceRef *surface = (const SurfaceRef *)contact->feature;
+        const CDBTri *surface = (const CDBTri *)contact->feature;
         if (!hurtling || !(velocity.z >= 0.0f)) {
             if (contact->normal.z > walkable ||
-                (surface && CSurfaceType::IsClimbable(surface->surface, surface->material >= 0) && !(contact->normal.z <= 0.01f)))
+                (surface && CSurfaceType::IsClimbable(surface->surface, surface->flags >= 0) && !(contact->normal.z <= 0.01f)))
                 climbing = 1;
         }
         if (!climbing && !(contact->normal.z > walkable))
             bumped = 1;
         if (other->AsWorldObject() && !(contact->normal.z <= moveBlend)) {
             moveBlend = contact->normal.z;
-            const SurfaceRef *s = (const SurfaceRef *)contact->feature;
+            const CDBTri *s = (const CDBTri *)contact->feature;
             if (s)
-                groundSound = CSurfaceType::GetSoundIndex(s->surface, s->material >= 0);
+                groundSound = CSurfaceType::GetSoundIndex(s->surface, s->flags >= 0);
             else
                 groundSound = 40;
         }
@@ -1146,8 +1130,6 @@ void CSoldierObject::GetLookMatrix(CMatrix &out) {
         }
     }
 }
-
-long long MathFunRandomI64(long long, long long);
 
 void CSoldierObject::HandleBulletCollision(CBullet *bullet, const CCollision &collision) {
     if (bullet->AsProjectile() && bullet->AsProjectile()->GetScriptBulletType() == 28)
@@ -1801,8 +1783,6 @@ void CSoldierObject::SetLipsynchBlendWeight(float weight) {
     lipsyncBlendWeight = weight;
     MUTEX_unlock(mutex);
 }
-
-long long MathFunGetRandomPercent();
 
 float CSoldierObject::GetValue(const char *name) {
     BSGO_Soldier::ScriptData *data = (BSGO_Soldier::ScriptData *)GetScriptObject()->gameObject->GetScriptData();

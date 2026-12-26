@@ -7,8 +7,8 @@
 #include "SoundEvents.h"
 #include "SND.h"
 #include <string.h>
+#include "MathFun.h"
 
-long long MathFunRandomI64(long long, long long);
 
 SoundEntry::SoundEntry() {
     field_00 = 0;

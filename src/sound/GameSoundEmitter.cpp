@@ -7,9 +7,8 @@
 #include "SceneNode.h"
 #include "PlayerObject.h"
 #include "ListenerDirection.h"
-extern "C" float sqrtf(float);
+#include "GameSettings.h"
 extern "C" float atan2f(float, float);
-extern int g_bInMultiplayerMode;
 int CalculateAzimuth(const CVector3 &, const CPlayerObject *);
 // A player is a scene node; the shared CPlayerObject view declares no base class.
 static inline const ISceneNode *PlayerNode(const CPlayerObject *player) { return (const ISceneNode *)player; }

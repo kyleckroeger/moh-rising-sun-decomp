@@ -20,12 +20,8 @@
 #include "Weapon.h"
 #include "WorldObject.h"
 #include "SoundControls.h"
+#include "ScriptSystem.h"
 
-extern "C" float sqrtf(float);
-extern int g_bInMultiplayerMode;
-extern int g_bTeamDM;
-extern int g_bCoopMultiplayer;
-void *BSEventGetEventMemoryBlock(unsigned int);
 
 static inline float Dot(const CVector3 &a, const CVector3 &b) {
     float sum = a.x * b.x + a.y * b.y;

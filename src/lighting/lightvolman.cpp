@@ -4,6 +4,8 @@
 #include <algorithm>
 #include "LightVolumeManager.h"
 #include "Light.h"
+#include <math.h>
+#include "DebugMsg.h"
 
 
 CLightVolumeManager::CLightVolumeManager() { Reset(); }
@@ -56,7 +58,6 @@ void CLightVolumeManager::RemoveVolume(BPDLightVolume *volume) {
     }
 }
 
-extern "C" float sqrtf(float);
 
 static BPDLight g_BlendLights[4] = {
     {1, {}, {}, {16, 16, 16}, 1},
@@ -156,7 +157,6 @@ BPDLightVolume *CLightVolumeManager::GetVolume() const {
 }
 
 
-void DebugMsg(const char *, ...);
 void CLightVolumeManager::UpdateTransition(BPDLightVolume *outgoing) {
     if (previous) {
         DebugMsg("CLightVolumeManager::UpdateTransition():  Still transitioning!!!\n");

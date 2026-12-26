@@ -7,8 +7,8 @@
 #include "GameSettings.h"
 #include <stdio.h>
 #include "SoundControls.h"
+#include <string.h>
 
-extern "C" int strcasecmp(const char *, const char *);
 HandlerMovieMenu::HandlerMovieMenu() {
     char name[16];
     for (int i = 0; i < 11; i++) {

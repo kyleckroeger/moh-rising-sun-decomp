@@ -7,6 +7,7 @@
 #include "DwiList.h"
 #include "SoundManager.h"
 #include "SoundEntryPool.h"
+#include "SoundControls.h"
 
 SoundSchedule::SoundSchedule() : nextEventID(99) {}
 
@@ -26,7 +27,6 @@ void SoundSchedule::Shutdown() {
     busses.Shutdown();
 }
 
-extern int g_bDisableSound;
 
 unsigned int SoundSchedule::AddSounds(const SoundEntryPool &pool) {
     unsigned int id = 0;

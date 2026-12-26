@@ -17,6 +17,8 @@
 #include "AISplinePath.h"
 #include <algorithm>
 #include <vector>
+#include "GameSettings.h"
+#include <math.h>
 
 struct AStarVolume {
     unsigned char network;
@@ -30,10 +32,6 @@ typedef _STL::map<unsigned char, PathFindingNetwork> NetworkMap;
 NetworkMap g_networks;
 _STL::list<AStarVolume> g_astar_volumes;
 
-extern CAIFilterGlobal g_aigAIFilterGlobalObject;
-extern int g_bInMultiplayerMode;
-extern "C" float sqrtf(float);
-void DebugMsg(const char *, ...);
 CBotArea *GetBotArea(CAreaPathNode *);
 
 static float ASTAR_RETRY_TIME = 1.0f;

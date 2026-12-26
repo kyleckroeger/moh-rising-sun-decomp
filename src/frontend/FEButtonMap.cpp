@@ -26,8 +26,6 @@ static FEVector2 PassOffsets[5] = {
 };
 static unsigned long PassWrapMode[5] = {3, 1, 1, 2, 2};
 
-extern "C" void *DWI_alloc(const char *, int, int);
-
 void FEButtonMap::SetCount(unsigned long newCount) {
     if (buttons) delete[] buttons;
     buttons = 0;

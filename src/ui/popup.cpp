@@ -5,9 +5,8 @@
 #include "PopUpMessage.h"
 #include "Screen.h"
 #include <string.h>
+#include "GameSettings.h"
 
-extern int g_bCoopMultiplayer;
-extern int g_bInMultiplayerMode;
 
 // Where the message at the top of the screen starts and ends.
 static inline unsigned short ScalePopupTop(int margin, double scale) {

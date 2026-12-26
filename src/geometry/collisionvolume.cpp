@@ -6,6 +6,7 @@
 #include "Bullet.h"
 #include "ScriptRuntime.h"
 #include "ScriptTimers.h"
+#include "ScriptSystem.h"
 
 CCollisionVolume::CCollisionVolume() {
     volume = 0;
@@ -15,7 +16,6 @@ CCollisionVolume::~CCollisionVolume() {}
 
 // The volume wraps a scene node, a matrix and a collision shape.
 // Bullet hits trigger script event 40 with the side struck.
-void *BSEventGetEventMemoryBlock(unsigned int);
 
 void CCollisionVolume::Init(IVolume *newVolume, CMatrix *matrix, EClsnId id) {
     volume = newVolume;

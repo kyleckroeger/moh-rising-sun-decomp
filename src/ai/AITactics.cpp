@@ -6,8 +6,8 @@
 #include "AITargeting.h"
 #include "BSGameObject.h"
 #include "ScriptRuntime.h"
+#include <math.h>
 
-extern "C" float sqrtf(float);
 CAITactics::CAITactics(CAIPhysics *physics, CAITargeting *targeting, CAIObject *owner)
     : physics(physics), targeting(targeting), owner(owner) {}
 

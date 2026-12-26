@@ -4,7 +4,6 @@
 #include "RcmpMadCodec.h"
 #include "EACore.h"
 
-extern "C" void REAL_abortmessage(const char *, ...);
 void MAD_initdecode(const unsigned short *, int, int);
 void MAD_decodemacroblock(const unsigned char *, const unsigned char *, const unsigned char *, unsigned char *,
                           unsigned char *, unsigned char *, int);

@@ -9,9 +9,8 @@
 #include "AnimID.h"
 #include "CharacterTasks.h"
 #include "EAGLAnim/Skeleton.h"
+#include "Toilet.h"
 
-void *TLT_GetAnimationBank();
-int TLT_GetAnimationBankSize();
 
 inline void AnimID::Set(const char *name, unsigned int index) {
     this->index = index;

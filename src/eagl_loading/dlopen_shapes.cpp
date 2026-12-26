@@ -2,11 +2,11 @@
 #include "EAGLDynamicLoader.h"
 #include <string.h>
 #include <ctype.h>
+#include "ShapeFile.h"
 
 using namespace EAGL;
 
 extern "C" const char *SHAPE_longname(void *);
-extern "C" void SHAPE_name(char *, int, char *);
 
 // Only the count, entry stride and relative offsets are known here.
 struct ShapeDirectory {

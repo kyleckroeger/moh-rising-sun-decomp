@@ -6,14 +6,14 @@
 #include "FESimpleImage.h"
 #include "PackageHandlers.h"
 #include "GameSettings.h"
+#include <string.h>
+#include "DebugMsg.h"
 
 ShellFactory::ShellFactory() {}
 ShellFactory::~ShellFactory() {}
 int ShellFactory::Startup() { return 0; }
 void ShellFactory::Process() {}
 
-extern "C" int strcasecmp(const char *, const char *);
-void DebugMsg(const char *, ...);
 // Handlers come from DWI with an alignment of 1024, labeled with the original source line.
 inline void *operator new(unsigned int size, const char *label) { return DWI_alloc(label, size, 1024); }
 #define SHELL_HANDLER(line, file, type)                                              \

@@ -6,7 +6,7 @@
 #include <map>
 #include "FESimpleImage.h"
 #include "PackageHandlers.h"
-#include "GameSettingsViews.h"
+#include "GameSettings.h"
 #include "Shell.h"
 #include <stdio.h>
 #include "SwapDiscs.h"

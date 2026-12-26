@@ -1,9 +1,9 @@
 // AI-assisted GR8E69 shape reconstruction. See docs/research/ea-shape.md.
 #include "EAShape.h"
+#include "EACore.h"
+#include <stdio.h>
 
 extern "C" {
-void MEM_fill(void *dst, int value, int length);
-int sprintf(char *dst, const char *format, ...);
 extern void *(*SHAPE_memallocalign)(const char *, int, int, int, int);
 }
 

@@ -163,10 +163,49 @@ public:
 typedef char ToiletSizeCheck[sizeof(Toilet) == 0x198 ? 1 : -1];
 extern Toilet g_toilet;
 
+class TLT_FindExtData;
+// All in toilet.cpp.
 LevelFileContentsStruct_ *TLT_FindNextResourceByType(TLTResourceID, LevelFileContentsStruct_ *);
 LevelFileContentsStruct_ *TLT_FindNextResourceByTypeAndVal(TLTResourceID, int, int, LevelFileContentsStruct_ *);
 void *TLT_LoadFileFromBigFile(char *, const char *, int *);
 void *TLT_LoadFileFromLevelBigFile(const char *, int *);
+void TLT_LoadFileNormal_UnLock();
+void TLT_Async_StartSystem();
+int TLT_Async_LoadSystem();
+void TLT_InitLang();
+void TLT_Init(int, int);
+void TLT_Async_Start();
+int TLT_Async_Load();
+float TLT_Async_PercentComplete();
+const char *TLT_Async_CurrentFilename();
+void TLT_LoadFile_Async_Start(const char *, int);
+bool TLT_LoadFile_Async_Load(char **, int *);
+bool TLT_FileExists(const char *);
+void TLT_Shutdown();
+void *TLT_GetPauseBigFile();
+void *TLT_LoadFileFromSystemBigFile(const char *, int *);
+void *TLT_LoadFileFromDebugBigFile(const char *, int *);
+void *TLT_LoadFileFromPauseBigFile(const char *, int *);
+void TLT_CloseFile(void *);
+void TLT_InitResourceType(void (*)(LevelFileContentsStruct_ *), TLTResourceID);
+void TLT_ForceLoadFileNormalLocked(bool);
+void *TLT_LoadFileNormal(const char *, int *, int);
+void TLT_UnLoadLevelRelocationFile();
+void *TLT_LoadFromRepository(const char *, int *, bool *);
+bool TLT_IsFileInRepository(char *);
+void TLT_InsertFileInRepository(char *);
+void *TLT_LoadFromMVDBigFile(const char *, int *, bool *);
+bool TLT_IsFileInMVDRepository(char *);
+void TLT_InsertFileInMVDRepository(char *);
+char *TLT_GetRelocationTable(int);
+bool TLT_FindFirstExtension(TLT_FindExtData &, char *);
+bool TLT_FindNextExtension(TLT_FindExtData &);
+int TLT_InitCompartment();
+bool TLT_IsCompartmentReady();
+void *TLT_GetAnimationBank();
+int TLT_GetAnimationBankSize();
+char *TLT_Sound_GetCurrentPath();
+char *TLT_Sound_GetCurrentAbk();
 void GetCompartmentNameFromIndex(int, char *, int);
 
 #endif

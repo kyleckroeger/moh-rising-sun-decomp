@@ -5,8 +5,8 @@
 #include "MemStack.h"
 #include "ScriptSystem.h"
 #include "ScriptEvents.h"
+#include "GameSettings.h"
 
-extern int g_bInMultiplayerMode;
 void BotEvent(BSObject *, unsigned short, void *);
 
 static unsigned int g_uniqueIDCount = 0;

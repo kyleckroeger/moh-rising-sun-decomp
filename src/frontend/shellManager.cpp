@@ -24,20 +24,18 @@
 #include "Color.h"
 #include "PlayerObject.h"
 #include "FELocalizer.h"
-#include "GameSettingsViews.h"
 #include "SoundControls.h"
 #include "SoundAliasEvent.h"
 #include "Moh3SoundEvents.h"
 #include "StringCRC.h"
+#include "DebugMsg.h"
+#include "ScriptSystem.h"
+#include "Toilet.h"
 
-void DebugMsg(const char *, ...);
-extern "C" int strcasecmp(const char *, const char *);
 extern unsigned int g_ScreenWidth, g_ScreenHeight;
 extern float g_fAuthoredWidth, g_fAuthoredHeight;
 extern char *g_LanguageDir[];
 extern int g_bInMultiplayerMode, g_bCoopMultiplayer;
-extern CInputManager g_inputMgr;
-int BSObjectTriggerEvent(BSObject *, unsigned short, void *, BSObject *, bool);
 
 ShellManager::ShellManager() {
     factory = 0;
@@ -540,7 +538,6 @@ unsigned long ShellManager::GetCombinedJoyPadActiveMask() const {
 void ShellManager::GetMouseInfo(FEMouseInfo &) {}
 void ShellManager::SetMovieName(int, char *) {}
 
-int TLT_FileExists(const char *);
 
 bool Shell_LoadLevelMovieCallback(CMoviePlayer *) {
     g_inputMgr.Update(1.0f);
@@ -645,9 +642,6 @@ int ShellManager::LocalizeObjects(FEObject *object) {
     return 0;
 }
 
-void TLT_ForceLoadFileNormalLocked(bool);
-void *TLT_LoadFileNormal(const char *, int *, int);
-void TLT_CloseFile(void *);
 
 int ShellManager::InitLocalizer(const char *file, const char *language) {
     if (!file || !language)

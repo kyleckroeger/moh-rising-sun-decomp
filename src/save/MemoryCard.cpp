@@ -10,15 +10,12 @@
 #include "MohLoader.h"
 #include "Objectives.h"
 #include "SaveGamePopups.h"
+#include "EACore.h"
+#include "Toilet.h"
 extern "C" {
-int MEM_free(void *);
 void LOCALE_create(void *, int);
 void LOCALE_setstate(void *, int, int);
-void THREAD_yield(int);
-int TIMER_gettick();
-int TIMER_getfrequency();
 }
-void *TLT_LoadFileNormal(const char *, int *, int);
 
 static unsigned char g_Scratchpad[50592];
 static int g_bMinimalInteraction = 0;

@@ -38,11 +38,8 @@
 
 class TriggerObject;
 CThrownObject *CreateSpecialThrownObject(TriggerObject *, int, int);
-void DebugMsg(const char *, ...);
 extern "C" float tanf(float);
 extern const float DEFAULT_FOV;
-extern int g_bInMultiplayerMode;
-extern int g_NumPlayers;
 extern CStaticObject *g_pStaticObjectMuzzleFlashPlayer;
 
 CPlayerWeaponObject *CPlayerWeaponObject::m_pPlayerWeaponFirst = 0;

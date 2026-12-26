@@ -20,8 +20,6 @@
 #include "ObserverTypes.h"
 #include "GameSettings.h"
 
-extern "C" float sqrtf(float);
-
 static inline bool IsHierarchyRoot(const CHierObject::HierFlags &flags) { return flags.root; }
 
 static inline void SetScaled(CVector3 &out, const CVector3 &v, float scale) {

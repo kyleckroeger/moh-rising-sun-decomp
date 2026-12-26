@@ -71,6 +71,7 @@ extern int g_playerStartIndices[20];
 extern float g_playerDistances[20];
 extern int g_numPlayerStarts;
 
+bool APlayerStartExistsForSavePoint(int);
 int IsPointInTrigger(const CVector3 &, TriggerObject &);
 int IsMGUsed(TriggerObject *);
 void MarkMGAsUsed(TriggerObject *, bool);

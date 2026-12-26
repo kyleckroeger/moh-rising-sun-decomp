@@ -1,22 +1,10 @@
 // AI-assisted GR8E69 reconstruction. See docs/Rendering.md.
 #include "profile.h"
 #include <vector>
+#include "MaterialAnim.h"
 #include "BasisRotation.h"
 #include "MatrixProduct.h"
 
-class MaterialAnim {
-  public:
-    void Update(float);
-    float rate;
-    int mode, reverse;
-    float frame;
-    unsigned int updateFrame;
-    _STL::vector<CMatrix *> *bindings;
-    int part, group, index, count;
-    struct Key {
-        float u, v, scaleU, scaleV, x, y, z;
-    } entries[1];
-};
 static inline void PostMultiply(CMatrix &a, const CMatrix &b) {
     CMatrix::s_TempMat = a;
     a.Multiply(CMatrix::s_TempMat, b);
@@ -104,9 +92,9 @@ void MaterialAnim::Update(float elapsed) {
         PostMultiply(result, shift);
         CMatrix::s_TempMat = result;
         result.Multiply(trans, CMatrix::s_TempMat);
-        for (_STL::vector<CMatrix *>::iterator it = bindings->begin(), end = bindings->end(); it != end;
+        for (_STL::vector<void *>::iterator it = bindings->begin(), end = bindings->end(); it != end;
              ++it) {
-            **it = result;
+            *(CMatrix *)*it = result;
         }
     }
 }

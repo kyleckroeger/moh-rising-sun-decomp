@@ -1,6 +1,5 @@
-// A scoped view of the glare manager and its resources, for the original's glare fragments. Class and method names come
-// from the symbol table; member names and the records' meanings are inferred from the code. CGlare's own layout is not
-// modelled beyond the members these fragments read.
+// glare.cpp's classes: a glare, its level resources, the pool and the manager. Class and method names come from the
+// symbol table; member names and the records' meanings are inferred from the code.
 #ifndef GAME_GLARE_MANAGER_H
 #define GAME_GLARE_MANAGER_H
 #include "TARExtension.h"
@@ -9,7 +8,6 @@
 #include "DrawContext.h"
 extern "C" void *DWI_alloc(const char *, int, int);
 extern "C" float cosf(float);
-void *TLT_LoadFromRepository(const char *, int *, bool *);
 
 struct CGlareRecord {
     int unknown00, unknown04;

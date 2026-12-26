@@ -13,6 +13,7 @@
 #include "BasisRotation.h"
 #include "InstancedAnimLight.h"
 #include "SceneObjects.h"
+#include <math.h>
 
 struct LightDirection {
     float x, y, z, w;
@@ -274,7 +275,6 @@ void CLight::HandleEvent(ISubject *subject, ESubjectEvent event) {
 
 BPDLightVolume *CLight::GetDefaultLightVolume() { return &g_DefaultLightVolume; }
 
-extern "C" float sqrtf(float);
 
 static inline void Normalize(CVector3 &v) {
     float length = sqrtf(v.LengthSquared());

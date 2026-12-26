@@ -4,6 +4,7 @@
 #include "GameObjects.h"
 #include "CAIPhysics.h"
 #include <math.h>
+#include "MathFun.h"
 
 CAIPhysics::CAIPhysics() {
     position.Zero();
@@ -35,7 +36,6 @@ void CAIPhysics::UpdatePositionFrom(const CVector3 &point) {
 // linker removed one. Returning a vector needs exactly that constant. Guessed: the name and the vector.
 CVector3 CAIPhysics::GetPosition() const { return position; }
 
-extern float MathFunAtan2F(float, float);
 static inline float ZComponent(const CVector3 &v) { return v.z; }
 
 void CalculateDirectionsFromCoord(CAIFilterRealEulerDirection &direction, CAIFilterRealCoordinateAxes &axes) {

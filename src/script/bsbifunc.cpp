@@ -68,60 +68,36 @@
 #include "DwiNew.h"
 #include "Projector.h"
 #include "SoundControls.h"
+#include <math.h>
+#include "EACore.h"
+#include "ObjCreateLists.h"
+#include "SND.h"
+#include "ScriptSystem.h"
+#include "GlareManager.h"
 
 extern "C" char *strlwr(char *);
 extern "C" char *strncpy(char *, const char *, unsigned int);
 extern "C" double tan(double);
 extern "C" float acosf(float);
-extern "C" float cosf(float);
-extern "C" float sinf(float);
-extern "C" float sqrtf(float);
-extern "C" int FILESYS_closesync(int, int);
-extern "C" int FILESYS_opensync(const char *, int, int, int *);
-extern "C" int FILESYS_sizesync(int, int);
-extern "C" int FILESYS_writesync(int, int, const void *, int, int);
 extern "C" int printf(const char *, ...);
 extern "C" int rand();
-extern "C" void *DWI_alloc(const char *, int, int);
-extern "C" void SNDstopall();
 
-extern int g_bCoopMultiplayer;
 extern int g_levelWeaponSetID;
-extern int g_bInMultiplayerMode;
 extern int g_logicalFrameNum;
-extern int g_iGermanCreationQueueHeadIndex;
-extern int g_iGermanCreationQueueTailIndex;
-extern int g_numActiveSoldiers;
-extern int g_maxActiveSoldiers;
 extern float g_numTicks;
-extern BSGO_Basic *g_pBoxList;
-extern BSGO_Basic *g_pTankList;
-extern int g_iNumberOfEnemiesSpawned;
-extern int g_bTeamDM;
 
 void GetBaseName(const char *, char *);
-void DebugMsg(const char *, ...);
 void BSBifuncInvalid(int **, void *);
 int ChooseTargetByID(CAIObject *, BSObject *);
 void SetMovePoint(EMovePointType, ISceneNode *, CVector3 &, float);
 void RegisterNavPoint(int, BSObject *);
 int GetNavPoint(int);
-void BSSendMessage(unsigned short, BSObject *, TriggerObject *, BSObject *, void *);
-int BSMessageAreInSameGroup(BSObject *, BSObject *);
 int IsPlayerHoldingWeapon();
-long long MathFunRandomI64(long long, long long);
 void SwapHierObject(CHierObject *, int, int);
 void DelayDestroyObject(BSGO_Basic *);
 void DestroySubHierObject(CHierObject *, int);
-int DestroyBSObject(BSObject *);
 void MarkDumpObjectForDestruction(CStaticObject *);
 void ChangeLetterboxWidth(float);
-void BSRegisterMessageToEvent(unsigned short, unsigned short, BSObject *);
-void BSUnregisterMessageToEvent(unsigned short, unsigned short, BSObject *);
-float MathFunNormalizeAngleNegativePiToPi(float);
-float MathFunGetTiltAngleDiffNoRoll(CVector3 *, CVector3 *, CVector3 *, CVector3 *);
-float MathFunAtan2F(float, float);
-void MathFunRotateAboutZ(float *, float *, float);
 void GetObjInfo(int, BSObject *, float, ISceneNode *, bool &, int &, float &);
 int SetObjInfo(int, void *, void *, ISceneNode *);
 void MakeNoise(void *, CAIObject *, const CVector3 &, int, float, bool, int);
@@ -131,9 +107,7 @@ void SetUpMessage(short);
 void QueuePromptBuffer();
 void ReplacePromptIfNecessary(int, int &);
 void GetAEMSStructureValues(int, int *, int *, int *, int *);
-void *BSEventGetEventMemoryBlock(unsigned int);
 CWeapon *GetSoldierWeaponInSlot(int);
-float MathFunRandomReal(float, float);
 void DetachFromSoldier(int, bool, ISceneNode *);
 void SetMuzzleStatusForPlayer(bool, int);
 static void EvaluatePointOnPath(int, float, CVector3 &);
@@ -141,8 +115,6 @@ void ForceUpdateProximityTriggerStatus(BSGO_Basic *, bool);
 void FixTeleportLocation(CVector3 &);
 void SlowMOH_Start(float, float, float, float, BSObject *);
 void SlowMOH_Stop();
-int BSObjectTriggerEvent(BSObject *, unsigned short, void *, BSObject *, bool);
-unsigned int GetStringCRC(const char *);
 void DisplayHintText(const char *);
 void BotDead(CBotObject *);
 

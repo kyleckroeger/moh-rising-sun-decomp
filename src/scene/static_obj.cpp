@@ -25,17 +25,10 @@
 #include "ScriptTimers.h"
 #include "GameSettings.h"
 #include "StaticObjectFactory.h"
+#include "ScriptSystem.h"
 
 int Gameloop_QueryState();
-extern "C" float sqrtf(float);
-extern int g_bInMultiplayerMode;
-float MathFunAtan2F(float, float);
-float MathFunNormalizeAngleNegativePiToPi(float);
-void MathFunRotateAboutZ(float *, float *, float);
 unsigned int GetFrameCount();
-extern int BSObjectTriggerEvent(BSObject *, unsigned short, void *, BSObject *, bool);
-extern CAIFilterGlobal g_aigAIFilterGlobalObject;
-void *BSEventGetEventMemoryBlock(unsigned int);
 void DestroyDumpObject(CStaticObject *);
 
 static inline void InitPathDefaults(CStaticObject &object, float turnSlowdown) {

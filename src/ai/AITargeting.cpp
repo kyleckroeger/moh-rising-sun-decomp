@@ -13,10 +13,6 @@
 #include "ScriptTimers.h"
 #include "MathFun.h"
 
-long long MathFunGetRandomPercent();
-int MathFunTestPercent(long long, long long);
-float MathFunRandomRealSigned(float, float);
-
 CAITargeting::CAITargeting(CAIPhysics *physics, CAIObjectParameters *parameters, ISceneNode *sceneNode)
     : physics(physics), parameters(parameters), sceneNode(sceneNode), lastSeenTime(0.0f), lastSeenSet(0),
       visionVisible(0), aimDirty(0), alerted(0), targetUpdateTime(0.0f), weapon(0), aimMode(WeaponAimModeUnset),

@@ -2,11 +2,10 @@
 #pragma implementation "CharacterPool.h"
 #include "profile.h"
 #include "CharacterPool.h"
-extern "C" void *MEM_alloc(const char *name, unsigned int size, int flags);
-extern "C" int MEM_free(void *);
+#include "EACore.h"
+#include "DebugMsg.h"
 extern "C" void *DWI_alloc(const char *, unsigned int, unsigned int);
 extern "C" void DWI_free(void *);
-void DebugMsg(const char *, ...);
 namespace EALA {
 namespace Character {
 

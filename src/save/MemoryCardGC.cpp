@@ -7,19 +7,14 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "EACore.h"
+#include "DebugMsg.h"
 extern "C" {
-void *MEM_allocalign(const char *, int, int, int, int);
-void MEM_clear(void *, int);
-void MEM_copy(void *, const void *, int);
 const unsigned short *LOCALE_getstr(void *, int);
-int TIMER_elapsedticks();
-int TIMER_getfrequency();
 void OSResetSystem(int, unsigned int, int);
 wchar_t *wcsncpy(wchar_t *, const wchar_t *, unsigned int);
 unsigned int wcslen(const wchar_t *);
 }
-bool MUSIC_Pause(bool);
-void DebugMsg(const char *, ...);
 
 const char *COMPANY_CODE = "69";
 // The card's icon and banner pictures come from the game's own data and are not in the repository, so they and the three

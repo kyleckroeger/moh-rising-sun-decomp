@@ -30,6 +30,8 @@
 #include "AIBot.h"
 #include "ParticleRecipe.h"
 #include "SoundControls.h"
+#include "MathFun.h"
+#include "Proximity.h"
 
 CWeapon::CWeapon() {
     reserveAmmo = 0;
@@ -44,10 +46,6 @@ CWeapon::CWeapon() {
 
 CWeapon::~CWeapon() {}
 
-extern "C" float sqrtf(float);
-float MathFunRandomReal(float, float);
-void DebugMsg(const char *, ...);
-extern "C" int strcasecmp(const char *, const char *);
 
 // Descriptive helper.
 static inline void Clear(CVector3 &v) { v.x = v.y = v.z = 0.0f; }
@@ -141,7 +139,6 @@ void CWeapon::Init(int id, WeaponProperties_struct *data, ISceneNode *owner, sho
 
 class CDrawContext;
 struct BSGO_Basic;
-void ForceUpdateProximityTriggerStatus(BSGO_Basic *, bool);
 void CWeapon::RegisterWithAI() {
     if (script) {
         // Record 3 of the resource found for this weapon holds the behaviour CRC.
@@ -335,8 +332,6 @@ void CWeapon::Update(float dt, bool paused) {
     }
 }
 
-extern int g_bInMultiplayerMode;
-extern int g_bCoopMultiplayer;
 extern bool g_bEnableRealisticBulletMomentum;
 void MakeNoise(ISceneNode *, int, float, int);
 

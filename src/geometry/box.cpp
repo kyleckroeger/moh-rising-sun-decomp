@@ -42,7 +42,6 @@ IVolume *CVolBox::Create() const { return new CVolBox; }
 
 // TransformedCopy transforms the axes and centre, and SetCorners
 // measures half sizes along the axes; both normalize the axes.
-extern "C" float sqrtf(float);
 
 static inline void TransformDirection(CVector3 &out, const CMatrix &m, const CVector3 &p) {
     CVector3 r;

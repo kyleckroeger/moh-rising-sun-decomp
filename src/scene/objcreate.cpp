@@ -36,14 +36,10 @@
 #include "Toilet.h"
 #include "TriggerObject.h"
 #include <string.h>
+#include "Proximity.h"
 
-extern "C" void *DWI_alloc(const char *, int, int);
-void DebugMsg(const char *, ...);
-int BSSendMessage(unsigned short, BSObject *, TriggerObject *, BSObject *, void *);
-void ForceUpdateProximityTriggerStatus(BSGO_Basic *, bool);
 void *CreateBots(TriggerObject *);
 void BotSetup();
-extern int g_bInMultiplayerMode;
 
 void AddObjectToDestroyList(BSGO_Basic *);
 void DestroySingleQueueElement();

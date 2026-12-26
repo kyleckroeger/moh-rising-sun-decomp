@@ -6,7 +6,6 @@
 #include "FEImage.h"
 #include "PackageHandlers.h"
 #include "GameSettings.h"
-#include "GameSettingsViews.h"
 #include "PauseMenu.h"
 #include <stdio.h>
 #include "SoundControls.h"

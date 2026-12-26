@@ -13,17 +13,13 @@
 #include "ShellManager.h"
 #include "PackageHandlers.h"
 #include "GameSettings.h"
-#include "GameSettingsViews.h"
 #include "Shell.h"
 #include "QuickMemcardScan.h"
 #include "CardHandle.h"
 #include "MemoryCardDevice.h"
 #include <stdio.h>
+#include "DebugMsg.h"
 
-void DebugMsg(const char *, ...);
-extern "C" int strcasecmp(const char *, const char *);
-extern CardHandle g_hMemoryCard;
-extern int g_bCoopMultiplayer;
 
 PackageHandler::~PackageHandler() {}
 

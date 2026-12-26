@@ -13,6 +13,7 @@
 #include "CLine2.h"
 #include "WorldObject.h"
 #include "IVolume.h"
+#include <math.h>
 
 PropVec3 *g_pAreaVertices = 0;
 int g_iNumAreaVertices = 0;
@@ -114,7 +115,6 @@ void AIPathFinding::ResetAreaPathNodes() {
         g_pPathFindingAreas[i].ResetOutOfArea();
 }
 
-extern "C" float sqrtf(float);
 
 float CAreaPathNode::GetClosestPosition(const CVector3 &point, CVector3 &out) const {
     float best = 0.0f;

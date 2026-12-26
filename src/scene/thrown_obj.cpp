@@ -15,12 +15,11 @@
 #include "Sphere.h"
 #include "StaticMesh.h"
 #include "SoundControls.h"
+#include "Proximity.h"
 
-extern "C" float sqrtf(float);
 class BSGO_Basic;
 CVolSphere *AllocateSphereVolume();
 void FreeSphereVolume(void *);
-void ForceUpdateProximityTriggerStatus(BSGO_Basic *, bool);
 void DeleteSpecialThrownObject(CThrownObject *);
 
 static inline void SetScaled(CVector3 &r, const CVector3 &v, float s) { r.x = v.x * s; r.y = v.y * s; r.z = v.z * s; }

@@ -26,13 +26,11 @@
 #include "ScriptTimers.h"
 #include "StringTable.h"
 #include "TriggerObject.h"
+#include "Toilet.h"
 
 namespace AIPathFinding {
 void ImportAreaPathNodeNetwork(BPDHeader *);
 }
-void *TLT_LoadFileFromLevelBigFile(const char *, int *);
-void TLT_CloseFile(void *);
-int BSFileGetClass(const char *, BSClass_struct **);
 extern int g_NumBotsCreated, g_NumPlayers, g_bTeamDM;
 
 // Sixteen-byte descriptor stride. Member names describe observed uses.

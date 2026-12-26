@@ -17,12 +17,12 @@
 #include "MathFun.h"
 #include <stdio.h>
 #include <string.h>
+#include "GameSettings.h"
+#include "ScriptSystem.h"
+#include "DebugMsg.h"
 
-extern int g_bInMultiplayerMode;
-int BSObjectTriggerEvent(BSObject *, unsigned short, void *, BSObject *, bool);
 int GetSubtitleIndexFromCRC(unsigned int);
 void DisplaySubtitle(int, CColor);
-void DebugMsg(const char *, ...);
 
 // The names that make up the aliases.
 static char *s_pszProjectile[] = {

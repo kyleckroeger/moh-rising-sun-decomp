@@ -14,8 +14,8 @@
 #include "FengImage.h"
 #include "Color.h"
 #include "SpriteDraw.h"
+#include "Toilet.h"
 
-char *TLT_LoadFileFromBigFile(char *, const char *, int *);
 extern unsigned int g_ScreenWidth, g_ScreenHeight;
 extern float g_fAuthoredWidth, g_fAuthoredHeight;
 
@@ -96,7 +96,7 @@ int CFengInterface::UnloadResources(FEPackage *, long count, FEResourceRequest *
     return 1;
 }
 int CFengInterface::GetPackageData(const char *name, unsigned char **data, bool &owned) {
-    char *file = TLT_LoadFileFromBigFile(bigFile, name, 0);
+    char *file = (char *)TLT_LoadFileFromBigFile(bigFile, name, 0);
     *data = (unsigned char *)file;
     owned = false;
     return (int)file;
@@ -248,7 +248,7 @@ void CFengInterface::ReplaceFilenameExtension(char *name, char *extension) {
 }
 int CFengInterface::LoadTexture(FEResourceRequest *request, char *file) {
     ReplaceFilenameExtension(file, "gsh");
-    char *data = TLT_LoadFileFromBigFile(bigFile, file, 0);
+    char *data = (char *)TLT_LoadFileFromBigFile(bigFile, file, 0);
     request->handle = new ("source/UserInterface/FengInterface.cpp:519") CSprite((ShapeFile *)data);
     char *copy = (char *)DWI_alloc("source/UserInterface/FengInterface.cpp:523", strlen(file) + 1, 1024);
     strcpy(copy, file);
@@ -257,7 +257,7 @@ int CFengInterface::LoadTexture(FEResourceRequest *request, char *file) {
 }
 int CFengInterface::LoadFont(FEResourceRequest *request, char *file) {
     ReplaceFilenameExtension(file, "gfn");
-    char *data = TLT_LoadFileFromBigFile(bigFile, file, 0);
+    char *data = (char *)TLT_LoadFileFromBigFile(bigFile, file, 0);
     request->handle = new ("source/UserInterface/FengInterface.cpp:547") CFont(data);
     request->data = 0;
     return 1;

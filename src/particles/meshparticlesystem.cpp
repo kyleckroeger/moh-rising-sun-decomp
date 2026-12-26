@@ -14,9 +14,9 @@
 #include "CharacterSkeleton.h"
 #include "EffectAttachment.h"
 #include "Camera.h"
+#include <math.h>
+#include "MathFun.h"
 
-extern "C" float sqrtf(float);
-float MathFunRandomReal(float, float);
 
 static CQuaternion qZero(0.0f, 0.0f, 0.0f, 1.0f);
 MeshParticleSystemList g_meshParticleSystemList;

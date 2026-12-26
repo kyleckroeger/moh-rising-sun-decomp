@@ -5,8 +5,8 @@
 #include "SceneNode.h"
 #include "ScriptBuiltins.h"
 #include "ScriptTimers.h"
+#include <math.h>
 
-extern "C" float sqrtf(float);
 
 AlarmList g_alarms;
 static int g_alarm_activated = 0;

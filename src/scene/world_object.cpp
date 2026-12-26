@@ -15,13 +15,12 @@
 #include "GameSettings.h"
 #include "ParticleClock.h"
 #include "SoundControls.h"
+#include "ScriptSystem.h"
+#include "DebugMsg.h"
+#include "Toilet.h"
 
 struct BSObject;
 class TriggerObject;
-int BSSendMessage(unsigned short, BSObject *, TriggerObject *, BSObject *, void *);
-void DebugMsg(const char *, ...);
-int TLT_IsCompartmentReady();
-void TLT_InitCompartment();
 int GetVisualSizeFromIndex(int);
 int GetCollisionSizeFromIndex(int);
 int GetRTCSizeFromIndex(int);

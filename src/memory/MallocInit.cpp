@@ -4,6 +4,7 @@
 #include "LoopScreen.h"
 #include <stdio.h>
 #include <string.h>
+#include "EACore.h"
 
 
 extern "C" {
@@ -36,7 +37,6 @@ void OSInit();
 void DVDInit();
 void VIInit();
 int PADInit();
-int MEM_initadr(void *, int);
 void *DWI_alloc(const char *, int, int);
 }
 

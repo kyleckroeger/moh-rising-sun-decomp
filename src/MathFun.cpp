@@ -3,12 +3,11 @@
 #include "CRC.h"
 #include "CVector3.h"
 #include "MathFun.h"
+#include <math.h>
 
 extern "C" int rand();
 extern "C" void srand(unsigned int seed);
 extern "C" float atanf(float);
-extern "C" float sinf(float);
-extern "C" float cosf(float);
 void iDebugMsg(const char *, ...);
 
 bool g_bMathFunRandomSeeded = false;

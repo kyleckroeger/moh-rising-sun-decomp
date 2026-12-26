@@ -18,13 +18,11 @@
 #include "Endian.h"
 #include "DwiNew.h"
 #include <stdlib.h>
+#include "GameSettings.h"
 
 extern "C" void VMStoreAllPages();
-void *TLT_LoadFromMVDBigFile(const char *, int *, bool *);
-void *TLT_LoadFromRepository(const char *, int *, bool *);
 void DestroyOldestDumpObject();
 extern int g_iMsgVerbosityLevel;
-extern int g_bInMultiplayerMode;
 inline void *operator new[](unsigned int size, const char *label) { return DWI_alloc(label, size, 1024); }
 
 // A 112-byte template record, sorted by id and variant. The type name comes from no symbol; member names are inferred.
@@ -319,8 +317,6 @@ MotionData *InitMotionData(const char *file) {
     }
     return 0;
 }
-
-void *TLT_LoadFromRepository(const char *, int *, bool *);
 
 static void InitMeshData(CAnyStaticMesh &mesh, const LevelFileFields_ *fields, int rate) {
     int size;

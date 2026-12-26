@@ -14,7 +14,6 @@
 #include "Weapon.h"
 #include "StaticObjectFactory.h"
 
-void *TLT_LoadFromRepository(const char *, int *, bool *);
 inline void *operator new[](unsigned int size, const char *label) { return DWI_alloc(label, size, 1024); }
 
 CStaticObject *g_pStaticObjectMuzzleFlashNPC = 0;

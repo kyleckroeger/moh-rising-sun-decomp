@@ -5,12 +5,7 @@
 #include "Screen.h"
 #include "Color.h"
 #include "Sprite.h"
-
-// Scoped view of the shape file table. The first entry is a file-relative pointer.
-struct ShapeFile {
-    unsigned char unknown[20];
-    SHAPE *first;
-};
+#include "ShapeFile.h"
 
 extern "C" float floorf(float);
 

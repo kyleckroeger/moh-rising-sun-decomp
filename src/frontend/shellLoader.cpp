@@ -7,15 +7,14 @@
 #include "FengInterface.h"
 #include "DwiNew.h"
 #include "Screen.h"
+#include "Toilet.h"
 
-char *TLT_GetPauseBigFile();
-char *TLT_LoadFileFromBigFile(char *, const char *, int *);
 
 ShellLoader::ShellLoader() { bigFile = 0; }
 ShellLoader::~ShellLoader() { Shutdown(); }
 
 int ShellLoader::Startup() {
-    bigFile = TLT_GetPauseBigFile();
+    bigFile = (char *)TLT_GetPauseBigFile();
     return 0;
 }
 
@@ -90,7 +89,7 @@ int ShellLoader::LoadTexture(FEResourceRequest *request, char *file) {
     ReplaceFilenameExtension(file, "gsh");
     ShellSpriteMap::iterator found = sprites.find(file);
     if (found == sprites.end()) {
-        char *data = TLT_LoadFileFromBigFile(bigFile, file, 0);
+        char *data = (char *)TLT_LoadFileFromBigFile(bigFile, file, 0);
         CSprite *asset = new ("source/UserInterface/shellLoader.cpp:181") CSprite((ShapeFile *)data);
         request->handle = asset;
         request->data = 0;
@@ -107,7 +106,7 @@ int ShellLoader::LoadFont(FEResourceRequest *request, char *file) {
     ReplaceFilenameExtension(file, "gfn");
     ShellFontMap::iterator found = fonts.find(file);
     if (found == fonts.end()) {
-        char *data = TLT_LoadFileFromBigFile(bigFile, file, 0);
+        char *data = (char *)TLT_LoadFileFromBigFile(bigFile, file, 0);
         CFont *asset = new ("source/UserInterface/shellLoader.cpp:216") CFont(data);
         request->handle = asset;
         if (CScreen::m_sVideoMode == 1)

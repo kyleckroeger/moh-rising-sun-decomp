@@ -8,8 +8,8 @@
 #include "Sphere.h"
 #include "TARExtension.h"
 #include "ParticleDef.h"
+#include "Toilet.h"
 
-void *TLT_LoadFromRepository(const char *, int *, bool *);
 CParticleDef::CParticleDef() {}
 CParticleDef::~CParticleDef() {}
 void CParticleDef::Init(LevelFileContentsStruct_ *c) { contents = c; }

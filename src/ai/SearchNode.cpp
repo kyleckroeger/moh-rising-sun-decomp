@@ -7,12 +7,13 @@
 #include "AIPathSearch.h"
 #include "CLine2.h"
 
-void DebugMsg(const char *, ...);
 
 static CAreaSearchNode s_rsnAreaAStarSearchNodePool[1228];
 static CAreaSearchNode *s_rsnAreaAStarSearchNodeFreeList;
 
 #include "SearchNodePool.h"
+#include "DebugMsg.h"
+#include "GameSettings.h"
 
 static CAreaSearchNodePoolInit s_AStarSearchNodePoolInit(s_rsnAreaAStarSearchNodePool, 1228);
 
@@ -41,7 +42,6 @@ CAreaSearchNode::~CAreaSearchNode() {
     pathNode = 0;
 }
 
-extern int g_bInMultiplayerMode;
 
 static inline void Midpoint(const CVector3 &a, const CVector3 &b, CVector3 &mid) {
     mid.Set((a.x + b.x) * 0.5f, (a.y + b.y) * 0.5f,

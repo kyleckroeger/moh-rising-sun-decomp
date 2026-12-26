@@ -10,11 +10,9 @@
 #include "EAGLDynamicLoader.h"
 #include "ShapeFile.h"
 #include "TARExtension.h"
+#include "Toilet.h"
 
 using namespace EAGL;
-
-void *TLT_LoadFileFromLevelBigFile(const char *, int *);
-void *TLT_LoadFileNormal(const char *, int *, int);
 
 extern const char *SHAPE_SYMBOLPREFIX; // "shape_". In this file's .data, behind failed_shape.
 

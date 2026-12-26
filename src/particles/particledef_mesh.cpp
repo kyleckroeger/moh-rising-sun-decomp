@@ -7,7 +7,6 @@
 #include "StaticMesh.h"
 #include "ParticleDef.h"
 #include "DwiNew.h"
-void *TLT_LoadFromRepository(const char *, int *, bool *);
 // Parameter entries are in the recipe's list; see docs/ParticleRecipes.md for their indices.
 CMeshParticleDef::CMeshParticleDef() {}
 CMeshParticleDef::~CMeshParticleDef() {

@@ -29,13 +29,10 @@
 #include "Volume.h"
 #include <stdlib.h>
 #include <string.h>
+#include "GameSettings.h"
 
-extern "C" float sqrtf(float);
-extern "C" int strcasecmp(const char *, const char *);
-extern int g_bInMultiplayerMode;
 void *AllocateBoxVolume();
 void FreeBoxVolume(void *);
-float MathFunNormalizeAngleNegativePiToPi(float);
 
 static inline float fabsf(float x) { return __builtin_fabsf(x); }
 static inline void SetCenter(CVolSphere &sphere, const CVector3 &center) { sphere.center = center; }

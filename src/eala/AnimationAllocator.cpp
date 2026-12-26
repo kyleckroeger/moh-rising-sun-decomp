@@ -5,9 +5,8 @@
 #include "CharacterTask.h"
 #include "EAGLAnim/AnimCore.h"
 #include "EAGLAnim/Initializer.h"
+#include "EACore.h"
 
-extern "C" void *MEM_allocalign(const char *, int, int, int, int);
-extern "C" void MEM_free(void *);
 extern "C" void DWI_free(void *);
 
 struct AnimationBlock {

@@ -10,6 +10,7 @@
 #include "Screen.h"
 #include <math.h>
 #include "CollisionProjection.h"
+#include "ScriptSystem.h"
 
 const float CCamera::ASPECT_4x3 = 0.75f;
 const float CCamera::ASPECT_16x9 = 0.5625f; // Inferred: no symbol names this word, and nothing reads it.
@@ -28,7 +29,6 @@ CCamera::CCamera(const CCamera &other)
     cameraToClipValid = 0;
 }
 
-void DestroyBSObject(BSObject *);
 
 CCamera::~CCamera() {
     if (script)

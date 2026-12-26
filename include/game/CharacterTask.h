@@ -3,10 +3,10 @@
 #ifndef MOH_CHARACTERTASK_H
 #define MOH_CHARACTERTASK_H
 #include "ResourceTypes.h"
+#include "DebugMsg.h"
 #include "TargetTypes.h"
 #include "EAGLTransform.h"
 #include "Serializable.h"
-void DebugMsg(const char *, ...);
 namespace EAGLAnim {
 class AnimBank;
 class FnAnimMemoryMap;

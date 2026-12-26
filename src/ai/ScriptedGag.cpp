@@ -12,9 +12,8 @@
 #include "SceneObjects.h"
 #include "StringCRC.h"
 #include "ScriptedGag.h"
+#include "LevelAllocationScope.h"
 
-extern "C" const char *DWI_getallocid();
-extern "C" void DWI_setallocid(const char *);
 namespace AI { void Log(CAIObject *, char *, ...); }
 
 // Names the allocations of a scope; the previous name comes back at its end.

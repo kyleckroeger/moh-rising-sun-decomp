@@ -5,7 +5,6 @@
 #include "FESimpleImage.h"
 #include "PackageHandlers.h"
 #include "GameSettings.h"
-#include "GameSettingsViews.h"
 #include "PauseMenu.h"
 
 int HandlerPasswordEntry::HandleEvent(unsigned int event, FEObject *object, unsigned long param) {

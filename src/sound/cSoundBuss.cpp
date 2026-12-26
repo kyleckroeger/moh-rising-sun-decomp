@@ -6,6 +6,7 @@
 #include "SoundBuss.h"
 #include "SoundManager.h"
 #include <string.h>
+#include "MathFun.h"
 
 cSoundBuss::cSoundBuss() {
     active = 0;
@@ -14,8 +15,6 @@ cSoundBuss::cSoundBuss() {
     eventCount = 0;
 }
 
-long long MathFunRandomI64(long long, long long);
-float MathFunRandomRealSigned(float, float);
 
 int cSoundBuss::SetSoundBuss(unsigned int, unsigned char *row, ColumnMap *columns, int count) {
     int byteValue = 0, shortValue = 0;

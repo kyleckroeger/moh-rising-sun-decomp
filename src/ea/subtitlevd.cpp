@@ -8,6 +8,7 @@
 #include "FontLibrary.h"
 #include "EAGLGCBuffer.h"
 #include "EAGLDrawObject.h"
+extern "C" float floorf(float);
 
 // Four returned floats. COORD4 describes the observed aggregate.
 static COORD4 Coord(float x, float y, float z, float w) {
@@ -70,7 +71,6 @@ void VD_SUBTITLE::DeleteWrappedStrings() {
 extern "C" {
 unsigned int LOCALE_getstate(void *, int);
 void *LOCALE_getstr(void *, int);
-const int *SHAPE_hotspots(const SHAPE *);
 }
 
 namespace RCMP {
@@ -162,7 +162,6 @@ void RemovedFunction(float *out, int value) {
     out[6] = 0.75f;
 }
 
-extern "C" float floorf(float);
 
 static inline EAGL::Colour White() {
     EAGL::Colour white;

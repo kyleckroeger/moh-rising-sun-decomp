@@ -8,7 +8,7 @@
 #include "FESimpleImage.h"
 #include "FEImage.h"
 #include "PackageHandlers.h"
-#include "GameSettingsViews.h"
+#include "GameSettings.h"
 #include "PlayerObject.h"
 
 int HandlerHUDPreferences::HandleEvent(unsigned int event, FEObject *, unsigned long) {

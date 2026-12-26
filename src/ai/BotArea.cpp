@@ -12,13 +12,9 @@
 #include "SceneNode.h"
 #include "AIFloodSearch.h"
 #include "LevelAllocationScope.h"
+#include <math.h>
+#include "GameSettings.h"
 
-extern "C" {
-void *DWI_alloc(const char *, int, int);
-int DWI_free(void *);
-float sqrtf(float);
-}
-void DebugMsg(const char *, ...);
 int IsPointVisible(const CVector3 &, const CVector3 &);
 int FindContainingArea(CVector3 &);
 int TeammateUsingCoverPoint(int, CBotObject *);
@@ -32,7 +28,6 @@ void SetupAreaEdge(CAreaPathNode *, int, int);
 void CalcCheckEdges(CAreaEdge *);
 void CalculateOpenRatio(CAreaPathNode *);
 
-extern int g_bTeamDM;
 extern int g_NumBotsCreated;
 
 static float s_unknown2550 = 0.5f; // No surviving function uses it.

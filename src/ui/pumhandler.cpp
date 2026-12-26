@@ -30,7 +30,6 @@
 
 extern "C" int isdigit(int);
 extern int g_NumPlayers, g_bInMultiplayerMode, g_bCoopMultiplayer;
-void *TLT_LoadFileFromSystemBigFile(const char *, int *);
 void ShutdownSubtitles();
 void StartupSubtitles();
 void PrintSubtitle(char *, float, CColor, PopUpMessageHandler *);

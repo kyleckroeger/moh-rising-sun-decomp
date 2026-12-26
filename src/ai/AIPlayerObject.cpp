@@ -10,6 +10,7 @@
 #include "AIFilterGlobal.h"
 #include "PlayerObject.h"
 #include "ScriptTimers.h"
+#include "GameSettings.h"
 
 CAIPlayerObject::CAIPlayerObject(void *owner)
     : CAIObject(((CAIFilterObject *)owner)->scriptObject) {
@@ -19,8 +20,6 @@ CAIPlayerObject::CAIPlayerObject(void *owner)
 
 CAIPlayerObject::~CAIPlayerObject() {}
 
-extern int g_bCoopMultiplayer;
-extern int g_bInMultiplayerMode;
 
 void CAIPlayerObject::UpdateFromGameObject(IMovingSceneNode *node) {
     CAIObject::UpdateFromGameObject(node);

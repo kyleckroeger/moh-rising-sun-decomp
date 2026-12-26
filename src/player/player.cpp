@@ -65,38 +65,27 @@
 #include <algorithm>
 #include <string.h>
 #include <stdio.h>
+#include <math.h>
+#include "Proximity.h"
+#include "ScriptSystem.h"
 
-float MathFunRandomReal(float, float);
-void DebugMsg(const char *, ...);
 void PlayBulletWhizBys(IMovingSceneNode *, CBullet *);
 extern int g_bMPEndLevel;
 void RestartPlayer(CPlayerObject *, bool, unsigned char);
-int BSObjectTriggerEvent(BSObject *, unsigned short, void *, BSObject *, bool);
 extern int g_levelWeaponSetID;
 extern CStaticObject *g_pStaticObjectMuzzleFlashNPC;
 extern "C" double fabs(double);
-extern "C" float cosf(float);
 extern "C" float acosf(float);
 extern "C" float powf(float, float);
-float MathFunAtan2F(float, float);
 void SlowMOH_Start(float, float, float, float, BSObject *);
-void TriggerActivateMessages(BSGO_Basic *, bool);
 void DisplayHint();
 extern int g_bInMultiplayerMode, g_bCoopMultiplayer;
-float MathFunRandomRealSigned(float, float);
 DumpObject *HitDumpObject(CStaticObject *, PickupInfo *);
-int BSSendMessage(unsigned short, BSObject *, TriggerObject *, BSObject *, void *);
-void *BSEventGetEventMemoryBlock(unsigned int);
-extern int g_bTeamDM;
-extern "C" float sqrtf(float);
-extern int g_NumPlayers;
 int SearchForClosestMachineGun(ISceneNode *, float);
 extern "C" float atan2f(float, float);
 void MakeNoise(ISceneNode *, int, float, int);
 CThrownObject *CreateSpecialThrownObject(TriggerObject *, int, int);
-extern CCamera g_camera;
 extern "C" float asinf(float);
-extern "C" int sprintf(char *, const char *, ...);
 extern int g_NumBotsCreated;
 
 static int RESPAWN_FIRE_DELAY = 0;

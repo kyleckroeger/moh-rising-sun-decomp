@@ -6,12 +6,15 @@
 class MaterialAnim {
   public:
     void Update(float);
-    unsigned int unknown00[4];
+    float rate;                         // +0x00
+    int mode;                           // +0x04: 1 repeats, 2 goes back and forth and 3 stands still.
+    int reverse;                        // +0x08: set on the way back of mode 2.
+    float frame;                        // +0x0c
     unsigned int updateFrame;           // +0x10
-    _STL::vector<void *> *bindings;     // +0x14: the matrices of the model's "MatAnim" variables.
+    _STL::vector<void *> *bindings;     // +0x14: the matrices of the model's "MatAnim" variables, CMatrix each.
     int part, group, index, count;      // The model, its group and the variable's number, then the entries.
-    struct Entry {
-        unsigned int words[7];
+    struct Key {
+        float u, v, scaleU, scaleV, x, y, z;
     } entries[1]; // Variable length.
 };
 struct MaterialAnimList {

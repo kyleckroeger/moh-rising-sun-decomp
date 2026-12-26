@@ -6,8 +6,8 @@
 #include "PackageHandlers.h"
 #include "GameSettings.h"
 #include <stdio.h>
+#include "DebugMsg.h"
 
-void DebugMsg(const char *, ...);
 
 HandlerDifficulty::HandlerDifficulty() {
     buttonHashes[0] = FEHashUpper("Easy text");

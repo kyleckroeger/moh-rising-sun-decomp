@@ -15,13 +15,10 @@
 #include "ScriptTimers.h"
 #include "Shell.h"
 #include "WorldObject.h"
-extern "C" float sqrtf(float);
+#include "ScriptSystem.h"
 extern "C" int rand();
 class CAIObject;
 void MakeNoise(void *, CAIObject *, const CVector3 &, int, float, bool, int);
-void *BSEventGetEventMemoryBlock(unsigned int);
-extern int g_bInMultiplayerMode;
-extern int g_bCoopMultiplayer;
 extern ISceneNode *g_pDirectHitNode;
 
 CExplosion::CExplosion(CScene &scene, const CVector3 &position, float radius,

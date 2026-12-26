@@ -5,6 +5,5 @@
 #include "DrawContext.h"
 #include "StaticScreen.h"
 
-void WaitScreen();
 
 #endif

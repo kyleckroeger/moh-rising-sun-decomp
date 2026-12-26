@@ -4,8 +4,6 @@
 #include "FEEvent.h"
 #include "FEngMemory.h"
 
-extern "C" void *DWI_alloc(const char *, int, int);
-
 // Stand-ins for two functions the original linker dropped: the pool holds these two labels before SetCount's.
 // FEEvent.cpp's other allocations are of event arrays, so these are too; the rest is unknown.
 void *RemovedFunction1(unsigned long count) { return new ("source/FEngine/FEEvent.cpp:36") FEEvent[count]; }

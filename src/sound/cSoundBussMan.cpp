@@ -7,8 +7,8 @@
 #include "SoundBuss.h"
 #include "PlacementNew.h"
 #include "SoundQueue.h"
+#include "DebugMsg.h"
 
-void DebugMsg(const char *, ...);
 
 cSoundBuss *g_pFreeBussList = 0;
 cSoundBuss g_AllBusses[32];

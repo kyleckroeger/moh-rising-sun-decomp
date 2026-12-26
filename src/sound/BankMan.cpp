@@ -7,8 +7,6 @@
 #include "SND.h"
 #include <string.h>
 
-extern "C" void *DWI_alloc(const char *, int, int);
-
 BankMan::BankMan() {
     count = 0;
     asyncBank = -1;

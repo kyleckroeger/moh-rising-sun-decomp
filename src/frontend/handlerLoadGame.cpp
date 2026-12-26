@@ -7,7 +7,6 @@
 #include "FEImage.h"
 #include "PackageHandlers.h"
 #include "GameSettings.h"
-#include "GameSettingsViews.h"
 #include "PauseMenu.h"
 #include "Shell.h"
 #include "SwapDiscs.h"
@@ -25,7 +24,6 @@ int HandlerLoadGame::HandleEvent(unsigned int event, FEObject *object, unsigned 
     return 0;
 }
 
-extern int g_bCoopMultiplayer;
 int LevelExistsOnCurrentDisc(int, int);
 void HandlerLoadGame::OnAccept() {
     unsigned int player = (g_bCoopMultiplayer || g_Shell.inCoop) ? g_Shell.coopPausePlayer : 0;

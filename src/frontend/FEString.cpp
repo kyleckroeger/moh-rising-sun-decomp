@@ -5,8 +5,6 @@
 
 FEStringLabelCallback *FEString::pLabelCallback = 0;
 
-extern "C" void *DWI_alloc(const char *, int, int);
-
 FEString::FEString(const FEString &other, bool deep) : FEObject(other, deep), label(0), text(other.text) {
     unknown_68 = other.unknown_68;
     unknown_6c = other.unknown_6c;

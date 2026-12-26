@@ -23,7 +23,6 @@ typedef _STL::map<int, _LocationTargetInfo> TargetMap;
 extern TargetMap g_registered_targets;
 extern int g_iMsgVerbosityLevel;
 extern int Gameloop_QueryState();
-extern void DebugMsg(const char *, ...);
 
 int g_iAIObjectCount = 0;
 static CAIObject *g_paioAIObjectListStart = 0;

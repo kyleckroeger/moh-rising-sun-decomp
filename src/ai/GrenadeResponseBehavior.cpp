@@ -13,6 +13,7 @@
 #include "Bullet.h"
 #include "AITargeting.h"
 #include "BSGameObject.h"
+#include "ObjCreateLists.h"
 
 static inline void SetGrenadeHandled(CThrownBullet *bullet, bool handled) {
     bullet->beingHandled = handled;
@@ -230,8 +231,6 @@ void CGrenadeResponseBehavior::GrenadeAlive(CThrownBullet *bullet) {
         g_ActiveGrenades.push_back(record);
 }
 
-void DebugMsg(const char *, ...);
-
 void CGrenadeResponseBehavior::GrenadeDestroyed(CThrownBullet *bullet) {
     DebugMsg("Grenade destroyed %p\n", bullet);
     RespondingAIs::iterator it;
@@ -272,8 +271,6 @@ int CGrenadeResponseBehavior::IsBeingHandled(CThrownBullet *bullet) {
     }
     return 0;
 }
-
-extern "C" float sqrtf(float);
 
 static inline void SetDiff(CVector3 &r, const CVector3 &a, const CVector3 &b) {
     r.x = a.x - b.x;
@@ -339,7 +336,6 @@ bool InDanger(CSoldierObject *soldier, CThrownBullet *grenade) {
     return DistanceSquaredToGrenade(soldier, grenade) < 36.0f;
 }
 
-extern BSGO_Basic *g_pGermanList;
 
 void CGrenadeResponseBehavior::UpdateGrenade(CThrownBullet *bullet) {
     ActiveGrenades::iterator it;

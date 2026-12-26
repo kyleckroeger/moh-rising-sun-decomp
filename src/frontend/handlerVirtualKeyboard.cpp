@@ -9,7 +9,6 @@
 #include "Shell.h"
 #include "GameSettings.h"
 #include <stdio.h>
-#include "GameSettingsViews.h"
 #include "PauseMenu.h"
 #include <string.h>
 

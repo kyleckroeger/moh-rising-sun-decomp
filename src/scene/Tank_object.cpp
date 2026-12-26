@@ -77,9 +77,6 @@ void CTankObject::UpdateAI(float dt) {
 void CTankObject::AttemptUpdate(float dt) { CHierObject::AttemptUpdate(dt); }
 void CTankObject::CommitUpdate() { CHierObject::CommitUpdate(); }
 
-long long MathFunGetRandomPercent();
-int MathFunTestPercent(long long, long long);
-
 void CTankObject::HandleBulletCollision(CBullet *bullet, const CCollision &collision) {
     if (bullet->AsProjectile()) {
         CMatrix matrix;

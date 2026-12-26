@@ -15,10 +15,10 @@
 #include "DrawContext.h"
 #include "Toilet.h"
 #include "Volume.h"
+#include "DebugMsg.h"
+#include "MathFun.h"
+#include "CDB.h"
 
-void DebugMsg(const char *, ...);
-float MathFunRandomRealSigned(float, float);
-float MathFunRandomReal(float, float);
 
 static inline unsigned int PackColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
     return r << 24 | g << 16 | b << 8 | a;
@@ -97,18 +97,13 @@ void CDecalManager::Reset() {
     ClearDecals();
     g_scene.Add(*GetSingleton(), 0);
 }
-struct DecalSurface {
-    unsigned char unknown_0[12];
-    short side;
-    unsigned short surfaceType;
-};
 void CDecalManager::AddBulletDecal(const CCollision &collision, bool flag) {
     const SClsnContact *contact = collision.contacts;
     if (contact) {
-        DecalSurface *surface = (DecalSurface *)contact->feature;
+        CDBTri *surface = (CDBTri *)contact->feature;
         unsigned int crc = 0;
         if (surface)
-            crc = CSurfaceType::GetDecalCRC(surface->surfaceType, surface->side >= 0);
+            crc = CSurfaceType::GetDecalCRC(surface->surface, surface->flags >= 0);
         CDecalManager *manager = GetSingleton();
         Decal *decal = manager->AcquireDecal(crc);
         if (decal)

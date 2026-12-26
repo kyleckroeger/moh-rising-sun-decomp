@@ -1,5 +1,7 @@
 // AI-assisted reconstruction from GR8E69. See docs/Behaviors.md.
 #include "AIPathSearch.h"
+#include "DebugMsg.h"
+#include <math.h>
 
 void CSplinePath::SplineSetup(CVector3 &start, CVector3 &end, CAreaSearchNode *first) {
     CAreaSearchNode *next = (CAreaSearchNode *)first->GetNextElement();
@@ -15,7 +17,6 @@ void CSplinePath::SplineSetup(CVector3 &start, CVector3 &end, CAreaSearchNode *f
     sampleCount = 0;
 }
 
-void DebugMsg(const char *, ...);
 
 void CSplinePath::AddSplinePoint(CAreaSearchNode *node, CAreaPathNode *area) {
     CVector3 point;
@@ -50,7 +51,6 @@ static inline void Sum(CVector3 &v, const CVector3 &a, const CVector3 &b,
     v.z = a.z + b.z + c.z + d.z;
 }
 
-extern "C" float sqrtf(float);
 bool ClipLineToBorderEdge(CAreaPathNode *, CVector3 &, CVector3 &, CAreaPathNode **);
 
 static inline void Subtract(CVector3 &delta, const CVector3 &a, const CVector3 &b) {

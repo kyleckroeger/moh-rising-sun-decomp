@@ -23,19 +23,16 @@
 #include <math.h>
 #include <stdio.h>
 #include <string.h>
+#include "Toilet.h"
 
 extern "C" unsigned int OSGetSoundMode();
-extern "C" void *DWI_alloc(const char *, int, int);
-extern "C" int DWI_free(void *);
 extern unsigned char SoundBankHeapStart[], SoundBankHeapSize[]; // from the linker script; the size is the symbol's address
 extern int g_bInMultiplayerMode, g_bCoopMultiplayer;
 extern float BOT_RUNSPEED;
 void MakeNoise(ISceneNode *, int, float, int);
-void TLT_ForceLoadFileNormalLocked(bool);
-unsigned char *TLT_LoadFileNormal(const char *, int *, int);
 
 bool MusicPaused = false;
-static unsigned char *g_pUbr = 0, *g_pMpf = 0; // the level's sound table and music map
+static void *g_pUbr = 0, *g_pMpf = 0; // the level's sound table and music map
 cSoundMan g_SoundMan __attribute__((aligned(32))); // 24 bytes stay free before it
 static AmbientStreamSoundEvent gAmbientTrackEvent;
 static int g_hAmbientTrack = -12;
@@ -170,7 +167,7 @@ void LoadLevelSoundModules(int level, int variant) {
     char music[256], stream[256];
     sprintf(music, "data\\%d\\%d_%d\\sound\\main.mus", level, level, variant);
     music_Init(music, 0);
-    g_SoundMan.InitLevel(g_pUbr, 0, level, variant);
+    g_SoundMan.InitLevel((unsigned char *)g_pUbr, 0, level, variant);
     sprintf(stream, "data\\%d\\%d_%d\\sound\\%d%dStr.ast", level, level, variant, level, variant);
     g_SoundMan.LoadLevelStreamFile(stream);
     g_OneShotBankID = -1;

@@ -28,9 +28,9 @@
 #include "AIFilterGlobal.h"
 #include "SceneNode.h"
 #include <stdlib.h>
+#include "Proximity.h"
 
 extern int g_NumPlayers, g_bTeamDM;
-extern CAnimObjectFactory g_AnimObjFactory;
 void InitBotAreaData();
 void CleanBotAreaData();
 void FindJumpConnections2();
@@ -39,8 +39,6 @@ void ShrinkAreaMesh();
 void FixDuplicateNames();
 void *GetBotMem();
 void *CreateBot(TriggerObject *, int, LevelFileContentsStruct_ *);
-void ForceUpdateProximityTriggerStatus(BSGO_Basic *, bool);
-void DebugMsg(const char *, ...);
 unsigned char *CollisionTableEntry(EClsnId, EClsnId);
 int SearchForClosestMachineGun(ISceneNode *, float);
 

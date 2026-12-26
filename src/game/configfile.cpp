@@ -4,13 +4,10 @@
 #include <stdlib.h>
 #include <string.h>
 #include "ConfigFile.h"
+#include "Toilet.h"
+#include "DebugMsg.h"
 
-extern "C" int strcasecmp(const char *, const char *);
 extern "C" int strncasecmp(const char *, const char *, size_t);
-
-void *TLT_LoadFileNormal(const char *, int *, int);
-void TLT_CloseFile(void *);
-void DebugMsg(const char *, ...);
 
 static char *SkipToEOL(char *p) {
     if (p) {

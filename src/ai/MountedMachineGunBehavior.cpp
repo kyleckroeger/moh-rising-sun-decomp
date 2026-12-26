@@ -11,14 +11,10 @@
 #include "AIFilterGlobal.h"
 #include "SceneNode.h"
 #include "CMatrix.h"
+#include <math.h>
+#include "LevelAllocationScope.h"
+#include "GameSettings.h"
 
-extern "C" {
-float sqrtf(float);
-float cosf(float);
-const char *DWI_getallocid();
-void DWI_setallocid(const char *);
-}
-extern int g_NumPlayers;
 
 // The highest bid for a gun and who made it.
 struct MMGBidInfo {

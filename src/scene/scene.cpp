@@ -17,8 +17,8 @@
 #include "ScriptTimers.h"
 #include "WorldObject.h"
 #include <math.h>
+#include "ScriptSystem.h"
 
-void *BSEventGetEventMemoryBlock(unsigned int);
 extern unsigned char g_theCollisionTable[1035];
 
 // The shortest slice of time that Update simulates. Name inferred.

@@ -8,7 +8,6 @@
 #include <stdio.h>
 #include <string.h>
 #include "handlers/MPMenuSetup.h"
-#include "GameSettingsViews.h"
 #include "GameSettings.h"
 #include "SwapDiscs.h"
 

@@ -3,13 +3,13 @@
 #ifndef GAME_GAME_OBJECT_FACTORY_H
 #define GAME_GAME_OBJECT_FACTORY_H
 #include "IGameObject.h"
+#include "DebugMsg.h"
 #include "PlacementNew.h"
 #include <string.h>
 
 // Bytes around each object in the pool; defined outside GameObjectFactory.cpp.
 extern const int BUFSTART_PADSIZE;
 extern const int BUFEND_PADSIZE;
-void DebugMsg(const char *, ...);
 class CGameObjectFactory;
 // The sixteen bytes before each pool object. Serial 0 marks a free record.
 struct GameObjectRecord {

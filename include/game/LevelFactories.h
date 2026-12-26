@@ -4,8 +4,7 @@
 #include "BulletFactory.h"
 #include "StaticObjectFactory.h"
 #include "AnimObjectFactory.h"
-// Only the static calls are needed here. GlareManager.h uses the SDK types.
-#include "Glare.h"
+#include "GlareManager.h"
 namespace AI {
     void Initialize();
     void Restart();

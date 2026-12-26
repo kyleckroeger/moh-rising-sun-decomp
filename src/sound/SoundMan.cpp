@@ -9,10 +9,9 @@
 #include "SND.h"
 #include "EACore.h"
 #include <stdio.h>
+#include "MathFun.h"
+#include "Toilet.h"
 
-bool TLT_FileExists(const char *);
-extern "C" int DWI_free(void *);
-long long MathFunRandomI64(long long, long long);
 
 cSoundMan::cSoundMan()
     : columns(0), hasBankTable(0), field_80b4(1.0f), soundVolume(1.0f) {

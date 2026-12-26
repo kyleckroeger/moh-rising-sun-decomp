@@ -12,7 +12,7 @@
 #include "MoviePlayerAlloc.h"
 #include "CRC.h"
 #include "PauseMenu.h"
-#include "GameSettingsViews.h"
+#include "GameSettings.h"
 #include "PackageHandlers.h"
 #include "ShellManager.h"
 #include "Shell.h"
@@ -25,12 +25,12 @@
 #include "FrameSound.h"
 #include "SoundControls.h"
 #include <string.h>
+#include "DebugMsg.h"
+#include "LoadingScreenDrawing.h"
+#include "EACore.h"
+#include "Proximity.h"
 
-void DebugMsg(const char *, ...);
-void WaitScreen();
-extern "C" void SYNCTASK_run(int);
 extern float g_frameDel;
-extern IMovingSceneNode *g_pTriggeringPlayer;
 
 static int g_iWaitCount = 0;
 

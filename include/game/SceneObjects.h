@@ -36,7 +36,6 @@ void CreateSubHierObject(CHierObject *, int, int, unsigned int, int, int);
 void CreateSubHierAnimObject(CHierObject *, int, int, unsigned int, int, int, int);
 int *CreateObject(TriggerObject *, int, int, int, void *);
 
-#include "Glare.h"
 
 #include "AnimShape.h"
 

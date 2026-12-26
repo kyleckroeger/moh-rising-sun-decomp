@@ -20,14 +20,10 @@
 #include "Weapon.h"
 #include "BotArea.h"
 #include "MPWeaponSet.h"
+#include <math.h>
+#include "GameSettings.h"
 
-extern "C" float sqrtf(float);
 extern "C" float atan2f(float, float);
-void DebugMsg(const char *, ...);
-float MathFunRandomRealSigned(float, float);
-long long MathFunRandomI64(long long, long long);
-int MathFunRandomSign();
-int MathFunRandomSignOrZero();
 int StealthLook2(short, const CVector3 &, const CVector3 &, CVector3 &);
 int FindCover2(int, const CVector3 &, CBotObject *, sCoverData &);
 int FindThreatPoints2(int, float, CBotObject *);
@@ -35,7 +31,6 @@ int FindBotRespawn(CBotObject *, CMatrix &);
 bool ClipLineToBorderEdge(CAreaPathNode *, CVector3 &, CVector3 &, CAreaPathNode **);
 int IsPointVisible(const CVector3 &, const CVector3 &);
 
-extern int g_bTeamDM;
 extern int g_bUseWeaponSet;
 extern int g_NumBotsCreated;
 extern float g_ftMinAimDist;

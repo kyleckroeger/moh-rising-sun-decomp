@@ -3,8 +3,6 @@
 #include "FEPackage.h"
 #include <string.h>
 
-extern "C" void *DWI_alloc(const char *, int, int);
-
 void FEMsgTargetList::Allocate(unsigned long size) {
     if (size == 0) {
         if (targets) delete[] targets;

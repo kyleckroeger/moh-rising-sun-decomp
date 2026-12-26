@@ -6,7 +6,6 @@
 #include <stdio.h>
 #include <string.h>
 
-extern "C" int strcasecmp(const char *, const char *);
 
 BSClass_struct *g_pcClassList;
 

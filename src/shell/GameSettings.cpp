@@ -12,31 +12,40 @@
 #include "FEString.h"
 #include "FESimpleImage.h"
 #include "FEImage.h"
-#include "GameSettingsViews.h"
+#include "ConfigFile.h"
+#include "GameSettings.h"
+#include "MohLoader.h"
+#include "ShellManager.h"
 #include <stdio.h>
 #include <string.h>
+#include "SoundControls.h"
+#include "PauseMenu.h"
 #include "Shell.h"
 #include "PlayerObject.h"
 #include "SceneNode.h"
 #include "Objectives.h"
 #include "ScriptFog.h"
 #include "TriggerObject.h"
-#include "SoundControls.h"
 #include "Fog.h"
 #include "CVector3.h"
 #include "CQuaternion.h"
 #include "CMatrix.h"
 #include "SaveGameKeyboardPopup.h"
+#include "ScriptSystem.h"
 
 // Like DebugMsg, this discards its arguments.
 inline void iDebugMsg(const char *, ...) {}
-void DebugMsg(const char *, ...);
 extern int g_bMPEndLevel;
+extern "C" unsigned int OSGetSoundMode(void);
+extern "C" void OSSetSoundMode(unsigned int);
+extern "C" unsigned char OSGetLanguage(void);
+// Absolute linker symbol: the loader's reservation for SCoreGameSettings.
+extern char GameSettingReserve[];
+#define IsCoop() (g_Shell.inCoop || g_bCoopMultiplayer)
 extern KEYMAP g_keymap[64];
 extern KEYMAP g_config_keymap[4][64];
 // A resource record holding a counted list of compartment IDs.
 struct CompartmentListEntry { int unknown_0; unsigned int count; int ids[1]; };
-extern "C" int strcasecmp(const char *, const char *);
 extern "C" int atoi(const char *);
 
 // Nothing left in the game uses this. It is a public constant because the startup function has its name.
@@ -1003,7 +1012,6 @@ void CGameSettings::RestoreProfileDevices() {
     for (int i = 0; i < 4; i++) profile->profiles[i].device = profileDevice[i];
 }
 
-int BSSendMessage(unsigned short, BSObject *, TriggerObject *, BSObject *, void *);
 
 static inline void RestoreFogStart(float start) {
     g_fog.start = start;

@@ -4,7 +4,6 @@
 
 extern "C" {
 extern int ticks;
-extern int TIMERhz;
 }
 extern int tickval;
 

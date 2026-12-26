@@ -15,13 +15,12 @@
 #include <list>
 #include <algorithm>
 #include "LevelAllocationScope.h"
+#include "MathFun.h"
 
 typedef _STL::list<CCoverPoint *> CoverPointList;
 extern int g_bInMultiplayerMode, g_bCoopMultiplayer;
 CCoverPoint *ChooseCoverPointByType(const CVector3 &, const CVector3 *, ECoverPointSelectionType, float, float, CAIObject *);
 CCoverPoint *GetClosestUsableCoverPoint(const CVector3 &, float, CAIObject *);
-int MathFunCloseToZero(float, float);
-void DebugMsg(const char *, ...);
 
 CCoverpointBehavior::CCoverpointBehavior()
     : heuristicScore(0.0f), coverScript(0), arrived(0), stopping(0), ended(0), coverPoint(0), soldier(0), field30(0.0f), forced(0) {}

@@ -1,8 +1,8 @@
 // AI-assisted reconstruction from GR8E69. See docs/Loading.md.
 #include "FontDriver.h"
+#include "EACore.h"
 
 extern "C" {
-void MEM_copy(void*, const void*, int);
 
 void FONT_installdriver(FONTDRIVER* driver) {
     FONTcurrentdriver = driver;

@@ -8,7 +8,7 @@
 #include "MemoryCardDevice.h"
 #include "Objectives.h"
 #include <stdio.h>
-extern "C" int CARDProbeEx(int, int *, int *);
+#include "RealmcGCDriver.h"
 
 static int gs_bChangeOfState = 0;
 CMCDevice gs_cards[2];

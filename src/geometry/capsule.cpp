@@ -67,7 +67,6 @@ EClsnState CVolCapsule::TestCollision(const CVolBox &other, CCollision &collisio
 
 // A sphere is tested from its centre to the nearest point on the
 // line.
-extern "C" float sqrtf(float);
 
 static inline void SetSub(CVector3 &r, const CVector3 &a, const CVector3 &b) {
     r.x = a.x - b.x;

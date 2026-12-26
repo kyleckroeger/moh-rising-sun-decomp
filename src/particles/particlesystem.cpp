@@ -22,12 +22,11 @@
 #include "Box.h"
 #include "CollisionMath.h"
 #include "MatrixProduct.h"
+#include "MathFun.h"
 
 using namespace EAGL;
 using namespace EAGLInternal;
 
-extern "C" float sqrtf(float);
-unsigned int MathFunRandomUI32Raw();
 extern float g_frameDel;
 
 struct ParticleInitData {
