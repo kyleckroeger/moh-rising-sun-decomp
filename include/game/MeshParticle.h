@@ -1,7 +1,7 @@
 // AI-assisted reconstruction from GR8E69. See docs/ParticleRecipes.md.
 #ifndef GAME_MESH_PARTICLE_H
 #define GAME_MESH_PARTICLE_H
-#include "ParticleRecipe.h"
+#include "CVector3.h"
 #include <list>
 struct MeshParticleColor {
     float r, g, b, a;
@@ -25,7 +25,8 @@ class MeshParticle {
     CVector3 angles, angularVelocity;
     float life, lifeRate, scale, scaleRate;
     MeshParticle() {}
-    MeshParticle(const MeshParticle &);
 } __attribute__((aligned(16)));
 typedef char MeshParticleSizeCheck[sizeof(MeshParticle) == 112 ? 1 : -1];
+typedef _STL::list<MeshParticle, _STL::allocator<MeshParticle> > MeshParticleList;
+typedef _STL::_List_iterator<MeshParticle, _STL::_Nonconst_traits<MeshParticle> > MeshParticleIterator;
 #endif

@@ -41,7 +41,7 @@ and the scene links nodes through them (see [Scene node lists](#scene-node-lists
 ## Declarations
 
 `include/game/SceneNode.h` declares `ISceneNode` and `IMovingSceneNode`;
-`include/game/ParticleRecipe.h` declares `IParticleSystem`. Both use
+`include/game/IParticleSystem.h` declares `IParticleSystem`. Both use
 `#pragma interface`, like the observer headers, so no accepted object emits a
 table, except that `src/game/Screen.cpp` owns the kept copies of `ISceneNode`'s table and inline virtuals. `MovingSceneNode.h` and
 `Scene.h` hold `IMovingSceneNode` and `CScene`; `SceneNode.h` includes both. The headers were generated from the table entries. Method names, parameter
@@ -122,7 +122,7 @@ objects, and the complete rebuilt analysis image is identical.
 | `Screen` | `0x80279220` | 1 | 52 |
 | `Screen` | `0x802792b4`-`0x802793ec` | 42 | 312 |
 | `moving_node_light_defaults` | `0x802797fc`-`0x8027982c` | 8 | 48 |
-| `moving_node_transform_defaults` | `0x80279950`-`0x80279984` | 13 | 52 |
+| `meshparticlesystem` | `0x80279950`-`0x80279984` | 13 | 52 |
 | `moving_node_reset` | `0x8027ab08` | 1 | 4 |
 
 Most defaults are empty or return a constant: `Constrain` returns 1,

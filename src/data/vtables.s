@@ -511,46 +511,6 @@ begin_table _vt.15CParticleSystem
     method UseFade__C15CParticleSystem
 end_table _vt.15CParticleSystem
 
-begin_table _vt.18MeshParticleSystem
-    scene_lifetime mark=18MeshParticleSystem, type=18MeshParticleSystem, destroy=18MeshParticleSystem, event=18MeshParticleSystem
-    scene_begin begin=18MeshParticleSystem
-    scene_collision
-    scene_commit draw=18MeshParticleSystem, attach=18MeshParticleSystem, detach=18MeshParticleSystem
-    scene_bounds
-    scene_axes
-    scene_visibility visible=18MeshParticleSystem, get=18MeshParticleSystem
-    scene_script
-    scene_node_casts moving=16IMovingSceneNode
-    scene_player_casts
-    scene_other_casts
-    scene_properties
-    moving_forces reset=15IParticleSystem
-    moving_transform set=18MeshParticleSystem
-    moving_rotate
-    moving_basis
-    moving_light
-    moving_player
-    method Init__18MeshParticleSystemP12CParticleDef
-    method Reload__18MeshParticleSystem
-    method DeActivate__18MeshParticleSystem
-    method Terminate__18MeshParticleSystem
-    method Stop__18MeshParticleSystem
-    method Start__18MeshParticleSystem
-    method IsEternal__C18MeshParticleSystem
-    method IsActive__C18MeshParticleSystem
-    method IsDying__C18MeshParticleSystem
-    method IsMoving__C18MeshParticleSystem
-    method IsRotating__C18MeshParticleSystem
-    method IsDestroyable__C18MeshParticleSystem
-    method SetDestroyable__18MeshParticleSystemb
-    method GetDef__C18MeshParticleSystem
-    method Profile__15IParticleSystemb
-    method AsProceduralParticleSystem__15IParticleSystem
-    method AsProceduralParticleSystem__C15IParticleSystem
-    method AsMeshParticleSystem__18MeshParticleSystem
-    method AsMeshParticleSystem__C18MeshParticleSystem
-end_table _vt.18MeshParticleSystem
-
 begin_table _vt.15IParticleSystem
     scene_lifetime type=15IParticleSystem, destroy=15IParticleSystem
     scene_begin

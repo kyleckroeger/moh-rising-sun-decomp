@@ -410,7 +410,7 @@ class GeometryEffects(unittest.TestCase):
             r.call('DrawParticles__18MeshParticleSystemR12CDrawContextPPv', CTX, TABLE)
             return r.trace, r.rd(CTX + 192)
 
-        self.assertEqual(self.check('meshparticle_draw_particles', draw), ([
+        self.assertEqual(self.check('meshparticlesystem', draw), ([
             ('angles', 0.25, 0.5, 0.75),
             ('part', 0, (2,), (10, 20, 30)),
             ('part', 1, (2,), (10, 20, 30))

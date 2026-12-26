@@ -9,6 +9,7 @@
 #include "DwiNew.h"
 #include "ParticleClock.h"
 #include "ParticleRecipe.h"
+#include "MeshParticleSystem.h"
 #include "TriggerObject.h"
 
 typedef _STL::map<unsigned int, CParticleDef *> ParticleDefs;

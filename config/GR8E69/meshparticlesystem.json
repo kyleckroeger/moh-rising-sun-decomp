@@ -1,0 +1,584 @@
+{
+  "id": "meshparticlesystem",
+  "source": "src/particles/meshparticlesystem.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80064404",
+      "size": 8244
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80299d60",
+      "size": 320
+    },
+    {
+      "name": ".bss",
+      "address": "0x802fb1b0",
+      "size": 44,
+      "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.18MeshParticleSystem",
+      "address": "0x802e1ce0",
+      "size": 872,
+      "target_name": ".data"
+    },
+    {
+      "name": ".ctors",
+      "address": "0x802959c4",
+      "size": 4
+    },
+    {
+      "name": ".gnu.linkonce.t.Halt__16IMovingSceneNode",
+      "address": "0x80279950",
+      "size": 4,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.PreTransform__16IMovingSceneNodeRC7CMatrix",
+      "address": "0x80279954",
+      "size": 4,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Transform__16IMovingSceneNodeRC7CMatrix",
+      "address": "0x80279958",
+      "size": 4,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Move__16IMovingSceneNodeRC8CVector3",
+      "address": "0x8027995c",
+      "size": 4,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Rotate__16IMovingSceneNodeRC8CVector3f",
+      "address": "0x80279960",
+      "size": 4,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Pitch__16IMovingSceneNodef",
+      "address": "0x80279964",
+      "size": 4,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Roll__16IMovingSceneNodef",
+      "address": "0x80279968",
+      "size": 4,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Yaw__16IMovingSceneNodef",
+      "address": "0x8027996c",
+      "size": 4,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.SetPosition__16IMovingSceneNodeRC8CVector3",
+      "address": "0x80279970",
+      "size": 4,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.SetBasis__16IMovingSceneNodeRC8CVector3N21",
+      "address": "0x80279974",
+      "size": 4,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Orthonormalize__16IMovingSceneNode",
+      "address": "0x80279978",
+      "size": 4,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.AsMovingNode__16IMovingSceneNode",
+      "address": "0x8027997c",
+      "size": 4,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.AsMovingNode__C16IMovingSceneNode",
+      "address": "0x80279980",
+      "size": 4,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.__12MeshParticleRC12MeshParticle",
+      "address": "0x80279984",
+      "size": 280,
+      "target_name": ".text"
+    }
+  ],
+  "functions": [
+    {
+      "name": "Init__18MeshParticleSystem",
+      "address": "0x80064404",
+      "size": 260,
+      "binding": 1
+    },
+    {
+      "name": "DeInit__18MeshParticleSystem",
+      "address": "0x80064508",
+      "size": 140,
+      "binding": 1
+    },
+    {
+      "name": "AllocSystem__18MeshParticleSystemi",
+      "address": "0x80064594",
+      "size": 144,
+      "binding": 1
+    },
+    {
+      "name": "ReleaseSystem__18MeshParticleSystemP18MeshParticleSystem",
+      "address": "0x80064624",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "AllocParticle__18MeshParticleSystemRQ24_STLt4list2Z12MeshParticleZQ24_STLt9allocator1Z12MeshParticle",
+      "address": "0x80064688",
+      "size": 184,
+      "binding": 1
+    },
+    {
+      "name": "ReleaseParticle__18MeshParticleSystemRQ24_STLt4list2Z12MeshParticleZQ24_STLt9allocator1Z12MeshParticleRQ24_STLt14_List_iterator2Z12MeshParticleZQ24_STLt16_Nonconst_traits1Z12MeshParticle",
+      "address": "0x80064740",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "Create__18MeshParticleSystemP12CParticleDef",
+      "address": "0x8006479c",
+      "size": 144,
+      "binding": 1
+    },
+    {
+      "name": "__18MeshParticleSystem",
+      "address": "0x8006482c",
+      "size": 144,
+      "binding": 1
+    },
+    {
+      "name": "_._18MeshParticleSystem",
+      "address": "0x800648bc",
+      "size": 124,
+      "binding": 1
+    },
+    {
+      "name": "__nw__18MeshParticleSystemUiPv",
+      "address": "0x80064938",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "__dl__18MeshParticleSystemPv",
+      "address": "0x80064940",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "AddParticles__18MeshParticleSystemf",
+      "address": "0x80064944",
+      "size": 2256,
+      "binding": 1
+    },
+    {
+      "name": "UpdateParticles__18MeshParticleSystemf",
+      "address": "0x80065214",
+      "size": 1396,
+      "binding": 1
+    },
+    {
+      "name": "ReleaseParticles__18MeshParticleSystem",
+      "address": "0x80065788",
+      "size": 136,
+      "binding": 1
+    },
+    {
+      "name": "DrawParticles__18MeshParticleSystemR12CDrawContextPPv",
+      "address": "0x80065810",
+      "size": 464,
+      "binding": 1
+    },
+    {
+      "name": "MarkForDestruction__18MeshParticleSystemi",
+      "address": "0x800659e0",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "Destroy__18MeshParticleSystem",
+      "address": "0x80065a28",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "HandleEvent__18MeshParticleSystemP8ISubject13ESubjectEvent",
+      "address": "0x80065a8c",
+      "size": 220,
+      "binding": 1
+    },
+    {
+      "name": "BeginUpdate__18MeshParticleSystemf",
+      "address": "0x80065b68",
+      "size": 412,
+      "binding": 1
+    },
+    {
+      "name": "Draw__18MeshParticleSystemR12CDrawContext",
+      "address": "0x80065d04",
+      "size": 220,
+      "binding": 1
+    },
+    {
+      "name": "Attach__18MeshParticleSystemR10ISceneNodeP7CMatrixUi",
+      "address": "0x80065de0",
+      "size": 720,
+      "binding": 1
+    },
+    {
+      "name": "Detach__18MeshParticleSystem",
+      "address": "0x800660b0",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "IsVisible__C18MeshParticleSystemR12CDrawContext",
+      "address": "0x800660fc",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "IsDrawEnabled__C18MeshParticleSystem",
+      "address": "0x8006613c",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "SetTMLocalToWorld__18MeshParticleSystemRC7CMatrix",
+      "address": "0x80066144",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "Init__18MeshParticleSystemP12CParticleDef",
+      "address": "0x80066168",
+      "size": 296,
+      "binding": 1
+    },
+    {
+      "name": "Reload__18MeshParticleSystem",
+      "address": "0x80066290",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "DeActivate__18MeshParticleSystem",
+      "address": "0x80066294",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "Terminate__18MeshParticleSystem",
+      "address": "0x800662cc",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x80066320",
+      "size": 100,
+      "binding": 0
+    },
+    {
+      "name": "Stop__18MeshParticleSystem",
+      "address": "0x80066384",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "Start__18MeshParticleSystem",
+      "address": "0x80066394",
+      "size": 24,
+      "binding": 1
+    },
+    {
+      "name": "IsEternal__C18MeshParticleSystem",
+      "address": "0x800663ac",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "IsActive__C18MeshParticleSystem",
+      "address": "0x800663b8",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "IsDying__C18MeshParticleSystem",
+      "address": "0x800663c4",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "IsMoving__C18MeshParticleSystem",
+      "address": "0x800663d0",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "IsRotating__C18MeshParticleSystem",
+      "address": "0x800663d8",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "IsDestroyable__C18MeshParticleSystem",
+      "address": "0x800663e0",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "SetDestroyable__18MeshParticleSystemb",
+      "address": "0x800663ec",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "GetDef__C18MeshParticleSystem",
+      "address": "0x800663fc",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AsMeshParticleSystem__18MeshParticleSystem",
+      "address": "0x80066404",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "AsMeshParticleSystem__C18MeshParticleSystem",
+      "address": "0x80066408",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "_GLOBAL_.I.Init__18MeshParticleSystem",
+      "address": "0x8006640c",
+      "size": 44,
+      "binding": 0
+    },
+    {
+      "name": "Halt__16IMovingSceneNode",
+      "address": "0x80279950",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "PreTransform__16IMovingSceneNodeRC7CMatrix",
+      "address": "0x80279954",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "Transform__16IMovingSceneNodeRC7CMatrix",
+      "address": "0x80279958",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "Move__16IMovingSceneNodeRC8CVector3",
+      "address": "0x8027995c",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "Rotate__16IMovingSceneNodeRC8CVector3f",
+      "address": "0x80279960",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "Pitch__16IMovingSceneNodef",
+      "address": "0x80279964",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "Roll__16IMovingSceneNodef",
+      "address": "0x80279968",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "Yaw__16IMovingSceneNodef",
+      "address": "0x8027996c",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "SetPosition__16IMovingSceneNodeRC8CVector3",
+      "address": "0x80279970",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "SetBasis__16IMovingSceneNodeRC8CVector3N21",
+      "address": "0x80279974",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "Orthonormalize__16IMovingSceneNode",
+      "address": "0x80279978",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "AsMovingNode__16IMovingSceneNode",
+      "address": "0x8027997c",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "AsMovingNode__C16IMovingSceneNode",
+      "address": "0x80279980",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "__12MeshParticleRC12MeshParticle",
+      "address": "0x80279984",
+      "size": 280,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "TLT_FindNextResourceByType__F13TLTResourceIDP24LevelFileContentsStruct_": "0x801a9690",
+    "DWI_alloc": "0x801a8670",
+    "DWI_free": "0x801a8894",
+    "__builtin_new": "0x801a8910",
+    "__builtin_delete": "0x801a8990",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "__15IParticleSystem": "0x80066438",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "clear__Q24_STLt10_List_base2Z12MeshParticleZQ24_STLt9allocator1Z12MeshParticle": "0x802798e8",
+    "_._15IParticleSystem": "0x80066494",
+    "MathFunRandomReal__Fff": "0x80133a54",
+    "sqrtf": "0x80270538",
+    "SetFromEuler__11CQuaternionfff": "0x8007cff8",
+    "GetMatrix__C11CQuaternionR7CMatrix": "0x8007cd64",
+    "SetPos__7CMatrixRC8CVector3": "0x8007ae7c",
+    "DrawMesh__11CStaticMeshR12CDrawContextPPv": "0x8019f52c",
+    "MarkForDestruction__8ISubjecti": "0x8014ad2c",
+    "g_scene": "0x803e6d90",
+    "Remove__6CSceneR10ISceneNode": "0x80146e9c",
+    "_7CMatrix.s_TempMat": "0x802fbf00",
+    "__as__7CMatrixRC7CMatrix": "0x8007aa38",
+    "Multiply__7CMatrixRC7CMatrixT1": "0x802794b8",
+    "AddCommand__12CDrawContext11ERenderBinsRC11DrawCommand": "0x8012ea14",
+    "FindJoint__CQ34EALA9Character8SkeletonUi": "0x800826e8",
+    "AddObserver__8ISubjectP9IObserver": "0x8014ae44",
+    "Add__6CSceneR10ISceneNodeP10ISceneNode": "0x80146e08",
+    "Reset__15IParticleSystem": "0x80066540",
+    "Profile__15IParticleSystemb": "0x80066518",
+    "AsProceduralParticleSystem__15IParticleSystem": "0x8006651c",
+    "AsProceduralParticleSystem__C15IParticleSystem": "0x80066524"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "meshparticlesystem.cpp",
+  "original_file_index": 443,
+  "weak_copies": [
+    "ApplyForceTo__16IMovingSceneNodeRC8CVector3f",
+    "AsAnimObject__10ISceneNode",
+    "AsAnimObject__C10ISceneNode",
+    "AsAnimatedPlayerObject__10ISceneNode",
+    "AsAnimatedPlayerObject__C10ISceneNode",
+    "AsBotObject__10ISceneNode",
+    "AsBotObject__C10ISceneNode",
+    "AsBullet__10ISceneNode",
+    "AsBullet__C10ISceneNode",
+    "AsCollisionVolume__10ISceneNode",
+    "AsCollisionVolume__C10ISceneNode",
+    "AsHierObject__10ISceneNode",
+    "AsHierObject__C10ISceneNode",
+    "AsLight__10ISceneNode",
+    "AsLight__C10ISceneNode",
+    "AsPlayerObject__10ISceneNode",
+    "AsPlayerObject__C10ISceneNode",
+    "AsPlayerWeaponObject__10ISceneNode",
+    "AsPlayerWeaponObject__C10ISceneNode",
+    "AsProjector__10ISceneNode",
+    "AsProjector__C10ISceneNode",
+    "AsSoldierObject__10ISceneNode",
+    "AsSoldierObject__C10ISceneNode",
+    "AsStaticObject__10ISceneNode",
+    "AsStaticObject__C10ISceneNode",
+    "AsWorldObject__10ISceneNode",
+    "AsWorldObject__C10ISceneNode",
+    "AttemptUpdate__10ISceneNodef",
+    "CommitAI__10ISceneNode",
+    "CommitUpdate__10ISceneNode",
+    "Constrain__10ISceneNodef",
+    "EnterLightVolume__16IMovingSceneNodeP14BPDLightVolume",
+    "ExitLightVolume__16IMovingSceneNodeP14BPDLightVolume",
+    "GetAIDoodad__10ISceneNode",
+    "GetAIDoodad__C10ISceneNode",
+    "GetAIObject__10ISceneNode",
+    "GetAttachedLight__C10ISceneNode",
+    "GetCentroid__C10ISceneNodeR8CVector3",
+    "GetCollisionId__C10ISceneNode",
+    "GetForward__C10ISceneNodeR8CVector3",
+    "GetLightVolume__16IMovingSceneNode",
+    "GetLocalBoundingVolume__C10ISceneNodeQ210ISceneNode11EVolumeType",
+    "GetName__16IMovingSceneNode",
+    "GetPlayerIndex__16IMovingSceneNode",
+    "GetPosition__C10ISceneNodeR8CVector3",
+    "GetRightward__C10ISceneNodeR8CVector3",
+    "GetScriptObject__C10ISceneNode",
+    "GetSlot__7CMatrixUi",
+    "GetTMLocalToWorld__C10ISceneNodeR7CMatrix",
+    "GetTeam__16IMovingSceneNode",
+    "GetUpward__C10ISceneNodeR8CVector3",
+    "GetWorldBoundingVolume__C10ISceneNodeQ210ISceneNode11EVolumeType",
+    "GetWorldLinearVelocity__C10ISceneNode",
+    "HandleBulletCollision__10ISceneNodeP7CBulletRC10CCollision",
+    "OnCollision__10ISceneNodeRC10CCollision",
+    "PostUpdate__10ISceneNodef",
+    "SerializeSaveData__10ISceneNode",
+    "SetAttachedLight__10ISceneNodeP6CLightRC8CVector3",
+    "SetCollisionId__10ISceneNode7EClsnId",
+    "SetDrawEnabled__10ISceneNodeb",
+    "SetLightVolumeTransitionDuration__16IMovingSceneNodef",
+    "TriggerScriptEvent__10ISceneNodeiPvb",
+    "UpdateAI__10ISceneNodef",
+    "UpdateCollisionVolumes__10ISceneNode"
+  ]
+}

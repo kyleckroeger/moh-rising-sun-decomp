@@ -156,7 +156,7 @@ class CharacterAndRender(unittest.TestCase):
         expected = list(range(28))
         for component in (3, 7, 19, 23):
             expected[component] = 1
-        self.assertEqual(self.check("meshparticle_copy", copy), tuple(expected))
+        self.assertEqual(self.check("meshparticlesystem", copy), tuple(expected))
 
     def test_animated_player_lifetime(self):
         def lifetime(r):

@@ -10,6 +10,9 @@ public:
     void SetFromMatrix(const CMatrix &);
     float w, x, y, z;
 
+    CQuaternion() {}
+    CQuaternion(float ax, float ay, float az, float aw) : x(ax), y(ay), z(az), w(aw) {}
+
     void Set(float x, float y, float z, float w);
     void Normalize();
     void GetMatrix(CMatrix&) const;

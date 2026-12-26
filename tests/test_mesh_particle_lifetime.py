@@ -58,7 +58,7 @@ class MeshParticleLifetime(unittest.TestCase):
             expected = [("allocate", 7)]
             if storage:
                 expected += [("placement", 256, OBJECT), ("init", OBJECT, DEFINITION)]
-            self.assertEqual(self.compare("meshparticle_create", run), (storage, expected))
+            self.assertEqual(self.compare("meshparticlesystem", run), (storage, expected))
 
     def test_deinit_saves_next_before_destroy(self):
         def run(r):
@@ -79,7 +79,7 @@ class MeshParticleLifetime(unittest.TestCase):
             r.call("DeInit__" + MESH)
             return r.trace, memory(r, pool, 20)
 
-        self.assertEqual(self.compare("meshparticle_deinit", run), (
+        self.assertEqual(self.compare("meshparticlesystem", run), (
             [("destroy", OBJECT), ("destroy", OBJECT + 544), ("DWI_free", OBJECT)], bytes(20)
         ))
 
@@ -113,7 +113,7 @@ class MeshParticleLifetime(unittest.TestCase):
             return (r.trace, memory(r, OBJECT, 272), r.rd(SENTINEL), r.rd(SENTINEL + 4))
 
         for initialized in (0, 1):
-            calls, data, left, right = self.compare("meshparticle_ctor", mesh)
+            calls, data, left, right = self.compare("meshparticlesystem", mesh)
             self.assertEqual(calls.count(("matrix",)), 1 - initialized)
             self.assertEqual(calls[-1], ("allocate", 128))
             self.assertEqual((left, right), (SENTINEL, SENTINEL))
@@ -140,7 +140,7 @@ class MeshParticleLifetime(unittest.TestCase):
             return r.trace, r.rd(OBJECT + 240)
 
         for mode in (0, 1):
-            calls, flags = self.compare("meshparticle_ctor", mesh)
+            calls, flags = self.compare("meshparticlesystem", mesh)
             self.assertEqual(flags, 0xF7FFFFFF)
             self.assertEqual(calls[1:3], [("__builtin_delete", SENTINEL), ("_._" + BASE, OBJECT, 0)])
             self.assertEqual(len(calls), 3 + mode)
@@ -163,7 +163,7 @@ class MeshParticleLifetime(unittest.TestCase):
             return r.trace
 
         for count in (0, 1, 4):
-            self.assertEqual(self.compare("meshparticle_clear", run),
+            self.assertEqual(self.compare("meshparticlesystem", run),
                              [("erase", OBJECT + 208, RECORD + 128 * i) for i in range(count)])
 
     def setup_particles(self, r, values):
@@ -208,7 +208,7 @@ class MeshParticleLifetime(unittest.TestCase):
             return r.trace, r.rf(OBJECT + 228, 2), r.rf(SENTINEL + 144, 28)
 
         for timer, available, dy in ((1, True, 1), (0, False, 0), (0, True, 0), (0, True, 2)):
-            calls, state, particle = self.compare("meshparticle_ctor", run)
+            calls, state, particle = self.compare("meshparticlesystem", run)
             self.assertEqual(calls.count(("allocate", OBJECT + 208)), int(timer == 0))
             self.assertEqual(state, (0.5, 2.5 if timer else 2.0))
             if not timer and available:
@@ -245,7 +245,7 @@ class MeshParticleLifetime(unittest.TestCase):
             return r.trace, r.rf(OBJECT + 192), r.rf(OBJECT + 224, 1)[0], r.rf(second + 16, 28)
 
         for slot in (0, 1, None):
-            calls, center, radius, particle = self.compare("meshparticle_step", run)
+            calls, center, radius, particle = self.compare("meshparticlesystem", run)
             self.assertEqual(calls, [("release", first)])
             self.assertEqual(center, (2, -1, 0))
             self.assertAlmostEqual(radius, 5 ** 0.5 + (4.8 if slot is not None else 0), places=5)
