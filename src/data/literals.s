@@ -278,9 +278,6 @@ pool 802b4d34, Memory, Sphere, Buffer, MorphOps, Frustum, RightHand
 .irp addr, 802ad93c
     pool \addr, FrontEnd, FESimpleImage, BadAlloc
 .endr
-.irp addr, 802b5968
-    pool \addr, FrontEnd, FESimpleImage, BadAlloc
-.endr
 
 .irp addr, 802b2894, 802b4a74
     pool \addr, FrontEnd, BadAlloc, FESimpleImage, FEImage

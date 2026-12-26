@@ -1,31 +1,30 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/frontend-online-menus.md.
+// AI-assisted reconstruction from GR8E69; see docs/research/frontend-popup-list.md.
+#include "FEString.h"
+#include "FESimpleImage.h"
+#include "profile.h"
+#include <map>
 #include "PackageHandlers.h"
+#include "Shell.h"
+#include <string.h>
 #include "ShellListBox.h"
 #include "GameSettings.h"
 
-#include "handlers/FavoriteLabels.h"
-static const FavoriteLabel<20> editLabel __attribute__((section(".rodata.editLabel"))) = {"FAV_BUTTON_EDIT_S"};
-
-extern unsigned long sREMOVEBUTTON asm("sREMOVEBUTTON.3324");
-extern int sREMOVEBUTTONGuard asm("_.tmp_0.3325");
-extern unsigned long sEDITBUTTON asm("sEDITBUTTON.3326");
-extern int sEDITBUTTONGuard asm("_.tmp_1.3327");
-extern unsigned long sADDBUTTON asm("sADDBUTTON.3328");
-extern int sADDBUTTONGuard asm("_.tmp_2.3329");
+HandlerOnlineFavorites::HandlerOnlineFavorites() {
+    listBox = 0;
+    unknown_54 = 0;
+}
+HandlerOnlineFavorites::~HandlerOnlineFavorites() {
+    if (listBox) {
+        delete listBox;
+        listBox = 0;
+    }
+}
 
 int HandlerOnlineFavorites::HandleEvent(unsigned int event, FEObject *, unsigned long) {
-    if (!sREMOVEBUTTONGuard) {
-        sREMOVEBUTTON = FEHashUpper(removeLabel.name);
-        sREMOVEBUTTONGuard = 1;
-    }
-    if (!sEDITBUTTONGuard) {
-        sEDITBUTTON = FEHashUpper(editLabel.name);
-        sEDITBUTTONGuard = 1;
-    }
-    if (!sADDBUTTONGuard) {
-        sADDBUTTON = FEHashUpper(addLabel.name);
-        sADDBUTTONGuard = 1;
-    }
+    static unsigned long sREMOVEBUTTON = FEHashUpper("FAV_BUTTON_REM_S");
+    static unsigned long sEDITBUTTON = FEHashUpper("FAV_BUTTON_EDIT_S");
+    static unsigned long sADDBUTTON = FEHashUpper("FAV_BUTTON_ADD");
 
     if (event == FEHashUpper("InitListBoxes")) {
         if (!listBox) listBox = new ListBox(engine);
@@ -131,4 +130,74 @@ int HandlerOnlineFavorites::HandleEvent(unsigned int event, FEObject *, unsigned
         }
     }
     return 0;
+}
+
+void HandlerOnlineFavorites::UpdateFavListBox() {
+    if (listBox) {
+        listBox->Update();
+    }
+}
+void HandlerOnlineFavorites::SetFavorite(const char *name) {
+    for (int i = 0; i < 16; i++) {
+        if (strcmp(g_GameSettings.GetProfile(0)->names[i + 1], name) == 0) {
+            return;
+        }
+        if (strlen(g_GameSettings.GetProfile(0)->names[i + 1]) == 0) {
+            strcpy(g_GameSettings.GetProfile(0)->names[i + 1], name);
+            return;
+        }
+    }
+}
+
+void HandlerOnlineFavorites::RemoveDuplicates() {
+    for (int i = 0; i < listBox->GetNumRows(); ++i) {
+        ListBox::Row *row = listBox->GetRowByIndex(i);
+        if (!row) continue;
+        for (int j = i + 1; j < listBox->GetNumRows(); ++j) {
+            ListBox::Row *other = listBox->GetRowByIndex(j);
+            if (other && !strcmp(row->Field(0), other->Field(0))) {
+                listBox->RemoveRow(other);
+                delete other;
+                --j;
+            }
+        }
+    }
+}
+
+void HandlerOnlineFavorites::ToggleAddButton(bool enable, bool select) {
+    static unsigned long sADDBUTTON = FEHashUpper("FAV_BUTTON_ADD");
+    static unsigned long sREMOVEBUTTON = FEHashUpper("FAV_BUTTON_REM_S");
+    if (enable) {
+        unsigned long add = sADDBUTTON;
+        SetScript(package, add, "Idle");
+        EnableButton(package, add);
+        if (select) {
+            FEObject *button = package->FindObjectByHash(add);
+            if (button) package->SetCurrentButton(engine, button, true);
+        }
+    } else {
+        if (select) {
+            FEObject *button = package->FindObjectByHash(sREMOVEBUTTON);
+            if (button) package->SetCurrentButton(engine, button, true);
+        }
+        unsigned long add = sADDBUTTON;
+        SetScript(package, add, "Disabled");
+        DisableButton(package, add);
+    }
+}
+
+void HandlerOnlineFavorites::ToggleButton(unsigned long button, bool enable) {
+    if (enable) {
+        SetScript(package, button, "Idle");
+        EnableButton(package, button);
+    } else {
+        SetScript(package, button, "Disabled");
+        DisableButton(package, button);
+    }
+}
+void HandlerOnlineFavorites::SetButton(unsigned long button) {
+    FEObject *object = package->FindObjectByHash(button);
+    if (object) {
+        package->SetCurrentButton(engine, object, true);
+    }
 }

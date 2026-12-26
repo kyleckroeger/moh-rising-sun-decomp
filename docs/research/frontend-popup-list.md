@@ -34,7 +34,7 @@ in five fragments reproduce **1,096 exact code bytes**:
 | `savepopup_lifecycle` | `CSaveGamePopup` constructor and destructor | 556 |
 | `savepopup_update` | `CSaveGamePopup::Update` | 132 |
 | `savepopup_events` | UI and sound event forwarding | 112 |
-| `favorites_remove_duplicates` | `HandlerOnlineFavorites::RemoveDuplicates` | 252 |
+| `frontend_handlerOnlineFavorites` | `HandlerOnlineFavorites::RemoveDuplicates` | 252 |
 
 The other **15 functions / 4,512 bytes** are maintained partial source. The
 comparison registry retains their complete native outputs; the verified image

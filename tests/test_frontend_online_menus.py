@@ -171,7 +171,7 @@ class OnlineMenuTests(unittest.TestCase):
             self.assertEqual(memory(r, PROFILE + 0xC4E1, 2), bytes([2, 21]))
 
     def test_favorites_clear_stale_entries_before_repopulation(self):
-        for r in self.machines("handler_favorites_events"):
+        for r in self.machines("frontend_handlerOnlineFavorites"):
             r.wr(OBJ + 0x50, EXTRA)
             first = PROFILE + 0xC3C0 + 17
             for i in range(16):
