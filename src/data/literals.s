@@ -203,7 +203,6 @@ pool 8029a400, CrcHeader
 pool 802a8200, CrcHeader
 
 pool 802b7f60, CrcHeader
-pool 802ae6b8, FrontEnd, BadAlloc, FESimpleImage
 
 pool 80298984, CRC241, CRC250, CRC259, CRC268
 pool 8029745c, FEStandard

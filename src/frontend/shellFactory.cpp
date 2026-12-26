@@ -1,6 +1,8 @@
 // shellFactory.cpp: ShellFactory, which builds the handler for a package name. See docs/Frontend.md and
 // docs/research/frontend-shell-state.md.
 #include "FEString.h"
+#include "profile.h"
+#include <map>
 #include "FESimpleImage.h"
 #include "PackageHandlers.h"
 #include "GameSettings.h"

@@ -8,7 +8,8 @@
     "-G0",
     "-fno-exceptions",
     "-fno-implicit-templates",
-    "-fno-static-dtors"
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
@@ -29,8 +30,8 @@
     },
     {
       "name": ".rodata",
-      "address": "0x802ae72c",
-      "size": 7840
+      "address": "0x802ae6b8",
+      "size": 7956
     }
   ],
   "functions": [
