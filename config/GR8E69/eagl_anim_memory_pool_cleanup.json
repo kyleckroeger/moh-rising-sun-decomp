@@ -77,5 +77,7 @@
     "_12EAGLInternal.EAGLFree": "0x802d2e0c"
   },
   "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "original_file": "MemoryPoolManager.cpp",
+  "original_file_index": 2712
 }

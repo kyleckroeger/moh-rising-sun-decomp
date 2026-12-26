@@ -39,5 +39,7 @@
     "ComputeRootQ__CQ28EAGLAnim12FnRunBlenderffR6COORD4": "0x80202478"
   },
   "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "original_file": "FnRunBlender.cpp",
+  "original_file_index": 2757
 }

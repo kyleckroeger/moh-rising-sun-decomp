@@ -68,5 +68,7 @@
     "Insert__Q24EAGL10SymbolPoolPCcPv": "0x801eb0e8"
   },
   "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "original_file": "sympool.cpp",
+  "original_file_index": 2689
 }

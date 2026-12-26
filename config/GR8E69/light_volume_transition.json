@@ -40,5 +40,7 @@
     "GetDefaultLightVolume__6CLight": "0x80130130"
   },
   "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "original_file": "lightvolman.cpp",
+  "original_file_index": 1294
 }

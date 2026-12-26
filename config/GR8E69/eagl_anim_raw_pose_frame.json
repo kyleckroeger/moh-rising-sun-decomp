@@ -36,5 +36,7 @@
     "QuatF4__8EAGLAnimRPfPf": "0x802937ac"
   },
   "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "original_file": "RawPoseChannel.cpp",
+  "original_file_index": 2745
 }

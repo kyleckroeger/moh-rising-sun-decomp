@@ -56,5 +56,7 @@
     "RemoveSymbol__Q24EAGL10SymbolPoolPCc": "0x801eb2f8"
   },
   "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "original_file": "dlopen_shapes.cpp",
+  "original_file_index": 2602
 }

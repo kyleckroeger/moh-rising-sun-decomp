@@ -45,5 +45,7 @@
     "TranF3Interp__8EAGLAnimfRPfT2Pf": "0x80293d5c"
   },
   "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "original_file": "RawPoseChannel.cpp",
+  "original_file_index": 2745
 }

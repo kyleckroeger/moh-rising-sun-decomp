@@ -137,5 +137,7 @@
     "AddDelta__Q28EAGLAnim12FnDeltaQFastPQ28EAGLAnim18DeltaQFastPhysicalPQ28EAGLAnim10DeltaQFastiiP6COORD4",
     "SubDelta__Q28EAGLAnim12FnDeltaQFastPQ28EAGLAnim18DeltaQFastPhysicalPQ28EAGLAnim10DeltaQFastiiP6COORD4"
   ],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "original_file": "FnDeltaQFast.cpp",
+  "original_file_index": 2725
 }

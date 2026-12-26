@@ -41,5 +41,7 @@
     "_Q28EAGLAnim19ScratchBufferHelper.mScratchBuffers": "0x803ff3f4"
   },
   "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "original_file": "ScratchBuffer.cpp",
+  "original_file_index": 2708
 }

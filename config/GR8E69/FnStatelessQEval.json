@@ -45,5 +45,7 @@
     "EvalSQTfast__Q28EAGLAnim13FnStatelessF3fPfPCQ28EAGLAnim8BoneMaskbif": "0x80205438"
   },
   "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "original_file": "FnStatelessQ.cpp",
+  "original_file_index": 2763
 }

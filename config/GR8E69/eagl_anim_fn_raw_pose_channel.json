@@ -66,5 +66,7 @@
     "Eval__Q28EAGLAnim14RawPoseChannelfPfbPCQ28EAGLAnim8BoneMask": "0x801fe7a0"
   },
   "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "original_file": "FnRawPoseChannel.cpp",
+  "original_file_index": 2744
 }

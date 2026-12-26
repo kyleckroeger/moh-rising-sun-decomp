@@ -57,5 +57,7 @@
     "memcpy": "0x802665e8"
   },
   "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "original_file": "DeltaCompressedData.cpp",
+  "original_file_index": 2737
 }

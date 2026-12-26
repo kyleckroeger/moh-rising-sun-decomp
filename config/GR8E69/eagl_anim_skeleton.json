@@ -71,5 +71,7 @@
     "Transpose__Q24EAGL9Transform": "0x801e2244"
   },
   "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "original_file": "Skeleton.cpp",
+  "original_file_index": 2701
 }

@@ -105,5 +105,7 @@
     "FreeMemory__Q24EAGL10SymbolPool": "0x801eb554"
   },
   "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "original_file": "conspool.cpp",
+  "original_file_index": 2676
 }

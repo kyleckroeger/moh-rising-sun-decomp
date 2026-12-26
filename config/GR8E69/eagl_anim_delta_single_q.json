@@ -111,5 +111,7 @@
   "discarded_functions": [
     "InitBuffersAsRequired__Q28EAGLAnim14FnDeltaSingleQ"
   ],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "original_file": "FnDeltaSingleQ.cpp",
+  "original_file_index": 2733
 }

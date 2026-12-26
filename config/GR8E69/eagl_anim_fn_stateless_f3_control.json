@@ -116,5 +116,7 @@
     "SetBone__Q28EAGLAnim8BoneMaskib": "0x801ede64"
   },
   "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "original_file": "FnStatelessF3.cpp",
+  "original_file_index": 2765
 }

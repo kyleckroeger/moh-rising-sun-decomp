@@ -194,5 +194,7 @@
     "_vt.Q28EAGLAnim14FnKeyDeltaChan": "0x802ece60"
   },
   "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "original_file": "DeltaChan.cpp",
+  "original_file_index": 2735
 }

@@ -66,5 +66,7 @@
     "__builtin_delete": "0x801a8990"
   },
   "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "original_file": "FnAnimMemoryMap.cpp",
+  "original_file_index": 2721
 }

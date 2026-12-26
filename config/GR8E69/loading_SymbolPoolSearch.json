@@ -34,5 +34,7 @@
     "strcmp": "0x802669b4"
   },
   "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "original_file": "sympool.cpp",
+  "original_file_index": 2689
 }

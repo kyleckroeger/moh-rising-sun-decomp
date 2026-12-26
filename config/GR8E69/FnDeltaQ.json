@@ -112,5 +112,7 @@
   "discarded_functions": [
     "InitBuffersAsRequired__Q28EAGLAnim8FnDeltaQ"
   ],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "original_file": "FnDeltaQ.cpp",
+  "original_file_index": 2729
 }
