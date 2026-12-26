@@ -1,13 +1,15 @@
 {
-  "id": "eagl_cpt_color",
-  "source": "src/eagl/eagl_cpt_color.cpp",
+  "id": "eagl_moh3_cpt_color",
+  "source": "src/eagl/Moh3_Cpt_Color.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
     "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE",
     "-fno-rerun-loop-opt"
   ],
   "include_dirs": [
@@ -15,19 +17,38 @@
     "include/dolphin-sn",
     "include/newlib-compiler",
     "include/newlib",
-    "include/dolphin-sdk"
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
       "address": "0x801b57e0",
-      "size": 4216
+      "size": 5068
     },
     {
       "name": ".rodata",
-      "address": "0x802b881c",
-      "size": 16
+      "address": "0x802b86f8",
+      "size": 416
+    },
+    {
+      "name": ".data",
+      "address": "0x802cc348",
+      "size": 208
+    },
+    {
+      "name": ".bss",
+      "address": "0x803fef30",
+      "size": 20,
+      "type": 8
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295b0c",
+      "size": 4
     }
   ],
   "functions": [
@@ -41,6 +62,24 @@
       "name": "CompBlock004Moh3_Cpt_Color__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData",
       "address": "0x801b5f04",
       "size": 2388,
+      "binding": 0
+    },
+    {
+      "name": "RenderMoh3_Cpt_Color__FPQ24EAGL7GeoPrim",
+      "address": "0x801b6858",
+      "size": 712,
+      "binding": 0
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x801b6b20",
+      "size": 96,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I._22GeoPrim_Moh3_Cpt_Color.gNumVolatiles",
+      "address": "0x801b6b80",
+      "size": 44,
       "binding": 0
     }
   ],
@@ -78,10 +117,25 @@
     "GXInitLightDir": "0x80246234",
     "GXInitLightSpot": "0x80245fc4",
     "GXInitLightDistAttn": "0x80246154",
-    "GXLoadLightObjImm": "0x8024625c"
+    "GXLoadLightObjImm": "0x8024625c",
+    "_22GeoPrim_Moh3_Cpt_Color.gIdentifier": "0x8045259c",
+    "_22GeoPrim_Moh3_Cpt_Color.gLastVolatileSource": "0x804525a0",
+    "_22GeoPrim_Moh3_Cpt_Color.gVolatileData": "0x804525a4",
+    "_22GeoPrim_Moh3_Cpt_Color.gNoUploadsConstantSize": "0x804525a8",
+    "_22GeoPrim_Moh3_Cpt_Color.gNoUploadsVariableSize": "0x804525ac",
+    "ProcessPCode__12EAGLInternalRQ212EAGLInternal9PCodeDataPQ24EAGL7GeoPrimi": "0x801e5ae8",
+    "GXSetChanAmbColor": "0x802462d8",
+    "ResetToDefault__Q24EAGL8TevStage": "0x801e11bc",
+    "ResetTexCoordGens__Q24EAGL12TARExtension": "0x801e0f60",
+    "GXClearVtxDesc": "0x80243bf8",
+    "GXSetVtxDesc": "0x80243370",
+    "SetAttributeFormat__Q24EAGL21GeoPrimStateExtensioni7_GXAttr10_GXCompCnt11_GXCompTypeUc": "0x801df348",
+    "SetArray__Q24EAGL12RenderMethod7_GXAttrPvUc": "0x801dd938",
+    "_12EAGLInternal.CurrentVariation": "0x802cdae0",
+    "__Q24EAGL12RenderMethodPFPQ24EAGL7GeoPrim_vPPcPiPc": "0x801dd910"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
-  "original_file_index": 2357,
-  "original_file": "Moh3_Cpt_Color.cpp"
+  "original_file": "Moh3_Cpt_Color.cpp",
+  "original_file_index": 2357
 }
