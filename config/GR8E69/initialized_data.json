@@ -396,7 +396,6 @@
     ".data.g_poissonDiscSamples": ["0x802c16dc", 4],
     ".data.g_poissonNumSamples": ["0x802c16e0", 4],
     ".data._8FEObject.pDestructorCallback": ["0x802c1800", 4],
-    ".data._8FEString.pLabelCallback": ["0x802c1810", 4],
     ".data._11MohLoaderGc.m_pLoaderGc": ["0x802c1b00", 4],
     ".data.got_reset.9270": ["0x802c1b08", 16],
     ".data.reset_time.9271": ["0x802c1b18", 16],

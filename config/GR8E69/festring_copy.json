@@ -32,6 +32,11 @@
       "name": ".rodata",
       "address": "0x8029844c",
       "size": 100
+    },
+    {
+      "name": ".data",
+      "address": "0x802c1810",
+      "size": 4
     }
   ],
   "functions": [
@@ -57,8 +62,7 @@
     "strlen": "0x80266b70",
     "DWI_alloc": "0x801a8670",
     "strcpy": "0x80266a7c",
-    "FEHashUpper__FPCc": "0x800499a4",
-    "_8FEString.pLabelCallback": "0x802c1810"
+    "FEHashUpper__FPCc": "0x800499a4"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
