@@ -46,17 +46,6 @@ storage _Q24EAGL21GeoPrimStateExtension.gVertexFormat
 storage _Q24EAGL21GeoPrimStateExtension.gVertexDataType
 storage _Q24EAGL21GeoPrimStateExtension.sVerbosityControl, 12
 storage _Q24EAGL12TARExtension.sVerbosityControl, 12
-storage _Q24EAGL14ProfilerRegion.gBufferHead
-storage _Q24EAGL14ProfilerRegion.gDrawGouraud
-storage _Q24EAGL14ProfilerRegion.gTimerTicks
-storage _Q24EAGL14ProfilerRegion.gHighlightPos
-storage _Q24EAGL14ProfilerRegion.gScreenWidth
-storage _Q24EAGL14ProfilerRegion.gFirstRegion
-storage _Q24EAGL14ProfilerRegion.gViewport
-storage _Q24EAGL8Profiler.gDrawProfile
-storage _Q24EAGL8Profiler.gAverageMode
-storage _Q24EAGL8Profiler.gStartFrameCycleCount
-storage _Q24EAGL8Profiler.gRoot, 20
 storage gpDisplayList
 storage gDisplayListSize
 storage gPrintHandler

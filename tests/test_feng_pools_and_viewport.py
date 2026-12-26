@@ -125,7 +125,7 @@ class ObjectAndViewChecks(unittest.TestCase):
             return bytes(r.u.mem_read(OBJ, 296))
 
         for index, elapsed, idle in ((0, 80, 31), (14, 4, 0), (31, 0, 31), (11, 0, 32)):
-            self.compare("eagl_profiler_update", sample)
+            self.compare("eagl_profiler", sample)
 
     def test_screen_space_projection(self):
         def orthographic(r):
@@ -187,4 +187,4 @@ class ObjectAndViewChecks(unittest.TestCase):
                                       ((590, 452, 72, 90), 0), ((-50, 10, 32, 0), 0),
                                       ((2.5, 3.25, 240, 120), 0)):
                 with self.subTest(projection=projection, rect=rect):
-                    self.compare("compare_eagl_viewport_shape", shape, partial=True)
+                    self.compare("eagl_viewport", shape, partial=True)

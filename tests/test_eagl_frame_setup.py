@@ -217,7 +217,7 @@ class FrameSetup(unittest.TestCase):
             (1, False, False, 50, 96), (2, False, True, 200, 8), (2, False, False, 10, 16),
             (2, False, True, 310, 512),
         ):
-            trace, extent = self.check("eagl_profiler_draw_region", draw_region, draw_pass,
+            trace, extent = self.check("eagl_profiler", draw_region, draw_pass,
                                        average, highlight, x, total)
             self.assertEqual(extent, 32 + (total if draw_pass == 0 else 0))
             self.assertIn(("flush",), trace)
@@ -325,7 +325,7 @@ class FrameSetup(unittest.TestCase):
         ):
             samples = []
             name = (method if unit == "destroy" else method + "__") + "Q24EAGL8Profiler"
-            current, obj, parent, elapsed = self.check("eagl_profiler_" + unit, profile,
+            current, obj, parent, elapsed = self.check("eagl_profiler", profile,
                                                        name, locations, samples, active)
             self.assertFalse(samples)
             self.assertEqual(obj[-1], int(not active))
@@ -355,7 +355,7 @@ class FrameSetup(unittest.TestCase):
             r.call("CloseProfileSection__Q24EAGL8Profiler", obj)
             return opened, r.rd(region + 272), r.rd(obj + 16)
 
-        opened, elapsed, active = self.check("eagl_profiler_section", run)
+        opened, elapsed, active = self.check("eagl_profiler", run)
         self.assertEqual(opened, (0x10020000, 0xfffffff4, 1))
         self.assertEqual((elapsed, active), (100 + 3 * 12, 0))
 
@@ -474,7 +474,7 @@ class FrameSetup(unittest.TestCase):
 
         for first in (True, False):
             samples = []
-            trace, head, flag, a, b, _ = self.check("eagl_profiler_process", frame, first, samples)
+            trace, head, flag, a, b, _ = self.check("eagl_profiler", frame, first, samples)
             self.assertFalse(samples)
             self.assertEqual((flag, a, b), (0, 0, 0))
             self.assertEqual(head, 31 if first else 0)
@@ -519,7 +519,7 @@ class FrameSetup(unittest.TestCase):
             self.assertEqual(options, (20, 0, 0, 0x10024000, 0x1400)
                              if mode and priority == 65535 else (1, 2, 3, 4, 5))
             samples = []
-            unit = "eagl_profiler_startup"
+            unit = "eagl_profiler"
             trace, a, b, root, parent = self.check(unit, startup, unit, mode, priority, samples)
             self.assertFalse(samples)
             if priority != 65535:
@@ -555,7 +555,7 @@ class FrameSetup(unittest.TestCase):
 
         for unit, suffix, address, ctor in (
             ("ea_filesysopts", "FILESYS_getopts", 0x8020884c, 0x80295bb4),
-            ("eagl_profiler_entry", "_Q24EAGL14ProfilerRegion.gBufferHead", 0x801e4d60, 0x80295ba0),
+            ("eagl_profiler", "_Q24EAGL14ProfilerRegion.gBufferHead", 0x801e4d60, 0x80295ba0),
         ):
             name = "_GLOBAL_.I." + suffix
             entry, trace = self.check(unit, enter, name, address, ctor)

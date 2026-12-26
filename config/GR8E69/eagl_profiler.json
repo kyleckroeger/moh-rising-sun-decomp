@@ -1,0 +1,156 @@
+{
+  "id": "eagl_profiler",
+  "source": "src/eagl/profiler_cmn.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-DGAME_WHOLE_FILE",
+    "-finline-functions"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801e4190",
+      "size": 4108
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bd928",
+      "size": 240
+    },
+    {
+      "name": ".data",
+      "address": "0x802d2ab0",
+      "size": 672
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295ba0",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "DrawRegions__Q24EAGL14ProfilerRegion",
+      "address": "0x801e4190",
+      "size": 632,
+      "binding": 1
+    },
+    {
+      "name": "ProcessRegion__Q24EAGL14ProfilerRegionUi",
+      "address": "0x801e4408",
+      "size": 284,
+      "binding": 1
+    },
+    {
+      "name": "DrawRegion__Q24EAGL14ProfilerRegionffUiiRf",
+      "address": "0x801e4524",
+      "size": 1852,
+      "binding": 1
+    },
+    {
+      "name": "ProcessProfile__Q24EAGL8Profiler",
+      "address": "0x801e4c60",
+      "size": 256,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x801e4d60",
+      "size": 548,
+      "binding": 0
+    },
+    {
+      "name": "AddRegionToList__Q24EAGL14ProfilerRegion",
+      "address": "0x801e4f84",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "RemoveRegionFromList__Q24EAGL14ProfilerRegion",
+      "address": "0x801e4f98",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "OpenProfileSection__Q24EAGL8Profiler",
+      "address": "0x801e4fec",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "CloseProfileSection__Q24EAGL8Profiler",
+      "address": "0x801e5018",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "__Q24EAGL8ProfilerRQ24EAGL14ProfilerRegion",
+      "address": "0x801e5050",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "_._Q24EAGL8Profiler",
+      "address": "0x801e50c0",
+      "size": 176,
+      "binding": 1
+    },
+    {
+      "name": "_GLOBAL_.I._Q24EAGL14ProfilerRegion.gBufferHead",
+      "address": "0x801e5170",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "Get__Q24EAGL6Device": "0x801db480",
+    "GetCurrentRenderContext__CQ24EAGL6Device": "0x801db43c",
+    "NewViewPort__Q24EAGL17RenderContextBase": "0x801dd494",
+    "SetShape__Q24EAGL8ViewPortffffff": "0x801e28d4",
+    "SetOrthographicScreenSpace__Q24EAGL8ViewPortff": "0x801e3ce0",
+    "_12EAGLInternal.EAGLMalloc": "0x802d2e08",
+    "__Q24EAGL11DrawGouraud": "0x801e6138",
+    "Init__Q24EAGL11DrawGouraud": "0x801e6318",
+    "GetState__Q24EAGL11DrawGouraud": "0x801e840c",
+    "SetDepthTestMethod__Q24EAGL12GeoPrimStateQ24EAGL15DepthTestMethod": "0x801df1ec",
+    "BeginView__Q24EAGL8ViewPort": "0x801e2de0",
+    "FONTstand": "0x80451224",
+    "TIMER_gettick": "0x802179f8",
+    "InternalFlush__Q24EAGL11DrawGouraud": "0x801e8324",
+    "EndView__Q24EAGL8ViewPort": "0x801e3df8",
+    "TIMERhz": "0x804512c8",
+    "GetShape__CQ24EAGL8ViewPortRfN51": "0x801e3b8c",
+    "FONT_getrecta": "0x802061e0",
+    "Begin__Q24EAGL11DrawGouraudQ24EAGL13PrimitiveType": "0x801e67a4",
+    "AddVertex__Q24EAGL11DrawGouraudRC6COORD3RCQ24EAGL6Colour": "0x801e6ba0",
+    "End__Q24EAGL11DrawGouraud": "0x801e6958",
+    "FONT_drawtextfa": "0x80206220",
+    "_12EAGLInternal.EAGLFree": "0x802d2e0c"
+  },
+  "discarded_functions": [
+    "UnknownZero1__Q24EAGL14ProfilerRegion",
+    "UnknownUnsigned__Q24EAGL14ProfilerRegionUi",
+    "UnknownZero2__Q24EAGL14ProfilerRegion",
+    "_GLOBAL_.D._Q24EAGL14ProfilerRegion.gBufferHead"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "profiler_cmn.cpp",
+  "original_file_index": 2657,
+  "dropped_destructor": "_GLOBAL_.D._Q24EAGL14ProfilerRegion.gBufferHead"
+}

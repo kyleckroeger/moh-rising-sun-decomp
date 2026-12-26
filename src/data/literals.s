@@ -159,7 +159,7 @@ pool 802b739c, BadAlloc, Buffer, BadAlloc, CrcHeader, BadAlloc
 pool 8029a890, BadAlloc, Buffer, MorphOps, Memory, CrcHeader, Sphere
 pool 802a1b58, BadAlloc, FrontEnd, FESimpleImage, FEImage
 
-.irp addr, 802b8594, 802bd928, 802bdc20
+.irp addr, 802b8594, 802bdc20
     pool \addr, Buffer
 .endr
 
