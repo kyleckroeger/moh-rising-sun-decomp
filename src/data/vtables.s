@@ -1502,34 +1502,6 @@ begin_table _vt.7CWeapon
     static_motion
 end_table _vt.7CWeapon
 
-begin_table _vt.7CBullet.11IGameObject, -56
-    method _._7CBullet, -56
-    method IGO_Recycle__11IGameObject
-end_table _vt.7CBullet.11IGameObject
-
-begin_table _vt.7CBullet
-    scene_lifetime type=7CBullet
-    scene_begin
-    scene_collision
-    scene_commit draw=7CBullet
-    scene_bounds transform=7CBullet
-    scene_axes position=7CBullet, right=7CBullet, forward=7CBullet
-    scene_visibility get=7CBullet
-    scene_script
-    scene_node_casts moving=16IMovingSceneNode
-    scene_player_casts
-    scene_other_casts bullet=7CBullet
-    scene_properties
-    moving_forces
-    moving_transform
-    moving_rotate
-    moving_basis
-    moving_light
-    moving_player
-    bullet_identity
-    bullet_impacts
-end_table _vt.7CBullet
-
 begin_table _vt.17CProjectileBullet.11IGameObject, -56
     method _._17CProjectileBullet, -56
     method IGO_Recycle__11IGameObject

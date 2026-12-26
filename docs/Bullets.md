@@ -13,20 +13,18 @@ for slots 1-88 and adds slots 89-102: `Init`, `Shutdown`, `GetUp`, `GetDamage`,
 `SetExclusionPair`, `Penetrate`, `SetDamage`, `SetBlastRadius` and
 `SetExplosionParticleSystem`. `CProjectileBullet` (`0x802ea210`) adds
 `SetDrawForward` and `CThrownBullet` (`0x802ea5a8`) adds `IsCollisionEnabled` at slot
-103. `include/game/Bullet.h` declares `CBullet` under `#pragma interface` with a
-scoped view: a collision ID at `+0x40` (`Shutdown` resets it to -1, and both derived
-`GetCollisionId` overrides read it), the local-to-world matrix at `+0x70` (the axis
-getters read its rows) and two floats at `+0xb0`/`+0xb4`. Return types follow the
+103. In `include/game/Bullet.h` the collision ID is at `+0x40` (`Shutdown` resets it
+to -1, and both derived `GetCollisionId` overrides read it), the local-to-world matrix
+at `+0x70` (the axis getters read its rows) and two floats at `+0xb0`/`+0xb4`. Return types follow the
 same conventions as [SceneNode.md](SceneNode.md): `AsThrown`/`AsProjectile` return the
 named classes; `GetFiredBy` returns `ISceneNode *`, inferred from its name and the
 derived classes' pointer field; `GetScriptBulletType` is an `int` placeholder.
 
-## Accepted fragments
+## bullet.cpp
 
-| Manifest | Functions | Code bytes | Generated data |
-| --- | --- | ---: | --- |
-| `bullet_base` | `Shutdown`, `Draw`, `BulletBaseDraw`, `IsDrawEnabled` | 80 | 8 bytes at `0x802a8c1c` |
-| `bullet_defaults` | axis getters, `GetTMLocalToWorld`, `AsBullet`, and the base defaults of slots 92-102 | 440 | 20 bytes at `0x802a8c50` |
+[bullet.cpp](../src/bullets/bullet.cpp) is one unit with its constants and both tables
+of `CBullet`. Its string pool shows that it read `<map>` (or another STL header) and
+`DwiNew.h` but not `sphere.h`.
 
 `Shutdown` sets `+0xb0` to 0, the collision ID to -1 and `+0xb4` to the largest
 float, in that order. `Draw` calls the empty global `BulletBaseDraw`. The base
@@ -366,10 +364,9 @@ by the single smoke or three-effect variants retain their old values.
 
 ## Bullet lifetimes
 
-[Base](../src/bullets/BulletLifetime.cpp),
-[projectile](../src/bullets/ProjectileLifetime.cpp) and
+[Base](../src/bullets/bullet.cpp), [projectile](../src/bullets/ProjectileLifetime.cpp) and
 [thrown](../src/bullets/ThrownLifetime.cpp) constructors and destructors
-verify together in three units. [Bullet.h](../include/game/Bullet.h) gives the classes
+are complete. [Bullet.h](../include/game/Bullet.h) gives the classes
 their second base, whose `IGameObject` table is at +0x3c, and the two inline fibers.
 The stored tables identify the projectile owner and exclusion and the
 thrown owner as `WeakPtr<ISceneNode, 12>`. The dummy script node and light

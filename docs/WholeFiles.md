@@ -34,6 +34,7 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `CAIPhysics::GetPosition` in `AIPhysics.cpp` | A `1.0f` between the constants of `UpdatePositionFrom` and `CalculateDirectionsFromCoord`. |
 | `CAILocomotion::GetArbitraryPoint` in `AILocomotion.cpp` | A `1.0f` between the constants of `UpdateArbitraryPoint` and `GetCurrentObjectivePosition`. |
 | `CVolFrustum::UnknownAfterGetExtents` in `frustum.cpp` | A `-1.0f` and a `1.0f` between `GetExtents`' literal and the default constructor's. |
+| Six `RemovedFunction`s in `bullet.cpp` | `1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1` between the constants of `Shutdown` and `GetPosition`; a function never repeats one of its own. |
 
 ## Storage the manifests can declare
 

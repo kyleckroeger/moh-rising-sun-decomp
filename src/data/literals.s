@@ -197,7 +197,6 @@ pool 802a0fd0, BadAlloc, Buffer, MorphOps, Memory, Volume
 pool 8029b3ac, BadAlloc, Buffer, MorphOps, CrcHeader
 pool 8029c638, BadAlloc, Buffer, MorphOps, CrcHeader
 pool 8029d088, BadAlloc, Memory
-pool 802a8be8, BadAlloc, Memory
 pool 8029d480, BadAlloc, Memory, Buffer, MorphOps, Sphere, Frustum
 pool 8029f680, BadAlloc, Memory, Buffer, MorphOps, Sphere, Frustum
 pool 802a8980, BadAlloc, BadAlloc

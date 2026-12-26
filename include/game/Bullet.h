@@ -1,7 +1,9 @@
 // AI-assisted scoped reconstruction from GR8E69; see docs/Bullets.md.
 #ifndef GAME_BULLET_H
 #define GAME_BULLET_H
-#pragma interface
+#ifndef GAME_WHOLE_FILE
+#pragma interface // A fragment must not emit the class tables; whole files follow the first out-of-line virtual.
+#endif
 #include "SceneNode.h"
 #include "IGameObject.h"
 #include "CMatrix.h"
