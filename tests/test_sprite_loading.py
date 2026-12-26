@@ -109,16 +109,10 @@ class SpriteLoading(unittest.TestCase):
             raise unittest.SkipTest(str(exc))
         ppc.symbols = {s['name']: s for s in ppc.original.symbols() if s['section']}
 
-    def linked(self, primary, *extra):
-        if not all((native(n) / 'compiled.elf').exists() for n in (primary, *extra)):
-            self.skipTest('Build the sprite and loading screen units first')
-        r = Run(native(primary))
-        for name in extra:
-            e = ppc.Elf32((native(name) / 'compiled.elf').read_bytes())
-            for s in e.sections:
-                if s['flags'] & 2 and s['size']:
-                    r.u.mem_write(s['address'], e.contents(s))
-        return r
+    def linked(self, unit):
+        if not (native(unit) / 'compiled.elf').exists():
+            self.skipTest('Build ' + unit + ' first')
+        return Run(native(unit))
 
     def test_shape_pointer_and_signed_dimensions(self):
         def init(r):
@@ -147,8 +141,7 @@ class SpriteLoading(unittest.TestCase):
             for scale, full, space in [(True, True, minimum), (True, False, 8192),
                                        (True, True, 8192), (False, True, 8192)]:
                 with self.subTest(method=method, scale=scale, full=full, space=space):
-                    candidate = self.linked(*['game_sprite_' + unit for unit in
-                                              ('prims', 'draw', 'coord', 'vertex', 'fullscreen', 'stq')])
+                    candidate = self.linked('sprite')
                     args = method, scale, full, space
                     actual = draw(candidate, *args)
                     self.assertEqual(actual, draw(Run(), *args))
@@ -166,11 +159,12 @@ class SpriteLoading(unittest.TestCase):
                         self.assertEqual(len(vertices), 4)
 
     def test_loading_geometry_and_frame_wrap(self):
-        for name, unit in [('Screen', 'loading'), ('ScreenFull', 'loading_full'), ('Progress', 'progress')]:
+        for name, unit in [('Screen', 'static_loading'), ('ScreenFull', 'shell_StaticScreen'),
+                           ('Progress', 'shell_StaticScreenProgress')]:
             for mode, sprites, frame in [(0, True, 0), (1, True, 32), (0, False, 16)]:
                 with self.subTest(name=name, mode=mode, sprites=sprites):
                     args = name, mode, sprites, frame
-                    actual = loading(self.linked('static_' + unit), *args)
+                    actual = loading(self.linked(unit), *args)
                     self.assertEqual(actual, loading(Run(), *args))
                     if name == 'Progress' and sprites:
                         self.assertEqual(actual[1], (frame + 1) % 33)
