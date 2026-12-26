@@ -8,7 +8,7 @@ profile turns into the original instructions. No compiler flags changed.
 | Area | Units |
 | --- | --- |
 | FEng packages, objects and scripts | `feobject_*`, `fepackage_*`, `fereader_*`, `fescript_copy`, `fekeytrack_*`, `fetype_create_*` |
-| FEng engine, input and math | `fengine_*`, `frontend_FEButtonMap`, `feng_matrix`, `feng_lerp_quaternion` |
+| FEng engine, input and math | `fengine_*`, `frontend_FEButtonMap`, `feng_matrix`, `frontend_FEKeyInterpLinear` |
 | List boxes and localization | `fecode_*`, `felistbox_*`, `felocale_*` |
 | Menu handlers and shell | `handler_*`, `frontend_handlerBonusOptions`, `shell_control_masks`, `shell_joypad_mask`, `slider_*` |
 | HUD, settings and saves | `hud_draw`, `hud_draw_compass`, `hud_draw_sprite`, `settings_*`, `savepopup_*`, `mc_generate_crc`, `mc_verify_crc` |

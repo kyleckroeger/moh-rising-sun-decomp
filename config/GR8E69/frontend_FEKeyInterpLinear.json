@@ -1,33 +1,52 @@
 {
-  "id": "feng_lerp_quaternion",
-  "source": "src/frontend/feng_lerp_values.cpp",
+  "id": "frontend_FEKeyInterpLinear",
+  "source": "src/frontend/FEKeyInterpLinear.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
-      "address": "0x80048544",
-      "size": 1612
+      "address": "0x80047ee4",
+      "size": 3596
     },
     {
       "name": ".rodata",
-      "address": "0x80297408",
-      "size": 32
+      "address": "0x802973d0",
+      "size": 104
     }
   ],
   "functions": [
+    {
+      "name": "FEInterpLinear__FP8FEScriptUclPv",
+      "address": "0x80047ee4",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "FEInterpLinear__FP10FEKeyTracklPv",
+      "address": "0x80047f24",
+      "size": 1568,
+      "binding": 1
+    },
     {
       "name": "FELerpInteger__FllfPlT3",
       "address": "0x80048544",
@@ -57,9 +76,19 @@
       "address": "0x80048654",
       "size": 1340,
       "binding": 1
+    },
+    {
+      "name": "FELerpColor__FR7FEColorT0fP7FEColorT3",
+      "address": "0x80048b90",
+      "size": 352,
+      "binding": 1
     }
   ],
   "externals": {
+    "GetNumElements__9FERefList": "0x800551ac",
+    "GetDeltaKeyAt__10FEKeyTrackl": "0x80049200",
+    "GetHead__C9FERefList": "0x802780fc",
+    "GetKeyAt__10FEKeyTrackl": "0x8004916c",
     "acosf": "0x8026f5e4",
     "sinf": "0x80270a08",
     "sqrtf": "0x80270538"
@@ -67,5 +96,6 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "FEKeyInterpLinear.cpp",
-  "original_file_index": 279
+  "original_file_index": 279,
+  "evidence": "docs/research/feng-animation-lists.md"
 }

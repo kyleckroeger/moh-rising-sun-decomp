@@ -458,14 +458,14 @@ class FEngAnimationLists(unittest.TestCase):
         cases = [(kind, flags, time, False) for kind in range(1, 7)
                  for flags in (0, 0x81) for time in (1, 4, 5, 11)]
         cases += [(kind, 2, 13, True) for kind in range(1, 7)]
-        self.cases("feng_interp_linear", cases, interp_linear)
+        self.cases("frontend_FEKeyInterpLinear", cases, interp_linear)
 
     def test_linear_reflection_endpoint(self):
         # Only this synthetic track selects the original low-address read.
         from unicorn import UcError, UC_ERR_READ_UNMAPPED, UC_HOOK_MEM_READ_UNMAPPED
-        folder = native_directory("feng_interp_linear")
+        folder = native_directory("frontend_FEKeyInterpLinear")
         if not (folder / "compiled.elf").exists():
-            self.skipTest("Build feng_interp_linear first")
+            self.skipTest("Build frontend_FEKeyInterpLinear first")
         for candidate in (None, folder):
             r = Run(candidate)
             addresses = []
@@ -492,7 +492,7 @@ class FEngAnimationLists(unittest.TestCase):
             [0, 1, 2], [False, True]), matrix)
 
     def test_quaternion_lerp(self):
-        self.cases("feng_lerp_quaternion", [
+        self.cases("frontend_FEKeyInterpLinear", [
             ((0, 0, 0, 1), b, t) for b, t in itertools.product(
                 [(0, 0, 0, 1), (0, 0, 0, -1), (0.6, 0, 0, 0.8),
                  (-0.6, 0, 0, -0.8), (float("nan"), 0, 0, 1)], [0, 0.25, 0.5, 1])], quaternion)

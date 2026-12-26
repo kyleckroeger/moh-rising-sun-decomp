@@ -269,7 +269,7 @@ pool 802a8720, Memory, Sphere, BadAlloc, Buffer, MorphOps
     pool \addr, FrontEnd, FESimpleImage, BadAlloc, FEImage
 .endr
 
-.irp addr, 802973ac, 802979f4, 802982e4
+.irp addr, 802979f4, 802982e4
     pool \addr, FEStandard, FEStandard
 .endr
 

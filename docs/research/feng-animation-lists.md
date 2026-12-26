@@ -78,7 +78,7 @@ the table keeps the original measurements.
 | `felistbox_update` | 1 | 336 | 63.58% |
 | `feng_interp_dispatch` | 3 | 344 | 92.37% |
 | `feng_interp_none` | 2 | 256 | 83.88% |
-| `feng_lerp_quaternion` | 1 | 1,340 | 58.62% |
+| `frontend_FEKeyInterpLinear` | 1 | 1,340 | 58.62% |
 | `feng_matrix` | 4 | 1,044 | 68.07% |
 
 ## Evidence and preserved behavior
