@@ -149,7 +149,6 @@ storage g_pScreen_802c5d28
 storage _11CStaticMesh.m_shapesRegistered
 storage _11CStaticMesh.m_pSingleFrameTextures
 storage bReady.5256
-storage g_pMoviePlayer
 storage g_bMinimalInteraction
 storage g_pTextDatabase
 storage g_pMiscTextDatabase

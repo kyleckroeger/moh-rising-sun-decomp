@@ -84,7 +84,7 @@ class MovieShellTests(unittest.TestCase):
                 self.assertEqual(reset(None, *args), reset(path, *args))
 
     def test_subtitle_files(self):
-        for r in self.machines("movie_playback"):
+        for r in self.machines("shell_rcmpplayer"):
             r.wr(OBJ + 8, 1)
             r.wr(OBJ + 268, 4)
             r.wr(addr(VIDEO), 1)
@@ -129,7 +129,7 @@ class MovieShellTests(unittest.TestCase):
             ])
 
     def test_movie_subtitle_time(self):
-        for r in self.machines("movie_get_subtitle"):
+        for r in self.machines("shell_rcmpplayer"):
             get = "GetSubtitle__12CMoviePlayer"
             self.assertEqual(r.call(get, OBJ), 0)
             r.wf(OBJ + 316, 100.5)
@@ -140,7 +140,7 @@ class MovieShellTests(unittest.TestCase):
                 self.assertEqual(r.call(get, OBJ), result)
 
     def test_movie_skip_and_viewport_balance(self):
-        for r in self.machines("movie_play"):
+        for r in self.machines("shell_rcmpplayer"):
             player, context, display, view = DATA, 0x10600000, 0x10610000, 0x10620000
             r.wr(addr("_4RCMP.rcmp_sys"), r.callback(0x80001200, lambda: player), 0, 7)
             r.wr(addr("g_beginEndNestLevel"), 1)
