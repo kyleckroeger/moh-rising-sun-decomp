@@ -1,33 +1,62 @@
-// REAL pad driver, the last function of the file: iPAD_update copies the
-// sampled vgPadStatus to gPadStatus under disabled interrupts, then probes
-// each port (standard controller or WaveBird), marks newly connected
-// controllers not ready and resets them, and marks other ports as having no
-// controller. PADStatus is Dolphin's 12-byte pad status (as in pad.cpp). The
-// sampling callback and iPAD_init come first in the file; iPAD_init is two
-// lines off, so they are not part of this unit.
-struct PADStatus {
-    unsigned short button;
-    signed char stickX;
-    signed char stickY;
-    signed char substickX;
-    signed char substickY;
-    unsigned char triggerLeft;
-    unsigned char triggerRight;
-    unsigned char analogA;
-    unsigned char analogB;
-    signed char err;
-};
+// EA's controllers on the Dolphin pad library (ipad.cpp). The sampling callback reads each controller's status, clamped,
+// into vgPadStatus unless the read failed; iPAD_update copies them for the game, resets controllers that have just been
+// connected (standard ones and WaveBirds) and marks the other ports as empty.
+#include "EACore.h"
+#include "EAPad.h"
+#include <dolphin/os.h>
+#include <dolphin/si.h>
 
-extern "C" {
-int PADReset(unsigned long);
-unsigned long SIProbe(int);
-int OSDisableInterrupts(void);
-int OSRestoreInterrupts(int);
-void* MEM_copy(void*, const void*, int);
+extern volatile PADStatus vgPadStatus[4];
+extern int giPADStarted;
+extern PADSamplingCallback OldCallBack;
+
+void iPADVBLUpdate(void) {
+    PADStatus status[4];
+    int i;
+
+    PADRead(status);
+    PADClamp(status);
+    for (i = 0; i < 4; i++) {
+        if (status[i].err != -3)
+            MEM_copy((void*)&vgPadStatus[i], &status[i], sizeof(PADStatus));
+    }
 }
 
-extern PADStatus vgPadStatus[4];
-extern PADStatus gPadStatus[4];
+int iPAD_init(void) {
+    if (!giPADStarted) {
+        giPADStarted = 1;
+        MEM_fill((void*)vgPadStatus, 0, sizeof(vgPadStatus));
+        MEM_fill(gPadStatus, 0, sizeof(gPadStatus));
+        for (int i = 0; i < 4; i++) {
+            vgPadStatus[i].err = -1;
+            gPadStatus[i].err = -1;
+        }
+        OldCallBack = PADSetSamplingCallback(iPADVBLUpdate);
+        SISetSamplingRate(0);
+    }
+    return 1;
+}
+
+int iPAD_restore() {
+    if (!giPADStarted) {
+        PADSetSamplingCallback(OldCallBack);
+        SISetSamplingRate(0);
+        MEM_fill((void*)vgPadStatus, 0, sizeof(vgPadStatus));
+        MEM_fill(gPadStatus, 0, sizeof(gPadStatus));
+
+        volatile PADStatus *visible = vgPadStatus;
+        // The single-pass block keeps the two array bases in the original order.
+        do {
+            PADStatus *raw = gPadStatus;
+            signed char offline = -1;
+            for (int i = 0; i < 4; ++i) {
+                visible[i].err = offline;
+                raw[i].err = offline;
+            }
+        } while (false);
+    }
+    return 1;
+}
 
 void iPAD_update(void) {
     int i;
@@ -37,7 +66,7 @@ void iPAD_update(void) {
     int type;
 
     level = OSDisableInterrupts();
-    MEM_copy(gPadStatus, vgPadStatus, sizeof(gPadStatus));
+    MEM_copy(gPadStatus, (void*)vgPadStatus, sizeof(gPadStatus));
     OSRestoreInterrupts(level);
     reset = 0;
     for (i = 0; i < 4; i++) {

@@ -194,7 +194,7 @@ class CardLifecycleTests(unittest.TestCase):
         layouts=[[0]*64,list(range(1,65)),[0 if i%2 else i+1 for i in range(64)],[7]*64,[1]*63+[0]]
         self.cases('ea_exit',exits,itertools.product([False,True],layouts,[0,1,7,64,0x80001000]))
     def test_cpu(self):self.cases('cpu_detect',cpu,[0,1,486000000,0xffffffff])
-    def test_pads(self):self.cases('ipad_restore',pads,itertools.product([0,1,-1],[False,True]))
+    def test_pads(self):self.cases('ea_ipad',pads,itertools.product([0,1,-1],[False,True]))
     def test_codec(self):self.cases('ea_rcmp_mad_codec',codec,range(4))
 
 if __name__=='__main__':unittest.main()

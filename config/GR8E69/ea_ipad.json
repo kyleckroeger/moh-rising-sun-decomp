@@ -12,18 +12,38 @@
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
-      "address": "0x80217104",
-      "size": 220
+      "address": "0x80216f48",
+      "size": 664
     }
   ],
   "functions": [
+    {
+      "name": "iPADVBLUpdate__Fv",
+      "address": "0x80216f48",
+      "size": 116,
+      "binding": 1
+    },
+    {
+      "name": "iPAD_init__Fv",
+      "address": "0x80216fbc",
+      "size": 172,
+      "binding": 1
+    },
+    {
+      "name": "iPAD_restore__Fv",
+      "address": "0x80217068",
+      "size": 156,
+      "binding": 1
+    },
     {
       "name": "iPAD_update__Fv",
       "address": "0x80217104",
@@ -32,17 +52,27 @@
     }
   ],
   "externals": {
+    "PADRead": "0x8025c618",
+    "PADClamp": "0x8025b98c",
+    "vgPadStatus": "0x8040f3c8",
     "MEM_copy": "0x802187b0",
+    "giPADStarted": "0x804512b8",
+    "MEM_fill": "0x8021866c",
+    "gPadStatus": "0x8040f398",
+    "PADSetSamplingCallback": "0x8025d39c",
+    "OldCallBack": "0x804512bc",
+    "SISetSamplingRate": "0x8025eccc",
     "OSDisableInterrupts": "0x80257798",
     "OSRestoreInterrupts": "0x802577c0",
-    "PADReset": "0x8025c300",
     "SIProbe": "0x8025eca8",
-    "gPadStatus": "0x8040f398",
-    "vgPadStatus": "0x8040f3c8"
+    "PADReset": "0x8025c300"
   },
-  "sda_externals": [],
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "ipad.cpp",
-  "original_file_index": 2960
+  "original_file_index": 2960,
+  "sda_externals": [
+    "OldCallBack",
+    "giPADStarted"
+  ]
 }

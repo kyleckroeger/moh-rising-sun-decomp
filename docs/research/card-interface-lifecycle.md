@@ -148,7 +148,7 @@ up to `0xffffffff`.
 
 Pad restoration runs only when `giPADStarted` is zero. It restores sampling
 state, clears both four-controller arrays and marks every error byte as -1.
-[`iPAD_restore`](../../src/ea/ipad_restore.cpp) now matches all 156 bytes
+[`iPAD_restore`](../../src/ea/ipad.cpp) now matches all 156 bytes
 at `0x80217068`. A single-pass block groups the raw array base and
 signed error value with the four assignments to each array. ProDG sets
 up the visible array address before the raw address. Tests compare both
