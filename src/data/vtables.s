@@ -818,41 +818,6 @@ begin_table _vt.16CCollisionVolume
     method SetScript__16CCollisionVolumeP8BSObject
 end_table _vt.16CCollisionVolume
 
-begin_table _vt.11CHierObject.11IGameObject, -56
-    method _._11CHierObject, -56
-    method IGO_Recycle__11IGameObject
-end_table _vt.11CHierObject.11IGameObject
-
-begin_table _vt.11CHierObject
-    scene_lifetime mark=13CStaticObject, type=11CHierObject, destroy=13CStaticObject
-    scene_begin begin=11CHierObject, ai=17CAttachableObject, commit=17CAttachableObject
-    scene_collision attempt=11CHierObject, contact=11CHierObject
-    scene_commit commit=11CHierObject, draw=11CHierObject
-    scene_bounds local=13CStaticObject, world=11CHierObject, transform=13CStaticObject, velocity=11CHierObject
-    scene_axes position=13CStaticObject, right=13CStaticObject, forward=13CStaticObject, up=13CStaticObject
-    scene_visibility visible=11CHierObject, get=13CStaticObject, set=13CStaticObject
-    scene_script id=13CStaticObject, change=13CStaticObject, script=13CStaticObject, bullet=13CStaticObject
-    scene_node_casts moving=16IMovingSceneNode, static=13CStaticObject, hier=11CHierObject
-    scene_player_casts
-    scene_other_casts
-    scene_properties setLight=13CStaticObject, getLight=13CStaticObject, save=11CHierObject
-    moving_forces
-    moving_transform set=13CStaticObject
-    moving_rotate
-    moving_basis position=13CStaticObject, basis=13CStaticObject
-    moving_light enter=13CStaticObject, exit=13CStaticObject, get=11CHierObject, duration=13CStaticObject
-    moving_player
-    static_init type=11CHierObject
-    static_script play=11CHierObject
-    static_casts
-    static_motion script=11CHierObject, anim=11CHierObject
-    method FindAttachNode__17CAttachableObjectiP7CMatrix
-    method CleanUp__11CHierObject
-    method SetAnimationState__11CHierObjectPCci
-    method BeginScriptMotionUpdate__11CHierObjectf
-    method BeginAnimMotionUpdate__11CHierObjectf
-end_table _vt.11CHierObject
-
 begin_table _vt.15CAnimatedPlayer.Q34EALA9Character19ChoreographerClient, -56
     choreographer_motion
     method GetValue__15CAnimatedPlayerPCc, -56

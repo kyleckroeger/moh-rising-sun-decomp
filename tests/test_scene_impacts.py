@@ -133,7 +133,7 @@ class SceneImpacts(unittest.TestCase):
             self.assertEqual((r.rd(OBJ + 656), r.rd(OBJ + 604), r.rd(OBJ + 612)), (0, 0, 0))
             return memory(r, OBJ + 536, 124)
 
-        self.check('scene_HierObjectDamage', execute)
+        self.check('scene_hierobject', execute)
 
     def test_impact_nearest_visible_target(self):
         def execute(r):
@@ -308,7 +308,7 @@ class SceneImpacts(unittest.TestCase):
             self.assertEqual(r.rd(OBJ + 2868), 0xffffffff)
             return memory(r, OBJ + 2432, 448)
 
-        self.check('scene_HierObjectInit', execute)
+        self.check('scene_hierobject', execute)
 
     def test_hierarchy_child_attaches_without_owning_the_root_table(self):
         def execute(r):
@@ -348,7 +348,7 @@ class SceneImpacts(unittest.TestCase):
             self.assertEqual(r.rd(OBJ + 2704), OBJ + 2728)
             return memory(r, OBJ + 2432, 448)
 
-        self.check('scene_HierObjectInit', execute)
+        self.check('scene_hierobject', execute)
 
     def test_factory_resource_variants_and_pool_sizes(self):
         def execute(r):

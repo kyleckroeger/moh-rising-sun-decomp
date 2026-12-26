@@ -596,9 +596,9 @@ for the related game’s collision and motion code.
   counts through eight and frame index nine above that. This preserves
   the original indexing even for a count of nine. Its constant pool
   shares the final word of the 24-byte range starting at `0x802a1620`
-  with the damage lookup. `HierObjectDamage.cpp` now includes both
+  with the damage lookup. `hierobject.cpp` now includes both
   methods and the intervening registration method. The five adjacent
-  save and query methods still verify in `HierObjectSave.cpp`.
+  save and query methods still verify in `hierobject.cpp`.
 - `CSoldierObject::DrawMuzzleFlash` at `0x800bd4e0` composes the attach
   slot and emitter matrices on foot. The mounted path searches for
   node `0xe6e804d5` and still draws when the status query returns zero.
@@ -784,7 +784,7 @@ The tank also restores the two sphere members' `IVolume` tables at +0xb90
 and +0xbb0, then destroys the doodad at +0xb40 with flag 2 before calling
 the hierarchy destructor with flag 0. The attachable object delegates to
 the static destructor with flag 0. ProDG emits this teardown from the
-member and base declarations. The [hierarchy unit](../src/scene/HierarchyLifetime.cpp)
+member and base declarations. The [hierarchy unit](../src/scene/hierobject.cpp)
 retains the inlined attachable cleanup. Neither class declares a
 destructor: both copies are weak in files that own the class tables, and the compiler makes
 a declared destructor strong there.

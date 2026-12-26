@@ -106,7 +106,7 @@ class FrontlineSchedules(unittest.TestCase):
 
     def test_hierarchy_velocity(self):
         for state in (0, 1, 2, 3, 0xffffffff):
-            for r in self.runs("scene_hier_velocity"):
+            for r in self.runs("scene_hierobject"):
                 r.wr(OBJ + 300, state)
                 r.wf(OBJ + 256, -2.0)
                 r.wf(OBJ + 96, 2.5, -4.0, 3.0, 0.0)
