@@ -1,6 +1,6 @@
 {
-  "id": "sound_ssys_startup",
-  "source": "src/sound/ea/ssys_startup.cpp",
+  "id": "sound_ssysinit",
+  "source": "src/sound/ea/ssysinit.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
@@ -19,25 +19,59 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x8022143c",
-      "size": 440
+      "address": "0x802211a0",
+      "size": 1392
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bf900",
+      "size": 4
+    },
+    {
+      "name": ".data",
+      "address": "0x802d54b4",
+      "size": 8
     }
   ],
   "functions": [
+    {
+      "name": "SNDSYS_getopts",
+      "address": "0x802211a0",
+      "size": 352,
+      "binding": 1
+    },
+    {
+      "name": "SNDSYS_setopts",
+      "address": "0x80221300",
+      "size": 316,
+      "binding": 1
+    },
     {
       "name": "SNDSYSI_init",
       "address": "0x8022143c",
       "size": 440,
       "binding": 1
+    },
+    {
+      "name": "SNDSYS_restore",
+      "address": "0x802215f4",
+      "size": 268,
+      "binding": 1
+    },
+    {
+      "name": "SNDSYS_inited",
+      "address": "0x80221700",
+      "size": 16,
+      "binding": 1
     }
   ],
   "externals": {
+    "SNDPLATFORM_outputcaps__Fv": "0x8021bf08",
     "sndgs": "0x804108fc",
+    "SNDPLATFORM_outputset__Fv": "0x8021c008",
     "sndlibauthor": "0x802d54c8",
     "memset": "0x80266778",
     "SNDMEMI_init__FPvi": "0x8021ada8",
-    "SNDSYS_getopts": "0x802211a0",
-    "SNDSYS_setopts": "0x80221300",
     "SNDI_randomseed__FUi": "0x80226b68",
     "SNDI_mutexalloc__Fv": "0x8021e2c4",
     "SNDSYS_entercritical": "0x8021f948",
@@ -46,7 +80,12 @@
     "SNDPLATFORM_init__Fv": "0x8021c210",
     "SNDPLATFORM_restore__Fv": "0x8021c518",
     "SNDI_mutexfree__Fv": "0x8021e2ec",
-    "SNDI_precalcaztospkrvol__Fv": "0x80222d48"
+    "SNDI_precalcaztospkrvol__Fv": "0x80222d48",
+    "SNDfxinitbus": "0x80224154",
+    "SNDI_freespkrtable__Fv": "0x802231e0",
+    "SNDstopall": "0x80220abc",
+    "SNDMEMI_free__FPv": "0x8021b034",
+    "SNDMEMI_restore__Fv": "0x8021ae10"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

@@ -3,7 +3,12 @@
 
 /* The GameCube sound driver's state (snddrv.c, and sdfx.c's effects). snddrv, SNDDRVPKTCHAN and _AXVPB are named by the symbols, the
    other types and all members inferred. Adapted from the Frontline decompilation's include/game/SNDDriver.h (CC0); see docs/research/frontline-audio.md. */
-#include <dolphin/os.h>
+#include <dolphin/types.h>
+typedef s64 OSTime; // As in dolphin/os.h, whose variadic macros ProDG rejects.
+#include <dolphin/os/OSInterrupt.h>
+#include <dolphin/os/OSCache.h>
+#include <dolphin/os/OSMutex.h>
+#include <dolphin/os/OSThread.h>
 #include <dolphin/ai.h>
 #include <dolphin/ar.h>
 #include <dolphin/ax.h>

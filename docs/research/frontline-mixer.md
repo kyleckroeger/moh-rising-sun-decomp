@@ -42,7 +42,7 @@ The project's original contributions are dedicated under [CC0 1.0](https://githu
 | `SNDREAL_exithandler` | `0x802276c8` | 32 | Exact |
 
 The ProDG 3.8.1 options match the verified neighboring
-`sound_snddrv_cb`, `sound_ssys_restore` and `sound_smixer_create` units.
+`sound_snddrv_cb`, `sound_ssysinit` and `sound_smixer_create` units.
 GR8E69 accesses these globals with high/low address pairs. The target uses
 indexed arrays without strength reduction, consistent with the existing
 `-G0` and `-fno-strength-reduce` profiles. Names for individual fields
