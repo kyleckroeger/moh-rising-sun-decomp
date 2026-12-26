@@ -15,7 +15,7 @@ static inline void CopyMatrix(CMatrix &to, const CMatrix &from) { to = from; }
 
 void CPlayerWeaponObject::DrawWeapon(CDrawContext &context, void **parameters) {
     CPlayerWeaponObject *self = (CPlayerWeaponObject *)parameters[0];
-    context.PureSlot3();
+    context.ClearZBuffer();
     context.End();
     float angle;
     if (!(self->player->fov <= 0.0f))

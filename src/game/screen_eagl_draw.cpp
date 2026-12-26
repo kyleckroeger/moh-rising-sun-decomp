@@ -18,7 +18,7 @@ class CDrawContextEAGL : public CDrawContext {
     virtual ~CDrawContextEAGL();
     void Begin(int);
     void End();
-    void PureSlot3();
+    void ClearZBuffer();
     int IsSphereVisible(const COORD3 &, float);
     void *operator new(unsigned int size, const char *label) { return DWI_alloc(label, size, 1024); }
     unsigned char unknown228[12];

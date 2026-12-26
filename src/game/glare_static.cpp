@@ -14,17 +14,9 @@ CGlare *CGlare::Create(int id, bool add) {
     return glare;
 }
 
-// The command record a draw bin stores; only what Draw writes is named.
-struct DrawCommand {
-    unsigned char unknown00[0x0c];
-    void *owner; // +0x0c
-    unsigned char unknown10[0x1c - 0x10];
-    void (*execute)(CDrawContext &, void **); // +0x1c
-};
-
 void CGlare::Draw(CDrawContext &context) {
     DrawCommand command;
-    command.owner = this;
+    command.parameters[0] = this;
     command.execute = CGlareManager::ExecuteDraw;
     context.AddCommand((ERenderBins)10, command);
 }

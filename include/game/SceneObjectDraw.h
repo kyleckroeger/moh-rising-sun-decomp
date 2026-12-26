@@ -5,14 +5,6 @@
 #include "SceneObjects.h"
 
 // The command a draw bin stores; only what this function writes is named.
-struct DrawCommand {
-    int sortKey;
-    void *field_4;
-    void *field_8;
-    void *parameters[3]; // +0x0c, handed to the execute function
-    int unknown_18;
-    void (*execute)(CDrawContext &, void **);
-};
 
 struct DrawContextView {
     struct View {

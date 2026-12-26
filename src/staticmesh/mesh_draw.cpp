@@ -30,15 +30,6 @@ class Model {
 };
 }
 
-// The command a draw bin stores; only what these functions write is named.
-struct DrawCommand {
-    int sortKey;
-    CStaticMesh *mesh;
-    int unknown08;
-    void *parameters[4]; // +0x0c, handed to the execute function
-    void (*execute)(CDrawContext &, void **);
-};
-
 struct StaticMeshParts {
     unsigned char unknown00[32];
     void *parts[2]; // +0x20
@@ -88,7 +79,7 @@ void CStaticMesh::Draw(CDrawContext &context, int, unsigned int, ERenderBins bin
     if (mesh->part0) {
         DrawCommand command;
         command.sortKey = (int)mesh->part0;
-        command.mesh = this;
+        command.secondKey = (unsigned int)this;
         command.execute = DrawMesh;
         command.parameters[2] = view.node;
         command.parameters[3] = 0;

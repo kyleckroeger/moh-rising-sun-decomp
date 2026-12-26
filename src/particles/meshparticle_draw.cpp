@@ -1,17 +1,6 @@
 // AI-assisted reconstruction of the mesh particle system's draw; see docs/ParticleRecipes.md.
 #include "DrawContext.h"
 #include "ParticleRecipe.h"
-// The command record a draw bin stores; only what Draw writes is named.
-class DrawCommand {
-  public:
-    int sortKey;
-    CStaticMesh *mesh;
-    unsigned char unknown_8[4];
-    void *owner;
-    unsigned char unknown_10[0x1c - 0x10];
-    void (*execute)(CDrawContext &, void **);
-    CVector3 offset;
-};
 // A camera's matrix sits at +0x50 of the object the context holds.
 struct DrawView {
     unsigned char unknown_0[0x50];
@@ -25,11 +14,12 @@ static inline void SetDiff(CVector3 &r, const CVector3 &a, const CVector3 &b) {
 void MeshParticleSystem::Draw(CDrawContext &context) {
     if (flags.running) {
         DrawCommand command;
-        SetDiff(command.offset, localToWorld.GetPos(), ((DrawView *)context.sceneCamera)->matrix.GetPos());
-        command.sortKey = (int)command.offset.LengthSquared();
-        command.mesh = definition->mesh;
+        CVector3 offset;
+        SetDiff(offset, localToWorld.GetPos(), ((DrawView *)context.sceneCamera)->matrix.GetPos());
+        command.sortKey = (int)offset.LengthSquared();
+        command.secondKey = (unsigned int)definition->mesh;
         command.execute = DrawParticles;
-        command.owner = this;
+        command.parameters[0] = this;
         context.AddCommand((ERenderBins)9, command);
     }
 }

@@ -15,17 +15,6 @@ class CNormColor {
   public:
     float r, g, b, a;
 };
-struct DrawCommand {
-    unsigned int key, second, unknown08;
-    CCompartment *owner;
-    EAGL::Model *model;
-    int type;
-    union {
-        unsigned int modelIndex;
-        InstanceDef::Variation *variation;
-    };
-    void (*execute)(CDrawContext &, void **);
-};
 struct VisibleLights {
     CLight **start;
     int unknown, count;
@@ -194,18 +183,18 @@ void CCompartment::Draw(CDrawContext &context) {
         for (unsigned int i = 0; i < models.size(); ++i) {
             DrawCommand command;
             command.execute = DrawCompartment;
-            command.owner = this;
-            command.model = models[i];
-            command.modelIndex = i;
+            command.parameters[0] = this;
+            command.parameters[1] = models[i];
+            command.parameters[3] = (void *)i;
             if (i) {
                 CVector3 point, delta;
                 GetCenter(models[i], point);
                 Delta(delta, point, context.sceneCamera->localToWorld.GetPos());
-                command.key = (int)delta.LengthSquared();
-                command.second = (unsigned int)models[i];
+                command.sortKey = (int)delta.LengthSquared();
+                command.secondKey = (unsigned int)models[i];
                 context.AddCommand((ERenderBins)8, command);
             } else {
-                command.key = (unsigned int)models[0];
+                command.sortKey = (unsigned int)models[0];
                 context.AddCommand((ERenderBins)3, command);
             }
         }
@@ -232,12 +221,12 @@ void CCompartment::Draw(CDrawContext &context) {
                 float distance = delta.LengthSquared();
                 EAGL::Model *model = GetInstanceModel(i, j);
                 command.execute = DrawInstance;
-                command.key = (int)distance;
-                command.second = (unsigned int)model;
-                command.owner = this;
-                command.model = model;
-                command.type = primerTable->instances->entries[i]->type;
-                command.variation = &primerTable->instances->entries[i]->variations[j];
+                command.sortKey = (int)distance;
+                command.secondKey = (unsigned int)model;
+                command.parameters[0] = this;
+                command.parameters[1] = model;
+                command.parameters[2] = (void *)primerTable->instances->entries[i]->type;
+                command.parameters[3] = &primerTable->instances->entries[i]->variations[j];
                 context.AddCommand((ERenderBins)9, command);
             }
         }

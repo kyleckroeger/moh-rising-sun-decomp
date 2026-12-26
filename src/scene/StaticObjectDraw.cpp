@@ -8,18 +8,6 @@
 #include "Light.h"
 extern int g_bInMultiplayerMode;
 
-// The command a draw bin stores; only what this file writes is named.
-struct DrawCommand {
-    int sortKey;
-    int unknown_4;
-    int unknown_8;
-    void *owner;      // +0x0c
-    void *part;       // +0x10
-    int index;        // +0x14
-    int unknown_18;
-    void (*execute)(CDrawContext &, void **); // +0x1c
-};
-
 // A view's camera matrix at +0x50.
 struct DrawView {
     unsigned char unknown_0[0x50];
@@ -76,10 +64,10 @@ void CStaticObject::Draw(CDrawContext &context) {
     context.modelView = &transform;
     if (((CStaticMesh *)model)->mesh->part0) {
         DrawCommand command;
-        command.owner = this;
+        command.parameters[0] = this;
         command.execute = ExecuteDraw;
-        command.part = ((CStaticMesh *)model)->mesh->part0;
-        command.index = 0;
+        command.parameters[1] = ((CStaticMesh *)model)->mesh->part0;
+        command.parameters[2] = (void *)0;
         context.AddCommand((ERenderBins)4, command);
     }
     if (((CStaticMesh *)model)->mesh->part1) {
@@ -89,9 +77,9 @@ void CStaticObject::Draw(CDrawContext &context) {
         position -= ((DrawContextView &)context).view->matrix.GetPos();
         command.execute = ExecuteDraw;
         command.sortKey = (int)position.LengthSquared();
-        command.owner = this;
-        command.part = ((CStaticMesh *)model)->mesh->part1;
-        command.index = 1;
+        command.parameters[0] = this;
+        command.parameters[1] = ((CStaticMesh *)model)->mesh->part1;
+        command.parameters[2] = (void *)1;
         context.AddCommand((ERenderBins)9, command);
     }
     DrawDebugInfo(context);

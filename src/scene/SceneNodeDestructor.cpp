@@ -1,2 +1,2 @@
-#pragma implementation "SceneNode.h"
-#include "SceneNode.h"
+#pragma implementation "ISceneNode.h"
+#include "ISceneNode.h"
