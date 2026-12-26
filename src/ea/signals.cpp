@@ -1,20 +1,9 @@
 // REAL signals on an OS message queue with a single slot. The record's layout
 // is inferred from offsets.
-struct OSMessageQueue {
-    int data[8];
-};
-
-struct SIGNAL {
-    int field0;
-    OSMessageQueue queue;
-    void* message[1];
-};
+#include "EACore.h"
+#include "EASignal.h"
 
 extern "C" {
-void OSInitMessageQueue(OSMessageQueue*, void**, int);
-int OSSendMessage(OSMessageQueue*, void*, int);
-int OSReceiveMessage(OSMessageQueue*, void*, int);
-
 int SIGNAL_create(SIGNAL* signal) {
     OSInitMessageQueue(&signal->queue, signal->message, 1);
     return 1;

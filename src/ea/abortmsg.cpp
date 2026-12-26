@@ -1,6 +1,7 @@
 // REAL abort messages: format the message, then hand it to the abort hook
 // (REAL_abortmessage) or print it with the recorded file and line and exit
 // (SYSTEM_abortmessage).
+#include "EACore.h"
 #include <stdarg.h>
 
 /* inferred: va_start written as a copy of the record __builtin_saveregs builds,
@@ -11,7 +12,6 @@ extern "C" {
 int vsprintf(char*, const char*, va_list);
 enum PRINTCHANNEL {};
 void PRINT_string(PRINTCHANNEL, const char*, ...);
-void REAL_exit(void);
 extern void (*REALabortmessage)(const char*, ...);
 extern char* REALabortfilename;
 extern int REALabortlinenum;

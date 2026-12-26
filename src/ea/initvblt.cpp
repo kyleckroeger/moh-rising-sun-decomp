@@ -1,5 +1,7 @@
 // ttDoVTimerMsg: the vertical-blank timer tick; counts and calls up to eight
 // registered subscribers.
+#include "EATimer.h"
+
 extern "C" {
 extern volatile int vblticks;
 extern void (*vbltmrsub[8])(void);

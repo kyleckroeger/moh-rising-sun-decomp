@@ -1,7 +1,7 @@
 // Synchronous system tasks: a table of 16 callbacks that SYNCTASK_run calls
 // once their tick deadline has passed. The entry layout is inferred from the
 // offsets; its type and member names are not original.
-typedef int (*SyncTaskFunc)(int, int);
+#include "EACore.h"
 
 struct SyncTaskEntry {
     SyncTaskFunc func;
@@ -12,7 +12,6 @@ struct SyncTaskEntry {
 
 extern "C" {
 extern volatile int libticks;
-void MEM_fill(void*, int, int);
 }
 
 static SyncTaskEntry systemtasksubs[16];

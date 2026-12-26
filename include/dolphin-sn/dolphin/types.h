@@ -24,4 +24,9 @@ typedef int BOOL;
 #define FALSE 0
 #define TRUE 1
 
+// The reference headers' CodeWarrior extensions, so that C++ code can include <dolphin/os.h> as a whole. __declspec only
+// marks the weak definitions there, which a declaration here must not repeat.
+#define AT_ADDRESS(xyz) __attribute__((address((xyz))))
+#define __declspec(x)
+
 #endif

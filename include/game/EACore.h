@@ -24,11 +24,18 @@ struct MUTEX {
 };
 
 struct OSThread;
+struct SIGNAL;
 
 typedef void (*FILEOPCALLBACK)(int op, int status, void* data);
 typedef int (*SyncTaskFunc)(int, int);
 
 void DEBUG_break(void);
+void REAL_abortmessage(const char* format, ...);
+void SYSTEM_abortmessage(const char* format, ...);
+void REAL_restore(void);
+void REAL_exit(void);
+void REAL_addexit(void (*function)(void));
+void REAL_removeexit(void (*function)(void));
 
 /* memory */
 void* MEM_alloc(const char* name, int size, int flags);
@@ -51,8 +58,32 @@ void MUTEX_destroy(struct MUTEX* mutex);
 void MUTEX_lock(struct MUTEX* mutex);
 void MUTEX_unlock(struct MUTEX* mutex);
 
+/* threads: 0 is the main one and -1 the current one; priorities go from -3 to 3 */
+void THREAD_init(void);
+void THREAD_restore(void);
+int THREAD_create(struct OSThread* thread, void* (*function)(void*), void* stack, unsigned int size, int priority);
+int THREAD_createparam(struct OSThread* thread, void* (*function)(void*), void* param, void* stack, unsigned int size,
+                       int priority);
+void THREAD_destroy(struct OSThread* thread);
+void THREAD_exit(void);
+int THREAD_testexit(struct OSThread* thread);
+int THREAD_waitexit(struct OSThread* thread, int);
 int THREAD_iscurrent(struct OSThread* thread);
+int THREAD_getpriority(struct OSThread* thread);
+int THREAD_setpriority(struct OSThread* thread, int priority);
 void THREAD_yield(int ms);
+void THREAD_yieldticks(int ticks);
+
+/* a signal is a message queue with one slot */
+int SIGNAL_create(struct SIGNAL* signal);
+void SIGNAL_set(struct SIGNAL* signal);
+void SIGNAL_wait(struct SIGNAL* signal);
+
+int TIMER_init(int hz);
+void TIMER_restore(void);
+int TIMER_gettick(void);
+int TIMER_elapsedticks(void);
+int TIMER_getfrequency(void);
 
 void SYNCTASK_init(void);
 void SYNCTASK_add(SyncTaskFunc func, int interval, int delay);

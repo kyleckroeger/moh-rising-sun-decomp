@@ -1,5 +1,7 @@
 // REAL timer: the tick queries. ticks, tickval and TIMERhz are small statics of
 // REAL, declared extern as original context.
+#include "EACore.h"
+
 extern "C" {
 extern int ticks;
 extern int TIMERhz;

@@ -2,6 +2,9 @@
 #define _DOLPHIN_OS_H_
 
 #include <dolphin/types.h>
+#ifdef __SN__ // dolphin-sn/dolphin/types.h does not include it
+#include <stdarg.h>
+#endif
 #include <dolphin/gx/GXStruct.h>
 
 #ifdef __cplusplus
@@ -246,7 +249,11 @@ extern int __OSInIPL;
 #define ASSERTMSGLINE(line, cond, msg) (void)0
 #define ASSERTMSG1LINE(line, cond, msg, arg1) (void)0
 #define ASSERTMSG2LINE(line, cond, msg, arg1, arg2) (void)0
+#ifdef __SN__ // its preprocessor takes only GNU's named form
+#define ASSERTMSGLINEV(line, cond, args...) (void)0
+#else
 #define ASSERTMSGLINEV(line, cond, ...) (void)0
+#endif
 #endif
     
 #define ASSERT(cond) ASSERTLINE(__LINE__, cond)

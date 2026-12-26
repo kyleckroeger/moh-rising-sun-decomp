@@ -6,29 +6,17 @@ struct OSLOWMEM {
     unsigned int busclock;
 };
 
-struct OSAlarm {
-    unsigned char unknown00[40];
-};
-struct OSContext;
-typedef long long OSTime;
-enum TIMERMSG {};
+#include "EACore.h"
+#include "EATimer.h"
+#include <dolphin/os/OSAlarm.h>
+#include <dolphin/os/OSTime.h>
 
 extern "C" {
-void OSInitAlarm(void);
-OSTime OSGetTime(void);
-void OSSetPeriodicAlarm(OSAlarm*, OSTime, OSTime, void (*)(OSAlarm*, OSContext*));
-void OSCancelAlarm(OSAlarm*);
-void REAL_addexit(void (*)(void));
 extern int TIMERhz;
 extern volatile int ticks;
 extern volatile int libticks;
 extern void (*tmrsub[8])(void);
-void TIMER_restore(void);
 }
-
-void ttInit();
-void ttKill();
-void ttMsg(TIMERMSG);
 
 extern OSAlarm Alarm;
 extern char bIsAlarmInited;

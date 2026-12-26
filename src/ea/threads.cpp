@@ -4,49 +4,16 @@
 // handle where 0 is the main thread and -1 the current one. The record keeping
 // the alarm with its signal, the OS structures and parameter roles are
 // inferred; g_thMain is declared extern as original context.
-struct OSAlarm {
-    int data[10];
-};
-
-struct OSContext;
-struct OSThread;
-
-struct OSMessageQueue {
-    int data[8];
-};
-
-struct SIGNAL {
-    int field0;
-    OSMessageQueue queue;
-    void* message[1];
-};
+#include "EACore.h"
+#include "EASignal.h"
+#include "EATimer.h"
+#include <dolphin/os/OSAlarm.h>
+#include <dolphin/os/OSThread.h>
 
 struct THREADALARM {
     OSAlarm alarm;
     SIGNAL signal;
 };
-
-extern "C" {
-OSThread* OSGetCurrentThread(void);
-int OSCreateThread(OSThread*, void* (*)(void*), void*, void*, unsigned int, int, unsigned short);
-int OSResumeThread(OSThread*);
-void OSCancelThread(OSThread*);
-void OSExitThread(void*);
-int OSIsThreadTerminated(OSThread*);
-long OSGetThreadPriority(OSThread*);
-int OSSetThreadPriority(OSThread*, long);
-void SIGNAL_set(SIGNAL*);
-void SIGNAL_create(SIGNAL*);
-void SIGNAL_wait(SIGNAL*);
-void OSYieldThread(void);
-void OSCreateAlarm(OSAlarm*);
-void OSSetAlarm(OSAlarm*, long long, void (*)(OSAlarm*, OSContext*));
-void OSCancelAlarm(OSAlarm*);
-int THREAD_testexit(OSThread*);
-void THREAD_yield(int);
-int THREAD_createparam(OSThread*, void* (*)(void*), void*, void*, unsigned int, int);
-}
-void InitAlarm();
 
 extern OSThread* g_thMain;
 
