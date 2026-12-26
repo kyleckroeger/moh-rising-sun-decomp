@@ -178,7 +178,6 @@ pool_\address:
     pool \addr, BadAlloc, Memory, Sphere, Buffer, MorphOps, Frustum, RightHand, CrcHeader
 .endr
 
-pool 802a0fd0, BadAlloc, Buffer, MorphOps, Memory, Volume
 pool 8029d088, BadAlloc, Memory
 pool 8029f680, BadAlloc, Memory, Buffer, MorphOps, Sphere, Frustum
 pool 802a8980, BadAlloc, BadAlloc

@@ -26,7 +26,6 @@ extern template class WeakPtr<CLight, 8>;
 // 89-102 in this order. Field names are descriptive; unlisted storage is unknown.
 class CBullet : public IMovingSceneNode, public IGameObject {
   public:
-    enum { EntryOffset = 0x38 }; // The IGameObject base, which the pools hand out.
     enum EXPLOSION_PARTICLE_TYPE { ExplosionParticleTypeUnknown = 0 };
 
     CBullet();

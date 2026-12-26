@@ -4,13 +4,9 @@
 #include "ObserverTypes.h"
 #include "EAGLTransform.h"
 #include "ScriptRuntime.h"
+#include "AnimObjectFactory.h"
 
 extern int BSObjectTriggerEvent(BSObject *, unsigned short, void *, BSObject *, bool);
-class CAnimObjectFactory {
-  public:
-    void ReleaseObject(CAnimObject *);
-};
-extern CAnimObjectFactory g_AnimObjFactory;
 
 void CAnimObject::SetLocalBoundingVolume(ISceneNode::EVolumeType type, IVolume *volume) {
     switch (type) {

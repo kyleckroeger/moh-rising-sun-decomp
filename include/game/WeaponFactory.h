@@ -5,7 +5,7 @@
 #define GAME_WEAPON_FACTORY_H
 #include "profile.h"
 #include <map>
-#include "FactoryAllocation.h"
+#include "GameObjectFactory.h"
 class CStaticMesh;
 class CWeapon;
 class ISceneNode;

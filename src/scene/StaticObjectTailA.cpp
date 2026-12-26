@@ -7,12 +7,9 @@
 #include "BSGameObject.h"
 #include "TriggerObject.h"
 #include "Volume.h"
+#include "StaticObjectFactory.h"
 
 void DestroyDumpObject(CStaticObject *);
-class CStaticObjectFactory {
-  public:
-    static void DeallocateStaticObject(CStaticObject *);
-};
 
 void CStaticObject::MarkForDestruction(int flag) {
     ((ISubject *)this)->ISubject::MarkForDestruction(flag);

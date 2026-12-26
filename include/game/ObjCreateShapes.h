@@ -4,15 +4,12 @@
 #include "SceneObjects.h"
 #include "BoxSetters.h"
 #include "ObjCreate.h"
+#include "StaticObjectFactory.h"
 
 class CStaticMesh {
   public:
     void GetBasis(CVector3 &, CVector3 &, CVector3 &) const;
     void GetCenter(CVector3 &) const;
-};
-class CStaticObjectFactory {
-  public:
-    static CStaticObject *AllocateStaticObject(int, int, PickupInfo *);
 };
 void *AllocateBoxVolume();
 

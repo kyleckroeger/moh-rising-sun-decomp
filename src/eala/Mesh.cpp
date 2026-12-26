@@ -9,6 +9,7 @@
 #include "EAGLDynamicLoader.h"
 #include "TARExtension.h"
 #include "ShapeFile.h"
+#include "AnimObjectFactory.h"
 
 namespace EALA {
 namespace Character {
@@ -20,11 +21,6 @@ Resource::Pointer<Mesh> Mesh::Alloc(const char *name, bool flag) {
 } // namespace Character
 } // namespace EALA
 
-class CAnimObjectFactory {
-  public:
-    void AddDynamicLoaderToRelease(EAGL::DynamicLoader *);
-};
-extern CAnimObjectFactory g_AnimObjFactory;
 
 namespace EALA {
 namespace Character {

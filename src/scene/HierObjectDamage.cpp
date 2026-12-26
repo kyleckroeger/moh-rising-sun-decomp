@@ -3,14 +3,6 @@
 #include "SceneObjects.h"
 extern "C" float sqrtf(float);
 
-// A motion's header, followed by its key frames; names descriptive.
-struct MotionData {
-    int unknown_0;
-    int rate;
-    int loop;
-    int hasMotion;
-    MotionFrame frames[0];
-};
 
 static inline void SetSub(CVector3 &r, const CVector3 &a, const CVector3 &b) {
     r.x = a.x - b.x;

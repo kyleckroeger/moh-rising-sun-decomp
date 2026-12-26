@@ -133,7 +133,7 @@ class RespawnAndDrawing(unittest.TestCase):
             self.assertEqual(r.trace, [('load', 'path.mvd'), ('store',)] * 2)
             return memory(r, DATA, 80)
 
-        self.check('scene_StaticMotionLoad', execute)
+        self.check('scene_staticobjfactory', execute)
 
     def test_collision_actor_routing_and_capacity(self):
         def execute(r):

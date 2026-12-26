@@ -5,11 +5,8 @@
 #include "AIDoodad.h"
 #include "Weapon.h"
 #include "WeaponFactory.h"
+#include "StaticObjectFactory.h"
 
-class CStaticObjectFactory {
-  public:
-    static void DeallocateStaticObject(CStaticObject *);
-};
 extern void FreeBoxVolume(void *);
 
 void CSoldierObject::CleanUp() {

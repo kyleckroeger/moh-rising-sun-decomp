@@ -4,11 +4,8 @@
 #include "Bullet.h"
 #include "Thrown.h"
 #include "MathFun.h"
+#include "StaticObjectFactory.h"
 
-class CStaticObjectFactory {
-  public:
-    static bool DoesHelmetTypeStopBullets(int);
-};
 
 CThrownObject *CreateSpecialThrownObject(TriggerObject *, int, int);
 

@@ -5,6 +5,7 @@
 #include "Sphere.h"
 #include "MPWeaponSet.h"
 #include "ObjCreate.h"
+#include "StaticObjectFactory.h"
 
 void DebugMsg(const char *, ...);
 void ForceUpdateProximityTriggerStatus(BSGO_Basic *, bool);
@@ -12,10 +13,6 @@ void *AllocateSphereVolume();
 class CStaticMesh {
   public:
     void GetCenter(CVector3 &) const;
-};
-class CStaticObjectFactory {
-  public:
-    static CStaticObject *AllocateStaticObject(int, int, PickupInfo *);
 };
 extern int g_bInMultiplayerMode;
 extern float g_fDumpObjectCollisionRadius;

@@ -23,6 +23,7 @@
 #include "Bullet.h"
 #include "ParticleClock.h"
 #include "SoundEventInit.h"
+#include "StaticObjectFactory.h"
 #include "StringCRC.h"
 #include "CameraShake.h"
 #include "AIBot.h"
@@ -45,11 +46,6 @@ extern "C" float sqrtf(float);
 float MathFunRandomReal(float, float);
 void DebugMsg(const char *, ...);
 extern "C" int strcasecmp(const char *, const char *);
-
-class CStaticObjectFactory {
-  public:
-    static CStaticMesh *GetStaticMesh(int, int);
-};
 
 namespace EALA {
 namespace Character {

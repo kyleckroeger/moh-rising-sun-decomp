@@ -481,7 +481,7 @@ Seven functions from `AnimObjFactory.cpp` and `staticobjfactory.cpp` match
 comparison breaks ties by variant. A failed static lookup retries with the
 crate key `0x27d935a1` and variant -1, which the caller assumes exists.
 
-`FactoryAllocation.h` follows the pool walk in `weaponfactory.cpp` and
+`GameObjectFactory.h` follows the pool walk in `weaponfactory.cpp` and
 the metadata in `GameObjectFactory.cpp`. Each successful allocation records
 both a serial number and a pointer to the object's game-object view. That
 view begins at `+0x38` for static objects and `+0x3c` for animated objects.
@@ -494,7 +494,7 @@ reconstruction choices. The pool supplies the storage sizes.
   select attachable or thrown objects. Table 18 selects the thrown pool.
   Only the ordinary static path destroys the oldest dump object and retries
   after an allocation failure. Motion, aim, pickup output and the word at
-  `+0x2f0` follow allocation. Mesh storage follows `StaticFactoryLookup.cpp`
+  `+0x2f0` follow allocation. Mesh storage follows `GetStaticMesh`
   and its Medal of Honor: Frontline reference.
 - Animated setup (972 bytes) counts types 22, 23 and 33, constructs 96-byte
   definitions, sorts by ID and reads pool capacities from type 27. The

@@ -1,10 +1,7 @@
 // AI-assisted GR8E69 reconstruction. See docs/PlayerObject.md.
 #include "CameraShake.h"
 #include "SceneObjects.h"
-class CStaticObjectFactory {
-  public:
-    static void DeallocateStaticObject(CStaticObject *);
-};
+#include "StaticObjectFactory.h"
 extern void FreeBoxVolume(void *);
 extern void FreeAnimatedVolume(void *);
 void CAnimatedPlayer::CleanUp() {

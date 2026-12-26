@@ -12,13 +12,8 @@
 #include "Sprite.h"
 #include "StaticMesh.h"
 #include "Weapon.h"
+#include "StaticObjectFactory.h"
 
-struct PickupInfo;
-class CStaticObjectFactory {
-  public:
-    static CStaticObject *AllocateStaticObject(int, int, PickupInfo *);
-    static void DeallocateStaticObject(CStaticObject *);
-};
 void *TLT_LoadFromRepository(const char *, int *, bool *);
 inline void *operator new[](unsigned int size, const char *label) { return DWI_alloc(label, size, 1024); }
 

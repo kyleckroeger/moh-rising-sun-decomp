@@ -4,12 +4,8 @@
 #include "ObserverTypes.h"
 #include "EAGLTransform.h"
 #include "ScriptRuntime.h"
+#include "AnimObjectFactory.h"
 
-class CAnimObjectFactory {
-  public:
-    void ReleaseObject(CAnimObject *);
-};
-extern CAnimObjectFactory g_AnimObjFactory;
 
 unsigned int CAnimObject::IsDrawEnabled() const { return 1; }
 EClsnId CAnimObject::GetCollisionId() const { return (EClsnId)collisionId; }

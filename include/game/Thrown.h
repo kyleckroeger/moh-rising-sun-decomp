@@ -57,7 +57,6 @@ class CThrownObject : public CStaticObject {
     void AddVelocity(CVector3 &);
     void LimitSpeed();
 
-    unsigned char unknown_2f0[0x300 - sizeof(CStaticObject)];
     float lifetime;        // +0x300; name from Frontline.
     unsigned char unknown_304[0x310 - 0x304];
     CVector3 lastVelocity; // +0x310

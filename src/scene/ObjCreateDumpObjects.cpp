@@ -4,16 +4,13 @@
 #include "IDestructible.h"
 #include "ObserverTypes.h"
 #include "ObjCreate.h"
+#include "StaticObjectFactory.h"
 
 void FreeSphereVolume(void *);
 class TriggerObject;
 void *CreateCollisionVolume(TriggerObject *, int);
 void *CreatePlayer(TriggerObject *, int);
 void *CreateDestructable(TriggerObject *, int, int);
-class CStaticObjectFactory {
-  public:
-    static void DeallocateStaticObject(CStaticObject *);
-};
 
 DumpObject *HitDumpObject(CStaticObject *object, PickupInfo *pickup) {
     DumpObject *dump = g_DumpObjectContainer.GetDumpObject(object);

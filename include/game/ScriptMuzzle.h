@@ -9,13 +9,9 @@
 #include "Camera.h"
 #include "BasisRotation.h"
 #include "MatrixProduct.h"
+#include "StaticObjectFactory.h"
 
 
-struct PickupInfo;
-class CStaticObjectFactory {
-  public:
-    static CStaticObject *AllocateStaticObject(int, int, PickupInfo *);
-};
 
 extern CDrawContext *g_pDrawContext;
 extern int g_bFakeBulletsEnabled;

@@ -1,50 +1,8 @@
 // AI-assisted reconstruction from GR8E69. The original source/object/GameObjectFactory.cpp, named by its
 // allocation label. There is no Frontline counterpart: the record and member names are inferred.
-#include <string.h>
+#include "GameObjectFactory.h"
 extern "C" void *DWI_alloc(const char *, int, int);
 extern "C" int DWI_free(void *);
-void DebugMsg(const char *, ...);
-
-// Bytes around each object in the pool; defined outside this file.
-extern const int BUFSTART_PADSIZE;
-extern const int BUFEND_PADSIZE;
-
-class CGameObjectFactory;
-class IGameObject;
-// The sixteen bytes before each pool object. Serial 0 marks a free record.
-struct GameObjectRecord {
-    CGameObjectFactory *factory;
-    IGameObject *object;
-    unsigned int serial;
-    int unused;
-    bool InUse() const { return serial != 0; }
-};
-// The record pointer comes before the table pointer; slot names are inferred.
-class IGameObject {
-  public:
-    GameObjectRecord *record;
-    virtual ~IGameObject();
-    virtual void Recycle();
-    void IGO_Destroy();
-};
-
-class CGameObjectFactory {
-  public:
-    CGameObjectFactory();
-    int Init(int, int, float);
-    void Reset();
-    void Shutdown();
-    void FreeGameObject(IGameObject *);
-    void InitializePool();
-    void FreeAllObjects();
-    void CheckRecycleThreshold();
-    int objectCount;        // +0x00
-    int activeCount;        // +0x04
-    float recycleThreshold; // +0x08; a fraction of the pool.
-    int objectSize;         // +0x0c
-    char *pool;             // +0x10
-    unsigned int serial;    // +0x14
-};
 
 void IGameObject::IGO_Destroy() { record->factory->FreeGameObject(this); }
 
@@ -124,6 +82,6 @@ void CGameObjectFactory::CheckRecycleThreshold() {
                 oldest = record;
             }
         }
-        oldest->object->Recycle();
+        oldest->object->IGO_Recycle();
     }
 }

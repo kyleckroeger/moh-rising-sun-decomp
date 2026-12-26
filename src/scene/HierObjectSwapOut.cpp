@@ -7,13 +7,6 @@
 
 extern "C" float sqrtf(float);
 
-struct MotionData {
-    int unknown_0;
-    int rate;
-    int loop;
-    int hasMotion;
-    MotionFrame frames[1];
-};
 
 static inline float Length(const CVector3 &v) { return sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
 

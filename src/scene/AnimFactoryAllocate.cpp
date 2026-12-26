@@ -30,23 +30,27 @@ class SkeletonOwner {
 };
 
 // Scoped views used by the pool constructors and subsequent bindings.
-class CAnimObject {
+struct AnimObjectHead {
+    unsigned char unknown_00[0x38];
+    unsigned char owner[4]; // The interface at +0x38 supplies the skeleton.
+};
+class CAnimObject : public AnimObjectHead, public IGameObject {
   public:
-    enum { EntryOffset = 0x3c };
+    virtual ~CAnimObject();
+    static void *operator new(unsigned int, void *storage) { return storage; }
     CAnimObject();
     void BindMesh(Resource::Pointer<Mesh>);
     void BindLocationCollision(CollisionData *);
     void SetLocalBoundingVolume(ISceneNode::EVolumeType, IVolume *);
     void SetWorldBoundingVolume(ISceneNode::EVolumeType, IVolume *);
-    unsigned char unknown_00[0x38];
-    unsigned char owner[4]; // The interface at +0x38 supplies the skeleton.
-    unsigned char unknown_3c[0x4c - 0x3c];
+    unsigned char unknown_44[0x4c - 0x44];
     float scale;
     int alwaysVisible;
 };
 class CSoldierObject : public CAnimObject {
   public:
     CSoldierObject();
+    virtual ~CSoldierObject();
     void BindHeadMesh(Resource::Pointer<Mesh>);
     int AttachMesh(CStaticMesh *, char *, int);
     void SetHelmetOffset(const CVector3 &);
@@ -62,15 +66,18 @@ class CSoldierObject : public CAnimObject {
 class CPlayerWeaponObject : public CAnimObject {
   public:
     CPlayerWeaponObject();
+    virtual ~CPlayerWeaponObject();
     void InitProperties(LevelFileContentsStruct_ *);
 };
 class CAnimatedPlayer : public CSoldierObject {
   public:
     CAnimatedPlayer();
+    virtual ~CAnimatedPlayer();
 };
 class CBotObject : public CSoldierObject {
   public:
     CBotObject();
+    virtual ~CBotObject();
 };
 
 int CompareObjectDefinitions(const void *, const void *);

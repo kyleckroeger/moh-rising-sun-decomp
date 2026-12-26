@@ -2,22 +2,13 @@
 // reference. Part of the original objcreate.cpp.
 #include "SceneObjects.h"
 #include "SceneNode.h"
+#include "StaticObjectFactory.h"
+#include "AnimObjectFactory.h"
 
-class PickupInfo;
-enum EObjectClass { EObjectClassUnknown0 = 0 };
-class CAnimObjectFactory {
-  public:
-    CAnimObject *AllocateObject(unsigned int, EObjectClass);
-};
-extern CAnimObjectFactory g_AnimObjFactory;
-class CStaticObjectFactory {
-  public:
-    static CStaticObject *AllocateStaticObject(int, int, PickupInfo *);
-};
 
 void CreateSubHierAnimObject(CHierObject *parent, int sub, int index, unsigned int attachment, int, int type, int animation) {
     BSObject *script = (BSObject *)((ISceneNode *)parent)->GetScriptObject();
-    CAnimObject *anim = g_AnimObjFactory.AllocateObject(animation, EObjectClassUnknown0);
+    CAnimObject *anim = g_AnimObjFactory.AllocateObject(animation, AnimClass);
     ISceneNode *node = (ISceneNode *)CStaticObjectFactory::AllocateStaticObject(type, sub, 0);
     CHierAnimObject *object = (CHierAnimObject *)node->AsHierObject();
     object->SetScript(script);

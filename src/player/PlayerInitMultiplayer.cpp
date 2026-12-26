@@ -11,14 +11,9 @@
 #include "AITargeting.h"
 #include "BSGameObject.h"
 #include "WeaponFactory.h"
+#include "AnimObjectFactory.h"
 typedef _STL::map<int, CPlayerWeaponObject *> PlayerWeaponMap;
 #define WEAPONS ((PlayerWeaponMap *)weaponMap)
-enum EObjectClass { ObjectClassUnknown = 0 };
-class CAnimObjectFactory {
-  public:
-    CAnimObject *AllocateObject(unsigned int, EObjectClass);
-};
-extern CAnimObjectFactory g_AnimObjFactory;
 extern int g_levelWeaponSetID;
 void DebugMsg(const char *, ...);
 struct BSObjectOwnerView { unsigned char unknown_0[32]; BSGO_Basic *object; };

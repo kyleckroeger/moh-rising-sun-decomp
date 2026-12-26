@@ -3,11 +3,8 @@
 #include "SceneObjects.h"
 #include "SceneNode.h"
 #include "ObjCreate.h"
+#include "StaticObjectFactory.h"
 
-class CStaticObjectFactory {
-  public:
-    static CStaticObject *AllocateStaticObject(int, int, PickupInfo *);
-};
 namespace EALA {
 namespace Character {
 class Skeleton {

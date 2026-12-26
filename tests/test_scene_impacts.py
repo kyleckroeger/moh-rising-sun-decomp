@@ -386,7 +386,7 @@ class SceneImpacts(unittest.TestCase):
             self.assertEqual(r.rd(addr('g_pStaticObjectGrenade')), 0xa55dda2d)
             return memory(r, first, 224), r.trace
 
-        self.check('scene_StaticFactoryInit', execute)
+        self.check('scene_staticobjfactory', execute)
 
     @staticmethod
     def setup_soldier_update(r):

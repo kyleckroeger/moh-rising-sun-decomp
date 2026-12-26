@@ -65,13 +65,6 @@ storage g_nextLipSyncSoldier
 storage _12CWorldObject.m_sCompartmentSize
 storage _19CPlayerWeaponObject.m_pPlayerWeaponFirst
 storage g_staticObjCount
-storage g_pStaticObjectGrenade
-storage g_pStaticObjectBazooka
-storage g_pStaticObjectStickGrenade
-storage g_pStaticObjectKnife
-storage g_pStaticObjectWrench
-storage g_pStaticObjectTemplates
-storage g_numTemplates
 storage _9CAIStatus.s_paioAttacker
 storage _9CAIStatus.s_pTarget
 storage g_iGermanCreationQueueHeadIndex

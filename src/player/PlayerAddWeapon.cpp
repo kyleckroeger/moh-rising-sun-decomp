@@ -3,19 +3,14 @@
 #include <map>
 #include "CameraShake.h"
 #include "SceneObjects.h"
+#include "AnimObjectFactory.h"
 typedef _STL::map<int, CPlayerWeaponObject *> PlayerWeaponMap;
 // CPlayerObject's view keeps the map as raw storage so that other users need no STL headers.
 #define WEAPONS ((PlayerWeaponMap *)weaponMap)
-enum EObjectClass { ObjectClassUnknown = 0 };
-class CAnimObjectFactory {
-  public:
-    CAnimObject *AllocateObject(unsigned int, EObjectClass);
-};
-extern CAnimObjectFactory g_AnimObjFactory;
 CPlayerWeaponObject *CPlayerObject::AddPlayerWeapon(int crc) {
     CPlayerWeaponObject *object = 0;
     if (WEAPONS->find(crc) == WEAPONS->end()) {
-        object = (CPlayerWeaponObject *)g_AnimObjFactory.AllocateObject(crc, (EObjectClass)2);
+        object = (CPlayerWeaponObject *)g_AnimObjFactory.AllocateObject(crc, WeaponClass);
         if (object) {
             object->Init(crc, 0, this);
             object->enabled = 0;

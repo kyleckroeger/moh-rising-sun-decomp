@@ -2,6 +2,8 @@
 #define GAME_LEVEL_FACTORIES_H
 #include "WeaponFactory.h"
 #include "BulletFactory.h"
+#include "StaticObjectFactory.h"
+#include "AnimObjectFactory.h"
 // Only the static calls are needed here. GlareManager.h uses the SDK types.
 class CGlare {
   public:
@@ -9,19 +11,6 @@ class CGlare {
     static void ShutdownClass();
     static void ResetClass();
 };
-class CAnimObjectFactory {
-  public:
-    void Init();
-    void Shutdown();
-    void Reset();
-};
-class CStaticObjectFactory {
-  public:
-    static void Init();
-    static void Shutdown();
-    static void Reset();
-};
-extern CAnimObjectFactory g_AnimObjFactory;
 namespace AI {
     void Initialize();
     void Restart();

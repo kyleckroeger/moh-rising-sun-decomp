@@ -6,11 +6,8 @@
 #include "ObjCreate.h"
 #include "ObjCreateFields.h"
 #include "Thrown.h"
+#include "StaticObjectFactory.h"
 
-class CStaticObjectFactory {
-  public:
-    static CStaticObject *AllocateStaticObject(int, int, PickupInfo *);
-};
 
 CThrownObject *CreateSpecialThrownObject(TriggerObject *trigger, int type, int value) {
     CStaticObject *base = CStaticObjectFactory::AllocateStaticObject(type, -1, 0);

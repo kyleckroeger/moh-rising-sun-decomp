@@ -173,7 +173,8 @@
   "discarded_functions": [
     "__Q211CAnimObject16AO_OpcodeHandler",
     "__dl__11CAnimObjectPv",
-    "JointMatrices__C11CAnimObject"
+    "JointMatrices__C11CAnimObject",
+    "__nw__11CAnimObjectUiPv"
   ],
   "undefined_in_discarded_code": [],
   "original_file": "anim_obj.cpp",

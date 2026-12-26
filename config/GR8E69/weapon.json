@@ -328,8 +328,7 @@
     "ClearFireTimer__7CWeapon",
     "GetClass__C7CWeapon",
     "SetFireDirection__7CWeaponRC8CVector3",
-    "SetFirePosition__7CWeaponRC8CVector3",
-    "__nw__7CWeaponUiPv"
+    "SetFirePosition__7CWeaponRC8CVector3"
   ],
   "undefined_in_discarded_code": [],
   "original_file": "weapon.cpp",

@@ -5,12 +5,8 @@
 #include "ScriptRuntime.h"
 #include "SceneNode.h"
 #include "ObjCreate.h"
+#include "StaticObjectFactory.h"
 
-class CStaticObjectFactory {
-  public:
-    static CStaticMesh *GetStaticMesh(int, int);
-    static MotionData *GetMotionData(int, int);
-};
 
 void SwapHierObject(CHierObject *object, int sub, int index) {
     int type = ((BSObject *)((ISceneNode *)object)->GetScriptObject())->nativeObject->GetChildType();

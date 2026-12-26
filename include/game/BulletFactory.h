@@ -4,7 +4,7 @@
 #ifndef GAME_BULLET_FACTORY_H
 #define GAME_BULLET_FACTORY_H
 #include "Bullet.h"
-#include "FactoryAllocation.h"
+#include "GameObjectFactory.h"
 #include "IGameObject.h"
 
 // A pool of one kind of bullet, and the list of those in flight.

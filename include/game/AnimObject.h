@@ -35,7 +35,6 @@ struct CharacterMeshView {
 
 class CAnimObject : public IMovingSceneNode, public EALA::Character::ChoreographerClient, public IGameObject {
   public:
-    enum { EntryOffset = 0x3c }; // The IGameObject base, which the pools hand out.
     enum LocomotionType { LocomotionUnknown = 0 }; // Original name; its members are unknown.
     // The task a choreographer runs when a state ends: event -1 sends nothing. Member names are inferred.
     class StateDone : public EALA::Task {
@@ -56,6 +55,7 @@ class CAnimObject : public IMovingSceneNode, public EALA::Character::Choreograph
     virtual void MarkForDestruction(int);
     virtual ~CAnimObject();
     // The factory reclaims the storage.
+    static void *operator new(unsigned int, void *storage) { return storage; }
     static void operator delete(void *) {}
     virtual void Destroy();
     virtual void BeginUpdate(float);

@@ -34,6 +34,14 @@ struct MotionFrame {
     CVector3 position;
     CQuaternion rotation;
 };
+// The head of a motion file, followed by its frames. Names inferred.
+struct MotionData {
+    int unknown_0;
+    int rate;
+    int loop;
+    int hasMotion;
+    MotionFrame frames[0];
+};
 MotionData *InitMotionData(const char *);
 
 class CStaticObject : public IMovingSceneNode, public IGameObject {
@@ -42,6 +50,7 @@ class CStaticObject : public IMovingSceneNode, public IGameObject {
     virtual void MarkForDestruction(int);
     virtual ~CStaticObject();
     // The factory reclaims the storage.
+    static void *operator new(unsigned int, void *storage) { return storage; }
     static void operator delete(void *) {}
     virtual void Destroy();
     virtual void BeginUpdate(float);
@@ -216,6 +225,8 @@ class CStaticObject : public IMovingSceneNode, public IGameObject {
     CLightVolumeManager lightVolumes; // +0x2c0
     CObjectFadeManager fade; // +0x2dc
     float destructionTimer; // +0x2ec; meaning inferred from the MarkForDestruction call.
+    int unknown_2f0;        // +0x2f0; the factory sets it from the template, and no known code reads it.
+    unsigned char unknown_2f4[0x300 - 0x2f4];
 };
-typedef char StaticObjectSizeCheck[sizeof(CStaticObject) == 0x2f0 ? 1 : -1];
+typedef char StaticObjectSizeCheck[sizeof(CStaticObject) == 0x300 ? 1 : -1];
 #endif

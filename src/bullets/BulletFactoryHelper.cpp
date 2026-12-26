@@ -53,7 +53,7 @@ template <class T, class P, class E> void CBulletFactoryHelper<T, P, E>::Destroy
     }
     *link = bullet->nextBullet;
     bullet->Shutdown();
-    ((IGameObject *)((char *)bullet + T::EntryOffset))->IGO_Destroy();
+    bullet->IGO_Destroy();
 }
 
 template ProjectileHelper::CBulletFactoryHelper();

@@ -6,11 +6,8 @@
 #include "BSGameObject.h"
 #include "ObjCreate.h"
 #include "Thrown.h"
+#include "StaticObjectFactory.h"
 
-class CStaticObjectFactory {
-  public:
-    static void DeallocateStaticObject(CStaticObject *);
-};
 void DestroyBSObject(BSObject *);
 
 void DeleteSpecialThrownObject(CThrownObject *object) {

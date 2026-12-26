@@ -8,6 +8,7 @@
 #include "ScriptStartup.h"
 #include "ObjCreate.h"
 #include "ObjCreateFields.h"
+#include "AnimObjectFactory.h"
 
 // The observer units provide the weak-pointer tables and event handlers.
 extern template class WeakPtr<CAnimObject, 8>;
@@ -22,12 +23,6 @@ static const char propJoint[8] __attribute__((section(".rodata.prop_keys"), alig
 void DebugMsg(const char *, ...);
 void ForceUpdateProximityTriggerStatus(BSGO_Basic *, bool);
 void QueueCreateGerman(TriggerObject *, int, int);
-enum EObjectClass { EObjectClassUnknown0 = 0, EObjectClassUnknown1 = 1 };
-class CAnimObjectFactory {
-  public:
-    CAnimObject *AllocateObject(unsigned int, EObjectClass);
-};
-extern CAnimObjectFactory g_AnimObjFactory;
 
 static inline float ZOf(const CVector3 &v) { return v.z; }
 
@@ -40,7 +35,7 @@ BSGO_Soldier *CreateGerman(TriggerObject *trigger, int value, int animation, boo
     g_numActiveSoldiers++;
     BSGO_Soldier *go = new BSGO_Soldier;
     AddObjectToList(go, (BSGO_Basic **)&g_pGermanList);
-    CAnimObject *anim = g_AnimObjFactory.AllocateObject(animation, EObjectClassUnknown1);
+    CAnimObject *anim = g_AnimObjFactory.AllocateObject(animation, SoldierClass);
     CSoldierObject *soldier = (CSoldierObject *)anim;
     CAnimObject *self = (CAnimObject *)anim;
     int collision;
@@ -131,7 +126,7 @@ void *CreateBasicAnimatedMech(TriggerObject *trigger, int value, int animation) 
     go->script = 0;
     go->target.Assign(0);
     AddObjectToList(go, (BSGO_Basic **)&g_pAnimatedMechList);
-    CAnimObject *anim = g_AnimObjFactory.AllocateObject(animation, EObjectClassUnknown0);
+    CAnimObject *anim = g_AnimObjFactory.AllocateObject(animation, AnimClass);
     CAnimObject *self = (CAnimObject *)anim;
     CVector3 position;
     CMatrix matrix;

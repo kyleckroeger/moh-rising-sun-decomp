@@ -4,18 +4,11 @@
 #include "ScriptPool.h"
 #include "ScriptTimers.h"
 #include "ObjCreate.h"
+#include "StaticObjectFactory.h"
+#include "AnimObjectFactory.h"
 
-class CAnimObjectFactory {
-  public:
-    void ReleaseObject(CAnimObject *);
-};
-extern CAnimObjectFactory g_AnimObjFactory;
 void DestroyBSObject(BSObject *);
 void FreeBoxVolume(void *);
-class CStaticObjectFactory {
-  public:
-    static void DeallocateStaticObject(CStaticObject *);
-};
 class CPlayerObject {
   public:
     void CleanUp();

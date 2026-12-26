@@ -45,7 +45,6 @@ enum EWeaponInfo { WeaponInfo0 = 0, WeaponInfo1 = 1, WeaponInfo2 = 2 };
 // original address; member names are inferred unless a string or built-in names them.
 class CWeapon : public CStaticObject {
   public:
-    unsigned char unknown_2f0[0x300 - 0x2f0];
     WeaponProperties *properties; // +0x300
     EALA::Resource::Pointer<EALA::Character::State> state; // +0x304
     int crc;          // +0x308; weapon name CRC.
@@ -78,10 +77,8 @@ class CWeapon : public CStaticObject {
     float field_36c;            // +0x36c
     ISceneNode *holder; // +0x370
     BSGO_Dummy trigger; // +0x374
-    void *operator new(unsigned int, void *storage) { return storage; }
     CWeapon();
     virtual ~CWeapon();
-    enum { EntryOffset = 0x38 }; // The IGameObject base, which the pool hands out.
     void Init(int, WeaponProperties_struct *, ISceneNode *, short);
     void RegisterWithAI();
     int SupportsCoverpointBehavior();

@@ -49,7 +49,6 @@ class CAttachableObject : public CStaticObject {
         Node nodes[1];
     };
     AttachMesh **Mesh() const { return (AttachMesh **)model; } // Descriptive.
-    unsigned char unknown_2f0[0x300 - 0x2f0];
     ISceneNode *children[20];          // +0x300
     CheckedMatrix childMatrices[20];  // +0x350
     int childTypes[20];                // +0x850; 1 static, 2 animated, 3 player.

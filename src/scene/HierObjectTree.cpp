@@ -1,6 +1,7 @@
 // AI-assisted reconstruction from GR8E69, with Medal of Honor: Frontline as a semantic
 // reference. Part of the original hierobject.cpp; member names are descriptive.
 #include "SceneObjects.h"
+#include "StaticObjectFactory.h"
 
 void CHierObject::SetRotation(CQuaternion &rotation) { orientation = rotation; }
 void CHierObject::GetRotation(CQuaternion &rotation) { rotation = orientation; }
@@ -36,10 +37,6 @@ int CHierObject::RemoveObjectFromTree(CHierObject *object, int index) {
 }
 
 extern void FreeBoxVolume(void *);
-class CStaticObjectFactory {
-  public:
-    static void DeallocateStaticObject(CStaticObject *);
-};
 
 void CHierObject::CleanUp() {
     CHierObject *child = firstChild;
