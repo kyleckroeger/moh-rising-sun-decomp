@@ -486,8 +486,8 @@ class FrameSetup(unittest.TestCase):
             manifest = ROOT / "config/GR8E69" / (unit + ".json")
             if not manifest.exists():
                 manifest = manifest.parent / "comparisons" / manifest.name
-            address = int(json.loads(manifest.read_text())["functions"][0]["address"], 16)
             # The local symbol name is repeated in many files.
+            address, = [int(f["address"], 16) for f in json.loads(manifest.read_text())["functions"] if f["name"] == name]
             if not r.candidate_ranges:
                 r.entries[name] = {"address": address}
             if unit == "ea_filesysopts":

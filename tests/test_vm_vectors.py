@@ -35,7 +35,7 @@ class Machine(Run):
             image = ppc.Elf32((directory / "compiled.elf").read_bytes())
             for sec in image.sections:
                 if sec["flags"] & 2 and sec["size"] and sec["type"] != 8:
-                    assert sec["name"] == ".text"
+                    assert sec["name"] in (".text", ".rodata", ".data")
                     self.u.mem_write(sec["address"], image.contents(sec))
             for sym in image.symbols():
                 if sym["type"] == 2:

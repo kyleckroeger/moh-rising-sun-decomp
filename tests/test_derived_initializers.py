@@ -21,6 +21,14 @@ def original_bytes(image, address, size):
     return image.contents(section)[start:start + size]
 
 
+def routing_tables():
+    """The mixer's channel tables by name, as compiled in the file that uses them."""
+    image = Elf32((BUILD.parent / "units/sound_sfxrevc/compiled.elf").read_bytes())
+    symbols = {s["name"]: s for s in image.symbols()}
+    return {name: original_bytes(image, symbols[name]["address"], symbols[name]["size"])
+            for name in ("mapchannel", "tablecopyto")}
+
+
 class DerivedInitializers(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -47,8 +55,9 @@ class DerivedInitializers(unittest.TestCase):
         self.assertEqual((gains / "_3Snd.xatablef.bin").read_bytes(), struct.pack(">256f", *codes))
 
     def test_mixer_copies_cover_only_unrouted_outputs(self):
-        routes = (BUILD / "routing/mapchannel.bin").read_bytes()
-        copies = (BUILD / "routing/tablecopyto.bin").read_bytes()
+        tables = routing_tables()
+        routes, copies = tables["mapchannel"], tables["tablecopyto"]
+        self.assertEqual((len(routes), len(copies)), (216, 1296))
         for inputs in range(1, 7):
             for outputs in range(1, 7):
                 offset = ((inputs - 1) * 6 + outputs - 1) * 6
@@ -97,7 +106,10 @@ class DerivedInitializers(unittest.TestCase):
     def test_independent_companion_layout(self):
         image = auxiliary("MOH3RDC.ELF")
         labels = unique_labels(image)
-        for group in ("gains", "routing", "video_modes"):
+        for name, table in routing_tables().items():
+            self.assertEqual(labels[name]["size"], len(table))
+            self.assertEqual(table, original_bytes(image, labels[name]["address"], len(table)))
+        for group in ("gains", "video_modes"):
             for row in self.rows[group].values():
                 symbol = labels[row["symbol"]]
                 self.assertEqual(symbol["size"], row["size"])

@@ -64,8 +64,7 @@ is imported. The fragments generate no allocated data and use the same ProDG
 | --- | --- | --- | ---: |
 | `sound_alias_send` | `SoundAliasEvent::SendEvent` | `0x801679b0` | 320 |
 | `sound_alias_destructor` | `SoundAliasEvent` deleting destructor | `0x80167b30` | 52 |
-| `sound_GameSoundEmitter` | `PositionSoundEmitter::Clone`, `SetPosition` | `0x801680a4` | 76 |
-| `sound_GameSoundEmitter` | deleting destructor, `GetObjRef`, `GetType` | `0x8016831c` | 68 |
+| `sound_GameSoundEmitter` | the whole file: `SceneNodeSoundEmitter`, `PositionSoundEmitter`, `CalculateAzimuth` | `0x80167b90` | 2000 |
 | `sound_event_defaults` | `SoundEvent::UpdateEvent`, `EndEvent`, `SetEmitter`, `SetListener` | `0x80283618` | 32 |
 | `sound_emitter_defaults` | `SoundEmitter::GetFilterDef` | `0x8028366c` | 8 |
 
