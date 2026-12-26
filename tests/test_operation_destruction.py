@@ -30,7 +30,7 @@ class OperationDestruction(unittest.TestCase):
         yield Run(directory)
 
     def test_defaults(self):
-        for r in self.runs("OperationBase"):
+        for r in self.runs("Operations"):
             self.assertEqual(r.call("GetDefaultPose__" + TAG + "9Operation", OBJ), 0)
             self.assertEqual(r.call("IsAuthoredTransition__" + TAG + "9OperationUiUi", OBJ, 1, 2), 0)
 
@@ -70,13 +70,13 @@ class OperationDestruction(unittest.TestCase):
 
     def test_operations(self):
         base = TAG + "9Operation"
-        self.exercise("OperationBase", base, base)
+        self.exercise("Operations", base, base)
         for name, offsets in [("AnimationOperation", (20,)), ("MessageOperation", ()),
                               ("TransitionOperation", (12,))]:
             self.exercise("Operations", TAG + str(len(name)) + name, base, offsets)
 
     def test_operators(self):
-        self.exercise("OperatorDestructor", OPERATOR, OPERATOR)
+        self.exercise("Operations", OPERATOR, OPERATOR)
         for kind, offsets in [("Sequence", ()), ("Random", ()), ("Selection", (4,)),
                               ("MatrixBlend", (12, 4)), ("LinearBlend", (4,)), ("Turn", (4,)),
                               ("Script", ()), ("AuthoredTransition", ())]:

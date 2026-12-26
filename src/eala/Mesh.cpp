@@ -1,4 +1,5 @@
 // AI-assisted reconstruction of source/Character/Mesh.cpp; see docs/Animation.md.
+#pragma implementation "CharacterMesh.h"
 #include "profile.h"
 #include <map>
 #include "EAGLGCBuffer.h"

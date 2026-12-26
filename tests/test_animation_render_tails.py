@@ -223,7 +223,7 @@ class CharacterAndRender(unittest.TestCase):
 
         for unit, name, first in (
             ("ai_Task", "_._Q34EALA9Character4Task", 16),
-            ("character_partition_dtor", "_._Q44EALA9Character8Skeleton9Partition", 0),
+            ("ai_Skeleton", "_._Q44EALA9Character8Skeleton9Partition", 0),
             ("scene_AnimObjFactory", "_._11CAnimObjDef", 72),
         ):
             trace, refs, other = self.check(unit, destroy, name, first)
@@ -242,7 +242,7 @@ class CharacterAndRender(unittest.TestCase):
 
         for unit, suffix, offset in (
             ("scene_visitor_dtor", "Q23dwit8IVisitor1Z10ISceneNode", 0),
-            ("eala_resource_dtor", "Q24EALA8Resource", 4),
+            ("ai_Animation", "Q24EALA8Resource", 4),
             ("eagl_anim_MemoryPoolManager", "Q28EAGLAnim11FnAnimSuper", 0),
         ):
             for mode in (2, 3):

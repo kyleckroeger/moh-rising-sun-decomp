@@ -1,4 +1,5 @@
 // AI-assisted reconstruction of source/Character/Animation.cpp; see docs/Animation.md.
+#define EALA_RESOURCE_COPY
 #include "profile.h"
 #include <map>
 #include "CRC.h"

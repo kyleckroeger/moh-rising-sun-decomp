@@ -1,4 +1,5 @@
 // AI-assisted reconstruction of source/Character/SkeletonData.cpp; see docs/Animation.md.
+#pragma implementation "CharacterSkeletonData.h"
 #include "profile.h"
 #include "CRC.h"
 #include <map>

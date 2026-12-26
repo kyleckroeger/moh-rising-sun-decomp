@@ -58,17 +58,16 @@ Serialize::Any &operator<<(Serialize::Any &stream, EALA::Character::Substate &su
 Serialize::Any &operator<<(Serialize::Any &stream, EALA::Character::State &state);
 namespace EALA {
 namespace Character {
-inline Operation::~Operation() {}
 class SimpleOperand;
 class WeightedOperand;
 class MatrixBlendOperand;
 class TurnOperand;
 class Operation::Operator : public Serializable {
   public:
-    virtual ~Operator() IN_CLASS({})
+    virtual ~Operator() {}
     virtual Resource::Pointer<Task> Eval(Resource::Pointer<State> &state, unsigned int substate, Task *parent, int count,
                                          Operand **operands) = 0;
-    virtual bool IsAuthoredTransition(unsigned int fromPose, unsigned int toPose);
+    virtual bool IsAuthoredTransition(unsigned int, unsigned int) { return false; }
 };
 class Operation::Operand : public Serializable {
   public:

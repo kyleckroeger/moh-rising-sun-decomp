@@ -20,7 +20,7 @@
     "include/stlport-containers",
     "include/game-containers"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "sections": [
     {
       "name": ".text",
@@ -31,6 +31,12 @@
       "name": ".rodata",
       "address": "0x8029b3ac",
       "size": 232
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q34EALA9Character4Mesh",
+      "address": "0x802e2ff8",
+      "size": 24,
+      "target_name": ".data"
     },
     {
       "name": ".gnu.linkonce.t._M_erase__Q24_STLt8_Rb_tree5ZP5SHAPEZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListZQ24_STLt4less1ZP5SHAPEZQ24_STLt9allocator1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARList",
@@ -181,7 +187,6 @@
   ],
   "externals": {
     "DWI_alloc": "0x801a8670",
-    "_vt.Q34EALA9Character4Mesh": "0x802e2ff8",
     "__builtin_new": "0x801a8910",
     "LoadFromFile__Q24EALA10EAGLLoaderPCcb": "0x801aba34",
     "g_AnimObjFactory": "0x803e6bb0",
@@ -198,17 +203,21 @@
     "GetTARList__CQ24EAGL5ModelPCc": "0x801d9e78",
     "GetBit__CQ212EAGLInternal8BitFieldi": "0x801eb78c"
   },
-  "discarded_functions": [],
+  "discarded_functions": [
+    "__Q44EALA9Character4Mesh8Geometry",
+    "__cl__CQ44EALA9Character4Mesh13StringComparePCcT1",
+    "__nw__Q34EALA9Character4MeshUiPCc"
+  ],
   "undefined_in_discarded_code": [],
   "original_file": "Mesh.cpp",
   "original_file_index": 579,
   "weak_copies": [
-    "__Q44EAGL5Model10ModelShape12TAR_iteratorPPciiiPQ212EAGLInternal8BitField",
-    "__ml__CQ44EAGL5Model10ModelShape12TAR_iterator",
+    "_M_decrement__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base",
+    "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base",
+    "_Rebalance__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
     "_Rotate_left__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
     "_Rotate_right__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
-    "_Rebalance__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
-    "_M_decrement__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base",
-    "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base"
+    "__Q44EAGL5Model10ModelShape12TAR_iteratorPPciiiPQ212EAGLInternal8BitField",
+    "__ml__CQ44EAGL5Model10ModelShape12TAR_iterator"
   ]
 }

@@ -51,9 +51,27 @@
       "target_name": ".data"
     },
     {
+      "name": ".gnu.linkonce.d._vt.Q24EALA8Resource",
+      "address": "0x802e2ed8",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
       "name": ".ctors",
       "address": "0x802959ec",
       "size": 4
+    },
+    {
+      "name": ".gnu.linkonce.t._._Q24EALA8Resource",
+      "address": "0x8027c918",
+      "size": 52,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Compare__6AnimIDPCvT1",
+      "address": "0x8027c94c",
+      "size": 32,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -152,6 +170,18 @@
       "address": "0x8007f258",
       "size": 44,
       "binding": 0
+    },
+    {
+      "name": "_._Q24EALA8Resource",
+      "address": "0x8027c918",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Compare__6AnimIDPCvT1",
+      "address": "0x8027c94c",
+      "size": 32,
+      "binding": 1
     }
   ],
   "externals": {
@@ -162,12 +192,10 @@
     "GetNextSymbol__CQ24EAGL13DynamicLoaderPCcRiRQ34EAGL13DynamicLoader6Symbol": "0x801eae88",
     "Release__Q24EAGL13DynamicLoader": "0x801eacb0",
     "sscanf": "0x80263b1c",
-    "Compare__6AnimIDPCvT1": "0x8027c94c",
     "qsort": "0x80265300",
     "DWI_alloc": "0x801a8670",
     "bsearch": "0x80264f3c",
     "_Q34EALA9Character9Animation.m_pHead": "0x802c2150",
-    "_vt.Q24EALA8Resource": "0x802e2ed8",
     "__builtin_delete": "0x801a8990",
     "NewFnAnim__CQ28EAGLAnim8AnimBanki": "0x801ee114",
     "_Q28EAGLAnim17MemoryPoolManager.gMemoryManager": "0x802d2e5c",

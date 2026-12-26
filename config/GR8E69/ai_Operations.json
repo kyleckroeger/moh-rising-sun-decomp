@@ -141,9 +141,153 @@
       "target_name": ".data"
     },
     {
+      "name": ".gnu.linkonce.d._vt.Q34EALA9Character9Operation",
+      "address": "0x802e3998",
+      "size": 72,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t20RegisterSerializable1ZQ34EALA9Character11TurnOperand",
+      "address": "0x802e3a30",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t20RegisterSerializable1ZQ34EALA9Character18MatrixBlendOperand",
+      "address": "0x802e3a48",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t20RegisterSerializable1ZQ34EALA9Character15WeightedOperand",
+      "address": "0x802e3a60",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t20RegisterSerializable1ZQ34EALA9Character13SimpleOperand",
+      "address": "0x802e3a78",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t20RegisterSerializable1ZQ34EALA9Character26AuthoredTransitionOperator",
+      "address": "0x802e3a90",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t20RegisterSerializable1ZQ34EALA9Character14ScriptOperator",
+      "address": "0x802e3aa8",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t20RegisterSerializable1ZQ34EALA9Character12TurnOperator",
+      "address": "0x802e3ac0",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t20RegisterSerializable1ZQ34EALA9Character19LinearBlendOperator",
+      "address": "0x802e3ad8",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t20RegisterSerializable1ZQ34EALA9Character19MatrixBlendOperator",
+      "address": "0x802e3af0",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t20RegisterSerializable1ZQ34EALA9Character17SelectionOperator",
+      "address": "0x802e3b08",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t20RegisterSerializable1ZQ34EALA9Character14RandomOperator",
+      "address": "0x802e3b20",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t20RegisterSerializable1ZQ34EALA9Character16SequenceOperator",
+      "address": "0x802e3b38",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t20RegisterSerializable1ZQ34EALA9Character17CompoundOperation",
+      "address": "0x802e3b50",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t20RegisterSerializable1ZQ34EALA9Character19TransitionOperation",
+      "address": "0x802e3b68",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t20RegisterSerializable1ZQ34EALA9Character16MessageOperation",
+      "address": "0x802e3b80",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t20RegisterSerializable1ZQ34EALA9Character18AnimationOperation",
+      "address": "0x802e3b98",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q44EALA9Character9Operation8Operator",
+      "address": "0x802e3bb0",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
       "name": ".ctors",
       "address": "0x80295a10",
       "size": 4
+    },
+    {
+      "name": ".gnu.linkonce.t.reserve__Q24_STLt6vector2ZQ44EALA9Character11MatrixBlend11SubTaskInfoZQ24_STLt9allocator1ZQ44EALA9Character11MatrixBlend11SubTaskInfoUi",
+      "address": "0x8028082c",
+      "size": 400,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.reserve__Q24_STLt6vector2ZQ44EALA9Character11LinearBlend11SubTaskInfoZQ24_STLt9allocator1ZQ44EALA9Character11LinearBlend11SubTaskInfoUi",
+      "address": "0x802809bc",
+      "size": 400,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._Q34EALA9Character9Operation",
+      "address": "0x80280b54",
+      "size": 52,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.GetDefaultPose__Q34EALA9Character9Operation",
+      "address": "0x80280b88",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.IsAuthoredTransition__Q34EALA9Character9OperationUiUi",
+      "address": "0x80280b90",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.IsAuthoredTransition__Q44EALA9Character9Operation8OperatorUiUi",
+      "address": "0x80280b4c",
+      "size": 8,
+      "target_name": ".text"
     },
     {
       "name": ".gnu.linkonce.t._._Q34EALA9Character18AnimationOperation",
@@ -236,15 +380,105 @@
       "target_name": ".text"
     },
     {
-      "name": ".gnu.linkonce.t.reserve__Q24_STLt6vector2ZQ44EALA9Character11MatrixBlend11SubTaskInfoZQ24_STLt9allocator1ZQ44EALA9Character11MatrixBlend11SubTaskInfoUi",
-      "address": "0x8028082c",
-      "size": 400,
+      "name": ".gnu.linkonce.t.Restore__t20RegisterSerializable1ZQ34EALA9Character11TurnOperandP12Serializable",
+      "address": "0x8028113c",
+      "size": 52,
       "target_name": ".text"
     },
     {
-      "name": ".gnu.linkonce.t.reserve__Q24_STLt6vector2ZQ44EALA9Character11LinearBlend11SubTaskInfoZQ24_STLt9allocator1ZQ44EALA9Character11LinearBlend11SubTaskInfoUi",
-      "address": "0x802809bc",
-      "size": 400,
+      "name": ".gnu.linkonce.t.Restore__t20RegisterSerializable1ZQ34EALA9Character18MatrixBlendOperandP12Serializable",
+      "address": "0x80281170",
+      "size": 52,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Restore__t20RegisterSerializable1ZQ34EALA9Character15WeightedOperandP12Serializable",
+      "address": "0x802811a4",
+      "size": 52,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Restore__t20RegisterSerializable1ZQ34EALA9Character13SimpleOperandP12Serializable",
+      "address": "0x802811d8",
+      "size": 52,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Restore__t20RegisterSerializable1ZQ34EALA9Character26AuthoredTransitionOperatorP12Serializable",
+      "address": "0x8028120c",
+      "size": 52,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Restore__t20RegisterSerializable1ZQ34EALA9Character14ScriptOperatorP12Serializable",
+      "address": "0x80281240",
+      "size": 52,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Restore__t20RegisterSerializable1ZQ34EALA9Character12TurnOperatorP12Serializable",
+      "address": "0x80281274",
+      "size": 52,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Restore__t20RegisterSerializable1ZQ34EALA9Character19LinearBlendOperatorP12Serializable",
+      "address": "0x802812a8",
+      "size": 52,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Restore__t20RegisterSerializable1ZQ34EALA9Character19MatrixBlendOperatorP12Serializable",
+      "address": "0x802812dc",
+      "size": 52,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Restore__t20RegisterSerializable1ZQ34EALA9Character17SelectionOperatorP12Serializable",
+      "address": "0x80281310",
+      "size": 52,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Restore__t20RegisterSerializable1ZQ34EALA9Character14RandomOperatorP12Serializable",
+      "address": "0x80281344",
+      "size": 52,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Restore__t20RegisterSerializable1ZQ34EALA9Character16SequenceOperatorP12Serializable",
+      "address": "0x80281378",
+      "size": 52,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Restore__t20RegisterSerializable1ZQ34EALA9Character17CompoundOperationP12Serializable",
+      "address": "0x802813ac",
+      "size": 52,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Restore__t20RegisterSerializable1ZQ34EALA9Character19TransitionOperationP12Serializable",
+      "address": "0x802813e0",
+      "size": 52,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Restore__t20RegisterSerializable1ZQ34EALA9Character16MessageOperationP12Serializable",
+      "address": "0x80281414",
+      "size": 52,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Restore__t20RegisterSerializable1ZQ34EALA9Character18AnimationOperationP12Serializable",
+      "address": "0x80281448",
+      "size": 52,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._Q44EALA9Character9Operation8Operator",
+      "address": "0x80281108",
+      "size": 52,
       "target_name": ".text"
     }
   ],
@@ -850,6 +1084,30 @@
       "binding": 1
     },
     {
+      "name": "IsAuthoredTransition__Q44EALA9Character9Operation8OperatorUiUi",
+      "address": "0x80280b4c",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "_._Q34EALA9Character9Operation",
+      "address": "0x80280b54",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "GetDefaultPose__Q34EALA9Character9Operation",
+      "address": "0x80280b88",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "IsAuthoredTransition__Q34EALA9Character9OperationUiUi",
+      "address": "0x80280b90",
+      "size": 8,
+      "binding": 1
+    },
+    {
       "name": "_._Q34EALA9Character18AnimationOperation",
       "address": "0x80280b98",
       "size": 104,
@@ -938,6 +1196,108 @@
       "address": "0x80281090",
       "size": 120,
       "binding": 1
+    },
+    {
+      "name": "_._Q44EALA9Character9Operation8Operator",
+      "address": "0x80281108",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Restore__t20RegisterSerializable1ZQ34EALA9Character11TurnOperandP12Serializable",
+      "address": "0x8028113c",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Restore__t20RegisterSerializable1ZQ34EALA9Character18MatrixBlendOperandP12Serializable",
+      "address": "0x80281170",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Restore__t20RegisterSerializable1ZQ34EALA9Character15WeightedOperandP12Serializable",
+      "address": "0x802811a4",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Restore__t20RegisterSerializable1ZQ34EALA9Character13SimpleOperandP12Serializable",
+      "address": "0x802811d8",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Restore__t20RegisterSerializable1ZQ34EALA9Character26AuthoredTransitionOperatorP12Serializable",
+      "address": "0x8028120c",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Restore__t20RegisterSerializable1ZQ34EALA9Character14ScriptOperatorP12Serializable",
+      "address": "0x80281240",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Restore__t20RegisterSerializable1ZQ34EALA9Character12TurnOperatorP12Serializable",
+      "address": "0x80281274",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Restore__t20RegisterSerializable1ZQ34EALA9Character19LinearBlendOperatorP12Serializable",
+      "address": "0x802812a8",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Restore__t20RegisterSerializable1ZQ34EALA9Character19MatrixBlendOperatorP12Serializable",
+      "address": "0x802812dc",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Restore__t20RegisterSerializable1ZQ34EALA9Character17SelectionOperatorP12Serializable",
+      "address": "0x80281310",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Restore__t20RegisterSerializable1ZQ34EALA9Character14RandomOperatorP12Serializable",
+      "address": "0x80281344",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Restore__t20RegisterSerializable1ZQ34EALA9Character16SequenceOperatorP12Serializable",
+      "address": "0x80281378",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Restore__t20RegisterSerializable1ZQ34EALA9Character17CompoundOperationP12Serializable",
+      "address": "0x802813ac",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Restore__t20RegisterSerializable1ZQ34EALA9Character19TransitionOperationP12Serializable",
+      "address": "0x802813e0",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Restore__t20RegisterSerializable1ZQ34EALA9Character16MessageOperationP12Serializable",
+      "address": "0x80281414",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Restore__t20RegisterSerializable1ZQ34EALA9Character18AnimationOperationP12Serializable",
+      "address": "0x80281448",
+      "size": 52,
+      "binding": 1
     }
   ],
   "externals": {
@@ -946,7 +1306,6 @@
     "AssignOpcodes__Q34EALA9Character8PlaybackUiPQ34EALA9Character6Opcode": "0x80089244",
     "Create__Q34EALA9Character7MessageRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5StateUiPQ34EALA9Character4Task": "0x80088838",
     "Create__Q34EALA9Character4JumpRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5StateUiPQ34EALA9Character4TaskUiUi": "0x800871b4",
-    "_vt.Q34EALA9Character9Operation": "0x802e3998",
     "__dl__12SerializablePv": "0x801ac458",
     "__ls__FRQ29Serialize3AnyRP12Serializable": "0x801ac6c8",
     "Create__Q34EALA9Character8SequenceRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5StateUiPQ34EALA9Character4Task": "0x8008dd58",
@@ -962,53 +1321,15 @@
     "Create__Q34EALA9Character4TurnRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5StateUiPQ34EALA9Character4Task": "0x8008f5dc",
     "Assign__Q34EALA9Character4TurnRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character4Taskfff": "0x8008f798",
     "EvalSubstate__Q34EALA9Character5StateUiPQ34EALA9Character4Task": "0x80084d18",
-    "IsAuthoredTransition__Q44EALA9Character9Operation8OperatorUiUi": "0x80280b4c",
-    "GetDefaultPose__Q34EALA9Character9Operation": "0x80280b88",
-    "IsAuthoredTransition__Q34EALA9Character9OperationUiUi": "0x80280b90",
     "__pure_virtual": "0x8026c80c",
     "memset": "0x80266778",
     "Register__21IRegisterSerializablePCcP21IRegisterSerializable": "0x801ac93c",
-    "free": "0x80265cf8",
-    "_vt.Q44EALA9Character9Operation8Operator": "0x802e3bb0"
+    "free": "0x80265cf8"
   },
   "discarded_functions": [
     "UnknownBeforeGetTaskDuration__Q34EALA9Character11TurnOperand"
   ],
   "undefined_in_discarded_code": [],
   "original_file": "Operations.cpp",
-  "original_file_index": 640,
-  "weak_copies": [
-    "Restore__t20RegisterSerializable1ZQ34EALA9Character11TurnOperandP12Serializable",
-    "_vt.t20RegisterSerializable1ZQ34EALA9Character11TurnOperand",
-    "Restore__t20RegisterSerializable1ZQ34EALA9Character18MatrixBlendOperandP12Serializable",
-    "_vt.t20RegisterSerializable1ZQ34EALA9Character18MatrixBlendOperand",
-    "Restore__t20RegisterSerializable1ZQ34EALA9Character15WeightedOperandP12Serializable",
-    "_vt.t20RegisterSerializable1ZQ34EALA9Character15WeightedOperand",
-    "Restore__t20RegisterSerializable1ZQ34EALA9Character13SimpleOperandP12Serializable",
-    "_vt.t20RegisterSerializable1ZQ34EALA9Character13SimpleOperand",
-    "Restore__t20RegisterSerializable1ZQ34EALA9Character26AuthoredTransitionOperatorP12Serializable",
-    "_vt.t20RegisterSerializable1ZQ34EALA9Character26AuthoredTransitionOperator",
-    "Restore__t20RegisterSerializable1ZQ34EALA9Character14ScriptOperatorP12Serializable",
-    "_vt.t20RegisterSerializable1ZQ34EALA9Character14ScriptOperator",
-    "Restore__t20RegisterSerializable1ZQ34EALA9Character12TurnOperatorP12Serializable",
-    "_vt.t20RegisterSerializable1ZQ34EALA9Character12TurnOperator",
-    "Restore__t20RegisterSerializable1ZQ34EALA9Character19LinearBlendOperatorP12Serializable",
-    "_vt.t20RegisterSerializable1ZQ34EALA9Character19LinearBlendOperator",
-    "Restore__t20RegisterSerializable1ZQ34EALA9Character19MatrixBlendOperatorP12Serializable",
-    "_vt.t20RegisterSerializable1ZQ34EALA9Character19MatrixBlendOperator",
-    "Restore__t20RegisterSerializable1ZQ34EALA9Character17SelectionOperatorP12Serializable",
-    "_vt.t20RegisterSerializable1ZQ34EALA9Character17SelectionOperator",
-    "Restore__t20RegisterSerializable1ZQ34EALA9Character14RandomOperatorP12Serializable",
-    "_vt.t20RegisterSerializable1ZQ34EALA9Character14RandomOperator",
-    "Restore__t20RegisterSerializable1ZQ34EALA9Character16SequenceOperatorP12Serializable",
-    "_vt.t20RegisterSerializable1ZQ34EALA9Character16SequenceOperator",
-    "Restore__t20RegisterSerializable1ZQ34EALA9Character17CompoundOperationP12Serializable",
-    "_vt.t20RegisterSerializable1ZQ34EALA9Character17CompoundOperation",
-    "Restore__t20RegisterSerializable1ZQ34EALA9Character19TransitionOperationP12Serializable",
-    "_vt.t20RegisterSerializable1ZQ34EALA9Character19TransitionOperation",
-    "Restore__t20RegisterSerializable1ZQ34EALA9Character16MessageOperationP12Serializable",
-    "_vt.t20RegisterSerializable1ZQ34EALA9Character16MessageOperation",
-    "Restore__t20RegisterSerializable1ZQ34EALA9Character18AnimationOperationP12Serializable",
-    "_vt.t20RegisterSerializable1ZQ34EALA9Character18AnimationOperation"
-  ]
+  "original_file_index": 640
 }

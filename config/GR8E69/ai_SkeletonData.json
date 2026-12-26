@@ -20,7 +20,7 @@
     "include/stlport-containers",
     "include/game-containers"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "sections": [
     {
       "name": ".text",
@@ -42,6 +42,12 @@
       "address": "0x802fdfc0",
       "size": 4448,
       "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q34EALA9Character12SkeletonData",
+      "address": "0x802e3040",
+      "size": 24,
+      "target_name": ".data"
     },
     {
       "name": ".ctors",
@@ -352,7 +358,6 @@
     }
   ],
   "externals": {
-    "_vt.Q34EALA9Character12SkeletonData": "0x802e3040",
     "__Q28EAGLAnim8BoneMaskb": "0x801edd98",
     "__builtin_new": "0x801a8910",
     "RegisterVar__Q24EAGL13DynamicLoaderPCcPv": "0x801eb030",
@@ -373,20 +378,24 @@
     "UnRegisterVar__Q24EAGL13DynamicLoaderPCc": "0x801eb060",
     "DWI_alloc": "0x801a8670",
     "memmove": "0x8026668c",
-    "abort": "0x8025b46c",
-    "puts": "0x80263880"
+    "puts": "0x80263880",
+    "abort": "0x8025b46c"
   },
-  "discarded_functions": [],
+  "discarded_functions": [
+    "GetAnimSkeleton__CQ34EALA9Character12SkeletonData",
+    "__Q44EALA9Character12SkeletonData11AttachPoint",
+    "__cl__CQ44EALA9Character12SkeletonData7CompareRCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcT1"
+  ],
   "undefined_in_discarded_code": [],
   "original_file": "SkeletonData.cpp",
   "original_file_index": 585,
   "source_path": "source/Character/SkeletonData.cpp",
   "compiler_process": 2680,
   "weak_copies": [
+    "_M_decrement__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base",
     "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base",
-    "_Rotate_left__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
-    "_Rotate_right__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
     "_Rebalance__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
-    "_M_decrement__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base"
+    "_Rotate_left__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
+    "_Rotate_right__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base"
   ]
 }

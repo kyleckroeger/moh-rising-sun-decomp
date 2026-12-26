@@ -2,67 +2,18 @@
 #define GAME_CHARACTER_SKELETON_H
 // AI-assisted scoped view of EALA::Character::Skeleton; see docs/Animation.md. The first word is the
 // resource pointer the symbol Bind__...Pointer1Z...SkeletonData takes. Member names are inferred.
+#ifndef CHARACTER_SKELETON_COPY // Skeleton.cpp's copy of Partition's destructor and class table is the one that the linker kept.
 #pragma interface
-#include "profile.h"
-#include <map>
-#include <string>
-#include <vector>
-#include "EAGLTransform.h"
-#include "EAGLAnim/AnimCore.h"
-#include "EAGLLoader.h"
-typedef _STL::string CharacterString;
-namespace EAGLAnim {
-class Skeleton;
-}
+#endif
+#include "CharacterSkeletonData.h"
 namespace EALA {
 namespace Character {
-class SkeletonData : public Resource {
-  public:
-    static Resource::Pointer<SkeletonData> Alloc(const char *);
-    SkeletonData(const char *name);
-    virtual ~SkeletonData();
-    static void Shutdown();
-    Pointer<EAGLLoader> file;     // +8
-    EAGLAnim::Skeleton *skeleton; // +12
-    EAGLAnim::BoneMask mask;      // +16, copied to the whole-body partition on Bind.
-    // The constructor leaves the two words untouched. Remapping supplies both.
-    struct AttachPoint {
-        AttachPoint() {}
-        int index;
-        int parent;
-    };
-    struct Compare : public _STL::binary_function<CharacterString, CharacterString, bool> {
-        bool operator()(const CharacterString &a, const CharacterString &b) const {
-            return a.compare(b) < 0;
-        }
-    };
-    typedef _STL::map<CharacterString, AttachPoint, Compare> AttachMap;
-    typedef _STL::map<CharacterString, int, Compare> JointMap;
-    AttachMap attachMap;        // +48
-    JointMap jointMap;          // +64
-    _STL::vector<int> excluded; // +80
-    EAGLAnim::Skeleton *GetAnimSkeleton() const { return skeleton; } // Inferred accessor.
-    int GetBoneCount() const;
-    int FindAttachPoint(const char *) const;
-    void GatherAttachPoints();
-    void GatherJoints();
-    void GatherBvExcludedJoints();
-    void RemapAttachPoint(const CharacterString &, const CharacterString &);
-    int FindJoint(const char *) const;
-    int FindJoint(unsigned int) const;
-    bool IsJointBvExcluded(int);
-    void PrepForSkinning(EAGL::Transform *);
-};
 class Skeleton {
   public:
     class Partition {
       public:
         Partition();
-#ifdef SKELETON_PARTITION_DESTRUCTOR_IMPLEMENTATION
-        virtual ~Partition();
-#else
         virtual ~Partition() {}
-#endif
         void Initialize(const Skeleton *, int, bool);
         bool Initialized() const;
         Partition &operator+=(const char *);

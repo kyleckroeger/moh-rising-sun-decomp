@@ -21,7 +21,7 @@
     "include/stlport-containers",
     "include/game-containers"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "sections": [
     {
       "name": ".text",
@@ -32,6 +32,24 @@
       "name": ".rodata",
       "address": "0x8029b4a0",
       "size": 76
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q34EALA9Character8Skeleton",
+      "address": "0x802e3028",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q44EALA9Character8Skeleton9Partition",
+      "address": "0x802e3010",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._Q44EALA9Character8Skeleton9Partition",
+      "address": "0x8027dd04",
+      "size": 132,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -172,10 +190,15 @@
       "address": "0x80082a68",
       "size": 84,
       "binding": 1
+    },
+    {
+      "name": "_._Q44EALA9Character8Skeleton9Partition",
+      "address": "0x8027dd04",
+      "size": 132,
+      "binding": 1
     }
   ],
   "externals": {
-    "_vt.Q44EALA9Character8Skeleton9Partition": "0x802e3010",
     "__Q28EAGLAnim8BoneMaskb": "0x801edd98",
     "FindJoint__CQ34EALA9Character12SkeletonDataPCc": "0x8008396c",
     "SetBone__Q28EAGLAnim8BoneMaskib": "0x801ede64",
@@ -183,7 +206,6 @@
     "__co__CQ28EAGLAnim8BoneMask": "0x801edeb4",
     "__eq__CQ28EAGLAnim8BoneMaskRCQ28EAGLAnim8BoneMask": "0x801edf70",
     "_49_GLOBAL_.N.__Q44EALA9Character8Skeleton9Partition.g_pCurrentPartition": "0x802c2168",
-    "_vt.Q34EALA9Character8Skeleton": "0x802e3028",
     "_12EAGLInternal.EAGLFree": "0x802d2e0c",
     "__builtin_delete": "0x801a8990",
     "_12EAGLInternal.EAGLMalloc": "0x802d2e08",
@@ -198,7 +220,11 @@
     "_._Q34EALA9Character10PoseBuffer": "0x8008a77c",
     "PoseSQTToGlobal__Q28EAGLAnim8SkeletonPfPQ24EAGL9TransformPQ28EAGLAnim8BoneMask": "0x801ec620"
   },
-  "discarded_functions": [],
+  "discarded_functions": [
+    "FreeMatrices__Q34EALA9Character8SkeletonPQ24EAGL9Transform",
+    "GetAnimSkeleton__CQ34EALA9Character8Skeleton",
+    "HasData__CQ34EALA9Character8Skeleton"
+  ],
   "undefined_in_discarded_code": [],
   "original_file": "Skeleton.cpp",
   "original_file_index": 583

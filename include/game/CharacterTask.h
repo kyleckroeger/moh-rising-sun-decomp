@@ -18,10 +18,10 @@ class Operation : public Serializable {
   public:
     class Operand;
     class Operator;
-    virtual ~Operation();
+    virtual ~Operation() {}
     virtual Resource::Pointer<Task> Eval(Resource::Pointer<State> &state, unsigned int substate, Task *parent) = 0;
-    virtual unsigned int GetDefaultPose();
-    virtual bool IsAuthoredTransition(unsigned int fromPose, unsigned int toPose);
+    virtual unsigned int GetDefaultPose() { return 0; }
+    virtual bool IsAuthoredTransition(unsigned int, unsigned int) { return false; }
 };
 // Inferred: a length-prefixed string held in the file image; the stream relocates or restores the text.
 struct SerializedString {

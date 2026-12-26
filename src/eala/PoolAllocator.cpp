@@ -1,4 +1,5 @@
 // AI-assisted reconstruction of source/Character/PoolAllocator.cpp; see docs/Animation.md.
+#pragma implementation "CharacterPool.h"
 #include "profile.h"
 #include "CharacterPool.h"
 extern "C" void *MEM_alloc(const char *name, unsigned int size, int flags);

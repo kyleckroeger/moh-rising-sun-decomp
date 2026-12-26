@@ -1,4 +1,5 @@
 // AI-assisted reconstruction of source/Character/Skeleton.cpp; see docs/Animation.md.
+#define CHARACTER_SKELETON_COPY
 #include "profile.h"
 #include <map>
 #include "EAGLGCBuffer.h"

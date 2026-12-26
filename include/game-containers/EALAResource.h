@@ -3,17 +3,15 @@
 // units that only use the class.
 #ifndef MOH_EALA_RESOURCE_H
 #define MOH_EALA_RESOURCE_H
+#ifndef EALA_RESOURCE_COPY // Animation.cpp's copy of the destructor and the class table is the one that the linker kept.
 #pragma interface
+#endif
 namespace EALA {
 class Resource {
   public:
     int field_00;
     Resource() : field_00(0) {}
-#ifdef EALA_RESOURCE_DESTRUCTOR_IMPLEMENTATION
-    virtual ~Resource();
-#else
     virtual ~Resource() {} // Inlined in derived destructors; the weak copy is at 0x8027c918.
-#endif
     void Release() {
         if (--field_00 == 0)
             delete this;

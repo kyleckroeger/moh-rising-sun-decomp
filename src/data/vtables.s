@@ -414,26 +414,6 @@ end_table _vt.15IParticleSystem
 
 # Partitions and character animation
 
-begin_table _vt.Q24EALA8Resource
-    method _._Q24EALA8Resource
-end_table _vt.Q24EALA8Resource
-
-begin_table _vt.Q34EALA9Character4Mesh
-    method _._Q34EALA9Character4Mesh
-end_table _vt.Q34EALA9Character4Mesh
-
-begin_table _vt.Q44EALA9Character8Skeleton9Partition
-    method _._Q44EALA9Character8Skeleton9Partition
-end_table _vt.Q44EALA9Character8Skeleton9Partition
-
-begin_table _vt.Q34EALA9Character8Skeleton
-    method _._Q34EALA9Character8Skeleton
-end_table _vt.Q34EALA9Character8Skeleton
-
-begin_table _vt.Q34EALA9Character12SkeletonData
-    method _._Q34EALA9Character12SkeletonData
-end_table _vt.Q34EALA9Character12SkeletonData
-
 begin_table _vt.Q34EALA9Character7Message.8ISubject, -8
     method MarkForDestruction__8ISubjecti
     method _._Q34EALA9Character7Message, -8
@@ -447,19 +427,6 @@ begin_table _vt.Q34EALA9Character7Message
     task_messages
     task_types message=7Message
 end_table _vt.Q34EALA9Character7Message
-
-begin_table _vt.Q34EALA9Character13PoolAllocator
-    method _._Q34EALA9Character13PoolAllocator
-end_table _vt.Q34EALA9Character13PoolAllocator
-
-begin_table _vt.Q44EALA9Character9Operation8Operator
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method _._Q44EALA9Character9Operation8Operator
-    method __pure_virtual
-    method IsAuthoredTransition__Q44EALA9Character9Operation8OperatorUiUi
-end_table _vt.Q44EALA9Character9Operation8Operator
 
 # Game objects and their secondary interfaces
 

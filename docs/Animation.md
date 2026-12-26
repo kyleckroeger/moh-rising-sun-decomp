@@ -801,7 +801,7 @@ and stubbed calls and do not exercise playback in the game.
 
 ## Restoring serialized operations
 
-[`OperationRestore.cpp`](../src/eala/OperationRestore.cpp) instantiates the
+[`Operations.cpp`](../src/eala/Operations.cpp) instantiates the
 sixteen `RegisterSerializable<T>::Restore` methods at `0x8028113c–0x8028147b`.
 Together they contribute 832 game-code bytes. Each 24-byte native registration
 table from `0x802e3a30` through `0x802e3baf` points to its own restore function at

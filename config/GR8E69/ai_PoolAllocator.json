@@ -2,17 +2,21 @@
   "id": "ai_PoolAllocator",
   "source": "src/eala/PoolAllocator.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
     "include/newlib",
+    "include/dolphin-sdk",
     "include/stlport-runtime",
     "include/stlport-containers",
     "include/game-containers"
@@ -28,6 +32,12 @@
       "name": ".rodata",
       "address": "0x8029c750",
       "size": 256
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q34EALA9Character13PoolAllocator",
+      "address": "0x802e3520",
+      "size": 24,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -63,14 +73,13 @@
     }
   ],
   "externals": {
-    "DWI_alloc": "0x801a8670",
-    "DWI_free": "0x801a8894",
-    "DebugMsg__FPCce": "0x80279094",
     "MEM_alloc": "0x8020d248",
-    "MEM_free": "0x8020d2a8",
     "_Q34EALA9Character13PoolAllocator.m_pHead": "0x802c21a8",
+    "MEM_free": "0x8020d2a8",
     "__builtin_delete": "0x801a8990",
-    "_vt.Q34EALA9Character13PoolAllocator": "0x802e3520"
+    "DebugMsg__FPCce": "0x80279094",
+    "DWI_alloc": "0x801a8670",
+    "DWI_free": "0x801a8894"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
