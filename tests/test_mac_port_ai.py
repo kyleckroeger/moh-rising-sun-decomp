@@ -47,7 +47,7 @@ class TestOriginalAI(unittest.TestCase):
 
     def test_gunner(self):
         """Gun faces +Y, player one unit behind, no target and no hit flag."""
-        r = self.fixture("ai_MMGLeave")
+        r = self.fixture("ai_MountedMachineGunBehavior")
         r.wr(OBJ, AI)
         r.wr(OBJ + 0x18, SCRIPT)
         r.wf(OBJ + 0x20, math.pi / 4)
@@ -309,7 +309,7 @@ class TestOriginalAI(unittest.TestCase):
 
     def test_rear_hit(self):
         """Force the hit notification independently of player proximity."""
-        r = self.fixture("ai_MMGBehaviorFlags")
+        r = self.fixture("ai_MountedMachineGunBehavior")
         r.wr(OBJ, AI)
         r.wr(AI + 12, SCRIPT)
         r.wr(OBJ + 0x18, NODE)

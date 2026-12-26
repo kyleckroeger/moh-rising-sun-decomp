@@ -1,0 +1,324 @@
+{
+  "id": "ai_MountedMachineGunBehavior",
+  "source": "src/ai/MountedMachineGunBehavior.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800e2914",
+      "size": 7492
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a33d8",
+      "size": 476
+    },
+    {
+      "name": ".bss",
+      "address": "0x8031cf3c",
+      "size": 48,
+      "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.26CMountedMachineGunBehavior",
+      "address": "0x802e7c38",
+      "size": 120,
+      "target_name": ".data"
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295a5c",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__26CMountedMachineGunBehavior",
+      "address": "0x800e2914",
+      "size": 124,
+      "binding": 1
+    },
+    {
+      "name": "_._26CMountedMachineGunBehavior",
+      "address": "0x800e2990",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "GetCurrentHeuristicScore__26CMountedMachineGunBehavior",
+      "address": "0x800e29f8",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "GetHeuristicUpdateFrequency__26CMountedMachineGunBehavior",
+      "address": "0x800e2a00",
+      "size": 24,
+      "binding": 1
+    },
+    {
+      "name": "UpdateHeuristicScore__26CMountedMachineGunBehavior",
+      "address": "0x800e2a18",
+      "size": 628,
+      "binding": 1
+    },
+    {
+      "name": "StartBehavior__26CMountedMachineGunBehavior",
+      "address": "0x800e2c8c",
+      "size": 388,
+      "binding": 1
+    },
+    {
+      "name": "StopBehavior__26CMountedMachineGunBehaviorb",
+      "address": "0x800e2e10",
+      "size": 152,
+      "binding": 1
+    },
+    {
+      "name": "ReleaseResources__26CMountedMachineGunBehavior",
+      "address": "0x800e2ea8",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "SetBehaviorStyle__26CMountedMachineGunBehavior17EAIHighLevelState",
+      "address": "0x800e2f0c",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "DoIOwnMMG__26CMountedMachineGunBehaviorP13TriggerObject",
+      "address": "0x800e2f14",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "GetBestBid__FP13TriggerObject",
+      "address": "0x800e2f38",
+      "size": 132,
+      "binding": 1
+    },
+    {
+      "name": "GetBestBidder__FP13TriggerObject",
+      "address": "0x800e2fbc",
+      "size": 132,
+      "binding": 1
+    },
+    {
+      "name": "CanClaimMMG__FP13TriggerObjectP9CAIObject",
+      "address": "0x800e3040",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "BidOnMMG__FP13TriggerObjectP9CAIObjectf",
+      "address": "0x800e30a8",
+      "size": 184,
+      "binding": 1
+    },
+    {
+      "name": "CalculateHeuristicForMMG__FP13TriggerObjectP9CAIObject",
+      "address": "0x800e3160",
+      "size": 256,
+      "binding": 1
+    },
+    {
+      "name": "ChooseMMGPoint__26CMountedMachineGunBehavior",
+      "address": "0x800e3260",
+      "size": 920,
+      "binding": 1
+    },
+    {
+      "name": "ShouldILeaveMMG__26CMountedMachineGunBehaviorP9CAIObject",
+      "address": "0x800e35f8",
+      "size": 1244,
+      "binding": 1
+    },
+    {
+      "name": "RegisterGun__26CMountedMachineGunBehavioriP13CStaticObject",
+      "address": "0x800e3ad4",
+      "size": 372,
+      "binding": 1
+    },
+    {
+      "name": "DeregisterGun__26CMountedMachineGunBehaviori",
+      "address": "0x800e3c48",
+      "size": 236,
+      "binding": 1
+    },
+    {
+      "name": "DeregisterAllGuns__26CMountedMachineGunBehavior",
+      "address": "0x800e3d34",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "GetGunByLinkCode__26CMountedMachineGunBehaviori",
+      "address": "0x800e3d9c",
+      "size": 148,
+      "binding": 1
+    },
+    {
+      "name": "GetCapabilities__26CMountedMachineGunBehavior11ECapability",
+      "address": "0x800e3e30",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "Arrived__26CMountedMachineGunBehavior",
+      "address": "0x800e3ea8",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "CantReachMMG__26CMountedMachineGunBehavior",
+      "address": "0x800e3eb4",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "HitFromBehind__26CMountedMachineGunBehavior",
+      "address": "0x800e3f18",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "ForceToMMG__26CMountedMachineGunBehavior",
+      "address": "0x800e3f7c",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "RegisterMMGTriggers__26CMountedMachineGunBehavior",
+      "address": "0x800e3f88",
+      "size": 392,
+      "binding": 1
+    },
+    {
+      "name": "DeregisterMMGTriggers__26CMountedMachineGunBehavior",
+      "address": "0x800e4110",
+      "size": 184,
+      "binding": 1
+    },
+    {
+      "name": "RegisterFeeder__26CMountedMachineGunBehavioriP8BSObject",
+      "address": "0x800e41c8",
+      "size": 372,
+      "binding": 1
+    },
+    {
+      "name": "DeregisterAllFeeders__26CMountedMachineGunBehavior",
+      "address": "0x800e433c",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "GetFeederByLinkCode__26CMountedMachineGunBehaviori",
+      "address": "0x800e43a4",
+      "size": 148,
+      "binding": 1
+    },
+    {
+      "name": "ForceToMMGFeeder__26CMountedMachineGunBehavior",
+      "address": "0x800e4438",
+      "size": 268,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x800e4544",
+      "size": 216,
+      "binding": 0
+    },
+    {
+      "name": "GetType__26CMountedMachineGunBehavior",
+      "address": "0x800e461c",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "GetScriptObject__26CMountedMachineGunBehavior",
+      "address": "0x800e4624",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "_GLOBAL_.I.__26CMountedMachineGunBehavior",
+      "address": "0x800e462c",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "__9CBehavior": "0x800e27fc",
+    "_._9CBehavior": "0x800e2824",
+    "g_aigAIFilterGlobalObject": "0x80309bfc",
+    "IsMGUsed__FP13TriggerObject": "0x80122298",
+    "FindBestBehavior__9CAIObject": "0x800dc378",
+    "GetScriptObject__C15CAIFilterObject": "0x800d980c",
+    "GetInt__C13TriggerObjectPCc": "0x80122844",
+    "GetFloat__C13TriggerObjectPCc": "0x801228b0",
+    "MarkMGAsUsed__FP13TriggerObjectb": "0x80122270",
+    "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90",
+    "GetNextBehaviorType__9CAIObject": "0x800dc718",
+    "GetPosition__C13TriggerObjectR8CVector3": "0x80122c4c",
+    "Distance__C8CVector3RC8CVector3": "0x8007bcd4",
+    "GetClosestPathNode__13AIPathFindingRC8CVector3i": "0x800e75ac",
+    "ContainsPoint__C13CAreaPathNodeRC8CVector3": "0x800e7890",
+    "IsPointUsable__15CAIActivityZoneRC8CVector3": "0x800ecd14",
+    "IsValidTargetTeam__9CAIObjectUc": "0x800dce8c",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "GetMatrix__C13TriggerObjectR7CMatrix": "0x80122d30",
+    "sqrtf": "0x80270538",
+    "GetPosition__C9CAITarget": "0x800eea68",
+    "GetGlobalListStart__9CAIObject": "0x800d9e48",
+    "IsPointOnNetwork__13AIPathFindingRC8CVector3": "0x800e7654",
+    "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base": "0x8027a1dc",
+    "cosf": "0x80270840",
+    "g_NumPlayers": "0x802c1b3c",
+    "g_scene": "0x803e6d90",
+    "GetPlayer__C6CScenei": "0x8014ac08",
+    "DWI_getallocid": "0x801a8664",
+    "DWI_setallocid": "0x801a8658",
+    "insert_unique__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZP13CStaticObjectZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZP13CStaticObjectZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZP13CStaticObjectGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCiZP13CStaticObjectZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCiZP13CStaticObjectRCQ24_STLt4pair2ZCiZP13CStaticObject": "0x80283d9c",
+    "_Rebalance_for_erase__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_baseN22": "0x8027de58",
+    "__builtin_delete": "0x801a8990",
+    "_M_erase__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZP13CStaticObjectZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZP13CStaticObjectZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZP13CStaticObjectPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCiZP13CStaticObject": "0x80284004",
+    "g_pTriggerObjects": "0x80326d68",
+    "g_pNumTriggers": "0x80326d64",
+    "DWI_alloc": "0x801a8670",
+    "insert_unique__Q24_STLt8_Rb_tree5ZP13TriggerObjectZQ24_STLt4pair2ZCP13TriggerObjectZP10MMGBidInfoZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCP13TriggerObjectZP10MMGBidInfoZQ24_STLt4less1ZP13TriggerObjectZQ24_STLt9allocator1ZQ24_STLt4pair2ZCP13TriggerObjectZP10MMGBidInfoGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCP13TriggerObjectZP10MMGBidInfoZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCP13TriggerObjectZP10MMGBidInfoRCQ24_STLt4pair2ZCP13TriggerObjectZP10MMGBidInfo": "0x80284298",
+    "_M_erase__Q24_STLt8_Rb_tree5ZP13TriggerObjectZQ24_STLt4pair2ZCP13TriggerObjectZP10MMGBidInfoZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCP13TriggerObjectZP10MMGBidInfoZQ24_STLt4less1ZP13TriggerObjectZQ24_STLt9allocator1ZQ24_STLt4pair2ZCP13TriggerObjectZP10MMGBidInfoPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCP13TriggerObjectZP10MMGBidInfo": "0x80284504",
+    "insert_unique__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZP8BSObjectZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZP8BSObjectZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZP8BSObjectGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCiZP8BSObjectZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCiZP8BSObjectRCQ24_STLt4pair2ZCiZP8BSObject": "0x80284798",
+    "_M_erase__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZP8BSObjectZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZP8BSObjectZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZP8BSObjectPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCiZP8BSObject": "0x80284a00",
+    "GetCRC__9CBehavior": "0x800e28ec",
+    "Enable__9CBehavior": "0x800e28f4",
+    "Disable__9CBehavior": "0x800e2900",
+    "__builtin_new": "0x801a8910"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "MountedMachineGunBehavior.cpp",
+  "original_file_index": 1022
+}

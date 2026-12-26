@@ -194,7 +194,7 @@ expiry boundary and on either side before enabling the change.
 
 **Observed.** The gun faces +Y. One hostile player stands one unit behind it.
 There is no active target or rear-hit flag. At player Y=2 and 4.99 the gunner
-chooses to leave. At 5 and 102 he stays. [ShouldILeaveMMG](../../src/ai/MMGLeave.cpp#L69-L86)
+chooses to leave. At 5 and 102 he stays. [ShouldILeaveMMG](../../src/ai/MountedMachineGunBehavior.cpp#L69-L86)
 uses the length of the player's world position for the five-unit check even
 though the direction is gun-relative.
 
@@ -289,7 +289,7 @@ a connection to the two-human co-op tether from this AI helper.
 
 | Test | Behavior in the isolated call | What to verify before changing a mission |
 | --- | --- | --- |
-| `test_rear_hit` | Calling [HitFromBehind](../../src/ai/MMGBehaviorFlags.cpp) at time 10 sets the flag, retry time 15 and event 268. A claimable gun then returns leave. | Trace whether damage actually delivers the notification. Compare [retry and forced assignment](../../src/ai/MMGBehaviorScore.cpp) before changing distance logic. |
+| `test_rear_hit` | Calling [HitFromBehind](../../src/ai/MountedMachineGunBehavior.cpp) at time 10 sets the flag, retry time 15 and event 268. A claimable gun then returns leave. | Trace whether damage actually delivers the notification. Compare [retry and forced assignment](../../src/ai/MountedMachineGunBehavior.cpp) before changing distance logic. |
 | `test_buddy_contact` | On an enabled buddy, [bumps](../../src/ai/BuddyFollowBehavior.cpp#L147-L160) at 10 and 11 extend the deadline to 16 and 17 with one event 268. Finishing clears the move and signals again. Another bump signals again. | Record physical contact, requested side step and actual motion separately from a blocked shot at a distance. |
 | `test_disguise_noise` | With both player data words at +0x10 and +0x14 set, [IsPlayerDisguised](../../src/script/bsbifunc.cpp) returns false when armed. [MakeNoise](../../src/ai/AIThreats.cpp#L26-L44) still suppresses type 48. Type 49 passes. Clearing either word lets both pass. | The weapon query and propagation sink are stubbed. Trace real [trigger noise types](../../src/script/bsbifunc.cpp). Only align the two policies if designers want drawing a weapon to expose this noise. Check all flag pairs and both weapon states. |
 | `test_threat_events` | Type 48 [maps to threat kind 2](../../src/ai/AIThreats.cpp). Given kind 2, [ReactToThreat](../../src/ai/AIThreats.cpp) sends 457 in state 2 and 456 in state 3. States 1 and 4 send neither and leave the reacted flag clear. | Trace numeric state, handler, timer and actual alarm separately. Keep the state distinction until the script's response is known. |

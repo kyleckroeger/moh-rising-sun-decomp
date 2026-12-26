@@ -204,7 +204,7 @@ and landing a clear rear hit. Repeat with a target already acquired and with
 the gunner forced to the post. `test_soldier_hit_direction` separates [event
 40's direction and contact feature](../../src/scene/SoldierBulletHit.cpp#L70-L132).
 Log the damage event, [the script notification](../../src/script/bsbifunc.cpp),
-claim, hit flag, range branch, target, [score and retry](../../src/ai/MMGBehaviorScore.cpp).
+claim, hit flag, range branch, target, [score and retry](../../src/ai/MountedMachineGunBehavior.cpp).
 `test_gunner` isolates the world-origin dependency. `test_rear_hit` shows a
 separate working leave path when directly notified.
 

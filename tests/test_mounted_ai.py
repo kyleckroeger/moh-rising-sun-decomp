@@ -54,7 +54,7 @@ class MountedAI(unittest.TestCase):
             self.assertEqual(r.trace, expected)
             self.assertAlmostEqual(r.fr(1), score, places=4)
 
-        self.check("ai_MMGHeuristic", [
+        self.check("ai_MountedMachineGunBehavior", [
             (4, False, 0, 75), (5, False, 0, 0), (5, True, 0, 0),
             (5, True, 1, 66.2), (25, True, 1, 31), (26, True, 1, 0),
         ], run)
@@ -79,7 +79,7 @@ class MountedAI(unittest.TestCase):
             self.assertEqual(r.rd(BEHAVIOR + 0x24), TRIGGER if score else GUN)
             self.assertEqual(r.trace, [(GUN, AI, 0), (TRIGGER, AI, score)] if score else [])
 
-        self.check("ai_MMGBehaviorScore", [(1, 10, 10, 0), (1, 11, 0, 100), (0, 11, 18, 62)], run)
+        self.check("ai_MountedMachineGunBehavior", [(1, 10, 10, 0), (1, 11, 0, 100), (0, 11, 18, 62)], run)
 
     def test_claim_and_events(self):
         def run(r, used, claimable, degrees):
@@ -116,7 +116,7 @@ class MountedAI(unittest.TestCase):
             for offset in (0x30, 0x40, 0x44):
                 self.assertEqual(r.rd(BEHAVIOR + offset), 0)
 
-        self.check("ai_MMGBehaviorStart", [(1, 1, 30), (0, 0, 20), (0, 1, 30), (0, 1, 90)], run)
+        self.check("ai_MountedMachineGunBehavior", [(1, 1, 30), (0, 0, 20), (0, 1, 30), (0, 1, 90)], run)
 
     def test_forced_path_gate(self):
         def run(r, distance, on_network, expected):
@@ -133,7 +133,7 @@ class MountedAI(unittest.TestCase):
             result = r.call("ChooseMMGPoint__26CMountedMachineGunBehavior", BEHAVIOR)
             self.assertEqual(result, expected)
 
-        self.check("ai_MMGChoose", [(2, 0, TRIGGER), (3, 0, 0), (3, 1, TRIGGER), (25, 1, 0)], run)
+        self.check("ai_MountedMachineGunBehavior", [(2, 0, TRIGGER), (3, 0, 0), (3, 1, TRIGGER), (25, 1, 0)], run)
 
     def test_leave_nearby_player(self):
         def run(r, player_y, expected):
@@ -154,7 +154,7 @@ class MountedAI(unittest.TestCase):
             result = r.call("ShouldILeaveMMG__26CMountedMachineGunBehaviorP9CAIObject", BEHAVIOR, AI)
             self.assertEqual(result, expected)
 
-        self.check("ai_MMGLeave", [(2, 1), (5, 0), (7, 0)], run)
+        self.check("ai_MountedMachineGunBehavior", [(2, 1), (5, 0), (7, 0)], run)
 
     def test_threat_score(self):
         def run(r, directed, distance_squared, expected):
