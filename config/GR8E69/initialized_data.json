@@ -408,8 +408,6 @@
     ".data.__AXCompressorTable": ["0x802d70a0", 6720],
     ".data.sndcents": ["0x802d5504", 256]
   },
-  "routing": {
-  },
   "defaults": {
     ".data.pfstate": ["0x802c1680", 4],
     ".data.songprogress": ["0x802c1684", 4],
