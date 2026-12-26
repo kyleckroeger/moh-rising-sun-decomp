@@ -13,7 +13,6 @@ template <class T, class Sequence = deque<T> > class queue {
     T &front() { return c.front(); }
     void push(const T &x) { c.push_back(x); }
     void pop() { c.pop_front(); }
-    ~queue();
 
   protected:
     Sequence c;

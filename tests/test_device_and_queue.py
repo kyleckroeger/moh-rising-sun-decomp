@@ -124,7 +124,7 @@ class DeviceAndQueue(unittest.TestCase):
 
     def test_queue_destructor_modes(self):
         for mode in (0, 1, 2, 3):
-            calls, hardware = self.check("thread_job_queue_dtor", queue, mode)
+            calls, hardware = self.check("thread", queue, mode)
             self.assertEqual(hardware, [])
             expected = [("deque", OBJ, 2)]
             if mode & 1:
