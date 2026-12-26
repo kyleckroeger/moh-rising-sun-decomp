@@ -1415,8 +1415,6 @@
     "stl_80285c88.json",
     "ai_OperationRestore.json",
     "ea_wordwrap.json",
-    "endian_prop_vector.json",
-    "bpd_navigation_pointers.json",
     "shell_loader.json",
     "ea_memcopy.json",
     "sound_smemcpy.json",

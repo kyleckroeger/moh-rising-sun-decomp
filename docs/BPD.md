@@ -23,10 +23,10 @@ for GameCube evidence, and no original files or dumps are included.
 | `propdat` | `offsetPtr<void/unsigned long/float/PropPlane4/BPDLight>` | 5 | 120 |
 | `light` | `CLight::Register` | 1 | 20 |
 | `endian`, `endian` | Unsigned scalar conversion | 2 | 80 |
-| `endian_prop_vector`, `propdat` | Point and untyped pointers | 2 | 88 |
+| `ai_AIFilter`, `propdat` | Point and untyped pointers | 2 | 88 |
 | `propdat` | Header and property table conversions | 12 | 528 |
 | `script_bsfile`, `script_bsbifunc` | Script pointers | 6 | 264 |
-| `bpd_navigation_pointers` | Three conversions and six relocations | 9 | 276 |
+| `ai_AreaPathNode` | Three conversions and six relocations | 9 | 276 |
 | `sprite`, `geometry_cdbobject` | Shape and collision database relocations | 8 | 192 |
 
 The `propdat` unit in `src/bpd/propdat.cpp` compiles 14

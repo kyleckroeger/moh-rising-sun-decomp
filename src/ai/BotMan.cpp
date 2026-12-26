@@ -17,7 +17,7 @@
 #include "SceneObjects.h"
 #include "AIDoodad.h"
 #include "AnimFactoryDefinition.h"
-#include "ScriptStartup.h"
+#include "ScriptSystem.h"
 #include "ScriptTimers.h"
 #include "ObjCreate.h"
 #include "ObjCreateSoldier.h"

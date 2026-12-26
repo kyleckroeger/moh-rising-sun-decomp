@@ -9,7 +9,7 @@
 #include "GrenadeResponse.h"
 #include "SceneObjects.h"
 #include "Weapon.h"
-#include "ScriptStartup.h"
+#include "ScriptSystem.h"
 #include "Bullet.h"
 #include "AITargeting.h"
 #include "BSGameObject.h"
