@@ -101,7 +101,7 @@ class ObjectAndViewChecks(unittest.TestCase):
         for dest, source in ((OBJ, AUX), (OBJ, 0), (0, AUX)):
             for capacity in (0, 1, 2, 4, 6):
                 with self.subTest(destination=dest, source=source, capacity=capacity):
-                    value = self.compare("compare_feng_copy_bounded", copy, partial=True)
+                    value = self.compare("frontend_FECodeListBox", copy)
                     prefix = b""
                     if dest and capacity:
                         text = bytes.fromhex("8033ffff1234") if source else b""
