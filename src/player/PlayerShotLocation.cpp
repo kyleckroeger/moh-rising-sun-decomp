@@ -1,14 +1,7 @@
 // AI-assisted reconstruction from GR8E69; see docs/PlayerObject.md.
 #include "CameraShake.h"
+#include "HitByBulletInfo.h"
 #include "ScriptRuntime.h"
-struct BS_STRUCT_HitByBulletInfo_struct {
-    BSObject *source;
-    float damage;
-    int front;
-    int bulletType;
-    int location;
-    int unknown_14[3];
-};
 void CPlayerObject::SetMPShotLocation(BS_STRUCT_HitByBulletInfo_struct *info) {
     if (info->damage != 0.0f && !(*(float *)script->gameObject->GetScriptData() <= 0.0f)) {
         int location;

@@ -21,6 +21,13 @@ included, and in what order. `include/game/GameObjects.h` reproduces the pool mo
 `GAME_WHOLE_FILE` enables those inlines. Units that are still fragments leave it undefined, because their
 pool is supplied by `src/data/literals.s`. The guard can go once no fragments remain.
 
+## Inlines of a class whose table a file owns
+
+A file that defines a class's first out-of-line virtual emits the class's table and also every inline of the class, at the
+end of its code and constants. The original linker dropped the unused copies, but their constants stayed. So constants at
+the very end of a file's pool belong to such inlines: `impact.cpp` ends with those of the inline `CImpact` constructor. The
+dropped copies are listed in a manifest's `discarded_functions`.
+
 ## Stand-ins
 
 The original linker removed functions that nothing called, but their constants and strings stayed. A stand-in
@@ -36,6 +43,7 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `CAIPhysics::GetPosition` in `AIPhysics.cpp` | A `1.0f` between the constants of `UpdatePositionFrom` and `CalculateDirectionsFromCoord`. |
 | `CAILocomotion::GetArbitraryPoint` in `AILocomotion.cpp` | A `1.0f` between the constants of `UpdateArbitraryPoint` and `GetCurrentObjectivePosition`. |
 | Six `RemovedFunction`s in `bullet.cpp` | `1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1` between the constants of `Shutdown` and `GetPosition`; a function never repeats one of its own. |
+| `CImpact::UnknownBeforeConstructor` and `UnknownAfterConstructor` in `Impact.h` | A `-1.0f` before the inline constructor's constants and a `1.0f` after them, at the end of `impact.cpp`'s pool. |
 
 ## Storage the manifests can declare
 

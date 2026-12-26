@@ -51,6 +51,7 @@
 #include "Light.h"
 #include "Bullet.h"
 #include "Explosion.h"
+#include "HitByBulletInfo.h"
 #include "ScriptProjectile.h"
 #include "ScriptMuzzle.h"
 #include <stdlib.h>
@@ -7576,13 +7577,13 @@ int GetClassFromBulletType(EScriptBulletType type) {
 
 void BIFunc_DoDamageIfLocationMatches(int **stack, void *object) {
     int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
-    ScriptHitInfo *hit = (ScriptHitInfo *)*(*stack - (count - 1));
+    BS_STRUCT_HitByBulletInfo_struct *hit = (BS_STRUCT_HitByBulletInfo_struct *)*(*stack - (count - 1));
     int location = *(*stack - (count - 2));
     float remaining = *(float *)(*stack - (count - 3));
     if (hit->location == location) {
         CHierObject *hierarchy = ((ISceneNode *)object)->AsHierObject();
         if (hierarchy) {
-            int bulletClass = GetClassFromBulletType(hit->bulletType);
+            int bulletClass = GetClassFromBulletType((EScriptBulletType)hit->bulletType);
             float multiplier = hierarchy->GetBulletDamageMultiplierByClass(location, bulletClass);
             hit->damage *= multiplier;
         }

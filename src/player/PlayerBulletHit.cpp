@@ -1,5 +1,6 @@
 // AI-assisted reconstruction from GR8E69; see docs/PlayerObject.md.
 #include "CameraShake.h"
+#include "HitByBulletInfo.h"
 #include "Bullet.h"
 #include "GameSettings.h"
 #include "MathFun.h"
@@ -9,14 +10,6 @@ void *BSEventGetEventMemoryBlock(unsigned int);
 void PlayImpactSound(unsigned short, unsigned short, const CVector3 &, bool);
 extern int g_bInMultiplayerMode;
 extern int g_bTeamDM;
-struct BS_STRUCT_HitByBulletInfo_struct {
-    BSObject *source;
-    float damage;
-    int direction;
-    int bulletType;
-    int location;
-    unsigned char unknown_14[32 - 20];
-};
 static inline float Dot(const CVector3 &a, const CVector3 &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 void CPlayerObject::HandleBulletCollision(CBullet *bullet, const CCollision &collision) {
     if (flags.headingOverride) return;

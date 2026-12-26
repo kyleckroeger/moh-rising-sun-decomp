@@ -99,8 +99,7 @@ meanings are inferred; event numbers and constants are read from the code. Unlik
 Frontline, Rising Sun applies no explosion push here: the original still calls
 `AsPlayerObject` and discards the result at that point.
 
-`explosion_constructor` accepts the 228-byte constructor and its eight bytes of
-float constants. It builds the sphere, stores strength/damage/type/source and both
+The 228-byte constructor builds the sphere, stores strength/damage/type/source and both
 flags, makes noise of type 2 at six times the strength, visits nodes in the sphere
 with volume type 0 while excluding the world node, then notifies the world object
 when present. Neither the unused visitor return value nor the final world callback

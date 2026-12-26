@@ -176,7 +176,7 @@ class SceneImpacts(unittest.TestCase):
             self.assertEqual(r.rf(OBJ + 80), (0, 2, 0.75))
             return memory(r, OBJ + 64, 32)
 
-        self.check('bullets_ImpactVisit', execute)
+        self.check('impact', execute)
 
     def test_impact_direction_and_damage_event(self):
         def execute(r):
@@ -204,7 +204,7 @@ class SceneImpacts(unittest.TestCase):
             self.assertEqual(r.trace, [(CONTACT, 40, INFO)] * 3)
             return memory(r, INFO, 32)
 
-        self.check('bullets_ImpactDamage', execute)
+        self.check('impact', execute)
 
     def test_hearing_volume_whiz_or_reflected_spark(self):
         def execute(r):

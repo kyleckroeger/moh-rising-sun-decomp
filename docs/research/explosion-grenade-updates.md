@@ -14,15 +14,13 @@ covers `TestRay`, `CheckForObstructions` and `CommitUpdate`.
 
 | Function / source | Original address | Original bytes | Compiled bytes | Objdiff similarity | Remaining difference |
 | --- | --- | ---: | ---: | ---: | --- |
-| `ShouldHeightCheckBeFlipped` / `ExplosionHeight.cpp` | `0x80154e54` | 216 | 216 | Exact | None |
-| `TestRay` / `ExplosionRay.cpp` | `0x80154770` | 588 | 588 | Exact | None |
-| `CheckForObstructions` / `ExplosionObstructions.cpp` | `0x801549bc` | 1,176 | 1,176 | Exact | None |
+| `ShouldHeightCheckBeFlipped` / `explosion.cpp` | `0x80154e54` | 216 | 216 | Exact | None |
+| `TestRay` / `explosion.cpp` | `0x80154770` | 588 | 588 | Exact | None |
+| `CheckForObstructions` / `explosion.cpp` | `0x801549bc` | 1,176 | 1,176 | Exact | None |
 | `CommitUpdate` / `ThrownBulletCommit.cpp` | `0x80152bf4` | 1,988 | 1,988 | Exact | None |
 
-All four use the ProDG 3.8.1 `-O2 -G0 -fno-exceptions -fno-implicit-templates`
-profile of `explosion_constructor.json`. Their complete read-only sections match:
-8 bytes at `0x802a9840`, 4 at `0x802a9814`, 40 at `0x802a9818` and 112 at
-`0x802a959c`, respectively.
+The first three are now part of the whole [explosion.cpp](../../src/bullets/explosion.cpp), with
+its strings and table. `CommitUpdate`'s 112-byte read-only section at `0x802a959c` matches too.
 
 `CommitUpdate` reads the `explodeNow` and `caught` fields of `Bullet.h` and
 initializes its sound events with `SoundEventInit.h`. The original constructor
@@ -37,7 +35,7 @@ the result is whether `sphere.center.z - node.position.z` is strictly greater
 than 2. Other types return false without querying the position. Equality and an
 unordered comparison return false. The vector getter/assignment temporaries
 are relevant to matching even though only the final z difference is used.
-In [the height helper](../../src/bullets/ExplosionHeight.cpp) the default
+In [the height helper](../../src/bullets/explosion.cpp) the default
 case returns false immediately. The three handled types return true on
 a successful comparison and otherwise exit the switch. This preserves
 the original floating comparison and branch on CR0.

@@ -1,19 +1,11 @@
-// AI-assisted scoped reconstruction from GR8E69; see docs/Bullets.md. The blast a thrown bullet or a script sets off,
-// and the hit record passed to scripts.
+// AI-assisted scoped reconstruction from GR8E69; see docs/Bullets.md. The blast a thrown bullet or a script sets off.
 #ifndef GAME_EXPLOSION_H
 #define GAME_EXPLOSION_H
-#pragma interface
+#ifndef GAME_WHOLE_FILE
+#pragma interface // A fragment must not emit the class table; whole files follow the first out-of-line virtual.
+#endif
 #include "Bullet.h"
 #include "Sphere.h"
-
-// Scoped view of the hit record passed to the damage built-in.
-struct ScriptHitInfo {
-    int unknown_0;
-    float damage;                  // +0x4
-    int unknown_8;
-    EScriptBulletType bulletType;  // +0xc
-    int location;                  // +0x10
-};
 
 // Stack-constructed blast; its constructor writes through +0x44. Slot reuse in
 // CThrownBullet::CommitUpdate establishes the 0x50-byte extent; see docs/Bullets.md.

@@ -429,9 +429,7 @@ class ExplosionGrenadeComparisons(unittest.TestCase):
                 "Install optional unicorn to execute isolated PPC checks"
             )
         names = (
-            "explosion_height",
-            "explosion_ray",
-            "explosion_obstructions",
+            "explosion",
             "thrown_bullet_commit",
         )
         if not (ROOT / "orig/GR8E69/MOH3RDVD.ELF").exists() or not all(
@@ -446,7 +444,7 @@ class ExplosionGrenadeComparisons(unittest.TestCase):
         for typ in [-1, 0, 20, 21, 22, 23, 24, 0x7FFFFFFF]:
             for z in [4.999, 5, 5.001, 100, float("nan"), float("inf")]:
                 with self.subTest(typ=typ, z=z):
-                    compare("explosion_height", (typ, z), height)
+                    compare("explosion", (typ, z), height)
 
     def test_ray_transforms_and_collision_results(self):
         # 10 cases; translated/scaled/rotated offsets and raw collision results.
@@ -457,7 +455,7 @@ class ExplosionGrenadeComparisons(unittest.TestCase):
         for state in [-1, 0, 1, 2, 3]:
             for mat in mats:
                 with self.subTest(state=state, matrix=mat):
-                    compare("explosion_ray", (state, mat), ray)
+                    compare("explosion", (state, mat), ray)
 
     def test_commit_types_timers_flags_and_light(self):
         # 560 cases; lifetime ordering and writes outside the changed fields too.
@@ -514,7 +512,7 @@ class ExplosionGrenadeComparisons(unittest.TestCase):
                     for position in [(3.0, 4.0, 10.0), (0.0, 0.0, 10.0)]:
                         case = (kind, crouch, headheight, flipped, outcomes, position)
                         with self.subTest(case=case):
-                            compare("explosion_obstructions", case, obstruction)
+                            compare("explosion", case, obstruction)
 
 
 if __name__ == "__main__":

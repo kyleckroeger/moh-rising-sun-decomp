@@ -1427,16 +1427,6 @@ begin_table _vt.13CThrownBullet
     method IsCollisionEnabled__C13CThrownBullet
 end_table _vt.13CThrownBullet
 
-begin_table _vt.10CExplosion
-    method _._10CExplosion
-    method Visit__10CExplosionR10ISceneNode
-end_table _vt.10CExplosion
-
-begin_table _vt.7CImpact
-    method _._7CImpact
-    method Visit__7CImpactR10ISceneNode
-end_table _vt.7CImpact
-
 # Sound and game
 
 begin_table _vt.10SoundEntry
