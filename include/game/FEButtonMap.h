@@ -1,7 +1,6 @@
 // AI-assisted reconstruction from GR8E69. See docs/Frontend.md. The header name follows the source file's.
 #ifndef GAME_FEBUTTON_MAP_H
 #define GAME_FEBUTTON_MAP_H
-#pragma interface
 #include "FEngStandard.h"
 
 class FEObject;

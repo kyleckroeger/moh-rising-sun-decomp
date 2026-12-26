@@ -183,7 +183,6 @@
     "_._7FEngine": "0x8004ca1c",
     "MEM_free": "0x8020d2a8",
     "_._7CSprite": "0x8005d1f4",
-    "_vt.9CUIObject": "0x802eafd0",
     "__builtin_delete": "0x801a8990",
     "g_GameFlow": "0x802f9ce0",
     "g_inputMgr": "0x803077c4",
@@ -229,10 +228,15 @@
     "WaitScreen__Fv": "0x8016c650",
     "USTR_length": "0x802175c4",
     "USTR_copy": "0x802175ec",
-    "__as__12FEWideStringPCs": "0x80056a60"
+    "__as__12FEWideStringPCs": "0x80056a60",
+    "__pure_virtual": "0x8026c80c"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "SaveGameCore.cpp",
-  "original_file_index": 2070
+  "original_file_index": 2070,
+  "weak_copies": [
+    "_vt.9CUIObject",
+    "_._9CUIObject"
+  ]
 }

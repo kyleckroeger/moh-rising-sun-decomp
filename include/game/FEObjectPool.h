@@ -16,4 +16,11 @@ template <class T, int N> class FEPoolNode : public FEMinNode {
     virtual ~FEPoolNode();
     bool Contains(void *p) const { return p >= objects && p < objects + N; }
 };
+
+// Free-list entries belong to the embedded array. Unlink them before
+// destroying the list, then let the array destroy all its elements.
+template <class T, int N> FEPoolNode<T, N>::~FEPoolNode() {
+    while (freeList.count)
+        freeList.RemHead();
+}
 #endif

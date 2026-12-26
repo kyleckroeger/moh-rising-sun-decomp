@@ -1,7 +1,6 @@
 // AI-assisted reconstruction from GR8E69. See docs/Frontend.md. The header name follows the source file's.
 #ifndef GAME_FEMSG_TARGET_LIST_H
 #define GAME_FEMSG_TARGET_LIST_H
-#pragma interface
 #include "FEngStandard.h"
 
 class FEObject;

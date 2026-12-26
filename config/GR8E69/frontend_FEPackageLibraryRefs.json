@@ -55,14 +55,19 @@
   ],
   "externals": {
     "_vt.17ResourceConnector": "0x802e12b0",
-    "_vt.16FEObjectCallback": "0x802e1120",
     "ForAllObjects__9FEPackageR16FEObjectCallback": "0x800511a0",
     "__builtin_vec_delete": "0x801a89b0",
     "DWI_alloc": "0x801a8670",
-    "memcpy": "0x802665e8"
+    "memcpy": "0x802665e8",
+    "__pure_virtual": "0x8026c80c",
+    "__builtin_delete": "0x801a8990"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "FEPackage.cpp",
-  "original_file_index": 326
+  "original_file_index": 326,
+  "weak_copies": [
+    "_vt.16FEObjectCallback",
+    "_._16FEObjectCallback"
+  ]
 }

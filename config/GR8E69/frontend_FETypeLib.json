@@ -37,6 +37,18 @@
       "name": ".data",
       "address": "0x802c1818",
       "size": 20
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.10FETypeNode",
+      "address": "0x802e1480",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._10FETypeNode",
+      "address": "0x80278cc0",
+      "size": 80,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -63,23 +75,35 @@
       "address": "0x800564e8",
       "size": 52,
       "binding": 1
+    },
+    {
+      "name": "_._10FETypeNode",
+      "address": "0x80278cc0",
+      "size": 80,
+      "binding": 1
     }
   ],
   "externals": {
     "DWI_alloc": "0x801a8670",
     "__6FENode": "0x8004966c",
-    "_vt.10FETypeNode": "0x802e1480",
-    "_vt.9FEMinList": "0x802e1180",
     "SetName__6FENodePCc": "0x80049700",
     "AddField__10FETypeNodePCcl": "0x80056590",
     "__7FEColorUl": "0x800566b4",
     "__as__7FEColorRC7FEColor": "0x8005678c",
     "SetDefault__11FEFieldNodePv": "0x8005651c",
     "GetField__10FETypeNodePCc": "0x80056660",
-    "AddNode__9FEMinListP9FEMinNodeT1": "0x80049790"
+    "AddNode__9FEMinListP9FEMinNodeT1": "0x80049790",
+    "__builtin_delete": "0x801a8990",
+    "_._6FENode": "0x8004969c",
+    "RemHead__9FEMinList": "0x80049878"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "FETypeLib.cpp",
-  "original_file_index": 343
+  "original_file_index": 343,
+  "weak_copies": [
+    "_vt.9FEMinList",
+    "_._9FEMinList",
+    "Purge__9FEMinList"
+  ]
 }

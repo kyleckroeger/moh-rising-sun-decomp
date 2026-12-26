@@ -20,6 +20,18 @@
       "name": ".text",
       "address": "0x8017deb0",
       "size": 236
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.9CUIObject",
+      "address": "0x802eafd0",
+      "size": 56,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._9CUIObject",
+      "address": "0x8028c940",
+      "size": 52,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -40,13 +52,19 @@
       "address": "0x8017df54",
       "size": 72,
       "binding": 1
+    },
+    {
+      "name": "_._9CUIObject",
+      "address": "0x8028c940",
+      "size": 52,
+      "binding": 1
     }
   ],
   "externals": {
-    "_._10CUnplugged": "0x8017c5b4",
-    "__builtin_delete": "0x801a8990",
     "_vt.10CPauseMenu": "0x802eaf98",
-    "_vt.9CUIObject": "0x802eafd0"
+    "__builtin_delete": "0x801a8990",
+    "_._10CUnplugged": "0x8017c5b4",
+    "__pure_virtual": "0x8026c80c"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": []

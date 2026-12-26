@@ -114,7 +114,7 @@ class MovieAndQueryEvents(unittest.TestCase):
             self.assertEqual(r.rd(flag), 1)
 
     def test_scan_destructor(self):
-        for r in self.machines("handler_query_scan_dtor"):
+        for r in self.machines("frontend_packageHandlerEvents"):
             r.at("__builtin_delete", lambda: r.tracecall("free", r.rr(3)))
             for flags in range(4):
                 r.trace.clear()

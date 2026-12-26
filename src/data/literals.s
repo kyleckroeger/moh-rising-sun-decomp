@@ -204,7 +204,7 @@ pool 802abed0, Memory, BadAlloc, Sphere, Buffer, MorphOps, Frustum, RightHand
 pool 8029aaac, Memory, Buffer, MorphOps, Sphere, Frustum, CrcHeader, Camera
 pool 802a8720, Memory, Sphere, BadAlloc, Buffer, MorphOps
 
-.irp addr, 802972e8, 8029736c, 802974f0, 802979b4
+.irp addr, 802972e8, 802974f0, 802979b4
     pool \addr, FEStandard
 .endr
 
@@ -235,7 +235,6 @@ pool 802ae6a8, BasicString, FrontEnd, BadAlloc, FESimpleImage
     pool \addr, Formats
 .endr
 pool 80298984, CRC241, CRC250, CRC259, CRC268
-pool 80297f94, FEStandard, FEListBox, FEGroup
 pool 8029745c, FEStandard
 pool 802979f4, FEStandard
 pool 802998a8, CRC241, CRC250, CRC259, CRC268

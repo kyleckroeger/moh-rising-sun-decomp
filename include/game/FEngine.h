@@ -2,7 +2,6 @@
 #ifndef GAME_FENGINE_H
 #define GAME_FENGINE_H
 #include "FEMouse.h"
-#pragma interface
 #include "FEPackage.h"
 #include "FEngMath.h"
 
@@ -18,7 +17,7 @@ class FEMessageNode : public FEMinNode {
     unsigned long message; // +0x18
     unsigned long mask;    // +0x1c
     FEMessageNode() {}
-    virtual ~FEMessageNode();
+    virtual ~FEMessageNode() {}
 };
 
 // A queued package operation; the type values are observed in the Queue methods.

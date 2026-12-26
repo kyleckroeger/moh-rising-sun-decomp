@@ -32,6 +32,18 @@
       "name": ".rodata",
       "address": "0x80297824",
       "size": 256
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.6FEList",
+      "address": "0x802e1218",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._6FEList",
+      "address": "0x8027827c",
+      "size": 76,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -196,6 +208,12 @@
       "address": "0x8004b9cc",
       "size": 156,
       "binding": 1
+    },
+    {
+      "name": "_._6FEList",
+      "address": "0x8027827c",
+      "size": 76,
+      "binding": 1
     }
   ],
   "externals": {
@@ -204,9 +222,6 @@
     "DWI_alloc": "0x801a8670",
     "strcpy": "0x80266a7c",
     "FEHashUpper__FPCc": "0x800499a4",
-    "_vt.9FEMinList": "0x802e1180",
-    "_vt.6FEList": "0x802e1218",
-    "Purge__9FEMinList": "0x802780a4",
     "__builtin_delete": "0x801a8990",
     "_._12FEWideString": "0x800569bc",
     "__6FENode": "0x8004966c",
@@ -219,11 +234,17 @@
     "__as__12FEWideStringRC12FEWideString": "0x80056a08",
     "FEUpperCase__Fc": "0x800495f0",
     "__as__12FEWideStringPCc": "0x80056ab8",
-    "__as__12FEWideStringPCs": "0x80056a60"
+    "__as__12FEWideStringPCs": "0x80056a60",
+    "RemHead__9FEMinList": "0x80049878"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "FELocalizer.cpp",
   "original_file_index": 295,
-  "evidence": "docs/research/feng-packages.md"
+  "evidence": "docs/research/feng-packages.md",
+  "weak_copies": [
+    "_vt.9FEMinList",
+    "_._9FEMinList",
+    "Purge__9FEMinList"
+  ]
 }

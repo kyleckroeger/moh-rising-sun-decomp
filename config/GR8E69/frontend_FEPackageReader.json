@@ -7,8 +7,8 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates",
-    "-fno-static-dtors"
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
@@ -29,8 +29,134 @@
     },
     {
       "name": ".rodata",
-      "address": "0x802980b4",
-      "size": 560
+      "address": "0x80297f94",
+      "size": 848
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.9FERefList",
+      "address": "0x802e1408",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.13FESimpleImage",
+      "address": "0x802e1348",
+      "size": 32,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.11FEAnimImage",
+      "address": "0x802e1368",
+      "size": 32,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.14FEColoredImage",
+      "address": "0x802e1388",
+      "size": 32,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.7FEImage",
+      "address": "0x802e13a8",
+      "size": 32,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.7FEMovie",
+      "address": "0x802e13c8",
+      "size": 32,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.8FEString",
+      "address": "0x802e13e8",
+      "size": 32,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._8FEString",
+      "address": "0x80278784",
+      "size": 96,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Clone__8FEStringb",
+      "address": "0x802787e4",
+      "size": 76,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._7FEMovie",
+      "address": "0x80278830",
+      "size": 48,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Clone__7FEMovieb",
+      "address": "0x80278860",
+      "size": 104,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._7FEImage",
+      "address": "0x802788c8",
+      "size": 48,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Clone__7FEImageb",
+      "address": "0x802788f8",
+      "size": 104,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._14FEColoredImage",
+      "address": "0x80278960",
+      "size": 48,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Clone__14FEColoredImageb",
+      "address": "0x80278990",
+      "size": 116,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._11FEAnimImage",
+      "address": "0x80278a04",
+      "size": 48,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Clone__11FEAnimImageb",
+      "address": "0x80278a34",
+      "size": 116,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._13FESimpleImage",
+      "address": "0x80278aa8",
+      "size": 48,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Clone__13FESimpleImageb",
+      "address": "0x80278ad8",
+      "size": 96,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._9FERefList",
+      "address": "0x802786d4",
+      "size": 88,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Purge__9FERefList",
+      "address": "0x8027872c",
+      "size": 88,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -171,6 +297,90 @@
       "address": "0x80054f88",
       "size": 144,
       "binding": 1
+    },
+    {
+      "name": "_._8FEString",
+      "address": "0x80278784",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "Clone__8FEStringb",
+      "address": "0x802787e4",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "_._7FEMovie",
+      "address": "0x80278830",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "Clone__7FEMovieb",
+      "address": "0x80278860",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "_._7FEImage",
+      "address": "0x802788c8",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "Clone__7FEImageb",
+      "address": "0x802788f8",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "_._14FEColoredImage",
+      "address": "0x80278960",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "Clone__14FEColoredImageb",
+      "address": "0x80278990",
+      "size": 116,
+      "binding": 1
+    },
+    {
+      "name": "_._11FEAnimImage",
+      "address": "0x80278a04",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "Clone__11FEAnimImageb",
+      "address": "0x80278a34",
+      "size": 116,
+      "binding": 1
+    },
+    {
+      "name": "_._13FESimpleImage",
+      "address": "0x80278aa8",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "Clone__13FESimpleImageb",
+      "address": "0x80278ad8",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "_._9FERefList",
+      "address": "0x802786d4",
+      "size": 88,
+      "binding": 1
+    },
+    {
+      "name": "Purge__9FERefList",
+      "address": "0x8027872c",
+      "size": 88,
+      "binding": 1
     }
   ],
   "externals": {
@@ -196,17 +406,9 @@
     "SetCurrentScript__8FEObjectP8FEScript": "0x800507b4",
     "FEKeyInterp__FP8FEScriptUclP8FEObject": "0x80047d8c",
     "__8FEObject": "0x8004ff9c",
-    "_vt.8FEString": "0x802e13e8",
     "__12FEWideString": "0x800568ec",
     "__9FEListBox": "0x80049a08",
     "__13FECodeListBox": "0x80045cac",
-    "_vt.7FEGroup": "0x802e1160",
-    "_vt.9FEMinList": "0x802e1180",
-    "_vt.7FEImage": "0x802e13a8",
-    "_vt.7FEMovie": "0x802e13c8",
-    "_vt.14FEColoredImage": "0x802e1388",
-    "_vt.11FEAnimImage": "0x802e1368",
-    "_vt.13FESimpleImage": "0x802e1348",
     "SetDataSize__8FEObjectUl": "0x80050344",
     "SetName__8FEObjectPCc": "0x8005039c",
     "__7FEGroupRC7FEGroupbT2": "0x80047a7c",
@@ -229,7 +431,6 @@
     "SetCellJustification__13FECodeListBoxUlUlUlUlUl": "0x800478b8",
     "SetCellColor__13FECodeListBoxUlUlUlUlUl": "0x80047768",
     "SetCellScale__13FECodeListBoxUlUlRC7FEPointUlUl": "0x80047808",
-    "_vt.9FEMinNode": "0x802e11c8",
     "__nw__8FEScriptUi": "0x80055550",
     "_vt.8FEScript": "0x802e1438",
     "Init__8FEScript": "0x80055208",
@@ -237,12 +438,9 @@
     "SetTrackCount__8FEScriptl": "0x80055818",
     "FindTrack__C8FEScript18FEKeyTrack_Indices": "0x80055968",
     "__builtin_vec_new": "0x801a8950",
-    "_vt.9FEKeyNode": "0x802e11b0",
-    "_vt.9FERefList": "0x802e1408",
     "FindType__9FETypeLibUl": "0x800564e8",
     "FindNode__C9FEMinListUl": "0x800498b4",
     "__as__10FEKeyTrackR10FEKeyTrack": "0x80048df0",
-    "Purge__9FERefList": "0x8027872c",
     "ReferenceList__9FERefListP9FERefList": "0x80055018",
     "__nw__9FEKeyNodeUi": "0x80048f5c",
     "AddNode__9FERefListP9FEMinNodeT1": "0x800550a0",
@@ -255,10 +453,29 @@
     "SetParam__10FEResponsePCc": "0x8004bf3c",
     "Allocate__15FEMsgTargetListUl": "0x8004c584",
     "AppendTarget__15FEMsgTargetListP8FEObject": "0x8004c640",
-    "FindLibraryReference__C9FEPackageUl": "0x80051ffc"
+    "FindLibraryReference__C9FEPackageUl": "0x80051ffc",
+    "_._8FEObject": "0x80050280",
+    "_._12FEWideString": "0x800569bc",
+    "__8FEStringRC8FEStringb": "0x80055e18",
+    "__8FEObjectRC8FEObjectb": "0x8005002c",
+    "RemHead__9FERefList": "0x80055170",
+    "__dl__9FEKeyNodePv": "0x80049088",
+    "RemHead__9FEMinList": "0x80049878"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "FEPackageReader.cpp",
-  "original_file_index": 331
+  "original_file_index": 331,
+  "weak_copies": [
+    "_vt.9FEKeyNode",
+    "_vt.7FEGroup",
+    "_vt.9FEMinList",
+    "_vt.9FEMinNode",
+    "_._9FEMinNode",
+    "_._9FEMinList",
+    "_._7FEGroup",
+    "Clone__7FEGroupb",
+    "_._9FEKeyNode",
+    "Purge__9FEMinList"
+  ]
 }

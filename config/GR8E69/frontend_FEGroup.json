@@ -8,7 +8,8 @@
     "-G0",
     "-fno-exceptions",
     "-fno-implicit-templates",
-    "-fno-static-dtors"
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
@@ -26,6 +27,47 @@
       "name": ".text",
       "address": "0x80047a7c",
       "size": 300
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029736c",
+      "size": 64
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.7FEGroup",
+      "address": "0x802e1160",
+      "size": 32,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.9FEMinList",
+      "address": "0x802e1180",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._9FEMinList",
+      "address": "0x80277fb8",
+      "size": 76,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._7FEGroup",
+      "address": "0x80278004",
+      "size": 80,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Clone__7FEGroupb",
+      "address": "0x80278054",
+      "size": 80,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Purge__9FEMinList",
+      "address": "0x802780a4",
+      "size": 88,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -46,14 +88,40 @@
       "address": "0x80047b6c",
       "size": 60,
       "binding": 1
+    },
+    {
+      "name": "_._9FEMinList",
+      "address": "0x80277fb8",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "_._7FEGroup",
+      "address": "0x80278004",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "Clone__7FEGroupb",
+      "address": "0x80278054",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "Purge__9FEMinList",
+      "address": "0x802780a4",
+      "size": 88,
+      "binding": 1
     }
   ],
   "externals": {
     "__8FEObjectRC8FEObjectb": "0x8005002c",
-    "_vt.7FEGroup": "0x802e1160",
-    "_vt.9FEMinList": "0x802e1180",
     "AddNode__9FEMinListP9FEMinNodeT1": "0x80049790",
-    "FEHashUpper__FPCc": "0x800499a4"
+    "FEHashUpper__FPCc": "0x800499a4",
+    "__builtin_delete": "0x801a8990",
+    "_._8FEObject": "0x80050280",
+    "DWI_alloc": "0x801a8670",
+    "RemHead__9FEMinList": "0x80049878"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

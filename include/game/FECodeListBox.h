@@ -1,7 +1,6 @@
 // AI-assisted reconstruction from GR8E69. See docs/Frontend.md. The header name follows the source file's.
 #ifndef GAME_FECODE_LIST_BOX_H
 #define GAME_FECODE_LIST_BOX_H
-#pragma interface
 #include "FEListBox.h"
 #include "FEColor.h"
 

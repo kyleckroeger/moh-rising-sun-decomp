@@ -1,7 +1,6 @@
 #ifndef GAME_FEGROUP_H
 #define GAME_FEGROUP_H
 // AI-assisted reconstruction from GR8E69. See docs/Frontend.md.
-#pragma interface
 #include "FEObject.h"
 
 class FEGroup : public FEObject {

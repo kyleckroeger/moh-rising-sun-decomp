@@ -1,7 +1,6 @@
 #ifndef GAME_FEOBJECT_H
 #define GAME_FEOBJECT_H
 // AI-assisted reconstruction from GR8E69. See docs/Frontend.md.
-#pragma interface
 #include "FEMinList.h"
 
 class FEWideString;

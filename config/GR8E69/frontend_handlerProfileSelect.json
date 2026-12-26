@@ -43,6 +43,24 @@
       "address": "0x803e8528",
       "size": 128,
       "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.20HandlerProfileSelect.Q211CMemoryCard8ScanTask",
+      "address": "0x802eb3d8",
+      "size": 32,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.20HandlerProfileSelect",
+      "address": "0x802eb3f8",
+      "size": 56,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._20HandlerProfileSelect",
+      "address": "0x8028df54",
+      "size": 56,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -81,11 +99,15 @@
       "address": "0x8019007c",
       "size": 104,
       "binding": 1
+    },
+    {
+      "name": "_._20HandlerProfileSelect",
+      "address": "0x8028df54",
+      "size": 56,
+      "binding": 1
     }
   ],
   "externals": {
-    "_vt.20HandlerProfileSelect.Q211CMemoryCard8ScanTask": "0x802eb3d8",
-    "_vt.20HandlerProfileSelect": "0x802eb3f8",
     "sprintf": "0x80263a3c",
     "FEHashUpper__FPCc": "0x800499a4",
     "g_hMemoryCard": "0x802f9884",
@@ -121,10 +143,19 @@
     "_._12FEWideString": "0x800569bc",
     "DisableButton__14PackageHandlerP9FEPackagePCc": "0x8018786c",
     "SetCurrentButton__9FEPackageP7FEngineP8FEObjectb": "0x80051c44",
-    "strncpy": "0x80266dd4"
+    "strncpy": "0x80266dd4",
+    "Init__14PackageHandlerPCc": "0x80187084",
+    "HandleSoundEvent__14PackageHandlerUiP8FEObject": "0x801870ac",
+    "_._14PackageHandler": "0x80187050",
+    "__pure_virtual": "0x8026c80c",
+    "__builtin_delete": "0x801a8990"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "handlerProfileSelect.cpp",
-  "original_file_index": 1725
+  "original_file_index": 1725,
+  "weak_copies": [
+    "_vt.Q211CMemoryCard8ScanTask",
+    "_._Q211CMemoryCard8ScanTask"
+  ]
 }

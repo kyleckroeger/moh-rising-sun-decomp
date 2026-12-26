@@ -77,9 +77,10 @@ entries of three 64-byte strings, a demo entry and a credits entry, starting at 
 
 `FEMessageResponse` objects come from a static pool. `FEPoolNode`'s name and arguments are in its
 table symbols, and `source/FEngine/ObjectPool.h:87` labels its allocation; the methods and members in
-`FEObjectPool.h` are descriptive. `FEMinNode` and `FEMinList` construct inline; `FEngLists.h` and
-`FEMessageResponse.h` use `#pragma interface` so that the inline destructors reproduce their callers
-without emitting weak copies. Static pool objects (`NodePool`) are declared but not defined yet: the original
+`FEObjectPool.h` are descriptive. `FEMinNode` and `FEMinList` construct inline. The destructors, `Clone`
+bodies and pool templates are ordinary inline members of the FE headers: every file that uses one emits a weak
+copy, and the original kept the copy of the first file in link order, which owns it here (see
+[whole files](WholeFiles.md)). Static pool objects (`NodePool`) are declared but not defined yet: the original
 static initializers have no destructor arm, and defining the object here gives one.
 
 `FESlotPool.h` holds the block allocator: an `FEMultiPool` is a list of `FESlotPool`s by block size, and
@@ -436,8 +437,8 @@ DVD and string calls.
 
 ## Default game interface
 
-Eight adjacent [FEGameInterface callbacks](../src/frontend/fe_game_interface.cpp)
-match at `0x8028c8b8`. The default draw loop walks eight-byte entries in
+Eight adjacent [FEGameInterface callbacks](../include/game/ShellManager.h) match at
+`0x8028c8b8`. They are inline; `FengInterface.cpp` is the first file to emit them. The default draw loop walks eight-byte entries in
 reverse and calls the virtual slot at `+120` with the entry's object pointer.
 The empty list makes no calls. The point query, library unload and cell
 setter return zero. The setter's integer return type is inferred from its

@@ -76,7 +76,7 @@ class ObjectAndViewChecks(unittest.TestCase):
             expected.extend(("element", OBJ + 12 + 32 * i, 0) for i in reversed(range(256)))
             if flag & 1:
                 expected.append(("delete", OBJ))
-            self.assertEqual(self.compare("feng_key_pool_dtor", cleanup), expected)
+            self.assertEqual(self.compare("frontend_FEKeyTrack", cleanup), expected)
 
     def test_group_cleanup(self):
         def cleanup(r):
@@ -87,7 +87,7 @@ class ObjectAndViewChecks(unittest.TestCase):
             return events
 
         for flag in (0, 1, 2, 3):
-            self.assertEqual(self.compare("feng_group_dtor", cleanup),
+            self.assertEqual(self.compare("frontend_FEGroup", cleanup),
                              [("purge", OBJ + 88, ppc.symbols["_vt.9FEMinList"]["address"]),
                               ("base", OBJ, flag)])
 

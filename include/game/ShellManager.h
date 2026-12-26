@@ -2,7 +2,6 @@
 // Only the members and virtual slots reconstructed code touches are named.
 #ifndef GAME_SHELL_MANAGER_H
 #define GAME_SHELL_MANAGER_H
-#pragma interface
 #include "ConfigFile.h"
 #include "FEPackage.h"
 #include "FEngine.h"
@@ -66,34 +65,43 @@ struct SCoopJoinInfo {
 enum FEng_WarningLevel { FEng_WarningLevel0 = 0 };
 class FECodeListBox;
 class FEMouse;
+// What the engine asks of the game. The defaults are inline here; the rest have no definition of their own anywhere, so
+// they are taken to be pure.
 class FEGameInterface {
   public:
-    virtual int GetPackageData(const char *, unsigned char **, bool &);
-    virtual int LocalizePackage(FEPackage *);
-    virtual int LoadResources(FEPackage *, long, FEResourceRequest *);
-    virtual int UnloadResources(FEPackage *, long, FEResourceRequest *);
-    virtual void PackageWasLoaded(FEPackage *);
-    virtual int PackageWillUnload(FEPackage *);
-    virtual int UnloadUnreferencedLibrary(FEPackage *);
-    virtual void NotificationMessage(unsigned long, FEObject *, unsigned long, unsigned long);
-    virtual void NotifySoundMessage(unsigned long, FEObject *, unsigned long, unsigned long);
-    virtual void BeginPackageRendering(FEPackage *);
-    virtual void EndPackageRendering(FEPackage *);
-    virtual void GenerateRenderContext(unsigned short, FEObject *);
-    virtual int GetContextTransform(unsigned short, FEMatrix4 &);
-    virtual void RenderObjectList(FEObjectListEntry *, unsigned long);
-    virtual void RenderObject(FEObject *);
-    virtual void DrawMousePointer(FEMouse &);
-    virtual void GetViewTransformation(FEMatrix4 *);
-    virtual unsigned long GetJoyPadMask(unsigned char);
-    virtual void GetMouseInfo(FEMouseInfo &);
-    virtual int DoesPointTouchObject(float, float, FEObject *);
-    virtual int SetCellData(FECodeListBox *, unsigned long, unsigned long);
-    virtual void OutputWarning(const char *, FEng_WarningLevel);
-    virtual void DebugMessageQueued(unsigned long, FEObject *, FEPackage *, FEObject *, unsigned long);
-    virtual void DebugMessageProcessed(unsigned long, FEObject *, FEObject *, FEPackage *, unsigned long);
-    virtual void DebugMessageBeginUpdate();
-    virtual void DebugMessageEndUpdate();
+    virtual int GetPackageData(const char *, unsigned char **, bool &) = 0;
+    virtual int LocalizePackage(FEPackage *) = 0;
+    virtual int LoadResources(FEPackage *, long, FEResourceRequest *) = 0;
+    virtual int UnloadResources(FEPackage *, long, FEResourceRequest *) = 0;
+    virtual void PackageWasLoaded(FEPackage *) = 0;
+    virtual int PackageWillUnload(FEPackage *) = 0;
+    virtual int UnloadUnreferencedLibrary(FEPackage *) { return 0; }
+    virtual void NotificationMessage(unsigned long, FEObject *, unsigned long, unsigned long) = 0;
+    virtual void NotifySoundMessage(unsigned long, FEObject *, unsigned long, unsigned long) = 0;
+    virtual void BeginPackageRendering(FEPackage *) = 0;
+    virtual void EndPackageRendering(FEPackage *) = 0;
+    virtual void GenerateRenderContext(unsigned short, FEObject *) = 0;
+    virtual int GetContextTransform(unsigned short, FEMatrix4 &) = 0;
+    virtual void RenderObjectList(FEObjectListEntry *objects, unsigned long count) {
+        if (count) {
+            do {
+                --count;
+                RenderObject((FEObject *)objects[count].object);
+            } while (count);
+        }
+    }
+    virtual void RenderObject(FEObject *) = 0;
+    virtual void DrawMousePointer(FEMouse &) {}
+    virtual void GetViewTransformation(FEMatrix4 *) = 0;
+    virtual unsigned long GetJoyPadMask(unsigned char) = 0;
+    virtual void GetMouseInfo(FEMouseInfo &) = 0;
+    virtual int DoesPointTouchObject(float, float, FEObject *) { return 0; }
+    virtual int SetCellData(FECodeListBox *, unsigned long, unsigned long) { return 0; }
+    virtual void OutputWarning(const char *, FEng_WarningLevel) {}
+    virtual void DebugMessageQueued(unsigned long, FEObject *, FEPackage *, FEObject *, unsigned long) = 0;
+    virtual void DebugMessageProcessed(unsigned long, FEObject *, FEObject *, FEPackage *, unsigned long) = 0;
+    virtual void DebugMessageBeginUpdate() {}
+    virtual void DebugMessageEndUpdate() {}
 };
 class ShellManager : public FEGameInterface {
   public:

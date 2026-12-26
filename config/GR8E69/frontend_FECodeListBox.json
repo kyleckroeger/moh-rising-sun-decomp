@@ -48,6 +48,12 @@
       "address": "0x80277f54",
       "size": 100,
       "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.13FECodeListBox",
+      "address": "0x802e1140",
+      "size": 32,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -133,7 +139,6 @@
   "externals": {
     "DefaultSelectCallback__13FECodeListBoxP13FECodeListBox": "0x8004691c",
     "__8FEObject": "0x8004ff9c",
-    "_vt.13FECodeListBox": "0x802e1140",
     "__7FEColorUl": "0x800566b4",
     "__8FEObjectRC8FEObjectb": "0x8005002c",
     "__builtin_vec_delete": "0x801a89b0",

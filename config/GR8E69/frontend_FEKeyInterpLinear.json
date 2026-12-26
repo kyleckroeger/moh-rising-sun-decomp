@@ -32,6 +32,12 @@
       "name": ".rodata",
       "address": "0x802973d0",
       "size": 104
+    },
+    {
+      "name": ".gnu.linkonce.t.GetHead__C9FERefList",
+      "address": "0x802780fc",
+      "size": 56,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -82,12 +88,17 @@
       "address": "0x80048b90",
       "size": 352,
       "binding": 1
+    },
+    {
+      "name": "GetHead__C9FERefList",
+      "address": "0x802780fc",
+      "size": 56,
+      "binding": 1
     }
   ],
   "externals": {
     "GetNumElements__9FERefList": "0x800551ac",
     "GetDeltaKeyAt__10FEKeyTrackl": "0x80049200",
-    "GetHead__C9FERefList": "0x802780fc",
     "GetKeyAt__10FEKeyTrackl": "0x8004916c",
     "acosf": "0x8026f5e4",
     "sinf": "0x80270a08",

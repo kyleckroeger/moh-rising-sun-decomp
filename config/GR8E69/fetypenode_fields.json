@@ -32,6 +32,18 @@
       "name": ".rodata",
       "address": "0x80298868",
       "size": 108
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.11FEFieldNode",
+      "address": "0x802e1498",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._11FEFieldNode",
+      "address": "0x80278d10",
+      "size": 84,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -58,6 +70,12 @@
       "address": "0x80056660",
       "size": 84,
       "binding": 1
+    },
+    {
+      "name": "_._11FEFieldNode",
+      "address": "0x80278d10",
+      "size": 84,
+      "binding": 1
     }
   ],
   "externals": {
@@ -65,11 +83,11 @@
     "DWI_alloc": "0x801a8670",
     "memcpy": "0x802665e8",
     "__6FENode": "0x8004966c",
-    "_vt.11FEFieldNode": "0x802e1498",
     "SetName__6FENodePCc": "0x80049700",
     "FEKeyTypeSize": "0x80297514",
     "AddNode__9FEMinListP9FEMinNodeT1": "0x80049790",
-    "strcasecmp": "0x8026680c"
+    "strcasecmp": "0x8026680c",
+    "_._6FENode": "0x8004969c"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

@@ -31,6 +31,12 @@
       "name": ".rodata",
       "address": "0x8029768c",
       "size": 12
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.9FEListBox",
+      "address": "0x802e11f8",
+      "size": 32,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -55,11 +61,11 @@
   ],
   "externals": {
     "__8FEObject": "0x8004ff9c",
-    "_vt.9FEListBox": "0x802e11f8",
     "_._8FEObject": "0x80050280",
     "CleanupColumns__9FEListBox": "0x8004a6a0",
     "CleanupRows__9FEListBox": "0x8004a6f0",
-    "CleanupCells__9FEListBox": "0x8004a740"
+    "CleanupCells__9FEListBox": "0x8004a740",
+    "Clone__8FEObjectb": "0x80050bfc"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

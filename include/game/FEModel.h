@@ -2,7 +2,6 @@
 // class name follows the header's and the shape follows FEMovie's and FEImage's. Members of its own are unknown.
 #ifndef GAME_FEMODEL_H
 #define GAME_FEMODEL_H
-#pragma interface
 #include "FEObject.h"
 
 class FEModel : public FEObject {

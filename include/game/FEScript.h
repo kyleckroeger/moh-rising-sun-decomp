@@ -2,7 +2,6 @@
 // are descriptive.
 #ifndef GAME_FE_SCRIPT_H
 #define GAME_FE_SCRIPT_H
-#pragma interface
 #include "FERefList.h"
 #include "FEObject.h"
 #include "FEObjectPool.h"
@@ -27,7 +26,14 @@ struct FEVector3 {
         y = py;
         x = px;
     }
-    FEVector3 &operator=(const FEVector3 &);
+    // A copy goes through the out-of-line assignment, as FEngine::RenderObject shows.
+    FEVector3(const FEVector3 &v) { *this = v; }
+    FEVector3 &operator=(const FEVector3 &other) {
+        x = other.x;
+        y = other.y;
+        z = other.z;
+        return *this;
+    }
     FEVector3 operator-() const {
         FEVector3 r(-x, -y, -z);
         return r;
@@ -50,7 +56,7 @@ class FEKeyNode : public FEMinNode {
     FEKeyValue value; // +0x10
     static FEMinList NodePool;
     FEKeyNode() {}
-    virtual ~FEKeyNode();
+    virtual ~FEKeyNode() {}
     void *operator new(unsigned int);
     void operator delete(void *);
 };
@@ -98,5 +104,4 @@ class FEScript : public FEMinNode {
     void SetTrackCount(long);
     FEKeyTrack *FindTrack(FEKeyTrack_Indices) const;
 };
-#include "FEKeyNodeInline.h"
 #endif

@@ -22,6 +22,5 @@ struct FEImageData {
 
 struct FEColoredImageData : FEImageData {
     FEColor corners[4];
-    FEColoredImageData();
 };
 #endif

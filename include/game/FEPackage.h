@@ -1,7 +1,6 @@
 // AI-assisted reconstruction from GR8E69. See docs/Frontend.md. The header name follows the source file's.
 #ifndef GAME_FEPACKAGE_H
 #define GAME_FEPACKAGE_H
-#pragma interface
 #include "FEList.h"
 #include "FERefList.h"
 #include "FEObject.h"
@@ -15,7 +14,7 @@ class FEScript;
 class FEMessageResponse;
 class FEFindByHash : public FEObjectCallback {
   public:
-    virtual ~FEFindByHash();
+    virtual ~FEFindByHash() {}
     unsigned long hash; // +0x4
     FEObject *found;    // +0x8
     FEFindByHash() {}
@@ -24,7 +23,7 @@ class FEFindByHash : public FEObjectCallback {
 
 class FEFindByGUID : public FEObjectCallback {
   public:
-    virtual ~FEFindByGUID();
+    virtual ~FEFindByGUID() {}
     unsigned long guid; // +0x4
     FEObject *found;    // +0x8
     FEFindByGUID() {}
@@ -33,7 +32,6 @@ class FEFindByGUID : public FEObjectCallback {
 
 class PackageInitStateCB : public FEObjectCallback {
   public:
-    virtual ~PackageInitStateCB();
     virtual int Callback(FEObject *);
 };
 
@@ -51,10 +49,8 @@ struct FEResourceRequest {
 class FEListBox;
 class ResourceConnector : public FEObjectCallback {
   public:
-    virtual ~ResourceConnector();
     FEPackage *package;           // +0x4
     FEResourceRequest **requests; // +0x8
-    ResourceConnector() {}
     virtual int Callback(FEObject *);
     void ConnectListBoxResources(FEListBox *);
 };
@@ -132,5 +128,20 @@ class FEPackageList : public FEMinList {
     void ReplaceParentLinks(const FEPackage *, const FEPackage *);
 };
 
-#include "FEObjectCallbacks.h"
+
+inline int FEFindByHash::Callback(FEObject *object) {
+    if (object->hash == hash) {
+        found = object;
+        return 0;
+    }
+    return 1;
+}
+
+inline int FEFindByGUID::Callback(FEObject *object) {
+    if (object->guid == guid) {
+        found = object;
+        return 0;
+    }
+    return 1;
+}
 #endif

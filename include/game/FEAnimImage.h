@@ -1,7 +1,6 @@
 #ifndef GAME_FEANIMIMAGE_H
 #define GAME_FEANIMIMAGE_H
 // AI-assisted reconstruction from GR8E69. See docs/Frontend.md.
-#pragma interface
 #include "FEImage.h"
 
 class FEAnimImage : public FEImage {

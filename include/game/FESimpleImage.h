@@ -1,7 +1,6 @@
 // AI-assisted reconstruction from GR8E69. See docs/Frontend.md. The header name follows the source file's.
 #ifndef GAME_FESIMPLE_IMAGE_H
 #define GAME_FESIMPLE_IMAGE_H
-#pragma interface
 #include "FEObject.h"
 
 class FESimpleImage : public FEObject {

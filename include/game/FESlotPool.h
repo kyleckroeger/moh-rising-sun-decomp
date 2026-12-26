@@ -2,7 +2,6 @@
 // bit mask. Class tags and file name from symbols and allocation labels; member names are descriptive.
 #ifndef GAME_FE_SLOT_POOL_H
 #define GAME_FE_SLOT_POOL_H
-#pragma interface
 #include "FEList.h"
 extern "C" void *memset(void *, int, unsigned int);
 
@@ -15,7 +14,14 @@ inline FESlotNode::FESlotNode(unsigned short size) : blockSize(size), used(0), b
 }
 #endif
 
-#include "FESlotPoolBase.h"
+class FESlotPool : public FEMinNode {
+  public:
+    FEMinList nodes;         // +0x0c
+    unsigned long blockSize; // +0x1c
+    FESlotPool(unsigned long size) : blockSize(size) {}
+    unsigned char *Alloc();
+    int Free(unsigned char *);
+};
 
 // Holds its list of FESlotPools as a member: the image has no table for this class.
 class FEMultiPool {

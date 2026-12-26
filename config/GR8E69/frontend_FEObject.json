@@ -32,6 +32,12 @@
       "name": ".rodata",
       "address": "0x80297cb8",
       "size": 172
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.8FEObject",
+      "address": "0x802e1290",
+      "size": 32,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -103,8 +109,6 @@
     }
   ],
   "externals": {
-    "_vt.8FEObject": "0x802e1290",
-    "_vt.9FEMinList": "0x802e1180",
     "_7FEngine.SysGUID": "0x802c1738",
     "memset": "0x80266778",
     "_vt.17FEMessageResponse": "0x802e1248",
@@ -118,19 +122,18 @@
     "ObjDataPool": "0x802ee608",
     "Free__11FEMultiPoolPUc": "0x80055d78",
     "__builtin_vec_delete": "0x801a89b0",
-    "Purge__9FEMinList": "0x802780a4",
-    "_vt.9FEMinNode": "0x802e11c8",
     "__builtin_delete": "0x801a8990",
     "Alloc__11FEMultiPoolUl": "0x80055ca4",
     "strlen": "0x80266b70",
     "DWI_alloc": "0x801a8670",
     "strcpy": "0x80266a7c",
     "FEHashUpper__FPCc": "0x800499a4",
-    "GetHead__C9FERefList": "0x802780fc",
     "__mi__C7FEColorRC7FEColor": "0x800567b4",
     "__as__7FEColorRC7FEColor": "0x8005678c",
     "FindTrack__C8FEScript18FEKeyTrack_Indices": "0x80055968",
-    "GetDataOffset__8FEObject18FEKeyTrack_Indices": "0x80050b28"
+    "GetDataOffset__8FEObject18FEKeyTrack_Indices": "0x80050b28",
+    "Clone__8FEObjectb": "0x80050bfc",
+    "RemHead__9FEMinList": "0x80049878"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
@@ -138,5 +141,13 @@
   "original_file_index": 319,
   "local_externals": [
     "ObjDataPool"
+  ],
+  "weak_copies": [
+    "_vt.9FEMinList",
+    "_vt.9FEMinNode",
+    "_._9FEMinNode",
+    "_._9FEMinList",
+    "Purge__9FEMinList",
+    "GetHead__C9FERefList"
   ]
 }

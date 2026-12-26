@@ -1,7 +1,6 @@
 // AI-assisted GR8E69 interface. See docs/research/base-destructors.md.
 #ifndef GAME_CUIOBJECT_H
 #define GAME_CUIOBJECT_H
-#pragma interface
 class FEObject;
 class FEPackage;
 class CUIObject {

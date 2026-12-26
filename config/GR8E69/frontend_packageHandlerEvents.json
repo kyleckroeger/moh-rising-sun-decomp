@@ -31,6 +31,18 @@
       "name": ".rodata",
       "address": "0x802b0ca0",
       "size": 732
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.16QuickMemcardScan",
+      "address": "0x802eb128",
+      "size": 32,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._16QuickMemcardScan",
+      "address": "0x8028de00",
+      "size": 52,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -93,6 +105,12 @@
       "address": "0x80188e48",
       "size": 144,
       "binding": 1
+    },
+    {
+      "name": "_._16QuickMemcardScan",
+      "address": "0x8028de00",
+      "size": 52,
+      "binding": 1
     }
   ],
   "externals": {
@@ -100,7 +118,6 @@
     "g_GameSettings": "0x802f80c8",
     "SetNextMissionAndLevel__13CGameSettingsUiUii": "0x8016d8d4",
     "g_GameFlow": "0x802f9ce0",
-    "_vt.16QuickMemcardScan": "0x802eb128",
     "g_hMemoryCard": "0x802f9884",
     "g_Shell": "0x802f4420",
     "ScanVisibly__11CMemoryCardRQ211CMemoryCard8ScanTaski": "0x801a374c",
@@ -130,7 +147,8 @@
     "__as__12FEWideStringPCc": "0x80056ab8",
     "FindObjectByHash__9FEPackageUl": "0x80051274",
     "FindChild__C7FEGroupUl": "0x80047b38",
-    "__as__12FEWideStringPCs": "0x80056a60"
+    "__as__12FEWideStringPCs": "0x80056a60",
+    "__builtin_delete": "0x801a8990"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

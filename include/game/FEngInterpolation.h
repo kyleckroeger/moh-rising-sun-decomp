@@ -12,7 +12,11 @@ struct FEVector2 {
     FEVector2(float px, float py) { x = px; y = py; }
     // Copies go through the out-of-line assignment, as the list box update shows.
     FEVector2(const FEVector2 &v) { *this = v; }
-    FEVector2 &operator=(const FEVector2 &);
+    FEVector2 &operator=(const FEVector2 &other) {
+        x = other.x;
+        y = other.y;
+        return *this;
+    }
     FEVector2 &operator+=(FEVector2 v) { x += v.x; y += v.y; return *this; }
     FEVector2 &operator*=(float scale) { x *= scale; y *= scale; return *this; }
     float Dot(const FEVector2 &v) const { return x * v.x + y * v.y; }

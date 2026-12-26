@@ -370,104 +370,6 @@
 
 # Front end and screen
 
-begin_table _vt.13FECodeListBox
-    method _._13FECodeListBox
-    method Clone__13FECodeListBoxb
-end_table _vt.13FECodeListBox
-
-begin_table _vt.t10FEPoolNode2Z9FEKeyNodei256
-    method _._t10FEPoolNode2Z9FEKeyNodei256
-end_table _vt.t10FEPoolNode2Z9FEKeyNodei256
-
-begin_table _vt.9FEKeyNode
-    method _._9FEKeyNode
-end_table _vt.9FEKeyNode
-
-begin_table _vt.6FENode
-    method _._6FENode
-end_table _vt.6FENode
-
-begin_table _vt.9FEListBox
-    method _._9FEListBox
-    method Clone__8FEObjectb
-end_table _vt.9FEListBox
-
-begin_table _vt.6FEList
-    method _._6FEList
-end_table _vt.6FEList
-
-begin_table _vt.t10FEPoolNode2Z17FEMessageResponsei64
-    method _._t10FEPoolNode2Z17FEMessageResponsei64
-end_table _vt.t10FEPoolNode2Z17FEMessageResponsei64
-
-begin_table _vt.17FEMessageResponse
-    method _._17FEMessageResponse
-end_table _vt.17FEMessageResponse
-
-begin_table _vt.13FEMessageNode
-    method _._13FEMessageNode
-end_table _vt.13FEMessageNode
-
-begin_table _vt.8FEObject
-    method _._8FEObject
-    method Clone__8FEObjectb
-end_table _vt.8FEObject
-
-begin_table _vt.17ResourceConnector
-    method _._17ResourceConnector
-    method Callback__17ResourceConnectorP8FEObject
-end_table _vt.17ResourceConnector
-
-begin_table _vt.12FEFindByGUID
-    method _._12FEFindByGUID
-    method Callback__12FEFindByGUIDP8FEObject
-end_table _vt.12FEFindByGUID
-
-begin_table _vt.12FEFindByHash
-    method _._12FEFindByHash
-    method Callback__12FEFindByHashP8FEObject
-end_table _vt.12FEFindByHash
-
-begin_table _vt.9FEPackage
-    method _._9FEPackage
-end_table _vt.9FEPackage
-
-begin_table _vt.18PackageInitStateCB
-    method _._18PackageInitStateCB
-    method Callback__18PackageInitStateCBP8FEObject
-end_table _vt.18PackageInitStateCB
-
-begin_table _vt.13FESimpleImage
-    method _._13FESimpleImage
-    method Clone__13FESimpleImageb
-end_table _vt.13FESimpleImage
-
-begin_table _vt.7FEMovie
-    method _._7FEMovie
-    method Clone__7FEMovieb
-end_table _vt.7FEMovie
-
-begin_table _vt.8FEString
-    method _._8FEString
-    method Clone__8FEStringb
-end_table _vt.8FEString
-
-begin_table _vt.t10FEPoolNode2Z8FEScripti32
-    method _._t10FEPoolNode2Z8FEScripti32
-end_table _vt.t10FEPoolNode2Z8FEScripti32
-
-begin_table _vt.8FEScript
-    method _._8FEScript
-end_table _vt.8FEScript
-
-begin_table _vt.10FESlotNode
-    method _._10FESlotNode
-end_table _vt.10FESlotNode
-
-begin_table _vt.11FEFieldNode
-    method _._11FEFieldNode
-end_table _vt.11FEFieldNode
-
 # Scene nodes and particles
 
 begin_table _vt.15IParticleSystem
@@ -892,36 +794,6 @@ end_table _vt.14SoundEntryPool
 
 # User interface and memory card
 
-begin_table _vt.14CFengInterface
-    method GetPackageData__14CFengInterfacePCcPPUcRb
-    method LocalizePackage__14CFengInterfaceP9FEPackage
-    method LoadResources__14CFengInterfaceP9FEPackagelP17FEResourceRequest
-    method UnloadResources__14CFengInterfaceP9FEPackagelP17FEResourceRequest
-    method PackageWasLoaded__14CFengInterfaceP9FEPackage
-    method PackageWillUnload__14CFengInterfaceP9FEPackage
-    method UnloadUnreferencedLibrary__15FEGameInterfaceP9FEPackage
-    method NotificationMessage__14CFengInterfaceUlP8FEObjectUlUl
-    method NotifySoundMessage__14CFengInterfaceUlP8FEObjectUlUl
-    method BeginPackageRendering__14CFengInterfaceP9FEPackage
-    method EndPackageRendering__14CFengInterfaceP9FEPackage
-    method GenerateRenderContext__14CFengInterfaceUsP8FEObject
-    method GetContextTransform__14CFengInterfaceUsR9FEMatrix4
-    method RenderObjectList__15FEGameInterfaceP17FEObjectListEntryUl
-    method RenderObject__14CFengInterfaceP8FEObject
-    method DrawMousePointer__15FEGameInterfaceR7FEMouse
-    method GetViewTransformation__14CFengInterfaceP9FEMatrix4
-    method GetJoyPadMask__14CFengInterfaceUc
-    method GetMouseInfo__14CFengInterfaceR11FEMouseInfo
-    method DoesPointTouchObject__15FEGameInterfaceffP8FEObject
-    method SetCellData__15FEGameInterfaceP13FECodeListBoxUlUl
-    method OutputWarning__15FEGameInterfacePCc17FEng_WarningLevel
-    method DebugMessageQueued__14CFengInterfaceUlP8FEObjectP9FEPackageT2Ul
-    method DebugMessageProcessed__14CFengInterfaceUlP8FEObjectT2P9FEPackageUl
-    method DebugMessageBeginUpdate__15FEGameInterface
-    method DebugMessageEndUpdate__15FEGameInterface
-    method _._14CFengInterface
-end_table _vt.14CFengInterface
-
 begin_table _vt.10CPauseMenu
     method _._10CPauseMenu
     method Update__10CPauseMenuf
@@ -929,36 +801,6 @@ begin_table _vt.10CPauseMenu
     method ProcessUIEvent__10CPauseMenuUiUiP8FEObjectP9FEPackage
     method ProcessSoundEvent__10CPauseMenuUiUiP8FEObjectP9FEPackage
 end_table _vt.10CPauseMenu
-
-begin_table _vt.12ShellManager
-    method GetPackageData__12ShellManagerPCcPPUcRb
-    method LocalizePackage__12ShellManagerP9FEPackage
-    method LoadResources__12ShellManagerP9FEPackagelP17FEResourceRequest
-    method UnloadResources__12ShellManagerP9FEPackagelP17FEResourceRequest
-    method PackageWasLoaded__12ShellManagerP9FEPackage
-    method PackageWillUnload__12ShellManagerP9FEPackage
-    method UnloadUnreferencedLibrary__15FEGameInterfaceP9FEPackage
-    method NotificationMessage__12ShellManagerUlP8FEObjectUlUl
-    method NotifySoundMessage__12ShellManagerUlP8FEObjectUlUl
-    method BeginPackageRendering__12ShellManagerP9FEPackage
-    method EndPackageRendering__12ShellManagerP9FEPackage
-    method GenerateRenderContext__12ShellManagerUsP8FEObject
-    method GetContextTransform__12ShellManagerUsR9FEMatrix4
-    method RenderObjectList__12ShellManagerP17FEObjectListEntryUl
-    method RenderObject__12ShellManagerP8FEObject
-    method DrawMousePointer__15FEGameInterfaceR7FEMouse
-    method GetViewTransformation__12ShellManagerP9FEMatrix4
-    method GetJoyPadMask__12ShellManagerUc
-    method GetMouseInfo__12ShellManagerR11FEMouseInfo
-    method DoesPointTouchObject__15FEGameInterfaceffP8FEObject
-    method SetCellData__15FEGameInterfaceP13FECodeListBoxUlUl
-    method OutputWarning__15FEGameInterfacePCc17FEng_WarningLevel
-    method DebugMessageQueued__12ShellManagerUlP8FEObjectP9FEPackageT2Ul
-    method DebugMessageProcessed__12ShellManagerUlP8FEObjectT2P9FEPackageUl
-    method DebugMessageBeginUpdate__15FEGameInterface
-    method DebugMessageEndUpdate__15FEGameInterface
-    method _._12ShellManager
-end_table _vt.12ShellManager
 
 begin_table _vt.18HandlerSplitScreen
     method _._18HandlerSplitScreen
@@ -981,19 +823,6 @@ begin_table _vt.16HandlerMPProfile
     method HandleEvent__16HandlerMPProfileUiP8FEObjectUl
     method HandleSoundEvent__14PackageHandlerUiP8FEObject
 end_table _vt.16HandlerMPProfile
-
-begin_table _vt.20HandlerProfileSelect.Q211CMemoryCard8ScanTask, -80
-    method _._20HandlerProfileSelect, -80
-    method Execute__20HandlerProfileSelectPCcUi, -80
-end_table _vt.20HandlerProfileSelect.Q211CMemoryCard8ScanTask
-
-begin_table _vt.20HandlerProfileSelect
-    method _._20HandlerProfileSelect
-    method Init__14PackageHandlerPCc
-    method HandleTick__20HandlerProfileSelect
-    method HandleEvent__20HandlerProfileSelectUiP8FEObjectUl
-    method HandleSoundEvent__14PackageHandlerUiP8FEObject
-end_table _vt.20HandlerProfileSelect
 
 begin_table _vt.18HandlerCoopProfile.Q211CMemoryCard8ScanTask, -80
     method _._18HandlerCoopProfile, -80

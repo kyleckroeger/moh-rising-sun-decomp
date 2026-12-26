@@ -1,7 +1,6 @@
 // FEng's list box object; see docs/Frontend.md. Class tags come from symbols, member names describe the code.
 #ifndef GAME_FE_LIST_BOX_H
 #define GAME_FE_LIST_BOX_H
-#pragma interface
 #include "FEngStrings.h"
 #include "FEObject.h"
 

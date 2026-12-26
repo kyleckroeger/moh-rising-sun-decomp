@@ -33,6 +33,12 @@
       "name": ".rodata",
       "address": "0x80297530",
       "size": 68
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.6FENode",
+      "address": "0x802e11e0",
+      "size": 24,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -110,9 +116,7 @@
     }
   ],
   "externals": {
-    "_vt.6FENode": "0x802e11e0",
     "__builtin_vec_delete": "0x801a89b0",
-    "_vt.9FEMinNode": "0x802e11c8",
     "__builtin_delete": "0x801a8990",
     "strlen": "0x80266b70",
     "DWI_alloc": "0x801a8670",
@@ -122,5 +126,9 @@
   "undefined_in_discarded_code": [],
   "original_file": "FEList.cpp",
   "original_file_index": 292,
-  "evidence": "docs/research/feng-packages.md"
+  "evidence": "docs/research/feng-packages.md",
+  "weak_copies": [
+    "_vt.9FEMinNode",
+    "_._9FEMinNode"
+  ]
 }

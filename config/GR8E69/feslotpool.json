@@ -32,6 +32,30 @@
       "name": ".rodata",
       "address": "0x802983c0",
       "size": 140
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.10FESlotPool",
+      "address": "0x802e1450",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.10FESlotNode",
+      "address": "0x802e1468",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._10FESlotNode",
+      "address": "0x80278c00",
+      "size": 100,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._10FESlotPool",
+      "address": "0x80278c64",
+      "size": 92,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -70,19 +94,38 @@
       "address": "0x80055d78",
       "size": 160,
       "binding": 1
+    },
+    {
+      "name": "_._10FESlotNode",
+      "address": "0x80278c00",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "_._10FESlotPool",
+      "address": "0x80278c64",
+      "size": 92,
+      "binding": 1
     }
   ],
   "externals": {
     "DWI_alloc": "0x801a8670",
-    "_vt.10FESlotNode": "0x802e1468",
     "memset": "0x80266778",
     "AddNode__9FEMinListP9FEMinNodeT1": "0x80049790",
     "RemNode__9FEMinListP9FEMinNode": "0x800497fc",
-    "_vt.10FESlotPool": "0x802e1450",
-    "_vt.9FEMinList": "0x802e1180"
+    "__builtin_delete": "0x801a8990",
+    "__builtin_vec_delete": "0x801a89b0",
+    "RemHead__9FEMinList": "0x80049878"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "FESlotPool.cpp",
-  "original_file_index": 339
+  "original_file_index": 339,
+  "weak_copies": [
+    "_vt.9FEMinList",
+    "_._9FEMinList",
+    "_vt.9FEMinNode",
+    "_._9FEMinNode",
+    "Purge__9FEMinList"
+  ]
 }

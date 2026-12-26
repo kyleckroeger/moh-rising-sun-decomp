@@ -59,11 +59,11 @@ class BaseDestructors(unittest.TestCase):
         # Derived stream and loader destructors install the base table too.
         cases = [
             ("Moh3", "Q211CMemoryCard8ScanTask", 0, None),
-            ("FEObjectCallbackDtor", "16FEObjectCallback", 0, None),
+            ("frontend_FEngine", "16FEObjectCallback", 0, None),
             ("SerializeAnyDtor", "Q29Serialize3Any", 0, None),
             ("ai_serialize", "Q29Serialize2In", 0, "Q29Serialize3Any"),
             ("IGameObjectDtor", "11IGameObject", 4, None),
-            ("CUIObjectDtor", "9CUIObject", 0, None),
+            ("pausemenu_cpausemenu", "9CUIObject", 0, None),
             ("CameraShakeDtor", "Q213CPlayerObject12CCameraShake", 32, None),
             ("Moh3", "9MohLoader", 96, None),
             ("Moh3", "11MohLoaderGc", 96, "9MohLoader"),
@@ -84,7 +84,7 @@ class BaseDestructors(unittest.TestCase):
                         self.assertEqual(r.rd(OBJ + offset + 4), 0xa5a5a5a5)
 
     def test_profile_select_secondary_table(self):
-        for r in self.machines("handler_profile_select_dtor"):
+        for r in self.machines("frontend_handlerProfileSelect"):
             r.at("_._14PackageHandler", lambda: r.tracecall(
                 "package", r.rr(3), r.rr(4), r.rd(OBJ + 76), r.rd(OBJ + 80)))
             for mode in (0, 3):

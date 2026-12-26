@@ -1,7 +1,6 @@
 #ifndef GAME_FESLOTNODE_H
 #define GAME_FESLOTNODE_H
 // AI-assisted reconstruction from GR8E69. See docs/Frontend.md.
-#pragma interface
 #include "FEMinNode.h"
 
 class FESlotNode : public FEMinNode {
@@ -11,7 +10,7 @@ class FESlotNode : public FEMinNode {
     unsigned char mask[4];    // +0x10; bit n is set when block n is in use.
     unsigned char *blocks;    // +0x14
     FESlotNode(unsigned short size);
-    virtual ~FESlotNode();
+    virtual ~FESlotNode() { if (blocks) delete[] blocks; }
     unsigned char *AllocBlock();
     void FreeBlock(unsigned char *);
     bool Contains(unsigned char *p) const { return p >= blocks && p < blocks + blockSize * 32; }

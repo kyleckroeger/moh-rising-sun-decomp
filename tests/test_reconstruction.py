@@ -164,7 +164,8 @@ class SourceVerification(unittest.TestCase):
 
     def test_native_destructor_needs_its_own_weak_code_and_class_table(self):
         units = [u for u in self.units if u.get('linkonce_destructor')]
-        self.assertIn('feng_group_dtor', {u['id'] for u in units})
+        # The files they belong to keep absorbing these units, so none is named here.
+        self.assertTrue(units)
         for unit in units:
             obj = (self.build / 'units' / unit['id'] / 'compiled.o').read_bytes()
             validate_object(Elf32(obj), unit)

@@ -32,6 +32,12 @@
       "name": ".rodata",
       "address": "0x802adc78",
       "size": 1192
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.12ShellManager",
+      "address": "0x802eb008",
+      "size": 232,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -271,7 +277,6 @@
     }
   ],
   "externals": {
-    "_vt.12ShellManager": "0x802eb008",
     "__builtin_new": "0x801a8910",
     "__19CShellMovieSettings": "0x80182964",
     "BuildIdentity__Q24EAGL9Transform": "0x801e2188",
@@ -380,10 +385,21 @@
     "FindNode__C6FEListPCc": "0x80049980",
     "SetNumJoyPads__7FEngineUc": "0x8004cc64",
     "ResetJoyPad__7FEngine": "0x8004cd48",
-    "LocalizeObjects__12ShellManagerP8FEObject": "0x80181608"
+    "LocalizeObjects__12ShellManagerP8FEObject": "0x80181608",
+    "DebugMessageQueued__12ShellManagerUlP8FEObjectP9FEPackageT2Ul": "0x8018187c",
+    "DebugMessageProcessed__12ShellManagerUlP8FEObjectT2P9FEPackageUl": "0x801818b0"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "shellManager.cpp",
-  "original_file_index": 1580
+  "original_file_index": 1580,
+  "weak_copies": [
+    "UnloadUnreferencedLibrary__15FEGameInterfaceP9FEPackage",
+    "DrawMousePointer__15FEGameInterfaceR7FEMouse",
+    "DoesPointTouchObject__15FEGameInterfaceffP8FEObject",
+    "SetCellData__15FEGameInterfaceP13FECodeListBoxUlUl",
+    "OutputWarning__15FEGameInterfacePCc17FEng_WarningLevel",
+    "DebugMessageBeginUpdate__15FEGameInterface",
+    "DebugMessageEndUpdate__15FEGameInterface"
+  ]
 }

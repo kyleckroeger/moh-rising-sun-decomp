@@ -7,7 +7,6 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates",
     "-fno-static-dtors",
     "-DGAME_WHOLE_FILE"
   ],
@@ -38,6 +37,42 @@
       "address": "0x802ee5e8",
       "size": 16,
       "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.t._._t10FEPoolNode2Z9FEKeyNodei256",
+      "address": "0x80278168",
+      "size": 200,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t10FEPoolNode2Z9FEKeyNodei256",
+      "address": "0x802e1198",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.9FEKeyNode",
+      "address": "0x802e11b0",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.9FEMinNode",
+      "address": "0x802e11c8",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._9FEMinNode",
+      "address": "0x80278230",
+      "size": 52,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._9FEKeyNode",
+      "address": "0x80278134",
+      "size": 52,
+      "target_name": ".text"
     },
     {
       "name": ".ctors",
@@ -111,25 +146,46 @@
       "address": "0x800495c4",
       "size": 44,
       "binding": 0
+    },
+    {
+      "name": "_._t10FEPoolNode2Z9FEKeyNodei256",
+      "address": "0x80278168",
+      "size": 200,
+      "binding": 1
+    },
+    {
+      "name": "_._9FEMinNode",
+      "address": "0x80278230",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "_._9FEKeyNode",
+      "address": "0x80278134",
+      "size": 52,
+      "binding": 1
     }
   ],
   "externals": {
     "RemHead__9FERefList": "0x80055170",
     "ReferenceList__9FERefListP9FERefList": "0x80055018",
-    "_vt.9FEKeyNode": "0x802e11b0",
     "AddNode__9FERefListP9FEMinNodeT1": "0x800550a0",
     "DWI_alloc": "0x801a8670",
-    "_vt.t10FEPoolNode2Z9FEKeyNodei256": "0x802e1198",
-    "_vt.9FEMinList": "0x802e1180",
     "AddNode__9FEMinListP9FEMinNodeT1": "0x80049790",
     "RemHead__9FEMinList": "0x80049878",
     "RemNode__9FEMinListP9FEMinNode": "0x800497fc",
-    "GetHead__C9FERefList": "0x802780fc",
     "__as__7FEColorRC7FEColor": "0x8005678c",
-    "__mi__C7FEColorRC7FEColor": "0x800567b4"
+    "__mi__C7FEColorRC7FEColor": "0x800567b4",
+    "__builtin_delete": "0x801a8990"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "FEKeyTrack.cpp",
-  "original_file_index": 287
+  "original_file_index": 287,
+  "weak_copies": [
+    "_vt.9FEMinList",
+    "GetHead__C9FERefList",
+    "_._9FEMinList",
+    "Purge__9FEMinList"
+  ]
 }

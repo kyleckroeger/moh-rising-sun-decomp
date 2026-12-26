@@ -1,7 +1,6 @@
 // FEng message responses; class tags from symbols. See docs/Frontend.md.
 #ifndef GAME_FE_MESSAGE_RESPONSE_H
 #define GAME_FE_MESSAGE_RESPONSE_H
-#pragma interface
 #include "FEObjectPool.h"
 // A response id, and a parameter that is a string for the ids HasStringParam tests.
 class FEResponse {

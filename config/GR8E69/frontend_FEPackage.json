@@ -37,6 +37,72 @@
       "name": ".data",
       "address": "0x802c1808",
       "size": 4
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.9FEPackage",
+      "address": "0x802e1310",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.17ResourceConnector",
+      "address": "0x802e12b0",
+      "size": 32,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.18PackageInitStateCB",
+      "address": "0x802e1328",
+      "size": 32,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.12FEFindByGUID",
+      "address": "0x802e12d0",
+      "size": 32,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.12FEFindByHash",
+      "address": "0x802e12f0",
+      "size": 32,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._12FEFindByHash",
+      "address": "0x802785f0",
+      "size": 52,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._12FEFindByGUID",
+      "address": "0x80278648",
+      "size": 52,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._18PackageInitStateCB",
+      "address": "0x802785bc",
+      "size": 52,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._17ResourceConnector",
+      "address": "0x802786a0",
+      "size": 52,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Callback__12FEFindByHashP8FEObject",
+      "address": "0x80278624",
+      "size": 36,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Callback__12FEFindByGUIDP8FEObject",
+      "address": "0x8027867c",
+      "size": 36,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -159,27 +225,56 @@
       "address": "0x80051d94",
       "size": 316,
       "binding": 1
+    },
+    {
+      "name": "_._12FEFindByHash",
+      "address": "0x802785f0",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "_._12FEFindByGUID",
+      "address": "0x80278648",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "_._18PackageInitStateCB",
+      "address": "0x802785bc",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "_._17ResourceConnector",
+      "address": "0x802786a0",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Callback__12FEFindByHashP8FEObject",
+      "address": "0x80278624",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "Callback__12FEFindByGUIDP8FEObject",
+      "address": "0x8027867c",
+      "size": 36,
+      "binding": 1
     }
   ],
   "externals": {
     "FindScript__C8FEObjectUl": "0x80050428",
     "SetCurrentScript__8FEObjectP8FEScript": "0x800507b4",
     "__6FENode": "0x8004966c",
-    "_vt.9FEPackage": "0x802e1310",
-    "_vt.9FEMinList": "0x802e1180",
-    "_vt.6FEList": "0x802e1218",
     "__builtin_vec_delete": "0x801a89b0",
     "RemHead__9FEMinList": "0x80049878",
-    "Purge__9FEMinList": "0x802780a4",
     "_._6FENode": "0x8004969c",
     "strlen": "0x80266b70",
     "DWI_alloc": "0x801a8670",
     "strcpy": "0x80266a7c",
     "ConnectObjectResources__9FEPackage": "0x80051ed0",
     "FEHashUpper__FPCc": "0x800499a4",
-    "_vt.12FEFindByHash": "0x802e12f0",
-    "_vt.16FEObjectCallback": "0x802e1120",
-    "_vt.12FEFindByGUID": "0x802e12d0",
     "SendMessageToGame__7FEngineUlP8FEObjectP9FEPackageUl": "0x8004ee78",
     "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8",
     "SetupMoveToTracks__8FEObject": "0x8005045c",
@@ -188,10 +283,21 @@
     "FEKeyInterpFast__FP10FEKeyTracklPv": "0x80047e50",
     "FEKeyInterp__FP10FEKeyTracklPv": "0x80047df8",
     "GetPCellData__9FEListBoxUlUl": "0x8004a8c8",
-    "IncrementCellByColumn__9FEListBox": "0x80049fb4"
+    "IncrementCellByColumn__9FEListBox": "0x80049fb4",
+    "__pure_virtual": "0x8026c80c",
+    "__builtin_delete": "0x801a8990"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "FEPackage.cpp",
-  "original_file_index": 326
+  "original_file_index": 326,
+  "weak_copies": [
+    "_vt.16FEObjectCallback",
+    "_vt.6FEList",
+    "_vt.9FEMinList",
+    "_._9FEMinList",
+    "Purge__9FEMinList",
+    "_._6FEList",
+    "_._16FEObjectCallback"
+  ]
 }

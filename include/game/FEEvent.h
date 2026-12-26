@@ -1,7 +1,6 @@
 // Event names and 12-byte layout from IssueScriptMessages; see docs/research/feng-packages.md.
 #ifndef GAME_FE_EVENT_H
 #define GAME_FE_EVENT_H
-#pragma interface
 struct FEEvent {
     unsigned long message;
     unsigned long target;

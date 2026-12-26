@@ -1,7 +1,6 @@
 #ifndef GAME_FEMINNODE_H
 #define GAME_FEMINNODE_H
 // AI-assisted reconstruction from GR8E69. See docs/Frontend.md.
-#pragma interface
 #include "FEngStandard.h"
 
 class FEMinNode {

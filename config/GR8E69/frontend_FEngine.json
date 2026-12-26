@@ -7,7 +7,6 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates",
     "-fno-static-dtors",
     "-DGAME_WHOLE_FILE"
   ],
@@ -37,6 +36,54 @@
       "name": ".data",
       "address": "0x802c1738",
       "size": 196
+    },
+    {
+      "name": ".gnu.linkonce.t.SortObjects__t14FEObjectSorter1i1024",
+      "address": "0x802783b0",
+      "size": 324,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.16FEPackageCommand",
+      "address": "0x802e1278",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.13FEMessageNode",
+      "address": "0x802e1260",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.16FEObjectCallback",
+      "address": "0x802e1120",
+      "size": 32,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._16FEObjectCallback",
+      "address": "0x80277ee4",
+      "size": 52,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.__as__9FEVector3RC9FEVector3",
+      "address": "0x802782c8",
+      "size": 32,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._13FEMessageNode",
+      "address": "0x80278514",
+      "size": 52,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._16FEPackageCommand",
+      "address": "0x802784f4",
+      "size": 32,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -309,15 +356,42 @@
       "address": "0x8004ff4c",
       "size": 40,
       "binding": 1
+    },
+    {
+      "name": "SortObjects__t14FEObjectSorter1i1024",
+      "address": "0x802783b0",
+      "size": 324,
+      "binding": 1
+    },
+    {
+      "name": "_._16FEObjectCallback",
+      "address": "0x80277ee4",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "__as__9FEVector3RC9FEVector3",
+      "address": "0x802782c8",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "_._13FEMessageNode",
+      "address": "0x80278514",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "_._16FEPackageCommand",
+      "address": "0x802784f4",
+      "size": 32,
+      "binding": 1
     }
   ],
   "externals": {
     "__7FEMouse": "0x8004c6e4",
-    "_vt.9FEMinList": "0x802e1180",
-    "_vt.6FEList": "0x802e1218",
     "memset": "0x80266778",
     "Startup__9FETypeLib": "0x800561f8",
-    "Purge__9FEMinList": "0x802780a4",
     "__builtin_delete": "0x801a8990",
     "Shutdown__9FEPackageP15FEGameInterface": "0x8005108c",
     "RemovePackage__13FEPackageListP9FEPackage": "0x8005215c",
@@ -331,7 +405,6 @@
     "RemNode__9FEMinListP9FEMinNode": "0x800497fc",
     "strlen": "0x80266b70",
     "_vt.18PackageInitStateCB": "0x802e1328",
-    "_vt.16FEObjectCallback": "0x802e1120",
     "ForAllObjects__9FEPackageR16FEObjectCallback": "0x800511a0",
     "AddPackage__13FEPackageListP9FEPackage": "0x80052044",
     "AddNode__9FEMinListP9FEMinNodeT1": "0x80049790",
@@ -359,14 +432,10 @@
     "WasHeld__7FEMouseUs": "0x8004c818",
     "HeldFor__7FEMouseUs": "0x8004c848",
     "Identify__9FEMatrix4": "0x8004bb2c",
-    "SortObjects__t14FEObjectSorter1i1024": "0x802783b0",
     "GetMatrix__12FEQuaternionP9FEMatrix4": "0x8004ba68",
     "FEMultMatrix__FP9FEVector3PC9FEMatrix4PC9FEVector3": "0x8004be00",
     "FEMultMatrix__FP9FEMatrix4PC9FEMatrix4T1": "0x8004bb80",
-    "__as__9FEVector3RC9FEVector3": "0x802782c8",
-    "_vt.13FEMessageNode": "0x802e1260",
     "__6FENode": "0x8004966c",
-    "_vt.16FEPackageCommand": "0x802e1278",
     "SetName__6FENodePCc": "0x80049700",
     "GetMessageTargets__9FEPackageUl": "0x8004c69c",
     "ScrollSelection__9FEListBoxll": "0x80049ff4",
@@ -378,10 +447,21 @@
     "g_inputMgr": "0x803077c4",
     "ReplaceParentLinks__13FEPackageListPC9FEPackageT1": "0x800521ac",
     "GetPortNum__C14CDeviceManagerUc": "0x800d6840",
-    "strcpy": "0x80266a7c"
+    "strcpy": "0x80266a7c",
+    "__pure_virtual": "0x8026c80c",
+    "_._6FENode": "0x8004969c"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "FEngine.cpp",
-  "original_file_index": 313
+  "original_file_index": 313,
+  "weak_copies": [
+    "_vt.6FEList",
+    "_vt.9FEMinList",
+    "_._9FEMinList",
+    "Purge__9FEMinList",
+    "_._6FEList",
+    "_vt.9FEMinNode",
+    "_._9FEMinNode"
+  ]
 }
