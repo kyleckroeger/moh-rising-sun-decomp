@@ -173,8 +173,8 @@ class Playback(unittest.TestCase):
             result = r.call(CHOOSE, DECODER, CODEC, VIDEO)
             return result, r.rd(DECODER), r.rd(DECODER + 20)
 
-        self.assertEqual(self.check('rcmpbase_system', system), (0, 0, 3, addr('_vt.Q24RCMP11RCMP_SYSTEM')))
-        self.assertEqual(self.check('rcmpbase_choose', choose), (2, VIDEO, CODEC))
+        self.assertEqual(self.check('ea_rcmpbase', system), (0, 0, 3, addr('_vt.Q24RCMP11RCMP_SYSTEM')))
+        self.assertEqual(self.check('ea_rcmpbase', choose), (2, VIDEO, CODEC))
 
     def test_subtitle_numbers(self):
         self.assertEqual(self.check(None, number, '17\tX'), (1, VIDEO, 2, 17, b'17\0X'))

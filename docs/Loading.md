@@ -259,8 +259,8 @@ or defer queuing until the asynchronous reads finish. The
 [first-frame path](../src/ea/avplayer_first_frame.cpp) finishes those reads,
 sets up the decoder, fetches frame zero and initializes the audio clock.
 [Frame retrieval](../src/ea/avplayer_get_frame.cpp) stores the float time and
-requests the truncated unsigned frame index. The [system constructor](../src/ea/rcmpbase_system.cpp)
-leaves the third word untouched. [Codec selection](../src/ea/rcmpbase_choose.cpp)
+requests the truncated unsigned frame index. The [system constructor](../src/ea/rcmpbase.cpp)
+leaves the third word untouched. [Codec selection](../src/ea/rcmpbase.cpp)
 sets both pointers before calling the codec initialization slot.
 
 [Chunk retrieval](../src/ea/avplayer_get_chunk.cpp) is a comparison sharing
