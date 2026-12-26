@@ -5,12 +5,7 @@
 #include "AIBehavior.h"
 #include "AIDoodad.h"
 #include "Weapon.h"
-
-class CWeaponFactory {
-  public:
-    void DestroyWeapon(CWeapon *);
-};
-extern CWeaponFactory g_WeaponFactory;
+#include "WeaponFactory.h"
 
 void CTankObject::InitAI() {
     CAITankDoodad *doodad = (CAITankDoodad *)aiDoodad;

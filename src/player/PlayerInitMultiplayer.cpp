@@ -10,6 +10,7 @@
 #include "Toilet.h"
 #include "AITargeting.h"
 #include "BSGameObject.h"
+#include "WeaponFactory.h"
 typedef _STL::map<int, CPlayerWeaponObject *> PlayerWeaponMap;
 #define WEAPONS ((PlayerWeaponMap *)weaponMap)
 enum EObjectClass { ObjectClassUnknown = 0 };
@@ -17,12 +18,7 @@ class CAnimObjectFactory {
   public:
     CAnimObject *AllocateObject(unsigned int, EObjectClass);
 };
-class CWeaponFactory {
-  public:
-    CWeapon *CreateWeapon(int, ISceneNode *, int);
-};
 extern CAnimObjectFactory g_AnimObjFactory;
-extern CWeaponFactory g_WeaponFactory;
 extern int g_levelWeaponSetID;
 void DebugMsg(const char *, ...);
 struct BSObjectOwnerView { unsigned char unknown_0[32]; BSGO_Basic *object; };

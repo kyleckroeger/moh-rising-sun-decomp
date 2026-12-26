@@ -201,7 +201,6 @@ pool 802a8be8, BadAlloc, Memory
 pool 8029d480, BadAlloc, Memory, Buffer, MorphOps, Sphere, Frustum
 pool 8029f680, BadAlloc, Memory, Buffer, MorphOps, Sphere, Frustum
 pool 802a28e8, BadAlloc, Memory, Sphere, Buffer, MorphOps, Frustum, RightHand
-pool 802a8ea8, BadAlloc, Memory, Sphere, Buffer, MorphOps, Frustum, RightHand
 pool 802a8980, BadAlloc, BadAlloc
 pool 8029b494, BadAlloc, BadAlloc, Buffer
 pool 802a2be0, BadAlloc, BadAlloc, Memory, Buffer, MorphOps, Volume
@@ -379,7 +378,7 @@ pool 80298568, FEImage
 pool 80298510, FEGroup, FEListBox
 
 pool 802a6e28, BasicString
-pool 802a9084, BasicString, BadAlloc, Memory, Sphere, Buffer, MorphOps, Frustum, RightHand
+pool 802a9084, BasicString
 pool 802b7f44, BasicString, BadAlloc, CrcHeader
 pool 8029b95c, BasicString, BadAlloc, CharacterTypes
 pool 802ae6a8, BasicString, FrontEnd, BadAlloc, FESimpleImage

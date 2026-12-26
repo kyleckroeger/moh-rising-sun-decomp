@@ -2,21 +2,13 @@
 #include "AIBot.h"
 #include "Bullet.h"
 #include "AISplinePath.h"
+#include "BulletFactory.h"
 
 extern "C" float sqrtf(float);
 extern float GRENADE_BLAST_RADIUS;
 extern float DIRECT_GRENADE_DIST;
 extern CLine2 g_BorderLine;
 bool ClipLineToBorderEdge(CAreaPathNode *, CVector3 &, CVector3 &, CAreaPathNode **);
-
-// The thrown helper starts at +0x90. Its list head is at +0x30.
-class CBulletFactory {
-  public:
-    unsigned char unknown00[0xc0];
-    CThrownBullet *firstThrown;
-};
-
-extern CBulletFactory *g_pBulletFactory;
 
 static inline void Subtract(CVector3 &out, const CVector3 &a, const CVector3 &b) {
     out.x = a.x - b.x;
@@ -37,7 +29,7 @@ void CBotObject::GrenadeCheck() {
     grenadeDistanceSquared = -1.0f;
     ((ISceneNode *)this)->GetPosition(origin);
     // This scan follows the +0x1c link, distinct from the factory helper's +0xc0.
-    for (CThrownBullet *bullet = g_pBulletFactory->firstThrown; bullet; bullet = (CThrownBullet *)bullet->nextNode) {
+    for (CThrownBullet *bullet = g_pBulletFactory->thrown.first; bullet; bullet = (CThrownBullet *)bullet->nextNode) {
         if (bullet->type != 1) {
             if (bullet->type != 2)
                 continue;

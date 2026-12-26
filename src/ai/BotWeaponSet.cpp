@@ -3,12 +3,8 @@
 #include "AIBot.h"
 #include "Toilet.h"
 #include "Weapon.h"
+#include "WeaponFactory.h"
 
-class CWeaponFactory {
-  public:
-    CWeapon *CreateWeaponByCRC(int, ISceneNode *, int);
-};
-extern CWeaponFactory g_WeaponFactory;
 extern int g_levelWeaponSetID;
 extern int g_bBotsStartWithOneWeapon;
 extern int g_bBotStartWeapon;

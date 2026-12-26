@@ -1,11 +1,7 @@
 // AI-assisted reconstruction from GR8E69; see docs/Weapons.md.
 #include "CameraShake.h"
 #include "SceneObjects.h"
-class CWeaponFactory {
-  public:
-    CWeapon *CreateWeapon(int, ISceneNode *, int);
-};
-extern CWeaponFactory g_WeaponFactory;
+#include "WeaponFactory.h"
 void CPlayerWeaponObject::Init(int type, int index, CPlayerObject *owner) {
     player = owner;
     transform.GetSlot(0);

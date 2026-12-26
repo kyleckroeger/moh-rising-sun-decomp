@@ -83,6 +83,7 @@ class CWeapon : public CStaticObject {
     } trigger; // +0x374
     void *operator new(unsigned int, void *storage) { return storage; }
     CWeapon();
+    enum { EntryOffset = 0x38 }; // The IGameObject base, which the pool hands out.
     void Init(int, WeaponProperties_struct *, ISceneNode *, short);
     void RegisterWithAI();
     int SupportsCoverpointBehavior();

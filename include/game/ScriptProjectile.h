@@ -4,19 +4,8 @@
 // AI-assisted reconstruction from GR8E69. See docs/Script.md.
 // Only the factory methods called by these handlers are declared.
 #include "Weapon.h"
-
-class CWeaponFactory {
-  public:
-    WeaponProperties_struct *GetWeaponPropertiesByCRC(int, int *);
-};
-
-class CBulletFactory {
-  public:
-    CBullet *CreateBullet(int, bool, const CVector3 &, const CVector3 &, float, EClsnId, float, ISceneNode *);
-};
-
-extern CBulletFactory *g_pBulletFactory;
-extern CWeaponFactory *g_pWeaponFactory;
+#include "WeaponFactory.h"
+#include "BulletFactory.h"
 
 void AdjustAim(CVector3 &, float);
 typedef CAttachableObject::AttachMesh AttachMesh;

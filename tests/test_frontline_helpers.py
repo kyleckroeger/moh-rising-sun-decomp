@@ -176,7 +176,7 @@ class FrontlineHelpers(unittest.TestCase):
             )
 
         self.check(
-            "weapon_factory_init", [(NPC, PLAYER), (0, PLAYER), (NPC, 0)], execute
+            "weaponfactory", [(NPC, PLAYER), (0, PLAYER), (NPC, 0)], execute
         )
 
     def test_camera_dtor(self):

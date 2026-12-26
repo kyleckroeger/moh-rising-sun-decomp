@@ -57,7 +57,7 @@ and verified linked bytes follow the separate [progress rules](../Progress.md).
   port to −1. The two four-entry state arrays and the last good port are
   file-local to `devicemgr.cpp`. The field types follow the loads and stores.
   Their full meanings are unknown.
-- [Weapon factory initialization](../../src/weapons/WeaponFactoryInit.cpp)
+- [Weapon factory initialization](../../src/weapons/weaponfactory.cpp)
   loads parameters, GUI sprites and objects in that order. The pool call uses
   size 976, capacity 150 and threshold 0. The original
   [factory implementation](../../src/scene/GameObjectFactory.cpp) returns

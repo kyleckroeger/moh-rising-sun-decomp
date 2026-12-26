@@ -2,12 +2,7 @@
 // reference. Part of the original Tank_object.cpp; member names are descriptive.
 #include "SceneObjects.h"
 #include "Weapon.h"
-
-class CWeaponFactory {
-  public:
-    CWeapon *CreateWeaponByCRC(int, ISceneNode *, int);
-};
-extern CWeaponFactory g_WeaponFactory;
+#include "WeaponFactory.h"
 
 int CTankObject::AddWeapon(int slot, int crc) {
     if (crc == (int)0xfb9630c9) {

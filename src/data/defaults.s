@@ -175,8 +175,6 @@ storage _10CProjector.g_MOH3ProjectionTexture
 storage g_bReady_802c4d3c
 storage g_bMathFunRandomSeeded
 storage _16CDestructorQueue.sm_pSingleton
-storage g_pStaticObjectMuzzleFlashNPC
-storage g_pStaticObjectMuzzleFlashPlayer
 storage g_bIsRubberGrenadeCheatEnabled
 storage g_pDirectHitNode
 storage MusicPaused

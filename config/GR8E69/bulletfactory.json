@@ -1,0 +1,154 @@
+{
+  "id": "bulletfactory",
+  "source": "src/bullets/bulletfactory.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8014ffec",
+      "size": 2360
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a9094",
+      "size": 412
+    },
+    {
+      "name": ".data",
+      "address": "0x802c4d70",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__14CBulletFactory",
+      "address": "0x8014ffec",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "Init__14CBulletFactory",
+      "address": "0x80150040",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "Reset__14CBulletFactory",
+      "address": "0x801500a0",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "Shutdown__14CBulletFactory",
+      "address": "0x801500e0",
+      "size": 116,
+      "binding": 1
+    },
+    {
+      "name": "CreateBullet__14CBulletFactoryibRC8CVector3T3f7EClsnIdfP10ISceneNode",
+      "address": "0x80150154",
+      "size": 116,
+      "binding": 1
+    },
+    {
+      "name": "DestroyBullet__14CBulletFactoryP7CBullet",
+      "address": "0x801501c8",
+      "size": 124,
+      "binding": 1
+    },
+    {
+      "name": "GetBulletByCRC__14CBulletFactoryUi",
+      "address": "0x80150244",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "GetBulletSprite__14CBulletFactorybi",
+      "address": "0x801502a4",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "_ConvertShapeNamePostfixForPlatform__FPc",
+      "address": "0x801502d4",
+      "size": 68,
+      "binding": 0
+    },
+    {
+      "name": "LoadBulletParameters__14CBulletFactory",
+      "address": "0x80150318",
+      "size": 664,
+      "binding": 1
+    },
+    {
+      "name": "LoadBulletGUISprites__14CBulletFactory",
+      "address": "0x801505b0",
+      "size": 484,
+      "binding": 1
+    },
+    {
+      "name": "DeleteBulletGUISprites__14CBulletFactory",
+      "address": "0x80150794",
+      "size": 352,
+      "binding": 1
+    },
+    {
+      "name": "GetBulletWeight__14CBulletFactorybi",
+      "address": "0x801508f4",
+      "size": 48,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__t20CBulletFactoryHelper3Z17CProjectileBulletZ33ProjectileBulletProperties_structZ22EProjectileBulletTypes": "0x8028b218",
+    "__t20CBulletFactoryHelper3Z13CThrownBulletZ29ThrownBulletProperties_structZ18EThrownBulletTypes": "0x8028b25c",
+    "Init__t20CBulletFactoryHelper3Z17CProjectileBulletZ33ProjectileBulletProperties_structZ22EProjectileBulletTypesP33ProjectileBulletProperties_struct": "0x8028b2a0",
+    "Init__t20CBulletFactoryHelper3Z13CThrownBulletZ29ThrownBulletProperties_structZ18EThrownBulletTypesP29ThrownBulletProperties_struct": "0x8028b2f4",
+    "Reset__t20CBulletFactoryHelper3Z17CProjectileBulletZ33ProjectileBulletProperties_structZ22EProjectileBulletTypes": "0x8028b348",
+    "Reset__t20CBulletFactoryHelper3Z13CThrownBulletZ29ThrownBulletProperties_structZ18EThrownBulletTypes": "0x8028b374",
+    "Shutdown__t20CBulletFactoryHelper3Z17CProjectileBulletZ33ProjectileBulletProperties_structZ22EProjectileBulletTypes": "0x8028b3a0",
+    "Shutdown__t20CBulletFactoryHelper3Z13CThrownBulletZ29ThrownBulletProperties_structZ18EThrownBulletTypes": "0x8028b3dc",
+    "__builtin_vec_delete": "0x801a89b0",
+    "CreateBullet__t20CBulletFactoryHelper3Z17CProjectileBulletZ33ProjectileBulletProperties_structZ22EProjectileBulletTypes22EProjectileBulletTypesRC8CVector3T2f7EClsnIdfP10ISceneNode": "0x8028b418",
+    "CreateBullet__t20CBulletFactoryHelper3Z13CThrownBulletZ29ThrownBulletProperties_structZ18EThrownBulletTypes18EThrownBulletTypesRC8CVector3T2f7EClsnIdfP10ISceneNode": "0x8028b5f0",
+    "DestroyBullet__t20CBulletFactoryHelper3Z17CProjectileBulletZ33ProjectileBulletProperties_structZ22EProjectileBulletTypesP17CProjectileBullet": "0x8028b7c8",
+    "DestroyBullet__t20CBulletFactoryHelper3Z13CThrownBulletZ29ThrownBulletProperties_structZ18EThrownBulletTypesP13CThrownBullet": "0x8028b838",
+    "strrchr": "0x80266f20",
+    "strncpy": "0x80266dd4",
+    "TLT_FindNextResourceByType__F13TLTResourceIDP24LevelFileContentsStruct_": "0x801a9690",
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "g_GameSettings": "0x802f80c8",
+    "Get_currentDifficulty__C13CGameSettings": "0x80171798",
+    "DebugMsg__FPCce": "0x80279094",
+    "TLT_LoadFileFromLevelBigFile__FPCcPi": "0x801a9634",
+    "DWI_alloc": "0x801a8670",
+    "TLT_CloseFile__FPv": "0x801a9764",
+    "strcmp": "0x802669b4",
+    "__7CSpritePCcQ27CSprite15ESpriteLoadType": "0x8005d140",
+    "_._7CSprite": "0x8005d1f4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "bulletfactory.cpp",
+  "original_file_index": 1366
+}

@@ -23,6 +23,7 @@ int GetClassFromBulletType(EScriptBulletType);
 // 89-102 in this order. Field names are descriptive; unlisted storage is unknown.
 class CBullet : public IMovingSceneNode {
   public:
+    enum { EntryOffset = 0x38 }; // The IGameObject base, which the pools hand out.
     enum EXPLOSION_PARTICLE_TYPE { ExplosionParticleTypeUnknown = 0 };
 
     unsigned char unknown_38[0x40 - 0x38];

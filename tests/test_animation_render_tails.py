@@ -276,7 +276,7 @@ class CharacterAndRender(unittest.TestCase):
 
         for name, out in (("base", "base"), ("base.alt.dds", "base.alt.gsh"),
                           ("base.longer", "base.gshger")):
-            self.assertEqual(self.check("bullet_shape_postfix", convert, name), out)
+            self.assertEqual(self.check("bulletfactory", convert, name), out)
 
     def test_gc_buffer_free(self):
         def release(r):

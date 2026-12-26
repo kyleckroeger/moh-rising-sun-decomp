@@ -348,7 +348,7 @@ class GameplayComparisons(unittest.TestCase):
 
     def test_weapons(self):
         self.check(
-            "weapon_factory_load",
+            "weaponfactory",
             weapons,
             [(1, 0, False), (2, 0, False), (3, 0, True), (4, 0, False), (1, 1, False)],
         )

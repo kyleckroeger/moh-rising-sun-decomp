@@ -2,15 +2,11 @@
 #include "Weapon.h"
 #include "AIBehavior.h"
 #include "Toilet.h"
+#include "BulletFactory.h"
 class CDrawContext;
 struct BSGO_Basic;
 void DestroyBSObject(BSObject *);
 void ForceUpdateProximityTriggerStatus(BSGO_Basic *, bool);
-class CBulletFactory {
-  public:
-    void *GetBulletSprite(bool, int);
-};
-extern CBulletFactory *g_pBulletFactory;
 void CWeapon::RegisterWithAI() {
     if (script) {
         // Record 3 of the resource found for this weapon holds the behaviour CRC.

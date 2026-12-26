@@ -7,5 +7,6 @@ class IGameObject {
     unsigned char unknown_0[4];
     virtual ~IGameObject() {}
     virtual void IGO_Recycle();
+    void IGO_Destroy(); // Returns the object to its pool.
 };
 #endif

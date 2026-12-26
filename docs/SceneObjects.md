@@ -476,7 +476,7 @@ Seven functions from `AnimObjFactory.cpp` and `staticobjfactory.cpp` match
 comparison breaks ties by variant. A failed static lookup retries with the
 crate key `0x27d935a1` and variant -1, which the caller assumes exists.
 
-`FactoryAllocation.h` follows the pool walk in `WeaponFactoryCreate.cpp` and
+`FactoryAllocation.h` follows the pool walk in `weaponfactory.cpp` and
 the metadata in `GameObjectFactory.cpp`. Each successful allocation records
 both a serial number and a pointer to the object's game-object view. That
 view begins at `+0x38` for static objects and `+0x3c` for animated objects.

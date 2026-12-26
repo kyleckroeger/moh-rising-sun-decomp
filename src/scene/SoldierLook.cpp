@@ -2,13 +2,8 @@
 // reference. Part of the original Soldier_object.cpp; member names are descriptive.
 #include "SceneObjects.h"
 #include "Weapon.h"
+#include "WeaponFactory.h"
 
-class CWeaponFactory {
-  public:
-    void DestroyWeapon(CWeapon *);
-    CWeapon *CreateWeaponByCRC(int, ISceneNode *, int);
-};
-extern CWeaponFactory g_WeaponFactory;
 namespace EALA {
 namespace Character {
 class Skeleton {

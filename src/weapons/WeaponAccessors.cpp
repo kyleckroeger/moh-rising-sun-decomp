@@ -2,11 +2,7 @@
 #include "Weapon.h"
 #include "ParticleClock.h"
 #include "ParticleRecipe.h"
-class CBulletFactory {
-  public:
-    float GetBulletWeight(bool, int);
-};
-extern CBulletFactory *g_pBulletFactory;
+#include "BulletFactory.h"
 extern void *g_pStaticObjectMuzzleFlashNPC;
 float CWeapon::GetBulletSpeed() const {
     return g_pBulletFactory->GetBulletWeight(properties->projectile != 0, properties->bulletIndex) * properties->bulletSpeedScale;

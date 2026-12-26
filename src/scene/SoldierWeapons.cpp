@@ -2,12 +2,8 @@
 // reference. Part of the original Soldier_object.cpp; member names are descriptive.
 #include "SceneObjects.h"
 #include "Weapon.h"
+#include "WeaponFactory.h"
 
-class CWeaponFactory {
-  public:
-    void DestroyWeapon(CWeapon *);
-};
-extern CWeaponFactory g_WeaponFactory;
 // Shared strings of the original pool, mapped to their addresses in the manifest.
 static const char nameLeftHand[] __attribute__((section(".rodata.name_lt_hand"), aligned(4))) = { 'l', 't', '_', 'h', 'a', 'n', 'd', 0 };
 static const char nameRightHand[] __attribute__((section(".rodata.name_rt_hand"), aligned(4))) = { 'r', 't', '_', 'h', 'a', 'n', 'd', 0 };

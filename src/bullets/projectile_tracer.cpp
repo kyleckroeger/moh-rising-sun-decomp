@@ -6,6 +6,7 @@
 #include "Volume.h"
 #include "DrawContext.h"
 #include "EAGLDraw.h"
+#include "BulletFactory.h"
 
 extern EAGL::DrawTextured *g_pTracerRenderer;
 void *TLT_LoadFileNormal(const char *, int *, int);
@@ -122,11 +123,6 @@ void CProjectileBullet::Init(EProjectileBulletTypes type_, ProjectileBulletPrope
     }
 }
 
-class CBulletFactory {
-  public:
-    void DestroyBullet(CBullet *);
-};
-extern CBulletFactory *g_pBulletFactory;
 void CProjectileBullet::MarkForDestruction(int delay) {
     ISubject::MarkForDestruction(delay);
     flags.hitPending = 1;

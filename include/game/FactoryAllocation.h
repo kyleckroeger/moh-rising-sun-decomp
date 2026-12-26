@@ -24,7 +24,9 @@ class CGameObjectFactory {
     char *objects;   // +0x10
     unsigned int nextId; // +0x14
     unsigned char unknown_18[0x20 - 0x18];
+    CGameObjectFactory();
     int Init(int, int, float);
+    void Reset();
     void Shutdown();
     void CheckRecycleThreshold();
     template <class T> void *AllocateGameObject(T *&object);

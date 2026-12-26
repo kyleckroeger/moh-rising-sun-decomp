@@ -7,17 +7,9 @@
 #include "MathFun.h"
 #include "BasisRotation.h"
 #include "StringCRC.h"
+#include "WeaponFactory.h"
+#include "BulletFactory.h"
 
-class CWeaponFactory {
-  public:
-    WeaponProperties *GetWeaponPropertiesByCRC(int, int *);
-};
-class CBulletFactory {
-  public:
-    int GetBulletByCRC(unsigned int);
-};
-extern CWeaponFactory g_WeaponFactory;
-extern CBulletFactory g_BulletFactory;
 extern int g_bInMultiplayerMode;
 extern int g_NumPlayers;
 extern CVector3 CAMERA_STAND_OFFSET;

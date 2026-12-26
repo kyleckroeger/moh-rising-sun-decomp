@@ -10,13 +10,8 @@ void DebugMsg(const char *, ...);
 #include "Screen.h"
 #include "StringCRC.h"
 #include <string.h>
+#include "WeaponFactory.h"
 
-class CWeaponFactory {
-  public:
-    CWeapon *CreateWeapon(int, ISceneNode *, int);
-};
-
-extern CWeaponFactory g_WeaponFactory;
 extern float g_fScriptExplosionVelocityScaleOnPlayer, g_fScriptExplosionHeightScaleOnPlayer;
 extern int g_cScreenWidth, g_cScreenHeight;
 extern CSprite *g_pMGCrossHair;

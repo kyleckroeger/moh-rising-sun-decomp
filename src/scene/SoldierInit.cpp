@@ -1,15 +1,11 @@
 // AI-assisted reconstruction from GR8E69. See docs/SceneObjects.md.
 #include "SoldierInitialize.h"
 #include "Capsule.h"
+#include "WeaponFactory.h"
 
 using namespace SoldierSetup;
 
 extern int g_bInMultiplayerMode;
-class CWeaponFactory {
-  public:
-    CWeapon *CreateWeapon(int, ISceneNode *, int);
-};
-extern CWeaponFactory g_WeaponFactory;
 
 static const char nameGun[] __attribute__((section(".rodata.name_gun"), aligned(4))) = { 'J', 'O', '_', 'g', 'u', 'n', 0 };
 static const char nameProp[] __attribute__((section(".rodata.name_prop"), aligned(4))) = { 'J', 'O', '_', 'p', 'r', 'o', 'p', 0 };

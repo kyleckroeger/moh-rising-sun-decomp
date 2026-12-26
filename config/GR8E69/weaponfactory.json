@@ -1,0 +1,167 @@
+{
+  "id": "weaponfactory",
+  "source": "src/weapons/weaponfactory.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8014edd4",
+      "size": 4632
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a8ea8",
+      "size": 476
+    },
+    {
+      "name": ".data",
+      "address": "0x802c4d68",
+      "size": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "__14CWeaponFactory",
+      "address": "0x8014edd4",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "Init__14CWeaponFactory",
+      "address": "0x8014ee3c",
+      "size": 148,
+      "binding": 1
+    },
+    {
+      "name": "Reset__14CWeaponFactory",
+      "address": "0x8014eed0",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "Shutdown__14CWeaponFactory",
+      "address": "0x8014ef2c",
+      "size": 260,
+      "binding": 1
+    },
+    {
+      "name": "CreateWeapon__14CWeaponFactoryiP10ISceneNodei",
+      "address": "0x8014f030",
+      "size": 492,
+      "binding": 1
+    },
+    {
+      "name": "GetWeaponPropertiesByCRC__14CWeaponFactoryiPi",
+      "address": "0x8014f21c",
+      "size": 152,
+      "binding": 1
+    },
+    {
+      "name": "CreateWeaponByCRC__14CWeaponFactoryiP10ISceneNodei",
+      "address": "0x8014f2b4",
+      "size": 444,
+      "binding": 1
+    },
+    {
+      "name": "DestroyWeapon__14CWeaponFactoryP7CWeapon",
+      "address": "0x8014f470",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "LoadWeaponParameters__14CWeaponFactory",
+      "address": "0x8014f4bc",
+      "size": 636,
+      "binding": 1
+    },
+    {
+      "name": "LoadWeaponGUISprites__14CWeaponFactory",
+      "address": "0x8014f738",
+      "size": 324,
+      "binding": 1
+    },
+    {
+      "name": "LoadWeaponObjects__14CWeaponFactory",
+      "address": "0x8014f87c",
+      "size": 1512,
+      "binding": 1
+    },
+    {
+      "name": "DeleteWeaponGUISprites__14CWeaponFactory",
+      "address": "0x8014fe64",
+      "size": 264,
+      "binding": 1
+    },
+    {
+      "name": "DeleteWeaponParameters__14CWeaponFactory",
+      "address": "0x8014ff6c",
+      "size": 128,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__builtin_new": "0x801a8910",
+    "__18CGameObjectFactory": "0x800ca384",
+    "Init__18CGameObjectFactoryiif": "0x800ca3b0",
+    "AllocateStaticObject__20CStaticObjectFactoryiiP10PickupInfo": "0x800cc91c",
+    "Reset__18CGameObjectFactory": "0x800ca460",
+    "DeallocateStaticObject__20CStaticObjectFactoryP13CStaticObject": "0x800cd820",
+    "_M_erase__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZP23WeaponProperties_structZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZP23WeaponProperties_structZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZP23WeaponProperties_structPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCiZP23WeaponProperties_struct": "0x8028a688",
+    "__builtin_vec_delete": "0x801a89b0",
+    "Shutdown__18CGameObjectFactory": "0x800ca494",
+    "CheckRecycleThreshold__18CGameObjectFactory": "0x800ca664",
+    "BUFSTART_PADSIZE": "0x802a0c28",
+    "BUFEND_PADSIZE": "0x802a0c2c",
+    "DebugMsg__FPCce": "0x80279094",
+    "memset": "0x80266778",
+    "__7CWeapon": "0x8014b2f8",
+    "Init__7CWeaponiP23WeaponProperties_structP10ISceneNodes": "0x8014b498",
+    "Shutdown__7CWeapon": "0x8014b99c",
+    "TLT_FindNextResourceByType__F13TLTResourceIDP24LevelFileContentsStruct_": "0x801a9690",
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "g_GameSettings": "0x802f80c8",
+    "Get_currentDifficulty__C13CGameSettings": "0x80171798",
+    "TLT_LoadFileFromLevelBigFile__FPCcPi": "0x801a9634",
+    "DWI_alloc": "0x801a8670",
+    "insert_unique__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZP23WeaponProperties_structZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZP23WeaponProperties_structZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZP23WeaponProperties_structRCQ24_STLt4pair2ZCiZP23WeaponProperties_struct": "0x8028a804",
+    "TLT_CloseFile__FPv": "0x801a9764",
+    "strcmp": "0x802669b4",
+    "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base": "0x8027a1dc",
+    "strcpy": "0x80266a7c",
+    "__7CSpritePCcQ27CSprite15ESpriteLoadType": "0x8005d140",
+    "__Q24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcPCcRCQ24_STLt9allocator1Zc": "0x8027e2bc",
+    "memcmp": "0x80266558",
+    "__Q24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcRCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1Zc": "0x8027e344",
+    "insert_unique__Q24_STLt8_Rb_tree5ZQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZP11CStaticMeshZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZP11CStaticMeshZQ24_STLt4less1ZQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZQ24_STLt9allocator1ZQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZP11CStaticMeshGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZP11CStaticMeshZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZP11CStaticMeshRCQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZP11CStaticMesh": "0x8028acc0",
+    "__builtin_delete": "0x801a8990",
+    "_vt.11CStaticMesh": "0x802ebd48",
+    "TLT_LoadFromRepository__FPCcPiPb": "0x801a9c88",
+    "Init__11CStaticMeshPvb": "0x8019d390",
+    "_M_erase__Q24_STLt8_Rb_tree5ZQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZP11CStaticMeshZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZP11CStaticMeshZQ24_STLt4less1ZQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZQ24_STLt9allocator1ZQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZP11CStaticMeshPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZP11CStaticMesh": "0x8028a91c",
+    "_._7CSprite": "0x8005d1f4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "weaponfactory.cpp",
+  "original_file_index": 1364
+}

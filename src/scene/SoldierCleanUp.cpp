@@ -4,12 +4,8 @@
 #include "Volume.h"
 #include "AIDoodad.h"
 #include "Weapon.h"
+#include "WeaponFactory.h"
 
-class CWeaponFactory {
-  public:
-    void DestroyWeapon(CWeapon *);
-};
-extern CWeaponFactory g_WeaponFactory;
 class CStaticObjectFactory {
   public:
     static void DeallocateStaticObject(CStaticObject *);
@@ -19,7 +15,6 @@ class CCharacterShadow {
     void Release();
 };
 extern void FreeBoxVolume(void *);
-
 
 void CSoldierObject::CleanUp() {
     CAnimObject *self = (CAnimObject *)this;
