@@ -38,7 +38,7 @@ class RuntimeInitialization(unittest.TestCase):
 
     def test_dm_reset(self):
         core = 0x10020000
-        for r in self.machines("settings_dm_reset"):
+        for r in self.machines("shell_GameSettingsReset"):
             start = core + 0x32078
             r.u.mem_write(start - 4, b"\xaa" * 208)
             r.call("ResetDMStats__17SCoreGameSettings", core)

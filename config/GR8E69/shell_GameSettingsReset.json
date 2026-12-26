@@ -1,0 +1,88 @@
+{
+  "id": "shell_GameSettingsReset",
+  "source": "src/shell/GameSettingsReset.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8016caa4",
+      "size": 1052
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802ac07c",
+      "size": 124
+    },
+    {
+      "name": ".data",
+      "address": "0x802c527c",
+      "size": 52
+    }
+  ],
+  "functions": [
+    {
+      "name": "Reset__12SPlayerStats",
+      "address": "0x8016caa4",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "__9SSaveData",
+      "address": "0x8016cb10",
+      "size": 292,
+      "binding": 1
+    },
+    {
+      "name": "TotalReset__9SSaveData",
+      "address": "0x8016cc34",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "LevelReset__9SSaveData",
+      "address": "0x8016cc64",
+      "size": 172,
+      "binding": 1
+    },
+    {
+      "name": "TotalReset__17SCoreGameSettings",
+      "address": "0x8016cd10",
+      "size": 348,
+      "binding": 1
+    },
+    {
+      "name": "ResetDMStats__17SCoreGameSettings",
+      "address": "0x8016ce6c",
+      "size": 84,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "Reset__9SCRC_Ammo": "0x8028b974",
+    "sprintf": "0x80263a3c",
+    "TotalReset__14SPlayerProfile": "0x801719f8"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "GameSettings.cpp",
+  "original_file_index": 1479
+}
