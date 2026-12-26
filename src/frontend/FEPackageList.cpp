@@ -1,5 +1,6 @@
 // FEPackageList: packages sorted by priority.
-#include "FEngLists.h"
+#include "FEPackage.h"
+
 extern "C" int strcasecmp(const char *, const char *);
 
 void FEPackageList::AddPackage(FEPackage *package) {

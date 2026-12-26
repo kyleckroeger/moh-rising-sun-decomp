@@ -1,18 +1,25 @@
 {
   "id": "fe_addpackage",
-  "source": "src/frontend/fe_addpackage.cpp",
+  "source": "src/frontend/FEPackageList.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
@@ -20,6 +27,11 @@
       "name": ".text",
       "address": "0x80052044",
       "size": 404
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80297f70",
+      "size": 36
     }
   ],
   "functions": [
@@ -57,8 +69,8 @@
   "externals": {
     "AddNode__9FEMinListP9FEMinNodeT1": "0x80049790",
     "FEHashUpper__FPCc": "0x800499a4",
-    "RemNode__9FEMinListP9FEMinNode": "0x800497fc",
-    "strcasecmp": "0x8026680c"
+    "strcasecmp": "0x8026680c",
+    "RemNode__9FEMinListP9FEMinNode": "0x800497fc"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
