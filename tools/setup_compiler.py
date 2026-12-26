@@ -5,7 +5,7 @@ import json
 import zipfile
 from pathlib import Path
 
-from setup import ROOT, fetch, platform_spec
+from setup import ROOT, fetch, install, platform_spec
 
 DEST = ROOT / "build/compiler"
 
@@ -34,7 +34,7 @@ def setup_compiler(version, family="ProDG"):
             if not output.resolve().is_relative_to(directory.resolve()):
                 raise ValueError("Unsafe compiler archive path")
             output.parent.mkdir(parents=True, exist_ok=True)
-            output.write_bytes(package.read(name))
+            install(package.read(name), output)
     return directory, wrapper
 
 

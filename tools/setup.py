@@ -2,6 +2,7 @@
 """Install checksum-pinned analysis tools locally; no system changes."""
 import hashlib
 import json
+import os
 import platform
 import shutil
 import urllib.request
@@ -39,6 +40,18 @@ def platform_spec(tool):
     return tool["platforms"][key]
 
 
+def install(data, path, mode=0o644):
+    """Write a tool only when it differs, and swap it in whole: another process may be running it."""
+    if path.is_file() and path.read_bytes() == data:
+        if path.stat().st_mode & 0o777 != mode:
+            path.chmod(mode)
+        return
+    temporary = path.with_name(f".{path.name}.{os.getpid()}")
+    temporary.write_bytes(data)
+    temporary.chmod(mode)
+    os.replace(temporary, path)
+
+
 def setup():
     lock = json.loads((ROOT / "tools/toolchain.json").read_text())
     fetch(platform_spec(lock["dtk"]), DEST / "dtk")
@@ -47,9 +60,7 @@ def setup():
     fetch(platform_spec(lock["binutils"]), archive)
     with zipfile.ZipFile(archive) as package:
         for name in ("powerpc-eabi-as", "powerpc-eabi-ld", "powerpc-eabi-objdump", "powerpc-eabi-readelf", "powerpc-eabi-objcopy", "powerpc-eabi-nm"):
-            path = DEST / name
-            path.write_bytes(package.read(name))
-            path.chmod(0o755)
+            install(package.read(name), DEST / name, 0o755)
     return DEST
 
 
