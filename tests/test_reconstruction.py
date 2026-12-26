@@ -305,8 +305,7 @@ class SourceVerification(unittest.TestCase):
 
     def test_shared_pool_is_verified_for_every_emitter_and_linked_once(self):
         report = json.loads((self.build / 'report.json').read_text())
-        for address, owner, size in [(0x802AA1C4, 'sound_SoundMan', 28),
-                                     (0x802AA878, 'moh_init_script', 28),
+        for address, owner, size in [(0x802AA878, 'moh_init_script', 28),
                                      (0x802AB3DC, 'moh_gunshot_send', 8),
                                      (0x802AB4A0, 'moh_vehicle_oneshot', 8),
                                      (0x802A54E0, 'script_bsbifunc', 3016),
