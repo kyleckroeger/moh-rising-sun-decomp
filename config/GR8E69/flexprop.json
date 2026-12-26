@@ -1,0 +1,321 @@
+{
+  "id": "flexprop",
+  "source": "src/flexprop/flexprop.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers",
+    "src/flexprop"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80125438",
+      "size": 5776
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a6c60",
+      "size": 456
+    },
+    {
+      "name": ".data",
+      "address": "0x802c4ad8",
+      "size": 12
+    },
+    {
+      "name": ".bss",
+      "address": "0x8032cd80",
+      "size": 52,
+      "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.15StringTableImpl",
+      "address": "0x802e8258",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295a90",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "LoadClasses__16FlexPropDatabasePvi",
+      "address": "0x80125438",
+      "size": 1396,
+      "binding": 1
+    },
+    {
+      "name": "UnloadClasses__16FlexPropDatabase",
+      "address": "0x801259ac",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "LoadProperties__16FlexPropDatabasePvT1i",
+      "address": "0x80125a14",
+      "size": 1712,
+      "binding": 1
+    },
+    {
+      "name": "UnloadProperties__16FlexPropDatabase",
+      "address": "0x801260c4",
+      "size": 184,
+      "binding": 1
+    },
+    {
+      "name": "Rewind__16FlexPropDatabase",
+      "address": "0x8012617c",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "GetNumProperties__16FlexPropDatabase",
+      "address": "0x80126190",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "GetPropertyByIndex__16FlexPropDatabaseiR8FlexProp",
+      "address": "0x801261ac",
+      "size": 24,
+      "binding": 1
+    },
+    {
+      "name": "field_key_compare__FPCvT0",
+      "address": "0x801261c4",
+      "size": 32,
+      "binding": 0
+    },
+    {
+      "name": "GetField__14FlexPropFormati",
+      "address": "0x801261e4",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "GetDataPtr__C8FlexPropi",
+      "address": "0x80126248",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "GetFieldOffset__C8FlexPropi",
+      "address": "0x80126294",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "GetData__C8FlexPropi",
+      "address": "0x801262cc",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "IsFieldValid__C8FlexPropPCc",
+      "address": "0x801262dc",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "GetInt__C8FlexPropPCc",
+      "address": "0x80126318",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "GetEnum__C8FlexPropPCc",
+      "address": "0x80126354",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "GetFloat__C8FlexPropPCc",
+      "address": "0x80126390",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "GetString__C8FlexPropPCc",
+      "address": "0x801263cc",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "GetBool__C8FlexPropPCc",
+      "address": "0x80126408",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "GetList__C8FlexPropPCc",
+      "address": "0x80126444",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "IsFieldValid__C8FlexPropi",
+      "address": "0x80126480",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "GetInt__C8FlexPropi",
+      "address": "0x801264b4",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "GetEnum__C8FlexPropi",
+      "address": "0x80126508",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "GetFloat__C8FlexPropi",
+      "address": "0x8012655c",
+      "size": 88,
+      "binding": 1
+    },
+    {
+      "name": "GetString__C8FlexPropi",
+      "address": "0x801265b4",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "GetBool__C8FlexPropi",
+      "address": "0x8012662c",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "GetList__C8FlexPropi",
+      "address": "0x80126690",
+      "size": 88,
+      "binding": 1
+    },
+    {
+      "name": "GetMatrix__C8FlexPropR7CMatrix",
+      "address": "0x801266e8",
+      "size": 240,
+      "binding": 1
+    },
+    {
+      "name": "GetPosition__C8FlexPropR8CVector3",
+      "address": "0x801267d8",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "SetPositionZ__8FlexPropf",
+      "address": "0x801267f8",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "GetFieldType__C8FlexPropPCc",
+      "address": "0x80126804",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "GetFieldType__C8FlexPropi",
+      "address": "0x80126840",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "GetClassName__C8FlexProp",
+      "address": "0x80126878",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "IsA__C8FlexPropPCc",
+      "address": "0x80126888",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "Create__11StringTablePc",
+      "address": "0x801268ec",
+      "size": 68,
+      "binding": 1
+    },
+    {
+      "name": "__15StringTableImplPc",
+      "address": "0x80126930",
+      "size": 140,
+      "binding": 1
+    },
+    {
+      "name": "LookupString__15StringTableImpli",
+      "address": "0x801269bc",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x801269e0",
+      "size": 188,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.kCLASS_MATRIX_NAME",
+      "address": "0x80126a9c",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "ChangeEndian__H1ZPc_RX01_v": "0x802865b4",
+    "ChangeEndian__FRi": "0x8005861c",
+    "ChangeEndian__H1ZP19FlexPropClassFormat_RX01_v": "0x80287180",
+    "__Q24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcPCcRCQ24_STLt9allocator1Zc": "0x8027e2bc",
+    "memcmp": "0x80266558",
+    "__builtin_delete": "0x801a8990",
+    "__Q24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcRCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1Zc": "0x8027e344",
+    "insert_unique__Q24_STLt8_Rb_tree5ZQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZP19FlexPropClassFormatZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZP19FlexPropClassFormatZQ24_STLt4less1ZQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZQ24_STLt9allocator1ZQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZP19FlexPropClassFormatGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZP19FlexPropClassFormatZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZP19FlexPropClassFormatRCQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZP19FlexPropClassFormat": "0x802874e8",
+    "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base": "0x8027a1dc",
+    "_M_erase__Q24_STLt8_Rb_tree5ZQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZP19FlexPropClassFormatZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZP19FlexPropClassFormatZQ24_STLt4less1ZQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZQ24_STLt9allocator1ZQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZP19FlexPropClassFormatPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZP19FlexPropClassFormat": "0x80287a40",
+    "ChangeEndian__FRf": "0x800585fc",
+    "insert_unique__Q24_STLt8_Rb_tree5ZQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZP14FlexPropFormatZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZP14FlexPropFormatZQ24_STLt4less1ZQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZQ24_STLt9allocator1ZQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZP14FlexPropFormatGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZP14FlexPropFormatZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZP14FlexPropFormatRCQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZP14FlexPropFormat": "0x80287de4",
+    "__builtin_new": "0x801a8910",
+    "memmove": "0x8026668c",
+    "_M_erase__Q24_STLt8_Rb_tree5ZQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZP14FlexPropFormatZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZP14FlexPropFormatZQ24_STLt4less1ZQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZQ24_STLt9allocator1ZQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZP14FlexPropFormatPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCQ24_STLt12basic_string3ZcZQ24_STLt11char_traits1ZcZQ24_STLt9allocator1ZcZP14FlexPropFormat": "0x8028833c",
+    "bsearch": "0x80264f3c",
+    "GetStringCRC__FPCc": "0x801acb98",
+    "DebugMsg__FPCce": "0x80279094",
+    "GetSlot__7CMatrixUi": "0x802790e0",
+    "SetRight__7CMatrixRC8CVector3": "0x8007ae28",
+    "SetFront__7CMatrixRC8CVector3": "0x8007ae44",
+    "SetUp__7CMatrixRC8CVector3": "0x8007ae60",
+    "SetPos__7CMatrixRC8CVector3": "0x8007ae7c",
+    "strcmp": "0x802669b4",
+    "DWI_alloc": "0x801a8670"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "flexprop.cpp",
+  "original_file_index": 1232
+}

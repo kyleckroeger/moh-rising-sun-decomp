@@ -2,17 +2,13 @@
 #define GAME_SCRIPT_RUNTIME_H
 
 #include "BSGameObject.h"
+#include "FlexProp.h"
 #include "../game-containers/TargetTypes.h"
 
 // Scoped GR8E69 runtime views. Names for fields and View types are descriptive.
 // Only the documented accesses/strides are established; these are not complete
 // native object types or on-disc formats unless explicitly documented below.
 // Use only the established extents.
-
-struct FlexPropList {
-    int count;
-    int values[0]; // Variable tail, not a complete allocation.
-};
 
 // TriggerObject's scoped view lives in TriggerObject.h.
 #include "TriggerObject.h"

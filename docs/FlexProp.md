@@ -193,7 +193,7 @@ These declarations and the recipe evidence in [ParticleRecipes.md](ParticleRecip
 
 ## Matrix reconstruction
 
-`src/flexprop/matrix.cpp` reconstructs `FlexProp::GetMatrix(CMatrix &) const` at
+`src/flexprop/flexprop.cpp` reconstructs `FlexProp::GetMatrix(CMatrix &) const` at
 `0x801266e8`: **240 code bytes**, plus a four-byte float-one constant at
 `0x802a6e00`. Codex independently reconstructed the body from GR8E69 using
 ProDG 3.8.1 with `-O2 -G0 -fno-exceptions -fno-implicit-templates`. No source from

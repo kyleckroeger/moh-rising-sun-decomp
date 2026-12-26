@@ -29,7 +29,10 @@ class FlexPropFormat {
     int fields[0]; // Variable property payload, converted as four-byte words.
     FlexPropField *GetField(int);
 };
-struct FlexPropList;
+struct FlexPropList {
+    int count;
+    int values[1]; // Variable tail; the static empty list of flexprop.cpp has room for one.
+};
 class FlexProp {
   public:
     FlexPropFormat *format;

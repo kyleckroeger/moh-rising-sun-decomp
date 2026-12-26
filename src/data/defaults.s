@@ -122,8 +122,6 @@ storage g_pPBSPHeader
 storage g_pPBSPHead
 storage g_pLightVolumes
 storage g_numPlayerStarts
-storage empty.1110, 8
-storage g_pStringTable
 storage g_iGermanCreationQueueHeadIndex
 storage g_iGermanCreationQueueTailIndex
 storage g_iNumGermansQueuedThisFrame
