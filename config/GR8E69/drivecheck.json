@@ -1,0 +1,172 @@
+{
+  "id": "drivecheck",
+  "source": "src/game/drivecheck.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80058680",
+      "size": 3328
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80298ad0",
+      "size": 1736
+    },
+    {
+      "name": ".data",
+      "address": "0x802c18b0",
+      "size": 592
+    },
+    {
+      "name": ".bss",
+      "address": "0x802f43f0",
+      "size": 48,
+      "type": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "DisplayMessage__F14DiscDriveState",
+      "address": "0x80058680",
+      "size": 276,
+      "binding": 1
+    },
+    {
+      "name": "CheckDiscDriveSyncTask__Fii",
+      "address": "0x80058794",
+      "size": 140,
+      "binding": 1
+    },
+    {
+      "name": "CheckDiscDriveStatus__Fv",
+      "address": "0x80058820",
+      "size": 256,
+      "binding": 1
+    },
+    {
+      "name": "CheckDiscChangeStatus__Fv",
+      "address": "0x80058920",
+      "size": 228,
+      "binding": 1
+    },
+    {
+      "name": "DVDSafeRead__FP11DVDFileInfoPvii",
+      "address": "0x80058a04",
+      "size": 380,
+      "binding": 1
+    },
+    {
+      "name": "InitRomFont__Fv",
+      "address": "0x80058b80",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "LoadSheet__FPv11_GXTexMapID",
+      "address": "0x80058be0",
+      "size": 320,
+      "binding": 0
+    },
+    {
+      "name": "DrawFontChar__Fiiii",
+      "address": "0x80058d20",
+      "size": 260,
+      "binding": 0
+    },
+    {
+      "name": "RFPuts__FssPCc",
+      "address": "0x80058e24",
+      "size": 380,
+      "binding": 0
+    },
+    {
+      "name": "GetRFTextWidth__FPCc",
+      "address": "0x80058fa0",
+      "size": 200,
+      "binding": 0
+    },
+    {
+      "name": "DrawMessage__FiiPCc",
+      "address": "0x80059068",
+      "size": 200,
+      "binding": 1
+    },
+    {
+      "name": "LevelExistsOnCurrentDisc__Fii",
+      "address": "0x80059130",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "SwapDiscs__F15GcSwapDiscsMode",
+      "address": "0x80059184",
+      "size": 508,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "OSGetLanguage": "0x802598dc",
+    "TEMP_DisplayMessage__FPCcN30": "0x8005a0a8",
+    "InstanceGc__11MohLoaderGc": "0x80059480",
+    "IsResetConsoleRequested__11MohLoaderGc": "0x8005960c",
+    "ResetConsole__11MohLoaderGc": "0x800596c4",
+    "VIWaitForRetrace": "0x8025f7dc",
+    "DiscErrorCleared__Fv": "0x8005a45c",
+    "DVDGetDriveStatus": "0x8023bbcc",
+    "DVDGetCurrentDiskID": "0x8023c024",
+    "DVDReadAsyncPrio": "0x80239944",
+    "DVDGetCommandBlockStatus": "0x8023bb80",
+    "DVDCancelAsync": "0x8023bcd8",
+    "__builtin_vec_new": "0x801a8950",
+    "OSInitFont": "0x802573d0",
+    "GXInitTexObj": "0x80246834",
+    "GXInitTexObjLOD": "0x80246ac8",
+    "GXLoadTexObj": "0x80246e0c",
+    "PSMTXScale": "0x80252de4",
+    "GXLoadTexMtxImm": "0x80248c04",
+    "GXSetNumTexGens": "0x80244744",
+    "GXSetTexCoordGen2": "0x802444c4",
+    "GXBegin": "0x8024504c",
+    "GXClearVtxDesc": "0x80243bf8",
+    "GXSetVtxDesc": "0x80243370",
+    "GXSetVtxAttrFmt": "0x80243c30",
+    "OSGetFontTexture": "0x802574b0",
+    "OSGetFontWidth": "0x80257658",
+    "GXSetNumTevStages": "0x80248170",
+    "GXSetTevOp": "0x80247b2c",
+    "GXSetTevOrder": "0x80247fd4",
+    "GXSetBlendMode": "0x80248690",
+    "sprintf": "0x80263a3c",
+    "DVDConvertPathToEntrynum": "0x802395b8",
+    "g_GameSettings": "0x802f80c8",
+    "DVDGenerateDiskID": "0x8023c6c8",
+    "DVDChangeDiskAsync": "0x8023b95c",
+    "PAD_getdataptr": "0x80216e64",
+    "printf": "0x8026374c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "drivecheck.cpp",
+  "original_file_index": 372
+}

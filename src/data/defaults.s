@@ -33,10 +33,6 @@ storage g_poissonDiscSamples
 storage g_poissonNumSamples
 storage _8FEObject.pDestructorCallback
 storage _8FEString.pLabelCallback
-storage g_pFontData
-storage g_pLastSheet
-storage g_fontSize, 2
-storage g_fontSpace, 2
 storage _11MohLoaderGc.m_pLoaderGc
 storage got_reset.9270, 16
 storage reset_time.9271, 16

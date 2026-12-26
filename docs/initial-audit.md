@@ -26,14 +26,14 @@ in [target.json](../config/GR8E69/target.json).
 | `boot.dol` | 206,016 | Identical |
 | Apploader including header and trailer | 119,332 | Identical |
 
-The [level lookup](../src/game/moh_ld.cpp) checks for a mission's `comp.viv`
+The [level lookup](../src/game/drivecheck.cpp) checks for a mission's `comp.viv`
 archive on the current disc. Disc 1 has 13 such archives and Disc 2 has 15.
 Only `data/1/1_16/comp.viv` appears on both, with identical contents.
 The `anim.bnk` files also have ELF headers. All 28 banks contain data,
 relocations and metadata, with no executable sections or function symbols.
 
 This comparison establishes which files are shared. Playing levels from
-both discs and testing the [disc swap](../src/game/drivecheck_swap.cpp)
+both discs and testing the [disc swap](../src/game/drivecheck.cpp)
 on hardware or in an emulator remain separate checks.
 
 ## Symbols and debug coverage
