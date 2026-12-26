@@ -150,7 +150,7 @@ class ObjectAndViewChecks(unittest.TestCase):
 
         for width, height, near, far in ((640, 480, 0, 1), (321, 199, -0.5, 200), (-1, -2, 1, 0)):
             with self.subTest(width=width, height=height):
-                self.compare("eagl_viewport_ortho", orthographic)
+                self.compare("eagl_viewport", orthographic)
 
     def test_clipped_projection(self):
         def shape(r):

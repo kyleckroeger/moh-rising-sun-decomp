@@ -9,7 +9,7 @@ from test_sound_controls import ROOT, Run, addr, memory, native, trace
 VIEW, CONTEXT, PRIVATE, MODE, OLD, NEXT, VT, FONT, GLYPH, BATCH, STATES, CLUT = [
     0x10100000 + i * 0x10000 for i in range(12)
 ]
-VIEW_UNIT = 'eagl_viewport_sphere_private'
+VIEW_UNIT = 'eagl_viewport'
 FIRST = '_Q24EAGL17ViewPortExtension.gpFirstViewPort'
 SCREEN = '_Q212EAGLInternal15ViewPortPrivate.gScreenColour'
 GET_VIEW = 'GetCurrentViewPort__CQ24EAGL17RenderContextBase'
@@ -207,7 +207,7 @@ class ViewPortFont(unittest.TestCase):
 
     def test_remove(self):
         for head in (True, False):
-            self.assertEqual(self.check('eagl_rendercontext_deleteviewport', remove, head),
+            self.assertEqual(self.check('eagl_rendercontext_cmn', remove, head),
                              (0, NEXT, [('_._Q24EAGL8ViewPort', VIEW, 3)]))
 
     def test_texture_and_palette(self):
