@@ -2,7 +2,6 @@
 #include "Camera.h"
 
 void DestroyBSObject(BSObject *);
-inline ISceneNode::~ISceneNode() {}
 
 CCamera::~CCamera() {
     if (script)

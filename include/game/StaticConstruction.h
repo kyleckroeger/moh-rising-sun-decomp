@@ -13,7 +13,7 @@
 
 extern template class WeakPtr<CLight, 8>;
 
-class CStaticObject : public ActorMovingNode, public IGameObject {
+class CStaticObject : public IMovingSceneNode, public IGameObject {
   public:
     CStaticObject();
     virtual ~CStaticObject();

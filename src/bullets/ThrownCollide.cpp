@@ -76,16 +76,16 @@ void CThrownObject::UpdateCollisionVolumes() {
         ((IVolume *)field_13c)->TransformedCopy(*worldVolume, transform);
         CVector3 low, high;
         ((IVolume *)field_13c)->GetExtents(low, high);
-        sortMinX->value = low.x;
-        sortMinY->value = low.y;
-        sortMaxX->value = high.x;
-        sortMaxY->value = high.y;
+        extentMinX->value = low.x;
+        extentMinY->value = low.y;
+        extentMaxX->value = high.x;
+        extentMaxY->value = high.y;
     } else {
         CVector3 position;
         ((ISceneNode *)this)->GetPosition(position);
-        sortMinX->value = position.x;
-        sortMinY->value = position.y;
-        sortMaxX->value = position.x;
-        sortMaxY->value = position.y;
+        extentMinX->value = position.x;
+        extentMinY->value = position.y;
+        extentMaxX->value = position.x;
+        extentMaxY->value = position.y;
     }
 }

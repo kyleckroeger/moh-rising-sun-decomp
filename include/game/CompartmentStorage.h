@@ -5,7 +5,6 @@
 #include "AnimShapeSetup.h"
 #include "EAGLLoader.h"
 #include "EAGLModel.h"
-#include "SceneNodeFields.h"
 #include "Compartment.h"
 struct InstanceDef;
 #include "CompartmentInstanceModel.h"

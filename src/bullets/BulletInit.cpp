@@ -6,7 +6,7 @@ void CBullet::Init(bool keep) {
     collisionId = static_cast<EClsnId>(-1);
     field_b4 = 3.402823466e+38f;
     if (!keep) {
-        field_1c = keep;
-        field_18 = keep;
+        nextNode = 0;
+        previousNode = 0;
     }
 }

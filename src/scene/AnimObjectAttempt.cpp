@@ -107,17 +107,17 @@ void CAnimObject::AttemptUpdate(float dt) {
         worldVolumeType0->TransformedCopy(*localVolumeType0, bone);
         CVector3 minimum, maximum;
         worldVolumeType0->GetExtents(minimum, maximum);
-        sortMinX->value = minimum.x;
-        sortMinY->value = minimum.y;
-        sortMaxX->value = maximum.x;
-        sortMaxY->value = maximum.y;
+        extentMinX->value = minimum.x;
+        extentMinY->value = minimum.y;
+        extentMaxX->value = maximum.x;
+        extentMaxY->value = maximum.y;
     } else {
         CVector3 location;
         ((ISceneNode *)this)->GetPosition(location);
-        sortMinX->value = location.x;
-        sortMinY->value = location.y;
-        sortMaxX->value = location.x;
-        sortMaxY->value = location.y;
+        extentMinX->value = location.x;
+        extentMinY->value = location.y;
+        extentMaxX->value = location.x;
+        extentMaxY->value = location.y;
     }
     hurtling = 0;
 }

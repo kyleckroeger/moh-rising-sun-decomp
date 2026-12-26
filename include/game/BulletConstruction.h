@@ -12,7 +12,7 @@
 extern template class WeakPtr<ISceneNode, 12>;
 extern template class WeakPtr<CLight, 8>;
 
-class CBullet : public ActorMovingNode, public IGameObject {
+class CBullet : public IMovingSceneNode, public IGameObject {
   public:
     CBullet();
     virtual ~CBullet();

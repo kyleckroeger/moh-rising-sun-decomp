@@ -1,13 +1,6 @@
 // CScene: the player list and the node list's iterators.
 #include "SceneNode.h"
 
-// Member-only view of a node's list links.
-struct SceneNodeLinks {
-    unsigned char unknown00[24];
-    ISceneNode *previous;
-    ISceneNode *next;
-};
-
 CPlayerObject *CScene::GetPlayer(int index) const {
     return players[index];
 }
@@ -27,10 +20,9 @@ int CScene::IsNodeInScene(const ISceneNode *node) const {
         return 1;
     if (lastNode == node)
         return 1;
-    const SceneNodeLinks *links = (const SceneNodeLinks *)node;
-    if (links->next)
+    if (node->nextNode)
         return 1;
-    if (links->previous)
+    if (node->previousNode)
         return 1;
     return 0;
 }

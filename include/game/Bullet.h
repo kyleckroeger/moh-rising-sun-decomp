@@ -19,21 +19,13 @@ class CThrownBullet;
 enum EScriptBulletType { ScriptBulletTypeUnknown = 0 };
 int GetClassFromBulletType(EScriptBulletType);
 
-// A collision-sort axis entry; only its value at +8 is written here.
-struct BulletExtentEntry {
-    unsigned char unknown_0[8];
-    float value;
-};
-
 // CBullet's table (0x802e9eb0) follows the IMovingSceneNode slot map and adds slots
 // 89-102 in this order. Field names are descriptive; unlisted storage is unknown.
 class CBullet : public IMovingSceneNode {
   public:
     enum EXPLOSION_PARTICLE_TYPE { ExplosionParticleTypeUnknown = 0 };
 
-    int field_18, field_1c;  // Cleared by Init unless its argument is set.
-    BulletExtentEntry *extentMinX, *extentMaxX, *extentMinY, *extentMaxY; // +0x20; set from the fiber's extents. Names from Frontline.
-    unsigned char unknown_30[0x40 - 0x30];
+    unsigned char unknown_38[0x40 - 0x38];
     EClsnId collisionId;
     int bulletKind; // +0x44; 1 for projectile bullets, tested by CBulletFactory::DestroyBullet.
     unsigned char unknown_48[0x50 - 0x48];

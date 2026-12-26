@@ -10,9 +10,7 @@ class CProjector;
 class CProjectorSystemDef;
 class CProjector : public IMovingSceneNode {
   public:
-    // Ten cleared words before the frustum. Their meaning is unknown.
-    unsigned int unknown_18, unknown_1c, unknown_20, unknown_24, unknown_28;
-    unsigned int unknown_2c, unknown_30, unknown_34, unknown_38, unknown_3c;
+    CProjector *previousProjector, *nextProjector; // +0x38; the scene's list of projectors.
     CVolFrustum frustum;     // +64
     CMatrix localToWorld;    // +368
     CMatrix projection;      // +432

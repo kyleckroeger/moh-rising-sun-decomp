@@ -37,7 +37,7 @@ void CBotObject::GrenadeCheck() {
     grenadeDistanceSquared = -1.0f;
     ((ISceneNode *)this)->GetPosition(origin);
     // This scan follows the +0x1c link, distinct from the factory helper's +0xc0.
-    for (CThrownBullet *bullet = g_pBulletFactory->firstThrown; bullet; bullet = (CThrownBullet *)bullet->field_1c) {
+    for (CThrownBullet *bullet = g_pBulletFactory->firstThrown; bullet; bullet = (CThrownBullet *)bullet->nextNode) {
         if (bullet->type != 1) {
             if (bullet->type != 2)
                 continue;

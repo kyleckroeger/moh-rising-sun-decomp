@@ -9,7 +9,6 @@
 #include "Sprite.h"
 class CAISplinePath;
 class CVolSphere;
-struct BulletExtentEntry;
 class CScreen;
 class CCamera;
 class CAIObject;
@@ -73,7 +72,7 @@ struct AnimatedPlayerRecord {
 class CAnimatedPlayer {
   public:
     unsigned char unknown_0[0x20];
-    BulletExtentEntry *extentMinX, *extentMaxX, *extentMinY, *extentMaxY; // +0x20; collision-sort entries, as CBullet's.
+    ISceneNode::SExtent *extentMinX, *extentMaxX, *extentMinY, *extentMaxY; // +0x20; as ISceneNode's.
     unsigned char unknown_30[0xbc - 0x30];
     CMatrix *matrices;  // +0xbc; the skeleton's joint matrices. Name from Frontline.
     unsigned char unknown_c0[0xd0 - 0xc0];
@@ -388,7 +387,7 @@ class CPlayerObject {
         unsigned int unknown_8_0 : 9;
     };
     unsigned char unknown_0[0x20];
-    BulletExtentEntry *extentMinX, *extentMaxX, *extentMinY, *extentMaxY; // +0x20; collision-sort entries, as CBullet's.
+    ISceneNode::SExtent *extentMinX, *extentMaxX, *extentMinY, *extentMaxY; // +0x20; as ISceneNode's.
     unsigned char unknown_30[0x38 - 0x30];
     unsigned char aiDoodad[0x44 - 0x38]; // +0x38; storage of the CAIPlayerDoodad member.
     CAIObject *aiObject;     // +0x44

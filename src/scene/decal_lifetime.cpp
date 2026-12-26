@@ -1,7 +1,6 @@
 // AI-assisted GR8E69 reconstruction. See docs/Rendering.md.
 #include "DecalStorage.h"
 
-inline ISceneNode::~ISceneNode() {}
 
 CDecalManager::CDecalManager() {
     decalCount = 0;

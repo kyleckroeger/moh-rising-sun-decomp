@@ -3,7 +3,6 @@
 #ifndef GAME_SCREEN_CONSTRUCTION_H
 #define GAME_SCREEN_CONSTRUCTION_H
 #pragma interface
-#define SCENE_NODE_MEMBERS // Must precede the first include of SceneNode.h.
 #include "CameraConstruction.h"
 #include "Screen.h"
 #include "ViewportConstruction.h"

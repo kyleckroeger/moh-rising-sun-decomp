@@ -25,15 +25,13 @@ class LightColor {
 };
 
 // CLight's table at 0x802e8f48 follows the IMovingSceneNode slot map and adds
-// GetPropertyID at slot 89. Field names are descriptive; the zeroed words between
-// the observer and matrix have unknown roles. Later storage is still unresolved.
+// GetPropertyID at slot 89. Field names are descriptive. Later storage is still unresolved.
 class CLight : public IMovingSceneNode {
   public:
     enum EDefaultLights { DefaultLightFirst = 0 };
     static void SetDefaultLight(EDefaultLights, const CVector3 &, CColor, float);
     static void SetLightBlock(BPDLightVolume *, CDrawContext *, float);
-    unsigned int field_18, field_1c, field_20, field_24, field_28;
-    unsigned int field_2c, field_30, field_34, field_38, field_3c;
+    CLight *previousLight, *nextLight; // +0x38; the scene's list of lights.
     CMatrix localToWorld;
     CMatrix attachTransform;  // Multiplied by the parent's world matrix in BeginUpdate.
     ISceneNode *parent;       // Cleared by Detach.
@@ -118,7 +116,6 @@ class CAnimLightManager : public ISceneNode {
   public:
     CAnimLightManager();
     virtual ~CAnimLightManager();
-    unsigned int field_18, field_1c, field_20, field_24, field_28, field_2c, field_30, field_34;
     void *patterns;
     int patternCount;
     CScene *scene; // +0x40

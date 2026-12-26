@@ -11,9 +11,9 @@ void CHierObject::AttemptUpdateOfAttachedObjects() {
     if (hierFlags.root) {
         CVector3 min, max;
         ((CCSGVolume *)csgVolume)->CCSGVolume::GetExtents(min, max);
-        sortMinX->value = min.x;
-        sortMinY->value = min.y;
-        sortMaxX->value = max.x;
-        sortMaxY->value = max.y;
+        extentMinX->value = min.x;
+        extentMinY->value = min.y;
+        extentMaxX->value = max.x;
+        extentMaxY->value = max.y;
     }
 }

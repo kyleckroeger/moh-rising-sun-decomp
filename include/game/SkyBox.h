@@ -6,7 +6,6 @@
 #include "SceneNode.h"
 #include "Screen.h"
 
-#include "SceneNodeFields.h"
 #include "StaticMesh.h"
 
 class CSkyBox : public ISceneNode {
@@ -25,7 +24,6 @@ public:
     virtual int IsVisible(CDrawContext &context) const;
     virtual unsigned int IsDrawEnabled() const;
 
-    SceneNodeField word18, word1c, word20, word24, word28, word2c, word30, word34;
     CScreen *screen;
     int enabled;
     CStaticMesh mesh;

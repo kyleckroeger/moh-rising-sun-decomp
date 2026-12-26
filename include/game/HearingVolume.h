@@ -38,16 +38,6 @@ class CHearingVolume : public IMovingSceneNode {
     virtual void SetCollisionId(EClsnId);
     virtual void HandleBulletCollision(CBullet *, const CCollision &);
 
-#ifndef SCENE_NODE_MEMBERS
-    int unknown_18;           // +0x18; Init clears it and +0x1c.
-    int unknown_1c;
-    ExtentEntry *extentLowX;  // +0x20
-    ExtentEntry *extentHighX; // +0x24
-    ExtentEntry *extentLowY;  // +0x28
-    ExtentEntry *extentHighY; // +0x2c
-    int unknown_30;
-    int unknown_34;
-#endif
     IMovingSceneNode *owner;  // +0x38; followed each update.
     int unknown_3c;
     CCheckedMatrix transform; // +0x40

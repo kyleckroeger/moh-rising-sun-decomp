@@ -4,7 +4,7 @@ AI-assisted reconstruction from GR8E69 Disc 1, revision 0, using the existing Pr
 
 ## Base interface
 
-The constructor at `0x80066438` matches with eight zero-initialized words following the observer prefix. The same stores appear in the glare constructor. [MovingNodeStorage.h](../../include/game/MovingNodeStorage.h) groups them in a scoped base view. It occupies 32 bytes past the established 24-byte prefix, adds no virtual slots and contributes no independent runtime symbols. The historical owner of these words remains unknown. Making the inline scene-node destructor visible before the derived declarations preserves the observer cleanup and its table change.
+The constructor at `0x80066438` matches with eight zero-initialized words following the observer prefix. The same stores appear in the glare constructor. They are `ISceneNode`'s own members, cleared by its inline constructor ([SceneNode.h](../../include/game/SceneNode.h)). Every derived class inlines that constructor and the scene-node destructor.
 
 All 21 default handlers from `0x800664c4` up to `0x80066544` return immediately, with a zero result for the queries and casts. The class table distinguishes the two inherited overrides from the particle-specific slots.
 

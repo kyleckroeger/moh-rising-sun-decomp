@@ -331,7 +331,6 @@
     ".data._vt.15OnePassScanTask": ["0x802e14b0", 32],
     ".data._vt.11CScreenEAGL": ["0x802e1570", 136],
     ".data._vt.7CScreen": ["0x802e15f8", 136],
-    ".data._vt.10ISceneNode": ["0x802e1680", 552],
     ".data._vt.15CParticleSystem": ["0x802e18c8", 880],
     ".data._vt.18MeshParticleSystem": ["0x802e1ce0", 872],
     ".data._vt.15IParticleSystem": ["0x802e2048", 872],

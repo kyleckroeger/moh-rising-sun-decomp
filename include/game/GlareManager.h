@@ -6,7 +6,6 @@
 #pragma interface
 #include "TARExtension.h"
 #include "SceneNode.h"
-#include "MovingNodeStorage.h"
 #include "Toilet.h"
 #include "DrawContext.h"
 extern "C" void *DWI_alloc(const char *, int, int);
@@ -45,7 +44,7 @@ class CGlareResource {
     int GetId() const { return resource->records->id->number; }
 };
 
-class CGlare : public MovingNodeStorage {
+class CGlare : public IMovingSceneNode {
   public:
     CGlare(CGlareResource &);
     virtual ~CGlare();

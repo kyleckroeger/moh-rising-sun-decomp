@@ -2,31 +2,22 @@
 // Link offsets are established by these traversals; member names are descriptive.
 #include "SceneNode.h"
 
-// Member-only view of a node's list links, established by these traversals.
-struct SceneNodeLinks {
-    unsigned char unknown_00[0x18];
-    SceneNodeLinks *prev;
-    SceneNodeLinks *next;
-};
-
-static inline void LinkNode(ISceneNode *&first, ISceneNode *&last, int &count, ISceneNode *nodeArg, ISceneNode *afterArg) {
-    SceneNodeLinks *node = (SceneNodeLinks *)nodeArg;
-    SceneNodeLinks *after = (SceneNodeLinks *)afterArg;
+static inline void LinkNode(ISceneNode *&first, ISceneNode *&last, int &count, ISceneNode *node, ISceneNode *after) {
     // The original updates the tail on both paths, even for an insertion in mid-list.
     if (after) {
-        SceneNodeLinks *next = after->next;
-        after->next = node;
-        next->prev = node;
-        node->prev = after;
-        node->next = next;
+        ISceneNode *next = after->nextNode;
+        after->nextNode = node;
+        next->previousNode = node;
+        node->previousNode = after;
+        node->nextNode = next;
     } else {
         if (last)
-            ((SceneNodeLinks *)last)->next = node;
-        node->prev = (SceneNodeLinks *)last;
+            last->nextNode = node;
+        node->previousNode = last;
         if (!first)
-            first = nodeArg;
+            first = node;
     }
-    last = nodeArg;
+    last = node;
     count++;
 }
 
@@ -59,19 +50,19 @@ void CScene::SetWorld_now(SModCommand &command) {
     ISceneNode *after = (ISceneNode *)command.arg1;
     if (node != (ISceneNode *)world) {
         if (world) {
-            SceneNodeLinks *old = (SceneNodeLinks *)world;
-            SceneNodeLinks *prev = old->prev;
-            SceneNodeLinks *next = old->next;
-            if (firstNode == (ISceneNode *)old)
-                firstNode = (ISceneNode *)next;
-            if (lastNode == (ISceneNode *)old)
-                lastNode = (ISceneNode *)prev;
+            ISceneNode *old = (ISceneNode *)world;
+            ISceneNode *prev = old->previousNode;
+            ISceneNode *next = old->nextNode;
+            if (firstNode == old)
+                firstNode = next;
+            if (lastNode == old)
+                lastNode = prev;
             if (prev)
-                prev->next = next;
+                prev->nextNode = next;
             if (next)
-                next->prev = prev;
-            old->prev = 0;
-            old->next = 0;
+                next->previousNode = prev;
+            old->previousNode = 0;
+            old->nextNode = 0;
             nodeCount--;
             RemoveNodeExtents(*(ISceneNode *)world);
         }
@@ -144,19 +135,18 @@ void CScene::AddNode_now(SModCommand &command) {
 void CScene::RemoveNode_now(SModCommand &command) {
     ISceneNode *node = (ISceneNode *)command.arg0;
     if (IsNodeInScene(node)) {
-        SceneNodeLinks *links = (SceneNodeLinks *)node;
-        SceneNodeLinks *prev = links->prev;
-        SceneNodeLinks *next = links->next;
+        ISceneNode *prev = node->previousNode;
+        ISceneNode *next = node->nextNode;
         if (firstNode == node)
-            firstNode = (ISceneNode *)next;
+            firstNode = next;
         if (lastNode == node)
-            lastNode = (ISceneNode *)prev;
+            lastNode = prev;
         if (prev)
-            prev->next = next;
+            prev->nextNode = next;
         if (next)
-            next->prev = prev;
-        links->prev = 0;
-        links->next = 0;
+            next->previousNode = prev;
+        node->previousNode = 0;
+        node->nextNode = 0;
         nodeCount--;
         CStaticObject *object = node->AsStaticObject();
         CAnimObject *anim = node->AsAnimObject();

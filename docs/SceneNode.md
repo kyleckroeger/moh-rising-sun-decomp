@@ -35,15 +35,16 @@ other derived tables, including `CStaticObject`, `CHierObject`, `CWeapon` and
 The inlined base constructors in `__15IParticleSystem` write the observer fields
 at `+4` through `+20`, including the observer's owner pointer to itself at `+16`.
 This agrees with the 24-byte `IObserver` prefix. They also zero words at `+24`
-through `+52`; which base class owns those words is not established, so no
-scene-node data members are declared.
+through `+52`. These are `ISceneNode`'s members: every derived class clears them the same way,
+and the scene links nodes through them (see [Scene node lists](#scene-node-lists)).
 
 ## Declarations
 
 `include/game/SceneNode.h` declares `ISceneNode` and `IMovingSceneNode`;
 `include/game/ParticleRecipe.h` declares `IParticleSystem`. Both use
 `#pragma interface`, like the observer headers, so no accepted object emits a
-table. The headers were generated from the table entries. Method names, parameter
+table, except that `SceneNodeDestructor.cpp` owns `ISceneNode`'s. `MovingSceneNode.h` and
+`Scene.h` hold `IMovingSceneNode` and `CScene`; `SceneNode.h` includes both. The headers were generated from the table entries. Method names, parameter
 types and constness come from the mangled symbols; enum parameter types
 `EClsnId` and `ISceneNode::EVolumeType` have placeholder members only.
 
@@ -64,7 +65,7 @@ Return types are not encoded in these symbols. They are chosen as follows:
 Callers that use a placeholder result need evidence before its declaration is
 changed.
 
-`CScene` is a member-only prefix view of the external `g_scene` object. Its named
+`CScene` (`include/game/Scene.h`) views the external `g_scene` object. Its named
 fields include the world pointer and the list heads established by the visitor
 routines below; the view is not a complete allocation declaration.
 
@@ -129,7 +130,7 @@ Most defaults are empty or return a constant: `Constrain` returns 1,
 `IMovingSceneNode::AsMovingNode` returns `this`. `GetCentroid` forwards to virtual
 `GetPosition` (slot 21). `GetTMLocalToWorld` calls the accepted
 `CMatrix::GetSlot(0)` on its output. The destructor stores `_vt.10ISceneNode` and
-calls `IObserver`'s destructor; the table stays external original data.
+calls `IObserver`'s destructor; its unit also emits the table.
 
 ## Vector defaults
 
@@ -161,7 +162,7 @@ table should be checked against it rather than assumed.
 `CScene` keeps two sweep lists at `+0xa8` and `+0xd4` (`dwi::list<ISceneNode::SExtent>`, named by
 `SweepExtents`' symbol) and two node-pair vectors at `+0x100` and `+0x118`
 (`dwi::fast_vec<CScene::UNodePair>`). `AddNodeExtents` enters a begin and an end extent for a node on
-each list, keeping four links at node `+0x20`; `RemoveNodeExtents` finds each by node and begin flag
+each list, keeping four pointers to its entries at node `+0x20`; `RemoveNodeExtents` finds each by node and begin flag
 and returns the list node to the free list. `Reset` removes every node and empties all containers,
 destroying the collisions in the vector at `+0x130`. The vectors at `+0x60`, `+0x78` and `+0x90` are
 only emptied in the code reconstructed so far, so their element types are unknown. The collision

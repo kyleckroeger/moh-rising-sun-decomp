@@ -8,7 +8,7 @@
 #include "Frustum.h"
 
 struct BSObject;
-class CCamera : public ActorMovingNode {
+class CCamera : public IMovingSceneNode {
   public:
     struct Matrix : CMatrix {
         // Inferred: one constructor with a flag; the two transforms start as the identity.

@@ -41,7 +41,7 @@ class Opcode {
 }
 }
 
-class CAnimObject : public ActorMovingNode, public EALA::Character::ChoreographerClient, public IGameObject {
+class CAnimObject : public IMovingSceneNode, public EALA::Character::ChoreographerClient, public IGameObject {
   public:
     CAnimObject();
     virtual ~CAnimObject();

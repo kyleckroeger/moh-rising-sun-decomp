@@ -11,8 +11,7 @@ static inline CMatrix *InitMatrix(CMatrix *matrix) {
     return matrix;
 }
 CProjector::CProjector(CProjectorSystemDef &def)
-    : unknown_18(0), unknown_1c(0), unknown_20(0), unknown_24(0), unknown_28(0), unknown_2c(0),
-      unknown_30(0), unknown_34(0), unknown_38(0), unknown_3c(0) {
+    : previousProjector(0), nextProjector(0) {
     CMatrix *world = InitMatrix(&localToWorld);
     InitMatrix(&projection);
     InitMatrix(&offset);

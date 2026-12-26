@@ -10,8 +10,8 @@ void CHearingVolume::Init(IMovingSceneNode *node, EClsnId id, float radius, floa
     owner = node;
     collisionId = id;
     callback = bulletCallback;
-    unknown_1c = 0;
-    unknown_18 = 0;
+    nextNode = 0;
+    previousNode = 0;
     g_scene.Add(*this, 0);
 }
 
@@ -50,10 +50,10 @@ void CHearingVolume::AttemptUpdate(float dt) {
     worldVolume.TransformedCopy(localVolume, transform);
     CVector3 minimum, maximum;
     worldVolume.GetExtents(minimum, maximum);
-    extentLowX->value = minimum.x;
-    extentLowY->value = minimum.y;
-    extentHighX->value = maximum.x;
-    extentHighY->value = maximum.y;
+    extentMinX->value = minimum.x;
+    extentMinY->value = minimum.y;
+    extentMaxX->value = maximum.x;
+    extentMaxY->value = maximum.y;
 }
 
 void CHearingVolume::CommitUpdate() { previousPosition = transform.GetPos(); }

@@ -1,4 +1,4 @@
-// CCamera::AttemptUpdate refreshes stale matrices, copies position components to four followers
+// CCamera::AttemptUpdate refreshes stale matrices, moves its four sweep entries to the position
 // and publishes the world-to-camera matrix and the position to their globals.
 #include "Camera.h"
 
@@ -14,14 +14,14 @@ void CCamera::AttemptUpdate(float) {
         UpdateWorldToClip();
     CVector3 position;
     GetPosition(position);
-    if (followers[0])
-        followers[0]->value = position.x;
-    if (followers[2])
-        followers[2]->value = position.y;
-    if (followers[1])
-        followers[1]->value = position.x;
-    if (followers[3])
-        followers[3]->value = position.y;
+    if (extentMinX)
+        extentMinX->value = position.x;
+    if (extentMinY)
+        extentMinY->value = position.y;
+    if (extentMaxX)
+        extentMaxX->value = position.x;
+    if (extentMaxY)
+        extentMaxY->value = position.y;
     g_WorldToCamera = worldToCamera;
     g_CameraPosition = position;
 }

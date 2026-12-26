@@ -52,17 +52,17 @@ void CStaticObject::BeginUpdate(float dt) {
             if (world) {
                 CVector3 min, max;
                 world->GetExtents(min, max);
-                sortMinX->value = min.x;
-                sortMinY->value = min.y;
-                sortMaxX->value = max.x;
-                sortMaxY->value = max.y;
+                extentMinX->value = min.x;
+                extentMinY->value = min.y;
+                extentMaxX->value = max.x;
+                extentMaxY->value = max.y;
             } else {
                 CVector3 position;
                 ((ISceneNode *)this)->GetPosition(position);
-                sortMinX->value = position.x;
-                sortMinY->value = position.y;
-                sortMaxX->value = position.x;
-                sortMaxY->value = position.y;
+                extentMinX->value = position.x;
+                extentMinY->value = position.y;
+                extentMaxX->value = position.x;
+                extentMaxY->value = position.y;
             }
         }
     }

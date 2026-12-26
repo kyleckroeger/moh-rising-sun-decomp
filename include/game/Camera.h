@@ -11,14 +11,6 @@ struct BSObject;
 class CCamera : public IMovingSceneNode {
 public:
     CCamera(const CCamera &);
-    // The observed IObserver prefix occupies the first 0x18 bytes.
-    unsigned char unknown_18[0x20 - 0x18];
-    // Objects whose +8 float receives a position component in AttemptUpdate.
-    struct CFollower {
-        unsigned char unknown_0[8];
-        float value;
-    } *followers[4];
-    unsigned char unknown_30[0x38 - 0x30];
     float nearClip, farClip;
     float projectionX, projectionY;
     unsigned char unknown_48[8];

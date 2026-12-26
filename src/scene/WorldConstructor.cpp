@@ -28,8 +28,7 @@ inline void CWorldObject::Pool::Init(int blockSize, int count, void *buffer) {
 }
 
 CWorldObject::CWorldObject()
-    : field_18(0), field_1c(0), lowX(0), highX(0), lowY(0), highY(0), field_30(0), field_34(0), volume(8),
-      drawEnabled(1), field_134(0), sharedLoaded(0) {
+    : volume(8), drawEnabled(1), field_134(0), sharedLoaded(0) {
     void ***slot = borrowedBlocks;
     for (int i = 0; i < 4; ++i) *slot++ = 0;
     compartments.reserve(4);
@@ -68,8 +67,6 @@ CWorldObject::CWorldObject()
     m_sCompartmentSize += 144;
     pool.Init(m_sCompartmentSize, count);
 }
-
-inline ISceneNode::~ISceneNode() {}
 
 CWorldObject::~CWorldObject() {
     ReleaseAll();

@@ -1,5 +1,4 @@
 // AI-assisted GR8E69 reconstruction. See docs/Startup.md.
-#define SCENE_NODE_MEMBERS // Must precede the first include of SceneNode.h.
 #include "CameraConstruction.h"
 #include "StartupStorage.h"
 #include "ViewportConstruction.h"

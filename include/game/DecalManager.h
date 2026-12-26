@@ -4,14 +4,12 @@
 // AI-assisted scoped view of CDecalManager; see docs/Rendering.md. Method names come from the symbol
 // table. Member names are inferred from use and only the touched offsets are established.
 #include "SceneNode.h"
-#include "SceneNodeFields.h"
 class CCollision;
 class CDrawContext;
 struct SClsnContact;
 class Decal;
 class CDecalManager : public ISceneNode {
   public:
-    SceneNodeField word18, word1c, word20, word24, word28, word2c, word30, word34; // Cleared at construction.
 #ifdef DECAL_MANAGER_STORAGE
     _STL::allocator<Decal> allocator;
 #else

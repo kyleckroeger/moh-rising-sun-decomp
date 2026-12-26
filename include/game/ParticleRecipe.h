@@ -4,7 +4,6 @@
 #include "CMatrix.h"
 #include "CVector3.h"
 #include "SceneNode.h"
-#include "MovingNodeStorage.h"
 
 // Scoped GameCube storage views established by the recipe getters/setters.
 // Names of data members and helper types are descriptive. These are prefixes,
@@ -33,7 +32,7 @@ class MeshParticleSystem;
 // Virtual slots 89-107, in the order of the original IParticleSystem table at
 // 0x802e2048. Return types repeat the accepted overrides' scoped choices or are
 // void placeholders. The zeroed prefix is relative to the scoped scene node.
-class IParticleSystem : public MovingNodeStorage {
+class IParticleSystem : public IMovingSceneNode {
   public:
     IParticleSystem();
     virtual ~IParticleSystem();

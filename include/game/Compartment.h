@@ -56,11 +56,6 @@ class CCompartment : public ISceneNode {
     virtual unsigned int IsDrawEnabled() const;
     virtual int GetLocalBoundingVolume(ISceneNode::EVolumeType) const;
     virtual int GetWorldBoundingVolume(ISceneNode::EVolumeType) const;
-#ifdef COMPARTMENT_STORAGE
-    SceneNodeField word18, word1c, word20, word24, word28, word2c, word30, word34;
-#else
-    unsigned char unknown_after_node[56 - sizeof(ISceneNode)];
-#endif
     CompartmentSymbols *symbols; // +0x38
     unsigned char unknown3c[4];
     CCDBObject collisionVolume;

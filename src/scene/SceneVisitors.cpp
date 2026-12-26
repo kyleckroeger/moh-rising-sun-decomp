@@ -2,7 +2,7 @@
 #include "SceneNode.h"
 #include "Volume.h"
 
-// Member-only views of the three intrusive links. Their offsets are established
+// Member-only views of the two typed intrusive links. Their offsets are established
 // by the original traversals; these are not complete node allocations.
 struct StaticObjectLinkView {
     unsigned char unknown_00[0x48];
@@ -10,10 +10,6 @@ struct StaticObjectLinkView {
 };
 struct LightLinkView {
     unsigned char unknown_00[0x3c];
-    ISceneNode *next;
-};
-struct SceneNodeLinkView {
-    unsigned char unknown_00[0x1c];
     ISceneNode *next;
 };
 
@@ -39,7 +35,7 @@ bool CScene::VisitAllNodesInVolume(dwi::IVisitor<ISceneNode> &visitor,
                                  const IVolume &volume,
                                  ISceneNode::EVolumeType type, bool skipWorld) {
     ISceneNode *node = firstNode;
-    for (; node; node = reinterpret_cast<SceneNodeLinkView *>(node)->next) {
+    for (; node; node = node->nextNode) {
         if (skipWorld && node->AsWorldObject())
             continue;
         CCollision collision;

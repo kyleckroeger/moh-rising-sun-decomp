@@ -55,9 +55,6 @@ class CWorldObject : public ISceneNode {
         }
         void Init(int blockSize, int count, void *buffer = 0);
     };
-    int field_18, field_1c;
-    void *lowX, *highX, *lowY, *highY;
-    int field_30, field_34;
     Pool pool;
     dwi::list<CCompartment *> compartments;
     dwi::list<SRequest> requests;

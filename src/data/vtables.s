@@ -511,21 +511,6 @@ end_table _vt.7CScreen
 
 # Scene nodes and particles
 
-begin_table _vt.10ISceneNode
-    scene_lifetime type=10ISceneNode
-    scene_begin
-    scene_collision
-    scene_commit
-    scene_bounds
-    scene_axes
-    scene_visibility
-    scene_script
-    scene_node_casts
-    scene_player_casts
-    scene_other_casts
-    scene_properties
-end_table _vt.10ISceneNode
-
 begin_table _vt.15CParticleSystem
     scene_lifetime mark=15CParticleSystem, type=15CParticleSystem, destroy=15CParticleSystem, event=15CParticleSystem
     scene_begin begin=15CParticleSystem

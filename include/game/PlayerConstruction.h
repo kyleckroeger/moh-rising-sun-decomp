@@ -4,7 +4,6 @@
 #ifndef GAME_PLAYER_CONSTRUCTION_H
 #define GAME_PLAYER_CONSTRUCTION_H
 #pragma interface
-#define SCENE_NODE_MEMBERS // Must precede the first include of SceneNode.h.
 #include "profile.h"
 #include <map>
 #include "MovingNodeConstruction.h"
@@ -42,7 +41,7 @@ struct PlayerConstraints {
     }
 };
 
-class CPlayerObject : public ActorMovingNode {
+class CPlayerObject : public IMovingSceneNode {
   public:
     static void operator delete(void *);
     CPlayerObject();

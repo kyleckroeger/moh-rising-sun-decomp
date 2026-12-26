@@ -32,17 +32,17 @@ void CCollisionVolume::BeginUpdate(float) {
         CVector3 low;
         CVector3 high;
         volume->GetExtents(low, high);
-        extentLowX->value = low.x;
-        extentLowY->value = low.y;
-        extentHighX->value = high.x;
-        extentHighY->value = high.y;
+        extentMinX->value = low.x;
+        extentMinY->value = low.y;
+        extentMaxX->value = high.x;
+        extentMaxY->value = high.y;
     } else {
         CVector3 position;
         GetPosition(position);
-        extentLowX->value = position.x;
-        extentLowY->value = position.y;
-        extentHighX->value = position.x;
-        extentHighY->value = position.y;
+        extentMinX->value = position.x;
+        extentMinY->value = position.y;
+        extentMaxX->value = position.x;
+        extentMaxY->value = position.y;
     }
 }
 

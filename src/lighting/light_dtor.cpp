@@ -1,7 +1,6 @@
 // CLight's destructor and the update that follows a parent's transform.
 #include "Light.h"
 
-inline ISceneNode::~ISceneNode() {}
 
 CLight::~CLight() {
 }

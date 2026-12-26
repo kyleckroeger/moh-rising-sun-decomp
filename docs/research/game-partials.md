@@ -62,8 +62,8 @@ display functions, `PlayVibrationEvent`, `Soldier_GetObjInfo`,
 `GbaThreadMain` from 79.38% to 99.11%.
 
 - **Real classes.** The player and screen constructors use classes with bases and
-  members in place of storage and helper calls. The members of `ISceneNode` appear only
-  under the `SCENE_NODE_MEMBERS` macro, so other units are unaffected.
+  members in place of storage and helper calls. `ISceneNode` declares its own
+  members, shared by every derived class.
 - **Joined source.** [`display_prompts.cpp`](../../src/script/display_prompts.cpp) holds
   four neighboring functions that share one constant pool.
 - **Named flag.** The three prompt functions name `g_bCoopMultiplayer` through a

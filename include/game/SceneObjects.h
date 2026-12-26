@@ -175,13 +175,8 @@ class CStaticObject {
         unsigned int aimEnabled : 1;    // Bit 19; InitAim. Descriptive.
         unsigned int unknown_low : 19;
     };
-    // The four sort-list nodes at +0x20; each keeps a bound as a float at +8. Names descriptive.
-    struct SortNode {
-        unsigned char unknown_0[8];
-        float value;
-    };
     unsigned char unknown_0[0x20];
-    SortNode *sortMinX, *sortMaxX, *sortMinY, *sortMaxY; // +0x20
+    ISceneNode::SExtent *extentMinX, *extentMaxX, *extentMinY, *extentMaxY; // +0x20
     unsigned char unknown_30[0x4c - 0x30];
     void *model;          // +0x4c; drawing is skipped while it is null.
     CMatrix transform;    // +0x50
@@ -394,12 +389,8 @@ class CAnimObject {
     void Pitch(float);
     void Roll(float);
     void SetBasis(const CVector3 &, const CVector3 &, const CVector3 &);
-    struct ExtentNode {
-        unsigned char unknown_0[8];
-        float value;
-    };
     unsigned char unknown_0[0x20];
-    ExtentNode *sortMinX, *sortMaxX, *sortMinY, *sortMaxY; // +0x20
+    ISceneNode::SExtent *extentMinX, *extentMaxX, *extentMinY, *extentMaxY; // +0x20
     unsigned char unknown_30[0x44 - 0x30];
     int field_44; // +0x44; cleared by Init.
     int field_48; // +0x48; cleared by Init.
