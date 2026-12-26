@@ -1,18 +1,25 @@
 {
   "id": "handler_pausepreferences",
-  "source": "src/frontend/handler_pausepreferences.cpp",
+  "source": "src/frontend/handlerPausePreferences.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
@@ -23,8 +30,8 @@
     },
     {
       "name": ".rodata",
-      "address": "0x802b4938",
-      "size": 316
+      "address": "0x802b48a8",
+      "size": 460
     }
   ],
   "functions": [
@@ -36,24 +43,24 @@
     }
   ],
   "externals": {
-    "DebugMsg__FPCce": "0x80279094",
+    "FEHashUpper__FPCc": "0x800499a4",
+    "g_PauseScreen": "0x802f8040",
+    "RestartLevel__10CPauseMenu": "0x8017e1f4",
+    "g_Shell": "0x802f4420",
+    "g_bCoopMultiplayer": "0x802c1b2c",
+    "g_GameSettings": "0x802f80c8",
+    "GetSaveData__C13CGameSettingsUiUi": "0x801710f0",
+    "SetScript__14PackageHandlerP9FEPackagePCcT2": "0x80187d54",
     "DisableButton__14PackageHandlerP9FEPackagePCc": "0x8018786c",
     "EnableButton__14PackageHandlerP9FEPackagePCc": "0x8018780c",
-    "FEHashUpper__FPCc": "0x800499a4",
+    "g_Objectives": "0x803e81a4",
+    "UpdateUI__17CPlayerObjectivesP9FEPackage": "0x8017c250",
     "FindObjectByName__9FEPackagePCc": "0x80051238",
     "FindScript__C8FEObjectUl": "0x80050428",
-    "GetSaveData__C13CGameSettingsUiUi": "0x801710f0",
-    "MPRestartLevel__10CPauseMenu": "0x8017e230",
-    "QuitToShell__10CPauseMenub": "0x8017e174",
-    "RestartLevel__10CPauseMenu": "0x8017e1f4",
     "SetCurrentScript__8FEObjectP8FEScript": "0x800507b4",
-    "SetScript__14PackageHandlerP9FEPackagePCcT2": "0x80187d54",
-    "UpdateUI__17CPlayerObjectivesP9FEPackage": "0x8017c250",
-    "g_GameSettings": "0x802f80c8",
-    "g_Objectives": "0x803e81a4",
-    "g_PauseScreen": "0x802f8040",
-    "g_Shell": "0x802f4420",
-    "g_bCoopMultiplayer": "0x802c1b2c"
+    "DebugMsg__FPCce": "0x80279094",
+    "MPRestartLevel__10CPauseMenu": "0x8017e230",
+    "QuitToShell__10CPauseMenub": "0x8017e174"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

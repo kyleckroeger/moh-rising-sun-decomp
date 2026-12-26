@@ -1,9 +1,15 @@
 // HandlerPausePreferences, the pause menu screens; see docs/Frontend.md.
+#include "FEString.h"
+#include "profile.h"
+#include <map>
+#include "FESimpleImage.h"
+#include "FEImage.h"
 #include "PackageHandlers.h"
 #include "GameSettings.h"
 #include "GameSettingsViews.h"
 #include "PauseMenu.h"
 #include "Objectives.h"
+
 void DebugMsg(const char *, ...);
 int HandlerPausePreferences::HandleEvent(unsigned int event, FEObject *, unsigned long) {
     if (event == FEHashUpper("Quit Game")) {
