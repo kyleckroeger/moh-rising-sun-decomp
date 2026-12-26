@@ -22,7 +22,7 @@ void CPlayerWeaponObject::DrawWeapon(CDrawContext &context, void **parameters) {
         angle = (self->field_380 * 0.017453294f) * self->player->fov;
     else
         angle = (self->field_380 * 0.017453294f) * DEFAULT_FOV;
-    CCamera camera(*(CCamera *)&self->player->clip);
+    CCamera camera(self->player->camera);
     if (g_NumPlayers == 2) {
         if (g_PauseScreen.paused) {
             camera.SetPerspective(tanf(angle), tanf(angle * CCamera::ASPECT_4x3));
@@ -68,7 +68,7 @@ void CPlayerWeaponObject::DrawWeapon(CDrawContext &context, void **parameters) {
             draw = 0;
         }
     }
-    if (!g_scene.GetPlayer(0)->letterbox && draw)
+    if (!g_scene.GetPlayer(0)->hud.letterboxState && draw)
         CAnimObject::DrawMesh(context, parameters);
     weaponContext->End();
     g_screen.DeleteDrawContext(weaponContext);

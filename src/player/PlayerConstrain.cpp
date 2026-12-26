@@ -4,9 +4,9 @@
 #include "Bullet.h"
 extern "C" float sqrtf(float);
 void CPlayerObject::UpdateCollisionVolumes() {
-    ((CVolCapsule *)worldVolume)->CVolCapsule::TransformedCopy(*(IVolume *)localVolume, localToWorld);
+    worldCapsule.CVolCapsule::TransformedCopy(localCapsule, localToWorld);
     CVector3 minimum, maximum;
-    ((CVolCapsule *)worldVolume)->CVolCapsule::GetExtents(minimum, maximum);
+    worldCapsule.CVolCapsule::GetExtents(minimum, maximum);
     extentMinX->value = minimum.x;
     extentMinY->value = minimum.y;
     extentMaxX->value = maximum.x;
@@ -35,7 +35,7 @@ int CPlayerObject::Constrain(float scale) {
     float one = 1.0f;
     float weight = pathBits.peeking ? 0.0f : 1.0f;
     float other = pathBits.peeking ? 0.0f : 1.0f;
-    int satisfied = ((CClsnConstraintsBase *)constraints)->SatisfyConstraints(localToWorld, one, weight, other);
+    int satisfied = constraints.SatisfyConstraints(localToWorld, one, weight, other);
     flags.bit20 = satisfied ^ 1;
     CVector3 moved;
     CVector3 end = localToWorld.GetPos();

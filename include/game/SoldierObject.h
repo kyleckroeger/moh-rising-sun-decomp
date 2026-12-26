@@ -185,8 +185,8 @@ class CSoldierObject : public CAnimObject {
     float upperZAngleMin;   // +0xb78; descriptive.
     float upperZAngleMax;   // +0xb7c
     float moveBlend;        // +0xb80; descriptive.
-    CWeapon *weapons[1];    // +0xb84; slot table, indexed by slot number (extent unknown).
-    unsigned char unknown_b88[0xba0 - 0xb88];
+    CWeapon *weapons[4];    // +0xb84; CAnimatedPlayer::Init clears all four.
+    unsigned char unknown_b94[0xba0 - 0xb94];
     // Eight 112-byte attach slots, up to the next member; field names are descriptive.
     struct AttachSlot {
         CStaticObject *object;

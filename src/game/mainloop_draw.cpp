@@ -27,13 +27,7 @@ extern CDrawContext *g_pDrawContext;
 class PopUpMessageHandler { public: void PopUpMessageHandler_Loop(float); };
 extern PopUpMessageHandler *g_pPopUpMessageHandler;
 
-class CFader {
-  public:
-    static void Update(float);
-    static bool IsFading();
-    static void FadeOut(CColor, float);
-    static CColor BLACK;
-};
+#include "Fader.h"
 void WaitScreen();
 void UpdateXFilesText(float);
 
@@ -69,8 +63,8 @@ inline void CFog::Enable(bool enable) {
 }
 
 static inline void DrawLetterbox(int i, float dt) {
-    if (g_scene.GetPlayer(i)->letterbox && g_inputMgr.IsReady(i))
-        g_scene.GetPlayer(i)->Hud().Draw(dt);
+    if (g_scene.GetPlayer(i)->hud.letterboxState && g_inputMgr.IsReady(i))
+        g_scene.GetPlayer(i)->hud.Draw(dt);
 }
 
 static inline void InitializeIdentity(CMatrix &matrix) {
@@ -101,7 +95,7 @@ void Gameloop_Draw(float dt) {
                 i = (signed char)g_PauseScreen.controllingPlayer;
             CPlayerObject *player = g_scene.GetPlayer(i);
             g_viewport.SetView(player->viewWord);
-            CCamera &camera = *(CCamera *)player->camera;
+            CCamera &camera = player->camera;
             if (IsPaused(g_PauseScreen)) {
                 float fov = player->fov * 0.0174532942f;
                 camera.SetPerspective(fov, fov * CCamera::ASPECT_4x3);
@@ -112,13 +106,13 @@ void Gameloop_Draw(float dt) {
             for (int i = 0; i < g_NumPlayers; ++i) {
                 SetView(i);
                 CPlayerObject *player = g_scene.GetPlayer(i);
-                BeginScene(*(CCamera *)player->camera);
+                BeginScene(player->camera);
                 g_pDrawContext->End();
             }
         }
     } else {
         CPlayerObject *player = g_scene.GetPlayer(0);
-        BeginScene(*(CCamera *)player->camera);
+        BeginScene(player->camera);
     }
     if (!g_bInMultiplayerMode && !g_bCoopMultiplayer)
         g_pDrawContext->End();
@@ -143,10 +137,10 @@ void Gameloop_Draw(float dt) {
                 saved = g_viewport;
                 if (!g_GameFlow.levelIsShell && !IsPaused(g_PauseScreen)) {
                     if (g_inputMgr.IsReady(i)) {
-                        g_scene.GetPlayer(i)->Hud().Draw(dt);
+                        g_scene.GetPlayer(i)->hud.Draw(dt);
                         if (g_NumPlayers == 3 && i == 2) {
                             g_viewport = g_mpViewports[g_iActiveViewPort + 2];
-                            g_scene.GetPlayer(0)->Hud().DrawFragCount(true, false);
+                            g_scene.GetPlayer(0)->hud.DrawFragCount(true, false);
                         }
                     }
                 } else {
@@ -161,7 +155,7 @@ void Gameloop_Draw(float dt) {
         g_screen.GetOrthographicDrawContext()->Begin(0);
         if (!g_GameFlow.levelIsShell && !IsPaused(g_PauseScreen)) {
             if (g_inputMgr.IsReady(0)) {
-                g_scene.GetPlayer(0)->Hud().Draw(dt);
+                g_scene.GetPlayer(0)->hud.Draw(dt);
                 if (!g_GameFlow.levelIsShell && !g_GameSettings.GetCurrentSavePointID())
                     UpdateXFilesText(dt);
             }

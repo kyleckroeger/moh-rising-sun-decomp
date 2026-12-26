@@ -93,7 +93,7 @@ extern _spritepolyvert CompassVerts[24];
 void MathFunRotateAboutY(float *, float *, float);
 
 // True while the player's health meter flashes. Name inferred.
-static inline bool Flashing(HudPlayerState *p) { return p->flashTime > 0.0f; }
+static inline bool Flashing(CPlayerObject *p) { return p->spawnProtectTime > 0.0f; }
 
 void CHeadsUpDisplay::DrawCompass() {
     if (unknown7d0 * unknown7c8 <= 0.0f)
@@ -163,7 +163,7 @@ void CHeadsUpDisplay::DrawCompass() {
         }
         compassEdgeSprite->DrawPoly(TempVerts, 24, CSprite::Triangles);
     } else {
-        int hidden = (((HudPlayerState *)player)->flags >> 29) & 1;
+        bool hidden = player->flags.headingOverride;
         if (!hidden) {
             float x, y;
             GetCompassPosition(x, y, compassScale);
@@ -206,8 +206,8 @@ void CHeadsUpDisplay::DrawCompass() {
         TempVerts[i].color.b = blue;
         float fade = unknown7c8 * 255.0f;
         TempVerts[i].color.a = (int)(unknown7d0 * fade);
-        if (Flashing((HudPlayerState *)player)) {
-            float flash = (unsigned int)((HudPlayerState *)player)->flashTime % 20 > 10 ? 1.0f : 0.0f;
+        if (Flashing(player)) {
+            float flash = (unsigned int)player->spawnProtectTime % 20 > 10 ? 1.0f : 0.0f;
             float fade = unknown7c8 * 255.0f;
             TempVerts[i].color.a = (int)(flash * fade);
         }

@@ -5,22 +5,21 @@
 extern void FreeBoxVolume(void *);
 extern void FreeAnimatedVolume(void *);
 void CAnimatedPlayer::CleanUp() {
-    if (localVolume) {
-        FreeAnimatedVolume(localVolume);
+    if (localVolumeType0) {
+        FreeAnimatedVolume(localVolumeType0);
     }
-    if (worldVolume) {
-        FreeAnimatedVolume(worldVolume);
+    if (worldVolumeType0) {
+        FreeAnimatedVolume(worldVolumeType0);
     }
-    if (localBox) {
-        FreeBoxVolume(localBox);
+    if (localVolumeType3) {
+        FreeBoxVolume(localVolumeType3);
     }
-    if (worldBox) {
-        FreeBoxVolume(worldBox);
+    if (worldVolumeType3) {
+        FreeBoxVolume(worldVolumeType3);
     }
-    CSoldierObject *soldier = (CSoldierObject *)this;
-    soldier->RemoveWeapons();
-    int slot = soldier->GetAttachPoint("head");
-    if (slot != -1 && soldier->attachSlots[slot].active && !soldier->attachSlots[slot].keepObject) {
-        CStaticObjectFactory::DeallocateStaticObject(soldier->attachSlots[slot].object);
+    RemoveWeapons();
+    int slot = GetAttachPoint("head");
+    if (slot != -1 && attachSlots[slot].active && !attachSlots[slot].keepObject) {
+        CStaticObjectFactory::DeallocateStaticObject(attachSlots[slot].object);
     }
 }

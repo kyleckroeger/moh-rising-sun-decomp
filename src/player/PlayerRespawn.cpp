@@ -11,8 +11,8 @@ extern int g_bMPEndLevel;
 extern int RESPAWN_FIRE_DELAY;
 void RestartPlayer(CPlayerObject *, bool, unsigned char);
 int BSObjectTriggerEvent(BSObject *, unsigned short, void *, BSObject *, bool);
-#define BOX (*(CVolBox *)boxStorage)
-#define CAPSULE (*(CVolCapsule *)localVolume)
+#define BOX localBoxVolume
+#define CAPSULE (localCapsule)
 void CPlayerObject::Respawn() {
     if (g_bMPEndLevel) return;
     int none = -1;
@@ -90,5 +90,5 @@ void CPlayerObject::Respawn() {
     if (previous && currentWeapon != previous) CycleWeapon(1, previous->weapon->crc);
     RestartPlayer(this, false, data->restartIndex);
     BSObjectTriggerEvent(script, 132, 0, 0, false);
-    field_d54 = 119.879990f;
+    spawnProtectTime = 119.879990f;
 }

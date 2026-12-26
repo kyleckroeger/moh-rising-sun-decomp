@@ -87,7 +87,7 @@ int CImpact::DamageClosestObject() {
     }
     if (closest->AsPlayerObject()) {
         CPlayerObject *player = closest->AsPlayerObject();
-        if ((g_bInMultiplayerMode || g_bCoopMultiplayer) && !(player->field_d54 <= 0.0f))
+        if ((g_bInMultiplayerMode || g_bCoopMultiplayer) && !(player->spawnProtectTime <= 0.0f))
             info->damage = 0.0f;
         CVector3 right;
         closest->GetRightward(right);
@@ -149,15 +149,15 @@ bool CImpact::Visit(ISceneNode &node) {
         CVector3 forward;
         if (source->AsPlayerObject()) {
             CPlayerObject *player = source->AsPlayerObject();
-            ((CCamera *)&player->clip)->GetForward(forward);
-            ((CCamera *)&player->clip)->GetPosition(origin);
+            player->GetCamera()->GetForward(forward);
+            player->GetCamera()->GetPosition(origin);
         } else {
             source->GetForward(forward);
             source->GetPosition(origin);
             origin += CVector3(0.0f, 0.0f, 0.75f);
         }
         if (node.AsPlayerObject()) {
-            ((CCamera *)&node.AsPlayerObject()->clip)->GetPosition(target);
+            node.AsPlayerObject()->GetCamera()->GetPosition(target);
             target -= CVector3(0.0f, 0.0f, 0.5f);
         } else {
             node.GetPosition(target);
@@ -192,8 +192,8 @@ bool CImpact::Visit(ISceneNode &node) {
             if (node.AsSoldierObject() && node.GetAIObject() && !node.GetAIObject()->team)
                 return false;
             CPlayerObject *player = source->AsPlayerObject();
-            ((CCamera *)&player->clip)->GetForward(forward);
-            ((CCamera *)&player->clip)->GetPosition(origin);
+            player->GetCamera()->GetForward(forward);
+            player->GetCamera()->GetPosition(origin);
         } else {
             if (source->AsSoldierObject() && node.AsStaticObject())
                 return false;

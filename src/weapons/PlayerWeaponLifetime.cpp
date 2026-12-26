@@ -1,5 +1,5 @@
 // AI-assisted GR8E69 reconstruction. See docs/SceneObjects.md.
-#include "ActorConstruction.h"
+#include "PlayerWeaponObject.h"
 
 CPlayerWeaponObject::CPlayerWeaponObject() {
     field_44 = 0;
@@ -10,7 +10,7 @@ CPlayerWeaponObject::CPlayerWeaponObject() {
     worldVolumeType3 = 0;
     worldVolumeType0 = 0;
     script = 0;
-    collisionId = -1;
+    collisionId = (EClsnId)-1;
     aimOverlay = 0;
     crosshair = 0;
     muzzleFlash = 0;

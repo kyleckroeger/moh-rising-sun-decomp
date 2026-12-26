@@ -3,16 +3,12 @@
 #include <map>
 #include "CameraShake.h"
 #include "SceneObjects.h"
-typedef _STL::map<int, CPlayerWeaponObject *> PlayerWeaponMap;
-// CPlayerObject's view keeps the map as raw storage so that other users need no STL headers.
-#define WEAPONS ((const PlayerWeaponMap *)weaponMap)
-#define MUTABLE_WEAPONS ((PlayerWeaponMap *)weaponMap)
 #include "MathFun.h"
 #include "ScriptTimers.h"
 #include "Weapon.h"
 void CPlayerObject::SetScript(BSObject *object) {
     script = object;
-    for (PlayerWeaponMap::iterator it = MUTABLE_WEAPONS->begin(); it != MUTABLE_WEAPONS->end(); ++it) {
+    for (WeaponMap::iterator it = weaponMap.begin(); it != weaponMap.end(); ++it) {
         CPlayerWeaponObject *weapon = it->second;
         if (weapon) ((CAnimObject *)weapon)->SetScript(object);
     }

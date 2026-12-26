@@ -1,5 +1,6 @@
 // AI-assisted reconstruction from GR8E69. See docs/GameLoop.md.
 #include "GameLoop.h"
+#include "Projector.h"
 #include "LevelPlayer.h"
 #include "LoopViewport.h"
 #include "LevelAllocationScope.h"
@@ -9,7 +10,6 @@
 #include "PauseMenu.h"
 #include "ShellManager.h"
 #include "ParticleClock.h"
-#include "Projector.h"
 #include "DecalManager.h"
 #include "Objectives.h"
 #include "GameSettingsViews.h"
@@ -118,7 +118,7 @@ void Gameloop_LoadLevel_Fixup_Phase07() {
             unsigned char *view = (unsigned char *)MPSetup() + offset + sizeof(SMPPlayerData);
             g_pPlayers[i]->viewWord = *view;
             g_iActiveViewPort |= 1 << *view;
-            g_pPlayers[i]->field_1c50 = g_pPlayers[i];
+            g_pPlayers[i]->hud.player = g_pPlayers[i];
             RestartPlayer(g_pPlayers[i], true, data->restartIndex);
             g_pPlayers[i]->InitMultiplayer(data, false);
             g_scene.AddPlayer(g_pPlayers[i]);
@@ -140,11 +140,11 @@ void Gameloop_LoadLevel_Fixup_Phase07() {
         g_pPlayers[0]->playerIndex = 0;
         g_scene.AddPlayer(g_pPlayers[0]);
         g_pPlayers[0]->viewWord = 0;
-        g_pPlayers[0]->field_1c50 = g_pPlayers[0];
+        g_pPlayers[0]->hud.player = g_pPlayers[0];
         FindPlayerStartTriggerAndCreatePlayer(0, g_GameSettings.GetCurrentSavePointID());
     }
     for (int i = 0; i < g_NumPlayers; ++i) {
-        CCamera &camera = *(CCamera *)g_pPlayers[i]->camera;
+        CCamera &camera = g_pPlayers[i]->camera;
         SetupClip(camera);
         float angle = DEFAULT_FOV * 0.017453294f;
         camera.SetPerspective(angle, angle * CCamera::ASPECT_4x3);

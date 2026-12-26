@@ -94,9 +94,8 @@ the spare view to draw player zero's frag count. The final draw pass uses the
 local identity matrix at `0x803e6b60` and its guard at `0x803e6ba0`. The
 matrix, guard and other external storage stay in the original context.
 
-`LevelPlayer.h` is a bounded view of the Phase07 allocation. Camera and HUD
-offsets agree with the separate gameplay views. Padding after the HUD and
-the words cleared during restart do not establish complete member types.
+The Phase07 allocation is a `CPlayerObject`; `LevelPlayer.h` adds only the two
+node words cleared during restart, whose meaning is not established.
 `Gameloop_Restart` reinitializes existing players and waits for both streaming
 and one-shot audio. A multiplayer restart request skips the end screen in
 `Gameloop_Level_Epilogue`. Its movie suffix shares the intro player's literal.

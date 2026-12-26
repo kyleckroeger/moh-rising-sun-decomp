@@ -51,7 +51,7 @@ void Gameloop_Restart() {
     CLight::ResetClass();
     g_scene.Reset();
     ClearLinks(&g_camera);
-    ClearLinks(g_pPlayers[0]->camera);
+    ClearLinks(&g_pPlayers[0]->camera);
     g_scene.SetCamera(&g_camera);
     CGlare::ResetClass();
     CSkyBox *sky = CSkyBox::GetInstance();
@@ -73,7 +73,7 @@ void Gameloop_Restart() {
         BotRestart();
     g_Objectives.Reset();
     g_LoopState = 1;
-    g_BSGOPlayer.field38 = 0;
+    g_BSGOPlayer.sceneNode = 0;
     AI::Restart();
     BSUtilInitScriptingSystem(true);
     if (g_bInMultiplayerMode) {
@@ -82,10 +82,10 @@ void Gameloop_Restart() {
             SMPPlayerData *data = (SMPPlayerData *)((char *)MPSetup() + offset);
             g_pPlayers[i]->ReInit();
             g_pPlayers[i]->playerIndex = i;
-            g_pPlayers[i]->links.ResetLinks();
+            ResetNodeLinks(g_pPlayers[i]);
             g_pPlayers[i]->viewWord = *((unsigned char *)(data + 1));
-            ScriptPlayerView &script = g_pPlayers[i]->script;
-            script.Reset();
+            BSGO_Player &script = g_pPlayers[i]->scriptObject;
+            script.sceneNode = 0;
             g_inputMgr.SetBlockVibrations(false, i);
             RestartPlayer(g_pPlayers[i], true, data->restartIndex);
             g_pPlayers[i]->InitMultiplayer(data, false);
@@ -101,8 +101,8 @@ void Gameloop_Restart() {
         g_MPShowScoreTimer = 1.0f;
     } else {
         g_pPlayers[0]->ReInit();
-        g_pPlayers[0]->links.ResetLinks();
-        g_pPlayers[0]->script.field38 = 0;
+        ResetNodeLinks(g_pPlayers[0]);
+        g_pPlayers[0]->scriptObject.sceneNode = 0;
         g_scene.AddPlayer(g_pPlayers[0]);
         FindPlayerStartTriggerAndCreatePlayer(0, g_GameSettings.GetCurrentSavePointID());
     }

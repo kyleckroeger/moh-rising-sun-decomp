@@ -19,7 +19,7 @@ void CPlayerObject::OnCollision(const CCollision &collision) {
         return;
     float speedSquared = acceleration.LengthSquared();
     if (!other->AsSoldierObject() || !(speedSquared <= 0.002f * 0.002f))
-        ((CClsnConstraintsBase *)constraints)->AddConstraints(collision, first);
+        constraints.AddConstraints(collision, first);
     float sign = first ? -1.0f : 1.0f;
     if (!other->AsSoldierObject() && !other->AsPlayerObject()) {
         for (SClsnContact *hit = collision.contacts; hit; hit = hit->next) {

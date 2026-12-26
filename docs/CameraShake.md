@@ -6,10 +6,10 @@ and verification.
 
 ## Declarations
 
-`include/game/CameraShake.h` declares `CPlayerObject::CCameraShake` (36 bytes: eight
+`include/game/PlayerObject.h` declares `CPlayerObject::CCameraShake` (36 bytes: eight
 floats, then its table pointer at `+32`, because the class declares data before its
 virtual destructor; the table is `_vt.Q213CPlayerObject12CCameraShake` at
-`0x802e5030`) and a scoped `CPlayerObject` view: a flag word at `+0xd4c`, the main
+`0x802e5030`) inside `CPlayerObject`: a flag word at `+0xd4c`, the main
 shake at `+0xd58`, the background shake at `+0xd7c` and three motion-shake floats at
 `+0xda0`. Field names are descriptive.
 

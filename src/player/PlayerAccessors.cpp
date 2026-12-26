@@ -1,8 +1,8 @@
 // AI-assisted reconstruction from GR8E69; see docs/PlayerObject.md.
 #include "CameraShake.h"
 BSObject *CPlayerObject::GetScriptObject() const { return (BSObject *)script; }
-CAIDoodad *CPlayerObject::GetAIDoodad() { return (CAIDoodad *)aiDoodad; }
-const CAIDoodad *CPlayerObject::GetAIDoodad() const { return (const CAIDoodad *)aiDoodad; }
+CAIDoodad *CPlayerObject::GetAIDoodad() { return &aiDoodad; }
+const CAIDoodad *CPlayerObject::GetAIDoodad() const { return &aiDoodad; }
 CPlayerObject *CPlayerObject::AsPlayerObject() { return this; }
 const CPlayerObject *CPlayerObject::AsPlayerObject() const { return this; }
 void CPlayerObject::SetCollisionId(EClsnId id) { collisionId = id; }

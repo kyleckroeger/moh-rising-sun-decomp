@@ -50,16 +50,16 @@ void CPlayerObject::Init() {
     body = 0;
     weaponList = 0;
     field_d48 = 0;
-    CVolCapsule &capsule = *(CVolCapsule *)localVolume;
+    CVolCapsule &capsule = localCapsule;
     capsule.radius = 0.39f;
     field_270 = 1.1f;
     capsule.line = CLine3(CVector3(0.0f, 0.0f, 0.0f), CVector3(0.0f, 0.0f, field_270));
     ((IMovingSceneNode *)this)->Reset();
-    ((CVolBox *)boxStorage)->SetBasis(CVector3(1.0f, 0.0f, 0.0f), CVector3(0.0f, 1.0f, 0.0f), CVector3(0.0f, 0.0f, 1.0f));
-    ((CVolBox *)boxStorage)->SetWidth(0.75f);
-    ((CVolBox *)boxStorage)->SetHeight(1.5f);
-    ((CVolBox *)boxStorage)->SetDepth(0.6f);
-    ((CVolBox *)boxStorage)->SetCenter(CVector3(0.25f, 0.7f, -0.1f));
+    localBoxVolume.SetBasis(CVector3(1.0f, 0.0f, 0.0f), CVector3(0.0f, 1.0f, 0.0f), CVector3(0.0f, 0.0f, 1.0f));
+    localBoxVolume.SetWidth(0.75f);
+    localBoxVolume.SetHeight(1.5f);
+    localBoxVolume.SetDepth(0.6f);
+    localBoxVolume.SetCenter(CVector3(0.25f, 0.7f, -0.1f));
     if (!g_bInMultiplayerMode) {
         LevelFileContentsStruct_ *resource = TLT_FindNextResourceByType((TLTResourceID)33, 0);
         while (resource) {
@@ -81,7 +81,7 @@ void CPlayerObject::Init() {
     field_e88 = 0;
     pathBits.bit26 = 0;
     flags.flag24 = 0;
-    ((CHearingVolume *)((char *)this + 0xc60))->Init((IMovingSceneNode *)this, (EClsnId)8, 3.0f, 0.5f, PlayBulletWhizBys);
+    hearing.Init(this, (EClsnId)8, 3.0f, 0.5f, PlayBulletWhizBys);
     g_cScreenWidth = CScreen::m_sWidth;
     g_cScreenHeight = CScreen::m_sHeight;
     flags.canCrouch = 1;
@@ -124,7 +124,7 @@ void CPlayerObject::Init() {
     pathBits.noShells = 0;
     fovRate = 0.0f;
     fovMode = 0;
-    field_d54 = 0.0f;
+    spawnProtectTime = 0.0f;
     peekBase = CVector3(0.0f, 0.0f, 0.0f);
     field_e58 = 0.0f;
     field_10c2 = 0;
@@ -180,5 +180,5 @@ void CPlayerObject::Init() {
     lookAt.Disable();
     ((RestartFields *)this)->field_1f10 = -1;
     if (g_bInMultiplayerMode)
-        ((TargetFind *)((char *)this + 0x1d30))->Enable(this);
+        targetFind.Enable(this);
 }

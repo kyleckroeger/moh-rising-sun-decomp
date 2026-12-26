@@ -33,7 +33,7 @@ void CPlayerObject::AimAdjust::UpdateTarget(const CCamera &camera) {
     CVector3 end = eye;
     end += offset;
     CLine3 line(eye, end);
-    if (!subject) {
+    if (!node.GetSubject()) {
         ISubject *ally = 0;
         const float nearestT = 0.005f;
         float bestEnemy = 10.0f;
@@ -62,17 +62,13 @@ void CPlayerObject::AimAdjust::UpdateTarget(const CCamera &camera) {
             } else {
                 if (distance >= bestEnemy) continue;
                 bestEnemy = distance;
-                link.Unlink();
-                subject = (ISubject *)soldier;
-                ((ISubject *)soldier)->AddObserver((IObserver *)this);
+                node.Assign((ISubject *)soldier);
                 field_40 = 1;
                 target = nearest;
             }
         }
-        if (!subject && ally) {
-            link.Unlink();
-            subject = ally;
-            ally->AddObserver((IObserver *)this);
+        if (!node.GetSubject() && ally) {
+            node.Assign(ally);
         }
     }
     if (!field_40) {
@@ -88,18 +84,16 @@ void CPlayerObject::AimAdjust::UpdateTarget(const CCamera &camera) {
         lastTarget = target;
         field_40 = 1;
     } else {
-        int zero;
         CVector3 position = lastTarget;
         float t;
         CVector3 *aim;
-        if (HasSubject()) {
-            if (((ISceneNode *)subject)->GetAIObject()->GetAIStatusVar((aistatus_var)0) <= 0) {
-                zero = 0;
-                link.Unlink();
-                field_40 = zero;
-                goto clear;
+        if (node) {
+            if (node->GetAIObject()->GetAIStatusVar((aistatus_var)0) <= 0) {
+                node.Assign(0);
+                field_40 = 0;
+                return;
             }
-            ((ISceneNode *)subject)->GetPosition(position);
+            node->GetPosition(position);
         }
         aim = &target;
         line.GetProjection(position, *aim, t);
@@ -108,10 +102,7 @@ void CPlayerObject::AimAdjust::UpdateTarget(const CCamera &camera) {
             SetSub(away, position, *aim);
             if (away.x * away.x + away.y * away.y + away.z * away.z <= 400.0f) return;
         }
-        zero = 0;
-        field_40 = zero;
-        link.Unlink();
-    clear:
-        subject = (ISubject *)zero;
+        field_40 = 0;
+        node.Assign(0);
     }
 }

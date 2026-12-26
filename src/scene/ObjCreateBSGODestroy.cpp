@@ -9,10 +9,7 @@
 
 void DestroyBSObject(BSObject *);
 void FreeBoxVolume(void *);
-class CPlayerObject {
-  public:
-    void CleanUp();
-};
+#include "PlayerObject.h"
 
 void *BSGO_Destructable::operator new(unsigned int) { return g_pObjectAllocators[0].GetFreeElement(1); }
 void *BSGO_Soldier::operator new(unsigned int) { return g_pObjectAllocators[1].GetFreeElement(1); }

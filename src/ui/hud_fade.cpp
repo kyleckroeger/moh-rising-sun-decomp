@@ -1,6 +1,7 @@
 // AI-assisted reconstruction from GR8E69, with Medal of Honor: Frontline as a semantic reference.
 // Part of the original HeadsUpDisplay.cpp. See hud_stamp's XFiles note.
 #include "Font.h"
+#include "HeadsUpDisplay.h"
 struct XFilesState {
     char text[256];
     float alpha;                  // +0x100
@@ -30,12 +31,6 @@ void FadeTheXFilesText(float elapsed) {
         XFiles.doneShowing = 0;
     }
 }
-
-class CHeadsUpDisplay {
-public:
-    void ChangeHitStatus(unsigned int direction);
-    void AddHitDirection(unsigned int direction);
-};
 
 void CHeadsUpDisplay::AddHitDirection(unsigned int direction) {
     ChangeHitStatus(direction);

@@ -26,7 +26,7 @@ void CPlayerObject::UpdateHeight(float dt) {
     CVector3 end;
     SetCapsuleEndpoints(start, end, height);
     if (pathBits.peeking) {
-        Lift(start, ((CVolCapsule *)localVolume)->radius * 0.5f, height);
+        Lift(start, localCapsule.radius * 0.5f, height);
     }
-    ((CVolCapsule *)localVolume)->line = CLine3(start, end);
+    localCapsule.line = CLine3(start, end);
 }

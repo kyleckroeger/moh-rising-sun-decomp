@@ -217,9 +217,9 @@ void CPlayerObject::SetUsingMountedMachineGun(bool use, CStaticObject *gun) {
                 cameraMatrix.BuildTrans(cameraOffset);
                 RotatePitch(cameraMatrix, pitch);
                 MultiplyRows(view.row, cameraMatrix, localToWorld);
-                CCamera &camera = *(CCamera *)&clip;
-                camera.CCamera::SetTMLocalToWorld(view);
-                camera.CCamera::AttemptUpdate(1.0f);
+                CCamera &eye = camera;
+                eye.CCamera::SetTMLocalToWorld(view);
+                eye.CCamera::AttemptUpdate(1.0f);
             }
             ((ISceneNode *)mountedGun)->SetCollisionId(mmgSavedId);
             CMatrix mountStorage;
@@ -244,9 +244,9 @@ void CPlayerObject::SetUsingMountedMachineGun(bool use, CStaticObject *gun) {
                 cameraMatrix.BuildTrans(cameraOffset);
                 RotatePitch(cameraMatrix, pitch);
                 MultiplyRows(view.row, cameraMatrix, localToWorld);
-                CCamera &camera = *(CCamera *)&clip;
-                camera.CCamera::SetTMLocalToWorld(view);
-                camera.CCamera::AttemptUpdate(1.0f);
+                CCamera &eye = camera;
+                eye.CCamera::SetTMLocalToWorld(view);
+                eye.CCamera::AttemptUpdate(1.0f);
             }
             ((ISceneNode *)mmgHierarchy)->SetCollisionId(mmgSavedId);
             SetDisabled(*mmgHierarchy, false);

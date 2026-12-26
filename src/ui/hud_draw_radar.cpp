@@ -44,8 +44,8 @@ void CHeadsUpDisplay::DrawRadar() {
     player->GetRightward(right);
     int count = 0;
     for (int i = 0; i < g_NumPlayers; ++i) {
-        IMovingSceneNode *other = (IMovingSceneNode *)g_scene.GetPlayer(i);
-        if (!(((HudPlayerState *)other)->flags & 0x20000000) &&
+        CPlayerObject *other = g_scene.GetPlayer(i);
+        if (!(other->flags.headingOverride) &&
             other->GetTeam() == player->GetTeam() && player != other) {
             CVector3 point;
             other->GetPosition(point);

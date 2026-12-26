@@ -20,11 +20,7 @@ class PlayerCreateInterface : public IMovingSceneNode {
   public:
     virtual void SetScript(BSObject *);
 };
-class CPlayerObject {
-  public:
-    void InitAI();
-};
-extern CPlayerObject *g_pPlayers[4];
+#include "PlayerObject.h"
 
 void *CreatePlayer(TriggerObject *trigger, int index) {
     CPlayerObject *player = g_pPlayers[index];

@@ -5,13 +5,10 @@
 #include "GameSettings.h"
 #include "SceneObjects.h"
 #include "ScriptRuntime.h"
-typedef _STL::map<int, CPlayerWeaponObject *> PlayerWeaponMap;
-// CPlayerObject's view keeps the map as raw storage so that other users need no STL headers.
-#define WEAPONS ((PlayerWeaponMap *)weaponMap)
 void CPlayerObject::StoreSaveData() {
     g_GameSettings.SetCurrentHealth(*(float *)script->gameObject->GetScriptData(), playerIndex);
     g_GameSettings.SetCurrentWeapon(GetCurrentWeapon(), playerIndex);
-    for (PlayerWeaponMap::iterator it = WEAPONS->begin(); it != WEAPONS->end(); ++it) {
+    for (WeaponMap::iterator it = weaponMap.begin(); it != weaponMap.end(); ++it) {
         CWeapon *weapon = (*it).second->weapon;
         g_GameSettings.SetCurrentAmmo((*it).first, weapon->loadedAmmo, weapon->reserveAmmo, playerIndex);
         g_GameSettings.SetIfCurrentWeaponSelectable((*it).first, (*it).second->IsSelectable(), playerIndex);
@@ -23,7 +20,7 @@ void CPlayerObject::RestoreSaveData() {
     *health = g_GameSettings.GetCurrentHealth(playerIndex);
     int current;
     g_GameSettings.GetCurrentWeapon(current, playerIndex);
-    for (PlayerWeaponMap::iterator it = WEAPONS->begin(); it != WEAPONS->end(); ++it) {
+    for (WeaponMap::iterator it = weaponMap.begin(); it != weaponMap.end(); ++it) {
         unsigned int loaded, reserve;
         g_GameSettings.GetCurrentAmmo((*it).first, loaded, reserve, playerIndex);
         (*it).second->SetAmmo(loaded, reserve);

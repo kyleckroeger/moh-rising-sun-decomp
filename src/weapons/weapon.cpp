@@ -437,7 +437,7 @@ void CWeapon::FireBullet() {
             return;
         }
         if ((g_bInMultiplayerMode || g_bCoopMultiplayer) && player && player->body)
-            g_scene.ExcludeCollision(*(ISceneNode *)player->body, *last, -1);
+            g_scene.ExcludeCollision(*player->body, *last, -1);
         if (!IsProjectile(properties)) {
             CThrownBullet *thrown = last->AsThrown();
             if (!(shootValue2 < 0.0f)) thrown->SetDetonationTime(shootValue2);

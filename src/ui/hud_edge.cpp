@@ -1,7 +1,7 @@
 // AI-assisted reconstruction from GR8E69, with Medal of Honor: Frontline as a semantic reference.
 // Part of the original HeadsUpDisplay.cpp. DrawViewportEdge lets the first player draw the dividing
 // lines of a split screen in half-intensity grey.
-#include "HeadsUpDisplay.h"
+#include "PlayerObject.h"
 #include "Screen.h"
 
 extern int g_NumPlayers;

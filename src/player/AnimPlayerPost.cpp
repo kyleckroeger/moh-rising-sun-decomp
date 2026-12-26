@@ -11,9 +11,9 @@ void CAnimatedPlayer::PostUpdate(float dt) {
             float base = flocoHeading;
             float delta = MathFunNormalizeAngleNegativePiToPi(heading - base);
             float distance = fabsf(delta);
-            if (distance > 0.7853982f || turning) {
-                if (!turning) {
-                    turning = 1;
+            if (distance > 0.7853982f || turnAnglePending) {
+                if (!turnAnglePending) {
+                    turnAnglePending = 1;
                     BSObjectTriggerEvent(script, 299, 0, 0, false);
                 }
                 float direction;
@@ -24,18 +24,18 @@ void CAnimatedPlayer::PostUpdate(float dt) {
                 if (!(MathFunNormalizeAngleNegativePiToPi(heading - base) * direction >= 0.0f)) {
                     base = heading;
                     BSObjectTriggerEvent(script, 300, 0, 0, false);
-                    turning = 0;
+                    turnAnglePending = 0;
                 }
                 flocoHeading = base;
             }
         } else {
             BSObjectTriggerEvent(script, 300, 0, 0, false);
-            turning = 0;
+            turnAnglePending = 0;
             flocoHeading = player->GetHeading();
         }
     } else {
         BSObjectTriggerEvent(script, 300, 0, 0, false);
-        turning = 0;
+        turnAnglePending = 0;
         flocoHeading = player->field_e2c;
     }
     CVector3 position = transform.GetPos();

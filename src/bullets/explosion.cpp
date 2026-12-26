@@ -76,7 +76,7 @@ bool CExplosion::Visit(ISceneNode &node) {
             if (node.AsPlayerObject()->IsInvincible()) info->damage = 0.0f;
             else if (g_cheats.oneHitKills) info->damage = 1000.0f;
             if (g_bInMultiplayerMode || g_bCoopMultiplayer) {
-                if (!(node.AsPlayerObject()->field_d54 <= 0.0f)) info->damage = 0.0f;
+                if (!(node.AsPlayerObject()->spawnProtectTime <= 0.0f)) info->damage = 0.0f;
             }
             if (g_bInMultiplayerMode && info->source) {
                 if (info->direction == 1) info->location = 10;
@@ -199,7 +199,7 @@ bool CExplosion::CheckForObstructions(ISceneNode &node) {
         if (node.AsPlayerObject()->IsPlayerCrouching())
             scale = 0.33f;
         // Only this float at player +0x18c is established, not the volume type.
-        position.z -= *(float *)(node.AsPlayerObject()->localVolume + 12);
+        position.z -= node.AsPlayerObject()->localCapsule.radius;
     } else if (node.AsSoldierObject()) {
         CMatrix look;
         CVector3 head;

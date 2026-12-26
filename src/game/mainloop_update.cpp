@@ -17,7 +17,6 @@ namespace EALA { namespace Character { class Animation { public: static void Upd
 class CDestructorQueue { public: static void Execute(); };
 class CBotMan { public: void Update(float); };
 extern CBotMan g_BotMan;
-extern CPlayerObject *g_pPlayers[4];
 extern int g_NumPlayers;
 extern int g_bInMultiplayerMode;
 extern int g_LoopState;
@@ -64,7 +63,7 @@ void Gameloop_Update(CStaticScreen *screen) {
             } else {
                 float time = g_mpTimeLimit * 0.000278055872f;
                 for (int i = 0; i < g_NumPlayers; ++i)
-                    g_scene.GetPlayer(i)->remainingTime = time;
+                    g_scene.GetPlayer(i)->hud.minutesRemaining = time;
             }
         }
         SlowMOH_Update(dt);

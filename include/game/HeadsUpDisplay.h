@@ -23,7 +23,7 @@ public:
     void DrawTargetName(float);
     void DrawBulletStats();
     void DrawFragCount(bool, bool);
-    void Shutdown();
+    static void Shutdown();
     void GetBulletStatsRightBottom(float &, float &);
     void GetCompassPosition(float &, float &, float);
     void DrawWeaponName(const char *);
@@ -98,7 +98,7 @@ public:
     CWeapon *lastWeapon;         // +0x834
     float lastHealth;            // +0x838; first word of the player's script data. Name inferred.
     int unknown83c;
-    IMovingSceneNode *player;    // +0x840
+    CPlayerObject *player;    // +0x840
     float minutesRemaining;       // +0x844
     float compassScale;           // +0x848
     float ammoScale;              // +0x84c

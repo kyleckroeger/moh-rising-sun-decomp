@@ -3,6 +3,5 @@
 
 void CPlayerObject::LookAtTarget::Disable() {
     active = 0;
-    link.Unlink();
-    subject = 0;
+    node.Assign(0);
 }

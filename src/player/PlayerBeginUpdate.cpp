@@ -56,8 +56,8 @@ void CPlayerObject::SetPlayersMountedMGPositions(CMatrix *matrix) {
     if (!CMatrix::s_ClassInit) CMatrix::InitClass();
     const CMatrix *offset = &mountedOffset;
     Concat(*w, cameraMatrix, localToWorld);
-    ((CCamera *)&clip)->CCamera::SetTMLocalToWorld(*w);
-    ((CCamera *)&clip)->CCamera::AttemptUpdate(1.0f);
+    camera.CCamera::SetTMLocalToWorld(*w);
+    camera.CCamera::AttemptUpdate(1.0f);
     CMatrix gun;
     CopyMatrix(gun, *matrix);
     if (flags.bit18) {
@@ -70,14 +70,14 @@ void CPlayerObject::SetPlayersMountedMGPositions(CMatrix *matrix) {
 
 // Adapted from kyleckroeger/moh-frontline-decomp (CC0). See docs/research/frontline-player.md.
 
-static inline void Assign(CVolCapsule &capsule, const CLine3 &line) { capsule.line = line; }
+static inline void SetLine(CVolCapsule &capsule, const CLine3 &line) { capsule.line = line; }
 
 void CPlayerObject::StartPlayerCrouched() {
     pathBits.crouched = 1;
     pathBits.crouching = 0;
     field_270 = 0.0f;
-    Assign(*(CVolCapsule *)localVolume, CLine3(CVector3(0.0f, 0.0f, 0.0f), CVector3(0.0f, 0.0f, field_270)));
-    ((CVolCapsule *)worldVolume)->CVolCapsule::TransformedCopy(*(IVolume *)localVolume, localToWorld);
+    SetLine(localCapsule, CLine3(CVector3(0.0f, 0.0f, 0.0f), CVector3(0.0f, 0.0f, field_270)));
+    worldCapsule.CVolCapsule::TransformedCopy(localCapsule, localToWorld);
 }
 
 // Scoped view of the map used by PlayerLightVolumes.cpp. The header lives
@@ -110,10 +110,10 @@ static const char rightHand[] __attribute__((section(".rodata.hand"), aligned(4)
 // The matrix helpers take a constant pointer because the original recomputes
 // the frame address at each use, as it does for an inlined member's this.
 static inline const PlayerWeaponMapView &Weapons(const CPlayerObject &player) {
-    return *(const PlayerWeaponMapView *)player.weaponMap;
+    return *(const PlayerWeaponMapView *)&player.weaponMap;
 }
 
-static inline CVolCapsule &Capsule(CPlayerObject &player) { return *(CVolCapsule *)player.localVolume; }
+static inline CVolCapsule &Capsule(CPlayerObject &player) { return player.localCapsule; }
 
 static inline int IsLooking(const CPlayerObject::LookAtTarget &target) { return target.active; }
 
@@ -335,12 +335,12 @@ void CPlayerObject::BeginUpdate(float dt) {
         if (!pathBits.bit26) {
             peekBase = localToWorld.GetPos();
             if (pathBits.mmgBlocked)
-                ((AimAdjust *)&targetFind)->Enable();
+                aimAdjust.Enable();
             else
-                targetFind.Disable();
+                aimAdjust.Disable();
         }
     } else {
-        targetFind.Disable();
+        aimAdjust.Disable();
     }
     if (pathBits.crouched && !flags.canCrouch) {
         BeginStand();
@@ -815,15 +815,15 @@ void CPlayerObject::BeginUpdate(float dt) {
         if (!(field_dc0 <= 0.0f))
             UpdateDeathSequence(dt);
     }
-    if ((g_bCoopMultiplayer || g_bInMultiplayerMode) && !(field_d54 <= 0.0f))
-        field_d54 -= dt;
+    if ((g_bCoopMultiplayer || g_bInMultiplayerMode) && !(spawnProtectTime <= 0.0f))
+        spawnProtectTime -= dt;
 
     bool secondary = (float)Input(*this, 22) > 0.0f;
     bool fire = (float)Input(*this, 13) > 0.0f;
     if (IsLooking(lookAt))
         fire = false;
     if (!flags.headingOverride) {
-        if (!g_scene.GetPlayer(0)->letterbox) {
+        if (!g_scene.GetPlayer(0)->hud.letterboxState) {
             if (!flags.hideWeapon) {
                 if (currentWeapon || pathBits.meleeImmune) {
                     if (fire) {
@@ -923,8 +923,8 @@ void CPlayerObject::BeginUpdate(float dt) {
     if (thrownWeapon) {
         thrownWeapon->Update(dt, false);
         CVector3 forward, origin;
-        ((CCamera *)&clip)->CCamera::GetForward(forward);
-        ((CCamera *)&clip)->CCamera::GetPosition(origin);
+        camera.CCamera::GetForward(forward);
+        camera.CCamera::GetPosition(origin);
         thrownWeapon->position = origin;
         thrownWeapon->direction = forward;
     }

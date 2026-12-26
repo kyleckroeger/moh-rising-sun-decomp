@@ -9,13 +9,7 @@
 extern "C" float cosf(float);
 
 // Method-only view of the player for the HUD's counters.
-class CPlayerObject {
-  public:
-    int GetCurrentWeaponReserveAmoCount() const;
-    int GetCurrentWeaponClipAmoCount() const;
-    CWeapon *GetCurrentWeapon() const;
-    int GetNumGrenades() const;
-};
+#include "PlayerObject.h"
 
 // Method-only view of the input manager; the arguments' meaning is not established.
 class CInputManager {
@@ -110,10 +104,10 @@ void CHeadsUpDisplay::Update(float elapsed) {
     if (data)
         health = *data;
 
-    int reserve = ((CPlayerObject *)player)->GetCurrentWeaponReserveAmoCount();
-    int clip = ((CPlayerObject *)player)->GetCurrentWeaponClipAmoCount();
-    CWeapon *weapon = ((CPlayerObject *)player)->GetCurrentWeapon();
-    int grenades = ((CPlayerObject *)player)->GetNumGrenades();
+    int reserve = player->GetCurrentWeaponReserveAmoCount();
+    int clip = player->GetCurrentWeaponClipAmoCount();
+    CWeapon *weapon = player->GetCurrentWeapon();
+    int grenades = player->GetNumGrenades();
     if (lastWeapon && weapon != lastWeapon)
         unknown7ec = ammoTime = 4.5f;
     if (lastReserveAmmo || lastClipAmmo || lastGrenades) {
@@ -124,15 +118,15 @@ void CHeadsUpDisplay::Update(float elapsed) {
         compassTime = 4.5f;
 
     UpdateCompass(elapsed);
-    UpdateCompassRotation((CPlayerObject *)player, elapsed);
+    UpdateCompassRotation(player, elapsed);
     UpdateAmmo(elapsed);
     UpdateHitStatus(elapsed);
     UpdateWeaponName(elapsed);
 
     lastHealth = health;
-    lastReserveAmmo = ((CPlayerObject *)player)->GetCurrentWeaponReserveAmoCount();
-    lastClipAmmo = ((CPlayerObject *)player)->GetCurrentWeaponClipAmoCount();
-    lastWeapon = ((CPlayerObject *)player)->GetCurrentWeapon();
+    lastReserveAmmo = player->GetCurrentWeaponReserveAmoCount();
+    lastClipAmmo = player->GetCurrentWeaponClipAmoCount();
+    lastWeapon = player->GetCurrentWeapon();
     lastGrenades = grenades;
 
     if (letterboxState) {

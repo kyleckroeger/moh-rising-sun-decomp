@@ -54,7 +54,7 @@ void CHeadsUpDisplay::DrawFragCount(bool endOfGame, bool backgroundOnly) {
     }
     SDMStats *stats = g_GameSettings.profile->dmStats;
     for (int i = 0; i < g_NumPlayers; ++i) {
-        IMovingSceneNode *node = (IMovingSceneNode *)g_scene.GetPlayer(i);
+        CPlayerObject *node = g_scene.GetPlayer(i);
         int id = node->GetPlayerIndex();
         int team = g_bTeamDM ? node->GetTeam() : 0;
         if (g_bTeamDM)

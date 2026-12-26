@@ -5,12 +5,7 @@
 #include "StaticObjectFactory.h"
 #include "AnimObjectFactory.h"
 // Only the static calls are needed here. GlareManager.h uses the SDK types.
-class CGlare {
-  public:
-    static void InitClass();
-    static void ShutdownClass();
-    static void ResetClass();
-};
+#include "Glare.h"
 namespace AI {
     void Initialize();
     void Restart();

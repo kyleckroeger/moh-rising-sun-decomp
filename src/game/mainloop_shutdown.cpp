@@ -8,6 +8,7 @@
 #include "ShellManager.h"
 #include "ParticleClock.h"
 #include "Projector.h"
+#include "PlayerObject.h"
 #include "DecalManager.h"
 #include "LoopScreen.h"
 #include "SkyBox.h"
@@ -18,7 +19,6 @@ extern int g_NumPlayers;
 extern int g_bInMultiplayerMode;
 extern int g_idSet[4];
 extern CDrawContext *g_pDrawContext;
-extern CPlayerObject *g_pPlayers[4];
 void WaitScreen();
 void BotRestart();
 void BSUtilShutdownScriptingSystem();
@@ -26,10 +26,6 @@ void UnloadLevelSoundModules();
 void ShutdownSubtitles();
 void TLT_Shutdown();
 
-class CHeadsUpDisplay {
-  public:
-    static void Shutdown();
-};
 class CCompartment {
   public:
     static void UnLoadShared();

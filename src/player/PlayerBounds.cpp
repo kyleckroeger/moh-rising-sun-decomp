@@ -3,11 +3,11 @@
 IVolume *CPlayerObject::GetLocalBoundingVolume(ISceneNode::EVolumeType type) const {
     switch (type) {
     case 3:
-        return (IVolume *)localBox;
+        return localBox;
     case 0:
     case 1:
     case 2:
-        return (IVolume *)localVolume;
+        return (IVolume *)&localCapsule;
     case 4:
         return 0;
     default:
@@ -17,11 +17,11 @@ IVolume *CPlayerObject::GetLocalBoundingVolume(ISceneNode::EVolumeType type) con
 IVolume *CPlayerObject::GetWorldBoundingVolume(ISceneNode::EVolumeType type) const {
     switch (type) {
     case 3:
-        return (IVolume *)worldBox;
+        return worldBox;
     case 0:
     case 1:
     case 2:
-        return (IVolume *)worldVolume;
+        return (IVolume *)&worldCapsule;
     case 4:
         return 0;
     default:

@@ -2,11 +2,9 @@
 #include "CameraShake.h"
 #include "Camera.h"
 extern CCamera g_camera;
-void CPlayerObject::LookAtTarget::Enable(ISceneNode *node, float duration) {
-    if (node) {
-        link.Unlink();
-        subject = node;
-        node->AddObserver((IObserver *)this);
+void CPlayerObject::LookAtTarget::Enable(ISceneNode *target, float duration) {
+    if (target) {
+        node.Assign(target);
         time = duration;
         active = 1;
     } else {
@@ -15,8 +13,7 @@ void CPlayerObject::LookAtTarget::Enable(ISceneNode *node, float duration) {
 }
 void CPlayerObject::LookAtTarget::Enable(const CVector3 &position, float duration) {
     int zero = 0;
-    link.Unlink();
-    subject = (ISubject *)zero;
+    node.Assign((ISubject *)zero);
     time = duration;
     target = position;
     active = 1;

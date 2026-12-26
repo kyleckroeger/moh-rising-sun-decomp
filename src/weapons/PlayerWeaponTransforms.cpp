@@ -53,8 +53,8 @@ void CPlayerWeaponObject::UpdateWeaponTransforms() {
     prior |= hasEmitter != 0;
     flag28 = prior;
     CVector3 direction, position;
-    ((ISceneNode *)&player->clip)->GetForward(direction);
-    ((ISceneNode *)&player->clip)->GetPosition(position);
+    player->GetCamera()->GetForward(direction);
+    player->GetCamera()->GetPosition(position);
     weapon->position = position;
     weapon->direction = direction;
 }

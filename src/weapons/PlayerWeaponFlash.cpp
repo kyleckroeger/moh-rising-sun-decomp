@@ -49,7 +49,7 @@ void CPlayerWeaponObject::UpdateMuzzleFlash() {
     CMatrix world;
     if (!CMatrix::s_ClassInit)
         CMatrix::InitClass();
-    MultiplyRows(world.row, local, jointMatrices[muzzleJoint]);
+    MultiplyRows(world.row, local, JointMatrices()[muzzleJoint]);
     scale.BuildScale(field_360);
     PostMultiply(world, scale);
     PostMultiply(world, transform);

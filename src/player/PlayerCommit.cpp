@@ -56,7 +56,7 @@ static inline void CopyMatrix(CMatrix &to, const CMatrix &from) { to = from; }
 static inline CVector3 EndCopy(const CLine3 &l) { return l.end; }
 static inline void SetZ(CVector3 &v, float z) { v.z = z; }
 #define BODY ((IMovingSceneNode *)body)
-#define CAMERA (*(CCamera *)&clip)
+#define CAMERA (camera)
 void CPlayerObject::CommitUpdate() {
     if (g_bInMultiplayerMode || g_bCoopMultiplayer) {
         if (flags.headingOverride) {
@@ -129,7 +129,7 @@ void CPlayerObject::CommitUpdate() {
         CAMERA.CCamera::SetPerspective(fovRadians, fovRadians * CCamera::ASPECT_4x3);
         CAMERA.CCamera::AttemptUpdate(1.0f);
         // The controller at +0x1ca0 is viewed as TargetFind elsewhere; the symbol names AimAdjust.
-        ((AimAdjust *)&targetFind)->UpdateTarget(CAMERA);
+        aimAdjust.UpdateTarget(CAMERA);
         CPlayerWeaponObject *weapon = GetCurrentPlayerWeapon();
         if (!flags.hideWeapon && weapon) {
             weapon->UpdateWeaponTransforms();
@@ -148,6 +148,6 @@ void CPlayerObject::CommitUpdate() {
         acceleration.Zero();
     }
     position = localToWorld.GetPos();
-    const CVector3 &end = EndCopy(((CVolCapsule *)localVolume)->line);
+    const CVector3 &end = EndCopy(localCapsule.line);
     field_270 = end.z;
 }

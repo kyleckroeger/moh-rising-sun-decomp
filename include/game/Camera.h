@@ -16,7 +16,12 @@
 struct BSObject;
 class CCamera : public IMovingSceneNode {
 public:
-#ifdef GAME_WHOLE_FILE
+#ifdef GAME_PLAYER_CONSTRUCTOR // The fragment that builds a player needs matrices that run their class check.
+    typedef CheckedMatrix Matrix;
+#else
+    typedef CMatrix Matrix;
+#endif
+#if defined(GAME_WHOLE_FILE) || defined(GAME_PLAYER_CONSTRUCTOR)
     // Inline: camera.cpp emits it with the class table, and its constants end that file's pool.
     CCamera()
         : nearClip(0.001f), farClip(1000.0f), projectionX(0.5f), projectionY(0.5f), localToWorld(1), worldToCamera(1),
@@ -33,10 +38,10 @@ public:
     float nearClip, farClip;
     float projectionX, projectionY;
     unsigned char unknown_48[8];
-    CMatrix localToWorld;
-    CMatrix worldToCamera;
-    CMatrix cameraToClip;
-    CMatrix worldToClip;
+    Matrix localToWorld;
+    Matrix worldToCamera;
+    Matrix cameraToClip;
+    Matrix worldToClip;
     int perspective;
     int worldToCameraValid;
     int cameraToClipValid;

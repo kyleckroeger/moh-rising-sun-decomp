@@ -3,10 +3,6 @@
 #include <map>
 #include "CameraShake.h"
 #include "SceneObjects.h"
-typedef _STL::map<int, CPlayerWeaponObject *> PlayerWeaponMap;
-// CPlayerObject's view keeps the map as raw storage so that other users need no STL headers.
-#define WEAPONS ((const PlayerWeaponMap *)weaponMap)
-#define MUTABLE_WEAPONS ((PlayerWeaponMap *)weaponMap)
 extern int g_bInMultiplayerMode;
 extern int g_bCoopMultiplayer;
 void CPlayerObject::Reset() {
@@ -28,14 +24,14 @@ void CPlayerObject::Reset() {
     field_10a0.Zero();
     currentWeapon = 0;
     field_d48 = 0;
-    MUTABLE_WEAPONS->clear();
+    weaponMap.clear();
     CPlayerWeaponObject::m_pPlayerWeaponFirst = 0;
     if ((g_bInMultiplayerMode || g_bCoopMultiplayer) && body) ((CSoldierObject *)body)->RemoveWeapons();
     field_e8c = 0;
     field_e90 = 0;
     turretWeapon = 0;
     lookAt.Disable();
-    targetFind.Disable();
+    aimAdjust.Disable();
     cameraShake.SetShake(0.0f, 0.0f);
     backgroundShake.SetShake(0.0f, 0.0f);
 }

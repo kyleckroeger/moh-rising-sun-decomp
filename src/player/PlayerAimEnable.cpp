@@ -5,8 +5,7 @@ extern CCamera g_camera;
 void CPlayerObject::AimAdjust::Enable() {
     active = 1;
     int zero = 0;
-    link.Unlink();
-    subject = (ISubject *)zero;
+    node.Assign((ISubject *)zero);
     field_40 = zero;
     UpdateTarget(g_camera);
 }

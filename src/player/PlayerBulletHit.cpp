@@ -50,7 +50,7 @@ void CPlayerObject::HandleBulletCollision(CBullet *bullet, const CCollision &col
             int team = firer->AsMovingNode()->GetTeam();
             if (g_bTeamDM && g_GameSettings.profile->field_32074 >= 0 && team == ((IMovingSceneNode *)this)->GetTeam())
                 info->damage = 0.0f;
-            if (!(field_d54 <= 0.0f)) info->damage = 0.0f;
+            if (!(spawnProtectTime <= 0.0f)) info->damage = 0.0f;
             int location = collision.contacts->feature;
             info->location = location;
             if (location >= 0) {

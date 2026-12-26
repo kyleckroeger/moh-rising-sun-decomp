@@ -4,7 +4,7 @@
 #include "HudDrawing.h"
 #include "Toilet.h"
 #include "GameSettings.h"
-#include "HudPlayer.h"
+#include "PlayerObject.h"
 #include <string.h>
 #include "Font.h"
 
@@ -244,12 +244,12 @@ void CHeadsUpDisplay::Draw(float elapsed) {
         return;
     if (!firstframe) {
         if (!letterboxState) {
-            if (!(((CPlayerObject *)player)->flags & 0x40000000)) {
+            if (!(player->flags.hideWeapon)) {
                 if (g_bInMultiplayerMode || g_bCoopMultiplayer) {
                     if (!g_bMPEndLevel) {
-                        CPlayerWeaponObject *weapon = ((CPlayerObject *)player)->GetCurrentPlayerWeapon();
+                        CPlayerWeaponObject *weapon = player->GetCurrentPlayerWeapon();
                         int ammo = -1;
-                        int aiming = (((CPlayerObject *)player)->pathFlags >> 27) & 1;
+                        int aiming = (player->pathFlags >> 27) & 1;
                         int reloading = 0;
                         if (weapon) {
                             CWeapon *gun = weapon->weapon;
@@ -264,7 +264,7 @@ void CHeadsUpDisplay::Draw(float elapsed) {
                         }
                         if (g_bInMultiplayerMode)
                             DrawTargetName(elapsed);
-                        if ((!(((CPlayerObject *)player)->pathFlags & 0x4000) && !aiming) || reloading) {
+                        if ((!(player->pathFlags & 0x4000) && !aiming) || reloading) {
                             DrawBulletStats();
                             DrawCompass();
                             DrawHitStatus();
@@ -273,9 +273,9 @@ void CHeadsUpDisplay::Draw(float elapsed) {
                         }
                         if (g_bInMultiplayerMode)
                             DrawTimeRemaining();
-                        if (weapon && ((((CPlayerObject *)player)->pathFlags & 0x08000000) || CrosshairEnabled(player)) &&
+                        if (weapon && ((player->pathFlags & 0x08000000) || CrosshairEnabled(player)) &&
                             (!weapon->weapon->reloading || !ammo)) {
-                            if (weapon->aimOverlay && (((CPlayerObject *)player)->pathFlags & 0x08000000)) {
+                            if (weapon->aimOverlay && (player->pathFlags & 0x08000000)) {
                                 float left = g_viewport.left;
                                 float top = g_viewport.top;
                                 float right = g_viewport.left + g_viewport.width;
@@ -309,18 +309,18 @@ void CHeadsUpDisplay::Draw(float elapsed) {
                                 DrawSprite(x, y, width, height, *cursor, CColor(160, 160, 160, 255), true, 0.0f);
                             }
                         }
-                        if ((!(((CPlayerObject *)player)->pathFlags & 0x4000) && !aiming) || reloading)
+                        if ((!(player->pathFlags & 0x4000) && !aiming) || reloading)
                             DrawRadar();
                         if (g_bInMultiplayerMode &&
-                            ((((CPlayerObject *)player)->flags & 0x20000000) ||
+                            (player->flags.headingOverride ||
                              g_inputMgr.GetValue(player->GetPlayerIndex(), 21)))
                             DrawFragCount(false, false);
                     }
                     DrawViewportEdge();
                 } else {
-                    CPlayerWeaponObject *weapon = ((CPlayerObject *)player)->GetCurrentPlayerWeapon();
+                    CPlayerWeaponObject *weapon = player->GetCurrentPlayerWeapon();
                     int ammo = -1;
-                    int aiming = (((CPlayerObject *)player)->pathFlags >> 27) & 1;
+                    int aiming = (player->pathFlags >> 27) & 1;
                     int reloading = 0;
                     if (weapon) {
                         CWeapon *gun = weapon->weapon;
@@ -333,16 +333,16 @@ void CHeadsUpDisplay::Draw(float elapsed) {
                     } else {
                         aiming = 0;
                     }
-                    if ((!(((CPlayerObject *)player)->pathFlags & 0x4000) && !aiming) || reloading) {
+                    if ((!(player->pathFlags & 0x4000) && !aiming) || reloading) {
                         DrawBulletStats();
                         DrawCompass();
                         DrawHitStatus();
                         if (weapon && (weapon->flags & 0x40000000))
                             DrawWeaponName(weapon->weaponName);
                     }
-                    if (weapon && ((((CPlayerObject *)player)->pathFlags & 0x08000000) || CrosshairEnabled(player)) &&
+                    if (weapon && ((player->pathFlags & 0x08000000) || CrosshairEnabled(player)) &&
                             (!weapon->weapon->reloading || !ammo)) {
-                        if (weapon->aimOverlay && (((CPlayerObject *)player)->pathFlags & 0x08000000)) {
+                        if (weapon->aimOverlay && (player->pathFlags & 0x08000000)) {
                             float right = CScreen::m_sWidth;
                             float bottom = CScreen::m_sHeight;
                             _spritepolyvert v[4] = {
@@ -360,7 +360,7 @@ void CHeadsUpDisplay::Draw(float elapsed) {
                         }
                     }
                 }
-            } else if (((CPlayerObject *)player)->pathFlags & 0x01000000) {
+            } else if (player->pathFlags & 0x01000000) {
                 float right = CScreen::m_sWidth;
                 float bottom = CScreen::m_sHeight;
                 _spritepolyvert v[4] = {
@@ -369,7 +369,7 @@ void CHeadsUpDisplay::Draw(float elapsed) {
                     {1.0f, 1.0f, right, bottom, 0.0f, {128, 128, 128, 255}},
                     {0.0f, 1.0f, 0.0f, bottom, 0.0f, {128, 128, 128, 255}},
                 };
-                ((CPlayerObject *)player)->binocularOverlay->DrawPoly(v, 4, CSprite::Polygon);
+                player->binocularOverlay->DrawPoly(v, 4, CSprite::Polygon);
             }
         } else {
             memcpy(TempVerts, LetterBoxVerts, sizeof(LetterBoxVerts));

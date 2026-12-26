@@ -1,6 +1,8 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/player-lifecycle.md.
 // Frontline reference by kyleckroeger and contributors (CC0).
-#include "PlayerConstruction.h"
+#include "profile.h"
+#include <map>
+#include "PlayerObject.h"
 #include "Sprite.h"
 
 extern CSprite *g_pMGCrossHair;

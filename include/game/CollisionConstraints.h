@@ -28,6 +28,8 @@ struct SClsnConstraint {
 class CClsnConstraintsBase {
   public:
     typedef dwi::fast_vec<SClsnConstraint> Constraints;
+    CClsnConstraintsBase() {}
+    explicit CClsnConstraintsBase(ISceneNode *node) : owner(node) {} // Inferred: a player's owner is stored before the vectors.
     bool AddConstraints(const CCollision &, bool);
     static bool AddConstraints(Constraints &, const CCollision &, bool);
     int SatisfyConstraints(CMatrix &, float, float, float);

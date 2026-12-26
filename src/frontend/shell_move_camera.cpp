@@ -2,7 +2,6 @@
 #include "ShellManager.h"
 #include "CameraShake.h"
 
-extern CPlayerObject *g_pPlayers[4];
 int BSObjectTriggerEvent(BSObject *, unsigned short, void *, BSObject *, bool);
 
 void ShellManager::MoveShellCamera() {

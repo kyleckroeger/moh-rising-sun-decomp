@@ -22,7 +22,7 @@ void CSoldierObject::AimClient::GetTarget(COORD3 &out) const {
 void CSoldierObject::LookAtClient::GetTarget(COORD3 &out) const {
     CVector3 target;
     if (soldier->headTrackPlayer)
-        ((CCamera *)&g_scene.GetPlayer(0)->clip)->GetPosition(target);
+        g_scene.GetPlayer(0)->GetCamera()->GetPosition(target);
     else
         soldier->GetAimTarget(target);
     const CVector3 &result = target;

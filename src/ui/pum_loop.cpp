@@ -104,7 +104,7 @@ void PopUpMessageHandler::PopUpMessageHandler_Loop(float elapsed) {
             if (!popups[1][j].Available())
                 ++subtitles;
         }
-        if (subtitles > 0 && !g_scene.GetPlayer(0)->letterbox &&
+        if (subtitles > 0 && !g_scene.GetPlayer(0)->hud.letterboxState &&
             (!(g_bInMultiplayerMode || g_bCoopMultiplayer) || LocalCoopVerticalSplit || !topView)) {
             float top = subtitleTop;
             if (!g_bCoopMultiplayer)
@@ -146,7 +146,7 @@ void PopUpMessageHandler::PopUpMessageHandler_Loop(float elapsed) {
                 if (!settings654)
                     break;
                 if (group != 1) {
-                    if (g_scene.GetPlayer(0)->letterbox)
+                    if (g_scene.GetPlayer(0)->hud.letterboxState)
                         break;
                     if (!g_bInMultiplayerMode) {
                         if (i != newest) {

@@ -2915,12 +2915,12 @@ void BIFunc_SetGameFOV(int **stack, void *) {
 
 void BIFunc_ChangeClipPlane(int **stack, void *) {
     int *args = *stack - g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
-    float farClip = reinterpret_cast<float *>(args)[1];
-    ClipSettings *clip = &g_scene.GetPlayer(0)->clip;
-    clip->farClip = farClip;
-    clip->field_158 = 0;
-    clip->field_15c = 0;
-    clip->changed = 1;
+    float nearClip = reinterpret_cast<float *>(args)[1];
+    CCamera *camera = &g_scene.GetPlayer(0)->camera;
+    camera->nearClip = nearClip;
+    camera->cameraToClipValid = 0;
+    camera->worldToClipValid = 0;
+    camera->field_160 = 1;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].stackAdjustment;
 }
 
@@ -3863,7 +3863,7 @@ void BIFunc_AIForceToMMGFeeder(int **stack, void *object) {
 void BIFunc_DisplayLetterbox(int **stack, void *) {
     int *args = *stack - g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     int letterbox = args[1];
-    g_scene.GetPlayer(0)->letterbox = letterbox;
+    g_scene.GetPlayer(0)->hud.letterboxState = letterbox;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].stackAdjustment;
 }
 
@@ -6082,8 +6082,8 @@ void BIFunc_DetachPlayerFromProp(int **stack, void *) {
     CAttachableObject *attachable = (CAttachableObject *)prop->gameObject->GetSceneNode();
     attachable->DetachObject((ISceneNode *)g_scene.GetPlayer(0));
     CHeadsUpDisplay *hud = &g_scene.GetPlayer(0)->hud;
-    if (hud->field_7cc == 0.0f)
-        hud->field_7cc = 1.0f;
+    if (hud->unknown7cc == 0.0f)
+        hud->unknown7cc = 1.0f;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].stackAdjustment;
 }
 
@@ -8073,7 +8073,7 @@ void BIFunc_CreateMPRankedAmmoWeapon(int **stack, void *) {
 
 void BIFunc_MPGetPlayerBody(int **stack, void *) {
     CPlayerObject *player = g_pBSObject->gameObject->GetSceneNode()->AsPlayerObject();
-    int body = player->body;
+    int body = (int)player->body;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].stackAdjustment;
     **stack = body;
 }
@@ -8081,7 +8081,7 @@ void BIFunc_MPGetPlayerBody(int **stack, void *) {
 void BIFunc_MPGetPlayerVelocity(int **stack, void *) {
     float speed;
     int state;
-    ((CAnimatedPlayer *)g_pBSObject->gameObject->GetSceneNode()->AsPlayerObject()->body)->GetFlocoParams(speed, state);
+    g_pBSObject->gameObject->GetSceneNode()->AsPlayerObject()->body->GetFlocoParams(speed, state);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].stackAdjustment;
     float result = speed;
     **stack = *(volatile int *)&result;
@@ -8095,7 +8095,7 @@ void BIFunc_SetMMGLocation(int **stack, void *object) {
     location->nativeObject->GetPosition(position);
     CMatrix matrix;
     matrix.BuildTrans(position);
-    ((IMovingSceneNode *)player->body)->SetTMLocalToWorld(matrix);
+    player->body->SetTMLocalToWorld(matrix);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].stackAdjustment;
 }
 

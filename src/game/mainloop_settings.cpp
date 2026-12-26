@@ -63,7 +63,7 @@ void LoadLevelSettings() {
     SetTimeStampString(time);
     g_GameSettings.profile->saveData.unknownBits = level->data[70]->value;
     for (int i = 0; i < g_NumPlayers; ++i) {
-        CCamera &camera = *(CCamera *)g_pPlayers[i]->camera;
+        CCamera &camera = g_pPlayers[i]->camera;
         camera.nearClip = nearClip;
         camera.farClip = farClip;
         camera.cameraToClipValid = 0;

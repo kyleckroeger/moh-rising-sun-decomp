@@ -34,7 +34,7 @@ The large [frame update](player-begin-update.md) is measured separately.
   initializer writes all four components of the camera offsets and derives
   the movement and sound thresholds from `PHYS_RUNSPEED`. The turn response
   changes slope at 0.5. The compiler preserves the two scaling steps.
-- [PlayerConstruction.h](../../include/game/PlayerConstruction.h) models the
+- [PlayerObject.h](../../include/game/PlayerObject.h) declares the
   bases, the three collision lists, the STLport weapon map and the eight
   target records as real members, so the compiler emits the table stores
   and member construction itself. The flash sprite is deleted, while the

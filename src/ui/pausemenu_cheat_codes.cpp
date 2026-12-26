@@ -2,7 +2,6 @@
 #include "GameSettingsViews.h"
 #include "Shell.h"
 #include "CameraShake.h"
-extern CPlayerObject *g_pPlayers[];
 void DebugMsg(const char *, ...);
 
 // These are four-byte controller sequences, without terminators.

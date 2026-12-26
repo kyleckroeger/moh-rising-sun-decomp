@@ -49,10 +49,7 @@ class CProjector {
     static IMovingSceneNode *Create(unsigned int, bool);
 };
 #endif
-class CGlare {
-  public:
-    static IMovingSceneNode *Create(int, bool);
-};
+#include "Glare.h"
 
 #include "AnimShape.h"
 

@@ -3,8 +3,7 @@
 #include "BasisRotation.h"
 extern int g_bInMultiplayerMode;
 static inline const CMatrix &View(const CPlayerObject *player) {
-    return *reinterpret_cast<const CMatrix *>(reinterpret_cast<const unsigned char *>(&player->clip) +
-                                              0x50);
+    return player->camera.localToWorld;
 }
 static inline CVector3 Position(const CPlayerObject *p) {
     CVector3 v = View(p).GetPos();

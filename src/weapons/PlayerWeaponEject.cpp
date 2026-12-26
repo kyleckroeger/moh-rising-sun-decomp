@@ -32,8 +32,7 @@ static inline void RotateVelocity(CVector3 &v, const CMatrix &m) {
 }
 
 void CPlayerWeaponObject::CreateEjectedShell(int id) {
-    WeaponAnimOwner *owner = &animOwner;
-    int joint = owner->GetSkeleton()->FindJoint("jo_shell");
+    int joint = GetSkeleton()->FindJoint("jo_shell");
     if (joint < 0)
         return;
     CThrownObject *shell = CreateSpecialThrownObject(0, id, -1);
@@ -42,7 +41,7 @@ void CPlayerWeaponObject::CreateEjectedShell(int id) {
 
     shell->drawArgument = (int)this;
     CMatrix bind;
-    CopyMatrix(bind, *(joint + jointMatrices));
+    CopyMatrix(bind, *(joint + JointMatrices()));
     CVector3 position = bind.GetPos();
     position.x += field_340.x;
     position.y += field_340.y;

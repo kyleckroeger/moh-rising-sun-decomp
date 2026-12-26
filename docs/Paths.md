@@ -384,8 +384,7 @@ The AI fragments use `AILocomotion.cpp` (1075) and `AIFilter.cpp` (970).
 
 ### Player controls and evaluation
 
-The shared `CPlayerObject` member view remains in `CameraShake.h`; the existing
-shake offsets are preserved. Path controls expose a separate flag word at
+`CPlayerObject` is defined in `PlayerObject.h`. Path controls expose a separate flag word at
 `+0xd44`, movement/look path pointers at `+0xe00`/`+0xe04`, and parameter/rate at
 `+0xe08`/`+0xe0c`. These accesses also agree with the still-original
 `UpdateMovePath` at `0x800b489c`. The intervening bytes, base classes, complete

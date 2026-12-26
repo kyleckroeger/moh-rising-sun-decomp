@@ -23,11 +23,11 @@ void DebugMsg(const char *, ...);
 void CPlayerWeaponObject::Draw(CDrawContext &context) {
     if (context.binding->owner != player->viewWord) return;
     if (state > 0) { state--; return; }
-    if (!field_2d8) { DebugMsg("CPlayerWeaponObject::Draw(): animation for 0x%08x has not been updated.\n                             Skipping draw that would result in a frame of still pose.\n\n", this); return; }
+    if (!poseEvaluated) { DebugMsg("CPlayerWeaponObject::Draw(): animation for 0x%08x has not been updated.\n                             Skipping draw that would result in a frame of still pose.\n\n", this); return; }
     CMatrix *saved = context.modelView;
     context.modelView = &transform;
     DrawCommand command;
-    command.parameters[1] = (void *)field_c8;
+    command.parameters[1] = (void *)mesh;
     command.secondKey = 0;
     command.parameters[0] = this;
     command.execute = DrawWeapon;

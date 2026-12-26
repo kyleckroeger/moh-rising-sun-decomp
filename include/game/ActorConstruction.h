@@ -92,19 +92,5 @@ class CAnimObject : public IMovingSceneNode, public EALA::Character::Choreograph
     AO_OpcodeHandler opcodeHandler;
     int poseEvaluated, stateDone;
 };
-class CPlayerWeaponObject : public CAnimObject {
-  public:
-    CPlayerWeaponObject();
-    virtual ~CPlayerWeaponObject();
-    void FreeAimOverlay();
-    void FreeCrosshair();
-    CPlayerWeaponObject *previous, *next;
-    CPlayerObject *player;
-    void *weapon, *aimOverlay, *crosshair, *muzzleFlash;
-    unsigned char unknown_2fc[4];
-    CheckedMatrix muzzleMatrix;
-    CVector3 field_340, field_350, field_360, field_370;
-};
-
 typedef char ActorSizeCheck[sizeof(CAnimObject) == 0x2e0 ? 1 : -1];
 #endif

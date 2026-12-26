@@ -2,6 +2,7 @@
 #ifndef GAME_HUD_DRAWING_H
 #define GAME_HUD_DRAWING_H
 #include "HeadsUpDisplay.h"
+#include "PlayerObject.h"
 #include "Screen.h"
 #include "Font.h"
 #include "Sprite.h"
@@ -9,16 +10,6 @@
 struct _spritepolyvert {
     float u, v, x, y, z;
     struct { unsigned char r, g, b, a; } color;
-};
-
-// Offsets relative to the player node. Only the words read by the HUD are named.
-struct HudPlayerState {
-    char unknown000[3396];
-    unsigned int options;
-    char unknownD48[4];
-    unsigned int flags;
-    char unknownD50[4];
-    float flashTime;
 };
 
 struct ViewportRect {

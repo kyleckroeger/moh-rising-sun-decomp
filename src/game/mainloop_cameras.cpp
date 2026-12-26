@@ -14,7 +14,7 @@ extern int g_bInMultiplayerMode;
 void UpdateCameras(float dt) {
     for (int i = 0; i < g_NumPlayers; ++i) {
         CPlayerObject *player = g_scene.GetPlayer(i);
-        CCamera *camera = (CCamera *)&player->clip;
+        CCamera *camera = &player->camera;
         const CMatrix &local = player->cameraMatrix;
         CMatrix worldStorage;
         CMatrix &world = InitMatrix(worldStorage);

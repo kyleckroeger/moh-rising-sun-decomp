@@ -4,9 +4,11 @@
 from the pinned GR8E69 executable. Claude Code assisted the analysis and verification.
 Medal of Honor: Frontline was a semantic reference; the layouts differ.
 
-`CPlayerObject` remains a member-only view in `include/game/CameraShake.h`. Member names
+`CPlayerObject` has one definition, in `include/game/PlayerObject.h`, with its real base, virtual functions and members
+(`0x1f20` bytes). `PlayerWeaponObject.h` holds `CPlayerWeaponObject` and `AnimatedPlayer.h` holds `CAnimatedPlayer`.
+`CameraShake.h` only forwards to `PlayerObject.h`. Member names
 are descriptive. Verified offsets: local-to-world matrix `+0x50`, camera matrix `+0x90`,
-bounds `+0x1e0`, velocity `+0x230`, force `+0x250`, position `+0x260`, yaw `+0x274`,
+world capsule `+0x1d0`, velocity `+0x230`, force `+0x250`, position `+0x260`, yaw `+0x274`,
 pitch `+0x278`, collision id `+0xfc0`. `ApplyForceTo` scales the force by `1/512`
 and sets bit 18 of the flag word at `+0xd44`.
 
@@ -20,7 +22,7 @@ covers `BeginUpdate`, including movement, mounted weapons and activation.
   order. The member name is descriptive.
 - `GetCentroid` reads the bounds through a local pointer and accessors that return by
   value. A temporary from an inline function is stored directly through `r1`, where a
-  directly constructed local goes through its address register. `Bounds` and its accessors
+  directly constructed local goes through its address register. The two accessors
   are inferred from that shape.
 
 ## Yaw and world transform
@@ -35,14 +37,13 @@ covers `BeginUpdate`, including movement, mounted weapons and activation.
 
 `weaponMap` at `+0xe60` is a `map<int, CPlayerWeaponObject *>`; `SetScript`, the light
 volume forwards, `GetWeaponByCRC`, `Reset` and `ReInit` use its real STLport inlines.
-The view keeps raw storage so other users of `CameraShake.h` need no STL headers, and
-those units add `include/stlport-runtime` and `include/stlport-containers`.
+The member is the real map when `<map>` was read before `PlayerObject.h`, and raw storage in the
+fragments that need no STL headers. The units that use it add `include/stlport-runtime` and `include/stlport-containers`.
 `GetCurrentWeapon` selects `mountedWeapon` at `+0xe98` while bit 15 of `+0xd44` is set,
 otherwise the wielded weapon object's `CWeapon`. `SetZoom` clamps to 5..35 and passes the
 result to `TransitionFOV` with rate 2100; a mounted gun's flag and zoom value lower the
-limit. The member called `targetFind` in the original scoped view models the
-observer prefix of `AimAdjust` at `+0x1ca0`. The [multiplayer target finder](research/player-detect-targets.md)
-starts at `+0x1d30`. `CAnimatedPlayer` is a separate member-only view; `Draw` skips the owning
+limit. `aimAdjust` is at `+0x1ca0`, and the [multiplayer target finder](research/player-detect-targets.md),
+`targetFind`, at `+0x1d30`. `CAnimatedPlayer` derives from `CSoldierObject`; `Draw` skips the owning
 player's view by comparing the word at the player's `+0x10d8`.
 
 `CAnimatedPlayer::BeginUpdate` records the previous position, yaw, root-joint rotation and

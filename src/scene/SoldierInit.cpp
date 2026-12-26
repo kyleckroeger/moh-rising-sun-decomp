@@ -114,7 +114,7 @@ void CSoldierObject::Init() {
     hitCount = 0;
     headTransState = 0;
     field_1110.Zero();
-    const Skeleton *skeleton = ((WeaponAnimOwner *)((char *)this + 0x38))->GetSkeleton();
+    const Skeleton *skeleton = GetSkeleton();
     fireJoint = skeleton->FindJoint(nameGun);
     propJoint = skeleton->FindJoint(nameProp);
     ((AimModifier *)&aimModifier)->Init(AnimSkeleton(skeleton), 2.0f, 0.43633196f,

@@ -43,9 +43,9 @@ void CPlayerObject::LookAtTarget::UpdatePlayer(const CMatrix &world, float &yaw,
         CMatrix::InitClass();
     MultiplyRows(view.row, eye, world);
     bool tracking = true;
-    if (!subject) tracking = false;
+    if (!node.GetSubject()) tracking = false;
     if (tracking)
-        ((ISceneNode *)subject)->GetPosition(target);
+        node->GetPosition(target);
     CMatrix inverse;
     if (!CMatrix::s_ClassInit)
         CMatrix::InitClass();

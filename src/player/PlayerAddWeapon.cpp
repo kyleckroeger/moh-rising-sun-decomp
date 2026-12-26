@@ -4,19 +4,16 @@
 #include "CameraShake.h"
 #include "SceneObjects.h"
 #include "AnimObjectFactory.h"
-typedef _STL::map<int, CPlayerWeaponObject *> PlayerWeaponMap;
-// CPlayerObject's view keeps the map as raw storage so that other users need no STL headers.
-#define WEAPONS ((PlayerWeaponMap *)weaponMap)
 CPlayerWeaponObject *CPlayerObject::AddPlayerWeapon(int crc) {
     CPlayerWeaponObject *object = 0;
-    if (WEAPONS->find(crc) == WEAPONS->end()) {
+    if (weaponMap.find(crc) == weaponMap.end()) {
         object = (CPlayerWeaponObject *)g_AnimObjFactory.AllocateObject(crc, WeaponClass);
         if (object) {
             object->Init(crc, 0, this);
             object->enabled = 0;
-            ((CAnimObject *)object)->SetLocalBoundingVolume((ISceneNode::EVolumeType)3, (IVolume *)boxStorage);
-            ((CAnimObject *)object)->SetWorldBoundingVolume((ISceneNode::EVolumeType)3, (IVolume *)(boxStorage + 0x50));
-            (*WEAPONS)[crc] = object;
+            ((CAnimObject *)object)->SetLocalBoundingVolume((ISceneNode::EVolumeType)3, &localBoxVolume);
+            ((CAnimObject *)object)->SetWorldBoundingVolume((ISceneNode::EVolumeType)3, &worldBoxVolume);
+            (weaponMap)[crc] = object;
             if (!weaponList) {
                 weaponList = object;
                 object->previous = object;

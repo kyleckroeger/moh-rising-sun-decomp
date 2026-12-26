@@ -1,7 +1,7 @@
 // AI-assisted reconstruction from GR8E69; see docs/PlayerObject.md.
+#include <string.h>
 #include "profile.h"
 #include <map>
-#include <string.h>
 #include "CameraShake.h"
 #include "SceneObjects.h"
 #include "SceneNode.h"
@@ -12,8 +12,6 @@
 #include "BSGameObject.h"
 #include "WeaponFactory.h"
 #include "AnimObjectFactory.h"
-typedef _STL::map<int, CPlayerWeaponObject *> PlayerWeaponMap;
-#define WEAPONS ((PlayerWeaponMap *)weaponMap)
 extern int g_levelWeaponSetID;
 void DebugMsg(const char *, ...);
 struct BSObjectOwnerView { unsigned char unknown_0[32]; BSGO_Basic *object; };
@@ -52,7 +50,7 @@ void CPlayerObject::InitMultiplayer(SMPPlayerData *data, bool respawn) {
         }
         for (int i = 0; i < count; i++) {
             int crc = WEAPON_SET(resource)->weapons->values[i];
-            CPlayerWeaponObject *object = (*WEAPONS->find(crc)).second;
+            CPlayerWeaponObject *object = (*weaponMap.find(crc)).second;
             object->weapon->Empty();
             object->AddAmo(WEAPON_SET(resource)->ammo->values[i]);
             object->DoneReloading();
@@ -64,8 +62,8 @@ void CPlayerObject::InitMultiplayer(SMPPlayerData *data, bool respawn) {
             }
         }
         int slot = 0;
-        for (PlayerWeaponMap::iterator it = WEAPONS->begin(); it != WEAPONS->end(); ++it) {
-            ((CSoldierObject *)body)->AddWeapon(slot, (*it).second->weapon->crc, 999);
+        for (WeaponMap::iterator it = weaponMap.begin(); it != weaponMap.end(); ++it) {
+            body->AddWeapon(slot, (*it).second->weapon->crc, 999);
         slot++;
         }
         return;
@@ -83,12 +81,12 @@ void CPlayerObject::InitMultiplayer(SMPPlayerData *data, bool respawn) {
     if (!body) {
         LevelFileContentsStruct_ *bodies = TLT_FindNextResourceByType((TLTResourceID)12, 0);
         CAnimatedPlayer *animated = (CAnimatedPlayer *)g_AnimObjFactory.AllocateObject(((LevelBodyTable *)WEAPON_SET(bodies))->bodies->values[(int)data->bodyIndex], (EObjectClass)3);
-        body = (int)animated;
+        body = animated;
         ((CAnimObject *)animated)->SetScript(script);
-        ((CAnimatedPlayer *)body)->SetPlayer(this);
-        g_scene.Add(*(ISceneNode *)body, 0);
-        *(int *)((char *)((BSObjectOwnerView *)script)->object->GetScriptData() + 28) = body;
-        ((CAnimatedPlayer *)body)->team = teamWord;
+        body->SetPlayer(this);
+        g_scene.Add(*body, 0);
+        *(int *)((char *)((BSObjectOwnerView *)script)->object->GetScriptData() + 28) = (int)body;
+        body->flagTeam = teamWord;
     }
     LevelFileContentsStruct_ *resource = TLT_FindNextResourceByTypeAndVal((TLTResourceID)13, 0, g_levelWeaponSetID, 0);
     int count = WEAPON_SET(resource)->weapons->count;
@@ -107,15 +105,15 @@ void CPlayerObject::InitMultiplayer(SMPPlayerData *data, bool respawn) {
         }
     }
     int slot = 0;
-    for (PlayerWeaponMap::iterator it = WEAPONS->begin(); it != WEAPONS->end(); ++it) {
-        ((CSoldierObject *)body)->AddWeapon(slot, (*it).second->weapon->crc, 999);
+    for (WeaponMap::iterator it = weaponMap.begin(); it != weaponMap.end(); ++it) {
+        body->AddWeapon(slot, (*it).second->weapon->crc, 999);
         slot++;
     }
     for (int j = 0; j < count; j++) {
         int enable = 1;
         if (WEAPON_SET(resource)->selectable->values[j] == 1) {
             int crc = WEAPON_SET(resource)->weapons->values[j];
-            CPlayerWeaponObject *object = (*WEAPONS->find(crc)).second;
+            CPlayerWeaponObject *object = (*weaponMap.find(crc)).second;
             if (respawn) object->weapon->Empty();
             object->AddAmo(WEAPON_SET(resource)->ammo->values[j]);
             object->enabled = enable;

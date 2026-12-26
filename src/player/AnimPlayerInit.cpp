@@ -35,7 +35,7 @@ void CAnimatedPlayer::Init() {
     ((ISceneNode *)this)->SetCollisionId((EClsnId)29);
     anim->groundCheck = 0;
     soldier->canBePushed = 0;
-    currentWeapon = 0;
+    currentWeaponSlot = 0;
     memset(soldier->attachSlots, 0, sizeof(soldier->attachSlots));
     memset(weapons, 0, sizeof(weapons));
     CAnimatedVolume *volume = new CAnimatedVolume;
@@ -98,14 +98,14 @@ void CAnimatedPlayer::Init() {
     soldier->hitCount = 0;
     soldier->headTransState = 0;
     soldier->field_1110.Zero();
-    const Skeleton *skeleton = ((WeaponAnimOwner *)((char *)this + 0x38))->GetSkeleton();
+    const Skeleton *skeleton = GetSkeleton();
     soldier->fireJoint = skeleton->FindJoint("JO_gun");
     soldier->propJoint = skeleton->FindJoint("JO_prop");
-    aimModifier.Init(AnimSkeleton(skeleton), 6.0f, 0.43633196f,
+    ((AimModifier *)&aimModifier)->Init(AnimSkeleton(skeleton), 6.0f, 0.43633196f,
                      skeleton->FindJoint("JO_lumbar1"), skeleton->FindJoint("JO_thoracic"), skeleton->FindJoint("JO_aim"));
     ((Choreographer *)anim->choreographer)->AddPoseModifier((Choreographer::PoseModifier *)&aimModifier);
-    aimModifier.SetEnabled(true);
-    turning = 0;
+    ((AimModifier *)&aimModifier)->SetEnabled(true);
+    turnAnglePending = 0;
     soldier->turnAngle = 0.0f;
     if (!SOLDIER_LOWER.Initialized()) {
         SOLDIER_LOWER.Initialize((Skeleton *)anim->skeleton, 1, false);

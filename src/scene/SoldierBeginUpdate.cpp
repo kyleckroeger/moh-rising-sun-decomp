@@ -100,7 +100,7 @@ void CSoldierObject::BeginUpdate(float dt) {
         ((ISceneNode *)this)->GetPosition(position);
         ((ISceneNode *)this)->GetRightward(right);
         ((ISceneNode *)this)->GetForward(forward);
-        ((CCamera *)&g_scene.GetPlayer(0)->clip)->GetPosition(target);
+        g_scene.GetPlayer(0)->GetCamera()->GetPosition(target);
         float pan = MathFunGetPanAngleDiffNoRoll(&position, &target, &right);
         headTrackModifier.active = (pan > 0.69813114f || !(pan >= -0.69813114f)) ? 1 : 0;
     }

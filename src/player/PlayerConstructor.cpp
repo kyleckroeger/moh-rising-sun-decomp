@@ -1,6 +1,10 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/player-lifecycle.md.
 // Frontline reference by kyleckroeger and contributors (CC0).
-#include "PlayerConstruction.h"
+#define GAME_PLAYER_CONSTRUCTOR
+#include "profile.h"
+#include <map>
+#include "PlayerObject.h"
+#include "ObjCreatePlayerInit.h"
 
 CPlayerObject::CPlayerObject() : constraints(this), flashSprite(0), mountedCrosshair(0) {
     flags.mmgRotateWithMech = 0;

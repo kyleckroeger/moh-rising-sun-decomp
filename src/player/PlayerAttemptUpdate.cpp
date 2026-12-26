@@ -52,7 +52,7 @@ void CPlayerObject::AttemptUpdate(float dt) {
             MultiplyRows(view.row, eye, tm);
             g_camera.CCamera::SetTMLocalToWorld(view);
             g_camera.CCamera::AttemptUpdate(1.0f);
-            ((AimAdjust *)&targetFind)->UpdatePlayer(yawAdjust, pitchAdjust, g_camera);
+            aimAdjust.UpdatePlayer(yawAdjust, pitchAdjust, g_camera);
             yaw -= yawAdjust;
             pitch -= pitchAdjust;
             if (!pathBits.bit27 && cameraPitchUnhinged)
@@ -79,7 +79,7 @@ void CPlayerObject::AttemptUpdate(float dt) {
     }
     UpdateHeight(dt);
     ((ISceneNode *)this)->UpdateCollisionVolumes();
-    CClsnConstraintsBase &contacts = *(CClsnConstraintsBase *)constraints;
+    CClsnConstraintsBase &contacts = constraints;
     contacts.first.clear();
     pathFlags &= 0x1fffffff;
     contacts.second.clear();
