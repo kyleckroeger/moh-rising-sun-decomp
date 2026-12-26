@@ -726,7 +726,6 @@
     "SetWorldBoundingVolume__13CStaticObjectQ210ISceneNode11EVolumeTypeP7IVolume": "0x800a61d0",
     "g_scene": "0x803e6d90",
     "Add__6CSceneR10ISceneNodeP10ISceneNode": "0x80146e08",
-    "_vt.10BSGO_Basic": "0x802e5048",
     "_vt.9IObserver": "0x802e9aa0",
     "AddObserver__8ISubjectP9IObserver": "0x8014ae44",
     "ForceUpdateProximityTriggerStatus__FP10BSGO_Basicb": "0x80123bf8",
@@ -779,9 +778,7 @@
     "_vt.10CVolSphere": "0x802e9520",
     "GetPlayer__C6CScenei": "0x8014ac08",
     "MarkForDestruction__8ISubjecti": "0x8014ad2c",
-    "Destroy__13IDestructible": "0x8014b2f4",
-    "Destroy__10BSGO_Basic": "0x80283530",
-    "GetScriptData__10BSGO_Basic": "0x80283534"
+    "Destroy__13IDestructible": "0x8014b2f4"
   },
   "discarded_functions": [
     "__11BSGO_Player"
@@ -800,6 +797,12 @@
     "_._10BSGO_Dummy",
     "GetSceneNode__10BSGO_Dummy",
     "GetProximityData__10BSGO_Dummy",
-    "HandleEvent__t7WeakPtr2Z10ISceneNodei8P8ISubject13ESubjectEvent"
+    "HandleEvent__t7WeakPtr2Z10ISceneNodei8P8ISubject13ESubjectEvent",
+    "_vt.10BSGO_Basic",
+    "_._10BSGO_Basic",
+    "Destroy__10BSGO_Basic",
+    "GetScriptData__10BSGO_Basic",
+    "GetSceneNode__10BSGO_Basic",
+    "GetProximityData__10BSGO_Basic"
   ]
 }

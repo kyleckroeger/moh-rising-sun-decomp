@@ -192,6 +192,42 @@
       "address": "0x802834c8",
       "size": 72,
       "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.10BSGO_Basic",
+      "address": "0x802e5048",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._10BSGO_Basic",
+      "address": "0x80283510",
+      "size": 32,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Destroy__10BSGO_Basic",
+      "address": "0x80283530",
+      "size": 4,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.GetScriptData__10BSGO_Basic",
+      "address": "0x80283534",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.GetSceneNode__10BSGO_Basic",
+      "address": "0x8028353c",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.GetProximityData__10BSGO_Basic",
+      "address": "0x80283544",
+      "size": 8,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -1156,6 +1192,36 @@
       "binding": 1
     },
     {
+      "name": "_._10BSGO_Basic",
+      "address": "0x80283510",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "Destroy__10BSGO_Basic",
+      "address": "0x80283530",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "GetScriptData__10BSGO_Basic",
+      "address": "0x80283534",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "GetSceneNode__10BSGO_Basic",
+      "address": "0x8028353c",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "GetProximityData__10BSGO_Basic",
+      "address": "0x80283544",
+      "size": 8,
+      "binding": 1
+    },
+    {
       "name": "_._t7WeakPtr2Z13CPlayerObjecti8",
       "address": "0x8028354c",
       "size": 32,
@@ -1185,7 +1251,6 @@
     "_vt.11CVolCapsule": "0x802e9940",
     "__14CHearingVolume": "0x800c7128",
     "__builtin_new": "0x801a8910",
-    "_vt.10BSGO_Basic": "0x802e5048",
     "_vt.11BSGO_Player": "0x802e8270",
     "_vt.7CCamera": "0x802e8410",
     "__15CHeadsUpDisplay": "0x80172440",

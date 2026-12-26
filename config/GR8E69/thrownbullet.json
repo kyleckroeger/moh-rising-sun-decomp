@@ -285,7 +285,6 @@
     "__7CBullet": "0x8014cfbc",
     "_vt.9IObserver": "0x802e9aa0",
     "_vt.t7WeakPtr2Z10ISceneNodei12": "0x802ea558",
-    "_vt.10BSGO_Basic": "0x802e5048",
     "_vt.t7WeakPtr2Z10ISceneNodei8": "0x802e48b0",
     "__19CLightVolumeManager": "0x80131758",
     "_vt.9CVolFiber": "0x802e9890",
@@ -370,9 +369,7 @@
     "AsProjectile__7CBullet": "0x8014d2fc",
     "SetExclusionPair__7CBulletP10ISceneNode": "0x8014d308",
     "__builtin_delete": "0x801a8990",
-    "__pure_virtual": "0x8026c80c",
-    "Destroy__10BSGO_Basic": "0x80283530",
-    "GetScriptData__10BSGO_Basic": "0x80283534"
+    "__pure_virtual": "0x8026c80c"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
@@ -451,6 +448,12 @@
     "IGO_Recycle__11IGameObject",
     "_._10BSGO_Dummy",
     "GetSceneNode__10BSGO_Dummy",
-    "GetProximityData__10BSGO_Dummy"
+    "GetProximityData__10BSGO_Dummy",
+    "_vt.10BSGO_Basic",
+    "_._10BSGO_Basic",
+    "Destroy__10BSGO_Basic",
+    "GetScriptData__10BSGO_Basic",
+    "GetSceneNode__10BSGO_Basic",
+    "GetProximityData__10BSGO_Basic"
   ]
 }

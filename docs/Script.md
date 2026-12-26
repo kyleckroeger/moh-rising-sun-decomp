@@ -496,7 +496,7 @@ Three additional fragments use ProDG 3.8.1 with
 | Unit | Functions | Original start | Code bytes |
 | --- | --- | --- | ---: |
 | `script_bsbifunc` | `GetScriptPosition` | `0x8010389c` | 196 |
-| `bsgo_basic_defaults` | `BSGO_Basic::Destroy`, `GetScriptData`, `GetSceneNode`, `GetProximityData` | `0x80283530` | 28 |
+| `player`, which keeps the first copy | `BSGO_Basic::Destroy`, `GetScriptData`, `GetSceneNode`, `GetProximityData` | `0x80283530` | 28 |
 | `scene_objcreate` | `AddObjectToList`, `RemoveObjectFromList` | `0x8012b380` | 104 |
 
 `BSObject` contains a 24-byte `WeakPtr<BSGO_Basic, 8>` beginning at `+0x0c`;

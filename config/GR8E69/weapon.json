@@ -212,7 +212,6 @@
   ],
   "externals": {
     "__13CStaticObject": "0x800a5e88",
-    "_vt.10BSGO_Basic": "0x802e5048",
     "_vt.9IObserver": "0x802e9aa0",
     "_vt.t7WeakPtr2Z10ISceneNodei8": "0x802e48b0",
     "_._9IObserver": "0x8014ad64",
@@ -320,8 +319,6 @@
     "CommitPathMotionUpdate__13CStaticObject": "0x800a80cc",
     "__builtin_delete": "0x801a8990",
     "__pure_virtual": "0x8026c80c",
-    "Destroy__10BSGO_Basic": "0x80283530",
-    "GetScriptData__10BSGO_Basic": "0x80283534",
     "MarkForDestruction__8ISubjecti": "0x8014ad2c"
   },
   "discarded_functions": [
@@ -401,6 +398,12 @@
     "IGO_Recycle__11IGameObject",
     "_._10BSGO_Dummy",
     "GetSceneNode__10BSGO_Dummy",
-    "GetProximityData__10BSGO_Dummy"
+    "GetProximityData__10BSGO_Dummy",
+    "_vt.10BSGO_Basic",
+    "_._10BSGO_Basic",
+    "Destroy__10BSGO_Basic",
+    "GetScriptData__10BSGO_Basic",
+    "GetSceneNode__10BSGO_Basic",
+    "GetProximityData__10BSGO_Basic"
   ]
 }
