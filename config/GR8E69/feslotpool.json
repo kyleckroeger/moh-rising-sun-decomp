@@ -1,18 +1,25 @@
 {
   "id": "feslotpool",
-  "source": "src/frontend/feslotpool.cpp",
+  "source": "src/frontend/FESlotPool.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
@@ -23,8 +30,8 @@
     },
     {
       "name": ".rodata",
-      "address": "0x802983e4",
-      "size": 104
+      "address": "0x802983c0",
+      "size": 140
     }
   ],
   "functions": [
@@ -66,13 +73,13 @@
     }
   ],
   "externals": {
-    "AddNode__9FEMinListP9FEMinNodeT1": "0x80049790",
     "DWI_alloc": "0x801a8670",
-    "RemNode__9FEMinListP9FEMinNode": "0x800497fc",
     "_vt.10FESlotNode": "0x802e1468",
+    "memset": "0x80266778",
+    "AddNode__9FEMinListP9FEMinNodeT1": "0x80049790",
+    "RemNode__9FEMinListP9FEMinNode": "0x800497fc",
     "_vt.10FESlotPool": "0x802e1450",
-    "_vt.9FEMinList": "0x802e1180",
-    "memset": "0x80266778"
+    "_vt.9FEMinList": "0x802e1180"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
