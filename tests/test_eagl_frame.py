@@ -55,7 +55,7 @@ def enable(r, previous, half):
 
 
 def draw(r, amount):
-    graphics(r, 'eagl_rendercontext_blur')
+    graphics(r, 'eagl_rendercontext')
     words = fifo(r)
     r.wf(PRIVATE + 28, 640, 448)
     r.wr(PRIVATE + 148, TAR)
@@ -126,8 +126,8 @@ class RenderContext(unittest.TestCase):
             raise unittest.SkipTest('Pinned executable unavailable')
         ppc.symbols = {s['name']: s for s in ppc.original.symbols() if s['section']}
 
-    def check(self, suffix, fn, *args):
-        unit = 'eagl_rendercontext_' + suffix
+    def check(self, fn, *args):
+        unit = 'eagl_rendercontext'
         if not (native(unit) / 'compiled.elf').exists():
             self.skipTest('Build ' + unit + ' first')
         result = fn(Run(), *args)
@@ -135,14 +135,14 @@ class RenderContext(unittest.TestCase):
         return result
 
     def test_receive_token(self):
-        self.assertEqual(self.check('receive', token, 0x8000), (0, 0, 0, 0, b'\0', []))
-        self.assertEqual(self.check('receive', token, 0x5001), (1, 0x5001, 0, 0, b'\0', []))
-        self.assertEqual(self.check('receive', token, 0x4FFF),
+        self.assertEqual(self.check(token, 0x8000), (0, 0, 0, 0, b'\0', []))
+        self.assertEqual(self.check(token, 0x5001), (1, 0x5001, 0, 0, b'\0', []))
+        self.assertEqual(self.check(token, 0x4FFF),
                          (1, 0x4FFF, 12, 32, b'\1', [('ReleaseGPBreakPoint__' + P,)]))
 
     def test_enable_motion_blur(self):
         for previous, half in [(None, 1), (1, 0), (0, 0)]:
-            *fields, flags, log = self.check('enableblur', enable, previous, half)
+            *fields, flags, log = self.check(enable, previous, half)
             self.assertEqual(fields, [TAR, 0.625, half])
             self.assertEqual(flags, 9 if previous == half else 0x20000009)
             if previous == half:
@@ -152,8 +152,8 @@ class RenderContext(unittest.TestCase):
                 self.assertEqual(('MEM_free', OLD) in log, previous is not None)
 
     def test_draw_blur_poly(self):
-        self.assertEqual(self.check('blur', draw, 0.001), ([], []))
-        vertices, log = self.check('blur', draw, 0.5)
+        self.assertEqual(self.check(draw, 0.001), ([], []))
+        vertices, log = self.check(draw, 0.5)
         self.assertIn(('GXBegin', 128, 5, 4), log)
         self.assertEqual(vertices, [(640 * u, 448 * v, 0, 0xFFFFFF70, u, v)
                                     for u, v in [(0, 0), (1, 0), (1, 1), (0, 1)]])
@@ -163,7 +163,7 @@ class RenderContext(unittest.TestCase):
             (0, 1, 1, 0, 0), (TAR, 0, 1, 0, 0), (TAR, 1, 0, 1, 0),
             (TAR, 1, 0, 0, 0), (TAR, 1, 1, 0, 200),
         ]:
-            *fields, log = self.check('end', end, texture, amount, ready, black, peak)
+            *fields, log = self.check(end, texture, amount, ready, black, peak)
             copy = bool(texture and amount)
             self.assertEqual(fields, [int(copy and not black), FIFO, max(128, peak), 33, 0, 0, 1])
             self.assertEqual((DRAW, PRIVATE) in log, copy and ready)
@@ -174,7 +174,7 @@ class RenderContext(unittest.TestCase):
 
     def test_destroy(self):
         for allocated in [False, True]:
-            *fields, log = self.check('destroy', destroy, allocated)
+            *fields, log = self.check(destroy, allocated)
             self.assertEqual(fields, [0, 0, 0, bytes(8)])
             self.assertEqual([c[1:] for c in log if c[0] == 'free'],
                              [(OLD, 256), (TAR, 512), (FRAME, 8192), (FIFO, 4096)] if allocated else [])

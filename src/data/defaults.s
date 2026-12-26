@@ -53,28 +53,6 @@ storage g_pDirectHitNode
 storage g_pMCInstance
 storage comment2.3246, 1
 storage _12EAGLInternal.CurrentVariation
-storage _Q212EAGLInternal20RenderContextPrivate.gBeginEndNestLevel
-storage _Q212EAGLInternal20RenderContextPrivate.gBreakToken, 2
-storage _Q212EAGLInternal20RenderContextPrivate.gLastToken, 2
-storage _Q212EAGLInternal20RenderContextPrivate.gDrawsDone
-storage _Q212EAGLInternal20RenderContextPrivate.gUseVSyncCallback
-storage _Q212EAGLInternal20RenderContextPrivate.gVSyncCallbackRefCount
-storage _Q212EAGLInternal20RenderContextPrivate.gLastCycleCount
-storage _Q212EAGLInternal20RenderContextPrivate.gRenderMode
-storage _Q212EAGLInternal20RenderContextPrivate.gOverScanYAdjust, 2
-storage _Q212EAGLInternal20RenderContextPrivate.gFrameBuffersInitialized
-storage _Q212EAGLInternal20RenderContextPrivate.gWaitingForEndFrameToken
-storage _Q24EAGL22RenderContextExtension.gIsDebugTokenEnabled
-storage _Q24EAGL22RenderContextExtension.gVolatileBuffers, 8
-storage _Q24EAGL22RenderContextExtension.gCurrentVolatileBuffer
-storage _Q24EAGL22RenderContextExtension.gDataStuffing
-storage _Q24EAGL26RenderContextExtensionBase.gEnableDestinationAlpha
-storage _Q24EAGL26RenderContextExtensionBase.gOverrideMipmapLODBias
-storage _Q212EAGLInternal20RenderContextPrivate.gGPBreakPointHead
-storage _Q212EAGLInternal20RenderContextPrivate.gGPBreakPointTail
-storage _Q312EAGLInternal20RenderContextPrivate7GPBreak.gBreakSet
-storage _Q24EAGL26RenderContextExtensionBase.sVerbosityControl, 12
-storage _Q24EAGL22RenderContextExtension.sVerbosityControl, 12
 storage _Q24EAGL21GeoPrimStateExtension.gStateInitialized
 storage _Q24EAGL21GeoPrimStateExtension.gCullClockwise
 storage _Q24EAGL21GeoPrimStateExtension.gVertexFormat
@@ -112,11 +90,6 @@ storage tmrsub, 32
 storage _ctors, 8
 storage _dtors, 8
 
-# All bits set in .data
-storage _Q212EAGLInternal20RenderContextPrivate.gFrameCycles, 4, -1
-storage _Q24EAGL26RenderContextExtensionBase.gOverrideFilterMode, 4, -1
-storage _Q24EAGL26RenderContextExtensionBase.gOverrideAlphaWrites, 4, -1
-storage _Q24EAGL26RenderContextExtensionBase.gOverrideMipMapMode, 4, -1
 
 # Zero in .sdata
 small FONTstand

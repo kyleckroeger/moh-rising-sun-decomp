@@ -132,15 +132,13 @@ class DeviceAndQueue(unittest.TestCase):
             self.assertEqual(calls, expected)
 
     def test_device_constructor_table(self):
-        # Exercise the wrapper and the device unit independently.
-        for unit in ("startup_deviceEntry", "eagl_device_init"):
-            values, hardware = self.check(unit, startup)
-            self.assertEqual(values, (0x801DB208, (3, 3, 1)))
-            self.assertEqual(hardware, [])
+        values, hardware = self.check("eagl_device", startup)
+        self.assertEqual(values, (0x801DB208, (3, 3, 1)))
+        self.assertEqual(hardware, [])
 
     def test_device_pool_and_render_method_order(self):
         for n in (0, 3):
-            (result, calls), hardware = self.check("eagl_device_init", device, n)
+            (result, calls), hardware = self.check("eagl_device", device, n)
             self.assertEqual(hardware, [(914 + i, (4 + i) * 0x10001) for i in range(4)])
             self.assertEqual(result, 1)
             self.assertEqual(calls[0], ("init", 1, 0))
@@ -159,7 +157,7 @@ class DeviceAndQueue(unittest.TestCase):
         )
         for start, target, count, changed, expected, remaining in cases:
             (calls, after), hardware = self.check(
-                "eagl_rendercontext_debug_token", token, start, target, count, changed
+                "eagl_rendercontext", token, start, target, count, changed
             )
             self.assertEqual(calls[0], ("sync", expected))
             self.assertEqual(after, remaining & 0xFFFFFFFF)

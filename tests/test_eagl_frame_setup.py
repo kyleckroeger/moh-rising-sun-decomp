@@ -183,7 +183,7 @@ class FrameSetup(unittest.TestCase):
     def test_framebuffer_cold_and_resize(self):
         for tv, aa, alpha, size in ((0, 0, 0, 0), (1, 0, 1, 0), (2, 1, 1, 4), (-1, 0, 0, 500000)):
             result, trace, depth, capacity, buffer = self.check(
-                "eagl_rendercontext_framebuffers", setup_frame, tv, aa, alpha, size)
+                "eagl_rendercontext", setup_frame, tv, aa, alpha, size)
             self.assertEqual(result, 0xffffffff)
             self.assertEqual(depth, (16, 16) if aa else (24, 24))
             self.assertEqual(capacity, max(size, 320 * 480 * 2))
@@ -289,16 +289,16 @@ class FrameSetup(unittest.TestCase):
                  "gFrameCycles", "gLastCycleCount"))
 
         suffix = "__Q212EAGLInternal20RenderContextPrivate"
-        for unit, name, offset, sync, done, processed, release in (
-            ("break_callback", "BreakPtCallback" + suffix + "Ui", 0x90, False, False, False, True),
-            ("break_callback", "BreakPtCallback" + suffix + "Ui", 0x90, True, False, False, False),
-            ("finish_frame", "VSyncCallback" + suffix + "Ul", 0x8c, True, True, False, True),
-            ("finish_frame", "VSyncCallback" + suffix + "Ul", 0x8c, True, False, False, False),
-            ("finish_frame", "ProcessEndFrame" + suffix, 0x78, True, True, True, False),
-            ("finish_frame", "ProcessEndFrame" + suffix, 0x78, False, True, True, True),
+        for name, offset, sync, done, processed, release in (
+            ("BreakPtCallback" + suffix + "Ui", 0x90, False, False, False, True),
+            ("BreakPtCallback" + suffix + "Ui", 0x90, True, False, False, False),
+            ("VSyncCallback" + suffix + "Ul", 0x8c, True, True, False, True),
+            ("VSyncCallback" + suffix + "Ul", 0x8c, True, False, False, False),
+            ("ProcessEndFrame" + suffix, 0x78, True, True, True, False),
+            ("ProcessEndFrame" + suffix, 0x78, False, True, True, True),
         ):
             samples = []
-            trace, black, state = self.check("eagl_rendercontext_" + unit, callback, name,
+            trace, black, state = self.check("eagl_rendercontext", callback, name,
                                              offset, sync, done, processed, samples)
             self.assertEqual(black, int(not release))
             self.assertEqual(("release",) in trace, release)

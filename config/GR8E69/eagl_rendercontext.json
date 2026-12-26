@@ -1,0 +1,596 @@
+{
+  "id": "eagl_rendercontext",
+  "source": "src/eagl/rendercontext.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE",
+    "-finline-functions"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801db4b8",
+      "size": 8076
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bc188",
+      "size": 1896
+    },
+    {
+      "name": ".data",
+      "address": "0x802cdb20",
+      "size": 1768
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q24EAGL13RenderContext",
+      "address": "0x802ec1c0",
+      "size": 48,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q24EAGL17RenderContextBase",
+      "address": "0x802ec1f0",
+      "size": 48,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q24EAGL22RenderContextExtension",
+      "address": "0x802ec238",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q212EAGLInternal20RenderContextPrivate",
+      "address": "0x802ec220",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q24EAGL26RenderContextExtensionBase",
+      "address": "0x802ec268",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q212EAGLInternal24RenderContextPrivateBase",
+      "address": "0x802ec250",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295b7c",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._Q24EAGL13RenderContext",
+      "address": "0x801db4b8",
+      "size": 392,
+      "binding": 1
+    },
+    {
+      "name": "DrawMotionBlurPoly__Q212EAGLInternal20RenderContextPrivate",
+      "address": "0x801db640",
+      "size": 608,
+      "binding": 1
+    },
+    {
+      "name": "EndFrame__Q24EAGL13RenderContext",
+      "address": "0x801db8a0",
+      "size": 488,
+      "binding": 1
+    },
+    {
+      "name": "BreakPtCallback__Q212EAGLInternal20RenderContextPrivateUi",
+      "address": "0x801dba88",
+      "size": 240,
+      "binding": 1
+    },
+    {
+      "name": "SetupFrameBuffers__Q24EAGL13RenderContext",
+      "address": "0x801dbb78",
+      "size": 2040,
+      "binding": 1
+    },
+    {
+      "name": "EnableMotionBlur__Q24EAGL22RenderContextExtensionfb",
+      "address": "0x801dc370",
+      "size": 340,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x801dc4c4",
+      "size": 80,
+      "binding": 0
+    },
+    {
+      "name": "_._Q24EAGL17RenderContextBase",
+      "address": "0x801dc514",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "__Q24EAGL13RenderContextPQ24EAGL6Device",
+      "address": "0x801dc58c",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "BeginFrame__Q24EAGL13RenderContext",
+      "address": "0x801dc5fc",
+      "size": 160,
+      "binding": 1
+    },
+    {
+      "name": "ProcessEndFrame__Q212EAGLInternal20RenderContextPrivate",
+      "address": "0x801dc69c",
+      "size": 200,
+      "binding": 1
+    },
+    {
+      "name": "VSyncCallback__Q212EAGLInternal20RenderContextPrivateUl",
+      "address": "0x801dc764",
+      "size": 220,
+      "binding": 1
+    },
+    {
+      "name": "ReceiveToken__Q212EAGLInternal20RenderContextPrivateUs",
+      "address": "0x801dc840",
+      "size": 212,
+      "binding": 1
+    },
+    {
+      "name": "SendDebugToken__Q24EAGL22RenderContextExtension",
+      "address": "0x801dc914",
+      "size": 156,
+      "binding": 1
+    },
+    {
+      "name": "ProcessGPBreakPoint__Q212EAGLInternal20RenderContextPrivate",
+      "address": "0x801dc9b0",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "SetGPBreakPoint__Q212EAGLInternal20RenderContextPrivateUiPFUi_v",
+      "address": "0x801dc9e8",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "ReleaseGPBreakPoint__Q212EAGLInternal20RenderContextPrivate",
+      "address": "0x801dca50",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "ProcessGPBreak__Q312EAGLInternal20RenderContextPrivate7GPBreak",
+      "address": "0x801dcab8",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "ReleaseGPBreak__Q312EAGLInternal20RenderContextPrivate7GPBreakRQ312EAGLInternal20RenderContextPrivate7GPBreak",
+      "address": "0x801dcae8",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "SetGPBreak__Q312EAGLInternal20RenderContextPrivate7GPBreakUiPFUi_v",
+      "address": "0x801dcb60",
+      "size": 144,
+      "binding": 1
+    },
+    {
+      "name": "SetSize__Q24EAGL13RenderContextff",
+      "address": "0x801dcbf0",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "GetSize__CQ24EAGL13RenderContextRfT1",
+      "address": "0x801dcbfc",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "SetZBufferDepth__Q24EAGL13RenderContexti",
+      "address": "0x801dcc10",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "SetDepthBufferType__Q24EAGL13RenderContextQ24EAGL15DepthBufferType",
+      "address": "0x801dcc14",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "SetSyncToVBL__Q24EAGL13RenderContextb",
+      "address": "0x801dcc1c",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "SetZWritesEnable__Q24EAGL13RenderContextb",
+      "address": "0x801dcc2c",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "WaitForDrawsToComplete__Q24EAGL22RenderContextExtension",
+      "address": "0x801dcc5c",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "SetVolatileBufferSize__Q24EAGL22RenderContextExtensionUi",
+      "address": "0x801dcc8c",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "GetCurrentVolatileBuffer__Q24EAGL22RenderContextExtension",
+      "address": "0x801dcca8",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "StartDataStuffing__Q24EAGL22RenderContextExtensionPvUi",
+      "address": "0x801dccc4",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "StuffData__Q24EAGL22RenderContextExtensionPCvUi",
+      "address": "0x801dcd14",
+      "size": 132,
+      "binding": 1
+    },
+    {
+      "name": "StopDataStuffing__Q24EAGL22RenderContextExtension",
+      "address": "0x801dcd98",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "_._Q212EAGLInternal24RenderContextPrivateBase",
+      "address": "0x801dcdc4",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "__Q212EAGLInternal20RenderContextPrivatePQ24EAGL13RenderContext",
+      "address": "0x801dcdf8",
+      "size": 172,
+      "binding": 1
+    },
+    {
+      "name": "_._Q212EAGLInternal20RenderContextPrivate",
+      "address": "0x801dcea4",
+      "size": 156,
+      "binding": 1
+    },
+    {
+      "name": "_._Q24EAGL26RenderContextExtensionBase",
+      "address": "0x801dcf40",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "__Q24EAGL22RenderContextExtensionPQ24EAGL13RenderContext",
+      "address": "0x801dcf74",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "_._Q24EAGL22RenderContextExtension",
+      "address": "0x801dcfc8",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "SetFogEnable__Q24EAGL26RenderContextExtensionBaseb",
+      "address": "0x801dcffc",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "GetFogEnable__CQ24EAGL26RenderContextExtensionBaseRb",
+      "address": "0x801dd020",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "SetFogTableMode__Q24EAGL26RenderContextExtensionBaseQ24EAGL12FogTableMode",
+      "address": "0x801dd02c",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "SetFogStart__Q24EAGL26RenderContextExtensionBasef",
+      "address": "0x801dd050",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "SetFogEnd__Q24EAGL26RenderContextExtensionBasef",
+      "address": "0x801dd074",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "SetFogColour__Q24EAGL26RenderContextExtensionBaseGQ24EAGL6Colour",
+      "address": "0x801dd098",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "SetFogRangeAdjustEnable__Q24EAGL26RenderContextExtensionBaseb",
+      "address": "0x801dd0c4",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "EnactFogSettings__CQ24EAGL26RenderContextExtensionBase",
+      "address": "0x801dd0e8",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "GetMipmapLODBiasOverride__Q24EAGL26RenderContextExtensionBaseRf",
+      "address": "0x801dd11c",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "GetFilterModeOverride__Q24EAGL26RenderContextExtensionBaseRQ24EAGL18FilterModeOverride",
+      "address": "0x801dd130",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "GetAlphaWritesOverride__Q24EAGL26RenderContextExtensionBaseRQ24EAGL19AlphaWritesOverride",
+      "address": "0x801dd144",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "GetMipMapModeOverride__Q24EAGL26RenderContextExtensionBaseRQ24EAGL18MipMapModeOverride",
+      "address": "0x801dd158",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "GetMaxAnisotropyOverride__Q24EAGL26RenderContextExtensionBaseRQ24EAGL18AnisotropyOverride",
+      "address": "0x801dd16c",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "SetRenderMode__Q24EAGL22RenderContextExtensionR16_GXRenderModeObjUs",
+      "address": "0x801dd17c",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "GetDebugTokenEnable__Q24EAGL22RenderContextExtension",
+      "address": "0x801dd190",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "SetVISize__Q24EAGL22RenderContextExtensionii",
+      "address": "0x801dd19c",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "SetVideoOrigin__Q24EAGL22RenderContextExtensionii",
+      "address": "0x801dd1b0",
+      "size": 172,
+      "binding": 1
+    },
+    {
+      "name": "GetXFBInformation__CQ24EAGL22RenderContextExtensionRPvRP16_GXRenderModeObj",
+      "address": "0x801dd25c",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "SetScreenClearOptimization__Q24EAGL22RenderContextExtensionb",
+      "address": "0x801dd278",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "GetScreenClearOptimization__Q24EAGL22RenderContextExtension",
+      "address": "0x801dd298",
+      "size": 24,
+      "binding": 1
+    },
+    {
+      "name": "SetFifoSize__Q24EAGL22RenderContextExtensionUi",
+      "address": "0x801dd2b0",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "SetEFBCopy__Q24EAGL22RenderContextExtensioniiiiii9_GXTexFmtUc",
+      "address": "0x801dd2cc",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "GetEFBAsTAR__Q24EAGL22RenderContextExtensionPQ24EAGL3TARbN22",
+      "address": "0x801dd328",
+      "size": 240,
+      "binding": 1
+    },
+    {
+      "name": "_GLOBAL_.I._Q212EAGLInternal20RenderContextPrivate.gBeginEndNestLevel",
+      "address": "0x801dd418",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "_12EAGLInternal.EAGLFree": "0x802d2e0c",
+    "__dl__Q24EAGL8GCBufferPvUi": "0x80292318",
+    "DeleteViewPort__Q24EAGL17RenderContextBasePQ24EAGL8ViewPort": "0x801dd4f4",
+    "Use__Q24EAGL3TAR": "0x801e0b38",
+    "__Q24EAGL8TevStage": "0x801e149c",
+    "Use__CQ24EAGL8TevStageUi": "0x801e15fc",
+    "SetNumActiveStages__Q24EAGL8TevStageUc": "0x801e16d0",
+    "SetHardware__Q24EAGL8TevStage": "0x801e1044",
+    "GXSetNumChans": "0x802464b8",
+    "GXSetNumTexGens": "0x80244744",
+    "GXSetNumTevStages": "0x80248170",
+    "SetCurrentVertex__Q24EAGL21GeoPrimStateExtensionUiUi": "0x801dee90",
+    "SetAttributeFormat__Q24EAGL21GeoPrimStateExtensioni7_GXAttr10_GXCompCnt11_GXCompTypeUc": "0x801df348",
+    "GXSetCullMode": "0x8024526c",
+    "C_MTXOrtho": "0x80252edc",
+    "GXSetProjection": "0x80248a00",
+    "GXSetCurrentMtx": "0x80248bd0",
+    "GXSetChanCtrl": "0x802464f4",
+    "GXSetBlendMode": "0x80248690",
+    "GXSetAlphaCompare": "0x80247f04",
+    "GXSetZCompLoc": "0x80248770",
+    "GXSetZMode": "0x8024873c",
+    "GXBegin": "0x8024504c",
+    "_Q24EAGL21GeoPrimStateExtension.gStateInitialized": "0x802ce2c8",
+    "ProcessProfile__Q24EAGL8Profiler": "0x801e4c60",
+    "GetShape__CQ24EAGL3TAR": "0x801e0b64",
+    "GXSetColorUpdate": "0x802486e4",
+    "OSReceiveMessage": "0x80258144",
+    "GXSetDrawSync": "0x80244b4c",
+    "GXCopyDisp": "0x80245c98",
+    "GXFlush": "0x80244814",
+    "_Q24EAGL13RenderContext.gCurrentFrameNumber": "0x802ce208",
+    "Get__Q24EAGL6Device": "0x801db480",
+    "GetCurrentRenderContext__CQ24EAGL6Device": "0x801db43c",
+    "VISetBlack": "0x802609fc",
+    "VIFlush": "0x80260860",
+    "OSSendMessage": "0x8025807c",
+    "VIGetTvFormat": "0x80260c58",
+    "PrintMessage__4EAGLiPCce": "0x801e8890",
+    "GXNtsc480IntDf": "0x802dc360",
+    "GXPal528IntDf": "0x802dc414",
+    "GXMpal480IntDf": "0x802dc3c0",
+    "OSPanic": "0x80255318",
+    "GXAdjustForOverscan": "0x80245308",
+    "_12EAGLInternal.EAGLMalloc": "0x802d2e08",
+    "MEM_fill": "0x8021866c",
+    "DCStoreRange": "0x80254604",
+    "VIConfigure": "0x8025fca4",
+    "DCInvalidateRange": "0x802545a8",
+    "GXInit": "0x80241750",
+    "GXSetMisc": "0x80244780",
+    "GXSetDispCopyGamma": "0x80245c84",
+    "__Q24EAGL8GCBufferPCc": "0x801eb96c",
+    "__builtin_vec_delete": "0x801a89b0",
+    "GXSetCopyClear": "0x80245a04",
+    "VISetPostRetraceCallback": "0x8025f048",
+    "GXSetDrawSyncCallback": "0x80244dc8",
+    "GXSetBreakPtCallback": "0x80242d6c",
+    "OSInitMessageQueue": "0x8025801c",
+    "GXSetViewport": "0x80248da0",
+    "GXSetScissor": "0x80248e0c",
+    "GXSetDispCopySrc": "0x80245428",
+    "GXSetDispCopyDst": "0x80245520",
+    "GXGetYScaleFactor": "0x80245700",
+    "GXSetDispCopyYScale": "0x80245938",
+    "GXSetCopyFilter": "0x80245a7c",
+    "GXSetPixelFmt": "0x802487a4",
+    "GXSetDither": "0x80248878",
+    "VISetNextFrameBuffer": "0x80260990",
+    "VIWaitForRetrace": "0x8025f7dc",
+    "SHAPE_create": "0x802069a8",
+    "__Q24EAGL3TARPC5SHAPE": "0x801e09cc",
+    "MEM_free": "0x8020d2a8",
+    "SwapShape__Q24EAGL3TARPC5SHAPE": "0x801e0dfc",
+    "__pure_virtual": "0x8026c80c",
+    "__builtin_delete": "0x801a8990",
+    "GXInvalidateVtxCache": "0x802444b4",
+    "GXInvalidateTexAll": "0x8024705c",
+    "SetCurrentRenderContext__Q212EAGLInternal13DevicePrivatePQ24EAGL13RenderContext": "0x801db454",
+    "_Q24EAGL21GeoPrimStateExtension.gZWritesEnable": "0x802ce2d4",
+    "_Q24EAGL21GeoPrimStateExtension.gCullClockwise": "0x802ce2d0",
+    "SetRenderContextStates__Q24EAGL21GeoPrimStateExtension": "0x801de99c",
+    "_Q24EAGL17ViewPortExtension.gpFirstViewPort": "0x802d2a4c",
+    "GXReadPixMetric": "0x80249970",
+    "SetPS2StyleOverBright__Q24EAGL8TevStagebT1": "0x801e1690",
+    "GXEnableBreakPt": "0x80242db0",
+    "GXDisableBreakPt": "0x80242e3c",
+    "GXGetCPUFifo": "0x802430b8",
+    "GXGetFifoPtrs": "0x80242cd4",
+    "OSDisableInterrupts": "0x80257798",
+    "OSRestoreInterrupts": "0x802577c0",
+    "GXDrawDone": "0x80244c00",
+    "GXRedirectWriteGatherPipe": "0x802430c8",
+    "GXRestoreWriteGatherPipe": "0x802431d0",
+    "_._Q24EAGL3TAR": "0x801e0ae0",
+    "GetCurrentViewPort__CQ24EAGL17RenderContextBase": "0x801dd5a4",
+    "EnactFogSettings__Q212EAGLInternal15ViewPortPrivate": "0x801e39d0",
+    "GXSetIndTexMtx": "0x802476a8",
+    "GXSetTexCopySrc": "0x802454a4",
+    "GXSetTexCopyDst": "0x80245554",
+    "GXCopyTex": "0x80245e00",
+    "GXPixModeSync": "0x80244c80"
+  },
+  "discarded_functions": [
+    "__nw__Q24EAGL13RenderContextUi",
+    "__dl__Q24EAGL13RenderContextPvUi",
+    "__Q24EAGL17RenderContextBasePQ24EAGL22RenderContextExtensionPQ212EAGLInternal24RenderContextPrivateBase",
+    "SetPS2StyleOverBright__Q24EAGL22RenderContextExtensionbT1",
+    "GetPS2StyleOverBright__Q24EAGL22RenderContextExtension",
+    "StartDataStuffing__Q24EAGL22RenderContextExtensionPv",
+    "SetFogParameters__Q24EAGL22RenderContextExtension",
+    "GetFogParameters__Q24EAGL22RenderContextExtension",
+    "GetMaxAnisotropy__Q24EAGL26RenderContextExtensionBase",
+    "UnknownFrameCycles__Q24EAGL22RenderContextExtension",
+    "__Q212EAGLInternal24RenderContextPrivateBasePQ24EAGL13RenderContext",
+    "__Q24EAGL26RenderContextExtensionBasePQ24EAGL13RenderContext",
+    "SetMipmapLODBiasOverride__Q24EAGL26RenderContextExtensionBasef",
+    "UnknownIndirectMatrix__Q24EAGL22RenderContextExtension",
+    "UnknownProfile__Q24EAGL22RenderContextExtension"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "rendercontext.cpp",
+  "original_file_index": 2616,
+  "commons": {
+    "_Q212EAGLInternal20RenderContextPrivate.gPixPassedZTest": {
+      "address": "0x8044be2c",
+      "size": 8192
+    },
+    "_Q212EAGLInternal20RenderContextPrivate.gPixSubmitted": {
+      "address": "0x8044de2c",
+      "size": 8192
+    },
+    "_Q212EAGLInternal20RenderContextPrivate.gVisibilityValid": {
+      "address": "0x8044fe2c",
+      "size": 4096
+    }
+  }
+}
