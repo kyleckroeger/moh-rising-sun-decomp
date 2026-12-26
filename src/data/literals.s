@@ -241,7 +241,6 @@ pool 802a01a8, Buffer, MorphOps, Volume, CrcHeader
 pool 802aa1e0, Buffer, MorphOps, Volume, CrcHeader
 pool 802bdaa8, GCBuffer, GCBuffer
 pool 802a8c68, Buffer, BadAlloc, Memory, Sphere, MorphOps, Frustum, RightHand, CrcHeader
-pool 8029a5d0, Buffer, MorphOps, BadAlloc, Memory, Sphere
 pool 802ab928, Buffer, MorphOps, Volume, BadAlloc, Memory, Buffer, MorphOps, Volume, BadAlloc, Memory, Sphere, Buffer, MorphOps, Frustum, RightHand, CrcHeader, FrontEnd, FESimpleImage, FEImage
 pool 802bdafc, MorphOps
 pool 802ad000, Sphere, Buffer, MorphOps, Frustum, RightHand, CrcHeader, FrontEnd, FESimpleImage, FEImage

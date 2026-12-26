@@ -1,0 +1,143 @@
+{
+  "id": "particledef",
+  "source": "src/particles/particledef.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8006b2ec",
+      "size": 1336
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029a5d0",
+      "size": 196
+    }
+  ],
+  "functions": [
+    {
+      "name": "__12CParticleDef",
+      "address": "0x8006b2ec",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "_._12CParticleDef",
+      "address": "0x8006b300",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Init__12CParticleDefP24LevelFileContentsStruct_",
+      "address": "0x8006b334",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "IsValid__12CParticleDef",
+      "address": "0x8006b33c",
+      "size": 24,
+      "binding": 1
+    },
+    {
+      "name": "__16CProcParticleDef",
+      "address": "0x8006b354",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "_._16CProcParticleDef",
+      "address": "0x8006b390",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "Init__16CProcParticleDefP24LevelFileContentsStruct_",
+      "address": "0x8006b3f0",
+      "size": 352,
+      "binding": 1
+    },
+    {
+      "name": "IsValid__16CProcParticleDef",
+      "address": "0x8006b550",
+      "size": 24,
+      "binding": 1
+    },
+    {
+      "name": "SetEmitDelay__16CProcParticleDefi",
+      "address": "0x8006b568",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "SetEmitRate__16CProcParticleDefi",
+      "address": "0x8006b588",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "SetPartLifetime__16CProcParticleDeff",
+      "address": "0x8006b5a8",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "SetLocMin__16CProcParticleDeffff",
+      "address": "0x8006b5d4",
+      "size": 148,
+      "binding": 1
+    },
+    {
+      "name": "SetLocMax__16CProcParticleDeffff",
+      "address": "0x8006b668",
+      "size": 148,
+      "binding": 1
+    },
+    {
+      "name": "SetVelMin__16CProcParticleDeffff",
+      "address": "0x8006b6fc",
+      "size": 148,
+      "binding": 1
+    },
+    {
+      "name": "SetVelMax__16CProcParticleDeffff",
+      "address": "0x8006b790",
+      "size": 148,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.12CParticleDef": "0x802e26c0",
+    "__builtin_delete": "0x801a8990",
+    "_vt.16CProcParticleDef": "0x802e2660",
+    "_._Q24EAGL3TAR": "0x801e0ae0",
+    "TLT_LoadFromRepository__FPCcPiPb": "0x801a9c88",
+    "_12EAGLInternal.EAGLMalloc": "0x802d2e08",
+    "__Q24EAGL3TARPC5SHAPE": "0x801e09cc",
+    "SetClampMode__Q24EAGL3TARQ24EAGL9ClampMode": "0x801e0b6c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "particledef.cpp",
+  "original_file_index": 504
+}

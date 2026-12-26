@@ -1,9 +1,13 @@
-// AI-assisted reconstruction of the mesh particle definition; see docs/ParticleRecipes.md.
+// AI-assisted reconstruction of the end of source/gfx/particledef.cpp: the mesh particle definition and the classes' tables; see
+// docs/ParticleRecipes.md. The file's first part is particledef.cpp. Between them its .rodata has the label
+// "source/gfx/particledef.cpp:400" and constants of functions that the original linker stripped.
+#pragma implementation "ParticleDef.h"
+#include "profile.h"
 #include "TARExtension.h"
 #include "StaticMesh.h"
 #include "ParticleDef.h"
+#include "DwiNew.h"
 void *TLT_LoadFromRepository(const char *, int *, bool *);
-extern "C" void *DWI_alloc(const char *, int, int);
 // Parameter entries are in the recipe's list; see docs/ParticleRecipes.md for their indices.
 CMeshParticleDef::CMeshParticleDef() {}
 CMeshParticleDef::~CMeshParticleDef() {
@@ -18,7 +22,7 @@ void CMeshParticleDef::Init(LevelFileContentsStruct_ *c) {
     int size;
     bool inRepository;
     StaticMesh *data = (StaticMesh *)TLT_LoadFromRepository(contents->data[2]->text, &size, &inRepository);
-    mesh = new (DWI_alloc("source/gfx/particledef.cpp:650", sizeof(CStaticMesh), 1024)) CStaticMesh(data, !inRepository);
+    mesh = new ("source/gfx/particledef.cpp:650") CStaticMesh(data, !inRepository);
     SetSystemLife(contents->data[4]->scalar, contents->data[5]->scalar);
     SetParticleLife(contents->data[6]->scalar, contents->data[7]->scalar);
     SetEmission(contents->data[8]->scalar, contents->data[9]->scalar);
