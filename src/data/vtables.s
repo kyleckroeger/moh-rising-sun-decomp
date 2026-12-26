@@ -758,20 +758,6 @@ begin_table _vt.Q34EALA9Character13StateIterator
     task_types promote=13StateIterator, iterator=13StateIterator
 end_table _vt.Q34EALA9Character13StateIterator
 
-begin_table _vt.Q34EALA9Character11LinearBlend.8ISubject, -8
-    method MarkForDestruction__8ISubjecti
-    method _._Q34EALA9Character11LinearBlend, -8
-    method Destroy__13IDestructible
-end_table _vt.Q34EALA9Character11LinearBlend.8ISubject
-
-begin_table _vt.Q34EALA9Character11LinearBlend
-    task_evaluate type=11LinearBlend, busy=11LinearBlend, pose=11LinearBlend
-    task_motion
-    method Dump__Q34EALA9Character11LinearBlendUi
-    task_messages
-    task_types
-end_table _vt.Q34EALA9Character11LinearBlend
-
 begin_table _vt.Q34EALA9Character11MatrixBlend.8ISubject, -8
     method MarkForDestruction__8ISubjecti
     method _._Q34EALA9Character11MatrixBlend, -8

@@ -1,0 +1,171 @@
+{
+  "id": "ai_LinearBlend",
+  "source": "src/eala/LinearBlend.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80086848",
+      "size": 2324
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029bbdc",
+      "size": 636
+    },
+    {
+      "name": ".data",
+      "address": "0x802c2180",
+      "size": 4
+    },
+    {
+      "name": ".bss",
+      "address": "0x802ff154",
+      "size": 36,
+      "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q34EALA9Character11LinearBlend.8ISubject",
+      "address": "0x802e3138",
+      "size": 40,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q34EALA9Character11LinearBlend",
+      "address": "0x802e3160",
+      "size": 160,
+      "target_name": ".data"
+    },
+    {
+      "name": ".ctors",
+      "address": "0x802959fc",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__nw__Q34EALA9Character11LinearBlendUi",
+      "address": "0x80086848",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "__dl__Q34EALA9Character11LinearBlendPvUi",
+      "address": "0x80086874",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "Create__Q34EALA9Character11LinearBlendRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5StateUiPQ34EALA9Character4TaskPCciPQ44EALA9Character11LinearBlend11SubTaskInfo",
+      "address": "0x800868a0",
+      "size": 128,
+      "binding": 1
+    },
+    {
+      "name": "__Q34EALA9Character11LinearBlendRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5StateUiPQ34EALA9Character4TaskPCciPQ44EALA9Character11LinearBlend11SubTaskInfo",
+      "address": "0x80086920",
+      "size": 296,
+      "binding": 1
+    },
+    {
+      "name": "_._Q34EALA9Character11LinearBlend",
+      "address": "0x80086a48",
+      "size": 304,
+      "binding": 1
+    },
+    {
+      "name": "Busy__Q34EALA9Character11LinearBlend",
+      "address": "0x80086b78",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "EvalPose__Q34EALA9Character11LinearBlendfPf",
+      "address": "0x80086bc4",
+      "size": 324,
+      "binding": 1
+    },
+    {
+      "name": "PerformBlend__Q34EALA9Character11LinearBlendffPf",
+      "address": "0x80086d08",
+      "size": 936,
+      "binding": 1
+    },
+    {
+      "name": "Dump__Q34EALA9Character11LinearBlendUi",
+      "address": "0x800870b0",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x800870e0",
+      "size": 80,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.__nw__Q34EALA9Character11LinearBlendUi",
+      "address": "0x80087130",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "Alloc__Q34EALA9Character13PoolAllocatorUi": "0x8008a4e4",
+    "Free__Q34EALA9Character13PoolAllocatorPv": "0x8008a670",
+    "__Q34EALA9Character4TaskPQ34EALA9Character5StateUiPQ34EALA9Character4Task": "0x8008f934",
+    "_vt.Q34EALA9Character4Task.8ISubject": "0x802e3f10",
+    "_vt.Q34EALA9Character4Task": "0x802e3f38",
+    "_._9IObserver": "0x8014ad64",
+    "_._8ISubject": "0x8014acd0",
+    "_vt.Q24EALA8Resource": "0x802e2ed8",
+    "Current__Q34EALA9Character13Choreographer": "0x8007fd10",
+    "SetStillPose__Q34EALA9Character8SkeletonPCQ44EALA9Character8Skeleton9Partition": "0x800829a0",
+    "__Q34EALA9Character10PoseBuffer": "0x8008a734",
+    "sqrtf": "0x80270538",
+    "_._Q34EALA9Character10PoseBuffer": "0x8008a77c",
+    "DumpPrefix__Q34EALA9Character4TaskUi": "0x8008fd24",
+    "DebugMsg__FPCce": "0x80279094",
+    "MarkForDestruction__8ISubjecti": "0x8014ad2c",
+    "Destroy__13IDestructible": "0x8014b2f4",
+    "Evaluate__Q34EALA9Character4TaskfPf": "0x8008fa34",
+    "GetAnimDuration__Q34EALA9Character4Task": "0x8008fb40",
+    "GetAnimTranslation__Q34EALA9Character4Task": "0x8008fb4c",
+    "GetTotalRootZAxisRotation__Q34EALA9Character4Task": "0x8008fb8c",
+    "HandleMessage__Q34EALA9Character4Task": "0x8008fdc0",
+    "HandleOpcode__Q34EALA9Character4TaskRQ34EALA9Character6Opcode": "0x8008fe08",
+    "HandlePose__Q34EALA9Character4TaskUi": "0x8008fe50",
+    "HandleRotation__Q34EALA9Character4Taskf": "0x8008feb0",
+    "HandleCycleEnd__Q34EALA9Character4Task": "0x8008fef8",
+    "HandleAnimDuration__Q34EALA9Character4Taskf": "0x8008ff40",
+    "Promote__Q34EALA9Character4TaskRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character4Task": "0x8008ff94",
+    "AsIterator__Q34EALA9Character4Task": "0x8008ff98",
+    "AsMessage__Q34EALA9Character4Task": "0x8008ffa0",
+    "AsJump__Q34EALA9Character4Task": "0x8008ffa8",
+    "__Q34EALA9Character13PoolAllocatorPCcUi": "0x8008a394"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "LinearBlend.cpp",
+  "original_file_index": 602
+}
