@@ -31,7 +31,7 @@ class ScriptLoadSoundTests(unittest.TestCase):
 
     def test_class_loading(self):
         for mode in ["local", "inherit", "missing", "parent_error"]:
-            for r in self.machines("script_file_read_class"):
+            for r in self.machines("script_bsfile"):
                 self.load_class(r, mode)
 
     def load_class(self, r, mode):

@@ -41,6 +41,7 @@ int BSInitMachine();
 int BSEndMachine();
 int BSCreateThread(BSObject *, BSCode_struct *, BSMachineThread_struct *, void *);
 int BSDestroyThread(BSMachineThread_struct *);
+int BSInitMessageFreeList();
 
 // bsmessage.cpp
 extern int g_iBSMessageRegistrationListSize;
@@ -48,6 +49,13 @@ int BSMessageGetMemoryRequirements();
 int BSInitMessage();
 int BSEndMessage();
 int BSProcessMessages(int);
+void BSMessageProcessSingleMessageInQueue();
+int BSMessageQueueMessage(BSObject *, BSObject *, TriggerObject *, BSMessageRegistration_struct *, void *);
+int BSMessageAreInSameGroup(BSObject *, BSObject *);
+int BSMessageIsGroupMember(TriggerObject *, unsigned int);
+int BSMessageIsGroupCategoryMember(TriggerObject *, TriggerObject *, unsigned int);
+void BSRegisterMessageToEvent(unsigned short, unsigned short, BSObject *);
+void BSUnregisterMessageToEvent(unsigned short, unsigned short, BSObject *);
 int BSSendMessage(unsigned short, BSObject *, TriggerObject *, BSObject *, void *);
 
 // bsfile.cpp
@@ -56,12 +64,21 @@ int BSFileGetMemoryRequirements();
 int BSInitFile();
 int BSEndFile();
 int BSFileGetClass(const char *, BSClass_struct **);
+int BSFileLoadClass(const char *, bool, BSClass_struct **);
+int BSFileReadClass(const char *, bool, bool, BSClass_struct **);
+void BSFileDeleteClass(BSClass_struct *);
+BSClass_struct *GetClassFromDatabase(const char *);
+int AddClassToDatabase(BSClass_struct *);
+int BSFindAnyEventHandler(unsigned short, BSClass_struct *);
 
 // bsevents.cpp
 int BSEventGetMemoryRequirements();
 int BSInitEvent();
 int BSEndEvent();
 int BSEventProcessEvents(int);
+int BSEventProcessImmediateEvents();
+void BSEventCurrentlyProcessingMessages(bool);
+void *BSEventGetEventMemoryBlock(unsigned int);
 
 // bstimer.cpp
 int BSTimerGetMemoryRequirements();

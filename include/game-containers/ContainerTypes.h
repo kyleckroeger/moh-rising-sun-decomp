@@ -110,14 +110,7 @@ public:
 };
 }
 #include "../game/LocationTargetInfo.h"
-struct BSObject;
-// Message registration/removal independently establish these fields; names are
-// descriptive. The final two bytes remain opaque and are not initialized there.
-struct BSMessageToEventRecord {
-    BSObject *object;
-    unsigned short event;
-    unsigned char unknown06[2];
-};
+#include "../game/MessageEventRecord.h"
 class CProjectorSystemDef {
     unsigned char unresolved_00[12] __attribute__((aligned(4)));
 public:
@@ -138,7 +131,6 @@ MOH_CONTAINER_SIZE(NetworkLinkStorage, PathFindingNetworkLink, 20);
 MOH_CONTAINER_SIZE(NetworkStorage, PathFindingNetwork, 12);
 MOH_CONTAINER_SIZE(TARListStorage, EAGL::Model::TARList, 20);
 MOH_CONTAINER_SIZE(LocationTargetStorage, _LocationTargetInfo, 12);
-MOH_CONTAINER_SIZE(MessageRecordStorage, BSMessageToEventRecord, 8);
 MOH_CONTAINER_SIZE(ProjectorDefStorage, CProjectorSystemDef, 12);
 #undef MOH_CONTAINER_SIZE
 

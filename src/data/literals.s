@@ -275,7 +275,6 @@ pool 802a0d2c, Volume, CrcHeader
     pool \addr, Memory, Sphere, BadAlloc, CrcHeader
 .endr
 
-pool 802a4f14, Memory
 pool 802a7e8c, Memory
 pool 8029aeb8, Memory, Sphere, BadAlloc
 pool 802a85f8, Memory, Sphere, BadAlloc

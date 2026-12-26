@@ -1,13 +1,67 @@
-// AI-assisted reconstruction from GR8E69. See docs/Script.md.
-#include "ScriptRuntime.h"
+// AI-assisted reconstruction from GR8E69 bsfile.cpp. See docs/Script.md.
+#include "DwiContainers.h"
 #include "Endian.h"
+#include "ScriptSystem.h"
 #include "Toilet.h"
 #include <stdio.h>
 #include <string.h>
 
-int BSFileLoadClass(const char *, bool, BSClass_struct **);
-int BSUtilComputeClassMemoryRequirements(BSClass_struct *);
-int BSFindAnyEventHandler(unsigned short, BSClass_struct *);
+extern "C" int strcasecmp(const char *, const char *);
+
+BSClass_struct *g_pcClassList;
+
+int BSFileGetMemoryRequirements() { return 0; }
+
+int BSInitFile() { return 0; }
+
+int BSEndFile() { g_pcClassList = 0; return 0; }
+
+void BSFileDeleteClass(BSClass_struct *) {}
+
+int BSFileGetClass(const char *name, BSClass_struct **result) {
+    return BSFileLoadClass(name, true, result);
+}
+
+int BSFileLoadClass(const char *name, bool, BSClass_struct **result) {
+    *result = GetClassFromDatabase(name);
+    if (*result) {
+        int status = 0;
+        if (!(*result)->loaded) status = BSFileReadClass(name, true, false, result);
+        return status;
+    }
+    BSFileReadClass(name, true, true, result);
+    return AddClassToDatabase(*result);
+}
+
+BSClass_struct *GetClassFromDatabase(const char *name) {
+    BSClass_struct *current = g_pcClassList;
+    while (current) {
+        if (!strcasecmp(name, current->name)) return current;
+        current = current->next;
+    }
+    return 0;
+}
+
+int AddClassToDatabase(BSClass_struct *scriptClass) {
+    scriptClass->next = g_pcClassList;
+    g_pcClassList = scriptClass;
+    return 0;
+}
+
+int BSFindAnyEventHandler(unsigned short event, BSClass_struct *scriptClass) {
+    for (int level = 0; level < scriptClass->levelCount; ++level) {
+        for (int state = 0; state < scriptClass->levels[level].stateCount; ++state) {
+            BSStateView *entry = scriptClass->levels[level].states[state];
+            if (entry) {
+                for (int handler = 0; handler < entry->eventCount; ++handler) {
+                    if (entry->events[handler].eventNumber == event)
+                        return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
 
 int BSFileReadClass(const char *name, bool, bool, BSClass_struct **result) {
     char filename[100];

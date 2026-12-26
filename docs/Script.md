@@ -2017,10 +2017,10 @@ bytes** with ProDG 3.9.3 and `-O2 -G0 -fno-exceptions -fno-implicit-templates`:
 | `script_machine_requirements` | `BSMachineGetMemoryRequirements` | `0x800f4d8c` | 32 |
 | `script_machine_init` | `BSInitMachine` | `0x800f4dac` | 600 |
 | `script_machine_end` | `BSEndMachine` | `0x800f5004` | 88 |
-| `script_file_delete_class` | `BSFileDeleteClass` | `0x800f44e0` | 4 |
-| `script_file_get_class` | `BSFileGetClass` | `0x800f44e4` | 40 |
-| `script_file_load_class` | `BSFileLoadClass` | `0x800f450c` | 128 |
-| `script_file_database` | `GetClassFromDatabase`, `AddClassToDatabase` | `0x800f458c` | 128 |
+| `script_bsfile` | `BSFileDeleteClass` | `0x800f44e0` | 4 |
+| `script_bsfile` | `BSFileGetClass` | `0x800f44e4` | 40 |
+| `script_bsfile` | `BSFileLoadClass` | `0x800f450c` | 128 |
+| `script_bsfile` | `GetClassFromDatabase`, `AddClassToDatabase` | `0x800f458c` | 128 |
 
 Startup requests `4 * g_iDefaultStackSize + 16 *
 g_iBSMessageRegistrationListSize` bytes from the accepted script arena allocator,
@@ -2063,7 +2063,7 @@ clear class storage. The [thread dispatch follow-up](research/frontline-mid.md) 
 
 ### Class-file relocation
 
-The AI-assisted [class reader](../src/script/file_read_class.cpp) matches
+The AI-assisted [class reader](../src/script/bsfile.cpp) matches
 `BSFileReadClass` at `0x800f46e8` (1,700 bytes, ProDG 3.9.3) and its 96-byte
 literal pool at `0x802a4f30`. The first 100 bytes of the `.sin` file precede
 the class. The level data starts after the class and a padded string table.
