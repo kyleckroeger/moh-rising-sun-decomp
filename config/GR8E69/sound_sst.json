@@ -1,0 +1,191 @@
+{
+  "id": "sound_sst",
+  "source": "src/sound/ea/sst.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8021f9c8",
+      "size": 3788
+    },
+    {
+      "name": ".bss",
+      "address": "0x8041d084",
+      "size": 128,
+      "type": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "SNDSTRMI_startstream__FP16SNDSTREAMCHANNEL",
+      "address": "0x8021f9c8",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "SNDSTRMI_calcdatarate__FP15SNDSAMPLEFORMAT",
+      "address": "0x8021fa40",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "SNDSTRMI_destroyall__Fv",
+      "address": "0x8021fab8",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "SNDSTRMI_getstreamptr__Fi",
+      "address": "0x8021fb14",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "SNDSTRMI_removerequest__Fi",
+      "address": "0x8021fb48",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "SNDSTRMI_releasecallback__FPvT0",
+      "address": "0x8021fbb0",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "SNDSTRMI_framescallback__FiiPv",
+      "address": "0x8021fbec",
+      "size": 168,
+      "binding": 1
+    },
+    {
+      "name": "SNDSTRMI_parseheader__FiP14STREAMCHUNKHDR",
+      "address": "0x8021fc94",
+      "size": 572,
+      "binding": 1
+    },
+    {
+      "name": "SNDSTRMI_parsedata__FP16SNDSTREAMCHANNELP14STREAMCHUNKHDR",
+      "address": "0x8021fed0",
+      "size": 280,
+      "binding": 1
+    },
+    {
+      "name": "SNDSTRMI_parsechunk__FiP14STREAMCHUNKHDR",
+      "address": "0x8021ffe8",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "SNDSTRMI_isheld__FP16SNDSTREAMCHANNEL",
+      "address": "0x80220060",
+      "size": 220,
+      "binding": 1
+    },
+    {
+      "name": "SNDSTRMI_service__Fv",
+      "address": "0x8022013c",
+      "size": 384,
+      "binding": 1
+    },
+    {
+      "name": "SNDSTRMI_numcreated__Fv",
+      "address": "0x802202bc",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "SNDSTRMI_create__FP11SNDPLAYOPTSiiPviii",
+      "address": "0x80220304",
+      "size": 592,
+      "binding": 1
+    },
+    {
+      "name": "SNDSTRMI_queue__FiiPcii",
+      "address": "0x80220554",
+      "size": 288,
+      "binding": 1
+    },
+    {
+      "name": "SNDSTRM_create",
+      "address": "0x80220674",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "SNDSTRM_destroy",
+      "address": "0x8022069c",
+      "size": 156,
+      "binding": 1
+    },
+    {
+      "name": "SNDSTRM_queuefile",
+      "address": "0x80220738",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "SNDSTRM_purge",
+      "address": "0x8022075c",
+      "size": 312,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "SNDPKTPLAY_start": "0x8021eb40",
+    "SNDCTRL_filteradd": "0x8021aa40",
+    "sndgs": "0x804108fc",
+    "SNDSTRMI_getrequestptr__Fi": "0x8022098c",
+    "SNDLINKI_remove__FP11SNDLINKLISTP11SNDLINKNODE": "0x8022542c",
+    "SNDLINKI_push__FP11SNDLINKLISTP11SNDLINKNODE": "0x80225374",
+    "STREAM_release": "0x8020b258",
+    "SNDI_patchtohdr__FPvP11TAGGEDPATCHP15SNDSAMPLEFORMATP13SNDSAMPLEATTRP13SNDSAMPLEDESCPUc": "0x8021e340",
+    "memcmp": "0x80266558",
+    "SNDPKTPLAY_submit": "0x8021ee58",
+    "STREAM_gettable": "0x8020b38c",
+    "STREAM_state": "0x8020b3cc",
+    "SNDSYS_entercritical": "0x8021f948",
+    "SNDPKTPLAY_framesoutstanding": "0x8021efe0",
+    "SNDPKTPLAY_stop": "0x8021f00c",
+    "SNDPKTPLAY_submitspace": "0x8021ef80",
+    "STREAM_get": "0x8020b0d8",
+    "SNDSYS_leavecritical": "0x8021f988",
+    "memset": "0x80266778",
+    "SNDPKTPLAY_overhead": "0x8021ea18",
+    "SNDLINKI_init__FP11SNDLINKLIST": "0x80225360",
+    "SNDPKTPLAY_create": "0x8021ea4c",
+    "STREAM_create": "0x8020a404",
+    "SNDPKTPLAY_destroy": "0x8021f0ac",
+    "iSNDserveraddclient__FPFv_v": "0x80221710",
+    "STREAM_buffersize": "0x8020b468",
+    "SNDSTRM_setgreedylevel": "0x80220d38",
+    "STREAM_queuefile": "0x8020a93c",
+    "STREAM_queuemem": "0x8020aa30",
+    "SNDLINKI_pop__FP11SNDLINKLIST": "0x802253ec",
+    "SNDLINKI_pushtail__FP11SNDLINKLISTP11SNDLINKNODE": "0x802253b0",
+    "iSNDserverremoveclient__FPFv_v": "0x8022173c",
+    "STREAM_destroy": "0x8020a6fc",
+    "STREAM_kill": "0x8020ae94",
+    "SNDMEMI_free__FPv": "0x8021b034"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "sst.c",
+  "original_file_index": 3091,
+  "compiler_family": "ProDG",
+  "sda_externals": []
+}

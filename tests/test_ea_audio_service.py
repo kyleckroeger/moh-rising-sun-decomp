@@ -67,7 +67,7 @@ class EAAudioService(unittest.TestCase):
             self.assertEqual([r.rd(slots + i) for i in (12, 16, 20)], [header, samples, 0])
 
     def test_stream_filter(self):
-        for r in self.runs("sound_sst_start"):
+        for r in self.runs("sound_sst"):
             calls = []
 
             def start():

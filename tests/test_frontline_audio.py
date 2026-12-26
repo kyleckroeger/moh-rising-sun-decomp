@@ -131,7 +131,7 @@ class FrontlineAudio(unittest.TestCase):
             with self.subTest(
                 channels=channels, frames=frames, flag=flag, started=started
             ):
-                self.assertEqual(self.compare("sound_sst_parsedata", execute), expected)
+                self.assertEqual(self.compare("sound_sst", execute), expected)
 
     def test_timbre_voice_fields(self):
         # The names patchIndex (+16), volLfoLength and pitchLfoLength

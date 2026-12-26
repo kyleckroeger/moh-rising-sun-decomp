@@ -125,4 +125,15 @@ struct TIMESTRETCHSTATE : SFILTER {
     float m_output[1020];
 };
 
+/* a filter to add to a playing sound (SNDCTRL_filteradd): the stage's size and what sets it up */
+struct SNDFILTERDEF {
+    void* args;                     /* passed to init */
+    int size;
+    short unknown08;
+    unsigned short priority;
+    void (*init)(SFILTER*, void* args, int channel);
+    int (*process)(SFILTER*, int, void*, void*, int);
+    void (*restore)(SFILTER*);
+};
+
 #endif
