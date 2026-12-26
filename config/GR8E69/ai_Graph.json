@@ -1,0 +1,57 @@
+{
+  "id": "ai_Graph",
+  "source": "src/ai/Graph.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8009242c",
+      "size": 180
+    }
+  ],
+  "functions": [
+    {
+      "name": "__6CGraph",
+      "address": "0x8009242c",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "GetValue__6CGraphf",
+      "address": "0x80092438",
+      "size": 156,
+      "binding": 1
+    },
+    {
+      "name": "Set__6CGraphP10SGraphPairUi",
+      "address": "0x800924d4",
+      "size": 12,
+      "binding": 1
+    }
+  ],
+  "externals": {},
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Graph.cpp",
+  "original_file_index": 678
+}
