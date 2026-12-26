@@ -1,22 +1,20 @@
-// The motion blur fade: a ramp up to an amount, a hold and a ramp down. Class, method and static names
-// come from the symbol table; the state numbers' meanings are inferred from this code.
-#include "SceneObjects.h"
+// AI-assisted reconstruction from GR8E69 motionblur.cpp. Function and variable names come from the symbol table; the
+// state numbers' meanings are inferred from this code.
+#include "MotionBlur.h"
+#include "EAGLMaterial.h"
+#include "EAGLRenderContext.h"
 
-namespace EAGL {
-class RenderContextExtension {
-public:
-    void EnableMotionBlur(float, bool);
-};
-class RenderContext {
-public:
-    unsigned char unknown00[16];
-    RenderContextExtension extension;
-};
-class Device {
-public:
-    static Device *Get();
-    RenderContext *GetCurrentRenderContext() const;
-};
+namespace MotionBlur {
+static float gPrevAmount = 0.0f;
+static float gCurrentAmount = 0.0f;
+static float gTransitionTimer = 0.0f;
+static float gDeltaAmount = 0.0f;
+static float gAmount = 0.0f;
+static float gRampIn = 0.0f;
+static float gRampOut = 0.0f;
+static float gDuration = 0.0f;
+static int gState = 0;
+static int gPaused = 0;
 }
 
 void MotionBlur::SetFrameBlur(float amount, float rampIn, float rampOut, float duration) {
@@ -54,7 +52,7 @@ void MotionBlur::Update(float dt) {
     if (!(gCurrentAmount >= 0.0f))
         gCurrentAmount = 0.0f;
     gPrevAmount = gCurrentAmount;
-    EAGL::Device::Get()->GetCurrentRenderContext()->extension.EnableMotionBlur(gCurrentAmount, true);
+    EAGL::Device::Get()->GetCurrentRenderContext()->extensionData.EnableMotionBlur(gCurrentAmount, true);
     switch (gState) {
     case 0:
         break;
@@ -86,4 +84,15 @@ void MotionBlur::Update(float dt) {
             gState = 0;
         break;
     }
+}
+
+// Stand-in: the linker removed an unused function between Update and Pause. Only its constant is left in .rodata, so its
+// name and purpose are unknown.
+static float RemovedFunction() { return 0.0f; }
+
+void MotionBlur::Pause() {
+    gPaused = 1;
+    EAGL::RenderContext *context = EAGL::Device::Get()->GetCurrentRenderContext();
+    if (context)
+        context->extensionData.EnableMotionBlur(0.0f, true);
 }

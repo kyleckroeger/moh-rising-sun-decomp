@@ -28,7 +28,7 @@ class CSaveGamePopup { public: static void DisableBackground(); static void Enab
 class CSaveGameKeyboardPopup { public: static void Shutdown(); };
 class CMemoryCardPopup { public: static void InitClass(); static void ShutdownClass(); };
 namespace GBALink { void Init(); void Update(); }
-namespace MotionBlur { void StopFrameBlur(); }
+#include "MotionBlur.h"
 enum GcSwapDiscsMode { SwapInitial, SwapNext };
 extern CStaticScreen g_StaticScreen;
 extern CScreen *g_pScreen;

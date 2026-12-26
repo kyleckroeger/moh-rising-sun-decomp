@@ -75,16 +75,6 @@ storage g_pScreen_802c1c50
 storage g_bReady_802c1c54
 storage g_pFader
 storage g_pSingleton
-storage _10MotionBlur.gPrevAmount
-storage _10MotionBlur.gCurrentAmount
-storage _10MotionBlur.gTransitionTimer
-storage _10MotionBlur.gDeltaAmount
-storage _10MotionBlur.gAmount
-storage _10MotionBlur.gRampIn
-storage _10MotionBlur.gRampOut
-storage _10MotionBlur.gDuration
-storage _10MotionBlur.gState
-storage _10MotionBlur.gPaused
 storage _12CCompartment.ms_pLights
 storage g_pScreen_802c1cc0
 storage g_pFrustum

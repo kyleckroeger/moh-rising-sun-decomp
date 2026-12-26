@@ -12,7 +12,7 @@
 #include "FrameSound.h"
 #include "NPCVocal.h"
 
-namespace MotionBlur { void Update(float); void Pause(); }
+#include "MotionBlur.h"
 namespace EALA { namespace Character { class Animation { public: static void Update(); }; } }
 class CDestructorQueue { public: static void Execute(); };
 class CBotMan { public: void Update(float); };
