@@ -26,7 +26,7 @@ static void initialize(int start, int priority) {
         new (StartupStorage(lower)) Partition;
         new (StartupStorage(upper)) Partition;
         new (StartupStorage(lipsynch)) Partition;
-        new (StartupStorage(eagl_draw_tex)) EAGL::DrawTextured;
+        ::new (StartupStorage(eagl_draw_tex)) EAGL::DrawTextured;
         new (StartupStorage(g_lipSyncSoldier)) LipSyncSlots;
     }
 }

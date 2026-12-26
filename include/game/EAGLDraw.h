@@ -126,6 +126,7 @@ public:
     GeoPrimState state;
     unsigned char parameterData[16]; // Bound to "Parameters" by Init. Layout unknown.
 
+    static void* operator new(unsigned int n) { return EAGLInternal::EAGLMalloc(n, 0); }
     DrawTextured();
     bool Init();
     ~DrawTextured();

@@ -49,6 +49,8 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `CFont::CFont()` in `font.cpp` | The startup function's name, which is taken from the file's first function. |
 | `RemovedFunction` in `font.cpp` | The unsigned conversion constant and a `0.5f` between `DrawText`'s and `GetRenderedSize`'s constants. Frontline has `DrawTextCentered` there. |
 | `RemovedFunction1` and `RemovedFunction2` in `LoadImage.cpp` | `0.5, -0.5, 0, 1, -0.5, 0, 1, 0.5` before `LoadGameConfigFile`'s string. |
+| `RemovedShapeTypeName` in `sprite.cpp` | Eleven names from `"SHP_TYPE_4BPP"` to `"SHP_TYPE_UNKNOWN"` before the constructor's message. |
+| `RemovedFunction1` and `RemovedFunction2` in `sprite.cpp` | A `1.0f` and the label `"source/gfx/sprite.cpp:375"` between the constructor's message and `Init`'s `1.0f`. |
 
 ## Storage the manifests can declare
 

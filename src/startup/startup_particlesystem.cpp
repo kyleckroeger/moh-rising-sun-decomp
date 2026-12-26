@@ -34,7 +34,7 @@ static inline void InitVertex(ParticleVertex *p) {
 static void initialize(int, int) GAME_FILE_INITIALIZER;
 static void initialize(int start, int priority) {
     if (priority == 65535 && start) {
-        new (StartupStorage(eagl_draw_tex)) EAGL::DrawTextured;
+        ::new (StartupStorage(eagl_draw_tex)) EAGL::DrawTextured;
         g_particleSystemList.storage = 0;
         g_particleSystemList.active = 0;
         g_particleSystemList.free = 0;

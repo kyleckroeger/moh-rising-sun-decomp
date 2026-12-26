@@ -136,7 +136,7 @@ class SpriteLoading(unittest.TestCase):
             r.call('Init__7CSpriteP9ShapeFile', SPRITE, BUFFER)
             return r.trace, memory(r, SPRITE, 36), r.rd(COUNTER)
 
-        result = init(self.linked('game_sprite_setup'))
+        result = init(self.linked('sprite'))
         self.assertEqual(result, init(Run()))
         self.assertEqual(result[0][0], ('TAR', UV, BUFFER + 0x40))
         self.assertEqual(result[2], 7)

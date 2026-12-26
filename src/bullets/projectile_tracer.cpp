@@ -7,13 +7,14 @@
 #include "DrawContext.h"
 #include "EAGLDraw.h"
 #include "BulletFactory.h"
+extern CScreen *g_pScreen;
 
 extern EAGL::DrawTextured *g_pTracerRenderer;
 void *TLT_LoadFileNormal(const char *, int *, int);
 
 void CProjectileBullet::InitClass(CScreen *screen) {
     g_pScreen = screen;
-    g_pTracerRenderer = new (EAGLInternal::EAGLMalloc(sizeof(EAGL::DrawTextured), 0)) EAGL::DrawTextured;
+    g_pTracerRenderer = new EAGL::DrawTextured;
     g_pTracerRenderer->Init();
     EAGL::GeoPrimState *state = g_pTracerRenderer->GetState();
     state->SetTransparencyMethod(EAGL::TM_ALPHA);

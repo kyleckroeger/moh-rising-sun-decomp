@@ -18,10 +18,6 @@ struct _spritepolyvert {
     } color;
 };
 
-extern CScreen *g_pScreen;
-extern EAGL::DrawTextured *pEaglDrawTex;
-extern EAGL::DrawGouraud *pEaglDraw;
-extern EAGL::PrimitiveType eaglPrimType[6];
 extern "C" float floorf(float);
 
 // Reserve 1 KiB for each requested unit and require a strictly positive remainder.

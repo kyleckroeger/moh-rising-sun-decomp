@@ -77,6 +77,7 @@ class TAR {
     static void operator delete(void *p, unsigned int n) { EAGLInternal::EAGLFree(p, n); }
 #ifdef GAME_WHOLE_FILE
     // The place label is only passed: its string is in the callers' pools, but EAGL's allocator does not take it.
+    static void *operator new(unsigned int n) { return EAGLInternal::EAGLMalloc(n, 0); }
     static void *operator new(unsigned int n, const char *) { return EAGLInternal::EAGLMalloc(n, 0); }
     static void *operator new(unsigned int, void *p) throw() { return p; }
 #endif

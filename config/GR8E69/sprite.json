@@ -1,0 +1,213 @@
+{
+  "id": "sprite",
+  "source": "src/game/sprite.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8005d110",
+      "size": 5524
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80299978",
+      "size": 432
+    },
+    {
+      "name": ".data",
+      "address": "0x802c1bc8",
+      "size": 52
+    }
+  ],
+  "functions": [
+    {
+      "name": "__7CSpriteP9ShapeFile",
+      "address": "0x8005d110",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "__7CSpritePCcQ27CSprite15ESpriteLoadType",
+      "address": "0x8005d140",
+      "size": 180,
+      "binding": 1
+    },
+    {
+      "name": "_._7CSprite",
+      "address": "0x8005d1f4",
+      "size": 116,
+      "binding": 1
+    },
+    {
+      "name": "InitClass__7CSpriteP7CScreen",
+      "address": "0x8005d268",
+      "size": 264,
+      "binding": 1
+    },
+    {
+      "name": "ShutdownClass__7CSprite",
+      "address": "0x8005d370",
+      "size": 88,
+      "binding": 1
+    },
+    {
+      "name": "Init__7CSpriteP9ShapeFile",
+      "address": "0x8005d3c8",
+      "size": 176,
+      "binding": 1
+    },
+    {
+      "name": "Coord__Ffff",
+      "address": "0x8005d478",
+      "size": 76,
+      "binding": 0
+    },
+    {
+      "name": "Color__FRC6CColor",
+      "address": "0x8005d4c4",
+      "size": 52,
+      "binding": 0
+    },
+    {
+      "name": "STQ__C7CSpriteff",
+      "address": "0x8005d4f8",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "STQ__C7CSpriteRC15_spritepolyvert",
+      "address": "0x8005d554",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "Coord__FRC15_spritepolyvert",
+      "address": "0x8005d5b8",
+      "size": 88,
+      "binding": 0
+    },
+    {
+      "name": "Color__FRC15_spritepolyvert",
+      "address": "0x8005d610",
+      "size": 52,
+      "binding": 0
+    },
+    {
+      "name": "Draw__7CSpriteffG6CColor",
+      "address": "0x8005d644",
+      "size": 1204,
+      "binding": 1
+    },
+    {
+      "name": "IsQuadFullScreen__FP6COORD4",
+      "address": "0x8005daf8",
+      "size": 192,
+      "binding": 1
+    },
+    {
+      "name": "DrawQuad__7CSpriteP6COORD4PQ24EAGL6ColourP6COORD2",
+      "address": "0x8005dbb8",
+      "size": 592,
+      "binding": 1
+    },
+    {
+      "name": "DrawPoly__7CSpriteP15_spritepolyvertiQ27CSprite13EPolyPrimType",
+      "address": "0x8005de08",
+      "size": 1228,
+      "binding": 1
+    },
+    {
+      "name": "DrawPolyNoTex__7CSpriteP15_spritepolyvertiQ27CSprite13EPolyPrimType",
+      "address": "0x8005e2d4",
+      "size": 476,
+      "binding": 1
+    },
+    {
+      "name": "DrawQuadNoTex__7CSpriteP6COORD4PQ24EAGL6Colour",
+      "address": "0x8005e4b0",
+      "size": 500,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "TLT_LoadFileFromLevelBigFile__FPCcPi": "0x801a9634",
+    "TLT_LoadFileNormal__FPCcPii": "0x801a9abc",
+    "DebugMsg__FPCce": "0x80279094",
+    "TLT_CloseFile__FPv": "0x801a9764",
+    "_._Q24EAGL3TAR": "0x801e0ae0",
+    "__builtin_delete": "0x801a8990",
+    "DWI_alloc": "0x801a8670",
+    "_12EAGLInternal.EAGLMalloc": "0x802d2e08",
+    "__Q24EAGL12DrawTextured": "0x801e6de0",
+    "Init__Q24EAGL12DrawTextured": "0x801e6fec",
+    "GetState__Q24EAGL12DrawTextured": "0x801e84fc",
+    "SetTransparencyMethod__Q24EAGL12GeoPrimStateQ24EAGL18TransparencyMethod": "0x801df238",
+    "SetAlphaBlendMode__Q24EAGL12GeoPrimStateQ24EAGL14AlphaBlendMode": "0x801df1f8",
+    "SetDepthTestMethod__Q24EAGL12GeoPrimStateQ24EAGL15DepthTestMethod": "0x801df1ec",
+    "SetAlphaCompareValue__Q24EAGL12GeoPrimStatei": "0x801df210",
+    "SetAlphaTestEnable__Q24EAGL12GeoPrimStateb": "0x801df204",
+    "SetAlphaTestMethod__Q24EAGL12GeoPrimStateQ24EAGL15AlphaTestMethod": "0x801df21c",
+    "__Q24EAGL11DrawGouraud": "0x801e6138",
+    "Init__Q24EAGL11DrawGouraud": "0x801e6318",
+    "GetState__Q24EAGL11DrawGouraud": "0x801e840c",
+    "_._Q24EAGL11DrawGouraud": "0x801e6228",
+    "_._Q24EAGL12DrawTextured": "0x801e6ed8",
+    "offsetPtr__H1Z5SHAPE_RPX01i_v": "0x80279478",
+    "__Q24EAGL3TARPC5SHAPE": "0x801e09cc",
+    "SetClampMode__Q24EAGL3TARQ24EAGL9ClampMode": "0x801e0b6c",
+    "Get__Q24EAGL6Device": "0x801db480",
+    "GetCurrentRenderContext__CQ24EAGL6Device": "0x801db43c",
+    "GetCurrentVolatileBuffer__Q24EAGL22RenderContextExtension": "0x801dcca8",
+    "_7CScreen.m_sWidthScale": "0x8045257c",
+    "_7CScreen.m_sHeightScale": "0x80452580",
+    "SetTexture__Q24EAGL12DrawTexturedPQ24EAGL3TAR": "0x801e7bf0",
+    "Begin__Q24EAGL12DrawTexturedQ24EAGL13PrimitiveType": "0x801e7578",
+    "_7CScreen.m_2dXScale": "0x802c1b90",
+    "_7CScreen.m_2dXDisp": "0x802c1b98",
+    "floorf": "0x80270940",
+    "_7CScreen.m_2dYScale": "0x802c1b94",
+    "_7CScreen.m_2dYDisp": "0x802c1b9c",
+    "AddVertex__Q24EAGL12DrawTexturedRC6COORD3RCQ24EAGL6ColourRC6COORD2": "0x801e7974",
+    "End__Q24EAGL12DrawTextured": "0x801e772c",
+    "InternalFlush__Q24EAGL12DrawTextured": "0x801e8414",
+    "_7CScreen.m_sWidth": "0x80452574",
+    "_7CScreen.m_sHeight": "0x80452578",
+    "Begin__Q24EAGL11DrawGouraudQ24EAGL13PrimitiveType": "0x801e67a4",
+    "AddVertex__Q24EAGL11DrawGouraudRC6COORD3RCQ24EAGL6Colour": "0x801e6ba0",
+    "End__Q24EAGL11DrawGouraud": "0x801e6958",
+    "InternalFlush__Q24EAGL11DrawGouraud": "0x801e8324"
+  },
+  "discarded_functions": [
+    "RemovedShapeTypeName__Fi",
+    "RemovedFunction1__Fv",
+    "RemovedFunction2__Fv"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "sprite.cpp",
+  "original_file_index": 416,
+  "discarded_local_functions": [
+    "RemovedShapeTypeName__Fi",
+    "RemovedFunction1__Fv",
+    "RemovedFunction2__Fv"
+  ]
+}

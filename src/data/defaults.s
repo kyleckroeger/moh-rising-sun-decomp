@@ -53,9 +53,6 @@ storage g_beginEndNestLevel
 storage framecount.3030
 storage g_pCDB1
 storage g_pCDB2
-storage g_pScreen_802c1bc8
-storage pEaglDrawTex
-storage pEaglDraw
 storage g_CurrentSeed
 storage g_pStateObj
 storage g_bReady_802c1c08
