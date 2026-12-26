@@ -1,28 +1,40 @@
 {
-  "id": "fe_findchild",
-  "source": "src/frontend/fe_findchild.cpp",
+  "id": "frontend_FEGroup",
+  "source": "src/frontend/FEGroup.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
-      "address": "0x80047b38",
-      "size": 112
+      "address": "0x80047a7c",
+      "size": 300
     }
   ],
   "functions": [
+    {
+      "name": "__7FEGroupRC7FEGroupbT2",
+      "address": "0x80047a7c",
+      "size": 188,
+      "binding": 1
+    },
     {
       "name": "FindChild__C7FEGroupUl",
       "address": "0x80047b38",
@@ -37,6 +49,10 @@
     }
   ],
   "externals": {
+    "__8FEObjectRC8FEObjectb": "0x8005002c",
+    "_vt.7FEGroup": "0x802e1160",
+    "_vt.9FEMinList": "0x802e1180",
+    "AddNode__9FEMinListP9FEMinNodeT1": "0x80049790",
     "FEHashUpper__FPCc": "0x800499a4"
   },
   "discarded_functions": [],

@@ -180,7 +180,7 @@ the table keeps the original measurements.
 | `fe_wide_length` | 1 | 52 | 76.85% | 22 |
 | `fecolor_subtract` | 1 | 120 | 95.17% | 45 |
 | `frontend_FEEvent` | 1 | 216 | 89.85% | 117 |
-| `fegroup_copy` | 1 | 188 | 89.19% | 34 |
+| `frontend_FEGroup` | 1 | 188 | 89.19% | 34 |
 | `felocale_compare` | 3 | 440 | 41.14% | 222 |
 | `felocale_numbers` | 2 | 200 | 73.90% | 100 |
 | `felocale_readstring` | 1 | 288 | 82.62% | 186 |

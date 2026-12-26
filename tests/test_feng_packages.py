@@ -619,7 +619,7 @@ class FEngPackages(unittest.TestCase):
         self.cases("fetype_find", [0, 1, 0xabcdef01], type_find)
 
     def test_group_copy(self):
-        self.cases("fegroup_copy", itertools.product([0, 1], [0, 1], [0, 1, 3]), group_copy)
+        self.cases("frontend_FEGroup", itertools.product([0, 1], [0, 1], [0, 1, 3]), group_copy)
 
 
 if __name__ == "__main__":
