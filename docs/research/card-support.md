@@ -57,13 +57,12 @@ data, and earns no second credit for that helper.
 ## Scoped interfaces and behavior
 
 Member names are descriptive reconstructions, not recovered original field names.
-`RealmcLocale.h` describes only the accessed locale and message layouts; message
-storage between `+0x34` and `+0x6c` remains unknown. Locale has its file pointer at
+`Locale` and `Message` are in `Realmc.h`. Locale has its file pointer at
 zero and vptr at `+4`; GCMessage's vptr is at `+0x90`. Message formatting receives
 its Locale pointer at `+0x6c`, argument count at `+0x70` and seven argument slots
 from `+0x74`.
 
-`RealmcDriverLifecycle.h` is an independent construction view. It preserves the
+`RealmcGCDriver.h` holds the driver. Its constructor preserves the
 three 228-byte descriptors from `+8`, full 48-byte FileInfo records, config at
 `+0x2b8`, work and sector buffers at `+0x2bc/+0x2c0`, and final CardID at `+0x2c4`.
 The observed sized deletion is 712 bytes. Constructor ordering includes each

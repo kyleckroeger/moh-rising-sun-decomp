@@ -128,10 +128,10 @@ The [interface lifecycle follow-up](research/card-interface-lifecycle.md) adds t
 (since matched) and exact `GetMessage` with its static object and cleanup callback.
 The file-level static initializer remains original.
 
-Public calls (`public.cpp`, `RealmcPublic.h`) take `mMutex`, set up a static task and hand it to its manager's
+Public calls (`public.cpp`) take `mMutex`, set up a static task and hand it to its manager's
 `StartTask`. Verified: the task's fields from `GcTask::Init` and each class's `Clear`, `TaskManager`'s stack, the file
-descriptors' `Clear` and `Init`. Inferred: member names and the `ArgsTask` and `NameTask` shapes, which stand for the
-original concrete task classes. The [card-task notes](research/card-tasks.md) cover the matching
+descriptors' `Clear` and `Init`. Inferred: member names, and the names of the task classes without a table of their
+own, such as `TaskOpen` and `TaskTransfer`. The [card-task notes](research/card-tasks.md) cover the matching
 `TrcSingletonAssert`, `EndTask` and public TRC card queries.
 The [driver/localization follow-up](research/card-support.md) adds exact wide `GetCardName`
 wrappers and `GCMessage`, `BlockCalculator` and `DeviceDriver` base destructors,
@@ -139,6 +139,27 @@ plus the partial derived `BlockCalculatorImp` destructor.
 The [interface lifecycle follow-up](research/card-interface-lifecycle.md) adds exact
 `BaseInterface` destruction and its complete table; unowned derived interface tables
 remain original dependencies.
+
+## Realmc headers and files
+
+The library has one definition of each class, in four headers:
+
+| Header | Holds |
+| --- | --- |
+| [Realmc.h](../include/game/Realmc.h) | What the game sees: `CardID`, `FileInfo`, `StartGameInfo`, `Message`, `Locale`, `BlockCalculator`, `BaseInterface` and `Interface` |
+| [RealmcInterfaceImp.h](../include/game/RealmcInterfaceImp.h) | `InterfaceImp`, the allocators and the system calls |
+| [RealmcGCDriver.h](../include/game/RealmcGCDriver.h) | The card library, the file descriptors, `GCDriver` and `BlockCalculatorImp` |
+| [RealmcGCInterface.h](../include/game/RealmcGCInterface.h) | `GCMessage`, the tasks and `GCInterface` |
+
+The split follows the string pools: `gc_interface.cpp`, `public.cpp`, `trctasks.cpp`, `tasks.cpp` and
+`gc_driver.cpp` each repeat the signatures `s` to `ssddsdd` of the inline message helpers, and the library's other
+files and `MemoryCardGC.cpp` have none. The header names are ours.
+
+The FILE symbols place `UpdateTaskTrc*` in `trctasks.cpp`, `UpdateTask*` and `Find` in `tasks.cpp`, and
+`InterfaceImp` in `interfaceimp.cpp`. The functions at `0x80294f2c-0x80295954` are weak copies of in-class
+functions, in link order: from `gc_interface.cpp` up to `TrcSingletonAssert`, then two from `trctasks.cpp`, five from
+`gc_driver.cpp` and one from `interfaceimp.cpp`. That `Interface` stands between `BaseInterface` and `InterfaceImp`
+and declares `Mount`, `Unmount` and `ClearTask` is inferred: `BaseInterface`'s table lacks those three slots.
 
 ## Realmc allocation callbacks and card tasks
 

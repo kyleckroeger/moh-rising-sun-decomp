@@ -27,21 +27,20 @@ Existing symbols, original instructions, local Ghidra exports and the accepted
 Realmc fragments establish these reconstructions. No external decomp source was
 imported for this batch. Original exports and compiler experiments remain ignored.
 
-- The ordinary update interval is `0x80213700–0x80214570` in `gc_interface.cpp`.
+- The ordinary update interval is `0x80213700–0x80214570` in `tasks.cpp`.
   The three TRC entries begin at `0x8020fda8`, `0x8020ff74` and `0x80211fbc`.
 - The public query pair occupies `0x8020eba0–0x8020ed30` in `public.cpp`.
 - Driver WriteFile starts at `0x80215454`; sports BIOS creation and checksum
   verification occupy `0x802163b0–0x8021659c` in `gc_driver.cpp`.
 - The allocation wrappers occupy `0x802166d4–0x802167dc` in `memvectors.cpp`.
-  The four original private callback slots remain externally owned, with scoped
-  local-external symbol evidence and small-data relocations in the manifest.
+  The unit owns the four private callback slots.
 - Block-calculator methods cover `0x802165e0–0x80216698` and
   `0x802166cc–0x802166d4`. The native 48-byte derived vtable at `0x802eda38` is
   verified in full and owned by the accepted calculator unit. Data earns no
-  code credit. Constructor and destructor bodies remain original context.
+  code credit.
 - Task-manager EndTask and TrcSingletonAssert begin at `0x802952dc` and
-  `0x802953d8`. As with the existing late StartTask fragment, these symbols do
-  not establish an original FILE boundary; no FILE owner is invented.
+  `0x802953d8`. They are weak copies of in-class functions, placed after all
+  ordinary code; the link order gives them to `gc_interface.cpp`.
 
 The shared `gc_interface_thread.json` ProDG 3.8.1 profile is used for the library
 updates/helpers: `-O2 -G8 -fno-exceptions -fno-implicit-templates

@@ -28,7 +28,7 @@ existing Realmc reconstruction. No external decompilation source was imported.
 Original exports, diagnostic objects and compiler experiments remain ignored.
 
 `gc_trc_updates.cpp` accounts for every function in the contiguous original
-`gc_interface.cpp` interval `0x8020f9f4–0x80213700`. The previously separate
+`trctasks.cpp` interval `0x8020f9f4–0x80213700`. The previously separate
 CardExists, GetCardInfo and ListFiles comparisons are removed from the registry
 and maintained in this unit. Its compiler profile is inherited from
 `gc_interface_thread.json`: ProDG 3.8.1 with
@@ -44,15 +44,13 @@ discarded or patched. Data earns no code credit.
 
 ## Scoped interfaces and behavior
 
-`RealmcTrcUpdate.h` describes the fields and virtual slots these functions use.
-Names of members and convenience helpers are inferred. These views are local
-to this reconstruction; they do not establish complete original classes or
-replace independently verified interfaces in other source fragments.
+`RealmcGCInterface.h` holds the tasks and messages. Names of members and
+convenience helpers are inferred.
 
 The shared task prefix retains the state and substate at `+8/+12`, card ID at
 `+0x14`, result at `+0x18`, and notification flag at `+0x1c`. Mounted and open
 flags occupy `+0x24/+0x28`. File tasks copy the full 48-byte information record
-at `+0x2c`, extending the driver's previously recovered 36-byte prefix. The
+at `+0x2c`. The
 task-manager vptr and adjusted StartTask/EndTask calls retain their earlier
 evidence. Unknown fields are preserved rather than initialized speculatively.
 

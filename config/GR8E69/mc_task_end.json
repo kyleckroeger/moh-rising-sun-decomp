@@ -34,5 +34,7 @@
     "IsPublicTrcTask__Q26Realmc11TaskManagerPQ26Realmc4Task": "0x802953b0"
   },
   "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "original_file": "gc_interface.cpp",
+  "original_file_index": 2916
 }

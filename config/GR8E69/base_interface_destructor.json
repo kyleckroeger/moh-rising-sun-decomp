@@ -45,5 +45,7 @@
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
-  "evidence": "docs/research/card-interface-lifecycle.md"
+  "evidence": "docs/research/card-interface-lifecycle.md",
+  "original_file": "interfaceimp.cpp",
+  "original_file_index": 2946
 }

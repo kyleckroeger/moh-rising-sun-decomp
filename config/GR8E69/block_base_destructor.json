@@ -45,5 +45,7 @@
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
-  "evidence": "docs/research/card-support.md"
+  "evidence": "docs/research/card-support.md",
+  "original_file": "gc_interface.cpp",
+  "original_file_index": 2916
 }

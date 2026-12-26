@@ -47,5 +47,7 @@
   "sda_externals": [
     "_6Realmc.gInterface"
   ],
-  "evidence": "docs/research/card-support.md"
+  "evidence": "docs/research/card-support.md",
+  "original_file": "interfaceimp.cpp",
+  "original_file_index": 2946
 }
