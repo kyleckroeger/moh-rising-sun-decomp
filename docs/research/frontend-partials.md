@@ -23,7 +23,7 @@ original file, and now has one source. Their separate string sections are gone.
 | --- | --- | --- |
 | [`shell_control_masks`](../../src/frontend/shell_control_masks.cpp) | `shellManager.cpp`, `0x80181ce4` to `0x80182824` | `0x802ae3ec`, 88 bytes |
 | [`handler_split_event`](../../src/frontend/handlerSplitScreen.cpp) | `HandlerSplitScreen` | `0x802b1280`, 188 bytes |
-| [`handler_leaderboard`](../../src/frontend/handler_leaderboard.cpp) | `HandlerLeaderboard` | `0x802b4dec`, 344 bytes |
+| [`frontend_handlerPauseOutro`](../../src/frontend/handlerPauseOutro.cpp) | `HandlerLeaderboard` | `0x802b4dec`, 344 bytes |
 | [`hud_draw`](../../src/ui/hud_draw.cpp) | `CHeadsUpDisplay`, constructor through `Draw` | `0x802ac848`, 1,028 bytes |
 
 The last constant of `Draw` keeps its own section: the strings of the unfinished

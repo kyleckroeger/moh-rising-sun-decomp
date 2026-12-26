@@ -52,7 +52,7 @@ class SaveScreenTests(unittest.TestCase):
                 self.assertEqual(r.text(r.call("ToString__FRC9Timestamp", OBJ)), expected)
 
     def test_outro(self):
-        for r in self.machines("handler_pause_outro_events"):
+        for r in self.machines("frontend_handlerPauseOutro"):
             common(r)
             r.at("GetString__C11FELocalizerPCcUl", lambda: (r.tracecall("key", r.text(r.rr(4))), EXTRA)[1])
             r.at("SetObjectString__14PackageHandlerP9FEPackagePCcP12FEWideString", lambda: 0)
