@@ -136,9 +136,6 @@ pool_\address:
     .size pool_\address, . - pool_\address
 .endm
 
-.irp addr, 8029eaa8
-    pool \addr, BadAlloc, Memory, Buffer, MorphOps, Volume
-.endr
 
 .irp addr, 8029e260, 802a207c
     pool \addr, BadAlloc

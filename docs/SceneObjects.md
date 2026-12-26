@@ -11,7 +11,7 @@ member names are descriptive unless a symbol names them. See
 
 | Source | Original file evidence | Functions |
 |---|---|---|
-| `src/scene/StaticObjectAccess.cpp`, `StaticObjectMotionFlags.cpp`, `StaticObject*.cpp` | `static_obj.cpp` in the code map | see each manifest |
+| `src/scene/static_obj.cpp` | `static_obj.cpp` in the code map | the whole file |
 | `src/scene/attachobject.cpp` | `attachobject.cpp` in the code map | the whole file |
 | `src/ai/AIObject*.cpp` | `AIObject.cpp` in the code map | location, behavior, status and global-list helpers |
 | `src/scene/jaw_controller_ctor.cpp`, `jaw_controller_motiontype.cpp`, `jaw_controller_update.cpp` | **none** | constructor, `SetMotionType` and [`Update`](research/animation-render-tails.md#jaw-motion) |
@@ -759,7 +759,7 @@ of any non-default argument are hypotheses.
 - A bot adds two animated volumes, eight enemy records, three graphs for
   each of four weapon records and one more response graph. Its constructor
   clears the byte at +0x1e94.
-- The [static constructor](../src/scene/StaticLifetime.cpp) at
+- The [static constructor](../src/scene/static_obj.cpp) at
   `0x800a5e88` now matches all 524 code bytes and 20 read-only bytes.
   Passing the 0.5 turn slowdown to an inline path-default helper before
   clearing the path flag and setting the collision ID reproduces the

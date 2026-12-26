@@ -469,36 +469,6 @@ begin_table _vt.11CAnimObject
     anim_fade
 end_table _vt.11CAnimObject
 
-begin_table _vt.13CStaticObject.11IGameObject, -56
-    method _._13CStaticObject, -56
-    method IGO_Recycle__11IGameObject
-end_table _vt.13CStaticObject.11IGameObject
-
-begin_table _vt.13CStaticObject
-    scene_lifetime mark=13CStaticObject, type=13CStaticObject, destroy=13CStaticObject
-    scene_begin begin=13CStaticObject
-    scene_collision attempt=13CStaticObject, contact=13CStaticObject
-    scene_commit commit=13CStaticObject, draw=13CStaticObject
-    scene_bounds local=13CStaticObject, world=13CStaticObject, transform=13CStaticObject, velocity=13CStaticObject
-    scene_axes position=13CStaticObject, right=13CStaticObject, forward=13CStaticObject, up=13CStaticObject
-    scene_visibility visible=13CStaticObject, get=13CStaticObject, set=13CStaticObject
-    scene_script id=13CStaticObject, change=13CStaticObject, script=13CStaticObject, bullet=13CStaticObject
-    scene_node_casts moving=16IMovingSceneNode, static=13CStaticObject
-    scene_player_casts
-    scene_other_casts
-    scene_properties setLight=13CStaticObject, getLight=13CStaticObject, save=13CStaticObject
-    moving_forces
-    moving_transform set=13CStaticObject
-    moving_rotate
-    moving_basis position=13CStaticObject, basis=13CStaticObject
-    moving_light enter=13CStaticObject, exit=13CStaticObject, get=13CStaticObject, duration=13CStaticObject
-    moving_player
-    static_init
-    static_script
-    static_casts
-    static_motion
-end_table _vt.13CStaticObject
-
 begin_table _vt.13CPlayerObject
     scene_lifetime type=13CPlayerObject, destroy=13CPlayerObject
     scene_begin begin=13CPlayerObject, ai=13CPlayerObject

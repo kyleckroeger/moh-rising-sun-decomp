@@ -300,7 +300,7 @@ a connection to the two-human co-op tether from this AI helper.
   deliver event 422 to the first and third scripts in order, skipping the empty
   middle slot. The test stops before script handling. Compare the serialization
   mode and restored door state in the [hotel replay](mac-port-player-reports.md#hotel-exit).
-- `test_static_hit_type` passes two projectiles to a [scripted static object](../../src/scene/StaticObjectBullet.cpp).
+- `test_static_hit_type` passes two projectiles to a [scripted static object](../../src/scene/static_obj.cpp).
   With a stubbed contact and no firer, event 40 contains type 28 for raw
   projectile 14 and type 2 for raw projectile 28. The [mapper](../../src/bullets/projectilebullet.cpp)
   runs inside both impact tests. Confirm which class actually receives the

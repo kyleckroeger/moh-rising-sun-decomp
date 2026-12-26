@@ -16,8 +16,8 @@ BASE = ROOT / "build/comparisons"
 PROMOTED = {
     "eagl_sympool": "eagl_sympool",
     "script_bsbifunc": "script_bsbifunc",
-    "scene_static_init": "scene_StaticObjectInit",
-    "scene_static_anim_attempt": "scene_StaticObjectMotionAttempt",
+    "scene_static_init": "scene_static_obj",
+    "scene_static_anim_attempt": "scene_static_obj",
     "scene_tank_add_weapon": "scene_Tank_object",
 }
 

@@ -65,22 +65,14 @@ class CStaticObject : public IMovingSceneNode, public IGameObject {
     virtual IVolume *GetLocalBoundingVolume(ISceneNode::EVolumeType) const;
     virtual IVolume *GetWorldBoundingVolume(ISceneNode::EVolumeType) const;
     virtual void GetTMLocalToWorld(CMatrix &) const;
-    virtual CVector3 GetWorldLinearVelocity() const;
     virtual void GetPosition(CVector3 &) const;
     virtual void GetRightward(CVector3 &) const;
     virtual void GetForward(CVector3 &) const;
     virtual void GetUpward(CVector3 &) const;
     virtual int IsVisible(CDrawContext &) const;
-    virtual unsigned int IsDrawEnabled() const;
-    virtual void SetDrawEnabled(bool);
     virtual EClsnId GetCollisionId() const;
-    virtual void SetCollisionId(EClsnId);
-    virtual BSObject *GetScriptObject() const;
     virtual void HandleBulletCollision(CBullet *, const CCollision &);
-    virtual CStaticObject *AsStaticObject();
-    virtual const CStaticObject *AsStaticObject() const;
     virtual void SetAttachedLight(CLight *, const CVector3 &);
-    virtual CLight *GetAttachedLight() const;
     virtual void SerializeSaveData();
     virtual void SetTMLocalToWorld(const CMatrix &);
     virtual void SetPosition(const CVector3 &);
@@ -88,18 +80,40 @@ class CStaticObject : public IMovingSceneNode, public IGameObject {
     virtual void EnterLightVolume(BPDLightVolume *);
     virtual void ExitLightVolume(BPDLightVolume *);
     virtual BPDLightVolume *GetLightVolume();
-    virtual void SetLightVolumeTransitionDuration(float);
-    // Slots 89-104.
+    // Slots 89-104, among them overrides in the order their code has in the original.
     virtual void Init();
-    virtual void SetScript(BSObject *);
-    virtual int GetObjectType() const;
+    virtual void SetScript(BSObject *object) { script = object; }
+    virtual void SetCollisionId(EClsnId id) { collisionId = id; }
+    virtual void SetDrawEnabled(bool enabled) { flags.drawEnabled = enabled; }
+    virtual int GetObjectType() const { return 0; }
+    virtual CVector3 GetWorldLinearVelocity() const { return velocity; }
+    // The file's literals prove two more inlines here, which nothing calls out of line: one that copies a vector (which
+    // vector is a guess) and one that multiplies an int by 0.01, as BIFunc_MechSetPathFlag does. Names descriptive.
+    CVector3 GetVelocity() const { return velocity; }
+    void SetPathFlag(int flag, int value) {
+        switch (flag) {
+        case 0:
+        default:
+            pathTurnSlowdown = value * 0.01f;
+            break;
+        case 1:
+            flags.pathFlag1 = value != 0;
+            break;
+        }
+    }
+    virtual CStaticObject *AsStaticObject() { return this; }
+    virtual const CStaticObject *AsStaticObject() const { return this; }
+    virtual BSObject *GetScriptObject() const { return script; }
+    virtual unsigned int IsDrawEnabled() const { return flags.drawEnabled; }
+    virtual void SetLightVolumeTransitionDuration(float duration) { lightVolumes.transitionDuration = duration; }
     virtual void TranslateFromScript(const CVector3 &, const CVector3 &, EBSEventEnum);
     virtual void RotateFromScript(const CVector3 &, const CVector3 &, EBSEventEnum);
     virtual void ScaleFromScript(float, float, EBSEventEnum);
     virtual void StartMotionPlayback(int, int, EBSEventEnum);
-    virtual CThrownObject *AsThrownObject();
-    virtual CWeapon *AsWeaponObject();
-    virtual CTankObject *AsHierTankObject();
+    virtual CThrownObject *AsThrownObject() { return 0; }
+    virtual CWeapon *AsWeaponObject() { return 0; }
+    virtual CLight *GetAttachedLight() const { return (CLight *)attachedLight.GetSubject(); }
+    virtual CTankObject *AsHierTankObject() { return 0; }
     virtual void AttemptScriptMotionUpdate(float);
     virtual void AttemptAnimMotionUpdate(float);
     virtual void AttemptPathMotionUpdate(float);
@@ -164,7 +178,7 @@ class CStaticObject : public IMovingSceneNode, public IGameObject {
     float pathMaxSpeed;     // +0x108; name from Frontline.
     float pathAcceleration; // +0x10c; descriptive.
     float pathTurnSlowdown; // +0x110; share of the speed lost at full yaw rate; BIFunc_MechSetPathFlag stores value / 100. Descriptive.
-    void *pathFollowTarget; // +0x114; the player while following.
+    ISceneNode *pathFollowTarget; // +0x114; the player while following.
     float pathFollowDistanceSquared; // +0x118
     float pathYawRate;      // +0x11c; descriptive.
     float pathPitchRate;    // +0x120; descriptive.

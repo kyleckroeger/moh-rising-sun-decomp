@@ -110,7 +110,7 @@ and two messages (390/391) controlling whether hits count. The interpretation
 of 28 as extinguisher damage is tentative.
 
 **GameCube control.** `test_static_hit_type` confirms that [projectile ID 14](../../src/bullets/projectilebullet.cpp)
-produces script type 28 through [static-object event 40](../../src/scene/StaticObjectBullet.cpp).
+produces script type 28 through [static-object event 40](../../src/scene/static_obj.cpp).
 Projectile ID 28 produces type 2. `test_soldier_hit_direction` also shows that
 a soldier ignores the first type. Record both IDs and the actual receiving
 class. None of these observations identifies the ship's fire script or weapon.

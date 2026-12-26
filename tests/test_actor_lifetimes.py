@@ -237,9 +237,9 @@ class ActorLifetimes(unittest.TestCase):
             r.call('_._13CStaticObject', OBJ, 0)
             return fields, state, r.trace
 
-        fields, state, calls = self.check('scene_StaticLifetime', run)
+        fields, state, calls = self.check('scene_static_obj', run)
         self.assertEqual(int.from_bytes(state[748:752], 'big'), 0x7F7FFFFF)
-        self.check('scene_StaticDestructor', run)
+        self.check('scene_static_obj', run)
         self.assertEqual(fields, (0x980FFFFF, (0, 0, 0), 0.5))
         self.assertIn(('GetSlot__7CMatrixUi', OBJ + 80, 0), calls)
         self.assertEqual([c[1] for c in calls if c[0] == '_._22CAISplinePathTraversal'], [OBJ + 208, OBJ + 160])

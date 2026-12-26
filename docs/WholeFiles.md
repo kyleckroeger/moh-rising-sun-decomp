@@ -70,6 +70,8 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `State::UnknownBeforeLoad` in `State.cpp` | An allocation label, `"source/Character/State.cpp:182"`, between the strings of `Init` and `Load`. |
 | `State::UnknownBeforeGetSubstateIndex` in `State.cpp` | The string `")"` between the strings of `Load` and `GetSubstateIndex`. |
 | `CAIPhysics::GetPosition` in `AIPhysics.cpp` | A `1.0f` between the constants of `UpdatePositionFrom` and `CalculateDirectionsFromCoord`. |
+| `CStaticObject::GetVelocity` in `StaticObject.h` | A `1.0f`, as a copied vector leaves, right after `GetWorldLinearVelocity`'s in `static_obj.cpp`. |
+| `CStaticObject::SetPathFlag` in `StaticObject.h` | An int conversion and `0.01f` after that. `BIFunc_MechSetPathFlag` in `bsbifunc.cpp` still matches when it calls this inline, so only its name is a guess. |
 | `CAILocomotion::GetArbitraryPoint` in `AILocomotion.cpp` | A `1.0f` between the constants of `UpdateArbitraryPoint` and `GetCurrentObjectivePosition`. |
 | `CCoverPoint::CCoverPoint()` in `CoverPoint.cpp` | The startup function's name, which is taken from the file's first function. |
 | `CCoverPoint::CheckLineCollision` in `CoverPoint.cpp` | `1.0f, 1.5f, 0.8f` in the middle of the pool. Frontline has the function, with these distances. |

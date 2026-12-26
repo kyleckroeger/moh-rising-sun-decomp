@@ -404,7 +404,7 @@ class TestOriginalAI(unittest.TestCase):
 
     def test_static_hit_type(self):
         """Scripted static object. Raw projectile IDs differ from event 40 types."""
-        r = self.hit_fixture("scene_StaticObjectBullet")
+        r = self.hit_fixture("scene_static_obj")
         r.wr(OBJ + 0x140, SCRIPT)
         for raw, kind in ((14, 28), (28, 2)):
             r.trace.clear()

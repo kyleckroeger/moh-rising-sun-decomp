@@ -209,7 +209,7 @@ class FrontlineMid(unittest.TestCase):
             (0, 2, 4, 3),
             (1, 3, 1, 1),
         ):
-            data, events = self.compare("scene_StaticObjectAnimUpdate", execute)
+            data, events = self.compare("scene_static_obj", execute)
             self.assertEqual(struct.unpack_from(">I", data, 24)[0], expected)
             self.assertEqual(events, [("event", 77)] if end else [])
 

@@ -72,7 +72,7 @@ class SceneImpacts(unittest.TestCase):
             self.assertEqual(times, [2, 0, -2, -3])
             return times
 
-        self.check('scene_StaticObjectMovementTime', execute)
+        self.check('scene_static_obj', execute)
 
     def test_script_rotation_axes_and_saved_position(self):
         def execute(r):
@@ -91,7 +91,7 @@ class SceneImpacts(unittest.TestCase):
             self.assertEqual(r.rf(OBJ + 416), (11, 22, 33))
             return memory(r, OBJ + 416, 128)
 
-        self.check('scene_StaticObjectRotate', execute)
+        self.check('scene_static_obj', execute)
 
     def test_static_contact_rollback_and_wall_events(self):
         def execute(r):
@@ -116,7 +116,7 @@ class SceneImpacts(unittest.TestCase):
             self.assertEqual(r.rf(OBJ + 464, 4), (0, 0, 0, 1))
             return memory(r, OBJ, 568)
 
-        self.check('scene_StaticObjectOnCollision', execute)
+        self.check('scene_static_obj', execute)
 
     def test_hierarchy_short_long_and_missing_motion(self):
         def execute(r):

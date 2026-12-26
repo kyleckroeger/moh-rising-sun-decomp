@@ -7136,15 +7136,7 @@ void BIFunc_MechSetPathFlag(int **stack, void *object) {
     int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     int flag = *(*stack - (count - 1));
     int value = *(*stack - (count - 2));
-    switch (flag) {
-    case 0:
-    default:
-        mech->pathTurnSlowdown = value * 0.01f;
-        break;
-    case 1:
-        mech->flags.pathFlag1 = value != 0;
-        break;
-    }
+    mech->SetPathFlag(flag, value);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].stackAdjustment;
 }
 
