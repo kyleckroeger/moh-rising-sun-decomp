@@ -2,17 +2,24 @@
   "id": "ai_AITankDoodad",
   "source": "src/ai/AITankDoodad.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
@@ -20,6 +27,11 @@
       "name": ".text",
       "address": "0x800d78e4",
       "size": 432
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a1fb4",
+      "size": 196
     },
     {
       "name": ".gnu.linkonce.d._vt.13CAITankDoodad",
@@ -67,16 +79,16 @@
     }
   ],
   "externals": {
-    "GetAIObject__C19CAIFilterTankObject": "0x800d987c",
-    "Init__13CAITankObject": "0x800de600",
-    "Init__9CAIDoodad": "0x800d7448",
+    "__9CAIDoodad": "0x800d73f8",
+    "_._9CAIDoodad": "0x800d7414",
+    "__nw__19CAIFilterTankObjectUiPv": "0x800d9344",
+    "__19CAIFilterTankObjectP8BSObject": "0x800d9264",
     "LinkGameObject__15CAIFilterObjectPv": "0x800d8e9c",
+    "Init__9CAIDoodad": "0x800d7448",
     "SetOneTimeVars__19CAIFilterTankObject": "0x800d9350",
     "UpdateManualUpdateVars__19CAIFilterTankObject": "0x800d95c8",
-    "_._9CAIDoodad": "0x800d7414",
-    "__19CAIFilterTankObjectP8BSObject": "0x800d9264",
-    "__9CAIDoodad": "0x800d73f8",
-    "__nw__19CAIFilterTankObjectUiPv": "0x800d9344"
+    "GetAIObject__C19CAIFilterTankObject": "0x800d987c",
+    "Init__13CAITankObject": "0x800de600"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
