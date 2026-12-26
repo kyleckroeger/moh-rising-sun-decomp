@@ -7,7 +7,6 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates",
     "-fno-static-dtors",
     "-DGAME_WHOLE_FILE"
   ],
@@ -234,6 +233,18 @@
       "name": ".gnu.linkonce.t._._Q34EALA9Character11TurnOperand",
       "address": "0x80281090",
       "size": 120,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.reserve__Q24_STLt6vector2ZQ44EALA9Character11MatrixBlend11SubTaskInfoZQ24_STLt9allocator1ZQ44EALA9Character11MatrixBlend11SubTaskInfoUi",
+      "address": "0x8028082c",
+      "size": 400,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.reserve__Q24_STLt6vector2ZQ44EALA9Character11LinearBlend11SubTaskInfoZQ24_STLt9allocator1ZQ44EALA9Character11LinearBlend11SubTaskInfoUi",
+      "address": "0x802809bc",
+      "size": 400,
       "target_name": ".text"
     }
   ],
@@ -827,6 +838,18 @@
       "binding": 0
     },
     {
+      "name": "reserve__Q24_STLt6vector2ZQ44EALA9Character11MatrixBlend11SubTaskInfoZQ24_STLt9allocator1ZQ44EALA9Character11MatrixBlend11SubTaskInfoUi",
+      "address": "0x8028082c",
+      "size": 400,
+      "binding": 1
+    },
+    {
+      "name": "reserve__Q24_STLt6vector2ZQ44EALA9Character11LinearBlend11SubTaskInfoZQ24_STLt9allocator1ZQ44EALA9Character11LinearBlend11SubTaskInfoUi",
+      "address": "0x802809bc",
+      "size": 400,
+      "binding": 1
+    },
+    {
       "name": "_._Q34EALA9Character18AnimationOperation",
       "address": "0x80280b98",
       "size": 104,
@@ -932,11 +955,9 @@
     "Reparent__Q34EALA9Character4TaskPQ34EALA9Character4Task": "0x8008fac0",
     "Assign__Q34EALA9Character4JumpRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character4Task": "0x8008729c",
     "Current__Q34EALA9Character13Choreographer": "0x8007fd10",
-    "reserve__Q24_STLt6vector2ZQ44EALA9Character11MatrixBlend11SubTaskInfoZQ24_STLt9allocator1ZQ44EALA9Character11MatrixBlend11SubTaskInfoUi": "0x8028082c",
     "__builtin_new": "0x801a8910",
     "__builtin_delete": "0x801a8990",
     "Create__Q34EALA9Character11MatrixBlendRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5StateUiPQ34EALA9Character4TaskPCcT4PQ34EALA9Character19MatrixBlendOperatoriPQ44EALA9Character11MatrixBlend11SubTaskInfo": "0x800877b8",
-    "reserve__Q24_STLt6vector2ZQ44EALA9Character11LinearBlend11SubTaskInfoZQ24_STLt9allocator1ZQ44EALA9Character11LinearBlend11SubTaskInfoUi": "0x802809bc",
     "Create__Q34EALA9Character11LinearBlendRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5StateUiPQ34EALA9Character4TaskPCciPQ44EALA9Character11LinearBlend11SubTaskInfo": "0x800868a0",
     "Create__Q34EALA9Character4TurnRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5StateUiPQ34EALA9Character4Task": "0x8008f5dc",
     "Assign__Q34EALA9Character4TurnRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character4Taskfff": "0x8008f798",
@@ -945,24 +966,8 @@
     "GetDefaultPose__Q34EALA9Character9Operation": "0x80280b88",
     "IsAuthoredTransition__Q34EALA9Character9OperationUiUi": "0x80280b90",
     "__pure_virtual": "0x8026c80c",
-    "_vt.t20RegisterSerializable1ZQ34EALA9Character18AnimationOperation": "0x802e3b98",
     "memset": "0x80266778",
     "Register__21IRegisterSerializablePCcP21IRegisterSerializable": "0x801ac93c",
-    "_vt.t20RegisterSerializable1ZQ34EALA9Character16MessageOperation": "0x802e3b80",
-    "_vt.t20RegisterSerializable1ZQ34EALA9Character19TransitionOperation": "0x802e3b68",
-    "_vt.t20RegisterSerializable1ZQ34EALA9Character17CompoundOperation": "0x802e3b50",
-    "_vt.t20RegisterSerializable1ZQ34EALA9Character16SequenceOperator": "0x802e3b38",
-    "_vt.t20RegisterSerializable1ZQ34EALA9Character14RandomOperator": "0x802e3b20",
-    "_vt.t20RegisterSerializable1ZQ34EALA9Character17SelectionOperator": "0x802e3b08",
-    "_vt.t20RegisterSerializable1ZQ34EALA9Character19MatrixBlendOperator": "0x802e3af0",
-    "_vt.t20RegisterSerializable1ZQ34EALA9Character19LinearBlendOperator": "0x802e3ad8",
-    "_vt.t20RegisterSerializable1ZQ34EALA9Character12TurnOperator": "0x802e3ac0",
-    "_vt.t20RegisterSerializable1ZQ34EALA9Character14ScriptOperator": "0x802e3aa8",
-    "_vt.t20RegisterSerializable1ZQ34EALA9Character26AuthoredTransitionOperator": "0x802e3a90",
-    "_vt.t20RegisterSerializable1ZQ34EALA9Character13SimpleOperand": "0x802e3a78",
-    "_vt.t20RegisterSerializable1ZQ34EALA9Character15WeightedOperand": "0x802e3a60",
-    "_vt.t20RegisterSerializable1ZQ34EALA9Character18MatrixBlendOperand": "0x802e3a48",
-    "_vt.t20RegisterSerializable1ZQ34EALA9Character11TurnOperand": "0x802e3a30",
     "free": "0x80265cf8",
     "_vt.Q44EALA9Character9Operation8Operator": "0x802e3bb0"
   },
@@ -971,5 +976,39 @@
   ],
   "undefined_in_discarded_code": [],
   "original_file": "Operations.cpp",
-  "original_file_index": 640
+  "original_file_index": 640,
+  "weak_copies": [
+    "Restore__t20RegisterSerializable1ZQ34EALA9Character11TurnOperandP12Serializable",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character11TurnOperand",
+    "Restore__t20RegisterSerializable1ZQ34EALA9Character18MatrixBlendOperandP12Serializable",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character18MatrixBlendOperand",
+    "Restore__t20RegisterSerializable1ZQ34EALA9Character15WeightedOperandP12Serializable",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character15WeightedOperand",
+    "Restore__t20RegisterSerializable1ZQ34EALA9Character13SimpleOperandP12Serializable",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character13SimpleOperand",
+    "Restore__t20RegisterSerializable1ZQ34EALA9Character26AuthoredTransitionOperatorP12Serializable",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character26AuthoredTransitionOperator",
+    "Restore__t20RegisterSerializable1ZQ34EALA9Character14ScriptOperatorP12Serializable",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character14ScriptOperator",
+    "Restore__t20RegisterSerializable1ZQ34EALA9Character12TurnOperatorP12Serializable",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character12TurnOperator",
+    "Restore__t20RegisterSerializable1ZQ34EALA9Character19LinearBlendOperatorP12Serializable",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character19LinearBlendOperator",
+    "Restore__t20RegisterSerializable1ZQ34EALA9Character19MatrixBlendOperatorP12Serializable",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character19MatrixBlendOperator",
+    "Restore__t20RegisterSerializable1ZQ34EALA9Character17SelectionOperatorP12Serializable",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character17SelectionOperator",
+    "Restore__t20RegisterSerializable1ZQ34EALA9Character14RandomOperatorP12Serializable",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character14RandomOperator",
+    "Restore__t20RegisterSerializable1ZQ34EALA9Character16SequenceOperatorP12Serializable",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character16SequenceOperator",
+    "Restore__t20RegisterSerializable1ZQ34EALA9Character17CompoundOperationP12Serializable",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character17CompoundOperation",
+    "Restore__t20RegisterSerializable1ZQ34EALA9Character19TransitionOperationP12Serializable",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character19TransitionOperation",
+    "Restore__t20RegisterSerializable1ZQ34EALA9Character16MessageOperationP12Serializable",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character16MessageOperation",
+    "Restore__t20RegisterSerializable1ZQ34EALA9Character18AnimationOperationP12Serializable",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character18AnimationOperation"
+  ]
 }
