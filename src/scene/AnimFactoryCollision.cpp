@@ -8,7 +8,7 @@
 extern int g_bInMultiplayerMode;
 void *TLT_LoadFromRepository(const char *, int *, bool *);
 
-// The range map lives only for the in-place read. See StateLoad.cpp.
+// The range map lives only for the in-place read. See State.cpp.
 static inline CollisionData *ReadCollision(Serialize::In &stream) {
     CollisionData *data;
     {

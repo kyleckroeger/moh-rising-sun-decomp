@@ -20,15 +20,15 @@ class CharacterMesh(unittest.TestCase):
             raise unittest.SkipTest("Requires GR8E69")
         ppc.symbols = {s["name"]: s for s in ppc.original.symbols() if s["section"]}
 
-    def runners(self, unit):
-        path = native("mesh_character_" + unit)
+    def runners(self):
+        path = native("ai_Mesh")
         if not (path / "compiled.elf").exists():
             self.skipTest("Build mesh_character_" + unit + " first")
         for source in (None, path):
             yield Run(source)
 
     def test_create_and_load(self):
-        for r in self.runners("ctor"):
+        for r in self.runners():
             headers = iter((SHAPES, GEOM))
 
             def load():
@@ -53,7 +53,7 @@ class CharacterMesh(unittest.TestCase):
             self.assertEqual(r.rd(LOADER), 1)
 
     def test_names(self):
-        for r in self.runners("show"):
+        for r in self.runners():
             def compare():
                 a, b = [r.text(r.rr(i)).lower() for i in (3, 4)]
                 return (a > b) - (a < b)
@@ -69,7 +69,7 @@ class CharacterMesh(unittest.TestCase):
                 self.assertEqual(r.rd(NODE + 28), hidden)
 
     def test_draw_passes(self):
-        for r in self.runners("draw"):
+        for r in self.runners():
             r.at("_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base", lambda: GEOM)
             r.at("Draw__Q24EAGL5ModelRC7MATRIX4", lambda: r.tracecall(r.rr(3), r.rr(4)))
             draw = "Draw__" + TYPE + "R12CDrawContextb"

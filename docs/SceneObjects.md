@@ -519,7 +519,7 @@ with the same ProDG 3.8.1 profile. It requires the hard slot before choosing
 a difficulty. Multiplayer uses the first slot directly. In single-player
 mode each switch arm looks up a name, falling back to hard if that name
 is missing. An uncached load uses a temporary serialization range map as
-in `StateLoad.cpp`.
+in `State.cpp`.
 
 The initial hard-slot check reads the resource table pointer at level +8.
 The single-player path reads it again at +0xc8 and, on fallback, at +0xe4.

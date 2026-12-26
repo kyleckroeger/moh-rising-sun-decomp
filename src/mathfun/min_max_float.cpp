@@ -1,5 +1,5 @@
 // AI-assisted GR8E69 reconstruction.
-// Float instances used by mesh_basis.cpp and AnimationBank.cpp.
+// Float instances used by mesh_basis.cpp and Animation.cpp.
 template <class T> T max(T a, T b) {
     if (a >= b) return a;
     return b;

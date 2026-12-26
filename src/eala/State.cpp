@@ -48,8 +48,9 @@ unsigned int State::SizeOf(unsigned int substates) { return substates * 4 + 40; 
 void State::UnloadAll() { g_mapStates.clear(); }
 
 // Stand-in. Proven: the original's constant pool has this allocation label between Init's and Load's strings, and no
-// surviving function uses it, so the linker removed a function that allocated something here. Guessed: its place
-// between UnloadAll and Load, its name, and that it allocated a state, for which SizeOf and the placement new exist.
+// surviving function uses it. It names this file, so no header or shared macro supplied it, and none of the code
+// around it still allocates anything. Guessed: its place between UnloadAll and Load, its name, and that it allocated a
+// state, for which SizeOf and the placement new exist.
 State *State::UnknownBeforeLoad(unsigned int substates) {
     return new (DWI_alloc("source/Character/State.cpp:182", SizeOf(substates), 1024)) State;
 }

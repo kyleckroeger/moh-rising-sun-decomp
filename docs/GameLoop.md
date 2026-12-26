@@ -28,7 +28,7 @@ The 88-byte table at `0x802c5210` has eleven flag and function pointer pairs.
 All flags are one, so the background worker runs the callbacks, yielding 20
 ticks between checks. The order is 02, 03, 04, 05, 08, 09, 06, 07, 10,
 Animation, 11. Animation was reconstructed separately in
-[`AnimationBank.cpp`](../src/eala/AnimationBank.cpp). Phase 11 immediately
+[`Animation.cpp`](../src/eala/Animation.cpp). Phase 11 immediately
 returns. The table is verified data and contributes zero code bytes.
 
 The world update uses the virtual slot at +44, which resolves to

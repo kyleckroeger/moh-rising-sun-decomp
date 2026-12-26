@@ -1,4 +1,4 @@
-// Sorted bank entries used by AnimationBank.cpp. The two field names are inferred.
+// Sorted bank entries used by Animation.cpp. The two field names are inferred.
 #ifndef GAME_ANIM_ID_H
 #define GAME_ANIM_ID_H
 struct AnimID {

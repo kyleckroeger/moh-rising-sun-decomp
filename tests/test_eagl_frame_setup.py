@@ -446,7 +446,7 @@ class FrameSetup(unittest.TestCase):
             trace, current, default, factory = self.check("eagl_anim_initializer", initialize, override)
             self.assertEqual((current, default, factory), (override or 0x10010000, 0x10010000, 0x10011000))
             self.assertEqual(trace[1], ("pool", current, 8192))
-            self.assertEqual(trace[-1][0:2], ("register", "Animation"))
+            self.assertEqual(trace[-1][0:2], ("register", "AnimationBank"))
 
     def test_profile_frame_and_history_wrap(self):
         def frame(r, first, samples):
