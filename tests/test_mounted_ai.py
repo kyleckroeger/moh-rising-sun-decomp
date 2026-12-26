@@ -165,7 +165,7 @@ class MountedAI(unittest.TestCase):
             r.call("ScoreInitialThreat__19CAIThreatEvaluationi", BEHAVIOR, 0)
             self.assertAlmostEqual(r.rf(BEHAVIOR + 0x4C, 1)[0], expected)
 
-        self.check("ai_AIThreatsScore", [(0, 5000, 2.5), (1, 5000, 5.5), (1, 15000, 6)], run)
+        self.check("ai_AIThreats", [(0, 5000, 2.5), (1, 5000, 5.5), (1, 15000, 6)], run)
 
     def test_hearing_and_reuse(self):
         def run(r, distance, team):
@@ -195,7 +195,7 @@ class MountedAI(unittest.TestCase):
             ] * 2
             self.assertEqual(r.trace, expected if distance < 10 else [])
 
-        self.check("ai_AIThreatsSound", [(10, 0), (9, 0), (9, 1)], run)
+        self.check("ai_AIThreats", [(10, 0), (9, 0), (9, 1)], run)
 
     def test_tactical_search(self):
         def run(r, best, expected):

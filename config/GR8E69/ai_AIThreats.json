@@ -1,0 +1,218 @@
+{
+  "id": "ai_AIThreats",
+  "source": "src/ai/AIThreats.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800f3860",
+      "size": 3164
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a4dec",
+      "size": 296
+    },
+    {
+      "name": ".bss",
+      "address": "0x8031d040",
+      "size": 48,
+      "type": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "__9CAIThreat",
+      "address": "0x800f3860",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "__9CAIThreatQ29CAIThreat10ThreatTypeRC8CVector3P8BSObjectb",
+      "address": "0x800f3898",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "__19CAIThreatEvaluationP16CAISoldierObjectP10CAIPhysicsP8BSObject",
+      "address": "0x800f38e8",
+      "size": 152,
+      "binding": 1
+    },
+    {
+      "name": "AddThreat__19CAIThreatEvaluationRC9CAIThreat",
+      "address": "0x800f3980",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "Reevaluate__19CAIThreatEvaluation",
+      "address": "0x800f39c0",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "AIDied__19CAIThreatEvaluationP8BSObject",
+      "address": "0x800f3a0c",
+      "size": 164,
+      "binding": 1
+    },
+    {
+      "name": "HaveThreat__19CAIThreatEvaluation",
+      "address": "0x800f3ab0",
+      "size": 24,
+      "binding": 1
+    },
+    {
+      "name": "GetPositionOfMostImportantThreat__19CAIThreatEvaluation",
+      "address": "0x800f3ac8",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "Update__19CAIThreatEvaluationf",
+      "address": "0x800f3ad4",
+      "size": 140,
+      "binding": 1
+    },
+    {
+      "name": "FinishedInvestigation__19CAIThreatEvaluation",
+      "address": "0x800f3b60",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "AddCorpseThreat__19CAIThreatEvaluationP8BSObject",
+      "address": "0x800f3bc0",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "OnStateChange__19CAIThreatEvaluation17EAIHighLevelStateT1",
+      "address": "0x800f3bc4",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "InsertThreat__19CAIThreatEvaluationRC9CAIThreat",
+      "address": "0x800f3c18",
+      "size": 164,
+      "binding": 1
+    },
+    {
+      "name": "InitializeSlot__19CAIThreatEvaluationiRC9CAIThreat",
+      "address": "0x800f3cbc",
+      "size": 144,
+      "binding": 1
+    },
+    {
+      "name": "CompareThreats__FPCvT0",
+      "address": "0x800f3d4c",
+      "size": 44,
+      "binding": 0
+    },
+    {
+      "name": "RankThreats__19CAIThreatEvaluation",
+      "address": "0x800f3d78",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "GetScoreStartByType__FQ29CAIThreat10ThreatType",
+      "address": "0x800f3df0",
+      "size": 136,
+      "binding": 1
+    },
+    {
+      "name": "ScoreInitialThreat__19CAIThreatEvaluationi",
+      "address": "0x800f3e78",
+      "size": 172,
+      "binding": 1
+    },
+    {
+      "name": "GetReactionByType__FQ29CAIThreat10ThreatType17EAIHighLevelState",
+      "address": "0x800f3f24",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "ReactToThreat__19CAIThreatEvaluationPQ219CAIThreatEvaluation10ThreatInfo",
+      "address": "0x800f3f88",
+      "size": 116,
+      "binding": 1
+    },
+    {
+      "name": "NoiseTypeToEvent__Fi",
+      "address": "0x800f3ffc",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "MakeNoise__FPvP9CAIObjectRC8CVector3ifbi",
+      "address": "0x800f4034",
+      "size": 360,
+      "binding": 1
+    },
+    {
+      "name": "MakeNoise__FP10ISceneNodeifi",
+      "address": "0x800f419c",
+      "size": 196,
+      "binding": 1
+    },
+    {
+      "name": "PropagateSoundToMe__19CAIThreatEvaluationifRC8CVector3P9CAIObjectb",
+      "address": "0x800f4260",
+      "size": 516,
+      "binding": 1
+    },
+    {
+      "name": "ClearSlot__19CAIThreatEvaluationi",
+      "address": "0x800f4464",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "DebugDraw__19CAIThreatEvaluation",
+      "address": "0x800f44b8",
+      "size": 4,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.19CAIThreatEvaluation": "0x802e8210",
+    "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90",
+    "qsort": "0x80265300",
+    "DistanceSquared__C8CVector3RC8CVector3": "0x8007bdac",
+    "g_scene": "0x803e6d90",
+    "GetPlayer__C6CScenei": "0x8014ac08",
+    "IsPointOnNetwork__13AIPathFindingRC8CVector3": "0x800e7654",
+    "GetGlobalListStart__9CAIObject": "0x800d9e48",
+    "GetHearingDistance__9CAIObject": "0x800dc364",
+    "IsValidTargetTeam__9CAIObjectUc": "0x800dce8c",
+    "BSRegisterTimerEvent__FiUsP8BSObjectPv19ETimerReplaceMethod": "0x8011e034"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AIThreats.cpp",
+  "original_file_index": 1094
+}

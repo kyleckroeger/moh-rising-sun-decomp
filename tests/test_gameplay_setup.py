@@ -256,7 +256,7 @@ class GameplaySetup(unittest.TestCase):
                 self.assertEqual((r.rd(slot), r.rd(slot + 60)), (0, 0))
             return r.trace, bytes(r.u.mem_read(OBJ, 0x3e0))
 
-        calls, _ = self.check('ai_AIThreatsCtor', construct)
+        calls, _ = self.check('ai_AIThreats', construct)
         self.assertEqual(calls, [('threat', OBJ + 32 + i * 64) for i in range(15)])
 
     def test_embedded_filter_storage(self):

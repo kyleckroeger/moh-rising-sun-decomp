@@ -161,7 +161,7 @@ class TestOriginalAI(unittest.TestCase):
 
     def test_noise(self):
         """Only the prior contents of the stack word read by MakeNoise vary."""
-        r = self.fixture("ai_AIThreatsMakeNoise")
+        r = self.fixture("ai_AIThreats")
         r.wr(AI, PLAYER)
         r.wr(PLAYER, 0)
         for listener in (AI, PLAYER):
@@ -194,7 +194,7 @@ class TestOriginalAI(unittest.TestCase):
                 self.check_hearing(order)
 
     def check_hearing(self, order):
-        r = self.fixture("ai_AIThreatsSound")
+        r = self.fixture("ai_AIThreats")
         r.wr(addr("g_pTimerHashTable"), AREA)
         r.wr(addr("g_pFreeTimerEventHead"), NODE)
         r.wr(NODE + 20, NODE + 24)
@@ -234,7 +234,7 @@ class TestOriginalAI(unittest.TestCase):
 
     def test_threat_rank(self):
         """Vary only the distance of two simultaneous, same-kind threats."""
-        r = self.fixture("ai_AIThreatsScore")
+        r = self.fixture("ai_AIThreats")
         r.wr(OBJ + 4, AI, BODY, SCRIPT)
         r.wf(BODY + 16, 0, 0, 0)
         results = []
@@ -253,7 +253,7 @@ class TestOriginalAI(unittest.TestCase):
 
     def test_threat_decay(self):
         """One simulated second of threat updates at three different tick rates."""
-        r = self.fixture("ai_AIThreatsList")
+        r = self.fixture("ai_AIThreats")
         results = []
         for hz in (30, 60, 120):
             r.wr(OBJ + 16, 1)
@@ -499,7 +499,7 @@ class TestOriginalAI(unittest.TestCase):
 
     def test_threat_events(self):
         """Type 2 reaches different script events depending on high-level state."""
-        r = self.fixture("ai_AIThreatsReaction")
+        r = self.fixture("ai_AIThreats")
         r.wr(OBJ + 4, AI, BODY, SCRIPT)
         r.wr(NODE + 0x20, 2)
         record_events(r)
