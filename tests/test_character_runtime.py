@@ -503,10 +503,10 @@ class CharacterRuntime(unittest.TestCase):
         self.paired("Skeleton", bind, [False, True])
 
     def test_serialized_ranges(self):
-        self.paired("SerializeInput", ranges)
+        self.paired("serialize", ranges)
 
     def test_class_hash(self):
-        self.paired("SerializeInput", hash_name, [b"", b"SequenceOperator", b"\xffname\x80"])
+        self.paired("serialize", hash_name, [b"", b"SequenceOperator", b"\xffname\x80"])
 
     def test_authored(self):
         self.paired("Choreographer", authored, [None, "", "idle"])

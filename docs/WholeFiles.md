@@ -69,6 +69,7 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `RemovedFunction` in `bsutil.cpp` | A `1.0f` between the constants of `BSUtilUpdate` and the next allocation label. |
 | `RemovedFunction` in `motionblur.cpp` | A `0.0f` between the constants of `Update` and `Pause`. |
 | `CFont::CFont()` in `font.cpp` | The startup function's name, which is taken from the file's first function. |
+| `Serialize_MemManager::alloc` in `serialize.cpp` | The startup function's name, which is taken from the file's first function. |
 | `RemovedFunction` in `font.cpp` | The unsigned conversion constant and a `0.5f` between `DrawText`'s and `GetRenderedSize`'s constants. Frontline has `DrawTextCentered` there. |
 | `RemovedFunction1` and `RemovedFunction2` in `LoadImage.cpp` | `0.5, -0.5, 0, 1, -0.5, 0, 1, 0.5` before `LoadGameConfigFile`'s string. |
 | `RemovedShapeTypeName` in `sprite.cpp` | Eleven names from `"SHP_TYPE_4BPP"` to `"SHP_TYPE_UNKNOWN"` before the constructor's message. |

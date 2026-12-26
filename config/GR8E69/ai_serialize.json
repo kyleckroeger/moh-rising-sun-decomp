@@ -1,34 +1,60 @@
 {
-  "id": "ai_SerializeInput",
-  "source": "src/eala/SerializeInput.cpp",
+  "id": "ai_serialize",
+  "source": "src/eala/serialize.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
     "include/newlib",
+    "include/dolphin-sdk",
     "include/stlport-runtime",
     "include/stlport-containers",
     "include/game-containers"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "sections": [
     {
       "name": ".text",
       "address": "0x801ac454",
-      "size": 1736
+      "size": 1860
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b7f54",
+      "size": 12
     },
     {
       "name": ".bss",
       "address": "0x803f5564",
-      "size": 20,
+      "size": 24,
       "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q29Serialize2In",
+      "address": "0x802ec0c8",
+      "size": 72,
+      "target_name": ".data"
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295b00",
+      "size": 4
+    },
+    {
+      "name": ".gnu.linkonce.t._._Q29Serialize2In",
+      "address": "0x80291af0",
+      "size": 52,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -121,18 +147,50 @@
       "address": "0x801aca20",
       "size": 252,
       "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x801acb1c",
+      "size": 64,
+      "binding": 0
+    },
+    {
+      "name": "in__CQ29Serialize2In",
+      "address": "0x801acb5c",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "out__CQ29Serialize2In",
+      "address": "0x801acb64",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "_GLOBAL_.I.alloc__20Serialize_MemManagerUi",
+      "address": "0x801acb6c",
+      "size": 44,
+      "binding": 0
+    },
+    {
+      "name": "_._Q29Serialize2In",
+      "address": "0x80291af0",
+      "size": 52,
+      "binding": 1
     }
   ],
   "externals": {
-    "_vt.Q29Serialize2In": "0x802ec0c8",
     "insert_unique__Q24_STLt8_Rb_tree5ZPCvZQ24_STLt4pair2ZCPCvZUiZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCPCvZUiZQ24_STLt7greater1ZPCvZQ24_STLt9allocator1ZQ24_STLt4pair2ZCPCvZUiGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCPCvZUiZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCPCvZUiRCQ24_STLt4pair2ZCPCvZUi": "0x80291388",
     "_M_erase__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZP21IRegisterSerializableZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZP21IRegisterSerializableZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZP21IRegisterSerializablePQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCiZP21IRegisterSerializable": "0x802915f4",
     "__builtin_delete": "0x801a8990",
     "__builtin_new": "0x801a8910",
     "atexit": "0x80264e58",
-    "insert_unique__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZP21IRegisterSerializableZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZP21IRegisterSerializableZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZP21IRegisterSerializableGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCiZP21IRegisterSerializableZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCiZP21IRegisterSerializableRCQ24_STLt4pair2ZCiZP21IRegisterSerializable": "0x80291888"
+    "insert_unique__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZP21IRegisterSerializableZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZP21IRegisterSerializableZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZP21IRegisterSerializableGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCiZP21IRegisterSerializableZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCiZP21IRegisterSerializableRCQ24_STLt4pair2ZCiZP21IRegisterSerializable": "0x80291888",
+    "_vt.Q29Serialize3Any": "0x802e2c18"
   },
-  "discarded_functions": [],
+  "discarded_functions": [
+    "alloc__20Serialize_MemManagerUi"
+  ],
   "undefined_in_discarded_code": [],
   "original_file": "serialize.cpp",
   "original_file_index": 2241

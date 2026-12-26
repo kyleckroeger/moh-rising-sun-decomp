@@ -1,8 +1,22 @@
-// AI-assisted reconstruction from GR8E69. See docs/Animation.md.
+// AI-assisted reconstruction of source/system/serialize.cpp; see docs/Animation.md.
+#pragma implementation "SerializeInput.h"
 #include "profile.h"
 #include "SerializeInput.h"
 
+class Serialize_MemManager {
+  public:
+    Serialize_MemManager() { reset(); }
+    void *alloc(unsigned int);
+    void reset();
+};
+
+// Stand-in. Proven: this function's name and place, because the compiler names a file's startup function after the
+// file's first global function. The linker removed it, so its return type and body are guesses.
+void *Serialize_MemManager::alloc(unsigned int) { return 0; }
+
 void Serialize_MemManager::reset() {}
+
+Serialize_MemManager g_serializeMem;
 
 void Serializable::operator delete(void *) {}
 
@@ -92,3 +106,4 @@ void IRegisterSerializable::Register(const char *name, IRegisterSerializable *ha
 void IRegisterSerializable::DoRestore(int key, Serializable *object) {
     getRegistryMap()[key]->Restore(object);
 }
+

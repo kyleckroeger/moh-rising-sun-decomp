@@ -61,7 +61,7 @@ class BaseDestructors(unittest.TestCase):
             ("Moh3", "Q211CMemoryCard8ScanTask", 0, None),
             ("FEObjectCallbackDtor", "16FEObjectCallback", 0, None),
             ("SerializeAnyDtor", "Q29Serialize3Any", 0, None),
-            ("SerializeInputDtor", "Q29Serialize2In", 0, "Q29Serialize3Any"),
+            ("ai_serialize", "Q29Serialize2In", 0, "Q29Serialize3Any"),
             ("IGameObjectDtor", "11IGameObject", 4, None),
             ("CUIObjectDtor", "9CUIObject", 0, None),
             ("CameraShakeDtor", "Q213CPlayerObject12CCameraShake", 32, None),

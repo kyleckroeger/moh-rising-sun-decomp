@@ -2,12 +2,7 @@
 #ifndef MOH_SERIALIZE_INPUT_H
 #define MOH_SERIALIZE_INPUT_H
 #pragma interface
-#include "CharacterOperation.h"
-
-class Serialize_MemManager {
-  public:
-    void reset();
-};
+#include "CharacterOperationBase.h"
 
 namespace Serialize {
 class In : public Any {
@@ -23,8 +18,8 @@ class In : public Any {
     virtual int serialize_ptr(void *, void *);
     virtual void start(void *, unsigned int, unsigned int);
     virtual void finish(void *);
-    virtual int in() const;
-    virtual int out() const;
+    virtual int in() const IN_CLASS({ return 1; })
+    virtual int out() const IN_CLASS({ return 0; })
 };
 } // namespace Serialize
 
