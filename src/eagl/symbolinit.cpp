@@ -1,4 +1,4 @@
-// AI-assisted GR8E69 reconstruction. See docs/Rendering.md.
+// The viewport matrices that a model's symbols can name. See docs/Rendering.md.
 #include "EAGLDraw.h"
 
 namespace EAGLInternal {

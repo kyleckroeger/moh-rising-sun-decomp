@@ -1,4 +1,4 @@
-// AI-assisted GR8E69 reconstruction. See docs/research/eagl-frame-setup.md.
+// The interpreter for a render method's draw code. See docs/research/eagl-frame-setup.md.
 #include "EAGLDraw.h"
 #include "EAGLGCBuffer.h"
 #include "EAGLRenderContext.h"

@@ -122,9 +122,6 @@ pool 802a1b58, BadAlloc, FrontEnd, FESimpleImage, FEImage
 
 pool 802bdc20, Buffer
 
-.irp addr, 802beae0
-    pool \addr, GCBuffer
-.endr
 
 .irp addr, 802bbe90, 802be210
     pool \addr, Buffer, MorphOps
@@ -132,7 +129,6 @@ pool 802bdc20, Buffer
 
 pool 802a1780, Buffer, MorphOps, BadAlloc
 
-pool 802bdaa8, GCBuffer
 
 pool 802a85f8, Memory, Sphere, BadAlloc
 pool 80299790, Memory, BadAlloc, Sphere, Buffer, MorphOps

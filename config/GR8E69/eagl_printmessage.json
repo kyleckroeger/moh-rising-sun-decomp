@@ -1,18 +1,26 @@
 {
-  "id": "eagl_print",
-  "source": "src/eagl/eagl_print.cpp",
+  "id": "eagl_printmessage",
+  "source": "src/eagl/printmessage.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE",
+    "-finline-functions"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
@@ -20,6 +28,11 @@
       "name": ".text",
       "address": "0x801e8890",
       "size": 212
+    },
+    {
+      "name": ".data",
+      "address": "0x802d2e10",
+      "size": 8
     }
   ],
   "functions": [
@@ -31,8 +44,6 @@
     }
   ],
   "externals": {
-    "_4EAGL.gPrintVerboseness": "0x802d2e14",
-    "gPrintHandler": "0x802d2e10",
     "_impure_ptr": "0x8045171c",
     "vfprintf": "0x80267760"
   },
@@ -40,9 +51,6 @@
   "undefined_in_discarded_code": [],
   "original_file": "printmessage.cpp",
   "original_file_index": 2678,
-  "local_externals": [
-    "gPrintHandler"
-  ],
   "sda_externals": [
     "_impure_ptr"
   ]

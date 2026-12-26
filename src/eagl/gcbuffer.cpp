@@ -1,4 +1,4 @@
-// AI-assisted GR8E69 reconstruction. See docs/Rendering.md.
+// EAGL's linear buffer for display lists and volatile vertices. See docs/Rendering.md.
 #include "EAGLGCBuffer.h"
 
 EAGL::GCBuffer::GCBuffer(const char *) {

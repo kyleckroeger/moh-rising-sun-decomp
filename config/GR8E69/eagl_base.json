@@ -1,7 +1,27 @@
 {
-  "id": "eagl_default_allocations",
-  "source": "src/eagl/eagl_default_allocations.cpp",
+  "id": "eagl_base",
+  "source": "src/eagl/base.cpp",
   "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE",
+    "-finline-functions"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
   "strip_unused": false,
   "sections": [
     {
@@ -36,19 +56,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "base.cpp",
-  "original_file_index": 2672,
-  "compiler_version": "3.8.1",
-  "compiler_flags": [
-    "-O2",
-    "-G0",
-    "-fno-exceptions",
-    "-fno-implicit-templates"
-  ],
-  "include_dirs": [
-    "include/game",
-    "include/dolphin-sn",
-    "include/newlib-compiler",
-    "include/newlib",
-    "include/dolphin-sdk"
-  ]
+  "original_file_index": 2672
 }

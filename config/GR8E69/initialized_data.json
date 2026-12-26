@@ -30,10 +30,8 @@
     ".rodata.pool_802b7f60": ["0x802b7f60", 96, null],
     ".rodata.pool_802b83e4": ["0x802b83e4", 12, null],
     ".rodata.pool_802bbe90": ["0x802bbe90", 92, null],
-    ".rodata.pool_802bdaa8": ["0x802bdaa8", 24, null],
     ".rodata.pool_802bdc20": ["0x802bdc20", 60, null],
-    ".rodata.pool_802be210": ["0x802be210", 92, null],
-    ".rodata.pool_802beae0": ["0x802beae0", 24, null]
+    ".rodata.pool_802be210": ["0x802be210", 92, null]
   },
   "script": {
     ".rodata.crcTable": ["0x802b7fc0", 1024],
@@ -111,8 +109,6 @@
     ".data.comment2.3246": ["0x802c7d98", 1],
     ".data.gpDisplayList": ["0x802d2df8", 4],
     ".data.gDisplayListSize": ["0x802d2dfc", 4],
-    ".data.gPrintHandler": ["0x802d2e10", 4],
-    ".data._Q24EAGL29TextureRenderContextExtension.sVerbosityControl": ["0x802d2e28", 12],
     ".data._Q28EAGLAnim17MemoryPoolManager.gDefaultMemoryManager": ["0x802d2e58", 4],
     ".data._Q28EAGLAnim17MemoryPoolManager.gMemoryManager": ["0x802d2e5c", 4],
     ".data._Q28EAGLAnim17MemoryPoolManager.gMemoryPool": ["0x802d2e94", 4],

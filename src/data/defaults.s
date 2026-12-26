@@ -42,8 +42,6 @@ storage g_pMCInstance
 storage comment2.3246, 1
 storage gpDisplayList
 storage gDisplayListSize
-storage gPrintHandler
-storage _Q24EAGL29TextureRenderContextExtension.sVerbosityControl, 12
 storage _Q28EAGLAnim17MemoryPoolManager.gDefaultMemoryManager
 storage _Q28EAGLAnim17MemoryPoolManager.gMemoryManager
 storage _Q28EAGLAnim17MemoryPoolManager.gMemoryPool

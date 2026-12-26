@@ -1,20 +1,26 @@
 {
-  "id": "eagl_symbol_init",
-  "source": "src/eagl/eagl_symbol_init.cpp",
+  "id": "eagl_symbolinit",
+  "source": "src/eagl/symbolinit.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE",
+    "-finline-functions"
   ],
   "include_dirs": [
     "include/game",
     "include/dolphin-sn",
     "include/newlib-compiler",
     "include/newlib",
-    "include/dolphin-sdk"
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
@@ -38,8 +44,8 @@
     }
   ],
   "externals": {
-    "RegisterVar__Q24EAGL13DynamicLoaderPCcPv": "0x801eb030",
     "_12EAGLInternal.gGlobalProjectionMatrix": "0x803ff1b4",
+    "RegisterVar__Q24EAGL13DynamicLoaderPCcPv": "0x801eb030",
     "_12EAGLInternal.gGlobalViewMatrix": "0x803ff1f4",
     "_12EAGLInternal.gGlobalModelMatrix": "0x803ff234",
     "_12EAGLInternal.gGlobalModelViewMatrix": "0x803ff274",

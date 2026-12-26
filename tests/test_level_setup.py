@@ -162,7 +162,7 @@ class LevelSetup(unittest.TestCase):
 
     def test_print_dispatch(self):
         for mode in ('quiet', 'callback', 'stdout'):
-            result, events = self.check('eagl_print', message, mode)
+            result, events = self.check('eagl_printmessage', message, mode)
             self.assertEqual(result, 0 if mode == 'quiet' else 17)
             if events:
                 self.assertEqual(events[0][2], 123)

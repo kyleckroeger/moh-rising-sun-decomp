@@ -196,7 +196,7 @@ class FrameSetup(unittest.TestCase):
     def test_pcode_upload_hit_and_miss(self):
         for changed, default in ((True, False), (False, False), (False, True)):
             trace, state, dest, cache, fixed, variable, end, source = self.check(
-                "eagl_process_pcode", process_pcode, changed, default)
+                "eagl_pcode", process_pcode, changed, default)
             self.assertEqual(state[3], 0 if default else 0xfffffffe)
             self.assertEqual(state[44:48], (int(changed or default), changed, 0, default))
             self.assertEqual(state[10:12], (0x10090000, 0x100))
@@ -545,7 +545,7 @@ class FrameSetup(unittest.TestCase):
             r.call("DefaultFree__12EAGLInternalPvUi", allocated, 128)
             return r.trace
 
-        self.assertEqual(self.check("eagl_default_allocations", callbacks),
+        self.assertEqual(self.check("eagl_base", callbacks),
                          (("malloc", "draw", 128, 0), ("free", 0x10028000)))
 
         def enter(r, name, address, ctor):

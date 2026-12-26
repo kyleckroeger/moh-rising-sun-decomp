@@ -1,10 +1,11 @@
-// AI-assisted GR8E69 reconstruction. See docs/research/level-setup.md.
+// EAGL's message output, to the handler if there is one and otherwise to standard output. See docs/research/level-setup.md.
 #include <stdarg.h>
 #include <stdio.h>
 
-extern "C" int (*gPrintHandler)(const char *, va_list);
+static int (*gPrintHandler)(const char *, va_list) = 0;
+
 namespace EAGL {
-extern int gPrintVerboseness;
+int gPrintVerboseness = 2;
 
 int PrintMessage(int level, const char *format, ...) {
     int result = 0;

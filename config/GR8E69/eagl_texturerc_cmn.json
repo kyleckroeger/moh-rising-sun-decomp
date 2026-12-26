@@ -1,18 +1,23 @@
 {
-  "id": "startup_texturerc_cmn",
-  "source": "src/startup/startup_texturerc_cmn.cpp",
+  "id": "eagl_texturerc_cmn",
+  "source": "src/eagl/texturerc_cmn.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE",
+    "-finline-functions"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
     "include/newlib",
+    "include/dolphin-sdk",
     "include/stlport-runtime",
     "include/stlport-containers",
     "include/game-containers"
@@ -23,6 +28,17 @@
       "name": ".text",
       "address": "0x801e2870",
       "size": 100
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bd864",
+      "size": 4
+    },
+    {
+      "name": ".bss",
+      "address": "0x803ff1a8",
+      "size": 12,
+      "type": 8
     },
     {
       "name": ".ctors",
@@ -44,9 +60,7 @@
       "binding": 0
     }
   ],
-  "externals": {
-    "_Q24EAGL20TextureRenderContext.sVerbosityControl": "0x803ff1a8"
-  },
+  "externals": {},
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "texturerc_cmn.cpp",
