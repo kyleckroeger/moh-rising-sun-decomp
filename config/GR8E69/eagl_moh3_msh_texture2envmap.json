@@ -1,0 +1,136 @@
+{
+  "id": "eagl_moh3_msh_texture2envmap",
+  "source": "src/eagl/Moh3_Msh_Texture2Envmap.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801cfe90",
+      "size": 6284
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bad18",
+      "size": 544
+    },
+    {
+      "name": ".data",
+      "address": "0x802cd328",
+      "size": 232
+    },
+    {
+      "name": ".bss",
+      "address": "0x803ff070",
+      "size": 20,
+      "type": 8
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295b4c",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "CompBlock003Moh3_Msh_Texture2Envmap__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData",
+      "address": "0x801cfe90",
+      "size": 2016,
+      "binding": 0
+    },
+    {
+      "name": "CompBlock004Moh3_Msh_Texture2Envmap__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData",
+      "address": "0x801d0670",
+      "size": 3164,
+      "binding": 0
+    },
+    {
+      "name": "RenderMoh3_Msh_Texture2Envmap__FPQ24EAGL7GeoPrim",
+      "address": "0x801d12cc",
+      "size": 964,
+      "binding": 0
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x801d1690",
+      "size": 96,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I._31GeoPrim_Moh3_Msh_Texture2Envmap.gNumVolatiles",
+      "address": "0x801d16f0",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "Get__Q24EAGL6Device": "0x801db480",
+    "GetCurrentRenderContext__CQ24EAGL6Device": "0x801db43c",
+    "GetFogEnable__CQ24EAGL26RenderContextExtensionBaseRb": "0x801dd020",
+    "SetFogEnable__Q24EAGL26RenderContextExtensionBaseb": "0x801dcffc",
+    "Transpose__Q24EAGL9TransformRCQ24EAGL9TransformRQ24EAGL9Transform": "0x801e22a8",
+    "GXLoadPosMtxImm": "0x80248b30",
+    "GXSetCurrentMtx": "0x80248bd0",
+    "GXSetChanCtrl": "0x802464f4",
+    "GXSetNumChans": "0x802464b8",
+    "SetPS2StyleOverBright__Q24EAGL8TevStagebT1": "0x801e1690",
+    "Use__CQ24EAGL21GeoPrimStateExtension": "0x801dea70",
+    "SetCurrentVertex__Q24EAGL21GeoPrimStateExtensionUiUi": "0x801dee90",
+    "Use__Q24EAGL3TAR": "0x801e0b38",
+    "GXLoadTexMtxImm": "0x80248c04",
+    "SetTexCoordGen__Q24EAGL12TARExtension13_GXTexCoordID13_GXTexGenType12_GXTexGenSrcUiUcUi": "0x801e0ef8",
+    "SetHardware__Q24EAGL8TevStage": "0x801e1044",
+    "GXCallDisplayList": "0x80248990",
+    "GetPrimitiveType__CQ24EAGL12GeoPrimStateRQ24EAGL13PrimitiveType": "0x801df1c8",
+    "gpDisplayList": "0x802d2df8",
+    "gDisplayListSize": "0x802d2dfc",
+    "DCStoreRange": "0x80254604",
+    "IncrementArrays__Q24EAGL12RenderMethodi": "0x801dd658",
+    "GXBegin": "0x8024504c",
+    "GXLoadNrmMtxImm": "0x80248b80",
+    "GXSetChanMatColor": "0x802463c8",
+    "GXSetChanAmbColor": "0x802462d8",
+    "GXInitLightColor": "0x80246250",
+    "TransformPoint__CQ24EAGL9TransformRC6COORD4R6COORD4": "0x801e1c0c",
+    "GXInitLightPos": "0x80246224",
+    "GXLoadLightObjImm": "0x8024625c",
+    "_31GeoPrim_Moh3_Msh_Texture2Envmap.gIdentifier": "0x804526dc",
+    "_31GeoPrim_Moh3_Msh_Texture2Envmap.gLastVolatileSource": "0x804526e0",
+    "_31GeoPrim_Moh3_Msh_Texture2Envmap.gVolatileData": "0x804526e4",
+    "_31GeoPrim_Moh3_Msh_Texture2Envmap.gNoUploadsConstantSize": "0x804526e8",
+    "_31GeoPrim_Moh3_Msh_Texture2Envmap.gNoUploadsVariableSize": "0x804526ec",
+    "ProcessPCode__12EAGLInternalRQ212EAGLInternal9PCodeDataPQ24EAGL7GeoPrimi": "0x801e5ae8",
+    "ResetToDefault__Q24EAGL8TevStage": "0x801e11bc",
+    "ResetTexCoordGens__Q24EAGL12TARExtension": "0x801e0f60",
+    "GXClearVtxDesc": "0x80243bf8",
+    "GXSetVtxDesc": "0x80243370",
+    "SetAttributeFormat__Q24EAGL21GeoPrimStateExtensioni7_GXAttr10_GXCompCnt11_GXCompTypeUc": "0x801df348",
+    "SetNumTexGens__Q24EAGL12TARExtensioni": "0x801e0ecc",
+    "SetArray__Q24EAGL12RenderMethod7_GXAttrPvUc": "0x801dd938",
+    "_12EAGLInternal.CurrentVariation": "0x802cdae0",
+    "__Q24EAGL12RenderMethodPFPQ24EAGL7GeoPrim_vPPcPiPc": "0x801dd910"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Moh3_Msh_Texture2Envmap.cpp",
+  "original_file_index": 2517
+}

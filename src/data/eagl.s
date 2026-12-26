@@ -124,7 +124,6 @@ clear_object _Q28EAGLAnim17MemoryPoolManager.gSizeFreeList, 256*4
     material_storage Moh3_Msh_\name
 .endm
 
-mesh Texture2Envmap, 1
 mesh Falloff_Texture1, 1
 mesh Falloff_Texture2, 2
 mesh Falloff_Texture1Envmap, 1
