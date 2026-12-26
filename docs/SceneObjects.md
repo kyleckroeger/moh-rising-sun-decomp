@@ -14,11 +14,10 @@ member names are descriptive unless a symbol names them. See
 | `src/scene/static_obj.cpp` | `static_obj.cpp` in the code map | the whole file |
 | `src/scene/attachobject.cpp` | `attachobject.cpp` in the code map | the whole file |
 | `src/ai/AIObject*.cpp` | `AIObject.cpp` in the code map | location, behavior, status and global-list helpers |
-| `src/scene/jaw_controller_ctor.cpp`, `jaw_controller_motiontype.cpp`, `jaw_controller_update.cpp` | **none** | constructor, `SetMotionType` and [`Update`](research/animation-render-tails.md#jaw-motion) |
+| `src/scene/jaw_controller.cpp` | the symbol table's file record | the whole file; see [`Update`](research/animation-render-tails.md#jaw-motion) |
 
-The jaw controller sits in a code-map group with no file name (`.text @ 800d3588`). The
-`jaw_controller_*` file names are borrowed from Frontline's reconstruction, so they are
-not evidence of a Rising Sun source file, and those manifests record no `original_file`.
+The code map gives the jaw controller's group (`.text @ 800d3588`) no file name. The symbol table has a record for
+`jaw_controller.cpp` between those of `hierAnimobject.cpp` and `animplayer.cpp`, where its code and constants also lie.
 `CJawController`, its methods and `EJawType` are named by the mangled symbols; member
 names are descriptive.
 

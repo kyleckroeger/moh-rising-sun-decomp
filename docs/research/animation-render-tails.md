@@ -10,7 +10,7 @@ reproduce the code without establishing a historical compiler release.
 
 ## Jaw motion
 
-[`CJawController::Update`](../../src/scene/jaw_controller_update.cpp) at
+[`CJawController::Update`](../../src/scene/jaw_controller.cpp) at
 `0x800d35e4` takes floating-point ticks. Its initial zero applies even on
 the inactive path. An expired delay clears the delay flag for the next
 update. An expired cycle restarts the motion, enters the special type 1

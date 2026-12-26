@@ -1,0 +1,66 @@
+{
+  "id": "jaw_controller",
+  "source": "src/scene/jaw_controller.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE",
+    "-ffast-math"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800d3588",
+      "size": 1492
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a1720",
+      "size": 96
+    }
+  ],
+  "functions": [
+    {
+      "name": "__14CJawController",
+      "address": "0x800d3588",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "Update__14CJawControllerf",
+      "address": "0x800d35e4",
+      "size": 448,
+      "binding": 1
+    },
+    {
+      "name": "SetMotionType__14CJawController8EJawType",
+      "address": "0x800d37a4",
+      "size": 952,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "sinf": "0x80270a08",
+    "MathFunRandomUI32Raw__Fv": "0x80133958"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "jaw_controller.cpp",
+  "original_file_index": 939
+}

@@ -110,15 +110,15 @@ class CharacterAndRender(unittest.TestCase):
 
     def test_jaw(self):
         for timer in (0, 0.5, 1, 2, 3, 4):
-            result = self.check("jaw_controller_update", jaw, timer, 2, 2, 0, 2, 0)
+            result = self.check("jaw_controller", jaw, timer, 2, 2, 0, 2, 0)
             if timer == 0:
                 self.assertEqual(result[:3], ((1, 3), (1, 2), (7, 0.25)))
             if timer == 1:
                 self.assertEqual(result[2], (1, 0.75))
         for motion in (1, 2, 4):
-            self.check("jaw_controller_update", jaw, 0.01, 0, 2, 0, motion, 1)
-        self.assertEqual(self.check("jaw_controller_update", jaw, 0.01, 0, 1, 1, 0, 1)[3], 0)
-        self.assertEqual(self.check("jaw_controller_update", jaw, 0, 0, 0, 1, 0, 1)[4], ())
+            self.check("jaw_controller", jaw, 0.01, 0, 2, 0, motion, 1)
+        self.assertEqual(self.check("jaw_controller", jaw, 0.01, 0, 1, 1, 0, 1)[3], 0)
+        self.assertEqual(self.check("jaw_controller", jaw, 0, 0, 0, 1, 0, 1)[4], ())
 
     def test_skybox_clear_and_mesh(self):
         for present in (False, True):
