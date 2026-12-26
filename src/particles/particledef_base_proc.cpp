@@ -19,16 +19,16 @@ void CProcParticleDef::Init(LevelFileContentsStruct_ *c) {
     unknown_0 = 1;
     int size;
     bool inRepository;
-    char *data = (char *)TLT_LoadFromRepository(contents->entries[2]->value.text, &size, &inRepository);
+    char *data = (char *)TLT_LoadFromRepository(contents->data[2]->text, &size, &inRepository);
     const SHAPE *shape = (const SHAPE *)(data + *(int *)(data + 20));
     EAGL::TAR *tar = new (EAGLInternal::EAGLMalloc(sizeof(EAGL::TAR), 0)) EAGL::TAR(shape);
     tar->SetClampMode(EAGL::CM_CLAMP);
     shapeFile = data;
     texture = tar;
-    SetEmitDelay(contents->entries[4]->value.integer);
-    SetEmitRate(contents->entries[3]->value.integer);
-    SetLocMin(contents->entries[7]->value.scalar, contents->entries[8]->value.scalar, contents->entries[9]->value.scalar);
-    SetLocMax(contents->entries[10]->value.scalar, contents->entries[11]->value.scalar, contents->entries[12]->value.scalar);
-    SetVelMin(contents->entries[13]->value.scalar, contents->entries[14]->value.scalar, contents->entries[15]->value.scalar);
-    SetVelMax(contents->entries[16]->value.scalar, contents->entries[17]->value.scalar, contents->entries[18]->value.scalar);
+    SetEmitDelay(contents->data[4]->value);
+    SetEmitRate(contents->data[3]->value);
+    SetLocMin(contents->data[7]->scalar, contents->data[8]->scalar, contents->data[9]->scalar);
+    SetLocMax(contents->data[10]->scalar, contents->data[11]->scalar, contents->data[12]->scalar);
+    SetVelMin(contents->data[13]->scalar, contents->data[14]->scalar, contents->data[15]->scalar);
+    SetVelMax(contents->data[16]->scalar, contents->data[17]->scalar, contents->data[18]->scalar);
 }

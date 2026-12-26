@@ -857,7 +857,7 @@ class CHierAnimObject : public CHierObject {
 };
 
 class TriggerObject;
-int AssetCRC(char *);
+unsigned int AssetCRC(char *);
 int *CreateRootHierObject(TriggerObject *, int, int, int);
 void CreateSubHierObject(CHierObject *, int, int, unsigned int, int, int);
 void CreateSubHierAnimObject(CHierObject *, int, int, unsigned int, int, int, int);

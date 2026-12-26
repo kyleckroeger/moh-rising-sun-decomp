@@ -3,22 +3,11 @@
 // Scoped views of the particle definition classes; see docs/ParticleRecipes.md. Names of data members
 // and helper types are descriptive. These are prefixes, not complete classes or allocation sizes.
 #pragma interface
+#include "Toilet.h"
 namespace EAGL {
 class TAR;
 }
 class CStaticMesh;
-struct ParticleRecipeValue {
-    unsigned int unknown_0, unknown_4;
-    union {
-        int integer;
-        float scalar;
-        const char *text;
-    } value;
-};
-struct LevelFileContentsStruct_ {
-    unsigned int unknown_0, unknown_4;
-    ParticleRecipeValue **entries;
-};
 class CProcParticleDef;
 class CMeshParticleDef;
 // Table order and the inline accessors' position in the image come from the original tables at
@@ -50,7 +39,7 @@ class CProcParticleDef : public CParticleDef {
     virtual unsigned int Crc() { return ObjectType(); }
     virtual CProcParticleDef *AsProcDef() { return this; }
     virtual const CProcParticleDef *AsProcDef() const { return this; }
-    unsigned int ObjectType() { return contents->entries[0]->value.integer; }
+    unsigned int ObjectType() { return contents->data[0]->value; }
     void SetEmitDelay(int);
     void SetEmitRate(int);
     void SetPartLifetime(float);
@@ -69,7 +58,7 @@ class CMeshParticleDef : public CParticleDef {
     virtual unsigned int Crc() { return ObjectType(); }
     virtual CMeshParticleDef *AsMeshDef() { return this; }
     virtual const CMeshParticleDef *AsMeshDef() const { return this; }
-    unsigned int ObjectType() { return contents->entries[0]->value.integer; }
+    unsigned int ObjectType() { return contents->data[0]->value; }
     void SetSystemLife(float, float);
     void SetParticleLife(float, float);
     void SetEmission(float, float);

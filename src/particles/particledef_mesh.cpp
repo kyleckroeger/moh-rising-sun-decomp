@@ -17,22 +17,22 @@ void CMeshParticleDef::Init(LevelFileContentsStruct_ *c) {
     unknown_0 = 2;
     int size;
     bool inRepository;
-    StaticMesh *data = (StaticMesh *)TLT_LoadFromRepository(contents->entries[2]->value.text, &size, &inRepository);
+    StaticMesh *data = (StaticMesh *)TLT_LoadFromRepository(contents->data[2]->text, &size, &inRepository);
     mesh = new (DWI_alloc("source/gfx/particledef.cpp:650", sizeof(CStaticMesh), 1024)) CStaticMesh(data, !inRepository);
-    SetSystemLife(contents->entries[4]->value.scalar, contents->entries[5]->value.scalar);
-    SetParticleLife(contents->entries[6]->value.scalar, contents->entries[7]->value.scalar);
-    SetEmission(contents->entries[8]->value.scalar, contents->entries[9]->value.scalar);
-    SetStartPos(contents->entries[10]->value.scalar, contents->entries[11]->value.scalar, contents->entries[12]->value.scalar);
-    SetStartBox(contents->entries[13]->value.scalar, contents->entries[15]->value.scalar, contents->entries[14]->value.scalar);
-    SetStartDir(contents->entries[16]->value.scalar, contents->entries[17]->value.scalar, contents->entries[18]->value.scalar, contents->entries[19]->value.scalar);
-    SetStartSpeed(contents->entries[20]->value.scalar, contents->entries[21]->value.scalar);
-    SetAccel(contents->entries[22]->value.scalar, contents->entries[23]->value.scalar, contents->entries[24]->value.scalar, contents->entries[25]->value.scalar);
-    SetYaw(contents->entries[26]->value.scalar, contents->entries[27]->value.scalar, contents->entries[32]->value.scalar, contents->entries[33]->value.scalar);
-    SetPitch(contents->entries[28]->value.scalar, contents->entries[29]->value.scalar, contents->entries[34]->value.scalar, contents->entries[35]->value.scalar);
-    SetRoll(contents->entries[30]->value.scalar, contents->entries[31]->value.scalar, contents->entries[36]->value.scalar, contents->entries[37]->value.scalar);
-    SetScale(contents->entries[38]->value.scalar, contents->entries[39]->value.scalar, contents->entries[40]->value.scalar, contents->entries[41]->value.scalar);
-    SetStartColor(contents->entries[42]->value.scalar, contents->entries[43]->value.scalar, contents->entries[44]->value.scalar, contents->entries[45]->value.scalar);
-    SetEndColor(contents->entries[46]->value.scalar, contents->entries[47]->value.scalar, contents->entries[48]->value.scalar, contents->entries[49]->value.scalar);
+    SetSystemLife(contents->data[4]->scalar, contents->data[5]->scalar);
+    SetParticleLife(contents->data[6]->scalar, contents->data[7]->scalar);
+    SetEmission(contents->data[8]->scalar, contents->data[9]->scalar);
+    SetStartPos(contents->data[10]->scalar, contents->data[11]->scalar, contents->data[12]->scalar);
+    SetStartBox(contents->data[13]->scalar, contents->data[15]->scalar, contents->data[14]->scalar);
+    SetStartDir(contents->data[16]->scalar, contents->data[17]->scalar, contents->data[18]->scalar, contents->data[19]->scalar);
+    SetStartSpeed(contents->data[20]->scalar, contents->data[21]->scalar);
+    SetAccel(contents->data[22]->scalar, contents->data[23]->scalar, contents->data[24]->scalar, contents->data[25]->scalar);
+    SetYaw(contents->data[26]->scalar, contents->data[27]->scalar, contents->data[32]->scalar, contents->data[33]->scalar);
+    SetPitch(contents->data[28]->scalar, contents->data[29]->scalar, contents->data[34]->scalar, contents->data[35]->scalar);
+    SetRoll(contents->data[30]->scalar, contents->data[31]->scalar, contents->data[36]->scalar, contents->data[37]->scalar);
+    SetScale(contents->data[38]->scalar, contents->data[39]->scalar, contents->data[40]->scalar, contents->data[41]->scalar);
+    SetStartColor(contents->data[42]->scalar, contents->data[43]->scalar, contents->data[44]->scalar, contents->data[45]->scalar);
+    SetEndColor(contents->data[46]->scalar, contents->data[47]->scalar, contents->data[48]->scalar, contents->data[49]->scalar);
 }
 bool CMeshParticleDef::IsValid() { return contents != 0; }
 void CMeshParticleDef::SetSystemLife(float life, float variance) {
@@ -42,8 +42,8 @@ void CMeshParticleDef::SetSystemLife(float life, float variance) {
         variance = 0.0f;
     if (!(life - variance >= 0.0f))
         variance = life;
-    contents->entries[4]->value.scalar = life;
-    contents->entries[5]->value.scalar = variance;
+    contents->data[4]->scalar = life;
+    contents->data[5]->scalar = variance;
 }
 void CMeshParticleDef::SetParticleLife(float life, float variance) {
     if (!(life > 0.0f))
@@ -52,21 +52,21 @@ void CMeshParticleDef::SetParticleLife(float life, float variance) {
         variance = 0.0f;
     if (!(life - variance >= 0.0f))
         variance = life;
-    contents->entries[6]->value.scalar = life;
-    contents->entries[7]->value.scalar = variance;
+    contents->data[6]->scalar = life;
+    contents->data[7]->scalar = variance;
 }
 void CMeshParticleDef::SetEmission(float rate, float variance) {
     if (!(rate >= 0.001f))
         rate = 0.001f;
     if (!(variance >= 0.0f))
         variance = 0.0f;
-    contents->entries[8]->value.scalar = rate;
-    contents->entries[9]->value.scalar = variance;
+    contents->data[8]->scalar = rate;
+    contents->data[9]->scalar = variance;
 }
 void CMeshParticleDef::SetStartPos(float x, float y, float z) {
-    contents->entries[10]->value.scalar = x;
-    contents->entries[11]->value.scalar = y;
-    contents->entries[12]->value.scalar = z;
+    contents->data[10]->scalar = x;
+    contents->data[11]->scalar = y;
+    contents->data[12]->scalar = z;
 }
 void CMeshParticleDef::SetStartBox(float x, float y, float z) {
     if (!(x >= 0.0f))
@@ -75,47 +75,47 @@ void CMeshParticleDef::SetStartBox(float x, float y, float z) {
         y = 0.0f;
     if (!(z >= 0.0f))
         z = 0.0f;
-    contents->entries[13]->value.scalar = x;
-    contents->entries[15]->value.scalar = y;
-    contents->entries[14]->value.scalar = z;
+    contents->data[13]->scalar = x;
+    contents->data[15]->scalar = y;
+    contents->data[14]->scalar = z;
 }
 void CMeshParticleDef::SetStartDir(float x, float y, float z, float spread) {
-    contents->entries[16]->value.scalar = x;
-    contents->entries[17]->value.scalar = y;
-    contents->entries[18]->value.scalar = z;
-    contents->entries[19]->value.scalar = spread;
+    contents->data[16]->scalar = x;
+    contents->data[17]->scalar = y;
+    contents->data[18]->scalar = z;
+    contents->data[19]->scalar = spread;
 }
 void CMeshParticleDef::SetStartSpeed(float speed, float variance) {
-    contents->entries[20]->value.scalar = speed;
-    contents->entries[21]->value.scalar = variance;
+    contents->data[20]->scalar = speed;
+    contents->data[21]->scalar = variance;
 }
 void CMeshParticleDef::SetAccel(float x, float y, float z, float scale) {
     if (!(scale >= 0.0f))
         scale = 0.0f;
     if (!(scale <= 1.0f))
         scale = 1.0f;
-    contents->entries[22]->value.scalar = x;
-    contents->entries[23]->value.scalar = y;
-    contents->entries[24]->value.scalar = z;
-    contents->entries[25]->value.scalar = scale;
+    contents->data[22]->scalar = x;
+    contents->data[23]->scalar = y;
+    contents->data[24]->scalar = z;
+    contents->data[25]->scalar = scale;
 }
 void CMeshParticleDef::SetYaw(float a, float b, float c, float d) {
-    contents->entries[26]->value.scalar = a;
-    contents->entries[27]->value.scalar = b;
-    contents->entries[32]->value.scalar = c;
-    contents->entries[33]->value.scalar = d;
+    contents->data[26]->scalar = a;
+    contents->data[27]->scalar = b;
+    contents->data[32]->scalar = c;
+    contents->data[33]->scalar = d;
 }
 void CMeshParticleDef::SetPitch(float a, float b, float c, float d) {
-    contents->entries[28]->value.scalar = a;
-    contents->entries[29]->value.scalar = b;
-    contents->entries[34]->value.scalar = c;
-    contents->entries[35]->value.scalar = d;
+    contents->data[28]->scalar = a;
+    contents->data[29]->scalar = b;
+    contents->data[34]->scalar = c;
+    contents->data[35]->scalar = d;
 }
 void CMeshParticleDef::SetRoll(float a, float b, float c, float d) {
-    contents->entries[30]->value.scalar = a;
-    contents->entries[31]->value.scalar = b;
-    contents->entries[36]->value.scalar = c;
-    contents->entries[37]->value.scalar = d;
+    contents->data[30]->scalar = a;
+    contents->data[31]->scalar = b;
+    contents->data[36]->scalar = c;
+    contents->data[37]->scalar = d;
 }
 void CMeshParticleDef::SetScale(float start, float startVariance, float end, float endVariance) {
     if (!(start >= 0.0f))
@@ -130,10 +130,10 @@ void CMeshParticleDef::SetScale(float start, float startVariance, float end, flo
         endVariance = 0.0f;
     if (!(end - endVariance >= 0.0f))
         endVariance = end;
-    contents->entries[38]->value.scalar = start;
-    contents->entries[39]->value.scalar = startVariance;
-    contents->entries[40]->value.scalar = end;
-    contents->entries[41]->value.scalar = endVariance;
+    contents->data[38]->scalar = start;
+    contents->data[39]->scalar = startVariance;
+    contents->data[40]->scalar = end;
+    contents->data[41]->scalar = endVariance;
 }
 void CMeshParticleDef::SetStartColor(float r, float g, float b, float a) {
     if (!(r >= 0.0f))
@@ -152,10 +152,10 @@ void CMeshParticleDef::SetStartColor(float r, float g, float b, float a) {
         b = 255.0f;
     if (!(a <= 255.0f))
         a = 255.0f;
-    contents->entries[42]->value.scalar = r;
-    contents->entries[43]->value.scalar = g;
-    contents->entries[44]->value.scalar = b;
-    contents->entries[45]->value.scalar = a;
+    contents->data[42]->scalar = r;
+    contents->data[43]->scalar = g;
+    contents->data[44]->scalar = b;
+    contents->data[45]->scalar = a;
 }
 void CMeshParticleDef::SetEndColor(float r, float g, float b, float a) {
     if (!(r >= 0.0f))
@@ -174,8 +174,8 @@ void CMeshParticleDef::SetEndColor(float r, float g, float b, float a) {
         b = 255.0f;
     if (!(a <= 255.0f))
         a = 255.0f;
-    contents->entries[46]->value.scalar = r;
-    contents->entries[47]->value.scalar = g;
-    contents->entries[48]->value.scalar = b;
-    contents->entries[49]->value.scalar = a;
+    contents->data[46]->scalar = r;
+    contents->data[47]->scalar = g;
+    contents->data[48]->scalar = b;
+    contents->data[49]->scalar = a;
 }

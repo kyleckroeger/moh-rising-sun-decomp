@@ -6,8 +6,6 @@
 
 extern _STL::map<unsigned int, CParticleDef *> g_particleDefs;
 
-enum TLTResourceID { ProceduralRecipe = 18, MeshRecipe = 19 };
-LevelFileContentsStruct_ *TLT_FindNextResourceByType(TLTResourceID, LevelFileContentsStruct_ *);
 extern "C" void *DWI_alloc(const char *, unsigned int, int);
 
 inline void *operator new(unsigned int size, const char *label) {

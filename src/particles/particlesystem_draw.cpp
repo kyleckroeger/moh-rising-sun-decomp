@@ -72,7 +72,7 @@ void CParticleSystem::Draw(CDrawContext &context) {
     if (flags.unknown_31) {
         DrawCommand command;
         SetDiff(command.offset, localToWorld.GetPos(), ((DrawView *)context.sceneCamera)->matrix.GetPos());
-        command.sortKey = (int)(command.offset.LengthSquared() + definition->contents->entries[49]->value.scalar);
+        command.sortKey = (int)(command.offset.LengthSquared() + definition->contents->data[49]->scalar);
         command.mesh = 0;
         command.execute = ExecuteDraw;
         command.owner = this;

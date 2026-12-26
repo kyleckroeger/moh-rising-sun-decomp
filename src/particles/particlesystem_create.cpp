@@ -2,7 +2,7 @@
 #include "ParticleRecipe.h"
 
 CParticleSystem *CParticleSystem::Create(CParticleDef *def) {
-    int priority = def->AsProcDef()->contents->entries[1]->value.integer;
+    int priority = def->AsProcDef()->contents->data[1]->value;
     CParticleSystem *system = AllocSystem(priority);
     if (system) {
         system = new (system) CParticleSystem;

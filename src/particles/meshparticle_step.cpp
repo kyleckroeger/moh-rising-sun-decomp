@@ -40,11 +40,11 @@ void MeshParticleSystem::UpdateParticles(float dt) {
     CVector3 acceleration, previous;
     MeshParticleColor oldColor;
     CVector3 low, high;
-    acceleration.Set(definition->contents->entries[22]->value.scalar,
-                     definition->contents->entries[23]->value.scalar,
-                     definition->contents->entries[24]->value.scalar);
+    acceleration.Set(definition->contents->data[22]->scalar,
+                     definition->contents->data[23]->scalar,
+                     definition->contents->data[24]->scalar);
     acceleration *= dt;
-    float drag = 1.0f - definition->contents->entries[25]->value.scalar;
+    float drag = 1.0f - definition->contents->data[25]->scalar;
     low = localToWorld.GetPos();
     high = localToWorld.GetPos();
     MeshParticleIterator it;
@@ -84,7 +84,7 @@ void MeshParticleSystem::UpdateParticles(float dt) {
     half.z = (high.z - low.z) * 0.5f;
     CVector3 midpoint(low.x + half.x, low.y + half.y, low.z + half.z);
     float size = sqrtf(half.LengthSquared());
-    float scale = definition->contents->entries[38]->value.scalar + definition->contents->entries[39]->value.scalar;
+    float scale = definition->contents->data[38]->scalar + definition->contents->data[39]->scalar;
     float meshCenter[3], meshRadius = 0.0f;
     MeshBounds(definition->mesh->mesh, meshCenter, meshRadius);
     size += meshRadius * scale * 1.2f;

@@ -5,8 +5,6 @@
 #include "BoxSetters.h"
 #include "HearingVolume.h"
 #include "ParticleDef.h"
-enum TLTResourceID { TLTResourceUnknown = 0 };
-LevelFileContentsStruct_ *TLT_FindNextResourceByType(TLTResourceID, LevelFileContentsStruct_ *);
 extern int g_bInMultiplayerMode;
 void DebugMsg(const char *, ...);
 #include "Screen.h"
@@ -70,7 +68,7 @@ void CPlayerObject::Init() {
     if (!g_bInMultiplayerMode) {
         LevelFileContentsStruct_ *resource = TLT_FindNextResourceByType((TLTResourceID)33, 0);
         while (resource) {
-            AddPlayerWeapon(resource->entries[9]->value.integer);
+            AddPlayerWeapon(resource->data[9]->value);
             resource = TLT_FindNextResourceByType((TLTResourceID)33, resource);
         }
     }
@@ -79,10 +77,10 @@ void CPlayerObject::Init() {
     CreateMountedWeapon((CWeapon *&)field_e90, 0x92062bd1, this);
     CreateMountedWeapon(turretWeapon, 0xa556e521, this);
     LevelFileContentsStruct_ *settings = TLT_FindNextResourceByType((TLTResourceID)25, 0);
-    mmgMuzzleScale.Set(settings->entries[33]->value.scalar, settings->entries[34]->value.scalar,
-                       settings->entries[35]->value.scalar);
-    g_fScriptExplosionVelocityScaleOnPlayer = settings->entries[37]->value.scalar;
-    g_fScriptExplosionHeightScaleOnPlayer = settings->entries[38]->value.scalar;
+    mmgMuzzleScale.Set(settings->data[33]->scalar, settings->data[34]->scalar,
+                       settings->data[35]->scalar);
+    g_fScriptExplosionVelocityScaleOnPlayer = settings->data[37]->scalar;
+    g_fScriptExplosionHeightScaleOnPlayer = settings->data[38]->scalar;
     field_fc4 = 1;
     mmgMuzzleParticle = GetStringCRC(muzzleName);
     field_e88 = 0;
@@ -142,9 +140,9 @@ void CPlayerObject::Init() {
     pathBits.peeking = 0;
 
     LevelFileContentsStruct_ *level = TLT_FindNextResourceByType((TLTResourceID)27, 0);
-    if (level->entries[47]->value.integer)
+    if (level->data[47]->value)
         StartPlayerCrouched();
-    float detonation = level->entries[50]->value.scalar;
+    float detonation = level->data[50]->scalar;
     if (!(detonation <= 0.0f) && turretWeapon)
         turretWeapon->field_36c = detonation;
     pathBits.bit18 = 0;
@@ -154,9 +152,9 @@ void CPlayerObject::Init() {
     flags.headingOverride = 0;
     thrownWeapon = 0;
     if (!g_bInMultiplayerMode) {
-        int crc = level->entries[80]->value.integer;
+        int crc = level->data[80]->value;
         if (crc) {
-            int count = level->entries[81]->value.integer;
+            int count = level->data[81]->value;
             DebugMsg("Initializing player grenade CRC 0x%08x, start ammo %d\n", crc, count);
             thrownWeapon = g_WeaponFactory.CreateWeapon(crc, (ISceneNode *)this, count);
         } else {
@@ -166,7 +164,7 @@ void CPlayerObject::Init() {
     if (!g_pMGCrossHair) {
         LevelFileContentsStruct_ *display = TLT_FindNextResourceByType((TLTResourceID)25, 0);
         void *memory = g_pMGCrossHairMem;
-        g_pMGCrossHair = memory ? ConstructSprite(memory, display->entries[12]->value.text, CSprite::SpriteLoadUnknown1) : 0;
+        g_pMGCrossHair = memory ? ConstructSprite(memory, display->data[12]->text, CSprite::SpriteLoadUnknown1) : 0;
     }
     mountedCrosshair = g_pMGCrossHair;
     if (!flashSprite)

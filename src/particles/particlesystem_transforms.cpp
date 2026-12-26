@@ -16,7 +16,7 @@ static inline void UpdateLocalVectors(CParticleSystem *system) {
         CMatrix::InitClass();
     CVector3 gravity;
     LevelFileContentsStruct_ *contents = system->definition->contents;
-    gravity.Set(contents->entries[19]->value.scalar, contents->entries[20]->value.scalar, contents->entries[21]->value.scalar);
+    gravity.Set(contents->data[19]->scalar, contents->data[20]->scalar, contents->data[21]->scalar);
     p->FastInverse(system->localToWorld);
     RotateVector(system->particleAcceleration, *p, gravity);
     RotateVector(system->acceleration, *p, system->acceleration);

@@ -5,7 +5,7 @@ void MeshParticleSystem::DeActivate() {
     flags.dying = 1;
     flags.eternal = 0;
     flags.active = 0;
-    deactivationTicks = definition->contents->entries[6]->value.scalar + definition->contents->entries[7]->value.scalar;
+    deactivationTicks = definition->contents->data[6]->scalar + definition->contents->data[7]->scalar;
 }
 void MeshParticleSystem::Terminate() {
     flags.running = 0;

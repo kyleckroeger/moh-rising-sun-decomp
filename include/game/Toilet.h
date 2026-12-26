@@ -4,13 +4,13 @@
 // Toilet is the game's file loader. The class, function and global names come from the symbol
 // table. Members are inferred from how the reconstructed loader functions use them, and only the
 // members those functions reach are named.
-enum TLTResourceID { TLTResourceUnknown = 0 };
+enum TLTResourceID { TLTResourceUnknown = 0, ProceduralRecipe = 18, MeshRecipe = 19 };
 
 struct TLTResourceEntry {
     int unknown00;
     int count;  // +0x04: value records, for a table of names.
     int values[0]; // +0x08: `count` records; extent is not established here.
-    union { int value; float scalar; };
+    union { int value; float scalar; const char *text; };
 };
 
 // A level-contents entry: 12 bytes, a type and a table of value records.

@@ -2,7 +2,7 @@
 #include "ParticleRecipe.h"
 
 MeshParticleSystem *MeshParticleSystem::Create(CParticleDef *def) {
-    int priority = def->AsMeshDef()->contents->entries[1]->value.integer;
+    int priority = def->AsMeshDef()->contents->data[1]->value;
     MeshParticleSystem *system = AllocSystem(priority);
     if (system) {
         system = new (system) MeshParticleSystem;

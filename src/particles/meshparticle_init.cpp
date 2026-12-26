@@ -1,8 +1,6 @@
 // AI-assisted reconstruction of the mesh particle pool's setup; see docs/ParticleRecipes.md.
 #include "ParticleRecipe.h"
 extern "C" void *DWI_alloc(const char *, int, int);
-enum TLTResourceID {};
-LevelFileContentsStruct_ *TLT_FindNextResourceByType(TLTResourceID, LevelFileContentsStruct_ *);
 extern int g_numActiveMeshParticles;
 // The original pool's allocation is tagged with this line of its header.
 static inline void InitPool(MeshParticleSystemList &list, int capacity) {
@@ -20,9 +18,9 @@ static inline void InitPool(MeshParticleSystemList &list, int capacity) {
 void MeshParticleSystem::Init() {
     int capacity = 0;
     LevelFileContentsStruct_ *resource = TLT_FindNextResourceByType((TLTResourceID)27, 0);
-    ParticleRecipeValue *setting = resource->entries[110];
-    if ((int)setting->unknown_4 > 0)
-        capacity = setting->value.integer;
+    TLTResourceEntry *setting = resource->data[110];
+    if ((int)setting->count > 0)
+        capacity = setting->value;
     if (capacity < 10)
         capacity = 10;
     InitPool(g_meshParticleSystemList, capacity);

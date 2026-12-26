@@ -15,20 +15,20 @@ union ColorPrefix {
     }
 };
 void CParticleSystem::GetParticleColor(CColor &a, CColor &b, CColor &c, CColor &d) const {
-    *reinterpret_cast<unsigned int *>(&a) = ColorPrefix(definition->contents->entries[22]->value.integer,
-                                                        definition->contents->entries[23]->value.integer,
-                                                        definition->contents->entries[24]->value.integer)
+    *reinterpret_cast<unsigned int *>(&a) = ColorPrefix(definition->contents->data[22]->value,
+                                                        definition->contents->data[23]->value,
+                                                        definition->contents->data[24]->value)
                                                 .word;
-    *reinterpret_cast<unsigned int *>(&b) = ColorPrefix(definition->contents->entries[39]->value.integer,
-                                                        definition->contents->entries[40]->value.integer,
-                                                        definition->contents->entries[41]->value.integer)
+    *reinterpret_cast<unsigned int *>(&b) = ColorPrefix(definition->contents->data[39]->value,
+                                                        definition->contents->data[40]->value,
+                                                        definition->contents->data[41]->value)
                                                 .word;
-    *reinterpret_cast<unsigned int *>(&c) = ColorPrefix(definition->contents->entries[26]->value.integer,
-                                                        definition->contents->entries[27]->value.integer,
-                                                        definition->contents->entries[28]->value.integer)
+    *reinterpret_cast<unsigned int *>(&c) = ColorPrefix(definition->contents->data[26]->value,
+                                                        definition->contents->data[27]->value,
+                                                        definition->contents->data[28]->value)
                                                 .word;
-    *reinterpret_cast<unsigned int *>(&d) = ColorPrefix(definition->contents->entries[42]->value.integer,
-                                                        definition->contents->entries[43]->value.integer,
-                                                        definition->contents->entries[44]->value.integer)
+    *reinterpret_cast<unsigned int *>(&d) = ColorPrefix(definition->contents->data[42]->value,
+                                                        definition->contents->data[43]->value,
+                                                        definition->contents->data[44]->value)
                                                 .word;
 }
