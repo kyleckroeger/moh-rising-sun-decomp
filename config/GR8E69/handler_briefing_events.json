@@ -1,18 +1,25 @@
 {
   "id": "handler_briefing_events",
-  "source": "src/frontend/handler_briefing_events.cpp",
+  "source": "src/frontend/handlerPauseBriefingOverlay.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
@@ -23,8 +30,8 @@
     },
     {
       "name": ".rodata",
-      "address": "0x802b4fb8",
-      "size": 128
+      "address": "0x802b4f44",
+      "size": 244
     }
   ],
   "functions": [
@@ -45,8 +52,8 @@
     "sprintf": "0x80263a3c",
     "GetString__C11FELocalizerPCcUl": "0x8004afd0",
     "FindObjectByName__9FEPackagePCc": "0x80051238",
-    "__as__12FEWideStringPCc": "0x80056ab8",
-    "__as__12FEWideStringPCs": "0x80056a60"
+    "__as__12FEWideStringPCs": "0x80056a60",
+    "__as__12FEWideStringPCc": "0x80056ab8"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

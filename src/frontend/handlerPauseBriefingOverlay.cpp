@@ -1,7 +1,12 @@
 // AI-assisted GR8E69 reconstruction; see docs/research/frontend-screens.md.
+#include "FEString.h"
+#include "profile.h"
+#include <map>
+#include "FESimpleImage.h"
 #include "PackageHandlers.h"
 #include "GameSettings.h"
 #include <stdio.h>
+
 extern int g_bCoopMultiplayer;
 extern "C" int strcasecmp(const char *, const char *);
 // Inferred inline helpers.
