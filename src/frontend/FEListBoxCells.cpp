@@ -1,4 +1,5 @@
-// AI-assisted reconstruction from GR8E69; see docs/research/feng-animation-lists.md.
+// FEListBox.cpp's sizes and cell contents: its second part. Strings and constants of code the original linker dropped
+// lie between the parts' own, so the file stays in three; see FEListBox.cpp and FEListBoxScroll.cpp.
 #include "FEListBox.h"
 #include "FEngMemory.h"
 
@@ -54,4 +55,34 @@ void FEListBox::SetNumRows(unsigned long count) {
     numRows = count;
     rows = entries;
     cells = replacement;
+}
+
+void FEListBox::SetCellType(unsigned long type) {
+    FEListBoxCell *cell = &cells[currentRow * numColumns + currentColumn];
+    if (cell->type != type) {
+        if (cell->type == 2 && cell->text) {
+            delete[] cell->text;
+            cell->text = 0;
+        }
+        cell->type = type;
+    }
+}
+void FEListBox::SetCellString(const short *text) {
+    FEListBoxCell *cell = &cells[currentRow * numColumns + currentColumn];
+    if (cell->text) {
+        delete[] cell->text;
+        cell->text = 0;
+    }
+    if (text) {
+        long size = (GetStringLength(text) + 1) * 2;
+        void *copy = DWI_alloc("source/FEngine/FEListBox.cpp:528", size, 256);
+        cell->text = (short *)copy;
+        memcpy(copy, (const void *)text, size);
+    }
+}
+void FEListBox::IncrementCellByColumn() {
+    if (++currentColumn >= numColumns) {
+        currentColumn = 0;
+        if (++currentRow >= numRows) currentRow = 0;
+    }
 }

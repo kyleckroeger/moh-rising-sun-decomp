@@ -528,7 +528,7 @@ class FEngAnimationLists(unittest.TestCase):
         self.cases("felistbox_initialize_cells", [0, 1, 4], initialize_cells)
 
     def test_resize(self):
-        self.cases("felistbox_resize", itertools.product(["Columns", "Rows"], [0, 1, 3, 5], [False, True]), resize)
+        self.cases("frontend_FEListBoxCells", itertools.product(["Columns", "Rows"], [0, 1, 3, 5], [False, True]), resize)
 
     def test_code_initialize(self):
         self.cases("fecode_initialize", itertools.product([1, 3, 4], [1, 2, 3], [False, True], [False, True]), code_initialize)
