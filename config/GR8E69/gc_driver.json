@@ -1,0 +1,385 @@
+{
+  "id": "gc_driver",
+  "source": "src/memorycard/gc_driver.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G8",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80214818",
+      "size": 7556
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bf61c",
+      "size": 68
+    },
+    {
+      "name": ".sdata",
+      "address": "0x80451290",
+      "size": 12
+    },
+    {
+      "name": ".bss",
+      "address": "0x8040a32c",
+      "size": 108,
+      "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q26Realmc8GCDriver",
+      "address": "0x802ed9c8",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q26Realmc12DeviceDriver",
+      "address": "0x802eda20",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q26Realmc16GcFileDescriptor",
+      "address": "0x802ed9e0",
+      "size": 32,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q26Realmc17CmnFileDescriptor",
+      "address": "0x802eda00",
+      "size": 32,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t.Clear__Q26Realmc17CmnFileDescriptor",
+      "address": "0x80295760",
+      "size": 72,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Init__Q26Realmc17CmnFileDescriptorRCQ26Realmc6CardIDRCQ26Realmc8FileInfoQ26Realmc12FileOpenMode",
+      "address": "0x802957a8",
+      "size": 92,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Clear__Q26Realmc16GcFileDescriptor",
+      "address": "0x80295804",
+      "size": 120,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Init__Q26Realmc16GcFileDescriptorRCQ26Realmc6CardIDRCQ26Realmc8FileInfoQ26Realmc12FileOpenMode",
+      "address": "0x8029587c",
+      "size": 164,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._Q26Realmc12DeviceDriver",
+      "address": "0x80295728",
+      "size": 56,
+      "target_name": ".text"
+    }
+  ],
+  "functions": [
+    {
+      "name": "__Q26Realmc8GCDriverPCQ26Realmc14ConfigSettings",
+      "address": "0x80214818",
+      "size": 332,
+      "binding": 1
+    },
+    {
+      "name": "_._Q26Realmc8GCDriver",
+      "address": "0x80214964",
+      "size": 128,
+      "binding": 1
+    },
+    {
+      "name": "ConvertCardResult__Q26Realmc8GCDriveri",
+      "address": "0x802149e4",
+      "size": 256,
+      "binding": 1
+    },
+    {
+      "name": "FindFreeFileDescriptor__Q26Realmc8GCDriver",
+      "address": "0x80214ae4",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "ConvertFileHandleToDescriptor__Q26Realmc8GCDriverPQ26Realmc18OpenFileDescriptor",
+      "address": "0x80214b10",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "CardExists__Q26Realmc8GCDriverRCQ26Realmc6CardID",
+      "address": "0x80214b18",
+      "size": 140,
+      "binding": 1
+    },
+    {
+      "name": "GetFileBlocks__Q26Realmc8GCDriverRCQ26Realmc6CardIDPCQ26Realmc8FileInfoPUi",
+      "address": "0x80214ba4",
+      "size": 128,
+      "binding": 1
+    },
+    {
+      "name": "GetSectorSize__Q26Realmc8GCDriverRCQ26Realmc6CardID",
+      "address": "0x80214c24",
+      "size": 288,
+      "binding": 1
+    },
+    {
+      "name": "CardRemovalCallback__Q26Realmc8GCDriverll",
+      "address": "0x80214d44",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "Mount__Q26Realmc8GCDriverRCQ26Realmc6CardID",
+      "address": "0x80214d50",
+      "size": 316,
+      "binding": 1
+    },
+    {
+      "name": "Unmount__Q26Realmc8GCDriverRCQ26Realmc6CardID",
+      "address": "0x80214e8c",
+      "size": 116,
+      "binding": 1
+    },
+    {
+      "name": "OpenFile__Q26Realmc8GCDriverRCQ26Realmc6CardIDPCQ26Realmc8FileInfoQ26Realmc12FileOpenModePPQ26Realmc18OpenFileDescriptor",
+      "address": "0x80214f00",
+      "size": 588,
+      "binding": 1
+    },
+    {
+      "name": "WriteHeaderData__Q26Realmc8GCDriverPQ26Realmc16GcFileDescriptor",
+      "address": "0x8021514c",
+      "size": 700,
+      "binding": 1
+    },
+    {
+      "name": "GetBannerSize__Q26Realmc8GCDriverPCQ26Realmc8FileInfo",
+      "address": "0x80215408",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "GetIconSize__Q26Realmc8GCDriverPCQ26Realmc8FileInfo",
+      "address": "0x80215424",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "WriteFile__Q26Realmc8GCDriverPQ26Realmc18OpenFileDescriptorPviPi",
+      "address": "0x80215454",
+      "size": 468,
+      "binding": 1
+    },
+    {
+      "name": "FlushWriteBuffer__Q26Realmc8GCDriverPQ26Realmc18OpenFileDescriptor",
+      "address": "0x80215628",
+      "size": 240,
+      "binding": 1
+    },
+    {
+      "name": "SetHeaderInfo__Q26Realmc8GCDriverPQ26Realmc16GcFileDescriptor",
+      "address": "0x80215718",
+      "size": 548,
+      "binding": 1
+    },
+    {
+      "name": "ReadFile__Q26Realmc8GCDriverPQ26Realmc18OpenFileDescriptorPviPi",
+      "address": "0x8021593c",
+      "size": 440,
+      "binding": 1
+    },
+    {
+      "name": "CloseFile__Q26Realmc8GCDriverPQ26Realmc18OpenFileDescriptor",
+      "address": "0x80215af4",
+      "size": 244,
+      "binding": 1
+    },
+    {
+      "name": "GetOpenFileSize__Q26Realmc8GCDriverPQ26Realmc18OpenFileDescriptor",
+      "address": "0x80215be8",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "GetFreeCardSpace__Q26Realmc8GCDriverRCQ26Realmc6CardIDPiT2",
+      "address": "0x80215c0c",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "DeleteFile__Q26Realmc8GCDriverRCQ26Realmc6CardIDPCQ26Realmc8FileInfo",
+      "address": "0x80215c84",
+      "size": 156,
+      "binding": 1
+    },
+    {
+      "name": "RenameFile__Q26Realmc8GCDriverRCQ26Realmc6CardIDPCQ26Realmc8FileInfoPCc",
+      "address": "0x80215d20",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "FormatCard__Q26Realmc8GCDriverRCQ26Realmc6CardID",
+      "address": "0x80215d84",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "IsCardPresent__Q26Realmc8GCDriver",
+      "address": "0x80215dd8",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "FindFirst__Q26Realmc8GCDriverRCQ26Realmc6CardIDPQ26Realmc14FindInfoStruct",
+      "address": "0x80215de0",
+      "size": 124,
+      "binding": 1
+    },
+    {
+      "name": "FindNext__Q26Realmc8GCDriver",
+      "address": "0x80215e5c",
+      "size": 224,
+      "binding": 1
+    },
+    {
+      "name": "Seek__Q26Realmc8GCDriverPQ26Realmc18OpenFileDescriptoriQ26Realmc8SeekFrom",
+      "address": "0x80215f3c",
+      "size": 288,
+      "binding": 1
+    },
+    {
+      "name": "SetAttributes__Q26Realmc8GCDriverGQ26Realmc6CardIDPcQ26Realmc13FileAttribute",
+      "address": "0x8021605c",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "FindFileNumber__Q26Realmc8GCDriverPcPi",
+      "address": "0x802160cc",
+      "size": 192,
+      "binding": 1
+    },
+    {
+      "name": "NGCSportsBioSeek__Q26Realmc8GCDriverPQ26Realmc16GcFileDescriptoriQ26Realmc8SeekFrom",
+      "address": "0x8021618c",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "NGCSportsBioRead__Q26Realmc8GCDriverPQ26Realmc16GcFileDescriptorPviPi",
+      "address": "0x802161dc",
+      "size": 176,
+      "binding": 1
+    },
+    {
+      "name": "NGCSportsBioWrite__Q26Realmc8GCDriverPQ26Realmc16GcFileDescriptorPviPi",
+      "address": "0x8021628c",
+      "size": 196,
+      "binding": 1
+    },
+    {
+      "name": "NGCSportsBioClose__Q26Realmc8GCDriverPQ26Realmc16GcFileDescriptor",
+      "address": "0x80216350",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "NGCSportsBioCreate__Q26Realmc8GCDriverPQ26Realmc16GcFileDescriptor",
+      "address": "0x802163b0",
+      "size": 260,
+      "binding": 1
+    },
+    {
+      "name": "VerifyHeaderChecksum__Q26Realmc8GCDriverPQ26Realmc16GcFileDescriptor",
+      "address": "0x802164b4",
+      "size": 232,
+      "binding": 1
+    },
+    {
+      "name": "_._Q26Realmc12DeviceDriver",
+      "address": "0x80295728",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "Clear__Q26Realmc17CmnFileDescriptor",
+      "address": "0x80295760",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "Init__Q26Realmc17CmnFileDescriptorRCQ26Realmc6CardIDRCQ26Realmc8FileInfoQ26Realmc12FileOpenMode",
+      "address": "0x802957a8",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "Clear__Q26Realmc16GcFileDescriptor",
+      "address": "0x80295804",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "Init__Q26Realmc16GcFileDescriptorRCQ26Realmc6CardIDRCQ26Realmc8FileInfoQ26Realmc12FileOpenMode",
+      "address": "0x8029587c",
+      "size": 164,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "CARDInit": "0x802325ac",
+    "FreeMemSize__6RealmcPvi": "0x802167b4",
+    "CARDProbeEx": "0x8023410c",
+    "THREAD_yield": "0x80217ce8",
+    "CARDGetSectorSize": "0x80232904",
+    "CARDMount": "0x80234970",
+    "CARDCheck": "0x80233fec",
+    "CARDUnmount": "0x80234a54",
+    "CARDCreate": "0x80235d30",
+    "CARDFastOpen": "0x80235764",
+    "CARDOpen": "0x80235868",
+    "CARDGetStatus": "0x80236ad0",
+    "CARDClose": "0x80235984",
+    "memset": "0x80266778",
+    "memcpy": "0x802665e8",
+    "CARDWrite": "0x80236520",
+    "CARDRead": "0x802361a4",
+    "MEM_clear": "0x802184a4",
+    "CARDSetStatus": "0x80236d58",
+    "CARDFreeBlocks": "0x802327b4",
+    "CARDFastDelete": "0x80236738",
+    "CARDDelete": "0x80236890",
+    "CARDRename": "0x80236f9c",
+    "CARDFormat": "0x8023529c",
+    "CARDSetAttributes": "0x802370c8",
+    "strcmp": "0x802669b4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "gc_driver.cpp",
+  "original_file_index": 2935,
+  "sda_externals": []
+}

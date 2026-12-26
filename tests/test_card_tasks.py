@@ -289,12 +289,12 @@ class CardTaskTests(unittest.TestCase):
     def test_block_result(self):self.cases('blockcalculator',[('GetResult',n,0) for n in [0,3,-1]],block)
     def test_task_end(self):self.cases('mc_task_end',itertools.product([-1,0,1,3,16],[0,1]),task_end)
     def test_singleton(self):self.cases('mc_task_singleton',[0,FILE],singleton)
-    def test_create(self):self.cases('gc_driver_create_verify',itertools.product([0,-2,-3,-4,-5,-6,-7,-8,-9,-10,-11,-12,-13,-14,-128],[0,2]),create)
-    def test_checksum(self):self.cases('gc_driver_create_verify',itertools.product([0,1,7,8,9,24],[0,1,2,4],[0,1]),checksum)
+    def test_create(self):self.cases('gc_driver',itertools.product([0,-2,-3,-4,-5,-6,-7,-8,-9,-10,-11,-12,-13,-14,-128],[0,2]),create)
+    def test_checksum(self):self.cases('gc_driver',itertools.product([0,1,7,8,9,24],[0,1,2,4],[0,1]),checksum)
     def test_buffered_write(self):
         cases=[(n,p,o,cap,0,0,0,0,out) for n,p,o,cap,out in itertools.product([0,1,8,13,24],[0,3,8],[-1,0,8],[0,8],[0,1])]
         cases += [(16,0,0,cap,we,re,busy,bio,out) for cap,we,re,busy,bio,out in itertools.product([0,8],[0,-5],[0,-5],[0,2],[0,1],[0,1])]
-        self.cases('gc_driver_write',cases,write_file)
+        self.cases('gc_driver',cases,write_file)
 
 
 for name,unit in [('CardExists','exists'),('GetCardInfo','info'),('Mount','mount'),('Unmount','unmount'),('Open','open'),('Close','close'),('Read','read'),('Write','write'),('Seek','seek'),('Flush','flush'),('Delete','delete'),('SetAttribute','attribute')]:

@@ -1465,13 +1465,3 @@ begin_table _vt.Q26Realmc11TaskManager
     method UpdateCurrentTask__Q26Realmc11TaskManager
 end_table _vt.Q26Realmc11TaskManager
 
-begin_table _vt.Q26Realmc16GcFileDescriptor
-    method Clear__Q26Realmc16GcFileDescriptor
-    method Init__Q26Realmc16GcFileDescriptorRCQ26Realmc6CardIDRCQ26Realmc8FileInfoQ26Realmc12FileOpenMode
-end_table _vt.Q26Realmc16GcFileDescriptor
-
-begin_table _vt.Q26Realmc17CmnFileDescriptor
-    method Clear__Q26Realmc17CmnFileDescriptor
-    method Init__Q26Realmc17CmnFileDescriptorRCQ26Realmc6CardIDRCQ26Realmc8FileInfoQ26Realmc12FileOpenMode
-end_table _vt.Q26Realmc17CmnFileDescriptor
-
