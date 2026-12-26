@@ -1981,7 +1981,7 @@
     "frontend_handlerOnlineOptions.json",
     "frontend_handlerOnlineFavorites.json",
     "handler_netconfwarning.json",
-    "handler_onlinekeyboard.json",
+    "frontend_handlerOnlineKeyboard.json",
     "camera_global_color_modifier.json",
     "camera_global_color_scale.json",
     "camera_global_color_defaults.json",

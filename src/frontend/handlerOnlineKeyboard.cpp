@@ -1,22 +1,11 @@
-// The online skin search, the online keyboard and HandlerOnlineFavorites' constructor and destructor; see docs/Frontend.md.
+// HandlerOnlineKeyboard, the online name keyboard; see docs/Frontend.md.
+#include "FEString.h"
+#include "profile.h"
+#include <map>
+#include "FESimpleImage.h"
 #include "PackageHandlers.h"
-#include "Shell.h"
 #include <string.h>
-char HandlerOnlineOptions::FindNextUnlockedSkin(char skin, char step, char first, char end) {
-    int unlocked = 0;
-    do {
-        skin += step;
-        if (skin >= end) {
-            skin = first;
-        } else if (skin < first) {
-            skin = end - 1;
-        }
-        if (IsSkinUnlocked(skin)) {
-            unlocked = 1;
-        }
-    } while (!unlocked);
-    return skin;
-}
+
 int HandlerOnlineKeyboard::HandleEvent(unsigned int event, FEObject *object, unsigned long param) {
     if (event == FEHashUpper("Text Entry Done")) {
         ShellManager *shellManager = &g_Shell;
@@ -44,18 +33,3 @@ int HandlerOnlineKeyboard::HandleEvent(unsigned int event, FEObject *object, uns
 }
 char *HandlerOnlineKeyboard::GetMyString() { return text; }
 int HandlerOnlineKeyboard::GetStringLength() { return 17; }
-HandlerOnlineFavorites::HandlerOnlineFavorites() {
-    listBox = 0;
-    unknown_54 = 0;
-}
-class ListBox {
-  public:
-    ~ListBox();
-    void Update();
-};
-HandlerOnlineFavorites::~HandlerOnlineFavorites() {
-    if (listBox) {
-        delete listBox;
-        listBox = 0;
-    }
-}
