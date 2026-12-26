@@ -9,6 +9,14 @@
 </p>
 
 **A matching decompilation of the US GameCube release of Medal of Honor: Rising Sun.**
+> **About this copy.** This is an independent continuation of
+> [lifewillbeokay/moh-rising-sun](https://github.com/lifewillbeokay/moh-rising-sun),
+> where the decompilation was completed. All credit for that belongs to its
+> maintainer and contributors. Here the finished source is being reorganized for
+> a native port: split files are merged back into whole ones and each type gets one
+> shared definition. Every change must still rebuild the identical executable. The copy starts at
+> the tag `fork-point-2026-12-26`. Progress badges and reports below are the original project's.
+
 Both discs share [the same executable](docs/initial-audit.md#disc-comparison),
 `MOH3RDVD.ELF`. We’ve reconstructed its code in C, C++ and PowerPC assembly.
 
@@ -23,8 +31,8 @@ You’ll need **Python 3.9+** on macOS (Apple silicon with Rosetta) or Linux
 Clone the repository and replace the example path with your Disc 1 image.
 
 ```sh
-git clone https://github.com/lifewillbeokay/moh-rising-sun.git
-cd moh-rising-sun
+git clone https://github.com/kyleckroeger/moh-rising-sun-decomp.git
+cd moh-rising-sun-decomp
 python3 tools/import_disc.py "/path/to/Medal of Honor - Rising Sun (USA) (Disc 1).nkit.iso"
 python3 tools/baseline.py
 python3 tools/reconstruct.py
