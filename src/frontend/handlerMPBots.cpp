@@ -78,38 +78,15 @@ static int MoveMe(int player, int x, int y, int dir) {
     return result;
 }
 
-// Counts and the first player share the +0x3201c base. Each player and slot has a 20-byte stride.
-struct BotPlayer {
-    unsigned char unknown00[8];
-    signed char team;
-    signed char skin;
-    unsigned char unknown0a[10];
-};
-struct BotEntry {
-    signed char skin;
-    int human;
-    unsigned char unknown08[12];
-};
-struct BotOptions {
-    unsigned char players;
-    unsigned char unknown01[5];
-    unsigned char bots;
-    unsigned char unknown07;
-};
-static inline BotOptions *Options() { return (BotOptions *)g_GameSettings.profile->unknown_3201c; }
-static inline BotPlayer *Players() { return (BotPlayer *)Options(); }
-static inline BotEntry *Slots() { return (BotEntry *)g_GameSettings.profile->table_32140; }
-
-// One player of the block; name inferred.
-static inline BotPlayer &Player(int i) { return Players()[i]; }
+static inline SMPBotSlot *Slots() { return g_GameSettings.profile->botSlots; }
 
 int HandlerMPBots::Init(const char *) {
     int i;
-    savedBots = Options()->bots;
-    savedPlayers = Options()->players;
+    savedBots = MPSetup()->bots;
+    savedPlayers = MPSetup()->playerCount;
     for (i = 0; i < 4; ++i) {
-        savedSkins[i].team = Players()[i].team;
-        savedSkins[i].skin = Players()[i].skin;
+        savedSkins[i].team = MPSetup()->players[i].restartIndex;
+        savedSkins[i].skin = MPSetup()->players[i].bodyIndex;
     }
     for (i = 0; i < 8; ++i) {
         savedSlots[i].skin = Slots()[i].skin;
@@ -127,8 +104,8 @@ int HandlerMPBots::Init(const char *) {
                 sprintf(temp, "PlayerText%d", i);
                 SetScript(package, FEHashUpper(temp), "Show");
                 PlayerBoxes[i % 4][i / 4].bot = 0;
-                PlayerBoxes[i % 4][i / 4].skin = Player(human).skin % 15 + 1;
-                PlayerBoxes[i % 4][i / 4].team = Player(human).team;
+                PlayerBoxes[i % 4][i / 4].skin = MPSetup()->players[human].bodyIndex % 15 + 1;
+                PlayerBoxes[i % 4][i / 4].team = MPSetup()->players[human].restartIndex;
                 mask &= ~bit;
                 ++human;
                 break;
@@ -215,7 +192,7 @@ void HandlerMPBots::ValidateSkin(char *list, int team, PackageHandler *handler, 
 }
 
 int HandlerMPBots::HandleEvent(unsigned int event, FEObject *, unsigned long) {
-    int players = Options()->players;
+    int players = MPSetup()->playerCount;
     int changed = 0;
     int i;
     int skin;
@@ -235,7 +212,7 @@ int HandlerMPBots::HandleEvent(unsigned int event, FEObject *, unsigned long) {
                 char *list = temp2;
                 ValidateSkin(list, 0, this, 0);
                 PlayerBoxes[i % 4][i / 4].team = 0;
-                if (i < Options()->players && GetObjectListIndex(list) == 16) {
+                if (i < MPSetup()->playerCount && GetObjectListIndex(list) == 16) {
                     SetNextObjectListIndex(list);
                     ValidateSkin(list, 0, this, 0);
                 }
@@ -253,7 +230,7 @@ int HandlerMPBots::HandleEvent(unsigned int event, FEObject *, unsigned long) {
                 char *list = temp2;
                 ValidateSkin(list, 1, this, 0);
                 PlayerBoxes[i % 4][i / 4].team = 1;
-                if (i < Options()->players && GetObjectListIndex(list) == 16) {
+                if (i < MPSetup()->playerCount && GetObjectListIndex(list) == 16) {
                     SetNextObjectListIndex(list);
                     ValidateSkin(list, 1, this, 0);
                 }
@@ -279,7 +256,7 @@ int HandlerMPBots::HandleEvent(unsigned int event, FEObject *, unsigned long) {
                 char *list = temp2;
                 ValidateSkin(list, 0, this, 0);
                 PlayerBoxes[i % 4][i / 4].team = 0;
-                if (i < Options()->players && GetObjectListIndex(list) == 16) {
+                if (i < MPSetup()->playerCount && GetObjectListIndex(list) == 16) {
                     SetNextObjectListIndex(list);
                     ValidateSkin(list, 0, this, 0);
                 }
@@ -297,7 +274,7 @@ int HandlerMPBots::HandleEvent(unsigned int event, FEObject *, unsigned long) {
                 char *list = temp2;
                 ValidateSkin(list, 1, this, 0);
                 PlayerBoxes[i % 4][i / 4].team = 1;
-                if (i < Options()->players && GetObjectListIndex(list) == 16) {
+                if (i < MPSetup()->playerCount && GetObjectListIndex(list) == 16) {
                     SetNextObjectListIndex(list);
                     ValidateSkin(list, 1, this, 0);
                 }
@@ -323,7 +300,7 @@ int HandlerMPBots::HandleEvent(unsigned int event, FEObject *, unsigned long) {
                 }
                 SetPrevObjectListIndex(temp2);
                 ValidateSkin(temp2, team, this, -1);
-                if (i < Options()->players && GetObjectListIndex(temp2) == 16) {
+                if (i < MPSetup()->playerCount && GetObjectListIndex(temp2) == 16) {
                     SetPrevObjectListIndex(temp2);
                     ValidateSkin(temp2, team, this, -1);
                 }
@@ -343,7 +320,7 @@ int HandlerMPBots::HandleEvent(unsigned int event, FEObject *, unsigned long) {
                 }
                 SetNextObjectListIndex(temp2);
                 ValidateSkin(temp2, team, this, 0);
-                if (i < Options()->players && GetObjectListIndex(temp2) == 16) {
+                if (i < MPSetup()->playerCount && GetObjectListIndex(temp2) == 16) {
                     SetNextObjectListIndex(temp2);
                     ValidateSkin(temp2, team, this, 0);
                 }
@@ -355,11 +332,11 @@ int HandlerMPBots::HandleEvent(unsigned int event, FEObject *, unsigned long) {
     }
 
     if (event == FEHashUpper("MPBot Undo Changes")) {
-        Options()->bots = savedBots;
-        Options()->players = savedPlayers;
+        MPSetup()->bots = savedBots;
+        MPSetup()->playerCount = savedPlayers;
         for (int j = 0; j < 4; ++j) {
-            Players()[j].team = savedSkins[j].team;
-            Players()[j].skin = savedSkins[j].skin;
+            MPSetup()->players[j].restartIndex = savedSkins[j].team;
+            MPSetup()->players[j].bodyIndex = savedSkins[j].skin;
         }
         for (int j = 0; j < 8; ++j) {
             Slots()[j].skin = savedSlots[j].skin;
@@ -378,14 +355,14 @@ void HandlerMPBots::SetOptionsProperties() {
     int pad = 0;
     int mask = g_Shell.mpPlayerCount;
     int human = 0;
-    Options()->bots = 0;
-    Options()->players = 0;
+    MPSetup()->bots = 0;
+    MPSetup()->playerCount = 0;
     unsigned int y;
     for (y = human = 0; y < 2; ++y) {
         for (unsigned int x = 0; x < 4; ++x) {
             int index = x + 4 * y;
             if (PlayerBoxes[x][y].bot && PlayerBoxes[x][y].skin != 16) {
-                ++Options()->bots;
+                ++MPSetup()->bots;
                 Slots()[index].human = 0;
                 Slots()[index].skin = PlayerBoxes[x][y].skin + 15 * PlayerBoxes[x][y].team - 1;
             } else {
@@ -405,13 +382,13 @@ void HandlerMPBots::SetOptionsProperties() {
                             object->text = name;
                             object->flags |= 0x400000;
                             Slots()[index].human = 1;
-                            Slots()[index].skin = Players()[human].skin =
+                            Slots()[index].skin = MPSetup()->players[human].bodyIndex =
                                 PlayerBoxes[x][y].skin + 15 * PlayerBoxes[x][y].team - 1;
-                            Players()[human].team = PlayerBoxes[x][y].team;
+                            MPSetup()->players[human].restartIndex = PlayerBoxes[x][y].team;
                             ++human;
                             // Keep the count update separate for ProDG register allocation.
                             do {
-                                ++Options()->players;
+                                ++MPSetup()->playerCount;
                             } while (false);
                             break;
                         }

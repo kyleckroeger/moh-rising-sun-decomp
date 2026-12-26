@@ -180,7 +180,7 @@ MohLoader::MohLoader(bool valid) {
         memset(GameData(), 0, 0x321ec);
         ((char *)GameData())[0x31664] = 1;
         ((char *)GameData())[0x31665] = 16;
-        ((char *)GameData())[0x3201c] = 1;
+        ((SCoreGameSettings *)GameData())->mpSetup.playerCount = 1;
     }
 }
 
@@ -742,7 +742,7 @@ restart:
     if (!restarting && g_GameSettings.GetCurrentSavePointID())
         g_GameSettings.RestoreCoreLevelStats();
     if (g_bInMultiplayerMode) {
-        int limit = g_GameSettings.profile->players[0].unknown_0;
+        int limit = g_GameSettings.profile->mpSetup.timeLimit;
         if (limit)
             g_mpTimeLimit = limit * 3596.4f;
         g_GameSettings.profile->ResetDMStats();

@@ -27,7 +27,7 @@ int PackageHandlerMain::HandleEvent(unsigned int event, FEObject *object, unsign
         DisableButton(package, "Online Multiplayer Text");
     } else if (event == FEHashUpper("Query Game Mode")) {
         SCoreGameSettings *core = g_GameSettings.profile;
-        if (core->field_32074 & 0x40000000) {
+        if (core->mpSetup.flags & 0x40000000) {
             if (core->saveData.quitFlag) {
                 engine->QueueMessage(FEHashUpper("Launch SingleMulti"), 0, package, (FEObject *)-3, 0);
             } else {

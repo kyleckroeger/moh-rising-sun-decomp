@@ -56,8 +56,8 @@ int HandlerLevelMenu::HandleEvent(unsigned int event, FEObject *, unsigned long)
                 g_GameSettings.SetNextMissionAndLevel(5, selection, 0);
                 MPSetup()->flags &= ~0x40000000;
                 MPSetup()->flags |= 0x08000000;
-                g_GameSettings.profile->unknown_3201c[2] = 5;
-                g_GameSettings.profile->unknown_3201c[0] = 2;
+                g_GameSettings.profile->mpSetup.mission = 5;
+                g_GameSettings.profile->mpSetup.playerCount = 2;
                 g_GameSettings.profile->unknown_321e5 = g_Shell.mpPlayerCount;
             } else engine->QueueMessage(sEnableInputs, 0, 0, (FEObject *)-2, 0);
         } else {
@@ -66,7 +66,7 @@ int HandlerLevelMenu::HandleEvent(unsigned int event, FEObject *, unsigned long)
                 g_GameSettings.SetNextMissionAndLevel(1, selection, 0);
                 MPSetup()->flags &= ~0x40000000;
                 MPSetup()->flags &= ~0x08000000;
-                g_GameSettings.profile->unknown_3201c[2] = 1;
+                g_GameSettings.profile->mpSetup.mission = 1;
                 g_GameSettings.profile->unknown_321e4 = g_inputMgr.GetPortNum(g_Shell.GetIndexPadLastPressedAccept());
             } else engine->QueueMessage(sEnableInputs, 0, 0, (FEObject *)-2, 0);
         }

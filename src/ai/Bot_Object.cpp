@@ -903,7 +903,7 @@ void CBotObject::HandleBulletCollision(CBullet *bullet, const CCollision &collis
                 SetLookTarget(origin);
         }
     }
-    for (int i = 0; i < g_GameSettings.profile->players[0].unknown_2[0]; ++i) {
+    for (int i = 0; i < g_GameSettings.profile->mpSetup.bots; ++i) {
         CBotObject *bot = g_BotMan.bots[i];
         if (bot->aiObject == attacker)
             bot->attributesB[0] += 1.0f;

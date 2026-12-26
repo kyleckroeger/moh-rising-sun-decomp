@@ -168,36 +168,64 @@ struct SPlayerProfile {
     static unsigned int VERSION;
 };
 
-// The per-player multiplayer entry; 20 bytes. restartIndex (first byte, RestartPlayer's
-// argument) is a descriptive name; SMPPlayerData is from InitMultiplayer's symbol.
+// A player's entry in the multiplayer setup; 20 bytes. The name is from InitMultiplayer's symbol, the members' names are
+// descriptive.
 struct SMPPlayerData {
-    unsigned char restartIndex; // +0x00; InitMultiplayer's team.
-    char bodyIndex;     // +0x01
-    char name[11];      // +0x02
+    unsigned char restartIndex; // +0x00; InitMultiplayer's team, and RestartPlayer's argument.
+    signed char bodyIndex;      // +0x01; the character chosen in the menus.
+    char name[11];              // +0x02
     unsigned char maxHealth;    // +0x0d; SetHealthMax's value.
-    unsigned char unknown_e[2];
-};
-// The first slot's leading bytes hold shared options; only scoreLimit is known, and it ends the match.
-struct SMPPlayerSlot { unsigned char unknown_0; unsigned char scoreLimit; unsigned char unknown_2[2]; SMPPlayerData data; };
-
-// Reset walks four 20-byte entries starting at the first SMPPlayerData.
-// The fourth entry includes SCoreGameSettings::unknown_32070.
-struct PlayerResetEntry {
-    SMPPlayerData data;
+    unsigned char unknown_e;
+    signed char controllerPort; // +0x0f
     union {
-        unsigned char index;
+        unsigned char view; // +0x10; the player's part of the split screen.
         struct {
-            unsigned int unknown0 : 8;
+            unsigned int unknown_10 : 8;
             unsigned int bit8 : 1;
             unsigned int bit9 : 1;
             unsigned int bit10 : 1;
             unsigned int bit11 : 1;
-            unsigned int bit12 : 1;
+            unsigned int bit12 : 1; // The team radar is drawn only while set.
         };
     };
 };
 
-struct SUnknown32140 { unsigned char unknown_0; unsigned char unknown_1; unsigned char unknown_2[18]; };
+// The multiplayer setup in the saved settings. The type and most members' names are descriptive.
+struct SMPSetup {
+    unsigned char playerCount; // +0x00
+    unsigned char weaponSet;   // +0x01
+    unsigned char mission;     // +0x02
+    unsigned char map;         // +0x03
+    unsigned char timeLimit;   // +0x04; in minutes, none when 0.
+    unsigned char scoreLimit;  // +0x05; ends the match, none when 0.
+    unsigned char bots;        // +0x06
+    unsigned char unknown_07;
+    // Inferred: the code of Gameloop_SetupControllers shows an accessor.
+    SMPPlayerData &Player(int i) { return players[i]; }
+    SMPPlayerData players[4];  // +0x08
+    union {
+        int flags;             // +0x58
+        struct {
+            unsigned int friendlyFire : 1;
+            unsigned int unknown_58 : 1;    // Tested as 0x40000000: a multiplayer game was set up.
+            unsigned int splitQuad : 1;     // Cooperative menu's split choice 2.
+            unsigned int splitVertical : 1; // Cooperative menu's split choice 1.
+            unsigned int unknown_58_4 : 1;  // Tested as 0x08000000: a cooperative game was set up.
+            unsigned int shareHealth : 1;
+            unsigned int shareAmmo : 1;
+            signed int teams : 1;           // Team deathmatch. ProDG reads this as a signed bit.
+        };
+    };
+};
+
+// Who fills one of the eight places of a multiplayer game; the names are descriptive.
+struct SMPBotSlot {
+    signed char skin;        // +0x00; the character, or -1 for none.
+    unsigned char unknown_1;
+    unsigned char unknown_2[2];
+    int human;               // +0x04
+    unsigned char unknown_8[12];
+};
 
 // Named from how Add_MPPlayerKilled counts them.
 struct SDMStats {
@@ -215,30 +243,10 @@ struct SCoreGameSettings {
     SPlayerProfile profiles[4];         // +0x00004
     SSaveData saveData;                 // +0x31664
     SPlayerStats levelStats;            // +0x31fb8
-    unsigned char unknown_3201c[4];     // +0x3201c; [0] is the last player count.
-    union {
-        struct {
-            SMPPlayerSlot players[4];   // +0x32020
-            int unknown_32070;          // +0x32070
-        };
-        struct {
-            unsigned char options[4];   // +0x32020
-            PlayerResetEntry entries[4]; // +0x32024
-        };
-    };
-    union {
-        int field_32074; // +0x32074; HandleBulletCollision tests its sign bit.
-        struct {
-            unsigned int friendlyFire : 1;
-            unsigned int unknown_32074 : 2;
-            signed int verticalSplit : 1; // Mask 0x10000000, sign-extended by the popup loop.
-            unsigned int unknown_32074_4 : 3;
-            signed int teams : 1; // Nonzero selects team deathmatch. ProDG reads this as a signed bit.
-        };
-    };
+    SMPSetup mpSetup;                   // +0x3201c
     SDMStats dmStats[8];                // +0x32078
     int teamScore[2];                   // +0x32138; indexed by team.
-    SUnknown32140 table_32140[8];       // +0x32140
+    SMPBotSlot botSlots[8];             // +0x32140
     signed char profileIndex[4];        // +0x321e0; indexed by player.
     signed char unknown_321e4;          // +0x321e4
     unsigned char unknown_321e5;
@@ -489,4 +497,6 @@ struct GameFlowView {
 };
 extern GameFlowView g_GameFlow;
 
+// Screens update the setup through a pointer to it, which their code shows.
+inline SMPSetup *MPSetup() { return &g_GameSettings.profile->mpSetup; }
 #endif

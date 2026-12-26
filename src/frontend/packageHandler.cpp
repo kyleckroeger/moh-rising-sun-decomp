@@ -370,8 +370,8 @@ int PackageHandler::HandleCoopLevelStartEvent(unsigned int event, FEObject *) {
         g_GameSettings.SetNextMissionAndLevel(5, level, 0);
         MPSetup()->flags &= ~0x40000000;
         MPSetup()->flags |= 0x08000000;
-        g_GameSettings.profile->unknown_3201c[2] = 5;
-        g_GameSettings.profile->unknown_3201c[0] = 2;
+        g_GameSettings.profile->mpSetup.mission = 5;
+        g_GameSettings.profile->mpSetup.playerCount = 2;
         g_GameFlow.startingMP = 1;
     }
     return 0;

@@ -51,15 +51,12 @@ void AddName(char *name) {
     Names[validProNames].suffix = suffix;
     ++validProNames;
 }
-
-// One player of the block; name inferred.
-static inline MenuPlayer &Player(int i) { return Players()[i]; }
 void HandlerMPGameOptions::BalanceTeam() {
     int first = 0, second = 0;
-    int i, count = g_GameSettings.profile->unknown_3201c[0];
-    MenuPlayer *player = Players();
+    SMPSetup *setup = MPSetup();
+    int i, count = setup->playerCount;
     for (i = 0; i < count; ++i) {
-        if (player[i].team) ++second;
+        if (setup->players[i].restartIndex) ++second;
         else ++first;
     }
     if (count == 1) return;
@@ -73,16 +70,16 @@ void HandlerMPGameOptions::BalanceTeam() {
         delta = -delta;
     } else skin = 25;
     moves = delta / 2;
-    for (i = 0; i < g_GameSettings.profile->unknown_3201c[0]; ++i) {
+    for (i = 0; i < g_GameSettings.profile->mpSetup.playerCount; ++i) {
         if (skin == 6) {
-            if (Player(i).team == 1) {
-                Player(i).skin = skin;
-                Player(i).team = 0;
+            if (MPSetup()->players[i].restartIndex == 1) {
+                MPSetup()->players[i].bodyIndex = skin;
+                MPSetup()->players[i].restartIndex = 0;
                 if (--moves <= 0) return;
             }
-        } else if (Player(i).team == 0) {
-            Player(i).skin = skin;
-            Player(i).team = 1;
+        } else if (MPSetup()->players[i].restartIndex == 0) {
+            MPSetup()->players[i].bodyIndex = skin;
+            MPSetup()->players[i].restartIndex = 1;
             if (--moves <= 0) return;
         }
     }
@@ -90,7 +87,7 @@ void HandlerMPGameOptions::BalanceTeam() {
 
 // Player data starts eight bytes into the shared menu settings block.
 static inline SMPPlayerData *PlayerData(int player) {
-    return (SMPPlayerData *)((char *)MPSetup() + 8 + player * sizeof(MenuPlayer));
+    return &MPSetup()->players[player];
 }
 
 // Single-pass scopes preserve ProDG's register lifetimes for the controller
@@ -107,7 +104,7 @@ int HandlerMPGameOptions::Init(const char *) {
         for (int i = 0; i < 4; ++i) {
             if ((signed char)saved & (1 << i)) ++count;
         }
-        g_GameSettings.profile->unknown_3201c[0] = count;
+        g_GameSettings.profile->mpSetup.playerCount = count;
     }
     int mask = g_Shell.mpPlayerCount;
     if (shell->inMultiplayer || (g_GameFlow.levelIsShell && !g_GameSettings.WasLastGameSinglePlayer()))
@@ -116,10 +113,10 @@ int HandlerMPGameOptions::Init(const char *) {
     bool inShell = g_GameFlow.levelIsShell;
     if (inShell && g_GameSettings.WasLastGameSinglePlayer()) {
         SPlayerProfile *profile = g_GameSettings.GetProfile(0);
-        g_GameSettings.profile->players[0].scoreLimit = profile->unknown_c4e6;
-        g_GameSettings.profile->players[0].unknown_0 = profile->unknown_c4e4;
+        g_GameSettings.profile->mpSetup.scoreLimit = profile->unknown_c4e6;
+        g_GameSettings.profile->mpSetup.timeLimit = profile->unknown_c4e4;
         MPSetup()->teams = 0;
-        g_GameSettings.profile->unknown_3201c[1] = profile->unknown_c4e3b;
+        g_GameSettings.profile->mpSetup.weaponSet = profile->unknown_c4e3b;
         MPSetup()->friendlyFire = profile->unknown_c4e4b;
         validProNames = 0;
         int teamCount[2];
@@ -132,7 +129,7 @@ int HandlerMPGameOptions::Init(const char *) {
                 ++player;
             }
         }
-        g_GameSettings.profile->players[0].unknown_2[0] = 0;
+        g_GameSettings.profile->mpSetup.bots = 0;
         player = 0;
         for (slot = 0; slot < 8; ++slot) {
             for (pad = 0; pad < 4; ++pad) {
@@ -143,8 +140,8 @@ int HandlerMPGameOptions::Init(const char *) {
                 if (mask & bit) {
                     do {
                         SPlayerProfile *selected = g_GameSettings.GetProfile(player);
-                        Players()[player].skin = selected->unknown_c4e5 % 15;
-                        Players()[player].team = selected->unknown_c4e5 >= 15;
+                        MPSetup()->players[player].bodyIndex = selected->unknown_c4e5 % 15;
+                        MPSetup()->players[player].restartIndex = selected->unknown_c4e5 >= 15;
                         strcpy(PlayerData(player)->name, GetName(player));
                         ++player;
                         // The second team check survives the name copy. Only
@@ -164,7 +161,7 @@ int HandlerMPGameOptions::Init(const char *) {
                     if (slot < 2) {
                         ++MPSetup()->bots;
                         Slots()[slot].human = 0;
-                        if (g_GameSettings.profile->entries[0].data.restartIndex)
+                        if (g_GameSettings.profile->mpSetup.players[0].restartIndex)
                             Slots()[slot].skin = 6;
                         else
                             Slots()[slot].skin = 25;
@@ -176,19 +173,19 @@ int HandlerMPGameOptions::Init(const char *) {
         }
         mapIndex = 1;
     } else {
-        mapIndex = g_GameSettings.profile->unknown_3201c[3];
+        mapIndex = g_GameSettings.profile->mpSetup.map;
         MPSetup()->teams = (signed char)g_GameSettings.profile->unknown_321e6;
     }
     g_GameSettings.SetNextMissionAndLevel(2, mapIndex, 0);
     SetObjectListIndex("MAP", mapIndex);
     SetObjectListIndex("LevelPics", mapIndex);
-    SetObjectListIndex("WeaponSet", g_GameSettings.profile->unknown_3201c[1]);
-    SetObjectListIndex("WeapFam", g_GameSettings.profile->unknown_3201c[1]);
+    SetObjectListIndex("WeaponSet", g_GameSettings.profile->mpSetup.weaponSet);
+    SetObjectListIndex("WeapFam", g_GameSettings.profile->mpSetup.weaponSet);
     SetScript(package, "TimeLimitText", "Show");
     SetScript(package, "KillLimitText", "Show");
     SetScript(package, "EliminationOffText", "Show");
     SetScript(package, "AlwaysRunOffText", "Show");
-    if (g_GameSettings.profile->friendlyFire) SetScript(package, "FFOn", "Show");
+    if (g_GameSettings.profile->mpSetup.friendlyFire) SetScript(package, "FFOn", "Show");
     else SetScript(package, "FFOff", "Show");
     killLimit = (FEString *)package->FindObjectByName("KillLimitText");
     timeLimit = (FEString *)package->FindObjectByName("TimeLimitText");
@@ -211,10 +208,10 @@ int HandlerMPGameOptions::HandleEvent(unsigned int event, FEObject *, unsigned l
         if (!failed) {
             g_GameSettings.SetNextMissionAndLevel(2, mapIndex, 0);
             MPSetup()->flags |= 0x40000000;
-            g_GameSettings.profile->unknown_3201c[2] = 2;
-            g_GameSettings.profile->unknown_3201c[3] = mapIndex;
+            g_GameSettings.profile->mpSetup.mission = 2;
+            g_GameSettings.profile->mpSetup.map = mapIndex;
             g_GameFlow.startingMP = 1;
-            g_GameSettings.profile->unknown_321e6 = g_GameSettings.profile->teams;
+            g_GameSettings.profile->unknown_321e6 = g_GameSettings.profile->mpSetup.teams;
             g_GameSettings.profile->unknown_321e5 = g_Shell.mpPlayerCount;
         } else engine->QueueMessage(sEnableInputs, 0, 0, (FEObject *)-2, 0);
     } else if (event == FEHashUpper("Goto Controller Layout") || event == FEHashUpper("Goto Controller Options")) {
@@ -290,7 +287,7 @@ int HandlerMPGameOptions::HandleEvent(unsigned int event, FEObject *, unsigned l
         } else if (button->hash == FEHashUpper("GameTypeButton")) {
             g_Shell.PlayShellSound((EShellSoundType)1);
             MPSetup()->teams = !MPSetup()->teams;
-            if (g_GameSettings.profile->teams && !mBalanceOnce) {
+            if (g_GameSettings.profile->mpSetup.teams && !mBalanceOnce) {
                 mBalanceOnce = 1;
                 BalanceTeam();
             }
@@ -307,17 +304,17 @@ static inline void UpdateNumber(FEString *field, const char *value) {
 
 void HandlerMPGameOptions::SetOptionsProperties() {
     char text[8];
-    if (!g_GameSettings.profile->players[0].scoreLimit) {
+    if (!g_GameSettings.profile->mpSetup.scoreLimit) {
         SetScript(package, "KillLimitUnlimitedText", "Show");
         SetScript(package, "KillLimitText", "Hide");
     } else {
         SetScript(package, "KillLimitUnlimitedText", "Hide");
         SetScript(package, "KillLimitText", "Show");
-        sprintf(text, "%i", g_GameSettings.profile->players[0].scoreLimit);
+        sprintf(text, "%i", g_GameSettings.profile->mpSetup.scoreLimit);
         UpdateNumber(killLimit, text);
         killLimit->flags |= 0x400000;
     }
-    if (!g_GameSettings.profile->players[0].unknown_0) {
+    if (!g_GameSettings.profile->mpSetup.timeLimit) {
         SetScript(package, "TimeLimitUnlimitedText", "Show");
         SetScript(package, "TimeLimitText", "Hide");
         SetScript(package, "MinutesText", "Hide");
@@ -326,14 +323,14 @@ void HandlerMPGameOptions::SetOptionsProperties() {
         SetScript(package, "TimeLimitText", "Show");
         SetScript(package, "MinutesText", "Show");
         // The target assigns the kill limit first, then overwrites it below.
-        sprintf(text, "%i", g_GameSettings.profile->players[0].scoreLimit);
+        sprintf(text, "%i", g_GameSettings.profile->mpSetup.scoreLimit);
         UpdateNumber(timeLimit, text);
         timeLimit->flags |= 0x400000;
     }
-    sprintf(text, "%i", g_GameSettings.profile->players[0].unknown_0);
+    sprintf(text, "%i", g_GameSettings.profile->mpSetup.timeLimit);
     UpdateNumber(timeLimit, text);
     timeLimit->flags |= 0x400000;
-    if (g_GameSettings.profile->friendlyFire) {
+    if (g_GameSettings.profile->mpSetup.friendlyFire) {
         SetScript(package, "FFOn", "Show");
         SetScript(package, "FFOff", "Hide");
     } else {
@@ -341,7 +338,7 @@ void HandlerMPGameOptions::SetOptionsProperties() {
         SetScript(package, "FFOff", "Show");
     }
     if (g_Shell.inMultiplayer) {
-        if (g_GameSettings.profile->teams) {
+        if (g_GameSettings.profile->mpSetup.teams) {
             SetScript(package, "TeamDeathmatch", "Show");
             SetScript(package, "FreeForAll", "Hide");
         } else {
@@ -367,12 +364,12 @@ int HandlerMPGameGlobalOptions::HandleEvent(unsigned int event, FEObject *, unsi
     int direction = 0;
     if (event == FEHashUpper("Save Profile")) {
         SPlayerProfile *profile = g_GameSettings.GetProfile(0);
-        profile->unknown_c4e4b = g_GameSettings.profile->friendlyFire;
-        profile->unknown_c4e4a = g_GameSettings.profile->teams;
-        profile->unknown_c4e6 = g_GameSettings.profile->players[0].scoreLimit;
+        profile->unknown_c4e4b = g_GameSettings.profile->mpSetup.friendlyFire;
+        profile->unknown_c4e4a = g_GameSettings.profile->mpSetup.teams;
+        profile->unknown_c4e6 = g_GameSettings.profile->mpSetup.scoreLimit;
         profile->unknown_c4e5 = character;
-        profile->unknown_c4e4 = g_GameSettings.profile->players[0].unknown_0;
-        profile->unknown_c4e3b = g_GameSettings.profile->unknown_3201c[1];
+        profile->unknown_c4e4 = g_GameSettings.profile->mpSetup.timeLimit;
+        profile->unknown_c4e3b = g_GameSettings.profile->mpSetup.weaponSet;
         engine->QueueMessage(FEHashUpper("Launch Global Options"), 0, package, (FEObject *)-3, 0);
     } else if (event == FEHashUpper("Pad_Back")) {
         engine->QueueMessage(FEHashUpper("Launch Global Options"), 0, package, (FEObject *)-3, 0);

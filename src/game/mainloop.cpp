@@ -515,26 +515,17 @@ void Gameloop_LoadLevelPlayIntroMovie(CStaticScreen *screen) {
         g_pWorld->Return();
 }
 
-// First player data starts eight bytes into multiplayer setup.
-// Narrow view of the controller byte in the 20-byte slots.
-struct ControllerSlot {
-    unsigned char unknown_00[15];
-    signed char port;
-    unsigned char view; // +0x10, used in Phase07.
-    unsigned char unknown_11[3];
-};
 void Gameloop_SetupControllers() {
     if (g_bInMultiplayerMode) {
         for (int i = 0; i < g_NumPlayers; ++i) {
-            int offset = 8 + i * sizeof(ControllerSlot);
-            g_inputMgr.SetController(i, ((ControllerSlot *)((char *)MPSetup() + offset))->port);
+            g_inputMgr.SetController(i, MPSetup()->Player(i).controllerPort);
             g_inputMgr.SetKeymap(i, g_config_keymap[i]);
             g_GameSettings.InitControllerFromOptions(i);
         }
     } else if (g_bCoopMultiplayer) {
         for (int i = 0; i < 2; ++i) {
             unsigned char profile = g_GameSettings.profile->profileIndex[(unsigned char)i];
-            g_inputMgr.SetController(i, ((ControllerSlot *)((char *)MPSetup() + 8))[profile].port);
+            g_inputMgr.SetController(i, MPSetup()->Player(profile).controllerPort);
             g_inputMgr.SetKeymap(i, g_config_keymap[i]);
             g_GameSettings.InitControllerFromOptions(i);
         }
@@ -637,12 +628,9 @@ void Gameloop_LoadLevel_Fixup_Phase07() {
             g_pPlayers[i] = new CPlayerObject;
             g_pPlayers[i]->Init();
             g_pPlayers[i]->playerIndex = i;
-            int offset = 8 + i * sizeof(SMPPlayerSlot);
-            SMPPlayerData *data = (SMPPlayerData *)((char *)MPSetup() + offset);
-            // A 20-byte stride separates data records. The view byte follows the 16-byte payload.
-            unsigned char *view = (unsigned char *)MPSetup() + offset + sizeof(SMPPlayerData);
-            g_pPlayers[i]->viewWord = *view;
-            g_iActiveViewPort |= 1 << *view;
+            SMPPlayerData *data = &MPSetup()->Player(i);
+            g_pPlayers[i]->viewWord = data->view;
+            g_iActiveViewPort |= 1 << data->view;
             g_pPlayers[i]->hud.player = g_pPlayers[i];
             RestartPlayer(g_pPlayers[i], true, data->restartIndex);
             g_pPlayers[i]->InitMultiplayer(data, false);
@@ -845,7 +833,7 @@ void UpdateCameras(float dt) {
         if (g_NumPlayers == 2) {
             if (g_bCoopFullscreen) {
                 camera->SetPerspective(angle, angle * CCamera::ASPECT_4x3);
-            } else if ((g_GameSettings.profile->field_32074 & 0x10000000) && !g_bInMultiplayerMode) {
+            } else if ((g_GameSettings.profile->mpSetup.flags & 0x10000000) && !g_bInMultiplayerMode) {
                 camera->SetPerspective(angle * 0.5f, angle * CCamera::ASPECT_4x3);
             } else {
                 float x = g_mpViewports[0].width / (int)CScreen::m_sWidth;
@@ -897,12 +885,11 @@ void Gameloop_Restart() {
     BSUtilInitScriptingSystem(true);
     if (g_bInMultiplayerMode) {
         for (int i = 0; i < g_NumPlayers; ++i) {
-            int offset = 8 + i * sizeof(SMPPlayerSlot);
-            SMPPlayerData *data = (SMPPlayerData *)((char *)MPSetup() + offset);
+            SMPPlayerData *data = &MPSetup()->Player(i);
             g_pPlayers[i]->ReInit();
             g_pPlayers[i]->playerIndex = i;
             ResetNodeLinks(g_pPlayers[i]);
-            g_pPlayers[i]->viewWord = *((unsigned char *)(data + 1));
+            g_pPlayers[i]->viewWord = data->view;
             BSGO_Player &script = g_pPlayers[i]->scriptObject;
             script.sceneNode = 0;
             g_inputMgr.SetBlockVibrations(false, i);

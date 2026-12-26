@@ -1211,7 +1211,7 @@ void CSoldierObject::HandleBulletCollision(CBullet *bullet, const CCollision &co
             info->damage = 1000.0f;
         if (g_cheats.headShotsOnly && (unsigned)info->location > 1)
             info->damage = 0.0f;
-        if (g_bInMultiplayerMode && g_GameSettings.profile->field_32074 >= 0 && g_bTeamDM &&
+        if (g_bInMultiplayerMode && g_GameSettings.profile->mpSetup.flags >= 0 && g_bTeamDM &&
             firer->AsMovingNode()->GetTeam() == GetTeam())
             info->damage = 0.0f;
         BSObjectTriggerEvent(script, 40, info, 0, false);

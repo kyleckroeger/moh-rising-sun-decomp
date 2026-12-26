@@ -22,11 +22,11 @@ int HandlerCoop4WaySplit::Init(const char *) {
     ClearPlayerBits(shell->unknown_18a2[1]);
     ClearPlayerBits(shell->coopJoinBits);
     ClearPlayerBits(shell->mpPlayerCount);
-    g_GameSettings.profile->unknown_3201c[0] = 2;
+    g_GameSettings.profile->mpSetup.playerCount = 2;
     shell->coopJoinBits |= 3;
     g_inputMgr.controllerChecksEnabled = 1;
     g_Shell.unknown_3bc8 = 0;
-    playerCount = g_GameSettings.profile->unknown_3201c[0];
+    playerCount = g_GameSettings.profile->mpSetup.playerCount;
     HandlerMPProfile::m_lastProfile = 0;
     engine->QueuePackagePush("MPJoin.fng", package, 0xaf);
     engine->QueuePackagePush("MPJoin.fng", package, 0xb0);

@@ -294,8 +294,8 @@ void HandlerLeaderboard::drawPlayerData(int index, const Player *player) {
     sprintf(field, "Deaths %d", index);
     fillNumString(field, player->deaths, false);
     sprintf(field, "Max %d", index);
-    if (g_GameSettings.profile->players[0].scoreLimit)
-        fillNumString(field, g_GameSettings.profile->players[0].scoreLimit, true);
+    if (g_GameSettings.profile->mpSetup.scoreLimit)
+        fillNumString(field, g_GameSettings.profile->mpSetup.scoreLimit, true);
     else SetObjectString(package, field, "");
     switch (mode) {
     case 0:
@@ -322,8 +322,8 @@ void HandlerLeaderboard::drawTeamTotals(int team, int place, const Player *playe
     if (group) {
         fillNumGroupString(group, "Team Frags", player->frags, false);
         fillNumGroupString(group, "Team Deaths", player->deaths, false);
-        if (g_GameSettings.profile->players[0].scoreLimit)
-            fillNumGroupString(group, "Team Frags Max", g_GameSettings.profile->players[0].scoreLimit, true);
+        if (g_GameSettings.profile->mpSetup.scoreLimit)
+            fillNumGroupString(group, "Team Frags Max", g_GameSettings.profile->mpSetup.scoreLimit, true);
         else SetGroupString(group, "Team Frags Max", "");
         fillNumGroupString(group, "Team Kills", player->teamKills, false);
     }

@@ -98,29 +98,29 @@ void SSaveData::LevelReset() {
 void SCoreGameSettings::TotalReset() {
     int one = 1;
     wasLastGameSinglePlayer = one;
-    field_32074 &= ~0x40000000;
-    unknown_3201c[0] = one;
-    unknown_3201c[1] = one;
+    mpSetup.flags &= ~0x40000000;
+    mpSetup.playerCount = one;
+    mpSetup.weaponSet = one;
     for (int i = 0; i < 4; ++i)
         profileIndex[i] = i;
     teamScore[0] = teamScore[1] = 0;
 
     for (int i = 0; i < 4; ++i) {
-        entries[i].data.restartIndex = 0;
-        entries[i].data.bodyIndex = 0;
-        entries[i].data.maxHealth = 100;
-        entries[i].data.unknown_e[0] = 0;
-        entries[i].data.unknown_e[1] = i;
-        entries[i].bit8 = 0;
-        entries[i].bit9 = 1;
-        entries[i].bit10 = 0;
-        entries[i].bit11 = 1;
-        entries[i].bit12 = 1;
-        entries[i].index = i;
-        sprintf(entries[i].data.name, "Player %d", i + 1);
+        mpSetup.players[i].restartIndex = 0;
+        mpSetup.players[i].bodyIndex = 0;
+        mpSetup.players[i].maxHealth = 100;
+        mpSetup.players[i].unknown_e = 0;
+        mpSetup.players[i].controllerPort = i;
+        mpSetup.players[i].bit8 = 0;
+        mpSetup.players[i].bit9 = 1;
+        mpSetup.players[i].bit10 = 0;
+        mpSetup.players[i].bit11 = 1;
+        mpSetup.players[i].bit12 = 1;
+        mpSetup.players[i].view = i;
+        sprintf(mpSetup.players[i].name, "Player %d", i + 1);
     }
     for (int i = 7; i >= 0; --i)
-        (table_32140 + i)->unknown_1 = 0;
+        (botSlots + i)->unknown_1 = 0;
     for (unsigned int i = 0; i < 4; ++i)
         profiles[i].TotalReset();
 
@@ -273,7 +273,7 @@ void CGameSettings::Init() {
         int shell = 0;
         if (core->saveData.mission == 1) shell = core->saveData.level == 16;
         if (!shell) {
-            unsigned int bits = core->field_32074;
+            unsigned int bits = core->mpSetup.flags;
             int multiplayer = (bits >> 30) & 1;
             int coop = (bits >> 27) & 1;
             int teamDM = (bits >> 24) & 1;
@@ -282,7 +282,7 @@ void CGameSettings::Init() {
             g_bTeamDM = teamDM;
             if (multiplayer) {
                 core->wasLastGameSinglePlayer = shell;
-                g_NumPlayers = profile->unknown_3201c[0];
+                g_NumPlayers = profile->mpSetup.playerCount;
             } else if (coop) {
                 core->wasLastGameSinglePlayer = multiplayer;
                 g_NumPlayers = 2;
@@ -393,7 +393,7 @@ void CGameSettings::Add_MPPlayerKilled(IMovingSceneNode *killer, IMovingSceneNod
     int score;
     if (g_bTeamDM) score = profile->teamScore[killerTeam];
     else score = profile->dmStats[killerIndex].score;
-    int limit = profile->players[0].scoreLimit;
+    int limit = profile->mpSetup.scoreLimit;
     if (limit && limit <= score) g_bMPEndLevel = 1;
 }
 void CGameSettings::InitializeFinishedLevelData(int player) {

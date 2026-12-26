@@ -152,29 +152,20 @@ void FixDuplicateNames() {
     }
 }
 
-// Scoped view of a 20-byte entry in table_32140. The word at +4
-// and the high bit at +0 both exclude a slot. Their meanings are unknown.
-struct BotSlot {
-    unsigned char flags;
-    unsigned char unknown01[3];
-    int field04;
-    unsigned char unknown08[12];
-};
-
 void *CreateBots(TriggerObject *trigger) {
     LevelAllocationScope scope("CreateBots");
-    int count = g_GameSettings.profile->players[0].unknown_2[0];
+    int count = g_GameSettings.profile->mpSetup.bots;
     // GetBotMem also sets s_BotMemSize before the first allocation.
     GetBotMem();
     int bytes = count * s_BotMemSize;
     if (!g_pBotMem)
         g_pBotMem = DWI_alloc("source/BOT/BotMan.cpp:258", bytes, 1024);
-    BotSlot *slots = (BotSlot *)g_GameSettings.profile->table_32140;
+    SMPBotSlot *slots = g_GameSettings.profile->botSlots;
     LevelFileContentsStruct_ *level = TLT_FindNextResourceByType((TLTResourceID)11, 0);
     void *last = 0;
     int index = 0;
     for (int i = 0; i < count; i++) {
-        while (slots[index].field04 || (slots[index].flags & 0x80))
+        while (slots[index].human || slots[index].skin < 0)
             ++index;
         last = CreateBot(trigger, index, level);
         ++index;
@@ -186,11 +177,11 @@ void *CreateBots(TriggerObject *trigger) {
 void *CreateBot(TriggerObject *trigger, int slot, LevelFileContentsStruct_ *characters) {
     int zero = 0;
     LevelAllocationScope scope("CreateBot");
-    SUnknown32140 *slots = g_GameSettings.profile->table_32140;
+    SMPBotSlot *slots = g_GameSettings.profile->botSlots;
     BSGO_Soldier *go = new BSGO_Soldier;
     AddObjectToList(go, &g_pGermanList);
     LevelFileContentsStruct_ *resource = TLT_FindNextResourceByType((TLTResourceID)12, 0);
-    int index = (signed char)slots[slot].unknown_0;
+    int index = slots[slot].skin;
     LevelFileContentsStruct_ *entry = &characters[index];
     CBotObject *bot = (CBotObject *)g_AnimObjFactory.AllocateObject(resource->data[0]->values[index], BotClass);
     CAnimObject *node = (CAnimObject *)bot;
@@ -523,7 +514,7 @@ int CBotMan::FindMMG(CBotObject *bot) {
 }
 
 int CBotMan::InitBotAttributes() {
-    int count = g_GameSettings.profile->players[0].unknown_2[0];
+    int count = g_GameSettings.profile->mpSetup.bots;
     if (!count)
         return 0;
     for (int i = 0; i < count; i++) {

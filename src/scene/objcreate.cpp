@@ -79,13 +79,6 @@ static inline void Normalize(CVector3 &v) {
     }
 }
 
-// The player part of the saved game data. The count and the players stand in one structure: CreatePlayer takes its address
-// before it asks for the player's index. The name is descriptive.
-struct PlayerSetup {
-    unsigned char playerCount;
-    unsigned char unknown_1[3];
-    SMPPlayerSlot players[4];
-};
 // The name is descriptive. That this was an inline function shows in its callers, which compute the addresses of the
 // three results before they need them.
 static inline void GetAngles(TriggerObject *trigger, float &x, float &y, float &z) {
@@ -914,9 +907,8 @@ void *CreatePlayer(TriggerObject *trigger, int index) {
     go->proximityData[3] = 0;
     go->proximityData[2] = 0;
     if (g_bInMultiplayerMode) {
-        SMPPlayerSlot *slot = (SMPPlayerSlot *)g_GameSettings.profile->unknown_3201c;
-        slot += player->GetPlayerIndex();
-        go->scriptData.hitPoints = ((PlayerSetup *)slot)->players[0].data.maxHealth;
+        SMPSetup *setup = MPSetup();
+        go->scriptData.hitPoints = setup->players[player->GetPlayerIndex()].maxHealth;
     } else
         go->scriptData.hitPoints = trigger->GetInt("HitPoints");
     CreateBSObject(trigger->GetChildScript(), &go->script, go, trigger, &go->scriptData.scriptState);

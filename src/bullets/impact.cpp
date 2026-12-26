@@ -75,7 +75,7 @@ int CImpact::DamageClosestObject() {
     }
     if (closest->AsPlayerObject() && closest->AsPlayerObject()->IsInvincible()) {
         info->damage = 0.0f;
-    } else if (g_bInMultiplayerMode && g_bTeamDM && g_GameSettings.profile->field_32074 >= 0) {
+    } else if (g_bInMultiplayerMode && g_bTeamDM && g_GameSettings.profile->mpSetup.flags >= 0) {
         IMovingSceneNode *target = closest->AsMovingNode();
         if (target && (target->AsPlayerObject() || target->AsBotObject())) {
             IMovingSceneNode *attacker = source->AsMovingNode();

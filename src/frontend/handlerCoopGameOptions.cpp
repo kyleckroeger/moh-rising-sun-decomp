@@ -82,7 +82,7 @@ int HandlerCoopGameOptions::HandleEvent(unsigned int event, FEObject *, unsigned
 
 void HandlerCoopGameOptions::SetOptionsProperties() {
     const char *friendlyFire[] = {"FFOn", "FFOff"};
-    ShowOption(friendlyFire, 2, !g_GameSettings.profile->friendlyFire);
+    ShowOption(friendlyFire, 2, !g_GameSettings.profile->mpSetup.friendlyFire);
     MPSetup()->flags &= ~0x20000000;
     const char *split[] = {"SplitAuto", "SplitVertical", "SplitHorizontal"};
     ShowOption(split, 3, MPSetup()->flags & 0x20000000 ? 0 : MPSetup()->flags & 0x10000000 ? 1 : 2);

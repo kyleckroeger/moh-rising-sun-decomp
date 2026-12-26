@@ -25,22 +25,22 @@ int HandlerNumPlayers::Init(const char *name) {
 }
 int HandlerNumPlayers::HandleEvent(unsigned int event, FEObject *, unsigned long) {
     if (event == FEHashUpper("NumPlayers 1")) {
-        g_GameSettings.profile->unknown_3201c[0] = 1;
+        g_GameSettings.profile->mpSetup.playerCount = 1;
         shell->coopJoinBits |= 1;
         g_inputMgr.controllerChecksEnabled = 0;
         g_Shell.unknown_3bc8 = 1;
     } else if (event == FEHashUpper("NumPlayers 2")) {
-        g_GameSettings.profile->unknown_3201c[0] = 2;
+        g_GameSettings.profile->mpSetup.playerCount = 2;
         shell->coopJoinBits |= 3;
         g_inputMgr.controllerChecksEnabled = 0;
         g_Shell.unknown_3bc8 = 1;
     } else if (event == FEHashUpper("NumPlayers 3")) {
-        g_GameSettings.profile->unknown_3201c[0] = 3;
+        g_GameSettings.profile->mpSetup.playerCount = 3;
         shell->coopJoinBits |= 7;
         g_inputMgr.controllerChecksEnabled = 0;
         g_Shell.unknown_3bc8 = 1;
     } else if (event == FEHashUpper("NumPlayers 4")) {
-        g_GameSettings.profile->unknown_3201c[0] = 4;
+        g_GameSettings.profile->mpSetup.playerCount = 4;
         shell->coopJoinBits |= 15;
         g_inputMgr.controllerChecksEnabled = 0;
         g_Shell.unknown_3bc8 = 1;

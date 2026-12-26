@@ -31,7 +31,7 @@ int HandlerMainMenu::HandleEvent(unsigned int event, FEObject *object, unsigned 
         MPSetup()->flags &= ~0x40000000;
         MPSetup()->flags &= ~0x08000000;
         MPSetup()->flags &= ~0x01000000;
-        g_GameSettings.profile->unknown_3201c[0] = 1;
+        g_GameSettings.profile->mpSetup.playerCount = 1;
         g_inputMgr.CheckControllers(false);
     }
     HandleMovieEvent(event, object);

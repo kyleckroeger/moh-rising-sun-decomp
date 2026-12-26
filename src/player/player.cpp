@@ -421,8 +421,7 @@ void CPlayerObject::Respawn() {
     field_10c4 = 0.0f;
     pitch = 0.0f;
     g_inputMgr.SetBlockVibrations(false, playerIndex);
-    SMPPlayerSlot *slots = g_GameSettings.profile->players;
-    SMPPlayerData *data = &slots[playerIndex].data;
+    SMPPlayerData *data = &MPSetup()->Player(playerIndex);
     InitMultiplayer(data, true);
     if (previous && currentWeapon != previous) CycleWeapon(1, previous->weapon->crc);
     RestartPlayer(this, false, data->restartIndex);
@@ -2096,7 +2095,7 @@ void CPlayerObject::HandleBulletCollision(CBullet *bullet, const CCollision &col
         else if (g_cheats.oneHitKills) info->damage = 1000.0f;
         if (g_bInMultiplayerMode) {
             int team = firer->AsMovingNode()->GetTeam();
-            if (g_bTeamDM && g_GameSettings.profile->field_32074 >= 0 && team == ((IMovingSceneNode *)this)->GetTeam())
+            if (g_bTeamDM && g_GameSettings.profile->mpSetup.flags >= 0 && team == ((IMovingSceneNode *)this)->GetTeam())
                 info->damage = 0.0f;
             if (spawnProtectTime > 0.0f) info->damage = 0.0f;
             int location = collision.contacts->feature;
@@ -3462,8 +3461,7 @@ void CPlayerObject::CCameraShake::Update(float dt) {
 
 void CPlayerObject::SetHealthMax() {
     float *health = (float *)((BSObject *)((ISceneNode *)this)->GetScriptObject())->gameObject->GetScriptData();
-    SMPPlayerSlot *slots = g_GameSettings.profile->players;
-    *health = (float)slots[playerIndex].data.maxHealth;
+    *health = (float)MPSetup()->Player(playerIndex).maxHealth;
 }
 
 float CPlayerObject::GetHitpoints() const {

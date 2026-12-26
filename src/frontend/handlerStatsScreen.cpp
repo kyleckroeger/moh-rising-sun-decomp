@@ -134,7 +134,7 @@ void HandlerStatsScreen::UpdatePlayerStats(FEPackage *screen, bool cumulative, b
     printf("Shotsfired:  %d", stats.shotsFired);
     printf(" Hits: %d", stats.hits);
 
-    if (!(g_GameSettings.profile->field_32074 & 0x08000000) && complete) {
+    if (!(g_GameSettings.profile->mpSetup.flags & 0x08000000) && complete) {
         PerformanceStars accuracyStars, hitsStars, bonusStars;
         int medal = g_GameSettings.CalculatePerformanceRating(accuracyStars, hitsStars, bonusStars);
         if (specialPearlStats) hitsStars = accuracyStars = NoStars;

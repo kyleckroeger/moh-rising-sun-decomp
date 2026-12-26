@@ -645,7 +645,7 @@ void CHeadsUpDisplay::DrawFragCount(bool endOfGame, bool backgroundOnly) {
     FONT_getrecta(font->handle, (const unsigned char *)"W", &x, &y, &w, &h);
     float nameX = centerX - w * 11.0f;
     float scoreX = centerX + scale * 32.0f;
-    int limit = g_GameSettings.profile->players[0].scoreLimit;
+    int limit = g_GameSettings.profile->mpSetup.scoreLimit;
     if (g_bTeamDM) {
         float width = flagWidth * scale;
         float height = width * 0.5f;
@@ -1435,12 +1435,6 @@ void CHeadsUpDisplay::DrawTimeRemaining() {
     }
 }
 
-// The HUD reads a settings word at 0x32034 + 20 * player index.
-struct RadarOptions {
-    char unknown[24];
-    unsigned int flags;
-};
-
 // Inferred inline helper.
 static inline float Scaled(float value, float factor) { return value * factor; }
 static inline float Dot(const CVector3 &a, const CVector3 &b) {
@@ -1451,9 +1445,8 @@ void CHeadsUpDisplay::DrawRadar() {
     static int bRadarBlips = 1;
     if (g_bCoopMultiplayer)
         return;
-    unsigned char *options = (unsigned char *)g_GameSettings.profile + 0x3201c;
-    options += player->GetPlayerIndex() * 20;
-    if (!(((RadarOptions *)options)->flags & 0x80000) || !g_bTeamDM)
+    SMPSetup *setup = MPSetup();
+    if (!setup->players[player->GetPlayerIndex()].bit12 || !g_bTeamDM)
         return;
     CVector3 position, forward, right;
     player->GetForward(forward);
@@ -1602,7 +1595,7 @@ void DisplayLandmarkStamp(float dt) {
     static float frame = 0.0f;
     float x = 40.0f;
     float y = 296.0f * CScreen::m_sHeightScale;
-    if (g_bCoopMultiplayer && (g_GameSettings.profile->field_32074 & 0x10000000)) {
+    if (g_bCoopMultiplayer && (g_GameSettings.profile->mpSetup.flags & 0x10000000)) {
         x += -10.0f;
         y += -20.0f;
     }
@@ -1638,7 +1631,7 @@ void DisplayTimeStamp(float dt) {
     static float frame = 0.0f;
     float x = 40.0f;
     float y = 316.0f * CScreen::m_sHeightScale;
-    if (g_bCoopMultiplayer && (g_GameSettings.profile->field_32074 & 0x10000000)) {
+    if (g_bCoopMultiplayer && (g_GameSettings.profile->mpSetup.flags & 0x10000000)) {
         x += -10.0f;
         y += -20.0f;
     }

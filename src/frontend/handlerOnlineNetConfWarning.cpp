@@ -18,7 +18,7 @@ int HandlerOnlineNetConfWarning::HandleEvent(unsigned int event, FEObject *, uns
         g_GameFlow.startingMP = 1;
         g_GameSettings.SetNextMissionAndLevel(4, 1, 0);
         MPSetup()->flags &= ~0x40000000;
-        g_GameSettings.profile->unknown_3201c[0] = 1;
+        g_GameSettings.profile->mpSetup.playerCount = 1;
     }
     return 0;
 }

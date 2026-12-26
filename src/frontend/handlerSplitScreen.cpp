@@ -33,22 +33,6 @@ void HandlerSplitScreen::GotoNextScreen() {
     engine->QueuePackageSwitch("MPGameOptions.fng", package);
 }
 
-// One player's view of the multiplayer block, stepped in 20-byte strides from its start: the player's own
-// fields begin after eight bytes. SMPPlayerSlot splits the block four bytes earlier, which puts the two
-// controller ports in different slots. Names inferred.
-struct PlayerBlock {
-    unsigned char options[8];
-    unsigned char team;
-    unsigned char skin;
-    unsigned char unknown_0a[13];
-    unsigned char primaryPort;
-    unsigned char secondaryPort;
-    PlayerBlock *At(int i) { return (PlayerBlock *)((MenuPlayer *)this + i); }
-    void SetPrimaryPort(int i, unsigned char port) { At(i)->primaryPort = port; }
-    void SetSecondaryPort(int i, unsigned char port) { At(i)->secondaryPort = port; }
-};
-static inline PlayerBlock *Blocks() { return (PlayerBlock *)g_GameSettings.profile->unknown_3201c; }
-static inline PlayerBlock &Player(int i) { return *(PlayerBlock *)&Players()[i]; }
 
 int HandlerSplitScreen::HandleEvent(unsigned int event, FEObject *, unsigned long) {
     int i;
@@ -116,15 +100,15 @@ int HandlerSplitScreen::HandleEvent(unsigned int event, FEObject *, unsigned lon
                 bits = active;
                 engine->QueueMessage(FEHashUpper("Split Screen Close Me"), 0, 0, (FEObject *)-2, 0);
                 for (i = 0; i < 4; ++i) count += (bits >> i) & 1;
-                g_GameSettings.profile->unknown_3201c[0] = count;
-                g_GameSettings.profile->players[0].unknown_2[0] = 0;
+                g_GameSettings.profile->mpSetup.playerCount = count;
+                g_GameSettings.profile->mpSetup.bots = 0;
                 for (i = 0; i < 8; ++i) {
                     int bit = 1 << i;
                     if (active & bit) {
                         Slots()[i].human = 1;
                         Slots()[i].skin = 0;
-                        Player(i).skin = 0;
-                        Player(i).team = 0;
+                        MPSetup()->players[i].bodyIndex = 0;
+                        MPSetup()->players[i].restartIndex = 0;
                     } else {
                         Slots()[i].human = 0;
                         Slots()[i].skin = -1;
@@ -141,8 +125,8 @@ int HandlerSplitScreen::HandleEvent(unsigned int event, FEObject *, unsigned lon
                     for (i = 0; i < 4; ++i) {
                         if ((g_Shell.coopJoinBits >> i) & 1) {
                             unsigned char port = g_inputMgr.GetPortNum(i);
-                            Player(player).primaryPort = port;
-                            Player(player).secondaryPort = port;
+                            MPSetup()->players[player].controllerPort = port;
+                            MPSetup()->players[player].view = port;
                             ++player;
                         }
                     }
@@ -150,8 +134,8 @@ int HandlerSplitScreen::HandleEvent(unsigned int event, FEObject *, unsigned lon
                     CDeviceManager &inputs = g_inputMgr;
                     for (i = 0; i < 4; ++i) {
                         if ((g_Shell.coopJoinBits >> i) & 1) {
-                            Blocks()->SetPrimaryPort(i, inputs.GetPortNum(i));
-                            Blocks()->SetSecondaryPort(i, inputs.GetPortNum(i));
+                            MPSetup()->players[i].controllerPort = inputs.GetPortNum(i);
+                            MPSetup()->players[i].view = inputs.GetPortNum(i);
                         }
                     }
                 }
@@ -191,7 +175,7 @@ int HandlerSplitScreen::HandleEvent(unsigned int event, FEObject *, unsigned lon
             g_Shell.unknown_3bc8 = 1;
             g_Shell.SetActiveControllerIndicies();
             g_Shell.RemoveMPViewPorts();
-            g_GameSettings.profile->unknown_3201c[0] = count;
+            g_GameSettings.profile->mpSetup.playerCount = count;
             package->controlMask = 255;
         }
     }

@@ -66,18 +66,6 @@ ShellManager::~ShellManager() {
 }
 
 
-// Startup indexes 20-byte player records relative to the menu data at +0x3201c.
-struct ControllerSetup {
-    unsigned char settings[8];
-    struct Player {
-        SMPPlayerData data;
-        unsigned char unknown10[4];
-    } players[4];
-};
-static inline ControllerSetup *ControllerSettings() {
-    return (ControllerSetup *)g_GameSettings.profile->unknown_3201c;
-}
-
 int ShellManager::Startup(char *screen) {
     unknown_1c = 1;
     g_ScreenWidth = CScreen::m_sWidth;
@@ -107,7 +95,7 @@ int ShellManager::Startup(char *screen) {
     ResetCoopJoinInfo(-1);
 
     if (g_bInMultiplayerMode) {
-        SetNumberJoyPads(g_GameSettings.profile->unknown_3201c[0]);
+        SetNumberJoyPads(g_GameSettings.profile->mpSetup.playerCount);
     } else if (g_bCoopMultiplayer) {
         SetNumberJoyPads(2);
     } else {
@@ -115,23 +103,23 @@ int ShellManager::Startup(char *screen) {
         if (shell && !g_GameSettings.WasLastGameSinglePlayer()) {
             g_inputMgr.controllerChecksEnabled = 0;
             unknown_3bc8 = 1;
-            int count = g_GameSettings.profile->unknown_3201c[0];
+            int count = g_GameSettings.profile->mpSetup.playerCount;
             int mask = 0;
             SetNumberJoyPads(count);
-            if (g_GameSettings.profile->field_32074 & 0x40000000) {
+            if (g_GameSettings.profile->mpSetup.flags & 0x40000000) {
                 for (int i = 0; i < count; ++i) {
-                    SMPPlayerData *player = &ControllerSettings()->players[i].data;
-                    g_inputMgr.SetController(i, player->unknown_e[1]);
-                    activeControllers[i] = player->unknown_e[1];
+                    SMPPlayerData *player = &MPSetup()->players[i];
+                    g_inputMgr.SetController(i, player->controllerPort);
+                    activeControllers[i] = player->controllerPort;
                     mask |= 1 << i;
                 }
-            } else if (g_GameSettings.profile->field_32074 & 0x08000000) {
+            } else if (g_GameSettings.profile->mpSetup.flags & 0x08000000) {
                 for (int i = 0; i < 2; ++i) {
-                    ControllerSetup *settings = ControllerSettings();
+                    SMPSetup *settings = MPSetup();
                     unsigned char index = g_GameSettings.profile->profileIndex[(unsigned char)i];
-                    SMPPlayerData *player = &settings->players[index].data;
-                    g_inputMgr.SetController(i, player->unknown_e[1]);
-                    coopJoin[i].port = player->unknown_e[1];
+                    SMPPlayerData *player = &settings->players[index];
+                    g_inputMgr.SetController(i, player->controllerPort);
+                    coopJoin[i].port = player->controllerPort;
                     mask |= 1 << i;
                 }
             }
@@ -1057,8 +1045,8 @@ void ShellManager::SetKeyboardString(const char *text) { strncpy(keyboardString,
 void ShellManager::SetStartMPDataFromShell() {
     MPSetup()->flags &= ~0x40000000;
     MPSetup()->flags |= 0x08000000;
-    g_GameSettings.profile->unknown_3201c[2] = 5;
-    g_GameSettings.profile->unknown_3201c[0] = 2;
+    g_GameSettings.profile->mpSetup.mission = 5;
+    g_GameSettings.profile->mpSetup.playerCount = 2;
     g_GameFlow.startingMP = 1;
     if (mpPlayerCount) g_GameSettings.profile->unknown_321e5 = mpPlayerCount;
 }

@@ -136,10 +136,11 @@ void PopUpMessageHandler::PopUpMessageHandler_Loop(float elapsed) {
         right = right * sx + left;
         subtitleTop = subtitleTop * sy + g_viewport.top;
         bottom = bottom * sy + g_viewport.top;
-        if ((!LocalCoopVerticalSplit && (g_GameSettings.profile->field_32074 & 0x10000000)) ||
-            (LocalCoopVerticalSplit && !(g_GameSettings.profile->field_32074 & 0x10000000))) {
+        if ((!LocalCoopVerticalSplit && (g_GameSettings.profile->mpSetup.flags & 0x10000000)) ||
+            (LocalCoopVerticalSplit && !(g_GameSettings.profile->mpSetup.flags & 0x10000000))) {
             Clear();
-            LocalCoopVerticalSplit = g_GameSettings.profile->verticalSplit;
+            // splitVertical, but sign-extended here, while the menu reads it as an unsigned bit.
+            LocalCoopVerticalSplit = g_GameSettings.profile->mpSetup.flags << 3 >> 31;
         }
     }
 
@@ -462,7 +463,7 @@ void PopUpMessageHandler::AddPopUpMessage(char *text, unsigned char placement, u
         message.Set_screenLocs((int)(CScreen::m_sWidthScale * 93.0),
                                (int)(CScreen::m_sHeightScale * 401.0));
         int top;
-        if (g_bCoopMultiplayer && !(g_GameSettings.profile->field_32074 & 0x10000000))
+        if (g_bCoopMultiplayer && !(g_GameSettings.profile->mpSetup.flags & 0x10000000))
             top = (int)(CScreen::m_sHeightScale * 412.0);
         else top = (int)(CScreen::m_sHeightScale * 401.0);
         message.Set_top(top);
