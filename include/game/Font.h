@@ -3,6 +3,10 @@
 // A scoped view of CFont and of the FONT record it holds. Method names come from the
 // original symbols; member names follow what the code does with them.
 #include "Color.h"
+#ifdef GAME_WHOLE_FILE
+#include "profile.h"
+#include <vector>
+#endif
 
 struct FONT {
     unsigned char unknown00[10];
@@ -40,8 +44,12 @@ public:
         char *name;
         int references;
     };
+#ifdef GAME_WHOLE_FILE
+    static _STL::vector<FontRef> fontRefs;
+#endif
     static void InitClass(CScreen *);
     static void ShutdownClass();
+    CFont();
     CFont(char *name);
     ~CFont();
     static FONT *CreateHandle(char *name);

@@ -1,0 +1,206 @@
+{
+  "id": "font",
+  "source": "src/game/font.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80066e14",
+      "size": 2360
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029a008",
+      "size": 40
+    },
+    {
+      "name": ".data",
+      "address": "0x802c1c50",
+      "size": 8
+    },
+    {
+      "name": ".bss",
+      "address": "0x802fb1f0",
+      "size": 16,
+      "type": 8
+    },
+    {
+      "name": ".ctors",
+      "address": "0x802959cc",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__5CFontPc",
+      "address": "0x80066e14",
+      "size": 88,
+      "binding": 1
+    },
+    {
+      "name": "_._5CFont",
+      "address": "0x80066e6c",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "InitClass__5CFontP7CScreen",
+      "address": "0x80066ec8",
+      "size": 132,
+      "binding": 1
+    },
+    {
+      "name": "CreateHandle__5CFontPc",
+      "address": "0x80066f4c",
+      "size": 584,
+      "binding": 1
+    },
+    {
+      "name": "DestroyHandle__5CFontP4FONT",
+      "address": "0x80067194",
+      "size": 256,
+      "binding": 1
+    },
+    {
+      "name": "ShutdownClass__5CFont",
+      "address": "0x80067294",
+      "size": 152,
+      "binding": 1
+    },
+    {
+      "name": "SetScreen__5CFontP7CScreen",
+      "address": "0x8006732c",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "DrawText__5CFontffPCc",
+      "address": "0x80067338",
+      "size": 232,
+      "binding": 1
+    },
+    {
+      "name": "DrawTextF__5CFontffPCce",
+      "address": "0x80067420",
+      "size": 216,
+      "binding": 1
+    },
+    {
+      "name": "SetColor__5CFontG6CColor",
+      "address": "0x800674f8",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "GetColor__5CFont",
+      "address": "0x80067508",
+      "size": 88,
+      "binding": 1
+    },
+    {
+      "name": "SetDepth__5CFontUi",
+      "address": "0x80067560",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "GetScale__5CFontRfT1",
+      "address": "0x80067574",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "SetScale__5CFontff",
+      "address": "0x80067590",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "SetJustification__5CFontUi",
+      "address": "0x800675a4",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "GetJustification__5CFont",
+      "address": "0x800675ac",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "GetRenderedSize__5CFontPCcRfT2",
+      "address": "0x800675b4",
+      "size": 116,
+      "binding": 1
+    },
+    {
+      "name": "ComputeJustification__5CFontRfT1PCc",
+      "address": "0x80067628",
+      "size": 184,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x800676e0",
+      "size": 64,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.__5CFont",
+      "address": "0x80067720",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "FONTstand": "0x80451224",
+    "__builtin_delete": "0x801a8990",
+    "_4EAGL.EAGLdriver": "0x802d2db8",
+    "FONT_installdriver": "0x802062ec",
+    "_4EAGL.EAGLdriverext": "0x802d2dcc",
+    "FONT_installdriverextensions": "0x802062f4",
+    "FONT_init": "0x80206364",
+    "reserve__Q24_STLt6vector2ZQ25CFont7FontRefZQ24_STLt9allocator1ZQ25CFont7FontRefUi": "0x8027a290",
+    "FONT_create": "0x802060b8",
+    "__builtin_new": "0x801a8910",
+    "FONT_destroy": "0x802060fc",
+    "_7CScreen.m_2dXScale": "0x802c1b90",
+    "_7CScreen.m_2dXDisp": "0x802c1b98",
+    "floorf": "0x80270940",
+    "_7CScreen.m_2dYScale": "0x802c1b94",
+    "_7CScreen.m_2dYDisp": "0x802c1b9c",
+    "FONT_drawtexta": "0x80206198",
+    "vsprintf": "0x80264dfc",
+    "FONT_getrecta": "0x802061e0"
+  },
+  "discarded_functions": [
+    "__5CFont",
+    "RemovedFunction__Fv"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "font.cpp",
+  "original_file_index": 456,
+  "discarded_local_functions": [
+    "RemovedFunction__Fv"
+  ]
+}

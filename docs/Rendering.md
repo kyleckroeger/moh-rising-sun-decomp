@@ -589,7 +589,7 @@ remain untested.
 models only the members these read (the table pointer at `+100` is not declared);
 `m_sFrameNum` is volatile because `GetVSyncs` stores and immediately reloads it.
 `CFont` keeps its `FONT` record at `+0`; `SetDepth` ignores its argument and stores 0.0.
-[`CFont::GetColor`](../src/game/font_getcolor.cpp) unpacks the font's 32-bit color, red in the high byte.
+[`CFont::GetColor`](../src/game/font.cpp) unpacks the font's 32-bit color, red in the high byte.
 `CSurfaceType` reads a 12-byte record table at `CDB+0x34`, guarded by the word at
 `CDB+0x20`; the record field names follow the accessors and the flags are bits 0 to 3 of
 its first halfword.
