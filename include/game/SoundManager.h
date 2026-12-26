@@ -119,22 +119,22 @@ class SoundEntry {
 };
 typedef char SoundEntrySizeCheck[sizeof(SoundEntry) == 0xd8 ? 1 : -1];
 
-// Bank-backed entry; the original constructor and destructor are inline.
+// An entry that plays from a bank.
 class SoundEntryBank : public SoundEntry {
   public:
     int field_d8;
     signed char field_dc; // Signed patch-table variation offset.
     SoundEntryBank() : field_d8(0), field_dc(0) {}
     SoundEntryBank(const SoundEntryBank &);
-    virtual ~SoundEntryBank();
+    virtual ~SoundEntryBank() {}
     void ResolveSlotNum();
-    virtual int GetTypeID() const;
+    virtual int GetTypeID() const { return 0; }
     virtual int Play();
     virtual void Clone(SoundEntry *) const;
-    virtual void UpdatePlayStatus();
+    virtual void UpdatePlayStatus() {}
     virtual int IsFinished();
     virtual void SetFade(float, float, bool);
-    virtual int CheckFade();
+    virtual int CheckFade() { return 0; }
     virtual int Stop();
     virtual void SetNormSndVol(float);
     virtual void SetSndPitch(int);
@@ -150,8 +150,8 @@ class SoundEntryStream : public SoundEntry {
 
     SoundEntryStream();
     SoundEntryStream(const SoundEntryStream &);
-    virtual ~SoundEntryStream();
-    virtual int GetTypeID() const;
+    virtual ~SoundEntryStream() {}
+    virtual int GetTypeID() const { return 1; }
     virtual int Play();
     virtual void Clone(SoundEntry *) const;
     virtual void UpdatePlayStatus();
@@ -224,7 +224,12 @@ struct SoundBankTable {
 enum EUberBankTypes { UberBankUnknown };
 class BankMan {
   public:
-    unsigned char unknown_0[0x118];
+    int banks[33];       // bank handles, -12: empty
+    void *headers[33];   // +0x84
+    int count;           // +0x108
+    int asyncLoading;    // +0x10c
+    int asyncBank;       // +0x110
+    int unknown_114;
     BankMan();
     int AddSoundBank(unsigned char *);
     void RemoveSoundBank(int);

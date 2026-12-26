@@ -3,7 +3,9 @@
 #include "profile.h"
 #include <map>
 #include "GameObjects.h"
-#include "SoundEntryStream.h"
+#include "SoundManager.h"
+#include "SND.h"
+#include "EACore.h"
 #include "PlacementNew.h"
 
 SoundEntryStream::SoundEntryStream() {
@@ -44,13 +46,13 @@ int SoundEntryStream::Play() {
 void SoundEntryStream::SetSndPitch(int value) { SNDSTRM_pitchmult(stream, value); }
 
 void SoundEntryStream::UpdatePlayStatus() {
-    int status[4];
-    unsigned int request[4];
-    SNDSTRM_status(stream, status);
-    SNDSTRM_requeststatus(status[1], request);
-    requestState = request[0];
-    remainingMs = request[2];
-    if (looping && status[0] == 1) {
+    SNDSTREAMSTATUS status;
+    SNDSTREAMREQUESTSTATUS request;
+    SNDSTRM_status(stream, &status);
+    SNDSTRM_requeststatus(status.request, &request);
+    requestState = request.state;
+    remainingMs = request.remaining;
+    if (looping && status.requests == 1) {
         int size;
         BIG_locateentryz(g_SoundMan.levelStreamHeader, 0, patch, &fileOffset, &size);
         SNDSYS_leavecritical();
@@ -134,10 +136,8 @@ int SoundEntryStream::Stop() {
     return result < 0 ? -1 : 0;
 }
 
-SoundEntryStream::~SoundEntryStream() {}
-int SoundEntryStream::GetTypeID() const { return 1; }
-
-void SoundEntryStream::SetNormSndVol(float gain) {
+// It was inline: it follows the class's own inline functions.
+inline void SoundEntryStream::SetNormSndVol(float gain) {
     int level = (int)((gain * g_SoundMan.soundVolume) * 127.0f + 0.5f);
     int clipped;
     if (!(level > 127)) {

@@ -6,7 +6,7 @@
 #include "GameSettings.h"
 #include "PackageHandlers.h"
 #include "Shell.h"
-#include "SoundEvents.h"
+#include "SoundAliasEvent.h"
 #include "StringCRC.h"
 #include <stdio.h>
 #include <string.h>

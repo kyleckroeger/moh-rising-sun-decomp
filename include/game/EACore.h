@@ -128,6 +128,8 @@ int FILE_size(const char* name);
 int FILE_sizez(const char* name);
 void* FILE_loadz(const char* name, int memflags);
 void* FILE_loadbigheader(const char* name, int memflags);
+/* a member of a big file by its name, or else its index: a pointer into a loaded file's header, or null */
+void* BIG_locateentryz(void* header, const char* name, int index, int* offset, int* size);
 
 void ASYNCFILE_init(int count, int flags);
 void ASYNCFILE_restore(void);

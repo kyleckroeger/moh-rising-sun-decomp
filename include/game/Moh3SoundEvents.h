@@ -4,7 +4,7 @@
 #ifndef GAME_WHOLE_FILE
 #pragma interface
 #endif
-#include "SoundEvents.h"
+#include "SoundAliasEvent.h"
 #include "SoundManager.h"
 #include "GameSoundEmitter.h"
 

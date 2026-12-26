@@ -1,7 +1,7 @@
 // Inline alias and parameter defaults for sound.cpp. See docs/Sound.md.
 #ifndef GAME_SOUND_PLAYBACK_INIT_H
 #define GAME_SOUND_PLAYBACK_INIT_H
-#include "SoundEvents.h"
+#include "SoundAliasEvent.h"
 
 inline SoundEvent::SoundEvent() : emitter(0), listener(0), field_08(0), field_1c(0) {
     for (int i = 3; i; --i)

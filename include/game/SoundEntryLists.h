@@ -4,8 +4,6 @@
 #include "PlacementNew.h"
 #include "SoundManager.h"
 
-inline SoundEntryBank::~SoundEntryBank() {}
-inline SoundEntryStream::~SoundEntryStream() {}
 
 // Bank and stream entries are constructed in place in reused list nodes.
 namespace dwi {

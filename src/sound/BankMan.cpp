@@ -1,42 +1,13 @@
-// A fragment of the original BankMan.cpp: the sound bank table. Names come from the symbol table. The
-// table has 33 slots of bank handles, with -12 marking an empty slot; other member names are inferred.
+// The loaded sound banks (BankMan.cpp): a table of 33 slots with bank handles. The names of the members are inferred.
+// AI-assisted reconstruction from GR8E69; see docs/Sound.md.
+#include "profile.h"
+#include <map>
+#include "GameObjects.h"
+#include "SoundManager.h"
+#include "SND.h"
 #include <string.h>
 
-extern "C" int SNDbankadd(int *bank, void *data);
-extern "C" int SNDbankheadersize(int);
-extern "C" int SNDbankheadercopy(void *buffer, int bank);
-extern "C" int SNDbankremove(int);
-extern "C" int SNDBANK_asyncdone();
-extern "C" int SNDBANK_asyncload(char *, int, void *, int, void *(*)(int));
 extern "C" void *DWI_alloc(const char *, int, int);
-
-enum EUberBankTypes { UberBankUnknown };
-
-class SoundEntryBank {
-  public:
-    unsigned char unknown00[0xac];
-    unsigned int slotMask; // +0xac
-    unsigned char unknownb0[0xdc - 0xb0];
-    signed char field_dc; // +0xdc; counts the empty slots passed.
-};
-
-class BankMan {
-  public:
-    BankMan();
-    int AddSoundBank(unsigned char *);
-    void RemoveSoundBanks();
-    void RemoveSoundBank(int);
-    int GetBankHandle(SoundEntryBank &);
-    int GetAsyncLoadStatus();
-    int LoadAsyncSoundBank(int, char *, void *, int, void *(*)(int));
-    int GetAsyncIsLoaded(EUberBankTypes);
-    int LoadAsyncSoundBank(int, char *, void *(*)(int));
-    int banks[33];
-    void *headers[33];      // +0x84
-    int count;              // +0x108
-    int asyncLoading;       // +0x10c
-    int asyncBank;          // +0x110
-};
 
 BankMan::BankMan() {
     count = 0;
@@ -86,7 +57,7 @@ void BankMan::RemoveSoundBank(int bank) {
 }
 
 int BankMan::GetBankHandle(SoundEntryBank &entry) {
-    unsigned int mask = entry.slotMask;
+    unsigned int mask = entry.bankMask;
     for (int i = 1; i <= 32; i++) {
         if ((unsigned int)(i - 31) <= 1 || asyncLoading != 1) {
             if (mask & (1 << (i - 1))) {

@@ -4268,7 +4268,6 @@ void BIFunc_PlaySoundAtOffset2(int **stack, void *object) {
 }
 
 // Belongs with the class; the original inlines it in the two alias queries below.
-inline SoundEntryBank::~SoundEntryBank() {}
 
 void BIFunc_IsAliasSoundLooping(int **stack, void *) {
     int *args = *stack - g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;

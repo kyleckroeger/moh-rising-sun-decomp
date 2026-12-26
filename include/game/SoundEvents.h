@@ -27,18 +27,5 @@ class SoundEvent {
     virtual void SetListener(Listener *);
 };
 
-class SoundAliasEvent : public SoundEvent {
-  public:
-    unsigned int alias; // +0x24; passed to cSoundMan::GetSoundEntries.
-    SoundAliasEvent();
-#ifdef GAME_WHOLE_FILE
-    virtual ~SoundAliasEvent() {}
-#else
-    virtual ~SoundAliasEvent();
-#endif
-    virtual int SendEvent();
-};
-
 typedef char SoundEventSizeCheck[sizeof(SoundEvent) == 36 ? 1 : -1];
-typedef char SoundAliasEventSizeCheck[sizeof(SoundAliasEvent) == 40 ? 1 : -1];
 #endif

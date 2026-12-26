@@ -2,17 +2,24 @@
   "id": "sound_BankMan",
   "source": "src/sound/BankMan.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
@@ -23,8 +30,8 @@
     },
     {
       "name": ".rodata",
-      "address": "0x802aa6d8",
-      "size": 28
+      "address": "0x802aa614",
+      "size": 224
     }
   ],
   "functions": [
@@ -84,15 +91,15 @@
     }
   ],
   "externals": {
-    "DWI_alloc": "0x801a8670",
-    "SNDBANK_asyncdone": "0x8021a3f0",
-    "SNDBANK_asyncload": "0x8021a3cc",
+    "memset": "0x80266778",
     "SNDbankadd": "0x80219610",
-    "SNDbankheadercopy": "0x8021a54c",
     "SNDbankheadersize": "0x8021a5c0",
+    "DWI_alloc": "0x801a8670",
+    "SNDbankheadercopy": "0x8021a54c",
     "SNDbankremove": "0x8021a748",
     "__builtin_vec_delete": "0x801a89b0",
-    "memset": "0x80266778"
+    "SNDBANK_asyncdone": "0x8021a3f0",
+    "SNDBANK_asyncload": "0x8021a3cc"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

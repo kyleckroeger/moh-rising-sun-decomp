@@ -22,12 +22,6 @@
       "size": 52
     },
     {
-      "name": ".gnu.linkonce.d._vt.15SoundAliasEvent",
-      "address": "0x802ead68",
-      "size": 64,
-      "target_name": ".data"
-    },
-    {
       "name": ".gnu.linkonce.d._vt.10SoundEvent",
       "address": "0x802e4ce8",
       "size": 64,
@@ -43,8 +37,6 @@
     }
   ],
   "externals": {
-    "_._15SoundAliasEvent": "0x80167b30",
-    "SendEvent__15SoundAliasEvent": "0x801679b0",
     "UpdateEvent__10SoundEventUi": "0x80283618",
     "EndEvent__10SoundEventUi": "0x80283620",
     "SetEmitter__10SoundEventP12SoundEmitter": "0x80283628",
