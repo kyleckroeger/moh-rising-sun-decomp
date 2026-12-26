@@ -152,7 +152,7 @@ class OnlineMenuTests(unittest.TestCase):
             self.assertEqual(memory(r, SETUP, 1), b"\1")
 
     def test_online_profile_fallback_and_opposing_skin(self):
-        for r in self.machines("handler_onlineoptions_ctor"):
+        for r in self.machines("frontend_handlerOnlineOptions"):
             r.wr(OBJ + 0x54, *range(30))
             r.cstring(PROFILE, "Test")
             r.u.mem_write(PROFILE + 0xC4E1, bytes([2, 3]))

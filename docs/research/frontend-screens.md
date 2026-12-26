@@ -172,7 +172,7 @@ measurements.
 | `handler_coop_split` | 2 | 344 | 90.38% | 59 |
 | `frontend_handlerLoadGame` | 1 | 600 | 86.79% | 526 |
 | `handler_object_lists` | 4 | 968 | 77.13% | 699 |
-| `handler_online_skin` | 1 | 140 | 32.14% | 128 |
+| `frontend_handlerOnlineOptions` | 1 | 140 | 32.14% | 128 |
 | `frontend_handlerCoopProfile` | 1 | 628 | 91.36% | 241 |
 | `frontend_handlerVirtualKeyboard` | 1 | 588 | 86.77% | 200 |
 | `shell_control_masks` | 2 | 724 | 77.90% | 556 |

@@ -168,7 +168,6 @@
     ".rodata.pool_802b4a74": ["0x802b4a74", 144, null],
     ".rodata.pool_802b4d34": ["0x802b4d34", 184, null],
     ".rodata.pool_802b5448": ["0x802b5448", 260, null],
-    ".rodata.pool_802b5764": ["0x802b5764", 116, null],
     ".rodata.pool_802b58c0": ["0x802b58c0", 116, null],
     ".rodata.pool_802b5968": ["0x802b5968", 116, null],
     ".rodata.pool_802b5c58": ["0x802b5c58", 252, null],
@@ -398,8 +397,6 @@
     ".data.g_DefaultLights": ["0x802c4b54", 192],
     ".data.padFlags": ["0x802c59a8", 72],
     ".data.analogEquivalence": ["0x802c5c50", 36],
-    ".data.handlerOnlineOptions_skinLock": ["0x802c5ca8", 108, "skinLock"],
-    ".data.handlerOnlineOptions_NumLockSkins": ["0x802c5d14", 4, "NumLockSkins"],
     ".data._Q28EAGLAnim17MemoryPoolManager.gFreeListSize": ["0x802d2e60", 50]
   },
   "constants": {
