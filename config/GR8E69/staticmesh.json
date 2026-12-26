@@ -7,7 +7,6 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates",
     "-fno-static-dtors",
     "-DGAME_WHOLE_FILE"
   ],
@@ -65,6 +64,30 @@
       "name": ".gnu.linkonce.t.Reset__15TLT_FindExtData",
       "address": "0x8028ffc4",
       "size": 28,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._M_insert__Q24_STLt8_Rb_tree5ZP10StaticMeshZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeZQ24_STLt4less1ZP10StaticMeshZQ24_STLt9allocator1ZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapePQ24_STL18_Rb_tree_node_baseT1RCQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeT1",
+      "address": "0x8028f940",
+      "size": 604,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.insert_unique__Q24_STLt8_Rb_tree5ZP10StaticMeshZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeZQ24_STLt4less1ZP10StaticMeshZQ24_STLt9allocator1ZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeRCQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShape",
+      "address": "0x8028fb9c",
+      "size": 280,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.insert_unique__Q24_STLt8_Rb_tree5ZP10StaticMeshZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeZQ24_STLt4less1ZP10StaticMeshZQ24_STLt9allocator1ZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeRCQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShape",
+      "address": "0x8028fcb4",
+      "size": 620,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._M_erase__Q24_STLt8_Rb_tree5ZP10StaticMeshZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeZQ24_STLt4less1ZP10StaticMeshZQ24_STLt9allocator1ZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapePQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShape",
+      "address": "0x8028ff20",
+      "size": 164,
       "target_name": ".text"
     }
   ],
@@ -262,6 +285,30 @@
       "binding": 0
     },
     {
+      "name": "_M_insert__Q24_STLt8_Rb_tree5ZP10StaticMeshZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeZQ24_STLt4less1ZP10StaticMeshZQ24_STLt9allocator1ZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapePQ24_STL18_Rb_tree_node_baseT1RCQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeT1",
+      "address": "0x8028f940",
+      "size": 604,
+      "binding": 1
+    },
+    {
+      "name": "insert_unique__Q24_STLt8_Rb_tree5ZP10StaticMeshZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeZQ24_STLt4less1ZP10StaticMeshZQ24_STLt9allocator1ZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeRCQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShape",
+      "address": "0x8028fb9c",
+      "size": 280,
+      "binding": 1
+    },
+    {
+      "name": "insert_unique__Q24_STLt8_Rb_tree5ZP10StaticMeshZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeZQ24_STLt4less1ZP10StaticMeshZQ24_STLt9allocator1ZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeRCQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShape",
+      "address": "0x8028fcb4",
+      "size": 620,
+      "binding": 1
+    },
+    {
+      "name": "_M_erase__Q24_STLt8_Rb_tree5ZP10StaticMeshZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeZQ24_STLt4less1ZP10StaticMeshZQ24_STLt9allocator1ZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapePQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShape",
+      "address": "0x8028ff20",
+      "size": 164,
+      "binding": 1
+    },
+    {
       "name": "Reset__15TLT_FindExtData",
       "address": "0x8028ffc4",
       "size": 28,
@@ -271,10 +318,8 @@
   "externals": {
     "__Q29Serialize2InPcUi": "0x801ac45c",
     "__builtin_new": "0x801a8910",
-    "_M_erase__Q24_STLt8_Rb_tree5ZPCvZQ24_STLt4pair2ZCPCvZUiZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCPCvZUiZQ24_STLt7greater1ZPCvZQ24_STLt9allocator1ZQ24_STLt4pair2ZCPCvZUiPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCPCvZUi": "0x8027ab0c",
     "__builtin_delete": "0x801a8990",
     "__9AnimShapeRC9AnimShape": "0x8006a5b4",
-    "insert_unique__Q24_STLt8_Rb_tree5ZP10StaticMeshZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeZQ24_STLt4less1ZP10StaticMeshZQ24_STLt9allocator1ZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeRCQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShape": "0x8028fcb4",
     "_._9AnimShape": "0x8006a79c",
     "TLT_LoadFileFromLevelBigFile__FPCcPi": "0x801a9634",
     "__9AnimShapeR9ShapeFile": "0x8006a568",
@@ -299,7 +344,6 @@
     "TLT_FindFirstExtension__FR15TLT_FindExtDataPc": "0x801aa154",
     "RegisterVar__Q24EAGL13DynamicLoaderPCcPv": "0x801eb030",
     "TLT_FindNextExtension__FR15TLT_FindExtData": "0x801aa1bc",
-    "_M_erase__Q24_STLt8_Rb_tree5ZP10StaticMeshZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeZQ24_STLt4less1ZP10StaticMeshZQ24_STLt9allocator1ZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapePQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShape": "0x8028ff20",
     "__Q34EAGL5Model19ModelShape_iteratorPii": "0x8028ffe0",
     "GetMemoryImageSize__CQ212EAGLInternal8BitField": "0x801eb7c4",
     "GetBit__CQ212EAGLInternal8BitFieldi": "0x801eb78c",
@@ -329,6 +373,12 @@
     "__Q44EAGL5Model10ModelShape12TAR_iteratorPPciiiPQ212EAGLInternal8BitField",
     "__ml__CQ44EAGL5Model10ModelShape12TAR_iterator",
     "_vt.Q29Serialize3Any",
-    "_._Q29Serialize3Any"
+    "_._Q29Serialize3Any",
+    "_M_erase__Q24_STLt8_Rb_tree5ZPCvZQ24_STLt4pair2ZCPCvZUiZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCPCvZUiZQ24_STLt7greater1ZPCvZQ24_STLt9allocator1ZQ24_STLt4pair2ZCPCvZUiPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCPCvZUi",
+    "_Rotate_left__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
+    "_Rotate_right__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
+    "_Rebalance__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
+    "_M_decrement__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base",
+    "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base"
   ]
 }
