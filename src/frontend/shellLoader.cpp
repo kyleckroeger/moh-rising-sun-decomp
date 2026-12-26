@@ -1,7 +1,12 @@
+// shellLoader.cpp: the shell's sprites and fonts, loaded from the pause big file and kept by name.
 // AI-assisted reconstruction from GR8E69. See docs/Frontend.md.
+#include "profile.h"
+#include <map>
+#include "FEngStandard.h"
 #include "ShellLoaderMaps.h"
 #include "FengInterface.h"
 #include "Screen.h"
+
 char *TLT_GetPauseBigFile();
 char *TLT_LoadFileFromBigFile(char *, const char *, int *);
 

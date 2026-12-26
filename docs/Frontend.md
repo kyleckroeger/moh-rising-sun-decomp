@@ -325,7 +325,7 @@ and the names of fields and inline helpers are reconstruction choices.
 | `0x8017d348` CFengInterface simple images, textured images and text | 3 | 1,812 |
 | `0x80187050` PackageHandler destructor | 1 | 52 |
 
-The [loader](../src/frontend/shell_loader.cpp) gets its big-file pointer from
+The [loader](../src/frontend/shellLoader.cpp) gets its big-file pointer from
 `TLT_GetPauseBigFile`. It removes the directory prefix through the last
 backslash, changes the extension at the first dot and uses the resulting name
 as the cache key. The two 16-byte maps start at offsets 4 and 20. Their erase
