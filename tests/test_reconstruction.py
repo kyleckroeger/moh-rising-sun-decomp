@@ -76,7 +76,7 @@ class SourceVerification(unittest.TestCase):
                     verify_unit(self.original, Elf32(data), changed)
 
     def test_dynamic_static_guard_storage_is_still_owned(self):
-        unit = self.by_name['memcardpopup_class']
+        unit = self.by_name['frontend_MemoryCardPopup']
         for mutation in ('size', 'address', 'binding', 'guard_index'):
             with self.subTest(mutation=mutation):
                 data = bytearray(self.linked(unit['id']))

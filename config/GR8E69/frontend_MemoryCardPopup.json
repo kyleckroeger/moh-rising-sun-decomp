@@ -1,35 +1,48 @@
 {
-  "id": "memcardpopup_class",
-  "source": "src/frontend/memcardpopup_class.cpp",
+  "id": "frontend_MemoryCardPopup",
+  "source": "src/frontend/MemoryCardPopup.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE",
+    "-fshort-wchar"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
       "address": "0x801a3de8",
-      "size": 1272
+      "size": 2288
     },
     {
       "name": ".rodata",
-      "address": "0x802b6810",
-      "size": 212
+      "address": "0x802b6720",
+      "size": 564
+    },
+    {
+      "name": ".data",
+      "address": "0x802c5d78",
+      "size": 4
     },
     {
       "name": ".bss",
       "address": "0x803f502c",
-      "size": 20,
+      "size": 64,
       "type": 8
     }
   ],
@@ -81,24 +94,56 @@
       "address": "0x801a41dc",
       "size": 260,
       "binding": 1
+    },
+    {
+      "name": "Display__16CMemoryCardPopupPCUwN41",
+      "address": "0x801a42e0",
+      "size": 340,
+      "binding": 1
+    },
+    {
+      "name": "RequestReply__16CMemoryCardPopup",
+      "address": "0x801a4434",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "GetReply__16CMemoryCardPopup",
+      "address": "0x801a4488",
+      "size": 24,
+      "binding": 1
+    },
+    {
+      "name": "ShowSelections__16CMemoryCardPopup",
+      "address": "0x801a44a0",
+      "size": 452,
+      "binding": 1
+    },
+    {
+      "name": "HideSelections__16CMemoryCardPopup",
+      "address": "0x801a4664",
+      "size": 116,
+      "binding": 1
     }
   ],
   "externals": {
     "DWI_alloc": "0x801a8670",
-    "_16CMemoryCardPopup.s_pInstance": "0x802c5d78",
     "__14CSaveGamePopupPCc": "0x801a219c",
     "_vt.16CMemoryCardPopup": "0x802ebeb0",
     "FindObject__C7FEnginePCcT1": "0x8004d430",
     "__as__12FEWideStringPCc": "0x80056ab8",
     "sprintf": "0x80263a3c",
-    "HideSelections__16CMemoryCardPopup": "0x801a4664",
     "_._14CSaveGamePopup": "0x801a22e8",
     "FEHashUpper__FPCc": "0x800499a4",
     "_vt.10SoundEvent": "0x802e4ce8",
     "_vt.15SoundAliasEvent": "0x802ead68",
     "g_GameFlow": "0x802f9ce0",
     "GetStringCRC__FPCc": "0x801acb98",
-    "SendEvent__15SoundAliasEvent": "0x801679b0"
+    "SendEvent__15SoundAliasEvent": "0x801679b0",
+    "SetString__14CSaveGamePopupP8FEStringPCUwb": "0x801a2ccc",
+    "g_Shell": "0x802f4420",
+    "GetCombinedJoyPadActiveMask__C12ShellManager": "0x801812d8",
+    "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

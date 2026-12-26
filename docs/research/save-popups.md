@@ -51,7 +51,7 @@ These are measurements of complete native functions, not correctness scores.
 
 `CMemoryCardPopup::OnPush` reuses the constructor's empty string at `0x802b6854`.
 The constructor/class fragment, new UI handler, existing sound handler and new
-OnPush are therefore compiled as one exact `memcardpopup_class` unit. Its text is
+OnPush are therefore compiled as one exact `frontend_MemoryCardPopup` unit. Its text is
 `0x801a3de8..0x801a42e0`; its complete 212-byte read-only pool begins at
 `0x802b6810`. The old `memcardpopup_events` unit is removed. All six previously
 accepted functions retain their exact bytes and addresses.
@@ -163,7 +163,7 @@ batch does not change that limitation.
 
 ## Display follow-up
 
-[`CMemoryCardPopup::Display`](../../src/frontend/memcardpopup_display.cpp)
+[`CMemoryCardPopup::Display`](../../src/frontend/MemoryCardPopup.cpp)
 now matches all 340 bytes at `0x801a42e0`. After setting the main text it
 clears the four selection flags. Before calling `SetString` for any label,
 it compares all four option pointers with null. The first three results

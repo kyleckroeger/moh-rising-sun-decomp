@@ -295,7 +295,7 @@ class PopupListTests(unittest.TestCase):
     def test_popup_update(self):self.cases('savepopup_update',itertools.product([0,1],[0,1],[-1.25,0,0.125,2.5]),popup_update)
     def test_popup_lifecycle(self):self.cases('savepopup_lifecycle',[0,1,5],popup_lifecycle)
     def test_duplicates(self):self.cases('frontend_handlerOnlineFavorites',[[],['a'],['a','a','a'],['a','b','a','b'],['',''],[None,'a',None,'a']],duplicates)
-    def test_selections(self):self.cases('memorycard_selections',itertools.product([0,1],repeat=4),selections)
+    def test_selections(self):self.cases('frontend_MemoryCardPopup',itertools.product([0,1],repeat=4),selections)
     def test_joypad(self):self.cases('shell_joypad_mask',itertools.product([0,1],[0,1],[-1,0,8],[-64,-63,0,63,64],[-64,0,64],[0,255]),joypad)
     def test_slider(self):self.cases('frontend_slider',itertools.product([-1.0,0.0,0.5,2.0],[(1,2,3),(-4,2,-6)],[(0,0,0),(4,-2,8)]),slider)
     def test_render_contexts(self):self.cases('shell_render_contexts',itertools.product(['matrix','color','copy'],[1,2],[0,1,3]),render)

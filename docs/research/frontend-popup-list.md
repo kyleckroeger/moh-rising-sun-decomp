@@ -52,7 +52,7 @@ the table keeps the original measurements.
 | `shell_render_contexts` | 5 | 1,172 | 90.333336–99.990000% |
 | `shell_joypad_mask` | 1 | 292 | 76.438354% |
 | `frontend_handlerBonusOptions` | 1 | 944 | 69.728810% |
-| `memorycard_selections` | 2 | 568 | 90.778760%, 99.990000% |
+| `frontend_MemoryCardPopup` | 2 | 568 | 90.778760%, 99.990000% |
 | `frontend_slider` | 1 | 180 | 63.200000% |
 
 Similarity is an instruction-comparison measure, not exact credit or evidence of

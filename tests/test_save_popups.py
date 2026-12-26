@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def directory(unit):
-    unit = {'memcardpopup_ui':'memcardpopup_class', 'memcardpopup_push':'memcardpopup_class'}.get(unit, unit)
+    unit = {'memcardpopup_ui':'frontend_MemoryCardPopup', 'memcardpopup_push':'frontend_MemoryCardPopup'}.get(unit, unit)
     return ppc.built_unit(unit)
 
 
@@ -380,7 +380,7 @@ class SavePopupTests(unittest.TestCase):
     def test_wrap(self):self.cases('savepopup_setstring',itertools.product([None,'','a','a'*80,' '*45,'hello world '*12,'a\xa0b '*25,'A'*37+' '+'B'*40,'語文 '+ 'x '*70],[0,1]),text_wrap)
     def test_ui(self):self.cases('memcardpopup_ui',itertools.product([0,1],['Pad_Button%d'%i for i in range(4)]+['Other'],[0,1]),popup_ui)
     def test_push(self):self.cases('memcardpopup_push',range(32),popup_push)
-    def test_display(self):self.cases('memcardpopup_display',itertools.product([0,5,10,15],range(16),[0,1]),popup_display)
+    def test_display(self):self.cases('frontend_MemoryCardPopup',itertools.product([0,5,10,15],range(16),[0,1]),popup_display)
     def test_keyboard_create(self):self.cases('keyboardpopup_create',itertools.product([0,1],[1,3]),keyboard_create)
     def test_keyboard_ui(self):self.cases('keyboardpopup_ui',itertools.product(list('ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890.@')+['Underscore','Backspace','Clear Profile Name','Text Entry Done','Text Entry Setup','Game Name Aborted','Other'],['','TEST'],[0,3]),keyboard_ui)
     def test_instance(self):self.cases('languagescreen_instance',[0,1],language_instance)
