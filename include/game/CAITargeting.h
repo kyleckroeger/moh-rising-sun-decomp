@@ -1,9 +1,6 @@
 // AI-assisted reconstruction from GR8E69. See docs/Targeting.md.
 #ifndef GAME_CAITARGETING_H
 #define GAME_CAITARGETING_H
-#ifndef GAME_WHOLE_FILE
-#pragma interface
-#endif
 #include "CAIModule.h"
 #include "AIAim.h"
 #include "CAITarget.h"

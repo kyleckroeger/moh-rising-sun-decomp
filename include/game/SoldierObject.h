@@ -3,9 +3,6 @@
 // 0x802e5400; return types and member names are descriptive, or Frontline's where a comment says so.
 #ifndef GAME_SOLDIER_OBJECT_H
 #define GAME_SOLDIER_OBJECT_H
-#ifndef GAME_WHOLE_FILE
-#pragma interface
-#endif
 #include "AnimObject.h"
 #ifdef GAME_ANIMATION_TYPES
 #include "AimModifier.h"

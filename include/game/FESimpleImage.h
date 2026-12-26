@@ -10,10 +10,8 @@ class FESimpleImage : public FEObject {
     virtual ~FESimpleImage();
     virtual FEObject *Clone(bool);
 };
-#ifdef GAME_WHOLE_FILE
 inline FESimpleImage::~FESimpleImage() {}
 inline FEObject *FESimpleImage::Clone(bool deep) {
     return new ("source/FEngine/FESimpleImage.h:30") FESimpleImage(*this, deep);
 }
-#endif
 #endif

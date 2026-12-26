@@ -9,9 +9,7 @@ class FEColoredImage : public FEImage {
     FEColoredImage(const FEColoredImage &source, bool deep) : FEImage(source, deep) {}
     virtual FEObject *Clone(bool);
 };
-#ifdef GAME_WHOLE_FILE
 inline FEObject *FEColoredImage::Clone(bool deep) {
     return new ("source/FEngine/FEColoredImage.h:43") FEColoredImage(*this, deep);
 }
-#endif
 #endif

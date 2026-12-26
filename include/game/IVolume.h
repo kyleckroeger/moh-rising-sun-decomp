@@ -3,9 +3,6 @@
 // together in table order, as one group outside any .cpp's own methods.
 #ifndef GAME_IVOLUME_H
 #define GAME_IVOLUME_H
-#ifndef GAME_WHOLE_FILE // A whole file with a volume's class table emits its own weak copies of these inlines, as in the original.
-#pragma interface
-#endif
 #include "CVector3.h"
 
 class CCollision;

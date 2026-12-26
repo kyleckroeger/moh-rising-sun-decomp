@@ -13,10 +13,8 @@ class FEMovie : public FEObject {
     virtual FEObject *Clone(bool);
     unsigned long unknown_58; // +0x58
 };
-#ifdef GAME_WHOLE_FILE
 inline FEMovie::~FEMovie() {}
 inline FEObject *FEMovie::Clone(bool deep) {
     return new ("source/FEngine/FEMovie.h:34") FEMovie(*this, deep);
 }
-#endif
 #endif

@@ -3,9 +3,6 @@
 // 0x802e6c50 and 0x802e6fe8; member names are descriptive.
 #ifndef GAME_HIER_OBJECT_H
 #define GAME_HIER_OBJECT_H
-#ifndef GAME_WHOLE_FILE
-#pragma interface
-#endif
 #include "AttachableObject.h"
 #include "CSGVolume.h"
 #include "EALATask.h"

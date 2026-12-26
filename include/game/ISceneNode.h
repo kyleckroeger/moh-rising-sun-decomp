@@ -2,9 +2,6 @@
 // that do not hold the strings of the scene's containers; SceneNode.h adds the moving nodes and the scene.
 #ifndef MOH_ISCENENODE_H
 #define MOH_ISCENENODE_H
-#ifndef GAME_WHOLE_FILE
-#pragma interface // A fragment must not emit the class table; whole files emit weak copies of it.
-#endif
 #include "ObserverTypes.h"
 
 class CBullet;
@@ -124,7 +121,6 @@ class ISceneNode : public IObserver {
     virtual void SerializeSaveData();
 };
 
-#ifdef GAME_WHOLE_FILE
 // Every virtual is inline in the original: each file that needs the class table emits weak copies of them, and their
 // constants stay in its pool. See "Weak copies" in docs/WholeFiles.md. The linker kept those of
 // src/game/Screen.cpp.
@@ -218,5 +214,4 @@ inline CAIObject *ISceneNode::GetAIObject() { return 0; }
 inline void ISceneNode::SetAttachedLight(CLight *, const CVector3 &) {}
 inline CLight *ISceneNode::GetAttachedLight() const { return 0; }
 inline void ISceneNode::SerializeSaveData() {}
-#endif
 #endif

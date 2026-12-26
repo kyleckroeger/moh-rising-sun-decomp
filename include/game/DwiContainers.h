@@ -9,7 +9,6 @@ extern "C" void *DWI_allocalign(const char *, unsigned int, int, int);
 
 namespace dwi {
 
-#ifdef GAME_WHOLE_FILE
 // The one allocation call behind every container. The label is in each original file that includes this
 // header, whether or not it allocates, so the original was an ordinary inline. Its name is inferred.
 inline void *AllocateMemory(int size) {
@@ -23,7 +22,6 @@ template <class T> inline void Allocate(fast_vec<T> &v, int capacity) {
     v.capacity = capacity;
     v.owned = 1;
 }
-#endif
 
 template <class T> inline void Exchange(T &a, T &b) {
     T t = a;
@@ -82,11 +80,7 @@ template <class T> class list {
 
     list() : count(0), capacity(0), pool(0), freeList(0) { owned = 1; }
     static list_node<T> *AllocateNodes(int size) {
-#ifdef GAME_WHOLE_FILE
         return (list_node<T> *)AllocateMemory(size * sizeof(list_node<T>));
-#else
-        return (list_node<T> *)DWI_allocalign("source/tl/dwi_memory.h:56", size * sizeof(list_node<T>), 16, 1024);
-#endif
     }
     template <class I> list(int size, I first, I last) : count(0), capacity(size), pool(AllocateNodes(capacity)), freeList(0) {
         owned = 1;

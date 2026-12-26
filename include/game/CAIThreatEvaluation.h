@@ -1,9 +1,6 @@
 // AI-assisted reconstruction from GR8E69. See docs/Behaviors.md.
 #ifndef GAME_CAITHREAT_EVALUATION_H
 #define GAME_CAITHREAT_EVALUATION_H
-#ifndef GAME_WHOLE_FILE
-#pragma interface
-#endif
 #include "CAIModule.h"
 #include "CBehavior.h"
 #include "CVector3.h"

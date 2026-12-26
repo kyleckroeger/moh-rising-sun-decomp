@@ -10,9 +10,7 @@ class CCoverPoint {
   public:
     CCoverPoint();
     void InitFlags();
-#ifdef GAME_WHOLE_FILE
     int CheckLineCollision(const CVector3 &, const CVector3 &, CVector3 &) const; // Stand-in; see CoverPoint.cpp.
-#endif
     int GetStyle() const;
     void GetModifiedPosition(CVector3 &) const;
     CVector3 GetPeekLocation();

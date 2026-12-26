@@ -20,7 +20,5 @@ class CAnyStaticMesh {
     int type;
     unsigned char storage[40];
 };
-#ifdef GAME_WHOLE_FILE
 inline CStaticMesh *CAnyStaticMesh::ptr() { return type < 0 ? 0 : (CStaticMesh *)storage; }
-#endif
 #endif

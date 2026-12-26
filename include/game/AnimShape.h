@@ -72,9 +72,7 @@ class AnimShape {
     void AdvanceFrames(float);
     void SetFrame(float);
     void StepToNextFrame();
-#ifdef GAME_WHOLE_FILE
     void StepToPreviousFrame(); // Stand-in; see anim_texture.cpp.
-#endif
     void RebindTARs();
 };
 #endif

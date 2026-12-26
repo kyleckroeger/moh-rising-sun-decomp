@@ -1,9 +1,6 @@
 // AI-assisted GR8E69 interface. See docs/research/base-destructors.md.
 #ifndef GAME_SERIALIZEANY_H
 #define GAME_SERIALIZEANY_H
-#ifndef GAME_WHOLE_FILE // A split unit leaves the table and the destructor to the unit that owns them.
-#pragma interface
-#endif
 namespace Serialize {
 class Any {
   public:

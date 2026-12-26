@@ -1,9 +1,6 @@
 // AI-assisted reconstruction from GR8E69; see docs/Weapons.md.
 #ifndef GAME_WEAPON_H
 #define GAME_WEAPON_H
-#ifndef GAME_WHOLE_FILE
-#pragma interface
-#endif
 #include "CVector3.h"
 #include "SceneObjects.h"
 #include "ObjCreateDummy.h"
@@ -99,23 +96,16 @@ class CWeapon : public CStaticObject {
     // of four dropped inlines around GetPosition's: 0, 1, 1, (1), 0. A 1 is what copying a vector needs. Callers such as
     // PlayerCommit.cpp and BotStrafeEnemy.cpp write the same code out, and matched with calls to these. The names, and which
     // 0 belongs to which function, are guesses. Use them when those files are whole.
-#ifdef GAME_WHOLE_FILE
     bool CanFire() const { return field_310 <= 0.0f; }
-#endif
     void Update(float, bool);
     void ConfigMuzzleFlash();
     unsigned int GetMuzzleFlashStatus();
     void CreateMuzzlePuff(int, const CMatrix &);
-#ifdef GAME_WHOLE_FILE
     void SetFireDirection(const CVector3 &v) { direction = v; }
     void SetFirePosition(const CVector3 &v) { position = v; }
     virtual CWeapon *AsWeaponObject() { return this; }
     virtual void GetPosition(CVector3 &v) const { v = position; }
     void ClearFireTimer() { field_310 = 0.0f; }
-#else
-    virtual CWeapon *AsWeaponObject();
-    virtual void GetPosition(CVector3 &) const;
-#endif
     void StartReloading();
     void ReloadSingle();
     void DoneReloading();

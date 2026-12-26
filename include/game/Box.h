@@ -2,9 +2,6 @@
 // header name is a project choice.
 #ifndef GAME_BOX_H
 #define GAME_BOX_H
-#ifndef GAME_WHOLE_FILE
-#pragma interface
-#endif
 #include "Volume.h"
 
 class CVolBox : public IVolume {
@@ -29,7 +26,6 @@ class CVolBox : public IVolume {
     virtual void GetExtents(CVector3 &, CVector3 &) const;
     virtual EClsnState TestCollision(const CCSGVolume &, CCollision &, bool) const;
     // The half sizes and the frame, as CCDBVolBox's constructor fills them; names descriptive.
-#ifdef GAME_WHOLE_FILE
     // Inline in the class: box.cpp emits them all with the class table, and their constants end its pool in this order,
     // 1.0f for each function that copies a vector. Which of the vector functions comes where is not proven.
     CVolBox() {}
@@ -64,17 +60,6 @@ class CVolBox : public IVolume {
     CVector3 GetAxis(int i) const { return (&axisX)[i]; }
     CVector3 UnknownVector1() const { return center; }
     CVector3 UnknownVector2() const { return center; }
-#endif
-#else
-    CVolBox() {}
-    CVolBox(const CVolBox &);
-    CVolBox &operator=(const CVolBox &); // Body in BoxSetters.h.
-    // Bodies in BoxSetters.h.
-    void SetBasis(const CVector3 &x, const CVector3 &y, const CVector3 &z);
-    void SetWidth(float w);
-    void SetDepth(float d);
-    void SetHeight(float h);
-    void SetCenter(const CVector3 &c);
 #endif
     // Consecutive words at +4, +8, +12. The copy constructor loads them individually.
     float halfWidth, halfDepth, halfHeight;

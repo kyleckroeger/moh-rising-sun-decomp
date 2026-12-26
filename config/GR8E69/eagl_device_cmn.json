@@ -9,7 +9,6 @@
     "-fno-exceptions",
     "-fno-implicit-templates",
     "-fno-static-dtors",
-    "-DGAME_WHOLE_FILE",
     "-finline-functions"
   ],
   "include_dirs": [

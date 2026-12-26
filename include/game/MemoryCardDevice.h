@@ -3,9 +3,6 @@
 // slots from the class table; member names are inferred.
 #ifndef GAME_MEMORY_CARD_DEVICE_H
 #define GAME_MEMORY_CARD_DEVICE_H
-#ifndef GAME_WHOLE_FILE
-#pragma interface
-#endif
 #include "CardHandle.h"
 #include "Realmc.h"
 // CMCDevice's destructor stores no table of a base class, so this one declares no destructor.
@@ -34,11 +31,7 @@ class CMCDevice : public CMemoryCard::Device {
     mutable bool justInserted, justRemoved; // +0x98
     CMCDevice();
     CMCDevice(Realmc::Interface *, unsigned int, unsigned int);
-#ifdef GAME_WHOLE_FILE
     virtual ~CMCDevice() {}
-#else
-    virtual ~CMCDevice();
-#endif
     static void Init(Realmc::Interface *);
     static int GetCount();
     static CMCDevice *GetDevice(unsigned int);
@@ -49,16 +42,11 @@ class CMCDevice : public CMemoryCard::Device {
     virtual int IsAvailable() const;
     virtual int WasJustInserted() const;
     virtual int WasJustRemoved() const;
-#ifdef GAME_WHOLE_FILE
     virtual void GetStats(unsigned int &free, unsigned int &total) const {
         free = freeBlocks;
         total = totalBlocks;
     }
     virtual int GetStatus() const { return status; }
-#else
-    virtual void GetStats(unsigned int &, unsigned int &) const;
-    virtual int GetStatus() const;
-#endif
     virtual const char *GetStatusText() const;
     virtual void IssueCache();
     virtual int CheckCache();

@@ -4,13 +4,8 @@
 #define GAME_SERIALIZABLE_H
 #include "SerializeAny.h"
 
-// The small members are defined in the classes, as in the original. Units that are still fragments only see them
-// declared, because the unit that owns the bodies is separate.
-#ifdef GAME_WHOLE_FILE
+// The small members are defined in the classes, as in the original.
 #define IN_CLASS(body) body
-#else
-#define IN_CLASS(body) ;
-#endif
 
 // Serialized objects restore their tables through a NoInit constructor, so they have no constructing base.
 class Serializable {

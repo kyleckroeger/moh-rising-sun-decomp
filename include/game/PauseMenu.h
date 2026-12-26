@@ -2,9 +2,6 @@
 // member names describe what its methods do with them.
 #ifndef GAME_PAUSE_MENU_H
 #define GAME_PAUSE_MENU_H
-#ifndef GAME_WHOLE_FILE
-#pragma interface
-#endif
 class FEObject;
 class FEPackage;
 class CUnplugged {

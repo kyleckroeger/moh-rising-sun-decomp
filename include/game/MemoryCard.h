@@ -1,22 +1,8 @@
 #ifndef GAME_MEMORYCARD_H
 #define GAME_MEMORYCARD_H
-#ifndef GAME_WHOLE_FILE
-#pragma interface
-#endif
 // A scoped view of the memory card class. Class, method and global names come from the symbol
 // table. Pure-virtual slot names follow the corresponding CMemoryCardGC overrides.
-#ifdef GAME_WHOLE_FILE
 #include "EALAResource.h"
-#else
-namespace EALA {
-class Resource {
-public:
-    Resource() : field_00(0) {}
-    virtual ~Resource();
-    int field_00;
-};
-}
-#endif
 
 struct CardHandle;
 class CMemoryCard : public EALA::Resource {

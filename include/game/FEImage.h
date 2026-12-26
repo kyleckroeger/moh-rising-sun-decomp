@@ -13,9 +13,7 @@ class FEImage : public FEObject {
     virtual FEObject *Clone(bool);
     unsigned long unknown_58; // +0x58
 };
-#ifdef GAME_WHOLE_FILE
 inline FEObject *FEImage::Clone(bool deep) {
     return new ("source/FEngine/FEImage.h:54") FEImage(*this, deep);
 }
-#endif
 #endif

@@ -32,10 +32,8 @@ class CAreaPathNode {
     float GetFurthestVertex(const CVector3 &, const CVector3 &, CVector3 *, bool) const;
     void BiasTowardCentroid(CVector3 *, float) const;
     bool ContainsPoint(const CVector3 &) const;
-#ifdef GAME_WHOLE_FILE
     bool ContainsPoint(const CVector2 &) const;                // Stand-in; see AreaPathNode.cpp.
     CAreaPathNode *GetClosestLink(const CVector3 &) const; // Stand-in; see AreaPathNode.cpp.
-#endif
     void UpdateOutOfArea();
     void ResetOutOfArea();
     void MarkAsOutOfArea();

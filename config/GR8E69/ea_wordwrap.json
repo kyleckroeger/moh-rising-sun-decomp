@@ -7,8 +7,7 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-strength-reduce",
-    "-DGAME_WHOLE_FILE"
+    "-fno-strength-reduce"
   ],
   "include_dirs": [
     "include/game",

@@ -3,14 +3,7 @@
 // original table at 0x802e4920; return types and member names are descriptive, or Frontline's where a comment says so.
 #ifndef GAME_STATIC_OBJECT_H
 #define GAME_STATIC_OBJECT_H
-#ifndef GAME_WHOLE_FILE
-#pragma interface // A fragment must not emit the class table; whole files follow the first out-of-line virtual.
-#endif
-#ifdef GAME_WHOLE_FILE
 #include "MovingSceneNode.h" // Not the scene and its containers: staticmesh.cpp's string pool does not have theirs.
-#else
-#include "SceneNode.h"
-#endif
 #include "CMatrix.h"
 #include "CQuaternion.h"
 #include "CVector3.h"
@@ -31,11 +24,6 @@ class CThrownObject;
 class CWeapon;
 // Original enum tag; its members are unknown.
 enum EBSEventEnum { BSEventUnknown = 0 };
-
-// Whole files emit their own weak copies; a fragment refers to those of the whole files.
-#ifndef GAME_WHOLE_FILE
-extern template class WeakPtr<CLight, 8>;
-#endif
 
 struct MotionFrame {
     CVector3 position;

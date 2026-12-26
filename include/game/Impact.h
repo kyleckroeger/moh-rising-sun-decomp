@@ -1,9 +1,6 @@
 // AI-assisted scoped reconstruction from GR8E69; see docs/Bullets.md. A melee blow, made on the stack by scripts and weapons.
 #ifndef GAME_IMPACT_H
 #define GAME_IMPACT_H
-#ifndef GAME_WHOLE_FILE
-#pragma interface // A fragment must not emit the class table; whole files follow the first out-of-line virtual.
-#endif
 #include "HitByBulletInfo.h"
 #include "SceneNode.h"
 #include "Sphere.h"

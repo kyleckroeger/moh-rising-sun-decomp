@@ -1,8 +1,5 @@
 #ifndef GAME_MECHANIC_COLLISION_CHECKER_H
 #define GAME_MECHANIC_COLLISION_CHECKER_H
-#ifndef GAME_WHOLE_FILE
-#pragma interface
-#endif
 // AI-assisted reconstruction from GR8E69, with Medal of Honor: Frontline as a semantic
 // reference. Part of the original AIFilter.cpp; member names are descriptive.
 #include "SceneObjects.h"

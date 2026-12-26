@@ -1,4 +1,4 @@
-// Integration variant: leave unused bad_alloc::what out of line.
+// Integration variant of the header below.
 // The -*- C++ -*- dynamic memory management header.
 // Copyright (C) 1994, 96-97, 1998 Free Software Foundation
 
@@ -15,11 +15,7 @@ namespace std {
 
   class bad_alloc : public exception {
   public:
-#ifdef GAME_WHOLE_FILE
     virtual const char* what() const throw() { return "bad_alloc"; }
-#else
-    virtual const char* what() const throw();
-#endif
   };
 
   struct nothrow_t {};

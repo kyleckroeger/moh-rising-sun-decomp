@@ -1,9 +1,6 @@
 // AI-assisted scoped reconstruction; see docs/Observers.md.
 #ifndef MOH_OBSERVERTYPES_H
 #define MOH_OBSERVERTYPES_H
-#ifndef GAME_WHOLE_FILE
-#pragma interface
-#endif
 enum ESubjectEvent { EventUnused = 0 };
 class IObserver;
 struct ObserverLinkBase {

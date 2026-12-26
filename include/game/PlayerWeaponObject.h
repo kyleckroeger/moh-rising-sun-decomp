@@ -3,9 +3,6 @@
 // symbols and the original table; return types and member names are descriptive unless a comment says so.
 #ifndef GAME_PLAYER_WEAPON_OBJECT_H
 #define GAME_PLAYER_WEAPON_OBJECT_H
-#ifndef GAME_WHOLE_FILE
-#pragma interface
-#endif
 #include "AnimObject.h"
 #include "SceneObjects.h"
 #include "Weapon.h"
@@ -51,13 +48,11 @@ class CPlayerWeaponObject : public CAnimObject {
     void SetDrawDelay(int);
     virtual CPlayerWeaponObject *AsPlayerWeaponObject();
     virtual const CPlayerWeaponObject *AsPlayerWeaponObject() const;
-#ifdef GAME_WHOLE_FILE
     // Inferred: the class table's file keeps a 1.0f of each of three more inlines behind the constants of GetSlot. The
     // fourth words of three vectors give them.
     void SetModelOffset(const CVector3 &v) { modelOffset = v; }
     void SetModelRotation(const CVector3 &v) { modelRotation = v; }
     void SetModelScale(const CVector3 &v) { modelScale = v; }
-#endif
 
     static CPlayerWeaponObject *m_pPlayerWeaponFirst;
     static EALA::Character::Skeleton::Partition m_partitionT11Hopper;

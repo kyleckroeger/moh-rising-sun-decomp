@@ -3,12 +3,9 @@
 // original tables at 0x802e4468; return types and member names are descriptive, or Frontline's where a comment says so.
 #ifndef GAME_ANIM_OBJECT_H
 #define GAME_ANIM_OBJECT_H
-#ifndef GAME_WHOLE_FILE
-#pragma interface
-#endif
-#if defined(GAME_WHOLE_FILE) && defined(_STLP_MAP)
+#if defined(_STLP_MAP)
 // The animation members have their real types only where <map> came first. Some files' string pools prove
-// that they never read the containers' headers (alarm.cpp); they and the fragments see bytes of the same size.
+// that they never read the containers' headers (alarm.cpp); they see bytes of the same size.
 #define GAME_ANIMATION_TYPES
 #include "CharacterMesh.h"
 #endif
@@ -23,7 +20,7 @@ namespace EALA { namespace Character { struct CollisionData; } }
 enum EAnimCallback { AnimCallbackUnknown = 0 };
 
 #ifndef GAME_ANIMATION_TYPES
-// The part of EALA::Character::Mesh that a fragment reads; CharacterMesh.h needs the containers. Names descriptive.
+// The part of EALA::Character::Mesh that those files read; CharacterMesh.h needs the containers. Names descriptive.
 struct StaticMeshPart;
 struct CharacterMeshView {
     unsigned char unknown_0[12];

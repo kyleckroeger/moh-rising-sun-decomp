@@ -2,9 +2,6 @@
 // Class and method names come from the symbol table; member names are inferred.
 #ifndef GAME_MEMORY_CARD_GC_H
 #define GAME_MEMORY_CARD_GC_H
-#ifndef GAME_WHOLE_FILE
-#pragma interface
-#endif
 #include "MemoryCardDevice.h"
 #include "CardScanTask.h"
 #include "Realmc.h"

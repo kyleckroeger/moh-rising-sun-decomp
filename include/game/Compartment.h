@@ -93,9 +93,7 @@ class CCompartment : public ISceneNode {
     static void DrawCompartment(CDrawContext &, void **);
     static void DrawInstance(CDrawContext &, void **);
 
-#ifdef GAME_WHOLE_FILE
     CVector3 RemovedFunction() const; // Stand-in; see compartment.cpp.
-#endif
 
     static CProjector *ms_pProjector; // Nothing reads it; the name survives in the file's startup symbol.
     static dwi::fast_vec<CompartmentLight> *ms_pLights; // Those of the compartment being drawn.

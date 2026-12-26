@@ -7,8 +7,7 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-static-dtors",
-    "-DGAME_WHOLE_FILE"
+    "-fno-static-dtors"
   ],
   "include_dirs": [
     "include/game",

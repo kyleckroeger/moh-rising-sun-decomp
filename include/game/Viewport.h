@@ -15,7 +15,6 @@ class CViewport {
     int clipToViewValid;
     int dirty; // +0x64, set by a new rectangle and cleared once the EAGL viewport has it.
     unsigned char unknown68[8];
-#ifdef GAME_WHOLE_FILE
     // Inferred: the original does no arithmetic here, so the right and bottom edges are the two
     // sizes. Every known use passes zero for the left and top edges.
     CViewport(float x = 0, float y = 0, float w = 0, float h = 0)
@@ -24,7 +23,6 @@ class CViewport {
         : left(source.left), top(source.top), right(source.right), bottom(source.bottom), width(source.width),
           height(source.height), view(source.view), clipToView(source.clipToView),
           clipToViewValid(source.clipToViewValid), dirty(source.dirty) {}
-#endif
     CViewport &operator=(const CViewport &source) {
         left = source.left;
         top = source.top;

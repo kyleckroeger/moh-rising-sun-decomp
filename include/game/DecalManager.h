@@ -1,8 +1,5 @@
 #ifndef GAME_DECAL_MANAGER_H
 #define GAME_DECAL_MANAGER_H
-#ifndef GAME_WHOLE_FILE
-#pragma interface
-#endif
 // AI-assisted scoped view of CDecalManager; see docs/Rendering.md. Method names come from the symbol
 // table. Member names are inferred from use and only the touched offsets are established.
 #include "SceneNode.h"

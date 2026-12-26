@@ -16,7 +16,6 @@ public:
     static CMatrix s_TempMat; // Original 64-byte scratch matrix.
     static void InitClass();
 
-#ifdef GAME_WHOLE_FILE
     // The original's inline constructor. The defaulted argument and its meaning are inferred: Frontline keeps a
     // weak __defctor__7CMatrixFv, and matched code here asks for the identity.
     CMatrix(int identity = 0) {
@@ -35,13 +34,6 @@ public:
     // Inferred: copies go through the out-of-line operator=.
     CMatrix(const CMatrix& other) { *this = other; }
     static void CheckClass() {}
-#else
-    // Files still in parts declare a matrix without a constructor and write its class check out.
-    static void CheckClass() {
-        if (!s_ClassInit)
-            InitClass();
-    }
-#endif
     CMatrix& operator=(const CMatrix& other);
     void GetSlot(unsigned int slot);
     // Inferred, with Frontline's name: a wrapper like this explains why GetSlot, which is inline, is always called.
@@ -77,22 +69,10 @@ public:
 
 typedef char CMatrixStorageSizeCheck[sizeof(CMatrix) == 64 ? 1 : -1];
 
-// A member matrix that runs CMatrix's constructor in member order. In a whole file CMatrix does so itself.
-#ifdef GAME_WHOLE_FILE
+// An older name from before CMatrix had its constructor.
 typedef CMatrix CheckedMatrix;
-#else
-struct CheckedMatrix : public CMatrix {
-    CheckedMatrix(int identity = 0) {
-        if (!s_ClassInit)
-            InitClass();
-        if (identity)
-            GetSlot(0);
-    }
-    CMatrix& operator=(const CMatrix& other) { return CMatrix::operator=(other); }
-};
-#endif
 
-// A float view of a vector, kept for the accepted fragments that predate CVector3.h.
+// A float view of a vector, for code written before CVector3.h.
 inline const float* Vector3Components(const CVector3& vector) {
     return reinterpret_cast<const float*>(&vector);
 }

@@ -1,9 +1,6 @@
 // AI-assisted scoped reconstruction from GR8E69; see docs/Bullets.md.
 #ifndef GAME_BULLET_H
 #define GAME_BULLET_H
-#ifndef GAME_WHOLE_FILE
-#pragma interface // A fragment must not emit the class tables; whole files follow the first out-of-line virtual.
-#endif
 #include "SceneNode.h"
 #include "HitByBulletInfo.h"
 #include "IGameObject.h"
@@ -17,12 +14,6 @@ class CCollision;
 class CProjectileBullet;
 class CScreen;
 class CThrownBullet;
-
-// Whole files emit their own weak copies; a fragment refers to those of the whole files.
-#ifndef GAME_WHOLE_FILE
-extern template class WeakPtr<ISceneNode, 12>;
-extern template class WeakPtr<CLight, 8>;
-#endif
 
 // CBullet's table (0x802e9eb0) follows the IMovingSceneNode slot map and adds slots
 // 89-102 in this order. Field names are descriptive; unlisted storage is unknown.
@@ -68,7 +59,6 @@ class CBullet : public IMovingSceneNode, public IGameObject {
     float field_b0, field_b4;
 } __attribute__((aligned(16))); // So the derived bullets' own members start at +0xc0, and the factory's pools step by 16.
 
-#ifdef GAME_WHOLE_FILE
 // Inline in the original: bullet.cpp's constants for these follow those of the base classes' weak copies.
 inline unsigned int CBullet::IsDrawEnabled() const { return 1; }
 inline void CBullet::GetPosition(CVector3 &v) const { v = localToWorld.GetPos(); }
@@ -89,7 +79,6 @@ inline void CBullet::Penetrate(const CCollision &) {}
 inline void CBullet::SetDamage(float) {}
 inline void CBullet::SetBlastRadius(float) {}
 inline void CBullet::SetExplosionParticleSystem(unsigned long, CBullet::EXPLOSION_PARTICLE_TYPE) {}
-#endif
 
 // Scoped record views: only the fields the accessors read are named.
 struct ProjectileBulletProperties_struct {
@@ -171,21 +160,12 @@ class CProjectileBullet : public CBullet {
     virtual void SetExclusionPair(ISceneNode *);
     virtual void SetDamage(float);
 
-#ifdef GAME_WHOLE_FILE
     virtual IVolume *GetLocalBoundingVolume(ISceneNode::EVolumeType) const { return (IVolume *)&localVolume; }
     virtual IVolume *GetWorldBoundingVolume(ISceneNode::EVolumeType) const { return (IVolume *)&worldVolume; }
     virtual float GetDamage() const { return properties->damage; }
     virtual ISceneNode *GetFiredBy() const { return owner.Get(); }
     virtual CProjectileBullet *AsProjectile() { return this; }
     virtual void SetDrawForward(bool forward) { flags.drawForward = forward; }
-#else
-    virtual IVolume *GetLocalBoundingVolume(ISceneNode::EVolumeType) const;
-    virtual IVolume *GetWorldBoundingVolume(ISceneNode::EVolumeType) const;
-    virtual float GetDamage() const;
-    virtual ISceneNode *GetFiredBy() const;
-    virtual CProjectileBullet *AsProjectile();
-    virtual void SetDrawForward(bool);
-#endif
 };
 
 class CThrownBullet : public CBullet {
@@ -249,7 +229,6 @@ class CThrownBullet : public CBullet {
     virtual void Destroy();
     virtual void Shutdown();
 
-#ifdef GAME_WHOLE_FILE
     virtual IVolume *GetLocalBoundingVolume(ISceneNode::EVolumeType) const { return (IVolume *)&localVolume; }
     virtual IVolume *GetWorldBoundingVolume(ISceneNode::EVolumeType) const { return (IVolume *)&worldVolume; }
     virtual unsigned int IsCollisionEnabled() const { return 1; }
@@ -259,17 +238,6 @@ class CThrownBullet : public CBullet {
     virtual ISceneNode *GetFiredBy() const { return owner.Get(); }
     virtual CThrownBullet *AsThrown() { return this; }
     virtual void GetVelocity(CVector3 &value) { value = velocity; }
-#else
-    virtual IVolume *GetLocalBoundingVolume(ISceneNode::EVolumeType) const;
-    virtual IVolume *GetWorldBoundingVolume(ISceneNode::EVolumeType) const;
-    virtual unsigned int IsCollisionEnabled() const;
-    virtual CLight *GetAttachedLight() const;
-    virtual void SetLightVolumeTransitionDuration(float);
-    virtual float GetDamage() const;
-    virtual ISceneNode *GetFiredBy() const;
-    virtual CThrownBullet *AsThrown();
-    virtual void GetVelocity(CVector3 &);
-#endif
 };
 
 typedef char BulletSizeCheck[sizeof(CBullet) == 0xc0 ? 1 : -1];

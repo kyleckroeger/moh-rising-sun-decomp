@@ -1,8 +1,5 @@
 #ifndef GAME_TOILET_EXTENSION_H
 #define GAME_TOILET_EXTENSION_H
-#ifndef GAME_WHOLE_FILE
-#pragma interface
-#endif
 class TLT_FindExtData {
 public:
     TLT_FindExtData() { Reset(); }

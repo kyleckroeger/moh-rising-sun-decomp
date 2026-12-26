@@ -3,9 +3,6 @@
 // symbols, the slot order from the table at 0x802e5c30; member names are descriptive.
 #ifndef GAME_WORLD_OBJECT_H
 #define GAME_WORLD_OBJECT_H
-#ifndef GAME_WHOLE_FILE
-#pragma interface
-#endif
 #include "SceneNode.h"
 #include "DwiList.h"
 #include "Toilet.h"

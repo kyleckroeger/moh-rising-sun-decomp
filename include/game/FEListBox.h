@@ -101,9 +101,7 @@ class FEListBox : public FEObject {
     void Update(float);
     FEListBoxCell *GetPCellData(unsigned long, unsigned long);
 };
-#ifdef GAME_WHOLE_FILE
 // Each file that includes this header holds this label, but no caller of the inline that names it survives.
 // It is not the virtual Clone, whose slot in the table is FEObject's; the function's name is a project choice.
 inline void *FEListBoxAllocate(unsigned int size) { return DWI_alloc("source/FEngine/FEListBox.h:174", size, 256); }
-#endif
 #endif

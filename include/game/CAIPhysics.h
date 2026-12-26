@@ -15,9 +15,7 @@ class CAIPhysics : public CAIModule {
     virtual ~CAIPhysics();
     void UpdateOrientationFrom(const CVector3 &, const CVector3 &, const CVector3 &);
     void UpdatePositionFrom(const CVector3 &);
-#ifdef GAME_WHOLE_FILE
     CVector3 GetPosition() const; // Stand-in; see AIPhysics.cpp.
-#endif
     unsigned char unknown04[12];
     CVector3 position;                          // +0x10
     CAIFilterRealEulerDirection eulerDirection; // +0x20

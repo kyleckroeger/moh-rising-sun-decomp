@@ -2,9 +2,6 @@
 // 20 others on its mesh's attach nodes. Slot order from the original table at 0x802e50a8; member names are descriptive.
 #ifndef GAME_ATTACHABLE_OBJECT_H
 #define GAME_ATTACHABLE_OBJECT_H
-#ifndef GAME_WHOLE_FILE
-#pragma interface
-#endif
 #include "StaticObject.h"
 class CAnimObject;
 class CPlayerObject;

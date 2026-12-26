@@ -1,9 +1,6 @@
 // The sound emitters that follow a scene node or stay at a position (GameSoundEmitter.cpp); see docs/Sound.md.
 #ifndef GAME_GAME_SOUND_EMITTER_H
 #define GAME_GAME_SOUND_EMITTER_H
-#ifndef GAME_WHOLE_FILE
-#pragma interface
-#endif
 #include "SoundEvents.h"
 #include "../game-containers/TargetTypes.h"
 #include "SceneNode.h"

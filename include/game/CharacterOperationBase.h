@@ -2,9 +2,6 @@
 // Class and method names come from the symbol table; member names and the helpers marked inferred are not recovered.
 #ifndef MOH_CHARACTEROPERATIONBASE_H
 #define MOH_CHARACTEROPERATIONBASE_H
-#ifndef GAME_WHOLE_FILE
-#pragma interface
-#endif
 #include "CharacterTasks.h"
 #include "Serializable.h"
 #include <stdlib.h>
@@ -72,18 +69,10 @@ class Operation::Operator : public Serializable {
 class Operation::Operand : public Serializable {
   public:
     virtual void Serialize(Serialize::Any &stream);
-#ifdef GAME_WHOLE_FILE
     virtual ~Operand() {
         delete operation;
         operation = 0;
     }
-#else
-    virtual ~Operand();
-    void DeleteOperation() {
-        delete operation;
-        operation = 0;
-    }
-#endif
     virtual SimpleOperand *AsSimpleOperand() IN_CLASS({ return 0; })
     virtual WeightedOperand *AsWeightedOperand() IN_CLASS({ return 0; })
     virtual MatrixBlendOperand *AsMatrixBlendOperand() IN_CLASS({ return 0; })
@@ -92,16 +81,12 @@ class Operation::Operand : public Serializable {
 };
 // Only these members release their text before destroying the base.
 struct OwnedSerializedString : SerializedString {
-#ifdef GAME_WHOLE_FILE
     ~OwnedSerializedString() {
         if (text)
             free(text);
         text = 0;
         length = 0;
     }
-#else
-    ~OwnedSerializedString();
-#endif
 };
 } // namespace Character
 } // namespace EALA

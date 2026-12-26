@@ -9,9 +9,7 @@ class FEModel : public FEObject {
     FEModel(const FEModel &source, bool deep) : FEObject(source, deep) {}
     virtual FEObject *Clone(bool);
 };
-#ifdef GAME_WHOLE_FILE
 inline FEObject *FEModel::Clone(bool deep) {
     return new ("source/FEngine/FEModel.h:37") FEModel(*this, deep);
 }
-#endif
 #endif

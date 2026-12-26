@@ -1,9 +1,6 @@
 // AI-assisted reconstruction from GR8E69. See docs/Paths.md.
 #ifndef GAME_CAILOCOMOTION_H
 #define GAME_CAILOCOMOTION_H
-#ifndef GAME_WHOLE_FILE
-#pragma interface
-#endif
 #include "IAILocomotionMethod.h"
 #include "CVector3.h"
 class CAIPhysics;
@@ -45,9 +42,7 @@ class CAILocomotion : public CAIModule {
     void RegisterWalkType(IAILocomotionMethod *);
     void StopWalkByType(AIOBJECT_PATH_WALK_TYPE);
     float GetDistanceToArbitraryPoint();
-#ifdef GAME_WHOLE_FILE
     CVector3 GetArbitraryPoint() const; // Stand-in; see AILocomotion.cpp.
-#endif
     void SetupArbitraryPointUpdate(EMovePointType, BS_STRUCT_Vector_struct *, float);
     void UpdateArbitraryPoint();
     void WalkToArbitraryPoint();

@@ -2,9 +2,6 @@
 // weapon slots. Slot order from the original table at 0x802e58b0; member names are descriptive.
 #ifndef GAME_TANK_OBJECT_H
 #define GAME_TANK_OBJECT_H
-#ifndef GAME_WHOLE_FILE
-#pragma interface
-#endif
 #include "HierObject.h"
 #include "AIDoodad.h"
 #include "Sphere.h"

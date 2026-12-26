@@ -4,9 +4,6 @@
 // return types are inferred, or Frontline's where a comment says so.
 #ifndef GAME_PLAYER_OBJECT_H
 #define GAME_PLAYER_OBJECT_H
-#ifndef GAME_WHOLE_FILE
-#pragma interface
-#endif
 #include "CMatrix.h"
 #include "SceneNode.h"
 #include "AIDoodad.h"
@@ -28,11 +25,6 @@ class CStaticObject;
 struct BS_STRUCT_HitByBulletInfo_struct;
 struct SMPPlayerData;
 
-// Whole files emit their own weak copies; a fragment refers to those of the whole files.
-#ifndef GAME_WHOLE_FILE
-extern template class WeakPtr<ISceneNode, 8>;
-extern template class WeakPtr<CPlayerObject, 8>;
-#endif
 extern "C" void *DWI_alloc(const char *, int, int);
 
 // As ActorConstraints, with 128 floor contacts. The name is descriptive.
@@ -58,7 +50,7 @@ struct MountedGunView {
 
 class CPlayerObject : public IMovingSceneNode {
   public:
-    typedef CCamera::Matrix Matrix; // CMatrix, except in the constructor's fragment.
+    typedef CCamera::Matrix Matrix;
     static void *operator new(unsigned int);
     static void operator delete(void *);
 
@@ -240,7 +232,6 @@ class CPlayerObject : public IMovingSceneNode {
     virtual void ExitLightVolume(BPDLightVolume *);
     virtual void SetLightVolumeTransitionDuration(float);
     virtual void SetScript(BSObject *);
-#ifdef GAME_WHOLE_FILE // In the order in which player.cpp has them.
     virtual BSObject *GetScriptObject() const { return script; }
     virtual CAIDoodad *GetAIDoodad() { return &aiDoodad; }
     virtual const CAIDoodad *GetAIDoodad() const { return &aiDoodad; }
@@ -257,19 +248,6 @@ class CPlayerObject : public IMovingSceneNode {
     float RemovedInline2() const { return 1.0f; }
     float RemovedInline3(float value) const { return value == 1.0f ? 0.0f : value; }
     float RemovedInline4(float value) const { return value == 0.0f ? 1.0f : value; }
-#else
-    virtual BSObject *GetScriptObject() const;
-    virtual CAIDoodad *GetAIDoodad();
-    virtual const CAIDoodad *GetAIDoodad() const;
-    virtual CPlayerObject *AsPlayerObject();
-    virtual const CPlayerObject *AsPlayerObject() const;
-    virtual void SetCollisionId(EClsnId);
-    virtual CVector3 GetWorldLinearVelocity() const;
-    virtual const char *GetName();
-    virtual unsigned char GetPlayerIndex();
-    virtual int GetTeam();
-    virtual void Destroy();
-#endif
 
     void SetPlayersMountedMGPositions(CMatrix *);
     int GetCurrentWeaponClipAmoCount() const;
@@ -406,7 +384,7 @@ class CPlayerObject : public IMovingSceneNode {
 #ifdef _STLP_MAP
     typedef _STL::map<int, CPlayerWeaponObject *> WeaponMap;
 #else
-    struct WeaponMap { unsigned char storage[0x10]; }; // Fragments that do not read <map> first see its bytes.
+    struct WeaponMap { unsigned char storage[0x10]; }; // Files that do not read <map> first see its bytes.
 #endif
     WeaponMap weaponMap;     // +0xe60; keyed by the weapon's name CRC.
     CPlayerWeaponObject *currentWeapon; // +0xe70

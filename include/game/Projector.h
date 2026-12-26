@@ -74,9 +74,7 @@ struct ProjectorList {
     CProjectorPoolNode *free;
     int capacity;
     int count;
-#ifdef GAME_WHOLE_FILE
     ProjectorList(int size = 0) : storage(0), active(0), free(0), capacity(size), count(0) {}
-#endif
 };
 extern ProjectorList g_ProjectorList;
 #endif

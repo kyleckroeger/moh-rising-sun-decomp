@@ -10,8 +10,7 @@
     "-G0",
     "-fno-exceptions",
     "-fno-implicit-templates",
-    "-fno-static-dtors",
-    "-DGAME_WHOLE_FILE"
+    "-fno-static-dtors"
   ],
   "include_dirs": [
     "include/game",

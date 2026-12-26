@@ -2,9 +2,6 @@
 // each class's table has one owner (#pragma implementation works per header).
 #ifndef GAME_MOVING_SCENE_NODE_H
 #define GAME_MOVING_SCENE_NODE_H
-#ifndef GAME_WHOLE_FILE
-#pragma interface // A fragment must not emit the class table; whole files emit weak copies of it.
-#endif
 #include "ISceneNode.h"
 
 // Virtual slots 68-88, introduced after ISceneNode. No IMovingSceneNode table is
@@ -37,7 +34,6 @@ class IMovingSceneNode : public ISceneNode {
     virtual unsigned char GetPlayerIndex();
 };
 
-#ifdef GAME_WHOLE_FILE
 // Inline in the original, as in ISceneNode.h.
 inline void IMovingSceneNode::ApplyForceTo(const CVector3 &, float) {}
 inline void IMovingSceneNode::EnterLightVolume(BPDLightVolume *) {}
@@ -62,5 +58,4 @@ inline void IMovingSceneNode::SetBasis(const CVector3 &, const CVector3 &, const
 inline void IMovingSceneNode::Orthonormalize() {}
 inline IMovingSceneNode *IMovingSceneNode::AsMovingNode() { return this; }
 inline const IMovingSceneNode *IMovingSceneNode::AsMovingNode() const { return this; }
-#endif
 #endif

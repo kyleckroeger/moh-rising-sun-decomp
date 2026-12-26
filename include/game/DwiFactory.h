@@ -11,7 +11,6 @@ template <class T> struct CFactory {
     T *freeList;
     int capacity, used, owned;
 
-#ifdef GAME_WHOLE_FILE
     CFactory(int count, T *buffer) { Init(count, buffer); }
 
     // The caller may supply the storage. A previous allocation is released only if the pool made it.
@@ -30,7 +29,6 @@ template <class T> struct CFactory {
             freeList = storage + i;
         }
     }
-#endif
     T *Allocate() {
         if (used < capacity) {
             T *slot = freeList;

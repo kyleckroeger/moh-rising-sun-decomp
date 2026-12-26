@@ -140,7 +140,6 @@ class Model {
 };
 
 // Defined after TARList, whose members therefore call them out of line.
-#ifdef GAME_WHOLE_FILE
 inline Model::ModelShape::TAR_iterator::TAR_iterator(char **base, int first, int total, int offset,
                                                      EAGLInternal::BitField *bits)
     : items(base), index(first), count(total), stride(offset), mask(bits) {}
@@ -149,6 +148,5 @@ inline TAR &Model::ModelShape::TAR_iterator::operator*() const {
     int offset = mask->GetBit(index) ? stride : 0;
     return *(TAR *)(items[index] + offset);
 }
-#endif
 }
 #endif

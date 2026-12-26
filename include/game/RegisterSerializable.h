@@ -9,7 +9,6 @@
 template <class T>
 class RegisterSerializable : public IRegisterSerializable {
   public:
-#ifdef GAME_WHOLE_FILE
     // Registers the class under its name, read from a zeroed sample that no constructor has initialized.
     RegisterSerializable() {
         unsigned int words[sizeof(T) / sizeof(unsigned int)];
@@ -17,7 +16,6 @@ class RegisterSerializable : public IRegisterSerializable {
         T *sample = new (words) T(Serializable::NoInit());
         IRegisterSerializable::Register(sample->ClassName(), this);
     }
-#endif
     virtual void Restore(Serializable *object);
 };
 

@@ -8,7 +8,6 @@
     "-G0",
     "-fno-exceptions",
     "-fno-implicit-templates",
-    "-DGAME_WHOLE_FILE",
     "-finline-functions"
   ],
   "include_dirs": [

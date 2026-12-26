@@ -51,11 +51,7 @@ class CDrawContext {
     unsigned int bins[13][5]; // +0x120
 #endif
     // The table pointer follows the fields, at +0x224.
-#ifdef GAME_WHOLE_FILE
     virtual ~CDrawContext() {}
-#else
-    virtual ~CDrawContext();
-#endif
     virtual void BeginDraw(bool clear) = 0;
     virtual void EndDraw() = 0;
     virtual void ClearZBuffer() = 0;

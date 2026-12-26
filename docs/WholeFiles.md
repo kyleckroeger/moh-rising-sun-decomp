@@ -44,9 +44,6 @@ included, and in what order. `include/game/GameObjects.h` reproduces the pool mo
 An empty string leaves one zero word, which is easy to take for padding. The movie player's files that read
 `RcmpSubtitle.h` all have one, from `AV_SUBTITLE`'s allocation operator.
 
-`GAME_WHOLE_FILE` enables those inlines. Only a fragment that would get strings or functions of another part of its
-file leaves it undefined. The guard can go once no such fragments remain.
-
 ## Inlines of a class whose table a file owns
 
 A file that defines a class's first out-of-line virtual emits the class's table and also every inline of the class, at the

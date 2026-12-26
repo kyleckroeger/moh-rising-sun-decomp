@@ -3,9 +3,6 @@
 // and the original table; member names are descriptive.
 #ifndef GAME_ANIMATED_PLAYER_H
 #define GAME_ANIMATED_PLAYER_H
-#ifndef GAME_WHOLE_FILE
-#pragma interface
-#endif
 #include "SoldierObject.h"
 class CPlayerObject;
 

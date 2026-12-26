@@ -66,7 +66,6 @@ public:
     bool GetSquaredDistanceBetweenSegments(const CLine3 &, float &, float &, float *) const;
 };
 
-#ifdef GAME_WHOLE_FILE
 // Defined after the class, so that the constructor above still calls it: every file that builds a line emits a weak
 // copy, whose 1.0f stays in the file's pool. The linker kept Bot_Object.cpp's. GetLengthSquared is like it, and cdbgeom.cpp's
 // copy stayed.
@@ -83,6 +82,5 @@ inline void CLine3::Set(const CVector3 &a, const CVector3 &b) {
     lengthValid = 0;
     lengthSquaredValid = 0;
 }
-#endif
 
 #endif

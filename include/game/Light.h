@@ -42,10 +42,8 @@ class CLight : public IMovingSceneNode {
     void Destroy();
     void AttemptUpdate(float);
     void CommitUpdate();
-#ifdef GAME_WHOLE_FILE
     CVector3 RemovedFunction1() const; // Stand-ins; see light.cpp.
     CVector3 RemovedFunction2() const;
-#endif
     void Reset();
     void PreTransform(const CMatrix &);
     void Transform(const CMatrix &);
@@ -66,15 +64,9 @@ class CLight : public IMovingSceneNode {
     void GetForward(CVector3 &) const;
     void GetUpward(CVector3 &) const;
     int IsVisible(CDrawContext &) const;
-#ifdef GAME_WHOLE_FILE
     virtual int GetPropertyID() { return 0; }
     CLight *AsLight() { return this; }
     const CLight *AsLight() const { return this; }
-#else
-    CLight *AsLight();
-    const CLight *AsLight() const;
-    virtual int GetPropertyID();
-#endif
 };
 
 class CPropertyAnimLight : public CLight {
@@ -89,11 +81,7 @@ class CPropertyAnimLight : public CLight {
     void InitFromProperty();
     void Destroy();
     void BeginUpdate(float);
-#ifdef GAME_WHOLE_FILE
     int GetPropertyID() { return record->core.field38; }
-#else
-    int GetPropertyID();
-#endif
 };
 
 class CInstancedAnimLight;
@@ -104,9 +92,6 @@ typedef FreePool<CPropertyAnimLight> AnimLightPool;
 class CAnimLightManager : public ISceneNode {
   public:
     CAnimLightManager();
-#ifndef GAME_WHOLE_FILE // The original's destructor is the implicit one, in linker-once storage.
-    virtual ~CAnimLightManager();
-#endif
     void *patterns;
     int patternCount;
     CScene *scene; // +0x40

@@ -3,9 +3,6 @@
 // are descriptive.
 #ifndef GAME_BS_GAME_OBJECTS_H
 #define GAME_BS_GAME_OBJECTS_H
-#ifndef GAME_WHOLE_FILE
-#pragma interface
-#endif
 #include "BSGameObject.h"
 #include "../game-containers/TargetTypes.h"
 class CAnimObject;

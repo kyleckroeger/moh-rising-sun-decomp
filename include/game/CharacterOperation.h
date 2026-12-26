@@ -1,9 +1,6 @@
 // AI-assisted reconstruction from GR8E69. See docs/Animation.md.
 #ifndef MOH_CHARACTEROPERATION_H
 #define MOH_CHARACTEROPERATION_H
-#ifndef GAME_WHOLE_FILE
-#pragma interface
-#endif
 #include "CharacterOperationBase.h"
 
 namespace EALA {
@@ -182,9 +179,7 @@ class TurnOperand : public Operation::Operand {
     virtual const char *ClassName() const IN_CLASS({ return "EALA::Character::TurnOperand"; })
     virtual TurnOperand *AsTurnOperand() IN_CLASS({ return this; })
     float GetTaskAngle(Resource::Pointer<State> &state, unsigned int substate, Task *parent);
-#ifdef GAME_WHOLE_FILE
     float UnknownBeforeGetTaskDuration(); // Stand-in; see Operations.cpp.
-#endif
     float GetTaskDuration(Resource::Pointer<State> &state, unsigned int substate, Task *parent);
     float angle;                   // +0x08; a fraction of a full turn.
     int angleKnown;                // +0x0c

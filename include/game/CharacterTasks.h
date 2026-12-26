@@ -2,15 +2,9 @@
 // Class and method names come from the symbol table; member names are inferred from their use.
 #ifndef MOH_CHARACTERTASKS_H
 #define MOH_CHARACTERTASKS_H
-#ifndef GAME_WHOLE_FILE
-#pragma interface
-#endif
 #include "CharacterTask.h"
 namespace EALA {
 namespace Character {
-#ifndef GAME_WHOLE_FILE
-inline Task::~Task() {}
-#endif
 // A task that redirects evaluation to another substate of its state.
 class Jump : public Task {
   public:
@@ -21,13 +15,8 @@ class Jump : public Task {
     virtual int Busy();
     virtual void EvalPose(float time, float *pose);
     virtual void Dump(unsigned int depth);
-#ifdef GAME_WHOLE_FILE
     virtual Jump *AsJump() { return this; }
     virtual ~Jump() {}
-#else
-    virtual ~Jump();
-    virtual Jump *AsJump();
-#endif
     void Assign(Resource::Pointer<Task> &task);
     void *operator new(unsigned int size);
     void operator delete(void *p, unsigned int size);
@@ -44,13 +33,8 @@ class Message : public Task {
     virtual int Busy();
     virtual void EvalPose(float time, float *pose);
     virtual void Dump(unsigned int depth);
-#ifdef GAME_WHOLE_FILE
     virtual Message *AsMessage() { return this; }
     virtual ~Message() {}
-#else
-    virtual ~Message();
-    virtual Message *AsMessage();
-#endif
     void Assign(Resource::Pointer<Task> &task);
     void *operator new(unsigned int size);
     void operator delete(void *p, unsigned int size);
@@ -143,11 +127,7 @@ class Transition : public Task {
     static Resource::Pointer<Task> Create(Task *parent, Resource::Pointer<Task> from, Resource::Pointer<Task> to,
                                           float time);
     Transition(Task *parent, Resource::Pointer<Task> from, Resource::Pointer<Task> to, float time);
-#ifdef GAME_WHOLE_FILE
     virtual ~Transition() {}
-#else
-    virtual ~Transition();
-#endif
     virtual int Busy();
     virtual void EvalPose(float time, float *pose);
     virtual void Dump(unsigned int depth);
@@ -171,13 +151,8 @@ class Sentinel : public Task {
   public:
     static Resource::Pointer<Task> Create(Resource::Pointer<State> &state, unsigned int substate, Task *parent);
     Sentinel(Resource::Pointer<State> &state, unsigned int substate, Task *parent);
-#ifdef GAME_WHOLE_FILE
     virtual int Busy() { return 1; }
     virtual ~Sentinel() {}
-#else
-    virtual ~Sentinel();
-    virtual int Busy();
-#endif
     virtual void EvalPose(float time, float *pose);
     virtual void Dump(unsigned int depth);
     void *operator new(unsigned int size);
@@ -202,11 +177,7 @@ class StateIterator : public Task {
     virtual void HandleCycleEnd();
     virtual void HandleAnimDuration(float duration);
     virtual void Promote(Pointer<Task> &task);
-#ifdef GAME_WHOLE_FILE
     virtual StateIterator *AsIterator() { return this; }
-#else
-    virtual StateIterator *AsIterator();
-#endif
 
   private:
     Pointer<Task> child; // +0x34

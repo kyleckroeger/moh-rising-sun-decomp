@@ -1,9 +1,6 @@
 // AI-assisted scoped reconstruction from GR8E69; see docs/Bullets.md.
 #ifndef GAME_THROWN_H
 #define GAME_THROWN_H
-#ifndef GAME_WHOLE_FILE
-#pragma interface
-#endif
 #include "CVector3.h"
 #include "ObjCreateDummy.h"
 #include "SceneObjects.h"

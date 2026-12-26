@@ -2,9 +2,6 @@
 // the original probably defined it there. The free list is that file's static, so include this after declaring it.
 #ifndef GAME_SEARCH_NODE_POOL_H
 #define GAME_SEARCH_NODE_POOL_H
-#ifndef GAME_WHOLE_FILE
-#pragma interface
-#endif
 class CAreaSearchNodePoolInit {
   public:
     // Init follows its first caller, so the constructor calls it out of line.

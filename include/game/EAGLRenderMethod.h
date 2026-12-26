@@ -2,20 +2,16 @@
 #ifndef GAME_EAGL_RENDER_METHOD_H
 #define GAME_EAGL_RENDER_METHOD_H
 #include "EAGLMaterial.h"
-#ifdef GAME_WHOLE_FILE
 #include "EAGLGCBuffer.h"
 #include "EAGLDraw.h"
 #include "EAGLDynamicLoader.h"
-#endif
 
 namespace EAGLInternal {
 
-#ifdef GAME_WHOLE_FILE
 // Every render method keeps one message for its display list and one for each vertex array, in this
 // order, but no code tests an address or prints one. The original check must have been empty in this
 // build. Its name and parameters are inferred.
 inline void CheckAddress(const void *, const char *) {}
-#endif
 
 // Each render method has its field names, field sizes and a default PCode. A size is the field's stride:
 // 60 is a GeoPrimState, 64 a matrix, 88 a TAR. In the PCode, command 4 marks a texture slot dirty and

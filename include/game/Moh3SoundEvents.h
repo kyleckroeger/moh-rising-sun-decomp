@@ -1,9 +1,6 @@
 // AI-assisted event interfaces and table order from GR8E69. See docs/research/audio-scheduling.md.
 #ifndef GAME_MOH3_SOUND_EVENTS_H
 #define GAME_MOH3_SOUND_EVENTS_H
-#ifndef GAME_WHOLE_FILE
-#pragma interface
-#endif
 #include "SoundAliasEvent.h"
 #include "SoundManager.h"
 #include "GameSoundEmitter.h"

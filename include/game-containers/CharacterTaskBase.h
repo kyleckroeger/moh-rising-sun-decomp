@@ -14,11 +14,7 @@ class Jump;
 class Task : public Resource, public ISubject {
   public:
     Task(State *state, unsigned int substate, Task *parent);
-#ifdef GAME_WHOLE_FILE
     virtual ~Task() {}
-#else
-    virtual ~Task();
-#endif
     virtual int Busy();
     virtual void Evaluate(float time, float *pose);
     virtual void EvalPose(float time, float *pose);

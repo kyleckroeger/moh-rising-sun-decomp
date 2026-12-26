@@ -2,9 +2,6 @@
 #define GAME_EAGL_TAR_H
 #include "EAGLMemory.h"
 #include "VerbosityControl.h"
-#ifndef GAME_WHOLE_FILE // Whole files read <new> where the original did; its string's place in their pools depends on it.
-#include "PlacementNew.h"
-#endif
 #include "EAGLDynamicLoader.h"
 #include <dolphin/gx/GXTexture.h>
 class SHAPE;
@@ -37,7 +34,6 @@ struct TexGenState {
     unsigned int matrix[8];
     unsigned char normalize[8];
     unsigned int postMatrix[8];
-#ifdef GAME_WHOLE_FILE
     TexGenState() {
         for (int i = 0; i < 8; ++i) {
             type[i] = GX_TG_MTX2x4;
@@ -47,7 +43,6 @@ struct TexGenState {
             postMatrix[i] = GX_PTIDENTITY;
         }
     }
-#endif
 };
 // Instance storage: 84-byte copy constructor extent; owning TAR is 88 bytes.
 class TARExtension {
@@ -89,12 +84,10 @@ class TAR {
     void Use();
     bool SwapShape(const SHAPE *);
     static void operator delete(void *p, unsigned int n) { EAGLInternal::EAGLFree(p, n); }
-#ifdef GAME_WHOLE_FILE
     // The place label is only passed: its string is in the callers' pools, but EAGL's allocator does not take it.
     static void *operator new(unsigned int n) { return EAGLInternal::EAGLMalloc(n, 0); }
     static void *operator new(unsigned int n, const char *) { return EAGLInternal::EAGLMalloc(n, 0); }
     static void *operator new(unsigned int, void *p) { return p; }
-#endif
     TAR();
     TAR(const SHAPE *);
     TAR(const TAR &);

@@ -29,12 +29,10 @@ class FEString : public FEObject {
     unsigned long unknown_6c; // +0x6c
     unsigned long unknown_70; // +0x70
 };
-#ifdef GAME_WHOLE_FILE
 inline FEString::~FEString() {
     if (label) delete[] label;
 }
 inline FEObject *FEString::Clone(bool deep) {
     return new ("source/FEngine/FEString.h:98") FEString(*this, deep);
 }
-#endif
 #endif

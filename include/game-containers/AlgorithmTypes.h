@@ -9,14 +9,7 @@ struct DrawCommandData {
     CMatrix transform;
     DrawCommand command;
     DrawCommandData() {}
-#ifdef GAME_WHOLE_FILE
     DrawCommandData(const DrawCommandData &other) : transform(other.transform), command(other.command) {}
-#else
-    DrawCommandData(const DrawCommandData &other) {
-        transform = other.transform;
-        command = other.command;
-    }
-#endif
     bool operator<(const DrawCommandData &other) const { return command < other.command; }
 };
 typedef char ScoreInfoStorageCheck[sizeof(ScoreInfo) == 20 ? 1 : -1];
