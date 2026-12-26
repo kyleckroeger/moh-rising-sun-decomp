@@ -46,6 +46,10 @@ class SDKAssemblySources(unittest.TestCase):
                     "path": item["upstream_path"],
                 })
                 names = [f["name"] for f in unit["functions"]]
+                # A whole file also holds C functions; the record lists its assembly ones.
+                if "assembly_functions" in item:
+                    self.assertLessEqual(set(item["assembly_functions"]), set(names))
+                    names = item["assembly_functions"]
                 digest = definitions(source.read_text(), names)
                 self.assertEqual(digest, item["assembly_definitions_sha256"])
                 if reference:
@@ -54,7 +58,7 @@ class SDKAssemblySources(unittest.TestCase):
                                      item["upstream_sha256"])
                     self.assertEqual(definitions(original.read_text(), names), digest)
                 count += len(names)
-                size += sum(f["size"] for f in unit["functions"])
+                size += sum(f["size"] for f in unit["functions"] if f["name"] in names)
         self.assertEqual((count, size), (61, 3576))
 
     def test_reboot_handoff_from_prime(self):

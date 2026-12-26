@@ -49,6 +49,20 @@ class CodeWarriorComparisons(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Compiled source bytes differ"):
             verify_unit(original, damaged, unit)
         with self.assertRaisesRegex(ValueError, "Small-data external dependencies"):
+            inspect_comparison(original, obj, linked, dict(unit, sda_externals=["g_baseInitialized"]))
+
+    def test_small_data_externals_must_be_declared(self):
+        work = ROOT / "build/reconstruction/units/GXLight"
+        if not (work / "compiled.elf").is_file():
+            self.skipTest("Run reconstruct.py first")
+        from audit import load_target
+        _, original = load_target()
+        unit = json.loads((ROOT / "config/GR8E69/GXLight.json").read_text())
+        self.assertEqual(unit["sda_externals"], ["__GXData"])
+        obj, linked = (Elf32((work / name).read_bytes()) for name in ("compiled.o", "compiled.elf"))
+        unit["comparison_functions"] = [unit["functions"][0]["name"]]
+        inspect_comparison(original, obj, linked, unit)
+        with self.assertRaisesRegex(ValueError, "Small-data external dependencies"):
             inspect_comparison(original, obj, linked, dict(unit, sda_externals=[]))
 
 
