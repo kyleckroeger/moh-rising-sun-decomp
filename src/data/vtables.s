@@ -852,20 +852,6 @@ begin_table _vt.Q34EALA9Character10Transition
     task_types promote=10Transition
 end_table _vt.Q34EALA9Character10Transition
 
-begin_table _vt.Q34EALA9Character4Turn.8ISubject, -8
-    method MarkForDestruction__8ISubjecti
-    method _._Q34EALA9Character4Turn, -8
-    method Destroy__13IDestructible
-end_table _vt.Q34EALA9Character4Turn.8ISubject
-
-begin_table _vt.Q34EALA9Character4Turn
-    task_evaluate type=4Turn, busy=4Turn, pose=4Turn
-    task_motion
-    method Dump__Q34EALA9Character4TurnUi
-    task_messages
-    task_types
-end_table _vt.Q34EALA9Character4Turn
-
 begin_table _vt.Q34EALA9Character4Task.8ISubject, -8
     method MarkForDestruction__8ISubjecti
     method _._Q34EALA9Character4Task, -8

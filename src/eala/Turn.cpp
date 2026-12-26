@@ -1,8 +1,27 @@
 // AI-assisted reconstruction of source/Character/Turn.cpp; see docs/Animation.md.
 #include "profile.h"
-#include "CharacterTasks.h"
+#include "CharacterOperation.h"
+#include "CharacterPool.h"
+
+namespace {
+static unsigned int size = 64 * sizeof(EALA::Character::Turn);
+// The compiler makes this symbol's file tag at random, so the original one is spelled out.
+static EALA::Character::PoolAllocator g_allocator
+    __asm__("_42_GLOBAL_.N.source_Character_Turn.cpp6Paaaa.g_allocator") =
+        EALA::Character::PoolAllocator("Task Pool (Turn)", size);
+} // namespace
+
 namespace EALA {
 namespace Character {
+
+void *Turn::operator new(unsigned int size) { return g_allocator.Alloc(size); }
+
+void Turn::operator delete(void *p, unsigned int) { g_allocator.Free(p); }
+
+Turn::Turn(Pointer<State> &state, unsigned int substate, Task *parent)
+    : Task(state, substate, parent), started(0), unknown_44(0.0f) {}
+
+Turn::~Turn() {}
 
 Resource::Pointer<Turn> Turn::Create(Pointer<State> &state, unsigned int substate, Task *parent) {
     return new Turn(state, substate, parent);
