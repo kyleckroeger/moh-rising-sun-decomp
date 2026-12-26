@@ -823,12 +823,12 @@ lists construct copies in place and destroy them before releasing the nodes.
 Shutdown walks the pointer list without calling its entries. It then rebuilds
 all three empty lists and shuts down the embedded bus manager.
 
-[Bus setup](../src/sound/SoundBussLifetime.cpp) reserves and resizes both
+[Bus setup](../src/sound/cSoundBussMan.cpp) reserves and resizes both
 lists to three, filling new positions with null pointers. The active count
 is separate from list size. A fourth active bus causes the oldest to deactivate
 and move to the inactive list. The call at `0x8015f4a8` passes the manager in
 r3. This supports the member declaration of `InitSoundBussFreeList` even
-though its body only accesses global storage. The [32-record array](../src/sound/SoundBussStorage.cpp)
+though its body only accesses global storage. The [32-record array](../src/sound/cSoundBussMan.cpp)
 and its free-list pointer preserve their original storage and startup registration.
 
 [SoundEntryPool](../include/game/SoundEntryPool.h) initializes a 32-byte

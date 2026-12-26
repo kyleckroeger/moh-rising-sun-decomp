@@ -69,7 +69,7 @@ class SoundLists(unittest.TestCase):
                                            ('ShutdownSoundBussMan__Fv',)])
             return memory(r, OBJ, 76), r.trace
 
-        self.check('soundbussman_lifetime', run)
+        self.check('sound_cSoundBussMan', run)
 
     def test_schedule_reserves(self):
         def run(r):
@@ -205,7 +205,7 @@ class SoundLists(unittest.TestCase):
 
         for active in (False, True):
             for count in (0, 2, 3):
-                self.check('soundbussman_active' if active else 'soundbussman_inactive', run)
+                self.check('sound_cSoundBussMan' if active else 'sound_cSoundBussMan', run)
 
     def test_column_settings(self):
         def run(r):

@@ -16,10 +16,10 @@ template <> inline void list_node<SoundEntryStream>::DestroyValue() {
     data.SoundEntryStream::~SoundEntryStream();
 }
 template <> inline void list_node<SoundEntryBank>::CopyValue(const SoundEntryBank &value) {
-    new (&data) SoundEntryBank(value);
+    new (Place(&data)) SoundEntryBank(value);
 }
 template <> inline void list_node<SoundEntryStream>::CopyValue(const SoundEntryStream &value) {
-    new (&data) SoundEntryStream(value);
+    new (Place(&data)) SoundEntryStream(value);
 }
 } // namespace dwi
 #endif

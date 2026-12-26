@@ -649,8 +649,8 @@ class SoundControls(unittest.TestCase):
 
     def test_bus_lists(self):
         lists = [[], [DATA], [0, DATA], [DATA, DATA + 256], [DATA + 256, DATA]]
-        self.check('mix_activate_by_crc', bus_list, product(['activate'], [0, DATA], lists))
-        self.check('mix_inactive', bus_list, product(['inactive'], [0], lists))
+        self.check('sound_cSoundBussMan', bus_list, product(['activate'], [0, DATA], lists))
+        self.check('sound_cSoundBussMan', bus_list, product(['inactive'], [0], lists))
 
     def test_stream(self):
         for action in ('play', 'update', 'stop'):
@@ -683,7 +683,7 @@ class SoundControls(unittest.TestCase):
         self.check('music_cleanup', music_lifecycle, product(['cleanup'], [0, 1], [2], [4], [0, OBJ]))
 
     def test_bus_allocation(self):
-        self.check('mix_add', bus_add, [(0, 0), (0, DATA), (DATA, 0)])
+        self.check('sound_cSoundBussMan', bus_add, [(0, 0), (0, DATA), (DATA, 0)])
 
     def test_stream_objects(self):
         self.check('sound_stream_ctor', stream_object, [('ctor', 0)])

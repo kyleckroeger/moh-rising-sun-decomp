@@ -7,11 +7,9 @@
 namespace dwi {
 template <class T> static inline void ResetList(dwi::list<T> &list) {
     typedef dwi::list<T> List;
-    list.~List();
     List *storage = &list;
-    // Preserve the placement-new guard after the old list releases its pool.
-    if (storage)
-        new (storage) List;
+    storage->~List();
+    new (storage) List; // with the address check that placement new brings along
 }
 } // namespace dwi
 #endif

@@ -11,19 +11,19 @@ template <> inline void list_node<WhizBySoundEvent>::DestroyValue() {
     data.WhizBySoundEvent::~WhizBySoundEvent();
 }
 template <> inline void list_node<WhizBySoundEvent>::CopyValue(const WhizBySoundEvent &value) {
-    new (&data) WhizBySoundEvent(value);
+    new (Place(&data)) WhizBySoundEvent(value);
 }
 template <> inline void list_node<NPCVocalData>::DestroyValue() {
     data.NPCVocalData::~NPCVocalData();
 }
 template <> inline void list_node<NPCVocalData>::CopyValue(const NPCVocalData &value) {
-    new (&data) NPCVocalData(value);
+    new (Place(&data)) NPCVocalData(value);
 }
 template <> inline void list_node<VehicleMvmtSoundEvent>::DestroyValue() {
     data.VehicleMvmtSoundEvent::~VehicleMvmtSoundEvent();
 }
 template <> inline void list_node<VehicleMvmtSoundEvent>::CopyValue(const VehicleMvmtSoundEvent &value) {
-    new (&data) VehicleMvmtSoundEvent(value);
+    new (Place(&data)) VehicleMvmtSoundEvent(value);
 }
 } // namespace dwi
 
