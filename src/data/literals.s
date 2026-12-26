@@ -32,30 +32,18 @@ literal Parameters, "Parameters"
 literal MVMatrix, "MVMatrix"
 literal Coordinates, "Coordinates"
 literal State, "State"
-literal CheckList, "ASSERT - Display List address is out of bounds\n"
-literal CheckCoord, "ASSERT - Coordinate address is out of bounds\n"
 literal ViewMatrix, "ViewMatrix"
 literal Colours, "Colours"
-literal CheckColour, "ASSERT - Colour address is out of bounds\n"
-literal CheckUV0, "ASSERT - Texture0 UV address is out of bounds\n"
 literal Normals, "Normals"
-literal CheckNormal, "ASSERT - Normal address is out of bounds\n"
 literal RenderFlags, "RenderFlags"
-literal GeomMat0, "GeomName_MatAnim0"
 literal FEGroup, "source/FEngine/FEGroup.h:31"
 literal LightBlock, "g_pMOHLightBlock"
 literal Texture, "Texture"
 literal LightSources, "LightSources"
-literal CompartmentLights, "Compartment::Lights"
 literal Lights, "Lights"
 literal Offset, "Offset"
-literal GeomLights, "GeomName_ActiveLights"
-literal GeomIndex, "GeomName_ComputationIndex"
 literal ComputationIndex, "ComputationIndex"
-literal GeomTexture, "GeomName_Texture"
 literal UV1, "UV1"
-literal GeomMat1, "GeomName_MatAnim1"
-literal CheckUV1, "ASSERT - Texture1 UV address is out of bounds\n"
 literal AnimationOperation, "EALA::Character::AnimationOperation"
 literal MessageOperation, "EALA::Character::MessageOperation"
 literal TransitionOperation, "EALA::Character::TransitionOperation"
@@ -73,7 +61,6 @@ literal WeightedOperand, "EALA::Character::WeightedOperand"
 literal MatrixBlendOperand, "EALA::Character::MatrixBlendOperand"
 literal TurnOperand, "EALA::Character::TurnOperand"
 literal FEListBox, "source/FEngine/FEListBox.h:174"
-literal GeomTexture1, "GeomName_Texture1"
 literal BasicString, "basic_string"
 literal Texture1, "Texture1"
 literal ThreeStrings, "sss"
@@ -128,13 +115,6 @@ literal AnimationBuffer, "EAGLAnimationBuffer"
 .macro emit_FrontEnd
     emit_FEStandard
     emit_FEString
-.endm
-
-.macro emit_VertexChecks
-    emit_CheckCoord
-    emit_CheckColour
-    emit_CheckNormal
-    emit_CheckUV0
 .endm
 
 .macro emit_Formats
@@ -254,10 +234,6 @@ pool 802a7d14, BadAlloc, CrcHeader, Sphere, Buffer, MorphOps, Frustum, RightHand
 pool 8029a7a0, BadAlloc, CrcHeader, Memory
 pool 802a78a0, BadAlloc, CrcHeader, Memory, Sphere
 pool 8029b634, BadAlloc, CharacterTypes, CrcHeader
-
-
-
-
 
 .irp addr, 802a49c0, 802a9e58, 802aa480, 802b78b0
     pool \addr, Buffer, MorphOps, Volume
@@ -402,17 +378,7 @@ pool 802a8200, CrcHeader, Memory, BadAlloc, Sphere
 pool 80297cfc, FEImage
 pool 80298568, FEImage
 
-
-
-
-
-
-
-
 pool 80298510, FEGroup, FEListBox
-
-
-
 
 pool 802a6e28, BasicString
 pool 802a9084, BasicString, BadAlloc, Memory, Sphere, Buffer, MorphOps, Frustum, RightHand

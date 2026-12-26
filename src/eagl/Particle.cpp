@@ -49,59 +49,59 @@ static void CompBlock000Particle(PCodeData& data, StaticData& state) {
         TevStage::SetPS2StyleOverBright(false, false);
         ((GeoPrimStateExtension*)state.state)->Use();
         if (!state.preserveVertexFormat) GeoPrimStateExtension::SetCurrentVertex(state.vertexFormat, 3);
-        }
-        if (data.textureDirty[0]) ((TAR*)data.parameters[6].value)->Use();
-        CheckAddress(data.displayList, "ASSERT - Display List address is out of bounds\n");
-        DrawPrimitive(data, state);
     }
+    if (data.textureDirty[0]) ((TAR*)data.parameters[6].value)->Use();
+    CheckAddress(data.displayList, "ASSERT - Display List address is out of bounds\n");
+    DrawPrimitive(data, state);
+}
 
-    // The other static members are uninitialized. The original linker stored them with the common symbols.
-    int GeoPrim_Particle::gNumVolatiles = 0;
-    unsigned char GeoPrim_Particle::gDefaultPCode[4] = {4, 0, 0, 0};
+// The other static members are uninitialized. The original linker stored them with the common symbols.
+int GeoPrim_Particle::gNumVolatiles = 0;
+unsigned char GeoPrim_Particle::gDefaultPCode[4] = {4, 0, 0, 0};
 
-    static void RenderParticle(GeoPrim* primitive) {
-        static StaticData staticdata = {0};
-        PCodeData data;
-        data.identifier = &GeoPrim_Particle::gIdentifier;
-        data.defaultPCode = GeoPrim_Particle::gDefaultPCode;
-        data.numVolatiles = GeoPrim_Particle::gNumVolatiles;
-        data.lastVolatileSource = &GeoPrim_Particle::gLastVolatileSource;
-        data.volatileData = &GeoPrim_Particle::gVolatileData;
-        data.noUploadsConstantSize = &GeoPrim_Particle::gNoUploadsConstantSize;
-        data.noUploadsVariableSize = &GeoPrim_Particle::gNoUploadsVariableSize;
-        ProcessPCode(data, primitive, -1);
-        if (data.resetState) {
-            GXColor white = {255};
-            white.g = 255;white.b = 255;white.a = 255;
-            GXSetChanAmbColor(GX_COLOR0A0, white);
-            GXSetChanMatColor(GX_COLOR0A0, white);
-            TevStage::ResetToDefault();
-            TARExtension::ResetTexCoordGens();
-        }
-        if (data.formatDirty || data.positionIndex8!=staticdata.positionIndex8 || data.normalIndex8!=staticdata.normalIndex8 || data.textureIndex8[0]!=staticdata.textureIndex8[0]) {
-            data.fastDisplayList = false;
-            GXClearVtxDesc();
-            staticdata.positionIndex8 = data.positionIndex8;
-            if (data.positionIndex8) GXSetVtxDesc(GX_VA_POS, GX_INDEX8);
-            else GXSetVtxDesc(GX_VA_POS, GX_INDEX16);
-            staticdata.normalIndex8 = data.normalIndex8;
-            if (data.normalIndex8) GXSetVtxDesc(GX_VA_NRM, GX_INDEX8);
-            else GXSetVtxDesc(GX_VA_NRM, GX_INDEX16);
-            staticdata.textureIndex8[0] = data.textureIndex8[0];
-            if (data.textureIndex8[0]) GXSetVtxDesc(GX_VA_TEX0, GX_INDEX8);
-            else GXSetVtxDesc(GX_VA_TEX0, GX_INDEX16);
-        }
-        if (data.formatDirty) {
-            GeoPrimStateExtension::SetAttributeFormat(0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
-            GeoPrimStateExtension::SetAttributeFormat(0, GX_VA_NRM, GX_NRM_XYZ, GX_S16, 14);
-            GeoPrimStateExtension::SetAttributeFormat(0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
-            TARExtension::SetTexCoordGen(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
-            TARExtension::SetNumTexGens(1);
-            GXSetNumChans(0);
-            staticdata.vertexFormat = 0x4600;
-            staticdata.attributesPerVertex = 3;
-            staticdata.preserveVertexFormat = 1;
-            GeoPrimStateExtension::SetCurrentVertex(0x4600, -1);
+static void RenderParticle(GeoPrim* primitive) {
+    static StaticData staticdata = {0};
+    PCodeData data;
+    data.identifier = &GeoPrim_Particle::gIdentifier;
+    data.defaultPCode = GeoPrim_Particle::gDefaultPCode;
+    data.numVolatiles = GeoPrim_Particle::gNumVolatiles;
+    data.lastVolatileSource = &GeoPrim_Particle::gLastVolatileSource;
+    data.volatileData = &GeoPrim_Particle::gVolatileData;
+    data.noUploadsConstantSize = &GeoPrim_Particle::gNoUploadsConstantSize;
+    data.noUploadsVariableSize = &GeoPrim_Particle::gNoUploadsVariableSize;
+    ProcessPCode(data, primitive, -1);
+    if (data.resetState) {
+        GXColor white = {255};
+        white.g = 255;white.b = 255;white.a = 255;
+        GXSetChanAmbColor(GX_COLOR0A0, white);
+        GXSetChanMatColor(GX_COLOR0A0, white);
+        TevStage::ResetToDefault();
+        TARExtension::ResetTexCoordGens();
+    }
+    if (data.formatDirty || data.positionIndex8!=staticdata.positionIndex8 || data.normalIndex8!=staticdata.normalIndex8 || data.textureIndex8[0]!=staticdata.textureIndex8[0]) {
+        data.fastDisplayList = false;
+        GXClearVtxDesc();
+        staticdata.positionIndex8 = data.positionIndex8;
+        if (data.positionIndex8) GXSetVtxDesc(GX_VA_POS, GX_INDEX8);
+        else GXSetVtxDesc(GX_VA_POS, GX_INDEX16);
+        staticdata.normalIndex8 = data.normalIndex8;
+        if (data.normalIndex8) GXSetVtxDesc(GX_VA_NRM, GX_INDEX8);
+        else GXSetVtxDesc(GX_VA_NRM, GX_INDEX16);
+        staticdata.textureIndex8[0] = data.textureIndex8[0];
+        if (data.textureIndex8[0]) GXSetVtxDesc(GX_VA_TEX0, GX_INDEX8);
+        else GXSetVtxDesc(GX_VA_TEX0, GX_INDEX16);
+    }
+    if (data.formatDirty) {
+        GeoPrimStateExtension::SetAttributeFormat(0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+        GeoPrimStateExtension::SetAttributeFormat(0, GX_VA_NRM, GX_NRM_XYZ, GX_S16, 14);
+        GeoPrimStateExtension::SetAttributeFormat(0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
+        TARExtension::SetTexCoordGen(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
+        TARExtension::SetNumTexGens(1);
+        GXSetNumChans(0);
+        staticdata.vertexFormat = 0x4600;
+        staticdata.attributesPerVertex = 3;
+        staticdata.preserveVertexFormat = 1;
+        GeoPrimStateExtension::SetCurrentVertex(0x4600, -1);
     }
     CheckAddress(data.parameters[3].value, "ASSERT - Coordinate address is out of bounds\n");
     RenderMethod::SetArray(GX_VA_POS, data.parameters[3].value, 12);

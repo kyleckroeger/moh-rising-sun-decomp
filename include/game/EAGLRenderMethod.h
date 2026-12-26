@@ -17,6 +17,10 @@ namespace EAGLInternal {
 inline void CheckAddress(const void *, const char *) {}
 #endif
 
+// Each render method has its field names, field sizes and a default PCode. A size is the field's stride:
+// 60 is a GeoPrimState, 64 a matrix, 88 a TAR. In the PCode, command 4 marks a texture slot dirty and
+// command 3 uploads (parameter, stride) pairs, ended by 255.
+
 // Common submission path: the last step of every block that draws.
 static inline void DrawPrimitive(PCodeData &data, StaticData &state) {
     using namespace EAGL;

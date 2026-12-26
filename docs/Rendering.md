@@ -183,8 +183,7 @@ All eight directional-lighting `CompBlock004` functions match the pinned
 GR8E69 executable byte for byte. These AI-assisted reconstructions cover
 normal-matrix setup, ambient color, three directional lights, material and
 texture state and the display-list and array paths. Each function retains its
-local binding and original file record. The same ProDG 3.8.1 profile as block 3
-(`-O2 -G0 -fno-exceptions -fno-implicit-templates`) verifies the full output.
+local binding and original file record, and is compiled with the rest of its file.
 
 | Variant | Source | Entry | Exact bytes |
 | --- | --- | --- | ---: |
@@ -240,14 +239,11 @@ for GPU calls. They do not render frames.
 
 ## CPT point lights
 
-Each of the eight source files now compiles its two contiguous material
-blocks together. Block 3 selects a channel layout for unlit geometry. Block 4
+Each of the eight source files holds its two material blocks. Block 3 selects a channel layout for unlit geometry. Block 4
 adds the normal matrix and point lights. Both use the same
 [draw helper](../include/game/EAGLRenderMethod.h) for display lists, batch reuse
 and immediate FIFO submissions. The file record and binding of each local
-entry are checked separately. The complete generated constant pool is
-verified once for the pair.
-
+entry are checked separately. 
 | CPT material | Block 4 entry | Index-list slot | Bytes |
 |---|---|---:|---:|
 | Color | `0x801b5f04` | 8 | 2,388 |
@@ -322,11 +318,15 @@ the compiler's switch lowering; the helper name and source grouping are
 reconstruction choices, and earn no code credit. CPT also spells out the observed
 no-work case 5. The comparison verifies every branch, including default behavior.
 
-Private state is referenced through native symbol-name declarations such as
-`__asm__("staticdata.1302")`. These name external objects; they contain no assembly
-instructions or data definitions. Manifests bind each private state and drawing
-callee to its original file record. Original state storage and configuration
-variables other than the reconstructed volatile count remain external.
+Each render method's file is whole: field names and sizes, blocks, default PCode, the function-local
+`staticdata` record and the registration object are ordinary C++ in one source.
+Its string pool starts with the registered variables of slots such as `MVMatrix`, `ViewMatrix` and
+`Lights`, in slot order. That is the shape of an inline constructor of the file's own `GeoPrim_` class,
+which the existing `SingleDrawGouraud` users expand in place; the constructor in each class is inferred
+from this. The "address is out of bounds" messages have no code either: `CheckAddress` is an
+empty inline standing in for the original check. The uninitialized static members (`gIdentifier`,
+the volatile caches and the upload sizes) are common symbols; the files declare them, and their
+addresses come from the manifests.
 
 The falloff fragments configure a second color channel and light 7 at the origin,
 then use that channel in extra alpha-combining stages. Their shared white-color
@@ -352,8 +352,9 @@ and FIFO behavior as the material family.
 Five outer render functions add 3,872 bytes: those three variants plus
 `Moh3_Skin_LitTextureObjectFog` and `Moh3_PlayerSkin_LitTextureObjectFog`.
 They call block 0 directly. The skin variants additionally enable direct position
-matrix indices. The two [skin lighting blocks](../include/game/EAGLSkinLighting.h) now
-verify separately. Each calls `SkinGeneratePosAndNormalMatrices` at
+matrix indices. The skin lighting blocks are in
+[Skin](../src/eagl/Moh3_Skin_LitTextureObjectFog.cpp) and
+[PlayerSkin](../src/eagl/Moh3_PlayerSkin_LitTextureObjectFog.cpp). Each calls `SkinGeneratePosAndNormalMatrices` at
 `0x801eb800` before testing the reset flag. The second argument is the
 first word of parameter 2. The upload uses it as the record count.
 On reset, Skin enables fog and PlayerSkin disables it. Both use three
@@ -361,9 +362,7 @@ directional lights from
 parameter 5 and a translation-free copy of the view at parameter 4.
 Texture upload and display-list submission remain outside the reset test.
 
-The wrappers select the original file-local symbols and fog states. Their
-entries are `0x801d6628` and `0x801d6f9c`, each 1,472 bytes. The 16-byte
-constant pools at `0x802bb714` and `0x802bb8f8` verify separately.
+Their entries are `0x801d6628` and `0x801d6f9c`, each 1,472 bytes.
 [PowerPC checks](../tests/test_skin_lighting.py) exercise all eight light
 masks with reset on and off in both blocks. GX and matrix generation are
 stubbed.
