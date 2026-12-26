@@ -1,7 +1,6 @@
 // AI-assisted reconstruction from GR8E69. See docs/Paths.md.
 #ifndef GAME_CAIPHYSICS_H
 #define GAME_CAIPHYSICS_H
-#pragma interface
 #include "CAIModule.h"
 #include "CVector3.h"
 
@@ -16,6 +15,9 @@ class CAIPhysics : public CAIModule {
     virtual ~CAIPhysics();
     void UpdateOrientationFrom(const CVector3 &, const CVector3 &, const CVector3 &);
     void UpdatePositionFrom(const CVector3 &);
+#ifdef GAME_WHOLE_FILE
+    CVector3 GetPosition() const; // Stand-in; see AIPhysics.cpp.
+#endif
     unsigned char unknown04[12];
     CVector3 position;                          // +0x10
     CAIFilterRealEulerDirection eulerDirection; // +0x20

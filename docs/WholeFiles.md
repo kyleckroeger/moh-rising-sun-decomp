@@ -31,6 +31,8 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `MorphOperationName` in `MorphNames.h` | Its three strings, in every file that includes the character headers. |
 | `NewUnknownCRC250`, `NewUnknownCRC259` and `NewUnknownCRC268` in `CRC.h` | Three allocation labels after `NewCRC32`'s, in every file that includes the header. |
 | `AnimShape::StepToPreviousFrame` in `anim_texture.cpp` | A `-1.0f` right after `StepToNextFrame`'s `1.0f`. |
+| `CAIPhysics::GetPosition` in `AIPhysics.cpp` | A `1.0f` between the constants of `UpdatePositionFrom` and `CalculateDirectionsFromCoord`. |
+| `CAILocomotion::GetArbitraryPoint` in `AILocomotion.cpp` | A `1.0f` between the constants of `UpdateArbitraryPoint` and `GetCurrentObjectivePosition`. |
 
 ## Storage the manifests can declare
 

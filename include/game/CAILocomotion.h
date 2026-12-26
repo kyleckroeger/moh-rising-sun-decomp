@@ -43,6 +43,9 @@ class CAILocomotion : public CAIModule {
     void RegisterWalkType(IAILocomotionMethod *);
     void StopWalkByType(AIOBJECT_PATH_WALK_TYPE);
     float GetDistanceToArbitraryPoint();
+#ifdef GAME_WHOLE_FILE
+    CVector3 GetArbitraryPoint() const; // Stand-in; see AILocomotion.cpp.
+#endif
     void SetupArbitraryPointUpdate(EMovePointType, BS_STRUCT_Vector_struct *, float);
     void UpdateArbitraryPoint();
     void WalkToArbitraryPoint();

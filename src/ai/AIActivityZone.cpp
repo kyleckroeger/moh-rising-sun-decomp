@@ -1,7 +1,17 @@
-// AI-assisted reconstruction from GR8E69. Fragments of the original AIActivityZone.cpp;
-// method names come from the symbol table, member names are inferred.
+// AI-assisted GR8E69 reconstruction. See docs/Behaviors.md.
+#include "profile.h"
+#include "DwiContainers.h"
+#include <map>
+#include "CAIActivityZone.h"
 #include "SceneNode.h"
-#include "AIBehavior.h"
+
+CAIActivityZone::CAIActivityZone() {
+    mode = 0;
+    node = 0;
+    radius = 0.0f;
+}
+
+CAIActivityZone::~CAIActivityZone() { node = 0; }
 
 int CAIActivityZone::IsPointUsable(const CVector3 &position) {
     float distance;

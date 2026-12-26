@@ -1497,14 +1497,6 @@ begin_table _vt.13CAITankObject
     method GetSceneNode__13CAITankObject
 end_table _vt.13CAITankObject
 
-begin_table _vt.10CAIPhysics
-    method _._10CAIPhysics
-end_table _vt.10CAIPhysics
-
-begin_table _vt.15CAIActivityZone
-    method _._15CAIActivityZone
-end_table _vt.15CAIActivityZone
-
 begin_table _vt.7CCamera
     scene_lifetime type=7CCamera
     scene_begin begin=7CCamera

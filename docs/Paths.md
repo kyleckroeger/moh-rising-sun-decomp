@@ -246,10 +246,10 @@ these seven fragments. All allocated output matches, including 44 float-pool byt
 | `ai_spline_traversal_astar` | 1 | 148 | 8 bytes at `0x802a2f10` |
 | `ai_spline_traversal_forward` | 1 | 840 | 12 bytes at `0x802a2f18` |
 | `ai_spline_module_walk` | 7 | 520 | 4 bytes at `0x802a2f58` |
-| `ai_locomotion_access` | 4 | 96 | 4 bytes at `0x802a497c` |
-| `ai_physics_orientation` | 1 | 232 | 4 bytes at `0x802a2cb8` |
-| `ai_physics_position` | 1 | 188 | 4 bytes at `0x802a2cbc` |
-| `ai_physics_directions` | 1 | 188 | 8 bytes at `0x802a2cc4` |
+| `ai_AILocomotion` | 4 | 96 | 4 bytes at `0x802a497c` |
+| `ai_AIPhysics` | 1 | 232 | 4 bytes at `0x802a2cb8` |
+| `ai_AIPhysics` | 1 | 188 | 4 bytes at `0x802a2cbc` |
+| `ai_AIPhysics` | 1 | 188 | 8 bytes at `0x802a2cc4` |
 
 The original file records are `AISplinePath.cpp` (index 992), `AILocomotion.cpp`
 (1075), and `AIPhysics.cpp` (988). The seven source files are reconstruction
@@ -374,12 +374,12 @@ The AI fragments use `AILocomotion.cpp` (1075) and `AIFilter.cpp` (970).
 | `player_path_controls` | `MoveOnPath`, `StopPath`: 2 / 80 at `0x800b472c` | 12 bytes at `0x8029f210` |
 | `player_spline_position` | `EvaluateSplinePath`: 1 / 144 at `0x800b477c` | 16 bytes at `0x8029f220` |
 | `player_spline_tangent` | `EvaluateSplineTangent`: 1 / 144 at `0x800b480c` | 16 bytes at `0x8029f230` |
-| `ai_locomotion_distance` | `GetDistanceToArbitraryPoint`: 1 / 44 at `0x800ef004` | None |
-| `ai_locomotion_setup` | `SetupArbitraryPointUpdate`: 1 / 16 at `0x800ef090` | None |
-| `ai_locomotion_start` | `StartWalkToArbitraryPoint`: 1 / 224 at `0x800ef0a0` | 4 bytes at `0x802a4980` |
-| `ai_locomotion_walk` | `WalkToArbitraryPoint`: 1 / 256 at `0x800ef180` | 12 bytes at `0x802a4984` |
-| `ai_locomotion_dispatch` | `RegisterWalkType`, `StopWalkByType`: 2 / 144 at `0x800ef280` | None |
-| `ai_locomotion_requests` | `CantReachTarget`, `SetArbitraryWalkMPType`, `TeleportTo`: 3 / 144 at `0x800ef310` | 4 bytes at `0x802a4990` |
+| `ai_AILocomotion` | `GetDistanceToArbitraryPoint`: 1 / 44 at `0x800ef004` | None |
+| `ai_AILocomotion` | `SetupArbitraryPointUpdate`: 1 / 16 at `0x800ef090` | None |
+| `ai_AILocomotion` | `StartWalkToArbitraryPoint`: 1 / 224 at `0x800ef0a0` | 4 bytes at `0x802a4980` |
+| `ai_AILocomotion` | `WalkToArbitraryPoint`: 1 / 256 at `0x800ef180` | 12 bytes at `0x802a4984` |
+| `ai_AILocomotion` | `RegisterWalkType`, `StopWalkByType`: 2 / 144 at `0x800ef280` | None |
+| `ai_AILocomotion` | `CantReachTarget`, `SetArbitraryWalkMPType`, `TeleportTo`: 3 / 144 at `0x800ef310` | 4 bytes at `0x802a4990` |
 | `ai_filter_clock` | Constructor, `UpdateFromGlobals`, `UpdateToGlobals`: 3 / 124 at `0x800d84d0` | 8 bytes at `0x802a2274` |
 
 ### Player controls and evaluation

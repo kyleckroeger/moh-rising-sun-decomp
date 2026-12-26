@@ -2,32 +2,57 @@
   "id": "ai_AIActivityZone",
   "source": "src/ai/AIActivityZone.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
-      "address": "0x800ecd14",
-      "size": 204
+      "address": "0x800ecca0",
+      "size": 320
     },
     {
       "name": ".rodata",
-      "address": "0x802a46cc",
-      "size": 4
+      "address": "0x802a469c",
+      "size": 52
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.15CAIActivityZone",
+      "address": "0x802e80c0",
+      "size": 24,
+      "target_name": ".data"
     }
   ],
   "functions": [
+    {
+      "name": "__15CAIActivityZone",
+      "address": "0x800ecca0",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "_._15CAIActivityZone",
+      "address": "0x800eccd8",
+      "size": 60,
+      "binding": 1
+    },
     {
       "name": "IsPointUsable__15CAIActivityZoneRC8CVector3",
       "address": "0x800ecd14",
@@ -48,6 +73,8 @@
     }
   ],
   "externals": {
+    "_vt.9CAIModule": "0x802e7988",
+    "__builtin_delete": "0x801a8990",
     "Distance__C8CVector3RC8CVector3": "0x8007bcd4"
   },
   "discarded_functions": [],

@@ -152,8 +152,8 @@ class AILifetimes(unittest.TestCase):
             r.call('_._' + cls, OBJ, charge)
             return before, r.rd(OBJ), r.trace, memory(r, OBJ, 192)
 
-        for unit, cls in [('ModuleLifetime', '9CAIModule'), ('PhysicsLifetime', '10CAIPhysics'),
-                          ('AISnap', '7CAISnap'), ('ActivityZoneLifetime', '15CAIActivityZone'),
+        for unit, cls in [('ModuleLifetime', '9CAIModule'), ('AIPhysics', '10CAIPhysics'),
+                          ('AISnap', '7CAISnap'), ('AIActivityZone', '15CAIActivityZone'),
                           ('SplineModuleDtor', '19CAISplinePathModule'), ('AreaPathDtor', '18CAIAreaPathFinding'),
                           ('CombatDtors', '10CAITactics'), ('CombatDtors', '19CAIThreatEvaluation'),
                           ('MovementDtors', '12CAITargeting'), ('MovementDtors', '13CAILocomotion')]:
@@ -166,9 +166,9 @@ class AILifetimes(unittest.TestCase):
                         self.assertEqual(calls[0], ('_._22CAISplinePathTraversal', OBJ + 32, 2))
                     if unit == 'AreaPathDtor':
                         self.assertEqual(calls[0], ('_._19CAreaSearchNodeList', OBJ + 136, 2))
-                    if unit == 'ActivityZoneLifetime':
+                    if unit == 'AIActivityZone':
                         self.assertEqual(after[32:36], bytes(4))
-                    if unit == 'PhysicsLifetime':
+                    if unit == 'AIPhysics':
                         self.assertEqual(before[16:28], bytes(12))
                         self.assertEqual(before[112:124], bytes(12))
 
@@ -183,7 +183,7 @@ class AILifetimes(unittest.TestCase):
                 r.call(WALK, OBJ, FILTER, ACTIVE, SCRIPT)
             return memory(r, OBJ, 128), r.trace
 
-        state, _ = self.check('LocomotionCtor', run, False)
+        state, _ = self.check('AILocomotion', run, False)
         self.assertEqual(state[72:92], bytes(20))
         _, calls = self.check('SplineModuleCtor', run, True)
         self.assertEqual([p[1:] for p in calls], [(OBJ + 32,), (NODE, OBJ)])

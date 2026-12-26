@@ -213,4 +213,4 @@ class GameplayGeometry(unittest.TestCase):
             self.assertEqual(r.rr(1), sp)
             self.assertEqual(memory(r, sp - 72, 72), sp.to_bytes(4, 'big') + b'\xa5' * 68)
             return r.rf(OBJ), memory(r, OBJ + 12, 28)
-        self.assertEqual(self.check('ai_LaggedUpdate', run), ((3, -2, 5), b'\xa5' * 28))
+        self.assertEqual(self.check('ai_AILaggedVector', run), ((3, -2, 5), b'\xa5' * 28))

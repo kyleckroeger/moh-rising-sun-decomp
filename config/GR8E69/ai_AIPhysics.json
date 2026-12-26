@@ -1,0 +1,88 @@
+{
+  "id": "ai_AIPhysics",
+  "source": "src/ai/AIPhysics.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800debc8",
+      "size": 752
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a2bec",
+      "size": 224
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.10CAIPhysics",
+      "address": "0x802e7b68",
+      "size": 24,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "__10CAIPhysics",
+      "address": "0x800debc8",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "_._10CAIPhysics",
+      "address": "0x800dec24",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "UpdateOrientationFrom__10CAIPhysicsRC8CVector3N21",
+      "address": "0x800dec58",
+      "size": 232,
+      "binding": 1
+    },
+    {
+      "name": "UpdatePositionFrom__10CAIPhysicsRC8CVector3",
+      "address": "0x800ded40",
+      "size": 188,
+      "binding": 1
+    },
+    {
+      "name": "CalculateDirectionsFromCoord__FR27CAIFilterRealEulerDirectionR27CAIFilterRealCoordinateAxes",
+      "address": "0x800dedfc",
+      "size": 188,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.9CAIModule": "0x802e7988",
+    "__builtin_delete": "0x801a8990",
+    "sqrtf": "0x80270538",
+    "MathFunAtan2F__Fff": "0x80133590",
+    "RotateAboutZ__8CVector3f": "0x8007bc68"
+  },
+  "discarded_functions": [
+    "GetPosition__C10CAIPhysics"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "AIPhysics.cpp",
+  "original_file_index": 988
+}

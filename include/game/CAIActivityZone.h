@@ -2,7 +2,6 @@
 // The zone a soldier's behaviors stay inside.
 #ifndef GAME_CAIACTIVITY_ZONE_H
 #define GAME_CAIACTIVITY_ZONE_H
-#pragma interface
 #include "CAIModule.h"
 #include "CVector3.h"
 class ISceneNode;

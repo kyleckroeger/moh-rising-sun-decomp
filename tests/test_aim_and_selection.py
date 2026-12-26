@@ -152,7 +152,7 @@ class AimAndSelection(unittest.TestCase):
             self.assertEqual(r.rd(AI + 0x30), 3)
             return memory(r, AI, 64), memory(r, POINT, 12)
 
-        self.check('ai_locomotion_arbitrary', execute)
+        self.check('ai_AILocomotion', execute)
 
     def test_two_sight_heights_and_script_target_exclusion(self):
         def execute(r):
