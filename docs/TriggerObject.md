@@ -41,7 +41,7 @@ stride in the original `g_pTriggerObjects` array and stores its legacy pointer a
 | `trigger_field_position` | `HasField`, `GetPosition` | 160 |
 | `trigger_position_z` | `SetPositionZ` | 36 |
 | `trigger_class_queries` | `GetLegacyField`, `GetClassName`, `IsAnimatedLight` | 136 |
-| `trigger_point_test` | `IsPointInTrigger` | 36 |
+| `proxtrig` | `IsPointInTrigger` | 36 |
 | `trigger_typed_fields` | `GetInt`, `GetFloat`, `GetString`, `GetBool` | 436 |
 | `trigger_enum_list` | `GetEnum`, `GetList` | 328 |
 | `trigger_identity` | `GetNativeBindingType`, `GetChildType`, `GetID`, `GetScript`, `GetChildScript` | 600 |
@@ -56,9 +56,9 @@ stride in the original `g_pTriggerObjects` array and stores its legacy pointer a
 | `trigger_clear_machine_guns` | `ClearMGTriggerObjects` | 44 |
 | `trigger_closest_machine_gun` | `SearchForClosestMachineGun` | 284 |
 | `bpd_property_setup` (initialization) | `InitAllTriggers` | 548 |
-| `trigger_proximity_walk` | Forced and ordinary state updates, tree traversal, leaf filtering | 1,120 |
-| `trigger_proximity_messages` | Mask comparison, enter/leave and activation dispatch, compartment request | 2,296 |
-| `trigger_proximity_climbing` | Special-case entry and exit | 232 |
+| `proxtrig` | Forced and ordinary state updates, tree traversal, leaf filtering | 1,120 |
+| `proxtrig` | Mask comparison, enter/leave and activation dispatch, compartment request | 2,296 |
+| `proxtrig` | Special-case entry and exit | 232 |
 
 Behavior read from the bodies:
 
@@ -506,7 +506,7 @@ check the complete leaf record and neighboring words.
 
 `IsPointInTrigger`, `IsPointInFlexTrigger` and `FindAllMGPointsInBPDFile` match.
 
-The [status loop](../src/triggers/ProximityUpdate.cpp) at `0x801239c8`
+The [status loop](../src/triggers/proxtrig.cpp) at `0x801239c8`
 matches all 560 code bytes and its four-byte timer. It initializes the
 first index before the timer decrement, then tests the player count
 before starting the iterator. The loop reads that count again after each

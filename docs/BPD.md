@@ -15,7 +15,7 @@ for GameCube evidence, and no original files or dumps are included.
 | `bpd_endian` | Header, property records, animated lights, light volumes and counted lists | 9 | 1,168 |
 | `endian` | Float and signed-int conversion wrappers | 2 | 64 |
 | `endian` | Signed-short conversion wrapper | 1 | 32 |
-| `bpd_light_volume` | `IsPointInLightVolume` | 1 | 116 |
+| `proxtrig` | `IsPointInLightVolume` | 1 | 116 |
 | `bpd_property_setup` (top-level fixup) | `PatchUpAllPropertyData` | 1 | 1,132 |
 | `bpd_property_setup` (record fixups) | `PatchUpCore`, three empty hooks and `PatchUpAnimLight` | 5 | 420 |
 | `bpd_free_properties` | `FreePropertyMemory` | 1 | 124 |

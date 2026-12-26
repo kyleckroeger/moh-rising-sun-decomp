@@ -109,7 +109,7 @@ class Proximity(unittest.TestCase):
                                         POINT, DATA, 1, 0, 1), 7)
             return r.trace
 
-        calls = self.check('trigger_proximity_walk', run)
+        calls = self.check('proxtrig', run)
         self.assertEqual([call[1] for call in calls], [A, A + 128, A, B])
 
     def test_leaf_filtering_and_history(self):
@@ -134,7 +134,7 @@ class Proximity(unittest.TestCase):
                 results.append((count, *[r.rd(DATA + j) for j in (0, 4, 8, 12)]))
             return results, r.trace
 
-        states, calls = self.check('trigger_proximity_walk', run)
+        states, calls = self.check('proxtrig', run)
         self.assertEqual(states, [(4, 15, 7, B, A), (4, 7, 12, A, A), (4, 12, 4, A, A)])
         self.assertIn(('index', 0), calls)
         self.assertIn(('IsPointInLightVolume__FRC8CVector3PC14BPDLightVolume', POINT, NODE + 96), calls)
@@ -153,7 +153,7 @@ class Proximity(unittest.TestCase):
             r.call('TriggerActivateMessages__FP10BSGO_Basicb', OBJ, 1)
             return r.trace
 
-        calls = self.check('trigger_proximity_messages', run)
+        calls = self.check('proxtrig', run)
         self.assertEqual([(name, tag) for name, _, tag, _ in calls], [
             (ENTER, 2), (ENTER, 5), (ENTER, 3), (LEAVE, 2),
             (LEAVE, 1), (ENTER, 2), (LEAVE, 3), (ENTER, 7), (ENTER, 8), (LEAVE, 9),
@@ -177,7 +177,7 @@ class Proximity(unittest.TestCase):
                     r.call(name, OBJ, 1, other)
             return [call[1:] for call in r.trace if call[0] == send]
 
-        calls = self.check('trigger_proximity_messages', run)
+        calls = self.check('proxtrig', run)
         self.assertEqual([call[0] for call in calls],
                          [n for i in (0, 1, 4, 2, 3, 5) for n in (i, 0xABCD)])
         self.assertTrue(all(call[1:] == (A, addr('g_pTriggerObjects') + 12, DATA, 0)
@@ -196,7 +196,7 @@ class Proximity(unittest.TestCase):
                     r.call('TriggerSpecialCase' + action + '__FP10BSGO_BasicUsb', OBJ, 0, 0)
             return r.trace
 
-        calls = self.check('trigger_proximity_climbing', run)
+        calls = self.check('proxtrig', run)
         self.assertEqual([call[1:] for call in calls], [(NODE, 1), (NODE, 0)])
 
     def test_volume_edges(self):
@@ -231,7 +231,7 @@ class Proximity(unittest.TestCase):
             return results
 
         expected = [1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0]
-        self.assertEqual(self.check('trigger_proximity_volumes', run), list(zip(expected, expected)))
+        self.assertEqual(self.check('proxtrig', run), list(zip(expected, expected)))
 
     def test_nearest_machine_gun(self):
         def run(r):
@@ -282,7 +282,7 @@ class Proximity(unittest.TestCase):
         both = first + [('player', 3), ('update', A + 0x10e0, 0, 0, 0)]
         for initial, shrink, expected in ((0, False, []), (4, True, first), (4, False, both)):
             with self.subTest(initial=initial, shrink=shrink):
-                self.assertEqual(self.check('trigger_proximity_update', run), expected)
+                self.assertEqual(self.check('proxtrig', run), expected)
 
     def test_status_lists(self):
         def run(r):
@@ -295,5 +295,5 @@ class Proximity(unittest.TestCase):
             r.call('UpdateProximityTriggerStatus__Fv')
             return r.trace
 
-        calls = self.check('trigger_proximity_update', run)
+        calls = self.check('proxtrig', run)
         self.assertEqual([c[1:] for c in calls], [(A, 1, 0, 0), (B, 1, 0, 0), (NODE, 1, 1, 0)])
