@@ -1,7 +1,12 @@
-// AI-assisted GR8E69 reconstruction. See docs/GameLoop.md.
+// AI-assisted reconstruction from GR8E69 game.cpp. See docs/GameLoop.md.
+#pragma implementation "Game.h"
+#pragma implementation "MohGame.h"
 #include "MohGame.h"
 
+MohGame g_MohGame;
+
 Game::Game() {}
+
 Game::~Game() {}
 
 Game *Game::GetSingleton() {
@@ -9,6 +14,7 @@ Game *Game::GetSingleton() {
 }
 
 MohGame::MohGame() {}
+
 MohGame::~MohGame() {}
 
 void MohGame::Init() {

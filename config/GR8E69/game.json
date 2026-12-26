@@ -1,18 +1,22 @@
 {
-  "id": "game_lifetime",
-  "source": "src/game/game_lifetime.cpp",
+  "id": "game",
+  "source": "src/game/game.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
     "include/newlib",
+    "include/dolphin-sdk",
     "include/stlport-runtime",
     "include/stlport-containers",
     "include/game-containers"
@@ -22,12 +26,35 @@
     {
       "name": ".text",
       "address": "0x80172278",
-      "size": 348
+      "size": 456
     },
     {
       "name": ".rodata",
-      "address": "0x802ac690",
-      "size": 12
+      "address": "0x802ac684",
+      "size": 24
+    },
+    {
+      "name": ".bss",
+      "address": "0x803e7684",
+      "size": 956,
+      "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.7MohGame",
+      "address": "0x802eae50",
+      "size": 48,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.4Game",
+      "address": "0x802eae80",
+      "size": 48,
+      "target_name": ".data"
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295acc",
+      "size": 4
     }
   ],
   "functions": [
@@ -78,6 +105,18 @@
       "address": "0x801723cc",
       "size": 8,
       "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x801723d4",
+      "size": 64,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.__4Game",
+      "address": "0x80172414",
+      "size": 44,
+      "binding": 0
     }
   ],
   "externals": {
@@ -86,9 +125,7 @@
     "_._6Thread": "0x801a7dc0",
     "Init__6Threadii": "0x801a7e18",
     "DeInit__6Thread": "0x801a7f74",
-    "_vt.4Game": "0x802eae80",
-    "g_MohGame": "0x803e7684",
-    "_vt.7MohGame": "0x802eae50"
+    "__pure_virtual": "0x8026c80c"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

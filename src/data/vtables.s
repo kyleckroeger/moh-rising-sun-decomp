@@ -1811,20 +1811,6 @@ begin_table _vt.14SoundEntryPool
     method _._14SoundEntryPool
 end_table _vt.14SoundEntryPool
 
-begin_table _vt.7MohGame
-    method _._7MohGame
-    method Init__7MohGame
-    method DeInit__7MohGame
-    method GetBackgroundThread__7MohGame
-end_table _vt.7MohGame
-
-begin_table _vt.4Game
-    method _._4Game
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-end_table _vt.4Game
-
 # User interface and memory card
 
 begin_table _vt.14CFengInterface
