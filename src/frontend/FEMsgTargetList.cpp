@@ -1,6 +1,8 @@
 // FEMsgTargetList: a growable array of message targets; FEPackage's lookup of the list for a message.
-#include "FEngLists.h"
+#include "FEMsgTargetList.h"
+#include "FEPackage.h"
 #include <string.h>
+
 extern "C" void *DWI_alloc(const char *, int, int);
 
 void FEMsgTargetList::Allocate(unsigned long size) {

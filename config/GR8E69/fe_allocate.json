@@ -1,18 +1,25 @@
 {
   "id": "fe_allocate",
-  "source": "src/frontend/fe_allocate.cpp",
+  "source": "src/frontend/FEMsgTargetList.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
@@ -23,8 +30,8 @@
     },
     {
       "name": ".rodata",
-      "address": "0x80297ad4",
-      "size": 40
+      "address": "0x80297ab0",
+      "size": 76
     }
   ],
   "functions": [
@@ -48,8 +55,8 @@
     }
   ],
   "externals": {
-    "DWI_alloc": "0x801a8670",
     "__builtin_vec_delete": "0x801a89b0",
+    "DWI_alloc": "0x801a8670",
     "memcpy": "0x802665e8"
   },
   "discarded_functions": [],
