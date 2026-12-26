@@ -32,6 +32,18 @@
       "name": ".rodata",
       "address": "0x802b2774",
       "size": 288
+    },
+    {
+      "name": ".gnu.linkonce.t._._16HandlerNameEntry",
+      "address": "0x8028dfcc",
+      "size": 32,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.16HandlerNameEntry",
+      "address": "0x802eb4a0",
+      "size": 72,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -57,6 +69,12 @@
       "name": "GetStringLength__16HandlerNameEntry",
       "address": "0x80191244",
       "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "_._16HandlerNameEntry",
+      "address": "0x8028dfcc",
+      "size": 32,
       "binding": 1
     }
   ],
@@ -85,7 +103,10 @@
     "GetString__C11FELocalizerPCcUl": "0x8004afd0",
     "Convert__C12FEWideStringPc": "0x80056bd8",
     "HandleSaveGameEvent__14PackageHandlerUiP8FEObject": "0x8018882c",
-    "HandleEvent__22HandlerVirtualKeyboardUiP8FEObjectUl": "0x801967a4"
+    "HandleEvent__22HandlerVirtualKeyboardUiP8FEObjectUl": "0x801967a4",
+    "HandleTick__14PackageHandler": "0x80189078",
+    "HandleSoundEvent__22HandlerVirtualKeyboardUiP8FEObject": "0x80196b30",
+    "_._14PackageHandler": "0x80187050"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

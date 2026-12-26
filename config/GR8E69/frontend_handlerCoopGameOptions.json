@@ -43,6 +43,18 @@
       "address": "0x803e8670",
       "size": 8,
       "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.t._._22HandlerCoopGameOptions",
+      "address": "0x8028e10c",
+      "size": 32,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.22HandlerCoopGameOptions",
+      "address": "0x802eb6e8",
+      "size": 56,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -75,6 +87,12 @@
       "address": "0x801942d4",
       "size": 144,
       "binding": 1
+    },
+    {
+      "name": "_._22HandlerCoopGameOptions",
+      "address": "0x8028e10c",
+      "size": 32,
+      "binding": 1
     }
   ],
   "externals": {
@@ -89,7 +107,10 @@
     "SetStartMPDataFromShell__12ShellManager": "0x80182898",
     "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8",
     "printf": "0x8026374c",
-    "PlayShellSound__12ShellManager15EShellSoundType": "0x80181a44"
+    "PlayShellSound__12ShellManager15EShellSoundType": "0x80181a44",
+    "HandleTick__14PackageHandler": "0x80189078",
+    "HandleSoundEvent__14PackageHandlerUiP8FEObject": "0x801870ac",
+    "_._14PackageHandler": "0x80187050"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

@@ -1,5 +1,4 @@
 // Included through PackageHandlers.h. See docs/research/menu-destructors.md.
-#pragma interface
 class HandlerMPBots : public PackageHandler {
   public:
     int Init(const char *);

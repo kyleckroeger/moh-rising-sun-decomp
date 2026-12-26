@@ -1,5 +1,4 @@
 // Included through PackageHandlers.h. See docs/research/menu-destructors.md.
-#pragma interface
 class HandlerBonusOptions : public PackageHandler {
   public:
     HandlerBonusOptions();

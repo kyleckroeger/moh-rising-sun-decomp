@@ -38,6 +38,18 @@
       "address": "0x803e85f0",
       "size": 56,
       "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.t._._16HandlerLevelMenu",
+      "address": "0x8028e02c",
+      "size": 32,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.16HandlerLevelMenu",
+      "address": "0x802eb558",
+      "size": 56,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -52,10 +64,15 @@
       "address": "0x80192520",
       "size": 1980,
       "binding": 1
+    },
+    {
+      "name": "_._16HandlerLevelMenu",
+      "address": "0x8028e02c",
+      "size": 32,
+      "binding": 1
     }
   ],
   "externals": {
-    "_vt.16HandlerLevelMenu": "0x802eb558",
     "FEHashUpper__FPCc": "0x800499a4",
     "strcasecmp": "0x8026680c",
     "g_Shell": "0x802f4420",
@@ -73,7 +90,11 @@
     "GetIndexPadLastPressedAccept__12ShellManager": "0x80182944",
     "g_inputMgr": "0x803077c4",
     "GetPortNum__C14CDeviceManagerUc": "0x800d6840",
-    "PlayMovie__12ShellManager10EMovieTypeib": "0x80181520"
+    "PlayMovie__12ShellManager10EMovieTypeib": "0x80181520",
+    "Init__14PackageHandlerPCc": "0x80187084",
+    "HandleTick__14PackageHandler": "0x80189078",
+    "HandleSoundEvent__14PackageHandlerUiP8FEObject": "0x801870ac",
+    "_._14PackageHandler": "0x80187050"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

@@ -37,6 +37,18 @@
       "name": ".data",
       "address": "0x802c5a28",
       "size": 4
+    },
+    {
+      "name": ".gnu.linkonce.t._._16HandlerMPWaiting",
+      "address": "0x8028de94",
+      "size": 32,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.16HandlerMPWaiting",
+      "address": "0x802eb288",
+      "size": 56,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -51,6 +63,12 @@
       "address": "0x8018b4f8",
       "size": 720,
       "binding": 1
+    },
+    {
+      "name": "_._16HandlerMPWaiting",
+      "address": "0x8028de94",
+      "size": 32,
+      "binding": 1
     }
   ],
   "externals": {
@@ -64,7 +82,10 @@
     "GetNumCoopPlayers__12ShellManager": "0x80182914",
     "PlayShellSound__12ShellManager15EShellSoundType": "0x80181a44",
     "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8",
-    "DoCoopUnjoin__12ShellManagerP9FEPackageSc": "0x8018265c"
+    "DoCoopUnjoin__12ShellManagerP9FEPackageSc": "0x8018265c",
+    "HandleTick__14PackageHandler": "0x80189078",
+    "HandleSoundEvent__14PackageHandlerUiP8FEObject": "0x801870ac",
+    "_._14PackageHandler": "0x80187050"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

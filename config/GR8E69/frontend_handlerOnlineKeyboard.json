@@ -32,6 +32,18 @@
       "name": ".rodata",
       "address": "0x802b58c0",
       "size": 168
+    },
+    {
+      "name": ".gnu.linkonce.t._._21HandlerOnlineKeyboard",
+      "address": "0x8028f900",
+      "size": 32,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.21HandlerOnlineKeyboard",
+      "address": "0x802ebc30",
+      "size": 72,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -52,6 +64,12 @@
       "address": "0x8019c66c",
       "size": 8,
       "binding": 1
+    },
+    {
+      "name": "_._21HandlerOnlineKeyboard",
+      "address": "0x8028f900",
+      "size": 32,
+      "binding": 1
     }
   ],
   "externals": {
@@ -62,7 +80,11 @@
     "SetKeyboardString__12ShellManagerPCc": "0x80182870",
     "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8",
     "strncpy": "0x80266dd4",
-    "HandleEvent__22HandlerVirtualKeyboardUiP8FEObjectUl": "0x801967a4"
+    "HandleEvent__22HandlerVirtualKeyboardUiP8FEObjectUl": "0x801967a4",
+    "Init__14PackageHandlerPCc": "0x80187084",
+    "HandleTick__14PackageHandler": "0x80189078",
+    "HandleSoundEvent__22HandlerVirtualKeyboardUiP8FEObject": "0x80196b30",
+    "_._14PackageHandler": "0x80187050"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

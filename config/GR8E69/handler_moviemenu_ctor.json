@@ -38,6 +38,18 @@
       "address": "0x803e8648",
       "size": 24,
       "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.t._._16HandlerMovieMenu",
+      "address": "0x8028e08c",
+      "size": 32,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.16HandlerMovieMenu",
+      "address": "0x802eb600",
+      "size": 56,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -52,10 +64,15 @@
       "address": "0x80193268",
       "size": 1596,
       "binding": 1
+    },
+    {
+      "name": "_._16HandlerMovieMenu",
+      "address": "0x8028e08c",
+      "size": 32,
+      "binding": 1
     }
   ],
   "externals": {
-    "_vt.16HandlerMovieMenu": "0x802eb600",
     "sprintf": "0x80263a3c",
     "FEHashUpper__FPCc": "0x800499a4",
     "g_GameSettings": "0x802f80c8",
@@ -73,7 +90,11 @@
     "FindObjectByHash__9FEPackageUl": "0x80051274",
     "g_Shell": "0x802f4420",
     "PlayMovie__12ShellManager10EMovieTypeib": "0x80181520",
-    "SOUND_PauseAll__Fb": "0x80156660"
+    "SOUND_PauseAll__Fb": "0x80156660",
+    "Init__14PackageHandlerPCc": "0x80187084",
+    "HandleTick__14PackageHandler": "0x80189078",
+    "HandleSoundEvent__14PackageHandlerUiP8FEObject": "0x801870ac",
+    "_._14PackageHandler": "0x80187050"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

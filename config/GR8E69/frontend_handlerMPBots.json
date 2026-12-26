@@ -43,6 +43,30 @@
       "address": "0x803e845c",
       "size": 204,
       "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.t._._13HandlerMPBots",
+      "address": "0x8028def4",
+      "size": 32,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.13HandlerMPBots",
+      "address": "0x802eb368",
+      "size": 56,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._17HandlerMPBotChild",
+      "address": "0x8028df14",
+      "size": 32,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.17HandlerMPBotChild",
+      "address": "0x802eb330",
+      "size": 56,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -99,6 +123,18 @@
       "address": "0x8018e648",
       "size": 1524,
       "binding": 1
+    },
+    {
+      "name": "_._13HandlerMPBots",
+      "address": "0x8028def4",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "_._17HandlerMPBotChild",
+      "address": "0x8028df14",
+      "size": 32,
+      "binding": 1
     }
   ],
   "externals": {
@@ -123,7 +159,10 @@
     "__as__12FEWideStringPCc": "0x80056ab8",
     "SetScript__14PackageHandlerP9FEPackagePCcT2": "0x80187d54",
     "SetCurrentButton__9FEPackageP7FEngineP8FEObjectb": "0x80051c44",
-    "__7FEColorUl": "0x800566b4"
+    "__7FEColorUl": "0x800566b4",
+    "HandleTick__14PackageHandler": "0x80189078",
+    "HandleSoundEvent__14PackageHandlerUiP8FEObject": "0x801870ac",
+    "_._14PackageHandler": "0x80187050"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

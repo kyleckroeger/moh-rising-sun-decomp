@@ -32,6 +32,18 @@
       "name": ".rodata",
       "address": "0x802b48a8",
       "size": 460
+    },
+    {
+      "name": ".gnu.linkonce.t._._23HandlerPausePreferences",
+      "address": "0x8028e1ec",
+      "size": 32,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.23HandlerPausePreferences",
+      "address": "0x802eb920",
+      "size": 56,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -39,6 +51,12 @@
       "name": "HandleEvent__23HandlerPausePreferencesUiP8FEObjectUl",
       "address": "0x801975b4",
       "size": 656,
+      "binding": 1
+    },
+    {
+      "name": "_._23HandlerPausePreferences",
+      "address": "0x8028e1ec",
+      "size": 32,
       "binding": 1
     }
   ],
@@ -60,7 +78,11 @@
     "SetCurrentScript__8FEObjectP8FEScript": "0x800507b4",
     "DebugMsg__FPCce": "0x80279094",
     "MPRestartLevel__10CPauseMenu": "0x8017e230",
-    "QuitToShell__10CPauseMenub": "0x8017e174"
+    "QuitToShell__10CPauseMenub": "0x8017e174",
+    "Init__14PackageHandlerPCc": "0x80187084",
+    "HandleTick__14PackageHandler": "0x80189078",
+    "HandleSoundEvent__14PackageHandlerUiP8FEObject": "0x801870ac",
+    "_._14PackageHandler": "0x80187050"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

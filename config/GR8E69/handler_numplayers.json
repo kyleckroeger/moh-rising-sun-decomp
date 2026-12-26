@@ -32,6 +32,18 @@
       "name": ".rodata",
       "address": "0x802b10f8",
       "size": 248
+    },
+    {
+      "name": ".gnu.linkonce.t._._17HandlerNumPlayers",
+      "address": "0x8028de54",
+      "size": 32,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.17HandlerNumPlayers",
+      "address": "0x802eb180",
+      "size": 56,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -46,6 +58,12 @@
       "address": "0x80189460",
       "size": 1096,
       "binding": 1
+    },
+    {
+      "name": "_._17HandlerNumPlayers",
+      "address": "0x8028de54",
+      "size": 32,
+      "binding": 1
     }
   ],
   "externals": {
@@ -59,7 +77,10 @@
     "GetNumDevices__C14CDeviceManager": "0x800d66b8",
     "EnableButton__14PackageHandlerP9FEPackagePCc": "0x8018780c",
     "FindObjectByName__9FEPackagePCc": "0x80051238",
-    "SetCurrentButton__9FEPackageP7FEngineP8FEObjectb": "0x80051c44"
+    "SetCurrentButton__9FEPackageP7FEngineP8FEObjectb": "0x80051c44",
+    "HandleTick__14PackageHandler": "0x80189078",
+    "HandleSoundEvent__14PackageHandlerUiP8FEObject": "0x801870ac",
+    "_._14PackageHandler": "0x80187050"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

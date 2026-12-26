@@ -32,6 +32,18 @@
       "name": ".rodata",
       "address": "0x802b1e1c",
       "size": 564
+    },
+    {
+      "name": ".gnu.linkonce.t._._18HandlerAudioConfig",
+      "address": "0x8028df34",
+      "size": 32,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.18HandlerAudioConfig",
+      "address": "0x802eb3a0",
+      "size": 56,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -45,6 +57,12 @@
       "name": "Revert__18HandlerAudioConfig",
       "address": "0x8018f2b8",
       "size": 264,
+      "binding": 1
+    },
+    {
+      "name": "_._18HandlerAudioConfig",
+      "address": "0x8028df34",
+      "size": 32,
       "binding": 1
     }
   ],
@@ -68,7 +86,11 @@
     "InitAudioFromOptions__13CGameSettingsib": "0x8016f7b4",
     "printf": "0x8026374c",
     "Increase__12CVolumeKnobs11EVolumeKnob": "0x8017dd38",
-    "Decrease__12CVolumeKnobs11EVolumeKnob": "0x8017ddf4"
+    "Decrease__12CVolumeKnobs11EVolumeKnob": "0x8017ddf4",
+    "Init__14PackageHandlerPCc": "0x80187084",
+    "HandleTick__14PackageHandler": "0x80189078",
+    "HandleSoundEvent__14PackageHandlerUiP8FEObject": "0x801870ac",
+    "_._14PackageHandler": "0x80187050"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

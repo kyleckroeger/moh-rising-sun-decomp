@@ -32,6 +32,18 @@
       "name": ".rodata",
       "address": "0x802b16a0",
       "size": 200
+    },
+    {
+      "name": ".gnu.linkonce.t._._13HandlerMPJoin",
+      "address": "0x8028de74",
+      "size": 32,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.13HandlerMPJoin",
+      "address": "0x802eb250",
+      "size": 56,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -39,6 +51,12 @@
       "name": "HandleEvent__13HandlerMPJoinUiP8FEObjectUl",
       "address": "0x8018b138",
       "size": 460,
+      "binding": 1
+    },
+    {
+      "name": "_._13HandlerMPJoin",
+      "address": "0x8028de74",
+      "size": 32,
       "binding": 1
     }
   ],
@@ -49,7 +67,11 @@
     "g_inputMgr": "0x803077c4",
     "GetPortNum__C14CDeviceManagerUc": "0x800d6840",
     "SetCoopJoinInfo__12ShellManagerP9FEPackageUl": "0x80182524",
-    "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8"
+    "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8",
+    "Init__20HandlerQuadrantGroupPCc": "0x8018a0a0",
+    "HandleTick__14PackageHandler": "0x80189078",
+    "HandleSoundEvent__14PackageHandlerUiP8FEObject": "0x801870ac",
+    "_._14PackageHandler": "0x80187050"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

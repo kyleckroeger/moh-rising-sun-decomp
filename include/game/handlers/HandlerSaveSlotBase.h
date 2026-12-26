@@ -1,6 +1,5 @@
 // Included through PackageHandlers.h. The save and load slot screens share this base; the callbacks
 // are inline and handlerSaveSlotBase.cpp holds their only copy.
-#pragma interface
 class HandlerSaveSlotBase : public PackageHandler {
   public:
     HandlerSaveSlotBase();

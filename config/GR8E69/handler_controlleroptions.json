@@ -32,6 +32,18 @@
       "name": ".rodata",
       "address": "0x802b2258",
       "size": 720
+    },
+    {
+      "name": ".gnu.linkonce.t._._24HandlerControllerOptions",
+      "address": "0x8028df8c",
+      "size": 32,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.24HandlerControllerOptions",
+      "address": "0x802eb430",
+      "size": 56,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -39,6 +51,12 @@
       "name": "HandleEvent__24HandlerControllerOptionsUiP8FEObjectUl",
       "address": "0x801900e4",
       "size": 1980,
+      "binding": 1
+    },
+    {
+      "name": "_._24HandlerControllerOptions",
+      "address": "0x8028df8c",
+      "size": 32,
       "binding": 1
     }
   ],
@@ -62,7 +80,11 @@
     "PlayShellSound__12ShellManager15EShellSoundType": "0x80181a44",
     "InitControllerFromOptions__13CGameSettingsi": "0x8016f61c",
     "printf": "0x8026374c",
-    "MathFunClamp__H1Zf_X01X01X01_X01": "0x8027aa30"
+    "MathFunClamp__H1Zf_X01X01X01_X01": "0x8027aa30",
+    "Init__14PackageHandlerPCc": "0x80187084",
+    "HandleTick__14PackageHandler": "0x80189078",
+    "HandleSoundEvent__14PackageHandlerUiP8FEObject": "0x801870ac",
+    "_._14PackageHandler": "0x80187050"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

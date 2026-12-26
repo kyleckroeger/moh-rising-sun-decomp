@@ -37,6 +37,18 @@
       "name": ".data",
       "address": "0x802c5c90",
       "size": 12
+    },
+    {
+      "name": ".gnu.linkonce.t._._17HandlerMapOverlay",
+      "address": "0x8028e18c",
+      "size": 32,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.17HandlerMapOverlay",
+      "address": "0x802eb878",
+      "size": 56,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -44,6 +56,12 @@
       "name": "HandleEvent__17HandlerMapOverlayUiP8FEObjectUl",
       "address": "0x80196210",
       "size": 1156,
+      "binding": 1
+    },
+    {
+      "name": "_._17HandlerMapOverlay",
+      "address": "0x8028e18c",
+      "size": 32,
       "binding": 1
     }
   ],
@@ -61,7 +79,11 @@
     "GetPlayersFinishedLevelSuccessfully__13CGameSettingsii": "0x8016e194",
     "EnableButton__14PackageHandlerP9FEPackagePCc": "0x8018780c",
     "DisableButton__14PackageHandlerP9FEPackagePCc": "0x8018786c",
-    "SetScript__14PackageHandlerP9FEPackagePCcT2": "0x80187d54"
+    "SetScript__14PackageHandlerP9FEPackagePCcT2": "0x80187d54",
+    "Init__14PackageHandlerPCc": "0x80187084",
+    "HandleTick__14PackageHandler": "0x80189078",
+    "HandleSoundEvent__14PackageHandlerUiP8FEObject": "0x801870ac",
+    "_._14PackageHandler": "0x80187050"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

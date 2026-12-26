@@ -38,6 +38,18 @@
       "address": "0x803e8660",
       "size": 16,
       "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.t._._22HandlerSpecialFeatures",
+      "address": "0x8028e0cc",
+      "size": 32,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.22HandlerSpecialFeatures",
+      "address": "0x802eb670",
+      "size": 56,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -46,12 +58,22 @@
       "address": "0x80193a68",
       "size": 184,
       "binding": 1
+    },
+    {
+      "name": "_._22HandlerSpecialFeatures",
+      "address": "0x8028e0cc",
+      "size": 32,
+      "binding": 1
     }
   ],
   "externals": {
     "FEHashUpper__FPCc": "0x800499a4",
     "SetProfileNameOnScreen__14PackageHandleri": "0x80188c94",
-    "HandleMovieEvent__14PackageHandlerUiP8FEObject": "0x80187e44"
+    "HandleMovieEvent__14PackageHandlerUiP8FEObject": "0x80187e44",
+    "Init__14PackageHandlerPCc": "0x80187084",
+    "HandleTick__14PackageHandler": "0x80189078",
+    "HandleSoundEvent__14PackageHandlerUiP8FEObject": "0x801870ac",
+    "_._14PackageHandler": "0x80187050"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

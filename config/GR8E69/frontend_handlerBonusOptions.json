@@ -32,6 +32,18 @@
       "name": ".rodata",
       "address": "0x802b3ca8",
       "size": 296
+    },
+    {
+      "name": ".gnu.linkonce.t._._19HandlerBonusOptions",
+      "address": "0x8028e14c",
+      "size": 32,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.19HandlerBonusOptions",
+      "address": "0x802eb808",
+      "size": 56,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -64,10 +76,15 @@
       "address": "0x801955f0",
       "size": 72,
       "binding": 1
+    },
+    {
+      "name": "_._19HandlerBonusOptions",
+      "address": "0x8028e14c",
+      "size": 32,
+      "binding": 1
     }
   ],
   "externals": {
-    "_vt.19HandlerBonusOptions": "0x802eb808",
     "sprintf": "0x80263a3c",
     "FEHashUpper__FPCc": "0x800499a4",
     "g_GameSettings": "0x802f80c8",
@@ -86,7 +103,11 @@
     "SetCurrentButton__9FEPackageP7FEngineP8FEObjectb": "0x80051c44",
     "g_cheats": "0x802f98e4",
     "DebugMsg__FPCce": "0x80279094",
-    "ActivateCheat__13CGameSettingsib": "0x801716f8"
+    "ActivateCheat__13CGameSettingsib": "0x801716f8",
+    "Init__14PackageHandlerPCc": "0x80187084",
+    "HandleTick__14PackageHandler": "0x80189078",
+    "HandleSoundEvent__14PackageHandlerUiP8FEObject": "0x801870ac",
+    "_._14PackageHandler": "0x80187050"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

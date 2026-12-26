@@ -32,6 +32,18 @@
       "name": ".rodata",
       "address": "0x802b35d4",
       "size": 184
+    },
+    {
+      "name": ".gnu.linkonce.t._._20HandlerCoop4WaySplit",
+      "address": "0x8028e0ec",
+      "size": 32,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.20HandlerCoop4WaySplit",
+      "address": "0x802eb6a8",
+      "size": 64,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -46,6 +58,12 @@
       "address": "0x80193b50",
       "size": 296,
       "binding": 1
+    },
+    {
+      "name": "_._20HandlerCoop4WaySplit",
+      "address": "0x8028e0ec",
+      "size": 32,
+      "binding": 1
     }
   ],
   "externals": {
@@ -57,7 +75,11 @@
     "QueuePackagePush__7FEnginePCcP9FEPackageUl": "0x8004ef58",
     "ResetCoopJoinInfo__12ShellManagerSc": "0x80182440",
     "g_hMemoryCard": "0x802f9884",
-    "OnEnterInteractiveMode__11CMemoryCard": "0x801a3420"
+    "OnEnterInteractiveMode__11CMemoryCard": "0x801a3420",
+    "HandleTick__14PackageHandler": "0x80189078",
+    "HandleEvent__18HandlerSplitScreenUiP8FEObjectUl": "0x801899f8",
+    "HandleSoundEvent__14PackageHandlerUiP8FEObject": "0x801870ac",
+    "_._18HandlerSplitScreen": "0x801898a8"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

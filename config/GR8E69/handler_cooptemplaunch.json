@@ -32,6 +32,18 @@
       "name": ".rodata",
       "address": "0x802b32e0",
       "size": 80
+    },
+    {
+      "name": ".gnu.linkonce.t._._21HandlerCoopTempLaunch",
+      "address": "0x8028e06c",
+      "size": 32,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.21HandlerCoopTempLaunch",
+      "address": "0x802eb5c8",
+      "size": 56,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -40,10 +52,20 @@
       "address": "0x801931d0",
       "size": 36,
       "binding": 1
+    },
+    {
+      "name": "_._21HandlerCoopTempLaunch",
+      "address": "0x8028e06c",
+      "size": 32,
+      "binding": 1
     }
   ],
   "externals": {
-    "HandleCoopLevelStartEvent__14PackageHandlerUiP8FEObject": "0x801884bc"
+    "HandleCoopLevelStartEvent__14PackageHandlerUiP8FEObject": "0x801884bc",
+    "Init__14PackageHandlerPCc": "0x80187084",
+    "HandleTick__14PackageHandler": "0x80189078",
+    "HandleSoundEvent__14PackageHandlerUiP8FEObject": "0x801870ac",
+    "_._14PackageHandler": "0x80187050"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

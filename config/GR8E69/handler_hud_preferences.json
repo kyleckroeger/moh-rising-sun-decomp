@@ -32,6 +32,18 @@
       "name": ".rodata",
       "address": "0x802b4638",
       "size": 624
+    },
+    {
+      "name": ".gnu.linkonce.t._._21HandlerHUDPreferences",
+      "address": "0x8028e1cc",
+      "size": 32,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.21HandlerHUDPreferences",
+      "address": "0x802eb8e8",
+      "size": 56,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -39,6 +51,12 @@
       "name": "HandleEvent__21HandlerHUDPreferencesUiP8FEObjectUl",
       "address": "0x8019709c",
       "size": 1304,
+      "binding": 1
+    },
+    {
+      "name": "_._21HandlerHUDPreferences",
+      "address": "0x8028e1cc",
+      "size": 32,
       "binding": 1
     }
   ],
@@ -55,7 +73,11 @@
     "GetProfileIndexFromPlayerID__13CGameSettingsi": "0x801718e4",
     "g_scene": "0x803e6d90",
     "GetPlayer__C6CScenei": "0x8014ac08",
-    "printf": "0x8026374c"
+    "printf": "0x8026374c",
+    "Init__14PackageHandlerPCc": "0x80187084",
+    "HandleTick__14PackageHandler": "0x80189078",
+    "HandleSoundEvent__14PackageHandlerUiP8FEObject": "0x801870ac",
+    "_._14PackageHandler": "0x80187050"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

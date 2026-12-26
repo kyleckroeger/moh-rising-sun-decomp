@@ -5,12 +5,12 @@ the object pointer and destruction mode to the `PackageHandler` destructor. The 
 when the code has the same shape.
 
 The AI-assisted reconstruction keeps [PackageHandlers.h](../../include/game/PackageHandlers.h)
-as the public include. It includes one interface header per recovered handler.
-Each [implementation file](../../src/frontend/handlers) names that interface
-with ProDG's implementation pragma. This lets the compiler emit the implicit
-destructor and its own table in separate linkonce sections. These file
-boundaries serve the reconstruction. The original source boundaries remain
-unknown.
+as the public include. It includes one header per handler class. No handler declares
+its destructor, so the compiler writes the implicit one and the class table as weak
+sections of the file that defines the class's first virtual function. Each
+`handler*.cpp` in [src/frontend](../../src/frontend) emits exactly the destructors and
+tables of its own classes, and the original linker gathered them in the order of those
+files.
 
 The emitted tables provide independent checks on the declarations.
 

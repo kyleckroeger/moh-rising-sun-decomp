@@ -43,6 +43,18 @@
       "address": "0x803e85a8",
       "size": 72,
       "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.t._._23HandlerCustomController",
+      "address": "0x8028dfec",
+      "size": 32,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.23HandlerCustomController",
+      "address": "0x802eb4e8",
+      "size": 56,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -105,10 +117,15 @@
       "address": "0x80192144",
       "size": 236,
       "binding": 1
+    },
+    {
+      "name": "_._23HandlerCustomController",
+      "address": "0x8028dfec",
+      "size": 32,
+      "binding": 1
     }
   ],
   "externals": {
-    "_vt.23HandlerCustomController": "0x802eb4e8",
     "FEHashUpper__FPCc": "0x800499a4",
     "g_Shell": "0x802f4420",
     "g_GameSettings": "0x802f80c8",
@@ -132,7 +149,11 @@
     "__as__12FEWideStringPCs": "0x80056a60",
     "SetGroupShowOnly__14PackageHandlerUlUl": "0x80188ff4",
     "SetScript__14PackageHandlerP9FEPackagePCcT2": "0x80187d54",
-    "SetObjectString__14PackageHandlerP9FEPackagePCcP12FEWideString": "0x8018770c"
+    "SetObjectString__14PackageHandlerP9FEPackagePCcP12FEWideString": "0x8018770c",
+    "Init__14PackageHandlerPCc": "0x80187084",
+    "HandleTick__14PackageHandler": "0x80189078",
+    "HandleSoundEvent__14PackageHandlerUiP8FEObject": "0x801870ac",
+    "_._14PackageHandler": "0x80187050"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

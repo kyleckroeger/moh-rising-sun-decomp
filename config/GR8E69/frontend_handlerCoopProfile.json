@@ -43,6 +43,18 @@
       "address": "0x803e8678",
       "size": 8,
       "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.t._._15Handler_2P_Menu",
+      "address": "0x8028e12c",
+      "size": 32,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.15Handler_2P_Menu",
+      "address": "0x802eb720",
+      "size": 56,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -81,6 +93,12 @@
       "address": "0x80194bd4",
       "size": 56,
       "binding": 1
+    },
+    {
+      "name": "_._15Handler_2P_Menu",
+      "address": "0x8028e12c",
+      "size": 32,
+      "binding": 1
     }
   ],
   "externals": {
@@ -117,7 +135,9 @@
     "_vt.18HandlerCoopProfile": "0x802eb778",
     "_._14PackageHandler": "0x80187050",
     "__pure_virtual": "0x8026c80c",
-    "__builtin_delete": "0x801a8990"
+    "__builtin_delete": "0x801a8990",
+    "HandleTick__14PackageHandler": "0x80189078",
+    "HandleSoundEvent__14PackageHandlerUiP8FEObject": "0x801870ac"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

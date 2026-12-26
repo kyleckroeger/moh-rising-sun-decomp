@@ -38,6 +38,42 @@
       "address": "0x803e8758",
       "size": 16,
       "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.t._._17HandlerPauseOutro",
+      "address": "0x8028f820",
+      "size": 32,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.17HandlerPauseOutro",
+      "address": "0x802eb9c8",
+      "size": 56,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._21HandlerPauseOutroCoop",
+      "address": "0x8028f840",
+      "size": 32,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.21HandlerPauseOutroCoop",
+      "address": "0x802eb990",
+      "size": 56,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._18HandlerLeaderboard",
+      "address": "0x8028f860",
+      "size": 32,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.18HandlerLeaderboard",
+      "address": "0x802eb958",
+      "size": 56,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -81,6 +117,24 @@
       "name": "drawTeamTotals__18HandlerLeaderboardiiPCQ218HandlerLeaderboard6Player",
       "address": "0x80198f38",
       "size": 328,
+      "binding": 1
+    },
+    {
+      "name": "_._17HandlerPauseOutro",
+      "address": "0x8028f820",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "_._21HandlerPauseOutroCoop",
+      "address": "0x8028f840",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "_._18HandlerLeaderboard",
+      "address": "0x8028f860",
+      "size": 32,
       "binding": 1
     }
   ],
@@ -126,7 +180,11 @@
     "QueuePackagePush__7FEnginePCcP9FEPackageUl": "0x8004ef58",
     "SetObjectString__14PackageHandlerP9FEPackagePCcT2": "0x8018769c",
     "SetGroupString__14PackageHandlerP7FEGroupPCcPc": "0x80188d60",
-    "FindObjectByName__9FEPackagePCc": "0x80051238"
+    "FindObjectByName__9FEPackagePCc": "0x80051238",
+    "Init__14PackageHandlerPCc": "0x80187084",
+    "HandleTick__14PackageHandler": "0x80189078",
+    "HandleSoundEvent__14PackageHandlerUiP8FEObject": "0x801870ac",
+    "_._14PackageHandler": "0x80187050"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

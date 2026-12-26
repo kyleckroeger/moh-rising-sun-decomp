@@ -38,6 +38,18 @@
       "address": "0x803e8a10",
       "size": 16,
       "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.t._._27HandlerOnlineNetConfWarning",
+      "address": "0x8028f920",
+      "size": 32,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.27HandlerOnlineNetConfWarning",
+      "address": "0x802ebcb0",
+      "size": 56,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -52,13 +64,23 @@
       "address": "0x8019d38c",
       "size": 4,
       "binding": 1
+    },
+    {
+      "name": "_._27HandlerOnlineNetConfWarning",
+      "address": "0x8028f920",
+      "size": 32,
+      "binding": 1
     }
   ],
   "externals": {
     "FEHashUpper__FPCc": "0x800499a4",
     "g_GameSettings": "0x802f80c8",
     "g_GameFlow": "0x802f9ce0",
-    "SetNextMissionAndLevel__13CGameSettingsUiUii": "0x8016d8d4"
+    "SetNextMissionAndLevel__13CGameSettingsUiUii": "0x8016d8d4",
+    "Init__14PackageHandlerPCc": "0x80187084",
+    "HandleTick__14PackageHandler": "0x80189078",
+    "HandleSoundEvent__14PackageHandlerUiP8FEObject": "0x801870ac",
+    "_._14PackageHandler": "0x80187050"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

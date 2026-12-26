@@ -38,6 +38,18 @@
       "address": "0x803e8680",
       "size": 32,
       "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.t._._18HandlerStatsScreen",
+      "address": "0x8028e16c",
+      "size": 32,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.18HandlerStatsScreen",
+      "address": "0x802eb840",
+      "size": 56,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -58,6 +70,12 @@
       "address": "0x80195934",
       "size": 2268,
       "binding": 1
+    },
+    {
+      "name": "_._18HandlerStatsScreen",
+      "address": "0x8028e16c",
+      "size": 32,
+      "binding": 1
     }
   ],
   "externals": {
@@ -77,7 +95,11 @@
     "GetString__C11FELocalizerPCcUl": "0x8004afd0",
     "SetObjectString__14PackageHandlerP9FEPackagePCcP12FEWideString": "0x8018770c",
     "printf": "0x8026374c",
-    "CalculatePerformanceRating__13CGameSettingsR16PerformanceStarsN21": "0x8016f190"
+    "CalculatePerformanceRating__13CGameSettingsR16PerformanceStarsN21": "0x8016f190",
+    "Init__14PackageHandlerPCc": "0x80187084",
+    "HandleTick__14PackageHandler": "0x80189078",
+    "HandleSoundEvent__14PackageHandlerUiP8FEObject": "0x801870ac",
+    "_._14PackageHandler": "0x80187050"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

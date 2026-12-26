@@ -32,6 +32,18 @@
       "name": ".rodata",
       "address": "0x802b2dc8",
       "size": 320
+    },
+    {
+      "name": ".gnu.linkonce.t._._18HandlerGameOptions",
+      "address": "0x8028e00c",
+      "size": 32,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.18HandlerGameOptions",
+      "address": "0x802eb520",
+      "size": 56,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -39,6 +51,12 @@
       "name": "HandleEvent__18HandlerGameOptionsUiP8FEObjectUl",
       "address": "0x80192230",
       "size": 724,
+      "binding": 1
+    },
+    {
+      "name": "_._18HandlerGameOptions",
+      "address": "0x8028e00c",
+      "size": 32,
       "binding": 1
     }
   ],
@@ -56,7 +74,11 @@
     "DisableButton__14PackageHandlerP9FEPackagePCc": "0x8018786c",
     "EnableButton__14PackageHandlerP9FEPackagePCc": "0x8018780c",
     "HandleSaveGameEvent__14PackageHandlerUiP8FEObject": "0x8018882c",
-    "HandleFEngQueries__14PackageHandlerUiP8FEObject": "0x80188698"
+    "HandleFEngQueries__14PackageHandlerUiP8FEObject": "0x80188698",
+    "Init__14PackageHandlerPCc": "0x80187084",
+    "HandleTick__14PackageHandler": "0x80189078",
+    "HandleSoundEvent__14PackageHandlerUiP8FEObject": "0x801870ac",
+    "_._14PackageHandler": "0x80187050"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

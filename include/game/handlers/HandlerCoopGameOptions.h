@@ -1,5 +1,4 @@
 // Included through PackageHandlers.h. See docs/research/menu-destructors.md.
-#pragma interface
 class HandlerCoopGameOptions : public PackageHandler {
   public:
     static unsigned int mSaveSlot;
