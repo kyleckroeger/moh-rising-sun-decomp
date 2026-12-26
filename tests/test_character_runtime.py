@@ -493,7 +493,7 @@ class CharacterRuntime(unittest.TestCase):
 
     def test_pools(self):
         for unit in ("StateIteratorPool", "LinearBlend", "Jump", "MatrixBlendPool", "MessagePool",
-                     "PlaybackPool", "Sequence", "Sentinel", "TransitionPool", "Turn"):
+                     "PlaybackPool", "Sequence", "Sentinel", "Transition", "Turn"):
             self.paired(unit, pool, [unit.removesuffix("Pool")])
 
     def test_bounds(self):
@@ -526,7 +526,7 @@ class CharacterRuntime(unittest.TestCase):
         self.paired("SkeletonDataJoints", joint_table, ["hip", "model.root.knee", "last."])
 
     def test_transition_time(self):
-        self.paired("TransitionPose", transition_time, [0.25, 0.4995, 0.5, 1.0])
+        self.paired("Transition", transition_time, [0.25, 0.4995, 0.5, 1.0])
 
     def test_transition_paths(self):
         self.paired("StateIteratorChange", change_state, [(1, 2, True), (1, 2, False), (1, 1, True),
@@ -534,7 +534,7 @@ class CharacterRuntime(unittest.TestCase):
 
     def test_blend_order_and_mask(self):
         self.paired("LinearBlend", blend, [(True, True), (True, False)])
-        self.paired("TransitionBlend", blend, [(False, True), (False, False)])
+        self.paired("Transition", blend, [(False, True), (False, False)])
 
     def test_matrix_blend_order_and_mask(self):
         self.paired("MatrixBlendPose", matrix_blend, [False, True])

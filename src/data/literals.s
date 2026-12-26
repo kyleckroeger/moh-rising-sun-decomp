@@ -181,7 +181,7 @@ pool_\address:
 .endr
 
 
-.irp addr, 8029c0e0, 8029c3bc, 8029cb48
+.irp addr, 8029c0e0, 8029c3bc
     pool \addr, BadAlloc, CharacterTypes
 .endr
 
