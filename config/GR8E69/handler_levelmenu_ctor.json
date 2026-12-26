@@ -1,18 +1,25 @@
 {
   "id": "handler_levelmenu_ctor",
-  "source": "src/frontend/handler_levelmenu_ctor.cpp",
+  "source": "src/frontend/handlerLevelMenu.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
@@ -23,8 +30,8 @@
     },
     {
       "name": ".rodata",
-      "address": "0x802b2f7c",
-      "size": 512
+      "address": "0x802b2f08",
+      "size": 628
     }
   ],
   "functions": [
@@ -43,8 +50,25 @@
   ],
   "externals": {
     "_vt.16HandlerLevelMenu": "0x802eb558",
+    "_.tmp_0.3397": "0x803e85f4",
     "FEHashUpper__FPCc": "0x800499a4",
+    "sLaunchLevelMessage.3396": "0x803e85f0",
+    "_.tmp_1.3399": "0x803e85fc",
+    "sPlayHistoricalMovie.3398": "0x803e85f8",
+    "_.tmp_2.3401": "0x803e8604",
+    "sPlayLetterFromHome.3400": "0x803e8600",
+    "_.tmp_3.3403": "0x803e860c",
+    "sPlayVeteranInterview.3402": "0x803e8608",
+    "_.tmp_4.3405": "0x803e8614",
+    "sPlayStoryboards.3404": "0x803e8610",
+    "_.tmp_5.3407": "0x803e861c",
+    "sSetupMenu.3406": "0x803e8618",
+    "_.tmp_6.3409": "0x803e8624",
+    "sEnableInputs.3408": "0x803e8620",
     "strcasecmp": "0x8026680c",
+    "g_Shell": "0x802f4420",
+    "g_GameFlow": "0x802f9ce0",
+    "g_GameSettings": "0x802f80c8",
     "WasLastGameSinglePlayer__13CGameSettings": "0x801719bc",
     "SetNextMissionAndLevel__13CGameSettingsUiUii": "0x8016d8d4",
     "Set2ProfileNamesOnScreen__14PackageHandler": "0x80188ce4",
@@ -55,45 +79,28 @@
     "SwapDiscs__F15GcSwapDiscsMode": "0x80059184",
     "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8",
     "GetIndexPadLastPressedAccept__12ShellManager": "0x80182944",
-    "GetPortNum__C14CDeviceManagerUc": "0x800d6840",
-    "PlayMovie__12ShellManager10EMovieTypeib": "0x80181520",
-    "g_Shell": "0x802f4420",
-    "g_GameSettings": "0x802f80c8",
-    "g_GameFlow": "0x802f9ce0",
     "g_inputMgr": "0x803077c4",
-    "sLaunchLevelMessage.3396": "0x803e85f0",
-    "_.tmp_0.3397": "0x803e85f4",
-    "sPlayHistoricalMovie.3398": "0x803e85f8",
-    "_.tmp_1.3399": "0x803e85fc",
-    "sPlayLetterFromHome.3400": "0x803e8600",
-    "_.tmp_2.3401": "0x803e8604",
-    "sPlayVeteranInterview.3402": "0x803e8608",
-    "_.tmp_3.3403": "0x803e860c",
-    "sPlayStoryboards.3404": "0x803e8610",
-    "_.tmp_4.3405": "0x803e8614",
-    "sSetupMenu.3406": "0x803e8618",
-    "_.tmp_5.3407": "0x803e861c",
-    "sEnableInputs.3408": "0x803e8620",
-    "_.tmp_6.3409": "0x803e8624"
+    "GetPortNum__C14CDeviceManagerUc": "0x800d6840",
+    "PlayMovie__12ShellManager10EMovieTypeib": "0x80181520"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "handlerLevelMenu.cpp",
   "original_file_index": 1788,
   "local_externals": [
-    "sLaunchLevelMessage.3396",
     "_.tmp_0.3397",
-    "sPlayHistoricalMovie.3398",
+    "sLaunchLevelMessage.3396",
     "_.tmp_1.3399",
-    "sPlayLetterFromHome.3400",
+    "sPlayHistoricalMovie.3398",
     "_.tmp_2.3401",
-    "sPlayVeteranInterview.3402",
+    "sPlayLetterFromHome.3400",
     "_.tmp_3.3403",
-    "sPlayStoryboards.3404",
+    "sPlayVeteranInterview.3402",
     "_.tmp_4.3405",
-    "sSetupMenu.3406",
+    "sPlayStoryboards.3404",
     "_.tmp_5.3407",
-    "sEnableInputs.3408",
-    "_.tmp_6.3409"
+    "sSetupMenu.3406",
+    "_.tmp_6.3409",
+    "sEnableInputs.3408"
   ]
 }

@@ -1,7 +1,12 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/frontend-menu-events.md.
+#include "FEString.h"
+#include "profile.h"
+#include <map>
+#include "FESimpleImage.h"
 #include "PackageHandlers.h"
 #include "Shell.h"
 #include "GameSettingsViews.h"
+
 extern "C" int strcasecmp(const char *, const char *);
 enum GcSwapDiscsMode { GcSwapDiscsMode0 = 0 };
 int LevelExistsOnCurrentDisc(int, int);
