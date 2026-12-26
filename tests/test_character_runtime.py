@@ -492,7 +492,7 @@ class CharacterRuntime(unittest.TestCase):
         self.paired("PoseBuffer", pose_buffers)
 
     def test_pools(self):
-        for unit in ("StateIteratorPool", "LinearBlend", "Jump", "MatrixBlend", "MessagePool",
+        for unit in ("StateIterator", "LinearBlend", "Jump", "MatrixBlend", "MessagePool",
                      "PlaybackPool", "Sequence", "Sentinel", "Transition", "Turn"):
             self.paired(unit, pool, [unit.removesuffix("Pool")])
 
@@ -529,8 +529,8 @@ class CharacterRuntime(unittest.TestCase):
         self.paired("Transition", transition_time, [0.25, 0.4995, 0.5, 1.0])
 
     def test_transition_paths(self):
-        self.paired("StateIteratorChange", change_state, [(1, 2, True), (1, 2, False), (1, 1, True),
-                                                         (1, 99, True), (99, 2, True)], partial=True)
+        self.paired("StateIterator", change_state, [(1, 2, True), (1, 2, False), (1, 1, True),
+                                                   (1, 99, True), (99, 2, True)])
 
     def test_blend_order_and_mask(self):
         self.paired("LinearBlend", blend, [(True, True), (True, False)])

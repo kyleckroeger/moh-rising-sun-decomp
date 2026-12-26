@@ -744,20 +744,6 @@ begin_table _vt.Q34EALA9Character12SkeletonData
     method _._Q34EALA9Character12SkeletonData
 end_table _vt.Q34EALA9Character12SkeletonData
 
-begin_table _vt.Q34EALA9Character13StateIterator.8ISubject, -8
-    method MarkForDestruction__8ISubjecti
-    method _._Q34EALA9Character13StateIterator, -8
-    method Destroy__13IDestructible
-end_table _vt.Q34EALA9Character13StateIterator.8ISubject
-
-begin_table _vt.Q34EALA9Character13StateIterator
-    task_evaluate type=13StateIterator, pose=13StateIterator
-    task_motion
-    method Dump__Q34EALA9Character13StateIteratorUi
-    task_messages message=13StateIterator, opcode=13StateIterator, pose=13StateIterator, rotation=13StateIterator, cycle=13StateIterator, duration=13StateIterator
-    task_types promote=13StateIterator, iterator=13StateIterator
-end_table _vt.Q34EALA9Character13StateIterator
-
 begin_table _vt.Q34EALA9Character7Message.8ISubject, -8
     method MarkForDestruction__8ISubjecti
     method _._Q34EALA9Character7Message, -8

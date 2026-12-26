@@ -378,7 +378,7 @@ pool 80298510, FEGroup, FEListBox
 pool 802a6e28, BasicString
 pool 802a9084, BasicString
 pool 802b7f44, BasicString, BadAlloc, CrcHeader
-pool 8029b95c, BasicString, BadAlloc, CharacterTypes
+pool 8029b95c, BasicString
 pool 802ae6a8, BasicString, FrontEnd, BadAlloc, FESimpleImage
 
 .irp addr, 802bf530, 802bf5b8, 802bf600, 802bf624
