@@ -50,7 +50,7 @@ class Proximity(unittest.TestCase):
             r.call('PatchUpPropBSPTreeNode__FPcP12_PropBSPNode', TREE, TREE)
             return [r.rd(TREE + i) - TREE for i in (4, 8, 92, 96, 100, 104, 108, 288, 300)]
 
-        self.assertEqual(self.check('bpd_patch_tree', run),
+        self.assertEqual(self.check('propdat', run),
                          [64, 256, 144, 160, 100, 192, 108, 160, 300])
 
     def test_recursive_tree_relocation(self):
@@ -69,7 +69,7 @@ class Proximity(unittest.TestCase):
                 self.assertEqual(r.rd(TREE + offset + 32), TREE + offset + 48)
             return memory(r, TREE, 0x200)
 
-        self.check('bpd_patch_tree', run)
+        self.check('propdat', run)
 
     def test_leaf_relocation(self):
         def run(r):
@@ -93,7 +93,7 @@ class Proximity(unittest.TestCase):
                 results.append(actual)
             return results
 
-        self.check('bpd_patch_tree', run)
+        self.check('propdat', run)
 
     def test_tree_axis_and_ties(self):
         def run(r):
@@ -250,7 +250,7 @@ class Proximity(unittest.TestCase):
             r.call('FindAllMGPointsInBPDFile__Fv')
             return memory(r, table, 24), r.trace
 
-        data, warnings = self.check('trigger_find_machine_guns', run)
+        data, warnings = self.check('propdat', run)
         first = addr('g_pTriggerObjects')
         self.assertEqual(data, struct.pack('>6I', first, first + 36, 123, 0, 0, 456))
         self.assertEqual(len(warnings), 5)

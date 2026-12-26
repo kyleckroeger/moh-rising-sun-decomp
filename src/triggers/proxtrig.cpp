@@ -19,7 +19,6 @@
 #include "WorldObject.h"
 
 extern _PropBSPNode *g_pPBSPHead;
-extern unsigned int g_pNumTriggers;
 int IsPointInFlexTrigger(const CVector3 &, FlexProp *);
 int IsPointInLightVolume(const CVector3 &, const BPDLightVolume *);
 int IsPointInTrigger(const CVector3 &, const MOH_core_Struct *);

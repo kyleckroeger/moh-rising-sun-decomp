@@ -5,7 +5,6 @@
 #include "FlexProp.h"
 #include "BPD.h"
 
-struct FlexPropList;
 struct BSObject;
 
 // Bit positions count from the least significant bit; names are descriptive.
@@ -56,6 +55,21 @@ class TriggerObject {
     int IsAnimatedLight() const;
     FlexPropList *GetList(const char *) const;
 };
+
+// A pair of a machine gun's waypoint and the gun itself. Names are descriptive.
+struct MGTriggerEntryView {
+    TriggerObject *sourceTrigger;
+    TriggerObject *positionTrigger;
+    unsigned int unknown08;
+};
+
+// Defined in propdat.cpp.
+extern unsigned int g_pNumTriggers;
+extern TriggerObject g_pTriggerObjects[2000];
+extern MGTriggerEntryView g_pMGTriggerObject[32];
+extern int g_playerStartIndices[20];
+extern float g_playerDistances[20];
+extern int g_numPlayerStarts;
 
 int IsPointInTrigger(const CVector3 &, TriggerObject &);
 int IsMGUsed(TriggerObject *);

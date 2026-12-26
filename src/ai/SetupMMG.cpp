@@ -1,7 +1,7 @@
 // AI-assisted reconstruction from GR8E69. See docs/Behaviors.md.
 #include "AIBot.h"
 #include "ScriptRuntime.h"
-#include "mg_entries.h"
+#include "TriggerObject.h"
 #include "MathFun.h"
 
 int SearchForClosestMachineGun(ISceneNode *, float);

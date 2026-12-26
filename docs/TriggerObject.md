@@ -35,27 +35,27 @@ stride in the original `g_pTriggerObjects` array and stores its legacy pointer a
 
 | Manifest | Functions | Code bytes |
 | --- | --- | ---: |
-| `trigger_mg_flag` | `MarkMGAsUsed`, `IsMGUsed` | 52 |
-| `trigger_field_offset` | `GetFieldOffset` (string CRC, then `FlexProp::GetFieldOffset`), `GetData` | 96 |
-| `trigger_crc` | `GetCRC` returns `GetEnum(name)` | 32 |
-| `trigger_field_position` | `HasField`, `GetPosition` | 160 |
-| `trigger_position_z` | `SetPositionZ` | 36 |
-| `trigger_class_queries` | `GetLegacyField`, `GetClassName`, `IsAnimatedLight` | 136 |
+| `propdat` | `MarkMGAsUsed`, `IsMGUsed` | 52 |
+| `propdat` | `GetFieldOffset` (string CRC, then `FlexProp::GetFieldOffset`), `GetData` | 96 |
+| `propdat` | `GetCRC` returns `GetEnum(name)` | 32 |
+| `propdat` | `HasField`, `GetPosition` | 160 |
+| `propdat` | `SetPositionZ` | 36 |
+| `propdat` | `GetLegacyField`, `GetClassName`, `IsAnimatedLight` | 136 |
 | `proxtrig` | `IsPointInTrigger` | 36 |
-| `trigger_typed_fields` | `GetInt`, `GetFloat`, `GetString`, `GetBool` | 436 |
-| `trigger_enum_list` | `GetEnum`, `GetList` | 328 |
-| `trigger_identity` | `GetNativeBindingType`, `GetChildType`, `GetID`, `GetScript`, `GetChildScript` | 600 |
-| `trigger_base_name` | `GetBaseName` | 156 |
-| `legacy_field_callbacks` | Five typed legacy-field readers | 1,060 |
-| `legacy_field_lookup` | Five `GetLegacyField<T>` instantiations | 1,240 |
-| `bpd_property_setup` (save/load) | `Save`, `Load` | 240 |
-| `trigger_transform_queries` | `GetForward`, `GetMatrix` | 312 |
-| `trigger_rotation_matrix` | `GetRotationMatrix` | 164 |
-| `bpd_property_setup` (memory sizing) | `GetTriggerBSObjectMemUsage`, `GetTriggerScriptMemUsage` | 304 |
-| `trigger_player_starts` | `FindPlayerStarts`, `APlayerStartExistsForSavePoint` | 372 |
-| `trigger_clear_machine_guns` | `ClearMGTriggerObjects` | 44 |
-| `trigger_closest_machine_gun` | `SearchForClosestMachineGun` | 284 |
-| `bpd_property_setup` (initialization) | `InitAllTriggers` | 548 |
+| `propdat` | `GetInt`, `GetFloat`, `GetString`, `GetBool` | 436 |
+| `propdat` | `GetEnum`, `GetList` | 328 |
+| `propdat` | `GetNativeBindingType`, `GetChildType`, `GetID`, `GetScript`, `GetChildScript` | 600 |
+| `propdat` | `GetBaseName` | 156 |
+| `propdat` | Five typed legacy-field readers | 1,060 |
+| `propdat` | Five `GetLegacyField<T>` instantiations | 1,240 |
+| `propdat` (save/load) | `Save`, `Load` | 240 |
+| `propdat` | `GetForward`, `GetMatrix` | 312 |
+| `propdat` | `GetRotationMatrix` | 164 |
+| `propdat` (memory sizing) | `GetTriggerBSObjectMemUsage`, `GetTriggerScriptMemUsage` | 304 |
+| `propdat` | `FindPlayerStarts`, `APlayerStartExistsForSavePoint` | 372 |
+| `propdat` | `ClearMGTriggerObjects` | 44 |
+| `propdat` | `SearchForClosestMachineGun` | 284 |
+| `propdat` (initialization) | `InitAllTriggers` | 548 |
 | `proxtrig` | Forced and ordinary state updates, tree traversal, leaf filtering | 1,120 |
 | `proxtrig` | Mask comparison, enter/leave and activation dispatch, compartment request | 2,296 |
 | `proxtrig` | Special-case entry and exit | 232 |
@@ -107,7 +107,7 @@ passing the matching `propdat.cpp` callback and the result by reference. Other
 legacy records retain the initial default. This selector is separate from the
 legacy object's type word at `+0x0c`.
 
-`LegacyField.h` declares the symbol-supported template/callback signatures and a
+`propdat.cpp` holds the symbol-supported template/callback signatures and a
 scoped `ANY_PROP` union containing the observed four-byte record pointer. The
 aggregate name comes from the symbols; its `xyz` member name is descriptive.
 The caller passes a copy of that pointer in the target's aggregate-by-value ABI.
@@ -187,7 +187,7 @@ come from the original symbols. Descriptor member names are descriptive.
 
 **Descriptor layout.** Each callback advances by sixteen bytes. Its reads establish
 a name pointer at `+0`, a signed type selector at `+4`, a byte offset at `+8` and
-a four-byte mask at `+12`. `LegacyFieldInfo.h` models that observed stride;
+a four-byte mask at `+12`. Its `LegacyFieldInfo` models that observed stride;
 these descriptors are separate from the variable-length BPD records they index.
 No allocation size for a property record or complete original enum is inferred.
 
@@ -384,7 +384,7 @@ trigger array. Its original symbol has 384 bytes at `0x8032cb28`. The original
 producer `FindAllMGPointsInBPDFile` writes trigger pointers at entry `+0` and
 `+4` at `0x80122200`/`0x80122204`, then advances twelve bytes. The nearest search
 reads the second pointer and passes it to `TriggerObject::GetPosition`.
-`src/triggers/mg_entries.h` records this evidence as `MGTriggerEntryView`, with
+`src/bpd/propdat.cpp` records this evidence as `MGTriggerEntryView`, with
 descriptive `sourceTrigger`/`positionTrigger` names and an opaque four-byte word
 at `+8`. It does not reuse the `TriggerObject` layout or claim a recovered
 historical entry type. `ClearMGTriggerObjects` clears all three words in each of
@@ -492,7 +492,7 @@ and leaf pointer and returns the number of entries, including those filtered out
   property case `0x4d078f23` passes four signed compartment indices starting
   at `+0x34` to `CWorldObject::Acquire`.
 
-The AI-assisted [property tree fixups](../src/bpd/patch_tree.cpp) from
+The AI-assisted [property tree fixups](../src/bpd/propdat.cpp) from
 `propdat.cpp` match all 304 code bytes. `PatchUpPropBSPTreeNode` at
 `0x80121e00` rebases both child pointers before dispatching on each child's
 leaf flag. `PatchUpPropBSPTreeLeaf` at `0x80121e88` reads each offset
@@ -539,7 +539,7 @@ the register assignments for the trigger and start index tables.
 
 `FindPlayerStartTriggerAndCreatePlayer` first tries the requested player ID,
 then the first matching save point. The ID literal is shared with
-`trigger_identity`. The save point string now has a separate validated region
-in `trigger_player_starts`. Local PowerPC checks in
+`propdat`. The save point string now has a separate validated region
+in `propdat`. Local PowerPC checks in
 `tests/test_respawn_and_drawing.py` exercise team filtering, last-start
 exclusion, fallback selection and missing save points.

@@ -92,8 +92,6 @@ extern int g_iGermanCreationQueueHeadIndex;
 extern int g_iGermanCreationQueueTailIndex;
 extern int g_numActiveSoldiers;
 extern int g_maxActiveSoldiers;
-extern unsigned int g_pNumTriggers;
-extern TriggerObject g_pTriggerObjects[];
 extern float g_numTicks;
 extern BSGO_Basic *g_pBoxList;
 extern BSGO_Basic *g_pTankList;

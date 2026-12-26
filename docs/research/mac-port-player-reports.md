@@ -85,7 +85,7 @@ conditions, lock state, collision and geometry.
 **Specific trace.** [Save](../../src/shell/gamesettings_storesavedata.cpp)
 and [restore](../../src/shell/gamesettings_restore_serialized.cpp) process
 objectives before triggers. `test_checkpoint_triggers` verifies that both
-[trigger walks](../../src/bpd/property_setup.cpp#L298-L312) send event 422 to
+[trigger walks](../../src/bpd/propdat.cpp#L298-L312) send event 422 to
 each non-null script. Capture serialization mode (1 save, 2 load) and door
 state on each call, then after restore resets mode and sends message 393.
 Whether the door subscribes and which fields persist are open.

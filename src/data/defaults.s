@@ -116,12 +116,6 @@ storage g_paioAIObjectListStart
 storage _9CAIStatus.s_paioAttacker
 storage _9CAIStatus.s_pTarget
 storage g_CoverpointsOutOfAreaValid
-storage g_pRawPropertyData
-storage g_pBPDHeader
-storage g_pPBSPHeader
-storage g_pPBSPHead
-storage g_pLightVolumes
-storage g_numPlayerStarts
 storage g_iGermanCreationQueueHeadIndex
 storage g_iGermanCreationQueueTailIndex
 storage g_iNumGermansQueuedThisFrame

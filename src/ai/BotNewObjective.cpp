@@ -8,9 +8,6 @@
 
 extern int g_bTeamDM;
 extern int s_bRepeatingLastAStar;
-extern int g_numPlayerStarts;
-extern int g_playerStartIndices[20];
-extern TriggerObject g_pTriggerObjects[];
 
 void CBotObject::SetNewObjectivePos() {
     static int MMG_Chance = 4;

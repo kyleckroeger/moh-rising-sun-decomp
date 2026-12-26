@@ -19,8 +19,6 @@ const char *DWI_getallocid();
 void DWI_setallocid(const char *);
 }
 extern int g_NumPlayers;
-extern int g_pNumTriggers;
-extern TriggerObject g_pTriggerObjects[];
 
 // The highest bid for a gun and who made it.
 struct MMGBidInfo {

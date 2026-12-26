@@ -12,24 +12,24 @@ for GameCube evidence, and no original files or dumps are included.
 
 | Fragment | Scope | Functions | Code bytes |
 | --- | --- | ---: | ---: |
-| `bpd_endian` | Header, property records, animated lights, light volumes and counted lists | 9 | 1,168 |
+| `propdat` | Header, property records, animated lights, light volumes and counted lists | 9 | 1,168 |
 | `endian` | Float and signed-int conversion wrappers | 2 | 64 |
 | `endian` | Signed-short conversion wrapper | 1 | 32 |
 | `proxtrig` | `IsPointInLightVolume` | 1 | 116 |
-| `bpd_property_setup` (top-level fixup) | `PatchUpAllPropertyData` | 1 | 1,132 |
-| `bpd_property_setup` (record fixups) | `PatchUpCore`, three empty hooks and `PatchUpAnimLight` | 5 | 420 |
-| `bpd_free_properties` | `FreePropertyMemory` | 1 | 124 |
-| `bpd_offset_pointer_table` | `offsetPtr<void *>` | 1 | 24 |
-| `bpd_offset_property_pointers` | `offsetPtr<void/unsigned long/float/PropPlane4/BPDLight>` | 5 | 120 |
+| `propdat` (top-level fixup) | `PatchUpAllPropertyData` | 1 | 1,132 |
+| `propdat` (record fixups) | `PatchUpCore`, three empty hooks and `PatchUpAnimLight` | 5 | 420 |
+| `propdat` | `FreePropertyMemory` | 1 | 124 |
+| `propdat` | `offsetPtr<void *>` | 1 | 24 |
+| `propdat` | `offsetPtr<void/unsigned long/float/PropPlane4/BPDLight>` | 5 | 120 |
 | `light_register` | `CLight::Register` | 1 | 20 |
 | `endian`, `endian` | Unsigned scalar conversion | 2 | 80 |
-| `endian_prop_vector`, `endian_void_pointer` | Point and untyped pointers | 2 | 88 |
-| `endian_property_tables` | Header and property table conversions | 12 | 528 |
+| `endian_prop_vector`, `propdat` | Point and untyped pointers | 2 | 88 |
+| `propdat` | Header and property table conversions | 12 | 528 |
 | `endian_script_entries`, `endian_builtin_table` | Script pointers | 6 | 264 |
 | `bpd_navigation_pointers` | Three conversions and six relocations | 9 | 276 |
 | `offset_shape`, `offset_cdb` | Shape and collision database relocations | 8 | 192 |
 
-The `bpd_property_setup` unit in `src/bpd/property_setup.cpp` compiles 14
+The `propdat` unit in `src/bpd/propdat.cpp` compiles 14
 contiguous functions from `0x801207dc` through `0x80121653`. Its 3,704
 executable bytes include the [fog reader and dispatcher](research/broad-source-sweep.md#frontline-reuse-and-property-readers),
 [loader](Paths.md), six fixups above, and five [trigger functions](TriggerObject.md).
@@ -100,14 +100,14 @@ The AI-assisted conversion and relocation pass adds **39 functions and 1,428
 code bytes**. At `0x800585d0`, the unsigned word overload exchanges the two
 outer bytes, then the two inner bytes. The 23 template bodies perform the
 same sequence. At `0x8005863c` the halfword overload exchanges only two bytes.
-The [shared helper](../src/endian/change_endian_impl.h) uses an eight-byte
+The [shared helper](../src/bpd/propdat.cpp) uses an eight-byte
 temporary union to reproduce both patterns with the existing ProDG profile.
 Only the two or four bytes of the argument are read and written. This choice
 of temporary is a compiler match and establishes no on-disc storage size.
 These target-specific representation conversions rely on the 32-bit ABI.
 
 Fourteen more `offsetPtr<T>` instantiations reuse the existing
-[relocation helper](../src/bpd/offset_ptr_impl.h). The navigation group at
+[relocation helper](../src/bpd/propdat.cpp). The navigation group at
 `0x802853fc` interleaves relocation and byte-swap bodies. The shape and collision
 groups start at `0x80279478` and `0x8027c25c`. The typed pointer arguments
 come from the mangled symbols. No pointee is dereferenced and the forward
@@ -205,7 +205,7 @@ The six property setup `offsetPtr<T>` instantiations preserve null and otherwise
 an integer base to the stored 32-bit pointer representation. Their original
 symbols establish the pointee types; their implementation is shared through a
 private source header. The intervening `ChangeEndian<void *>` at `0x80286a20`
-now has its own verified fragment, `endian_void_pointer`.
+now has its own verified fragment, `propdat`.
 
 `FreePropertyMemory` shuts down the original AI spline-path manager, deletes and
 clears the string-table object, unloads classes, then unloads properties. It

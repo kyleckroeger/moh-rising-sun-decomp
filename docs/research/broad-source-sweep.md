@@ -11,7 +11,7 @@ accumulated exact fragments together. Codex assisted reconstruction and review.
 
 Thanks to kyleckroeger for the [Frontline property-reader reconstruction](https://github.com/kyleckroeger/moh-frontline-decomp/blob/b7b6fffaba0edd2989a8a8b02977c1236c72b68b/src/game/bsmachin_props.cpp).
 The thirteen `src/bpd/property_read_*.cpp` fragments, the fog reader and dispatcher
-in `src/bpd/property_setup.cpp`, and `PropertyReaders.h` adapt
+in `src/bpd/propdat.cpp`, and `PropertyReaders.h` adapt
 that source under its [CC0 1.0 dedication](https://github.com/kyleckroeger/moh-frontline-decomp/blob/b7b6fffaba0edd2989a8a8b02977c1236c72b68b/LICENSE).
 The source revision is pinned above; the same CC0 text is supplied by the project
 [license](../../LICENSE). Attribution and provenance are retained here and in the
@@ -39,7 +39,7 @@ extend existing BPD prefixes and do not establish a complete file parser or
 allocation size for every property kind. Unsupported selectors return zero.
 Record pointers must satisfy the original validity and type contracts.
 
-The 528-byte fog reader matches and links in `bpd_property_setup`. In isolation
+The 528-byte fog reader matches and links in `propdat`. In isolation
 the compiler rounded its constant pool up to 16 bytes, overlapping the first
 four bytes of the next diagnostic. The [combined build](../BPD.md#accepted-fragments)
 places each literal once and checks the entire pool.

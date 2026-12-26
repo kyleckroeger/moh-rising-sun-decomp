@@ -1,5 +1,5 @@
 // AI-assisted reconstruction from GR8E69 endian.cpp: the byte swaps of the scalar types. See docs/BPD.md.
-#include "change_endian_impl.h"
+#include "Endian.h"
 
 void ChangeEndian(unsigned int &value) {
     SwapObjectBytes(value);

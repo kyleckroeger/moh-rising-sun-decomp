@@ -3,7 +3,7 @@
 #include "Camera.h"
 #include "MatrixProduct.h"
 #include "ScriptRuntime.h"
-#include "../../src/triggers/mg_entries.h"
+#include "TriggerObject.h"
 #include "MathFun.h"
 #include "BasisRotation.h"
 #include "StringCRC.h"

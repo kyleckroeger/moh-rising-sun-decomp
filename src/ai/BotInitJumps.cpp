@@ -6,8 +6,6 @@
 void DebugMsg(const char *, ...);
 CBotArea *GetBotArea(short);
 void SetJumpLinks(JumpData *);
-extern unsigned int g_pNumTriggers;
-extern TriggerObject g_pTriggerObjects[];
 extern JumpData s_JumpData[];
 static signed char s_JumpPtID[32];
 static int s_nJumpPoints;

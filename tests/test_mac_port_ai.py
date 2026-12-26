@@ -484,7 +484,7 @@ class TestOriginalAI(unittest.TestCase):
 
     def test_checkpoint_triggers(self):
         """Save and load notify the same live trigger scripts, skipping a null slot."""
-        r = self.fixture("bpd_property_setup")
+        r = self.fixture("propdat")
         base = addr("g_pTriggerObjects")
         r.wr(addr("g_pNumTriggers"), 3)
         for index, script in enumerate((SCRIPT, 0, OBJ)):

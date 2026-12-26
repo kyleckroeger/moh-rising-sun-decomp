@@ -1,7 +1,7 @@
 // AI-assisted reconstruction from GR8E69. See docs/BPD.md.
 #include "BPD.h"
-#include "change_endian_impl.h"
-#include "offset_ptr_impl.h"
+#include "Endian.h"
+#include "OffsetPtr.h"
 
 struct BPDLinkEdge;
 struct BPDPathFindingBSPBranch;

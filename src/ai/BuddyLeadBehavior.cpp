@@ -33,8 +33,6 @@ int CBuddyLeadBehavior::UpdateHeuristicScore() {
     return previous != score;
 }
 
-extern int g_pNumTriggers;
-extern TriggerObject g_pTriggerObjects[];
 
 void CBuddyLeadBehavior::CacheBuddyLeadTriggers() {
     int first = 0;

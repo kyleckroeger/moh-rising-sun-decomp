@@ -51,7 +51,7 @@ class RespawnAndDrawing(unittest.TestCase):
                              + [('missing',)] * 5)
             return r.trace
 
-        self.check('trigger_PlayerStartCreate', execute)
+        self.check('propdat', execute)
 
     def test_maximize_nearest_distance_exclude_previous_and_team(self):
         def execute(r):
@@ -98,8 +98,8 @@ class RespawnAndDrawing(unittest.TestCase):
                 self.assertEqual(r.trace[-1], ('create', base + 24, 5))
             return r.trace, results
 
-        for bot, previous, unit in [(True, 0x1ec0, 'trigger_FindBotRespawn'),
-                                    (False, 0x1f10, 'trigger_RestartPlayer')]:
+        for bot, previous, unit in [(True, 0x1ec0, 'propdat'),
+                                    (False, 0x1f10, 'propdat')]:
             with self.subTest(unit=unit):
                 self.check(unit, execute)
 

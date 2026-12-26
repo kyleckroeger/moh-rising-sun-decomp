@@ -296,7 +296,7 @@ a connection to the two-human co-op tether from this AI helper.
 
 ### Checkpoint and impact controls
 
-- `test_checkpoint_triggers` uses three trigger slots. Both [Save and Load](../../src/bpd/property_setup.cpp#L298-L312)
+- `test_checkpoint_triggers` uses three trigger slots. Both [Save and Load](../../src/bpd/propdat.cpp#L298-L312)
   deliver event 422 to the first and third scripts in order, skipping the empty
   middle slot. The test stops before script handling. Compare the serialization
   mode and restored door state in the [hotel replay](mac-port-player-reports.md#hotel-exit).

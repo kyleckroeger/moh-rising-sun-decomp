@@ -35,7 +35,7 @@ static inline void AttachHud(CHeadsUpDisplay *display, CPlayerObject *owner) {
     InitHud(display);
 }
 
-// Inferred view; the same word is reached in src/triggers/RestartPlayer.cpp.
+// Inferred view; the same word is reached in src/bpd/propdat.cpp.
 struct RestartFields {
     unsigned char unknown_0[0x1f10];
     int field_1f10;

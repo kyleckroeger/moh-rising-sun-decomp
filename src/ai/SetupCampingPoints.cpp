@@ -4,8 +4,6 @@
 #include "TriggerObject.h"
 #include <string.h>
 
-extern unsigned int g_pNumTriggers;
-extern TriggerObject g_pTriggerObjects[];
 
 static inline void Raise(CVector3 &point, float delta) { point.z += delta; }
 

@@ -31,7 +31,6 @@ unsigned int UpdateProximityTriggerState(BSGO_Basic *, bool, bool, bool);
 unsigned int CheckFullTree(CVector3 &, _ProximityData *, bool, bool, bool);
 unsigned int CheckLeafsTriggers(const _PropBSPLeaf *, const CVector3 &, _ProximityData *,
                                bool, bool, bool);
-extern TriggerObject g_pTriggerObjects[];
 extern BPDLightVolume *g_pLightVolumes;
 extern CPlayerObject *g_pTriggeringPlayer;
 extern int g_bInMultiplayerMode;

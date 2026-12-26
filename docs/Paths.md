@@ -12,8 +12,8 @@ establish these GameCube layouts or bodies.
 
 | Manifest | Functions | Code bytes | Generated data |
 | --- | --- | ---: | --- |
-| `bpd_property_setup` (loader) | `LoadPropertyBPD` | 272 | None |
-| `bpd_load_bsp` | `LoadPropBSPTree` | 84 | None |
+| `propdat` (loader) | `LoadPropertyBPD` | 272 | None |
+| `propdat` | `LoadPropBSPTree` | 84 | None |
 | `ai_filter_splines` | `CAIFilterGlobal::CreateSplinePathManager`, `ResetSplinePathManager`, `ShutdownSplinePathManager`, `GetSplinePath` | 468 | 40-byte allocation-label pool at `0x802a227c` |
 | `ai_spline_manager` | `CAISplinePathManager` constructor/destructor, `AllocateGenerateBuffers`, `FreeGenerateBuffers`, `GenerateSplinePath` | 660 | 48-byte allocation-label pool at `0x802a2f28` |
 
@@ -477,7 +477,7 @@ it does not establish a full header format or file size. The flag's name describ
 skipping relocation, not proof that every supplied buffer is already relocated.
 
 The [proximity batch](TriggerObject.md#proximity-triggers) includes the exact
-[recursive node and leaf fixups](../src/bpd/patch_tree.cpp).
+[recursive node and leaf fixups](../src/bpd/propdat.cpp).
 
 - Node fixup adds the file base to both child words at `+4` and `+8`, without
   testing zero. Byte flags at `+0x0c` and `+0x0d` select leaf or node recursion,

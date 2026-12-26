@@ -1,5 +1,5 @@
 // AI-assisted reconstruction from GR8E69. See docs/BPD.md.
-#include "change_endian_impl.h"
+#include "Endian.h"
 
 struct BSCode_StateTableEntry_struct;
 struct BSCode_EventHandlerEntry_struct;
