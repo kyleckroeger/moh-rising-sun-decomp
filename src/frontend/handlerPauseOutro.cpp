@@ -162,14 +162,24 @@ int HandlerPauseOutroCoop::HandleEvent(unsigned int event, FEObject *object, uns
 #include "GameObjects.h"
 #include "AIBot.h"
 #include <vector>
+#include <algorithm>
 
 extern int g_NumBotsCreated;
+// Leaderboard order: the leading team first (unless -1), then most kills, fewest deaths, fewest team kills.
 struct SortByTeamAndScore {
     int leadingTeam;
+    bool operator()(const HandlerLeaderboard::Player &a, const HandlerLeaderboard::Player &b) const {
+        if (leadingTeam >= 0 && a.side != b.side)
+            return a.side == leadingTeam;
+        if (a.frags != b.frags)
+            return a.frags > b.frags;
+        if (a.deaths != b.deaths)
+            return a.deaths < b.deaths;
+        if (a.teamKills != b.teamKills)
+            return a.teamKills < b.teamKills;
+        return a.unknown_14 < b.unknown_14;
+    }
 };
-namespace _STL {
-template <class Iterator, class Compare> void sort(Iterator, Iterator, Compare);
-}
 
 int HandlerLeaderboard::HandleEvent(unsigned int event, FEObject *, unsigned long mask) {
     SMPSetup *setup = MPSetup();
