@@ -1,0 +1,116 @@
+{
+  "id": "ai_Mesh",
+  "source": "src/eala/Mesh.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80081568",
+      "size": 2720
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029b3ac",
+      "size": 232
+    }
+  ],
+  "functions": [
+    {
+      "name": "Alloc__Q34EALA9Character4MeshPCcb",
+      "address": "0x80081568",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "__Q34EALA9Character4MeshPCcb",
+      "address": "0x800815d4",
+      "size": 920,
+      "binding": 1
+    },
+    {
+      "name": "_._Q34EALA9Character4Mesh",
+      "address": "0x8008196c",
+      "size": 432,
+      "binding": 1
+    },
+    {
+      "name": "DrawSetup__Q34EALA9Character4Meshb",
+      "address": "0x80081b1c",
+      "size": 388,
+      "binding": 1
+    },
+    {
+      "name": "Draw__Q34EALA9Character4MeshR12CDrawContextb",
+      "address": "0x80081ca0",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "Bind__Q34EALA9Character4MeshP9ShapeFile",
+      "address": "0x80081cec",
+      "size": 420,
+      "binding": 1
+    },
+    {
+      "name": "Show__Q34EALA9Character4MeshPCc",
+      "address": "0x80081e90",
+      "size": 188,
+      "binding": 1
+    },
+    {
+      "name": "Hide__Q34EALA9Character4MeshPCc",
+      "address": "0x80081f4c",
+      "size": 188,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "DWI_alloc": "0x801a8670",
+    "_vt.Q34EALA9Character4Mesh": "0x802e2ff8",
+    "__builtin_new": "0x801a8910",
+    "LoadFromFile__Q24EALA10EAGLLoaderPCcb": "0x801aba34",
+    "g_AnimObjFactory": "0x803e6bb0",
+    "AddDynamicLoaderToRelease__18CAnimObjectFactoryPQ24EAGL13DynamicLoader": "0x800cc6e4",
+    "_Q24EAGL13DynamicLoader.ModelType": "0x802be26c",
+    "GetNextSymbol__CQ24EAGL13DynamicLoaderPCcRiRQ34EAGL13DynamicLoader6Symbol": "0x801eae88",
+    "strcasecmp": "0x8026680c",
+    "insert_unique__Q24_STLt8_Rb_tree5ZPCcZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryZQ44EALA9Character4Mesh13StringCompareZQ24_STLt9allocator1ZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryRCQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8Geometry": "0x8027d574",
+    "_M_erase__Q24_STLt8_Rb_tree5ZPCcZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryZQ44EALA9Character4Mesh13StringCompareZQ24_STLt9allocator1ZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8Geometry": "0x8027d2b0",
+    "__builtin_delete": "0x801a8990",
+    "_M_erase__Q24_STLt8_Rb_tree5ZP5SHAPEZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListZQ24_STLt4less1ZP5SHAPEZQ24_STLt9allocator1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARList": "0x8027d258",
+    "_vt.Q24EALA8Resource": "0x802e2ed8",
+    "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base": "0x8027a1dc",
+    "__Q44EAGL5Model10ModelShape12TAR_iteratorPPciiiPQ212EAGLInternal8BitField": "0x8027b3f8",
+    "__ml__CQ44EAGL5Model10ModelShape12TAR_iterator": "0x8027b414",
+    "GetShape__CQ24EAGL3TAR": "0x801e0b64",
+    "SwapShape__Q24EAGL3TARPC5SHAPE": "0x801e0dfc",
+    "Draw__Q24EAGL5ModelRC7MATRIX4": "0x801da0ac",
+    "SHAPE_name": "0x80206e94",
+    "insert_unique__Q24_STLt8_Rb_tree5ZP5SHAPEZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListZQ24_STLt4less1ZP5SHAPEZQ24_STLt9allocator1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListRCQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARList": "0x8027da98",
+    "GetTARList__CQ24EAGL5ModelPCc": "0x801d9e78"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Mesh.cpp",
+  "original_file_index": 579
+}
