@@ -1,6 +1,6 @@
 {
   "id": "eagl_anim_initializer",
-  "source": "src/eagl_anim/Initializer.cpp",
+  "source": "src/eagl_anim/SystemCmn.cpp",
   "category": "reconstructed_game",
   "strip_unused": false,
   "sections": [

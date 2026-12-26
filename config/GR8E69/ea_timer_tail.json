@@ -1,6 +1,6 @@
 {
   "id": "ea_timer_tail",
-  "source": "src/ea/timer_tail.cpp",
+  "source": "src/ea/timer.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [

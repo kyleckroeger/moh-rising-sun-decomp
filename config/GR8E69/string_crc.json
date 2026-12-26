@@ -1,6 +1,6 @@
 {
   "id": "string_crc",
-  "source": "src/string_crc.cpp",
+  "source": "src/crc.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [

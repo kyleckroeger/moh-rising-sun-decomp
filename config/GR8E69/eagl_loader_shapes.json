@@ -1,6 +1,6 @@
 {
   "id": "eagl_loader_shapes",
-  "source": "src/eagl_loading/eagl_loader_shapes.cpp",
+  "source": "src/eagl_loading/dlopen_shapes.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [

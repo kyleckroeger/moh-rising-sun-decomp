@@ -1,6 +1,6 @@
 {
   "id": "eagl_loading_constructor_pool",
-  "source": "src/eagl_loading/ConstructorPool.cpp",
+  "source": "src/eagl_loading/conspool.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [

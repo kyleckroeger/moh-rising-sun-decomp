@@ -1098,7 +1098,7 @@ draw calls. This does not test hardware rendering.
 
 `CCompartment::CullTreeNodes` matches all 1,596 bytes at `0x80070d50`.
 
-[MaterialAnim::Update](../src/staticmesh/material_anim_update.cpp) matches all
+[MaterialAnim::Update](../src/staticmesh/materialanim.cpp) matches all
 2,040 bytes at `0x8006c3cc`. It reads a rate, mode, reverse flag, floating-point frame and
 a vector of matrix pointers at +20. The count at +36 governs 28-byte keys
 starting at +40. Mode 1 wraps to frame zero. Mode 2 clamps and reverses at

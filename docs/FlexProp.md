@@ -4,7 +4,7 @@
 
 ## Accepted lookup path
 
-`src/flexprop/` reconstructs field search and its comparator, name-to-key wrappers, typed scalar/list access, position access and class ancestry queries. `src/string_crc.cpp` reconstructs their string hash dependency. The original lookup fragments comprise 25 functions and 1,552 executable bytes; the string-table/database helpers add seven functions and 436 bytes, the database loading/cleanup extension adds four functions and 3,396 bytes, and the matrix getter adds one function and 240 bytes. Individual ranges and generated string/constant storage are recorded in their manifests.
+`src/flexprop/` reconstructs field search and its comparator, name-to-key wrappers, typed scalar/list access, position access and class ancestry queries. `src/crc.cpp` reconstructs their string hash dependency. The original lookup fragments comprise 25 functions and 1,552 executable bytes; the string-table/database helpers add seven functions and 436 bytes, the database loading/cleanup extension adds four functions and 3,396 bytes, and the matrix getter adds one function and 240 bytes. Individual ranges and generated string/constant storage are recorded in their manifests.
 
 `FlexProp` holds a format pointer at offset zero. The format’s pointer at `+4` leads to a class-description record containing its name at `+0`, parent at `+8`, field count at `+12`, and a variable tail of twelve-byte field records at `+16`. Each field contains a signed CRC key, a type word and a byte offset. The original `bsearch` stride, comparator and field accesses independently establish those three words. The zero-length array in the scoped header represents the variable tail; it is not a complete class allocation.
 

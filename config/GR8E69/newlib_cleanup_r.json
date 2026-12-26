@@ -1,6 +1,6 @@
 {
   "id": "newlib_cleanup_r",
-  "source": "src/newlib/stdio/findfp.c",
+  "source": "src/newlib/stdio/fopen.c",
   "category": "restored_library",
   "compiler_version": "3.8.1",
   "compiler_flags": [

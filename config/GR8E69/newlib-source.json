@@ -687,7 +687,7 @@
       "modified": false
     },
     {
-      "path": "src/newlib/stdio/findfp.c",
+      "path": "src/newlib/stdio/fopen.c",
       "upstream_path": "newlib/libc/stdio/findfp.c",
       "upstream_sha256": "b87f8f3eb6f4f351ee9b219ac53badc02c93345a28c16caf450f333dbed46f75",
       "modified": true

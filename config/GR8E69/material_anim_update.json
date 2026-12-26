@@ -1,6 +1,6 @@
 {
   "id": "material_anim_update",
-  "source": "src/staticmesh/material_anim_update.cpp",
+  "source": "src/staticmesh/materialanim.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [

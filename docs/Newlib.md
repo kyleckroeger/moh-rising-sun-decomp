@@ -142,7 +142,7 @@ via `_sn_stat_g`. The extension and glue account for 972 BSS bytes.
 [Isolated tests](../tests/test_runtime_completion.py) check these stores
 on sentinel-filled input.
 
-The 40-byte [_cleanup_r fragment](../src/newlib/stdio/findfp.c) preserves
+The 40-byte [_cleanup_r fragment](../src/newlib/stdio/fopen.c) preserves
 the original Berkeley notice and uses the pinned Newlib 1.8.2 implementation.
 Its call at `0x80263440`
 forwards the caller's reentrancy pointer and the address of `fflush` to

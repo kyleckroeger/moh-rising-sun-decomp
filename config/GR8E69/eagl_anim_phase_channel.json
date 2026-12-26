@@ -1,6 +1,6 @@
 {
   "id": "eagl_anim_phase_channel",
-  "source": "src/eagl_anim/FnPhaseChan.cpp",
+  "source": "src/eagl_anim/PhaseChan.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [

@@ -1,6 +1,6 @@
 {
   "id": "startup_SaveSlotPopup",
-  "source": "src/startup/startup_SaveSlotPopup.cpp",
+  "source": "src/startup/SaveSlotPopup.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [

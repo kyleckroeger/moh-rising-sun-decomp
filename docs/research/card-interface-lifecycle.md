@@ -138,7 +138,7 @@ The REAL helpers preserve first-free callback registration, duplicate suppressio
 and first-match removal across 64 slots; UTF-16 copy always writes a terminator,
 even for zero/negative limits.
 
-[`CPU_detect`](../../src/ea/cpu_detect.cpp) reads the core clock word at
+[`CPU_detect`](../../src/ea/cpudetect.cpp) reads the core clock word at
 `0x800000fc` using the ProDG absolute address attribute. A zero high word
 followed by the unsigned rate suggests a 64-bit field. The original type
 is uncertain. Returning the unsigned rate in `r3` matches all 80 code bytes

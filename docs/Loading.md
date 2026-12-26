@@ -9,7 +9,7 @@ match. The project manifest and verified progress snapshot list the accepted ran
 
 ## Shape registration
 
-The [shape directory routines](../src/eagl_loading/eagl_loader_shapes.cpp) were
+The [shape directory routines](../src/eagl_loading/dlopen_shapes.cpp) were
 reconstructed directly from GR8E69. They read a count at `+8` and relative shape offsets
 at `+20 + 8*i`. The rest of the directory remains unknown. `RegisterShapes` uses the
 `shape_` prefix with a long name of up to four characters, otherwise it strips trailing

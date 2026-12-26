@@ -1,6 +1,6 @@
 {
   "id": "sn_serial",
-  "source": "src/sn/sn_serial.c",
+  "source": "src/sn/dummy.c",
   "category": "restored_library",
   "compiler_version": "3.8.1",
   "compiler_flags": [

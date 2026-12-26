@@ -1,6 +1,6 @@
 {
   "id": "eagl_anim_attribute_lookup",
-  "source": "src/eagl_anim/AttributeLookup.cpp",
+  "source": "src/eagl_anim/Attribute.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [

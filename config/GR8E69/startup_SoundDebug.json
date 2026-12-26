@@ -1,6 +1,6 @@
 {
   "id": "startup_SoundDebug",
-  "source": "src/startup/startup_SoundDebug.cpp",
+  "source": "src/startup/SoundDebug.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [

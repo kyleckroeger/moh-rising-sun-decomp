@@ -1,6 +1,6 @@
 {
   "id": "object_fade",
-  "source": "src/scene/ObjectFade.cpp",
+  "source": "src/scene/objectfade.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [

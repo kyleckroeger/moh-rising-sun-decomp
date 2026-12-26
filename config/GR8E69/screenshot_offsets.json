@@ -1,6 +1,6 @@
 {
   "id": "screenshot_offsets",
-  "source": "src/game/screenshot_offsets.cpp",
+  "source": "src/game/screenshot.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [

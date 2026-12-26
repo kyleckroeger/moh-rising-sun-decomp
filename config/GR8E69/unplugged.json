@@ -1,6 +1,6 @@
 {
   "id": "unplugged",
-  "source": "src/ui/unplugged.cpp",
+  "source": "src/ui/Unplugged.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [

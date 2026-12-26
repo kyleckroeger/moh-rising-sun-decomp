@@ -1,6 +1,6 @@
 {
   "id": "cpu_detect",
-  "source": "src/ea/cpu_detect.cpp",
+  "source": "src/ea/cpudetect.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [

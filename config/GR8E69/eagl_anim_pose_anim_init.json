@@ -1,6 +1,6 @@
 {
   "id": "eagl_anim_pose_anim_init",
-  "source": "src/eagl_anim/PoseAnimInit.cpp",
+  "source": "src/eagl_anim/PoseAnim.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [

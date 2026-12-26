@@ -1,6 +1,6 @@
 {
   "id": "eagl_anim_stateless_f3_init",
-  "source": "src/eagl_anim/StatelessF3Init.cpp",
+  "source": "src/eagl_anim/StatelessF3.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [

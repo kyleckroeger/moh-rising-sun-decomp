@@ -1,6 +1,6 @@
 {
   "id": "eagl_anim_matrix_callback",
-  "source": "src/eagl_anim/MtxMult.cpp",
+  "source": "src/eagl_anim/System.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [

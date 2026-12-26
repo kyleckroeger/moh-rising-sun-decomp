@@ -1,6 +1,6 @@
 {
   "id": "eagl_anim_stateless_q_init",
-  "source": "src/eagl_anim/StatelessQInit.cpp",
+  "source": "src/eagl_anim/StatelessQ.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
