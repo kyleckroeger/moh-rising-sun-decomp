@@ -80,7 +80,7 @@
       ]
     },
     {
-      "path": "src/dolphin/os/OSResetSystem.c",
+      "path": "src/dolphin/os/OSReset.c",
       "upstream_path": "src/dolphin/os/OSReset.c",
       "upstream_sha256": "8ac83ed398183f686e3e43732d24ca206ff3976cae796a4b386c4240afc36cfa",
       "modified": true

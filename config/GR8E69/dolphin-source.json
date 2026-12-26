@@ -1474,13 +1474,10 @@
       "path": "src/dolphin/os/OSReset.c",
       "upstream_path": "src/os/OSReset.c",
       "upstream_sha256": "65e308f432e21c5b49045391fedcd22c1bbed103d13f8a3994cde27353ea34f8",
-      "modified": true
-    },
-    {
-      "path": "src/dolphin/os/OSResetHardware.c",
-      "upstream_path": "src/os/OSReset.c",
-      "upstream_sha256": "65e308f432e21c5b49045391fedcd22c1bbed103d13f8a3994cde27353ea34f8",
       "modified": true,
+      "assembly_functions": [
+        "Reset"
+      ],
       "assembly_definitions_sha256": "8fc50653ea53c956b4b4b128cc6d8443bc94d991fc1457c1477bf7f0db4bc2ed"
     },
     {

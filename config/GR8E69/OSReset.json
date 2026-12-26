@@ -2,7 +2,6 @@
   "id": "OSReset",
   "source": "src/dolphin/os/OSReset.c",
   "category": "restored_library",
-  "compiler_family": "GC",
   "compiler_version": "1.2.5n",
   "compiler_flags": [
     "-char",
@@ -39,13 +38,12 @@
     {
       "name": ".text",
       "address": "0x80258750",
-      "size": 280,
-      "type": 1
+      "size": 1208
     },
     {
       "name": ".sbss",
       "address": "0x80452398",
-      "size": 8,
+      "size": 12,
       "type": 8
     }
   ],
@@ -61,29 +59,71 @@
       "address": "0x802587d4",
       "size": 148,
       "binding": 1
+    },
+    {
+      "name": "Reset",
+      "address": "0x80258868",
+      "size": 112,
+      "binding": 0
+    },
+    {
+      "name": "__OSDoHotReset",
+      "address": "0x802588d8",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "OSResetSystem",
+      "address": "0x80258920",
+      "size": 696,
+      "binding": 1
+    },
+    {
+      "name": "OSGetResetCode",
+      "address": "0x80258bd8",
+      "size": 48,
+      "binding": 1
     }
   ],
   "externals": {
     "__init_hardware": "0x80035668",
     "__start": "0x80035300",
-    "__OSSyncSram": "0x80259684"
+    "__OSSyncSram": "0x80259684",
+    "OSDisableInterrupts": "0x80257798",
+    "ICFlashInvalidate": "0x802546c0",
+    "OSDisableScheduler": "0x80259dd0",
+    "__OSStopAudioSystem": "0x802544bc",
+    "__PADDisableRecalibration": "0x8025d3f0",
+    "__OSLockSram": "0x80259248",
+    "__OSUnlockSram": "0x8025963c",
+    "LCDisable": "0x802546e4",
+    "OSCancelThread": "0x8025a664",
+    "OSEnableScheduler": "0x80259e10",
+    "__OSReboot": "0x8025b51c",
+    "memset": "0x80266778"
   },
-  "undefined_in_discarded_code": [
-    "__flush_cache",
-    "__copy_rom_section",
-    "__init_bss_section",
-    "__init_registers",
-    "__init_data"
-  ],
   "discarded_functions": [
     "OSUnregisterResetFunction"
   ],
+  "undefined_in_discarded_code": [
+    "__copy_rom_section",
+    "__flush_cache",
+    "__init_bss_section",
+    "__init_data",
+    "__init_registers"
+  ],
+  "original_file": "OSReset.c",
+  "original_file_index": 4462,
+  "compiler_family": "GC",
+  "sda_externals": [],
   "upstream": {
     "repository": "https://github.com/doldecomp/dolsdk2004",
     "commit": "2328b4164b1a98422a2255d83ce9a5a7548990cc",
     "path": "src/os/OSReset.c"
   },
-  "original_file": "OSReset.c",
-  "discarded_local_functions": [],
-  "sda_externals": []
+  "additional_upstream": {
+    "repository": "https://github.com/kyleckroeger/moh-frontline-decomp",
+    "commit": "0c72cd69ec2edfdf286e1ebfe90cb466daaca801",
+    "path": "src/dolphin/os/OSReset.c"
+  }
 }
