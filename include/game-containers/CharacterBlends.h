@@ -2,7 +2,9 @@
 // The interface pragma keeps their tables out of the units that define their destructors.
 #ifndef MOH_CHARACTERBLENDS_H
 #define MOH_CHARACTERBLENDS_H
+#ifndef GAME_WHOLE_FILE
 #pragma interface
+#endif
 namespace EALA {
 namespace Character {
 class MatrixBlendOperator;

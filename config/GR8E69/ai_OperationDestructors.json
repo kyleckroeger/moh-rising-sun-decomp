@@ -97,6 +97,12 @@
       "target_name": ".data"
     },
     {
+      "name": ".gnu.linkonce.d._vt.Q34EALA9Character17CompoundOperation",
+      "address": "0x802e3878",
+      "size": 72,
+      "target_name": ".data"
+    },
+    {
       "name": ".gnu.linkonce.d._vt.Q34EALA9Character19TransitionOperation",
       "address": "0x802e38c0",
       "size": 72,
@@ -280,7 +286,13 @@
     "_vt.Q34EALA9Character9Operation": "0x802e3998",
     "__dl__12SerializablePv": "0x801ac458",
     "_vt.Q44EALA9Character9Operation8Operator": "0x802e3bb0",
-    "_vt.Q44EALA9Character9Operation7Operand": "0x802e39e0"
+    "_vt.Q44EALA9Character9Operation7Operand": "0x802e39e0",
+    "ClassName__CQ34EALA9Character17CompoundOperation": "0x8008d8c0",
+    "Eval__Q34EALA9Character17CompoundOperationRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5StateUiPQ34EALA9Character4Task": "0x8008af48",
+    "IsAuthoredTransition__Q34EALA9Character17CompoundOperationUiUi": "0x8008af98",
+    "Serialize__Q34EALA9Character17CompoundOperationRQ29Serialize3Any": "0x8008afd0",
+    "SizeOf__CQ34EALA9Character17CompoundOperation": "0x8008d89c",
+    "_._Q34EALA9Character17CompoundOperation": "0x8008ae60"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

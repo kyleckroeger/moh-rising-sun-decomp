@@ -832,16 +832,6 @@ begin_table _vt.Q34EALA9Character13PoolAllocator
     method _._Q34EALA9Character13PoolAllocator
 end_table _vt.Q34EALA9Character13PoolAllocator
 
-begin_table _vt.Q34EALA9Character17CompoundOperation
-    method Serialize__Q34EALA9Character17CompoundOperationRQ29Serialize3Any
-    method SizeOf__CQ34EALA9Character17CompoundOperation
-    method ClassName__CQ34EALA9Character17CompoundOperation
-    method _._Q34EALA9Character17CompoundOperation
-    method Eval__Q34EALA9Character17CompoundOperationRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5StateUiPQ34EALA9Character4Task
-    method GetDefaultPose__Q34EALA9Character9Operation
-    method IsAuthoredTransition__Q34EALA9Character17CompoundOperationUiUi
-end_table _vt.Q34EALA9Character17CompoundOperation
-
 begin_table _vt.Q44EALA9Character9Operation7Operand
     method Serialize__Q44EALA9Character9Operation7OperandRQ29Serialize3Any
     method __pure_virtual

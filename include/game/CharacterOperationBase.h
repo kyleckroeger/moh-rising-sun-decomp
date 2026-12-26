@@ -2,7 +2,9 @@
 // Class and method names come from the symbol table; member names and the helpers marked inferred are not recovered.
 #ifndef MOH_CHARACTEROPERATIONBASE_H
 #define MOH_CHARACTEROPERATIONBASE_H
+#ifndef GAME_WHOLE_FILE
 #pragma interface
+#endif
 #include "CharacterTasks.h"
 #include "SerializeAny.h"
 Serialize::Any &operator<<(Serialize::Any &stream, Serializable *&object);
@@ -93,21 +95,6 @@ class Operation::Operand : public Serializable {
 // Only these members release their text before destroying the base.
 struct OwnedSerializedString : SerializedString {
     ~OwnedSerializedString();
-};
-
-class CompoundOperation : public Operation {
-  public:
-    CompoundOperation(const Serializable::NoInit &);
-    virtual ~CompoundOperation();
-    static unsigned int size_of(int operands);
-    virtual void Serialize(Serialize::Any &stream);
-    virtual unsigned int SizeOf() const;
-    virtual const char *ClassName() const;
-    virtual Resource::Pointer<Task> Eval(Resource::Pointer<State> &state, unsigned int substate, Task *parent);
-    virtual bool IsAuthoredTransition(unsigned int fromPose, unsigned int toPose);
-    int operandCount;              // +0x04
-    Operation::Operator *op;                // +0x08
-    Operation::Operand *operands[1];         // +0x0c; allocated by size_of for the real count.
 };
 } // namespace Character
 } // namespace EALA

@@ -348,7 +348,6 @@
     ".data._vt.Q34EALA9Character8Playback.8ISubject": ["0x802e3458", 40],
     ".data._vt.Q34EALA9Character8Playback": ["0x802e3480", 160],
     ".data._vt.Q34EALA9Character13PoolAllocator": ["0x802e3520", 24],
-    ".data._vt.Q34EALA9Character17CompoundOperation": ["0x802e3878", 72],
     ".data._vt.Q44EALA9Character9Operation7Operand": ["0x802e39e0", 80],
     ".data._vt.Q44EALA9Character9Operation8Operator": ["0x802e3bb0", 64],
     ".data._vt.Q34EALA9Character8Sequence.8ISubject": ["0x802e3bf0", 40],
