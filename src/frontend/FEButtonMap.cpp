@@ -1,9 +1,40 @@
-// AI-assisted GR8E69 reconstruction; see docs/research/feng-lifecycle.md.
+// FEButtonMap: the buttons of a package, and which one lies in a direction. See docs/research/feng-lifecycle.md.
+#include "FEButtonMap.h"
 #include "FEngInterpolation.h"
 #include "ShellManager.h"
+#include <string.h>
 #include <math.h>
-extern FEVector2 DirectionVectors[], PassOffsets[];
-extern unsigned long PassWrapMode[];
+
+// The message each direction sends; the names are recovered from the hashes.
+unsigned long FEDirection_Message[8] = {
+    0x72619778, // Pad_Up
+    0x6fd81b16, // Pad_UpRight
+    0xb5971bf1, // Pad_Right
+    0xab1a49c9, // Pad_DownRight
+    0x911c0a4b, // Pad_Down
+    0x79891376, // Pad_DownLeft
+    0x9120409e, // Pad_Left
+    0x6ffb6f23  // Pad_UpLeft
+};
+static FEVector2 DirectionVectors[8] = {
+    FEVector2(0.0f, -1.0f), FEVector2(0.70711f, -0.70711f), FEVector2(1.0f, 0.0f), FEVector2(0.70711f, 0.70711f),
+    FEVector2(0.0f, 1.0f), FEVector2(-0.70711f, 0.70711f), FEVector2(-1.0f, 0.0f), FEVector2(-0.70711f, -0.70711f)
+};
+// The search wraps around the 640 by 480 screen: once in place, then one screen away on each side.
+static FEVector2 PassOffsets[5] = {
+    FEVector2(0.0f, 0.0f), FEVector2(640.0f, 0.0f), FEVector2(-640.0f, 0.0f), FEVector2(0.0f, 480.0f), FEVector2(0.0f, -480.0f)
+};
+static unsigned long PassWrapMode[5] = {3, 1, 1, 2, 2};
+
+extern "C" void *DWI_alloc(const char *, int, int);
+
+void FEButtonMap::SetCount(unsigned long newCount) {
+    if (buttons) delete[] buttons;
+    buttons = 0;
+    if (newCount) buttons = (FEObject **)DWI_alloc("source/FEngine/FEButtonMap.cpp:40", newCount * 4, 256);
+    count = newCount;
+}
+
 // Inferred inline helpers. The assignments are expanded in place, unlike FEVector2::operator=.
 static inline void Zero(FEVector2 &v) { v.x = v.y = 0.0f; }
 static inline FEVector2 Add(const FEVector2 &a, const FEVector2 &b) { return FEVector2(a.x + b.x, a.y + b.y); }
@@ -62,3 +93,4 @@ void FEButtonMap::ComputeButtonLocation(FEObject *object, FEGameInterface *game,
     out.x = transformed.x;
     out.y = transformed.y;
 }
+

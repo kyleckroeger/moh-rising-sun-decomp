@@ -494,10 +494,10 @@ class LifecycleTests(unittest.TestCase):
 
     def test_navigation(self):
         positions = [[(0, 0)], [(0, 0), (20, 0), (-20, 0), (0, 30), (0, -30)], [(0, 0), (0, 0), (1500, 0)], [(0, 0), (float('nan'), 3), (20, 1)]]
-        self.cases('febutton_navigation', itertools.product(range(8), [0, 1, 3, 7], [0, 1], positions), navigation)
+        self.cases('frontend_FEButtonMap', itertools.product(range(8), [0, 1, 3, 7], [0, 1], positions), navigation)
 
     def test_location(self):
-        self.cases('febutton_navigation', itertools.product([0, 1], [0, 1, 0x8001], [0, 1]), location)
+        self.cases('frontend_FEButtonMap', itertools.product([0, 1], [0, 1, 0x8001], [0, 1]), location)
 
 
 if __name__ == '__main__': unittest.main()

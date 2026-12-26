@@ -1,0 +1,95 @@
+{
+  "id": "frontend_FEButtonMap",
+  "source": "src/frontend/FEButtonMap.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80045808",
+      "size": 1188
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80297100",
+      "size": 140
+    },
+    {
+      "name": ".data",
+      "address": "0x802c16f8",
+      "size": 52
+    },
+    {
+      "name": ".bss",
+      "address": "0x802ee580",
+      "size": 104,
+      "type": 8
+    },
+    {
+      "name": ".ctors",
+      "address": "0x802959a4",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "SetCount__11FEButtonMapUl",
+      "address": "0x80045808",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "GetButtonFrom__11FEButtonMapP8FEObjectlP15FEGameInterface16FEButtonWrapMode",
+      "address": "0x80045870",
+      "size": 624,
+      "binding": 1
+    },
+    {
+      "name": "ComputeButtonLocation__11FEButtonMapP8FEObjectP15FEGameInterfaceR9FEVector2",
+      "address": "0x80045ae0",
+      "size": 196,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x80045ba4",
+      "size": 220,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.FEDirection_Message",
+      "address": "0x80045c80",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "__builtin_vec_delete": "0x801a89b0",
+    "DWI_alloc": "0x801a8670",
+    "sqrtf": "0x80270538",
+    "FEMultMatrix__FP9FEVector3PC9FEMatrix4PC9FEVector3": "0x8004be00"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "FEButtonMap.cpp",
+  "original_file_index": 260
+}
