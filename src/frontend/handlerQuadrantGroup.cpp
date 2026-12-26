@@ -1,6 +1,12 @@
 // HandlerQuadrantGroup, a screen split by quadrant; see docs/Frontend.md.
+#include "FEString.h"
+#include "FEGroup.h"
+#include "FESimpleImage.h"
+#include "profile.h"
+#include <map>
 #include "PackageHandlers.h"
 #include "Shell.h"
+
 int HandlerQuadrantGroup::Init(const char *name) {
     if (package->FindObjectByName("Quadrant Group")) {
         if (g_Shell.inMultiplayer) {
