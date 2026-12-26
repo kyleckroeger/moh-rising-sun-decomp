@@ -453,7 +453,7 @@ class BotCombat(unittest.TestCase):
             self.assertEqual([round(row[2][2], 3) for row in probes], [1.2, 0.4, -0.4])
             return r.trace
 
-        self.check('ai_AICollisionTest', execute)
+        self.check('ai_AIObject', execute)
 
     def test_reachable_checks_raised_segment(self):
         def execute(r):
@@ -468,7 +468,7 @@ class BotCombat(unittest.TestCase):
             self.assertAlmostEqual(r.trace[0][2][2], 6.4, places=5)
             return r.trace
 
-        self.check('ai_AIReachable', execute)
+        self.check('ai_AIObject', execute)
 
     def test_threat_score_and_bounds(self):
         def execute(r):
@@ -484,7 +484,7 @@ class BotCombat(unittest.TestCase):
             self.assertEqual(r.trace, [('status', FOE + 0x5ec, 2), ('status', FOE + 0x5ec, 6)] * 3)
             return r.trace
 
-        self.check('ai_AIThreatValue', execute)
+        self.check('ai_AIObject', execute)
 
     def test_registered_target_search(self):
         def execute(r):
@@ -510,7 +510,7 @@ class BotCombat(unittest.TestCase):
             return r.trace
 
         for visible in (0, 1):
-            self.check('ai_AINonAITargets', execute)
+            self.check('ai_AIObject', execute)
 
     def test_movement_heading_and_grounded_jump(self):
         def execute(r):

@@ -244,7 +244,7 @@ spatially separated sounds in both orders. When disguise is available, draw
 and holster the weapon away from witnesses. Capture the first transition
 from unaware to engaged and the first actual change to the alarm flag.
 
-1. **Sight.** Check [range modifiers](../../src/ai/AIObjectVisionSetup.cpp),
+1. **Sight.** Check [range modifiers](../../src/ai/AIObject.cpp),
    observer and tested target. Apply `test_scripted_sight` only if two
    distinct non-AI targets are involved.
 2. **Hearing.** Record actual noise kind and source. Compare `test_disguise_noise`,

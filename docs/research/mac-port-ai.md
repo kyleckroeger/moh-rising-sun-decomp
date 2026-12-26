@@ -208,7 +208,7 @@ forced-post and explicit hit paths.
 
 **Observed.** Distinct non-AI targets with null AI pointers
 [compare equal](../../src/ai/target_identity.cpp#L3-L11).
-With only the current object at X=2 visible, the [object sight check](../../src/ai/AIObjectLineOfSight.cpp#L115-L130)
+With only the current object at X=2 visible, the [object sight check](../../src/ai/AIObject.cpp#L115-L130)
 tests 2 but returns the candidate at 32 and remembers 32. The visibility
 callback is a stub. This case requires two different scripted objects in the
 two slots. It does not establish that ordinary soldiers see through walls.

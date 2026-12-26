@@ -306,7 +306,7 @@ and an AI target already exists. The exact historical name and purpose of
 that word are unknown.
 
 The two sight routines match and share the height arrays with the other functions
-of the `ai_AIObjectSightProbes` unit. Both reject status bit 8 and out-of-range
+of the `ai_AIObject` unit. Both reject status bit 8 and out-of-range
 points. The overload with a target ignores its scene node and raises the
 probe only for an AI target. The other always uses the two heights.
 

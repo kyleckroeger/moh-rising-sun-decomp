@@ -59,6 +59,8 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `CAreaPathNode::ContainsPoint(const CVector2 &)` in `AreaPathNode.cpp` | A `0.0f` and a `1.0f` between the constants of the functions around it. |
 | `CAreaPathNode::GetClosestLink` in `AreaPathNode.cpp` | `1000000000.0f, 1.0f` between the constants of the functions around it. |
 | `RemovedFunction` in `AISplinePath.cpp` | A `1.0f` and a `0.0f` between the constants of `CAISplinePathBreakdownPoint`'s constructor and `WasCrossedDistance`. |
+| `GetHighLevelStateName` in `AIObject.cpp` | The strings `other`, `idle`, `curious`, `alert` and `attack`, between the constants of the functions around it. |
+| `RemovedFunction` in `AIObject.cpp` | A `1.0f` and a `0.0f` between the constants of `PerformCollisionTest` and `ComputeStatusDistance`. |
 | `RemovedFunction` in `bsutil.cpp` | A `1.0f` between the constants of `BSUtilUpdate` and the next allocation label. |
 | `RemovedFunction` in `motionblur.cpp` | A `0.0f` between the constants of `Update` and `Pause`. |
 | `CFont::CFont()` in `font.cpp` | The startup function's name, which is taken from the file's first function. |

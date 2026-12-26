@@ -246,7 +246,7 @@ void CAIFilterSoldierObject::SetOneTimeVars() {
         break;
     }
 
-    ai->SetAccuracy(script->nativeObject->GetInt("Accuracy"));
+    SetAccuracy(ai, script->nativeObject->GetInt("Accuracy"));
     ai->team = script->nativeObject->GetInt("Team");
     ai->unknown599 = 4;
     ai->id = script->nativeObject->GetInt("ID");
@@ -316,12 +316,12 @@ void CAIFilterTankObject::SetOneTimeVars() {
         break;
     }
 
-    ai->SetAccuracy(script->nativeObject->GetInt("Accuracy"));
+    SetAccuracy(ai, script->nativeObject->GetInt("Accuracy"));
     ai->team = script->nativeObject->GetInt("Team");
     ai->unknown599 = 7;
     ai->id = script->nativeObject->GetInt("ID");
     ai->health = ai->maxHealth = script->nativeObject->GetInt("HitPoints");
-    ai->GetTargeting().weapon = 21;
+    ai->targeting.weapon = 21;
     ai->UpdateFromGameObject((IMovingSceneNode *)doodad->GetSceneNode());
 }
 

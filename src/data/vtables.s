@@ -1163,26 +1163,6 @@ end_table _vt.15CAnimatedPlayer
 
 # AI, cameras and lighting
 
-begin_table _vt.9CAIObject
-    method _._9CAIObject
-    method AsAISoldierObject__9CAIObject
-    method AsAIPlayerObject__9CAIObject
-    method AsAITankObject__9CAIObject
-    method PreUpdate__9CAIObject
-    method Update__9CAIObjectf
-    method UpdateFromGameObject__9CAIObjectP16IMovingSceneNode
-    method OnStateChange__9CAIObject17EAIHighLevelStateT1
-    method OnDeath__9CAIObject
-    method SetupTargetMatchList__9CAIObjectP14aistatus_matchi
-    method ChooseTarget__9CAIObjectf
-    method IsCrouching__C9CAIObject
-    method IsPlayer__C9CAIObject
-    method __pure_virtual
-    method GetAIValueByName__9CAIObjectPCc
-    method IsObjectInLineOfSight__9CAIObjectRC8CVector3fbPC9CAITarget
-    method __pure_virtual
-end_table _vt.9CAIObject
-
 begin_table _vt.7CCamera
     scene_lifetime type=7CCamera
     scene_begin begin=7CCamera

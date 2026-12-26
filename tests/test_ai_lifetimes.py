@@ -96,7 +96,7 @@ class AILifetimes(unittest.TestCase):
 
     def test_base(self):
         for charge in (0, 1):
-            result, fields, view, _, calls, _ = self.check('ObjectLifetime', base, charge)
+            result, fields, view, _, calls, _ = self.check('AIObject', base, charge)
             self.assertEqual(result, OBJ)
             self.assertEqual(fields, [NODE, SCRIPT, 0, 0, 0, 0] + [OBJ + i for i in (1788, 1800, 1812, 1824)])
             self.assertEqual(view, (70, 70, 70, 45, 45, 45))

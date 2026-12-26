@@ -281,7 +281,6 @@ pool 802abfac, CRC250, CRC259, CRC268, FrontEnd, FESimpleImage, FEImage
 
 pool 802998a8, CrcHeader, BadAlloc
 pool 802b7df8, CrcHeader, BadAlloc
-pool 802a2498, CrcHeader, BadAlloc, Memory, Buffer, MorphOps, Volume
 pool 802b75f4, CrcHeader, BadAlloc, FrontEnd, FESimpleImage, FEImage, Buffer, BadAlloc
 pool 8029a400, CrcHeader
 pool 802a8200, CrcHeader

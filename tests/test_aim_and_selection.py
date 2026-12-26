@@ -186,7 +186,7 @@ class AimAndSelection(unittest.TestCase):
             self.assertEqual(len(r.trace), 6)
             return r.trace
 
-        self.check('ai_AIObjectSightProbes', execute)
+        self.check('ai_AIObject', execute)
 
     def test_soldier_retention_and_script_priority(self):
         def execute(r):
