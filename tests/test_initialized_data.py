@@ -176,7 +176,8 @@ class NativeInitializers(unittest.TestCase):
             damaged[offset:offset + size] = bytes([0xa5]) * size
             erased += size
         self.assertEqual(len(damaged), self.path.stat().st_size)
-        self.assertEqual(erased, 136271)
+        # Merging fragments moves data from the standalone sources to code units, so only the total below is fixed.
+        self.assertEqual(erased, sum(row["size"] for rows in self.rows.values() for row in rows.values()))
         self.assertEqual(report["source_data_bytes"], 275786)
         with tempfile.TemporaryDirectory() as temporary:
             work = Path(temporary)

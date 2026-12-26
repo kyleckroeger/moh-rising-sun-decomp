@@ -765,7 +765,6 @@ result order are written with their case groups in that order.
 
 | Manifest | Built-ins | Address | Code bytes |
 | --- | --- | --- | ---: |
-| `script_is_alarm_activated` | `IsAlarmActivated`, `SetAlarmActivated` | `0x800d83ac` | 136 |
 | `script_asset_crc` | `AssetCRC` | `0x800f8d80` | 44 |
 | `script_enable_partition` | `EnablePartition` | `0x800f968c` | 252 |
 | `script_mp_set_aiming` | `MPSetAiming` | `0x800f9788` | 180 |
@@ -1110,7 +1109,9 @@ angles by degrees-per-frame in radians.
 
 ### Alarm registry
 
-Six additional functions in `alarm.cpp` match across 2,328 bytes. The 36-byte
+[`src/script/alarm.cpp`](../src/script/alarm.cpp) is the whole original file: eight functions,
+`g_alarms`, its startup code, the activation flag and the file's string pool match as one
+unit. The 36-byte
 `g_alarms` list uses 16-byte nodes holding a scene node and its current occupant's
 script object. These field names are inferred. Registration reserves 15 nodes
 on first use. Unregistration sends event 233 to the occupant before removing

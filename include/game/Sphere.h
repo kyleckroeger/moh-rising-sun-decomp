@@ -7,10 +7,20 @@
 #pragma interface
 #include "Volume.h"
 
+#ifdef GAME_WHOLE_FILE
+extern "C" void *DWI_alloc(const char *, int, int);
+#endif
+
 class CVolSphere : public IVolume {
   public:
     virtual ~CVolSphere() {}
+#ifdef GAME_WHOLE_FILE
+    virtual IVolume *Create() const {
+        return new (DWI_alloc("source/volume/sphere.h:29", sizeof(CVolSphere), 1024)) CVolSphere;
+    }
+#else
     virtual IVolume *Create() const;
+#endif
     virtual void TransformedCopy(const IVolume &, const CMatrix &);
     virtual EClsnState TestCollision(const IVolume &, CCollision &, bool) const;
     virtual EClsnState TestCollision(const CVolBox &, CCollision &, bool) const;

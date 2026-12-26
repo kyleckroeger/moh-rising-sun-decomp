@@ -251,8 +251,7 @@ from unaware to engaged and the first actual change to the alarm flag.
    `test_noise` and `test_hearing_context`. Log the position at dispatch and
    the investigation point. Do not assume a Welrod shot uses 48 or 49.
 3. **Response.** Check `test_threat_rank`, `test_threat_decay` and
-   `test_threat_events`. Follow event handling to [alarm registration](../../src/script/alarm_registry.cpp)
-   and [activation](../../src/script/is_alarm_activated.cpp). Verify that
+   `test_threat_events`. Follow event handling to [alarm registration and activation](../../src/script/alarm.cpp). Verify that
    this patrol actually uses the alarm system.
 
 **Proposed fix and pass condition.** Repair any demonstrated sensory error

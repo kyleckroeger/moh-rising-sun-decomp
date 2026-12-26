@@ -16,6 +16,25 @@ class GCBuffer {
         EAGLInternal::EAGLFree(start, size);
         size = 0;
     }
+#ifdef GAME_WHOLE_FILE
+    // Inlined by RenderContext::SetupFrameBuffers; the name is inferred.
+    int Allocate(unsigned int bytes) {
+        if (start) {
+            delete[] start;
+            size = 0;
+            current = 0;
+            start = 0;
+        }
+        start = (char *)EAGLInternal::EAGLMalloc(bytes, "EAGL::GCBuffer::mbegin");
+        current = start;
+        if (!start) {
+            size = 0;
+            return 0;
+        }
+        size = bytes;
+        return 1;
+    }
+#endif
 };
 }
 

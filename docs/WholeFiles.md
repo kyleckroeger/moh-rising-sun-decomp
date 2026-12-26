@@ -1,0 +1,24 @@
+# Whole source files
+
+The matched code was reconstructed in small units, so one original file is often spread over several
+sources with private views of the same types. This copy merges them back. `alarm.cpp` was the first.
+
+## Compiler setting
+
+Merged units use ProDG 3.9.3 with `-fno-static-dtors`. The game registers no global destructors: it has
+`_GLOBAL_.I` startup functions and no `_GLOBAL_.D`. With this option an ordinary global object produces the
+original startup code, so a merged file doesn't need its separate `src/startup` unit. The compiler's help
+text spells the option `-fno-static-dtor`; that spelling is accepted and does nothing. ProDG 3.8.1 rejects it.
+
+This shows the setting reproduces the original bytes. It does not prove which compiler release was used.
+
+## Shared strings
+
+The compiler stores the strings of an ordinary inline function when it reads the function's header, even if
+the function is never called. The string pool at the start of a file therefore records which headers it
+included, and in what order. `include/game/GameObjects.h` reproduces the pool most gameplay files share.
+
+`GAME_WHOLE_FILE` enables those inlines. Units that are still fragments leave it undefined, because their
+pool is supplied by `src/data/literals.s`. The guard can go once no fragments remain.
+
+`MorphOperationName` is a stand-in: its three strings are in the original, but nothing that uses them survives.

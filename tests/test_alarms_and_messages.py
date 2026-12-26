@@ -72,7 +72,7 @@ class AlarmsAndMessages(unittest.TestCase):
             self.assertEqual((r.rd(base), r.rd(base + 16)), (1, first))
             return memory(r, base, 36), r.trace
 
-        self.check('script_alarm_registry', run)
+        self.check('script_alarm', run)
 
     def test_select(self):
         def run(r):
@@ -93,7 +93,7 @@ class AlarmsAndMessages(unittest.TestCase):
             self.assertEqual(builtin(r, 'AlarmIsAvailable', OBJ), 0)
             return choices
 
-        self.check('script_alarm_queries', run)
+        self.check('script_alarm', run)
 
     def test_occupancy(self):
         def run(r):
@@ -103,7 +103,7 @@ class AlarmsAndMessages(unittest.TestCase):
                 self.assertEqual((r.rd(NODE + 12), r.rd(NODE + 28)), (0, expected))
             return memory(r, NODE, 32)
 
-        self.check('script_alarm_occupy', run)
+        self.check('script_alarm', run)
 
     def test_subtitle_lookup(self):
         def run(r):

@@ -5,6 +5,10 @@
 #pragma interface
 #include "Sphere.h"
 #include "Frustum.h"
+#ifdef GAME_WHOLE_FILE
+extern "C" void *DWI_alloc(const char *, int, int);
+#endif
+
 class CVolFrustum : public IVolume {
   public:
     unsigned char unknown_4[12];
@@ -20,7 +24,13 @@ class CVolFrustum : public IVolume {
     virtual void TransformedCopy(const IVolume &, const CMatrix &);
     virtual EClsnState TestCollision(const IVolume &, CCollision &, bool) const;
     virtual EClsnState TestCollision(const CVolSphere &, CCollision &, bool) const;
+#ifdef GAME_WHOLE_FILE
+    virtual IVolume *Create() const {
+        return new (DWI_alloc("source/volume/frustum.h:20", sizeof(CVolFrustum), 1024)) CVolFrustum;
+    }
+#else
     virtual IVolume *Create() const;
+#endif
     CVolFrustum() {}
     CVolFrustum(const CVolFrustum &);
     CVolFrustum &operator=(const CVolFrustum &);

@@ -11,8 +11,29 @@ CONFIG = Path(__file__).resolve().parents[1] / "config/GR8E69"
 INIT = "__static_initialization_and_destruction_0"
 
 
+def is_startup(name):
+    return name == INIT or name.startswith("_GLOBAL_.I.")
+
+
 def manifest(unit):
-    return json.loads((CONFIG / ("startup_" + unit + ".json")).read_text())
+    """The startup code of one original file, from its own unit or from the merged whole file."""
+    path = CONFIG / ("startup_" + unit + ".json")
+    if path.exists():
+        return json.loads(path.read_text())
+    stem = unit.removesuffix("Entry")
+    found = []
+    for name in json.loads((CONFIG / "project.json").read_text())["units"]:
+        data = json.loads((CONFIG / name).read_text())
+        if (data.get("original_file", "").rpartition(".")[0] == stem
+                and any(is_startup(f["name"]) for f in data["functions"])):
+            found.append(data)
+    data, = found
+    # The file's own objects are no longer externals, but the checks still address them by name.
+    ranges = [(int(s["address"], 16), int(s["address"], 16) + s["size"]) for s in data["sections"]]
+    owned = {s["name"]: hex(s["address"]) for s in ppc.original.symbols()
+             if s["type"] in (0, 1) and s["size"] and any(a <= s["address"] < b for a, b in ranges)}
+    return dict(data, functions=[f for f in data["functions"] if is_startup(f["name"])],
+                externals=data["externals"] | owned)
 
 
 def addresses(data):
@@ -22,19 +43,12 @@ def addresses(data):
 class StartupTables(unittest.TestCase):
     def test_entries_are_scoped_to_their_initializers(self):
         by_file = {}
-        embedded = {}
         for name in json.loads((CONFIG / "project.json").read_text())["units"]:
             unit = json.loads((CONFIG / name).read_text())
-            if name.startswith("startup_"):
+            startup = [f for f in unit["functions"] if is_startup(f["name"])]
+            if startup:
                 scope = unit["original_file"], unit["original_file_index"]
-                by_file.setdefault(scope, []).append(unit)
-            else:
-                # A completed translation unit may own the private initializer
-                # alongside public methods. Only that local symbol forms a pair.
-                for fn in unit["functions"]:
-                    if fn["name"] == INIT:
-                        scope = unit["original_file"], unit["original_file_index"]
-                        embedded.setdefault(scope, []).append(fn)
+                by_file.setdefault(scope, []).append(dict(unit, functions=startup))
         self.assertTrue(by_file)
         # A linked .ctors entry can still call a separately measured initializer.
         # Require its standalone comparison in the same original file scope.
@@ -50,7 +64,6 @@ class StartupTables(unittest.TestCase):
         for scope, units in by_file.items():
             with self.subTest(scope=scope):
                 functions = [f for u in units for f in u["functions"]]
-                functions.extend(embedded.get(scope, []))
                 self.assertEqual(len(functions), 2)
                 self.assertTrue(all(f["binding"] == 0 for f in functions))
                 init, = [f for f in functions if f["name"] == INIT]

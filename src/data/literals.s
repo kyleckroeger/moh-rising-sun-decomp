@@ -271,7 +271,7 @@ pool 8029b634, BadAlloc, CharacterTypes, CrcHeader
 .endr
 
 
-.irp addr, 802a20a4, 802a49c0, 802a9e58, 802aa480, 802b78b0
+.irp addr, 802a49c0, 802a9e58, 802aa480, 802b78b0
     pool \addr, Buffer, MorphOps, Volume
 .endr
 

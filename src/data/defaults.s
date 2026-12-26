@@ -135,7 +135,6 @@ storage g_pStaticObjectKnife
 storage g_pStaticObjectWrench
 storage g_pStaticObjectTemplates
 storage g_numTemplates
-storage g_alarm_activated
 storage g_iAIObjectCount
 storage g_paioAIObjectListStart
 storage _9CAIStatus.s_paioAttacker
