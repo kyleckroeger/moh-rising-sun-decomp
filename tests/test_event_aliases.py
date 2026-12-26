@@ -49,7 +49,7 @@ class EventAliases(unittest.TestCase):
 
             for distance in (-32768, 0, 115):
                 with self.subTest(kind=kind, distance=distance):
-                    self.check('moh_' + kind + '_ctor', init)
+                    self.check('sound_Moh3SoundEvent', init)
 
     def dispatch(self, r, cls, zone, hit, player=False, full=False, surface=1, paused=False,
                  handle=700, key=1):
@@ -132,7 +132,7 @@ class EventAliases(unittest.TestCase):
             for zone, hit in itertools.product((-1, 0, 1, 99, 100), (0, 1, 2)):
                 with self.subTest(event=kind, zone=zone, hit=hit):
                     result, lookups, _, _, calls = self.check(
-                        'moh_' + kind + '_send', lambda r: self.dispatch(r, cls, zone, hit))
+                        'sound_Moh3SoundEvent', lambda r: self.dispatch(r, cls, zone, hit))
                     expected = [prefix] if zone < 100 else []
                     if 0 < zone < 100:
                         expected.insert(0, prefix + '_Zone' + str(zone))
@@ -159,7 +159,7 @@ class EventAliases(unittest.TestCase):
                                   ('impact', 'ProjImpactSoundEvent', 'ProjType_Projectile0')]:
             for surface, hit, zone in itertools.product((0, 1, 3), (0, 1, 2, 3), (0, 8, 100)):
                 with self.subTest(kind=kind, surface=surface, hit=hit, zone=zone):
-                    result, lookups, dropped, live, _ = self.check('moh_' + kind + '_send', lambda r:
+                    result, lookups, dropped, live, _ = self.check('sound_Moh3SoundEvent', lambda r:
                         self.dispatch(r, cls, zone, hit, full=True, surface=surface))
                     valid = surface <= 2 and (zone < 100 or kind == 'impact')
                     expected = [prefix] if valid else []

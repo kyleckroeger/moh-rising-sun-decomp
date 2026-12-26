@@ -196,7 +196,7 @@ class RuntimeCompletion(unittest.TestCase):
         import binascii
         from test_save_flow import glob
 
-        for r in self.runs("compare_mc_generate_crc"):
+        for r in self.runs("MemoryCard"):
             r.at("DWI_alloc", lambda: r.tracecall("alloc", r.rr(4), r.rr(5)) or BASE + 512)
             r.at("__builtin_delete", lambda: r.tracecall("free", r.rr(3)))
             for size in (0, 4, 17, 128):

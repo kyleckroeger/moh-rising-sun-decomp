@@ -510,7 +510,7 @@ class AudioScheduling(unittest.TestCase):
 
     def test_scheduler(self):
         for method in ('commit', 'update', 'stop', 'cleanup'):
-            self.check('schedule_' + method, schedule, product(
+            self.check('sound_soundschedule', schedule, product(
                 [method], [0, 1], ['normal', 'invalid', 'done', 'silent', 'fail'], [0, 1], [0, 1]))
 
     def test_collection(self):
@@ -529,7 +529,7 @@ class AudioScheduling(unittest.TestCase):
 
     def test_vocal_records(self):
         for action in ('playing', 'recent', 'gate', 'remove_handle', 'remove_object', 'replace'):
-            self.check('moh_vocal_' + action, voice_list, product([action], range(17, 21), [0, 1, 2], [0]))
+            self.check('sound_Moh3SoundEvent', voice_list, product([action], range(17, 21), [0, 1, 2], [0]))
         self.check('sound_Moh3SoundEvent', voice_list, product(['update'], range(17, 21), [0, 1], [0, 1]))
         self.check('sound_Moh3SoundEvent', voice_fields, product(['assign', 'copy'], [0, 1], [0, VT]))
 
@@ -540,13 +540,12 @@ class AudioScheduling(unittest.TestCase):
     def test_script_callbacks(self):
         self.check('sound_Moh3SoundEvent', callbacks, product(
             ['script'], range(4), [0, VT], [-1, 0x12345], [-2, -1, 9], [0, 1]))
-        for action, unit in [('voice', 'ai_voice_finish'), ('end', 'script_alias_finish'),
-                             ('dialog', 'dialog_notify')]:
-            self.check('moh_' + unit, callbacks, product([action], range(4), [0], [3], [-1], [0]))
+        for action in ('voice', 'end', 'dialog'):
+            self.check('sound_Moh3SoundEvent', callbacks, product([action], range(4), [0], [3], [-1], [0]))
 
     def test_dialogue(self):
-        for action, unit in [('dispatch', 'script_alias_dispatch'), ('send', 'dialog_send')]:
-            self.check('moh_' + unit, dialog, product([action], [0, VT], [-1, 68000], [0, 1], [0, 1]))
+        for action in ('dispatch', 'send'):
+            self.check('sound_Moh3SoundEvent', dialog, product([action], [0, VT], [-1, 68000], [0, 1], [0, 1]))
 
     def test_event_tables(self):
         types = ['14Moh3', '21ScriptSoundAlias', '27ScriptDialogSoundAlias', '17Gunshot',
@@ -561,7 +560,7 @@ class AudioScheduling(unittest.TestCase):
 
     def test_vehicle_objects(self):
         for action in ('ctor', 'copy', 'assign', 'speed'):
-            self.check('moh_vehicle_' + action, vehicle_object, product([action], [-1, 0, 2]))
+            self.check('sound_Moh3SoundEvent', vehicle_object, product([action], [-1, 0, 2]))
         self.check('sound_Moh3SoundEvent', vehicle_lookup, product(['id', 'handle'], range(19, 24), [0, 1, 3]))
         self.check('sound_Moh3SoundEvent', vehicle_lookup, product(['add'], [0], [0, 1, 3]))
 

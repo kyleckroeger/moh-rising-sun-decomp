@@ -654,7 +654,7 @@ class SoundControls(unittest.TestCase):
 
     def test_stream(self):
         for action in ('play', 'update', 'stop'):
-            self.check('sound_stream_' + action, stream, product([action], [0, 1], [0, 1, 3], [-1, 7]))
+            self.check('sound_SoundEntryStream', stream, product([action], [0, 1], [0, 1, 3], [-1, 7]))
         self.check('sound_SoundEntryStream', stream, product(['volume'], [0], [-1, 0, 0.5, 1.0, 2], [7]))
 
     def test_stream_fades(self):
