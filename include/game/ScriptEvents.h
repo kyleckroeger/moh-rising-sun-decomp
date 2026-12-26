@@ -42,7 +42,6 @@ struct BSEventMemoryView {
 typedef char BSEventRecordSizeCheck[sizeof(BSEventRecord_struct) == 40 ? 1 : -1];
 typedef char BSEventModuleSizeCheck[sizeof(BSEventModuleView) == 44 ? 1 : -1];
 typedef char BSEventMemorySizeCheck[sizeof(BSEventMemoryView) == 36 ? 1 : -1];
-extern BSEventModuleView g_BSEventModule;
 extern BSUtilObjectInstanceMemoryAllocator g_pMemBlockAllocator;
 extern void *BSUtilGetMemory(int, int);
 extern "C" void DWI_charfill(void *, int, int);
