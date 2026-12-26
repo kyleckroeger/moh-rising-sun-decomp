@@ -32,7 +32,7 @@ class MenuEventTests(unittest.TestCase):
             yield r
 
     def test_card_change_notifications(self):
-        for unit, name in (("handler_profileselect_ctor", "20HandlerProfileSelect"),
+        for unit, name in (("frontend_handlerProfileSelect", "20HandlerProfileSelect"),
                            ("handler_mpprofile_init", "16HandlerMPProfile")):
             for r in self.machines(unit):
                 r.at("Update__Q211CMemoryCard6Deviceb", lambda: r.tracecall("update", r.rr(3)))
@@ -246,7 +246,7 @@ class MenuEventTests(unittest.TestCase):
                 self.assertEqual(r.rd(CORE + 0x1c), 0x400005)
 
     def test_keyboard_suppresses_repeat_prompt(self):
-        for r in self.machines("handler_profileselect_ctor"):
+        for r in self.machines("frontend_handlerProfileSelect"):
             r.at("Update__Q211CMemoryCard6Deviceb", lambda: r.tracecall("update", r.rr(3)))
             r.at("GetDeviceCount__C11CMemoryCard", lambda: 0)
             r.at("GetString__C11FELocalizerPCcUl", lambda: 0)

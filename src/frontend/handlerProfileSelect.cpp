@@ -1,8 +1,14 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/frontend-profile-handlers.md.
+// HandlerProfileSelect's card scan callback; see docs/Frontend.md.
+#include "FEString.h"
+#include "FESimpleImage.h"
+#include "profile.h"
+#include <map>
 #include "PackageHandlers.h"
 #include "MemoryCardDevice.h"
 #include "GameSettings.h"
 #include <stdio.h>
+#include <string.h>
 
 extern int g_bAutoJumpToKeyboard;
 void HandlerProfileSelect::InKeyboard() { g_bAutoJumpToKeyboard = 0; }
@@ -281,4 +287,14 @@ int HandlerProfileSelect::HandleEvent(unsigned int event, FEObject *object, unsi
     if (unknown_58 < profileCount - 1) SetScript(package, "Down arrow", "Show");
     else SetScript(package, "Down arrow", "Hide");
     return 0;
+}
+
+void HandlerProfileSelect::Execute(const char *name, unsigned int size) {
+    if (profileCount < 256) {
+        SProfileScanEntry *entry = &profiles[profileCount];
+        strncpy(entry->name, name, 8);
+        entry->size = size;
+        entry->name[8] = 0;
+        profileCount++;
+    }
 }
