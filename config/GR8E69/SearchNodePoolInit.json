@@ -14,7 +14,7 @@
     "include/newlib-compiler",
     "include/newlib"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "sections": [
     {
       "name": ".text",
@@ -33,7 +33,9 @@
   "externals": {
     "s_rsnAreaAStarSearchNodeFreeList": "0x8031cf18"
   },
-  "discarded_functions": [],
+  "discarded_functions": [
+    "__23CAreaSearchNodePoolInitP15CAreaSearchNodei"
+  ],
   "undefined_in_discarded_code": [],
   "original_file": "SearchNode.cpp",
   "original_file_index": 996,

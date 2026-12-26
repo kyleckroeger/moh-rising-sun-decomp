@@ -1,17 +1,8 @@
-// AI-assisted GR8E69 reconstruction. See docs/Startup.md.
+// AI-assisted GR8E69 reconstruction. The compiler's out-of-line copy of the search node pool's Init, which SearchNode.cpp
+// calls. The original linker placed it apart from that file's code, so it is a unit of its own. See docs/Startup.md.
+#pragma implementation "SearchNodePool.h"
 #include "AISplinePath.h"
 #include "AIPathSearch.h"
-#include "SearchNodePool.h"
 
 extern CAreaSearchNode *s_rsnAreaAStarSearchNodeFreeList;
-
-void CAreaSearchNodePoolInit::Init() {
-    CAreaSearchNode *list = 0;
-    for (int i = 0; i < count; ++i) {
-        pool[i].freeLink = list;
-        pool[i].pathNode = 0;
-        pool[i].open = 0;
-        list = &pool[i];
-    }
-    s_rsnAreaAStarSearchNodeFreeList = list;
-}
+#include "SearchNodePool.h"

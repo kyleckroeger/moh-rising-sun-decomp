@@ -174,7 +174,7 @@ class RuntimeFragments(unittest.TestCase):
         for unit, name, size, binding in (
             ("ea_filedev_read_start", "gCurRead", 96 + 32768, 1),
             ("script_bsmessage", "g_MessageQueue", 1024 * 36, 0),
-            ("startup_SearchNode", "s_rsnAreaAStarSearchNodePool", 1228 * 64, 0),
+            ("ai_SearchNode", "s_rsnAreaAStarSearchNodePool", 1228 * 64, 0),
         ):
             with self.subTest(name=name):
                 path = EXACT / unit / "compiled.elf"

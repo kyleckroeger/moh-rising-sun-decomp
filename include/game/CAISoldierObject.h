@@ -1,7 +1,6 @@
 // AI-assisted reconstruction from GR8E69. See docs/Behaviors.md.
 #ifndef GAME_CAISOLDIER_OBJECT_H
 #define GAME_CAISOLDIER_OBJECT_H
-#pragma interface
 #include "CAIObject.h"
 #include "CAISnap.h"
 #include "CAITactics.h"

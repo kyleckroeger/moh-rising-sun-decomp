@@ -1,7 +1,6 @@
 // AI-assisted reconstruction from GR8E69. See docs/Behaviors.md.
 #ifndef GAME_CAITANK_OBJECT_H
 #define GAME_CAITANK_OBJECT_H
-#pragma interface
 #include "CAIObject.h"
 
 class CAITankObject : public CAIObject {

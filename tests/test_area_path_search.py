@@ -85,7 +85,7 @@ class AreaPathSearch(unittest.TestCase):
 
         for multiplayer, link_type, expected in [(0, 2, (2, 0, 1)), (1, 1, (2, 0, 1)), (1, 2, (5, 2, 3))]:
             with self.subTest(multiplayer=multiplayer, link_type=link_type):
-                self.check('SearchNodeSetup', run)
+                self.check('SearchNode', run)
 
     def test_endpoint(self):
         def run(r):

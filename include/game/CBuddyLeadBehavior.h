@@ -22,7 +22,7 @@ class CBuddyLeadBehavior : public CBehavior {
     virtual int StartBehavior();
     virtual void StopBehavior(bool);
     virtual int GetCapabilities(ECapability);
-    virtual int GetType();
+    virtual int GetType() { return 1; }
     static TriggerObject *GetBuddyLeadCheckpointFromID(int);
     void HandleCheckpointReachedByBuddy(int);
     static void HandleCheckpointReachedByPlayer(int);
