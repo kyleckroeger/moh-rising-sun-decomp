@@ -1,6 +1,11 @@
 // HandlerLanguageMenu, the language menu; see docs/Frontend.md.
+#include "FEString.h"
+#include "FESimpleImage.h"
+#include "profile.h"
+#include <map>
 #include "PackageHandlers.h"
 #include "GameSettings.h"
+
 HandlerLanguageMenu::HandlerLanguageMenu() {
     languages[1] = 1;
     languages[4] = 6;

@@ -1,18 +1,25 @@
 {
   "id": "handler_languagemenu",
-  "source": "src/frontend/handler_languagemenu.cpp",
+  "source": "src/frontend/handlerLanguageSelect.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
@@ -23,8 +30,8 @@
     },
     {
       "name": ".rodata",
-      "address": "0x802b50ac",
-      "size": 52
+      "address": "0x802b5038",
+      "size": 168
     }
   ],
   "functions": [
@@ -42,11 +49,11 @@
     }
   ],
   "externals": {
-    "FEHashUpper__FPCc": "0x800499a4",
-    "SetObjectListIndex__14PackageHandlerPcUi": "0x8018798c",
-    "Set_Language__13CGameSettings10ELanguages": "0x8016d910",
     "_vt.19HandlerLanguageMenu": "0x802eba38",
-    "g_GameSettings": "0x802f80c8"
+    "FEHashUpper__FPCc": "0x800499a4",
+    "g_GameSettings": "0x802f80c8",
+    "SetObjectListIndex__14PackageHandlerPcUi": "0x8018798c",
+    "Set_Language__13CGameSettings10ELanguages": "0x8016d910"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
