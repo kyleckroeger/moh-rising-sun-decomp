@@ -107,7 +107,7 @@ class Choreographer : public Resource {
 } // namespace Character
 } // namespace EALA
 #include "CharacterBlends.h"
-struct StringCompare {
+struct StringCompare : public _STL::binary_function<_STL::string, _STL::string, bool> {
     bool operator()(const _STL::string &a, const _STL::string &b) const {
         return strcasecmp(a.c_str(), b.c_str()) < 0;
     }

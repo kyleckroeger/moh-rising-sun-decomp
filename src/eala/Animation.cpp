@@ -1,25 +1,31 @@
 // AI-assisted reconstruction of source/Character/Animation.cpp; see docs/Animation.md.
 #include "profile.h"
+#include <map>
+#include "CRC.h"
+#include <stdio.h>
+#include <stdlib.h>
 #include "CharacterAnimation.h"
 #include "AnimID.h"
-extern "C" void *bsearch(const void *, const void *, unsigned int, unsigned int, int (*)(const void *, const void *));
-extern "C" void qsort(void *, unsigned int, unsigned int, int (*)(const void *, const void *));
+#include "CharacterTasks.h"
+#include "EAGLAnim/Skeleton.h"
+
 void *TLT_GetAnimationBank();
 int TLT_GetAnimationBankSize();
-extern "C" int sscanf(const char *, const char *, ...);
 
 inline void AnimID::Set(const char *name, unsigned int index) {
     this->index = index;
     sscanf(name, "S_0x%08x", &hash);
 }
-inline void *operator new(unsigned int size, const char *label) { return DWI_alloc(label, size, 1024); }
-extern EALA::Resource::Pointer<EALA::EAGLLoader> g_hLoader;
-extern AnimID g_vBankMap[];
-extern unsigned int g_uBankMapSize;
-extern EAGLAnim::AnimBank *g_pBank;
+
+static float MAX_PLAYBACK_RATE = 30.0f;
+static EAGLAnim::AnimBank *g_pBank = 0;
+float EALA::Character::Animation::ms_fPlaybackRate = MAX_PLAYBACK_RATE;
+static EALA::Resource::Pointer<EALA::EAGLLoader> g_hLoader;
+static AnimID g_vBankMap[1024];
+static unsigned int g_uBankMapSize;
+
 namespace EALA {
 namespace Character {
-
 
 void Animation::Shutdown() {
     g_pBank = 0;
@@ -107,6 +113,42 @@ float Animation::GetDuration() {
     fnAnim->GetLength(length);
     float period = 1.0f / ms_fPlaybackRate;
     return max((length - 1.0f) * period, period * 0.5f);
+}
+
+void Animation::GetRootTransform(float *pose, Skeleton *skeleton, float time, COORD3 &translation,
+                                 COORD4 &rotation) {
+    EAGLAnim::BoneMask mask(false);
+    mask.SetAll(true);
+    skeleton->GetAnimSkeleton()->GetStillPose(pose, &mask);
+    EvalSQT(skeleton, time, pose, &mask);
+    GetRootTransform(pose, skeleton, translation, rotation);
+}
+
+void Animation::GetRootTransform(float *pose, Skeleton *, COORD3 &translation, COORD4 &rotation) {
+    translation.x = pose[8];
+    translation.y = pose[9];
+    translation.z = pose[10];
+    rotation.x = pose[4];
+    rotation.y = pose[5];
+    rotation.z = pose[6];
+    rotation.w = pose[7];
+}
+
+void Animation::SetRootTransform(float *pose, Skeleton *, const COORD3 &translation, const COORD4 &rotation) {
+    pose[8] = translation.x;
+    pose[9] = translation.y;
+    pose[10] = translation.z;
+    pose[4] = rotation.x;
+    pose[5] = rotation.y;
+    pose[6] = rotation.z;
+    pose[7] = rotation.w;
+}
+
+void Animation::EvalSQT(Skeleton *, float time, float *pose, const EAGLAnim::BoneMask *mask) {
+    float length;
+    fnAnim->GetLength(length);
+    float frame = min(time * ms_fPlaybackRate, length - 1.0f);
+    fnAnim->EvalSQT(frame, pose, mask);
 }
 
 } // namespace Character

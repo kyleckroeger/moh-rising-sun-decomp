@@ -72,7 +72,6 @@ storage _11CLightCache.ms_iCurrSlot
 storage _11CLightCache.ms_iLastSlot
 storage g_pGeomExtMap
 storage bReady.4954
-storage g_pBank
 storage _Q34EALA9Character9Animation.m_pHead
 storage _56_GLOBAL_.N.source_Character_AnimationAllocator.cppQFaaaa.g_pAllocator
 storage _Q251_GLOBAL_.N.source_Character_Choreographer.cppMLaaaa13ChoreoContext.m_uChoreoStackCount

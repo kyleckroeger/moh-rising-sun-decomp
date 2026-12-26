@@ -183,7 +183,7 @@ class PlaybackTests(unittest.TestCase):
         self.paired("Playback", rotation, [-1, 0, 1])
 
     def test_sampling(self):
-        self.paired("AnimationRoot", sample_pose, [(True, 0), (True, 0.75), (False, 2)], partial=True)
+        self.paired("Animation", sample_pose, [(True, 0), (True, 0.75), (False, 2)], partial=True)
 
     def test_eval_pose(self):
         self.paired("Playback", eval_pose, [

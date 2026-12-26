@@ -1,18 +1,22 @@
 {
-  "id": "ai_AnimationBank",
-  "source": "src/eala/AnimationBank.cpp",
+  "id": "ai_Animation",
+  "source": "src/eala/Animation.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
     "include/newlib",
+    "include/dolphin-sdk",
     "include/stlport-runtime",
     "include/stlport-containers",
     "include/game-containers"
@@ -22,18 +26,34 @@
     {
       "name": ".text",
       "address": "0x8007ea58",
-      "size": 1520
+      "size": 2092
     },
     {
       "name": ".rodata",
-      "address": "0x8029b200",
-      "size": 96
+      "address": "0x8029b194",
+      "size": 208
+    },
+    {
+      "name": ".data",
+      "address": "0x802c2148",
+      "size": 8
+    },
+    {
+      "name": ".bss",
+      "address": "0x802fbf80",
+      "size": 8204,
+      "type": 8
     },
     {
       "name": ".gnu.linkonce.d._vt.Q34EALA9Character9Animation",
       "address": "0x802e2ec0",
       "size": 24,
       "target_name": ".data"
+    },
+    {
+      "name": ".ctors",
+      "address": "0x802959ec",
+      "size": 4
     }
   ],
   "functions": [
@@ -96,38 +116,67 @@
       "address": "0x8007efd0",
       "size": 120,
       "binding": 1
+    },
+    {
+      "name": "GetRootTransform__Q34EALA9Character9AnimationPfPQ34EALA9Character8SkeletonfR6COORD3R6COORD4",
+      "address": "0x8007f048",
+      "size": 192,
+      "binding": 1
+    },
+    {
+      "name": "GetRootTransform__Q34EALA9Character9AnimationPfPQ34EALA9Character8SkeletonR6COORD3R6COORD4",
+      "address": "0x8007f108",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "SetRootTransform__Q34EALA9Character9AnimationPfPQ34EALA9Character8SkeletonRC6COORD3RC6COORD4",
+      "address": "0x8007f144",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "EvalSQT__Q34EALA9Character9AnimationPQ34EALA9Character8SkeletonfPfPCQ28EAGLAnim8BoneMask",
+      "address": "0x8007f180",
+      "size": 160,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x8007f220",
+      "size": 56,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.Shutdown__Q34EALA9Character9Animation",
+      "address": "0x8007f258",
+      "size": 44,
+      "binding": 0
     }
   ],
   "externals": {
-    "Compare__6AnimIDPCvT1": "0x8027c94c",
-    "DWI_alloc": "0x801a8670",
-    "GetNextSymbol__CQ24EAGL13DynamicLoaderPCcRiRQ34EAGL13DynamicLoader6Symbol": "0x801eae88",
-    "LoadFromMemory__Q24EALA10EAGLLoaderPvUiPCc": "0x801abfa0",
-    "NewFnAnim__CQ28EAGLAnim8AnimBanki": "0x801ee114",
-    "Release__Q24EAGL13DynamicLoader": "0x801eacb0",
-    "TLT_GetAnimationBankSize__Fv": "0x801aa6b0",
     "TLT_GetAnimationBank__Fv": "0x801aa6a4",
+    "TLT_GetAnimationBankSize__Fv": "0x801aa6b0",
+    "LoadFromMemory__Q24EALA10EAGLLoaderPvUiPCc": "0x801abfa0",
     "_Q24EAGL13DynamicLoader.AnimBankType": "0x802be284",
-    "_Q28EAGLAnim17MemoryPoolManager.gMemoryManager": "0x802d2e5c",
-    "_Q34EALA9Character9Animation.m_pHead": "0x802c2150",
-    "_Q34EALA9Character9Animation.ms_fPlaybackRate": "0x802fbf80",
-    "__builtin_delete": "0x801a8990",
-    "_vt.Q24EALA8Resource": "0x802e2ed8",
-    "bsearch": "0x80264f3c",
-    "g_hLoader": "0x802fbf84",
-    "g_pBank": "0x802c214c",
-    "g_uBankMapSize": "0x802fdf88",
-    "g_vBankMap": "0x802fbf88",
-    "max__H1Zf_X01X01_X01": "0x8027c8e8",
+    "GetNextSymbol__CQ24EAGL13DynamicLoaderPCcRiRQ34EAGL13DynamicLoader6Symbol": "0x801eae88",
+    "Release__Q24EAGL13DynamicLoader": "0x801eacb0",
+    "sscanf": "0x80263b1c",
+    "Compare__6AnimIDPCvT1": "0x8027c94c",
     "qsort": "0x80265300",
-    "sscanf": "0x80263b1c"
+    "DWI_alloc": "0x801a8670",
+    "bsearch": "0x80264f3c",
+    "_Q34EALA9Character9Animation.m_pHead": "0x802c2150",
+    "_vt.Q24EALA8Resource": "0x802e2ed8",
+    "__builtin_delete": "0x801a8990",
+    "NewFnAnim__CQ28EAGLAnim8AnimBanki": "0x801ee114",
+    "_Q28EAGLAnim17MemoryPoolManager.gMemoryManager": "0x802d2e5c",
+    "max__H1Zf_X01X01_X01": "0x8027c8e8",
+    "__Q28EAGLAnim8BoneMaskb": "0x801edd98",
+    "SetAll__Q28EAGLAnim8BoneMaskb": "0x801ede24",
+    "GetStillPose__CQ28EAGLAnim8SkeletonPfPCQ28EAGLAnim8BoneMask": "0x801ec810",
+    "min__H1Zf_X01X01_X01": "0x8027c900"
   },
-  "local_externals": [
-    "g_hLoader",
-    "g_pBank",
-    "g_uBankMapSize",
-    "g_vBankMap"
-  ],
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "Animation.cpp",
