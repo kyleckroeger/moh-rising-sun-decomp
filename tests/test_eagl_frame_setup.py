@@ -244,7 +244,7 @@ class FrameSetup(unittest.TestCase):
         for t, start, fields, index in ((8, 0, 1, 0), (10, 0, 2, 1), (31, 0, 2, 2),
                                         (-1, 2, 2, 0), (2, 2, 1, 1)):
             # 2 < 10, yet the reverse scan takes slot 1 on this positive pointer bit pattern.
-            self.assertEqual(self.check("eagl_anim_raw_state_eval", evaluate, t, start, fields),
+            self.assertEqual(self.check("eagl_anim_RawStateChan", evaluate, t, start, fields),
                              (1, (("key", index, 0x10032000),), index))
 
     def test_map_dispatch(self):

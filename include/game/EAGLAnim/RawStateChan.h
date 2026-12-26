@@ -23,14 +23,9 @@ class FnRawStateChan : public FnAnimMemoryMap {
   public:
     FnRawStateChan();
 #include "AnimAllocation.h"
-    virtual ~FnRawStateChan() {}
-    virtual bool GetLength(float &length) const {
-        length = static_cast<float>(reinterpret_cast<RawStateChan *>(mpAnim)->mNumFrames);
-        return true;
-    }
-    virtual void Eval(float, float time, float *dofs) {
-        EvalState(time, reinterpret_cast<State *>(dofs));
-    }
+    virtual ~FnRawStateChan();
+    virtual bool GetLength(float &length) const;
+    virtual void Eval(float, float time, float *dofs);
     void Decode(unsigned char *, unsigned char *) const;
     virtual bool EvalState(float, State *);
     virtual bool FindTime(const StateTest &, float, float &);

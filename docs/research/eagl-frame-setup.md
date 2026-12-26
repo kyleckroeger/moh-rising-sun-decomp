@@ -129,7 +129,7 @@ The candidate retains that unusual target behavior. A positive timestamp
 on a small positive pointer bit pattern distinguishes it from comparing
 the key's timestamp.
 
-[`EvalState`](../../src/eagl_anim/RawStateEval.cpp) now matches all 480 bytes
+[`EvalState`](../../src/eagl_anim/RawStateChan.cpp) now matches all 480 bytes
 at `0x801ed9f4`. Both search loops compute the key base from the end
 of the decode table. Even field counts require one additional halfword.
 Reading the byte stride through an inline accessor in both loops recovers

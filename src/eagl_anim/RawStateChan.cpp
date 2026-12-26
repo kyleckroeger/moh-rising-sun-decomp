@@ -1,5 +1,8 @@
-// AI-assisted GR8E69 reconstruction. See docs/research/eagl-frame-setup.md.
+// AI-assisted GR8E69 reconstruction. See docs/Animation.md and NOTICE.
+#pragma implementation "RawStateChan.h"
 #include "EAGLAnim/RawStateKeys.h"
+#include "EAGLAnim/RawStateChan.h"
+
 namespace EAGLAnim {
 
 static inline unsigned char RawKeyStride(const RawStateChan *anim) {
@@ -48,5 +51,44 @@ bool FnRawStateChan::EvalState(float time, State *state) {
         mKeyIdx = 0;
     }
     return true;
+}
+} // namespace EAGLAnim
+
+// AI-assisted reconstruction/adaptation; see docs/Animation.md and NOTICE.
+
+namespace EAGLAnim {
+FnRawStateChan::~FnRawStateChan() {}
+
+bool FnRawStateChan::GetLength(float &length) const {
+    length = static_cast<float>(reinterpret_cast<RawStateChan *>(mpAnim)->mNumFrames);
+    return true;
+}
+
+void FnRawStateChan::Eval(float, float time, float *dofs) { EvalState(time, reinterpret_cast<State *>(dofs)); }
+
+// Opaque temporary storage. The virtual test receives the decoded buffer by reference.
+struct State {
+    unsigned char bytes[80];
+};
+class StateTest {
+  public:
+    virtual bool Test(const State &) const = 0;
+};
+bool FnRawStateChan::FindTime(const StateTest &test, float after, float &found) {
+    RawStateChan *anim = static_cast<RawStateChan *>(mpAnim);
+    for (int i = 0; i < anim->mNumKeys; i++) {
+        unsigned char *key = anim->GetKeys() + i * anim->mKeySize;
+        float time = *reinterpret_cast<float *>(key);
+        if (time <= after) {
+            continue;
+        }
+        State state;
+        Decode(key + 4, state.bytes);
+        if (test.Test(state)) {
+            found = time;
+            return true;
+        }
+    }
+    return false;
 }
 } // namespace EAGLAnim

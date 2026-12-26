@@ -356,7 +356,7 @@ class AimAndStateless(unittest.TestCase):
             return status, r.rf(OUTPUT, 1), r.trace
 
         for fields, accept in ((1, 2), (2, 1)):
-            actual = search(self.linked('eagl_anim_raw_state_find'), fields, accept)
+            actual = search(self.linked('eagl_anim_RawStateChan'), fields, accept)
             self.assertEqual(actual, search(Run(), fields, accept))
             self.assertEqual(actual[1], (2.0,) if accept == 2 else (-1.0,))
             self.assertEqual(len(actual[2]), 1)
