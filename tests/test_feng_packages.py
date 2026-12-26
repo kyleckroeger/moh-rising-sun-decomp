@@ -517,13 +517,13 @@ class FEngPackages(unittest.TestCase):
         self.cases("frontend_FEList", [("stricmp", a, b) for a, b in itertools.product([b"", b"menu", b"MENU", b"men", b"\xff"], repeat=2)], strings)
 
     def test_locale_numbers(self):
-        self.cases("felocale_numbers", [("atoi", a, b) for a, b in itertools.product([b"", b"123x", b"-1", b" 7", b"4294967295"], [b"", b"x"])] + [("itoa", str(i).encode(), b"") for i in [0, 1, 9, 10, 12345, 999999999]], strings)
+        self.cases("frontend_FELocalizer", [("atoi", a, b) for a, b in itertools.product([b"", b"123x", b"-1", b" 7", b"4294967295"], [b"", b"x"])] + [("itoa", str(i).encode(), b"") for i in [0, 1, 9, 10, 12345, 999999999]], strings)
 
     def test_wide_helpers(self):
         inputs = [b"", b"Menu", b"MENU", b"\x7f", b"\xff", b"\x80"]
-        self.cases("felocale_compare", itertools.product(
+        self.cases("frontend_FELocalizer", itertools.product(
             ["upper", "prefix"], inputs, [b"", b"menu", b"MENU", b"\xff"]), strings)
-        self.cases("felocale_compare", itertools.product(["wide", "wide_invalid"], inputs, [b""]), strings)
+        self.cases("frontend_FELocalizer", itertools.product(["wide", "wide_invalid"], inputs, [b""]), strings)
 
     def test_length(self):
         self.cases("fe_wide_length", [("length", a, b) for a, b in itertools.product([b"", b"menu"], [b"", b"x"])], strings)
@@ -532,7 +532,7 @@ class FEngPackages(unittest.TestCase):
         inputs = [b"", b"abc", b"abc\r\n\rnext", b"\n", b"a\x80\xff", b"\\65\\b",
                   b"\\a12b3\\!", b"\\\\65\\", b"\\65537\\", b"\\unfinished"]
         cases = ((s, offset) for s in inputs for offset in (0, len(s) // 2, len(s)))
-        self.cases("felocalizer_widetoescape", cases, read_string)
+        self.cases("frontend_FELocalizer", cases, read_string)
 
     def test_read_string_all_byte_values(self):
         # Include the first escaped byte and a digit that can overflow a 16-bit result.
@@ -540,10 +540,10 @@ class FEngPackages(unittest.TestCase):
                     (b"B\\", b"\\\r\nD", 1), (b"B\\6553", b"\\C\n", 1)]
         cases = ((start + bytes([byte]) + end, offset) for byte in range(256)
                  for start, end, offset in patterns)
-        self.cases("felocalizer_widetoescape", cases, read_string)
+        self.cases("frontend_FELocalizer", cases, read_string)
 
     def test_copy_string(self):
-        self.cases("felocale_copy_string", itertools.product([False, True], [None, "", "menu"]), copy_string)
+        self.cases("frontend_FELocalizer", itertools.product([False, True], [None, "", "menu"]), copy_string)
 
     def test_event_count(self):
         self.cases("frontend_FEEvent", itertools.product([0, 1, 3], [0, 1, 2, 5]), event_count)

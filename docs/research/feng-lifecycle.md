@@ -139,7 +139,7 @@ the table keeps the original measurements.
 | Source fragment | Functions | Original bytes | Similarity | Differing bytes |
 | --- | ---: | ---: | ---: | ---: |
 | `frontend_FEButtonMap` | 2 | 820 | 62.69% | 654 |
-| `felocale_read_data` | 1 | 960 | 80.77% | 751 |
+| `frontend_FELocalizer` | 1 | 960 | 80.77% | 751 |
 | `fengine_mouse` | 1 | 1,440 | 85.29% | 1,269 |
 | `fengine_package_commands` | 1 | 728 | 78.23% | 549 |
 | `fengine_pads` | 1 | 3,092 | 29.78% | 2,725 |

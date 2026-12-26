@@ -157,7 +157,7 @@ It validates each input code unit before narrowing, so failure can leave a
 partially written output without a terminator. The native tests include an
 out-of-range code unit following a valid prefix.
 
-[`ReadString`](../../src/frontend/felocalizer_widetoescape.cpp) matches all
+[`ReadString`](../../src/frontend/FELocalizer.cpp) matches all
 288 bytes at `0x8004b8ac`. It links with the adjacent 148-byte
 `WideToEscapeString` in one unit from `FELocalizer.cpp`. The inferred
 `LocaleInputByte` helper distinguishes unsigned digit tests from signed
@@ -181,8 +181,8 @@ the table keeps the original measurements.
 | `fecolor_subtract` | 1 | 120 | 95.17% | 45 |
 | `frontend_FEEvent` | 1 | 216 | 89.85% | 117 |
 | `frontend_FEGroup` | 1 | 188 | 89.19% | 34 |
-| `felocale_compare` | 3 | 440 | 41.14% | 222 |
-| `felocale_numbers` | 2 | 200 | 73.90% | 100 |
+| `frontend_FELocalizer` | 3 | 440 | 41.14% | 222 |
+| `frontend_FELocalizer` | 2 | 200 | 73.90% | 100 |
 | `felocale_readstring` | 1 | 288 | 82.62% | 186 |
 | `fengine_record_marker` | 1 | 80 | 79.50% | 7 |
 | `fengine_release` | 1 | 420 | 67.67% | 351 |

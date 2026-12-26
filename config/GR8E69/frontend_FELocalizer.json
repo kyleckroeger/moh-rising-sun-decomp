@@ -1,33 +1,58 @@
 {
-  "id": "felocalizer_strings",
-  "source": "src/frontend/felocalizer_strings.cpp",
+  "id": "frontend_FELocalizer",
+  "source": "src/frontend/FELocalizer.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
-      "address": "0x8004aa20",
-      "size": 2176
+      "address": "0x8004a8e4",
+      "size": 4484
     },
     {
       "name": ".rodata",
-      "address": "0x8029786c",
-      "size": 108
+      "address": "0x80297824",
+      "size": 256
     }
   ],
   "functions": [
+    {
+      "name": "FECopyString__FRPcPCc",
+      "address": "0x8004a8e4",
+      "size": 116,
+      "binding": 0
+    },
+    {
+      "name": "AtoI__FPCc",
+      "address": "0x8004a958",
+      "size": 92,
+      "binding": 0
+    },
+    {
+      "name": "ItoA__FPcUl",
+      "address": "0x8004a9b4",
+      "size": 108,
+      "binding": 0
+    },
     {
       "name": "SetLabelName__13FELocalStringPCc",
       "address": "0x8004aa20",
@@ -129,32 +154,76 @@
       "address": "0x8004b238",
       "size": 104,
       "binding": 1
+    },
+    {
+      "name": "CompareUpper__FPCsPCc",
+      "address": "0x8004b2a0",
+      "size": 164,
+      "binding": 0
+    },
+    {
+      "name": "CompareUpperSubst__FPCsPCc",
+      "address": "0x8004b344",
+      "size": 180,
+      "binding": 0
+    },
+    {
+      "name": "WideToCharString__FPcPCs",
+      "address": "0x8004b3f8",
+      "size": 96,
+      "binding": 0
+    },
+    {
+      "name": "ReadLocaleData__11FELocalizerPvUl",
+      "address": "0x8004b458",
+      "size": 960,
+      "binding": 1
+    },
+    {
+      "name": "WideToEscapeString__11FELocalizerPcPCs",
+      "address": "0x8004b818",
+      "size": 148,
+      "binding": 1
+    },
+    {
+      "name": "ReadString__11FELocalizerPsPcRUlUl",
+      "address": "0x8004b8ac",
+      "size": 288,
+      "binding": 1
+    },
+    {
+      "name": "ReadNextString__11FELocalizerPsPcRUlUl",
+      "address": "0x8004b9cc",
+      "size": 156,
+      "binding": 1
     }
   ],
   "externals": {
-    "AddNode__9FEMinListP9FEMinNodeT1": "0x80049790",
-    "DWI_alloc": "0x801a8670",
-    "FECopyString__FRPcPCc": "0x8004a8e4",
-    "FEHashUpper__FPCc": "0x800499a4",
-    "FindNode__C9FEMinListUl": "0x800498b4",
-    "Purge__9FEMinList": "0x802780a4",
-    "SetName__6FENodePCc": "0x80049700",
-    "_._12FEWideString": "0x800569bc",
-    "__12FEWideString": "0x800568ec",
-    "__6FENode": "0x8004966c",
-    "__as__12FEWideStringRC12FEWideString": "0x80056a08",
-    "__builtin_delete": "0x801a8990",
     "__builtin_vec_delete": "0x801a89b0",
-    "_vt.6FEList": "0x802e1218",
+    "strlen": "0x80266b70",
+    "DWI_alloc": "0x801a8670",
+    "strcpy": "0x80266a7c",
+    "FEHashUpper__FPCc": "0x800499a4",
     "_vt.9FEMinList": "0x802e1180",
+    "_vt.6FEList": "0x802e1218",
+    "Purge__9FEMinList": "0x802780a4",
+    "__builtin_delete": "0x801a8990",
+    "_._12FEWideString": "0x800569bc",
+    "__6FENode": "0x8004966c",
+    "AddNode__9FEMinListP9FEMinNodeT1": "0x80049790",
+    "FindNode__C9FEMinListUl": "0x800498b4",
+    "SetName__6FENodePCc": "0x80049700",
     "memcpy": "0x802665e8",
-    "memset": "0x80266778"
+    "memset": "0x80266778",
+    "__12FEWideString": "0x800568ec",
+    "__as__12FEWideStringRC12FEWideString": "0x80056a08",
+    "FEUpperCase__Fc": "0x800495f0",
+    "__as__12FEWideStringPCc": "0x80056ab8",
+    "__as__12FEWideStringPCs": "0x80056a60"
   },
-  "local_externals": [
-    "FECopyString__FRPcPCc"
-  ],
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "FELocalizer.cpp",
-  "original_file_index": 295
+  "original_file_index": 295,
+  "evidence": "docs/research/feng-packages.md"
 }

@@ -444,7 +444,7 @@ class LifecycleTests(unittest.TestCase):
         self.cases('fetype_startup', ['startup'], types)
 
     def test_locale(self):
-        self.cases('felocale_read_data', itertools.product(['empty', 'wrong_header', 'no_languages', 'valid'], [0, 1, 3], [0, 1]), locale)
+        self.cases('frontend_FELocalizer', itertools.product(['empty', 'wrong_header', 'no_languages', 'valid'], [0, 1, 3], [0, 1]), locale)
 
     def test_script_tags(self):
         self.cases('fereader_script_tags', itertools.product(['new', 'found', 'insert'], [0, 1], [0, 1], range(4)), script_tags)
