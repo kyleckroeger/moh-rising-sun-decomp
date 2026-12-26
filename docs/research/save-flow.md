@@ -41,7 +41,7 @@ It preserves the contiguous original range `0x801a5dbc..0x801a6de0` and the
 complete 132-byte generated read-only data range at `0x802b6e48`.
 
 All fragments use the shared ProDG 3.8.1 `-O2 -G0 -fno-exceptions
--fno-implicit-templates` profile. Comparisons inherit `fecode_setcellcolor.json`;
+-fno-implicit-templates` profile. Comparisons inherit `frontend_FECodeListBoxScroll.json`;
 partial bodies use `DECOMP_COMPARE`. No instruction patching, private flags,
 clipped data or discarded target functions are used. Similarity and native sizes
 are measured separately from byte/address exactness. For example, the verbosity

@@ -63,7 +63,7 @@ routines still differ even where objdiff sees equivalent instruction structure.
 All fragments use the existing ProDG 3.8.1 `-O2 -G0 -fno-exceptions
 -fno-implicit-templates` profile. Container callers inherit the matching
 `fenginterface_files.json` include profile; other comparisons inherit
-`fecode_setcellcolor.json`. Partial bodies are guarded by `DECOMP_COMPARE`.
+`frontend_FECodeListBoxScroll.json`. Partial bodies are guarded by `DECOMP_COMPARE`.
 No per-function optimization flags, patched instructions or clipped generated
 data are introduced.
 

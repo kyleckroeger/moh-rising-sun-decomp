@@ -51,7 +51,7 @@ ones. Similarity is separate from exact or linked credit.
 
 All units use the existing FEng ProDG 3.8.1 profile
 (`-O2 -G0 -fno-exceptions -fno-implicit-templates`). Comparisons inherit
-`fecode_setcellcolor.json` and guard unfinished bodies with `DECOMP_COMPARE`.
+`frontend_FECodeListBoxScroll.json` and guard unfinished bodies with `DECOMP_COMPARE`.
 Generated data and dependencies are checked completely; no instruction patches,
 function-specific flags, omitted differences or clipped constant pools are used.
 Private functions retain their original local binding and file scope. Fragments
