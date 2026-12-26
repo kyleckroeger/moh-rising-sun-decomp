@@ -263,7 +263,7 @@ pool 8029b634, BadAlloc, CharacterTypes, CrcHeader
 .endr
 
 
-.irp addr, 802b8d94, 802b9004, 802b92ac, 802b95b8, 802b9864, 802b9aac
+.irp addr, 802b9004, 802b92ac, 802b95b8, 802b9864, 802b9aac
     pool \addr, Buffer, Camera, CompartmentLights, Parameters, MVMatrix, ViewMatrix, Lights, Coordinates, Colours, Normals
 .endr
 .irp addr, 802b9d50
@@ -433,10 +433,9 @@ pool 802bb878, MVMatrix, ViewMatrix, LightSources, Coordinates, Normals
 
 pool 802ba8f8, State, Texture, Texture1
 pool 802b9370, State, GeomTexture, GeomTexture1
-pool 802b8e50, State, GeomTexture, GeomTexture1, Offset, RenderFlags, GeomLights, GeomMat0, GeomIndex, CheckList
 pool 802ba97c, CheckList
 
-.irp addr, 802b8f34, 802b99d8, 802b9ed0, 802ba278, 802bac48, 802bae68, 802bb080
+.irp addr, 802b99d8, 802b9ed0, 802ba278, 802bac48, 802bae68, 802bb080
     pool \addr, VertexChecks
 .endr
 .irp addr, 802bb514
