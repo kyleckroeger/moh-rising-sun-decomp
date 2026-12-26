@@ -249,7 +249,7 @@ class LoaderRuntime(unittest.TestCase):
             self.paired(EXACT / name, relocation, [-4, 1, 20, 30, 40])
 
     def test_small_pools(self):
-        self.paired(EXACT / "game_sys_memory_dwi", pools, [None])
+        self.paired(EXACT / "sys_memory", pools, [None])
 
     def test_language_cache(self):
         self.paired(EXACT / "toilet_system", language, [None])

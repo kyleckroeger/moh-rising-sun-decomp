@@ -258,9 +258,6 @@ storage comment2.3246, 1
 storage gs_bChangeOfState
 storage g_choice
 storage g_lua_object
-storage g_memLabel
-storage g_bMemInitialized
-storage g_classid
 storage s_ignoreLoadFileNormalLocked
 storage MVDExists
 storage _45_GLOBAL_.N.source_system_EAGLLoader.cppkRaaaa.g_pEAGLInitMap

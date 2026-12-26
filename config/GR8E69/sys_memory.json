@@ -1,30 +1,42 @@
 {
-  "id": "game_sys_memory_dwi",
-  "source": "src/game/sys_memory_dwi.cpp",
+  "id": "sys_memory",
+  "source": "src/sys_memory.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
       "address": "0x801a83cc",
-      "size": 1348
+      "size": 1540
     },
     {
       "name": ".rodata",
       "address": "0x802b774c",
-      "size": 156
+      "size": 188
+    },
+    {
+      "name": ".data",
+      "address": "0x802c7dc0",
+      "size": 12
     }
   ],
   "functions": [
@@ -99,6 +111,30 @@
       "address": "0x801a88f4",
       "size": 28,
       "binding": 1
+    },
+    {
+      "name": "__builtin_new",
+      "address": "0x801a8910",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "__builtin_vec_new",
+      "address": "0x801a8950",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "__builtin_delete",
+      "address": "0x801a8990",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "__builtin_vec_delete",
+      "address": "0x801a89b0",
+      "size": 32,
+      "binding": 1
     }
   ],
   "externals": {
@@ -106,9 +142,6 @@
     "g_numSmallPools": "0x802cc024",
     "g_smallPool": "0x803f557c",
     "MEM_size": "0x8020d7c4",
-    "g_classid": "0x802c7dc8",
-    "g_memLabel": "0x802c7dc0",
-    "g_bMemInitialized": "0x802c7dc4",
     "mallocinit": "0x801acddc",
     "MEM_allocalign": "0x8020d224",
     "printf": "0x8026374c",
@@ -116,10 +149,6 @@
     "memcpy": "0x802665e8",
     "MEM_free": "0x8020d2a8"
   },
-  "local_externals": [
-    "g_classid",
-    "g_bMemInitialized"
-  ],
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "sys_memory.cpp",
