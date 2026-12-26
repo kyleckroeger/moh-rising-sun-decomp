@@ -288,7 +288,6 @@ pool 8029a5d0, Buffer, MorphOps, BadAlloc, Memory, Sphere
 pool 802ab928, Buffer, MorphOps, Volume, BadAlloc, Memory, Buffer, MorphOps, Volume, BadAlloc, Memory, Sphere, Buffer, MorphOps, Frustum, RightHand, CrcHeader, FrontEnd, FESimpleImage, FEImage
 pool 802bbc14, Buffer, Camera, Parameters, MVMatrix, ViewMatrix, Coordinates, Normals
 pool 802bbac8, Buffer, Parameters, MVMatrix, Coordinates, Colours
-pool 802bb9b8, Buffer, Parameters, MVMatrix, Coordinates, Colours, State, CheckList, CheckCoord, CheckColour
 pool 802bdafc, MorphOps
 pool 802ad000, Sphere, Buffer, MorphOps, Frustum, RightHand, CrcHeader, FrontEnd, FESimpleImage, FEImage
 pool 802a0d2c, Volume, CrcHeader

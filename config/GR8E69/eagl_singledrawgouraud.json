@@ -1,37 +1,42 @@
 {
-  "id": "eagl_draw_gouraud_render",
-  "source": "src/eagl/eagl_draw_gouraud_render.cpp",
+  "id": "eagl_singledrawgouraud",
+  "source": "src/eagl/SingleDrawGouraud.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
     "include/dolphin-sn",
     "include/newlib-compiler",
     "include/newlib",
-    "include/dolphin-sdk"
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
-      "address": "0x801d8040",
-      "size": 804
+      "address": "0x801d7910",
+      "size": 2644
     },
     {
       "name": ".rodata",
-      "address": "0x802bbab4",
-      "size": 20
+      "address": "0x802bb9b8",
+      "size": 272
     },
     {
       "name": ".data",
-      "address": "0x802cd8d4",
-      "size": 4
+      "address": "0x802cd8a8",
+      "size": 176
     },
     {
       "name": ".bss",
@@ -46,6 +51,12 @@
     }
   ],
   "functions": [
+    {
+      "name": "CompBlock000SingleDrawGouraud__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData",
+      "address": "0x801d7910",
+      "size": 1840,
+      "binding": 0
+    },
     {
       "name": "RenderSingleDrawGouraud__FPQ24EAGL7GeoPrim",
       "address": "0x801d8040",
@@ -66,8 +77,33 @@
     }
   ],
   "externals": {
+    "Get__Q24EAGL6Device": "0x801db480",
+    "GetCurrentRenderContext__CQ24EAGL6Device": "0x801db43c",
+    "GetFogEnable__CQ24EAGL26RenderContextExtensionBaseRb": "0x801dd020",
+    "SetFogEnable__Q24EAGL26RenderContextExtensionBaseb": "0x801dcffc",
+    "Transpose__Q24EAGL9TransformRCQ24EAGL9TransformRQ24EAGL9Transform": "0x801e22a8",
+    "GXLoadPosMtxImm": "0x80248b30",
+    "GXSetCurrentMtx": "0x80248bd0",
+    "SetNumTexGens__Q24EAGL12TARExtensioni": "0x801e0ecc",
+    "__Q24EAGL8TevStage": "0x801e149c",
+    "SetTextureMapAndUVs__Q24EAGL8TevStage11_GXTexMapID13_GXTexCoordID": "0x801e15d0",
+    "SetColourIn__Q24EAGL8TevStage14_GXTevColorArgN31": "0x801e1578",
+    "SetAlphaIn__Q24EAGL8TevStage14_GXTevAlphaArgN31": "0x801e1534",
+    "Use__CQ24EAGL8TevStageUi": "0x801e15fc",
+    "GXSetChanCtrl": "0x802464f4",
+    "GXSetNumChans": "0x802464b8",
+    "SetPS2StyleOverBright__Q24EAGL8TevStagebT1": "0x801e1690",
+    "Use__CQ24EAGL21GeoPrimStateExtension": "0x801dea70",
+    "SetCurrentVertex__Q24EAGL21GeoPrimStateExtensionUiUi": "0x801dee90",
+    "SetHardware__Q24EAGL8TevStage": "0x801e1044",
+    "GXCallDisplayList": "0x80248990",
+    "GetPrimitiveType__CQ24EAGL12GeoPrimStateRQ24EAGL13PrimitiveType": "0x801df1c8",
+    "gpDisplayList": "0x802d2df8",
+    "gDisplayListSize": "0x802d2dfc",
+    "DCStoreRange": "0x80254604",
+    "IncrementArrays__Q24EAGL12RenderMethodi": "0x801dd658",
+    "GXBegin": "0x8024504c",
     "_25GeoPrim_SingleDrawGouraud.gIdentifier": "0x80452754",
-    "_25GeoPrim_SingleDrawGouraud.gDefaultPCode": "0x802cd8d8",
     "_25GeoPrim_SingleDrawGouraud.gLastVolatileSource": "0x80452758",
     "_25GeoPrim_SingleDrawGouraud.gVolatileData": "0x80452760",
     "_25GeoPrim_SingleDrawGouraud.gNoUploadsConstantSize": "0x80452768",
@@ -77,28 +113,15 @@
     "GXSetChanMatColor": "0x802463c8",
     "ResetToDefault__Q24EAGL8TevStage": "0x801e11bc",
     "ResetTexCoordGens__Q24EAGL12TARExtension": "0x801e0f60",
-    "staticdata.1227": "0x802cd8e4",
     "GXClearVtxDesc": "0x80243bf8",
     "GXSetVtxDesc": "0x80243370",
     "SetAttributeFormat__Q24EAGL21GeoPrimStateExtensioni7_GXAttr10_GXCompCnt11_GXCompTypeUc": "0x801df348",
-    "SetNumTexGens__Q24EAGL12TARExtensioni": "0x801e0ecc",
-    "GXSetNumChans": "0x802464b8",
-    "SetCurrentVertex__Q24EAGL21GeoPrimStateExtensionUiUi": "0x801dee90",
     "SetArray__Q24EAGL12RenderMethod7_GXAttrPvUc": "0x801dd938",
-    "CompBlock000SingleDrawGouraud__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData": "0x801d7910",
     "_12EAGLInternal.CurrentVariation": "0x802cdae0",
-    "SingleDrawGouraud_FieldNames": "0x802cd8a8",
-    "SingleDrawGouraud_FieldSizes": "0x802cd8c0",
     "__Q24EAGL12RenderMethodPFPQ24EAGL7GeoPrim_vPPcPiPc": "0x801dd910"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
-  "original_file_index": 2575,
   "original_file": "SingleDrawGouraud.cpp",
-  "local_externals": [
-    "staticdata.1227",
-    "CompBlock000SingleDrawGouraud__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData",
-    "SingleDrawGouraud_FieldNames",
-    "SingleDrawGouraud_FieldSizes"
-  ]
+  "original_file_index": 2575
 }
