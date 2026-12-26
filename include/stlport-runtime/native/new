@@ -15,7 +15,11 @@ namespace std {
 
   class bad_alloc : public exception {
   public:
+#ifdef GAME_WHOLE_FILE
+    virtual const char* what() const throw() { return "bad_alloc"; }
+#else
     virtual const char* what() const throw();
+#endif
   };
 
   struct nothrow_t {};
