@@ -44,7 +44,6 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `CAIPhysics::GetPosition` in `AIPhysics.cpp` | A `1.0f` between the constants of `UpdatePositionFrom` and `CalculateDirectionsFromCoord`. |
 | `CAILocomotion::GetArbitraryPoint` in `AILocomotion.cpp` | A `1.0f` between the constants of `UpdateArbitraryPoint` and `GetCurrentObjectivePosition`. |
 | Six `RemovedFunction`s in `bullet.cpp` | `1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1` between the constants of `Shutdown` and `GetPosition`; a function never repeats one of its own. |
-| `CImpact::UnknownAfterConstructor` in `Impact.h`, `CExplosion::UnknownVector` in `Explosion.h` | A `1.0f` after the literals of the class's other inline members, or of the weak copies, at the end of `impact.cpp`'s and `explosion.cpp`'s pools. |
 | `RemovedFunction` in `bsutil.cpp` | A `1.0f` between the constants of `BSUtilUpdate` and the next allocation label. |
 | `RemovedFunction` in `motionblur.cpp` | A `0.0f` between the constants of `Update` and `Pause`. |
 | `CFont::CFont()` in `font.cpp` | The startup function's name, which is taken from the file's first function. |
@@ -52,7 +51,8 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `RemovedFunction1` and `RemovedFunction2` in `LoadImage.cpp` | `0.5, -0.5, 0, 1, -0.5, 0, 1, 0.5` before `LoadGameConfigFile`'s string. |
 | `RemovedShapeTypeName` in `sprite.cpp` | Eleven names from `"SHP_TYPE_4BPP"` to `"SHP_TYPE_UNKNOWN"` before the constructor's message. |
 | `RemovedFunction1` and `RemovedFunction2` in `sprite.cpp` | A `1.0f` and the label `"source/gfx/sprite.cpp:375"` between the constructor's message and `Init`'s `1.0f`. |
-| `CVolSphere::UnknownVector1` to `UnknownVector3` in `Sphere.h`, `CVolFrustum::UnknownVector` in `VolFrustum.h` | `1.0f`s among the literals of the class's own inline members, at the ends of `sphere.cpp` and `frustum.cpp`. |
+| `CVolSphere`'s copy constructor, `operator=` and `SetCenter` in `Sphere.h` | Three `1.0f`s among the literals of the class's own inline members, at the end of `sphere.cpp`'s pool. Frontline has the last two. |
+| `CVolFrustum::UnknownVector` in `VolFrustum.h` | The same, one `1.0f` at the end of `frustum.cpp`'s pool. |
 
 ## Storage the manifests can declare
 

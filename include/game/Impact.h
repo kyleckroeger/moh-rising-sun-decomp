@@ -4,7 +4,8 @@
 #ifndef GAME_WHOLE_FILE
 #pragma interface // A fragment must not emit the class table; whole files follow the first out-of-line virtual.
 #endif
-#include "Bullet.h"
+#include "HitByBulletInfo.h"
+#include "SceneNode.h"
 #include "Sphere.h"
 
 class CImpact : public dwi::IVisitor<ISceneNode> {
@@ -29,12 +30,6 @@ class CImpact : public dwi::IVisitor<ISceneNode> {
         if (closest)
             DamageClosestObject();
     }
-#ifdef GAME_WHOLE_FILE
-    // Stand-in: impact.cpp's .rodata holds a 1 after the constructor's constants. The compiler emits a class's inlines at
-    // the end of the file that owns its table, and the linker drops the unused ones, so this was probably one more inline
-    // of the class. Its name and body are guesses; a 1 is what returning a CVector3 needs.
-    CVector3 UnknownAfterConstructor() const { return point; }
-#endif
 };
 
 #endif

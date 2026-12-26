@@ -175,9 +175,9 @@
     "__10CVolSphere",
     "GetCenter__C10CVolSphere",
     "__10CVolSpherefRC8CVector3",
-    "UnknownVector1__C10CVolSphere",
-    "UnknownVector2__C10CVolSphere",
-    "UnknownVector3__C10CVolSphere"
+    "__10CVolSphereRC10CVolSphere",
+    "__as__10CVolSphereRC10CVolSphere",
+    "SetCenter__10CVolSphereRC8CVector3"
   ],
   "undefined_in_discarded_code": [],
   "original_file": "sphere.cpp",

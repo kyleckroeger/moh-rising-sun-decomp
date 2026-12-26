@@ -26,10 +26,5 @@ class CExplosion : public dwi::IVisitor<ISceneNode> {
     bool TestRay(const CVector3 &, const CVector3 &, const CVector3 &, const CMatrix &);
     bool CheckForObstructions(ISceneNode &);
     bool ShouldHeightCheckBeFlipped(ISceneNode &);
-#ifdef GAME_WHOLE_FILE
-    // Stand-in, as in Impact.h: explosion.cpp's .rodata ends with a 1 that nothing left uses, after the compiler's copies
-    // of IVolume's inlines. Probably one more inline of this class that returns a vector; name and body are guesses.
-    CVector3 UnknownVector() const { return sphere.center; }
-#endif
 };
 #endif

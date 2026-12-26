@@ -45,10 +45,14 @@ class CVolSphere : public IVolume {
     CVolSphere(float r, const CVector3 &c) : radius(r), center(c) {}
 #ifdef GAME_WHOLE_FILE
     // Stand-ins. sphere.cpp emits every inline member of the class, and its literals hold three more 1.0f than the
-    // members above explain; copying a vector stores one. Which members they were is unknown.
-    CVector3 UnknownVector1() const { return center; }
-    CVector3 UnknownVector2() const { return center; }
-    CVector3 UnknownVector3() const { return center; }
+    // members above explain; copying a vector stores one. These three are a guess: Frontline's class has the last two.
+    CVolSphere(const CVolSphere &other) : radius(other.radius), center(other.center) {}
+    CVolSphere &operator=(const CVolSphere &other) {
+        radius = other.radius;
+        center = other.center;
+        return *this;
+    }
+    void SetCenter(const CVector3 &c) { center = c; }
 #endif
 };
 

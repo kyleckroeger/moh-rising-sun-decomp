@@ -5,6 +5,7 @@
 #pragma interface // A fragment must not emit the class tables; whole files follow the first out-of-line virtual.
 #endif
 #include "SceneNode.h"
+#include "HitByBulletInfo.h"
 #include "IGameObject.h"
 #include "CMatrix.h"
 #include "ParticleRecipe.h"
@@ -20,10 +21,6 @@ class CThrownBullet;
 // The weak tables and their handlers are reconstructed in src/observers.
 extern template class WeakPtr<ISceneNode, 12>;
 extern template class WeakPtr<CLight, 8>;
-
-// Original enum tag; script bullet-type numbers are used directly.
-enum EScriptBulletType { ScriptBulletTypeUnknown = 0 };
-int GetClassFromBulletType(EScriptBulletType);
 
 // CBullet's table (0x802e9eb0) follows the IMovingSceneNode slot map and adds slots
 // 89-102 in this order. Field names are descriptive; unlisted storage is unknown.

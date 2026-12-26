@@ -3,6 +3,10 @@
 #ifndef GAME_HIT_BY_BULLET_INFO_H
 #define GAME_HIT_BY_BULLET_INFO_H
 struct BSObject;
+// Original enum tag; script bullet-type numbers are used directly.
+enum EScriptBulletType { ScriptBulletTypeUnknown = 0 };
+int GetClassFromBulletType(EScriptBulletType);
+
 struct BS_STRUCT_HitByBulletInfo_struct {
     BSObject *source; // Who fired; null if unknown.
     float damage;

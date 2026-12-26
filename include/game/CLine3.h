@@ -66,4 +66,21 @@ public:
     bool GetSquaredDistanceBetweenSegments(const CLine3 &, float &, float &, float *) const;
 };
 
+#ifdef GAME_WHOLE_FILE
+// Defined after the class, so that the constructor above still calls it: every file that builds a line emits a weak
+// copy, whose 1.0f stays in the file's pool. The linker kept the one that line3_set.cpp reproduces.
+static inline void SubtractComponents(CVector3 &out, const CVector3 &a, const CVector3 &b) {
+    out.x = a.x - b.x;
+    out.y = a.y - b.y;
+    out.z = a.z - b.z;
+}
+inline void CLine3::Set(const CVector3 &a, const CVector3 &b) {
+    start = a;
+    end = b;
+    SubtractComponents(direction, end, start);
+    lengthValid = 0;
+    lengthSquaredValid = 0;
+}
+#endif
+
 #endif

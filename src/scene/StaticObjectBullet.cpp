@@ -10,16 +10,6 @@
 void *BSEventGetEventMemoryBlock(unsigned int);
 
 // The script event's record; the layout is shared with the player's hit event.
-struct BS_STRUCT_HitByBulletInfo_struct {
-    BSObject *source;
-    float damage;
-    int direction;
-    int bulletType;
-    int location;
-    unsigned char unknown_14[4];
-    float offsetX; // +0x18; hit position relative to the object.
-    float offsetY; // +0x1c
-};
 
 static inline float Dot(const CVector3 &a, const CVector3 &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 
