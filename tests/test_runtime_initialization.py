@@ -24,7 +24,7 @@ class RuntimeInitialization(unittest.TestCase):
 
     def test_weapon_selectable(self):
         obj, core = 0x10010000, 0x10020000
-        for r in self.machines("settings_selectable"):
+        for r in self.machines("shell_GameSettings"):
             r.wr(obj, core)
             ammo = core + 0x31664 + 24
             for index in (0, 8, 15):

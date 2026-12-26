@@ -283,8 +283,8 @@ class PopupListTests(unittest.TestCase):
         for case in cases:
             with self.subTest(case=case):self.assertEqual(ppc.normalized(fn(Run(),case)),ppc.normalized(fn(Run(native),case)))
 
-    def test_buttons(self):self.cases('settings_button_config',[-5,0,1,2,3,4,100],buttons)
-    def test_restore(self):self.cases('settings_restore_slot',itertools.product([0,1,19],[0,3],[False,True]),restore)
+    def test_buttons(self):self.cases('shell_GameSettings',[-5,0,1,2,3,4,100],buttons)
+    def test_restore(self):self.cases('shell_GameSettings',itertools.product([0,1,19],[0,3],[False,True]),restore)
     def test_matrix_delta(self):
         cases=[(True,c,[],s) for c,s in itertools.product([[],[0],[15],[2,7,13]],['normal','nan','zero'])]
         cases += [(False,[],c,'normal') for c in [[],[0],[15],[2,7,13],list(range(16))]]

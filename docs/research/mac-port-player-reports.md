@@ -83,7 +83,7 @@ without reloading and loading the nearest save. Check the actual reel flag,
 conditions, lock state, collision and geometry.
 
 **Specific trace.** [Save](../../src/shell/gamesettings_storesavedata.cpp)
-and [restore](../../src/shell/gamesettings_restore_serialized.cpp) process
+and [restore](../../src/shell/GameSettings.cpp) process
 objectives before triggers. `test_checkpoint_triggers` verifies that both
 [trigger walks](../../src/bpd/propdat.cpp#L298-L312) send event 422 to
 each non-null script. Capture serialization mode (1 save, 2 load) and door

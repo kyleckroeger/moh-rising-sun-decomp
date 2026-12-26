@@ -45,8 +45,8 @@ the table keeps the original measurements.
 
 | Comparison fragment | Functions | Target bytes | Objdiff similarity |
 | --- | ---: | ---: | --- |
-| `settings_button_config` | 1 | 368 | 86.858696% |
-| `settings_restore_slot` | 1 | 388 | 94.010310% |
+| `shell_GameSettings` | 1 | 368 | 86.858696% |
+| `shell_GameSettings` | 1 | 388 | 94.010310% |
 | `settings_matrix_delta` | 1 | 280 | 96.285710% |
 | `frontend_FengInterface` | 2 | 320 | 93.075000% each |
 | `frontend_shellManager` | 5 | 1,172 | 90.333336–99.990000% |
