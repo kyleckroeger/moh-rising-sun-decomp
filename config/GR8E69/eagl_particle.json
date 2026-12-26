@@ -1,37 +1,42 @@
 {
-  "id": "eagl_draw_particle_render",
-  "source": "src/eagl/eagl_draw_particle_render.cpp",
+  "id": "eagl_particle",
+  "source": "src/eagl/Particle.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
     "include/dolphin-sn",
     "include/newlib-compiler",
     "include/newlib",
-    "include/dolphin-sdk"
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
-      "address": "0x801d94a8",
-      "size": 936
+      "address": "0x801d8df4",
+      "size": 2652
     },
     {
       "name": ".rodata",
-      "address": "0x802bbd78",
-      "size": 12
+      "address": "0x802bbc14",
+      "size": 368
     },
     {
       "name": ".data",
-      "address": "0x802cda64",
-      "size": 4
+      "address": "0x802cda20",
+      "size": 192
     },
     {
       "name": ".bss",
@@ -46,6 +51,12 @@
     }
   ],
   "functions": [
+    {
+      "name": "CompBlock000Particle__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData",
+      "address": "0x801d8df4",
+      "size": 1716,
+      "binding": 0
+    },
     {
       "name": "RenderParticle__FPQ24EAGL7GeoPrim",
       "address": "0x801d94a8",
@@ -66,8 +77,24 @@
     }
   ],
   "externals": {
+    "Transpose__Q24EAGL9TransformRCQ24EAGL9TransformRQ24EAGL9Transform": "0x801e22a8",
+    "GXLoadPosMtxImm": "0x80248b30",
+    "GXSetCurrentMtx": "0x80248bd0",
+    "GXSetChanCtrl": "0x802464f4",
+    "GXSetNumChans": "0x802464b8",
+    "SetPS2StyleOverBright__Q24EAGL8TevStagebT1": "0x801e1690",
+    "Use__CQ24EAGL21GeoPrimStateExtension": "0x801dea70",
+    "SetCurrentVertex__Q24EAGL21GeoPrimStateExtensionUiUi": "0x801dee90",
+    "Use__Q24EAGL3TAR": "0x801e0b38",
+    "SetHardware__Q24EAGL8TevStage": "0x801e1044",
+    "GXCallDisplayList": "0x80248990",
+    "GetPrimitiveType__CQ24EAGL12GeoPrimStateRQ24EAGL13PrimitiveType": "0x801df1c8",
+    "gpDisplayList": "0x802d2df8",
+    "gDisplayListSize": "0x802d2dfc",
+    "DCStoreRange": "0x80254604",
+    "IncrementArrays__Q24EAGL12RenderMethodi": "0x801dd658",
+    "GXBegin": "0x8024504c",
     "_16GeoPrim_Particle.gIdentifier": "0x8045277c",
-    "_16GeoPrim_Particle.gDefaultPCode": "0x802cda68",
     "_16GeoPrim_Particle.gLastVolatileSource": "0x80452780",
     "_16GeoPrim_Particle.gVolatileData": "0x80452784",
     "_16GeoPrim_Particle.gNoUploadsConstantSize": "0x80452788",
@@ -77,29 +104,17 @@
     "GXSetChanMatColor": "0x802463c8",
     "ResetToDefault__Q24EAGL8TevStage": "0x801e11bc",
     "ResetTexCoordGens__Q24EAGL12TARExtension": "0x801e0f60",
-    "staticdata.1290": "0x802cda6c",
     "GXClearVtxDesc": "0x80243bf8",
     "GXSetVtxDesc": "0x80243370",
     "SetAttributeFormat__Q24EAGL21GeoPrimStateExtensioni7_GXAttr10_GXCompCnt11_GXCompTypeUc": "0x801df348",
     "SetTexCoordGen__Q24EAGL12TARExtension13_GXTexCoordID13_GXTexGenType12_GXTexGenSrcUiUcUi": "0x801e0ef8",
     "SetNumTexGens__Q24EAGL12TARExtensioni": "0x801e0ecc",
-    "GXSetNumChans": "0x802464b8",
-    "SetCurrentVertex__Q24EAGL21GeoPrimStateExtensionUiUi": "0x801dee90",
     "SetArray__Q24EAGL12RenderMethod7_GXAttrPvUc": "0x801dd938",
-    "CompBlock000Particle__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData": "0x801d8df4",
     "_12EAGLInternal.CurrentVariation": "0x802cdae0",
-    "Particle_FieldNames": "0x802cda20",
-    "Particle_FieldSizes": "0x802cda44",
     "__Q24EAGL12RenderMethodPFPQ24EAGL7GeoPrim_vPPcPiPc": "0x801dd910"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
-  "original_file_index": 2593,
   "original_file": "Particle.cpp",
-  "local_externals": [
-    "staticdata.1290",
-    "CompBlock000Particle__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData",
-    "Particle_FieldNames",
-    "Particle_FieldSizes"
-  ]
+  "original_file_index": 2593
 }

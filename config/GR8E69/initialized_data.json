@@ -288,8 +288,6 @@
     ".rodata.pool_802b7f44": ["0x802b7f44", 124, null],
     ".rodata.pool_802b83e4": ["0x802b83e4", 12, null],
     ".rodata.pool_802b8594": ["0x802b8594", 60, null],
-    ".rodata.pool_802bbc14": ["0x802bbc14", 148, null],
-    ".rodata.pool_802bbcac": ["0x802bbcac", 204, null],
     ".rodata.pool_802bbd90": ["0x802bbd90", 92, null],
     ".rodata.pool_802bbe90": ["0x802bbe90", 92, null],
     ".rodata.pool_802bd868": ["0x802bd868", 24, null],
@@ -506,9 +504,6 @@
   },
   "eagl": {
     ".data._Mat_Data": ["0x802c2104", 64],
-    ".data.Particle_FieldSizes": ["0x802cda44", 32],
-    ".data.Particle_DefaultPCode": ["0x802cda68", 4, "_16GeoPrim_Particle.gDefaultPCode"],
-    ".data.Particle_StaticData": ["0x802cda6c", 116, "staticdata.1290"],
     ".data._Q212EAGLInternal20RenderContextPrivate.gMessageQueue": ["0x802cdbe0", 32],
     ".data._Q212EAGLInternal20RenderContextPrivate.gMessages": ["0x802cdc00", 4],
     ".data._Q212EAGLInternal20RenderContextPrivate.gGPBreaklist": ["0x802cdc04", 1536],

@@ -165,4 +165,3 @@ end_object Particle_FieldSizes
 begin_object Particle_DefaultPCode
     .byte 4,0, 0,0
 end_object Particle_DefaultPCode
-material_storage Particle
