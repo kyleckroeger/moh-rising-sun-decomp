@@ -8,9 +8,9 @@ assisted the analysis and verification. Private `sound.cpp` storage and the priv
 
 | Manifest | Functions | Code bytes | Generated data |
 | --- | --- | ---: | --- |
-| `sound_getters` | `SoundGetVolumes`, `SoundGetOneShotBankID`, `SoundGetAmbientTrackEvent`, `SoundGetMusicEventID` | 92 | None |
-| `ambient_track` | `AmbientTrack_Start` (private), `AmbientTrack_Select`, `AmbientTrack_Volume` | 320 | 144 bytes at `0x802a9bc4` |
-| `ambient_track_location` | `AmbientTrack_SetLocation` | 124 | 4 bytes at `0x802a9c90` |
+| `sound_sound` | `SoundGetVolumes`, `SoundGetOneShotBankID`, `SoundGetAmbientTrackEvent`, `SoundGetMusicEventID` | 92 | None |
+| `sound_sound` | `AmbientTrack_Start` (private), `AmbientTrack_Select`, `AmbientTrack_Volume` | 320 | 144 bytes at `0x802a9bc4` |
+| `sound_sound` | `AmbientTrack_SetLocation` | 124 | 4 bytes at `0x802a9c90` |
 
 ## Behavior
 
@@ -869,10 +869,10 @@ without establishing complete class layouts.
 
 | Fragment | Start | Code bytes | Other verified storage |
 | --- | --- | ---: | --- |
-| `audio_script_azimuth` | `0x80156f9c` | 256 | 4 literal bytes at `0x802a9c94` |
-| `audio_object_speed` | `0x801572a0` | 344 | 64 bytes at `0x802a9cac`, including the null-object diagnostic |
-| `audio_playback` | `0x801573f8` | 3,244 | 56 literal bytes at `0x802a9cec` and 8 BSS bytes at `0x80330c40` |
-| `audio_diagnostics` | `0x801594f8` | 152 | Local variadic `msg` and `err` only save arguments and return |
+| `sound_sound` | `0x80156f9c` | 256 | 4 literal bytes at `0x802a9c94` |
+| `sound_sound` | `0x801572a0` | 344 | 64 bytes at `0x802a9cac`, including the null-object diagnostic |
+| `sound_sound` | `0x801573f8` | 3,244 | 56 literal bytes at `0x802a9cec` and 8 BSS bytes at `0x80330c40` |
+| `sound_sound` | `0x801594f8` | 152 | Local variadic `msg` and `err` only save arguments and return |
 
 `PlayScriptedSoundFromCode` returns -12 when audio is disabled. The enabled path
 leaves the alias dispatch result in the return register. Pause menu callers

@@ -1,12 +1,9 @@
 // AI-assisted reconstruction from the GR8E69 game and pause loops.
 #ifndef GAME_FRAME_SOUND_H
 #define GAME_FRAME_SOUND_H
+#include "SoundControls.h"
 #include "SoundManager.h"
-
-extern int g_bDisableSound;
-extern "C" void SNDSYS_entercritical();
-extern "C" void SNDSYS_leavecritical();
-extern "C" float SNDPROFILE_iopcpu();
+#include "SND.h"
 
 static inline void ServiceSound(cSoundMan &manager, float elapsed) {
     if (g_bDisableSound)

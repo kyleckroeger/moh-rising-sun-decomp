@@ -55,7 +55,7 @@ class GameplaySound(unittest.TestCase):
             return r.call('PlayScriptedSoundFromCode__FPc', DATA)
 
         for disabled in (0, 1):
-            self.check('audio_script_azimuth', case, 0xfffffff4 if disabled else 124)
+            self.check('sound_sound', case, 0xfffffff4 if disabled else 124)
 
     def test_azimuth_and_distance(self):
         def case(r):
@@ -83,7 +83,7 @@ class GameplaySound(unittest.TestCase):
                 with self.subTest(position=position, disabled=disabled, outputs=(angle, distance)):
                     expected = (heading if angle and not disabled else 65535,
                                 int(math.hypot(*position)) if distance and not disabled else 65535)
-                    self.check('audio_azimuth_distance', case, expected)
+                    self.check('sound_sound', case, expected)
 
     def test_speed_sources(self):
         def case(r):
@@ -99,7 +99,7 @@ class GameplaySound(unittest.TestCase):
             return speed, r.fr(1)
 
         for state in (0, 1, 2, 0xffffffff):
-            self.check('audio_object_speed', case, (5 if state < 2 else 17, 5))
+            self.check('sound_sound', case, (5 if state < 2 else 17, 5))
 
     def test_movement(self):
         def case(r):
@@ -121,7 +121,7 @@ class GameplaySound(unittest.TestCase):
             expected = [('noise', 48, 2.0)] if speed > 8 else []
             if not disabled and offset < 102:
                 expected.append(('movement', {99: 99, 100: 23, 101: 27}[offset], 0xfffffffe, 0))
-            self.check('audio_playback', case, expected)
+            self.check('sound_sound', case, expected)
 
     def test_animation_and_reload(self):
         def case(r):
@@ -143,7 +143,7 @@ class GameplaySound(unittest.TestCase):
 
         for scripted, soldier in product((0, 1), repeat=2):
             expected = [('dialog' if soldier else 'alias', 37)] if scripted else []
-            self.check('audio_playback', case, expected + [('reload', 9, bool(scripted))])
+            self.check('sound_sound', case, expected + [('reload', 9, bool(scripted))])
 
     def test_impacts(self):
         def case(r):
@@ -165,7 +165,7 @@ class GameplaySound(unittest.TestCase):
             expected = [('impact', 7, 0, 0)] if local else [('impact', 7, 900, 5.5)]
             if speed and count < 3:
                 expected.append(('impact', 6 if kind == 4 else 2, 900, 5))
-            self.check('audio_playback', case, (expected, count + speed))
+            self.check('sound_sound', case, (expected, count + speed))
 
     def test_whiz(self):
         def case(r):
@@ -184,4 +184,4 @@ class GameplaySound(unittest.TestCase):
             return r.trace
 
         for vx in (-1, 0, 1):
-            self.check('audio_playback', case, [('az', 3, 4, 0), ('az', 3 + 6 * vx, 4, 0), ('whiz', 32, 64, 5)])
+            self.check('sound_sound', case, [('az', 3, 4, 0), ('az', 3 + 6 * vx, 4, 0), ('whiz', 32, 64, 5)])

@@ -610,28 +610,28 @@ class SoundControls(unittest.TestCase):
     def test_path_status(self):
         branches = ['absent', 'patch', 'info_error', 'time_error', 'bank',
                     'status_error', 'request_error', 'request']
-        self.check('sound_pathx_play', path_status, product(branches, [-1, 45]))
+        self.check('sound_sound', path_status, product(branches, [-1, 45]))
 
     def test_userdata(self):
         tags = [[], [b'SPIL'], [b'NYSL'], [b'TBUS', b'NYSL', b'NYSL'],
                 [b'NYSL', b'????', b'NYSL']]
-        self.check('mix_userdata', userdata, product([0, 1], [0, 1], tags))
+        self.check('sound_sound', userdata, product([0, 1], [0, 1], tags))
 
     def test_restart(self):
-        self.check('audio_restart', restart, product([0, 1], repeat=2))
+        self.check('sound_sound', restart, product([0, 1], repeat=2))
 
     def test_one_shot(self):
-        self.check('audio_load', one_shot, product(['load'], [0, 1], [0, 1, 2], [7, 8], [-7, 50]))
-        self.check('audio_poll', one_shot, product(['poll'], [0, 1], [0, 1, 2], [-1, 8], [-1, 0, 1, 2]))
-        self.check('audio_unload', one_shot, product(['unload'], [0, 1], [0, 1, 2], [8], [0]))
+        self.check('sound_sound', one_shot, product(['load'], [0, 1], [0, 1, 2], [7, 8], [-7, 50]))
+        self.check('sound_sound', one_shot, product(['poll'], [0, 1], [0, 1, 2], [-1, 8], [-1, 0, 1, 2]))
+        self.check('sound_sound', one_shot, product(['unload'], [0, 1], [0, 1, 2], [8], [0]))
 
     def test_music(self):
         values = [-1, 0, 49, 50, 127, 128, 5000, 5001]
-        self.check('music_settings', music, product(['SetLevel', 'SetLatency'], [0, 1], values, [42]))
-        self.check('music_event', music, product(['SendEvent'], [0, 1], [-1, 0, 9, 0x303], [-1, 42]))
-        self.check('music_transport', music, product(['pause'], [0, 1], [0, 1], [-1, 42]))
-        self.check('music_fade', music, product(['fade'], [0, 1], [-1, 0, 0.5, 2], [42]))
-        self.check('music_volume', music, product(['volume'], [0, 1], [-1, 0, 0.5, 2], [42]))
+        self.check('sound_sound', music, product(['SetLevel', 'SetLatency'], [0, 1], values, [42]))
+        self.check('sound_sound', music, product(['SendEvent'], [0, 1], [-1, 0, 9, 0x303], [-1, 42]))
+        self.check('sound_sound', music, product(['pause'], [0, 1], [0, 1], [-1, 42]))
+        self.check('sound_sound', music, product(['fade'], [0, 1], [-1, 0, 0.5, 2], [42]))
+        self.check('sound_sound', music, product(['volume'], [0, 1], [-1, 0, 0.5, 2], [42]))
 
     def test_bus_rows(self):
         self.check('sound_cSoundBuss', bus_row, product([-100, 0], [50, 100], range(-1, 7), [0xFFFFFFFF], [3]))
@@ -664,23 +664,23 @@ class SoundControls(unittest.TestCase):
 
 
     def test_lifecycle(self):
-        self.check('audio_startup', lifecycle, product(['start'], [0, 1], [0, 1], [0, 1], [0, 1, 2]))
-        self.check('audio_close', lifecycle, product(['close'], [0, 1], [0, 1], [0], [1]))
+        self.check('sound_sound', lifecycle, product(['start'], [0, 1], [0, 1], [0, 1], [0, 1, 2]))
+        self.check('sound_sound', lifecycle, product(['close'], [0, 1], [0, 1], [0], [1]))
 
     def test_levels(self):
-        self.check('audio_preload', level, product(['Init'], [0], [2, 3], [1, 4]))
-        self.check('audio_load_level', level, product(['Load'], [0, 1], [2, 3], [1, 4]))
-        self.check('audio_level', level, product(['unload'], [0, 1], [-1, 0, 73, 127, 128], [1]))
+        self.check('sound_sound', level, product(['Init'], [0], [2, 3], [1, 4]))
+        self.check('sound_sound', level, product(['Load'], [0, 1], [2, 3], [1, 4]))
+        self.check('sound_sound', level, product(['unload'], [0, 1], [-1, 0, 73, 127, 128], [1]))
 
     def test_global_controls(self):
-        self.check('audio_gain', gain, product([0, 1], [-1, 0.5], [-1, 0, 0.75, 1, 2]))
-        self.check('audio_pause', pause, product([0, 1], repeat=2))
-        self.check('audio_memory', one_shot_memory, product([0, 1], [8, 9]))
+        self.check('sound_sound', gain, product([0, 1], [-1, 0.5], [-1, 0, 0.75, 1, 2]))
+        self.check('sound_sound', pause, product([0, 1], repeat=2))
+        self.check('sound_sound', one_shot_memory, product([0, 1], [8, 9]))
 
     def test_music_lifecycle(self):
-        self.check('sound_pathx_play', music_lifecycle, product(['init'], [0, 1], [-1, 2], [-1, 4], [0, OBJ]))
-        self.check('music_start', music_lifecycle, product(['start'], [0, 1], [-1, 2], [-1, 4], [OBJ]))
-        self.check('music_cleanup', music_lifecycle, product(['cleanup'], [0, 1], [2], [4], [0, OBJ]))
+        self.check('sound_sound', music_lifecycle, product(['init'], [0, 1], [-1, 2], [-1, 4], [0, OBJ]))
+        self.check('sound_sound', music_lifecycle, product(['start'], [0, 1], [-1, 2], [-1, 4], [OBJ]))
+        self.check('sound_sound', music_lifecycle, product(['cleanup'], [0, 1], [2], [4], [0, OBJ]))
 
     def test_bus_allocation(self):
         self.check('sound_cSoundBussMan', bus_add, [(0, 0), (0, DATA), (DATA, 0)])

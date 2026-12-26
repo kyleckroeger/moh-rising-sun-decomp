@@ -131,6 +131,9 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `GlobalColorModifier::SetOffset(const CColor &)` in `draw_context.cpp` | `SetScale(const CColor &)`'s conversion constant and `1/255` once more, right after them. |
 | `RemovedFunction1` and `RemovedFunction2` in `draw_context.cpp` | `0, 1` between the constructor's constant and `GetFogValue`'s, then `1, 0, 0.5` and the signed conversion constant before `BeginDraw`'s. |
 | `cSoundMan::UnknownBeforePauseBankSounds` in `SoundMan.cpp` | A `0.0f` and a `1.0f` between the string of `GetFreeStream` and the constant of `PauseBankSounds`. |
+| `ResetOneShotBank` in `sound.cpp` | Its message, `"Waiting for one shot sound bank to finish loading...\n"`. Frontline has the function. |
+| `AmbientTrack_Stop` in `sound.cpp` | Its message, which names it. |
+| `AiVocalsSoundEvent::AiVocalsSoundEvent()` in `Moh3SoundEvents.h` | An eleventh `0.0f, 1.0f` pair at the end of `Moh3SoundEvent.cpp`'s pool. The classes' other default constructors and the startup function account for ten. |
 
 ## Storage the manifests can declare
 

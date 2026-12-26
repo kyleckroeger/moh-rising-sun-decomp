@@ -61,21 +61,6 @@ storage g_bMathFunRandomSeeded
 storage _16CDestructorQueue.sm_pSingleton
 storage g_bIsRubberGrenadeCheatEnabled
 storage g_pDirectHitNode
-storage MusicPaused
-storage g_pUbr
-storage g_pMpf
-storage g_OneShotMemOffset
-storage g_OneShotLoadState
-storage gMusicBuf
-storage gMusicMap
-storage gMusicCurEvent
-storage SoundHasBeenInitialized
-storage g_bDisableSound
-storage pathabortmsg
-storage pathprintf
-storage pathService
-storage pathTimer
-storage pathCleanup
 storage g_pAlliedIcon
 storage g_pJapaneseIcon
 storage g_pSmallAlliedIcon
@@ -169,10 +154,6 @@ storage _dtors, 8
 
 # All bits set in .data
 storage _11CLightCache.ms_iCurrFrame, 4, -1
-storage g_OneShotBankID, 4, -1
-storage g_OneShotBankHandle, 4, -1
-storage g_OneShotBankPendingID, 4, -1
-storage gMusicProjectID, 4, -1
 storage lastUsedSlotOnTop.8031, 4, -1
 storage _Q212EAGLInternal20RenderContextPrivate.gFrameCycles, 4, -1
 storage _Q24EAGL26RenderContextExtensionBase.gOverrideFilterMode, 4, -1

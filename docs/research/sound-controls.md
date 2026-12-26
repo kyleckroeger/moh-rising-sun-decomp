@@ -25,8 +25,8 @@ imported. The existing [sound research](../Sound.md) supplies the bank, schedule
 PATHX, mixer and container views. Field names, inline accessors, enum meanings
 and return types ignored by callers are descriptive reconstructions.
 
-The fragments use the existing ProDG 3.8.1 profiles for `sound_getters`,
-`sound_pathx_service`, `sound_SoundEntryBank`, `sound_cSoundBuss` and `sound_ssys`.
+The fragments use the existing ProDG 3.8.1 profiles for `sound_sound`,
+`sound_sound`, `sound_SoundEntryBank`, `sound_cSoundBuss` and `sound_ssys`.
 All use `-O2 -G0 -fno-exceptions -fno-implicit-templates`. The last also uses
 `-fno-strength-reduce`. These are working profiles. The historical compiler
 release and original translation unit boundaries are uncertain.
@@ -95,10 +95,10 @@ similarity. The byte difference column counts unequal positions and length delta
   Both paths initialize the output words to -1 before checking the track.
 - Its two conversion constants and float at `0x802a9d50` occupy 20 bytes. A
   standalone object rounds that run to 24, covering the first four bytes of the
-  following string. [The contiguous source](../../src/sound/ea/pathx_play.cpp)
+  following string. [The contiguous source](../../src/sound/sound.cpp)
   includes the six previously linked playback functions and the new `music_Init`.
   The initial comparison verified all 184 bytes of read-only data and seven
-  exact context functions. All eight functions now match in `sound_pathx_play`.
+  exact context functions. All eight functions now match in `sound_sound`.
 
 ### Streams and one-shot banks
 
@@ -115,7 +115,7 @@ similarity. The byte difference column counts unequal positions and length delta
 - A bank load already in progress stores a pending ID and name. The poller treats
   statuses 0 and 2 as completion and can start the pending request immediately.
   Restoring the load state before copying and clearing the pending ID
-  matches the final store order. [`UpdateOneShotSoundStatus`](../../src/sound/OneShotPoll.cpp)
+  matches the final store order. [`UpdateOneShotSoundStatus`](../../src/sound/sound.cpp)
   now matches and links all 220 bytes at `0x80156b60`. After unloading the
   previous bank, it prepares the pending name, stream buffer and allocator
   callback before passing the pending ID to `LoadAsyncSoundBank`.
@@ -189,9 +189,9 @@ particular sample format.
 
 | Symbol | Start | Bytes | Source |
 | --- | --- | ---: | --- |
-| `gSndStreamBuf` | `0x803393d0` | 163,840 | [SoundStartup.cpp](../../src/sound/SoundStartup.cpp) |
-| `g_OneShotStreamBuf` | `0x803613d0` | 51,200 | [OneShotLoad.cpp](../../src/sound/OneShotLoad.cpp) |
-| `g_OneShotMem` | `0x8036dbd0` | 471,040 | [OneShotMemory.cpp](../../src/sound/OneShotMemory.cpp) |
+| `gSndStreamBuf` | `0x803393d0` | 163,840 | [sound.cpp](../../src/sound/sound.cpp) |
+| `g_OneShotStreamBuf` | `0x803613d0` | 51,200 | [sound.cpp](../../src/sound/sound.cpp) |
+| `g_OneShotMem` | `0x8036dbd0` | 471,040 | [sound.cpp](../../src/sound/sound.cpp) |
 
 The first two lengths reach the native stream calls through `sizeof`.
 `OneShotMalloc` returns addresses relative to the third. Each unit must
