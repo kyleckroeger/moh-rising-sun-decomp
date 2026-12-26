@@ -140,10 +140,10 @@ class CompartmentGeometry(unittest.TestCase):
             raise unittest.SkipTest('Pinned executable unavailable')
         ppc.symbols = {s['name']: s for s in ppc.original.symbols() if s['section']}
 
-    def check(self, unit, fn, *args):
-        path = native('compartment_' + unit)
+    def check(self, fn, *args):
+        path = native('geometry_compartment')
         if not (path / 'compiled.elf').exists():
-            self.skipTest('Build compartment_' + unit + ' first')
+            self.skipTest('Build geometry_compartment first')
         original = fn(Run(), *args)
         self.assertEqual(original, fn(Run(path), *args))
         return original
@@ -155,7 +155,7 @@ class CompartmentGeometry(unittest.TestCase):
             r.wr(TABLE + 4, 0)
             return result + [r.call('_GetGeomRangeEnd__FRC11PrimerTablei', TABLE, 99)]
 
-        self.assertEqual(self.check('geom_end', run), [20, 42, 100, 7, 100])
+        self.assertEqual(self.check(run), [20, 42, 100, 7, 100])
 
     def test_map_capacity_and_indices(self):
         def run(r):
@@ -164,16 +164,16 @@ class CompartmentGeometry(unittest.TestCase):
                     r.call('index__11VariableMapii', 12, 0),
                     r.call('index__11VariableMapii', 12, 1))
 
-        self.assertEqual(self.check('variable_map', run), (184, 24, 25))
+        self.assertEqual(self.check(run), (184, 24, 25))
 
     def test_recursive_slots(self):
-        empty, count, used, slots = self.check('geom_nodes', nodes)
+        empty, count, used, slots = self.check(nodes)
         self.assertEqual((empty, count, used), ((5, 0), 11, 6))
         self.assertEqual(slots, [0, 0, GROUP + 36, GROUP + 40, GROUP + 272, GROUP + 276,
                                  GROUP + 16, GROUP + 20])
 
     def test_variable_binding(self):
-        trace, first, second = self.check('geom_ext', geometry)
+        trace, first, second = self.check(geometry)
         self.assertEqual((first, second), (DATA, 0))
         self.assertEqual(trace, [
             ('alloc', 104, 1024), ('bind', ROOT, 0, MODEL, 13, 0), ('free', SLOTS, 0),
@@ -182,11 +182,11 @@ class CompartmentGeometry(unittest.TestCase):
 
     def test_negative_bucket(self):
         # The target uses a signed remainder, so this slot precedes bucket zero.
-        result = self.check('symbol_build', build, True)
+        result = self.check(build, True)
         self.assertEqual(result, (0xAE52D160, SYMBOLS + 4))
 
     def test_symbol_rebuild(self):
-        trace, table, count, entries, buckets = self.check('symbol_build', build)
+        trace, table, count, entries, buckets = self.check(build)
         self.assertEqual(trace, [('delete', TABLE), ('alloc', 65540, 1024),
                                  ('format', '0'), ('format', '0'), ('format', '1')])
         self.assertEqual((table, count), (SYMBOLS, 3))
@@ -197,7 +197,7 @@ class CompartmentGeometry(unittest.TestCase):
     def test_lookup_and_fallback(self):
         for case, value in [('chain', DATA + 48), ('fallback', DATA), ('immutable', 0), ('missing', 0)]:
             with self.subTest(case=case):
-                result, trace = self.check('symbol_lookup', lookup, case)
+                result, trace = self.check(lookup, case)
                 self.assertEqual(result, value)
                 names = [text for _, text in trace if text != '0']
                 self.assertEqual(len(names), {'chain': 1, 'fallback': 2}.get(case, 0))

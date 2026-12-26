@@ -162,7 +162,7 @@ class SceneStartup(unittest.TestCase):
                     trace(r, draw, 1)
                     expected = [(partition, sym["_14CSoldierObject.m_partition" + suffix])
                                 for suffix in ("Lower", "Upper", "Lipsynch")]
-                    expected.append((draw, storage(unit)))
+                    expected.append((draw, sym["eagl_draw_tex"]))
                     start, count, stride, offset = sym["g_lipSyncSoldier"], 32, 24, 0
                 else:
                     trace(r, "__7CBotMan", 1)
