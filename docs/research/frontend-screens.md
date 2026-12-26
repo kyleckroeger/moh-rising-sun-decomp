@@ -66,7 +66,7 @@ The complete generated string pools are placed at the original addresses:
 | `handler_object_lists` | `0x802b0908` | 24 |
 | `handler_special_features_events` | `0x802b35b4` | 32 |
 | `frontend_handlerCoopProfile` | `0x802b3af8` | 208 |
-| `handler_virtual_keyboard_events` | `0x802b44dc` | 104 |
+| `frontend_handlerVirtualKeyboard` | `0x802b44dc` | 104 |
 | `shell_control_masks` | `0x802ae3ec` | 88 |
 | `slider_initialize` | `0x802ad934` | 8 |
 
@@ -174,7 +174,7 @@ measurements.
 | `handler_object_lists` | 4 | 968 | 77.13% | 699 |
 | `handler_online_skin` | 1 | 140 | 32.14% | 128 |
 | `frontend_handlerCoopProfile` | 1 | 628 | 91.36% | 241 |
-| `handler_virtual_keyboard_events` | 1 | 588 | 86.77% | 200 |
+| `frontend_handlerVirtualKeyboard` | 1 | 588 | 86.77% | 200 |
 | `shell_control_masks` | 2 | 724 | 77.90% | 556 |
 | `shell_coop_join_records` | 2 | 340 | 57.08% | 299 |
 | `shell_coop_join_update` | 1 | 168 | 82.24% | 98 |

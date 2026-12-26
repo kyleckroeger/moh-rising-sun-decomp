@@ -408,7 +408,7 @@ class ScreenTests(unittest.TestCase):
 
     def test_keyboard(self):
         actions=[[('Text Entry Setup','A')],[('Clear String Field','A')],[('Clear Profile Name','A')],[('other','A')],[('Key Pressed','A'),('Key Pressed','BACKSPACE'),('Key Pressed','Z')]]
-        self.cases('handler_virtual_keyboard_events',itertools.product(actions,['','old','ab\0tail'],[0,1],[0,4,8]),keyboard)
+        self.cases('frontend_handlerVirtualKeyboard',itertools.product(actions,['','old','ab\0tail'],[0,1],[0,4,8]),keyboard)
 
     def test_briefing(self):
         self.cases('handler_briefing_events',itertools.product(['BriefingOverlay.fng','HistoryOverlay.fng','unknown'],[0,1],[0,1],[0,1],[0,1]),briefing)

@@ -77,7 +77,7 @@ class HandlerSounds(unittest.TestCase):
 
     def test_keyboard(self):
         self.dispatch(
-            "handler_keyboard_sound",
+            "frontend_handlerVirtualKeyboard",
             "HandleSoundEvent__22HandlerVirtualKeyboardUiP8FEObject",
             True,
         )
