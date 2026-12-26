@@ -37,10 +37,14 @@
     }
   ],
   "externals": {
-    "__builtin_delete": "0x801a8990"
+    "__builtin_delete": "0x801a8990",
+    "DWI_alloc": "0x801a8670",
+    "__builtin_new": "0x801a8910"
   },
   "discarded_functions": [
-    "__9FEMinNode"
+    "__9FEMinNode",
+    "__nw__9FEMinNodeUi",
+    "__nw__9FEMinNodeUiPCc"
   ],
   "undefined_in_discarded_code": []
 }

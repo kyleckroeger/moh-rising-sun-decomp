@@ -41,7 +41,7 @@ void CPlayerObjectives::UpdateUI(FEPackage *package) {
             color.a = 255;
         }
         sprintf(label, "Objective string %d", row);
-        FEStringObject *text = (FEStringObject *)package->FindObjectByName(label);
+        FEString *text = (FEString *)package->FindObjectByName(label);
         if (text) {
             text->text = objectives[i].prompt;
             text->flags |= 0x00400000;

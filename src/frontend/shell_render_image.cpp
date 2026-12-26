@@ -1,5 +1,7 @@
 // AI-assisted reconstruction from GR8E69. See docs/Frontend.md.
 #include "FengImage.h"
+#include "FEImage.h"
+#include "ShellManager.h"
 
 void ShellManager::RenderImage(FEImage *image) {
     CSprite *sprite = (CSprite *)image->resourceData;

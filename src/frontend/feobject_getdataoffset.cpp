@@ -7,7 +7,6 @@ class FEMultiPool {
     void Free(unsigned char *);
 };
 extern FEMultiPool ObjDataPool;
-inline void *operator new(unsigned int, void *p) { return p; }
 
 long FEObject::GetDataOffset(FEKeyTrack_Indices index) {
     switch (index) {
@@ -26,5 +25,5 @@ long FEObject::GetDataOffset(FEKeyTrack_Indices index) {
     return 0;
 }
 FEObject *FEObject::Clone(bool deep) {
-    return new (DWI_alloc("source/FEngine/FEObject.cpp:633", sizeof(FEObject), 256)) FEObject(*this, deep);
+    return new ("source/FEngine/FEObject.cpp:633") FEObject(*this, deep);
 }

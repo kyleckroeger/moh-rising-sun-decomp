@@ -3,7 +3,6 @@
 #include <string.h>
 
 typedef FEPoolNode<FEMessageResponse, 64> FEMessageResponsePoolNode;
-inline void *operator new[](unsigned int size, const char *label) { return DWI_alloc(label, size, 256); }
 
 FEResponse::~FEResponse() { ReleaseParam(); }
 FEResponse &FEResponse::operator=(FEResponse &other) {

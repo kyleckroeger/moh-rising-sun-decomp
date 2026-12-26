@@ -8,6 +8,6 @@ class HandlerMPGameOptions : public PackageHandler {
     static int mBalanceOnce;
     void SetOptionsProperties();
     int mapIndex; // +0x50
-    FEStringObject *killLimit; // +0x54
-    FEStringObject *timeLimit; // +0x58
+    FEString *killLimit; // +0x54
+    FEString *timeLimit; // +0x58
 };

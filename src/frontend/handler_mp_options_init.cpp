@@ -111,8 +111,8 @@ int HandlerMPGameOptions::Init(const char *) {
     SetScript(package, "AlwaysRunOffText", show.name);
     if (g_GameSettings.profile->friendlyFire) SetScript(package, ffOn.name, show.name);
     else SetScript(package, ffOff.name, show.name);
-    killLimit = (FEStringObject *)package->FindObjectByName(killText.name);
-    timeLimit = (FEStringObject *)package->FindObjectByName(timeText.name);
+    killLimit = (FEString *)package->FindObjectByName(killText.name);
+    timeLimit = (FEString *)package->FindObjectByName(timeText.name);
     do {
         if (!MPSetup()->timeLimit)
             MPSetup()->timeLimit = 15;

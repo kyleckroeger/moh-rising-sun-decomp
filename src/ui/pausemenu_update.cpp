@@ -60,7 +60,7 @@ void CPauseMenu::Draw() {
                 FEObject *text = screen->FindObjectByName("Press START Text");
                 FEObject *source = screen->FindObjectByName("Press START Text Minus Button Word");
                 if (text && source) {
-                    ((FEStringObject *)text)->text = (const short *)((FEStringObject *)source)->text.text;
+                    ((FEString *)text)->text = (const short *)((FEString *)source)->text.text;
                     text->flags |= 0x00400000;
                 }
             }

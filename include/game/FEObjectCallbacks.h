@@ -2,7 +2,7 @@
 #define GAME_FE_OBJECT_CALLBACKS_H
 // AI-assisted reconstruction from GR8E69. See docs/Frontend.md.
 #pragma interface
-#include "FEngLists.h"
+#include "FEPackage.h"
 
 inline PackageInitStateCB::~PackageInitStateCB() {}
 

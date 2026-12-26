@@ -1,5 +1,7 @@
 // AI-assisted reconstruction from GR8E69. See docs/Frontend.md.
 #include "FengImage.h"
+#include "FEImage.h"
+#include "FESimpleImage.h"
 
 void CFengInterface::GenerateXformMatrix(EAGL::Transform *transform, FEObjData *data, unsigned short parent) {
     transform->BuildScale(data->scale.x, data->scale.y, data->scale.z, 1.0f);

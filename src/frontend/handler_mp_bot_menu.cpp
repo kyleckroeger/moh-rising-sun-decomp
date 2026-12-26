@@ -342,7 +342,7 @@ void HandlerMPBots::SetOptionsProperties() {
                             int lang = GetCurrentLanguage();
                             FEWideString *text = shell.localizer->GetString(temp, lang);
                             sprintf(temp, "PlayerText%d", index);
-                            FEStringObject *object = (FEStringObject *)package->FindObjectByName(temp);
+                            FEString *object = (FEString *)package->FindObjectByName(temp);
                             char *name = text->Convert(temp);
                             object->text = name;
                             object->flags |= 0x400000;

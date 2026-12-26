@@ -2,8 +2,7 @@
 #ifndef GAME_FENG_STRINGS_H
 #define GAME_FENG_STRINGS_H
 
-extern "C" void *DWI_alloc(const char *, int, int);
-inline void *operator new[](unsigned int size, const char *label) { return DWI_alloc(label, size, 256); }
+#include "FEngStandard.h"
 
 unsigned long GetStringLength(const short *);
 template <class T> void CopyString(short *, const T *);

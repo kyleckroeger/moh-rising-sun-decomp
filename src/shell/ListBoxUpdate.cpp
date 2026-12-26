@@ -13,7 +13,7 @@ static inline void Shorten(char *out, const char *text, int length) {
     strcat(out, dots.name);
 }
 
-static inline void SetString(FEStringObject *object, const char *text) { object->text = text; }
+static inline void SetString(FEString *object, const char *text) { object->text = text; }
 
 void ListBox::Update() {
     char label[128];
@@ -54,7 +54,7 @@ void ListBox::Update() {
                         font->GetRenderedSize(buffer, width, height);
                     } while (width > available);
                 }
-                SetString((FEStringObject *)object, text);
+                SetString((FEString *)object, text);
                 object->flags |= 0x00400000;
             }
         }

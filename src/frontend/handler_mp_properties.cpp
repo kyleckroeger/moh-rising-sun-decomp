@@ -5,7 +5,7 @@
 
 #include "handlers/MPPropertyLabels.h"
 
-static inline void UpdateNumber(FEStringObject *field, const char *value) {
+static inline void UpdateNumber(FEString *field, const char *value) {
     field->text = value;
     field->flags |= 0x400000;
 }

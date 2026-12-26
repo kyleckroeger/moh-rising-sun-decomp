@@ -3,7 +3,6 @@
 #include "FEHash.h"
 #include <string.h>
 typedef FEPoolNode<FEScript, 32> FEScriptPoolNode;
-inline void *operator new[](unsigned int size, const char *label) { return DWI_alloc(label, size, 256); }
 
 void FEScript::Init() {
     name = 0;

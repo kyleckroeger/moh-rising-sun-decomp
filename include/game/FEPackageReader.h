@@ -3,7 +3,7 @@
 #ifndef GAME_FEPACKAGEREADER_H
 #define GAME_FEPACKAGEREADER_H
 
-#include "FEngLists.h"
+#include "FEPackage.h"
 
 class FEngine;
 

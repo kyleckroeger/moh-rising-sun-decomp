@@ -1,5 +1,7 @@
 // FEngine: rendering a package's objects.
 #include "FEngine.h"
+#include "FEGroup.h"
+#include "FEObject.h"
 #include "ShellManager.h"
 
 void FEngine::RenderGroup(FEGroup *group, FEMatrix4 &parent, FEMatrix4 &viewMatrix, unsigned short parentContext) {

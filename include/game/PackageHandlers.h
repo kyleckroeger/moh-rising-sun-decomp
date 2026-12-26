@@ -2,7 +2,10 @@
 #ifndef GAME_PACKAGE_HANDLERS_H
 #define GAME_PACKAGE_HANDLERS_H
 #pragma interface
-#include "FEngObjects.h"
+#include "ShellManager.h"
+#include "FEString.h"
+#include "FEScript.h"
+#include "PackageHandler.h"
 #include "FELocalizer.h"
 #include "CardScanTask.h"
 #include "VolumeKnobs.h"

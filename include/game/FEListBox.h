@@ -3,7 +3,7 @@
 #define GAME_FE_LIST_BOX_H
 #pragma interface
 #include "FEngStrings.h"
-#include "FEngObjects.h"
+#include "FEObject.h"
 
 struct FEPoint {
     float x, y;

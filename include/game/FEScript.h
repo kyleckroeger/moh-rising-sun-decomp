@@ -3,6 +3,8 @@
 #ifndef GAME_FE_SCRIPT_H
 #define GAME_FE_SCRIPT_H
 #pragma interface
+#include "FERefList.h"
+#include "FEObject.h"
 #include "FEObjectPool.h"
 #include "FEEvent.h"
 

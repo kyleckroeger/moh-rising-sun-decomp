@@ -128,7 +128,7 @@ void HandlerCustomController::UpdateOneButtonUI(FEPackage *screen, int index, sh
         if (button->type == 2) {
             FEWideString *label = g_Shell.localizer->GetString(name, 0);
             if (label) {
-                ((FEStringObject *)button)->text = label->text;
+                ((FEString *)button)->text = label->text;
                 button->flags |= 0x400000;
             }
         }

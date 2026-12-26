@@ -2,7 +2,6 @@
 #ifndef GAME_FENG_IMAGE_H
 #define GAME_FENG_IMAGE_H
 #include "FengInterface.h"
-#include "FEngElements.h"
 
 // The calls that zero coordinates clear CR1 in these units, as for
 // a variadic callee. The STLport includes already declare memset.

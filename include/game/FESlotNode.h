@@ -3,7 +3,6 @@
 // AI-assisted reconstruction from GR8E69. See docs/Frontend.md.
 #pragma interface
 #include "FEMinNode.h"
-extern "C" void *DWI_alloc(const char *, int, int);
 
 class FESlotNode : public FEMinNode {
   public:
@@ -13,7 +12,6 @@ class FESlotNode : public FEMinNode {
     unsigned char *blocks;    // +0x14
     FESlotNode(unsigned short size);
     virtual ~FESlotNode();
-    void *operator new(unsigned int size, const char *label) { return DWI_alloc(label, size, 256); }
     unsigned char *AllocBlock();
     void FreeBlock(unsigned char *);
     bool Contains(unsigned char *p) const { return p >= blocks && p < blocks + blockSize * 32; }

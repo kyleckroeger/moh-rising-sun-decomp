@@ -3,8 +3,7 @@
 #ifndef GAME_FE_SLOT_POOL_H
 #define GAME_FE_SLOT_POOL_H
 #pragma interface
-#include "FEngLists.h"
-extern "C" void *DWI_alloc(const char *, int, int);
+#include "FEList.h"
 extern "C" void *memset(void *, int, unsigned int);
 
 #include "FESlotNode.h"

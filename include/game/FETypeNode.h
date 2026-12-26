@@ -2,7 +2,7 @@
 #ifndef GAME_FE_TYPE_NODE_H
 #define GAME_FE_TYPE_NODE_H
 #pragma interface
-#include "FEngLists.h"
+#include "FEList.h"
 #include "FEngStrings.h"
 #include "FEFieldNode.h"
 class FETypeNode : public FENode {
@@ -10,7 +10,6 @@ class FETypeNode : public FENode {
     FEMinList fields;      // +0x14
     unsigned long type;    // +0x24
     FETypeNode() {}
-    void *operator new(unsigned int size, const char *label) { return DWI_alloc(label, size, 256); }
     void AddField(const char *, long);
     void UpdateOffsets();
     FEFieldNode *GetField(const char *);

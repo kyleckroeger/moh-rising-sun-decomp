@@ -4,7 +4,9 @@
 #pragma interface
 #include "profile.h"
 #include "FEngMath.h"
-#include "FEngObjects.h"
+#include "FEPackage.h"
+#include "FEngStrings.h"
+#include "ShellManager.h"
 #include "PauseMenu.h"
 #include <map>
 #include "Sprite.h"

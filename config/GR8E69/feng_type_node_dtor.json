@@ -40,12 +40,10 @@
     "_vt.9FEMinList": "0x802e1180",
     "Purge__9FEMinList": "0x802780a4",
     "_._6FENode": "0x8004969c",
-    "__6FENode": "0x8004966c",
-    "DWI_alloc": "0x801a8670"
+    "__6FENode": "0x8004966c"
   },
   "discarded_functions": [
-    "__10FETypeNode",
-    "__nw__10FETypeNodeUiPCc"
+    "__10FETypeNode"
   ],
   "undefined_in_discarded_code": [],
   "linkonce_destructor": true

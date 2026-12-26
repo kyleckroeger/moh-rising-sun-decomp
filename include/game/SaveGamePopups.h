@@ -2,7 +2,7 @@
 #ifndef GAME_SAVE_GAME_POPUPS_H
 #define GAME_SAVE_GAME_POPUPS_H
 #pragma interface
-#include "FEngElements.h"
+#include "FEString.h"
 #include "GameSettings.h"
 #include "PackageHandlers.h"
 #include "Shell.h"

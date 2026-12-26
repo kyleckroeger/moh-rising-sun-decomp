@@ -3,7 +3,7 @@
 #define GAME_FENGINE_H
 #include "FEMouse.h"
 #pragma interface
-#include "FEngLists.h"
+#include "FEPackage.h"
 #include "FEngMath.h"
 
 class FEGameInterface;

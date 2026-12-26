@@ -15,7 +15,7 @@ void PackageHandler::Set2ProfileNamesOnScreen() {
 }
 int PackageHandler::SetGroupString(FEGroup *group, const char *name, char *text) {
     int result;
-    FEStringObject *object = (FEStringObject *)group->FindChild(name);
+    FEString *object = (FEString *)group->FindChild(name);
     if (object) {
         object->text = text;
         object->flags |= 0x00400000;
@@ -24,17 +24,17 @@ int PackageHandler::SetGroupString(FEGroup *group, const char *name, char *text)
     return result;
 }
 int PackageHandler::SetGroupString(unsigned int groupHash, unsigned int hash, FEWideString *text) {
-    FEStringObject *object;
-    FEStringObject *group = (FEStringObject *)package->FindObjectByHash(groupHash);
-    if (!group || group->type != 5 || (object = (FEStringObject *)((FEGroup *)group)->FindChild(hash)) == 0 || object->type != 2) return -1;
+    FEString *object;
+    FEString *group = (FEString *)package->FindObjectByHash(groupHash);
+    if (!group || group->type != 5 || (object = (FEString *)((FEGroup *)group)->FindChild(hash)) == 0 || object->type != 2) return -1;
     object->text = text->text;
     object->flags |= 0x00400000;
     return 0;
 }
 int PackageHandler::SetGroupString(unsigned int groupHash, unsigned int hash, const char *text) {
-    FEStringObject *object;
-    FEStringObject *group = (FEStringObject *)package->FindObjectByHash(groupHash);
-    if (!group || group->type != 5 || (object = (FEStringObject *)((FEGroup *)group)->FindChild(hash)) == 0 || object->type != 2 || !text) return -1;
+    FEString *object;
+    FEString *group = (FEString *)package->FindObjectByHash(groupHash);
+    if (!group || group->type != 5 || (object = (FEString *)((FEGroup *)group)->FindChild(hash)) == 0 || object->type != 2 || !text) return -1;
     object->text = text;
     object->flags |= 0x00400000;
     return 0;

@@ -25,7 +25,7 @@ int ListBox::CountRows() {
                 if (!object) {
                     fieldWidths[i] = 0;
                 } else if (object->type == 2) {
-                    ((FEStringObject *)object)->text.Convert(text);
+                    ((FEString *)object)->text.Convert(text);
                     CFont *font = (CFont *)object->resourceData;
                     float width, height, marker;
                     font->GetRenderedSize(text, width, height);

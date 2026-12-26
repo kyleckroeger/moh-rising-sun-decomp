@@ -9,12 +9,12 @@ static inline FEWideString *Localize(ShellManager &shell, const char *name, unsi
     return shell.localizer->GetString(name, language);
 }
 static inline void SetText(FEPackage *package, const char *name, const char *text) {
-    FEStringObject *object = (FEStringObject *)package->FindObjectByName(name);
+    FEString *object = (FEString *)package->FindObjectByName(name);
     object->text = text;
     object->flags |= 0x400000;
 }
 static inline void SetText(FEPackage *package, const char *name, FEWideString *text) {
-    FEStringObject *object = (FEStringObject *)package->FindObjectByName(name);
+    FEString *object = (FEString *)package->FindObjectByName(name);
     object->text = text->text;
     object->flags |= 0x400000;
 }

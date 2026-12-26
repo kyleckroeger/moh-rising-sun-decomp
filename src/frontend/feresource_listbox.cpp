@@ -1,5 +1,6 @@
 // AI-assisted GR8E69 reconstruction; see docs/research/feng-packages.md.
 #include "FEListBox.h"
+#include "FEPackage.h"
 // Inferred inline helpers.
 static inline void SetResource(FECellResource &resource, long handle, long index, long data) {
     resource.handle = handle;

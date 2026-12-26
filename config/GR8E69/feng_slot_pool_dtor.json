@@ -40,12 +40,10 @@
     "_vt.9FEMinList": "0x802e1180",
     "Purge__9FEMinList": "0x802780a4",
     "_vt.9FEMinNode": "0x802e11c8",
-    "__builtin_delete": "0x801a8990",
-    "DWI_alloc": "0x801a8670"
+    "__builtin_delete": "0x801a8990"
   },
   "discarded_functions": [
-    "__10FESlotPoolUl",
-    "__nw__10FESlotPoolUiPCc"
+    "__10FESlotPoolUl"
   ],
   "undefined_in_discarded_code": [],
   "linkonce_destructor": true

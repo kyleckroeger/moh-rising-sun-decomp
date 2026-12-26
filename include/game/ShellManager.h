@@ -4,7 +4,7 @@
 #define GAME_SHELL_MANAGER_H
 #pragma interface
 #include "ConfigFile.h"
-#include "FEngLists.h"
+#include "FEPackage.h"
 #include "FEngine.h"
 #include "FEngRender.h"
 

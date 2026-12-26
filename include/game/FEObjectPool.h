@@ -3,8 +3,7 @@
 // method names are descriptive.
 #ifndef GAME_FE_OBJECT_POOL_H
 #define GAME_FE_OBJECT_POOL_H
-#include "FEngLists.h"
-extern "C" void *DWI_alloc(const char *, int, int);
+#include "FEList.h"
 
 template <class T, int N> class FEPoolNode : public FEMinNode {
   public:
@@ -14,7 +13,6 @@ template <class T, int N> class FEPoolNode : public FEMinNode {
     FEPoolNode() : used(0) {
         for (int i = 0; i < N; i++) freeList.AddTail(&objects[i]);
     }
-    void *operator new(unsigned int size, const char *label) { return DWI_alloc(label, size, 256); }
     virtual ~FEPoolNode();
     bool Contains(void *p) const { return p >= objects && p < objects + N; }
 };

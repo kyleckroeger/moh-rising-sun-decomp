@@ -6,7 +6,7 @@ extern "C" int strcasecmp(const char *, const char *);
 void DebugMsg(const char *, ...);
 
 void PackageHandler::SetObjectString(FEPackage *package, const char *name, const char *value) {
-    FEStringObject *object = (FEStringObject *)package->FindObjectByName(name);
+    FEString *object = (FEString *)package->FindObjectByName(name);
     if (!object) DebugMsg("Unmatched Feng object:%s", name);
     else {
         object->text = value;
@@ -15,7 +15,7 @@ void PackageHandler::SetObjectString(FEPackage *package, const char *name, const
 }
 
 void PackageHandler::SetObjectString(FEPackage *package, const char *name, FEWideString *value) {
-    FEStringObject *object = (FEStringObject *)package->FindObjectByName(name);
+    FEString *object = (FEString *)package->FindObjectByName(name);
     if (!object) DebugMsg("Unmatched Feng object:%s", name);
     else {
         object->text = value->text;
@@ -24,7 +24,7 @@ void PackageHandler::SetObjectString(FEPackage *package, const char *name, FEWid
 }
 
 void PackageHandler::SetObjectString(FEPackage *package, const char *name, const unsigned short *value) {
-    FEStringObject *object = (FEStringObject *)package->FindObjectByName(name);
+    FEString *object = (FEString *)package->FindObjectByName(name);
     if (!object) DebugMsg("Unmatched Feng object:%s", name);
     else {
         object->text = (const short *)value;
@@ -32,8 +32,8 @@ void PackageHandler::SetObjectString(FEPackage *package, const char *name, const
     }
 }
 
-void PackageHandler::EnableButton(FEObject *object) { ((FEStringObject *)object)->flags &= ~0x04000000; }
-void PackageHandler::DisableButton(FEObject *object) { ((FEStringObject *)object)->flags |= 0x04000000; }
+void PackageHandler::EnableButton(FEObject *object) { ((FEString *)object)->flags &= ~0x04000000; }
+void PackageHandler::DisableButton(FEObject *object) { ((FEString *)object)->flags |= 0x04000000; }
 void PackageHandler::EnableButton(FEPackage *package, const char *name) {
     FEObject *object = package->FindObjectByName(name);
     if (!object) DebugMsg("Unmatched Feng object:%s", name);

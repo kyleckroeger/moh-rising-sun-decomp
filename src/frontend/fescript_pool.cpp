@@ -5,7 +5,6 @@
 extern const long FETrackOffsets[11];
 const long FETrackOffsets[11] = {0, 4, 7, 10, 14, 17, 19, 21, 25, 29, 33};
 typedef FEPoolNode<FEScript, 32> FEScriptPoolNode;
-inline void *operator new[](unsigned int size, const char *label) { return DWI_alloc(label, size, 256); }
 
 void *FEScript::operator new(unsigned int) {
     FEMinList &pool = NodePool;

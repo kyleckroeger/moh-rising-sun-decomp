@@ -1,5 +1,6 @@
 // AI-assisted GR8E69 reconstruction; see docs/research/feng-packages.md.
 #include "FEngInterpolation.h"
+#include "FEPackage.h"
 void FEPackage::UpdateObjectTracks(FEObject *object, FEScript *script) {
     long time = script->time;
     unsigned long *values = (unsigned long *)object->data;

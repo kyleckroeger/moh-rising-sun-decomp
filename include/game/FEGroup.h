@@ -13,4 +13,9 @@ class FEGroup : public FEObject {
     virtual FEObject *Clone(bool);
     FEMinList childList; // +0x58
 };
+#ifdef GAME_WHOLE_FILE
+inline FEObject *FEGroup::Clone(bool deep) {
+    return new ("source/FEngine/FEGroup.h:31") FEGroup(*this, true, deep);
+}
+#endif
 #endif

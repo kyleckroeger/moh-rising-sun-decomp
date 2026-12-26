@@ -2,7 +2,6 @@
 #include "FEngLists.h"
 #include <string.h>
 extern "C" void *DWI_alloc(const char *, int, int);
-inline void *operator new[](unsigned int size, const char *label) { return DWI_alloc(label, size, 256); }
 
 void FEMsgTargetList::Allocate(unsigned long size) {
     if (size == 0) {
