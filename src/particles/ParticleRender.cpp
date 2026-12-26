@@ -128,13 +128,6 @@ static inline void RandomVector(CVector3 &out, const CVector3 &range) {
     out.z = range.z * RandomFraction();
 }
 
-static inline void SetBlack(CColor &c) {
-    c.r = 0;
-    c.g = 0;
-    c.b = 0;
-    c.a = 255;
-}
-
 void CParticleSystem::Render(CDrawContext &context) {
     CVector3 cameraRight, cameraUp, cameraForward;
     g_pStateObj = eagl_draw_tex.GetState();
@@ -213,10 +206,6 @@ void CParticleSystem::Render(CDrawContext &context) {
     CVector3 size0, size1, sizeDelta, pos0, pos1, posDelta, vel0, vel1, velDelta;
     CVector3 systemVelocity, systemAcceleration, particleAccel;
     CColor c0, c1, c2, c3;
-    SetBlack(c0);
-    SetBlack(c1);
-    SetBlack(c2);
-    SetBlack(c3);
     float growth, rot0, rot1, alpha0, alpha1, alpha2, fadeIn, fadeOut;
     GetParticleSize(size0, size1, growth);
     GetParticlePosition(pos0, pos1);
