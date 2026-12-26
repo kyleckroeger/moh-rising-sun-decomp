@@ -1,0 +1,548 @@
+{
+  "id": "Moh3",
+  "source": "src/game/Moh3.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80059380",
+      "size": 7208
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80299198",
+      "size": 600
+    },
+    {
+      "name": ".data",
+      "address": "0x802c1b00",
+      "size": 80
+    },
+    {
+      "name": ".bss",
+      "address": "0x802f4420",
+      "size": 26912,
+      "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.15OnePassScanTask",
+      "address": "0x802e14b0",
+      "size": 32,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q211CMemoryCard8ScanTask",
+      "address": "0x802e1550",
+      "size": 32,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.11MohLoaderGc",
+      "address": "0x802e14d0",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.9MohLoader",
+      "address": "0x802e1510",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t.Reset__15CShippingCheats",
+      "address": "0x80278dbc",
+      "size": 72,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._9MohLoader",
+      "address": "0x80278e38",
+      "size": 52,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._11MohLoaderGc",
+      "address": "0x80278e6c",
+      "size": 52,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._Q211CMemoryCard8ScanTask",
+      "address": "0x80278e04",
+      "size": 52,
+      "target_name": ".text"
+    },
+    {
+      "name": ".ctors",
+      "address": "0x802959b8",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__9MohLoaderb",
+      "address": "0x80059380",
+      "size": 148,
+      "binding": 1
+    },
+    {
+      "name": "Instance__9MohLoader",
+      "address": "0x80059414",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "GameData__9MohLoader",
+      "address": "0x80059434",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "SetReturningFlag__11MohLoaderGc",
+      "address": "0x80059454",
+      "size": 24,
+      "binding": 1
+    },
+    {
+      "name": "ClearReturningFlag__11MohLoaderGc",
+      "address": "0x8005946c",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "InstanceGc__11MohLoaderGc",
+      "address": "0x80059480",
+      "size": 148,
+      "binding": 1
+    },
+    {
+      "name": "__11MohLoaderGcb",
+      "address": "0x80059514",
+      "size": 68,
+      "binding": 1
+    },
+    {
+      "name": "Initialize__11MohLoaderGc",
+      "address": "0x80059558",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "InitVideo__11MohLoaderGc",
+      "address": "0x800595a0",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "GameDataGc__11MohLoaderGc",
+      "address": "0x800595a4",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "ValidateGameData__11MohLoaderGc",
+      "address": "0x800595b4",
+      "size": 24,
+      "binding": 1
+    },
+    {
+      "name": "InvalidateGameData__11MohLoaderGc",
+      "address": "0x800595cc",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "RequestReset__11MohLoaderGc",
+      "address": "0x800595e0",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "WasResetButtonPressed__11MohLoaderGc",
+      "address": "0x800595ec",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "ResetButtonPressed__11MohLoaderGcb",
+      "address": "0x800595fc",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "IsResetConsoleRequested__11MohLoaderGc",
+      "address": "0x8005960c",
+      "size": 184,
+      "binding": 1
+    },
+    {
+      "name": "ResetConsole__11MohLoaderGc",
+      "address": "0x800596c4",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "CheckForControllerReset__11MohLoaderGc",
+      "address": "0x80059700",
+      "size": 284,
+      "binding": 1
+    },
+    {
+      "name": "LoadModule__11MohLoaderGcPCc",
+      "address": "0x8005981c",
+      "size": 448,
+      "binding": 1
+    },
+    {
+      "name": "LoadModule__11MohLoaderGcPCvUl",
+      "address": "0x800599dc",
+      "size": 244,
+      "binding": 1
+    },
+    {
+      "name": "GcDisplayLoadingScreen__FPCc",
+      "address": "0x80059ad0",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "InitREAL__Fv",
+      "address": "0x80059b18",
+      "size": 136,
+      "binding": 1
+    },
+    {
+      "name": "ShutdownREAL__Fv",
+      "address": "0x80059ba0",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "InitCORE__Fv",
+      "address": "0x80059bd8",
+      "size": 744,
+      "binding": 0
+    },
+    {
+      "name": "ShutdownCORE__Fv",
+      "address": "0x80059ec0",
+      "size": 116,
+      "binding": 0
+    },
+    {
+      "name": "RestartGame__Fv",
+      "address": "0x80059f34",
+      "size": 372,
+      "binding": 0
+    },
+    {
+      "name": "TEMP_DisplayMessage__FPCcN30",
+      "address": "0x8005a0a8",
+      "size": 948,
+      "binding": 1
+    },
+    {
+      "name": "DiscErrorCleared__Fv",
+      "address": "0x8005a45c",
+      "size": 260,
+      "binding": 1
+    },
+    {
+      "name": "RestoreCheats__Fv",
+      "address": "0x8005a560",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "Execute__15OnePassScanTaskPCcUi",
+      "address": "0x8005a5ac",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "main",
+      "address": "0x8005a5b8",
+      "size": 2264,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x8005ae90",
+      "size": 184,
+      "binding": 0
+    },
+    {
+      "name": "_._15OnePassScanTask",
+      "address": "0x8005af48",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "_GLOBAL_.I.__9MohLoaderb",
+      "address": "0x8005af7c",
+      "size": 44,
+      "binding": 0
+    },
+    {
+      "name": "Reset__15CShippingCheats",
+      "address": "0x80278dbc",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "_._Q211CMemoryCard8ScanTask",
+      "address": "0x80278e04",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "_._9MohLoader",
+      "address": "0x80278e38",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "_._11MohLoaderGc",
+      "address": "0x80278e6c",
+      "size": 52,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__udivdi3": "0x8026c82c",
+    "memset": "0x80266778",
+    "__builtin_new": "0x801a8910",
+    "DVDSetAutoFatalMessaging": "0x8023c7d4",
+    "VIGetTvFormat": "0x80260c58",
+    "OSGetResetButtonState": "0x80258cfc",
+    "VIWaitForRetrace": "0x8025f7dc",
+    "VISetBlack": "0x802609fc",
+    "VIFlush": "0x80260860",
+    "OSResetSystem": "0x80258920",
+    "__divdi3": "0x8026bc6c",
+    "PAD_update": "0x80216f28",
+    "PAD_getdataptr": "0x80216e64",
+    "OSGetTime": "0x8025af7c",
+    "DVDConvertPathToEntrynum": "0x802395b8",
+    "DVDFastOpen": "0x802398ac",
+    "DVDSafeRead__FP11DVDFileInfoPvii": "0x80058a04",
+    "DCFlushRangeNoSync": "0x80254634",
+    "ICInvalidateRange": "0x8025468c",
+    "PPCSync": "0x80231650",
+    "DVDClose": "0x80239920",
+    "PAD_restore": "0x80216e44",
+    "MEM_restore": "0x8020d4d8",
+    "GXAbortFrame": "0x802449dc",
+    "memcpy": "0x802665e8",
+    "__7CSpritePCcQ27CSprite15ESpriteLoadType": "0x8005d140",
+    "DrawLoadingScreen__13CStaticScreenR7CSprite": "0x801a0714",
+    "_._7CSprite": "0x8005d1f4",
+    "CPU_detect": "0x80217794",
+    "TIMER_init": "0x8021781c",
+    "THREAD_init": "0x80217b1c",
+    "SYNCTASK_init": "0x80217fc4",
+    "CheckDiscDriveSyncTask__Fii": "0x80058794",
+    "SYNCTASK_add": "0x80217ff4",
+    "PAD_init": "0x80216e24",
+    "SYNCTASK_del": "0x802180b8",
+    "DWI_alloc": "0x801a8670",
+    "DWI_free": "0x801a8894",
+    "FILESYS_setmemcallbacks": "0x802087d4",
+    "FILESYS_init": "0x802070bc",
+    "ASYNCFILE_init": "0x802092a0",
+    "InitClass__12CMoviePlayer": "0x801a1fa4",
+    "ASYNCFILE_restore": "0x80209374",
+    "FILESYS_restore": "0x8020728c",
+    "THREAD_restore": "0x80217b44",
+    "TIMER_restore": "0x80217928",
+    "FONT_restore": "0x80206324",
+    "REAL_restore": "0x80217664",
+    "DWI_getallocid": "0x801a8664",
+    "DWI_setallocid": "0x801a8658",
+    "SoundDisable__Fb": "0x80156648",
+    "Init__7CScreen": "0x8005b968",
+    "SetCurrent__11CScreenEAGL": "0x8005c364",
+    "SetClearColor__7CScreenRC6CColor": "0x8005bb50",
+    "SetClear__11CScreenEAGLb": "0x8005bb1c",
+    "MathLLAngleInit__Fv": "0x8007cc48",
+    "OSGetTick": "0x8025af94",
+    "MathFunSRandom__FUi": "0x8013392c",
+    "GetSingleton__4Game": "0x801722c0",
+    "Init__13CGameSettings": "0x8016d3c8",
+    "g_inputMgr": "0x803077c4",
+    "g_scene": "0x803e6d90",
+    "Init__13CInputManager": "0x800d68f0",
+    "g_keymap": "0x802c2f2c",
+    "SetKeymap__13CInputManagerUcP6KEYMAP": "0x800d6ed0",
+    "Init__Q34EALA9Character9Animation": "0x8007fb80",
+    "Init__19GlobalColorModifierv": "0x8012d26c",
+    "InitClass__16CDrawContextEAGL": "0x8012f258",
+    "InitClass__7CCamera": "0x8012bc04",
+    "InitClass__12CCompartmentP7CScreen": "0x80070994",
+    "InitClass__11CStaticMeshP7CScreen": "0x8019ef90",
+    "InitClass__7CSpriteP7CScreen": "0x8005d268",
+    "InitClass__11CAnimObjectP7CScreen": "0x800a24d0",
+    "g_camera": "0x803e6f00",
+    "InitClass__13CPlayerObjectP7CScreenP7CCamera": "0x800aca3c",
+    "InitClass__7CSkyBox": "0x800c6c90",
+    "InitClass__17CProjectileBulletP7CScreen": "0x8014d4a0",
+    "Init__10CPSManagerP7CScreenP6CScene": "0x80066548",
+    "InitClass__6CLightP6CScene": "0x8012fe60",
+    "InitClass__5CFontP7CScreen": "0x80066ec8",
+    "InitClass__14CSoldierObject": "0x800bb260",
+    "Init__6CFader": "0x80068260",
+    "Init__16CDestructorQueue": "0x8014af04",
+    "NightRunnerInit__Fv": "0x801a7cb8",
+    "Init__13CStaticScreenP7CScreen": "0x8019fbb8",
+    "TLT_Async_StartSystem__Fv": "0x801a8f8c",
+    "SYNCTASK_run": "0x8021811c",
+    "THREAD_yieldticks": "0x80217d48",
+    "TLT_Async_LoadSystem__Fv": "0x801a8f90",
+    "GetSoundModeValue__13CGameSettingsi": "0x8016fb5c",
+    "SoundInit__F10ESoundMode": "0x801563f8",
+    "ShutdownClass__5CFont": "0x80067294",
+    "ShutdownClass__6CLight": "0x8012feac",
+    "ShutdownClass__17CProjectileBullet": "0x8014d5c0",
+    "ShutdownClass__7CSkyBox": "0x800c6ca0",
+    "ShutdownClass__7CSprite": "0x8005d370",
+    "ShutdownClass__7CCamera": "0x8012bc54",
+    "ShutdownClass__16CDrawContextEAGL": "0x8012f398",
+    "Shutdown__13CInputManager": "0x800d6ea4",
+    "SoundClose__Fv": "0x80156518",
+    "Shutdown__11CScreenEAGL": "0x8005c9b4",
+    "BuildLoadingScreenFileName__FPcibN22iii": "0x8005b5a4",
+    "strncpy": "0x80266dd4",
+    "VMQuit": "0x80260fd8",
+    "DWI_allocalign": "0x801a8744",
+    "_7CScreen.m_spScreen": "0x802c1b7c",
+    "_7CScreen.m_sWidth": "0x80452574",
+    "_7CScreen.m_sHeight": "0x80452578",
+    "Get__Q24EAGL6Device": "0x801db480",
+    "GetCurrentRenderContext__CQ24EAGL6Device": "0x801db43c",
+    "NewViewPort__Q24EAGL17RenderContextBase": "0x801dd494",
+    "EnableMotionBlur__Q24EAGL22RenderContextExtensionfb": "0x801dc370",
+    "_7CScreen.m_sVideoMode": "0x802c1b8c",
+    "BuildScale__Q24EAGL9Transformffff": "0x801e213c",
+    "SetViewMatrix__Q24EAGL8ViewPortRC7MATRIX4": "0x801e3c48",
+    "identitymatrix4": "0x802bf664",
+    "g_beginEndNestLevel": "0x802c1ba0",
+    "SetShape__Q24EAGL8ViewPortffffff": "0x801e28d4",
+    "SetOrthographicScreenSpace__Q24EAGL8ViewPortff": "0x801e3ce0",
+    "BeginView__Q24EAGL8ViewPort": "0x801e2de0",
+    "ClearViewPort__Q24EAGL8ViewPortQ24EAGL10ClearFlags": "0x801e33b0",
+    "__Q24EAGL12GeoPrimState": "0x801df114",
+    "Use__CQ24EAGL21GeoPrimStateExtension": "0x801dea70",
+    "C_MTXOrtho": "0x80252edc",
+    "GXSetProjection": "0x80248a00",
+    "GXSetCurrentMtx": "0x80248bd0",
+    "DrawMessage__FiiPCc": "0x80059068",
+    "ResetToDefault__Q24EAGL8TevStage": "0x801e11bc",
+    "_Q24EAGL21GeoPrimStateExtension.gVertexFormat": "0x802ce2dc",
+    "_Q24EAGL21GeoPrimStateExtension.gVertexDataType": "0x802ce2e0",
+    "_Q24EAGL21GeoPrimStateExtension.gStateInitialized": "0x802ce2c8",
+    "EndView__Q24EAGL8ViewPort": "0x801e3df8",
+    "WaitScreen__Fv": "0x8016c650",
+    "DeleteViewPort__Q24EAGL17RenderContextBasePQ24EAGL8ViewPort": "0x801dd4f4",
+    "SetFeedback__13CInputManagerUcUcUcff": "0x800d704c",
+    "Update__13CInputManagerf": "0x800d68fc",
+    "GetNumPorts__C14CDeviceManager": "0x800d66c0",
+    "SOUND_PauseAll__Fb": "0x80156660",
+    "_._Q24EAGL12GeoPrimState": "0x801df144",
+    "InitCheatsFromOptions__13CGameSettings": "0x8016f804",
+    "__main": "0x8026bbb4",
+    "InitRomFont__Fv": "0x80058b80",
+    "GetLoadImageFileName__FPciiii": "0x8005b328",
+    "Alloc__11CMemoryCard": "0x801a5894",
+    "MEM_totalunused": "0x8020ce94",
+    "MEM_largestunused": "0x8020ce3c",
+    "LUAInit__Fv": "0x801a7494",
+    "InitAILuaInterface__Fv": "0x800e2774",
+    "DisableBackground__14CSaveGamePopup": "0x801a2180",
+    "StartLoading__13CStaticScreenii10ELanguagesb": "0x8019fc10",
+    "DrawScreensFull__13CStaticScreen": "0x8019fed0",
+    "DrawScreens__13CStaticScreen": "0x801a0698",
+    "DrawLoadingProgress__13CStaticScreenfPc": "0x801a0904",
+    "InitClass__16CMemoryCardPopup": "0x801a3de8",
+    "OnStartup__11CMemoryCard": "0x801a323c",
+    "SetCurrentMissionAndLevel__13CGameSettingsUiUi": "0x8016d8f4",
+    "CurrentLevelIsShell__C13CGameSettings": "0x8016fcc0",
+    "PerformLevelReset__13CGameSettings": "0x8016d764",
+    "LevelExistsOnCurrentDisc__Fii": "0x80059130",
+    "SwapDiscs__F15GcSwapDiscsMode": "0x80059184",
+    "TLT_Init__Fii": "0x801a9320",
+    "Gameloop_LoadLevel__FP13CStaticScreen": "0x801699a0",
+    "StopLoading__13CStaticScreen": "0x801a12d0",
+    "CollisionTableEntry__F7EClsnIdT0": "0x8007a950",
+    "GetCurrentSavePointID__C13CGameSettings": "0x80171160",
+    "RestoreSerializedData__13CGameSettings": "0x801704c4",
+    "Init__7GBALinkv": "0x80056da4",
+    "EnableBackground__14CSaveGamePopup": "0x801a2170",
+    "_6CFader.BLACK": "0x802fb200",
+    "FadeIn__6CFaderG6CColorf": "0x80068714",
+    "RestoreLevelAudio__13CGameSettings": "0x801706c0",
+    "RestoreCoreLevelStats__13CGameSettings": "0x80170708",
+    "ResetDMStats__17SCoreGameSettings": "0x8016ce6c",
+    "MUSIC_Start__Fiii": "0x80158f10",
+    "GetStringCRC__FPCc": "0x801acb98",
+    "AmbientTrack_Select__Fi": "0x80156e80",
+    "StoreSaveData__13CGameSettingsb": "0x80170998",
+    "GetPlayer__C6CScenei": "0x8014ac08",
+    "Reset__15CHeadsUpDisplay": "0x80172db4",
+    "Reset__13CInputManager": "0x800d7090",
+    "SetBlockVibrations__13CInputManagerbUc": "0x800d7108",
+    "GetNumDevices__C14CDeviceManager": "0x800d66b8",
+    "PlayDemoMovie_Reset__Fv": "0x801688bc",
+    "ClearTimer__Fv": "0x8016c6e0",
+    "SoundSetVolumes__Fff": "0x801569ac",
+    "Gameloop_Update__FP13CStaticScreen": "0x8016c1e8",
+    "Update__7GBALinkv": "0x80056f54",
+    "NightRunnerLoop__Fv": "0x801a7cbc",
+    "CalculateLevelStats__13CGameSettings": "0x8016eaa4",
+    "SlowMOH_Stop__Fv": "0x80171e48",
+    "StopFrameBlur__10MotionBlurv": "0x8006b0c4",
+    "FadeOut__6CFaderG6CColorf": "0x80068848",
+    "DrawLoadingText__13CStaticScreen": "0x801a1330",
+    "Gameloop_Restart__Fv": "0x8016aed8",
+    "SetFinishedLevelData__13CPlayerObject": "0x800b67b8",
+    "Gameloop_Level_Epilogue__Fv": "0x8016a5d8",
+    "g_bMPEndLevel": "0x803e7570",
+    "SetPrevMissionAndLevel__13CGameSettingsUiUi": "0x8016d82c",
+    "SaveData__13CGameSettings": "0x8016f444",
+    "Gameloop_Shutdown__Fv": "0x8016a358",
+    "Shutdown__22CSaveGameKeyboardPopup": "0x801a472c",
+    "ShutdownClass__16CMemoryCardPopup": "0x801a3e2c",
+    "LUAShutdown__Fv": "0x801a7614",
+    "__pure_virtual": "0x8026c80c",
+    "__12ShellManager": "0x8017ef3c",
+    "__10CPauseMenu": "0x8017deb0",
+    "__13CGameSettings": "0x8016d204",
+    "__13CStaticScreen": "0x8019fb08",
+    "__11CScreenEAGL12EScreenWidth12EFrameFormat12EDepthFormat": "0x8005bdc4",
+    "__builtin_delete": "0x801a8990"
+  },
+  "discarded_functions": [
+    "__15OnePassScanTask"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "Moh3.cpp",
+  "original_file_index": 384
+}

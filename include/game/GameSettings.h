@@ -444,7 +444,8 @@ extern CGameSettings g_GameSettings;
 
 // Scoped view of the cheat state; only the replay-item unlock at +0x34 is named.
 // bool is a word on this target; HandlerBonusOptions shows these are bools.
-struct CheatsView {
+class CShippingCheats {
+  public:
     bool invincible; // Tested by CPlayerObject::IsInvincible; name inferred.
     bool infiniteAmmo; // +4; CWeapon::Update refills an empty reserve. Name from Frontline.
     bool unknown_8;
@@ -459,8 +460,25 @@ struct CheatsView {
     bool unknown_2c;
     bool hugeArms; // +0x30; set by ActivateCheatNamed_HugeArms.
     bool allReplayItems;
+    CShippingCheats() { Reset(); }
+    void Reset() {
+        invincible = false;
+        infiniteAmmo = false;
+        unknown_8 = false;
+        unknown_c = false;
+        unknown_10 = 0.0f;
+        unknown_14 = false;
+        unknown_18 = false;
+        keepGrenadeSpeed = false;
+        headShotsOnly = false;
+        oneHitKills = false;
+        oneShotKillsEnemies = false;
+        unknown_2c = false;
+        hugeArms = false;
+        allReplayItems = false;
+    }
 };
-extern CheatsView g_cheats;
+extern CShippingCheats g_cheats;
 
 // Inline in the original: replay item 0 is always included in the mask.
 inline bool CurrentRecordHasReplayItem(int item) {
@@ -469,6 +487,7 @@ inline bool CurrentRecordHasReplayItem(int item) {
 
 // Observed field of the 0x14-byte game-flow global.
 struct GameFlowView {
+    GameFlowView() : unknown_0(0), levelIsShell(false), levelEnding(0), startingMP(false), unknown_10(0) {}
     int unknown_0;
     bool levelIsShell; // +0x4; Init stores CurrentLevelIsShell.
     int levelEnding; // +0x8; set by BIFunc_EndLevel and CPauseMenu::RestartLevel.

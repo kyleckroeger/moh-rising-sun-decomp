@@ -415,7 +415,7 @@ clears the game settings unless the game data magic is valid.
 zeroes each section first, flushes instruction and data caches, and jumps to the entry point at
 `+0x18`.
 
-[`CheckForControllerReset`](../src/game/moh_pad.cpp) and the [path `LoadModule`](../src/game/moh_load_module.cpp)
+[`CheckForControllerReset`](../src/game/Moh3.cpp) and the [path `LoadModule`](../src/game/Moh3.cpp)
 now match as well.
 
 `LevelExistsOnCurrentDisc` (`drivecheck.cpp`) asks DVD for `data/%d/%d_%d/comp.viv`, and

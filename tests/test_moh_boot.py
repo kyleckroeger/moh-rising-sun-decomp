@@ -61,7 +61,7 @@ class BootRecovery(unittest.TestCase):
                  (1, 1, 5, 4), (1, 0, 5, 16), (2, 0, 2, 1)]
         for valid, resume, mission, level in cases:
             with self.subTest(valid=valid, resume=resume, mission=mission, level=level):
-                events, intro = self.pair("moh_main", run)
+                events, intro = self.pair("Moh3", run)
                 cold = valid != 1 and not resume
                 self.assertEqual(intro, int(cold))
                 missions = [e[2:] for e in events if e[0].startswith("SetCurrentMission")]
@@ -91,7 +91,7 @@ class BootRecovery(unittest.TestCase):
 
         for player in range(4):
             with self.subTest(player=player):
-                self.assertEqual(self.pair("moh_main", run), (player + 0.25, player + 0.75))
+                self.assertEqual(self.pair("Moh3", run), (player + 0.25, player + 0.75))
 
     def test_module(self):
         def run(r):
@@ -133,7 +133,7 @@ class BootRecovery(unittest.TestCase):
             r.call("LoadModule__11MohLoaderGcPCc", LOADER, BUFFER)
             return r.trace
 
-        self.assertEqual(self.pair("moh_load_module", run), [
+        self.assertEqual(self.pair("Moh3", run), [
             ("close", 0), ("close", 0), ("read", 4096, 0), ("memset", BUFFER, 0, 72),
             ("read", 64, 4096), ("read", 64, 4096), ("DCFlushRangeNoSync", BUFFER, 96),
             ("ICInvalidateRange", BUFFER, 96), ("PPCSync",), ("close", 1), ("VISetBlack",),
@@ -161,7 +161,7 @@ class BootRecovery(unittest.TestCase):
             r.call("CheckForControllerReset__11MohLoaderGc", LOADER)
             return r.trace, r.rd(addr("got_reset.9270") + 4)
 
-        self.assertEqual(self.pair("moh_pad", run),
+        self.assertEqual(self.pair("Moh3", run),
                          ([("invalidate", LOADER), ("RequestReset__11MohLoaderGc", LOADER)], 0))
 
     def test_resume_frame(self):
@@ -186,7 +186,7 @@ class BootRecovery(unittest.TestCase):
             middle = [("wait", initial or 1)] * 2
             if not initial:
                 middle = [("begin",)] + middle + [("end",)]
-            self.assertEqual(self.pair("moh_disc_resume", run),
+            self.assertEqual(self.pair("Moh3", run),
                              ([("clear", 1)] + middle + [("clear", 0), ("SOUND_PauseAll__Fb", 0)], initial))
 
     def test_game_modes(self):
@@ -240,7 +240,7 @@ class BootRecovery(unittest.TestCase):
             (2, 1, 0x08000000, [1, 0, 0, 0, 0, 9], 1),
             (4, 1, 0x48000000, [3, 1, 0, 0, 1, 9], 0),
         ):
-            self.assertEqual(self.pair("moh_init_core", run), (expected, single, [
+            self.assertEqual(self.pair("Moh3", run), (expected, single, [
                 ("loader",), ("color", 255), ("game",), ("SYNCTASK_run", 0), ("THREAD_yieldticks", 0),
             ]))
 
@@ -283,7 +283,7 @@ class BootRecovery(unittest.TestCase):
                 expected.append(("release", 3))
             expected.extend([("DVDConvertPathToEntrynum",), ("DVDClose",), ("ShutdownCORE__Fv",),
                              ("LoadModule__11MohLoaderGcPCvUl", LOADER, BUFFER + 1024, 64)])
-            self.assertEqual(self.pair("moh_restart", run), ("loading", 0, refs - 1, expected))
+            self.assertEqual(self.pair("Moh3", run), ("loading", 0, refs - 1, expected))
 
     def test_error_message(self):
         def run(r):
@@ -324,4 +324,4 @@ class BootRecovery(unittest.TestCase):
             expected.extend(("DrawMessage__FiiPCc", 704, 196 + i * 36, 10 + i) for i in range(4))
             expected.extend([("delete", BUFFER + 1024), ("stop", 0), ("stop", 1),
                              ("SOUND_PauseAll__Fb", 1), ("clear", 1)])
-            self.assertEqual(self.pair("moh_message", run), expected)
+            self.assertEqual(self.pair("Moh3", run), expected)

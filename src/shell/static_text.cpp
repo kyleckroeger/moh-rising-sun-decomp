@@ -5,15 +5,10 @@
 #include "Font.h"
 #include "Objectives.h"
 #include "Toilet.h"
+#include "StaticScreen.h"
 extern "C" void *DWI_alloc(const char *, int, int);
 inline void *operator new(unsigned int size, const char *label) { return DWI_alloc(label, size, 1024); }
 void WaitScreen();
-class CStaticScreen {
-  public:
-    virtual ~CStaticScreen();
-    void DrawLoadingText();
-    CScreen *screen; // +0x00
-};
 void CStaticScreen::DrawLoadingText() {
     char *data = (char *)TLT_LoadFileFromLevelBigFile("objFont.gfn", 0);
     CFont *font = new ("source/shell/StaticScreen.cpp:587") CFont(data);

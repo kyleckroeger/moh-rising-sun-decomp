@@ -58,15 +58,15 @@ class BaseDestructors(unittest.TestCase):
     def test_table_before_conditional_delete(self):
         # Derived stream and loader destructors install the base table too.
         cases = [
-            ("CardScanTaskDtor", "Q211CMemoryCard8ScanTask", 0, None),
+            ("Moh3", "Q211CMemoryCard8ScanTask", 0, None),
             ("FEObjectCallbackDtor", "16FEObjectCallback", 0, None),
             ("SerializeAnyDtor", "Q29Serialize3Any", 0, None),
             ("SerializeInputDtor", "Q29Serialize2In", 0, "Q29Serialize3Any"),
             ("IGameObjectDtor", "11IGameObject", 4, None),
             ("CUIObjectDtor", "9CUIObject", 0, None),
             ("CameraShakeDtor", "Q213CPlayerObject12CCameraShake", 32, None),
-            ("MohLoaderDtor", "9MohLoader", 96, None),
-            ("MohLoaderGcDtor", "11MohLoaderGc", 96, "9MohLoader"),
+            ("Moh3", "9MohLoader", 96, None),
+            ("Moh3", "11MohLoaderGc", 96, "9MohLoader"),
         ]
         for unit, key, offset, base in cases:
             with self.subTest(unit=unit):

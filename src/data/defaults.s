@@ -31,14 +31,6 @@ storage g_curShot
 storage g_curSamplesPerPixel
 storage g_poissonDiscSamples
 storage g_poissonNumSamples
-storage _11MohLoaderGc.m_pLoaderGc
-storage got_reset.9270, 16
-storage reset_time.9271, 16
-storage g_bCoopMultiplayer
-storage g_bInMultiplayerMode
-storage g_bBotsActive
-storage g_mpTimeLimit
-storage g_iMsgVerbosityLevel
 storage g_prevScreen
 storage g_WaitFrameNum
 storage g_bSwap

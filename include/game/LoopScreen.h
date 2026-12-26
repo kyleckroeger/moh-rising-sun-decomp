@@ -24,7 +24,7 @@ class CScreenEAGL : public CScreen {
     EAGL::RenderContext *context;   // +0x74
     EAGL::DynamicLoader *loader;    // +0x78
     unsigned char unknown7c[4];
-    unsigned char cameraStorage[0x2c0]; // +0x80, bounded by the following viewport
+    unsigned char cameraStorage[0x2c0] __attribute__((aligned(16))); // +0x80, a CCamera, bounded by the following viewport
     unsigned char viewportStorage[0x70]; // +0x340
     CDrawContext *orthographic;     // +0x3b0
     int field3b4, field3b8;

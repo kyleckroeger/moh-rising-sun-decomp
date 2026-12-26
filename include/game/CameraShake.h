@@ -38,6 +38,7 @@ class CHeadsUpDisplay {
   public:
     unsigned char unknown_0[0x7cc];
     float field_7cc; // Reset from 0 to 1 by BIFunc_DetachPlayerFromProp.
+    void Reset();
     void AddHitDirection(unsigned int);
     void SetTarget(const char *);
     void LetterboxTransition(float, _LetterboxTransitionStyle);

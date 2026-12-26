@@ -284,14 +284,14 @@ with stubbed allocations, engine constructors and registration services.
 
 ## Shipping cheat reset
 
-The [main initializer](../src/startup/startup_Moh3.cpp) calls
-[`CShippingCheats::Reset`](../src/game/shipping_cheats_reset.cpp) on
+The [main initializer](../src/game/Moh3.cpp) calls
+[`CShippingCheats::Reset`](../src/game/Moh3.cpp) on
 `g_cheats` after constructing the static screen. The standalone body at
 `0x80278dbc` clears thirteen words and a float at +0x10 using the existing
 [`CheatsView`](../include/game/GameSettings.h). That accounts for all 56
 bytes of the named storage. Flag purposes remain inferred. The 72-byte
 function and its four-byte floating zero at `0x802993ec` verify separately.
-The [entry point](../config/GR8E69/moh_main.json) places its multiplayer
+The [entry point](../config/GR8E69/Moh3.json) places its multiplayer
 time scale at `0x802993e8` in a separate four-byte section. The aligned
 constant pool ends before the scale, avoiding overlap with the reset's
 floating zero.

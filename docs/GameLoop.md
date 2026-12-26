@@ -176,7 +176,7 @@ branch effects without a real drive, reset, controller or display.
 
 ## Entry point and restart paths
 
-The [entry point](../src/game/moh_main.cpp) matches all 2,264 code bytes
+The [entry point](../src/game/Moh3.cpp) matches all 2,264 code bytes
 at `0x8005a5b8`. It handles startup, checkpoints, level restarts, disc
 switching and the final handoff. The loader validity check
 compares the stored word to one. The byte at profile +0x32020 supplies the

@@ -2,17 +2,8 @@
 // language where it applies, and loads the progress bar and medal sprites. Part of the original StaticScreen.cpp.
 #include "CameraShake.h"
 #include "GameSettings.h"
+#include "StaticScreen.h"
 extern "C" int sprintf(char *, const char *, ...);
-class CStaticScreen {
-  public:
-    virtual ~CStaticScreen();
-    void StartLoading(int, int, ELanguages, bool);
-    int unknown00;
-    CSprite *sprite04; // +0x04
-    CSprite *sprite08; // +0x08
-    int unknown0c;
-    char name[64];     // +0x10
-};
 
 void CStaticScreen::StartLoading(int level, int mission, ELanguages language, bool flag) {
     if (g_GameSettings.skuType == 1) {
@@ -60,7 +51,7 @@ void CStaticScreen::StartLoading(int level, int mission, ELanguages language, bo
         else
             sprintf(name, "data\\loading\\%d\\load%d_%d.gsh", level, level, mission);
     }
-    sprite04 = new ("source/shell/StaticScreen.cpp:213") CSprite("data\\loading\\loadbar.gsh", (CSprite::ESpriteLoadType)2);
-    sprite08 = new ("source/shell/StaticScreen.cpp:214") CSprite("data\\loading\\medal.gsh", (CSprite::ESpriteLoadType)2);
-    unknown0c = 0;
+    progressBar = new ("source/shell/StaticScreen.cpp:213") CSprite("data\\loading\\loadbar.gsh", (CSprite::ESpriteLoadType)2);
+    icon = new ("source/shell/StaticScreen.cpp:214") CSprite("data\\loading\\medal.gsh", (CSprite::ESpriteLoadType)2);
+    frame = 0;
 }

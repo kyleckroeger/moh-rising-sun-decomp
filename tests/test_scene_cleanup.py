@@ -54,7 +54,7 @@ class SceneCleanup(unittest.TestCase):
             self.assertEqual(data, b'\xa5' * 4 + bytes(56) + b'\xa5' * 4)
             return data
 
-        self.check('shipping_cheats_reset', run)
+        self.check('Moh3', run)
 
     def test_load_property_and_pbsp(self):
         def run(r):

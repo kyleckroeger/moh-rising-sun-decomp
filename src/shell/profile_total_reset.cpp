@@ -3,7 +3,7 @@
 #include "DefaultProfileName.h"
 
 // Inferred inline helper.
-static inline void ResetCheats(CheatsView &cheats) {
+static inline void ResetCheats(CShippingCheats &cheats) {
     cheats.invincible = false;
     cheats.unknown_10 = 0.0f;
     cheats.infiniteAmmo = false;

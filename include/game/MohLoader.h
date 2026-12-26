@@ -2,8 +2,8 @@
 #define GAME_MOHLOADER_H
 // The loader classes. Class, method and global names come from the symbol table. Members and the
 // persistent block's layout are inferred from use. The pure virtual slots' names come from
-// MohLoaderGc's overrides in the table. MohLoaderGc's destructor is compiler-emitted far from the
-// file's other functions, so it is declared rather than defined inline.
+// MohLoaderGc's overrides in the table. MohLoaderGc declares no destructor: the original's lies with
+// the functions that the compiler itself emits.
 struct LoaderPersistent {
     unsigned int gameDataMagic; // +0x00
     unsigned int returningMagic; // +0x04
@@ -26,7 +26,6 @@ public:
     virtual void LoadModule(const char *name);
     void LoadModule(const void *image, unsigned long size);
     virtual void ValidateGameData();
-    virtual ~MohLoaderGc();
     virtual void InvalidateGameData();
     void RequestReset();
     int WasResetButtonPressed();

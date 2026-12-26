@@ -1,7 +1,9 @@
 // AI-assisted GR8E69 interface. See docs/research/base-destructors.md.
 #ifndef GAME_MOHLOADERBASE_H
 #define GAME_MOHLOADERBASE_H
+#ifndef GAME_WHOLE_FILE
 #pragma interface
+#endif
 class MohLoader {
 public:
     MohLoader(bool valid);

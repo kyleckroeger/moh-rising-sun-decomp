@@ -468,11 +468,6 @@ begin_table _vt.11FEFieldNode
     method _._11FEFieldNode
 end_table _vt.11FEFieldNode
 
-begin_table _vt.15OnePassScanTask
-    method _._15OnePassScanTask
-    method Execute__15OnePassScanTaskPCcUi
-end_table _vt.15OnePassScanTask
-
 begin_table _vt.11CScreenEAGL
     method _._11CScreenEAGL
     method SetCurrent__11CScreenEAGL

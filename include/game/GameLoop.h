@@ -2,26 +2,7 @@
 #ifndef GAME_GAME_LOOP_H
 #define GAME_GAME_LOOP_H
 #include "GameSettings.h"
-#include "GameSettings.h"
-
-// Enum tag from the symbol. Values follow the config keys read by GetIntroMovieInfo.
-enum EPlayIntroMovie {
-    LevelIntro = 0,
-    LegalMovie = 1,
-    LegalIntro = 2
-};
-
-class CStaticScreen {
-  public:
-    void StartLoading(int, int, ELanguages, bool);
-    void StopLoading();
-    void DrawLoadingText();
-    void DrawScreensFull();
-    void DrawScreens();
-    void DrawLoadingProgress(float, char *);
-    unsigned char unknown00[0x54];
-    EPlayIntroMovie intro;
-};
+#include "StaticScreen.h"
 
 class ThreadJob;
 class CMoviePlayer;
