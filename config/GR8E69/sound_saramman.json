@@ -20,7 +20,13 @@
     {
       "name": ".text",
       "address": "0x802228bc",
-      "size": 244
+      "size": 932
+    },
+    {
+      "name": ".bss",
+      "address": "0x8041d108",
+      "size": 16,
+      "type": 8
     }
   ],
   "functions": [
@@ -41,18 +47,35 @@
       "address": "0x80222960",
       "size": 80,
       "binding": 1
+    },
+    {
+      "name": "SNDARAM_constrain__FPUiPi",
+      "address": "0x802229b0",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "SNDARAM_alloc__Fi",
+      "address": "0x80222a00",
+      "size": 452,
+      "binding": 1
+    },
+    {
+      "name": "SNDARAM_free__FUi",
+      "address": "0x80222bc4",
+      "size": 156,
+      "binding": 1
     }
   ],
   "externals": {
-    "SNDMEMI_allocz__Fi": "0x8021ae30",
-    "SNDMEMI_free__FPv": "0x8021b034",
     "SNDSYS_entercritical": "0x8021f948",
+    "SNDMEMI_allocz__Fi": "0x8021ae30",
     "SNDSYS_leavecritical": "0x8021f988",
-    "sndaram": "0x8041d108"
+    "SNDMEMI_free__FPv": "0x8021b034"
   },
-  "sda_externals": [],
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "saramman.c",
-  "original_file_index": 3143
+  "original_file_index": 3143,
+  "sda_externals": []
 }
