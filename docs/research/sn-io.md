@@ -8,11 +8,11 @@ stand for the observed parts of the transfer protocol.
 
 | Unit | Address | Functions | Code bytes |
 | --- | --- | ---: | ---: |
-| FSasync | `0x801affb4` | 12 | 2,096 |
-| sndvd_io | `0x801b0828` | 4 | 364 |
-| sndvd_control | `0x801b0cbc` | 3 | 344 |
+| [FSasync](../../src/sn/FSasync.c) | `0x801affac` | 13 | 2,104 |
+| [sndvd](../../src/sn/sndvd.c) | `0x801b07e4` | 11 | 1,584 |
 
-The 2,804 executable bytes count as restored library code. `FSasync`
+The 3,688 executable bytes count as restored library code. Each unit is the
+whole original file and owns its data. `FSasync`
 rejects unaligned buffers and lengths, groups reads in batches of at most
 127 blocks of 1,024 bytes, and handles the remainder separately. Its
 shared counters are reloaded across interrupt and polling paths. The
@@ -28,8 +28,7 @@ The local `DoFSReadHeader` zeroes a 24-byte request, selects operation 9
 or 11 from the ACK flag and sends the handle, offset and length. The
 [byte-level tests](../../tests/test_runtime_completion.py) check both
 requests including reserved bytes with the DVD writes stubbed.
-The remaining low-level transfer functions and aligned DVD buffer stay in
-original context. The scoped externals in each manifest identify the dependencies.
+The externals in each manifest identify the remaining dependencies.
 
 [Isolated PowerPC tests](../../tests/test_sn_io.py) cover valid and
 misaligned reads, transfer count boundaries, callback outcomes and

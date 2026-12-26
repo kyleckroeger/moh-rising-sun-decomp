@@ -64,8 +64,7 @@ extensions; follow [Progress.md](Progress.md) before updating coverage.
 with Codex assistance: the constructor at `0x801acbe8` (**80 bytes**) and destructor
 at `0x801acc38` (**76 bytes**). The complete 36-byte diagnostic pool at `0x802b83c0`
 contains `source/system/sys_memstack.cpp:7`, its terminator and alignment. All
-156 code bytes and 36 data bytes match under ProDG 3.8.1 with
-`-O2 -G0 -fno-exceptions -fno-implicit-templates`; only code earns progress credit.
+156 code bytes and 36 data bytes match; only code earns progress credit.
 No code from another game is imported.
 
 `MemStack.h` gives the target object three words: a buffer pointer at zero,
