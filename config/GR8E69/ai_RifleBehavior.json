@@ -2,17 +2,24 @@
   "id": "ai_RifleBehavior",
   "source": "src/ai/RifleBehavior.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
@@ -23,8 +30,8 @@
     },
     {
       "name": ".rodata",
-      "address": "0x802a3b18",
-      "size": 20
+      "address": "0x802a39f4",
+      "size": 312
     },
     {
       "name": ".gnu.linkonce.d._vt.14CRifleBehavior",
@@ -108,14 +115,14 @@
     }
   ],
   "externals": {
-    "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90",
-    "Disable__9CBehavior": "0x800e2900",
-    "Enable__9CBehavior": "0x800e28f4",
+    "__9CBehavior": "0x800e27fc",
+    "_._9CBehavior": "0x800e2824",
     "GetScriptObject__C15CAIFilterObject": "0x800d980c",
+    "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90",
     "GetStringCRC__FPCc": "0x801acb98",
     "ReleaseResources__9CBehavior": "0x800e28e0",
-    "_._9CBehavior": "0x800e2824",
-    "__9CBehavior": "0x800e27fc"
+    "Enable__9CBehavior": "0x800e28f4",
+    "Disable__9CBehavior": "0x800e2900"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
