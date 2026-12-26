@@ -359,15 +359,27 @@ class SourceVerification(unittest.TestCase):
                         verify_unit(self.original, Elf32(damaged), unit)
 
     def test_duplicate_pool_requires_explicit_sharing(self):
-        # Files keep absorbing the fragments that share a pool, so none is named here.
-        unit, pool = next((u, s) for u in map(copy.deepcopy, self.units) for s in u['sections']
-                          if s['name'] == '.rodata' and 'shared_from' in s)
-        owner = self.by_name[pool['shared_from']]
-        unit['sections'].append(pool)
+        # Every file is whole now, so split one here: two units with its code between them and one pool.
+        whole = next(u for u in self.units if u.get('original_file') and len(u['functions']) > 1
+                     and [s['name'] for s in u['sections']] == ['.text', '.rodata']
+                     and u.get('compiler_family', 'ProDG') == 'ProDG' and not u.get('local_externals'))
+        text, pool = whole['sections']
+        functions = sorted(whole['functions'], key=lambda f: int(f['address'], 16))
+        last = functions[-1]
+        owner, unit = copy.deepcopy(whole), copy.deepcopy(whole)
+        owner['functions'], unit['functions'] = functions[:-1], [last]
+        start = int(text['address'], 16)
+        owner['sections'][0]['size'] = int(last['address'], 16) - start
+        unit['sections'][0].update(address=last['address'], size=start + text['size'] - int(last['address'], 16))
+        unit['id'] = 'fragment'
+        unit['externals'], owner['externals'] = {}, {}
+        unit['sections'][1]['shared_from'] = owner['id']
+        validate_units(self.original, [owner, unit])
+        unit['sections'].append(unit['sections'][1])
         with self.assertRaisesRegex(ValueError, 'Duplicate source section'):
             validate_units(self.original, [owner, unit])
         unit['sections'].pop()
-        del pool['shared_from']
+        del unit['sections'][1]['shared_from']
         with self.assertRaisesRegex(ValueError, 'Source ranges overlap'):
             validate_units(self.original, [owner, unit])
 
