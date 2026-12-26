@@ -270,7 +270,7 @@ class RuntimeComparisons(unittest.TestCase):
 
     def test_restart(self):
         self.cases(
-            "ea_stream_restart",
+            "ea_stream",
             restart,
             [
                 (0, 0, 0, 64, 0, 7),

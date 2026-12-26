@@ -1,22 +1,10 @@
-// REAL mutexes on OS mutexes; destroying one poisons its first word. The
-// record's layout is inferred from offsets.
-struct OSMutex {
-    int data[6];
-};
-
-struct MUTEX {
-    int field0;
-    OSMutex mutex;
-};
+// EA's mutexes on OS mutexes. Destroying one poisons its first word.
+#include "EACore.h"
+#include <dolphin/os/OSMutex.h>
 
 extern "C" {
-void OSInitMutex(OSMutex*);
-void OSLockMutex(OSMutex*);
-void OSUnlockMutex(OSMutex*);
-void MEM_fill(void*, int, int);
-
 int MUTEX_create(MUTEX* mutex) {
-    OSInitMutex(&mutex->mutex);
+    OSInitMutex((OSMutex*)mutex->mutex);
     return 1;
 }
 
@@ -25,10 +13,10 @@ void MUTEX_destroy(MUTEX* mutex) {
 }
 
 void MUTEX_lock(MUTEX* mutex) {
-    OSLockMutex(&mutex->mutex);
+    OSLockMutex((OSMutex*)mutex->mutex);
 }
 
 void MUTEX_unlock(MUTEX* mutex) {
-    OSUnlockMutex(&mutex->mutex);
+    OSUnlockMutex((OSMutex*)mutex->mutex);
 }
 }

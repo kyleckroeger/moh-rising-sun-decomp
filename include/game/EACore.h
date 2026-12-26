@@ -17,7 +17,13 @@ struct FILESYSOPTS {
     int threadStackSize;
 };
 
-struct MUTEX;
+/* inferred layout */
+struct MUTEX {
+    int unknown00;
+    int mutex[6];                    /* an OSMutex */
+};
+
+struct OSThread;
 
 typedef void (*FILEOPCALLBACK)(int op, int status, void* data);
 typedef int (*SyncTaskFunc)(int, int);
@@ -45,6 +51,9 @@ int MUTEX_create(struct MUTEX* mutex);
 void MUTEX_destroy(struct MUTEX* mutex);
 void MUTEX_lock(struct MUTEX* mutex);
 void MUTEX_unlock(struct MUTEX* mutex);
+
+int THREAD_iscurrent(struct OSThread* thread);
+void THREAD_yield(int ms);
 
 void SYNCTASK_init(void);
 void SYNCTASK_add(SyncTaskFunc func, int interval, int delay);

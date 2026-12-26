@@ -1,0 +1,252 @@
+{
+  "id": "ea_stream",
+  "source": "src/ea/stream.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G8",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8020976c",
+      "size": 7492
+    }
+  ],
+  "functions": [
+    {
+      "name": "validatehandle__FiPP15STREAMHEADERtagPP12TAPSTRUCTtag",
+      "address": "0x8020976c",
+      "size": 64,
+      "binding": 0
+    },
+    {
+      "name": "inbetween__FPcN20",
+      "address": "0x802097ac",
+      "size": 64,
+      "binding": 0
+    },
+    {
+      "name": "decbufferusage__FP15STREAMHEADERtagi",
+      "address": "0x802097ec",
+      "size": 128,
+      "binding": 0
+    },
+    {
+      "name": "getfreerequest__FP15STREAMHEADERtag",
+      "address": "0x8020986c",
+      "size": 132,
+      "binding": 0
+    },
+    {
+      "name": "queuerequest__FP15STREAMHEADERtagP16REQUESTSTRUCTtag",
+      "address": "0x802098f0",
+      "size": 124,
+      "binding": 0
+    },
+    {
+      "name": "locaterequest__FP15STREAMHEADERtagi",
+      "address": "0x8020996c",
+      "size": 80,
+      "binding": 0
+    },
+    {
+      "name": "freerequest__FP15STREAMHEADERtagP16REQUESTSTRUCTtag",
+      "address": "0x802099bc",
+      "size": 128,
+      "binding": 0
+    },
+    {
+      "name": "filterchunk__FP15STREAMHEADERtagP14STREAMCHUNKHDR",
+      "address": "0x80209a3c",
+      "size": 120,
+      "binding": 0
+    },
+    {
+      "name": "parsechunks__FP15STREAMHEADERtag",
+      "address": "0x80209ab4",
+      "size": 740,
+      "binding": 0
+    },
+    {
+      "name": "opencallback__FiiPv",
+      "address": "0x80209d98",
+      "size": 72,
+      "binding": 0
+    },
+    {
+      "name": "closecallback__FiiPv",
+      "address": "0x80209de0",
+      "size": 92,
+      "binding": 0
+    },
+    {
+      "name": "readcallback__FiiPv",
+      "address": "0x80209e3c",
+      "size": 248,
+      "binding": 0
+    },
+    {
+      "name": "startnextrequest__FP15STREAMHEADERtagi",
+      "address": "0x80209f34",
+      "size": 356,
+      "binding": 0
+    },
+    {
+      "name": "restartstream__FP15STREAMHEADERtagi",
+      "address": "0x8020a098",
+      "size": 844,
+      "binding": 0
+    },
+    {
+      "name": "STREAM_overhead",
+      "address": "0x8020a3e4",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "STREAM_create",
+      "address": "0x8020a404",
+      "size": 572,
+      "binding": 1
+    },
+    {
+      "name": "STREAM_setfilter",
+      "address": "0x8020a640",
+      "size": 188,
+      "binding": 1
+    },
+    {
+      "name": "STREAM_destroy",
+      "address": "0x8020a6fc",
+      "size": 168,
+      "binding": 1
+    },
+    {
+      "name": "STREAM_setpriority",
+      "address": "0x8020a7a4",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "STREAM_setgreedylevel",
+      "address": "0x8020a7f4",
+      "size": 116,
+      "binding": 1
+    },
+    {
+      "name": "STREAM_setgreedystate",
+      "address": "0x8020a868",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "STREAM_taphandle",
+      "address": "0x8020a8d0",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "STREAM_queuefile",
+      "address": "0x8020a93c",
+      "size": 244,
+      "binding": 1
+    },
+    {
+      "name": "STREAM_queuemem",
+      "address": "0x8020aa30",
+      "size": 416,
+      "binding": 1
+    },
+    {
+      "name": "STREAM_cancelrequest",
+      "address": "0x8020abd0",
+      "size": 708,
+      "binding": 1
+    },
+    {
+      "name": "STREAM_kill",
+      "address": "0x8020ae94",
+      "size": 580,
+      "binding": 1
+    },
+    {
+      "name": "STREAM_get",
+      "address": "0x8020b0d8",
+      "size": 384,
+      "binding": 1
+    },
+    {
+      "name": "STREAM_release",
+      "address": "0x8020b258",
+      "size": 308,
+      "binding": 1
+    },
+    {
+      "name": "STREAM_gettable",
+      "address": "0x8020b38c",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "STREAM_state",
+      "address": "0x8020b3cc",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "STREAM_isendofstream",
+      "address": "0x8020b40c",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "STREAM_buffersize",
+      "address": "0x8020b468",
+      "size": 72,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "MUTEX_lock": "0x80217f7c",
+    "MUTEX_unlock": "0x80217fa0",
+    "FILESYS_priorityop": "0x802073ac",
+    "requestidcounter": "0x80451f30",
+    "FILESYS_completeop": "0x802076f4",
+    "FILESYS_open": "0x802078cc",
+    "FILESYS_callbackop": "0x80207330",
+    "strcmp": "0x802669b4",
+    "strcpy": "0x80266a7c",
+    "FILESYS_close": "0x8020795c",
+    "MEM_copy": "0x802187b0",
+    "FILESYS_read": "0x802079e8",
+    "MUTEX_create": "0x80217f28",
+    "MEM_clear": "0x802184a4",
+    "THREAD_iscurrent": "0x80217d70",
+    "SYNCTASK_run": "0x8021811c",
+    "THREAD_yield": "0x80217ce8",
+    "MUTEX_destroy": "0x80217f50",
+    "FILESYS_closesync": "0x80208b7c",
+    "strncpy": "0x80266dd4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "stream.cpp",
+  "original_file_index": 2853,
+  "sda_externals": [
+    "requestidcounter"
+  ],
+  "local_externals": [
+    "requestidcounter"
+  ]
+}

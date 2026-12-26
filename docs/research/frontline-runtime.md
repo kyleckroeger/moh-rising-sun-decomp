@@ -44,8 +44,7 @@ flags of its neighboring Rising Sun units.
   The start routine's unit defines the shared `gCurRead` record at
   `0x803ff4c0`. Its 32,864 bytes of BSS match the original symbol and
   the layout used by both routines.
-- `stream.cpp` uses the layouts in `stream_tail.cpp`. The chunk words are
-  little endian. `STREAM_get` clears the high tag byte of the returned
+- The chunk words of [`stream.cpp`](../../src/ea/stream.cpp) are little endian. `STREAM_get` clears the high tag byte of the returned
   chunk’s size and scans for the next matching tag, handling wrap markers.
   `restartstream` calls `inbetween` during request reclamation. It now matches
   all 844 bytes. One marker pointer tracks the read header, the wrap marker
