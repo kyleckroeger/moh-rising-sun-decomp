@@ -7,7 +7,6 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates",
     "-fno-static-dtors",
     "-DGAME_WHOLE_FILE"
   ],
@@ -132,6 +131,12 @@
       "name": ".gnu.linkonce.t.__12MeshParticleRC12MeshParticle",
       "address": "0x80279984",
       "size": 280,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.clear__Q24_STLt10_List_base2Z12MeshParticleZQ24_STLt9allocator1Z12MeshParticle",
+      "address": "0x802798e8",
+      "size": 104,
       "target_name": ".text"
     }
   ],
@@ -395,6 +400,12 @@
       "binding": 0
     },
     {
+      "name": "clear__Q24_STLt10_List_base2Z12MeshParticleZQ24_STLt9allocator1Z12MeshParticle",
+      "address": "0x802798e8",
+      "size": 104,
+      "binding": 1
+    },
+    {
       "name": "Halt__16IMovingSceneNode",
       "address": "0x80279950",
       "size": 4,
@@ -488,7 +499,6 @@
     "_7CMatrix.s_ClassInit": "0x802c2100",
     "__15IParticleSystem": "0x80066438",
     "InitClass__7CMatrix": "0x8007a9b4",
-    "clear__Q24_STLt10_List_base2Z12MeshParticleZQ24_STLt9allocator1Z12MeshParticle": "0x802798e8",
     "_._15IParticleSystem": "0x80066494",
     "MathFunRandomReal__Fff": "0x80133a54",
     "sqrtf": "0x80270538",
