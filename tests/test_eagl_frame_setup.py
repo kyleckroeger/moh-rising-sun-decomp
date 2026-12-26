@@ -261,7 +261,7 @@ class FrameSetup(unittest.TestCase):
         channels = {0: "14RawPoseChannel", 15: "15CompoundChannel", 22: "10StatelessQ",
                     23: "11StatelessF3", 25: "8PoseAnim"}
         for kind in (*channels, 1, 2, 17, 24, 26, 65535):
-            trace = self.check("eagl_anim_memory_pool_map_init", dispatch, kind)
+            trace = self.check("eagl_anim_MemoryPoolManager", dispatch, kind)
             self.assertEqual(trace, ((channels[kind], 0x10030000),) if kind in channels else ())
 
     def test_timed_frame_callbacks(self):

@@ -282,7 +282,7 @@ class AnimationMaterials(unittest.TestCase):
 
         for kind, channel in enumerate(symbols):
             with self.subTest(kind=kind):
-                calls, result, slot, size = self.check('eagl_anim_pool_factory', create, kind)
+                calls, result, slot, size = self.check('eagl_anim_MemoryPoolManager', create, kind)
                 self.assertEqual(calls[0], ('allocate', OBJ, kind))
                 self.assertEqual(result, TARGET)
                 self.assertEqual(slot[size:], b'\xa5' * (176 - size))

@@ -316,7 +316,7 @@ class AimAndStateless(unittest.TestCase):
                 result.append(r.call('NewBlockAux__Q28EAGLAnim17MemoryPoolManagerUi', OBJ, 23))
             return result, r.rd(cursor), r.rd(fixed), r.rd(bucket), r.rd(MAP + 80)
 
-        actual = allocate(self.linked('eagl_anim_pool_new_blocks'))
+        actual = allocate(self.linked('eagl_anim_MemoryPoolManager'))
         self.assertEqual(actual, allocate(Run()))
         self.assertEqual(actual, ([SLOTS, OUTPUT, MAP, MAP + 84], MAP + 116, 0, 0, 1))
 

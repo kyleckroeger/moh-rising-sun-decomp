@@ -1,4 +1,4 @@
-// AI-assisted GR8E69 reconstruction using the CC0 animation reference names. See docs/Animation.md.
+// AI-assisted GR8E69 reconstruction. See docs/Animation.md and NOTICE.
 #include "EAGLAnim/RawPoseChannel.h"
 #include "EAGLAnim/FnRawEventChannel.h"
 #include "EAGLAnim/RawLinearChannel.h"
@@ -13,6 +13,11 @@
 #include "EAGLAnim/CompoundChannel.h"
 #include "EAGLAnim/RawStateChan.h"
 #include "EAGLAnim/FnCsisEventChannel.h"
+#include "EAGLAnim/AnimCore.h"
+#include "EAGLAnim/StatelessQ.h"
+#include "EAGLAnim/StatelessF3.h"
+#include "EAGLAnim/PoseAnim.h"
+
 
 inline void *operator new(unsigned int, void *storage) {
     return storage;
@@ -184,5 +189,113 @@ FnAnim *MemoryPoolManager::NewFnAnimAux(AnimTypeId::Type type) {
         break;
     }
     return static_cast<FnAnim *>(storage);
+}
+} // namespace EAGLAnim
+
+namespace EAGLAnim {
+FnAnimMemoryMap *MemoryPoolManager::NewFnAnimAux(AnimMemoryMap *anim) {
+    FnAnimMemoryMap *fnMemMap;
+    switch (anim->GetType().GetType()) {
+    case AnimTypeId::ANIM_STATELESSQ:
+        fnMemMap = reinterpret_cast<FnAnimMemoryMap *>(reinterpret_cast<char *>(anim) - 24);
+        break;
+    case AnimTypeId::ANIM_STATELESSF3:
+        fnMemMap = reinterpret_cast<FnAnimMemoryMap *>(reinterpret_cast<char *>(anim) - 24);
+        break;
+    case AnimTypeId::ANIM_POSEANIM:
+        fnMemMap = reinterpret_cast<FnAnimMemoryMap *>(reinterpret_cast<char *>(anim) - 16);
+        break;
+    default:
+        fnMemMap = static_cast<FnAnimMemoryMap *>(NewFnAnim(anim->GetType().GetType()));
+        break;
+    }
+    fnMemMap->SetAnimMemoryMap(anim);
+    return fnMemMap;
+}
+} // namespace EAGLAnim
+
+namespace EAGLAnim {
+void MemoryPoolManager::InitAnimMemoryMapAux(AnimMemoryMap *map) {
+    switch (map->GetType().GetType()) {
+    case AnimTypeId::ANIM_RAWPOSE:
+        RawPoseChannel::InitAnimMemoryMap(map);
+        break;
+    case 1:
+    case 2:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+    case 11:
+    case 12:
+    case 13:
+    case 14:
+        break;
+    case AnimTypeId::ANIM_COMPOUND:
+        CompoundChannel::InitAnimMemoryMap(map);
+        break;
+    case AnimTypeId::ANIM_STATELESSQ:
+        StatelessQ::InitAnimMemoryMap(map);
+        break;
+    case AnimTypeId::ANIM_STATELESSF3:
+        StatelessF3::InitAnimMemoryMap(map);
+        break;
+    case 16:
+    case 17:
+    case 18:
+    case 19:
+    case AnimTypeId::ANIM_DELTAF3:
+    case AnimTypeId::ANIM_DELTAF1:
+    case 24:
+        break;
+    case AnimTypeId::ANIM_POSEANIM:
+        PoseAnim::InitAnimMemoryMap(map);
+        break;
+    }
+}
+} // namespace EAGLAnim
+
+namespace EAGLAnim {
+MemoryPoolManager::~MemoryPoolManager() {}
+
+unsigned int MemoryPoolManager::GetMemoryPoolUsageAux() { return gMemoryPoolFree - gMemoryPool; }
+
+unsigned int MemoryPoolManager::GetFreePoolSizeAux() { return gMemoryPoolSize - GetMemoryPoolUsage(); }
+
+} // namespace EAGLAnim
+
+namespace EAGLAnim {
+void *MemoryPoolManager::NewBlockByIdxAux(unsigned short idx) {
+
+    char *p = gFreeList[idx];
+    if (p) {
+        gFreeList[idx] = *reinterpret_cast<char **>(p);
+    } else {
+        unsigned int size = gFreeListSize[idx];
+        *reinterpret_cast<char **>(gMemoryPoolFree) = 0;
+        char *base = gMemoryPoolFree;
+        gFreeList[idx] = base;
+        gMemoryPoolFree += size;
+        p = base;
+        gFreeList[idx] = *reinterpret_cast<char **>(p);
+    }
+    return p;
+}
+void *MemoryPoolManager::NewBlockAux(unsigned int size) {
+    // The bucket number occupies the four bytes preceding a newly carved block.
+    unsigned int idx = (size >> 4) & 255;
+    char *p = gSizeFreeList[idx];
+    if (p) {
+        gSizeFreeList[idx] = *reinterpret_cast<char **>(p);
+    } else {
+        *reinterpret_cast<unsigned int *>(gMemoryPoolFree) = idx;
+        char *base = gMemoryPoolFree;
+        gMemoryPoolFree += ((idx + 1) << 4) + 4;
+        p = base + 4;
+    }
+    return p;
 }
 } // namespace EAGLAnim
