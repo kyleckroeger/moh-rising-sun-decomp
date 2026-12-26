@@ -4,6 +4,7 @@
 #pragma interface
 // Keep out-of-line constructors and virtual tables in their original units.
 
+#include <string.h>
 #include "DwiContainers.h"
 class SoundEntryPool;
 struct SNDPLAYOPTS;
@@ -269,13 +270,14 @@ class cSoundMan {
     int streamsReady;          // +0x8620
     int levelStreamHandle;     // +0x8624
     void *levelStreamHeader;   // +0x8628
-    unsigned char unknown_862c[0x86ac - 0x862c];
+    char levelPath[0x86ac - 0x862c]; // +0x862c
     int levelNumber;           // +0x86ac; first and second format arguments in VerifyLevelBanks.
     int levelVariant;          // +0x86b0
     char levelStreamName[0x86f4 - 0x86b4]; // +0x86b4
     float field_86f4;
     int field_86f8;
     int paused;                // +0x86fc; PauseBankSounds records its argument.
+    void SetLevelPath(const char *path) { strcpy(levelPath, path); } // Inferred; toilet.cpp expands it.
     cSoundMan();
     void InitLevel(unsigned char *, unsigned char *, int, int);
     int LoadLevelStreamFile(const char *);

@@ -157,9 +157,7 @@ public:
     int contentCount;                      // +0x168
     FileRepository levelFiles;             // +0x16c
     FileRepository mvdFiles;               // +0x178
-    // The original startup constructs the archive in place without a
-    // corresponding global destructor. TLT_UnLoadLevelRelocationFile releases it.
-    unsigned int rtcStorage[sizeof(CRtcFile) / sizeof(unsigned int)]; // +0x184
+    CRtcFile rtcFile;                      // +0x184; TLT_UnLoadLevelRelocationFile releases it.
     int soundBankIndex;                    // +0x194; also added to the state for the progress percentage.
 };
 typedef char ToiletSizeCheck[sizeof(Toilet) == 0x198 ? 1 : -1];

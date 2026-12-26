@@ -1,0 +1,539 @@
+{
+  "id": "toilet",
+  "source": "src/game/toilet.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801a8eb8",
+      "size": 8616
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b7888",
+      "size": 1392
+    },
+    {
+      "name": ".data",
+      "address": "0x802c7dd0",
+      "size": 456
+    },
+    {
+      "name": ".bss",
+      "address": "0x803f5360",
+      "size": 480,
+      "type": 8
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295af8",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__6Toilet",
+      "address": "0x801a8eb8",
+      "size": 196,
+      "binding": 1
+    },
+    {
+      "name": "TLT_LoadFileNormal_UnLock__Fv",
+      "address": "0x801a8f7c",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "TLT_Async_StartSystem__Fv",
+      "address": "0x801a8f8c",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "TLT_Async_LoadSystem__Fv",
+      "address": "0x801a8f90",
+      "size": 276,
+      "binding": 1
+    },
+    {
+      "name": "TLT_InitLang__Fv",
+      "address": "0x801a90a4",
+      "size": 636,
+      "binding": 1
+    },
+    {
+      "name": "TLT_Init__Fii",
+      "address": "0x801a9320",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "TLT_Async_Start__Fv",
+      "address": "0x801a9354",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "TLT_Async_Load__Fv",
+      "address": "0x801a937c",
+      "size": 208,
+      "binding": 1
+    },
+    {
+      "name": "TLT_Async_PercentComplete__Fv",
+      "address": "0x801a944c",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "TLT_Async_CurrentFilename__Fv",
+      "address": "0x801a9458",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "TLT_LoadFile_Async_Start__FPCci",
+      "address": "0x801a9464",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "TLT_LoadFile_Async_Load__FPPcPi",
+      "address": "0x801a94b4",
+      "size": 172,
+      "binding": 1
+    },
+    {
+      "name": "TLT_FileExists__FPCc",
+      "address": "0x801a9560",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "TLT_Shutdown__Fv",
+      "address": "0x801a9598",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "TLT_GetPauseBigFile__Fv",
+      "address": "0x801a959c",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "TLT_LoadFileFromSystemBigFile__FPCcPi",
+      "address": "0x801a95a8",
+      "size": 140,
+      "binding": 1
+    },
+    {
+      "name": "TLT_LoadFileFromLevelBigFile__FPCcPi",
+      "address": "0x801a9634",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "TLT_FindNextResourceByType__F13TLTResourceIDP24LevelFileContentsStruct_",
+      "address": "0x801a9690",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "TLT_FindNextResourceByTypeAndVal__F13TLTResourceIDiiP24LevelFileContentsStruct_",
+      "address": "0x801a96fc",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "TLT_CloseFile__FPv",
+      "address": "0x801a9764",
+      "size": 124,
+      "binding": 1
+    },
+    {
+      "name": "GetCompartmentNameFromIndex__FiPci",
+      "address": "0x801a97e0",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "GetCompartmentCDBNameFromIndex__FiPci",
+      "address": "0x801a984c",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "GetCompartmentCPTNameFromIndex__FiPci",
+      "address": "0x801a9874",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "GetCompartmentRTCNameFromIndex__FiPci",
+      "address": "0x801a98a0",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "GetVisualSizeFromIndex__Fi",
+      "address": "0x801a98cc",
+      "size": 132,
+      "binding": 1
+    },
+    {
+      "name": "GetCollisionSizeFromIndex__Fi",
+      "address": "0x801a9950",
+      "size": 132,
+      "binding": 1
+    },
+    {
+      "name": "GetRTCSizeFromIndex__Fi",
+      "address": "0x801a99d4",
+      "size": 132,
+      "binding": 1
+    },
+    {
+      "name": "TLT_InitResourceType__FPFP24LevelFileContentsStruct__v13TLTResourceID",
+      "address": "0x801a9a58",
+      "size": 88,
+      "binding": 1
+    },
+    {
+      "name": "TLT_ForceLoadFileNormalLocked__Fb",
+      "address": "0x801a9ab0",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "TLT_LoadFileNormal__FPCcPii",
+      "address": "0x801a9abc",
+      "size": 220,
+      "binding": 1
+    },
+    {
+      "name": "TLT_LoadFileFromBigFile__FPcPCcPi",
+      "address": "0x801a9b98",
+      "size": 200,
+      "binding": 1
+    },
+    {
+      "name": "TLT_UnLoadLevelRelocationFile__Fv",
+      "address": "0x801a9c60",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "TLT_LoadFromRepository__FPCcPiPb",
+      "address": "0x801a9c88",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "TLT_IsFileInRepository__FPc",
+      "address": "0x801a9ce4",
+      "size": 216,
+      "binding": 1
+    },
+    {
+      "name": "TLT_InsertFileInRepository__FPc",
+      "address": "0x801a9dbc",
+      "size": 128,
+      "binding": 1
+    },
+    {
+      "name": "TLT_LoadFromMVDBigFile__FPCcPiPb",
+      "address": "0x801a9e3c",
+      "size": 140,
+      "binding": 1
+    },
+    {
+      "name": "TLT_IsFileInMVDRepository__FPc",
+      "address": "0x801a9ec8",
+      "size": 216,
+      "binding": 1
+    },
+    {
+      "name": "TLT_InsertFileInMVDRepository__FPc",
+      "address": "0x801a9fa0",
+      "size": 128,
+      "binding": 1
+    },
+    {
+      "name": "TLT_GetRelocationTable__Fi",
+      "address": "0x801aa020",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "SetExt__15TLT_FindExtDataPc",
+      "address": "0x801aa054",
+      "size": 148,
+      "binding": 1
+    },
+    {
+      "name": "MatchExtension__15TLT_FindExtDataPCc",
+      "address": "0x801aa0e8",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "TLT_FindFirstExtension__FR15TLT_FindExtDataPc",
+      "address": "0x801aa154",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "TLT_FindNextExtension__FR15TLT_FindExtData",
+      "address": "0x801aa1bc",
+      "size": 168,
+      "binding": 1
+    },
+    {
+      "name": "TLT_InitCompartment__Fv",
+      "address": "0x801aa264",
+      "size": 144,
+      "binding": 1
+    },
+    {
+      "name": "TLT_IsCompartmentReady__Fv",
+      "address": "0x801aa2f4",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "TLT_Load_Begin__Fv",
+      "address": "0x801aa310",
+      "size": 8,
+      "binding": 0
+    },
+    {
+      "name": "TLT_Load_StartRelo__Fv",
+      "address": "0x801aa318",
+      "size": 92,
+      "binding": 0
+    },
+    {
+      "name": "TLT_Load_WaitRelo__Fv",
+      "address": "0x801aa374",
+      "size": 132,
+      "binding": 0
+    },
+    {
+      "name": "TLT_Load_StartDebug__Fv",
+      "address": "0x801aa3f8",
+      "size": 8,
+      "binding": 0
+    },
+    {
+      "name": "TLT_Load_WaitDebug__Fv",
+      "address": "0x801aa400",
+      "size": 8,
+      "binding": 0
+    },
+    {
+      "name": "TLT_Load_StartLevel__Fv",
+      "address": "0x801aa408",
+      "size": 92,
+      "binding": 0
+    },
+    {
+      "name": "TLT_Load_WaitLevel__Fv",
+      "address": "0x801aa464",
+      "size": 84,
+      "binding": 0
+    },
+    {
+      "name": "TLT_Load_StartPause__Fv",
+      "address": "0x801aa4b8",
+      "size": 148,
+      "binding": 0
+    },
+    {
+      "name": "TLT_Load_WaitPause__Fv",
+      "address": "0x801aa54c",
+      "size": 84,
+      "binding": 0
+    },
+    {
+      "name": "TLT_Load_StartAnimation__Fv",
+      "address": "0x801aa5a0",
+      "size": 92,
+      "binding": 0
+    },
+    {
+      "name": "TLT_Load_WaitAnimation__Fv",
+      "address": "0x801aa5fc",
+      "size": 168,
+      "binding": 0
+    },
+    {
+      "name": "TLT_GetAnimationBank__Fv",
+      "address": "0x801aa6a4",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "TLT_GetAnimationBankSize__Fv",
+      "address": "0x801aa6b0",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "TLT_Load_StartMVD__Fv",
+      "address": "0x801aa6bc",
+      "size": 136,
+      "binding": 0
+    },
+    {
+      "name": "TLT_Load_WaitMVD__Fv",
+      "address": "0x801aa744",
+      "size": 144,
+      "binding": 0
+    },
+    {
+      "name": "TLT_Sound_GetCurrentPath__Fv",
+      "address": "0x801aa7d4",
+      "size": 172,
+      "binding": 1
+    },
+    {
+      "name": "TLT_Sound_GetCurrentAbk__Fv",
+      "address": "0x801aa880",
+      "size": 292,
+      "binding": 1
+    },
+    {
+      "name": "TLT_Load_StartSound__Fv",
+      "address": "0x801aa9a4",
+      "size": 60,
+      "binding": 0
+    },
+    {
+      "name": "TLT_Load_StartSoundBank__Fv",
+      "address": "0x801aa9e0",
+      "size": 104,
+      "binding": 0
+    },
+    {
+      "name": "TLT_Load_WaitSoundBank__Fv",
+      "address": "0x801aaa48",
+      "size": 284,
+      "binding": 0
+    },
+    {
+      "name": "TLT_Load_SoundModules__Fv",
+      "address": "0x801aab64",
+      "size": 152,
+      "binding": 0
+    },
+    {
+      "name": "TLT_Load_InitContent__Fv",
+      "address": "0x801aabfc",
+      "size": 504,
+      "binding": 0
+    },
+    {
+      "name": "TLT_Load_InitRepository__Fv",
+      "address": "0x801aadf4",
+      "size": 504,
+      "binding": 0
+    },
+    {
+      "name": "TLT_Load_End__Fv",
+      "address": "0x801aafec",
+      "size": 8,
+      "binding": 0
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x801aaff4",
+      "size": 64,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.g_ToiletLoadStates",
+      "address": "0x801ab034",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "FILESYS_addbigsync": "0x80208c28",
+    "g_GameSettings": "0x802f80c8",
+    "sprintf": "0x80263a3c",
+    "strcasecmp": "0x8026680c",
+    "FILE_loadz": "0x8020b680",
+    "FILE_size": "0x8020b544",
+    "g_LanguageDir": "0x802c527c",
+    "memset": "0x80266778",
+    "strcpy": "0x80266a7c",
+    "strcat": "0x80266888",
+    "strcmp": "0x802669b4",
+    "DWI_free": "0x801a8894",
+    "__builtin_vec_delete": "0x801a89b0",
+    "DWI_alloc": "0x801a8670",
+    "ASYNCFILE_load": "0x80209464",
+    "ASYNCFILE_getstatus": "0x80209514",
+    "ASYNCFILE_release": "0x8020957c",
+    "FILE_exists": "0x8020b4b0",
+    "DebugMsg__FPCce": "0x80279094",
+    "BIG_locateentryz": "0x8020bb00",
+    "strchr": "0x80266918",
+    "FILE_sizez": "0x8020b584",
+    "BIG_locate": "0x8020bfe0",
+    "DeallocateArchiveBuffer__8CRtcFile": "0x8005cee0",
+    "BIG_locatez": "0x8020c020",
+    "GetRelocationTable__C8CRtcFileR15RelocationTable": "0x8005cfdc",
+    "strlen": "0x80266b70",
+    "BIG_count": "0x8020c060",
+    "BIG_locateentry": "0x8020bf40",
+    "FILESYS_delbigsync": "0x80208c98",
+    "FILE_loadbigheader": "0x8020b810",
+    "__builtin_delete": "0x801a8990",
+    "SetArchiveBuffer__8CRtcFilePcPFPv_v": "0x8005cebc",
+    "Dearchive__8CRtcFile": "0x8005d088",
+    "g_GameFlow": "0x802f9ce0",
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "VMStartLoc": "0x802cc020",
+    "memcpy": "0x802665e8",
+    "DVDConvertPathToEntrynum": "0x802395b8",
+    "GetCurrentSavePointID__C13CGameSettings": "0x80171160",
+    "GetCurrentOneShotBankID__13CGameSettings": "0x80171150",
+    "IsSoundDisabled__Fv": "0x80156654",
+    "SoundLoadBank__FPUc": "0x80156910",
+    "LoadOneShotSoundMem__FiPc": "0x80156d30",
+    "InitLevelSoundModules__Fii": "0x80156708",
+    "LoadLevelSoundModules__Fii": "0x801567dc",
+    "g_SoundMan": "0x80330c60",
+    "g_bAudioIsDone": "0x803e7578",
+    "DWI_allocalign": "0x801a8744"
+  },
+  "discarded_functions": [
+    "TLT_LoadFileFromDebugBigFile__FPCcPi",
+    "TLT_LoadFileFromPauseBigFile__FPCcPi"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "toilet.cpp",
+  "original_file_index": 2188
+}

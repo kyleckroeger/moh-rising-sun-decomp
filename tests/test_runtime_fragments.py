@@ -217,7 +217,7 @@ class RuntimeFragments(unittest.TestCase):
             (0, 2, 3), (28, 33), [(0, 5, 27, 61, 94), (28, 56, 91)]))
 
     def test_pause(self):
-        self.paired(EXACT / "toilet_load_pause", pause, itertools.product((0, 1), repeat=2))
+        self.paired(EXACT / "toilet", pause, itertools.product((0, 1), repeat=2))
 
     def test_search_pool(self):
         self.paired(EXACT / "SearchNodePoolInit", pool, [0, 1, 7, 1228])

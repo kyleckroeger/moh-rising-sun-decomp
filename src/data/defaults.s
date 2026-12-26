@@ -169,8 +169,6 @@ storage g_eResponse_802c5d88
 storage g_pMCInstance
 storage comment2.3246, 1
 storage gs_bChangeOfState
-storage s_ignoreLoadFileNormalLocked
-storage MVDExists
 storage g_hDVD
 storage _12EAGLInternal.CurrentVariation
 storage _Q212EAGLInternal13DevicePrivate.gpCurrentDevice

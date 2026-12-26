@@ -121,7 +121,7 @@ boundary. `+0x194` indexes the sound banks while they load and also feeds the pr
 `TLT_Sound_GetCurrentAbk` returns null past the second bank. `TLT_Load_InitContent` checks version 2
 and checksum 0xa5658, then rebases the entries and name tables of resource types 0 and 4; the types'
 meanings are inferred. `TLT_InitCompartment` and `TLT_Load_StartAnimation`
-emit the same 20-byte literal pool as `toilet_load_level`. All three outputs
+emit the same 20-byte literal pool as `toilet`. All three outputs
 are checked at the same address. `TLT_Load_StartPause` chooses the
 shell, multiplayer pause or normal pause file in that order. Its four-byte
 format pool at `0x802b7bac` is shared with `TLT_LoadFileNormal`. Separating

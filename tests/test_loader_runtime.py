@@ -234,28 +234,26 @@ class LoaderRuntime(unittest.TestCase):
                 self.assertEqual(fn(Run(), case), fn(Run(unit), case))
 
     def test_repository_wraparound(self):
-        for mvd, suffix in [(False, ""), (True, "_mvd")]:
-            self.paired(EXACT / ("toilet_insert" + suffix), repository, [mvd])
-            self.paired(ppc.built_unit("toilet_find" + suffix), repository, [mvd])
+        self.paired(ppc.built_unit("toilet"), repository, [False, True])
 
     def test_repository_capacity(self):
-        self.paired(ppc.built_unit("toilet_init_repository"), capacity, [False, True])
+        self.paired(ppc.built_unit("toilet"), capacity, [False, True])
 
     def test_resource_values(self):
-        self.paired(ppc.built_unit("toilet_find_value"), by_value, [0, 1, 2, 99])
+        self.paired(ppc.built_unit("toilet"), by_value, [0, 1, 2, 99])
 
     def test_relocation(self):
-        for name in ("rtc_lookup", "toilet_relocation"):
+        for name in ("rtc_lookup", "toilet"):
             self.paired(EXACT / name, relocation, [-4, 1, 20, 30, 40])
 
     def test_small_pools(self):
         self.paired(EXACT / "sys_memory", pools, [None])
 
     def test_language_cache(self):
-        self.paired(EXACT / "toilet_system", language, [None])
+        self.paired(EXACT / "toilet", language, [None])
 
     def test_system_files(self):
-        self.paired(EXACT / "toilet_system", system_files, [None])
+        self.paired(EXACT / "toilet", system_files, [None])
 
     def test_normal_load(self):
-        self.paired(EXACT / "toilet_normal", normal, [("", 0), ("a:b:c", 0), ("data", 1)])
+        self.paired(EXACT / "toilet", normal, [("", 0), ("a:b:c", 0), ("data", 1)])

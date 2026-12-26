@@ -52,14 +52,6 @@ constant FEKeyTypeSize
     .long 4,4,4,8,12,16,16
 finish FEKeyTypeSize
 
-# Hash bucket counts indexed by the lower-bound search in toilet_init_repository.cpp.
-constant _3dwi.dwi_prime_list
-    .long 53,97,193,389,769,1543,3079,6151,12289
-    .long 24593,49157,98317,196613,393241,786433,1572869,3145739
-    .long 6291469,12582917,25165843,50331653,100663319,201326611
-    .long 402653189,805306457,1610612741,3221225473
-finish _3dwi.dwi_prime_list
-
 # ASCII classes, using the flag definitions in include/newlib/ctype.h.
 # Callers index from _ctype_ + 1, reserving the first entry for EOF.
 .set .Lupper, 1
