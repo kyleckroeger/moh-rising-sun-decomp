@@ -493,7 +493,7 @@ class CharacterRuntime(unittest.TestCase):
 
     def test_pools(self):
         for unit in ("StateIteratorPool", "LinearBlendPool", "Jump", "MatrixBlendPool", "MessagePool",
-                     "PlaybackPool", "SequencePool", "Sentinel", "TransitionPool", "TurnPool"):
+                     "PlaybackPool", "Sequence", "Sentinel", "TransitionPool", "TurnPool"):
             self.paired(unit, pool, [unit.removesuffix("Pool")])
 
     def test_bounds(self):

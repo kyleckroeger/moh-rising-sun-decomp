@@ -838,20 +838,6 @@ begin_table _vt.Q44EALA9Character9Operation8Operator
     method IsAuthoredTransition__Q44EALA9Character9Operation8OperatorUiUi
 end_table _vt.Q44EALA9Character9Operation8Operator
 
-begin_table _vt.Q34EALA9Character8Sequence.8ISubject, -8
-    method MarkForDestruction__8ISubjecti
-    method _._Q34EALA9Character8Sequence, -8
-    method Destroy__13IDestructible
-end_table _vt.Q34EALA9Character8Sequence.8ISubject
-
-begin_table _vt.Q34EALA9Character8Sequence
-    task_evaluate type=8Sequence, busy=8Sequence, pose=8Sequence
-    task_motion
-    method Dump__Q34EALA9Character8SequenceUi
-    task_messages
-    task_types promote=8Sequence
-end_table _vt.Q34EALA9Character8Sequence
-
 begin_table _vt.Q34EALA9Character10Transition.8ISubject, -8
     method MarkForDestruction__8ISubjecti
     method _._Q34EALA9Character10Transition, -8
