@@ -1,4 +1,9 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/frontend-mp-options.md.
+#include "FEString.h"
+#include "FEGroup.h"
+#include "profile.h"
+#include <map>
+#include "FESimpleImage.h"
 #include "PackageHandlers.h"
 #include "GameSettings.h"
 #include "Shell.h"

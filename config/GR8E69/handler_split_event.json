@@ -1,18 +1,25 @@
 {
   "id": "handler_split_event",
-  "source": "src/frontend/handler_split_event.cpp",
+  "source": "src/frontend/handlerSplitScreen.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
@@ -23,8 +30,8 @@
     },
     {
       "name": ".rodata",
-      "address": "0x802b1280",
-      "size": 188
+      "address": "0x802b11f0",
+      "size": 332
     }
   ],
   "functions": [
@@ -54,25 +61,25 @@
     }
   ],
   "externals": {
+    "_vt.18HandlerSplitScreen": "0x802eb1b8",
     "FEHashUpper__FPCc": "0x800499a4",
     "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8",
     "_._14PackageHandler": "0x80187050",
-    "_vt.18HandlerSplitScreen": "0x802eb1b8",
-    "RemoveMPViewPorts__12ShellManager": "0x8018217c",
-    "OnEnterInteractiveMode__11CMemoryCard": "0x801a3420",
-    "g_inputMgr": "0x803077c4",
     "g_Shell": "0x802f4420",
+    "g_inputMgr": "0x803077c4",
+    "RemoveMPViewPorts__12ShellManager": "0x8018217c",
     "g_hMemoryCard": "0x802f9884",
+    "OnEnterInteractiveMode__11CMemoryCard": "0x801a3420",
     "QueuePackageSwitch__7FEnginePCcP9FEPackage": "0x8004eebc",
+    "g_GameSettings": "0x802f80c8",
     "GetProfile__13CGameSettingsUi": "0x801719cc",
     "Load__11CMemoryCardPCcUiR14SPlayerProfile": "0x801a35f4",
     "QueuePackagePush__7FEnginePCcP9FEPackageUl": "0x8004ef58",
     "IsCoopOnTop__12ShellManagerUc": "0x80182600",
     "GetPortNum__C14CDeviceManagerUc": "0x800d6840",
     "GetNumCoopPlayers__12ShellManager": "0x80182914",
-    "SetActiveControllerIndicies__12ShellManager": "0x8018224c",
-    "g_GameSettings": "0x802f80c8",
-    "_16HandlerMPProfile.m_lastProfile": "0x802c5a20"
+    "_16HandlerMPProfile.m_lastProfile": "0x802c5a20",
+    "SetActiveControllerIndicies__12ShellManager": "0x8018224c"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
