@@ -1,11 +1,19 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/frontend-profile-handlers.md.
+// HandlerMPProfile's card scan callback and destructor; see docs/Frontend.md.
+#include "FEString.h"
+#include "FEGroup.h"
+#include "profile.h"
+#include <map>
+#include "FESimpleImage.h"
 #include "PackageHandlers.h"
 #include "MemoryCardDevice.h"
 #include "GameSettings.h"
 #include "Shell.h"
 #include <stdio.h>
 #include <string.h>
-extern int g_bAutoJumpToKeyboard;
+
+int HandlerMPProfile::m_lastProfile = 0;
+static int g_bAutoJumpToKeyboard = 1;
 void HandlerMPProfile::InKeyboard() { g_bAutoJumpToKeyboard = 0; }
 void HandlerMPProfile::InSelection() { g_bAutoJumpToKeyboard = 1; }
 
@@ -226,3 +234,14 @@ int HandlerMPProfile::HandleEvent(unsigned int event, FEObject *object, unsigned
     else SetScript(package, "Down arrow", "Hide");
     return 0;
 }
+
+void HandlerMPProfile::Execute(const char *name, unsigned int size) {
+    if (m_lastProfile < 256) {
+        SProfileScanEntry *entry = &m_profiles[m_lastProfile];
+        strncpy(entry->name, name, 8);
+        entry->name[8] = 0;
+        entry->size = size;
+        m_lastProfile++;
+    }
+}
+HandlerMPProfile::~HandlerMPProfile() {}

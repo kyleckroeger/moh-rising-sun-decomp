@@ -1,30 +1,42 @@
 {
-  "id": "handler_mpprofile_init",
-  "source": "src/frontend/handler_mpprofile_init.cpp",
+  "id": "frontend_handlerMPProfile",
+  "source": "src/frontend/handlerMPProfile.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
       "address": "0x8018a234",
-      "size": 3680
+      "size": 3844
     },
     {
       "name": ".rodata",
-      "address": "0x802b14f4",
-      "size": 428
+      "address": "0x802b1464",
+      "size": 572
+    },
+    {
+      "name": ".data",
+      "address": "0x802c5a20",
+      "size": 8
     },
     {
       "name": ".bss",
@@ -75,29 +87,45 @@
       "address": "0x8018a550",
       "size": 2884,
       "binding": 1
+    },
+    {
+      "name": "Execute__16HandlerMPProfilePCcUi",
+      "address": "0x8018b094",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "_._16HandlerMPProfile",
+      "address": "0x8018b100",
+      "size": 56,
+      "binding": 1
     }
   ],
   "externals": {
-    "FEHashUpper__FPCc": "0x800499a4",
-    "FindObjectByName__9FEPackagePCc": "0x80051238",
-    "GetPortNum__C14CDeviceManagerUc": "0x800d6840",
-    "Init__14PackageHandlerPCc": "0x80187084",
-    "IsCoopOnTop__12ShellManagerUc": "0x80182600",
-    "RemoveMPViewPorts__12ShellManager": "0x8018217c",
-    "SetScript__14PackageHandlerP9FEPackagePCcT2": "0x80187d54",
-    "_vt.16HandlerMPProfile": "0x802eb218",
     "_vt.16HandlerMPProfile.Q211CMemoryCard8ScanTask": "0x802eb1f8",
+    "_vt.16HandlerMPProfile": "0x802eb218",
     "g_Shell": "0x802f4420",
+    "RemoveMPViewPorts__12ShellManager": "0x8018217c",
+    "FindObjectByName__9FEPackagePCc": "0x80051238",
     "g_inputMgr": "0x803077c4",
+    "GetPortNum__C14CDeviceManagerUc": "0x800d6840",
+    "IsCoopOnTop__12ShellManagerUc": "0x80182600",
+    "SetScript__14PackageHandlerP9FEPackagePCcT2": "0x80187d54",
     "sprintf": "0x80263a3c",
+    "FEHashUpper__FPCc": "0x800499a4",
+    "Init__14PackageHandlerPCc": "0x80187084",
     "Update__Q211CMemoryCard6Deviceb": "0x801a6e7c",
     "ChangeOfState__Q211CMemoryCard6Device": "0x801a6e68",
     "QueueMessage__14PackageHandlerUi": "0x80189044",
+    "_._12FEWideString": "0x800569bc",
+    "g_hMemoryCard": "0x802f9884",
     "GetDevice__C11CMemoryCardUi": "0x801a3ce0",
     "ScanVisibly__11CMemoryCardRQ211CMemoryCard8ScanTaski": "0x801a374c",
     "GetDeviceCount__C11CMemoryCard": "0x801a3cc0",
     "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8",
+    "_16HandlerMPProfile.m_profiles": "0x80449e14",
     "PlayShellSound__12ShellManager15EShellSoundType": "0x80181a44",
+    "g_GameSettings": "0x802f80c8",
     "GetProfile__13CGameSettingsUi": "0x801719cc",
     "CopyNameIntoSettings__13CGameSettingsPCci": "0x8016f560",
     "printf": "0x8026374c",
@@ -111,18 +139,12 @@
     "__as__12FEWideStringPCs": "0x80056a60",
     "DisableButton__14PackageHandlerP9FEPackagePCc": "0x8018786c",
     "SetCurrentButton__9FEPackageP7FEngineP8FEObjectb": "0x80051c44",
-    "_._12FEWideString": "0x800569bc",
-    "g_GameSettings": "0x802f80c8",
-    "g_hMemoryCard": "0x802f9884",
-    "g_bAutoJumpToKeyboard": "0x802c5a24",
-    "_16HandlerMPProfile.m_lastProfile": "0x802c5a20",
-    "_16HandlerMPProfile.m_profiles": "0x80449e14"
+    "strncpy": "0x80266dd4",
+    "_vt.Q211CMemoryCard8ScanTask": "0x802e1550",
+    "_._14PackageHandler": "0x80187050"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "handlerMPProfile.cpp",
-  "original_file_index": 1665,
-  "local_externals": [
-    "g_bAutoJumpToKeyboard"
-  ]
+  "original_file_index": 1665
 }

@@ -33,7 +33,7 @@ class MenuEventTests(unittest.TestCase):
 
     def test_card_change_notifications(self):
         for unit, name in (("frontend_handlerProfileSelect", "20HandlerProfileSelect"),
-                           ("handler_mpprofile_init", "16HandlerMPProfile")):
+                           ("frontend_handlerMPProfile", "16HandlerMPProfile")):
             for r in self.machines(unit):
                 r.at("Update__Q211CMemoryCard6Deviceb", lambda: r.tracecall("update", r.rr(3)))
                 r.at("ChangeOfState__Q211CMemoryCard6Device", lambda: changed)
@@ -119,7 +119,7 @@ class MenuEventTests(unittest.TestCase):
                 self.assertEqual(r.rd(EXTRA + 12), 0xbad)
 
     def test_multiplayer_load(self):
-        for r in self.machines("handler_mpprofile_init"):
+        for r in self.machines("frontend_handlerMPProfile"):
             # A cached entry is selected just as the list shrinks to zero.
             r.wr(OBJ + 0x58, 1)
             r.wr(addr("_16HandlerMPProfile.m_lastProfile"), 0)

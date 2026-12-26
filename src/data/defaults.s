@@ -195,7 +195,6 @@ storage LocalCoopVerticalSplit
 storage g_subtitle_queue_initialized
 storage g_iWaitCount
 storage s_xsNull_802c5a18, 1
-storage _16HandlerMPProfile.m_lastProfile
 storage _16HandlerMPWaiting.mbSplitScreenContinueSend
 storage _20HandlerMPGameOptions.mBalanceOnce
 storage validProNames
