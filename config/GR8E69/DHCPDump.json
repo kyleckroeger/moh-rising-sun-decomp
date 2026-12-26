@@ -33,7 +33,7 @@
     "include/dolphin-sdk/libc"
   ],
   "id": "DHCPDump",
-  "source": "src/dolphin/ip/DHCPDump.c",
+  "source": "src/dolphin/ip/IPDhcp.c",
   "original_file": "IPDhcp.c",
   "category": "restored_library",
   "strip_unused": false,

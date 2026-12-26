@@ -1,6 +1,6 @@
 {
   "id": "ICMP",
-  "source": "src/dolphin/ip/ICMP.c",
+  "source": "src/dolphin/ip/IPIcmp.c",
   "category": "restored_library",
   "compiler_family": "GC",
   "compiler_version": "1.2.5n",

@@ -1,6 +1,6 @@
 {
   "id": "IPEtherReset",
-  "source": "src/dolphin/ip/IPEtherReset.c",
+  "source": "src/dolphin/ip/IPEther.c",
   "category": "restored_library",
   "compiler_family": "GC",
   "compiler_version": "1.2.5n",

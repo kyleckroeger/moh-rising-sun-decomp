@@ -28,13 +28,13 @@
       "modified": true
     },
     {
-      "path": "src/dolphin/os/OSEabi.cpp",
+      "path": "src/dolphin/os/__ppc_eabi_init.cpp",
       "upstream_path": "src/tww/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Src/abort_exit.c",
       "upstream_sha256": "5ca0bddaccb5e5560feb486ee8006d211efb048dc1c7ed6cc42819a3d67abf36",
       "modified": true
     },
     {
-      "path": "src/dolphin/os/OSEabi.cpp",
+      "path": "src/dolphin/os/__ppc_eabi_init.cpp",
       "upstream_path": "src/tww/dolphin/os/__ppc_eabi_init.cpp",
       "upstream_sha256": "9b2f7361cf36a889a13870ca382642eb33333e4a0432674235218b23f94ac4b3",
       "modified": true

@@ -34,7 +34,7 @@
     "include/dolphin-sdk/libc"
   ],
   "id": "OSEabi",
-  "source": "src/dolphin/os/OSEabi.cpp",
+  "source": "src/dolphin/os/__ppc_eabi_init.cpp",
   "original_file": "__ppc_eabi_init.cpp",
   "category": "restored_library",
   "strip_unused": true,

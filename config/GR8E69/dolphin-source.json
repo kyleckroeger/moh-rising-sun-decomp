@@ -1385,7 +1385,7 @@
       "modified": false
     },
     {
-      "path": "src/dolphin/os/OSFatalScreen.c",
+      "path": "src/dolphin/os/OSFatal.c",
       "upstream_path": "src/os/OSFatal.c",
       "upstream_sha256": "f52fe14069dcc30ff0381added62772a93089b8abe2a4d323db664f458977e74",
       "modified": true

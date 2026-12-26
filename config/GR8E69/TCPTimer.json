@@ -1,6 +1,6 @@
 {
   "id": "TCPTimer",
-  "source": "src/dolphin/ip/TCPTimer.c",
+  "source": "src/dolphin/ip/IPTcpTimer.c",
   "category": "restored_library",
   "compiler_family": "GC",
   "compiler_version": "1.2.5n",

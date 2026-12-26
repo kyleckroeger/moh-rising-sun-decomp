@@ -1,6 +1,6 @@
 {
   "id": "IPDnsDiagnostic",
-  "source": "src/dolphin/ip/IPDnsDiagnostic.c",
+  "source": "src/dolphin/ip/IPDns.c",
   "category": "restored_library",
   "compiler_family": "GC",
   "compiler_version": "1.2.5n",

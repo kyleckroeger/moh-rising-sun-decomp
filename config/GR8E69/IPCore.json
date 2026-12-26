@@ -1,6 +1,6 @@
 {
   "id": "IPCore",
-  "source": "src/dolphin/ip/IPCore.c",
+  "source": "src/dolphin/ip/IP.c",
   "category": "restored_library",
   "compiler_family": "GC",
   "compiler_version": "1.2.5n",

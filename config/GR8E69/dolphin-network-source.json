@@ -306,7 +306,7 @@
       "modified": true
     },
     {
-      "path": "src/dolphin/ip/DHCPDump.c",
+      "path": "src/dolphin/ip/IPDhcp.c",
       "upstream_path": "src/ip/IPDhcp.c",
       "repository": "https://github.com/Cuyler36/dolsocketlibrary",
       "commit": "e02356692695e64429dd70dc421a4a71a493e9c8",
@@ -314,7 +314,7 @@
       "modified": true
     },
     {
-      "path": "src/dolphin/ip/IPDnsDiagnostic.c",
+      "path": "src/dolphin/ip/IPDns.c",
       "upstream_path": "src/ip/IPDns.c",
       "repository": "https://github.com/Cuyler36/dolsocketlibrary",
       "commit": "e02356692695e64429dd70dc421a4a71a493e9c8",
@@ -338,7 +338,7 @@
       "modified": true
     },
     {
-      "path": "src/dolphin/ip/IPCore.c",
+      "path": "src/dolphin/ip/IP.c",
       "upstream_path": "src/ip/IP.c",
       "repository": "https://github.com/Cuyler36/dolsocketlibrary",
       "commit": "e02356692695e64429dd70dc421a4a71a493e9c8",
@@ -346,7 +346,7 @@
       "modified": true
     },
     {
-      "path": "src/dolphin/ip/UDPTransport.c",
+      "path": "src/dolphin/ip/IPUdp.c",
       "upstream_path": "src/ip/IPUdp.c",
       "repository": "https://github.com/Cuyler36/dolsocketlibrary",
       "commit": "e02356692695e64429dd70dc421a4a71a493e9c8",
@@ -354,7 +354,7 @@
       "modified": true
     },
     {
-      "path": "src/dolphin/ip/TCPTransport.c",
+      "path": "src/dolphin/ip/IPTcp.c",
       "upstream_path": "src/ip/IPTcp.c",
       "repository": "https://github.com/Cuyler36/dolsocketlibrary",
       "commit": "e02356692695e64429dd70dc421a4a71a493e9c8",
@@ -362,7 +362,7 @@
       "modified": true
     },
     {
-      "path": "src/dolphin/ip/TCPUser.c",
+      "path": "src/dolphin/ip/IPTcpUser.c",
       "upstream_path": "src/ip/IPTcpUser.c",
       "repository": "https://github.com/Cuyler36/dolsocketlibrary",
       "commit": "e02356692695e64429dd70dc421a4a71a493e9c8",
@@ -370,7 +370,7 @@
       "modified": true
     },
     {
-      "path": "src/dolphin/ip/SocketAPI.c",
+      "path": "src/dolphin/ip/IPSocket.c",
       "upstream_path": "src/ip/IPSocket.c",
       "repository": "https://github.com/Cuyler36/dolsocketlibrary",
       "commit": "e02356692695e64429dd70dc421a4a71a493e9c8",
@@ -386,7 +386,7 @@
       "modified": true
     },
     {
-      "path": "src/dolphin/ip/TCPTimer.c",
+      "path": "src/dolphin/ip/IPTcpTimer.c",
       "upstream_path": "src/ip/IPTcpTimer.c",
       "repository": "https://github.com/Cuyler36/dolsocketlibrary",
       "commit": "e02356692695e64429dd70dc421a4a71a493e9c8",
@@ -394,7 +394,7 @@
       "modified": true
     },
     {
-      "path": "src/dolphin/ip/TCPOutput.c",
+      "path": "src/dolphin/ip/IPTcpOutput.c",
       "upstream_path": "src/ip/IPTcpOutput.c",
       "repository": "https://github.com/Cuyler36/dolsocketlibrary",
       "commit": "e02356692695e64429dd70dc421a4a71a493e9c8",
@@ -402,7 +402,7 @@
       "modified": true
     },
     {
-      "path": "src/dolphin/ip/ICMP.c",
+      "path": "src/dolphin/ip/IPIcmp.c",
       "upstream_path": "src/ip/IPIcmp.c",
       "repository": "https://github.com/Cuyler36/dolsocketlibrary",
       "commit": "e02356692695e64429dd70dc421a4a71a493e9c8",
@@ -410,7 +410,7 @@
       "modified": true
     },
     {
-      "path": "src/dolphin/ip/PPP.c",
+      "path": "src/dolphin/ip/IPPPP.c",
       "upstream_path": "src/ip/IPPPP.c",
       "repository": "https://github.com/Cuyler36/dolsocketlibrary",
       "commit": "e02356692695e64429dd70dc421a4a71a493e9c8",
@@ -418,7 +418,7 @@
       "modified": true
     },
     {
-      "path": "src/dolphin/eth/ETHPackets.c",
+      "path": "src/dolphin/eth/eth.c",
       "upstream_path": "src/dolphin/src/eth/eth.c",
       "repository": "https://github.com/bfbbdecomp/bfbb",
       "commit": "8fb1c232addcacf44932c10c4cede41b43f98f40",
@@ -435,7 +435,7 @@
       ]
     },
     {
-      "path": "src/dolphin/ip/IPEtherReset.c",
+      "path": "src/dolphin/ip/IPEther.c",
       "upstream_path": "src/ip/IPEther.c",
       "repository": "https://github.com/Cuyler36/dolsocketlibrary",
       "commit": "e02356692695e64429dd70dc421a4a71a493e9c8",

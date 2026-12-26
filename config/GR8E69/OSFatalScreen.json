@@ -1,6 +1,6 @@
 {
   "id": "OSFatalScreen",
-  "source": "src/dolphin/os/OSFatalScreen.c",
+  "source": "src/dolphin/os/OSFatal.c",
   "category": "restored_library",
   "compiler_family": "GC",
   "compiler_version": "1.2.5n",
