@@ -121,7 +121,11 @@ void FnRunBlender::SetWeight(float w) {
 float FnRunBlender::UnknownZero() const { return 0; }
 
 // These two calculations are inlined in EvalVel2D. The separate entry points
-// below are still called directly by other methods.
+// below are still called directly by other methods. In the original these were
+// probably the methods themselves, inlined by -O3 (see FnTurnBlender.cpp): with
+// -finline-functions the ordinary methods give the same code here. Only the
+// constants that UnknownZero and the two Facing stand-ins represent are then missing,
+// because such small functions go to the end of the file.
 namespace RunCycle {
 static inline float CycleTime(float t, float start, float end) {
     float length = end - start;

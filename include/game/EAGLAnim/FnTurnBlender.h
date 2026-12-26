@@ -22,7 +22,7 @@ class FnTurnBlender : public FnAnim {
     bool BlendVel(float, float, float *) const;
 
   private:
-    void ComputeAlignQ(const float *, const float *, COORD4 &) const; // Stand-in; see FnTurnBlender.cpp.
+    void ComputeAlignQ(const float *, const float *, COORD4 &) const; // Name inferred; see FnTurnBlender.cpp.
     float CycleTime(float, float, float) const;
     int ComputeCycleIdx(float, float, float) const;
     void AlignCycleBeginEnd(int);

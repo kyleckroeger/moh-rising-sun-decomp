@@ -7,7 +7,8 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-finline-functions"
   ],
   "include_dirs": [
     "include/game",
@@ -139,10 +140,6 @@
     "sqrtf": "0x80270538",
     "ComputeBeginRootQ__CQ28EAGLAnim12FnRunBlenderR6COORD4": "0x80202994",
     "ComputeEndRootQ__CQ28EAGLAnim12FnRunBlenderR6COORD4": "0x802029c0",
-    "FreeBuffer__Q28EAGLAnim13ScratchBuffer": "0x801ecfb4",
-    "_Q28EAGLAnim17MemoryPoolManager.gMemoryManager": "0x802d2e5c",
-    "_vt.Q28EAGLAnim11FnAnimSuper": "0x802ec708",
-    "_12EAGLInternal.EAGLFree": "0x802d2e0c",
     "GetTargetCheckSum__CQ28EAGLAnim6FnAnim": "0x801ee140",
     "UseFPS__Q28EAGLAnim6FnAnimb": "0x801ee148",
     "GetLength__CQ28EAGLAnim6FnAnimRf": "0x801ee150",
@@ -155,7 +152,11 @@
     "GetPhaseChan__Q28EAGLAnim6FnAnim": "0x801ee1a0",
     "GetAttributes__CQ28EAGLAnim6FnAnim": "0x801ee1b8",
     "GetAnimatedBones__Q28EAGLAnim6FnAnimPQ28EAGLAnim8BoneMaskRiN22": "0x801ee1a8",
-    "GetAnimatedBonesAux__Q28EAGLAnim6FnAnimPQ28EAGLAnim8BoneMaskRiN22": "0x801ee1b0"
+    "GetAnimatedBonesAux__Q28EAGLAnim6FnAnimPQ28EAGLAnim8BoneMaskRiN22": "0x801ee1b0",
+    "FreeBuffer__Q28EAGLAnim13ScratchBuffer": "0x801ecfb4",
+    "_Q28EAGLAnim17MemoryPoolManager.gMemoryManager": "0x802d2e5c",
+    "_vt.Q28EAGLAnim11FnAnimSuper": "0x802ec708",
+    "_12EAGLInternal.EAGLFree": "0x802d2e0c"
   },
   "discarded_functions": [
     "ComputeAlignQ__CQ28EAGLAnim13FnTurnBlenderPCfT1R6COORD4"

@@ -6,6 +6,9 @@
 #include "EAGLAnim/ScratchBuffer.h"
 #include "EAGLAnim/RawPoseMath.h"
 
+// The library was built with -O3: the compiler wrote the large functions first and then the small ones, each group in
+// this order, and it inlined ComputeAlignQ in AlignCycleBeginEnd. The linker dropped ComputeAlignQ's own copy, of which
+// three constants are left. Its name is inferred.
 namespace EAGLAnim {
 static inline void Rotate(COORD4 &out, const COORD4 &v, const COORD4 &q) {
     float x2 = q.x + q.x, y2 = q.y + q.y, z2 = q.z + q.z;
@@ -17,6 +20,29 @@ static inline void Rotate(COORD4 &out, const COORD4 &v, const COORD4 &q) {
     out.z = v.x * (xz - wy) + v.y * (yz + wx) + v.z * (1.0f - (xx + yy));
     out.w = 1.0f;
 }
+static inline void Multiply(const COORD4 &a, const COORD4 &b, COORD4 &r) {
+    r.x = a.x * b.w - a.y * b.z + a.z * b.y + a.w * b.x;
+    r.y = a.x * b.z + a.y * b.w - a.z * b.x + a.w * b.y;
+    r.z = -a.x * b.y + a.y * b.x + a.z * b.w + a.w * b.z;
+    r.w = -a.x * b.x - a.y * b.y - a.z * b.z + a.w * b.w;
+}
+
+FnTurnBlender::FnTurnBlender()
+    : mAnims(0), mWeight(0), mNumAnims(0), mIdx(-100), mFreq(1), mPrevTime(0), mOffset(0),
+      mCycleIdx(-100), mInit(false) {
+    mFnAnims[0] = 0;
+    mFnAnims[1] = 0;
+    mType = static_cast<AnimTypeId::Type>(9);
+}
+
+FnTurnBlender::~FnTurnBlender() {
+    if (mNumAnims)
+        ScratchBuffer::GetScratchBuffer(1).FreeBuffer();
+    if (mAnims)
+        MemoryPoolManager::DeleteBlock(mAnims);
+}
+
+void FnTurnBlender::Eval(float, float time, float *pose) { EvalSQT(time, pose, 0); }
 
 bool FnTurnBlender::EvalSQT(float time, float *pose, const BoneMask *) {
     mPrevTime = time;
@@ -42,6 +68,7 @@ bool FnTurnBlender::EvalSQT(float time, float *pose, const BoneMask *) {
     AlignRootQ(pose);
     return true;
 }
+
 void FnTurnBlender::SetWeight(float w) {
     float freq;
     int idx = FloatToInt(w);
@@ -77,6 +104,9 @@ void FnTurnBlender::SetWeight(float w) {
         mOffset = freq / mFreq * (mPrevTime + mOffset) - mPrevTime;
     }
 }
+
+bool FnTurnBlender::EvalPhase(float, PhaseValue &) { return false; }
+
 bool FnTurnBlender::EvalVel2D(float time, float *vel) {
     mPrevTime = time;
     if (!mFnAnims[0])
@@ -123,6 +153,38 @@ bool FnTurnBlender::BlendVel(float t0, float t1, float *vel) const {
     return true;
 }
 
+int FnTurnBlender::ComputeCycleIdx(float t, float start, float end) const {
+    float length = end - start;
+    if (t < start) {
+        t = start - t;
+        return FloatToInt(t / length);
+    }
+    if (t >= end) {
+        t -= end;
+        return FloatToInt(t / length) + 1;
+    }
+    return 0;
+}
+
+void FnTurnBlender::AlignRootQ(float *sqt) const {
+    COORD4 out;
+    Multiply(*reinterpret_cast<COORD4 *>(sqt + 4), mAlignQ, out);
+    *reinterpret_cast<COORD4 *>(sqt + 4) = out;
+}
+
+void FnTurnBlender::ComputeAlignQ(const float *from, const float *to, COORD4 &q) const {
+    float dot = from[0] * to[0] + from[1] * to[1];
+    float len1 = sqrtf(from[0] * from[0] + from[1] * from[1]);
+    float len2 = sqrtf(to[0] * to[0] + to[1] * to[1]);
+    float cos2 = (dot / (len1 * len2) + 1.0f) * 0.5f;
+    q.x = 0;
+    q.y = sqrtf(1.0f - cos2);
+    q.z = 0;
+    q.w = sqrtf(cos2);
+    if (from[0] * to[1] - from[1] * to[0] > 0)
+        q.y = -q.y;
+}
+
 void FnTurnBlender::AlignCycleBeginEnd(int cycle) {
     if (!mInit) {
         mCycleIdx = -1;
@@ -136,10 +198,10 @@ void FnTurnBlender::AlignCycleBeginEnd(int cycle) {
         float begin[2], end[2];
         BlendBeginFacing(begin);
         BlendEndFacing(end);
-        AlignDirections(begin, end, q);
+        ComputeAlignQ(begin, end, q);
         if (mCycleIdx - 1 == cycle)
             q.y = -q.y;
-        MultiplyQ(&mAlignQ.x, &q.x, &result.x);
+        Multiply(mAlignQ, q, result);
         mAlignQ = result;
         mCycleIdx = cycle;
         static int i = 0;
@@ -159,6 +221,7 @@ void FnTurnBlender::AlignVel(float *vel) const {
     vel[0] = out.x;
     vel[1] = out.z;
 }
+
 bool FnTurnBlender::BlendBeginFacing(float *f) const {
     COORD4 q0, q1, q;
     static_cast<FnRunBlender *>(mFnAnims[0])->ComputeBeginRootQ(q0);
@@ -171,6 +234,7 @@ bool FnTurnBlender::BlendBeginFacing(float *f) const {
     printf("Facing: %g %g\n", f[0], f[1]);
     return true;
 }
+
 bool FnTurnBlender::BlendEndFacing(float *f) const {
     COORD4 q0, q1, q;
     static_cast<FnRunBlender *>(mFnAnims[0])->ComputeEndRootQ(q0);
@@ -183,43 +247,6 @@ bool FnTurnBlender::BlendEndFacing(float *f) const {
     printf("Facing: %g %g\n", f[0], f[1]);
     return true;
 }
-
-FnTurnBlender::FnTurnBlender()
-    : mAnims(0), mWeight(0), mNumAnims(0), mIdx(-100), mFreq(1), mPrevTime(0), mOffset(0),
-      mCycleIdx(-100), mInit(false) {
-    mFnAnims[0] = 0;
-    mFnAnims[1] = 0;
-    mType = static_cast<AnimTypeId::Type>(9);
-}
-FnTurnBlender::~FnTurnBlender() {
-    if (mNumAnims)
-        ScratchBuffer::GetScratchBuffer(1).FreeBuffer();
-    if (mAnims)
-        MemoryPoolManager::DeleteBlock(mAnims);
-}
-void FnTurnBlender::Eval(float, float time, float *pose) { EvalSQT(time, pose, 0); }
-bool FnTurnBlender::EvalPhase(float, PhaseValue &) { return false; }
-int FnTurnBlender::ComputeCycleIdx(float t, float start, float end) const {
-    float length = end - start;
-    if (t < start) {
-        t = start - t;
-        return FloatToInt(t / length);
-    }
-    if (t >= end) {
-        t -= end;
-        return FloatToInt(t / length) + 1;
-    }
-    return 0;
-}
-void FnTurnBlender::AlignRootQ(float *sqt) const {
-    COORD4 out;
-    MultiplyQ(sqt + 4, &mAlignQ.x, &out.x);
-    *reinterpret_cast<COORD4 *>(sqt + 4) = out;
-}
-
-// Stand-in for a function that the original linker dropped. Its three constants are left between those of the
-// constructor and CycleTime; they are AlignDirections'. FnRunBlender.cpp has the same three.
-void FnTurnBlender::ComputeAlignQ(const float *from, const float *to, COORD4 &q) const { AlignDirections(from, to, q); }
 
 float FnTurnBlender::CycleTime(float t, float start, float end) const {
     float length = end - start;

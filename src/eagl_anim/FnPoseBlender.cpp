@@ -4,8 +4,8 @@
 
 namespace EAGLAnim {
 // Stand-ins for six functions that the original linker dropped, two here and four before EvalSQT. Each has left a 0.0f
-// and a 1.0f, the constants of FastQuatBlendF4. They were probably steps of the blends below, small enough for -O3 to
-// inline every call (see BoneMask.cpp). What else they did is unknown.
+// and a 1.0f, the constants of FastQuatBlendF4. They stand where the compiler
+// writes functions that are too large for -O3 to inline (see FnTurnBlender.cpp). What else they did is unknown.
 void FnPoseBlender::UnknownBlend1(float w, const float *a, const float *b, float *out) { FastQuatBlendF4(w, a, b, out); }
 void FnPoseBlender::UnknownBlend2(float w, const float *a, const float *b, float *out) { FastQuatBlendF4(w, a, b, out); }
 
