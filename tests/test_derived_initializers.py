@@ -21,12 +21,19 @@ def original_bytes(image, address, size):
     return image.contents(section)[start:start + size]
 
 
-def routing_tables():
-    """The mixer's channel tables by name, as compiled in the file that uses them."""
-    image = Elf32((BUILD.parent / "units/sound_sfxrevc/compiled.elf").read_bytes())
+def unit_tables(unit, *names):
+    """Tables by name, as compiled in the file that uses them."""
+    image = Elf32((BUILD.parent / "units" / unit / "compiled.elf").read_bytes())
     symbols = {s["name"]: s for s in image.symbols()}
-    return {name: original_bytes(image, symbols[name]["address"], symbols[name]["size"])
-            for name in ("mapchannel", "tablecopyto")}
+    return {name: original_bytes(image, symbols[name]["address"], symbols[name]["size"]) for name in names}
+
+
+def routing_tables():
+    return unit_tables("sound_sfxrevc", "mapchannel", "tablecopyto")
+
+
+def sample_table():
+    return unit_tables("sound_eaxadecf", "_3Snd.xatablef")
 
 
 class DerivedInitializers(unittest.TestCase):
@@ -52,7 +59,7 @@ class DerivedInitializers(unittest.TestCase):
         self.assertEqual((gains / "sndcents.bin").read_bytes(), pitch)
         codes = [float(c * (4096 >> shift)) for shift in range(16)
                  for c in (*range(8), *range(-8, 0))]
-        self.assertEqual((gains / "_3Snd.xatablef.bin").read_bytes(), struct.pack(">256f", *codes))
+        self.assertEqual(sample_table()["_3Snd.xatablef"], struct.pack(">256f", *codes))
 
     def test_mixer_copies_cover_only_unrouted_outputs(self):
         tables = routing_tables()
@@ -106,7 +113,7 @@ class DerivedInitializers(unittest.TestCase):
     def test_independent_companion_layout(self):
         image = auxiliary("MOH3RDC.ELF")
         labels = unique_labels(image)
-        for name, table in routing_tables().items():
+        for name, table in {**routing_tables(), **sample_table()}.items():
             self.assertEqual(labels[name]["size"], len(table))
             self.assertEqual(table, original_bytes(image, labels[name]["address"], len(table)))
         for group in ("gains", "video_modes"):

@@ -11,8 +11,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from audit import load_target
 from formats import Elf32, verify_load_image, cstring
-from project_build import (object_record, progress, target_section, validate_object,
+from project_build import (compile_unit, object_record, progress, target_section, validate_object,
                            validate_shared_rodata, validate_units, verify_unit, write_context)
+from setup import setup
+from setup_compiler import setup_compiler
 from tool_runner import run
 
 
@@ -207,11 +209,43 @@ class SourceVerification(unittest.TestCase):
                         validate_object(Elf32(damaged), candidate)
 
     def test_destructor_group_requires_original_native_section_order(self):
-        # Any unit of several weak destructors will do; merging files keeps changing which ones exist.
-        unit = copy.deepcopy(next(u for u in self.by_name.values()
-                                  if u.get('linkonce_destructor') and len(u['functions']) > 1))
-        obj = (self.build / 'units' / unit['id'] / 'compiled.o').read_bytes()
-        first, second = unit['functions'][:2]
+        # Every group of destructors is now part of a whole file, so compile one of the game's own here.
+        kinds = 'CHierObject', 'CAnimObject'
+        symbols = {s['name']: s for s in self.original.symbols() if s['section']}
+        unit = {'id': 'destructor_group', 'compiler_version': '3.8.1', 'strip_unused': True,
+                'compiler_flags': ['-O2', '-G0', '-ffast-math', '-fno-exceptions', '-fno-implicit-templates'],
+                'include_dirs': ['include/game-containers', 'include/stlport-runtime', 'include/newlib-compiler',
+                                 'include/newlib', 'include/stlport-containers'],
+                'category': 'reconstructed_game', 'linkonce_destructor': True,
+                'sections': [{'name': '.text', 'address': '0x80288488', 'size': 232}],
+                'functions': [], 'discarded_functions': [], 'undefined_in_discarded_code': []}
+        names = ['MarkForDestruction__8ISubjecti', 'Destroy__13IDestructible', '_._9IObserver']
+        for kind in kinds:
+            name = f't7WeakPtr2Z{len(kind)}{kind}i8'
+            names.append(f'HandleEvent__{name}P8ISubject13ESubjectEvent')
+            destructor, table = symbols['_._' + name], symbols['_vt.' + name]
+            unit['functions'].append({'name': destructor['name'], 'address': hex(destructor['address']),
+                                      'size': destructor['size'], 'binding': 1})
+            unit['sections'].append({'name': '.gnu.linkonce.d._vt.' + name, 'address': hex(table['address']),
+                                     'size': table['size'], 'target_name': '.data'})
+        unit['externals'] = {name: hex(symbols[name]['address']) for name in names}
+        compilers = {'ProDG/3.8.1': setup_compiler('3.8.1', 'ProDG')}
+        with tempfile.TemporaryDirectory(dir=ROOT / 'build') as tmp:
+            def build(order):
+                work = Path(tmp) / order[0]
+                work.mkdir()
+                source = Path(tmp) / (order[0] + '.cpp')
+                source.write_text('#include "TargetTypes.h"\n' + ''.join(
+                    f'class {kind};\nextern template void WeakPtr<{kind}, 8>::HandleEvent(ISubject *, ESubjectEvent);\n'
+                    f'inline template class WeakPtr<{kind}, 8>;\n' for kind in order))
+                compile_unit(dict(unit, source=str(source)), self.original, setup(), compilers, work)
+                return (work / 'compiled.o').read_bytes()
+
+            obj = build(kinds[::-1])  # The original's order, which also links.
+            validate_object(Elf32(obj), unit)
+            with self.assertRaisesRegex(ValueError, 'destructor order'):
+                build(kinds)
+        first, second = unit['functions']
         first['address'], second['address'] = second['address'], first['address']
         with self.assertRaisesRegex(ValueError, 'destructor order'):
             validate_object(Elf32(obj), unit)
@@ -351,22 +385,35 @@ class SourceVerification(unittest.TestCase):
             validate_units(self.original, units)
 
     def test_private_context_dependency_scope_rejected(self):
-        unit = self.by_name['OSInterrupt']
-        validate_units(self.original, [unit])
-        for change in ('file', 'binding', 'address', 'missing_scope'):
-            with self.subTest(change=change):
-                damaged = copy.deepcopy(unit)
-                if change == 'file':
-                    damaged['original_file'] = 'OSError.c'
-                elif change == 'binding':
-                    damaged['local_externals'] = []
-                elif change == 'address':
-                    value = int(damaged['externals']['ExternalInterruptHandler'], 16)
-                    damaged['externals']['ExternalInterruptHandler'] = hex(value + 4)
-                else:
-                    del damaged['original_file']
-                with self.assertRaises(ValueError):
-                    validate_units(self.original, [damaged])
+        # Files keep absorbing the units they belong to, so none is named here. Without the file's
+        # symbol index, only the scope of the private name can reject the damage.
+        plain = {'id', 'source', 'category', 'compiler_version', 'compiler_flags', 'include_dirs', 'strip_unused',
+                 'sections', 'functions', 'externals', 'discarded_functions', 'undefined_in_discarded_code',
+                 'original_file', 'local_externals', 'original_file_index'}
+        units = [{k: v for k, v in u.items() if k != 'original_file_index'} for u in self.units
+                 if u.get('local_externals') and u.get('original_file') and set(u) <= plain
+                 and not any('shared_from' in s for s in u['sections'])][:12]
+        self.assertTrue(units)
+        for unit in units:
+            validate_units(self.original, [unit])
+            private = unit['local_externals'][0]
+            for change, reason in (('file', 'External is not an original definition'),
+                                   ('binding', 'External is not an original definition'),
+                                   ('address', 'External is not an original definition'),
+                                   ('missing_scope', 'Private external dependency scope is missing')):
+                with self.subTest(unit=unit['id'], change=change):
+                    damaged = copy.deepcopy(unit)
+                    if change == 'file':
+                        damaged['original_file'] = 'OSError.c'
+                    elif change == 'binding':
+                        damaged['local_externals'] = []
+                    elif change == 'address':
+                        value = int(damaged['externals'][private], 16)
+                        damaged['externals'][private] = hex(value + 4)
+                    else:
+                        del damaged['original_file']
+                    with self.assertRaisesRegex(ValueError, reason):
+                        validate_units(self.original, [damaged])
 
     def test_partial_function_range_rejected(self):
         units = copy.deepcopy(self.units)
