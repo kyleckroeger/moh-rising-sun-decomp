@@ -209,7 +209,7 @@ class MovieShellTests(unittest.TestCase):
                 self.assertEqual(r.rd(FONT + 32), 0x12345678)
 
     def test_slow_moh(self):
-        for r in self.machines("slow_moh"):
+        for r in self.machines("shell_slow_moh"):
             r.at("MathFunClamp__H1Zf_X01X01X01_X01",
                  lambda: r.fw(1, max(r.fr(2), min(r.fr(1), r.fr(3)))))
             r.at("BSObjectTriggerEvent__FP8BSObjectUsPvT0b",

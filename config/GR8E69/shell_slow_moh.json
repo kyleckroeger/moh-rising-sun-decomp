@@ -1,30 +1,42 @@
 {
-  "id": "slow_moh",
+  "id": "shell_slow_moh",
   "source": "src/shell/slow_moh.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
       "address": "0x80171d38",
-      "size": 740
+      "size": 744
     },
     {
       "name": ".rodata",
-      "address": "0x802ac534",
-      "size": 36
+      "address": "0x802ac470",
+      "size": 232
+    },
+    {
+      "name": ".data",
+      "address": "0x802c52b0",
+      "size": 28
     }
   ],
   "functions": [
@@ -45,31 +57,21 @@
       "address": "0x80171eb8",
       "size": 356,
       "binding": 1
+    },
+    {
+      "name": "SelectSystems__15ParticleTweakerf",
+      "address": "0x8017201c",
+      "size": 4,
+      "binding": 1
     }
   ],
   "externals": {
     "MathFunClamp__H1Zf_X01X01X01_X01": "0x8027aa30",
-    "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90",
-    "g_slowMohRampIn": "0x802c52b0",
-    "g_slowMohHold": "0x802c52b4",
-    "g_slowMohRampOut": "0x802c52b8",
-    "g_slowMohScalar": "0x802c52bc",
-    "g_slowMohTimer": "0x802c52c0",
-    "g_slowMohCrntScalar": "0x802c52c4",
-    "g_pSlowMohBSObject": "0x802c52c8"
+    "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "slow_moh.cpp",
   "original_file_index": 1486,
-  "evidence": "docs/research/frontend-profile-reset.md",
-  "local_externals": [
-    "g_slowMohRampIn",
-    "g_slowMohHold",
-    "g_slowMohRampOut",
-    "g_slowMohScalar",
-    "g_slowMohTimer",
-    "g_slowMohCrntScalar",
-    "g_pSlowMohBSObject"
-  ]
+  "evidence": "docs/research/frontend-profile-reset.md"
 }

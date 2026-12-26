@@ -1,10 +1,24 @@
+// slow_moh.cpp: the slow motion effect, which scales the frame time through a ramp in, a hold and a ramp out.
 // AI-assisted GR8E69 reconstruction. See docs/research/frontend-profile-reset.md.
+#include "profile.h"
+#include <map>
+#include "GameObjects.h"
 #include "ScriptTimers.h"
 
 template <class T> T MathFunClamp(T, T, T);
-extern float g_slowMohRampIn, g_slowMohHold, g_slowMohRampOut;
-extern float g_slowMohScalar, g_slowMohTimer, g_slowMohCrntScalar;
-extern BSObject *g_pSlowMohBSObject;
+
+float g_slowMohRampIn = 10.0f;
+float g_slowMohHold = 450.0f;
+float g_slowMohRampOut = 10.0f;
+float g_slowMohScalar = 0.1f;
+float g_slowMohTimer = 0.0f;
+float g_slowMohCrntScalar = 1.0f;
+BSObject *g_pSlowMohBSObject = 0;
+
+class ParticleTweaker {
+  public:
+    void SelectSystems(float);
+};
 
 void SlowMOH_Start(float rampIn, float hold, float rampOut, float scale, BSObject *owner) {
     rampIn = MathFunClamp(rampIn, 0.0f, 600.0f);
@@ -52,3 +66,6 @@ void SlowMOH_Update(float &delta) {
     if (g_slowMohCrntScalar != 1.0f)
         delta *= g_slowMohCrntScalar;
 }
+
+// The object file marks place this empty method here, at the end of the file.
+void ParticleTweaker::SelectSystems(float) {}

@@ -80,8 +80,6 @@ storage pathService
 storage pathTimer
 storage pathCleanup
 storage _14Moh3SoundEvent.s_paused
-storage g_slowMohTimer
-storage g_pSlowMohBSObject
 storage g_pAlliedIcon
 storage g_pJapaneseIcon
 storage g_pSmallAlliedIcon
