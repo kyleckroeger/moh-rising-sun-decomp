@@ -9,7 +9,7 @@ static inline CMatrix &InitMatrix(CMatrix &matrix) {
     return matrix;
 }
 
-// Like PlayerFacing.h, retaining the reference returned by the inline constructor.
+// Keeps the reference returned by the inline constructor.
 static inline void RotatePlayerView(CMatrix &matrix, const CVector3 &axis, float angle) {
     CMatrix storage;
     CMatrix &rotation = InitMatrix(storage);

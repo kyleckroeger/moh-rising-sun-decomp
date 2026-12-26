@@ -53,9 +53,9 @@ instruction scheduling, switch layout, and inlining.
 
 ## Behavior and scoped views
 
-`RealmcTaskUpdate.h` models only the fields and virtual slots used by these
-updates. Its views are separate from the existing public/interface fragments;
-they are not complete allocation layouts or recovered original member names.
+The first version of these updates used views of only the fields and virtual
+slots they needed. `RealmcGCInterface.h` and `Realmc.h` now hold the full
+classes; their member names are still inferred.
 The task-manager vptr is at `+0x4c`, with StartTask and EndTask at virtual slots
 8 and 16. Task state/substate are at `+8/+12`, the card ID at `+0x14`, result at
 `+0x18`, and notification enable at `+0x1c`.
