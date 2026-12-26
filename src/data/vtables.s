@@ -866,20 +866,6 @@ begin_table _vt.Q34EALA9Character8Sequence
     task_types promote=8Sequence
 end_table _vt.Q34EALA9Character8Sequence
 
-begin_table _vt.Q34EALA9Character8Sentinel.8ISubject, -8
-    method MarkForDestruction__8ISubjecti
-    method _._Q34EALA9Character8Sentinel, -8
-    method Destroy__13IDestructible
-end_table _vt.Q34EALA9Character8Sentinel.8ISubject
-
-begin_table _vt.Q34EALA9Character8Sentinel
-    task_evaluate type=8Sentinel, busy=8Sentinel, pose=8Sentinel
-    task_motion
-    method Dump__Q34EALA9Character8SentinelUi
-    task_messages
-    task_types
-end_table _vt.Q34EALA9Character8Sentinel
-
 begin_table _vt.Q34EALA9Character10Transition.8ISubject, -8
     method MarkForDestruction__8ISubjecti
     method _._Q34EALA9Character10Transition, -8

@@ -157,7 +157,7 @@ pool_\address:
 .irp addr, 80299154, 802993f0, 8029aa78, 8029b154, 8029b264, 8029c870, 8029cae8
     pool \addr, BadAlloc
 .endr
-.irp addr, 8029cb18, 8029d068, 8029e260, 802a0180, 802a207c, 802a4998, 802a7a58, 802a9e30
+.irp addr, 8029d068, 8029e260, 802a0180, 802a207c, 802a4998, 802a7a58, 802a9e30
     pool \addr, BadAlloc
 .endr
 .irp addr, 802aa1b8, 802aa458, 802ab900, 802acf70, 802acfd8, 802ad4e8, 802b5e30
