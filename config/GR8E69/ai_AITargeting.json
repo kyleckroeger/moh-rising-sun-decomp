@@ -7,7 +7,6 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates",
     "-fno-static-dtors",
     "-DGAME_WHOLE_FILE"
   ],
@@ -55,6 +54,30 @@
       "name": ".ctors",
       "address": "0x80295a70",
       "size": 4
+    },
+    {
+      "name": ".gnu.linkonce.t._M_erase__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZ19_LocationTargetInfoZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZ19_LocationTargetInfoZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZ19_LocationTargetInfoPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCiZ19_LocationTargetInfo",
+      "address": "0x80285ec8",
+      "size": 88,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._M_insert__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZ19_LocationTargetInfoZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZ19_LocationTargetInfoZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZ19_LocationTargetInfoPQ24_STL18_Rb_tree_node_baseT1RCQ24_STLt4pair2ZCiZ19_LocationTargetInfoT1",
+      "address": "0x80285f20",
+      "size": 340,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.insert_unique__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZ19_LocationTargetInfoZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZ19_LocationTargetInfoZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZ19_LocationTargetInfoRCQ24_STLt4pair2ZCiZ19_LocationTargetInfo",
+      "address": "0x80286074",
+      "size": 280,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.insert_unique__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZ19_LocationTargetInfoZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZ19_LocationTargetInfoZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZ19_LocationTargetInfoGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCiZ19_LocationTargetInfoZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCiZ19_LocationTargetInfoRCQ24_STLt4pair2ZCiZ19_LocationTargetInfo",
+      "address": "0x8028618c",
+      "size": 616,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -311,6 +334,30 @@
       "binding": 0
     },
     {
+      "name": "_M_erase__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZ19_LocationTargetInfoZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZ19_LocationTargetInfoZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZ19_LocationTargetInfoPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCiZ19_LocationTargetInfo",
+      "address": "0x80285ec8",
+      "size": 88,
+      "binding": 1
+    },
+    {
+      "name": "_M_insert__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZ19_LocationTargetInfoZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZ19_LocationTargetInfoZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZ19_LocationTargetInfoPQ24_STL18_Rb_tree_node_baseT1RCQ24_STLt4pair2ZCiZ19_LocationTargetInfoT1",
+      "address": "0x80285f20",
+      "size": 340,
+      "binding": 1
+    },
+    {
+      "name": "insert_unique__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZ19_LocationTargetInfoZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZ19_LocationTargetInfoZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZ19_LocationTargetInfoRCQ24_STLt4pair2ZCiZ19_LocationTargetInfo",
+      "address": "0x80286074",
+      "size": 280,
+      "binding": 1
+    },
+    {
+      "name": "insert_unique__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZ19_LocationTargetInfoZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZ19_LocationTargetInfoZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZ19_LocationTargetInfoGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCiZ19_LocationTargetInfoZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCiZ19_LocationTargetInfoRCQ24_STLt4pair2ZCiZ19_LocationTargetInfo",
+      "address": "0x8028618c",
+      "size": 616,
+      "binding": 1
+    },
+    {
       "name": "_._12CAITargeting",
       "address": "0x802863f4",
       "size": 52,
@@ -333,10 +380,7 @@
     "DistanceXY__C8CVector3RC8CVector3": "0x8007bd44",
     "RotateAboutZ__8CVector3f": "0x8007bc68",
     "CheckCollisionLineToEnvironment__15CAIFilterGlobalRC8CVector3T1P10ISceneNodeT3": "0x800d8a84",
-    "_M_erase__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZ19_LocationTargetInfoZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZ19_LocationTargetInfoZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZ19_LocationTargetInfoPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCiZ19_LocationTargetInfo": "0x80285ec8",
     "memset": "0x80266778",
-    "insert_unique__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZ19_LocationTargetInfoZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZ19_LocationTargetInfoZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZ19_LocationTargetInfoGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCiZ19_LocationTargetInfoZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCiZ19_LocationTargetInfoRCQ24_STLt4pair2ZCiZ19_LocationTargetInfo": "0x8028618c",
-    "_Rebalance_for_erase__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_baseN22": "0x8027de58",
     "__builtin_delete": "0x801a8990",
     "GetGlobalListStart__9CAIObject": "0x800d9e48",
     "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90",
@@ -353,6 +397,12 @@
   "weak_copies": [
     "Log__2AIP9CAIObjectPce",
     "_vt.9CAIModule",
-    "_._9CAIModule"
+    "_._9CAIModule",
+    "_Rotate_left__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
+    "_Rotate_right__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
+    "_Rebalance__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
+    "_M_decrement__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base",
+    "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base",
+    "_Rebalance_for_erase__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_baseN22"
   ]
 }
