@@ -282,7 +282,6 @@ pool 802a0ca8, Buffer, MorphOps, BadAlloc
 pool 802a1780, Buffer, MorphOps, BadAlloc
 pool 802a01a8, Buffer, MorphOps, Volume, CrcHeader
 pool 802aa1e0, Buffer, MorphOps, Volume, CrcHeader
-pool 802bb5ec, GCBuffer, AnimationBuffer, ModelView, Camera, LightBlock, Parameters
 pool 802bb7d0, GCBuffer, AnimationBuffer, ModelView, Camera, LightBlock, Parameters
 pool 802bdaa8, GCBuffer, GCBuffer
 pool 802a8c68, Buffer, BadAlloc, Memory, Sphere, MorphOps, Frustum, RightHand, CrcHeader
@@ -406,7 +405,6 @@ pool 8029a400, CrcHeader, Buffer, MorphOps, BadAlloc, CrcHeader
 pool 802a8200, CrcHeader, Memory, BadAlloc, Sphere
 pool 80297cfc, FEImage
 pool 80298568, FEImage
-pool 802bb694, MVMatrix, ViewMatrix, LightSources, Coordinates, Normals
 pool 802bb878, MVMatrix, ViewMatrix, LightSources, Coordinates, Normals
 
 
@@ -416,10 +414,8 @@ pool 802bb878, MVMatrix, ViewMatrix, LightSources, Coordinates, Normals
 
 
 
-pool 802bb724, CheckCoord, CheckNormal, CheckUV0
 pool 802bb908, CheckCoord, CheckNormal, CheckUV0
 pool 80298510, FEGroup, FEListBox
-pool 802bb6d4, Texture, State, CheckList
 pool 802bb8b8, Texture, State, CheckList
 pool 802bbb34, Texture, State, CheckList, CheckCoord, CheckColour, CheckUV0
 pool 802bbcac, Texture, State, CheckList, CheckCoord, CheckNormal, CheckUV0

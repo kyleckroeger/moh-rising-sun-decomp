@@ -50,7 +50,7 @@ def exercise(r, unit, mask, fog, reset):
 class SkinLighting(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.names = ["eagl_skin_lit", "eagl_playerskin_lit"]
+        cls.names = ["eagl_moh3_skin_littextureobjectfog", "eagl_playerskin_lit"]
         if not all((native(name) / "compiled.elf").exists() for name in cls.names):
             raise unittest.SkipTest("Build both skin lighting units first")
         _, ppc.original = ppc.load_target()
@@ -59,7 +59,7 @@ class SkinLighting(unittest.TestCase):
     def test_skins(self):
         for name in self.names:
             unit = json.loads((ppc.ROOT / "config/GR8E69" / (name + ".json")).read_text())
-            want_fog = name == "eagl_skin_lit"
+            want_fog = name == "eagl_moh3_skin_littextureobjectfog"
             for mask in range(8):
                 for reset in (False, True):
                     with self.subTest(name=name, mask=mask, reset=reset):

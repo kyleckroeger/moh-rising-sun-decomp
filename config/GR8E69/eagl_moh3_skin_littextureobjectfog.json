@@ -1,37 +1,42 @@
 {
-  "id": "eagl_skin_render",
-  "source": "src/eagl/eagl_skin_render.cpp",
+  "id": "eagl_moh3_skin_littextureobjectfog",
+  "source": "src/eagl/Moh3_Skin_LitTextureObjectFog.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
     "include/dolphin-sn",
     "include/newlib-compiler",
     "include/newlib",
-    "include/dolphin-sdk"
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
-      "address": "0x801d6be8",
-      "size": 948
+      "address": "0x801d6628",
+      "size": 2420
     },
     {
       "name": ".rodata",
-      "address": "0x802bb7b0",
-      "size": 32
+      "address": "0x802bb5ec",
+      "size": 484
     },
     {
       "name": ".data",
-      "address": "0x802cd744",
-      "size": 4
+      "address": "0x802cd6e8",
+      "size": 224
     },
     {
       "name": ".bss",
@@ -46,6 +51,12 @@
     }
   ],
   "functions": [
+    {
+      "name": "CompBlock000Moh3_Skin_LitTextureObjectFog__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData",
+      "address": "0x801d6628",
+      "size": 1472,
+      "binding": 0
+    },
     {
       "name": "RenderMoh3_Skin_LitTextureObjectFog__FPQ24EAGL7GeoPrim",
       "address": "0x801d6be8",
@@ -66,40 +77,44 @@
     }
   ],
   "externals": {
+    "SkinGeneratePosAndNormalMatrices": "0x801eb800",
+    "Get__Q24EAGL6Device": "0x801db480",
+    "GetCurrentRenderContext__CQ24EAGL6Device": "0x801db43c",
+    "GetFogEnable__CQ24EAGL26RenderContextExtensionBaseRb": "0x801dd020",
+    "SetFogEnable__Q24EAGL26RenderContextExtensionBaseb": "0x801dcffc",
+    "GXSetNumChans": "0x802464b8",
+    "GXSetChanMatColor": "0x802463c8",
+    "GXSetChanAmbColor": "0x802462d8",
+    "GXInitLightColor": "0x80246250",
+    "TransformPoint__CQ24EAGL9TransformRC6COORD4R6COORD4": "0x801e1c0c",
+    "GXInitLightPos": "0x80246224",
+    "GXLoadLightObjImm": "0x8024625c",
+    "GXSetChanCtrl": "0x802464f4",
+    "SetPS2StyleOverBright__Q24EAGL8TevStagebT1": "0x801e1690",
+    "Use__CQ24EAGL21GeoPrimStateExtension": "0x801dea70",
+    "SetCurrentVertex__Q24EAGL21GeoPrimStateExtensionUiUi": "0x801dee90",
+    "Use__Q24EAGL3TAR": "0x801e0b38",
+    "SetHardware__Q24EAGL8TevStage": "0x801e1044",
+    "GXCallDisplayList": "0x80248990",
     "_37GeoPrim_Moh3_Skin_LitTextureObjectFog.gIdentifier": "0x8045272c",
-    "_37GeoPrim_Moh3_Skin_LitTextureObjectFog.gDefaultPCode": "0x802cd748",
     "_37GeoPrim_Moh3_Skin_LitTextureObjectFog.gLastVolatileSource": "0x80452730",
     "_37GeoPrim_Moh3_Skin_LitTextureObjectFog.gVolatileData": "0x80452734",
     "_37GeoPrim_Moh3_Skin_LitTextureObjectFog.gNoUploadsConstantSize": "0x80452738",
     "_37GeoPrim_Moh3_Skin_LitTextureObjectFog.gNoUploadsVariableSize": "0x8045273c",
     "ProcessPCode__12EAGLInternalRQ212EAGLInternal9PCodeDataPQ24EAGL7GeoPrimi": "0x801e5ae8",
-    "GXSetChanAmbColor": "0x802462d8",
-    "GXSetChanMatColor": "0x802463c8",
     "ResetToDefault__Q24EAGL8TevStage": "0x801e11bc",
     "ResetTexCoordGens__Q24EAGL12TARExtension": "0x801e0f60",
-    "staticdata.1290": "0x802cd754",
     "GXClearVtxDesc": "0x80243bf8",
     "GXSetVtxDesc": "0x80243370",
     "SetAttributeFormat__Q24EAGL21GeoPrimStateExtensioni7_GXAttr10_GXCompCnt11_GXCompTypeUc": "0x801df348",
     "SetTexCoordGen__Q24EAGL12TARExtension13_GXTexCoordID13_GXTexGenType12_GXTexGenSrcUiUcUi": "0x801e0ef8",
     "SetNumTexGens__Q24EAGL12TARExtensioni": "0x801e0ecc",
-    "GXSetNumChans": "0x802464b8",
-    "SetCurrentVertex__Q24EAGL21GeoPrimStateExtensionUiUi": "0x801dee90",
     "SetArray__Q24EAGL12RenderMethod7_GXAttrPvUc": "0x801dd938",
-    "CompBlock000Moh3_Skin_LitTextureObjectFog__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData": "0x801d6628",
     "_12EAGLInternal.CurrentVariation": "0x802cdae0",
-    "Moh3_Skin_LitTextureObjectFog_FieldNames": "0x802cd6e8",
-    "Moh3_Skin_LitTextureObjectFog_FieldSizes": "0x802cd718",
     "__Q24EAGL12RenderMethodPFPQ24EAGL7GeoPrim_vPPcPiPc": "0x801dd910"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
-  "original_file_index": 2557,
   "original_file": "Moh3_Skin_LitTextureObjectFog.cpp",
-  "local_externals": [
-    "staticdata.1290",
-    "CompBlock000Moh3_Skin_LitTextureObjectFog__FRQ212EAGLInternal9PCodeDataRQ212EAGLInternal10StaticData",
-    "Moh3_Skin_LitTextureObjectFog_FieldNames",
-    "Moh3_Skin_LitTextureObjectFog_FieldSizes"
-  ]
+  "original_file_index": 2557
 }
