@@ -205,7 +205,9 @@ class SourceVerification(unittest.TestCase):
                         validate_object(Elf32(damaged), candidate)
 
     def test_destructor_group_requires_original_native_section_order(self):
-        unit = copy.deepcopy(self.by_name['ai_OperationDestructors'])
+        # Any unit of several weak destructors will do; merging files keeps changing which ones exist.
+        unit = copy.deepcopy(next(u for u in self.by_name.values()
+                                  if u.get('linkonce_destructor') and len(u['functions']) > 1))
         obj = (self.build / 'units' / unit['id'] / 'compiled.o').read_bytes()
         first, second = unit['functions'][:2]
         first['address'], second['address'] = second['address'], first['address']

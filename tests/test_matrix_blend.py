@@ -109,7 +109,7 @@ class MatrixBlendTests(unittest.TestCase):
         ppc.symbols = {s["name"]: s for s in ppc.original.symbols() if s["section"]}
 
     def paired(self, name, fn, cases):
-        unit = ROOT / ("ai_MatrixBlend" + name)
+        unit = ROOT / ("ai_" + name)
         if not (unit / "compiled.elf").exists():
             self.skipTest("Build " + unit.name + " first")
         for case in cases:
@@ -117,11 +117,11 @@ class MatrixBlendTests(unittest.TestCase):
                 self.assertEqual(fn(Run(), case), fn(Run(unit), case))
 
     def test_operator(self):
-        self.paired("Operator", create, [1, 3, 7])
+        self.paired("Operations", create, [1, 3, 7])
 
     def test_triangles(self):
         triangles = [(0, 1, 2), (3, 2, 1)]
-        self.paired("", select, [
+        self.paired("MatrixBlend", select, [
             ((0.25, 0.25), triangles, (0, (0.5, 0.25, 0.25))),
             ((0.75, 0.75), triangles, (1, (0.5, 0.25, 0.25))),
             ((0.25, 0.5), [(0, 2, 1)], (0, (0.25, 0.5, 0.25))),

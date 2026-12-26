@@ -1,0 +1,975 @@
+{
+  "id": "ai_Operations",
+  "source": "src/eala/Operations.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8008a7e8",
+      "size": 13112
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029c870",
+      "size": 628
+    },
+    {
+      "name": ".bss",
+      "address": "0x80303220",
+      "size": 64,
+      "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q34EALA9Character11TurnOperand",
+      "address": "0x802e3538",
+      "size": 80,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q34EALA9Character18MatrixBlendOperand",
+      "address": "0x802e3588",
+      "size": 80,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q34EALA9Character15WeightedOperand",
+      "address": "0x802e35d8",
+      "size": 80,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q34EALA9Character13SimpleOperand",
+      "address": "0x802e3628",
+      "size": 80,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q34EALA9Character26AuthoredTransitionOperator",
+      "address": "0x802e3678",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q34EALA9Character14ScriptOperator",
+      "address": "0x802e36b8",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q34EALA9Character12TurnOperator",
+      "address": "0x802e36f8",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q34EALA9Character19LinearBlendOperator",
+      "address": "0x802e3738",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q34EALA9Character19MatrixBlendOperator",
+      "address": "0x802e3778",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q34EALA9Character17SelectionOperator",
+      "address": "0x802e37b8",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q34EALA9Character14RandomOperator",
+      "address": "0x802e37f8",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q34EALA9Character16SequenceOperator",
+      "address": "0x802e3838",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q34EALA9Character17CompoundOperation",
+      "address": "0x802e3878",
+      "size": 72,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q34EALA9Character19TransitionOperation",
+      "address": "0x802e38c0",
+      "size": 72,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q34EALA9Character16MessageOperation",
+      "address": "0x802e3908",
+      "size": 72,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q34EALA9Character18AnimationOperation",
+      "address": "0x802e3950",
+      "size": 72,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q44EALA9Character9Operation7Operand",
+      "address": "0x802e39e0",
+      "size": 80,
+      "target_name": ".data"
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295a10",
+      "size": 4
+    },
+    {
+      "name": ".gnu.linkonce.t._._Q34EALA9Character18AnimationOperation",
+      "address": "0x80280b98",
+      "size": 104,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._Q34EALA9Character16MessageOperation",
+      "address": "0x80280c00",
+      "size": 52,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._Q34EALA9Character19TransitionOperation",
+      "address": "0x80280c34",
+      "size": 104,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._Q34EALA9Character16SequenceOperator",
+      "address": "0x80280c9c",
+      "size": 52,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._Q34EALA9Character14RandomOperator",
+      "address": "0x80280cd0",
+      "size": 52,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._Q34EALA9Character17SelectionOperator",
+      "address": "0x80280d04",
+      "size": 104,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._Q34EALA9Character19MatrixBlendOperator",
+      "address": "0x80280d6c",
+      "size": 132,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._Q34EALA9Character19LinearBlendOperator",
+      "address": "0x80280df0",
+      "size": 104,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._Q34EALA9Character12TurnOperator",
+      "address": "0x80280e58",
+      "size": 104,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._Q34EALA9Character14ScriptOperator",
+      "address": "0x80280ec0",
+      "size": 52,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._Q34EALA9Character26AuthoredTransitionOperator",
+      "address": "0x80280ef4",
+      "size": 52,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._Q34EALA9Character13SimpleOperand",
+      "address": "0x80280f28",
+      "size": 120,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._Q34EALA9Character15WeightedOperand",
+      "address": "0x80280fa0",
+      "size": 120,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._Q34EALA9Character18MatrixBlendOperand",
+      "address": "0x80281018",
+      "size": 120,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._Q34EALA9Character11TurnOperand",
+      "address": "0x80281090",
+      "size": 120,
+      "target_name": ".text"
+    }
+  ],
+  "functions": [
+    {
+      "name": "size_of__Q34EALA9Character18AnimationOperationi",
+      "address": "0x8008a7e8",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "Eval__Q34EALA9Character18AnimationOperationRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5StateUiPQ34EALA9Character4Task",
+      "address": "0x8008a824",
+      "size": 244,
+      "binding": 1
+    },
+    {
+      "name": "__ls__FRQ29Serialize3AnyRQ34EALA9Character6Opcode",
+      "address": "0x8008a918",
+      "size": 188,
+      "binding": 1
+    },
+    {
+      "name": "Serialize__Q34EALA9Character18AnimationOperationRQ29Serialize3Any",
+      "address": "0x8008a9d4",
+      "size": 484,
+      "binding": 1
+    },
+    {
+      "name": "Eval__Q34EALA9Character16MessageOperationRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5StateUiPQ34EALA9Character4Task",
+      "address": "0x8008abb8",
+      "size": 152,
+      "binding": 1
+    },
+    {
+      "name": "Serialize__Q34EALA9Character16MessageOperationRQ29Serialize3Any",
+      "address": "0x8008ac50",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "Eval__Q34EALA9Character19TransitionOperationRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5StateUiPQ34EALA9Character4Task",
+      "address": "0x8008ac54",
+      "size": 164,
+      "binding": 1
+    },
+    {
+      "name": "Serialize__Q34EALA9Character19TransitionOperationRQ29Serialize3Any",
+      "address": "0x8008acf8",
+      "size": 360,
+      "binding": 1
+    },
+    {
+      "name": "_._Q34EALA9Character17CompoundOperation",
+      "address": "0x8008ae60",
+      "size": 220,
+      "binding": 1
+    },
+    {
+      "name": "size_of__Q34EALA9Character17CompoundOperationi",
+      "address": "0x8008af3c",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "Eval__Q34EALA9Character17CompoundOperationRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5StateUiPQ34EALA9Character4Task",
+      "address": "0x8008af48",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "IsAuthoredTransition__Q34EALA9Character17CompoundOperationUiUi",
+      "address": "0x8008af98",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "Serialize__Q34EALA9Character17CompoundOperationRQ29Serialize3Any",
+      "address": "0x8008afd0",
+      "size": 144,
+      "binding": 1
+    },
+    {
+      "name": "Eval__Q34EALA9Character16SequenceOperatorRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5StateUiPQ34EALA9Character4TaskiPPQ44EALA9Character9Operation7Operand",
+      "address": "0x8008b060",
+      "size": 904,
+      "binding": 1
+    },
+    {
+      "name": "Serialize__Q34EALA9Character16SequenceOperatorRQ29Serialize3Any",
+      "address": "0x8008b3e8",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "Eval__Q34EALA9Character14RandomOperatorRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5StateUiPQ34EALA9Character4TaskiPPQ44EALA9Character9Operation7Operand",
+      "address": "0x8008b3ec",
+      "size": 332,
+      "binding": 1
+    },
+    {
+      "name": "Serialize__Q34EALA9Character14RandomOperatorRQ29Serialize3Any",
+      "address": "0x8008b538",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "Eval__Q34EALA9Character17SelectionOperatorRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5StateUiPQ34EALA9Character4TaskiPPQ44EALA9Character9Operation7Operand",
+      "address": "0x8008b53c",
+      "size": 200,
+      "binding": 1
+    },
+    {
+      "name": "Serialize__Q34EALA9Character17SelectionOperatorRQ29Serialize3Any",
+      "address": "0x8008b604",
+      "size": 288,
+      "binding": 1
+    },
+    {
+      "name": "size_of__Q34EALA9Character19MatrixBlendOperatori",
+      "address": "0x8008b724",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "Eval__Q34EALA9Character19MatrixBlendOperatorRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5StateUiPQ34EALA9Character4TaskiPPQ44EALA9Character9Operation7Operand",
+      "address": "0x8008b730",
+      "size": 1284,
+      "binding": 1
+    },
+    {
+      "name": "Serialize__Q34EALA9Character19MatrixBlendOperatorRQ29Serialize3Any",
+      "address": "0x8008bc34",
+      "size": 724,
+      "binding": 1
+    },
+    {
+      "name": "size_of__Q34EALA9Character19LinearBlendOperatori",
+      "address": "0x8008bf08",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "Eval__Q34EALA9Character19LinearBlendOperatorRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5StateUiPQ34EALA9Character4TaskiPPQ44EALA9Character9Operation7Operand",
+      "address": "0x8008bf14",
+      "size": 1228,
+      "binding": 1
+    },
+    {
+      "name": "Serialize__Q34EALA9Character19LinearBlendOperatorRQ29Serialize3Any",
+      "address": "0x8008c3e0",
+      "size": 444,
+      "binding": 1
+    },
+    {
+      "name": "Eval__Q34EALA9Character12TurnOperatorRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5StateUiPQ34EALA9Character4TaskiPPQ44EALA9Character9Operation7Operand",
+      "address": "0x8008c59c",
+      "size": 752,
+      "binding": 1
+    },
+    {
+      "name": "Serialize__Q34EALA9Character12TurnOperatorRQ29Serialize3Any",
+      "address": "0x8008c88c",
+      "size": 288,
+      "binding": 1
+    },
+    {
+      "name": "Eval__Q34EALA9Character14ScriptOperatorRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5StateUiPQ34EALA9Character4TaskiPPQ44EALA9Character9Operation7Operand",
+      "address": "0x8008c9ac",
+      "size": 200,
+      "binding": 1
+    },
+    {
+      "name": "Serialize__Q34EALA9Character14ScriptOperatorRQ29Serialize3Any",
+      "address": "0x8008ca74",
+      "size": 264,
+      "binding": 1
+    },
+    {
+      "name": "Eval__Q34EALA9Character26AuthoredTransitionOperatorRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5StateUiPQ34EALA9Character4TaskiPPQ44EALA9Character9Operation7Operand",
+      "address": "0x8008cb7c",
+      "size": 776,
+      "binding": 1
+    },
+    {
+      "name": "IsAuthoredTransition__Q34EALA9Character26AuthoredTransitionOperatorUiUi",
+      "address": "0x8008ce84",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "Serialize__Q34EALA9Character26AuthoredTransitionOperatorRQ29Serialize3Any",
+      "address": "0x8008cea4",
+      "size": 116,
+      "binding": 1
+    },
+    {
+      "name": "Serialize__Q44EALA9Character9Operation7OperandRQ29Serialize3Any",
+      "address": "0x8008cf18",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "Serialize__Q34EALA9Character13SimpleOperandRQ29Serialize3Any",
+      "address": "0x8008cf44",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "Serialize__Q34EALA9Character15WeightedOperandRQ29Serialize3Any",
+      "address": "0x8008cf64",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "Serialize__Q34EALA9Character18MatrixBlendOperandRQ29Serialize3Any",
+      "address": "0x8008cfb8",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "GetTaskAngle__Q34EALA9Character11TurnOperandRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5StateUiPQ34EALA9Character4Task",
+      "address": "0x8008d030",
+      "size": 236,
+      "binding": 1
+    },
+    {
+      "name": "GetTaskDuration__Q34EALA9Character11TurnOperandRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5StateUiPQ34EALA9Character4Task",
+      "address": "0x8008d11c",
+      "size": 220,
+      "binding": 1
+    },
+    {
+      "name": "Serialize__Q34EALA9Character11TurnOperandRQ29Serialize3Any",
+      "address": "0x8008d1f8",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x8008d24c",
+      "size": 1296,
+      "binding": 0
+    },
+    {
+      "name": "_._Q44EALA9Character9Operation7Operand",
+      "address": "0x8008d75c",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "AsSimpleOperand__Q44EALA9Character9Operation7Operand",
+      "address": "0x8008d7d4",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AsWeightedOperand__Q44EALA9Character9Operation7Operand",
+      "address": "0x8008d7dc",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AsMatrixBlendOperand__Q44EALA9Character9Operation7Operand",
+      "address": "0x8008d7e4",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AsTurnOperand__Q44EALA9Character9Operation7Operand",
+      "address": "0x8008d7ec",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "__Q34EALA9Character18AnimationOperationRCQ212Serializable6NoInit",
+      "address": "0x8008d7f4",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "SizeOf__CQ34EALA9Character18AnimationOperation",
+      "address": "0x8008d808",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "ClassName__CQ34EALA9Character18AnimationOperation",
+      "address": "0x8008d82c",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "__Q34EALA9Character16MessageOperationRCQ212Serializable6NoInit",
+      "address": "0x8008d838",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "SizeOf__CQ34EALA9Character16MessageOperation",
+      "address": "0x8008d84c",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "ClassName__CQ34EALA9Character16MessageOperation",
+      "address": "0x8008d854",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "__Q34EALA9Character19TransitionOperationRCQ212Serializable6NoInit",
+      "address": "0x8008d860",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "SizeOf__CQ34EALA9Character19TransitionOperation",
+      "address": "0x8008d874",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "ClassName__CQ34EALA9Character19TransitionOperation",
+      "address": "0x8008d87c",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "__Q34EALA9Character17CompoundOperationRCQ212Serializable6NoInit",
+      "address": "0x8008d888",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "SizeOf__CQ34EALA9Character17CompoundOperation",
+      "address": "0x8008d89c",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "ClassName__CQ34EALA9Character17CompoundOperation",
+      "address": "0x8008d8c0",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "__Q34EALA9Character16SequenceOperatorRCQ212Serializable6NoInit",
+      "address": "0x8008d8cc",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "SizeOf__CQ34EALA9Character16SequenceOperator",
+      "address": "0x8008d8e0",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "ClassName__CQ34EALA9Character16SequenceOperator",
+      "address": "0x8008d8e8",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "__Q34EALA9Character14RandomOperatorRCQ212Serializable6NoInit",
+      "address": "0x8008d8f4",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "SizeOf__CQ34EALA9Character14RandomOperator",
+      "address": "0x8008d908",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "ClassName__CQ34EALA9Character14RandomOperator",
+      "address": "0x8008d910",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "__Q34EALA9Character17SelectionOperatorRCQ212Serializable6NoInit",
+      "address": "0x8008d91c",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "SizeOf__CQ34EALA9Character17SelectionOperator",
+      "address": "0x8008d930",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "ClassName__CQ34EALA9Character17SelectionOperator",
+      "address": "0x8008d938",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "__Q34EALA9Character19MatrixBlendOperatorRCQ212Serializable6NoInit",
+      "address": "0x8008d944",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "SizeOf__CQ34EALA9Character19MatrixBlendOperator",
+      "address": "0x8008d958",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "ClassName__CQ34EALA9Character19MatrixBlendOperator",
+      "address": "0x8008d97c",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "__Q34EALA9Character19LinearBlendOperatorRCQ212Serializable6NoInit",
+      "address": "0x8008d988",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "SizeOf__CQ34EALA9Character19LinearBlendOperator",
+      "address": "0x8008d99c",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "ClassName__CQ34EALA9Character19LinearBlendOperator",
+      "address": "0x8008d9c0",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "__Q34EALA9Character12TurnOperatorRCQ212Serializable6NoInit",
+      "address": "0x8008d9cc",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "SizeOf__CQ34EALA9Character12TurnOperator",
+      "address": "0x8008d9e0",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "ClassName__CQ34EALA9Character12TurnOperator",
+      "address": "0x8008d9e8",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "__Q34EALA9Character14ScriptOperatorRCQ212Serializable6NoInit",
+      "address": "0x8008d9f4",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "SizeOf__CQ34EALA9Character14ScriptOperator",
+      "address": "0x8008da08",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "ClassName__CQ34EALA9Character14ScriptOperator",
+      "address": "0x8008da10",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "__Q34EALA9Character26AuthoredTransitionOperatorRCQ212Serializable6NoInit",
+      "address": "0x8008da1c",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "SizeOf__CQ34EALA9Character26AuthoredTransitionOperator",
+      "address": "0x8008da30",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "ClassName__CQ34EALA9Character26AuthoredTransitionOperator",
+      "address": "0x8008da38",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "__Q34EALA9Character13SimpleOperandRCQ212Serializable6NoInit",
+      "address": "0x8008da44",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "SizeOf__CQ34EALA9Character13SimpleOperand",
+      "address": "0x8008da58",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "ClassName__CQ34EALA9Character13SimpleOperand",
+      "address": "0x8008da60",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "AsSimpleOperand__Q34EALA9Character13SimpleOperand",
+      "address": "0x8008da6c",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "__Q34EALA9Character15WeightedOperandRCQ212Serializable6NoInit",
+      "address": "0x8008da70",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "SizeOf__CQ34EALA9Character15WeightedOperand",
+      "address": "0x8008da84",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "ClassName__CQ34EALA9Character15WeightedOperand",
+      "address": "0x8008da8c",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "AsWeightedOperand__Q34EALA9Character15WeightedOperand",
+      "address": "0x8008da98",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "__Q34EALA9Character18MatrixBlendOperandRCQ212Serializable6NoInit",
+      "address": "0x8008da9c",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "SizeOf__CQ34EALA9Character18MatrixBlendOperand",
+      "address": "0x8008dab0",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "ClassName__CQ34EALA9Character18MatrixBlendOperand",
+      "address": "0x8008dab8",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "AsMatrixBlendOperand__Q34EALA9Character18MatrixBlendOperand",
+      "address": "0x8008dac4",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "__Q34EALA9Character11TurnOperandRCQ212Serializable6NoInit",
+      "address": "0x8008dac8",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "SizeOf__CQ34EALA9Character11TurnOperand",
+      "address": "0x8008dadc",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "ClassName__CQ34EALA9Character11TurnOperand",
+      "address": "0x8008dae4",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "AsTurnOperand__Q34EALA9Character11TurnOperand",
+      "address": "0x8008daf0",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "_GLOBAL_.I.size_of__Q34EALA9Character18AnimationOperationi",
+      "address": "0x8008daf4",
+      "size": 44,
+      "binding": 0
+    },
+    {
+      "name": "_._Q34EALA9Character18AnimationOperation",
+      "address": "0x80280b98",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "_._Q34EALA9Character16MessageOperation",
+      "address": "0x80280c00",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "_._Q34EALA9Character19TransitionOperation",
+      "address": "0x80280c34",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "_._Q34EALA9Character16SequenceOperator",
+      "address": "0x80280c9c",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "_._Q34EALA9Character14RandomOperator",
+      "address": "0x80280cd0",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "_._Q34EALA9Character17SelectionOperator",
+      "address": "0x80280d04",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "_._Q34EALA9Character19MatrixBlendOperator",
+      "address": "0x80280d6c",
+      "size": 132,
+      "binding": 1
+    },
+    {
+      "name": "_._Q34EALA9Character19LinearBlendOperator",
+      "address": "0x80280df0",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "_._Q34EALA9Character12TurnOperator",
+      "address": "0x80280e58",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "_._Q34EALA9Character14ScriptOperator",
+      "address": "0x80280ec0",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "_._Q34EALA9Character26AuthoredTransitionOperator",
+      "address": "0x80280ef4",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "_._Q34EALA9Character13SimpleOperand",
+      "address": "0x80280f28",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "_._Q34EALA9Character15WeightedOperand",
+      "address": "0x80280fa0",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "_._Q34EALA9Character18MatrixBlendOperand",
+      "address": "0x80281018",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "_._Q34EALA9Character11TurnOperand",
+      "address": "0x80281090",
+      "size": 120,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "rand": "0x80265c98",
+    "Create__Q34EALA9Character8PlaybackRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5StateUiPQ34EALA9Character4TaskUiPCcfUi": "0x800891b4",
+    "AssignOpcodes__Q34EALA9Character8PlaybackUiPQ34EALA9Character6Opcode": "0x80089244",
+    "Create__Q34EALA9Character7MessageRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5StateUiPQ34EALA9Character4Task": "0x80088838",
+    "Create__Q34EALA9Character4JumpRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5StateUiPQ34EALA9Character4TaskUiUi": "0x800871b4",
+    "_vt.Q34EALA9Character9Operation": "0x802e3998",
+    "__dl__12SerializablePv": "0x801ac458",
+    "__ls__FRQ29Serialize3AnyRP12Serializable": "0x801ac6c8",
+    "Create__Q34EALA9Character8SequenceRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5StateUiPQ34EALA9Character4Task": "0x8008dd58",
+    "AddTask__Q34EALA9Character8SequenceGQ34EALA8Resourcet7Pointer1ZQ34EALA9Character4Task": "0x8008ddc0",
+    "Assign__Q34EALA9Character7MessageRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character4Task": "0x80088904",
+    "Reparent__Q34EALA9Character4TaskPQ34EALA9Character4Task": "0x8008fac0",
+    "Assign__Q34EALA9Character4JumpRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character4Task": "0x8008729c",
+    "Current__Q34EALA9Character13Choreographer": "0x8007fd10",
+    "reserve__Q24_STLt6vector2ZQ44EALA9Character11MatrixBlend11SubTaskInfoZQ24_STLt9allocator1ZQ44EALA9Character11MatrixBlend11SubTaskInfoUi": "0x8028082c",
+    "__builtin_new": "0x801a8910",
+    "__builtin_delete": "0x801a8990",
+    "Create__Q34EALA9Character11MatrixBlendRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5StateUiPQ34EALA9Character4TaskPCcT4PQ34EALA9Character19MatrixBlendOperatoriPQ44EALA9Character11MatrixBlend11SubTaskInfo": "0x800877b8",
+    "reserve__Q24_STLt6vector2ZQ44EALA9Character11LinearBlend11SubTaskInfoZQ24_STLt9allocator1ZQ44EALA9Character11LinearBlend11SubTaskInfoUi": "0x802809bc",
+    "Create__Q34EALA9Character11LinearBlendRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5StateUiPQ34EALA9Character4TaskPCciPQ44EALA9Character11LinearBlend11SubTaskInfo": "0x800868a0",
+    "Create__Q34EALA9Character4TurnRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5StateUiPQ34EALA9Character4Task": "0x8008f5dc",
+    "Assign__Q34EALA9Character4TurnRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character4Taskfff": "0x8008f798",
+    "EvalSubstate__Q34EALA9Character5StateUiPQ34EALA9Character4Task": "0x80084d18",
+    "IsAuthoredTransition__Q44EALA9Character9Operation8OperatorUiUi": "0x80280b4c",
+    "GetDefaultPose__Q34EALA9Character9Operation": "0x80280b88",
+    "IsAuthoredTransition__Q34EALA9Character9OperationUiUi": "0x80280b90",
+    "__pure_virtual": "0x8026c80c",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character18AnimationOperation": "0x802e3b98",
+    "memset": "0x80266778",
+    "Register__21IRegisterSerializablePCcP21IRegisterSerializable": "0x801ac93c",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character16MessageOperation": "0x802e3b80",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character19TransitionOperation": "0x802e3b68",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character17CompoundOperation": "0x802e3b50",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character16SequenceOperator": "0x802e3b38",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character14RandomOperator": "0x802e3b20",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character17SelectionOperator": "0x802e3b08",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character19MatrixBlendOperator": "0x802e3af0",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character19LinearBlendOperator": "0x802e3ad8",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character12TurnOperator": "0x802e3ac0",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character14ScriptOperator": "0x802e3aa8",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character26AuthoredTransitionOperator": "0x802e3a90",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character13SimpleOperand": "0x802e3a78",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character15WeightedOperand": "0x802e3a60",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character18MatrixBlendOperand": "0x802e3a48",
+    "_vt.t20RegisterSerializable1ZQ34EALA9Character11TurnOperand": "0x802e3a30",
+    "free": "0x80265cf8",
+    "_vt.Q44EALA9Character9Operation8Operator": "0x802e3bb0"
+  },
+  "discarded_functions": [
+    "UnknownBeforeGetTaskDuration__Q34EALA9Character11TurnOperand"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "Operations.cpp",
+  "original_file_index": 640
+}

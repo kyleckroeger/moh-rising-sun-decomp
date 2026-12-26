@@ -73,7 +73,7 @@ class OperationDestruction(unittest.TestCase):
         self.exercise("OperationBase", base, base)
         for name, offsets in [("AnimationOperation", (20,)), ("MessageOperation", ()),
                               ("TransitionOperation", (12,))]:
-            self.exercise("OperationDestructors", TAG + str(len(name)) + name, base, offsets)
+            self.exercise("Operations", TAG + str(len(name)) + name, base, offsets)
 
     def test_operators(self):
         self.exercise("OperatorDestructor", OPERATOR, OPERATOR)
@@ -81,9 +81,9 @@ class OperationDestruction(unittest.TestCase):
                               ("MatrixBlend", (12, 4)), ("LinearBlend", (4,)), ("Turn", (4,)),
                               ("Script", ()), ("AuthoredTransition", ())]:
             name = kind + "Operator"
-            self.exercise("OperationDestructors", TAG + str(len(name)) + name, OPERATOR, offsets)
+            self.exercise("Operations", TAG + str(len(name)) + name, OPERATOR, offsets)
 
     def test_operands(self):
         for kind in ("Simple", "Weighted", "MatrixBlend", "Turn"):
             name = kind + "Operand"
-            self.exercise("OperationDestructors", TAG + str(len(name)) + name, OPERAND)
+            self.exercise("Operations", TAG + str(len(name)) + name, OPERAND)

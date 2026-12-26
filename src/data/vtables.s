@@ -762,17 +762,6 @@ begin_table _vt.Q34EALA9Character13PoolAllocator
     method _._Q34EALA9Character13PoolAllocator
 end_table _vt.Q34EALA9Character13PoolAllocator
 
-begin_table _vt.Q44EALA9Character9Operation7Operand
-    method Serialize__Q44EALA9Character9Operation7OperandRQ29Serialize3Any
-    method __pure_virtual
-    method __pure_virtual
-    method _._Q44EALA9Character9Operation7Operand
-    method AsSimpleOperand__Q44EALA9Character9Operation7Operand
-    method AsWeightedOperand__Q44EALA9Character9Operation7Operand
-    method AsMatrixBlendOperand__Q44EALA9Character9Operation7Operand
-    method AsTurnOperand__Q44EALA9Character9Operation7Operand
-end_table _vt.Q44EALA9Character9Operation7Operand
-
 begin_table _vt.Q44EALA9Character9Operation8Operator
     method __pure_virtual
     method __pure_virtual

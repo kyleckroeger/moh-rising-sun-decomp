@@ -737,18 +737,18 @@ promotes the target. It forwards the target's events only during the final evalu
 `AnimationOperation`, `MessageOperation`, `TransitionOperation` and `CompoundOperation` evaluate to a task; a
 compound holds an `Operation::Operator` and its `Operation::Operand`s. Slot orders, offsets and method names come
 from the tables and symbols; member names and `SerializedString`, `SerializedBlock` and their relatives are inferred.
-The class's small virtuals (`SizeOf`, `ClassName`, the `NoInit` constructors, `As*Operand`) follow the file's
-static initialization in the image and their strings lead its `.rodata`, as class-inline definitions would. They are
-written out of line here in that order, so their unit owns the strings. The header's `#pragma interface` keeps the tables and the implicit
-destructors, which the image holds in linkonce storage, out of these units. [`MatrixBlendOperator::Eval`](../src/eala/MatrixBlendOperator.cpp)
+The classes' small virtuals (`SizeOf`, `ClassName`, the `NoInit` constructors, `As*Operand`) follow the file's
+static initialization in the image and their strings lead its `.rodata`, because they are defined in the classes.
+[`Operations.cpp`](../src/eala/Operations.cpp) is one unit with its class tables, its startup code and the 15 implicit
+destructors that the image holds in linkonce storage. `MatrixBlendOperator::Eval`
 reserves one subtask entry per operand. It obtains both coordinates through separate
 virtual queries and evaluates each operand before passing the vector to the factory.
-The word at `0x8029cadc`, between
-the script string and `GetTaskDuration`'s zero at `0x8029cae0`, has no reference in the image and no unit owns it.
+The word at `0x8029cadc`, between the script string and `GetTaskDuration`'s zero at `0x8029cae0`, belongs to a stripped
+function; the file has a [stand-in](WholeFiles.md#stand-ins) for it.
 
-The AI-assisted operation lifetime fragments cover 19 functions at
+The operations' lifetime code covers 19 functions at
 `0x80280b54..0x8028113c`. The base returns zero for the default pose and
-false for an authored transition. `OperationDestructors.cpp` instantiates
+false for an authored transition. `Operations.cpp` emits
 the 15 implicit destructors and class tables in `CharacterOperation.h`.
 Their [native sections](Progress.md#native-sn-destructor-sections) follow
 the original function order. `CharacterOperationBase.h` keeps the base

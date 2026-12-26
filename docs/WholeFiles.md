@@ -40,6 +40,7 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `DoMMGPointCheck` in `bsbifunc.cpp` | Its message, `"DoMMGPointCheck is deprecated!\n"`. Frontline has the function. |
 | `RemovedFunction` in `bsbifunc.cpp` | A `1.0f` and a `0.0f` after `BIFunc_BotDoneReloading`'s `-1.0f`. |
 | `AnimShape::StepToPreviousFrame` in `anim_texture.cpp` | A `-1.0f` right after `StepToNextFrame`'s `1.0f`. |
+| `TurnOperand::UnknownBeforeGetTaskDuration` in `Operations.cpp` | A `0.0f` between the string of `ScriptOperator::Eval` and the constant of `GetTaskDuration`. |
 | `CAIPhysics::GetPosition` in `AIPhysics.cpp` | A `1.0f` between the constants of `UpdatePositionFrom` and `CalculateDirectionsFromCoord`. |
 | `CAILocomotion::GetArbitraryPoint` in `AILocomotion.cpp` | A `1.0f` between the constants of `UpdateArbitraryPoint` and `GetCurrentObjectivePosition`. |
 | Six `RemovedFunction`s in `bullet.cpp` | `1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1` between the constants of `Shutdown` and `GetPosition`; a function never repeats one of its own. |
