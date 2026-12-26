@@ -255,12 +255,12 @@ with `w = 1`, leaving the source records untouched. If a closest node
 does not contain its point, the routine looks up the containing area
 before saving the link indices. The copy helper is inferred.
 
-[`WalkToCoverPoint`](../src/ai/CoverpointWalk.cpp) matches 1,164 code bytes
+[`WalkToCoverPoint`](../src/ai/CoverpointBehavior.cpp) matches 1,164 code bytes
 at `0x800f1f08` and a 52-byte constant pool. Passing the position and move
 target by reference to the distance helper preserves the load order in
 the approach and collision checks.
 
-[`ChooseCoverPointByType`](../src/ai/CoverpointByType.cpp) matches 1,068
+[`ChooseCoverPointByType`](../src/ai/CoverpointBehavior.cpp) matches 1,068
 code bytes at `0x800f2bac` and 20 read-only bytes. It normalizes the approach
 vector before testing the direction against 0.38 or −0.38. Selector zero
 reverses the earlier distance comparison, so an ordinary finite candidate

@@ -151,7 +151,7 @@ class BotPaths(unittest.TestCase):
             return r.trace
 
         for aggression, order in [(0, [5, 4, 6]), (1, [6]), (2, [0, 1, 6])]:
-            self.check('CoverpointChoose', run)
+            self.check('CoverpointBehavior', run)
 
     def test_abandon_before_arrival(self):
         def run(r):
@@ -170,7 +170,7 @@ class BotPaths(unittest.TestCase):
             (0, 0, 0, 1, 1, 0), (AREA, 0, 1, 1, 1, 1), (AREA, 0, 0, 1, 0, 2),
             (AREA, 1, 1, 1, 0, 1), (AREA, 1, 0, 0, 1, 1)
         ]:
-            self.check('CoverpointUsefulness', run)
+            self.check('CoverpointBehavior', run)
 
     def cover_list(self, r, points):
         # The STLport sentinel follows the first word of the list object.
@@ -205,7 +205,7 @@ class BotPaths(unittest.TestCase):
             (2, 1, 1, 0, 20, GOAL), (0, 1, 1, 0, 4, 0), (1, 1, 1, 0, 20, AREA),
             (0, 0, 1, 0, 20, AREA), (0, 1, 2, 0, 20, AREA), (0, 1, 1, 1, 20, AREA)
         ]:
-            self.check('CoverpointNearest', run)
+            self.check('CoverpointBehavior', run)
 
     def test_rolling_cover_updates(self):
         def run(r):
@@ -227,7 +227,7 @@ class BotPaths(unittest.TestCase):
             return r.trace
 
         for multiplayer, coop, counts in [(0, 0, [3, 6]), (1, 0, [2, 3]), (0, 1, [2, 3])]:
-            self.check('CoverpointRange', run)
+            self.check('CoverpointBehavior', run)
 
     def test_bot_cover_record(self):
         def run(r):
@@ -359,7 +359,7 @@ class BotPaths(unittest.TestCase):
 
         for x, y, expected in [(3, 0, [1, 6]), (0, 15, [2, 6]), (0, 5, [3, 6]),
                                (-12, 0, [4, 6]), (-2, 0, [5, 6]), (5, 0, [])]:
-            self.check('CoverpointByType', run)
+            self.check('CoverpointBehavior', run)
 
     def test_capability_gate(self):
         def run(r):
@@ -373,7 +373,7 @@ class BotPaths(unittest.TestCase):
 
         for arrived, style, expected in [(0, 1, [1, 6, 10]), (1, 2, [1, 2, 3, 6, 7, 10]),
                                          (1, 4, [1, 6, 7, 10]), (1, 5, [1, 6, 7, 10])]:
-            self.check('CoverpointCapabilities', run)
+            self.check('CoverpointBehavior', run)
 
     def test_walk_events(self):
         def run(r):
@@ -412,7 +412,7 @@ class BotPaths(unittest.TestCase):
             (1.5, 0, 0, [55]), (1.5, 1, 0, []), (0.8, 0, 0, [57]),
             (0.2, 0, 0, [54]), (1, 0, 1, [60]), (4, 0, 0, [])
         ]:
-            self.check('CoverpointWalk', run)
+            self.check('CoverpointBehavior', run)
 
     def test_edge_pairing(self):
         def run(r):

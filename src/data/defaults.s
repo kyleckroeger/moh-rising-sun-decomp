@@ -101,7 +101,6 @@ storage g_iAIObjectCount
 storage g_paioAIObjectListStart
 storage _9CAIStatus.s_paioAttacker
 storage _9CAIStatus.s_pTarget
-storage g_CoverpointsOutOfAreaValid
 storage g_iGermanCreationQueueHeadIndex
 storage g_iGermanCreationQueueTailIndex
 storage g_iNumGermansQueuedThisFrame

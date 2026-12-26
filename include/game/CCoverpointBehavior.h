@@ -24,8 +24,8 @@ class CCoverpointBehavior : public CBehavior {
     virtual void StopBehavior(bool);
     virtual void ReleaseResources();
     virtual int GetCapabilities(ECapability);
-    virtual int GetType();
-    virtual BSObject *GetScriptObject();
+    virtual int GetType() { return 4; }
+    virtual BSObject *GetScriptObject() { return coverScript; }
     CCoverPoint *ChooseCoverpoint();
     CCoverPoint *ChooseCoverPoint(ECoverPointSelectionType, const ISceneNode *, float, float);
     void CheckCoverpointUsefulness();
