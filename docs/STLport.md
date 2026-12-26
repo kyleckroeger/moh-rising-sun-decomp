@@ -1,5 +1,9 @@
 # STLport: verified tree helpers and container instantiations
 
+> **Where these are now.** Most of the instances below started as units of their own, and this page keeps their
+> evidence. The game files that use them now emit and own them, counted as game code; see "Template instances" in
+> [WholeFiles.md](WholeFiles.md). Those left in [containers](../src/stlport/containers/) wait for their file.
+
 **192 functions compile to 71,452 matching code bytes**: six
 `_STL::_Rb_global<bool>` helpers (1,764 bytes) and 186 container/algorithm instantiations
 (69,688 bytes). The helpers provide shared red-black-tree rotation, rebalancing

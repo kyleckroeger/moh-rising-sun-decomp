@@ -299,7 +299,6 @@
   "original_file": "draw_context.cpp",
   "original_file_index": 1271,
   "weak_copies": [
-    "GetSlot__7CMatrixUi",
-    "clear__Q24_STLt10_List_base2Z22PathFindingNetworkLinkZQ24_STLt9allocator1Z22PathFindingNetworkLink"
+    "GetSlot__7CMatrixUi"
   ]
 }

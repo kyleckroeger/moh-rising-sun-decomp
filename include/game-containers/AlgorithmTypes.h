@@ -2,25 +2,7 @@
 // Member/helper names and source factoring are reconstruction choices; see docs/GameAlgorithms.md.
 #ifndef MOH_GAME_ALGORITHM_TYPES_H
 #define MOH_GAME_ALGORITHM_TYPES_H
-#include "ContainerTypes.h"
 #include "../game/ScoreInfo.h"
-class SortByTeamAndScore {
-    int field_00;
-
-  public:
-    bool operator()(const HandlerLeaderboard::Player &a,
-                    const HandlerLeaderboard::Player &b) const {
-        if (field_00 >= 0 && a.field_18 != b.field_18)
-            return a.field_18 == field_00;
-        if (a.field_10 != b.field_10)
-            return a.field_10 > b.field_10;
-        if (a.field_0c != b.field_0c)
-            return a.field_0c < b.field_0c;
-        if (a.field_1c != b.field_1c)
-            return a.field_1c < b.field_1c;
-        return a.field_14 < b.field_14;
-    }
-};
 #include "../game/CMatrix.h"
 #include "../game/DrawCommand.h"
 struct DrawCommandData {

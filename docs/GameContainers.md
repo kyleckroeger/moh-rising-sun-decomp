@@ -1,5 +1,9 @@
 # Game-container storage and behavior evidence
 
+> **Where these are now.** Most of the instances below started as units of their own, and this page keeps their
+> evidence. The game files that use them now emit and own them, counted as game code; see "Template instances" in
+> [WholeFiles.md](WholeFiles.md). Those left in [containers](../src/stlport/containers/) wait for their file.
+
 This batch adds **44 STLport container functions (16,592 code bytes)** and the
 **256-byte `PathFindingNetwork` copy constructor**. Each complete generated
 function matches its original symbol, binding, address, size, instructions and
@@ -15,7 +19,7 @@ historical translation-unit boundaries.
 
 ## Scope of the declarations
 
-[ContainerTypes.h](../include/game-containers/ContainerTypes.h) is an intentionally
+[ContainerTypes.h](../include/game-containers/ContainerTypes.h), now cut down to the one type still needed, was an intentionally
 scoped representation for these operations. Original mangled symbols establish
 the type names, template arguments and copy-constructor signatures. Node
 allocation sizes, value offsets, complete copy sequences, vector strides and

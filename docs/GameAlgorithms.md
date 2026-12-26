@@ -1,5 +1,9 @@
 # Game algorithms and observer evidence
 
+> **Where these are now.** Most of the instances below started as units of their own, and this page keeps their
+> evidence. The game files that use them now emit and own them, counted as game code; see "Template instances" in
+> [WholeFiles.md](WholeFiles.md). Those left in [containers](../src/stlport/containers/) wait for their file.
+
 This extension adds **56 STLport functions (21,284 code bytes)** and **nine
 weak-pointer event handlers (648 game-code bytes)**. The library algorithms use
 the pinned, attributed STLport 4.5.3 source; the game declarations and handlers
