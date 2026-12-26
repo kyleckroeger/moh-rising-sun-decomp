@@ -1,6 +1,6 @@
 {
-  "id": "sound_sover_time",
-  "source": "src/sound/ea/sover_time.cpp",
+  "id": "sound_stimerem",
+  "source": "src/sound/ea/stimerem.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
@@ -38,6 +38,6 @@
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
-  "original_file": "sover.c",
-  "original_file_index": 3205
+  "original_file": "stimerem.c",
+  "original_file_index": 3132
 }

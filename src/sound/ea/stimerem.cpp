@@ -1,4 +1,4 @@
-// Adapted from the Frontline reconstruction of sover.c (CC0).
+// SNDtimeremaining (stimerem.c), adapted from the Frontline reconstruction, where it is in sover.c (CC0).
 // See docs/research/frontline-batch.md for attribution and GR8E69 evidence.
 #include "SNDGlobals.h"
 

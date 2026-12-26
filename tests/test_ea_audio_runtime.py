@@ -328,7 +328,7 @@ class AudioRuntime(unittest.TestCase):
                 self.assertEqual(memory(r, BUF, 128), expected)
 
     def test_remaining_voice_time(self):
-        for r in self.runs(EXACT / "sound_sover_time"):
+        for r in self.runs(EXACT / "sound_stimerem"):
             voices(r, [(1, 2, 3)] * 2)
             r.at("SNDVOICEI_get__Fi", lambda: 0 if r.rr(3) == 17 else -1)
 
