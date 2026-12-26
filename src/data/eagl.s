@@ -158,7 +158,6 @@ clear_object _Q28EAGLAnim17MemoryPoolManager.gSizeFreeList, 256*4
     end_object \name\()_DefaultPCode
     material_storage \name
 .endm
-single_draw SingleDrawTexture, 1
 
 begin_object Particle_FieldSizes
     .long 16,64,64,12,6,8,88,60
