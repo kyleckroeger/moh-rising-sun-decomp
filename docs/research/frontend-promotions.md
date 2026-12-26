@@ -10,7 +10,7 @@ current source units replace those comparisons in the reconstruction.
 | [frontend_FEPackage](feng-lifecycle.md) | 1 | 1,144 | Handle positive track lengths first in both looping modes. The group case precedes the two list box cases. |
 | [frontend_shellManager](../Frontend.md#shell-resources-and-drawing) | 1 | 824 | Keeping a reference to the local sprite reproduces the argument setup before `DrawQuadNoTex`. |
 | [mainloop_intro_play](../GameLoop.md#movie-comparisons) | 1 | 596 | Both legal movie cases enable playback during loading before clearing the skip flag. |
-| [frontend_packageHandlerEvents](frontend-screens.md) | 1 | 476 | The settings word is addressed through the multiplayer block. |
+| [frontend_packageHandler](frontend-screens.md) | 1 | 476 | The settings word is addressed through the multiplayer block. |
 | [frontend_FEKeyTrack](feng-animation-lists.md) | 3 | 460 | Walk until there is no successor or the current key reaches the requested time. Insert after existing equal-time keys. |
 | [fetypenode_fields](feng-packages.md) | 4 | 408 | The existing `FEMinList::AddTail` helper preserves the list-relative tail load. |
 | [frontend_shellManager](frontend-screens.md) | 1 | 124 | Uses the same multiplayer block as the co-op handler. |

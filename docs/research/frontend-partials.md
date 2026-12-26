@@ -56,7 +56,7 @@ are not in the symbol table.
 - [`frontend_MemoryCardPopup`](frontend-popup-list.md) now links both methods.
   The original file's local guards and event slots are resolved by their
   existing names and file index, so the earlier static can stay separate.
-- `frontend_packageHandlerEvents` also links with the original file’s local guard symbols.
+- `frontend_packageHandler` also links with the original file’s local guard symbols.
   [The multiplayer profile event](frontend-menu-events.md#comparison-boundaries-and-checks)
   now builds with the preceding tick and its own static hashes.
 

@@ -59,11 +59,11 @@ The complete generated string pools are placed at the original addresses:
 | Fragment | Pool address | Bytes |
 | --- | --- | ---: |
 | `handler_briefing_events` | `0x802b4fb8` | 128 |
-| `frontend_packageHandlerEvents` | `0x802b0ca0` | 264 |
+| `frontend_packageHandler` | `0x802b0ca0` | 264 |
 | `frontend_handlerCoopGameOptions` | `0x802b3718` | 212 |
 | `handler_coop_split` | `0x802b3664` | 40 |
 | `frontend_handlerLoadGame` | `0x802b3c6c` | 60 |
-| `handler_object_lists` | `0x802b0908` | 24 |
+| `frontend_packageHandler` | `0x802b0908` | 24 |
 | `handler_special_features_events` | `0x802b35b4` | 32 |
 | `frontend_handlerCoopProfile` | `0x802b3af8` | 208 |
 | `frontend_handlerVirtualKeyboard` | `0x802b44dc` | 104 |
@@ -166,12 +166,12 @@ measurements.
 | Source fragment | Functions | Original bytes | Similarity | Differing bytes |
 | --- | ---: | ---: | ---: | ---: |
 | `handler_briefing_events` | 1 | 424 | 74.64% | 250 |
-| `frontend_packageHandlerEvents` | 1 | 476 | 98.29% | 87 |
+| `frontend_packageHandler` | 1 | 476 | 98.29% | 87 |
 | `frontend_handlerCoopGameOptions` | 1 | 916 | 85.72% | 456 |
 | `frontend_handlerCoopGameOptions` | 1 | 144 | 52.31% | 90 |
 | `handler_coop_split` | 2 | 344 | 90.38% | 59 |
 | `frontend_handlerLoadGame` | 1 | 600 | 86.79% | 526 |
-| `handler_object_lists` | 4 | 968 | 77.13% | 699 |
+| `frontend_packageHandler` | 4 | 968 | 77.13% | 699 |
 | `frontend_handlerOnlineOptions` | 1 | 140 | 32.14% | 128 |
 | `frontend_handlerCoopProfile` | 1 | 628 | 91.36% | 241 |
 | `frontend_handlerVirtualKeyboard` | 1 | 588 | 86.77% | 200 |
@@ -183,19 +183,19 @@ measurements.
 
 ## Object list follow-up
 
-[`SetObjectListIndex`](../../src/frontend/handler_list_set.cpp) and
-[`GetObjectListIndex`](../../src/frontend/handler_list_get.cpp) now link as
+[`SetObjectListIndex`](../../src/frontend/frontend_packageHandler.cpp) and
+[`GetObjectListIndex`](../../src/frontend/frontend_packageHandler.cpp) now link as
 independent fragments of `packageHandler.cpp`, adding 224 and 144 linked
 bytes. The setter owns the eight-byte format string. Both fragments use
 the original `Show` string, and the setter also uses `Hide`. Each of the
-latter two has a complete eight-byte owner in `pkgh_setgroupshowonly`.
+latter two has a complete eight-byte owner in `frontend_packageHandler`.
 
-The [next and previous methods](../../src/frontend/handler_object_lists.cpp)
+The [next and previous methods](../../src/frontend/frontend_packageHandler.cpp)
 now link at `0x80187a6c` and `0x80187b7c` for another 272 and 328 code
 bytes. Each hides the current object inside the successful search branch,
 then breaks out of the loop to format the adjacent name. Each keeps its own
 wraparound behavior. The two methods share the complete format string
-with the setter and both script names with `pkgh_setgroupshowonly`.
+with the setter and both script names with `frontend_packageHandler`.
 The [screen tests](../../tests/test_frontend_screens.py) select the built
 object for each operation independently.
 

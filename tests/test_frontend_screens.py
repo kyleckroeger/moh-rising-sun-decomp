@@ -356,9 +356,9 @@ class ScreenTests(unittest.TestCase):
             self.cases('frontend_handlerOnlineOptions' if online else 'frontend_handlerMPBots', [(online,*c) for c in itertools.product([-1,0,1,4],[-1,0,1,2,14,15,16,29,30],[-1,0,1],[0,1])], skin)
 
     def test_object_lists(self):
-        for unit, operations in [('handler_list_set', ['set']),
-                                 ('handler_list_get', ['get']),
-                                 ('handler_object_lists', ['next', 'prev'])]:
+        for unit, operations in [('frontend_packageHandler', ['set']),
+                                 ('frontend_packageHandler', ['get']),
+                                 ('frontend_packageHandler', ['next', 'prev'])]:
             self.cases(unit, itertools.product(operations, [1, 2, 3], [0, 1, 3, 4], [3]), object_lists)
 
     def test_coop_join_screen(self):
@@ -396,7 +396,7 @@ class ScreenTests(unittest.TestCase):
         self.cases('handler_coop_split', [0], coop_split)
 
     def test_level_start(self):
-        self.cases('frontend_packageHandlerEvents',['Select Coop Level %02d'%i for i in range(13)],level_start)
+        self.cases('frontend_packageHandler',['Select Coop Level %02d'%i for i in range(13)],level_start)
 
     def test_two_player(self):
         self.cases('frontend_handlerCoopProfile',itertools.product(['other','Setup Two Player Menu','Load Saved Game','Goto Options'],[0,1],[0,1],[0,1],[0,1]),two_player)

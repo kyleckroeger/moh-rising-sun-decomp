@@ -22,29 +22,41 @@
     "include/stlport-containers",
     "include/game-containers"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "sections": [
     {
       "name": ".text",
       "address": "0x80187050",
-      "size": 2172
+      "size": 8236
     },
     {
       "name": ".rodata",
       "address": "0x802b0700",
-      "size": 472
+      "size": 2172
     },
     {
       "name": ".bss",
       "address": "0x803e82b4",
-      "size": 168,
+      "size": 200,
       "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.16QuickMemcardScan",
+      "address": "0x802eb128",
+      "size": 32,
+      "target_name": ".data"
     },
     {
       "name": ".gnu.linkonce.d._vt.14PackageHandler",
       "address": "0x802eb0f0",
       "size": 56,
       "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._16QuickMemcardScan",
+      "address": "0x8028de00",
+      "size": 52,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -107,6 +119,156 @@
       "address": "0x8018786c",
       "size": 96,
       "binding": 1
+    },
+    {
+      "name": "EnableButton__14PackageHandlerP9FEPackageUl",
+      "address": "0x801878cc",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "DisableButton__14PackageHandlerP9FEPackageUl",
+      "address": "0x8018792c",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "SetObjectListIndex__14PackageHandlerPcUi",
+      "address": "0x8018798c",
+      "size": 224,
+      "binding": 1
+    },
+    {
+      "name": "SetNextObjectListIndex__14PackageHandlerPc",
+      "address": "0x80187a6c",
+      "size": 272,
+      "binding": 1
+    },
+    {
+      "name": "SetPrevObjectListIndex__14PackageHandlerPc",
+      "address": "0x80187b7c",
+      "size": 328,
+      "binding": 1
+    },
+    {
+      "name": "GetObjectListIndex__14PackageHandlerPc",
+      "address": "0x80187cc4",
+      "size": 144,
+      "binding": 1
+    },
+    {
+      "name": "SetScript__14PackageHandlerP9FEPackagePCcT2",
+      "address": "0x80187d54",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "SetScript__14PackageHandlerP9FEPackageUlPCc",
+      "address": "0x80187dcc",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "HandleMovieEvent__14PackageHandlerUiP8FEObject",
+      "address": "0x80187e44",
+      "size": 1656,
+      "binding": 1
+    },
+    {
+      "name": "HandleCoopLevelStartEvent__14PackageHandlerUiP8FEObject",
+      "address": "0x801884bc",
+      "size": 476,
+      "binding": 1
+    },
+    {
+      "name": "HandleFEngQueries__14PackageHandlerUiP8FEObject",
+      "address": "0x80188698",
+      "size": 404,
+      "binding": 1
+    },
+    {
+      "name": "HandleSaveGameEvent__14PackageHandlerUiP8FEObject",
+      "address": "0x8018882c",
+      "size": 1104,
+      "binding": 1
+    },
+    {
+      "name": "Execute__16QuickMemcardScanPCcUi",
+      "address": "0x80188c7c",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "GetCurrentLanguage__14PackageHandler",
+      "address": "0x80188c8c",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "SetProfileNameOnScreen__14PackageHandleri",
+      "address": "0x80188c94",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "Set2ProfileNamesOnScreen__14PackageHandler",
+      "address": "0x80188ce4",
+      "size": 124,
+      "binding": 1
+    },
+    {
+      "name": "SetGroupString__14PackageHandlerP7FEGroupPCcPc",
+      "address": "0x80188d60",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "SetGroupString__14PackageHandlerUiUiP12FEWideString",
+      "address": "0x80188dc0",
+      "size": 136,
+      "binding": 1
+    },
+    {
+      "name": "SetGroupString__14PackageHandlerUiUiPCc",
+      "address": "0x80188e48",
+      "size": 144,
+      "binding": 1
+    },
+    {
+      "name": "SetGroupShowOnly__14PackageHandlerP7FEGroupUl",
+      "address": "0x80188ed8",
+      "size": 216,
+      "binding": 1
+    },
+    {
+      "name": "SetGroupShowOnly__14PackageHandlerP7FEGroupPCc",
+      "address": "0x80188fb0",
+      "size": 68,
+      "binding": 1
+    },
+    {
+      "name": "SetGroupShowOnly__14PackageHandlerUlUl",
+      "address": "0x80188ff4",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "QueueMessage__14PackageHandlerUi",
+      "address": "0x80189044",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "HandleTick__14PackageHandler",
+      "address": "0x80189078",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "_._16QuickMemcardScan",
+      "address": "0x8028de00",
+      "size": 52,
+      "binding": 1
     }
   ],
   "externals": {
@@ -119,12 +281,48 @@
     "DebugMsg__FPCce": "0x80279094",
     "__as__12FEWideStringPCc": "0x80056ab8",
     "__as__12FEWideStringPCs": "0x80056a60",
-    "HandleTick__14PackageHandler": "0x80189078",
+    "FindObjectByHash__9FEPackageUl": "0x80051274",
+    "sprintf": "0x80263a3c",
+    "strcasecmp": "0x8026680c",
+    "FindScript__C8FEObjectUl": "0x80050428",
+    "SetCurrentScript__8FEObjectP8FEScript": "0x800507b4",
+    "PlayMovie__12ShellManager10EMovieTypeib": "0x80181520",
+    "PlayMovie__12ShellManagerP16_ShellMoviePathsb": "0x801813b8",
+    "g_GameSettings": "0x802f80c8",
+    "SetNextMissionAndLevel__13CGameSettingsUiUii": "0x8016d8d4",
+    "g_GameFlow": "0x802f9ce0",
+    "g_hMemoryCard": "0x802f9884",
+    "ScanVisibly__11CMemoryCardRQ211CMemoryCard8ScanTaski": "0x801a374c",
+    "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8",
+    "g_bCoopMultiplayer": "0x802c1b2c",
+    "IsCoopOnTop__12ShellManagerUc": "0x80182600",
+    "CalculateCumulativeStats__13CGameSettings": "0x8016ee10",
+    "GetProfile__13CGameSettingsUi": "0x801719cc",
+    "GetDevice__C11CMemoryCardUi": "0x801a3ce0",
+    "Save__11CMemoryCardR14SPlayerProfile": "0x801a3424",
+    "QueuePackageSwitch__7FEnginePCcP9FEPackage": "0x8004eebc",
+    "g_PauseScreen": "0x802f8040",
+    "RestoreSlotBackup__13CGameSettings": "0x801703b4",
+    "InvalidateSlotBackup__13CGameSettings": "0x8016d758",
+    "GetProfilesCRCValue__13CGameSettings": "0x8017180c",
+    "RememberProfileDevices__13CGameSettings": "0x8017045c",
+    "RestoreProfileDevices__13CGameSettings": "0x80170490",
+    "GetNameFromSettings__13CGameSettingsi": "0x8016f5ac",
+    "FindChild__C7FEGroupPCc": "0x80047b6c",
+    "FindChild__C7FEGroupUl": "0x80047b38",
+    "SetScript__8FEObjectUlb": "0x80050a98",
     "__pure_virtual": "0x8026c80c"
   },
-  "discarded_functions": [],
+  "discarded_functions": [
+    "RemovedLookup__Fv",
+    "RemovedHandleLevelStartEvent__FUi"
+  ],
   "undefined_in_discarded_code": [],
   "original_file": "packageHandler.cpp",
   "original_file_index": 1605,
+  "weak_copies": [
+    "_vt.Q211CMemoryCard8ScanTask",
+    "_._Q211CMemoryCard8ScanTask"
+  ],
   "evidence": "docs/research/frontend-shell-state.md"
 }

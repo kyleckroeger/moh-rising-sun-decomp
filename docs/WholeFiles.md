@@ -172,6 +172,7 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `RemovedOutputWarning` in `FengInterface.cpp` | `"OutputWarning '%s'\n"` before the string of `RegisterUIObject`. The class table has the base's inline `OutputWarning`, so it was no override. |
 | `RemovedMapControllers` and `RemovedFunction` in `shellManager.cpp` | `"Checking for attached controllers...\n"` and `"Mapping controllers for %d players\n"` before the strings of `LocalizeObjects`, and the `20.0f` that ends the pool. |
 | `RemovedFunction1` and `2` in `StaticScreen.cpp` | `FLT_MAX, 0`, then `0, 128, FLT_MAX, 1` and both integer conversion constants, between the constants of `DrawLoadingScreen` and `DrawLoadingProgress`. |
+| `RemovedLookup` and `RemovedHandleLevelStartEvent` in `packageHandler.cpp` | `"Hash lookup failed."` before the messages of the hash overloads of `EnableButton`, and `"Select Level 01"` to `"Select Level 11"` before `HandleCoopLevelStartEvent`'s eleven names. |
 
 ## Storage the manifests can declare
 
