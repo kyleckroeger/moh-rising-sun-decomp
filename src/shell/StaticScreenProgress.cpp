@@ -1,6 +1,14 @@
-// AI-assisted GR8E69 reconstruction. See docs/Rendering.md.
+// StaticScreen.cpp's progress bar, text and teardown: its second part. See StaticScreen.cpp for why the file is in parts.
+#include "profile.h"
+#include <map>
+#include "Screen.h"
 #include "LoadingScreenDrawing.h"
 #include <math.h>
+#include "DrawContext.h"
+#include "Font.h"
+#include "Objectives.h"
+#include "Toilet.h"
+#include "DwiNew.h"
 
 void CStaticScreen::DrawLoadingProgress(float progress, char *) {
     CDrawContext *context = screen->GetOrthographicDrawContext();
@@ -126,4 +134,31 @@ void CStaticScreen::DrawLoadingProgress(float progress, char *) {
     }
     context->End();
     WaitScreen();
+}
+
+void CStaticScreen::StopLoading() {
+    if (progressBar) {
+        delete progressBar;
+        progressBar = 0;
+    }
+    if (icon) {
+        delete icon;
+        icon = 0;
+    }
+}
+
+void CStaticScreen::DrawLoadingText() {
+    char *data = (char *)TLT_LoadFileFromLevelBigFile("objFont.gfn", 0);
+    CFont *font = new ("source/shell/StaticScreen.cpp:587") CFont(data);
+    font->SetColor(CColor(95, 95, 95, 255));
+    font->SetScale(CScreen::m_sWidthScale, CScreen::m_sHeightScale);
+    const char *text = g_pPopUpMessageHandler->tables[0].GetString(1);
+    CDrawContext *context = screen->GetOrthographicDrawContext();
+    for (int i = 3; i > 0; i--) {
+        context->Begin(1);
+        font->DrawText(55.0f, CScreen::m_sHeightScale * 390.0f, text);
+        context->End();
+        WaitScreen();
+    }
+    delete font;
 }
