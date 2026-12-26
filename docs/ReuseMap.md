@@ -42,7 +42,8 @@ from Rising Sun. Equal symbol names/sizes remain leads, not byte-match evidence.
 
 ## Ranked research queue
 
-This is a qualitative work order, not a prediction of hours or a promise of matches.
+This queue is kept as a record of the earlier work order. Every function in the
+executable has since matched, so its unmatched counts and next steps are historical.
 
 | Priority | Candidate | Evidence / size | Next useful step |
 | --- | --- | --- | --- |

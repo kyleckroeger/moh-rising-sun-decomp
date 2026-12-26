@@ -38,7 +38,7 @@ or partial-match credit.
 [CQuaternion.h](../include/game/CQuaternion.h) represents four floats in memory
 order `w, x, y, z`. `Set(x, y, z, w)` stores its fourth float argument at offset
 zero and its first three at offsets 4, 8 and 12. `Normalize`, `GetMatrix` and
-`SetFromEuler` independently use this ordering. The original, unreconstructed
+`SetFromEuler` independently use this ordering. The original
 `CHierObject::SetRotation` and `GetRotation` at `0x800d073c` and `0x800d0764`
 copy four words between this quaternion view and the object's storage at
 `+0x1b0`. These independent copies support the 16-byte value representation.

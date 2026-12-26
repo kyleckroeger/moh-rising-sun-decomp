@@ -397,8 +397,9 @@ script data are inferred. [`FindTacticalPoint`](research/mounted-ai.md#tactical-
 `CAITargeting`'s location targets are a global map of `_LocationTargetInfo` records, keyed by id or, for id -1, by the
 script object's address. `GetLocationTarget` returns an uninitialized record with a null object when the id is absent; that
 is the target's behavior. `SetTarget` keeps a count of targeters on each AI object and exposes it to scripts capped at 15.
-`CAIModule` is the base these modules share; only its table pointer and destructor are known, and the modules' destructors
-are declared but not reconstructed yet.
+`CAIModule` is the base these modules share; only its table pointer and [destructor](../src/ai/ModuleLifetime.cpp) are
+known. The modules' own destructors are in [CombatDtors.cpp](../src/ai/CombatDtors.cpp) and
+[MovementDtors.cpp](../src/ai/MovementDtors.cpp).
 
 ## Multiplayer bot setup
 

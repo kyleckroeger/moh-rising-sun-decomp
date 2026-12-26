@@ -66,9 +66,10 @@ inline; these units only call it through the table, so the declaration is enough
 
 `FEngine` keeps three lists at `+0xf0`, `+0x100` and `+0x110`, a stack of sixteen package-name
 markers and a ring of thirty-two remembered package buttons. `PackageHandler` holds its table at
-`+0x4c`. Its third `SetObjectString` overload takes a pointer to a type mangled `Uw`, for which no
-spelling has been found, so that overload is unreconstructed, and the two others stay out because
-they share a string with `EnableButton` across it.
+`+0x4c`. All three `SetObjectString` overloads are in
+[pkgh_enablebutton.cpp](../src/frontend/pkgh_enablebutton.cpp), with the `EnableButton` methods that share
+their string. The third takes a pointer to a type mangled `Uw`. Its original spelling is unknown; the
+source declares it as `const unsigned short *`.
 
 `CShellMovieSettings` holds the `game.cfg` movie paths, named by their keys: four types of eleven
 entries of three 64-byte strings, a demo entry and a credits entry, starting at `+0x84`. It ends at
@@ -194,7 +195,8 @@ and `quadrantUsed` are named from use, and `quadrantUsed` is only tested for bei
 allocation gives that line's number in `source/UserInterface/shellFactory.cpp`, which is why the macro takes it as an argument.
 Allocation sizes there are the evidence for the handler sizes in `PackageHandlers.h`; members with no reader stay `unknown_`.
 `VolumeKnobs.h`'s `CSliderVector` is a descriptive name for the twelve-byte vectors the factory's inline constructors zero.
-Not reconstructed: handlers whose methods use function-local statics with `.bss` guards, such as `HandleSoundEvent`.
+The `HandleSoundEvent` methods, which use function-local statics with `.bss` guards, are described in the
+[menu event notes](research/frontend-menu-events.md).
 
 `SMPSetup` in `GameSettingsViews.h` views the multiplayer setup block at `+0x3201c`: screens update its flag word through an
 address register pointing at the block, which a direct member access does not produce, so the block is one object in the
@@ -255,8 +257,8 @@ ownership, controller masks, keyboard cursor access and isolated behavior tests.
 The [popup and list evidence](research/frontend-popup-list.md) records 24 further
 functions, complete data ownership and isolated original/native tests. Popup
 lifecycle, ticking, event forwarding, duplicate-favorite removal and the five
-shell render-context functions are exact. Settings restoration/serialization,
-notifications and menu paths are registered partials. The popup allocation
+shell render-context functions were exact in that batch. The settings restoration/serialization,
+notification and menu paths it left partial now match too. The popup allocation
 establishes a CFengInterface extent of `0x18a0`. The purpose of the last
 `0x1c` bytes remains unknown.
 

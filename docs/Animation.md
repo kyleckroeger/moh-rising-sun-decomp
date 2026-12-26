@@ -245,8 +245,7 @@ selected constant bone. This surprising target behavior is preserved and checked
 explicitly. Input key counts, cached indices and backing storage remain original
 preconditions, not a validated file format.
 
-Key-loop scheduling, the shared last-key comparison and register allocation remain
-unmatched. [Batch verification](research/shortlist-partials.md) exercises sparse
+The function now matches and links. [Batch verification](research/shortlist-partials.md) exercises sparse
 and dense time selection, FPS mode, cache histories, masks, constant skipping,
 shifted native entry addresses and the optional F3 call with isolated PPC checks.
 

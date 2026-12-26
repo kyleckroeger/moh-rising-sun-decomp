@@ -108,8 +108,8 @@ including padding, match at `0x802a8998` (40 bytes) and `0x802a89c0` (72 bytes).
 fixes the destination to `short*` and templates the source element type. The
 retained short specialization returns immediately for a null destination, copies
 until a zero source element, and appends a zero. A null source produces an empty
-destination. It takes no capacity argument. Its separately named bounded overload
-remains unmatched. No complete string class or original source ownership is
+destination. It takes no capacity argument. The bounded overload is separate source in
+[feng_copy_bounded.cpp](../src/frontend/feng_copy_bounded.cpp). No complete string class or original source ownership is
 inferred from this helper.
 
 ## Verification boundary

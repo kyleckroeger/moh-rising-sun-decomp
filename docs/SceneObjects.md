@@ -467,7 +467,7 @@ bits, motion gates, bounds, weapon allocation and sentinel handling.
 skeleton, 1 the body mesh, 3 the head mesh, and 21 the mesh parts to hide; `LoadTextures` binds a
 table of texture files to a mesh. A `CAnimObjDef` holds counted pointers to the skeleton, body and
 head at `+0x48`, `+0x4c` and `+0x50`. Verified: the loaders' code. Inferred: member names and what
-the table indices mean. The collision loader is a registered partial below.
+the table indices mean. The collision loader is described below.
 
 ## Object factory allocation
 

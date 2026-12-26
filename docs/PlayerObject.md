@@ -23,10 +23,13 @@ covers `BeginUpdate`, including movement, mounted weapons and activation.
   directly constructed local goes through its address register. `Bounds` and its accessors
   are inferred from that shape.
 
-## Not reconstructed
+## Yaw and world transform
 
-- `Yaw` and `SetTMLocalToWorld` share an inline rotation. The closest source differs only by
-  the scheduling of two address computations against the axis stores, so they remain context.
+- [`Yaw`](../src/player/PlayerYaw.cpp) rotates the world transform with the inline in
+  `BasisRotation.h` and adds the angle to the stored yaw.
+- [`SetTMLocalToWorld`](../src/player/PlayerSetLocalToWorld.cpp) takes pitch and yaw from the
+  matrix and rebuilds the camera matrix. It applies pitch unless path flag `0x200` is set
+  without `pitchWhileMounted`. See the [Frontline follow-up](research/frontline-mid.md).
 
 ## Weapon map, current weapon and animated player
 

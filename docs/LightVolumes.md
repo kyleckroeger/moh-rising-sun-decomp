@@ -197,16 +197,17 @@ not the color words, so the bytes are used in file order. Animated lights reach
 objects and characters through `SetLightBlock`'s point-light step, and level
 geometry through the compartment light cache.
 
-## Level geometry (not reconstructed)
+## Level geometry
 
-`CCompartment::Draw` walks the same scene-light list. For each light it transforms
+[`CCompartment::Draw`](../src/geometry/compartment_draw.cpp) walks the same scene-light list. For each light it transforms
 the light's position into the compartment's box axes and accumulates the squared
 distance outside the box's half-extents; a light whose radius (`CLight` `+0xdc`)
 reaches the box is recorded in a bit mask and added with
 `CLightCache::CLightBlock::AddLight`. `AddLight` keeps at most sixteen 32-byte
 entries per compartment: the color clamped to 0-255, the radius, the position and
 1.0. The mask is then passed to `CCompartment::CullTreeNodes` for the partition
-tree; `CActiveLightIndices::SetLightIndex` suggests per-group light slots. The
+tree, which [collects each group's lights](../src/geometry/compartment_cull.cpp) through
+`CActiveLightIndices::SetLightIndex`. The
 shading applied to level surfaces was not read.
 
 ## Scene light setup and animation

@@ -590,7 +590,7 @@ remain untested.
 models only the members these read (the table pointer at `+100` is not declared);
 `m_sFrameNum` is volatile because `GetVSyncs` stores and immediately reloads it.
 `CFont` keeps its `FONT` record at `+0`; `SetDepth` ignores its argument and stores 0.0.
-`CFont::GetColor` is not reconstructed.
+[`CFont::GetColor`](../src/game/font_getcolor.cpp) unpacks the font's 32-bit color, red in the high byte.
 `CSurfaceType` reads a 12-byte record table at `CDB+0x34`, guarded by the word at
 `CDB+0x20`; the record field names follow the accessors and the flags are bits 0 to 3 of
 its first halfword.
@@ -827,7 +827,7 @@ literal bytes at `0x802bd8fc` include a double at `0x802bd908`. Separate
 zero and one literals preserve the alignment of the intervening pool.
 [PowerPC checks](../tests/test_feng_pools_and_viewport.py) exercise the
 argument order, signed conversion and model matrix writes with stubbed
-matrix and GX calls. The viewport static initializer remains open.
+matrix and GX calls. The viewport static initializers are now in [startup](Startup.md).
 
 ## EAGL font driver
 

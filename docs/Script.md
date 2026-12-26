@@ -604,8 +604,8 @@ preconditions; no null check or saturation is added.
 `AllowFakeBullets` copies the first integer slot directly into the original
 four-byte `g_bFakeBulletsEnabled` at `0x802c47a4`, then adjusts the stack.
 It does not normalize the value to zero or one. That global remains original
-storage and earns no data credit. The timer setter remains unmatched; its
-separate experiment is not part of the accepted getter fragment.
+storage and earns no data credit. The timer setter is separate source in
+[set_grenade_timer.cpp](../src/script/set_grenade_timer.cpp).
 
 These functions were reconstructed from the pinned GameCube executable with
 Codex assistance. A local Ghidra trial helped identify the projectile helper and
@@ -2260,9 +2260,9 @@ The four fragments use ProDG **3.9.3** with
 allocated section matches without stripping, patching instructions or supplying
 assembly bodies. File-record scopes remain `bsfile.cpp` 1099, `bsmessage.cpp` 1124
 and `bsutil.cpp` 1136. The sole newly generated data is the verified float literal;
-all global storage and unimplemented callees remain original context. The message
-file's two compiler-initialization functions remain unmatched; finishing the send
-body does not establish a complete original translation unit.
+all global storage and unimplemented callees remained original context in that batch. The message
+file's compiler-initialization functions now match in
+[startup_bsmessage.cpp](../src/startup/startup_bsmessage.cpp). This does not establish a complete original translation unit.
 
 Isolated Unicorn PowerPC fixtures execute all six production-linked functions.
 Message fixtures use the accepted object/registration/thread index helpers, real
@@ -2287,10 +2287,10 @@ and the refreshed public snapshot provide separate byte-verification evidence.
 points, keyed by ID, and the gags, keyed by the CRC of the gag's name. A `CScriptedGag` is
 a map from action index to script object. Verified: all function bodies, and the event
 numbers 316 (no such action), 317 and 336 sent by `StartAction`. Inferred: member names,
-and the small scope object that saves and restores the allocation id. The file statics'
-initialization and the unreferenced "Trying to unregister" string are not reconstructed:
-the original's initializer registers no destructor for the two maps, while a file-scope map
-here does.
+and the small scope object that saves and restores the allocation id. The original's
+initializer registers no destructor for the two maps, while a file-scope map here would, so
+[startup_ScriptedGag.cpp](../src/startup/startup_ScriptedGag.cpp) constructs them in place.
+The unreferenced "Trying to unregister" string is not reconstructed.
 
 ## Movement, grenade selection and held items
 

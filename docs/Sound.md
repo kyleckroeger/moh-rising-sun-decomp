@@ -124,7 +124,7 @@ fixtures compare original and production-linked execution: null and self clone,
 three-component copying, pointer setters, deletion flags, zero aliases, empty
 and multi-entry lists, optional parameter copying and scheduler return values.
 Pool population, entry attachment, scheduling and heap deletion are stubbed.
-These checks are separate from the unmatched explosion drafts and are not
+These checks are separate from the explosion work and are not
 Dolphin or game-runtime tests.
 
 ## Entry lifecycle and spatial playback
@@ -487,7 +487,8 @@ The DSP mixer's channel records (`__MIXChannel`, 76 bytes each) hold a current a
 from `+36`. `SNDDRV_DSPMixerUpdate` copies targets to the current values on flags in the channel's mode word
 (`0x20000000` and `0x10000000` for the volume, `0x80000000` and `0x40000000` for the pan) and writes deltas over
 320 samples to the AX voice. Those offsets and flags are verified; the member names are inferred.
-`SNDDRV_DSPMixerResetChannel` is not reconstructed: its run of stores is in a different order.
+[`SNDDRV_DSPMixerResetChannel`](../src/sound/ea/sdspmix_reset.cpp) sets the mode word to `0x50000000` and clears the
+volume and the first value of each level pair.
 
 `sndgs` holds a channel map at `+716`, six rows of six 16-bit values indexed by channel count less one; `SNDI_patchtohdr`
 adds it to each channel's pan offset. A big-file entry's offset field may be wider than 4 bytes; `BIG_locateentryz` reads
@@ -498,8 +499,8 @@ copy the record `__builtin_saveregs` builds with inline word moves. Under `cc1pl
 `__builtin_memcpy`, which here is a call to `memcpy`, so these units write the same copy as a record assignment. That
 form is inferred. The same functions also match with the standard macro when compiled as C, but the code map names
 their files `.cpp`. The mixer hooks (`MIXinitfn` through `MIXsetpitchfn`) are declared with the signatures of the
-`MIX_*` functions they hold; `MIX_audioslice`'s parameters are inferred from its caller in the sound driver thread,
-since it is not reconstructed yet. `TIMER_init` reads the bus clock from low memory at `0x800000F8`; `OSLOWMEM` is an
+`MIX_*` functions they hold; `MIX_audioslice`'s parameter types are inferred from its
+[body](../src/sound/ea/smixer_slice.cpp) and its caller in the sound driver thread. `TIMER_init` reads the bus clock from low memory at `0x800000F8`; `OSLOWMEM` is an
 inferred view.
 
 `MEM_free` passes a record to two class hooks at `+100` and `+104` around the free; the alloc hooks at `+92` and `+96`
@@ -616,8 +617,8 @@ tests do not play audio or run the game.
 `PositionSoundEmitter`, to the closest player in multiplayer and to player 0 otherwise; with no node it is the
 largest float. `GetFilterDef` returns the soldier's lip-sync filter. The destructor and the `GetObjRef` and
 `GetType` bodies are class-body functions emitted with the table at the end of the file. The local cast from
-`CPlayerObject` to `ISceneNode` stands in for a base class the shared view does not declare. Not reconstructed:
-`CalculateAzimuth`, which is complete but for the registers of the two literal loads after `atan2f`.
+`CPlayerObject` to `ISceneNode` stands in for a base class the shared view does not declare.
+[`CalculateAzimuth`](../src/game/mainloop_azimuth.cpp) now matches.
 
 ## Sound busses and event destructors
 

@@ -8,8 +8,11 @@ used as a semantic reference for control flow only; its layouts differ.
 
 - `CWeapon` calls `CStaticObject::BeginUpdate` and `CStaticObject::Draw` directly, and
   its constructor and destructor call the `CStaticObject` ones, so `CStaticObject` is a
-  base. Further bases are not declared. The second table pointer at `+0x3c` and the
-  subject and observer subobjects at `+0x374` and `+0x388` are not reconstructed.
+  base. The table pointer at `+0x3c` is the `IGameObject` one that
+  `CStaticObject` inherits. The subject and observer subobjects at `+0x374`
+  and `+0x388` belong to the embedded `BSGO_Dummy` in
+  [WeaponConstruction.h](../include/game/WeaponConstruction.h): its `ISubject` base and
+  its `WeakPtr` to a scene node.
 - Offsets in `include/game/Weapon.h`: properties `+0x300`, reserve `+0x30c`, clip
   `+0x30e`, weapon class `+0x320`, position `+0x340`, flag word `+0x350`, muzzle flash
   `+0x360`, holder `+0x370`. `+0x308` is the value `RegisterWithAI` looks up in the
@@ -33,9 +36,10 @@ extracted value is reused as the zero stored to the reserve.
 `WeaponAIBehaviorRecord`, `WeaponAIEntry` and `TLTResource` in `WeaponAmmo.cpp` are
 scoped views of the chain `RegisterWithAI` walks, and their names are not original.
 
-## Not reconstructed
+## Lifetime and firing
 
-`__7CWeapon`, `_._7CWeapon` and `FireBullet` remain original context.
+The constructor and destructor are in [WeaponLifetime.cpp](../src/weapons/WeaponLifetime.cpp),
+and `FireBullet` is in [WeaponFireBullet.cpp](../src/weapons/WeaponFireBullet.cpp).
 The [initialization comparison](#equipping-and-rendering-the-player-weapon) covers `Init`.
 
 ## Player weapon objects and factory

@@ -104,8 +104,8 @@ stores the supplied ID. It generates the second at `index + pathCount / 2` with
 the flag set and stores `ID + 0x01000000`. The original
 `CAISplinePath::GenerateTestSplinePath` independently shows that the set flag
 copies the input points in reverse order; the clear flag copies them forward.
-Its coefficient generation remains unreconstructed; the segment evaluation
-methods it calls are now accepted source.
+Its [coefficient generation](../src/ai/spline_generate.cpp) solves a tridiagonal system for the
+knot tangents. It and the segment evaluation methods it calls are accepted source.
 
 `GetSplinePath` applies the same ID increment for a reverse lookup, then searches
 by ID. It preserves the original **one-past-end pointer when no ID matches** and
@@ -519,8 +519,8 @@ See [targeting](Targeting.md) for isolated selector checks.
 
 `CFloodSearch` walks area path nodes outward from a start area, keeping a 32-entry queue, a
 visited bitmap and counts. Method names come from the symbol table; member names are inferred.
-`AddConnectedAreas` is not reconstructed: its loop keeps the increment at the top and no form
-tried reproduces it.
+[`AddConnectedAreas`](../src/ai/FloodConnected.cpp) adds each linked area of a node and stops once
+the total reaches the limit.
 
 ## Path networks and volumes
 
