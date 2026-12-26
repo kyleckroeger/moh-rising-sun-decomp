@@ -349,7 +349,7 @@ untextured images. CFengInterface submits 24-byte vertices to `DrawPolyNoTex`
 without a sprite argument. ShellManager constructs a temporary sprite.
 The variadic call view of `memset` reflects the CR1 clear at these sites.
 
-`GenerateXformMatrix` moved from `fenginterface_files` into the following
+`GenerateXformMatrix` moved from `frontend_FengInterface` into the following
 fragment with its four-byte constant. This keeps the aligned double in the
 image renderer's constant pool at the target address. Its 128 code bytes
 were already counted. The two fragments own adjacent data ranges starting at

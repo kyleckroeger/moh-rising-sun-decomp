@@ -20,17 +20,17 @@
     "include/stlport-containers",
     "include/game-containers"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "sections": [
     {
       "name": ".text",
       "address": "0x8017c5e4",
-      "size": 2816
+      "size": 5516
     },
     {
       "name": ".rodata",
       "address": "0x802ad4f8",
-      "size": 664
+      "size": 1048
     },
     {
       "name": ".data",
@@ -47,6 +47,60 @@
       "name": ".gnu.linkonce.t.insert_unique__Q24_STLt8_Rb_tree5ZP9CUIObjectZP9CUIObjectZQ24_STLt9_Identity1ZP9CUIObjectZQ24_STLt4less1ZP9CUIObjectZQ24_STLt9allocator1ZP9CUIObjectRCP9CUIObject",
       "address": "0x8028c7a0",
       "size": 280,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.14CFengInterface",
+      "address": "0x802eaeb0",
+      "size": 232,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t.UnloadUnreferencedLibrary__15FEGameInterfaceP9FEPackage",
+      "address": "0x8028c8b8",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.RenderObjectList__15FEGameInterfaceP17FEObjectListEntryUl",
+      "address": "0x8028c8c0",
+      "size": 96,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.DrawMousePointer__15FEGameInterfaceR7FEMouse",
+      "address": "0x8028c920",
+      "size": 4,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.DoesPointTouchObject__15FEGameInterfaceffP8FEObject",
+      "address": "0x8028c924",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.SetCellData__15FEGameInterfaceP13FECodeListBoxUlUl",
+      "address": "0x8028c92c",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.OutputWarning__15FEGameInterfacePCc17FEng_WarningLevel",
+      "address": "0x8028c934",
+      "size": 4,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.DebugMessageBeginUpdate__15FEGameInterface",
+      "address": "0x8028c938",
+      "size": 4,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.DebugMessageEndUpdate__15FEGameInterface",
+      "address": "0x8028c93c",
+      "size": 4,
       "target_name": ".text"
     }
   ],
@@ -148,6 +202,84 @@
       "binding": 1
     },
     {
+      "name": "RegisterUIObject__14CFengInterfaceP9CUIObject",
+      "address": "0x8017d0e4",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "ReplaceFilenameExtension__14CFengInterfacePcT1",
+      "address": "0x8017d140",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "LoadTexture__14CFengInterfaceP17FEResourceRequestPc",
+      "address": "0x8017d1a4",
+      "size": 164,
+      "binding": 1
+    },
+    {
+      "name": "LoadFont__14CFengInterfaceP17FEResourceRequestPc",
+      "address": "0x8017d248",
+      "size": 128,
+      "binding": 1
+    },
+    {
+      "name": "GenerateXformMatrix__14CFengInterfacePQ24EAGL9TransformP9FEObjDataUs",
+      "address": "0x8017d2c8",
+      "size": 128,
+      "binding": 1
+    },
+    {
+      "name": "Render__14CFengInterfaceP13FESimpleImage",
+      "address": "0x8017d348",
+      "size": 320,
+      "binding": 1
+    },
+    {
+      "name": "RenderImage__14CFengInterfaceP7FEImage",
+      "address": "0x8017d488",
+      "size": 1084,
+      "binding": 1
+    },
+    {
+      "name": "RenderString__14CFengInterfaceP8FEString",
+      "address": "0x8017d8c4",
+      "size": 408,
+      "binding": 1
+    },
+    {
+      "name": "DebugMessageQueued__14CFengInterfaceUlP8FEObjectP9FEPackageT2Ul",
+      "address": "0x8017da5c",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "DebugMessageProcessed__14CFengInterfaceUlP8FEObjectT2P9FEPackageUl",
+      "address": "0x8017da90",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "_._14CFengInterface",
+      "address": "0x8017dacc",
+      "size": 152,
+      "binding": 1
+    },
+    {
+      "name": "LocalizePackage__14CFengInterfaceP9FEPackage",
+      "address": "0x8017db64",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "GetMouseInfo__14CFengInterfaceR11FEMouseInfo",
+      "address": "0x8017db6c",
+      "size": 4,
+      "binding": 1
+    },
+    {
       "name": "_M_insert__Q24_STLt8_Rb_tree5ZP9CUIObjectZP9CUIObjectZQ24_STLt9_Identity1ZP9CUIObjectZQ24_STLt4less1ZP9CUIObjectZQ24_STLt9allocator1ZP9CUIObjectPQ24_STL18_Rb_tree_node_baseT1RCP9CUIObjectT1",
       "address": "0x8028c68c",
       "size": 276,
@@ -158,10 +290,57 @@
       "address": "0x8028c7a0",
       "size": 280,
       "binding": 1
+    },
+    {
+      "name": "UnloadUnreferencedLibrary__15FEGameInterfaceP9FEPackage",
+      "address": "0x8028c8b8",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "RenderObjectList__15FEGameInterfaceP17FEObjectListEntryUl",
+      "address": "0x8028c8c0",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "DrawMousePointer__15FEGameInterfaceR7FEMouse",
+      "address": "0x8028c920",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "DoesPointTouchObject__15FEGameInterfaceffP8FEObject",
+      "address": "0x8028c924",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "SetCellData__15FEGameInterfaceP13FECodeListBoxUlUl",
+      "address": "0x8028c92c",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "OutputWarning__15FEGameInterfacePCc17FEng_WarningLevel",
+      "address": "0x8028c934",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "DebugMessageBeginUpdate__15FEGameInterface",
+      "address": "0x8028c938",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "DebugMessageEndUpdate__15FEGameInterface",
+      "address": "0x8028c93c",
+      "size": 4,
+      "binding": 1
     }
   ],
   "externals": {
-    "_vt.14CFengInterface": "0x802eaeb0",
     "g_ScreenWidth": "0x802c59f0",
     "g_ScreenHeight": "0x802c59f4",
     "__builtin_new": "0x801a8910",
@@ -173,8 +352,6 @@
     "BuildScale__Q24EAGL9Transformffff": "0x801e213c",
     "AppendTranslate__Q24EAGL9Transformfff": "0x801e23ac",
     "strrchr": "0x80266f20",
-    "LoadTexture__14CFengInterfaceP17FEResourceRequestPc": "0x8017d1a4",
-    "LoadFont__14CFengInterfaceP17FEResourceRequestPc": "0x8017d248",
     "printf": "0x8026374c",
     "_._7CSprite": "0x8005d1f4",
     "__builtin_vec_delete": "0x801a89b0",
@@ -183,26 +360,42 @@
     "FindObjectByName__9FEPackagePCc": "0x80051238",
     "SetPosition__8FEObjectRC9FEVector3b": "0x80050968",
     "Update__9FEPackageP7FEnginel": "0x80051be8",
-    "GenerateXformMatrix__14CFengInterfacePQ24EAGL9TransformP9FEObjDataUs": "0x8017d2c8",
     "Identify__9FEMatrix4": "0x8004bb2c",
-    "RenderImage__14CFengInterfaceP7FEImage": "0x8017d488",
-    "Render__14CFengInterfaceP13FESimpleImage": "0x8017d348",
-    "RenderString__14CFengInterfaceP8FEString": "0x8017d8c4",
     "g_inputMgr": "0x803077c4",
     "IsReady__C13CInputManagerSc": "0x800d6ff8",
     "GetValue__C13CInputManagerUcUs": "0x800d6f08",
+    "strchr": "0x80266918",
+    "sprintf": "0x80263a3c",
+    "DWI_alloc": "0x801a8670",
+    "__7CSpriteP9ShapeFile": "0x8005d110",
+    "strlen": "0x80266b70",
+    "strcpy": "0x80266a7c",
+    "__5CFontPc": "0x80066e14",
+    "PostMult__Q24EAGL9TransformRCQ24EAGL9Transform": "0x801e20fc",
+    "TransformPoint__CQ24EAGL9TransformRC6COORD4R6COORD4": "0x801e1c0c",
+    "DrawPolyNoTex__7CSpriteP15_spritepolyvertiQ27CSprite13EPolyPrimType": "0x8005e2d4",
+    "memset": "0x80266778",
+    "DrawQuad__7CSpriteP6COORD4PQ24EAGL6ColourP6COORD2": "0x8005dbb8",
+    "Convert__C12FEWideStringPc": "0x80056bd8",
+    "SetColor__5CFontG6CColor": "0x800674f8",
+    "_7CScreen.m_sVideoMode": "0x802c1b8c",
+    "SetScale__5CFontff": "0x80067590",
+    "SetJustification__5CFontUi": "0x800675a4",
+    "DrawText__5CFontffPCc": "0x80067338",
     "__builtin_delete": "0x801a8990"
   },
-  "discarded_functions": [],
+  "discarded_functions": [
+    "RemovedOutputWarning__FPCc"
+  ],
   "undefined_in_discarded_code": [],
   "original_file": "FengInterface.cpp",
   "original_file_index": 1563,
   "weak_copies": [
+    "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base",
     "_M_erase__Q24_STLt8_Rb_tree5ZP9CUIObjectZP9CUIObjectZQ24_STLt9_Identity1ZP9CUIObjectZQ24_STLt4less1ZP9CUIObjectZQ24_STLt9allocator1ZP9CUIObjectPQ24_STLt13_Rb_tree_node1ZP9CUIObject",
     "_Rotate_left__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
     "_Rotate_right__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
     "_Rebalance__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
-    "_M_decrement__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base",
-    "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base"
+    "_M_decrement__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base"
   ]
 }

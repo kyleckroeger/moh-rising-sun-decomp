@@ -223,4 +223,4 @@ class RuntimeFragments(unittest.TestCase):
         self.paired(EXACT / "ai_SearchNode", pool, [0, 1, 7, 1228])
 
     def test_reverse_render(self):
-        self.paired(EXACT / "frontend_FengInterfaceDraw", render, [0, 1, 5])
+        self.paired(EXACT / "frontend_FengInterface", render, [0, 1, 5])

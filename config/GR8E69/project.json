@@ -920,8 +920,6 @@
     "ea_fixedmult.json",
     "ea_maddeca.json",
     "frontend_FengInterface.json",
-    "fenginterface_files.json",
-    "frontend_FengInterfaceDraw.json",
     "frontend_MemoryCardPopup.json",
     "frontend_SaveGameKeyboardPopup.json",
     "frontend_SaveGameLanguageScreen.json",
