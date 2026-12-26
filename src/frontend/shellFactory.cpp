@@ -1,6 +1,15 @@
-// ShellFactory, which builds the handler for a package name; see docs/Frontend.md.
+// shellFactory.cpp: ShellFactory, which builds the handler for a package name. See docs/Frontend.md and
+// docs/research/frontend-shell-state.md.
+#include "FEString.h"
+#include "FESimpleImage.h"
 #include "PackageHandlers.h"
 #include "GameSettings.h"
+
+ShellFactory::ShellFactory() {}
+ShellFactory::~ShellFactory() {}
+int ShellFactory::Startup() { return 0; }
+void ShellFactory::Process() {}
+
 extern "C" int strcasecmp(const char *, const char *);
 void DebugMsg(const char *, ...);
 // Handlers come from DWI with an alignment of 1024, labeled with the original source line.
