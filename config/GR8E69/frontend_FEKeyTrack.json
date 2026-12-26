@@ -1,0 +1,135 @@
+{
+  "id": "frontend_FEKeyTrack",
+  "source": "src/frontend/FEKeyTrack.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80048df0",
+      "size": 2048
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80297480",
+      "size": 68
+    },
+    {
+      "name": ".bss",
+      "address": "0x802ee5e8",
+      "size": 16,
+      "type": 8
+    },
+    {
+      "name": ".ctors",
+      "address": "0x802959a8",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__as__10FEKeyTrackR10FEKeyTrack",
+      "address": "0x80048df0",
+      "size": 364,
+      "binding": 1
+    },
+    {
+      "name": "__nw__9FEKeyNodeUi",
+      "address": "0x80048f5c",
+      "size": 300,
+      "binding": 1
+    },
+    {
+      "name": "__dl__9FEKeyNodePv",
+      "address": "0x80049088",
+      "size": 228,
+      "binding": 1
+    },
+    {
+      "name": "GetKeyAt__10FEKeyTrackl",
+      "address": "0x8004916c",
+      "size": 148,
+      "binding": 1
+    },
+    {
+      "name": "GetDeltaKeyAt__10FEKeyTrackl",
+      "address": "0x80049200",
+      "size": 140,
+      "binding": 1
+    },
+    {
+      "name": "InsertKey__10FEKeyTrackP9FEKeyNode",
+      "address": "0x8004928c",
+      "size": 172,
+      "binding": 1
+    },
+    {
+      "name": "CreateKeyAt__10FEKeyTrackl",
+      "address": "0x80049338",
+      "size": 192,
+      "binding": 1
+    },
+    {
+      "name": "SetKeyValueAt__10FEKeyTracklR9FEVector3",
+      "address": "0x800493f8",
+      "size": 228,
+      "binding": 1
+    },
+    {
+      "name": "SetKeyValueAt__10FEKeyTracklR7FEColor",
+      "address": "0x800494dc",
+      "size": 168,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x80049584",
+      "size": 64,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.__as__10FEKeyTrackR10FEKeyTrack",
+      "address": "0x800495c4",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "RemHead__9FERefList": "0x80055170",
+    "ReferenceList__9FERefListP9FERefList": "0x80055018",
+    "_vt.9FEKeyNode": "0x802e11b0",
+    "AddNode__9FERefListP9FEMinNodeT1": "0x800550a0",
+    "DWI_alloc": "0x801a8670",
+    "_vt.t10FEPoolNode2Z9FEKeyNodei256": "0x802e1198",
+    "_vt.9FEMinList": "0x802e1180",
+    "AddNode__9FEMinListP9FEMinNodeT1": "0x80049790",
+    "RemHead__9FEMinList": "0x80049878",
+    "RemNode__9FEMinListP9FEMinNode": "0x800497fc",
+    "GetHead__C9FERefList": "0x802780fc",
+    "__as__7FEColorRC7FEColor": "0x8005678c",
+    "__mi__C7FEColorRC7FEColor": "0x800567b4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "FEKeyTrack.cpp",
+  "original_file_index": 287
+}

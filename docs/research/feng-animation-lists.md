@@ -69,9 +69,9 @@ the table keeps the original measurements.
 | `fecode_movement` | 2 | 724 | 87.40% |
 | `fecode_scroll_selection` | 1 | 2,404 | 37.03% |
 | `fecode_select_callback` | 1 | 112 | 53.82% |
-| `fekeytrack_assign` | 1 | 364 | 81.30% |
-| `fekeytrack_lookup` | 3 | 460 | 98.48% |
-| `fekeytrack_set_values` | 2 | 396 | 75.51% |
+| `frontend_FEKeyTrack` | 1 | 364 | 81.30% |
+| `frontend_FEKeyTrack` | 3 | 460 | 98.48% |
+| `frontend_FEKeyTrack` | 2 | 396 | 75.51% |
 | `felistbox_initialize_cells` | 1 | 132 | 83.09% |
 | `felistbox_resize` | 2 | 844 | 91.68% |
 | `felistbox_scroll` | 1 | 1,160 | 71.77% |

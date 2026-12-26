@@ -442,11 +442,11 @@ class FEngAnimationLists(unittest.TestCase):
                 compare(unit, case, body)
 
     def test_lookup(self):
-        self.cases("fekeytrack_lookup", itertools.product(
+        self.cases("frontend_FEKeyTrack", itertools.product(
             ["GetKeyAt", "GetDeltaKeyAt"], [-1, 0, 2, 4, 5, 9, 12], [False, True], [False, True]), lookup)
 
     def test_insert(self):
-        self.cases("fekeytrack_lookup", itertools.product([-1, 2, 4, 5, 12], [False, True]), insert)
+        self.cases("frontend_FEKeyTrack", itertools.product([-1, 2, 4, 5, 12], [False, True]), insert)
 
     def test_script_step_wrapper(self):
         self.cases("feng_interp_none", itertools.product([0, 2], [-2, 0, 5]), step_wrapper)
@@ -484,7 +484,7 @@ class FEngAnimationLists(unittest.TestCase):
 
     def test_set_key_values(self):
         # CreateKeyAt is required to succeed; the original dereferences its result.
-        self.cases("fekeytrack_set_values", itertools.product([False, True], [-1, 0, 2, 7]), key_values)
+        self.cases("frontend_FEKeyTrack", itertools.product([False, True], [-1, 0, 2, 7]), key_values)
 
     def test_matrices(self):
         self.cases("feng_matrix", itertools.product(["identity"], [0, 1, 2], [False]), matrix)
@@ -540,7 +540,7 @@ class FEngAnimationLists(unittest.TestCase):
         self.cases("fecode_copy", itertools.product([False, True], [False, True]), copy_properties)
 
     def test_track_assignment(self):
-        self.cases("fekeytrack_assign", itertools.product([False, True], [False, True], [False, True]), track_assign)
+        self.cases("frontend_FEKeyTrack", itertools.product([False, True], [False, True], [False, True]), track_assign)
 
     def test_select_callback(self):
         self.cases("fecode_select_callback", [-1, 0, 0.25, 0.5, 1, 2], select_callback)
