@@ -406,8 +406,7 @@
   },
   "gains": {
     ".data.__AXCompressorTable": ["0x802d70a0", 6720],
-    ".data.sndcents": ["0x802d5504", 256],
-    ".data._3Snd.xatablef": ["0x802d6618", 1024]
+    ".data.sndcents": ["0x802d5504", 256]
   },
   "routing": {
     ".data.mapchannel": ["0x802d63b0", 216],

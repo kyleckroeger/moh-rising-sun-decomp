@@ -918,7 +918,7 @@ two align the first feed to a block, save the decoder's two prediction
 samples and restore them on later loops. Decoding into a temporary buffer
 discards the lead-in before an unaligned loop point. The two slots before
 its output follow the writes in
-[decodexac](../src/sound/ea/eaxadecf_blocks.cpp). The higher modes use the
+[decodexac](../src/sound/ea/eaxadecf.cpp). The higher modes use the
 second data pointer and compare the number decoded with the remaining
 request *after* subtracting the decoded samples. This preserves the
 original test even when another decode is needed before refilling.

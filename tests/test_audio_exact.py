@@ -196,7 +196,7 @@ class AudioExact(unittest.TestCase):
         self.check('sound_sfxrevc_modules', modules, product([10, 11], [0, 1]))
 
     def test_xa(self):
-        for unit in ('eaxadecf_decode', 'eaxadecf_blocks', 'eaxadecf_raw'):
+        for unit in ('sound_eaxadecf'):
             self.check(unit, xa, product([0, 1], [0, 7, 28, 71], [(56,), (5, 12, 34, 40)]))
 
     def test_microtalk(self):

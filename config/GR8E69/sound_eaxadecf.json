@@ -1,6 +1,6 @@
 {
-  "id": "eaxadecf_feed",
-  "source": "src/sound/ea/eaxadecf_feed.cpp",
+  "id": "sound_eaxadecf",
+  "source": "src/sound/ea/eaxadecf.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
@@ -21,16 +21,33 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x8022a844",
-      "size": 188
+      "address": "0x8022a600",
+      "size": 1276
     },
     {
       "name": ".rodata",
-      "address": "0x802bfd08",
-      "size": 4
+      "address": "0x802bfd00",
+      "size": 16
+    },
+    {
+      "name": ".data",
+      "address": "0x802d65f8",
+      "size": 1056
     }
   ],
   "functions": [
+    {
+      "name": "process_raw_block__3SndPQ23Snd10MXAPACKETF",
+      "address": "0x8022a600",
+      "size": 244,
+      "binding": 1
+    },
+    {
+      "name": "decodexac__3SndPQ23Snd10MXAPACKETF",
+      "address": "0x8022a6f4",
+      "size": 336,
+      "binding": 1
+    },
     {
       "name": "__nw__Q23Snd12CEAXABLKDecfUi",
       "address": "0x8022a844",
@@ -54,11 +71,29 @@
       "address": "0x8022a8c4",
       "size": 60,
       "binding": 1
+    },
+    {
+      "name": "Decode__Q23Snd12CEAXABLKDecfPPfi",
+      "address": "0x8022a900",
+      "size": 440,
+      "binding": 1
+    },
+    {
+      "name": "GetState__Q23Snd12CEAXABLKDecf",
+      "address": "0x8022aab8",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "SetState__Q23Snd12CEAXABLKDecfPQ23Snd8XAFSTATE",
+      "address": "0x8022aae8",
+      "size": 20,
+      "binding": 1
     }
   ],
   "externals": {
-    "_3Snd.CODADelete": "0x8041ee38",
-    "_3Snd.CODANew": "0x8041ee34"
+    "_3Snd.CODANew": "0x8041ee34",
+    "_3Snd.CODADelete": "0x8041ee38"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
