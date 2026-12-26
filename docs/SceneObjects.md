@@ -13,7 +13,7 @@ member names are descriptive unless a symbol names them. See
 |---|---|---|
 | `src/scene/static_obj.cpp` | `static_obj.cpp` in the code map | the whole file |
 | `src/scene/attachobject.cpp` | `attachobject.cpp` in the code map | the whole file |
-| `src/ai/AIObject*.cpp` | `AIObject.cpp` in the code map | location, behavior, status and global-list helpers |
+| `src/ai/AIObject.cpp` | `AIObject.cpp` in the code map | location, behavior, status and global-list helpers |
 | `src/scene/jaw_controller.cpp` | the symbol table's file record | the whole file; see [`Update`](research/animation-render-tails.md#jaw-motion) |
 
 The code map gives the jaw controller's group (`.text @ 800d3588`) no file name. The symbol table has a record for

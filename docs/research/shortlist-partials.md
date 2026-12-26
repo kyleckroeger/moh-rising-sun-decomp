@@ -16,7 +16,7 @@ Similarity is separate from exact and linked coverage.
 | --- | ---: | ---: | --- |
 | Loader and symbol pool | 3 | 3,508 | [Loading](../Loading.md#dynamic-loader-initialization-and-lookup) |
 | Stateless quaternion evaluators | 2 | 2,380 | [Animation](../Animation.md#stateless-quaternion-evaluators) |
-| Script built-ins | 4 | 1,428 | [Script](../Script.md#maintained-partial-built-ins) |
+| Script built-ins | 4 | 1,428 | [Script](../Script.md) |
 | Static-object and tank helpers | 3 | 860 | [Scene objects](../SceneObjects.md#maintained-partial-scene-helpers) |
 
 Each comparison inherits an accepted ProDG 3.8.1 profile with

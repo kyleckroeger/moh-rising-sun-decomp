@@ -183,14 +183,14 @@ measurements.
 
 ## Object list follow-up
 
-[`SetObjectListIndex`](../../src/frontend/frontend_packageHandler.cpp) and
-[`GetObjectListIndex`](../../src/frontend/frontend_packageHandler.cpp) now link as
+[`SetObjectListIndex`](../../src/frontend/packageHandler.cpp) and
+[`GetObjectListIndex`](../../src/frontend/packageHandler.cpp) now link as
 independent fragments of `packageHandler.cpp`, adding 224 and 144 linked
 bytes. The setter owns the eight-byte format string. Both fragments use
 the original `Show` string, and the setter also uses `Hide`. Each of the
 latter two has a complete eight-byte owner in `frontend_packageHandler`.
 
-The [next and previous methods](../../src/frontend/frontend_packageHandler.cpp)
+The [next and previous methods](../../src/frontend/packageHandler.cpp)
 now link at `0x80187a6c` and `0x80187b7c` for another 272 and 328 code
 bytes. Each hides the current object inside the successful search branch,
 then breaks out of the loop to format the adjacent name. Each keeps its own

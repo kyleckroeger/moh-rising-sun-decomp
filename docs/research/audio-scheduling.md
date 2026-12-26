@@ -94,7 +94,7 @@ unequal bytes and any length delta. Objdiff measures instruction similarity.
 | FindVehicleMvmtSoundBySoundHandle | `0x80166b90` | 108 | 96 | 74 | 78.30% |
 | AddVehicleMvmtSound | `0x80166bfc` | 116 | 108 | 69 | 80.90% |
 
-Two former partials now match exactly. The [shared copy helper](../../include/game/SoundEventCopy.h)
+Two former partials now match exactly. The [shared copy constructor](../../include/game/Moh3SoundEvents.h)
 resets the emitter before the listener. The vocal lookup puts the input object
 on the left of the equality test. Both changes preserve the observed behavior
 and resolve the two differing bytes in each original comparison.

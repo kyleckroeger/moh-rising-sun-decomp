@@ -2,7 +2,7 @@
 
 > **Where these are now.** Most of the instances below started as units of their own, and this page keeps their
 > evidence. The game files that use them now emit and own them, counted as game code; see "Template instances" in
-> [WholeFiles.md](WholeFiles.md). Those left in [containers](../src/stlport/containers/) wait for their file.
+> [WholeFiles.md](WholeFiles.md). None is left as a unit of its own.
 
 This batch adds **44 STLport container functions (16,592 code bytes)** and the
 **256-byte `PathFindingNetwork` copy constructor**. Each complete generated
@@ -91,8 +91,7 @@ from the 44 library instantiations.
 
 Nine additional explicit instantiations contribute 900 restored-library
 bytes. The AI-assisted fragments use the same pinned STLport sources and
-compiler profile. The source files in [containers](../src/stlport/containers/)
-are named for their first function address.
+compiler profile. The table lists them by the address of the first function.
 
 | First address | Code bytes | Native evidence |
 | --- | ---: | --- |

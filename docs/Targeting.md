@@ -29,7 +29,7 @@ GameCube GR8E69 executable. No external source was imported.
 | `ai_AITargeting` | `GetAdjustedAimTargetPosition`, `DoBlindFire`: 2 / 444 | `0x800ee4a4` | 24 bytes at `0x802a4888` |
 
 Exact function ranges, bindings and external dependencies are recorded in the
-corresponding `config/GR8E69/ai_target*.json` manifests. Data earns no code credit.
+corresponding `config/GR8E69/ai_*.json` manifests. Data earns no code credit.
 
 ## Target value and object prefixes
 

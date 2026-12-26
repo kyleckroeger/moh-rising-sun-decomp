@@ -12,10 +12,9 @@ its unused inline body. No accepted object instantiates or references it.
 The exception header is unchanged. GNU GPL v2 is supplied as COPYING.GCC;
 no additional header-specific licensing exception is asserted.
 
-src/stlport/containers/ contains project-written explicit instantiations using
-original symbol types. Game pointees stay forward-declared. These files do not
-claim original source-file boundaries, game layouts or the original compiler
-and library releases. All retained algorithm bodies come from STLport.
+The game's files instantiate these containers themselves. This does not claim the
+original compiler and library releases. All retained algorithm bodies come from
+STLport.
 
 AI assisted the symbol inventory, instantiation selection, configuration,
 integration and byte verification. See docs/STLport.md.

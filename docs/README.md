@@ -44,7 +44,7 @@ match and which content varies. Use [Disc 1 for local builds](Build.md#check-the
 | Properties | [bpd](../src/bpd/), [flexprop](../src/flexprop/) | [BPD and endian conversion](BPD.md), [FlexProp and string CRC](FlexProp.md) |
 | Math | [MathFun.cpp](../src/MathFun.cpp), [matrix](../src/matrix/), [quaternion](../src/quaternion/) | [MathFun](MathFun.md), [matrices and vectors](Matrix.md), [quaternions and geometry](Geometry.md) |
 | Collision | [geometry](../src/geometry/) | [Volumes](Collision.md), [partial matches](research/collision-batch.md), [distance and traversal](research/collision-distance-traversal.md) |
-| Memory and containers | [memory](../src/memory/), [observers](../src/observers/), [stlport](../src/stlport/) | [Allocation](Memory.md), [observers](Observers.md), [containers](GameContainers.md), [algorithms](GameAlgorithms.md), [STLport](STLport.md) |
+| Memory and containers | [memory](../src/memory/), [stlport](../src/stlport/) | [Allocation](Memory.md), [observers](Observers.md), [containers](GameContainers.md), [algorithms](GameAlgorithms.md), [STLport](STLport.md) |
 | Platform | [dolphin](../src/dolphin/) | [Dolphin SDK](Dolphin.md), [network libraries](Network.md) |
 | Runtime | [lua](../src/lua/), [newlib](../src/newlib/), [libgcc](../src/libgcc/) | [Lua](Lua.md), [Newlib](Newlib.md), [GCC runtime](Libgcc.md) |
 

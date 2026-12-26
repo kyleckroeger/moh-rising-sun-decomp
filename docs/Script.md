@@ -41,7 +41,7 @@ system-update/shutdown and file-lifecycle functions (1,244 bytes;
 [scheduled checks and gameplay messages](#scheduled-checks-and-gameplay-messages)
 (9,508 bytes).
 Their exact symbols, ranges and dependencies are in
-`config/GR8E69/script_*.json` and `config/GR8E69/bsgo_*.json`. Original file markers
+`config/GR8E69/script_*.json`. Original file markers
 support the `bsmachin.cpp`,
 `bsmessage.cpp`, `bsfile.cpp`, `bsbifunc.cpp`, `bstimer.cpp` and `objcreate.cpp`
 groupings. All 622 functions of `bsbifunc.cpp`, its table, pool, variables and startup

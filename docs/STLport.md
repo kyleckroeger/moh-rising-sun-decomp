@@ -2,7 +2,7 @@
 
 > **Where these are now.** Most of the instances below started as units of their own, and this page keeps their
 > evidence. The game files that use them now emit and own them, counted as game code; see "Template instances" in
-> [WholeFiles.md](WholeFiles.md). Those left in [containers](../src/stlport/containers/) wait for their file.
+> [WholeFiles.md](WholeFiles.md). None is left as a unit of its own.
 
 **192 functions compile to 71,452 matching code bytes**: six
 `_STL::_Rb_global<bool>` helpers (1,764 bytes) and 186 container/algorithm instantiations
@@ -71,11 +71,9 @@ The initial container profile added the following complete function bodies:
 | Vector reserve/assignment | 4 | 1,020 |
 | Total added | 86 | 31,812 |
 
-Each of these files in `src/stlport/containers/` explicitly instantiates one original
-symbol. Address-based filenames are project identifiers, not recovered original
-source paths. The corresponding manifest records its complete mangled type,
-original address, binding, size, generated sections and external references.
-Class typedefs are local readability aliases and do not change mangling.
+Each of these was first matched as a file of its own that explicitly instantiated one
+original symbol. The manifest of the file that now owns it records its complete mangled
+type, original address, binding and size.
 
 Those first 86 instances use builtin types, STLport strings/pairs, and pointers to
 game objects. All game pointees are forward-declared. No game class is sized,

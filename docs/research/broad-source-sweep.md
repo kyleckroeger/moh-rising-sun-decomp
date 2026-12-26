@@ -10,8 +10,7 @@ accumulated exact fragments together. Codex assisted reconstruction and review.
 ## Frontline reuse and property readers
 
 Thanks to kyleckroeger for the [Frontline property-reader reconstruction](https://github.com/kyleckroeger/moh-frontline-decomp/blob/b7b6fffaba0edd2989a8a8b02977c1236c72b68b/src/game/bsmachin_props.cpp).
-The thirteen `src/bpd/property_read_*.cpp` fragments, the fog reader and dispatcher
-in `src/bpd/propdat.cpp`, and `PropertyReaders.h` adapt
+The thirteen property readers, the fog reader and dispatcher in `src/bpd/propdat.cpp`, and `PropertyReaders.h` adapt
 that source under its [CC0 1.0 dedication](https://github.com/kyleckroeger/moh-frontline-decomp/blob/b7b6fffaba0edd2989a8a8b02977c1236c72b68b/LICENSE).
 The source revision is pinned above; the same CC0 text is supplied by the project
 [license](../../LICENSE). Attribution and provenance are retained here and in the

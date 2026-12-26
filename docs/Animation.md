@@ -199,7 +199,7 @@ evaluator and six transformation helpers are described below.
 The stateless F3 and quaternion control fragments contribute ten functions each,
 852 and 896 code bytes respectively. Each complete native 184-byte vtable and
 8-byte conversion constant pool also matches. The F3 fast evaluator is linked from source. See [F3 sampling](#stateless-f3-sampling)
-and the [Q comparison source](#partial-stateless-quaternion-evaluators) for the remaining evaluators.
+and the [Q evaluators](#stateless-quaternion-evaluators) for the remaining evaluators.
 A matching control fragment does not imply decoded format coverage.
 
 Both function objects occupy 24 bytes, with previous-key halfword at sixteen,
@@ -938,7 +938,7 @@ starts with three indices set to -1. Its busy query returns true before the
 first selection and otherwise delegates to task zero. The creation, construction,
 destruction, busy, dump, evaluation and blend methods are verified.
 
-[`MatrixBlend::EvalPose`](../src/eala/MatrixBlendEval.cpp) reads the two
+[`MatrixBlend::EvalPose`](../src/eala/MatrixBlend.cpp) reads the two
 client values and searches triangle records in order. Each record contains
 three integer indices. Each is loaded as a word and multiplied by 12 to
 index the task array without float conversion. This corrects the earlier

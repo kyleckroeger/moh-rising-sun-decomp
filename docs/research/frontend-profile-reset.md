@@ -40,7 +40,7 @@ check the statistics boundaries and the first-match behavior.
 
 ## Player profile reset
 
-The [player reset](../../src/shell/shell_GameSettings.cpp) at `0x801719f8`
+The [player reset](../../src/shell/GameSettings.cpp) at `0x801719f8`
 clears all 14 cheat words, initializes profile options and calls the reset
 methods for 20 saves and 11 pairs of solo and cooperative statistics.
 It clears 16 favorite names and copies `DEFAULT` into the 17-byte online
