@@ -182,7 +182,6 @@ storage comment2.3246, 1
 storage gs_bChangeOfState
 storage s_ignoreLoadFileNormalLocked
 storage MVDExists
-storage _45_GLOBAL_.N.source_system_EAGLLoader.cppkRaaaa.g_pEAGLInitMap
 storage g_hDVD
 storage _12EAGLInternal.CurrentVariation
 storage _Q212EAGLInternal13DevicePrivate.gpCurrentDevice

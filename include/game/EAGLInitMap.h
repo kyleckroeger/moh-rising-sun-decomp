@@ -83,5 +83,4 @@ struct EAGLInitMap {
     }
 };
 
-extern EAGLInitMap *g_pEAGLInitMap __asm__("_45_GLOBAL_.N.source_system_EAGLLoader.cppkRaaaa.g_pEAGLInitMap");
 #endif

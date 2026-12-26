@@ -79,7 +79,7 @@ class TAR {
     // The place label is only passed: its string is in the callers' pools, but EAGL's allocator does not take it.
     static void *operator new(unsigned int n) { return EAGLInternal::EAGLMalloc(n, 0); }
     static void *operator new(unsigned int n, const char *) { return EAGLInternal::EAGLMalloc(n, 0); }
-    static void *operator new(unsigned int, void *p) throw() { return p; }
+    static void *operator new(unsigned int, void *p) { return p; }
 #endif
     TAR();
     TAR(const SHAPE *);

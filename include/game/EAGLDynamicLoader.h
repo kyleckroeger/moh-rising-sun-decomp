@@ -38,6 +38,8 @@ class DynamicLoader {
     unsigned **mpPatchAddresses32;
     bool mIsResolved;
     static void *operator new(unsigned n) { return EAGLInternal::EAGLMalloc(n, 0); }
+    // The place label is only passed: EAGLLoader.cpp's pool has one that no code uses.
+    static void *operator new(unsigned n, const char *) { return EAGLInternal::EAGLMalloc(n, 0); }
     static void operator delete(void *p, unsigned n) { EAGLInternal::EAGLFree(p, n); }
     static const char ShapeType[6];
     static SymbolPool gSymbolPool;

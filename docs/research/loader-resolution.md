@@ -13,8 +13,8 @@ The field and helper names describe observations in this version of the game.
 
 | Entry | Target bytes | Compiled bytes | Objdiff similarity |
 | --- | ---: | ---: | ---: |
-| [Four-argument LoadFromMemory](../../src/eagl_loading/EAGLLoaderMemory.cpp) at `0x801ac190` | 500 | 500 | 100% |
-| [EALA::EAGLLoader](../../src/eagl_loading/EAGLLoaderCtor.cpp) at `0x801ab444` | 1,056 | 1,056 | 100% |
+| [Four-argument LoadFromMemory](../../src/eagl_loading/EAGLLoader.cpp) at `0x801ac190` | 500 | 500 | 100% |
+| [EALA::EAGLLoader](../../src/eagl_loading/EAGLLoader.cpp) at `0x801ab444` | 1,056 | 1,056 | 100% |
 | [EAGL::DynamicLoader::Resolve](../../src/eagl_loading/DynamicLoaderResolve.cpp) at `0x801e9534` | 1,660 | 1,648 | 94.48675% |
 
 All three use ProDG 3.8.1 with the existing `EAGLLoader.cpp` or `dlopen.cpp`
@@ -28,7 +28,7 @@ dispatch. It remains a guarded comparison.
 The entry at `0x801ac190` takes data, size, separate relocations and a shape
 directory. The older declaration at `0x801abfa0` covers a distinct overload.
 The four-argument version looks up the data pointer in the same file-local map
-as [the startup initializer](../../src/startup/startup_EAGLLoader.cpp).
+as [the startup initializer](../../src/eagl_loading/EAGLLoader.cpp).
 A hit returns the cached resource and increments its reference count. A miss
 requests 16 bytes with flag 1024, constructs a non-owning loader and caches a
 successful result. [EAGLLoader.h](../../include/game/EAGLLoader.h) extends the
@@ -55,7 +55,7 @@ The exact file loader at `0x801aba34` keys ordinary files by name. Inside
 a level it obtains the in-memory file first, then checks the pointer cache.
 Only the ordinary file path transfers ownership. Destruction removes the
 first matching entry by value, searching names before pointers. Shutdown
-clears both maps. [The STLport adapters](../../include/game/EAGLLoaderMaps.h)
+clears both maps. [The maps](../../src/eagl_loading/EAGLLoader.cpp)
 retain the external tree operations' original anonymous comparator symbols.
 Those operations remain dependencies of the caller.
 

@@ -315,7 +315,7 @@ class LoaderResolution(unittest.TestCase):
                 self.assertEqual(symbols[13::16], bytes([0, 2, 3, 4, 5, 0, 0, 5, 5]))
 
     def test_construct(self):
-        folder = ROOT / "build/reconstruction/units/eagl_loader_ctor"
+        folder = ROOT / "build/reconstruction/units/eagl_loader"
         for directory, success, owns in [(True, True, False), (False, True, True),
                                          (False, False, True), (False, False, False)]:
             with self.subTest(directory=directory, success=success, owns=owns):
@@ -332,7 +332,7 @@ class LoaderResolution(unittest.TestCase):
                     self.assertEqual(("free", 0x10032000) in trace, owns)
 
     def test_memory_cache(self):
-        folder = ROOT / "build/reconstruction/units/eagl_loading_eagl_loader_memory"
+        folder = ROOT / "build/reconstruction/units/eagl_loader"
         for cached, separate in ((True, True), (True, False), (False, True), (False, False)):
             trace, result, refs, stored = self.compare(folder, load, cached, separate)
             self.assertEqual((result, refs, stored), (0x10042000, 10 if cached else 1, 0x10042000))
@@ -342,19 +342,19 @@ class LoaderResolution(unittest.TestCase):
 
     def test_file_cache(self):
         for in_level, hit in ((True, True), (False, True), (True, False), (False, False)):
-            trace, result, refs = self.compare(UNITS / "eagl_loader_file", file_cache, in_level, hit)
+            trace, result, refs = self.compare(UNITS / "eagl_loader", file_cache, in_level, hit)
             self.assertEqual((result, refs), (0x10083000, 6 if hit else 1))
             self.assertEqual(("read", "level") in trace, in_level or not hit)
             self.assertEqual(("create", 0x10082000, 64, int(not in_level)) in trace, not hit)
 
     def test_temporary_symbols(self):
         for present, name in ((True, "shape_A001"), (False, "shape_A001"), (True, "missing")):
-            result = self.compare(UNITS / "eagl_loader_resolve_symbol", resolve_local, present, name)
+            result = self.compare(UNITS / "eagl_loader", resolve_local, present, name)
             self.assertEqual(result, (0x1200, 1) if present and name != "missing" else (0, 0))
 
     def test_tar_dispatch(self):
         for route in ("local", "pool", "loader", "missing", "other"):
-            trace, fallback = self.compare(UNITS / "eagl_loader_tar", tar, route)
+            trace, fallback = self.compare(UNITS / "eagl_loader", tar, route)
             if route == "other":
                 self.assertEqual(trace, [("other",)])
                 continue

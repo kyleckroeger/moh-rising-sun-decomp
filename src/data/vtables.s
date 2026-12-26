@@ -1668,10 +1668,6 @@ end_table _vt.9CMCDevice
 
 # EAGL and video
 
-begin_table _vt.Q24EALA10EAGLLoader
-    method _._Q24EALA10EAGLLoader
-end_table _vt.Q24EALA10EAGLLoader
-
 begin_table _vt.Q24RCMP12VIDEO_DRIVER
     method _._Q24RCMP12VIDEO_DRIVER
     method __pure_virtual
