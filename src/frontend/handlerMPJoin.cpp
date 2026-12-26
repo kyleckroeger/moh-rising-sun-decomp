@@ -1,6 +1,11 @@
 // HandlerMPJoin, the multiplayer join screen; see docs/Frontend.md.
+#include "FEString.h"
+#include "FESimpleImage.h"
+#include "profile.h"
+#include <map>
 #include "PackageHandlers.h"
 #include "Shell.h"
+
 int HandlerMPJoin::HandleEvent(unsigned int event, FEObject *, unsigned long param) {
     if (event == FEHashUpper("Player Join")) {
         { unsigned char mask = package->controlMask; shell->coopJoinBits |= mask; }
