@@ -95,6 +95,12 @@
       "name": ".ctors",
       "address": "0x802959b8",
       "size": 4
+    },
+    {
+      "name": ".gnu.linkonce.t._M_erase__Q24_STLt8_Rb_tree5ZP9CUIObjectZP9CUIObjectZQ24_STLt9_Identity1ZP9CUIObjectZQ24_STLt4less1ZP9CUIObjectZQ24_STLt9allocator1ZP9CUIObjectPQ24_STLt13_Rb_tree_node1ZP9CUIObject",
+      "address": "0x80278d64",
+      "size": 88,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -301,6 +307,12 @@
       "address": "0x8005af7c",
       "size": 44,
       "binding": 0
+    },
+    {
+      "name": "_M_erase__Q24_STLt8_Rb_tree5ZP9CUIObjectZP9CUIObjectZQ24_STLt9_Identity1ZP9CUIObjectZQ24_STLt4less1ZP9CUIObjectZQ24_STLt9allocator1ZP9CUIObjectPQ24_STLt13_Rb_tree_node1ZP9CUIObject",
+      "address": "0x80278d64",
+      "size": 88,
+      "binding": 1
     },
     {
       "name": "Reset__15CShippingCheats",

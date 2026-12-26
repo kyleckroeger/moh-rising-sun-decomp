@@ -5,6 +5,7 @@
 #include "FEngStandard.h"
 #include "ShellLoaderMaps.h"
 #include "FengInterface.h"
+#include "DwiNew.h"
 #include "Screen.h"
 
 char *TLT_GetPauseBigFile();

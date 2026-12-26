@@ -7,6 +7,7 @@
 #include "FEImage.h"
 #include "FEGroup.h"
 #include "FengInterface.h"
+#include "DwiNew.h"
 #include "Screen.h"
 #include "Shell.h"
 #include "FEColor.h"
@@ -218,14 +219,14 @@ unsigned long CFengInterface::GetJoyPadMask(unsigned char pad) {
 }
 
 void CFengInterface::NotificationMessage(unsigned long message, FEObject *object, unsigned long param, unsigned long package) {
-    CUIObjectSet::iterator it = uiObjects.begin();
-    CUIObjectSet::const_iterator end = uiObjects.end();
+    _STL::set<CUIObject *>::iterator it = uiObjects.begin();
+    _STL::set<CUIObject *>::const_iterator end = uiObjects.end();
     for (; it != end; ++it)
         (*it)->ProcessUIEvent(message, param, object, (FEPackage *)package);
 }
 void CFengInterface::NotifySoundMessage(unsigned long message, FEObject *object, unsigned long param, unsigned long package) {
-    CUIObjectSet::iterator it = uiObjects.begin();
-    CUIObjectSet::const_iterator end = uiObjects.end();
+    _STL::set<CUIObject *>::iterator it = uiObjects.begin();
+    _STL::set<CUIObject *>::const_iterator end = uiObjects.end();
     for (; it != end; ++it)
         (*it)->ProcessSoundEvent(message, param, object, (FEPackage *)package);
 }
@@ -391,8 +392,3 @@ void CFengInterface::DebugMessageQueued(unsigned long message, FEObject *from, F
 void CFengInterface::DebugMessageProcessed(unsigned long message, FEObject *from, FEObject *to, FEPackage *, unsigned long mask) {
     printf("FEng Processed msg %X, from %X to %X, mask is %X\n", message, to, from, mask);
 }
-
-CFengInterface::~CFengInterface() {}
-
-int CFengInterface::LocalizePackage(FEPackage *) { return 1; }
-void CFengInterface::GetMouseInfo(FEMouseInfo &) {}

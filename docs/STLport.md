@@ -85,8 +85,9 @@ insertion, erasure, allocation, copies and traversal independently test their
 observed use. Custom comparators and unknown game value layouts were outside
 that initial subset. The scoped extension below adds reviewed game storage models.
 
-`include/stlport-containers/` now contains 72 **unmodified** upstream files selected
-by compiler dependency scans across the accepted instantiations. Their individual
+`include/stlport-containers/` now contains 74 **unmodified** upstream files selected
+by compiler dependency scans across the accepted instantiations. Two of them, `set` and
+`stl/_set.h`, came later, for `CFengInterface`. Their individual
 hashes are recorded in `stlport-source.json`, along with the existing archive
 hash. Copyright/permission notices remain in every file. Unused declarations and
 other build configurations in these headers are not independently verified.

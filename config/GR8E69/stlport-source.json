@@ -128,6 +128,12 @@
       "modified": false
     },
     {
+      "path": "include/stlport-containers/set",
+      "upstream_path": "stlport/set",
+      "upstream_sha256": "4fe1ea06492ad6aa65d464a12ca8958233bcffe4718c106e906ce204e9879f92",
+      "modified": false
+    },
+    {
       "path": "include/stlport-containers/stl/_algo.c",
       "upstream_path": "stlport/stl/_algo.c",
       "upstream_sha256": "6e0874434787682934eae053292e775950faf9715f3c22050c9ba4bffc2d4204",
@@ -311,6 +317,12 @@
       "path": "include/stlport-containers/stl/_relops_cont.h",
       "upstream_path": "stlport/stl/_relops_cont.h",
       "upstream_sha256": "c9b11d657653b9a6551522090095d59f20817d714502a90cef0629d42085955f",
+      "modified": false
+    },
+    {
+      "path": "include/stlport-containers/stl/_set.h",
+      "upstream_path": "stlport/stl/_set.h",
+      "upstream_sha256": "0138f0179f9cccae0fcbf822b37da46cc0be0a53d46897006701cb0e67031182",
       "modified": false
     },
     {

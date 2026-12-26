@@ -677,13 +677,10 @@
     "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base",
     "_Rebalance_for_erase__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_baseN22",
     "_vt.10SoundEvent",
-    "_M_erase__Q24_STLt8_Rb_tree5ZP9CUIObjectZP9CUIObjectZQ24_STLt9_Identity1ZP9CUIObjectZQ24_STLt4less1ZP9CUIObjectZQ24_STLt9allocator1ZP9CUIObjectPQ24_STLt13_Rb_tree_node1ZP9CUIObject",
     "_Rotate_left__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
     "_Rotate_right__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
     "_Rebalance__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
-    "_M_insert__Q24_STLt8_Rb_tree5ZP9CUIObjectZP9CUIObjectZQ24_STLt9_Identity1ZP9CUIObjectZQ24_STLt4less1ZP9CUIObjectZQ24_STLt9allocator1ZP9CUIObjectPQ24_STL18_Rb_tree_node_baseT1RCP9CUIObjectT1",
     "_M_decrement__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base",
-    "insert_unique__Q24_STLt8_Rb_tree5ZP9CUIObjectZP9CUIObjectZQ24_STLt9_Identity1ZP9CUIObjectZQ24_STLt4less1ZP9CUIObjectZQ24_STLt9allocator1ZP9CUIObjectRCP9CUIObject",
     "_._10SoundEvent",
     "UpdateEvent__10SoundEventUi",
     "EndEvent__10SoundEventUi",
@@ -695,6 +692,7 @@
     "SetCellData__15FEGameInterfaceP13FECodeListBoxUlUl",
     "OutputWarning__15FEGameInterfacePCc17FEng_WarningLevel",
     "DebugMessageBeginUpdate__15FEGameInterface",
-    "DebugMessageEndUpdate__15FEGameInterface"
+    "DebugMessageEndUpdate__15FEGameInterface",
+    "_M_erase__Q24_STLt8_Rb_tree5ZP9CUIObjectZP9CUIObjectZQ24_STLt9_Identity1ZP9CUIObjectZQ24_STLt4less1ZP9CUIObjectZQ24_STLt9allocator1ZP9CUIObjectPQ24_STLt13_Rb_tree_node1ZP9CUIObject"
   ]
 }

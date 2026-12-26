@@ -26,6 +26,7 @@ extern GameFlowView g_GameFlow;
 #include "GameObjects.h"
 #include "CRC.h"
 #include "FEngStandard.h"
+#include "FengInterface.h"
 #include "FEString.h"
 #include "FESimpleImage.h"
 #include "FEImage.h"

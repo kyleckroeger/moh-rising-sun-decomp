@@ -8,51 +8,23 @@
 #include "ShellManager.h"
 #include "PauseMenu.h"
 #include <map>
+#include <set>
+#include "Font.h"
 #include "Sprite.h"
-// A set of UI objects. The tree and its helpers are symbols; the project has no <set>, so this is
-// the part of the STLport class these methods use.
-class CUIObjectSet {
-  public:
-    typedef _STL::_Rb_tree<CUIObject *, CUIObject *, _STL::_Identity<CUIObject *>, _STL::less<CUIObject *>,
-                           _STL::allocator<CUIObject *> > Tree;
-    typedef Tree::iterator iterator;
-    typedef Tree::const_iterator const_iterator;
-    CUIObjectSet() : tree(_STL::less<CUIObject *>()) {}
-    iterator begin() { return tree.begin(); }
-    const_iterator end() const { return tree.end(); }
-    _STL::pair<iterator, bool> insert(CUIObject *const &object) {
-        _STL::pair<iterator, bool> result = tree.insert_unique(object);
-        return result;
-    }
-    Tree tree;
-};
-extern "C" void *DWI_alloc(const char *, int, int);
 struct ShapeFile;
 struct _spritepolyvert;
 struct COORD2;
 namespace EAGL { class Colour; }
-class CColor;
-class CFont {
-  public:
-    void *operator new(unsigned int size, const char *label) { return DWI_alloc(label, size, 1024); }
-    CFont(char *);
-    ~CFont();
-    void SetColor(CColor);
-    void SetScale(float, float);
-    void SetJustification(unsigned int);
-    void DrawText(float, float, const char *);
-    unsigned char unknown_0[20];
-};
 class FEImage;
 class FESimpleImage;
 class FEString;
 class CFengInterface : public FEGameInterface {
   public:
     CFengInterface(FEngine *);
-    virtual ~CFengInterface();
+    virtual ~CFengInterface() {}
     void SetBigFilePtr(char *);
     int GetPackageData(const char *, unsigned char **, bool &);
-    int LocalizePackage(FEPackage *);
+    int LocalizePackage(FEPackage *) { return 1; }
     int LoadResources(FEPackage *, long, FEResourceRequest *);
     int UnloadResources(FEPackage *, long, FEResourceRequest *);
     void PackageWasLoaded(FEPackage *);
@@ -76,7 +48,7 @@ class CFengInterface : public FEGameInterface {
     void RegisterUIObject(CUIObject *);
     void DebugMessageQueued(unsigned long, FEObject *, FEPackage *, FEObject *, unsigned long);
     void DebugMessageProcessed(unsigned long, FEObject *, FEObject *, FEPackage *, unsigned long);
-    void GetMouseInfo(FEMouseInfo &);
+    void GetMouseInfo(FEMouseInfo &) {}
     unsigned char unknown_4[0x20 - 4];
     EAGL::Transform viewTransform;    // +0x20
     SFengRenderContext contexts[64]; // +0x60
@@ -85,7 +57,7 @@ class CFengInterface : public FEGameInterface {
     int lastStickX;                  // +0x1868; the stick's last value in GetJoyPadMask.
     int lastStickY;                  // +0x186c
     int unknown_1870;                // +0x1870; cleared by UnloadResources.
-    CUIObjectSet uiObjects; // +0x1874; objects told about each message.
+    _STL::set<CUIObject *> uiObjects; // +0x1874; objects told about each message.
     unsigned char unknown_1884[0x18a0 - 0x1884]; // Allocation extent in CSaveGamePopup.
 };
 // The pad keys the front end reads and the FEng input each one gives. The record's name and members are inferred.
