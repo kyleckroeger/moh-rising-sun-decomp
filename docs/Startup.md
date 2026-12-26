@@ -187,7 +187,7 @@ words with a forward index. All previously exact parameter constructors and
 the whiz-by initializer were rechecked. The vocal pair members' roles and the
 old ambience list's element meaning are provisional.
 
-The [save-slot initializer](../src/startup/startup_handlerSaveSlotBase.cpp)
+The [save-slot initializer](../src/frontend/handlerSaveSlotBase.cpp)
 hashes 18 labels from the 156-byte pool at `0x802b52f8`. Five individual
 hashes are stored for each slot family. Each index array contains just
 the first four, excluding `Slot4` and `DMSlot4`. The remaining eight labels

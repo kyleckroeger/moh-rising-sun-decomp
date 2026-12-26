@@ -35,23 +35,7 @@ class HandlerVirtualKeyboard : public PackageHandler {
     void AddLetterToString(char *, char);
     void RemovePreviousLetter(char *);
 };
-class HandlerSaveSlotBase : public PackageHandler {
-  public:
-    HandlerSaveSlotBase();
-    ~HandlerSaveSlotBase();
-    int HandleEvent(unsigned int, FEObject *, unsigned long);
-    int HandleSoundEvent(unsigned int, FEObject *);
-    virtual void OnCancel();
-    virtual void OnAccept();
-    virtual void OnPush();
-    virtual void OnPop();
-    void Refresh();
-    int GetSelection() const;
-    int IsValidLoadGameType(int);
-    static void Push(const char *);
-    static void Swap(const char *, FEPackage *);
-    void Pop();
-};
+#include "handlers/HandlerSaveSlotBase.h"
 #include "handlers/HandlerControllerOptions.h"
 #include "handlers/HandlerAudioConfig.h"
 inline HandlerAudioConfig::HandlerAudioConfig() { confirmed = 1; }

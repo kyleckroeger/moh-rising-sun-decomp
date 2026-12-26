@@ -30,7 +30,7 @@ class SaveScreenTests(unittest.TestCase):
         return Run(), Run(path)
 
     def test_timestamp(self):
-        for r in self.machines("handler_saveslot_timestamp"):
+        for r in self.machines("frontend_handlerSaveSlotBase"):
             common(r)
             r.wr(addr("g_pPopUpMessageHandler"), CORE)
             r.cstring(EXTRA, "%M %0d %y %0H:%0m:%0s %h %k %K %a %% %x")

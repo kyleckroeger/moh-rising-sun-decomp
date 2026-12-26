@@ -1,65 +1,145 @@
+// AI-assisted GR8E69 reconstruction. See docs/research/frontend-save-handlers.md.
+// HandlerSaveSlotBase, the save slot screens: construction and navigation; see docs/Frontend.md.
 // AI-assisted GR8E69 reconstruction. See docs/research/frontend-menu-events.md.
-#include "PackageHandlers.h"
+// AI-assisted GR8E69 reconstruction. See docs/Startup.md.
+#pragma implementation "HandlerSaveSlotBase.h"
+#include "FEString.h"
+#include "FESimpleImage.h"
+#include "profile.h"
+#include <map>
 #include "GameSettings.h"
 #include "Objectives.h"
 #include <stdio.h>
 #include <string.h>
+#include "PackageHandlers.h"
+#include "GameSettingsViews.h"
+#include "PauseMenu.h"
+
+static const unsigned long SLOT0 = FEHashUpper("Slot0");
+static const unsigned long SLOT1 = FEHashUpper("Slot1");
+static const unsigned long SLOT2 = FEHashUpper("Slot2");
+static const unsigned long SLOT3 = FEHashUpper("Slot3");
+static const unsigned long SLOT4 = FEHashUpper("Slot4");
+static const unsigned long DMSLOT0 = FEHashUpper("DMSlot0");
+static const unsigned long DMSLOT1 = FEHashUpper("DMSlot1");
+static const unsigned long DMSLOT2 = FEHashUpper("DMSlot2");
+static const unsigned long DMSLOT3 = FEHashUpper("DMSlot3");
+static const unsigned long DMSLOT4 = FEHashUpper("DMSlot4");
+static unsigned long hSlots[4] = {SLOT0, SLOT1, SLOT2, SLOT3};
+static unsigned long hDMSlots[4] = {DMSLOT0, DMSLOT1, DMSLOT2, DMSLOT3};
+static const unsigned long ID = FEHashUpper("ID");
+static const unsigned long LEVEL = FEHashUpper("Level");
+static const unsigned long SAVEPOINT = FEHashUpper("Savepoint");
+static const unsigned long DATE = FEHashUpper("Date");
+static const unsigned long BUTTON_PRESSED = FEHashUpper("Button_Pressed");
+static const unsigned long PAD_UP = FEHashUpper("Pad_Up");
+static const unsigned long PAD_DOWN = FEHashUpper("Pad_Down");
+static const unsigned long ONPUSH = FEHashUpper("OnPush");
+
+static unsigned int g_uSlotSelected = 0;
+static unsigned int g_uSlotOffset = 0;
+
+void EmitNumber(char *&dest, unsigned int value, bool pad) {
+    // The observed callers pass timestamp fields. The largest is a 16-bit year.
+    char text[8];
+    if (!value) {
+        if (pad) sprintf(text, "00");
+        else sprintf(text, "0");
+    } else if (pad) sprintf(text, "%02d", value);
+    else sprintf(text, "%d", value);
+    for (unsigned int i = 0; i < strlen(text); ++i)
+        *dest++ = text[i];
+}
+
+char *ToString(const Timestamp &stamp) {
+    static char out[256];
+    const char *format = g_pPopUpMessageHandler->tables[0].GetString(1118);
+    char *dest = out;
+    for (; *format; ++format) {
+        if (*format == '%') {
+            ++format;
+            if (*format == '%') {
+                *dest++ = *format;
+                continue;
+            }
+            bool pad = false;
+            if (*format == '0') {
+                pad = true;
+                ++format;
+            }
+            switch (*format) {
+            case 'y': EmitNumber(dest, stamp.year, pad); break;
+            case 'd': EmitNumber(dest, stamp.day, pad); break;
+            case 'H': EmitNumber(dest, stamp.hour, pad); break;
+            case 'm': EmitNumber(dest, stamp.minute, pad); break;
+            case 's': EmitNumber(dest, stamp.second, pad); break;
+            case 'k': EmitNumber(dest, stamp.hour + 1, pad); break;
+            case 'h': {
+                unsigned int hour = stamp.hour + 1;
+                if (hour > 12) hour -= 12;
+                EmitNumber(dest, hour, pad);
+                break;
+            }
+            case 'K': {
+                unsigned int hour = stamp.hour;
+                if (hour > 12) hour -= 12;
+                if (hour == 0) hour = 12;
+                EmitNumber(dest, hour, pad);
+                break;
+            }
+            case 'M': {
+                int index;
+                switch (stamp.month) {
+                case 1: index = 1121; break;
+                case 2: index = 1122; break;
+                case 3: index = 1123; break;
+                case 4: index = 1124; break;
+                case 5: index = 1125; break;
+                case 6: index = 1126; break;
+                case 7: index = 1127; break;
+                case 8: index = 1128; break;
+                case 9: index = 1129; break;
+                case 10: index = 1130; break;
+                case 11: index = 1131; break;
+                case 12: index = 1132; break;
+                default: index = 1115; break;
+                }
+                const char *month = g_pPopUpMessageHandler->tables[0].GetString(index);
+                for (unsigned int i = 0; i < strlen(month); ++i)
+                    *dest++ = month[i];
+                break;
+            }
+            case 'a': {
+                int index = stamp.hour > 11 ? 1120 : 1119;
+                const char *period = g_pPopUpMessageHandler->tables[0].GetString(index);
+                for (unsigned int i = 0; i < strlen(period); ++i)
+                    *dest++ = period[i];
+                break;
+            }
+            default: *dest++ = *format; break;
+            }
+        } else *dest++ = *format;
+    }
+    *dest = 0;
+    return out;
+}
+
+void HandlerSaveSlotBase::Push(const char *name) { g_Shell.Push(name); }
+void HandlerSaveSlotBase::Swap(const char *name, FEPackage *package) { g_Shell.Swap(name, package); }
+HandlerSaveSlotBase::HandlerSaveSlotBase() {}
+HandlerSaveSlotBase::~HandlerSaveSlotBase() {}
 
 extern int g_bCoopMultiplayer;
-extern unsigned int g_uSlotSelected, g_uSlotOffset;
-extern unsigned long hSlots[4], ONPUSH, PAD_UP, PAD_DOWN;
-extern unsigned long popMessage asm("POP.3365");
-extern int popGuard asm("_.tmp_8.3366");
-extern unsigned long ACCEPT asm("ACCEPT.3346");
-extern int ACCEPTGuard asm("_.tmp_0.3347");
-extern unsigned long CANCEL asm("CANCEL.3348");
-extern int CANCELGuard asm("_.tmp_1.3349");
-extern unsigned long POP asm("POP.3350");
-extern int POPGuard asm("_.tmp_2.3351");
-extern unsigned long POPPING asm("POPPING.3352");
-extern int POPPINGGuard asm("_.tmp_3.3353");
-extern unsigned long CONFIRM_LOAD asm("CONFIRM_LOAD.3354");
-extern int CONFIRM_LOADGuard asm("_.tmp_4.3355");
-extern unsigned long PAD_ACCEPT asm("PAD_ACCEPT.3356");
-extern int PAD_ACCEPTGuard asm("_.tmp_5.3357");
-extern unsigned long SETUP_OVERWRITE asm("SETUP_OVERWRITE.3358");
-extern int SETUP_OVERWRITEGuard asm("_.tmp_6.3359");
-extern unsigned long INVALID_LOAD_MSG asm("INVALID_LOAD_MSG.3360");
-extern int INVALID_LOAD_MSGGuard asm("_.tmp_7.3361");
 
 int HandlerSaveSlotBase::HandleEvent(unsigned int event, FEObject *, unsigned long) {
-    if (!ACCEPTGuard) {
-        ACCEPT = FEHashUpper("Accept");
-        ACCEPTGuard = 1;
-    }
-    if (!CANCELGuard) {
-        CANCEL = FEHashUpper("Cancel");
-        CANCELGuard = 1;
-    }
-    if (!POPGuard) {
-        POP = FEHashUpper("Pop");
-        POPGuard = 1;
-    }
-    if (!POPPINGGuard) {
-        POPPING = FEHashUpper("Popping");
-        POPPINGGuard = 1;
-    }
-    if (!CONFIRM_LOADGuard) {
-        CONFIRM_LOAD = FEHashUpper("ConfirmLoad");
-        CONFIRM_LOADGuard = 1;
-    }
-    if (!PAD_ACCEPTGuard) {
-        PAD_ACCEPT = FEHashUpper("Pad_Accept");
-        PAD_ACCEPTGuard = 1;
-    }
-    if (!SETUP_OVERWRITEGuard) {
-        SETUP_OVERWRITE = FEHashUpper("Setup Overwrite");
-        SETUP_OVERWRITEGuard = 1;
-    }
-    if (!INVALID_LOAD_MSGGuard) {
-        INVALID_LOAD_MSG = FEHashUpper("Set InvalidLoad Text");
-        INVALID_LOAD_MSGGuard = 1;
-    }
+    static unsigned long ACCEPT = FEHashUpper("Accept");
+    static unsigned long CANCEL = FEHashUpper("Cancel");
+    static unsigned long POP = FEHashUpper("Pop");
+    static unsigned long POPPING = FEHashUpper("Popping");
+    static unsigned long CONFIRM_LOAD = FEHashUpper("ConfirmLoad");
+    static unsigned long PAD_ACCEPT = FEHashUpper("Pad_Accept");
+    static unsigned long SETUP_OVERWRITE = FEHashUpper("Setup Overwrite");
+    static unsigned long INVALID_LOAD_MSG = FEHashUpper("Set InvalidLoad Text");
 
     if (event == FEHashUpper("Save Game Setup")) Refresh();
     for (unsigned int i = 0; i < 4; ++i) {
@@ -174,26 +254,13 @@ int HandlerSaveSlotBase::HandleEvent(unsigned int event, FEObject *, unsigned lo
 }
 
 void HandlerSaveSlotBase::Pop() {
-    if (!popGuard) {
-        unsigned long id = FEHashUpper("Pop");
-        popMessage = id;
-        popGuard = 1;
-    }
-    QueueMessage(popMessage);
+    static unsigned long POP = FEHashUpper("Pop");
+    QueueMessage(POP);
 }
 
 int HandlerSaveSlotBase::GetSelection() const {
     return g_uSlotOffset + g_uSlotSelected;
 }
-
-extern const unsigned long SLOT0, SLOT1, SLOT2, SLOT3;
-extern unsigned long hDMSlots[4];
-extern const unsigned long ID, LEVEL, SAVEPOINT, DATE;
-char *ToString(const Timestamp &);
-extern unsigned long EMPTY asm("EMPTY.3373");
-extern int EMPTYGuard asm("_.tmp_9.3374");
-extern unsigned long NOTEMPTY asm("NOTEMPTY.3375");
-extern int NOTEMPTYGuard asm("_.tmp_10.3376");
 
 void HandlerSaveSlotBase::Refresh() {
     unsigned int offset = g_uSlotOffset;
@@ -291,18 +358,10 @@ void HandlerSaveSlotBase::Refresh() {
         if (save->mission && save->level) empty = 0;
     }
     if (empty) {
-        if (!EMPTYGuard) {
-            unsigned long id = FEHashUpper("Empty");
-            EMPTY = id;
-            EMPTYGuard = 1;
-        }
+        static unsigned long EMPTY = FEHashUpper("Empty");
         QueueMessage(EMPTY);
     } else {
-        if (!NOTEMPTYGuard) {
-            unsigned long id = FEHashUpper("Not Empty");
-            NOTEMPTY = id;
-            NOTEMPTYGuard = 1;
-        }
+        static unsigned long NOTEMPTY = FEHashUpper("Not Empty");
         QueueMessage(NOTEMPTY);
     }
 }
@@ -318,27 +377,10 @@ int HandlerSaveSlotBase::IsValidLoadGameType(int mission) {
     return 0;
 }
 
-extern unsigned long sDRUMBACK asm("sDRUMBACK.3383");
-extern int sDRUMBACKGuard asm("_.tmp_11.3384");
-extern unsigned long sHIGHLIGHT asm("sHIGHLIGHT.3385");
-extern int sHIGHLIGHTGuard asm("_.tmp_12.3386");
-extern unsigned long sPADBACK asm("sPADBACK.3387");
-extern int sPADBACKGuard asm("_.tmp_13.3388");
-
 int HandlerSaveSlotBase::HandleSoundEvent(unsigned int event, FEObject *) {
-    if (!sDRUMBACKGuard) {
-        unsigned long id = FEHashUpper("DrumBack");
-        sDRUMBACK = id;
-        sDRUMBACKGuard = 1;
-    }
-    if (!sHIGHLIGHTGuard) {
-        sHIGHLIGHT = FEHashUpper("Button_Highlight");
-        sHIGHLIGHTGuard = 1;
-    }
-    if (!sPADBACKGuard) {
-        sPADBACK = FEHashUpper("Pad_Back");
-        sPADBACKGuard = 1;
-    }
+    static unsigned long sDRUMBACK = FEHashUpper("DrumBack");
+    static unsigned long sHIGHLIGHT = FEHashUpper("Button_Highlight");
+    static unsigned long sPADBACK = FEHashUpper("Pad_Back");
     if (event == sDRUMBACK || event == sPADBACK) {
         g_Shell.PlayShellSound((EShellSoundType)9);
     } else if (!strcasecmp(package->name, "ConfirmOverwriteSlot.fng")) {
@@ -351,3 +393,5 @@ int HandlerSaveSlotBase::HandleSoundEvent(unsigned int event, FEObject *) {
     }
     return 0;
 }
+
+

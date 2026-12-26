@@ -42,7 +42,7 @@ point IDs, then checks all twenty slots for the Empty or Not Empty event.
 The load path distinguishes an incompatible mission from a valid save.
 
 The event, refresh and validity fragments now build alongside
-`HandleSoundEvent` at `0x8019a6c0`. The combined `handler_slot_events` unit
+`HandleSoundEvent` at `0x8019a6c0`. The combined `frontend_handlerSaveSlotBase` unit
 emits the three shared confirmation package names once. Its 400-byte pool
 ends at the slot initializer's first label, `0x802b52f8`. The sound handler
 checks DrumBack and Pad_Back before the current package. Overwrite prompts

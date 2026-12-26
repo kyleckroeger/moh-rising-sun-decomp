@@ -197,8 +197,6 @@ storage g_iWaitCount
 storage s_xsNull_802c5a18, 1
 storage _16HandlerMPWaiting.mbSplitScreenContinueSend
 storage _18HandlerCoopProfile.m_numProfiles
-storage g_uSlotSelected
-storage g_uSlotOffset
 storage s_xsNull_802c5d18, 1
 storage g_NearClip
 storage g_pScreen_802c5d28

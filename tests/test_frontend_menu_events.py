@@ -88,7 +88,7 @@ class MenuEventTests(unittest.TestCase):
             self.assertEqual(r.call("GetName__Fi", 4), 0)
 
     def test_slot_window(self):
-        for r in self.machines("handler_slot_events"):
+        for r in self.machines("frontend_handlerSaveSlotBase"):
             file = "handlerSaveSlotBase.cpp"
             r.wr(private(file, "g_uSlotSelected"), 0)
             r.wr(private(file, "g_uSlotOffset"), 0)
@@ -149,7 +149,7 @@ class MenuEventTests(unittest.TestCase):
             self.assertFalse(any(t[0] in ("player", "name", "message") for t in r.trace))
 
     def test_slot_sounds(self):
-        for r in self.machines("handler_slot_events"):
+        for r in self.machines("frontend_handlerSaveSlotBase"):
             for index, (name, event, sounds) in enumerate((
                 ("SaveSlotSelect.fng", "DrumBack", [9]),
                 ("InvalidLoad.fng", "Pad_Back", [9]),
@@ -186,7 +186,7 @@ class MenuEventTests(unittest.TestCase):
                 self.assertEqual(r.trace, [("save", 13, player), ("swap", "SaveProfile.fng", PKG)])
 
     def test_refresh_includes_hidden_slots(self):
-        for r in self.machines("handler_slot_events"):
+        for r in self.machines("frontend_handlerSaveSlotBase"):
             def save():
                 slot = r.rr(4)
                 r.tracecall("slot", slot)
