@@ -2,32 +2,57 @@
   "id": "ai_AIPlayerObject",
   "source": "src/ai/AIPlayerObject.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
-      "address": "0x800dcfa4",
-      "size": 1000
+      "address": "0x800dcf20",
+      "size": 1132
     },
     {
       "name": ".rodata",
-      "address": "0x802a29b0",
-      "size": 40
+      "address": "0x802a28e8",
+      "size": 240
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.15CAIPlayerObject",
+      "address": "0x802e79a0",
+      "size": 152,
+      "target_name": ".data"
     }
   ],
   "functions": [
+    {
+      "name": "__15CAIPlayerObjectPv",
+      "address": "0x800dcf20",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "_._15CAIPlayerObject",
+      "address": "0x800dcf74",
+      "size": 48,
+      "binding": 1
+    },
     {
       "name": "UpdateFromGameObject__15CAIPlayerObjectP16IMovingSceneNode",
       "address": "0x800dcfa4",
@@ -96,24 +121,34 @@
     }
   ],
   "externals": {
-    "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90",
-    "GetGlobalListStart__9CAIObject": "0x800d9e48",
-    "GetPlayer__C6CScenei": "0x8014ac08",
-    "GetTargetScript__C12CAITargeting": "0x800edb18",
-    "Init__9CAIObject": "0x800d9fc4",
-    "IsObjectInFieldOfView__9CAIObjectR9CAIObjectff": "0x800dcd0c",
-    "IsPlayerCrouching__C13CPlayerObject": "0x800b7640",
-    "PreUpdate__9CAIObject": "0x800d9e6c",
-    "SetAIStatusVar__9CAIObject12aistatus_vari": "0x800dcc8c",
-    "UpdateAStarNodesOutOfArea__13AIPathFindingv": "0x800e769c",
-    "UpdateCoverpointsOutOfArea__19CCoverpointBehaviorPC10ISceneNode": "0x800f28e8",
+    "__9CAIObjectP8BSObject": "0x800d99c8",
+    "_._9CAIObject": "0x800d9bc0",
     "UpdateFromGameObject__9CAIObjectP16IMovingSceneNode": "0x800d9ec0",
-    "UpdateOffAStarPosition__18CAIAreaPathFinding": "0x800ebc7c",
+    "PreUpdate__9CAIObject": "0x800d9e6c",
     "Update__9CAIObjectf": "0x800d9e70",
     "g_aigAIFilterGlobalObject": "0x80309bfc",
-    "g_bCoopMultiplayer": "0x802c1b2c",
+    "GetGlobalListStart__9CAIObject": "0x800d9e48",
+    "IsObjectInFieldOfView__9CAIObjectR9CAIObjectff": "0x800dcd0c",
+    "GetTargetScript__C12CAITargeting": "0x800edb18",
+    "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90",
     "g_bInMultiplayerMode": "0x802c1b30",
-    "g_scene": "0x803e6d90"
+    "g_bCoopMultiplayer": "0x802c1b2c",
+    "UpdateOffAStarPosition__18CAIAreaPathFinding": "0x800ebc7c",
+    "UpdateCoverpointsOutOfArea__19CCoverpointBehaviorPC10ISceneNode": "0x800f28e8",
+    "UpdateAStarNodesOutOfArea__13AIPathFindingv": "0x800e769c",
+    "Init__9CAIObject": "0x800d9fc4",
+    "SetAIStatusVar__9CAIObject12aistatus_vari": "0x800dcc8c",
+    "g_scene": "0x803e6d90",
+    "GetPlayer__C6CScenei": "0x8014ac08",
+    "IsPlayerCrouching__C13CPlayerObject": "0x800b7640",
+    "AsAISoldierObject__9CAIObject": "0x800dcc1c",
+    "AsAITankObject__9CAIObject": "0x800dcc2c",
+    "OnStateChange__9CAIObject17EAIHighLevelStateT1": "0x800dcc34",
+    "OnDeath__9CAIObject": "0x800dcc38",
+    "SetupTargetMatchList__9CAIObjectP14aistatus_matchi": "0x800dcc3c",
+    "ChooseTarget__9CAIObjectf": "0x800da274",
+    "GetAIValueByName__9CAIObjectPCc": "0x800dc36c",
+    "IsObjectInLineOfSight__9CAIObjectRC8CVector3fbPC9CAITarget": "0x800dbf84"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

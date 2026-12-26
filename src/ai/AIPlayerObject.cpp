@@ -1,12 +1,26 @@
-// AI-assisted reconstruction from GR8E69, with Medal of Honor: Frontline as a semantic
-// reference. Part of the original AIPlayerObject.cpp; the status-variable meanings and
-// member names are descriptive.
+// AI-assisted reconstruction from GR8E69, with Medal of Honor: Frontline as a semantic reference: the AI's view of a
+// player. The status-variable meanings and member names are descriptive. See docs/Behaviors.md.
+#include "profile.h"
+#include <map>
+#include "DwiContainers.h"
+#include "Sphere.h"
+#include "GameObjects.h"
+#include "AITargeting.h"
 #include "AIDoodad.h"
 #include "AIFilterGlobal.h"
 #include "CameraShake.h"
+#include "ScriptTimers.h"
+
+CAIPlayerObject::CAIPlayerObject(void *owner)
+    : CAIObject(((CAIFilterObject *)owner)->scriptObject) {
+    filter = (CAIFilterObject *)owner;
+    nextFieldOfViewCheck = 0.0f;
+}
+
+CAIPlayerObject::~CAIPlayerObject() {}
+
 extern int g_bCoopMultiplayer;
 extern int g_bInMultiplayerMode;
-#include "ScriptTimers.h"
 
 void CAIPlayerObject::UpdateFromGameObject(IMovingSceneNode *node) {
     CAIObject::UpdateFromGameObject(node);

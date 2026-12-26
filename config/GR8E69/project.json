@@ -3552,7 +3552,6 @@
     "ai_AreaPathDtor.json",
     "ai_SplineModuleCtor.json",
     "ai_TankLifetime.json",
-    "ai_PlayerLifetime.json",
     "ai_SoldierLifetime.json",
     "ai_ObjectLifetime.json",
     "geometry_BoxCapsuleAxis.json",
