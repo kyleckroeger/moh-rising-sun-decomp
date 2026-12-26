@@ -256,7 +256,7 @@ class MovieShellTests(unittest.TestCase):
                 r.call("SetSkuType__13CGameSettingsR11CConfigFile", OBJ, DATA)
                 self.assertEqual(r.rd(OBJ + 176), result)
             self.assertEqual(r.trace, [("section", "game")] * 3 + [("warning",)])
-        for r in self.machines("settings_difficulty"):
+        for r in self.machines("shell_GameSettingsUnlocks"):
             r.u.mem_write(CORE + 0x321E0, bytes([1, 3]))
             settings = addr("g_GameSettings")
             r.call("Set_currentDifficulty__13CGameSettingsUc", settings, 4)

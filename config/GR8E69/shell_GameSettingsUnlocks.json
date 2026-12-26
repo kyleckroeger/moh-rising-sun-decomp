@@ -1,28 +1,58 @@
 {
-  "id": "gamesettings_hasmedal",
-  "source": "src/shell/gamesettings_hasmedal.cpp",
+  "id": "shell_GameSettingsUnlocks",
+  "source": "src/shell/GameSettingsUnlocks.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
-      "address": "0x801715b8",
-      "size": 596
+      "address": "0x801712fc",
+      "size": 1296
     }
   ],
   "functions": [
+    {
+      "name": "HasBeenUnlocked__C13CGameSettingsi",
+      "address": "0x801712fc",
+      "size": 132,
+      "binding": 1
+    },
+    {
+      "name": "AddCheat__13CGameSettingsi",
+      "address": "0x80171380",
+      "size": 192,
+      "binding": 1
+    },
+    {
+      "name": "UnlockLevel__13CGameSettingsib",
+      "address": "0x80171440",
+      "size": 236,
+      "binding": 1
+    },
+    {
+      "name": "Set_currentDifficulty__13CGameSettingsUc",
+      "address": "0x8017152c",
+      "size": 140,
+      "binding": 1
+    },
     {
       "name": "HasMedal__C13CGameSettingsi",
       "address": "0x801715b8",
@@ -61,5 +91,6 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "GameSettings.cpp",
-  "original_file_index": 1479
+  "original_file_index": 1479,
+  "evidence": "docs/research/frontend-profile-reset.md"
 }
