@@ -314,7 +314,7 @@ class RuntimeComparisons(unittest.TestCase):
 
     def test_music_event(self):
         self.cases(
-            "sound_path_event",
+            "sound_path",
             music_event,
             [
                 (-1, 0, 0, 0, 0, 0),
@@ -329,7 +329,7 @@ class RuntimeComparisons(unittest.TestCase):
 
     def test_track(self):
         self.cases(
-            "sound_path_frombuf",
+            "sound_path",
             track,
             [
                 ("Music/BATTLE1.mus", 49, 3, 1, 4),
@@ -341,7 +341,7 @@ class RuntimeComparisons(unittest.TestCase):
 
     def test_addmap(self):
         self.cases(
-            "sound_path_addmap",
+            "sound_path",
             addmap,
             [
                 (0x03020000, 0),

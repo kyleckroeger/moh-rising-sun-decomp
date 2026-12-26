@@ -198,6 +198,7 @@ int PATHX_pause(int track, int pause);
 int PATHX_volume(int track, int volume);
 int PATHX_fade(int track, int volume, int time);
 void PATHX_destroytrack(int track);
+int PATHX_overheadtrack(int nodes, int streams);
 void PATHX_endservice(void);
 unsigned int PATHI_switchproject(unsigned int index);
 PATHTRACKVIEW* PATHI_gettrackptr(unsigned int handle);

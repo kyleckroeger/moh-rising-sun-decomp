@@ -441,7 +441,7 @@ top nibble selects projects, the next nibble songs and the low 24 bits tracks. M
 inferred. The [Frontline runtime follow-up](research/frontline-runtime.md)
 links `PATH_addmapfile` and registers complete partials for
 `PATH_createtrackfrombuf` and `PATH_event`. Two additional AI-assisted reconstructions use the same ProDG 3.8.1
-profile as `sound_path_tracks`.
+profile as `sound_path`.
 
 - `PATHI_eventstart` at `0x80036144` matches all 1,100 bytes. It snapshots
   all 220 track bytes. For a failed request, bit 7 of the cell's first byte
