@@ -195,7 +195,7 @@ local binding and original file record. The same ProDG 3.8.1 profile as block 3
 | Texture2Lightmap | [source](../src/eagl/Moh3_Msh_Texture2Lightmap.cpp) | `0x801ccf74` | 4,392 |
 | Texture1Envmap | [source](../src/eagl/Moh3_Msh_Texture1Envmap.cpp) | `0x801cede4` | 3,164 |
 | Texture2Envmap | [source](../src/eagl/Moh3_Msh_Texture2Envmap.cpp) | `0x801d0670` | 3,164 |
-| Falloff_Texture1Envmap | [source](../src/eagl/eagl_msh_falloff_texture1_env_lit.cpp) | `0x801d557c` | 3,164 |
+| Falloff_Texture1Envmap | [source](../src/eagl/Moh3_Msh_Falloff_Texture1Envmap.cpp) | `0x801d557c` | 3,164 |
 
 The earlier partials differed in adjacent argument setup instructions before
 the first two `TransformPoint` calls and, in textured variants, before the last

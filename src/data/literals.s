@@ -255,9 +255,6 @@ pool 8029a7a0, BadAlloc, CrcHeader, Memory
 pool 802a78a0, BadAlloc, CrcHeader, Memory, Sphere
 pool 8029b634, BadAlloc, CharacterTypes, CrcHeader
 
-.irp addr, 802bb3c4
-    pool \addr, Buffer, Camera, LightBlock, Parameters, MVMatrix, ViewMatrix, LightSources, Coordinates, Colours, Normals
-.endr
 
 
 
@@ -412,16 +409,10 @@ pool 80298568, FEImage
 pool 802bb694, MVMatrix, ViewMatrix, LightSources, Coordinates, Normals
 pool 802bb878, MVMatrix, ViewMatrix, LightSources, Coordinates, Normals
 
-.irp addr, 802bb488
-    pool \addr, State, Texture, RenderFlags, ComputationIndex, GeomMat0, CheckList
-.endr
 
 
 
 
-.irp addr, 802bb514
-    pool \addr, VertexChecks
-.endr
 
 
 

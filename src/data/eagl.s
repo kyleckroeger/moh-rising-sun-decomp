@@ -124,7 +124,6 @@ clear_object _Q28EAGLAnim17MemoryPoolManager.gSizeFreeList, 256*4
     material_storage Moh3_Msh_\name
 .endm
 
-mesh Falloff_Texture1Envmap, 1
 
 .macro skin name
     begin_object \name\()_FieldSizes
