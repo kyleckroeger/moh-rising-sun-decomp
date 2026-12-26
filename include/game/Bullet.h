@@ -30,7 +30,8 @@ class CBullet : public IMovingSceneNode, public IGameObject {
 
     CBullet();
     virtual ~CBullet();
-    // The factory reclaims the storage.
+    // The factory provides and reclaims the storage.
+    static void *operator new(unsigned int, void *storage) { return storage; }
     static void operator delete(void *) {}
     virtual void Draw(CDrawContext &);
     virtual void GetTMLocalToWorld(CMatrix &) const;
@@ -63,7 +64,7 @@ class CBullet : public IMovingSceneNode, public IGameObject {
     CVector3 prevPosition; // +0x60
     CheckedMatrix localToWorld; // +0x70
     float field_b0, field_b4;
-};
+} __attribute__((aligned(16))); // So the derived bullets' own members start at +0xc0, and the factory's pools step by 16.
 
 #ifdef GAME_WHOLE_FILE
 // Inline in the original: bullet.cpp's constants for these follow those of the base classes' weak copies.
@@ -134,7 +135,6 @@ class CProjectileBullet : public CBullet {
   public:
     CProjectileBullet();
     virtual ~CProjectileBullet();
-    unsigned char unknown_b8[8];
     CProjectileBullet *nextBullet;                  // +0xc0; the factory helper's list. Descriptive.
     int type;                                       // +0xc4
     ProjectileBulletProperties_struct *properties; // Stored by Init.
@@ -201,7 +201,6 @@ class CThrownBullet : public CBullet {
     virtual void Penetrate(const CCollision &);
     CThrownBullet();
     virtual ~CThrownBullet();
-    unsigned char unknown_b8[8];
     CThrownBullet *nextBullet;                      // +0xc0; the factory helper's list. Descriptive.
     int type;                                       // +0xc4
     ThrownBulletProperties_struct *properties;     // Stored by Init.
@@ -271,5 +270,5 @@ class CThrownBullet : public CBullet {
 #endif
 };
 
-typedef char BulletSizeCheck[sizeof(CBullet) == 0xb8 ? 1 : -1];
+typedef char BulletSizeCheck[sizeof(CBullet) == 0xc0 ? 1 : -1];
 #endif

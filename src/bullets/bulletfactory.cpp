@@ -1,6 +1,5 @@
 // AI-assisted reconstruction from GR8E69 bulletfactory.cpp; see docs/Bullets.md,
-// docs/research/frontline-gameplay.md and docs/research/frontline-mid.md. The helper template's
-// instantiations are in BulletFactoryHelper.cpp: the linker put them in the shared template section.
+// docs/research/frontline-gameplay.md and docs/research/frontline-mid.md.
 #include "profile.h"
 #include <map>
 #include "BulletFactory.h"
@@ -10,6 +9,56 @@
 #include "Sprite.h"
 #include "Weapon.h"
 #include <string.h>
+
+// The pool behind each kind of bullet.
+template <class T, class P, class E>
+CBulletFactoryHelper<T, P, E>::CBulletFactoryHelper() {
+    properties = 0;
+    first = 0;
+    initialized = 0;
+}
+
+template <class T, class P, class E> void CBulletFactoryHelper<T, P, E>::Init(P *table) {
+    properties = table;
+    first = 0;
+    factory.Init(sizeof(T), 64, 0.0f);
+    initialized = 1;
+}
+
+template <class T, class P, class E> void CBulletFactoryHelper<T, P, E>::Reset() {
+    first = 0;
+    factory.Reset();
+}
+
+template <class T, class P, class E> void CBulletFactoryHelper<T, P, E>::Shutdown() {
+    first = 0;
+    factory.Shutdown();
+    initialized = 0;
+}
+
+template <class T, class P, class E>
+T *CBulletFactoryHelper<T, P, E>::CreateBullet(E type, const CVector3 &position, const CVector3 &direction, float speed,
+                                               EClsnId id, float damage, ISceneNode *owner) {
+    T *bullet;
+    if (!factory.AllocateGameObject(bullet))
+        return 0;
+    bullet->Init(type, &properties[type], position, direction, speed, id, damage, owner, false);
+    bullet->nextBullet = first;
+    first = bullet;
+    return bullet;
+}
+
+template <class T, class P, class E> void CBulletFactoryHelper<T, P, E>::DestroyBullet(T *bullet) {
+    T **link = &first;
+    T *node = first;
+    while (node != bullet) {
+        link = &node->nextBullet;
+        node = node->nextBullet;
+    }
+    *link = bullet->nextBullet;
+    bullet->Shutdown();
+    bullet->IGO_Destroy();
+}
 
 CBulletFactory::CBulletFactory() {
     initialized = 0;
