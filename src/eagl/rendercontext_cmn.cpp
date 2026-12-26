@@ -1,8 +1,20 @@
-// AI-assisted reconstruction from GR8E69. See docs/Rendering.md.
+// EAGL's rendercontext.cpp for every platform: a render context's list of viewports. See docs/Rendering.md.
 #include "EAGLRenderContext.h"
 
 using namespace EAGL;
 using namespace EAGLInternal;
+
+int RenderContext::gCurrentFrameNumber = 0;
+
+VerbosityControl RenderContextBase::sVerbosityControl(4);
+VerbosityControl RenderContext::sVerbosityControl(3);
+
+ViewPort *RenderContextBase::NewViewPort() {
+    ViewPort *viewPort = new ViewPort(this);
+    viewPort->privateData.next = privateData->firstViewPort;
+    privateData->firstViewPort = viewPort;
+    return viewPort;
+}
 
 void RenderContextBase::DeleteViewPort(ViewPort *view) {
     // The caller supplies a member of this list.
@@ -19,4 +31,12 @@ void RenderContextBase::DeleteViewPort(ViewPort *view) {
     }
     if (view == privateData->currentViewPort)
         privateData->currentViewPort = 0;
+}
+
+ViewPort *RenderContextBase::GetCurrentViewPort() const {
+    return privateData->currentViewPort;
+}
+
+void RenderContextPrivateBase::SetCurrentViewPort(ViewPort *viewPort) {
+    currentViewPort = viewPort;
 }

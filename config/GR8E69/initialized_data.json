@@ -187,7 +187,6 @@
     ".data._Q312EAGLInternal20RenderContextPrivate7GPBreak.gBreakSet": ["0x802cdba0", 4],
     ".data._Q24EAGL26RenderContextExtensionBase.sVerbosityControl": ["0x802cdbc4", 12],
     ".data._Q24EAGL22RenderContextExtension.sVerbosityControl": ["0x802cdbd0", 12],
-    ".data._Q24EAGL13RenderContext.gCurrentFrameNumber": ["0x802ce208", 4],
     ".data._Q24EAGL21GeoPrimStateExtension.gStateInitialized": ["0x802ce2c8", 4],
     ".data._Q24EAGL21GeoPrimStateExtension.gCullClockwise": ["0x802ce2d0", 4],
     ".data._Q24EAGL21GeoPrimStateExtension.gVertexFormat": ["0x802ce2dc", 4],
