@@ -1290,17 +1290,14 @@
       "modified": true
     },
     {
-      "path": "src/dolphin/mtx/PSMTXConcat.c",
+      "path": "src/dolphin/mtx/mtx.c",
       "upstream_path": "src/mtx/mtx.c",
       "upstream_sha256": "32b7a996496d986f736f3eaf6c423a132c3867cf5df52a30e2080b78a85729c3",
       "modified": true,
-      "assembly_definitions_sha256": "df32b03ea08c92f1c7e51290c973c648812417d891f63b6b03946afc49d84019"
-    },
-    {
-      "path": "src/dolphin/mtx/PSMtx.c",
-      "upstream_path": "src/mtx/mtx.c",
-      "upstream_sha256": "32b7a996496d986f736f3eaf6c423a132c3867cf5df52a30e2080b78a85729c3",
-      "modified": true
+      "assembly_definitions_sha256": "df32b03ea08c92f1c7e51290c973c648812417d891f63b6b03946afc49d84019",
+      "assembly_functions": [
+        "PSMTXConcat"
+      ]
     },
     {
       "path": "src/dolphin/mtx/mtx44.c",

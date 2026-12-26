@@ -59,7 +59,7 @@ class SDKLowLevel(unittest.TestCase):
                 yield r
 
     def test_paired_matrices(self):
-        for r in self.runs("PSMtx"):
+        for r in self.runs("mtx"):
             for x, y, z in ((1.25, -2.5, 4.0), (0.0, 1.0, -8.0)):
                 cases = (("PSMTXTrans", (1, 0, 0, x, 0, 1, 0, y, 0, 0, 1, z)),
                          ("PSMTXScale", (x, 0, 0, 0, 0, y, 0, 0, 0, 0, z, 0)))

@@ -1,8 +1,7 @@
 {
-  "id": "PSMtx",
-  "source": "src/dolphin/mtx/PSMtx.c",
+  "id": "mtx",
+  "source": "src/dolphin/mtx/mtx.c",
   "category": "restored_library",
-  "compiler_family": "GC",
   "compiler_version": "1.2.5n",
   "compiler_flags": [
     "-char",
@@ -38,18 +37,22 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x80252db0",
-      "size": 92,
-      "type": 1
+      "address": "0x80252ce4",
+      "size": 296
     },
     {
       "name": ".sdata2",
       "address": "0x80452928",
-      "type": 1,
       "size": 8
     }
   ],
   "functions": [
+    {
+      "name": "PSMTXConcat",
+      "address": "0x80252ce4",
+      "size": 204,
+      "binding": 1
+    },
     {
       "name": "PSMTXTrans",
       "address": "0x80252db0",
@@ -63,18 +66,23 @@
       "binding": 1
     }
   ],
-  "externals": {},
-  "undefined_in_discarded_code": [],
+  "externals": {
+    "Unit01": "0x80451678"
+  },
   "discarded_functions": [
     "C_MTXIdentity"
   ],
+  "undefined_in_discarded_code": [],
   "original_file": "mtx.c",
-  "discarded_local_functions": [],
+  "original_file_index": 4248,
+  "compiler_family": "GC",
   "sda_externals": [],
   "upstream": {
     "repository": "https://github.com/doldecomp/dolsdk2004",
     "commit": "2328b4164b1a98422a2255d83ce9a5a7548990cc",
     "path": "src/mtx/mtx.c"
   },
-  "original_file_index": 4248
+  "local_externals": [
+    "Unit01"
+  ]
 }
