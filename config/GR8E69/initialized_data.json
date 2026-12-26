@@ -96,7 +96,6 @@
     ".rodata.pool_802acfd8": ["0x802acfd8", 12, null],
     ".rodata.pool_802ad000": ["0x802ad000", 384, null],
     ".rodata.pool_802ad4e8": ["0x802ad4e8", 12, null],
-    ".rodata.pool_802ad4f8": ["0x802ad4f8", 172, null],
     ".rodata.pool_802ad9c0": ["0x802ad9c0", 328, null],
     ".rodata.pool_802adb0c": ["0x802adb0c", 96, null],
     ".rodata.pool_802adc78": ["0x802adc78", 356, null],
@@ -313,7 +312,6 @@
     ".data.g_theCollisionTable": ["0x802c1cf4", 1035],
     ".data.Aim_Response": ["0x802c23a0", 168],
     ".data.g_DefaultLights": ["0x802c4b54", 192],
-    ".data.padFlags": ["0x802c59a8", 72],
     ".data._Q28EAGLAnim17MemoryPoolManager.gFreeListSize": ["0x802d2e60", 50]
   },
   "constants": {
@@ -322,7 +320,6 @@
     ".rodata.BUFSTART_PADSIZE": ["0x802a0c28", 4],
     ".rodata.BUFEND_PADSIZE": ["0x802a0c2c", 4],
     ".rodata.COLLISION_TOLERANCE": ["0x802a7e1c", 4],
-    ".rodata.numPadFlags": ["0x802ad5a4", 4],
     ".rodata._Q24EAGL13DynamicLoader.ModelType": ["0x802be26c", 6],
     ".rodata._Q24EAGL13DynamicLoader.ShapeType": ["0x802be27c", 6],
     ".rodata._Q24EAGL13DynamicLoader.BoneType": ["0x802be294", 5],

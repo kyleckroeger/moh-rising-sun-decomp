@@ -105,18 +105,6 @@ begin_table g_DefaultLights
     .short 0,\key
     .long \mask
 .endm
-begin_table padFlags
-    pad 114,0x001
-    pad 115,0x002
-    pad 116,0x004
-    pad 117,0x008
-    pad 118,0x020
-    pad 120,0x400
-    pad 119,0x010
-    pad 120,0x200
-    pad 126,0x010
-.size padFlags,.-padFlags
-
 # MemoryPoolManager::NewBlockByIdxAux reads a block size by free list index.
 begin_table _Q28EAGLAnim17MemoryPoolManager.gFreeListSize
     .short 20,24,20,28,44,20,160,32,128,92

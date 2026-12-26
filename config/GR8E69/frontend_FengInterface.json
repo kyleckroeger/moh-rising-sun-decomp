@@ -1,0 +1,177 @@
+{
+  "id": "frontend_FengInterface",
+  "source": "src/frontend/FengInterface.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8017c5e4",
+      "size": 2816
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802ad4f8",
+      "size": 664
+    },
+    {
+      "name": ".data",
+      "address": "0x802c59a8",
+      "size": 72
+    }
+  ],
+  "functions": [
+    {
+      "name": "__14CFengInterfaceP7FEngine",
+      "address": "0x8017c5e4",
+      "size": 472,
+      "binding": 1
+    },
+    {
+      "name": "SetBigFilePtr__14CFengInterfacePc",
+      "address": "0x8017c7bc",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "LoadResources__14CFengInterfaceP9FEPackagelP17FEResourceRequest",
+      "address": "0x8017c7c4",
+      "size": 304,
+      "binding": 1
+    },
+    {
+      "name": "UnloadResources__14CFengInterfaceP9FEPackagelP17FEResourceRequest",
+      "address": "0x8017c8f4",
+      "size": 180,
+      "binding": 1
+    },
+    {
+      "name": "GetPackageData__14CFengInterfacePCcPPUcRb",
+      "address": "0x8017c9a8",
+      "size": 68,
+      "binding": 1
+    },
+    {
+      "name": "PackageWasLoaded__14CFengInterfaceP9FEPackage",
+      "address": "0x8017c9ec",
+      "size": 272,
+      "binding": 1
+    },
+    {
+      "name": "PackageWillUnload__14CFengInterfaceP9FEPackage",
+      "address": "0x8017cafc",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "BeginPackageRendering__14CFengInterfaceP9FEPackage",
+      "address": "0x8017cb04",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "EndPackageRendering__14CFengInterfaceP9FEPackage",
+      "address": "0x8017cb08",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "GenerateRenderContext__14CFengInterfaceUsP8FEObject",
+      "address": "0x8017cb0c",
+      "size": 376,
+      "binding": 1
+    },
+    {
+      "name": "GetContextTransform__14CFengInterfaceUsR9FEMatrix4",
+      "address": "0x8017cc84",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "GetViewTransformation__14CFengInterfaceP9FEMatrix4",
+      "address": "0x8017ccfc",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "RenderObject__14CFengInterfaceP8FEObject",
+      "address": "0x8017cd20",
+      "size": 316,
+      "binding": 1
+    },
+    {
+      "name": "GetJoyPadMask__14CFengInterfaceUc",
+      "address": "0x8017ce5c",
+      "size": 328,
+      "binding": 1
+    },
+    {
+      "name": "NotificationMessage__14CFengInterfaceUlP8FEObjectUlUl",
+      "address": "0x8017cfa4",
+      "size": 160,
+      "binding": 1
+    },
+    {
+      "name": "NotifySoundMessage__14CFengInterfaceUlP8FEObjectUlUl",
+      "address": "0x8017d044",
+      "size": 160,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.14CFengInterface": "0x802eaeb0",
+    "g_ScreenWidth": "0x802c59f0",
+    "g_ScreenHeight": "0x802c59f4",
+    "__builtin_new": "0x801a8910",
+    "_7CScreen.m_sWidth": "0x80452574",
+    "_7CScreen.m_sHeight": "0x80452578",
+    "BuildIdentity__Q24EAGL9Transform": "0x801e2188",
+    "g_fAuthoredWidth": "0x802c59f8",
+    "g_fAuthoredHeight": "0x802c59fc",
+    "BuildScale__Q24EAGL9Transformffff": "0x801e213c",
+    "AppendTranslate__Q24EAGL9Transformfff": "0x801e23ac",
+    "strrchr": "0x80266f20",
+    "LoadTexture__14CFengInterfaceP17FEResourceRequestPc": "0x8017d1a4",
+    "LoadFont__14CFengInterfaceP17FEResourceRequestPc": "0x8017d248",
+    "printf": "0x8026374c",
+    "_._7CSprite": "0x8005d1f4",
+    "__builtin_vec_delete": "0x801a89b0",
+    "_._5CFont": "0x80066e6c",
+    "TLT_LoadFileFromBigFile__FPcPCcPi": "0x801a9b98",
+    "FindObjectByName__9FEPackagePCc": "0x80051238",
+    "SetPosition__8FEObjectRC9FEVector3b": "0x80050968",
+    "Update__9FEPackageP7FEnginel": "0x80051be8",
+    "GenerateXformMatrix__14CFengInterfacePQ24EAGL9TransformP9FEObjDataUs": "0x8017d2c8",
+    "Identify__9FEMatrix4": "0x8004bb2c",
+    "RenderImage__14CFengInterfaceP7FEImage": "0x8017d488",
+    "Render__14CFengInterfaceP13FESimpleImage": "0x8017d348",
+    "RenderString__14CFengInterfaceP8FEString": "0x8017d8c4",
+    "g_inputMgr": "0x803077c4",
+    "IsReady__C13CInputManagerSc": "0x800d6ff8",
+    "GetValue__C13CInputManagerUcUs": "0x800d6f08",
+    "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base": "0x8027a1dc"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "FengInterface.cpp",
+  "original_file_index": 1563
+}

@@ -48,7 +48,7 @@ the table keeps the original measurements.
 | `settings_button_config` | 1 | 368 | 86.858696% |
 | `settings_restore_slot` | 1 | 388 | 94.010310% |
 | `settings_matrix_delta` | 1 | 280 | 96.285710% |
-| `fenginterface_notifications` | 2 | 320 | 93.075000% each |
+| `frontend_FengInterface` | 2 | 320 | 93.075000% each |
 | `shell_render_contexts` | 5 | 1,172 | 90.333336–99.990000% |
 | `shell_joypad_mask` | 1 | 292 | 76.438354% |
 | `frontend_handlerBonusOptions` | 1 | 944 | 69.728810% |

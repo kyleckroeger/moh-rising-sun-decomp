@@ -319,7 +319,7 @@ class MovieShellTests(unittest.TestCase):
     def test_render_context_initialization(self):
         for unit, ctor, offset, count in [
                 ("shell_lifetime", "__12ShellManager", 0xa0, 64),
-                ("fenginterface_ctor", "__14CFengInterfaceP7FEngine", 0x60, 1)]:
+                ("frontend_FengInterface", "__14CFengInterfaceP7FEngine", 0x60, 1)]:
             for r in self.machines(unit):
                 blank(r, "__19CShellMovieSettings")
                 r.at("__builtin_new", lambda: DATA)
