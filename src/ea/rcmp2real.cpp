@@ -1,20 +1,8 @@
-// RCMP_SYSTEM::SetREALDefaults: route RCMP's allocation through the REAL
-// memory manager. Whether RCMP is a namespace or a class is not known; the
-// member layout is inferred from offsets and its names are not original.
-extern "C" {
-void* MEM_allocalign(const char*, int, int, int, int);
-int MEM_free(void*);
-}
+// RCMP_SYSTEM::SetREALDefaults: route RCMP's allocation through the REAL memory manager.
+#include "Rcmp.h"
+#include "EACore.h"
 
 namespace RCMP {
-struct RCMP_SYSTEM {
-    void* (*allocate)(const char*, int, int, int, int);
-    int (*release)(void*);
-    void* field8;
-
-    void SetREALDefaults();
-};
-
 void RCMP_SYSTEM::SetREALDefaults() {
     allocate = MEM_allocalign;
     release = MEM_free;

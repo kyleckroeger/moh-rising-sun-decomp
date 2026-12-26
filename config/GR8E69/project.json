@@ -1389,7 +1389,6 @@
     "wildcard.json",
     "device_destructor.json",
     "ustr.json",
-    "codec_destructor.json",
     "audio_startup.json",
     "audio_close.json",
     "audio_pause.json",

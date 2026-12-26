@@ -32,6 +32,18 @@
       "address": "0x802edc78",
       "size": 64,
       "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q24RCMP5CODEC",
+      "address": "0x802edcb8",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._Q24RCMP5CODEC",
+      "address": "0x80295954",
+      "size": 64,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -130,18 +142,27 @@
       "address": "0x8027395c",
       "size": 76,
       "binding": 1
+    },
+    {
+      "name": "_._Q24RCMP5CODEC",
+      "address": "0x80295954",
+      "size": 64,
+      "binding": 1
     }
   ],
   "externals": {
-    "GetChunk__Q24RCMP7DECODER": "0x801b10f8",
-    "MAD_decodemacroblock__FPCUcN20PUcN23i": "0x802741c4",
-    "MAD_initdecode__FPCUsii": "0x802740ec",
-    "MEM_fill": "0x8021866c",
-    "REAL_abortmessage": "0x80218268",
-    "ReleaseChunk__Q24RCMP7DECODERPQ24RCMP5CHUNK": "0x801b1150",
     "_4RCMP.rcmp_sys": "0x803fef20",
-    "_vt.Q24RCMP5CODEC": "0x802edcb8"
+    "MEM_fill": "0x8021866c",
+    "GetChunk__Q24RCMP7DECODER": "0x801b10f8",
+    "ReleaseChunk__Q24RCMP7DECODERPQ24RCMP5CHUNK": "0x801b1150",
+    "MAD_initdecode__FPCUsii": "0x802740ec",
+    "MAD_decodemacroblock__FPCUcN20PUcN23i": "0x802741c4",
+    "REAL_abortmessage": "0x80218268",
+    "__pure_virtual": "0x8026c80c"
   },
   "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "original_file": "rcmp_mad_codec.cpp",
+  "original_file_index": 5037,
+  "evidence": "docs/research/card-interface-lifecycle.md"
 }

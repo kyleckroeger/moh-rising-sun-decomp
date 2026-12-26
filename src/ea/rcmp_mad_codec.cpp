@@ -2,8 +2,8 @@
 // names are inferred from the code. The chunk tags are 'MADk', 'MADm' and 'MADe': the first two take a frame from
 // CreateKorM and the last from CreateE; what each kind of frame means is inferred from those names.
 #include "RcmpMadCodec.h"
+#include "EACore.h"
 
-extern "C" void MEM_fill(void *, int, int);
 extern "C" void REAL_abortmessage(const char *, ...);
 void MAD_initdecode(const unsigned short *, int, int);
 void MAD_decodemacroblock(const unsigned char *, const unsigned char *, const unsigned char *, unsigned char *,
@@ -77,7 +77,7 @@ class MAD_FRAME {
     int refs;       // +0x10
     MAD_FRAME(unsigned int, unsigned int);
     ~MAD_FRAME();
-    static void *operator new(unsigned int size) { return RCMP::rcmp_sys.allocate("", size, 0, 0, (int)RCMP::rcmp_sys.field8); }
+    static void *operator new(unsigned int size) { return RCMP::rcmp_sys.Allocate("", size); }
     static void operator delete(void *p) { RCMP::rcmp_sys.release(p); }
 };
 

@@ -2,8 +2,7 @@
 #define RCMP_H
 
 // RCMP, the movie player. Class and method names come from the original symbols; member names
-// follow what the code does with them. Codec slot names other than the destructor are inferred. The original table has
-// pure virtuals in those slots; they are declared plainly here so that a unit does not own the table.
+// follow what the code does with them. Codec slot names other than the destructor are inferred.
 namespace RCMP {
 
 class DECODER;
@@ -58,11 +57,11 @@ public:
     static void operator delete(void *p) { rcmp_sys.release(p); }
     virtual ~CODEC() {}
     static void *operator new(unsigned int);
-    virtual int Init(DECODER *, CHUNK *);
-    virtual FRAME *GetFrame(unsigned int);
-    virtual unsigned int GetCurrentFrameNumber();
-    virtual float GetFrameRate();
-    virtual void ReleaseFrame(FRAME *);
+    virtual int Init(DECODER *, CHUNK *) = 0;
+    virtual FRAME *GetFrame(unsigned int) = 0;
+    virtual unsigned int GetCurrentFrameNumber() = 0;
+    virtual float GetFrameRate() = 0;
+    virtual void ReleaseFrame(FRAME *) = 0;
 };
 
 class DECODER {
