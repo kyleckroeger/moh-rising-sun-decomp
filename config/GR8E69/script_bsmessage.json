@@ -1,0 +1,217 @@
+{
+  "id": "script_bsmessage",
+  "source": "src/script/bsmessage.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800f7274",
+      "size": 4248
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a51b0",
+      "size": 204
+    },
+    {
+      "name": ".data",
+      "address": "0x802c3508",
+      "size": 8
+    },
+    {
+      "name": ".bss",
+      "address": "0x8031d150",
+      "size": 36904,
+      "type": 8
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295a80",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "BSMessageGetMemoryRequirements__Fv",
+      "address": "0x800f7274",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "BSInitMessage__Fv",
+      "address": "0x800f7288",
+      "size": 160,
+      "binding": 1
+    },
+    {
+      "name": "BSEndMessage__Fv",
+      "address": "0x800f7328",
+      "size": 128,
+      "binding": 1
+    },
+    {
+      "name": "BSRegisterMessage__FP33BSCode_MessageHandlerEntry_structP8BSObjectUsP22BSMachineThread_structPP28BSMessageRegistration_struct",
+      "address": "0x800f73a8",
+      "size": 404,
+      "binding": 1
+    },
+    {
+      "name": "BSRegisterMessageToEvent__FUsUsP8BSObject",
+      "address": "0x800f753c",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "BSUnregisterMessageToEvent__FUsUsP8BSObject",
+      "address": "0x800f759c",
+      "size": 332,
+      "binding": 1
+    },
+    {
+      "name": "BSSendMessage__FUsP8BSObjectP13TriggerObjectT1Pv",
+      "address": "0x800f76e8",
+      "size": 968,
+      "binding": 1
+    },
+    {
+      "name": "BSMessageRemoveHandler__FP28BSMessageRegistration_struct",
+      "address": "0x800f7ab0",
+      "size": 160,
+      "binding": 1
+    },
+    {
+      "name": "BSProcessMessages__Fi",
+      "address": "0x800f7b50",
+      "size": 132,
+      "binding": 1
+    },
+    {
+      "name": "BSInitMessageRegistrationArray__Fv",
+      "address": "0x800f7bd4",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "BSInitMessageRegistrationFreeList__Fv",
+      "address": "0x800f7c1c",
+      "size": 144,
+      "binding": 1
+    },
+    {
+      "name": "BSMessageGetFreeRegistration__Fv",
+      "address": "0x800f7cac",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "BSMessageQueueMessage__FP8BSObjectT0P13TriggerObjectP28BSMessageRegistration_structPv",
+      "address": "0x800f7ce8",
+      "size": 248,
+      "binding": 1
+    },
+    {
+      "name": "BSMessageProcessSingleMessageInQueue__Fv",
+      "address": "0x800f7de0",
+      "size": 200,
+      "binding": 1
+    },
+    {
+      "name": "BSMessageExecuteHandler__FP28BSMessageRegistration_structP8BSObjectT1P13TriggerObjectPv",
+      "address": "0x800f7ea8",
+      "size": 192,
+      "binding": 1
+    },
+    {
+      "name": "BSMessageIsGroupMember__FP13TriggerObjectUi",
+      "address": "0x800f7f68",
+      "size": 140,
+      "binding": 1
+    },
+    {
+      "name": "BSMessageAreInSameGroup__FP8BSObjectT0",
+      "address": "0x800f7ff4",
+      "size": 212,
+      "binding": 1
+    },
+    {
+      "name": "BSMessageIsGroupCategoryMember__FP13TriggerObjectT0Ui",
+      "address": "0x800f80c8",
+      "size": 240,
+      "binding": 1
+    },
+    {
+      "name": "FindCurrentMessageListEntry__FP22BSMachineThread_structP33BSCode_MessageHandlerEntry_struct",
+      "address": "0x800f81b8",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "BSGetMessageHandlerByIndex__Fs",
+      "address": "0x800f8224",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "BSGetMessageHandlerIndex__FP28BSMessageRegistration_struct",
+      "address": "0x800f8248",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x800f8270",
+      "size": 112,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.BSMessageGetMemoryRequirements__Fv",
+      "address": "0x800f82e0",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "BSUtilGetMemory__Fii": "0x800f8a90",
+    "_M_erase__Q24_STLt8_Rb_tree5ZUsZQ24_STLt4pair2ZCUsZ22BSMessageToEventRecordZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCUsZ22BSMessageToEventRecordZQ24_STLt4less1ZUsZQ24_STLt9allocator1ZQ24_STLt4pair2ZCUsZ22BSMessageToEventRecordPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCUsZ22BSMessageToEventRecord": "0x802866cc",
+    "BSGetObjectByIndex__Fs": "0x800f6fa0",
+    "BSGetThreadByIndex__FUcP8BSObject": "0x800f6a48",
+    "BSGetIndexByObject__FP8BSObject": "0x800f7008",
+    "BSGetThreadIndex__FP22BSMachineThread_structP8BSObject": "0x800f6a08",
+    "insert_equal__Q24_STLt8_Rb_tree5ZUsZQ24_STLt4pair2ZCUsZ22BSMessageToEventRecordZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCUsZ22BSMessageToEventRecordZQ24_STLt4less1ZUsZQ24_STLt9allocator1ZQ24_STLt4pair2ZCUsZ22BSMessageToEventRecordRCQ24_STLt4pair2ZCUsZ22BSMessageToEventRecord": "0x80286858",
+    "_Rebalance_for_erase__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_baseN22": "0x8027de58",
+    "__builtin_delete": "0x801a8990",
+    "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base": "0x8027a1dc",
+    "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90",
+    "GetID__C13TriggerObject": "0x80122fd8",
+    "BSEventCurrentlyProcessingMessages__Fb": "0x8011dc50",
+    "BSEventProcessImmediateEvents__Fv": "0x8011d86c",
+    "g_piStackTop": "0x8031d074",
+    "BSExecuteThread__FP8BSObjectP22BSMachineThread_struct": "0x800f51c4",
+    "GetList__C13TriggerObjectPCc": "0x80122b90",
+    "__builtin_new": "0x801a8910"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "bsmessage.cpp",
+  "original_file_index": 1124
+}

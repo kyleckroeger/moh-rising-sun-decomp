@@ -2014,9 +2014,9 @@ bytes** with ProDG 3.9.3 and `-O2 -G0 -fno-exceptions -fno-implicit-templates`:
 
 | Fragment | Functions | Original start | Code bytes |
 | --- | --- | --- | ---: |
-| `script_machine_requirements` | `BSMachineGetMemoryRequirements` | `0x800f4d8c` | 32 |
-| `script_machine_init` | `BSInitMachine` | `0x800f4dac` | 600 |
-| `script_machine_end` | `BSEndMachine` | `0x800f5004` | 88 |
+| `script_bsmachin` | `BSMachineGetMemoryRequirements` | `0x800f4d8c` | 32 |
+| `script_bsmachin` | `BSInitMachine` | `0x800f4dac` | 600 |
+| `script_bsmachin` | `BSEndMachine` | `0x800f5004` | 88 |
 | `script_bsfile` | `BSFileDeleteClass` | `0x800f44e0` | 4 |
 | `script_bsfile` | `BSFileGetClass` | `0x800f44e4` | 40 |
 | `script_bsfile` | `BSFileLoadClass` | `0x800f450c` | 128 |
@@ -2263,7 +2263,7 @@ assembly bodies. File-record scopes remain `bsfile.cpp` 1099, `bsmessage.cpp` 11
 and `bsutil.cpp` 1136. The sole newly generated data is the verified float literal;
 all global storage and unimplemented callees remained original context in that batch. The message
 file's compiler-initialization functions now match in
-[startup_bsmessage.cpp](../src/startup/startup_bsmessage.cpp). This does not establish a complete original translation unit.
+[startup_bsmessage.cpp](../src/script/bsmessage.cpp). This does not establish a complete original translation unit.
 
 Isolated Unicorn PowerPC fixtures execute all six production-linked functions.
 Message fixtures use the accepted object/registration/thread index helpers, real

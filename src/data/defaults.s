@@ -146,8 +146,6 @@ storage g_iNumPathFindingAreas
 storage g_pPathFindingBSPs
 storage g_iNumPathFindingBSP
 storage g_CoverpointsOutOfAreaValid
-storage g_MessageQueueHead
-storage g_MessageQueueTail
 storage g_pTriggeringPlayer
 storage g_numHints
 storage g_lastHintDisplayed

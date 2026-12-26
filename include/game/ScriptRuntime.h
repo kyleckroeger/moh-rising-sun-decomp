@@ -1,7 +1,6 @@
 #ifndef GAME_SCRIPT_RUNTIME_H
 #define GAME_SCRIPT_RUNTIME_H
 
-#include "ScriptMachine.h"
 #include "BSGameObject.h"
 #include "../game-containers/TargetTypes.h"
 
@@ -137,10 +136,10 @@ struct BSMachineThread_struct {
     unsigned short flags;
 };
 
+extern int *g_piStackTop;
+extern int *g_piStackBase;
 extern BSObject *g_pBSObject;
 extern BSMachineThread_struct *g_pbmtThread;
-extern BSStateView **g_ppsteStateEntries;
-extern BSMessageListView *g_MessageListHead;
 
 extern BSMessageListView *BSMachineGetFreeMessageList();
 extern BSMessageRegistration_struct *BSRegisterMessage(
@@ -148,13 +147,6 @@ extern BSMessageRegistration_struct *BSRegisterMessage(
     BSMachineThread_struct *, BSMessageRegistration_struct **);
 extern void BSMessageRemoveHandler(BSMessageRegistration_struct *);
 
-extern BSMessageRegistration_struct **g_MessageRegistrationArray;
-extern BSMessageRegistration_struct *g_MessageRegistrationFreeList;
-extern BSMessageRegistration_struct *g_MessageRegistrationFreeListHead;
-extern int g_iBSMessageRegistrationListSize;
-extern BSMessageListView *g_MessageList;
-extern unsigned char *g_pBSMachineMemory;
-extern int g_pBSMachineMemoryOffset;
 
 extern BSMessageRegistration_struct *BSMessageGetFreeRegistration();
 extern BSMessageRegistration_struct *BSGetMessageHandlerByIndex(short);
@@ -176,8 +168,6 @@ struct BSMessageQueueEntryView {
     unsigned short stateId;
     unsigned char unknown22[2];
 };
-extern int g_MessageQueueHead;
-extern int g_MessageQueueTail;
 extern int BSExecuteThread(BSObject *, BSMachineThread_struct *);
 extern BSMessageListView *FindCurrentMessageListEntry(BSMachineThread_struct *, BSCode_MessageHandlerEntry_struct *);
 extern void BSMessageExecuteHandler(BSMessageRegistration_struct *, BSObject *, BSObject *, TriggerObject *, void *);

@@ -173,7 +173,7 @@ class RuntimeFragments(unittest.TestCase):
     def test_storage_owners(self):
         for unit, name, size, binding in (
             ("ea_filedev_read_start", "gCurRead", 96 + 32768, 1),
-            ("script_message_queue", "g_MessageQueue", 1024 * 36, 0),
+            ("script_bsmessage", "g_MessageQueue", 1024 * 36, 0),
             ("startup_SearchNode", "s_rsnAreaAStarSearchNodePool", 1228 * 64, 0),
         ):
             with self.subTest(name=name):

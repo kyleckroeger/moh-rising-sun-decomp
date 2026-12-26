@@ -83,7 +83,7 @@ class FrontlineMid(unittest.TestCase):
             return ret, r.rd(thread + 12), r.rd(thread + 28), r.trace
 
         for has_node in (False, True):
-            ret, ip, flags, trace = self.compare("script_thread_execute", execute)
+            ret, ip, flags, trace = self.compare("script_bsmachin", execute)
             self.assertEqual((ret, ip, flags), (0, inst + 8, 0x120002))
             self.assertEqual(
                 trace[0],
