@@ -529,49 +529,6 @@ begin_table _vt.16CCollisionVolume
     method SetScript__16CCollisionVolumeP8BSObject
 end_table _vt.16CCollisionVolume
 
-begin_table _vt.15CAnimatedPlayer.Q34EALA9Character19ChoreographerClient, -56
-    choreographer_motion
-    method GetValue__15CAnimatedPlayerPCc, -56
-    method EvaluateScript__14CSoldierObjectPCcUiT1, -56
-    method OnLocomotionEnd__14CSoldierObject, -56
-    method OnCycleEnd__11CAnimObject, -56
-    method IsLoopingDisabled__CQ34EALA9Character19ChoreographerClient
-end_table _vt.15CAnimatedPlayer.Q34EALA9Character19ChoreographerClient
-
-begin_table _vt.15CAnimatedPlayer.11IGameObject, -60
-    method _._15CAnimatedPlayer, -60
-    method IGO_Recycle__11IGameObject
-end_table _vt.15CAnimatedPlayer.11IGameObject
-
-begin_table _vt.15CAnimatedPlayer
-    scene_lifetime mark=11CAnimObject, type=15CAnimatedPlayer, destroy=14CSoldierObject
-    scene_begin begin=15CAnimatedPlayer, ai=15CAnimatedPlayer
-    scene_collision attempt=15CAnimatedPlayer, volumes=14CSoldierObject, contact=14CSoldierObject, constrain=14CSoldierObject
-    scene_commit commit=15CAnimatedPlayer, post=15CAnimatedPlayer, draw=15CAnimatedPlayer
-    scene_bounds local=15CAnimatedPlayer, world=15CAnimatedPlayer, transform=11CAnimObject, velocity=11CAnimObject
-    scene_axes position=11CAnimObject, right=11CAnimObject, forward=11CAnimObject, up=11CAnimObject
-    scene_visibility visible=11CAnimObject, get=11CAnimObject
-    scene_script id=11CAnimObject, change=11CAnimObject, script=11CAnimObject, event=11CAnimObject, bullet=15CAnimatedPlayer
-    scene_node_casts moving=16IMovingSceneNode
-    scene_player_casts anim=11CAnimObject, soldier=14CSoldierObject, avatar=15CAnimatedPlayer
-    scene_other_casts
-    scene_properties doodad=14CSoldierObject, ai=14CSoldierObject, setLight=14CSoldierObject, save=14CSoldierObject
-    moving_forces reset=11CAnimObject, halt=11CAnimObject, force=11CAnimObject
-    moving_transform set=11CAnimObject, pre=11CAnimObject, transform=11CAnimObject, move=11CAnimObject
-    moving_rotate rotate=11CAnimObject, pitch=11CAnimObject, roll=11CAnimObject, yaw=11CAnimObject
-    moving_basis position=11CAnimObject, basis=11CAnimObject, normalize=11CAnimObject
-    moving_light enter=11CAnimObject, exit=11CAnimObject, get=11CAnimObject, duration=11CAnimObject
-    moving_player
-    anim_state init=15CAnimatedPlayer, cleanup=15CAnimatedPlayer, set=14CSoldierObject, state=14CSoldierObject, update=15CAnimatedPlayer
-    anim_collision script=15CAnimatedPlayer, volume=15CAnimatedPlayer, line=15CAnimatedPlayer
-    anim_attachments attach=14CSoldierObject, detach=14CSoldierObject, matrix=14CSoldierObject, sword=14CSoldierObject, sheath=14CSoldierObject
-    anim_fade value=14CSoldierObject, out=14CSoldierObject
-    method AttachObject__14CSoldierObjectiPci
-    method GetAimTarget__C15CAnimatedPlayerR8CVector3
-    method EnableAimModifier__15CAnimatedPlayerb
-    method InitAI__15CAnimatedPlayer
-end_table _vt.15CAnimatedPlayer
-
 # AI, cameras and lighting
 
 # Observers, weapons and effects

@@ -174,7 +174,7 @@ class AnimationMaterials(unittest.TestCase):
                               ('YAW', (-0.63662, -1)), ('Other', (0, 0))]:
             for flag in (0, 1):
                 with self.subTest(key=key, flag=flag):
-                    actual = self.check('animplayer_value', value, key, flag)
+                    actual = self.check('animplayer', value, key, flag)
                     self.assertAlmostEqual(actual, expected[flag], places=5)
 
     def test_aim_vector_and_multiplayer_rotation(self):
@@ -191,7 +191,7 @@ class AnimationMaterials(unittest.TestCase):
             return r.trace, r.rf(TARGET)
 
         for multi, flag in [(0, 0x8000), (1, 0), (1, 0x8000)]:
-            calls, result = self.check('animplayer_aim', aim, multi, flag)
+            calls, result = self.check('animplayer', aim, multi, flag)
             if multi and flag:
                 self.assertEqual(calls, [('z', .75), ('rotate', (1, 0, 0), .5), ('axis', (0, 0, 1), -.25)])
                 self.assertEqual(result, (10, 30, 30))
@@ -211,7 +211,7 @@ class AnimationMaterials(unittest.TestCase):
             return r.trace
 
         for slot, active, keep in [(-1, 1, 0), (1, 0, 0), (1, 1, 1), (1, 1, 0)]:
-            calls = self.check('animplayer_cleanup', cleanup, slot, active, keep)
+            calls = self.check('animplayer', cleanup, slot, active, keep)
             objects = [PLAYER, WEAPON, DATA, TARGET, OBJ]
             if slot == 1 and active and not keep:
                 objects.append(BIND)

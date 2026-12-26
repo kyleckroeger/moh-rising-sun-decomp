@@ -169,7 +169,7 @@ class CharacterAndRender(unittest.TestCase):
             r.call("_._15CAnimatedPlayer", OBJ, 3)
             return tables, r.rd(OBJ + 0x1610), r.trace
 
-        tables, player, trace = self.check("animplayer_lifetime", lifetime)
+        tables, player, trace = self.check("animplayer", lifetime)
         self.assertEqual(tables[0], sym("_vt.15CAnimatedPlayer"))
         self.assertEqual(player, 0)
         self.assertEqual(trace, (("base", OBJ), ("init",), ("destroy", OBJ, 0)))

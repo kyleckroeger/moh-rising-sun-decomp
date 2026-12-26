@@ -305,6 +305,6 @@ class RespawnAndDrawing(unittest.TestCase):
             return r.trace, memory(r, OBJ, 0x1620), memory(r, BOX, 256)
 
         for unit, suffix, modifiers in [('scene_SoldierInit', '14CSoldierObject', 3),
-                                        ('player_AnimPlayerInit', '15CAnimatedPlayer', 1)]:
+                                        ('animplayer', '15CAnimatedPlayer', 1)]:
             with self.subTest(unit=unit):
                 self.check(unit, execute)
