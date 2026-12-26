@@ -289,8 +289,7 @@ bool Pool::Contains(void *p) const {
             unit = self.pool_unit(Path(folder))
             for change in (dict(compiler_process=1968), dict(compiler_process=0), dict(compiler_process="1964"),
                            dict(compiler_process=None), dict(source_path=None), dict(source_path="../AnimationAllocator.cpp"),
-                           dict(source_path="source/Other/AnimationAllocator.cpp"), dict(source_path="source/Character/Jump.cpp"),
-                           dict(anonymous_comparator=True)):
+                           dict(source_path="source/Other/AnimationAllocator.cpp"), dict(source_path="source/Character/Jump.cpp")):
                 with self.subTest(change=change), self.assertRaises(ValueError):
                     validate_units(self.original, [dict(unit, **change)])
             # Without the record the names hold this run's process number.

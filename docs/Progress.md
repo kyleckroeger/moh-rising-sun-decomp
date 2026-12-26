@@ -149,14 +149,9 @@ The section mapping adds no code credit of its own.
 
 ## SN unnamed namespaces
 
-Two [STLport map specializations](STLport.md#loader-and-skeleton-string-maps)
-use file-local comparators. The opt-in `anonymous_comparator` check handles
-the varying six-character suffix SN adds after the source filename. It
-requires a consistent suffix across all functions in each object and linked
-image. Only the verifier compares these suffixes by scope. Native symbols,
-instructions, relocations and the original function names in the manifests
-stay intact. This applies only to the text-only ProDG 3.8.1 tree units with
-the two recorded filenames, no discarded code and no symbol stripping.
+SN adds a varying six-character suffix after the source filename: the
+compiler's process number. A manifest records the original one, so the names
+match exactly; see `compiler_process` in [Whole files](WholeFiles.md).
 
 ## Verification boundary
 

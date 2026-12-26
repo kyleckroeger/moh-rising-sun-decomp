@@ -50,45 +50,6 @@ def compiled_functions(unit):
     return manifest_functions(unit)
 
 
-def comparator_names(unit, names):
-    """Compare SN's unnamed-namespace STL trees without changing either ELF.
-
-    SN adds a compilation-specific six-character suffix to the input filename.
-    Require one suffix for the whole compiler output and one for the original.
-    Keep the entire enclosing type, filename, comparator and signature intact.
-    """
-    if unit.get("anonymous_comparator", False) is False:
-        return names
-    source = Path(unit["source"]).name
-    if (unit["anonymous_comparator"] is not True
-            or unit.get("compiler_family", "ProDG") != "ProDG"
-            or unit["compiler_version"] != "3.8.1"
-            or unit["category"] != "restored_library"
-            or source not in ("source_Character_SkeletonData.cpp", "source_system_EAGLLoader.cpp")
-            or unit["discarded_functions"] or unit["strip_unused"]
-            or [s["name"] for s in unit["sections"]] != [".text"]):
-        raise ValueError("Invalid anonymous comparator profile")
-    prefix = "_GLOBAL_.N." + source
-    pattern = re.compile(r"ZQ2" + str(len(prefix) + 6) + re.escape(prefix)
-                         + r"([A-Za-z0-9]{6})7CompareZQ24_STL")
-
-    def suffix(group):
-        values = set()
-        for name in group:
-            match = pattern.search(name)
-            if (not match or name.count("_GLOBAL_.N.") != 1
-                    or not re.match(r"(_M_erase|_M_insert|insert_unique)__Q24_STLt8_Rb_tree5Z", name)):
-                raise ValueError("Unexpected anonymous comparator type")
-            values.add(match[1])
-        if len(values) != 1:
-            raise ValueError("Inconsistent anonymous namespace within one unit")
-        return values.pop()
-
-    target = suffix(f["name"] for f in unit["functions"])
-    native = suffix(names)
-    return [name.replace(prefix + native, prefix + target, 1) for name in names]
-
-
 def namespace_token(unit):
     """The name SN gives a file's unnamed namespace: its path, then the compiler's process number.
 
@@ -99,7 +60,7 @@ def namespace_token(unit):
     if path is None and process is None:
         return None
     if (not isinstance(path, str) or not re.fullmatch(r"(?:[A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.cpp", path)
-            or type(process) is not int or not 0 < process < 1 << 32 or unit.get("anonymous_comparator", False)
+            or type(process) is not int or not 0 < process < 1 << 32
             or unit.get("compiler_family", "ProDG") != "ProDG" or Path(path).name != unit.get("original_file")
             or Path(path).name != Path(unit["source"]).name):
         raise ValueError("Invalid unnamed namespace record")
@@ -494,7 +455,6 @@ def validate_units(original, units):
         lists = [s for s in original.sections if s["name"] == ".dtors"]
         if name and (name in names or [s["size"] for s in lists] != [8]):
             raise ValueError("The original keeps a destructor list entry")
-        comparator_names(unit, [f["name"] for f in unit["functions"]])
         token = namespace_token(unit)
         if token and not any("".join(token) in s["name"] for s in symbols):
             raise ValueError(f"The original has no such unnamed namespace: {unit['id']}")
@@ -626,7 +586,7 @@ def validate_object(obj, unit):
         # Only the two outer functions own bytes. Every interior definition
         # has already been checked against its original suffix above.
         functions = [f for f in functions if f["name"] in expected]
-    names = comparator_names(unit, [s["name"] for s in functions])
+    names = [s["name"] for s in functions]
     if len(functions) != len(expected) or set(names) != expected:
         raise ValueError("Unexpected compiler function set")
     output = {s["name"]: s for s in allocated(obj)}
@@ -744,7 +704,7 @@ def inspect_unit(original, linked, unit):
     if assembly_section(unit):
         check_native(unit, linked, actual_sections[0])
     records = [r for r in function_records(linked) if r[0] not in copies]
-    names = comparator_names(unit, [record[0] for record in records])
+    names = [record[0] for record in records]
     actual = sorted((name, *rec[1:]) for name, rec in zip(names, records))
     if actual != sorted(compiled_functions(unit) + shared_gpr_entries(unit)):
         raise ValueError("Linked source functions differ from original")
