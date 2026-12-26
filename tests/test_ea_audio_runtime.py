@@ -252,7 +252,7 @@ class AudioRuntime(unittest.TestCase):
         self.paired(EXACT / "sound_scalcpitch", pitch, ["cached", "plain", "tables"])
 
     def test_master_lookup(self):
-        for r in self.runs(EXACT / "sound_sdrv_master"):
+        for r in self.runs(EXACT / "sound_snddrv"):
             gs = voices(r, [(1, 0, 0)] * 5)
             put(r, gs + 51, "B", 2)
             put(r, VOICES + 4 * 140 + 40, "h", 2)

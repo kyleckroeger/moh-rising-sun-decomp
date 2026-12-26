@@ -5,25 +5,295 @@
   "compiler_version": "3.8.1",
   "compiler_flags": [
     "-O2",
-    "-G8",
+    "-G0",
     "-fno-exceptions",
     "-fno-implicit-templates",
     "-fno-strength-reduce"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
-      "address": "0x8021e2c4",
-      "size": 124
+      "address": "0x8021b0f4",
+      "size": 12876
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bf7c8",
+      "size": 144
+    },
+    {
+      "name": ".data",
+      "address": "0x802d5490",
+      "size": 12
+    },
+    {
+      "name": ".bss",
+      "address": "0x80410c20",
+      "size": 49376,
+      "type": 8
     }
   ],
   "functions": [
+    {
+      "name": "SNDDRV_freenextframe__Fv",
+      "address": "0x8021b0f4",
+      "size": 156,
+      "binding": 1
+    },
+    {
+      "name": "SNDDRV_mixvoicefree__Fi",
+      "address": "0x8021b190",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "SNDDRV_callbackdropvoice__FPv",
+      "address": "0x8021b1bc",
+      "size": 216,
+      "binding": 1
+    },
+    {
+      "name": "SNDDRV_allocateaxvoice__Fi",
+      "address": "0x8021b294",
+      "size": 692,
+      "binding": 1
+    },
+    {
+      "name": "SNDDRV_freeaxvoice__Fii",
+      "address": "0x8021b548",
+      "size": 276,
+      "binding": 1
+    },
+    {
+      "name": "SNDDRV_dmaslotenter__Fi",
+      "address": "0x8021b65c",
+      "size": 140,
+      "binding": 1
+    },
+    {
+      "name": "SNDDRV_dmcallback__FUl",
+      "address": "0x8021b6e8",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "SNDDRV_dmapost__FUlPvT1Uli",
+      "address": "0x8021b734",
+      "size": 288,
+      "binding": 1
+    },
+    {
+      "name": "SNDDRV_restoredma__Fi",
+      "address": "0x8021b854",
+      "size": 152,
+      "binding": 1
+    },
+    {
+      "name": "SNDDRV_audiocallback__FPvT0",
+      "address": "0x8021b8ec",
+      "size": 328,
+      "binding": 1
+    },
+    {
+      "name": "SNDDRV_initmixer__Fv",
+      "address": "0x8021ba34",
+      "size": 240,
+      "binding": 1
+    },
+    {
+      "name": "SNDDRV_restoremixer__Fv",
+      "address": "0x8021bb24",
+      "size": 140,
+      "binding": 1
+    },
+    {
+      "name": "SNDDRV_fillbufwithpackets__FiP13SNDDRVPKTCHANP7CHANPUB",
+      "address": "0x8021bbb0",
+      "size": 548,
+      "binding": 1
+    },
+    {
+      "name": "SNDDRV_thread__FPv",
+      "address": "0x8021bdd4",
+      "size": 308,
+      "binding": 1
+    },
+    {
+      "name": "SNDPLATFORM_outputcaps__Fv",
+      "address": "0x8021bf08",
+      "size": 256,
+      "binding": 1
+    },
+    {
+      "name": "SNDPLATFORM_outputset__Fv",
+      "address": "0x8021c008",
+      "size": 520,
+      "binding": 1
+    },
+    {
+      "name": "SNDPLATFORM_init__Fv",
+      "address": "0x8021c210",
+      "size": 776,
+      "binding": 1
+    },
+    {
+      "name": "SNDPLATFORM_restore__Fv",
+      "address": "0x8021c518",
+      "size": 164,
+      "binding": 1
+    },
+    {
+      "name": "iSNDserve__Fv",
+      "address": "0x8021c5bc",
+      "size": 900,
+      "binding": 1
+    },
+    {
+      "name": "SNDPLATFORM_getvoicerange__FiPiT1",
+      "address": "0x8021c940",
+      "size": 68,
+      "binding": 1
+    },
+    {
+      "name": "SNDPLATFORM_asyncresolvetimbre__FP15SNDIPATCHHEADERPcPi",
+      "address": "0x8021c984",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "SNDPLATFORM_playtimbre__FP15SNDIPATCHHEADERPviiiii",
+      "address": "0x8021c9bc",
+      "size": 1208,
+      "binding": 1
+    },
+    {
+      "name": "SNDDRV_getmastervoice__Fi",
+      "address": "0x8021ce74",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "SNDDRV_getsamplechan__Fi",
+      "address": "0x8021cea4",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "SNDPLATFORM_packetoverhead__Fv",
+      "address": "0x8021cf08",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "SNDPLATFORM_packetplaycreate__FiPv",
+      "address": "0x8021cf10",
+      "size": 196,
+      "binding": 1
+    },
+    {
+      "name": "SNDPLATFORM_packetplay__FiiiiiiP15SNDSAMPLEFORMATP13SNDSAMPLEATTR",
+      "address": "0x8021cfd4",
+      "size": 716,
+      "binding": 1
+    },
+    {
+      "name": "SNDPLATFORM_packetplaydestroy__Fi",
+      "address": "0x8021d2a0",
+      "size": 132,
+      "binding": 1
+    },
+    {
+      "name": "SNDPLATFORM_outputlatency__Fv",
+      "address": "0x8021d324",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "SNDPLATFORM_setvol__Fi",
+      "address": "0x8021d32c",
+      "size": 440,
+      "binding": 1
+    },
+    {
+      "name": "SNDPLATFORM_set3dpos__Fi",
+      "address": "0x8021d4e4",
+      "size": 1620,
+      "binding": 1
+    },
+    {
+      "name": "SNDPLATFORM_setpitch__Fi",
+      "address": "0x8021db38",
+      "size": 344,
+      "binding": 1
+    },
+    {
+      "name": "SNDPLATFORM_timemult__Fii",
+      "address": "0x8021dc90",
+      "size": 140,
+      "binding": 1
+    },
+    {
+      "name": "SNDPLATFORM_lowpass__Fii",
+      "address": "0x8021dd1c",
+      "size": 240,
+      "binding": 1
+    },
+    {
+      "name": "SNDPLATFORM_highpass__Fii",
+      "address": "0x8021de0c",
+      "size": 136,
+      "binding": 1
+    },
+    {
+      "name": "SNDPLATFORM_getcurframe__Fi",
+      "address": "0x8021de94",
+      "size": 176,
+      "binding": 1
+    },
+    {
+      "name": "SNDPLATFORM_stop__Fi",
+      "address": "0x8021df44",
+      "size": 348,
+      "binding": 1
+    },
+    {
+      "name": "SNDPLATFORM_filteradd__FiP12SNDFILTERDEF",
+      "address": "0x8021e0a0",
+      "size": 152,
+      "binding": 1
+    },
+    {
+      "name": "SNDPLATFORM_memalloc__Fii",
+      "address": "0x8021e138",
+      "size": 68,
+      "binding": 1
+    },
+    {
+      "name": "SNDPLATFORM_memfree__FiUi",
+      "address": "0x8021e17c",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "SNDPLATFORM_download__FiPvT1i",
+      "address": "0x8021e1c8",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "SNDPLATFORM_downloadcomplete__Fi",
+      "address": "0x8021e21c",
+      "size": 168,
+      "binding": 1
+    },
     {
       "name": "SNDI_mutexalloc__Fv",
       "address": "0x8021e2c4",
@@ -50,14 +320,89 @@
     }
   ],
   "externals": {
+    "AXFreeVoice": "0x8022eb8c",
+    "sndgs": "0x804108fc",
+    "SNDVOICEI_free__Fi": "0x802192bc",
+    "AXAcquireVoice": "0x8022ec0c",
+    "SNDI_aztospkrvol__FiPf": "0x8022315c",
+    "SNDDRV_DSPMixerInitChannel__FP6_AXVPBUliUsUsPfUsi": "0x80223a84",
+    "SNDDRV_DSPMixerReleaseChannel__FP6_AXVPB": "0x80223c78",
+    "OSDisableInterrupts": "0x80257798",
+    "OSRestoreInterrupts": "0x802577c0",
+    "ARQPostRequest": "0x8022e5d0",
+    "ARQRemoveRequest": "0x8022e72c",
+    "OSEnableInterrupts": "0x802577ac",
+    "MIX_getwetbuffer": "0x80224378",
+    "SNDI_memcpy": "0x8021ab84",
+    "OSWakeupThread": "0x8025ad04",
+    "SNDSYS_linkmaincpumixer": "0x8022548c",
+    "MIXinitfn": "0x8041ee00",
+    "SNDSYS_entercritical": "0x8021f948",
+    "SNDMEMI_allocz__Fi": "0x8021ae30",
+    "SNDSYS_leavecritical": "0x8021f988",
+    "SNDMEMI_free__FPv": "0x8021b034",
+    "MIXrestorefn": "0x8041ee04",
+    "SNDPKTPLAYI_get__FiiPiT2": "0x8021f0f4",
+    "DCFlushRange": "0x802545d4",
+    "_3Snd.gMutexLockFn": "0x802d54a4",
+    "MIXaudioslicefn": "0x8041ee08",
+    "SNDPKTPLAYI_flushcallbackdata__Fv": "0x8021f39c",
+    "SNDSYSI_100hzserver__Fv": "0x8021f6a8",
+    "SNDSYSI_variabletimerservice__Fv": "0x8021f63c",
+    "_3Snd.gMutexUnlockFn": "0x802d54a8",
+    "OSSleepThread": "0x8025ac18",
+    "ARGetBaseAddress": "0x8022caec",
+    "SNDDRV_DSPMixerInit__Fi": "0x80223a30",
+    "ARInit": "0x8022ca28",
+    "ARQInit": "0x8022e560",
+    "SNDARAM_init__Fi": "0x802228bc",
+    "SNDARAM_setpool__FUii": "0x8022290c",
+    "AIInit": "0x8022c3c0",
+    "AXInit": "0x8022e814",
+    "AXSetCompressor": "0x8022f944",
+    "AXSetMode": "0x8022f930",
+    "SNDDOWNMIX_inittables__Fv": "0x802236dc",
+    "OSCreateThread": "0x8025a398",
+    "OSInitThreadQueue": "0x80259d80",
+    "OSResumeThread": "0x8025a820",
+    "AXRegisterAuxACallback": "0x8022f208",
+    "SNDARAM_restore__Fv": "0x80222960",
+    "OSCancelThread": "0x8025a664",
+    "AXQuit": "0x8022e884",
+    "memset": "0x80266778",
+    "AXSetVoiceAdpcm": "0x80231428",
+    "AXSetVoiceAdpcmLoop": "0x80231564",
+    "AXSetVoiceAddr": "0x80231318",
+    "AXSetVoiceState": "0x802312bc",
+    "SNDPKTPLAYI_freeframes__Fiii": "0x8021f330",
+    "SNDDRV_DSPMixerUpdate__Fv": "0x80223cbc",
+    "SNDPLATFORM_setfxlevel__Fii": "0x80223538",
+    "AXSetVoiceSrcType": "0x802311f8",
+    "MIX_playinit": "0x80225e9c",
+    "MIX_play": "0x802260b0",
+    "MIXplayinitfn": "0x8041ee0c",
+    "MIXplayfn": "0x8041ee10",
+    "SNDDRV_DSPMixerSetVol__FP6_AXVPBi": "0x80223c94",
+    "SNDMIX_setdrygain": "0x80226264",
+    "SNDDRV_DSPMixerSetPan__FP6_AXVPBPfUsi": "0x802238e4",
+    "SNDDRV_dolbypl2balances": "0x802d56a0",
+    "AXSetVoiceSrcRatio": "0x802314cc",
+    "MIXsetpitchfn": "0x8041ee18",
+    "MIX_settimemult": "0x802269c8",
+    "MIX_setlowpass": "0x802267c0",
+    "MIX_sethighpass": "0x802266f0",
+    "MIX_getframe": "0x802266a8",
+    "MIXstopfn": "0x8041ee14",
+    "MIX_filteradd": "0x80226620",
+    "SNDARAM_alloc__Fi": "0x80222a00",
+    "SNDARAM_free__FUi": "0x80222bc4",
     "OSInitMutex": "0x80258504",
     "OSLockMutex": "0x8025853c",
-    "OSUnlockMutex": "0x80258618",
-    "snddrv": "0x80410c40"
+    "OSUnlockMutex": "0x80258618"
   },
-  "sda_externals": [],
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "snddrv.c",
-  "original_file_index": 3064
+  "original_file_index": 3064,
+  "sda_externals": []
 }

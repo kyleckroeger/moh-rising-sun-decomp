@@ -924,7 +924,7 @@ request *after* subtracting the decoded samples. This preserves the
 original test even when another decode is needed before refilling.
 The caller must supply valid loop bounds and data.
 
-The [DMA submission](../src/sound/ea/snddrv_dma_post.cpp) remains a
+The [DMA submission](../src/sound/ea/snddrv.cpp) remains a
 comparison at 284 compiled bytes for a 288-byte target. It reuses the
 driver's existing profile and the [slot layout](../include/game/SoundDriverDMA.h)
 shared with the exact allocator, callback and resubmission code. A fresh

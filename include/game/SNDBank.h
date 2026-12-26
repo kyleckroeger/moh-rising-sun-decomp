@@ -41,7 +41,7 @@ struct SNDBANKSLOT {
    channel's azimuth from sndgs.pan (its row for that many channels) plus tags 156..159. */
 struct SNDIPATCHHEADER {
     short detuneRange;              /* tag 36 */
-    unsigned char codecVersion;     /* tag 128: handed to the codecs (SNDSAMPLEATTR too) */
+    signed char codecVersion;       /* tag 128: handed to the codecs (SNDSAMPLEATTR too) */
     signed char channels;           /* tag 130 (1..6); voices per timbre */
     short detune;                   /* tag 16 */
     short detuneRandom;             /* tag 17 */

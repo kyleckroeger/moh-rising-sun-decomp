@@ -210,7 +210,7 @@ class RuntimeFragments(unittest.TestCase):
                     [(value, expected, same) for value, expected in values for same in (False, True)])
 
     def test_dma(self):
-        self.paired(ppc.built_unit("sound_dma_post"), dma, itertools.product((-1, 0, 63), (0, 31, 32, 33)))
+        self.paired(ppc.built_unit("sound_snddrv"), dma, itertools.product((-1, 0, 63), (0, 31, 32, 33)))
 
     def test_xa_loop(self):
         self.paired(EXACT / "sound_supxalf", xa_loop, itertools.product(
