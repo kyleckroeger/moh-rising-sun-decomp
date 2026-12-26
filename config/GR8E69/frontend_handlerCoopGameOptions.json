@@ -1,0 +1,98 @@
+{
+  "id": "frontend_handlerCoopGameOptions",
+  "source": "src/frontend/handlerCoopGameOptions.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80193c78",
+      "size": 1772
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b368c",
+      "size": 516
+    },
+    {
+      "name": ".data",
+      "address": "0x802c5c78",
+      "size": 12
+    },
+    {
+      "name": ".bss",
+      "address": "0x803e8670",
+      "size": 8,
+      "type": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "Init__22HandlerCoopGameOptionsPCc",
+      "address": "0x80193c78",
+      "size": 216,
+      "binding": 1
+    },
+    {
+      "name": "HandleEvent__22HandlerCoopGameOptionsUiP8FEObjectUl",
+      "address": "0x80193d50",
+      "size": 916,
+      "binding": 1
+    },
+    {
+      "name": "SetOptionsProperties__22HandlerCoopGameOptions",
+      "address": "0x801940e4",
+      "size": 344,
+      "binding": 1
+    },
+    {
+      "name": "ShowOption__22HandlerCoopGameOptionsPPCcUiUi",
+      "address": "0x8019423c",
+      "size": 152,
+      "binding": 1
+    },
+    {
+      "name": "GetNextEntryInSequence__22HandlerCoopGameOptionsPiUiii",
+      "address": "0x801942d4",
+      "size": 144,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "SetScript__14PackageHandlerP9FEPackagePCcT2": "0x80187d54",
+    "FindObjectByName__9FEPackagePCc": "0x80051238",
+    "g_GameSettings": "0x802f80c8",
+    "FEHashUpper__FPCc": "0x800499a4",
+    "LevelExistsOnCurrentDisc__Fii": "0x80059130",
+    "SwapDiscs__F15GcSwapDiscsMode": "0x80059184",
+    "g_Shell": "0x802f4420",
+    "RestoreSaveData__13CGameSettingsUiUi": "0x80170054",
+    "SetStartMPDataFromShell__12ShellManager": "0x80182898",
+    "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8",
+    "printf": "0x8026374c",
+    "PlayShellSound__12ShellManager15EShellSoundType": "0x80181a44"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "handlerCoopGameOptions.cpp",
+  "original_file_index": 1834
+}

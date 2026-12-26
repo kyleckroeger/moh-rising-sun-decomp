@@ -223,7 +223,7 @@ class OnlineMenuTests(unittest.TestCase):
             self.assertIn(("push", ENG, "MPProfileNameEntry.fng", PKG, 2), r.trace)
 
     def test_coop_properties_clear_auto_and_select_vertical(self):
-        for r in self.machines("handler_coop_properties"):
+        for r in self.machines("frontend_handlerCoopGameOptions"):
             r.wr(CORE + 0x32074, 0xB4000000)
             r.call("SetOptionsProperties__22HandlerCoopGameOptions", OBJ)
             self.assertEqual(r.rd(CORE + 0x32074), 0x94000000)

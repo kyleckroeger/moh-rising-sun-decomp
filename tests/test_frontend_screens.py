@@ -349,7 +349,7 @@ class ScreenTests(unittest.TestCase):
         self.cases('slider_initialize', [(1,2,3,4,5,6),(-2,0,4,9,-8,1)], slider)
 
     def test_sequence(self):
-        self.cases('handler_coop_sequence', [(v,n,d,c,p) for v in [(4,8,2),(4,4,2)] for n,d,c,p in itertools.product([0,1,3],[-1,0,1],[2,4,8,99],[0,1])], sequence)
+        self.cases('frontend_handlerCoopGameOptions', [(v,n,d,c,p) for v in [(4,8,2),(4,4,2)] for n,d,c,p in itertools.product([0,1,3],[-1,0,1],[2,4,8,99],[0,1])], sequence)
 
     def test_skin(self):
         for online in [0,1]:
@@ -404,7 +404,7 @@ class ScreenTests(unittest.TestCase):
     def test_options(self):
         cases=[(e,b,f,1,0,-1,0) for e,b,f in itertools.product(['other','Pad_Left','Pad_Right','Pad_Back'],['MapSelectionButton','FFSelectionButton','SplitButton','ShareHealthButton','ShareAmmoButton','Unknown'],[0,0x12345678,0xffffffff])]
         cases += [('Start Coop Multiplayer','none',0,*c) for c in itertools.product([0,1],[0,1],[-1,3],[0,1])]
-        self.cases('handler_coop_options_events',cases,coop_options)
+        self.cases('frontend_handlerCoopGameOptions',cases,coop_options)
 
     def test_keyboard(self):
         actions=[[('Text Entry Setup','A')],[('Clear String Field','A')],[('Clear Profile Name','A')],[('other','A')],[('Key Pressed','A'),('Key Pressed','BACKSPACE'),('Key Pressed','Z')]]

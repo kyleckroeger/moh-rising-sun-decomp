@@ -308,7 +308,6 @@ storage g_OneShotBankHandle, 4, -1
 storage g_OneShotBankPendingID, 4, -1
 storage gMusicProjectID, 4, -1
 storage lastUsedSlotOnTop.8031, 4, -1
-storage _22HandlerCoopGameOptions.mSaveSlot, 4, -1
 storage _Q212EAGLInternal20RenderContextPrivate.gFrameCycles, 4, -1
 storage _Q24EAGL26RenderContextExtensionBase.gOverrideFilterMode, 4, -1
 storage _Q24EAGL26RenderContextExtensionBase.gOverrideAlphaWrites, 4, -1

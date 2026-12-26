@@ -60,7 +60,7 @@ The complete generated string pools are placed at the original addresses:
 | --- | --- | ---: |
 | `handler_briefing_events` | `0x802b4fb8` | 128 |
 | `handler_coop_level_start` | `0x802b0ca0` | 264 |
-| `handler_coop_options_events` | `0x802b3718` | 212 |
+| `frontend_handlerCoopGameOptions` | `0x802b3718` | 212 |
 | `handler_coop_split` | `0x802b3664` | 40 |
 | `frontend_handlerLoadGame` | `0x802b3c6c` | 60 |
 | `handler_object_lists` | `0x802b0908` | 24 |
@@ -167,8 +167,8 @@ measurements.
 | --- | ---: | ---: | ---: | ---: |
 | `handler_briefing_events` | 1 | 424 | 74.64% | 250 |
 | `handler_coop_level_start` | 1 | 476 | 98.29% | 87 |
-| `handler_coop_options_events` | 1 | 916 | 85.72% | 456 |
-| `handler_coop_sequence` | 1 | 144 | 52.31% | 90 |
+| `frontend_handlerCoopGameOptions` | 1 | 916 | 85.72% | 456 |
+| `frontend_handlerCoopGameOptions` | 1 | 144 | 52.31% | 90 |
 | `handler_coop_split` | 2 | 344 | 90.38% | 59 |
 | `frontend_handlerLoadGame` | 1 | 600 | 86.79% | 526 |
 | `handler_object_lists` | 4 | 968 | 77.13% | 699 |
@@ -211,7 +211,7 @@ history and unknown screen names, including co-op and missing strings.
 
 ## Co-op options follow-up
 
-[`HandlerCoopGameOptions::HandleEvent`](../../src/frontend/handler_coop_options_events.cpp)
+[`HandlerCoopGameOptions::HandleEvent`](../../src/frontend/handlerCoopGameOptions.cpp)
 matches 916 code bytes at `0x80193d50`, 212 read-only bytes and eight
 initialized bytes. The two static words in BSS occupy another eight bytes.
 The split-screen selector reads one settings pointer. Quad mode takes
