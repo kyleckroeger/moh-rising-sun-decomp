@@ -44,6 +44,12 @@
       "address": "0x8027c844",
       "size": 52,
       "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.GetLengthSquared__C6CLine3",
+      "address": "0x8027c878",
+      "size": 60,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -196,6 +202,12 @@
       "address": "0x8027c844",
       "size": 52,
       "binding": 1
+    },
+    {
+      "name": "GetLengthSquared__C6CLine3",
+      "address": "0x8027c878",
+      "size": 60,
+      "binding": 1
     }
   ],
   "externals": {
@@ -204,7 +216,6 @@
     "GetLine__C9CVolFiber": "0x801412f0",
     "sqrtf": "0x80270538",
     "IsSeeThru__12CSurfaceTypeUsb": "0x8005ce24",
-    "GetLengthSquared__C6CLine3": "0x8027c878",
     "AddContact__10CCollisionRC12SClsnContact": "0x80133f5c",
     "GetSquaredDistanceBetweenSegments__C6CLine3RC6CLine3RfT2Pf": "0x8007c668",
     "Create__C7CVolBox": "0x80137e34",

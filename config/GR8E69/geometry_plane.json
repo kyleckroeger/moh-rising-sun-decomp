@@ -49,7 +49,6 @@
     }
   ],
   "externals": {
-    "GetLengthSquared__C6CLine3": "0x8027c878",
     "sqrtf": "0x80270538"
   },
   "discarded_functions": [
@@ -57,5 +56,8 @@
   ],
   "undefined_in_discarded_code": [],
   "original_file": "plane.cpp",
-  "original_file_index": 550
+  "original_file_index": 550,
+  "weak_copies": [
+    "GetLengthSquared__C6CLine3"
+  ]
 }

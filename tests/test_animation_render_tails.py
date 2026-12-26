@@ -285,7 +285,7 @@ class CharacterAndRender(unittest.TestCase):
             r.call("__dl__Q24EAGL8GCBufferPvUi", OBJ, 16)
             return r.trace
 
-        self.assertEqual(self.check("eagl_gc_buffer_delete", release), (("free", OBJ, 16),))
+        self.assertEqual(self.check("eagl_rendercontext", release), (("free", OBJ, 16),))
 
     def test_movie_clock(self):
         def update(r, speed):

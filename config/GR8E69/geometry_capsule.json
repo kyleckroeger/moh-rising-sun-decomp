@@ -175,7 +175,6 @@
     "sqrtf": "0x80270538",
     "AddContact__10CCollisionRC12SClsnContact": "0x80133f5c",
     "GetSquaredDistanceBetweenSegments__C6CLine3RC6CLine3RfT2Pf": "0x8007c668",
-    "GetLengthSquared__C6CLine3": "0x8027c878",
     "GetLine__C9CVolFiber": "0x801412f0",
     "IsDegenerate__C6CLine3": "0x8007cbf8",
     "_vt.10CVolSphere": "0x802e9520",
@@ -210,6 +209,7 @@
     "TestVisibility__C7IVolumeR12CDrawContext",
     "GetExtents__C7IVolumeR8CVector3T1",
     "GetRadius__C7IVolume",
-    "SetRadius__7IVolumef"
+    "SetRadius__7IVolumef",
+    "GetLengthSquared__C6CLine3"
   ]
 }

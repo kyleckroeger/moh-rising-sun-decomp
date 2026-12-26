@@ -76,6 +76,12 @@
       "target_name": ".data"
     },
     {
+      "name": ".gnu.linkonce.t.__dl__Q24EAGL8GCBufferPvUi",
+      "address": "0x80292318",
+      "size": 44,
+      "target_name": ".text"
+    },
+    {
       "name": ".ctors",
       "address": "0x80295b7c",
       "size": 4
@@ -453,11 +459,16 @@
       "address": "0x801dd418",
       "size": 44,
       "binding": 0
+    },
+    {
+      "name": "__dl__Q24EAGL8GCBufferPvUi",
+      "address": "0x80292318",
+      "size": 44,
+      "binding": 1
     }
   ],
   "externals": {
     "_12EAGLInternal.EAGLFree": "0x802d2e0c",
-    "__dl__Q24EAGL8GCBufferPvUi": "0x80292318",
     "DeleteViewPort__Q24EAGL17RenderContextBasePQ24EAGL8ViewPort": "0x801dd4f4",
     "Use__Q24EAGL3TAR": "0x801e0b38",
     "__Q24EAGL8TevStage": "0x801e149c",

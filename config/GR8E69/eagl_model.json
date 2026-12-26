@@ -168,7 +168,6 @@
     }
   ],
   "externals": {
-    "__Q34EAGL5Model19ModelShape_iteratorPii": "0x8028ffe0",
     "GetMemoryImageSize__CQ212EAGLInternal8BitField": "0x801eb7c4",
     "SHAPE_longname": "0x80206ba4",
     "strlen": "0x80266b70",
@@ -216,6 +215,7 @@
   "original_file": "model.cpp",
   "original_file_index": 2604,
   "weak_copies": [
-    "__Q44EAGL5Model10ModelShape12TAR_iteratorPPciiiPQ212EAGLInternal8BitField"
+    "__Q44EAGL5Model10ModelShape12TAR_iteratorPPciiiPQ212EAGLInternal8BitField",
+    "__Q34EAGL5Model19ModelShape_iteratorPii"
   ]
 }

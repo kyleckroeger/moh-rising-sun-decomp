@@ -68,12 +68,14 @@ public:
 
 #ifdef GAME_WHOLE_FILE
 // Defined after the class, so that the constructor above still calls it: every file that builds a line emits a weak
-// copy, whose 1.0f stays in the file's pool. The linker kept the one that line3_set.cpp reproduces.
+// copy, whose 1.0f stays in the file's pool. The linker kept Bot_Object.cpp's. GetLengthSquared is like it, and cdbgeom.cpp's
+// copy stayed.
 static inline void SubtractComponents(CVector3 &out, const CVector3 &a, const CVector3 &b) {
     out.x = a.x - b.x;
     out.y = a.y - b.y;
     out.z = a.z - b.z;
 }
+inline float CLine3::GetLengthSquared() const { return CachedLengthSquared(); }
 inline void CLine3::Set(const CVector3 &a, const CVector3 &b) {
     start = a;
     end = b;

@@ -44,29 +44,6 @@
       "type": 8
     },
     {
-      "name": ".gnu.linkonce.d._vt.15CStaticAnimMesh",
-      "address": "0x802ebce8",
-      "size": 96,
-      "target_name": ".data"
-    },
-    {
-      "name": ".gnu.linkonce.d._vt.11CStaticMesh",
-      "address": "0x802ebd48",
-      "size": 96,
-      "target_name": ".data"
-    },
-    {
-      "name": ".ctors",
-      "address": "0x80295ae4",
-      "size": 4
-    },
-    {
-      "name": ".gnu.linkonce.t.Reset__15TLT_FindExtData",
-      "address": "0x8028ffc4",
-      "size": 28,
-      "target_name": ".text"
-    },
-    {
       "name": ".gnu.linkonce.t._M_insert__Q24_STLt8_Rb_tree5ZP10StaticMeshZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeZQ24_STLt4less1ZP10StaticMeshZQ24_STLt9allocator1ZQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapePQ24_STL18_Rb_tree_node_baseT1RCQ24_STLt4pair2ZCP10StaticMeshZQ24_STLt6vector2Z9AnimShapeZQ24_STLt9allocator1Z9AnimShapeT1",
       "address": "0x8028f940",
       "size": 604,
@@ -89,6 +66,35 @@
       "address": "0x8028ff20",
       "size": 164,
       "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.15CStaticAnimMesh",
+      "address": "0x802ebce8",
+      "size": 96,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.11CStaticMesh",
+      "address": "0x802ebd48",
+      "size": 96,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t.__Q34EAGL5Model19ModelShape_iteratorPii",
+      "address": "0x8028ffe0",
+      "size": 20,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Reset__15TLT_FindExtData",
+      "address": "0x8028ffc4",
+      "size": 28,
+      "target_name": ".text"
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295ae4",
+      "size": 4
     }
   ],
   "functions": [
@@ -313,6 +319,12 @@
       "address": "0x8028ffc4",
       "size": 28,
       "binding": 1
+    },
+    {
+      "name": "__Q34EAGL5Model19ModelShape_iteratorPii",
+      "address": "0x8028ffe0",
+      "size": 20,
+      "binding": 1
     }
   ],
   "externals": {
@@ -344,7 +356,6 @@
     "TLT_FindFirstExtension__FR15TLT_FindExtDataPc": "0x801aa154",
     "RegisterVar__Q24EAGL13DynamicLoaderPCcPv": "0x801eb030",
     "TLT_FindNextExtension__FR15TLT_FindExtData": "0x801aa1bc",
-    "__Q34EAGL5Model19ModelShape_iteratorPii": "0x8028ffe0",
     "GetMemoryImageSize__CQ212EAGLInternal8BitField": "0x801eb7c4",
     "GetBit__CQ212EAGLInternal8BitFieldi": "0x801eb78c",
     "SetClampMode__Q24EAGL3TARQ24EAGL9ClampMode": "0x801e0b6c",
@@ -368,17 +379,17 @@
   "original_file": "staticmesh.cpp",
   "original_file_index": 2056,
   "weak_copies": [
+    "_M_erase__Q24_STLt8_Rb_tree5ZPCvZQ24_STLt4pair2ZCPCvZUiZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCPCvZUiZQ24_STLt7greater1ZPCvZQ24_STLt9allocator1ZQ24_STLt4pair2ZCPCvZUiPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCPCvZUi",
     "__Q44EAGL5Model10ModelShape12TAR_iteratorPPciiiPQ212EAGLInternal8BitField",
     "__ml__CQ44EAGL5Model10ModelShape12TAR_iterator",
     "_vt.Q29Serialize3Any",
-    "_._Q29Serialize3Any",
-    "_M_erase__Q24_STLt8_Rb_tree5ZPCvZQ24_STLt4pair2ZCPCvZUiZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCPCvZUiZQ24_STLt7greater1ZPCvZQ24_STLt9allocator1ZQ24_STLt4pair2ZCPCvZUiPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCPCvZUi",
+    "min__H1Zf_X01X01_X01",
+    "max__H1Zf_X01X01_X01",
     "_Rotate_left__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
     "_Rotate_right__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
     "_Rebalance__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
     "_M_decrement__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base",
     "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base",
-    "min__H1Zf_X01X01_X01",
-    "max__H1Zf_X01X01_X01"
+    "_._Q29Serialize3Any"
   ]
 }

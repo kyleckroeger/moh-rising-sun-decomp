@@ -36,6 +36,9 @@ class GCBuffer {
     }
 #endif
 };
+#ifdef GAME_WHOLE_FILE
+inline void GCBuffer::operator delete(void *p, unsigned int size) { EAGLInternal::EAGLFree(p, size); }
+#endif
 }
 
 #endif

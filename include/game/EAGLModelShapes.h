@@ -27,6 +27,11 @@ static inline Model::ModelShape_iterator LastShape(const Model *m) {
     return Model::ModelShape_iterator(entry, m->variation);
 }
 
+#ifdef GAME_WHOLE_FILE
+// Behind its callers, which therefore call it: staticmesh.cpp and model.cpp emit weak copies.
+inline Model::ModelShape_iterator::ModelShape_iterator(int *p, int variation) : record(p), stride(variation * 96) {}
+#endif
+
 inline Model::ModelShape_iterator Model::shapeEnd() const { return LastShape(this); }
 
 inline Model::ModelShape_iterator &Model::ModelShape_iterator::operator++() {

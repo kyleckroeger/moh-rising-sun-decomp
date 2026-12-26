@@ -196,7 +196,6 @@
     "__builtin_new": "0x801a8910",
     "SwapOrder__10CCollision": "0x80134070",
     "sqrtf": "0x80270538",
-    "GetLengthSquared__C6CLine3": "0x8027c878",
     "AddContact__10CCollisionRC12SClsnContact": "0x80133f5c",
     "GetIntersection__C6CPlaneRC6CLine3RfP8CVector3": "0x8007bfd0",
     "_vt.11CVolCapsule": "0x802e9940",
@@ -231,6 +230,7 @@
     "TestCollision__C7IVolumeRC6CPlaneR10CCollisionb",
     "TestCollision__C7IVolumeRC9CTriangleR10CCollisionb",
     "TestVisibility__C7IVolumeR12CDrawContext",
-    "GetExtents__C7IVolumeR8CVector3T1"
+    "GetExtents__C7IVolumeR8CVector3T1",
+    "GetLengthSquared__C6CLine3"
   ]
 }

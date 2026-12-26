@@ -181,7 +181,6 @@
     }
   ],
   "externals": {
-    "GetLengthSquared__C6CLine3": "0x8027c878",
     "sqrtf": "0x80270538",
     "__builtin_delete": "0x801a8990",
     "Distance__C8CVector3RC8CVector3": "0x8007bcd4",
@@ -229,6 +228,7 @@
     "TestCollision__C7IVolumeRC6CPlaneR10CCollisionb",
     "TestCollision__C7IVolumeRC9CTriangleR10CCollisionb",
     "TestVisibility__C7IVolumeR12CDrawContext",
-    "GetExtents__C7IVolumeR8CVector3T1"
+    "GetExtents__C7IVolumeR8CVector3T1",
+    "GetLengthSquared__C6CLine3"
   ]
 }
