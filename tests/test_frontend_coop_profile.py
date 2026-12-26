@@ -30,7 +30,7 @@ class CoopProfileTests(unittest.TestCase):
         return Run(), Run(path)
 
     def test_tick(self):
-        for r in self.machines("handler_coopprofile_events"):
+        for r in self.machines("frontend_handlerCoopProfile"):
             common(r)
             r.at("Update__Q211CMemoryCard6Deviceb", lambda: r.tracecall("update", r.rr(3)))
             r.at("ChangeOfState__Q211CMemoryCard6Device", lambda: changed)
@@ -44,7 +44,7 @@ class CoopProfileTests(unittest.TestCase):
             ])
 
     def test_selection(self):
-        for r in self.machines("handler_coopprofile_events"):
+        for r in self.machines("frontend_handlerCoopProfile"):
             common(r)
             r.wr(addr("g_hMemoryCard"), CORE)
             r.wr(OBJ + 0x54, -1, 2)

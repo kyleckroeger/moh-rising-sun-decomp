@@ -399,7 +399,7 @@ class ScreenTests(unittest.TestCase):
         self.cases('handler_coop_level_start',['Select Coop Level %02d'%i for i in range(13)],level_start)
 
     def test_two_player(self):
-        self.cases('handler_two_player_events',itertools.product(['other','Setup Two Player Menu','Load Saved Game','Goto Options'],[0,1],[0,1],[0,1],[0,1]),two_player)
+        self.cases('frontend_handlerCoopProfile',itertools.product(['other','Setup Two Player Menu','Load Saved Game','Goto Options'],[0,1],[0,1],[0,1],[0,1]),two_player)
 
     def test_options(self):
         cases=[(e,b,f,1,0,-1,0) for e,b,f in itertools.product(['other','Pad_Left','Pad_Right','Pad_Back'],['MapSelectionButton','FFSelectionButton','SplitButton','ShareHealthButton','ShareAmmoButton','Unknown'],[0,0x12345678,0xffffffff])]
