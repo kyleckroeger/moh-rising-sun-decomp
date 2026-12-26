@@ -221,16 +221,6 @@ void CProjectileBullet::Penetrate(const CCollision &collision) {
 EClsnId CProjectileBullet::GetCollisionId() const { return collisionId; }
 
 void DebugMsg(const char *, ...);
-// The command record a draw bin stores; only what Draw writes is named.
-struct DrawCommand {
-    int sortKey;
-    int field_4;
-    unsigned char unknown_8[4];
-    void *owner;
-    unsigned char unknown_10[0x1c - 0x10];
-    void (*execute)(CDrawContext &, void **);
-    CVector3 offset;
-};
 // A view's camera matrix at +0x50.
 struct DrawView {
     unsigned char unknown_0[0x50];
@@ -243,11 +233,12 @@ void CProjectileBullet::Draw(CDrawContext &context) {
     if (shutDown) return;
     if (!(life <= 0.0f) && !flags.hitPending) return;
     DrawCommand command;
-    SetDiff(command.offset, localToWorld.GetPos(), ((DrawView *)context.sceneCamera)->matrix.GetPos());
-    command.sortKey = (int)command.offset.LengthSquared();
-    command.field_4 = shutDown;
+    CVector3 offset;
+    SetDiff(offset, localToWorld.GetPos(), ((DrawView *)context.sceneCamera)->matrix.GetPos());
+    command.sortKey = (int)offset.LengthSquared();
+    command.secondKey = shutDown;
     command.execute = ExecuteDraw;
-    command.owner = this;
+    command.parameters[0] = this;
     context.AddCommand((ERenderBins)9, command);
 }
 

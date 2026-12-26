@@ -72,7 +72,7 @@ void CAnimObject::Draw(CDrawContext &context) {
     DrawCommand command;
     StaticMeshPart *part = mesh->part;
     command.sortKey = (int)part;
-    command.field_4 = this;
+    command.secondKey = (unsigned int)this;
     command.execute = execute;
     command.parameters[0] = this;
     command.parameters[1] = mesh;
@@ -105,9 +105,9 @@ void CAnimObject::Draw(CDrawContext &context) {
         depth *= 256.0f;
         DrawCommand command2;
         command2.sortKey = (int)depth;
-        command2.field_4 = part;
+        command2.secondKey = (unsigned int)part;
         command2.execute = execute;
-        command2.field_8 = this;
+        command2.unknown_08 = (unsigned int)this;
         command2.parameters[0] = this;
         command2.parameters[1] = mesh;
         command2.parameters[2] = (void *)flag;

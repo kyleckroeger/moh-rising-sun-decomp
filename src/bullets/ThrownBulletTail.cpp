@@ -12,13 +12,7 @@ extern CStaticObject *g_pStaticObjectGrenade, *g_pStaticObjectBazooka, *g_pStati
 extern CStaticObject *g_pStaticObjectKnife, *g_pStaticObjectWrench;
 void DebugMsg(const char *, ...);
 
-struct DrawBinding {
-    unsigned char unknown_0[0x18];
-    int owner;
-};
-static inline int ViewOwner(CDrawContext &context) {
-    return (*(DrawBinding **)context.unknown114)->owner;
-}
+static inline int ViewOwner(CDrawContext &context) { return context.binding->owner; }
 
 static const char warning[] __attribute__((section(".rodata.warning"), aligned(4))) =
     "WARNING: Unknown thrown bullet type in Draw.  Type %d\n";

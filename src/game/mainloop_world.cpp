@@ -3,6 +3,7 @@
 #include "LevelAllocationScope.h"
 #include "LoopScreen.h"
 #include "SkyBox.h"
+#include "SceneNode.h"
 
 void TLT_UnLoadLevelRelocationFile();
 void LoadLevelSettings();
