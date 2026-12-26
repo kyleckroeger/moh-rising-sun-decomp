@@ -7,7 +7,7 @@ CAISoldierObject::CAISoldierObject(void *owner)
       follow(&activityZone) {
     filter = (CAIFilterObject *)owner;
     soldierObject = 0;
-    snap.SetPhysics(&physics);
+    snap.physics = &physics;
 
     mountedGun.aiObject = this;
     lead.aiObject = this;

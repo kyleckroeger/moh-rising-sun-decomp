@@ -153,7 +153,7 @@ class AILifetimes(unittest.TestCase):
             return before, r.rd(OBJ), r.trace, memory(r, OBJ, 192)
 
         for unit, cls in [('ModuleLifetime', '9CAIModule'), ('PhysicsLifetime', '10CAIPhysics'),
-                          ('SnapLifetime', '7CAISnap'), ('ActivityZoneLifetime', '15CAIActivityZone'),
+                          ('AISnap', '7CAISnap'), ('ActivityZoneLifetime', '15CAIActivityZone'),
                           ('SplineModuleDtor', '19CAISplinePathModule'), ('AreaPathDtor', '18CAIAreaPathFinding'),
                           ('CombatDtors', '10CAITactics'), ('CombatDtors', '19CAIThreatEvaluation'),
                           ('MovementDtors', '12CAITargeting'), ('MovementDtors', '13CAILocomotion')]:

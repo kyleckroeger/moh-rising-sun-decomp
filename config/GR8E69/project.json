@@ -3627,7 +3627,6 @@
     "ai_SplineModuleDtor.json",
     "ai_AreaPathDtor.json",
     "ai_SplineModuleCtor.json",
-    "ai_SnapLifetime.json",
     "ai_ActivityZoneLifetime.json",
     "ai_TankLifetime.json",
     "ai_PlayerLifetime.json",

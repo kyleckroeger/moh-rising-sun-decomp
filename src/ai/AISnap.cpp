@@ -1,5 +1,9 @@
 // AI-assisted reconstruction from GR8E69. See docs/Targeting.md.
-#include "AITargeting.h"
+#include "profile.h"
+#include <map>
+#include "GameObjects.h"
+#include "CAISnap.h"
+#include "CAIPhysics.h"
 #include "SceneObjects.h"
 
 static inline void Subtract(CVector3 &out, const CVector3 &a, const CVector3 &b) {
@@ -7,6 +11,10 @@ static inline void Subtract(CVector3 &out, const CVector3 &a, const CVector3 &b)
     out.y = a.y - b.y;
     out.z = a.z - b.z;
 }
+
+CAISnap::CAISnap() : useAngle(0), active(0) {}
+
+CAISnap::~CAISnap() {}
 
 void CAISnap::Init() {
     useAngle = 0;

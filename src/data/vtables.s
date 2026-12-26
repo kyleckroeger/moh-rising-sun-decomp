@@ -1501,10 +1501,6 @@ begin_table _vt.10CAIPhysics
     method _._10CAIPhysics
 end_table _vt.10CAIPhysics
 
-begin_table _vt.7CAISnap
-    method _._7CAISnap
-end_table _vt.7CAISnap
-
 begin_table _vt.15CAIActivityZone
     method _._15CAIActivityZone
 end_table _vt.15CAIActivityZone

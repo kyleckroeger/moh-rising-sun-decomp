@@ -2,7 +2,6 @@
 // Moves a soldier to a script's point on the next update.
 #ifndef GAME_CAISNAP_H
 #define GAME_CAISNAP_H
-#pragma interface
 #include "CAIModule.h"
 #include "CVector3.h"
 class CAIPhysics;
@@ -12,7 +11,6 @@ class CAISnap : public CAIModule {
   public:
     CAISnap();
     virtual ~CAISnap();
-    void SetPhysics(CAIPhysics *movement) { physics = movement; } // Inline name inferred.
     CSoldierObject *soldierObject; // +0x04
     CAIPhysics *physics; // +0x08
     unsigned char unknown0c[4];

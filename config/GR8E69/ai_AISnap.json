@@ -2,32 +2,57 @@
   "id": "ai_AISnap",
   "source": "src/ai/AISnap.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
-      "address": "0x800def18",
-      "size": 440
+      "address": "0x800deeb8",
+      "size": 536
     },
     {
       "name": ".rodata",
-      "address": "0x802a2d9c",
-      "size": 4
+      "address": "0x802a2cd4",
+      "size": 204
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.7CAISnap",
+      "address": "0x802e7b80",
+      "size": 24,
+      "target_name": ".data"
     }
   ],
   "functions": [
+    {
+      "name": "__7CAISnap",
+      "address": "0x800deeb8",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "_._7CAISnap",
+      "address": "0x800deee4",
+      "size": 52,
+      "binding": 1
+    },
     {
       "name": "Init__7CAISnap",
       "address": "0x800def18",
@@ -42,6 +67,8 @@
     }
   ],
   "externals": {
+    "_vt.9CAIModule": "0x802e7988",
+    "__builtin_delete": "0x801a8990",
     "GetYaw__C11CAnimObject": "0x800a523c",
     "SetYaw__11CAnimObjectf": "0x800a5244"
   },
