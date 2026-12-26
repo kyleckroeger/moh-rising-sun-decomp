@@ -3,7 +3,7 @@
 These AI-assisted GR8E69 reconstructions use the existing sound profiles
 and the original function symbols, instructions, call sites and data
 references. They extend the field views already in `sbasync.cpp`,
-`sbadd.cpp`, `sdspmix_init.cpp`, `sfecho.cpp`, `SoundGlobals.h` and
+`sbadd.cpp`, `sdspmix.cpp`, `sfecho.cpp`, `SoundGlobals.h` and
 `SoundStreamChannel.h`. The member names and callback types are inferred.
 No external library source was imported.
 

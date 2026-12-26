@@ -487,7 +487,7 @@ The DSP mixer's channel records (`__MIXChannel`, 76 bytes each) hold a current a
 from `+36`. `SNDDRV_DSPMixerUpdate` copies targets to the current values on flags in the channel's mode word
 (`0x20000000` and `0x10000000` for the volume, `0x80000000` and `0x40000000` for the pan) and writes deltas over
 320 samples to the AX voice. Those offsets and flags are verified; the member names are inferred.
-[`SNDDRV_DSPMixerResetChannel`](../src/sound/ea/sdspmix_reset.cpp) sets the mode word to `0x50000000` and clears the
+[`SNDDRV_DSPMixerResetChannel`](../src/sound/ea/sdspmix.cpp) sets the mode word to `0x50000000` and clears the
 volume and the first value of each level pair.
 
 `sndgs` holds a channel map at `+716`, six rows of six 16-bit values indexed by channel count less one; `SNDI_patchtohdr`

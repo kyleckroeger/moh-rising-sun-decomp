@@ -1,0 +1,100 @@
+{
+  "id": "sound_sdspmix",
+  "source": "src/sound/ea/sdspmix.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x802238a8",
+      "size": 2112
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bfa10",
+      "size": 4
+    },
+    {
+      "name": ".bss",
+      "address": "0x8041d134",
+      "size": 4868,
+      "type": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "SNDDRV_DSPMixerResetChannel__FP16SNDDRVMIXCHANNEL",
+      "address": "0x802238a8",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "SNDDRV_DSPMixerSetPan__FP6_AXVPBPfUsi",
+      "address": "0x802238e4",
+      "size": 216,
+      "binding": 1
+    },
+    {
+      "name": "SNDDRV_DSPMixerSetAuxBus__FP6_AXVPBUsi",
+      "address": "0x802239bc",
+      "size": 116,
+      "binding": 1
+    },
+    {
+      "name": "SNDDRV_DSPMixerInit__Fi",
+      "address": "0x80223a30",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "SNDDRV_DSPMixerInitChannel__FP6_AXVPBUliUsUsPfUsi",
+      "address": "0x80223a84",
+      "size": 500,
+      "binding": 1
+    },
+    {
+      "name": "SNDDRV_DSPMixerReleaseChannel__FP6_AXVPB",
+      "address": "0x80223c78",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "SNDDRV_DSPMixerSetVol__FP6_AXVPBi",
+      "address": "0x80223c94",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "SNDDRV_DSPMixerUpdate__Fv",
+      "address": "0x80223cbc",
+      "size": 1068,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "SNDDRV_dolbypl2balances": "0x802d56a0",
+    "OSDisableInterrupts": "0x80257798",
+    "OSRestoreInterrupts": "0x802577c0",
+    "sndgs": "0x804108fc"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "sdspmix.c",
+  "original_file_index": 3157,
+  "compiler_family": "ProDG"
+}

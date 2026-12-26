@@ -38,7 +38,7 @@ struct SNDMIXOPTS {
     unsigned char outputs;
     unsigned char unknown06;
     unsigned char unknown07;                /* not set by the driver */
-    void (*stop)(int);                      /* called when a voice ends */                      /* called when a voice ends */                      /* called when a voice ends */
+    void (*stop)(int);                      /* called when a voice ends */
 };
 
 struct SNDMIX : SNDMIXOPTS {
@@ -77,10 +77,19 @@ struct MIXFXFILTHEADER {
     int entrycount[6];
 };
 
-extern "C" {
-extern SNDMIX sndmix;
-extern SNDFX sndfx;
-}
+/* the loaded version 10 effect (sfxrevc.c), in the order its file defines it */
+extern MIXFXFILTHEADER* pheaderinfo;        /* filehead while an effect is loaded */
+extern SFILTER** pfilterlist;               /* its filter stages, one per module */
+extern SFILTER** phead;                     /* the last stage for each output, by remap's channel */
+extern unsigned char* plisthead;            /* the module and connection lists in use */
+extern unsigned char* pconhead;
+extern int lastoutputchannels;
+extern int validstructoutputs;              /* the number of outputs whose lists are used */
+extern "C" SNDFX sndfx;
+extern MIXFXFILTHEADER filehead;
+extern unsigned char* modlist;
+extern unsigned char* conlist;
+extern "C" SNDMIX sndmix;
 int SNDMIXI_volramp(SNDMIXVOICE*);
 
 /* The mixer as the driver reaches it (slinkmix.c), so that a program which doesn't link it goes without. */
@@ -94,9 +103,5 @@ extern void (*MIXstopfn)(int);
 extern void (*MIXsetpitchfn)(int, int);
 void SNDSYS_linkmaincpumixer(void);
 }
-
-/* the loaded version 10 effect (sfxrevc.c, smixfx.c) */
-extern MIXFXFILTHEADER filehead;
-extern int validstructoutputs;
 
 #endif
