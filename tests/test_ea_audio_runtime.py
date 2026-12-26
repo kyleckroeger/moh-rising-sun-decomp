@@ -294,7 +294,7 @@ class AudioRuntime(unittest.TestCase):
                 self.assertEqual(r.call("SNDI_findprime__Fii", 1000, n), prime)
 
     def test_timer_callbacks(self):
-        for r in self.runs(EXACT / "sound_sserver_timer"):
+        for r in self.runs(EXACT / "sound_sserver"):
             gs = addr("sndgs")
             callback = r.callback(0x1000b000, lambda: r.tracecall("tick", r.rr(3)))
             r.wr(gs + 436, BUF)

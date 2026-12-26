@@ -19,11 +19,40 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x8021f948",
-      "size": 128
+      "address": "0x8021f63c",
+      "size": 908
+    },
+    {
+      "name": ".data",
+      "address": "0x802d54a0",
+      "size": 12
     }
   ],
   "functions": [
+    {
+      "name": "SNDSYSI_variabletimerservice__Fv",
+      "address": "0x8021f63c",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "SNDSYSI_100hzserver__Fv",
+      "address": "0x8021f6a8",
+      "size": 608,
+      "binding": 1
+    },
+    {
+      "name": "DefaultMutexLockFn__3Sndv",
+      "address": "0x8021f908",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "DefaultMutexUnlockFn__3Sndv",
+      "address": "0x8021f928",
+      "size": 32,
+      "binding": 1
+    },
     {
       "name": "SNDSYS_entercritical",
       "address": "0x8021f948",
@@ -38,9 +67,15 @@
     }
   ],
   "externals": {
-    "_3Snd.gMutexLockFn": "0x802d54a4",
-    "_3Snd.gMutexUnlockFn": "0x802d54a8",
-    "sndgs": "0x804108fc"
+    "sndgs": "0x804108fc",
+    "iSNDserve__Fv": "0x8021c5bc",
+    "iSNDcalcpitch__Fi": "0x802233bc",
+    "SNDPLATFORM_setpitch__Fi": "0x8021db38",
+    "SNDstop": "0x80220a5c",
+    "iSNDcalcvol__Fi": "0x802251e4",
+    "SNDPLATFORM_setvol__Fi": "0x8021d32c",
+    "SNDI_mutexlock__Fv": "0x8021e2f0",
+    "SNDI_mutexunlock__Fv": "0x8021e318"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
