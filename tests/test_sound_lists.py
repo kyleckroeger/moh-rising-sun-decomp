@@ -154,7 +154,7 @@ class SoundLists(unittest.TestCase):
         for action, value in [('pause', 1), ('pause', 0), ('service', 0),
                               ('gain', -1), ('gain', 0.25), ('gain', 1.75)]:
             with self.subTest(action=action, value=value):
-                self.check('soundman_sfx' if action == 'gain' else 'soundman_service', run)
+                self.check('sound_SoundMan' if action == 'gain' else 'sound_SoundMan', run)
 
 
     def test_pool_slots(self):
@@ -229,7 +229,7 @@ class SoundLists(unittest.TestCase):
             return result, memory(r, VT, 12), r.trace
 
         for streamed, handle, percent in [(True, -12, 0), (False, -12, 60), (False, 71, 30)]:
-            self.check('soundman_mult', run)
+            self.check('sound_SoundMan', run)
 
     def test_select_entries(self):
         def run(r):
@@ -278,4 +278,4 @@ class SoundLists(unittest.TestCase):
                 (1, 1, [3, 4, 1], 49, 1, [1]), (1, 3, [-1, -1, 1], 10, 1, [2])]:
             for streamed in (True, False):
                 with self.subTest(start=start, capacity=capacity, streamed=streamed, weights=weights):
-                    self.check('soundman_entries', run)
+                    self.check('sound_SoundMan', run)

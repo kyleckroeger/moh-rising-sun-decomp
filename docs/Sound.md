@@ -844,10 +844,10 @@ and pitch to zero or restores current volume and signed pitch. Its resume
 path marks both updates when the word at `+4` differs from 1. The two
 fragments share one verified 28-byte allocation label at `0x802aa1c4`.
 
-[Column settings](../src/sound/SoundManMultSettings.cpp) decode a group,
+[Column settings](../src/sound/SoundMan.cpp) decode a group,
 weight, playback percentage and bank mask. A nonpositive percentage becomes
 100. The high mask bit selects a stream. For a bank, handle -12 sets weight
-to -1. The [entry selector](../src/sound/SoundManEntries.cpp) remains
+to -1. The [entry selector](../src/sound/SoundMan.cpp) remains
 comparison-only. It produces 844 bytes with 12 differing bytes in uses of
 r29 and r30 for the selected row and temporary stream. The code preserves
 the alias probe ahead of the row-count check and the weight access ahead of

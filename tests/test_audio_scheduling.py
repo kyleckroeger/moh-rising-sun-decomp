@@ -523,8 +523,8 @@ class AudioScheduling(unittest.TestCase):
 
     def test_table_lookup(self):
         self.check('sound_soundschedule', busses, product(['forward'], [0, 1]))
-        self.check('sound_bus_table', busses, product(['load'], [0, 1, 4]))
-        self.check('sound_alias_search', alias_search, product(
+        self.check('sound_SoundMan', busses, product(['load'], [0, 1, 4]))
+        self.check('sound_SoundMan', alias_search, product(
             range(7), [0, 2, 3, 65, 67, 0x80000000, 0xFFFF0000, 0xFFFFFFFF]))
 
     def test_vocal_records(self):

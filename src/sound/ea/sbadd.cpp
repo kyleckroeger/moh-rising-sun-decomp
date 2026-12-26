@@ -16,7 +16,7 @@ void SNDBANKI_asyncresolvepatch(int, TAGGEDPATCH*, char*, int*);
 
 void SNDBANKI_userdatacallback(SNDIPATCHHEADER* header, int event) {
     while (header->userdatacount > 0) {
-        SNDUSERDATAINFO info;
+        SNDUSERDATACBINFO info;
         int i;
 
         header->userdatacount--;

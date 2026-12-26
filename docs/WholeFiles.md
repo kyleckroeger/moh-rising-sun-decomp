@@ -111,6 +111,7 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `RemovedFunction1` to `6` in `cdbobject.cpp` | `1, 0` before `TestCollisionWithTriGroup`'s, `1` before the sphere test's, and `1`, `1, 0`, `1`, `1, 0` after the line test's. |
 | `GlobalColorModifier::SetOffset(const CColor &)` in `draw_context.cpp` | `SetScale(const CColor &)`'s conversion constant and `1/255` once more, right after them. |
 | `RemovedFunction1` and `RemovedFunction2` in `draw_context.cpp` | `0, 1` between the constructor's constant and `GetFogValue`'s, then `1, 0, 0.5` and the signed conversion constant before `BeginDraw`'s. |
+| `cSoundMan::UnknownBeforePauseBankSounds` in `SoundMan.cpp` | A `0.0f` and a `1.0f` between the string of `GetFreeStream` and the constant of `PauseBankSounds`. |
 
 ## Storage the manifests can declare
 

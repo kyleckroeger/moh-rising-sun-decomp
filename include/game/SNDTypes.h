@@ -57,12 +57,12 @@ struct SNDSAMPLEDESC {
 };
 
 /* what a user-data client is called with */
-struct SNDUSERDATAINFO {
-    int event;                       /* 2: the bank is removed, 3: a stream reaches the data */
+struct SNDUSERDATACBINFO {
+    int event;                       /* 1: a sound starts, 2: the bank is removed, 3: a stream reaches the data */
     unsigned char* data;
     int size;
-    int unknown0c;                   /* not set */
-    int handle;                      /* event 3: the stream request */
+    int handle;                      /* event 1: the sound */
+    int request;                     /* event 3: the stream request */
 };
 
 /* a doubly linked list's node, the start of each list's own node type */

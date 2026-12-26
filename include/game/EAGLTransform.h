@@ -7,7 +7,7 @@ struct COORD3 { float x, y, z; };
 struct COORD4 { float x, y, z, w; };
 struct MATRIX4 { float m[4][4]; };
 void MultMatrix(const MATRIX4*, const MATRIX4*, MATRIX4*);
-extern "C" void MEM_copy(void*, const void*, unsigned int);
+extern "C" void MEM_copy(void*, const void*, int);
 namespace EAGL {
 class Transform {
 public:

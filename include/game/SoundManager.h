@@ -299,6 +299,7 @@ class cSoundMan {
     void ShutdownStreams();
     void PurgeStreams();
     void ServiceStreams();
+    void UnknownBeforePauseBankSounds(float); // see SoundMan.cpp
     void PauseBankSounds(bool);
     void SetSfxVol(float);
     int GetFreeStream();

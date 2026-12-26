@@ -1,0 +1,219 @@
+{
+  "id": "sound_SoundMan",
+  "source": "src/sound/SoundMan.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8015c65c",
+      "size": 7036
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802aa1b8",
+      "size": 424
+    }
+  ],
+  "functions": [
+    {
+      "name": "__9cSoundMan",
+      "address": "0x8015c65c",
+      "size": 196,
+      "binding": 1
+    },
+    {
+      "name": "InitLevel__9cSoundManPUcT1ii",
+      "address": "0x8015c720",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "LoadLevelStreamFile__9cSoundManPCc",
+      "address": "0x8015c790",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "RemoveLevelStreamFile__9cSoundMan",
+      "address": "0x8015c7fc",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "LoadLevelUbr__9cSoundManP14UberFileHeader",
+      "address": "0x8015c848",
+      "size": 240,
+      "binding": 1
+    },
+    {
+      "name": "LoadLevelBus__9cSoundManP14UberFileHeader",
+      "address": "0x8015c938",
+      "size": 168,
+      "binding": 1
+    },
+    {
+      "name": "CreateRowCRCMap__9cSoundMan",
+      "address": "0x8015c9e0",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "CreateBusRowCRCMap__9cSoundMan",
+      "address": "0x8015ca58",
+      "size": 132,
+      "binding": 1
+    },
+    {
+      "name": "GetUbrCRC__9cSoundManPUc14ESoundUberTask",
+      "address": "0x8015cadc",
+      "size": 124,
+      "binding": 1
+    },
+    {
+      "name": "GetBussCRC__9cSoundManPUc14ESoundUberTask",
+      "address": "0x8015cb58",
+      "size": 136,
+      "binding": 1
+    },
+    {
+      "name": "SetSfxVol__9cSoundManf",
+      "address": "0x8015cbe0",
+      "size": 992,
+      "binding": 1
+    },
+    {
+      "name": "SearchForAlias__9cSoundManUi",
+      "address": "0x8015cfc0",
+      "size": 140,
+      "binding": 1
+    },
+    {
+      "name": "GetMultSettings__9cSoundManPUcRiN22",
+      "address": "0x8015d04c",
+      "size": 440,
+      "binding": 1
+    },
+    {
+      "name": "GetSoundEntries__9cSoundManR14SoundEntryPoolUi",
+      "address": "0x8015d204",
+      "size": 844,
+      "binding": 1
+    },
+    {
+      "name": "SelectGroupEntry__9cSoundManPii",
+      "address": "0x8015d550",
+      "size": 200,
+      "binding": 1
+    },
+    {
+      "name": "GetSound__9cSoundManR14SoundEntryBankUi",
+      "address": "0x8015d618",
+      "size": 160,
+      "binding": 1
+    },
+    {
+      "name": "InitStreams__9cSoundManPUcii",
+      "address": "0x8015d6b8",
+      "size": 188,
+      "binding": 1
+    },
+    {
+      "name": "ShutdownStreams__9cSoundMan",
+      "address": "0x8015d774",
+      "size": 132,
+      "binding": 1
+    },
+    {
+      "name": "PurgeStreams__9cSoundMan",
+      "address": "0x8015d7f8",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "GetFreeStream__9cSoundMan",
+      "address": "0x8015d858",
+      "size": 164,
+      "binding": 1
+    },
+    {
+      "name": "ServiceStreams__9cSoundMan",
+      "address": "0x8015d8fc",
+      "size": 952,
+      "binding": 1
+    },
+    {
+      "name": "PauseBankSounds__9cSoundManb",
+      "address": "0x8015dcb4",
+      "size": 1100,
+      "binding": 1
+    },
+    {
+      "name": "VerifyLevelBanks__9cSoundMan",
+      "address": "0x8015e100",
+      "size": 216,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__7BankMan": "0x8015fc7c",
+    "__13SoundSchedule": "0x801595bc",
+    "memset": "0x80266778",
+    "TLT_FileExists__FPCc": "0x801a9560",
+    "FILESYS_addbigsync": "0x80208c28",
+    "FILE_loadbigheader": "0x8020b810",
+    "strcpy": "0x80266a7c",
+    "FILESYS_delbigsync": "0x80208c98",
+    "DWI_free": "0x801a8894",
+    "InitBuss__13SoundSchedule": "0x8015ac80",
+    "AddBuss__13SoundScheduleUiPUcP9ColumnMapi": "0x8015acb4",
+    "DWI_allocalign": "0x801a8744",
+    "GetAllStreams__13SoundScheduleRQ23dwit4list1ZP16SoundEntryStream": "0x8015a378",
+    "__10SoundEntry": "0x8015b098",
+    "_vt.14SoundEntryBank": "0x802ea998",
+    "GetBankHandle__7BankManR14SoundEntryBank": "0x8015fe4c",
+    "_._10SoundEntry": "0x8015b1cc",
+    "Clear__14SoundEntryPool": "0x80168720",
+    "MathFunRandomI64__Fxx": "0x801339dc",
+    "__16SoundEntryStream": "0x8015bffc",
+    "SetSoundEntry__10SoundEntryPUcP9ColumnMapi": "0x8015b45c",
+    "ResolveSlotNum__14SoundEntryBank": "0x8015be98",
+    "AddEntry__14SoundEntryPoolRC10SoundEntry": "0x801687f0",
+    "_vt.16SoundEntryStream": "0x802eaa00",
+    "SNDplaysetdef": "0x8021f44c",
+    "SNDSTRM_create": "0x80220674",
+    "SNDSTRM_destroy": "0x8022069c",
+    "SNDSTRM_purge": "0x8022075c",
+    "SNDSTRM_status": "0x80220d84",
+    "printf": "0x8026374c",
+    "GetAllBankSounds__13SoundScheduleRQ23dwit4list1ZP14SoundEntryBank": "0x8015a440",
+    "SNDSYS_entercritical": "0x8021f948",
+    "SNDSYS_leavecritical": "0x8021f988",
+    "sprintf": "0x80263a3c"
+  },
+  "discarded_functions": [
+    "UnknownBeforePauseBankSounds__9cSoundManf"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "SoundMan.cpp",
+  "original_file_index": 1414
+}

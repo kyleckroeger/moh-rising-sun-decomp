@@ -140,7 +140,7 @@ int SNDSTRMI_parseheader(int index, STREAMCHUNKHDR* chunk) {
     SNDSTREAMCHANNEL* stream = sndss[index];
     SNDSTREAMREQUEST* request;
     SNDSAMPLEDESC desc;
-    SNDUSERDATAINFO event;
+    SNDUSERDATACBINFO event;
     int i = 0;
     int j;
 
@@ -156,7 +156,7 @@ int SNDSTRMI_parseheader(int index, STREAMCHUNKHDR* chunk) {
         event.event = 3;
         event.data = stream->newAttr.userdata[i];
         event.size = stream->newAttr.userdatasize[i];
-        event.handle = request->handle;
+        event.request = request->handle;
         stream->newAttr.userdata[i] = 0;
         stream->newAttr.userdatasize[i] = 0;
         i++;
