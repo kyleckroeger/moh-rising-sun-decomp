@@ -2,7 +2,6 @@
   "id": "ea_creates",
   "source": "src/ea/creates.cpp",
   "category": "reconstructed_game",
-  "compiler_family": "ProDG",
   "compiler_version": "3.8.1",
   "compiler_flags": [
     "-O2",
@@ -16,15 +15,17 @@
     "include/newlib-compiler",
     "include/newlib"
   ],
-  "original_file": "creates.cpp",
-  "original_file_index": 2790,
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
       "address": "0x802064fc",
-      "size": 1196,
-      "type": 1
+      "size": 1400
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bf2e8",
+      "size": 12
     }
   ],
   "functions": [
@@ -57,14 +58,28 @@
       "address": "0x80206744",
       "size": 612,
       "binding": 1
+    },
+    {
+      "name": "SHAPE_create",
+      "address": "0x802069a8",
+      "size": 204,
+      "binding": 1
     }
   ],
   "externals": {
     "SHAPE_type": "0x80206ebc",
     "SHAPE_depth": "0x80206adc",
     "MEM_fill": "0x8021866c",
-    "SHAPE_cluttype": "0x80206fc8"
+    "SHAPE_cluttype": "0x80206fc8",
+    "sprintf": "0x80263a3c",
+    "SHAPE_memallocalign": "0x80451228"
   },
+  "discarded_functions": [],
   "undefined_in_discarded_code": [],
-  "discarded_functions": []
+  "original_file": "creates.cpp",
+  "original_file_index": 2790,
+  "compiler_family": "ProDG",
+  "sda_externals": [
+    "SHAPE_memallocalign"
+  ]
 }
