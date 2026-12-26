@@ -557,7 +557,7 @@ class SceneImpacts(unittest.TestCase):
                 self.assertEqual(r.trace[-2:], [('reload', 5), ('link', OBJ + 904)])
             return memory(r, OBJ + 768, 176), r.trace
 
-        self.check('weapons_WeaponInit', execute)
+        self.check('weapon', execute)
 
     def test_weapon_flash_joint_and_particle_override(self):
         def execute(r):

@@ -202,7 +202,7 @@ class WeaponLaunch(unittest.TestCase):
     def test_fire_paths(self):
         for case in ('player', 'moving', 'bot', 'effect', 'empty', 'tank'):
             with self.subTest(case=case):
-                calls, ammo, timer, flags = self.check('weapons_WeaponFireBullet', shoot, case)
+                calls, ammo, timer, flags = self.check('weapon', shoot, case)
                 self.assertEqual(timer, 4.25)
                 early = case in ('effect', 'empty')
                 self.assertEqual(ammo, 5 if early or case == 'moving' else 4)

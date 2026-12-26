@@ -238,7 +238,6 @@ pool 802a0d2c, Volume, CrcHeader
 pool 8029aeb8, Memory, Sphere, BadAlloc
 pool 802a85f8, Memory, Sphere, BadAlloc
 pool 802a0598, Memory, Sphere, BadAlloc, Buffer, MorphOps, Frustum, RightHand, CrcHeader
-pool 802a8a08, Memory, Sphere, BadAlloc, Buffer, MorphOps, Frustum, RightHand, CrcHeader
 pool 80299790, Memory, BadAlloc, Sphere, Buffer, MorphOps
 pool 802abed0, Memory, BadAlloc, Sphere, Buffer, MorphOps, Frustum, RightHand
 pool 8029aaac, Memory, Buffer, MorphOps, Sphere, Frustum, CrcHeader, Camera

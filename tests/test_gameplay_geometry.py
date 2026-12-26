@@ -95,7 +95,7 @@ class GameplayGeometry(unittest.TestCase):
 
     def test_weapon(self):
         for refs in (0, 1, 3):
-            state, fields, remaining, calls = self.check('weapons_WeaponLifetime', weapon, refs)
+            state, fields, remaining, calls = self.check('weapon', weapon, refs)
             self.assertEqual(fields, [0, 0, 0, 0, 0, 1, 0xfeffffff,
                                       addr('_vt.10BSGO_Dummy'), addr('_vt.t7WeakPtr2Z10ISceneNodei8')])
             self.assertEqual(struct.unpack('>f', state[804:808])[0], -1)

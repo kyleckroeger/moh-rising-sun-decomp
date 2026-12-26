@@ -53,7 +53,7 @@ void CSoldierObject::SetCurrentWeapon(int index, int side, bool detachBoth) {
     typedef EALA::Resource::Pointer<EALA::Character::State> StatePointer;
     StatePointer &state = *(StatePointer *)&weapons[currentWeaponSlot]->state;
     typedef EALA::Character::Choreographer Choreographer;
-    bool valid = weapons[currentWeaponSlot]->state != 0;
+    bool valid = *(void **)&weapons[currentWeaponSlot]->state != 0;
     if (valid)
         ((Choreographer *)((CAnimObject *)this)->choreographer)->SetAuthoredTransitionState(state);
     else

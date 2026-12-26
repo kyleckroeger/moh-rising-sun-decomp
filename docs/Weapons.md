@@ -11,7 +11,7 @@ used as a semantic reference for control flow only; its layouts differ.
   base. The table pointer at `+0x3c` is the `IGameObject` one that
   `CStaticObject` inherits. The subject and observer subobjects at `+0x374`
   and `+0x388` belong to the embedded `BSGO_Dummy` in
-  [WeaponConstruction.h](../include/game/WeaponConstruction.h): its `ISubject` base and
+  [Weapon.h](../include/game/Weapon.h): its `ISubject` base and
   its `WeakPtr` to a scene node.
 - Offsets in `include/game/Weapon.h`: properties `+0x300`, reserve `+0x30c`, clip
   `+0x30e`, weapon class `+0x320`, position `+0x340`, flag word `+0x350`, muzzle flash
@@ -33,13 +33,12 @@ used as a semantic reference for control flow only; its layouts differ.
 Member names are descriptive. `SetAmmo`'s parameter meanings follow its stores.
 `DoneReloading` reads the infinite-ammunition bit through a plain local, because the
 extracted value is reused as the zero stored to the reserve.
-`WeaponAIBehaviorRecord`, `WeaponAIEntry` and `TLTResource` in `WeaponAmmo.cpp` are
+`WeaponAIBehaviorRecord`, `WeaponAIEntry` and `TLTResource` in `weapon.cpp` are
 scoped views of the chain `RegisterWithAI` walks, and their names are not original.
 
 ## Lifetime and firing
 
-The constructor and destructor are in [WeaponLifetime.cpp](../src/weapons/WeaponLifetime.cpp),
-and `FireBullet` is in [WeaponFireBullet.cpp](../src/weapons/WeaponFireBullet.cpp).
+The constructor, the destructor and `FireBullet` are in [weapon.cpp](../src/weapons/weapon.cpp).
 The [initialization comparison](#equipping-and-rendering-the-player-weapon) covers `Init`.
 
 ## Player weapon objects and factory
@@ -148,7 +147,7 @@ checking weapon overlay, reload and letterbox state.
 
 ## Weapon firing
 
-The AI-assisted [FireBullet reconstruction](../src/weapons/WeaponFireBullet.cpp)
+The AI-assisted [FireBullet reconstruction](../src/weapons/weapon.cpp)
 at `0x8014c270` matches 3,084 code bytes and 56 read-only bytes. The
 [CC0-1.0 Frontline source by kyleckroeger and contributors](https://github.com/kyleckroeger/moh-frontline-decomp/blob/9ce7833e4dab6dd788bb86b43216159d6b628b35/src/game/weapon_bullet.cpp)
 helped identify the shot loop, spread and ammo timer. The loop reads the
@@ -182,8 +181,8 @@ particle or audio backend runs.
 ## Weapon lifetime
 
 The GR8E69 `CWeapon` constructor at `0x8014b2f8` and destructor at
-`0x8014b3f4` verify for 252 and 164 bytes. `WeaponConstruction.h` extends
-the static object view through offset `0x3b0`. The prefix includes the
+`0x8014b3f4` verify for 252 and 164 bytes. `Weapon.h` defines the class,
+`0x3b0` bytes on the real `CStaticObject` base. It includes the
 character state resource pointer at `+0x304` and a `BSGO_Dummy` at
 `+0x374`. Field names and unknown spans are inferred from the accesses.
 

@@ -1,4 +1,4 @@
-// AI-assisted scoped reconstruction from GR8E69; see docs/Script.md.
+// AI-assisted reconstruction from GR8E69; see docs/Weapons.md.
 #ifndef GAME_WEAPON_H
 #define GAME_WEAPON_H
 #ifndef GAME_WHOLE_FILE
@@ -6,9 +6,11 @@
 #endif
 #include "CVector3.h"
 #include "SceneObjects.h"
+#include "ObjCreateDummy.h"
+#include "../game-containers/EALAResource.h"
 
-// Member-only view of CWeapon for the reload built-ins. This does not establish
-// the complete allocation, base classes or virtual interface.
+namespace EALA { namespace Character { class State; } }
+
 // Observed fields of the weapon's property record; not a complete layout.
 class CSprite;
 struct WeaponProperties_struct {
@@ -39,15 +41,17 @@ enum EWeaponShootType { WeaponShootTypeUnknown = 0 };
 // Original enum tag; selector names are descriptive.
 enum EWeaponInfo { WeaponInfo0 = 0, WeaponInfo1 = 1, WeaponInfo2 = 2 };
 
+// The one definition of CWeapon. The methods are from the symbol table and the virtuals follow the table at its
+// original address; member names are inferred unless a string or built-in names them.
 class CWeapon : public CStaticObject {
   public:
-    unsigned char unknown_220[0x300 - sizeof(CStaticObject)];
+    unsigned char unknown_2f0[0x300 - 0x2f0];
     WeaponProperties *properties; // +0x300
-    void *state;      // +0x304; a Resource::Pointer<EALA::Character::State>.
+    EALA::Resource::Pointer<EALA::Character::State> state; // +0x304
     int crc;          // +0x308; weapon name CRC.
     short reserveAmmo; // +0x30c
     short loadedAmmo; // +0x30e; rounds in the clip, returned for EWeaponInfo 0.
-    float field_310;            // +0x310
+    float field_310;            // +0x310; time until the next shot.
     EWeaponShootType shootType; // +0x314
     float shootValue;           // +0x318
     int bulletClass;            // +0x31c; chosen from the holder's collision id.
@@ -73,15 +77,7 @@ class CWeapon : public CStaticObject {
     int field_368;              // +0x368; from the level resource record.
     float field_36c;            // +0x36c
     ISceneNode *holder; // +0x370
-    // Storage reached by Init and ForceUpdateProximityTriggerStatus. The first
-    // 20 bytes are the BSGO_Basic prefix, followed by an IObserver link.
-    struct TriggerStorage {
-        unsigned char subject[8];
-        BSObject *script;
-        unsigned char list[8];
-        unsigned char node[24];
-        int field2c, field30, field34, field38;
-    } trigger; // +0x374
+    BSGO_Dummy trigger; // +0x374
     void *operator new(unsigned int, void *storage) { return storage; }
     CWeapon();
     virtual ~CWeapon();
@@ -102,17 +98,34 @@ class CWeapon : public CStaticObject {
     int GetWeaponSoundType() const;
     int GetClass() const { return weaponClass; }
     void SetInfiniteAmo(bool);
+    // CanFire, SetFireDirection, SetFirePosition and ClearFireTimer are inferred. weapon.cpp's pool ends with the constants
+    // of four dropped inlines around GetPosition's: 0, 1, 1, (1), 0. A 1 is what copying a vector needs. Callers such as
+    // PlayerCommit.cpp and BotStrafeEnemy.cpp write the same code out, and matched with calls to these. The names, and which
+    // 0 belongs to which function, are guesses. Use them when those files are whole.
+#ifdef GAME_WHOLE_FILE
+    bool CanFire() const { return field_310 <= 0.0f; }
+#endif
     void Update(float, bool);
     void ConfigMuzzleFlash();
     unsigned int GetMuzzleFlashStatus();
     void CreateMuzzlePuff(int, const CMatrix &);
+#ifdef GAME_WHOLE_FILE
+    void SetFireDirection(const CVector3 &v) { direction = v; }
+    void SetFirePosition(const CVector3 &v) { position = v; }
+    virtual CWeapon *AsWeaponObject() { return this; }
+    virtual void GetPosition(CVector3 &v) const { v = position; }
+    void ClearFireTimer() { field_310 = 0.0f; }
+#else
     virtual CWeapon *AsWeaponObject();
     virtual void GetPosition(CVector3 &) const;
+#endif
     void StartReloading();
     void ReloadSingle();
     void DoneReloading();
     void Shoot(EWeaponShootType, float, float);
 };
+
+typedef char CWeaponSizeCheck[sizeof(CWeapon) == 0x3b0 ? 1 : -1];
 
 int GetWeaponInfoHelper(CWeapon *, EWeaponInfo);
 
