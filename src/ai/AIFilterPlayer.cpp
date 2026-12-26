@@ -9,5 +9,5 @@
 
 CAIFilterPlayerObject::~CAIFilterPlayerObject() {
     if (object)
-        delete (CAIObjectInterface *)object;
+        delete object;
 }

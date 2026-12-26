@@ -27,9 +27,9 @@ int CAIObject::CheckFieldOfViewCorpse(CAITarget &out) {
             float angle = fieldOfViewCorpseAngle;
             if (object->inShadow)
                 range *= object->shadowAmount;
-            if (((CAIObjectInterface *)object)->IsCrouching())
+            if (object->IsCrouching())
                 range *= crouchScale;
-            if (IsObjectInFieldOfView(object->position, range, angle, ((CAIObjectInterface *)object)->IsCrouching(), 0)) {
+            if (IsObjectInFieldOfView(object->physics.position, range, angle, object->IsCrouching(), 0)) {
                 out.SetAsAITarget(object);
                 return 1;
             }
@@ -42,7 +42,7 @@ int CAIObject::IsObjectInFieldOfView(const CVector3 &point, float range, float a
     CVector3 direction, eye;
     if (statusFlags & 8)
         return 0;
-    ((CAIObjectInterface *)this)->GetLookDirection(direction, eye);
+    this->GetLookDirection(direction, eye);
     NormalizeVector(direction);
     return IsObjectInFieldOfView(eye, direction, point, range, angle, crouching, ignore);
 }
@@ -105,11 +105,11 @@ inline int CAIObject::IsObjectInLineOfSight(const CAITarget &target, float range
     if (object) {
         if (object->inShadow)
             range *= object->shadowAmount;
-        crouching = ((CAIObjectInterface *)object)->IsCrouching();
+        crouching = object->IsCrouching();
         if (crouching)
             range *= 0.75f;
     }
-    return ((CAIObjectInterface *)this)->IsObjectInLineOfSight(target.GetPosition(), range, crouching, &target);
+    return this->IsObjectInLineOfSight(target.GetPosition(), range, crouching, &target);
 }
 
 CAITarget *CAIObject::CheckLineOfSightModeObject() {
@@ -150,7 +150,7 @@ int CAIObject::CheckLineOfSightModeList(CAITarget &out) {
 
 int CAIObject::IsTargetInLineOfSight(float range) {
     CAITarget current = targeting.GetTarget();
-    return ((CAIObjectInterface *)this)->IsObjectInLineOfSight(current.GetPosition(), range, false, &current);
+    return this->IsObjectInLineOfSight(current.GetPosition(), range, false, &current);
 }
 
 // AI-assisted comparison of the two further overloads sharing the height tables.
@@ -161,7 +161,7 @@ int CAIObject::IsObjectInLineOfSight(const CVector3 &point, float range, bool cr
         return 0;
     if (!IsObjectInVisionDistance(point, range))
         return 0;
-    ((CAIObjectInterface *)this)->GetLookDirection(direction, eye);
+    this->GetLookDirection(direction, eye);
     float standingHeights[2] = {0.8f, 1.2f};
     float crouchingHeights[2] = {0.8f, 0.1f};
     int count = 2;

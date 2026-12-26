@@ -163,5 +163,5 @@ float CSoldierObject::GetValue(const char *name) {
     }
     if (!strcmp(name, "MoveType"))
         return (unsigned int)((CAnimObject *)this)->locomotionType;
-    return ((CAIObjectInterface *)aiObject)->GetAIValueByName(name);
+    return aiObject->GetAIValueByName(name);
 }

@@ -25,7 +25,7 @@ CAIObject *CAITargeting::SetTarget(CAIObject *object) {
     target.aiObject = object;
     if (object) {
         current->SetAsAITarget(object);
-        lastSeenPosition = object->position;
+        lastSeenPosition = object->physics.position;
         visionVisible = 1;
         lastSeenSet = 1;
         CalculateTargetPosition();

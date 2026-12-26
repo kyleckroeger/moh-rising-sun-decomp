@@ -36,7 +36,7 @@ void CBotObject::SetNewObjectivePos() {
             }
         }
     }
-    if (!(((BSGO_Soldier *)aiObject->filter->GetBSGO())->scriptData.hitPoints >= aiObject->maxHitPoints) &&
+    if (!(((BSGO_Soldier *)aiObject->filter->GetBSGO())->scriptData.hitPoints >= ((CAISoldierObject *)aiObject)->maxHealth) &&
         FindHealth(&where)) {
         objectiveType = 0;
         if (CalcAStarPath(where, 0))

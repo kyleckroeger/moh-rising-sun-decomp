@@ -3,11 +3,11 @@
 #include "AIAim.h"
 
 CAIObjectParameters::CAIObjectParameters() {
-    value00 = 0.4f;
-    value04 = 0.0872664749622345f;
-    value08 = 2.0f;
-    value0c = 2.0f;
-    value18 = 20.0f;
+    reactionDelay = 0.4f;
+    accuracyNear = 0.0872664749622345f;
+    trackingDelay = 2.0f;
+    accuracyFar = 2.0f;
+    hearingRadius = 20.0f;
 }
 
 CAIObjectParameters::~CAIObjectParameters() {}

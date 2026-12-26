@@ -18,7 +18,7 @@ void CPlayerObject::InitAI() {
     CAIPlayerDoodad *doodad = (CAIPlayerDoodad *)aiDoodad;
     doodad->Init(this);
     aiObject = doodad->CAIPlayerDoodad::GetAIObject();
-    aiObject->owner = this;
+    ((CAIPlayerObject *)aiObject)->playerNode = (ISceneNode *)this;
 }
 CAIObject *CPlayerObject::GetAIObject() { return aiObject; }
 void CPlayerObject::CleanUp() { ((CAIPlayerDoodad *)aiDoodad)->CleanUp(); }

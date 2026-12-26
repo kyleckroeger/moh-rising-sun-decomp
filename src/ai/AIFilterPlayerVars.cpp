@@ -15,15 +15,15 @@ static const char fieldHitPoints[] __attribute__((section(".rodata.field_hitpoin
 
 void CAIFilterPlayerObject::SetOneTimeVars() {
     CAIPlayerDoodad *doodad = (CAIPlayerDoodad *)gameObject;
-    CAIObject *ai = object;
+    CAIPlayerObject *ai = (CAIPlayerObject *)object;
     scriptObject = (BSObject *)doodad->GetSceneNode()->GetScriptObject();
     bsgo = *(void **)((char *)scriptObject + 0x20);
     BSObject *script = (BSObject *)((ISceneNode *)doodad->player)->GetScriptObject();
     ai->team = script->nativeObject->GetInt(fieldTeam);
     ai->unknown599 = 5;
     ai->id = script->nativeObject->GetInt(fieldID);
-    ai->hitPoints = ai->maxHitPoints = script->nativeObject->GetInt(fieldHitPoints);
-    ((CAIObjectInterface *)ai)->UpdateFromGameObject((IMovingSceneNode *)doodad->GetSceneNode());
+    ai->health = ai->maxHealth = script->nativeObject->GetInt(fieldHitPoints);
+    ai->UpdateFromGameObject((IMovingSceneNode *)doodad->GetSceneNode());
 }
 
 void CAIFilterPlayerObject::UpdateManualUpdateVars() {}

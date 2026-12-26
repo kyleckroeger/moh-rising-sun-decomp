@@ -33,7 +33,8 @@ corresponding `config/GR8E69/ai_target*.json` manifests. Data earns no code cred
 
 ## Target value and object prefixes
 
-`include/game/AITargeting.h` shares one declaration for each original class tag.
+`CAITarget.h`, `CAITargeting.h` and the other class headers under `include/game` hold one definition of each original
+class; `AITargeting.h` includes them all.
 Member names and the inline `GetTarget`/`HasTarget` helper names are descriptive
 reconstruction choices. Ordinary return types and integer signedness are not
 encoded in the method symbols.

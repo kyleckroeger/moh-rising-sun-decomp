@@ -11,5 +11,5 @@ CVector3 CAITarget::GetPosition() const {
             scriptObject->nativeObject->GetPosition(result);
         return result;
     }
-    return aiObject->position;
+    return aiObject->physics.position;
 }

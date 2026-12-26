@@ -10,7 +10,7 @@ void CBotObject::BeginUpdate(float dt) {
     if (!(grenadeDelay < 0.0f) && !(GetClock() <= grenadeDelay)) {
         grenadeDelay = -1.0f;
         CWeapon *weapon = (CWeapon *)GetGrenade();
-        CVector3 storage = aiObject->position;
+        CVector3 storage = aiObject->physics.position;
         CVector3 &start = storage;
         start.z += GRENADE_START_Z;
         weapon->position = start;

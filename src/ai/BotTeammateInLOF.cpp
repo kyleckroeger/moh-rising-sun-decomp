@@ -28,7 +28,7 @@ int CBotObject::TeammateInLOF(bool checkTarget) {
         if (other == aiObject || other->team != team)
             continue;
         CVector3 origin, teammate, target;
-        teammate = other->position;
+        teammate = other->physics.position;
         ((ISceneNode *)this)->GetPosition(origin);
         target = enemyInView->position;
         CVector3 line, offset;

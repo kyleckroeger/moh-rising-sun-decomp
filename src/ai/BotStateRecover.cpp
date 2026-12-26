@@ -53,7 +53,7 @@ int CBotObject::BS_Recover() {
         BSObjectTriggerEvent(scriptObject, 40, &Info, 0, false);
         return 0;
     }
-    CVector3 position(aiObject->position);
+    CVector3 position(aiObject->physics.position);
     CVector3 forward;
     ((ISceneNode *)this)->GetForward(forward);
     if (!(position.DistanceXY(recoveryPosition) >= BOT_RUNSPEED * 0.75f)) {

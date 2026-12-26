@@ -6,7 +6,7 @@
 
 int CGrenadeResponseBehavior::UpdateHeuristicScore() {
     if (!soldier)
-        soldier = ((CAIObjectInterface *)aiObject)->GetSceneNode()->AsSoldierObject();
+        soldier = aiObject->GetSceneNode()->AsSoldierObject();
 
     float closest = 100000.0f;
     int found = 0;

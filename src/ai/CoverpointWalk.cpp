@@ -38,13 +38,13 @@ void CCoverpointBehavior::WalkToCoverPoint() {
     aiObject->areaPathFinding.UpdateAStarPathWalk();
     if (!coverPoint)
         return;
-    float distance = TargetDistance(aiObject->position, moveTarget);
+    float distance = TargetDistance(aiObject->physics.position, moveTarget);
     CVector3 direction;
     coverPoint->GetDirectionVector(direction);
     CVector3 forward;
-    forward = aiObject->forward;
+    forward = aiObject->physics.axes.axis1;
     CVector3 approach;
-    Subtract(approach, moveTarget, aiObject->position);
+    Subtract(approach, moveTarget, aiObject->physics.position);
     float length = sqrtf(approach.LengthSquared());
     if (length != 0.0f)
         approach *= 1.0f / length;
@@ -54,11 +54,11 @@ void CCoverpointBehavior::WalkToCoverPoint() {
         } else if (!(Dot(approach, direction) <= 0.01f) && !(Dot(forward, approach) <= 0.7071f) &&
                    !(aiObject->areaPathFinding.PathDistance() >= distance * 1.25f)) {
             CVector3 end(moveTarget);
-            CVector3 start(aiObject->position);
+            CVector3 start(aiObject->physics.position);
             end.z += 0.5f;
             start.z += 0.5f;
             if (!CAIFilterGlobal::CheckCollisionLineToEnvironment(
-                    start, end, ((CAIObjectInterface *)aiObject)->GetSceneNode(), 0)) {
+                    start, end, aiObject->GetSceneNode(), 0)) {
                 BSObjectTriggerEvent(aiObject->scriptObject, 55, 0, 0, true);
                 aiObject->areaPathFinding.FinishPath();
                 arrived = 1;

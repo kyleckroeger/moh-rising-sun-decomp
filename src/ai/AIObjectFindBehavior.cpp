@@ -22,10 +22,10 @@ CBehavior *CAIObject::FindMatchingBehviorFromCurrentState(EBehaviorType type) {
     int count;
     CBehavior **list;
     switch (highLevelState) {
-    case 1: count = behaviorLists[0].count; list = behaviorLists[0].behaviors; break;
-    case 2: count = behaviorLists[1].count; list = behaviorLists[1].behaviors; break;
-    case 3: count = behaviorLists[2].count; list = behaviorLists[2].behaviors; break;
-    case 4: count = behaviorLists[3].count; list = behaviorLists[3].behaviors; break;
+    case 1: count = state1Count; list = state1Behaviors; break;
+    case 2: count = state2Count; list = state2Behaviors; break;
+    case 3: count = state3Count; list = state3Behaviors; break;
+    case 4: count = state4Count; list = state4Behaviors; break;
     default: return 0;
     }
     return FindMatchingBehaviorFromList(list, count, type);
@@ -34,23 +34,23 @@ CBehavior *CAIObject::FindMatchingBehviorFromCurrentState(EBehaviorType type) {
 CBehavior *CAIObject::FindMatchingBehavior(EBehaviorType type) {
     CBehavior *found = FindMatchingBehviorFromCurrentState(type);
     if (found) return found;
-    found = FindMatchingBehaviorFromList(behaviorLists[0].behaviors, behaviorLists[0].count, type);
+    found = FindMatchingBehaviorFromList(state1Behaviors, state1Count, type);
     if (found) return found;
-    found = FindMatchingBehaviorFromList(behaviorLists[1].behaviors, behaviorLists[1].count, type);
+    found = FindMatchingBehaviorFromList(state2Behaviors, state2Count, type);
     if (found) return found;
-    found = FindMatchingBehaviorFromList(behaviorLists[2].behaviors, behaviorLists[2].count, type);
+    found = FindMatchingBehaviorFromList(state3Behaviors, state3Count, type);
     if (found) return found;
-    return FindMatchingBehaviorFromList(behaviorLists[3].behaviors, behaviorLists[3].count, type);
+    return FindMatchingBehaviorFromList(state4Behaviors, state4Count, type);
 }
 
 CBehavior *CAIObject::FindMatchingBehaviorByCRC(int crc) {
-    CBehavior *found = FindMatchingBehaviorFromListByCRC(behaviorLists[0].behaviors, behaviorLists[0].count, crc);
+    CBehavior *found = FindMatchingBehaviorFromListByCRC(state1Behaviors, state1Count, crc);
     if (found) return found;
-    found = FindMatchingBehaviorFromListByCRC(behaviorLists[1].behaviors, behaviorLists[1].count, crc);
+    found = FindMatchingBehaviorFromListByCRC(state2Behaviors, state2Count, crc);
     if (found) return found;
-    found = FindMatchingBehaviorFromListByCRC(behaviorLists[2].behaviors, behaviorLists[2].count, crc);
+    found = FindMatchingBehaviorFromListByCRC(state3Behaviors, state3Count, crc);
     if (found) return found;
-    return FindMatchingBehaviorFromListByCRC(behaviorLists[3].behaviors, behaviorLists[3].count, crc);
+    return FindMatchingBehaviorFromListByCRC(state4Behaviors, state4Count, crc);
 }
 
 void CAIObject::EnableBehavior(EBehaviorType type) {

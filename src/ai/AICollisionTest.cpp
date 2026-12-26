@@ -18,46 +18,46 @@ static inline void Subtract(CVector3 &out, const CVector3 &a, const CVector3 &b)
 static inline void Offset(CAIObject *ai, CVector3 &point, ECollisionTestDirection direction, float distance) {
     switch ((int)direction) {
     case 0:
-        point = ai->forward;
+        point = ai->physics.axes.axis1;
         point *= distance;
         break;
     case 1: {
-        const CVector3 &right = ai->Physics()->axes.axis0;
-        Add(point, ai->forward, right);
+        const CVector3 &right = ai->physics.axes.axis0;
+        Add(point, ai->physics.axes.axis1, right);
         point *= distance * 0.707f;
         break;
     }
     case 2: {
-        const CVector3 &right = ai->Physics()->axes.axis0;
+        const CVector3 &right = ai->physics.axes.axis0;
         point = right;
         point *= distance;
         break;
     }
     case 3: {
-        const CVector3 &right = ai->Physics()->axes.axis0;
-        Subtract(point, right, ai->forward);
+        const CVector3 &right = ai->physics.axes.axis0;
+        Subtract(point, right, ai->physics.axes.axis1);
         point *= distance * 0.707f;
         break;
     }
     case 4:
-        point = ai->forward;
+        point = ai->physics.axes.axis1;
         point *= -distance;
         break;
     case 5: {
-        const CVector3 &right = ai->Physics()->axes.axis0;
-        Add(point, ai->forward, right);
+        const CVector3 &right = ai->physics.axes.axis0;
+        Add(point, ai->physics.axes.axis1, right);
         point *= -distance * 0.707f;
         break;
     }
     case 6: {
-        const CVector3 &right = ai->Physics()->axes.axis0;
+        const CVector3 &right = ai->physics.axes.axis0;
         point = right;
         point *= -distance;
         break;
     }
     case 7: {
-        const CVector3 &right = ai->Physics()->axes.axis0;
-        Subtract(point, right, ai->forward);
+        const CVector3 &right = ai->physics.axes.axis0;
+        Subtract(point, right, ai->physics.axes.axis1);
         point *= -distance * 0.707f;
         break;
     }
@@ -67,7 +67,7 @@ static inline void Offset(CAIObject *ai, CVector3 &point, ECollisionTestDirectio
 float CAIObject::PerformCollisionTest(ECollisionTestDirection direction, float distance, ECollisionTestStyle style) {
     CVector3 point;
     Offset(this, point, direction, distance);
-    const CVector3 &origin = position;
+    const CVector3 &origin = physics.position;
     point += origin;
     CVector3 &end = point;
     CVector3 start;
@@ -103,7 +103,7 @@ float CAIObject::PerformCollisionTest(ECollisionTestDirection direction, float d
 int CAIObject::IsNearbyPositionOnAStarMesh(ECollisionTestDirection direction, float distance) {
     CVector3 point;
     Offset(this, point, direction, distance);
-    const CVector3 &origin = position;
+    const CVector3 &origin = physics.position;
     point += origin;
     return AIPathFinding::IsPointOnNetwork(point);
 }

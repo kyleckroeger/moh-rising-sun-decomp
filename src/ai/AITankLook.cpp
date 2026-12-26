@@ -2,14 +2,14 @@
 #include "AIBehavior.h"
 #include "SceneObjects.h"
 
-ISceneNode *CAITankObject::GetSceneNode() { return sceneNode; }
+ISceneNode *CAITankObject::GetSceneNode() { return tankNode; }
 
 void CAITankObject::GetLookDirection(CVector3 &forward, CVector3 &position) {
     CMatrix storage;
     CMatrix &matrix = storage;
     if (!CMatrix::s_ClassInit)
         CMatrix::InitClass();
-    ((CTankObject *)sceneNode)->GetLookMatrix(matrix);
+    ((CTankObject *)tankNode)->GetLookMatrix(matrix);
     forward = matrix.GetFront();
     position = matrix.GetPos();
 }

@@ -11,5 +11,5 @@ CVector3 CAITarget::GetForward() const {
             scriptObject->nativeObject->GetForward(result);
         return result;
     }
-    return aiObject->forward;
+    return aiObject->physics.axes.axis1;
 }

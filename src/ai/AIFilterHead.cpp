@@ -15,12 +15,12 @@ void CAIFilterObject::LinkGameObject(void *game) { gameObject = game; }
 
 CAIFilterSoldierObject::CAIFilterSoldierObject(BSObject *script) : CAIFilterObject(script) {
     void *place = FilterObjectStorage(this, EmbeddedAIObject);
-    object = (CAIObject *)new (place) CAISoldierObject(this);
+    object = new (place) CAISoldierObject(this);
 }
 
 CAIFilterSoldierObject::~CAIFilterSoldierObject() {
     if (object)
-        delete (CAIObjectInterface *)object;
+        delete object;
 }
 
 void *CAIFilterSoldierObject::operator new(unsigned int, void *place) { return place; }

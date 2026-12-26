@@ -705,17 +705,14 @@ bytes on this target).
 **AI object modules.** The AI built-ins reach `CAIObject` through
 `ISceneNode::GetAIObject` and pass the addresses of embedded modules: targeting at
 `+0xa0`, locomotion at `+0x1b0`, A* area path finding at `+0x230` and the spline-path
-module at `+0x2f0`. The scoped view in `AITargeting.h` now embeds the existing module
-prefixes at those offsets with opaque gaps between them. It still does not establish
-the complete allocation. Frontline's equivalents manipulate walk-state fields on
+module at `+0x2f0`. `CAIObject.h` embeds the complete modules at those offsets. Frontline's equivalents manipulate walk-state fields on
 the AI object directly, so Rising Sun's module calls are a real design difference,
 not a naming one.
 
 **Behaviors.** `CAIObject::FindMatchingBehavior` takes the selectors 1 (buddy lead),
 2 (buddy follow), 3 (mounted machine gun), 4 (cover point), 5 (scripted), 8 (sword)
 and 10 (grenade response). Each value is the return of that class's `GetType`.
-`AIBehavior.h` declares method-only views; the built-ins convert the returned
-pointer without adjustment. Null checks, the weak game-object test, and whether a
+The built-ins convert the returned `CBehavior` pointer without adjustment. Null checks, the weak game-object test, and whether a
 built-in pops its arguments differ between otherwise similar wrappers, and each is
 kept as observed.
 
@@ -1096,7 +1093,7 @@ decision trees depend on the case set: separate case bodies with the same value
 give separate equality tests, and an explicit empty case below the smallest real
 case makes GCC test that case first. The degree-to-radian scale in `RotateRel` is
 `3.141593f / 180.0f`, one unit in the last place above pi/180. `CAIObject`'s table
-pointer is at `+0x72c` (`CAIObjectInterface`): slot 2 is `AsAISoldierObject`,
+pointer is at `+0x72c`: slot 2 is `AsAISoldierObject`,
 slot 9 `OnDeath`, slot 10 `SetupTargetMatchList` and slot 11 `ChooseTarget`.
 
 **Observed rules (continued).** Player turret detonation time is the script value

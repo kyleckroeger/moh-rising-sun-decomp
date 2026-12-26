@@ -2,9 +2,9 @@
 // reference. Fragments of the original AIObject.cpp; member names are descriptive.
 #include "AITargeting.h"
 
-void *CAIObject::AsAISoldierObject() { return 0; }
+CAISoldierObject *CAIObject::AsAISoldierObject() { return 0; }
 void *CAIObject::AsAIPlayerObject() { return 0; }
-void *CAIObject::AsAITankObject() { return 0; }
+CAITankObject *CAIObject::AsAITankObject() { return 0; }
 void CAIObject::OnStateChange(EAIHighLevelState, EAIHighLevelState) {}
 void CAIObject::OnDeath() {}
 void CAIObject::SetupTargetMatchList(aistatus_match *, int) {}
@@ -19,5 +19,5 @@ void CAIObject::SetAIStatusVar(aistatus_var var, int value) {
     int previous = status.GetVarValue(var);
     status.SetVarValue(var, value);
     if (var == 11 && value == 15 && previous != 15)
-        ((CAIObjectInterface *)this)->OnDeath();
+        this->OnDeath();
 }

@@ -12,30 +12,8 @@ class CBotObject;
 class CSoldierObject;
 class CTankObject;
 class CAISoldierDoodad;
-// The player's AI object: table pointer at +0x72c through CAIObjectInterface. The
-// original base is CAIObject; its constructor and destructor are not modelled here.
-class CAIPlayerObject : public CAIObjectInterface {
-public:
-    CAIPlayerObject(void *);
-    virtual ~CAIPlayerObject();
-    void Init();
-    void SetInitialStatus();
-    void UpdateStatus();
-    virtual void *AsAIPlayerObject();
-    virtual void PreUpdate();
-    virtual void Update(float);
-    virtual void UpdateFromGameObject(IMovingSceneNode *);
-    virtual bool IsCrouching() const;
-    virtual int IsPlayer() const;
-    virtual void GetLookDirection(CVector3 &, CVector3 &);
-    virtual ISceneNode *GetSceneNode();
-    float health;        // +0x730
-    float maxHealth;     // +0x734
-    ISceneNode *sceneNode; // +0x738
-    float nextFieldOfViewCheck; // +0x73c
-};
 class CAIFilterPlayerObject : public CAIFilterObject {
-public:
+  public:
     CAIFilterPlayerObject(BSObject *);
     virtual ~CAIFilterPlayerObject();
     void SetOneTimeVars();
@@ -44,7 +22,7 @@ public:
 };
 // The AI object is placement-constructed in the aligned storage that follows the filter.
 class CAIFilterSoldierObject : public CAIFilterObject {
-public:
+  public:
     CAIFilterSoldierObject(BSObject *);
     virtual ~CAIFilterSoldierObject();
     void *operator new(unsigned int, void *);
@@ -56,7 +34,7 @@ public:
     CAISoldierObject *GetAIObject() const;
 };
 class CAIFilterTankObject : public CAIFilterObject {
-public:
+  public:
     CAIFilterTankObject(BSObject *);
     virtual ~CAIFilterTankObject();
     void *operator new(unsigned int, void *);
@@ -66,7 +44,7 @@ public:
     CAITankObject *GetAIObject() const;
 };
 class CAIPlayerDoodad : public CAIDoodad {
-public:
+  public:
     CAIPlayerDoodad();
     virtual ~CAIPlayerDoodad();
     virtual ISceneNode *GetSceneNode() const;
@@ -76,7 +54,7 @@ public:
     CPlayerObject *player; // +0x08
 };
 class CAISoldierDoodad : public CAIDoodad {
-public:
+  public:
     CAISoldierDoodad();
     virtual ~CAISoldierDoodad();
     virtual ISceneNode *GetSceneNode() const;
@@ -91,7 +69,7 @@ public:
     CSoldierObject *soldier; // +0x08; also holds a CBotObject.
 };
 class CAITankDoodad : public CAIDoodad {
-public:
+  public:
     CAITankDoodad();
     virtual ~CAITankDoodad();
     virtual ISceneNode *GetSceneNode() const;

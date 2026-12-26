@@ -7,12 +7,12 @@ class CAIObjectParameters {
   public:
     CAIObjectParameters();
     ~CAIObjectParameters();
-    float value00; // +0x00
-    float value04; // +0x04
-    float value08; // +0x08
-    float value0c; // +0x0c
+    float reactionDelay; // +0x00; the trigger's "ReactionDelay" times 0.1.
+    float accuracyNear;  // +0x04; set per accuracy level by BIFunc_SetAccuracy.
+    float trackingDelay; // +0x08; from the trigger's "TrackingDelay" selector.
+    float accuracyFar;   // +0x0c
     unsigned char unknown10[0x18 - 0x10];
-    float value18; // +0x18
+    float hearingRadius; // +0x18; set by BIFunc_AISetHearingRadius.
 };
 
 class CAILaggedVector {

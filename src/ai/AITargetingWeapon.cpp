@@ -10,12 +10,12 @@ void CAITargeting::AdjustAimPosition(CVector3 *point, int type, AIFILTER_WEAPON_
         break;
     case 8:
         point->z += 1.0f;
-        if (GetTarget().aiObject && ((CAIObjectInterface *)GetTarget().aiObject)->IsCrouching())
+        if (GetTarget().aiObject && GetTarget().aiObject->IsCrouching())
             point->z += -0.8f;
         break;
     case 5:
         point->z += 1.0f;
-        if (GetTarget().aiObject && ((CAIObjectInterface *)GetTarget().aiObject)->IsCrouching())
+        if (GetTarget().aiObject && GetTarget().aiObject->IsCrouching())
             point->z += -0.8f;
         break;
     case 6:
@@ -26,13 +26,13 @@ void CAITargeting::AdjustAimPosition(CVector3 *point, int type, AIFILTER_WEAPON_
         break;
     case 21:
         point->z += 1.2f;
-        if (GetTarget().aiObject && ((CAIObjectInterface *)GetTarget().aiObject)->IsCrouching())
+        if (GetTarget().aiObject && GetTarget().aiObject->IsCrouching())
             point->z += 1.2f;
         break;
     case 0:
     default:
         point->z += 1.0f;
-        if (GetTarget().aiObject && ((CAIObjectInterface *)GetTarget().aiObject)->IsCrouching())
+        if (GetTarget().aiObject && GetTarget().aiObject->IsCrouching())
             point->z += -0.8f;
         break;
     }

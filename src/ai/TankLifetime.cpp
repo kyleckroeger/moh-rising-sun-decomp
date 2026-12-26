@@ -1,5 +1,5 @@
 // AI-assisted GR8E69 reconstruction. See docs/Behaviors.md.
-#include "AIObjectConstruction.h"
+#include "AITargeting.h"
 
 CAITankObject::CAITankObject(void *owner) : CAIObject(((CAIFilterObject *)owner)->scriptObject) {
     filter = (CAIFilterObject *)owner;

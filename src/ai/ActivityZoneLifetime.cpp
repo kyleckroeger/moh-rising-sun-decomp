@@ -1,5 +1,5 @@
 // AI-assisted GR8E69 reconstruction. See docs/Behaviors.md.
-#include "AIModuleConstruction.h"
+#include "AITargeting.h"
 
 CAIActivityZone::CAIActivityZone() {
     mode = 0;

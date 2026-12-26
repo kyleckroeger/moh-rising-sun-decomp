@@ -5,13 +5,12 @@
 #include "AIDoodad.h"
 
 int CAITankObject::ChooseTarget(float) {
-    CAIObject *self = (CAIObject *)this;
     for (CAIObject *other = CAIObject::GetGlobalListStart(); other; other = other->nextGlobal) {
-        if (other != self && other->team != self->team) {
-            self->targeting.SetTarget(other);
-            return ((CAIObjectInterface *)other)->GetSceneNode()->GetScriptObject();
+        if (other != this && other->team != team) {
+            targeting.SetTarget(other);
+            return other->GetSceneNode()->GetScriptObject();
         }
     }
-    self->targeting.SetTarget(0);
+    targeting.SetTarget(0);
     return 0;
 }

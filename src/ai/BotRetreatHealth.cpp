@@ -10,7 +10,7 @@ static const float Full = 1.0f;
 
 static inline bool HasEnoughHealth(const CBotObject *bot, float health, float adjustment) {
     const float &weight = Weight;
-    float maxHealth = bot->aiObject->maxHitPoints;
+    float maxHealth = ((CAISoldierObject *)bot->aiObject)->maxHealth;
     float skill = bot->character.skills[1];
     float ratio = (health + adjustment * weight) / maxHealth;
     const float &scale = Scale;

@@ -11,6 +11,6 @@ void CAITargeting::AdjustForSniperAimMode(CVector3 *point, AIFILTER_WEAPON_AIM_M
         point->z += 1.0f;
         break;
     }
-    if (GetTarget().aiObject && ((CAIObjectInterface *)GetTarget().aiObject)->IsCrouching())
+    if (GetTarget().aiObject && GetTarget().aiObject->IsCrouching())
         point->z += -0.8f;
 }

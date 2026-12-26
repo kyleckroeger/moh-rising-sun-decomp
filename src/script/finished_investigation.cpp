@@ -4,6 +4,6 @@
 #include "AITargeting.h"
 
 void BIFunc_FinishedInvestigation(int **stack, void *object) {
-    ((CAIObjectInterface *)((ISceneNode *)object)->GetAIObject())->AsAISoldierObject()->threatEvaluation.FinishedInvestigation();
+    ((ISceneNode *)object)->GetAIObject()->AsAISoldierObject()->threatEvaluation.FinishedInvestigation();
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].stackAdjustment;
 }

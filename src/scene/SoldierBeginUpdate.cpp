@@ -73,7 +73,7 @@ void CSoldierObject::BeginUpdate(float dt) {
     }
     anim->BeginUpdate(dt);
     ((CCharacterShadow *)shadowStorage)->Update(dt);
-    ((CAIObjectInterface *)aiObject)->PreUpdate();
+    aiObject->PreUpdate();
     if (weapons[currentWeaponSlot]) {
         weapons[currentWeaponSlot]->Update(dt, false);
         otherWeapon->Update(dt, false);

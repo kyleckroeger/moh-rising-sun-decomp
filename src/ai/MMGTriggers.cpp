@@ -73,7 +73,7 @@ void CMountedMachineGunBehavior::ForceToMMGFeeder() {
         TriggerObject *trigger = (*it).first;
         CVector3 position;
         trigger->GetPosition(position);
-        float distance = aiObject->position.Distance(position);
+        float distance = aiObject->physics.position.Distance(position);
         if (!(distance >= closest)) {
             nearest = trigger->scriptObject;
             closest = distance;

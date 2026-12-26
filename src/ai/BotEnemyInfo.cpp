@@ -49,7 +49,7 @@ void CBotObject::UpdateEnemyInfo(float dt) {
     static int bIgnorePlayers = 0;
     static float NONVIS_PENALTY = 0.0f;
     static float DAMAGE_SCORE_FACTOR = 10.0f;
-    CVector3 origin = aiObject->position;
+    CVector3 origin = aiObject->physics.position;
     float best = 10000.0f;
     float now = GetClock();
     previousEnemy = enemyInView;
@@ -82,18 +82,18 @@ void CBotObject::UpdateEnemyInfo(float dt) {
             if (found)
                 continue;
         }
-        CVector3 position = enemy->position;
-        CAIObjectInterface *other = (CAIObjectInterface *)enemy;
+        CVector3 position = enemy->physics.position;
+        CAIObject *other = (CAIObject *)enemy;
         bool crouching = other->IsCrouching();
         if (IsObjectInBotFieldOfView(position, 80.0f, 0.7853982f, crouching, info->inView)) {
             info->inView = 1;
             info->position = position;
             info->lastSeenTime = now;
-            info->displacement = enemy->Physics()->displacement;
+            info->displacement = enemy->physics.displacement;
             if (info->displacement.x > 0.01f || info->displacement.y > 0.01f ||
                 !(info->displacement.z <= 0.01f))
                 info->lastMovedTime = now;
-            info->score = info->distance = origin.Distance(enemy->position);
+            info->score = info->distance = origin.Distance(enemy->physics.position);
         } else {
             info->inView = 0;
             info->score = 1000.0f;

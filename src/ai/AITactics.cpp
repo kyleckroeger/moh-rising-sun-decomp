@@ -22,7 +22,7 @@ float CAITactics::GetTacticalPositionScore(const CVector3 &point, float range) {
     if (distanceSquared > data->engagementRange * data->engagementRange || !(distanceSquared >= 4.0f))
         return 0.0f;
     CVector3 look, side;
-    ((CAIObjectInterface *)owner)->GetLookDirection(look, side);
+    owner->GetLookDirection(look, side);
     float length = sqrtf(look.LengthSquared());
     if (length != 0.0f)
         look *= 1.0f / length;
@@ -57,7 +57,7 @@ float CAITactics::AlliesScore(const CVector3 &point, float) {
     const float near = 1.0f;
     for (CAIObject *other = CAIObject::GetGlobalListStart(); other; other = other->nextGlobal) {
         if (other != owner && other->team == owner->team) {
-            float distance = point.Distance(other->position);
+            float distance = point.Distance(other->physics.position);
             if (!(distance >= 10.0f)) {
                 if (!(distance > near))
                     return 0.0f;

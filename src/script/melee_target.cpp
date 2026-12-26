@@ -11,8 +11,8 @@ void BIFunc_CanMeleeTarget(int **stack, void *) {
     int result = 0;
     if (target && target->gameObject && target->gameObject->GetSceneNode() &&
         target->gameObject->GetSceneNode()->GetAIObject() &&
-        (((CAIObjectInterface *)target->gameObject->GetSceneNode()->GetAIObject())->AsAISoldierObject() ||
-         ((CAIObjectInterface *)target->gameObject->GetSceneNode()->GetAIObject())->AsAIPlayerObject())) {
+        (target->gameObject->GetSceneNode()->GetAIObject()->AsAISoldierObject() ||
+         target->gameObject->GetSceneNode()->GetAIObject()->AsAIPlayerObject())) {
         CPlayerObject *player = target->gameObject->GetSceneNode()->AsPlayerObject();
         result = 1;
         if (player && (player->pathFlags & 0x8000))

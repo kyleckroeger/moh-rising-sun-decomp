@@ -28,7 +28,7 @@ void CAIAreaPathFinding::UpdateAStarPathWalk() {
     CVector3 position;
     position = physics->position;
     if (targetObject) {
-        requestedPosition = targetObject->position;
+        requestedPosition = targetObject->physics.position;
     } else if (!(g_aigAIFilterGlobalObject.time <= locomotion->updateTime)) {
         locomotion->UpdateArbitraryPoint();
         requestedPosition = locomotion->arbitraryPosition;

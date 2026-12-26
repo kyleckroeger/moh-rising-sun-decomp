@@ -27,7 +27,7 @@ int CBotObject::GoalReached() {
     case 7:
         if (PathWalkEnded(aiObject->areaPathFinding) && !aiObject->areaPathFinding.followLink &&
             aiObject->areaPathFinding.walkPhase != 2) {
-            CVector3 where(aiObject->position);
+            CVector3 where(aiObject->physics.position);
             if (!(aiObject->areaPathFinding.destination.DistanceSquaredXY(where) >= 0.25f))
                 return 1;
         }
@@ -35,7 +35,7 @@ int CBotObject::GoalReached() {
     case 8:
         if (PathWalkEnded(aiObject->areaPathFinding) && !aiObject->areaPathFinding.followLink &&
             aiObject->areaPathFinding.walkPhase != 2) {
-            CVector3 where(aiObject->position);
+            CVector3 where(aiObject->physics.position);
             if (!(aiObject->areaPathFinding.destination.DistanceSquaredXY(where) >= 9.0f))
                 return 1;
         }

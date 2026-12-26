@@ -1,3 +1,3 @@
 // AI-assisted GR8E69 implicit destructor and table. See docs/Behaviors.md.
-#pragma implementation "AIAreaPathConstruction.h"
-#include "AIModuleConstruction.h"
+#pragma implementation "CAIAreaPathFinding.h"
+#include "AITargeting.h"

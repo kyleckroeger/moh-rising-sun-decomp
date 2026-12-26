@@ -6,7 +6,7 @@ void CAITargeting::AdjustForBazookaAimMode(CVector3 *point, AIFILTER_WEAPON_AIM_
     case 6:
     default:
         point->z += 0.5f;
-        if (GetTarget().aiObject && ((CAIObjectInterface *)GetTarget().aiObject)->IsCrouching())
+        if (GetTarget().aiObject && GetTarget().aiObject->IsCrouching())
             point->z += -0.8f;
         break;
     case 7:

@@ -11,7 +11,7 @@ void BIFunc_AISetStatusVar(int **stack, void *object) {
     int previous = ai->status.GetVarValue(var);
     ai->status.SetVarValue(var, value);
     if (var == 11 && value == 15 && previous != 15)
-        ((CAIObjectInterface *)ai)->OnDeath();
+        ai->OnDeath();
     if (var == 11 && value == 15) {
         ISceneNode *anim = (ISceneNode *)((ISceneNode *)object)->AsAnimObject();
         if (anim && (anim->GetCollisionId() == 13 || anim->GetCollisionId() == 2))

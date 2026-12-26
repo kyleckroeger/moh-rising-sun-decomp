@@ -14,12 +14,24 @@
     "include/newlib-compiler",
     "include/newlib"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "sections": [
     {
       "name": ".text",
       "address": "0x802863f4",
       "size": 104
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.12CAITargeting",
+      "address": "0x802e80d8",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.13CAILocomotion",
+      "address": "0x802e80f0",
+      "size": 24,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -40,6 +52,10 @@
     "_vt.9CAIModule": "0x802e7988",
     "__builtin_delete": "0x801a8990"
   },
-  "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "discarded_functions": [
+    "GetTarget__C12CAITargeting",
+    "ClearWalkType__13CAILocomotion"
+  ],
+  "undefined_in_discarded_code": [],
+  "linkonce_destructor": true
 }

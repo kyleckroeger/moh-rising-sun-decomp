@@ -12,11 +12,11 @@ int CBotObject::EnemyInView() {
     return enemyInView ? enemyInView->inView != 0 : 0;
 }
 
-float CBotObject::GetHealth() { return aiObject->hitPoints; }
+float CBotObject::GetHealth() { return ((CAISoldierObject *)aiObject)->health; }
 char *CBotObject::GetName() { return name; }
 unsigned char CBotObject::GetPlayerIndex() { return playerIndex; }
 unsigned char CBotObject::GetTeam() { return aiObject->team; }
-float CBotObject::GetHealthPercent() { return aiObject->hitPoints * 100.0f / aiObject->maxHitPoints; }
+float CBotObject::GetHealthPercent() { return ((CAISoldierObject *)aiObject)->health * 100.0f / ((CAISoldierObject *)aiObject)->maxHealth; }
 
 void CBotObject::SetLookTarget(const CVector3 &target) {
     lookTargetExpireTime = GetClock() + 1.0f;

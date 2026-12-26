@@ -247,14 +247,14 @@ void GetObjInfo(int kind, BSObject *target, float input, ISceneNode *self, bool 
         if (self->AsSoldierObject() && ai->targeting.IsLastSeenTargetPositionSet()) {
             CAITarget current = ai->targeting.GetTarget();
             ai->targeting.GetLastSeenTargetPosition(position);
-            integer = ((CAIObjectInterface *)ai)->IsObjectInLineOfSight(position, input, false, &current);
+            integer = ai->IsObjectInLineOfSight(position, input, false, &current);
         }
         break;
     case 26:
         ResolveTarget(target, game, node);
         GetScriptPosition(target, node, point);
         position = point;
-        integer = ((CAIObjectInterface *)ai)->IsObjectInLineOfSight(position, input, false, 0);
+        integer = ai->IsObjectInLineOfSight(position, input, false, 0);
         break;
     case 27:
         ResolveTarget(target, game, node);

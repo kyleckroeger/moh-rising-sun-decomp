@@ -1,65 +1,62 @@
 // AI-assisted GR8E69 reconstruction. See docs/Behaviors.md.
-#include "AISoldierConstruction.h"
+#include "AITargeting.h"
 
 CAISoldierObject::CAISoldierObject(void *owner)
     : CAIObject(((CAIFilterObject *)owner)->scriptObject), targetMatchCount(0),
       tactics(&physics, &targeting, this), threatEvaluation(this, &physics, scriptObject),
       follow(&activityZone) {
     filter = (CAIFilterObject *)owner;
-    soldier = 0;
+    soldierObject = 0;
     snap.SetPhysics(&physics);
 
-    mountedGun.SetOwner(this);
-    lead.SetOwner(this);
-    follow.SetOwner(this);
-    scripted.SetOwner(this);
-    grenade.SetOwner(this);
-    polemine.SetOwner(this);
+    mountedGun.aiObject = this;
+    lead.aiObject = this;
+    follow.aiObject = this;
+    scripted.aiObject = this;
+    grenade.aiObject = this;
+    polemine.aiObject = this;
 
-    state1[0] = &lead;
-    state1[1] = &follow;
-    state1[2] = &scripted;
-    state1[3] = &grenade;
-    state1[4] = &polemine;
+    state1Behaviors[0] = &lead;
+    state1Behaviors[1] = &follow;
+    state1Behaviors[2] = &scripted;
+    state1Behaviors[3] = &grenade;
+    state1Behaviors[4] = &polemine;
     state1Count = 4;
 
-    state2[0] = &lead;
-    state2[1] = &follow;
-    state2[2] = &scripted;
-    state2[3] = &grenade;
-    state2[4] = &polemine;
+    state2Behaviors[0] = &lead;
+    state2Behaviors[1] = &follow;
+    state2Behaviors[2] = &scripted;
+    state2Behaviors[3] = &grenade;
+    state2Behaviors[4] = &polemine;
     state2Count = 5;
 
-    state3[0] = &mountedGun;
-    state3[1] = &lead;
-    state3[2] = &follow;
-    state3[3] = &scripted;
-    state3[4] = &cover;
-    state3[5] = &grenade;
-    state3[6] = &polemine;
+    state3Behaviors[0] = &mountedGun;
+    state3Behaviors[1] = &lead;
+    state3Behaviors[2] = &follow;
+    state3Behaviors[3] = &scripted;
+    state3Behaviors[4] = &cover;
+    state3Behaviors[5] = &grenade;
+    state3Behaviors[6] = &polemine;
     state3Count = 7;
 
-    sword.SetOwner(this);
-    pistol.SetOwner(this);
-    rifle.SetOwner(this);
-    cover.SetOwner(this);
-    unarmed.SetOwner(this);
+    sword.aiObject = this;
+    pistol.aiObject = this;
+    rifle.aiObject = this;
+    cover.aiObject = this;
+    unarmed.aiObject = this;
 
-    state4[0] = &mountedGun;
-    state4[1] = &sword;
-    state4[2] = &scripted;
-    state4[3] = &pistol;
-    state4[4] = &rifle;
-    state4[5] = &cover;
-    state4[6] = &grenade;
-    state4[7] = &unarmed;
-    state4[8] = &follow;
-    state4[9] = &polemine;
+    state4Behaviors[0] = &mountedGun;
+    state4Behaviors[1] = &sword;
+    state4Behaviors[2] = &scripted;
+    state4Behaviors[3] = &pistol;
+    state4Behaviors[4] = &rifle;
+    state4Behaviors[5] = &cover;
+    state4Behaviors[6] = &grenade;
+    state4Behaviors[7] = &unarmed;
+    state4Behaviors[8] = &follow;
+    state4Behaviors[9] = &polemine;
     state4Count = 10;
 }
-
-inline CAITactics::~CAITactics() {}
-inline CAIThreatEvaluation::~CAIThreatEvaluation() {}
 
 CAISoldierObject::~CAISoldierObject() {
     if (currentBehavior) {

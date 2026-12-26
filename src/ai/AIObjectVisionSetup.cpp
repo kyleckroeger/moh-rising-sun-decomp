@@ -17,11 +17,11 @@ int CAIObject::ComputeStatusLOSValue(CAITarget *target) {
     if (object) {
         if (object->inShadow)
             range *= object->shadowAmount;
-        crouching = ((CAIObjectInterface *)object)->IsCrouching();
+        crouching = object->IsCrouching();
         if (crouching)
             range *= 0.75f;
     }
-    if (((CAIObjectInterface *)this)->IsObjectInLineOfSight(target->GetPosition(), range, crouching, target))
+    if (this->IsObjectInLineOfSight(target->GetPosition(), range, crouching, target))
         return 15;
     return 0;
 }
@@ -60,7 +60,7 @@ int CAIObject::IsObjectInVisionDistance(const CVector3 &point, float range) cons
             printf("Warning: IOIVD - Vision distance is zero, changing to default\n");
         range = 50.0f;
     }
-    return position.Distance(point) <= range;
+    return physics.position.Distance(point) <= range;
 }
 
 void CAIObject::SetupFieldOfViewModeObject(const CAITarget &target, float range, float angle) {
@@ -101,9 +101,9 @@ CAITarget *CAIObject::CheckFieldOfViewModeObject() {
     float range = fieldOfViewObjectRange;
     if (object->inShadow)
         range *= object->shadowAmount;
-    if (((CAIObjectInterface *)object)->IsCrouching())
+    if (object->IsCrouching())
         range *= 0.75f;
-    if (IsObjectInFieldOfView(object->position, range, angle, ((CAIObjectInterface *)object)->IsCrouching(), 0)) {
+    if (IsObjectInFieldOfView(object->physics.position, range, angle, object->IsCrouching(), 0)) {
         CAITargeting *module = &targeting;
         if (candidate->Matches(module->GetTarget())) {
             CVector3 location = candidate->GetPosition();
@@ -124,9 +124,9 @@ int CAIObject::CheckFieldOfViewModeList(CAITarget &out) {
         float angle = fieldOfViewListAngle;
         if (object->inShadow)
             range *= object->shadowAmount;
-        if (((CAIObjectInterface *)object)->IsCrouching())
+        if (object->IsCrouching())
             range *= crouchScale;
-        if (IsObjectInFieldOfView(object->position, range, angle, ((CAIObjectInterface *)object)->IsCrouching(), 0)) {
+        if (IsObjectInFieldOfView(object->physics.position, range, angle, object->IsCrouching(), 0)) {
             out.SetAsAITarget(object);
             return 1;
         }

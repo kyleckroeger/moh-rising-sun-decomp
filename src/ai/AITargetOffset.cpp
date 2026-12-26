@@ -2,7 +2,7 @@
 #include "AITargeting.h"
 
 // The aim error range in the parameter block; the name is inferred.
-static inline float AimErrorRange(CAIObjectParameters *parameters) { return parameters->value0c; }
+static inline float AimErrorRange(CAIObjectParameters *parameters) { return parameters->accuracyFar; }
 float MathFunRandomRealSigned(float, float);
 
 void CAITargeting::UpdatePostionOffsetMin() {

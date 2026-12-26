@@ -18,34 +18,33 @@ static inline void ScoreCurrentTarget(CAIObject *self, CAIObject *&best, float &
 }
 
 int CAISoldierObject::ChooseTarget(float range) {
-    CAIObject *self = (CAIObject *)this;
     CAIObject *start = CAIObject::GetGlobalListStart();
     float score = 0.0f;
     CAIObject *best = 0;
     _LocationTargetInfo selection;
     selection.object = 0;
     CVector3 point, eye;
-    ScoreCurrentTarget(self, best, score,
-        self->targeting.GetTarget().aiObject &&
-        self->targeting.GetTarget().aiObject->GetAIStatusVar((aistatus_var)0) > 0 &&
-        self->targeting.GetTarget().aiObject->GetAIStatusVar((aistatus_var)11) != 15);
+    ScoreCurrentTarget(this, best, score,
+        targeting.GetTarget().aiObject &&
+        targeting.GetTarget().aiObject->GetAIStatusVar((aistatus_var)0) > 0 &&
+        targeting.GetTarget().aiObject->GetAIStatusVar((aistatus_var)11) != 15);
 
     for (CAIObject *other = start; other; other = other->nextGlobal) {
-        if (other == self || other == best || !self->IsValidTargetTeam(other->team))
+        if (other == this || other == best || !IsValidTargetTeam(other->team))
             continue;
         if (other->GetAIStatusVar((aistatus_var)0) <= 0 || other->GetAIStatusVar((aistatus_var)11) == 15)
             continue;
-        float candidate = ScoreTarget(other, self);
-        if ((!best || !(candidate >= score)) && self->IsObjectInLineOfSight(CAITarget(other), range)) {
+        float candidate = ScoreTarget(other, this);
+        if ((!best || !(candidate >= score)) && CAIObject::IsObjectInLineOfSight(CAITarget(other), range)) {
             score = candidate;
             best = other;
         }
     }
-    if (self->targeting.IsNonAITarget()) {
+    if (targeting.IsNonAITarget()) {
         // IsNonAITarget has already checked the script pointer.
-        BSObject *object = self->targeting.GetTarget().scriptObject;
+        BSObject *object = targeting.GetTarget().scriptObject;
         selection.object = object;
-        self->GetLocation(&eye);
+        GetLocation(&eye);
         if (object && object->gameObject && object->gameObject->GetSceneNode())
             object->gameObject->GetSceneNode()->GetPosition(point);
         else if (object->nativeObject)
@@ -69,23 +68,23 @@ int CAISoldierObject::ChooseTarget(float range) {
             info.object->nativeObject->GetPosition(point);
         else
             continue;
-        if (self->IsValidTargetTeam(info.team)) {
+        if (IsValidTargetTeam(info.team)) {
             target.SetAsNonAITarget(info.object);
-            self->GetLocation(&eye);
+            GetLocation(&eye);
             if (!(ScoreTargetByDistance(point, eye) >= score) && (!best || !info.enabled) &&
-                ((CAIObjectInterface *)self)->IsObjectInLineOfSight(point, range, false, &target))
+                IsObjectInLineOfSight(point, range, false, &target))
                 selection = it->second;
         }
     }
     if (selection.object) {
-        self->targeting.SetNonAITarget(selection.object);
+        targeting.SetNonAITarget(selection.object);
         return (int)selection.object;
     }
     if (best) {
-        self->targeting.SetTarget(best);
-        if (((CAIObjectInterface *)best)->GetSceneNode())
-            return ((CAIObjectInterface *)best)->GetSceneNode()->GetScriptObject();
+        targeting.SetTarget(best);
+        if (best->GetSceneNode())
+            return best->GetSceneNode()->GetScriptObject();
     }
-    self->targeting.SetTarget(0);
+    targeting.SetTarget(0);
     return 0;
 }

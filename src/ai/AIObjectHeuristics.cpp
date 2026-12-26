@@ -54,8 +54,8 @@ void CAIObject::UpdateFromGameObject(IMovingSceneNode *node) {
         node->GetRightward(right);
         node->GetForward(forward);
         node->GetUpward(up);
-        Physics()->UpdateOrientationFrom(right, forward, up);
-        Physics()->UpdatePositionFrom(position);
+        physics.UpdateOrientationFrom(right, forward, up);
+        physics.UpdatePositionFrom(position);
     }
 }
 
@@ -66,10 +66,10 @@ void CAIObject::UpdateHeuristics(int dt, bool force) {
     CBehavior **list;
     int changed = 0;
     switch (highLevelState) {
-    case 1: count = behaviorLists[0].count; list = behaviorLists[0].behaviors; break;
-    case 2: count = behaviorLists[1].count; list = behaviorLists[1].behaviors; break;
-    case 3: count = behaviorLists[2].count; list = behaviorLists[2].behaviors; break;
-    case 4: count = behaviorLists[3].count; list = behaviorLists[3].behaviors; break;
+    case 1: count = state1Count; list = state1Behaviors; break;
+    case 2: count = state2Count; list = state2Behaviors; break;
+    case 3: count = state3Count; list = state3Behaviors; break;
+    case 4: count = state4Count; list = state4Behaviors; break;
     default: return;
     }
     for (int i = 0; i < count; i++) {
@@ -107,7 +107,7 @@ void CAIObject::SetHighLevelState(EAIHighLevelState state) {
         SendHighLevelStateTransitionEvents(scriptObject, highLevelState, state);
         EAIHighLevelState previous = highLevelState;
         highLevelState = state;
-        ((CAIObjectInterface *)this)->OnStateChange(previous, state);
+        this->OnStateChange(previous, state);
         UpdateHeuristics(0, true);
     }
 }

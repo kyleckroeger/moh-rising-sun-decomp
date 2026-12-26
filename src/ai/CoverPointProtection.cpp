@@ -37,16 +37,16 @@ int CCoverPoint::ProvidesCover(const CVector3 &point, const CVector3 *target, co
     if (!actor)
         return 1;
     {
-        float limit = point.DistanceSquaredXY(actor->position);
+        float limit = point.DistanceSquaredXY(actor->physics.position);
         for (CAIObject *other = CAIObject::GetGlobalListStart(); other; other = other->nextGlobal) {
             if (other == actor || (other->team && other->team == actor->team))
                 continue;
-            if (actor->position.DistanceSquared(other->position) < 25.0f)
+            if (actor->physics.position.DistanceSquared(other->physics.position) < 25.0f)
                 return 0;
-            float distance = point.DistanceSquaredXY(other->position);
+            float distance = point.DistanceSquaredXY(other->physics.position);
             if (distance < 25.0f || !(distance >= limit))
                 return 0;
-            Subtract(delta, other->position, point);
+            Subtract(delta, other->physics.position, point);
             Normalize(delta);
             if (!(Dot(delta, direction) >= 0.0f) && distance < 100.0f)
                 return 0;

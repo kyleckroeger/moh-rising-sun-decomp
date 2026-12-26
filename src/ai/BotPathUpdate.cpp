@@ -47,7 +47,7 @@ void CBotObject::PathUpdate() {
 
     CAILocomotion &locomotion = aiObject->locomotion;
     if (locomotion.walkType == PathWalkTypeAStar && moveState) {
-        CVector3 position(aiObject->position);
+        CVector3 position(aiObject->physics.position);
         CVector3 goal(locomotion.GetCurrentObjectivePosition());
         float distance = position.DistanceXY(goal);
         float change = lastObjectiveDistance - distance;
@@ -68,13 +68,13 @@ void CBotObject::PathUpdate() {
         JumpData *link = path.pendingJump;
         if (actor->areaPathFinding.walkPending == 1) {
             aiObject->locomotion.objectivePosition = link->StartPoint();
-            if (!(aiObject->position.DistanceSquaredXY(link->StartPoint()) > 0.25f)) {
+            if (!(aiObject->physics.position.DistanceSquaredXY(link->StartPoint()) > 0.25f)) {
                 actor->areaPathFinding.walkPending = JumpTimer;
                 aiObject->locomotion.objectivePosition = link->JumpPoint();
                 Jump();
             }
         } else if (actor->areaPathFinding.walkPending < 0) {
-            if (!(aiObject->position.DistanceSquaredXY(link->JumpPoint()) > 0.25f))
+            if (!(aiObject->physics.position.DistanceSquaredXY(link->JumpPoint()) > 0.25f))
                 actor->areaPathFinding.walkPending = 0;
             else if (++actor->areaPathFinding.walkPending == 0)
                 ChangeState(BotStateGoto, "Jump failed!");

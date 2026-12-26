@@ -61,7 +61,7 @@ void BIFunc_FireProjectile(int **stack, void *owner) {
         ISceneNode *node = target->gameObject->GetSceneNode();
         node->GetPosition(direction);
         if (node->GetAIDoodad() && node->GetAIDoodad()->filter) {
-            velocity = CVector3(node->GetAIDoodad()->filter->object->Physics()->displacement);
+            velocity = CVector3(node->GetAIDoodad()->filter->object->physics.displacement);
         } else if (node->AsMovingNode()) {
             velocity = node->AsMovingNode()->GetWorldLinearVelocity();
         }

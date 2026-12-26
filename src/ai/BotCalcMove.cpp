@@ -58,7 +58,7 @@ void CBotObject::CalcMove(float dt) {
     static float AimDist = 50.0f;
     static float SpreadAngle = 0.17453294f;
     unsigned int oldMove = moveType;
-    CVector3 origin = aiObject->position;
+    CVector3 origin = aiObject->physics.position;
     if (FollowingAStar())
         ((CAnimObjectInterface *)this)->SetMoveTarget(aiObject->locomotion.GetCurrentObjectivePosition());
     CVector3 destination = moveTarget;
@@ -71,10 +71,10 @@ void CBotObject::CalcMove(float dt) {
     CVector3 aim;
     if (lookAlongPath) {
         CVector3 offset;
-        offset.x = aiObject->forward.x * AimDist;
-        offset.y = aiObject->forward.y * AimDist;
+        offset.x = aiObject->physics.axes.axis1.x * AimDist;
+        offset.y = aiObject->physics.axes.axis1.y * AimDist;
         offset.z = 0.0f;
-        AddXY(aim, aiObject->position, offset);
+        AddXY(aim, aiObject->physics.position, offset);
     } else {
         aim = lookTarget;
         aim.z += AimHeight;

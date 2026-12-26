@@ -21,11 +21,11 @@ void CBotObject::ThrowGrenade(const CVector3 &target) {
     float amount = aiObject->targeting.TestGrenadeShot(0.52359885f);
     if (amount == -1.0f)
         return;
-    float distance = aiObject->position.DistanceSquaredXY(target);
+    float distance = aiObject->physics.position.DistanceSquaredXY(target);
     if (distance > MAX_GRENADE_DISTANCE * MAX_GRENADE_DISTANCE || TeammateInLOF(true))
         return;
     highAngleGrenade = 0;
-    float height = target.z - aiObject->position.z;
+    float height = target.z - aiObject->physics.position.z;
     if (!(height <= HI_ANGLE_MIN_HEIGHT) && !(height / sqrtf(distance) <= HI_ANGLE_MIN_ELEV))
         highAngleGrenade = 1;
     if (fireBlockState == BotStateCombat && enemyInView && !enemyInView->inView)
@@ -36,7 +36,7 @@ void CBotObject::ThrowGrenade(const CVector3 &target) {
         amount = 255.0f;
     CWeapon *weapon = (CWeapon *)GetGrenade();
     if (weapon) {
-        CVector3 origin = aiObject->position;
+        CVector3 origin = aiObject->physics.position;
         CVector3 direction;
         Subtract(direction, target, origin);
         weapon->direction = direction;

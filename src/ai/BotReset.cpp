@@ -25,8 +25,8 @@ void CBotObject::ClearBotData() {
     coverTimers[2] = 0.0f;
     lookTargetExpireTime = 0.0f;
     aiObject->SetAIStatusVar((aistatus_var)11, 0);
-    aiObject->maxHitPoints = s_BotHPMax;
-    ((BSGO_Soldier *)aiObject->filter->GetBSGO())->scriptData.hitPoints = aiObject->maxHitPoints;
+    ((CAISoldierObject *)aiObject)->maxHealth = s_BotHPMax;
+    ((BSGO_Soldier *)aiObject->filter->GetBSGO())->scriptData.hitPoints = ((CAISoldierObject *)aiObject)->maxHealth;
     if (g_bUseWeaponSet)
         ResetWeaponSet();
     else {

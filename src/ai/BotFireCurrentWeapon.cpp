@@ -49,7 +49,7 @@ void CBotObject::BotFireCurrentWeapon() {
     side.y = -x;
     float targetSpeed = sqrtf(enemyInView->displacement.LengthSquared()) + enemyInView->displacement.z;
     float targetFactor = targetSpeed * TargetSpeedFactor + 1.0f;
-    float velocity = sqrtf(aiObject->Physics()->displacement.LengthSquared());
+    float velocity = sqrtf(aiObject->physics.displacement.LengthSquared());
     if (!(velocity <= 1.0f))
         velocity = 1.0f;
     selfFactor += VelFactor * velocity;
@@ -68,7 +68,7 @@ void CBotObject::BotFireCurrentWeapon() {
     CVector3 &aim = aimStorage;
     aim = lead;
 
-    CPlayerObject *player = ((CAIObjectInterface *)enemyInView->ai)->GetSceneNode()->AsPlayerObject();
+    CPlayerObject *player = enemyInView->ai->GetSceneNode()->AsPlayerObject();
     CMatrix emitter;
     if (!CMatrix::s_ClassInit)
         CMatrix::InitClass();
@@ -78,13 +78,13 @@ void CBotObject::BotFireCurrentWeapon() {
         aim.z += 1.0f - MG_AIM_HEIGHT_ADJUST;
     } else if (type == 6) {
         if (!IsPointVisible(&start, &aimStorage)) {
-            if (((CAIObjectInterface *)enemyInView->ai)->IsCrouching())
+            if (enemyInView->ai->IsCrouching())
                 aim.z += 0.5f;
             else
                 aim.z += 1.0f;
         }
     } else {
-        if (((CAIObjectInterface *)enemyInView->ai)->IsCrouching())
+        if (enemyInView->ai->IsCrouching())
             aim.z += 0.5f;
         else
             aim.z += 1.0f;

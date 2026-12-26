@@ -216,7 +216,7 @@ int CBotObject::BS_Combat() {
         }
         SetMoveState((eBotMoveState)2);
         stopPath = 0;
-        CVector3 where(aiObject->position);
+        CVector3 where(aiObject->physics.position);
         if (PathWalkEnded(aiObject->areaPathFinding) && !aiObject->areaPathFinding.followLink &&
             aiObject->areaPathFinding.walkPhase != 2 &&
             !(aiObject->areaPathFinding.destination.DistanceSquaredXY(where) >= 0.25f)) {

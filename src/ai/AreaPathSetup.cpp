@@ -26,7 +26,7 @@ int CAIAreaPathFinding::StartAStarPathWalk(CAIObject *target, EAStarDestinationI
                  start.x, start.y, Height(start));
         return 0;
     }
-    const CVector3 &pos = target->position;
+    const CVector3 &pos = target->physics.position;
     CVector3 end(pos);
     int result = FindDestinationOnNetwork(end, &destination, startNode, goal);
     if (result < 0 || (destinationInfo == AStarDestinationUnknown && result == 2))
@@ -42,7 +42,7 @@ int CAIAreaPathFinding::StartAStarPathWalk(CAIObject *target, EAStarDestinationI
              AIPathFinding::GetIndexByPathNode(((CAreaSearchNode *)currentPathNode)->pathNode));
     locomotion->walkType = 2;
     targetObject = target;
-    requestedPosition = target->position;
+    requestedPosition = target->physics.position;
     pathFinished = 0;
     return 1;
 }

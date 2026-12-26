@@ -44,7 +44,7 @@ CVector3 CBotMan::CalcTeamCentre(int team) {
     for (int i = 0; i < g_NumPlayers; ++i) {
         CPlayerObject *player = g_scene.GetPlayer(i);
         if (player && ((IMovingSceneNode *)player)->GetTeam() == team && player->aiObject) {
-            sum += player->aiObject->position;
+            sum += player->aiObject->physics.position;
             count++;
         }
     }

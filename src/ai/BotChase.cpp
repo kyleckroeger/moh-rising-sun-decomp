@@ -17,7 +17,7 @@ int CBotObject::WantToStrafe() {
 
 int CBotObject::ChaseDecision(bool orGoto) {
     float sinceSeen = GetClock() - enemyInView->lastSeenTime;
-    float healthLead = GetHealth() - enemyInView->ai->hitPoints;
+    float healthLead = GetHealth() - ((CAISoldierObject *)enemyInView->ai)->health;
     CVector3 position;
     if (rand() & 3)
         position = EstimateEnemyPosition();

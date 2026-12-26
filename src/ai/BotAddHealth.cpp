@@ -4,10 +4,10 @@
 
 int CBotObject::AddHealth(int amount) {
     float hp = ((BSGO_Soldier *)aiObject->filter->GetBSGO())->scriptData.hitPoints;
-    int benefit = hp < aiObject->maxHitPoints;
+    int benefit = hp < ((CAISoldierObject *)aiObject)->maxHealth;
     hp += amount;
-    if (!(hp <= aiObject->maxHitPoints))
-        hp = (int)aiObject->maxHitPoints;
+    if (!(hp <= ((CAISoldierObject *)aiObject)->maxHealth))
+        hp = (int)((CAISoldierObject *)aiObject)->maxHealth;
     ((BSGO_Soldier *)aiObject->filter->GetBSGO())->scriptData.hitPoints = hp;
     wantHealth = 0;
     return benefit;

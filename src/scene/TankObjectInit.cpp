@@ -17,7 +17,7 @@ void CTankObject::InitAI() {
     doodad->Init(this);
     CAITankObject *ai = (CAITankObject *)doodad->CAITankDoodad::GetAIObject();
     aiObject = ai;
-    ai->sceneNode = (ISceneNode *)this;
+    ai->tankNode = (ISceneNode *)this;
 }
 
 CAIObject *CTankObject::GetAIObject() { return (CAIObject *)aiObject; }
@@ -38,5 +38,5 @@ void CTankObject::BeginUpdate(float dt) {
         if (weapons[i])
             weapons[i]->Update(dt, 0);
     }
-    ((CAIObjectInterface *)aiObject)->PreUpdate();
+    aiObject->PreUpdate();
 }

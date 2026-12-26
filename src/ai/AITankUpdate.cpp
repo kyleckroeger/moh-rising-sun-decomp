@@ -18,26 +18,25 @@ static inline bool ShouldAim(CAIObject *ai) {
 }
 
 void CAITankObject::Update(float dt) {
-    CAIObject *ai = (CAIObject *)this;
-    ai->Update(dt);
-    ai->targeting.Update();
-    CAILocomotion *movement = &ai->locomotion;
+    CAIObject::Update(dt);
+    targeting.Update();
+    CAILocomotion *movement = &locomotion;
     switch (movement->walkType) {
     case 0:
         break;
     case 1:
-        ai->splinePath.WalkNextSplinePathPoint();
+        splinePath.WalkNextSplinePathPoint();
         break;
     case 2:
-        ai->areaPathFinding.WalkAStarPath();
+        areaPathFinding.WalkAStarPath();
         break;
     case 3:
         movement->WalkToArbitraryPoint();
         break;
     }
     UpdateStatus();
-    if (ShouldAim(ai)) {
-        ((TankAimView *)sceneNode)->standard = ai->targeting.targetMotion.value;
-        ((TankAimView *)sceneNode)->alternate = ai->targeting.modifiedPosition;
+    if (ShouldAim(this)) {
+        ((TankAimView *)tankNode)->standard = targeting.targetMotion.value;
+        ((TankAimView *)tankNode)->alternate = targeting.modifiedPosition;
     }
 }

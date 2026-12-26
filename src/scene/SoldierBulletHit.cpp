@@ -18,11 +18,6 @@ extern int g_bInMultiplayerMode;
 extern int g_bTeamDM;
 extern ISceneNode *g_pDirectHitNode;
 
-class CGrenadeResponseBehavior {
-  public:
-    static bool IsBeingHandled(CThrownBullet *);
-};
-
 struct SoldierHitInfo {
     BSObject *source;
     float damage;

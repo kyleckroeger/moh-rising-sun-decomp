@@ -4,8 +4,8 @@
 #include "AITargeting.h"
 
 void BIFunc_AISnapToMovePoint(int **stack, void *object) {
-    CAIObject *ai = ((ISceneNode *)object)->GetAIObject();
-    CAIObject::SnapState *snap = &ai->snap;
+    CAISoldierObject *ai = (CAISoldierObject *)((ISceneNode *)object)->GetAIObject();
+    CAISnap *snap = &ai->snap;
     snap->position = ai->locomotion.arbitraryPosition;
     snap->useAngle = 0;
     snap->active = 1;
@@ -15,8 +15,8 @@ void BIFunc_AISnapToMovePoint(int **stack, void *object) {
 void BIFunc_AISnapToMovePointAndAngle(int **stack, void *object) {
     int *args = *stack - g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     float angle = *(float *)&args[1];
-    CAIObject *ai = ((ISceneNode *)object)->GetAIObject();
-    CAIObject::SnapState *snap = &ai->snap;
+    CAISoldierObject *ai = (CAISoldierObject *)((ISceneNode *)object)->GetAIObject();
+    CAISnap *snap = &ai->snap;
     snap->position = ai->locomotion.arbitraryPosition;
     snap->useAngle = 1;
     snap->angle = angle;

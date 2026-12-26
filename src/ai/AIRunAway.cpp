@@ -8,11 +8,11 @@ int CAIObject::FindRunAwayPoint(const ISceneNode *source, float distance, CVecto
     CVector3 point;
     if (source)
         source->GetPosition(point);
-    if (!(position.Distance(point) + 0.01f < distance))
+    if (!(physics.position.Distance(point) + 0.01f < distance))
         return 0;
     CAreaPathNode *node = areaPathFinding.GreedySearchAwayFromPoint(point, distance, option);
     if (node) {
-        node->GetFurthestVertex(position, point, out, option);
+        node->GetFurthestVertex(physics.position, point, out, option);
         node->BiasTowardCentroid(out, 0.01f);
         return 1;
     }

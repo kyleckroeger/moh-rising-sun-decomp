@@ -5,12 +5,12 @@
 
 void BIFunc_AISetHearingRadius(int **stack, void *object) {
     CAIObject *ai = ((ISceneNode *)object)->GetAIObject();
-    ai->hearingRadius = reinterpret_cast<float *>(*stack - g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount)[1];
+    ai->parameters.hearingRadius = reinterpret_cast<float *>(*stack - g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount)[1];
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].stackAdjustment;
 }
 
 void BIFunc_AIGetSoldierMatchListStruct(int **stack, void *object) {
-    int *matchList = &((ISceneNode *)object)->GetAIObject()->matchList;
+    CAIObject::MatchList *matchList = &((ISceneNode *)object)->GetAIObject()->matchList;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].stackAdjustment;
     **stack = (int)matchList;
 }

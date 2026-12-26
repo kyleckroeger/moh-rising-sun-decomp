@@ -31,7 +31,7 @@ static inline float Dot(const CVector3 &a, const CVector3 &b) {
 }
 
 static inline float GunDistance(CAIObject *object, const CVector3 &position) {
-    return object->position.Distance(position);
+    return object->physics.position.Distance(position);
 }
 
 TriggerObject *CMountedMachineGunBehavior::ChooseMMGPoint() {
@@ -70,7 +70,7 @@ TriggerObject *CMountedMachineGunBehavior::ChooseMMGPoint() {
             for (CAIObject *other = CAIObject::GetGlobalListStart(); other; other = other->nextGlobal) {
                 if (other == aiObject || (other->team && other->team == aiObject->team))
                     continue;
-                if (position.Distance(other->position) < 5.0f) {
+                if (position.Distance(other->physics.position) < 5.0f) {
                     blocked = 1;
                     break;
                 }

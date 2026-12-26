@@ -10,7 +10,7 @@ void BIFunc_AIFindTacticalPosition(int **stack, void *) {
     int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     BSObject *soldier = (BSObject *)*(*stack - (count - 1));
     float range = *(float *)(*stack - (count - 2));
-    CAIObject *ai = soldier->gameObject->GetSceneNode()->GetAIObject();
+    CAISoldierObject *ai = (CAISoldierObject *)soldier->gameObject->GetSceneNode()->GetAIObject();
     CVector3 point;
     int found = ai->tactics.FindTacticalPoint(&point, range);
     if (found)

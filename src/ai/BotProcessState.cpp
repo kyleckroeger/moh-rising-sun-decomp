@@ -33,7 +33,7 @@ void CBotObject::ProcessState() {
     if (s_nRepeatLastAStar == botId) {
         s_bRepeatingLastAStar = 1;
         position = repeatStart;
-        aiObject->position = repeatStart;
+        aiObject->physics.position = repeatStart;
         aiObject->areaPathFinding.positionValid = 0;
         CAreaPathNode *start = 0;
         if (repeatStartNode != -1)

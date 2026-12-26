@@ -958,7 +958,7 @@ void CPlayerObject::BeginUpdate(float dt) {
     position = localToWorld.GetPos();
     field_270 = EndCopy(Capsule(*this).line).z;
 
-    ((CAIObjectInterface *)aiObject)->PreUpdate();
+    aiObject->PreUpdate();
     PlaySounds(onGround, jump, fall, dt);
     if (!g_bInMultiplayerMode && !g_bCoopMultiplayer && !g_GameFlow.levelIsShell && Input(*this, 113))
         DisplayHint();

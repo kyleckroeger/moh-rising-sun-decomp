@@ -32,7 +32,7 @@ int CBotObject::BS_Goto() {
         if (fireBlockState == BotStateGoto && !(GetClock() >= soundTime + LookToSoundTime))
             SetLookTarget(soundPosition);
         if (objectiveType == 7 && followTarget) {
-            CVector3 where(aiObject->position);
+            CVector3 where(aiObject->physics.position);
             if (!(aiObject->areaPathFinding.destination.DistanceSquaredXY(where) >= 100.0f) &&
                 followTarget->enemyInView)
                 SetLookTarget(followTarget->enemyInView->position);

@@ -8,9 +8,9 @@
 int CCoverpointBehavior::UpdateHeuristicScore() {
     CSoldierObject *actor = 0;
     soldier = (CAISoldierObject *)aiObject;
-    if (aiObject && ((CAIObjectInterface *)aiObject)->GetSceneNode() &&
-        ((CAIObjectInterface *)aiObject)->GetSceneNode()->AsSoldierObject())
-        actor = ((CAIObjectInterface *)aiObject)->GetSceneNode()->AsSoldierObject();
+    if (aiObject && aiObject->GetSceneNode() &&
+        aiObject->GetSceneNode()->AsSoldierObject())
+        actor = aiObject->GetSceneNode()->AsSoldierObject();
     float score;
     if (!actor || !actor->GetCurrentWeapon() || !actor->GetCurrentWeapon()->SupportsCoverpointBehavior()) {
         score = 0.0f;

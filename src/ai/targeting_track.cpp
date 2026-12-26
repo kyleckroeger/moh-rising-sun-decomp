@@ -26,23 +26,23 @@ void CAITargeting::UpdateTargetPosition() {
     CAIObject *other = target.aiObject;
     CVector3 point;
     if (visionVisible)
-        point = other->position;
+        point = other->physics.position;
     else
         GetLastSeenTargetPosition(point);
     CVector3 zero;
     zero.Zero();
     CVector3 motion;
     float dt = g_aigAIFilterGlobalObject.time - targetUpdateTime;
-    motion = other->Physics()->displacement;
+    motion = other->physics.displacement;
     motion -= physics->displacement;
     relativeMotion.Update(motion, zero, dt);
     targetMotion.Update(point, motion, dt);
 
     const CVector3 &pos = point;
     float distance = physics->position.Distance(pos);
-    if (unknownF0 && CouldVisionSeeTarget()) {
+    if (aimDirty && CouldVisionSeeTarget()) {
         CVector3 offset;
-        Scale(offset, relativeMotion.value, parameters->value0c * 0.1f);
+        Scale(offset, relativeMotion.value, parameters->accuracyFar * 0.1f);
         CVector3 forward;
         Subtract(forward, point, physics->position);
         float length = sqrtf(forward.LengthSquared());
@@ -56,7 +56,7 @@ void CAITargeting::UpdateTargetPosition() {
     if (alerted) {
         UpdatePostionOffsetMin();
         alerted = 0;
-        unknownF0 = 0;
+        aimDirty = 0;
     }
     modifiedPosition = targetMotion.value;
     AdjustAimPosition(&modifiedPosition, weapon, &aimMode);

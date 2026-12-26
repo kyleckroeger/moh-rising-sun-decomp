@@ -35,9 +35,9 @@ float CCoverpointBehavior::GetAIValueByName(const char *name) {
     }
     if (!strcmp(name, "CoverpointDirection")) {
         CVector3 delta, forward, right, position;
-        ((CAIObjectInterface *)aiObject)->GetSceneNode()->GetForward(forward);
-        ((CAIObjectInterface *)aiObject)->GetSceneNode()->GetRightward(right);
-        ((CAIObjectInterface *)aiObject)->GetSceneNode()->GetPosition(position);
+        aiObject->GetSceneNode()->GetForward(forward);
+        aiObject->GetSceneNode()->GetRightward(right);
+        aiObject->GetSceneNode()->GetPosition(position);
         ((TriggerObject *)coverPoint)->GetPosition(delta);
         delta -= position;
         float length = sqrtf(delta.LengthSquared());

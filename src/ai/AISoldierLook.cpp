@@ -3,10 +3,9 @@
 #include "SceneObjects.h"
 
 int CAISoldierObject::IsObjectInLineOfSight(const CVector3 &point, float range, bool crouching, const CAITarget *target) {
-    CAIObject *self = (CAIObject *)this;
-    if (losOverride && self->IsObjectInLineOfSight(losOverridePosition, point, range, crouching))
+    if (losOverride && CAIObject::IsObjectInLineOfSight(losOverridePosition, point, range, crouching))
         return 1;
-    return self->IsObjectInLineOfSight(point, range, crouching, target);
+    return CAIObject::IsObjectInLineOfSight(point, range, crouching, target);
 }
 
 void CAISoldierObject::GetLookDirection(CVector3 &forward, CVector3 &position) {

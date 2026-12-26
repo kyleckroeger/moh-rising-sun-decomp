@@ -28,7 +28,7 @@ int CCoverpointBehavior::StartBehavior() {
     if (!coverPoint->FlagAsOccupied())
         BSObjectTriggerEvent(coverScript, 60, (void *)aiObject->highLevelState, owner, true);
     soldier->OverrideLOSPosition(coverPoint->GetPeekLocation());
-    if (!(Distance(aiObject->position, position) >= 0.3f))
+    if (!(Distance(aiObject->physics.position, position) >= 0.3f))
         arrived = 1;
     BSObjectTriggerEvent(coverScript, 269, (void *)aiObject->highLevelState, owner, true);
     BSObjectTriggerEvent(owner, 336, 0, coverScript, true);

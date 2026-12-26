@@ -30,7 +30,7 @@ void CCoverpointBehavior::CheckCoverpointUsefulness() {
         threat = aiObject->targeting.GetTarget().GetPosition();
         check = 1;
     } else {
-        CAISoldierObject *actor = ((CAIObjectInterface *)aiObject)->AsAISoldierObject();
+        CAISoldierObject *actor = aiObject->AsAISoldierObject();
         if (actor && actor->threatEvaluation.HaveThreat()) {
             threat = actor->threatEvaluation.GetPositionOfMostImportantThreat();
             check = 1;

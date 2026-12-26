@@ -20,13 +20,13 @@ CCoverPoint *CCoverpointBehavior::ChooseCoverPoint(ECoverPointSelectionType type
         threat = aiObject->targeting.GetTarget().GetPosition();
         target = &threat;
     } else {
-        CAISoldierObject *actor = ((CAIObjectInterface *)aiObject)->AsAISoldierObject();
+        CAISoldierObject *actor = aiObject->AsAISoldierObject();
         if (actor && actor->threatEvaluation.HaveThreat()) {
             threat = actor->threatEvaluation.GetPositionOfMostImportantThreat();
             target = &threat;
         }
     }
-    origin = aiObject->position;
+    origin = aiObject->physics.position;
     origin.z += 0.5f;
     float distanceSquared = range * range;
     float engagementSquared = engagementRange * engagementRange;

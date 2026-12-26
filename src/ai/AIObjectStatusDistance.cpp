@@ -11,18 +11,18 @@ extern int g_iMsgVerbosityLevel;
 
 float CAIObject::GetDistanceSquaredXYReal(CAITarget target) {
     CVector3 location = target.GetPosition();
-    return position.DistanceSquaredXY(location);
+    return physics.position.DistanceSquaredXY(location);
 }
 
 int CAIObject::ComputeStatusDistance(CAITarget *target) {
     CVector3 location = target->GetPosition();
-    float distance = position.DistanceXY(location) * 0.1f;
+    float distance = physics.position.DistanceXY(location) * 0.1f;
     return !(distance >= 15.0f) ? (int)distance : 15;
 }
 
 int CAIObject::ComputeStatusExponentialDistance(CAITarget *target) {
     CVector3 location = target->GetPosition();
-    float distance = position.Distance(location);
+    float distance = physics.position.Distance(location);
     if (!(distance >= 64.0f)) {
         if (!(distance >= 16.0f)) {
             if (!(distance >= 4.0f))

@@ -6,5 +6,5 @@ CAIFilterPlayerObject::CAIFilterPlayerObject(BSObject *script) : CAIFilterObject
     void *storage = FilterObjectStorage(this, SeparateAIObject);
     if (!storage)
         storage = DWI_alloc("source/ai_core/Filter/AIFilter.cpp:1265", sizeof(CAIPlayerObject), 1024);
-    object = (CAIObject *)new (storage) CAIPlayerObject(this);
+    object = new (storage) CAIPlayerObject(this);
 }

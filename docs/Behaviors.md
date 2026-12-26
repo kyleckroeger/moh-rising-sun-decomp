@@ -13,7 +13,7 @@ byte, with their native tables and literal pools. There is no Frontline counterp
 
 - `CBehavior` holds the owning AI object at `+0`, a frame count at `+4` and the enable
   word at `+8`; its table pointer follows at `+0xc`. Its virtual slots are declared in table
-  order in `AITargeting.h`. `Update` adds its frame argument and calls
+  order in `CBehavior.h`. `Update` adds its frame argument and calls
   `UpdateHeuristicScore` when forced or when the count passes
   `GetHeuristicUpdateFrequency`.
 - The weapon behaviors add slot 14, `SetWeaponScript`. All five update their heuristic
@@ -398,7 +398,7 @@ script data are inferred. [`FindTacticalPoint`](research/mounted-ai.md#tactical-
 script object's address. `GetLocationTarget` returns an uninitialized record with a null object when the id is absent; that
 is the target's behavior. `SetTarget` keeps a count of targeters on each AI object and exposes it to scripts capped at 15.
 `CAIModule` is the base these modules share; only its table pointer and [destructor](../src/ai/ModuleLifetime.cpp) are
-known. The modules' own destructors are in [CombatDtors.cpp](../src/ai/CombatDtors.cpp) and
+known. The modules' implicit destructors and their tables are emitted by [CombatDtors.cpp](../src/ai/CombatDtors.cpp) and
 [MovementDtors.cpp](../src/ai/MovementDtors.cpp).
 
 ## Multiplayer bot setup
@@ -751,9 +751,8 @@ The threat evaluator at `0x800f38e8` stores the owner, physics and script
 pointers before constructing fifteen embedded threats. Each 64-byte slot
 then receives zero for its use flag and score. The initial word points
 to the table at `0x802e8210`, whose sole function entry is the evaluator
-destructor. `ThreatEvaluationDispatch` models that leading table pointer.
-The name and the use of inheritance to express this layout are reconstruction
-choices. The original class hierarchy is unknown.
+destructor. That destructor restores `CAIModule`'s table, so the class
+derives from `CAIModule` like the other modules.
 
 The 92-byte player filter constructor at `0x800d95cc` matches. It initializes
 the base filter, allocates 1,856 bytes with the original source label and
@@ -770,10 +769,9 @@ address of each embedded threat.
 ## AI object and module lifetimes
 
 The GR8E69 constructor and destructor of `CAIObject` at `0x800d99c8` and
-`0x800d9bc0` verify for 504 and 212 bytes. The construction views in
-`AIObjectConstruction.h`, `AIModuleConstruction.h` and
-`AISoldierConstruction.h` group fields by member initialization and
-destruction order. Unknown spans describe storage in the enclosing object.
+`0x800d9bc0` verify for 504 and 212 bytes. Each class has one definition, in a
+header of its own name (`CAIObject.h`, `CAISoldierObject.h` and so on), with its
+bases, its virtuals in table order and its complete size. `AITargeting.h` includes them all. Unknown spans describe storage in the enclosing object.
 Member names, inheritance and the grouping of the match lists are inferred.
 
 The script's game object supplies a scene node by virtual call. Physics,

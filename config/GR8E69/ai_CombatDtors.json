@@ -14,12 +14,24 @@
     "include/newlib-compiler",
     "include/newlib"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "sections": [
     {
       "name": ".text",
       "address": "0x80286520",
       "size": 104
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.10CAITactics",
+      "address": "0x802e81f8",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.19CAIThreatEvaluation",
+      "address": "0x802e8210",
+      "size": 24,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -41,5 +53,6 @@
     "__builtin_delete": "0x801a8990"
   },
   "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "linkonce_destructor": true
 }

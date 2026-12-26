@@ -2,7 +2,7 @@
 // reference. Fragments of the original AIObject.cpp; member names are descriptive.
 #include "AITargeting.h"
 
-float CAIObject::GetHearingDistance() { return hearingRadius; }
+float CAIObject::GetHearingDistance() { return parameters.hearingRadius; }
 
 float CAIObject::GetAIValueByName(const char *) { return 0.0f; }
 
@@ -10,10 +10,10 @@ CBehavior *CAIObject::FindBestBehavior() {
     int count;
     CBehavior **list;
     switch (highLevelState) {
-    case 1: count = behaviorLists[0].count; list = behaviorLists[0].behaviors; break;
-    case 2: count = behaviorLists[1].count; list = behaviorLists[1].behaviors; break;
-    case 3: count = behaviorLists[2].count; list = behaviorLists[2].behaviors; break;
-    case 4: count = behaviorLists[3].count; list = behaviorLists[3].behaviors; break;
+    case 1: count = state1Count; list = state1Behaviors; break;
+    case 2: count = state2Count; list = state2Behaviors; break;
+    case 3: count = state3Count; list = state3Behaviors; break;
+    case 4: count = state4Count; list = state4Behaviors; break;
     default: return 0;
     }
     float bestValue = 0.0f;

@@ -7,7 +7,7 @@ void CBotObject::CheckTrigger() {}
 
 int CBotObject::BelowAStarCheck() {
     static float BELOW_ASTAR_TEST_HEIGHT = 1.5f;
-    CVector3 position(aiObject->position);
+    CVector3 position(aiObject->physics.position);
     CAreaPathNode *node = (CAreaPathNode *)GetCurrentPathNode();
     if (!node || !aiObject->areaPathFinding.onNetwork)
         return 0;

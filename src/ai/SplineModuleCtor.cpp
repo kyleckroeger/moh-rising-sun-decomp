@@ -1,5 +1,5 @@
 // AI-assisted GR8E69 reconstruction. See docs/Behaviors.md.
-#include "AIModuleConstruction.h"
+#include "AITargeting.h"
 
 CAISplinePathModule::CAISplinePathModule(CAIPhysics *movement, CAIAreaPathFinding *areas,
                                          CAILocomotion *walking, BSObject *script) {

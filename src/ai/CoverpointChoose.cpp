@@ -35,7 +35,7 @@ CCoverPoint *CCoverpointBehavior::ChooseCoverpoint() {
         point = ChooseCoverPoint(CoverSelection6, 0, 25.0f, data->engagementRange);
     }
     if (point && ((TriggerObject *)point)->scriptObject->nativeObject->GetEnum("Style") == 5) {
-        if (((CAIObjectInterface *)aiObject)->GetSceneNode()->AsSoldierObject()->GetCurrentWeaponType() == 1)
+        if (aiObject->GetSceneNode()->AsSoldierObject()->GetCurrentWeaponType() == 1)
             return 0;
     }
     return point;

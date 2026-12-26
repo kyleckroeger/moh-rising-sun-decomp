@@ -44,13 +44,13 @@ void CBotObject::HandleEvent(unsigned short event, void *data) {
             }
         }
         if (!eventCount && eventIndex) {
-            const CVector3 &origin = aiObject->position;
+            const CVector3 &origin = aiObject->physics.position;
             CVector3 &offset = soundOffset;
             offset.x = sound->position.x - origin.x;
             offset.y = sound->position.y - origin.y;
             offset.z = sound->position.z - origin.z;
             if (other && sound->type == 7)
-                soundPosition = other->position;
+                soundPosition = other->physics.position;
             else
                 soundPosition = sound->position;
             soundPosition.z += 1.0f;

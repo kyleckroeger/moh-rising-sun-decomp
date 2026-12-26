@@ -74,7 +74,7 @@ bool DoTargetCheck(BSObject *object, int mode, int range, int target, int, int, 
     case 3:
         if (ai->targeting.IsNonAITarget()) {
             CVector3 last = ai->targeting.lastSeenPosition;
-            if (((CAIObjectInterface *)ai)->IsObjectInLineOfSight(last, range, false, 0))
+            if (ai->IsObjectInLineOfSight(last, range, false, 0))
                 result = 0;
         } else if (ai->CheckLineOfSightModeObject())
             result = 0;

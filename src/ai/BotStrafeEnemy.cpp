@@ -18,7 +18,7 @@ int CBotObject::CanThrowGrenade() {
 
 void CBotObject::StrafeEnemy() {
     static int CrouchChance = 128;
-    CVector3 position(aiObject->position);
+    CVector3 position(aiObject->physics.position);
     float distance = aiObject->areaPathFinding.destination.DistanceSquaredXY(position);
     if (WithinGrenadeBlastRadius())
         SetMoveState((eBotMoveState)2);
@@ -113,7 +113,7 @@ void CBotObject::SetStrafeTarget() {
     SetMoveState((eBotMoveState)2);
     float range = weapons[currentWeaponIndex].GetIdealRange(&character);
     float error = enemyInView->distance - range;
-    CVector3 origin(aiObject->position);
+    CVector3 origin(aiObject->physics.position);
     CVector3 target(enemyInView->position);
     CVector3 forward, right;
     ((ISceneNode *)this)->GetForward(forward);

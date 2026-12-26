@@ -17,7 +17,7 @@ struct RespawnEvent {
 static inline CAIAreaPathFinding &Path(CAIObject *ai) { return ai->areaPathFinding; }
 
 // Descriptive helper.
-static inline void SetPosition(CAIObject *ai, const CVector3 &p) { ai->position = p; }
+static inline void SetPosition(CAIObject *ai, const CVector3 &p) { ai->physics.position = p; }
 
 int CBotObject::Respawn() {
     CMatrix transform;

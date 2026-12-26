@@ -6,7 +6,7 @@ float CAITargeting::GetDistanceToTargetSquaredXYZReal() {
         distance = physics->position.DistanceSquared(modifiedPosition);
     } else {
         CAITarget current = GetTarget();
-        distance = physics->position.DistanceSquared(current.aiObject->position);
+        distance = physics->position.DistanceSquared(current.aiObject->physics.position);
     }
     return distance;
 }

@@ -1509,22 +1509,6 @@ begin_table _vt.15CAIActivityZone
     method _._15CAIActivityZone
 end_table _vt.15CAIActivityZone
 
-begin_table _vt.12CAITargeting
-    method _._12CAITargeting
-end_table _vt.12CAITargeting
-
-begin_table _vt.13CAILocomotion
-    method _._13CAILocomotion
-end_table _vt.13CAILocomotion
-
-begin_table _vt.10CAITactics
-    method _._10CAITactics
-end_table _vt.10CAITactics
-
-begin_table _vt.19CAIThreatEvaluation
-    method _._19CAIThreatEvaluation
-end_table _vt.19CAIThreatEvaluation
-
 begin_table _vt.7CCamera
     scene_lifetime type=7CCamera
     scene_begin begin=7CCamera

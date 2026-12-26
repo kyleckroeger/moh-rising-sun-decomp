@@ -8,8 +8,8 @@ void CAISoldierObject::OnStateChange(EAIHighLevelState previous, EAIHighLevelSta
 
 void CAISoldierObject::OnDeath() {
     for (CAIObject *other = CAIObject::GetGlobalListStart(); other; other = other->nextGlobal) {
-        CAISoldierObject *soldier = ((CAIObjectInterface *)other)->AsAISoldierObject();
+        CAISoldierObject *soldier = other->AsAISoldierObject();
         if (soldier)
-            soldier->threatEvaluation.AIDied(((CAIObject *)this)->scriptObject);
+            soldier->threatEvaluation.AIDied(scriptObject);
     }
 }

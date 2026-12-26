@@ -6,7 +6,7 @@ float CalculateHeuristicForMMG(TriggerObject *trigger, CAIObject *object) {
     CVector3 position;
     trigger->GetPosition(position);
     float score = 0.0f;
-    float distance = object->position.Distance(position);
+    float distance = object->physics.position.Distance(position);
     if (distance > 25.0f)
         return score;
     if (!(distance <= 4.0f)) {

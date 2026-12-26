@@ -4,7 +4,7 @@
 #include "SceneObjects.h"
 
 void CTankObject::UpdateAI(float dt) {
-    ((CAIObjectInterface *)aiObject)->Update(dt);
+    aiObject->Update(dt);
     if (pathNodeTimer <= 0) {
         g_aigAIFilterGlobalObject.EnableAllAStarPathNodes();
         g_aigAIFilterGlobalObject.DisableCollidingAStarPathNodes((const IVolume *)((ISceneNode *)this)->GetWorldBoundingVolume((ISceneNode::EVolumeType)0));

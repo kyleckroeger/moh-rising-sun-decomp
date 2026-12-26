@@ -36,7 +36,7 @@ int CBotObject::IsObjectInBotFieldOfView(const CVector3 &point, float range, flo
     CVector3 direction, eye, raised;
     if (!aiObject->IsObjectInVisionDistance(point, range))
         return 0;
-    ((CAIObjectInterface *)aiObject)->GetLookDirection(direction, eye);
+    aiObject->GetLookDirection(direction, eye);
     direction = lookDirection;
     if (fireBlockState == 5) {
         const CVector3 &dir = direction;

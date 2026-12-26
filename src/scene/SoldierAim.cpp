@@ -6,27 +6,27 @@
 void CSoldierObject::EnableAimModifier(bool enabled) {
     ((EALA::Character::AimModifier *)aimModifier)->SetEnabled(enabled);
     if (enabled)
-        aiObject->aimDirty = 1;
+        aiObject->targeting.aimDirty = 1;
     else
-        aiObject->aimDirty = enabled;
+        aiObject->targeting.aimDirty = enabled;
 }
 
 void CSoldierObject::EnablePropAimModifier(bool enabled) {
     ((EALA::Character::AimModifier *)propAimModifier)->SetEnabled(enabled);
     if (enabled)
-        aiObject->aimDirty = 1;
+        aiObject->targeting.aimDirty = 1;
     else
-        aiObject->aimDirty = enabled;
+        aiObject->targeting.aimDirty = enabled;
 }
 
 void CSoldierObject::ResumeAimModifier() {
     aimSuspended = 0;
-    aiObject->aimDirty = 1;
+    aiObject->targeting.aimDirty = 1;
 }
 
 void CSoldierObject::ResumePropAimModifier() {
     propAimSuspended = 0;
-    aiObject->aimDirty = 1;
+    aiObject->targeting.aimDirty = 1;
 }
 
 void CSoldierObject::SetHeadTrackPlayer(bool enabled) {

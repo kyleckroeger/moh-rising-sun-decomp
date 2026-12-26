@@ -3,7 +3,7 @@
 #include "AITargeting.h"
 
 void CAIObject::GetLocation(float *x, float *y, float *z) {
-    const CVector3 *location = &position;
+    const CVector3 *location = &physics.position;
     *x = location->x;
     *y = location->y;
     *z = location->z;
@@ -11,6 +11,6 @@ void CAIObject::GetLocation(float *x, float *y, float *z) {
 
 void CAIObject::GetLocation(CVector3 *out) { GetLocation(&out->x, &out->y, &out->z); }
 
-float CAIObject::GetDistanceXYZReal(CAIObject *other) { return position.Distance(other->position); }
+float CAIObject::GetDistanceXYZReal(CAIObject *other) { return physics.position.Distance(other->physics.position); }
 
-float CAIObject::GetDistanceXYReal(CAIObject *other) { return position.DistanceXY(other->position); }
+float CAIObject::GetDistanceXYReal(CAIObject *other) { return physics.position.DistanceXY(other->physics.position); }

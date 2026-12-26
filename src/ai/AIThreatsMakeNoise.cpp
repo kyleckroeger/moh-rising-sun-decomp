@@ -37,8 +37,8 @@ void MakeNoise(void *, CAIObject *filter, const CVector3 &position, int type, fl
         loudness = 6.0f;
     bool onNetwork = AIPathFinding::IsPointOnNetwork(position);
     for (CAIObject *other = CAIObject::GetGlobalListStart(); other; other = other->nextGlobal) {
-        if (info.ignored != other && ((CAIObjectInterface *)other)->AsAISoldierObject()) {
-            CAISoldierObject *soldier = ((CAIObjectInterface *)other)->AsAISoldierObject();
+        if (info.ignored != other && other->AsAISoldierObject()) {
+            CAISoldierObject *soldier = other->AsAISoldierObject();
             if (soldier)
                 soldier->threatEvaluation.PropagateSoundToMe(type, loudness, position, filter, onNetwork);
         }

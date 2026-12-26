@@ -13,7 +13,7 @@ void BIFunc_AIStartAStarPathWalkToLastPositionOnNetwork(int **stack, void *objec
     CAIObject *ai = ((ISceneNode *)object)->GetAIObject();
     CVector3 point;
     target->gameObject->GetSceneNode()->GetAIObject()->areaPathFinding.GetClosestPositionOnAStar(&point);
-    if (!(ai->position.DistanceSquared(point) <= 1.0f)) {
+    if (!(ai->physics.position.DistanceSquared(point) <= 1.0f)) {
         SetMovePoint(MovePointType3, (ISceneNode *)object, point, 1.2f);
         started = ai->areaPathFinding.StartAStarPathWalk(AStarDestinationUnknown);
     }

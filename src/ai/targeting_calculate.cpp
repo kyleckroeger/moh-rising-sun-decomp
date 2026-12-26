@@ -16,15 +16,15 @@ void CAITargeting::CalculateTargetPosition() {
     zero.Zero();
     const float logTen = 2.302585f;
     const float twoPi = 6.2831855f;
-    float decay = logTen / (parameters->value0c * (parameters->value08 * 3.0f));
-    float frequency = twoPi / parameters->value08;
+    float decay = logTen / (parameters->accuracyFar * (parameters->trackingDelay * 3.0f));
+    float frequency = twoPi / parameters->trackingDelay;
     float rate = frequency * frequency + decay * decay;
     float lag = decay * 2.0f;
     relativeMotion.Init(rate, lag);
     CVector3 motion;
     if (other) {
-        motion = other->Physics()->displacement;
-        relativeMotion.Reset(other->Physics()->displacement, zero);
+        motion = other->physics.displacement;
+        relativeMotion.Reset(other->physics.displacement, zero);
     } else {
         motion.Zero();
         relativeMotion.Reset(motion, zero);
@@ -32,16 +32,16 @@ void CAITargeting::CalculateTargetPosition() {
     motion -= physics->displacement;
 
     CVector3 offset;
-    offset.x = MathFunRandomRealSigned(parameters->value0c, parameters->value0c * 2.0f);
-    offset.y = MathFunRandomRealSigned(parameters->value0c, parameters->value0c * 2.0f);
-    offset.z = MathFunRandomRealSigned(parameters->value0c, parameters->value0c * 2.0f);
+    offset.x = MathFunRandomRealSigned(parameters->accuracyFar, parameters->accuracyFar * 2.0f);
+    offset.y = MathFunRandomRealSigned(parameters->accuracyFar, parameters->accuracyFar * 2.0f);
+    offset.z = MathFunRandomRealSigned(parameters->accuracyFar, parameters->accuracyFar * 2.0f);
     offset *= 0.05f;
     const CVector3 &initial = offset;
     UpdatePostionOffsetMin();
     aimOffset.Init(rate, lag);
     aimOffset.Reset(initial, zero);
 
-    decay = logTen / parameters->value08;
+    decay = logTen / parameters->trackingDelay;
     targetMotion.Init(frequency * frequency + decay * decay, decay * 2.0f);
     targetMotion.Reset(target.GetPosition(), zero);
     float distance = physics->position.Distance(targetMotion.value);
