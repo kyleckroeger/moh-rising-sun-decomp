@@ -865,21 +865,21 @@ The source owns the buffers and usage flags in BSS. They add no executable cover
 
 ## Character collision records
 
-[`CollisionData::size_of`](../src/eala/CharacterCollisionData.cpp) returns
+[`CollisionData::size_of`](../src/eala/LocationCollision.cpp) returns
 `4 + 76 * count` bytes. `DoSerialize` transfers a two-byte field and an unsigned
 byte count separately, then starts the records at offset four. It visits seventeen
-four-byte words per record, each through its own stream call. Their individual
-meanings remain unknown. The pointer and length occupy offsets 68 and 72 within
-each record. The name field is inferred from the extra byte included before
-rounding the string storage up to four bytes.
+four-byte words per record, each through its own stream call: the box's extents,
+axes and center, then two numbers. The joint name's pointer and length occupy
+offsets 68 and 72 within each record; the extra byte included before rounding its
+storage up to four bytes shows that it is a string.
 
 The stream receives the address of the pointer slot as well as its current value.
 A positive visit decision triggers start, byte transfer and finish operations on
 the padded block. The [isolated checks](../tests/test_character_and_shell.py)
 compare the call order and sizes for empty and two-record inputs, including a skipped
-pointer. The factory loader uses the [same storage view](../include/game/CharacterCollisionData.h)
-and remains a separate partial comparison. No original filename is assigned to the
-two functions at `0x80090290` and `0x80090710`.
+pointer. The factory loader uses the [same storage view](../include/game/LocationCollision.h).
+The file is `LocationCollision.cpp`: the symbol table has only that file and
+`Task.cpp` between the starts of `Turn.cpp` and `BotMan.cpp`, and `Task.cpp`'s code comes first.
 
 ## Input stream and class registration
 

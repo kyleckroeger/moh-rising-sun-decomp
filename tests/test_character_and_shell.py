@@ -199,7 +199,7 @@ class CharacterAndShellTests(unittest.TestCase):
         return result
 
     def test_collision_data(self):
-        unit = 'character_collision_data'
+        unit = 'ai_LocationCollision'
         header = [('transfer', OBJ, 2, 1), ('transfer', OBJ + 2, 1, 1)]
         self.assertEqual(self.check(unit, serialize, 0), (4, header))
         size, log = self.check(unit, serialize, 2)

@@ -99,7 +99,7 @@ class AnimationMaterials(unittest.TestCase):
             r.call('GetVolumeBox__CQ34EALA9Character12CollisionBox', OBJ, DATA)
             return r.rf(OBJ + 4), r.rf(OBJ + 16, 16), r.rd(OBJ + 80)
 
-        extents, basis, guard = self.check('character_collision_box', volume)
+        extents, basis, guard = self.check('ai_LocationCollision', volume)
         self.assertEqual(extents, (2, 3, 4))
         self.assertEqual(basis, (1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, -2, 7, 9, 1))
         self.assertEqual(guard, 0x12345678)

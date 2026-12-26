@@ -11,23 +11,10 @@
 #include "CDBObject.h"
 #include "CSGVolume.h"
 #include "Capsule.h"
-#include "CharacterCollisionBox.h"
 #include "Fiber.h"
+#include "LocationCollision.h"
 #include "SceneObjects.h"
 #include "WorldVolume.h"
-
-namespace EALA {
-namespace Character {
-// The runtime form of the record: see CharacterCollisionData.h for the serialized one.
-struct CollisionData {
-    unsigned short unknown;
-    unsigned char count;
-    unsigned int GetCount() const { return count; }
-    CollisionBox entries[1];
-    const CollisionBox &GetBox(unsigned char i) const { return entries[i]; }
-};
-} // namespace Character
-} // namespace EALA
 
 inline void *operator new[](unsigned int n, const char *label) {
     return DWI_alloc(label, n, 1024);
@@ -66,7 +53,7 @@ void CAnimatedVolume::TransformSubVols(const CMatrix *joints, unsigned int, cons
         }
         for (int i = 0; i < (int)data->GetCount(); ++i) {
             int joint =
-                unknown_30->skeleton.FindJoint(data->GetBox(i).jointName);
+                unknown_30->skeleton.FindJoint(data->GetBox(i).joint.text);
             CMatrix matrix(joints[joint]);
             matrix.TibToMOHFL();
             CVolBox local;
