@@ -1,4 +1,5 @@
-// AI-assisted reconstruction from GR8E69. See docs/Rendering.md.
+// The GameCube video driver of RCMP, the movie player (hwvideodisplaylist.cpp): draws a decoded frame as one quad.
+// AI-assisted reconstruction from GR8E69. See docs/Rendering.md and docs/research/frontline-schedules.md.
 #include "VideoDriver.h"
 #include "BigSwizzler.h"
 #include "GCHWFrame.h"
@@ -9,13 +10,71 @@
 #include <dolphin/gx/GXTransform.h>
 #include <dolphin/os/OSCache.h>
 
-extern "C" void PPCSync();
+inline void *GCHW_VD::operator new(unsigned int size) { return RCMP::rcmp_sys.Allocate("", size); }
 
+namespace RCMP {
+VIDEO_DRIVER *EAGL_VD_create(DECODER *decoder, FRAME *frame, EAGL::Device *, EAGL::RenderContext *context) {
+    void *buffer;
+    GXRenderModeObj *mode;
+    context->extensionData.GetXFBInformation(buffer, mode);
+    return new GCHW_VD(decoder, frame, mode);
+}
+}
+
+GCHW_VD::GCHW_VD(RCMP::DECODER *d, RCMP::FRAME *initial, GXRenderModeObj *mode) : VIDEO_DRIVER(d) {
+    FrameImage *image = ((FrameView *)initial)->image;
+    int w = image->width;
+    int h = image->height;
+    renderMode = mode;
+    width = w;
+    height = h;
+    GXInitTexObjCI(Texture(textures, 0), 0, w, h, GX_TF_C8, GX_CLAMP, GX_CLAMP, GX_FALSE, 2);
+    GXInitTexObjLOD(Texture(textures, 0), GX_NEAR, GX_NEAR, 0.0f, 0.0f, 0.0f, GX_FALSE, GX_FALSE, GX_ANISO_1);
+    GXInitTexObjCI(Texture(textures, 2), 0, w / 2, h / 2, GX_TF_C8, GX_CLAMP, GX_CLAMP, GX_FALSE, 1);
+    GXInitTexObjLOD(Texture(textures, 2), GX_NEAR, GX_NEAR, 0.0f, 0.0f, 0.0f, GX_FALSE, GX_FALSE, GX_ANISO_1);
+    GXInitTexObjCI(Texture(textures, 1), 0, w / 2, h / 2, GX_TF_C8, GX_CLAMP, GX_CLAMP, GX_FALSE, 0);
+    GXInitTexObjLOD(Texture(textures, 1), GX_NEAR, GX_NEAR, 0.0f, 0.0f, 0.0f, GX_FALSE, GX_FALSE, GX_ANISO_1);
+    swizzler = NEW_tBigYUVSwizzlerTexture(Texture(textures, 0), Texture(textures, 2), Texture(textures, 1));
+    frame = 0;
+    int left = (renderMode->fbWidth - w) / 2;
+    int top = (renderMode->efbHeight - h) / 2;
+    z = 0.0f;
+    scaleX = 1.0f;
+    scaleY = 1.0f;
+    x = left;
+    y = top;
+    right = x + w;
+    bottom = y + h;
+}
+
+void GCHW_VD::SetPosition(float newX, float newY, float newZ) {
+    right = width * scaleX + newX;
+    bottom = height * scaleY + newY;
+    x = newX;
+    y = newY;
+    z = newZ;
+}
+
+void GCHW_VD::SetScale(float newX, float newY) {
+    right = width * newX + x;
+    scaleX = newX;
+    scaleY = newY;
+    bottom = height * newY + y;
+}
+
+GCHW_VD::~GCHW_VD() {
+    DELETE_tBigYUVSwizzler(swizzler);
+    if (frame)
+        decoder->ReleaseFrame(frame);
+}
+
+extern "C" void PPCSync();
 // Each FIFO vertex carries XYZ, a packed color and two texture coordinates.
 union VideoPort {
     float value;
     unsigned int colour;
 };
+
 volatile VideoPort videoFifo __attribute__((address(0xcc008000)));
 
 static inline void VideoVertex(float x, float y, float z, float u, float v) {
@@ -104,4 +163,19 @@ void GCHW_VD::iDraw() {
     GXSetTevSwapMode(GX_TEVSTAGE2, GX_TEV_SWAP0, GX_TEV_SWAP0);
     for (i = 0; i < 3; ++i)
         GXSetVtxAttrFmt(GX_VTXFMT0, attrs[i], count[i], type[i], frac[i]);
+}
+
+// GCHW_VD: showing a frame, redrawing the current one and the empty completion hook.
+void GCHW_VD::Draw(RCMP::FRAME *newFrame) {
+    if (frame)
+        decoder->ReleaseFrame(frame);
+    frame = newFrame;
+    iDraw();
+}
+
+void GCHW_VD::ReDraw() {
+    iDraw();
+}
+
+void GCHW_VD::CompleteDraw() {
 }

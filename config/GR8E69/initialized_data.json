@@ -187,7 +187,6 @@
     ".data._vt.23CSaveGameLanguageScreen": ["0x802ebf50", 80],
     ".data._vt.13CMemoryCardGC": ["0x802ebfa0", 160],
     ".data._vt.9CMCDevice": ["0x802ec040", 112],
-    ".data._vt.Q24RCMP12VIDEO_DRIVER": ["0x802ec180", 64],
     ".data._vt.Q28EAGLAnim7FnCycle": ["0x802ec280", 160],
     ".data._vt.Q28EAGLAnim18FnRawLinearChannel": ["0x802ec460", 184],
     ".data._vt.Q28EAGLAnim18FnCsisEventChannel": ["0x802ec518", 184],

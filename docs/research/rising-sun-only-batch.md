@@ -46,7 +46,7 @@ The MAD variable-length decoder now reads the zigzag index in both operands of
 the coefficient assignment and increments the position in a separate statement.
 This removes an unsequenced read/write of the temporary index while preserving
 the submitted unit's complete object and linked-file hashes (456 exact code
-bytes). The `gchw_vd_setters` manifest also uses the documented RCMP-wide
+bytes). The `ea_hwvideodisplaylist` manifest also uses the documented RCMP-wide
 `-fno-strength-reduce` profile; its two setters still match all 92 code bytes.
 Neither correction changes exact coverage. Codex assisted the review and these
 corrections; the working profile does not establish the historical build flags.

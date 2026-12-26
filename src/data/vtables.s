@@ -1194,15 +1194,6 @@ end_table _vt.9CMCDevice
 
 # EAGL and video
 
-begin_table _vt.Q24RCMP12VIDEO_DRIVER
-    method _._Q24RCMP12VIDEO_DRIVER
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method CompleteDraw__Q24RCMP12VIDEO_DRIVER
-end_table _vt.Q24RCMP12VIDEO_DRIVER
-
 begin_table _vt.Q28EAGLAnim7FnCycle
     channel_header type=7FnCycle
     channel_motion eval=7FnCycle, sqt=7FnCycle, phase=7FnCycle

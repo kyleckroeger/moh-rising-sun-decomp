@@ -879,8 +879,8 @@ empty string and the unreferenced `bad_alloc` string, and a double literal behin
 
 ### GameCube video output
 
-The AI-assisted [factory and constructor](../src/ea/gchw_vd_create.cpp),
-[destructor](../src/ea/gchw_vd_destroy.cpp) and [frame draw](../src/ea/gchw_vd_idraw.cpp)
+The AI-assisted [factory and constructor](../src/ea/hwvideodisplaylist.cpp),
+[destructor](../src/ea/hwvideodisplaylist.cpp) and [frame draw](../src/ea/hwvideodisplaylist.cpp)
 use the [RCMP compiler profile](Loading.md#rcmp-flags). The destructor unit
 also reproduces the 64-byte `GCHW_VD` virtual table. The base table stays
 external. The [frame views](../include/game/GCHWFrame.h) describe the accessed

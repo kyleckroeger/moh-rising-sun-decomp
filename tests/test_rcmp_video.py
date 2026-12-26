@@ -178,7 +178,7 @@ class VideoDriver(unittest.TestCase):
 
     def test_center_and_size(self):
         for w, h, left, top in [(320, 240, 160, 120), (643, 483, -1, -1)]:
-            *fields, log = self.check('gchw_vd_create', create, w, h)
+            *fields, log = self.check('ea_hwvideodisplaylist', create, w, h)
             self.assertEqual(fields, [DRIVER, DECODER, addr('_vt.7GCHW_VD'), B, 0,
                                       (w, h, 0, left, top, left + w, top + h, 1, 1), MODE])
             self.assertEqual(calls(log, NEW_YUV), [(DRIVER + 12, DRIVER + 76, DRIVER + 44)])
@@ -188,14 +188,14 @@ class VideoDriver(unittest.TestCase):
     def test_release(self):
         for frame in (FRAME, 0):
             for delete in (0, 1):
-                vt, log = self.check('gchw_vd_destroy', destroy, frame, delete)
+                vt, log = self.check('ea_hwvideodisplaylist', destroy, frame, delete)
                 self.assertEqual(vt, addr('_vt.Q24RCMP12VIDEO_DRIVER'))
                 self.assertEqual(log, [(DELETE_YUV, B)] + ([(RELEASE, DECODER, FRAME)] if frame else [])
                                  + ([('release', DRIVER)] if delete else []))
 
     def test_draw(self):
         for offset in (0, 64):
-            fifo, log = self.check('gchw_vd_idraw', draw, offset)
+            fifo, log = self.check('ea_hwvideodisplaylist', draw, offset)
             start, size = IMAGE + (offset or 16), 320 * 240
             self.assertEqual(calls(log, 'DCFlushRangeNoSync'),
                              [(start, size), (start + size * 5 // 4, size // 4), (start + size, size // 4)])
