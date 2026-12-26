@@ -168,30 +168,6 @@ def check_vtable_storage(elf, section, address, binding):
     return objects[0]
 
 
-def validate_shared_rodata(unit, section, by_id):
-    """Fragments of one original file may emit the same complete literal pool."""
-    owner_id = section["shared_from"]
-    owner = by_id.get(owner_id) if isinstance(owner_id, str) else None
-    keys = {"name", "address", "size", "shared_from"}
-    if section["name"].startswith(".rodata."):
-        keys.add("target_name")
-    if (not owner or owner is unit or target_section(section) != ".rodata"
-            or set(section) != keys
-            or not unit.get("original_file") or unit.get("original_file_index") is None
-            or unit.get("compiler_family", "ProDG") != "ProDG"
-            or owner.get("compiler_family", "ProDG") != "ProDG"
-            or any(unit.get(k) != owner.get(k) for k in (
-                "original_file", "original_file_index", "category", "compiler_version",
-                "compiler_flags", "include_dirs"))):
-        raise ValueError("Invalid shared read-only pool or source scope")
-    expected = {"name": ".rodata", "address": section["address"], "size": section["size"]}
-    if section["name"].startswith(".rodata.") and any(
-            s["name"] == section["name"] for s in owner["sections"]):
-        expected = {k: v for k, v in section.items() if k != "shared_from"}
-    if [s for s in owner["sections"] if s["name"] == expected["name"]] != [expected]:
-        raise ValueError("Shared read-only pool needs one complete, independent owner")
-
-
 def weak_functions(unit):
     """Inline functions emitted out of line: SN gives each its own section, and the linker gathers them elsewhere.
 
@@ -529,12 +505,7 @@ def validate_units(original, units):
                 obj = check_vtable_storage(original, section, address, (1, 2))
                 if obj["section"] != matches[0]["index"]:
                     raise ValueError("Native vtable belongs to another section")
-            if "shared_from" in section:
-                validate_shared_rodata(unit, section, by_id)
-                if matches[0]["flags"] != 2 or matches[0]["type"] != 1:
-                    raise ValueError("Shared pool must be initialized read-only data")
-            else:
-                intervals.append((address, address + size, unit["id"], section["name"]))
+            intervals.append((address, address + size, unit["id"], section["name"]))
         check_common_original(unit, symbols, original.sections)
         for name, (address, size) in common_storage(unit).items():
             intervals.append((address, address + size, unit["id"], name))
@@ -999,11 +970,6 @@ def build_project():
         compile_unit(unit, original, tools, compilers, work)
         generated = verify_unit(original, Elf32((work / "compiled.elf").read_bytes()), unit)
         for blob in generated:
-            # Every native copy has passed the byte comparison above. Emit the
-            # verified owner's copy only once in the complete image and totals.
-            if any(s["name"] == blob["source_section"] and "shared_from" in s
-                   for s in unit["sections"]):
-                continue
             data = blob.pop("data")
             if data is not None:
                 blob["path"] = str(work / section_file(blob["source_section"]))

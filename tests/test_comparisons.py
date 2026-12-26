@@ -191,7 +191,7 @@ class NativeComparisons(unittest.TestCase):
             inspect_comparison(self.original, self.obj, Elf32(data), self.unit)
 
 
-class SharedComparisonPools(unittest.TestCase):
+class ComparisonStorage(unittest.TestCase):
     def setUp(self):
         self.owner, self.user = [
             dict(id=name, category="reconstructed_game", original_file="player.cpp",
@@ -202,32 +202,20 @@ class SharedComparisonPools(unittest.TestCase):
                  comparison_functions=[name], context_units=[])
             for name, address in (("first", "0x1000"), ("second", "0x1004"))
         ]
-        self.user["shared_rodata"] = {".rodata.hand": "first"}
 
     def test_only_function_bytes_are_counted_in_either_order(self):
+        self.user["sections"][1]["address"] = "0x2008"
         for pair in ([self.owner, self.user], [self.user, self.owner]):
             self.assertEqual(validate_inventory(pair, []), [(4096, 4100), (4100, 4104)])
 
-    def test_declaration_scope_and_complete_owner_are_required(self):
-        for change in (dict(shared_rodata={}), dict(shared_rodata={".rodata.hand": "missing"}),
-                       dict(shared_rodata={".text": "first"}), dict(original_file_index=99),
-                       dict(compiler_flags=["-O1"]), dict(include_dirs=[])):
-            with self.subTest(change=change), self.assertRaises(ValueError):
-                validate_inventory([self.owner, dict(self.user, **change)], [])
-        for change in (dict(size=4), dict(address="0x2004"), dict(target_name=".data")):
+    def test_two_comparisons_cannot_own_the_same_storage(self):
+        for section, address in ((1, "0x2000"), (1, "0x2004"), (0, "0x1000")):
             user = copy.deepcopy(self.user)
-            user["sections"][1].update(change)
-            with self.subTest(change=change), self.assertRaises(ValueError):
-                validate_inventory([self.owner, user], [])
-
-    def test_circular_sharing_and_code_overlap_are_rejected(self):
-        self.owner["shared_rodata"] = {".rodata.hand": "second"}
-        with self.assertRaises(ValueError):
-            validate_inventory([self.owner, self.user], [])
-        self.owner.pop("shared_rodata")
-        self.user["sections"][0]["address"] = "0x1000"
-        with self.assertRaisesRegex(ValueError, "overlap"):
-            validate_inventory([self.owner, self.user], [])
+            user["sections"][1]["address"] = "0x2008"
+            user["sections"][section]["address"] = address
+            for pair in ([self.owner, user], [user, self.owner]):
+                with self.subTest(section=section, address=address), self.assertRaisesRegex(ValueError, "overlap"):
+                    validate_inventory(pair, [])
 
 
 class ScoreValidation(unittest.TestCase):

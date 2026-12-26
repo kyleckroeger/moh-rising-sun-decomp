@@ -6,10 +6,6 @@ an artifact named `GR8E69_report`, as required by the
 [decomp.dev integration guide](https://decomp.wiki/tools/decomp-dev).
 There is no decomp.dev-specific repository metadata file.
 
-For local compiler experiments on partials, see the
-[matching lab](MatchingLab.md). Its diagnostics are separate from the
-progress report.
-
 ## Startup code
 
 The GR8E69 executable has 908 bytes in `.init`. The 36-byte
@@ -211,18 +207,7 @@ suffixes. The object, link and dependency checks include all of them.
 Only the two owners in `functions` enter the progress totals. Partial
 acceptance of an overlap group is rejected.
 
-Several fragments of one original ProDG file can emit the same literal pool.
-For example, `handler_list_get` and `handler_list_set` do. The owner declares its complete `.rodata` section.
-Each other emitter adds `"shared_from": "OWNER"` to the identical
-section declaration. A copy may also occupy a complete named read-only
-subsection with `target_name` set to `.rodata`.
-Its extent must equal the owner's entire pool. When the owner also emits
-that named subsection, the complete section declarations must agree except
-for `shared_from`.
-Both units must identify the same original file record,
-category, compiler, flags and include paths. Every compiled copy must match the
-original bytes. Only the owner's copy enters the image and data totals.
-Subranges, chains of owners, writable sections and code cannot use this rule.
+No two units may own the same bytes, whether code or data.
 
 The [code map](CodeMap.md) inventories ranges outside linked instruction
 coverage. Registered comparisons get their own units. Any remaining
@@ -299,15 +284,6 @@ This does not rewrite native symbols or waive original ownership checks.
 Data/BSS mismatches, unknown dependencies or unplaced output require further
 reconstruction or a separately reviewed tooling extension. They cannot be waived
 as partial matches. Comparison units cannot share code with each other.
-
-For a complete read-only pool emitted by two comparison fragments of the same
-original file, one manifest can declare `"shared_rodata": {".rodata.hand":
-"compare_player_set_mounted"}`. The owner comparison must independently emit
-the identical named section, address and size, with the same file record,
-category and compiler profile. Both native outputs must match the entire
-original pool. This exception gives no code credit and cannot be used for
-writable data, subsets, chains of owners or undeclared overlaps. Overlap with
-linked units still requires explicit exact context.
 
 Objdiff 3.8.3 computes instruction similarity. It does not accept this executable's
 full symbol metadata or native linked addresses directly. The tool therefore

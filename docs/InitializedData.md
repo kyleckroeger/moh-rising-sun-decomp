@@ -16,8 +16,8 @@ disc assets and padding between sections.
 | `.sdata` | 3,308 | 2,805 | 503 |
 | `.sdata2` | 3,614 | 3,572 | 42 |
 
-Code units already emit 271,729 initialized bytes. Their shared pools
-count once. Fifteen [data sources](../src/data/) supply another 25,696
+Code units already emit 271,729 initialized bytes.
+Fifteen [data sources](../src/data/) supply another 25,696
 bytes across 148 objects and literal ranges. The names of
 these groups describe their purpose. The historical file boundaries
 and source spelling remain unknown. AI assisted with analysis, source,

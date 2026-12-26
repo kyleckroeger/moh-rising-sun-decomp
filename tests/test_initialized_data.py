@@ -71,11 +71,10 @@ class DataInventory(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "private disc payload"):
                     inventory(self.root, [dict(sections=[owner])])
 
-    def test_receipts_count_unique_initialized_bytes_only(self):
+    def test_receipts_count_initialized_bytes_only(self):
         sections = [dict(name=".data", size=8, address="0x802c16a0"),
                     dict(name=".bss", size=64, address="0x802edd00"),
-                    dict(name=".rodata", size=12, address="0x80295be0"),
-                    dict(name=".rodata", size=12, address="0x80295be0", shared_from="owner")]
+                    dict(name=".rodata", size=12, address="0x80295be0")]
         units = [dict(sections=sections)]
         entry = dict(objects=1, size=4, object_sha256="a"*64, linked_sha256="b"*64)
         receipts = {"example": entry}

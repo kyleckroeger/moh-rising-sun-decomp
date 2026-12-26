@@ -42,7 +42,7 @@ def inventory(root, units):
     occupied = []
     for unit in units:
         for s in unit["sections"]:
-            if s.get("shared_from") or s.get("target_name", s["name"]) not in SECTIONS:
+            if s.get("target_name", s["name"]) not in SECTIONS:
                 continue
             start = int(s["address"], 16)
             occupied.append((start, start + s["size"]))
@@ -88,7 +88,7 @@ def inventory(root, units):
 def data_counts(units, receipts):
     """Count each generated initializer once, separately from code and BSS."""
     emitted = sum(s["size"] for u in units for s in u["sections"]
-                  if not s.get("shared_from") and s.get("target_name", s["name"]) in SECTIONS)
+                  if s.get("target_name", s["name"]) in SECTIONS)
     standalone = sum(item["size"] for item in receipts.values())
     return dict(total=sum(size for _, size, _ in SECTIONS.values()), source=emitted + standalone)
 

@@ -12,9 +12,9 @@
 > **About this copy.** This is an independent continuation of
 > [lifewillbeokay/moh-rising-sun](https://github.com/lifewillbeokay/moh-rising-sun),
 > where the decompilation was completed. All credit for that belongs to its
-> maintainer and contributors. Here the finished source is being reorganized for
-> a native port: split files are merged back into whole ones and each type gets one
-> shared definition. Every change must still rebuild the identical executable. The copy starts at
+> maintainer and contributors. Here the finished source is reorganized for a native
+> port: [split files are merged back into whole ones](docs/WholeFiles.md) under their original names, and the
+> game's types have shared definitions. It still rebuilds the identical executable. The copy starts at
 > the tag `fork-point-2026-12-26`. Progress badges and reports below are the original project's.
 
 Both discs share [the same executable](docs/initial-audit.md#disc-comparison),

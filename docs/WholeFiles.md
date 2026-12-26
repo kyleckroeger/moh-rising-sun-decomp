@@ -1,7 +1,8 @@
 # Whole source files
 
-The matched code was reconstructed in small units, so one original file is often spread over several
-sources with private views of the same types. This copy merges them back. `alarm.cpp` was the first.
+The matched code was reconstructed in small units, so one original file was often spread over several
+sources with private views of the same types. This copy has merged them back. Only `Message.cpp`,
+`particledef.cpp` and GCC's `libgcc2.c` are still in parts.
 
 ## Compiler setting
 

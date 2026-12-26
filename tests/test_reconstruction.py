@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 from audit import load_target
 from formats import Elf32, verify_load_image, cstring
 from project_build import (compile_unit, object_record, progress, target_section, validate_object,
-                           validate_shared_rodata, validate_units, verify_unit, write_context)
+                           validate_units, verify_unit, write_context)
 from setup import setup
 from setup_compiler import setup_compiler
 from tool_runner import run
@@ -339,7 +339,7 @@ class SourceVerification(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Compiled source bytes differ: lvm .rodata'):
             verify_unit(self.original, Elf32(damaged), self.by_name['lvm'])
 
-    def test_shared_pool_is_verified_for_every_emitter_and_linked_once(self):
+    def test_pool_is_linked_once(self):
         report = json.loads((self.build / 'report.json').read_text())
         for address, owner, size in [(0x802A54E0, 'script_bsbifunc', 3016),
                                      (0x802A6E40, 'scene_objcreate', 1864),
@@ -347,18 +347,8 @@ class SourceVerification(unittest.TestCase):
             copies = [(b['unit'], b['size']) for b in report['source_blobs']
                       if b['address'] == address]
             self.assertEqual(copies, [(owner, size)])
-        for unit in self.units:
-            for pool in unit['sections']:
-                if 'shared_from' not in pool:
-                    continue
-                with self.subTest(unit=unit['id']):
-                    damaged = bytearray(self.linked(unit['id']))
-                    data = next(s for s in Elf32(damaged).sections if s['name'] == pool['name'])
-                    damaged[data['offset']] ^= 1
-                    with self.assertRaisesRegex(ValueError, 'Compiled source bytes differ'):
-                        verify_unit(self.original, Elf32(damaged), unit)
 
-    def test_duplicate_pool_requires_explicit_sharing(self):
+    def test_two_units_cannot_own_one_pool(self):
         # Every file is whole now, so split one here: two units with its code between them and one pool.
         whole = next(u for u in self.units if u.get('original_file') and len(u['functions']) > 1
                      and [s['name'] for s in u['sections']] == ['.text', '.rodata']
@@ -373,13 +363,12 @@ class SourceVerification(unittest.TestCase):
         unit['sections'][0].update(address=last['address'], size=start + text['size'] - int(last['address'], 16))
         unit['id'] = 'fragment'
         unit['externals'], owner['externals'] = {}, {}
-        unit['sections'][1]['shared_from'] = owner['id']
-        validate_units(self.original, [owner, unit])
+        for alone in (owner, unit):
+            validate_units(self.original, [alone])
         unit['sections'].append(unit['sections'][1])
         with self.assertRaisesRegex(ValueError, 'Duplicate source section'):
             validate_units(self.original, [owner, unit])
         unit['sections'].pop()
-        del unit['sections'][1]['shared_from']
         with self.assertRaisesRegex(ValueError, 'Source ranges overlap'):
             validate_units(self.original, [owner, unit])
 
@@ -404,8 +393,7 @@ class SourceVerification(unittest.TestCase):
                  'sections', 'functions', 'externals', 'discarded_functions', 'undefined_in_discarded_code',
                  'original_file', 'local_externals', 'original_file_index'}
         units = [{k: v for k, v in u.items() if k != 'original_file_index'} for u in self.units
-                 if u.get('local_externals') and u.get('original_file') and set(u) <= plain
-                 and not any('shared_from' in s for s in u['sections'])][:12]
+                 if u.get('local_externals') and u.get('original_file') and set(u) <= plain][:12]
         self.assertTrue(units)
         for unit in units:
             validate_units(self.original, [unit])
@@ -550,85 +538,6 @@ class SourceVerification(unittest.TestCase):
                     run(command, directory, directory / f'{i}.log')
                 with self.assertRaisesRegex(ValueError, 'Loaded bytes changed'):
                     verify_load_image(self.original, (directory / 'damaged.dol').read_bytes())
-
-
-class SharedPoolPolicy(unittest.TestCase):
-    def setUp(self):
-        # Two former fragments of Moh3SoundEvent.cpp, before it became one unit.
-        def fragment(name, address, **shared):
-            return dict(id=name, category='reconstructed_game', compiler_version='3.8.1',
-                        compiler_flags=['-O2', '-G0', '-fno-exceptions', '-fno-implicit-templates'],
-                        include_dirs=['include/game'], original_file='Moh3SoundEvent.cpp', original_file_index=1427,
-                        sections=[dict(name='.text', address=address, size=768),
-                                  dict(name='.rodata', address='0x802aa878', size=28, **shared)])
-
-        self.owner = fragment('moh_init_script', '0x801602e8')
-        self.unit = fragment('moh_init_dialog', '0x801617c4', shared_from='moh_init_script')
-        self.pool = next(s for s in self.unit['sections'] if s['name'] == '.rodata')
-        self.units = {u['id']: u for u in (self.owner, self.unit)}
-
-    def test_only_a_complete_readonly_pool_may_be_shared(self):
-        validate_shared_rodata(self.unit, self.pool, self.units)
-        for change in ({'size': 4}, {'address': '0x802aa87c'}, {'name': '.text'},
-                       {'name': '.bss'}, {'name': '.data'}, {'target': '.text'},
-                       {'shared_from': self.unit['id']}, {'shared_from': 'missing'},
-                       {'shared_from': None}):
-            with self.subTest(change=change), self.assertRaises(ValueError):
-                validate_shared_rodata(self.unit, dict(self.pool, **change), self.units)
-
-    def test_requires_same_source_record_and_compile_profile(self):
-        for change in ({'original_file_index': 1428}, {'original_file_index': None},
-                       {'original_file': 'other.cpp'}, {'compiler_family': 'MWCC'},
-                       {'compiler_version': '3.7'}, {'compiler_flags': []},
-                       {'include_dirs': []}, {'category': 'restored_library'}):
-            with self.subTest(change=change), self.assertRaises(ValueError):
-                validate_shared_rodata(dict(self.unit, **change), self.pool, self.units)
-
-    def test_named_copy_still_needs_the_complete_original_pool(self):
-        pool = dict(self.pool, name='.rodata.allocator', target_name='.rodata')
-        validate_shared_rodata(self.unit, pool, self.units)
-        for change in ({'size': 26}, {'address': '0x802aa87c'}, {'target_name': '.data'},
-                       {'name': '.text'}, {'name': '.rodata'}):
-            with self.subTest(change=change), self.assertRaises(ValueError):
-                validate_shared_rodata(self.unit, dict(pool, **change), self.units)
-
-    def test_named_owner_requires_the_same_independent_section(self):
-        # Two former fragments of bsbifunc.cpp, before it became one unit.
-        def pools(**shared):
-            return [dict(name='.rodata.' + name, address=address, size=8, target_name='.rodata', **shared)
-                    for name, address in (('left_hand', '0x802a5d18'), ('right_hand', '0x802a55fc'))]
-
-        scope = dict(category='reconstructed_game', compiler_version='3.8.1', original_file='bsbifunc.cpp',
-                     original_file_index=1146, include_dirs=['include/game'], compiler_flags=['-O2', '-G0'])
-        units = {'script_soldier_attach': dict(scope, id='script_soldier_attach', sections=pools()),
-                 'script_mmg_props': dict(scope, id='script_mmg_props',
-                                          sections=pools(shared_from='script_soldier_attach'))}
-        unit = units['script_mmg_props']
-        pool = next(s for s in unit['sections'] if s['name'] == '.rodata.left_hand')
-        owner = units[pool['shared_from']]
-        validate_shared_rodata(unit, pool, units)
-        for change in ({'size': 4}, {'address': '0x802a55fc'}, {'target_name': '.data'},
-                       {'name': '.rodata.right_hand'}, {'name': '.rodata.other'}):
-            with self.subTest(change=change), self.assertRaises(ValueError):
-                validate_shared_rodata(unit, dict(pool, **change), units)
-        original = next(s for s in owner['sections'] if s['name'] == pool['name'])
-        original['shared_from'] = unit['id']
-        with self.assertRaises(ValueError):
-            validate_shared_rodata(unit, pool, units)
-        del original['shared_from']
-        owner['sections'].append(original)
-        with self.assertRaises(ValueError):
-            validate_shared_rodata(unit, pool, units)
-
-    def test_owner_may_not_share_or_duplicate_the_pool(self):
-        owner_pool = next(s for s in self.owner['sections'] if s['name'] == '.rodata')
-        owner_pool['shared_from'] = self.unit['id']
-        with self.assertRaises(ValueError):
-            validate_shared_rodata(self.unit, self.pool, self.units)
-        del owner_pool['shared_from']
-        self.owner['sections'].append(owner_pool)
-        with self.assertRaises(ValueError):
-            validate_shared_rodata(self.unit, self.pool, self.units)
 
 
 class SectionMappingPolicy(unittest.TestCase):
