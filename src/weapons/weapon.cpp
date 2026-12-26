@@ -25,7 +25,7 @@
 #include "Moh3SoundEvents.h"
 #include "StaticObjectFactory.h"
 #include "StringCRC.h"
-#include "CameraShake.h"
+#include "PlayerObject.h"
 #include "AIBot.h"
 #include "ParticleRecipe.h"
 #include "SoundControls.h"

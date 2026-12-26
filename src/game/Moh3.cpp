@@ -37,7 +37,7 @@ extern GameFlowView g_GameFlow;
 #include "BootClock.h"
 #include "Bullet.h"
 #include "Camera.h"
-#include "CameraShake.h"
+#include "PlayerObject.h"
 #include "Color.h"
 #include "Compartment.h"
 #include "DestructorQueue.h"

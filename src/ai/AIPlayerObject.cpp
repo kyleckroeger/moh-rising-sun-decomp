@@ -8,7 +8,7 @@
 #include "AITargeting.h"
 #include "AIDoodad.h"
 #include "AIFilterGlobal.h"
-#include "CameraShake.h"
+#include "PlayerObject.h"
 #include "ScriptTimers.h"
 
 CAIPlayerObject::CAIPlayerObject(void *owner)

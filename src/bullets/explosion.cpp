@@ -7,7 +7,7 @@
 #include "GameObjects.h"
 #include "CRC.h"
 #include "Explosion.h"
-#include "CameraShake.h"
+#include "PlayerObject.h"
 #include "CLine3.h"
 #include "GameSettings.h"
 #include "HitByBulletInfo.h"

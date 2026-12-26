@@ -10,7 +10,7 @@
 #include "ScriptTimers.h"
 #include "Weapon.h"
 #include "MathFun.h"
-#include "CameraShake.h"
+#include "PlayerObject.h"
 #include "ScriptProjectile.h"
 #include <stdlib.h>
 #include "AIDoodad.h"

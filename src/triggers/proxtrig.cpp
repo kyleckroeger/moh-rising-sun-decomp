@@ -9,7 +9,7 @@
 #include "BPD.h"
 #include "CMatrix.h"
 #include "CQuaternion.h"
-#include "CameraShake.h"
+#include "PlayerObject.h"
 #include "FlexPropDatabase.h"
 #include "ObjCreate.h"
 #include "ObjCreateLists.h"

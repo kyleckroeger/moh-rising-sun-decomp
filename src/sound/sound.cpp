@@ -12,7 +12,7 @@
 #include "Moh3SoundEvents.h"
 #include "SceneObjects.h"
 #include "Bullet.h"
-#include "CameraShake.h"
+#include "PlayerObject.h"
 #include "ListenerDirection.h"
 #include "ParameterFile.h"
 #include "StringCRC.h"

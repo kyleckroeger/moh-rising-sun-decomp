@@ -14,7 +14,7 @@
 #include "CSGVolume.h"
 #include "StaticObjectFactory.h"
 #include "Volume.h"
-#include "CameraShake.h"
+#include "PlayerObject.h"
 #include "StaticMesh.h"
 #include "Box.h"
 #include "BoxSetters.h"

@@ -8,7 +8,7 @@
 #include "CRC.h"
 #include "Impact.h"
 #include "Camera.h"
-#include "CameraShake.h"
+#include "PlayerObject.h"
 #include "CDBObject.h"
 #include "Fiber.h"
 #include "GameSettings.h"

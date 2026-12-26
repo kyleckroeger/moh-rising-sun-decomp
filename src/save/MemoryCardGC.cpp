@@ -3,6 +3,7 @@
 #include "GameSettings.h"
 #include "MemoryCardGC.h"
 #include "MohLoader.h"
+#include "SoundControls.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -18,7 +19,6 @@ wchar_t *wcsncpy(wchar_t *, const wchar_t *, unsigned int);
 unsigned int wcslen(const wchar_t *);
 }
 bool MUSIC_Pause(bool);
-void SOUND_PauseAll(bool);
 void DebugMsg(const char *, ...);
 
 const char *COMPANY_CODE = "69";

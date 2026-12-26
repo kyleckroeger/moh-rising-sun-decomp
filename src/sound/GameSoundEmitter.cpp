@@ -5,7 +5,7 @@
 #include "GameSoundEmitter.h"
 #include "PlacementNew.h"
 #include "SceneNode.h"
-#include "CameraShake.h"
+#include "PlayerObject.h"
 #include "ListenerDirection.h"
 extern "C" float sqrtf(float);
 extern "C" float atan2f(float, float);

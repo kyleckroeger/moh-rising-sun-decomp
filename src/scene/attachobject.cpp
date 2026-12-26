@@ -9,7 +9,7 @@
 #include "VolFrustum.h"
 #include "SoldierHands.h"
 #include "SceneObjects.h"
-#include "CameraShake.h"
+#include "PlayerObject.h"
 #include "ScriptRuntime.h"
 #include "MatrixProduct.h"
 

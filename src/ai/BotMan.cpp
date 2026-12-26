@@ -23,7 +23,7 @@
 #include "ObjCreateLists.h"
 #include "BSGameObjects.h"
 #include "ScriptRuntime.h"
-#include "CameraShake.h"
+#include "PlayerObject.h"
 #include "MathFun.h"
 #include "AIFilterGlobal.h"
 #include "SceneNode.h"

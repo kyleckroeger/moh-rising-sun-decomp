@@ -42,7 +42,7 @@ extern int g_bAudioIsDone;
 #include <string.h>
 #include "AIBot.h"
 #include "Camera.h"
-#include "CameraShake.h"
+#include "PlayerObject.h"
 #include "CharacterSkeleton.h"
 #include "Color.h"
 #include "Compartment.h"

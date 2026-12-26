@@ -8,7 +8,7 @@
 #include "SceneCollisions.h"
 #include "DwiSceneSort.h"
 #include "Bullet.h"
-#include "CameraShake.h"
+#include "PlayerObject.h"
 #include "CDBObject.h"
 #include "DrawContext.h"
 #include "HitByBulletInfo.h"

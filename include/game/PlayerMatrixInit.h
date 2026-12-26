@@ -1,7 +1,7 @@
 // AI-assisted reconstruction from GR8E69. See docs/research/player-lifecycle.md.
 #ifndef GAME_PLAYER_MATRIX_INIT_H
 #define GAME_PLAYER_MATRIX_INIT_H
-#include "CameraShake.h"
+#include "PlayerObject.h"
 
 // The inlined matrix constructors share the class check and return the storage.
 static inline CMatrix &InitMatrix(CMatrix &matrix) {
