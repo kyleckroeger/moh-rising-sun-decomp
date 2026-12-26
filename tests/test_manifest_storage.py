@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from audit import load_target
 from formats import Elf32
-from project_build import compile_unit, target_section, validate_object, validate_units, verify_unit
+from project_build import compile_unit, record_process, target_section, validate_object, validate_units, verify_unit
 from setup import setup
 from setup_compiler import setup_compiler
 
@@ -41,7 +41,7 @@ class VtableNames(unittest.TestCase):
                 target_section(dict(name=prefix + name, target_name=".data"))
 
 
-class CommonStorage(unittest.TestCase):
+class Compiled(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         try:
@@ -64,6 +64,8 @@ void MathLLAngleInit() {{}}
         cls.tools = setup()
         cls.compilers = {"ProDG/" + v: setup_compiler(v, "ProDG") for v in ("3.8.1", "3.9.3")}
 
+
+class CommonStorage(Compiled):
     def build(self, unit, extra, folder):
         source = folder / "candidate.cpp"
         source.write_text(self.source + extra)
@@ -177,6 +179,67 @@ void MathLLAngleInit() {{}}
         for names in ([], ["Absent__C7IVolume"], [COPY, COPY], [EMPTY]):
             with self.subTest(names=names), self.assertRaises(ValueError):
                 validate_units(self.original, [dict(unit, weak_copies=names)])
+
+
+class UnnamedNamespace(Compiled):
+    """SN names a file's unnamed namespace after its path and the compiler's process number."""
+
+    SOURCE = """
+namespace {
+struct Pool { int unknown[2]; char *base; unsigned int size; bool Contains(void *) const; };
+bool Pool::Contains(void *p) const {
+    if (p < base || p > base + size)
+        return false;
+    return true;
+}
+}
+"""
+    NAME = "Contains__CQ256_GLOBAL_.N.source_Character_AnimationAllocator.cppQFaaaa4PoolPv"
+
+    def pool_unit(self, folder):
+        source = folder / "AnimationAllocator.cpp"
+        source.write_text(self.SOURCE)
+        file = next(i for i, s in enumerate(self.original.symbols()) if s["name"] == source.name and s["type"] == 4)
+        unit = dict(self.unit, source=str(source), original_file=source.name, original_file_index=file,
+                    source_path="source/Character/AnimationAllocator.cpp", compiler_process=1964,
+                    sections=[dict(name=".text", address="0x8007f504", size=44)],
+                    functions=[dict(name=self.NAME, address="0x8007f504", size=44, binding=1)])
+        del unit["commons"]
+        return unit
+
+    def compile(self, unit, folder):
+        work = folder / "work"
+        work.mkdir()
+        compile_unit(unit, self.original, self.tools, self.compilers, work)
+        return Elf32((work / "compiled.elf").read_bytes())
+
+    def test_function_links_under_its_original_name(self):
+        with tempfile.TemporaryDirectory() as folder:
+            unit = self.pool_unit(Path(folder))
+            validate_units(self.original, [unit])
+            verify_unit(self.original, self.compile(unit, Path(folder)), unit)
+
+    def test_wrong_records_are_rejected(self):
+        with tempfile.TemporaryDirectory() as folder:
+            unit = self.pool_unit(Path(folder))
+            for change in (dict(compiler_process=1968), dict(compiler_process=0), dict(compiler_process="1964"),
+                           dict(compiler_process=None), dict(source_path=None), dict(source_path="../AnimationAllocator.cpp"),
+                           dict(source_path="source/Other/AnimationAllocator.cpp"), dict(source_path="source/Character/Jump.cpp"),
+                           dict(anonymous_comparator=True)):
+                with self.subTest(change=change), self.assertRaises(ValueError):
+                    validate_units(self.original, [dict(unit, **change)])
+            # Without the record the names hold this run's process number.
+            with self.assertRaises(ValueError):
+                self.compile({k: v for k, v in unit.items() if k not in ("source_path", "compiler_process")}, Path(folder))
+
+    def test_only_one_namespace_and_never_data(self):
+        unit = dict(self.unit, source="AnimationAllocator.cpp", original_file="AnimationAllocator.cpp",
+                    source_path="source/Character/AnimationAllocator.cpp", compiler_process=1964)
+        name = "_GLOBAL_.N.source_Character_AnimationAllocator.cpp"
+        self.assertEqual(record_process(unit, f"\tbl X{name}abcdaa4Pool\n"), f"\tbl X{name}QFaaaa4Pool\n")
+        for text in ("\tblr\n", f"{name}abcdaa {name}bbcdaa\n", f'\t.ascii "{name}abcdaa"\n'):
+            with self.subTest(text=text), self.assertRaises(ValueError):
+                record_process(unit, text)
 
 
 if __name__ == "__main__":
