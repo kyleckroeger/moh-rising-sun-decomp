@@ -308,9 +308,7 @@ class SourceVerification(unittest.TestCase):
     def test_shared_pool_is_verified_for_every_emitter_and_linked_once(self):
         report = json.loads((self.build / 'report.json').read_text())
         for address, owner, size in [(0x802A54E0, 'script_bsbifunc', 3016),
-                                     (0x802A705C, 'scene_ObjCreateGerman', 12),
-                                     (0x802A701C, 'scene_ObjCreateGerman', 36),
-                                     (0x802A722C, 'scene_ObjCreateCollisionVolume', 180),
+                                     (0x802A6E40, 'scene_objcreate', 1864),
                                      (0x802BDAD8, 'eagl_gouraud_lifetime', 36)]:
             copies = [(b['unit'], b['size']) for b in report['source_blobs']
                       if b['address'] == address]

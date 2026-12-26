@@ -16,6 +16,7 @@ struct BSObject;
 class CCollisionVolume : public ISceneNode {
   public:
     CCollisionVolume();
+    static void *operator new(unsigned int, void *storage) { return storage; } // CreateCollisionVolume has no null check.
     virtual ~CCollisionVolume();
     virtual void MarkForDestruction(int);
     virtual void Destroy();

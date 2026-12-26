@@ -18,6 +18,7 @@
 #include "Light.h"
 #include "MatrixProduct.h"
 #include "ObjCreate.h"
+#include "ObjCreateLists.h"
 #include "ObjCreateDummy.h"
 #include "ParticleClock.h"
 #include "PlayerObject.h"
@@ -223,7 +224,7 @@ void CThrownBullet::Init(EThrownBulletTypes kind, ThrownBulletProperties_struct 
 
     CSoldierObject *soldier = owner ? owner->AsSoldierObject() : 0;
     if (soldier) {
-        for (BSGO_Basic *obj = (BSGO_Basic *)g_pGermanList; obj; obj = obj->next) {
+        for (BSGO_Basic *obj = g_pGermanList; obj; obj = obj->next) {
             if (obj->GetSceneNode()->AsSoldierObject() == soldier) {
                 BSObjectTriggerEvent(obj->script, 250, this, 0, true);
                 break;

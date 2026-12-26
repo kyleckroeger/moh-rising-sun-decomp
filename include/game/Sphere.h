@@ -17,6 +17,7 @@ class CVolSphere : public IVolume {
     // Create's label names this header, and every file that includes the header stores it, but Create
     // itself stands first in sphere.cpp. So the class had an inline allocator.
     static void *operator new(unsigned int size) { return DWI_alloc("source/volume/sphere.h:29", size, 1024); }
+    static void *operator new(unsigned int, void *storage) { return storage; } // AllocateSphereVolume has no null check.
 #endif
     virtual IVolume *Create() const;
     virtual void TransformedCopy(const IVolume &, const CMatrix &);

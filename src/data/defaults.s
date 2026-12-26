@@ -46,9 +46,6 @@ storage g_bHulkArms
 storage g_nextLipSyncSoldier
 storage _9CAIStatus.s_paioAttacker
 storage _9CAIStatus.s_pTarget
-storage g_iGermanCreationQueueHeadIndex
-storage g_iGermanCreationQueueTailIndex
-storage g_iNumGermansQueuedThisFrame
 storage g_bMathFunRandomSeeded
 storage _16CDestructorQueue.sm_pSingleton
 storage g_bIsRubberGrenadeCheatEnabled

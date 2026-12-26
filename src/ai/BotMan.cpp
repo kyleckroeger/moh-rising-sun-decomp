@@ -20,7 +20,8 @@
 #include "ScriptSystem.h"
 #include "ScriptTimers.h"
 #include "ObjCreate.h"
-#include "ObjCreateSoldier.h"
+#include "ObjCreateLists.h"
+#include "BSGameObjects.h"
 #include "ScriptRuntime.h"
 #include "CameraShake.h"
 #include "MathFun.h"
@@ -30,7 +31,6 @@
 
 extern int g_NumPlayers, g_bTeamDM;
 extern CAnimObjectFactory g_AnimObjFactory;
-extern CDumpObjectContainer g_DumpObjectContainer;
 void InitBotAreaData();
 void CleanBotAreaData();
 void FindJumpConnections2();
@@ -188,7 +188,7 @@ void *CreateBot(TriggerObject *trigger, int slot, LevelFileContentsStruct_ *char
     LevelAllocationScope scope("CreateBot");
     SUnknown32140 *slots = g_GameSettings.profile->table_32140;
     BSGO_Soldier *go = new BSGO_Soldier;
-    AddObjectToList(go, (BSGO_Basic **)&g_pGermanList);
+    AddObjectToList(go, &g_pGermanList);
     LevelFileContentsStruct_ *resource = TLT_FindNextResourceByType((TLTResourceID)12, 0);
     int index = (signed char)slots[slot].unknown_0;
     LevelFileContentsStruct_ *entry = &characters[index];

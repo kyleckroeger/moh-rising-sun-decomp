@@ -6,6 +6,7 @@
 #include "Fiber.h"
 #include "BSGameObject.h"
 #include "ObjCreate.h"
+#include "ObjCreateLists.h"
 #include "AIDoodad.h"
 #include "AITargeting.h"
 #include "CDBObject.h"
@@ -38,7 +39,7 @@ void CPlayerObject::AimAdjust::UpdateTarget(const CCamera &camera) {
         const float nearestT = 0.005f;
         float bestEnemy = 10.0f;
         float bestAlly = bestEnemy;
-        BSGO_Basic *head = (BSGO_Basic *)g_pGermanList;
+        BSGO_Basic *head = g_pGermanList;
         if (head) for (BSGO_Basic *object = head; object; object = object->next) {
             CSoldierObject *soldier = (CSoldierObject *)object->GetSceneNode();
             if (!soldier) continue;

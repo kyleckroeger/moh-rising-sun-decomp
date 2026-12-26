@@ -4,7 +4,7 @@
 #include "profile.h"
 #include <map>
 #include "PlayerObject.h"
-#include "ObjCreatePlayerInit.h"
+#include "BSGameObjects.h"
 
 CPlayerObject::CPlayerObject() : constraints(this), flashSprite(0), mountedCrosshair(0) {
     flags.mmgRotateWithMech = 0;

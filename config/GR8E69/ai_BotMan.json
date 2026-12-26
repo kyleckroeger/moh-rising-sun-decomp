@@ -7,7 +7,6 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates",
     "-fno-static-dtors",
     "-DGAME_WHOLE_FILE"
   ],
@@ -254,7 +253,6 @@
     "SetPlayerIndex__10CBotObjectUc": "0x8009940c",
     "CollisionTableEntry__F7EClsnIdT0": "0x8007a950",
     "GetFloat__C13TriggerObjectPCc": "0x801228b0",
-    "MathFunClamp__H1Zf_X01X01X01_X01": "0x8027aa30",
     "_7CMatrix.s_ClassInit": "0x802c2100",
     "InitClass__7CMatrix": "0x8007a9b4",
     "GetRotationMatrix__C13TriggerObjectR7CMatrix": "0x80122df8",
@@ -289,6 +287,7 @@
   "weak_copies": [
     "_vt.t7WeakPtr2Z14CSoldierObjecti8",
     "_._t7WeakPtr2Z14CSoldierObjecti8",
-    "HandleEvent__t7WeakPtr2Z14CSoldierObjecti8P8ISubject13ESubjectEvent"
+    "HandleEvent__t7WeakPtr2Z14CSoldierObjecti8P8ISubject13ESubjectEvent",
+    "MathFunClamp__H1Zf_X01X01X01_X01"
   ]
 }

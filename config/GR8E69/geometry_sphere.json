@@ -177,7 +177,8 @@
     "__10CVolSpherefRC8CVector3",
     "__10CVolSphereRC10CVolSphere",
     "__as__10CVolSphereRC10CVolSphere",
-    "SetCenter__10CVolSphereRC8CVector3"
+    "SetCenter__10CVolSphereRC8CVector3",
+    "__nw__10CVolSphereUiPv"
   ],
   "undefined_in_discarded_code": [],
   "original_file": "sphere.cpp",

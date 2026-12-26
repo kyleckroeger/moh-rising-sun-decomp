@@ -273,7 +273,8 @@ The state map's `StringCompare` name comes from the tree instantiations.
 Its empty comparator view models the sentinel setup only. No ordering
 operation runs here. The weak link arrays are constructed as groups so
 each observer link points back to its owner without an allocation header.
-The source of the two empty iterations in `objcreate.cpp` is unknown.
+The two empty iterations in `objcreate.cpp` come from its array of two
+allocators, whose constructor is empty.
 The active grenade's three argument words have no defined default in this
 path.
 

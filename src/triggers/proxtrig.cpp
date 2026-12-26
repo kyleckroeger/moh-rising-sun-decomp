@@ -12,6 +12,7 @@
 #include "CameraShake.h"
 #include "FlexPropDatabase.h"
 #include "ObjCreate.h"
+#include "ObjCreateLists.h"
 #include "SceneObjects.h"
 #include "ScriptRuntime.h"
 #include "ScriptTimers.h"
@@ -49,16 +50,16 @@ void UpdateProximityTriggerStatus() {
             ++i;
         } while (i < g_scene.playerCount);
     }
-    for (BSGO_Basic *p = (BSGO_Basic *)g_pGermanList; p; p = p->next)
+    for (BSGO_Basic *p = g_pGermanList; p; p = p->next)
         UpdateProximityTriggerState(p, true, false, false);
-    for (BSGO_Basic *p = (BSGO_Basic *)g_pAnimatedMechList; p; p = p->next)
+    for (BSGO_Basic *p = g_pAnimatedMechList; p; p = p->next)
         UpdateProximityTriggerState(p, true, true, false);
-    for (BSGO_Basic *p = (BSGO_Basic *)g_pBoxList; p; p = p->next) {
+    for (BSGO_Basic *p = g_pBoxList; p; p = p->next) {
         CStaticObject *object = p->GetSceneNode()->AsStaticObject();
         if (object && Moving(object))
             UpdateProximityTriggerState(p, true, object->flags.motionRelative, false);
     }
-    for (BSGO_Basic *p = (BSGO_Basic *)g_pTankList; p; p = p->next) {
+    for (BSGO_Basic *p = g_pTankList; p; p = p->next) {
         CHierObject *object = p->GetSceneNode()->AsHierObject();
         if (object && Moving(object))
             UpdateProximityTriggerState(p, true, false, false);

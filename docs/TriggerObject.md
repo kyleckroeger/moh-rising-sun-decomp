@@ -72,7 +72,7 @@ Behavior read from the bodies:
 - `GetLegacyField` and `SetPositionZ` pass straight through without checking the
   format bit; `IsPointInTrigger` always uses the `FlexProp` form.
 
-The [per-player creation helper](../src/scene/ObjCreatePlayer.cpp) now matches, and
+The [per-player creation helper](../src/scene/objcreate.cpp) now matches, and
 `InitAllTriggers` is described below. The typed accessors and their legacy-field templates
 and callbacks now have source; the original descriptor tables remain external.
 

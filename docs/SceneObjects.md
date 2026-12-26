@@ -89,14 +89,14 @@ the same literals and preserves eight-byte alignment for the double literals.
 element's alignment differs from the access mode's, so the element is declared above word alignment. That
 alignment is inferred: the real type's other members are unknown.
 
-`objcreate.cpp` keeps its pools and queues in file statics, declared in `ObjCreate.h`. The dump
+`objcreate.cpp` keeps its pools and queues in file statics. The dump
 container holds a fixed array of 56-byte `DumpObject` entries linked oldest first. Its capacity comes
 from a level resource, with 25 as the fallback, and `DeleteOldest` skips entries marked to keep.
 `CreateObject`'s types are 1 mechanic, 2 environment-modifier mechanic, 3 enemy, 4 powerup, 7 to 9
 particle systems, 10 projector and 11 animated mechanic. A delayed destruction runs once its entry is
 more than one frame old. A queued German counts towards the non-visible soldier cull once it has
 waited more than six frames. `CreateEnemy` compares the child script with `BOT3` to choose a bot.
-`ShutdownObjectCreators` rebuilds the container in place, and the original tests the address first.
+`ShutdownObjectCreators` rebuilds the container in place.
 The soldier, animation, destructible and tank bindings have 24-byte weak
 references to their scene nodes. `BSGO_Player` instead keeps its node at
 `+0x38` inside a binding embedded in the player. Its `Destroy` cleans up the
@@ -107,8 +107,7 @@ because a thrown object's table has no `FindAttachNode`.
 
 ### Spawn queue and script bindings
 
-These AI-assisted `objcreate.cpp` reconstructions use the existing ProDG
-3.8.1 profile. The addresses and sizes below identify complete functions.
+[objcreate.cpp](../src/scene/objcreate.cpp) is one file again. The addresses and sizes below identify complete functions.
 
 | Function | Address | Bytes | Observed behavior |
 | --- | --- | ---: | --- |
@@ -130,14 +129,13 @@ views. The return pointer in the root caller is read at word two for
 its script. Field names, original helper boundaries and the meanings
 of the other script words remain uncertain.
 
-The project checks all copies of three shared pools, then emits each
-owner's bytes once. `scene_ObjCreateGerman` owns the 12-byte `HitPoints`
-pool and the 36-byte weapon-slot pool at `0x802a701c`. The collision
-volume unit owns the two mechanic diagnostics at `0x802a722c` (180
-bytes), also used by the destructible creator. The pointer casts at
-call sites keep the compiler from copying these strings into the
-fragment's default literal pool. The static CRCs and their guards
-occupy 24 bytes at `0x8032cdb4`. No data contributes code credit.
+The file owns its literal pool, its queues and lists, the tables of the five bindings and
+those of the two weak pointers only it uses. It is compiled without `-fno-implicit-templates`,
+which is how the weak pointers' members come out weak, as in the original. The order of the
+variables in memory shows that it did not include a header declaring its lists and counts, so
+`ObjCreateLists.h` declares them for the other files. `CreateGerman` and
+`CreateBasicAnimatedMech` share an inline function for the trigger's angles; its name,
+`GetAngles`, is descriptive. No data contributes code credit.
 
 `tests/test_object_creation.py` compares the original and compiled
 functions in isolated PowerPC runs. Cases cover queue rollover and

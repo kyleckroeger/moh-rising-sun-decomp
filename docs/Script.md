@@ -497,7 +497,7 @@ Three additional fragments use ProDG 3.8.1 with
 | --- | --- | --- | ---: |
 | `script_bsbifunc` | `GetScriptPosition` | `0x8010389c` | 196 |
 | `bsgo_basic_defaults` | `BSGO_Basic::Destroy`, `GetScriptData`, `GetSceneNode`, `GetProximityData` | `0x80283530` | 28 |
-| `bsgo_object_list` | `AddObjectToList`, `RemoveObjectFromList` | `0x8012b380` | 104 |
+| `scene_objcreate` | `AddObjectToList`, `RemoveObjectFromList` | `0x8012b380` | 104 |
 
 `BSObject` contains a 24-byte `WeakPtr<BSGO_Basic, 8>` beginning at `+0x0c`;
 its subject pointer is therefore at `+0x20`. This replaces the previously opaque

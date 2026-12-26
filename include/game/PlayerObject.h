@@ -17,7 +17,7 @@
 #include "CollisionConstraints.h"
 #include "HeadsUpDisplay.h"
 #include "HearingVolume.h"
-#include "ObjCreatePlayer.h"
+#include "BSGameObjects.h"
 #include "PlayerWeaponObject.h"
 #include "Weapon.h"
 class CAIObject;

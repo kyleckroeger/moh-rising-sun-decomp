@@ -77,10 +77,10 @@ class ObjectCreation(unittest.TestCase):
             raise unittest.SkipTest('Pinned executable unavailable')
         ppc.symbols = {s['name']: s for s in ppc.original.symbols() if s['section']}
 
-    def check(self, unit, run, *args):
-        path = native('scene_ObjCreate' + unit)
+    def check(self, run, *args):
+        path = native('scene_objcreate')
         if not (path / 'compiled.elf').exists():
-            self.skipTest('Build ' + unit + ' first')
+            self.skipTest('Build scene_objcreate first')
         original = run(Run(), *args)
         self.assertEqual(original, run(Run(path), *args))
         return original
@@ -102,7 +102,7 @@ class ObjectCreation(unittest.TestCase):
         for head, tail in ((0, 1), (4, 14), (5, 4), (0, 14)):
             after = (tail + 1) % 15
             full = head == after
-            self.assertEqual(self.check('QueueGerman', run, head, tail),
+            self.assertEqual(self.check(run, head, tail),
                              (tail if full else after, 20 - full, 5,
                               [0, 0xFFFFFFFF, 0, 0] if full else [TRIGGER, 89, 91, 0]))
 
@@ -122,7 +122,7 @@ class ObjectCreation(unittest.TestCase):
             return result, r.trace, r.rf(go + 20, 1)[0], r.rd(go + 56), memory(r, go + 60, 16)
 
         for multi in (0, 1):
-            go, calls, health, node, proximity = self.check('Player', run, multi)
+            go, calls, health, node, proximity = self.check(run, multi)
             self.assertEqual((go, health, node, proximity), (NODE + 0x10E0, 85 if multi else 37, NODE, bytes(16)))
             self.assertIn(('create', CHILD, go + 8, go, TRIGGER, go + 32), calls)
             self.assertIn((EVENT, SCRIPT, 41, 0, 0, multi), calls)
@@ -136,7 +136,7 @@ class ObjectCreation(unittest.TestCase):
             return result, r.trace, r.rd(GO + 52)
 
         for allocated, trigger, child in [(0, TRIGGER, 1), (1, 0, 1), (1, TRIGGER, 0), (1, TRIGGER, 1)]:
-            result, calls, subject = self.check('Thrown', run, allocated, trigger, child)
+            result, calls, subject = self.check(run, allocated, trigger, child)
             attached = bool(allocated and trigger and child)
             self.assertEqual(result, NODE if allocated else 0)
             self.assertEqual(('collision', 18) in calls, allocated)
@@ -163,7 +163,7 @@ class ObjectCreation(unittest.TestCase):
             return result, r.trace, r.rf(BOX + 4), r.rf(GO + 20, 1), memory(r, BOX, 80)
 
         for shape, child in [(0, True), (2, True), (1, False)]:
-            go, calls, dimensions, health, _ = self.check('CollisionVolume', run, shape, child)
+            go, calls, dimensions, health, _ = self.check(run, shape, child)
             self.assertEqual((go, health), (GO, (37,)))
             self.assertIn(('volume', NODE, 0 if shape == 1 else BOX, 12), calls)
             self.assertEqual(('radius', 6) in calls, shape == 0)
@@ -187,7 +187,7 @@ class ObjectCreation(unittest.TestCase):
             return result, r.trace, memory(r, BOX, 80), memory(r, WORLD, 80), r.rd(GO + 248)
 
         for tank in (True, False):
-            go, calls, local, world, subject = self.check('RootHier', run, tank)
+            go, calls, local, world, subject = self.check(run, tank)
             self.assertEqual((go, subject), (GO, NODE))
             self.assertEqual(local, world)
             self.assertIn((ALLOC, 88, 0, 0), calls)
@@ -215,7 +215,7 @@ class ObjectCreation(unittest.TestCase):
             return first, result, r.trace, r.rf(GO + 20, 1)[0], r.rf(WORLD + 4)
 
         for kind, child, field in [(55, 1, 1), (56, 1, 1), (57, 1, 1), (57, 0, 0)]:
-            first, go, calls, health, dimensions = self.check('Destructable', run, kind, child, field)
+            first, go, calls, health, dimensions = self.check(run, kind, child, field)
             self.assertEqual(first, 0)
             self.assertEqual(sum(c[0] == 'crc' for c in calls), 3)
             if kind != 57:

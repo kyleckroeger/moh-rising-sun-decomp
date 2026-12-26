@@ -344,7 +344,7 @@ bool InDanger(CSoldierObject *soldier, CThrownBullet *grenade) {
     return DistanceSquaredToGrenade(soldier, grenade) < 36.0f;
 }
 
-extern void *g_pGermanList;
+extern BSGO_Basic *g_pGermanList;
 
 void CGrenadeResponseBehavior::UpdateGrenade(CThrownBullet *bullet) {
     ActiveGrenades::iterator it;
@@ -359,7 +359,7 @@ void CGrenadeResponseBehavior::UpdateGrenade(CThrownBullet *bullet) {
     bullet->GetPosition(position);
     if (bullet->beingHandled)
         return;
-    for (BSGO_Basic *object = (BSGO_Basic *)g_pGermanList; object; object = object->next) {
+    for (BSGO_Basic *object = g_pGermanList; object; object = object->next) {
         CSoldierObject *candidate = object->GetSceneNode()->AsSoldierObject();
         if (bullet->GetFiredBy() == (ISceneNode *)candidate || !IsAlive(candidate))
             continue;
@@ -398,7 +398,7 @@ void CGrenadeResponseBehavior::UpdateGrenade(CThrownBullet *bullet) {
         data.grenade = bullet;
         data.nearby = 0;
         CAIObject *ai = best->GetSceneNode()->GetAIObject();
-        for (BSGO_Basic *object = (BSGO_Basic *)g_pGermanList; object; object = object->next) {
+        for (BSGO_Basic *object = g_pGermanList; object; object = object->next) {
             CSoldierObject *candidate = object->GetSceneNode()->AsSoldierObject();
             ISceneNode *node = (ISceneNode *)candidate;
             if (bullet->GetFiredBy() != node && object != best &&
