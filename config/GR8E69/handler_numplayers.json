@@ -1,18 +1,25 @@
 {
   "id": "handler_numplayers",
-  "source": "src/frontend/handler_numplayers.cpp",
+  "source": "src/frontend/handlerNumPlayers.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
@@ -23,8 +30,8 @@
     },
     {
       "name": ".rodata",
-      "address": "0x802b116c",
-      "size": 132
+      "address": "0x802b10f8",
+      "size": 248
     }
   ],
   "functions": [
@@ -42,17 +49,17 @@
     }
   ],
   "externals": {
-    "DisableButton__14PackageHandlerP9FEPackagePCc": "0x8018786c",
-    "EnableButton__14PackageHandlerP9FEPackagePCc": "0x8018780c",
-    "FEHashUpper__FPCc": "0x800499a4",
-    "FindObjectByName__9FEPackagePCc": "0x80051238",
-    "GetNumDevices__C14CDeviceManager": "0x800d66b8",
-    "Init__14PackageHandlerPCc": "0x80187084",
-    "SetCurrentButton__9FEPackageP7FEngineP8FEObjectb": "0x80051c44",
-    "SetScript__14PackageHandlerP9FEPackagePCcT2": "0x80187d54",
-    "g_GameSettings": "0x802f80c8",
     "g_Shell": "0x802f4420",
-    "g_inputMgr": "0x803077c4"
+    "g_inputMgr": "0x803077c4",
+    "FEHashUpper__FPCc": "0x800499a4",
+    "Init__14PackageHandlerPCc": "0x80187084",
+    "g_GameSettings": "0x802f80c8",
+    "SetScript__14PackageHandlerP9FEPackagePCcT2": "0x80187d54",
+    "DisableButton__14PackageHandlerP9FEPackagePCc": "0x8018786c",
+    "GetNumDevices__C14CDeviceManager": "0x800d66b8",
+    "EnableButton__14PackageHandlerP9FEPackagePCc": "0x8018780c",
+    "FindObjectByName__9FEPackagePCc": "0x80051238",
+    "SetCurrentButton__9FEPackageP7FEngineP8FEObjectb": "0x80051c44"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

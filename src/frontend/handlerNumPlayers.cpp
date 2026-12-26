@@ -1,7 +1,12 @@
 // HandlerNumPlayers, the player-count menu; see docs/Frontend.md.
+#include "FEString.h"
+#include "profile.h"
+#include <map>
+#include "FESimpleImage.h"
 #include "PackageHandlers.h"
 #include "GameSettings.h"
 #include "Shell.h"
+
 // The low four bits hold one bit per player; the upper bits of these bytes are kept.
 static inline void ClearPlayerBits(unsigned char &bits) {
     int value = bits;
