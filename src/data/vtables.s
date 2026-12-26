@@ -1478,17 +1478,6 @@ begin_table _vt.22HandlerOnlineFavorites
     method HandleSoundEvent__14PackageHandlerUiP8FEObject
 end_table _vt.22HandlerOnlineFavorites
 
-begin_table _vt.14CSaveGamePopup
-    method _._14CSaveGamePopup
-    method Update__14CSaveGamePopupf
-    method Draw__14CSaveGamePopup
-    method ProcessUIEvent__14CSaveGamePopupUiUiP8FEObjectP9FEPackage
-    method ProcessSoundEvent__14CSaveGamePopupUiUiP8FEObjectP9FEPackage
-    method OnUIEvent__14CSaveGamePopupUiP8FEObject
-    method OnSoundEvent__14CSaveGamePopupUiP8FEObject
-    method OnPush__14CSaveGamePopup
-end_table _vt.14CSaveGamePopup
-
 begin_table _vt.11CMemoryCard
     method _._11CMemoryCard
     method TellTheGamecubeToShutUp__11CMemoryCardb

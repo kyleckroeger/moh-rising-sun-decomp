@@ -377,7 +377,7 @@ class SavePopupTests(unittest.TestCase):
         for case in cases:
             with self.subTest(case=case):self.assertEqual(ppc.normalized(fn(Run(),case)),ppc.normalized(fn(Run(native),case)))
 
-    def test_wrap(self):self.cases('savepopup_setstring',itertools.product([None,'','a','a'*80,' '*45,'hello world '*12,'a\xa0b '*25,'A'*37+' '+'B'*40,'語文 '+ 'x '*70],[0,1]),text_wrap)
+    def test_wrap(self):self.cases('frontend_SaveGameCore',itertools.product([None,'','a','a'*80,' '*45,'hello world '*12,'a\xa0b '*25,'A'*37+' '+'B'*40,'語文 '+ 'x '*70],[0,1]),text_wrap)
     def test_ui(self):self.cases('memcardpopup_ui',itertools.product([0,1],['Pad_Button%d'%i for i in range(4)]+['Other'],[0,1]),popup_ui)
     def test_push(self):self.cases('memcardpopup_push',range(32),popup_push)
     def test_display(self):self.cases('frontend_MemoryCardPopup',itertools.product([0,5,10,15],range(16),[0,1]),popup_display)
@@ -390,10 +390,10 @@ class SavePopupTests(unittest.TestCase):
     def test_card_start(self):self.cases('mcgc_issue_start',itertools.product([0,1,32],[-4,0,8]),card_start)
     def test_card_destructor(self):self.cases('mcgc_destructor',itertools.product([0,1,2,3],[-4,0,8]),card_destructor)
     def test_scan(self):self.cases('mc_scan_visibly',itertools.product([-1,0,1,2],[(0,0),(1,0),(0,1),(1,1)],[None,'Scanning %s','Plain text','%s + %s'],[-4,0,8]),scan)
-    def test_stack(self):self.cases('savepopup_stack',itertools.product([0,1,3],[-4,0,8]),stack)
-    def test_draw(self):self.cases('savepopup_draw',itertools.product([0,1],[0,1],[0,1,16,32,33],[0,1],[0.75,1.0]),draw)
-    def test_wait_list_insertion(self):self.cases('savepopup_wait',[(1,1,0,3,20,a,True) for a in [-4,0,8]],frame_wait)
-    def test_wait(self):self.cases('savepopup_wait',itertools.product([0,1],[0,1],[0,1],[1,3],[0,19,20,-20],[-4,0,8]),frame_wait)
+    def test_stack(self):self.cases('frontend_SaveGameCore',itertools.product([0,1,3],[-4,0,8]),stack)
+    def test_draw(self):self.cases('frontend_SaveGameCore',itertools.product([0,1],[0,1],[0,1,16,32,33],[0,1],[0.75,1.0]),draw)
+    def test_wait_list_insertion(self):self.cases('frontend_SaveGameCore',[(1,1,0,3,20,a,True) for a in [-4,0,8]],frame_wait)
+    def test_wait(self):self.cases('frontend_SaveGameCore',itertools.product([0,1],[0,1],[0,1],[1,3],[0,19,20,-20],[-4,0,8]),frame_wait)
 
 
 if __name__=='__main__':unittest.main()

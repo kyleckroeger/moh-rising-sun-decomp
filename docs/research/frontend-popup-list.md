@@ -30,10 +30,10 @@ in five fragments reproduce **1,096 exact code bytes**:
 
 | Fragment | Functions | Code bytes |
 | --- | ---: | ---: |
-| `savepopup_background` | Enable, disable and query the background | 44 |
-| `savepopup_lifecycle` | `CSaveGamePopup` constructor and destructor | 556 |
-| `savepopup_update` | `CSaveGamePopup::Update` | 132 |
-| `savepopup_events` | UI and sound event forwarding | 112 |
+| `frontend_SaveGameCore` | Enable, disable and query the background | 44 |
+| `frontend_SaveGameCore` | `CSaveGamePopup` constructor and destructor | 556 |
+| `frontend_SaveGameCore` | `CSaveGamePopup::Update` | 132 |
+| `frontend_SaveGameCore` | UI and sound event forwarding | 112 |
 | `frontend_handlerOnlineFavorites` | `HandlerOnlineFavorites::RemoveDuplicates` | 252 |
 
 The other **15 functions / 4,512 bytes** are maintained partial source. The
