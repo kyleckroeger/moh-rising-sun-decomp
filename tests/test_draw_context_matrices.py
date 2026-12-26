@@ -101,9 +101,9 @@ class DrawContextMatrices(unittest.TestCase):
         return r.trace, memory(r, CAM, 0x2b0)
 
     def test_rotations(self):
-        lights = native('light_transforms')
+        lights = native('light')
         if not (lights / 'compiled.elf').exists():
-            self.skipTest('Build light_transforms first')
+            self.skipTest('Build light first')
         for method, axis in (('Pitch', (1, 0, 0)), ('Roll', (0, 1, 0)), ('Yaw', (0, 0, 1))):
             for initialized in (0, 1):
                 for light, path in ((False, self.angles), (True, lights)):

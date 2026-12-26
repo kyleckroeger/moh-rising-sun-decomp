@@ -56,7 +56,6 @@
     ".rodata.pool_802a6e40": ["0x802a6e40", 292, null],
     ".rodata.pool_802a7730": ["0x802a7730", 108, null],
     ".rodata.pool_802a7820": ["0x802a7820", 24, null],
-    ".rodata.pool_802a78a0": ["0x802a78a0", 164, null],
     ".rodata.pool_802a7a58": ["0x802a7a58", 12, null],
     ".rodata.pool_802a7c10": ["0x802a7c10", 96, null],
     ".rodata.pool_802a7d14": ["0x802a7d14", 264, null],
@@ -202,9 +201,6 @@
     ".data._vt.15CAnimatedPlayer": ["0x802e7410", 928],
     ".data._vt.16CDrawContextEAGL": ["0x802e86e0", 56],
     ".data._vt.12CDrawContext": ["0x802e8718", 56],
-    ".data._vt.17CAnimLightManager": ["0x802e8770", 552],
-    ".data._vt.18CPropertyAnimLight": ["0x802e8c70", 728],
-    ".data._vt.6CLight": ["0x802e8f48", 728],
     ".data._vt.9IObserver": ["0x802e9aa0", 48],
     ".data._vt.8ISubject": ["0x802e9ad0", 40],
     ".data._vt.13IDestructible": ["0x802e9af8", 40],
@@ -300,7 +296,6 @@
   "gameplay": {
     ".data.g_theCollisionTable": ["0x802c1cf4", 1035],
     ".data.Aim_Response": ["0x802c23a0", 168],
-    ".data.g_DefaultLights": ["0x802c4b54", 192],
     ".data._Q28EAGLAnim17MemoryPoolManager.gFreeListSize": ["0x802d2e60", 50]
   },
   "constants": {
@@ -393,7 +388,6 @@
     ".data.sParamBlock": ["0x802c4b10", 16],
     ".data.sVertices": ["0x802c4b20", 32],
     ".data.initialized": ["0x802c4b40", 4],
-    ".data.g_bReady_802c4b50": ["0x802c4b50", 4, "g_bReady"],
     ".data.g_bMathFunRandomSeeded": ["0x802c4d40", 4],
     ".data._16CDestructorQueue.sm_pSingleton": ["0x802c4d58", 4],
     ".data.g_bIsRubberGrenadeCheatEnabled": ["0x802c4d78", 4],

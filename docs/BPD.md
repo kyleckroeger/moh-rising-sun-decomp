@@ -21,7 +21,7 @@ for GameCube evidence, and no original files or dumps are included.
 | `propdat` | `FreePropertyMemory` | 1 | 124 |
 | `propdat` | `offsetPtr<void *>` | 1 | 24 |
 | `propdat` | `offsetPtr<void/unsigned long/float/PropPlane4/BPDLight>` | 5 | 120 |
-| `light_register` | `CLight::Register` | 1 | 20 |
+| `light` | `CLight::Register` | 1 | 20 |
 | `endian`, `endian` | Unsigned scalar conversion | 2 | 80 |
 | `endian_prop_vector`, `propdat` | Point and untyped pointers | 2 | 88 |
 | `propdat` | Header and property table conversions | 12 | 528 |

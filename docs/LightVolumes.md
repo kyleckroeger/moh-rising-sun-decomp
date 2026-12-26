@@ -77,14 +77,12 @@ The AI-assisted `CLight::SetLightBlock` fragment at `0x8012f6dc` now matches
 all 1,924 bytes under the existing `light.cpp` compiler settings. The build
 also verifies 48 bytes of constants at `0x802a794c` and the named 112-byte
 BSS object at `0x8032d1e0`. The temporary color constructor takes RGB and
-alpha while storing alpha first. The final block stores RGBA. The scoped
-`memset` declaration accounts for the CR1 clear before the three-argument
-call. The visible-list view covers the pointer and count. Its intervening
+alpha while storing alpha first. The final block stores RGBA. A
+direction that starts as `{0.0f}` gives the original's `memset` call. The visible-list view covers the pointer and count. Its intervening
 word remains opaque. The original/native checks in `test_scene_response.py`
 exercise attenuation, clamping and unused slots with stubbed callees.
 
-Its private helper `Clamp0to1` (`0x8012f6a8`, local to `light.cpp`) is accepted as
-the `light_clamp` fragment with its two constants at `0x802a7944`: values above
+Its private helper `Clamp0to1` (`0x8012f6a8`, local to `light.cpp`) has its two constants at `0x802a7944`: values above
 1.0 become 1.0, values from 0.0 up are kept, and the rest become 0.0. The output
 block is the private 112-byte `g_MOHLightBlock`.
 
@@ -136,17 +134,8 @@ for slots 1-88 and adds `GetPropertyID` at slot 89. `CPropertyAnimLight`
 initializes the matrix at `+0x40`, and stores the color at `+0xc8`-`+0xd4`, a
 float at `+0xd8` and the radius at `+0xdc`. Only the observed prefix is modeled.
 
-| Manifest | Functions | Code bytes | Generated data |
-| --- | --- | ---: | --- |
-| `light_destroy` | `CLight::Destroy` (empty) | 4 | None |
-| `light_register` | `Register` saves the pattern pointer and count in the original manager | 20 | None |
-| `light_default_volume` | `GetDefaultLightVolume` returns the global `g_DefaultLightVolume` | 12 | None |
-| `light_transforms` | `AttemptUpdate`, `CommitUpdate` (empty), `Attach`, `Detach`, `IsVisible`, `Reset`, `PreTransform`, `Transform`, `SetTMLocalToWorld`, `SetPosition`, `SetBasis`, `Move`, `Rotate`, `Pitch`, `Roll`, `Yaw`, `Orthonormalize`, `GetTMLocalToWorld`, `GetPosition`, `GetRightward`, `GetForward`, `GetUpward`, `CPropertyAnimLight` constructor | 2,248 | 64 bytes at `0x802a79c0` |
-| `anim_light` | `CPropertyAnimLight` destructor, `InitFromProperty`, `Destroy` | 112 | None |
-| `instanced_anim_light` | `CInstancedAnimLight` constructor and `Destroy` | 120 | None |
-| `light_ids` | `GetPropertyID` (both), `AsLight` (both) | 28 | None |
-| `light_mark_destruction` | `CLight::MarkForDestruction` | 92 | None |
-| `anim_light_pools` | `CAnimLightManager::Destroy` (both overloads) | 192 | None |
+All of it is one file, `src/lighting/light.cpp`, unit `light`. It owns the two default globals, the block, the light
+manager, its constants and the class tables of the light classes.
 
 The transform wrappers apply the matching `CMatrix` method to the matrix at
 `+0x40`, like the camera's, without its validity flags. The axis getters assign

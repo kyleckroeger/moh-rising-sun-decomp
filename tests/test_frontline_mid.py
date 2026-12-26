@@ -272,7 +272,7 @@ class FrontlineMid(unittest.TestCase):
             return r.rf(obj + 220, 1)[0], r.rd(obj + 224), r.rd(obj + 228), r.trace
 
         for radius in (128, 0, -16):
-            result = self.compare("light_transforms", execute)
+            result = self.compare("light", execute)
             self.assertEqual(
                 result, (radius / 16, rec, 0x7FFF, [("pos", 1.5, -2.0, 4.25, 1.0)])
             )

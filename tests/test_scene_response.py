@@ -103,7 +103,7 @@ class SceneResponse(unittest.TestCase):
             self.assertEqual(r.rf(block + 64, 4), (0, 0.5, 0, 1))
             return memory(r, block, 112)
 
-        self.check('lighting_LightBlock', execute)
+        self.check('light', execute)
 
     def test_bump_event_categories(self):
         def execute(r):

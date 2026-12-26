@@ -6,23 +6,8 @@
 #include "SceneNode.h"
 #include "BPD.h"
 #include "Color.h"
-
-// Four floats: 0-255 color components and a fourth word. Assignment copies the
-// four floats individually, as CPropertyAnimLight::BeginUpdate's copy shows. The
-// type and member names are descriptive.
-class LightColor {
-  public:
-    float r, g, b, a;
-    LightColor() {}
-    LightColor(float ar, float ag, float ab, float aa) : r(ar), g(ag), b(ab), a(aa) {}
-    LightColor &operator=(const LightColor &o) {
-        r = o.r;
-        g = o.g;
-        b = o.b;
-        a = o.a;
-        return *this;
-    }
-};
+#include "FreePool.h"
+#include "LightColor.h"
 
 // CLight's table at 0x802e8f48 follows the IMovingSceneNode slot map and adds
 // GetPropertyID at slot 89. Field names are descriptive. Later storage is still unresolved.
@@ -56,6 +41,10 @@ class CLight : public IMovingSceneNode {
     void Destroy();
     void AttemptUpdate(float);
     void CommitUpdate();
+#ifdef GAME_WHOLE_FILE
+    CVector3 RemovedFunction1() const; // Stand-ins; see light.cpp.
+    CVector3 RemovedFunction2() const;
+#endif
     void Reset();
     void PreTransform(const CMatrix &);
     void Transform(const CMatrix &);
@@ -76,9 +65,15 @@ class CLight : public IMovingSceneNode {
     void GetForward(CVector3 &) const;
     void GetUpward(CVector3 &) const;
     int IsVisible(CDrawContext &) const;
+#ifdef GAME_WHOLE_FILE
+    virtual int GetPropertyID() { return 0; }
+    CLight *AsLight() { return this; }
+    const CLight *AsLight() const { return this; }
+#else
     CLight *AsLight();
     const CLight *AsLight() const;
     virtual int GetPropertyID();
+#endif
 };
 
 class CPropertyAnimLight : public CLight {
@@ -95,27 +90,24 @@ class CPropertyAnimLight : public CLight {
     void InitFromProperty();
     void Destroy();
     void BeginUpdate(float);
+#ifdef GAME_WHOLE_FILE
+    int GetPropertyID() { return record->core.field38; }
+#else
     int GetPropertyID();
+#endif
 };
 
 class CInstancedAnimLight;
-// A 20-byte free-list pool with the same shape as g_particleSystemList: storage,
-// used head, free head, capacity and count. Names are descriptive.
-struct AnimLightPool {
-    AnimLightPool() : storage(0), active(0), free(0), capacity(0), count(0) {}
-    CPropertyAnimLight *storage;
-    CPropertyAnimLight *active;
-    CPropertyAnimLight *free;
-    int capacity;
-    int count;
-};
+typedef FreePool<CPropertyAnimLight> AnimLightPool;
 
 // Scoped view: registered patterns at +0x38/+0x3c, the scene at +0x40, and pools at +0x44
 // (instanced lights) and +0x58 (property lights).
 class CAnimLightManager : public ISceneNode {
   public:
     CAnimLightManager();
+#ifndef GAME_WHOLE_FILE // The original's destructor is the implicit one, in linker-once storage.
     virtual ~CAnimLightManager();
+#endif
     void *patterns;
     int patternCount;
     CScene *scene; // +0x40

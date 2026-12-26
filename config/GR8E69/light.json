@@ -1,0 +1,636 @@
+{
+  "id": "light",
+  "source": "src/lighting/light.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8012f6a8",
+      "size": 8368
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a78a0",
+      "size": 440
+    },
+    {
+      "name": ".data",
+      "address": "0x802c4b50",
+      "size": 244
+    },
+    {
+      "name": ".bss",
+      "address": "0x8032d170",
+      "size": 224,
+      "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.19CInstancedAnimLight",
+      "address": "0x802e8998",
+      "size": 728,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.12CDestroyByID",
+      "address": "0x802e8750",
+      "size": 32,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.17CAnimLightManager",
+      "address": "0x802e8770",
+      "size": 552,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.18CPropertyAnimLight",
+      "address": "0x802e8c70",
+      "size": 728,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.6CLight",
+      "address": "0x802e8f48",
+      "size": 728,
+      "target_name": ".data"
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295aa0",
+      "size": 4
+    },
+    {
+      "name": ".gnu.linkonce.t._._17CAnimLightManager",
+      "address": "0x80288de4",
+      "size": 48,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._12CDestroyByID",
+      "address": "0x80288e14",
+      "size": 52,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Visit__12CDestroyByIDR10ISceneNode",
+      "address": "0x80288e48",
+      "size": 160,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._19CInstancedAnimLight",
+      "address": "0x80288dc4",
+      "size": 32,
+      "target_name": ".text"
+    }
+  ],
+  "functions": [
+    {
+      "name": "Clamp0to1__FRCf",
+      "address": "0x8012f6a8",
+      "size": 52,
+      "binding": 0
+    },
+    {
+      "name": "SetLightBlock__6CLightP14BPDLightVolumeP12CDrawContextf",
+      "address": "0x8012f6dc",
+      "size": 1924,
+      "binding": 1
+    },
+    {
+      "name": "InitClass__6CLightP6CScene",
+      "address": "0x8012fe60",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "ShutdownClass__6CLight",
+      "address": "0x8012feac",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "ResetClass__6CLight",
+      "address": "0x8012feec",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "Register__6CLightPvi",
+      "address": "0x8012ff14",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "Create__6CLightUi",
+      "address": "0x8012ff28",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "Create__6CLightPv",
+      "address": "0x8012ff54",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "Destroy__6CLight",
+      "address": "0x8012ff80",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "DestroyByPropertyID__6CLightUi",
+      "address": "0x8012ff84",
+      "size": 116,
+      "binding": 1
+    },
+    {
+      "name": "MarkForDestruction__6CLighti",
+      "address": "0x8012fff8",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "HandleEvent__6CLightP8ISubject13ESubjectEvent",
+      "address": "0x80130054",
+      "size": 220,
+      "binding": 1
+    },
+    {
+      "name": "GetDefaultLightVolume__6CLight",
+      "address": "0x80130130",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "SetDefaultLight__6CLightQ26CLight14EDefaultLightsRC8CVector3G6CColorf",
+      "address": "0x8013013c",
+      "size": 372,
+      "binding": 1
+    },
+    {
+      "name": "__6CLight",
+      "address": "0x801302b0",
+      "size": 248,
+      "binding": 1
+    },
+    {
+      "name": "_._6CLight",
+      "address": "0x801303a8",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "BeginUpdate__6CLightf",
+      "address": "0x801303d8",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "AttemptUpdate__6CLightf",
+      "address": "0x80130450",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "CommitUpdate__6CLight",
+      "address": "0x80130454",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "Attach__6CLightR10ISceneNodeP7CMatrixUi",
+      "address": "0x80130458",
+      "size": 228,
+      "binding": 1
+    },
+    {
+      "name": "Detach__6CLight",
+      "address": "0x8013053c",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "IsVisible__C6CLightR12CDrawContext",
+      "address": "0x80130588",
+      "size": 168,
+      "binding": 1
+    },
+    {
+      "name": "Reset__6CLight",
+      "address": "0x80130630",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "PreTransform__6CLightRC7CMatrix",
+      "address": "0x80130658",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "Transform__6CLightRC7CMatrix",
+      "address": "0x801306a4",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "SetTMLocalToWorld__6CLightRC7CMatrix",
+      "address": "0x801306f0",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "SetPosition__6CLightRC8CVector3",
+      "address": "0x80130714",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "SetBasis__6CLightRC8CVector3N21",
+      "address": "0x80130738",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "Move__6CLightRC8CVector3",
+      "address": "0x80130788",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "Rotate__6CLightRC8CVector3f",
+      "address": "0x801307ac",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "Pitch__6CLightf",
+      "address": "0x801307d0",
+      "size": 252,
+      "binding": 1
+    },
+    {
+      "name": "Roll__6CLightf",
+      "address": "0x801308cc",
+      "size": 252,
+      "binding": 1
+    },
+    {
+      "name": "Yaw__6CLightf",
+      "address": "0x801309c8",
+      "size": 252,
+      "binding": 1
+    },
+    {
+      "name": "Orthonormalize__6CLight",
+      "address": "0x80130ac4",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "GetTMLocalToWorld__C6CLightR7CMatrix",
+      "address": "0x80130ae8",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "GetPosition__C6CLightR8CVector3",
+      "address": "0x80130b14",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "GetRightward__C6CLightR8CVector3",
+      "address": "0x80130b64",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "GetForward__C6CLightR8CVector3",
+      "address": "0x80130bb4",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "GetUpward__C6CLightR8CVector3",
+      "address": "0x80130c04",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "__18CPropertyAnimLightP24MOH_animatedLight_Struct",
+      "address": "0x80130c54",
+      "size": 196,
+      "binding": 1
+    },
+    {
+      "name": "_._18CPropertyAnimLight",
+      "address": "0x80130d18",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "InitFromProperty__18CPropertyAnimLight",
+      "address": "0x80130d48",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "Destroy__18CPropertyAnimLight",
+      "address": "0x80130d4c",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "BeginUpdate__18CPropertyAnimLightf",
+      "address": "0x80130d88",
+      "size": 572,
+      "binding": 1
+    },
+    {
+      "name": "__19CInstancedAnimLightP24MOH_animatedLight_Struct",
+      "address": "0x80130fc4",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "Destroy__19CInstancedAnimLight",
+      "address": "0x80131000",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "__17CAnimLightManager",
+      "address": "0x8013103c",
+      "size": 140,
+      "binding": 1
+    },
+    {
+      "name": "InitClass__17CAnimLightManagerP6CScene",
+      "address": "0x801310c8",
+      "size": 344,
+      "binding": 1
+    },
+    {
+      "name": "ShutdownClass__17CAnimLightManager",
+      "address": "0x80131220",
+      "size": 188,
+      "binding": 1
+    },
+    {
+      "name": "ResetClass__17CAnimLightManager",
+      "address": "0x801312dc",
+      "size": 352,
+      "binding": 1
+    },
+    {
+      "name": "Create__17CAnimLightManagerUi",
+      "address": "0x8013143c",
+      "size": 224,
+      "binding": 1
+    },
+    {
+      "name": "Create__17CAnimLightManagerP24MOH_animatedLight_Struct",
+      "address": "0x8013151c",
+      "size": 148,
+      "binding": 1
+    },
+    {
+      "name": "Destroy__17CAnimLightManagerP19CInstancedAnimLight",
+      "address": "0x801315b0",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "Destroy__17CAnimLightManagerP18CPropertyAnimLight",
+      "address": "0x80131610",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x80131670",
+      "size": 160,
+      "binding": 0
+    },
+    {
+      "name": "GetPropertyID__6CLight",
+      "address": "0x80131710",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AsLight__6CLight",
+      "address": "0x80131718",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "AsLight__C6CLight",
+      "address": "0x8013171c",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "GetPropertyID__18CPropertyAnimLight",
+      "address": "0x80131720",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "_GLOBAL_.I.g_DefaultLights",
+      "address": "0x8013172c",
+      "size": 44,
+      "binding": 0
+    },
+    {
+      "name": "_._19CInstancedAnimLight",
+      "address": "0x80288dc4",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "_._17CAnimLightManager",
+      "address": "0x80288de4",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "_._12CDestroyByID",
+      "address": "0x80288e14",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Visit__12CDestroyByIDR10ISceneNode",
+      "address": "0x80288e48",
+      "size": 160,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "DistanceSquared__C8CVector3RC8CVector3": "0x8007bdac",
+    "sqrtf": "0x80270538",
+    "memset": "0x80266778",
+    "RegisterVar__Q24EAGL13DynamicLoaderPCcPv": "0x801eb030",
+    "UnRegisterVar__Q24EAGL13DynamicLoaderPCc": "0x801eb060",
+    "g_scene": "0x803e6d90",
+    "VisitAllLights__6CSceneRQ23dwit8IVisitor1Z10ISceneNode": "0x80147a8c",
+    "_vt.Q23dwit8IVisitor1Z10ISceneNode": "0x802e18a8",
+    "IsNodeInScene__C6CScenePC10ISceneNode": "0x8014ac34",
+    "Remove__6CSceneR10ISceneNode": "0x80146e9c",
+    "MarkForDestruction__8ISubjecti": "0x8014ad2c",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "_vt.9IObserver": "0x802e9aa0",
+    "_._9IObserver": "0x8014ad64",
+    "_7CMatrix.s_TempMat": "0x802fbf00",
+    "__as__7CMatrixRC7CMatrix": "0x8007aa38",
+    "Multiply__7CMatrixRC7CMatrixT1": "0x802794b8",
+    "AddObserver__8ISubjectP9IObserver": "0x8014ae44",
+    "Add__6CSceneR10ISceneNodeP10ISceneNode": "0x80146e08",
+    "_vt.10CVolSphere": "0x802e9520",
+    "TestVisibility__C10CVolSphereR12CDrawContext": "0x801377f0",
+    "SetPos__7CMatrixRC8CVector3": "0x8007ae7c",
+    "SetRight__7CMatrixRC8CVector3": "0x8007ae28",
+    "SetFront__7CMatrixRC8CVector3": "0x8007ae44",
+    "SetUp__7CMatrixRC8CVector3": "0x8007ae60",
+    "Translate__7CMatrixRC8CVector3": "0x8007af2c",
+    "Rotate__7CMatrixRC8CVector3f": "0x8007af60",
+    "BuildRot__7CMatrixRC8CVector3f": "0x8007ab7c",
+    "Orthonormalize__7CMatrix": "0x8007b5a4",
+    "DWI_alloc": "0x801a8670",
+    "DWI_free": "0x801a8894",
+    "Destroy__13IDestructible": "0x8014b2f4",
+    "HandleEvent__9IObserverP8ISubject13ESubjectEvent": "0x8014ae84",
+    "__builtin_delete": "0x801a8990"
+  },
+  "discarded_functions": [
+    "RemovedFunction1__C6CLight",
+    "RemovedFunction2__C6CLight"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "light.cpp",
+  "original_file_index": 1286,
+  "weak_copies": [
+    "ApplyForceTo__16IMovingSceneNodeRC8CVector3f",
+    "AsAnimObject__10ISceneNode",
+    "AsAnimObject__C10ISceneNode",
+    "AsAnimatedPlayerObject__10ISceneNode",
+    "AsAnimatedPlayerObject__C10ISceneNode",
+    "AsBotObject__10ISceneNode",
+    "AsBotObject__C10ISceneNode",
+    "AsBullet__10ISceneNode",
+    "AsBullet__C10ISceneNode",
+    "AsCollisionVolume__10ISceneNode",
+    "AsCollisionVolume__C10ISceneNode",
+    "AsHierObject__10ISceneNode",
+    "AsHierObject__C10ISceneNode",
+    "AsLight__10ISceneNode",
+    "AsLight__C10ISceneNode",
+    "AsMovingNode__10ISceneNode",
+    "AsMovingNode__16IMovingSceneNode",
+    "AsMovingNode__C10ISceneNode",
+    "AsMovingNode__C16IMovingSceneNode",
+    "AsPlayerObject__10ISceneNode",
+    "AsPlayerObject__C10ISceneNode",
+    "AsPlayerWeaponObject__10ISceneNode",
+    "AsPlayerWeaponObject__C10ISceneNode",
+    "AsProjector__10ISceneNode",
+    "AsProjector__C10ISceneNode",
+    "AsSoldierObject__10ISceneNode",
+    "AsSoldierObject__C10ISceneNode",
+    "AsStaticObject__10ISceneNode",
+    "AsStaticObject__C10ISceneNode",
+    "AsWorldObject__10ISceneNode",
+    "AsWorldObject__C10ISceneNode",
+    "Attach__10ISceneNodeR10ISceneNodeP7CMatrixUi",
+    "AttemptUpdate__10ISceneNodef",
+    "BeginUpdate__10ISceneNodef",
+    "CommitAI__10ISceneNode",
+    "CommitUpdate__10ISceneNode",
+    "Constrain__10ISceneNodef",
+    "Create__C7IVolume",
+    "Detach__10ISceneNode",
+    "Draw__10ISceneNodeR12CDrawContext",
+    "EnterLightVolume__16IMovingSceneNodeP14BPDLightVolume",
+    "ExitLightVolume__16IMovingSceneNodeP14BPDLightVolume",
+    "GetAIDoodad__10ISceneNode",
+    "GetAIDoodad__C10ISceneNode",
+    "GetAIObject__10ISceneNode",
+    "GetAttachedLight__C10ISceneNode",
+    "GetCentroid__C10ISceneNodeR8CVector3",
+    "GetCollisionId__C10ISceneNode",
+    "GetExtents__C7IVolumeR8CVector3T1",
+    "GetForward__C10ISceneNodeR8CVector3",
+    "GetLightVolume__16IMovingSceneNode",
+    "GetLocalBoundingVolume__C10ISceneNodeQ210ISceneNode11EVolumeType",
+    "GetName__16IMovingSceneNode",
+    "GetPlayerIndex__16IMovingSceneNode",
+    "GetPosition__C10ISceneNodeR8CVector3",
+    "GetRadius__C7IVolume",
+    "GetRightward__C10ISceneNodeR8CVector3",
+    "GetScriptObject__C10ISceneNode",
+    "GetSlot__7CMatrixUi",
+    "GetTMLocalToWorld__C10ISceneNodeR7CMatrix",
+    "GetTeam__16IMovingSceneNode",
+    "GetUpward__C10ISceneNodeR8CVector3",
+    "GetWorldBoundingVolume__C10ISceneNodeQ210ISceneNode11EVolumeType",
+    "GetWorldLinearVelocity__C10ISceneNode",
+    "Halt__16IMovingSceneNode",
+    "HandleBulletCollision__10ISceneNodeP7CBulletRC10CCollision",
+    "IsDrawEnabled__C10ISceneNode",
+    "IsVisible__C10ISceneNodeR12CDrawContext",
+    "OnCollision__10ISceneNodeRC10CCollision",
+    "PostUpdate__10ISceneNodef",
+    "SerializeSaveData__10ISceneNode",
+    "SetAttachedLight__10ISceneNodeP6CLightRC8CVector3",
+    "SetCollisionId__10ISceneNode7EClsnId",
+    "SetDrawEnabled__10ISceneNodeb",
+    "SetLightVolumeTransitionDuration__16IMovingSceneNodef",
+    "SetRadius__7IVolumef",
+    "TestCollision__C7IVolumeRC10CCDBObjectR10CCollisionb",
+    "TestCollision__C7IVolumeRC10CVolSphereR10CCollisionb",
+    "TestCollision__C7IVolumeRC11CVolCapsuleR10CCollisionb",
+    "TestCollision__C7IVolumeRC12CWorldVolumeR10CCollisionb",
+    "TestCollision__C7IVolumeRC15CAnimatedVolumeR10CCollisionb",
+    "TestCollision__C7IVolumeRC6CLine3R10CCollisionb",
+    "TestCollision__C7IVolumeRC6CPlaneR10CCollisionb",
+    "TestCollision__C7IVolumeRC7CVolBoxR10CCollisionb",
+    "TestCollision__C7IVolumeRC7IVolumeR10CCollisionb",
+    "TestCollision__C7IVolumeRC8CVector3R10CCollisionb",
+    "TestCollision__C7IVolumeRC9CTriangleR10CCollisionb",
+    "TestCollision__C7IVolumeRC9CVolFiberR10CCollisionb",
+    "TestVisibility__C7IVolumeR12CDrawContext",
+    "TransformedCopy__7IVolumeRC7IVolumeRC7CMatrix",
+    "TriggerScriptEvent__10ISceneNodeiPvb",
+    "UpdateAI__10ISceneNodef",
+    "UpdateCollisionVolumes__10ISceneNode",
+    "_._10ISceneNode",
+    "_._7IVolume",
+    "_vt.10ISceneNode",
+    "_vt.7IVolume"
+  ]
+}

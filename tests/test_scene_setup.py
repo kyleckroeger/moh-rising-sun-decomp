@@ -44,7 +44,7 @@ class SceneSetup(unittest.TestCase):
             (3, 2, 0, 4, 2, 0, False),
         ]:
             with self.subTest(mode=mode, frame=frame, ticks=ticks):
-                self.check('lighting_AnimLightUpdate', run)
+                self.check('light', run)
 
     def test_light_events(self):
         def run(r):
@@ -62,7 +62,7 @@ class SceneSetup(unittest.TestCase):
 
         for event, expected in [(1, [('init',), ('matrix', OBJ, 77)]),
                                 (8, [('detach',), ('mark', 3)]), (3, [])]:
-            self.check('lighting_HandleEvent', run)
+            self.check('light', run)
 
     def test_property_id_visitor(self):
         def run(r):
@@ -77,7 +77,7 @@ class SceneSetup(unittest.TestCase):
             return result, r.trace
 
         for light, prop, found in [(False, 9, 0), (True, 2, 0), (True, 9, 1)]:
-            self.check('lighting_LightVisitor', run)
+            self.check('light', run)
 
     def test_bot_init(self):
         def run(r):

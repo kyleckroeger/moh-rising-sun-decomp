@@ -1,7 +1,9 @@
 #ifndef GAME_LIGHT_VISITOR_H
 #define GAME_LIGHT_VISITOR_H
 // AI-assisted reconstruction from GR8E69. See docs/LightVolumes.md.
+#ifndef GAME_WHOLE_FILE
 #pragma interface
+#endif
 #include "Light.h"
 
 class CDestroyByID : public dwi::IVisitor<ISceneNode> {

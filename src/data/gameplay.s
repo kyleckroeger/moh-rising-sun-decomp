@@ -83,23 +83,6 @@ begin_table Aim_Response
     .float 4.0,-0.044
 .size Aim_Response,.-Aim_Response
 
-# BPDLight records have no initial positional offset. The final word
-# has not been given a type in the corresponding BPD storage view.
-.macro default_light kind, y, z, grey
-    .long \kind
-    .float 0,0,0
-    .float 0,\y,\z
-    .float \grey,\grey,\grey
-    .float 1
-    .zero 4
-.endm
-begin_table g_DefaultLights
-    default_light 1,0,0,16
-    default_light 2,0,0,0
-    default_light 2,0,1,64
-    default_light 2,1,0,128
-.size g_DefaultLights,.-g_DefaultLights
-
 # The first matching pad entry wins. Keep the second occurrence of 120.
 .macro pad key, mask
     .short 0,\key

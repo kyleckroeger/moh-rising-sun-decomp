@@ -1122,65 +1122,6 @@ begin_table _vt.12CDrawContext
     method __pure_virtual
 end_table _vt.12CDrawContext
 
-begin_table _vt.17CAnimLightManager
-    scene_lifetime type=17CAnimLightManager
-    scene_begin
-    scene_collision
-    scene_commit
-    scene_bounds
-    scene_axes
-    scene_visibility
-    scene_script
-    scene_node_casts
-    scene_player_casts
-    scene_other_casts
-    scene_properties
-end_table _vt.17CAnimLightManager
-
-begin_table _vt.18CPropertyAnimLight
-    scene_lifetime mark=6CLight, type=18CPropertyAnimLight, destroy=18CPropertyAnimLight, event=6CLight
-    scene_begin begin=18CPropertyAnimLight
-    scene_collision attempt=6CLight
-    scene_commit commit=6CLight, attach=6CLight, detach=6CLight
-    scene_bounds transform=6CLight
-    scene_axes position=6CLight, right=6CLight, forward=6CLight, up=6CLight
-    scene_visibility visible=6CLight
-    scene_script
-    scene_node_casts moving=16IMovingSceneNode
-    scene_player_casts
-    scene_other_casts light=6CLight
-    scene_properties
-    moving_forces reset=6CLight
-    moving_transform set=6CLight, pre=6CLight, transform=6CLight, move=6CLight
-    moving_rotate rotate=6CLight, pitch=6CLight, roll=6CLight, yaw=6CLight
-    moving_basis position=6CLight, basis=6CLight, normalize=6CLight
-    moving_light
-    moving_player
-    method GetPropertyID__18CPropertyAnimLight
-end_table _vt.18CPropertyAnimLight
-
-begin_table _vt.6CLight
-    scene_lifetime mark=6CLight, type=6CLight, destroy=6CLight, event=6CLight
-    scene_begin begin=6CLight
-    scene_collision attempt=6CLight
-    scene_commit commit=6CLight, attach=6CLight, detach=6CLight
-    scene_bounds transform=6CLight
-    scene_axes position=6CLight, right=6CLight, forward=6CLight, up=6CLight
-    scene_visibility visible=6CLight
-    scene_script
-    scene_node_casts moving=16IMovingSceneNode
-    scene_player_casts
-    scene_other_casts light=6CLight
-    scene_properties
-    moving_forces reset=6CLight
-    moving_transform set=6CLight, pre=6CLight, transform=6CLight, move=6CLight
-    moving_rotate rotate=6CLight, pitch=6CLight, roll=6CLight, yaw=6CLight
-    moving_basis position=6CLight, basis=6CLight, normalize=6CLight
-    moving_light
-    moving_player
-    method GetPropertyID__6CLight
-end_table _vt.6CLight
-
 # Observers, weapons and effects
 
 begin_table _vt.9IObserver
