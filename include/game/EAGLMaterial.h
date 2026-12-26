@@ -30,6 +30,8 @@ public:
     int Init();
     RenderContext *NewRenderContext();
     void *operator new(unsigned int n) { return EAGLInternal::EAGLMalloc(n, 0); }
+    // Inferred: Screen.cpp's label stands in its pool, but the allocator is given no name.
+    void *operator new(unsigned int n, const char *) { return EAGLInternal::EAGLMalloc(n, 0); }
     static Device* Get();
     static void SetNewOverride(void *(*)(unsigned int, const char *));
     static void SetDeleteOverride(void (*)(void *, unsigned int));

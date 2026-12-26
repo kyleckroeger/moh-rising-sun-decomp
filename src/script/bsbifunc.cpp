@@ -7321,21 +7321,21 @@ void BIFunc_GetFogEnd(int **stack, void *) {
 void BIFunc_GetFogRed(int **stack, void *) {
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].stackAdjustment;
     union { float value; int bits; } result;
-    result.value = (g_fog.colour >> 24);
+    result.value = g_fog.GetColour().r;
     **stack = result.bits;
 }
 
 void BIFunc_GetFogGreen(int **stack, void *) {
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].stackAdjustment;
     union { float value; int bits; } result;
-    result.value = ((g_fog.colour >> 16) & 255);
+    result.value = g_fog.GetColour().g;
     **stack = result.bits;
 }
 
 void BIFunc_GetFogBlue(int **stack, void *) {
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].stackAdjustment;
     union { float value; int bits; } result;
-    result.value = ((g_fog.colour >> 8) & 255);
+    result.value = g_fog.GetColour().b;
     **stack = result.bits;
 }
 
@@ -7346,7 +7346,7 @@ void BIFunc_SetFogParams(int **stack, void *) {
     float r = *(float *)(*stack - (count - 3));
     float g = *(float *)(*stack - (count - 4));
     float b = *(float *)(*stack - (count - 5));
-    FogChannels c;
+    CColor c;
     if (r < 0.0f || g < 0.0f || !(b >= 0.0f)) {
         LevelFileContentsStruct_ *resource = TLT_FindNextResourceByType((TLTResourceID)27, 0);
         if (resource) {
@@ -7408,7 +7408,7 @@ void BIFunc_ReverseParticleVsTranslucentSorting(int **stack, void *) {
 void BIFunc_SetDefaultFogParams(int **stack, void *) {
     LevelFileContentsStruct_ *resource = TLT_FindNextResourceByType((TLTResourceID)27, 0);
     if (resource) {
-        FogChannels c;
+        CColor c;
         ReadChannels(resource, c);
         float start = *(float *)&resource->data[11]->value;
         float end = *(float *)&resource->data[12]->value;

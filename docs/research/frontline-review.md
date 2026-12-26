@@ -45,11 +45,11 @@ and verified linked bytes follow the separate [progress rules](../Progress.md).
 ## Screen, controller and weapon factory
 
 - The private symbols under `Screen.cpp` identify the previous screen,
-  wait frame and swap flag. [Flip and Wait](../../src/game/screen_swap.cpp)
+  wait frame and swap flag. [Flip and Wait](../../src/game/Screen.cpp)
   request a swap and wait while its value is exactly one. The wait path
   reads the frame counter twice. It converts the unsigned difference from
   the first read to float for the fader and saves the second read as the
-  next baseline. The [destructor](../../src/game/screen_dtor.cpp) restores
+  next baseline. The [destructor](../../src/game/Screen.cpp) restores
   the previous screen when releasing the active screen. Otherwise it
   clears a matching previous pointer.
 - The [device manager constructor](../../src/game/devicemgr.cpp) initializes

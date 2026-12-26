@@ -45,7 +45,7 @@ row reads (`GetRight`, `GetFront`, `GetUp`, `GetPos`) that return a row as a
 | Manifest | Original text start | Functions | Code bytes | Generated data |
 | --- | --- | ---: | ---: | --- |
 | `matrix` | `0x8007a9b4` | 25 | 4,324 | 92 bytes at `0x8029af9c`, 68 initialized bytes, 128 BSS bytes and a four-byte constructor entry |
-| `matrix_getslot` | `0x802790e0` | 1 | 92 | 8 bytes at `0x80299754` |
+| `Screen` | `0x802790e0` | 1 | 92 | 8 bytes at `0x80299754` |
 | `matrix_multiply` | `0x802794b8` | 1 | 836 | None |
 
 [`matrix.cpp`](../src/matrix/matrix.cpp) is one whole file built with `-ffast-math`. The manifest records every

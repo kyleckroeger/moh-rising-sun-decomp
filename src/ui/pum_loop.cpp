@@ -128,10 +128,6 @@ void PopUpMessageHandler::PopUpMessageHandler_Loop(float elapsed) {
 
     short newest = GetNewest(4);
     CColor saved;
-    saved.r = 0;
-    saved.g = 0;
-    saved.b = 0;
-    saved.a = 255;
     float savedX, savedY;
     if (g_bCoopMultiplayer) {
         font648->GetScale(savedX, savedY);

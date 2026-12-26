@@ -19,8 +19,8 @@ static inline void RestoreFogEnd(float end) {
     ContextExtension(EAGL::Device::Get()->GetCurrentRenderContext())->SetFogEnd(end);
 }
 
-static inline void RestoreFogColour(FogChannels c) {
-    g_fog.colour = *(unsigned int *)&c;
+static inline void RestoreFogColour(CColor c) {
+    g_fog.colour = c;
     EAGL::Colour colour;
     unsigned int a = (c.a >> 1);
     unsigned int b = (c.b >> 1);
@@ -38,7 +38,7 @@ void CGameSettings::RestoreSerializedData() {
         int players;
         SerializeValue(players, 4);
         for (int i = 0; i < g_NumPlayers; ++i) g_scene.GetPlayer(i)->RestoreSaveData();
-        FogChannels colour;
+        CColor colour;
         float start, end;
         SerializeValue(start);
         SerializeValue(end);

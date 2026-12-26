@@ -4,7 +4,7 @@
 // A scoped view of CScreen. Method names come from the original symbols; the compiler
 // places the table pointer at +100, after these members.
 #include "CMatrix.h"
-class CColor;
+#include "Color.h"
 // Parameter names are preserved by the constructor symbol. Values remain unidentified.
 enum EScreenWidth {};
 enum EFrameFormat {};
@@ -38,7 +38,7 @@ public:
     virtual int CaptureCB();
 
     bool clear;
-    unsigned int clearColor;
+    CColor clearColor;
     int field08;
     unsigned int width; // +0x0c
     int height;         // +0x10

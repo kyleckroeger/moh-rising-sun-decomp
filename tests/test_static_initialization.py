@@ -97,13 +97,13 @@ class StaticInitialization(unittest.TestCase):
         return r, entry["name"], addresses(unit)
 
     def test_screen_entry_and_fog(self):
-        r, entry, symbols = self.instance("ScreenEntry")
-        init = symbols[INIT]
+        r, entry, _ = self.instance("ScreenEntry")
+        init = int(manifest("ScreenEntry")["functions"][0]["address"], 16)
         r.callback(init, lambda: r.tracecall("init", r.rr(3), r.rr(4)))
         r.call(entry)
         self.assertEqual(r.trace, [("init", 1, 65535)])
 
-        binary = native("startup_Screen")
+        binary = native("Screen")
         if not (binary / "compiled.elf").exists():
             self.skipTest("Build the screen initializer comparison first")
         fog = ppc.symbols["g_fog"]["address"]

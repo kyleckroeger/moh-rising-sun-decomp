@@ -5,7 +5,7 @@
 #ifndef GAME_WHOLE_FILE
 #pragma interface // A fragment must not emit the class table; whole files emit weak copies of it.
 #endif
-#include "SceneNode.h"
+#include "ISceneNode.h"
 
 // Virtual slots 68-88, introduced after ISceneNode. No IMovingSceneNode table is
 // emitted; the order comes from derived tables such as IParticleSystem's.

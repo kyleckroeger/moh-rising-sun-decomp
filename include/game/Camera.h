@@ -8,7 +8,11 @@
 // Only the copy constructor is declared. Unnamed storage may belong to base classes.
 #include "CMatrix.h"
 #include "Frustum.h"
+#ifdef GAME_WHOLE_FILE
+#include "MovingSceneNode.h"
+#else
 #include "SceneNode.h"
+#endif
 struct BSObject;
 class CCamera : public IMovingSceneNode {
 public:

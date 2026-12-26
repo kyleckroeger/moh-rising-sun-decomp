@@ -28,7 +28,7 @@ void CGameSettings::StoreSaveData(bool serialize) {
         for (int i = 0; i < g_NumPlayers; i++) g_scene.GetPlayer(i)->StoreSaveData();
         float start = g_fog.start;
         float end = g_fog.end;
-        unsigned int colour = g_fog.colour;
+        CColor colour = g_fog.colour;
         SerializeValue(start);
         SerializeValue(end);
         SerializeValue(((unsigned char *)&colour)[0]);

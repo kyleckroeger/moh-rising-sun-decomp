@@ -1036,7 +1036,7 @@ context first requests a viewport, sets its color and shape and allocates
 576 bytes with flag 1024. The viewport at draw context +564 is released
 before virtual deletion. The device itself requests 20 bytes.
 
-[SetCurrent](../src/game/screen_eagl_current.cpp) handles loader format 1
+[SetCurrent](../src/game/Screen.cpp) handles loader format 1
 by selecting 512 × 528 and 50 ticks per second. The separate VI format
 switch selects NTSC, PAL or MPAL data. The PAL branch writes the width
 into a local copy but passes the original mode to the extension. The
@@ -1050,7 +1050,7 @@ The safe area, viewport setup and fog initialization now match.
 
 - The safe-area calculation rounds each edge toward zero. Its X inset
   literal at 0x8029956c precedes the double-aligned pool at 0x80299570.
-  [`CScreen::SetupSafeArea`](../src/game/screen_safe.cpp) matches 412 bytes
+  [`CScreen::SetupSafeArea`](../src/game/Screen.cpp) matches 412 bytes
   of code and 28 bytes of constants. Modeling both axes and their insets
   with a local single-float dimension type reproduces the original operand
   order. This type is inferred and leaves the screen layout unchanged.

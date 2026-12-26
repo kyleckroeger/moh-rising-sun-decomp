@@ -1,0 +1,1129 @@
+{
+  "id": "Screen",
+  "source": "src/game/Screen.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers",
+    "include"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8005b6d4",
+      "size": 5568
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80299500",
+      "size": 640
+    },
+    {
+      "name": ".data",
+      "address": "0x802c1b58",
+      "size": 88
+    },
+    {
+      "name": ".bss",
+      "address": "0x802fad40",
+      "size": 96,
+      "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.11CScreenEAGL",
+      "address": "0x802e1570",
+      "size": 136,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.10ISceneNode",
+      "address": "0x802e1680",
+      "size": 552,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.7CScreen",
+      "address": "0x802e15f8",
+      "size": 136,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._10ISceneNode",
+      "address": "0x8027913c",
+      "size": 48,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.GetSlot__7CMatrixUi",
+      "address": "0x802790e0",
+      "size": 92,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.BeginUpdate__10ISceneNodef",
+      "address": "0x8027916c",
+      "size": 4,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.UpdateAI__10ISceneNodef",
+      "address": "0x80279170",
+      "size": 4,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.CommitAI__10ISceneNode",
+      "address": "0x80279174",
+      "size": 4,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.AttemptUpdate__10ISceneNodef",
+      "address": "0x80279178",
+      "size": 4,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.UpdateCollisionVolumes__10ISceneNode",
+      "address": "0x8027917c",
+      "size": 4,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.OnCollision__10ISceneNodeRC10CCollision",
+      "address": "0x80279180",
+      "size": 4,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Constrain__10ISceneNodef",
+      "address": "0x80279184",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.CommitUpdate__10ISceneNode",
+      "address": "0x8027918c",
+      "size": 4,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.PostUpdate__10ISceneNodef",
+      "address": "0x80279190",
+      "size": 4,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Draw__10ISceneNodeR12CDrawContext",
+      "address": "0x80279194",
+      "size": 4,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Attach__10ISceneNodeR10ISceneNodeP7CMatrixUi",
+      "address": "0x80279198",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Detach__10ISceneNode",
+      "address": "0x802791a0",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.GetLocalBoundingVolume__C10ISceneNodeQ210ISceneNode11EVolumeType",
+      "address": "0x802791a8",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.GetWorldBoundingVolume__C10ISceneNodeQ210ISceneNode11EVolumeType",
+      "address": "0x802791b0",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.GetTMLocalToWorld__C10ISceneNodeR7CMatrix",
+      "address": "0x802791b8",
+      "size": 40,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.GetWorldLinearVelocity__C10ISceneNode",
+      "address": "0x802791e0",
+      "size": 40,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.GetPosition__C10ISceneNodeR8CVector3",
+      "address": "0x80279208",
+      "size": 24,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.GetCentroid__C10ISceneNodeR8CVector3",
+      "address": "0x80279220",
+      "size": 52,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.GetRightward__C10ISceneNodeR8CVector3",
+      "address": "0x80279254",
+      "size": 32,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.GetForward__C10ISceneNodeR8CVector3",
+      "address": "0x80279274",
+      "size": 32,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.GetUpward__C10ISceneNodeR8CVector3",
+      "address": "0x80279294",
+      "size": 32,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.IsVisible__C10ISceneNodeR12CDrawContext",
+      "address": "0x802792b4",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.IsDrawEnabled__C10ISceneNode",
+      "address": "0x802792bc",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.SetDrawEnabled__10ISceneNodeb",
+      "address": "0x802792c4",
+      "size": 4,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.GetCollisionId__C10ISceneNode",
+      "address": "0x802792c8",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.SetCollisionId__10ISceneNode7EClsnId",
+      "address": "0x802792d0",
+      "size": 4,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.GetScriptObject__C10ISceneNode",
+      "address": "0x802792d4",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.TriggerScriptEvent__10ISceneNodeiPvb",
+      "address": "0x802792dc",
+      "size": 4,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.HandleBulletCollision__10ISceneNodeP7CBulletRC10CCollision",
+      "address": "0x802792e0",
+      "size": 4,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.AsMovingNode__10ISceneNode",
+      "address": "0x802792e4",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.AsMovingNode__C10ISceneNode",
+      "address": "0x802792ec",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.AsStaticObject__10ISceneNode",
+      "address": "0x802792f4",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.AsStaticObject__C10ISceneNode",
+      "address": "0x802792fc",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.AsHierObject__10ISceneNode",
+      "address": "0x80279304",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.AsHierObject__C10ISceneNode",
+      "address": "0x8027930c",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.AsWorldObject__10ISceneNode",
+      "address": "0x80279314",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.AsWorldObject__C10ISceneNode",
+      "address": "0x8027931c",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.AsAnimObject__10ISceneNode",
+      "address": "0x80279324",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.AsAnimObject__C10ISceneNode",
+      "address": "0x8027932c",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.AsSoldierObject__10ISceneNode",
+      "address": "0x80279334",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.AsSoldierObject__C10ISceneNode",
+      "address": "0x8027933c",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.AsPlayerObject__10ISceneNode",
+      "address": "0x80279344",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.AsPlayerObject__C10ISceneNode",
+      "address": "0x8027934c",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.AsAnimatedPlayerObject__10ISceneNode",
+      "address": "0x80279354",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.AsAnimatedPlayerObject__C10ISceneNode",
+      "address": "0x8027935c",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.AsPlayerWeaponObject__10ISceneNode",
+      "address": "0x80279364",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.AsPlayerWeaponObject__C10ISceneNode",
+      "address": "0x8027936c",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.AsLight__10ISceneNode",
+      "address": "0x80279374",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.AsLight__C10ISceneNode",
+      "address": "0x8027937c",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.AsProjector__10ISceneNode",
+      "address": "0x80279384",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.AsProjector__C10ISceneNode",
+      "address": "0x8027938c",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.AsBullet__10ISceneNode",
+      "address": "0x80279394",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.AsBullet__C10ISceneNode",
+      "address": "0x8027939c",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.AsCollisionVolume__10ISceneNode",
+      "address": "0x802793a4",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.AsCollisionVolume__C10ISceneNode",
+      "address": "0x802793ac",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.AsBotObject__10ISceneNode",
+      "address": "0x802793b4",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.AsBotObject__C10ISceneNode",
+      "address": "0x802793bc",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.GetAIDoodad__10ISceneNode",
+      "address": "0x802793c4",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.GetAIDoodad__C10ISceneNode",
+      "address": "0x802793cc",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.GetAIObject__10ISceneNode",
+      "address": "0x802793d4",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.SetAttachedLight__10ISceneNodeP6CLightRC8CVector3",
+      "address": "0x802793dc",
+      "size": 4,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.GetAttachedLight__C10ISceneNode",
+      "address": "0x802793e0",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.SerializeSaveData__10ISceneNode",
+      "address": "0x802793e8",
+      "size": 4,
+      "target_name": ".text"
+    },
+    {
+      "name": ".ctors",
+      "address": "0x802959bc",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "SetupSafeArea__7CScreen",
+      "address": "0x8005b6d4",
+      "size": 412,
+      "binding": 1
+    },
+    {
+      "name": "__7CScreen12EScreenWidthi12EFrameFormat12EDepthFormat",
+      "address": "0x8005b870",
+      "size": 140,
+      "binding": 1
+    },
+    {
+      "name": "_._7CScreen",
+      "address": "0x8005b8fc",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "Init__7CScreen",
+      "address": "0x8005b968",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "SetCurrent__7CScreen",
+      "address": "0x8005b96c",
+      "size": 188,
+      "binding": 1
+    },
+    {
+      "name": "Flip__7CScreen",
+      "address": "0x8005ba28",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "Wait__7CScreen",
+      "address": "0x8005ba3c",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "ResetTimer__7CScreen",
+      "address": "0x8005bab4",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "GetVSyncs__7CScreen",
+      "address": "0x8005bae8",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "SetClear__7CScreenb",
+      "address": "0x8005bb14",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "SetClear__11CScreenEAGLb",
+      "address": "0x8005bb1c",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "SetClearColor__7CScreenRC6CColor",
+      "address": "0x8005bb50",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "GetDepthBufferMax__C7CScreen",
+      "address": "0x8005bb5c",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "GetClear__C7CScreen",
+      "address": "0x8005bbac",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "GetClearColor__C7CScreen",
+      "address": "0x8005bbb4",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "Clear__7CScreen",
+      "address": "0x8005bbbc",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "GetTMViewToScreen__C7CScreen",
+      "address": "0x8005bbc0",
+      "size": 468,
+      "binding": 1
+    },
+    {
+      "name": "CaptureCB__7CScreen",
+      "address": "0x8005bd94",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "__11CScreenEAGL12EScreenWidth12EFrameFormat12EDepthFormat",
+      "address": "0x8005bdc4",
+      "size": 516,
+      "binding": 1
+    },
+    {
+      "name": "_._11CScreenEAGL",
+      "address": "0x8005bfc8",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "Wait__11CScreenEAGL",
+      "address": "0x8005c01c",
+      "size": 216,
+      "binding": 1
+    },
+    {
+      "name": "EAGL_new__FUiPCc",
+      "address": "0x8005c0f4",
+      "size": 428,
+      "binding": 0
+    },
+    {
+      "name": "EAGL_delete__FPvUi",
+      "address": "0x8005c2a0",
+      "size": 32,
+      "binding": 0
+    },
+    {
+      "name": "MemInit__11CScreenEAGL",
+      "address": "0x8005c2c0",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "MohGcVSyncCallback__FUl",
+      "address": "0x8005c2f4",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "SetCurrent__11CScreenEAGL",
+      "address": "0x8005c364",
+      "size": 1616,
+      "binding": 1
+    },
+    {
+      "name": "Shutdown__11CScreenEAGL",
+      "address": "0x8005c9b4",
+      "size": 172,
+      "binding": 1
+    },
+    {
+      "name": "GetOrthographicDrawContext__C11CScreenEAGL",
+      "address": "0x8005ca60",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "NewDrawContext__C11CScreenEAGLRC7CCameraRC9CViewport",
+      "address": "0x8005ca68",
+      "size": 320,
+      "binding": 1
+    },
+    {
+      "name": "DeleteDrawContext__C11CScreenEAGLP12CDrawContext",
+      "address": "0x8005cba8",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x8005cc10",
+      "size": 88,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I._7CScreen.m_spScreen",
+      "address": "0x8005cc68",
+      "size": 44,
+      "binding": 0
+    },
+    {
+      "name": "GetSlot__7CMatrixUi",
+      "address": "0x802790e0",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "_._10ISceneNode",
+      "address": "0x8027913c",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "BeginUpdate__10ISceneNodef",
+      "address": "0x8027916c",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "UpdateAI__10ISceneNodef",
+      "address": "0x80279170",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "CommitAI__10ISceneNode",
+      "address": "0x80279174",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "AttemptUpdate__10ISceneNodef",
+      "address": "0x80279178",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "UpdateCollisionVolumes__10ISceneNode",
+      "address": "0x8027917c",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "OnCollision__10ISceneNodeRC10CCollision",
+      "address": "0x80279180",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "Constrain__10ISceneNodef",
+      "address": "0x80279184",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "CommitUpdate__10ISceneNode",
+      "address": "0x8027918c",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "PostUpdate__10ISceneNodef",
+      "address": "0x80279190",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "Draw__10ISceneNodeR12CDrawContext",
+      "address": "0x80279194",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "Attach__10ISceneNodeR10ISceneNodeP7CMatrixUi",
+      "address": "0x80279198",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "Detach__10ISceneNode",
+      "address": "0x802791a0",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "GetLocalBoundingVolume__C10ISceneNodeQ210ISceneNode11EVolumeType",
+      "address": "0x802791a8",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "GetWorldBoundingVolume__C10ISceneNodeQ210ISceneNode11EVolumeType",
+      "address": "0x802791b0",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "GetTMLocalToWorld__C10ISceneNodeR7CMatrix",
+      "address": "0x802791b8",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "GetWorldLinearVelocity__C10ISceneNode",
+      "address": "0x802791e0",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "GetPosition__C10ISceneNodeR8CVector3",
+      "address": "0x80279208",
+      "size": 24,
+      "binding": 1
+    },
+    {
+      "name": "GetCentroid__C10ISceneNodeR8CVector3",
+      "address": "0x80279220",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "GetRightward__C10ISceneNodeR8CVector3",
+      "address": "0x80279254",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "GetForward__C10ISceneNodeR8CVector3",
+      "address": "0x80279274",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "GetUpward__C10ISceneNodeR8CVector3",
+      "address": "0x80279294",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "IsVisible__C10ISceneNodeR12CDrawContext",
+      "address": "0x802792b4",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "IsDrawEnabled__C10ISceneNode",
+      "address": "0x802792bc",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "SetDrawEnabled__10ISceneNodeb",
+      "address": "0x802792c4",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "GetCollisionId__C10ISceneNode",
+      "address": "0x802792c8",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "SetCollisionId__10ISceneNode7EClsnId",
+      "address": "0x802792d0",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "GetScriptObject__C10ISceneNode",
+      "address": "0x802792d4",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "TriggerScriptEvent__10ISceneNodeiPvb",
+      "address": "0x802792dc",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "HandleBulletCollision__10ISceneNodeP7CBulletRC10CCollision",
+      "address": "0x802792e0",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "AsMovingNode__10ISceneNode",
+      "address": "0x802792e4",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AsMovingNode__C10ISceneNode",
+      "address": "0x802792ec",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AsStaticObject__10ISceneNode",
+      "address": "0x802792f4",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AsStaticObject__C10ISceneNode",
+      "address": "0x802792fc",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AsHierObject__10ISceneNode",
+      "address": "0x80279304",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AsHierObject__C10ISceneNode",
+      "address": "0x8027930c",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AsWorldObject__10ISceneNode",
+      "address": "0x80279314",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AsWorldObject__C10ISceneNode",
+      "address": "0x8027931c",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AsAnimObject__10ISceneNode",
+      "address": "0x80279324",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AsAnimObject__C10ISceneNode",
+      "address": "0x8027932c",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AsSoldierObject__10ISceneNode",
+      "address": "0x80279334",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AsSoldierObject__C10ISceneNode",
+      "address": "0x8027933c",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AsPlayerObject__10ISceneNode",
+      "address": "0x80279344",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AsPlayerObject__C10ISceneNode",
+      "address": "0x8027934c",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AsAnimatedPlayerObject__10ISceneNode",
+      "address": "0x80279354",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AsAnimatedPlayerObject__C10ISceneNode",
+      "address": "0x8027935c",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AsPlayerWeaponObject__10ISceneNode",
+      "address": "0x80279364",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AsPlayerWeaponObject__C10ISceneNode",
+      "address": "0x8027936c",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AsLight__10ISceneNode",
+      "address": "0x80279374",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AsLight__C10ISceneNode",
+      "address": "0x8027937c",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AsProjector__10ISceneNode",
+      "address": "0x80279384",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AsProjector__C10ISceneNode",
+      "address": "0x8027938c",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AsBullet__10ISceneNode",
+      "address": "0x80279394",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AsBullet__C10ISceneNode",
+      "address": "0x8027939c",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AsCollisionVolume__10ISceneNode",
+      "address": "0x802793a4",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AsCollisionVolume__C10ISceneNode",
+      "address": "0x802793ac",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AsBotObject__10ISceneNode",
+      "address": "0x802793b4",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AsBotObject__C10ISceneNode",
+      "address": "0x802793bc",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "GetAIDoodad__10ISceneNode",
+      "address": "0x802793c4",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "GetAIDoodad__C10ISceneNode",
+      "address": "0x802793cc",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "GetAIObject__10ISceneNode",
+      "address": "0x802793d4",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "SetAttachedLight__10ISceneNodeP6CLightRC8CVector3",
+      "address": "0x802793dc",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "GetAttachedLight__C10ISceneNode",
+      "address": "0x802793e0",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "SerializeSaveData__10ISceneNode",
+      "address": "0x802793e8",
+      "size": 4,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "__builtin_delete": "0x801a8990",
+    "_7CScreen.m_sWidth": "0x80452574",
+    "_7CScreen.m_sHeight": "0x80452578",
+    "_7CScreen.m_sWidthScale": "0x8045257c",
+    "_7CScreen.m_sHeightScale": "0x80452580",
+    "Update__6CFaderf": "0x800682b0",
+    "VIGetRetraceCount": "0x80260a78",
+    "SetScreenClearOptimization__Q24EAGL22RenderContextExtensionb": "0x801dd278",
+    "BuildTrans__7CMatrixRC8CVector3": "0x8007ade8",
+    "DebugMsg__FPCce": "0x80279094",
+    "_vt.9IObserver": "0x802e9aa0",
+    "_vt.7CCamera": "0x802e8410",
+    "_._7CCamera": "0x8012bb7c",
+    "g_memLabel": "0x802c7dc0",
+    "strcmp": "0x802669b4",
+    "printf": "0x8026374c",
+    "sprintf": "0x80263a3c",
+    "DWI_alloc": "0x801a8670",
+    "DWI_free": "0x801a8894",
+    "SetNewOverride__Q24EAGL6DevicePFUiPCc_Pv": "0x801db468",
+    "SetDeleteOverride__Q24EAGL6DevicePFPvUi_v": "0x801db474",
+    "Get__Q24EAGL6Device": "0x801db480",
+    "GetCurrentRenderContext__CQ24EAGL6Device": "0x801db43c",
+    "_Q212EAGLInternal20RenderContextPrivate.gDrawsDone": "0x802cdb34",
+    "ProcessEndFrame__Q212EAGLInternal20RenderContextPrivate": "0x801dc69c",
+    "InstanceGc__11MohLoaderGc": "0x80059480",
+    "_12EAGLInternal.EAGLMalloc": "0x802d2e08",
+    "__Q24EAGL6Device": "0x801db03c",
+    "Init__Q24EAGL6Device": "0x801db080",
+    "exit": "0x8025b48c",
+    "NewRenderContext__Q24EAGL6Device": "0x801db26c",
+    "SetSize__Q24EAGL13RenderContextff": "0x801dcbf0",
+    "SetZBufferDepth__Q24EAGL13RenderContexti": "0x801dcc10",
+    "VIGetTvFormat": "0x80260c58",
+    "GXNtsc480IntDf": "0x802dc360",
+    "GXPal528IntDf": "0x802dc414",
+    "SetRenderMode__Q24EAGL22RenderContextExtensionR16_GXRenderModeObjUs": "0x801dd17c",
+    "SetVISize__Q24EAGL22RenderContextExtensionii": "0x801dd19c",
+    "GXMpal480IntDf": "0x802dc3c0",
+    "SetVideoOrigin__Q24EAGL22RenderContextExtensionii": "0x801dd1b0",
+    "SetFifoSize__Q24EAGL22RenderContextExtensionUi": "0x801dd2b0",
+    "SetVolatileBufferSize__Q24EAGL22RenderContextExtensionUi": "0x801dcc8c",
+    "EnableMotionBlur__Q24EAGL22RenderContextExtensionfb": "0x801dc370",
+    "SetSyncToVBL__Q24EAGL13RenderContextb": "0x801dcc1c",
+    "SetDepthBufferType__Q24EAGL13RenderContextQ24EAGL15DepthBufferType": "0x801dcc14",
+    "SetupFrameBuffers__Q24EAGL13RenderContext": "0x801dbb78",
+    "VISetPostRetraceCallback": "0x8025f048",
+    "SetRect__9CViewportffff": "0x8012f5bc",
+    "SetOrthographic__7CCameraff": "0x8012c53c",
+    "SetFogColour__Q24EAGL26RenderContextExtensionBaseGQ24EAGL6Colour": "0x801dd098",
+    "SetW__4CFog": "0x802793ec",
+    "SetFogStart__Q24EAGL26RenderContextExtensionBasef": "0x801dd050",
+    "SetFogEnd__Q24EAGL26RenderContextExtensionBasef": "0x801dd074",
+    "SetFogEnable__Q24EAGL26RenderContextExtensionBaseb": "0x801dcffc",
+    "SetFogTableMode__Q24EAGL26RenderContextExtensionBaseQ24EAGL12FogTableMode": "0x801dd02c",
+    "SetFogRangeAdjustEnable__Q24EAGL26RenderContextExtensionBaseb": "0x801dd0c4",
+    "DeleteRenderContext__Q24EAGL6DevicePQ24EAGL13RenderContext": "0x801db2d4",
+    "_._Q24EAGL13DynamicLoader": "0x801eac30",
+    "_._Q24EAGL6Device": "0x801daea0",
+    "NewViewPort__Q24EAGL17RenderContextBase": "0x801dd494",
+    "SetBackgroundColour__Q24EAGL8ViewPortGQ24EAGL6Colour": "0x801e4158",
+    "SetGuardBandScale__Q24EAGL8ViewPortf": "0x801e3e4c",
+    "SetEnableModelSphereCull__Q24EAGL8ViewPorti": "0x801e40ec",
+    "SetShape__Q24EAGL8ViewPortffffff": "0x801e28d4",
+    "__16CDrawContextEAGLRC7CCameraRC9CViewportRC7CScreenPQ24EAGL8ViewPortf": "0x8012eedc",
+    "DeleteViewPort__Q24EAGL17RenderContextBasePQ24EAGL8ViewPort": "0x801dd4f4",
+    "MarkForDestruction__8ISubjecti": "0x8014ad2c",
+    "Destroy__13IDestructible": "0x8014b2f4",
+    "HandleEvent__9IObserverP8ISubject13ESubjectEvent": "0x8014ae84",
+    "__pure_virtual": "0x8026c80c",
+    "_._9IObserver": "0x8014ad64"
+  },
+  "discarded_functions": [
+    "RemovedFunction__Fv"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "Screen.cpp",
+  "original_file_index": 396,
+  "discarded_local_functions": [
+    "RemovedFunction__Fv"
+  ]
+}

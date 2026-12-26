@@ -40,7 +40,7 @@ class GameCubeScreen(unittest.TestCase):
             return r.trace, memory(r, SCREEN, 960), r.rf(SCREEN + 832, 6)
 
         for ready in (0, 1):
-            calls, _, rect = self.pair("screen_eagl_ctor", run)
+            calls, _, rect = self.pair("Screen", run)
             self.assertEqual(rect, (0, 0, 640, 448, 640, 448))
             self.assertEqual(len(calls), 3 - ready)
 
@@ -51,7 +51,7 @@ class GameCubeScreen(unittest.TestCase):
             return r.rf(addr("_7CScreen.m_2dXScale"), 4)
 
         for w, h in [(512, 528), (640, 448), (641, 447), (720, 480), (720, 576)]:
-            x, y, dx, dy = self.pair("screen_safe", run)
+            x, y, dx, dy = self.pair("Screen", run)
             self.assertAlmostEqual(x, (int(w - w * 0.03515625) - int(w * 0.03515625)) / w, places=6)
             self.assertGreater(y, 0.8)
             self.assertGreater(dx, 0)
@@ -69,7 +69,7 @@ class GameCubeScreen(unittest.TestCase):
                 self.assertEqual(r.call("GetTMViewToScreen__C7CScreen", SCREEN), SCREEN + 32)
             return r.trace, r.rf(SCREEN + 32, 16), r.rd(SCREEN + 96)
 
-        calls, m, valid = self.pair("screen_matrix", run)
+        calls, m, valid = self.pair("Screen", run)
         self.assertEqual((calls, valid), ([("translation", (0, 0, -1))], 1))
         self.assertEqual((m[0], m[5], m[10], m[12], m[13]), (320, -224, -0x7fffff / 32, 2048, 2048))
 
@@ -86,7 +86,7 @@ class GameCubeScreen(unittest.TestCase):
             return r.call("Wait__11CScreenEAGL", SCREEN), r.trace, r.rd(0x802C1B5C)
 
         for swap in (0, 1):
-            result = self.pair("screen_eagl_wait", run)
+            result = self.pair("Screen", run)
             self.assertEqual(result, (3, [("end", 1), ("begin", 0)], 103) if swap else (1, [], 100))
 
     def test_viewport(self):
@@ -109,7 +109,7 @@ class GameCubeScreen(unittest.TestCase):
             return r.call(name, SCREEN, CAMERA, VP), r.trace
 
         for view, draw in [(0, 0), (VP, 0), (VP, DRAW)]:
-            result, calls = self.pair("screen_eagl_draw", run)
+            result, calls = self.pair("Screen", run)
             self.assertEqual(result, draw)
             if view:
                 self.assertIn(("shape", 10, 12, 630, 436, 0, 1), calls)

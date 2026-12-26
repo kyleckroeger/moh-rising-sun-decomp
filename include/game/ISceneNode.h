@@ -126,8 +126,8 @@ class ISceneNode : public IObserver {
 
 #ifdef GAME_WHOLE_FILE
 // Every virtual is inline in the original: each file that needs the class table emits weak copies of them, and their
-// constants stay in its pool. See "Weak copies" in docs/WholeFiles.md. While fragments remain, src/scene/SceneNode*.cpp
-// define the copies the linker kept; keep the bodies equal.
+// constants stay in its pool. See "Weak copies" in docs/WholeFiles.md. The linker kept those of
+// src/game/Screen.cpp.
 #include "CMatrix.h"
 #include "CVector3.h"
 

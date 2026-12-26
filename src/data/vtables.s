@@ -468,42 +468,6 @@ begin_table _vt.11FEFieldNode
     method _._11FEFieldNode
 end_table _vt.11FEFieldNode
 
-begin_table _vt.11CScreenEAGL
-    method _._11CScreenEAGL
-    method SetCurrent__11CScreenEAGL
-    method Shutdown__11CScreenEAGL
-    method Flip__7CScreen
-    method Wait__11CScreenEAGL
-    method SetClear__11CScreenEAGLb
-    method SetClearColor__7CScreenRC6CColor
-    method GetClear__C7CScreen
-    method GetClearColor__C7CScreen
-    method GetTMViewToScreen__C7CScreen
-    method GetOrthographicDrawContext__C11CScreenEAGL
-    method NewDrawContext__C11CScreenEAGLRC7CCameraRC9CViewport
-    method DeleteDrawContext__C11CScreenEAGLP12CDrawContext
-    method Clear__7CScreen
-    method CaptureCB__7CScreen
-end_table _vt.11CScreenEAGL
-
-begin_table _vt.7CScreen
-    method _._7CScreen
-    method SetCurrent__7CScreen
-    method __pure_virtual
-    method Flip__7CScreen
-    method Wait__7CScreen
-    method SetClear__7CScreenb
-    method SetClearColor__7CScreenRC6CColor
-    method GetClear__C7CScreen
-    method GetClearColor__C7CScreen
-    method GetTMViewToScreen__C7CScreen
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method Clear__7CScreen
-    method CaptureCB__7CScreen
-end_table _vt.7CScreen
-
 # Scene nodes and particles
 
 begin_table _vt.15CParticleSystem

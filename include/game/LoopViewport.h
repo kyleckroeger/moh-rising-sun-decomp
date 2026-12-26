@@ -12,6 +12,12 @@ class CViewport {
     CMatrix transform;
     int field60, field64;
     unsigned char unknown68[8];
+#ifdef GAME_WHOLE_FILE
+    // Inferred: the original does no arithmetic here, so the right and bottom edges are the two
+    // sizes. Every known use passes zero for the left and top edges.
+    CViewport(float x = 0, float y = 0, float w = 0, float h = 0)
+        : left(x), top(y), right(w), bottom(h), width(w), height(h), view(0), field60(0), field64(1) {}
+#endif
     CViewport &operator=(const CViewport &source) {
         left = source.left;
         top = source.top;

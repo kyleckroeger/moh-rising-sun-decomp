@@ -18,7 +18,7 @@ static inline EAGL::RenderContextExtension &CurrentExtension() {
 }
 
 static inline void FogColour(CFog &fog, CColor c) {
-    fog.colour = *(const unsigned int *)&c;
+    fog.colour = c;
     EAGL::Colour packed;
     unsigned int a = (c.a >> 1);
     unsigned int b = (c.b >> 1);
@@ -72,10 +72,6 @@ void LoadLevelSettings() {
     }
 
     CColor colour;
-    colour.r = 0;
-    colour.g = 0;
-    colour.b = 0;
-    colour.a = 255;
     CFog &fog = g_fog;
     ReadColour(level, 8, colour);
     CurrentExtension().SetFogEnable(false);

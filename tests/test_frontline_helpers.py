@@ -80,7 +80,7 @@ class FrontlineHelpers(unittest.TestCase):
             self.assertEqual(r.rd(last), next_frame)
 
         self.check(
-            "screen_swap",
+            "Screen",
             [
                 (11, 11, 11, 0),
                 (10, 15, 16, 2),

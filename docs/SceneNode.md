@@ -43,7 +43,7 @@ and the scene links nodes through them (see [Scene node lists](#scene-node-lists
 `include/game/SceneNode.h` declares `ISceneNode` and `IMovingSceneNode`;
 `include/game/ParticleRecipe.h` declares `IParticleSystem`. Both use
 `#pragma interface`, like the observer headers, so no accepted object emits a
-table, except that `SceneNodeDestructor.cpp` owns `ISceneNode`'s. `MovingSceneNode.h` and
+table, except that `src/game/Screen.cpp` owns the kept copies of `ISceneNode`'s table and inline virtuals. `MovingSceneNode.h` and
 `Scene.h` hold `IMovingSceneNode` and `CScene`; `SceneNode.h` includes both. The headers were generated from the table entries. Method names, parameter
 types and constness come from the mangled symbols; enum parameter types
 `EClsnId` and `ISceneNode::EVolumeType` have placeholder members only.
@@ -117,10 +117,10 @@ objects, and the complete rebuilt analysis image is identical.
 
 | Manifest | Range | Functions | Bytes |
 | --- | --- | ---: | ---: |
-| `scene_node_destructor` | `0x8027913c` | 1 | 48 |
-| `scene_node_update_defaults` | `0x8027916c`-`0x802791e0` | 15 | 116 |
-| `scene_node_centroid` | `0x80279220` | 1 | 52 |
-| `scene_node_query_defaults` | `0x802792b4`-`0x802793ec` | 42 | 312 |
+| `Screen` | `0x8027913c` | 1 | 48 |
+| `Screen` | `0x8027916c`-`0x802791e0` | 15 | 116 |
+| `Screen` | `0x80279220` | 1 | 52 |
+| `Screen` | `0x802792b4`-`0x802793ec` | 42 | 312 |
 | `moving_node_light_defaults` | `0x802797fc`-`0x8027982c` | 8 | 48 |
 | `moving_node_transform_defaults` | `0x80279950`-`0x80279984` | 13 | 52 |
 | `moving_node_reset` | `0x8027ab08` | 1 | 4 |
@@ -135,9 +135,9 @@ calls `IObserver`'s destructor; its unit also emits the table.
 ## Vector defaults
 
 With [the `CVector3` declaration](Matrix.md#cvector3-layout), two more fragments
-match: `scene_node_vector_defaults` (`GetWorldLinearVelocity` returns a zero
+match: `Screen` (`GetWorldLinearVelocity` returns a zero
 vector by value; `GetPosition` zeroes three components) and
-`scene_node_axis_defaults` (`GetRightward`, `GetForward` and `GetUpward` set the
+`Screen` (`GetRightward`, `GetForward` and `GetUpward` set the
 unit X, Y and Z axes). `GetWorldLinearVelocity` now returns `CVector3`.
 
 ## Scene node lists

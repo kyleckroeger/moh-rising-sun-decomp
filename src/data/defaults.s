@@ -31,16 +31,6 @@ storage g_curShot
 storage g_curSamplesPerPixel
 storage g_poissonDiscSamples
 storage g_poissonNumSamples
-storage g_prevScreen
-storage g_WaitFrameNum
-storage g_bSwap
-storage _7CScreen.m_spScreen
-storage _7CScreen.m_sFrameNum
-storage _7CScreen.m_sVideoMode
-storage _7CScreen.m_2dXDisp
-storage _7CScreen.m_2dYDisp
-storage g_beginEndNestLevel
-storage framecount.3030
 storage g_pCDB1
 storage g_pCDB2
 storage g_CurrentSeed
