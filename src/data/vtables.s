@@ -913,21 +913,6 @@ begin_table _vt.12CWorldObject
     scene_properties
 end_table _vt.12CWorldObject
 
-begin_table _vt.14CHearingVolume
-    scene_lifetime type=14CHearingVolume
-    scene_begin begin=14CHearingVolume
-    scene_collision attempt=14CHearingVolume
-    scene_commit commit=14CHearingVolume
-    scene_bounds local=14CHearingVolume, world=14CHearingVolume, transform=14CHearingVolume
-    scene_axes position=14CHearingVolume, right=14CHearingVolume, forward=14CHearingVolume, up=14CHearingVolume
-    scene_visibility
-    scene_script id=14CHearingVolume, change=14CHearingVolume, bullet=14CHearingVolume
-    scene_node_casts
-    scene_player_casts
-    scene_other_casts
-    scene_properties
-end_table _vt.14CHearingVolume
-
 begin_table _vt.19CPlayerWeaponObject.11IGameObject, -60
     method _._19CPlayerWeaponObject, -60
     method IGO_Recycle__11IGameObject

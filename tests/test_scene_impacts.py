@@ -241,7 +241,7 @@ class SceneImpacts(unittest.TestCase):
                 self.assertEqual(r.trace[-3:], [('Pls_impactSpark01',), ('spark', expected, (4, 5, 6)), notify])
             return r.trace
 
-        self.check('scene_HearingVolumeBullet', execute)
+        self.check('scene_hearingvolume', execute)
 
     def test_world_surface_and_texture_swap(self):
         def execute(r):

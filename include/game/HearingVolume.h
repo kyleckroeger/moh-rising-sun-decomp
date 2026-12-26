@@ -1,6 +1,8 @@
 #ifndef GAME_HEARINGVOLUME_H
 #define GAME_HEARINGVOLUME_H
+#ifndef GAME_WHOLE_FILE
 #pragma interface
+#endif
 // AI-assisted reconstruction from GR8E69; see docs/SceneObjects.md. The header name is a project
 // choice. The class, its methods and bases come from the symbols and the original table; field names
 // are descriptive.
@@ -10,7 +12,7 @@
 #include "Sphere.h"
 #include "CollisionVolume.h"
 class CBullet;
-class CHearingVolume : public IMovingSceneNode {
+class CHearingVolume : public ISceneNode {
   public:
     typedef void (*BulletCallback)(IMovingSceneNode *, CBullet *);
     CHearingVolume();
