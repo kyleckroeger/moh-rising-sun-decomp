@@ -1,0 +1,219 @@
+{
+  "id": "matrix",
+  "source": "src/matrix/matrix.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE",
+    "-ffast-math"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers",
+    "include"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8007a9b4",
+      "size": 4324
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029af9c",
+      "size": 92
+    },
+    {
+      "name": ".data",
+      "address": "0x802c2100",
+      "size": 68
+    },
+    {
+      "name": ".bss",
+      "address": "0x802fbf00",
+      "size": 128,
+      "type": 8
+    },
+    {
+      "name": ".ctors",
+      "address": "0x802959e8",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "InitClass__7CMatrix",
+      "address": "0x8007a9b4",
+      "size": 132,
+      "binding": 1
+    },
+    {
+      "name": "__as__7CMatrixRC7CMatrix",
+      "address": "0x8007aa38",
+      "size": 176,
+      "binding": 1
+    },
+    {
+      "name": "BuildScale__7CMatrixf",
+      "address": "0x8007aae8",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "BuildScale__7CMatrixRC8CVector3",
+      "address": "0x8007ab30",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "BuildRot__7CMatrixRC8CVector3f",
+      "address": "0x8007ab7c",
+      "size": 260,
+      "binding": 1
+    },
+    {
+      "name": "BuildRotX__7CMatrixf",
+      "address": "0x8007ac80",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "BuildRotY__7CMatrixf",
+      "address": "0x8007acf8",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "BuildRotZ__7CMatrixf",
+      "address": "0x8007ad70",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "BuildTrans__7CMatrixRC8CVector3",
+      "address": "0x8007ade8",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "SetRight__7CMatrixRC8CVector3",
+      "address": "0x8007ae28",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "SetFront__7CMatrixRC8CVector3",
+      "address": "0x8007ae44",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "SetUp__7CMatrixRC8CVector3",
+      "address": "0x8007ae60",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "SetPos__7CMatrixRC8CVector3",
+      "address": "0x8007ae7c",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "PreTranslate__7CMatrixRC8CVector3",
+      "address": "0x8007ae98",
+      "size": 148,
+      "binding": 1
+    },
+    {
+      "name": "Translate__7CMatrixRC8CVector3",
+      "address": "0x8007af2c",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Rotate__7CMatrixRC8CVector3f",
+      "address": "0x8007af60",
+      "size": 128,
+      "binding": 1
+    },
+    {
+      "name": "Perspective__7CMatrixffff",
+      "address": "0x8007afe0",
+      "size": 212,
+      "binding": 1
+    },
+    {
+      "name": "Orthographic__7CMatrixffff",
+      "address": "0x8007b0b4",
+      "size": 176,
+      "binding": 1
+    },
+    {
+      "name": "FastInverse__7CMatrixRC7CMatrix",
+      "address": "0x8007b164",
+      "size": 300,
+      "binding": 1
+    },
+    {
+      "name": "Inverse__7CMatrixRC7CMatrix",
+      "address": "0x8007b290",
+      "size": 788,
+      "binding": 1
+    },
+    {
+      "name": "Orthonormalize__7CMatrix",
+      "address": "0x8007b5a4",
+      "size": 784,
+      "binding": 1
+    },
+    {
+      "name": "ToEulerXYZ__C7CMatrixRfN21",
+      "address": "0x8007b8b4",
+      "size": 236,
+      "binding": 1
+    },
+    {
+      "name": "TibToMOHFL__7CMatrix",
+      "address": "0x8007b9a0",
+      "size": 88,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x8007b9f8",
+      "size": 116,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I._7CMatrix.s_ClassInit",
+      "address": "0x8007ba6c",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "GetSlot__7CMatrixUi": "0x802790e0",
+    "MathSinCos__FiPfT1": "0x8007cc4c",
+    "Multiply__7CMatrixRC7CMatrixT1": "0x802794b8",
+    "sqrtf": "0x80270538",
+    "asinf": "0x8026f830",
+    "atan2f": "0x8026fa5c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "matrix.cpp",
+  "original_file_index": 543
+}

@@ -44,33 +44,19 @@ row reads (`GetRight`, `GetFront`, `GetUp`, `GetPos`) that return a row as a
 
 | Manifest | Original text start | Functions | Code bytes | Generated data |
 | --- | --- | ---: | ---: | --- |
-| `matrix_core` | `0x8007a9b4` | 4 | 456 | None |
-| `matrix_rotations` | `0x8007ac80` | 3 | 360 | 12 bytes at `0x8029afa8` |
-| `matrix_translation` | `0x8007ade8` | 7 | 376 | None |
+| `matrix` | `0x8007a9b4` | 25 | 4,324 | 92 bytes at `0x8029af9c`, 68 initialized bytes, 128 BSS bytes and a four-byte constructor entry |
 | `matrix_getslot` | `0x802790e0` | 1 | 92 | 8 bytes at `0x80299754` |
 | `matrix_multiply` | `0x802794b8` | 1 | 836 | None |
-| `matrix_8007ab7c` | `0x8007ab7c` | 1 | 260 | 12 bytes at `0x8029af9c` |
-| `matrix_8007afe0` | `0x8007afe0` | 1 | 212 | 12 bytes at `0x8029afb4` |
-| `matrix_8007b0b4` | `0x8007b0b4` | 1 | 176 | 8 bytes at `0x8029afc0` |
-| `matrix_8007b290` | `0x8007b290` | 1 | 788 | 12 bytes at `0x8029afd0` |
-| `matrix_fast_inverse` | `0x8007b164` | 1 | 300 | 8 bytes at `0x8029afc8` |
-| `matrix_orthonormalize` | `0x8007b5a4` | 1 | 784 | 8 bytes at `0x8029afdc` |
-| `matrix_to_euler` | `0x8007b8b4` | 1 | 236 | 20 bytes at `0x8029afe4` |
-| `matrix_rotate` | `0x8007af60` | 1 | 128 | None |
-| `matrix_startup` | `0x8007b9a0` | 3 | 248 | 4 initialized bytes, 128 BSS bytes and a four-byte constructor entry |
 
-The core fragment contains `InitClass`, assignment and both `BuildScale`
-overloads. Translation contains `BuildTrans`, the four named setters,
-`PreTranslate` and `Translate`. Rotations contains `BuildRotX`, `BuildRotY` and
-`BuildRotZ`. Manifests record every individual function's original mangled name,
-address, size and binding.
+[`matrix.cpp`](../src/matrix/matrix.cpp) is one whole file built with `-ffast-math`. The manifest records every
+function's original mangled name, address, size and binding. The constants after its pool, from `0x8029aff8` to
+`0x8029b04f`, have no surviving user; they look like further Euler conversions that the linker stripped.
 
-The three earlier fragments lie in the interval from the `matrix.cpp` compiler
+The file lies in the interval from the `matrix.cpp` compiler
 marker at `0x8007a9b4` to the next file's marker at `0x8007be5c`. This is the
 existing code map's inferred file-ownership evidence. The later `GetSlot` and
 `Multiply` bodies have insufficient original-file evidence; their manifests
-intentionally do not assign an original source file. The source files
-are reconstruction fragments, not a claim about original translation-unit splits.
+intentionally do not assign an original source file.
 
 ## Behavior, constants and original context
 
@@ -243,20 +229,17 @@ construct and assign the recovered row copies.
 
 ## Rotation, coordinate conversion and startup
 
-[`rotate.cpp`](../src/matrix/rotate.cpp) builds the rotation in a local matrix,
+[`Rotate`](../src/matrix/matrix.cpp) builds the rotation in a local matrix,
 copies the receiver to `s_TempMat` and multiplies that copy by the rotation.
-Binding the local by reference before checking class initialization reproduces
-the native stack address lifetime. [`MatrixProduct.h`](../include/game/MatrixProduct.h)
+[`MatrixProduct.h`](../include/game/MatrixProduct.h)
 shares the original sixteen direct assignments between `CMatrix::Multiply`
 and the [draw context](Rendering.md#draw-context). Both uses reproduce the
 observed arithmetic order.
 
-[`startup.cpp`](../src/matrix/startup.cpp) includes the 88-byte `TibToMOHFL`
-conversion. It negates the first row's xyz components and exchanges the second
+The file ends with the 88-byte `TibToMOHFL` conversion. It negates the first row's xyz components and exchanges the second
 and third rows one component at a time, preserving every fourth component and
 the last row. The startup routine at `0x8007b9f8` checks class initialization
 for both matrices and calls `GetSlot(0)` on `_Mat_Unit`. Its wrapper at
 `0x8007ba6c` is referenced by the constructor entry at `0x802959e8`.
-The local constructor declarations reproduce these two initialization paths.
-Their historical signatures remain unknown. The verified storage does not
+`CMatrix`'s inline constructor produces both paths; its historical signature remains unknown. The verified storage does not
 establish initialization order relative to other game systems.

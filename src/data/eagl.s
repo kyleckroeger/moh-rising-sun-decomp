@@ -26,7 +26,6 @@
     .float 0,0,0,1
     end_object \label
 .endm
-identity_matrix _Mat_Data
 identity_matrix fidentity
 
 # Pointer, token, callback. The queue head wraps at 128.

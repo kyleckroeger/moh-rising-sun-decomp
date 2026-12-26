@@ -349,7 +349,6 @@
     ".data._vt.Q26Realmc12InterfaceImp": ["0x802eda68", 264]
   },
   "eagl": {
-    ".data._Mat_Data": ["0x802c2104", 64],
     ".data._Q212EAGLInternal20RenderContextPrivate.gMessageQueue": ["0x802cdbe0", 32],
     ".data._Q212EAGLInternal20RenderContextPrivate.gMessages": ["0x802cdc00", 4],
     ".data._Q212EAGLInternal20RenderContextPrivate.gGPBreaklist": ["0x802cdc04", 1536],
