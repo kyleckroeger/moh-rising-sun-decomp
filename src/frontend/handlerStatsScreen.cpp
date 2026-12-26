@@ -25,36 +25,12 @@ void HandlerStatsScreen::CheckToSeeIfSpecialPearlStatsAreNeeded(bool useSelected
     }
 }
 
-extern unsigned long sCUMULATIVE_STATS asm("sCUMULATIVE_STATS.3303");
-extern int sCUMULATIVE_STATSGuard asm("_.tmp_0.3304");
-extern unsigned long sPLAYER_STATS asm("sPLAYER_STATS.3305");
-extern int sPLAYER_STATSGuard asm("_.tmp_1.3306");
-extern unsigned long sOUTRO_STATS asm("sOUTRO_STATS.3307");
-extern int sOUTRO_STATSGuard asm("_.tmp_2.3308");
-extern unsigned long sSWITCH_TO_OUTRO asm("sSWITCH_TO_OUTRO.3309");
-extern int sSWITCH_TO_OUTROGuard asm("_.tmp_3.3310");
 
 int HandlerStatsScreen::HandleEvent(unsigned int event, FEObject *, unsigned long) {
-    if (!sCUMULATIVE_STATSGuard) {
-        unsigned long id = FEHashUpper("Get Cumulative Stats");
-        sCUMULATIVE_STATS = id;
-        sCUMULATIVE_STATSGuard = 1;
-    }
-    if (!sPLAYER_STATSGuard) {
-        unsigned long id = FEHashUpper("Update Player Stats");
-        sPLAYER_STATS = id;
-        sPLAYER_STATSGuard = 1;
-    }
-    if (!sOUTRO_STATSGuard) {
-        unsigned long id = FEHashUpper("Update Player Stats Level Complete");
-        sOUTRO_STATS = id;
-        sOUTRO_STATSGuard = 1;
-    }
-    if (!sSWITCH_TO_OUTROGuard) {
-        unsigned long id = FEHashUpper("Switch to Outro");
-        sSWITCH_TO_OUTRO = id;
-        sSWITCH_TO_OUTROGuard = 1;
-    }
+    static unsigned int sCUMULATIVE_STATS = FEHashUpper("Get Cumulative Stats");
+    static unsigned int sPLAYER_STATS = FEHashUpper("Update Player Stats");
+    static unsigned int sOUTRO_STATS = FEHashUpper("Update Player Stats Level Complete");
+    static unsigned int sSWITCH_TO_OUTRO = FEHashUpper("Switch to Outro");
 
     if (event == sCUMULATIVE_STATS) {
         CheckToSeeIfSpecialPearlStatsAreNeeded(true);

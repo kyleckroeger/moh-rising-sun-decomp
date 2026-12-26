@@ -7,7 +7,8 @@
 #include "GameSettings.h"
 #include <stdio.h>
 
-extern signed char s_nextLevel[12];
+// The level each level hands over to, by its number; HandleEvent sets level 8's for co-op.
+static signed char s_nextLevel[12] = {0, 11, 3, 4, 5, 7, 0, 8, 9, 0, 0, 2};
 
 int HandlerMapOverlay::HandleEvent(unsigned int event, FEObject *, unsigned long) {
     signed char *nextLevels = s_nextLevel;

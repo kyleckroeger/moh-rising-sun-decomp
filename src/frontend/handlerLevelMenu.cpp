@@ -14,57 +14,15 @@ int SwapDiscs(GcSwapDiscsMode);
 
 HandlerLevelMenu::HandlerLevelMenu() { selection = -1; }
 
-extern unsigned long sLaunchLevelMessage asm("sLaunchLevelMessage.3396");
-extern int sLaunchLevelMessageGuard asm("_.tmp_0.3397");
-extern unsigned long sPlayHistoricalMovie asm("sPlayHistoricalMovie.3398");
-extern int sPlayHistoricalMovieGuard asm("_.tmp_1.3399");
-extern unsigned long sPlayLetterFromHome asm("sPlayLetterFromHome.3400");
-extern int sPlayLetterFromHomeGuard asm("_.tmp_2.3401");
-extern unsigned long sPlayVeteranInterview asm("sPlayVeteranInterview.3402");
-extern int sPlayVeteranInterviewGuard asm("_.tmp_3.3403");
-extern unsigned long sPlayStoryboards asm("sPlayStoryboards.3404");
-extern int sPlayStoryboardsGuard asm("_.tmp_4.3405");
-extern unsigned long sSetupMenu asm("sSetupMenu.3406");
-extern int sSetupMenuGuard asm("_.tmp_5.3407");
-extern unsigned long sEnableInputs asm("sEnableInputs.3408");
-extern int sEnableInputsGuard asm("_.tmp_6.3409");
 
 int HandlerLevelMenu::HandleEvent(unsigned int event, FEObject *, unsigned long) {
-    if (!sLaunchLevelMessageGuard) {
-        unsigned long id = FEHashUpper("Launch Level");
-        sLaunchLevelMessage = id;
-        sLaunchLevelMessageGuard = 1;
-    }
-    if (!sPlayHistoricalMovieGuard) {
-        unsigned long id = FEHashUpper("Play Historical");
-        sPlayHistoricalMovie = id;
-        sPlayHistoricalMovieGuard = 1;
-    }
-    if (!sPlayLetterFromHomeGuard) {
-        unsigned long id = FEHashUpper("Play Letter");
-        sPlayLetterFromHome = id;
-        sPlayLetterFromHomeGuard = 1;
-    }
-    if (!sPlayVeteranInterviewGuard) {
-        unsigned long id = FEHashUpper("Play Veteran");
-        sPlayVeteranInterview = id;
-        sPlayVeteranInterviewGuard = 1;
-    }
-    if (!sPlayStoryboardsGuard) {
-        unsigned long id = FEHashUpper("Play Animatic");
-        sPlayStoryboards = id;
-        sPlayStoryboardsGuard = 1;
-    }
-    if (!sSetupMenuGuard) {
-        unsigned long id = FEHashUpper("Setup Level Menu");
-        sSetupMenu = id;
-        sSetupMenuGuard = 1;
-    }
-    if (!sEnableInputsGuard) {
-        unsigned long id = FEHashUpper("Enable_All_Inputs");
-        sEnableInputs = id;
-        sEnableInputsGuard = 1;
-    }
+    static unsigned int sLaunchLevelMessage = FEHashUpper("Launch Level");
+    static unsigned int sPlayHistoricalMovie = FEHashUpper("Play Historical");
+    static unsigned int sPlayLetterFromHome = FEHashUpper("Play Letter");
+    static unsigned int sPlayVeteranInterview = FEHashUpper("Play Veteran");
+    static unsigned int sPlayStoryboards = FEHashUpper("Play Animatic");
+    static unsigned int sSetupMenu = FEHashUpper("Setup Level Menu");
+    static unsigned int sEnableInputs = FEHashUpper("Enable_All_Inputs");
     if (event == sSetupMenu) {
         const char *name = package->name;
         if (!strcasecmp(name, "Level01.fng") || !strcasecmp(name, "CoopLevel01.fng")) selection = 1;

@@ -22,32 +22,12 @@ HandlerControllerLayout::HandlerControllerLayout() {
     profile = 0;
 }
 
-extern unsigned long sCONFIRM_PRESET asm("sCONFIRM_PRESET.3441");
-extern int sCONFIRM_PRESETGuard asm("_.tmp_0.3442");
-extern unsigned long sTEMP_CONFIRM_PRESET asm("sTEMP_CONFIRM_PRESET.3443");
-extern int sTEMP_CONFIRM_PRESETGuard asm("_.tmp_1.3444");
-extern unsigned long sCONTROLLER_SETUP asm("sCONTROLLER_SETUP.3445");
-extern int sCONTROLLER_SETUPGuard asm("_.tmp_2.3446");
-extern unsigned long sREVERT_SETTINGS asm("sREVERT_SETTINGS.3447");
-extern int sREVERT_SETTINGSGuard asm("_.tmp_3.3448");
 
 int HandlerControllerLayout::HandleEvent(unsigned int event, FEObject *object, unsigned long) {
-    if (!sCONFIRM_PRESETGuard) {
-        sCONFIRM_PRESET = FEHashUpper("Confirm Preset");
-        sCONFIRM_PRESETGuard = 1;
-    }
-    if (!sTEMP_CONFIRM_PRESETGuard) {
-        sTEMP_CONFIRM_PRESET = FEHashUpper("Temp Confirm Preset");
-        sTEMP_CONFIRM_PRESETGuard = 1;
-    }
-    if (!sCONTROLLER_SETUPGuard) {
-        sCONTROLLER_SETUP = FEHashUpper("Controller Setup");
-        sCONTROLLER_SETUPGuard = 1;
-    }
-    if (!sREVERT_SETTINGSGuard) {
-        sREVERT_SETTINGS = FEHashUpper("Revert Config");
-        sREVERT_SETTINGSGuard = 1;
-    }
+    static unsigned long sCONFIRM_PRESET = FEHashUpper("Confirm Preset");
+    static unsigned long sTEMP_CONFIRM_PRESET = FEHashUpper("Temp Confirm Preset");
+    static unsigned long sCONTROLLER_SETUP = FEHashUpper("Controller Setup");
+    static unsigned long sREVERT_SETTINGS = FEHashUpper("Revert Config");
 
     if (event == sCONTROLLER_SETUP) {
         profile = 0;

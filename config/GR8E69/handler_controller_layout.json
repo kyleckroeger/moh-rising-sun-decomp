@@ -32,6 +32,12 @@
       "name": ".rodata",
       "address": "0x802b317c",
       "size": 356
+    },
+    {
+      "name": ".bss",
+      "address": "0x803e8628",
+      "size": 32,
+      "type": 8
     }
   ],
   "functions": [
@@ -52,14 +58,6 @@
     "_vt.23HandlerControllerLayout": "0x802eb590",
     "sprintf": "0x80263a3c",
     "FEHashUpper__FPCc": "0x800499a4",
-    "_.tmp_0.3442": "0x803e862c",
-    "sCONFIRM_PRESET.3441": "0x803e8628",
-    "_.tmp_1.3444": "0x803e8634",
-    "sTEMP_CONFIRM_PRESET.3443": "0x803e8630",
-    "_.tmp_2.3446": "0x803e863c",
-    "sCONTROLLER_SETUP.3445": "0x803e8638",
-    "_.tmp_3.3448": "0x803e8644",
-    "sREVERT_SETTINGS.3447": "0x803e8640",
     "g_Shell": "0x802f4420",
     "g_GameSettings": "0x802f80c8",
     "g_GameFlow": "0x802f9ce0",
@@ -78,15 +76,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "handlerControllerLayout.cpp",
-  "original_file_index": 1804,
-  "local_externals": [
-    "_.tmp_0.3442",
-    "sCONFIRM_PRESET.3441",
-    "_.tmp_1.3444",
-    "sTEMP_CONFIRM_PRESET.3443",
-    "_.tmp_2.3446",
-    "sCONTROLLER_SETUP.3445",
-    "_.tmp_3.3448",
-    "sREVERT_SETTINGS.3447"
-  ]
+  "original_file_index": 1804
 }

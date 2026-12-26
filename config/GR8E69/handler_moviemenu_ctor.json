@@ -32,6 +32,12 @@
       "name": ".rodata",
       "address": "0x802b3330",
       "size": 324
+    },
+    {
+      "name": ".bss",
+      "address": "0x803e8648",
+      "size": 24,
+      "type": 8
     }
   ],
   "functions": [
@@ -52,12 +58,6 @@
     "_vt.16HandlerMovieMenu": "0x802eb600",
     "sprintf": "0x80263a3c",
     "FEHashUpper__FPCc": "0x800499a4",
-    "_.tmp_0.3286": "0x803e864c",
-    "sSETUP_MENU.3285": "0x803e8648",
-    "_.tmp_1.3288": "0x803e8654",
-    "sPLAY_MOVIE.3287": "0x803e8650",
-    "_.tmp_2.3290": "0x803e865c",
-    "sPLAY_ALL.3289": "0x803e8658",
     "g_GameSettings": "0x802f80c8",
     "SetProfileNameOnScreen__14PackageHandleri": "0x80188c94",
     "strcasecmp": "0x8026680c",
@@ -78,13 +78,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "handlerMovieMenu.cpp",
-  "original_file_index": 1816,
-  "local_externals": [
-    "_.tmp_0.3286",
-    "sSETUP_MENU.3285",
-    "_.tmp_1.3288",
-    "sPLAY_MOVIE.3287",
-    "_.tmp_2.3290",
-    "sPLAY_ALL.3289"
-  ]
+  "original_file_index": 1816
 }

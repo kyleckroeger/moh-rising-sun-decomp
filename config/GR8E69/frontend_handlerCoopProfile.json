@@ -32,6 +32,17 @@
       "name": ".rodata",
       "address": "0x802b3890",
       "size": 824
+    },
+    {
+      "name": ".data",
+      "address": "0x802c5c88",
+      "size": 4
+    },
+    {
+      "name": ".bss",
+      "address": "0x803e8678",
+      "size": 8,
+      "type": 8
     }
   ],
   "functions": [
@@ -76,25 +87,17 @@
     "g_Shell": "0x802f4420",
     "FindObjectByName__9FEPackagePCc": "0x80051238",
     "SetPosition__8FEObjectRC9FEVector3b": "0x80050968",
-    "_18HandlerCoopProfile.m_player1_profile_index": "0x8045258c",
-    "_18HandlerCoopProfile.m_player2_profile_index": "0x80452590",
-    "_18HandlerCoopProfile.m_create_player1": "0x80452594",
-    "_18HandlerCoopProfile.m_create_player2": "0x80452598",
     "Init__14PackageHandlerPCc": "0x80187084",
     "Update__Q211CMemoryCard6Deviceb": "0x801a6e7c",
     "ChangeOfState__Q211CMemoryCard6Device": "0x801a6e68",
-    "_.tmp_0.3352": "0x803e867c",
     "FEHashUpper__FPCc": "0x800499a4",
-    "uDEVICE_CHANGED.3351": "0x803e8678",
     "QueueMessage__14PackageHandlerUi": "0x80189044",
     "g_hMemoryCard": "0x802f9884",
-    "_18HandlerCoopProfile.m_numProfiles": "0x802c5c88",
     "GetDevice__C11CMemoryCardUi": "0x801a3ce0",
     "ScanVisibly__11CMemoryCardRQ211CMemoryCard8ScanTaski": "0x801a374c",
     "GetDeviceCount__C11CMemoryCard": "0x801a3cc0",
     "g_GameSettings": "0x802f80c8",
     "GetProfile__13CGameSettingsUi": "0x801719cc",
-    "_18HandlerCoopProfile.m_profiles": "0x8044ae14",
     "strcmp": "0x802669b4",
     "printf": "0x8026374c",
     "SetObjectString__14PackageHandlerP9FEPackagePCcT2": "0x8018769c",
@@ -119,8 +122,26 @@
   "undefined_in_discarded_code": [],
   "original_file": "handlerCoopProfile.cpp",
   "original_file_index": 1839,
-  "local_externals": [
-    "_.tmp_0.3352",
-    "uDEVICE_CHANGED.3351"
-  ]
+  "commons": {
+    "_18HandlerCoopProfile.m_player1_profile_index": {
+      "address": "0x8045258c",
+      "size": 4
+    },
+    "_18HandlerCoopProfile.m_player2_profile_index": {
+      "address": "0x80452590",
+      "size": 4
+    },
+    "_18HandlerCoopProfile.m_create_player1": {
+      "address": "0x80452594",
+      "size": 4
+    },
+    "_18HandlerCoopProfile.m_create_player2": {
+      "address": "0x80452598",
+      "size": 4
+    },
+    "_18HandlerCoopProfile.m_profiles": {
+      "address": "0x8044ae14",
+      "size": 4096
+    }
+  }
 }

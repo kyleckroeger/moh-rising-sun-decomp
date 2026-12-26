@@ -32,6 +32,12 @@
       "name": ".rodata",
       "address": "0x802b5aa0",
       "size": 440
+    },
+    {
+      "name": ".bss",
+      "address": "0x803e8a10",
+      "size": 16,
+      "type": 8
     }
   ],
   "functions": [
@@ -49,11 +55,7 @@
     }
   ],
   "externals": {
-    "_.tmp_0.8962": "0x803e8a14",
     "FEHashUpper__FPCc": "0x800499a4",
-    "sLAUNCH_NET_CONFIG_UTILITY.8961": "0x803e8a10",
-    "_.tmp_1.8964": "0x803e8a1c",
-    "sLAUNCH_ONLINE.8963": "0x803e8a18",
     "g_GameSettings": "0x802f80c8",
     "g_GameFlow": "0x802f9ce0",
     "SetNextMissionAndLevel__13CGameSettingsUiUii": "0x8016d8d4"
@@ -61,11 +63,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "handlerOnlineNetConfWarning.cpp",
-  "original_file_index": 2050,
-  "local_externals": [
-    "_.tmp_0.8962",
-    "sLAUNCH_NET_CONFIG_UTILITY.8961",
-    "_.tmp_1.8964",
-    "sLAUNCH_ONLINE.8963"
-  ]
+  "original_file_index": 2050
 }

@@ -32,6 +32,12 @@
       "name": ".rodata",
       "address": "0x802b3dd0",
       "size": 992
+    },
+    {
+      "name": ".bss",
+      "address": "0x803e8680",
+      "size": 32,
+      "type": 8
     }
   ],
   "functions": [
@@ -57,15 +63,7 @@
   "externals": {
     "g_Shell": "0x802f4420",
     "g_GameSettings": "0x802f80c8",
-    "_.tmp_0.3304": "0x803e8684",
     "FEHashUpper__FPCc": "0x800499a4",
-    "sCUMULATIVE_STATS.3303": "0x803e8680",
-    "_.tmp_1.3306": "0x803e868c",
-    "sPLAYER_STATS.3305": "0x803e8688",
-    "_.tmp_2.3308": "0x803e8694",
-    "sOUTRO_STATS.3307": "0x803e8690",
-    "_.tmp_3.3310": "0x803e869c",
-    "sSWITCH_TO_OUTRO.3309": "0x803e8698",
     "GetNameFromSettings__13CGameSettingsi": "0x8016f5ac",
     "SetObjectString__14PackageHandlerP9FEPackagePCcT2": "0x8018769c",
     "g_bCoopMultiplayer": "0x802c1b2c",
@@ -84,15 +82,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "handlerStatsScreen.cpp",
-  "original_file_index": 1847,
-  "local_externals": [
-    "_.tmp_0.3304",
-    "sCUMULATIVE_STATS.3303",
-    "_.tmp_1.3306",
-    "sPLAYER_STATS.3305",
-    "_.tmp_2.3308",
-    "sOUTRO_STATS.3307",
-    "_.tmp_3.3310",
-    "sSWITCH_TO_OUTRO.3309"
-  ]
+  "original_file_index": 1847
 }

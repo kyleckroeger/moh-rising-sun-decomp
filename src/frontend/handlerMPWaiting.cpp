@@ -7,6 +7,8 @@
 #include "PackageHandlers.h"
 #include "Shell.h"
 
+int HandlerMPWaiting::mbSplitScreenContinueSend = 0;
+
 int HandlerMPWaiting::Init(const char *) {
     FEObject *group = package->FindObjectByName("Quadrant Group");
     mbSplitScreenContinueSend = 0;

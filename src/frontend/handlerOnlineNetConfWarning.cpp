@@ -8,21 +8,10 @@
 #include "PackageHandlers.h"
 #include "GameSettingsViews.h"
 
-extern unsigned long sLAUNCH_NET_CONFIG_UTILITY asm("sLAUNCH_NET_CONFIG_UTILITY.8961");
-extern int sLAUNCH_NET_CONFIG_UTILITYGuard asm("_.tmp_0.8962");
-extern unsigned long sLAUNCH_ONLINE asm("sLAUNCH_ONLINE.8963");
-extern int sLAUNCH_ONLINEGuard asm("_.tmp_1.8964");
 
 int HandlerOnlineNetConfWarning::HandleEvent(unsigned int event, FEObject *, unsigned long) {
-    if (!sLAUNCH_NET_CONFIG_UTILITYGuard) {
-        unsigned long id = FEHashUpper("Launch Net Config Utility");
-        sLAUNCH_NET_CONFIG_UTILITY = id;
-        sLAUNCH_NET_CONFIG_UTILITYGuard = 1;
-    }
-    if (!sLAUNCH_ONLINEGuard) {
-        sLAUNCH_ONLINE = FEHashUpper("Launch Online");
-        sLAUNCH_ONLINEGuard = 1;
-    }
+    static unsigned long sLAUNCH_NET_CONFIG_UTILITY = FEHashUpper("Launch Net Config Utility");
+    static unsigned long sLAUNCH_ONLINE = FEHashUpper("Launch Online");
     if (event == sLAUNCH_NET_CONFIG_UTILITY) {
         LaunchNetConfigUtility();
     } else if (event == sLAUNCH_ONLINE) {

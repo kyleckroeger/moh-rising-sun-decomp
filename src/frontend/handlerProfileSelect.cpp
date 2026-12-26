@@ -10,7 +10,7 @@
 #include <stdio.h>
 #include <string.h>
 
-extern int g_bAutoJumpToKeyboard;
+static int g_bAutoJumpToKeyboard = 1;
 void HandlerProfileSelect::InKeyboard() { g_bAutoJumpToKeyboard = 0; }
 void HandlerProfileSelect::InSelection() { g_bAutoJumpToKeyboard = 1; }
 
@@ -25,111 +25,31 @@ HandlerProfileSelect::HandlerProfileSelect() {
     g_hMemoryCard->OnEnterInteractiveMode();
 }
 
-extern unsigned long tickChanged asm("uDEVICE_CHANGED.3354");
-extern int tickChangedGuard asm("_.tmp_0.3355");
-extern unsigned long uDEVICE_CHANGED asm("uDEVICE_CHANGED.3359");
-extern int uDEVICE_CHANGEDGuard asm("_.tmp_1.3360");
-extern unsigned long uSETUP_MENU asm("uSETUP_MENU.3361");
-extern int uSETUP_MENUGuard asm("_.tmp_2.3362");
-extern unsigned long uSCROLL_UP asm("uSCROLL_UP.3363");
-extern int uSCROLL_UPGuard asm("_.tmp_3.3364");
-extern unsigned long uSCROLL_DOWN asm("uSCROLL_DOWN.3365");
-extern int uSCROLL_DOWNGuard asm("_.tmp_4.3366");
-extern unsigned long uLOAD_PROFILE asm("uLOAD_PROFILE.3367");
-extern int uLOAD_PROFILEGuard asm("_.tmp_5.3368");
-extern unsigned long uNO_PROFILES asm("uNO_PROFILES.3369");
-extern int uNO_PROFILESGuard asm("_.tmp_6.3370");
-extern unsigned long uAPPEAR asm("uAPPEAR.3371");
-extern int uAPPEARGuard asm("_.tmp_7.3372");
-extern unsigned long uDISAPPEAR asm("uDISAPPEAR.3373");
-extern int uDISAPPEARGuard asm("_.tmp_8.3374");
-extern unsigned long uIDLE asm("uIDLE.3375");
-extern int uIDLEGuard asm("_.tmp_9.3376");
-extern unsigned long uHIDE asm("uHIDE.3377");
-extern int uHIDEGuard asm("_.tmp_10.3378");
-extern unsigned long uHIGHLIGHT asm("uHIGHLIGHT.3379");
-extern int uHIGHLIGHTGuard asm("_.tmp_11.3380");
-extern unsigned long uSHOW asm("uSHOW.3381");
-extern int uSHOWGuard asm("_.tmp_12.3382");
-extern unsigned long uPROFILENAME asm("uPROFILENAME.3383");
-extern int uPROFILENAMEGuard asm("_.tmp_13.3384");
-extern unsigned long uMEMCARDNAME asm("uMEMCARDNAME.3385");
-extern int uMEMCARDNAMEGuard asm("_.tmp_14.3386");
-extern unsigned long uPROFILES_FOUND asm("uPROFILES_FOUND.3387");
-extern int uPROFILES_FOUNDGuard asm("_.tmp_15.3388");
 
 void HandlerProfileSelect::HandleTick() {
     InSelection();
     CMemoryCard::Device::Update(false);
     if (CMemoryCard::Device::ChangeOfState()) {
-        if (!tickChangedGuard) {
-            unsigned long id = FEHashUpper("Device Changed");
-            tickChanged = id;
-            tickChangedGuard = 1;
-        }
-        QueueMessage(tickChanged);
+        static unsigned long uDEVICE_CHANGED = FEHashUpper("Device Changed");
+        QueueMessage(uDEVICE_CHANGED);
     }
 }
 
 int HandlerProfileSelect::HandleEvent(unsigned int event, FEObject *object, unsigned long) {
-    if (!uDEVICE_CHANGEDGuard) {
-        unsigned long id = FEHashUpper("Device Changed");
-        uDEVICE_CHANGED = id;
-        uDEVICE_CHANGEDGuard = 1;
-    }
-    if (!uSETUP_MENUGuard) {
-        unsigned long id = FEHashUpper("Setup Menu");
-        uSETUP_MENU = id;
-        uSETUP_MENUGuard = 1;
-    }
-    if (!uSCROLL_UPGuard) {
-        uSCROLL_UP = FEHashUpper("Game Scroll Up");
-        uSCROLL_UPGuard = 1;
-    }
-    if (!uSCROLL_DOWNGuard) {
-        uSCROLL_DOWN = FEHashUpper("Game Scroll Down");
-        uSCROLL_DOWNGuard = 1;
-    }
-    if (!uLOAD_PROFILEGuard) {
-        uLOAD_PROFILE = FEHashUpper("Game Load Selected Profile");
-        uLOAD_PROFILEGuard = 1;
-    }
-    if (!uNO_PROFILESGuard) {
-        uNO_PROFILES = FEHashUpper("Game No Profiles");
-        uNO_PROFILESGuard = 1;
-    }
-    if (!uAPPEARGuard) {
-        uAPPEAR = FEHashUpper("Appear");
-        uAPPEARGuard = 1;
-    }
-    if (!uDISAPPEARGuard) {
-        uDISAPPEAR = FEHashUpper("Disappear");
-        uDISAPPEARGuard = 1;
-    }
-    if (!uIDLEGuard) {
-        uIDLE = FEHashUpper("Idle");
-        uIDLEGuard = 1;
-    }
-    if (!uHIDEGuard) {
-        uHIDE = FEHashUpper("Hide");
-        uHIDEGuard = 1;
-    }
-    if (!uHIGHLIGHTGuard) {
-        uHIGHLIGHT = FEHashUpper("Highlight");
-        uHIGHLIGHTGuard = 1;
-    }
-    if (!uSHOWGuard) {
-        uSHOW = FEHashUpper("Show");
-        uSHOWGuard = 1;
-    }
-    if (!uPROFILENAMEGuard) {
-        uPROFILENAME = FEHashUpper("Profile Name");
-        uPROFILENAMEGuard = 1;
-    }
-    if (!uMEMCARDNAMEGuard) {
-        uMEMCARDNAME = FEHashUpper("Memcard Name");
-        uMEMCARDNAMEGuard = 1;
-    }
+    static unsigned long uDEVICE_CHANGED = FEHashUpper("Device Changed");
+    static unsigned long uSETUP_MENU = FEHashUpper("Setup Menu");
+    static unsigned long uSCROLL_UP = FEHashUpper("Game Scroll Up");
+    static unsigned long uSCROLL_DOWN = FEHashUpper("Game Scroll Down");
+    static unsigned long uLOAD_PROFILE = FEHashUpper("Game Load Selected Profile");
+    static unsigned long uNO_PROFILES = FEHashUpper("Game No Profiles");
+    static unsigned long uAPPEAR = FEHashUpper("Appear");
+    static unsigned long uDISAPPEAR = FEHashUpper("Disappear");
+    static unsigned long uIDLE = FEHashUpper("Idle");
+    static unsigned long uHIDE = FEHashUpper("Hide");
+    static unsigned long uHIGHLIGHT = FEHashUpper("Highlight");
+    static unsigned long uSHOW = FEHashUpper("Show");
+    static unsigned long uPROFILENAME = FEHashUpper("Profile Name");
+    static unsigned long uMEMCARDNAME = FEHashUpper("Memcard Name");
 
     if (event == uDEVICE_CHANGED || event == uSETUP_MENU) {
         unknown_58 = 4;
@@ -144,11 +64,7 @@ int HandlerProfileSelect::HandleEvent(unsigned int event, FEObject *object, unsi
         if (!profileCount && event == uSETUP_MENU && g_bAutoJumpToKeyboard)
             engine->QueueMessage(uNO_PROFILES, 0, package, (FEObject *)-3, 0);
         if (profileCount > 0 && event == uSETUP_MENU) {
-            if (!uPROFILES_FOUNDGuard) {
-                unsigned long id = FEHashUpper("Profiles Found");
-                uPROFILES_FOUND = id;
-                uPROFILES_FOUNDGuard = 1;
-            }
+            static unsigned long uPROFILES_FOUND = FEHashUpper("Profiles Found");
             QueueMessage(uPROFILES_FOUND);
         }
         if (event == uDEVICE_CHANGED) {

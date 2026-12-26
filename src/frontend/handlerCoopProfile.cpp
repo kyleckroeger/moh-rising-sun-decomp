@@ -15,6 +15,13 @@
 #include <stdio.h>
 #include <string.h>
 
+int HandlerCoopProfile::m_player1_profile_index;
+int HandlerCoopProfile::m_player2_profile_index;
+int HandlerCoopProfile::m_create_player1;
+int HandlerCoopProfile::m_create_player2;
+unsigned int HandlerCoopProfile::m_numProfiles = 0;
+SProfileScanEntry HandlerCoopProfile::m_profiles[256];
+
 static inline void SetVector(FEVector3 &v, float x, float y, float z) {
     v.x = x;
     v.y = y;
@@ -46,18 +53,12 @@ int HandlerCoopProfile::Init(const char *name) {
     return PackageHandler::Init(name);
 }
 
-extern unsigned long deviceChanged asm("uDEVICE_CHANGED.3351");
-extern int deviceChangedGuard asm("_.tmp_0.3352");
 
 void HandlerCoopProfile::HandleTick() {
     CMemoryCard::Device::Update(false);
     if (CMemoryCard::Device::ChangeOfState()) {
-        if (!deviceChangedGuard) {
-            unsigned long id = FEHashUpper("Device Changed");
-            deviceChanged = id;
-            deviceChangedGuard = 1;
-        }
-        QueueMessage(deviceChanged);
+        static unsigned long uDEVICE_CHANGED = FEHashUpper("Device Changed");
+        QueueMessage(uDEVICE_CHANGED);
     }
 }
 

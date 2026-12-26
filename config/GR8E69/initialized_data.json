@@ -605,8 +605,6 @@
     ".data.g_subtitle_queue_initialized": ["0x802c59a0", 4],
     ".data.g_iWaitCount": ["0x802c5a00", 4],
     ".data.s_xsNull_802c5a18": ["0x802c5a18", 1, "s_xsNull"],
-    ".data._16HandlerMPWaiting.mbSplitScreenContinueSend": ["0x802c5a28", 4],
-    ".data._18HandlerCoopProfile.m_numProfiles": ["0x802c5c88", 4],
     ".data.g_NearClip": ["0x802c5d24", 4],
     ".data.g_pScreen_802c5d28": ["0x802c5d28", 4, "g_pScreen"],
     ".data._11CStaticMesh.m_shapesRegistered": ["0x802c5d2c", 4],

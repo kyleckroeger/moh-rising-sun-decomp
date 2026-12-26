@@ -17,29 +17,11 @@ HandlerMovieMenu::HandlerMovieMenu() {
     }
 }
 
-extern unsigned long sSETUP_MENU asm("sSETUP_MENU.3285");
-extern int sSETUP_MENUGuard asm("_.tmp_0.3286");
-extern unsigned long sPLAY_MOVIE asm("sPLAY_MOVIE.3287");
-extern int sPLAY_MOVIEGuard asm("_.tmp_1.3288");
-extern unsigned long sPLAY_ALL asm("sPLAY_ALL.3289");
-extern int sPLAY_ALLGuard asm("_.tmp_2.3290");
 
 int HandlerMovieMenu::HandleEvent(unsigned int event, FEObject *object, unsigned long) {
-    if (!sSETUP_MENUGuard) {
-        unsigned long id = FEHashUpper("Setup Menu");
-        sSETUP_MENU = id;
-        sSETUP_MENUGuard = 1;
-    }
-    if (!sPLAY_MOVIEGuard) {
-        unsigned long id = FEHashUpper("Play Movie");
-        sPLAY_MOVIE = id;
-        sPLAY_MOVIEGuard = 1;
-    }
-    if (!sPLAY_ALLGuard) {
-        unsigned long id = FEHashUpper("Play All");
-        sPLAY_ALL = id;
-        sPLAY_ALLGuard = 1;
-    }
+    static unsigned int sSETUP_MENU = FEHashUpper("Setup Menu");
+    static unsigned int sPLAY_MOVIE = FEHashUpper("Play Movie");
+    static unsigned int sPLAY_ALL = FEHashUpper("Play All");
     unsigned int oldLanguage = g_GameSettings.profile->profiles[g_GameSettings.profile->profileIndex[0]].languageSelected;
     if (event == sSETUP_MENU) {
         SetProfileNameOnScreen(0);

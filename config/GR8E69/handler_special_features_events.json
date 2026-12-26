@@ -32,6 +32,12 @@
       "name": ".rodata",
       "address": "0x802b3540",
       "size": 148
+    },
+    {
+      "name": ".bss",
+      "address": "0x803e8660",
+      "size": 16,
+      "type": 8
     }
   ],
   "functions": [
@@ -43,22 +49,12 @@
     }
   ],
   "externals": {
-    "_.tmp_0.3280": "0x803e8664",
     "FEHashUpper__FPCc": "0x800499a4",
-    "uSETUPMENU.3279": "0x803e8660",
-    "_.tmp_1.3282": "0x803e866c",
-    "uPLAYCREDITS.3281": "0x803e8668",
     "SetProfileNameOnScreen__14PackageHandleri": "0x80188c94",
     "HandleMovieEvent__14PackageHandlerUiP8FEObject": "0x80187e44"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "handlerSpecialFeatures.cpp",
-  "original_file_index": 1826,
-  "local_externals": [
-    "_.tmp_0.3280",
-    "uSETUPMENU.3279",
-    "_.tmp_1.3282",
-    "uPLAYCREDITS.3281"
-  ]
+  "original_file_index": 1826
 }

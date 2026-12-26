@@ -32,6 +32,11 @@
       "name": ".rodata",
       "address": "0x802b41b0",
       "size": 552
+    },
+    {
+      "name": ".data",
+      "address": "0x802c5c90",
+      "size": 12
     }
   ],
   "functions": [
@@ -44,7 +49,6 @@
   ],
   "externals": {
     "g_Shell": "0x802f4420",
-    "s_nextLevel": "0x802c5c90",
     "FEHashUpper__FPCc": "0x800499a4",
     "g_GameSettings": "0x802f80c8",
     "UnlockLevel__13CGameSettingsib": "0x80171440",
@@ -62,8 +66,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "handlerMapOverlay.cpp",
-  "original_file_index": 1857,
-  "local_externals": [
-    "s_nextLevel"
-  ]
+  "original_file_index": 1857
 }

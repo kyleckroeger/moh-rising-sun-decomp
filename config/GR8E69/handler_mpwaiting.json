@@ -32,6 +32,11 @@
       "name": ".rodata",
       "address": "0x802b1768",
       "size": 400
+    },
+    {
+      "name": ".data",
+      "address": "0x802c5a28",
+      "size": 4
     }
   ],
   "functions": [
@@ -50,7 +55,6 @@
   ],
   "externals": {
     "FindObjectByName__9FEPackagePCc": "0x80051238",
-    "_16HandlerMPWaiting.mbSplitScreenContinueSend": "0x802c5a28",
     "g_Shell": "0x802f4420",
     "g_inputMgr": "0x803077c4",
     "GetPortNum__C14CDeviceManagerUc": "0x800d6840",
