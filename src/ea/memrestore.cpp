@@ -1,19 +1,10 @@
-// This file group has no name in the original symbols; the file name is Frontline's.
-// MEM_restore (registered by MEM_init as an exit handler): clear duplicate
-// memclass entries, then remove every class from 62 down to 0 and give the
-// OS-heap block behind it back. MEMCLASS is named by the mangled symbols; only
-// the member at offset 88 is used here, and its name is not original.
-struct MEMCLASS {
-    char header[88];
-    void* osblock;
-};
-
-extern MEMCLASS* memclass[64];
+// MEM_restore (registered by MEM_init as an exit handler): clear duplicate memclass entries, then remove every class from
+// 62 down to 0 and give the OS heap its block back.
+#include "MemClass.h"
 
 extern "C" {
 extern volatile int __OSCurrHeap;
 void OSFreeToHeap(int, void*);
-int MEMCLASS_remove(int);
 
 void MEM_restore(void) {
     int i;

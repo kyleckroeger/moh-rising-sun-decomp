@@ -1,21 +1,5 @@
-// MEM_totalunused: the free bytes left in a memory class (the default class
-// when flags is 0). MEMCLASS is named by the mangled symbol; it is only used
-// through a pointer here.
-struct MEMCLASS;
-
-extern MEMCLASS* memclass[64];
-
-extern "C" {
-extern int mb_default;
-}
-int FREE_gettotalfree(MEMCLASS*, int);
-
-// Only the observed block prefix through its size is needed here.
-struct MEMBLOCK {
-    unsigned short magic, flags;
-    int size;
-};
-MEMBLOCK* FREE_findlargest(MEMCLASS*, int, int);
+// The free bytes left in a memory class (the default class when flags is 0).
+#include "MemClass.h"
 
 extern "C" int MEM_largestunused(int flags) {
     if (!flags)

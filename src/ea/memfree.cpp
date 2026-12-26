@@ -2,69 +2,19 @@
 // both sides, and when the block before it is in use moves the freed block's
 // header down to just after that block's (aligned) data, then returns it to
 // the class's free list. Two class hooks, before and after, receive a record
-// describing the block. MEMBLOCK and MEMCLASS are named by the mangled symbols;
-// their members and the record are inferred from offsets, and the names are not
-// original.
-struct MEMBLOCK {
-    unsigned short magic;
-    unsigned short flags;
-    int size;
-    MEMBLOCK* next;
-    MEMBLOCK* prev;
-};
-
-/* inferred: what the free hooks are given */
-struct MEMHOOKINFO {
-    const char* name;
-    int size;
-    int field08;
-    int field0c;
-    int flags;
-    void* address;
-};
-
-struct MEMCLASS {
-    char name[8];
-    MEMBLOCK* low;
-    MEMBLOCK* high;
-    MEMBLOCK free;
-    MEMBLOCK* field20;
-    MEMBLOCK* field24;
-    int field28;
-    int alignment;
-    int field30;
-    int flags;
-    int locked;
-    int mutex[8];
-    void (*prealloc)(MEMHOOKINFO*);
-    void (*postalloc)(MEMHOOKINFO*);
-    void (*prefree)(MEMHOOKINFO*);
-    void (*postfree)(MEMHOOKINFO*);
-};
-
-static const int MB_FREE = 0x4000;
-static const int MB_FIXED = 0x8000;
-
-extern MEMCLASS* memclass[64];
-
-extern "C" {
-void MUTEX_lock(void*);
-void MUTEX_unlock(void*);
-const char* MEM_name(void*);
-}
-int MEM_tailsize(const char*, int);
-void FREE_add(MEMCLASS*, MEMBLOCK*);
-void FREE_remove(MEMBLOCK*);
+// describing the block.
+#include "MemClass.h"
 
 static inline MEMHOOKINFO* MakeInfo(MEMHOOKINFO* p, const char* name, int size, int flags, void* address) {
     p->name = name;
     p->size = size;
-    p->field08 = 0;
-    p->field0c = 0;
+    p->align = 0;
+    p->offset = 0;
     p->flags = flags;
     p->address = address;
     return p;
 }
+
 extern "C" int MEM_free(void* address) {
     if (address) {
         MEMBLOCK* block = (MEMBLOCK*)((char*)address - 16);
@@ -77,7 +27,7 @@ extern "C" int MEM_free(void* address) {
         if (!mc)
             return 0;
         if (mc->locked)
-            MUTEX_lock(mc->mutex);
+            MUTEX_lock(&mc->mutex);
         pinfo = 0;
         if (mc->prefree) {
             pinfo = MakeInfo(&info, MEM_name(address), block->size, block->flags, address);
@@ -106,7 +56,7 @@ extern "C" int MEM_free(void* address) {
             int smallest = 8;
             if (size < smallest)
                 size = smallest;
-            moved = (MEMBLOCK*)((char*)prev + ((size + mc->field28 + 15) & -mc->field28));
+            moved = (MEMBLOCK*)((char*)prev + ((size + mc->granularity + 15) & -mc->granularity));
             if (block != moved) {
                 moved->flags = block->flags;
                 block = moved;
@@ -124,7 +74,7 @@ extern "C" int MEM_free(void* address) {
             mc->postfree(pinfo);
         }
         if (mc->locked)
-            MUTEX_unlock(mc->mutex);
+            MUTEX_unlock(&mc->mutex);
     }
     return 1;
 }

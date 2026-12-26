@@ -1,4 +1,3 @@
-// This file group has no name in the original symbols; the file name is Frontline's.
 // REAL exit handlers: up to 64 functions, run in reverse order of slot on
 // restore or exit.
 extern "C" {

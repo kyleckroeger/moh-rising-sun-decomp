@@ -37,7 +37,6 @@ void* MEM_allocalign(const char* name, int size, int align, int offset, int flag
 int MEM_free(void* address);
 int MEM_size(void* address);
 const char* MEM_name(void* address);
-int MEM_tailsize(const char* name, int flags);
 int MEM_largestunused(int flags);
 int MEM_totalunused(int flags);
 int MEM_initadr(void* address, int size);

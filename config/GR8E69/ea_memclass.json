@@ -60,5 +60,7 @@
   },
   "sda_externals": [],
   "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "original_file": "memclass.cpp",
+  "original_file_index": 2894
 }

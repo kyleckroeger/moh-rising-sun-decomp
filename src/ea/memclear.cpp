@@ -1,9 +1,6 @@
-// This file group has no name in the original symbols; the file name is Frontline's.
 // MEM_clear: zero a block of memory.
-extern "C" {
-void MEM_fill(void*, int, int);
+#include "EACore.h"
 
 void MEM_clear(void* address, int size) {
     MEM_fill(address, 0, size);
-}
 }
