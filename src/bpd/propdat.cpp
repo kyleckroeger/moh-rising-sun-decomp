@@ -21,7 +21,7 @@
 #include "Proximity.h"
 #include "SceneObjects.h"
 #include "ScriptRuntime.h"
-#include "ScriptStartup.h"
+#include "ScriptSystem.h"
 #include "ScriptTimers.h"
 #include "StringTable.h"
 #include "TriggerObject.h"
