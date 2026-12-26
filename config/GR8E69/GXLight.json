@@ -2,7 +2,6 @@
   "id": "GXLight",
   "source": "src/dolphin/gx/GXLight.c",
   "category": "restored_library",
-  "compiler_family": "GC",
   "compiler_version": "1.2.5n",
   "compiler_flags": [
     "-char",
@@ -34,16 +33,55 @@
     "include/dolphin-sdk",
     "include/dolphin-sdk/libc"
   ],
-  "strip_unused": true,
+  "strip_unused": false,
   "sections": [
     {
       "name": ".text",
-      "address": "0x8024625c",
-      "size": 848,
-      "type": 1
+      "address": "0x80245fc4",
+      "size": 1512
+    },
+    {
+      "name": ".data",
+      "address": "0x802dc4b0",
+      "size": 28
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x804527e8",
+      "size": 48
     }
   ],
   "functions": [
+    {
+      "name": "GXInitLightSpot",
+      "address": "0x80245fc4",
+      "size": 400,
+      "binding": 1
+    },
+    {
+      "name": "GXInitLightDistAttn",
+      "address": "0x80246154",
+      "size": 208,
+      "binding": 1
+    },
+    {
+      "name": "GXInitLightPos",
+      "address": "0x80246224",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "GXInitLightDir",
+      "address": "0x80246234",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "GXInitLightColor",
+      "address": "0x80246250",
+      "size": 12,
+      "binding": 1
+    },
     {
       "name": "GXLoadLightObjImm",
       "address": "0x8024625c",
@@ -76,18 +114,25 @@
     }
   ],
   "externals": {
+    "cosf": "0x80270840",
     "__GXData": "0x804527b0"
   },
-  "undefined_in_discarded_code": [],
   "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "GXLight.c",
+  "original_file_index": 3828,
+  "compiler_family": "GC",
+  "sda_externals": [
+    "__GXData"
+  ],
   "upstream": {
     "repository": "https://github.com/doldecomp/dolsdk2004",
     "commit": "2328b4164b1a98422a2255d83ce9a5a7548990cc",
     "path": "src/gx/GXLight.c"
   },
-  "original_file": "GXLight.c",
-  "discarded_local_functions": [],
-  "sda_externals": [
-    "__GXData"
-  ]
+  "additional_upstream": {
+    "repository": "https://github.com/kyleckroeger/moh-frontline-decomp",
+    "commit": "0c72cd69ec2edfdf286e1ebfe90cb466daaca801",
+    "path": "src/dolsdk2001/gx/GXLight.c"
+  }
 }

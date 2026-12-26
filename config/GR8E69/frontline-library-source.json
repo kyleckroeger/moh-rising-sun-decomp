@@ -16,7 +16,7 @@
       "modified": true
     },
     {
-      "path": "src/dolphin/gx/GXLightSetup.c",
+      "path": "src/dolphin/gx/GXLight.c",
       "upstream_path": "src/dolsdk2001/gx/GXLight.c",
       "upstream_sha256": "facc34df81acba09dff51d4dbbfaa8b3b47917bdc9b53d41f1bd611e07f52879",
       "modified": true

@@ -2953,7 +2953,6 @@
     "script_mech_follow_path.json",
     "db.json",
     "GXTransform.json",
-    "GXLightSetup.json",
     "OSClearContext.json",
     "OSEabi.json",
     "OSExceptionTable.json",

@@ -235,7 +235,7 @@ class FrontlineLibrary(unittest.TestCase):
         self.paired(EXACT / "OSFont", font, [0, 2])
 
     def test_light_falloff(self):
-        self.paired(EXACT / "GXLightSetup", light, range(7))
+        self.paired(EXACT / "GXLight", light, range(7))
 
     def test_memory_protection(self):
         self.paired(EXACT / "OSMemoryProtection", protect, [
