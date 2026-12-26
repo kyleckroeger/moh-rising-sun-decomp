@@ -47,6 +47,8 @@ struct BoundingVolumeView {
 class CProjector {
   public:
     static IMovingSceneNode *Create(unsigned int, bool);
+    static void InitClass(CScene *);
+    static void ShutdownClass();
 };
 #endif
 #include "Glare.h"

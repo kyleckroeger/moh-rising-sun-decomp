@@ -214,10 +214,8 @@ def intro_movie(r, case):
 
 
 def shutdown(r, saved):
-    manifest = ppc.ROOT / "config/GR8E69/mainloop_shutdown.json"
-    for name in json.loads(manifest.read_text())["externals"]:
-        if ppc.symbols[name]["type"] == 2:
-            r.at(name, lambda n=name: r.tracecall(n))
+    for name, address in outside_calls("Gameloop_Shutdown__Fv"):
+        r.at(name, lambda n=name: r.tracecall(n))
     r.at("GetCurrentSavePointID__C13CGameSettings", lambda: saved)
     r.at("SetCurrentCompartmentID__13CGameSettingsUii",
          lambda: r.tracecall("clear", r.rr(4), r.rr(5)))
@@ -297,11 +295,18 @@ def players(r, count):
     return r.trace
 
 
-def loop_calls(r, unit):
-    manifest = ppc.ROOT / "config/GR8E69" / (unit + ".json")
-    for name, address in json.loads(manifest.read_text())["externals"].items():
-        if ppc.symbols[name]["type"] == 2:
-            r.callback(int(address, 16), lambda n=name: r.tracecall(n) or 0)
+def outside_calls(tested):
+    """Every function that mainloop.cpp calls outside itself, and its own functions other than the tested one."""
+    unit = json.loads((ppc.ROOT / "config/GR8E69/mainloop.json").read_text())
+    own = {f["name"]: f["address"] for f in unit["functions"] if f["name"] != tested}
+    assert len(own) == len(unit["functions"]) - 1
+    return [(name, int(address, 16)) for name, address in {**unit["externals"], **own}.items()
+            if ppc.symbols[name]["type"] == 2]
+
+
+def loop_calls(r, tested):
+    for name, address in outside_calls(tested):
+        r.callback(address, lambda n=name: r.tracecall(n) or 0)
     r.wr(addr("g_GameSettings"), SETTINGS)
     r.wr(addr("g_GameFlow"), 0, 0, 0, 0, 0)
     r.wr(addr("g_PauseScreen") + 16, 0, 0, 0)
@@ -312,7 +317,7 @@ def loop_calls(r, unit):
 
 def epilogue(r, case):
     multiplayer, won, credits, pending = case
-    loop_calls(r, "mainloop_epilogue")
+    loop_calls(r, "Gameloop_Level_Epilogue__Fv")
     r.wr(addr("g_bInMultiplayerMode"), multiplayer)
     r.wr(addr("g_PauseScreen") + 120, pending)
     r.wr(SETTINGS + 0x31664, 0x01030000 | (won << 9))
@@ -337,7 +342,7 @@ def epilogue(r, case):
 
 def camera_update(r, case):
     count, multi, full, split, expected = case
-    loop_calls(r, "mainloop_cameras")
+    loop_calls(r, "UpdateCameras__Ff")
     r.wr(addr("g_NumPlayers"), count)
     r.wr(addr("g_bCoopFullscreen"), full)
     r.wr(addr("g_bInMultiplayerMode"), multi)
@@ -369,7 +374,7 @@ def camera_update(r, case):
 
 def level_settings(r, case):
     saved, count, mission, label_index = case
-    loop_calls(r, "mainloop_settings")
+    loop_calls(r, "LoadLevelSettings__Fv")
     r.wr(WORLD + 8, TABLE)
     r.wr(SETTINGS + 0x31664, (mission << 24) | (3 << 16) | 1)
     r.wr(addr("g_pPopUpMessageHandler"), SCREEN)
@@ -423,7 +428,7 @@ def level_settings(r, case):
 def draw_frame(r, case):
     count, coop, fullscreen, paused, timer, fading = case
     multi = count > 1
-    loop_calls(r, "mainloop_draw")
+    loop_calls(r, "Gameloop_Draw__Ff")
     r.wr(addr("g_NumPlayers"), count)
     r.wr(addr("g_bInMultiplayerMode"), multi)
     r.wr(addr("g_bMPEndLevel"), 1)
@@ -476,7 +481,7 @@ def draw_frame(r, case):
 
 def restart(r, case):
     multi, saved, mission = case
-    loop_calls(r, "mainloop_restart")
+    loop_calls(r, "Gameloop_Restart__Fv")
     r.wr(addr("g_bInMultiplayerMode"), multi)
     r.wr(addr("g_OneShotLoadState"), 0)
     r.wr(addr("g_logicalFrameNum"), 7)
@@ -508,7 +513,7 @@ def restart(r, case):
 
 def update(r, case):
     paused, screenshot, dead, seconds = case
-    loop_calls(r, "mainloop_update")
+    loop_calls(r, "Gameloop_Update__FP13CStaticScreen")
     r.wr(addr("g_bInMultiplayerMode"), 1)
     r.wr(addr("g_bMPEndLevel"), 0)
     r.wr(addr("g_bDisableSound"), 0)
@@ -552,58 +557,58 @@ class GameLoopRuntime(unittest.TestCase):
                 self.assertEqual(fn(Run(), case), fn(Run(unit), case))
 
     def test_foreground(self):
-        self.paired(EXACT / "mainloop_workers", foreground,
+        self.paired(EXACT / "mainloop", foreground,
                     [(s, 0, 0, 0) for s in (0, 1, 2, 3, 4, 5, 8)] +
                     [(2, 0, 1, 0), (3, 1, 0, 0), (3, 11, 0, 0),
                      (4, 0, 1, 0), (4, 0, 1, 2)])
 
     def test_background(self):
-        self.paired(EXACT / "mainloop_workers", background, [None])
+        self.paired(EXACT / "mainloop", background, [None])
 
     def test_controllers(self):
-        self.paired(EXACT / "mainloop_controllers", controllers, ["multi", "coop", "solo"])
+        self.paired(EXACT / "mainloop", controllers, ["multi", "coop", "solo"])
 
     def test_player_setup(self):
-        self.paired(EXACT / "mainloop_players", players, range(5))
+        self.paired(EXACT / "mainloop", players, range(5))
 
     def test_skip(self):
-        self.paired(EXACT / "mainloop_wait", skip_movie, [None, 0, 112, 119])
+        self.paired(EXACT / "mainloop", skip_movie, [None, 0, 112, 119])
 
     def test_idle_demo(self):
-        self.paired(EXACT / "mainloop_demo_update", demo,
+        self.paired(EXACT / "mainloop", demo,
                     [(1798, 0, 0, 1), (1799, 0, 0, 1), (1799, 0, 0, 0),
                      (5399, 2, 0, 1), (5399, 2, 1, 1)])
 
     def test_intro_movie(self):
-        self.paired(EXACT / "mainloop_intro_play", intro_movie,
+        self.paired(EXACT / "mainloop", intro_movie,
                     [(0, 0, 0, 0, "resume"), (1, 1, 0, 0, "missing"),
                      (0, 0, 0, 0, "ok"), (0, 1, 2048, 1, "ok"),
                      (1, 0, 2048, 0, "ok"), (2, 0, 0, 1, "plain")])
 
     def test_shutdown(self):
-        self.paired(EXACT / "mainloop_shutdown", shutdown, [0, 1])
+        self.paired(EXACT / "mainloop", shutdown, [0, 1])
 
     def test_epilogue(self):
-        self.paired(EXACT / "mainloop_epilogue", epilogue, [
+        self.paired(EXACT / "mainloop", epilogue, [
             (0, 0, 0, 0), (0, 1, 0, 0), (0, 1, 1, 0), (1, 1, 0, 0), (1, 1, 0, 1)])
 
     def test_camera_update(self):
-        self.paired(EXACT / "mainloop_cameras", camera_update, [
+        self.paired(EXACT / "mainloop", camera_update, [
             (1, 0, 0, 0, (1.5708, 1.1781)), (2, 1, 0, 1, (1.5708, 0.5890)),
             (2, 0, 0, 1, (0.7854, 1.1781)), (2, 0, 1, 1, (1.5708, 1.1781))])
 
     def test_restart(self):
-        self.paired(EXACT / "mainloop_restart", restart, [(1, 0, 3), (0, 1, 1), (0, 0, 5)])
+        self.paired(EXACT / "mainloop", restart, [(1, 0, 3), (0, 1, 1), (0, 0, 5)])
 
     def test_frame_update(self):
-        self.paired(EXACT / "mainloop_update", update, [
+        self.paired(EXACT / "mainloop", update, [
             (0, 0, 0, 8), (0, 0, 1, 1), (0, 1, 0, 4), (1, 0, 0, 3)])
 
     def test_level_settings(self):
-        self.paired(EXACT / "mainloop_settings", level_settings,
+        self.paired(EXACT / "mainloop", level_settings,
                     [(0, 2, 1, 2), (0, 1, 2, 12), (1, 2, 4, 11)])
 
     def test_draw_frame(self):
-        self.paired(EXACT / "mainloop_draw", draw_frame, [
+        self.paired(EXACT / "mainloop", draw_frame, [
             (1, 0, 0, 0, 0, 0), (2, 1, 1, 0, 3, 0), (2, 0, 0, 1, 0, 1),
             (3, 0, 0, 0, 0, 0), (4, 0, 0, 0, 1, 0)])

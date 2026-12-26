@@ -131,7 +131,7 @@ and all four texture-coordinate pairs.
 
 ## Main loop camera and viewports
 
-The [main loop unit](../src/startup/startup_mainloop.cpp) reproduces the
+The [main loop unit](../src/game/mainloop.cpp) reproduces the
 872-byte initializer at `0x8016c710`, its 44-byte entry at `0x8016ca78`
 and the constructor-table slot at `0x80295ac4`. The entry was already
 linked separately. Only the initializer adds code coverage.

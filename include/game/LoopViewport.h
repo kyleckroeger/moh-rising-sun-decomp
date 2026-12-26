@@ -17,6 +17,10 @@ class CViewport {
     // sizes. Every known use passes zero for the left and top edges.
     CViewport(float x = 0, float y = 0, float w = 0, float h = 0)
         : left(x), top(y), right(w), bottom(h), width(w), height(h), view(0), field60(0), field64(1) {}
+    CViewport(const CViewport &source)
+        : left(source.left), top(source.top), right(source.right), bottom(source.bottom), width(source.width),
+          height(source.height), view(source.view), transform(source.transform), field60(source.field60),
+          field64(source.field64) {}
 #endif
     CViewport &operator=(const CViewport &source) {
         left = source.left;

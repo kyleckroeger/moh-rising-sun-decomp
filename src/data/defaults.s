@@ -94,14 +94,6 @@ storage pathService
 storage pathTimer
 storage pathCleanup
 storage _14Moh3SoundEvent.s_paused
-storage g_numTicks
-storage g_StopSimulation
-storage g_LoopState
-storage g_bGameLoopDrawNeedsWait
-storage g_pDrawContext
-storage g_logicalFrameNum
-storage g_bCoopFullscreen
-storage g_autoPlayDemoMovie
 storage g_slowMohTimer
 storage g_pSlowMohBSObject
 storage g_pAlliedIcon

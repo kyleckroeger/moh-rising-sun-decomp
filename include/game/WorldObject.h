@@ -12,6 +12,7 @@ struct CWorldBound {
     unsigned char unknown_0[8];
     float key;
 };
+extern "C" void *DWI_alloc(const char *, int, int);
 class CWorldObject {
   public:
     // Sixteen-byte compartment request; the four entries are sign-extended shorts.
@@ -35,6 +36,7 @@ class CWorldObject {
     };
     CompartmentIterator BeginCompartments() { return CompartmentIterator(compartments.next); }
     CompartmentIterator EndCompartments() { return CompartmentIterator(&compartments); }
+    static void *operator new(unsigned int size, const char *label) { return DWI_alloc(label, size, 1024); }
     CWorldObject();
     static void (*GetCptFilename)(int, char *, int);
     static void (*GetRtcFilename)(int, char *, int);
@@ -100,6 +102,7 @@ class CWorldObject {
     int sharedLoaded;    // +0x140
     char *archiveBuffer; // +0x144, optional separate RTC storage.
     void **borrowedBlocks[4]; // +0x148; what Borrow took, cleared by Return.
+    unsigned char unknown_158[8]; // Gameloop_LoadLevel allocates 0x160 bytes.
 };
 
 #endif

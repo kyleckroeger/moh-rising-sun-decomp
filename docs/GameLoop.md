@@ -1,10 +1,9 @@
 # Level loading and shutdown
 
-The `mainloop_*` fragments in `src/game` reconstruct parts of the GR8E69
-`mainloop.cpp` file record (symbol index 1467). Codex assisted this work from
+[mainloop.cpp](../src/game/mainloop.cpp) is the whole GR8E69 file (symbol index
+1467) with its data and start-up code. Codex and Claude assisted this work from
 the GameCube executable. Member names and enum values describe observed uses.
-The fragments share the ProDG 3.8.1 profile. This identifies a working build
-configuration only.
+One function in it is a [stand-in](WholeFiles.md#stand-ins) for a removed one.
 
 ## Loading sequence
 
@@ -107,7 +106,7 @@ timers, restart and outro paths. They do not exercise a running game or GPU.
 
 ## Movie comparisons
 
-[`PlayDemoMovie_Update`](../src/game/mainloop_demo_update.cpp) now links all
+[`PlayDemoMovie_Update`](../src/game/mainloop.cpp) now links all
 272 bytes at `0x80168904` along with its 12-byte constant pool. The boolean
 return inferred for the [shell playback overload](Frontend.md#shell-movies-localization-and-multiplayer-menus)
 puts the caller's two argument loads in the original order. No changes to the demo's decision logic were needed.
@@ -116,7 +115,7 @@ Any input resets the timer. With no input, the shell checks the demo-screen flag
 at 1,800 ticks. At 5,400 ticks the legal intro instead requests automatic playback
 and sets the flag at `g_GameFlow + 0xc`. The field name `startingMP` remains tentative.
 
-[`Gameloop_LoadLevelPlayIntroMovie`](../src/game/mainloop_intro_play.cpp)
+[`Gameloop_LoadLevelPlayIntroMovie`](../src/game/mainloop.cpp)
 matches all 596 code bytes and its eight-byte constant pool. In both legal
 movie cases, setting playback during loading before clearing the skip flag
 reproduces the original register allocation. The target retains the zero
@@ -202,8 +201,9 @@ as zero. A separate check enters the block at +0x584, changes the settings
 pointer during `ClearTimer` and compares both volume arguments for each
 of the four profiles. The complete loop remains untested.
 
-`mainloop_azimuth` shares the listener rotation with `GetAzimuthAndDistance`.
-Both now match. The current measurements are in the progress snapshot.
+`CalculateAzimuth` shares the listener rotation with `GetAzimuthAndDistance`.
+Both now match. It lies between the functions of `GameSoundEmitter.cpp`, in front of
+`mainloop.cpp`'s first one. The current measurements are in the progress snapshot.
 
 ## Game singleton and background worker
 

@@ -38,7 +38,7 @@ class CGameObjectFactory {
     char *pool;             // +0x10
     unsigned int serial;    // +0x14
     unsigned char unknown_18[0x20 - 0x18];
-};
+} __attribute__((aligned(16))); // Every factory holds its pools at a multiple of 16, and so mainloop.cpp's start there.
 template <class T> inline IGameObject *CGameObjectFactory::AllocateGameObject(T *&object) {
     object = 0;
     CheckRecycleThreshold();

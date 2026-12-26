@@ -223,7 +223,7 @@ compares the updated objects on PowerPC. This leaves in-game behavior untested.
 
 The player and EAGL screen constructors match with a real embedded camera member.
 Its inline constructor in
-[CameraConstruction.h](../include/game/CameraConstruction.h) runs the base
+[Camera.h](../include/game/Camera.h) runs the base
 constructors and initializes the observer link, scene
 node prefix and camera table, sets the clipping distances and projection
 values, checks the matrix class, initializes the first two matrices with

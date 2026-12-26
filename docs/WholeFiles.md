@@ -87,6 +87,7 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `RemovedFunction` in `Screen.cpp` | Seven words of `.data` among the file's own variables that no surviving function uses: five zeros, `0x40000` and `0xc000`. |
 | `TLT_LoadFileFromDebugBigFile` and `TLT_LoadFileFromPauseBigFile` in `toilet.cpp` | Their messages, `"!!!! File %s not found in debug bigfile\n"` and the same for `pause`, before `TLT_LoadFileFromLevelBigFile`'s. |
 | `RemovedFunction` in `rtc.cpp` | Five allocation labels, `"source/rtc.cpp:93"` to `"source/rtc.cpp:327"`: nothing of the archive's builder is left but these. |
+| `RemovedFunction` in `mainloop.cpp` | The constant of an integer-to-float conversion at `0x802abc50`, between those of `Gameloop_Progress` and `LoadLevelSettings`. Neither of them, nor `GetFrameCount` between them, converts an integer. |
 | `CVolSphere`'s copy constructor, `operator=` and `SetCenter` in `Sphere.h` | Three `1.0f`s among the literals of the class's own inline members, at the end of `sphere.cpp`'s pool. Frontline has the last two. |
 | `CVolFrustum::UnknownVector` in `VolFrustum.h` | The same, one `1.0f` at the end of `frustum.cpp`'s pool. |
 | `RemovedFunction1` and `RemovedFunction2` in `world_volume.cpp` | Two `1.0f`s between the constructor's constant and `UpdateExtents`'. |

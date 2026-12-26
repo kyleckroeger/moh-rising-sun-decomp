@@ -128,7 +128,7 @@ class StaticInitialization(unittest.TestCase):
         r.callback(init, lambda: r.tracecall("init", r.rr(3), r.rr(4)))
         r.call(entry)
         self.assertEqual(r.trace, [("init", 1, 65535)])
-        binary = native("startup_mainloop")
+        binary = native("mainloop")
         linked = ppc.Elf32((binary / "compiled.elf").read_bytes())
         globals_by_name = {s["name"]: s for s in linked.symbols() if s["section"]}
         for name in ("g_frameDel", "g_AnimObjFactory", "g_BulletFactory", "g_WeaponFactory",
