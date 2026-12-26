@@ -348,11 +348,6 @@ inline EClsnState CCDBObject::TestCDBLeafNodeCollision(const CDBLeafNode &node, 
     return GatherGroups(node, box.TestCollision(volume, collision, false), groups);
 }
 
-// The class's forwarder, which cdbgeom_box_forward.cpp also compares out of line; the original expanded it here.
-inline EClsnState CCDBVolBox::TestCollision(const CVolBox &other, CCollision &collision, bool flag) const {
-    return CVolBox::TestCollision(other, collision, flag);
-}
-
 // Where a volume lies against a node's plane: the distance beyond its extent, or 0 when the plane crosses it.
 static inline float NodeSide(const CDBBranchNode &node, const CVolBox &volume) {
     CVector3 normal(node.normal.x, node.normal.y, node.normal.z);

@@ -1,0 +1,248 @@
+{
+  "id": "geometry_cdbgeom",
+  "source": "src/geometry/cdbgeom.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800754ec",
+      "size": 21604
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029aeb8",
+      "size": 216
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.10CCDBVolBox",
+      "address": "0x802e2dd0",
+      "size": 176,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._10CCDBVolBox",
+      "address": "0x8027c844",
+      "size": 52,
+      "target_name": ".text"
+    }
+  ],
+  "functions": [
+    {
+      "name": "separate__Fffff21EBoxTriSeperatingAxisRfR21EBoxTriSeperatingAxis",
+      "address": "0x800754ec",
+      "size": 160,
+      "binding": 0
+    },
+    {
+      "name": "separate__Ffff21EBoxTriSeperatingAxisRfR21EBoxTriSeperatingAxis",
+      "address": "0x8007558c",
+      "size": 128,
+      "binding": 0
+    },
+    {
+      "name": "separate__Fff21EBoxTriSeperatingAxisRfR21EBoxTriSeperatingAxis",
+      "address": "0x8007560c",
+      "size": 72,
+      "binding": 0
+    },
+    {
+      "name": "boxline_testaxis__FRC8CVector3N20fRfT4",
+      "address": "0x80075654",
+      "size": 280,
+      "binding": 0
+    },
+    {
+      "name": "__10CCDBVolBoxRC6CDBBox",
+      "address": "0x8007576c",
+      "size": 244,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C10CCDBVolBoxRC10CVolSphereR10CCollisionb",
+      "address": "0x80075860",
+      "size": 336,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C10CCDBVolBoxRC15CAnimatedVolumeR10CCollisionb",
+      "address": "0x800759b0",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C10CCDBVolBoxRC10CCSGVolumeR10CCollisionb",
+      "address": "0x800759e4",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C10CCDBVolBoxRC11CVolCapsuleR10CCollisionb",
+      "address": "0x800759ec",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C10CCDBVolBoxRC6CPlaneR10CCollisionb",
+      "address": "0x80075a0c",
+      "size": 292,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C10CCDBVolBoxRC9CVolFiberR10CCollisionb",
+      "address": "0x80075b30",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C10CCDBVolBoxRC6CLine3R10CCollisionb",
+      "address": "0x80075ba0",
+      "size": 308,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C10CCDBVolBoxRC9CTriangleR10CCollisionb",
+      "address": "0x80075cd4",
+      "size": 2332,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C12CCDBTriangleRC6CLine3R10CCollisionPC6CDBTrib",
+      "address": "0x800765f0",
+      "size": 1268,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C12CCDBTriangleRC7CVolBoxR10CCollisionPC6CDBTrib",
+      "address": "0x80076ae4",
+      "size": 4776,
+      "binding": 1
+    },
+    {
+      "name": "GetNearestPoint__C12CCDBTriangleRC8CVector3PfT2",
+      "address": "0x80077d8c",
+      "size": 1036,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C12CCDBTriangleRC10CVolSphereR10CCollisionPC6CDBTrib",
+      "address": "0x80078198",
+      "size": 388,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C12CCDBTriangleRC15CAnimatedVolumeR10CCollisionPC6CDBTrib",
+      "address": "0x8007831c",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C12CCDBTriangleRC11CVolCapsuleR10CCollisionPC6CDBTrib",
+      "address": "0x8007833c",
+      "size": 9612,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C10CCDBVolBoxRC7IVolumeR10CCollisionb",
+      "address": "0x8007a8c8",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C10CCDBVolBoxRC7CVolBoxR10CCollisionb",
+      "address": "0x8007a8e8",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C10CCDBVolBoxRC10CCDBObjectR10CCollisionb",
+      "address": "0x8007a908",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C10CCDBVolBoxRC8CVector3R10CCollisionb",
+      "address": "0x8007a928",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C10CCDBVolBoxRC12CWorldVolumeR10CCollisionb",
+      "address": "0x8007a948",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "_._10CCDBVolBox",
+      "address": "0x8027c844",
+      "size": 52,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.7CVolBox": "0x802e95d0",
+    "TestCollision__C7CVolBoxRC11CVolCapsuleR10CCollisionb": "0x8013b2e8",
+    "GetLine__C9CVolFiber": "0x801412f0",
+    "sqrtf": "0x80270538",
+    "IsSeeThru__12CSurfaceTypeUsb": "0x8005ce24",
+    "GetLengthSquared__C6CLine3": "0x8027c878",
+    "AddContact__10CCollisionRC12SClsnContact": "0x80133f5c",
+    "GetSquaredDistanceBetweenSegments__C6CLine3RC6CLine3RfT2Pf": "0x8007c668",
+    "Create__C7CVolBox": "0x80137e34",
+    "TransformedCopy__7CVolBoxRC7IVolumeRC7CMatrix": "0x80137e80",
+    "TestVisibility__C7CVolBoxR12CDrawContext": "0x8013ca78",
+    "GetExtents__C7CVolBoxR8CVector3T1": "0x8013cbc0",
+    "__builtin_delete": "0x801a8990",
+    "TestCollision__C7CVolBoxRC7IVolumeR10CCollisionb": "0x801384b0",
+    "TestCollision__C7CVolBoxRC7CVolBoxR10CCollisionb": "0x80138510",
+    "TestCollision__C7CVolBoxRC10CCDBObjectR10CCollisionb": "0x8013b91c",
+    "TestCollision__C7CVolBoxRC8CVector3R10CCollisionb": "0x8013ba3c"
+  },
+  "discarded_functions": [
+    "RemovedFunction__Ff"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "cdbgeom.cpp",
+  "original_file_index": 535,
+  "weak_copies": [
+    "GetRadius__C7IVolume",
+    "SetRadius__7IVolumef",
+    "_vt.7IVolume",
+    "_._7IVolume",
+    "Create__C7IVolume",
+    "TransformedCopy__7IVolumeRC7IVolumeRC7CMatrix",
+    "TestCollision__C7IVolumeRC7IVolumeR10CCollisionb",
+    "TestCollision__C7IVolumeRC7CVolBoxR10CCollisionb",
+    "TestCollision__C7IVolumeRC10CVolSphereR10CCollisionb",
+    "TestCollision__C7IVolumeRC11CVolCapsuleR10CCollisionb",
+    "TestCollision__C7IVolumeRC10CCDBObjectR10CCollisionb",
+    "TestCollision__C7IVolumeRC9CVolFiberR10CCollisionb",
+    "TestCollision__C7IVolumeRC15CAnimatedVolumeR10CCollisionb",
+    "TestCollision__C7IVolumeRC12CWorldVolumeR10CCollisionb",
+    "TestCollision__C7IVolumeRC8CVector3R10CCollisionb",
+    "TestCollision__C7IVolumeRC6CLine3R10CCollisionb",
+    "TestCollision__C7IVolumeRC6CPlaneR10CCollisionb",
+    "TestCollision__C7IVolumeRC9CTriangleR10CCollisionb",
+    "TestVisibility__C7IVolumeR12CDrawContext",
+    "GetExtents__C7IVolumeR8CVector3T1"
+  ]
+}

@@ -8,7 +8,6 @@ an explicitly narrower contract: see check_outputs and the research notes.
 """
 
 import itertools
-import json
 import math
 import random
 import sys
@@ -40,17 +39,31 @@ UNITS = (
 )
 
 
-# The box cases are functions of one unit.
+# The box cases are functions of one unit, and so are the collision database's.
 BOX = {
     "box_plane_partial": "TestCollision__C7CVolBoxRC6CPlaneR10CCollisionb",
     "box_visibility": "TestVisibility__C7CVolBoxR12CDrawContext",
     "box_box_partial": "TestCollision__C7CVolBoxRC7CVolBoxR10CCollisionb",
     "box_box_axis": "BoxBoxTest__Fff5EAxisRfT3R5EAxis",
 }
+CDBGEOM = {
+    "cdb_box_ctor": "__10CCDBVolBoxRC6CDBBox",
+    "cdb_box_sphere": "TestCollision__C10CCDBVolBoxRC10CVolSphereR10CCollisionb",
+    "cdb_box_line": "TestCollision__C10CCDBVolBoxRC6CLine3R10CCollisionb",
+    "cdb_triangle_line": "TestCollision__C12CCDBTriangleRC6CLine3R10CCollisionPC6CDBTrib",
+    "cdb_triangle_box": "TestCollision__C12CCDBTriangleRC7CVolBoxR10CCollisionPC6CDBTrib",
+    "cdb_triangle_sphere": "TestCollision__C12CCDBTriangleRC10CVolSphereR10CCollisionPC6CDBTrib",
+    "cdb_box_triangle": "TestCollision__C10CCDBVolBoxRC9CTriangleR10CCollisionb",
+    "cdb_triangle_capsule": "TestCollision__C12CCDBTriangleRC11CVolCapsuleR10CCollisionPC6CDBTrib",
+    "cdb_separate1": "separate__Fff21EBoxTriSeperatingAxisRfR21EBoxTriSeperatingAxis",
+    "cdb_separate2": "separate__Ffff21EBoxTriSeperatingAxisRfR21EBoxTriSeperatingAxis",
+    "cdb_separate3": "separate__Fffff21EBoxTriSeperatingAxisRfR21EBoxTriSeperatingAxis",
+    "cdb_boxline_axis": "boxline_testaxis__FRC8CVector3N20fRfT4",
+}
 
 
 def native(unit):
-    return ppc.built_unit("geometry_box" if unit in BOX else unit)
+    return ppc.built_unit("geometry_box" if unit in BOX else "geometry_cdbgeom")
 
 
 def initialize():
@@ -69,10 +82,7 @@ A = 0x10020000
 B = 0x10021000
 C = 0x10022000
 T = 0x10023000
-NAMES = {
-    n: BOX.get(n) or json.loads(ppc.unit_manifest(n).read_text())["functions"][0]["name"]
-    for n in UNITS
-}
+NAMES = {**BOX, **CDBGEOM}
 
 
 def v(r, p, a):
