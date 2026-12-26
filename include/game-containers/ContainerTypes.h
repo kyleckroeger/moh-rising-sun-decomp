@@ -49,12 +49,6 @@ public:
     ~AnimShape();
 };
 class StaticMesh;
-class CFont {
-public:
-    struct FontRef {
-        unsigned char unresolved_00[12] __attribute__((aligned(4)));
-    };
-};
 class CCompartment {
 public:
     class CInstanceModel {
@@ -111,6 +105,7 @@ public:
 }
 #include "../game/LocationTargetInfo.h"
 #include "../game/MessageEventRecord.h"
+#include "../game/Font.h"
 class CProjectorSystemDef {
     unsigned char unresolved_00[12] __attribute__((aligned(4)));
 public:
@@ -124,7 +119,6 @@ MOH_CONTAINER_SIZE(AttachPointStorage, EALA::Character::SkeletonData::AttachPoin
 MOH_CONTAINER_SIZE(GeometryStorage, EALA::Character::Mesh::Geometry, 12);
 MOH_CONTAINER_SIZE(InitParamsStorage, AnimShape::InitParams, 8);
 MOH_CONTAINER_SIZE(AnimShapeStorage, AnimShape, 60);
-MOH_CONTAINER_SIZE(FontRefStorage, CFont::FontRef, 12);
 MOH_CONTAINER_SIZE(InstanceModelStorage, CCompartment::CInstanceModel, 32);
 MOH_CONTAINER_SIZE(LeaderboardPlayerStorage, HandlerLeaderboard::Player, 32);
 MOH_CONTAINER_SIZE(NetworkLinkStorage, PathFindingNetworkLink, 20);

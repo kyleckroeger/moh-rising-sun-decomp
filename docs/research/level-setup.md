@@ -56,7 +56,7 @@ cover both records, an absent prefix, an empty prefix and a zero-length table.
 
 [`EAGL::PrintMessage`](../../src/eagl/eagl_print.cpp) now matches all 212 bytes.
 It copies the argument record from `__builtin_saveregs()` directly, using
-the same ABI as `font_drawf.cpp`. The earlier `va_start` expansion called
+the same ABI as `font.cpp`. The earlier `va_start` expansion called
 `memcpy`. [PowerPC tests](../../tests/test_level_setup.py) cover suppressed
 output, an installed handler and the `vfprintf` fallback.
 
