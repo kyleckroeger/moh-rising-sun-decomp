@@ -59,17 +59,15 @@ Rising Sun's front end runs on EA's FEng library. Source paths in allocation lab
 files (`source/FEngine/FEWideString.cpp`), and symbols give the classes and methods. Verified by
 matching code: `FEMinNode` holds two links and its table at `+8`; unlinking writes `0xabadcafe`
 into both links. `FEMinList`, `FERefList`, `FEPackageList`, `FEMsgTargetList`, `FEJoyPad`,
-`FEMouse`, `FEColor` and `FEWideString` are as in `FEngLists.h` and `FEngStrings.h` or their
-source files. Inferred: member names, and that the fields shown are all a class holds.
-`FEMinNode`'s destructor has a weak out-of-line copy in the image, so the real class defines it
-inline; these units only call it through the table, so the declaration is enough for them.
+`FEMouse`, `FEColor` and `FEWideString` are as in their headers. Inferred: member names, and that the fields shown are all a class holds.
+`FEMinNode`'s destructor has a weak out-of-line copy in the image, so the class defines it inline.
 
 `FEngine` keeps three lists at `+0xf0`, `+0x100` and `+0x110`, a stack of sixteen package-name
 markers and a ring of thirty-two remembered package buttons. `PackageHandler` holds its table at
 `+0x4c`. All three `SetObjectString` overloads are in
 [packageHandler.cpp](../src/frontend/packageHandler.cpp), with the `EnableButton` methods that share
-their string. The third takes a pointer to a type mangled `Uw`. Its original spelling is unknown; the
-source declares it as `const unsigned short *`.
+their string. The third takes a pointer to a type mangled `Uw`, which is a 16-bit `wchar_t`: the files
+that use it are compiled with `-fshort-wchar`.
 
 `CShellMovieSettings` holds the `game.cfg` movie paths, named by their keys: four types of eleven
 entries of three 64-byte strings, a demo entry and a credits entry, starting at `+0x84`. It ends at
@@ -314,9 +312,8 @@ changes. They do not exercise playback or controller hardware.
 ## Shell resources and drawing
 
 This AI-assisted follow-up uses the GR8E69 symbols, code and data and the
-project's existing FEng and STLport declarations. The build uses the same
-ProDG 3.8.1 profile as the neighboring fragments. Source fragment boundaries
-and the names of fields and inline helpers are reconstruction choices.
+project's existing FEng and STLport declarations. The files are
+compiled whole with ProDG 3.9.3. The names of fields and inline helpers are reconstruction choices.
 
 | Original entry | Verified functions | Newly linked code bytes |
 | --- | ---: | ---: |
