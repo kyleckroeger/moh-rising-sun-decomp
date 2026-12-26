@@ -7,7 +7,6 @@
     "-O2",
     "-G8",
     "-fno-exceptions",
-    "-fno-implicit-templates",
     "-fno-strength-reduce"
   ],
   "include_dirs": [
@@ -21,6 +20,35 @@
       "name": ".text",
       "address": "0x80206130",
       "size": 240
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bf2a8",
+      "size": 64
+    },
+    {
+      "name": ".gnu.linkonce.t.FONT_drawtextx__H1ZUc_P4FONTffPCX01Pv_v",
+      "address": "0x80293ebc",
+      "size": 976,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.FONT_drawtextx__H1ZUs_P4FONTffPCX01Pv_v",
+      "address": "0x8029428c",
+      "size": 976,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.FONT_getrectx__H1ZUc_P4FONTPCX01PfN32_v",
+      "address": "0x8029465c",
+      "size": 1128,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.FONT_getrectx__H1ZUs_P4FONTPCX01PfN32_v",
+      "address": "0x80294ac4",
+      "size": 1128,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -53,17 +81,43 @@
       "address": "0x80206200",
       "size": 32,
       "binding": 1
+    },
+    {
+      "name": "FONT_drawtextx__H1ZUc_P4FONTffPCX01Pv_v",
+      "address": "0x80293ebc",
+      "size": 976,
+      "binding": 1
+    },
+    {
+      "name": "FONT_drawtextx__H1ZUs_P4FONTffPCX01Pv_v",
+      "address": "0x8029428c",
+      "size": 976,
+      "binding": 1
+    },
+    {
+      "name": "FONT_getrectx__H1ZUc_P4FONTPCX01PfN32_v",
+      "address": "0x8029465c",
+      "size": 1128,
+      "binding": 1
+    },
+    {
+      "name": "FONT_getrectx__H1ZUs_P4FONTPCX01PfN32_v",
+      "address": "0x80294ac4",
+      "size": 1128,
+      "binding": 1
     }
   ],
   "externals": {
-    "FONT_drawtextx__H1ZUc_P4FONTffPCX01Pv_v": "0x80293ebc",
-    "FONT_drawtextx__H1ZUs_P4FONTffPCX01Pv_v": "0x8029428c",
-    "FONT_getrectx__H1ZUc_P4FONTPCX01PfN32_v": "0x8029465c",
-    "FONT_getrectx__H1ZUs_P4FONTPCX01PfN32_v": "0x80294ac4"
+    "FONTcurrentdriver": "0x80451220",
+    "FONT_bsearch": "0x802064bc",
+    "FONT_getkern": "0x80206424",
+    "FONTcurrentdriverext": "0x802d3318"
   },
-  "sda_externals": [],
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "fontdraw.cpp",
-  "original_file_index": 2771
+  "original_file_index": 2771,
+  "sda_externals": [
+    "FONTcurrentdriver"
+  ]
 }

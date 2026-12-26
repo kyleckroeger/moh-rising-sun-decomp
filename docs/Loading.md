@@ -287,7 +287,7 @@ targets were checked against GR8E69.
 
 | Fragment | Entry | Functions added | Matching code bytes |
 | --- | --- | ---: | ---: |
-| [Font drawing and measurement](../src/ea/font_text.cpp) | `0x80293ebc` | 4 | 4,208 |
+| [Font drawing and measurement](../src/ea/fontdraw.cpp) | `0x80293ebc` | 4 | 4,208 |
 | [Install driver extensions](../src/ea/fontdriver.cpp) | `0x802062f4` | 1 | 48 |
 | [Width tests, lengths and wrappers](../src/ea/wordwrap.cpp) | `0x801b4960` | 6 | 280 |
 | [Wrapping templates](../src/ea/wordwrap.cpp) | `0x80291ca0` | 6 | 1,656 |

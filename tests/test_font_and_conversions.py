@@ -75,7 +75,7 @@ class FontAndConversions(unittest.TestCase):
         self.assertEqual(len(seen), 48)
 
     def font(self, wide):
-        r = Run(self.path('ea_font_text'))
+        r = Run(self.path('ea_fontdraw'))
         r.rw(13, addr('FONTcurrentdriver') + 0x8000)
         r.wr(addr('FONTcurrentdriver'), DRIVER)
         r.wr(addr('FONTcurrentdriverext') + 4, 0)
