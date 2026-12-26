@@ -1,8 +1,84 @@
-// Message accessors, the top line's movement, scrolling and the display timer.
-// The constructor and Reset before them are not part of this unit.
-#include <stddef.h>
-extern "C" char *strncpy(char *, const char *, size_t);
+// popup.cpp: one on-screen message. The accessors, the top line's movement, scrolling and the display timer.
+// Codex-assisted adaptation from Frontline src/game/popup.cpp (CC0). See docs/research/frontline-mid.md.
+#include "profile.h"
+#include <map>
 #include "PopUpMessage.h"
+#include "Screen.h"
+#include <string.h>
+
+extern int g_bCoopMultiplayer;
+extern int g_bInMultiplayerMode;
+
+// Where the message at the top of the screen starts and ends.
+static inline unsigned short ScalePopupTop(int margin, double scale) {
+    return (unsigned short)(scale * (margin + 1.0));
+}
+
+static inline unsigned short ScalePopupBottom(double scale) {
+    return (unsigned short)(scale * 89.0);
+}
+
+PopUpMessage::PopUpMessage() {
+    float time;
+    if (g_bCoopMultiplayer)
+        time = 3.5f;
+    else if (g_bInMultiplayerMode)
+        time = 1.0f;
+    else
+        time = 5.0f;
+
+    do {
+        onScreenTime = time;
+    } while (false);
+
+    float width = CScreen::m_sWidthScale;
+    screenLocX = (unsigned short)(320.0f * width);
+    int margin = 2;
+    screenLocY = ScalePopupTop(margin, CScreen::m_sHeightScale);
+    top = screenLocY;
+    bottom = ScalePopupBottom(CScreen::m_sHeightScale);
+    field16 = 4;
+    r = g = b = 35;
+    a = 70;
+    textSize = 22;
+    property = 1;
+    placement = 4;
+    available = 1;
+    messageID = viewportID = -1;
+    memset(string, 0, sizeof(string));
+}
+
+PopUpMessage::~PopUpMessage() {}
+
+void PopUpMessage::Reset() {
+    float time;
+    if (g_bCoopMultiplayer)
+        time = 3.5f;
+    else if (g_bInMultiplayerMode)
+        time = 1.0f;
+    else
+        time = 5.0f;
+
+    do {
+        onScreenTime = time;
+    } while (false);
+
+    float width = CScreen::m_sWidthScale;
+    screenLocX = (unsigned short)(320.0f * width);
+    int margin = 2;
+    screenLocY = ScalePopupTop(margin, CScreen::m_sHeightScale);
+    top = screenLocY;
+    bottom = ScalePopupBottom(CScreen::m_sHeightScale);
+    field16 = 4;
+    r = g = b = 35;
+    a = 70;
+    textSize = 22;
+    property = 1;
+    placement = 4;
+    available = 1;
+    messageID = viewportID = -1;
+    memset(string, 0, sizeof(string));
+}
 
 void PopUpMessage::Set_placement(unsigned char value) { placement = value; }
 void PopUpMessage::Set_screenLocs(unsigned short x, unsigned short y) { screenLocX = x; screenLocY = y; }

@@ -1,33 +1,58 @@
 {
-  "id": "popup_message",
-  "source": "src/frontend/popup_message.cpp",
+  "id": "popup",
+  "source": "src/ui/popup.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
-      "address": "0x80178570",
-      "size": 596
+      "address": "0x80178294",
+      "size": 1328
     },
     {
       "name": ".rodata",
-      "address": "0x802acfd0",
-      "size": 4
+      "address": "0x802acf70",
+      "size": 104
     }
   ],
   "functions": [
+    {
+      "name": "__12PopUpMessage",
+      "address": "0x80178294",
+      "size": 348,
+      "binding": 1
+    },
+    {
+      "name": "_._12PopUpMessage",
+      "address": "0x801783f0",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "Reset__12PopUpMessage",
+      "address": "0x80178418",
+      "size": 344,
+      "binding": 1
+    },
     {
       "name": "Set_placement__12PopUpMessageUc",
       "address": "0x80178570",
@@ -198,7 +223,12 @@
     }
   ],
   "externals": {
-    "Reset__12PopUpMessage": "0x80178418",
+    "g_bCoopMultiplayer": "0x802c1b2c",
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "_7CScreen.m_sWidthScale": "0x8045257c",
+    "_7CScreen.m_sHeightScale": "0x80452580",
+    "memset": "0x80266778",
+    "__builtin_delete": "0x801a8990",
     "strncpy": "0x80266dd4"
   },
   "discarded_functions": [],

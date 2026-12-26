@@ -1,0 +1,336 @@
+{
+  "id": "pumhandler",
+  "source": "src/ui/pumhandler.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801787c4",
+      "size": 14156
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802acfd8",
+      "size": 1104
+    },
+    {
+      "name": ".data",
+      "address": "0x802c5980",
+      "size": 40
+    },
+    {
+      "name": ".bss",
+      "address": "0x803e7ff0",
+      "size": 436,
+      "type": 8
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295ad4",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__19PopUpMessageHandlerPcN21",
+      "address": "0x801787c4",
+      "size": 928,
+      "binding": 1
+    },
+    {
+      "name": "_._19PopUpMessageHandler",
+      "address": "0x80178b64",
+      "size": 156,
+      "binding": 1
+    },
+    {
+      "name": "LoadSubtitles__19PopUpMessageHandlerPcN21",
+      "address": "0x80178c00",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "ShutdownPopUpMessageHandler__19PopUpMessageHandler",
+      "address": "0x80178c24",
+      "size": 140,
+      "binding": 1
+    },
+    {
+      "name": "PopUpMessageHandler_Loop__19PopUpMessageHandlerf",
+      "address": "0x80178cb0",
+      "size": 3512,
+      "binding": 1
+    },
+    {
+      "name": "GetOldest__19PopUpMessageHandlerUc",
+      "address": "0x80179a68",
+      "size": 304,
+      "binding": 1
+    },
+    {
+      "name": "GetNewest__19PopUpMessageHandlerUc",
+      "address": "0x80179b98",
+      "size": 332,
+      "binding": 1
+    },
+    {
+      "name": "CheckForEmptySlot__19PopUpMessageHandlerUc",
+      "address": "0x80179ce4",
+      "size": 164,
+      "binding": 1
+    },
+    {
+      "name": "UpdateScroll__19PopUpMessageHandlerUcs",
+      "address": "0x80179d88",
+      "size": 268,
+      "binding": 1
+    },
+    {
+      "name": "AddPopUpMessage__19PopUpMessageHandlerPcUcUsUsUcfUcUcUcUcUcis",
+      "address": "0x80179e94",
+      "size": 1732,
+      "binding": 1
+    },
+    {
+      "name": "Clear__19PopUpMessageHandler",
+      "address": "0x8017a558",
+      "size": 140,
+      "binding": 1
+    },
+    {
+      "name": "PromptUserMessage__FPcP19PopUpMessageHandlerP12PopUpMessage",
+      "address": "0x8017a5e4",
+      "size": 236,
+      "binding": 1
+    },
+    {
+      "name": "StartupSubtitles__Fv",
+      "address": "0x8017a6d0",
+      "size": 916,
+      "binding": 1
+    },
+    {
+      "name": "ShutdownSubtitles__Fv",
+      "address": "0x8017aa64",
+      "size": 336,
+      "binding": 1
+    },
+    {
+      "name": "RestartSubtitles__Fv",
+      "address": "0x8017abb4",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "UpdateSubtitles__Ff",
+      "address": "0x8017abd8",
+      "size": 416,
+      "binding": 1
+    },
+    {
+      "name": "PrintSubtitle__FPcfG6CColorP19PopUpMessageHandler",
+      "address": "0x8017ad78",
+      "size": 184,
+      "binding": 1
+    },
+    {
+      "name": "GetSubtitleIndexFromCRC__FUi",
+      "address": "0x8017ae30",
+      "size": 220,
+      "binding": 1
+    },
+    {
+      "name": "DisplaySubtitle__FiG6CColor",
+      "address": "0x8017af0c",
+      "size": 2524,
+      "binding": 1
+    },
+    {
+      "name": "__17CUserMessageTable",
+      "address": "0x8017b8e8",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "_._17CUserMessageTable",
+      "address": "0x8017b908",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "Load__17CUserMessageTablePcN21",
+      "address": "0x8017b948",
+      "size": 540,
+      "binding": 1
+    },
+    {
+      "name": "Unload__17CUserMessageTable",
+      "address": "0x8017bb64",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "Loaded__C17CUserMessageTable",
+      "address": "0x8017bbdc",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "GetString__17CUserMessageTablei",
+      "address": "0x8017bc10",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "GetIndexFromCRC__17CUserMessageTableUi",
+      "address": "0x8017bc3c",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "GetStringFromCRC__17CUserMessageTableUi",
+      "address": "0x8017bc8c",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "GetStringLength__17CUserMessageTablei",
+      "address": "0x8017bccc",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "CreateUMStructFromFile__17CUserMessageTable",
+      "address": "0x8017bcf4",
+      "size": 236,
+      "binding": 1
+    },
+    {
+      "name": "ReplacePromptIfNecessary__FiRi",
+      "address": "0x8017bde0",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x8017be08",
+      "size": 220,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.maxPopupsPerViewport",
+      "address": "0x8017bee4",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "__12PopUpMessage": "0x80178294",
+    "TLT_FindNextResourceByType__F13TLTResourceIDP24LevelFileContentsStruct_": "0x801a9690",
+    "TLT_LoadFileFromLevelBigFile__FPCcPi": "0x801a9634",
+    "_7CScreen.m_spScreen": "0x802c1b7c",
+    "DWI_alloc": "0x801a8670",
+    "__5CFontPc": "0x80066e14",
+    "SetColor__5CFontG6CColor": "0x800674f8",
+    "_7CScreen.m_sWidthScale": "0x8045257c",
+    "_7CScreen.m_sHeightScale": "0x80452580",
+    "SetScale__5CFontff": "0x80067590",
+    "GetDepthBufferMax__C7CScreen": "0x8005bb5c",
+    "SetDepth__5CFontUi": "0x80067560",
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "g_bCoopMultiplayer": "0x802c1b2c",
+    "g_NumPlayers": "0x802c1b3c",
+    "GetRenderedSize__5CFontPCcRfT2": "0x800675b4",
+    "__7CSpritePCcQ27CSprite15ESpriteLoadType": "0x8005d140",
+    "g_GameSettings": "0x802f80c8",
+    "_._12PopUpMessage": "0x801783f0",
+    "__builtin_delete": "0x801a8990",
+    "_._5CFont": "0x80066e6c",
+    "_._7CSprite": "0x8005d1f4",
+    "_7CScreen.m_sWidth": "0x80452574",
+    "g_viewport": "0x803e71c0",
+    "g_PauseScreen": "0x802f8040",
+    "_7CScreen.m_sHeight": "0x80452578",
+    "GetScale__5CFontRfT1": "0x80067574",
+    "memset": "0x80266778",
+    "Available__12PopUpMessage": "0x80178600",
+    "Get_viewportID__12PopUpMessage": "0x80178630",
+    "_7CScreen.m_2dYScale": "0x802c1b94",
+    "_7CScreen.m_2dYDisp": "0x802c1b9c",
+    "floorf": "0x80270940",
+    "DrawPoly__7CSpriteP15_spritepolyvertiQ27CSprite13EPolyPrimType": "0x8005de08",
+    "g_scene": "0x803e6d90",
+    "GetPlayer__C6CScenei": "0x8014ac08",
+    "GetColor__5CFont": "0x80067508",
+    "Get_property__12PopUpMessage": "0x80178620",
+    "Get_r__12PopUpMessage": "0x80178640",
+    "Get_messageID__12PopUpMessage": "0x80178638",
+    "GetString__12PopUpMessage": "0x80178660",
+    "FONT_getrecta": "0x802061e0",
+    "Get_placement__12PopUpMessage": "0x80178608",
+    "Get_screenLocY__12PopUpMessage": "0x80178618",
+    "Get_screenLocX__12PopUpMessage": "0x80178610",
+    "DrawText__5CFontffPCc": "0x80067338",
+    "Get_g__12PopUpMessage": "0x80178648",
+    "Get_b__12PopUpMessage": "0x80178650",
+    "Scroll__12PopUpMessage": "0x801786c0",
+    "Get_onScreenTime__12PopUpMessage": "0x80178628",
+    "Reset__12PopUpMessage": "0x80178418",
+    "UpdateDisplayTime__12PopUpMessagef": "0x801787b4",
+    "Get_top__12PopUpMessage": "0x80178658",
+    "Set_property__12PopUpMessageUc": "0x80178584",
+    "MoveTop__12PopUpMessage": "0x80178668",
+    "strncmp": "0x80266cf4",
+    "Set_onScreenTime__12PopUpMessagef": "0x8017858c",
+    "strlen": "0x80266b70",
+    "strncpy": "0x80266dd4",
+    "SetString__12PopUpMessagePCc": "0x801785d8",
+    "Set_placement__12PopUpMessageUc": "0x80178570",
+    "Set_rgba__12PopUpMessageUcUcUcUc": "0x801785ac",
+    "Set_viewportID__12PopUpMessages": "0x8017859c",
+    "Set_messageID__12PopUpMessages": "0x801785a4",
+    "Set_screenLocs__12PopUpMessageUsUs": "0x80178578",
+    "Set_top__12PopUpMessageUs": "0x801785c0",
+    "Set_bottom__12PopUpMessageUs": "0x801785c8",
+    "Set_textSize__12PopUpMessageUc": "0x80178594",
+    "ChangeAvailability__12PopUpMessageUc": "0x801785d0",
+    "DWI_allocalign": "0x801a8744",
+    "DWI_free": "0x801a8894",
+    "g_pPopUpMessageHandler": "0x80326390",
+    "GetStringCRC__FPCc": "0x801acb98",
+    "sprintf": "0x80263a3c",
+    "strpbrk": "0x80266ea0",
+    "isdigit": "0x802631d4",
+    "strchr": "0x80266918",
+    "TLT_LoadFileFromSystemBigFile__FPCcPi": "0x801a95a8",
+    "__builtin_vec_delete": "0x801a89b0",
+    "ChangeEndian__FRUs": "0x8005863c"
+  },
+  "discarded_functions": [
+    "PromptUserMessage__FUiP19PopUpMessageHandler",
+    "RemovedFunction__Fv"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "pumhandler.cpp",
+  "original_file_index": 1539
+}

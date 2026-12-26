@@ -40,8 +40,7 @@ extent at `0x803e81a4`; it remains external original storage.
 
 ## Message tables and subtitles
 
-Four additional functions in `pumhandler.cpp` match across 1,912 executable
-bytes. `CUserMessageTable::Load` requests the string and length files from
+The whole of [pumhandler.cpp](../src/ui/pumhandler.cpp) matches. `CUserMessageTable::Load` requests the string and length files from
 the system archive, unloads on a missing required file and optionally builds
 an array of name CRCs. The original assumes whitespace-delimited names that
 fit in a 128-byte local buffer, including whitespace after the final name.

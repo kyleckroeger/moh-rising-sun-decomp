@@ -50,8 +50,6 @@ storage g_bMathFunRandomSeeded
 storage _16CDestructorQueue.sm_pSingleton
 storage g_bIsRubberGrenadeCheatEnabled
 storage g_pDirectHitNode
-storage LocalCoopVerticalSplit
-storage g_subtitle_queue_initialized
 storage g_pMCInstance
 storage comment2.3246, 1
 storage _12EAGLInternal.CurrentVariation
@@ -124,7 +122,6 @@ storage _ctors, 8
 storage _dtors, 8
 
 # All bits set in .data
-storage lastUsedSlotOnTop.8031, 4, -1
 storage _Q212EAGLInternal20RenderContextPrivate.gFrameCycles, 4, -1
 storage _Q24EAGL26RenderContextExtensionBase.gOverrideFilterMode, 4, -1
 storage _Q24EAGL26RenderContextExtensionBase.gOverrideAlphaWrites, 4, -1

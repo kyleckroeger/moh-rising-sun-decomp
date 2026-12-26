@@ -248,7 +248,7 @@ class OnlineMenuTests(unittest.TestCase):
 
     def test_popup_positions_and_repeat_refresh(self):
         method = "AddPopUpMessage__19PopUpMessageHandlerPcUcUsUsUcfUcUcUcUcUcis"
-        for r in self.machines("pum_add"):
+        for r in self.machines("pumhandler"):
             r.wf(addr("_7CScreen.m_sWidthScale"), 1.0)
             r.wf(addr("_7CScreen.m_sHeightScale"), 1.0)
             r.wr(addr("g_bCoopMultiplayer"), 1)
@@ -315,7 +315,7 @@ class OnlineMenuTests(unittest.TestCase):
         return base, text, sizes, method
 
     def test_subtitle_queue(self):
-        for r in self.machines("pum_display_subtitle"):
+        for r in self.machines("pumhandler"):
             base, text, sizes, method = self.setup_subtitles(r)
             r.cstring(text, "Hidden")
             self.assertEqual(r.call(method, -1, EXTRA), 0)
@@ -358,7 +358,7 @@ class OnlineMenuTests(unittest.TestCase):
         for messages in cases:
             with self.subTest(messages=messages):
                 traces = []
-                for r in self.machines("pum_display_subtitle"):
+                for r in self.machines("pumhandler"):
                     base, text, sizes, method = self.setup_subtitles(r)
                     frames = []
                     for message in messages:

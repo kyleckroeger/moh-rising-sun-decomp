@@ -26,7 +26,7 @@ for both message-table lookups.
 
 ## Subtitle queue
 
-[DisplaySubtitle](../../src/ui/pum_messages.cpp) at `0x8017af0c` matches
+[DisplaySubtitle](../../src/ui/pumhandler.cpp) at `0x8017af0c` matches
 all 2,524 bytes. The leading caret bypasses the language preference
 check. Backslash-n, bracketed decimal delays and a 40-character boundary
 determine line breaks. The 20-entry queue retains existing end times before

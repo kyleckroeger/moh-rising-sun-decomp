@@ -46,11 +46,6 @@ void DisplayLandmarkStamp(float);
 void DisplayTimeStamp(float);
 void FadeTheXFilesText(float);
 
-struct _spritepolyvert {
-    float u, v, x, y, z;
-    struct { unsigned char r, g, b, a; } color;
-};
-
 // The text state of the place and time stamps. Member names follow the Frontline counterparts' variables.
 struct XFilesState {
     char landmark[64];            // +0x000

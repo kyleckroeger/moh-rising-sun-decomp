@@ -11,12 +11,6 @@ struct ShapeFile {
     unsigned char unknown[20];
     SHAPE *first;
 };
-struct _spritepolyvert {
-    float u, v, x, y, z;
-    struct {
-        unsigned char r, g, b, a;
-    } color;
-};
 
 extern "C" float floorf(float);
 

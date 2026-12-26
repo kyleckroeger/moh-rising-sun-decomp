@@ -1,6 +1,5 @@
 """Isolated GR8E69 popup traces with the original message getters and font accessors."""
 
-import json
 import math
 import struct
 import unittest
@@ -8,7 +7,7 @@ import unittest
 import test_explosion_grenade as ppc
 from test_shortlist_partials import ROOT, Run
 
-UNIT = ROOT / "build/reconstruction/units/pum_loop"
+UNIT = ROOT / "build/reconstruction/units/pumhandler"
 HANDLER, PROFILE, PLAYER = 0x10010000, 0x10020000, 0x10060000
 FONT, SUBTITLE = 0x10070000, 0x10071000
 PANEL, BAR = 0x10072000, 0x10073000
@@ -17,8 +16,7 @@ PANEL, BAR = 0x10072000, 0x10073000
 def render(candidate, *, coop=False, multiplayer=False, top=0, split=False,
            enabled=True, paused=False, letterbox=False, slot=-1):
     r = Run(candidate)
-    unit = json.loads((ROOT / "config/GR8E69/pum_loop.json").read_text())
-    g = {key: int(value, 16) for key, value in unit["externals"].items()}
+    g = {name: symbol["address"] for name, symbol in ppc.symbols.items()}
     r.wr(g["_7CScreen.m_sWidth"], 640)
     r.wr(g["_7CScreen.m_sHeight"], 448)
     r.wf(g["_7CScreen.m_sHeightScale"], 1)
@@ -85,7 +83,7 @@ def render(candidate, *, coop=False, multiplayer=False, top=0, split=False,
     r.at("Reset__12PopUpMessage", lambda: r.tracecall("reset", r.rr(3)))
     r.at("UpdateDisplayTime__12PopUpMessagef", lambda: r.tracecall("tick", r.rr(3), r.fr(1)))
     r.fw(1, 2.0)
-    r.call(unit["functions"][0]["name"], HANDLER)
+    r.call("PopUpMessageHandler_Loop__19PopUpMessageHandlerf", HANDLER)
     return (r.trace, r.rd(g["LocalCoopVerticalSplit"]), r.rd(SUBTITLE + 0x120),
             r.rf(SUBTITLE + 0x138, 2))
 
@@ -95,7 +93,7 @@ class PopupLoop(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         if not (UNIT / "compiled.elf").exists():
-            raise unittest.SkipTest("requires a local pum_loop build")
+            raise unittest.SkipTest("requires a local pumhandler build")
         try:
             _, ppc.original = ppc.load_target()
         except (FileNotFoundError, ValueError) as exc:

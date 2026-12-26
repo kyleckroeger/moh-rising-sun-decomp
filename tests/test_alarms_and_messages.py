@@ -123,7 +123,7 @@ class AlarmsAndMessages(unittest.TestCase):
             self.assertEqual(r.trace, [(key,) for key in hashes] + [(lookup, OBJ + 1652, 99)])
             return indexes, r.trace
 
-        self.check('pum_subtitle_index', run)
+        self.check('pumhandler', run)
 
     def test_queue(self):
         def run(r):
@@ -138,7 +138,7 @@ class AlarmsAndMessages(unittest.TestCase):
             self.assertEqual(r.rd(addr('g_subtitle_queue_initialized')), 1)
             return memory(r, base, 108), r.trace
 
-        self.check('pum_startup', run)
+        self.check('pumhandler', run)
 
     def test_message_lengths(self):
         def run(r):
@@ -155,7 +155,7 @@ class AlarmsAndMessages(unittest.TestCase):
             self.assertEqual(memory(r, RECORDS, 24), expected)
             return expected, r.trace
 
-        self.check('pum_message_records', run)
+        self.check('pumhandler', run)
 
     def test_load(self):
         def run(r):
@@ -188,4 +188,4 @@ class AlarmsAndMessages(unittest.TestCase):
 
         for mode in ('loaded', TEXT, LENGTHS, NAMES, 'success'):
             with self.subTest(mode=mode):
-                self.check('pum_display_subtitle', run)
+                self.check('pumhandler', run)

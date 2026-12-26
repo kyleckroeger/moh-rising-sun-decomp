@@ -8,7 +8,12 @@ class CScreen;
 struct COORD2;
 struct COORD4;
 struct ShapeFile;
-struct _spritepolyvert;
+struct _spritepolyvert {
+    float u, v, x, y, z;
+    struct {
+        unsigned char r, g, b, a;
+    } color;
+};
 namespace EAGL {
 class Colour;
 class TAR;

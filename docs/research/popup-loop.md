@@ -6,10 +6,9 @@ references and PowerPC control flow. The separate
 four 80-byte records and the transition from property 1 to 4, 2 to 5 and 3 to 6.
 
 The loop at `0x80178cb0` ends at `GetOldest` (`0x80179a68`). The
-`pum_loop` unit matches all 3,512 code bytes plus its 64-byte constant pool
-at `0x802ad260` using the existing ProDG 3.8.1 sprite build settings.
-The two scale factors and split cache resolve in the original
-`pumhandler.cpp` file scope. Field names describe observed behavior.
+function matches all 3,512 code bytes plus its 64-byte constant pool
+at `0x802ad260` in the whole [pumhandler.cpp](../../src/ui/pumhandler.cpp).
+The two scale factors and split cache are statics of that file. Field names describe observed behavior.
 
 * The first background counts active row-4 messages by viewport. Negative
   viewport IDs count for every view. The subtitle background instead counts

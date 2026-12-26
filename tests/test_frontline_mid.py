@@ -124,8 +124,8 @@ class FrontlineMid(unittest.TestCase):
             return snapshot(r, obj, 80)
 
         for name, symbol in (
-            ("popup_message_ctor", "__12PopUpMessage"),
-            ("popup_message_reset", "Reset__12PopUpMessage"),
+            ("popup", "__12PopUpMessage"),
+            ("popup", "Reset__12PopUpMessage"),
         ):
             for coop, mp, duration in (
                 (0, 0, 5.0),
