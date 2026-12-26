@@ -14,6 +14,7 @@
 #include "FileSystem.h"
 #include "GameSettings.h"
 #include "ParticleClock.h"
+#include "SoundControls.h"
 
 struct BSObject;
 class TriggerObject;
@@ -26,7 +27,6 @@ int GetRTCSizeFromIndex(int);
 void GetCompartmentCPTNameFromIndex(int, char *, int);
 void GetCompartmentCDBNameFromIndex(int, char *, int);
 void GetCompartmentRTCNameFromIndex(int, char *, int);
-void PlayBackgroundImpactSound(CBullet *, int);
 void MakeNoise(void *, CAIObject *, const CVector3 &, int, float, bool, int);
 
 void GetCptFilenameFromBigFile(int index, char *name, int size) { GetCompartmentCPTNameFromIndex(index, name, size); }

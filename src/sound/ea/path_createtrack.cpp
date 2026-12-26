@@ -1,10 +1,8 @@
-// A fragment of the music path player (path.c): PATH_createtrack passes its
-// arguments to PATH_createtrackfrombuf with a null buffer. Only the function
-// names come from the symbols; the arguments are not otherwise established.
-extern "C" {
-int PATH_createtrackfrombuf(int a, int b, int c, int d, int e, int f, int g, int h, int i, void* buffer);
+// A fragment of the music path player (path.c): PATH_createtrack is
+// PATH_createtrackfrombuf without a bank's data.
+#include "PathTrack.h"
 
-int PATH_createtrack(int a, int b, int c, int d, int e, int f, int g, int h, int i) {
-    return PATH_createtrackfrombuf(a, b, c, d, e, f, g, h, i, 0);
-}
+int PATH_createtrack(unsigned int handle, int slot, char* name, unsigned int latency, SNDPLAYOPTS* opts, int count,
+                     int streamSize, char* buffer, int size) {
+    return PATH_createtrackfrombuf(handle, slot, name, latency, opts, count, streamSize, buffer, size, 0);
 }

@@ -6,9 +6,9 @@
 #include "PackageHandlers.h"
 #include "GameSettings.h"
 #include <stdio.h>
+#include "SoundControls.h"
 
 extern "C" int strcasecmp(const char *, const char *);
-void SOUND_PauseAll(bool);
 HandlerMovieMenu::HandlerMovieMenu() {
     char name[16];
     for (int i = 0; i < 11; i++) {

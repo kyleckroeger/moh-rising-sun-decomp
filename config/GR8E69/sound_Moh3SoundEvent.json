@@ -1,0 +1,732 @@
+{
+  "id": "sound_Moh3SoundEvent",
+  "source": "src/sound/Moh3SoundEvent.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80160078",
+      "size": 31032
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802aa878",
+      "size": 3792
+    },
+    {
+      "name": ".data",
+      "address": "0x802c4e08",
+      "size": 976
+    },
+    {
+      "name": ".bss",
+      "address": "0x803e2e00",
+      "size": 10868,
+      "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.22ChangeWeaponSoundEvent",
+      "address": "0x802eaa68",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.21VehicleMvmtSoundEvent",
+      "address": "0x802eaaa8",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.23AmbientStreamSoundEvent",
+      "address": "0x802eaae8",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.18AiVocalsSoundEvent",
+      "address": "0x802eab28",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.16ReloadSoundEvent",
+      "address": "0x802eab68",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.16WhizBySoundEvent",
+      "address": "0x802eaba8",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.17OpCodesSoundEvent",
+      "address": "0x802eabe8",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.20ProjImpactSoundEvent",
+      "address": "0x802eac28",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.17GunshotSoundEvent",
+      "address": "0x802eac68",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.27ScriptDialogSoundAliasEvent",
+      "address": "0x802eaca8",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.21ScriptSoundAliasEvent",
+      "address": "0x802eace8",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.14Moh3SoundEvent",
+      "address": "0x802ead28",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t.__as__10SoundEventRC10SoundEvent",
+      "address": "0x8028b8a8",
+      "size": 88,
+      "target_name": ".text"
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295ab8",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "InitStaticData__14Moh3SoundEvent",
+      "address": "0x80160078",
+      "size": 428,
+      "binding": 1
+    },
+    {
+      "name": "Pause__14Moh3SoundEventb",
+      "address": "0x80160224",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "EndEvent__14Moh3SoundEventUi",
+      "address": "0x80160238",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "__21ScriptSoundAliasEvent",
+      "address": "0x8016026c",
+      "size": 124,
+      "binding": 1
+    },
+    {
+      "name": "InitStaticData__21ScriptSoundAliasEvent",
+      "address": "0x801602e8",
+      "size": 768,
+      "binding": 1
+    },
+    {
+      "name": "SendEvent__21ScriptSoundAliasEvent",
+      "address": "0x801605e8",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "DoScriptCallback__21ScriptSoundAliasEventUi",
+      "address": "0x80160610",
+      "size": 252,
+      "binding": 1
+    },
+    {
+      "name": "EndEvent__21ScriptSoundAliasEventUi",
+      "address": "0x8016070c",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "NotifyScriptCallback__21ScriptSoundAliasEventP10SoundEntry16SoundCBEventCode",
+      "address": "0x8016073c",
+      "size": 192,
+      "binding": 1
+    },
+    {
+      "name": "__12NPCVocalDataRC12NPCVocalData",
+      "address": "0x801607fc",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "__as__12NPCVocalDataRC12NPCVocalData",
+      "address": "0x80160860",
+      "size": 160,
+      "binding": 1
+    },
+    {
+      "name": "DecrementObjGate__12NPCVocalDataf",
+      "address": "0x80160900",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "ResolveBankMask__FRi",
+      "address": "0x80160910",
+      "size": 132,
+      "binding": 1
+    },
+    {
+      "name": "__11NPCVocalMan",
+      "address": "0x80160994",
+      "size": 1748,
+      "binding": 1
+    },
+    {
+      "name": "GetVocalTypePlaying__C11NPCVocalManPCv",
+      "address": "0x80161068",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "HasVocalPlayedRecently__11NPCVocalManii",
+      "address": "0x801610e0",
+      "size": 180,
+      "binding": 1
+    },
+    {
+      "name": "AddOrReplaceVocal__11NPCVocalManRC12NPCVocalDataP17RecentSoundRecord",
+      "address": "0x80161194",
+      "size": 468,
+      "binding": 1
+    },
+    {
+      "name": "RemoveVocal__11NPCVocalManUii",
+      "address": "0x80161368",
+      "size": 220,
+      "binding": 1
+    },
+    {
+      "name": "RemoveVocal__11NPCVocalManPvi",
+      "address": "0x80161444",
+      "size": 240,
+      "binding": 1
+    },
+    {
+      "name": "Update__11NPCVocalManf",
+      "address": "0x80161534",
+      "size": 476,
+      "binding": 1
+    },
+    {
+      "name": "StartGateCountdown__11NPCVocalManUi",
+      "address": "0x80161710",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "__27ScriptDialogSoundAliasEvent",
+      "address": "0x80161774",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "InitStaticData__27ScriptDialogSoundAliasEvent",
+      "address": "0x801617c4",
+      "size": 768,
+      "binding": 1
+    },
+    {
+      "name": "SendEvent__27ScriptDialogSoundAliasEvent",
+      "address": "0x80161ac4",
+      "size": 548,
+      "binding": 1
+    },
+    {
+      "name": "NotifyScriptCallback__27ScriptDialogSoundAliasEventP10SoundEntry16SoundCBEventCode",
+      "address": "0x80161ce8",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "InitStaticData__17GunshotSoundEvent",
+      "address": "0x80161d3c",
+      "size": 1504,
+      "binding": 1
+    },
+    {
+      "name": "__17GunshotSoundEventPC12AEMS_GUNSHOT",
+      "address": "0x8016231c",
+      "size": 240,
+      "binding": 1
+    },
+    {
+      "name": "SendEvent__17GunshotSoundEvent",
+      "address": "0x8016240c",
+      "size": 896,
+      "binding": 1
+    },
+    {
+      "name": "EndEvent__17GunshotSoundEventUi",
+      "address": "0x8016278c",
+      "size": 88,
+      "binding": 1
+    },
+    {
+      "name": "RemoveEvent__17GunshotSoundEventUi",
+      "address": "0x801627e4",
+      "size": 336,
+      "binding": 1
+    },
+    {
+      "name": "NotifyCallback__17GunshotSoundEventP10SoundEntry16SoundCBEventCode",
+      "address": "0x80162934",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "InitStaticData__20ProjImpactSoundEvent",
+      "address": "0x80162960",
+      "size": 768,
+      "binding": 1
+    },
+    {
+      "name": "__20ProjImpactSoundEventPC20AEMS_PROJIMPACTEVENT",
+      "address": "0x80162c60",
+      "size": 224,
+      "binding": 1
+    },
+    {
+      "name": "SendEvent__20ProjImpactSoundEvent",
+      "address": "0x80162d40",
+      "size": 860,
+      "binding": 1
+    },
+    {
+      "name": "__17OpCodesSoundEventPC18AEMS_OPCODESEVENT1",
+      "address": "0x8016309c",
+      "size": 232,
+      "binding": 1
+    },
+    {
+      "name": "SendEvent__17OpCodesSoundEvent",
+      "address": "0x80163184",
+      "size": 640,
+      "binding": 1
+    },
+    {
+      "name": "__16WhizBySoundEventRC16WhizBySoundEvent",
+      "address": "0x80163404",
+      "size": 236,
+      "binding": 1
+    },
+    {
+      "name": "__as__16WhizBySoundEventRC16WhizBySoundEvent",
+      "address": "0x801634f0",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "SendEvent__16WhizBySoundEvent",
+      "address": "0x80163528",
+      "size": 972,
+      "binding": 1
+    },
+    {
+      "name": "NotifyCallback__16WhizBySoundEventP10SoundEntry16SoundCBEventCode",
+      "address": "0x801638f4",
+      "size": 548,
+      "binding": 1
+    },
+    {
+      "name": "InitStaticData__16WhizBySoundEvent",
+      "address": "0x80163b18",
+      "size": 984,
+      "binding": 1
+    },
+    {
+      "name": "__16ReloadSoundEventPC17AEMS_RELOADEVENT1",
+      "address": "0x80163ef0",
+      "size": 216,
+      "binding": 1
+    },
+    {
+      "name": "SendEvent__16ReloadSoundEvent",
+      "address": "0x80163fc8",
+      "size": 484,
+      "binding": 1
+    },
+    {
+      "name": "__18AiVocalsSoundEventPC19AEMS_AIVOCALSEVENT1",
+      "address": "0x801641ac",
+      "size": 224,
+      "binding": 1
+    },
+    {
+      "name": "GetSoundEntries__18AiVocalsSoundEventRb",
+      "address": "0x8016428c",
+      "size": 212,
+      "binding": 1
+    },
+    {
+      "name": "SendEvent__18AiVocalsSoundEvent",
+      "address": "0x80164360",
+      "size": 1036,
+      "binding": 1
+    },
+    {
+      "name": "EndEvent__18AiVocalsSoundEventUi",
+      "address": "0x8016476c",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "NotifyCallback__18AiVocalsSoundEventP10SoundEntry16SoundCBEventCode",
+      "address": "0x8016479c",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "InitStaticData__23AmbientStreamSoundEvent",
+      "address": "0x801647d0",
+      "size": 1500,
+      "binding": 1
+    },
+    {
+      "name": "SendEvent__23AmbientStreamSoundEvent",
+      "address": "0x80164dac",
+      "size": 392,
+      "binding": 1
+    },
+    {
+      "name": "UpdateEvent__23AmbientStreamSoundEventUii",
+      "address": "0x80164f34",
+      "size": 1012,
+      "binding": 1
+    },
+    {
+      "name": "Pause__23AmbientStreamSoundEventb",
+      "address": "0x80165328",
+      "size": 1040,
+      "binding": 1
+    },
+    {
+      "name": "__21VehicleMvmtSoundEventPC25AEMS_VEHICLEMOVEMENTEVENT",
+      "address": "0x80165738",
+      "size": 296,
+      "binding": 1
+    },
+    {
+      "name": "__21VehicleMvmtSoundEventRC21VehicleMvmtSoundEvent",
+      "address": "0x80165860",
+      "size": 304,
+      "binding": 1
+    },
+    {
+      "name": "__as__21VehicleMvmtSoundEventRC21VehicleMvmtSoundEvent",
+      "address": "0x80165990",
+      "size": 144,
+      "binding": 1
+    },
+    {
+      "name": "SetEmitter__21VehicleMvmtSoundEventP12SoundEmitter",
+      "address": "0x80165a20",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "CheckValidInputs__21VehicleMvmtSoundEvent",
+      "address": "0x80165a50",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "AddSoundsToScheduler__C21VehicleMvmtSoundEventR14SoundEntryPool",
+      "address": "0x80165abc",
+      "size": 200,
+      "binding": 1
+    },
+    {
+      "name": "GetSoundEntries__C21VehicleMvmtSoundEventR14SoundEntryPool",
+      "address": "0x80165b84",
+      "size": 288,
+      "binding": 1
+    },
+    {
+      "name": "ComputePitch__21VehicleMvmtSoundEventf",
+      "address": "0x80165ca4",
+      "size": 256,
+      "binding": 1
+    },
+    {
+      "name": "SendEvent__21VehicleMvmtSoundEvent",
+      "address": "0x80165da4",
+      "size": 200,
+      "binding": 1
+    },
+    {
+      "name": "UpdateVehicleSound__21VehicleMvmtSoundEventi",
+      "address": "0x80165e6c",
+      "size": 356,
+      "binding": 1
+    },
+    {
+      "name": "UpdateEvent__21VehicleMvmtSoundEventUi",
+      "address": "0x80165fd0",
+      "size": 660,
+      "binding": 1
+    },
+    {
+      "name": "PlayOneshotSound__21VehicleMvmtSoundEvent",
+      "address": "0x80166264",
+      "size": 504,
+      "binding": 1
+    },
+    {
+      "name": "EndEvent__21VehicleMvmtSoundEventUi",
+      "address": "0x8016645c",
+      "size": 248,
+      "binding": 1
+    },
+    {
+      "name": "GetObjSpeed__C21VehicleMvmtSoundEvent",
+      "address": "0x80166554",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "NotifyCallback__21VehicleMvmtSoundEventP10SoundEntry16SoundCBEventCode",
+      "address": "0x8016659c",
+      "size": 648,
+      "binding": 1
+    },
+    {
+      "name": "InitStaticData__21VehicleMvmtSoundEvent",
+      "address": "0x80166824",
+      "size": 768,
+      "binding": 1
+    },
+    {
+      "name": "FindVehicleMvmtSound__19VehicleMvmtSoundManUi",
+      "address": "0x80166b24",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "FindVehicleMvmtSoundBySoundHandle__19VehicleMvmtSoundManUi",
+      "address": "0x80166b90",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "AddVehicleMvmtSound__19VehicleMvmtSoundManR21VehicleMvmtSoundEvent",
+      "address": "0x80166bfc",
+      "size": 116,
+      "binding": 1
+    },
+    {
+      "name": "SendEvent__22ChangeWeaponSoundEvent",
+      "address": "0x80166c70",
+      "size": 484,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x80166e54",
+      "size": 2156,
+      "binding": 0
+    },
+    {
+      "name": "_._14Moh3SoundEvent",
+      "address": "0x801676c0",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "UpdateEvent__14Moh3SoundEventUi",
+      "address": "0x801676f4",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "_._21ScriptSoundAliasEvent",
+      "address": "0x801676fc",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "_._27ScriptDialogSoundAliasEvent",
+      "address": "0x80167730",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "_._17GunshotSoundEvent",
+      "address": "0x80167764",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "_._20ProjImpactSoundEvent",
+      "address": "0x80167798",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "_._17OpCodesSoundEvent",
+      "address": "0x801677cc",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "_._16WhizBySoundEvent",
+      "address": "0x80167800",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "_._16ReloadSoundEvent",
+      "address": "0x80167834",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "_._18AiVocalsSoundEvent",
+      "address": "0x80167868",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "_._23AmbientStreamSoundEvent",
+      "address": "0x8016789c",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "EndEvent__23AmbientStreamSoundEventUi",
+      "address": "0x801678d0",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "_._21VehicleMvmtSoundEvent",
+      "address": "0x801678d8",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "_._22ChangeWeaponSoundEvent",
+      "address": "0x80167950",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "_GLOBAL_.I._14Moh3SoundEvent.s_paused",
+      "address": "0x80167984",
+      "size": 44,
+      "binding": 0
+    },
+    {
+      "name": "__as__10SoundEventRC10SoundEvent",
+      "address": "0x8028b8a8",
+      "size": 88,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "Clear__14SoundEntryPool": "0x80168720",
+    "_._9IObserver": "0x8014ad64",
+    "_vt.21SceneNodeSoundEmitter": "0x802eadf0",
+    "g_SoundMan": "0x80330c60",
+    "RemoveSound__13SoundScheduleUi": "0x8015a508",
+    "DWI_allocalign": "0x801a8744",
+    "DWI_free": "0x801a8894",
+    "SendEvent__15SoundAliasEvent": "0x801679b0",
+    "GetSoundEntries__13SoundScheduleUiRQ23dwit4list1ZP10SoundEntry": "0x8015a5cc",
+    "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90",
+    "GetSubtitleIndexFromCRC__FUi": "0x8017ae30",
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "DisplaySubtitle__FiG6CColor": "0x8017af0c",
+    "_vt.9IObserver": "0x802e9aa0",
+    "_vt.t7WeakPtr2Z10ISceneNodei8": "0x802e48b0",
+    "AddObserver__8ISubjectP9IObserver": "0x8014ae44",
+    "GetAsyncIsLoaded__7BankMan14EUberBankTypes": "0x8015ffb4",
+    "sprintf": "0x80263a3c",
+    "strcat": "0x80266888",
+    "GetStringCRC__FPCc": "0x801acb98",
+    "GetSoundEntries__9cSoundManR14SoundEntryPoolUi": "0x8015d204",
+    "SetEmitter__10SoundEntryPC12SoundEmitter": "0x8015b8f4",
+    "AddSounds__13SoundScheduleRC14SoundEntryPool": "0x8015a284",
+    "MathFunRandomReal__Fff": "0x80133a54",
+    "DebugMsg__FPCce": "0x80279094",
+    "GetAllStreams__13SoundScheduleRQ23dwit4list1ZP16SoundEntryStream": "0x8015a378",
+    "SNDSYS_entercritical": "0x8021f948",
+    "SetUnPauseVolumes__16SoundEntryStreamf": "0x8015c468",
+    "SNDSYS_leavecritical": "0x8021f988",
+    "SetSceneNode__21SceneNodeSoundEmitterP10ISceneNode": "0x80167b90",
+    "GetStaticObjSpeedRelativeToPlayer__FP13CStaticObject": "0x801572f0",
+    "GetStaticObjSpeed__FP13CStaticObject": "0x801572a0",
+    "__pure_virtual": "0x8026c80c",
+    "__14SoundEntryPool": "0x80168360",
+    "__builtin_delete": "0x801a8990"
+  },
+  "discarded_functions": [
+    "__14Moh3SoundEvent",
+    "__14Moh3SoundEventRC14Moh3SoundEvent",
+    "__16ReloadSoundEvent",
+    "__16WhizBySoundEvent",
+    "__17GunshotSoundEvent",
+    "__17OpCodesSoundEvent",
+    "__18AiVocalsSoundEvent",
+    "__20ProjImpactSoundEvent",
+    "__21VehicleMvmtSoundEvent",
+    "__22ChangeWeaponSoundEvent",
+    "__23AmbientStreamSoundEvent"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "Moh3SoundEvent.cpp",
+  "original_file_index": 1427,
+  "evidence": "docs/research/audio-scheduling.md",
+  "weak_copies": [
+    "_vt.10SoundEvent",
+    "_vt.12SoundEmitter",
+    "_._12SoundEmitter",
+    "GetFilterDef__C12SoundEmitter",
+    "_._10SoundEvent",
+    "UpdateEvent__10SoundEventUi",
+    "EndEvent__10SoundEventUi",
+    "SetEmitter__10SoundEventP12SoundEmitter",
+    "SetListener__10SoundEventP8Listener"
+  ]
+}

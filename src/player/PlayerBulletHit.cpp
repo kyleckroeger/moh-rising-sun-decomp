@@ -6,8 +6,8 @@
 #include "MathFun.h"
 #include "ScriptTimers.h"
 #include "Shell.h"
+#include "SoundControls.h"
 void *BSEventGetEventMemoryBlock(unsigned int);
-void PlayImpactSound(unsigned short, unsigned short, const CVector3 &, bool);
 extern int g_bInMultiplayerMode;
 extern int g_bTeamDM;
 static inline float Dot(const CVector3 &a, const CVector3 &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }

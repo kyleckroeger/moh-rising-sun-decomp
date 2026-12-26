@@ -19,8 +19,24 @@ class Moh3SoundEvent : public SoundEvent {
     static int s_paused;
     static void InitStaticData();
     static void Pause(bool);
-    Moh3SoundEvent();
-    Moh3SoundEvent(const Moh3SoundEvent &);
+    Moh3SoundEvent() : field_24(0), field_28(0.0f), field_2c(1), field_30(0), volume(1.0f), field_38(1) {}
+    Moh3SoundEvent(const Moh3SoundEvent &other) : SoundEvent(other) {
+        emitter = other.emitter;
+        listener = other.listener;
+        field_08 = other.field_08;
+        field_1c = other.field_1c;
+        int *out = field_10;
+        const int *in = other.field_10;
+        for (int i = 3; i != 0; --i)
+            *out++ = *in++;
+        field_0c = other.field_0c;
+        field_24 = other.field_24;
+        field_28 = other.field_28;
+        field_2c = other.field_2c;
+        field_30 = other.field_30;
+        volume = other.volume;
+        field_38 = other.field_38;
+    }
     virtual ~Moh3SoundEvent() {}
     virtual int UpdateEvent(unsigned int) { return 0; }
     virtual int EndEvent(unsigned int);
@@ -55,7 +71,7 @@ class GunshotSoundEvent : public Moh3SoundEvent {
   public:
     int field_3c, field_40, field_44, field_48;
     int field_4c; // Cleared by FireAllGuns.
-    GunshotSoundEvent();
+    GunshotSoundEvent() : field_3c(1), field_40(0), field_44(0), field_48(0), field_4c(0) {}
     GunshotSoundEvent(const AEMS_GUNSHOT *);
     static int RemoveEvent(unsigned int);
     static void NotifyCallback(SoundEntry *, SoundCBEventCode);
@@ -70,7 +86,7 @@ struct AEMS_PROJIMPACTEVENT;
 class ProjImpactSoundEvent : public Moh3SoundEvent {
   public:
     int field_3c;
-    ProjImpactSoundEvent();
+    ProjImpactSoundEvent() : field_3c(1) {}
     ProjImpactSoundEvent(const AEMS_PROJIMPACTEVENT *);
     static void InitStaticData();
     static dwi::list<unsigned int> s_activeProjImpacts;
@@ -80,7 +96,7 @@ class ProjImpactSoundEvent : public Moh3SoundEvent {
 struct AEMS_OPCODESEVENT1;
 class OpCodesSoundEvent : public Moh3SoundEvent {
   public:
-    OpCodesSoundEvent();
+    OpCodesSoundEvent() {}
     OpCodesSoundEvent(const AEMS_OPCODESEVENT1 *);
     virtual ~OpCodesSoundEvent() {}
     virtual int SendEvent();
@@ -93,7 +109,7 @@ class WhizBySoundEvent : public Moh3SoundEvent {
     float field_50;
     static void InitStaticData();
     static void NotifyCallback(SoundEntry *, SoundCBEventCode);
-    WhizBySoundEvent();
+    WhizBySoundEvent() : field_3c(0), field_40(0), field_44(0), field_48(0.0f), field_4c(0), field_50(0.0f) {}
     WhizBySoundEvent(const WhizBySoundEvent &);
     WhizBySoundEvent &operator=(const WhizBySoundEvent &);
     virtual ~WhizBySoundEvent() {}
@@ -103,7 +119,7 @@ struct AEMS_RELOADEVENT1;
 class ReloadSoundEvent : public Moh3SoundEvent {
   public:
     int field_3c, field_40; // Both cleared by PlayReloadSound.
-    ReloadSoundEvent();
+    ReloadSoundEvent() : field_3c(0), field_40(0) {}
     ReloadSoundEvent(const AEMS_RELOADEVENT1 *);
     virtual ~ReloadSoundEvent() {}
     virtual int SendEvent();
@@ -112,6 +128,12 @@ class ReloadSoundEvent : public Moh3SoundEvent {
 struct AEMS_AIVOCALSEVENT1;
 class AiVocalsSoundEvent : public Moh3SoundEvent {
   public:
+    struct VocalEntry { // the names of the struct and its members are not known
+        int unknown_00, unknown_04;
+        VocalEntry() : unknown_00(0), unknown_04(0) {}
+    };
+    static VocalEntry s_dataTable[32];
+    AiVocalsSoundEvent() : field_3c(0), field_40(0) {}
     AiVocalsSoundEvent(const AEMS_AIVOCALSEVENT1 *);
     int field_3c, field_40;
     virtual ~AiVocalsSoundEvent() {}
@@ -125,11 +147,12 @@ class AmbientStreamSoundEvent : public Moh3SoundEvent {
   public:
     static void InitStaticData();
     static dwi::list<SoundEntry *> s_entries;
+    static dwi::list<SoundEntry *> s_oldSoundEntries;
     static dwi::list<unsigned int> s_ActiveAmbiences;
     short field_3c, field_3e;
     int field_40; // -12 at startup, as for the ambient-track handle.
     int selectedTrack, currentTrack;
-    AmbientStreamSoundEvent();
+    AmbientStreamSoundEvent() : field_3c(70), field_3e(70), field_40(-12), selectedTrack(0), currentTrack(0) {}
     virtual ~AmbientStreamSoundEvent() {}
     virtual int EndEvent(unsigned int) { return 1; }
     void Pause(bool);
@@ -155,7 +178,9 @@ class VehicleMvmtSoundEvent : public Moh3SoundEvent {
     static VehiclePitchRange s_pitchAdjustTable[];
     static dwi::list<SoundEntry *> s_entries;
 
-    VehicleMvmtSoundEvent();
+    VehicleMvmtSoundEvent()
+        : state(1), vehicle(0), mode(2), oneShot(0), field_4c(0), basePitch(4096), speed(0.0f), id(0), handle(0),
+          field_60(0.0f), field_64(0) {}
     VehicleMvmtSoundEvent(const AEMS_VEHICLEMOVEMENTEVENT *);
     VehicleMvmtSoundEvent(const VehicleMvmtSoundEvent &);
     VehicleMvmtSoundEvent &operator=(const VehicleMvmtSoundEvent &);
@@ -176,7 +201,7 @@ class VehicleMvmtSoundEvent : public Moh3SoundEvent {
 
 class ChangeWeaponSoundEvent : public Moh3SoundEvent {
   public:
-    ChangeWeaponSoundEvent();
+    ChangeWeaponSoundEvent() : field_3c(1) {}
     int field_3c;
     virtual ~ChangeWeaponSoundEvent() {}
     virtual int SendEvent();

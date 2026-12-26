@@ -9,8 +9,8 @@
 #include "GameSettingsViews.h"
 #include "PauseMenu.h"
 #include <stdio.h>
+#include "SoundControls.h"
 
-void SoundGetVolumes(float &, float &);
 int HandlerAudioConfig::HandleEvent(unsigned int event, FEObject *, unsigned long) {
     int direction = 0;
     if (event == FEHashUpper("Pad_Left")) {

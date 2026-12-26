@@ -167,6 +167,16 @@ void PATHI_eventdeadline(unsigned int handle, int node, int value);
 int PATHI_eventstart(int index);
 int PATHI_eventnode(int beat, unsigned char* index, PATHCELLVIEW* out);
 int PATHI_choosebeat(PATHNODEVIEW* node, PATHNODEVIEW* sync, int* start, int* end);
+/* what the game calls; a handle holds the project's bits and the song's, or is -1 for all of them */
+int PATH_addmapfile(PATHMAPVIEW* map);
+int PATH_overheadtrack(int nodes, int streams);
+int PATH_createtrack(unsigned int handle, int slot, char* name, unsigned int latency, struct SNDPLAYOPTS* opts, int count, int streamSize, char* buffer, int size);
+int PATH_createtrackfrombuf(unsigned int handle, int slot, char* name, unsigned int latency, struct SNDPLAYOPTS* opts, int count, int streamSize, char* buffer, int size, char* bankData);
+int PATH_jump(unsigned int handle, int node, signed char type);
+int PATH_control(unsigned int handle, unsigned int value);
+int PATH_latency(unsigned int handle, int latency);
+void PATH_clearallevents(unsigned int handle);
+int PATH_event(unsigned int handle, short id, int flags);
 void PATH_fade(unsigned int handle, int volume, int time);
 void PATH_stop(unsigned int handle);
 void PATH_pause(unsigned int handle, int pause);

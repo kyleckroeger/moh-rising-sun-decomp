@@ -28,6 +28,7 @@
 #include "PlayerObject.h"
 #include "FELocalizer.h"
 #include "GameSettingsViews.h"
+#include "SoundControls.h"
 
 extern unsigned int g_ScreenWidth, g_ScreenHeight;
 extern float g_fAuthoredWidth, g_fAuthoredHeight;
@@ -550,7 +551,6 @@ void ShellManager::GetMouseInfo(FEMouseInfo &) {}
 void ShellManager::SetMovieName(int, char *) {}
 
 int TLT_FileExists(const char *);
-void SOUND_PauseAll(bool);
 
 bool Shell_LoadLevelMovieCallback(CMoviePlayer *) {
     g_inputMgr.Update(1.0f);

@@ -6,9 +6,8 @@
 #include <map>
 #include "VolumeKnobs.h"
 #include "ShellManager.h"
+#include "SoundControls.h"
 
-void SoundGetVolumes(float &, float &);
-void SoundSetVolumes(float, float);
 
 void CVolumeKnobs::Setup(EVolumeKnob knob, FEObject *object) {
     float sfx, music;

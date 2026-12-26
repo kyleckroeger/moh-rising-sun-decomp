@@ -8,10 +8,10 @@
 #include "StringCRC.h"
 #include "CameraShake.h"
 #include "Volume.h"
+#include "SoundControls.h"
 
 extern "C" float sqrtf(float);
 void *BSEventGetEventMemoryBlock(unsigned int);
-void PlayImpactSound(unsigned short, unsigned short, const CVector3 &, bool);
 long long MathFunRandomI64(long long, long long);
 extern int BSObjectTriggerEvent(BSObject *, unsigned short, void *, BSObject *, bool);
 extern int g_bInMultiplayerMode;

@@ -306,9 +306,9 @@ class SourceVerification(unittest.TestCase):
 
     def test_shared_pool_is_verified_for_every_emitter_and_linked_once(self):
         report = json.loads((self.build / 'report.json').read_text())
-        for address, owner, size in [(0x802AA878, 'moh_init_script', 28),
-                                     (0x802AB3DC, 'moh_gunshot_send', 8),
-                                     (0x802AB4A0, 'moh_vehicle_oneshot', 8),
+        for address, owner, size in [(0x802AA878, 'sound_Moh3SoundEvent', 28),
+                                     (0x802AB3DC, 'sound_Moh3SoundEvent', 8),
+                                     (0x802AB4A0, 'sound_Moh3SoundEvent', 8),
                                      (0x802A54E0, 'script_bsbifunc', 3016),
                                      (0x802A705C, 'scene_ObjCreateGerman', 12),
                                      (0x802A701C, 'scene_ObjCreateGerman', 36),
@@ -329,8 +329,8 @@ class SourceVerification(unittest.TestCase):
                         verify_unit(self.original, Elf32(damaged), unit)
 
     def test_duplicate_pool_requires_explicit_sharing(self):
-        owner = self.by_name['moh_init_script']
-        unit = copy.deepcopy(self.by_name['moh_init_dialog'])
+        owner = self.by_name['sound_Moh3SoundEvent']
+        unit = copy.deepcopy(self.by_name['sound_Moh3SoundEvent'])
         pool = next(s for s in unit['sections'] if s['name'] == '.rodata')
         unit['sections'].append(pool)
         with self.assertRaisesRegex(ValueError, 'Duplicate source section'):

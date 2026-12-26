@@ -1,7 +1,9 @@
 // AI-assisted reconstruction from GR8E69. See docs/Sound.md.
 #ifndef GAME_SOUND_ENTRY_POOL_H
 #define GAME_SOUND_ENTRY_POOL_H
+#ifndef GAME_WHOLE_FILE
 #pragma interface
+#endif
 #include "DwiList.h"
 class SoundEntry;
 // A free slot overlays the storage of a destroyed entry.

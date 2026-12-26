@@ -15,7 +15,7 @@
 #include <string.h>
 #include <stdio.h>
 #include "SoundAliasEvent.h"
-#include "SoundEventInit.h"
+#include "Moh3SoundEvents.h"
 #include "StringCRC.h"
 
 extern CInputManager g_inputMgr;

@@ -28,7 +28,6 @@
 #include "SceneObjects.h"
 #include <stdio.h>
 #include "CameraShake.h"
-#include "SoundEventInit.h"
 #include "Weapon.h"
 #include "CMatrix.h"
 #include "TriggerObject.h"
@@ -56,7 +55,6 @@
 #include "ScriptProjectile.h"
 #include "ScriptMuzzle.h"
 #include <stdlib.h>
-#include "SoundAmbience.h"
 #include "Impact.h"
 #include "ScriptedGag.h"
 #include "Shell.h"
@@ -70,6 +68,7 @@
 #include "ShellManager.h"
 #include "DwiNew.h"
 #include "Projector.h"
+#include "SoundControls.h"
 
 extern "C" char *strlwr(char *);
 extern "C" char *strncpy(char *, const char *, unsigned int);
@@ -128,18 +127,12 @@ void GetObjInfo(int, BSObject *, float, ISceneNode *, bool &, int &, float &);
 int SetObjInfo(int, void *, void *, ISceneNode *);
 void MakeNoise(void *, CAIObject *, const CVector3 &, int, float, bool, int);
 void MakeNoise(ISceneNode *, int, float, int);
-void LoadOneShotSound(int, int, int);
 void PromptUserMessage(char *, PopUpMessageHandler *, PopUpMessage *);
 void SetUpMessage(short);
 void QueuePromptBuffer();
 void ReplacePromptIfNecessary(int, int &);
 void GetAEMSStructureValues(int, int *, int *, int *, int *);
-int MUSIC_SetLevel(int);
-int MUSIC_SendEvent(int);
-void MUSIC_Fade(float, int);
-int MUSIC_SetLatency(int);
 void *BSEventGetEventMemoryBlock(unsigned int);
-unsigned short GetAzimuth(const CVector3 &, const CPlayerObject *);
 CWeapon *GetSoldierWeaponInSlot(int);
 float MathFunRandomReal(float, float);
 void DetachFromSoldier(int, bool, ISceneNode *);

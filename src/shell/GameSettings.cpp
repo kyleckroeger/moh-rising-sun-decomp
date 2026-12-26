@@ -15,7 +15,7 @@
 #include "Objectives.h"
 #include "ScriptFog.h"
 #include "TriggerObject.h"
-#include "SoundAmbience.h"
+#include "SoundControls.h"
 
 // Like DebugMsg, this discards its arguments.
 inline void iDebugMsg(const char *, ...) {}

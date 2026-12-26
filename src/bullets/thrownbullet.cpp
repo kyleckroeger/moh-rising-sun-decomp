@@ -23,7 +23,7 @@
 #include "PlayerObject.h"
 #include "SceneObjects.h"
 #include "ScriptTimers.h"
-#include "SoundEventInit.h"
+#include "Moh3SoundEvents.h"
 #include "StaticMesh.h"
 #include "StringCRC.h"
 #include "Viewport.h"
@@ -498,8 +498,6 @@ void CThrownBullet::CreateExplosionEffect(const CMatrix &matrix, bool extra) {
     }
 }
 
-// Inline here, though the class keeps an ordinary copy.
-inline void SoundEvent::SetEmitter(SoundEmitter *p) { emitter = p; }
 
 void CThrownBullet::CommitUpdate() {
     if (noCatch)

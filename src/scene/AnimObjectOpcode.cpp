@@ -9,12 +9,10 @@
 #include "CameraShake.h"
 #include "Shell.h"
 #include "AnimObjectFactory.h"
+#include "SoundControls.h"
 extern "C" int sprintf(char *, const char *, ...);
 extern int g_bInMultiplayerMode;
 extern int g_bCoopMultiplayer;
-void PlayEnemyMovement(unsigned short, int, CAnimObject *);
-void PlayAnimTriggeredSound(int, CAnimObject *);
-void PlayReloadSound(int, CAnimObject *);
 
 
 void CAnimObject::SetAttached(bool value) {

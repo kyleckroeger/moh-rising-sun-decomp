@@ -145,7 +145,7 @@ class EventAliases(unittest.TestCase):
     def test_gunshot_eviction_and_schedule_failure(self):
         for player, full, hit, handle in itertools.product((False, True), (False, True), (0, 1, 2), (0, 700)):
             with self.subTest(player=player, full=full, hit=hit, handle=handle):
-                result, lookups, dropped, live, _ = self.check('moh_gunshot_send', lambda r:
+                result, lookups, dropped, live, _ = self.check('sound_Moh3SoundEvent', lambda r:
                     self.dispatch(r, 'GunshotSoundEvent', 2, hit, player, full, handle=handle))
                 self.assertEqual(lookups, ['WpnFire_GunType1_Zone2', 'WpnFire_GunType1'][:hit or None])
                 self.assertEqual(result, handle if hit else 0)
@@ -173,7 +173,7 @@ class EventAliases(unittest.TestCase):
                     if dropped:
                         self.assertEqual(live[2], ([700] if result else []) + [300, 301])
         for paused, key in [(True, 1), (False, 0), (False, 3)]:
-            result = self.check('moh_impact_send', lambda r:
+            result = self.check('sound_Moh3SoundEvent', lambda r:
                 self.dispatch(r, 'ProjImpactSoundEvent', 1, 1, full=True, paused=paused, key=key))
             self.assertEqual(result[:3], (0, [], []))
 
@@ -204,7 +204,7 @@ class EventAliases(unittest.TestCase):
                     self.assertEqual(r.rd(pool + i * stride + 4), pool + (i + 1) * stride if i + 1 < count else 0)
             return memory(r, OBJ, 112), r.trace
 
-        self.check('moh_vocal_manager', run)
+        self.check('sound_Moh3SoundEvent', run)
 
     def test_whiz_pool_reuse_and_growth(self):
         def run(r):
@@ -244,7 +244,7 @@ class EventAliases(unittest.TestCase):
 
         for size, owned in itertools.product((0, 1, 3, 4), (False, True)):
             with self.subTest(size=size, owned=owned):
-                self.check('moh_init_whiz', run)
+                self.check('sound_Moh3SoundEvent', run)
 
     def test_ambient_stream_changes(self):
         def run(r):
@@ -304,7 +304,7 @@ class EventAliases(unittest.TestCase):
                                                   (2, 9, 41, 42)]:
             for count, status in [(0, -2), (0, -1), (0, 0), (1, 1), (2, 1)]:
                 with self.subTest(flags=flags, count=count, status=status, handle=handle, scheduled=scheduled):
-                    self.check('moh_ambient_send' if flags is None else 'moh_ambient_update', run)
+                    self.check('sound_Moh3SoundEvent' if flags is None else 'sound_Moh3SoundEvent', run)
 
     def test_ambient_pause(self):
         def run(r):
@@ -336,7 +336,7 @@ class EventAliases(unittest.TestCase):
             return r.trace
 
         for pause in (0, 1):
-            self.check('moh_ambient_pause', run)
+            self.check('sound_Moh3SoundEvent', run)
 
     def test_whiz_movement(self):
         def run(r):
@@ -367,7 +367,7 @@ class EventAliases(unittest.TestCase):
                                            (65533, 1, 4, 1), (2, 65531, -4, 65533), (1, 65534, -5, 65534)]:
             for code, paused, timer in [(8, False, 2.5), (8, True, 2.5), (8, False, 0.0), (2, False, 2.5)]:
                 with self.subTest(start=start, end=end, code=code, paused=paused, timer=timer):
-                    self.check('moh_whiz_send', run)
+                    self.check('sound_Moh3SoundEvent', run)
 
 
     def test_vehicle_changes(self):
@@ -414,7 +414,7 @@ class EventAliases(unittest.TestCase):
         for state, elapsed, speed in [(0, 0, 1.5), (4, 3, 2.5), (2, 15, 0), (2, 15.25, 0)]:
             for code, live in [(8, True), (2, True), (8, False)]:
                 with self.subTest(state=state, elapsed=elapsed, code=code, live=live):
-                    self.check('moh_vehicle_notify', run)
+                    self.check('sound_Moh3SoundEvent', run)
 
     def test_vocal_priority_and_gates(self):
         def run(r):
@@ -455,4 +455,4 @@ class EventAliases(unittest.TestCase):
         for state, playing, kind in [(0, 3, 0), (0, 1, 2), (1, 3, 4), (2, 0, 1),
                                      (13, 0, 1), (13, 2, 0), (15, 0, 0)]:
             with self.subTest(state=state, playing=playing):
-                self.check('moh_aivocal_send', run)
+                self.check('sound_Moh3SoundEvent', run)

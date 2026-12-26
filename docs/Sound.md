@@ -700,7 +700,7 @@ All six units emit the same 28-byte allocator label at `0x802aa878`.
 The [shared-pool check](Progress.md#counting-rules) verifies each copy and
 keeps one in the image.
 
-The [gunshot handlers](../src/sound/GunshotEnd.cpp) remove the first matching
+The [gunshot handlers](../src/sound/Moh3SoundEvent.cpp) remove the first matching
 NPC handle before searching player handles. `EndEvent` removes a scheduled
 sound only after finding its handle. Callback code 2 removes the handle alone.
 These three routines add 468 code bytes. Whiz-by construction and assignment
@@ -750,7 +750,7 @@ front of the list. Gunshots also set callback mask 2.
 The voice manager reserves 75 recent records followed by 32 active voices.
 The whiz-by list reserves three 92-byte nodes. Both explicitly construct
 and destroy nontrivial payloads when growing their lists. They share the
-[allocator label](Progress.md#counting-rules) with `moh_init_script`.
+[allocator label](Progress.md#counting-rules) with `sound_Moh3SoundEvent`.
 The five dispatchers share an eight-byte suffix pool at `0x802ab3dc`.
 
 [PowerPC fixtures](../tests/test_event_aliases.py) compare original and
@@ -771,7 +771,7 @@ They use the same sound profile as the parameter constructors above.
 | Start, change and pause an ambient stream | 3 | 2,444 |
 | Look up vehicle sounds, play one-shots and update moving emitters | 3 | 1,440 |
 
-[Flybys](../src/sound/WhizBySend.cpp) use the tail for both eviction and
+[Flybys](../src/sound/Moh3SoundEvent.cpp) use the tail for both eviction and
 insertion. The callback looks up the matching event ID. Code 8 advances the
 azimuth, clamps a crossing at the destination and wraps by 65,535 in either
 direction. Distance can cross zero internally. The entry receives its magnitude.
@@ -779,22 +779,22 @@ Code 2 recycles the node. [List helpers](../include/game/SoundEventLists.h)
 invoke the payload destructor before returning the node to the free list and
 copy-construct the next payload in that storage.
 
-[Ambient updates](../src/sound/AmbientStreamUpdate.cpp) can fade out the old
+[Ambient updates](../src/sound/Moh3SoundEvent.cpp) can fade out the old
 entry before discovering that a new alias has zero or multiple entries. Both
 failures return 1. On success the incoming handle controls whether the new
 schedule result is recorded, including a zero result. A separate volume update
 uses the incoming handle. Pause gathers streams before entering the audio
 critical section and leaves it before freeing the list.
 
-[NPC voices](../src/sound/AiVocalsSend.cpp) use the playing type to gate
+[NPC voices](../src/sound/Moh3SoundEvent.cpp) use the playing type to gate
 requests. State 13 uses the shorter of two recent-playback intervals for type
 1. The record takes its patch and bank mask from the first scheduled entry.
 The original upper-bound checks on the state and voice indices assume valid
 nonnegative inputs. The voice formatter shares the complete `%s_%s` pool at
-`0x802ab4a0` with the [vehicle one-shot](../src/sound/VehicleOneshot.cpp).
+`0x802ab4a0` with the [vehicle one-shot](../src/sound/Moh3SoundEvent.cpp).
 Both this pool and the zone suffix are checked at every emitting site.
 
-[Vehicle callbacks](../src/sound/VehicleNotify.cpp) remove expired emitters.
+[Vehicle callbacks](../src/sound/Moh3SoundEvent.cpp) remove expired emitters.
 When a vehicle stops, the callback checks for an elapsed value strictly
 greater than 15 before switching from state 2 to 4. Motion from state 0 or 4
 returns the vehicle to state 2 and updates pitch for each scheduled entry.

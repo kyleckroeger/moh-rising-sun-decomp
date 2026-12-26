@@ -1,11 +1,11 @@
 // AI-assisted reconstruction from GR8E69; see docs/PlayerObject.md.
 #include "CameraShake.h"
 #include "SceneObjects.h"
+#include "SoundControls.h"
 extern "C" float cosf(float);
 extern "C" float atan2f(float, float);
 extern int g_bInMultiplayerMode;
 extern int g_bCoopMultiplayer;
-int SoundSetMasterVolume(int);
 void CPlayerObject::StartDeathSequence() {
     if (field_dc0 != 0.0f) return;
     collisionId = (EClsnId)25;

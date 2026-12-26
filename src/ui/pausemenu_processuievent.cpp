@@ -8,11 +8,10 @@
 #include "LoopScreen.h"
 #include "DrawContext.h"
 #include "FrameSound.h"
+#include "SoundControls.h"
 
-int PlayScriptedSoundFromCode(char *);
 extern float g_frameDel;
 extern "C" void SYNCTASK_run(int);
-void SoundSync();
 void WaitScreen();
 
 static const float menuTicks[] __attribute__((section(".rodata.ticks"))) = {20.0f};

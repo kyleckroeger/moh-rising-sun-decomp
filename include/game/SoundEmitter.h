@@ -17,7 +17,7 @@ class SoundEmitter {
     virtual int GetAzimuth() const = 0;
     virtual void *GetObjRef() const = 0;
     virtual int GetType() = 0;
-    virtual void *GetFilterDef() const;
+    virtual void *GetFilterDef() const { return 0; }
 };
 
 typedef char SoundEmitterSizeCheck[sizeof(SoundEmitter) == 4 ? 1 : -1];

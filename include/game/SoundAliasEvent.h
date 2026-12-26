@@ -9,7 +9,7 @@
 class SoundAliasEvent : public SoundEvent {
   public:
     unsigned int alias; // +0x24; passed to cSoundMan::GetSoundEntries.
-    SoundAliasEvent();
+    SoundAliasEvent() : alias(0) {}
     virtual ~SoundAliasEvent() {}
     virtual int SendEvent();
 };

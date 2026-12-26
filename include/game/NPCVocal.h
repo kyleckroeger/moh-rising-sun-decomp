@@ -2,7 +2,9 @@
 // See docs/research/audio-scheduling.md.
 #ifndef GAME_NPC_VOCAL_H
 #define GAME_NPC_VOCAL_H
+#ifndef GAME_WHOLE_FILE
 #pragma interface
+#endif
 #include "DwiContainers.h"
 #include "../game-containers/TargetTypes.h"
 #include "SceneNode.h"

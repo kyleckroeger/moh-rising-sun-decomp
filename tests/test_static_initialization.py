@@ -360,7 +360,7 @@ class StaticInitialization(unittest.TestCase):
         self.assertEqual(r.rd(symbols[tasks + "Msg"] + 144), symbols["_vt.Q26Realmc9GCMessage"])
 
     def test_sound_event_lists(self):
-        binary = native("startup_Moh3SoundEvent")
+        binary = native("sound_Moh3SoundEvent")
         if not (binary / "compiled.elf").exists():
             self.skipTest("Build startup_Moh3SoundEvent first")
         r = Run(binary)

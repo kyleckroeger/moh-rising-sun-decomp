@@ -1,5 +1,4 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/player-lifecycle.md.
-#include "SoundPlaybackInit.h"
 #include "Moh3SoundEvents.h"
 #include "SceneNode.h"
 

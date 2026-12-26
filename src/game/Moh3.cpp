@@ -73,6 +73,7 @@ extern GameFlowView g_GameFlow;
 #include "StaticMesh.h"
 #include "StaticScreen.h"
 #include "SwapDiscs.h"
+#include "SoundControls.h"
 
 extern "C" {
 int DVDSetAutoFatalMessaging(int);
@@ -141,11 +142,6 @@ void SlowMOH_Stop();
 unsigned char *CollisionTableEntry(EClsnId, EClsnId);
 void MathLLAngleInit();
 void MathFunSRandom(unsigned int);
-void SoundDisable(bool);
-void SoundInit(ESoundMode);
-void SoundClose();
-void SOUND_PauseAll(bool);
-void MUSIC_Start(int, int, int);
 extern CCamera g_camera;
 extern CScene g_scene;
 extern KEYMAP g_keymap[];

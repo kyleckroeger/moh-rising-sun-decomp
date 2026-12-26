@@ -7,12 +7,10 @@
 #include "ShellManager.h"
 #include <stdio.h>
 #include <string.h>
+#include "SoundControls.h"
 
 extern int g_bCoopMultiplayer;
 extern int g_bInMultiplayerMode;
-void SoundSetVolumes(float, float);
-void AmbientTrack_Select(int);
-int MUSIC_SendEvent(int);
 bool APlayerStartExistsForSavePoint(int);
 extern int g_bTeamDM;
 extern int g_NumPlayers;

@@ -84,6 +84,7 @@ void TIMER_restore(void);
 int TIMER_gettick(void);
 int TIMER_elapsedticks(void);
 int TIMER_getfrequency(void);
+extern int TIMERhz;
 
 void SYNCTASK_init(void);
 void SYNCTASK_add(SyncTaskFunc func, int interval, int delay);

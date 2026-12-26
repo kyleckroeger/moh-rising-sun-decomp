@@ -3,7 +3,7 @@
 #include "Font.h"
 #include "Screen.h"
 #include "GameSettings.h"
-#include "SoundPlaybackInit.h"
+#include "SoundAliasEvent.h"
 #include <string.h>
 
 extern int g_bCoopMultiplayer;

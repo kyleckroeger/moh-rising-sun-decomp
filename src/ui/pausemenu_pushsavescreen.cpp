@@ -2,9 +2,8 @@
 #include "GameSettingsViews.h"
 #include "SceneNode.h"
 #include "Shell.h"
+#include "SoundControls.h"
 extern "C" void *DWI_alloc(const char *, int, int);
-void SOUND_PauseAll(bool);
-int PlayScriptedSoundFromCode(char *);
 void WaitScreen();
 inline void *operator new(unsigned int, void *p) { return p; }
 extern int g_iWaitCount;

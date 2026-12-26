@@ -22,12 +22,13 @@
 #include "ScriptProjectile.h"
 #include "Bullet.h"
 #include "ParticleClock.h"
-#include "SoundEventInit.h"
+#include "Moh3SoundEvents.h"
 #include "StaticObjectFactory.h"
 #include "StringCRC.h"
 #include "CameraShake.h"
 #include "AIBot.h"
 #include "ParticleRecipe.h"
+#include "SoundControls.h"
 
 CWeapon::CWeapon() {
     reserveAmmo = 0;
@@ -345,7 +346,6 @@ void CWeapon::Update(float dt, bool paused) {
 extern int g_bInMultiplayerMode;
 extern int g_bCoopMultiplayer;
 extern bool g_bEnableRealisticBulletMomentum;
-unsigned short GetAzimuth(const CVector3 &, const CPlayerObject *);
 void MakeNoise(ISceneNode *, int, float, int);
 
 static inline void TransformVector(CVector3 &aim, const CMatrix &m, const CVector3 &v) {

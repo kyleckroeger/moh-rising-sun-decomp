@@ -7,11 +7,11 @@
 #include "Objectives.h"
 #include "PlayerObject.h"
 #include "TriggerObject.h"
-#include "SoundAmbience.h"
 #include "CVector3.h"
 #include "CQuaternion.h"
 #include "CMatrix.h"
 #include "SaveGameKeyboardPopup.h"
+#include "SoundControls.h"
 
 void CGameSettings::StoreSaveData(unsigned int slot, unsigned int player) {
     slotBackupSlot = slot;

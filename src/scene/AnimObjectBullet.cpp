@@ -6,12 +6,12 @@
 #include "GameSettings.h"
 #include "ScriptTimers.h"
 #include "Volume.h"
+#include "SoundControls.h"
 
 void *BSEventGetEventMemoryBlock(unsigned int);
 
 // The script event's record; the layout is shared with the player's hit event.
 
-void PlayImpactSound(unsigned short, unsigned short, const CVector3 &, bool);
 
 static inline float Dot(const CVector3 &a, const CVector3 &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 

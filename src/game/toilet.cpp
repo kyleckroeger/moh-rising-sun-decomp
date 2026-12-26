@@ -13,6 +13,7 @@
 #include "SoundManager.h"
 #include <stdio.h>
 #include <string.h>
+#include "SoundControls.h"
 
 extern "C" int ASYNCFILE_load(const char *name, int size);
 extern "C" int ASYNCFILE_getstatus(int id);
@@ -32,11 +33,6 @@ extern "C" int BIG_count(void *);
 extern "C" int strcasecmp(const char *, const char *);
 extern "C" int DVDConvertPathToEntrynum(const char *);
 void DebugMsg(const char *, ...);
-int IsSoundDisabled();
-int SoundLoadBank(unsigned char *);
-void LoadOneShotSoundMem(int, char *);
-void InitLevelSoundModules(int, int);
-void LoadLevelSoundModules(int, int);
 extern int g_bInMultiplayerMode;
 extern int g_bAudioIsDone;
 extern char *VMStartLoc;

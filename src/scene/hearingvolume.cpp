@@ -15,6 +15,7 @@
 #include "ParticleClock.h"
 #include "StringCRC.h"
 #include "BulletReflection.h"
+#include "SoundControls.h"
 
 CHearingVolume::CHearingVolume() {
     owner = 0;
@@ -126,7 +127,6 @@ void CHearingVolume::HandleBulletCollision(CBullet *bullet, const CCollision &co
 
 extern int g_bInMultiplayerMode;
 extern int g_bCoopMultiplayer;
-void PlayBulletWhiz(const CVector3 &, const CVector3 &, CPlayerObject *);
 
 void PlayBulletWhizBys(IMovingSceneNode *, CBullet *bullet) {
     CVector3 position;

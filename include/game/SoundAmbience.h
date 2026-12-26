@@ -2,13 +2,7 @@
 #ifndef GAME_SOUND_AMBIENCE_H
 #define GAME_SOUND_AMBIENCE_H
 #include "Moh3SoundEvents.h"
+#include "SoundControls.h"
 
-void SoundGetVolumes(float &, float &);
-void SoundGetOneShotBankID(int &);
-void SoundGetAmbientTrackEvent(int &);
-void SoundGetMusicEventID(int &);
-void AmbientTrack_Select(int);
-void AmbientTrack_Volume(float);
-void AmbientTrack_SetLocation(const CVector3 *);
 
 #endif

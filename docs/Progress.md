@@ -221,7 +221,7 @@ For example, the [sound initializers](Sound.md#event-pools-and-gunshots) all
 use one allocator label. The owner declares its complete `.rodata` section.
 Each other emitter adds `"shared_from": "moh_init_script"` to the identical
 section declaration. A copy may also occupy a complete named read-only
-subsection with `target_name` set to `.rodata`, as in `moh_vocal_manager`.
+subsection with `target_name` set to `.rodata`, as in `sound_Moh3SoundEvent`.
 Its extent must equal the owner's entire pool. When the owner also emits
 that named subsection, the complete section declarations must agree except
 for `shared_from`. For example, `scene_SoldierWeapons` owns the attachment

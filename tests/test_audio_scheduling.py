@@ -530,15 +530,15 @@ class AudioScheduling(unittest.TestCase):
     def test_vocal_records(self):
         for action in ('playing', 'recent', 'gate', 'remove_handle', 'remove_object', 'replace'):
             self.check('moh_vocal_' + action, voice_list, product([action], range(17, 21), [0, 1, 2], [0]))
-        self.check('moh_vocal_update', voice_list, product(['update'], range(17, 21), [0, 1], [0, 1]))
-        self.check('moh_vocal_copy', voice_fields, product(['assign', 'copy'], [0, 1], [0, VT]))
+        self.check('sound_Moh3SoundEvent', voice_list, product(['update'], range(17, 21), [0, 1], [0, 1]))
+        self.check('sound_Moh3SoundEvent', voice_fields, product(['assign', 'copy'], [0, 1], [0, VT]))
 
     def test_voice_selection(self):
-        self.check('moh_vocal_mask', bank_mask, product([0, 4, 0x40000001, 0xBFFFFFFF], [0, 1, 3, 29]))
-        self.check('moh_ai_voice_lookup', choose_voice, product([0, 1], [0, 1, 4, 5, 6]))
+        self.check('sound_Moh3SoundEvent', bank_mask, product([0, 4, 0x40000001, 0xBFFFFFFF], [0, 1, 3, 29]))
+        self.check('sound_Moh3SoundEvent', choose_voice, product([0, 1], [0, 1, 4, 5, 6]))
 
     def test_script_callbacks(self):
-        self.check('moh_script_alias_notify', callbacks, product(
+        self.check('sound_Moh3SoundEvent', callbacks, product(
             ['script'], range(4), [0, VT], [-1, 0x12345], [-2, -1, 9], [0, 1]))
         for action, unit in [('voice', 'ai_voice_finish'), ('end', 'script_alias_finish'),
                              ('dialog', 'dialog_notify')]:
@@ -554,25 +554,25 @@ class AudioScheduling(unittest.TestCase):
                  '23AmbientStream', '21VehicleMvmt', '22ChangeWeapon']
         names = ['_._' + t + ('Event' if 'Alias' in t else 'SoundEvent') for t in types]
         names.extend(['UpdateEvent__14Moh3SoundEventUi', 'EndEvent__23AmbientStreamSoundEventUi'])
-        self.check('moh_event_tables', event_objects, product(names, [0, 1, 2, 3]))
-        for action, unit in [('assign', 'sound_event_assignment'), ('script', 'moh_script_alias_ctor'),
-                             ('dialog', 'moh_dialog_ctor'), ('send', 'moh_script_alias_send')]:
+        self.check('sound_Moh3SoundEvent', event_objects, product(names, [0, 1, 2, 3]))
+        for action, unit in [('assign', 'sound_Moh3SoundEvent'), ('script', 'sound_Moh3SoundEvent'),
+                             ('dialog', 'sound_Moh3SoundEvent'), ('send', 'sound_Moh3SoundEvent')]:
             self.check(unit, event_objects, [(action, 0)])
 
     def test_vehicle_objects(self):
         for action in ('ctor', 'copy', 'assign', 'speed'):
             self.check('moh_vehicle_' + action, vehicle_object, product([action], [-1, 0, 2]))
-        self.check('moh_vehicle_find', vehicle_lookup, product(['id', 'handle'], range(19, 24), [0, 1, 3]))
-        self.check('moh_vehicle_add', vehicle_lookup, product(['add'], [0], [0, 1, 3]))
+        self.check('sound_Moh3SoundEvent', vehicle_lookup, product(['id', 'handle'], range(19, 24), [0, 1, 3]))
+        self.check('sound_Moh3SoundEvent', vehicle_lookup, product(['add'], [0], [0, 1, 3]))
 
     def test_vehicle_parameters(self):
-        self.check('moh_vehicle_validate', vehicle_check, product([0, 6, 7], [0, 7, 8, 9], [99, 100], [0, VT]))
-        self.check('moh_vehicle_pitch', pitch, product([5, 20, 50], [2048, 4096], [0, 30, 40, 45, 80]))
+        self.check('sound_Moh3SoundEvent', vehicle_check, product([0, 6, 7], [0, 7, 8, 9], [99, 100], [0, VT]))
+        self.check('sound_Moh3SoundEvent', pitch, product([5, 20, 50], [2048, 4096], [0, 30, 40, 45, 80]))
 
     def test_vehicle_scheduling(self):
-        self.check('moh_vehicle_send', vehicle_send, product([0, 1], [0, 1], range(3), [-1, 0, 1]))
-        self.check('moh_vehicle_refresh', vehicle_entries, product(['refresh'], range(4), [0, 1]))
-        self.check('moh_vehicle_schedule', vehicle_entries, product(['schedule'], [0], [0, 1]))
-        self.check('moh_vehicle_end', vehicle_transition, product(['End'], [0], ['missing', 'valid'], [1], [1]))
-        self.check('moh_vehicle_update', vehicle_transition, product(
+        self.check('sound_Moh3SoundEvent', vehicle_send, product([0, 1], [0, 1], range(3), [-1, 0, 1]))
+        self.check('sound_Moh3SoundEvent', vehicle_entries, product(['refresh'], range(4), [0, 1]))
+        self.check('sound_Moh3SoundEvent', vehicle_entries, product(['schedule'], [0], [0, 1]))
+        self.check('sound_Moh3SoundEvent', vehicle_transition, product(['End'], [0], ['missing', 'valid'], [1], [1]))
+        self.check('sound_Moh3SoundEvent', vehicle_transition, product(
             ['Update'], [0, 1, 2, 4, 7], ['missing', 'expired', 'once', 'valid'], [1, 6], [0, 2]))

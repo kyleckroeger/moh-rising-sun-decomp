@@ -1,5 +1,4 @@
 // Adapted from kyleckroeger/moh-frontline-decomp (CC0). See docs/research/frontline-player.md.
-#include "SoundPlaybackInit.h"
 #include "Moh3SoundEvents.h"
 #include "CameraShake.h"
 
@@ -10,11 +9,6 @@ extern float PHYS_RUNSPEED;
 extern float MP_SPEED_SCALE;
 extern "C" float sqrtf(float);
 void MakeNoise(ISceneNode *, int, float, int);
-
-// Same defaults as SoundPlayback.cpp.
-inline Moh3SoundEvent::Moh3SoundEvent() : field_24(0), field_28(0.0f), field_2c(1),
-    field_30(0), volume(1.0f), field_38(1) {}
-inline OpCodesSoundEvent::OpCodesSoundEvent() {}
 
 // Inferred: every footstep event is filled through one inline that takes it by reference.
 static inline void SetStep(OpCodesSoundEvent &event, int surface, float value28 = 0.0f) {

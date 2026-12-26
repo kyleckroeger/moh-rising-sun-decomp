@@ -141,7 +141,7 @@ class Startup(unittest.TestCase):
     def test_gunshot_priority_and_callback(self):
         for event, code in [(5, None), (6, None), (7, None), (5, 1), (5, 2), (6, 2), (7, 2)]:
             with self.subTest(event=event, code=code):
-                r = self.run_unit('moh_gunshot_end')
+                r = self.run_unit('sound_Moh3SoundEvent')
                 pointers(r, addr(NPC), [5], DATA)
                 pointers(r, addr(PLAYER), [5, 6], POOL)
                 remove = 'RemoveSound__13SoundScheduleUi'
@@ -158,7 +158,7 @@ class Startup(unittest.TestCase):
                 self.assertEqual(r.rd(addr(PLAYER)), 2 - (event == 6 and code != 1))
 
     def test_whiz_assignment_and_construction(self):
-        r = self.run_unit('moh_whiz_copy')
+        r = self.run_unit('sound_Moh3SoundEvent')
         r.u.mem_write(OBJ, bytes([0xAA]) * 84)
         r.u.mem_write(DATA, bytes(range(84)))
         self.assertEqual(r.call('__as__16WhizBySoundEventRC16WhizBySoundEvent', OBJ, DATA), OBJ)
@@ -168,7 +168,7 @@ class Startup(unittest.TestCase):
         self.assertEqual(memory(r, OBJ + 36, 48), bytes(range(36, 84)))
 
     def test_reload_fields(self):
-        r = self.run_unit('moh_reload_ctor')
+        r = self.run_unit('sound_Moh3SoundEvent')
         r.wr(DATA, 75, 231, 19, -37)
         r.call('__16ReloadSoundEventPC17AEMS_RELOADEVENT1', OBJ, DATA)
         self.assertEqual((r.rd(OBJ + 0x30), r.rd(OBJ + 0x24), r.rf(OBJ + 0x28, 1)),

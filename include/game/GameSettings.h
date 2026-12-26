@@ -302,7 +302,7 @@ class CWeapon;
 class IMovingSceneNode;
 struct KEYMAP;
 enum ELanguages { LanguageUnknown0 = 0 };
-enum ESoundMode { ESoundMode0 = 0 };
+#include "SoundMode.h"
 class CGameSettings {
   public:
     CGameSettings();

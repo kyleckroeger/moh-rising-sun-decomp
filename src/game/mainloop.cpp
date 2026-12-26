@@ -86,6 +86,7 @@ extern int g_bAudioIsDone;
 #include "Toilet.h"
 #include "WorldObject.h"
 #include "Projector.h"
+#include "SoundControls.h"
 // No header has this class yet.
 namespace EALA { namespace Character { class Animation { public: static void Update(); static void Shutdown(); }; } }
 
@@ -106,19 +107,14 @@ void FindPlayerStartTriggerAndCreatePlayer(int, unsigned int);
 void TLT_UnLoadLevelRelocationFile();
 void BotRestart();
 void BSUtilShutdownScriptingSystem();
-void UnloadLevelSoundModules();
 void ShutdownSubtitles();
 void TLT_Shutdown();
-void SoundQuickRestart();
 void TLT_LoadFileNormal_UnLock();
 extern "C" int ScreenshotIsActive();
 void BSUtilUpdate(float);
 void SlowMOH_Update(float &);
 void UpdateSubtitles(float);
-void SoundSync();
 void RestartSubtitles();
-void SoundSetMasterVolume(int);
-void LoadOneShotSound(int, int, int);
 extern "C" float sqrtf(float);
 void SetLandmarkStampString(const char *);
 void SetTimeStampString(const char *);
