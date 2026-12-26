@@ -49,7 +49,7 @@ class ObjectAndViewChecks(unittest.TestCase):
                      [(i * 0x81300409) & 0xFFFFFFFF for i in range(160)]):
             with self.subTest(count=len(keys)):
                 expected = sorted(((AUX + 4*i, key) for i, key in enumerate(keys)), key=lambda e: e[1])
-                self.assertEqual(self.compare("feng_object_sort", sort), expected)
+                self.assertEqual(self.compare("frontend_FEngine", sort), expected)
 
     def test_key_pool_lifetime(self):
         def cleanup(r):

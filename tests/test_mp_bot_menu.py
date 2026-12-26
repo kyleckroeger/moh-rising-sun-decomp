@@ -13,8 +13,8 @@ from test_frontend_screens import (
 )
 from test_shortlist_partials import Run
 
-UNIT = Path(__file__).resolve().parents[1] / "build/reconstruction/units/handler_mp_bot_menu"
-CHILD = Path(__file__).resolve().parents[1] / "build/reconstruction/units/handler_mp_bot_child"
+UNIT = Path(__file__).resolve().parents[1] / "build/reconstruction/units/frontend_handlerMPBots"
+CHILD = Path(__file__).resolve().parents[1] / "build/reconstruction/units/frontend_handlerMPBots"
 OPTIONS = CORE + 0x3201C
 SLOTS = CORE + 0x32140
 
