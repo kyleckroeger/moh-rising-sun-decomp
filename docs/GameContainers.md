@@ -19,7 +19,7 @@ historical translation-unit boundaries.
 
 ## Scope of the declarations
 
-[ContainerTypes.h](../include/game-containers/ContainerTypes.h), now cut down to the one type still needed, was an intentionally
+`ContainerTypes.h`, removed now that the game files own these containers, was an intentionally
 scoped representation for these operations. Original mangled symbols establish
 the type names, template arguments and copy-constructor signatures. Node
 allocation sizes, value offsets, complete copy sequences, vector strides and

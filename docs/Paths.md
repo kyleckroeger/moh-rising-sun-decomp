@@ -534,7 +534,7 @@ of `RegisterAStarLinkPoint`. For each absent network it constructs a local
 network with the requested ID, registers the link and assigns it through
 the map subscript. An existing entry receives the registration directly.
 The temporary for a default map value has ID zero. The constructors in
-`ContainerTypes.h` reproduce those two cases. `WhichNetwork` returns an
+`PathFindingNetwork.h` reproduce those two cases. `WhichNetwork` returns an
 unsigned byte, consistent with the volume field and both link queries.
 
 `FindDestinationOnNetwork` returns 3 for a linked network, using the first
