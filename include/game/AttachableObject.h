@@ -2,15 +2,16 @@
 // 20 others on its mesh's attach nodes. Slot order from the original table at 0x802e50a8; member names are descriptive.
 #ifndef GAME_ATTACHABLE_OBJECT_H
 #define GAME_ATTACHABLE_OBJECT_H
-#pragma interface // AttachableTankDestructors.cpp emits the table and the weak destructor.
+#ifndef GAME_WHOLE_FILE
+#pragma interface
+#endif
 #include "StaticObject.h"
 class CAnimObject;
 class CPlayerObject;
 class CAttachableObject : public CStaticObject {
   public:
     CAttachableObject();
-    // The original's copy is weak, and derived destructors inline it.
-    virtual ~CAttachableObject() {}
+    // No destructor is declared: the original's copy is weak in a file that owns the table, so it is the compiler's own.
     virtual void BeginUpdate(float);
     virtual void UpdateAI(float);
     virtual void CommitAI();

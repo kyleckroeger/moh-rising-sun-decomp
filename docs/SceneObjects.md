@@ -12,7 +12,7 @@ member names are descriptive unless a symbol names them. See
 | Source | Original file evidence | Functions |
 |---|---|---|
 | `src/scene/StaticObjectAccess.cpp`, `StaticObjectMotionFlags.cpp`, `StaticObject*.cpp` | `static_obj.cpp` in the code map | see each manifest |
-| `src/scene/AttachableObjectA.cpp`, `B`, `C` | `attachobject.cpp` in the code map | slot and child handles; `Draw`, `IsVisible`; the update forwards, `FindAttachNode`, `GetObjectType` |
+| `src/scene/attachobject.cpp` | `attachobject.cpp` in the code map | the whole file |
 | `src/ai/AIObject*.cpp` | `AIObject.cpp` in the code map | location, behavior, status and global-list helpers |
 | `src/scene/jaw_controller_ctor.cpp`, `jaw_controller_motiontype.cpp`, `jaw_controller_update.cpp` | **none** | constructor, `SetMotionType` and [`Update`](research/animation-render-tails.md#jaw-motion) |
 
@@ -776,7 +776,8 @@ of any non-default argument are hypotheses.
   `CommonInit` after its doodad and volume members. A thrown object
   embeds a dummy script node and starts with an identity roll quaternion.
 
-The two adjacent [out-of-line destructors](../src/scene/AttachableTankDestructors.cpp)
+The two adjacent out-of-line destructors of `CAttachableObject` ([attachobject.cpp](../src/scene/attachobject.cpp))
+and `CTankObject` ([TankDestructor.cpp](../src/scene/TankDestructor.cpp))
 at `0x80283674` and `0x802836b0` verify 60 and 104 code bytes respectively.
 They restore both the primary table and the `IGameObject` table at +0x3c.
 The tank also restores the two sphere members' `IVolume` tables at +0xb90
@@ -784,8 +785,9 @@ and +0xbb0, then destroys the doodad at +0xb40 with flag 2 before calling
 the hierarchy destructor with flag 0. The attachable object delegates to
 the static destructor with flag 0. ProDG emits this teardown from the
 member and base declarations. The [hierarchy unit](../src/scene/HierarchyLifetime.cpp)
-retains the inlined attachable cleanup. These fragments describe the
-observed code ranges without assigning the standalone copies to a file.
+retains the inlined attachable cleanup. Neither class declares a
+destructor: both copies are weak in files that own the class tables, and the compiler makes
+a declared destructor strong there.
 [Isolated PowerPC tests](../tests/test_scene_cleanup.py) check table writes
 on nonzero storage and stub the nested destructors to record call order,
 receiver addresses and flags.

@@ -41,10 +41,10 @@ class SceneCleanup(unittest.TestCase):
                 self.assertEqual(r.trace, [('_._13CStaticObject', OBJ, 0)])
             return r.trace, memory(r, OBJ, 0xc00)
 
-        for name in ('17CAttachableObject', '11CTankObject'):
+        for name, unit in (('17CAttachableObject', 'scene_attachobject'), ('11CTankObject', 'scene_TankDestructor')):
             for flags in (0, 3):
                 with self.subTest(name=name, flags=flags):
-                    self.check('scene_AttachableTankDestructors', run)
+                    self.check(unit, run)
 
     def test_reset_shipping_cheats(self):
         def run(r):

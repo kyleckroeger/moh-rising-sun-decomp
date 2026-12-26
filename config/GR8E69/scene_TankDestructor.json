@@ -1,6 +1,6 @@
 {
-  "id": "scene_AttachableTankDestructors",
-  "source": "src/scene/AttachableTankDestructors.cpp",
+  "id": "scene_TankDestructor",
+  "source": "src/scene/TankDestructor.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
@@ -18,8 +18,8 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x80283674",
-      "size": 164
+      "address": "0x802836b0",
+      "size": 104
     },
     {
       "name": ".gnu.linkonce.d._vt.11CTankObject.11IGameObject",
@@ -32,27 +32,9 @@
       "address": "0x802e58b0",
       "size": 896,
       "target_name": ".data"
-    },
-    {
-      "name": ".gnu.linkonce.d._vt.17CAttachableObject.11IGameObject",
-      "address": "0x802e5088",
-      "size": 32,
-      "target_name": ".data"
-    },
-    {
-      "name": ".gnu.linkonce.d._vt.17CAttachableObject",
-      "address": "0x802e50a8",
-      "size": 856,
-      "target_name": ".data"
     }
   ],
   "functions": [
-    {
-      "name": "_._17CAttachableObject",
-      "address": "0x80283674",
-      "size": 60,
-      "binding": 1
-    },
     {
       "name": "_._11CTankObject",
       "address": "0x802836b0",
@@ -61,7 +43,6 @@
     }
   ],
   "externals": {
-    "_._13CStaticObject": "0x800a6094",
     "_vt.7IVolume": "0x802e1c38",
     "_._13CAITankDoodad": "0x800d7920",
     "_._11CHierObject": "0x800d04ec",
@@ -73,7 +54,6 @@
     "SerializeSaveData__11CHierObject": "0x800d2e4c",
     "AsSoldierObject__C10ISceneNode": "0x8027933c",
     "FindAttachNode__17CAttachableObjectiP7CMatrix": "0x800bb090",
-    "CommitAnimMotionUpdate__13CStaticObject": "0x800a7ff4",
     "GetCentroid__C10ISceneNodeR8CVector3": "0x80279220",
     "SetAnimationState__11CHierObjectPCci": "0x800d2f54",
     "GetTeam__16IMovingSceneNode": "0x8027981c",
@@ -82,32 +62,26 @@
     "Reset__16IMovingSceneNode": "0x8027ab08",
     "ApplyForceTo__16IMovingSceneNodeRC8CVector3f": "0x802797fc",
     "Rotate__16IMovingSceneNodeRC8CVector3f": "0x80279960",
-    "UpdateAI__17CAttachableObjectf": "0x800bb014",
     "AsWorldObject__10ISceneNode": "0x80279314",
     "AsHierTankObject__11CTankObject": "0x800c3ccc",
     "AsAnimatedPlayerObject__C10ISceneNode": "0x8027935c",
-    "GetWorldLinearVelocity__C13CStaticObject": "0x800aabf8",
     "SetAttachedLight__13CStaticObjectP6CLightRC8CVector3": "0x800a9ef8",
     "BeginScriptMotionUpdate__11CHierObjectf": "0x800d0fc8",
     "GetAIDoodad__C11CTankObject": "0x800c3cc4",
     "AsAnimObject__C10ISceneNode": "0x8027932c",
     "Pitch__16IMovingSceneNodef": "0x80279964",
     "SetDrawEnabled__13CStaticObjectb": "0x800aabe0",
-    "AsHierObject__10ISceneNode": "0x80279304",
     "AsBullet__C10ISceneNode": "0x8027939c",
-    "GetAIObject__10ISceneNode": "0x802793d4",
     "UpdateAI__11CTankObjectf": "0x800c340c",
     "Transform__16IMovingSceneNodeRC7CMatrix": "0x80279958",
     "AsThrownObject__13CStaticObject": "0x800aac4c",
     "GetWorldBoundingVolume__C11CHierObjectQ210ISceneNode11EVolumeType": "0x800d2474",
     "SetScript__13CStaticObjectP8BSObject": "0x800aabd0",
-    "SerializeSaveData__13CStaticObject": "0x800aaa48",
     "CommitUpdate__11CTankObject": "0x800c34e0",
     "AsCollisionVolume__10ISceneNode": "0x802793a4",
     "GetCollisionId__C13CStaticObject": "0x800a8d38",
     "AsPlayerObject__C10ISceneNode": "0x8027934c",
     "AsWeaponObject__13CStaticObject": "0x800aac54",
-    "GetObjectType__C17CAttachableObject": "0x800bb0fc",
     "UpdateCollisionVolumes__10ISceneNode": "0x8027917c",
     "AsSoldierObject__10ISceneNode": "0x80279334",
     "IsVisible__C11CHierObjectR12CDrawContext": "0x800d250c",
@@ -117,30 +91,23 @@
     "Attach__10ISceneNodeR10ISceneNodeP7CMatrixUi": "0x80279198",
     "GetForward__C13CStaticObjectR8CVector3": "0x800a8e0c",
     "AttemptUpdate__11CTankObjectf": "0x800c34c0",
-    "IsVisible__C17CAttachableObjectR12CDrawContext": "0x800baa80",
     "Constrain__10ISceneNodef": "0x80279184",
     "Move__16IMovingSceneNodeRC8CVector3": "0x8027995c",
     "AsCollisionVolume__C10ISceneNode": "0x802793ac",
     "GetAIDoodad__11CTankObject": "0x800c3cbc",
-    "GetAIDoodad__10ISceneNode": "0x802793c4",
     "GetLocalBoundingVolume__C13CStaticObjectQ210ISceneNode11EVolumeType": "0x800a62c0",
     "Detach__10ISceneNode": "0x802791a0",
     "Roll__16IMovingSceneNodef": "0x80279968",
-    "CommitUpdate__17CAttachableObject": "0x800bb070",
     "GetName__16IMovingSceneNode": "0x80279814",
     "GetPlayerIndex__16IMovingSceneNode": "0x80279824",
     "CommitPathMotionUpdate__13CStaticObject": "0x800a80cc",
     "AsProjector__C10ISceneNode": "0x8027938c",
     "AttemptPathMotionUpdate__13CStaticObjectf": "0x800a7568",
     "AsMovingNode__16IMovingSceneNode": "0x8027997c",
-    "AttemptAnimMotionUpdate__13CStaticObjectf": "0x800a7344",
     "AsHierObject__C11CHierObject": "0x800d2f50",
     "AttemptScriptMotionUpdate__11CHierObjectf": "0x800d10b0",
     "BeginUpdate__11CTankObjectf": "0x800c338c",
-    "BeginUpdate__17CAttachableObjectf": "0x800baff4",
     "AsStaticObject__C13CStaticObject": "0x800aac2c",
-    "AttemptScriptMotionUpdate__13CStaticObjectf": "0x800a6ee8",
-    "CommitScriptMotionUpdate__13CStaticObject": "0x800a7ea4",
     "AsPlayerWeaponObject__10ISceneNode": "0x80279364",
     "Yaw__16IMovingSceneNodef": "0x8027996c",
     "AsPlayerObject__10ISceneNode": "0x80279344",
@@ -150,7 +117,6 @@
     "GetAIObject__11CTankObject": "0x800c3314",
     "CommitScriptMotionUpdate__11CHierObject": "0x800d1410",
     "SetTMLocalToWorld__13CStaticObjectRC7CMatrix": "0x800a8eac",
-    "StartMotionPlayback__13CStaticObjectii12EBSEventEnum": "0x800a9170",
     "AsLight__C10ISceneNode": "0x8027937c",
     "AsLight__10ISceneNode": "0x80279374",
     "InitAI__11CTankObject": "0x800c32cc",
@@ -163,14 +129,9 @@
     "AsHierObject__11CHierObject": "0x800d2f4c",
     "TriggerScriptEvent__10ISceneNodeiPvb": "0x802792dc",
     "Draw__11CTankObjectR12CDrawContext": "0x800c3658",
-    "AsHierObject__C10ISceneNode": "0x8027930c",
     "GetScriptObject__C13CStaticObject": "0x800aac30",
-    "OnCollision__13CStaticObjectRC10CCollision": "0x800a86dc",
-    "HandleBulletCollision__13CStaticObjectP7CBulletRC10CCollision": "0x800a9b20",
-    "GetAIDoodad__C10ISceneNode": "0x802793cc",
     "ExitLightVolume__13CStaticObjectP14BPDLightVolume": "0x800a8fac",
     "GetTMLocalToWorld__C13CStaticObjectR7CMatrix": "0x800a8d40",
-    "GetLightVolume__13CStaticObject": "0x800a8fe8",
     "AsAnimObject__10ISceneNode": "0x80279324",
     "SetCollisionId__13CStaticObject7EClsnId": "0x800aabd8",
     "Orthonormalize__16IMovingSceneNode": "0x80279978",
@@ -182,13 +143,11 @@
     "AsBotObject__C10ISceneNode": "0x802793bc",
     "Destroy__13CStaticObject": "0x800aa908",
     "CleanUp__11CTankObject": "0x800c331c",
-    "GetWorldBoundingVolume__C13CStaticObjectQ210ISceneNode11EVolumeType": "0x800a6304",
     "AsBotObject__10ISceneNode": "0x802793b4",
     "AsWorldObject__C10ISceneNode": "0x8027931c",
     "AsPlayerWeaponObject__C10ISceneNode": "0x8027936c",
     "GetPosition__C13CStaticObjectR8CVector3": "0x800a8d6c",
     "GetObjectType__C11CHierObject": "0x800d2f44",
-    "AsHierTankObject__13CStaticObject": "0x800aac64",
     "SetPosition__13CStaticObjectRC8CVector3": "0x800a8eec",
     "Init__13CStaticObject": "0x800a6348",
     "AsStaticObject__13CStaticObject": "0x800aac28",
@@ -196,12 +155,8 @@
     "MarkForDestruction__13CStaticObjecti": "0x800aa8b8",
     "IGO_Recycle__11IGameObject": "0x8028160c",
     "EnterLightVolume__13CStaticObjectP14BPDLightVolume": "0x800a8f70",
-    "AttemptAnimMotionUpdate__11CHierObjectf": "0x800d197c",
-    "AttemptUpdate__17CAttachableObjectf": "0x800bb01c",
-    "Draw__17CAttachableObjectR12CDrawContext": "0x800baa60"
+    "AttemptAnimMotionUpdate__11CHierObjectf": "0x800d197c"
   },
-  "discarded_functions": [
-    "Mesh__C17CAttachableObject"
-  ],
+  "discarded_functions": [],
   "undefined_in_discarded_code": []
 }
