@@ -1,4 +1,10 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/frontend-online-menus.md.
+#include "FEString.h"
+#include "FESimpleImage.h"
+#include "profile.h"
+#include <map>
+#include "GameObjects.h"
+#include "CRC.h"
 #include "PackageHandlers.h"
 #include "GameSettingsViews.h"
 

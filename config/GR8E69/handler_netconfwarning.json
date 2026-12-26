@@ -1,18 +1,25 @@
 {
   "id": "handler_netconfwarning",
-  "source": "src/frontend/handler_netconfwarning.cpp",
+  "source": "src/frontend/handlerOnlineNetConfWarning.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
@@ -23,8 +30,8 @@
     },
     {
       "name": ".rodata",
-      "address": "0x802b5c2c",
-      "size": 44
+      "address": "0x802b5aa0",
+      "size": 440
     }
   ],
   "functions": [
@@ -42,23 +49,23 @@
     }
   ],
   "externals": {
+    "_.tmp_0.8962": "0x803e8a14",
     "FEHashUpper__FPCc": "0x800499a4",
-    "SetNextMissionAndLevel__13CGameSettingsUiUii": "0x8016d8d4",
+    "sLAUNCH_NET_CONFIG_UTILITY.8961": "0x803e8a10",
+    "_.tmp_1.8964": "0x803e8a1c",
+    "sLAUNCH_ONLINE.8963": "0x803e8a18",
     "g_GameSettings": "0x802f80c8",
     "g_GameFlow": "0x802f9ce0",
-    "sLAUNCH_NET_CONFIG_UTILITY.8961": "0x803e8a10",
-    "_.tmp_0.8962": "0x803e8a14",
-    "sLAUNCH_ONLINE.8963": "0x803e8a18",
-    "_.tmp_1.8964": "0x803e8a1c"
+    "SetNextMissionAndLevel__13CGameSettingsUiUii": "0x8016d8d4"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "handlerOnlineNetConfWarning.cpp",
   "original_file_index": 2050,
   "local_externals": [
-    "sLAUNCH_NET_CONFIG_UTILITY.8961",
     "_.tmp_0.8962",
-    "sLAUNCH_ONLINE.8963",
-    "_.tmp_1.8964"
+    "sLAUNCH_NET_CONFIG_UTILITY.8961",
+    "_.tmp_1.8964",
+    "sLAUNCH_ONLINE.8963"
   ]
 }
