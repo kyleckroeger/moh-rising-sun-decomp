@@ -27,7 +27,7 @@ The source follows its symbols and instructions, local Ghidra exports and the
 existing Realmc reconstruction. No external decompilation source was imported.
 Original exports, diagnostic objects and compiler experiments remain ignored.
 
-`gc_trc_updates.cpp` accounts for every function in the contiguous original
+`trctasks.cpp` accounts for every function in the contiguous original
 `trctasks.cpp` interval `0x8020f9f4–0x80213700`. The previously separate
 CardExists, GetCardInfo and ListFiles comparisons are removed from the registry
 and maintained in this unit. Its compiler profile is inherited from

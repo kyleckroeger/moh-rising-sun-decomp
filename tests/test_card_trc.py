@@ -12,7 +12,7 @@ from test_frontend_screens import memory
 from test_card_tasks import base, glob, driver_symbol, task_symbol, DRIVER, MANAGER, VT, DATA, FILE, FOUND
 
 ROOT = Path(__file__).resolve().parents[1]
-NATIVE = ppc.built_unit('gc_trc_updates')
+NATIVE = ppc.built_unit('trctasks')
 START, MOUNT, OP, SPACE = 'TrcStartGame', 'TrcMount', 'TrcMountOperation', 'TrcCheckSpace'
 SIZES = {'TrcStartGame':124,'TrcCardExists':44,'TrcGetCardInfo':56,'TrcLoadFile':100,
          'TrcSaveFile':128,'TrcDeleteFile':104,'TrcListFiles':124,'TrcMount':64,

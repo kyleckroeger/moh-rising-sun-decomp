@@ -1,8 +1,59 @@
-// AI-assisted reconstruction; see docs/research/card-trc.md.
-#include "RealmcTrcUpdate.h"
+// AI-assisted reconstruction from GR8E69 trctasks.cpp of the memory-card library: the state machines behind the calls that talk to the player; see docs/research/card-trc.md.
+#include "RealmcGCInterface.h"
 namespace Realmc {
+inline unsigned short *GCMessage::LcGetSlotString(int slot) {
+    static unsigned short slotA[2] = {'A', 0};
+    static unsigned short slotB[2] = {'B', 0};
+    if (slot == 1) return slotB;
+    return slotA;
+}
+
+// Chooses the choices a message offers from the option bits, and looks up its text and theirs.
+inline void GCMessage::LC_SetOptions(int options, int task, char *signature) {
+    int choices[16];
+    memset(choices, 0, sizeof(choices));
+    int count = 0;
+    if (options & 1) choices[count++] = 1;
+    if (options & 2) choices[count++] = 5;
+    if (options & 4) {
+        if (task == 6)
+            choices[count++] = 3;
+        else
+            choices[count++] = 2;
+    }
+    if (options & 8) choices[count++] = 7;
+    if ((options & 16) && task == 1) choices[count++] = 4;
+    if (options & 32) choices[count++] = 6;
+    if (options & 64) choices[count++] = 5;
+    if (options & 256) choices[count++] = 9;
+    if (options & 128) choices[count++] = 8;
+    if (options & 512) choices[count++] = 10;
+
+    details.optionCount = count;
+    details.optionIDs[0] = choices[0]; details.optionIDs[1] = choices[1];
+    details.optionIDs[2] = choices[2]; details.optionIDs[3] = choices[3];
+    switch (args[0]) {
+    case 0: details.text = locale->GetString(details.textID, 0); break;
+    case 1: details.text = locale->GetString(details.textID, signature, args[1]); break;
+    case 2: details.text = locale->GetString(details.textID, signature, args[1], args[2]); break;
+    case 3: details.text = locale->GetString(details.textID, signature, args[1], args[2], args[3]); break;
+    case 4: details.text = locale->GetString(details.textID, signature, args[1], args[2], args[3], args[4]); break;
+    case 7: details.text = locale->GetString(details.textID, signature, args[1], args[2], args[3], args[4], args[5], args[6], args[7]); break;
+    }
+    count = details.optionCount;
+    if (count > 0) details.optionText[0] = locale->GetString(details.optionIDs[0], 0);
+    if (count > 1) details.optionText[1] = locale->GetString(details.optionIDs[1], 0);
+    if (count > 2) details.optionText[2] = locale->GetString(details.optionIDs[2], 0);
+    if (count > 3) details.optionText[3] = locale->GetString(details.optionIDs[3], 0);
+}
+
 // Inferred: the machines switch on an enumeration whose smallest member is 0.
 enum TrcState { TrcState_Start = 0, TrcState_Last = 122 };
+
+// The option the player's answer chose; the name is inferred.
+static inline int Choice(int options, int parent) {
+    return GCInterface::ConvertUmsgToOption(GCInterface::mUserMsg, options, (TaskID)parent);
+}
 
 void GCInterface::UpdateTaskTrcStartGame() {
     if (!mMsgTimer.Ready())
@@ -123,7 +174,7 @@ void GCInterface::UpdateTaskTrcGetCardInfo() {
         // Fall through to query.
     case 21:
         if (!mpDriver->GetFreeCardSpace(mTaskTrcGetCardInfo.card,
-            &mTaskTrcGetCardInfo.cardInfo.freeBytes, &mTaskTrcGetCardInfo.cardInfo.freeFiles))
+            &mTaskTrcGetCardInfo.cardInfo.freeBlocks, &mTaskTrcGetCardInfo.cardInfo.freeFiles))
             mTaskTrcGetCardInfo.result = 0;
         mTaskTrcGetCardInfo.Next(122);
         // Fall through to completion.
@@ -196,13 +247,13 @@ void GCInterface::UpdateTaskTrcLoadFile() {
         case 0:
             mTaskMsg.Set(13, 0);
             mTaskTrcLoadFile.opened = 1;
-            mTaskTrcLoadFile.unknown20 = (int)file;
+            mTaskTrcLoadFile.file = file;
             if (mpDriver->GetOpenFileSize(file) == -1) {
                 mTaskTrcLoadFile.result = 14;
                 mTaskTrcLoadFile.Next(112);
             } else {
                 mTaskMsg.result = 0;
-                mTaskMsg.details.file = mTaskTrcLoadFile.Handle();
+                mTaskMsg.details.file = mTaskTrcLoadFile.file;
                 mTaskMsg.details.fileName = mTaskTrcLoadFile.info.name;
                 mTaskTrcLoadFile.Next(75);
             }
@@ -270,7 +321,7 @@ void GCInterface::UpdateTaskTrcLoadFile() {
         switch (mTaskTrcLoadFile.step) {
         case 0:
             if (mTaskTrcLoadFile.opened) {
-                mpDriver->CloseFile(mTaskTrcLoadFile.Handle());
+                mpDriver->CloseFile(mTaskTrcLoadFile.file);
                 mTaskTrcLoadFile.opened = 0;
             }
             if (mTaskTrcLoadFile.result == 14) {
@@ -400,7 +451,7 @@ void GCInterface::UpdateTaskTrcLoadFile() {
     case 121:
         if (mTaskTrcLoadFile.opened) {
             mTaskTrcLoadFile.opened = 0;
-            if (mpDriver->CloseFile(mTaskTrcLoadFile.Handle()))
+            if (mpDriver->CloseFile(mTaskTrcLoadFile.file))
                 mTaskTrcLoadFile.Next(112);
         }
         // Completion still runs when CloseFile changes the state above.
@@ -532,8 +583,8 @@ void GCInterface::UpdateTaskTrcSaveFile() {
             mTaskTrcSaveFile.step = 79;
             break;
         case 79:
-            if (mTaskTrcStartGame.useTemporary)
-                mTaskTrcSaveFile.info.name = mTaskTrcStartGame.temporaryName;
+            if (mTaskTrcStartGame.info.useTemporary)
+                mTaskTrcSaveFile.info.name = mTaskTrcStartGame.info.temporaryName;
             mTaskTrcSaveFile.driverResult = mpDriver->OpenFile(mTaskTrcSaveFile.card,
                 &mTaskTrcSaveFile.info, (FileOpenMode)512, &mTaskTrcSaveFile.handle);
             if (!mTaskTrcSaveFile.driverResult) {
@@ -548,8 +599,8 @@ void GCInterface::UpdateTaskTrcSaveFile() {
                     mTaskTrcSaveFile.result = 5;
                 else
                     mTaskTrcSaveFile.result = 1;
-                if (mTaskTrcStartGame.useTemporary) {
-                    mTaskTrcSaveFile.info.name = mTaskTrcStartGame.temporaryName;
+                if (mTaskTrcStartGame.info.useTemporary) {
+                    mTaskTrcSaveFile.info.name = mTaskTrcStartGame.info.temporaryName;
                     mpDriver->DeleteFile(mTaskTrcSaveFile.card, &mTaskTrcSaveFile.info);
                 }
                 mTaskTrcSaveFile.Next(121);
@@ -630,10 +681,10 @@ void GCInterface::UpdateTaskTrcSaveFile() {
         }
         switch (mTaskTrcSaveFile.result) {
         case 0:
-            if (mTaskTrcStartGame.useTemporary) {
+            if (mTaskTrcStartGame.info.useTemporary) {
                 mTaskTrcSaveFile.info.name = mTaskTrcSaveFile.originalName;
                 mpDriver->DeleteFile(mTaskTrcSaveFile.card, &mTaskTrcSaveFile.info);
-                mTaskTrcSaveFile.info.name = mTaskTrcStartGame.temporaryName;
+                mTaskTrcSaveFile.info.name = mTaskTrcStartGame.info.temporaryName;
                 mpDriver->RenameFile(mTaskTrcSaveFile.card, &mTaskTrcSaveFile.info,
                     mTaskTrcSaveFile.originalName);
             }
@@ -1024,7 +1075,7 @@ void GCInterface::UpdateTaskTrcMountCardOperation() {
     case 0: {
         unsigned short first = mTaskTrcMountOperation.card.slot;
         unsigned short last = mTaskTrcMountOperation.card.slot;
-        if (mTaskTrcMountOperation.parentID == 1 && mTaskTrcStartGame.scanBoth) {
+        if (mTaskTrcMountOperation.parentID == 1 && mTaskTrcStartGame.info.scanBoth) {
             first = 0;
             last = 1;
         }
@@ -1139,8 +1190,8 @@ void GCInterface::UpdateTaskTrcCheckSpace() {
     case 0:
         mTaskTrcCheckSpace.choice = 0;
         if (mTaskTrcCheckSpace.parentID == 1) {
-            mTaskTrcCheckSpace.totalBlocks = mTaskTrcStartGame.requiredBlocks;
-            mTaskTrcCheckSpace.totalFiles = mTaskTrcStartGame.requiredFiles;
+            mTaskTrcCheckSpace.totalBlocks = mTaskTrcStartGame.info.requiredBlocks;
+            mTaskTrcCheckSpace.totalFiles = mTaskTrcStartGame.info.requiredFiles;
         } else {
             mTaskTrcCheckSpace.totalBlocks = mpDriver->GetFileBlocks(mTaskTrcCheckSpace.card,
                 &mTaskTrcCheckSpace.info, 0);
@@ -1148,8 +1199,8 @@ void GCInterface::UpdateTaskTrcCheckSpace() {
         }
         mTaskTrcCheckSpace.neededBlocks = mTaskTrcCheckSpace.totalBlocks;
         mTaskTrcCheckSpace.neededFiles = mTaskTrcCheckSpace.totalFiles;
-        if (mTaskTrcStartGame.useTemporary) {
-            mTaskTrcCheckSpace.temporaryBlocks = mTaskTrcStartGame.temporaryBlocks;
+        if (mTaskTrcStartGame.info.useTemporary) {
+            mTaskTrcCheckSpace.temporaryBlocks = mTaskTrcStartGame.info.temporaryBlocks;
             mTaskTrcCheckSpace.temporaryFiles = 1;
             mTaskTrcCheckSpace.Next(92);
         } else {
@@ -1158,7 +1209,7 @@ void GCInterface::UpdateTaskTrcCheckSpace() {
         break;
     case 92: {
         const char *name = mTaskTrcCheckSpace.info.name;
-        mTaskTrcCheckSpace.info.name = mTaskTrcStartGame.temporaryName;
+        mTaskTrcCheckSpace.info.name = mTaskTrcStartGame.info.temporaryName;
         mpDriver->DeleteFile(mTaskTrcCheckSpace.card, &mTaskTrcCheckSpace.info);
         mTaskTrcCheckSpace.info.name = name;
         mTaskTrcCheckSpace.Next(18);
@@ -1183,7 +1234,7 @@ void GCInterface::UpdateTaskTrcCheckSpace() {
             mTaskTrcCheckSpace.Next(13);
         break;
     case 13:
-        if (strcmp(mTaskTrcCheckSpace.found->details.foundName, mTaskTrcCheckSpace.info.name) == 0)
+        if (strcmp(mTaskTrcCheckSpace.found->details.found.name, mTaskTrcCheckSpace.info.name) == 0)
             mTaskTrcCheckSpace.exists = 1;
         if (mTaskTrcCheckSpace.enable) {
             mTaskMsg.id = 23;
@@ -1205,7 +1256,7 @@ void GCInterface::UpdateTaskTrcCheckSpace() {
         break;
     case 109: {
         unsigned int sector = mpDriver->GetSectorSize(mTaskTrcCheckSpace.card);
-        mTaskTrcCheckSpace.reclaimedBlocks += (mTaskTrcCheckSpace.found->details.foundSize + sector - 1) / sector;
+        mTaskTrcCheckSpace.reclaimedBlocks += (mTaskTrcCheckSpace.found->details.found.length + sector - 1) / sector;
         mTaskTrcCheckSpace.reclaimedFiles++;
         mTaskTrcCheckSpace.Next(11);
         break;
@@ -1237,7 +1288,7 @@ void GCInterface::UpdateTaskTrcCheckSpace() {
         if (mTaskTrcCheckSpace.freeBlocks < mTaskTrcCheckSpace.neededBlocks
             || mTaskTrcCheckSpace.freeFiles < mTaskTrcCheckSpace.neededFiles) {
             full = true;
-        } else if (mTaskTrcStartGame.useTemporary) {
+        } else if (mTaskTrcStartGame.info.useTemporary) {
             mTaskTrcCheckSpace.freeBlocks -= mTaskTrcCheckSpace.neededBlocks;
             mTaskTrcCheckSpace.freeFiles -= mTaskTrcCheckSpace.neededFiles;
             if (mTaskTrcCheckSpace.freeBlocks < mTaskTrcCheckSpace.temporaryBlocks
@@ -1248,7 +1299,7 @@ void GCInterface::UpdateTaskTrcCheckSpace() {
             if (mTaskTrcCheckSpace.info.unknown2c)
                 mTaskMsg.AskLabel(17, mTaskTrcCheckSpace.card.slot, 21,
                     mTaskTrcCheckSpace.parentID, mTaskTrcCheckSpace.info.Label());
-            else if (mTaskTrcStartGame.useTemporary)
+            else if (mTaskTrcStartGame.info.useTemporary)
                 mTaskMsg.AskTemporarySpace(16, mTaskTrcCheckSpace.card.slot, 21,
                     mTaskTrcCheckSpace.info.Label(), mTaskTrcCheckSpace.totalFiles,
                     mTaskTrcCheckSpace.totalBlocks, mTaskTrcCheckSpace.info.text24,
@@ -1295,4 +1346,4 @@ void GCInterface::UpdateTaskTrcCheckSpace() {
         break;
     }
 }
-}
+} // namespace Realmc

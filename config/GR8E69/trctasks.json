@@ -1,6 +1,6 @@
 {
-  "id": "gc_trc_updates",
-  "source": "src/memorycard/gc_trc_updates.cpp",
+  "id": "trctasks",
+  "source": "src/memorycard/trctasks.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
@@ -28,6 +28,23 @@
       "name": ".rodata",
       "address": "0x802bf5d4",
       "size": 36
+    },
+    {
+      "name": ".sdata",
+      "address": "0x80451288",
+      "size": 8
+    },
+    {
+      "name": ".gnu.linkonce.t.LcGetSlotString__Q26Realmc9GCMessagei",
+      "address": "0x802953e0",
+      "size": 20,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.LC_SetOptions__Q26Realmc9GCMessageiiPc",
+      "address": "0x802953f4",
+      "size": 820,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -90,6 +107,18 @@
       "address": "0x80212fa0",
       "size": 1888,
       "binding": 1
+    },
+    {
+      "name": "LcGetSlotString__Q26Realmc9GCMessagei",
+      "address": "0x802953e0",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "LC_SetOptions__Q26Realmc9GCMessageiiPc",
+      "address": "0x802953f4",
+      "size": 820,
+      "binding": 1
     }
   ],
   "externals": {
@@ -105,8 +134,6 @@
     "GetFreeCardSpace__Q26Realmc8GCDriverRCQ26Realmc6CardIDPiT2": "0x80215c0c",
     "_Q26Realmc11GCInterface.mTaskTrcLoadFile": "0x80409d04",
     "CheckCard__Q26Realmc11GCInterfaceRCQ26Realmc6CardID": "0x8020e038",
-    "LcGetSlotString__Q26Realmc9GCMessagei": "0x802953e0",
-    "LC_SetOptions__Q26Realmc9GCMessageiiPc": "0x802953f4",
     "_Q26Realmc11GCInterface.mUserMsg": "0x80451270",
     "OpenFile__Q26Realmc8GCDriverRCQ26Realmc6CardIDPCQ26Realmc8FileInfoQ26Realmc12FileOpenModePPQ26Realmc18OpenFileDescriptor": "0x80214f00",
     "GetOpenFileSize__Q26Realmc8GCDriverPQ26Realmc18OpenFileDescriptor": "0x80215be8",
@@ -126,7 +153,9 @@
     "Mount__Q26Realmc8GCDriverRCQ26Realmc6CardID": "0x80214d50",
     "GetFileBlocks__Q26Realmc8GCDriverRCQ26Realmc6CardIDPCQ26Realmc8FileInfoPUi": "0x80214ba4",
     "strcmp": "0x802669b4",
-    "GetSectorSize__Q26Realmc8GCDriverRCQ26Realmc6CardID": "0x80214c24"
+    "GetSectorSize__Q26Realmc8GCDriverRCQ26Realmc6CardID": "0x80214c24",
+    "memset": "0x80266778",
+    "GetString__Q26Realmc6LocaleiPce": "0x802169e0"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
