@@ -1,0 +1,100 @@
+{
+  "id": "publisher",
+  "source": "src/scene/publisher.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8014acd0",
+      "size": 440
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a8980",
+      "size": 12
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.9IObserver",
+      "address": "0x802e9aa0",
+      "size": 48,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.8ISubject",
+      "address": "0x802e9ad0",
+      "size": 40,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._8ISubject",
+      "address": "0x8014acd0",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "MarkForDestruction__8ISubjecti",
+      "address": "0x8014ad2c",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "_._9IObserver",
+      "address": "0x8014ad64",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "NotifyObservers__8ISubject13ESubjectEvent",
+      "address": "0x8014add4",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "AddObserver__8ISubjectP9IObserver",
+      "address": "0x8014ae44",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "HandleEvent__9IObserverP8ISubject13ESubjectEvent",
+      "address": "0x8014ae84",
+      "size": 4,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.13IDestructible": "0x802e9af8",
+    "__builtin_delete": "0x801a8990",
+    "MarkForDestruction__13IDestructiblei": "0x8014ae88",
+    "Destroy__13IDestructible": "0x8014b2f4"
+  },
+  "discarded_functions": [
+    "__9IObserver",
+    "Assign__9IObserverP8ISubject"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "publisher.cpp",
+  "original_file_index": 1343
+}

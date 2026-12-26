@@ -7,7 +7,6 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates",
     "-fno-static-dtors",
     "-DGAME_WHOLE_FILE"
   ],
@@ -44,6 +43,24 @@
       "address": "0x802e3f38",
       "size": 160,
       "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t7WeakPtr2ZQ34EALA9Character4Taski8",
+      "address": "0x802e3fd8",
+      "size": 48,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._t7WeakPtr2ZQ34EALA9Character4Taski8",
+      "address": "0x802814c4",
+      "size": 32,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.HandleEvent__t7WeakPtr2ZQ34EALA9Character4Taski8P8ISubject13ESubjectEvent",
+      "address": "0x8028147c",
+      "size": 72,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -202,11 +219,22 @@
       "address": "0x8008ffb0",
       "size": 180,
       "binding": 1
+    },
+    {
+      "name": "HandleEvent__t7WeakPtr2ZQ34EALA9Character4Taski8P8ISubject13ESubjectEvent",
+      "address": "0x8028147c",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "_._t7WeakPtr2ZQ34EALA9Character4Taski8",
+      "address": "0x802814c4",
+      "size": 32,
+      "binding": 1
     }
   ],
   "externals": {
     "_vt.9IObserver": "0x802e9aa0",
-    "_vt.t7WeakPtr2ZQ34EALA9Character4Taski8": "0x802e3fd8",
     "AddObserver__8ISubjectP9IObserver": "0x8014ae44",
     "memset": "0x80266778",
     "DebugMsg__FPCce": "0x80279094",

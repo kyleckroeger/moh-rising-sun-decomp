@@ -7,7 +7,6 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates",
     "-fno-static-dtors",
     "-DGAME_WHOLE_FILE"
   ],
@@ -55,6 +54,24 @@
       "name": ".ctors",
       "address": "0x80295aac",
       "size": 4
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t7WeakPtr2Z10ISceneNodei12",
+      "address": "0x802ea558",
+      "size": 48,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._t7WeakPtr2Z10ISceneNodei12",
+      "address": "0x8028a668",
+      "size": 32,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.HandleEvent__t7WeakPtr2Z10ISceneNodei12P8ISubject13ESubjectEvent",
+      "address": "0x8028a620",
+      "size": 72,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -237,12 +254,23 @@
       "address": "0x8014eda8",
       "size": 44,
       "binding": 0
+    },
+    {
+      "name": "HandleEvent__t7WeakPtr2Z10ISceneNodei12P8ISubject13ESubjectEvent",
+      "address": "0x8028a620",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "_._t7WeakPtr2Z10ISceneNodei12",
+      "address": "0x8028a668",
+      "size": 32,
+      "binding": 1
     }
   ],
   "externals": {
     "__7CBullet": "0x8014cfbc",
     "_vt.9IObserver": "0x802e9aa0",
-    "_vt.t7WeakPtr2Z10ISceneNodei12": "0x802ea558",
     "_vt.9CVolFiber": "0x802e9890",
     "_._9CVolFiber": "0x80140e54",
     "_._9IObserver": "0x8014ad64",
@@ -311,7 +339,8 @@
     "GetUp__C7CBulletR8CVector3": "0x8014d254",
     "AsThrown__7CBullet": "0x8014d2f4",
     "SetBlastRadius__7CBulletf": "0x8014d314",
-    "SetExplosionParticleSystem__7CBulletUlQ27CBullet23EXPLOSION_PARTICLE_TYPE": "0x8014d318"
+    "SetExplosionParticleSystem__7CBulletUlQ27CBullet23EXPLOSION_PARTICLE_TYPE": "0x8014d318",
+    "Destroy__13IDestructible": "0x8014b2f4"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

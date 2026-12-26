@@ -155,7 +155,6 @@ pool_\address:
 .endr
 
 pool 8029d088, BadAlloc, Memory
-pool 802a8980, BadAlloc, BadAlloc
 pool 8029b494, BadAlloc
 pool 802b739c, BadAlloc, Buffer, BadAlloc, CrcHeader, BadAlloc
 pool 8029a890, BadAlloc, Buffer, MorphOps, Memory, CrcHeader, Sphere

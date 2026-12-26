@@ -476,25 +476,6 @@ end_table _vt.16CCollisionVolume
 
 # Observers, weapons and effects
 
-begin_table _vt.9IObserver
-    method MarkForDestruction__8ISubjecti
-    method _._9IObserver
-    method Destroy__13IDestructible
-    method HandleEvent__9IObserverP8ISubject13ESubjectEvent
-end_table _vt.9IObserver
-
-begin_table _vt.8ISubject
-    method MarkForDestruction__8ISubjecti
-    method _._8ISubject
-    method Destroy__13IDestructible
-end_table _vt.8ISubject
-
-begin_table _vt.13IDestructible
-    method MarkForDestruction__13IDestructiblei
-    method _._13IDestructible
-    method Destroy__13IDestructible
-end_table _vt.13IDestructible
-
 # Sound and game
 
 # User interface and memory card

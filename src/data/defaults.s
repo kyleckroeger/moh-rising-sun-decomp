@@ -45,7 +45,6 @@ storage angVelZ
 storage _9CAIStatus.s_paioAttacker
 storage _9CAIStatus.s_pTarget
 storage g_bMathFunRandomSeeded
-storage _16CDestructorQueue.sm_pSingleton
 storage g_bIsRubberGrenadeCheatEnabled
 storage g_pDirectHitNode
 storage g_pMCInstance

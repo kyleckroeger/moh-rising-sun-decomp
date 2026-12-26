@@ -9,12 +9,12 @@ The short-string helper described below adds another 60 game-code bytes.
 
 ## Weak pointer destruction
 
-The nine `weak_*_dtor` units use the existing `WeakPtr<T, N>` declarations. The SN C++
+The `weak_*_dtor` units that are left use the existing `WeakPtr<T, N>` declarations. The SN C++
 compiler supports `inline template class` for emitting the virtual table and implicit destructor.
 Each source declares the corresponding `HandleEvent` instantiation external. Its separate
 72-byte implementation remains the only owner of that method.
 
-All nine 32-byte destructors forward the object and flags to `IObserver::~IObserver`.
+All nine 32-byte destructors (the first whole file that uses each emits eight of them) forward the object and flags to `IObserver::~IObserver`.
 Each 48-byte table includes the matching handler, the destructor and the inherited methods.
 Both scene-node specializations are retained because the masks 8 and 12 select distinct handlers.
 The tables account for 432 bytes of verified data and earn no code credit.
@@ -23,8 +23,8 @@ The tables account for 432 bytes of verified data and earn no code credit.
 
 Original method symbols and named vtable entries establish `IDestructible`,
 `ISubject`, `IObserver`, and the `WeakPtr<T, N>` specializations. The relevant
-vtables are at `0x802e9af8`, `0x802e9ad0`, and `0x802e9aa0`; they remain original
-context. The declarations in `include/game/IDestructible.h` and `ObserverTypes.h`
+vtables are at `0x802e9af8`, `0x802e9ad0`, and `0x802e9aa0`; the two files below emit
+them. The declarations in `include/game/IDestructible.h` and `ObserverTypes.h`
 are scoped reconstruction interfaces, shared with the target-sorting declarations
 in [GameAlgorithms.md](GameAlgorithms.md).
 
@@ -42,11 +42,11 @@ confirms the head/node addresses and writes; insertion and unlinking compile to
 the original instructions. The existing target algorithms and weak handlers
 also use this representation and pass complete comparisons.
 
-`#pragma interface` preserves the SN/GCC boundary between inline operations and
-external class/vtable definitions. The empty `IDestructible` destructor is inline
-for the verified subject destructor. The separate [52-byte out-of-line body](research/frontline-review.md)
-also verifies, with the original table as an external dependency. The source fragments are not recovered historical
-translation-unit boundaries.
+[publisher.cpp](../src/scene/publisher.cpp) holds the subject and the observer, and
+[destructor_queue.cpp](../src/scene/destructor_queue.cpp) the destructible base and the queue. The symbol table has
+records for both names in this place, and the constants start with two pools of `bad_alloc`, so there were two files. The
+split between them follows the classes. The empty `IDestructible` destructor and `Destroy` are inline: the subject's
+destructor expands the first, and the queue's file emits both behind its own functions.
 
 The [script/game-object bridge](Script.md#script-game-object-bridge) now reuses this
 observer layout for the `WeakPtr<BSGO_Basic, 8>` embedded in `BSObject`. Its boolean
@@ -86,7 +86,7 @@ The 16-byte destruction queue contains an STLport map from `IDestructible*` to
 `int`. Its constructor, node allocation, key comparison, and template symbols
 agree on this storage. The byte initialized at offset twelve belongs to the
 map's comparator storage; it is not an invented queue flag. The singleton at
-`0x802c4d58` remains externally owned storage.
+`0x802c4d58` belongs to destructor_queue.cpp.
 
 `Add` checks for an existing object and prints the original duplicate-request
 message instead of changing its countdown. `Execute` decrements each countdown,
@@ -99,8 +99,8 @@ it does not call each object's `Destroy`.
 `source/scene/destructor_queue.cpp:38` label. The class allocation overload is a
 reconstruction of that observed allocation-and-construction sequence, not proof
 of the original macro or overload spelling. See [Memory.md](Memory.md) for the
-allocator boundary and unresolved flag semantics. Both entire string pools,
-including padding, match at `0x802a8998` (40 bytes) and `0x802a89c0` (72 bytes).
+allocator boundary and unresolved flag semantics. The file's
+constants match at `0x802a898c` (124 bytes).
 
 ## Short-string helper
 
@@ -114,8 +114,8 @@ them, and compiling it with implicit templates gives both functions exactly.
 
 ## Verification boundary
 
-All these fragments use ProDG 3.8.1 with `-O2 -G0 -fno-exceptions
--fno-implicit-templates`. This is a working profile, not a proven historical
+The two whole files use ProDG 3.9.3, and the queue's emits the functions of its map. The weak-pointer
+fragments use ProDG 3.8.1 with `-O2 -G0 -fno-exceptions -fno-implicit-templates`. This is a working profile, not a proven historical
 compiler release. Each complete generated object, symbol, external reference,
 section and function range is checked before the full reconstructed analysis-image
 comparison. No instruction patches, partial credit, discarded generated output,
