@@ -1,6 +1,5 @@
 """Ownership of static members without initializers, and of vtables of classes with several bases."""
 import copy
-import json
 import sys
 import tempfile
 import unittest
@@ -16,6 +15,7 @@ from setup import setup
 from setup_compiler import setup_compiler
 
 MEMBER = "_33GeoPrim_Moh3_Cpt_Falloff_Texture2.gIdentifier"
+EMPTY, EMPTY2 = "MathLLAngleInit__Fv", "NightRunnerInit__Fv"
 
 
 class VtableNames(unittest.TestCase):
@@ -35,13 +35,21 @@ class CommonStorage(unittest.TestCase):
             _, cls.original = load_target()
         except (FileNotFoundError, ValueError) as exc:
             raise unittest.SkipTest(str(exc))
-        unit = json.loads((ROOT / "config/GR8E69/eagl_cpt_falloff_texture2_render.json").read_text())
-        cls.source = (ROOT / unit["source"]).read_text()
-        address = unit["externals"].pop(MEMBER)
-        unit["commons"] = {MEMBER: dict(address=address, size=4)}
-        cls.unit = unit
+        # A small file of our own, so that merging sources never moves it: one empty function of the game and the member.
+        function = next(f for f in cls.original.symbols() if f["name"] == EMPTY and f["type"] == 2)
+        cls.source = f"""
+struct GeoPrim_Moh3_Cpt_Falloff_Texture2 {{ static unsigned int gIdentifier; }};
+void MathLLAngleInit() {{}}
+"""
+        cls.unit = dict(
+            id="common_storage_check", source="", category="reconstructed_game", compiler_version="3.9.3",
+            compiler_flags=["-O2", "-G0", "-fno-exceptions", "-fno-static-dtors"], include_dirs=[], strip_unused=False,
+            sections=[dict(name=".text", address=hex(function["address"]), size=4)],
+            functions=[dict(name=EMPTY, address=hex(function["address"]), size=4, binding=1)],
+            externals={}, commons={MEMBER: dict(address="0x8045263c", size=4)},
+            discarded_functions=[], undefined_in_discarded_code=[])
         cls.tools = setup()
-        cls.compilers = {"ProDG/" + v: setup_compiler(v, "ProDG") for v in {"3.8.1", unit["compiler_version"]}}
+        cls.compilers = {"ProDG/" + v: setup_compiler(v, "ProDG") for v in ("3.8.1", "3.9.3")}
 
     def build(self, unit, extra, folder):
         source = folder / "candidate.cpp"
@@ -72,10 +80,12 @@ class CommonStorage(unittest.TestCase):
         for change in (dict(good, size=8), dict(good, address=hex(int(good["address"], 16) + 4))):
             with self.assertRaisesRegex(ValueError, "Common storage differs"):
                 validate_units(self.original, [dict(self.unit, commons={MEMBER: change})])
-        other = json.loads((ROOT / "config/GR8E69/script_alarm.json").read_text())
-        validate_units(self.original, [self.unit, other])
+        function = next(f for f in self.original.symbols() if f["name"] == EMPTY2 and f["type"] == 2)
+        address = hex(function["address"])
+        other = dict(self.unit, id="other", sections=[dict(name=".text", address=address, size=4)],
+                     functions=[dict(name=EMPTY2, address=address, size=4, binding=1)])
         with self.assertRaisesRegex(ValueError, "overlap"):
-            validate_units(self.original, [self.unit, dict(other, commons={MEMBER: good})])
+            validate_units(self.original, [self.unit, other])
 
 
 if __name__ == "__main__":
