@@ -73,6 +73,7 @@ class CAITargeting : public CAIModule {
     bool IsNonAITarget() const;
     bool HasValidTarget() const;
     float TestGrenadeShot(float);
+    int ChooseGrenadeShot(int, float &); // Stand-in; see AITargeting.cpp.
     bool GetTargetGuessPosition(CVector3 &);
 };
 

@@ -207,7 +207,7 @@ forced-post and explicit hit paths.
 ### One scripted object supplies another's visibility · `test_scripted_sight`
 
 **Observed.** Distinct non-AI targets with null AI pointers
-[compare equal](../../src/ai/target_identity.cpp#L3-L11).
+[compare equal](../../src/ai/AITargeting.cpp#L3-L11).
 With only the current object at X=2 visible, the [object sight check](../../src/ai/AIObject.cpp#L115-L130)
 tests 2 but returns the candidate at 32 and remembers 32. The visibility
 callback is a stub. This case requires two different scripted objects in the
@@ -222,9 +222,9 @@ tested and remembered. Keep intentional target sharing explicit.
 ### A recent last-seen point can clear early · `test_memory_without_target`
 
 **Observed.** Start each trial with no target and a valid remembered point.
-[UpdateReactionTime](../../src/ai/targeting_reaction.cpp#L4-L11) clears it at
+[UpdateReactionTime](../../src/ai/AITargeting.cpp#L4-L11) clears it at
 ages 0.1 and 2.99, retaining it at 3 and 10. A cleared point never reappears
-in this test. [SetTarget](../../src/ai/AITargetSet.cpp#L14-L35) can itself
+in this test. [SetTarget](../../src/ai/AITargeting.cpp#L14-L35) can itself
 clear the flag, so first establish whether this input state occurs in play.
 
 **Port test.** In [the hill ambush](mac-port-player-reports.md#hill-ambush),

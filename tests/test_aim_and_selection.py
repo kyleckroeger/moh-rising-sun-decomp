@@ -100,7 +100,7 @@ class AimAndSelection(unittest.TestCase):
             self.assertEqual([x[0] for x in r.trace], ['reset', 'offset', 'reset', 'reset', 'adjust'])
             return r.trace, memory(r, AIM, 0x108)
 
-        self.check('ai_targeting_calculate', execute)
+        self.check('ai_AITargeting', execute)
 
     def test_tracking_removes_forward_motion_and_updates_alert(self):
         def execute(r):
@@ -127,7 +127,7 @@ class AimAndSelection(unittest.TestCase):
             self.assertAlmostEqual(r.rf(AIM + 0x70)[1], -1.6, places=5)
             return r.trace, memory(r, AIM, 0x108)
 
-        self.check('ai_targeting_track', execute)
+        self.check('ai_AITargeting', execute)
 
     def test_arbitrary_point_modes_and_fallback(self):
         def execute(r):

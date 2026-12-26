@@ -121,7 +121,7 @@ class AISight(unittest.TestCase):
                 speed = math.sqrt(distance * 0.95 / 0.5773671865 * 0.001363837742)
                 self.assertAlmostEqual(r.fr(1), speed * 0.5773671865 * 1200, places=4)
 
-        self.check("ai_AITargetingGrenade", [
+        self.check("ai_AITargeting", [
             (9, 0.5, 0, 0), (10, 20, 0, 0), (20, 0.5, 1, 1), (20, 0.5, 2, 2), (20, 0.5, 0, 2),
         ], run)
 

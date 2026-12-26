@@ -11,22 +11,22 @@ GameCube GR8E69 executable. No external source was imported.
 
 | Unit | Functions / executable bytes | Original start | Read-only data |
 | --- | --- | --- | --- |
-| `ai_target_position` | `GetPosition`: 1 / 304 | `0x800eea68` | 4 bytes at `0x802a48a0` |
-| `ai_target_forward` | `GetForward`: 1 / 304 | `0x800eeb98` | 4 bytes at `0x802a48a4` |
-| `ai_target_identity` | `Matches`, `GetScriptObject`, `SetAsNonAITarget`, `Nullify`, `SetAsAITarget`, both constructors: 7 / 236 | `0x800eecc8` | None |
-| `ai_targeting_last_seen` | `GetLastSeenTargetPosition`: 1 / 64 | `0x800ece88` | 4 bytes at `0x802a47a4` |
-| `ai_targeting_modified` | `GetModifiedTargetPosition`: 1 / 64 | `0x800ecec8` | 4 bytes at `0x802a47a8` |
-| `ai_targeting_seen_state` | `SetLastSeenTargetPosition`, `IsLastSeenTargetPositionSet`, `CouldVisionSeeTarget`: 3 / 100 | `0x800ecf08` | 4 bytes at `0x802a47ac` |
-| `ai_targeting_update` | `Update`: 1 / 128 | `0x800ecf6c` | None |
-| `ai_targeting_reaction` | `UpdateReactionTime`: 1 / 120 | `0x800ecfec` | 4 bytes at `0x802a47b0` |
-| `ai_targeting_queries` | `GetTargetScript`, `IsNonAITarget`, `HasValidTarget`: 3 / 180 | `0x800edb18` | None |
-| `ai_targeting_distance` | `GetDistanceToTargetSquaredXYZReal`: 1 / 116 | `0x800ed948` | None |
-| `ai_targeting_guess` | `GetTargetGuessPosition`: 1 / 60 | `0x800ee468` | None |
-| `ai_targeting_non_ai_update` | `UpdateNonAITargetPosition`: 1 / 336 | `0x800ed424` | 4 bytes at `0x802a47c0` |
-| `ai_targeting_set_non_ai` | `SetNonAITarget`: 1 / 412 | `0x800edbcc` | 48 bytes at `0x802a47ec` |
-| `ai_targeting_sniper_mode` | `ChooseSniperAimMode`: 1 / 88 | `0x800edd68` | None |
-| `ai_targeting_bazooka_mode` | `ChooseBazookaAimMode`: 1 / 124 | `0x800ede90` | None |
-| `ai_targeting_aim_queries` | `GetAdjustedAimTargetPosition`, `DoBlindFire`: 2 / 444 | `0x800ee4a4` | 24 bytes at `0x802a4888` |
+| `ai_AITargeting` | `GetPosition`: 1 / 304 | `0x800eea68` | 4 bytes at `0x802a48a0` |
+| `ai_AITargeting` | `GetForward`: 1 / 304 | `0x800eeb98` | 4 bytes at `0x802a48a4` |
+| `ai_AITargeting` | `Matches`, `GetScriptObject`, `SetAsNonAITarget`, `Nullify`, `SetAsAITarget`, both constructors: 7 / 236 | `0x800eecc8` | None |
+| `ai_AITargeting` | `GetLastSeenTargetPosition`: 1 / 64 | `0x800ece88` | 4 bytes at `0x802a47a4` |
+| `ai_AITargeting` | `GetModifiedTargetPosition`: 1 / 64 | `0x800ecec8` | 4 bytes at `0x802a47a8` |
+| `ai_AITargeting` | `SetLastSeenTargetPosition`, `IsLastSeenTargetPositionSet`, `CouldVisionSeeTarget`: 3 / 100 | `0x800ecf08` | 4 bytes at `0x802a47ac` |
+| `ai_AITargeting` | `Update`: 1 / 128 | `0x800ecf6c` | None |
+| `ai_AITargeting` | `UpdateReactionTime`: 1 / 120 | `0x800ecfec` | 4 bytes at `0x802a47b0` |
+| `ai_AITargeting` | `GetTargetScript`, `IsNonAITarget`, `HasValidTarget`: 3 / 180 | `0x800edb18` | None |
+| `ai_AITargeting` | `GetDistanceToTargetSquaredXYZReal`: 1 / 116 | `0x800ed948` | None |
+| `ai_AITargeting` | `GetTargetGuessPosition`: 1 / 60 | `0x800ee468` | None |
+| `ai_AITargeting` | `UpdateNonAITargetPosition`: 1 / 336 | `0x800ed424` | 4 bytes at `0x802a47c0` |
+| `ai_AITargeting` | `SetNonAITarget`: 1 / 412 | `0x800edbcc` | 48 bytes at `0x802a47ec` |
+| `ai_AITargeting` | `ChooseSniperAimMode`: 1 / 88 | `0x800edd68` | None |
+| `ai_AITargeting` | `ChooseBazookaAimMode`: 1 / 124 | `0x800ede90` | None |
+| `ai_AITargeting` | `GetAdjustedAimTargetPosition`, `DoBlindFire`: 2 / 444 | `0x800ee4a4` | 24 bytes at `0x802a4888` |
 
 Exact function ranges, bindings and external dependencies are recorded in the
 corresponding `config/GR8E69/ai_target*.json` manifests. Data earns no code credit.

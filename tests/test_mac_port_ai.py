@@ -267,7 +267,7 @@ class TestOriginalAI(unittest.TestCase):
 
     def test_scripted_sight(self):
         """Only the scripted target at x=2 is visible. Check the one at x=32."""
-        r = self.fixture("ai_target_identity")
+        r = self.fixture("ai_AITargeting")
         current, candidate = AI + 0xb0, AI + 0x64c
         r.wr(AI + 0x72c, VT)
         r.wf(AI + 0x69c, 50)
@@ -295,7 +295,7 @@ class TestOriginalAI(unittest.TestCase):
         This is a conditional state. SetTarget(0) can clear the flag on its own.
         A later check cannot revive an already cleared flag.
         """
-        r = self.fixture("ai_targeting_reaction")
+        r = self.fixture("ai_AITargeting")
         r.wf(NODE, 7, 8, 9)
         results = []
         for age in (0.1, 2.99, 3, 10):
