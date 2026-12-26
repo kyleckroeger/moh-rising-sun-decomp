@@ -1,18 +1,25 @@
 {
   "id": "handler_moviemenu_ctor",
-  "source": "src/frontend/handler_moviemenu_ctor.cpp",
+  "source": "src/frontend/handlerMovieMenu.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
@@ -23,8 +30,8 @@
     },
     {
       "name": ".rodata",
-      "address": "0x802b33a4",
-      "size": 208
+      "address": "0x802b3330",
+      "size": 324
     }
   ],
   "functions": [
@@ -42,9 +49,16 @@
     }
   ],
   "externals": {
-    "FEHashUpper__FPCc": "0x800499a4",
     "_vt.16HandlerMovieMenu": "0x802eb600",
     "sprintf": "0x80263a3c",
+    "FEHashUpper__FPCc": "0x800499a4",
+    "_.tmp_0.3286": "0x803e864c",
+    "sSETUP_MENU.3285": "0x803e8648",
+    "_.tmp_1.3288": "0x803e8654",
+    "sPLAY_MOVIE.3287": "0x803e8650",
+    "_.tmp_2.3290": "0x803e865c",
+    "sPLAY_ALL.3289": "0x803e8658",
+    "g_GameSettings": "0x802f80c8",
     "SetProfileNameOnScreen__14PackageHandleri": "0x80188c94",
     "strcasecmp": "0x8026680c",
     "GetPlayersFinishedLevelSuccessfully__13CGameSettingsii": "0x8016e194",
@@ -57,27 +71,20 @@
     "DisableButton__14PackageHandlerP9FEPackagePCc": "0x8018786c",
     "EnableButton__14PackageHandlerP9FEPackageUl": "0x801878cc",
     "FindObjectByHash__9FEPackageUl": "0x80051274",
-    "PlayMovie__12ShellManager10EMovieTypeib": "0x80181520",
-    "SOUND_PauseAll__Fb": "0x80156660",
-    "g_GameSettings": "0x802f80c8",
     "g_Shell": "0x802f4420",
-    "sSETUP_MENU.3285": "0x803e8648",
-    "_.tmp_0.3286": "0x803e864c",
-    "sPLAY_MOVIE.3287": "0x803e8650",
-    "_.tmp_1.3288": "0x803e8654",
-    "sPLAY_ALL.3289": "0x803e8658",
-    "_.tmp_2.3290": "0x803e865c"
+    "PlayMovie__12ShellManager10EMovieTypeib": "0x80181520",
+    "SOUND_PauseAll__Fb": "0x80156660"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "handlerMovieMenu.cpp",
   "original_file_index": 1816,
   "local_externals": [
-    "sSETUP_MENU.3285",
     "_.tmp_0.3286",
-    "sPLAY_MOVIE.3287",
+    "sSETUP_MENU.3285",
     "_.tmp_1.3288",
-    "sPLAY_ALL.3289",
-    "_.tmp_2.3290"
+    "sPLAY_MOVIE.3287",
+    "_.tmp_2.3290",
+    "sPLAY_ALL.3289"
   ]
 }

@@ -1,9 +1,14 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/frontend-menu-events.md.
+#include "FEString.h"
+#include "FESimpleImage.h"
+#include "profile.h"
+#include <map>
 #include "PackageHandlers.h"
 #include "GameSettings.h"
+#include <stdio.h>
+
 extern "C" int strcasecmp(const char *, const char *);
 void SOUND_PauseAll(bool);
-#include <stdio.h>
 HandlerMovieMenu::HandlerMovieMenu() {
     char name[16];
     for (int i = 0; i < 11; i++) {
