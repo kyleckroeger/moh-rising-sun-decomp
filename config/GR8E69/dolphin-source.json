@@ -1482,13 +1482,10 @@
       "path": "src/dolphin/os/OSSync.c",
       "upstream_path": "src/os/OSSync.c",
       "upstream_sha256": "cc7d830686769f32bebb0e15a12e1a47a0743e9534ab3921bd6203aefd4021e6",
-      "modified": true
-    },
-    {
-      "path": "src/dolphin/os/OSSystemCallVector.c",
-      "upstream_path": "src/os/OSSync.c",
-      "upstream_sha256": "cc7d830686769f32bebb0e15a12e1a47a0743e9534ab3921bd6203aefd4021e6",
       "modified": true,
+      "assembly_functions": [
+        "SystemCallVector"
+      ],
       "assembly_definitions_sha256": "d52234f45f60b05526c18d38928366c003ba2a722f0ac6f3166e44e9b8e3fb84"
     },
     {

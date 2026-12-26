@@ -2,7 +2,6 @@
   "id": "OSSync",
   "source": "src/dolphin/os/OSSync.c",
   "category": "restored_library",
-  "compiler_family": "GC",
   "compiler_version": "1.2.5n",
   "compiler_flags": [
     "-char",
@@ -28,24 +27,27 @@
     "cats off",
     "-D__GEKKO__",
     "-DSDK_REVISION=1",
-    "-DRELEASE",
-    "-opt",
-    "nopeep"
+    "-DRELEASE"
   ],
   "include_dirs": [
     "include/dolphin-sdk",
     "include/dolphin-sdk/libc"
   ],
-  "strip_unused": true,
+  "strip_unused": false,
   "sections": [
     {
       "name": ".text",
-      "address": "0x80259bc0",
-      "size": 100,
-      "type": 1
+      "address": "0x80259ba0",
+      "size": 132
     }
   ],
   "functions": [
+    {
+      "name": "SystemCallVector",
+      "address": "0x80259ba0",
+      "size": 32,
+      "binding": 0
+    },
     {
       "name": "__OSInitSystemCall",
       "address": "0x80259bc0",
@@ -56,26 +58,25 @@
   "externals": {
     "__init_hardware": "0x80035668",
     "__start": "0x80035300",
-    "__OSSystemCallVectorStart": "0x80259ba0",
-    "__OSSystemCallVectorEnd": "0x80259bbc",
     "memcpy": "0x802665e8",
     "DCFlushRangeNoSync": "0x80254634",
     "ICInvalidateRange": "0x8025468c"
   },
-  "undefined_in_discarded_code": [
-    "__flush_cache",
-    "__copy_rom_section",
-    "__init_bss_section",
-    "__init_registers",
-    "__init_data"
-  ],
   "discarded_functions": [],
+  "undefined_in_discarded_code": [
+    "__copy_rom_section",
+    "__flush_cache",
+    "__init_bss_section",
+    "__init_data",
+    "__init_registers"
+  ],
+  "original_file": "OSSync.c",
+  "original_file_index": 4478,
+  "compiler_family": "GC",
+  "sda_externals": [],
   "upstream": {
     "repository": "https://github.com/doldecomp/dolsdk2004",
     "commit": "2328b4164b1a98422a2255d83ce9a5a7548990cc",
     "path": "src/os/OSSync.c"
-  },
-  "original_file": "OSSync.c",
-  "discarded_local_functions": [],
-  "sda_externals": []
+  }
 }
