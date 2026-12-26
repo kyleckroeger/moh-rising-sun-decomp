@@ -1,0 +1,186 @@
+{
+  "id": "realmc_tasks",
+  "source": "src/memorycard/tasks.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G8",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80213700",
+      "size": 4376
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bf5f8",
+      "size": 36
+    },
+    {
+      "name": ".bss",
+      "address": "0x8040a310",
+      "size": 28,
+      "type": 8
+    },
+    {
+      "name": ".sbss",
+      "address": "0x80451f3c",
+      "size": 4,
+      "type": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "UpdateTaskCardExists__Q26Realmc11GCInterface",
+      "address": "0x80213700",
+      "size": 180,
+      "binding": 1
+    },
+    {
+      "name": "UpdateTaskGetCardInfo__Q26Realmc11GCInterface",
+      "address": "0x802137b4",
+      "size": 204,
+      "binding": 1
+    },
+    {
+      "name": "UpdateTaskMount__Q26Realmc11GCInterface",
+      "address": "0x80213880",
+      "size": 312,
+      "binding": 1
+    },
+    {
+      "name": "UpdateTaskUnmount__Q26Realmc11GCInterface",
+      "address": "0x802139b8",
+      "size": 192,
+      "binding": 1
+    },
+    {
+      "name": "UpdateTaskOpen__Q26Realmc11GCInterface",
+      "address": "0x80213a78",
+      "size": 276,
+      "binding": 1
+    },
+    {
+      "name": "UpdateTaskClose__Q26Realmc11GCInterface",
+      "address": "0x80213b8c",
+      "size": 176,
+      "binding": 1
+    },
+    {
+      "name": "UpdateTaskRead__Q26Realmc11GCInterface",
+      "address": "0x80213c3c",
+      "size": 392,
+      "binding": 1
+    },
+    {
+      "name": "UpdateTaskWrite__Q26Realmc11GCInterface",
+      "address": "0x80213dc4",
+      "size": 392,
+      "binding": 1
+    },
+    {
+      "name": "UpdateTaskSeek__Q26Realmc11GCInterface",
+      "address": "0x80213f4c",
+      "size": 208,
+      "binding": 1
+    },
+    {
+      "name": "UpdateTaskFlush__Q26Realmc11GCInterface",
+      "address": "0x8021401c",
+      "size": 172,
+      "binding": 1
+    },
+    {
+      "name": "UpdateTaskDelete__Q26Realmc11GCInterface",
+      "address": "0x802140c8",
+      "size": 344,
+      "binding": 1
+    },
+    {
+      "name": "UpdateTaskSetAttribute__Q26Realmc11GCInterface",
+      "address": "0x80214220",
+      "size": 248,
+      "binding": 1
+    },
+    {
+      "name": "UpdateTaskFindFile__Q26Realmc11GCInterface",
+      "address": "0x80214318",
+      "size": 600,
+      "binding": 1
+    },
+    {
+      "name": "Find__Q26Realmc11GCInterfaceRCQ26Realmc6CardIDPCcb",
+      "address": "0x80214570",
+      "size": 452,
+      "binding": 1
+    },
+    {
+      "name": "WildCardCompare__FPcT0",
+      "address": "0x80214734",
+      "size": 228,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "_Q26Realmc11GCInterface.mpDriver": "0x8045126c",
+    "_Q26Realmc11GCInterface.mTaskCardExists": "0x80409e4c",
+    "CardExists__Q26Realmc8GCDriverRCQ26Realmc6CardID": "0x80214b18",
+    "_Q26Realmc11GCInterface.mTaskMsg": "0x8040a1bc",
+    "_Q26Realmc11GCInterface.mTaskGetCardInfo": "0x80409e70",
+    "GetFreeCardSpace__Q26Realmc8GCDriverRCQ26Realmc6CardIDPiT2": "0x80215c0c",
+    "_Q26Realmc11GCInterface.mTaskMount": "0x80409e90",
+    "Mount__Q26Realmc8GCDriverRCQ26Realmc6CardID": "0x80214d50",
+    "_Q26Realmc11GCInterface.mTaskUnmount": "0x80409eb0",
+    "Unmount__Q26Realmc8GCDriverRCQ26Realmc6CardID": "0x80214e8c",
+    "_Q26Realmc11GCInterface.mTaskOpen": "0x80409ed0",
+    "OpenFile__Q26Realmc8GCDriverRCQ26Realmc6CardIDPCQ26Realmc8FileInfoQ26Realmc12FileOpenModePPQ26Realmc18OpenFileDescriptor": "0x80214f00",
+    "_Q26Realmc11GCInterface.mTaskClose": "0x80409ef8",
+    "CloseFile__Q26Realmc8GCDriverPQ26Realmc18OpenFileDescriptor": "0x80215af4",
+    "_Q26Realmc11GCInterface.mTaskRead": "0x80409f1c",
+    "ReadFile__Q26Realmc8GCDriverPQ26Realmc18OpenFileDescriptorPviPi": "0x8021593c",
+    "_Q26Realmc11GCInterface.mReadFailed": "0x80451260",
+    "_Q26Realmc11GCInterface.mTaskWrite": "0x80409f4c",
+    "WriteFile__Q26Realmc8GCDriverPQ26Realmc18OpenFileDescriptorPviPi": "0x80215454",
+    "_Q26Realmc11GCInterface.mWriteFailed": "0x80451264",
+    "_Q26Realmc11GCInterface.mTaskSeek": "0x80409f7c",
+    "Seek__Q26Realmc8GCDriverPQ26Realmc18OpenFileDescriptoriQ26Realmc8SeekFrom": "0x80215f3c",
+    "_Q26Realmc11GCInterface.mTaskFlush": "0x80409fa8",
+    "FlushWriteBuffer__Q26Realmc8GCDriverPQ26Realmc18OpenFileDescriptor": "0x80215628",
+    "memset": "0x80266778",
+    "_Q26Realmc11GCInterface.mTaskDelete": "0x80409fcc",
+    "DeleteFile__Q26Realmc8GCDriverRCQ26Realmc6CardIDPCQ26Realmc8FileInfo": "0x80215c84",
+    "_Q26Realmc11GCInterface.mTaskSetAttribute": "0x8040a010",
+    "SetAttributes__Q26Realmc8GCDriverGQ26Realmc6CardIDPcQ26Realmc13FileAttribute": "0x8021605c",
+    "_Q26Realmc11GCInterface.mTaskFind": "0x8040a058",
+    "_Q26Realmc11GCInterface.mFindResult": "0x80409aec",
+    "FindFirst__Q26Realmc8GCDriverRCQ26Realmc6CardIDPQ26Realmc14FindInfoStruct": "0x80215de0",
+    "FindNext__Q26Realmc8GCDriver": "0x80215e5c",
+    "strcpy": "0x80266a7c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "tasks.cpp",
+  "original_file_index": 2930,
+  "sda_externals": [
+    "_Q26Realmc11GCInterface.mReadFailed",
+    "_Q26Realmc11GCInterface.mWriteFailed",
+    "_Q26Realmc11GCInterface.mpDriver"
+  ],
+  "standalone_small_bss_guard": true,
+  "weak_copies": [
+    "Clear__Q26Realmc14FindInfoStruct"
+  ]
+}

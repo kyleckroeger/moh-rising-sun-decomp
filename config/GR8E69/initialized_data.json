@@ -71,8 +71,7 @@
     ".rodata.pool_802bdc20": ["0x802bdc20", 60, null],
     ".rodata.pool_802be210": ["0x802be210", 92, null],
     ".rodata.pool_802beae0": ["0x802beae0", 24, null],
-    ".rodata.pool_802bf530": ["0x802bf530", 28, null],
-    ".rodata.pool_802bf600": ["0x802bf600", 28, null]
+    ".rodata.pool_802bf530": ["0x802bf530", 28, null]
   },
   "script": {
     ".rodata.crcTable": ["0x802b7fc0", 1024],

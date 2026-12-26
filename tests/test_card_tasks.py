@@ -16,8 +16,6 @@ DRIVER, MANAGER, VT, DATA, FILE, FOUND = [0x10100000 + n * 0x10000 for n in rang
 
 
 def directory(unit):
-    if unit in {'gc_task_trc_exists', 'gc_task_trc_info', 'gc_task_trc_list'}:
-        unit = 'trctasks'
     return ppc.built_unit(unit)
 
 
@@ -279,10 +277,10 @@ class CardTaskTests(unittest.TestCase):
         for case in cases:
             with self.subTest(case=case):self.assertEqual(ppc.normalized(fn(Run(),case)),ppc.normalized(fn(Run(native),case)))
 
-    def test_find(self):self.cases('gc_task_find',itertools.product([0,10,11,121,7],[0,5,11],[0,1],[-4,8]),find_task)
-    def test_trc_exists(self):self.cases('gc_task_trc_exists',[('TrcCardExists',s,7,m,b,'off') for s,m,b in itertools.product([0,99,103,122,7],[0,3,5],[0,1])],trc)
-    def test_trc_info(self):self.cases('gc_task_trc_info',[('TrcGetCardInfo',s,7,m,b,'off') for s,m,b in itertools.product([0,99,103,21,122,7],[0,3,5],[0,1])],trc)
-    def test_trc_list(self):self.cases('gc_task_trc_list',[('TrcListFiles',s,p,m,b,t) for (s,p),m,b,t in itertools.product([(0,7),(99,0),(99,103),(99,7),(12,0),(12,11),(12,7),(121,0),(7,0)],[0,3,5],[0,1],['off','early','equal','late','high','wrap'])],trc)
+    def test_find(self):self.cases('realmc_tasks',itertools.product([0,10,11,121,7],[0,5,11],[0,1],[-4,8]),find_task)
+    def test_trc_exists(self):self.cases('trctasks',[('TrcCardExists',s,7,m,b,'off') for s,m,b in itertools.product([0,99,103,122,7],[0,3,5],[0,1])],trc)
+    def test_trc_info(self):self.cases('trctasks',[('TrcGetCardInfo',s,7,m,b,'off') for s,m,b in itertools.product([0,99,103,21,122,7],[0,3,5],[0,1])],trc)
+    def test_trc_list(self):self.cases('trctasks',[('TrcListFiles',s,p,m,b,t) for (s,p),m,b,t in itertools.product([(0,7),(99,0),(99,103),(99,7),(12,0),(12,11),(12,7),(121,0),(7,0)],[0,3,5],[0,1],['off','early','equal','late','high','wrap'])],trc)
     def test_public_queries(self):self.cases('realmc_public',itertools.product([0,1],[-4,0,8]),public_query)
     def test_memvectors(self):self.cases('memvectors',itertools.product(['SetMemVectors','SetSizeMemVectors','DefaultSizeAlloc','DefaultSizeFree','AllocateMem','AllocateMemSize','FreeMem','FreeMemSize'],[0,1,4096]),memvectors)
     def test_block(self):self.cases('blockcalculator',itertools.product(['Init','Clear','SetFileInfo'],[0,3,-1],[-4,0,8]),block)
@@ -299,7 +297,7 @@ class CardTaskTests(unittest.TestCase):
 
 for name,unit in [('CardExists','exists'),('GetCardInfo','info'),('Mount','mount'),('Unmount','unmount'),('Open','open'),('Close','close'),('Read','read'),('Write','write'),('Seek','seek'),('Flush','flush'),('Delete','delete'),('SetAttribute','attribute')]:
     def test(self,name=name,unit=unit):
-        self.cases('gc_task_'+unit,[(name,result,enabled) for result,enabled in itertools.product([-1]+list(range(17))+[99],[0,1])],ordinary)
+        self.cases('realmc_tasks',[(name,result,enabled) for result,enabled in itertools.product([-1]+list(range(17))+[99],[0,1])],ordinary)
     setattr(CardTaskTests,'test_'+unit,test)
 
 if __name__=='__main__':unittest.main()

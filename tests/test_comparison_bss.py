@@ -59,13 +59,13 @@ class SmallBssGuard(unittest.TestCase):
 class NativeBssComparisons(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.work=ROOT/'build/reconstruction/units/gc_interface_find'
+        cls.work=ROOT/'build/reconstruction/units/realmc_tasks'
         if not (cls.work/'compiled.elf').exists():raise unittest.SkipTest('Run reconstruct.py first')
         from audit import load_target
         try:_,cls.original=load_target()
         except (FileNotFoundError,ValueError) as exc:raise unittest.SkipTest(str(exc))
-        # Find is exact now. Checking it as a comparison still exercises the BSS and guard ownership rules.
-        cls.unit=json.loads((ROOT/'config/GR8E69/gc_interface_find.json').read_text())
+        # tasks.cpp is exact, and Find holds its BSS and guard. Checking the file as a comparison still exercises the BSS and guard ownership rules.
+        cls.unit=json.loads((ROOT/'config/GR8E69/realmc_tasks.json').read_text())
         cls.unit.update(comparison_functions=[f['name'] for f in cls.unit['functions']],context_units=[])
         cls.obj=Elf32((cls.work/'compiled.o').read_bytes());cls.data=(cls.work/'compiled.elf').read_bytes()
     def symbol_offset(self,data,name):
@@ -73,7 +73,7 @@ class NativeBssComparisons(unittest.TestCase):
         return table['offset']+16*next(i for i,s in enumerate(elf.symbols()) if s['name']==name)
     def test_comparison_bss_still_requires_full_original_ownership(self):
         rows=inspect_comparison(self.original,self.obj,Elf32(self.data),self.unit)
-        self.assertEqual([r['status'] for r in rows],['exact_unlinked'])
+        self.assertEqual([r['status'] for r in rows],['exact_unlinked']*len(self.unit['functions']))
         for mutation in ['name','address','size','binding','type','object_size','no_opt_in','scope','guard_index']:
             with self.subTest(mutation=mutation):
                 data=bytearray(self.data);unit=copy.deepcopy(self.unit);elf=Elf32(data)
@@ -99,7 +99,9 @@ class NativeBssComparisons(unittest.TestCase):
         tools=ROOT/'build/tools'
         with tempfile.TemporaryDirectory() as name:
             work=Path(name);write_target(self.original,self.unit,work,tools)
-            verify_unit(self.original,Elf32((work/'target.elf').read_bytes()),self.unit)
+            # The target holds only what the unit owns, so not the weak copy that tasks.cpp also emits.
+            owned={k:v for k,v in self.unit.items() if k!='weak_copies'}
+            verify_unit(self.original,Elf32((work/'target.elf').read_bytes()),owned)
             write_diff_object(Elf32(self.data),work,tools)
             wrapper=Elf32((work/'diff-base.o').read_bytes())
             self.assertEqual([(s['name'],s['type'],s['size']) for s in wrapper.sections if s['name'] in ('.bss','.sbss')],

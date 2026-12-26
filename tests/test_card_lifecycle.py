@@ -181,11 +181,11 @@ class CardLifecycleTests(unittest.TestCase):
         self.cases('MemoryCardDeviceGC',devices,itertools.product(['default','params'],[0,1,0xffffffff],[0,1,65535,65536]))
         self.cases('MemoryCardDeviceGC',devices,[('dtor',i,0) for i in range(4)])
     def test_device_init(self):self.cases('MemoryCardDeviceGC',device_init,[0,17,253])
-    def test_find(self):self.cases('gc_interface_find',find,itertools.product([0,1],[False,True],['*.sav','p?','*','','none','x'*35],[[],['a','p1','b.sav'],['x'*35]],[-4,4,15]))
+    def test_find(self):self.cases('realmc_tasks',find,itertools.product([0,1],[False,True],['*.sav','p?','*','','none','x'*35],[[],['a','p1','b.sav'],['x'*35]],[-4,4,15]))
     def test_wildcard(self):
         patterns=[b'',b'*',b'?',b'a',b'*a*',b'a*b?c',b'**ab**',b'?.sav',b'\xff*',b'*\xff']
         texts=[b'',b'a',b'abc',b'xxabzz',b'a.sav',b'\xff',b'x\xff']
-        self.cases('wildcard',wildcard,itertools.product(patterns,texts))
+        self.cases('realmc_tasks',wildcard,itertools.product(patterns,texts))
     def test_ustr(self):
         cases=list(itertools.product(['length','copy','ncopy'],[[],[65],[0x3a9,0x65e5,0xffff]],[-1,0,1,2,8],[-1,0]))
         cases += [('ncopy',[65,66,67],2,1)]
