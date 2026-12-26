@@ -1,5 +1,5 @@
-// AI-assisted reconstruction from GR8E69. See docs/Collision.md.
-#include "SceneNode.h"
+// Which kinds of collision object test each other. See docs/Collision.md.
+#include "ISceneNode.h"
 
 extern unsigned char g_theCollisionTable[1035];
 

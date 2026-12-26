@@ -210,7 +210,7 @@ class GameplaySetup(unittest.TestCase):
                     for i, j in [(0, 0), (4, 2), (2, 4), (44, 44), (-1, 0), (0, -1)]]
 
         base = addr('g_theCollisionTable')
-        self.assertEqual(self.check('geometry_CollisionTableEntry', entries),
+        self.assertEqual(self.check('geometry_clsn_table', entries),
                          [base, base + 12, base + 12, base + 1034, 0, 0])
 
     def test_sound_stub(self):

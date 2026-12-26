@@ -1,20 +1,27 @@
 {
-  "id": "plane_transform_intersect",
-  "source": "src/geometry/plane_transform_intersect.cpp",
+  "id": "geometry_plane",
+  "source": "src/geometry/plane.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "sections": [
     {
       "name": ".text",
@@ -24,7 +31,7 @@
     {
       "name": ".rodata",
       "address": "0x8029b070",
-      "size": 20
+      "size": 24
     }
   ],
   "functions": [
@@ -45,7 +52,9 @@
     "GetLengthSquared__C6CLine3": "0x8027c878",
     "sqrtf": "0x80270538"
   },
-  "discarded_functions": [],
+  "discarded_functions": [
+    "AngleTolerance__Ff"
+  ],
   "undefined_in_discarded_code": [],
   "original_file": "plane.cpp",
   "original_file_index": 550

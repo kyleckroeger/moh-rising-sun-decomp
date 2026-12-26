@@ -2,17 +2,24 @@
   "id": "csg_volume",
   "source": "src/geometry/csg_volume.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
@@ -23,8 +30,8 @@
     },
     {
       "name": ".rodata",
-      "address": "0x802a87c0",
-      "size": 20
+      "address": "0x802a8720",
+      "size": 184
     },
     {
       "name": ".gnu.linkonce.d._vt.10CCSGVolume",
@@ -156,21 +163,39 @@
     }
   ],
   "externals": {
-    "AddContact__10CCollisionRC12SClsnContact": "0x80133f5c",
-    "GetRadius__C7IVolume": "0x802798d8",
-    "GetSubVolume__C11CHierObjecti": "0x800d241c",
-    "SetRadius__7IVolumef": "0x802798e4",
-    "SwapOrder__10CCollision": "0x80134070",
-    "TestVisibility__C7IVolumeR12CDrawContext": "0x802798cc",
-    "_._10CCollision": "0x80133d10",
-    "__10CCollision": "0x80133bd4",
-    "__as__10CCollisionRC10CCollision": "0x80133d84",
     "__builtin_delete": "0x801a8990",
-    "__builtin_new": "0x801a8910",
-    "_vt.7IVolume": "0x802e1c38"
+    "__10CCollision": "0x80133bd4",
+    "GetSubVolume__C11CHierObjecti": "0x800d241c",
+    "_._10CCollision": "0x80133d10",
+    "__as__10CCollisionRC10CCollision": "0x80133d84",
+    "AddContact__10CCollisionRC12SClsnContact": "0x80133f5c",
+    "SwapOrder__10CCollision": "0x80134070",
+    "__builtin_new": "0x801a8910"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "csg_volume.cpp",
-  "original_file_index": 1336
+  "original_file_index": 1336,
+  "weak_copies": [
+    "_vt.7IVolume",
+    "TestVisibility__C7IVolumeR12CDrawContext",
+    "GetRadius__C7IVolume",
+    "SetRadius__7IVolumef",
+    "_._7IVolume",
+    "Create__C7IVolume",
+    "TransformedCopy__7IVolumeRC7IVolumeRC7CMatrix",
+    "TestCollision__C7IVolumeRC7IVolumeR10CCollisionb",
+    "TestCollision__C7IVolumeRC7CVolBoxR10CCollisionb",
+    "TestCollision__C7IVolumeRC10CVolSphereR10CCollisionb",
+    "TestCollision__C7IVolumeRC11CVolCapsuleR10CCollisionb",
+    "TestCollision__C7IVolumeRC10CCDBObjectR10CCollisionb",
+    "TestCollision__C7IVolumeRC9CVolFiberR10CCollisionb",
+    "TestCollision__C7IVolumeRC15CAnimatedVolumeR10CCollisionb",
+    "TestCollision__C7IVolumeRC12CWorldVolumeR10CCollisionb",
+    "TestCollision__C7IVolumeRC8CVector3R10CCollisionb",
+    "TestCollision__C7IVolumeRC6CLine3R10CCollisionb",
+    "TestCollision__C7IVolumeRC6CPlaneR10CCollisionb",
+    "TestCollision__C7IVolumeRC9CTriangleR10CCollisionb",
+    "GetExtents__C7IVolumeR8CVector3T1"
+  ]
 }

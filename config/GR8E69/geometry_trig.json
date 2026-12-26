@@ -1,20 +1,27 @@
 {
-  "id": "math_sin_cos",
-  "source": "src/geometry/math_sin_cos.cpp",
+  "id": "geometry_trig",
+  "source": "src/geometry/trig.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "sections": [
     {
       "name": ".text",
@@ -23,8 +30,8 @@
     },
     {
       "name": ".rodata",
-      "address": "0x8029b0e0",
-      "size": 16
+      "address": "0x8029b0c0",
+      "size": 48
     }
   ],
   "functions": [
@@ -45,6 +52,11 @@
     "sinf": "0x80270a08",
     "cosf": "0x80270840"
   },
-  "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "discarded_functions": [
+    "RemovedFunction1__Fi",
+    "RemovedFunction2__Fi"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "trig.cpp",
+  "original_file_index": 553
 }

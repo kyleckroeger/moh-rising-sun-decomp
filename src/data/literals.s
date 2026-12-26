@@ -136,7 +136,6 @@ pool 802bdaa8, GCBuffer
 
 pool 802a85f8, Memory, Sphere, BadAlloc
 pool 80299790, Memory, BadAlloc, Sphere, Buffer, MorphOps
-pool 802a8720, Memory, Sphere, BadAlloc, Buffer, MorphOps
 
 .irp addr, 802974f0
     pool \addr, FEStandard

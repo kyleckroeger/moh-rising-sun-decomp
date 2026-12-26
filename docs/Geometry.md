@@ -19,10 +19,10 @@ camera reconstructions possible without inventing vector storage.
 | `line3_length_squared` | `GetLengthSquared` | `0x8027c878` | 60 | None |
 | `ai_Bot_Object`, which keeps the weak copy | `Set` | `0x80281690` | 176 | 4 bytes at `0x8029e25c` |
 | `geometry_line` | all of `line.cpp` | `0x8007c21c` | 2,604 | 52 bytes at `0x8029b088` |
-| `math_sin_cos` | `MathLLAngleInit`, `MathSinCos` | `0x8007cc48` | 128 | 16 bytes at `0x8029b0e0` |
+| `geometry_trig` | all of `trig.cpp` | `0x8007cc48` | 128 | 48 bytes at `0x8029b0c0` |
 
 The manifests record every original symbol, function boundary, binding, generated
-section and external reference. `quaternion.cpp` and `line.cpp` are whole original files. The
+section and external reference. `quaternion.cpp`, `line.cpp` and `trig.cpp` are whole original files. The
 other separate sources are reconstruction fragments; they do not establish
 original translation-unit boundaries. All allocated output is compared,
 including native constant-pool alignment bytes. There are no instruction

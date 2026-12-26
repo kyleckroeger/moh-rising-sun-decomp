@@ -2,6 +2,13 @@
 // object into one of twenty collision records and keeps the nearest contact. CheckContacts
 // adds a contact for every record at that depth. The constructor and destructor keep the
 // virtual table with this file.
+#include "DwiContainers.h"
+#include "Sphere.h"
+#include "profile.h"
+#include <map>
+#include "EAGLGCBuffer.h"
+#include "EAGLDrawObject.h"
+#include "MorphNames.h"
 #include "CSGVolume.h"
 #include "AnimatedVolume.h"
 #include "Box.h"

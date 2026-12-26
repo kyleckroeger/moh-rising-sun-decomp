@@ -1,4 +1,4 @@
-// Fragment of plane.cpp: transforming a plane, and where a line crosses it.
+// Transforming a plane, and where a line crosses it. See docs/Geometry.md.
 #include "Frustum.h"
 #include "CMatrix.h"
 #include "CLine3.h"
@@ -67,4 +67,10 @@ int CPlane::GetIntersection(const CLine3 &line, float &t, CVector3 *point) const
         *point += StartCopy(line);
     }
     return hit;
+}
+
+// Stands in for a function that the linker dropped: its constant ends the file's pool. Frontline's plane.cpp has this one in
+// the same place.
+float AngleTolerance(float length) {
+    return length * 0.00174532796f;
 }
