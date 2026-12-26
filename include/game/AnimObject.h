@@ -66,7 +66,6 @@ class CAnimObject : public IMovingSceneNode, public EALA::Character::Choreograph
     virtual IVolume *GetLocalBoundingVolume(ISceneNode::EVolumeType) const;
     virtual IVolume *GetWorldBoundingVolume(ISceneNode::EVolumeType) const;
     virtual void GetTMLocalToWorld(CMatrix &) const;
-    virtual CVector3 GetWorldLinearVelocity() const;
     virtual void GetPosition(CVector3 &) const;
     virtual void GetRightward(CVector3 &) const;
     virtual void GetForward(CVector3 &) const;
@@ -74,65 +73,73 @@ class CAnimObject : public IMovingSceneNode, public EALA::Character::Choreograph
     virtual int IsVisible(CDrawContext &) const;
     virtual unsigned int IsDrawEnabled() const;
     virtual EClsnId GetCollisionId() const;
-    virtual void SetCollisionId(EClsnId);
-    virtual BSObject *GetScriptObject() const;
     virtual void TriggerScriptEvent(int, void *, bool);
     virtual void HandleBulletCollision(CBullet *, const CCollision &);
-    virtual CAnimObject *AsAnimObject();
-    virtual const CAnimObject *AsAnimObject() const;
     virtual void Reset();
     virtual void Halt();
     virtual void ApplyForceTo(const CVector3 &, float);
     virtual void SetTMLocalToWorld(const CMatrix &);
-    virtual void PreTransform(const CMatrix &);
-    virtual void Transform(const CMatrix &);
     virtual void Move(const CVector3 &);
-    virtual void Rotate(const CVector3 &, float);
-    virtual void Pitch(float);
-    virtual void Roll(float);
     virtual void Yaw(float);
     virtual void SetPosition(const CVector3 &);
-    virtual void SetBasis(const CVector3 &, const CVector3 &, const CVector3 &);
     virtual void Orthonormalize();
     virtual void EnterLightVolume(BPDLightVolume *);
     virtual void ExitLightVolume(BPDLightVolume *);
     virtual BPDLightVolume *GetLightVolume();
-    virtual void SetLightVolumeTransitionDuration(float);
     // The choreographer's client at +0x38.
     virtual void MoveTo(const COORD3 &, float);
-    virtual EALA::Character::Skeleton *GetSkeleton();
     virtual COORD3 GetPosition();
     virtual float GetRotation();
     virtual void SetPosition(const COORD3 &);
     virtual void SetRotation(const float &);
     virtual void StartAnimCallback(const float &);
     virtual void UpdateAnimCallback(const float &);
-    virtual float GetValue(const char *);
-    virtual int EvaluateScript(const char *, unsigned int, const char *);
     virtual void OnCycleEnd();
     // Slots 89-110.
     virtual void Init();
-    virtual void Shutdown();
+    virtual void Shutdown() {}
     virtual void CleanUp();
     virtual int SetAnimationState(const char *, int);
     virtual int SetAnimationState(const char *, EALA::Task *);
     virtual void UpdateAnimation(float);
     virtual void SetMoveTarget(const CVector3 &);
-    virtual void SetScript(BSObject *);
-    virtual void UpdateLocalBoundingVolume(ISceneNode::EVolumeType, const CVector3 &, const CVector3 &);
+    virtual void SetScript(BSObject *object) { script = object; }
+    virtual void UpdateLocalBoundingVolume(ISceneNode::EVolumeType, const CVector3 &, const CVector3 &) {}
     virtual int LineAlmostCollided(CBullet *) const; // An empty body that returns nothing.
     virtual void GetTMLocalToWorld(EAGL::Transform &) const;
-    virtual int AttachObject(CStaticObject *, char *, int);
-    virtual CStaticObject *DetachObject(char *);
-    virtual int GetAttachPointMatrix(char *, CMatrix *);
-    virtual void OnSwordDraw();
-    virtual void OnSwordSheath();
-    virtual void AttachFloatingBone();
-    virtual void DetachFloatingBone();
+    virtual void SetCollisionId(EClsnId id) { collisionId = id; }
+    virtual CAnimObject *AsAnimObject() { return this; }
+    virtual const CAnimObject *AsAnimObject() const { return this; }
+    virtual BSObject *GetScriptObject() const { return script; }
+    virtual CVector3 GetWorldLinearVelocity() const { return velocity; }
+    // The file's literals prove another inline here, which nothing calls out of line, that copies a vector; CStaticObject
+    // has the same one in the same place. Which vector is a guess, and so is the name.
+    CVector3 GetVelocity() const { return velocity; }
+    virtual void SetLightVolumeTransitionDuration(float duration) { lightVolumes.transitionDuration = duration; }
+    virtual int AttachObject(CStaticObject *, char *, int) { return 0; }
+    virtual CStaticObject *DetachObject(char *) { return 0; }
+    virtual int GetAttachPointMatrix(char *, CMatrix *) { return 0; }
+    virtual void OnSwordDraw() {}
+    virtual void OnSwordSheath() {}
+    virtual void AttachFloatingBone() {}
+    virtual void DetachFloatingBone() {}
     virtual void SetAnimCallback(EAnimCallback);
-    virtual float FadeValue() const;
-    virtual void FadeOut(float);
-    virtual void FadeIn(float);
+    virtual float GetValue(const char *) { return 0.0f; }
+    virtual int EvaluateScript(const char *, unsigned int, const char *) { return 0; }
+    virtual float FadeValue() const { return 1.0f; }
+    virtual void FadeOut(float) {}
+    virtual void FadeIn(float) {}
+    virtual void PreTransform(const CMatrix &) {}
+    virtual void Transform(const CMatrix &) {}
+    virtual void Rotate(const CVector3 &, float) {}
+    virtual void Pitch(float) {}
+    virtual void Roll(float) {}
+    virtual void SetBasis(const CVector3 &, const CVector3 &, const CVector3 &) {}
+#ifdef GAME_ANIMATION_TYPES
+    virtual EALA::Character::Skeleton *GetSkeleton() { return &skeleton; }
+#else
+    virtual EALA::Character::Skeleton *GetSkeleton();
+#endif
 
     static void InitClass(CScreen *);
     void DetectGround();

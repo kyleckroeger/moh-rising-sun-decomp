@@ -58,7 +58,7 @@ class SceneImpacts(unittest.TestCase):
             self.assertEqual(r.rf(OBJ + 304), (0, 2, 4))
             return turns
 
-        self.check('scene_AnimObjectPathing', execute)
+        self.check('scene_anim_obj', execute)
 
     def test_movement_time_signed_axes_and_zero(self):
         def execute(r):

@@ -185,10 +185,10 @@ class ActorLifetimes(unittest.TestCase):
         self.assertEqual([p for name, p in calls if name == '_._8CRtcFile'], [REQUESTS + 60, OBJ + 188])
 
     def test_actor(self):
-        calls, state, _, _ = self.check('scene_ActorConstructor', actor, False)
+        calls, state, _, _ = self.check('scene_anim_obj', actor, False)
         self.assertEqual((state, calls.count(('matrix',))), (1, 1))
         self.assertEqual(calls[0][1:], (OBJ + 84, OBJ + 56))
-        calls, _, refs, _ = self.check('scene_ActorDestructor', actor, True)
+        calls, _, refs, _ = self.check('scene_anim_obj', actor, True)
         self.assertEqual(refs, 1)
         self.assertEqual([p[1] for p in calls], [OBJ + i for i in (676, 320, 136, 84, 0)])
 
@@ -259,13 +259,13 @@ class ActorLifetimes(unittest.TestCase):
                 r.call('_._' + name, OBJ, 0)
             return result, state, r.trace
 
-        for unit, name, destroy in [('scene_attachobject', '17CAttachableObject', False), ('scene_HierarchyLifetime', '11CHierObject', True),
+        for unit, name, destroy in [('scene_attachobject', '17CAttachableObject', False), ('scene_hierobject', '11CHierObject', True),
                                     ('scene_hierAnimobject', '15CHierAnimObject', True), ('scene_Tank_object', '11CTankObject', False)]:
             result, state, calls = self.check(unit, run, name, destroy)
             self.assertEqual(result, OBJ)
             if unit == 'scene_attachobject':
                 self.assertEqual(state[768:848], bytes(80))
-            if unit == 'scene_HierarchyLifetime':
+            if unit == 'scene_hierobject':
                 self.assertIn(('__10CCSGVolume', OBJ + 2452), calls)
                 self.assertEqual(state[2704:2720], bytes(16))
                 self.assertIn(('_._10CCSGVolume', OBJ + 2452), calls)

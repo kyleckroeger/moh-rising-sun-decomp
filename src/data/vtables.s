@@ -430,45 +430,6 @@ end_table _vt.Q34EALA9Character7Message
 
 # Game objects and their secondary interfaces
 
-begin_table _vt.11CAnimObject.Q34EALA9Character19ChoreographerClient, -56
-    choreographer_motion
-    method GetValue__11CAnimObjectPCc, -56
-    method EvaluateScript__11CAnimObjectPCcUiT1, -56
-    method OnLocomotionEnd__Q34EALA9Character19ChoreographerClient
-    method OnCycleEnd__11CAnimObject, -56
-    method IsLoopingDisabled__CQ34EALA9Character19ChoreographerClient
-end_table _vt.11CAnimObject.Q34EALA9Character19ChoreographerClient
-
-begin_table _vt.11CAnimObject.11IGameObject, -60
-    method _._11CAnimObject, -60
-    method IGO_Recycle__11IGameObject
-end_table _vt.11CAnimObject.11IGameObject
-
-begin_table _vt.11CAnimObject
-    scene_lifetime mark=11CAnimObject, type=11CAnimObject, destroy=11CAnimObject
-    scene_begin begin=11CAnimObject
-    scene_collision attempt=11CAnimObject, contact=11CAnimObject
-    scene_commit commit=11CAnimObject, draw=11CAnimObject
-    scene_bounds local=11CAnimObject, world=11CAnimObject, transform=11CAnimObject, velocity=11CAnimObject
-    scene_axes position=11CAnimObject, right=11CAnimObject, forward=11CAnimObject, up=11CAnimObject
-    scene_visibility visible=11CAnimObject, get=11CAnimObject
-    scene_script id=11CAnimObject, change=11CAnimObject, script=11CAnimObject, event=11CAnimObject, bullet=11CAnimObject
-    scene_node_casts moving=16IMovingSceneNode
-    scene_player_casts anim=11CAnimObject
-    scene_other_casts
-    scene_properties
-    moving_forces reset=11CAnimObject, halt=11CAnimObject, force=11CAnimObject
-    moving_transform set=11CAnimObject, pre=11CAnimObject, transform=11CAnimObject, move=11CAnimObject
-    moving_rotate rotate=11CAnimObject, pitch=11CAnimObject, roll=11CAnimObject, yaw=11CAnimObject
-    moving_basis position=11CAnimObject, basis=11CAnimObject, normalize=11CAnimObject
-    moving_light enter=11CAnimObject, exit=11CAnimObject, get=11CAnimObject, duration=11CAnimObject
-    moving_player
-    anim_state init=11CAnimObject
-    anim_collision
-    anim_attachments
-    anim_fade
-end_table _vt.11CAnimObject
-
 begin_table _vt.13CPlayerObject
     scene_lifetime type=13CPlayerObject, destroy=13CPlayerObject
     scene_begin begin=13CPlayerObject, ai=13CPlayerObject

@@ -300,7 +300,7 @@ class FrontlineMid(unittest.TestCase):
 
         for name, symbol, offset, transform in (
             ("player_yaw", "Yaw__13CPlayerObjectf", 628, 80),
-            ("scene_AnimObjectYaw", "Yaw__11CAnimObjectf", 344, 208),
+            ("scene_anim_obj", "Yaw__11CAnimObjectf", 344, 208),
         ):
             for angle in (0.5, -8.0, 14.25):
                 heading, calls = self.compare(name, execute)

@@ -193,7 +193,7 @@ class RespawnAndDrawing(unittest.TestCase):
             self.assertEqual((r.rd(OBJ + 0xc8), r.rd(MESH), r.rd(OTHER)), (MESH, 3, 1))
             return memory(r, OBJ, 208), r.rd(MESH)
 
-        self.check('scene_AnimObjectBindMesh', execute)
+        self.check('scene_anim_obj', execute)
 
     def test_team_flag_visibility_texture_and_fade(self):
         def execute(r):
