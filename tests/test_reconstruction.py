@@ -140,24 +140,25 @@ class SourceVerification(unittest.TestCase):
         self.fail(f'Symbol not found: {name}')
 
     def test_anonymous_tree_comparator_keeps_the_file_type_and_scope(self):
-        unit = self.by_name['stl_8027f4f8']
+        unit = self.by_name['ai_SkeletonData']
         obj = (self.build / 'units' / unit['id'] / 'compiled.o').read_bytes()
         validate_object(Elf32(obj), unit)
         prefix = b'_GLOBAL_.N.source_Character_SkeletonData.cpp'
         offset = obj.index(prefix) + len(prefix)
         nonce = obj[offset:offset + 6]
         other = b'abcdef' if nonce != b'abcdef' else b'ghijkl'
-        same_scope = obj.replace(prefix + nonce, prefix + other)
-        validate_object(Elf32(same_scope), unit)
-        for damaged in (obj.replace(prefix + nonce, prefix + other, 1),
+        one = obj.index(prefix + nonce, obj.index(b'\0_M_erase__')) + len(prefix)  # In one function's name only.
+        # The unit records the original compiler's process number, so another one is wrong even throughout.
+        for damaged in (obj.replace(prefix + nonce, prefix + other),
+                        obj[:one] + other + obj[one + 6:],
                         obj.replace(b'7Compare', b'7Changed'),
                         obj.replace(b'SkeletonData.cpp', b'SkeletonFile.cpp'),
                         obj.replace(prefix + nonce, prefix + b'!!!!!!')):
             with self.assertRaises(ValueError):
                 validate_object(Elf32(damaged), unit)
-        wrong_source = dict(unit, source="source_system_EAGLLoader.cpp")
+        wrong_source = dict(unit, source_path="source/system/EAGLLoader.cpp")
         with self.assertRaises(ValueError):
-            validate_object(Elf32(obj), wrong_source)
+            validate_units(self.original, [wrong_source])
         altered = self.linked(unit['id']).replace(b'7Compare', b'7Changed')
         with self.assertRaises(ValueError):
             verify_unit(self.original, Elf32(altered), unit)
