@@ -131,12 +131,12 @@ class AILifetimes(unittest.TestCase):
             r.call('_._' + cls, OBJ, 1)
             return state, r.rd(OBJ + 4), r.trace
 
-        for unit, cls in [('Player', '15CAIPlayerObject'), ('Tank', '13CAITankObject')]:
-            state, owner, calls = self.check(unit + 'Lifetime', run, cls)
+        for unit, cls in [('AIPlayerObject', '15CAIPlayerObject'), ('AITankObject', '13CAITankObject')]:
+            state, owner, calls = self.check(unit, run, cls)
             self.assertEqual(owner, FILTER)
             self.assertEqual(calls[0], (BASE, OBJ, SCRIPT))
-            self.assertEqual(calls[1], ('_._9CAIObject', OBJ, int(unit == 'Player')))
-            offset = 1852 if unit == 'Player' else 1896
+            self.assertEqual(calls[1], ('_._9CAIObject', OBJ, int(unit == 'AIPlayerObject')))
+            offset = 1852 if unit == 'AIPlayerObject' else 1896
             self.assertEqual(state[offset:offset + 4], bytes(4))
 
     def test_module_deletion(self):

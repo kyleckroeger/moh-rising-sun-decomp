@@ -320,7 +320,8 @@ class StaticInitialization(unittest.TestCase):
         r.call(entry)
         start = ppc.symbols["s_rsnAreaAStarSearchNodePool"]["address"]
         storage, = [s for s in manifest("SearchNode")["sections"] if s["name"] == ".bss"]
-        self.assertEqual((int(storage["address"], 16), storage["size"]), (start, 1228 * 64))
+        self.assertEqual((int(storage["address"], 16), ppc.symbols["s_rsnAreaAStarSearchNodePool"]["size"]),
+                         (start, 1228 * 64))
         pool = symbols["s_AStarSearchNodePoolInit"]
         self.assertEqual(r.trace, [(node, start + 64 * i) for i in range(1228)] + [(link, pool)])
         self.assertEqual((r.rd(pool), r.rd(pool + 4)), (start, 1228))

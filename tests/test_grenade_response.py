@@ -32,10 +32,10 @@ class GrenadeResponse(unittest.TestCase):
             raise unittest.SkipTest('Pinned executable unavailable')
         ppc.symbols = {s['name']: s for s in ppc.original.symbols() if s['section']}
 
-    def check(self, suffix, run):
-        path = native('ai_GrenadeResponse' + suffix)
+    def check(self, run):
+        path = native('ai_GrenadeResponseBehavior')
         if not (path / 'compiled.elf').exists():
-            self.skipTest('Build ' + suffix + ' first')
+            self.skipTest('Build ai_GrenadeResponseBehavior first')
         self.assertEqual(run(Run()), run(Run(path)))
 
     def test_update(self):
@@ -77,7 +77,7 @@ class GrenadeResponse(unittest.TestCase):
         ]:
             distances = {FIRST: x, SECOND: y}
             with self.subTest(event=event):
-                self.check('Update', run)
+                self.check(run)
 
     def test_destroy(self):
         def run(r):
@@ -108,7 +108,7 @@ class GrenadeResponse(unittest.TestCase):
 
         for caught, response, watched in [(0, RESPONSE, BULLET), (0, 0, FIRST), (1, RESPONSE, BULLET)]:
             with self.subTest(caught=caught, response=response):
-                self.check('Tracking', run)
+                self.check(run)
 
     def test_lists(self):
         def run(r):
@@ -126,7 +126,7 @@ class GrenadeResponse(unittest.TestCase):
                 self.assertEqual((r.rd(base), r.rd(base + 4), r.rd(base + 20)), (0, 0, base + 16))
             return memory(r, active, 56), memory(r, responders, 32), r.trace
 
-        self.check('Lists', run)
+        self.check(run)
 
     def test_score(self):
         def run(r):
@@ -150,7 +150,7 @@ class GrenadeResponse(unittest.TestCase):
             (FIRST, 200, 1, 165), (SECOND, 143, 1, 176), (0, 144, 1, 0), (FIRST, 1, 0, 0)
         ]:
             with self.subTest(assigned=assigned, distance=distance, support=support):
-                self.check('Score', run)
+                self.check(run)
 
     def test_start(self):
         def run(r):
@@ -176,4 +176,4 @@ class GrenadeResponse(unittest.TestCase):
 
         for event, present in [(176, 1), (174, 1), (165, 0)]:
             with self.subTest(event=event, present=present):
-                self.check('Start', run)
+                self.check(run)
