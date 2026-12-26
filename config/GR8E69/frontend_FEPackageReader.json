@@ -1,0 +1,264 @@
+{
+  "id": "frontend_FEPackageReader",
+  "source": "src/frontend/FEPackageReader.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800521d8",
+      "size": 11840
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802980b4",
+      "size": 560
+    }
+  ],
+  "functions": [
+    {
+      "name": "__15FEPackageReader",
+      "address": "0x800521d8",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "_._15FEPackageReader",
+      "address": "0x80052208",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "Reset__15FEPackageReader",
+      "address": "0x80052230",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Load__15FEPackageReaderPCvP15FEGameInterfaceP7FEnginebN24",
+      "address": "0x80052264",
+      "size": 320,
+      "binding": 1
+    },
+    {
+      "name": "FindChild__15FEPackageReaderP7FEChunkUl",
+      "address": "0x800523a4",
+      "size": 216,
+      "binding": 1
+    },
+    {
+      "name": "GetTypeSize__15FEPackageReaderUl",
+      "address": "0x8005247c",
+      "size": 124,
+      "binding": 1
+    },
+    {
+      "name": "ReadTypeSizes__15FEPackageReader",
+      "address": "0x800524f8",
+      "size": 124,
+      "binding": 1
+    },
+    {
+      "name": "ReadHeaderChunk__15FEPackageReader",
+      "address": "0x80052574",
+      "size": 380,
+      "binding": 1
+    },
+    {
+      "name": "ReadReferencedPackagesChunk__15FEPackageReader",
+      "address": "0x800526f0",
+      "size": 444,
+      "binding": 1
+    },
+    {
+      "name": "ReadLibraryRefsChunk__15FEPackageReader",
+      "address": "0x800528ac",
+      "size": 316,
+      "binding": 1
+    },
+    {
+      "name": "ReadResourceChunk__15FEPackageReader",
+      "address": "0x800529e8",
+      "size": 780,
+      "binding": 1
+    },
+    {
+      "name": "ReadPackageResponseChunk__15FEPackageReader",
+      "address": "0x80052cf4",
+      "size": 116,
+      "binding": 1
+    },
+    {
+      "name": "ReadObjectChunk__15FEPackageReader",
+      "address": "0x80052d68",
+      "size": 1048,
+      "binding": 1
+    },
+    {
+      "name": "CreateObject__15FEPackageReaderUl",
+      "address": "0x80053180",
+      "size": 716,
+      "binding": 1
+    },
+    {
+      "name": "ReadObjectTags__15FEPackageReaderP5FETagUl",
+      "address": "0x8005344c",
+      "size": 1224,
+      "binding": 1
+    },
+    {
+      "name": "ProcessStringTag__15FEPackageReaderP5FETag",
+      "address": "0x80053914",
+      "size": 488,
+      "binding": 1
+    },
+    {
+      "name": "ProcessImageTag__15FEPackageReaderP5FETag",
+      "address": "0x80053afc",
+      "size": 68,
+      "binding": 1
+    },
+    {
+      "name": "ProcessListBoxTag__15FEPackageReaderP5FETag",
+      "address": "0x80053b40",
+      "size": 1308,
+      "binding": 1
+    },
+    {
+      "name": "ProcessCodeListBoxTag__15FEPackageReaderP5FETag",
+      "address": "0x8005405c",
+      "size": 644,
+      "binding": 1
+    },
+    {
+      "name": "ReadScriptTags__15FEPackageReaderP5FETagUl",
+      "address": "0x800542e0",
+      "size": 2132,
+      "binding": 1
+    },
+    {
+      "name": "ReadMessageResponseTags__15FEPackageReaderP5FETagUlb",
+      "address": "0x80054b34",
+      "size": 592,
+      "binding": 1
+    },
+    {
+      "name": "ReadMessageTargetListChunk__15FEPackageReader",
+      "address": "0x80054d84",
+      "size": 516,
+      "binding": 1
+    },
+    {
+      "name": "FindReferencedObject__15FEPackageReaderUlPP8FEObjectPP9FEPackage",
+      "address": "0x80054f88",
+      "size": 144,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__builtin_delete": "0x801a8990",
+    "Startup__9FEPackageP15FEGameInterface": "0x80051020",
+    "DWI_alloc": "0x801a8670",
+    "__9FEPackage": "0x80050d38",
+    "SetName__6FENodePCc": "0x80049700",
+    "SetFilename__9FEPackagePCc": "0x80050fac",
+    "__builtin_new": "0x801a8910",
+    "__6FENode": "0x8004966c",
+    "AddNode__9FEMinListP9FEMinNodeT1": "0x80049790",
+    "FindLibraryPackage__C7FEngineUl": "0x8004d350",
+    "LoadPackage__7FEnginePCvb": "0x8004cdf4",
+    "__builtin_vec_delete": "0x801a89b0",
+    "AddToLibraryList__7FEngineP9FEPackage": "0x8004d300",
+    "SetNumLibraryRefs__9FEPackageUl": "0x80051f24",
+    "memcpy": "0x802665e8",
+    "SetCount__11FEButtonMapUl": "0x80045808",
+    "RecalculateCummulative__9FEListBox": "0x8004a7e4",
+    "FillAllCells__13FECodeListBox": "0x80046378",
+    "FindScript__C8FEObjectUl": "0x80050428",
+    "SetCurrentScript__8FEObjectP8FEScript": "0x800507b4",
+    "FEKeyInterp__FP8FEScriptUclP8FEObject": "0x80047d8c",
+    "__8FEObject": "0x8004ff9c",
+    "_vt.8FEString": "0x802e13e8",
+    "__12FEWideString": "0x800568ec",
+    "__9FEListBox": "0x80049a08",
+    "__13FECodeListBox": "0x80045cac",
+    "_vt.7FEGroup": "0x802e1160",
+    "_vt.9FEMinList": "0x802e1180",
+    "_vt.7FEImage": "0x802e13a8",
+    "_vt.7FEMovie": "0x802e13c8",
+    "_vt.14FEColoredImage": "0x802e1388",
+    "_vt.11FEAnimImage": "0x802e1368",
+    "_vt.13FESimpleImage": "0x802e1348",
+    "SetDataSize__8FEObjectUl": "0x80050344",
+    "SetName__8FEObjectPCc": "0x8005039c",
+    "__7FEGroupRC7FEGroupbT2": "0x80047a7c",
+    "FindObjectByGUID__9FEPackageUl": "0x800512c8",
+    "SetLength__12FEWideStringUl": "0x80056b64",
+    "__as__12FEWideStringPCs": "0x80056a60",
+    "SetLabel__8FEStringPCc": "0x80055ea0",
+    "_8FEString.pLabelCallback": "0x802c1810",
+    "SetNumColumns__9FEListBoxUl": "0x80049b54",
+    "SetNumRows__9FEListBoxUl": "0x80049d1c",
+    "SetAutoWrap__9FEListBoxb": "0x8004a5cc",
+    "IncrementCellByColumn__9FEListBox": "0x80049fb4",
+    "__7FEColorUl": "0x800566b4",
+    "GetPCellData__9FEListBoxUlUl": "0x8004a8c8",
+    "__opUl__C7FEColor": "0x800566dc",
+    "SetCellType__9FEListBoxUl": "0x80049ea0",
+    "SetCellString__9FEListBoxPCs": "0x80049f18",
+    "Initialize__13FECodeListBoxUlUl": "0x80046100",
+    "AllocateStrings__13FECodeListBoxUlUl": "0x80046648",
+    "SetCellJustification__13FECodeListBoxUlUlUlUlUl": "0x800478b8",
+    "SetCellColor__13FECodeListBoxUlUlUlUlUl": "0x80047768",
+    "SetCellScale__13FECodeListBoxUlUlRC7FEPointUlUl": "0x80047808",
+    "_vt.9FEMinNode": "0x802e11c8",
+    "__nw__8FEScriptUi": "0x80055550",
+    "_vt.8FEScript": "0x802e1438",
+    "Init__8FEScript": "0x80055208",
+    "SetName__8FEScriptPCc": "0x8005578c",
+    "SetTrackCount__8FEScriptl": "0x80055818",
+    "FindTrack__C8FEScript18FEKeyTrack_Indices": "0x80055968",
+    "__builtin_vec_new": "0x801a8950",
+    "_vt.9FEKeyNode": "0x802e11b0",
+    "_vt.9FERefList": "0x802e1408",
+    "FindType__9FETypeLibUl": "0x800564e8",
+    "FindNode__C9FEMinListUl": "0x800498b4",
+    "__as__10FEKeyTrackR10FEKeyTrack": "0x80048df0",
+    "Purge__9FERefList": "0x8027872c",
+    "ReferenceList__9FERefListP9FERefList": "0x80055018",
+    "__nw__9FEKeyNodeUi": "0x80048f5c",
+    "AddNode__9FERefListP9FEMinNodeT1": "0x800550a0",
+    "SetCount__11FEEventListl": "0x800479a4",
+    "_vt.17FEMessageResponse": "0x802e1248",
+    "FindResponse__C8FEObjectUl": "0x800507e0",
+    "__nw__17FEMessageResponseUi": "0x8004c060",
+    "PurgeResponses__17FEMessageResponse": "0x8004c298",
+    "SetCount__17FEMessageResponseUl": "0x8004c314",
+    "SetParam__10FEResponsePCc": "0x8004bf3c",
+    "Allocate__15FEMsgTargetListUl": "0x8004c584",
+    "AppendTarget__15FEMsgTargetListP8FEObject": "0x8004c640",
+    "FindLibraryReference__C9FEPackageUl": "0x80051ffc"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "FEPackageReader.cpp",
+  "original_file_index": 331
+}

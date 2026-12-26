@@ -195,11 +195,11 @@ the table keeps the original measurements.
 | `frontend_FEObject` | 1 | 340 | 80.29% | 167 |
 | `frontend_FEPackage` | 1 | 516 | 75.39% | 320 |
 | `frontend_FEPackage` | 1 | 484 | 36.00% | 342 |
-| `fereader_findchild` | 1 | 216 | 83.52% | 66 |
-| `fereader_list_tags` | 2 | 1,952 | 50.70% | 1,432 |
-| `fereader_message_targets` | 1 | 516 | 78.39% | 382 |
-| `fereader_readtypes` | 1 | 124 | 90.00% | 68 |
-| `fereader_referenced_packages` | 1 | 444 | 81.37% | 316 |
+| `frontend_FEPackageReader` | 1 | 216 | 83.52% | 66 |
+| `frontend_FEPackageReader` | 2 | 1,952 | 50.70% | 1,432 |
+| `frontend_FEPackageReader` | 1 | 516 | 78.39% | 382 |
+| `frontend_FEPackageReader` | 1 | 124 | 90.00% | 68 |
+| `frontend_FEPackageReader` | 1 | 444 | 81.37% | 316 |
 | `frontend_FEPackage` | 1 | 316 | 56.11% | 267 |
 | `frontend_FEMessageResponse` | 1 | 144 | 35.47% | 103 |
 | `frontend_FEScript` | 1 | 556 | 59.46% | 339 |

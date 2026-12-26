@@ -447,7 +447,7 @@ class LifecycleTests(unittest.TestCase):
         self.cases('frontend_FELocalizer', itertools.product(['empty', 'wrong_header', 'no_languages', 'valid'], [0, 1, 3], [0, 1]), locale)
 
     def test_script_tags(self):
-        self.cases('fereader_script_tags', itertools.product(['new', 'found', 'insert'], [0, 1], [0, 1], range(4)), script_tags)
+        self.cases('frontend_FEPackageReader', itertools.product(['new', 'found', 'insert'], [0, 1], [0, 1], range(4)), script_tags)
 
     def test_package_commands(self):
         cases = [(codes, mask, priority, parent, ok) for codes, mask, priority, parent, ok in itertools.product([[1], [2], [3], [4], [8], [3, 1, 2, 4, 8], [0]], [0, 1, 2, 4, 8, 15], [-1, 0, 4], [0, 1], [0, 1]) if ok or not any(c & 3 == 3 for c in codes)]

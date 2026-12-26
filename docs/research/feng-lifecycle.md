@@ -147,7 +147,7 @@ the table keeps the original measurements.
 | `fengine_update` | 1 | 752 | 84.04% | 618 |
 | `frontend_FEPackage` | 2 | 628 | 97.22% | 175 |
 | `frontend_FEPackage` | 1 | 1,144 | 95.02% | 90 |
-| `fereader_script_tags` | 1 | 2,132 | 33.18% | 1,855 |
+| `frontend_FEPackageReader` | 1 | 2,132 | 33.18% | 1,855 |
 | `frontend_FETypeLib` | 1 | 452 | 74.21% | 333 |
 | `frontend_FETypeLib` | 1 | 216 | 63.30% | 192 |
 

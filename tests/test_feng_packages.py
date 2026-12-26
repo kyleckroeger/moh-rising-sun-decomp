@@ -549,10 +549,10 @@ class FEngPackages(unittest.TestCase):
         self.cases("frontend_FEEvent", itertools.product([0, 1, 3], [0, 1, 2, 5]), event_count)
 
     def test_find_child(self):
-        self.cases("fereader_findchild", itertools.product([[], [0], [0, 4, 12]], [9, 10, 11, 12, 99]), find_child)
+        self.cases("frontend_FEPackageReader", itertools.product([[], [0], [0, 4, 12]], [9, 10, 11, 12, 99]), find_child)
 
     def test_read_types(self):
-        self.cases("fereader_readtypes", itertools.product([False, True], [0, 8, 17, 32]), read_types)
+        self.cases("frontend_FEPackageReader", itertools.product([False, True], [0, 8, 17, 32]), read_types)
 
     def test_branch(self):
         self.cases("frontend_FEMessageResponse", [(ids, start) for ids in [[0x300], [0x300, 0, 0x500, 0x501], [0x301, 0x300, 0x500, 0x501, 0x501], [0x300, 0, 0]] for start in range(len(ids))], branch)
@@ -595,16 +595,16 @@ class FEngPackages(unittest.TestCase):
         self.cases("frontend_FEObject", itertools.product([False, True], [0, 1, 2], [0, 1]), object_constructor)
 
     def test_list_tags(self):
-        self.cases("fereader_list_tags", [(code, tag, first) for code, tags in [(False, [0, 0x644c, 0x634c, 0x724c, 0x6343, 0x5443, 0x7443, 0x774c, 0x734c, 0x764c, 0x7243, 0x7343, 0x6943]), (True, [0, 0x444c, 0x4953, 0x6343, 0x6a4c, 0x744c, 0x764c, 0x7343])] for tag, first in itertools.product(tags, [False, True])], reader_list_tag)
+        self.cases("frontend_FEPackageReader", [(code, tag, first) for code, tags in [(False, [0, 0x644c, 0x634c, 0x724c, 0x6343, 0x5443, 0x7443, 0x774c, 0x734c, 0x764c, 0x7243, 0x7343, 0x6943]), (True, [0, 0x444c, 0x4953, 0x6343, 0x6a4c, 0x744c, 0x764c, 0x7343])] for tag, first in itertools.product(tags, [False, True])], reader_list_tag)
 
     def test_resources(self):
         self.cases("frontend_FEPackage", itertools.product([0, 1, 3], [0, 1, 2]), resources)
 
     def test_referenced(self):
-        self.cases("fereader_referenced_packages", itertools.product(["missing", "existing", "no_data", "load_fail", "loaded"], [0, 1]), referenced)
+        self.cases("frontend_FEPackageReader", itertools.product(["missing", "existing", "no_data", "load_fail", "loaded"], [0, 1]), referenced)
 
     def test_message_targets(self):
-        self.cases("fereader_message_targets", itertools.product(["missing", "empty", "targets"], [0, 1, 3]), message_targets)
+        self.cases("frontend_FEPackageReader", itertools.product(["missing", "empty", "targets"], [0, 1, 3]), message_targets)
 
     def test_render(self):
         self.cases("fengine_render", itertools.product([0, 1, 2], [0, 1]), render)
