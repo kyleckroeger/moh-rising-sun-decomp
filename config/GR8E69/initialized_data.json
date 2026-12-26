@@ -110,7 +110,6 @@
     ".data._vt.9IObserver": ["0x802e9aa0", 48],
     ".data._vt.8ISubject": ["0x802e9ad0", 40],
     ".data._vt.13IDestructible": ["0x802e9af8", 40],
-    ".data._vt.14SoundEntryPool": ["0x802eae38", 24],
     ".data._vt.10CPauseMenu": ["0x802eaf98", 56],
     ".data._vt.18HandlerSplitScreen": ["0x802eb1b8", 64],
     ".data._vt.16HandlerMPProfile.Q211CMemoryCard8ScanTask": ["0x802eb1f8", 32],

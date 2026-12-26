@@ -732,10 +732,6 @@ end_table _vt.13IDestructible
 
 # Sound and game
 
-begin_table _vt.14SoundEntryPool
-    method _._14SoundEntryPool
-end_table _vt.14SoundEntryPool
-
 # User interface and memory card
 
 begin_table _vt.10CPauseMenu
