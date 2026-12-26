@@ -7,7 +7,6 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates",
     "-fno-static-dtors",
     "-DGAME_WHOLE_FILE"
   ],
@@ -71,6 +70,18 @@
       "name": ".gnu.linkonce.t.Compare__6AnimIDPCvT1",
       "address": "0x8027c94c",
       "size": 32,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.max__H1Zf_X01X01_X01",
+      "address": "0x8027c8e8",
+      "size": 24,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.min__H1Zf_X01X01_X01",
+      "address": "0x8027c900",
+      "size": 24,
       "target_name": ".text"
     }
   ],
@@ -172,6 +183,18 @@
       "binding": 0
     },
     {
+      "name": "max__H1Zf_X01X01_X01",
+      "address": "0x8027c8e8",
+      "size": 24,
+      "binding": 1
+    },
+    {
+      "name": "min__H1Zf_X01X01_X01",
+      "address": "0x8027c900",
+      "size": 24,
+      "binding": 1
+    },
+    {
       "name": "_._Q24EALA8Resource",
       "address": "0x8027c918",
       "size": 52,
@@ -199,11 +222,9 @@
     "__builtin_delete": "0x801a8990",
     "NewFnAnim__CQ28EAGLAnim8AnimBanki": "0x801ee114",
     "_Q28EAGLAnim17MemoryPoolManager.gMemoryManager": "0x802d2e5c",
-    "max__H1Zf_X01X01_X01": "0x8027c8e8",
     "__Q28EAGLAnim8BoneMaskb": "0x801edd98",
     "SetAll__Q28EAGLAnim8BoneMaskb": "0x801ede24",
-    "GetStillPose__CQ28EAGLAnim8SkeletonPfPCQ28EAGLAnim8BoneMask": "0x801ec810",
-    "min__H1Zf_X01X01_X01": "0x8027c900"
+    "GetStillPose__CQ28EAGLAnim8SkeletonPfPCQ28EAGLAnim8BoneMask": "0x801ec810"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

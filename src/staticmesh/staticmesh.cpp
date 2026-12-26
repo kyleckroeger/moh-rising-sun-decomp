@@ -29,6 +29,7 @@
 #include "Toilet.h"
 #include "ToiletExtension.h"
 #include "MeshMaterialVariables.h"
+#include "MinMax.h"
 
 extern "C" int sprintf(char *, const char *, ...);
 
@@ -384,8 +385,6 @@ void CStaticMesh::GetCenter(CVector3 &center) const {
 }
 
 static const float kLimit = 3.402823466e+38F;
-template <class T> T min(T, T);
-template <class T> T max(T, T);
 
 void CStaticMesh::GetBasis(CVector3 &right, CVector3 &up, CVector3 &front) const {
     struct Bounds {

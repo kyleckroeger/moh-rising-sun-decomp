@@ -52,22 +52,20 @@ unknown.
 
 ## Shared clamp template instances
 
-Two additional template instances outside the original `MathFun.cpp` interval
-now match: `MathFunClamp<float>` at `0x8027aa30` (40 bytes) and
-`MathFunClamp<int>` at `0x80283878` (36 bytes). Their original symbols encode
-by-value arguments and return type. The [EA reference comparison](research/ea-shared-code.md)
+Two template instances lie among the weak functions at the end of the code:
+`MathFunClamp<float>` at `0x8027aa30` (40 bytes), which `anim_texture.cpp` was the
+first file to emit, and `MathFunClamp<int>` at `0x80283878` (36 bytes), which only
+`input.cpp` uses. Those files own them. The original symbols encode by-value
+arguments and return type. The [EA reference comparison](research/ea-shared-code.md)
 found the same instance names and sizes in both related games; the bodies were
 reconstructed independently from GR8E69.
 
-`include/game/MathFun.h` supplies one shared template for both explicit
-instantiations. Values below the lower bound return that bound immediately.
+`include/game/MathFun.h` supplies one shared template for both. Values below the lower bound return that bound immediately.
 Otherwise the upper comparison returns the input when it is less than or equal
 to the upper bound, and returns the upper bound for greater or unordered inputs.
 This preserves the original floating-point comparisons, including NaNs and the
 branch behavior when the bounds are reversed. No generic `std::clamp` substitute
-or per-type specialization is used. Both complete objects contain only code and
-use the standard ProDG 3.8.1 game profile. These 76 bytes are separate from the
-1,448 accepted bytes in the original MathFun interval above.
+or per-type specialization is used.
 
 ## Compiler profile and uncertainty
 

@@ -12,8 +12,7 @@
 #include "TARExtension.h"
 #include "ShapeFile.h"
 #include "AnimShape.h"
-
-template <class T> T MathFunClamp(T, T, T);
+#include "MathFun.h"
 
 _STL::map<int, AnimShape::InitParams> AnimShape::ms_initMap;
 

@@ -73,6 +73,12 @@
       "address": "0x8027aa58",
       "size": 176,
       "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.MathFunClamp__H1Zf_X01X01X01_X01",
+      "address": "0x8027aa30",
+      "size": 40,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -257,6 +263,12 @@
       "binding": 1
     },
     {
+      "name": "MathFunClamp__H1Zf_X01X01X01_X01",
+      "address": "0x8027aa30",
+      "size": 40,
+      "binding": 1
+    },
+    {
       "name": "find__H2ZPPQ24EAGL3TARZPQ24EAGL3TAR_4_STLX01X01RCX11_X01",
       "address": "0x8027aa58",
       "size": 176,
@@ -270,7 +282,6 @@
     "SHAPE_depth": "0x80206adc",
     "SHAPE_size": "0x80206d78",
     "__builtin_delete": "0x801a8990",
-    "MathFunClamp__H1Zf_X01X01X01_X01": "0x8027aa30",
     "SwapShape__Q24EAGL3TARPC5SHAPE": "0x801e0dfc",
     "__builtin_new": "0x801a8910",
     "memmove": "0x8026668c"

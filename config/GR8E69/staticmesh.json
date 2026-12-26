@@ -348,8 +348,6 @@
     "GetMemoryImageSize__CQ212EAGLInternal8BitField": "0x801eb7c4",
     "GetBit__CQ212EAGLInternal8BitFieldi": "0x801eb78c",
     "SetClampMode__Q24EAGL3TARQ24EAGL9ClampMode": "0x801e0b6c",
-    "min__H1Zf_X01X01_X01": "0x8027c900",
-    "max__H1Zf_X01X01_X01": "0x8027c8e8",
     "GetFrameCount__Fv": "0x80168a40",
     "Update__9AnimShapef": "0x8006a8d8",
     "Update__12MaterialAnimf": "0x8006c3cc",
@@ -379,6 +377,8 @@
     "_Rotate_right__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
     "_Rebalance__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
     "_M_decrement__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base",
-    "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base"
+    "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base",
+    "min__H1Zf_X01X01_X01",
+    "max__H1Zf_X01X01_X01"
   ]
 }

@@ -8,10 +8,10 @@
 #include "GameSettingsViews.h"
 #include "Shell.h"
 #include "ShellManager.h"
+#include "MathFun.h"
 
 extern "C" int PAD_scan(int);
 extern "C" float powf(float, float);
-template <class T> T MathFunClamp(T, T, T);
 float TurnRateToTurnRateMultiplier(float);
 
 int g_bPadInput_RampFromZero = 1;

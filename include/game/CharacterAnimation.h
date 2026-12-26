@@ -2,10 +2,9 @@
 #ifndef MOH_CHARACTERANIMATION_H
 #define MOH_CHARACTERANIMATION_H
 extern "C" void *DWI_alloc(const char *, int, int);
+#include "MinMax.h"
 #include "EAGLAnim/AnimCore.h"
 #include "EAGLAnim/AnimBank.h"
 #include "CharacterTask.h"
 #include "EAGLDynamicLoader.h"
-template <class T> T max(T a, T b);
-template <class T> T min(T a, T b);
 #endif
