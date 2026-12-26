@@ -31,8 +31,6 @@ storage g_curShot
 storage g_curSamplesPerPixel
 storage g_poissonDiscSamples
 storage g_poissonNumSamples
-storage g_pCDB1
-storage g_pCDB2
 storage g_CurrentSeed
 storage g_pStateObj
 storage g_bReady_802c1c08

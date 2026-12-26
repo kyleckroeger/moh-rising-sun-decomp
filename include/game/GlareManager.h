@@ -3,7 +3,9 @@
 // modelled beyond the members these fragments read.
 #ifndef GAME_GLARE_MANAGER_H
 #define GAME_GLARE_MANAGER_H
+#ifndef GAME_WHOLE_FILE
 #pragma interface
+#endif
 #include "TARExtension.h"
 #include "SceneNode.h"
 #include "Toilet.h"
@@ -54,8 +56,8 @@ class CGlare : public IMovingSceneNode {
     static CGlare *Create(int, bool);
     void Draw(CDrawContext &);
     int IsVisible(CDrawContext &) const;
-    unsigned int IsDrawEnabled() const;
-    void SetPosition(const CVector3 &);
+    unsigned int IsDrawEnabled() const { return drawEnabled; }
+    void SetPosition(const CVector3 &point) { position = point; }
     unsigned char unknown38[8];
     CVector3 position; // +0x40
     unsigned int drawEnabled;
@@ -63,7 +65,9 @@ class CGlare : public IMovingSceneNode {
     unsigned char unknown58[0x60 - 0x58];
     CGlare *next; // +0x60
     unsigned char unknown64[0x70 - 0x64];
+#ifndef GAME_WHOLE_FILE
     void *operator new(unsigned int, void *p) { return p; }
+#endif
 };
 
 typedef char GlarePoolStride[sizeof(CGlare) == 0x70 ? 1 : -1];

@@ -335,8 +335,6 @@
     ".data.g_curSamplesPerPixel": ["0x802c16d4", 4],
     ".data.g_poissonDiscSamples": ["0x802c16dc", 4],
     ".data.g_poissonNumSamples": ["0x802c16e0", 4],
-    ".data.g_pCDB1": ["0x802c1bc0", 4],
-    ".data.g_pCDB2": ["0x802c1bc4", 4],
     ".data.g_CurrentSeed": ["0x802c1c00", 4],
     ".data.g_pStateObj": ["0x802c1c04", 4],
     ".data.g_bReady_802c1c08": ["0x802c1c08", 4, "g_bReady"],

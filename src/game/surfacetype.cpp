@@ -1,6 +1,6 @@
 // CSurfaceType: per-surface data from the collision databases' surface tables.
 // Which of the two databases is read depends on the second argument.
-#include "CDBObject.h"
+#include "CDB.h"
 
 // A 12-byte surface record. The flag and field names follow the accessors.
 struct SurfaceTypeRecord {
@@ -10,8 +10,8 @@ struct SurfaceTypeRecord {
     unsigned int particleCRC;
 };
 
-extern const CDB *g_pCDB1;
-extern const CDB *g_pCDB2;
+static const CDB *g_pCDB1 = 0;
+static const CDB *g_pCDB2 = 0;
 
 void CSurfaceType::InitClass(const CDB *first, const CDB *second) {
     g_pCDB1 = first;

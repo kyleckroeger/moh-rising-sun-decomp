@@ -2,17 +2,24 @@
   "id": "surfacetype",
   "source": "src/game/surfacetype.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
@@ -20,6 +27,11 @@
       "name": ".text",
       "address": "0x8005cc94",
       "size": 552
+    },
+    {
+      "name": ".data",
+      "address": "0x802c1bc0",
+      "size": 8
     }
   ],
   "functions": [
@@ -72,14 +84,7 @@
       "binding": 1
     }
   ],
-  "externals": {
-    "g_pCDB1": "0x802c1bc0",
-    "g_pCDB2": "0x802c1bc4"
-  },
-  "local_externals": [
-    "g_pCDB1",
-    "g_pCDB2"
-  ],
+  "externals": {},
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "surfacetype.cpp",
