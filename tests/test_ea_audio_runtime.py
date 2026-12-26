@@ -227,11 +227,11 @@ class AudioRuntime(unittest.TestCase):
         self.paired(ppc.built_unit("sound_salloc"), release, range(4))
 
     def test_equal_power(self):
-        self.paired(EXACT / "sound_equalpower", equal_power,
+        self.paired(EXACT / "sound_satospkr", equal_power,
                     [(16384, -16383, 0), (8192, 0, 0), (8192, 0, 8192), (32768, 49152, 36000)])
 
     def test_speaker_tables(self):
-        self.paired(ppc.built_unit("sound_satospkr_table"), speakers,
+        self.paired(ppc.built_unit("sound_satospkr"), speakers,
                     [(0,), (0x4000, 0xc000), (0x4000, 0x8000, 0xc000),
                      (0x2000, 0x6000, 0xa000, 0xe000),
                      # Exercise the branch for more than four channels with synthetic layouts.

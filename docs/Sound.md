@@ -581,7 +581,7 @@ section before consulting the player count. A positive count enables
 the table lookup with a four-byte stride. The tests cover a free slot,
 a failed platform call and a full table.
 
-[`SNDI_precalcaztospkrvol`](../src/sound/ea/satospkr_table.cpp) matches
+[`SNDI_precalcaztospkrvol`](../src/sound/ea/satospkr.cpp) matches
 1,044 code bytes at `0x80222d48` and 12 bytes of constants at `0x802bf9e4`.
 Both wrap paths load the last speaker angle first. Assigning the turn
 length and subtracting it in one expression preserves the compiler's

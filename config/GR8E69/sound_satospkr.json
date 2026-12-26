@@ -1,6 +1,6 @@
 {
-  "id": "sound_satospkr_table",
-  "source": "src/sound/ea/satospkr_table.cpp",
+  "id": "sound_satospkr",
+  "source": "src/sound/ea/satospkr.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
@@ -19,31 +19,55 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x80222d48",
-      "size": 1044
+      "address": "0x80222c60",
+      "size": 1472
     },
     {
       "name": ".rodata",
-      "address": "0x802bf9e4",
-      "size": 12
+      "address": "0x802bf9d0",
+      "size": 48
+    },
+    {
+      "name": ".bss",
+      "address": "0x8041d118",
+      "size": 28,
+      "type": 8
     }
   ],
   "functions": [
+    {
+      "name": "SNDI_equalpower__FP11SNDGAINPAIRiii",
+      "address": "0x80222c60",
+      "size": 232,
+      "binding": 1
+    },
     {
       "name": "SNDI_precalcaztospkrvol__Fv",
       "address": "0x80222d48",
       "size": 1044,
       "binding": 1
+    },
+    {
+      "name": "SNDI_aztospkrvol__FiPf",
+      "address": "0x8022315c",
+      "size": 132,
+      "binding": 1
+    },
+    {
+      "name": "SNDI_freespkrtable__Fv",
+      "address": "0x802231e0",
+      "size": 64,
+      "binding": 1
     }
   ],
   "externals": {
+    "SNDI_sin__Ff": "0x80226a9c",
+    "SNDI_cos__Ff": "0x80226a04",
     "SNDSYS_entercritical": "0x8021f948",
-    "sndaztospkr_buf": "0x8041d118",
     "sndgs": "0x804108fc",
     "SNDMEMI_allocz__Fi": "0x8021ae30",
     "SNDSYS_leavecritical": "0x8021f988",
-    "sndaztospkr": "0x8041d11c",
-    "SNDI_equalpower__FP11SNDGAINPAIRiii": "0x80222c60"
+    "SNDMEMI_free__FPv": "0x8021b034"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
