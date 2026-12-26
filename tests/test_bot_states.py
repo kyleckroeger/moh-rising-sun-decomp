@@ -44,7 +44,7 @@ class BotStates(unittest.TestCase):
             self.assertEqual([r.rd(BOT + n) for n in (0x1c80, 0x1c88, 0x1c90)], [0, 0, 0])
             return r.trace, memory(r, BOT, 0x2000)
 
-        self.check('InitStates', execute)
+        self.check('State', execute)
 
     def test_change_state(self):
         def execute(r):
@@ -74,7 +74,7 @@ class BotStates(unittest.TestCase):
             return r.trace, memory(r, BOT, 0x2000)
 
         for index, hooks in ((0, False), (2, True)):
-            self.check('ChangeState', execute)
+            self.check('State', execute)
 
     def test_process_state(self):
         def execute(r):
@@ -118,7 +118,7 @@ class BotStates(unittest.TestCase):
 
         for forced, target_set, replay in ((0, 1, False), (0, 0, True), (1, 0, False), (1, 1, False)):
             with self.subTest(forced=forced, target_set=target_set, replay=replay):
-                self.check('ProcessState', execute)
+                self.check('State', execute)
 
     def test_path_setup_and_replay(self):
         def execute(r):
@@ -153,7 +153,7 @@ class BotStates(unittest.TestCase):
             return r.trace, memory(r, BOT, 0x2000), memory(r, AI, 0x300)
 
         for replay, node, found in ((0, 0, 0), (0, DATA + 32, 1), (1, DATA + 32, 1)):
-            self.check('NewObjective', execute)
+            self.check('State', execute)
 
     def test_new_objective(self):
         def execute(r):
@@ -190,7 +190,7 @@ class BotStates(unittest.TestCase):
             return r.trace, memory(r, BOT, 0x2000)
 
         for team, weapon, objective in ((1, 0, 99), (0, 1, 2), (0, 0, 4)):
-            self.check('NewObjective', execute)
+            self.check('State', execute)
 
     def test_stealth_look(self):
         def execute(r):
@@ -217,7 +217,7 @@ class BotStates(unittest.TestCase):
             return r.trace
 
         for state in range(8):
-            self.check('StealthLook', execute)
+            self.check('State', execute)
 
     def test_goto_transitions(self):
         def execute(r):
@@ -245,7 +245,7 @@ class BotStates(unittest.TestCase):
             (3, 1, 0, 1, 6), (5, 1, 0, 0, 5), (4, 1, 0, 0, 1),
             (0, 0, 1, 0, 2), (0, 0, 1, 1, None), (0, 0, 0, 0, None),
         ):
-            self.check('StateGoto', execute)
+            self.check('State', execute)
 
     def test_teammate_selection(self):
         def execute(r):
@@ -285,7 +285,7 @@ class BotStates(unittest.TestCase):
             method = 'AssistTeammate' if assist else 'FollowTeammate'
             for same_team in (True, False):
                 with self.subTest(method=method, same_team=same_team):
-                    self.check(method, execute)
+                    self.check('State', execute)
 
     def test_cover_movement(self):
         def execute(r):
@@ -315,7 +315,7 @@ class BotStates(unittest.TestCase):
             return r.trace, memory(r, BOT, 0x2000)
 
         for index, expected in enumerate((1, 3, 1, 1, 3)):
-            self.check('CoverMovement', execute)
+            self.check('State', execute)
 
     def test_ai_init(self):
         def execute(r):
