@@ -105,7 +105,7 @@ int CBotObject::CalcAStarPath(const CVector3 &target, CAreaPathNode *node) {
     aiObject->locomotion.arbitraryPosition = target;
     int found = aiObject->areaPathFinding.SetupBotAStarPathWalk(target, node);
     field1b60 = aiObject->areaPathFinding.destination;
-    ((CAnimObjectInterface *)this)->SetMoveTarget(aiObject->locomotion.GetCurrentObjectivePosition());
+    ((CAnimObject *)this)->SetMoveTarget(aiObject->locomotion.GetCurrentObjectivePosition());
     if (found)
         aiObject->locomotion.walkType = PathWalkTypeAStar;
     else

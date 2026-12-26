@@ -89,7 +89,7 @@ void CPlayerObject::InitMultiplayer(SMPPlayerData *data, bool respawn) {
         LevelFileContentsStruct_ *bodies = TLT_FindNextResourceByType((TLTResourceID)12, 0);
         CAnimatedPlayer *animated = (CAnimatedPlayer *)g_AnimObjFactory.AllocateObject(((LevelBodyTable *)WEAPON_SET(bodies))->bodies->values[(int)data->bodyIndex], (EObjectClass)3);
         body = (int)animated;
-        ((CAnimObjectInterface *)animated)->SetScript(script);
+        ((CAnimObject *)animated)->SetScript(script);
         ((CAnimatedPlayer *)body)->SetPlayer(this);
         g_scene.Add(*(ISceneNode *)body, 0);
         *(int *)((char *)((BSObjectOwnerView *)script)->object->GetScriptData() + 28) = body;
@@ -99,7 +99,7 @@ void CPlayerObject::InitMultiplayer(SMPPlayerData *data, bool respawn) {
     int count = WEAPON_SET(resource)->weapons->count;
     for (int i = 0; i < count; i++) {
         CPlayerWeaponObject *object = AddPlayerWeapon(WEAPON_SET(resource)->weapons->values[i]);
-        if (object) ((CAnimObjectInterface *)object)->SetScript(script);
+        if (object) ((CAnimObject *)object)->SetScript(script);
     }
     if (!thrownWeapon) {
         int crc = WEAPON_SET(resource)->grenade->values[0];

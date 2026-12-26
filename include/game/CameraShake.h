@@ -50,6 +50,7 @@ namespace EAGLAnim { class Skeleton; }
 namespace EALA {
 class Task;
 namespace Character {
+#ifndef GAME_ANIMATION_TYPES
 class Skeleton {
   public:
     class Partition;
@@ -60,6 +61,7 @@ class AimModifier {
     void Init(const EAGLAnim::Skeleton *, float, float, int, int, int);
     void SetEnabled(bool);
 };
+#endif
 }
 }
 class CVolBox;

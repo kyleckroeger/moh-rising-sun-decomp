@@ -3,10 +3,6 @@
 #include "Capsule.h"
 #include "Bullet.h"
 extern "C" float sqrtf(float);
-class CClsnConstraintsBase {
-  public:
-    int SatisfyConstraints(CMatrix &, float, float, float);
-};
 void CPlayerObject::UpdateCollisionVolumes() {
     ((CVolCapsule *)worldVolume)->CVolCapsule::TransformedCopy(*(IVolume *)localVolume, localToWorld);
     CVector3 minimum, maximum;

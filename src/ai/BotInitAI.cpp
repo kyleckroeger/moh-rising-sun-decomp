@@ -9,7 +9,7 @@ extern SGraphPair Aim_Response[];
 
 void CBotObject::InitAI() {
     CSoldierObject *soldier = (CSoldierObject *)this;
-    ((CAISoldierDoodad *)soldier->aiDoodad)->Init(this);
+    soldier->aiDoodad.Init(this);
     soldier->InitAI2();
     aiObject->areaPathFinding.spline = (CSplinePath *)splineStorage;
     if (g_bUseWeaponSet)

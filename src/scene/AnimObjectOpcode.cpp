@@ -2,6 +2,7 @@
 // reference. Part of the original anim_obj.cpp; member names are descriptive. The opcode handler
 // at the end serves the choreographer: script events, sounds, head tracking, sword state and
 // controller feedback.
+#pragma implementation "AnimObject.h"
 #include "SceneObjects.h"
 #include "ObserverTypes.h"
 #include "EAGLTransform.h"
@@ -49,37 +50,37 @@ void CAnimObject::Destroy() { g_AnimObjFactory.ReleaseObject(this); }
 
 int CAnimObject::AO_OpcodeHandler::Execute(EALA::Character::Opcode &opcode) {
     int result = 1;
-    int param = (opcode.paramHigh << 16) + opcode.paramLow;
-    unsigned short duration = opcode.extra;
-    unsigned short id = opcode.id;
+    int param = (opcode.field_06 << 16) + opcode.argument;
+    unsigned short duration = *(unsigned short *)opcode.unknown_08;
+    unsigned short id = opcode.kind;
     switch (id) {
     case 0xc804:
-        ((CAnimObjectInterface *)owner)->TriggerScriptEvent(126, 0, false);
+        ((CAnimObject *)owner)->TriggerScriptEvent(126, 0, false);
         break;
     case 0xc805:
-        ((CAnimObjectInterface *)owner)->TriggerScriptEvent(128, 0, false);
+        ((CAnimObject *)owner)->TriggerScriptEvent(128, 0, false);
         break;
     case 0xc807:
-        ((CAnimObjectInterface *)owner)->TriggerScriptEvent(130, 0, false);
+        ((CAnimObject *)owner)->TriggerScriptEvent(130, 0, false);
         break;
     case 0xc808:
-        ((CAnimObjectInterface *)owner)->TriggerScriptEvent(219, 0, false);
+        ((CAnimObject *)owner)->TriggerScriptEvent(219, 0, false);
         break;
     case 0xc809:
-        ((CAnimObjectInterface *)owner)->TriggerScriptEvent(220, 0, false);
+        ((CAnimObject *)owner)->TriggerScriptEvent(220, 0, false);
         break;
     case 0xc80a:
-        ((CAnimObjectInterface *)owner)->TriggerScriptEvent(169, 0, false);
+        ((CAnimObject *)owner)->TriggerScriptEvent(169, 0, false);
         break;
     case 0xc810:
-        ((CAnimObjectInterface *)owner)->TriggerScriptEvent(238, 0, false);
+        ((CAnimObject *)owner)->TriggerScriptEvent(238, 0, false);
         break;
     case 0xc80c:
-        ((CAnimObjectInterface *)owner)->TriggerScriptEvent(180, 0, false);
+        ((CAnimObject *)owner)->TriggerScriptEvent(180, 0, false);
         break;
     case 0xca1e:
         if (param == 3)
-            ((CAnimObjectInterface *)owner)->TriggerScriptEvent(250, 0, false);
+            ((CAnimObject *)owner)->TriggerScriptEvent(250, 0, false);
         PlayEnemyMovement(0xca1e, param, owner);
         break;
     case 0xca00: case 0xca0a: case 0xca13: case 0xca16: case 0xca18: case 0xca19:
@@ -92,32 +93,32 @@ int CAnimObject::AO_OpcodeHandler::Execute(EALA::Character::Opcode &opcode) {
         PlayAnimTriggeredSound(param, owner);
         break;
     case 0xc806:
-        ((CAnimObjectInterface *)owner)->TriggerScriptEvent(129, (void *)param, false);
+        ((CAnimObject *)owner)->TriggerScriptEvent(129, (void *)param, false);
         PlayReloadSound(param, owner);
         break;
     case 0xc803:
-        ((CAnimObjectInterface *)owner)->TriggerScriptEvent(127, (void *)param, false);
+        ((CAnimObject *)owner)->TriggerScriptEvent(127, (void *)param, false);
         break;
     case 0xc80d:
-        ((CAnimObjectInterface *)owner)->AsSoldierObject()->SetHeadTrackPlayer(true);
+        ((CAnimObject *)owner)->AsSoldierObject()->SetHeadTrackPlayer(true);
         break;
     case 0xc80e:
-        ((CAnimObjectInterface *)owner)->AsSoldierObject()->SetHeadTrackPlayer(false);
+        ((CAnimObject *)owner)->AsSoldierObject()->SetHeadTrackPlayer(false);
         break;
     case 0xc811:
-        ((CAnimObjectInterface *)owner)->TriggerScriptEvent(240, (void *)(unsigned short)param, false);
+        ((CAnimObject *)owner)->TriggerScriptEvent(240, (void *)(unsigned short)param, false);
         break;
     case 0xc80b: {
         unsigned short motor = param;
         int port = 0;
-        CPlayerWeaponObject *weapon = ((CAnimObjectInterface *)owner)->AsPlayerWeaponObject();
+        CPlayerWeaponObject *weapon = ((CAnimObject *)owner)->AsPlayerWeaponObject();
         // The binary tests these flags, but both paths do the same thing; the form is inferred.
         if (g_bInMultiplayerMode || g_bCoopMultiplayer) {
             if (weapon)
-                port = ((CAnimObjectInterface *)weapon->player)->GetPlayerIndex();
+                port = ((CAnimObject *)weapon->player)->GetPlayerIndex();
         } else {
             if (weapon)
-                port = ((CAnimObjectInterface *)weapon->player)->GetPlayerIndex();
+                port = ((CAnimObject *)weapon->player)->GetPlayerIndex();
         }
         if (!duration)
             duration = 1;
@@ -125,13 +126,13 @@ int CAnimObject::AO_OpcodeHandler::Execute(EALA::Character::Opcode &opcode) {
         break;
     }
     case 0xca80:
-        ((CAnimObjectInterface *)owner)->TriggerScriptEvent(param + 356, (void *)param, false);
+        ((CAnimObject *)owner)->TriggerScriptEvent(param + 356, (void *)param, false);
         break;
     case 0xca81:
-        ((CAnimObjectInterface *)owner)->TriggerScriptEvent(138, (void *)(param == 0), false);
+        ((CAnimObject *)owner)->TriggerScriptEvent(138, (void *)(param == 0), false);
         break;
     case 0xca82:
-        ((CAnimObjectInterface *)owner)->TriggerScriptEvent(131, 0, false);
+        ((CAnimObject *)owner)->TriggerScriptEvent(131, 0, false);
         break;
     case 0xcb00:
         owner->stateDone = 1;
@@ -140,13 +141,13 @@ int CAnimObject::AO_OpcodeHandler::Execute(EALA::Character::Opcode &opcode) {
         owner->stateDone = 0;
         break;
     case 0xcb02:
-        ((CAnimObjectInterface *)owner)->OnSwordDraw();
+        ((CAnimObject *)owner)->OnSwordDraw();
         break;
     case 0xcb03:
-        ((CAnimObjectInterface *)owner)->OnSwordSheath();
+        ((CAnimObject *)owner)->OnSwordSheath();
         break;
     case 0xcb04:
-        ((CAnimObjectInterface *)owner)->TriggerScriptEvent(472, 0, false);
+        ((CAnimObject *)owner)->TriggerScriptEvent(472, 0, false);
         break;
     case 0xc80f:
     case 0xc900:

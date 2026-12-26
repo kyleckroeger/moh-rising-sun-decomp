@@ -11,7 +11,7 @@ static const char nameProp[] __attribute__((section(".rodata.name_prop"), aligne
 static const char nameGun[] __attribute__((section(".rodata.name_gun"), aligned(4))) = { 'J', 'O', '_', 'g', 'u', 'n', 0 };
 
 void CSoldierObject::RemoveWeapons() {
-    CAnimObjectInterface *self = (CAnimObjectInterface *)this;
+    CAnimObject *self = (CAnimObject *)this;
     self->DetachObject((char *)nameLeftHand);
     self->DetachObject((char *)nameRightHand);
     self->DetachObject((char *)nameProp);

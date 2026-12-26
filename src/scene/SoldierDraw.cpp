@@ -29,11 +29,10 @@ void CSoldierObject::Draw(CDrawContext &context) {
     }
     CMatrix *saved = context.modelView;
     context.modelView = &anim->transform;
-    CObjectFadeManager &fade = *(CObjectFadeManager *)fadeStorage;
     if (fade.AreFading())
-        SetScale(*(CCharacterShadow *)shadowStorage, fade.GetShadowAlphaScale());
+        SetScale(shadow, fade.GetShadowAlphaScale());
     if (!g_cheats.unknown_2c) {
-        anim->Draw(context);
+        CAnimObject::Draw(context);
         int present = 1;
         if (!headMesh)
             present = 0;
@@ -117,5 +116,5 @@ void CSoldierObject::Draw(CDrawContext &context) {
     context.modelView = saved;
     mmgFired = 0;
     mountedGun = 0;
-    ((CCharacterShadow *)shadowStorage)->CCharacterShadow::Draw(context);
+    shadow.CCharacterShadow::Draw(context);
 }

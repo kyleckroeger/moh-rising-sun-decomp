@@ -3,8 +3,8 @@
 #include "SceneObjects.h"
 
 void CSoldierObject::FadeOut(float duration) {
-    ((CObjectFadeManager *)fadeStorage)->StartFadeOut(duration, 0.5f);
+    fade.StartFadeOut(duration, 0.5f);
     ((CAnimObject *)this)->velocity.Zero();
 }
 
-float CSoldierObject::FadeValue() const { return ((CObjectFadeManager *)fadeStorage)->FadeValue(); }
+float CSoldierObject::FadeValue() const { return fade.FadeValue(); }

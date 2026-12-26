@@ -127,7 +127,7 @@ void CSoldierObject::HandleBulletCollision(CBullet *bullet, const CCollision &co
         if (g_bInMultiplayerMode && g_GameSettings.profile->field_32074 >= 0 && g_bTeamDM &&
             firer->AsMovingNode()->GetTeam() == ((IMovingSceneNode *)this)->GetTeam())
             info->damage = 0.0f;
-        BSObjectTriggerEvent(scriptObject, 40, info, 0, false);
+        BSObjectTriggerEvent(script, 40, info, 0, false);
         if (firer && firer->AsPlayerObject() && !(firer->AsPlayerObject()->pathFlags & 0x8000) &&
             ((ISceneNode *)this)->GetAIObject() && ((ISceneNode *)this)->GetAIObject()->team == 2 &&
             info->hitCount <= 1) {

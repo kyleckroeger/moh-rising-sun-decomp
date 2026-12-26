@@ -15,8 +15,8 @@ static inline void SetSub(CVector3 &r, const CVector3 &a, const CVector3 &b) {
 
 void CSoldierObject::UpdateCollisionVolumes() {
     CMatrix &transform = ((CAnimObject *)this)->transform;
-    ((CVolSphere *)worldVolumeType1)->CVolSphere::TransformedCopy(*(IVolume *)localVolumeType1, transform);
-    ((CVolSphere *)worldVolumeType2)->CVolSphere::TransformedCopy(*(IVolume *)localVolumeType2, transform);
+    worldVolumeType1.TransformedCopy(localVolumeType1, transform);
+    worldVolumeType2.TransformedCopy(localVolumeType2, transform);
 }
 
 int CSoldierObject::Constrain(float) {
@@ -24,7 +24,7 @@ int CSoldierObject::Constrain(float) {
     if (collidedThisFrame || self->attached)
         return 1;
     CVector3 start = self->transform.GetPos();
-    int satisfied = ((CClsnConstraintsBase *)&clsnConstraints)->SatisfyConstraints(self->transform, 1.0f, 1.0f, 1.0f);
+    int satisfied = constraints.SatisfyConstraints(self->transform, 1.0f, 1.0f, 1.0f);
     CVector3 moved;
     CVector3 end = self->transform.GetPos();
     SetSub(moved, end, start);

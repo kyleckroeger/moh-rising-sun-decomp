@@ -28,7 +28,7 @@ void CAnimObject::UpdateAnimation(float dt) {
     float inverse = 1.0f / dt;
     animMoved = 0;
     poseEvaluated = done;
-    if (!hurtlingState && !hurtlingBlocked) {
+    if (!hurtling && !hurtlingBlocked) {
         float s = scale;
         velocity.x = (animMoveScale * velocity.x + animMove.x) * s * inverse;
         velocity.y = (animMoveScale * velocity.y + animMove.y) * s * inverse;
@@ -46,5 +46,5 @@ void CAnimObject::UpdateAnimation(float dt) {
     float s = scale;
     min *= s;
     max *= s;
-    ((CAnimObjectInterface *)this)->UpdateLocalBoundingVolume((ISceneNode::EVolumeType)3, min, max);
+    UpdateLocalBoundingVolume((ISceneNode::EVolumeType)3, min, max);
 }

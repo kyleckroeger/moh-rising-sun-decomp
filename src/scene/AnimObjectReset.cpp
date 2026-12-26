@@ -16,7 +16,7 @@ EClsnId CAnimObject::GetCollisionId() const { return (EClsnId)collisionId; }
 
 void CAnimObject::Reset() {
     transform.GetSlot(0);
-    hurtling = 0;
+    onGround = 0;
     yaw = 0.0f;
 }
 

@@ -24,7 +24,7 @@ int CSoldierObject::SetAnimationState(const char *name, int value, Partition par
     switch (partition) {
     case Partition3: {
         EALA::Character::Choreographer *choreographer = (EALA::Character::Choreographer *)((CAnimObject *)this)->choreographer;
-        lowerState.value = value;
+        lowerState.event = value;
         lowerState.owner = this;
         choreographer->SetState(name, (EALA::Task *)&lowerState, 0.25f, (EALA::Character::Skeleton::Partition *)m_partitionLower);
         choreographer->Enable((EALA::Character::Skeleton::Partition *)m_partitionLower);
@@ -32,15 +32,15 @@ int CSoldierObject::SetAnimationState(const char *name, int value, Partition par
     }
     case Partition2: {
         EALA::Character::Choreographer *choreographer = (EALA::Character::Choreographer *)((CAnimObject *)this)->choreographer;
-        upperState.value = value;
+        upperState.event = value;
         upperState.owner = this;
         choreographer->SetState(name, (EALA::Task *)&upperState, 0.25f, (EALA::Character::Skeleton::Partition *)m_partitionUpper);
         choreographer->Enable((EALA::Character::Skeleton::Partition *)m_partitionUpper);
         break;
     }
     default:
-        ((CAnimObject *)this)->stateValue = value;
-        ((CAnimObject *)this)->stateOwner = (CAnimObject *)this;
+        ((CAnimObject *)this)->stateTask.event = value;
+        ((CAnimObject *)this)->stateTask.owner = (CAnimObject *)this;
         ((EALA::Character::Choreographer *)((CAnimObject *)this)->choreographer)->SetState(name, (EALA::Task *)&((CAnimObject *)this)->stateTask, 0.25f, 0);
         break;
     }

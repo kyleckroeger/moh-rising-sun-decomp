@@ -4,7 +4,7 @@
 
 void CAnimObject::SetLightVolumeTransitionDuration(float duration) { lightVolumes.transitionDuration = duration; }
 int CAnimObject::AttachObject(CStaticObject *, char *, int) { return 0; }
-int CAnimObject::DetachObject(char *) { return 0; }
+CStaticObject *CAnimObject::DetachObject(char *) { return 0; }
 int CAnimObject::GetAttachPointMatrix(char *, CMatrix *) { return 0; }
 void CAnimObject::OnSwordDraw() {}
 void CAnimObject::OnSwordSheath() {}
@@ -21,4 +21,4 @@ void CAnimObject::Rotate(const CVector3 &, float) {}
 void CAnimObject::Pitch(float) {}
 void CAnimObject::Roll(float) {}
 void CAnimObject::SetBasis(const CVector3 &, const CVector3 &, const CVector3 &) {}
-void *CAnimObject::GetSkeleton() { return skeleton; }
+EALA::Character::Skeleton *CAnimObject::GetSkeleton() { return (EALA::Character::Skeleton *)skeleton; }

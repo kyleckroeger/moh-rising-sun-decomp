@@ -39,7 +39,7 @@ void CSoldierObject::SetCurrentWeapon(int index, int side, bool detachBoth) {
         hand = (char *)nameRightHand;
         id = 0xd58a96d3;
     }
-    CAnimObjectInterface *self = (CAnimObjectInterface *)this;
+    CAnimObject *self = (CAnimObject *)this;
     if (detachBoth) {
         self->DetachObject((char *)nameRightHand);
         self->DetachObject((char *)nameLeftHand);
@@ -48,7 +48,7 @@ void CSoldierObject::SetCurrentWeapon(int index, int side, bool detachBoth) {
     }
     self->AttachObject(weapons[currentWeaponSlot], hand, id);
     if (!g_bInMultiplayerMode)
-        ((CAIFilterSoldierObject *)((CAISoldierDoodad *)aiDoodad)->filter)->UpdateManualUpdateVars();
+        ((CAIFilterSoldierObject *)aiDoodad.filter)->UpdateManualUpdateVars();
     SetBulletEmitter(weapons[currentWeaponSlot], hand);
     typedef EALA::Resource::Pointer<EALA::Character::State> StatePointer;
     StatePointer &state = *(StatePointer *)&weapons[currentWeaponSlot]->state;

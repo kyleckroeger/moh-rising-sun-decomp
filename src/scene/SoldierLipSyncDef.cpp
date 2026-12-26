@@ -2,4 +2,4 @@
 // descriptive.
 #include "SceneObjects.h"
 
-void *CSoldierObject::GetLipSyncFilterDef() { return lipSyncFilterDef; }
+void *CSoldierObject::GetLipSyncFilterDef() { return &lipSyncFilterDef; }

@@ -9,7 +9,7 @@ static inline CAnimatedVolume *SetVolumeRadius(CAnimatedVolume *v, float radius)
 }
 
 void CBotObject::Init() {
-    ((CSoldierObject *)this)->Init();
+    ((CSoldierObject *)this)->CSoldierObject::Init();
     CAnimatedVolume *volume = SetVolumeRadius((CAnimatedVolume *)localVolumeType1, 1.2f);
     CVector3 center(0.0f, 0.0f, 0.9f);
     volume->center = center;

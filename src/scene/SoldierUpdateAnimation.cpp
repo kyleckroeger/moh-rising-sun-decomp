@@ -16,7 +16,7 @@ static inline void AdvanceBlend(float *weight, float *rate, const float &limit, 
 }
 void CSoldierObject::UpdateAnimation(float dt) {
     CAnimObject *anim = (CAnimObject *)this;
-    anim->UpdateAnimation(dt);
+    CAnimObject::UpdateAnimation(dt);
     if (faceAnimationPending)
         faceAnimationPending = 0;
     if (expression.current >= 0) {

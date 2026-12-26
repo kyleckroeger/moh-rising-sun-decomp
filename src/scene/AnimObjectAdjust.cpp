@@ -6,5 +6,5 @@ void CAnimObject::StartAnimAdjust(const CVector3 &target, float value, bool blen
     adjustTarget = target;
     adjustValue = value;
     adjustBlend = blend;
-    ((CAnimObjectInterface *)this)->SetAnimCallback((EAnimCallback)2);
+    SetAnimCallback((EAnimCallback)2);
 }

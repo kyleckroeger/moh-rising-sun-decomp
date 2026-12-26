@@ -726,9 +726,9 @@ the reload bit at `+0x350`. `TriggerObject` `+4` is its script object, used by
 `SendEventParent`. The schedule-stop built-ins name their file-local
 schedulers through `local_externals`.
 
-**Scene objects and virtual slots.** `SceneObjects.h` declares member-only views of
+**Scene objects and virtual slots.** `SceneObjects.h` includes the class headers of
 `CStaticObject`, `CAnimObject` and `CSoldierObject`; each starts at the
-`ISceneNode` subobject the casts return. `CAnimObjectInterface` names slots 89-113
+`ISceneNode` subobject the casts return. Slots 89-113 are named
 from the original `CSoldierObject` table (0x802e5498): animation state, animation
 callbacks, fades and the aim modifier, among others. Behavior views place their
 table pointer at `+0xc` after twelve bytes of base data; slot 4 is

@@ -25,7 +25,7 @@ int CSoldierObject::EjectHelmet(CBullet *bullet, const CCollision &) {
     int slot = GetAttachPoint((char *)head);
     if (slot == -1 || !attachSlots[slot].active)
         return 0;
-    int type = scriptObject->nativeObject->GetChildType();
+    int type = script->nativeObject->GetChildType();
     CThrownObject *helmet = CreateSpecialThrownObject(0, type, -1);
     if (!helmet)
         return 0;
@@ -54,7 +54,7 @@ int CSoldierObject::EjectHelmet(CVector3 &velocity) {
     int slot = GetAttachPoint((char *)head);
     if (slot == -1 || !attachSlots[slot].active)
         return 0;
-    int type = scriptObject->nativeObject->GetChildType();
+    int type = script->nativeObject->GetChildType();
     CThrownObject *helmet = CreateSpecialThrownObject(0, type, -1);
     if (!helmet)
         return 0;

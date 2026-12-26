@@ -10,7 +10,7 @@ void CSoldierObject::SetLipsynchBlendWeight(float weight) {
         weight = 0.0f;
     else if (!(weight <= 1.0f))
         weight = 1.0f;
-    void *mutex = lipsyncMutex;
+    void *mutex = lipsyncMutex.storage;
     MUTEX_lock(mutex);
     lipsyncBlendWeight = weight;
     MUTEX_unlock(mutex);

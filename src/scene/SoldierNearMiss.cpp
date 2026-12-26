@@ -8,7 +8,7 @@ static inline bool IsEnemy(const CSoldierObject *self, const CSoldierObject *oth
     return AreEnemyTeams(((CAIObject *)self->aiObject)->team, ((CAIObject *)other->aiObject)->team);
 }
 
-void CSoldierObject::LineAlmostCollided(CBullet *bullet) const {
+int CSoldierObject::LineAlmostCollided(CBullet *bullet) const {
     bool friendly = false;
     if (bullet) {
         if (bullet->GetFiredBy() && bullet->GetFiredBy()->AsSoldierObject() &&
@@ -18,5 +18,5 @@ void CSoldierObject::LineAlmostCollided(CBullet *bullet) const {
                  !AreEnemyTeams(((CAIObject *)aiObject)->team, 1))
             friendly = true;
     }
-    BSRegisterTimerEvent(5, 50, scriptObject, (void *)friendly, TIMER_KEEP_EARLIER);
+    BSRegisterTimerEvent(5, 50, script, (void *)friendly, TIMER_KEEP_EARLIER);
 }

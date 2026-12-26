@@ -2,7 +2,7 @@
 // reference. Part of the original anim_obj.cpp; member names are descriptive.
 #include "SceneObjects.h"
 
-void CAnimObject::LineAlmostCollided(CBullet *) const {}
+int CAnimObject::LineAlmostCollided(CBullet *) const {}
 void CAnimObject::Shutdown() {}
 void CAnimObject::SetScript(BSObject *s) { script = s; }
 void CAnimObject::UpdateLocalBoundingVolume(ISceneNode::EVolumeType, const CVector3 &, const CVector3 &) {}

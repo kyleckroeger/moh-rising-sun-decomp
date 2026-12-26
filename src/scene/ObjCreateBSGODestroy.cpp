@@ -36,7 +36,7 @@ void BSGO_Soldier::Destroy() {
     RemoveObjectFromList(this, (BSGO_Basic **)&g_pGermanList);
     ISceneNode *node = (ISceneNode *)b->GetSubject();
     g_scene.Remove(*node);
-    ((CAnimObjectInterface *)b->GetSubject())->CleanUp();
+    ((CAnimObject *)b->GetSubject())->CleanUp();
     g_AnimObjFactory.ReleaseObject((CAnimObject *)b->GetSubject());
     DestroyBSObject(script);
     script = 0;
@@ -49,7 +49,7 @@ void BSGO_Anim::Destroy() {
     WeakPtr<CAnimObject, 8> *b = &target;
     ISceneNode *node = (ISceneNode *)b->GetSubject();
     g_scene.Remove(*node);
-    ((CAnimObjectInterface *)b->GetSubject())->CleanUp();
+    ((CAnimObject *)b->GetSubject())->CleanUp();
     g_AnimObjFactory.ReleaseObject((CAnimObject *)b->GetSubject());
     DestroyBSObject(script);
     script = 0;

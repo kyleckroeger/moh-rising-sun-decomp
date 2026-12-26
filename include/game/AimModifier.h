@@ -10,7 +10,7 @@ namespace EALA {
 namespace Character {
 class AimModifier : public Choreographer::PoseModifier {
   public:
-    class Client;
+    class Client; // AimModifierClient.h
     explicit AimModifier(Client *);
     virtual ~AimModifier();
     virtual void ModifyPose(float, float *);

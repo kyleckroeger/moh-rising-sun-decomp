@@ -7,7 +7,7 @@ extern float MMG_FIRE_DELAY;
 
 void CBotObject::UpdateAI(float dt) {
     static float DAMAGE_DROP_RATE = 1.0f / 60.0f;
-    ((CSoldierObject *)this)->UpdateAI(dt);
+    ((CSoldierObject *)this)->CSoldierObject::UpdateAI(dt);
     if ((botId ^ g_logicalFrameNum) & 1) {
         float step = dt + dt;
         if (!weapons[currentWeaponIndex].weapon) {

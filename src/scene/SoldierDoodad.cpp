@@ -2,7 +2,7 @@
 // reference. Part of the original Soldier_object.cpp; member names are descriptive.
 #include "SceneObjects.h"
 
-CAIDoodad *CSoldierObject::GetAIDoodad() { return (CAIDoodad *)aiDoodad; }
-const CAIDoodad *CSoldierObject::GetAIDoodad() const { return (const CAIDoodad *)aiDoodad; }
+CAIDoodad *CSoldierObject::GetAIDoodad() { return &aiDoodad; }
+const CAIDoodad *CSoldierObject::GetAIDoodad() const { return &aiDoodad; }
 CSoldierObject *CSoldierObject::AsSoldierObject() { return this; }
 const CSoldierObject *CSoldierObject::AsSoldierObject() const { return this; }

@@ -12,7 +12,7 @@ void *CAIFilterObject::GetBSGO() const { return bsgo; }
 void CAIFilterObject::SetMoveTarget(const CVector3 &) {}
 
 void CAIFilterSoldierObject::SetMoveTarget(const CVector3 &target) {
-    ((CAnimObjectInterface *)GetAIDoodad()->soldier)->SetMoveTarget(target);
+    ((CAnimObject *)GetAIDoodad()->soldier)->SetMoveTarget(target);
 }
 
 CAISoldierDoodad *CAIFilterSoldierObject::GetAIDoodad() const { return (CAISoldierDoodad *)gameObject; }

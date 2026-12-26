@@ -11,7 +11,7 @@ void CSoldierObject::SpecifyTurnAngle(float angle) {
 }
 
 float CSoldierObject::GetLipsynchBlendWeight() {
-    void *mutex = lipsyncMutex;
+    void *mutex = lipsyncMutex.storage;
     MUTEX_lock(mutex);
     float weight = lipsyncBlendWeight;
     MUTEX_unlock(mutex);

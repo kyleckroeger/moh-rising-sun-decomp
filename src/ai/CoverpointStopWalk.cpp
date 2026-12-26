@@ -11,5 +11,5 @@ void CCoverpointBehavior::StopCoverPointWalk() { aiObject->locomotion.walkType =
 void CCoverpointBehavior::ForceMoveTargetUpdate() {
     coverPoint->GetModifiedPosition(moveTarget);
     aiObject->locomotion.objectivePosition = moveTarget;
-    ((CAnimObjectInterface *)soldier->soldierObject)->SetMoveTarget(aiObject->locomotion.GetCurrentObjectivePosition());
+    ((CAnimObject *)soldier->soldierObject)->SetMoveTarget(aiObject->locomotion.GetCurrentObjectivePosition());
 }

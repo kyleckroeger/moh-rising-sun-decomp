@@ -32,8 +32,8 @@ void CAnimObject::CleanUp() {
 int CAnimObject::SetAnimationState(const char *name, int value) {
     if (!name)
         return 1;
-    stateValue = value;
-    stateOwner = this;
+    stateTask.event = value;
+    stateTask.owner = this;
     ((EALA::Character::Choreographer *)choreographer)->SetState(name, (EALA::Task *)&stateTask, 0.25f, 0);
     stateName = name;
     return 0;

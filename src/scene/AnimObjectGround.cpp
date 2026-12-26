@@ -5,7 +5,7 @@
 
 void CAnimObject::DetectGround() {
     hurtlingBlocked = 0;
-    if (groundCheck && gravity && !hurtling) {
+    if (groundCheck && gravity && !onGround) {
         CCollision collision;
         ISceneNode *world = (ISceneNode *)g_scene.world;
         IVolume *volume = (IVolume *)world->GetWorldBoundingVolume((ISceneNode::EVolumeType)0);

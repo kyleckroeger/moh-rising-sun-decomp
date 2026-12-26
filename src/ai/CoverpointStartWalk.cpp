@@ -34,7 +34,7 @@ int CCoverpointBehavior::StartCoverPointWalk() {
     }
     aiObject->areaPathFinding.SetupAStarPathWalkCommit();
     aiObject->locomotion.walkType = 4;
-    ((CAnimObjectInterface *)soldier->soldierObject)->SetMoveTarget(aiObject->locomotion.GetCurrentObjectivePosition());
+    ((CAnimObject *)soldier->soldierObject)->SetMoveTarget(aiObject->locomotion.GetCurrentObjectivePosition());
     field54 = 0;
     field58 = 0;
     DebugMsg("ID: %d walking to coverpoint at %f, %f, %f\n",

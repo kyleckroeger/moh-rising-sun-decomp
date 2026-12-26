@@ -5,20 +5,19 @@
 
 void CSoldierObject::AttemptUpdate(float dt) {
     collidedThisFrame = 0;
-    ((CAnimObject *)this)->AttemptUpdate(dt);
-    volumeLists[0].Clear();
-    volumeLists[1].Clear();
-    volumeLists[2].Clear();
+    CAnimObject::AttemptUpdate(dt);
+    constraints.first.clear();
+    constraints.second.clear();
+    constraints.actors.clear();
     moveBlend = 0.0f;
     ((ISceneNode *)this)->UpdateCollisionVolumes();
 }
 
 void CSoldierObject::CommitUpdate() {
-    CObjectFadeManager *fade = (CObjectFadeManager *)fadeStorage;
     CAnimObject *self = (CAnimObject *)this;
-    self->CommitUpdate();
+    CAnimObject::CommitUpdate();
     self->previousPosition = self->transform.GetPos();
-    if (fade->AreFading() && !weaponsRemoved && fade->HalfDone()) {
+    if (fade.AreFading() && !weaponsRemoved && fade.HalfDone()) {
         weaponsRemoved = 1;
         RemoveWeapons();
     }
@@ -37,9 +36,9 @@ IVolume *CSoldierObject::GetLocalBoundingVolume(ISceneNode::EVolumeType type) co
     case 0:
         return self->localVolumeType0;
     case 1:
-        return (IVolume *)localVolumeType1;
+        return (IVolume *)&localVolumeType1;
     case 2:
-        return (IVolume *)localVolumeType2;
+        return (IVolume *)&localVolumeType2;
     case 4:
         return 0;
     }
@@ -54,9 +53,9 @@ IVolume *CSoldierObject::GetWorldBoundingVolume(ISceneNode::EVolumeType type) co
     case 0:
         return self->worldVolumeType0;
     case 1:
-        return (IVolume *)worldVolumeType1;
+        return (IVolume *)&worldVolumeType1;
     case 2:
-        return (IVolume *)worldVolumeType2;
+        return (IVolume *)&worldVolumeType2;
     case 4:
         return 0;
     }

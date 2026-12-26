@@ -29,13 +29,13 @@ int CSoldierObject::FireWeapon(int slot, const CVector3 &, const CVector3 &aim, 
     // The warning checks the current slot. The shot itself goes to the requested slot.
     if (!weapons[currentWeaponSlot]) {
         CVector3 p;
-        scriptObject->nativeObject->GetPosition(p);
+        script->nativeObject->GetPosition(p);
         DebugMsg("WEAPON WARNING WEAPON WARNING WEAPON WARNING\n");
         DebugMsg("WEAPON WARNING WEAPON WARNING WEAPON WARNING\n");
         DebugMsg("WEAPON WARNING WEAPON WARNING WEAPON WARNING\n");
         DebugMsg("A person is trying to fire a weapon from script although the person's property\n");
         DebugMsg("data says that the person is not supposed to have a weapon!!\n");
-        DebugMsg("Persons Class: %s", scriptObject->scriptClass->name);
+        DebugMsg("Persons Class: %s", script->scriptClass->name);
         DebugMsg("Persons Trigger Location: x: %d, y: %d, z: %d\n", (int)p.x, (int)p.y, (int)GetZ(p));
         return 0;
     }

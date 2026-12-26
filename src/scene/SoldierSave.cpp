@@ -47,7 +47,7 @@ void CSoldierObject::SerializeSaveData() {
     g_GameSettings.SerializeValue((bool &)canBePushed);
     unsigned int id = ((CAnimObject *)this)->collisionId;
     g_GameSettings.SerializeValue(id, 8);
-    ((CAnimObject *)this)->collisionId = id;
+    ((CAnimObject *)this)->collisionId = (EClsnId)id;
     g_GameSettings.SerializeValue(data->hasGag, 1);
     if (data->hasGag) {
         g_GameSettings.SerializeValue(data->gag, 32);

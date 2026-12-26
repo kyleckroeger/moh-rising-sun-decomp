@@ -56,6 +56,7 @@ public:
     virtual void End() = 0;
     virtual void ClearZBuffer() = 0;
     virtual int IsSphereVisible(const COORD3 &center, float radius) = 0;
+    static int b_ReverseParticleVsTranslucentSorting;
 };
 
 #endif

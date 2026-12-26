@@ -25,7 +25,7 @@ int CBotObject::BS_Retreat() {
         return 0;
     }
     CSoldierObject *soldier = (CSoldierObject *)this;
-    if (soldier->groundCheckPending && enemyInView->inView) {
+    if (soldier->onGround && enemyInView->inView) {
         float chance = character.skills[5];
         if (soldier->IsCurrentWeaponReloading())
             chance *= 10.0f;

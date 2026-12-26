@@ -61,7 +61,7 @@ void PlayEnemyMovement(unsigned short code, int offset, CAnimObject *object) {
         }
     }
     SetCode(event, opcode);
-    SetSurface(event, object->field_2c0);
+    SetSurface(event, object->groundSound);
     SetField38(event, 0);
     event.SendEvent();
 }

@@ -48,9 +48,9 @@ void CAnimObject::Adjusting_cb(const float &time) {
 }
 
 void CAnimObject::TrackTarget_cb(const float &) {
-    if (*(WeakPtr<ISceneNode, 8> *)weakNode) {
+    if (weakNode) {
         CVector3 position;
-        (*(WeakPtr<ISceneNode, 8> *)weakNode)->GetPosition(position);
+        weakNode->GetPosition(position);
         position -= transform.GetPos();
         float turn = atan2f(-position.x, position.y) - yaw;
         float low = -3.1415927410125732f, high = 3.1415927410125732f;

@@ -32,7 +32,7 @@ int LUAAIActivateAim(lua_State *state) {
         if (soldier->GetCurrentWeaponType() == 1)
             soldier->EnablePropAimModifier(true);
         else
-            ((CAnimObjectInterface *)soldier)->EnableAimModifier(true);
+            soldier->EnableAimModifier(true);
     }
     return 0;
 }
@@ -43,7 +43,7 @@ int LUAAIStopAim(lua_State *state) {
     CSoldierObject *soldier = (CSoldierObject *)LUAGetCurrentObject();
     if (soldier) {
         soldier->EnablePropAimModifier(false);
-        ((CAnimObjectInterface *)soldier)->EnableAimModifier(false);
+        soldier->EnableAimModifier(false);
     }
     return 0;
 }

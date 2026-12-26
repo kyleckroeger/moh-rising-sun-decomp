@@ -9,7 +9,7 @@ void CPlayerWeaponObject::BeginUpdate(float dt) {
         if (reserve != field_3f4) field_3f4 = reserve;
     }
     if (visible) {
-        ((CAnimObjectInterface *)this)->UpdateAnimation(dt);
+        ((CAnimObject *)this)->UpdateAnimation(dt);
         if (!player->flags.hideWeapon) {
             UpdateWeaponTransforms();
             weapon->Update(dt, false);

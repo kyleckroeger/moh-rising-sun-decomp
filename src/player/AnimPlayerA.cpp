@@ -12,9 +12,9 @@ class CDrawContext {
     DrawViewOwner *view;
 };
 void CAnimatedPlayer::Draw(CDrawContext &context) {
-    if (context.view->ownerIndex != *(const int *)&player->viewWordHigh) ((CSoldierObject *)this)->Draw(context);
+    if (context.view->ownerIndex != *(const int *)&player->viewWordHigh) ((CSoldierObject *)this)->CSoldierObject::Draw(context);
 }
-void CAnimatedPlayer::UpdateAnimation(float elapsed) { ((CAnimObject *)this)->UpdateAnimation(elapsed); }
+void CAnimatedPlayer::UpdateAnimation(float elapsed) { ((CAnimObject *)this)->CAnimObject::UpdateAnimation(elapsed); }
 void CAnimatedPlayer::SetPlayer(CPlayerObject *value) { player = value; }
 void CAnimatedPlayer::SetFlocoParams(float rate, int count) {
     flocoRate = rate;

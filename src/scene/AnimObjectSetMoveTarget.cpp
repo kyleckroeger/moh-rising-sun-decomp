@@ -10,7 +10,7 @@ void CAnimObject::SetMoveTarget(const CVector3 &target) {
         CVector3 direction(moveTarget);
         direction -= transform.GetPos();
         float heading = atan2f(-direction.x, direction.y);
-        CAIObject *ai = ((CAnimObjectInterface *)this)->GetAIObject();
+        CAIObject *ai = GetAIObject();
         float turn;
         if (ai && ai->targeting.HasValidTarget()) {
             direction = ai->targeting.GetTarget().GetPosition();
@@ -44,7 +44,7 @@ void CAnimObject::SetMoveTarget(const CVector3 &target) {
         LocomotionType type = DetermineLocomotionType(turn, (LocomotionType)locomotionType);
         if (type != locomotionType) {
             locomotionType = type;
-            ((CAnimObjectInterface *)this)->SetAnimationState(stateName, stateValue);
+            SetAnimationState(stateName, stateTask.event);
         }
     } else {
         locomotionType = 0;

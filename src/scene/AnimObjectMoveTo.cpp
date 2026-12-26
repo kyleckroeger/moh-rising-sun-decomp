@@ -10,7 +10,7 @@ static inline void Transform(CVector3 &out, const CMatrix &m, const CVector3 &p)
 }
 
 void CAnimObject::MoveTo(const CVector3 &target, float speed) {
-    if (hurtlingState)
+    if (hurtling)
         return;
     if (allowAnimationTranslation) {
         CMatrix rotation;

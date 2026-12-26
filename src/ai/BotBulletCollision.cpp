@@ -14,7 +14,7 @@ void CBotObject::HandleBulletCollision(CBullet *bullet, const CCollision &collis
     static float MY_DAMAGE_RATE_MAX = 10.0f;
     static float ENEMY_DRATE_FACTOR = 0.5f;
     static float ENEMY_DAMAGE_RATE_MAX = 4.0f;
-    ((CSoldierObject *)this)->HandleBulletCollision(bullet, collision);
+    ((CSoldierObject *)this)->CSoldierObject::HandleBulletCollision(bullet, collision);
     CVector3 origin;
     ISceneNode *source = bullet->GetFiredBy();
     source->GetPosition(origin);

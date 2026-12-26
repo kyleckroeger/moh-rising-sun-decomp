@@ -18,7 +18,7 @@ static inline void ResetExpression(CSoldierObject *soldier) {
 
 void CSoldierObject::Init() {
     CAnimObject *anim = (CAnimObject *)this;
-    anim->Init();
+    CAnimObject::Init();
     anim->groundCheck = 1;
     field_f74 = -1;
     expression.current = expression.pending = -1;
@@ -61,8 +61,8 @@ void CSoldierObject::Init() {
         anim->localVolumeType0 = volume;
         anim->worldVolumeType0 = new CAnimatedVolume;
     }
-    CVolSphere &lowerSphere = *(CVolSphere *)localVolumeType1;
-    CVolSphere &upperSphere = *(CVolSphere *)localVolumeType2;
+    CVolSphere &lowerSphere = localVolumeType1;
+    CVolSphere &upperSphere = localVolumeType2;
     lowerSphere.radius = 0.3f;
     SetCenter(lowerSphere, CVector3(0.0f, 0.0f, 0.3f));
     upperSphere.radius = 1.0f;
@@ -99,9 +99,9 @@ void CSoldierObject::Init() {
     helmetDamageScale = 0.75f;
     field_1054 = 1;
     helmetChance = 40;
-    CCharacterShadow *shadow = (CCharacterShadow *)shadowStorage;
-    shadow->SetShadowCaster(anim);
-    shadow->scale = 1.0f;
+    CCharacterShadow *cast = &shadow;
+    cast->SetShadowCaster(anim);
+    cast->scale = 1.0f;
     headTrackPlayer = 0;
     field_1078 = 0;
     field_107c = 0;
@@ -117,16 +117,16 @@ void CSoldierObject::Init() {
     const Skeleton *skeleton = ((WeaponAnimOwner *)((char *)this + 0x38))->GetSkeleton();
     fireJoint = skeleton->FindJoint(nameGun);
     propJoint = skeleton->FindJoint(nameProp);
-    ((AimModifier *)aimModifier)->Init(AnimSkeleton(skeleton), 2.0f, 0.43633196f,
+    ((AimModifier *)&aimModifier)->Init(AnimSkeleton(skeleton), 2.0f, 0.43633196f,
               skeleton->FindJoint("JO_lumbar1"), skeleton->FindJoint("JO_thoracic"), skeleton->FindJoint("JO_aim"));
-    ((AimModifier *)propAimModifier)->Init(AnimSkeleton(skeleton), 2.0f, 0.43633196f,
+    ((AimModifier *)&propAimModifier)->Init(AnimSkeleton(skeleton), 2.0f, 0.43633196f,
                skeleton->FindJoint("JO_lumbar1"), skeleton->FindJoint("JO_thoracic"), skeleton->FindJoint(nameProp));
-    ((AimModifier *)headTrackModifier)->Init(AnimSkeleton(skeleton), 2.0f, 0.69813114f,
+    ((AimModifier *)&headTrackModifier)->Init(AnimSkeleton(skeleton), 2.0f, 0.69813114f,
                skeleton->FindJoint("JO_lumbar2"), skeleton->FindJoint("JO_head"), skeleton->FindJoint("JO_eye_L"));
     Choreographer *choreographer = (Choreographer *)anim->choreographer;
-    choreographer->AddPoseModifier((Choreographer::PoseModifier *)aimModifier);
-    choreographer->AddPoseModifier((Choreographer::PoseModifier *)propAimModifier);
-    choreographer->AddPoseModifier((Choreographer::PoseModifier *)headTrackModifier);
+    choreographer->AddPoseModifier((Choreographer::PoseModifier *)&aimModifier);
+    choreographer->AddPoseModifier((Choreographer::PoseModifier *)&propAimModifier);
+    choreographer->AddPoseModifier((Choreographer::PoseModifier *)&headTrackModifier);
     japanese = 1;
     turnAngle = 0.0f;
     turnAnglePending = 0;

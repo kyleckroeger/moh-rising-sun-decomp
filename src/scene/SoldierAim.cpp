@@ -4,7 +4,7 @@
 #include "CameraShake.h"
 
 void CSoldierObject::EnableAimModifier(bool enabled) {
-    ((EALA::Character::AimModifier *)aimModifier)->SetEnabled(enabled);
+    ((EALA::Character::AimModifier *)&aimModifier)->SetEnabled(enabled);
     if (enabled)
         aiObject->targeting.aimDirty = 1;
     else
@@ -12,7 +12,7 @@ void CSoldierObject::EnableAimModifier(bool enabled) {
 }
 
 void CSoldierObject::EnablePropAimModifier(bool enabled) {
-    ((EALA::Character::AimModifier *)propAimModifier)->SetEnabled(enabled);
+    ((EALA::Character::AimModifier *)&propAimModifier)->SetEnabled(enabled);
     if (enabled)
         aiObject->targeting.aimDirty = 1;
     else
@@ -20,17 +20,17 @@ void CSoldierObject::EnablePropAimModifier(bool enabled) {
 }
 
 void CSoldierObject::ResumeAimModifier() {
-    aimSuspended = 0;
+    aimModifier.active = 0;
     aiObject->targeting.aimDirty = 1;
 }
 
 void CSoldierObject::ResumePropAimModifier() {
-    propAimSuspended = 0;
+    propAimModifier.active = 0;
     aiObject->targeting.aimDirty = 1;
 }
 
 void CSoldierObject::SetHeadTrackPlayer(bool enabled) {
-    ((EALA::Character::AimModifier *)headTrackModifier)->SetEnabled(enabled);
+    ((EALA::Character::AimModifier *)&headTrackModifier)->SetEnabled(enabled);
     headTrackPlayer = enabled;
 }
 

@@ -27,7 +27,7 @@ int CPlayerWeaponObject::SetAnimationState(const char *name, int value) {
         return 0;
     CAnimObject *object = (CAnimObject *)this;
     ((Choreographer *)object->choreographer)->Disable(&m_partitionT11Hopper);
-    return object->SetAnimationState(name, value);
+    return object->CAnimObject::SetAnimationState(name, value);
 }
 
 int CPlayerWeaponObject::SetAnimationState(const char *name, EALA::Task *task) {
@@ -35,7 +35,7 @@ int CPlayerWeaponObject::SetAnimationState(const char *name, EALA::Task *task) {
         return 0;
     CAnimObject *object = (CAnimObject *)this;
     ((Choreographer *)object->choreographer)->Disable(&m_partitionT11Hopper);
-    return object->SetAnimationState(name, task);
+    return object->CAnimObject::SetAnimationState(name, task);
 }
 
 int CPlayerWeaponObject::SetAnimationState(const char *name, int value, Partition which) {
@@ -60,8 +60,8 @@ int CPlayerWeaponObject::SetAnimationState(const char *name, int value, Partitio
         m_partitionT11Hopper += "jo_Strip5";
         m_partitionT11Hopper += "jo_Strip6";
     }
-    object->stateValue = value;
-    object->stateOwner = object;
+    object->stateTask.event = value;
+    object->stateTask.owner = object;
     ((Choreographer *)object->choreographer)->SetState(name, (EALA::Task *)&object->stateTask, 0.25f, part);
     return 0;
 }

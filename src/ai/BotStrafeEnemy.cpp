@@ -72,7 +72,7 @@ void CBotObject::StrafeEnemy() {
             }
         }
     }
-    if (moveState && soldier->groundCheckPending) {
+    if (moveState && soldier->onGround) {
         float chance = character.skills[5];
         if (soldier->IsCurrentWeaponReloading())
             chance *= 10.0f;

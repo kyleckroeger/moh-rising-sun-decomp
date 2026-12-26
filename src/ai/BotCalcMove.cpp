@@ -60,7 +60,7 @@ void CBotObject::CalcMove(float dt) {
     unsigned int oldMove = moveType;
     CVector3 origin = aiObject->physics.position;
     if (FollowingAStar())
-        ((CAnimObjectInterface *)this)->SetMoveTarget(aiObject->locomotion.GetCurrentObjectivePosition());
+        ((CAnimObject *)this)->SetMoveTarget(aiObject->locomotion.GetCurrentObjectivePosition());
     CVector3 destination = moveTarget;
     if (FollowingAStar()) {
         if (bSplinePath)
@@ -124,9 +124,9 @@ void CBotObject::CalcMove(float dt) {
         anim->velocity.y = direction.y;
         if (jump) {
             CSoldierObject *soldier = (CSoldierObject *)this;
-            if (soldier->groundCheckPending) {
+            if (soldier->onGround) {
                 anim->velocity.z += BOT_JUMPSPEED;
-                soldier->groundCheckPending = 0;
+                soldier->onGround = 0;
                 BSObjectTriggerEvent(scriptObject, 360, 0, 0, false);
             }
             jump = 0;

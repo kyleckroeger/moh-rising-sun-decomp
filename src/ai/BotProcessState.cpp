@@ -55,7 +55,7 @@ void CBotObject::ProcessState() {
             CalcAStarPath(target, 0);
         } else {
             SetMoveState((eBotMoveState)1);
-            ((CAnimObjectInterface *)this)->SetMoveTarget(aiObject->locomotion.GetCurrentObjectivePosition());
+            ((CAnimObject *)this)->SetMoveTarget(aiObject->locomotion.GetCurrentObjectivePosition());
         }
     } else {
         g_TargetSet = 0;

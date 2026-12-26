@@ -5,6 +5,6 @@
 #include "BSGameObject.h"
 
 void CSoldierObject::Destroy() {
-    if (scriptObject && scriptObject->gameObject)
-        scriptObject->gameObject->Destroy();
+    if (script && script->gameObject)
+        script->gameObject->Destroy();
 }

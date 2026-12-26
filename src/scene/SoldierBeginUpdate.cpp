@@ -71,16 +71,15 @@ void CSoldierObject::BeginUpdate(float dt) {
         ((IMovingSceneNode *)this)->SetPosition(((CAIObject *)aiObject)->locomotion.teleportPosition);
         ((CAIObject *)aiObject)->locomotion.teleportPending = 0;
     }
-    anim->BeginUpdate(dt);
-    ((CCharacterShadow *)shadowStorage)->Update(dt);
+    CAnimObject::BeginUpdate(dt);
+    shadow.Update(dt);
     aiObject->PreUpdate();
     if (weapons[currentWeaponSlot]) {
         weapons[currentWeaponSlot]->Update(dt, false);
         otherWeapon->Update(dt, false);
     }
-    CObjectFadeManager *fade = (CObjectFadeManager *)fadeStorage;
-    fade->Update(elapsed);
-    if (fade->AreFading())
+    fade.Update(elapsed);
+    if (fade.AreFading())
         anim->velocity.Zero();
     if (!(hitTimer <= 0.0f))
         hitTimer -= elapsed;
@@ -103,7 +102,7 @@ void CSoldierObject::BeginUpdate(float dt) {
         ((ISceneNode *)this)->GetForward(forward);
         ((CCamera *)&g_scene.GetPlayer(0)->clip)->GetPosition(target);
         float pan = MathFunGetPanAngleDiffNoRoll(&position, &target, &right);
-        *(int *)(headTrackModifier + 0x10) = (pan > 0.69813114f || !(pan >= -0.69813114f)) ? 1 : 0;
+        headTrackModifier.active = (pan > 0.69813114f || !(pan >= -0.69813114f)) ? 1 : 0;
     }
     if (g_bHulkArms || g_cheats.hugeArms) {
         static int rArmJoint = -1, lArmJoint = -1;

@@ -42,7 +42,7 @@ BSGO_Soldier *CreateGerman(TriggerObject *trigger, int value, int animation, boo
     AddObjectToList(go, (BSGO_Basic **)&g_pGermanList);
     CAnimObject *anim = g_AnimObjFactory.AllocateObject(animation, EObjectClassUnknown1);
     CSoldierObject *soldier = (CSoldierObject *)anim;
-    CAnimObjectInterface *self = (CAnimObjectInterface *)anim;
+    CAnimObject *self = (CAnimObject *)anim;
     int collision;
     switch (trigger->GetInt((char *)team)) {
     case 1:
@@ -68,7 +68,7 @@ BSGO_Soldier *CreateGerman(TriggerObject *trigger, int value, int animation, boo
     soldier->AddWeapon(2, trigger->GetCRC((char *)weapon3), 999);
     soldier->AddWeapon(2, trigger->GetCRC((char *)grenade), 999);
     if (trigger->GetCRC((char *)prop))
-        self->AttachObject(trigger->GetCRC((char *)prop), (char *)propJoint, 0);
+        soldier->AttachObject(trigger->GetCRC((char *)prop), (char *)propJoint, 0);
     CVector3 position;
     CMatrix matrix;
     float angleX, angleY, angleZ;
@@ -110,7 +110,7 @@ BSGO_Soldier *CreateGerman(TriggerObject *trigger, int value, int animation, boo
 #define REPEAT DebugMsg("(repeated for importance)! Soldier at x: %d  y: %d  z: %d  has no child script.  Thats bad\n", (int)position.x, (int)position.y, (int)ZOf(position));
         REPEAT REPEAT REPEAT REPEAT REPEAT REPEAT REPEAT REPEAT REPEAT
     }
-    CAISoldierDoodad *doodad = (CAISoldierDoodad *)soldier->aiDoodad;
+    CAISoldierDoodad *doodad = &soldier->aiDoodad;
     soldier->InitAI();
     soldier->SetCurrentWeapon(0, 0, false);
     position.Set(0.0f, 0.0f, 1.0f);
@@ -132,7 +132,7 @@ void *CreateBasicAnimatedMech(TriggerObject *trigger, int value, int animation) 
     go->target.Assign(0);
     AddObjectToList(go, (BSGO_Basic **)&g_pAnimatedMechList);
     CAnimObject *anim = g_AnimObjFactory.AllocateObject(animation, EObjectClassUnknown0);
-    CAnimObjectInterface *self = (CAnimObjectInterface *)anim;
+    CAnimObject *self = (CAnimObject *)anim;
     CVector3 position;
     CMatrix matrix;
     float angleX, angleY, angleZ;

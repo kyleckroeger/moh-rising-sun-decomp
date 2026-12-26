@@ -7,46 +7,16 @@
 #include "EALAResource.h"
 #include "TargetTypes.h"
 #include "CharacterTaskBase.h"
+#include "ChoreographerClient.h"
+#include "../game/EALATask.h"
 extern "C" int strcasecmp(const char *, const char *);
 struct COORD3;
 #include "../game/CharacterSkeleton.h"
 namespace EALA {
 class EAGLLoader;
-class Task {
-  public:
-    virtual void Execute() = 0;
-};
 namespace Character {
 class State;
 class Skeleton;
-class Opcode {
-  public:
-    unsigned short frame;     // +0x00; compared with the frames a playback passes.
-    unsigned short kind;      // +0x02; 51217 sets the core pose.
-    unsigned short argument;  // +0x04
-    unsigned short field_06;  // +0x06
-    unsigned char unknown_08[4];
-    class Handler {
-      public:
-        virtual int Execute(Opcode &) = 0;
-    };
-};
-class ChoreographerClient {
-  public:
-    virtual void MoveTo(const COORD3 &position, float time);
-    virtual Skeleton *GetSkeleton();
-    virtual COORD3 GetPosition();
-    virtual float GetRotation();
-    virtual void SetPosition(const COORD3 &position);
-    virtual void SetRotation(const float &rotation);
-    virtual void StartAnimCallback(const float &duration);
-    virtual void UpdateAnimCallback(const float &time);
-    virtual float GetValue(const char *name);
-    virtual int EvaluateScript(const char *script, unsigned int size, const char *name);
-    virtual void OnLocomotionEnd();
-    virtual void OnCycleEnd();
-    virtual bool IsLoopingDisabled() const;
-};
 class Choreographer : public Resource {
   public:
 #include "PoseModifier.h"

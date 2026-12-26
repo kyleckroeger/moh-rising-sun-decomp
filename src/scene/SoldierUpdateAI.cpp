@@ -25,10 +25,10 @@ void CSoldierObject::UpdateAI(float dt) {
     BSObject *script = ScriptTarget(ai->targeting.GetTarget());
     CAIObject *target = (CAIObject *)ai->targeting.GetTarget().aiObject;
     if (script && script->gameObject)
-        ((WeakPtr<ISceneNode, 8> *)((CAnimObject *)this)->weakNode)->Assign(script->gameObject->GetSceneNode());
+        weakNode.Assign(script->gameObject->GetSceneNode());
     else if (target)
-        ((WeakPtr<ISceneNode, 8> *)((CAnimObject *)this)->weakNode)->Assign(target->GetSceneNode());
+        weakNode.Assign(target->GetSceneNode());
     else
-        ((WeakPtr<ISceneNode, 8> *)((CAnimObject *)this)->weakNode)->Assign(0);
+        weakNode.Assign(0);
     aiObject->Update(dt);
 }

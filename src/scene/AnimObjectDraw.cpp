@@ -123,8 +123,8 @@ void CAnimObject::DrawMesh(CDrawContext &context, void **parameters) {
     if (self) {
         ((EALA::Character::Skeleton *)self->skeleton)->PrepForSkinning();
         if (mesh) {
-            BPDLightVolume *volume = ((CAnimObjectInterface *)self)->GetLightVolume();
-            CLight::SetLightBlock(volume, &context, ((CAnimObjectInterface *)self)->FadeValue());
+            BPDLightVolume *volume = ((CAnimObject *)self)->GetLightVolume();
+            CLight::SetLightBlock(volume, &context, ((CAnimObject *)self)->FadeValue());
             mesh->Draw(context, sorted);
         }
     }

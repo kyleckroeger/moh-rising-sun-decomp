@@ -7,13 +7,13 @@
 #include "CameraShake.h"
 
 void CSoldierObject::AimModifierClient::GetTMLocalToWorld(EAGL::Transform &transform) const {
-    ((CAnimObjectInterface *)soldier)->GetTMLocalToWorld(transform);
+    soldier->GetTMLocalToWorld(transform);
 }
 
 void CSoldierObject::AimClient::GetTarget(COORD3 &out) const {
     CVector3 target;
     const CVector3 &result = target;
-    ((CAnimObjectInterface *)soldier)->GetAimTarget(target);
+    soldier->GetAimTarget(target);
     out.x = target.x;
     out.y = target.y;
     out.z = result.z;
@@ -24,7 +24,7 @@ void CSoldierObject::LookAtClient::GetTarget(COORD3 &out) const {
     if (soldier->headTrackPlayer)
         ((CCamera *)&g_scene.GetPlayer(0)->clip)->GetPosition(target);
     else
-        ((CAnimObjectInterface *)soldier)->GetAimTarget(target);
+        soldier->GetAimTarget(target);
     const CVector3 &result = target;
     out.x = target.x;
     out.y = target.y;

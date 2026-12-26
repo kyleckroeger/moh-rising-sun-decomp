@@ -12,11 +12,6 @@ extern const float COLLISION_TOLERANCE;
 // Private to the original file, which is not reconstructed yet.
 int BumpType(EClsnId, EClsnId);
 
-class CClsnConstraintsBase {
-  public:
-    void AddConstraints(const CCollision &, bool);
-};
-
 struct SurfaceRef {
     unsigned char unknown_0[12];
     short material;
@@ -35,14 +30,14 @@ void CSoldierObject::OnCollision(const CCollision &collision) {
     bool first = collision.first == this;
     ISceneNode *other = (ISceneNode *)(collision.first != this ? collision.first : collision.second);
     if (canBePushed || (!other->AsPlayerObject() && !other->AsSoldierObject()))
-        ((CClsnConstraintsBase *)&clsnConstraints)->AddConstraints(collision, first);
+        constraints.AddConstraints(collision, first);
     int climbing = 0;
     for (SClsnContact *contact = collision.contacts; contact; contact = contact->next) {
         if (contact->separation > COLLISION_TOLERANCE)
             continue;
         const float walkable = 0.642f;
         const SurfaceRef *surface = (const SurfaceRef *)contact->feature;
-        if (!groundCheckState || !(fallSpeed >= 0.0f)) {
+        if (!hurtling || !(velocity.z >= 0.0f)) {
             if (contact->normal.z > walkable ||
                 (surface && CSurfaceType::IsClimbable(surface->surface, surface->material >= 0) && !(contact->normal.z <= 0.01f)))
                 climbing = 1;
@@ -58,7 +53,7 @@ void CSoldierObject::OnCollision(const CCollision &collision) {
                 groundSound = 40;
         }
     }
-    groundCheckPending = climbing;
+    onGround = climbing;
     if (other->AsSoldierObject() || other->AsPlayerObject()) {
         EClsnId id = ((ISceneNode *)this)->GetCollisionId();
         EClsnId otherId = other->GetCollisionId();
@@ -68,21 +63,21 @@ void CSoldierObject::OnCollision(const CCollision &collision) {
             otherId = (EClsnId)2;
         int event = BumpType(id, otherId);
         if (!other->AsPlayerObject())
-            BSObjectTriggerEvent(scriptObject, (unsigned short)event, (void *)other->GetScriptObject(), 0, true);
+            BSObjectTriggerEvent(script, (unsigned short)event, (void *)other->GetScriptObject(), 0, true);
         CPlayerObject *player = other->AsPlayerObject();
         if (player) {
             if (((ISceneNode *)player)->GetAIObject()->status.GetVarValue((aistatus_var)4) == 1)
-                BSObjectTriggerEvent(scriptObject, (unsigned short)event, (void *)other->GetScriptObject(), 0, true);
+                BSObjectTriggerEvent(script, (unsigned short)event, (void *)other->GetScriptObject(), 0, true);
             if (aiObject)
                 ((CBuddyFollowBehavior *)((CAIObject *)aiObject)->FindMatchingBehavior((EBehaviorType)2))->BumpPlayer();
         }
     } else if (other->AsWorldObject()) {
         if (bumped) {
-            groundCheckState = 0;
-            BSObjectTriggerEvent(scriptObject, 171, (void *)&collision, 0, true);
-        } else if (groundCheckPending && groundCheckState) {
-            groundCheckState = 0;
-            BSObjectTriggerEvent(scriptObject, 141, (void *)&collision, 0, true);
+            hurtling = 0;
+            BSObjectTriggerEvent(script, 171, (void *)&collision, 0, true);
+        } else if (onGround && hurtling) {
+            hurtling = 0;
+            BSObjectTriggerEvent(script, 141, (void *)&collision, 0, true);
         }
     } else if (other->AsStaticObject() || other->AsHierObject()) {
         CVector3 up(0.0f, 0.0f, 1.0f);
@@ -97,11 +92,11 @@ void CSoldierObject::OnCollision(const CCollision &collision) {
             contact++;
         }
         if (on) {
-            groundCheckState = 0;
-            BSObjectTriggerEvent(scriptObject, 141, (void *)&collision, 0, true);
+            hurtling = 0;
+            BSObjectTriggerEvent(script, 141, (void *)&collision, 0, true);
         } else {
-            groundCheckState = 0;
-            BSObjectTriggerEvent(scriptObject, 192, (void *)&collision, 0, true);
+            hurtling = 0;
+            BSObjectTriggerEvent(script, 192, (void *)&collision, 0, true);
         }
     }
 }

@@ -120,9 +120,9 @@ void CAISoldierObject::Update(float dt) {
     snap.Update(dt);
     movement = &locomotion;
     if (movement->walkType)
-        ((CAnimObjectInterface *)soldierObject)->SetMoveTarget(movement->GetCurrentObjectivePosition());
+        ((CAnimObject *)soldierObject)->SetMoveTarget(movement->GetCurrentObjectivePosition());
     else if (CheckIncomingFlagAll(2))
-        ((CAnimObjectInterface *)soldierObject)->SetMoveTarget(targeting.modifiedPosition);
+        ((CAnimObject *)soldierObject)->SetMoveTarget(targeting.modifiedPosition);
     if ((statusFlags2 & 1) && !(previousStatusFlags2 & 1))
         BSObjectTriggerEvent(filter->scriptObject, 125, 0, 0, false);
     threatEvaluation.Update(dt);

@@ -6,11 +6,6 @@
 
 extern int g_bInMultiplayerMode;
 
-class CClsnConstraintsBase {
-  public:
-    void AddConstraints(const CCollision &, bool);
-};
-
 void CPlayerObject::OnCollision(const CCollision &collision) {
     bool first = collision.first == this;
     ISceneNode *other = (ISceneNode *)(collision.first != this ? collision.first : collision.second);
@@ -47,7 +42,7 @@ void CPlayerObject::OnCollision(const CCollision &collision) {
                 field_d40 = hit->normal.z;
                 surfaceSound = surface ? CSurfaceType::GetSoundIndex(surface->surface, surface->flags >= 0) : 40;
                 if (g_bInMultiplayerMode)
-                    ((CAnimObject *)body)->field_2c0 = surfaceSound;
+                    ((CAnimObject *)body)->groundSound = surfaceSound;
             }
 
             if (!(field_28c <= 0.0f) && !(hit->normal.z >= 0.0f)) {

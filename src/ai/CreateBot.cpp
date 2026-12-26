@@ -31,7 +31,7 @@ void *CreateBot(TriggerObject *trigger, int slot, LevelFileContentsStruct_ *char
     int index = (signed char)slots[slot].unknown_0;
     LevelFileContentsStruct_ *entry = &characters[index];
     CBotObject *bot = (CBotObject *)g_AnimObjFactory.AllocateObject(resource->data[0]->values[index], BotClass);
-    CAnimObjectInterface *node = (CAnimObjectInterface *)bot;
+    CAnimObject *node = (CAnimObject *)bot;
     node->SetCollisionId((EClsnId)(29 + (g_NumBotsCreated << 1)));
     CVector3 position(0.0f, 0.0f, 1000.0f);
     node->SetPosition(position);
@@ -71,7 +71,7 @@ void *CreateBot(TriggerObject *trigger, int slot, LevelFileContentsStruct_ *char
     bot->character.burstSkill = entry->data[11]->scalar;
     bot->character.field44 = entry->data[12]->scalar;
     bot->character.field3c = 1.0f;
-    CAISoldierDoodad *doodad = (CAISoldierDoodad *)soldier->aiDoodad;
+    CAISoldierDoodad *doodad = &soldier->aiDoodad;
     CVector3 translation;
     translation.Set(0.0f, 0.0f, 1.0f);
     doodad->SetUpperTranslation(translation);

@@ -116,7 +116,7 @@ void CStaticMesh::DrawMesh(CDrawContext &context, void **parameters) {
     const MATRIX4 *matrix = ((DrawContextView &)context).viewMatrix;
     if (node) {
         BPDLightVolume *volume = node->GetLightVolume();
-        CLight::SetLightBlock(volume, &context, ((CAnimObjectInterface *)node)->FadeValue());
+        CLight::SetLightBlock(volume, &context, ((CAnimObject *)node)->FadeValue());
     }
     int mode = (int)parameters[1];
     if (mode != ((MeshPartModes *)self)->modes[index]) {

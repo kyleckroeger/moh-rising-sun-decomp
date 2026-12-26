@@ -5,12 +5,12 @@
 #include "Weapon.h"
 
 void CSoldierObject::InitAI() {
-    ((CAISoldierDoodad *)aiDoodad)->Init(this);
+    aiDoodad.Init(this);
     InitAI2();
 }
 
 void CSoldierObject::InitAI2() {
-    CAISoldierDoodad *doodad = (CAISoldierDoodad *)aiDoodad;
+    CAISoldierDoodad *doodad = &aiDoodad;
     aiObject = (CAISoldierObject *)doodad->CAISoldierDoodad::GetAIObject();
     aiObject->SetSoldierObject(this);
     for (int i = 0; i < 4; i++) {

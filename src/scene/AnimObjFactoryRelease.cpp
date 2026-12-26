@@ -11,7 +11,7 @@ class CAnimObjectFactory {
 void CAnimObjectFactory::ReleaseObject(CAnimObject *object) {
     if (object) {
         DebugMsg("*** Animation Object Factory Release, addr: 0x%08x bsobject: %p\n", object, ((ISceneNode *)object)->GetScriptObject());
-        ((CAnimObjectInterface *)object)->Shutdown();
+        ((CAnimObject *)object)->Shutdown();
         ((IGameObject *)((char *)object + 0x3c))->IGO_Destroy();
     }
 }

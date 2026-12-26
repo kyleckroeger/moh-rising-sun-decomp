@@ -55,7 +55,11 @@ rather than reconstruct a dead function.
 
 ## Animated and hierarchy objects
 
-`CAnimObject` follows the same per-offset rule. `CHierObject` derives from
+[AnimObject.h](../include/game/AnimObject.h) and [SoldierObject.h](../include/game/SoldierObject.h)
+declare `CAnimObject` and its derived `CSoldierObject` with their bases, virtual functions in table
+order and typed members. The animation members (choreographer, skeleton, mesh, aim modifiers) have
+their real types in whole files that read `<map>` first. Fragments, and whole files whose string pool
+shows no container header, see bytes of the same size. `CHierObject` derives from
 `CAttachableObject`. Its members begin at `+0x980`; each entry of its bullet-damage table is
 12 bytes. `CHierAnimObject` holds its animated object at `+0xb40`, and that object has a
 second table pointer at `+0x38` whose `+0x10` slot returns the skeleton; the attach point
@@ -64,9 +68,7 @@ object at `+0xb4c`, slot mappings at `+0xb58` and three weapons at `+0xb78`. In
 `objcreate.cpp` the box, sphere and animated volume allocators use the file's local pools;
 each `BSGO_*` class places script data at `+0x14` and its node after it.
 
-`CSoldierObject` stays a view unrelated to `CAnimObject` because existing members use other
-names for the same offsets; its methods convert the pointer unadjusted. Eight 112-byte attach
-slots start at `+0xba0`. `CWorldObject` returns one embedded volume at `+0xd0` for every type.
+A soldier's eight 112-byte attach slots start at `+0xba0`. `CWorldObject` returns one embedded volume at `+0xd0` for every type.
 
 The scene-object casts in these units pass a pointer unadjusted. That follows the scoped
 views and does not assert the original class layouts or inheritance order.
@@ -725,12 +727,12 @@ The AI-assisted [moving node](../include/game/MovingNodeConstruction.h),
 [soldier](../include/game/SoldierConstruction.h),
 [bot](../include/game/BotConstruction.h) and
 [static object](../include/game/StaticObject.h) declarations describe the
-offsets and construction order visible in GR8E69. Normal member access
-continues to use the existing scoped views. The constructors install the
+offsets and construction order visible in GR8E69. The construction headers serve
+only the constructor and destructor units; other code uses the class headers. The constructors install the
 primary table, the choreographer client table at +0x38 on animated actors,
 and the game object table at +0x40 on actors or +0x3c on static objects
 and [bullets](Bullets.md#bullet-lifetimes). Those stores establish
-subobject positions. The complete class declarations remain unknown.
+subobject positions.
 The empty class-specific deallocation functions model the observed
 factory-owned lifetimes. The destructors release members and base objects
 without freeing the enclosing storage. Inlining the scene node destructor

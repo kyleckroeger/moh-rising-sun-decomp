@@ -15,10 +15,10 @@ void CAnimObject::BeginUpdate(float dt) {
     CopyMatrix(root, (*(const CMatrix **)(skeleton + 0x34))[1]);
     committedRotation.SetFromMatrix(root);
     committedOffset = CVector3(root.row[3].x, root.row[3].y, root.row[3].z);
-    ((CAnimObjectInterface *)this)->UpdateAnimation(dt);
+    UpdateAnimation(dt);
     if (attached || hurtlingBlocked) {
         velocity.Zero();
-    } else if (hurtling) {
+    } else if (onGround) {
         if (gravity)
             velocity.z = 0.0f;
     } else if (gravity) {

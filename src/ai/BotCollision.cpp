@@ -48,5 +48,5 @@ void CBotObject::OnCollision(const CCollision &collision) {
             }
         }
     }
-    ((CSoldierObject *)this)->OnCollision(collision);
+    ((CSoldierObject *)this)->CSoldierObject::OnCollision(collision);
 }

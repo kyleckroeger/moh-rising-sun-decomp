@@ -119,5 +119,5 @@ void CAnimObject::AttemptUpdate(float dt) {
         extentMaxX->value = location.x;
         extentMaxY->value = location.y;
     }
-    hurtling = 0;
+    onGround = 0;
 }

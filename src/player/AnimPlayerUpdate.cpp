@@ -21,7 +21,7 @@ static inline void PostMultiply(CMatrix &m, const CMatrix &o) {
     m.Multiply(CMatrix::s_TempMat, o);
 }
 void CAnimatedPlayer::BeginUpdate(float dt) {
-    ((CAnimObject *)this)->BeginUpdate(dt);
+    ((CAnimObject *)this)->CAnimObject::BeginUpdate(dt);
     lastPosition = transform.GetPos();
     lastYaw = yaw;
     CMatrix bone;
@@ -31,7 +31,7 @@ void CAnimatedPlayer::BeginUpdate(float dt) {
     velocity.Zero();
 }
 void CAnimatedPlayer::AttemptUpdate(float dt) {
-    ((CAnimObject *)this)->AttemptUpdate(dt);
+    ((CAnimObject *)this)->CAnimObject::AttemptUpdate(dt);
     CVector3 move;
     SetScaled(move, velocity, dt);
     CMatrix bone;

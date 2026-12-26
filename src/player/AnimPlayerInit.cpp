@@ -12,7 +12,7 @@ static inline void StartExpression(CSoldierObject *soldier) {
 void CAnimatedPlayer::Init() {
     CAnimObject *anim = (CAnimObject *)this;
     CSoldierObject *soldier = (CSoldierObject *)this;
-    anim->Init();
+    anim->CAnimObject::Init();
     soldier->expression.current = soldier->expression.pending = soldier->field_f74 = -1;
     soldier->expression.currentBlend = soldier->expression.pendingBlend = 0.0f;
     StartExpression(soldier);
@@ -45,8 +45,8 @@ void CAnimatedPlayer::Init() {
     anim->animatedVolume = volume;
     anim->localVolumeType0 = volume;
     anim->worldVolumeType0 = new CAnimatedVolume;
-    CVolSphere &lowerSphere = *(CVolSphere *)soldier->localVolumeType1;
-    CVolSphere &upperSphere = *(CVolSphere *)soldier->localVolumeType2;
+    CVolSphere &lowerSphere = soldier->localVolumeType1;
+    CVolSphere &upperSphere = soldier->localVolumeType2;
     lowerSphere.radius = 0.3f;
     SetCenter(lowerSphere, CVector3(0.0f, 0.0f, 0.3f));
     upperSphere.radius = 1.0f;
@@ -83,7 +83,7 @@ void CAnimatedPlayer::Init() {
     soldier->helmetDamageScale = 0.75f;
     soldier->field_1054 = 1;
     soldier->helmetChance = 40;
-    CCharacterShadow *shadow = (CCharacterShadow *)soldier->shadowStorage;
+    CCharacterShadow *shadow = &soldier->shadow;
     shadow->SetShadowCaster(anim);
     shadow->scale = 1.0f;
     soldier->headTrackPlayer = 0;

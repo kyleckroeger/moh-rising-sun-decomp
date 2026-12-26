@@ -23,8 +23,8 @@ void CAnimObject::ApplyForceTo(const CVector3 &force, float strength) {
 
 void CAnimObject::BeginHurtling() {
     if (!attached && !hurtlingBlocked) {
-        hurtlingState = 1;
-        hurtling = 0;
+        hurtling = 1;
+        onGround = 0;
     }
 }
 

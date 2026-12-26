@@ -73,7 +73,7 @@ void CStaticObject::Draw(CDrawContext &context) {
     if (((CStaticMesh *)model)->mesh->part1) {
         DrawCommand command;
         CVector3 position;
-        ((CAnimObjectInterface *)this)->GetPosition(position);
+        GetPosition(position);
         position -= ((DrawContextView &)context).view->matrix.GetPos();
         command.execute = ExecuteDraw;
         command.sortKey = (int)position.LengthSquared();

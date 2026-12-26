@@ -10,10 +10,6 @@ class CStaticObjectFactory {
   public:
     static void DeallocateStaticObject(CStaticObject *);
 };
-class CCharacterShadow {
-  public:
-    void Release();
-};
 extern void FreeBoxVolume(void *);
 
 void CSoldierObject::CleanUp() {
@@ -40,7 +36,7 @@ void CSoldierObject::CleanUp() {
         if (attachSlots[slot].active && !attachSlots[slot].keepObject)
             CStaticObjectFactory::DeallocateStaticObject(attachSlots[slot].object);
     }
-    ((CAISoldierDoodad *)aiDoodad)->CleanUp();
-    ((CCharacterShadow *)shadowStorage)->Release();
+    aiDoodad.CleanUp();
+    shadow.Release();
 }
 

@@ -14,7 +14,7 @@ void CPlayerObject::SetScript(BSObject *object) {
     script = object;
     for (PlayerWeaponMap::iterator it = MUTABLE_WEAPONS->begin(); it != MUTABLE_WEAPONS->end(); ++it) {
         CPlayerWeaponObject *weapon = it->second;
-        if (weapon) ((CAnimObjectInterface *)weapon)->SetScript(object);
+        if (weapon) ((CAnimObject *)weapon)->SetScript(object);
     }
 }
 void CPlayerObject::TriggerScriptEvent(int event, void *data, bool flag) {

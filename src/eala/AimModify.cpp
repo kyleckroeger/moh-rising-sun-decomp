@@ -1,19 +1,12 @@
 // AI-assisted GR8E69 reconstruction. See docs/Animation.md.
 #include "profile.h"
-#include "AimModifier.h"
+#include "AimModifierClient.h"
 #include "PlaybackMath.h"
 #include <math.h>
 #include <string.h>
 
 namespace EALA {
 namespace Character {
-
-// Slots +8 and +16 appear in both soldier AimClient and LookAtClient tables.
-class AimModifier::Client {
-  public:
-    virtual void GetTMLocalToWorld(EAGL::Transform &) const;
-    virtual void GetTarget(COORD3 &) const;
-};
 
 static inline float Dot(const COORD3 &a, const COORD3 &b) {
     return a.x * b.x + a.y * b.y + a.z * b.z;

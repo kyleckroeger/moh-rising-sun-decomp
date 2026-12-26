@@ -18,10 +18,6 @@
 
 namespace EALA {
 namespace Character {
-class Skeleton {
-  public:
-    int FindJoint(const char *) const;
-};
 // The runtime form of the record: see CharacterCollisionData.h for the serialized one.
 struct CollisionData {
     unsigned short unknown;
@@ -70,7 +66,7 @@ void CAnimatedVolume::TransformSubVols(const CMatrix *joints, unsigned int, cons
         }
         for (int i = 0; i < (int)data->GetCount(); ++i) {
             int joint =
-                ((EALA::Character::Skeleton *)unknown_30->skeleton)->FindJoint(data->GetBox(i).jointName);
+                unknown_30->skeleton.FindJoint(data->GetBox(i).jointName);
             CMatrix matrix(joints[joint]);
             matrix.TibToMOHFL();
             CVolBox local;
@@ -95,10 +91,9 @@ EClsnState CAnimatedVolume::TestCollision(const CLine3 &line, CCollision &collis
     int count = 0;
     if (!collisionFlag) {
         CMatrix transform;
-        ((ISceneNode *)unknown_30)->GetTMLocalToWorld(transform);
-        const unsigned char *skeleton = unknown_30->skeleton;
-        ((CAnimatedVolume *)this)->TransformSubVols(*(CMatrix **)(skeleton + 0x34), *(unsigned int *)(skeleton + 0x38),
-                                                   transform);
+        unknown_30->GetTMLocalToWorld(transform);
+        const EALA::Character::Skeleton &skeleton = unknown_30->skeleton;
+        ((CAnimatedVolume *)this)->TransformSubVols((const CMatrix *)skeleton.matrices, skeleton.boneCount, transform);
     }
     for (int i = 0; i < data->count; i++) {
         if (subVolumes[i].TestCollision(line, hits[i], true) == 2) {
@@ -151,7 +146,7 @@ EClsnState CAnimatedVolume::TestCollision(const CLine3 &line, CCollision &collis
         }
     }
     if (result == 1) {
-        ((CAnimObjectInterface *)unknown_30)->LineAlmostCollided(
+        unknown_30->LineAlmostCollided(
             ((ISceneNode *)collision.first)->AsBullet() ? ((ISceneNode *)collision.first)->AsBullet() : ((ISceneNode *)collision.second)->AsBullet());
     }
     return (EClsnState)result;
