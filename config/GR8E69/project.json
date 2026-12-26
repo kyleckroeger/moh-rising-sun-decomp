@@ -858,7 +858,6 @@
     "sound_slib_calcvol.json",
     "sound_stpparse.json",
     "script_bsschedule.json",
-    "moving_node_local_transform.json",
     "db.json",
     "GXTransform.json",
     "OSEabi.json",

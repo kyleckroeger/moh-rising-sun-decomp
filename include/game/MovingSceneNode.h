@@ -38,7 +38,7 @@ class IMovingSceneNode : public ISceneNode {
 };
 
 #ifdef GAME_WHOLE_FILE
-// Inline in the original, as in ISceneNode.h; src/scene/MovingNode*.cpp define the kept copies.
+// Inline in the original, as in ISceneNode.h.
 inline void IMovingSceneNode::ApplyForceTo(const CVector3 &, float) {}
 inline void IMovingSceneNode::EnterLightVolume(BPDLightVolume *) {}
 inline void IMovingSceneNode::ExitLightVolume(BPDLightVolume *) {}

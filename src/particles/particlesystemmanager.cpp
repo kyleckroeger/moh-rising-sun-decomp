@@ -1,4 +1,5 @@
 // AI-assisted reconstruction of source/gfx/particlesystemmanager.cpp; see docs/ParticleRecipes.md.
+#pragma implementation "IParticleSystem.h"
 #include "profile.h"
 #include <map>
 #include "EAGLGCBuffer.h"

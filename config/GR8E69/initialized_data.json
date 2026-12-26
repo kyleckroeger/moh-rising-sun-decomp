@@ -45,7 +45,6 @@
     ".data.masterEventTable": ["0x802c26b0", 2172]
   },
   "vtables": {
-    ".data._vt.15IParticleSystem": ["0x802e2048", 872],
     ".data._vt.Q34EALA9Character7Message.8ISubject": ["0x802e3390", 40],
     ".data._vt.Q34EALA9Character7Message": ["0x802e33b8", 160],
     ".data._vt.16CCollisionVolume": ["0x802e6648", 560],

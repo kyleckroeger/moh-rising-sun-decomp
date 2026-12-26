@@ -372,46 +372,6 @@
 
 # Scene nodes and particles
 
-begin_table _vt.15IParticleSystem
-    scene_lifetime type=15IParticleSystem, destroy=15IParticleSystem
-    scene_begin
-    scene_collision
-    scene_commit
-    scene_bounds
-    scene_axes
-    scene_visibility
-    scene_script
-    scene_node_casts moving=16IMovingSceneNode
-    scene_player_casts
-    scene_other_casts
-    scene_properties
-    moving_forces reset=15IParticleSystem
-    moving_transform
-    moving_rotate
-    moving_basis
-    moving_light
-    moving_player
-    method Init__15IParticleSystemP12CParticleDef
-    method Reload__15IParticleSystem
-    method DeActivate__15IParticleSystem
-    method Terminate__15IParticleSystem
-    method Stop__15IParticleSystem
-    method Start__15IParticleSystem
-    method IsEternal__C15IParticleSystem
-    method IsActive__C15IParticleSystem
-    method IsDying__C15IParticleSystem
-    method IsMoving__C15IParticleSystem
-    method IsRotating__C15IParticleSystem
-    method IsDestroyable__C15IParticleSystem
-    method SetDestroyable__15IParticleSystemb
-    method GetDef__C15IParticleSystem
-    method Profile__15IParticleSystemb
-    method AsProceduralParticleSystem__15IParticleSystem
-    method AsProceduralParticleSystem__C15IParticleSystem
-    method AsMeshParticleSystem__15IParticleSystem
-    method AsMeshParticleSystem__C15IParticleSystem
-end_table _vt.15IParticleSystem
-
 # Partitions and character animation
 
 begin_table _vt.Q34EALA9Character7Message.8ISubject, -8
