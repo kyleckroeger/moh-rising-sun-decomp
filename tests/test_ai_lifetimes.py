@@ -152,19 +152,19 @@ class AILifetimes(unittest.TestCase):
             r.call('_._' + cls, OBJ, charge)
             return before, r.rd(OBJ), r.trace, memory(r, OBJ, 192)
 
-        for unit, cls in [('ModuleLifetime', '9CAIModule'), ('AIPhysics', '10CAIPhysics'),
+        for unit, cls in [('AIObject', '9CAIModule'), ('AIPhysics', '10CAIPhysics'),
                           ('AISnap', '7CAISnap'), ('AIActivityZone', '15CAIActivityZone'),
-                          ('SplineModuleDtor', '19CAISplinePathModule'), ('AreaPathDtor', '18CAIAreaPathFinding'),
-                          ('CombatDtors', '10CAITactics'), ('CombatDtors', '19CAIThreatEvaluation'),
-                          ('MovementDtors', '12CAITargeting'), ('MovementDtors', '13CAILocomotion')]:
+                          ('AISplinePath', '19CAISplinePathModule'), ('AIAreaPathFinding', '18CAIAreaPathFinding'),
+                          ('AITactics', '10CAITactics'), ('AIThreats', '19CAIThreatEvaluation'),
+                          ('AITargeting', '12CAITargeting'), ('AILocomotion', '13CAILocomotion')]:
             for charge in (2, 3):
                 with self.subTest(cls=cls, charge=charge):
                     before, table, calls, after = self.check(unit, run, cls, charge)
                     self.assertEqual(table, addr('_vt.9CAIModule'))
                     self.assertEqual(('__builtin_delete', OBJ) in calls, charge == 3)
-                    if unit == 'SplineModuleDtor':
+                    if unit == 'AISplinePath':
                         self.assertEqual(calls[0], ('_._22CAISplinePathTraversal', OBJ + 32, 2))
-                    if unit == 'AreaPathDtor':
+                    if unit == 'AIAreaPathFinding':
                         self.assertEqual(calls[0], ('_._19CAreaSearchNodeList', OBJ + 136, 2))
                     if unit == 'AIActivityZone':
                         self.assertEqual(after[32:36], bytes(4))
@@ -195,4 +195,4 @@ class AILifetimes(unittest.TestCase):
             return r.rd(OBJ), r.rd(OBJ + 4 * slot)
 
         for slot, value in [(4, 15), (11, 14), (11, 15)]:
-            self.assertEqual(self.check('StatusSet', run, slot, value), (0 if (slot, value) == (11, 15) else 99, value))
+            self.assertEqual(self.check('AIObject', run, slot, value), (0 if (slot, value) == (11, 15) else 99, value))

@@ -1015,3 +1015,5 @@ int CAIObject::FindRunAwayPoint(const ISceneNode *source, float distance, CVecto
     }
     return 0;
 }
+
+#include "CAIStatusInline.h"

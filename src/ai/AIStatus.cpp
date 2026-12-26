@@ -3,39 +3,14 @@
 #include "profile.h"
 #include <map>
 #include "AITargeting.h"
+#include "CAIStatusInline.h"
 
 CAIStatus::CAIStatus() {}
 
 CAIStatus::~CAIStatus() {}
 
 int CAIStatus::MatchStatus(aistatus_var var, int target, aistatus_comparison comparison) {
-    int value = 0;
-    switch (var) {
-    case 0:
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-    case 6:
-    case 11:
-        value = values[var];
-        break;
-    case 5:
-        value = s_paioAttacker->ComputeStatusDistance(s_pTarget);
-        break;
-    case 7:
-        value = s_paioAttacker->ComputeStatusThreatValue(s_pTarget);
-        break;
-    case 8:
-        value = s_paioAttacker->ComputeStatusLOSValue(s_pTarget);
-        break;
-    case 9:
-        value = s_paioAttacker->ComputeStatusExponentialDistance(s_pTarget);
-        break;
-    case 10:
-        value = s_paioAttacker->ComputeStatusIsEnemy(s_pTarget);
-        break;
-    }
+    int value = GetVarValue(var);
     switch (comparison) {
     case 0:
         return value == target;

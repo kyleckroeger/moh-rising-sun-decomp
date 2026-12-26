@@ -1,7 +1,9 @@
 // AI-assisted reconstruction from GR8E69. See docs/Paths.md.
 #ifndef GAME_CAILOCOMOTION_H
 #define GAME_CAILOCOMOTION_H
+#ifndef GAME_WHOLE_FILE
 #pragma interface
+#endif
 #include "IAILocomotionMethod.h"
 #include "CVector3.h"
 class CAIPhysics;

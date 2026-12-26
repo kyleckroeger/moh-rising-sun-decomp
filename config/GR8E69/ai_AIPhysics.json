@@ -73,7 +73,6 @@
     }
   ],
   "externals": {
-    "_vt.9CAIModule": "0x802e7988",
     "__builtin_delete": "0x801a8990",
     "sqrtf": "0x80270538",
     "MathFunAtan2F__Fff": "0x80133590",
@@ -86,5 +85,9 @@
   ],
   "undefined_in_discarded_code": [],
   "original_file": "AIPhysics.cpp",
-  "original_file_index": 988
+  "original_file_index": 988,
+  "weak_copies": [
+    "_vt.9CAIModule",
+    "_._9CAIModule"
+  ]
 }

@@ -40,6 +40,12 @@
       "type": 8
     },
     {
+      "name": ".gnu.linkonce.t.Init__23CAreaSearchNodePoolInit",
+      "address": "0x80283af8",
+      "size": 104,
+      "target_name": ".text"
+    },
+    {
       "name": ".ctors",
       "address": "0x80295a54",
       "size": 4
@@ -141,6 +147,12 @@
       "address": "0x800e1734",
       "size": 44,
       "binding": 0
+    },
+    {
+      "name": "Init__23CAreaSearchNodePoolInit",
+      "address": "0x80283af8",
+      "size": 104,
+      "binding": 1
     }
   ],
   "externals": {
@@ -152,7 +164,6 @@
     "GetClosestPosition__C13CAreaPathNodeRC8CVector3R8CVector3": "0x800e7784",
     "Distance__C8CVector3RC8CVector3": "0x8007bcd4",
     "DebugMsg__FPCce": "0x80279094",
-    "Init__23CAreaSearchNodePoolInit": "0x80283af8",
     "GetNextElement__18CLinkedListElement": "0x800e0cd8",
     "LineIntersectsLinkEdges__C13CAreaPathNodeRC6CLine2P8CVector2P13CAreaPathNode": "0x800e7c20",
     "LineEndsAtLinkEdge__C13CAreaPathNodeRC6CLine2P13CAreaPathNode": "0x800e7d58",

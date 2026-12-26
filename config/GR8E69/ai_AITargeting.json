@@ -40,6 +40,18 @@
       "type": 8
     },
     {
+      "name": ".gnu.linkonce.d._vt.12CAITargeting",
+      "address": "0x802e80d8",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._12CAITargeting",
+      "address": "0x802863f4",
+      "size": 52,
+      "target_name": ".text"
+    },
+    {
       "name": ".ctors",
       "address": "0x80295a70",
       "size": 4
@@ -297,10 +309,15 @@
       "address": "0x800eee24",
       "size": 44,
       "binding": 0
+    },
+    {
+      "name": "_._12CAITargeting",
+      "address": "0x802863f4",
+      "size": 52,
+      "binding": 1
     }
   ],
   "externals": {
-    "_vt.12CAITargeting": "0x802e80d8",
     "g_aigAIFilterGlobalObject": "0x80309bfc",
     "Update__15CAILaggedVectorRC8CVector3T1f": "0x800ef420",
     "Distance__C8CVector3RC8CVector3": "0x8007bcd4",
@@ -311,7 +328,6 @@
     "DistanceSquared__C8CVector3RC8CVector3": "0x8007bdac",
     "SetVarValue__9CAIStatus12aistatus_vari": "0x80283a80",
     "GetPosition__C13TriggerObjectR8CVector3": "0x80122c4c",
-    "Log__2AIP9CAIObjectPce": "0x8028391c",
     "MathFunGetRandomPercent__Fv": "0x80133b6c",
     "MathFunTestPercent__Fxx": "0x80133bb0",
     "DistanceXY__C8CVector3RC8CVector3": "0x8007bd44",
@@ -333,5 +349,10 @@
   ],
   "undefined_in_discarded_code": [],
   "original_file": "AITargeting.cpp",
-  "original_file_index": 1071
+  "original_file_index": 1071,
+  "weak_copies": [
+    "Log__2AIP9CAIObjectPce",
+    "_vt.9CAIModule",
+    "_._9CAIModule"
+  ]
 }

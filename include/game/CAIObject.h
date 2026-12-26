@@ -16,7 +16,11 @@ class CAITankObject;
 class IMovingSceneNode;
 
 namespace AI {
+#ifdef GAME_WHOLE_FILE
+inline void Log(CAIObject *, char *, ...) {}
+#else
 void Log(CAIObject *, char *, ...);
+#endif
 }
 
 class CAIObject {

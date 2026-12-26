@@ -1,7 +1,9 @@
 // AI-assisted reconstruction from GR8E69. See docs/Paths.md.
 #ifndef GAME_CAIAREA_PATH_FINDING_H
 #define GAME_CAIAREA_PATH_FINDING_H
+#ifndef GAME_WHOLE_FILE
 #pragma interface
+#endif
 #include "AreaPathNode.h"
 #include "CAILocomotion.h"
 #include "CSplinePath.h"

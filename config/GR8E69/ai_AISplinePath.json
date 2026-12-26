@@ -32,6 +32,18 @@
       "name": ".rodata",
       "address": "0x802a2da4",
       "size": 440
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.19CAISplinePathModule",
+      "address": "0x802e7b98",
+      "size": 40,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._19CAISplinePathModule",
+      "address": "0x80283aa4",
+      "size": 84,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -262,6 +274,12 @@
       "address": "0x800e0c74",
       "size": 32,
       "binding": 1
+    },
+    {
+      "name": "_._19CAISplinePathModule",
+      "address": "0x80283aa4",
+      "size": 84,
+      "binding": 1
     }
   ],
   "externals": {
@@ -276,7 +294,6 @@
     "UpdateAStarPathWalk__18CAIAreaPathFinding": "0x800ea2e0",
     "GetCurrentObjectivePosition__13CAILocomotion": "0x800ef088",
     "DWI_free": "0x801a8894",
-    "_vt.19CAISplinePathModule": "0x802e7b98",
     "RegisterWalkType__13CAILocomotionP19IAILocomotionMethod": "0x800ef280",
     "StopAStarPathWalk__18CAIAreaPathFinding": "0x800eb780"
   },
@@ -285,5 +302,9 @@
   ],
   "undefined_in_discarded_code": [],
   "original_file": "AISplinePath.cpp",
-  "original_file_index": 992
+  "original_file_index": 992,
+  "weak_copies": [
+    "_vt.9CAIModule",
+    "_._9CAIModule"
+  ]
 }

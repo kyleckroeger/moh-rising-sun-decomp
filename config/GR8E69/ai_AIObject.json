@@ -43,6 +43,36 @@
       "address": "0x802e78f0",
       "size": 152,
       "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.9CAIModule",
+      "address": "0x802e7988",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._9CAIModule",
+      "address": "0x80283968",
+      "size": 52,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Log__2AIP9CAIObjectPce",
+      "address": "0x8028391c",
+      "size": 76,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.GetVarValue__C9CAIStatus12aistatus_var",
+      "address": "0x8028399c",
+      "size": 228,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.SetVarValue__9CAIStatus12aistatus_vari",
+      "address": "0x80283a80",
+      "size": 36,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -549,6 +579,30 @@
       "address": "0x800dce8c",
       "size": 148,
       "binding": 1
+    },
+    {
+      "name": "Log__2AIP9CAIObjectPce",
+      "address": "0x8028391c",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "_._9CAIModule",
+      "address": "0x80283968",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "GetVarValue__C9CAIStatus12aistatus_var",
+      "address": "0x8028399c",
+      "size": 228,
+      "binding": 1
+    },
+    {
+      "name": "SetVarValue__9CAIStatus12aistatus_vari",
+      "address": "0x80283a80",
+      "size": 36,
+      "binding": 1
     }
   ],
   "externals": {
@@ -561,13 +615,11 @@
     "__15CAIActivityZone": "0x800ecca0",
     "__9CAIStatus": "0x800de9a8",
     "__9CAITarget": "0x800eed9c",
-    "Log__2AIP9CAIObjectPce": "0x8028391c",
     "SetTarget__12CAITargetingP9CAIObject": "0x800ed9bc",
     "CleanupAStarPathWalk__18CAIAreaPathFinding": "0x800eb40c",
     "_._9CAIStatus": "0x800de9ac",
     "_._15CAIActivityZone": "0x800eccd8",
     "_._22CAISplinePathTraversal": "0x800e0058",
-    "_vt.9CAIModule": "0x802e7988",
     "_._19CAreaSearchNodeList": "0x800e1790",
     "_._10CAIPhysics": "0x800dec24",
     "Gameloop_QueryState__Fv": "0x80169014",
@@ -585,7 +637,6 @@
     "DistanceXY__C8CVector3RC8CVector3": "0x8007bd44",
     "GetPosition__C9CAITarget": "0x800eea68",
     "DistanceSquaredXY__C8CVector3RC8CVector3": "0x8007be08",
-    "GetVarValue__C9CAIStatus12aistatus_var": "0x8028399c",
     "MatchStatusList__9CAIStatusP14aistatus_matchi": "0x800deb68",
     "g_iMsgVerbosityLevel": "0x802c1b48",
     "printf": "0x8026374c",
@@ -610,9 +661,10 @@
     "GetFurthestVertex__C13CAreaPathNodeRC8CVector3T1P8CVector3b": "0x800e8070",
     "BiasTowardCentroid__C13CAreaPathNodeP8CVector3f": "0x800e83ec",
     "__pure_virtual": "0x8026c80c",
-    "SetVarValue__9CAIStatus12aistatus_vari": "0x80283a80",
     "HasValidTarget__C12CAITargeting": "0x800edb64",
-    "TestGrenadeShot__12CAITargetingf": "0x800ee018"
+    "TestGrenadeShot__12CAITargetingf": "0x800ee018",
+    "_9CAIStatus.s_paioAttacker": "0x802c3450",
+    "_9CAIStatus.s_pTarget": "0x802c3454"
   },
   "discarded_functions": [
     "ChooseGrenadeShot__9CAIObjectiRf",

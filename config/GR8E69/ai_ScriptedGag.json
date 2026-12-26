@@ -136,7 +136,6 @@
     "DWI_alloc": "0x801a8670",
     "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base": "0x8027a1dc",
     "_M_erase__Q24_STLt8_Rb_tree5ZUiZQ24_STLt4pair2ZCUiZP12CScriptedGagZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCUiZP12CScriptedGagZQ24_STLt4less1ZUiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCUiZP12CScriptedGagPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCUiZP12CScriptedGag": "0x802853a4",
-    "Log__2AIP9CAIObjectPce": "0x8028391c",
     "SetCurrentGag__14CSoldierObjectii": "0x800c2758",
     "Disable__15CAIActivityZone": "0x800ecdd0",
     "__builtin_new": "0x801a8910",
@@ -149,5 +148,8 @@
   ],
   "undefined_in_discarded_code": [],
   "original_file": "ScriptedGag.cpp",
-  "original_file_index": 1047
+  "original_file_index": 1047,
+  "weak_copies": [
+    "Log__2AIP9CAIObjectPce"
+  ]
 }

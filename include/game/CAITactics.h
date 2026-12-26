@@ -1,7 +1,9 @@
 // AI-assisted reconstruction from GR8E69. See docs/Behaviors.md.
 #ifndef GAME_CAITACTICS_H
 #define GAME_CAITACTICS_H
+#ifndef GAME_WHOLE_FILE
 #pragma interface
+#endif
 #include "CAIModule.h"
 #include "CVector3.h"
 class CAIPhysics;

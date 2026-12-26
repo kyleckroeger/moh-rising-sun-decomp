@@ -220,7 +220,7 @@ class RuntimeFragments(unittest.TestCase):
         self.paired(EXACT / "toilet", pause, itertools.product((0, 1), repeat=2))
 
     def test_search_pool(self):
-        self.paired(EXACT / "SearchNodePoolInit", pool, [0, 1, 7, 1228])
+        self.paired(EXACT / "ai_SearchNode", pool, [0, 1, 7, 1228])
 
     def test_reverse_render(self):
         self.paired(EXACT / "fe_game_interface", render, [0, 1, 5])

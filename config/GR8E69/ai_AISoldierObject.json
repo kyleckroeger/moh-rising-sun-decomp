@@ -213,7 +213,6 @@
     "_._15CPistolBehavior": "0x800e5b78",
     "_._14CSwordBehavior": "0x800e57b0",
     "_._26CMountedMachineGunBehavior": "0x800e2990",
-    "_vt.9CAIModule": "0x802e7988",
     "_._7CAISnap": "0x800deee4",
     "_._9CAIObject": "0x800d9bc0",
     "PreUpdate__9CAIObject": "0x800d9e6c",
@@ -259,7 +258,8 @@
     "AsAIPlayerObject__9CAIObject": "0x800dcc24",
     "AsAITankObject__9CAIObject": "0x800dcc2c",
     "IsCrouching__C9CAIObject": "0x800dcc40",
-    "IsPlayer__C9CAIObject": "0x800dcc48"
+    "IsPlayer__C9CAIObject": "0x800dcc48",
+    "__builtin_delete": "0x801a8990"
   },
   "discarded_functions": [
     "RemovedFunction1__Fv",
@@ -267,5 +267,9 @@
   ],
   "undefined_in_discarded_code": [],
   "original_file": "AISoldierObject.cpp",
-  "original_file_index": 982
+  "original_file_index": 982,
+  "weak_copies": [
+    "_vt.9CAIModule",
+    "_._9CAIModule"
+  ]
 }

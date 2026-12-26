@@ -38,6 +38,18 @@
       "address": "0x8031d040",
       "size": 48,
       "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.19CAIThreatEvaluation",
+      "address": "0x802e8210",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._19CAIThreatEvaluation",
+      "address": "0x80286554",
+      "size": 52,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -196,10 +208,15 @@
       "address": "0x800f44b8",
       "size": 4,
       "binding": 1
+    },
+    {
+      "name": "_._19CAIThreatEvaluation",
+      "address": "0x80286554",
+      "size": 52,
+      "binding": 1
     }
   ],
   "externals": {
-    "_vt.19CAIThreatEvaluation": "0x802e8210",
     "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90",
     "qsort": "0x80265300",
     "DistanceSquared__C8CVector3RC8CVector3": "0x8007bdac",
@@ -209,10 +226,15 @@
     "GetGlobalListStart__9CAIObject": "0x800d9e48",
     "GetHearingDistance__9CAIObject": "0x800dc364",
     "IsValidTargetTeam__9CAIObjectUc": "0x800dce8c",
-    "BSRegisterTimerEvent__FiUsP8BSObjectPv19ETimerReplaceMethod": "0x8011e034"
+    "BSRegisterTimerEvent__FiUsP8BSObjectPv19ETimerReplaceMethod": "0x8011e034",
+    "__builtin_delete": "0x801a8990"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "AIThreats.cpp",
-  "original_file_index": 1094
+  "original_file_index": 1094,
+  "weak_copies": [
+    "_vt.9CAIModule",
+    "_._9CAIModule"
+  ]
 }

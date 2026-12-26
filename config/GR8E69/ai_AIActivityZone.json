@@ -73,7 +73,6 @@
     }
   ],
   "externals": {
-    "_vt.9CAIModule": "0x802e7988",
     "__builtin_delete": "0x801a8990",
     "Distance__C8CVector3RC8CVector3": "0x8007bcd4"
   },
@@ -82,5 +81,9 @@
   ],
   "undefined_in_discarded_code": [],
   "original_file": "AIActivityZone.cpp",
-  "original_file_index": 1069
+  "original_file_index": 1069,
+  "weak_copies": [
+    "_vt.9CAIModule",
+    "_._9CAIModule"
+  ]
 }

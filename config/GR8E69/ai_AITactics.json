@@ -37,6 +37,18 @@
       "name": ".data",
       "address": "0x802c34a8",
       "size": 64
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.10CAITactics",
+      "address": "0x802e81f8",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._10CAITactics",
+      "address": "0x80286520",
+      "size": 52,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -75,10 +87,15 @@
       "address": "0x800f3690",
       "size": 464,
       "binding": 1
+    },
+    {
+      "name": "_._10CAITactics",
+      "address": "0x80286520",
+      "size": 52,
+      "binding": 1
     }
   ],
   "externals": {
-    "_vt.10CAITactics": "0x802e81f8",
     "IsPointOnNetwork__13AIPathFindingRC8CVector3": "0x800e7654",
     "GetPosition__C9CAITarget": "0x800eea68",
     "DistanceSquared__C8CVector3RC8CVector3": "0x8007bdac",
@@ -86,10 +103,15 @@
     "IsObjectInFieldOfView__9CAIObjectRC8CVector3N21ffbP10ISceneNode": "0x800db918",
     "Distance__C8CVector3RC8CVector3": "0x8007bcd4",
     "GetGlobalListStart__9CAIObject": "0x800d9e48",
-    "GetForward__C9CAITarget": "0x800eeb98"
+    "GetForward__C9CAITarget": "0x800eeb98",
+    "__builtin_delete": "0x801a8990"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "AITactics.cpp",
-  "original_file_index": 1091
+  "original_file_index": 1091,
+  "weak_copies": [
+    "_vt.9CAIModule",
+    "_._9CAIModule"
+  ]
 }

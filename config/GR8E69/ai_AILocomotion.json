@@ -32,6 +32,18 @@
       "name": ".rodata",
       "address": "0x802a48a8",
       "size": 236
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.13CAILocomotion",
+      "address": "0x802e80f0",
+      "size": 24,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._13CAILocomotion",
+      "address": "0x80286428",
+      "size": 52,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -124,21 +136,31 @@
       "address": "0x800ef34c",
       "size": 84,
       "binding": 1
+    },
+    {
+      "name": "_._13CAILocomotion",
+      "address": "0x80286428",
+      "size": 52,
+      "binding": 1
     }
   ],
   "externals": {
-    "_vt.13CAILocomotion": "0x802e80f0",
     "CouldVisionSeeTarget__12CAITargeting": "0x800ecf64",
     "GetLastSeenTargetPosition__12CAITargetingR8CVector3": "0x800ece88",
     "DistanceXY__C8CVector3RC8CVector3": "0x8007bd44",
     "g_aigAIFilterGlobalObject": "0x80309bfc",
     "Distance__C8CVector3RC8CVector3": "0x8007bcd4",
-    "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90"
+    "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90",
+    "__builtin_delete": "0x801a8990"
   },
   "discarded_functions": [
     "GetArbitraryPoint__C13CAILocomotion"
   ],
   "undefined_in_discarded_code": [],
   "original_file": "AILocomotion.cpp",
-  "original_file_index": 1075
+  "original_file_index": 1075,
+  "weak_copies": [
+    "_vt.9CAIModule",
+    "_._9CAIModule"
+  ]
 }

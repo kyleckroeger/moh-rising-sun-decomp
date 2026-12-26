@@ -45,6 +45,12 @@
       "type": 8
     },
     {
+      "name": ".gnu.linkonce.d._vt.24MechanicCollisionChecker",
+      "address": "0x802e7850",
+      "size": 32,
+      "target_name": ".data"
+    },
+    {
       "name": ".gnu.linkonce.d._vt.19CAIFilterTankObject",
       "address": "0x802e7890",
       "size": 32,
@@ -67,6 +73,12 @@
       "address": "0x802e78d0",
       "size": 32,
       "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._24MechanicCollisionChecker",
+      "address": "0x802838c8",
+      "size": 84,
+      "target_name": ".text"
     },
     {
       "name": ".ctors",
@@ -326,6 +338,12 @@
       "address": "0x800d988c",
       "size": 44,
       "binding": 0
+    },
+    {
+      "name": "_._24MechanicCollisionChecker",
+      "address": "0x802838c8",
+      "size": 84,
+      "binding": 1
     }
   ],
   "externals": {
@@ -345,7 +363,6 @@
     "_._10CCollision": "0x80133d10",
     "g_scene": "0x803e6d90",
     "__9CVolFiberRC6CLine3": "0x80140db0",
-    "_vt.24MechanicCollisionChecker": "0x802e7850",
     "_vt.Q23dwit8IVisitor1Z10ISceneNode": "0x802e18a8",
     "__9CVolFiberRC9CVolFiber": "0x80140ca0",
     "VisitAllStaticObjects__6CSceneRQ23dwit8IVisitor1Z10ISceneNode": "0x80147a1c",
@@ -365,7 +382,8 @@
   "discarded_functions": [
     "RemovedFunction1__Fv",
     "RemovedFunction2__FP9CAIObjectiRf",
-    "RemovedFunction3__Fv"
+    "RemovedFunction3__Fv",
+    "__24MechanicCollisionCheckerRC9CVolFiberfP10ISceneNodeT3bi"
   ],
   "undefined_in_discarded_code": [],
   "original_file": "AIFilter.cpp",

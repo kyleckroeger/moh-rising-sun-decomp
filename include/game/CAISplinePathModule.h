@@ -1,7 +1,9 @@
 // AI-assisted reconstruction from GR8E69. See docs/Paths.md.
 #ifndef GAME_CAISPLINE_PATH_MODULE_H
 #define GAME_CAISPLINE_PATH_MODULE_H
+#ifndef GAME_WHOLE_FILE
 #pragma interface
+#endif
 #include "CAILocomotion.h"
 #include "CVector3.h"
 class CAIAreaPathFinding;
