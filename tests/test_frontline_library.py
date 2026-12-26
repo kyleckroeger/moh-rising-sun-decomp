@@ -249,7 +249,7 @@ class FrontlineLibrary(unittest.TestCase):
         ])
 
     def test_shutdown(self):
-        self.paired(EXACT / "OSResetSystem", shutdown, [False, True])
+        self.paired(EXACT / "OSReset", shutdown, [False, True])
 
     def test_trigonometric_dispatch(self):
         for name in ("sin", "cos", "tan"):

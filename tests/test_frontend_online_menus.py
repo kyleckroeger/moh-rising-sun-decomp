@@ -71,7 +71,7 @@ class OnlineMenuTests(unittest.TestCase):
                 self.assertEqual(r.u.mem_read(sp - depth + 4, depth - 4), b"\xa5" * (depth - 4))
 
     def test_leaderboard_overlay(self):
-        for r in self.machines("compare_handler_leaderboard"):
+        for r in self.machines("frontend_handlerPauseOutro"):
             for flags, mode, suffix in [(0, 0, ""), (0x01000000, 1, "Team"),
                                         (0x81000000, 2, "Team")]:
                 r.trace.clear()
@@ -89,7 +89,7 @@ class OnlineMenuTests(unittest.TestCase):
         for team, both, grow in ((False, True, False), (True, True, False),
                                  (True, False, False), (True, True, True)):
             traces = []
-            for r in self.machines("compare_handler_leaderboard"):
+            for r in self.machines("frontend_handlerPauseOutro"):
                 r.wr(SETUP + 0x58, 0x01000000 if team else 0)
                 r.wr(addr("g_NumPlayers"), 2)
                 r.wr(addr("g_NumBotsCreated"), 1)
