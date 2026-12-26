@@ -546,7 +546,7 @@ class FEngPackages(unittest.TestCase):
         self.cases("felocale_copy_string", itertools.product([False, True], [None, "", "menu"]), copy_string)
 
     def test_event_count(self):
-        self.cases("feevent_setcount", itertools.product([0, 1, 3], [0, 1, 2, 5]), event_count)
+        self.cases("frontend_FEEvent", itertools.product([0, 1, 3], [0, 1, 2, 5]), event_count)
 
     def test_find_child(self):
         self.cases("fereader_findchild", itertools.product([[], [0], [0, 4, 12]], [9, 10, 11, 12, 99]), find_child)

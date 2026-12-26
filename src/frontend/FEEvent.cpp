@@ -1,7 +1,16 @@
+// FEEvent.cpp and FEButtonMap.cpp: small resizable arrays.
 // AI-assisted GR8E69 reconstruction; see docs/research/feng-packages.md.
+#include "FEngStandard.h"
 #include "FEEvent.h"
-#include "FEngStrings.h"
 #include "FEngMemory.h"
+
+extern "C" void *DWI_alloc(const char *, int, int);
+
+void FEEventList::operator=(FEEventList &other) {
+    SetCount(other.count);
+    { void *to = events; void *from = other.events; memcpy(to, from, count * sizeof(FEEvent)); }
+}
+
 void FEEventList::SetCount(long newCount) {
     if (newCount == count) return;
     if (!newCount) {

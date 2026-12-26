@@ -1,25 +1,31 @@
 {
-  "id": "feevent_setcount",
-  "source": "src/frontend/feevent_setcount.cpp",
+  "id": "frontend_FEEvent",
+  "source": "src/frontend/FEEvent.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
-      "address": "0x800479a4",
-      "size": 216
+      "address": "0x8004795c",
+      "size": 288
     },
     {
       "name": ".rodata",
@@ -29,6 +35,12 @@
   ],
   "functions": [
     {
+      "name": "__as__11FEEventListR11FEEventList",
+      "address": "0x8004795c",
+      "size": 72,
+      "binding": 1
+    },
+    {
       "name": "SetCount__11FEEventListl",
       "address": "0x800479a4",
       "size": 216,
@@ -36,9 +48,9 @@
     }
   ],
   "externals": {
+    "memcpy": "0x802665e8",
     "__builtin_delete": "0x801a8990",
     "DWI_alloc": "0x801a8670",
-    "memcpy": "0x802665e8",
     "memset": "0x80266778",
     "__builtin_vec_delete": "0x801a89b0"
   },
