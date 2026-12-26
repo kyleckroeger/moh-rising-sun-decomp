@@ -1951,7 +1951,6 @@
     "moh_vocal_remove_object.json",
     "moh_vocal_replace.json",
     "moh_vocal_update.json",
-    "real_exit_callbacks.json",
     "schedule_cleanup.json",
     "schedule_commit.json",
     "schedule_insert.json",

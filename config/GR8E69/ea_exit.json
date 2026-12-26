@@ -20,7 +20,7 @@
     {
       "name": ".text",
       "address": "0x80217664",
-      "size": 112
+      "size": 304
     },
     {
       "name": ".data",
@@ -40,14 +40,26 @@
       "address": "0x802176bc",
       "size": 24,
       "binding": 1
+    },
+    {
+      "name": "REAL_addexit",
+      "address": "0x802176d4",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "REAL_removeexit",
+      "address": "0x80217744",
+      "size": 80,
+      "binding": 1
     }
   ],
   "externals": {
     "exit": "0x8025b48c"
   },
-  "sda_externals": [],
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "exit.cpp",
-  "original_file_index": 2968
+  "original_file_index": 2968,
+  "sda_externals": []
 }
