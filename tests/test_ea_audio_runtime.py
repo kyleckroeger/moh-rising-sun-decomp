@@ -220,11 +220,11 @@ class AudioRuntime(unittest.TestCase):
                 self.assertEqual(fn(first, case), fn(second, case))
 
     def test_voice_reservation(self):
-        self.paired(EXACT / "sound_salloc_alloc", reserve,
+        self.paired(EXACT / "sound_salloc", reserve,
                     ["free", "protected", "equal", "secondary", "wrap"])
 
     def test_voice_release(self):
-        self.paired(ppc.built_unit("sound_salloc_free"), release, range(4))
+        self.paired(ppc.built_unit("sound_salloc"), release, range(4))
 
     def test_equal_power(self):
         self.paired(EXACT / "sound_equalpower", equal_power,

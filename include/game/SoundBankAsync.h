@@ -2,24 +2,16 @@
 #ifndef GAME_SOUND_BANK_ASYNC_H
 #define GAME_SOUND_BANK_ASYNC_H
 
-// Async load and read views from sbasync.cpp, with the observed bank
-// header fields for patch resolution. Each patch offset is relative to
-// its own entry. The number of entries is stored at header offset 6.
+#include "SNDBank.h"
+
+// The state of an asynchronous bank load (sbasync.c, sbasyncp.c): a ring of four
+// reads, each downloaded to sound memory. All names but sndbas are inferred.
 struct SndBankReadView {
     int op;
     int download;
     char* buffer;
     signed char state;
     unsigned char unknown0d[3];
-};
-
-struct SndBankHeaderView {
-    unsigned char unknown00[6];
-    unsigned short count;
-    int headersize;
-    int datasize;
-    int size;
-    unsigned int patches[1];
 };
 
 struct SndBankLoadView {
@@ -29,7 +21,7 @@ struct SndBankLoadView {
     int background;
     int openOp;
     int closeOp;
-    SndBankHeaderView* header;
+    BANKVER5* header;
     void* (*alloc)(int);
     int fileOffset;
     int file;

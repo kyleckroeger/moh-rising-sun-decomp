@@ -530,7 +530,7 @@ exclude previously linked functions in the same fragments.
 | `MEM_copy`, `SNDI_memcpy` | 2 | 1,008 |
 | Print initialization, dispatch and four state helpers | 6 | 848 |
 
-The [allocator](../src/sound/ea/salloc_alloc.cpp) first reserves idle voices
+The [allocator](../src/sound/ea/salloc.cpp) first reserves idle voices
 by oldest unsigned tick. It fills the remaining channels by priority and age.
 Priorities above 100 are protected. A nonzero byte at `sndgs+0x3c` allows a
 tie with the requested priority. Only a complete set is committed. The sorted

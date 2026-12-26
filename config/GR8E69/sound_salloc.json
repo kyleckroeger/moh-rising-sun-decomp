@@ -19,11 +19,40 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x8021945c",
-      "size": 84
+      "address": "0x80218ebc",
+      "size": 1524
+    },
+    {
+      "name": ".data",
+      "address": "0x802d5480",
+      "size": 4
+    },
+    {
+      "name": ".bss",
+      "address": "0x804108f0",
+      "size": 816,
+      "type": 8
     }
   ],
   "functions": [
+    {
+      "name": "SNDVOICEI_isreserved__Fii",
+      "address": "0x80218ebc",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "SNDVOICEI_alloc__FiiPiii",
+      "address": "0x80218efc",
+      "size": 960,
+      "binding": 1
+    },
+    {
+      "name": "SNDVOICEI_free__Fi",
+      "address": "0x802192bc",
+      "size": 416,
+      "binding": 1
+    },
     {
       "name": "SNDVOICEI_get__Fi",
       "address": "0x8021945c",
@@ -32,11 +61,11 @@
     }
   ],
   "externals": {
-    "sndgs": "0x804108fc"
+    "SNDstop": "0x80220a5c"
   },
-  "sda_externals": [],
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "salloc.c",
-  "original_file_index": 3026
+  "original_file_index": 3026,
+  "sda_externals": []
 }
