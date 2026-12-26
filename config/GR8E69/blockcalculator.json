@@ -1,6 +1,6 @@
 {
-  "id": "mc_block_calculator",
-  "source": "src/memorycard/mc_block_calculator.cpp",
+  "id": "blockcalculator",
+  "source": "src/memorycard/blockcalculator.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
@@ -21,8 +21,8 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x802165e0",
-      "size": 184
+      "address": "0x8021659c",
+      "size": 312
     },
     {
       "name": ".gnu.linkonce.d._vt.Q26Realmc18BlockCalculatorImp",
@@ -32,6 +32,12 @@
     }
   ],
   "functions": [
+    {
+      "name": "__Q26Realmc18BlockCalculatorImp",
+      "address": "0x8021659c",
+      "size": 68,
+      "binding": 1
+    },
     {
       "name": "Init__Q26Realmc18BlockCalculatorImpPQ26Realmc8GCDriverUi",
       "address": "0x802165e0",
@@ -49,16 +55,31 @@
       "address": "0x80216644",
       "size": 84,
       "binding": 1
+    },
+    {
+      "name": "_._Q26Realmc18BlockCalculatorImp",
+      "address": "0x80216698",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "GetResult__Q26Realmc18BlockCalculatorImp",
+      "address": "0x802166cc",
+      "size": 8,
+      "binding": 1
     }
   ],
   "externals": {
     "GetFileBlocks__Q26Realmc8GCDriverRCQ26Realmc6CardIDPCQ26Realmc8FileInfoPUi": "0x80214ba4",
-    "GetResult__Q26Realmc18BlockCalculatorImp": "0x802166cc",
-    "_._Q26Realmc18BlockCalculatorImp": "0x80216698"
+    "__builtin_delete": "0x801a8990",
+    "__pure_virtual": "0x8026c80c"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "blockcalculator.cpp",
   "original_file_index": 2938,
-  "evidence": "docs/research/card-tasks.md"
+  "weak_copies": [
+    "_vt.Q26Realmc15BlockCalculator",
+    "_._Q26Realmc15BlockCalculator"
+  ]
 }

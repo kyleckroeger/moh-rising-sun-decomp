@@ -230,7 +230,7 @@ class CardSupportTests(unittest.TestCase):
         cases += [(mask,task,n,mutate) for mask,task,n,mutate in itertools.product([0,21,68,384,1023],[1,6],[-1,0,1,3,4,5,6,7,8],[False,True])]
         self.cases('message_options',options,cases)
     def test_small_helpers(self):
-        for unit,kind,values in [('locale_lifecycle','locale_ctor',[0]),('locale_lifecycle','locale_dtor',range(4)),('locale_file','file',[0,DATA]),('locale_length','length',[None,[],[1],[0x10000,65,0x1ffff]]),('message_options','slot',[-1,0,1,2]),('message_destructor','message_dtor',range(4)),('device_driver_destructor','device_dtor',range(4)),('block_calculator_constructor','block_ctor',[0]),('block_calculator_destructor','block_dtor',range(4)),('block_base_destructor','block_base_dtor',range(4))]:
+        for unit,kind,values in [('locale_lifecycle','locale_ctor',[0]),('locale_lifecycle','locale_dtor',range(4)),('locale_file','file',[0,DATA]),('locale_length','length',[None,[],[1],[0x10000,65,0x1ffff]]),('message_options','slot',[-1,0,1,2]),('message_destructor','message_dtor',range(4)),('device_driver_destructor','device_dtor',range(4)),('blockcalculator','block_ctor',[0]),('blockcalculator','block_dtor',range(4)),('block_base_destructor','block_base_dtor',range(4))]:
             self.cases(unit,simple,[(kind,v) for v in values])
     def test_card_names(self):self.cases('card_names',card_name,itertools.product([False,True],[0,1,7],[0,1,4,16,192],[0,1,3,50]))
     def test_driver_lifecycle(self):self.cases('gc_driver_lifecycle',lifecycle,itertools.product([False,True],range(4),[False,True],[False,True]))
