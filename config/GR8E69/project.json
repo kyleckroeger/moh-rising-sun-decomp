@@ -841,8 +841,6 @@
     "frontend_FEKeyTrack.json",
     "PauseMenu.json",
     "frontend_FEListBox.json",
-    "frontend_FEListBoxCells.json",
-    "frontend_FEListBoxScroll.json",
     "frontend_FEPackageReader.json",
     "ai_SkeletonData.json",
     "ai_Task.json",

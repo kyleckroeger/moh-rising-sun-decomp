@@ -136,7 +136,6 @@ pool_\address:
     .size pool_\address, . - pool_\address
 .endm
 
-
 .irp addr, 8029e260, 802a207c
     pool \addr, BadAlloc
 .endr
@@ -146,7 +145,6 @@ pool_\address:
 .irp addr, 802b83e4
     pool \addr, BadAlloc
 .endr
-
 
 .irp addr, 8029c3bc
     pool \addr, BadAlloc, CharacterTypes
@@ -194,7 +192,6 @@ pool 802a8720, Memory, Sphere, BadAlloc, Buffer, MorphOps
     pool \addr, FrontEnd, FESimpleImage, BadAlloc, FEImage
 .endr
 
-pool 80297614, FEStandard, FEListBox
 pool 802abfac, CRC250, CRC259, CRC268, FrontEnd, FESimpleImage, FEImage
 
 .irp addr, 8029edfc, 802a7c10

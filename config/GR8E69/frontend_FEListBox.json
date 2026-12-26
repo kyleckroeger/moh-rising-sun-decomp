@@ -8,7 +8,8 @@
     "-G0",
     "-fno-exceptions",
     "-fno-implicit-templates",
-    "-fno-static-dtors"
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
@@ -20,23 +21,29 @@
     "include/stlport-containers",
     "include/game-containers"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "sections": [
     {
       "name": ".text",
       "address": "0x80049a08",
-      "size": 332
+      "size": 3804
     },
     {
       "name": ".rodata",
-      "address": "0x8029768c",
-      "size": 12
+      "address": "0x80297614",
+      "size": 528
     },
     {
       "name": ".gnu.linkonce.d._vt.9FEListBox",
       "address": "0x802e11f8",
       "size": 32,
       "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t.__as__9FEVector2RC9FEVector2",
+      "address": "0x80278264",
+      "size": 24,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -57,17 +64,129 @@
       "address": "0x80049b00",
       "size": 84,
       "binding": 1
+    },
+    {
+      "name": "SetNumColumns__9FEListBoxUl",
+      "address": "0x80049b54",
+      "size": 456,
+      "binding": 1
+    },
+    {
+      "name": "SetNumRows__9FEListBoxUl",
+      "address": "0x80049d1c",
+      "size": 388,
+      "binding": 1
+    },
+    {
+      "name": "SetCellType__9FEListBoxUl",
+      "address": "0x80049ea0",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "SetCellString__9FEListBoxPCs",
+      "address": "0x80049f18",
+      "size": 156,
+      "binding": 1
+    },
+    {
+      "name": "IncrementCellByColumn__9FEListBox",
+      "address": "0x80049fb4",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "ScrollSelection__9FEListBoxll",
+      "address": "0x80049ff4",
+      "size": 1160,
+      "binding": 1
+    },
+    {
+      "name": "Update__9FEListBoxf",
+      "address": "0x8004a47c",
+      "size": 336,
+      "binding": 1
+    },
+    {
+      "name": "SetAutoWrap__9FEListBoxb",
+      "address": "0x8004a5cc",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "InitializeListEntry__9FEListBoxP15FEListEntryDataUl",
+      "address": "0x8004a5f4",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "InitializeCell__9FEListBoxP13FEListBoxCellUl",
+      "address": "0x8004a61c",
+      "size": 132,
+      "binding": 1
+    },
+    {
+      "name": "CleanupColumns__9FEListBox",
+      "address": "0x8004a6a0",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "CleanupRows__9FEListBox",
+      "address": "0x8004a6f0",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "CleanupCells__9FEListBox",
+      "address": "0x8004a740",
+      "size": 164,
+      "binding": 1
+    },
+    {
+      "name": "RecalculateCummulative__9FEListBox",
+      "address": "0x8004a7e4",
+      "size": 124,
+      "binding": 1
+    },
+    {
+      "name": "CompleteScroll__9FEListBox",
+      "address": "0x8004a860",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "GetPCellData__9FEListBoxUlUl",
+      "address": "0x8004a8c8",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "__as__9FEVector2RC9FEVector2",
+      "address": "0x80278264",
+      "size": 24,
+      "binding": 1
     }
   ],
   "externals": {
     "__8FEObject": "0x8004ff9c",
+    "DWI_alloc": "0x801a8670",
     "_._8FEObject": "0x80050280",
-    "CleanupColumns__9FEListBox": "0x8004a6a0",
-    "CleanupRows__9FEListBox": "0x8004a6f0",
-    "CleanupCells__9FEListBox": "0x8004a740",
+    "memcpy": "0x802665e8",
+    "__builtin_vec_delete": "0x801a89b0",
+    "GetStringLength__FPCs": "0x800568b8",
+    "sqrtf": "0x80270538",
+    "memset": "0x80266778",
     "Clone__8FEObjectb": "0x80050bfc"
   },
-  "discarded_functions": [],
+  "discarded_functions": [
+    "RemovedScrollName__Fi",
+    "RemovedCopyConstructor__FP9FEListBox",
+    "RemovedCopyProperties__FP9FEListBoxRC9FEListBox",
+    "RemovedFunction1__Fv",
+    "RemovedFunction2__Fv",
+    "RemovedFunction3__Fv"
+  ],
   "undefined_in_discarded_code": [],
   "original_file": "FEListBox.cpp",
   "original_file_index": 294,
