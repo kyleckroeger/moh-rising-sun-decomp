@@ -225,8 +225,6 @@ storage g_eResponse_802c5d88
 storage g_pMCInstance
 storage comment2.3246, 1
 storage gs_bChangeOfState
-storage g_choice
-storage g_lua_object
 storage s_ignoreLoadFileNormalLocked
 storage MVDExists
 storage _45_GLOBAL_.N.source_system_EAGLLoader.cppkRaaaa.g_pEAGLInitMap

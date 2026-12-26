@@ -1,0 +1,159 @@
+{
+  "id": "mohlua",
+  "source": "src/game/mohlua.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801a7418",
+      "size": 2208
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b6f60",
+      "size": 960
+    },
+    {
+      "name": ".data",
+      "address": "0x802c7da8",
+      "size": 8
+    },
+    {
+      "name": ".bss",
+      "address": "0x803f535c",
+      "size": 4,
+      "type": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "SetStateChoice__FP9lua_State",
+      "address": "0x801a7418",
+      "size": 124,
+      "binding": 0
+    },
+    {
+      "name": "LUAInit__Fv",
+      "address": "0x801a7494",
+      "size": 384,
+      "binding": 1
+    },
+    {
+      "name": "LUAShutdown__Fv",
+      "address": "0x801a7614",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "LUAEvaluateState__FPvPCciT1",
+      "address": "0x801a764c",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "LUAGetState__Fv",
+      "address": "0x801a76b8",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "LUAGetCurrentObject__Fv",
+      "address": "0x801a76c4",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "LUAGetWeaponType__FP9lua_State",
+      "address": "0x801a76d0",
+      "size": 200,
+      "binding": 0
+    },
+    {
+      "name": "LUAGetPosture__FP9lua_State",
+      "address": "0x801a7798",
+      "size": 172,
+      "binding": 0
+    },
+    {
+      "name": "LUAGetBulletType__FP9lua_State",
+      "address": "0x801a7844",
+      "size": 252,
+      "binding": 0
+    },
+    {
+      "name": "LUAGetHitLocation__FP9lua_State",
+      "address": "0x801a7940",
+      "size": 172,
+      "binding": 0
+    },
+    {
+      "name": "LUAGetHitIntensity__FP9lua_State",
+      "address": "0x801a79ec",
+      "size": 172,
+      "binding": 0
+    },
+    {
+      "name": "LUAGetStateVariable__FP9lua_State",
+      "address": "0x801a7a98",
+      "size": 168,
+      "binding": 0
+    },
+    {
+      "name": "LUAStartScriptDeath__FP9lua_State",
+      "address": "0x801a7b40",
+      "size": 296,
+      "binding": 0
+    },
+    {
+      "name": "LUABeginHurtling__FP9lua_State",
+      "address": "0x801a7c68",
+      "size": 80,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "lua_gettop": "0x80038b34",
+    "lua_isnumber": "0x80038ba4",
+    "lua_error": "0x8003bb9c",
+    "lua_tonumber": "0x80038c34",
+    "lua_open": "0x800417c0",
+    "lua_pushcclosure": "0x80038e64",
+    "lua_setglobal": "0x80038ef0",
+    "lua_mathlibopen": "0x8003eb88",
+    "lua_close": "0x800418b4",
+    "lua_dobuffer": "0x8003baac",
+    "DebugMsg__FPCce": "0x80279094",
+    "lua_setgcthreshold": "0x80039044",
+    "GetCurrentWeaponType__C14CSoldierObject": "0x800c2f38",
+    "lua_pushnumber": "0x80038d4c",
+    "lua_isstring": "0x80038c04",
+    "lua_tostring": "0x80038c90",
+    "CreateBSObject__FPCcPP8BSObjectP10BSGO_BasicP13TriggerObjectPPv": "0x800f6b5c",
+    "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90",
+    "BeginHurtling__11CAnimObject": "0x800a4de8"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "mohlua.cpp",
+  "original_file_index": 2149
+}
