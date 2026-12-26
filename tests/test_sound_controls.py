@@ -655,11 +655,11 @@ class SoundControls(unittest.TestCase):
     def test_stream(self):
         for action in ('play', 'update', 'stop'):
             self.check('sound_stream_' + action, stream, product([action], [0, 1], [0, 1, 3], [-1, 7]))
-        self.check('sound_stream_volume', stream, product(['volume'], [0], [-1, 0, 0.5, 1.0, 2], [7]))
+        self.check('sound_SoundEntryStream', stream, product(['volume'], [0], [-1, 0, 0.5, 1.0, 2], [7]))
 
     def test_stream_fades(self):
-        self.check('sound_stream_fade', fade, product(['set'], [0, 1], [0, 0.5, 1], [0, 1], [0], [7]))
-        for unit, action in [('sound_stream_check_fade', 'check'), ('sound_stream_unpause', 'unpause')]:
+        self.check('sound_SoundEntryStream', fade, product(['set'], [0, 1], [0, 0.5, 1], [0, 1], [0], [7]))
+        for unit, action in [('sound_SoundEntryStream', 'check'), ('sound_SoundEntryStream', 'unpause')]:
             self.check(unit, fade, product([action], [0, 1], [0.5, 1], [0, 1], [0, 1], [-1, 7]))
 
 
@@ -686,8 +686,8 @@ class SoundControls(unittest.TestCase):
         self.check('sound_cSoundBussMan', bus_add, [(0, 0), (0, DATA), (DATA, 0)])
 
     def test_stream_objects(self):
-        self.check('sound_stream_ctor', stream_object, [('ctor', 0)])
-        self.check('sound_stream_copy', stream_object, [('copy', OBJ), ('clone', OBJ), ('clone', 0)])
-        self.check('sound_stream_defaults', stream_object, [('defaults', 0), ('defaults', 1)])
-        self.check('sound_stream_pitch', stream_object, product(['pitch'], [-3, 0, 4000]))
-        self.check('sound_stream_finished', stream_object, product(['finished'], [-1, 0, 1, 2, 3, 4]))
+        self.check('sound_SoundEntryStream', stream_object, [('ctor', 0)])
+        self.check('sound_SoundEntryStream', stream_object, [('copy', OBJ), ('clone', OBJ), ('clone', 0)])
+        self.check('sound_SoundEntryStream', stream_object, [('defaults', 0), ('defaults', 1)])
+        self.check('sound_SoundEntryStream', stream_object, product(['pitch'], [-3, 0, 4000]))
+        self.check('sound_SoundEntryStream', stream_object, product(['finished'], [-1, 0, 1, 2, 3, 4]))

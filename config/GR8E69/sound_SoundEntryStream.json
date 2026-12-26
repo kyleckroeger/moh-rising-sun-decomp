@@ -1,0 +1,151 @@
+{
+  "id": "sound_SoundEntryStream",
+  "source": "src/sound/SoundEntryStream.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8015bffc",
+      "size": 1632
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802aa0c8",
+      "size": 240
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.16SoundEntryStream",
+      "address": "0x802eaa00",
+      "size": 104,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "__16SoundEntryStream",
+      "address": "0x8015bffc",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "__16SoundEntryStreamRC16SoundEntryStream",
+      "address": "0x8015c060",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "Clone__C16SoundEntryStreamP10SoundEntry",
+      "address": "0x8015c0c8",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "Play__16SoundEntryStream",
+      "address": "0x8015c0f8",
+      "size": 232,
+      "binding": 1
+    },
+    {
+      "name": "SetSndPitch__16SoundEntryStreami",
+      "address": "0x8015c1e0",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "UpdatePlayStatus__16SoundEntryStream",
+      "address": "0x8015c204",
+      "size": 192,
+      "binding": 1
+    },
+    {
+      "name": "IsFinished__16SoundEntryStream",
+      "address": "0x8015c2c4",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "SetFade__16SoundEntryStreamffb",
+      "address": "0x8015c2d8",
+      "size": 116,
+      "binding": 1
+    },
+    {
+      "name": "CheckFade__16SoundEntryStream",
+      "address": "0x8015c34c",
+      "size": 284,
+      "binding": 1
+    },
+    {
+      "name": "SetUnPauseVolumes__16SoundEntryStreamf",
+      "address": "0x8015c468",
+      "size": 188,
+      "binding": 1
+    },
+    {
+      "name": "Stop__16SoundEntryStream",
+      "address": "0x8015c524",
+      "size": 136,
+      "binding": 1
+    },
+    {
+      "name": "_._16SoundEntryStream",
+      "address": "0x8015c5ac",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "GetTypeID__C16SoundEntryStream",
+      "address": "0x8015c5dc",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "SetNormSndVol__16SoundEntryStreamf",
+      "address": "0x8015c5e4",
+      "size": 120,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__10SoundEntry": "0x8015b098",
+    "__10SoundEntryRC10SoundEntry": "0x8015b420",
+    "g_SoundMan": "0x80330c60",
+    "GetFreeStream__9cSoundMan": "0x8015d858",
+    "BIG_locateentryz": "0x8020bb00",
+    "SNDSYS_leavecritical": "0x8021f988",
+    "SNDSTRM_queuefile": "0x80220738",
+    "SNDSYS_entercritical": "0x8021f948",
+    "SNDSTRM_pitchmult": "0x80220ba0",
+    "SNDSTRM_status": "0x80220d84",
+    "SNDSTRM_requeststatus": "0x80220c28",
+    "SNDstop": "0x80220a5c",
+    "SNDSTRM_purge": "0x8022075c",
+    "_._10SoundEntry": "0x8015b1cc",
+    "SNDSTRM_vol": "0x80220e64"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "SoundEntryStream.cpp",
+  "original_file_index": 1412,
+  "evidence": "docs/research/sound-controls.md"
+}

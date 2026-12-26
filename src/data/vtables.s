@@ -914,20 +914,6 @@ begin_table _vt.14SoundEntryBank
     method SetSndPitch__14SoundEntryBanki
 end_table _vt.14SoundEntryBank
 
-begin_table _vt.16SoundEntryStream
-    method _._16SoundEntryStream
-    method GetTypeID__C16SoundEntryStream
-    method Play__16SoundEntryStream
-    method Clone__C16SoundEntryStreamP10SoundEntry
-    method UpdatePlayStatus__16SoundEntryStream
-    method IsFinished__16SoundEntryStream
-    method SetFade__16SoundEntryStreamffb
-    method CheckFade__16SoundEntryStream
-    method Stop__16SoundEntryStream
-    method SetNormSndVol__16SoundEntryStreamf
-    method SetSndPitch__16SoundEntryStreami
-end_table _vt.16SoundEntryStream
-
 begin_table _vt.14SoundEntryPool
     method _._14SoundEntryPool
 end_table _vt.14SoundEntryPool
