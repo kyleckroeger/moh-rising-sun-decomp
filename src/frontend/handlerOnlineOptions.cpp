@@ -9,6 +9,7 @@
 #include <string.h>
 #include <stdio.h>
 #include "Shell.h"
+#include "handlers/SkinLock.h"
 
 HandlerOnlineOptions::HandlerOnlineOptions() {
     char name[64];
@@ -100,8 +101,6 @@ int HandlerOnlineOptions::HandleEvent(unsigned int event, FEObject *object, unsi
     return 0;
 }
 
-// Twelve-byte records in this file's private skinLock table; member names inferred.
-struct FESkinLockEntry { int cheat, skin, team; };
 static FESkinLockEntry skinLock[] = {
     {12, 14, 0}, {13, 5, 0}, {14, 3, 0}, {15, 12, 0}, {16, 6, 1}, {18, 9, 0}, {19, 8, 0}, {20, 1, 1}, {31, 2, 0}
 };

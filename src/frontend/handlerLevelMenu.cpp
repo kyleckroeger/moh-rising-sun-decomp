@@ -6,11 +6,10 @@
 #include "PackageHandlers.h"
 #include "Shell.h"
 #include "GameSettingsViews.h"
+#include "SwapDiscs.h"
 
 extern "C" int strcasecmp(const char *, const char *);
-enum GcSwapDiscsMode { GcSwapDiscsMode0 = 0 };
 int LevelExistsOnCurrentDisc(int, int);
-int SwapDiscs(GcSwapDiscsMode);
 
 HandlerLevelMenu::HandlerLevelMenu() { selection = -1; }
 
@@ -52,7 +51,7 @@ int HandlerLevelMenu::HandleEvent(unsigned int event, FEObject *, unsigned long)
     } else if (event == sLaunchLevelMessage) {
         int failed = 0;
         if (g_Shell.inCoop) {
-            if (!LevelExistsOnCurrentDisc(5, selection)) failed = SwapDiscs((GcSwapDiscsMode)1);
+            if (!LevelExistsOnCurrentDisc(5, selection)) failed = SwapDiscs(SwapNext);
             if (!failed) {
                 g_GameSettings.SetNextMissionAndLevel(5, selection, 0);
                 MPSetup()->flags &= ~0x40000000;
@@ -62,7 +61,7 @@ int HandlerLevelMenu::HandleEvent(unsigned int event, FEObject *, unsigned long)
                 g_GameSettings.profile->unknown_321e5 = g_Shell.mpPlayerCount;
             } else engine->QueueMessage(sEnableInputs, 0, 0, (FEObject *)-2, 0);
         } else {
-            if (!LevelExistsOnCurrentDisc(1, selection)) failed = SwapDiscs((GcSwapDiscsMode)1);
+            if (!LevelExistsOnCurrentDisc(1, selection)) failed = SwapDiscs(SwapNext);
             if (!failed) {
                 g_GameSettings.SetNextMissionAndLevel(1, selection, 0);
                 MPSetup()->flags &= ~0x40000000;

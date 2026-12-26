@@ -40,12 +40,12 @@ condition](../../src/scene/SoldierBulletHit.cpp#L135-L140) runs after the event 
 requires a count of at most one. Gunny's pellet takes the first position without earning
 player credit. The player's bullet gets position two.
 
-The [rating routine](../../src/shell/GameSettings.cpp#L88-L141) uses
+The [rating routine](../../src/shell/GameSettings.cpp) uses
 integer division of `100 × hits / shots fired`. Disc 1 levels `1_2` through `1_5` set
 bronze, silver and gold at 50%, 65% and 75%. All three categories must earn gold. These
 levels require two bonus objectives and fewer than 100 hits taken in `1_2`, fewer than
 50 in `1_3` through `1_5`. The [results
-screen](../../src/frontend/handlerStatsScreen.cpp#L138-L165) and level epilogue agree.
+screen](../../src/frontend/handlerStatsScreen.cpp) and level epilogue agree.
 The difference costs a new medal only when it crosses the cutoff and the other
 requirements are met.
 

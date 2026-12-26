@@ -328,7 +328,6 @@
     }
   ],
   "externals": {
-    "__udivdi3": "0x8026c82c",
     "memset": "0x80266778",
     "__builtin_new": "0x801a8910",
     "DVDSetAutoFatalMessaging": "0x8023c7d4",

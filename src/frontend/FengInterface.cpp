@@ -20,15 +20,9 @@ char *TLT_LoadFileFromBigFile(char *, const char *, int *);
 extern unsigned int g_ScreenWidth, g_ScreenHeight;
 extern float g_fAuthoredWidth, g_fAuthoredHeight;
 
-extern const int numPadFlags;
 const int numPadFlags = 9;
 
 // GetJoyPadMask gives the first pressed key's FEng input, so the second 120 is never reached.
-struct SPadFlag {
-    unsigned short unknown_0;
-    unsigned short key;
-    unsigned long flag;
-};
 SPadFlag padFlags[] = {
     {0, 114, 0x001}, {0, 115, 0x002}, {0, 116, 0x004}, {0, 117, 0x008}, {0, 118, 0x020},
     {0, 120, 0x400}, {0, 119, 0x010}, {0, 120, 0x200}, {0, 126, 0x010},

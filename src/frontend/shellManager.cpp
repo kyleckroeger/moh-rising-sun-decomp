@@ -519,14 +519,6 @@ void ShellManager::MoveShellCamera() {
         BSObjectTriggerEvent(owner, 341, 0, owner, true);
 }
 
-// The record is declared the same way in fenginterface_render.cpp.
-struct SPadFlag {
-    unsigned short unknown_0;
-    unsigned short key;
-    unsigned long flag;
-};
-extern SPadFlag padFlags[];
-extern const int numPadFlags; // Inferred name; read-only data at 0x802ad5a4.
 unsigned long ShellManager::GetJoyPadMask(unsigned char pad) {
     if (g_inputMgr.badControllerSet) return 0;
     unsigned long mask = 0;

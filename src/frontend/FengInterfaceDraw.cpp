@@ -11,6 +11,7 @@
 #include "FEColor.h"
 #include "FengImage.h"
 #include "Color.h"
+#include "SpriteDraw.h"
 
 void CFengInterface::GenerateXformMatrix(EAGL::Transform *transform, FEObjData *data, unsigned short parent) {
     transform->BuildScale(data->scale.x, data->scale.y, data->scale.z, 1.0f);
@@ -19,12 +20,6 @@ void CFengInterface::GenerateXformMatrix(EAGL::Transform *transform, FEObjData *
         transform->PostMult(contexts[parent].transform);
     }
 }
-
-// DrawPoly's type tag. This route fills position and color only.
-struct _spritepolyvert {
-    float s, t, x, y, z;
-    unsigned char r, g, b, a;
-};
 
 void CFengInterface::Render(FESimpleImage *image) {
     FEObjData *data = (FEObjData *)image->data;
@@ -47,10 +42,10 @@ void CFengInterface::Render(FESimpleImage *image) {
         corners[i].x = point.x;
         corners[i].y = point.y;
         corners[i].z = point.z;
-        corners[i].r = color->r;
-        corners[i].g = color->g;
-        corners[i].b = color->b;
-        corners[i].a = color->a;
+        corners[i].color.r = color->r;
+        corners[i].color.g = color->g;
+        corners[i].color.b = color->b;
+        corners[i].color.a = color->a;
     }
     CSprite::DrawPolyNoTex(corners, 4, CSprite::Polygon);
 }

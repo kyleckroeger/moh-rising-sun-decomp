@@ -9,6 +9,7 @@
 #include "FEngine.h"
 #include "FEColor.h"
 #include <stdio.h>
+#include "handlers/SkinLock.h"
 
 struct MPBotBox {
     signed char owner, bot, skin, team;
@@ -184,7 +185,6 @@ int HandlerMPBots::WhichFlag(int index) {
 
 // Twelve-byte records in this file's private skinLock table; member names inferred. The table is
 // handlerOnlineOptions.cpp's with each skin number one higher.
-struct FESkinLockEntry { int cheat, skin, team; };
 static FESkinLockEntry skinLock[] = {
     {12, 15, 0}, {13, 6, 0}, {14, 4, 0}, {15, 13, 0}, {16, 7, 1}, {18, 10, 0}, {19, 9, 0}, {20, 2, 1}, {31, 3, 0}
 };

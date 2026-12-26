@@ -1,15 +1,8 @@
-// CGameSettings: options, save data and the profile checksum.
+// CGameSettings: the profile checksum. A part of GameSettings.cpp, which says why the file is split.
 #include "GameSettingsViews.h"
 #include "CRC.h"
-#include "Objectives.h"
-#include "Shell.h"
-#include "Toilet.h"
-extern KEYMAP g_keymap[64];
-extern KEYMAP g_config_keymap[4][64];
 extern "C" void *DWI_alloc(const char *, int, int);
 inline void *operator new(unsigned int, void *p) { return p; }
-// A resource record holding a counted list of compartment IDs.
-struct CompartmentListEntry { int unknown_0; unsigned int count; int ids[1]; };
 
 int CGameSettings::GetProfilesCRCValue() {
     CCRC *crc = new (DWI_alloc("source/system/crc.h:241", sizeof(CCRC), 1024)) CCRC;

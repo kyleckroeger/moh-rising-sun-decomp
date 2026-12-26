@@ -10,10 +10,9 @@
 #include "GameSettingsViews.h"
 #include "PauseMenu.h"
 #include "Shell.h"
+#include "SwapDiscs.h"
 
-enum GcSwapDiscsMode { GcSwapDiscsMode0 = 0 };
 int LevelExistsOnCurrentDisc(int, int);
-int SwapDiscs(GcSwapDiscsMode);
 HandlerLoadGame::HandlerLoadGame() {}
 HandlerLoadGame::~HandlerLoadGame() {}
 int HandlerLoadGame::HandleEvent(unsigned int event, FEObject *object, unsigned long param) {
@@ -28,7 +27,6 @@ int HandlerLoadGame::HandleEvent(unsigned int event, FEObject *object, unsigned 
 
 extern int g_bCoopMultiplayer;
 int LevelExistsOnCurrentDisc(int, int);
-int SwapDiscs(GcSwapDiscsMode);
 void HandlerLoadGame::OnAccept() {
     unsigned int player = (g_bCoopMultiplayer || g_Shell.inCoop) ? g_Shell.coopPausePlayer : 0;
     SSaveData *save = g_GameSettings.GetSaveData(GetSelection(), player);
@@ -41,7 +39,7 @@ void HandlerLoadGame::OnAccept() {
             int mission = save->mission, level = save->level;
             if (shell || mission != g_GameSettings.profile->saveData.mission || level != g_GameSettings.profile->saveData.level)
                 different = true;
-            if (LevelExistsOnCurrentDisc(mission, level) || !SwapDiscs((GcSwapDiscsMode)1)) {
+            if (LevelExistsOnCurrentDisc(mission, level) || !SwapDiscs(SwapNext)) {
                 if (save->mission == 5 && g_GameFlow.levelIsShell) HandlerCoopGameOptions::mSaveSlot = GetSelection();
                 else g_GameSettings.RestoreSaveData(GetSelection(), 0);
                 g_GameSettings.SetNextMissionAndLevel(save->mission, save->level, save->savePointID);

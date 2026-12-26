@@ -1,5 +1,6 @@
 #ifndef GAME_MOVIE_PLAYER_ALLOC_H
 #define GAME_MOVIE_PLAYER_ALLOC_H
+#include "Rcmp.h"
 #include "MoviePlayer.h"
 
 // The allocator receives the same empty debug name for the subtitle table and player.

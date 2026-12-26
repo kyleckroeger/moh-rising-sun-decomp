@@ -1,6 +1,7 @@
 // AI-assisted scoped reconstruction from GR8E69; see docs/Script.md.
 #ifndef GAME_GAME_SETTINGS_H
 #define GAME_GAME_SETTINGS_H
+#include "BitBuffer.h"
 
 // Class and struct tags SPlayerStats, SSaveData, SCRC_Ammo, SPlayerProfile, SCoreGameSettings
 // and CMovieSettings come from method symbols. Member names are descriptive unless a method
@@ -36,19 +37,6 @@ struct SPlayerStats {
     int dirty;                      // +0x60; set by every Set_ stat method.
     SPlayerStats() { Reset(); }
     void Reset();
-};
-
-// Bit-packed store for SerializeValue; 0x800 bytes per its position in SSaveData.
-class BitBuffer {
-  public:
-    void SaveBegin();
-    void SaveEnd();
-    void LoadBegin();
-    void LoadEnd();
-    int Used() const;
-    unsigned int Load(unsigned int);
-    int Save(unsigned int, unsigned int);
-    unsigned char storage[0x800];
 };
 
 // Class name and Now from symbols; ToString takes one. Member names follow the field widths and

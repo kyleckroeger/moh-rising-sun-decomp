@@ -5,6 +5,8 @@
 #include <string.h>
 #include "EAGLGCBuffer.h"
 #include "EAGLDrawObject.h"
+#include "AvPlayer.h"
+#include "VideoDriver.h"
 #include "MoviePlayer.h"
 #include "MoviePlayerAlloc.h"
 #include "profile.h"
@@ -302,7 +304,7 @@ void CMoviePlayer::InitClass() {
 
 CMoviePlayer::CMoviePlayer() {
     subtitlesRequested = 0;
-    unknown0 = 1;
+    allowSkip = 1;
     g_pMoviePlayer = this;
 }
 

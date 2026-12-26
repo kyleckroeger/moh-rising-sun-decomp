@@ -85,7 +85,6 @@
     }
   ],
   "externals": {
-    "__udivdi3": "0x8026c82c",
     "_._7CSprite": "0x8005d1f4",
     "__builtin_delete": "0x801a8990",
     "DWI_alloc": "0x801a8670",

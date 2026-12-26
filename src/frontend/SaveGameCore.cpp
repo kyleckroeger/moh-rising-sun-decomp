@@ -20,6 +20,7 @@
 #include "Camera.h"
 #include "DrawContext.h"
 #include "SoundManager.h"
+#include "SpriteDraw.h"
 
 static unsigned int g_uInstanceCount = 0;
 static char *g_pAssets = 0;
@@ -66,11 +67,6 @@ void CSaveGamePopup::Update(float delta) {
     engine->Update((long)(delta * 20.0f));
 }
 
-// DrawPoly's original type tag and observed 24-byte vertex layout. Fields are descriptive.
-struct _spritepolyvert {
-    float s, t, x, y, z;
-    unsigned char r, g, b, a;
-};
 // Corner positions of the turning icon, centered on cx and 110 lines down.
 #define ICON_LEFT(cx) (cx) * CScreen::m_sWidthScale - halfWidth
 #define ICON_RIGHT(cx) (cx) * CScreen::m_sWidthScale + halfWidth
@@ -91,16 +87,16 @@ void CSaveGamePopup::Draw() {
     float halfHeight = height * 16.0f;
     float center = CScreen::m_sVideoMode == 0 ? 95.0f : 75.0f;
     _spritepolyvert left[4] = {
-        {0.0f, 0.0f, ICON_LEFT(center), ICON_TOP, 1.0f, 128, 128, 128, 255},
-        {1.0f, 0.0f, ICON_RIGHT(center), ICON_TOP, 1.0f, 128, 128, 128, 255},
-        {1.0f, 1.0f, ICON_RIGHT(center), ICON_BOTTOM, 1.0f, 128, 128, 128, 255},
-        {0.0f, 1.0f, ICON_LEFT(center), ICON_BOTTOM, 1.0f, 128, 128, 128, 255},
+        {0.0f, 0.0f, ICON_LEFT(center), ICON_TOP, 1.0f, {128, 128, 128, 255}},
+        {1.0f, 0.0f, ICON_RIGHT(center), ICON_TOP, 1.0f, {128, 128, 128, 255}},
+        {1.0f, 1.0f, ICON_RIGHT(center), ICON_BOTTOM, 1.0f, {128, 128, 128, 255}},
+        {0.0f, 1.0f, ICON_LEFT(center), ICON_BOTTOM, 1.0f, {128, 128, 128, 255}},
     };
     _spritepolyvert right[4] = {
-        {0.0f, 0.0f, ICON_LEFT(640.0f - center - 5.0f), ICON_TOP, 1.0f, 128, 128, 128, 255},
-        {1.0f, 0.0f, ICON_RIGHT(640.0f - center - 5.0f), ICON_TOP, 1.0f, 128, 128, 128, 255},
-        {1.0f, 1.0f, ICON_RIGHT(640.0f - center - 5.0f), ICON_BOTTOM, 1.0f, 128, 128, 128, 255},
-        {0.0f, 1.0f, ICON_LEFT(640.0f - center - 5.0f), ICON_BOTTOM, 1.0f, 128, 128, 128, 255},
+        {0.0f, 0.0f, ICON_LEFT(640.0f - center - 5.0f), ICON_TOP, 1.0f, {128, 128, 128, 255}},
+        {1.0f, 0.0f, ICON_RIGHT(640.0f - center - 5.0f), ICON_TOP, 1.0f, {128, 128, 128, 255}},
+        {1.0f, 1.0f, ICON_RIGHT(640.0f - center - 5.0f), ICON_BOTTOM, 1.0f, {128, 128, 128, 255}},
+        {0.0f, 1.0f, ICON_LEFT(640.0f - center - 5.0f), ICON_BOTTOM, 1.0f, {128, 128, 128, 255}},
     };
     sprite->DrawPoly(left, 4, CSprite::Polygon);
     sprite->DrawPoly(right, 4, CSprite::Polygon);

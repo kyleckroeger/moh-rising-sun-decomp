@@ -89,4 +89,12 @@ class CFengInterface : public FEGameInterface {
     CUIObjectSet uiObjects; // +0x1874; objects told about each message.
     unsigned char unknown_1884[0x18a0 - 0x1884]; // Allocation extent in CSaveGamePopup.
 };
+// The pad keys the front end reads and the FEng input each one gives. The record's name and members are inferred.
+struct SPadFlag {
+    unsigned short unknown_0;
+    unsigned short key;
+    unsigned long flag;
+};
+extern SPadFlag padFlags[];
+extern const int numPadFlags;
 #endif

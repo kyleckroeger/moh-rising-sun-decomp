@@ -271,7 +271,6 @@
     }
   ],
   "externals": {
-    "__udivdi3": "0x8026c82c",
     "_vt.12ShellManager": "0x802eb008",
     "__builtin_new": "0x801a8910",
     "__19CShellMovieSettings": "0x80182964",

@@ -9,6 +9,7 @@
 #include "GameSettingsViews.h"
 #include "Shell.h"
 #include <stdio.h>
+#include "SwapDiscs.h"
 
 unsigned int HandlerCoopGameOptions::mSaveSlot = -1;
 
@@ -24,9 +25,7 @@ int HandlerCoopGameOptions::Init(const char *) {
     return 0;
 }
 
-enum GcSwapDiscsMode { GcSwapDiscsMode0 = 0 };
 int LevelExistsOnCurrentDisc(int, int);
-int SwapDiscs(GcSwapDiscsMode);
 
 static inline int SplitMode() {
     const SMPSetup *setup = MPSetup();
@@ -46,7 +45,7 @@ int HandlerCoopGameOptions::HandleEvent(unsigned int event, FEObject *, unsigned
     static int splitSequence[2] = {1, 0};
     if (event == FEHashUpper("Start Coop Multiplayer")) {
         int failed = 0;
-        if (!LevelExistsOnCurrentDisc(5, g_GameSettings.nextLevel)) failed = SwapDiscs((GcSwapDiscsMode)1);
+        if (!LevelExistsOnCurrentDisc(5, g_GameSettings.nextLevel)) failed = SwapDiscs(SwapNext);
         if (!failed) {
             if (mSaveSlot != -1) g_GameSettings.RestoreSaveData(mSaveSlot, g_Shell.inCoop ? g_Shell.coopPausePlayer : 0);
             g_Shell.SetStartMPDataFromShell();

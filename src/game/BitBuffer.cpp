@@ -2,18 +2,7 @@
 // come from the symbol table. The current reader and writer and their positions are the file's private
 // statics.
 #include <string.h>
-
-class BitBuffer {
-  public:
-    void SaveBegin();
-    void SaveEnd();
-    void LoadBegin();
-    void LoadEnd();
-    unsigned int Load(unsigned int bits);
-    int Save(unsigned int value, unsigned int bits);
-    int Used() const;
-    char data[2048];
-};
+#include "BitBuffer.h"
 
 static BitBuffer *g_pCurrentReader = 0;
 static BitBuffer *g_pCurrentWriter = 0;

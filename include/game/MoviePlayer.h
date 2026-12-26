@@ -2,13 +2,14 @@
 #define GAME_MOVIE_PLAYER_H
 
 // GR8E69 rcmpplayer.cpp, inferred layout. See docs/research/movie-playback.md.
-#include "AvPlayer.h"
-#include "VideoDriver.h"
-
 struct FONT;
 namespace RCMP {
-class VD_SUBTITLE;
+class AV_PLAYER;
 class AV_SUBTITLE;
+class AV_SUBTITLE_ARRAY;
+class FRAME;
+class VD_SUBTITLE;
+class VIDEO_DRIVER;
 }
 
 class CMoviePlayer {
@@ -26,7 +27,7 @@ public:
     bool Play(char *name, bool (*callback)(CMoviePlayer *));
     bool PlayMovie(void *memory, int size, char *name, bool (*callback)(CMoviePlayer *));
 
-    int unknown0;
+    int allowSkip; // +0: set by the constructor, cleared for the legal movies.
     int subtitlesRequested;
     bool subtitlesEnabled;
     char subtitleTextFile[64];

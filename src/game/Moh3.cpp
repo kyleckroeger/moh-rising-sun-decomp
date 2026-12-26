@@ -72,6 +72,7 @@ extern GameFlowView g_GameFlow;
 #include "StringCRC.h"
 #include "StaticMesh.h"
 #include "StaticScreen.h"
+#include "SwapDiscs.h"
 
 extern "C" {
 int DVDSetAutoFatalMessaging(int);
@@ -113,10 +114,8 @@ void VMQuit();
 }
 namespace EALA { namespace Character { class Animation { public: static void Init(); }; } }
 namespace GBALink { void Init(); void Update(); }
-enum GcSwapDiscsMode { SwapInitial, SwapNext };
 void CheckDiscDriveSyncTask(int, int);
 int DVDSafeRead(DVDFileInfo *, void *, int, int);
-int SwapDiscs(GcSwapDiscsMode);
 bool LevelExistsOnCurrentDisc(int, int);
 void GetLoadImageFileName(char *, int, int, int, int);
 void BuildLoadingScreenFileName(char *, int, bool, bool, bool, int, int, int);

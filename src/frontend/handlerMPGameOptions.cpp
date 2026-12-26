@@ -10,6 +10,7 @@
 #include "handlers/MPMenuSetup.h"
 #include "GameSettingsViews.h"
 #include "GameSettings.h"
+#include "SwapDiscs.h"
 
 struct MPProfileName {
     char name[12];
@@ -199,16 +200,14 @@ int HandlerMPGameOptions::Init(const char *) {
     return 0;
 }
 
-enum GcSwapDiscsMode { GcSwapDiscsMode0 = 0 };
 int LevelExistsOnCurrentDisc(int, int);
-int SwapDiscs(GcSwapDiscsMode);
 
 int HandlerMPGameOptions::HandleEvent(unsigned int event, FEObject *, unsigned long value) {
     int direction = 0;
     static unsigned int sEnableInputs = FEHashUpper("Enable_All_Inputs");
     if (event == FEHashUpper("Start Multiplayer")) {
         int failed = 0;
-        if (!LevelExistsOnCurrentDisc(2, mapIndex)) failed = SwapDiscs((GcSwapDiscsMode)1);
+        if (!LevelExistsOnCurrentDisc(2, mapIndex)) failed = SwapDiscs(SwapNext);
         if (!failed) {
             g_GameSettings.SetNextMissionAndLevel(2, mapIndex, 0);
             MPSetup()->flags |= 0x40000000;

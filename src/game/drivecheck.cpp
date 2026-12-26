@@ -12,6 +12,7 @@
 #include <dolphin/mtx.h>
 #include <dolphin/os/OSFont.h>
 #include "MohLoader.h"
+#include "SwapDiscs.h"
 
 enum DiscDriveState {
     DiscDriveOk,
@@ -378,7 +379,6 @@ bool LevelExistsOnCurrentDisc(int mission, int stage) {
 
 static DVDCommandBlock g_SwapDiskCommandBlock;
 
-enum GcSwapDiscsMode { SwapInitial, SwapNext };
 int SwapDiscs(GcSwapDiscsMode mode) {
     MohLoaderGc *loader = MohLoaderGc::InstanceGc();
     int disc = 1 - DVDGetCurrentDiskID()->diskNumber;
