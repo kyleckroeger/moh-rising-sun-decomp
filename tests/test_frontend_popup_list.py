@@ -288,7 +288,7 @@ class PopupListTests(unittest.TestCase):
     def test_matrix_delta(self):
         cases=[(True,c,[],s) for c,s in itertools.product([[],[0],[15],[2,7,13]],['normal','nan','zero'])]
         cases += [(False,[],c,'normal') for c in [[],[0],[15],[2,7,13],list(range(16))]]
-        self.cases('settings_matrix_delta',cases,delta)
+        self.cases('shell_GameSettingsSave',cases,delta)
     def test_notifications(self):self.cases('frontend_FengInterface',itertools.product([False,True],[0,1,3],[-4,0,8]),notifications)
     def test_background(self):self.cases('frontend_SaveGameCore',[None],popup_background)
     def test_popup_events(self):self.cases('frontend_SaveGameCore',itertools.product([False,True],[-4,0,8]),popup_events)

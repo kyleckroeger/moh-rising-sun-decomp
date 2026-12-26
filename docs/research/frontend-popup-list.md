@@ -47,7 +47,7 @@ the table keeps the original measurements.
 | --- | ---: | ---: | --- |
 | `shell_GameSettings` | 1 | 368 | 86.858696% |
 | `shell_GameSettings` | 1 | 388 | 94.010310% |
-| `settings_matrix_delta` | 1 | 280 | 96.285710% |
+| `shell_GameSettingsSave` | 1 | 280 | 96.285710% |
 | `frontend_FengInterface` | 2 | 320 | 93.075000% each |
 | `frontend_shellManager` | 5 | 1,172 | 90.333336–99.990000% |
 | `frontend_shellManager` | 1 | 292 | 76.438354% |

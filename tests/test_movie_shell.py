@@ -227,7 +227,7 @@ class MovieShellTests(unittest.TestCase):
             self.assertEqual(r.rd(addr("g_pSlowMohBSObject")), 0)
 
     def test_save_response(self):
-        for r in self.machines("settings_save_response"):
+        for r in self.machines("shell_GameSettingsSave"):
             pending, paused = OBJ + 0xC0, addr("g_PauseScreen") + 16
             r.at("StoreSaveData__13CGameSettingsb", lambda: r.tracecall("soft", r.rr(4)))
             r.at("Instance__22CSaveGameKeyboardPopup", lambda: DATA)
