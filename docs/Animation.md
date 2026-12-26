@@ -1143,7 +1143,7 @@ addresses for complete, empty and partial final bins.
 
 ## Animated texture settings by CRC
 
-[`AnimShape::InitByCRC`](../src/animshape/animshape_init_crc.cpp) at `0x8006a2c0`
+[`AnimShape::InitByCRC`](../src/animshape/anim_texture.cpp) at `0x8006a2c0`
 uses the eight-byte InitParams type named by the STLport insertion symbol.
 The class lookup and cached settings use the same signed key. If a shape is
 already loaded, its state and frame rate change immediately and both frame

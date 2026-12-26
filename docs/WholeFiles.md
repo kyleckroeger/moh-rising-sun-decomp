@@ -21,4 +21,13 @@ included, and in what order. `include/game/GameObjects.h` reproduces the pool mo
 `GAME_WHOLE_FILE` enables those inlines. Units that are still fragments leave it undefined, because their
 pool is supplied by `src/data/literals.s`. The guard can go once no fragments remain.
 
-`MorphOperationName` is a stand-in: its three strings are in the original, but nothing that uses them survives.
+## Stand-ins
+
+The original linker removed functions that nothing called, but their constants and strings stayed. A stand-in
+supplies them, only where the pool holds a value that no surviving function uses. Names and bodies are guesses.
+
+| Stand-in | What the original still holds |
+| --- | --- |
+| `MorphOperationName` in `MorphNames.h` | Its three strings, in every file that includes the character headers. |
+| `NewUnknownCRC250`, `NewUnknownCRC259` and `NewUnknownCRC268` in `CRC.h` | Three allocation labels after `NewCRC32`'s, in every file that includes the header. |
+| `AnimShape::StepToPreviousFrame` in `anim_texture.cpp` | A `-1.0f` right after `StepToNextFrame`'s `1.0f`. |

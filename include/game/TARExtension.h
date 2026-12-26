@@ -1,7 +1,9 @@
 #ifndef GAME_EAGL_TAR_H
 #define GAME_EAGL_TAR_H
 #include "EAGLMemory.h"
+#ifndef GAME_WHOLE_FILE // Whole files read <new> where the original did; its string's place in their pools depends on it.
 #include "PlacementNew.h"
+#endif
 #include "EAGLDynamicLoader.h"
 #include <dolphin/gx/GXTexture.h>
 class SHAPE;

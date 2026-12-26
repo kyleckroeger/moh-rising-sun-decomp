@@ -499,5 +499,5 @@ class GeometryEffects(unittest.TestCase):
             return r.rd(NODE + 20), r.rf(NODE + 24, 1), memory(r, OBJ + 5, 1), r.rf(OBJ + 20, 2)
 
         for found in (False, True):
-            self.assertEqual(self.check('animshape_init_crc', settings, found),
+            self.assertEqual(self.check('anim_texture', settings, found),
                              (79, (24,), b'O' if found else b'\0', (24, -1) if found else (0, 0)))

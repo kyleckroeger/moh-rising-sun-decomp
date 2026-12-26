@@ -88,9 +88,8 @@ class PartialSweepTests(unittest.TestCase):
         initialize()
         require(
             native("card_device_invalidation", True),
-            native("animshape_advance"),
+            native("anim_texture"),
             native("mc_getname"),
-            native("animshape_rebind"),
         )
 
     def test_advance_modes_and_boundaries(self):
@@ -101,15 +100,15 @@ class PartialSweepTests(unittest.TestCase):
             (-10.0, -1.25, 0.0, 0.25, 2.0, 19.75),
         )
         for case in cases:
-            compare_case("animshape_advance", case, advance)
+            compare_case("anim_texture", case, advance)
         for state in map(ord, "LlOoPp-?"):
             compare_case(
-                "animshape_advance", (state, 10, float("nan"), 1.0), advance
+                "anim_texture", (state, 10, float("nan"), 1.0), advance
             )
 
     def test_rebind_dirty_and_empty_lists(self):
         for case in itertools.product((0, 1), (0, 1, 3)):
-            compare_case("animshape_rebind", case, rebind)
+            compare_case("anim_texture", case, rebind)
 
     def test_device_invalidation_and_cache(self):
         for value in (0, 1):

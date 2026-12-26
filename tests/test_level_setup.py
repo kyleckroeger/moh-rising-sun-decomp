@@ -140,7 +140,7 @@ class LevelSetup(unittest.TestCase):
     def test_animation_buffers(self):
         for compressed in (False, True):
             for settings in (False, True):
-                fields, events = self.check('animshape_init', animate, compressed, settings)
+                fields, events = self.check('anim_texture', animate, compressed, settings)
                 self.assertEqual(fields[1], ord('P' if settings else 'L'))
                 self.assertEqual(fields[6], 2 if compressed else 4)
                 self.assertEqual(len(events), 3 if compressed else 0)

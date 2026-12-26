@@ -373,7 +373,7 @@ pool 8029b4ec, CrcHeader, BadAlloc, Buffer
 pool 802a2498, CrcHeader, BadAlloc, Memory, Buffer, MorphOps, Volume
 pool 80298984, CrcHeader, BadAlloc, Memory, Sphere, Buffer, MorphOps, Frustum, RightHand
 pool 802b75f4, CrcHeader, BadAlloc, FrontEnd, FESimpleImage, FEImage, Buffer, BadAlloc
-pool 8029a400, CrcHeader, Buffer, MorphOps, BadAlloc, CrcHeader
+pool 8029a400, CrcHeader
 pool 802a8200, CrcHeader, Memory, BadAlloc, Sphere
 pool 80297cfc, FEImage
 pool 80298568, FEImage
