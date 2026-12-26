@@ -286,7 +286,6 @@ pool 8029a030, Memory, BadAlloc, Sphere, Frustum, Buffer, MorphOps, CrcHeader
 pool 802a84e4, Memory, BadAlloc, Sphere, CrcHeader
 pool 8029aaac, Memory, Buffer, MorphOps, Sphere, Frustum, CrcHeader, Camera
 pool 802a8720, Memory, Sphere, BadAlloc, Buffer, MorphOps
-pool 8029d390, Memory, Sphere, BadAlloc, Buffer, MorphOps, Frustum, RightHand
 pool 802b4d34, Memory, Sphere, Buffer, MorphOps, Frustum, RightHand
 
 .irp addr, 80297100, 802972e8, 8029736c, 802974f0, 80297530, 80297824, 802979b4, 80297ab0

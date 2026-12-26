@@ -1,0 +1,70 @@
+{
+  "id": "ai_BotWeapon",
+  "source": "src/ai/BotWeapon.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800924e0",
+      "size": 776
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029d390",
+      "size": 224
+    },
+    {
+      "name": ".data",
+      "address": "0x802c21e8",
+      "size": 200
+    }
+  ],
+  "functions": [
+    {
+      "name": "Init__10CBotWeaponP7CWeaponP13CBotCharacter",
+      "address": "0x800924e0",
+      "size": 512,
+      "binding": 1
+    },
+    {
+      "name": "RateWeapon__10CBotWeaponP7CWeaponf",
+      "address": "0x800926e0",
+      "size": 224,
+      "binding": 1
+    },
+    {
+      "name": "GetIdealRange__10CBotWeaponP13CBotCharacter",
+      "address": "0x800927c0",
+      "size": 40,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "Set__6CGraphP10SGraphPairUi": "0x800924d4",
+    "GetValue__6CGraphf": "0x80092438"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "BotWeapon.cpp",
+  "original_file_index": 680
+}
