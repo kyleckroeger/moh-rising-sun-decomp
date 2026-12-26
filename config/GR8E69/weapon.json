@@ -213,7 +213,6 @@
   "externals": {
     "__13CStaticObject": "0x800a5e88",
     "_vt.10BSGO_Basic": "0x802e5048",
-    "_vt.10BSGO_Dummy": "0x802e6bf0",
     "_vt.9IObserver": "0x802e9aa0",
     "_vt.t7WeakPtr2Z10ISceneNodei8": "0x802e48b0",
     "_._9IObserver": "0x8014ad64",
@@ -273,7 +272,6 @@
     "MakeNoise__FP10ISceneNodeifi": "0x800f419c",
     "GetBulletWeight__14CBulletFactorybi": "0x801508f4",
     "g_pStaticObjectMuzzleFlashNPC": "0x802c4d68",
-    "IGO_Recycle__11IGameObject": "0x8028160c",
     "MarkForDestruction__13CStaticObjecti": "0x800aa8b8",
     "Destroy__13CStaticObject": "0x800aa908",
     "HandleEvent__9IObserverP8ISubject13ESubjectEvent": "0x8014ae84",
@@ -321,7 +319,10 @@
     "CommitAnimMotionUpdate__13CStaticObject": "0x800a7ff4",
     "CommitPathMotionUpdate__13CStaticObject": "0x800a80cc",
     "__builtin_delete": "0x801a8990",
-    "__pure_virtual": "0x8026c80c"
+    "__pure_virtual": "0x8026c80c",
+    "Destroy__10BSGO_Basic": "0x80283530",
+    "GetScriptData__10BSGO_Basic": "0x80283534",
+    "MarkForDestruction__8ISubjecti": "0x8014ad2c"
   },
   "discarded_functions": [
     "CanFire__C7CWeapon",
@@ -395,6 +396,11 @@
     "UpdateEvent__10SoundEventUi",
     "EndEvent__10SoundEventUi",
     "SetEmitter__10SoundEventP12SoundEmitter",
-    "SetListener__10SoundEventP8Listener"
+    "SetListener__10SoundEventP8Listener",
+    "_vt.10BSGO_Dummy",
+    "IGO_Recycle__11IGameObject",
+    "_._10BSGO_Dummy",
+    "GetSceneNode__10BSGO_Dummy",
+    "GetProximityData__10BSGO_Dummy"
   ]
 }

@@ -54,6 +54,24 @@
       "name": ".ctors",
       "address": "0x80295a24",
       "size": 4
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t7WeakPtr2Z14CSoldierObjecti8",
+      "address": "0x802e4008",
+      "size": 48,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._t7WeakPtr2Z14CSoldierObjecti8",
+      "address": "0x802815e4",
+      "size": 32,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.HandleEvent__t7WeakPtr2Z14CSoldierObjecti8P8ISubject13ESubjectEvent",
+      "address": "0x802814e4",
+      "size": 72,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -202,9 +220,21 @@
       "binding": 0
     },
     {
+      "name": "HandleEvent__t7WeakPtr2Z14CSoldierObjecti8P8ISubject13ESubjectEvent",
+      "address": "0x802814e4",
+      "size": 72,
+      "binding": 1
+    },
+    {
       "name": "__7CBotMan",
       "address": "0x8028152c",
       "size": 184,
+      "binding": 1
+    },
+    {
+      "name": "_._t7WeakPtr2Z14CSoldierObjecti8",
+      "address": "0x802815e4",
+      "size": 32,
       "binding": 1
     }
   ],
@@ -285,9 +315,6 @@
   "original_file": "BotMan.cpp",
   "original_file_index": 670,
   "weak_copies": [
-    "_vt.t7WeakPtr2Z14CSoldierObjecti8",
-    "_._t7WeakPtr2Z14CSoldierObjecti8",
-    "HandleEvent__t7WeakPtr2Z14CSoldierObjecti8P8ISubject13ESubjectEvent",
     "MathFunClamp__H1Zf_X01X01X01_X01"
   ]
 }

@@ -32,7 +32,10 @@ class CWeapon;
 // Original enum tag; its members are unknown.
 enum EBSEventEnum { BSEventUnknown = 0 };
 
+// Whole files emit their own weak copies; a fragment refers to those of the whole files.
+#ifndef GAME_WHOLE_FILE
 extern template class WeakPtr<CLight, 8>;
+#endif
 
 struct MotionFrame {
     CVector3 position;

@@ -119,7 +119,7 @@ objects, and the complete rebuilt analysis image is identical.
 | `Screen` | `0x802792b4`-`0x802793ec` | 42 | 312 |
 | `particlesystem` | `0x802797fc`-`0x8027982c` | 8 | 48 |
 | `meshparticlesystem` | `0x80279950`-`0x80279984` | 13 | 52 |
-| `moving_node_reset` | `0x8027ab08` | 1 | 4 |
+| `glare` | `0x8027ab08` | 1 | 4 |
 
 Most defaults are empty or return a constant: `Constrain` returns 1,
 `GetCollisionId` returns -1, and the casts and other getters return null.

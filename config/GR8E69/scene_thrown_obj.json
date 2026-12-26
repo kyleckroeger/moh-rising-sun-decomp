@@ -7,7 +7,6 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates",
     "-fno-static-dtors",
     "-DGAME_WHOLE_FILE"
   ],
@@ -44,6 +43,30 @@
       "address": "0x802e6878",
       "size": 856,
       "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.10BSGO_Dummy",
+      "address": "0x802e6bf0",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._10BSGO_Dummy",
+      "address": "0x80283824",
+      "size": 68,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.GetSceneNode__10BSGO_Dummy",
+      "address": "0x80283868",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.GetProximityData__10BSGO_Dummy",
+      "address": "0x80283870",
+      "size": 8,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -184,14 +207,30 @@
       "address": "0x800d043c",
       "size": 4,
       "binding": 1
+    },
+    {
+      "name": "_._10BSGO_Dummy",
+      "address": "0x80283824",
+      "size": 68,
+      "binding": 1
+    },
+    {
+      "name": "GetSceneNode__10BSGO_Dummy",
+      "address": "0x80283868",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "GetProximityData__10BSGO_Dummy",
+      "address": "0x80283870",
+      "size": 8,
+      "binding": 1
     }
   ],
   "externals": {
     "__13CStaticObject": "0x800a5e88",
     "_vt.10BSGO_Basic": "0x802e5048",
-    "_vt.10BSGO_Dummy": "0x802e6bf0",
     "_vt.9IObserver": "0x802e9aa0",
-    "_vt.t7WeakPtr2Z10ISceneNodei8": "0x802e48b0",
     "_._9IObserver": "0x8014ad64",
     "_._8ISubject": "0x8014acd0",
     "_._13CStaticObject": "0x800a6094",
@@ -259,7 +298,11 @@
     "AttemptPathMotionUpdate__13CStaticObjectf": "0x800a7568",
     "CommitScriptMotionUpdate__13CStaticObject": "0x800a7ea4",
     "CommitAnimMotionUpdate__13CStaticObject": "0x800a7ff4",
-    "CommitPathMotionUpdate__13CStaticObject": "0x800a80cc"
+    "CommitPathMotionUpdate__13CStaticObject": "0x800a80cc",
+    "Destroy__10BSGO_Basic": "0x80283530",
+    "Destroy__13IDestructible": "0x8014b2f4",
+    "GetScriptData__10BSGO_Basic": "0x80283534",
+    "MarkForDestruction__8ISubjecti": "0x8014ad2c"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
@@ -315,6 +358,9 @@
     "Orthonormalize__16IMovingSceneNode",
     "GetName__16IMovingSceneNode",
     "GetTeam__16IMovingSceneNode",
-    "GetPlayerIndex__16IMovingSceneNode"
+    "GetPlayerIndex__16IMovingSceneNode",
+    "_vt.t7WeakPtr2Z10ISceneNodei8",
+    "_._t7WeakPtr2Z10ISceneNodei8",
+    "HandleEvent__t7WeakPtr2Z10ISceneNodei8P8ISubject13ESubjectEvent"
   ]
 }

@@ -7,7 +7,6 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates",
     "-fno-static-dtors",
     "-DGAME_WHOLE_FILE"
   ],
@@ -44,6 +43,24 @@
       "address": "0x802e4920",
       "size": 848,
       "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t7WeakPtr2Z6CLighti8",
+      "address": "0x802e4c70",
+      "size": 48,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._t7WeakPtr2Z6CLighti8",
+      "address": "0x80281828",
+      "size": 32,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.HandleEvent__t7WeakPtr2Z6CLighti8P8ISubject13ESubjectEvent",
+      "address": "0x802817e0",
+      "size": 72,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -490,6 +507,18 @@
       "address": "0x800aac64",
       "size": 8,
       "binding": 1
+    },
+    {
+      "name": "HandleEvent__t7WeakPtr2Z6CLighti8P8ISubject13ESubjectEvent",
+      "address": "0x802817e0",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "_._t7WeakPtr2Z6CLighti8",
+      "address": "0x80281828",
+      "size": 32,
+      "binding": 1
     }
   ],
   "externals": {
@@ -497,14 +526,12 @@
     "_7CMatrix.s_ClassInit": "0x802c2100",
     "InitClass__7CMatrix": "0x8007a9b4",
     "__22CAISplinePathTraversal": "0x800e0018",
-    "_vt.t7WeakPtr2Z6CLighti8": "0x802e4c70",
     "__19CLightVolumeManager": "0x80131758",
     "__18CObjectFadeManager": "0x8006c220",
     "Gameloop_QueryState__Fv": "0x80169014",
     "_._19CLightVolumeManager": "0x80131788",
     "_._9IObserver": "0x8014ad64",
     "_._22CAISplinePathTraversal": "0x800e0058",
-    "_vt.11IGameObject": "0x802e48e0",
     "SetFromMatrix__11CQuaternionRC7CMatrix": "0x8007ce2c",
     "Normalize__11CQuaternion": "0x8007ccdc",
     "Set__11CQuaternionffff": "0x8007ccc8",
@@ -574,9 +601,9 @@
     "GetMatrix__C13TriggerObjectR7CMatrix": "0x80122d30",
     "SerializeDelta__13CGameSettingsRC7CMatrixR7CMatrix": "0x80170dc8",
     "SerializingIn__C13CGameSettings": "0x80170ee0",
-    "IGO_Recycle__11IGameObject": "0x8028160c",
     "HandleEvent__9IObserverP8ISubject13ESubjectEvent": "0x8014ae84",
-    "Destroy__13IDestructible": "0x8014b2f4"
+    "Destroy__13IDestructible": "0x8014b2f4",
+    "__builtin_delete": "0x801a8990"
   },
   "discarded_functions": [
     "__nw__13CStaticObjectUiPv",
@@ -672,6 +699,9 @@
     "AsStaticObject__C10ISceneNode",
     "SetAttachedLight__10ISceneNodeP6CLightRC8CVector3",
     "GetAttachedLight__C10ISceneNode",
-    "SerializeSaveData__10ISceneNode"
+    "SerializeSaveData__10ISceneNode",
+    "_vt.11IGameObject",
+    "_._11IGameObject",
+    "IGO_Recycle__11IGameObject"
   ]
 }

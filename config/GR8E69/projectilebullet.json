@@ -300,7 +300,6 @@
     "InternalFlush__Q24EAGL12DrawTextured": "0x801e8414",
     "TestVisibility__C9CVolFiberR12CDrawContext": "0x80142004",
     "DebugMsg__FPCce": "0x80279094",
-    "IGO_Recycle__11IGameObject": "0x8028160c",
     "HandleEvent__9IObserverP8ISubject13ESubjectEvent": "0x8014ae84",
     "GetTMLocalToWorld__C7CBulletR7CMatrix": "0x8014d2a4",
     "GetPosition__C7CBulletR8CVector3": "0x8014d164",
@@ -386,6 +385,7 @@
     "SetLightVolumeTransitionDuration__16IMovingSceneNodef",
     "GetName__16IMovingSceneNode",
     "GetTeam__16IMovingSceneNode",
-    "GetPlayerIndex__16IMovingSceneNode"
+    "GetPlayerIndex__16IMovingSceneNode",
+    "IGO_Recycle__11IGameObject"
   ]
 }

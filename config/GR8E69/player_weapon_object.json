@@ -343,7 +343,6 @@
     "g_pPopUpMessageHandler": "0x80326390",
     "GetStringFromCRC__17CUserMessageTableUi": "0x8017bc8c",
     "printf": "0x8026374c",
-    "IGO_Recycle__11IGameObject": "0x8028160c",
     "MarkForDestruction__11CAnimObjecti": "0x800a55c8",
     "HandleEvent__9IObserverP8ISubject13ESubjectEvent": "0x8014ae84",
     "OnCollision__11CAnimObjectRC10CCollision": "0x800a4ca8",
@@ -453,6 +452,7 @@
     "SerializeSaveData__10ISceneNode",
     "GetName__16IMovingSceneNode",
     "GetTeam__16IMovingSceneNode",
-    "GetPlayerIndex__16IMovingSceneNode"
+    "GetPlayerIndex__16IMovingSceneNode",
+    "IGO_Recycle__11IGameObject"
   ]
 }

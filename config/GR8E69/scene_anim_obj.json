@@ -7,7 +7,6 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates",
     "-fno-static-dtors",
     "-DGAME_WHOLE_FILE"
   ],
@@ -62,6 +61,36 @@
       "address": "0x802e4898",
       "size": 24,
       "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.t7WeakPtr2Z10ISceneNodei8",
+      "address": "0x802e48b0",
+      "size": 48,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.11IGameObject",
+      "address": "0x802e48e0",
+      "size": 32,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._11IGameObject",
+      "address": "0x8028178c",
+      "size": 52,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._t7WeakPtr2Z10ISceneNodei8",
+      "address": "0x802817c0",
+      "size": 32,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.HandleEvent__t7WeakPtr2Z10ISceneNodei8P8ISubject13ESubjectEvent",
+      "address": "0x80281740",
+      "size": 72,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -664,6 +693,24 @@
       "address": "0x800a5e80",
       "size": 8,
       "binding": 1
+    },
+    {
+      "name": "HandleEvent__t7WeakPtr2Z10ISceneNodei8P8ISubject13ESubjectEvent",
+      "address": "0x80281740",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "_._11IGameObject",
+      "address": "0x8028178c",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "_._t7WeakPtr2Z10ISceneNodei8",
+      "address": "0x802817c0",
+      "size": 32,
+      "binding": 1
     }
   ],
   "externals": {
@@ -673,7 +720,6 @@
     "__Q34EALA9Character13ChoreographerPQ34EALA9Character19ChoreographerClient": "0x8007fd30",
     "__Q34EALA9Character8Skeleton": "0x80082364",
     "InitClass__7CMatrix": "0x8007a9b4",
-    "_vt.t7WeakPtr2Z10ISceneNodei8": "0x802e48b0",
     "__19CLightVolumeManager": "0x80131758",
     "SetOpcodeHandler__Q34EALA9Character13ChoreographerPQ44EALA9Character6Opcode7Handler": "0x80080f74",
     "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90",
@@ -684,7 +730,6 @@
     "_._9IObserver": "0x8014ad64",
     "_._Q34EALA9Character8Skeleton": "0x800823b4",
     "_._Q34EALA9Character13Choreographer": "0x8007fdc4",
-    "_vt.11IGameObject": "0x802e48e0",
     "FreeSphereVolume__FPv": "0x8012b698",
     "SetState__Q34EALA9Character13ChoreographerPCcPQ24EALA4TaskfPCQ44EALA9Character8Skeleton9Partition": "0x8008055c",
     "EvalPose__Q34EALA9Character13Choreographerf": "0x8007fef0",
@@ -740,9 +785,9 @@
     "sprintf": "0x80263a3c",
     "OnLocomotionEnd__Q34EALA9Character19ChoreographerClient": "0x80281788",
     "IsLoopingDisabled__CQ34EALA9Character19ChoreographerClient": "0x80281604",
-    "IGO_Recycle__11IGameObject": "0x8028160c",
     "HandleEvent__9IObserverP8ISubject13ESubjectEvent": "0x8014ae84",
-    "Destroy__13IDestructible": "0x8014b2f4"
+    "Destroy__13IDestructible": "0x8014b2f4",
+    "__builtin_delete": "0x801a8990"
   },
   "discarded_functions": [
     "__Q211CAnimObject16AO_OpcodeHandler",
@@ -826,6 +871,7 @@
     "AsMovingNode__10ISceneNode",
     "AsMovingNode__C10ISceneNode",
     "AsAnimObject__10ISceneNode",
-    "AsAnimObject__C10ISceneNode"
+    "AsAnimObject__C10ISceneNode",
+    "IGO_Recycle__11IGameObject"
   ]
 }

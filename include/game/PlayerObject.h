@@ -28,8 +28,11 @@ class CStaticObject;
 struct BS_STRUCT_HitByBulletInfo_struct;
 struct SMPPlayerData;
 
+// Whole files emit their own weak copies; a fragment refers to those of the whole files.
+#ifndef GAME_WHOLE_FILE
 extern template class WeakPtr<ISceneNode, 8>;
 extern template class WeakPtr<CPlayerObject, 8>;
+#endif
 extern "C" void *DWI_alloc(const char *, int, int);
 
 // As ActorConstraints, with 128 floor contacts. The name is descriptive.

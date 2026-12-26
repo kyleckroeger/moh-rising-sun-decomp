@@ -177,7 +177,6 @@
     "ReOrder__6CSceneP10ISceneNodeT1": "0x8014ac88",
     "SetAttached__11CAnimObjectb": "0x800a54cc",
     "ExcludeCollision__6CSceneRC10ISceneNodeT1i": "0x801476b0",
-    "IGO_Recycle__11IGameObject": "0x8028160c",
     "MarkForDestruction__13CStaticObjecti": "0x800aa8b8",
     "Destroy__13CStaticObject": "0x800aa908",
     "HandleEvent__9IObserverP8ISubject13ESubjectEvent": "0x8014ae84",
@@ -281,6 +280,7 @@
     "Orthonormalize__16IMovingSceneNode",
     "GetName__16IMovingSceneNode",
     "GetTeam__16IMovingSceneNode",
-    "GetPlayerIndex__16IMovingSceneNode"
+    "GetPlayerIndex__16IMovingSceneNode",
+    "IGO_Recycle__11IGameObject"
   ]
 }

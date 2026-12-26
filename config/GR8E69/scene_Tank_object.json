@@ -205,7 +205,6 @@
     "BuildRot__7CMatrixRC8CVector3f": "0x8007ab7c",
     "CreateWeaponByCRC__14CWeaponFactoryiP10ISceneNodei": "0x8014f2b4",
     "Shoot__7CWeapon16EWeaponShootTypeff": "0x8014ba20",
-    "IGO_Recycle__11IGameObject": "0x8028160c",
     "MarkForDestruction__13CStaticObjecti": "0x800aa8b8",
     "Destroy__13CStaticObject": "0x800aa908",
     "HandleEvent__9IObserverP8ISubject13ESubjectEvent": "0x8014ae84",
@@ -337,6 +336,7 @@
     "TestVisibility__C7IVolumeR12CDrawContext",
     "GetExtents__C7IVolumeR8CVector3T1",
     "GetRadius__C7IVolume",
-    "SetRadius__7IVolumef"
+    "SetRadius__7IVolumef",
+    "IGO_Recycle__11IGameObject"
   ]
 }

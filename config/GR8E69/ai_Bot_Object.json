@@ -7,7 +7,6 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates",
     "-fno-static-dtors",
     "-DGAME_WHOLE_FILE"
   ],
@@ -78,6 +77,12 @@
       "name": ".ctors",
       "address": "0x80295a2c",
       "size": 4
+    },
+    {
+      "name": ".gnu.linkonce.t.IGO_Recycle__11IGameObject",
+      "address": "0x8028160c",
+      "size": 4,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -544,6 +549,12 @@
       "binding": 0
     },
     {
+      "name": "IGO_Recycle__11IGameObject",
+      "address": "0x8028160c",
+      "size": 4,
+      "binding": 1
+    },
+    {
       "name": "__11CSplinePath",
       "address": "0x80281610",
       "size": 128,
@@ -665,7 +676,6 @@
     "OnLocomotionEnd__14CSoldierObject": "0x800c1c28",
     "OnCycleEnd__11CAnimObject": "0x800a2794",
     "IsLoopingDisabled__CQ34EALA9Character19ChoreographerClient": "0x80281604",
-    "IGO_Recycle__11IGameObject": "0x8028160c",
     "MarkForDestruction__11CAnimObjecti": "0x800a55c8",
     "Destroy__14CSoldierObject": "0x800c1274",
     "HandleEvent__9IObserverP8ISubject13ESubjectEvent": "0x8014ae84",

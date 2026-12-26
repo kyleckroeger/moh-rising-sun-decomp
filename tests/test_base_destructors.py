@@ -62,7 +62,7 @@ class BaseDestructors(unittest.TestCase):
             ("frontend_FEngine", "16FEObjectCallback", 0, None),
             ("geometry_compartment", "Q29Serialize3Any", 0, None),
             ("ai_serialize", "Q29Serialize2In", 0, "Q29Serialize3Any"),
-            ("IGameObjectDtor", "11IGameObject", 4, None),
+            ("scene_anim_obj", "11IGameObject", 4, None),
             ("PauseMenu", "9CUIObject", 0, None),
             ("CameraShakeDtor", "Q213CPlayerObject12CCameraShake", 32, None),
             ("Moh3", "9MohLoader", 96, None),

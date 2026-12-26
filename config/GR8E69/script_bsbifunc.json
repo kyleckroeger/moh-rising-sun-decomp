@@ -4022,7 +4022,6 @@
     "_vt.20PositionSoundEmitter": "0x802eada8",
     "_vt.21SceneNodeSoundEmitter": "0x802eadf0",
     "_vt.9IObserver": "0x802e9aa0",
-    "_vt.t7WeakPtr2Z10ISceneNodei8": "0x802e48b0",
     "SetSceneNode__21SceneNodeSoundEmitterP10ISceneNode": "0x80167b90",
     "SetPosition__20PositionSoundEmitterRC8CVector3": "0x801680d4",
     "_._9IObserver": "0x8014ad64",
@@ -4290,7 +4289,9 @@
     "BotDead__FP10CBotObject": "0x80092a28",
     "__10BSSchedule": "0x8011e6cc",
     "__12PopUpMessage": "0x80178294",
-    "__pure_virtual": "0x8026c80c"
+    "__pure_virtual": "0x8026c80c",
+    "Destroy__13IDestructible": "0x8014b2f4",
+    "MarkForDestruction__8ISubjecti": "0x8014ad2c"
   },
   "discarded_functions": [
     "DoMMGPointCheck__FP8BSObjectiiiiiPiT6"
@@ -4308,6 +4309,9 @@
     "UpdateEvent__10SoundEventUi",
     "EndEvent__10SoundEventUi",
     "SetEmitter__10SoundEventP12SoundEmitter",
-    "SetListener__10SoundEventP8Listener"
+    "SetListener__10SoundEventP8Listener",
+    "_vt.t7WeakPtr2Z10ISceneNodei8",
+    "_._t7WeakPtr2Z10ISceneNodei8",
+    "HandleEvent__t7WeakPtr2Z10ISceneNodei8P8ISubject13ESubjectEvent"
   ]
 }

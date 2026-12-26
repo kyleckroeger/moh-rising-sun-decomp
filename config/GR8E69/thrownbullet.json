@@ -286,7 +286,6 @@
     "_vt.9IObserver": "0x802e9aa0",
     "_vt.t7WeakPtr2Z10ISceneNodei12": "0x802ea558",
     "_vt.10BSGO_Basic": "0x802e5048",
-    "_vt.10BSGO_Dummy": "0x802e6bf0",
     "_vt.t7WeakPtr2Z10ISceneNodei8": "0x802e48b0",
     "__19CLightVolumeManager": "0x80131758",
     "_vt.9CVolFiber": "0x802e9890",
@@ -359,7 +358,6 @@
     "AddVolume__19CLightVolumeManagerP14BPDLightVolume": "0x8013183c",
     "RemoveVolume__19CLightVolumeManagerP14BPDLightVolume": "0x80131908",
     "GetVolume__C19CLightVolumeManager": "0x801319c0",
-    "IGO_Recycle__11IGameObject": "0x8028160c",
     "HandleEvent__9IObserverP8ISubject13ESubjectEvent": "0x8014ae84",
     "GetTMLocalToWorld__C7CBulletR7CMatrix": "0x8014d2a4",
     "GetPosition__C7CBulletR8CVector3": "0x8014d164",
@@ -372,7 +370,9 @@
     "AsProjectile__7CBullet": "0x8014d2fc",
     "SetExclusionPair__7CBulletP10ISceneNode": "0x8014d308",
     "__builtin_delete": "0x801a8990",
-    "__pure_virtual": "0x8026c80c"
+    "__pure_virtual": "0x8026c80c",
+    "Destroy__10BSGO_Basic": "0x80283530",
+    "GetScriptData__10BSGO_Basic": "0x80283534"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
@@ -446,6 +446,11 @@
     "UpdateEvent__10SoundEventUi",
     "EndEvent__10SoundEventUi",
     "SetEmitter__10SoundEventP12SoundEmitter",
-    "SetListener__10SoundEventP8Listener"
+    "SetListener__10SoundEventP8Listener",
+    "_vt.10BSGO_Dummy",
+    "IGO_Recycle__11IGameObject",
+    "_._10BSGO_Dummy",
+    "GetSceneNode__10BSGO_Dummy",
+    "GetProximityData__10BSGO_Dummy"
   ]
 }

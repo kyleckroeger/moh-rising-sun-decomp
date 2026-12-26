@@ -202,13 +202,12 @@
     "_vt.9IObserver": "0x802e9aa0",
     "_7CMatrix.s_ClassInit": "0x802c2100",
     "InitClass__7CMatrix": "0x8007a9b4",
-    "_vt.11IGameObject": "0x802e48e0",
     "_._9IObserver": "0x8014ad64",
-    "IGO_Recycle__11IGameObject": "0x8028160c",
     "MarkForDestruction__8ISubjecti": "0x8014ad2c",
     "Destroy__13IDestructible": "0x8014b2f4",
     "HandleEvent__9IObserverP8ISubject13ESubjectEvent": "0x8014ae84",
-    "__as__7CMatrixRC7CMatrix": "0x8007aa38"
+    "__as__7CMatrixRC7CMatrix": "0x8007aa38",
+    "__builtin_delete": "0x801a8990"
   },
   "discarded_functions": [
     "__dl__7CBulletPv",
@@ -306,6 +305,9 @@
     "AsMovingNode__10ISceneNode",
     "AsMovingNode__C10ISceneNode",
     "AsBullet__10ISceneNode",
-    "AsBullet__C10ISceneNode"
+    "AsBullet__C10ISceneNode",
+    "_vt.11IGameObject",
+    "_._11IGameObject",
+    "IGO_Recycle__11IGameObject"
   ]
 }

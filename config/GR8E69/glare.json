@@ -48,6 +48,12 @@
       "name": ".ctors",
       "address": "0x802959dc",
       "size": 4
+    },
+    {
+      "name": ".gnu.linkonce.t.Reset__16IMovingSceneNode",
+      "address": "0x8027ab08",
+      "size": 4,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -176,6 +182,12 @@
       "address": "0x8006d42c",
       "size": 44,
       "binding": 0
+    },
+    {
+      "name": "Reset__16IMovingSceneNode",
+      "address": "0x8027ab08",
+      "size": 4,
+      "binding": 1
     }
   ],
   "externals": {
@@ -283,7 +295,6 @@
     "GetTeam__16IMovingSceneNode",
     "GetPlayerIndex__16IMovingSceneNode",
     "SetTMLocalToWorld__16IMovingSceneNodeRC7CMatrix",
-    "Reset__16IMovingSceneNode",
     "Halt__16IMovingSceneNode",
     "PreTransform__16IMovingSceneNodeRC7CMatrix",
     "Transform__16IMovingSceneNodeRC7CMatrix",

@@ -360,7 +360,6 @@
     "SerializeValue__13CGameSettingsR8CVector3": "0x80170d28",
     "SerializeValue__13CGameSettingsR11CQuaternion": "0x80170d70",
     "SerializingIn__C13CGameSettings": "0x80170ee0",
-    "IGO_Recycle__11IGameObject": "0x8028160c",
     "MarkForDestruction__13CStaticObjecti": "0x800aa8b8",
     "Destroy__13CStaticObject": "0x800aa908",
     "HandleEvent__9IObserverP8ISubject13ESubjectEvent": "0x8014ae84",
@@ -452,6 +451,7 @@
     "Orthonormalize__16IMovingSceneNode",
     "GetName__16IMovingSceneNode",
     "GetTeam__16IMovingSceneNode",
-    "GetPlayerIndex__16IMovingSceneNode"
+    "GetPlayerIndex__16IMovingSceneNode",
+    "IGO_Recycle__11IGameObject"
   ]
 }
