@@ -42,7 +42,7 @@ The project's original contributions are dedicated under [CC0 1.0](https://githu
 | `SNDREAL_exithandler` | `0x802276c8` | 32 | Exact |
 
 The ProDG 3.8.1 options match the verified neighboring
-`sound_snddrv`, `sound_ssysinit` and `sound_smixer_create` units.
+`sound_snddrv`, `sound_ssysinit` and `sound_smixer` units.
 GR8E69 accesses these globals with high/low address pairs. The target uses
 indexed arrays without strength reduction, consistent with the existing
 `-G0` and `-fno-strength-reduce` profiles. Names for individual fields
@@ -73,7 +73,7 @@ and callback types are inferred.
 
 ## Remaining comparison and checks
 
-`SNDPLATFORM_init` uses the `sound_snddrv_cb.json` profile. Its four rate
+`SNDPLATFORM_init` uses the `sound_snddrv.json` profile. Its four rate
 constants start at `0x802bf7ec`. The private ARAM initialization flag
 is at `0x802d5498`. The compiler chooses different registers when limiting
 packet players to the first voice index and schedules the six voice resets

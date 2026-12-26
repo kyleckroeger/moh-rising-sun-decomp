@@ -218,11 +218,8 @@ void SNDDRV_restoredma(int id) {
 
 extern "C" {
 float* MIX_getwetbuffer(void);
-void SNDSYS_linkmaincpumixer(void);
 void SNDSYS_entercritical(void);
 void SNDSYS_leavecritical(void);
-extern void (*MIXinitfn)(SNDMIXOPTS*);
-extern void (*MIXrestorefn)(void);
 }
 
 void* SNDMEMI_allocz(int);
@@ -263,7 +260,7 @@ void SNDDRV_initmixer() {
     int i;
 
     SNDSYS_linkmaincpumixer();
-    params.voices = sndgs.opts.mixVoices;
+    params.voiceCount = sndgs.opts.mixVoices;
     if (sndgs.opts.speakers != 1)
         params.outputs = sndgs.opts.speakers;
     else
@@ -347,10 +344,6 @@ void SNDDRV_fillbufwithpackets(int handle, SNDDRVPKTCHAN* chan, CHANPUB* pub) {
 namespace Snd {
 extern void (*gMutexLockFn)();
 extern void (*gMutexUnlockFn)();
-}
-
-extern "C" {
-extern void (*MIXaudioslicefn)(void**, int);
 }
 
 void SNDPKTPLAYI_flushcallbackdata();
@@ -837,9 +830,6 @@ int SNDPLATFORM_packetplaycreate(int index, void* memory) {
 /* Starts a packet player's voice: through the software mixer's hooks when the voice is mixed, else by resetting the
    packet record and clearing and posting its ARAM buffers. */
 
-extern void (*MIXplayinitfn)(int, int, int, void*, void*, unsigned char*, int, int, int, int, int, int, int, int);
-extern void (*MIXplayfn)(int);
-
 int SNDPLATFORM_packetplay(int index, int voiceindex, int timemult, int, int lowpass, int highpass, SNDSAMPLEFORMAT* format, SNDSAMPLEATTR* attr) {
     SNDVOICEVIEW* voice = &sndgs.voices[voiceindex];
     SNDDRVVOICE* own = &snddrv.voices[voiceindex];
@@ -1035,7 +1025,6 @@ void SNDPLATFORM_set3dpos(int index) {
 
 /* Sets a voice's pitch from its rate over the output rate and its resulting pitch: through the AX voice's source ratio for
    each channel of a hardware voice (-8 when a channel has no AX voice) or through the mixer's hook. */
-extern void (*MIXsetpitchfn)(int, int);
 
 int SNDPLATFORM_setpitch(int index) {
     SNDVOICEVIEW* voice = &sndgs.voices[index];
@@ -1117,8 +1106,6 @@ int SNDPLATFORM_getcurframe(int voice) {
     }
     return MIX_getframe(voice - sndgs.opts.dspVoices);
 }
-
-extern "C" void (*MIXstopfn)(int);
 
 /* inferred: detaches a voice from its packet player */
 static inline void stoppacket(SNDDRVVOICE* driver) {

@@ -500,7 +500,7 @@ copy the record `__builtin_saveregs` builds with inline word moves. Under `cc1pl
 form is inferred. The same functions also match with the standard macro when compiled as C, but the code map names
 their files `.cpp`. The mixer hooks (`MIXinitfn` through `MIXsetpitchfn`) are declared with the signatures of the
 `MIX_*` functions they hold; `MIX_audioslice`'s parameter types are inferred from its
-[body](../src/sound/ea/smixer_slice.cpp) and its caller in the sound driver thread. `TIMER_init` reads the bus clock from low memory at `0x800000F8`; `OSLOWMEM` is an
+[body](../src/sound/ea/smixer.cpp) and its caller in the sound driver thread. `TIMER_init` reads the bus clock from low memory at `0x800000F8`; `OSLOWMEM` is an
 inferred view.
 
 `MEM_free` passes a record to two class hooks at `+100` and `+104` around the free; the alloc hooks at `+92` and `+96`

@@ -34,20 +34,14 @@ struct SNDMIXVOICE {
 /* what MIX_create gets */
 struct SNDMIXOPTS {
     unsigned int rate;
-    unsigned char voices;
-    unsigned char outputs;
-    unsigned char unknown06;
-    unsigned char unknown07;                /* not set by the driver */
-    void (*stop)(int);
-};
-
-struct SNDMIX {
-    unsigned int rate;
     unsigned char voiceCount;
     unsigned char outputs;
     unsigned char unknown06;
-    unsigned char unknown07;
-    void (*stop)(int);                      /* 0x08: called when a voice ends */
+    unsigned char unknown07;                /* not set by the driver */
+    void (*stop)(int);                      /* called when a voice ends */                      /* called when a voice ends */                      /* called when a voice ends */
+};
+
+struct SNDMIX : SNDMIXOPTS {
     short frameSamples;                     /* 0x0c */
     unsigned char quality;                  /* inferred; 50 or more: the resampler keeps its interpolation function */
     signed char effects[MIX_SENDS];         /* 0x0f: the send's mode; 0 none, 1 a version 10 effect file, 2 the reverb */
@@ -68,9 +62,9 @@ struct SNDMIX {
     void (*decode16)(int count, short* source, float* destination);  /* 0x1e0 */
 };
 
-/* the effect send's buffers (the second and third are the reverb's) and the samples since something was last sent to it */
+/* the effect send's buffer and the calls since something was last sent to it */
 struct SNDFX {
-    float samples[3][160];
+    float samples[480];
     int idle;
 };
 
@@ -88,6 +82,18 @@ extern SNDMIX sndmix;
 extern SNDFX sndfx;
 }
 int SNDMIXI_volramp(SNDMIXVOICE*);
+
+/* The mixer as the driver reaches it (slinkmix.c), so that a program which doesn't link it goes without. */
+extern "C" {
+extern void (*MIXinitfn)(SNDMIXOPTS*);
+extern void (*MIXrestorefn)(void);
+extern void (*MIXaudioslicefn)(void** out, int samples);
+extern void (*MIXplayinitfn)(int, int, int, void*, void*, unsigned char*, int, int, int, int, int, int, int, int);
+extern void (*MIXplayfn)(int);
+extern void (*MIXstopfn)(int);
+extern void (*MIXsetpitchfn)(int, int);
+void SNDSYS_linkmaincpumixer(void);
+}
 
 /* the loaded version 10 effect (sfxrevc.c, smixfx.c) */
 extern MIXFXFILTHEADER filehead;

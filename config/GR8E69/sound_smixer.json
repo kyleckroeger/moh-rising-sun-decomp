@@ -1,0 +1,159 @@
+{
+  "id": "sound_smixer",
+  "source": "src/sound/ea/smixer.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x802255fc",
+      "size": 4132
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bfab8",
+      "size": 144
+    },
+    {
+      "name": ".bss",
+      "address": "0x8041ec1c",
+      "size": 484,
+      "type": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "MIXI_interpolateto0__FPfT0",
+      "address": "0x802255fc",
+      "size": 416,
+      "binding": 1
+    },
+    {
+      "name": "MIXI_interpolatemix__FffPfT2",
+      "address": "0x8022579c",
+      "size": 456,
+      "binding": 1
+    },
+    {
+      "name": "SNDMIX_setmasterlowpass",
+      "address": "0x80225964",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "SNDMIXI_volramp__FP11SNDMIXVOICE",
+      "address": "0x80225968",
+      "size": 496,
+      "binding": 1
+    },
+    {
+      "name": "SNDI_New__FUi",
+      "address": "0x80225b58",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "SNDI_Delete__FPv",
+      "address": "0x80225b78",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "MIX_create",
+      "address": "0x80225b98",
+      "size": 516,
+      "binding": 1
+    },
+    {
+      "name": "MIX_destroy",
+      "address": "0x80225d9c",
+      "size": 212,
+      "binding": 1
+    },
+    {
+      "name": "MIX_reset",
+      "address": "0x80225e70",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "MIX_playinit",
+      "address": "0x80225e9c",
+      "size": 532,
+      "binding": 1
+    },
+    {
+      "name": "MIX_play",
+      "address": "0x802260b0",
+      "size": 144,
+      "binding": 1
+    },
+    {
+      "name": "MIXI_stop__Fi",
+      "address": "0x80226140",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "MIX_stop",
+      "address": "0x80226180",
+      "size": 228,
+      "binding": 1
+    },
+    {
+      "name": "SNDMIX_setdrygain",
+      "address": "0x80226264",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "SNDMIX_setwetgain",
+      "address": "0x80226298",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "MIX_audioslice",
+      "address": "0x802262cc",
+      "size": 852,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "sndfx": "0x8041e454",
+    "SNDMEMI_allocz__Fi": "0x8021ae30",
+    "SNDMEMI_free__FPv": "0x8021b034",
+    "CODASetNew__3SndPFUi_Pv": "0x802276b0",
+    "CODASetDelete__3SndPFPv_v": "0x802276bc",
+    "SNDSYS_entercritical": "0x8021f948",
+    "memset": "0x80266778",
+    "SNDSYS_leavecritical": "0x8021f988",
+    "MIXI_initunpack16": "0x802291b4",
+    "MIXI_initunpackxa": "0x8022925c",
+    "MIXI_initunpackmt": "0x802291fc",
+    "SFILTER_ft24_32init__FP12FT24_32STATE": "0x80227cfc",
+    "SFILTER_add": "0x80227e6c",
+    "mixc": "0x802292a4",
+    "decode16x87": "0x80227658",
+    "sndgs": "0x804108fc",
+    "SFILTER_timestretchinit__FP16TIMESTRETCHSTATEPUci": "0x802275a8"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "smixer.c",
+  "original_file_index": 3186,
+  "sda_externals": []
+}
