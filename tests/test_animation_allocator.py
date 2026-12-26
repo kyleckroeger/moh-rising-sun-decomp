@@ -24,15 +24,15 @@ class AnimationAllocator(unittest.TestCase):
             raise unittest.SkipTest("Requires GR8E69")
         ppc.symbols = {s["name"]: s for s in ppc.original.symbols() if s["section"]}
 
-    def runners(self, unit):
-        path = native("animation_" + unit)
+    def runners(self):
+        path = native("ai_AnimationAllocator")
         if not (path / "compiled.elf").exists():
-            self.skipTest("Build animation_" + unit + " first")
+            self.skipTest("Build ai_AnimationAllocator first")
         for source in (None, path):
             yield Run(source)
 
     def test_pool_lifetime(self):
-        for r in self.runners("pool_life"):
+        for r in self.runners():
             def allocate():
                 self.assertEqual(r.rr(4), 44)
                 self.assertEqual(r.rr(5), 1024)
@@ -53,32 +53,31 @@ class AnimationAllocator(unittest.TestCase):
             self.assertEqual(r.trace, [("free", START), ("delete", POOL)])
 
     def test_extent(self):
-        for r in self.runners("pool_contains"):
+        for r in self.runners():
             r.wr(POOL + 8, START, 160)
             for offset in (-1, 0, 1, 159, 160, 161):
                 self.assertEqual(r.call(CONTAINS, POOL, START + offset), 0 <= offset <= 160)
 
     def test_split_and_coalesce(self):
-        for unit in ("pool_reset", "pool_alloc", "pool_free"):
-            for r in self.runners(unit):
-                for generation, order in enumerate(itertools.permutations(range(3)), 1):
-                    r.wr(POOL + 8, START, 160)
-                    r.call(RESET, POOL)
-                    self.assertEqual(r.rd(POOL + 40), generation)
-                    blocks = [r.call(ALLOC, POOL, size) for size in (16, 12, 48)]
-                    self.assertEqual(blocks, [START + 128, START + 96, START + 16])
-                    self.assertEqual(r.rd(POOL + 16), 0)
-                    self.assertEqual(r.call(ALLOC, POOL, 1), 0)
-                    for index in order:
-                        r.call(FREE, POOL, blocks[index])
-                    self.assertEqual(r.rd(POOL + 16), START)
-                    self.assertEqual([r.rd(START + i) for i in (0, 4, 8, 156)], [160, 0, 0, START])
-                    before = memory(r, START, 160)
-                    r.call(FREE, POOL, FALLBACK)
-                    self.assertEqual(memory(r, START, 160), before)
+        for r in self.runners():
+            for generation, order in enumerate(itertools.permutations(range(3)), 1):
+                r.wr(POOL + 8, START, 160)
+                r.call(RESET, POOL)
+                self.assertEqual(r.rd(POOL + 40), generation)
+                blocks = [r.call(ALLOC, POOL, size) for size in (16, 12, 48)]
+                self.assertEqual(blocks, [START + 128, START + 96, START + 16])
+                self.assertEqual(r.rd(POOL + 16), 0)
+                self.assertEqual(r.call(ALLOC, POOL, 1), 0)
+                for index in order:
+                    r.call(FREE, POOL, blocks[index])
+                self.assertEqual(r.rd(POOL + 16), START)
+                self.assertEqual([r.rd(START + i) for i in (0, 4, 8, 156)], [160, 0, 0, START])
+                before = memory(r, START, 160)
+                r.call(FREE, POOL, FALLBACK)
+                self.assertEqual(memory(r, START, 160), before)
 
     def test_free_separated_blocks_then_bridge(self):
-        for r in self.runners("pool_free"):
+        for r in self.runners():
             r.wr(POOL + 8, START, 160)
             r.call(RESET, POOL)
             high, middle, low = [r.call(ALLOC, POOL, size) for size in (16, 12, 48)]
@@ -93,7 +92,7 @@ class AnimationAllocator(unittest.TestCase):
             self.assertEqual([r.rd(START + i) for i in (0, 4, 8, 156)], [160, 0, 0, START])
 
     def test_overflow_and_delete(self):
-        for r in self.runners("allocator"):
+        for r in self.runners():
             r.wr(MANAGER + 4, POOL, OTHER, 0, 0)
             r.wr(POOL + 8, START, 64)
             r.wr(OTHER + 8, START + 256, 64)
@@ -112,7 +111,7 @@ class AnimationAllocator(unittest.TestCase):
                                        ("external", FALLBACK), ("external", FALLBACK)])
 
     def test_recache_only_after_overflow(self):
-        for r in self.runners("allocator_update"):
+        for r in self.runners():
             r.wr(addr(GLOBAL), MANAGER)
             r.wr(MANAGER + 4, POOL, OTHER, 0, 0)
             r.wr(POOL + 8, START, 64)

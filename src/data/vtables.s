@@ -702,27 +702,6 @@ begin_table _vt.Q24EALA8Resource
     method _._Q24EALA8Resource
 end_table _vt.Q24EALA8Resource
 
-begin_table _vt.Q44EALA9Character9Animation9Allocator
-    method _._Q44EALA9Character9Animation9Allocator
-    method InitAux__Q44EALA9Character9Animation9AllocatorUi
-    method CleanupAux__Q44EALA9Character9Animation9Allocator
-    method GetMemoryPoolUsageAux__Q44EALA9Character9Animation9Allocator
-    method GetFreePoolSizeAux__Q44EALA9Character9Animation9Allocator
-    method NewBlockAux__Q44EALA9Character9Animation9AllocatorUi
-    method DeleteBlockAux__Q44EALA9Character9Animation9AllocatorPv
-    method NewBlockByIdxAux__Q44EALA9Character9Animation9AllocatorUs
-    method DeleteBlockByIdxAux__Q44EALA9Character9Animation9AllocatorUsPv
-    method NewFnAnimAux__Q28EAGLAnim17MemoryPoolManagerQ38EAGLAnim10AnimTypeId4Type
-    method NewFnAnimAux__Q28EAGLAnim17MemoryPoolManagerPQ28EAGLAnim13AnimMemoryMap
-    method DeleteFnAnimAux__Q28EAGLAnim17MemoryPoolManagerPQ28EAGLAnim6FnAnim
-    method InitAnimMemoryMapAux__Q28EAGLAnim17MemoryPoolManagerPQ28EAGLAnim13AnimMemoryMap
-    method ResetPoolAux__Q44EALA9Character9Animation9Allocator
-end_table _vt.Q44EALA9Character9Animation9Allocator
-
-begin_table _vt.Q256_GLOBAL_.N.source_Character_AnimationAllocator.cppQFaaaa4Pool
-    method _._Q256_GLOBAL_.N.source_Character_AnimationAllocator.cppQFaaaa4Pool
-end_table _vt.Q256_GLOBAL_.N.source_Character_AnimationAllocator.cppQFaaaa4Pool
-
 begin_table _vt.Q34EALA9Character4Mesh
     method _._Q34EALA9Character4Mesh
 end_table _vt.Q34EALA9Character4Mesh

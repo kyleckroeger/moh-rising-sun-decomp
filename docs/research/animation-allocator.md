@@ -4,9 +4,9 @@ The later [scene and collision follow-up](scene-partials.md) matches the pool's 
 Measurements below are those of the original batch.
 
 AI-assisted reconstruction from the GR8E69 `AnimationAllocator.cpp` symbol group.
-These source fragments share the character task compiler profile. The local
-`Pool` uses explicit receivers and the anonymous namespace's original linker
-names. `AnimationPool` describes the 44 bytes requested by its factory.
+[`AnimationAllocator.cpp`](../../src/eala/AnimationAllocator.cpp) is one unit. `Pool`
+is a class in an [unnamed namespace](../WholeFiles.md), as its linker names show, and
+its members cover the 44 bytes requested by its factory.
 The first two words are the reference count and virtual table of the resource
 base. Other field names, including the counter at +40, describe observed use.
 
