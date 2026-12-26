@@ -22,7 +22,7 @@ button hash. The two views share storage.
 
 Play All pauses sound once and skips entry 6. A failed movie breaks the
 loop before restoring the saved language flag. Sound still resumes. This
-branch and the forwarding call in [shell_playmovie.cpp](../../src/frontend/shell_playmovie.cpp)
+branch and the forwarding call in [shellManager.cpp](../../src/frontend/shellManager.cpp)
 support a boolean result for both movie overloads.
 
 ## Profiles and save slots

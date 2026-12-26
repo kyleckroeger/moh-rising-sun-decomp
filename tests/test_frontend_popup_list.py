@@ -296,11 +296,11 @@ class PopupListTests(unittest.TestCase):
     def test_popup_lifecycle(self):self.cases('frontend_SaveGameCore',[0,1,5],popup_lifecycle)
     def test_duplicates(self):self.cases('frontend_handlerOnlineFavorites',[[],['a'],['a','a','a'],['a','b','a','b'],['',''],[None,'a',None,'a']],duplicates)
     def test_selections(self):self.cases('frontend_MemoryCardPopup',itertools.product([0,1],repeat=4),selections)
-    def test_joypad(self):self.cases('shell_joypad_mask',itertools.product([0,1],[0,1],[-1,0,8],[-64,-63,0,63,64],[-64,0,64],[0,255]),joypad)
+    def test_joypad(self):self.cases('frontend_shellManager',itertools.product([0,1],[0,1],[-1,0,8],[-64,-63,0,63,64],[-64,0,64],[0,255]),joypad)
     def test_slider(self):self.cases('frontend_slider',itertools.product([-1.0,0.0,0.5,2.0],[(1,2,3),(-4,2,-6)],[(0,0,0),(4,-2,8)]),slider)
-    def test_render_contexts(self):self.cases('shell_render_contexts',itertools.product(['matrix','color','copy'],[1,2],[0,1,3]),render)
-    def test_render_list(self):self.cases('shell_render_contexts',[0,1,5],render_list)
-    def test_render_dispatch(self):self.cases('shell_render_contexts',range(-1,15),render_dispatch)
+    def test_render_contexts(self):self.cases('frontend_shellManager',itertools.product(['matrix','color','copy'],[1,2],[0,1,3]),render)
+    def test_render_list(self):self.cases('frontend_shellManager',[0,1,5],render_list)
+    def test_render_dispatch(self):self.cases('frontend_shellManager',range(-1,15),render_dispatch)
     def test_bonus_menu(self):
         cases=[('Setup Menu',u,c,s,l,m,100) for u,c,s,l,m in itertools.product([[],[0],[1,5,11],list(range(12))],[0,1],[0,1],[0,1],[0,1])]
         cases += [('toggle',[],0,0,0,0,i) for i in [99,100,105,111,112]]+[('other',[],0,0,0,0,100)]

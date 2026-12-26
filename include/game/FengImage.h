@@ -2,19 +2,18 @@
 #ifndef GAME_FENG_IMAGE_H
 #define GAME_FENG_IMAGE_H
 #include "FengInterface.h"
+#include "EAGLTransform.h"
+#include "EAGLGeoPrimState.h"
 
 // The calls that zero coordinates clear CR1 in these units, as for
 // a variadic callee. The STLport includes already declare memset.
 typedef void *(*FengClearMemory)(void *, int, ...);
 
-struct COORD2 { float x, y; };
-namespace EAGL {
-class Colour {
-  public:
-    unsigned int packed;
-    Colour() : packed(0) {}
+// The front end's quads construct an array of four cleared colours, which other users of EAGL::Colour do not. The name is
+// inferred.
+struct FengColour : EAGL::Colour {
+    FengColour() { packed = 0; }
 };
-}
 
 // Only the four floats following the common FEObjData prefix are used here.
 struct ImageData : FEObjData {

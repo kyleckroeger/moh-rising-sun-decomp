@@ -274,7 +274,7 @@ ownership checks and isolated original/native PowerPC tests.
 
 ## Shell movies, localization and multiplayer menus
 
-[`PlayMovie`](../src/frontend/shell_movie_playback.cpp) checks for a shell level
+[`PlayMovie`](../src/frontend/shellManager.cpp) checks for a shell level
 before replacing the existing path extension with `.MAD`. The path changes in
 place even if the file is missing. A successful file lookup enables the optional
 sound pause and starts the movie. The profile flag at `+44` gates subtitles.
@@ -337,7 +337,7 @@ misses. In video mode 1, the first eight bytes of the name must equal
 `FEFont12` to set it. The object receives the flag at `+0x28`. The integer
 return type of `LoadPackage` preserves the pointer bits observed by its caller.
 
-The [five previously partial functions](../src/frontend/shell_render_contexts.cpp)
+The [five previously partial functions](../src/frontend/shellManager.cpp)
 now match with the rotation copied out of the temporary before it is cleared
 for the identity translation. The list is drawn from the highest index to
 zero. Both image renderers transform the same four corners, modulate the

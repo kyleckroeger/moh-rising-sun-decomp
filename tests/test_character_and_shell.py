@@ -259,14 +259,14 @@ class CharacterAndShellTests(unittest.TestCase):
 
     def test_movie_controls(self):
         for key, checks in [(None, 4), ((0, 112), 1), ((1, 119), 4)]:
-            ok, log = self.check('shell_movie_playback', controls, key)
+            ok, log = self.check('frontend_shellManager', controls, key)
             self.assertEqual((ok, log[0], len(log)), (int(not key), ('update', 1), checks + 1))
 
     def test_movie_playback(self):
         for shell, exists, pause, demo, lang in [
             (0, 1, 1, 0, 0), (1, 0, 1, 0, 0), (1, 1, 1, 0, 0), (1, 1, 0, 1, 1), (1, 1, 1, 1, 2),
         ]:
-            ok, path, updated, log = self.check('shell_movie_playback', movie, shell, exists, pause, demo, lang)
+            ok, path, updated, log = self.check('frontend_shellManager', movie, shell, exists, pause, demo, lang)
             self.assertEqual((ok, path, updated), (shell and exists, 'test.MAD' if shell else 'test.bik', ok))
             self.assertEqual([c[1] for c in log if c[0] == PAUSE], [1, 0] if pause and ok else [])
             self.assertEqual(any(c[0] == SUBTITLE for c in log), ok and (not demo or lang == 2))

@@ -77,7 +77,7 @@ void CFengInterface::RenderImage(FEImage *image) {
     // The first sixteen bytes hold the integer BGRA channels.
     FEColor color;
     memcpy(&color, data, sizeof(color));
-    EAGL::Colour colors[4];
+    FengColour colors[4];
     if (image->renderContext) {
         SFengColor tint;
         tint = color;

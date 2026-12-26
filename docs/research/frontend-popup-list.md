@@ -20,7 +20,7 @@ The table below records the initial comparison results.
 
 ## Scope and accounting
 
-This section records the original batch. The five `shell_render_contexts`
+This section records the original batch. The five `frontend_shellManager`
 functions subsequently matched and moved into the verified build. See the
 [shell resources and drawing follow-up](../Frontend.md#shell-resources-and-drawing)
 for the current status.
@@ -49,8 +49,8 @@ the table keeps the original measurements.
 | `settings_restore_slot` | 1 | 388 | 94.010310% |
 | `settings_matrix_delta` | 1 | 280 | 96.285710% |
 | `frontend_FengInterface` | 2 | 320 | 93.075000% each |
-| `shell_render_contexts` | 5 | 1,172 | 90.333336–99.990000% |
-| `shell_joypad_mask` | 1 | 292 | 76.438354% |
+| `frontend_shellManager` | 5 | 1,172 | 90.333336–99.990000% |
+| `frontend_shellManager` | 1 | 292 | 76.438354% |
 | `frontend_handlerBonusOptions` | 1 | 944 | 69.728810% |
 | `frontend_MemoryCardPopup` | 2 | 568 | 90.778760%, 99.990000% |
 | `frontend_slider` | 1 | 180 | 63.200000% |

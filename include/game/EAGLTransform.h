@@ -2,6 +2,7 @@
 #define GAME_EAGL_TRANSFORM_H
 // Names are from symbols; member names and header organization are descriptive.
 // Matrix and coordinate storage is supported by whole-object copies and point transforms.
+struct COORD2 { float x, y; };
 struct COORD3 { float x, y, z; };
 struct COORD4 { float x, y, z, w; };
 struct MATRIX4 { float m[4][4]; };

@@ -4,7 +4,6 @@
 extern "C" int strcmp(const char*, const char*);
 
 // Buffer views follow the original access widths. See docs/Rendering.md.
-struct COORD2 { float x, y; };
 
 namespace EAGLInternal {
 extern MATRIX4 gGlobalModelMatrix;

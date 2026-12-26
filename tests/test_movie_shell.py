@@ -268,7 +268,7 @@ class MovieShellTests(unittest.TestCase):
                                  2 if player in (1, 3) else 0)
 
     def test_shell_controller_restore(self):
-        for r in self.machines("shell_startup"):
+        for r in self.machines("frontend_shellManager"):
             sh = addr("g_Shell")
             r.wr(addr("g_GameFlow") + 4, 1)
             r.wr(addr("_7CScreen.m_sWidth"), 640)
@@ -318,7 +318,7 @@ class MovieShellTests(unittest.TestCase):
 
     def test_render_context_initialization(self):
         for unit, ctor, offset, count in [
-                ("shell_lifetime", "__12ShellManager", 0xa0, 64),
+                ("frontend_shellManager", "__12ShellManager", 0xa0, 64),
                 ("frontend_FengInterface", "__14CFengInterfaceP7FEngine", 0x60, 1)]:
             for r in self.machines(unit):
                 blank(r, "__19CShellMovieSettings")
@@ -339,7 +339,7 @@ class MovieShellTests(unittest.TestCase):
                     self.assertEqual(r.rf(OBJ + offset + i * 96 + 64, 4), (float(i < count),) * 4)
 
     def test_deleting_destructors(self):
-        for unit, dtor, offset in [("shell_lifetime", "_._12ShellManager", 0x28),
+        for unit, dtor, offset in [("frontend_shellManager", "_._12ShellManager", 0x28),
                                    ("frontend_FengInterfaceDraw", "_._14CFengInterface", 0x1874)]:
             for r in self.machines(unit):
                 r.at("Shutdown__12ShellManager", lambda: r.tracecall("shutdown"))
@@ -347,7 +347,7 @@ class MovieShellTests(unittest.TestCase):
                 r.at("__builtin_delete", lambda: r.tracecall("free", r.rr(3)))
                 r.wr(OBJ + offset + 4, DATA, 0)
                 r.call(dtor, OBJ, 1)
-                shutdown = [("shutdown",), ("movie",)] if unit == "shell_lifetime" else []
+                shutdown = [("shutdown",), ("movie",)] if unit == "frontend_shellManager" else []
                 self.assertEqual(r.trace, shutdown + [("free", DATA), ("free", OBJ)])
 
     def test_pause_loop_transition(self):
