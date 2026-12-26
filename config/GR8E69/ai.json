@@ -2,7 +2,6 @@
   "id": "ai",
   "source": "src/dolphin/ai/ai.c",
   "category": "restored_library",
-  "compiler_family": "GC",
   "compiler_version": "1.2.5n",
   "compiler_flags": [
     "-char",
@@ -39,20 +38,17 @@
     {
       "name": ".text",
       "address": "0x8022bfac",
-      "size": 1704,
-      "type": 1
+      "size": 2276
     },
     {
       "name": ".data",
       "address": "0x802d6e98",
-      "size": 68,
-      "type": 1
+      "size": 68
     },
     {
       "name": ".sdata",
       "address": "0x80451310",
-      "size": 4,
-      "type": 1
+      "size": 4
     },
     {
       "name": ".sbss",
@@ -62,24 +58,6 @@
     }
   ],
   "functions": [
-    {
-      "name": "__AI_set_stream_sample_rate",
-      "address": "0x8022c284",
-      "size": 212,
-      "binding": 0
-    },
-    {
-      "name": "__AIDHandler",
-      "address": "0x8022c5a8",
-      "size": 172,
-      "binding": 0
-    },
-    {
-      "name": "__AISHandler",
-      "address": "0x8022c52c",
-      "size": 124,
-      "binding": 0
-    },
     {
       "name": "AIRegisterDMACallback",
       "address": "0x8022bfac",
@@ -117,15 +95,33 @@
       "binding": 1
     },
     {
+      "name": "AISetDSPSampleRate",
+      "address": "0x8022c190",
+      "size": 224,
+      "binding": 1
+    },
+    {
+      "name": "AIGetDSPSampleRate",
+      "address": "0x8022c270",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "__AI_set_stream_sample_rate",
+      "address": "0x8022c284",
+      "size": 212,
+      "binding": 0
+    },
+    {
       "name": "AIGetStreamSampleRate",
       "address": "0x8022c358",
       "size": 16,
       "binding": 1
     },
     {
-      "name": "AIGetStreamVolRight",
-      "address": "0x8022c3b0",
-      "size": 16,
+      "name": "AISetStreamVolLeft",
+      "address": "0x8022c368",
+      "size": 28,
       "binding": 1
     },
     {
@@ -141,21 +137,9 @@
       "binding": 1
     },
     {
-      "name": "AISetStreamVolLeft",
-      "address": "0x8022c368",
-      "size": 28,
-      "binding": 1
-    },
-    {
-      "name": "AISetDSPSampleRate",
-      "address": "0x8022c190",
-      "size": 224,
-      "binding": 1
-    },
-    {
-      "name": "AIGetDSPSampleRate",
-      "address": "0x8022c270",
-      "size": 20,
+      "name": "AIGetStreamVolRight",
+      "address": "0x8022c3b0",
+      "size": 16,
       "binding": 1
     },
     {
@@ -163,45 +147,65 @@
       "address": "0x8022c3c0",
       "size": 364,
       "binding": 1
+    },
+    {
+      "name": "__AISHandler",
+      "address": "0x8022c52c",
+      "size": 124,
+      "binding": 0
+    },
+    {
+      "name": "__AIDHandler",
+      "address": "0x8022c5a8",
+      "size": 172,
+      "binding": 0
+    },
+    {
+      "name": "__AICallbackStackSwitch",
+      "address": "0x8022c654",
+      "size": 88,
+      "binding": 0
+    },
+    {
+      "name": "__AI_SRC_INIT",
+      "address": "0x8022c6ac",
+      "size": 484,
+      "binding": 0
     }
   ],
   "externals": {
     "OSDisableInterrupts": "0x80257798",
     "OSRestoreInterrupts": "0x802577c0",
-    "__AI_SRC_INIT": "0x8022c6ac",
     "OSRegisterVersion": "0x80253a34",
     "__OSSetInterruptHandler": "0x802577e4",
     "__OSUnmaskInterrupts": "0x80257be8",
     "OSClearContext": "0x80254e44",
     "OSSetCurrentContext": "0x80254c4c",
-    "__AICallbackStackSwitch": "0x8022c654"
+    "OSGetTime": "0x8025af7c"
   },
-  "undefined_in_discarded_code": [],
   "discarded_functions": [
-    "AIGetDMAEnableFlag",
-    "AIGetDMABytesLeft",
-    "AIGetDMAStartAddr",
-    "AIGetDMALength",
     "AICheckInit",
-    "AIRegisterStreamCallback",
+    "AIGetDMABytesLeft",
+    "AIGetDMAEnableFlag",
+    "AIGetDMALength",
+    "AIGetDMAStartAddr",
     "AIGetStreamSampleCount",
-    "AIResetStreamSampleCount",
-    "AISetStreamTrigger",
     "AIGetStreamTrigger",
+    "AIRegisterStreamCallback",
+    "AIReset",
+    "AIResetStreamSampleCount",
     "AISetStreamSampleRate",
-    "__AI_DEBUG_set_stream_sample_rate",
-    "AIReset"
+    "AISetStreamTrigger",
+    "__AI_DEBUG_set_stream_sample_rate"
   ],
+  "undefined_in_discarded_code": [],
+  "original_file": "ai.c",
+  "original_file_index": 3306,
+  "compiler_family": "GC",
+  "sda_externals": [],
   "upstream": {
     "repository": "https://github.com/doldecomp/dolsdk2004",
     "commit": "2328b4164b1a98422a2255d83ce9a5a7548990cc",
     "path": "src/ai/ai.c"
-  },
-  "original_file": "ai.c",
-  "local_externals": [
-    "__AICallbackStackSwitch",
-    "__AI_SRC_INIT"
-  ],
-  "discarded_local_functions": [],
-  "sda_externals": []
+  }
 }

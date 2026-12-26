@@ -758,23 +758,14 @@
       "modified": false
     },
     {
-      "path": "src/dolphin/ai/AICallbackStackSwitch.c",
-      "upstream_path": "src/ai/ai.c",
-      "upstream_sha256": "bf87d37206d7a5c5aa4b51e2ce832355b5462b869ddc5746037e94637a4f53f4",
-      "modified": true,
-      "assembly_definitions_sha256": "5a5dca4c2344e6af966318d736679ba61936dbbb5887c754130ba021868ffd16"
-    },
-    {
       "path": "src/dolphin/ai/ai.c",
       "upstream_path": "src/ai/ai.c",
       "upstream_sha256": "bf87d37206d7a5c5aa4b51e2ce832355b5462b869ddc5746037e94637a4f53f4",
-      "modified": true
-    },
-    {
-      "path": "src/dolphin/ai/ai_src.c",
-      "upstream_path": "src/ai/ai.c",
-      "upstream_sha256": "bf87d37206d7a5c5aa4b51e2ce832355b5462b869ddc5746037e94637a4f53f4",
-      "modified": true
+      "modified": true,
+      "assembly_definitions_sha256": "5a5dca4c2344e6af966318d736679ba61936dbbb5887c754130ba021868ffd16",
+      "assembly_functions": [
+        "__AICallbackStackSwitch"
+      ]
     },
     {
       "path": "src/dolphin/am/__am.h",
