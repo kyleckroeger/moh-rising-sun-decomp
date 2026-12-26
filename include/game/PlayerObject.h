@@ -373,11 +373,7 @@ class CPlayerObject : public IMovingSceneNode {
     float peekYaw;           // +0xe54; the yaw kept by PeekLeftRight.
     float field_e58;         // +0xe58
     float field_e5c;         // +0xe5c
-#ifdef _STLP_MAP
     typedef _STL::map<int, CPlayerWeaponObject *> WeaponMap;
-#else
-    struct WeaponMap { unsigned char storage[0x10]; }; // Files that do not read <map> first see its bytes.
-#endif
     WeaponMap weaponMap;     // +0xe60; keyed by the weapon's name CRC.
     CPlayerWeaponObject *currentWeapon; // +0xe70
     CPlayerWeaponObject *weaponList; // +0xe74; the first of a ring linked through CPlayerWeaponObject::next.

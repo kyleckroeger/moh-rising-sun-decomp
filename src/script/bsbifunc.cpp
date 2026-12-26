@@ -74,6 +74,8 @@
 #include "SND.h"
 #include "ScriptSystem.h"
 #include "GlareManager.h"
+#include "AnimShape.h"
+#include "DecalManager.h"
 
 extern "C" char *strlwr(char *);
 extern "C" char *strncpy(char *, const char *, unsigned int);

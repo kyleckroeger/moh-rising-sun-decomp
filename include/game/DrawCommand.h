@@ -3,6 +3,7 @@
 // One queued draw of a CDrawContext: the bins run their commands in key order, calling execute with the address of the
 // parameters. The class name is original; the member names are inferred.
 class CDrawContext;
+enum ERenderBins { RenderBinUnknown = 0 };
 struct DrawCommand {
     unsigned int sortKey;
     unsigned int secondKey; // +0x04, decides between equal keys

@@ -7,7 +7,7 @@
 #include "EAGLDrawObject.h"
 #include "DwiContainers.h"
 #include "CRC.h"
-#include "DecalStorage.h"
+#include "DecalManager.h"
 #include "CDBObject.h"
 #include "CMatrix.h"
 #include "CollisionProjection.h"

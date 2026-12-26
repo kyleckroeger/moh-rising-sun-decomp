@@ -4,8 +4,8 @@
 #ifndef GAME_ANIM_OBJECT_H
 #define GAME_ANIM_OBJECT_H
 #if defined(_STLP_MAP)
-// The animation members have their real types only where <map> came first. Some files' string pools prove
-// that they never read the containers' headers (alarm.cpp); they see bytes of the same size.
+// The animation members have their real types where <map> came first, which is every file but alarm.cpp. The container
+// headers bring the string "bad_alloc", and its string pool does not have it. It sees bytes of the same size.
 #define GAME_ANIMATION_TYPES
 #include "CharacterMesh.h"
 #endif

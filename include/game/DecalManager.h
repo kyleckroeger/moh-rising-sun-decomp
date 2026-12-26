@@ -3,26 +3,16 @@
 // AI-assisted scoped view of CDecalManager; see docs/Rendering.md. Method names come from the symbol
 // table. Member names are inferred from use and only the touched offsets are established.
 #include "SceneNode.h"
+#include "DecalStorage.h"
 class CCollision;
 class CDrawContext;
 struct SClsnContact;
-class Decal;
 class CDecalManager : public ISceneNode {
   public:
-#ifdef DECAL_MANAGER_STORAGE
     _STL::allocator<Decal> allocator;
-#else
-    unsigned int unknown_38;
-#endif
     int decalCount; // +60: live decals across all sets. AcquireDecal recycles at 256.
-#ifdef DECAL_MANAGER_STORAGE
     _STL::vector<DecalSet> sets;
     EAGL::DrawTextured renderer;
-#else
-    // Opaque to other units to avoid introducing STL and EAGL dependencies.
-    unsigned char sets[16];
-    unsigned char renderer[220];
-#endif
     CDecalManager();
     virtual ~CDecalManager();
     void Init();
@@ -39,4 +29,5 @@ class CDecalManager : public ISceneNode {
     void Draw(CDrawContext &);
     static void ExecuteDraw(CDrawContext &, void **);
 };
+typedef char DecalManagerSizeCheck[sizeof(CDecalManager) == 300 ? 1 : -1];
 #endif

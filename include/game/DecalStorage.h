@@ -1,6 +1,6 @@
-// AI-assisted scoped GR8E69 layout. See docs/Rendering.md.
-#ifndef DECAL_MANAGER_STORAGE
-#define DECAL_MANAGER_STORAGE
+// AI-assisted reconstruction from GR8E69: a decal and the decals of one texture. See docs/Rendering.md.
+#ifndef GAME_DECAL_STORAGE_H
+#define GAME_DECAL_STORAGE_H
 #include "profile.h"
 #include <list>
 #include <vector>
@@ -22,7 +22,5 @@ class DecalSet {
     DecalSet(const DecalSet &);
 };
 
-#include "DecalManager.h"
 typedef char DecalSetStrideCheck[sizeof(DecalSet) == 16 ? 1 : -1];
-typedef char DecalManagerSizeCheck[sizeof(CDecalManager) == 300 ? 1 : -1];
 #endif

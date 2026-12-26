@@ -23,6 +23,7 @@
 #include "AnimShape.h"
 #include "MaterialAnim.h"
 #include "StaticMesh.h"
+#include "DrawContext.h"
 #include "AnimObject.h"
 #include "Camera.h"
 #include "Light.h"

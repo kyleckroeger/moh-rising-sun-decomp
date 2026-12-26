@@ -3,12 +3,13 @@
 #pragma interface
 #include "CMatrix.h"
 #include "CVector3.h"
-#include "DrawContext.h"
+#include "DrawCommand.h"
 #include "EAGLLoader.h"
 
 // Class, method and static member names come from the symbol table. Member names are inferred from
 // the reconstructed methods.
 class AnimShape;
+class CDrawContext;
 class CAnimObject;
 struct MaterialAnimList; // See MaterialAnim.h.
 namespace EAGL { class Model; }

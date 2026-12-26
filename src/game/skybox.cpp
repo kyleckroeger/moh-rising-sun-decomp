@@ -7,6 +7,7 @@
 #include "EAGLDrawObject.h"
 #include "MorphNames.h"
 #include "SkyBox.h"
+#include "DrawContext.h"
 #include "Toilet.h"
 #include "DebugMsg.h"
 

@@ -6,13 +6,10 @@
 #pragma interface
 #include "CDBObject.h"
 #include "SceneNode.h"
-// Read <vector> first for the real containers. A file that doesn't use the models has a view of them instead, because
-// the container headers would change its string pool.
-#ifdef _STLP_VECTOR
+// Read <vector> first.
 #include "AnimShape.h"
 #include "EAGLLoader.h"
 #include "EAGLModel.h"
-#endif
 
 namespace dwi {
 template <class T> class fast_vec;
@@ -41,9 +38,7 @@ struct CompartmentLight {
 class CCompartment : public ISceneNode {
   public:
     // The models of one instance definition; one per variation, or a single shared one.
-    class CInstanceModel
-#ifdef _STLP_VECTOR
-    {
+    class CInstanceModel {
       public:
         CInstanceModel() {}
         void LoadInstDef(InstanceDef *, int, CRtcFile *, CPTHeader *);
@@ -54,9 +49,7 @@ class CCompartment : public ISceneNode {
         void GetBoundingSphere(COORD3 &, float &);
         _STL::vector<EAGL::Model *> models;
         _STL::vector<EALA::Resource::Pointer<EALA::EAGLLoader> > loaders; // +0x10
-    }
-#endif
-    ;
+    };
 
     CCompartment();
     virtual ~CCompartment();
@@ -110,7 +103,6 @@ class CCompartment : public ISceneNode {
     CDB *detailDatabase;
     unsigned int drawEnabled;
     int releasePending; // +0xb8; set when absent from the new acquire set.
-#ifdef _STLP_VECTOR
     typedef _STL::vector<EALA::Resource::Pointer<EALA::EAGLLoader> > LoaderList;
     _STL::vector<EAGL::Model *> models; // +0xbc
     LoaderList loaders;
@@ -119,9 +111,6 @@ class CCompartment : public ISceneNode {
     _STL::vector<CInstanceModel> instanceModels; // +0xfc
     _STL::vector<AnimShape> animShapes;          // +0x10c; updated each frame.
     _STL::vector<AnimShape> swapShapes;          // +0x11c; stepped by DoTextureSwap.
-#else
-    unsigned int containers[7][4];
-#endif
     unsigned int unknown12c; // Start-up code gives world_object.cpp's array a stride of 304.
 };
 typedef char CheckCompartmentSize[sizeof(CCompartment) == 304 ? 1 : -1];

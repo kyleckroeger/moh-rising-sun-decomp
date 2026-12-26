@@ -37,10 +37,6 @@ void CreateSubHierAnimObject(CHierObject *, int, int, unsigned int, int, int, in
 int *CreateObject(TriggerObject *, int, int, int, void *);
 
 
-#include "AnimShape.h"
-
-#include "DecalManager.h"
-
 #include "Color.h"
 
 #include "Fader.h"

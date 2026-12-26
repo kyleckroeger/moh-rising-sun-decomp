@@ -5,8 +5,7 @@
 // Frontline's class. See docs/Rendering.md.
 #include "CMatrix.h"
 #include "DrawCommand.h"
-
-enum ERenderBins { RenderBinUnknown = 0 };
+#include "DrawCommandQueue.h"
 
 class CCamera;
 class CFog;
@@ -44,12 +43,7 @@ class CDrawContext {
     CViewport *viewport;    // +0x114
     CViewport *appliedViewport; // The one last handed to the EAGL viewport.
     const CScreen *screen;
-    // One priority queue per render bin. Its type needs STLport's vector, which only draw_context.cpp reads.
-#ifdef GAME_DRAW_COMMAND_QUEUE_H
-    DrawCommandQueue bins[13]; // +0x120
-#else
-    unsigned int bins[13][5]; // +0x120
-#endif
+    DrawCommandQueue bins[13]; // +0x120; one priority queue per render bin.
     // The table pointer follows the fields, at +0x224.
     virtual ~CDrawContext() {}
     virtual void BeginDraw(bool clear) = 0;
