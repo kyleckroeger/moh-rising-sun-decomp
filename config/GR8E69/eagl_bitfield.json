@@ -1,0 +1,67 @@
+{
+  "id": "eagl_bitfield",
+  "source": "src/eagl/bitfield.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE",
+    "-finline-functions"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801eb78c",
+      "size": 116
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802be9ec",
+      "size": 24
+    }
+  ],
+  "functions": [
+    {
+      "name": "GetBit__CQ212EAGLInternal8BitFieldi",
+      "address": "0x801eb78c",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "GetMemoryImageSize__CQ212EAGLInternal8BitField",
+      "address": "0x801eb7c4",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "GetMemoryImageSize__Q212EAGLInternal8BitFieldi",
+      "address": "0x801eb7e8",
+      "size": 24,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_12EAGLInternal.EAGLMalloc": "0x802d2e08"
+  },
+  "discarded_functions": [
+    "RemovedBitFieldAllocation__12EAGLInternali"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "bitfield.cpp",
+  "original_file_index": 2691
+}
