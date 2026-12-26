@@ -739,16 +739,19 @@ Projectors live in a pool, `g_ProjectorList`, with the same five-word shape as t
 pool, linked through `+608`. [`Projector.h`](../include/game/Projector.h) holds the frustum at `+64`,
 the local-to-world matrix at `+368`, the projection matrix at `+432`, the radius at `+564` and four
 frustum parameters at `+568`. Names are inferred from use. `SetTMLocalToWorld` rebuilds the frustum
-from those parameters. [Attach](SceneNode.md#effect-attachments) has a measured
-comparison body.
+from those parameters. [Attach](SceneNode.md#effect-attachments) shares its node search with the particle systems.
 
-The [constructor](../src/camera/projector_ctor.cpp) at `0x80131f64` matches
+[`projector.cpp`](../src/camera/projector.cpp) is whole: 5,964 code bytes at `0x80131e44`, its literals, statics,
+class table and startup function. `SetFrustum` to `GetFrustum` and the two casts after the startup function were inline in
+the class. The label `source/display/projector.cpp:152` comes from the texture's tagged `operator new`, which drops it.
+
+The [constructor](../src/camera/projector.cpp) at `0x80131f64` matches
 420 bytes and its two constants. It clears ten words at +24 through +60,
 constructs the frustum and checks matrix class initialization for each
 embedded matrix. It keeps a pointer to the definition at +596, takes the
 type from resource entry 2 and reads entries 3 through 6 into the frustum
 parameters before updating the projection. The cleared words' meanings
-remain unknown. The [destructor](../src/camera/projector_dtor.cpp) matches
+remain unknown. The [destructor](../src/camera/projector.cpp) matches
 108 bytes at `0x801321ac` and emits the complete 768-byte virtual table at
 `0x802e9220`. Its last six method entries confirm the order from `StateSetup`
 through `GetType` in the header. [PowerPC fixtures](../tests/test_character_and_shell.py)
@@ -756,7 +759,7 @@ check the initialized and uninitialized paths with stubbed matrix setup and
 projection calls. They trace destruction of the frustum and observer and
 the low flag bit that controls deallocation.
 
-[`StateSetup`](../src/camera/projector_state_setup.cpp) builds a view matrix from the
+[`StateSetup`](../src/camera/projector.cpp) builds a view matrix from the
 local-to-world axes in right, up, front order. The position row contains the negative
 dot products of those axes with the projector position. It multiplies the view by
 the projection into the file-local `g_MOH3TextureProjector` and applies a translation

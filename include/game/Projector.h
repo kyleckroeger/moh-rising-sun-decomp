@@ -8,6 +8,7 @@
 class CScene;
 class CProjector;
 class CProjectorSystemDef;
+// The bodies in the class are inline in the original too: projector.cpp emits them after its startup function.
 class CProjector : public IMovingSceneNode {
   public:
     CProjector *previousProjector, *nextProjector; // +0x38; the scene's list of projectors.
@@ -45,13 +46,13 @@ class CProjector : public IMovingSceneNode {
     void GetUpward(CVector3 &) const;
     void SetTMLocalToWorld(const CMatrix &);
     virtual void StateSetup();
-    virtual void SetFrustum(CVolFrustum &);
-    virtual void SetMatrix(CMatrix &);
-    virtual void SetRadius(float);
-    virtual const CVolFrustum &GetFrustum() const;
+    virtual void SetFrustum(CVolFrustum &f) { frustum = f; }
+    virtual void SetMatrix(CMatrix &m) { projection = m; }
+    virtual void SetRadius(float r) { radius = r; }
+    virtual const CVolFrustum &GetFrustum() const { return frustum; }
     virtual int GetType();
-    CProjector *AsProjector();
-    const CProjector *AsProjector() const;
+    CProjector *AsProjector() { return this; }
+    const CProjector *AsProjector() const { return this; }
     void UpdateProjection();
     void BeginUpdate(float);
     void Draw(CDrawContext &);
@@ -73,6 +74,9 @@ struct ProjectorList {
     CProjectorPoolNode *free;
     int capacity;
     int count;
+#ifdef GAME_WHOLE_FILE
+    ProjectorList(int size = 0) : storage(0), active(0), free(0), capacity(size), count(0) {}
+#endif
 };
 extern ProjectorList g_ProjectorList;
 #endif

@@ -94,8 +94,6 @@ storage sParamBlock, 16
 storage sVertices, 32
 storage initialized
 storage g_bReady_802c4b50
-storage _10CProjector.g_MOH3ProjectionTexture
-storage g_bReady_802c4d3c
 storage g_bMathFunRandomSeeded
 storage _16CDestructorQueue.sm_pSingleton
 storage g_bIsRubberGrenadeCheatEnabled

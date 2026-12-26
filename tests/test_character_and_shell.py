@@ -211,13 +211,13 @@ class CharacterAndShellTests(unittest.TestCase):
 
     def test_projector(self):
         for initialized in (0, 1):
-            matrix, log = self.check('projector_state_setup', projector, initialized)
+            matrix, log = self.check('projector', projector, initialized)
             self.assertEqual(log, [] if initialized else [('init',)])
             self.assertEqual(matrix, (1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, -1.5, -7.5, -4, 1))
 
     def test_projector_lifetime(self):
         for initialized in (0, 1):
-            result = self.check('projector_ctor', construct_projector, initialized)
+            result = self.check('projector', construct_projector, initialized)
             obj, storage, params, kind, enabled, definition, log = result
             self.assertEqual((obj, kind, enabled, definition), (OBJ, 9, 1, DATA))
             self.assertEqual(storage[24:64], bytes(40))
@@ -225,7 +225,7 @@ class CharacterAndShellTests(unittest.TestCase):
             calls = [('GetSlot__7CMatrixUi', OBJ + 368, 0), ('UpdateProjection__10CProjector', OBJ)]
             self.assertEqual(log, calls if initialized else [('init',)] + calls)
         for deleting in (0, 1, 2, 3):
-            table, log = self.check('projector_dtor', destroy_projector, deleting)
+            table, log = self.check('projector', destroy_projector, deleting)
             self.assertEqual(table, addr('_vt.10ISceneNode'))
             expected = [('_._11CVolFrustum', OBJ + 64, 2), ('_._9IObserver', OBJ, 0)]
             if deleting & 1:

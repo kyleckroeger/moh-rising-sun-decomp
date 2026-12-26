@@ -43,7 +43,7 @@ inline void Resolve(Effect &effect, ISceneNode &parent, unsigned int id) {
         int index = FindNode((Mesh **)parent.AsStaticObject()->model, id);
         effect.attachMatrix = NodeMatrix((Mesh **)parent.AsStaticObject()->model, index, fallback);
     } else if (parent.AsAnimObject()) {
-        EALA::Character::Skeleton *skeleton = (EALA::Character::Skeleton *)parent.AsAnimObject()->skeleton;
+        EALA::Character::Skeleton *skeleton = (EALA::Character::Skeleton *)&parent.AsAnimObject()->skeleton;
         int index = skeleton->FindJoint(id);
         if (index >= 0)
             effect.attachMatrix = &parent.AsAnimObject()->JointMatrices()[index];

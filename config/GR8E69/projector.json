@@ -1,0 +1,456 @@
+{
+  "id": "projector",
+  "source": "src/camera/projector.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80131e44",
+      "size": 5964
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a7abc",
+      "size": 340
+    },
+    {
+      "name": ".data",
+      "address": "0x802c4d38",
+      "size": 8
+    },
+    {
+      "name": ".bss",
+      "address": "0x8032d250",
+      "size": 100,
+      "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.10CProjector",
+      "address": "0x802e9220",
+      "size": 768,
+      "target_name": ".data"
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295aa4",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__19CProjectorSystemDef",
+      "address": "0x80131e44",
+      "size": 24,
+      "binding": 1
+    },
+    {
+      "name": "_._19CProjectorSystemDef",
+      "address": "0x80131e5c",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "__19CProjectorSystemDefRC19CProjectorSystemDef",
+      "address": "0x80131eb8",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "__19CProjectorSystemDefP24LevelFileContentsStruct_",
+      "address": "0x80131ed8",
+      "size": 140,
+      "binding": 1
+    },
+    {
+      "name": "__10CProjectorR19CProjectorSystemDef",
+      "address": "0x80131f64",
+      "size": 420,
+      "binding": 1
+    },
+    {
+      "name": "UpdateProjection__10CProjector",
+      "address": "0x80132108",
+      "size": 164,
+      "binding": 1
+    },
+    {
+      "name": "_._10CProjector",
+      "address": "0x801321ac",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "__nw__10CProjectorUiPv",
+      "address": "0x80132218",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "__dl__10CProjectorPv",
+      "address": "0x80132220",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "Alloc__10CProjector",
+      "address": "0x80132224",
+      "size": 68,
+      "binding": 1
+    },
+    {
+      "name": "Release__10CProjectorP10CProjector",
+      "address": "0x80132268",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "Create__10CProjectorUib",
+      "address": "0x801322cc",
+      "size": 484,
+      "binding": 1
+    },
+    {
+      "name": "Destroy__10CProjectorP10CProjector",
+      "address": "0x801324b0",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "HandleEvent__10CProjectorP8ISubject13ESubjectEvent",
+      "address": "0x80132518",
+      "size": 220,
+      "binding": 1
+    },
+    {
+      "name": "InitClass__10CProjectorP6CScene",
+      "address": "0x801325f4",
+      "size": 592,
+      "binding": 1
+    },
+    {
+      "name": "ShutdownClass__10CProjector",
+      "address": "0x80132844",
+      "size": 148,
+      "binding": 1
+    },
+    {
+      "name": "StateSetup__10CProjector",
+      "address": "0x801328d8",
+      "size": 1196,
+      "binding": 1
+    },
+    {
+      "name": "GetType__10CProjector",
+      "address": "0x80132d84",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "Destroy__10CProjector",
+      "address": "0x80132d8c",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "BeginUpdate__10CProjectorf",
+      "address": "0x80132dac",
+      "size": 216,
+      "binding": 1
+    },
+    {
+      "name": "Draw__10CProjectorR12CDrawContext",
+      "address": "0x80132e84",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "Attach__10CProjectorR10ISceneNodeP7CMatrixUi",
+      "address": "0x80132e88",
+      "size": 720,
+      "binding": 1
+    },
+    {
+      "name": "Detach__10CProjector",
+      "address": "0x80133158",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "IsDrawEnabled__C10CProjector",
+      "address": "0x801331a4",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "GetTMLocalToWorld__C10CProjectorR7CMatrix",
+      "address": "0x801331ac",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "GetPosition__C10CProjectorR8CVector3",
+      "address": "0x801331d8",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "GetRightward__C10CProjectorR8CVector3",
+      "address": "0x80133228",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "GetForward__C10CProjectorR8CVector3",
+      "address": "0x80133278",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "GetUpward__C10CProjectorR8CVector3",
+      "address": "0x801332c8",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "IsVisible__C10CProjectorR12CDrawContext",
+      "address": "0x80133318",
+      "size": 240,
+      "binding": 1
+    },
+    {
+      "name": "SetTMLocalToWorld__10CProjectorRC7CMatrix",
+      "address": "0x80133408",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x80133464",
+      "size": 160,
+      "binding": 0
+    },
+    {
+      "name": "SetFrustum__10CProjectorR11CVolFrustum",
+      "address": "0x80133504",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "SetMatrix__10CProjectorR7CMatrix",
+      "address": "0x80133528",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "SetRadius__10CProjectorf",
+      "address": "0x8013354c",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "GetFrustum__C10CProjector",
+      "address": "0x80133554",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AsProjector__10CProjector",
+      "address": "0x8013355c",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "AsProjector__C10CProjector",
+      "address": "0x80133560",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "_GLOBAL_.I._10CProjector.g_MOH3ProjectionTexture",
+      "address": "0x80133564",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "_._Q24EAGL3TAR": "0x801e0ae0",
+    "__builtin_delete": "0x801a8990",
+    "TLT_LoadFromRepository__FPCcPiPb": "0x801a9c88",
+    "_12EAGLInternal.EAGLMalloc": "0x802d2e08",
+    "__Q24EAGL3TARPC5SHAPE": "0x801e09cc",
+    "SetClampMode__Q24EAGL3TARQ24EAGL9ClampMode": "0x801e0b6c",
+    "_vt.9IObserver": "0x802e9aa0",
+    "_vt.11CVolFrustum": "0x802e9730",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "Perspective__7CMatrixffff": "0x8007afe0",
+    "Set__11CVolFrustumffff": "0x8013f000",
+    "_._11CVolFrustum": "0x8013ef38",
+    "_._9IObserver": "0x8014ad64",
+    "insert_unique__Q24_STLt8_Rb_tree5ZUiZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefZQ24_STLt4less1ZUiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefRCQ24_STLt4pair2ZCUiZ19CProjectorSystemDef": "0x8028912c",
+    "g_scene": "0x803e6d90",
+    "Add__6CSceneR10ISceneNodeP10ISceneNode": "0x80146e08",
+    "Remove__6CSceneR10ISceneNode": "0x80146e9c",
+    "DWI_alloc": "0x801a8670",
+    "TLT_FindNextResourceByType__F13TLTResourceIDP24LevelFileContentsStruct_": "0x801a9690",
+    "_M_erase__Q24_STLt8_Rb_tree5ZUiZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefZQ24_STLt4less1ZUiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCUiZ19CProjectorSystemDefPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCUiZ19CProjectorSystemDef": "0x80289398",
+    "DWI_free": "0x801a8894",
+    "SetRight__7CMatrixRC8CVector3": "0x8007ae28",
+    "SetFront__7CMatrixRC8CVector3": "0x8007ae44",
+    "SetUp__7CMatrixRC8CVector3": "0x8007ae60",
+    "SetPos__7CMatrixRC8CVector3": "0x8007ae7c",
+    "_7CMatrix.s_TempMat": "0x802fbf00",
+    "BuildTrans__7CMatrixRC8CVector3": "0x8007ade8",
+    "__as__7CMatrixRC7CMatrix": "0x8007aa38",
+    "Multiply__7CMatrixRC7CMatrixT1": "0x802794b8",
+    "FindJoint__CQ34EALA9Character8SkeletonUi": "0x800826e8",
+    "AddObserver__8ISubjectP9IObserver": "0x8014ae44",
+    "_vt.10CVolSphere": "0x802e9520",
+    "Transform__11CVolFrustumRC7CMatrix": "0x8013f3c4",
+    "MarkForDestruction__8ISubjecti": "0x8014ad2c",
+    "Destroy__13IDestructible": "0x8014b2f4",
+    "HandleEvent__9IObserverP8ISubject13ESubjectEvent": "0x8014ae84",
+    "__builtin_new": "0x801a8910",
+    "__as__11CVolFrustumRC11CVolFrustum": "0x8013ef98"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "projector.cpp",
+  "original_file_index": 1298,
+  "weak_copies": [
+    "GetSlot__7CMatrixUi",
+    "_vt.10ISceneNode",
+    "_vt.7IVolume",
+    "UpdateAI__10ISceneNodef",
+    "CommitAI__10ISceneNode",
+    "AttemptUpdate__10ISceneNodef",
+    "UpdateCollisionVolumes__10ISceneNode",
+    "OnCollision__10ISceneNodeRC10CCollision",
+    "Constrain__10ISceneNodef",
+    "CommitUpdate__10ISceneNode",
+    "PostUpdate__10ISceneNodef",
+    "GetLocalBoundingVolume__C10ISceneNodeQ210ISceneNode11EVolumeType",
+    "GetWorldBoundingVolume__C10ISceneNodeQ210ISceneNode11EVolumeType",
+    "GetWorldLinearVelocity__C10ISceneNode",
+    "GetCentroid__C10ISceneNodeR8CVector3",
+    "SetDrawEnabled__10ISceneNodeb",
+    "GetCollisionId__C10ISceneNode",
+    "SetCollisionId__10ISceneNode7EClsnId",
+    "GetScriptObject__C10ISceneNode",
+    "TriggerScriptEvent__10ISceneNodeiPvb",
+    "HandleBulletCollision__10ISceneNodeP7CBulletRC10CCollision",
+    "AsMovingNode__16IMovingSceneNode",
+    "AsMovingNode__C16IMovingSceneNode",
+    "AsStaticObject__10ISceneNode",
+    "AsStaticObject__C10ISceneNode",
+    "AsHierObject__10ISceneNode",
+    "AsHierObject__C10ISceneNode",
+    "AsWorldObject__10ISceneNode",
+    "AsWorldObject__C10ISceneNode",
+    "AsAnimObject__10ISceneNode",
+    "AsAnimObject__C10ISceneNode",
+    "AsSoldierObject__10ISceneNode",
+    "AsSoldierObject__C10ISceneNode",
+    "AsPlayerObject__10ISceneNode",
+    "AsPlayerObject__C10ISceneNode",
+    "AsAnimatedPlayerObject__10ISceneNode",
+    "AsAnimatedPlayerObject__C10ISceneNode",
+    "AsPlayerWeaponObject__10ISceneNode",
+    "AsPlayerWeaponObject__C10ISceneNode",
+    "AsLight__10ISceneNode",
+    "AsLight__C10ISceneNode",
+    "AsBullet__10ISceneNode",
+    "AsBullet__C10ISceneNode",
+    "AsCollisionVolume__10ISceneNode",
+    "AsCollisionVolume__C10ISceneNode",
+    "AsBotObject__10ISceneNode",
+    "AsBotObject__C10ISceneNode",
+    "GetAIDoodad__10ISceneNode",
+    "GetAIDoodad__C10ISceneNode",
+    "GetAIObject__10ISceneNode",
+    "SetAttachedLight__10ISceneNodeP6CLightRC8CVector3",
+    "GetAttachedLight__C10ISceneNode",
+    "SerializeSaveData__10ISceneNode",
+    "Reset__16IMovingSceneNode",
+    "Halt__16IMovingSceneNode",
+    "ApplyForceTo__16IMovingSceneNodeRC8CVector3f",
+    "PreTransform__16IMovingSceneNodeRC7CMatrix",
+    "Transform__16IMovingSceneNodeRC7CMatrix",
+    "Move__16IMovingSceneNodeRC8CVector3",
+    "Rotate__16IMovingSceneNodeRC8CVector3f",
+    "Pitch__16IMovingSceneNodef",
+    "Roll__16IMovingSceneNodef",
+    "Yaw__16IMovingSceneNodef",
+    "SetPosition__16IMovingSceneNodeRC8CVector3",
+    "SetBasis__16IMovingSceneNodeRC8CVector3N21",
+    "Orthonormalize__16IMovingSceneNode",
+    "EnterLightVolume__16IMovingSceneNodeP14BPDLightVolume",
+    "ExitLightVolume__16IMovingSceneNodeP14BPDLightVolume",
+    "GetLightVolume__16IMovingSceneNode",
+    "SetLightVolumeTransitionDuration__16IMovingSceneNodef",
+    "GetName__16IMovingSceneNode",
+    "GetTeam__16IMovingSceneNode",
+    "GetPlayerIndex__16IMovingSceneNode",
+    "_._7IVolume",
+    "Create__C7IVolume",
+    "TransformedCopy__7IVolumeRC7IVolumeRC7CMatrix",
+    "TestCollision__C7IVolumeRC7IVolumeR10CCollisionb",
+    "TestCollision__C7IVolumeRC7CVolBoxR10CCollisionb",
+    "TestCollision__C7IVolumeRC10CVolSphereR10CCollisionb",
+    "TestCollision__C7IVolumeRC11CVolCapsuleR10CCollisionb",
+    "TestCollision__C7IVolumeRC10CCDBObjectR10CCollisionb",
+    "TestCollision__C7IVolumeRC9CVolFiberR10CCollisionb",
+    "TestCollision__C7IVolumeRC15CAnimatedVolumeR10CCollisionb",
+    "TestCollision__C7IVolumeRC12CWorldVolumeR10CCollisionb",
+    "TestCollision__C7IVolumeRC8CVector3R10CCollisionb",
+    "TestCollision__C7IVolumeRC6CLine3R10CCollisionb",
+    "TestCollision__C7IVolumeRC6CPlaneR10CCollisionb",
+    "TestCollision__C7IVolumeRC9CTriangleR10CCollisionb",
+    "TestVisibility__C7IVolumeR12CDrawContext",
+    "GetExtents__C7IVolumeR8CVector3T1",
+    "GetRadius__C7IVolume",
+    "SetRadius__7IVolumef",
+    "_._10ISceneNode",
+    "BeginUpdate__10ISceneNodef",
+    "Draw__10ISceneNodeR12CDrawContext",
+    "Attach__10ISceneNodeR10ISceneNodeP7CMatrixUi",
+    "Detach__10ISceneNode",
+    "GetTMLocalToWorld__C10ISceneNodeR7CMatrix",
+    "GetPosition__C10ISceneNodeR8CVector3",
+    "GetRightward__C10ISceneNodeR8CVector3",
+    "GetForward__C10ISceneNodeR8CVector3",
+    "GetUpward__C10ISceneNodeR8CVector3",
+    "IsVisible__C10ISceneNodeR12CDrawContext",
+    "IsDrawEnabled__C10ISceneNode",
+    "AsMovingNode__10ISceneNode",
+    "AsMovingNode__C10ISceneNode",
+    "AsProjector__10ISceneNode",
+    "AsProjector__C10ISceneNode"
+  ],
+  "commons": {
+    "_10CProjector.m_pScene": {
+      "address": "0x80452588",
+      "size": 4
+    }
+  }
+}
