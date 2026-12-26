@@ -126,6 +126,26 @@ class CommonStorage(Compiled):
             with self.assertRaises(ValueError):
                 validate_object(obj, hidden)
 
+    def test_data_behind_a_gap(self):
+        """A file may own data on both sides of bytes that its source does not define."""
+        name = ".data.behind_gap"
+        period = next(s for s in self.original.symbols() if s["name"] == "PERIOD.3039")  # 1/30, in Jump.cpp
+        unit = copy.deepcopy(self.unit)
+        del unit["commons"]
+        unit["sections"].append(dict(name=name, target_name=".data", address=hex(period["address"]), size=4))
+        validate_units(self.original, [unit])
+        source = 'extern %s kPeriod __attribute__((section("%s"))); %s kPeriod = %s;\n'
+        with tempfile.TemporaryDirectory() as folder:
+            linked = self.build(unit, source % ("float", name, "float", "1.0f / 30"), Path(folder))
+            self.assertIn(period["address"], [b["address"] for b in verify_unit(self.original, linked, unit)])
+        for kind, value in (("float", "1.0f / 31"), ("const float", "1.0f / 30")):
+            with self.subTest(kind=kind, value=value), tempfile.TemporaryDirectory() as folder:
+                with self.assertRaises(ValueError):
+                    verify_unit(self.original, self.build(unit, source % (kind, name, kind, value), Path(folder)), unit)
+        for change in (dict(target_name=".rodata"), dict(target_name=".bss"), dict(name=".data2.x"), dict(type=8)):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                target_section(dict(unit["sections"][-1], **change))
+
     def test_an_ordinary_function_is_not_weak(self):
         with tempfile.TemporaryDirectory() as folder, self.assertRaises(ValueError):
             self.build(self.weak_unit(), "\nvoid NightRunnerInit() {}\n", Path(folder))

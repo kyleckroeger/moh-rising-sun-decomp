@@ -131,7 +131,9 @@ def code_section(unit):
 
 
 def target_section(section, unit=None):
-    """Permit read-only subsections, named native SN vtables and single weak functions, never BSS.
+    """Permit named data subsections, native SN vtables and single weak functions, never BSS.
+
+    A subsection holds the part of a file's data that lies behind bytes the source does not define.
 
     A class with several bases has further vtables, named _vt.CLASS.BASE.
     A class in the unit's unnamed namespace has that namespace's recorded name in its own.
@@ -140,10 +142,10 @@ def target_section(section, unit=None):
     token = namespace_token(unit) if unit else None
     plain = name.replace("".join(token), "", 1) if token else name
     target = section.get("target_name", name)
-    readonly = target == ".rodata" and name.startswith(".rodata.")
+    part = target in (".rodata", ".data") and name.startswith(target + ".")
     vtable = target == ".data" and re.fullmatch(r"\.gnu\.linkonce\.d\._vt\.[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)?", plain)
     weak = target == ".text" and re.fullmatch(r"\.gnu\.linkonce\.t\.[A-Za-z0-9_.]+", name)
-    if target != name and (not (readonly or vtable or weak) or section.get("type", 1) != 1):
+    if target != name and (not (part or vtable or weak) or section.get("type", 1) != 1):
         raise ValueError("Unsupported source section mapping")
     return target
 

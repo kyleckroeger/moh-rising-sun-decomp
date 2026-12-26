@@ -218,3 +218,5 @@ supplies them, only where the pool holds a value that no surviving function uses
   declarations for the original data. A port has to load the pictures from the user's own copy and define all five.
 - **Stripped weak functions.** The original linker dropped weak functions that nothing refers to. One that a
   unit emits and the original lacks goes in `discarded_functions`; nothing that stays may refer to it.
+- **Data behind a gap.** Where bytes the source does not define (such as artwork) stand between a file's variables,
+  put the later ones in a section named `.data.NAME`, with `target_name` `.data`. `.rodata.NAME` works the same way.
