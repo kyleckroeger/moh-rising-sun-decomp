@@ -2,7 +2,9 @@
 // that do not hold the strings of the scene's containers; SceneNode.h adds the moving nodes and the scene.
 #ifndef MOH_ISCENENODE_H
 #define MOH_ISCENENODE_H
-#pragma interface
+#ifndef GAME_WHOLE_FILE
+#pragma interface // A fragment must not emit the class table; whole files emit weak copies of it.
+#endif
 #include "ObserverTypes.h"
 
 class CBullet;
@@ -121,4 +123,100 @@ class ISceneNode : public IObserver {
     virtual CLight *GetAttachedLight() const;
     virtual void SerializeSaveData();
 };
+
+#ifdef GAME_WHOLE_FILE
+// Every virtual is inline in the original: each file that needs the class table emits weak copies of them, and their
+// constants stay in its pool. See "Weak copies" in docs/WholeFiles.md. While fragments remain, src/scene/SceneNode*.cpp
+// define the copies the linker kept; keep the bodies equal.
+#include "CMatrix.h"
+#include "CVector3.h"
+
+// Also inline in the original, and never expanded: files that call it emit a weak copy. The header it stood in is not
+// known. It was not CMatrix.h, because matrix.cpp and flexprop.cpp call it and store no constants for it; the files known to
+// store them all read this header. It must follow CMatrix, whose Ident and constructor then keep their calls.
+inline void CMatrix::GetSlot(unsigned int slot) {
+    if (slot == 0) {
+        row[0].x = 1.0f;
+        row[0].y = 0.0f;
+        row[0].z = 0.0f;
+        row[0].w = 0.0f;
+        row[1].x = 0.0f;
+        row[1].y = 1.0f;
+        row[1].z = 0.0f;
+        row[1].w = 0.0f;
+        row[2].x = 0.0f;
+        row[2].y = 0.0f;
+        row[2].z = 1.0f;
+        row[2].w = 0.0f;
+        row[3].x = 0.0f;
+        row[3].y = 0.0f;
+        row[3].z = 0.0f;
+        row[3].w = 1.0f;
+    }
+}
+
+inline void ISceneNode::BeginUpdate(float) {}
+inline void ISceneNode::UpdateAI(float) {}
+inline void ISceneNode::CommitAI() {}
+inline void ISceneNode::AttemptUpdate(float) {}
+inline void ISceneNode::UpdateCollisionVolumes() {}
+inline void ISceneNode::OnCollision(const CCollision &) {}
+inline int ISceneNode::Constrain(float) { return 1; }
+inline void ISceneNode::CommitUpdate() {}
+inline void ISceneNode::PostUpdate(float) {}
+inline void ISceneNode::Draw(CDrawContext &) {}
+inline int ISceneNode::Attach(ISceneNode &, CMatrix *, unsigned int) { return 0; }
+inline int ISceneNode::Detach() { return 0; }
+inline IVolume *ISceneNode::GetLocalBoundingVolume(ISceneNode::EVolumeType) const { return 0; }
+inline IVolume *ISceneNode::GetWorldBoundingVolume(ISceneNode::EVolumeType) const { return 0; }
+inline void ISceneNode::GetTMLocalToWorld(CMatrix &matrix) const { matrix.Ident(); }
+inline CVector3 ISceneNode::GetWorldLinearVelocity() const { return CVector3(0.0f, 0.0f, 0.0f); }
+inline void ISceneNode::GetPosition(CVector3 &position) const { position.x = position.y = position.z = 0.0f; }
+inline void ISceneNode::GetCentroid(CVector3 &centroid) const { GetPosition(centroid); }
+inline void ISceneNode::GetRightward(CVector3 &axis) const { axis.Set(1.0f, 0.0f, 0.0f); }
+inline void ISceneNode::GetForward(CVector3 &axis) const { axis.Set(0.0f, 1.0f, 0.0f); }
+inline void ISceneNode::GetUpward(CVector3 &axis) const { axis.Set(0.0f, 0.0f, 1.0f); }
+inline int ISceneNode::IsVisible(CDrawContext &) const { return 0; }
+inline unsigned int ISceneNode::IsDrawEnabled() const { return 0; }
+inline void ISceneNode::SetDrawEnabled(bool) {}
+inline EClsnId ISceneNode::GetCollisionId() const { return static_cast<EClsnId>(-1); }
+inline void ISceneNode::SetCollisionId(EClsnId) {}
+inline BSObject *ISceneNode::GetScriptObject() const { return 0; }
+inline void ISceneNode::TriggerScriptEvent(int, void *, bool) {}
+inline void ISceneNode::HandleBulletCollision(CBullet *, const CCollision &) {}
+inline IMovingSceneNode *ISceneNode::AsMovingNode() { return 0; }
+inline const IMovingSceneNode *ISceneNode::AsMovingNode() const { return 0; }
+inline CStaticObject *ISceneNode::AsStaticObject() { return 0; }
+inline const CStaticObject *ISceneNode::AsStaticObject() const { return 0; }
+inline CHierObject *ISceneNode::AsHierObject() { return 0; }
+inline const CHierObject *ISceneNode::AsHierObject() const { return 0; }
+inline CWorldObject *ISceneNode::AsWorldObject() { return 0; }
+inline const CWorldObject *ISceneNode::AsWorldObject() const { return 0; }
+inline CAnimObject *ISceneNode::AsAnimObject() { return 0; }
+inline const CAnimObject *ISceneNode::AsAnimObject() const { return 0; }
+inline CSoldierObject *ISceneNode::AsSoldierObject() { return 0; }
+inline const CSoldierObject *ISceneNode::AsSoldierObject() const { return 0; }
+inline CPlayerObject *ISceneNode::AsPlayerObject() { return 0; }
+inline const CPlayerObject *ISceneNode::AsPlayerObject() const { return 0; }
+inline CAnimatedPlayer *ISceneNode::AsAnimatedPlayerObject() { return 0; }
+inline const CAnimatedPlayer *ISceneNode::AsAnimatedPlayerObject() const { return 0; }
+inline CPlayerWeaponObject *ISceneNode::AsPlayerWeaponObject() { return 0; }
+inline const CPlayerWeaponObject *ISceneNode::AsPlayerWeaponObject() const { return 0; }
+inline CLight *ISceneNode::AsLight() { return 0; }
+inline const CLight *ISceneNode::AsLight() const { return 0; }
+inline CProjector *ISceneNode::AsProjector() { return 0; }
+inline const CProjector *ISceneNode::AsProjector() const { return 0; }
+inline CBullet *ISceneNode::AsBullet() { return 0; }
+inline const CBullet *ISceneNode::AsBullet() const { return 0; }
+inline CCollisionVolume *ISceneNode::AsCollisionVolume() { return 0; }
+inline const CCollisionVolume *ISceneNode::AsCollisionVolume() const { return 0; }
+inline CBotObject *ISceneNode::AsBotObject() { return 0; }
+inline const CBotObject *ISceneNode::AsBotObject() const { return 0; }
+inline CAIDoodad *ISceneNode::GetAIDoodad() { return 0; }
+inline const CAIDoodad *ISceneNode::GetAIDoodad() const { return 0; }
+inline CAIObject *ISceneNode::GetAIObject() { return 0; }
+inline void ISceneNode::SetAttachedLight(CLight *, const CVector3 &) {}
+inline CLight *ISceneNode::GetAttachedLight() const { return 0; }
+inline void ISceneNode::SerializeSaveData() {}
+#endif
 #endif

@@ -10,7 +10,7 @@
 static inline CMatrix &InitMatrix(CMatrix &matrix, int identity = 0) {
     CMatrix::CheckClass();
     if (identity)
-        matrix.GetSlot(0);
+        matrix.Ident();
     return matrix;
 }
 

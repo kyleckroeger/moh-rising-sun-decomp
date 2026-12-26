@@ -24,9 +24,19 @@ pool is supplied by `src/data/literals.s`. The guard can go once no fragments re
 ## Inlines of a class whose table a file owns
 
 A file that defines a class's first out-of-line virtual emits the class's table and also every inline of the class, at the
-end of its code and constants. The original linker dropped the unused copies, but their constants stayed. So constants at
-the very end of a file's pool belong to such inlines: `impact.cpp` ends with those of the inline `CImpact` constructor. The
-dropped copies are listed in a manifest's `discarded_functions`.
+end of its code and constants. The original linker dropped the unused copies, but their constants stayed: the inline
+`CImpact` constructor's are near the end of `impact.cpp`'s pool. The dropped copies are listed in a manifest's
+`discarded_functions`.
+
+Inlines of base classes and helpers come out the same way, as weak copies (see the last section), in the order their
+headers were read. Common ones, with the constants they leave:
+
+| Weak copy | Constants |
+| --- | --- |
+| `CMatrix::GetSlot`, in files that call it and read `ISceneNode.h` | `1, 0` |
+| `ISceneNode`'s vector getters, with its table | `0, 1, 0, 1, 0, 0, 1, 0, 1` |
+| `IVolume::GetRadius`, with its table | `-1` |
+| `CLine3::Set`, in files that call it | `1` |
 
 ## Stand-ins
 
@@ -38,12 +48,10 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `MorphOperationName` in `MorphNames.h` | Its three strings, in every file that includes the character headers. |
 | `NewUnknownCRC250`, `NewUnknownCRC259` and `NewUnknownCRC268` in `CRC.h` | Three allocation labels after `NewCRC32`'s, in every file that includes the header. |
 | `DoMMGPointCheck` in `bsbifunc.cpp` | Its message, `"DoMMGPointCheck is deprecated!\n"`. Frontline has the function. |
-| `RemovedFunction` in `bsbifunc.cpp` | A `1.0f` and a `0.0f` after `BIFunc_BotDoneReloading`'s `-1.0f`. |
 | `AnimShape::StepToPreviousFrame` in `anim_texture.cpp` | A `-1.0f` right after `StepToNextFrame`'s `1.0f`. |
 | `TurnOperand::UnknownBeforeGetTaskDuration` in `Operations.cpp` | A `0.0f` between the string of `ScriptOperator::Eval` and the constant of `GetTaskDuration`. |
 | `CAIPhysics::GetPosition` in `AIPhysics.cpp` | A `1.0f` between the constants of `UpdatePositionFrom` and `CalculateDirectionsFromCoord`. |
 | `CAILocomotion::GetArbitraryPoint` in `AILocomotion.cpp` | A `1.0f` between the constants of `UpdateArbitraryPoint` and `GetCurrentObjectivePosition`. |
-| Six `RemovedFunction`s in `bullet.cpp` | `1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1` between the constants of `Shutdown` and `GetPosition`; a function never repeats one of its own. |
 | `RemovedFunction` in `bsutil.cpp` | A `1.0f` between the constants of `BSUtilUpdate` and the next allocation label. |
 | `RemovedFunction` in `motionblur.cpp` | A `0.0f` between the constants of `Update` and `Pause`. |
 | `CFont::CFont()` in `font.cpp` | The startup function's name, which is taken from the file's first function. |

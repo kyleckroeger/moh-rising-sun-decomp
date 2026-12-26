@@ -107,7 +107,7 @@ int CHierAnimObject::AttachAnimatedObject() {
     if (!animObject)
         return 0;
     g_scene.ReOrder(this, (ISceneNode *)animObject);
-    localTransform.GetSlot(0);
+    localTransform.Ident();
     animObject->SetAttached(this != 0);
     g_scene.ExcludeCollision(*this, *(ISceneNode *)animObject, -1);
     return 1;

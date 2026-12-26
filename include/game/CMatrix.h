@@ -44,6 +44,8 @@ public:
 #endif
     CMatrix& operator=(const CMatrix& other);
     void GetSlot(unsigned int slot);
+    // Inferred, with Frontline's name: a wrapper like this explains why GetSlot, which is inline, is always called.
+    void Ident() { GetSlot(0); }
     void BuildRot(const CVector3& axis, float angle);
     void Rotate(const CVector3& axis, float angle);
     void Perspective(float x, float y, float near, float far);

@@ -31,7 +31,7 @@
     {
       "name": ".rodata",
       "address": "0x8029a030",
-      "size": 364
+      "size": 372
     },
     {
       "name": ".data",
@@ -122,7 +122,6 @@
     "Create__10CProjectorUib": "0x801322cc",
     "_7CMatrix.s_ClassInit": "0x802c2100",
     "InitClass__7CMatrix": "0x8007a9b4",
-    "GetSlot__7CMatrixUi": "0x802790e0",
     "SetPos__7CMatrixRC8CVector3": "0x8007ae7c",
     "SetRight__7CMatrixRC8CVector3": "0x8007ae28",
     "SetFront__7CMatrixRC8CVector3": "0x8007ae44",
@@ -138,6 +137,7 @@
   "original_file": "shadow.cpp",
   "original_file_index": 461,
   "weak_copies": [
+    "GetSlot__7CMatrixUi",
     "_vt.7IVolume",
     "_._7IVolume",
     "Create__C7IVolume",

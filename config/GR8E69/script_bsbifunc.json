@@ -4047,7 +4047,6 @@
     "MUSIC_SendEvent__Fi": "0x801591f0",
     "MUSIC_Fade__Ffi": "0x80159270",
     "MUSIC_SetLatency__Fi": "0x80159130",
-    "GetSlot__7CMatrixUi": "0x802790e0",
     "SetPos__7CMatrixRC8CVector3": "0x8007ae7c",
     "PreTranslate__7CMatrixRC8CVector3": "0x8007ae98",
     "Create__10CPSManagerUib15eParticleSystem": "0x80066a70",
@@ -4284,13 +4283,12 @@
     "__12PopUpMessage": "0x80178294"
   },
   "discarded_functions": [
-    "DoMMGPointCheck__FP8BSObjectiiiiiPiT6",
-    "RemovedFunction__Fb"
+    "DoMMGPointCheck__FP8BSObjectiiiiiPiT6"
   ],
   "undefined_in_discarded_code": [],
   "original_file": "bsbifunc.cpp",
   "original_file_index": 1146,
-  "discarded_local_functions": [
-    "RemovedFunction__Fb"
+  "weak_copies": [
+    "GetSlot__7CMatrixUi"
   ]
 }

@@ -4603,7 +4603,7 @@ void BIFunc_ResetParticleSystemRotation(int **stack, void *) {
         CMatrix *m = &matrix;
         system->GetTMLocalToWorld(*m);
         CVector3 position = m->GetPos();
-        m->GetSlot(0);
+        m->Ident();
         m->SetPos(position);
         system->SetTMLocalToWorld(*m);
     }
@@ -9423,7 +9423,3 @@ void BIFunc_BotDoneReloading(int **stack, void *object) {
     bot->reloadTimer = -1.0f;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].stackAdjustment;
 }
-
-// Stand-in for a function the original linker removed. Proven: a 1.0f and a 0.0f follow the constant above, and no
-// surviving function uses them. The name, signature and body are guesses.
-static float RemovedFunction(bool one) { return one ? 1.0f : 0.0f; }

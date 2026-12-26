@@ -66,6 +66,29 @@ class CBullet : public IMovingSceneNode, public IGameObject {
     float field_b0, field_b4;
 };
 
+#ifdef GAME_WHOLE_FILE
+// Inline in the original: bullet.cpp's constants for these follow those of the base classes' weak copies.
+inline unsigned int CBullet::IsDrawEnabled() const { return 1; }
+inline void CBullet::GetPosition(CVector3 &v) const { v = localToWorld.GetPos(); }
+inline void CBullet::GetRightward(CVector3 &v) const { v = localToWorld.GetRight(); }
+inline void CBullet::GetForward(CVector3 &v) const { v = localToWorld.GetFront(); }
+inline void CBullet::GetUp(CVector3 &v) const { v = localToWorld.GetUp(); }
+inline void CBullet::GetTMLocalToWorld(CMatrix &out) const { out = localToWorld; }
+inline CBullet *CBullet::AsBullet() { return this; }
+inline const CBullet *CBullet::AsBullet() const { return this; }
+inline float CBullet::GetDamage() const { return 0.0f; }
+inline int CBullet::GetScriptBulletType() const { return -1; }
+inline ISceneNode *CBullet::GetFiredBy() const { return 0; }
+inline CThrownBullet *CBullet::AsThrown() { return 0; }
+inline CProjectileBullet *CBullet::AsProjectile() { return 0; }
+inline void CBullet::GetVelocity(CVector3 &) {}
+inline void CBullet::SetExclusionPair(ISceneNode *) {}
+inline void CBullet::Penetrate(const CCollision &) {}
+inline void CBullet::SetDamage(float) {}
+inline void CBullet::SetBlastRadius(float) {}
+inline void CBullet::SetExplosionParticleSystem(unsigned long, CBullet::EXPLOSION_PARTICLE_TYPE) {}
+#endif
+
 // Scoped record views: only the fields the accessors read are named.
 struct ProjectileBulletProperties_struct {
     unsigned int crc;      // +0x00; searched by CBulletFactory::GetBulletByCRC.
