@@ -900,20 +900,6 @@ begin_table _vt.10SoundEntry
     method __pure_virtual
 end_table _vt.10SoundEntry
 
-begin_table _vt.14SoundEntryBank
-    method _._14SoundEntryBank
-    method GetTypeID__C14SoundEntryBank
-    method Play__14SoundEntryBank
-    method Clone__C14SoundEntryBankP10SoundEntry
-    method UpdatePlayStatus__14SoundEntryBank
-    method IsFinished__14SoundEntryBank
-    method SetFade__14SoundEntryBankffb
-    method CheckFade__14SoundEntryBank
-    method Stop__14SoundEntryBank
-    method SetNormSndVol__14SoundEntryBankf
-    method SetSndPitch__14SoundEntryBanki
-end_table _vt.14SoundEntryBank
-
 begin_table _vt.14SoundEntryPool
     method _._14SoundEntryPool
 end_table _vt.14SoundEntryPool

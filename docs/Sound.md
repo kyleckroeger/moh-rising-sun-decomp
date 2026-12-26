@@ -270,11 +270,11 @@ implementation is imported.
 | `sound_entry` | `SoundEntry` destructor | `0x8015b1cc` | 120 | None |
 | `sound_entry` | `SoundEntry` copy constructor | `0x8015b420` | 60 | None |
 | `sound_entry` | `GetOpts` | `0x8015b9a4` | 188 | 12 bytes at `0x802a9fdc` |
-| `sound_bank_copy` | `SoundEntryBank` copy constructor, `Clone` | `0x8015bc98` | 128 | None |
-| `sound_bank_play` | `Play` | `0x8015bd18` | 280 | 12 bytes at `0x802aa0b4` |
-| `sound_bank_status` | `IsFinished`, `SetFade`, `ResolveSlotNum`, `Stop` | `0x8015be30` | 236 | None |
-| `sound_bank_defaults` | destructor, `GetTypeID`, `UpdatePlayStatus`, `CheckFade` | `0x8015bf1c` | 68 | None |
-| `sound_bank_parameters` | `SetSndPitch`, `SetNormSndVol` | `0x8015bf60` | 156 | 8 bytes at `0x802aa0c0` |
+| `sound_SoundEntryBank` | `SoundEntryBank` copy constructor, `Clone` | `0x8015bc98` | 128 | None |
+| `sound_SoundEntryBank` | `Play` | `0x8015bd18` | 280 | 12 bytes at `0x802aa0b4` |
+| `sound_SoundEntryBank` | `IsFinished`, `SetFade`, `ResolveSlotNum`, `Stop` | `0x8015be30` | 236 | None |
+| `sound_SoundEntryBank` | destructor, `GetTypeID`, `UpdatePlayStatus`, `CheckFade` | `0x8015bf1c` | 68 | None |
+| `sound_SoundEntryBank` | `SetSndPitch`, `SetNormSndVol` | `0x8015bf60` | 156 | 8 bytes at `0x802aa0c0` |
 
 Every generated allocated section and complete function boundary matches. The
 32 constant bytes earn no code credit; no discarded functions or original
