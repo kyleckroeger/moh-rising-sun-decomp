@@ -58,7 +58,7 @@
       "modified": true
     },
     {
-      "path": "src/dolphin/os/OSMemoryProtection.c",
+      "path": "src/dolphin/os/OSMemory.c",
       "upstream_path": "src/dolphin/os/OSMemory.c",
       "upstream_sha256": "6e048e6ca0c1a39e7045b57f4091e157f54ba1ea022467fe43fd06944d920705",
       "modified": true

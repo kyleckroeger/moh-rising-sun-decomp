@@ -2,7 +2,6 @@
   "id": "OSMemory",
   "source": "src/dolphin/os/OSMemory.c",
   "category": "restored_library",
-  "compiler_family": "GC",
   "compiler_version": "1.2.5n",
   "compiler_flags": [
     "-char",
@@ -34,22 +33,26 @@
     "include/dolphin-sdk",
     "include/dolphin-sdk/libc"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "sections": [
     {
       "name": ".text",
       "address": "0x80258220",
-      "size": 180,
-      "type": 1
+      "size": 740
     },
     {
       "name": ".data",
       "address": "0x802df9c8",
-      "size": 16,
-      "type": 1
+      "size": 16
     }
   ],
   "functions": [
+    {
+      "name": "OSGetPhysicalMemSize",
+      "address": "0x80258220",
+      "size": 12,
+      "binding": 1
+    },
     {
       "name": "OnReset",
       "address": "0x8025822c",
@@ -63,9 +66,27 @@
       "binding": 0
     },
     {
-      "name": "OSGetPhysicalMemSize",
-      "address": "0x80258220",
-      "size": 12,
+      "name": "Config24MB",
+      "address": "0x802582d4",
+      "size": 128,
+      "binding": 0
+    },
+    {
+      "name": "Config48MB",
+      "address": "0x80258354",
+      "size": 128,
+      "binding": 0
+    },
+    {
+      "name": "RealMode",
+      "address": "0x802583d4",
+      "size": 24,
+      "binding": 0
+    },
+    {
+      "name": "__OSInitMemoryProtection",
+      "address": "0x802583ec",
+      "size": 280,
       "binding": 1
     }
   ],
@@ -74,22 +95,36 @@
     "__start": "0x80035300",
     "__OSMaskInterrupts": "0x80257b60",
     "__OSErrorTable": "0x80445df0",
-    "__OSUnhandledException": "0x8025565c"
+    "__OSUnhandledException": "0x8025565c",
+    "OSDisableInterrupts": "0x80257798",
+    "__OSSetInterruptHandler": "0x802577e4",
+    "OSRegisterResetFunction": "0x80258750",
+    "DCInvalidateRange": "0x802545a8",
+    "__OSUnmaskInterrupts": "0x80257be8",
+    "OSRestoreInterrupts": "0x802577c0"
   },
-  "undefined_in_discarded_code": [
-    "__flush_cache",
-    "__copy_rom_section",
-    "__init_bss_section",
-    "__init_registers",
-    "__init_data"
+  "discarded_functions": [
+    "OSGetConsoleSimulatedMemSize"
   ],
-  "discarded_functions": [],
+  "undefined_in_discarded_code": [
+    "__copy_rom_section",
+    "__flush_cache",
+    "__init_bss_section",
+    "__init_data",
+    "__init_registers"
+  ],
+  "original_file": "OSMemory.c",
+  "original_file_index": 4454,
+  "compiler_family": "GC",
+  "sda_externals": [],
   "upstream": {
     "repository": "https://github.com/doldecomp/dolsdk2004",
     "commit": "2328b4164b1a98422a2255d83ce9a5a7548990cc",
     "path": "src/os/OSMemory.c"
   },
-  "original_file": "OSMemory.c",
-  "discarded_local_functions": [],
-  "sda_externals": []
+  "additional_upstream": {
+    "repository": "https://github.com/kyleckroeger/moh-frontline-decomp",
+    "commit": "0c72cd69ec2edfdf286e1ebfe90cb466daaca801",
+    "path": "src/dolphin/os/OSMemory.c"
+  }
 }

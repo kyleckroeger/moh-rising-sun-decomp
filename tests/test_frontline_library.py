@@ -238,7 +238,7 @@ class FrontlineLibrary(unittest.TestCase):
         self.paired(EXACT / "GXLight", light, range(7))
 
     def test_memory_protection(self):
-        self.paired(EXACT / "OSMemoryProtection", protect, [
+        self.paired(EXACT / "OSMemory", protect, [
             (0x1800000, 0x1800000), (0x1800000, 0x3000000),
             (0x3000000, 0x3000000), (0x4000000, 0x4000000),
         ])

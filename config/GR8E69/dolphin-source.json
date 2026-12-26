@@ -1449,13 +1449,12 @@
       "path": "src/dolphin/os/OSMemory.c",
       "upstream_path": "src/os/OSMemory.c",
       "upstream_sha256": "abe9a81ecc79c247b734ec2340414ade53ee74b70ee3834bdad4a6d566c7705e",
-      "modified": true
-    },
-    {
-      "path": "src/dolphin/os/OSMemoryConfig.c",
-      "upstream_path": "src/os/OSMemory.c",
-      "upstream_sha256": "abe9a81ecc79c247b734ec2340414ade53ee74b70ee3834bdad4a6d566c7705e",
       "modified": true,
+      "assembly_functions": [
+        "Config24MB",
+        "Config48MB",
+        "RealMode"
+      ],
       "assembly_definitions_sha256": "37f83fdda3b7b6c725b16a8ac436da1dba366506f3f01de59f9cb06dec4ad6b2"
     },
     {
