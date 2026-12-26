@@ -1,8 +1,14 @@
 // AI-assisted GR8E69 reconstruction; see docs/research/frontend-screens.md.
+#include "FEString.h"
+#include "FEGroup.h"
+#include "profile.h"
+#include <map>
+#include "FESimpleImage.h"
 #include "PackageHandlers.h"
 #include "Shell.h"
 #include "GameSettings.h"
 #include "CardHandle.h"
+
 extern CardHandle g_hMemoryCard;
 void HandlerCoop4WaySplit::GotoNextScreen() {
     engine->QueuePackageSwitch("CoopTwoPlayerCampaign.fng", package);
