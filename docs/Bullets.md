@@ -38,13 +38,13 @@ argument at `+0xc8`; the scoped record views name only the fields read below.
 
 | Manifest | Functions | Code bytes |
 | --- | --- | ---: |
-| `projectilebullet`, `thrown_collision_id` | `GetCollisionId` (both) return the collision ID at `+0x40` | 16 |
+| `projectilebullet`, `thrownbullet` | `GetCollisionId` (both) return the collision ID at `+0x40` | 16 |
 | `projectilebullet` | `CProjectileBullet::SetExclusionPair` (empty) | 4 |
 | `projectilebullet` | `SetDamage` writes record `+76` | 12 |
 | `projectilebullet` | `GetDamage` (record `+76`), `GetFiredBy` (`+0xe0`), `AsProjectile`, `SetDrawForward` (bit 28 of the word at `+0x10c`) | 40 |
-| `thrown_setters` | `SetDamage` (record `+92`), `SetBlastRadius` (record `+96`), `SetExplosionParticleSystem` (word array at `+0x264` indexed by type) | 40 |
-| `thrown_collision_light` | `IsCollisionEnabled` (returns 1), `GetAttachedLight` (`+0x254`) | 16 |
-| `thrown_accessors` | `GetDamage` (record `+92`), `GetFiredBy` (`+0xe0`), `AsThrown` | 24 |
+| `thrownbullet` | `SetDamage` (record `+92`), `SetBlastRadius` (record `+96`), `SetExplosionParticleSystem` (word array at `+0x264` indexed by type) | 40 |
+| `thrownbullet` | `IsCollisionEnabled` (returns 1), `GetAttachedLight` (`+0x254`) | 16 |
+| `thrownbullet` | `GetDamage` (record `+92`), `GetFiredBy` (`+0xe0`), `AsThrown` | 24 |
 
 `+0xe0` is named from `GetFiredBy`. Both original `Init` routines pass its value
 as the `ISceneNode` reference argument to `CScene::IncludeCollision`, supporting
@@ -143,7 +143,7 @@ fixes it. `CommitUpdate` matches all 1,988 bytes, with its explosion/effect cons
 event 141 notification, destruction and attached-light update.
 See the linked research notes for measurements and reproducible isolated PPC checks.
 
-`thrown_bullet_penetrate` reconstructs the complete 396-byte `Penetrate` at
+`thrownbullet` reconstructs the complete 396-byte `Penetrate` at
 `0x80151e18` and its 16 constant bytes at `0x802a9510`. It uses the stored normal
 at `+0x160`, not the collision argument. The forward-vector dot product selects
 `+0.02` times that normal when the dot is not `<= 0`, or `-0.02` otherwise.
@@ -271,7 +271,7 @@ session or play the sound.
 
 ## Thrown weapon drawing
 
-The AI-assisted [draw routine](../src/bullets/ThrownBulletTail.cpp) at
+The AI-assisted [draw routine](../src/bullets/thrownbullet.cpp) at
 `0x801533c0` adds 1,696 exact code bytes. It hides the weapon for other
 players during the first two fuse frames. The firing player comes from the
 scene-node weak pointer at +0xcc, whose subject at +0xe0 is also returned
@@ -321,7 +321,7 @@ Allocation, loading and graphics services use stubs.
 
 ## Thrown bullet initialization
 
-The AI-assisted [Init reconstruction](../src/bullets/ThrownBulletInit.cpp) at
+The AI-assisted [Init reconstruction](../src/bullets/thrownbullet.cpp) at
 `0x80150b24` matches all 3,908 code bytes. Its 256 read-only bytes contain
 the trail and blast names, warning and constants. The two writable floats
 at `0x802c4d7c` and `0x802c4d80` are the symbol-backed local statics
@@ -361,7 +361,7 @@ by the single smoke or three-effect variants retain their old values.
 ## Bullet lifetimes
 
 [Base](../src/bullets/bullet.cpp), [projectile](../src/bullets/projectilebullet.cpp) and
-[thrown](../src/bullets/ThrownLifetime.cpp) constructors and destructors
+[thrown](../src/bullets/thrownbullet.cpp) constructors and destructors
 are complete. [Bullet.h](../include/game/Bullet.h) gives the classes
 their second base, whose `IGameObject` table is at +0x3c, and the two inline fibers.
 The stored tables identify the projectile owner and exclusion and the

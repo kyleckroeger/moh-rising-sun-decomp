@@ -17,7 +17,7 @@ covers `TestRay`, `CheckForObstructions` and `CommitUpdate`.
 | `ShouldHeightCheckBeFlipped` / `explosion.cpp` | `0x80154e54` | 216 | 216 | Exact | None |
 | `TestRay` / `explosion.cpp` | `0x80154770` | 588 | 588 | Exact | None |
 | `CheckForObstructions` / `explosion.cpp` | `0x801549bc` | 1,176 | 1,176 | Exact | None |
-| `CommitUpdate` / `ThrownBulletCommit.cpp` | `0x80152bf4` | 1,988 | 1,988 | Exact | None |
+| `CommitUpdate` / `thrownbullet.cpp` | `0x80152bf4` | 1,988 | 1,988 | Exact | None |
 
 The first three are now part of the whole [explosion.cpp](../../src/bullets/explosion.cpp), with
 its strings and table. `CommitUpdate`'s 112-byte read-only section at `0x802a959c` matches too.

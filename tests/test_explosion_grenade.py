@@ -430,7 +430,7 @@ class ExplosionGrenadeComparisons(unittest.TestCase):
             )
         names = (
             "explosion",
-            "thrown_bullet_commit",
+            "thrownbullet",
         )
         if not (ROOT / "orig/GR8E69/MOH3RDVD.ELF").exists() or not all(
             (built_unit(name) / "compiled.elf").exists() for name in names
@@ -467,7 +467,7 @@ class ExplosionGrenadeComparisons(unittest.TestCase):
                             typ=typ, timer=timer, flags=flags, light=with_light
                         ):
                             compare(
-                                "thrown_bullet_commit",
+                                "thrownbullet",
                                 (typ, timer, flags, (3.0, 4.0, 0.0), with_light),
                                 commit,
                             )
@@ -487,7 +487,7 @@ class ExplosionGrenadeComparisons(unittest.TestCase):
                 for with_light in [False, True]:
                     with self.subTest(typ=typ, velocity=velocity, light=with_light):
                         compare(
-                            "thrown_bullet_commit",
+                            "thrownbullet",
                             (typ, 0.0, 0, velocity, with_light),
                             commit,
                         )

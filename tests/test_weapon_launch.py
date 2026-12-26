@@ -172,7 +172,7 @@ class WeaponLaunch(unittest.TestCase):
                 soldier = kind in (0, 1, 8)
                 create = 'wrong_type' if kind == 6 else 'trail'
                 calls, velocity, spin, material, state, _ = self.check(
-                    'bullets_ThrownBulletInit', launch, kind, soldier, create)
+                    'thrownbullet', launch, kind, soldier, create)
                 self.assertEqual(state[:3], [37, OWNER, OBJ])
                 self.assertEqual(state[6], 0)
                 self.assertEqual(state[5] & 0xFFFFFF, 0x123456)

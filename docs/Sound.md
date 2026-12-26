@@ -114,7 +114,7 @@ delete flag. The full tables for both bases, `PositionSoundEmitter` and
 `SoundAliasEvent` are verified data.
 
 Default event/emitter constructors and distance/azimuth methods are declared
-but not reconstructed as separate functions here. `src/bullets/ThrownBulletCommit.cpp`
+but not reconstructed as separate functions here. `src/bullets/thrownbullet.cpp`
 matches with the inline initialization in `SoundEventInit.h`.
 No standalone constructor receives exact or linked credit.
 

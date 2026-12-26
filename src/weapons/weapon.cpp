@@ -7,7 +7,7 @@
 #include "GameObjects.h"
 #include "CRC.h"
 #include "Weapon.h"
-#include "ScriptStartup.h"
+#include "ScriptSystem.h"
 #include "ScriptTimers.h"
 #include "Toilet.h"
 #include "../game-containers/EALAResource.h"

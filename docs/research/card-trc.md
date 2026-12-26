@@ -123,7 +123,7 @@ processes: the existing 268 tests and the seven new state-machine groups.
 The serial discovery command above runs the same tests.
 
 The local build encountered an assembler timeout in the unchanged
-`thrown_bullet_penetrate` unit after 1,701 completed units. Those outputs were
+`thrownbullet` unit after 1,701 completed units. Those outputs were
 retained only after checking all 6,215 frozen source/configuration/tool hashes
 and their copied source files. The resumed run revalidated the completed native
 objects, compiled the remaining units, and ran the normal complete-image and

@@ -233,13 +233,9 @@ class CThrownBullet : public CBullet {
     unsigned long explosionParticleSystems[4];
 
     virtual EClsnId GetCollisionId() const;
-    virtual float GetDamage() const;
-    virtual ISceneNode *GetFiredBy() const;
-    virtual CThrownBullet *AsThrown();
     virtual void SetDamage(float);
     virtual void SetBlastRadius(float);
     virtual void SetExplosionParticleSystem(unsigned long, EXPLOSION_PARTICLE_TYPE);
-    virtual CLight *GetAttachedLight() const;
     void SetDetonationTime(float);
     void Explode();
     virtual void HandleBulletCollision(CBullet *, const CCollision &);
@@ -248,14 +244,31 @@ class CThrownBullet : public CBullet {
     virtual void EnterLightVolume(BPDLightVolume *);
     virtual void ExitLightVolume(BPDLightVolume *);
     virtual BPDLightVolume *GetLightVolume();
-    virtual IVolume *GetLocalBoundingVolume(ISceneNode::EVolumeType) const;
-    virtual IVolume *GetWorldBoundingVolume(ISceneNode::EVolumeType) const;
-    virtual void SetLightVolumeTransitionDuration(float);
-    virtual void GetVelocity(CVector3 &);
     virtual int IsVisible(CDrawContext &) const;
     virtual void Destroy();
     virtual void Shutdown();
+
+#ifdef GAME_WHOLE_FILE
+    virtual IVolume *GetLocalBoundingVolume(ISceneNode::EVolumeType) const { return (IVolume *)&localVolume; }
+    virtual IVolume *GetWorldBoundingVolume(ISceneNode::EVolumeType) const { return (IVolume *)&worldVolume; }
+    virtual unsigned int IsCollisionEnabled() const { return 1; }
+    virtual CLight *GetAttachedLight() const { return (CLight *)light.GetSubject(); } // CLight is incomplete here.
+    virtual void SetLightVolumeTransitionDuration(float duration) { lightVolumes.transitionDuration = duration; }
+    virtual float GetDamage() const { return properties->damage; }
+    virtual ISceneNode *GetFiredBy() const { return owner.Get(); }
+    virtual CThrownBullet *AsThrown() { return this; }
+    virtual void GetVelocity(CVector3 &value) { value = velocity; }
+#else
+    virtual IVolume *GetLocalBoundingVolume(ISceneNode::EVolumeType) const;
+    virtual IVolume *GetWorldBoundingVolume(ISceneNode::EVolumeType) const;
     virtual unsigned int IsCollisionEnabled() const;
+    virtual CLight *GetAttachedLight() const;
+    virtual void SetLightVolumeTransitionDuration(float);
+    virtual float GetDamage() const;
+    virtual ISceneNode *GetFiredBy() const;
+    virtual CThrownBullet *AsThrown();
+    virtual void GetVelocity(CVector3 &);
+#endif
 };
 
 typedef char BulletSizeCheck[sizeof(CBullet) == 0xb8 ? 1 : -1];

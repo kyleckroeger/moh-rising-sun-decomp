@@ -54,7 +54,7 @@ requirements are met.
 The [earlier test](mac-port-ai.md#hit-credit-and-simulation-timing) used raw projectile
 21. The campaign weapon tables identify 21 as the NPC shotgun and 22 as the player
 shotgun. Both [map to script type
-1](../../src/bullets/projectilebullet.cpp#L20-L27). Each expends one round and
+1](../../src/bullets/projectilebullet.cpp). Each expends one round and
 requests 12 projectiles. The four tested Disc 1 layouts have no identified player
 shotgun pickup. Player shotgun contacts there isolate the mechanism. Disc 2 provides two
 placed pickups for a [live replay](#live-replay).

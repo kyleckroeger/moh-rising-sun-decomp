@@ -934,35 +934,6 @@ begin_table _vt.13IDestructible
     method Destroy__13IDestructible
 end_table _vt.13IDestructible
 
-begin_table _vt.13CThrownBullet.11IGameObject, -56
-    method _._13CThrownBullet, -56
-    method IGO_Recycle__11IGameObject
-end_table _vt.13CThrownBullet.11IGameObject
-
-begin_table _vt.13CThrownBullet
-    scene_lifetime mark=13CThrownBullet, type=13CThrownBullet, destroy=13CThrownBullet
-    scene_begin begin=13CThrownBullet
-    scene_collision attempt=13CThrownBullet, contact=13CThrownBullet, constrain=13CThrownBullet
-    scene_commit commit=13CThrownBullet, draw=13CThrownBullet
-    scene_bounds local=13CThrownBullet, world=13CThrownBullet, transform=7CBullet
-    scene_axes position=7CBullet, right=7CBullet, forward=7CBullet
-    scene_visibility visible=13CThrownBullet, get=7CBullet
-    scene_script id=13CThrownBullet, bullet=13CThrownBullet
-    scene_node_casts moving=16IMovingSceneNode
-    scene_player_casts
-    scene_other_casts bullet=7CBullet
-    scene_properties getLight=13CThrownBullet
-    moving_forces halt=13CThrownBullet, force=13CThrownBullet
-    moving_transform
-    moving_rotate
-    moving_basis
-    moving_light enter=13CThrownBullet, exit=13CThrownBullet, get=13CThrownBullet, duration=13CThrownBullet
-    moving_player
-    bullet_identity shutdown=13CThrownBullet, damage=13CThrownBullet, type=13CThrownBullet, owner=13CThrownBullet, thrown=13CThrownBullet
-    bullet_impacts velocity=13CThrownBullet, penetrate=13CThrownBullet, damage=13CThrownBullet, radius=13CThrownBullet, effect=13CThrownBullet
-    method IsCollisionEnabled__C13CThrownBullet
-end_table _vt.13CThrownBullet
-
 # Sound and game
 
 begin_table _vt.10SoundEntry

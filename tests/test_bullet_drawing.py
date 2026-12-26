@@ -69,7 +69,7 @@ class BulletDrawing(unittest.TestCase):
                                   (4, 'own', 3), (11, 'own', 4), (5, 'other', 0),
                                   (6, 'missing', 4), (3, 'unknown', None)]:
             with self.subTest(kind=kind, case=case):
-                self.check('thrown_bullet_tail', execute)
+                self.check('thrownbullet', execute)
 
     def test_tracer_strip(self):
         def execute(r):
