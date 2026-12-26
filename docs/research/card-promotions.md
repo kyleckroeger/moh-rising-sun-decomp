@@ -7,9 +7,9 @@ earlier measurements.
 
 | Source unit | Functions | Code bytes |
 | --- | ---: | ---: |
-| [mc_startup](../../src/save/mc_startup.cpp) | 1 | 484 |
-| [mc_save_load](../../src/save/mc_save_load.cpp) | 2 | 808 |
-| [mcgc_operations](../../src/save/mcgc_operations.cpp) | 13 | 4,132 |
+| [mc_startup](../../src/save/MemoryCard.cpp) | 1 | 484 |
+| [mc_save_load](../../src/save/MemoryCard.cpp) | 2 | 808 |
+| [mcgc_operations](../../src/save/MemoryCardGC.cpp) | 13 | 4,132 |
 | [frontend_SaveGameLanguageScreen](../../src/frontend/SaveGameLanguageScreen.cpp) | 1 | 632 |
 
 ## Evidence

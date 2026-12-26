@@ -302,28 +302,28 @@ class SaveFlowTests(unittest.TestCase):
         for case in cases:
             with self.subTest(case=case):self.assertEqual(ppc.normalized(fn(Run(),case)),ppc.normalized(fn(Run(native),case)))
 
-    def test_reply(self):self.cases('mc_display_reply',itertools.product([0,1],[-4,0,8]),reply)
-    def test_display(self):self.cases('mc_display_reply',[None],display)
-    def test_wait(self):self.cases('mc_wait',itertools.product([0,1],[0,1],[0,1],[-4,0,8]),wait)
-    def test_cache(self):self.cases('mc_cache_device',itertools.product([[2],[0,1,0,2]],[-4,0,8]),cache)
-    def test_verify_crc(self):self.cases('mc_verify_crc',[(n,c,reflection) for n,c,reflection in itertools.product([0,1,4,17,128],['none','crc','version'],[0,1])],crc)
-    def test_save_load(self):self.cases('mc_save_load',itertools.product([0,1],[[2],[0,1,4,0,2]],[0,1],[0,1],[0,1],[0,0xbad]),save_load)
+    def test_reply(self):self.cases('MemoryCard',itertools.product([0,1],[-4,0,8]),reply)
+    def test_display(self):self.cases('MemoryCard',[None],display)
+    def test_wait(self):self.cases('MemoryCard',itertools.product([0,1],[0,1],[0,1],[-4,0,8]),wait)
+    def test_cache(self):self.cases('MemoryCard',itertools.product([[2],[0,1,0,2]],[-4,0,8]),cache)
+    def test_verify_crc(self):self.cases('MemoryCard',[(n,c,reflection) for n,c,reflection in itertools.product([0,1,4,17,128],['none','crc','version'],[0,1])],crc)
+    def test_save_load(self):self.cases('MemoryCard',itertools.product([0,1],[[2],[0,1,4,0,2]],[0,1],[0,1],[0,1],[0,0xbad]),save_load)
     def test_gc_poll(self):
         cases=[]
         for operation,ids in [('Start',[-1,0,1,23,24,99]),('Save',[-1,0,5,13,19,24,27]),('Load',[-1,0,4,13,18,24,26,28]),('Scan',[-1,0,9,12,21,22,25,99])]:
             for msg in ids:
                 for result,trc,waiting,valid,adjust in itertools.product([0,24,26] if msg in [1,4,5,9,21,25] else [0],range(10,37) if msg==24 else [0],[0,1],[0,1] if msg in [25,28] else [1],[-4,0,8]):
                     cases.append((operation,msg,result,trc,waiting,valid,adjust))
-        self.cases('mcgc_operations',cases,poll)
-    def test_gc_issue(self):self.cases('mcgc_operations',itertools.product(['Save','Load','Scan'],[0,1]),issue)
-    def test_process_reply(self):self.cases('mcgc_operations',itertools.product([0,1],[0,1,2,3,4,0xffffffff],[-4,0,8]),process_reply)
-    def test_trc_display(self):self.cases('mcgc_operations',[-1,0,1,2,3,4,5,99],trc_display)
-    def test_is_ours(self):self.cases('mcgc_operations',itertools.product([0,1,8,9,32],range(-1,6)),ours)
-    def test_device_issue(self):self.cases('mcgc_operations',[None,'','A','Memory\xa0Card','\xa0\xa0','x'*62],device_issue)
-    def test_device_poll(self):self.cases('mcgc_operations',[(24,t,v,s,10,20) for t,v,s in itertools.product(range(10,37),[0,1],[0,1])] + [(i,0,1,0,f,t) for i,f,t in itertools.product([-1,3,99],[0,10],[0,20])],device_poll)
-    def test_results(self):self.cases('mcgc_results',[-1,0,1,100],results)
-    def test_verbosity(self):self.cases('mcgc_operations',[0,1],verbosity)
-    def test_startup(self):self.cases('mc_startup',itertools.product([0,1],[0,2,3,6,7,9],[0,1],[0,1],[2,3]),startup)
+        self.cases('MemoryCardGC',cases,poll)
+    def test_gc_issue(self):self.cases('MemoryCardGC',itertools.product(['Save','Load','Scan'],[0,1]),issue)
+    def test_process_reply(self):self.cases('MemoryCardGC',itertools.product([0,1],[0,1,2,3,4,0xffffffff],[-4,0,8]),process_reply)
+    def test_trc_display(self):self.cases('MemoryCardGC',[-1,0,1,2,3,4,5,99],trc_display)
+    def test_is_ours(self):self.cases('MemoryCardGC',itertools.product([0,1,8,9,32],range(-1,6)),ours)
+    def test_device_issue(self):self.cases('MemoryCardGC',[None,'','A','Memory\xa0Card','\xa0\xa0','x'*62],device_issue)
+    def test_device_poll(self):self.cases('MemoryCardGC',[(24,t,v,s,10,20) for t,v,s in itertools.product(range(10,37),[0,1],[0,1])] + [(i,0,1,0,f,t) for i,f,t in itertools.product([-1,3,99],[0,10],[0,20])],device_poll)
+    def test_results(self):self.cases('MemoryCardGC',[-1,0,1,100],results)
+    def test_verbosity(self):self.cases('MemoryCardGC',[0,1],verbosity)
+    def test_startup(self):self.cases('MemoryCard',itertools.product([0,1],[0,2,3,6,7,9],[0,1],[0,1],[2,3]),startup)
 
 
 if __name__=='__main__':unittest.main()

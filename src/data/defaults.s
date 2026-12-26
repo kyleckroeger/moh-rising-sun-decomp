@@ -97,15 +97,8 @@ storage bReady
 storage LocalCoopVerticalSplit
 storage g_subtitle_queue_initialized
 storage g_iWaitCount
-storage g_bMinimalInteraction
-storage g_pTextDatabase
-storage g_pMiscTextDatabase
-storage g_bWaitingForReply
-storage g_bIsBusy
-storage wasAlreadyHere.4236
 storage g_pMCInstance
 storage comment2.3246, 1
-storage gs_bChangeOfState
 storage _12EAGLInternal.CurrentVariation
 storage _Q212EAGLInternal13DevicePrivate.gpCurrentDevice
 storage _Q212EAGLInternal13DevicePrivate.gpCurrentRenderContext

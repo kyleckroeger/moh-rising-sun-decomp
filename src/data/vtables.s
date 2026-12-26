@@ -847,27 +847,6 @@ begin_table _vt.22HandlerOnlineFavorites
     method HandleSoundEvent__14PackageHandlerUiP8FEObject
 end_table _vt.22HandlerOnlineFavorites
 
-begin_table _vt.11CMemoryCard
-    method _._11CMemoryCard
-    method TellTheGamecubeToShutUp__11CMemoryCardb
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method IssueTRCScan__11CMemoryCardRQ211CMemoryCard8ScanTaskPCQ211CMemoryCard6Device
-    method CheckTRCScan__11CMemoryCard
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method WasDataWritten__C11CMemoryCard
-end_table _vt.11CMemoryCard
-
 begin_table _vt.16CMemoryCardPopup
     method _._16CMemoryCardPopup
     method Update__14CSaveGamePopupf
@@ -900,42 +879,6 @@ begin_table _vt.23CSaveGameLanguageScreen
     method OnSoundEvent__23CSaveGameLanguageScreenUiP8FEObject
     method OnPush__14CSaveGamePopup
 end_table _vt.23CSaveGameLanguageScreen
-
-begin_table _vt.13CMemoryCardGC
-    method _._13CMemoryCardGC
-    method TellTheGamecubeToShutUp__13CMemoryCardGCb
-    method IssueStart__13CMemoryCardGC
-    method CheckStart__13CMemoryCardGC
-    method IssueSave__13CMemoryCardGCPCcUi
-    method CheckSave__13CMemoryCardGC
-    method SaveSuccessful__C13CMemoryCardGC
-    method IssueLoad__13CMemoryCardGCPCcUi
-    method CheckLoad__13CMemoryCardGC
-    method LoadSuccessful__C13CMemoryCardGC
-    method IssueScan__13CMemoryCardGCRQ211CMemoryCard8ScanTaskPCQ211CMemoryCard6Device
-    method CheckScan__13CMemoryCardGC
-    method IssueTRCScan__11CMemoryCardRQ211CMemoryCard8ScanTaskPCQ211CMemoryCard6Device
-    method CheckTRCScan__11CMemoryCard
-    method ProcessReply__13CMemoryCardGCUi
-    method DefaultReply__C13CMemoryCardGC
-    method DeclinedToSave__C13CMemoryCardGC
-    method WasDataWritten__C11CMemoryCard
-end_table _vt.13CMemoryCardGC
-
-begin_table _vt.9CMCDevice
-    method GetName__C9CMCDevice
-    method GetIndex__C9CMCDevice
-    method IsAvailable__C9CMCDevice
-    method WasJustInserted__C9CMCDevice
-    method WasJustRemoved__C9CMCDevice
-    method GetStats__C9CMCDeviceRUiT1
-    method GetStatus__C9CMCDevice
-    method GetStatusText__C9CMCDevice
-    method IssueCache__9CMCDevice
-    method CheckCache__9CMCDevice
-    method IsSelectable__C9CMCDevice
-    method _._9CMCDevice
-end_table _vt.9CMCDevice
 
 # EAGL and video
 

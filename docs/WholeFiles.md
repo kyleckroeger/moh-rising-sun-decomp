@@ -136,3 +136,6 @@ supplies them, only where the pool holds a value that no surviving function uses
   a file's global objects, and list it in `.dtors`. The original's list is empty, so its linker removed both.
   `dropped_destructor` names the function, which must also be in `discarded_functions`; the build then checks
   the list entry and links the object without it.
+- **Pictures inside a file's data.** `MemoryCardGC.cpp` holds the save icon and banner as arrays. They are the game's
+  artwork, so the repository leaves them out: the arrays and the three small variables behind them are `extern`
+  declarations for the original data. A port has to load the pictures from the user's own copy and define all five.

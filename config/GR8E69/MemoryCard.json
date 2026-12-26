@@ -1,0 +1,258 @@
+{
+  "id": "MemoryCard",
+  "source": "src/save/MemoryCard.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE",
+    "-fshort-wchar"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801a3028",
+      "size": 3520
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b65f8",
+      "size": 296
+    },
+    {
+      "name": ".data",
+      "address": "0x802c5d58",
+      "size": 32
+    },
+    {
+      "name": ".bss",
+      "address": "0x803e8a8c",
+      "size": 50592,
+      "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.11CMemoryCard",
+      "address": "0x802ebe10",
+      "size": 160,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "GenerateScratchpadCRC__Fv",
+      "address": "0x801a3028",
+      "size": 252,
+      "binding": 0
+    },
+    {
+      "name": "__11CMemoryCard",
+      "address": "0x801a3124",
+      "size": 160,
+      "binding": 1
+    },
+    {
+      "name": "_._11CMemoryCard",
+      "address": "0x801a31c4",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "IsBusy__C11CMemoryCard",
+      "address": "0x801a3230",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "OnStartup__11CMemoryCard",
+      "address": "0x801a323c",
+      "size": 484,
+      "binding": 1
+    },
+    {
+      "name": "OnEnterInteractiveMode__11CMemoryCard",
+      "address": "0x801a3420",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "Save__11CMemoryCardR14SPlayerProfile",
+      "address": "0x801a3424",
+      "size": 464,
+      "binding": 1
+    },
+    {
+      "name": "Load__11CMemoryCardPCcUiR14SPlayerProfile",
+      "address": "0x801a35f4",
+      "size": 344,
+      "binding": 1
+    },
+    {
+      "name": "ScanVisibly__11CMemoryCardRQ211CMemoryCard8ScanTaski",
+      "address": "0x801a374c",
+      "size": 520,
+      "binding": 1
+    },
+    {
+      "name": "IssueTRCScan__11CMemoryCardRQ211CMemoryCard8ScanTaskPCQ211CMemoryCard6Device",
+      "address": "0x801a3954",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "CheckTRCScan__11CMemoryCard",
+      "address": "0x801a3988",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Display__11CMemoryCardPCUwN41",
+      "address": "0x801a39bc",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "RequestReply__11CMemoryCard",
+      "address": "0x801a3a10",
+      "size": 136,
+      "binding": 1
+    },
+    {
+      "name": "CancelReplyRequest__11CMemoryCard",
+      "address": "0x801a3a98",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "WaitingForReply__C11CMemoryCard",
+      "address": "0x801a3aa8",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "Wait__11CMemoryCard",
+      "address": "0x801a3ab4",
+      "size": 164,
+      "binding": 1
+    },
+    {
+      "name": "GetTextDatabase__C11CMemoryCard",
+      "address": "0x801a3b58",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "GetMiscTextDatabase__C11CMemoryCard",
+      "address": "0x801a3b64",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "GetScratchpad__C11CMemoryCard",
+      "address": "0x801a3b70",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "GetScratchpadSize__C11CMemoryCard",
+      "address": "0x801a3b7c",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "ScratchpadDataOkay__C11CMemoryCard",
+      "address": "0x801a3b88",
+      "size": 280,
+      "binding": 1
+    },
+    {
+      "name": "Free__11CMemoryCardPv",
+      "address": "0x801a3ca0",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "GetDeviceCount__C11CMemoryCard",
+      "address": "0x801a3cc0",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "GetDevice__C11CMemoryCardUi",
+      "address": "0x801a3ce0",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "Cache__11CMemoryCardPQ211CMemoryCard6Device",
+      "address": "0x801a3d04",
+      "size": 172,
+      "binding": 1
+    },
+    {
+      "name": "TellTheGamecubeToShutUp__11CMemoryCardb",
+      "address": "0x801a3db0",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "WasDataWritten__C11CMemoryCard",
+      "address": "0x801a3db4",
+      "size": 52,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "DWI_alloc": "0x801a8670",
+    "Reset__4CCRC": "0x802868f8",
+    "__apl__4CCRCUc": "0x80286904",
+    "u4Reflect__4CCRCUiUi": "0x802869b4",
+    "_14SPlayerProfile.VERSION": "0x803e7580",
+    "__builtin_delete": "0x801a8990",
+    "TLT_LoadFileNormal__FPCcPii": "0x801a9abc",
+    "LOCALE_create": "0x802174b0",
+    "LOCALE_setstate": "0x802172b8",
+    "MEM_free": "0x8020d2a8",
+    "_vt.Q24EALA8Resource": "0x802e2ed8",
+    "Instance__9MohLoader": "0x80059414",
+    "g_GameSettings": "0x802f80c8",
+    "Instance__23CSaveGameLanguageScreen": "0x801a5340",
+    "SelectLanguage__23CSaveGameLanguageScreen": "0x801a548c",
+    "Instance__16CMemoryCardPopup": "0x801a3e84",
+    "Push__14CSaveGamePopup": "0x801a2924",
+    "Pop__14CSaveGamePopup": "0x801a29ac",
+    "Update__Q211CMemoryCard6Deviceb": "0x801a6e7c",
+    "memcpy": "0x802665e8",
+    "Set_Language__13CGameSettings10ELanguages": "0x8016d910",
+    "g_pPopUpMessageHandler": "0x80326390",
+    "GetString__17CUserMessageTablei": "0x8017bc10",
+    "Display__16CMemoryCardPopupPCUwN41": "0x801a42e0",
+    "TIMER_gettick": "0x802179f8",
+    "TIMER_getfrequency": "0x80217a38",
+    "RequestReply__16CMemoryCardPopup": "0x801a4434",
+    "THREAD_yield": "0x80217ce8",
+    "GetReply__16CMemoryCardPopup": "0x801a4488",
+    "Wait__14CSaveGamePopup": "0x801a2a00",
+    "GetCount__9CMCDevice": "0x801a722c",
+    "GetDevice__9CMCDeviceUi": "0x801a7234",
+    "__pure_virtual": "0x8026c80c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "MemoryCard.cpp",
+  "original_file_index": 2083
+}

@@ -8,8 +8,8 @@ No compiler flags changed.
 
 | Area | Units |
 | --- | --- |
-| Realmc card tasks, TRC state machines and driver | `gc_task_*`, `trctasks`, `gc_driver`, `gc_interface_*`, `mc_*` |
-| Realmc interface, locale and messages | `interfaceimp`, `blockcalculator`, `realmc_locale`, `trctasks`, `device_constructors`, `mcdevice_init` |
+| Realmc card tasks, TRC state machines and driver | `gc_task_*`, `trctasks`, `gc_driver`, `gc_interface_*` |
+| Realmc interface, locale and messages | `interfaceimp`, `blockcalculator`, `realmc_locale`, `trctasks`, `MemoryCardDeviceGC` |
 | Sound scheduler, vehicle, vocal and dialogue events | `sound_soundschedule`, `moh_*`, `sound_SoundMan`, `sound_GameSoundEmitter`, `sound_SoundEntryStream` |
 | Mixer busses and EA sound driver | `mix_*`, `sound_snddrv`, `sound_salloc`, `sound_spktplay` |
 | Pathfinder music player, EA runtime, animation pools | `sound_path_*`, `ea_filesysopts`, `ea_exit`, `eagl_anim_MemoryPoolManager` |
@@ -22,7 +22,7 @@ This batch left `sound_cSoundBuss`, `sound_spktplay_create` and `ea_ipad` partia
 
 - **Constructors.** The original stores zeros to `CardID` where a declaration sits,
   then copies the whole value over them. A default constructor accounts for both.
-  It also replaces hand-written clearing in `mcgc_ctor` and `mcgc_issue_start`.
+  It also replaces hand-written clearing in `MemoryCardGC`.
 - **Inline base destructors.** The derived destructors of `InterfaceImp`, `GCDriver`
   and `BlockCalculatorImp` store the base table directly. The standalone bodies of
   the three base classes lie together at `0x80295218` to `0x80295728`, away from

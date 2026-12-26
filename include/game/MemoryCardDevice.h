@@ -1,14 +1,18 @@
-// Target-derived scoped views; see docs/research/broad-source-sweep.md.
+// The two memory-card slots as the game sees them; see docs/research/broad-source-sweep.md and
+// docs/research/card-interface-lifecycle.md. Class, method and global names come from the symbol table and the virtual
+// slots from the class table; member names are inferred.
 #ifndef GAME_MEMORY_CARD_DEVICE_H
 #define GAME_MEMORY_CARD_DEVICE_H
+#ifndef GAME_WHOLE_FILE
+#pragma interface
+#endif
 #include "CardHandle.h"
-namespace Realmc {
-class Interface;
-}
+#include "Realmc.h"
+// CMCDevice's destructor stores no table of a base class, so this one declares no destructor.
 struct CMemoryCard::Device {
     static int ChangeOfState();
     static void Update(bool);
-    virtual const wchar_t *GetName() const = 0;
+    virtual const wchar_t *GetName() const = 0; // 16-bit characters; see CMemoryCard::Display.
     virtual int GetIndex() const = 0;
     virtual int IsAvailable() const = 0;
     virtual int WasJustInserted() const = 0;
@@ -19,37 +23,46 @@ struct CMemoryCard::Device {
     virtual void IssueCache() = 0;
     virtual int CheckCache() = 0;
     virtual int IsSelectable() const = 0;
-    virtual ~Device();
 };
-class CMCDevice {
+class CMCDevice : public CMemoryCard::Device {
   public:
-    void *table;
-    Realmc::Interface *interface;
-    unsigned short slot, subslot;
-    int status;
-    union {
-        char name[128];
-        unsigned short wideName[64]; // +0x10, CMCDevice::IssueCache uses 16-bit characters.
-    };
-    unsigned int freeBlocks, totalBlocks;
-    mutable bool justInserted, justRemoved;
-    const char *GetName() const;
-    int GetIndex() const;
-    void Invalidate(bool);
-    void Cache(bool);
-    void IssueCache();
-    int CheckCache();
-    int IsAvailable() const;
-    int WasJustInserted() const;
-    int WasJustRemoved() const;
+    Realmc::Interface *interface; // +0x04
+    Realmc::CardID card;          // +0x08
+    int status;                   // +0x0c
+    unsigned short name[64];      // +0x10
+    unsigned int freeBlocks, totalBlocks; // +0x90; the second is the free directory entries, at most freeBlocks.
+    mutable bool justInserted, justRemoved; // +0x98
+    CMCDevice();
+    CMCDevice(Realmc::Interface *, unsigned int, unsigned int);
+#ifdef GAME_WHOLE_FILE
+    virtual ~CMCDevice() {}
+#else
+    virtual ~CMCDevice();
+#endif
     static void Init(Realmc::Interface *);
     static int GetCount();
     static CMCDevice *GetDevice(unsigned int);
-    const char *GetStatusText() const;
-    int IsSelectable() const;
-    void GetStats(unsigned int &, unsigned int &) const;
-    int GetStatus() const;
+    void Invalidate(bool);
+    void Cache(bool);
+    virtual const wchar_t *GetName() const;
+    virtual int GetIndex() const;
+    virtual int IsAvailable() const;
+    virtual int WasJustInserted() const;
+    virtual int WasJustRemoved() const;
+#ifdef GAME_WHOLE_FILE
+    virtual void GetStats(unsigned int &free, unsigned int &total) const {
+        free = freeBlocks;
+        total = totalBlocks;
+    }
+    virtual int GetStatus() const { return status; }
+#else
+    virtual void GetStats(unsigned int &, unsigned int &) const;
+    virtual int GetStatus() const;
+#endif
+    virtual const char *GetStatusText() const;
+    virtual void IssueCache();
+    virtual int CheckCache();
+    virtual int IsSelectable() const;
 };
-extern CMCDevice gs_cards[2];
 extern CardHandle g_hMemoryCard;
 #endif

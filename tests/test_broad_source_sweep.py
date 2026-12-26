@@ -87,9 +87,9 @@ class PartialSweepTests(unittest.TestCase):
     def setUpClass(cls):
         initialize()
         require(
-            native("card_device_invalidation", True),
+            native("MemoryCardDeviceGC", True),
             native("anim_texture"),
-            native("mc_getname"),
+            native("MemoryCardDeviceGC"),
         )
 
     def test_advance_modes_and_boundaries(self):
@@ -112,8 +112,8 @@ class PartialSweepTests(unittest.TestCase):
 
     def test_device_invalidation_and_cache(self):
         for value in (0, 1):
-            compare_case("mc_getname", ("Invalidate", value), invalidate)
-            compare_case("card_device_invalidation", ("Cache", value), invalidate, True)
+            compare_case("MemoryCardDeviceGC", ("Invalidate", value), invalidate)
+            compare_case("MemoryCardDeviceGC", ("Cache", value), invalidate, True)
 
 
 def card_update(r, case):
@@ -178,8 +178,8 @@ class ExactSweepTests(unittest.TestCase):
         cls.readers = [f["name"] for f in functions if f["name"].startswith("_LoadPropertyData__")]
         require(
             native("propdat"),
-            native("card_device_update"),
-            native("card_device_queries")
+            native("MemoryCardDeviceGC"),
+            native("MemoryCardDeviceGC")
         )
 
     def test_property_reader_fields_signedness_and_flags(self):
@@ -244,11 +244,11 @@ class ExactSweepTests(unittest.TestCase):
     def test_card_probe_transitions(self):
         pairs = [(-1, -1), (-3, 0), (0, -3), (0, 0), (1, 2)]
         for case in itertools.product((0, 1), (0, 1), pairs[:2], pairs, pairs):
-            compare_case("card_device_update", case, card_update)
+            compare_case("MemoryCardDeviceGC", case, card_update)
 
     def test_card_status_text(self):
         for case in itertools.product(range(-1, 7), (False, True)):
-            compare_case("card_device_queries", case, card_text)
+            compare_case("MemoryCardDeviceGC", case, card_text)
 
 
 if __name__ == "__main__":

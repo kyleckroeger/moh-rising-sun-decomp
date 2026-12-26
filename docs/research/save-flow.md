@@ -12,6 +12,11 @@ symbols, instructions and data. Ghidra exports were checked against complete
 original function boundaries and loaded bytes. No implementation from another
 game was copied. Binaries, exports and exploratory variants remain ignored.
 
+Everything described here now matches and lives in two whole files, `src/save/MemoryCard.cpp` and
+`src/save/MemoryCardGC.cpp`; the tables name those units and keep the figures of the batch. The library views the
+batch declared are gone: both files use the classes of `include/game/Realmc.h`
+(see [Memory.md](../Memory.md#realmc-headers-and-files)).
+
 ## Scope and accounting
 
 The batch adds **25 functions / 6,292 original executable bytes**. Eight functions
@@ -19,22 +24,22 @@ in four exact fragments contribute **588 linked code bytes**:
 
 | Fragment | Functions | Code bytes |
 | --- | ---: | ---: |
-| `mc_display_reply` | `CMemoryCard::Display`, `RequestReply` | 220 |
-| `mc_wait` | `CMemoryCard::Wait` | 164 |
-| `mc_cache_device` | `CMemoryCard::Cache` | 172 |
-| `mcgc_results` | Save/load success, default reply, declined-to-save accessors | 32 |
+| `MemoryCard` | `CMemoryCard::Display`, `RequestReply` | 220 |
+| `MemoryCard` | `CMemoryCard::Wait` | 164 |
+| `MemoryCard` | `CMemoryCard::Cache` | 172 |
+| `MemoryCardGC` | Save/load success, default reply, declined-to-save accessors | 32 |
 
 The other **17 functions / 5,704 bytes** are registered partial source. Their
 original code remains in the verified image:
 
 | Comparison fragment | Functions | Target bytes |
 | --- | ---: | ---: |
-| `mc_startup` | Startup language selection and card initialization flow | 484 |
-| `mc_save_load` | Profile save and load loops | 808 |
-| `mc_verify_crc` | Scratchpad CRC and profile-version validation | 280 |
-| `mcgc_operations` | 13 GameCube card operations, listed below | 4,132 |
+| `MemoryCard` | Startup language selection and card initialization flow | 484 |
+| `MemoryCard` | Profile save and load loops | 808 |
+| `MemoryCard` | Scratchpad CRC and profile-version validation | 280 |
+| `MemoryCardGC` | 13 GameCube card operations, listed below | 4,132 |
 
-`mcgc_operations` includes `CheckStart`, `IssueSave`, `CheckSave`, `IssueLoad`,
+`MemoryCardGC` includes `CheckStart`, `IssueSave`, `CheckSave`, `IssueLoad`,
 `CheckLoad`, `IssueScan`, `CheckScan`, `ProcessReply`, `DisplayTRCMessage`,
 `IsOurs`, `TellTheGamecubeToShutUp`, and `CMCDevice::IssueCache` / `CheckCache`.
 It preserves the contiguous original range `0x801a5dbc..0x801a6de0` and the
@@ -64,15 +69,9 @@ anonymous `CMemoryCard` pure-virtual slots. The base object's table pointer is a
 scoped declarations. The new GC view is not constructed and does not claim a
 complete class definition or recreate its virtual table.
 
-`CardInterfaceView` describes slot order from `_vt.Q26Realmc11GCInterface` without
-expanding the narrower declarations used by accepted library units. Only called
-slots have recovered argument types; unused declarations reserve positions.
-`CardFileInfoView` preserves the existing 36-byte `Realmc::FileInfo` prefix and
-12 further bytes, rather than changing the driver's embedded layout. The GC
-client copies 48 bytes and stores it at `+0x58`. `CardMessageView` records the
-observed message prefix, including options at `+0x24`, file details at `+0x40`,
-and the descriptor at `+0x54`. Descriptive fields and views are not recovered
-original names or complete public/on-disc formats.
+The slot order of `Realmc::Interface` comes from `_vt.Q26Realmc11GCInterface`. The game copies a 48-byte
+`Realmc::FileInfo` and stores it at `+0x58`. A `Realmc::Message` has its options at `+0x24`, file details at `+0x40`
+and the descriptor at `+0x54`. The member names are descriptive, not recovered originals.
 
 Key behavior retained:
 
@@ -156,8 +155,8 @@ helpers in more integrated tests.
 
 ## Scratchpad writer follow-up
 
-[GenerateScratchpadCRC](../../src/save/mc_generate_crc.cpp) at `0x801a3028` and
-the matching check in `mc_verify_crc` now both link exactly. They share the
+[GenerateScratchpadCRC](../../src/save/MemoryCard.cpp) at `0x801a3028` and
+the matching check in `MemoryCard` now both link exactly. They share the
 24-byte label at `0x802b6688`. The writer stores the CRC followed by the
 current profile version. [Isolated tests](../../tests/test_runtime_completion.py)
 exercise zero-length, aligned and unaligned data, including a guard word

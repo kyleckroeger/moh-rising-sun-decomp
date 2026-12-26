@@ -122,7 +122,7 @@ similarity from an extra temporary register move. It uses the ordinary shared
 ProDG profile; no instructions are patched. Its body is guarded by
 `DECOMP_COMPARE` and its original bytes remain in the verified image. `Invalidate`
 was partial here (**24/24** bytes, **97.000000%**) and is now exact in the
-`mc_getname` unit, with the store order that matches.
+`MemoryCardDeviceGC` unit, with the store order that matches.
 
 ## Verification
 

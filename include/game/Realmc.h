@@ -8,6 +8,7 @@ struct CardID {
     unsigned short slot;
     unsigned short type; // 1 selects the NGC sports BIOS file paths.
     CardID() : slot(0), type(0) {}
+    CardID(unsigned short s, unsigned short t) { slot = s; type = t; }
 };
 extern CardID gDefaultCardID;
 
@@ -27,10 +28,12 @@ struct IconInfo {
     int speeds[8]; // +0x08
     int compact;   // +0x28
     int animation; // +0x2c
+    IconInfo() : count(0), data(0) {}
 };
 struct BannerInfo {
     int wide;   // Selects a 3584 byte banner in place of a 6144 byte one.
     char *data; // +0x04
+    BannerInfo() : data(0) {}
 };
 struct FileInfo {
     const char *name;
@@ -129,7 +132,7 @@ class Message {
         int readBytes, writtenBytes;     // +0x5c
         unsigned char unknown5c[8];      // +0x64
     };
-    unsigned int id;
+    int id;
     int result;
     DetailInfo details; // +0x08
     Locale *locale;     // +0x6c
