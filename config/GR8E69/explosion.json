@@ -21,7 +21,7 @@
     "include/stlport-containers",
     "include/game-containers"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "sections": [
     {
       "name": ".text",
@@ -31,7 +31,7 @@
     {
       "name": ".rodata",
       "address": "0x802a96c8",
-      "size": 384
+      "size": 392
     },
     {
       "name": ".gnu.linkonce.d._vt.10CExplosion",
@@ -83,7 +83,6 @@
     "MakeNoise__FPvP9CAIObjectRC8CVector3ifbi": "0x800f4034",
     "VisitAllNodesInVolume__6CSceneRQ23dwit8IVisitor1Z10ISceneNodeRC7IVolumeQ210ISceneNode11EVolumeTypeb": "0x80147afc",
     "HandleExplosion__12CWorldObjectRC10CExplosion": "0x800c4f0c",
-    "_vt.7IVolume": "0x802e1c38",
     "_vt.Q23dwit8IVisitor1Z10ISceneNode": "0x802e18a8",
     "__builtin_delete": "0x801a8990",
     "BSEventGetEventMemoryBlock__FUi": "0x8011dba8",
@@ -114,8 +113,32 @@
     "IsPlayerCrouching__C13CPlayerObject": "0x800b7640",
     "GetLookMatrix__14CSoldierObjectR7CMatrix": "0x800bec88"
   },
-  "discarded_functions": [],
+  "discarded_functions": [
+    "UnknownVector__C10CExplosion"
+  ],
   "undefined_in_discarded_code": [],
   "original_file": "explosion.cpp",
-  "original_file_index": 1374
+  "original_file_index": 1374,
+  "weak_copies": [
+    "_vt.7IVolume",
+    "_._7IVolume",
+    "Create__C7IVolume",
+    "TransformedCopy__7IVolumeRC7IVolumeRC7CMatrix",
+    "TestCollision__C7IVolumeRC7IVolumeR10CCollisionb",
+    "TestCollision__C7IVolumeRC7CVolBoxR10CCollisionb",
+    "TestCollision__C7IVolumeRC10CVolSphereR10CCollisionb",
+    "TestCollision__C7IVolumeRC11CVolCapsuleR10CCollisionb",
+    "TestCollision__C7IVolumeRC10CCDBObjectR10CCollisionb",
+    "TestCollision__C7IVolumeRC9CVolFiberR10CCollisionb",
+    "TestCollision__C7IVolumeRC15CAnimatedVolumeR10CCollisionb",
+    "TestCollision__C7IVolumeRC12CWorldVolumeR10CCollisionb",
+    "TestCollision__C7IVolumeRC8CVector3R10CCollisionb",
+    "TestCollision__C7IVolumeRC6CLine3R10CCollisionb",
+    "TestCollision__C7IVolumeRC6CPlaneR10CCollisionb",
+    "TestCollision__C7IVolumeRC9CTriangleR10CCollisionb",
+    "TestVisibility__C7IVolumeR12CDrawContext",
+    "GetExtents__C7IVolumeR8CVector3T1",
+    "GetRadius__C7IVolume",
+    "SetRadius__7IVolumef"
+  ]
 }

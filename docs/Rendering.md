@@ -779,9 +779,8 @@ through the table, and delegate to the sphere. See [`VolFrustum.h`](../include/g
 the point at `+48`. The box and sphere tests walk the planes: a box compares the center's distance with its half
 extents projected on the normal, and a sphere reports contact as soon as it straddles one plane.
 
-The [frustum factory](../src/camera/volfrustum_create.cpp) at `0x8013f67c` allocates
-304 bytes with the label `source/volume/frustum.h:20`. As in the sphere factory,
-the native label and floating constant occupy separate retained sections.
+The [frustum factory](../src/geometry/frustum.cpp) at `0x8013f67c` allocates
+304 bytes with the label `source/volume/frustum.h:20`, through the inline `operator new` in `VolFrustum.h`.
 The [PowerPC allocation check](../tests/test_mesh_frustum.py) compares all
 304 bytes and inspects the ten fourth-component stores to the vectors and
 plane normals. The allocator itself is stubbed.

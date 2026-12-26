@@ -1284,29 +1284,6 @@ begin_table _vt.6CLight
     method GetPropertyID__6CLight
 end_table _vt.6CLight
 
-begin_table _vt.11CVolFrustum
-    method _._11CVolFrustum
-    method Create__C11CVolFrustum
-    method TransformedCopy__11CVolFrustumRC7IVolumeRC7CMatrix
-    method TestCollision__C11CVolFrustumRC7IVolumeR10CCollisionb
-    method TestCollision__C11CVolFrustumRC7CVolBoxR10CCollisionb
-    method TestCollision__C11CVolFrustumRC10CVolSphereR10CCollisionb
-    method TestCollision__C11CVolFrustumRC11CVolCapsuleR10CCollisionb
-    method TestCollision__C11CVolFrustumRC10CCDBObjectR10CCollisionb
-    method TestCollision__C11CVolFrustumRC9CVolFiberR10CCollisionb
-    method TestCollision__C11CVolFrustumRC15CAnimatedVolumeR10CCollisionb
-    method TestCollision__C11CVolFrustumRC12CWorldVolumeR10CCollisionb
-    method TestCollision__C11CVolFrustumRC8CVector3R10CCollisionb
-    method TestCollision__C11CVolFrustumRC6CLine3R10CCollisionb
-    method TestCollision__C11CVolFrustumRC6CPlaneR10CCollisionb
-    method TestCollision__C11CVolFrustumRC9CTriangleR10CCollisionb
-    method TestVisibility__C11CVolFrustumR12CDrawContext
-    method GetExtents__C11CVolFrustumR8CVector3T1
-    method GetRadius__C7IVolume
-    method SetRadius__7IVolumef
-    method TestCollision__C11CVolFrustumRC10CCSGVolumeR10CCollisionb
-end_table _vt.11CVolFrustum
-
 # Observers, weapons and effects
 
 begin_table _vt.9IObserver

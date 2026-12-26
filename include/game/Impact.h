@@ -21,13 +21,6 @@ class CImpact : public dwi::IVisitor<ISceneNode> {
     virtual ~CImpact();
     virtual bool Visit(ISceneNode &);
     int DamageClosestObject();
-
-#ifdef GAME_WHOLE_FILE
-    // Stand-ins: impact.cpp's .rodata holds a -1 before the constructor's constants and a 1 after them. The compiler emits a
-    // class's inlines at the end of the file that owns its table, and the linker drops the unused ones, so these were
-    // probably two more inlines of this class. Their names and bodies are guesses; a 1 is what returning a CVector3 needs.
-    float UnknownBeforeConstructor() const { return -1.0f; }
-#endif
     CImpact(CScene &scene, const CVector3 &where, float radius, float damage, float force,
             float value, EScriptBulletType type, ISceneNode *source)
         : sphere(radius, where), damage(damage), force(force), field38(value), type(type),
@@ -37,6 +30,9 @@ class CImpact : public dwi::IVisitor<ISceneNode> {
             DamageClosestObject();
     }
 #ifdef GAME_WHOLE_FILE
+    // Stand-in: impact.cpp's .rodata holds a 1 after the constructor's constants. The compiler emits a class's inlines at
+    // the end of the file that owns its table, and the linker drops the unused ones, so this was probably one more inline
+    // of the class. Its name and body are guesses; a 1 is what returning a CVector3 needs.
     CVector3 UnknownAfterConstructor() const { return point; }
 #endif
 };

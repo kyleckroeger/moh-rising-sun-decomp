@@ -31,7 +31,7 @@
     {
       "name": ".rodata",
       "address": "0x8029a030",
-      "size": 360
+      "size": 364
     },
     {
       "name": ".data",
@@ -129,7 +129,6 @@
     "SetUp__7CMatrixRC8CVector3": "0x8007ae60",
     "FindJoint__CQ34EALA9Character8SkeletonPCc": "0x800826a4",
     "_vt.7CVolBox": "0x802e95d0",
-    "_vt.7IVolume": "0x802e1c38",
     "sqrtf": "0x80270538",
     "UpdateProjection__10CProjector": "0x80132108",
     "TestVisibility__C7CVolBoxR12CDrawContext": "0x8013ca78"
@@ -137,5 +136,27 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "shadow.cpp",
-  "original_file_index": 461
+  "original_file_index": 461,
+  "weak_copies": [
+    "_vt.7IVolume",
+    "_._7IVolume",
+    "Create__C7IVolume",
+    "TransformedCopy__7IVolumeRC7IVolumeRC7CMatrix",
+    "TestCollision__C7IVolumeRC7IVolumeR10CCollisionb",
+    "TestCollision__C7IVolumeRC7CVolBoxR10CCollisionb",
+    "TestCollision__C7IVolumeRC10CVolSphereR10CCollisionb",
+    "TestCollision__C7IVolumeRC11CVolCapsuleR10CCollisionb",
+    "TestCollision__C7IVolumeRC10CCDBObjectR10CCollisionb",
+    "TestCollision__C7IVolumeRC9CVolFiberR10CCollisionb",
+    "TestCollision__C7IVolumeRC15CAnimatedVolumeR10CCollisionb",
+    "TestCollision__C7IVolumeRC12CWorldVolumeR10CCollisionb",
+    "TestCollision__C7IVolumeRC8CVector3R10CCollisionb",
+    "TestCollision__C7IVolumeRC6CLine3R10CCollisionb",
+    "TestCollision__C7IVolumeRC6CPlaneR10CCollisionb",
+    "TestCollision__C7IVolumeRC9CTriangleR10CCollisionb",
+    "TestVisibility__C7IVolumeR12CDrawContext",
+    "GetExtents__C7IVolumeR8CVector3T1",
+    "GetRadius__C7IVolume",
+    "SetRadius__7IVolumef"
+  ]
 }

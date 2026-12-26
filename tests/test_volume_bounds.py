@@ -120,7 +120,7 @@ class VolumeBounds(unittest.TestCase):
             return r.trace, memory(r, OBJ, 304)
 
         for params, expected in [((2, 3, 1, 7), (2, 3, 1, 7)), ((0, 0, -1, -5), (.1, .1, .1, 1.1))]:
-            calls, out = self.check('volfrustum_set', setup, params)
+            calls, out = self.check('geometry_frustum', setup, params)
             self.assertEqual(calls[0][1:3], (OBJ + 112, (1, 2, 3)))
             for got, want in zip(struct.unpack_from('>4f', out, 276), expected):
                 self.assertAlmostEqual(got, want)

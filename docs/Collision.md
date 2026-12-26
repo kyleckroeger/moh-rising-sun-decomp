@@ -60,10 +60,11 @@ These discarded inline constructors are inferred from layout (the orphan literal
 order of the fiber and capsule files), not proven by any symbol.
 
 `IVolume`'s virtuals are all inline: they sit in table order in the linker's weak-code
-region at `0x8027982c`, away from any file's own methods. `IVolume.h` keeps its
-`#pragma interface`, as the other volume headers do so that a fragment does not emit
-them, and `volume_defaults.cpp` emits them with `#pragma implementation`. That pragma
-pair and the file are project arrangements: the original's file for these is unknown.
+region at `0x8027982c`, away from any file's own methods. Every volume file emits weak copies of them with its
+class table, and the literal of `GetRadius`, `-1.0f`, stayed in each file's pool. Whole files declare them as
+`weak_copies` (see [WholeFiles.md](WholeFiles.md)). For files still in parts, `IVolume.h` keeps its
+`#pragma interface`, so that a fragment does not emit them. `volume_defaults.cpp` owns the kept copies with
+`#pragma implementation`: which file they came from is unknown.
 
 ## World volume
 
