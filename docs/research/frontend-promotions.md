@@ -6,7 +6,7 @@ current source units replace those comparisons in the reconstruction.
 
 | Source unit | Functions | Code bytes | Matching detail |
 | --- | ---: | ---: | --- |
-| [keyboardpopup_ui](save-popups.md) | 1 | 2,132 | The localization key buffer is reused for the text conversion after the initial format call. |
+| [frontend_SaveGameKeyboardPopup](save-popups.md) | 1 | 2,132 | The localization key buffer is reused for the text conversion after the initial format call. |
 | [frontend_FEPackage](feng-lifecycle.md) | 1 | 1,144 | Handle positive track lengths first in both looping modes. The group case precedes the two list box cases. |
 | [shell_render_simple_image](../Frontend.md#shell-resources-and-drawing) | 1 | 824 | Keeping a reference to the local sprite reproduces the argument setup before `DrawQuadNoTex`. |
 | [mainloop_intro_play](../GameLoop.md#movie-comparisons) | 1 | 596 | Both legal movie cases enable playback during loading before clearing the skip flag. |

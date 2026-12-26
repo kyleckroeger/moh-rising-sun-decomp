@@ -251,7 +251,6 @@ pool 802a8720, Memory, Sphere, BadAlloc, Buffer, MorphOps
 
 pool 802b6208, FrontEnd, FESimpleImage, BadAlloc, FEImage, Memory, Buffer, MorphOps, Volume
 pool 802ad9c0, FrontEnd, FESimpleImage, BadAlloc, FEImage, Memory, Sphere, Buffer, MorphOps, Frustum, RightHand
-pool 802b6954, FrontEnd, FESimpleImage, BadAlloc, FEImage, FEGroup, CrcHeader
 pool 80297614, FEStandard, FEListBox
 pool 802b66a0, CRC250, CRC259, CRC268
 pool 802abfac, CRC250, CRC259, CRC268, FrontEnd, FESimpleImage, FEImage

@@ -1,0 +1,144 @@
+{
+  "id": "frontend_SaveGameKeyboardPopup",
+  "source": "src/frontend/SaveGameKeyboardPopup.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE",
+    "-fshort-wchar"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801a46d8",
+      "size": 3132
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b6954",
+      "size": 828
+    },
+    {
+      "name": ".data",
+      "address": "0x802c5d80",
+      "size": 8
+    },
+    {
+      "name": ".bss",
+      "address": "0x803f506c",
+      "size": 8,
+      "type": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "Instance__22CSaveGameKeyboardPopup",
+      "address": "0x801a46d8",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "Shutdown__22CSaveGameKeyboardPopup",
+      "address": "0x801a472c",
+      "size": 88,
+      "binding": 1
+    },
+    {
+      "name": "__22CSaveGameKeyboardPopup",
+      "address": "0x801a4784",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "_._22CSaveGameKeyboardPopup",
+      "address": "0x801a47d0",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "CreateName__22CSaveGameKeyboardPopup",
+      "address": "0x801a4800",
+      "size": 192,
+      "binding": 1
+    },
+    {
+      "name": "OnUIEvent__22CSaveGameKeyboardPopupUiP8FEObject",
+      "address": "0x801a48c0",
+      "size": 2132,
+      "binding": 1
+    },
+    {
+      "name": "OnSoundEvent__22CSaveGameKeyboardPopupUiP8FEObject",
+      "address": "0x801a5114",
+      "size": 244,
+      "binding": 1
+    },
+    {
+      "name": "AddToNameString__22CSaveGameKeyboardPopupPcc",
+      "address": "0x801a5208",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "BackspaceNameString__22CSaveGameKeyboardPopupPc",
+      "address": "0x801a526c",
+      "size": 68,
+      "binding": 1
+    },
+    {
+      "name": "LocalizeString__22CSaveGameKeyboardPopupPCcT1",
+      "address": "0x801a52b0",
+      "size": 100,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "DWI_alloc": "0x801a8670",
+    "__14CSaveGamePopupPCc": "0x801a219c",
+    "_vt.22CSaveGameKeyboardPopup": "0x802ebf00",
+    "_._14CSaveGamePopup": "0x801a22e8",
+    "g_PauseScreen": "0x802f8040",
+    "BeginSaving__10CPauseMenu": "0x8017ef30",
+    "Push__14CSaveGamePopup": "0x801a2924",
+    "FEHashUpper__FPCc": "0x800499a4",
+    "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8",
+    "Wait__14CSaveGamePopup": "0x801a2a00",
+    "Pop__14CSaveGamePopup": "0x801a29ac",
+    "strlen": "0x80266b70",
+    "g_GameSettings": "0x802f80c8",
+    "CopyNameIntoSettings__13CGameSettingsPCci": "0x8016f560",
+    "sprintf": "0x80263a3c",
+    "g_Shell": "0x802f4420",
+    "GetString__C11FELocalizerPCcUl": "0x8004afd0",
+    "Convert__C12FEWideStringPc": "0x80056bd8",
+    "printf": "0x8026374c",
+    "FindObjectByName__9FEPackagePCc": "0x80051238",
+    "__as__12FEWideStringPCc": "0x80056ab8",
+    "_vt.10SoundEvent": "0x802e4ce8",
+    "_vt.15SoundAliasEvent": "0x802ead68",
+    "GetStringCRC__FPCc": "0x801acb98",
+    "SendEvent__15SoundAliasEvent": "0x801679b0",
+    "__as__12FEWideStringPCs": "0x80056a60"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "SaveGameKeyboardPopup.cpp",
+  "original_file_index": 2106,
+  "evidence": "docs/research/save-popups.md"
+}
