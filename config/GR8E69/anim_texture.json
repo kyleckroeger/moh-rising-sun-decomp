@@ -7,7 +7,6 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates",
     "-fno-static-dtors",
     "-DGAME_WHOLE_FILE",
     "-ffast-math"
@@ -44,6 +43,36 @@
       "name": ".ctors",
       "address": "0x802959d8",
       "size": 4
+    },
+    {
+      "name": ".gnu.linkonce.t._M_insert__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZQ29AnimShape10InitParamsZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZQ29AnimShape10InitParamsZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZQ29AnimShape10InitParamsPQ24_STL18_Rb_tree_node_baseT1RCQ24_STLt4pair2ZCiZQ29AnimShape10InitParamsT1",
+      "address": "0x8027a438",
+      "size": 308,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.insert_unique__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZQ29AnimShape10InitParamsZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZQ29AnimShape10InitParamsZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZQ29AnimShape10InitParamsRCQ24_STLt4pair2ZCiZQ29AnimShape10InitParams",
+      "address": "0x8027a56c",
+      "size": 280,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.insert_unique__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZQ29AnimShape10InitParamsZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZQ29AnimShape10InitParamsZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZQ29AnimShape10InitParamsGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCiZQ29AnimShape10InitParamsZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCiZQ29AnimShape10InitParamsRCQ24_STLt4pair2ZCiZQ29AnimShape10InitParams",
+      "address": "0x8027a684",
+      "size": 616,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.__as__Q24_STLt6vector2ZPQ24EAGL3TARZQ24_STLt9allocator1ZPQ24EAGL3TARRCQ24_STLt6vector2ZPQ24EAGL3TARZQ24_STLt9allocator1ZPQ24EAGL3TAR",
+      "address": "0x8027a8ec",
+      "size": 324,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.find__H2ZPPQ24EAGL3TARZPQ24EAGL3TAR_4_STLX01X01RCX11_X01",
+      "address": "0x8027aa58",
+      "size": 176,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -202,27 +231,62 @@
       "address": "0x8006afb8",
       "size": 44,
       "binding": 0
+    },
+    {
+      "name": "_M_insert__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZQ29AnimShape10InitParamsZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZQ29AnimShape10InitParamsZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZQ29AnimShape10InitParamsPQ24_STL18_Rb_tree_node_baseT1RCQ24_STLt4pair2ZCiZQ29AnimShape10InitParamsT1",
+      "address": "0x8027a438",
+      "size": 308,
+      "binding": 1
+    },
+    {
+      "name": "insert_unique__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZQ29AnimShape10InitParamsZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZQ29AnimShape10InitParamsZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZQ29AnimShape10InitParamsRCQ24_STLt4pair2ZCiZQ29AnimShape10InitParams",
+      "address": "0x8027a56c",
+      "size": 280,
+      "binding": 1
+    },
+    {
+      "name": "insert_unique__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZQ29AnimShape10InitParamsZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZQ29AnimShape10InitParamsZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZQ29AnimShape10InitParamsGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCiZQ29AnimShape10InitParamsZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCiZQ29AnimShape10InitParamsRCQ24_STLt4pair2ZCiZQ29AnimShape10InitParams",
+      "address": "0x8027a684",
+      "size": 616,
+      "binding": 1
+    },
+    {
+      "name": "__as__Q24_STLt6vector2ZPQ24EAGL3TARZQ24_STLt9allocator1ZPQ24EAGL3TARRCQ24_STLt6vector2ZPQ24EAGL3TARZQ24_STLt9allocator1ZPQ24EAGL3TAR",
+      "address": "0x8027a8ec",
+      "size": 324,
+      "binding": 1
+    },
+    {
+      "name": "find__H2ZPPQ24EAGL3TARZPQ24EAGL3TAR_4_STLX01X01RCX11_X01",
+      "address": "0x8027aa58",
+      "size": 176,
+      "binding": 1
     }
   ],
   "externals": {
     "_9AnimShape.ms_pShapes": "0x80452584",
     "strncmp": "0x80266cf4",
-    "insert_unique__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZQ29AnimShape10InitParamsZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZQ29AnimShape10InitParamsZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZQ29AnimShape10InitParamsGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCiZQ29AnimShape10InitParamsZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCiZQ29AnimShape10InitParamsRCQ24_STLt4pair2ZCiZQ29AnimShape10InitParams": "0x8027a684",
     "SHAPE_name": "0x80206e94",
     "SHAPE_depth": "0x80206adc",
     "SHAPE_size": "0x80206d78",
     "__builtin_delete": "0x801a8990",
-    "__as__Q24_STLt6vector2ZPQ24EAGL3TARZQ24_STLt9allocator1ZPQ24EAGL3TARRCQ24_STLt6vector2ZPQ24EAGL3TARZQ24_STLt9allocator1ZPQ24EAGL3TAR": "0x8027a8ec",
     "MathFunClamp__H1Zf_X01X01X01_X01": "0x8027aa30",
     "SwapShape__Q24EAGL3TARPC5SHAPE": "0x801e0dfc",
     "__builtin_new": "0x801a8910",
-    "memmove": "0x8026668c",
-    "find__H2ZPPQ24EAGL3TARZPQ24EAGL3TAR_4_STLX01X01RCX11_X01": "0x8027aa58"
+    "memmove": "0x8026668c"
   },
   "discarded_functions": [
-    "StepToPreviousFrame__9AnimShape"
+    "StepToPreviousFrame__9AnimShape",
+    "_M_erase__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZQ29AnimShape10InitParamsZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZQ29AnimShape10InitParamsZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZQ29AnimShape10InitParamsPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCiZQ29AnimShape10InitParams"
   ],
   "undefined_in_discarded_code": [],
   "original_file": "anim_texture.cpp",
-  "original_file_index": 485
+  "original_file_index": 485,
+  "weak_copies": [
+    "_Rotate_left__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
+    "_Rotate_right__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
+    "_Rebalance__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
+    "_M_decrement__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base",
+    "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base"
+  ]
 }
