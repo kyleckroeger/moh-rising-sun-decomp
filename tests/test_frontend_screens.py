@@ -346,7 +346,7 @@ class ScreenTests(unittest.TestCase):
                 self.assertEqual(ppc.normalized(fn(Run(),case)), ppc.normalized(fn(Run(directory),case)))
 
     def test_slider(self):
-        self.cases('slider_initialize', [(1,2,3,4,5,6),(-2,0,4,9,-8,1)], slider)
+        self.cases('frontend_slider', [(1,2,3,4,5,6),(-2,0,4,9,-8,1)], slider)
 
     def test_sequence(self):
         self.cases('frontend_handlerCoopGameOptions', [(v,n,d,c,p) for v in [(4,8,2),(4,4,2)] for n,d,c,p in itertools.product([0,1,3],[-1,0,1],[2,4,8,99],[0,1])], sequence)

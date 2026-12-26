@@ -15,8 +15,7 @@ class CMemoryCardPopup : public CSaveGamePopup {
     void OnPush();
     void HideSelections();
     void ShowSelections();
-    // PCUw records a wide-character ABI whose original source spelling is unknown.
-    void Display(const unsigned short *, const unsigned short *, const unsigned short *, const unsigned short *, const unsigned short *) asm("Display__16CMemoryCardPopupPCUwN41");
+    void Display(const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *);
     void RequestReply();
     int GetReply();
     static CMemoryCardPopup *s_pInstance;

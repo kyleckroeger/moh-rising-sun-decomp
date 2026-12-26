@@ -40,8 +40,8 @@ class PackageHandler {
     char name[0x40];           // +0x0c
     void SetObjectString(FEPackage *, const char *, const char *);
     void SetObjectString(FEPackage *, const char *, FEWideString *);
-    // The target PCUw overload takes 16-bit code units, as in CSaveGamePopup.
-    void SetObjectString(FEPackage *, const char *, const unsigned short *) asm("SetObjectString__14PackageHandlerP9FEPackagePCcPCUw");
+    // The game was built with -fshort-wchar, which the PCUw symbol records; callers of this one need it.
+    void SetObjectString(FEPackage *, const char *, const wchar_t *);
     void EnableButton(FEObject *);
     void DisableButton(FEObject *);
     void EnableButton(FEPackage *, const char *);

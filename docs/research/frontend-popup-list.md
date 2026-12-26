@@ -53,7 +53,7 @@ the table keeps the original measurements.
 | `shell_joypad_mask` | 1 | 292 | 76.438354% |
 | `frontend_handlerBonusOptions` | 1 | 944 | 69.728810% |
 | `memorycard_selections` | 2 | 568 | 90.778760%, 99.990000% |
-| `slider_value` | 1 | 180 | 63.200000% |
+| `frontend_slider` | 1 | 180 | 63.200000% |
 
 Similarity is an instruction-comparison measure, not exact credit or evidence of
 complete semantic equivalence. Native sizes, addresses and relocation bytes are

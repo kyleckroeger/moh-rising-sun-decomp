@@ -18,14 +18,13 @@ class CSaveGamePopup : public CUIObject {
     void Draw();
     void ProcessUIEvent(unsigned int, unsigned int, FEObject *, FEPackage *);
     void ProcessSoundEvent(unsigned int, unsigned int, FEObject *, FEPackage *);
-    virtual void OnUIEvent(unsigned int, FEObject *);
-    virtual void OnSoundEvent(unsigned int, FEObject *);
-    virtual void OnPush();
+    virtual void OnUIEvent(unsigned int, FEObject *) {}
+    virtual void OnSoundEvent(unsigned int, FEObject *) {}
+    virtual void OnPush() {}
     void Push();
     void Pop();
     void Wait();
-    // PCUw is a 16-bit wide-character ABI; original source spelling is unknown.
-    void SetString(FEString *, const unsigned short *, bool) asm("SetString__14CSaveGamePopupP8FEStringPCUwb");
+    void SetString(FEString *, const wchar_t *, bool);
     FEngine *engine;     // +0x04
     CFengInterface *interface; // +0x08
     FEPackage *package;  // +0x0c

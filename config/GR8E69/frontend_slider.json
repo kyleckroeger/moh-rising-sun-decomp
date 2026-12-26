@@ -1,30 +1,37 @@
 {
-  "id": "slider_initialize",
-  "source": "src/frontend/slider_initialize.cpp",
+  "id": "frontend_slider",
+  "source": "src/frontend/slider.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
       "address": "0x8017db70",
-      "size": 152
+      "size": 332
     },
     {
       "name": ".rodata",
-      "address": "0x802ad934",
-      "size": 8
+      "address": "0x802ad910",
+      "size": 44
     }
   ],
   "functions": [
@@ -33,13 +40,20 @@
       "address": "0x8017db70",
       "size": 152,
       "binding": 1
+    },
+    {
+      "name": "SetValue__7CSliderf",
+      "address": "0x8017dc08",
+      "size": 180,
+      "binding": 1
     }
   ],
   "externals": {
     "FEHashUpper__FPCc": "0x800499a4",
     "FindScript__C8FEObjectUl": "0x80050428",
     "FindTrack__C8FEScript18FEKeyTrack_Indices": "0x80055968",
-    "GetKeyAt__10FEKeyTrackl": "0x8004916c"
+    "GetKeyAt__10FEKeyTrackl": "0x8004916c",
+    "SetKeyValueAt__10FEKeyTracklR9FEVector3": "0x800493f8"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

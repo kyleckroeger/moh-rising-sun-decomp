@@ -68,7 +68,7 @@ The complete generated string pools are placed at the original addresses:
 | `frontend_handlerCoopProfile` | `0x802b3af8` | 208 |
 | `frontend_handlerVirtualKeyboard` | `0x802b44dc` | 104 |
 | `shell_control_masks` | `0x802ae3ec` | 88 |
-| `slider_initialize` | `0x802ad934` | 8 |
+| `frontend_slider` | `0x802ad934` | 8 |
 
 The control-mask unit now contains the neighboring `shellManager.cpp` functions
 that use the same strings, so one source emits the whole pool. The two-player handler is associated
@@ -179,7 +179,7 @@ measurements.
 | `shell_coop_join_records` | 2 | 340 | 57.08% | 299 |
 | `shell_coop_join_update` | 1 | 168 | 82.24% | 98 |
 | `shell_start_mp` | 1 | 124 | 93.42% | 90 |
-| `slider_initialize` | 1 | 152 | 73.42% | 36 |
+| `frontend_slider` | 1 | 152 | 73.42% | 36 |
 
 ## Object list follow-up
 
