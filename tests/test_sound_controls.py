@@ -634,17 +634,17 @@ class SoundControls(unittest.TestCase):
         self.check('music_volume', music, product(['volume'], [0, 1], [-1, 0, 0.5, 2], [42]))
 
     def test_bus_rows(self):
-        self.check('mix_row', bus_row, product([-100, 0], [50, 100], range(-1, 7), [0xFFFFFFFF], [3]))
-        self.check('mix_insert', bus_insert, product([0, 3, 7, 8, 10], [-3, 0, 100]))
+        self.check('sound_cSoundBuss', bus_row, product([-100, 0], [50, 100], range(-1, 7), [0xFFFFFFFF], [3]))
+        self.check('sound_cSoundBuss', bus_insert, product([0, 3, 7, 8, 10], [-3, 0, 100]))
 
     def test_bus_float_column(self):
         # A type-5 column leaves the preceding byte and short available for CRC dispatch.
         names = [0x93AA5F9D, 0xAFA760C4, 0x4598FA70, 0x7995C529, 0xA6F1530E, 0xFFFFFFFF]
-        self.check('mix_row', bus_row, product([-90], [78], [6], names, [0, 3]))
+        self.check('sound_cSoundBuss', bus_row, product([-90], [78], [6], names, [0, 3]))
 
     def test_bus_entry(self):
-        self.check('mix_retrofit', bus_entry, product(['RetroFit'], [0, 1], [-1, 0, 7], [0, 2], [3.0], [0]))
-        self.check('mix_update_entry', bus_entry, product(
+        self.check('sound_cSoundBuss', bus_entry, product(['RetroFit'], [0, 1], [-1, 0, 7], [0, 2], [3.0], [0]))
+        self.check('sound_cSoundBuss', bus_entry, product(
             ['UpdateBussEntry'], [0, 1], [-1, 0, 7], [2], [3.0, 10.0, 12.0, 13.0], [0, 1]))
 
     def test_bus_lists(self):

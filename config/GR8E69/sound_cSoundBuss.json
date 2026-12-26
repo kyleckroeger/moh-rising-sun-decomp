@@ -1,0 +1,97 @@
+{
+  "id": "sound_cSoundBuss",
+  "source": "src/sound/cSoundBuss.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8015e1d8",
+      "size": 1480
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802aa360",
+      "size": 248
+    }
+  ],
+  "functions": [
+    {
+      "name": "__10cSoundBuss",
+      "address": "0x8015e1d8",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "SetSoundBuss__10cSoundBussUiPUcP9ColumnMapi",
+      "address": "0x8015e1fc",
+      "size": 448,
+      "binding": 1
+    },
+    {
+      "name": "ActivateBuss__10cSoundBuss",
+      "address": "0x8015e3bc",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "UpdateBussEntry__10cSoundBussP10SoundEntry",
+      "address": "0x8015e3f4",
+      "size": 328,
+      "binding": 1
+    },
+    {
+      "name": "RetroFit__10cSoundBussP10SoundEntry",
+      "address": "0x8015e53c",
+      "size": 292,
+      "binding": 1
+    },
+    {
+      "name": "InsertSoundBus__10cSoundBussP9BussEventi",
+      "address": "0x8015e660",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "IncrementClock__10cSoundBussf",
+      "address": "0x8015e6c4",
+      "size": 176,
+      "binding": 1
+    },
+    {
+      "name": "DeactivateBuss__10cSoundBuss",
+      "address": "0x8015e774",
+      "size": 44,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "memset": "0x80266778",
+    "MathFunRandomI64__Fxx": "0x801339dc",
+    "MathFunRandomRealSigned__Fff": "0x80133ac0",
+    "memcpy": "0x802665e8"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "cSoundBuss.cpp",
+  "original_file_index": 1417
+}

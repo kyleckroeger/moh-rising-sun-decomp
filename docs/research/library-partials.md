@@ -14,8 +14,8 @@ No compiler flags changed.
 | Mixer busses and EA sound driver | `mix_*`, `sound_snddrv`, `sound_salloc`, `sound_spktplay` |
 | Pathfinder music player, EA runtime, animation pools | `sound_path_*`, `ea_filesysopts`, `ea_exit`, `eagl_anim_MemoryPoolManager` |
 
-This batch left `mix_row`, `sound_spktplay_create` and `ea_ipad` partial.
-[`mix_row`](sound-controls.md#buses-and-system-options) and
+This batch left `sound_cSoundBuss`, `sound_spktplay_create` and `ea_ipad` partial.
+[`sound_cSoundBuss`](sound-controls.md#buses-and-system-options) and
 [`iPAD_restore`](card-interface-lifecycle.md) now match.
 
 ## What the instructions show
