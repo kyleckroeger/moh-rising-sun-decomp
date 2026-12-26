@@ -1,0 +1,276 @@
+{
+  "id": "geometry_world_volume",
+  "source": "src/geometry/world_volume.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801403c4",
+      "size": 2268
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a83a4",
+      "size": 60
+    },
+    {
+      "name": ".gnu.linkonce.t.TestCollisionWithSubVolumes__H1Z7CVolBox_C12CWorldVolumeRCX01R10CCollisionb_10EClsnState",
+      "address": "0x802896d4",
+      "size": 316,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.TestCollisionWithSubVolumes__H1Z10CVolSphere_C12CWorldVolumeRCX01R10CCollisionb_10EClsnState",
+      "address": "0x80289810",
+      "size": 316,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.TestCollisionWithSubVolumes__H1Z11CVolCapsule_C12CWorldVolumeRCX01R10CCollisionb_10EClsnState",
+      "address": "0x8028994c",
+      "size": 316,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.TestCollisionWithSubVolumes__H1Z6CLine3_C12CWorldVolumeRCX01R10CCollisionb_10EClsnState",
+      "address": "0x80289a88",
+      "size": 316,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.TestCollisionWithSubVolumes__H1Z9CVolFiber_C12CWorldVolumeRCX01R10CCollisionb_10EClsnState",
+      "address": "0x80289bc4",
+      "size": 316,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.TestCollisionWithSubVolumes__H1Z15CAnimatedVolume_C12CWorldVolumeRCX01R10CCollisionb_10EClsnState",
+      "address": "0x80289d00",
+      "size": 316,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.12CWorldVolume",
+      "address": "0x802e97e0",
+      "size": 176,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "__12CWorldVolumei",
+      "address": "0x801403c4",
+      "size": 768,
+      "binding": 1
+    },
+    {
+      "name": "_._12CWorldVolume",
+      "address": "0x801406c4",
+      "size": 188,
+      "binding": 1
+    },
+    {
+      "name": "AddSubVolume__12CWorldVolumeRC10CCDBObject",
+      "address": "0x80140780",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "RemoveSubVolume__12CWorldVolumeRC10CCDBObject",
+      "address": "0x801407f0",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "RemoveSubVolume__12CWorldVolumeGQ23dwit9list_iter1ZPC10CCDBObject",
+      "address": "0x8014085c",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "UpdateExtents__12CWorldVolume",
+      "address": "0x801408c4",
+      "size": 456,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C12CWorldVolumeRC7IVolumeR10CCollisionb",
+      "address": "0x80140a8c",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C12CWorldVolumeRC7CVolBoxR10CCollisionb",
+      "address": "0x80140aec",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C12CWorldVolumeRC10CVolSphereR10CCollisionb",
+      "address": "0x80140b0c",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C12CWorldVolumeRC11CVolCapsuleR10CCollisionb",
+      "address": "0x80140b2c",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C12CWorldVolumeRC6CLine3R10CCollisionb",
+      "address": "0x80140b4c",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C12CWorldVolumeRC9CVolFiberR10CCollisionb",
+      "address": "0x80140b6c",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C12CWorldVolumeRC15CAnimatedVolumeR10CCollisionb",
+      "address": "0x80140b8c",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C12CWorldVolumeRC10CCSGVolumeR10CCollisionb",
+      "address": "0x80140bac",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "GetExtents__C12CWorldVolumeR8CVector3T1",
+      "address": "0x80140c0c",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C12CWorldVolumeRC10CCDBObjectR10CCollisionb",
+      "address": "0x80140c78",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C12CWorldVolumeRC12CWorldVolumeR10CCollisionb",
+      "address": "0x80140c80",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C12CWorldVolumeRC8CVector3R10CCollisionb",
+      "address": "0x80140c88",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C12CWorldVolumeRC6CPlaneR10CCollisionb",
+      "address": "0x80140c90",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C12CWorldVolumeRC9CTriangleR10CCollisionb",
+      "address": "0x80140c98",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "TestCollisionWithSubVolumes__H1Z7CVolBox_C12CWorldVolumeRCX01R10CCollisionb_10EClsnState",
+      "address": "0x802896d4",
+      "size": 316,
+      "binding": 1
+    },
+    {
+      "name": "TestCollisionWithSubVolumes__H1Z10CVolSphere_C12CWorldVolumeRCX01R10CCollisionb_10EClsnState",
+      "address": "0x80289810",
+      "size": 316,
+      "binding": 1
+    },
+    {
+      "name": "TestCollisionWithSubVolumes__H1Z11CVolCapsule_C12CWorldVolumeRCX01R10CCollisionb_10EClsnState",
+      "address": "0x8028994c",
+      "size": 316,
+      "binding": 1
+    },
+    {
+      "name": "TestCollisionWithSubVolumes__H1Z6CLine3_C12CWorldVolumeRCX01R10CCollisionb_10EClsnState",
+      "address": "0x80289a88",
+      "size": 316,
+      "binding": 1
+    },
+    {
+      "name": "TestCollisionWithSubVolumes__H1Z9CVolFiber_C12CWorldVolumeRCX01R10CCollisionb_10EClsnState",
+      "address": "0x80289bc4",
+      "size": 316,
+      "binding": 1
+    },
+    {
+      "name": "TestCollisionWithSubVolumes__H1Z15CAnimatedVolume_C12CWorldVolumeRCX01R10CCollisionb_10EClsnState",
+      "address": "0x80289d00",
+      "size": 316,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "DWI_allocalign": "0x801a8744",
+    "DWI_free": "0x801a8894",
+    "__builtin_delete": "0x801a8990",
+    "SwapOrder__10CCollision": "0x80134070",
+    "__10CCollisionRC10CCollision": "0x80133c24",
+    "ClearContacts__10CCollision": "0x8013434c",
+    "__as__10CCollisionRC10CCollision": "0x80133d84",
+    "__apl__10CCollisionRC10CCollision": "0x80133eb8",
+    "_._10CCollision": "0x80133d10"
+  },
+  "discarded_functions": [
+    "RemovedFunction1__FRC12CWorldVolume",
+    "RemovedFunction2__FRC12CWorldVolume"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "world_volume.cpp",
+  "original_file_index": 1329,
+  "weak_copies": [
+    "_vt.7IVolume",
+    "Create__C7IVolume",
+    "TransformedCopy__7IVolumeRC7IVolumeRC7CMatrix",
+    "TestVisibility__C7IVolumeR12CDrawContext",
+    "GetRadius__C7IVolume",
+    "SetRadius__7IVolumef",
+    "_._7IVolume",
+    "TestCollision__C7IVolumeRC7IVolumeR10CCollisionb",
+    "TestCollision__C7IVolumeRC7CVolBoxR10CCollisionb",
+    "TestCollision__C7IVolumeRC10CVolSphereR10CCollisionb",
+    "TestCollision__C7IVolumeRC11CVolCapsuleR10CCollisionb",
+    "TestCollision__C7IVolumeRC10CCDBObjectR10CCollisionb",
+    "TestCollision__C7IVolumeRC9CVolFiberR10CCollisionb",
+    "TestCollision__C7IVolumeRC15CAnimatedVolumeR10CCollisionb",
+    "TestCollision__C7IVolumeRC12CWorldVolumeR10CCollisionb",
+    "TestCollision__C7IVolumeRC8CVector3R10CCollisionb",
+    "TestCollision__C7IVolumeRC6CLine3R10CCollisionb",
+    "TestCollision__C7IVolumeRC6CPlaneR10CCollisionb",
+    "TestCollision__C7IVolumeRC9CTriangleR10CCollisionb",
+    "GetExtents__C7IVolumeR8CVector3T1"
+  ]
+}
