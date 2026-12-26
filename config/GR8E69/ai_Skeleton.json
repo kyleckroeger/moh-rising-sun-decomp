@@ -1,18 +1,22 @@
 {
-  "id": "ai_SkeletonPartition",
-  "source": "src/eala/SkeletonPartition.cpp",
+  "id": "ai_Skeleton",
+  "source": "src/eala/Skeleton.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
     "include/newlib",
+    "include/dolphin-sdk",
     "include/stlport-runtime",
     "include/stlport-containers",
     "include/game-containers"
@@ -22,7 +26,12 @@
     {
       "name": ".text",
       "address": "0x80082008",
-      "size": 1188
+      "size": 2740
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029b4a0",
+      "size": 76
     }
   ],
   "functions": [
@@ -97,6 +106,72 @@
       "address": "0x800823b4",
       "size": 248,
       "binding": 1
+    },
+    {
+      "name": "GetJointIndex__CQ34EALA9Character8SkeletonQ44EALA9Character8Skeleton10TYPE_JOINT",
+      "address": "0x800824ac",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "Bind__Q34EALA9Character8SkeletonGQ34EALA8Resourcet7Pointer1ZQ34EALA9Character12SkeletonData",
+      "address": "0x800824d0",
+      "size": 352,
+      "binding": 1
+    },
+    {
+      "name": "FindAttachPoint__Q34EALA9Character8SkeletonPCc",
+      "address": "0x80082630",
+      "size": 116,
+      "binding": 1
+    },
+    {
+      "name": "FindJoint__CQ34EALA9Character8SkeletonPCc",
+      "address": "0x800826a4",
+      "size": 68,
+      "binding": 1
+    },
+    {
+      "name": "FindJoint__CQ34EALA9Character8SkeletonUi",
+      "address": "0x800826e8",
+      "size": 68,
+      "binding": 1
+    },
+    {
+      "name": "IsJointBvExcluded__CQ34EALA9Character8Skeletoni",
+      "address": "0x8008272c",
+      "size": 68,
+      "binding": 1
+    },
+    {
+      "name": "PrepForSkinning__Q34EALA9Character8Skeleton",
+      "address": "0x80082770",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "GetBoundingVolume__CQ34EALA9Character8SkeletonR6COORD3T1",
+      "address": "0x800827a4",
+      "size": 508,
+      "binding": 1
+    },
+    {
+      "name": "SetStillPose__Q34EALA9Character8SkeletonPCQ44EALA9Character8Skeleton9Partition",
+      "address": "0x800829a0",
+      "size": 156,
+      "binding": 1
+    },
+    {
+      "name": "GetStillPose__Q34EALA9Character8SkeletonPf",
+      "address": "0x80082a3c",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "StorePose__Q34EALA9Character8SkeletonPf",
+      "address": "0x80082a68",
+      "size": 84,
+      "binding": 1
     }
   ],
   "externals": {
@@ -110,7 +185,18 @@
     "_49_GLOBAL_.N.__Q44EALA9Character8Skeleton9Partition.g_pCurrentPartition": "0x802c2168",
     "_vt.Q34EALA9Character8Skeleton": "0x802e3028",
     "_12EAGLInternal.EAGLFree": "0x802d2e0c",
-    "__builtin_delete": "0x801a8990"
+    "__builtin_delete": "0x801a8990",
+    "_12EAGLInternal.EAGLMalloc": "0x802d2e08",
+    "FindAttachPoint__CQ34EALA9Character12SkeletonDataPCc": "0x80083adc",
+    "FindJoint__CQ34EALA9Character12SkeletonDataUi": "0x800838d8",
+    "IsJointBvExcluded__Q34EALA9Character12SkeletonDatai": "0x80084168",
+    "PrepForSkinning__Q34EALA9Character12SkeletonDataPQ24EAGL9Transform": "0x80083c4c",
+    "__Q34EALA9Character10PoseBuffer": "0x8008a734",
+    "GetStillPose__CQ28EAGLAnim8SkeletonPfPCQ28EAGLAnim8BoneMask": "0x801ec810",
+    "PoseSQTToLocal__Q28EAGLAnim8SkeletonPfPQ24EAGL9TransformPQ28EAGLAnim8BoneMask": "0x801ec0c0",
+    "PoseLocalToGlobal__Q28EAGLAnim8SkeletonPQ24EAGL9TransformT1PQ28EAGLAnim8BoneMask": "0x801ec240",
+    "_._Q34EALA9Character10PoseBuffer": "0x8008a77c",
+    "PoseSQTToGlobal__Q28EAGLAnim8SkeletonPfPQ24EAGL9TransformPQ28EAGLAnim8BoneMask": "0x801ec620"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

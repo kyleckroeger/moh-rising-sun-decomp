@@ -497,10 +497,10 @@ class CharacterRuntime(unittest.TestCase):
             self.paired(unit, pool, [unit.removesuffix("Pool")])
 
     def test_bounds(self):
-        self.paired("SkeletonBounds", bounds, [False, True])
+        self.paired("Skeleton", bounds, [False, True])
 
     def test_bind(self):
-        self.paired("SkeletonBind", bind, [False, True])
+        self.paired("Skeleton", bind, [False, True])
 
     def test_serialized_ranges(self):
         self.paired("SerializeInput", ranges)
