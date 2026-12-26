@@ -2,17 +2,24 @@
   "id": "ai_AIPlayerDoodad",
   "source": "src/ai/AIPlayerDoodad.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
@@ -23,8 +30,8 @@
     },
     {
       "name": ".rodata",
-      "address": "0x802a1eb0",
-      "size": 52
+      "address": "0x802a1dec",
+      "size": 248
     },
     {
       "name": ".gnu.linkonce.d._vt.15CAIPlayerDoodad",
@@ -72,16 +79,16 @@
     }
   ],
   "externals": {
+    "__9CAIDoodad": "0x800d73f8",
+    "_._9CAIDoodad": "0x800d7414",
     "DWI_alloc": "0x801a8670",
-    "GetAIObject__C21CAIFilterPlayerObject": "0x800d9884",
-    "Init__15CAIPlayerObject": "0x800dd17c",
-    "Init__9CAIDoodad": "0x800d7448",
+    "__21CAIFilterPlayerObjectP8BSObject": "0x800d95cc",
     "LinkGameObject__15CAIFilterObjectPv": "0x800d8e9c",
+    "Init__9CAIDoodad": "0x800d7448",
     "SetOneTimeVars__21CAIFilterPlayerObject": "0x800d9694",
     "UpdateManualUpdateVars__21CAIFilterPlayerObject": "0x800d97c8",
-    "_._9CAIDoodad": "0x800d7414",
-    "__21CAIFilterPlayerObjectP8BSObject": "0x800d95cc",
-    "__9CAIDoodad": "0x800d73f8"
+    "GetAIObject__C21CAIFilterPlayerObject": "0x800d9884",
+    "Init__15CAIPlayerObject": "0x800dd17c"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

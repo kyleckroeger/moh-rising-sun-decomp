@@ -137,13 +137,13 @@ pool_\address:
 .endm
 
 
-.irp addr, 8029e308, 8029eaa8, 802a13a8, 802a14d8, 802a23d0, 802a29d8
+.irp addr, 8029e308, 8029eaa8, 802a13a8, 802a14d8, 802a29d8
     pool \addr, BadAlloc, Memory, Buffer, MorphOps, Volume
 .endr
-.irp addr, 802a2af0, 802a2da4, 802a2f5c, 802a30ac, 802a3264, 802a33d8, 802a35b4
+.irp addr, 802a2af0, 802a2da4, 802a2f5c, 802a30ac, 802a33d8, 802a35b4
     pool \addr, BadAlloc, Memory, Buffer, MorphOps, Volume
 .endr
-.irp addr, 802a36a0, 802a3fd4, 802a4200, 802a46d8, 802a4afc, 802a4cd8
+.irp addr, 802a4200, 802a46d8, 802a4afc
     pool \addr, BadAlloc, Memory, Buffer, MorphOps, Volume
 .endr
 .irp addr, 802a7588, 802a9f00, 802a9ff0
@@ -168,10 +168,10 @@ pool_\address:
 .endr
 
 
-.irp addr, 8029dd10, 802a18a0, 802a2150, 802a3780, 802a38bc, 802a39f4, 802a3b2c, 802a3c68
+.irp addr, 8029dd10, 802a18a0, 802a2150
     pool \addr, BadAlloc, Memory, Buffer, MorphOps, Volume, CrcHeader
 .endr
-.irp addr, 802a3da4, 802a6318, 802a6ad0, 802a6e40, 802a92a0
+.irp addr, 802a6318, 802a6ad0, 802a6e40, 802a92a0
     pool \addr, BadAlloc, Memory, Buffer, MorphOps, Volume, CrcHeader
 .endr
 
@@ -197,10 +197,8 @@ pool 8029b3ac, BadAlloc, Buffer, MorphOps, CrcHeader
 pool 8029d088, BadAlloc, Memory
 pool 8029d480, BadAlloc, Memory, Buffer, MorphOps, Sphere, Frustum
 pool 8029f680, BadAlloc, Memory, Buffer, MorphOps, Sphere, Frustum
-pool 802a28e8, BadAlloc, Memory, Sphere, Buffer, MorphOps, Frustum, RightHand
 pool 802a8980, BadAlloc, BadAlloc
 pool 8029b494, BadAlloc, BadAlloc, Buffer
-pool 802a2be0, BadAlloc
 pool 802b739c, BadAlloc, Buffer, BadAlloc, CrcHeader, BadAlloc
 pool 802a87f4, BadAlloc, Buffer, MorphOps, Volume, CrcHeader
 pool 80299d60, BadAlloc, Buffer, MorphOps, Memory, Sphere
@@ -212,7 +210,6 @@ pool 8029e6b8, BadAlloc, Buffer, MorphOps, Memory, CrcHeader, Volume, AnimationB
 pool 80299ea0, BadAlloc, Buffer, MorphOps, CrcHeader, Memory
 pool 802b5c58, BadAlloc, Buffer, MorphOps, CrcHeader, Camera, LightBlock
 pool 8029a290, BadAlloc, Buffer, Memory, CrcHeader
-pool 802a1d28, BadAlloc, Memory, Buffer, MorphOps, Volume, Memory, BadAlloc, Buffer, MorphOps, Volume
 pool 802adc78, BadAlloc, Memory, Buffer, MorphOps, Volume, FrontEnd, FESimpleImage, FEImage, FEGroup
 pool 802a40a0, BadAlloc, Memory, Buffer, MorphOps, CrcHeader
 pool 802a811c, BadAlloc, Memory, Sphere, Buffer, MorphOps
@@ -260,7 +257,7 @@ pool 802bdafc, MorphOps
 pool 802ad000, Sphere, Buffer, MorphOps, Frustum, RightHand, CrcHeader, FrontEnd, FESimpleImage, FEImage
 pool 802a0d2c, Volume, CrcHeader
 
-.irp addr, 802a1eec, 802a1fb4, 802a4dec
+.irp addr, 802a4dec
     pool \addr, Memory, BadAlloc, Buffer, MorphOps, Volume
 .endr
 
@@ -281,7 +278,6 @@ pool 8029a030, Memory, BadAlloc, Sphere, Frustum, Buffer, MorphOps, CrcHeader
 pool 802a84e4, Memory, BadAlloc, Sphere, CrcHeader
 pool 8029aaac, Memory, Buffer, MorphOps, Sphere, Frustum, CrcHeader, Camera
 pool 802a8720, Memory, Sphere, BadAlloc, Buffer, MorphOps
-pool 8029d390, Memory, Sphere, BadAlloc, Buffer, MorphOps, Frustum, RightHand
 pool 802b4d34, Memory, Sphere, Buffer, MorphOps, Frustum, RightHand
 
 .irp addr, 80297100, 802972e8, 8029736c, 802974f0, 80297530, 80297824, 802979b4, 80297ab0

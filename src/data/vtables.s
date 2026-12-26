@@ -1199,26 +1199,6 @@ begin_table _vt.9CAIObject
     method __pure_virtual
 end_table _vt.9CAIObject
 
-begin_table _vt.15CAIPlayerObject
-    method _._15CAIPlayerObject
-    method AsAISoldierObject__9CAIObject
-    method AsAIPlayerObject__15CAIPlayerObject
-    method AsAITankObject__9CAIObject
-    method PreUpdate__15CAIPlayerObject
-    method Update__15CAIPlayerObjectf
-    method UpdateFromGameObject__15CAIPlayerObjectP16IMovingSceneNode
-    method OnStateChange__9CAIObject17EAIHighLevelStateT1
-    method OnDeath__9CAIObject
-    method SetupTargetMatchList__9CAIObjectP14aistatus_matchi
-    method ChooseTarget__9CAIObjectf
-    method IsCrouching__C15CAIPlayerObject
-    method IsPlayer__C15CAIPlayerObject
-    method GetLookDirection__15CAIPlayerObjectR8CVector3T1
-    method GetAIValueByName__9CAIObjectPCc
-    method IsObjectInLineOfSight__9CAIObjectRC8CVector3fbPC9CAITarget
-    method GetSceneNode__15CAIPlayerObject
-end_table _vt.15CAIPlayerObject
-
 begin_table _vt.16CAISoldierObject
     method _._16CAISoldierObject
     method AsAISoldierObject__16CAISoldierObject

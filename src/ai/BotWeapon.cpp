@@ -1,5 +1,10 @@
 // AI-assisted reconstruction from GR8E69. See docs/Behaviors.md.
-#include "AIBot.h"
+#include "profile.h"
+#include "DwiContainers.h"
+#include "Sphere.h"
+#include <map>
+#include "GameObjects.h"
+#include "BotWeapon.h"
 #include "Weapon.h"
 
 static SGraphPair ShotGun_RangeData[] = {{6, 2}, {35, 0}};
@@ -56,4 +61,21 @@ void CBotWeapon::Init(CWeapon *input, CBotCharacter *character) {
         rangeGraph.Set(SMG_IdealRange, 2);
         break;
     }
+}
+
+float CBotWeapon::RateWeapon(CWeapon *input, float distance) {
+    if (!weapon)
+        return -1.0f;
+    float distanceRating = distanceGraph.GetValue(distance);
+    int loaded = input->loadedAmmo;
+    unsigned int total = input->reserveAmmo + loaded;
+    float ammo = ammoGraph.GetValue(total * (1.0f / 60.0f) * input->properties->refireRate);
+    float score = distanceRating * ammo * preference;
+    rating = score;
+    ammoRating = ammo;
+    return score;
+}
+
+float CBotWeapon::GetIdealRange(CBotCharacter *character) {
+    return rangeGraph.GetValue(character->field48);
 }

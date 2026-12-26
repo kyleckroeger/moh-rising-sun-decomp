@@ -2278,7 +2278,7 @@ a map from action index to script object. Verified: all function bodies, and the
 numbers 316 (no such action), 317 and 336 sent by `StartAction`. Inferred: member names,
 and the small scope object that saves and restores the allocation id. The original's
 initializer registers no destructor for the two maps, while a file-scope map here would, so
-[startup_ScriptedGag.cpp](../src/startup/startup_ScriptedGag.cpp) constructs them in place.
+[ai_ScriptedGag.cpp](../src/startup/ai_ScriptedGag.cpp) constructs them in place.
 The unreferenced "Trying to unregister" string is not reconstructed.
 
 ## Movement, grenade selection and held items

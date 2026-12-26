@@ -153,7 +153,7 @@ class GameplayGeometry(unittest.TestCase):
             return r.trace
 
         for count, limit in ((0, 2), (3, 1), (3, 3), (1, 3)):
-            calls = self.check('ai_FloodConnected', run, count, limit)
+            calls = self.check('ai_FloodSearch', run, count, limit)
             self.assertEqual([c[1] for c in calls[1:]], [2, 16, 3][:min(count, limit)])
 
     def test_retreat(self):
