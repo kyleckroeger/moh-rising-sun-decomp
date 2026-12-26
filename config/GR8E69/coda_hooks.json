@@ -1,6 +1,6 @@
 {
   "id": "coda_hooks",
-  "source": "src/sound/ea/coda_hooks.cpp",
+  "source": "src/sound/ea/coda.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [

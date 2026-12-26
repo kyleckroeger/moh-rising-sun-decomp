@@ -1,6 +1,6 @@
 {
   "id": "sound_sfir_coeffs",
-  "source": "src/sound/ea/sfir_coeffs.cpp",
+  "source": "src/sound/ea/sfir.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [

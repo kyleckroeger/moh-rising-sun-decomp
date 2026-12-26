@@ -167,7 +167,7 @@ Each row omits its starting point and includes its endpoint. The Q36
 recurrence steps by 1/400 dB. All 3,360 unsigned coefficients agree
 with `floor(32768 * 10^(-attenuation_dB / 20))`.
 
-The [pitch conversion](../src/sound/ea/scalcpitch.cpp) uses a fractional
+The [pitch conversion](../src/sound/ea/sclcptch.cpp) uses a fractional
 octave in 256 steps. The assembly uses a Q30 recurrence and saturates
 the final byte. The XA scale factors are signed nibbles multiplied by
 successive powers of two from 4096 down to 1, then three unused zero

@@ -1,13 +1,11 @@
 {
   "id": "sound_sx87d16",
-  "source": "src/sound/ea/sx87d16.cpp",
+  "source": "src/sound/ea/sx87d16.c",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
     "-O2",
     "-G8",
-    "-fno-exceptions",
-    "-fno-implicit-templates",
     "-fno-strength-reduce"
   ],
   "include_dirs": [

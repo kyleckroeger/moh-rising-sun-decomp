@@ -1,6 +1,6 @@
 {
   "id": "sound_slib_calcvol",
-  "source": "src/sound/ea/slib_calcvol.cpp",
+  "source": "src/sound/ea/slib.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [

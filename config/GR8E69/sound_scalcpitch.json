@@ -1,6 +1,6 @@
 {
   "id": "sound_scalcpitch",
-  "source": "src/sound/ea/scalcpitch.cpp",
+  "source": "src/sound/ea/sclcptch.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [

@@ -1,13 +1,11 @@
 {
   "id": "sound_scrsfl",
-  "source": "src/sound/ea/scrsfl.cpp",
+  "source": "src/sound/ea/scrsfl.c",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
     "-O2",
     "-G0",
-    "-fno-exceptions",
-    "-fno-implicit-templates",
     "-fno-strength-reduce"
   ],
   "include_dirs": [

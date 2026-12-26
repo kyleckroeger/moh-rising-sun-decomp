@@ -1,6 +1,6 @@
 {
   "id": "svecreal_mode",
-  "source": "src/sound/ea/svecreal_mode.cpp",
+  "source": "src/sound/ea/svecreal.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
