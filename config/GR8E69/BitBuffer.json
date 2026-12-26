@@ -1,18 +1,25 @@
 {
-  "id": "game_BitBuffer",
+  "id": "BitBuffer",
   "source": "src/game/BitBuffer.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
@@ -20,6 +27,11 @@
       "name": ".text",
       "address": "0x80172020",
       "size": 600
+    },
+    {
+      "name": ".data",
+      "address": "0x802c52d0",
+      "size": 20
     }
   ],
   "functions": [
@@ -67,22 +79,8 @@
     }
   ],
   "externals": {
-    "g_pCurrentReader": "0x802c52d0",
-    "g_pCurrentWriter": "0x802c52d4",
-    "g_uRBitsLeft": "0x802c52e0",
-    "g_uRByte": "0x802c52d8",
-    "g_uWBitsLeft": "0x802c52e1",
-    "g_uWByte": "0x802c52dc",
     "memset": "0x80266778"
   },
-  "local_externals": [
-    "g_pCurrentReader",
-    "g_pCurrentWriter",
-    "g_uRBitsLeft",
-    "g_uRByte",
-    "g_uWBitsLeft",
-    "g_uWByte"
-  ],
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "BitBuffer.cpp",

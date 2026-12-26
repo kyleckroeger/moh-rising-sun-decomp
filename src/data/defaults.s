@@ -205,12 +205,6 @@ storage g_bCoopFullscreen
 storage g_autoPlayDemoMovie
 storage g_slowMohTimer
 storage g_pSlowMohBSObject
-storage g_pCurrentReader
-storage g_pCurrentWriter
-storage g_uRByte
-storage g_uWByte
-storage g_uRBitsLeft, 1
-storage g_uWBitsLeft, 1
 storage g_pAlliedIcon
 storage g_pJapaneseIcon
 storage g_pSmallAlliedIcon

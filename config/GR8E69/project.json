@@ -2221,7 +2221,7 @@
     "ai_StateCtor.json",
     "ai_StateA.json",
     "ai_StateB.json",
-    "game_BitBuffer.json",
+    "BitBuffer.json",
     "game_sys_memory_dwi.json",
     "scene_StaticFactoryMeshData.json",
     "compartment_instance_storage.json",

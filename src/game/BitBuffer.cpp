@@ -1,6 +1,6 @@
-// A fragment of the original BitBuffer.cpp: a 2048-byte buffer read and written a bit at a time. Names
+// AI-assisted reconstruction from GR8E69 BitBuffer.cpp: a 2048-byte buffer read and written a bit at a time. Names
 // come from the symbol table. The current reader and writer and their positions are the file's private
-// statics, reached here as externals.
+// statics.
 #include <string.h>
 
 class BitBuffer {
@@ -15,12 +15,12 @@ class BitBuffer {
     char data[2048];
 };
 
-extern BitBuffer *g_pCurrentReader;
-extern BitBuffer *g_pCurrentWriter;
-extern unsigned int g_uRByte;
-extern unsigned int g_uWByte;
-extern unsigned char g_uRBitsLeft;
-extern unsigned char g_uWBitsLeft;
+static BitBuffer *g_pCurrentReader = 0;
+static BitBuffer *g_pCurrentWriter = 0;
+static unsigned int g_uRByte = 0;
+static unsigned int g_uWByte = 0;
+static unsigned char g_uRBitsLeft = 0;
+static unsigned char g_uWBitsLeft = 0;
 
 void BitBuffer::SaveBegin() {
     g_pCurrentWriter = this;
