@@ -43,23 +43,23 @@ int FESlotPool::Free(unsigned char *p) {
 unsigned char *FEMultiPool::Alloc(unsigned long size) {
     if (!size) return 0;
     FESlotPool *pool;
-    for (pool = (FESlotPool *)head; pool; pool = (FESlotPool *)pool->next) {
+    for (pool = (FESlotPool *)pools.head; pool; pool = (FESlotPool *)pool->next) {
         if (pool->blockSize == size) break;
     }
     if (!pool) {
         pool = new ("source/FEngine/FESlotPool.cpp:93") FESlotPool(size);
-        AddNode(0, pool);
+        pools.AddNode(0, pool);
     }
     return pool->Alloc();
 }
 void FEMultiPool::Free(unsigned char *p) {
     if (p) {
         FESlotPool *pool;
-        for (pool = (FESlotPool *)head; pool; pool = (FESlotPool *)pool->next) {
+        for (pool = (FESlotPool *)pools.head; pool; pool = (FESlotPool *)pool->next) {
             if (pool->Free(p)) break;
         }
         if (pool->nodes.count == 0) {
-            RemNode(pool);
+            pools.RemNode(pool);
             delete pool;
         }
     }

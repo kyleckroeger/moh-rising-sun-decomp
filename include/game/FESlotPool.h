@@ -8,15 +8,19 @@ extern "C" void *memset(void *, int, unsigned int);
 
 #include "FESlotNode.h"
 
+#ifdef GAME_WHOLE_FILE
 inline FESlotNode::FESlotNode(unsigned short size) : blockSize(size), used(0), blocks(0) {
     blocks = (unsigned char *)DWI_alloc("source/FEngine/FESlotPool.h:38", size * 32, 256);
     memset(mask, 0, 4);
 }
+#endif
 
 #include "FESlotPoolBase.h"
 
-class FEMultiPool : public FEMinList {
+// Holds its list of FESlotPools as a member: the image has no table for this class.
+class FEMultiPool {
   public:
+    FEMinList pools;
     unsigned char *Alloc(unsigned long);
     void Free(unsigned char *);
 };

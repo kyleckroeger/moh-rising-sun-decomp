@@ -3,6 +3,8 @@
 #include "FEHash.h"
 #include <string.h>
 
+FEStringLabelCallback *FEString::pLabelCallback = 0;
+
 extern "C" void *DWI_alloc(const char *, int, int);
 
 FEString::FEString(const FEString &other, bool deep) : FEObject(other, deep), label(0), text(other.text) {

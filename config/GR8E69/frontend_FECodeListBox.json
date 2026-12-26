@@ -32,6 +32,11 @@
       "name": ".rodata",
       "address": "0x80297190",
       "size": 284
+    },
+    {
+      "name": ".data",
+      "address": "0x802c1730",
+      "size": 4
     }
   ],
   "functions": [
@@ -103,10 +108,10 @@
     }
   ],
   "externals": {
+    "DefaultSelectCallback__13FECodeListBoxP13FECodeListBox": "0x8004691c",
     "__8FEObject": "0x8004ff9c",
     "_vt.13FECodeListBox": "0x802e1140",
     "__7FEColorUl": "0x800566b4",
-    "_13FECodeListBox.mpDefaultCallback": "0x802c1730",
     "__8FEObjectRC8FEObjectb": "0x8005002c",
     "__builtin_vec_delete": "0x801a89b0",
     "AllocateString__13FECodeListBox": "0x8004698c",

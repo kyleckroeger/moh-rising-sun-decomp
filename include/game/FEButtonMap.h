@@ -20,4 +20,6 @@ class FEButtonMap {
     void ComputeButtonLocation(FEObject *, FEGameInterface *, FEVector2 &);
     void SetCount(unsigned long);
 };
+// The message for each direction of GetButtonFrom.
+extern unsigned long FEDirection_Message[];
 #endif
