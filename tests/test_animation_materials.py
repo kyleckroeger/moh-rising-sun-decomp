@@ -147,7 +147,7 @@ class AnimationMaterials(unittest.TestCase):
             r.call('ApplyMotion__Q34EALA9Character13Choreographer', OBJ)
             return r.rf(DATA + 64, 8), r.trace
 
-        pose, events = self.check('ai_ChoreoMotion', apply)
+        pose, events = self.check('ai_Choreographer', apply)
         self.assertEqual(pose, (0, 0, 0, 1, 0, 0, 0, 1))
         self.assertEqual(len(events), 1)
 

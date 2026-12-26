@@ -10,8 +10,11 @@ extern "C" int SHAPE_size(void *shape);
 struct ShapeFile {
     unsigned char unknown00[8];
     int count;
-    unsigned char unknown0c[8];
-    int firstOffset;
+    unsigned int unknown0c;
+    struct Entry {
+        char name[4]; // Not terminated.
+        unsigned int offset;
+    } entries[1]; // count of them; each shape is at its offset from the file's start.
 
     SHAPE *Shape(int index) { return (SHAPE *)((char *)this + ((int *)this)[5 + 2 * index]); }
 };

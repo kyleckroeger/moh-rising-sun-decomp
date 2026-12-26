@@ -509,13 +509,13 @@ class CharacterRuntime(unittest.TestCase):
         self.paired("SerializeInput", hash_name, [b"", b"SequenceOperator", b"\xffname\x80"])
 
     def test_authored(self):
-        self.paired("ChoreoState", authored, [None, "", "idle"])
+        self.paired("Choreographer", authored, [None, "", "idle"])
 
     def test_constructor(self):
-        self.paired("ChoreoInit", initialize, [0, 0xa5])
+        self.paired("Choreographer", initialize, [0, 0xa5])
 
     def test_eval(self):
-        self.paired("ChoreoEval", evaluate, [(0, 0.125, 0), (1, 0.875, 1),
+        self.paired("Choreographer", evaluate, [(0, 0.125, 0), (1, 0.875, 1),
                                              (1, 0.5, 0.75), (0, 0.5, 0.25)], partial=True)
 
     def test_state_files(self):

@@ -172,7 +172,7 @@ pool_\address:
     pool \addr, BadAlloc, Memory, Buffer, MorphOps, Volume, CrcHeader
 .endr
 
-.irp addr, 80299500, 8029b194, 8029b2d0, 802a7730
+.irp addr, 80299500, 8029b194, 802a7730
     pool \addr, BadAlloc, CrcHeader
 .endr
 
