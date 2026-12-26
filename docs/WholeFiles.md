@@ -85,6 +85,7 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `CParticleSystem::SetSystemAcceleration` in `particlesystem.cpp` | A second copy of `SetSystemInitialVelocity`'s two constants. Frontline has the function. |
 | `freopen` in `MallocInit.cpp` | The same: the startup function is `_GLOBAL_.I.freopen`. Nothing else in the game defines it. |
 | `RCMP::RemovedFunction` in `avplayer.cpp` | One more unsigned conversion constant between those of `GetFrame` and `IsTimeForDecode`. |
+| `RemovedFunction` in `subtitlevd.cpp` | `0, 0.8`, a signed conversion constant and `640, 480, 20, 0.75` between the constants of `CreateWrappedStrings` and `Draw`. |
 | `RemovedFunction` in `font.cpp` | The unsigned conversion constant and a `0.5f` between `DrawText`'s and `GetRenderedSize`'s constants. Frontline has `DrawTextCentered` there. |
 | `RemovedFunction1` and `RemovedFunction2` in `LoadImage.cpp` | `0.5, -0.5, 0, 1, -0.5, 0, 1, 0.5` before `LoadGameConfigFile`'s string. |
 | `RemovedShapeTypeName` in `sprite.cpp` | Eleven names from `"SHP_TYPE_4BPP"` to `"SHP_TYPE_UNKNOWN"` before the constructor's message. |

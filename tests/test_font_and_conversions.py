@@ -196,7 +196,7 @@ class FontAndConversions(unittest.TestCase):
     def test_subtitle_hotspot_width_and_fallback(self):
         for shapes, index, width in ((True, 0, -35), (False, 0, 2**31), (True, 1, 2**31)):
             with self.subTest(shapes=shapes, index=index):
-                for path in (None, self.path('ea_subtitle_wrap')):
+                for path in (None, self.path('ea_subtitlevd')):
                     result = self.subtitle(path, False, False, True, True, coordinates=(12, 7, -23, 40),
                                            shape_index=index, shapes=shapes)
                     self.assertEqual(result, ([('narrow', BUFFER, TEXT, width)], BUFFER if index == 0 else 0,
@@ -209,5 +209,5 @@ class FontAndConversions(unittest.TestCase):
                     trace = [('wide' if wide else 'narrow', BUFFER, TEXT, 38 if pair else 2**31)]
                     expected = (trace if valid else [], BUFFER, TEXT if valid else 0,
                                 BUFFER if owned and valid else 0)
-                    for path in (None, self.path('ea_subtitle_wrap')):
+                    for path in (None, self.path('ea_subtitlevd')):
                         self.assertEqual(self.subtitle(path, wide, owned, pair, valid), expected)

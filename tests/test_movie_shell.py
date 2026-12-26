@@ -188,7 +188,7 @@ class MovieShellTests(unittest.TestCase):
             self.assertEqual(r.rd(addr("g_beginEndNestLevel")), 1)
 
     def test_subtitle_layout(self):
-        for r in self.machines("ea_subtitle_draw"):
+        for r in self.machines("ea_subtitlevd"):
             r.wr(OBJ + 16, TABLE, FONT, 0)
             r.wr(FONT + 32, 0x12345678)
             r.wf(FONT + 56, 3, 4)

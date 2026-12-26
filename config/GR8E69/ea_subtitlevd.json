@@ -1,0 +1,144 @@
+{
+  "id": "ea_subtitlevd",
+  "source": "src/ea/subtitlevd.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sn",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801b341c",
+      "size": 3028
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b85d0",
+      "size": 88
+    }
+  ],
+  "functions": [
+    {
+      "name": "Coord__Fffff",
+      "address": "0x801b341c",
+      "size": 68,
+      "binding": 0
+    },
+    {
+      "name": "__Q24RCMP11VD_SUBTITLE",
+      "address": "0x801b3460",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "_._Q24RCMP11VD_SUBTITLE",
+      "address": "0x801b34a8",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "DeleteTars__Q24RCMP11VD_SUBTITLE",
+      "address": "0x801b34f0",
+      "size": 140,
+      "binding": 1
+    },
+    {
+      "name": "CreateTars__Q24RCMP11VD_SUBTITLE",
+      "address": "0x801b357c",
+      "size": 160,
+      "binding": 1
+    },
+    {
+      "name": "DeleteWrappedStrings__Q24RCMP11VD_SUBTITLE",
+      "address": "0x801b361c",
+      "size": 136,
+      "binding": 1
+    },
+    {
+      "name": "CreateWrappedStrings__Q24RCMP11VD_SUBTITLE",
+      "address": "0x801b36a4",
+      "size": 496,
+      "binding": 1
+    },
+    {
+      "name": "Init__Q24RCMP11VD_SUBTITLEPvbP4FONTT1PQ24RCMP17AV_SUBTITLE_ARRAY",
+      "address": "0x801b3894",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "Draw__Q24RCMP11VD_SUBTITLEPQ24EAGL12DrawTexturedPQ24RCMP11AV_SUBTITLE",
+      "address": "0x801b3900",
+      "size": 1724,
+      "binding": 1
+    },
+    {
+      "name": "GetPos__Q24RCMP11VD_SUBTITLEPfT1",
+      "address": "0x801b3fbc",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "SetScale__Q24RCMP11VD_SUBTITLEff",
+      "address": "0x801b3fd0",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "GetScale__Q24RCMP11VD_SUBTITLEPfT1",
+      "address": "0x801b3fdc",
+      "size": 20,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__builtin_delete": "0x801a8990",
+    "_._Q24EAGL3TAR": "0x801e0ae0",
+    "__builtin_vec_delete": "0x801a89b0",
+    "__builtin_vec_new": "0x801a8950",
+    "_12EAGLInternal.EAGLMalloc": "0x802d2e08",
+    "__Q24EAGL3TARPC5SHAPE": "0x801e09cc",
+    "_4RCMP.rcmp_sys": "0x803fef20",
+    "GetSubtitle__Q24RCMP17AV_SUBTITLE_ARRAYUi": "0x801b132c",
+    "GetNumberOfSubtitle__Q24RCMP17AV_SUBTITLE_ARRAY": "0x801b13e4",
+    "GetShape__CQ24EAGL3TAR": "0x801e0b64",
+    "SHAPE_hotspots": "0x80206af4",
+    "LOCALE_getstate": "0x802171e0",
+    "LOCALE_getstr": "0x80217378",
+    "WordWrapString__FP4FONTfPUsPPUsPb": "0x801b4a58",
+    "WordWrapString__FP4FONTfPcPPcPb": "0x801b4a38",
+    "GetState__Q24EAGL12DrawTextured": "0x801e84fc",
+    "GetTransparencyMethod__CQ24EAGL12GeoPrimStateRQ24EAGL18TransparencyMethod": "0x801df244",
+    "SetTransparencyMethod__Q24EAGL12GeoPrimStateQ24EAGL18TransparencyMethod": "0x801df238",
+    "SetAlphaBlendMode__Q24EAGL12GeoPrimStateQ24EAGL14AlphaBlendMode": "0x801df1f8",
+    "SetTexture__Q24EAGL12DrawTexturedPQ24EAGL3TAR": "0x801e7bf0",
+    "Begin__Q24EAGL12DrawTexturedQ24EAGL13PrimitiveType": "0x801e7578",
+    "AddVertex__Q24EAGL12DrawTexturedRC6COORD3RCQ24EAGL6ColourRC6COORD2": "0x801e7974",
+    "End__Q24EAGL12DrawTextured": "0x801e772c",
+    "InternalFlush__Q24EAGL12DrawTextured": "0x801e8414",
+    "FONT_getrectw": "0x80206200",
+    "FONT_getrecta": "0x802061e0",
+    "floorf": "0x80270940",
+    "FONT_drawtextw": "0x802061bc",
+    "FONT_drawtexta": "0x80206198"
+  },
+  "discarded_functions": [
+    "RemovedFunction__FPfi"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "subtitlevd.cpp",
+  "original_file_index": 2342,
+  "evidence": "docs/research/movie-playback.md"
+}

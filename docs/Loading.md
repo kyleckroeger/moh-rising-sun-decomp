@@ -292,7 +292,7 @@ targets were checked against GR8E69.
 | [Width tests, lengths and wrappers](../src/ea/wordwrap.cpp) | `0x801b4960` | 6 | 280 |
 | [Wrapping templates](../src/ea/wordwrap.cpp) | `0x80291ca0` | 6 | 1,656 |
 | [Frame search](../src/ea/avsubtitle.cpp) | `0x801b1350` | 1 | 148 |
-| [Coordinate helper](../src/ea/subtitle_coord.cpp) | `0x801b341c` | 1 | 68 |
+| [Coordinate helper](../src/ea/subtitlevd.cpp) | `0x801b341c` | 1 | 68 |
 
 The old `fontdraw.cpp` fragment emitted the four entry points and `FONT_switchcase`.
 The drawing and measurement templates now have explicit instantiations for both
@@ -334,14 +334,14 @@ subtitle therefore still selects the first. `Coord` returns four floats.
 The choice of `COORD4` follows the return storage and does not establish a
 historical type name.
 
-[CreateWrappedStrings](../src/ea/subtitle_wrap.cpp) now matches all 496
+[CreateWrappedStrings](../src/ea/subtitlevd.cpp) now matches all 496
 code bytes at `0x801b36a4` and the 16-byte constant pool at `0x802b85d8`.
 The shape index selects a texture. The code converts the unsigned subtitle
 width before the shape test. A pair of hotspots replaces that width with
 the signed difference between their horizontal coordinates.
 
 The inferred rectangle helper follows the field order used by
-[Draw](../src/ea/subtitle_draw.cpp). Converting signed positions before
+[Draw](../src/ea/subtitlevd.cpp). Converting signed positions before
 unsigned dimensions preserves the order of the two conversion constants.
 The compiler drops the unused coordinates and height from the wrapping
 path. The helper's historical name and interface are unknown.
