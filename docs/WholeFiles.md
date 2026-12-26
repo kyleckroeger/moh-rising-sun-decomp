@@ -168,6 +168,7 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `RemovedFunction` in `FECodeListBox.cpp` | A `0.0f` and both integer conversion constants between the constants of `AllocateStrings` and `Update`. |
 | `RemovedFunction1` and `2` in `FEEvent.cpp` | The allocation labels `:36` and `:122` before `SetCount`'s `:161`. |
 | `RemovedFunction` in `FEMath.cpp` | `0.00001, 0, 1` before the constants of `GetMatrix`. |
+| `RemovedAllocateRequests` and `RemovedAllocate` in `FEPackage.cpp` | The file's bare name and the labels `:1030`, `:1032` and `:1045` between `UpdateObjectTracks`'s labels and `SetNumLibraryRefs`'s `:1079`, and `:1154` at the end. |
 
 ## Storage the manifests can declare
 

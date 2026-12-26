@@ -1,6 +1,5 @@
 // FEPackage.cpp: a package's objects, scripts and resources. See docs/research/feng-lifecycle.md and
-// docs/research/feng-packages.md. Strings of functions the original linker dropped lie between this part's and those of
-// FEPackageLibraryRefs.cpp, which has the rest of the file.
+// docs/research/feng-packages.md.
 #include "FEImage.h"
 #include "FEGroup.h"
 #include "FEString.h"
@@ -330,3 +329,48 @@ void ResourceConnector::ConnectListBoxResources(FEListBox *list) {
         }
     }
 }
+
+// Stand-ins for functions the original linker dropped: the pool holds the file's bare name and the allocation labels :1030,
+// :1032 and :1045 before SetNumLibraryRefs's :1079, and :1154 at the end. The labels lie where the package's resource
+// requests are set up; what these functions allocated is a guess.
+void *RemovedAllocateRequests(unsigned long count) {
+    void *block = DWI_alloc("source/FEngine/FEPackage.cpp", count, 256);
+    if (!block) block = new ("source/FEngine/FEPackage.cpp:1030") char[count];
+    if (!block) block = new ("source/FEngine/FEPackage.cpp:1032") char[count];
+    if (!block) block = new ("source/FEngine/FEPackage.cpp:1045") char[count];
+    return block;
+}
+
+void FEPackage::ConnectObjectResources() {
+    ResourceConnector connector;
+    connector.package = this;
+    connector.requests = &resourceRequests;
+    ForAllObjects(connector);
+}
+void FEPackage::SetNumLibraryRefs(unsigned long count) {
+    if (count == 0) {
+        if (libraryRefs) delete[] libraryRefs;
+        libraryRefs = (FELibraryReference *)count;
+    } else {
+        FELibraryReference *refs = new ("source/FEngine/FEPackage.cpp:1079") FELibraryReference[count];
+        unsigned long keep = count;
+        if (keep > libraryRefCount) keep = libraryRefCount;
+        if (keep) {
+            void *to = refs;
+            void *from = libraryRefs;
+            memcpy(to, from, keep * sizeof(FELibraryReference));
+        }
+        if (libraryRefs) delete[] libraryRefs;
+        libraryRefs = refs;
+        libraryRefCount = count;
+    }
+}
+const FELibraryReference *FEPackage::FindLibraryReference(unsigned long id) const {
+    for (unsigned long i = 0; i < libraryRefCount; i++) {
+        if (libraryRefs[i].id == id) return &libraryRefs[i];
+    }
+    return 0;
+}
+
+// See RemovedAllocateRequests.
+void *RemovedAllocate(unsigned long count) { return new ("source/FEngine/FEPackage.cpp:1154") char[count]; }

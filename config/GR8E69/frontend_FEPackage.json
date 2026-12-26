@@ -21,17 +21,17 @@
     "include/stlport-containers",
     "include/game-containers"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "sections": [
     {
       "name": ".text",
       "address": "0x80050cd8",
-      "size": 4600
+      "size": 4972
     },
     {
       "name": ".rodata",
       "address": "0x80297db0",
-      "size": 232
+      "size": 448
     },
     {
       "name": ".data",
@@ -227,15 +227,21 @@
       "binding": 1
     },
     {
-      "name": "_._12FEFindByHash",
-      "address": "0x802785f0",
-      "size": 52,
+      "name": "ConnectObjectResources__9FEPackage",
+      "address": "0x80051ed0",
+      "size": 84,
       "binding": 1
     },
     {
-      "name": "_._12FEFindByGUID",
-      "address": "0x80278648",
-      "size": 52,
+      "name": "SetNumLibraryRefs__9FEPackageUl",
+      "address": "0x80051f24",
+      "size": 216,
+      "binding": 1
+    },
+    {
+      "name": "FindLibraryReference__C9FEPackageUl",
+      "address": "0x80051ffc",
+      "size": 72,
       "binding": 1
     },
     {
@@ -245,8 +251,8 @@
       "binding": 1
     },
     {
-      "name": "_._17ResourceConnector",
-      "address": "0x802786a0",
+      "name": "_._12FEFindByHash",
+      "address": "0x802785f0",
       "size": 52,
       "binding": 1
     },
@@ -257,9 +263,21 @@
       "binding": 1
     },
     {
+      "name": "_._12FEFindByGUID",
+      "address": "0x80278648",
+      "size": 52,
+      "binding": 1
+    },
+    {
       "name": "Callback__12FEFindByGUIDP8FEObject",
       "address": "0x8027867c",
       "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "_._17ResourceConnector",
+      "address": "0x802786a0",
+      "size": 52,
       "binding": 1
     }
   ],
@@ -273,7 +291,6 @@
     "strlen": "0x80266b70",
     "DWI_alloc": "0x801a8670",
     "strcpy": "0x80266a7c",
-    "ConnectObjectResources__9FEPackage": "0x80051ed0",
     "FEHashUpper__FPCc": "0x800499a4",
     "SendMessageToGame__7FEngineUlP8FEObjectP9FEPackageUl": "0x8004ee78",
     "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8",
@@ -284,20 +301,24 @@
     "FEKeyInterp__FP10FEKeyTracklPv": "0x80047df8",
     "GetPCellData__9FEListBoxUlUl": "0x8004a8c8",
     "IncrementCellByColumn__9FEListBox": "0x80049fb4",
+    "memcpy": "0x802665e8",
     "__pure_virtual": "0x8026c80c",
     "__builtin_delete": "0x801a8990"
   },
-  "discarded_functions": [],
+  "discarded_functions": [
+    "RemovedAllocateRequests__FUl",
+    "RemovedAllocate__FUl"
+  ],
   "undefined_in_discarded_code": [],
   "original_file": "FEPackage.cpp",
   "original_file_index": 326,
   "weak_copies": [
-    "_vt.16FEObjectCallback",
-    "_vt.6FEList",
     "_vt.9FEMinList",
-    "_._9FEMinList",
+    "_vt.6FEList",
     "Purge__9FEMinList",
+    "_vt.16FEObjectCallback",
+    "_._16FEObjectCallback",
     "_._6FEList",
-    "_._16FEObjectCallback"
+    "_._9FEMinList"
   ]
 }

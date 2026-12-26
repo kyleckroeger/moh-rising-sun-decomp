@@ -835,7 +835,6 @@
     "motionblur.json",
     "ObjectList.json",
     "frontend_FEPackage.json",
-    "frontend_FEPackageLibraryRefs.json",
     "frontend_FEButtonMap.json",
     "frontend_FEEvent.json",
     "frontend_FEKeyTrack.json",
