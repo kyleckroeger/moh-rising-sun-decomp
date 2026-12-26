@@ -86,7 +86,6 @@ clear_object _Q28EAGLAnim17MemoryPoolManager.gSizeFreeList, 256*4
     material_storage Moh3_Cpt_\name
 .endm
 
-cpt Falloff_Texture1Envmap, 1, 1
 
 # ProcessPCode command 4 marks one texture slot dirty.
 .macro mesh name, textures
