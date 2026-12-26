@@ -28,7 +28,6 @@
     finish \label
 .endm
 
-text s_DefaultPrefix, LISTBOX_
 text gRuntimeAllocType, "RUNTIME_ALLOC::"
 text _Q24EAGL13DynamicLoader.ModelType, Model
 text _Q24EAGL13DynamicLoader.ShapeType, SHAPE
@@ -37,7 +36,6 @@ text _Q24EAGL13DynamicLoader.BoneType, Bone
 
 word BUFSTART_PADSIZE, 16
 word BUFEND_PADSIZE, 0
-word numPadFlags, 9
 scalar DEFAULT_FOV, 35.0
 scalar COLLISION_TOLERANCE, 0.01
 
