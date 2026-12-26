@@ -47,7 +47,7 @@ class FontAndConversions(unittest.TestCase):
 
     def test_conversions(self):
         seen = set()
-        for unit in ('endian_unsigned_short', 'endian_unsigned_int', 'endian_prop_vector',
+        for unit in ('endian', 'endian_prop_vector',
                      'endian_property_tables', 'endian_script_entries', 'endian_builtin_table',
                      'endian_void_pointer', 'offset_shape', 'offset_cdb', 'bpd_navigation_pointers'):
             cfg = json.loads((ROOT / 'config/GR8E69' / (unit + '.json')).read_text())
@@ -63,14 +63,14 @@ class FontAndConversions(unittest.TestCase):
                             self.assertEqual(r.rd(OBJ), TABLE + offset if offset else 0)
                     else:
                         self.assertTrue(name.startswith('ChangeEndian__'))
-                        size = 2 if name == 'ChangeEndian__FRUs' else 4
+                        size = 2 if name in ('ChangeEndian__FRUs', 'ChangeEndian__FRs') else 4
                         data = bytes.fromhex('1234face 76543210')
                         r.u.mem_write(OBJ, data)
                         r.call(name, OBJ)
                         self.assertEqual(memory(r, OBJ, 8), data[:size][::-1] + data[size:])
                         r.call(name, OBJ)
                         self.assertEqual(memory(r, OBJ, 8), data)
-        self.assertEqual(len(seen), 39)
+        self.assertEqual(len(seen), 42)
 
     def font(self, wide):
         r = Run(self.path('ea_font_text'))

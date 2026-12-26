@@ -13,8 +13,8 @@ for GameCube evidence, and no original files or dumps are included.
 | Fragment | Scope | Functions | Code bytes |
 | --- | --- | ---: | ---: |
 | `bpd_endian` | Header, property records, animated lights, light volumes and counted lists | 9 | 1,168 |
-| `endian_scalar` | Float and signed-int conversion wrappers | 2 | 64 |
-| `endian_short` | Signed-short conversion wrapper | 1 | 32 |
+| `endian` | Float and signed-int conversion wrappers | 2 | 64 |
+| `endian` | Signed-short conversion wrapper | 1 | 32 |
 | `bpd_light_volume` | `IsPointInLightVolume` | 1 | 116 |
 | `bpd_property_setup` (top-level fixup) | `PatchUpAllPropertyData` | 1 | 1,132 |
 | `bpd_property_setup` (record fixups) | `PatchUpCore`, three empty hooks and `PatchUpAnimLight` | 5 | 420 |
@@ -22,7 +22,7 @@ for GameCube evidence, and no original files or dumps are included.
 | `bpd_offset_pointer_table` | `offsetPtr<void *>` | 1 | 24 |
 | `bpd_offset_property_pointers` | `offsetPtr<void/unsigned long/float/PropPlane4/BPDLight>` | 5 | 120 |
 | `light_register` | `CLight::Register` | 1 | 20 |
-| `endian_unsigned_int`, `endian_unsigned_short` | Unsigned scalar conversion | 2 | 80 |
+| `endian`, `endian` | Unsigned scalar conversion | 2 | 80 |
 | `endian_prop_vector`, `endian_void_pointer` | Point and untyped pointers | 2 | 88 |
 | `endian_property_tables` | Header and property table conversions | 12 | 528 |
 | `endian_script_entries`, `endian_builtin_table` | Script pointers | 6 | 264 |
