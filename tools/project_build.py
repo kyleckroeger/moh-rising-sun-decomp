@@ -151,12 +151,13 @@ def target_section(section, unit=None):
 def check_vtable_storage(elf, section, address, binding):
     """A linkonce mapping must own exactly one complete, named compiler vtable."""
     name = section["name"].removeprefix(".gnu.linkonce.d.")
-    objects = [s for s in elf.symbols() if s["name"] == name and s["section"]]
+    symbols = list(elf.symbols())
+    objects = [s for s in symbols if s["name"] == name and s["section"]]
     if (len(objects) != 1 or objects[0]["type"] != 1
             or objects[0]["address"] != address or objects[0]["size"] != section["size"]
             or objects[0]["binding"] not in binding):
         raise ValueError("Native vtable object ownership differs")
-    overlapping = [s for s in elf.symbols() if s["size"] and s["type"] in (0, 1)
+    overlapping = [s for s in symbols if s["size"] and s["type"] in (0, 1)
                    and s["section"] == objects[0]["section"]
                    and s["address"] < address + section["size"]
                    and address < s["address"] + s["size"]]

@@ -35,6 +35,7 @@ class Elf32:
         if fields[1] != 20 or fields[2] != 1:
             raise ValueError("Expected a PowerPC ELF")
         self.data = data
+        self.known_symbols = None
         self.kind, self.entry = fields[0], fields[3]
         shoff, shsize, count, names_index = fields[5], fields[10], fields[11], fields[12]
         if shsize != 40 or not 0 < names_index < count:
@@ -58,6 +59,16 @@ class Elf32:
         return span(self.data, section["offset"], section["size"])
 
     def symbols(self):
+        """Every symbol as a record of its own. The table is read once while neither data nor sections can have changed."""
+        if type(self.data) is not bytes:
+            yield from self.read_symbols()
+            return
+        layout = [tuple(section.values()) for section in self.sections]
+        if self.known_symbols is None or self.known_symbols[0] is not self.data or self.known_symbols[1] != layout:
+            self.known_symbols = self.data, layout, list(self.read_symbols())
+        yield from map(dict.copy, self.known_symbols[2])
+
+    def read_symbols(self):
         for section in self.sections:
             if section["type"] != 2:
                 continue

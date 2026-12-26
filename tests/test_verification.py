@@ -23,6 +23,27 @@ class TargetVerification(unittest.TestCase):
     def test_verified_load_image(self):
         verify_load_image(self.elf, self.reference)
 
+    def test_symbols_are_never_stale(self):
+        """The reader keeps the table it has read, but no caller and no changed file may see an old record."""
+        table = next(s for s in self.elf.sections if s["type"] == 2)
+        first = list(self.elf.symbols())
+        self.assertEqual(first, list(self.elf.read_symbols()))
+        first[1]["address"] += 4
+        self.assertNotEqual(first[1], list(self.elf.symbols())[1])
+        for data in (bytearray(self.elf.data), self.elf.data):
+            elf = Elf32(data)
+            before = list(elf.symbols())
+            changed = bytearray(data)
+            struct.pack_into(">I", changed, table["offset"] + 16 + 4, before[1]["address"] + 4)
+            if type(data) is bytearray:
+                data[:] = changed
+            else:
+                elf.data = bytes(changed)
+            self.assertEqual(before[1]["address"] + 4, list(elf.symbols())[1]["address"])
+            before = len(before)
+            next(s for s in elf.sections if s["type"] == 2)["size"] -= 16
+            self.assertEqual(before - 1, len(list(elf.symbols())))
+
     def test_changed_instruction_fails(self):
         damaged = bytearray(self.reference)
         text = next(s for s in self.elf.sections if s["name"] == ".text")
