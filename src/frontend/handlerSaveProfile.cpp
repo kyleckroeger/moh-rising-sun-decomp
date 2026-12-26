@@ -34,7 +34,7 @@ void HandlerSaveProfile::SetDeviceText(unsigned int index) {
     int up = 0, down = 0;
     if (index != 0xbad) {
         const CMemoryCard::Device *device = g_hMemoryCard->GetDevice(index);
-        SetObjectString(package, "DeviceName", (const unsigned short *)device->GetName());
+        SetObjectString(package, "DeviceName", (const wchar_t *)device->GetName());
         SetObjectString(package, "FreeSpace", device->GetStatusText());
     } else {
         const char *missing = g_pPopUpMessageHandler->tables[0].GetString(1137);

@@ -20,7 +20,7 @@ void CMemoryCard::ScanVisibly(ScanTask &task, int index) {
                     } else *out++ = *text++;
                 }
                 *out = 0;
-                CMemoryCardPopup::Instance()->Display(buffer, 0, 0, 0, 0);
+                CMemoryCardPopup::Instance()->Display((const wchar_t *)buffer, 0, 0, 0, 0);
             }
             IssueTRCScan(task, device);
             int start = TIMER_gettick();

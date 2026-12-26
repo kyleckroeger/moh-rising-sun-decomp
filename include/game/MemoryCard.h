@@ -48,8 +48,8 @@ public:
     void Wait();
     bool ScratchpadDataOkay() const;
     void RequestReply();
-    // PCUw records a wide-character ABI whose original source spelling is unknown.
-    void Display(const unsigned short *, const unsigned short *, const unsigned short *, const unsigned short *, const unsigned short *) asm("Display__11CMemoryCardPCUwN41");
+    // The game was built with -fshort-wchar, which the PCUw symbol records; units that call this need it.
+    void Display(const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *);
     void ScanVisibly(ScanTask &, int);
     int Load(const char *, unsigned int, struct SPlayerProfile &);
     void CancelReplyRequest();

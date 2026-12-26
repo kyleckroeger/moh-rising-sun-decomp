@@ -153,7 +153,7 @@ int CMemoryCardGC::CheckScan() {
 void CMemoryCardGC::ProcessReply(unsigned int reply) {
     if (operationActive) MohLoader::Instance()->resetEnabled = 0;
     static const unsigned short blank[] = {32, 0};
-    Display(blank, 0, 0, 0, 0);
+    Display((const wchar_t *)blank, 0, 0, 0, 0);
     switch (reply) {
     case 0: interface->SendMessage(10, 0); break;
     case 1: interface->SendMessage(11, 0); break;
@@ -173,7 +173,8 @@ void CMemoryCardGC::DisplayTRCMessage(const Realmc::Message *message) {
     if (m->optionCount > 1) choices[1] = m->options[1];
     if (m->optionCount > 2) choices[2] = m->options[2];
     if (m->optionCount > 3) choices[3] = m->options[3];
-    Display(m->text, choices[0], choices[1], choices[2], choices[3]);
+    Display((const wchar_t *)m->text, (const wchar_t *)choices[0], (const wchar_t *)choices[1], (const wchar_t *)choices[2],
+            (const wchar_t *)choices[3]);
 }
 
 bool CMemoryCardGC::IsOurs(const Realmc::Message::DetailInfo::FileInfo &info) const {

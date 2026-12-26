@@ -135,12 +135,14 @@
     "g_bVerbose",
     "g_pMCInstance"
   ],
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-fshort-wchar"
   ],
   "include_dirs": [
     "include/game",
