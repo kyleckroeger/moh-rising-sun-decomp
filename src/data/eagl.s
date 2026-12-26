@@ -135,7 +135,6 @@ clear_object _Q28EAGLAnim17MemoryPoolManager.gSizeFreeList, 256*4
     end_object \name\()_DefaultPCode
     material_storage \name
 .endm
-skin Moh3_PlayerSkin_LitTextureObjectFog
 
 # Command 3 uploads (parameter, stride) pairs. The texture variant
 # also dirties slot zero and adds an eight-byte UV stream.

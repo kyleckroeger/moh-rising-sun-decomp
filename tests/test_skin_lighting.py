@@ -50,7 +50,7 @@ def exercise(r, unit, mask, fog, reset):
 class SkinLighting(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.names = ["eagl_moh3_skin_littextureobjectfog", "eagl_playerskin_lit"]
+        cls.names = ["eagl_moh3_skin_littextureobjectfog", "eagl_moh3_playerskin_littextureobjectfog"]
         if not all((native(name) / "compiled.elf").exists() for name in cls.names):
             raise unittest.SkipTest("Build both skin lighting units first")
         _, ppc.original = ppc.load_target()
