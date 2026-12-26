@@ -7,7 +7,6 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates",
     "-fno-static-dtors",
     "-DGAME_WHOLE_FILE"
   ],
@@ -66,6 +65,54 @@
       "name": ".ctors",
       "address": "0x80295a6c",
       "size": 4
+    },
+    {
+      "name": ".gnu.linkonce.t.clear__Q24_STLt10_List_base2Z22PathFindingNetworkLinkZQ24_STLt9allocator1Z22PathFindingNetworkLink",
+      "address": "0x80285510",
+      "size": 104,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._M_insert__Q24_STLt8_Rb_tree5ZUcZQ24_STLt4pair2ZCUcZ18PathFindingNetworkZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkZQ24_STLt4less1ZUcZQ24_STLt9allocator1ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkPQ24_STL18_Rb_tree_node_baseT1RCQ24_STLt4pair2ZCUcZ18PathFindingNetworkT1",
+      "address": "0x80285578",
+      "size": 300,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.insert_unique__Q24_STLt8_Rb_tree5ZUcZQ24_STLt4pair2ZCUcZ18PathFindingNetworkZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkZQ24_STLt4less1ZUcZQ24_STLt9allocator1ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkRCQ24_STLt4pair2ZCUcZ18PathFindingNetwork",
+      "address": "0x802856a4",
+      "size": 280,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.insert_unique__Q24_STLt8_Rb_tree5ZUcZQ24_STLt4pair2ZCUcZ18PathFindingNetworkZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkZQ24_STLt4less1ZUcZQ24_STLt9allocator1ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkRCQ24_STLt4pair2ZCUcZ18PathFindingNetwork",
+      "address": "0x802857bc",
+      "size": 608,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.__as__Q24_STLt4list2Z22PathFindingNetworkLinkZQ24_STLt9allocator1Z22PathFindingNetworkLinkRCQ24_STLt4list2Z22PathFindingNetworkLinkZQ24_STLt9allocator1Z22PathFindingNetworkLink",
+      "address": "0x80285a1c",
+      "size": 504,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._M_erase__Q24_STLt8_Rb_tree5ZUcZQ24_STLt4pair2ZCUcZ18PathFindingNetworkZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkZQ24_STLt4less1ZUcZQ24_STLt9allocator1ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCUcZ18PathFindingNetwork",
+      "address": "0x80285c14",
+      "size": 116,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.clear__Q24_STLt10_List_base2Z11AStarVolumeZQ24_STLt9allocator1Z11AStarVolume",
+      "address": "0x80285c88",
+      "size": 104,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.find__H2ZQ24_STLt14_List_iterator2Z11AStarVolumeZQ24_STLt16_Nonconst_traits1Z11AStarVolumeZ11AStarVolume_4_STLX01X01RCX11_X01",
+      "address": "0x80285cf0",
+      "size": 132,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -364,6 +411,54 @@
       "binding": 0
     },
     {
+      "name": "clear__Q24_STLt10_List_base2Z22PathFindingNetworkLinkZQ24_STLt9allocator1Z22PathFindingNetworkLink",
+      "address": "0x80285510",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "_M_insert__Q24_STLt8_Rb_tree5ZUcZQ24_STLt4pair2ZCUcZ18PathFindingNetworkZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkZQ24_STLt4less1ZUcZQ24_STLt9allocator1ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkPQ24_STL18_Rb_tree_node_baseT1RCQ24_STLt4pair2ZCUcZ18PathFindingNetworkT1",
+      "address": "0x80285578",
+      "size": 300,
+      "binding": 1
+    },
+    {
+      "name": "insert_unique__Q24_STLt8_Rb_tree5ZUcZQ24_STLt4pair2ZCUcZ18PathFindingNetworkZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkZQ24_STLt4less1ZUcZQ24_STLt9allocator1ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkRCQ24_STLt4pair2ZCUcZ18PathFindingNetwork",
+      "address": "0x802856a4",
+      "size": 280,
+      "binding": 1
+    },
+    {
+      "name": "insert_unique__Q24_STLt8_Rb_tree5ZUcZQ24_STLt4pair2ZCUcZ18PathFindingNetworkZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkZQ24_STLt4less1ZUcZQ24_STLt9allocator1ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkRCQ24_STLt4pair2ZCUcZ18PathFindingNetwork",
+      "address": "0x802857bc",
+      "size": 608,
+      "binding": 1
+    },
+    {
+      "name": "__as__Q24_STLt4list2Z22PathFindingNetworkLinkZQ24_STLt9allocator1Z22PathFindingNetworkLinkRCQ24_STLt4list2Z22PathFindingNetworkLinkZQ24_STLt9allocator1Z22PathFindingNetworkLink",
+      "address": "0x80285a1c",
+      "size": 504,
+      "binding": 1
+    },
+    {
+      "name": "_M_erase__Q24_STLt8_Rb_tree5ZUcZQ24_STLt4pair2ZCUcZ18PathFindingNetworkZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkZQ24_STLt4less1ZUcZQ24_STLt9allocator1ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCUcZ18PathFindingNetwork",
+      "address": "0x80285c14",
+      "size": 116,
+      "binding": 1
+    },
+    {
+      "name": "clear__Q24_STLt10_List_base2Z11AStarVolumeZQ24_STLt9allocator1Z11AStarVolume",
+      "address": "0x80285c88",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "find__H2ZQ24_STLt14_List_iterator2Z11AStarVolumeZQ24_STLt16_Nonconst_traits1Z11AStarVolumeZ11AStarVolume_4_STLX01X01RCX11_X01",
+      "address": "0x80285cf0",
+      "size": 132,
+      "binding": 1
+    },
+    {
       "name": "_._18CAIAreaPathFinding",
       "address": "0x80285d74",
       "size": 84,
@@ -427,13 +522,7 @@
     "GetFurthestVertex__C13CAreaPathNodeRC8CVector3T1P8CVector3b": "0x800e8070",
     "GetClosestPointSquared__C13CAreaPathNodeRC8CVector3P8CVector3": "0x800e8558",
     "GetCloserLink__C13CAreaPathNodeRC8CVector3": "0x800e87c4",
-    "insert_unique__Q24_STLt8_Rb_tree5ZUcZQ24_STLt4pair2ZCUcZ18PathFindingNetworkZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkZQ24_STLt4less1ZUcZQ24_STLt9allocator1ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkRCQ24_STLt4pair2ZCUcZ18PathFindingNetwork": "0x802857bc",
-    "clear__Q24_STLt10_List_base2Z22PathFindingNetworkLinkZQ24_STLt9allocator1Z22PathFindingNetworkLink": "0x80285510",
     "__builtin_delete": "0x801a8990",
-    "__as__Q24_STLt4list2Z22PathFindingNetworkLinkZQ24_STLt9allocator1Z22PathFindingNetworkLinkRCQ24_STLt4list2Z22PathFindingNetworkLinkZQ24_STLt9allocator1Z22PathFindingNetworkLink": "0x80285a1c",
-    "_M_erase__Q24_STLt8_Rb_tree5ZUcZQ24_STLt4pair2ZCUcZ18PathFindingNetworkZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkZQ24_STLt4less1ZUcZQ24_STLt9allocator1ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCUcZ18PathFindingNetwork": "0x80285c14",
-    "clear__Q24_STLt10_List_base2Z11AStarVolumeZQ24_STLt9allocator1Z11AStarVolume": "0x80285c88",
-    "find__H2ZQ24_STLt14_List_iterator2Z11AStarVolumeZQ24_STLt16_Nonconst_traits1Z11AStarVolumeZ11AStarVolume_4_STLX01X01RCX11_X01": "0x80285cf0",
     "IsPointInTrigger__FRC8CVector3R13TriggerObject": "0x80124950",
     "TeleportTo__13CAILocomotionRC8CVector3": "0x800ef34c",
     "_._19CAreaSearchNodeList": "0x800e1790"
@@ -444,6 +533,11 @@
   "original_file_index": 1063,
   "weak_copies": [
     "_vt.9CAIModule",
-    "_._9CAIModule"
+    "_._9CAIModule",
+    "_Rotate_left__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
+    "_Rotate_right__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
+    "_Rebalance__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
+    "_M_decrement__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base",
+    "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base"
   ]
 }
