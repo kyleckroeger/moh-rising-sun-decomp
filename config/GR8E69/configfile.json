@@ -2,17 +2,24 @@
   "id": "configfile",
   "source": "src/game/configfile.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
@@ -84,18 +91,18 @@
     }
   ],
   "externals": {
+    "memcpy": "0x802665e8",
+    "TLT_LoadFileNormal__FPCcPii": "0x801a9abc",
+    "__builtin_vec_new": "0x801a8950",
+    "strchr": "0x80266918",
     "DebugMsg__FPCce": "0x80279094",
     "TLT_CloseFile__FPv": "0x801a9764",
-    "TLT_LoadFileNormal__FPCcPii": "0x801a9abc",
     "__builtin_delete": "0x801a8990",
-    "__builtin_vec_new": "0x801a8950",
+    "strcasecmp": "0x8026680c",
+    "strstr": "0x80266f6c",
     "_ctype_": "0x802bfdac",
     "atoi": "0x80264f14",
-    "memcpy": "0x802665e8",
-    "strcasecmp": "0x8026680c",
-    "strchr": "0x80266918",
-    "strncasecmp": "0x80266c48",
-    "strstr": "0x80266f6c"
+    "strncasecmp": "0x80266c48"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

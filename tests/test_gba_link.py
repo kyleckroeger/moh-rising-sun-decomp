@@ -216,7 +216,7 @@ class GbaLink(unittest.TestCase):
             r.call("CreateCommsDataFromObjectList__FPUl", PARAM)
             return memory(r, PARAM, 512), r.rd(addr("gPacketCounter"))
 
-        payload, counter = self.pair("gba_object_list", run)
+        payload, counter = self.pair("ObjectList", run)
         self.assertEqual(counter, 79)
         self.assertEqual(payload[:4], bytes.fromhex("4dffecfa"))
         self.assertEqual(payload[8:12], bytes.fromhex("4101230a"))

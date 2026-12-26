@@ -392,7 +392,7 @@ field meanings below describe the observed accesses.
   was cleared. Each high byte contains the type plus 64. The middle 16
   bits carry X then Y. The first low byte combines the packet counter and
   map number. The second combines direction and the four-bit result of
-  `CalcCrc`. The [packet writer](../src/game/gba_object_list.cpp) advances
+  `CalcCrc`. The [packet writer](../src/game/ObjectList.cpp) advances
   a word index by two for each object. Its 260 bytes link in the same
   unit as the six existing helpers.
 - `GBA.cpp` uses four 628-byte thread records, each with a one-message

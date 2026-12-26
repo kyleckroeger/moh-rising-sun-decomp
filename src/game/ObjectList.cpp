@@ -1,3 +1,4 @@
+// AI-assisted reconstruction from GR8E69 ObjectList.cpp.
 // The Game Boy Advance link's object list and packet check. Function names come from the symbol table; the
 // member names and packet field meanings are inferred from this code.
 struct GameObject {
@@ -7,6 +8,7 @@ struct GameObject {
     int z;
 };
 
+// Both lie between this file's neighbours in .bss, but four unexplained bytes separate them, so they are not defined here yet.
 extern GameObject GameObjects[64];
 extern int gCurrentMapNumber;
 
