@@ -51,13 +51,10 @@ linker dropped its own copy, as it did the inline constructors, so the manifest 
 `bad_alloc` and `source/system/crc.h:241..268`, which follow the label, come from the C++ library's `<new>` and
 from `CRC.h`.
 
-A class's inline default constructor is emitted with its table too. The original link
-strips it, but its literal stays: the word at `0x802a8490` between the fiber line
-constructor's and `Create`'s literals belongs to the fiber's. The fiber manifest records
-it as a discarded function, as `strip_unused` documents in [Lua.md](Lua.md).
-
-These discarded inline constructors are inferred from layout (the orphan literal and the
-order of the fiber and capsule files), not proven by any symbol.
+A class's inline default constructor is emitted with its table too. The original link strips it, but its literal
+stays, near the end of the file's pool. `fiber.cpp` and `capsule.cpp` match whole with such a constructor. The words
+at `0x802a8490` and `0x802a8588`, once put down to it, belong to functions that the linker removed; the files have
+marked stand-ins there. That the constructors were inline is inferred, not proven by any symbol.
 
 `IVolume`'s virtuals are all inline: they sit in table order in the linker's weak-code
 region at `0x8027982c`, away from any file's own methods. Every volume file emits weak copies of them with its

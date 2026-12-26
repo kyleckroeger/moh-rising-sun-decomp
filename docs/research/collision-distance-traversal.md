@@ -106,7 +106,7 @@ Native code-size and instruction differences remain visible in the receipts.
 | `line_segment_distance` | `0x8007c668` | 1,424 | 1,516 | 85.553370 |
 | `sphere_visibility` (now in `geometry_sphere`) | `0x801377f0` | 1,284 | 1,164 | 59.448597 |
 | `box_sphere` | `0x8013abe4` | 1,636 | 972 | 38.261612 |
-| `capsule_visibility` | `0x8014402c` | 2,284 | 1,912 | 58.763573 |
+| `capsule_visibility` (now in `geometry_capsule`) | `0x8014402c` | 2,284 | 1,912 | 58.763573 |
 
 The corrected segment-distance return declaration also changes the generated
 comparison for the existing triangle/capsule partial: its native size remains
@@ -190,7 +190,7 @@ CI validates the public snapshot and tests; it does not rebuild the game.
 
 ## Capsule visibility follow-up
 
-The [capsule projection](../../src/geometry/capsule_visibility.cpp) at
+The [capsule projection](../../src/geometry/capsule.cpp) at
 `0x8014402c` matches all 2,284 code bytes and its eight-byte constant pool.
 The four projected points are scaled in order A, B, C, D. The clipping
 tests visit them in reverse order, reusing a local for the absolute

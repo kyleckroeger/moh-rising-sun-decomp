@@ -34,7 +34,7 @@ UNITS = {
     "line_segment_distance": ("line_segment_distance", "GetSquaredDistanceBetweenSegments__C6CLine3RC6CLine3RfT2Pf"),
     "sphere_visibility": ("geometry_sphere", "TestVisibility__C10CVolSphereR12CDrawContext"),
     "box_sphere": ("box_sphere", "TestCollision__C7CVolBoxRC10CVolSphereR10CCollisionb"),
-    "capsule_visibility": ("capsule_visibility", "TestVisibility__C11CVolCapsuleR12CDrawContext"),
+    "capsule_visibility": ("geometry_capsule", "TestVisibility__C11CVolCapsuleR12CDrawContext"),
 }
 TARGETS = {
     case: next(
