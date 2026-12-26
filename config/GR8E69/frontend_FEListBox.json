@@ -1,0 +1,69 @@
+{
+  "id": "frontend_FEListBox",
+  "source": "src/frontend/FEListBox.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80049a08",
+      "size": 332
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029768c",
+      "size": 12
+    }
+  ],
+  "functions": [
+    {
+      "name": "__9FEListBox",
+      "address": "0x80049a08",
+      "size": 176,
+      "binding": 1
+    },
+    {
+      "name": "_._9FEListBox",
+      "address": "0x80049ab8",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "Terminate__9FEListBox",
+      "address": "0x80049b00",
+      "size": 84,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__8FEObject": "0x8004ff9c",
+    "_vt.9FEListBox": "0x802e11f8",
+    "_._8FEObject": "0x80050280",
+    "CleanupColumns__9FEListBox": "0x8004a6a0",
+    "CleanupRows__9FEListBox": "0x8004a6f0",
+    "CleanupCells__9FEListBox": "0x8004a740"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "FEListBox.cpp",
+  "original_file_index": 294,
+  "evidence": "docs/research/feng-animation-lists.md"
+}
