@@ -1426,18 +1426,17 @@
       "commit": "693fa74f9a9a7cdbb97f09a09d30853415e40927"
     },
     {
-      "path": "src/dolphin/os/OSInterruptState.c",
+      "path": "src/dolphin/os/OSInterrupt.c",
       "upstream_path": "src/os/OSInterrupt.c",
       "upstream_sha256": "4ff00e6adaf460a132d4db2dff603d8dc58eadf381368b140b9b243582b35e59",
       "modified": true,
-      "assembly_definitions_sha256": "8a74fcbd384caf46b5e27eccf62c07624bca24b2dbcfb80ad16bc654b3b5f5a6"
-    },
-    {
-      "path": "src/dolphin/os/OSInterruptVector.c",
-      "upstream_path": "src/os/OSInterrupt.c",
-      "upstream_sha256": "4ff00e6adaf460a132d4db2dff603d8dc58eadf381368b140b9b243582b35e59",
-      "modified": true,
-      "assembly_definitions_sha256": "c3b96c66e3e09edaf51d63b2f6a1fbd1274ef1ca3f669b5c3fa264e86bf9256a"
+      "assembly_definitions_sha256": "5b6e9ea227ff091346fbc9ac161171758bc2c6a1fdf1ab358dfa759464e0ba2a",
+      "assembly_functions": [
+        "OSDisableInterrupts",
+        "OSEnableInterrupts",
+        "OSRestoreInterrupts",
+        "ExternalInterruptHandler"
+      ]
     },
     {
       "path": "src/dolphin/os/OSLink.c",

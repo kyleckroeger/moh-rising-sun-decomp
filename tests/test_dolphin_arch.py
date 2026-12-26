@@ -149,7 +149,7 @@ class SDKArchitecture(unittest.TestCase):
             self.assertEqual(r.u.reg_read(ppc.R.UC_PPC_REG_PC), entry)
 
     def test_interrupt_state_preserves_other_bits(self):
-        for r in self.runs("OSInterruptState"):
+        for r in self.runs("OSInterrupt"):
             for old in (0x12348765, 0xFEDC1234):
                 for action, args, enabled in (("Disable", (), False), ("Enable", (), True),
                                               ("Restore", (0,), False), ("Restore", (1,), True)):

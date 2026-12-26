@@ -3705,8 +3705,6 @@
     "string_table_lookup.json",
     "ai_BotWeaponRating.json",
     "OSAlarmVector.json",
-    "OSInterruptState.json",
-    "OSInterruptVector.json",
     "OSCacheOperations.json",
     "OSSystemCallVector.json",
     "OSTimeBase.json",
