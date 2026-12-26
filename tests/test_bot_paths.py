@@ -109,7 +109,7 @@ class BotPaths(unittest.TestCase):
             return r.trace
 
         for enabled in (0, 1):
-            self.check('BotJumpScan', run)
+            self.check('BotArea', run)
 
     def test_append_links(self):
         def run(r):
@@ -126,7 +126,7 @@ class BotPaths(unittest.TestCase):
             self.assertEqual((r.rd(addr('nLink')), r.rd(addr('nLinksAdded'))), (3, 2))
             return memory(r, data, 12), r.trace
 
-        self.check('BotAddLink', run)
+        self.check('BotArea', run)
 
 
     def test_selection_order(self):
@@ -275,7 +275,7 @@ class BotPaths(unittest.TestCase):
             return memory(r, OUT, 112), r.trace
 
         for success in (0, 1):
-            self.check('BotFindCover', run)
+            self.check('BotArea', run)
 
     def test_threat_endpoints(self):
         def run(r):
@@ -299,7 +299,7 @@ class BotPaths(unittest.TestCase):
             return memory(r, PATH + 7136, 84)
 
         for count, sign, visible, added in [(0, 1, 1, 2), (4, 1, 1, 1), (5, 1, 1, 0), (0, -1, 1, 0), (0, 1, 0, 0)]:
-            self.check('BotThreatPositions', run)
+            self.check('BotArea', run)
 
     def test_protection(self):
         def run(r):
@@ -440,7 +440,7 @@ class BotPaths(unittest.TestCase):
 
         for a, b, offset, match in [(2, 3, 0, True), (3, 2, 0.00005, True),
                                      (2, 3, 0.001, False), (0, 3, 0, False)]:
-            self.check('BotMatchEdges', run)
+            self.check('BotArea', run)
 
     def test_team_reservation(self):
         def run(r):
@@ -461,7 +461,7 @@ class BotPaths(unittest.TestCase):
             (0, 1, 1, 7, 0), (1, 1, 1, 7, 1), (1, 1, 2, 7, 1), (1, 1, 3, 7, 0),
             (1, 2, 1, 7, 0), (1, 1, 1, 8, 0)
         ]:
-            self.check('BotCoverTeammate', run)
+            self.check('BotArea', run)
 
     def test_jump_areas(self):
         def run(r):
@@ -489,7 +489,7 @@ class BotPaths(unittest.TestCase):
             return memory(r, jump, 48)
 
         for fallback, indices in [(0, 0x20005), (AREA, 0x70005), (GOAL, 0x20007)]:
-            self.check('BotJumpLinks', run)
+            self.check('BotArea', run)
 
     def test_open_ratio(self):
         def run(r):
@@ -509,7 +509,7 @@ class BotPaths(unittest.TestCase):
             return memory(r, OUT, 16)
 
         for edge, expected in enumerate([3 / 12, 4 / 12, 5 / 12]):
-            self.check('BotOpenRatio', run)
+            self.check('BotArea', run)
 
     def test_visibility_height(self):
         def run(r):
@@ -527,7 +527,7 @@ class BotPaths(unittest.TestCase):
 
         # Environment queries return an integer. The original toggles only bit zero.
         for blocked in (0, 1, 2, 3):
-            self.check('BotPointVisible', run)
+            self.check('BotArea', run)
 
     def test_cover_direction(self):
         def run(r):

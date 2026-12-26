@@ -21,6 +21,5 @@ public:
     float radiusSquared;
     int limit;
 };
-extern CFloodSearch g_FSearch;
 
 #endif

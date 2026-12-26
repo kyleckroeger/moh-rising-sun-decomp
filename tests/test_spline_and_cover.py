@@ -122,8 +122,8 @@ class SplineAndCover(unittest.TestCase):
                 self.assertEqual(end[2], start[2])
             return r.trace, memory(r, OBJ, 64)
 
-        self.check('ai_BotEdgeGeometry', geometry)
-        self.check('ai_BotEdgeSetup', setup)
+        self.check('ai_BotArea', geometry)
+        self.check('ai_BotArea', setup)
 
     def test_look_tangent_and_missing_neighbor(self):
         def execute(r):
@@ -147,7 +147,7 @@ class SplineAndCover(unittest.TestCase):
             self.assertEqual(r.rf(OUT), (0, -1, 0))
             return memory(r, OUT, 16)
 
-        self.check('ai_BotEdgeLook', execute)
+        self.check('ai_BotArea', execute)
 
     def test_cover_score_skips_last_and_occupied_endpoints(self):
         def execute(r):
@@ -177,7 +177,7 @@ class SplineAndCover(unittest.TestCase):
             self.assertLess(r.rf(addr('s_BestScore'), 1)[0], 0)
             return r.trace, memory(r, addr('s_CoverData'), 32)
 
-        self.check('ai_BotEdgeScore', execute)
+        self.check('ai_BotArea', execute)
 
     def test_jump_trigger_pair_and_out_of_range(self):
         def execute(r):
@@ -203,7 +203,7 @@ class SplineAndCover(unittest.TestCase):
             self.assertEqual(r.trace, [('link', jump), ('failure', 7)])
             return r.trace, memory(r, jump, 48)
 
-        self.check('ai_BotInitJumps', execute)
+        self.check('ai_BotArea', execute)
 
     def test_strafe_second_side_is_visible(self):
         def execute(r):

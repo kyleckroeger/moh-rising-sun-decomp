@@ -34,7 +34,7 @@ class BaseDestructors(unittest.TestCase):
     def test_empty_callbacks_and_backchain(self):
         for unit, name, depth in [
             ("null_archive_deallocator", "NullDeallocateArchiveBuffer__FPv", 0),
-            ("shrink_area_mesh", "ShrinkAreaMesh__Fv", 224),
+            ("ai_BotArea", "ShrinkAreaMesh__Fv", 224),
         ]:
             for r in self.machines(unit):
                 sp = 0x10ff0000

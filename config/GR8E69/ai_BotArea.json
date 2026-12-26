@@ -1,0 +1,314 @@
+{
+  "id": "ai_BotArea",
+  "source": "src/ai/BotArea.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8009f320",
+      "size": 9868
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029e308",
+      "size": 868
+    },
+    {
+      "name": ".data",
+      "address": "0x802c2550",
+      "size": 108
+    },
+    {
+      "name": ".bss",
+      "address": "0x80306000",
+      "size": 2868,
+      "type": 8
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295a30",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "InitBotAreaData__Fv",
+      "address": "0x8009f320",
+      "size": 164,
+      "binding": 1
+    },
+    {
+      "name": "CleanBotAreaData__Fv",
+      "address": "0x8009f3c4",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "GetBotArea__Fs",
+      "address": "0x8009f420",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "GetBotArea__FP13CAreaPathNode",
+      "address": "0x8009f434",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "GetAreaEdge__Fi",
+      "address": "0x8009f464",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "GetCoverEdge__Fi",
+      "address": "0x8009f478",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "GetCoverEdge__Fii",
+      "address": "0x8009f4ac",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "GetEdgePoints__9CAreaEdgeR8CVector3T1",
+      "address": "0x8009f4ec",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "GetEdgeVector__9CAreaEdgeR8CVector3",
+      "address": "0x8009f540",
+      "size": 148,
+      "binding": 1
+    },
+    {
+      "name": "GetMidPoint__9CAreaEdgeR8CVector3",
+      "address": "0x8009f5d4",
+      "size": 212,
+      "binding": 1
+    },
+    {
+      "name": "InsideShadow2__FR8CVector3N20",
+      "address": "0x8009f6a8",
+      "size": 168,
+      "binding": 1
+    },
+    {
+      "name": "FindAdjacentEdge__FiiR8CVector3T2",
+      "address": "0x8009f750",
+      "size": 328,
+      "binding": 1
+    },
+    {
+      "name": "StealthLook2__FsRC8CVector3T1R8CVector3",
+      "address": "0x8009f898",
+      "size": 960,
+      "binding": 1
+    },
+    {
+      "name": "GetJumpData__8CBotArea",
+      "address": "0x8009fc58",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "ShrinkAreaMesh__Fv",
+      "address": "0x8009fc84",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "FindJumpConnections2__Fv",
+      "address": "0x8009fc90",
+      "size": 196,
+      "binding": 1
+    },
+    {
+      "name": "FindMatchingXYEdge__FP13CAreaPathNodei",
+      "address": "0x8009fd54",
+      "size": 676,
+      "binding": 1
+    },
+    {
+      "name": "GetHeightDiff__FR8CVector3N30",
+      "address": "0x8009fff8",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "SetJumpConnections2__FfP13CAreaPathNodeT1i",
+      "address": "0x800a0024",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "AddLink__FP13CAreaPathNodeiT0i",
+      "address": "0x800a0090",
+      "size": 320,
+      "binding": 1
+    },
+    {
+      "name": "FindContainingArea__FR8CVector3",
+      "address": "0x800a01d0",
+      "size": 136,
+      "binding": 1
+    },
+    {
+      "name": "SetJumpLinks__FP8JumpData",
+      "address": "0x800a0258",
+      "size": 296,
+      "binding": 1
+    },
+    {
+      "name": "InitJumpPoints__Fv",
+      "address": "0x800a0380",
+      "size": 724,
+      "binding": 1
+    },
+    {
+      "name": "InitAreaEdges__Fv",
+      "address": "0x800a0654",
+      "size": 336,
+      "binding": 1
+    },
+    {
+      "name": "CalculateOpenRatio__FP13CAreaPathNode",
+      "address": "0x800a07a4",
+      "size": 316,
+      "binding": 1
+    },
+    {
+      "name": "SetupAreaEdge__FP13CAreaPathNodeii",
+      "address": "0x800a08e0",
+      "size": 756,
+      "binding": 1
+    },
+    {
+      "name": "CalcCheckEdges__FP9CAreaEdge",
+      "address": "0x800a0bd4",
+      "size": 560,
+      "binding": 1
+    },
+    {
+      "name": "IsPointVisible__FRC8CVector3T0",
+      "address": "0x800a0e04",
+      "size": 144,
+      "binding": 1
+    },
+    {
+      "name": "FindCover2__FiRC8CVector3P10CBotObjectR10sCoverData",
+      "address": "0x800a0e94",
+      "size": 772,
+      "binding": 1
+    },
+    {
+      "name": "TeammateUsingCoverPoint__FiP10CBotObject",
+      "address": "0x800a1198",
+      "size": 228,
+      "binding": 1
+    },
+    {
+      "name": "CalcCoverScore__9CAreaEdgeiRC8CVector3T2P10CBotObjectffi",
+      "address": "0x800a127c",
+      "size": 828,
+      "binding": 1
+    },
+    {
+      "name": "FindThreatPoints2__FifP10CBotObject",
+      "address": "0x800a15b8",
+      "size": 372,
+      "binding": 1
+    },
+    {
+      "name": "GetThreatPositions__9CAreaEdgeP10CBotObject",
+      "address": "0x800a172c",
+      "size": 492,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x800a1918",
+      "size": 104,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.InitBotAreaData__Fv",
+      "address": "0x800a1980",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "DWI_getallocid": "0x801a8664",
+    "DWI_setallocid": "0x801a8658",
+    "g_iNumPathFindingAreas": "0x802c347c",
+    "DWI_alloc": "0x801a8670",
+    "g_iNumAreaVertices": "0x802c3474",
+    "DWI_free": "0x801a8894",
+    "GetIndexByPathNode__13AIPathFindingP13CAreaPathNode": "0x800e7640",
+    "g_pAreaVertices": "0x802c3470",
+    "GetPathNodeByIndex__13AIPathFindingUs": "0x800e762c",
+    "IsEdgeConnected__C13CAreaPathNodei": "0x800e81c0",
+    "sqrtf": "0x80270538",
+    "DebugMsg__FPCce": "0x80279094",
+    "WhichNetwork__18CAIAreaPathFindingRC8CVector3": "0x800ec3f4",
+    "ContainsPoint__C13CAreaPathNodeRC8CVector3": "0x800e7890",
+    "GetClosestPathNode__13AIPathFindingRC8CVector3i": "0x800e75ac",
+    "g_pNumTriggers": "0x80326d64",
+    "g_pTriggerObjects": "0x80326d68",
+    "GetClassName__C13TriggerObject": "0x80123118",
+    "strcmp": "0x802669b4",
+    "GetPosition__C13TriggerObjectR8CVector3": "0x80122c4c",
+    "GetInt__C13TriggerObjectPCc": "0x80122844",
+    "DistanceSquaredXY__C8CVector3RC8CVector3": "0x8007be08",
+    "DistanceXY__C8CVector3RC8CVector3": "0x8007bd44",
+    "CheckVisionLineToEnvironment__15CAIFilterGlobalRC8CVector3T1P10ISceneNodeT3": "0x800d88a4",
+    "GetMinWeaponRange__10CBotObject": "0x80099bac",
+    "GetMaxWeaponRange__10CBotObject": "0x80099be4",
+    "BeginSearch__12CFloodSearchsf": "0x8009f250",
+    "GetNextArea__12CFloodSearchRs": "0x8009f2bc",
+    "DistanceSquared__C8CVector3RC8CVector3": "0x8007bdac",
+    "g_bTeamDM": "0x802c1b34",
+    "g_NumBotsCreated": "0x802c21d0",
+    "g_BotMan": "0x803032f0"
+  },
+  "discarded_functions": [
+    "RemovedFunction1__Ff",
+    "RemovedFunction2__Ff",
+    "RemovedFunction3__Ff",
+    "RemovedFunction4__Ff",
+    "RemovedFunction5__Fv",
+    "RemovedFunction6__Ff",
+    "RemovedFunction7__Ff",
+    "RemovedFunction8__Ff",
+    "RemovedFunction9__Fv",
+    "RemovedShrinkAreaMesh__FRC8CVector3"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "BotArea.cpp",
+  "original_file_index": 797
+}

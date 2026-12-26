@@ -249,7 +249,7 @@ from both source endpoints to one candidate endpoint before moving to the
 other. The tests check edge pairs in both orientations. The four-byte
 tolerance and four-byte constant are verified separately.
 
-[`SetJumpLinks`](../src/ai/BotJumpLinks.cpp) matches all 296 code bytes
+[`SetJumpLinks`](../src/ai/BotArea.cpp) matches all 296 code bytes
 and its four-byte constant. It copies both endpoints to temporary vectors
 with `w = 1`, leaving the source records untouched. If a closest node
 does not contain its point, the routine looks up the containing area
@@ -657,7 +657,7 @@ longitudinal direction. The fourth attempt can issue a path even if invalid.
 current endpoint pointer for the debug call. `InitJumpPoints` first indexes JumpFrom
 triggers in a 32-entry signed-byte table, then searches for matching
 JumpTo IDs less than ten horizontal units away. The original assumes
-the table fits. The [724-byte initializer](../src/ai/BotInitJumps.cpp)
+the table fits. The [724-byte initializer](../src/ai/BotArea.cpp)
 matches at `0x800a0380`. It takes the jump-array base before the class
 check, reuses the entry pointer for distance and link calls and selects
 the landing height through a pointer to the z member. This last expression

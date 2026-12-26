@@ -56,8 +56,6 @@ storage _49_GLOBAL_.N.__Q44EALA9Character8Skeleton9Partition.g_pCurrentPartition
 storage _Q34EALA9Character13PoolAllocator.m_pHead
 storage g_bBotsStartWithOneWeapon
 storage s_Damage
-storage bLookBehind
-storage s_BestScore
 storage RESPAWN_FIRE_DELAY
 storage ACCUM_PUSH
 storage g_pScreen_802c2604

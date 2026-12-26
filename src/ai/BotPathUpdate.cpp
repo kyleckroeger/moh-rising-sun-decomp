@@ -67,14 +67,14 @@ void CBotObject::PathUpdate() {
     if (actor->areaPathFinding.walkPending) {
         JumpData *link = path.pendingJump;
         if (actor->areaPathFinding.walkPending == 1) {
-            aiObject->locomotion.objectivePosition = link->StartPoint();
-            if (!(aiObject->physics.position.DistanceSquaredXY(link->StartPoint()) > 0.25f)) {
+            aiObject->locomotion.objectivePosition = link->start;
+            if (!(aiObject->physics.position.DistanceSquaredXY(link->start) > 0.25f)) {
                 actor->areaPathFinding.walkPending = JumpTimer;
-                aiObject->locomotion.objectivePosition = link->JumpPoint();
+                aiObject->locomotion.objectivePosition = link->point;
                 Jump();
             }
         } else if (actor->areaPathFinding.walkPending < 0) {
-            if (!(aiObject->physics.position.DistanceSquaredXY(link->JumpPoint()) > 0.25f))
+            if (!(aiObject->physics.position.DistanceSquaredXY(link->point) > 0.25f))
                 actor->areaPathFinding.walkPending = 0;
             else if (++actor->areaPathFinding.walkPending == 0)
                 ChangeState(BotStateGoto, "Jump failed!");

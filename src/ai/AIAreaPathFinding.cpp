@@ -660,7 +660,7 @@ CAreaSearchNode *CAIAreaPathFinding::AddChildrenToSearchNodeQueue(CAreaSearchNod
         JumpData *jump = GetBotArea(area)->GetJumpData();
         if (jump) {
             CAreaPathNode *next = AIPathFinding::GetPathNodeByIndex(jump->destinationIndex);
-            return AddChildNode(parent, next, goal, queue, list, jump->JumpPoint(), target);
+            return AddChildNode(parent, next, goal, queue, list, jump->point, target);
         }
     }
     return 0;
