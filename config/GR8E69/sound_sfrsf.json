@@ -20,6 +20,11 @@
     {
       "name": ".text",
       "address": "0x80228c68",
+      "size": 828
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bfcd0",
       "size": 8
     }
   ],
@@ -29,12 +34,26 @@
       "address": "0x80228c68",
       "size": 8,
       "binding": 1
+    },
+    {
+      "name": "SFILTER_rsf__FPviT0T0i",
+      "address": "0x80228c70",
+      "size": 728,
+      "binding": 1
+    },
+    {
+      "name": "SFILTER_rsfinit__FP8RSFSTATEii",
+      "address": "0x80228f48",
+      "size": 92,
+      "binding": 1
     }
   ],
-  "externals": {},
-  "sda_externals": [],
+  "externals": {
+    "rsflc": "0x8022bdec"
+  },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "sfrsf.c",
-  "original_file_index": 3252
+  "original_file_index": 3252,
+  "sda_externals": []
 }

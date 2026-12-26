@@ -189,7 +189,7 @@ class AudioExact(unittest.TestCase):
         ])
 
     def test_resampling(self):
-        self.check('sound_sfrsf_process', resample, product(
+        self.check('sound_sfrsf', resample, product(
             [0x10000, 0xc000], [0, 1], [0, 2], [None, -1, 8]))
 
     def test_modules(self):
