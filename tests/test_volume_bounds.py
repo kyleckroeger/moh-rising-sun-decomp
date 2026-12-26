@@ -43,7 +43,7 @@ class VolumeBounds(unittest.TestCase):
             ('capsule', '11CVolCapsule', (-1, -9, 1), (7, 10, 5)),
         ]:
             with self.subTest(unit=unit):
-                buf = self.check(unit + '_extents', bounds, kind)
+                buf = self.check('geometry_' + unit, bounds, kind)
                 self.assertEqual(struct.unpack_from('>3f', buf), lo)
                 self.assertEqual(struct.unpack_from('>3f', buf, 16), hi)
                 self.assertEqual(buf[12:16] + buf[28:], b'\xa5' * 8)
