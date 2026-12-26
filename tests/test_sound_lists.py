@@ -179,7 +179,7 @@ class SoundLists(unittest.TestCase):
             return before, memory(r, OBJ, 4840), r.trace
 
         for deleting in (0, 1):
-            self.check('sound_pool_lifetime', run)
+            self.check('sound_SoundEntryPool', run)
 
     def test_buss_replacement(self):
         def run(r):

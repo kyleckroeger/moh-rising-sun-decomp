@@ -1,32 +1,37 @@
 {
-  "id": "sound_pool_lifetime",
-  "source": "src/sound/SoundPoolLifetime.cpp",
+  "id": "sound_SoundEntryPool",
+  "source": "src/sound/SoundEntryPool.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
     "include/dolphin-sn",
     "include/newlib-compiler",
     "include/newlib",
-    "include/dolphin-sdk"
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
       "address": "0x80168360",
-      "size": 960
+      "size": 1324
     },
     {
       "name": ".rodata",
-      "address": "0x802ab90c",
-      "size": 28
+      "address": "0x802ab900",
+      "size": 196
     }
   ],
   "functions": [
@@ -41,13 +46,24 @@
       "address": "0x80168670",
       "size": 176,
       "binding": 1
+    },
+    {
+      "name": "Clear__14SoundEntryPool",
+      "address": "0x80168720",
+      "size": 208,
+      "binding": 1
+    },
+    {
+      "name": "AddEntry__14SoundEntryPoolRC10SoundEntry",
+      "address": "0x801687f0",
+      "size": 156,
+      "binding": 1
     }
   ],
   "externals": {
     "_vt.14SoundEntryPool": "0x802eae38",
     "DWI_allocalign": "0x801a8744",
     "DWI_free": "0x801a8894",
-    "Clear__14SoundEntryPool": "0x80168720",
     "__builtin_delete": "0x801a8990"
   },
   "discarded_functions": [],

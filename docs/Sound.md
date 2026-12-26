@@ -140,7 +140,7 @@ matching bytes in the explosion helpers or `CommitUpdate`.
 | `sound_entry_spatial` | `Calculate3D` | `0x8015ba60` | 272 | None |
 | `sound_entry_update` | `UpDateSoundParams` | `0x8015bb70` | 212 | None |
 | `sound_entry_volume` | `CalculateVolDistance` | `0x8015bc44` | 84 | 8 bytes at `0x802a9fe8` |
-| `sound_pool_entries` | `SoundEntryPool::Clear`, `AddEntry` | `0x80168720` | 364 | None |
+| `sound_SoundEntryPool` | `SoundEntryPool::Clear`, `AddEntry` | `0x80168720` | 364 | None |
 | `sound_schedule_add` | `SoundSchedule::AddSounds` | `0x8015a284` | 244 | None |
 
 Original file records are `SoundEntry.cpp` (1409), `SoundEntryPool.cpp` (1462)
