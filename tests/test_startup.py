@@ -35,15 +35,19 @@ class Startup(unittest.TestCase):
 
     def test_materials_prepend_draw_and_field_tables(self):
         head = addr('_12EAGLInternal.gpRenderMethodList')
-        manifests = sorted(CONFIG.glob('eagl_*_render.json'))
+        manifests = []
+        for path in sorted(CONFIG.glob('eagl_*.json')):
+            unit = json.loads(path.read_text())
+            name = Path(unit.get('original_file', '')).stem
+            draw = [f for f in unit['functions'] if f['name'] == f'Render{name}__FPQ24EAGL7GeoPrim']
+            if draw:
+                manifests.append((unit, name, draw[0]))
         self.assertEqual(len(manifests), 25)
-        for path in manifests:
-            with self.subTest(unit=path.stem):
-                unit = json.loads(path.read_text())
-                r = self.run_unit(path.stem)
+        for unit, name, draw in manifests:
+            with self.subTest(unit=unit['id']):
+                r = self.run_unit(unit['id'])
                 sections = {s['name']: int(s['address'], 16) for s in unit['sections']}
-                draw, _, wrapper = unit['functions']
-                name = Path(unit['original_file']).stem
+                wrapper = unit['functions'][-1]
                 self.assertEqual(r.rd(sections['.ctors']), int(wrapper['address'], 16))
                 r.wr(head, OBJ)
                 r.call(wrapper['name'])
@@ -51,7 +55,7 @@ class Startup(unittest.TestCase):
                 self.assertEqual(r.rd(head), record)
                 self.assertEqual(r.rd(record), int(draw['address'], 16))
                 for offset, field in ((4, '_FieldNames'), (8, '_FieldSizes')):
-                    self.assertEqual(r.rd(record + offset), int(unit['externals'][name + field], 16))
+                    self.assertEqual(r.rd(record + offset), addr(name + field))
                 self.assertEqual(r.text(r.rd(record + 12)), name)
                 self.assertEqual(r.rd(record + 16), OBJ)
 

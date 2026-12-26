@@ -43,7 +43,6 @@
     ".rodata.pool_802a6e40": ["0x802a6e40", 292, null],
     ".rodata.pool_802a7a58": ["0x802a7a58", 12, null],
     ".rodata.pool_802a7c10": ["0x802a7c10", 96, null],
-    ".rodata.pool_802a7d14": ["0x802a7d14", 264, null],
     ".rodata.pool_802a8200": ["0x802a8200", 96, null],
     ".rodata.pool_802a85f8": ["0x802a85f8", 68, null],
     ".rodata.pool_802a8720": ["0x802a8720", 160, null],
@@ -261,7 +260,6 @@
     ".rodata.DEFAULT_FOV": ["0x8029ee60", 4],
     ".rodata.BUFSTART_PADSIZE": ["0x802a0c28", 4],
     ".rodata.BUFEND_PADSIZE": ["0x802a0c2c", 4],
-    ".rodata.COLLISION_TOLERANCE": ["0x802a7e1c", 4],
     ".rodata.identitymatrix4": ["0x802bf664", 64],
     ".rodata._ctype_": ["0x802bfdac", 257]
   },

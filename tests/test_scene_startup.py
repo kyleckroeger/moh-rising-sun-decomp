@@ -40,7 +40,7 @@ class SceneStartup(unittest.TestCase):
             yield r
 
     def test_entry_points_and_guards(self):
-        for name in ("compartment", "CharacterState", "BotMan", "Soldier_object", "world_object",
+        for name in ("compartment", "State", "BotMan", "Soldier_object", "world_object",
                      "alarm", "GrenadeResponseBehavior", "objcreate", "draw_context", "light",
                      "projector", "collision"):
             with self.subTest(name=name):
@@ -127,10 +127,10 @@ class SceneStartup(unittest.TestCase):
                                              (0x3F800000, 0x3F800000, FILL))
 
     def test_map_sentinels_and_projector_pool(self):
-        for name, size in (("CharacterState", 36), ("projector", 32)):
+        for name, size in (("State", 36), ("projector", 32)):
             unit = manifest(name)
             sym = addresses(unit)
-            tree = sym["g_mapStates"] if name == "CharacterState" else storage(unit)
+            tree = sym["g_mapStates" if name == "State" else "g_ProjectorSystemsDefs"]
             for initialized in (0, 1):
                 for r in self.runs(name):
                     r.wr(addr("_7CMatrix.s_ClassInit"), initialized)

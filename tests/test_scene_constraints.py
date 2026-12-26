@@ -14,10 +14,16 @@ CMP_PAIR = 'CmpNodePairs__FRCQ26CScene9UNodePairT0'
 ADD = 'AddConstraints__20CClsnConstraintsBaseRQ23dwit8fast_vec1Z15SClsnConstraintRC10CCollisionb'
 SOLVE = 'SatisfyConstraints__20CClsnConstraintsBaseR7CMatrixfff'
 
+COLLISION = ('CompareConstraints', 'AddConstraints', 'SatisfyConstraints', 'ConstraintSort')
+
+
+def unit_id(name):
+    return 'geometry_collision' if name in COLLISION else 'scene_scene'
+
 
 class SceneConstraintInventory(unittest.TestCase):
     def test_coverage(self):
-        # The two explicit instantiations are non-contiguous and in separate units.
+        # collision.cpp and scene.cpp each hold their own sort instance.
         config = ROOT / 'config/GR8E69'
         expected = {
             'CompareConstraints': (0x8013439C, 24),
@@ -31,11 +37,11 @@ class SceneConstraintInventory(unittest.TestCase):
         manifests = [name for registry in ('project', 'comparisons')
                      for name in json.loads((config / (registry + '.json')).read_text())['units']]
         for unit, (address, size) in expected.items():
-            filename = 'scene_' + unit + '.json'
+            filename = unit_id(unit) + '.json'
             paths = [config / name for name in manifests if Path(name).name == filename]
             self.assertEqual(len(paths), 1)
             manifest = json.loads(paths[0].read_text())
-            fn, = manifest['functions']
+            fn, = [f for f in manifest['functions'] if int(f['address'], 16) == address]
             self.assertEqual((int(fn['address'], 16), fn['size']), (address, size))
             if 'profile_from' in manifest:
                 self.assertEqual(manifest['comparison_functions'], [fn['name']])
@@ -53,9 +59,9 @@ class SceneConstraints(unittest.TestCase):
         ppc.symbols = {s['name']: s for s in ppc.original.symbols() if s['section']}
 
     def check(self, unit, fn, *args):
-        path = native('scene_' + unit)
+        path = native(unit_id(unit))
         if not (path / 'compiled.elf').exists():
-            self.skipTest('Build scene_' + unit + ' first')
+            self.skipTest('Build ' + unit_id(unit) + ' first')
         original = fn(Run(), *args)
         self.assertEqual(original, fn(Run(path), *args))
         return original

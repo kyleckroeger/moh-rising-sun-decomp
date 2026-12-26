@@ -1,7 +1,7 @@
 # Collision volumes
 
 `src/geometry/` reconstructs the double-dispatch layer of the collision volumes, all
-of `csg_volume.cpp`, most of `collision.cpp` and `collisionvolume.cpp` from the pinned
+of `csg_volume.cpp`, `collision.cpp` and `collisionvolume.cpp` from the pinned
 GR8E69 executable. Claude Code assisted the reconstruction. The user's
 Medal of Honor: Frontline decompilation was a semantic reference; every function was
 compiled with ProDG 3.8.1 and compared with the original instructions, and no runtime

@@ -185,7 +185,6 @@ pool 8029ed38, BadAlloc, Memory, Sphere, Buffer, MorphOps, Frustum
 pool 802ac6a0, BadAlloc, Memory, Sphere, Buffer, MorphOps, Frustum, RightHand, FrontEnd, FESimpleImage, FEImage, CrcHeader
 pool 802a1b58, BadAlloc, FrontEnd, FESimpleImage, FEImage
 pool 802aa894, BadAlloc, CrcHeader, Buffer, MorphOps, Volume
-pool 802a7d14, BadAlloc, CrcHeader, Sphere, Buffer, MorphOps, Frustum, RightHand
 
 .irp addr, 802a9e58, 802aa480
     pool \addr, Buffer, MorphOps, Volume

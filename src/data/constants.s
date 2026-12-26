@@ -25,7 +25,6 @@
 word BUFSTART_PADSIZE, 16
 word BUFEND_PADSIZE, 0
 scalar DEFAULT_FOV, 35.0
-scalar COLLISION_TOLERANCE, 0.01
 
 constant identitymatrix4
     .float 1,0,0,0

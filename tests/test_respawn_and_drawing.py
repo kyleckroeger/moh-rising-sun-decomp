@@ -157,7 +157,7 @@ class RespawnAndDrawing(unittest.TestCase):
             self.assertEqual(r.trace, [('add', OBJ + 4, 0), ('add', OBJ + 28, 1)])
             return r.trace, memory(r, OBJ, 76)
 
-        self.check('geometry_CollectConstraints', execute)
+        self.check('geometry_collision', execute)
 
     def test_shoot_enemy_deadline_and_reload(self):
         def execute(r):

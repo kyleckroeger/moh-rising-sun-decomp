@@ -101,6 +101,8 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `RemovedFunction1` and `RemovedFunction2` in `box.cpp` | Two `1.0f`s between the constants of `SetCorners` and the box-box test. |
 | `CVolBox::GetCenter`, `GetAxis`, `UnknownVector1` and `UnknownVector2` in `Box.h` | Four `1.0f`s after the inline setters' three `0.5f`s, at the end of `box.cpp`'s pool. Frontline has the first two. |
 | `RemovedFunction1` to `4` in `scene.cpp` | A `1/64` before the constants of `AddPlayer`, and `1, 1, 1` between those of `VisitAllNodesInVolume` and `Update`. |
+| `CCollision::Reset` in `collision.cpp` | A `1.0f` between the constants of `Test` and `AddConstraints`. Frontline has the function there, unused as well. |
+| `RemovedFunction1` to `3` in `collision.cpp` | `0, 0.01, 1`, `0.01, 1, 0.000001` and `1, 0, 0.00349, 1.00002` after `SatisfyConstraints`' constants. |
 | `RemovedFunction` in `cdbgeom.cpp` | `1e-5, 1, 0` before the triangle's line test, which has the same three. |
 | `CCDBObject`'s copy constructor in `cdbobject.cpp` | A `1.0f` between the constructor's constant and `Init`'s. Frontline has it there. |
 | `RemovedFunction1` to `6` in `cdbobject.cpp` | `1, 0` before `TestCollisionWithTriGroup`'s, `1` before the sphere test's, and `1`, `1, 0`, `1`, `1, 0` after the line test's. |
