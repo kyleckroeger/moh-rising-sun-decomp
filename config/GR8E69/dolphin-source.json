@@ -1313,11 +1313,14 @@
       "commit": "693fa74f9a9a7cdbb97f09a09d30853415e40927"
     },
     {
-      "path": "src/dolphin/os/OSAlarmVector.c",
+      "path": "src/dolphin/os/OSAlarm.c",
       "upstream_path": "src/os/OSAlarm.c",
       "upstream_sha256": "1d38f9aa95dea2932452e060dc22809f31eda60ca9339924416a9e80a6d695bb",
       "modified": true,
-      "assembly_definitions_sha256": "9ef29bacd3de845f350af2568fa758c1a74c100228b8695a9b3ecf20d6c1b48c"
+      "assembly_definitions_sha256": "9ef29bacd3de845f350af2568fa758c1a74c100228b8695a9b3ecf20d6c1b48c",
+      "assembly_functions": [
+        "DecrementerExceptionHandler"
+      ]
     },
     {
       "path": "src/dolphin/os/OSAlloc.c",

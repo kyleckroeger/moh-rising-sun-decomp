@@ -1,13 +1,17 @@
-/* DecrementerExceptionHandler is built separately in OSAlarmVector.c. */
+// AI-assisted adaptation of dolsdk2004 src/os/OSAlarm.c and PrimeDecomp's extern/sdk/dolphin/os/OSAlarm.c. See docs/Dolphin.md.
 #include "dolphin/base/PPCArch.h"
 #include "__os.h"
+#include <dolphin.h>
+#include <dolphin/os.h>
+#include "os/__os.h"
+
 
 static struct OSAlarmQueue {
   OSAlarm* head;
   OSAlarm* tail;
 } AlarmQueue;
 
-extern void DecrementerExceptionHandler(__OSException exception, OSContext* context);
+static void DecrementerExceptionHandler(__OSException exception, OSContext* context);
 static BOOL OnReset(BOOL final);
 
 void OSInitAlarm(void) {
@@ -174,3 +178,11 @@ static void DecrementerExceptionCallback(register __OSException exception,
   OSLoadContext(context);
 }
 
+
+static asm void DecrementerExceptionHandler(register __OSException exception,
+                                            register OSContext* context) {
+    nofralloc
+    OS_EXCEPTION_SAVE_GPRS(context)
+    stwu r1, -8(r1)
+    b DecrementerExceptionCallback
+}
