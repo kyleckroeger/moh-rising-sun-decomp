@@ -1,5 +1,6 @@
 """Ownership of static members without initializers, and of vtables of classes with several bases."""
 import copy
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -10,7 +11,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from audit import load_target
 from formats import Elf32
-from project_build import compile_unit, record_process, target_section, validate_object, validate_units, verify_unit
+from project_build import check_dropped_destructor, check_only_dtors_dropped, compile_unit, record_process, target_section, validate_object, validate_units, verify_unit
 from setup import setup
 from setup_compiler import setup_compiler
 
@@ -252,6 +253,72 @@ bool Pool::Contains(void *p) const {
         for text in ("\tblr\n", f"{name}abcdaa {name}bbcdaa\n", f'\t.ascii "{name}abcdaa"\n'):
             with self.subTest(text=text), self.assertRaises(ValueError):
                 record_process(unit, text)
+
+
+class DroppedDestructor(Compiled):
+    """3.8.1 always writes an exit function for global objects. The original linker removed it and its list entry."""
+
+    SOURCE = """
+struct S { static S one; ~S(); };
+S S::one;
+void MathLLAngleInit() {}
+"""
+    EXIT = "_GLOBAL_.D." + EMPTY
+
+    def exit_unit(self, **changes):
+        unit = dict(self.unit, compiler_version="3.8.1", strip_unused=True, discarded_functions=[self.EXIT],
+                    dropped_destructor=self.EXIT, **changes)
+        del unit["commons"]
+        return unit
+
+    def compile(self, source, folder):
+        """The compiler's real object. Its startup function has no owner here, so only the object is checked."""
+        (folder / "exit.cpp").write_text(source)
+        work = folder / "work"
+        work.mkdir()
+        flags = ["-O2", "-G0", "-fno-exceptions"]
+        with self.assertRaises(ValueError):
+            compile_unit(dict(self.exit_unit(), compiler_flags=flags, source=str(folder / "exit.cpp")),
+                         self.original, self.tools, self.compilers, work)
+        return work / "compiled.o"
+
+    def without(self, path, *sections):
+        copy_path = path.with_name("copy.o")
+        subprocess.run([self.tools / "powerpc-eabi-objcopy", *(f"--remove-section={s}" for s in sections), path, copy_path],
+                       check=True)
+        return Elf32(copy_path.read_bytes())
+
+    def test_entry_is_the_only_thing_dropped(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = self.compile(self.SOURCE, Path(folder))
+            obj = Elf32(path.read_bytes())
+            check_dropped_destructor(self.exit_unit(), obj)
+            check_only_dtors_dropped(obj, self.without(path, ".dtors", ".rela.dtors"))
+            for sections in ((".ctors", ".rela.ctors", ".dtors", ".rela.dtors"), (".rela.text", ".dtors", ".rela.dtors"),
+                             (".comment",)):
+                with self.subTest(sections=sections), self.assertRaisesRegex(ValueError, "changed the object"):
+                    check_only_dtors_dropped(obj, self.without(path, *sections))
+            other = dict(self.exit_unit(), dropped_destructor="_GLOBAL_.D.Other", discarded_functions=["_GLOBAL_.D.Other"])
+            with self.assertRaisesRegex(ValueError, "differs from its declaration"):
+                check_dropped_destructor(other, obj)
+
+    def test_a_file_without_an_exit_function_or_with_another_user_is_rejected(self):
+        user = f"""
+void Exit() __asm__("{self.EXIT}");
+void (*pointer)() = Exit;
+"""
+        for source, message in (("void MathLLAngleInit() {}\n", "Expected one destructor list entry"),
+                                (self.SOURCE + user, "differs from its declaration")):
+            with (self.subTest(message=message), tempfile.TemporaryDirectory() as folder,
+                  self.assertRaisesRegex(ValueError, message)):
+                check_dropped_destructor(self.exit_unit(), Elf32(self.compile(source, Path(folder)).read_bytes()))
+
+    def test_declaration_must_name_a_discarded_exit_function(self):
+        validate_units(self.original, [self.exit_unit()])
+        for change in (dict(strip_unused=False), dict(discarded_functions=[]), dict(dropped_destructor=None),
+                       dict(dropped_destructor=EMPTY2, discarded_functions=[EMPTY2])):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                validate_units(self.original, [dict(self.exit_unit(), **change)])
 
 
 if __name__ == "__main__":

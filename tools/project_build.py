@@ -351,6 +351,66 @@ def check_weak_copies(unit, original, obj, linked):
                 raise ValueError(f"Weak copy's literal differs from the original's: {unit['id']} {name}")
 
 
+def dropped_destructor(unit):
+    """The exit function that the linker removed from a file with global objects, or None.
+
+    Compilers older than -fno-static-dtors list it in .dtors. The original's list is empty.
+    """
+    if "dropped_destructor" not in unit:
+        return None
+    name = unit["dropped_destructor"]
+    if (not isinstance(name, str) or not name.startswith("_GLOBAL_.D.") or not unit["strip_unused"]
+            or name not in unit["discarded_functions"] or unit.get("compiler_family", "ProDG") != "ProDG"
+            or "sda_externals" in unit or any(s["name"] == ".dtors" for s in unit["sections"])):
+        raise ValueError("Invalid dropped destructor declaration")
+    return name
+
+
+def check_dropped_destructor(unit, obj):
+    """Its .dtors section must be one pointer to it, and no other loaded section may refer to it."""
+    name = dropped_destructor(unit)
+    if name is None:
+        return
+    symbols = list(obj.symbols())
+    lists = [s for s in allocated(obj) if s["name"] == ".dtors"]
+    if len(lists) != 1 or (lists[0]["type"], lists[0]["size"]) != (1, 4) or any(obj.contents(lists[0])):
+        raise ValueError("Expected one destructor list entry")
+    users = []
+    for section in obj.sections:
+        if section["type"] == 4 and obj.sections[section["info"]]["flags"] & 2:
+            for location, info, addend in struct.iter_unpack(">IIi", obj.contents(section)):
+                symbol = symbols[info >> 8]
+                target = symbol["name"]
+                if symbol["type"] == 3:  # Through the section symbol: find the function at that place.
+                    target = next((f["name"] for f in symbols if f["type"] == 2 and f["section"] == symbol["section"]
+                                   and f["address"] <= addend < f["address"] + f["size"]), "")
+                    whole = any(f["name"] == target and f["address"] == addend for f in symbols)
+                else:
+                    whole = addend == 0
+                if section["info"] == lists[0]["index"] or target == name:
+                    users.append((section["info"], location, info & 255, target, whole))
+    if users != [(lists[0]["index"], 0, 1, name, True)]:  # R_PPC_ADDR32
+        raise ValueError("Destructor list differs from its declaration")
+
+
+def check_only_dtors_dropped(obj, copy):
+    """Every other loaded section, its relocations and all function symbols must be unchanged."""
+    def content(elf):
+        symbols = list(elf.symbols())
+        def place(symbol):
+            section = elf.sections[symbol["section"]]["name"] if 0 < symbol["section"] < len(elf.sections) else symbol["section"]
+            return section, "" if symbol["type"] == 3 else symbol["name"], symbol["address"], symbol["binding"]
+        sections = {s["name"]: (s["type"], s["flags"], s["size"], s["type"] != 8 and elf.contents(s))
+                    for s in allocated(elf) if s["name"] != ".dtors"}
+        relocations = {elf.sections[s["info"]]["name"]: [(a, i & 255, place(symbols[i >> 8]), n)
+                                                          for a, i, n in struct.iter_unpack(">IIi", elf.contents(s))]
+                       for s in elf.sections if s["type"] == 4 and elf.sections[s["info"]]["flags"] & 2
+                       and elf.sections[s["info"]]["name"] != ".dtors"}
+        return sections, relocations, function_records(elf)
+    if content(obj) != content(copy) or any(s["name"] == ".dtors" for s in allocated(copy)):
+        raise ValueError("Dropping the destructor entry changed the object")
+
+
 def destructor_sections(unit):
     """SN emits implicit virtual destructors in weak, class-specific code sections."""
     enabled = unit.get("linkonce_destructor", False)
@@ -385,6 +445,10 @@ def validate_units(original, units):
         raise ValueError("Duplicate unit identifier")
     for unit in units:
         destructor_sections(unit)
+        name = dropped_destructor(unit)
+        lists = [s for s in original.sections if s["name"] == ".dtors"]
+        if name and (name in names or [s["size"] for s in lists] != [8]):
+            raise ValueError("The original keeps a destructor list entry")
         comparator_names(unit, [f["name"] for f in unit["functions"]])
         token = namespace_token(unit)
         if token and not any("".join(token) in s["name"] for s in symbols):
@@ -530,6 +594,9 @@ def validate_object(obj, unit):
                 != [(name, 2, 0, section["size"])]):
             raise ValueError(f"Expected one complete weak copy in its own section: {name}")
     expected_sections = {s["name"] for s in unit["sections"]} | set(copies.values())
+    check_dropped_destructor(unit, obj)
+    if dropped_destructor(unit):
+        expected_sections.add(".dtors")
     weak = destructor_sections(unit)
     if weak:
         expected_sections.update(weak)
@@ -833,6 +900,13 @@ def compile_unit(unit, original, tools, compilers, work, *, comparison=False):
         raise ValueError("Unsupported compiler family")
     obj = Elf32((work / "compiled.o").read_bytes())
     validate_object(obj, unit)
+    linked_object = "compiled.o"
+    if dropped_destructor(unit):
+        # SN's linker cannot discard a section, and this one would keep the exit function.
+        linked_object = "without-dtors.o"
+        execute("drop-dtors", tools / "powerpc-eabi-objcopy", "--remove-section=.dtors",
+                "--remove-section=.rela.dtors", "compiled.o", linked_object)
+        check_only_dtors_dropped(obj, Elf32((work / linked_object).read_bytes()))
     if "sdk_string_fragment" in unit:
         obj = place_string_fragment(unit, obj, tools, work, execute)
         validate_object(obj, unit)
@@ -865,7 +939,7 @@ def compile_unit(unit, original, tools, compilers, work, *, comparison=False):
         strip_args += ["--retain-symbols-file", "functions.keep"]
     execute("link", wrapper, linker / "ngcld.exe", *strip_args,
             *(["--fix-sda"] if use_small_data else []), "-T", "source.ld",
-            "-o", "compiled.elf", *([] if use_small_data else ["compiled.o"]))
+            "-o", "compiled.elf", *([] if use_small_data else [linked_object]))
     if weak_copies(unit):
         check_weak_copies(unit, original, obj, Elf32((work / "compiled.elf").read_bytes()))
 

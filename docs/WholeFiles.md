@@ -111,3 +111,7 @@ supplies them, only where the pool holds a value that no surviving function uses
   number in base 62, lowest digit first (`QFaaaa` is 1964). `source_path` is the original path, which the
   unit is compiled from, and `compiler_process` the original's number. The build writes that number into the
   names, and nothing else, in place of its own. Write a real `namespace { }`, not `__asm__` names.
+- **Dropped exit functions.** Compilers before `-fno-static-dtors` also write `_GLOBAL_.D.NAME`, which destroys
+  a file's global objects, and list it in `.dtors`. The original's list is empty, so its linker removed both.
+  `dropped_destructor` names the function, which must also be in `discarded_functions`; the build then checks
+  the list entry and links the object without it.
