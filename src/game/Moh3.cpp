@@ -42,6 +42,7 @@ extern GameFlowView g_GameFlow;
 #include "Compartment.h"
 #include "DestructorQueue.h"
 #include "DrawContextEAGL.h"
+#include "NormColor.h"
 #include "EAGLMaterial.h"
 #include "Fader.h"
 #include "Font.h"
@@ -110,7 +111,6 @@ int MEM_totalunused(int);
 int MEM_largestunused(int);
 void VMQuit();
 }
-namespace GlobalColorModifier { void Init(); }
 namespace EALA { namespace Character { class Animation { public: static void Init(); }; } }
 namespace GBALink { void Init(); void Update(); }
 enum GcSwapDiscsMode { SwapInitial, SwapNext };

@@ -3,20 +3,14 @@
 #include "PlayerMatrixInit.h"
 #include "BasisRotation.h"
 #include "EAGLViewPort.h"
+#include "DrawContext.h"
 #include "GameSettings.h"
+#include "Viewport.h"
 
 extern int g_bInMultiplayerMode;
 extern CStaticObject *g_pStaticObjectMuzzleFlashNPC;
 
 // Same owner test as the first-person weapon draw.
-struct PlayerViewBinding {
-    unsigned char unknown_0[0x18];
-    int owner;
-};
-struct PlayerDrawContext {
-    unsigned char unknown_0[0x114];
-    PlayerViewBinding *binding;
-};
 
 // Descriptive helper, as in the other player matrix code.
 static inline void PostMultiply(CMatrix &a, const CMatrix &b) {
@@ -26,7 +20,7 @@ static inline void PostMultiply(CMatrix &a, const CMatrix &b) {
 
 
 void CPlayerObject::Draw(CDrawContext &context) {
-    if (g_bInMultiplayerMode && ((PlayerDrawContext *)&context)->binding->owner == viewWord)
+    if (g_bInMultiplayerMode && context.viewport->view == viewWord)
         viewProjection = *(CMatrix *)EAGL::ViewPort::gpViewProjectionMatrix;
 
     CWeapon *weapon = GetCurrentWeapon();

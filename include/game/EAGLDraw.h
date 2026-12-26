@@ -42,13 +42,38 @@ public:
     EAGLInternal::ParameterSlot parameters[1]; // Variable-length tail.
 };
 
-// Single-draw primitives bind the model-view matrix in slot one.
-class SingleDrawPrim : public GeoPrim {
+} // namespace EAGL
+
+// The primitives of the two single-draw methods, with one slot per field after "Parameters" in the base class. The class
+// names are original, and so is the size of 48 bytes: the draw context has a static GeoPrim_SingleDrawGouraud.
+class GeoPrim_SingleDrawGouraud : public EAGL::GeoPrim {
 public:
-    EAGLInternal::ParameterSlot modelViewMatrix;
-    SingleDrawPrim(RenderMethod*);
+    EAGLInternal::ParameterSlot modelViewMatrix, coordinates, colours, state;
+    static int gNumVolatiles;
+    static unsigned char gDefaultPCode[9];
+    static unsigned int gIdentifier;
+    static void* gLastVolatileSource[2];
+    static void* gVolatileData[2];
+    static int gNoUploadsConstantSize;
+    static int gNoUploadsVariableSize;
+    GeoPrim_SingleDrawGouraud(); // Inline in EAGLDrawObject.h.
+    static void* operator new(unsigned int, void* p) { return p; }
+};
+class GeoPrim_SingleDrawTexture : public EAGL::GeoPrim {
+public:
+    EAGLInternal::ParameterSlot modelViewMatrix, coordinates, colours, uv, texture, state;
+    static int gNumVolatiles;
+    static unsigned char gDefaultPCode[13];
+    static unsigned int gIdentifier;
+    static void* gLastVolatileSource[3];
+    static void* gVolatileData[3];
+    static int gNoUploadsConstantSize;
+    static int gNoUploadsVariableSize;
+    GeoPrim_SingleDrawTexture(); // Inline in EAGLDrawObject.h.
+    static void* operator new(unsigned int, void* p) { return p; }
 };
 
+namespace EAGL {
 class DrawArray {
 public:
     struct Variable {
@@ -74,6 +99,8 @@ public:
 
     DrawArray();
     ~DrawArray();
+    // Placement only: the draw context rebuilds its static array in place.
+    static void *operator new(unsigned int, void *p) { return p; }
     static void operator delete(void* p, unsigned int n) { EAGLInternal::EAGLFree(p, n); }
     bool SetGeoPrim(GeoPrim*);
     bool SetPrimitiveType(PrimitiveType);
@@ -95,8 +122,7 @@ public:
     int count;
     DrawArray array;
     PrimitiveType primitive;
-    SingleDrawPrim geo;
-    EAGLInternal::ParameterSlot remaining[3];
+    GeoPrim_SingleDrawGouraud geo;
     GeoPrimState state;
     unsigned char parameterData[16]; // Bound to "Parameters" by Init. Layout unknown.
 
@@ -120,8 +146,7 @@ public:
     int count;
     DrawArray array;
     PrimitiveType primitive;
-    SingleDrawPrim geo;
-    EAGLInternal::ParameterSlot remaining[5];
+    GeoPrim_SingleDrawTexture geo;
     GeoPrimState state;
     unsigned char parameterData[16]; // Bound to "Parameters" by Init. Layout unknown.
 

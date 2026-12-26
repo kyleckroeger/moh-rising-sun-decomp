@@ -174,7 +174,7 @@ void CCharacterShadow::Draw(CDrawContext &context) {
             *reinterpret_cast<const CVolBox *>(object->GetWorldBoundingVolume((ISceneNode::EVolumeType)3));
         CVector3 center = GetCenterRef(box);
         CVector3 delta, camera;
-        reinterpret_cast<ISceneNode *>(context.sceneCamera)->GetPosition(camera);
+        reinterpret_cast<ISceneNode *>(context.camera)->GetPosition(camera);
         delta.Set(center.x - camera.x, center.y - camera.y, center.z - camera.z);
         float distance = sqrtf(delta.LengthSquared());
         if (distance >= g_FadeDistance) {
@@ -200,7 +200,7 @@ void CCharacterShadow::Draw(CDrawContext &context) {
             projector->enabled250 = 0;
             return;
         }
-        static_cast<ShadowList *>(context.visibleLists[1])->Add(this);
+        static_cast<ShadowList *>(context.shadows)->Add(this);
     } else {
         projector->enabled250 = 0;
     }

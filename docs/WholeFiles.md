@@ -99,6 +99,8 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `RemovedFunction1` and `RemovedFunction2` in `box.cpp` | Two `1.0f`s between the constants of `SetCorners` and the box-box test. |
 | `CVolBox::GetCenter`, `GetAxis`, `UnknownVector1` and `UnknownVector2` in `Box.h` | Four `1.0f`s after the inline setters' three `0.5f`s, at the end of `box.cpp`'s pool. Frontline has the first two. |
 | `RemovedFunction1` to `4` in `scene.cpp` | A `1/64` before the constants of `AddPlayer`, and `1, 1, 1` between those of `VisitAllNodesInVolume` and `Update`. |
+| `GlobalColorModifier::SetOffset(const CColor &)` in `draw_context.cpp` | `SetScale(const CColor &)`'s conversion constant and `1/255` once more, right after them. |
+| `RemovedFunction1` and `RemovedFunction2` in `draw_context.cpp` | `0, 1` between the constructor's constant and `GetFogValue`'s, then `1, 0, 0.5` and the signed conversion constant before `BeginDraw`'s. |
 
 ## Storage the manifests can declare
 

@@ -6,7 +6,7 @@
 namespace EAGL { class Device; class RenderContext; class DynamicLoader; }
 #ifdef GAME_WHOLE_FILE
 #include "Camera.h"
-#include "LoopViewport.h"
+#include "Viewport.h"
 #else
 class CCamera;
 class CViewport;

@@ -64,8 +64,8 @@ void CSoldierObject::DrawTeamFlag(CDrawContext &context, void **parameters) {
     world.GetSlot(0);
     CVector3 position = ((CMatrix *)parameters[1])->GetPos();
     CVector3 delta;
-    Difference(delta, position, context.sceneCamera->localToWorld.GetPos());
-    float distance = sqrtf(delta.LengthSquared()) * (context.sceneCamera->projectionX * projectionScale);
+    Difference(delta, position, context.camera->localToWorld.GetPos());
+    float distance = sqrtf(delta.LengthSquared()) * (context.camera->projectionX * projectionScale);
     float alpha;
     if (!(distance <= farLimit))
         alpha = opaque;
@@ -79,7 +79,7 @@ void CSoldierObject::DrawTeamFlag(CDrawContext &context, void **parameters) {
     EAGL::Colour &colour = storage;
     colour.packed = 0xffffff00 | (int)alpha;
     matrix.SetPos(position);
-    CVector3 front = context.sceneCamera->localToWorld.GetFront();
+    CVector3 front = context.camera->localToWorld.GetFront();
     if (!upReady) {
         InitVector(up, 0.0f, 0.0f, 1.0f);
         upReady = 1;

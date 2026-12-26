@@ -14,7 +14,7 @@
 #include "ShellManager.h"
 #include "GameSettings.h"
 #include "LoopScreen.h"
-#include "LoopViewport.h"
+#include "Viewport.h"
 #include <math.h>
 #include <list>
 #include "Camera.h"
@@ -142,12 +142,12 @@ void CSaveGamePopup::Wait() {
     if (g_listPopups.front()) g_listPopups.front()->Update(g_frameDel);
     g_viewport.SetRect(0.0f, 0.0f, (float)CScreen::m_sWidth, (float)CScreen::m_sHeight);
     UpdateFrustum(g_camera, (CScreen &)g_screen, g_viewport);
-    g_screen.GetOrthographicDrawContext()->Begin(0);
+    g_screen.GetOrthographicDrawContext()->BeginDraw(false);
     _STL::list<CSaveGamePopup *>::reverse_iterator i = g_listPopups.rbegin(), end = g_listPopups.rend();
     for (; i != end; ++i) (*i)->Draw();
     if (g_GameFlow.levelIsShell) { g_Shell.UpdateUnplugged(); g_Shell.DrawUnplugged(); }
     else { g_PauseScreen.UpdateUnplugged(); g_PauseScreen.DrawUnplugged(); }
-    g_screen.GetOrthographicDrawContext()->End();
+    g_screen.GetOrthographicDrawContext()->EndDraw();
     UpdateSound(g_SoundMan, 1.0f);
     SYNCTASK_run(0); SoundSync(); GBALink::Update(); WaitScreen();
 }

@@ -12,13 +12,14 @@ class CDrawContextEAGL : public CDrawContext {
   public:
     CDrawContextEAGL(const CCamera &, const CViewport &, const CScreen &, EAGL::ViewPort *, float);
     virtual ~CDrawContextEAGL();
-    void Begin(int);
-    void End();
+    void BeginDraw(bool clear);
+    void EndDraw();
     void ClearZBuffer();
-    int IsSphereVisible(const COORD3 &, float);
+    bool IsSphereInView(const CVector3 &, float);
     static void InitClass();
     static void ShutdownClass();
-    unsigned char unknown228[12];
+    unsigned char unknown228[8];
+    float unknown230; // The constructor's last argument.
     EAGL::ViewPort *viewPort;
     unsigned char unknown238[8];
 };

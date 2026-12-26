@@ -100,7 +100,7 @@ void CStaticScreen::DrawScreensFull() {
 }
 
 void CStaticScreen::DrawLoadingScreenFull(CSprite &sprite) {
-    screen->GetOrthographicDrawContext()->Begin(1);
+    screen->GetOrthographicDrawContext()->BeginDraw(true);
     float width = CScreen::m_sWidth;
     float height = CScreen::m_sHeight;
     _spritepolyvert quad[4] = {{0, 0, 0, 0, 1.0f, {128, 128, 128, 255}},
@@ -188,7 +188,7 @@ void CStaticScreen::DrawLoadingScreenFull(CSprite &sprite) {
         icon->DrawPoly(left, 4, CSprite::Polygon);
         icon->DrawPoly(right, 4, CSprite::Polygon);
     }
-    screen->GetOrthographicDrawContext()->End();
+    screen->GetOrthographicDrawContext()->EndDraw();
     WaitScreen();
 }
 

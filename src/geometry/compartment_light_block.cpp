@@ -1,10 +1,7 @@
 // AI-assisted GR8E69 reconstruction. See docs/Rendering.md.
 #include "LightCache.h"
 #include "CVector3.h"
-class CNormColor {
-  public:
-    float r, g, b, a;
-};
+#include "NormColor.h"
 // Defined in the same original compartment.cpp local symbol scope.
 float Clamp0to255(const float &);
 

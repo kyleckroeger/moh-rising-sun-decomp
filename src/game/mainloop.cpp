@@ -66,7 +66,7 @@ extern int g_bAudioIsDone;
 #include "Light.h"
 #include "ListenerDirection.h"
 #include "LoopScreen.h"
-#include "LoopViewport.h"
+#include "Viewport.h"
 #include "MatrixProduct.h"
 #include "MotionBlur.h"
 #include "MovieLoad.h"
@@ -987,7 +987,7 @@ static inline void PrepareView(CCamera &camera, CViewport &vp) {
 static inline void BeginScene(CCamera &camera) {
     g_scene.SetCamera(&camera);
     PrepareView(camera, g_viewport);
-    g_pDrawContext->Begin(1);
+    g_pDrawContext->BeginDraw(true);
     g_scene.Draw(*g_pDrawContext, g_fog);
 }
 
@@ -1028,13 +1028,13 @@ void Gameloop_Draw(float dt) {
                 camera.SetPerspective(fov, fov * CCamera::ASPECT_4x3);
             }
             BeginScene(camera);
-            g_pDrawContext->End();
+            g_pDrawContext->EndDraw();
         } else {
             for (int i = 0; i < g_NumPlayers; ++i) {
                 SetView(i);
                 CPlayerObject *player = g_scene.GetPlayer(i);
                 BeginScene(player->camera);
-                g_pDrawContext->End();
+                g_pDrawContext->EndDraw();
             }
         }
     } else {
@@ -1042,7 +1042,7 @@ void Gameloop_Draw(float dt) {
         BeginScene(player->camera);
     }
     if (!g_bInMultiplayerMode && !g_bCoopMultiplayer)
-        g_pDrawContext->End();
+        g_pDrawContext->EndDraw();
     g_fog.Enable(false);
 
     if (g_bInMultiplayerMode || g_bCoopMultiplayer) {
@@ -1052,14 +1052,14 @@ void Gameloop_Draw(float dt) {
             else
                 g_viewport = g_mpViewports[6];
             g_screen.GetOrthographicDrawContext()->SetViewport(g_viewport);
-            g_screen.GetOrthographicDrawContext()->Begin(0);
+            g_screen.GetOrthographicDrawContext()->BeginDraw(false);
             DrawLetterbox(0, dt);
-            g_screen.GetOrthographicDrawContext()->End();
+            g_screen.GetOrthographicDrawContext()->EndDraw();
         } else {
             for (int i = 0; i < g_NumPlayers; ++i) {
                 SetView(i);
                 g_screen.GetOrthographicDrawContext()->SetViewport(g_mpViewports[6]);
-                g_screen.GetOrthographicDrawContext()->Begin(0);
+                g_screen.GetOrthographicDrawContext()->BeginDraw(false);
                 CViewport saved = g_viewport;
                 if (!g_GameFlow.levelIsShell && !IsPaused(g_PauseScreen)) {
                     if (g_inputMgr.IsReady(i)) {
@@ -1074,11 +1074,11 @@ void Gameloop_Draw(float dt) {
                 }
                 g_viewport = saved;
                 g_pPopUpMessageHandler->PopUpMessageHandler_Loop(dt);
-                g_screen.GetOrthographicDrawContext()->End();
+                g_screen.GetOrthographicDrawContext()->EndDraw();
             }
         }
     } else {
-        g_screen.GetOrthographicDrawContext()->Begin(0);
+        g_screen.GetOrthographicDrawContext()->BeginDraw(false);
         if (!g_GameFlow.levelIsShell && !IsPaused(g_PauseScreen)) {
             if (g_inputMgr.IsReady(0)) {
                 g_scene.GetPlayer(0)->hud.Draw(dt);
@@ -1089,7 +1089,7 @@ void Gameloop_Draw(float dt) {
             DrawLetterbox(0, dt);
         }
         g_pPopUpMessageHandler->PopUpMessageHandler_Loop(dt);
-        g_screen.GetOrthographicDrawContext()->End();
+        g_screen.GetOrthographicDrawContext()->EndDraw();
     }
 
     if (g_bInMultiplayerMode)
@@ -1097,7 +1097,7 @@ void Gameloop_Draw(float dt) {
     else if (g_bCoopMultiplayer)
         g_viewport = g_mpViewports[2];
     g_screen.GetOrthographicDrawContext()->SetViewport(g_viewport);
-    g_screen.GetOrthographicDrawContext()->Begin(0);
+    g_screen.GetOrthographicDrawContext()->BeginDraw(false);
     if (g_bCoopMultiplayer)
         UpdateXFilesText(dt);
     CFader::Update(dt);
@@ -1105,9 +1105,9 @@ void Gameloop_Draw(float dt) {
         g_Shell.Draw();
     else
         g_PauseScreen.Draw();
-    g_screen.GetOrthographicDrawContext()->End();
+    g_screen.GetOrthographicDrawContext()->EndDraw();
 
-    g_pDrawContext->Begin(0);
+    g_pDrawContext->BeginDraw(false);
     static CMatrix ident(1);
     g_pDrawContext->modelView = &ident;
     if (g_bInMultiplayerMode && g_bMPEndLevel) {
@@ -1123,7 +1123,7 @@ void Gameloop_Draw(float dt) {
             g_GameFlow.levelEnding = 1;
         }
     }
-    g_pDrawContext->End();
+    g_pDrawContext->EndDraw();
     EAGL::TevStage::SetPS2StyleOverBright(false, false);
 }
 

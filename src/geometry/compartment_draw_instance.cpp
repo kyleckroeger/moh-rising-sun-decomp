@@ -3,17 +3,8 @@
 #include "DrawContext.h"
 #include "EAGLModel.h"
 #include "Color.h"
+#include "NormColor.h"
 
-class CNormColor {
-  public:
-    float r, g, b, a;
-    CNormColor() : r(0.0f), g(0.0f), b(0.0f), a(1.0f) {}
-};
-namespace GlobalColorModifier {
-void SetScale(const CColor &);
-void SetOffset(const CNormColor &);
-void SetDefaults();
-} // namespace GlobalColorModifier
 struct DrawInstanceData {
     unsigned char unknown00[64];
     CColor scale, offset;

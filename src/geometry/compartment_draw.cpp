@@ -6,15 +6,12 @@
 #include "DrawContext.h"
 #include "LightCache.h"
 #include "Light.h"
+#include "NormColor.h"
 
 // The root box test follows compartment_cull.cpp, adapted from Frontline (CC0).
 extern CFrustum *g_pFrustum;
 int GetFrameCount();
 
-class CNormColor {
-  public:
-    float r, g, b, a;
-};
 struct VisibleLights {
     CLight **start;
     int unknown, count;
@@ -142,7 +139,7 @@ static inline void Delta(CVector3 &delta, const CVector3 &a, const CVector3 &b) 
 }
 
 void CCompartment::Draw(CDrawContext &context) {
-    g_pFrustum = &context.sceneCamera->frustum;
+    g_pFrustum = &context.camera->frustum;
     for (AnimShape *shape = animShapes.begin(); shape != animShapes.end(); ++shape) {
         shape->RebindTARs();
     }
@@ -160,8 +157,8 @@ void CCompartment::Draw(CDrawContext &context) {
             unsigned int mask = 0;
             int index = 0;
             PartitionNode *root = (PartitionNode *)primerTable->root;
-            for (CLight **it = ((VisibleLights *)context.visibleLists[0])->begin();
-                 it != ((VisibleLights *)context.visibleLists[0])->end(); ++it) {
+            for (CLight **it = ((VisibleLights *)context.lights)->begin();
+                 it != ((VisibleLights *)context.lights)->end(); ++it) {
                 CLight *light = *it;
                 if (OutsideLight(*(const CompartmentBounds *)&root->words[2], *light)) {
                     continue;
@@ -189,7 +186,7 @@ void CCompartment::Draw(CDrawContext &context) {
             if (i) {
                 CVector3 point, delta;
                 GetCenter(models[i], point);
-                Delta(delta, point, context.sceneCamera->localToWorld.GetPos());
+                Delta(delta, point, context.camera->localToWorld.GetPos());
                 command.sortKey = (int)delta.LengthSquared();
                 command.secondKey = (unsigned int)models[i];
                 context.AddCommand((ERenderBins)8, command);
@@ -210,14 +207,14 @@ void CCompartment::Draw(CDrawContext &context) {
                 ViewMatrix view;
                 context.modelView = (CMatrix *)&primerTable->instances->entries[i]->variations[j];
                 view = *context.modelView;
-                view.MultiplyBy(*context.camera);
+                view.MultiplyBy(*context.worldToCamera);
                 instanceModels[i].SetModelMatrix(*(MATRIX4 *)&view);
                 float radius;
                 instanceModels[i].GetBoundingSphere(center, radius);
 
                 DrawCommand command;
                 CVector3 delta;
-                Delta(delta, context.modelView->GetPos(), context.sceneCamera->localToWorld.GetPos());
+                Delta(delta, context.modelView->GetPos(), context.camera->localToWorld.GetPos());
                 float distance = delta.LengthSquared();
                 EAGL::Model *model = GetInstanceModel(i, j);
                 command.execute = DrawInstance;

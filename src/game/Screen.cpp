@@ -347,14 +347,14 @@ CScreen *CScreenEAGL::SetCurrent() {
     context->BeginFrame();
     ++g_beginEndNestLevel;
     SetClear(true);
-    orthographic->Begin(1);
-    orthographic->End();
+    orthographic->BeginDraw(true);
+    orthographic->EndDraw();
     context->EndFrame();
     --g_beginEndNestLevel;
     context->BeginFrame();
     ++g_beginEndNestLevel;
-    orthographic->Begin(1);
-    orthographic->End();
+    orthographic->BeginDraw(true);
+    orthographic->EndDraw();
     context->EndFrame();
     --g_beginEndNestLevel;
     context->BeginFrame();

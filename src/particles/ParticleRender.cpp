@@ -139,11 +139,11 @@ void CParticleSystem::Render(CDrawContext &context) {
     g_pStateObj->SetCullEnable(false);
 
     g_pContext = &context;
-    g_pContext->sceneCamera->GetRightward(cameraRight);
-    g_pContext->sceneCamera->GetUpward(cameraUp);
-    g_pContext->sceneCamera->GetForward(cameraForward);
+    g_pContext->camera->GetRightward(cameraRight);
+    g_pContext->camera->GetUpward(cameraUp);
+    g_pContext->camera->GetForward(cameraForward);
     const float widthScale = 0.2828f;
-    g_fSizeScale = (g_DefaultCameraHalfWidth * 0.5f) / (context.sceneCamera->projectionX * widthScale);
+    g_fSizeScale = (g_DefaultCameraHalfWidth * 0.5f) / (context.camera->projectionX * widthScale);
     switch (GetRenderType()) {
     case 2: g_pStateObj->SetAlphaBlendMode(ABM_BLEND); break;
     case 0: g_pStateObj->SetAlphaBlendMode(ABM_ADD); break;
@@ -157,7 +157,7 @@ void CParticleSystem::Render(CDrawContext &context) {
     bool fogEnabled = false;
     CVector3 delta, center, eye;
     TransformPoint(center, vector80, local);
-    context.sceneCamera->GetPosition(eye);
+    context.camera->GetPosition(eye);
     Difference(delta, center, eye);
     distanceSquared = delta.LengthSquared();
     float fog = 0.0f;

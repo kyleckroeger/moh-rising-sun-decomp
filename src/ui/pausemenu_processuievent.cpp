@@ -4,7 +4,7 @@
 #include "Shell.h"
 #include "GameSettingsViews.h"
 #include "Camera.h"
-#include "LoopViewport.h"
+#include "Viewport.h"
 #include "LoopScreen.h"
 #include "DrawContext.h"
 #include "FrameSound.h"
@@ -48,10 +48,10 @@ void CPauseMenu::DoGameloop(const char *name) {
         g_viewport.SetRect(0.0f, 0.0f, CScreen::m_sWidth, CScreen::m_sHeight);
         PrepareView(g_camera, g_screen);
         UpdateUnplugged();
-        g_screen.GetOrthographicDrawContext()->Begin(0);
+        g_screen.GetOrthographicDrawContext()->BeginDraw(false);
         g_Shell.Draw();
         DrawUnplugged();
-        g_screen.GetOrthographicDrawContext()->End();
+        g_screen.GetOrthographicDrawContext()->EndDraw();
         g_Shell.PerformPostDrawUpdates();
         SYNCTASK_run(0);
         SoundSync();

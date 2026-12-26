@@ -1,4 +1,4 @@
-"""PowerPC checks for the draw-context, camera and light axis fragments.
+"""PowerPC checks for the draw context, camera and light axes.
 
 Stub matrix initialization, viewport/screen accessors and axis construction.
 Use exact small integer operands so all expected matrix products are representable.
@@ -38,7 +38,7 @@ def machine(path, initialized):
 class DrawContextMatrices(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.context = native('draw_context_matrices')
+        cls.context = native('draw_context')
         cls.angles = native('camera')
         if not all((path/'compiled.elf').exists() for path in (cls.context, cls.angles)):
             raise unittest.SkipTest('Build the draw context and camera units first')

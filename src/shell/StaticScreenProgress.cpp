@@ -12,7 +12,7 @@
 
 void CStaticScreen::DrawLoadingProgress(float progress, char *) {
     CDrawContext *context = screen->GetOrthographicDrawContext();
-    context->Begin(1);
+    context->BeginDraw(true);
     if (progressBar) {
         _spritepolyvert bar[4] = {{0, 0, 0, CScreen::m_sHeightScale * 361.0f, 1.0f, {128, 128, 128, 255}},
                                   {progress,
@@ -132,7 +132,7 @@ void CStaticScreen::DrawLoadingProgress(float progress, char *) {
         icon->DrawPoly(left, 4, CSprite::Polygon);
         icon->DrawPoly(right, 4, CSprite::Polygon);
     }
-    context->End();
+    context->EndDraw();
     WaitScreen();
 }
 
@@ -155,9 +155,9 @@ void CStaticScreen::DrawLoadingText() {
     const char *text = g_pPopUpMessageHandler->tables[0].GetString(1);
     CDrawContext *context = screen->GetOrthographicDrawContext();
     for (int i = 3; i > 0; i--) {
-        context->Begin(1);
+        context->BeginDraw(true);
         font->DrawText(55.0f, CScreen::m_sHeightScale * 390.0f, text);
-        context->End();
+        context->EndDraw();
         WaitScreen();
     }
     delete font;

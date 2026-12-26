@@ -595,7 +595,7 @@ static inline void Maximum(CVector3 &r, const CVector3 &a, const CVector3 &b) {
 int CVolCapsule::TestVisibility(CDrawContext &context) const {
     CVector3 extent(radius, radius, 0.0f);
     CVector3 point, lowStart, highStart, lowEnd, highEnd;
-    const CCamera &camera = *context.sceneCamera;
+    const CCamera &camera = *context.camera;
     CollisionViewPoint(point, camera.worldToCamera, Copy(line.GetStart()));
     CollisionSub(lowStart, point, extent);
     CollisionSum(highStart, point, extent);

@@ -473,7 +473,7 @@ void MeshParticleSystem::Draw(CDrawContext &context) {
     if (flags.running) {
         DrawCommand command;
         CVector3 offset;
-        SetDiff(offset, localToWorld.GetPos(), ((DrawView *)context.sceneCamera)->matrix.GetPos());
+        SetDiff(offset, localToWorld.GetPos(), ((DrawView *)context.camera)->matrix.GetPos());
         command.sortKey = (int)offset.LengthSquared();
         command.secondKey = (unsigned int)definition->mesh;
         command.execute = DrawParticles;
@@ -503,7 +503,7 @@ int MeshParticleSystem::Detach() {
 }
 
 int MeshParticleSystem::IsVisible(CDrawContext &context) const {
-    return context.IsSphereVisible(*(const COORD3 *)&center, radius);
+    return context.IsSphereInView(center, radius);
 }
 unsigned int MeshParticleSystem::IsDrawEnabled() const { return 1; }
 void MeshParticleSystem::SetTMLocalToWorld(const CMatrix &m) { localToWorld = m; }

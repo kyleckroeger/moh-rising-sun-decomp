@@ -319,7 +319,7 @@ int CVolFrustum::TestVisibility(CDrawContext &context) const {
     CVolSphere *bound = &sphere;
     bound->center = boundCenter;
     bound->SetRadius(boundRadius);
-    return context.IsSphereVisible(*(const COORD3 *)&(const CVector3 &)bound->GetCenter(), bound->radius);
+    return context.IsSphereInView(bound->GetCenter(), bound->radius);
 }
 
 void CVolFrustum::GetExtents(CVector3 &low, CVector3 &high) const {

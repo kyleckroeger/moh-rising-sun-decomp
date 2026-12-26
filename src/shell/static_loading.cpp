@@ -5,7 +5,7 @@
 static const float unit[] __attribute__((section(".rodata.unit"), aligned(4))) = {1.0f};
 
 void CStaticScreen::DrawLoadingScreen(CSprite &sprite) {
-    screen->GetOrthographicDrawContext()->Begin(1);
+    screen->GetOrthographicDrawContext()->BeginDraw(true);
     float width = CScreen::m_sWidth;
     float height = CScreen::m_sHeight;
     _spritepolyvert quad[4] = {{0, 0, 0, 0, unit[0], {128, 128, 128, 255}},
@@ -14,6 +14,6 @@ void CStaticScreen::DrawLoadingScreen(CSprite &sprite) {
                                {0, unit[0], 0, height, unit[0], {128, 128, 128, 255}}};
     _spritepolyvert *vertices = quad;
     sprite.DrawPoly(vertices, 4, CSprite::Polygon);
-    screen->GetOrthographicDrawContext()->End();
+    screen->GetOrthographicDrawContext()->EndDraw();
     WaitScreen();
 }

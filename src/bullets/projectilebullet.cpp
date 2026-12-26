@@ -249,7 +249,7 @@ void CProjectileBullet::Draw(CDrawContext &context) {
     if (!(life <= 0.0f) && !flags.hitPending) return;
     DrawCommand command;
     CVector3 offset;
-    SetDiff(offset, localToWorld.GetPos(), ((DrawView *)context.sceneCamera)->matrix.GetPos());
+    SetDiff(offset, localToWorld.GetPos(), ((DrawView *)context.camera)->matrix.GetPos());
     command.sortKey = (int)offset.LengthSquared();
     command.secondKey = shutDown;
     command.execute = ExecuteDraw;
@@ -283,9 +283,9 @@ void CProjectileBullet::ExecuteDraw(CDrawContext &context, void **params) {
     CProjectileBullet *bullet = (CProjectileBullet *)params[0];
     CVector3 forward;
     CVector3 right, dir, start, end;
-    if (!bullet || !context.sceneCamera || bullet->properties->width == 0.0f)
+    if (!bullet || !context.camera || bullet->properties->width == 0.0f)
         return;
-    ((ISceneNode *)context.sceneCamera)->GetForward(forward);
+    ((ISceneNode *)context.camera)->GetForward(forward);
     CVolFiber *fiber = &bullet->worldVolume;
     start = fiber->GetStart();
     end = fiber->GetEnd();
@@ -319,7 +319,7 @@ void CProjectileBullet::ExecuteDraw(CDrawContext &context, void **params) {
         Normalize(right);
     } else {
         CVector3 up;
-        ((ISceneNode *)context.sceneCamera)->GetUpward(up);
+        ((ISceneNode *)context.camera)->GetUpward(up);
         SetCross(right, dir, up);
     }
     float width = bullet->properties->width * 0.15f;

@@ -17,7 +17,7 @@ int CStaticMesh::IsVisible(CDrawContext &context) const {
         if (part) {
             COORD3 center;
             GetSphereCenter(center, *part);
-            bool hit = context.IsSphereVisible(center, part->radius) != 0;
+            bool hit = context.IsSphereInView(*(const CVector3 *)&center, part->radius) != 0;
             visible = hit;
         }
         if (mesh) {
@@ -25,7 +25,7 @@ int CStaticMesh::IsVisible(CDrawContext &context) const {
             if (part) {
                 COORD3 center;
                 GetSphereCenter(center, *part);
-                visible = (visible != 0) | (context.IsSphereVisible(center, part->radius) != 0);
+                visible = (visible != 0) | (context.IsSphereInView(*(const CVector3 *)&center, part->radius) != 0);
             }
         }
     }

@@ -1,62 +1,67 @@
 #ifndef DRAWCONTEXT_H
 #define DRAWCONTEXT_H
-// A scoped view of the draw context. The two matrix pointers are named from how the sky box
-// uses them.
+// The state of one view's drawing: the camera's and screen's matrices with their products, the current object's transform
+// and the queued draws. Class, method and static names come from the symbols; member names are inferred, several from
+// Frontline's class. See docs/Rendering.md.
 #include "CMatrix.h"
+#include "DrawCommand.h"
 
 enum ERenderBins { RenderBinUnknown = 0 };
 
-class CDrawContext;
-// One queued draw: the bins run their commands in key order, calling execute with the address of the parameters. The
-// member names are inferred.
-struct DrawCommand {
-    unsigned int sortKey;
-    unsigned int secondKey; // +0x04, decides between equal keys
-    unsigned int unknown_08;
-    void *parameters[4]; // +0x0c, handed to the execute function
-    void (*execute)(CDrawContext &, void **);
-};
-struct COORD3;
-
 class CCamera;
 class CFog;
-// The context's binding; its owner is compared with the player's view word before a player's weapon is drawn.
-struct DrawBinding {
-    unsigned char unknown_0[0x18];
-    int owner;
-};
+class CScreen;
+class CViewport;
 class CDrawContext {
-public:
-    unsigned char unknown000[192];
-    CMatrix *modelView;
-    CMatrix *camera;
-    unsigned char unknown0c8[212 - 200];
-    CCamera *sceneCamera; // +0xd4
-    CFog *fog;            // +0xd8
-    unsigned char unknown0dc[240 - 220];
-    void *visibleLists[3]; // +0xf0: the scene's vectors filled before a draw
-    unsigned char unknown0fc[4];
-    unsigned int clipFlags; // +0x100, cleared by CVolBox::TestVisibility
-    float screenLow[2];  // +0x104, projected bounds from volume visibility
-    float screenHigh[2]; // +0x10c
-    DrawBinding *binding; // +0x114
-    unsigned char unknown118[548 - 280];
+  public:
+    CDrawContext(const CCamera &, const CViewport &, const CScreen &);
     void SetCamera(CCamera &);
-    void SetViewport(class CViewport &);
+    void SetViewport(CViewport &);
     void AddCommand(ERenderBins bin, const DrawCommand &command);
     bool GetFogValue(float distance, float &value);
     void InitCommands();
     void ExecCommands();
-    // The table pointer follows the fields, at +0x224. The table holds the destructor and four
-    // pure virtual slots. Only the last slot's use is observed, by CStaticMesh::IsVisible, and its
-    // name is inferred from that use.
+
+    CMatrix worldToClip;
+    CMatrix clipToScreen;
+    CMatrix worldToScreen;
+    CMatrix *modelView;           // +0xc0
+    const CMatrix *worldToCamera; // +0xc4
+    const CMatrix *cameraToClip;
+    const CMatrix *clipToView;
+    const CMatrix *viewToScreen;
+    CCamera *camera; // +0xd4
+    CFog *fog;       // +0xd8
+    unsigned char unknown0dc[4];
+    CVector3 scale;         // +0xe0; set to one, use not observed. Name from Frontline.
+    void *lights;           // +0xf0: the scene's lists of visible lights, shadows and projectors, filled before a draw.
+    void *shadows;
+    void *projectors;       // +0xf8
+    int drawArgument;       // +0xfc: a thrown bullet passes its argument to its model's draw here.
+    unsigned int clipFlags; // +0x100, cleared by CVolBox::TestVisibility
+    float screenLow[2];     // +0x104, projected bounds from volume visibility
+    float screenHigh[2];    // +0x10c
+    CViewport *viewport;    // +0x114
+    CViewport *appliedViewport; // The one last handed to the EAGL viewport.
+    const CScreen *screen;
+    // One priority queue per render bin. Its type needs STLport's vector, which only draw_context.cpp reads.
+#ifdef GAME_DRAW_COMMAND_QUEUE_H
+    DrawCommandQueue bins[13]; // +0x120
+#else
+    unsigned int bins[13][5]; // +0x120
+#endif
+    // The table pointer follows the fields, at +0x224.
+#ifdef GAME_WHOLE_FILE
+    virtual ~CDrawContext() {}
+#else
     virtual ~CDrawContext();
-    // Bracket a draw: slot names inferred from CStaticScreen::DrawLoadingText.
-    virtual void Begin(int) = 0;
-    virtual void End() = 0;
+#endif
+    virtual void BeginDraw(bool clear) = 0;
+    virtual void EndDraw() = 0;
     virtual void ClearZBuffer() = 0;
-    virtual int IsSphereVisible(const COORD3 &center, float radius) = 0;
+    virtual bool IsSphereInView(const CVector3 &center, float radius) = 0;
     static int b_ReverseParticleVsTranslucentSorting;
 };
+typedef char DrawContextBaseSizeCheck[sizeof(CDrawContext) == 0x228 ? 1 : -1];
 
 #endif

@@ -166,9 +166,6 @@ pool_\address:
     pool \addr, BadAlloc, Memory, Buffer, MorphOps, Volume, CrcHeader
 .endr
 
-.irp addr, 802a7730
-    pool \addr, BadAlloc, CrcHeader
-.endr
 
 .irp addr, 8029c3bc
     pool \addr, BadAlloc, CharacterTypes
@@ -201,7 +198,7 @@ pool 802a7d14, BadAlloc, CrcHeader, Sphere, Buffer, MorphOps, Frustum, RightHand
     pool \addr, Buffer
 .endr
 
-.irp addr, 802a7820, 802bd868, 802beae0
+.irp addr, 802bd868, 802beae0
     pool \addr, GCBuffer
 .endr
 

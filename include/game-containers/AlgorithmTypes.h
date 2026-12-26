@@ -27,30 +27,21 @@ class SortByTeamAndScore {
     }
 };
 #include "../game/CMatrix.h"
-struct DrawCommand {
-    unsigned int field_00, field_04;
-    unsigned char unresolved_08[4];
-    unsigned char arguments[16]; // +0x0c, passed by address to the function; extent inferred.
-    void (*function)(class CDrawContext *, void *); // +0x1c
-    bool operator<(const DrawCommand &other) const {
-        if (field_00 < other.field_00)
-            return true;
-        if (field_00 > other.field_00)
-            return false;
-        return field_04 < other.field_04;
-    }
-};
+#include "../game/DrawCommand.h"
 struct DrawCommandData {
-    CMatrix field_00;
-    DrawCommand field_40;
+    CMatrix transform;
+    DrawCommand command;
     DrawCommandData() {}
+#ifdef GAME_WHOLE_FILE
+    DrawCommandData(const DrawCommandData &other) : transform(other.transform), command(other.command) {}
+#else
     DrawCommandData(const DrawCommandData &other) {
-        field_00 = other.field_00;
-        field_40 = other.field_40;
+        transform = other.transform;
+        command = other.command;
     }
-    bool operator<(const DrawCommandData &other) const { return field_40 < other.field_40; }
+#endif
+    bool operator<(const DrawCommandData &other) const { return command < other.command; }
 };
 typedef char ScoreInfoStorageCheck[sizeof(ScoreInfo) == 20 ? 1 : -1];
-typedef char DrawCommandStorageCheck[sizeof(DrawCommand) == 32 ? 1 : -1];
 typedef char DrawCommandDataStorageCheck[sizeof(DrawCommandData) == 96 ? 1 : -1];
 #endif

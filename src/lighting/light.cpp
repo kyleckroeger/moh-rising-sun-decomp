@@ -88,7 +88,7 @@ static inline void DirectionOf(LightDirection &v, float x, float y, float z, flo
     v.w = w;
 }
 static inline VisibleLights &Visible(CDrawContext *ctx) {
-    return *(VisibleLights *)ctx->visibleLists[0];
+    return *(VisibleLights *)ctx->lights;
 }
 
 void CLight::SetLightBlock(BPDLightVolume *volume, CDrawContext *context, float alpha) {

@@ -65,6 +65,7 @@ class GeoPrimState {
     GeoPrimState();
     ~GeoPrimState();
     static void *operator new(unsigned int n) { return EAGLInternal::EAGLMalloc(n, 0); }
+    static void *operator new(unsigned int, void *p) { return p; }
     static void operator delete(void *p, unsigned int n) { EAGLInternal::EAGLFree(p, n); }
     bool SetShading(Shading);
     bool SetTextureEnable(bool);

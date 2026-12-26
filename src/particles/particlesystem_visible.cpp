@@ -20,7 +20,7 @@ static inline int IsBoxVisible(const CVolBox &box, CDrawContext &context) {
     ScaleAxis(a0, box.axisX, x);
     ScaleAxis(a1, box.axisY, y);
     ScaleAxis(a2, box.axisZ, z);
-    const CPlane *plane = context.sceneCamera->frustum.planes;
+    const CPlane *plane = context.camera->frustum.planes;
     CVector3 c = box.center;
     for (int i = 0; i < 6; ++i, ++plane) {
         float r = (float)fabs(VisibilityDot(a0, plane->normal))

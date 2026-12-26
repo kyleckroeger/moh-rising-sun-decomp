@@ -1,5 +1,7 @@
 // AI-assisted reconstruction from GR8E69. See docs/Bullets.md.
 #include "Bullet.h"
+#include "DrawContext.h"
+#include "Viewport.h"
 #include "SceneObjects.h"
 #include "StaticMesh.h"
 #include "PlayerMatrixInit.h"
@@ -12,7 +14,7 @@ extern CStaticObject *g_pStaticObjectGrenade, *g_pStaticObjectBazooka, *g_pStati
 extern CStaticObject *g_pStaticObjectKnife, *g_pStaticObjectWrench;
 void DebugMsg(const char *, ...);
 
-static inline int ViewOwner(CDrawContext &context) { return context.binding->owner; }
+static inline int ViewOwner(CDrawContext &context) { return context.viewport->view; }
 
 static const char warning[] __attribute__((section(".rodata.warning"), aligned(4))) =
     "WARNING: Unknown thrown bullet type in Draw.  Type %d\n";

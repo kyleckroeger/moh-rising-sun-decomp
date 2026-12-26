@@ -6,6 +6,7 @@
 #include "DrawContext.h"
 #include "StaticMesh.h"
 #include "Light.h"
+#include "NormColor.h"
 extern int g_bInMultiplayerMode;
 
 // A view's camera matrix at +0x50.
@@ -87,14 +88,6 @@ void CStaticObject::Draw(CDrawContext &context) {
     context.modelView = saved;
 }
 
-class CNormColor {
-  public:
-    float r, g, b, a;
-};
-class GlobalColorModifier {
-  public:
-    static void SetScale(const CNormColor &);
-};
 
 void CStaticObject::ExecuteDraw(CDrawContext &context, void **parameters) {
     CStaticObject *self = (CStaticObject *)parameters[0];

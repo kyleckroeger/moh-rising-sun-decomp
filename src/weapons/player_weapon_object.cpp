@@ -19,7 +19,7 @@
 #include "DrawContext.h"
 #include "GameSettings.h"
 #include "LoopScreen.h"
-#include "LoopViewport.h"
+#include "Viewport.h"
 #include "MathFun.h"
 #include "MatrixProduct.h"
 #include "Objectives.h"
@@ -215,7 +215,7 @@ void CPlayerWeaponObject::AttemptUpdate(float) {}
 void CPlayerWeaponObject::CommitUpdate() {}
 
 void CPlayerWeaponObject::Draw(CDrawContext &context) {
-    if (context.binding->owner != player->viewWord) return;
+    if (context.viewport->view != player->viewWord) return;
     if (state > 0) { state--; return; }
     if (!poseEvaluated) { DebugMsg("CPlayerWeaponObject::Draw(): animation for 0x%08x has not been updated.\n                             Skipping draw that would result in a frame of still pose.\n\n", this); return; }
     CMatrix *saved = context.modelView;
@@ -235,7 +235,7 @@ void CPlayerWeaponObject::Draw(CDrawContext &context) {
 void CPlayerWeaponObject::DrawWeapon(CDrawContext &context, void **parameters) {
     CPlayerWeaponObject *self = (CPlayerWeaponObject *)parameters[0];
     context.ClearZBuffer();
-    context.End();
+    context.EndDraw();
     float angle;
     if (!(self->player->fov <= 0.0f))
         angle = (self->fovScale * 0.017453294f) * self->player->fov;
@@ -252,7 +252,7 @@ void CPlayerWeaponObject::DrawWeapon(CDrawContext &context, void **parameters) {
         camera.SetPerspective(tanf(angle), tanf(angle * CCamera::ASPECT_4x3));
     }
     CDrawContext *weaponContext = g_screen.NewDrawContext(camera, g_viewport);
-    weaponContext->Begin(0);
+    weaponContext->BeginDraw(false);
 
     bool suppressed = self->weapon->crc == 0xafaa5cf9;
     if (self->weapon->GetMuzzleFlashStatus() && !suppressed && !self->player->pathBits.noShells) {
@@ -287,9 +287,9 @@ void CPlayerWeaponObject::DrawWeapon(CDrawContext &context, void **parameters) {
     }
     if (!g_scene.GetPlayer(0)->hud.letterboxState && draw)
         CAnimObject::DrawMesh(context, parameters);
-    weaponContext->End();
+    weaponContext->EndDraw();
     g_screen.DeleteDrawContext(weaponContext);
-    context.Begin(0);
+    context.BeginDraw(false);
 }
 
 bool CPlayerWeaponObject::IsSelectable() const {

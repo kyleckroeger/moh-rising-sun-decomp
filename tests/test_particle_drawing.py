@@ -176,5 +176,5 @@ class ParticleDrawing(unittest.TestCase):
         for mode, distance, expected in [(0, 6, 0), (1, 0, 0), (1, 3, 0.25), (1, 16, 1),
                                          (1, float("nan"), 0)]:
             with self.subTest(mode=mode, distance=distance):
-                self.assertEqual(self.check_pair("draw_context_fog", query, mode, distance),
+                self.assertEqual(self.check_pair("draw_context", query, mode, distance),
                                  (int(expected > 0), expected))

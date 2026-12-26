@@ -656,11 +656,11 @@ void CScene::Unlock() {
 }
 
 void CScene::Draw(CDrawContext &context, CFog &sceneFog) {
-    context.sceneCamera = camera;
+    context.camera = camera;
     context.fog = &sceneFog;
-    context.visibleLists[0] = &visibleLights;
-    context.visibleLists[1] = &visibleShadows;
-    context.visibleLists[2] = &visibleProjectors;
+    context.lights = &visibleLights;
+    context.shadows = &visibleShadows;
+    context.projectors = &visibleProjectors;
     visibleLights.clear();
     visibleShadows.clear();
     visibleProjectors.clear();

@@ -551,7 +551,6 @@ begin_table _vt.15IParticleSystem
     method AsMeshParticleSystem__C15IParticleSystem
 end_table _vt.15IParticleSystem
 
-
 begin_table _vt.12CCompartment
     scene_lifetime type=12CCompartment
     scene_begin begin=12CCompartment
@@ -954,22 +953,6 @@ begin_table _vt.15CAnimatedPlayer
 end_table _vt.15CAnimatedPlayer
 
 # AI, cameras and lighting
-
-begin_table _vt.16CDrawContextEAGL
-    method _._16CDrawContextEAGL
-    method BeginDraw__16CDrawContextEAGLb
-    method EndDraw__16CDrawContextEAGL
-    method ClearZBuffer__16CDrawContextEAGL
-    method IsSphereInView__16CDrawContextEAGLRC8CVector3f
-end_table _vt.16CDrawContextEAGL
-
-begin_table _vt.12CDrawContext
-    method _._12CDrawContext
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-end_table _vt.12CDrawContext
 
 # Observers, weapons and effects
 

@@ -33,5 +33,5 @@ int CAnimObject::IsVisible(CDrawContext &context) const {
     float radius = part->radius;
     CVector3 world(center.x, center.y, center.z);
     ::Transform(world, transform, world);
-    return context.IsSphereVisible(*(const COORD3 *)&world, radius);
+    return context.IsSphereInView(world, radius);
 }

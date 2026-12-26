@@ -201,11 +201,11 @@ class CharacterAndRender(unittest.TestCase):
             return r.trace, r.rd(OBJ + 548), r.rd(OBJ + 564)
 
         for mode in (0, 3):
-            for unit, name in (("draw_context_dtor", "_._12CDrawContext"),
-                               ("draw_context_eagl_dtor", "_._16CDrawContextEAGL")):
+            for unit, name in (("draw_context", "_._12CDrawContext"),
+                               ("draw_context", "_._16CDrawContextEAGL")):
                 trace, table, viewport = self.check(unit, destroy, name, mode)
                 self.assertEqual(table, sym("_vt.12CDrawContext"))
-                self.assertEqual(viewport, OTHER if unit == "draw_context_dtor" else 0)
+                self.assertEqual(viewport, OTHER if name == "_._12CDrawContext" else 0)
                 self.assertEqual(trace[:3], tuple(("free", DATA + i * 1024) for i in (12, 4, 0)))
                 self.assertEqual(len(trace), 4 if mode else 3)
 

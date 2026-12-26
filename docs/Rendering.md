@@ -919,8 +919,8 @@ setup and shutdown. Member names and the small `Rebuild` helper are inferred.
 [`GetFogValue`](research/particle-drawing.md) also matches. It clamps the linear fog
 factor to the unit interval and returns whether that factor is positive.
 
-[`DrawContextMatrices.cpp`](../src/camera/DrawContextMatrices.cpp) adds two
-verified setters, reconstructed with AI assistance from GR8E69. `SetCamera`
+All of `CDrawContext` and `CDrawContextEAGL`, with the global colour modifier and the
+file's start-up, is in [`draw_context.cpp`](../src/camera/draw_context.cpp). `SetCamera`
 at `0x8012ded8` stores pointers to the camera and its matrices at offsets
 144 and 208 within the camera. It updates only the first cached product.
 `SetViewport` at `0x8012e230` obtains the clip-to-view matrix from the
@@ -933,12 +933,11 @@ The constructor at `0x8012d400` obtains the screen matrix via the slot at
 `+80` of the table reached through `CScreen+100`. The original accessor
 returns the address of `CScreen+32`, and callers read its full matrix. The
 shared declaration models this as a const reference. The historical return
-spelling, the four initial factors at `+0xe0` and the meaning of `+0xfc` remain
-uncertain. Of the three visible-list pointers filled by `CScene::Draw`,
+spelling and the use of the four factors at `+0xe0` remain uncertain. A thrown
+bullet passes its draw argument at `+0xfc`. Of the three lists filled by `CScene::Draw`,
 only the first and third are zeroed during construction.
 
-The constructor now matches its full 2,776-byte body and four-byte constant
-pool alongside both existing setters. The private matrix helper follows the
+The matrix helper follows the
 defaulted identity argument in [Frontline's CMatrix.h](https://github.com/kyleckroeger/moh-frontline-decomp/blob/0c72cd69ec2edfdf286e1ebfe90cb466daaca801/include/game/CMatrix.h)
 by kyleckroeger and contributors ([CC0 1.0](https://github.com/kyleckroeger/moh-frontline-decomp/blob/0c72cd69ec2edfdf286e1ebfe90cb466daaca801/docs/Licensing.md)).
 Each of the three instances uses the default zero argument. This lets ProDG

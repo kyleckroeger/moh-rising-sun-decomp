@@ -328,7 +328,7 @@ static inline float VisibilityPlaneDistance(const CPlane &plane, const CVector3 
 }
 
 int CVolSphere::TestVisibility(CDrawContext &context) const {
-    const CCamera &camera = *context.sceneCamera;
+    const CCamera &camera = *context.camera;
     CVector3 view, low, high;
     CollisionViewPoint(view, camera.worldToCamera, center);
     low.x = view.x - radius;

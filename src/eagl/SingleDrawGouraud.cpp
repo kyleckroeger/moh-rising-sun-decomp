@@ -1,29 +1,8 @@
 // AI-assisted reconstruction from GR8E69; see docs/Rendering.md.
 #include "EAGLRenderMethod.h"
+#include "EAGLDrawObject.h"
 using namespace EAGL;
 using namespace EAGLInternal;
-
-extern RenderMethod rm_SingleDrawGouraud;
-
-// One slot per field below, after "Parameters" in the base class. The constructor is not called in this
-// file; the variable names it registers are in the file's string pool, in the order of their slots.
-class GeoPrim_SingleDrawGouraud : public GeoPrim {
-  public:
-    ParameterSlot modelViewMatrix, coordinates, colours, state;
-    static int gNumVolatiles;
-    static unsigned char gDefaultPCode[9];
-    static unsigned int gIdentifier;
-    static void* gLastVolatileSource[2];
-    static void* gVolatileData[2];
-    static int gNoUploadsConstantSize;
-    static int gNoUploadsVariableSize;
-    GeoPrim_SingleDrawGouraud() {
-        method = &rm_SingleDrawGouraud;
-        pcode = 0;
-        bool found;
-        modelViewMatrix.value = DynamicLoader::GetRegisteredVar("EAGL::ViewPort::gpModelViewMatrix", found);
-    }
-};
 
 static char* SingleDrawGouraud_FieldNames[] = {
     "Parameters", "MVMatrix", "Coordinates", "Colours", "State", 0

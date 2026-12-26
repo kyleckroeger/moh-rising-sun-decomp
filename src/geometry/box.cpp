@@ -834,7 +834,7 @@ EClsnState CVolBox::TestCollision(const CPlane &plane, CCollision &collision, bo
 EClsnState CVolBox::TestCollision(const CTriangle &, CCollision &, bool) const { return (EClsnState)0; }
 
 int CVolBox::TestVisibility(CDrawContext &context) const {
-    const CPlane *plane = context.sceneCamera->frustum.planes;
+    const CPlane *plane = context.camera->frustum.planes;
     context.clipFlags = 0;
     for (int i = 0; i < 6; ++i, ++plane) {
         float d = VisibilityDot(plane->normal, center) - plane->distance;
