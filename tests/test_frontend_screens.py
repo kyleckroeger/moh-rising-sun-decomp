@@ -373,7 +373,7 @@ class ScreenTests(unittest.TestCase):
 
     def test_mp_team_balance(self):
         cases = [teams for n in range(5) for teams in itertools.product((0, 1), repeat=n)]
-        self.cases('handler_mp_balance', cases, balance_teams)
+        self.cases('frontend_handlerMPGameOptions', cases, balance_teams)
 
     def test_join_records(self):
         cases=itertools.product(['reset','set'],[(-1,-1),(0,2),(2,2)],[(0,0),(1,0),(1,1)],[0,2,255],[0,3,255])

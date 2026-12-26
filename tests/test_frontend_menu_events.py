@@ -73,7 +73,7 @@ class MenuEventTests(unittest.TestCase):
                 self.assertEqual(r.rd(CORE + 48) >> 31, int(bool(stop)))
 
     def test_name_suffixes(self):
-        for r in self.machines("handler_mp_names"):
+        for r in self.machines("frontend_handlerMPGameOptions"):
             def copy():
                 r.cstring(r.rr(3), r.text(r.rr(4))[:r.rr(5)])
                 return r.rr(3)
@@ -204,7 +204,7 @@ class MenuEventTests(unittest.TestCase):
                 self.assertEqual(r.trace[-1], ("event", hash_name(label)))
 
     def test_global_options_bits(self):
-        for r in self.machines("handler_mpglobal_init"):
+        for r in self.machines("frontend_handlerMPGameOptions"):
             r.wr(OBJ + 0x5c, 22)
             r.wr(CORE + 0x32020, 0x0f1e0000)
             r.at("GetProfile__13CGameSettingsUi", lambda: EXTRA)
@@ -215,7 +215,7 @@ class MenuEventTests(unittest.TestCase):
                 self.assertEqual(r.trace[-1][2], hash_name("Launch Global Options"))
 
     def test_option_text(self):
-        for r in self.machines("handler_mp_properties"):
+        for r in self.machines("frontend_handlerMPGameOptions"):
             r.wr(OBJ + 0x54, EXTRA, EXTRA + 0x100)
             r.wr(addr("g_Shell") + 0x18bc, 1)
             r.wr(CORE + 0x32020, 0x0f1e0000)

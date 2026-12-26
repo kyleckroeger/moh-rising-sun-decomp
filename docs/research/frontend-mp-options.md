@@ -45,7 +45,7 @@ The initializer shares the event handler's four list names and five
 labels owned by the properties routine. All six shared sections are
 verified independently. Only their owners contribute them to the image.
 
-[`HandlerMPGameOptions::Init`](../../src/frontend/handler_mp_options_init.cpp)
+[`HandlerMPGameOptions::Init`](../../src/frontend/handlerMPGameOptions.cpp)
 matches all 1,360 code bytes at `0x8018bb04`. It reloads the shell flag
 after updating the controller mask. This preserves the branch to the
 second check at +0xf0. When resuming, the shell clears its low four bits

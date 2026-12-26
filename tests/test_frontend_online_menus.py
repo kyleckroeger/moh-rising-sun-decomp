@@ -188,7 +188,7 @@ class OnlineMenuTests(unittest.TestCase):
             self.assertEqual([item for item in r.trace if item[0] == "store"], [("store", "new")])
 
     def test_mp_limits_and_sparse_controller_mask(self):
-        for r in self.machines("handler_mp_options_event"):
+        for r in self.machines("frontend_handlerMPGameOptions"):
             r.at("SetOptionsProperties__20HandlerMPGameOptions", lambda: r.tracecall("refresh"))
             for name, offset, start, step, end in (
                 ("Kill", 5, 255, "Right", 0), ("Kill", 5, 0, "Left", 255),
@@ -443,7 +443,7 @@ class OnlineMenuTests(unittest.TestCase):
         )
         for single, players, initial, skins in cases:
             seen = []
-            for r in self.machines("handler_mp_options_init"):
+            for r in self.machines("frontend_handlerMPGameOptions"):
                 r.wr(addr("g_GameFlow") + 4, 1)
                 r.wr(addr("g_Shell") + 0x18BC, 1)
                 byte(r, addr("g_Shell") + 0x18A0, initial)
