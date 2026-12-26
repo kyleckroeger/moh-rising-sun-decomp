@@ -1,0 +1,204 @@
+{
+  "id": "input",
+  "source": "src/game/input.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800d6870",
+      "size": 2952
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a1c88",
+      "size": 160
+    },
+    {
+      "name": ".data",
+      "address": "0x802c3430",
+      "size": 8
+    },
+    {
+      "name": ".bss",
+      "address": "0x803077c4",
+      "size": 9236,
+      "type": 8
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295a48",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__13CInputManager",
+      "address": "0x800d6870",
+      "size": 128,
+      "binding": 1
+    },
+    {
+      "name": "Init__13CInputManager",
+      "address": "0x800d68f0",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "Update__13CInputManagerf",
+      "address": "0x800d68fc",
+      "size": 1448,
+      "binding": 1
+    },
+    {
+      "name": "Shutdown__13CInputManager",
+      "address": "0x800d6ea4",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "SetController__13CInputManagerUcSc",
+      "address": "0x800d6ea8",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "SetKeymap__13CInputManagerUcP6KEYMAP",
+      "address": "0x800d6ed0",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "GetValue__C13CInputManagerUcUs",
+      "address": "0x800d6f08",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "GetInputAnyDevice__C13CInputManager",
+      "address": "0x800d6f50",
+      "size": 168,
+      "binding": 1
+    },
+    {
+      "name": "IsReady__C13CInputManagerSc",
+      "address": "0x800d6ff8",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "IsActive__C13CInputManagerSc",
+      "address": "0x800d702c",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "SetFeedback__13CInputManagerUcUcUcff",
+      "address": "0x800d704c",
+      "size": 68,
+      "binding": 1
+    },
+    {
+      "name": "Reset__13CInputManager",
+      "address": "0x800d7090",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "SetBlockVibrations__13CInputManagerbUc",
+      "address": "0x800d7108",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "SetMasterBlockVibrations__13CInputManagerbUc",
+      "address": "0x800d7118",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "CheckControllers__13CInputManagerb",
+      "address": "0x800d7190",
+      "size": 236,
+      "binding": 1
+    },
+    {
+      "name": "SetSPLockedPort__13CInputManagerUc",
+      "address": "0x800d727c",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "FindDeviceIDFromPortNum__C13CInputManagerUc",
+      "address": "0x800d72e0",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "SetBadControllerPort__13CInputManagerUc",
+      "address": "0x800d7348",
+      "size": 68,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x800d738c",
+      "size": 64,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.g_bPadInput_RampFromZero",
+      "address": "0x800d73cc",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "__14CDeviceManager": "0x800d6338",
+    "Update__14CDeviceManager": "0x800d63c8",
+    "g_GameFlow": "0x802f9ce0",
+    "GetNumDevices__C14CDeviceManager": "0x800d66b8",
+    "GetCurrentState__14CDeviceManagerUc": "0x800d684c",
+    "GetEventTable__14CDeviceManagerUc": "0x800d67c0",
+    "GetDeviceState__C14CDeviceManagerUc": "0x800d66cc",
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "g_bCoopMultiplayer": "0x802c1b2c",
+    "MathFunClamp__H1Zi_X01X01X01_X01": "0x80283878",
+    "g_GameSettings": "0x802f80c8",
+    "TurnRateToTurnRateMultiplier__Ff": "0x800aacbc",
+    "powf": "0x8026fe44",
+    "GetPortNum__C14CDeviceManagerUc": "0x800d6840",
+    "UpdateActuators__14CDeviceManagerf": "0x800d6724",
+    "SetPort__14CDeviceManagerUcSc": "0x800d6634",
+    "GetEventTable__C14CDeviceManagerUc": "0x800d67e8",
+    "PAD_scan": "0x80216ec4",
+    "IsActive__C14CDeviceManagerSc": "0x800d6810",
+    "SetActuatorState__14CDeviceManagerUcUcUcff": "0x800d678c",
+    "GetNumPorts__C14CDeviceManager": "0x800d66c0",
+    "g_Shell": "0x802f4420",
+    "SetNumberJoyPads__12ShellManagerUc": "0x801815a4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "input.cpp",
+  "original_file_index": 951
+}

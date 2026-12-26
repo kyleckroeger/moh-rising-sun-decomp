@@ -1,25 +1,45 @@
-// AI-assisted reconstruction from GR8E69. See docs/research/gameplay-linking.md.
-#include "Shell.h"
+// AI-assisted reconstruction from GR8E69 input.cpp: the input manager, which maps the controllers' state to input events.
+// Names as in Shell.h. See docs/research/gameplay-linking.md.
+#include "profile.h"
+#include <map>
+#include "FEngStandard.h"
+#include "FEString.h"
+#include "FESimpleImage.h"
 #include "GameSettingsViews.h"
+#include "Shell.h"
+#include "ShellManager.h"
 
-extern int g_bPadInput_RampFromZero;
+extern "C" int PAD_scan(int);
 extern "C" float powf(float, float);
 template <class T> T MathFunClamp(T, T, T);
 float TurnRateToTurnRateMultiplier(float);
+
+int g_bPadInput_RampFromZero = 1;
+CInputManager g_inputMgr;
+
+CInputManager::CInputManager() {
+    for (int i = 0; i < 4; i++) {
+        portKeymaps[i] = 0;
+        controllers[i] = 0;
+    }
+    controllerChecksEnabled = 1;
+    field2400 = -1;
+    field2404 = 0;
+    badControllerSet = 0;
+    field2408 = -1;
+    badControllerPort = -1;
+}
+
+void CInputManager::Init() { keymap = 0; }
 
 struct DeviceInput {
     unsigned short buttons;
     unsigned char values[26];
 };
-
-// The observed first float is at 0x802a1cfc, before the aligned pool.
-static const float minimumSensitivity[] __attribute__((section(".rodata.sensitivity"), aligned(4))) = {0.01f};
-
 // A key map is a table of 64 key and event pairs. The table view is inferred from Frontline.
 struct KeymapTable {
     KEYMAP entries[64];
 };
-
 void CInputManager::Update(float dt) {
     CDeviceManager::Update();
     if (g_GameFlow.levelIsShell && g_GameFlow.unknown_0)
@@ -115,8 +135,8 @@ void CInputManager::Update(float dt) {
                         SControllerPrefs &prefs = settings->profiles[settings->profileIndex[i]].controllerPrefs;
                         float sensitivity = prefs.analogSensitivity;
                         float multiplier = TurnRateToTurnRateMultiplier(prefs.turnSpeed);
-                        if (!(sensitivity >= minimumSensitivity[0]))
-                            sensitivity = minimumSensitivity[0];
+                        if (!(sensitivity >= 0.01f))
+                            sensitivity = 0.01f;
                         if (negative)
                             value = -value;
                         float exponent = 3.0f - 2.0f * sensitivity;
@@ -140,4 +160,126 @@ void CInputManager::Update(float dt) {
         }
     }
     UpdateActuators(dt);
+}
+
+void CInputManager::Shutdown() {}
+
+void CInputManager::SetController(unsigned char device, signed char port) {
+    controllers[device] = port;
+    SetPort(device, port);
+}
+
+void CInputManager::SetKeymap(unsigned char player, KEYMAP *map) {
+    if (g_bInMultiplayerMode || g_bCoopMultiplayer)
+        portKeymaps[player] = map;
+    else
+        keymap = map;
+}
+
+int CInputManager::GetValue(unsigned char device, unsigned short id) const {
+    const CInputEvent *table = GetEventTable(device);
+    int value;
+    if (!table)
+        value = 0;
+    else
+        value = table[id].value;
+    return value;
+}
+
+int CInputManager::GetInputAnyDevice() const {
+    if (PAD_scan(0xffff))
+        return 1;
+    for (int i = 0; i < GetNumDevices(); i++) {
+        const CInputEvent *events = GetEventTable(i);
+        if (events) {
+            if (events[129].value)
+                return 1;
+            if (events[130].value)
+                return 1;
+            if (events[131].value)
+                return 1;
+            if (events[132].value)
+                return 1;
+        }
+    }
+    return 0;
+}
+
+bool CInputManager::IsReady(signed char device) const {
+    return GetDeviceState(device) != 0;
+}
+
+int CInputManager::IsActive(signed char device) const {
+    return CDeviceManager::IsActive(device);
+}
+
+void CInputManager::SetFeedback(unsigned char player, unsigned char a, unsigned char b, float c, float d) {
+    if (!blockVibrations[player] && !masterBlockVibrations[player])
+        SetActuatorState(player, a, b, c, d);
+}
+
+void CInputManager::Reset() {
+    for (int i = 0; i < GetNumDevices(); i++) {
+        CInputEvent *table = GetEventTable(i);
+        if (table) {
+            for (int j = 0; j < 181; j++) {
+                table->value = 0;
+                table->field04 = 0;
+                table++;
+            }
+        }
+    }
+}
+
+void CInputManager::SetBlockVibrations(bool block, unsigned char player) {
+    blockVibrations[player] = block;
+}
+
+void CInputManager::SetMasterBlockVibrations(bool block, unsigned char player) {
+    masterBlockVibrations[player] = block;
+    if (block) {
+        SetActuatorState(player, 0, 0, 0.0f, 0.0f);
+        SetActuatorState(player, 0, 1, 0.0f, 0.0f);
+    }
+}
+
+int CInputManager::CheckControllers(bool changedOnly) {
+    if (changedOnly && !stateChanged)
+        return GetNumDevices();
+    if (controllerChecksEnabled) {
+        int count = 0;
+        unsigned char ports = GetNumPorts();
+        for (int i = 0; count < 4 && i < ports; ++i) {
+            if (IsActive(i)) {
+                SetController(count, i);
+                ++count;
+            }
+        }
+        for (int i = count; i < 4; ++i)
+            SetController(i, -1);
+        g_Shell.SetNumberJoyPads(GetNumDevices());
+    }
+    return GetNumDevices();
+}
+
+void CInputManager::SetSPLockedPort(unsigned char port) {
+    SetController(0, port);
+    for (int i = 1; i <= 3; i++)
+        SetController(i, -1);
+    g_Shell.SetNumberJoyPads(1);
+}
+
+int CInputManager::FindDeviceIDFromPortNum(unsigned char port) const {
+    for (int i = 0; i < GetNumDevices(); i++) {
+        if (GetPortNum(i) == port)
+            return (signed char)i;
+    }
+    return -1;
+}
+
+void CInputManager::SetBadControllerPort(unsigned char port) {
+    if (GetCurrentState(port) != 2) {
+        badControllerPort = port;
+        badControllerSet = 1;
+    }
 }

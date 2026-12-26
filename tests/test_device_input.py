@@ -125,7 +125,7 @@ class DeviceInput(unittest.TestCase):
                                        ('set', 3, -1), ('pads', 2)])
             return r.trace
 
-        self.check('input_check_controllers', execute)
+        self.check('input', execute)
 
     def test_event_remapping_edge_dead_zone_curve_and_reset(self):
         def execute(r):
@@ -166,4 +166,4 @@ class DeviceInput(unittest.TestCase):
             self.assertEqual(r.trace, [('actuators', 3)] * 4)
             return r.trace, memory(r, TABLE, 12 * 181)
 
-        self.check('input_update', execute)
+        self.check('input', execute)
