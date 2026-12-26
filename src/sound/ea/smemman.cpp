@@ -1,32 +1,34 @@
-// A fragment of EA's sound memory manager (smemman.c): SNDMEMI_allocz takes the
-// first gap between allocation records large enough for the 16-byte-rounded
-// size, moving the lower records down to make room for its record. The table
-// grows downward, so the count is negative. The function name comes from the
-// symbol; the pool and record views are inferred. The records are reached
-// through byte offsets, which puts the table base first in the additions.
-struct SNDMEMRECORDVIEW {
-    unsigned int offset;
-    int size;
-};
+// EA's sound memory manager (smemman.c). The pool is laid out in caller memory with a table of (offset, size)
+// allocation records at its end; the table grows downward, so the count is negative. SNDMEMI_constrain limits a gap to
+// what the pool's free size allows, SNDMEMI_init lays the pool out (data 16-byte aligned after a 24-byte header),
+// SNDMEMI_allocz takes the first gap between records large enough for the rounded size and moves the lower records
+// down, and SNDMEMI_free drops a block's record and closes the table up. The function names come from the symbols; the
+// pool and record views are inferred. The records are reached through byte offsets, which puts the table base first in
+// the additions.
+#include "SNDGlobals.h"
 
-/* inferred: the sound memory pool header */
-struct SNDMEMPOOLVIEW {
-    char* base;
-    SNDMEMRECORDVIEW* records;
-    int size;
-    unsigned int free;
-    int lowest;
-    int count;
-};
+extern "C" int SNDMEM_gethighwater();
 
-struct SNDGSVIEW {
-    unsigned char unknown000[544];
-    SNDMEMPOOLVIEW* pool;
-};
+void SNDMEMI_constrain(unsigned int* start, int* gap) {
+    if (*start + *gap > sndgs.pool->free)
+        *gap = sndgs.pool->free - *start;
+}
 
-extern SNDGSVIEW sndgs;
+void SNDMEMI_init(void* memory, int size) {
+    sndgs.pool = (SNDMEMPOOLVIEW*)memory;
+    ((SNDMEMPOOLVIEW*)memory)->size = size;
+    sndgs.pool->records = (SNDMEMRECORDVIEW*)((char*)memory + size - 8);
+    sndgs.pool->base = (char*)memory + 24;
+    sndgs.pool->base += 15;
+    sndgs.pool->base = (char*)((int)sndgs.pool->base & ~15);
+    size -= 15;
+    sndgs.pool->free = size - 32;
+    sndgs.pool->lowest = size;
+}
 
-void SNDMEMI_constrain(unsigned int* start, int* gap);
+int SNDMEMI_restore() {
+    return SNDMEM_gethighwater();
+}
 
 void* SNDMEMI_allocz(int size) {
     int i = 0;
@@ -98,4 +100,21 @@ found:
     }
 fail:
     return 0;
+}
+
+void SNDMEMI_free(void* memory) {
+    int i = 0;
+    unsigned int offset = (char*)memory - sndgs.pool->base;
+
+    for (; i > sndgs.pool->count; i--) {
+        int index = i * 8;
+
+        if (*(unsigned int*)((char*)sndgs.pool->records + index) == offset) {
+            sndgs.pool->count++;
+            sndgs.pool->free += 8;
+            for (; i > sndgs.pool->count; i--)
+                sndgs.pool->records[i] = sndgs.pool->records[i - 1];
+            return;
+        }
+    }
 }

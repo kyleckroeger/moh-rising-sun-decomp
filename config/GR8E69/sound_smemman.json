@@ -1,6 +1,6 @@
 {
-  "id": "sound_smemman_a",
-  "source": "src/sound/ea/smemman_a.cpp",
+  "id": "sound_smemman",
+  "source": "src/sound/ea/smemman.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
@@ -20,7 +20,7 @@
     {
       "name": ".text",
       "address": "0x8021ad7c",
-      "size": 180
+      "size": 888
     }
   ],
   "functions": [
@@ -41,11 +41,23 @@
       "address": "0x8021ae10",
       "size": 32,
       "binding": 1
+    },
+    {
+      "name": "SNDMEMI_allocz__Fi",
+      "address": "0x8021ae30",
+      "size": 516,
+      "binding": 1
+    },
+    {
+      "name": "SNDMEMI_free__FPv",
+      "address": "0x8021b034",
+      "size": 192,
+      "binding": 1
     }
   ],
   "externals": {
-    "SNDMEM_gethighwater": "0x802255dc",
-    "sndgs": "0x804108fc"
+    "sndgs": "0x804108fc",
+    "SNDMEM_gethighwater": "0x802255dc"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
