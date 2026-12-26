@@ -217,7 +217,7 @@ class BotCombat(unittest.TestCase):
             self.assertEqual(r.trace, [('path', (3, 5, 7), 0), ('move', 2)])
             return r.trace, memory(r, BOT, 0x2000)
 
-        self.check('ai_BotStrafeEnemy', execute)
+        self.check('ai_Bot_Object', execute)
 
     def test_actor_collision_and_pickup(self):
         def execute(r):
@@ -243,7 +243,7 @@ class BotCombat(unittest.TestCase):
             self.assertEqual(r.rf(INFO + 0x48, 1), (2.5,))
             return r.trace, memory(r, BOT, 0x2000), memory(r, INFO, 80)
 
-        self.check('ai_BotCollision', execute)
+        self.check('ai_Bot_Object', execute)
 
     def test_bullet_damage_caps_and_shooter_credit(self):
         def execute(r):
@@ -272,7 +272,7 @@ class BotCombat(unittest.TestCase):
             self.assertEqual(r.rf(OTHER + 0x1eb0, 1), (1,))
             return r.trace, memory(r, BOT, 0x2000), memory(r, INFO, 80)
 
-        self.check('ai_BotBulletCollision', execute)
+        self.check('ai_Bot_Object', execute)
 
     def test_teammate_between_shooter_and_enemy(self):
         def execute(r):
@@ -290,7 +290,7 @@ class BotCombat(unittest.TestCase):
             self.assertEqual(results, [(1, 1), (0, 0), (0, 0)])
             return results
 
-        self.check('ai_BotTeammateInLOF', execute)
+        self.check('ai_Bot_Object', execute)
 
     def test_grenade_throw_gate_and_delay(self):
         def execute(r):
@@ -314,7 +314,7 @@ class BotCombat(unittest.TestCase):
             return r.trace, memory(r, BOT, 0x2000), memory(r, BULLET, 0x350)
 
         for blocked in (0, 1):
-            self.check('ai_BotThrowGrenade', execute)
+            self.check('ai_Bot_Object', execute)
 
     def test_emitter_shot_direction_and_burst_pause(self):
         def execute(r):
@@ -334,7 +334,7 @@ class BotCombat(unittest.TestCase):
             self.assertEqual(r.rf(GUN + 0x340), (3, 4, 5))
             return r.trace, memory(r, GUN, 0x350)
 
-        self.check('ai_BotFireWeapon', execute)
+        self.check('ai_Bot_Object', execute)
 
     def test_target_lead_and_crouch(self):
         def execute(r):
@@ -355,7 +355,7 @@ class BotCombat(unittest.TestCase):
             self.assertEqual(r.trace, [('aim', (2, 1, 0), (3, 3, 0.5))])
             return r.trace, memory(r, BOT, 0x2000)
 
-        self.check('ai_BotFireCurrentWeapon', execute)
+        self.check('ai_Bot_Object', execute)
 
     def test_grenade_scan_and_avoidance(self):
         def execute(r):
@@ -380,7 +380,7 @@ class BotCombat(unittest.TestCase):
             self.assertEqual(r.trace, [('move', 2)])
             return r.trace, memory(r, BOT, 0x2000), r.rf(DATA)
 
-        self.check('ai_BotGrenadeAvoidance', execute)
+        self.check('ai_Bot_Object', execute)
 
     def test_grenade_side_selection_and_direct_path(self):
         def execute(r):
@@ -389,7 +389,7 @@ class BotCombat(unittest.TestCase):
             r.wf(DATA, 1, 0, 0)
             r.at('GetCurrentPathNode__10CBotObject', lambda: AI)
             r.at(DIRECT, lambda: r.tracecall('path', r.rf(r.rr(4), 4)) or int(r.rf(r.rr(4), 4)[3] > 0))
-            if unit == 'ai_BotDirectPath':
+            if unit == 'ai_Bot_Object':
                 self.assertEqual(r.call('DirectPathOK__10CBotObjectRC8CVector3', BOT, DATA), 0)
                 self.assertEqual(r.trace, [('path', (0, 0, 1, 0))])
             else:
@@ -398,7 +398,7 @@ class BotCombat(unittest.TestCase):
                 self.assertEqual(r.rd(BOT + 0x1cb8), 1)
             return r.trace, memory(r, BOT, 0x2000)
 
-        for unit in ('ai_BotAStarAvoid', 'ai_BotDirectPath'):
+        for unit in ('ai_Bot_Object', 'ai_Bot_Object'):
             with self.subTest(unit=unit):
                 self.check(unit, execute)
 
@@ -541,4 +541,4 @@ class BotCombat(unittest.TestCase):
 
         for angle, expected_rate in ((0, 0), (4, -0.05235988), (-4, 0.05235988)):
             with self.subTest(angle=angle):
-                self.check('ai_BotCalcMove', execute)
+                self.check('ai_Bot_Object', execute)

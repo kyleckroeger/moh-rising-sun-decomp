@@ -108,7 +108,7 @@ class BotWeapons(unittest.TestCase):
             for weapon, amount in zip(weapons, amounts):
                 self.assertEqual(r.rd(weapon + 0x30C), min(7, amount) << 16)
 
-        self.check("ai_BotWeaponSet", [(0, 0), (1, 71)], run)
+        self.check("ai_Bot_Object", [(0, 0), (1, 71)], run)
 
     def test_grenade_timing(self):
         def run(r, clock, cooldown):
@@ -133,4 +133,4 @@ class BotWeapons(unittest.TestCase):
             self.assertEqual(r.trace, expected)
             self.assertEqual(r.rd(BOT + 0x1C74), int(clock > 30 and cooldown > 0))
 
-        self.check("ai_BotFrame", [(30, 0), (31, 1), (31, 0)], run)
+        self.check("ai_Bot_Object", [(30, 0), (31, 1), (31, 0)], run)

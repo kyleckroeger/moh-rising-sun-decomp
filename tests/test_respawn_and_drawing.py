@@ -180,7 +180,7 @@ class RespawnAndDrawing(unittest.TestCase):
             self.assertEqual(r.trace, [('reload',), ('look', OTHER + 16), ('fire',)] * 3)
             return r.trace
 
-        self.check('ai_BotShootEnemy', execute)
+        self.check('ai_Bot_Object', execute)
 
     def test_bind_mesh_reference_counts(self):
         def execute(r):

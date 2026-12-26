@@ -101,7 +101,7 @@ class BotDecisions(unittest.TestCase):
             return r.trace, memory(r, DATA, 24), memory(r, BOT + 0x1C80, 20)
 
         for hp, maximum, amount, expected in [(75, 100, 20, 95), (99, 100.5, 7, 100), (100, 100, 3, 100)]:
-            self.check('BotAddHealth', run)
+            self.check('Bot_Object', run)
 
     def test_weapon_rating(self):
         def run(r):
@@ -229,4 +229,4 @@ class BotDecisions(unittest.TestCase):
             return r.trace
 
         for crouch in (0, 1):
-            self.check('BotEnemyInfo', run)
+            self.check('Bot_Object', run)

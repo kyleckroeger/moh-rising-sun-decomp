@@ -42,8 +42,6 @@ storage bReady.4954
 storage _Q34EALA9Character9Animation.m_pHead
 storage _49_GLOBAL_.N.__Q44EALA9Character8Skeleton9Partition.g_pCurrentPartition
 storage _Q34EALA9Character13PoolAllocator.m_pHead
-storage g_bBotsStartWithOneWeapon
-storage s_Damage
 storage RESPAWN_FIRE_DELAY
 storage ACCUM_PUSH
 storage g_pScreen_802c2604

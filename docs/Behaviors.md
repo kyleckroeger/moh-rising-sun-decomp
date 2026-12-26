@@ -320,7 +320,7 @@ stub the graphs, check both inputs and compare the returned score and
 the two stored values. A missing weapon returns −1 without changing either
 field.
 
-[`IsObjectInBotFieldOfView`](../src/ai/BotFieldOfView.cpp) matches 1,156
+[`IsObjectInBotFieldOfView`](../src/ai/Bot_Object.cpp) matches 1,156
 bytes at `0x8009cb74`, plus 28 read-only bytes and 68 data bytes. After the
 range and facing checks, the bot selects a standing or crouching sample.
 A blocked line advances the index, wrapping from three to zero. If the
@@ -329,7 +329,7 @@ with the offset selected at entry. With the cycle disabled, it tries two
 heights and leaves the index alone. The [vision tests](../tests/test_bot_vision.py)
 compare both the sampled points and the changing index with the original.
 
-[`UpdateTargetting`](../src/ai/BotAim.cpp) matches all 292 bytes at
+[`UpdateTargetting`](../src/ai/Bot_Object.cpp) matches all 292 bytes at
 `0x8009ec08` and 20 bytes of constants. Once the enemy is visible and the
 timer is running, the branch at +0x68 jumps to +0x9c, past the timer
 initialization checks. Reusing the elapsed time and next start locals
@@ -518,7 +518,7 @@ enemy information with twice the frame interval, selects a weapon, checks
 grenades, advances the state and handles firing. Movement, mounted gun timing
 and event clearing run on both frame parities.
 
-[`CBotObject::Init`](../src/ai/BotInit.cpp) matches 164 bytes at `0x8009b960`
+[`CBotObject::Init`](../src/ai/Bot_Object.cpp) matches 164 bytes at `0x8009b960`
 and 16 bytes of constants. After initializing the soldier, it sets the
 embedded volume's radius to 1.2 and its center to (0, 0, 0.9). It stores
 only the three spatial components in the volume. The fourth word is
@@ -530,7 +530,7 @@ pointers are written. The helper name and boundary are inferred.
 bytes and 32 bytes of recovery state. In the jump block the AI object owns
 the pending counter and the pathfinding module provides the jump record.
 
-[`CoverPointHasVisibility`](../src/ai/BotCoverVisibility.cpp) matches 376 bytes
+[`CoverPointHasVisibility`](../src/ai/Bot_Object.cpp) matches 376 bytes
 at `0x8009e3ec` and eight bytes of constants. It rotates the horizontal
 offset between cover positions 2 and 3 by a quarter turn and raises both
 sight-line endpoints by one unit. A reference to the offset keeps the

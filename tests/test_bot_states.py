@@ -22,9 +22,9 @@ class BotStates(unittest.TestCase):
         ppc.symbols = {s['name']: s for s in ppc.original.symbols() if s['section']}
 
     def check(self, unit, execute):
-        path = native('ai_Bot' + unit)
+        path = native('ai_' + unit)
         if not (path / 'compiled.elf').is_file():
-            self.skipTest('Build ai_Bot' + unit + ' first')
+            self.skipTest('Build ai_' + unit + ' first')
         self.assertEqual(execute(Run()), execute(Run(path)))
 
     def test_dispatch_tables(self):
@@ -44,7 +44,7 @@ class BotStates(unittest.TestCase):
             self.assertEqual([r.rd(BOT + n) for n in (0x1c80, 0x1c88, 0x1c90)], [0, 0, 0])
             return r.trace, memory(r, BOT, 0x2000)
 
-        self.check('State', execute)
+        self.check('BotState', execute)
 
     def test_change_state(self):
         def execute(r):
@@ -74,7 +74,7 @@ class BotStates(unittest.TestCase):
             return r.trace, memory(r, BOT, 0x2000)
 
         for index, hooks in ((0, False), (2, True)):
-            self.check('State', execute)
+            self.check('BotState', execute)
 
     def test_process_state(self):
         def execute(r):
@@ -118,7 +118,7 @@ class BotStates(unittest.TestCase):
 
         for forced, target_set, replay in ((0, 1, False), (0, 0, True), (1, 0, False), (1, 1, False)):
             with self.subTest(forced=forced, target_set=target_set, replay=replay):
-                self.check('State', execute)
+                self.check('BotState', execute)
 
     def test_path_setup_and_replay(self):
         def execute(r):
@@ -153,7 +153,7 @@ class BotStates(unittest.TestCase):
             return r.trace, memory(r, BOT, 0x2000), memory(r, AI, 0x300)
 
         for replay, node, found in ((0, 0, 0), (0, DATA + 32, 1), (1, DATA + 32, 1)):
-            self.check('State', execute)
+            self.check('BotState', execute)
 
     def test_new_objective(self):
         def execute(r):
@@ -190,7 +190,7 @@ class BotStates(unittest.TestCase):
             return r.trace, memory(r, BOT, 0x2000)
 
         for team, weapon, objective in ((1, 0, 99), (0, 1, 2), (0, 0, 4)):
-            self.check('State', execute)
+            self.check('BotState', execute)
 
     def test_stealth_look(self):
         def execute(r):
@@ -217,7 +217,7 @@ class BotStates(unittest.TestCase):
             return r.trace
 
         for state in range(8):
-            self.check('State', execute)
+            self.check('BotState', execute)
 
     def test_goto_transitions(self):
         def execute(r):
@@ -245,7 +245,7 @@ class BotStates(unittest.TestCase):
             (3, 1, 0, 1, 6), (5, 1, 0, 0, 5), (4, 1, 0, 0, 1),
             (0, 0, 1, 0, 2), (0, 0, 1, 1, None), (0, 0, 0, 0, None),
         ):
-            self.check('State', execute)
+            self.check('BotState', execute)
 
     def test_teammate_selection(self):
         def execute(r):
@@ -285,7 +285,7 @@ class BotStates(unittest.TestCase):
             method = 'AssistTeammate' if assist else 'FollowTeammate'
             for same_team in (True, False):
                 with self.subTest(method=method, same_team=same_team):
-                    self.check('State', execute)
+                    self.check('BotState', execute)
 
     def test_cover_movement(self):
         def execute(r):
@@ -315,7 +315,7 @@ class BotStates(unittest.TestCase):
             return r.trace, memory(r, BOT, 0x2000)
 
         for index, expected in enumerate((1, 3, 1, 1, 3)):
-            self.check('State', execute)
+            self.check('BotState', execute)
 
     def test_ai_init(self):
         def execute(r):
@@ -345,7 +345,7 @@ class BotStates(unittest.TestCase):
             return r.trace, memory(r, BOT, 0x2000), memory(r, AI, 0x300)
 
         for use_set in (0, 1):
-            self.check('InitAI', execute)
+            self.check('Bot_Object', execute)
 
     def test_ai_update_frame_parity(self):
         def execute(r):
@@ -383,7 +383,7 @@ class BotStates(unittest.TestCase):
             return r.trace, memory(r, BOT, 0x2000)
 
         for frame in (0, 1):
-            self.check('UpdateAI', execute)
+            self.check('Bot_Object', execute)
 
     def test_path_jump_and_recovery(self):
         def execute(r):
@@ -417,7 +417,7 @@ class BotStates(unittest.TestCase):
             (-60, 0, 0, 0), (-9, 1, 0, -8), (-1, 1, 0, 0),
         ):
             with self.subTest(phase=phase, distance=distance):
-                self.check('PathUpdate', execute)
+                self.check('Bot_Object', execute)
 
     def test_volume_init(self):
         def execute(r):
@@ -440,7 +440,7 @@ class BotStates(unittest.TestCase):
             self.assertAlmostEqual(z, 0.9)
             return r.trace, memory(r, BOT, 0x2000)
 
-        self.check('Init', execute)
+        self.check('Bot_Object', execute)
 
     def test_cover_visibility(self):
         def execute(r):
@@ -454,4 +454,4 @@ class BotStates(unittest.TestCase):
             self.assertEqual(r.trace, [('line', (2, 3, 2), (-1, 5, 3))])
             return result, r.trace
 
-        self.check('CoverVisibility', execute)
+        self.check('Bot_Object', execute)

@@ -20,9 +20,9 @@ class BotVision(unittest.TestCase):
         except (FileNotFoundError, ValueError):
             raise unittest.SkipTest('Pinned executable unavailable')
         ppc.symbols = {s['name']: s for s in ppc.original.symbols() if s['section']}
-        cls.path = native('ai_BotFieldOfView')
+        cls.path = native('ai_Bot_Object')
         if not (cls.path / 'compiled.elf').exists():
-            raise unittest.SkipTest('Build ai_BotFieldOfView first')
+            raise unittest.SkipTest('Build ai_Bot_Object first')
 
     def check(self, *, enabled=True, crouching=False, was_visible=False, index=0,
               blocked=(), in_range=True, point=(10, 0, 0), fire_state=0):

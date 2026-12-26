@@ -608,7 +608,7 @@ int FindCover2(int areaIndex, const CVector3 &target, CBotObject *bot, sCoverDat
     CVector3 position;
     int found = 0;
     s_nVisChecks = 0;
-    ((ISceneNode *)bot)->GetPosition(position);
+    bot->GetPosition(position);
     s_BestScore = 10000000.0f;
     s_CoverData.pathNode = -1;
     float minimum = bot->GetMinWeaponRange();
@@ -640,11 +640,11 @@ int FindCover2(int areaIndex, const CVector3 &target, CBotObject *bot, sCoverDat
 }
 
 int TeammateUsingCoverPoint(int index, CBotObject *bot) {
-    int team = ((IMovingSceneNode *)bot)->GetTeam();
+    int team = bot->GetTeam();
     if (g_bTeamDM) {
         for (int i = 0; i < g_NumBotsCreated; ++i) {
             CBotObject *other = g_BotMan.bots[i];
-            if (bot != other && ((IMovingSceneNode *)other)->GetTeam() == team &&
+            if (bot != other && other->GetTeam() == team &&
                 (other->combatMode == 1 || other->combatMode == 2) && other->cover.pathStep == index)
                 return 1;
         }
@@ -709,7 +709,7 @@ int FindThreatPoints2(int areaIndex, float radius, CBotObject *bot) {
     g_FSearch.BeginSearch(areaIndex, radius);
     bot->threatCount = 0;
     CVector3 position;
-    ((ISceneNode *)bot)->GetPosition(position);
+    bot->GetPosition(position);
     // Seed the first slot without incrementing the count.
     bot->threatPositions[bot->threatCount] = bot->enemyInView->position;
     short index;
@@ -728,7 +728,7 @@ int FindThreatPoints2(int areaIndex, float radius, CBotObject *bot) {
 int CAreaEdge::GetThreatPositions(CBotObject *bot) {
     static float MIN_TP_DIST = 3.0f;
     CVector3 position, middle, delta;
-    ((ISceneNode *)bot)->GetPosition(position);
+    bot->GetPosition(position);
     if (!checkEndpoint[0] && !checkEndpoint[1])
         return 0;
     GetMidPoint(middle);

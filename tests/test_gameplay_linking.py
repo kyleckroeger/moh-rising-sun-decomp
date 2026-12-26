@@ -68,7 +68,7 @@ class GameplayLinking(unittest.TestCase):
             self.assertEqual(r.rf(info + 80 + 72, 1), (4,))
             self.assertEqual(r.rf(info + 160 + 72, 1), (0,))
 
-        self.check("ai_BotEnemyInfo", [(1, 0, -1, 1), (0, 0, -1, 0), (0, 1, 2, 1)], run)
+        self.check("ai_Bot_Object", [(1, 0, -1, 1), (0, 0, -1, 0), (0, 1, 2, 1)], run)
 
     def test_stick_clamps(self):
         def run(r, name, limit):

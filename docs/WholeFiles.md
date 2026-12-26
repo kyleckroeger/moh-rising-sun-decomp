@@ -61,6 +61,7 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `CAIObject::GetUnknownVector` in `CAIObjectSetup.h` | The `1.0f` that ends `AIObject.cpp`'s pool, after the constants of the four inline members before it. Those four are inlined into other files, so their bodies are known. |
 | `CAITargeting::ChooseGrenadeShot` and `RemovedFunction` in `AITargeting.cpp` | The grenade throws' `0.349, -1, 0.785, 0.087`, then a `-0.5f`, between the constants of the functions around them. |
 | `GetObjectiveName`, `GetCombatModeName`, `GetPeekModeName`, `GetTeamName` and `RemovedDebugText` in `BotState.cpp` | The names from `Health` to `German` and the bots' debug text after `s_pszStateName`'s strings, in this order, then `1, 0`; and eight unused words of data. The orders of the names are those of the members' values. |
+| `RemovedTurnLimit` in `Bot_Object.cpp` | `-pi, pi, 2 pi, pi / 30` between the constants of `UpdateAI` and `ShootEnemy`; the first three wrap an angle in `CalcMove` too. |
 | `RemovedFunction` in `BotState.cpp` | An `8.0f` between the constants of `SetNewObjectivePos` and `GoalReached`. |
 | `RemovedFunction1` to `9` in `BotArea.cpp` | Thirty constants in five places of the pool, among them `0.5, 0.707, -0.707` beside `StealthLook2`'s, and six unused words of data. The split into functions follows from the repeated constants. |
 | `RemovedShrinkAreaMesh` in `BotArea.cpp` | The four messages of `ShrinkAreaMesh`, of which the surviving function keeps only the stack frame. |

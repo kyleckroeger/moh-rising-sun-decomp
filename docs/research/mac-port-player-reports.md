@@ -308,7 +308,7 @@ route remain viable. Preserve the original timing in Classic.
   Use this as a regression case. Preserve original rosters and skill settings.
   Compare the same seed, teams and weapons at multiple display rates. Track
   acquisition time, burst intervals, friendly obstruction and hit rate via
-  [partial aim logic](../../src/ai/BotAim.cpp), [bot firing](../../src/ai/BotShootEnemy.cpp)
+  [partial aim logic](../../src/ai/Bot_Object.cpp), [bot firing](../../src/ai/Bot_Object.cpp)
   and [combat tests](../../tests/test_bot_combat.py). Keep campaign changes
   separate. Require identical simulation event order under an identical
   replay before offering optional difficulty changes.

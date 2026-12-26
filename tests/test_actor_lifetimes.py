@@ -206,7 +206,7 @@ class ActorLifetimes(unittest.TestCase):
         self.assertEqual([c[1] for c in calls if c[0] == 'DWI_free'], [BLOCKS + i for i in (5, 4, 3, 2, 0)])
 
     def test_bot(self):
-        result, state, calls = self.check('ai_BotLifetime', bot)
+        result, state, calls = self.check('ai_Bot_Object', bot)
         self.assertEqual((result, state[7828]), (OBJ, 0))
         self.assertEqual(len([c for c in calls if c[0] == '__6CGraph']), 13)
         self.assertEqual([c[1] for c in calls[-3:]], [OBJ + 5968, OBJ + 5904, OBJ])

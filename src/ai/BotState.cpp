@@ -132,16 +132,16 @@ void RemovedDebugText(CBotObject *bot) {
     static unsigned int unknown2318 = 0x80000000;
     static int unknown231c = 0;
     CVector3 where;
-    ((ISceneNode *)bot)->GetPosition(where);
+    bot->GetPosition(where);
     int x = s_unknown22e0[0] + area[0] + unknown2314 + unknown2318 + unknown231c + s_unknown22ec;
     DebugMsg("%s \t \t A* Network - %d", s_pszStateName[0], bot->aiObject->areaPathFinding.onNetwork);
-    DebugMsg("BOT - %d \t HP = %d \tTeam = %s", bot->botId, x, GetTeamName(((IMovingSceneNode *)bot)->GetTeam()));
+    DebugMsg("BOT - %d \t HP = %d \tTeam = %s", bot->botId, x, GetTeamName(bot->GetTeam()));
     DebugMsg("State: \t%s", s_pszStateName[bot->fireBlockState]);
     DebugMsg(": \t%s", GetObjectiveName(bot->objectiveType));
     DebugMsg(" : \t%s \t\t%f", GetCombatModeName(bot->combatMode), bot->reactionTime);
     DebugMsg(" : \t%s", GetPeekModeName(bot->combatPeekMode));
     DebugMsg("CoverState: \t%s", GetPeekModeName(bot->cover.index));
-    DebugMsg("Weapon: \t%s", GetObjectiveName(bot->currentWeaponIndex));
+    DebugMsg("Weapon: \t%s", GetObjectiveName(bot->currentWeaponSlot));
     DebugMsg("Ammo= \t% d / %d", x, x);
     DebugMsg("DamageRate = %f\n", bot->reactionTime);
     DebugMsg("CurrentNode = %d\n", x);
@@ -167,7 +167,7 @@ void CBotObject::StealthLook() {
         return;
 
     CVector3 look, origin, direction;
-    ((ISceneNode *)this)->GetPosition(origin);
+    GetPosition(origin);
     CAreaPathNode *node = (CAreaPathNode *)GetCurrentPathNode();
     if (!node)
         return;
@@ -260,7 +260,7 @@ void CBotObject::ProcessState() {
 
     if (s_nRepeatLastAStar == botId) {
         s_bRepeatingLastAStar = 1;
-        position = repeatStart;
+        previousPosition = repeatStart;
         aiObject->physics.position = repeatStart;
         aiObject->areaPathFinding.positionValid = 0;
         CAreaPathNode *start = 0;
@@ -283,7 +283,7 @@ void CBotObject::ProcessState() {
             CalcAStarPath(target, 0);
         } else {
             SetMoveState((eBotMoveState)1);
-            ((CAnimObject *)this)->SetMoveTarget(aiObject->locomotion.GetCurrentObjectivePosition());
+            SetMoveTarget(aiObject->locomotion.GetCurrentObjectivePosition());
         }
     } else {
         g_TargetSet = 0;
@@ -304,7 +304,7 @@ void CBotObject::BS_Enter_Dead() {
 
 int CBotObject::BS_Dead() {
     if (!(GetClock() <= respawnTime - RESPAWN_DELAY + DEATH_DELAY))
-        position.z = -1000.0f;
+        previousPosition.z = -1000.0f;
     if (!(GetClock() <= respawnTime)) {
         if (Respawn()) {
             ClearBotData();
@@ -428,7 +428,7 @@ int CBotObject::BS_Combat() {
 
     CVector3 here, enemy, delta;
     float distance = 0.0f;
-    ((ISceneNode *)this)->GetPosition(here);
+    GetPosition(here);
     enemy = enemyInView->position;
     delta = here;
     delta -= enemy;
@@ -659,10 +659,9 @@ int CBotObject::BS_Retreat() {
         ChangeState((eBotState)1, "EnemyDead");
         return 0;
     }
-    CSoldierObject *soldier = (CSoldierObject *)this;
-    if (soldier->onGround && enemyInView->inView) {
+    if (onGround && enemyInView->inView) {
         float chance = character.skills[5];
-        if (soldier->IsCurrentWeaponReloading())
+        if (IsCurrentWeaponReloading())
             chance *= 10.0f;
         if (!(MathFunRandomReal(0.0f, 30.0f) >= chance))
             Jump();
@@ -675,7 +674,7 @@ int CBotObject::BS_Retreat() {
     } else if (!(enemyInView->lastSeenTime + LookHoldTime <= GetClock())) {
         SetLookTarget(retreatFrom);
         CVector3 position;
-        ((ISceneNode *)this)->GetPosition(position);
+        GetPosition(position);
         if (!::IsPointVisible(position, retreatFrom))
             retreatFrom = position;
         grenadeChance = 5.0f;
@@ -728,10 +727,9 @@ void CBotObject::BS_Enter_UseMMG() {
     MMG_Info *mmg = g_BotMan.GetMMG(mmgIndex);
     ISceneNode *gun = (ISceneNode *)mmg->gun;
     mmg->SetInUse(true);
-    BSObjectTriggerEvent(scriptObject, 366, 0, 0, false);
+    BSObjectTriggerEvent(script, 366, 0, 0, false);
     SetMoveState((eBotMoveState)0);
-    CSoldierObject *soldier = (CSoldierObject *)this;
-    soldier->attachSlots[soldier->GetAttachPoint("rt_hand")].active = 0;
+    attachSlots[GetAttachPoint("rt_hand")].active = 0;
     CVector3 position, forward;
     gun->GetPosition(position);
     gun->GetForward(forward);
@@ -741,10 +739,9 @@ void CBotObject::BS_Enter_UseMMG() {
 }
 
 void CBotObject::BS_Exit_UseMMG() {
-    CSoldierObject *soldier = (CSoldierObject *)this;
-    soldier->attachSlots[soldier->GetAttachPoint("rt_hand")].active = 1;
+    attachSlots[GetAttachPoint("rt_hand")].active = 1;
     g_BotMan.GetMMG(mmgIndex)->SetInUse(false);
-    BSObjectTriggerEvent(scriptObject, 367, 0, 0, false);
+    BSObjectTriggerEvent(script, 367, 0, 0, false);
     reloadEndTime = -1.0f;
 }
 
@@ -783,14 +780,14 @@ int CBotObject::BS_UseMMG() {
     MMG_Info *mmg = g_BotMan.GetMMG(mmgIndex);
     IMovingSceneNode *gun = (IMovingSceneNode *)mmg->gun;
     bool look = false, heard = false, outside = false;
-    float z = position.z;
-    position = mmg->position;
-    position.z = z;
+    float z = previousPosition.z;
+    previousPosition = mmg->position;
+    previousPosition.z = z;
     BSObject *script = (BSObject *)gun->GetScriptObject();
     CVector3 origin;
     script->nativeObject->GetPosition(origin);
 
-    float yaw = 0.0f, pitch = 0.0f;
+    float aimYaw = 0.0f, aimPitch = 0.0f;
     if (EnemyInView()) {
         CVector3 target = enemyInView->position;
         CVector3 lead = enemyInView->displacement;
@@ -800,7 +797,7 @@ int CBotObject::BS_UseMMG() {
         CVector3 aim = target;
         float offset = aimOffset;
         CVector3 right;
-        ((ISceneNode *)this)->GetRightward(right);
+        GetRightward(right);
         float distance = enemyInView->distance;
         if (!(distance >= g_ftMinAimDist))
             distance = g_ftMinAimDist;
@@ -809,15 +806,15 @@ int CBotObject::BS_UseMMG() {
         aiObject->targeting.SetLastSeenTargetPosition(aim);
         CVector3 dir;
         Subtract(dir, target, mmg->position);
-        yaw = atan2f(-dir.x, dir.y);
-        pitch = atan2f(dir.z, sqrtf(dir.LengthSquared()));
+        aimYaw = atan2f(-dir.x, dir.y);
+        aimPitch = atan2f(dir.z, sqrtf(dir.LengthSquared()));
         if (!TeammateInLOF(false))
             fireMMG = 1;
         look = true;
     } else if (!(GetClock() >= soundTime + LookToSoundTime)) {
         CVector3 dir;
         Subtract(dir, soundPosition, mmg->position);
-        yaw = atan2f(-dir.x, dir.y);
+        aimYaw = atan2f(-dir.x, dir.y);
         look = true;
         heard = true;
     } else if (!(GetClock() <= nextLookTime)) {
@@ -828,33 +825,33 @@ int CBotObject::BS_UseMMG() {
         if (elapsed != -1.0f && !(MathFunRandomReal(0.0f, elapsed) >= 2.0f)) {
             CVector3 dir;
             Subtract(dir, enemyInView->position, mmg->position);
-            yaw = atan2f(-dir.x, dir.y);
+            aimYaw = atan2f(-dir.x, dir.y);
         } else {
-            yaw = mmg->angleZ + MathFunRandomRealSigned(-mmg->horizontalLimit * 0.5f, mmg->horizontalLimit * 0.5f);
+            aimYaw = mmg->angleZ + MathFunRandomRealSigned(-mmg->horizontalLimit * 0.5f, mmg->horizontalLimit * 0.5f);
         }
         nextLookTime = GetClock() + MathFunRandomReal(1.0f, 4.0f);
     }
 
     if (look) {
-        float turn = Wrap(yaw - mmg->angleZ);
-        float lift = Wrap(pitch - mmg->angleY);
+        float turn = Wrap(aimYaw - mmg->angleZ);
+        float lift = Wrap(aimPitch - mmg->angleY);
         if (!(turn <= mmg->horizontalLimit)) {
-            yaw = mmg->angleZ + mmg->horizontalLimit;
+            aimYaw = mmg->angleZ + mmg->horizontalLimit;
             outside = true;
         } else if (!(turn >= -mmg->horizontalLimit)) {
-            yaw = mmg->angleZ - mmg->horizontalLimit;
+            aimYaw = mmg->angleZ - mmg->horizontalLimit;
             outside = true;
         }
         if (!(lift <= mmg->verticalLimit)) {
-            pitch = mmg->angleY + mmg->verticalLimit;
+            aimPitch = mmg->angleY + mmg->verticalLimit;
             outside = true;
         } else if (!(lift >= -mmg->verticalLimit)) {
-            pitch = mmg->angleY - mmg->verticalLimit;
+            aimPitch = mmg->angleY - mmg->verticalLimit;
             outside = true;
         }
         CVector3 dir(0.0f, 10.0f, 0.0f);
-        dir.RotateAboutX(pitch);
-        dir.RotateAboutZ(yaw);
+        dir.RotateAboutX(aimPitch);
+        dir.RotateAboutZ(aimYaw);
         CVector3 point;
         Add(point, mmg->position, dir);
         SetLookTarget(point);
@@ -863,8 +860,8 @@ int CBotObject::BS_UseMMG() {
     CMatrix world;
     CMatrix x;
     CMatrix zRotation;
-    x.BuildRotX(pitch);
-    zRotation.BuildRotZ(((CAnimObject *)this)->yaw);
+    x.BuildRotX(aimPitch);
+    zRotation.BuildRotZ(yaw);
     MultiplyRows(world.row, x, zRotation);
     world.SetPos(origin);
     gun->SetTMLocalToWorld(world);
@@ -945,11 +942,11 @@ void CBotObject::BS_Enter_Recover() {
     StopAStar();
     aiObject->areaPathFinding.walkPending = 0;
     SetMoveState((eBotMoveState)2);
-    ((ISceneNode *)this)->GetPosition(recoveryPosition);
+    GetPosition(recoveryPosition);
     freeFrames = 0;
     stuckFrames = 0;
     CVector3 forward;
-    ((ISceneNode *)this)->GetForward(forward);
+    GetForward(forward);
     Add(moveTarget, recoveryPosition, forward);
     if (!aiObject->areaPathFinding.onNetwork)
         recoveryNode = 0;
@@ -969,12 +966,12 @@ int CBotObject::BS_Recover() {
     }
     if (stuckFrames > DEATH_COUNT) {
         Info.damage = 100.0f;
-        BSObjectTriggerEvent(scriptObject, 40, &Info, 0, false);
+        BSObjectTriggerEvent(script, 40, &Info, 0, false);
         return 0;
     }
     CVector3 position(aiObject->physics.position);
     CVector3 forward;
-    ((ISceneNode *)this)->GetForward(forward);
+    GetForward(forward);
     if (!(position.DistanceXY(recoveryPosition) >= BOT_RUNSPEED * 0.75f)) {
         forward.RotateAboutZ(ROT_STEP);
         Subtract(moveTarget, position, forward);
@@ -1013,7 +1010,7 @@ void CBotObject::SetNewObjectivePos() {
     static int MMG_Chance = 4;
     CVector3 where;
     if (g_bTeamDM) {
-        teamCentre = g_BotMan.CalcTeamCentre(((IMovingSceneNode *)this)->GetTeam());
+        teamCentre = g_BotMan.CalcTeamCentre(GetTeam());
         if (AssistTeammate())
             return;
     }
@@ -1025,7 +1022,7 @@ void CBotObject::SetNewObjectivePos() {
             ++count;
     if (count < (int)(4.5f - character.skills[0] * 3.0f)) {
         for (int i = 0; i < 4; ++i) {
-            weapon = ((CSoldierObject *)this)->GetWeapon(i);
+            weapon = GetWeapon(i);
             if (!weapons[i].weapon && FindWeapon(&where, weapon)) {
                 objectiveType = 2;
                 if (CalcAStarPath(where, 0))
@@ -1033,7 +1030,7 @@ void CBotObject::SetNewObjectivePos() {
             }
         }
     }
-    if (!(((BSGO_Soldier *)aiObject->filter->GetBSGO())->scriptData.hitPoints >= ((CAISoldierObject *)aiObject)->maxHealth) &&
+    if (!(((BSGO_Soldier *)aiObject->filter->GetBSGO())->scriptData.hitPoints >= aiObject->maxHealth) &&
         FindHealth(&where)) {
         objectiveType = 0;
         if (CalcAStarPath(where, 0))
@@ -1043,7 +1040,7 @@ void CBotObject::SetNewObjectivePos() {
     float least = MathFunRandomReal(0.25f, 0.5f) - character.skills[0] * 0.025f;
     int crc = -1;
     for (int i = 0; i < 5; ++i) {
-        weapon = i == 4 ? (CWeapon *)GetGrenade() : ((CSoldierObject *)this)->GetWeapon(i);
+        weapon = i == 4 ? (CWeapon *)GetGrenade() : GetWeapon(i);
         float ratio = 0.0f;
         if (weapon) {
             ratio = (float)(weapon->reserveAmmo + weapon->loadedAmmo) / weapon->properties->infoValue1;
@@ -1085,7 +1082,7 @@ void CBotObject::SetNewObjectivePos() {
 
     TriggerObject *start = 0;
     if (g_bTeamDM) {
-        int team = ((IMovingSceneNode *)this)->GetTeam();
+        int team = GetTeam();
         for (int attempt = 0; attempt < 4; ++attempt) {
             start = &g_pTriggerObjects[g_playerStartIndices[rand() % g_numPlayerStarts]];
             if (start->GetInt("ID") - 1 != team)
@@ -1105,14 +1102,14 @@ int CBotObject::CalcAStarPath(const CVector3 &target, CAreaPathNode *node) {
     aiObject->locomotion.arbitraryPosition = target;
     int found = aiObject->areaPathFinding.SetupBotAStarPathWalk(target, node);
     field1b60 = aiObject->areaPathFinding.destination;
-    ((CAnimObject *)this)->SetMoveTarget(aiObject->locomotion.GetCurrentObjectivePosition());
+    SetMoveTarget(aiObject->locomotion.GetCurrentObjectivePosition());
     if (found)
         aiObject->locomotion.walkType = PathWalkTypeAStar;
     else
         aiObject->locomotion.ClearWalkType();
 
     if (!s_bRepeatingLastAStar) {
-        ((ISceneNode *)this)->GetPosition(repeatStart);
+        GetPosition(repeatStart);
         repeatGoal = target;
         repeatStartNode = AIPathFinding::GetIndexByPathNode((CAreaPathNode *)GetCurrentPathNode());
         if (node)
@@ -1191,7 +1188,7 @@ int CBotObject::WantToRetreat() {
             }
         }
         // The original takes the random value as the weapon slot and never reads the list it built.
-        if (FindWeapon(&where, ((CSoldierObject *)this)->GetWeapon(MathFunRandomI64(0, count)))) {
+        if (FindWeapon(&where, GetWeapon(MathFunRandomI64(0, count)))) {
             objectiveType = 2;
             CalcAStarPath(where, 0);
             return 1;
@@ -1217,22 +1214,22 @@ int CBotObject::WantToRetreat() {
 static inline CAIAreaPathFinding &Path(CAIObject *ai) { return ai->areaPathFinding; }
 
 // Descriptive helper.
-static inline void SetPosition(CAIObject *ai, const CVector3 &p) { ai->physics.position = p; }
+static inline void SetPhysicsPosition(CAIObject *ai, const CVector3 &p) { ai->physics.position = p; }
 
 int CBotObject::Respawn() {
-    CMatrix transform;
-    if (FindBotRespawn(this, transform)) {
-        position = transform.GetPos();
-        matrix.SetPos(position);
+    CMatrix start;
+    if (FindBotRespawn(this, start)) {
+        previousPosition = start.GetPos();
+        transform.SetPos(previousPosition);
         static DamageEvent Info;
         Info.damage = 0.0f;
-        BSObjectTriggerEvent(scriptObject, 40, &Info, 0, false);
-        SetPosition(aiObject, transform.GetPos());
+        BSObjectTriggerEvent(script, 40, &Info, 0, false);
+        SetPhysicsPosition(aiObject, start.GetPos());
         Path(aiObject).positionValid = 0;
         Path(aiObject).startNode = 0;
         Path(aiObject).currentNode = 0;
         Path(aiObject).StopAStarPathWalk();
-        DebugMsg("Bot %d respawned at ( %.1f, %.1f , %.1f )\n", botId, transform.GetPos().x, transform.GetPos().y, transform.GetPos().z);
+        DebugMsg("Bot %d respawned at ( %.1f, %.1f , %.1f )\n", botId, start.GetPos().x, start.GetPos().y, start.GetPos().z);
         return 1;
     }
     DebugMsg("Waiting for free Respawn point!\n");
@@ -1272,7 +1269,7 @@ int CBotObject::FindHealth(CVector3 *where) {
     PickupChoice choices[50];
     CVector3 enemy, away, delta;
     int count = 0;
-    ((ISceneNode *)this)->GetPosition(origin);
+    GetPosition(origin);
     if (enemyInView) {
         enemy = enemyInView->position;
         away = origin;
@@ -1342,7 +1339,7 @@ int CBotObject::FindAmmo(CVector3 *where) {
     PickupChoice choices[50];
     CVector3 enemy, away, delta;
     int count = 0;
-    ((ISceneNode *)this)->GetPosition(origin);
+    GetPosition(origin);
     if (enemyInView) {
         enemy = enemyInView->position;
         away = origin;
@@ -1412,7 +1409,7 @@ int CBotObject::FindWeapon(CVector3 *where, CWeapon *weapon) {
     PickupChoice choices[50];
     CVector3 enemy, away, delta;
     int count = 0;
-    ((ISceneNode *)this)->GetPosition(origin);
+    GetPosition(origin);
     if (enemyInView) {
         enemy = enemyInView->position;
         away = origin;
@@ -1497,16 +1494,15 @@ void CBotObject::ClearBotData() {
     coverTimers[2] = 0.0f;
     lookTargetExpireTime = 0.0f;
     aiObject->SetAIStatusVar((aistatus_var)11, 0);
-    ((CAISoldierObject *)aiObject)->maxHealth = s_BotHPMax;
-    ((BSGO_Soldier *)aiObject->filter->GetBSGO())->scriptData.hitPoints = ((CAISoldierObject *)aiObject)->maxHealth;
+    aiObject->maxHealth = s_BotHPMax;
+    ((BSGO_Soldier *)aiObject->filter->GetBSGO())->scriptData.hitPoints = aiObject->maxHealth;
     if (g_bUseWeaponSet)
         ResetWeaponSet();
     else {
-        CSoldierObject *soldier = (CSoldierObject *)this;
-        ResetAmmo(soldier->GetWeapon(0), 99);
-        ResetAmmo(soldier->GetWeapon(1), 120);
-        ResetAmmo(soldier->GetWeapon(2), 20);
-        ResetAmmo(soldier->GetWeapon(3), 32);
+        ResetAmmo(GetWeapon(0), 99);
+        ResetAmmo(GetWeapon(1), 120);
+        ResetAmmo(GetWeapon(2), 20);
+        ResetAmmo(GetWeapon(3), 32);
     }
     reactionTime = 0.0f;
     field1e70 = 0.0f;
@@ -1549,11 +1545,11 @@ void CBotObject::UpdateLookDir() {
 
 void CBotObject::UpdateCoverMovement() {
     CVector3 origin, enemy;
-    ((ISceneNode *)this)->GetPosition(origin);
+    GetPosition(origin);
     enemy = enemyInView->position;
     switch (cover.index) {
     case 1:
-        if (!(cover.lengthSquared >= 160.0f) && cover.edge->checkEndpoint[1]) {
+        if (CoverIsNear() && cover.edge->checkEndpoint[1]) {
             cover.index = 3;
             SetMoveState((eBotMoveState)2);
             CalcAStarPath(cover.positions[3], 0);
@@ -1590,7 +1586,7 @@ void CBotObject::UpdateCoverMovement() {
         }
         break;
     case 3:
-        if (!(cover.lengthSquared >= 160.0f) && cover.edge->checkEndpoint[0]) {
+        if (CoverIsNear() && cover.edge->checkEndpoint[0]) {
             cover.index = 1;
             SetMoveState((eBotMoveState)2);
             CalcAStarPath(cover.positions[1], 0);
@@ -1746,7 +1742,7 @@ void CBotObject::CheckForNearbyPowerups() {
 int CBotObject::WantToStrafe() {
     if (WithinGrenadeBlastRadius())
         return 1;
-    float range = weapons[currentWeaponIndex].GetIdealRange(&character);
+    float range = weapons[currentWeaponSlot].GetIdealRange(&character);
     return range < MathFunRandomReal(0.0f, 30.0f - character.skills[2] * 20.0f);
 }
 
@@ -1799,7 +1795,7 @@ int CBotObject::CoverPointChase(CVector3 &position, float healthLead, float sinc
     void *node = GetCurrentPathNode();
     if (node && FindCover2(AIPathFinding::GetIndexByPathNode((CAreaPathNode *)node), position, this, cover)) {
         CVector3 here;
-        ((ISceneNode *)this)->GetPosition(here);
+        GetPosition(here);
         float distance = CVector3(cover.positions[cover.index]).DistanceXY(here);
         float limit = MathFunRandomReal(character.skills[0] * 20.0f + 10.0f, character.skills[0] * 35.0f + 25.0f);
         distance -= healthLead * 0.2f;
@@ -1837,12 +1833,12 @@ int CBotObject::RetreatForHealth() {
     // is inferred from the register that holds the enemy; see docs/Behaviors.md.
     const EnemyInfo *const tracked[] = { enemyInView, 0 };
     if (tracked[0]) {
-        float ratio = (health + adjustment * 0.5f) / ((CAISoldierObject *)aiObject)->maxHealth;
+        float ratio = (health + adjustment * 0.5f) / aiObject->maxHealth;
         float scale = 0.65f;
         if (ratio >= (1.0f - character.skills[1]) * scale)
             goto Stay;
     } else {
-        float ratio = (health + adjustment * 0.5f) / ((CAISoldierObject *)aiObject)->maxHealth;
+        float ratio = (health + adjustment * 0.5f) / aiObject->maxHealth;
         float scale = 0.65f;
         if (ratio >= (1.0f - character.skills[1]) * scale)
             goto Stay;
@@ -1858,8 +1854,8 @@ int CBotObject::RetreatForAmmo() {
     for (int i = 0; i < 4; ++i)
         if (!(weapons[i].rating <= threshold))
             return 0;
-    if (!(weapons[currentWeaponIndex].ammoRating >= 1.0f)) {
-        lowAmmoWeaponCRC = ((CSoldierObject *)this)->GetWeapon(currentWeaponIndex)->crc;
+    if (!(weapons[currentWeaponSlot].ammoRating >= 1.0f)) {
+        lowAmmoWeaponCRC = GetWeapon(currentWeaponSlot)->crc;
         return 1;
     }
     return 0;
@@ -1875,11 +1871,11 @@ int CBotObject::RetreatForWeapons() {
 }
 
 void CBotObject::DropMPDumpObject() {
-    CWeapon *weapon = ((CSoldierObject *)this)->GetCurrentWeapon();
+    CWeapon *weapon = GetCurrentWeapon();
     if (weapon) {
         int ammo = weapon->reserveAmmo;
         ammo += weapon->loadedAmmo;
-        CreateDumpObject(matrix, weapon->properties->crc, false, 0, ammo, (EPowerupType)3);
+        CreateDumpObject(transform, weapon->properties->crc, false, 0, ammo, (EPowerupType)3);
     }
 }
 
@@ -1887,20 +1883,20 @@ int CBotObject::AssistTeammate() {
     if (RetreatForAmmo() || RetreatForHealth())
         return 0;
 
-    int team = ((IMovingSceneNode *)this)->GetTeam();
+    int team = GetTeam();
     CVector3 origin;
-    ((ISceneNode *)this)->GetPosition(origin);
+    GetPosition(origin);
     float nearest = character.skills[3] * 50.0f;
     nearest *= nearest;
     float now = GetClock();
     CBotObject *teammate = 0;
     for (int i = 0; i < g_NumBotsCreated; ++i) {
         CBotObject *other = g_BotMan.bots[i];
-        if (((IMovingSceneNode *)other)->GetTeam() == team && other != this && other->enemyInView &&
+        if (other->GetTeam() == team && other != this && other->enemyInView &&
             other->fireBlockState != BotStateGoto && other->fireBlockState != BotStateDead &&
             !(now >= other->enemyInView->lastSeenTime + 10.0f)) {
             CVector3 where;
-            ((ISceneNode *)other)->GetPosition(where);
+            other->GetPosition(where);
             float distance = origin.DistanceSquared(where);
             if (!(distance >= nearest)) {
                 nearest = distance;
@@ -1926,9 +1922,9 @@ void CBotObject::TeamAdjustDistance(float &distance, CVector3 &position) {
 }
 
 int CBotObject::FollowTeammate() {
-    int team = ((IMovingSceneNode *)this)->GetTeam();
+    int team = GetTeam();
     CVector3 origin;
-    ((ISceneNode *)this)->GetPosition(origin);
+    GetPosition(origin);
     float skill = character.skills[3];
     float nearest;
     if (!(skill >= 1.0f)) {
@@ -1946,7 +1942,7 @@ int CBotObject::FollowTeammate() {
     int followers = 0;
     for (int i = 0; i < g_NumBotsCreated; ++i) {
         CBotObject *other = g_BotMan.bots[i];
-        if (other == this || ((IMovingSceneNode *)other)->GetTeam() != team)
+        if (other == this || other->GetTeam() != team)
             continue;
         ++others;
         int state = other->fireBlockState;
@@ -1956,7 +1952,7 @@ int CBotObject::FollowTeammate() {
             (state == BotStateGoto || state == BotStateChase ||
              state == BotStateRetreat) && other->objectiveType != 8) {
             CVector3 where;
-            ((ISceneNode *)other)->GetPosition(where);
+            other->GetPosition(where);
             float distance = where.DistanceSquaredXY(origin);
             if (!(distance >= nearest) && !(distance <= 9.0f)) {
                 nearest = distance;
@@ -1979,6 +1975,6 @@ int CBotObject::FollowTeammate() {
 
 CVector3 CBotObject::GetFollowTeammatePos() {
     CVector3 position;
-    ((ISceneNode *)followTarget)->GetPosition(position);
+    followTarget->GetPosition(position);
     return position;
 }

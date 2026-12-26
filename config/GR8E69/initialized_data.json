@@ -23,7 +23,6 @@
     ".rodata.pool_8029c3bc": ["0x8029c3bc", 588, null],
     ".rodata.pool_8029d068": ["0x8029d068", 12, null],
     ".rodata.pool_8029d088": ["0x8029d088", 40, null],
-    ".rodata.pool_8029dd10": ["0x8029dd10", 292, null],
     ".rodata.pool_8029e260": ["0x8029e260", 12, null],
     ".rodata.pool_8029e6b8": ["0x8029e6b8", 364, null],
     ".rodata.pool_8029eaa8": ["0x8029eaa8", 196, null],
@@ -101,9 +100,6 @@
     ".data._vt.Q44EALA9Character9Operation8Operator": ["0x802e3bb0", 64],
     ".data._vt.Q34EALA9Character4Task.8ISubject": ["0x802e3f10", 40],
     ".data._vt.Q34EALA9Character4Task": ["0x802e3f38", 160],
-    ".data._vt.10CBotObject.11IGameObject": ["0x802e4038", 32],
-    ".data._vt.10CBotObject.Q34EALA9Character19ChoreographerClient": ["0x802e4058", 120],
-    ".data._vt.10CBotObject": ["0x802e40d0", 920],
     ".data._vt.11CAnimObject.Q34EALA9Character19ChoreographerClient": ["0x802e4468", 120],
     ".data._vt.11CAnimObject.11IGameObject": ["0x802e44e0", 32],
     ".data._vt.11CAnimObject": ["0x802e4500", 896],
@@ -200,7 +196,6 @@
   },
   "gameplay": {
     ".data.g_theCollisionTable": ["0x802c1cf4", 1035],
-    ".data.Aim_Response": ["0x802c23a0", 168],
     ".data._Q28EAGLAnim17MemoryPoolManager.gFreeListSize": ["0x802d2e60", 50]
   },
   "constants": {
@@ -245,8 +240,6 @@
     ".data._Q34EALA9Character9Animation.m_pHead": ["0x802c2150", 4],
     ".data._49_GLOBAL_.N.__Q44EALA9Character8Skeleton9Partition.g_pCurrentPartition": ["0x802c2168", 4],
     ".data._Q34EALA9Character13PoolAllocator.m_pHead": ["0x802c21a8", 4],
-    ".data.g_bBotsStartWithOneWeapon": ["0x802c238c", 4],
-    ".data.s_Damage": ["0x802c2394", 4],
     ".data.RESPAWN_FIRE_DELAY": ["0x802c25d0", 4],
     ".data.ACCUM_PUSH": ["0x802c25fc", 4],
     ".data.g_pScreen_802c2604": ["0x802c2604", 4, "g_pScreen"],

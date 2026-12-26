@@ -16,7 +16,6 @@ class CSplinePath {
     unsigned int sampleIndex; // +0x120
     unsigned int sampleCount; // +0x124
 
-    CSplinePath();
     void GetTargetPos(const CVector3 &, CVector3 &);
     void CalcSplinePoints(CAreaPathNode *, CAreaPathNode *);
     void AddSplinePoint(CAreaSearchNode *, CAreaPathNode *);

@@ -131,7 +131,7 @@ void FixDuplicateNames() {
     char buffer[11] = "";
     for (int i = 0; i < g_NumBotsCreated; ++i) {
         CBotObject *bot = (CBotObject *)g_pBots[i];
-        const char *name = ((IMovingSceneNode *)bot)->GetName();
+        const char *name = bot->GetName();
         for (int j = 0; j < unique; ++j) {
             if (strcmp(name, names[j].name) == 0) {
                 if (names[j].count == 1)
@@ -209,14 +209,13 @@ void *CreateBot(TriggerObject *trigger, int slot, LevelFileContentsStruct_ *char
     node->SetScript(go->script);
     BSObjectTriggerEvent(go->script, 41, (void *)-1, 0, false);
     bot->InitAI();
-    CSoldierObject *soldier = (CSoldierObject *)bot;
-    soldier->SetCurrentWeapon(0, 0, false);
+    bot->SetCurrentWeapon(0, 0, false);
     bot->characterIndex = index;
     bot->SetName((const char *)entry->data[0]->value);
     bot->characterIndex = entry->data[1]->value;
     node->GetAIObject()->team = entry->data[2]->value;
     if (g_bTeamDM)
-        soldier->flagTeam = node->GetAIObject()->team;
+        bot->flagTeam = node->GetAIObject()->team;
     int character = bot->characterIndex;
     const char *name = node->GetName();
     DebugMsg("Bot %d : %s, Team : %s \n", character, name,
@@ -233,7 +232,7 @@ void *CreateBot(TriggerObject *trigger, int slot, LevelFileContentsStruct_ *char
     bot->character.burstSkill = entry->data[11]->scalar;
     bot->character.field44 = entry->data[12]->scalar;
     bot->character.field3c = 1.0f;
-    CAISoldierDoodad *doodad = &soldier->aiDoodad;
+    CAISoldierDoodad *doodad = &bot->aiDoodad;
     CVector3 translation;
     translation.Set(0.0f, 0.0f, 1.0f);
     doodad->SetUpperTranslation(translation);
@@ -408,7 +407,7 @@ int CBotMan::FindCampingPoint(CBotObject *bot) {
     CVector3 position;
     int chosen = -1;
     int lastGroup = -1;
-    ((ISceneNode *)bot)->GetPosition(position);
+    bot->GetPosition(position);
     if (bot->currentCampingPoint >= 0)
         lastGroup = campingPoints[bot->currentCampingPoint].group;
     bool random = (rand() & 255) <= 127;
@@ -428,12 +427,12 @@ int CBotMan::FindCampingPoint(CBotObject *bot) {
 int CBotMan::CampingPointInUseByTeammate(CBotObject *bot, int index) {
     if (g_bTeamDM) {
         CVector3 position;
-        ((ISceneNode *)bot)->GetPosition(position);
+        bot->GetPosition(position);
         if (!(campingPoints[index].position.DistanceSquaredXY(position) >= 100.0f)) {
-            int team = ((IMovingSceneNode *)bot)->GetTeam();
+            int team = bot->GetTeam();
             for (int i = 0; i < g_NumBotsCreated; i++) {
                 CBotObject *other = bots[i];
-                if (other != bot && ((IMovingSceneNode *)other)->GetTeam() == team && other->fireBlockState == 6 &&
+                if (other != bot && other->GetTeam() == team && other->fireBlockState == 6 &&
                     other->currentCampingPoint == index)
                     return 1;
             }
@@ -446,7 +445,7 @@ float CBotMan::FindClosestHealthPack(CBotObject *bot, CVector3 &found) {
     float best = 1.0e9f;
     CVector3 position;
     int any = 0;
-    ((ISceneNode *)bot)->GetPosition(position);
+    bot->GetPosition(position);
     for (DumpObject *object = g_DumpObjectContainer.GetFirstDumpObject(); object;
          object = g_DumpObjectContainer.GetNextDumpObject(object)) {
         if (object->pickup.value20 == 1) {
@@ -476,7 +475,7 @@ float CBotMan::CalcMMGScore(CBotObject *bot, unsigned long index, CVector3 &gunP
         if (!mmg->IsInUse()) {
             CVector3 position;
             gunPosition = mmg->position;
-            ((ISceneNode *)bot)->GetPosition(position);
+            bot->GetPosition(position);
             float distance = position.DistanceXY(gunPosition);
             if (!(distance >= MAX_MMG_DIST) && bot->enemyInView) {
                 CVector3 enemy(bot->enemyInView->position);
@@ -513,7 +512,7 @@ int CBotMan::FindMMG(CBotObject *bot) {
     float best = 9999999.0f;
     CVector3 position;
     int chosen = -1;
-    ((ISceneNode *)bot)->GetPosition(position);
+    bot->GetPosition(position);
     for (unsigned int i = 0; i < mmgCount; i++) {
         if ((int)i != bot->mmgIndex && !g_BotMan.GetMMG(i)->IsInUse()) {
             CVector3 where;
@@ -548,9 +547,9 @@ CVector3 CBotMan::CalcTeamCentre(int team) {
     int count = 0;
     for (int i = 0; i < g_NumBotsCreated; ++i) {
         CBotObject *bot = g_BotMan.bots[i];
-        if (((IMovingSceneNode *)bot)->GetTeam() == team && bot->fireBlockState) {
+        if (bot->GetTeam() == team && bot->fireBlockState) {
             CVector3 position;
-            ((ISceneNode *)bot)->GetPosition(position);
+            bot->GetPosition(position);
             sum += position;
             count++;
             if (bot->fireBlockState == 2 && bot->combatMode == 4)

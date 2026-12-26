@@ -8,6 +8,9 @@
 #include "CMatrix.h"
 #include "SceneNode.h"
 #include "BotWeapon.h"
+#include "SoldierObject.h"
+#include "AnimatedVolume.h"
+#include "CSplinePath.h"
 class IVolume;
 class CBullet;
 class CCollision;
@@ -123,10 +126,10 @@ class CBotMan {
     unsigned char unknown1a34[12];     // The next object in the file starts after them.
 };
 extern CBotMan g_BotMan;
-// The bot derives from the soldier object. The IDestructible prefix supplies
-// the primary virtual dispatch table used by the state member pointers.
-class CBotObject : public IDestructible {
+// The multiplayer bot. Slot order and overrides come from the original table at 0x802e40d0.
+class CBotObject : public CSoldierObject {
   public:
+    CBotObject();
     virtual ~CBotObject();
     float GetClock();
     CAIObject *GetEnemyAI(unsigned int);
@@ -134,16 +137,16 @@ class CBotObject : public IDestructible {
     struct EnemyInfo *GetpEnemyInfo(unsigned int);
     void UpdateEnemyInfo(float);
     int IsObjectInBotFieldOfView(const CVector3 &, float, float, bool, bool);
-    CBotObject *AsBotObject();
-    const CBotObject *AsBotObject() const;
+    virtual CBotObject *AsBotObject() { return this; }
+    virtual const CBotObject *AsBotObject() const { return this; }
     int EnemyInView();
     float GetHealth();
-    char *GetName();
-    unsigned char GetPlayerIndex();
-    unsigned char GetTeam();
+    virtual const char *GetName();
+    virtual unsigned char GetPlayerIndex();
+    virtual int GetTeam();
     float GetHealthPercent();
     void SetLookTarget(const CVector3 &);
-    void SetMoveTarget(const CVector3 &);
+    virtual void SetMoveTarget(const CVector3 &);
     void LookAlongPath();
     int FollowingAStar();
     void StopAStar();
@@ -159,9 +162,9 @@ class CBotObject : public IDestructible {
     void *GetGrenade();
     float GetMinWeaponRange();
     float GetMaxWeaponRange();
-    IVolume *GetLocalBoundingVolume(ISceneNode::EVolumeType) const;
-    IVolume *GetWorldBoundingVolume(ISceneNode::EVolumeType) const;
-    float GetValue(const char *);
+    virtual IVolume *GetLocalBoundingVolume(ISceneNode::EVolumeType) const;
+    virtual IVolume *GetWorldBoundingVolume(ISceneNode::EVolumeType) const;
+    virtual float GetValue(const char *);
     void HandleEvent(unsigned short, void *);
     void ClearEvents();
     int BelowAStarCheck();
@@ -170,11 +173,14 @@ class CBotObject : public IDestructible {
     void InitStates();
     void ProcessState();
     void StealthLook();
-    void Init();
+    virtual void Init();
     void InitAI();
-    void UpdateAI(float);
+    virtual void UpdateAI(float);
     void PathUpdate();
     void GrenadeCheck();
+    // An inline method with this constant is proven by the end of Bot_Object.cpp's pool; the name and body come from the
+    // two tests of the cover's distance in BotState.cpp.
+    int CoverIsNear() const { return !(cover.lengthSquared >= 160.0f); }
     void ShootEnemy();
     int TeammateInLOF(bool);
     void BotFireCurrentWeapon();
@@ -196,8 +202,8 @@ class CBotObject : public IDestructible {
     int CoverPointHasVisibility(const CVector3 &);
     void ThrowGrenade();
     void ThrowGrenade(const CVector3 &);
-    void BeginUpdate(float);
-    void AttemptUpdate(float);
+    virtual void BeginUpdate(float);
+    virtual void AttemptUpdate(float);
     int CanThrowGrenade();
     int AssistTeammate();
     int FollowTeammate();
@@ -225,8 +231,8 @@ class CBotObject : public IDestructible {
     void AddWeaponSet();
     void ResetWeaponSet();
     void HitPickup(CStaticObject *);
-    void HandleBulletCollision(CBullet *, const CCollision &);
-    void OnCollision(const CCollision &);
+    virtual void HandleBulletCollision(CBullet *, const CCollision &);
+    virtual void OnCollision(const CCollision &);
     void DropMPDumpObject();
     int FindWeapon(CVector3 *where, CWeapon *weapon);
     int FindHealth(CVector3 *where);
@@ -252,22 +258,7 @@ class CBotObject : public IDestructible {
     int CoverPointChase(CVector3 &, float, float);
     void RateWeapons();
     void ChangeWeapon(int);
-    unsigned char unknown0004[0xd0 - 0x4];
-    CMatrix matrix; // +0xd0; the first argument of CreateDumpObject
-    IVolume *localVolumeType3;
-    IVolume *localVolumeType0;
-    IVolume *worldVolumeType3;
-    IVolume *worldVolumeType0;
-    BSObject *scriptObject; // +0x120
-    unsigned char unknown0124[0x190 - 0x124];
-    CVector3 position; // +0x190, Respawn and BS_Dead
-    unsigned char unknown01a0[0xf20 - 0x1a0];
-    int currentWeaponIndex; // +0xf20
-    unsigned char unknown0f24[0x1010 - 0xf24];
-    unsigned char localVolumeType2[0x20]; // +0x1010, returned by address
-    unsigned char worldVolumeType2[0x15a8 - 0x1030]; // +0x1030, extent unknown
-    CAIObject *aiObject; // +0x15a8
-    unsigned char unknown15ac[0x1610 - 0x15ac];
+    unsigned char unknown1608[8];
     typedef int (CBotObject::*StateUpdate)();
     typedef void (CBotObject::*StateHook)();
     StateUpdate stateUpdates[8]; // +0x1610
@@ -280,8 +271,10 @@ class CBotObject : public IDestructible {
     CVector3 soundPosition; // +0x16f0; looked at while a sound is recent
     float soundTime; // +0x1700
     unsigned char unknown1704[12];
-    unsigned char localVolumeType1[0x40]; // +0x1710
-    unsigned char worldVolumeType1[0x40]; // +0x1750
+    CAnimatedVolume localVolume; // +0x1710
+    unsigned char unknown1744[0x40 - sizeof(CAnimatedVolume)];
+    CAnimatedVolume worldVolume; // +0x1750
+    unsigned char unknown1784[0x40 - sizeof(CAnimatedVolume)];
     EnemyInfo enemyInfo[8]; // +0x1790, eight records visited by UpdateEnemyInfo.
     EnemyInfo *enemyInView; // +0x1a10; null when no enemy is tracked
     EnemyInfo *previousEnemy;
@@ -327,7 +320,8 @@ class CBotObject : public IDestructible {
     float grenadeDistanceSquared; // +0x1cb0
     int avoidingGrenade; // +0x1cb4
     int avoidanceSide; // +0x1cb8, set to 1 or -1 by AStarAvoid
-    unsigned char unknown1cbc[0x1cd0 - 0x1cbc];
+    unsigned char unknown1cbc[4];
+    CVector3 field1cc0; // +0x1cc0; a vector by its constructor call, use unknown.
     int stationaryGrenade; // +0x1cd0, set when grenade speed is below the threshold.
     float campStartTime; // +0x1cd4
     float nextLookTime; // +0x1cd8
@@ -339,7 +333,8 @@ class CBotObject : public IDestructible {
     float reactionTime; // +0x1cf0; multiplies the damage chase factor
     int thinkCountdown; // +0x1cf4
     unsigned char unknown1cf8[8];
-    unsigned char splineStorage[0x1e30 - 0x1d00]; // +0x1d00, passed to area pathfinding.
+    CSplinePath spline; // +0x1d00, passed to area pathfinding.
+    unsigned char unknown1e28[0x130 - sizeof(CSplinePath)];
     unsigned int stuckFrames;
     int enemyOutOfSightFrames; // +0x1e34; compared with OUT_OF_SIGHT_DELAY
     CBotObject *followTarget; // +0x1e38; watched while following
@@ -380,4 +375,5 @@ class CBotObject : public IDestructible {
     int repeatStartNode, repeatGoalNode; // +0x1f30, +0x1f34
     int repeatHasGoalNode; // +0x1f38
 };
+typedef char BotObjectSizeCheck[sizeof(CBotObject) == 0x1f40 ? 1 : -1];
 #endif

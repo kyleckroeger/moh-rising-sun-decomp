@@ -725,7 +725,7 @@ addresses on opposite sides of the signed 32-bit boundary.
 The AI-assisted [moving node](../include/game/MovingNodeConstruction.h),
 [actor](../include/game/ActorConstruction.h),
 [soldier](../include/game/SoldierConstruction.h),
-[bot](../include/game/BotConstruction.h) and
+[bot](../include/game/AIBot.h) and
 [static object](../include/game/StaticObject.h) declarations describe the
 offsets and construction order visible in GR8E69. The construction headers serve
 only the constructor and destructor units; other code uses the class headers. The constructors install the

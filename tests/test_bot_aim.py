@@ -16,9 +16,9 @@ class BotAim(unittest.TestCase):
         except (FileNotFoundError, ValueError):
             raise unittest.SkipTest('Pinned executable unavailable')
         ppc.symbols = {s['name']: s for s in ppc.original.symbols() if s['section']}
-        cls.path = native('ai_BotAim')
+        cls.path = native('ai_Bot_Object')
         if not (cls.path / 'compiled.elf').exists():
-            raise unittest.SkipTest('Build ai_BotAim first')
+            raise unittest.SkipTest('Build ai_Bot_Object first')
 
     def check(self, visible, start, now=8, skill=0.5):
         def run(r):

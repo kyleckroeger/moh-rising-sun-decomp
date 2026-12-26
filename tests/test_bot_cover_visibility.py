@@ -16,9 +16,9 @@ class CoverVisibility(unittest.TestCase):
         except (FileNotFoundError, ValueError):
             raise unittest.SkipTest('Pinned executable unavailable')
         ppc.symbols = {s['name']: s for s in ppc.original.symbols() if s['section']}
-        cls.path = native('ai_BotCoverVisibility')
+        cls.path = native('ai_Bot_Object')
         if not (cls.path / 'compiled.elf').exists():
-            raise unittest.SkipTest('Build ai_BotCoverVisibility first')
+            raise unittest.SkipTest('Build ai_Bot_Object first')
 
     def check(self, end, visible):
         def run(r):

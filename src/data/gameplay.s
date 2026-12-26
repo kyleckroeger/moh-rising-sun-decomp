@@ -74,15 +74,6 @@ begin_table g_theCollisionTable
     .endr
 .size g_theCollisionTable,.-g_theCollisionTable
 
-# Bot_Object.cpp. Samples are spaced by 0.2 from zero through four.
-begin_table Aim_Response
-    .float 0.0, 1.000, 0.2, 0.906, 0.4, 0.772, 0.6, 0.480, 0.8, 0.171
-    .float 1.0,-0.184, 1.2,-0.394, 1.4,-0.500, 1.6,-0.353, 1.8,-0.200
-    .float 2.0, 0.000, 2.2, 0.119, 2.4, 0.000, 2.6,-0.100, 2.8, 0.000
-    .float 3.0, 0.084, 3.2, 0.000, 3.4,-0.100, 3.6, 0.000, 3.8, 0.072
-    .float 4.0,-0.044
-.size Aim_Response,.-Aim_Response
-
 # The first matching pad entry wins. Keep the second occurrence of 120.
 .macro pad key, mask
     .short 0,\key

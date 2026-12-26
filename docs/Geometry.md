@@ -21,7 +21,7 @@ camera reconstructions possible without inventing vector storage.
 | `quaternion_slerp` | `Slerp` | `0x8007d0ec` | 372 | 12 bytes at `0x8029b140` |
 | `line3_length_squared` | `GetLengthSquared` | `0x8027c878` | 60 | None |
 | `line3_degenerate` | `IsDegenerate` | `0x8007cbf8` | 80 | 4 bytes at `0x8029b0b8` |
-| `line3_set` | `Set` | `0x80281690` | 176 | 4 bytes at `0x8029e25c` |
+| `ai_Bot_Object`, which keeps the weak copy | `Set` | `0x80281690` | 176 | 4 bytes at `0x8029e25c` |
 | `line3_projection` | `GetProjection` | `0x8007c510` | 344 | 8 bytes at `0x8029b098` |
 | `line2_closest_point` | `GetClosestPointSquared` | `0x8007c358` | 360 | 4 bytes at `0x8029b08c` |
 | `math_sin_cos` | `MathLLAngleInit`, `MathSinCos` | `0x8007cc48` | 128 | 16 bytes at `0x8029b0e0` |
