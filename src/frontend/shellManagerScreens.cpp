@@ -129,7 +129,6 @@ void ShellManager::InitMovies() {
     }
 }
 
-inline SoundAliasEvent::~SoundAliasEvent() {}
 static inline void SetAlias(SoundAliasEvent &event, const char *name) { event.alias = GetStringCRC(name); }
 
 void ShellManager::PlayShellSound(EShellSoundType type) {

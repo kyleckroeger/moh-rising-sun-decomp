@@ -1,7 +1,7 @@
 // AI-assisted GR8E69 reconstruction; see docs/research/save-popups.md.
 #include "MemoryCardGC.h"
 #include <stdlib.h>
-extern "C" { const unsigned short *LOCALE_getstr(void *, int); void MEM_clear(void *, unsigned int); void MEM_copy(void *, const void *, unsigned int); }
+extern "C" { const unsigned short *LOCALE_getstr(void *, int); void MEM_clear(void *, int); void MEM_copy(void *, const void *, int); }
 extern char comment1[32] asm("comment1.3245");
 extern char comment2[1] asm("comment2.3246");
 extern Realmc::IconInfo g_sIconDataInfo;

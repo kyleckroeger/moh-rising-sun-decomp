@@ -2,5 +2,4 @@
 // See docs/research/audio-scheduling.md.
 #pragma implementation "Moh3SoundEvents.h"
 #include "SoundEvents.h"
-inline SoundAliasEvent::~SoundAliasEvent() {}
 #include "Moh3SoundEvents.h"

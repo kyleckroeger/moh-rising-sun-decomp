@@ -1,6 +1,6 @@
 // AI-assisted GR8E69 reconstruction; see docs/research/save-popups.md.
 #include "MemoryCardGC.h"
-extern "C" { void MEM_clear(void *, unsigned int); void MEM_copy(void *, const void *, unsigned int); }
+extern "C" { void MEM_clear(void *, int); void MEM_copy(void *, const void *, int); }
 // Caller-side views. Slot names follow the BlockCalculatorImp symbols; no object is constructed.
 class CardBlockCalculatorView {
 public:

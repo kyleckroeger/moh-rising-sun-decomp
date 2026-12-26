@@ -9,5 +9,4 @@ inline SoundEvent::SoundEvent() : emitter(0), listener(0), field_08(0), field_1c
     field_0c = 0.0f;
 }
 inline SoundAliasEvent::SoundAliasEvent() : SoundEvent(), alias(0) {}
-inline SoundAliasEvent::~SoundAliasEvent() {}
 #endif
