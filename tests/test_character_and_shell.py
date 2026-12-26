@@ -234,18 +234,18 @@ class CharacterAndShellTests(unittest.TestCase):
 
     def test_move(self):
         for direction, index in [(1, 8), (2, 4), (3, 3), (4, 2)]:
-            result, owners = self.check('handler_mpbots_move', move, 0, 0, direction, [(1, 0)])
+            result, owners = self.check('frontend_handlerMPBots', move, 0, 0, direction, [(1, 0)])
             self.assertEqual(result, index)
             self.assertEqual(owners[0], 0)
             self.assertEqual(owners[3], 4)
             if direction == 1:
                 self.assertEqual(owners[2::3], (2, 2, 2, 2))
-        result, owners = self.check('handler_mpbots_move', move, 1, 2, 2, [])
+        result, owners = self.check('frontend_handlerMPBots', move, 1, 2, 2, [])
         self.assertEqual((result, owners[2::3]), (1, (0, 0, 0, 0)))
 
     def test_flag(self):
         for script in ['Show', 'Hide', None]:
-            result, name, _ = self.check('handler_mp_bot_menu', flag, script)
+            result, name, _ = self.check('frontend_handlerMPBots', flag, script)
             self.assertEqual((result, name), (int(script != 'Show'), 'FlagF1'))
 
     def test_join(self):

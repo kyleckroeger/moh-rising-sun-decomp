@@ -353,7 +353,7 @@ class ScreenTests(unittest.TestCase):
 
     def test_skin(self):
         for online in [0,1]:
-            self.cases('handler_online_skin' if online else 'handler_mp_bot_menu', [(online,*c) for c in itertools.product([-1,0,1,4],[-1,0,1,2,14,15,16,29,30],[-1,0,1],[0,1])], skin)
+            self.cases('handler_online_skin' if online else 'frontend_handlerMPBots', [(online,*c) for c in itertools.product([-1,0,1,4],[-1,0,1,2,14,15,16,29,30],[-1,0,1],[0,1])], skin)
 
     def test_object_lists(self):
         for unit, operations in [('handler_list_set', ['set']),

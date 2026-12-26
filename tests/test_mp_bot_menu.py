@@ -62,7 +62,7 @@ class BotMenuTests(unittest.TestCase):
             raise unittest.SkipTest(str(exc))
         ppc.symbols = {s["name"]: s for s in ppc.original.symbols() if s["section"]}
         if not (UNIT / "compiled.elf").exists():
-            raise unittest.SkipTest("Build handler_mp_bot_menu first")
+            raise unittest.SkipTest("Build frontend_handlerMPBots first")
 
     def test_player_assignment(self):
         skins = (1, 15, 16, 7, 12, 16, 1, 15)
@@ -158,7 +158,7 @@ class BotMenuTests(unittest.TestCase):
 
     def test_child_init(self):
         if not (CHILD / "compiled.elf").exists():
-            self.skipTest("Build handler_mp_bot_child first")
+            self.skipTest("Build frontend_handlerMPBots first")
         results = []
         for r in (Run(), Run(CHILD)):
             self.start_child(r)
@@ -167,7 +167,7 @@ class BotMenuTests(unittest.TestCase):
 
     def test_child(self):
         if not (CHILD / "compiled.elf").exists():
-            self.skipTest("Build handler_mp_bot_child first")
+            self.skipTest("Build frontend_handlerMPBots first")
         results = []
         for r in (Run(), Run(CHILD)):
             self.start_child(r)

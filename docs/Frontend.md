@@ -297,10 +297,10 @@ inactive. The byte at `+0x3bd5` tracks these pushes and pops. The join and waiti
 package names belong to the 88-byte literal pool at `0x802ae3ec`, emitted by the
 seventeen adjacent `shellManager.cpp` functions built from that source.
 
-In `handlerMPBots.cpp`, [`MoveMe`](../src/frontend/handler_mpbots_move.cpp) wraps a
+In `handlerMPBots.cpp`, [`MoveMe`](../src/frontend/handlerMPBots.cpp) wraps a
 four-column, three-row grid, skips occupied cells and treats the last row as a
 shared selection. Leaving that row assumes a free destination exists.
-[`WhichFlag`](../src/frontend/handler_mp_bot_menu.cpp) uses the file's own
+[`WhichFlag`](../src/frontend/handlerMPBots.cpp) uses the file's own
 64-byte `temp` buffer to find a flag by letter and tests the active script
 against `Show`. Its eight-byte literal is separate from the format string.
 The [bot child event handler](research/frontend-mp-bots.md) builds separately

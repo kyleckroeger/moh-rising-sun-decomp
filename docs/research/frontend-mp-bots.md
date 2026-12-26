@@ -20,13 +20,13 @@ character cycling skips. Active entries encode as `index + 15 * team - 1`.
 The counts at profile +0x3201c and +0x32022 and the per-player bytes at
 +0x32024 and +0x32025 precede the eight 20-byte slots at +0x32140.
 
-The [child unit](../../src/frontend/handler_mp_bot_child.cpp) links the
+The [child unit](../../src/frontend/handlerMPBots.cpp) links the
 372-byte initializer at `0x8018e4d4` and the 1,524-byte event handler at
 `0x8018e648`. Both functions and every string section match. The label groups model adjacent literals with four-byte
 alignment. Their grouping is inferred, with script `Highlight` kept separate
 from the Ready button so each address is taken independently.
 
-The [parent unit](../../src/frontend/handler_mp_bot_menu.cpp) links all
+The [parent unit](../../src/frontend/handlerMPBots.cpp) links all
 5,392 bytes from `Init` through `SetOptionsProperties`. The latter accounts
 for the last 684 bytes. Like the child initializer, it resets the row and
 human counters together at the start of the traversal. Each human slot
