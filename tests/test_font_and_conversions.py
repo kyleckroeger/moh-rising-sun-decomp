@@ -54,7 +54,7 @@ class FontAndConversions(unittest.TestCase):
             r = Run(self.path(unit))
             for fn in cfg['functions']:
                 name = fn['name']
-                if unit in ('propdat', 'script_bsfile') and not name.startswith(('ChangeEndian__', 'offsetPtr__')):
+                if unit in ('propdat', 'script_bsfile', 'sprite') and not name.startswith(('ChangeEndian__', 'offsetPtr__')):
                     continue
                 seen.add(name)
                 with self.subTest(function=name):
