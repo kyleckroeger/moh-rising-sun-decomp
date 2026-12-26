@@ -563,14 +563,7 @@ class CGlare {
 
 #include "Color.h"
 
-// Static screen-fade entry points.
-class CFader {
-  public:
-    static void Flash(CColor, float, float);
-    static void FadeIn(CColor, float);
-    static void FadeOut(CColor, float);
-    static CColor BLACK;
-};
+#include "Fader.h"
 
 // Static motion-blur control.
 #include "MotionBlur.h"

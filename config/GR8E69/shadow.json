@@ -1,0 +1,141 @@
+{
+  "id": "shadow",
+  "source": "src/game/shadow.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8006774c",
+      "size": 2532
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029a030",
+      "size": 360
+    },
+    {
+      "name": ".data",
+      "address": "0x802c1c58",
+      "size": 32
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.16CCharacterShadow",
+      "address": "0x802e23b0",
+      "size": 40,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "Release__16CCharacterShadow",
+      "address": "0x8006774c",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "InitClass__16CCharacterShadow",
+      "address": "0x800677a0",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "InitData__16CCharacterShadow",
+      "address": "0x800677a4",
+      "size": 260,
+      "binding": 1
+    },
+    {
+      "name": "__16CCharacterShadow",
+      "address": "0x800678a8",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "_._16CCharacterShadow",
+      "address": "0x80067918",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "InitProjector__16CCharacterShadow",
+      "address": "0x80067964",
+      "size": 132,
+      "binding": 1
+    },
+    {
+      "name": "AttachProjector__16CCharacterShadow",
+      "address": "0x800679e8",
+      "size": 812,
+      "binding": 1
+    },
+    {
+      "name": "SetShadowCaster__16CCharacterShadowP11CAnimObject",
+      "address": "0x80067d14",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "Draw__16CCharacterShadowR12CDrawContext",
+      "address": "0x80067d78",
+      "size": 912,
+      "binding": 1
+    },
+    {
+      "name": "Update__16CCharacterShadowf",
+      "address": "0x80068108",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "IsDrawEnabled__C16CCharacterShadow",
+      "address": "0x80068128",
+      "size": 8,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "Destroy__10CProjectorP10CProjector": "0x801324b0",
+    "TLT_FindNextResourceByType__F13TLTResourceIDP24LevelFileContentsStruct_": "0x801a9690",
+    "TLT_LoadFileFromLevelBigFile__FPCcPi": "0x801a9634",
+    "__builtin_delete": "0x801a8990",
+    "AssetCRC__FPc": "0x800f8d80",
+    "Create__10CProjectorUib": "0x801322cc",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "GetSlot__7CMatrixUi": "0x802790e0",
+    "SetPos__7CMatrixRC8CVector3": "0x8007ae7c",
+    "SetRight__7CMatrixRC8CVector3": "0x8007ae28",
+    "SetFront__7CMatrixRC8CVector3": "0x8007ae44",
+    "SetUp__7CMatrixRC8CVector3": "0x8007ae60",
+    "FindJoint__CQ34EALA9Character8SkeletonPCc": "0x800826a4",
+    "_vt.7CVolBox": "0x802e95d0",
+    "_vt.7IVolume": "0x802e1c38",
+    "sqrtf": "0x80270538",
+    "UpdateProjection__10CProjector": "0x80132108",
+    "TestVisibility__C7CVolBoxR12CDrawContext": "0x8013ca78"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "shadow.cpp",
+  "original_file_index": 461
+}

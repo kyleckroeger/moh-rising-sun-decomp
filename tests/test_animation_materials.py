@@ -115,7 +115,7 @@ class AnimationMaterials(unittest.TestCase):
             return r.rd(TARGET + 592), len(r.trace)
 
         for enabled in (0, 1):
-            self.assertEqual(self.check('shadow_draw', draw, enabled), (enabled, enabled))
+            self.assertEqual(self.check('shadow', draw, enabled), (enabled, enabled))
 
     def test_excluded_joint_names(self):
         def gather(r):
@@ -318,7 +318,7 @@ class AnimationMaterials(unittest.TestCase):
             return r.trace, r.rf(addr('g_FadeDistance'), 7), r.rd(addr('g_pImageData'))
 
         for override in (0, 1):
-            calls, fields, image = self.check('shadow_data', load, override)
+            calls, fields, image = self.check('shadow', load, override)
             self.assertEqual(len(calls), 3 + override)
             self.assertEqual(image, TARGET + 32 + 128 * override)
             self.assertEqual(fields, (62, 63, 64, 66, 65, 67, 68) if override else (30, .5, 3, 1.5, .5, 0, 1))
@@ -350,7 +350,7 @@ class AnimationMaterials(unittest.TestCase):
             return r.trace
 
         for hip in (-1, 0, 1):
-            calls = self.check('shadow_attach', attach, hip)
+            calls = self.check('shadow', attach, hip)
             self.assertEqual(calls[1:], [('slot', 0), ('Pos', (13, 16, 12) if hip > 0 else (2, 4, 9)),
                                          ('Right', (1, 0, 0)), ('Front', (0, 0, -1)),
                                          ('Up', (0, 1, 0)), ('apply', TARGET)])
