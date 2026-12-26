@@ -1,6 +1,6 @@
 {
-  "id": "mc_memvectors",
-  "source": "src/memorycard/mc_memvectors.cpp",
+  "id": "memvectors",
+  "source": "src/memorycard/memvectors.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
@@ -23,6 +23,11 @@
       "name": ".text",
       "address": "0x802166d4",
       "size": 264
+    },
+    {
+      "name": ".sdata",
+      "address": "0x8045129c",
+      "size": 16
     }
   ],
   "functions": [
@@ -75,27 +80,10 @@
       "binding": 1
     }
   ],
-  "externals": {
-    "_6Realmc.gpMemAlloc": "0x8045129c",
-    "_6Realmc.gpMemFree": "0x804512a0",
-    "_6Realmc.gpMemAllocSize": "0x804512a4",
-    "_6Realmc.gpMemFreeSize": "0x804512a8"
-  },
+  "externals": {},
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "memvectors.cpp",
   "original_file_index": 2940,
-  "local_externals": [
-    "_6Realmc.gpMemAlloc",
-    "_6Realmc.gpMemFree",
-    "_6Realmc.gpMemAllocSize",
-    "_6Realmc.gpMemFreeSize"
-  ],
-  "sda_externals": [
-    "_6Realmc.gpMemAlloc",
-    "_6Realmc.gpMemAllocSize",
-    "_6Realmc.gpMemFree",
-    "_6Realmc.gpMemFreeSize"
-  ],
-  "evidence": "docs/research/card-tasks.md"
+  "sda_externals": []
 }

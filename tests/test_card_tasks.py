@@ -284,7 +284,7 @@ class CardTaskTests(unittest.TestCase):
     def test_trc_info(self):self.cases('gc_task_trc_info',[('TrcGetCardInfo',s,7,m,b,'off') for s,m,b in itertools.product([0,99,103,21,122,7],[0,3,5],[0,1])],trc)
     def test_trc_list(self):self.cases('gc_task_trc_list',[('TrcListFiles',s,p,m,b,t) for (s,p),m,b,t in itertools.product([(0,7),(99,0),(99,103),(99,7),(12,0),(12,11),(12,7),(121,0),(7,0)],[0,3,5],[0,1],['off','early','equal','late','high','wrap'])],trc)
     def test_public_queries(self):self.cases('mc_public_card_queries',itertools.product([0,1],[-4,0,8]),public_query)
-    def test_memvectors(self):self.cases('mc_memvectors',itertools.product(['SetMemVectors','SetSizeMemVectors','DefaultSizeAlloc','DefaultSizeFree','AllocateMem','AllocateMemSize','FreeMem','FreeMemSize'],[0,1,4096]),memvectors)
+    def test_memvectors(self):self.cases('memvectors',itertools.product(['SetMemVectors','SetSizeMemVectors','DefaultSizeAlloc','DefaultSizeFree','AllocateMem','AllocateMemSize','FreeMem','FreeMemSize'],[0,1,4096]),memvectors)
     def test_block(self):self.cases('blockcalculator',itertools.product(['Init','Clear','SetFileInfo'],[0,3,-1],[-4,0,8]),block)
     def test_block_result(self):self.cases('blockcalculator',[('GetResult',n,0) for n in [0,3,-1]],block)
     def test_task_end(self):self.cases('mc_task_end',itertools.product([-1,0,1,3,16],[0,1]),task_end)

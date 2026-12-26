@@ -209,8 +209,6 @@ small _Q26Realmc11GCInterface.mExitThread
 small _Q26Realmc11GCInterface.mpNewTaskMsg
 small _Q26Realmc8GCDriver.mMounted
 small _Q26Realmc8GCDriver.mIsCardPresent
-small _6Realmc.gpMemAlloc
-small _6Realmc.gpMemFree
 small _6Realmc.gInterface
 small _6Realmc.gTrcMsgBufferIndex
 small giPADStarted

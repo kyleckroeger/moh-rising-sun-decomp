@@ -1418,7 +1418,7 @@
     "gc_task_close.json",
     "gc_task_seek.json",
     "blockcalculator.json",
-    "mc_memvectors.json",
+    "memvectors.json",
     "locale_lifecycle.json",
     "locale_file.json",
     "locale_length.json",

@@ -1,11 +1,14 @@
-// AI-assisted reconstruction; see docs/research/card-tasks.md.
-#include "RealmcDriver.h"
+// AI-assisted reconstruction from GR8E69 memvectors.cpp of the memory-card library: the allocators the game hands it; see docs/research/card-tasks.md.
+#include "RealmcInterfaceImp.h"
 namespace Realmc {
-// The four callback slots are private symbols in memvectors.cpp.
-extern void *(*gpMemAlloc)(const char *, int, int, int, int);
-extern void (*gpMemFree)(void *);
-extern void *(*gpMemAllocSize)(const char *, int, int, int, int);
-extern void (*gpMemFreeSize)(void *, int);
+void *DefaultSizeAlloc(const char *, int, int, int, int);
+void DefaultSizeFree(void *, int);
+
+static void *(*gpMemAlloc)(const char *, int, int, int, int) = 0;
+static void (*gpMemFree)(void *) = 0;
+static void *(*gpMemAllocSize)(const char *, int, int, int, int) = DefaultSizeAlloc;
+static void (*gpMemFreeSize)(void *, int) = DefaultSizeFree;
+
 void SetMemVectors(void *(*alloc)(const char *, int, int, int, int), void (*free)(void *)) {
     gpMemAlloc = alloc;
     gpMemFree = free;
@@ -26,4 +29,4 @@ void *AllocateMemSize(const char *name, int size, int a, int b, int c) {
 }
 void FreeMem(void *memory) { gpMemFree(memory); }
 void FreeMemSize(void *memory, int size) { gpMemFreeSize(memory, size); }
-}
+} // namespace Realmc
