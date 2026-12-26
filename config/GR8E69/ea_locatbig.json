@@ -20,7 +20,7 @@
     {
       "name": ".text",
       "address": "0x8020b854",
-      "size": 1772
+      "size": 2196
     }
   ],
   "functions": [
@@ -53,15 +53,51 @@
       "address": "0x8020bb00",
       "size": 1088,
       "binding": 1
+    },
+    {
+      "name": "BIG_locateentry",
+      "address": "0x8020bf40",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "BIG_locateoffset",
+      "address": "0x8020bf60",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "BIG_locateoffsetz",
+      "address": "0x8020bfa0",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "BIG_locate",
+      "address": "0x8020bfe0",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "BIG_locatez",
+      "address": "0x8020c020",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "BIG_count",
+      "address": "0x8020c060",
+      "size": 136,
+      "binding": 1
     }
   ],
   "externals": {
     "_ctype_": "0x802bfdac",
     "strlen": "0x80266b70"
   },
-  "sda_externals": [],
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "locatbig.cpp",
-  "original_file_index": 2876
+  "original_file_index": 2876,
+  "sda_externals": []
 }

@@ -2,8 +2,10 @@
 // big-endian first bytes (0xc0fb, "BIGF" or "BIG" plus any fourth byte) and BIG_sizeofheader reads its big-endian size;
 // BIG_debuginfo reads an archive's debug block; BIG_locateentryz finds an entry by name or by index, returning its name
 // with its offset and size fields read big-endian from the entry record, or null with both cleared. The offset field is
-// read as a 64-bit value whose high part (fields wider than 4 bytes) is discarded when it is stored. The functions are
-// named by the symbols; the parameter names, header layouts and entry layout are inferred.
+// read as a 64-bit value whose high part (fields wider than 4 bytes) is discarded when it is stored. BIG_locateoffset and
+// BIG_locateoffsetz fetch an entry's offset by name, BIG_locate and BIG_locatez turn that into an address, and BIG_count
+// reads the entry count. The functions are named by the symbols; the parameter names, header layouts and entry layout are
+// inferred.
 extern "C" {
 unsigned int strlen(const char*);
 extern const char _ctype_[];
@@ -94,8 +96,6 @@ static int BIG_debuginfo(const void* header, int* version, unsigned int* value) 
     return result;
 }
 
-
-/* inferred: an entry field of 1 to 4 big-endian bytes, and an offset field of any width */
 static inline unsigned int BIG_getsmall(const unsigned char* p, int bytes) {
     unsigned int value;
 
@@ -173,4 +173,64 @@ extern "C" void* BIG_locateentryz(void* header, const char* name, int index, int
     if (size)
         *size = 0;
     return 0;
+}
+
+extern "C" {
+void* BIG_locateentry(void* header, const char* name, int index, int* offset, int* size) {
+    return BIG_locateentryz(header, name, index, offset, size);
+}
+
+unsigned int BIG_locateoffset(void* header, const char* name) {
+    int offset = 0;
+
+    if (name)
+        BIG_locateentry(header, name, 0, &offset, 0);
+    return offset;
+}
+
+unsigned int BIG_locateoffsetz(void* header, const char* name) {
+    int offset = 0;
+
+    if (name)
+        BIG_locateentryz(header, name, 0, &offset, 0);
+    return offset;
+}
+
+void* BIG_locate(void* header, const char* name) {
+    void* data = 0;
+    int offset = BIG_locateoffset(header, name);
+
+    if (offset)
+        data = (char*)header + offset;
+    return data;
+}
+
+void* BIG_locatez(void* header, const char* name) {
+    void* data = 0;
+    int offset = BIG_locateoffsetz(header, name);
+
+    if (offset)
+        data = (char*)header + offset;
+    return data;
+}
+
+int BIG_count(void* header) {
+    const unsigned char* p = (const unsigned char*)header;
+    int count = 0;
+
+    switch (BIG_typeofheader(header)) {
+    case 1:
+        count = p[4] << 8 | p[5];
+        break;
+    case 2:
+    case 3:
+        {
+            const unsigned char* q = p + 8;
+
+            count = q[0] << 24 | q[1] << 16 | q[2] << 8 | q[3];
+        }
+        break;
+    }
+    return count;
+}
 }
