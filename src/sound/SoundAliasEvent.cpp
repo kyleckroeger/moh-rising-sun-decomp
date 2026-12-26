@@ -1,11 +1,12 @@
-// AI-assisted reconstruction from GR8E69; see docs/Sound.md.
+// The event that plays an alias (SoundAliasEvent.cpp). AI-assisted reconstruction from GR8E69; see docs/Sound.md.
+#include "profile.h"
+#include <map>
+#include "GameObjects.h"
 #include "SoundAliasEvent.h"
 #include "SoundManager.h"
 #include "SoundEntryPool.h"
 
-// Original private SoundAliasEvent.cpp pool; its storage stays original context.
-extern SoundEntryPool s_entries;
-
+static SoundEntryPool s_entries;
 // Descriptive helper; the meanings of the two copied words remain unknown.
 static inline void SetFields(SoundEntry &entry, int a, int b) {
     entry.field_84 = a;

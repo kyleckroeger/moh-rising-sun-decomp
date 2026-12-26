@@ -139,9 +139,6 @@ pool_\address:
 .irp addr, 8029eaa8
     pool \addr, BadAlloc, Memory, Buffer, MorphOps, Volume
 .endr
-.irp addr, 802ab748
-    pool \addr, BadAlloc, Memory, Buffer, MorphOps, Volume
-.endr
 
 .irp addr, 8029aa78
     pool \addr, BadAlloc
