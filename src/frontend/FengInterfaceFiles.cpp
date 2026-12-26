@@ -1,6 +1,9 @@
-// CFengInterface's UI object registry, texture and font loading and transforms; see docs/Frontend.md.
+// FengInterface.cpp's UI object registry, texture and font loading and transforms: its second part. See
+// FengInterface.cpp for why the file is in parts.
 #include "FengInterface.h"
+
 char *TLT_LoadFileFromBigFile(char *, const char *, int *);
+
 void CFengInterface::RegisterUIObject(CUIObject *object) {
     printf(" Registering UI Object\n");
     uiObjects.insert(object);

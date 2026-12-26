@@ -1,18 +1,21 @@
 {
   "id": "fenginterface_files",
-  "source": "src/frontend/fenginterface_files.cpp",
+  "source": "src/frontend/FengInterfaceFiles.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
     "include/newlib",
+    "include/dolphin-sdk",
     "include/stlport-runtime",
     "include/stlport-containers",
     "include/game-containers"
