@@ -1,8 +1,29 @@
+// HandlerStatsScreen, the statistics screen: the special Pearl Harbor stats; see docs/Frontend.md.
 // AI-assisted GR8E69 reconstruction. See docs/research/frontend-save-handlers.md.
+#include "FEString.h"
+#include "profile.h"
+#include <map>
+#include "FESimpleImage.h"
 #include "PackageHandlers.h"
 #include "GameSettings.h"
 #include "GameSettingsViews.h"
+#include "PauseMenu.h"
+#include <string.h>
+#include <stdio.h>
 #include "Shell.h"
+
+void HandlerStatsScreen::CheckToSeeIfSpecialPearlStatsAreNeeded(bool useSelected) {
+    specialPearlStats = 0;
+    if (useSelected) {
+        if (g_Shell.selectedLevel == 1 || g_Shell.selectedLevel == 11) specialPearlStats = 1;
+    } else {
+        SCoreGameSettings *core = g_GameSettings.profile;
+        if (core->saveData.mission == 1 || core->saveData.mission == 5) {
+            int level = core->saveData.level;
+            if (level == 1 || level == 11) specialPearlStats = 1;
+        }
+    }
+}
 
 extern unsigned long sCUMULATIVE_STATS asm("sCUMULATIVE_STATS.3303");
 extern int sCUMULATIVE_STATSGuard asm("_.tmp_0.3304");

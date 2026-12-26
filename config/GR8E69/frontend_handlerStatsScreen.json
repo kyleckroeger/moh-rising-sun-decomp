@@ -1,33 +1,46 @@
 {
-  "id": "handler_stats_screen",
-  "source": "src/frontend/handler_stats_screen.cpp",
+  "id": "frontend_handlerStatsScreen",
+  "source": "src/frontend/handlerStatsScreen.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
-      "address": "0x801956a0",
-      "size": 2928
+      "address": "0x80195638",
+      "size": 3032
     },
     {
       "name": ".rodata",
-      "address": "0x802b3e44",
-      "size": 876
+      "address": "0x802b3dd0",
+      "size": 992
     }
   ],
   "functions": [
+    {
+      "name": "CheckToSeeIfSpecialPearlStatsAreNeeded__18HandlerStatsScreenb",
+      "address": "0x80195638",
+      "size": 104,
+      "binding": 1
+    },
     {
       "name": "HandleEvent__18HandlerStatsScreenUiP8FEObjectUl",
       "address": "0x801956a0",
@@ -42,6 +55,8 @@
     }
   ],
   "externals": {
+    "g_Shell": "0x802f4420",
+    "g_GameSettings": "0x802f80c8",
     "_.tmp_0.3304": "0x803e8684",
     "FEHashUpper__FPCc": "0x800499a4",
     "sCUMULATIVE_STATS.3303": "0x803e8680",
@@ -51,12 +66,9 @@
     "sOUTRO_STATS.3307": "0x803e8690",
     "_.tmp_3.3310": "0x803e869c",
     "sSWITCH_TO_OUTRO.3309": "0x803e8698",
-    "CheckToSeeIfSpecialPearlStatsAreNeeded__18HandlerStatsScreenb": "0x80195638",
-    "g_GameSettings": "0x802f80c8",
     "GetNameFromSettings__13CGameSettingsi": "0x8016f5ac",
     "SetObjectString__14PackageHandlerP9FEPackagePCcT2": "0x8018769c",
     "g_bCoopMultiplayer": "0x802c1b2c",
-    "g_Shell": "0x802f4420",
     "g_bInMultiplayerMode": "0x802c1b30",
     "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8",
     "GetTotalStatsForLevel__C13CGameSettings": "0x8016ec88",

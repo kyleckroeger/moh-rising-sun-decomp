@@ -84,7 +84,7 @@ class SaveScreenTests(unittest.TestCase):
                 self.assertEqual(r.trace[-1][2], "SaveProfile.fng")
 
     def test_stats(self):
-        for r in self.machines("handler_stats_screen"):
+        for r in self.machines("frontend_handlerStatsScreen"):
             common(r)
             r.wr(addr("g_GameSettings") + 0xB0, 0)
             r.wr(CORE + 0x32074, 0)

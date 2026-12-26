@@ -45,7 +45,7 @@ integer division of `100 × hits / shots fired`. Disc 1 levels `1_2` through `1_
 bronze, silver and gold at 50%, 65% and 75%. All three categories must earn gold. These
 levels require two bonus objectives and fewer than 100 hits taken in `1_2`, fewer than
 50 in `1_3` through `1_5`. The [results
-screen](../../src/frontend/handler_stats_screen.cpp#L138-L165) and level epilogue agree.
+screen](../../src/frontend/handlerStatsScreen.cpp#L138-L165) and level epilogue agree.
 The difference costs a new medal only when it crosses the cutoff and the other
 requirements are met.
 
