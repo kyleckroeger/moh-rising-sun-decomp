@@ -4,6 +4,7 @@
 #include "CMatrix.h"
 #include "CVector3.h"
 #include "SceneNode.h"
+#include "FreePool.h"
 
 // Scoped GameCube storage views established by the recipe getters/setters.
 // Names of data members and helper types are descriptive. These are prefixes,
@@ -242,38 +243,15 @@ class MeshParticleSystem : public IParticleSystem {
     const MeshParticleSystem *AsMeshParticleSystem() const;
     void MarkForDestruction(int);
 };
-// The original 20-byte global particle-system pool: a storage block threaded
-// through the link at +0x180 into used and free lists. Member names are descriptive.
-struct ParticlePoolNode {
-    unsigned char object[sizeof(CParticleSystem)];
-    ParticlePoolNode *next;
-    unsigned char unknown_184[12];
-};
 typedef char ParticleSystemSizeCheck[sizeof(CParticleSystem) == 384 ? 1 : -1];
-typedef char ParticleNodeSizeCheck[sizeof(ParticlePoolNode) == 400 ? 1 : -1];
-struct ParticleSystemList {
-    ParticlePoolNode *storage;
-    ParticlePoolNode *active;
-    ParticlePoolNode *free;
-    int capacity;
-    int count;
-};
-extern ParticleSystemList g_particleSystemList;
-// Placement new takes 256 bytes. The pool owns the link and the rest of its 272-byte stride.
-struct MeshParticlePoolNode {
-    unsigned char object[sizeof(MeshParticleSystem)];
-    MeshParticlePoolNode *next;
-    unsigned char unknown_104[12];
-};
 typedef char MeshSystemSizeCheck[sizeof(MeshParticleSystem) == 256 ? 1 : -1];
+typedef FreePool<CParticleSystem> ParticleSystemList;
+typedef ParticleSystemList::Node ParticlePoolNode;
+typedef FreePool<MeshParticleSystem> MeshParticleSystemList;
+typedef MeshParticleSystemList::Node MeshParticlePoolNode;
+typedef char ParticleNodeSizeCheck[sizeof(ParticlePoolNode) == 400 ? 1 : -1];
 typedef char MeshNodeSizeCheck[sizeof(MeshParticlePoolNode) == 272 ? 1 : -1];
-struct MeshParticleSystemList {
-    MeshParticlePoolNode *storage;
-    MeshParticlePoolNode *active;
-    MeshParticlePoolNode *free;
-    int capacity;
-    int count;
-};
+extern ParticleSystemList g_particleSystemList;
 extern MeshParticleSystemList g_meshParticleSystemList;
 // Free function; the shared seed it advances is original external storage.
 unsigned int IncrementSeed(unsigned int, int);

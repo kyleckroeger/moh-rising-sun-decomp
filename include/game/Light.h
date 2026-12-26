@@ -82,8 +82,6 @@ class CPropertyAnimLight : public CLight {
     short frame;
     unsigned int reverse : 1; // Set while a back-and-forth light runs backward.
     unsigned char unknown_e8[8];
-    CPropertyAnimLight *next; // Pool list link used by CAnimLightManager::Destroy.
-    unsigned char unknown_f4[12]; // The pool element is 256 bytes in InitClass and ResetClass.
 
     CPropertyAnimLight(MOH_animatedLight_Struct *);
     ~CPropertyAnimLight();

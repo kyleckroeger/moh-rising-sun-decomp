@@ -468,20 +468,20 @@ void CAnimLightManager::InitClass(CScene *newScene) {
 }
 
 void CAnimLightManager::ShutdownClass() {
-    for (CPropertyAnimLight *light = instancedLights.active; light; light = light->next)
-        scene->Remove(*light);
-    for (CPropertyAnimLight *light = propertyLights.First(); light; light = light->next)
-        scene->Remove(*light);
+    for (AnimLightPool::Node *light = instancedLights.active; light; light = light->next)
+        scene->Remove(*light->Object());
+    for (AnimLightPool::Node *light = propertyLights.First(); light; light = light->next)
+        scene->Remove(*light->Object());
     scene = 0;
     propertyLights.Shutdown();
     instancedLights.Shutdown();
 }
 
 void CAnimLightManager::ResetClass() {
-    for (CPropertyAnimLight *light = instancedLights.active; light; light = light->next)
-        scene->Remove(*light);
-    for (CPropertyAnimLight *light = propertyLights.First(); light; light = light->next)
-        scene->Remove(*light);
+    for (AnimLightPool::Node *light = instancedLights.active; light; light = light->next)
+        scene->Remove(*light->Object());
+    for (AnimLightPool::Node *light = propertyLights.First(); light; light = light->next)
+        scene->Remove(*light->Object());
     propertyLights.Reset();
     instancedLights.Reset();
 }
