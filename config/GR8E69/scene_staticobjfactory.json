@@ -45,6 +45,12 @@
       "type": 8
     },
     {
+      "name": ".gnu.linkonce.t.ptr__14CAnyStaticMesh",
+      "address": "0x80283808",
+      "size": 28,
+      "target_name": ".text"
+    },
+    {
       "name": ".ctors",
       "address": "0x80295a44",
       "size": 4
@@ -164,6 +170,12 @@
       "address": "0x800cec70",
       "size": 44,
       "binding": 0
+    },
+    {
+      "name": "ptr__14CAnyStaticMesh",
+      "address": "0x80283808",
+      "size": 28,
+      "binding": 1
     }
   ],
   "externals": {
@@ -211,8 +223,5 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "staticobjfactory.cpp",
-  "original_file_index": 924,
-  "weak_copies": [
-    "ptr__14CAnyStaticMesh"
-  ]
+  "original_file_index": 924
 }

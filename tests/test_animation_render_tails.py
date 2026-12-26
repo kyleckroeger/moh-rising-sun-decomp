@@ -224,7 +224,7 @@ class CharacterAndRender(unittest.TestCase):
         for unit, name, first in (
             ("character_task_dtor", "_._Q34EALA9Character4Task", 16),
             ("character_partition_dtor", "_._Q44EALA9Character8Skeleton9Partition", 0),
-            ("scene_animdef_dtor", "_._11CAnimObjDef", 72),
+            ("scene_AnimObjFactory", "_._11CAnimObjDef", 72),
         ):
             trace, refs, other = self.check(unit, destroy, name, first)
             self.assertEqual(trace[-1], ("free", OBJ))
@@ -256,7 +256,7 @@ class CharacterAndRender(unittest.TestCase):
             return r.call("ptr__14CAnyStaticMesh", OBJ)
 
         for kind in (-2, -1, 0, 1):
-            self.assertEqual(self.check("scene_static_mesh_ptr", lookup, kind), 0 if kind < 0 else OBJ + 4)
+            self.assertEqual(self.check("scene_staticobjfactory", lookup, kind), 0 if kind < 0 else OBJ + 4)
 
     def test_shape_postfix(self):
         def convert(r, name):

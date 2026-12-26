@@ -41,7 +41,6 @@ class CAnimObjDef {
     unsigned char unknown_54[12];
 
     CAnimObjDef() : helmet(0), collision(0), scale(1.0f), contents(0) {}
-    ~CAnimObjDef();
 };
 
 typedef char AnimDefinitionSizeCheck[sizeof(CAnimObjDef) == 96 ? 1 : -1];

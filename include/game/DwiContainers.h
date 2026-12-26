@@ -15,6 +15,14 @@ namespace dwi {
 inline void *AllocateMemory(int size) {
     return DWI_allocalign("source/tl/dwi_memory.h:56", size, 16, 1024);
 }
+// Gives an empty vector its own storage. Descriptive name.
+template <class T> inline void Allocate(fast_vec<T> &v, int capacity) {
+    if (v.owned && v.data)
+        DWI_free(v.data);
+    v.data = (T *)AllocateMemory(capacity * sizeof(T));
+    v.capacity = capacity;
+    v.owned = 1;
+}
 #endif
 
 template <class T> inline void Exchange(T &a, T &b) {

@@ -515,7 +515,7 @@ ignoring case. It stops at the selected match or the end of the list.
 Non-null names are assumed to contain at least three characters.
 The setup unit owns the four-byte suffix. Both units emit and verify it.
 
-[LoadCollisionData](../src/scene/AnimFactoryCollision.cpp) matches all 564
+[LoadCollisionData](../src/scene/AnimObjFactory.cpp) matches all 564
 code bytes at `0x800cb284` and the 48-byte literal pool at `0x802a0e30`
 with the same ProDG 3.8.1 profile. It requires the hard slot before choosing
 a difficulty. Multiplayer uses the first slot directly. In single-player

@@ -5,7 +5,7 @@
 #include "SceneNode.h"
 #include "ScriptTimers.h"
 #include "AIDoodad.h"
-#include "ScriptStartup.h"
+#include "ScriptSystem.h"
 #include "ObjCreate.h"
 #include "ObjCreateFields.h"
 #include "AnimObjectFactory.h"

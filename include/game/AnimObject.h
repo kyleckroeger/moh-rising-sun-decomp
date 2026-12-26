@@ -147,6 +147,9 @@ class CAnimObject : public IMovingSceneNode, public EALA::Character::Choreograph
     void TrackTarget_cb(const float &);
     void MoveTo(const CVector3 &, float);
     void BindLocationCollision(EALA::Character::CollisionData *);
+#ifdef GAME_ANIMATION_TYPES
+    void BindMesh(EALA::Resource::Pointer<EALA::Character::Mesh>);
+#endif
     void BeginHurtling();
     LocomotionType DetermineLocomotionType(float, LocomotionType);
     static void DrawMesh(CDrawContext &, void **);

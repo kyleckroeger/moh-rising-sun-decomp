@@ -35,14 +35,6 @@ CScene::SExclusionEntry::SExclusionEntry(const ISceneNode *a, const ISceneNode *
     value = v;
 }
 
-template <class T> static inline void Allocate(dwi::fast_vec<T> &v, int capacity) {
-    if (v.owned && v.data)
-        DWI_free(v.data);
-    v.data = (T *)dwi::AllocateMemory(capacity * sizeof(T));
-    v.capacity = capacity;
-    v.owned = 1;
-}
-
 typedef CScene::SCollisionIter CollisionIter;
 static inline CollisionIter Copy(CollisionIter it, CollisionIter end, CollisionIter out) {
     while (it != end) {
@@ -74,16 +66,16 @@ CScene::CScene()
       visibleProjectors(0xdeadbeef), pairs0(5), pairs1(6), exclusions(9), queue(10) {
     for (int i = 3; i >= 0; --i)
         players[i] = 0;
-    Allocate(visibleLights, 20);
-    Allocate(visibleShadows, 20);
-    Allocate(visibleProjectors, 20);
+    dwi::Allocate(visibleLights, 20);
+    dwi::Allocate(visibleShadows, 20);
+    dwi::Allocate(visibleProjectors, 20);
     extents0.reserve(1024);
     extents1.reserve(1024);
-    Allocate(pairs0, 2048);
-    Allocate(pairs1, 2048);
+    dwi::Allocate(pairs0, 2048);
+    dwi::Allocate(pairs1, 2048);
     Reserve(collisions, 2048);
-    Allocate(exclusions, 2048);
-    Allocate(queue, 256);
+    dwi::Allocate(exclusions, 2048);
+    dwi::Allocate(queue, 256);
 }
 
 void CScene::Shutdown() {

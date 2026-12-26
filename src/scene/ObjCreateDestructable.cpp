@@ -1,7 +1,7 @@
 // AI-assisted reconstruction from GR8E69. See docs/SceneObjects.md.
 #include "SceneObjects.h"
 #include "ScriptTimers.h"
-#include "ScriptStartup.h"
+#include "ScriptSystem.h"
 #include "TriggerObject.h"
 #include "ObjCreate.h"
 #include "ObjCreateFields.h"

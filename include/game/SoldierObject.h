@@ -164,6 +164,9 @@ class CSoldierObject : public CAnimObject {
     void SetCurrentWeapon(int, int, bool);
     int EjectHelmet(CVector3 &);
     void SetHelmetOffset(const CVector3 &);
+#ifdef GAME_ANIMATION_TYPES
+    void BindHeadMesh(EALA::Resource::Pointer<EALA::Character::Mesh>);
+#endif
     int IsInAnyOtherCompartment(int);
     int FireCurrentWeapon(float, EFireMethod);
     int FireWeapon(int, const CVector3 &, const CVector3 &, float, bool);
