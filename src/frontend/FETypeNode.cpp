@@ -2,6 +2,7 @@
 #include "FETypeNode.h"
 #include "FEngStrings.h"
 #include <string.h>
+
 void FEFieldNode::SetDefault(void *source) {
     if (value) delete[] value;
     value = 0;
