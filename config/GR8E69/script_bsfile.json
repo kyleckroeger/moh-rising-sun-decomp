@@ -7,7 +7,6 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates",
     "-fno-static-dtors",
     "-DGAME_WHOLE_FILE"
   ],
@@ -19,7 +18,8 @@
     "include/dolphin-sdk",
     "include/stlport-runtime",
     "include/stlport-containers",
-    "include/game-containers"
+    "include/game-containers",
+    "src/endian"
   ],
   "strip_unused": false,
   "sections": [
@@ -38,6 +38,36 @@
       "address": "0x8031d070",
       "size": 4,
       "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.t.ChangeEndian__H1ZPPc_RX01_v",
+      "address": "0x80286588",
+      "size": 44,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.ChangeEndian__H1ZPc_RX01_v",
+      "address": "0x802865b4",
+      "size": 44,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.ChangeEndian__H1ZP29BSCode_StateTableEntry_struct_RX01_v",
+      "address": "0x802865e0",
+      "size": 44,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.ChangeEndian__H1ZP31BSCode_EventHandlerEntry_struct_RX01_v",
+      "address": "0x8028660c",
+      "size": 44,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.ChangeEndian__H1ZP33BSCode_MessageHandlerEntry_struct_RX01_v",
+      "address": "0x80286638",
+      "size": 44,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -100,6 +130,36 @@
       "address": "0x800f46e8",
       "size": 1700,
       "binding": 1
+    },
+    {
+      "name": "ChangeEndian__H1ZPPc_RX01_v",
+      "address": "0x80286588",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "ChangeEndian__H1ZPc_RX01_v",
+      "address": "0x802865b4",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "ChangeEndian__H1ZP29BSCode_StateTableEntry_struct_RX01_v",
+      "address": "0x802865e0",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "ChangeEndian__H1ZP31BSCode_EventHandlerEntry_struct_RX01_v",
+      "address": "0x8028660c",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "ChangeEndian__H1ZP33BSCode_MessageHandlerEntry_struct_RX01_v",
+      "address": "0x80286638",
+      "size": 44,
+      "binding": 1
     }
   ],
   "externals": {
@@ -108,13 +168,8 @@
     "TLT_LoadFileFromLevelBigFile__FPCcPi": "0x801a9634",
     "ChangeEndian__FRi": "0x8005861c",
     "ChangeEndian__FRUs": "0x8005863c",
-    "ChangeEndian__H1ZPPc_RX01_v": "0x80286588",
-    "ChangeEndian__H1ZPc_RX01_v": "0x802865b4",
     "strlen": "0x80266b70",
     "ChangeEndian__FRUi": "0x800585d0",
-    "ChangeEndian__H1ZP29BSCode_StateTableEntry_struct_RX01_v": "0x802865e0",
-    "ChangeEndian__H1ZP31BSCode_EventHandlerEntry_struct_RX01_v": "0x8028660c",
-    "ChangeEndian__H1ZP33BSCode_MessageHandlerEntry_struct_RX01_v": "0x80286638",
     "BSUtilComputeClassMemoryRequirements__FP14BSClass_struct": "0x800f8bb8"
   },
   "discarded_functions": [],

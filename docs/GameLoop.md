@@ -137,7 +137,7 @@ hardware or a running game.
 The GR8E69 file record for `Moh3.cpp` (index 384) ties the loader, core
 initialization and recovery fragments together. The additional fragments
 are AI-assisted reconstructions from the GameCube instructions and data.
-The two `Game` virtual method names in `MohCore.h` describe startup and
+The two `Game` virtual method names in `Game.h` describe startup and
 shutdown call sites. The table offsets are known. The original slot
 names and complete class declarations are unknown.
 

@@ -25,7 +25,7 @@ for GameCube evidence, and no original files or dumps are included.
 | `endian`, `endian` | Unsigned scalar conversion | 2 | 80 |
 | `endian_prop_vector`, `propdat` | Point and untyped pointers | 2 | 88 |
 | `propdat` | Header and property table conversions | 12 | 528 |
-| `endian_script_entries`, `endian_builtin_table` | Script pointers | 6 | 264 |
+| `script_bsfile`, `endian_builtin_table` | Script pointers | 6 | 264 |
 | `bpd_navigation_pointers` | Three conversions and six relocations | 9 | 276 |
 | `offset_shape`, `offset_cdb` | Shape and collision database relocations | 8 | 192 |
 

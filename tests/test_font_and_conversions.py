@@ -48,13 +48,13 @@ class FontAndConversions(unittest.TestCase):
     def test_conversions(self):
         seen = set()
         for unit in ('endian', 'endian_prop_vector',
-                     'propdat', 'endian_script_entries', 'endian_builtin_table',
+                     'propdat', 'script_bsfile', 'endian_builtin_table',
                      'endian_flexprop_class', 'offset_shape', 'offset_cdb', 'bpd_navigation_pointers'):
             cfg = json.loads((ROOT / 'config/GR8E69' / (unit + '.json')).read_text())
             r = Run(self.path(unit))
             for fn in cfg['functions']:
                 name = fn['name']
-                if unit == 'propdat' and not name.startswith(('ChangeEndian__', 'offsetPtr__')):
+                if unit in ('propdat', 'script_bsfile') and not name.startswith(('ChangeEndian__', 'offsetPtr__')):
                     continue
                 seen.add(name)
                 with self.subTest(function=name):
