@@ -22,6 +22,7 @@ public:
     void BuildQuatTrans(const COORD4*, const COORD4*);
     void PrependQuatTrans(const COORD4*, const COORD4*);
     void BuildScale(float, float, float, float);
+    void BuildTranslate(float, float, float); // The linker dropped it, but AppendTranslate has its body. The name is inferred.
     void AppendTranslate(float, float, float);
     void PostMult(const Transform&);
     void ExtractQuatTrans(COORD4 *, COORD4 *) const;

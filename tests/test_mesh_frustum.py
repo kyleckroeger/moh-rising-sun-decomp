@@ -98,9 +98,9 @@ class MeshFrustum(unittest.TestCase):
         for q in [(0, 0, 0, 1), (0.6, 0, 0, 0.8), (1, 0, 0, 0), (0, 1, 0, 0),
                   (0, 0, 1, 0), (0.5 ** 0.5, 0.5 ** 0.5, 0, 0)]:
             with self.subTest(q=q):
-                matrix = build(self.linked('eagl_transform_quat'), q)
+                matrix = build(self.linked('eagl_transform'), q)
                 self.assertEqual(matrix, build(Run(), q))
-                rotation, translation = extract(self.linked('eagl_transform_extract'), matrix)
+                rotation, translation = extract(self.linked('eagl_transform'), matrix)
                 self.assertEqual((rotation, translation), extract(Run(), matrix))
                 self.assertEqual(translation, (1.5, -2.25, 0.25, 0.75))
                 for actual, expected in zip(rotation, q):

@@ -136,10 +136,10 @@ order, including fused operations, is preserved and all generated constants are
 checked.
 
 Two more matching fragments cover the quaternion and translation pair.
-[BuildQuatTrans](../src/eagl/eagl_transform_quat.cpp) at `0x801e1714` builds
+[BuildQuatTrans](../src/eagl/transform.cpp) at `0x801e1714` builds
 a nine-float basis and copies each row with zero in its fourth column.
 It copies all four translation components, including the supplied fourth
-value. [ExtractQuatTrans](../src/eagl/eagl_transform_extract.cpp) at
+value. [ExtractQuatTrans](../src/eagl/transform.cpp) at
 `0x801e181c` treats a positive trace separately. Otherwise the largest
 diagonal determines the leading quaternion component. The comparisons
 favor the earlier component on ties. A local pointer to the selected

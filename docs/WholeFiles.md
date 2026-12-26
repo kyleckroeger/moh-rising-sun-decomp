@@ -31,7 +31,7 @@ Constants that no function owns can come from such a copy, so try this before ad
 
 | Exact | Files |
 | --- | --- |
-| only with the flag | `device.cpp`, `device_cmn.cpp`, `rendermethod.cpp`, `rendercontext.cpp`, `rendercontext_cmn.cpp`, `viewport.cpp`, `viewport_cmn.cpp`, `model.cpp`, `fonteagl.cpp`, `singledraw.cpp`, `profiler_cmn.cpp`, `state.cpp`, `tar.cpp`, `BoneMask.cpp`, `MemoryPoolManager.cpp`, `DeltaChan.cpp`, `FnTurnBlender.cpp` in its present order |
+| only with the flag | `device.cpp`, `device_cmn.cpp`, `rendermethod.cpp`, `rendercontext.cpp`, `rendercontext_cmn.cpp`, `viewport.cpp`, `viewport_cmn.cpp`, `model.cpp`, `fonteagl.cpp`, `singledraw.cpp`, `profiler_cmn.cpp`, `state.cpp`, `tar.cpp`, `transform.cpp`, `BoneMask.cpp`, `MemoryPoolManager.cpp`, `DeltaChan.cpp`, `FnTurnBlender.cpp` in its present order |
 | only without it | `FnRunBlender.cpp`: with the flag the ordinary methods give the same code, but its smallest stand-ins move to the end; `CompoundChannel.cpp`: the code is the same, but `Eval` comes before the small methods |
 | either way | `cmnstateprop.cpp`, `sympool.cpp`, `dlopen.cpp`, `RawStateChan.cpp`, `RawPoseChannel.cpp`, `FnPoseBlender.cpp`, `FnStatelessQ.cpp`, `FnStatelessF3.cpp`, `ScratchBuffer.cpp`, `FnDeltaQ.cpp`, `FnDeltaQFast.cpp`, `FnPhaseChan.cpp`, `FnPoseAnim.cpp`, `FnRawPoseChannel.cpp`, `FnAnimMemoryMap.cpp` |
 
@@ -176,6 +176,7 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `RenderMethod::InsertUserDraw`, `SetVolatileBufferSize`, `GetVolatileBufferHighWaterMark`, `ResetVolatileBufferHighWaterMark`, `GetCurrentVolatileBuffer`, `StartDataStuffing`, `StuffData` and `StopDataStuffing` in `rendermethod.cpp` | Their deprecation messages, which name them. |
 | `RenderMethod::UnknownProfile` in `rendermethod.cpp` | Eight names from `Poly Submission` to `Deferred Draws` after those messages. |
 | `GeoPrimStateExtension::UnknownProfile` in `state.cpp` | The string `Set State`, the last of the file. |
+| `RemovedFunction1` to `18` and `Transform::BuildTranslate` in `transform.cpp` | Runs of `0`, `1`, `-1`, `360`, `±0.00001` and `0.017453292` (degrees to radians) before and after the constants of `BuildScale`, `BuildIdentity` and `AppendTranslate`. A new function starts where a value repeats, so this is the smallest number. `AppendTranslate` has the body of `BuildTranslate`. |
 | `ViewPort::UnknownSign` and `UnknownScale` in `viewport.cpp` | `0, -1, 1` and a second `1.0f` between the constants of the functions around them. |
 | `DynamicModel::UnknownIdentity`, `UnknownDisplayList`, `UnknownDrawName`, `UnknownUnsigned` and `UnknownSigned` in `model.cpp` | `1, 0`, the strings `DisplayList` and `Dynamic Model Draw`, and the two conversion constants. |
 | A disabled allocation in `DynamicModel::AddGeoPrim` in `model.cpp` | Its label, `"Dynamic Model DrawArray list"`, among the strings of that function. |
