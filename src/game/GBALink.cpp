@@ -1,23 +1,67 @@
-// AI-assisted reconstruction from GR8E69. See docs/Frontend.md.
+// AI-assisted reconstruction from GR8E69 GBALink.cpp. See docs/Frontend.md.
+#include "profile.h"
+#include <map>
+#include "DwiContainers.h"
+#include "Sphere.h"
+#include "GameObjects.h"
+#include "AITargeting.h"
+#include "CVector3.h"
 #include "GameSettings.h"
 #include "SceneNode.h"
-#include "AITargeting.h"
 
-namespace GBALink {
-    void Update();
-}
-extern int g_bInitialized;
 void InitObjectList();
-
-int mapDirection(const CVector3 &);
 void ObjectList_SetCurrentGBAMap(int);
 void AddObjectToList(int, int, int, int, int);
 void CreateCommsDataFromObjectList(unsigned long *);
-unsigned char *GBAComms_GetCommsBuffer();
-struct PADStatus;
-extern PADStatus pads[] asm("pads.6519");
+struct PADStatus {
+    unsigned char unknown_00[12];
+};
 extern "C" unsigned long PADRead(PADStatus *);
+unsigned char *GBAComms_GetCommsBuffer();
 void GBAComms_Loop(PADStatus *);
+void GBAComms_Init();
+extern "C" double acos(double);
+
+static int g_bInitialized = 0;
+
+namespace GBALink {
+    void Init();
+    void Update();
+}
+void GBALink::Init() {
+    if (!g_bInitialized && !g_GameSettings.CurrentLevelIsShell()) {
+        GBAComms_Init();
+        InitObjectList();
+        g_bInitialized = 1;
+    }
+}
+
+static inline CVector3 &Cross(CVector3 &out, const CVector3 &a, const CVector3 &b) {
+    CVector3 r;
+    r.x = a.y * b.z - a.z * b.y;
+    r.y = a.z * b.x - a.x * b.z;
+    r.z = a.x * b.y - a.y * b.x;
+    out.x = r.x;
+    out.y = r.y;
+    out.z = r.z;
+    return out;
+}
+static int mapDirection(const CVector3 &forward) {
+    float angle = acos(forward.y);
+    static CVector3 yaxis(0.0f, 1.0f, 0.0f);
+    static float kPI = 3.1415927f;
+    CVector3 cross;
+    const CVector3 &side = Cross(cross, forward, yaxis);
+    if (!(side.z >= 0.0f))
+        angle = 2 * kPI - angle;
+    angle += kPI * 0.125f;
+    if (!(angle <= 2 * kPI)) {
+        do {
+            angle -= 2 * kPI;
+        } while (angle > 2 * kPI);
+    }
+    return (int)(angle / (kPI * 0.25f));
+}
 
 struct SceneNodeLink {
     unsigned char unknown00[28];
@@ -25,7 +69,6 @@ struct SceneNodeLink {
 };
 inline bool operator!=(const CScene::NodeIterator &a, CScene::NodeIterator b) { return a.node != b.node; }
 inline void Next(CScene::NodeIterator &it) { it.node = ((SceneNodeLink *)it.node)->next; }
-
 struct GbaMapArea {
     float minX, minY, maxX, maxY;
     GbaMapArea() : minX(0), minY(0), maxX(0), maxY(0) {}
@@ -42,13 +85,11 @@ struct GbaMapArea {
         return inside;
     }
 };
-
 // Only the word used as the map icon is identified here.
 struct GbaStaticView {
     unsigned char unknown[0x2f0];
     int icon;
 };
-
 void GBALink::Update() {
     if (!g_bInitialized)
         return;
@@ -110,6 +151,7 @@ void GBALink::Update() {
         }
     }
     CreateCommsDataFromObjectList((unsigned long *)GBAComms_GetCommsBuffer());
+    static PADStatus pads[4];
     PADRead(pads);
     GBAComms_Loop(pads);
 }

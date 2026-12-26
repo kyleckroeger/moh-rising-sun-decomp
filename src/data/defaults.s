@@ -33,7 +33,6 @@ storage g_poissonDiscSamples
 storage g_poissonNumSamples
 storage _8FEObject.pDestructorCallback
 storage _8FEString.pLabelCallback
-storage g_bInitialized
 storage g_pFontData
 storage g_pLastSheet
 storage g_fontSize, 2

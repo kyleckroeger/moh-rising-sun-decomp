@@ -259,7 +259,7 @@ class GbaLink(unittest.TestCase):
             base = addr("GameObjects")
             return r.rd(addr("gCurrentMapNumber")), memory(r, base, 64 * 16), r.trace
 
-        level, objects, calls = self.pair("gba_link_update", run)
+        level, objects, calls = self.pair("GBALink", run)
         self.assertEqual(level, 2)
         self.assertEqual(calls, [("packet", addr("Pos")), ("PADRead", 0x802EE6D4),
                                  ("GBAComms_Loop__FP9PADStatus", 0x802EE6D4)])
