@@ -1,6 +1,6 @@
 {
-  "id": "ssys_options",
-  "source": "src/sound/ea/ssys_options.cpp",
+  "id": "sound_ssys",
+  "source": "src/sound/ea/ssys.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
@@ -22,7 +22,18 @@
     {
       "name": ".text",
       "address": "0x80220eb4",
-      "size": 288
+      "size": 748
+    },
+    {
+      "name": ".data",
+      "address": "0x802d54ac",
+      "size": 8
+    },
+    {
+      "name": ".bss",
+      "address": "0x8041d104",
+      "size": 4,
+      "type": 8
     }
   ],
   "functions": [
@@ -43,12 +54,49 @@
       "address": "0x80220f84",
       "size": 80,
       "binding": 1
+    },
+    {
+      "name": "SetVoices__Q23Snd6SystemQ23Snd6Devicei",
+      "address": "0x80220fd4",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "SetSndLoadsIopModules__Q23Snd6Systemb",
+      "address": "0x80221044",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "Init__Q23Snd6Systemi",
+      "address": "0x8022104c",
+      "size": 156,
+      "binding": 1
+    },
+    {
+      "name": "Restore__Q23Snd6System",
+      "address": "0x802210e8",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "SetHeap__Q23Snd6MemoryQ23Snd6DevicePvi",
+      "address": "0x80221118",
+      "size": 128,
+      "binding": 1
+    },
+    {
+      "name": "SetHeapFastRam__Q23Snd6MemoryPvi",
+      "address": "0x80221198",
+      "size": 8,
+      "binding": 1
     }
   ],
   "externals": {
     "SNDSYS_getopts": "0x802211a0",
     "SNDSYS_setopts": "0x80221300",
-    "_3Snd.outputmode": "0x802d54b0"
+    "SNDSYSI_init": "0x8022143c",
+    "SNDSYS_restore": "0x802215f4"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

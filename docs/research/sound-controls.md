@@ -26,7 +26,7 @@ PATHX, mixer and container views. Field names, inline accessors, enum meanings
 and return types ignored by callers are descriptive reconstructions.
 
 The fragments use the existing ProDG 3.8.1 profiles for `sound_getters`,
-`sound_pathx_service`, `sound_bank_copy`, `soundbuss_clock` and `ssys_options`.
+`sound_pathx_service`, `sound_bank_copy`, `soundbuss_clock` and `sound_ssys`.
 All use `-O2 -G0 -fno-exceptions -fno-implicit-templates`. The last also uses
 `-fno-strength-reduce`. These are working profiles. The historical compiler
 release and original translation unit boundaries are uncertain.

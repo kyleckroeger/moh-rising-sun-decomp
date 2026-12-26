@@ -33,9 +33,8 @@ struct SNDDRVPKTCHAN {
     unsigned char channels;
     unsigned int dsp[6];             /* 0x259c: each channel's buffer in ARAM */
     unsigned int middle;             /* 0x25b4: the address where the second half starts */
-    short frames[2];                 /* 0x25b8: frames from packets in each half */
-    unsigned char unknown25bc[8];
-    char* packet[6];                 /* 0x25c4: each channel's current packet */
+    short frames[6];                 /* 0x25b8: frames from packets in each half; the last four are only cleared */
+    unsigned char* packet[6];        /* 0x25c4: each channel's current packet */
     int size;                        /* 0x25dc: bytes */
     int offset;                      /* 0x25e0 */
 };

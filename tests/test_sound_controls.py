@@ -604,8 +604,8 @@ class SoundControls(unittest.TestCase):
                 self.assertEqual(run(Run(), case), run(Run(path), case))
 
     def test_system(self):
-        self.check('mix_init', system, product([True], [0, 1, 2, 8, 9], [0x200]))
-        self.check('mix_voices', system, product([False], [-1, 0, 1, 2], [0, 36, 257]))
+        self.check('sound_ssys', system, product([True], [0, 1, 2, 8, 9], [0x200]))
+        self.check('sound_ssys', system, product([False], [-1, 0, 1, 2], [0, 36, 257]))
 
     def test_path_status(self):
         branches = ['absent', 'patch', 'info_error', 'time_error', 'bank',

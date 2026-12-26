@@ -671,7 +671,6 @@
     ".data.FONTcurrentdriverext": ["0x802d3318", 28],
     ".data.vbltmrsub": ["0x802d51e0", 32],
     ".data.tmrsub": ["0x802d5200", 32],
-    ".data._3Snd.pheap": ["0x802d54ac", 4],
     ".data.SNDMIXfxv2inited": ["0x802d64d8", 4],
     ".data._ctors": ["0x802e0f48", 8],
     ".data._dtors": ["0x802e0f50", 8],
