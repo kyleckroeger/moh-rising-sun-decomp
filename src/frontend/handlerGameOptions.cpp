@@ -1,6 +1,11 @@
 // HandlerGameOptions, the options overlay; see docs/Frontend.md.
+#include "FEString.h"
+#include "profile.h"
+#include <map>
+#include "FESimpleImage.h"
 #include "PackageHandlers.h"
 #include "GameSettings.h"
+
 int HandlerGameOptions::HandleEvent(unsigned int event, FEObject *object, unsigned long) {
     if (event == FEHashUpper("Options Exit")) {
         int crc = g_GameSettings.GetProfilesCRCValue();
