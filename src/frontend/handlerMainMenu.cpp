@@ -1,8 +1,13 @@
 // HandlerMainMenu, the main menu; see docs/Frontend.md.
+#include "FEString.h"
+#include "FESimpleImage.h"
+#include "profile.h"
+#include <map>
 #include "PackageHandlers.h"
 #include "GameSettings.h"
 #include "GameSettingsViews.h"
 #include "Shell.h"
+
 int HandlerMainMenu::HandleEvent(unsigned int event, FEObject *object, unsigned long) {
     HandleSaveGameEvent(event, object);
     HandleFEngQueries(event, object);
