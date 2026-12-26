@@ -1,9 +1,32 @@
+// HandlerLoadGame, the load game overlay; see docs/Frontend.md.
 // AI-assisted GR8E69 reconstruction; see docs/research/frontend-screens.md.
+#include "FEString.h"
+#include "profile.h"
+#include <map>
+#include "FESimpleImage.h"
+#include "FEImage.h"
 #include "PackageHandlers.h"
-#include "Shell.h"
 #include "GameSettings.h"
-extern int g_bCoopMultiplayer;
+#include "GameSettingsViews.h"
+#include "PauseMenu.h"
+#include "Shell.h"
+
 enum GcSwapDiscsMode { GcSwapDiscsMode0 = 0 };
+int LevelExistsOnCurrentDisc(int, int);
+int SwapDiscs(GcSwapDiscsMode);
+HandlerLoadGame::HandlerLoadGame() {}
+HandlerLoadGame::~HandlerLoadGame() {}
+int HandlerLoadGame::HandleEvent(unsigned int event, FEObject *object, unsigned long param) {
+    if (event == FEHashUpper("Init Profile Name")) {
+        SetProfileNameOnScreen(g_Shell.coopPausePlayer);
+        HandlerCoopGameOptions::mSaveSlot = -1;
+    } else {
+        HandlerSaveSlotBase::HandleEvent(event, object, param);
+    }
+    return 0;
+}
+
+extern int g_bCoopMultiplayer;
 int LevelExistsOnCurrentDisc(int, int);
 int SwapDiscs(GcSwapDiscsMode);
 void HandlerLoadGame::OnAccept() {

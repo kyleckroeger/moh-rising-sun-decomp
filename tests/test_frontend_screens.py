@@ -416,7 +416,7 @@ class ScreenTests(unittest.TestCase):
     def test_load(self):
         cases=[(m,l,1,s,c,1,0,coop,device) for (m,l),s,c,coop,device in itertools.product([(0,1),(1,0),(1,4),(5,4)],[0,1],[(1,4),(5,3)],[0,1],[-1,3])]
         cases += [(m,4,v,1,(1,4),e,s,1,3) for m,v,e,s in itertools.product([1,5],[0,1],[0,1],[0,1])]
-        self.cases('handler_loadgame_accept',cases,load_game)
+        self.cases('frontend_handlerLoadGame',cases,load_game)
 
     def test_masks(self):
         lists=[[],['other'],['MPJoin.fng','MPWaitingJoin.fng','4WaySplit.fng','Coop4WaySplit.fng'],['MPWaitingJoin.fng','MPJoin.fng','MPJoin.fng','other']]

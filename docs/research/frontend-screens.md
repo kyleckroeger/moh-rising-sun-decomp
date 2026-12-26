@@ -62,7 +62,7 @@ The complete generated string pools are placed at the original addresses:
 | `handler_coop_level_start` | `0x802b0ca0` | 264 |
 | `handler_coop_options_events` | `0x802b3718` | 212 |
 | `handler_coop_split` | `0x802b3664` | 40 |
-| `handler_loadgame_accept` | `0x802b3c6c` | 60 |
+| `frontend_handlerLoadGame` | `0x802b3c6c` | 60 |
 | `handler_object_lists` | `0x802b0908` | 24 |
 | `handler_special_features_events` | `0x802b35b4` | 32 |
 | `frontend_handlerCoopProfile` | `0x802b3af8` | 208 |
@@ -170,7 +170,7 @@ measurements.
 | `handler_coop_options_events` | 1 | 916 | 85.72% | 456 |
 | `handler_coop_sequence` | 1 | 144 | 52.31% | 90 |
 | `handler_coop_split` | 2 | 344 | 90.38% | 59 |
-| `handler_loadgame_accept` | 1 | 600 | 86.79% | 526 |
+| `frontend_handlerLoadGame` | 1 | 600 | 86.79% | 526 |
 | `handler_object_lists` | 4 | 968 | 77.13% | 699 |
 | `handler_online_skin` | 1 | 140 | 32.14% | 128 |
 | `frontend_handlerCoopProfile` | 1 | 628 | 91.36% | 241 |

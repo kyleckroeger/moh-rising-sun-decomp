@@ -1,33 +1,58 @@
 {
-  "id": "handler_loadgame_accept",
-  "source": "src/frontend/handler_loadgame_accept.cpp",
+  "id": "frontend_handlerLoadGame",
+  "source": "src/frontend/handlerLoadGame.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
-      "address": "0x80194cf8",
-      "size": 600
+      "address": "0x80194c0c",
+      "size": 836
     },
     {
       "name": ".rodata",
-      "address": "0x802b3c6c",
-      "size": 60
+      "address": "0x802b3bc8",
+      "size": 224
     }
   ],
   "functions": [
+    {
+      "name": "__15HandlerLoadGame",
+      "address": "0x80194c0c",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "_._15HandlerLoadGame",
+      "address": "0x80194c48",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "HandleEvent__15HandlerLoadGameUiP8FEObjectUl",
+      "address": "0x80194c78",
+      "size": 128,
+      "binding": 1
+    },
     {
       "name": "OnAccept__15HandlerLoadGame",
       "address": "0x80194cf8",
@@ -36,18 +61,23 @@
     }
   ],
   "externals": {
-    "g_bCoopMultiplayer": "0x802c1b2c",
+    "__19HandlerSaveSlotBase": "0x801998c0",
+    "_vt.15HandlerLoadGame": "0x802eb7b0",
+    "_._19HandlerSaveSlotBase": "0x801998d4",
+    "FEHashUpper__FPCc": "0x800499a4",
     "g_Shell": "0x802f4420",
+    "SetProfileNameOnScreen__14PackageHandleri": "0x80188c94",
+    "_22HandlerCoopGameOptions.mSaveSlot": "0x802c5c78",
+    "HandleEvent__19HandlerSaveSlotBaseUiP8FEObjectUl": "0x80199904",
+    "g_bCoopMultiplayer": "0x802c1b2c",
     "g_GameSettings": "0x802f80c8",
     "GetSelection__C19HandlerSaveSlotBase": "0x8019a028",
     "GetSaveData__C13CGameSettingsUiUi": "0x801710f0",
     "IsValidLoadGameType__19HandlerSaveSlotBasei": "0x8019a644",
-    "FEHashUpper__FPCc": "0x800499a4",
     "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8",
     "g_GameFlow": "0x802f9ce0",
     "LevelExistsOnCurrentDisc__Fii": "0x80059130",
     "SwapDiscs__F15GcSwapDiscsMode": "0x80059184",
-    "_22HandlerCoopGameOptions.mSaveSlot": "0x802c5c78",
     "RestoreSaveData__13CGameSettingsUiUi": "0x80170054",
     "SetNextMissionAndLevel__13CGameSettingsUiUii": "0x8016d8d4",
     "g_PauseScreen": "0x802f8040",
