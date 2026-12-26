@@ -49,7 +49,7 @@ flags of its neighboring Rising Sun units.
   `restartstream` calls `inbetween` during request reclamation. It now matches
   all 844 bytes. One marker pointer tracks the read header, the wrap marker
   and the relocated chunk start. The subsequent read pointer stays separate.
-- [`MEM_allocaligna`](../../src/ea/memalloc_align.cpp) now matches all 824
+- [`MEM_allocaligna`](../../src/ea/memalloc.cpp) now matches all 824
   bytes at `0x8020ceec`. The class hooks live at offsets 92 and 96. The
   allocator saves the block links after removal from the free list and
   can allocate from either end. It clears the incoming name before using

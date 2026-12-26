@@ -285,7 +285,7 @@ class RuntimeComparisons(unittest.TestCase):
 
     def test_allocation(self):
         self.cases(
-            "ea_memalloc_align",
+            "ea_memalloc",
             allocation,
             [
                 (2, 8, 0, 0, 0, False, ""),
@@ -299,7 +299,7 @@ class RuntimeComparisons(unittest.TestCase):
         )
 
     def test_post_only_allocator_retry(self):
-        candidate = ppc.built_unit("ea_memalloc_align")
+        candidate = ppc.built_unit("ea_memalloc")
         if not (candidate / "compiled.elf").exists():
             self.skipTest("Run reconstruct.py first")
         case = (1, 16, 32, 4, 96, True, "post")
