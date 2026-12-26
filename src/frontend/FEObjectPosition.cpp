@@ -1,6 +1,8 @@
-// AI-assisted GR8E69 reconstruction; see docs/research/feng-packages.md.
-#include "FEngMath.h"
-bool Close(float, float, float);
+// FEObject.cpp's SetPosition: its second part. See FEObject.cpp for why the file is in parts.
+#include "FEngine.h"
+#include "FEScript.h"
+
+bool Close(float, float, float); // Private to the original file.
 // Inferred helper: sets the components in x, y, z order; the FEVector3 constructor stores them the other way round.
 static inline void SetVector(FEVector3 &out, float x, float y, float z) {
     out.x = x;

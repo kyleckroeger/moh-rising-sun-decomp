@@ -2879,7 +2879,7 @@
     "fengine_responses.json",
     "fengine_update.json",
     "fenginterface_notifications.json",
-    "feobject_position.json",
+    "frontend_FEObjectPosition.json",
     "fepackage_script_messages.json",
     "fepackage_tracks.json",
     "fereader_findchild.json",
