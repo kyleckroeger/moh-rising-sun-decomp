@@ -1,21 +1,10 @@
-// AI-assisted reconstruction from GR8E69; see docs/Rendering.md.
-#include "EAGLGeoPrimState.h"
-#include "EAGLPropertyParser.h"
-#include <string.h>
-#include <stdlib.h>
-#include <stdio.h>
-namespace EAGLInternal {
-static inline bool ParseBool(const char *s) { return strcmp(s, "true") == 0; }
-static inline EAGL::Colour ParseColour(const char *s) {
-    EAGL::Colour c;
-    sscanf(s, "0x%x", &c.packed);
-    return c;
-}
-} // namespace EAGLInternal
-#include <string.h>
+// The text form of EAGL's primitive states: the enumerations and the properties that every platform has. See docs/Rendering.md.
+#include "EAGLStateProperties.h"
+
 namespace EAGL {
 int PrintMessage(int, const char *, ...);
 }
+
 namespace EAGLInternal {
 int StringToCommonStateEnum(const char *text) {
     if (strncmp(text, "EAGL::PT_", 9) == 0) {
@@ -125,9 +114,6 @@ int StringToCommonStateEnum(const char *text) {
     EAGL::PrintMessage(0, "INTERNAL ERROR: Invalid GeoPrimState function parameter '%s'\n", text);
     return 0;
 }
-} // namespace EAGLInternal
-
-namespace EAGLInternal {
 void HandleDefaultStateProp(EAGL::GeoPrimState &state, const Property &prop) {
     if (prop.Matches("SetPrimitiveType", 1))
         state.SetPrimitiveType((EAGL::PrimitiveType)StringToCommonStateEnum(prop.arguments[0]));

@@ -275,7 +275,7 @@
     "eagl_moh3_cpt_texture1envmap.json",
     "eagl_moh3_cpt_texture2envmap.json",
     "eagl_state.json",
-    "eagl_common_state_strings.json",
+    "eagl_cmnstateprop.json",
     "eagl_transform_identity.json",
     "eagl_transform_scale.json",
     "eagl_matrix4_mult.json",

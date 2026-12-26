@@ -1,20 +1,25 @@
 {
-  "id": "eagl_common_state_strings",
-  "source": "src/eagl/eagl_common_state_strings.cpp",
+  "id": "eagl_cmnstateprop",
+  "source": "src/eagl/cmnstateprop.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-DGAME_WHOLE_FILE",
+    "-finline-functions"
   ],
   "include_dirs": [
     "include/game",
     "include/dolphin-sn",
     "include/newlib-compiler",
     "include/newlib",
-    "include/dolphin-sdk"
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
@@ -63,5 +68,7 @@
     "SetAlphaTestMethod__Q24EAGL12GeoPrimStateQ24EAGL15AlphaTestMethod": "0x801df21c"
   },
   "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "original_file": "cmnstateprop.cpp",
+  "original_file_index": 2680
 }
