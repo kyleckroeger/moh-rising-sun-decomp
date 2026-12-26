@@ -7,7 +7,6 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates",
     "-fno-static-dtors",
     "-DGAME_WHOLE_FILE"
   ],
@@ -54,6 +53,12 @@
       "name": ".ctors",
       "address": "0x802959d4",
       "size": 4
+    },
+    {
+      "name": ".gnu.linkonce.t.clear__Q24_STLt10_List_base2Z5DecalZQ24_STLt9allocator1Z5Decal",
+      "address": "0x8027a3d0",
+      "size": 104,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -170,6 +175,12 @@
       "address": "0x8006a0e0",
       "size": 44,
       "binding": 0
+    },
+    {
+      "name": "clear__Q24_STLt10_List_base2Z5DecalZQ24_STLt9allocator1Z5Decal",
+      "address": "0x8027a3d0",
+      "size": 104,
+      "binding": 1
     }
   ],
   "externals": {
@@ -179,7 +190,6 @@
     "__Q24EAGL12DrawTextured": "0x801e6de0",
     "_._Q24EAGL3TAR": "0x801e0ae0",
     "_._Q24EAGL12DrawTextured": "0x801e6ed8",
-    "clear__Q24_STLt10_List_base2Z5DecalZQ24_STLt9allocator1Z5Decal": "0x8027a3d0",
     "__builtin_delete": "0x801a8990",
     "_._9IObserver": "0x8014ad64",
     "Init__Q24EAGL12DrawTextured": "0x801e6fec",
