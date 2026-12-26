@@ -7,7 +7,6 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates",
     "-fno-static-dtors",
     "-DGAME_WHOLE_FILE"
   ],
@@ -48,6 +47,12 @@
       "name": ".ctors",
       "address": "0x80295ac4",
       "size": 4
+    },
+    {
+      "name": ".gnu.linkonce.t.RemoveSoundBanks__9cSoundMan",
+      "address": "0x8028b900",
+      "size": 40,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -272,6 +277,12 @@
       "address": "0x8016ca78",
       "size": 44,
       "binding": 0
+    },
+    {
+      "name": "RemoveSoundBanks__9cSoundMan",
+      "address": "0x8028b900",
+      "size": 40,
+      "binding": 1
     }
   ],
   "externals": {
@@ -403,7 +414,6 @@
     "Shutdown__12ShellManager": "0x8017f688",
     "Shutdown__10CPauseMenu": "0x8017df54",
     "g_SoundMan": "0x80330c60",
-    "RemoveSoundBanks__9cSoundMan": "0x8028b900",
     "Shutdown__13SoundSchedule": "0x80159f84",
     "UnloadLevelSoundModules__Fv": "0x801568d4",
     "ShutdownSubtitles__Fv": "0x8017aa64",
@@ -500,7 +510,8 @@
     "__14CBulletFactory": "0x8014ffec",
     "__14CWeaponFactory": "0x8014edd4",
     "__6CScene": "0x80145e18",
-    "_vt.7CCamera": "0x802e8410"
+    "_vt.7CCamera": "0x802e8410",
+    "RemoveSoundBanks__7BankMan": "0x8015fd78"
   },
   "discarded_functions": [
     "RemovedFunction__Fi"

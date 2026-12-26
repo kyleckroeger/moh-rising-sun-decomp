@@ -751,9 +751,7 @@ void Gameloop_Shutdown() {
     AI::Shutdown();
     g_Shell.Shutdown();
     g_PauseScreen.Shutdown();
-    cSoundMan &sound = g_SoundMan;
-    sound.RemoveSoundBanks();
-    sound.schedule.Shutdown();
+    g_SoundMan.Shutdown();
     UnloadLevelSoundModules();
     if (!g_GameSettings.GetCurrentSavePointID()) {
         for (int i = 0; i < 4; ++i) {

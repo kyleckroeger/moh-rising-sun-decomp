@@ -762,7 +762,6 @@
     "scene_GameObjectFactory.json",
     "frontend_FEObject.json",
     "sound_SoundMan.json",
-    "soundman_remove.json",
     "ai_ScriptedGag.json",
     "draw_context.json",
     "ai_BotArea.json",

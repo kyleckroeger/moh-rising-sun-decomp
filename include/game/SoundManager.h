@@ -309,7 +309,13 @@ class cSoundMan {
     void SetSfxVol(float);
     int GetFreeStream();
     void VerifyLevelBanks();
-    void RemoveSoundBanks();
+    // The name is inferred. It stands before RemoveSoundBanks because mainloop.cpp calls that function instead of
+    // expanding it: the compiler finishes in-class bodies in order, so this one was done before the next could be inlined.
+    void Shutdown() {
+        RemoveSoundBanks();
+        schedule.Shutdown();
+    }
+    void RemoveSoundBanks() { bankMan.RemoveSoundBanks(); }
     // Descriptive inline accessor; retains the observed base-plus-offset access.
     BankMan &GetBankManager() { return bankMan; }
     char *GetStreamName() { return levelStreamName; }
