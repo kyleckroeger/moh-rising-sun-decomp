@@ -234,7 +234,7 @@ class CardSupportTests(unittest.TestCase):
             self.cases(unit,simple,[(kind,v) for v in values])
     def test_card_names(self):self.cases('card_names',card_name,itertools.product([False,True],[0,1,7],[0,1,4,16,192],[0,1,3,50]))
     def test_driver_lifecycle(self):self.cases('gc_driver_lifecycle',lifecycle,itertools.product([False,True],range(4),[False,True],[False,True]))
-    def test_interface_refs(self):self.cases('interface_refs',references,itertools.product([False,True],[0,1,2,17],[-4,0,8],[-1,0,1],[False,True]))
+    def test_interface_refs(self):self.cases('interfaceimp',references,itertools.product([False,True],[0,1,2,17],[-4,0,8],[-1,0,1],[False,True]))
     def test_driver_find(self):self.cases('gc_driver_find',enumeration,itertools.product([False,True],[-1,0,125,126,127],['found','busy_skip','missing']))
     def test_driver_open(self):
         cases=[dict(sports=s,mode=m,busy=b,card=c) for s,m,b,c in itertools.product([0,1],[1,512,513],[0,1],[0,-4,-5,-6])]

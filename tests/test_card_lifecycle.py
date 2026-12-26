@@ -173,8 +173,8 @@ class CardLifecycleTests(unittest.TestCase):
         for case in cases:
             with self.subTest(unit=unit,case=case):self.assertEqual(ppc.normalized(body(Run(),case)),ppc.normalized(body(Run(path),case)))
     def test_interface(self):
-        self.cases('interface_lifecycle',interface,itertools.product(['ctor','dtor'],range(4)))
-        self.cases('base_interface_destructor',interface,[('base',i) for i in range(4)])
+        self.cases('interfaceimp',interface,itertools.product(['ctor','dtor'],range(4)))
+        self.cases('interfaceimp',interface,[('base',i) for i in range(4)])
     def test_constructor(self):self.cases('gc_interface_constructor',constructor,itertools.product([False,True],repeat=2))
     def test_delivery(self):self.cases('gc_message_delivery',delivery,itertools.product([0,1],[0,1,2],[0,5,-3,0x7fffffff],range(4),[0,1]))
     def test_devices(self):

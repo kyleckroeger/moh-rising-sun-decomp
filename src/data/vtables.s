@@ -1475,36 +1475,3 @@ begin_table _vt.Q26Realmc17CmnFileDescriptor
     method Init__Q26Realmc17CmnFileDescriptorRCQ26Realmc6CardIDRCQ26Realmc8FileInfoQ26Realmc12FileOpenMode
 end_table _vt.Q26Realmc17CmnFileDescriptor
 
-begin_table _vt.Q26Realmc12InterfaceImp
-    method AddRef__Q26Realmc12InterfaceImp
-    method Release__Q26Realmc12InterfaceImp
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method _._Q26Realmc12InterfaceImp
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-end_table _vt.Q26Realmc12InterfaceImp

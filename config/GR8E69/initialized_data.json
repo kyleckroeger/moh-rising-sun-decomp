@@ -224,8 +224,7 @@
     ".data._vt.Q26Realmc6GcTask": ["0x802ed958", 24],
     ".data._vt.Q26Realmc11TaskManager": ["0x802ed970", 40],
     ".data._vt.Q26Realmc16GcFileDescriptor": ["0x802ed9e0", 32],
-    ".data._vt.Q26Realmc17CmnFileDescriptor": ["0x802eda00", 32],
-    ".data._vt.Q26Realmc12InterfaceImp": ["0x802eda68", 264]
+    ".data._vt.Q26Realmc17CmnFileDescriptor": ["0x802eda00", 32]
   },
   "eagl": {
     ".data._Q212EAGLInternal20RenderContextPrivate.gMessageQueue": ["0x802cdbe0", 32],
@@ -467,7 +466,6 @@
     ".sdata._Q26Realmc11GCInterface.mpNewTaskMsg": ["0x80451284", 4],
     ".sdata._Q26Realmc8GCDriver.mMounted": ["0x80451294", 4],
     ".sdata._Q26Realmc8GCDriver.mIsCardPresent": ["0x80451298", 4],
-    ".sdata._6Realmc.gInterface": ["0x804512ac", 4],
     ".sdata._6Realmc.gTrcMsgBufferIndex": ["0x804512b0", 4],
     ".sdata.giPADStarted": ["0x804512b8", 4],
     ".sdata.OldCallBack": ["0x804512bc", 4],
