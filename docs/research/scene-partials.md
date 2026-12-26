@@ -20,7 +20,7 @@ profile turns into the original instructions. No compiler flags changed.
   collision and constraint code. The operand order and the registers follow from it.
 - **Vector helpers** build results in a temporary and copy them out by component.
   [`CollisionVector.h`](../../include/game/CollisionVector.h) and
-  [`CDBTraversal.h`](../../include/game/CDBTraversal.h) hold the shared ones.
+  [`cdbobject.cpp`](../../src/geometry/cdbobject.cpp) hold the shared ones.
 - **Accessors after a null test.** `p ? p->Get() : 0` keeps the compiler from sharing
   constants across the test. The skeleton lookups use this form.
 - **Sorting.** The insertion sort takes its value by copy and walks back without a

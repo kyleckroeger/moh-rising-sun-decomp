@@ -211,9 +211,6 @@ pool 802bdaa8, GCBuffer, GCBuffer
 pool 802bdafc, MorphOps
 pool 802ad000, Sphere, Buffer, MorphOps, Frustum, RightHand, CrcHeader, FrontEnd, FESimpleImage, FEImage
 
-.irp addr, 8029ad90
-    pool \addr, Memory, Sphere, BadAlloc, CrcHeader
-.endr
 
 pool 8029aeb8, Memory, Sphere, BadAlloc
 pool 802a85f8, Memory, Sphere, BadAlloc

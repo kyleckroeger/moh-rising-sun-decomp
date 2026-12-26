@@ -49,12 +49,12 @@ class FontAndConversions(unittest.TestCase):
         seen = set()
         for unit in ('endian', 'endian_prop_vector',
                      'propdat', 'script_bsfile', 'script_bsbifunc',
-                     'flexprop', 'sprite', 'offset_cdb', 'bpd_navigation_pointers'):
+                     'flexprop', 'sprite', 'geometry_cdbobject', 'bpd_navigation_pointers'):
             cfg = json.loads((ROOT / 'config/GR8E69' / (unit + '.json')).read_text())
             r = Run(self.path(unit))
             for fn in cfg['functions']:
                 name = fn['name']
-                if unit in ('propdat', 'script_bsfile', 'script_bsbifunc', 'flexprop', 'sprite') and not name.startswith(('ChangeEndian__', 'offsetPtr__')):
+                if unit in ('propdat', 'script_bsfile', 'script_bsbifunc', 'flexprop', 'sprite', 'geometry_cdbobject') and not name.startswith(('ChangeEndian__', 'offsetPtr__')):
                     continue
                 seen.add(name)
                 with self.subTest(function=name):

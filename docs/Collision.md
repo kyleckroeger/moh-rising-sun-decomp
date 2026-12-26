@@ -176,7 +176,7 @@ along the axes before normalizing.
 
 ## File attributions
 
-`cdbobject_head`'s `original_file` and its index 533 were chosen from the file symbol's
+`geometry_cdbobject`'s `original_file` and its index 533 were chosen from the file symbol's
 name (`cdbobject.cpp`), not from the code map, which gives that address range no file.
 `csg_volume` and `animated_volume` carry the file symbols 1336 and 1325 in the same
 way.

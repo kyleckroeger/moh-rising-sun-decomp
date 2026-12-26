@@ -101,6 +101,8 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `RemovedFunction1` and `RemovedFunction2` in `box.cpp` | Two `1.0f`s between the constants of `SetCorners` and the box-box test. |
 | `CVolBox::GetCenter`, `GetAxis`, `UnknownVector1` and `UnknownVector2` in `Box.h` | Four `1.0f`s after the inline setters' three `0.5f`s, at the end of `box.cpp`'s pool. Frontline has the first two. |
 | `RemovedFunction1` to `4` in `scene.cpp` | A `1/64` before the constants of `AddPlayer`, and `1, 1, 1` between those of `VisitAllNodesInVolume` and `Update`. |
+| `CCDBObject`'s copy constructor in `cdbobject.cpp` | A `1.0f` between the constructor's constant and `Init`'s. Frontline has it there. |
+| `RemovedFunction1` to `6` in `cdbobject.cpp` | `1, 0` before `TestCollisionWithTriGroup`'s, `1` before the sphere test's, and `1`, `1, 0`, `1`, `1, 0` after the line test's. |
 | `GlobalColorModifier::SetOffset(const CColor &)` in `draw_context.cpp` | `SetScale(const CColor &)`'s conversion constant and `1/255` once more, right after them. |
 | `RemovedFunction1` and `RemovedFunction2` in `draw_context.cpp` | `0, 1` between the constructor's constant and `GetFogValue`'s, then `1, 0, 0.5` and the signed conversion constant before `BeginDraw`'s. |
 

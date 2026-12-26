@@ -14,6 +14,7 @@ EClsnState TestCollisionWithTriGroups(const dwi::fast_vec<CDBTriGroup *> &, cons
 class CCDBObject : public IVolume {
   public:
     CCDBObject(CDB *);
+    CCDBObject(const CCDBObject &);
     static void DisablePassThru(bool);
     void Init(CDB *);
     virtual ~CCDBObject();
@@ -21,24 +22,26 @@ class CCDBObject : public IVolume {
     virtual EClsnState TestCollision(const CVolBox &, CCollision &, bool) const;
     virtual EClsnState TestCollision(const CVolSphere &, CCollision &, bool) const;
     virtual EClsnState TestCollision(const CVolCapsule &, CCollision &, bool) const;
-    virtual EClsnState TestCollision(const CCDBObject &, CCollision &, bool) const;
+    virtual EClsnState TestCollision(const CCDBObject &, CCollision &, bool) const { return (EClsnState)0; }
     virtual EClsnState TestCollision(const CVolFiber &, CCollision &, bool) const;
     virtual EClsnState TestCollision(const CAnimatedVolume &, CCollision &, bool) const;
-    virtual EClsnState TestCollision(const CWorldVolume &, CCollision &, bool) const;
-    virtual EClsnState TestCollision(const CVector3 &, CCollision &, bool) const;
+    virtual EClsnState TestCollision(const CWorldVolume &, CCollision &, bool) const { return (EClsnState)0; }
+    virtual EClsnState TestCollision(const CVector3 &, CCollision &, bool) const { return (EClsnState)0; }
     virtual EClsnState TestCollision(const CLine3 &, CCollision &, bool) const;
-    virtual EClsnState TestCollision(const CPlane &, CCollision &, bool) const;
-    virtual EClsnState TestCollision(const CTriangle &, CCollision &, bool) const;
+    virtual EClsnState TestCollision(const CPlane &, CCollision &, bool) const { return (EClsnState)0; }
+    virtual EClsnState TestCollision(const CTriangle &, CCollision &, bool) const { return (EClsnState)0; }
     virtual void GetExtents(CVector3 &, CVector3 &) const;
     virtual EClsnState TestCollision(const CCSGVolume &, CCollision &, bool) const;
     EClsnState TestCDBLeafNodeCollision(const CDBLeafNode &, const CVolBox &, CCollision &, bool, dwi::fast_vec<CDBTriGroup *> &) const;
     EClsnState TestCDBLeafNodeCollision(const CDBLeafNode &, const CVolSphere &, CCollision &, bool, dwi::fast_vec<CDBTriGroup *> &) const;
     EClsnState TestCDBLeafNodeCollision(const CDBLeafNode &, const CVolCapsule &, CCollision &, bool, dwi::fast_vec<CDBTriGroup *> &) const;
     EClsnState TestCDBLeafNodeCollision(const CDBLeafNode &, const CAnimatedVolume &, CCollision &, bool, dwi::fast_vec<CDBTriGroup *> &) const;
+    EClsnState TestCDBLeafNodeCollision(const CDBLeafNode &, const CLine3 &, CCollision &, bool, dwi::fast_vec<CDBTriGroup *> &) const;
     EClsnState TestCDBBranchNodeCollision(const CDBBranchNode &, const CVolBox &, CCollision &, bool, dwi::fast_vec<CDBTriGroup *> &) const;
     EClsnState TestCDBBranchNodeCollision(const CDBBranchNode &, const CVolSphere &, CCollision &, bool, dwi::fast_vec<CDBTriGroup *> &) const;
     EClsnState TestCDBBranchNodeCollision(const CDBBranchNode &, const CVolCapsule &, CCollision &, bool, dwi::fast_vec<CDBTriGroup *> &) const;
     EClsnState TestCDBBranchNodeCollision(const CDBBranchNode &, const CAnimatedVolume &, CCollision &, bool, dwi::fast_vec<CDBTriGroup *> &) const;
+    EClsnState TestCDBBranchNodeCollision(const CDBBranchNode &, const CLine3 &, CCollision &, bool, dwi::fast_vec<CDBTriGroup *> &) const;
     CDB *database;
     unsigned char unknown_08[8];
     CVector3 extentLow;

@@ -1,10 +1,10 @@
 # Collision database setup
 
-The AI-assisted GR8E69 reconstruction of [`CCDBObject::Init`](../../src/geometry/cdbobject_init.cpp)
+The AI-assisted GR8E69 reconstruction of [`CCDBObject::Init`](../../src/geometry/cdbobject.cpp)
 uses the same [Frontline reference and attribution](frontline-gameplay.md) as
 the earlier comparison. It now reproduces all 796 bytes at `0x80073064` and
 both single-precision constants at `0x8029ae4c` under the existing
-`cdbobject_head` profile. The constants earn no code credit.
+`geometry_cdbobject` profile. The constants earn no code credit.
 
 The database at object offset 4 supplies the relocation base. The five
 pointer fields at database offsets 36 through 52 are rebased first.

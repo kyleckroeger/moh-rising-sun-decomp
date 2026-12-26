@@ -299,7 +299,7 @@ class GameplayComparisons(unittest.TestCase):
                 self.assertEqual(original, native)
 
     def test_database(self):
-        self.check("cdbobject_init", database, ["null", "empty", "tree"])
+        self.check("geometry_cdbobject", database, ["null", "empty", "tree"])
 
     def test_animated(self):
         self.check(

@@ -24,11 +24,11 @@ T = 0x10023000
 O = 0x10024000
 # Case name: the unit that holds the function, and the function.
 UNITS = {
-    "cdb_branch_box": ("cdb_branch_box", "TestCDBBranchNodeCollision__C10CCDBObjectRC13CDBBranchNodeRC7CVolBoxR10CCollisionbRQ23dwit8fast_vec1ZP11CDBTriGroup"),
-    "cdb_branch_sphere": ("cdb_branch_sphere", "TestCDBBranchNodeCollision__C10CCDBObjectRC13CDBBranchNodeRC10CVolSphereR10CCollisionbRQ23dwit8fast_vec1ZP11CDBTriGroup"),
-    "cdb_branch_capsule": ("cdb_branch_capsule", "TestCDBBranchNodeCollision__C10CCDBObjectRC13CDBBranchNodeRC11CVolCapsuleR10CCollisionbRQ23dwit8fast_vec1ZP11CDBTriGroup"),
-    "cdb_branch_animatedvolume": ("cdb_branch_animatedvolume", "TestCDBBranchNodeCollision__C10CCDBObjectRC13CDBBranchNodeRC15CAnimatedVolumeR10CCollisionbRQ23dwit8fast_vec1ZP11CDBTriGroup"),
-    "cdb_object_line": ("cdb_object_line", "TestCollision__C10CCDBObjectRC6CLine3R10CCollisionb"),
+    "cdb_branch_box": ("geometry_cdbobject", "TestCDBBranchNodeCollision__C10CCDBObjectRC13CDBBranchNodeRC7CVolBoxR10CCollisionbRQ23dwit8fast_vec1ZP11CDBTriGroup"),
+    "cdb_branch_sphere": ("geometry_cdbobject", "TestCDBBranchNodeCollision__C10CCDBObjectRC13CDBBranchNodeRC10CVolSphereR10CCollisionbRQ23dwit8fast_vec1ZP11CDBTriGroup"),
+    "cdb_branch_capsule": ("geometry_cdbobject", "TestCDBBranchNodeCollision__C10CCDBObjectRC13CDBBranchNodeRC11CVolCapsuleR10CCollisionbRQ23dwit8fast_vec1ZP11CDBTriGroup"),
+    "cdb_branch_animatedvolume": ("geometry_cdbobject", "TestCDBBranchNodeCollision__C10CCDBObjectRC13CDBBranchNodeRC15CAnimatedVolumeR10CCollisionbRQ23dwit8fast_vec1ZP11CDBTriGroup"),
+    "cdb_object_line": ("geometry_cdbobject", "TestCollision__C10CCDBObjectRC6CLine3R10CCollisionb"),
     "triangle_nearest": ("triangle_nearest", "GetNearestPoint__C12CCDBTriangleRC8CVector3PfT2"),
     "box_capsule": ("geometry_box", "TestCollision__C7CVolBoxRC11CVolCapsuleR10CCollisionb"),
     "line_segment_distance": ("line_segment_distance", "GetSquaredDistanceBetweenSegments__C6CLine3RC6CLine3RfT2Pf"),

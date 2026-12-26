@@ -46,9 +46,9 @@ class CollisionDatabaseSetup(unittest.TestCase):
         except (FileNotFoundError, ValueError):
             raise unittest.SkipTest('Pinned executable unavailable')
         ppc.symbols = {s['name']: s for s in ppc.original.symbols() if s['section']}
-        cls.path = native('cdbobject_init')
+        cls.path = native('geometry_cdbobject')
         if not (cls.path / 'compiled.elf').exists():
-            raise unittest.SkipTest('Build cdbobject_init first')
+            raise unittest.SkipTest('Build geometry_cdbobject first')
 
     def run_case(self, case):
         r = Run(self.path)
