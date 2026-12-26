@@ -62,7 +62,7 @@ class Startup(unittest.TestCase):
     def test_vertex_array_cache_and_advance_order(self):
         arrays = addr('_Q24EAGL12RenderMethod.gVertexArrays')
         strides = addr('_Q24EAGL12RenderMethod.gVertexStrides')
-        r = self.run_unit('eagl_set_array')
+        r = self.run_unit('eagl_rendermethod')
         trace(r, 'GXSetArray', 3)
         r.call('SetArray__Q24EAGL12RenderMethod7_GXAttrPvUc', 12, OBJ, 19)
         self.assertEqual(r.trace, [('GXSetArray', 12, OBJ, 19)])
@@ -71,7 +71,7 @@ class Startup(unittest.TestCase):
         order = [9, 10, 11, 13, 12, *range(14, 21)]
         for mask, count in ((0, 4), (0x3fffff, 3), (0x202200, -2), (0x4000, 0)):
             with self.subTest(mask=mask, count=count):
-                r = self.run_unit('eagl_increment_arrays')
+                r = self.run_unit('eagl_rendermethod')
                 r.wr(arrays, *([OBJ] * 26))
                 r.u.mem_write(strides, bytes(range(26)))
                 trace(r, 'GXSetArray', 3)
@@ -85,7 +85,7 @@ class Startup(unittest.TestCase):
                     self.assertEqual(r.rd(arrays + i * 4), OBJ + (count * i if i in enabled else 0))
 
     def test_model_scale_overwrites_matrix(self):
-        r = self.run_unit('eagl_model_scale')
+        r = self.run_unit('eagl_rendermethod')
         scale = addr('_12EAGLInternal.ModelScale')
         r.u.mem_write(scale, b'\xff' * 64)
         r.wf(OBJ, 2, -3, 4, 5)

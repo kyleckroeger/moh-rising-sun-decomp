@@ -33,9 +33,6 @@ clear_object _Q212EAGLInternal20RenderContextPrivate.gMessageQueue, 32
 clear_object _Q212EAGLInternal20RenderContextPrivate.gMessages, 4
 clear_object _Q212EAGLInternal20RenderContextPrivate.gGPBreaklist, 128*12
 
-# One base pointer and one stride per vertex attribute.
-clear_object _Q24EAGL12RenderMethod.gVertexArrays, 26*4
-clear_object _Q24EAGL12RenderMethod.gVertexStrides, 26
 clear_object _Q24EAGL21GeoPrimStateExtension.gCurrentState, 60
 
 # Eight generators with four word arrays and one normalization byte each.

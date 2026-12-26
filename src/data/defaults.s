@@ -76,8 +76,6 @@ storage _Q312EAGLInternal20RenderContextPrivate7GPBreak.gBreakSet
 storage _Q24EAGL26RenderContextExtensionBase.sVerbosityControl, 12
 storage _Q24EAGL22RenderContextExtension.sVerbosityControl, 12
 storage _Q24EAGL13RenderContext.gCurrentFrameNumber
-storage _Q24EAGL7GeoPrim.gLastIdentifier
-storage _Q24EAGL12RenderMethod.gCleanUpFunction
 storage _Q24EAGL21GeoPrimStateExtension.gStateInitialized
 storage _Q24EAGL21GeoPrimStateExtension.gCullClockwise
 storage _Q24EAGL21GeoPrimStateExtension.gVertexFormat
@@ -120,7 +118,6 @@ storage _Q212EAGLInternal20RenderContextPrivate.gFrameCycles, 4, -1
 storage _Q24EAGL26RenderContextExtensionBase.gOverrideFilterMode, 4, -1
 storage _Q24EAGL26RenderContextExtensionBase.gOverrideAlphaWrites, 4, -1
 storage _Q24EAGL26RenderContextExtensionBase.gOverrideMipMapMode, 4, -1
-storage _Q24EAGL7GeoPrim.gLastCompBlockIdx, 4, -1
 
 # Zero in .sdata
 small FONTstand
