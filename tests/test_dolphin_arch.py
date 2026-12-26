@@ -165,7 +165,7 @@ class SDKArchitecture(unittest.TestCase):
             self.assertEqual(r.call("OSGetTick"), 7)
 
     def test_cache_ranges_and_barriers(self):
-        for r in self.runs("OSCacheOperations"):
+        for r in self.runs("OSCache"):
             for name, op, end in (("DCInvalidateRange", "dcbi", []),
                                   ("DCFlushRange", "dcbf", [("sc",)]),
                                   ("DCStoreRange", "dcbst", [("sc",)]),

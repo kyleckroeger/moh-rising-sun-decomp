@@ -1344,13 +1344,19 @@
       "path": "src/dolphin/os/OSCache.c",
       "upstream_path": "src/os/OSCache.c",
       "upstream_sha256": "9734dc9af6a81ab358e257313479b84cae4db8c0468c9e7cf62c6b7ea00c89ed",
-      "modified": true
-    },
-    {
-      "path": "src/dolphin/os/OSCacheOperations.c",
-      "upstream_path": "src/os/OSCache.c",
-      "upstream_sha256": "9734dc9af6a81ab358e257313479b84cae4db8c0468c9e7cf62c6b7ea00c89ed",
       "modified": true,
+      "assembly_functions": [
+        "DCEnable",
+        "DCInvalidateRange",
+        "DCFlushRange",
+        "DCStoreRange",
+        "DCFlushRangeNoSync",
+        "DCStoreRangeNoSync",
+        "ICInvalidateRange",
+        "ICFlashInvalidate",
+        "ICEnable",
+        "LCDisable"
+      ],
       "assembly_definitions_sha256": "c38183a8f68dab4b0fa470ce253468b1f9327431793118c5d4d656e28db61048"
     },
     {
