@@ -65,6 +65,10 @@ typedef struct {
     int length;
 } FSReadRequest;
 
+int PCwriteAsyncInit(void) {
+    return -1;
+}
+
 static void DoFSReadHeader(int handle, void *buffer, int length, int offset) {
     FSReadRequest request;
     u8 *bytes = (u8 *)&request;

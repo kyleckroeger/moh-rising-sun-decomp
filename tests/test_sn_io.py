@@ -69,7 +69,7 @@ class SNTransfers(unittest.TestCase):
             r.wr(BUFFER, 123, 456, 789)
             self.assertEqual(r.call("fstat", 1, BUFFER), 0)
             self.assertEqual([r.rd(BUFFER + i) for i in (0, 4, 8)], [123, 0x2000, 789])
-        for r in self.runs("FSasync_init"):
+        for r in self.runs("FSasync"):
             self.assertEqual(r.call("PCwriteAsyncInit"), 0xffffffff)
 
     def test_library_callbacks(self):

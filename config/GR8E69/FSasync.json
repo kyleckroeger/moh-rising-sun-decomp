@@ -2,7 +2,6 @@
   "id": "FSasync",
   "source": "src/sn/FSasync.c",
   "category": "restored_library",
-  "compiler_family": "ProDG",
   "compiler_version": "3.8.1",
   "compiler_flags": [
     "-O2",
@@ -15,21 +14,17 @@
     "include/newlib-compiler",
     "include/newlib"
   ],
-  "original_file": "FSasync.c",
-  "original_file_index": 2286,
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
-      "address": "0x801affb4",
-      "size": 2096,
-      "type": 1
+      "address": "0x801affac",
+      "size": 2104
     },
     {
       "name": ".data",
       "address": "0x802cc330",
-      "size": 16,
-      "type": 1
+      "size": 16
     },
     {
       "name": ".bss",
@@ -39,6 +34,12 @@
     }
   ],
   "functions": [
+    {
+      "name": "PCwriteAsyncInit",
+      "address": "0x801affac",
+      "size": 8,
+      "binding": 1
+    },
     {
       "name": "DoFSReadHeader",
       "address": "0x801affb4",
@@ -113,6 +114,8 @@
     }
   ],
   "externals": {
+    "SNDVDWrite_init": "0x801afc74",
+    "SNDVDWriteNoDMA_next": "0x801afdb0",
     "SNDVDRead_init": "0x801afb4c",
     "SNDVDReadAsync_next": "0x801afb9c",
     "SNQueryData": "0x801af5cc",
@@ -122,10 +125,10 @@
     "OSDisableInterrupts": "0x80257798",
     "__OSSetInterruptHandler": "0x802577e4",
     "__OSUnmaskInterrupts": "0x80257be8",
-    "OSRestoreInterrupts": "0x802577c0",
-    "SNDVDWrite_init": "0x801afc74",
-    "SNDVDWriteNoDMA_next": "0x801afdb0"
+    "OSRestoreInterrupts": "0x802577c0"
   },
+  "discarded_functions": [],
   "undefined_in_discarded_code": [],
-  "discarded_functions": []
+  "original_file": "FSasync.c",
+  "original_file_index": 2286
 }

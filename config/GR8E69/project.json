@@ -1899,7 +1899,6 @@
     "sn_serial.json",
     "sn_write.json",
     "sn_descriptors.json",
-    "FSasync_init.json",
     "libgcc_pure.json",
     "newlib_cleanup_r.json",
     "libgcc_eh.json",
