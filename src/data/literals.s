@@ -218,7 +218,6 @@ pool 802b75f4, CrcHeader, BadAlloc, FrontEnd, FESimpleImage, FEImage, Buffer, Ba
 pool 8029a400, CrcHeader
 pool 802a8200, CrcHeader
 
-pool 802b7f44, BasicString
 pool 802b7f60, CrcHeader
 pool 8029b95c, BasicString
 pool 802ae6b8, FrontEnd, BadAlloc, FESimpleImage
