@@ -196,7 +196,7 @@ class GameplayGeometry(unittest.TestCase):
             for health, maximum, skill, random, roll, retreat in cases:
                 with self.subTest(enemy=enemy, health=health, maximum=maximum, skill=skill, random=random):
                     result, seen, calls = self.check(
-                        'ai_BotRetreatHealth', run, health, maximum, skill, enemy, random)
+                        'ai_BotState', run, health, maximum, skill, enemy, random)
                     self.assertEqual(seen, ['health', 'enemy'])
                     self.assertEqual(calls, [('rand',)] if roll else [])
                     self.assertEqual(result, retreat)

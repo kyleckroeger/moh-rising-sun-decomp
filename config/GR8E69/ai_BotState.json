@@ -1,0 +1,493 @@
+{
+  "id": "ai_BotState",
+  "source": "src/ai/BotState.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80092868",
+      "size": 26996
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029d480",
+      "size": 2192
+    },
+    {
+      "name": ".data",
+      "address": "0x802c22b0",
+      "size": 212
+    },
+    {
+      "name": ".bss",
+      "address": "0x803054b0",
+      "size": 2848,
+      "type": 8
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295a28",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "StealthLook__10CBotObject",
+      "address": "0x80092868",
+      "size": 448,
+      "binding": 1
+    },
+    {
+      "name": "BotDead__FP10CBotObject",
+      "address": "0x80092a28",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "InitStates__10CBotObject",
+      "address": "0x80092a5c",
+      "size": 552,
+      "binding": 1
+    },
+    {
+      "name": "ChangeState__10CBotObject9eBotStatePc",
+      "address": "0x80092c84",
+      "size": 504,
+      "binding": 1
+    },
+    {
+      "name": "ProcessState__10CBotObject",
+      "address": "0x80092e7c",
+      "size": 780,
+      "binding": 1
+    },
+    {
+      "name": "BS_Enter_Dead__10CBotObject",
+      "address": "0x80093188",
+      "size": 128,
+      "binding": 1
+    },
+    {
+      "name": "BS_Dead__10CBotObject",
+      "address": "0x80093208",
+      "size": 168,
+      "binding": 1
+    },
+    {
+      "name": "BS_Enter_Goto__10CBotObject",
+      "address": "0x800932b0",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "BS_Goto__10CBotObject",
+      "address": "0x800932f0",
+      "size": 1052,
+      "binding": 1
+    },
+    {
+      "name": "BS_Enter_Combat__10CBotObject",
+      "address": "0x8009370c",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "BS_Combat__10CBotObject",
+      "address": "0x8009376c",
+      "size": 2648,
+      "binding": 1
+    },
+    {
+      "name": "BS_Enter_Retreat__10CBotObject",
+      "address": "0x800941c4",
+      "size": 160,
+      "binding": 1
+    },
+    {
+      "name": "BS_Retreat__10CBotObject",
+      "address": "0x80094264",
+      "size": 772,
+      "binding": 1
+    },
+    {
+      "name": "BS_Enter_Chase__10CBotObject",
+      "address": "0x80094568",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "BS_Chase__10CBotObject",
+      "address": "0x800945e0",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "BS_Enter_UseMMG__10CBotObject",
+      "address": "0x80094618",
+      "size": 300,
+      "binding": 1
+    },
+    {
+      "name": "BS_Exit_UseMMG__10CBotObject",
+      "address": "0x80094744",
+      "size": 136,
+      "binding": 1
+    },
+    {
+      "name": "BS_UseMMG__10CBotObject",
+      "address": "0x800947cc",
+      "size": 2492,
+      "binding": 1
+    },
+    {
+      "name": "BS_Enter_Camp__10CBotObject",
+      "address": "0x80095188",
+      "size": 136,
+      "binding": 1
+    },
+    {
+      "name": "BS_Exit_Camp__10CBotObject",
+      "address": "0x80095210",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "BS_Camp__10CBotObject",
+      "address": "0x8009521c",
+      "size": 440,
+      "binding": 1
+    },
+    {
+      "name": "BS_Enter_Recover__10CBotObject",
+      "address": "0x800953d4",
+      "size": 240,
+      "binding": 1
+    },
+    {
+      "name": "BS_Recover__10CBotObject",
+      "address": "0x800954c4",
+      "size": 740,
+      "binding": 1
+    },
+    {
+      "name": "SetCampingLookat__10CBotObject",
+      "address": "0x800957a8",
+      "size": 196,
+      "binding": 1
+    },
+    {
+      "name": "SetNewObjectivePos__10CBotObject",
+      "address": "0x8009586c",
+      "size": 1320,
+      "binding": 1
+    },
+    {
+      "name": "CalcAStarPath__10CBotObjectRC8CVector3P13CAreaPathNode",
+      "address": "0x80095d94",
+      "size": 548,
+      "binding": 1
+    },
+    {
+      "name": "GoalReached__10CBotObject",
+      "address": "0x80095fb8",
+      "size": 432,
+      "binding": 1
+    },
+    {
+      "name": "WantToRetreat__10CBotObject",
+      "address": "0x80096168",
+      "size": 436,
+      "binding": 1
+    },
+    {
+      "name": "Respawn__10CBotObject",
+      "address": "0x8009631c",
+      "size": 504,
+      "binding": 1
+    },
+    {
+      "name": "FindHealth__10CBotObjectP8CVector3",
+      "address": "0x80096514",
+      "size": 1248,
+      "binding": 1
+    },
+    {
+      "name": "FindAmmo__10CBotObjectP8CVector3",
+      "address": "0x800969f4",
+      "size": 1192,
+      "binding": 1
+    },
+    {
+      "name": "FindWeapon__10CBotObjectP8CVector3P7CWeapon",
+      "address": "0x80096e9c",
+      "size": 1184,
+      "binding": 1
+    },
+    {
+      "name": "ClearBotData__10CBotObject",
+      "address": "0x8009733c",
+      "size": 636,
+      "binding": 1
+    },
+    {
+      "name": "UpdateLookDir__10CBotObject",
+      "address": "0x800975b8",
+      "size": 200,
+      "binding": 1
+    },
+    {
+      "name": "UpdateCoverMovement__10CBotObject",
+      "address": "0x80097680",
+      "size": 640,
+      "binding": 1
+    },
+    {
+      "name": "UpdateThreatDirections__10CBotObject",
+      "address": "0x80097900",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "BoredOfWaiting__10CBotObject",
+      "address": "0x80097950",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "MoveToPeekPosition__10CBotObject",
+      "address": "0x800979c0",
+      "size": 1972,
+      "binding": 1
+    },
+    {
+      "name": "CheckForNearbyPowerups__10CBotObject",
+      "address": "0x80098174",
+      "size": 432,
+      "binding": 1
+    },
+    {
+      "name": "WantToStrafe__10CBotObject",
+      "address": "0x80098324",
+      "size": 148,
+      "binding": 1
+    },
+    {
+      "name": "ChaseDecision__10CBotObjectb",
+      "address": "0x800983b8",
+      "size": 568,
+      "binding": 1
+    },
+    {
+      "name": "DirectChase__10CBotObjectR8CVector3",
+      "address": "0x800985f0",
+      "size": 256,
+      "binding": 1
+    },
+    {
+      "name": "CoverPointChase__10CBotObjectR8CVector3ff",
+      "address": "0x800986f0",
+      "size": 308,
+      "binding": 1
+    },
+    {
+      "name": "EnemyJustGoneOutOfSight__10CBotObject",
+      "address": "0x80098824",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "EstimateEnemyPosition__10CBotObject",
+      "address": "0x80098840",
+      "size": 332,
+      "binding": 1
+    },
+    {
+      "name": "RetreatForHealth__10CBotObject",
+      "address": "0x8009898c",
+      "size": 164,
+      "binding": 1
+    },
+    {
+      "name": "RetreatForAmmo__10CBotObject",
+      "address": "0x80098a30",
+      "size": 172,
+      "binding": 1
+    },
+    {
+      "name": "RetreatForWeapons__10CBotObject",
+      "address": "0x80098adc",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "DropMPDumpObject__10CBotObject",
+      "address": "0x80098b3c",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "AssistTeammate__10CBotObject",
+      "address": "0x80098b98",
+      "size": 564,
+      "binding": 1
+    },
+    {
+      "name": "TeamAdjustDistance__10CBotObjectRfR8CVector3",
+      "address": "0x80098dcc",
+      "size": 88,
+      "binding": 1
+    },
+    {
+      "name": "FollowTeammate__10CBotObject",
+      "address": "0x80098e24",
+      "size": 652,
+      "binding": 1
+    },
+    {
+      "name": "GetFollowTeammatePos__10CBotObject",
+      "address": "0x800990b0",
+      "size": 128,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x80099130",
+      "size": 128,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.g_ftPeekReachedDistSq",
+      "address": "0x800991b0",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "DebugMsg__FPCce": "0x80279094",
+    "GetCurrentPathNode__10CBotObject": "0x800993e8",
+    "GetIndexByPathNode__13AIPathFindingP13CAreaPathNode": "0x800e7640",
+    "sqrtf": "0x80270538",
+    "StealthLook2__FsRC8CVector3T1R8CVector3": "0x8009f898",
+    "SetLookTarget__10CBotObjectRC8CVector3": "0x80099290",
+    "sprintf": "0x80263a3c",
+    "GetClock__10CBotObject": "0x800991dc",
+    "GetBSGO__C15CAIFilterObject": "0x800d9814",
+    "GetAIStatusVar__C9CAIObject12aistatus_var": "0x800dcc68",
+    "GetPathNodeByIndex__13AIPathFindingUs": "0x800e762c",
+    "SetMoveState__10CBotObject13eBotMoveState": "0x8009cff8",
+    "GetCurrentObjectivePosition__13CAILocomotion": "0x800ef088",
+    "StopAStar__10CBotObject": "0x800993a4",
+    "SetAIStatusVar__9CAIObject12aistatus_vari": "0x800dcc8c",
+    "EnemyInView__10CBotObject": "0x8009921c",
+    "FireAtEnemy__10CBotObject": "0x80099b8c",
+    "LookAlongPath__10CBotObject": "0x80099380",
+    "DistanceSquaredXY__C8CVector3RC8CVector3": "0x8007be08",
+    "g_bTeamDM": "0x802c1b34",
+    "g_BotMan": "0x803032f0",
+    "IsInUse__8MMG_Info": "0x80091ea4",
+    "CampingPointInUseByTeammate__7CBotManP10CBotObjecti": "0x80091a94",
+    "StopAStarPathWalk__18CAIAreaPathFinding": "0x800eb780",
+    "SetStrafeTarget__10CBotObject": "0x8009b684",
+    "WithinGrenadeBlastRadius__10CBotObject": "0x800993b4",
+    "rand": "0x80265c98",
+    "FindCover2__FiRC8CVector3P10CBotObjectR10sCoverData": "0x800a0e94",
+    "FollowingAStar__10CBotObject": "0x8009938c",
+    "MathFunRandomReal__Fff": "0x80133a54",
+    "MathFunRandomSignOrZero__Fv": "0x801339a0",
+    "StrafeEnemy__10CBotObject": "0x8009b30c",
+    "CanThrowGrenade__10CBotObject": "0x8009b294",
+    "ThrowGrenade__10CBotObject": "0x8009aeb8",
+    "IsCurrentWeaponReloading__C14CSoldierObject": "0x800c2f0c",
+    "Jump__10CBotObject": "0x80099b98",
+    "IsPointVisible__FRC8CVector3T0": "0x800a0e04",
+    "SetInUse__8MMG_Infob": "0x80091ed8",
+    "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90",
+    "GetAttachPoint__14CSoldierObjectPCc": "0x800c0584",
+    "GetPosition__C13TriggerObjectR8CVector3": "0x80122c4c",
+    "g_ftMinAimDist": "0x802c2544",
+    "SetLastSeenTargetPosition__12CAITargetingRC8CVector3": "0x800ecf08",
+    "atan2f": "0x8026fa5c",
+    "TeammateInLOF__10CBotObjectb": "0x8009ed2c",
+    "MathFunRandomRealSigned__Fff": "0x80133ac0",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "RotateAboutX__8CVector3f": "0x8007bbfc",
+    "RotateAboutZ__8CVector3f": "0x8007bc68",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "BuildRotX__7CMatrixf": "0x8007ac80",
+    "BuildRotZ__7CMatrixf": "0x8007ad70",
+    "SetPos__7CMatrixRC8CVector3": "0x8007ae7c",
+    "GetHealthPercent__10CBotObject": "0x80099270",
+    "GetCurrentCampingPoint__10CBotObject": "0x800993f4",
+    "DistanceXY__C8CVector3RC8CVector3": "0x8007bd44",
+    "BOT_RUNSPEED": "0x80305ff0",
+    "GetLookat__12CampingPointUc": "0x80091670",
+    "CalcTeamCentre__7CBotMani": "0x800920a0",
+    "GetWeapon__C14CSoldierObjecti": "0x800c2f80",
+    "GetGrenade__10CBotObject": "0x80099ba4",
+    "FindCampingPoint__7CBotManP10CBotObject": "0x8009194c",
+    "FindMMG__7CBotManP10CBotObject": "0x80091f04",
+    "g_numPlayerStarts": "0x802c47cc",
+    "g_playerStartIndices": "0x8032cca8",
+    "g_pTriggerObjects": "0x80326d68",
+    "GetInt__C13TriggerObjectPCc": "0x80122844",
+    "SetArbitraryWalkMPType__13CAILocomotion14EMovePointType": "0x800ef344",
+    "SetupBotAStarPathWalk__18CAIAreaPathFindingRC8CVector3P13CAreaPathNode": "0x800ec804",
+    "MathFunRandomI64__Fxx": "0x801339dc",
+    "FindBotRespawn__FP10CBotObjectR7CMatrix": "0x8012317c",
+    "g_DumpObjectContainer": "0x8032ce58",
+    "GetFirstDumpObject__20CDumpObjectContainer": "0x80126ec4",
+    "GetNextDumpObject__20CDumpObjectContainerP10DumpObject": "0x80126ecc",
+    "g_bUseWeaponSet": "0x802c2388",
+    "ResetWeaponSet__10CBotObject": "0x8009e6b8",
+    "DoneReloading__7CWeapon": "0x8014bb1c",
+    "GetEnemyInfo__10CBotObjectUi": "0x800991fc",
+    "DistanceSquared__C8CVector3RC8CVector3": "0x8007bdac",
+    "CoverPointHasVisibility__10CBotObjectRC8CVector3": "0x8009e3ec",
+    "FindThreatPoints2__FifP10CBotObject": "0x800a15b8",
+    "IsPointVisible__10CBotObjectP8CVector3T1": "0x8009e3b4",
+    "IsPointOnNetwork__13AIPathFindingRC8CVector3": "0x800e7654",
+    "FindClosestHealthPack__7CBotManP10CBotObjectR8CVector3": "0x80091bc4",
+    "PathDistance__C18CAIAreaPathFinding": "0x800ea264",
+    "CalcMMGScore__7CBotManP10CBotObjectUlR8CVector3": "0x80091d00",
+    "MathFunRandomSign__Fv": "0x80133978",
+    "GetIdealRange__10CBotWeaponP13CBotCharacter": "0x800927c0",
+    "GetHealth__10CBotObject": "0x80099248",
+    "GetClosestPathNode__13AIPathFindingRC8CVector3i": "0x800e75ac",
+    "ClipLineToBorderEdge__FP13CAreaPathNodeR8CVector3T1PP13CAreaPathNode": "0x800e8c14",
+    "GetCurrentWeapon__C14CSoldierObject": "0x800c2f6c",
+    "CreateDumpObject__FRC7CMatrixibP8BSObjecti12EPowerupType": "0x80127638",
+    "g_NumBotsCreated": "0x802c21d0",
+    "memset": "0x80266778"
+  },
+  "discarded_functions": [
+    "GetCombatModeName__Fi",
+    "GetObjectiveName__Fi",
+    "GetPeekModeName__Fi",
+    "GetTeamName__Fi",
+    "RemovedDebugText__FP10CBotObject",
+    "RemovedFunction__Fv"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "BotState.cpp",
+  "original_file_index": 695
+}

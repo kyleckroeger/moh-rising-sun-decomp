@@ -60,6 +60,8 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `CAreaPathNode::GetClosestLink` in `AreaPathNode.cpp` | `1000000000.0f, 1.0f` between the constants of the functions around it. |
 | `CAIObject::GetUnknownVector` in `CAIObjectSetup.h` | The `1.0f` that ends `AIObject.cpp`'s pool, after the constants of the four inline members before it. Those four are inlined into other files, so their bodies are known. |
 | `CAITargeting::ChooseGrenadeShot` and `RemovedFunction` in `AITargeting.cpp` | The grenade throws' `0.349, -1, 0.785, 0.087`, then a `-0.5f`, between the constants of the functions around them. |
+| `GetObjectiveName`, `GetCombatModeName`, `GetPeekModeName`, `GetTeamName` and `RemovedDebugText` in `BotState.cpp` | The names from `Health` to `German` and the bots' debug text after `s_pszStateName`'s strings, in this order, then `1, 0`; and eight unused words of data. The orders of the names are those of the members' values. |
+| `RemovedFunction` in `BotState.cpp` | An `8.0f` between the constants of `SetNewObjectivePos` and `GoalReached`. |
 | `RemovedFunction1` to `3` in `AIFilter.cpp` | `1, 1`, the grenade throws' `0.349, -1, 0.785, 0.087`, and `1` at the end of the pool, besides `CLine3::Set`'s weak copy. |
 | `CScriptedGag::UnregisterAction` in `ScriptedGag.cpp` | Its message, the last string of the file. |
 | `RemovedFunction`s in `AIPlayerDoodad.cpp` (2), `AISoldierDoodad.cpp`, `AITankDoodad.cpp`, `AISoldierObject.cpp` (2), `AIPhysics.cpp` (2), `AISnap.cpp` and `AIActivityZone.cpp` | `100.0f` twice in the first, and `1.0f` for each of the others, at the end of the pools. |

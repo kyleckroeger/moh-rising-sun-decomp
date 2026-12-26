@@ -50,7 +50,7 @@ class BotDecisions(unittest.TestCase):
             return r.trace, memory(r, BOT, 0x1F08)
 
         for network in (0, 1):
-            self.check('BotStateRecover', run)
+            self.check('BotState', run)
 
     def test_recovery_update(self):
         def run(r):
@@ -84,7 +84,7 @@ class BotDecisions(unittest.TestCase):
             (0, 0, 4, 0, changed), (0, 0, 4, ENEMY, changed),
         ]:
             with self.subTest(frames=frames, countdown=countdown, distance=distance, node=node):
-                self.check('BotStateRecover', run)
+                self.check('BotState', run)
 
     def test_add_health(self):
         def run(r):
@@ -197,7 +197,7 @@ class BotDecisions(unittest.TestCase):
             ('Ammo', 0, (-2, 0, 0)), ('Ammo', ENEMY, (-2, 0, 0)), ('Weapon', ENEMY, (4, 4, 0)),
         ]:
             with self.subTest(kind=kind_name, tracked=tracked):
-                self.check('BotFindPickups', run)
+                self.check('BotState', run)
 
         # The last slot wins. Health and ammo must ignore the even closer
         # 51st candidate. Weapon has no cap in GR8E69, so stop at 50.
@@ -208,7 +208,7 @@ class BotDecisions(unittest.TestCase):
             if kind_name != 'Weapon':
                 candidates.append((kind, 17, 0, (-0.5, 0, 0)))
             with self.subTest(kind=kind_name, candidates=len(candidates)):
-                self.check('BotFindPickups', run)
+                self.check('BotState', run)
 
     def test_posture_query_updates_capsule(self):
         def run(r):

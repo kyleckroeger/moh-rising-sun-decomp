@@ -338,7 +338,7 @@ The local names and lifetimes are inferred. [PowerPC tests](../tests/test_bot_ai
 stub the clock and graph to compare target loss, visibility, timer resets,
 the four-second boundary and the minimum skill factor.
 
-The [three pickup searches](../src/ai/BotFindPickups.cpp) match together
+The [three pickup searches](../src/ai/BotState.cpp) match together
 under the standard ProDG 3.8.1 profile. `FindHealth` contributes 1,248
 code bytes, `FindAmmo` 1,192 and `FindWeapon` 1,184. The 56-byte constant
 pool and separate four-byte distance limit also match. The unit keeps the
@@ -680,12 +680,8 @@ cover, a signed byte of one at cover +0x60 forces crouching and skips the
 random check. Other values use the character skill at +0x38. The character
 skill at +0x30 affects the final grenade decision.
 
-The movement and combat handlers both use the two machine gun messages in
-`BotStateMessages.h`. Named, aligned sections identify each complete string
-in the movement handler's existing pool. The retreat and camp handlers own
-the other two shared messages. The local damage distance, chase delay and
-grenade chance symbols keep their original storage. They contribute no code
-bytes.
+The handlers share their messages, which stand once in the file's constant pool. The debug text's names for objectives,
+combat modes and peek modes are still in that pool, in the order of the members' values; the code that drew them is not.
 
 `test_combat_dispatch` in [the bot combat tests](../tests/test_bot_combat.py)
 compares thirteen isolated scenarios against the original. Checks include
@@ -703,7 +699,7 @@ The deadline check is in `tests/test_respawn_and_drawing.py`.
 
 ## Mounted gun tracking
 
-The AI-assisted [mounted gun handler](../src/ai/BotMountedGun.cpp) covers
+The AI-assisted [mounted gun handler](../src/ai/BotState.cpp) covers
 2,492 bytes at `0x800947cc`. The bot moves horizontally to the gun and keeps
 its height. It leads the visible enemy by four displacement steps, adds 0.8
 to the height and records a separate aiming offset along its right axis.
@@ -820,7 +816,7 @@ raises the point by that distance plus 0.01.
 
 ## Movement comparisons
 
-[`CBotObject::RetreatForHealth`](../src/ai/BotRetreatHealth.cpp) matches
+[`CBotObject::RetreatForHealth`](../src/ai/BotState.cpp) matches
 all 164 code bytes at `0x8009898c`. The local pair contains the current
 enemy pointer and a null terminator. ProDG allocates the pair together
 and uses r9 for the pointer load at +0x24 and the comparison at +0x28.
@@ -831,7 +827,7 @@ source.
 
 GR8E69 samples health, then compares `enemyInView` to null without
 dereferencing it. Both branches in the reconstruction apply the same
-inline health test. ProDG's final jump optimization merges those tests
+health test. ProDG's final jump optimization merges those tests
 and leaves the pointer comparison in place. The floating-point comparison
 overwrites its result before any branch uses it. The original purpose of
 that check and the zero adjustment is unknown.

@@ -123,7 +123,7 @@ class BotCombat(unittest.TestCase):
                              ('grenade', 'Grenade in range!'), ('bored', 'Bored of waiting'),
                              ('shot', 'Shot by out-of-view enemy'), ('hurt', 'Low Health!')]:
             with self.subTest(case=case):
-                self.check('ai_BotMountedGun', execute)
+                self.check('ai_BotState', execute)
 
     def test_combat_dispatch(self):
         def execute(r):
@@ -185,7 +185,7 @@ class BotCombat(unittest.TestCase):
                 ('free', 6, 0, 1, ('state', 5, 'Using MMG')),
                 ('strafe', 8, 0, 1, ('StrafeEnemy',))]:
             with self.subTest(case=case):
-                self.check('ai_BotStateCombat', execute)
+                self.check('ai_BotState', execute)
 
     def test_cover_samples_and_cooldown(self):
         def execute(r):
@@ -202,7 +202,7 @@ class BotCombat(unittest.TestCase):
                                        ('move', 1), ('path', (3, 0, 0), 0)])
             return r.trace, memory(r, 0x803054f0, 20)
 
-        self.check('ai_BotPeek', execute)
+        self.check('ai_BotState', execute)
 
     def test_strafe_switches_to_health_pack(self):
         def execute(r):

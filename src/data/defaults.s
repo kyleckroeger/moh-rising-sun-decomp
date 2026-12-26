@@ -54,12 +54,6 @@ storage _Q34EALA9Character9Animation.m_pHead
 storage _Q251_GLOBAL_.N.source_Character_Choreographer.cppMLaaaa13ChoreoContext.m_uChoreoStackCount
 storage _49_GLOBAL_.N.__Q44EALA9Character8Skeleton9Partition.g_pCurrentPartition
 storage _Q34EALA9Character13PoolAllocator.m_pHead
-storage g_ForceBotTargetLoc
-storage g_TargetSet
-storage g_ftX
-storage g_ftY
-storage g_ftZ
-storage s_bRepeatingLastAStar
 storage g_bBotsStartWithOneWeapon
 storage s_Damage
 storage bLookBehind
@@ -231,8 +225,6 @@ storage _dtors, 8
 
 # All bits set in .data
 storage _11CLightCache.ms_iCurrFrame, 4, -1
-storage g_ForceBotRespawn, 4, -1
-storage s_nRepeatLastAStar, 4, -1
 storage g_OneShotBankID, 4, -1
 storage g_OneShotBankHandle, 4, -1
 storage g_OneShotBankPendingID, 4, -1
