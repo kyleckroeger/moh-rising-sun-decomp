@@ -1,7 +1,9 @@
 // AI-assisted reconstruction of shared attachment lookup from GR8E69.
 #ifndef GAME_EFFECT_ATTACHMENT_H
 #define GAME_EFFECT_ATTACHMENT_H
-#include "SceneObjects.h"
+#include "AnimObject.h"
+#include "AttachableObject.h"
+#include "StaticObject.h"
 #include "CharacterSkeleton.h"
 
 namespace EffectAttachment {

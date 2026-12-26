@@ -31,14 +31,6 @@ storage g_curShot
 storage g_curSamplesPerPixel
 storage g_poissonDiscSamples
 storage g_poissonNumSamples
-storage g_CurrentSeed
-storage g_pStateObj
-storage g_bReady_802c1c08
-storage g_pScreen_802c1c0c
-storage g_pScene
-storage g_pContext
-storage g_bThrottleParticles.6061
-storage missedFramesAverage.6063
 storage _12CCompartment.ms_pLights
 storage g_pScreen_802c1cc0
 storage g_pFrustum

@@ -105,7 +105,7 @@ to off, so it flashes twice a second at 60 ticks a second.
 
 **Emitter lifetime, recipe entry 5** [notes], confidence **high**; [GC] re-checked the
 constants. `CParticleSystem::BeginUpdate(float)` (`0x80061a08`) compares
-`GetSystemLifetime()` (`0x80061198`, matching source in `src/particles/ParticleScalars.cpp`)
+`GetSystemLifetime()` (`0x80061198`, matching source in `src/particles/particlesystem.cpp`)
 with 0.0 (`0x80299cf0`). If it is not 0 and the current tick ≥ start + lifetime × 59.94,
 the system is switched off: it stops emitting and its particles live out their lives.
 So the lifetime is in **seconds** and **0 means for ever**. In 1_1 every one-off (`Pls_…`)

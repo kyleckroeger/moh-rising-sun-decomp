@@ -470,47 +470,6 @@ end_table _vt.11FEFieldNode
 
 # Scene nodes and particles
 
-begin_table _vt.15CParticleSystem
-    scene_lifetime mark=15CParticleSystem, type=15CParticleSystem, destroy=15CParticleSystem, event=15CParticleSystem
-    scene_begin begin=15CParticleSystem
-    scene_collision
-    scene_commit draw=15CParticleSystem, attach=15CParticleSystem, detach=15CParticleSystem
-    scene_bounds transform=15CParticleSystem
-    scene_axes position=15CParticleSystem, right=15CParticleSystem, forward=15CParticleSystem, up=15CParticleSystem
-    scene_visibility visible=15CParticleSystem, get=15CParticleSystem
-    scene_script
-    scene_node_casts moving=15CParticleSystem
-    scene_player_casts
-    scene_other_casts
-    scene_properties
-    moving_forces reset=15CParticleSystem, halt=15CParticleSystem
-    moving_transform set=15CParticleSystem, pre=15CParticleSystem, transform=15CParticleSystem, move=15CParticleSystem
-    moving_rotate rotate=15CParticleSystem, pitch=15CParticleSystem, roll=15CParticleSystem, yaw=15CParticleSystem
-    moving_basis position=15CParticleSystem, basis=15CParticleSystem, normalize=15CParticleSystem
-    moving_light
-    moving_player
-    method Init__15CParticleSystemP12CParticleDef
-    method Reload__15CParticleSystem
-    method DeActivate__15CParticleSystem
-    method Terminate__15CParticleSystem
-    method Stop__15CParticleSystem
-    method Start__15CParticleSystem
-    method IsEternal__C15CParticleSystem
-    method IsActive__C15CParticleSystem
-    method IsDying__C15CParticleSystem
-    method IsMoving__C15CParticleSystem
-    method IsRotating__C15CParticleSystem
-    method IsDestroyable__C15CParticleSystem
-    method SetDestroyable__15CParticleSystemb
-    method GetDef__C15CParticleSystem
-    method Profile__15CParticleSystemb
-    method AsProceduralParticleSystem__15CParticleSystem
-    method AsProceduralParticleSystem__C15CParticleSystem
-    method AsMeshParticleSystem__15IParticleSystem
-    method AsMeshParticleSystem__C15IParticleSystem
-    method UseFade__C15CParticleSystem
-end_table _vt.15CParticleSystem
-
 begin_table _vt.15IParticleSystem
     scene_lifetime type=15IParticleSystem, destroy=15IParticleSystem
     scene_begin

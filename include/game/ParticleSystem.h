@@ -24,6 +24,11 @@ struct ParticleFlags {
     unsigned int unknown_low22 : 22;
 };
 class CColor;
+struct ParticleVertex {
+    CVector3 position;
+    float u, v;
+} __attribute__((aligned(16)));
+typedef char ParticleVertexStride[sizeof(ParticleVertex) == 32 ? 1 : -1];
 class CScreen;
 class CScene;
 // Offsets +56 through +143 are scoped storage views.
@@ -48,6 +53,7 @@ class CParticleSystem : public IParticleSystem {
     float fadeInScale, fadeOutScale, fadeOutOffset; // +0x164: inferred from SetupAlphaFade.
     ParticleFlags flags;
     unsigned char unknown_174[12];
+    static ParticleVertex m_PVerts[4]; // The corners of the quad that Render is writing.
     virtual ~CParticleSystem();
     virtual void MarkForDestruction(int);
     virtual void Destroy();
@@ -67,20 +73,20 @@ class CParticleSystem : public IParticleSystem {
     static void ReleaseSystem(CParticleSystem *);
     void *operator new(unsigned int, void *);
     void operator delete(void *);
-    void Start();
     void DeActivate();
     void Terminate();
-    void Stop();
-    unsigned int IsEternal() const;
-    unsigned int IsActive() const;
-    unsigned int IsDying() const;
-    unsigned int IsMoving() const;
-    unsigned int IsRotating() const;
-    unsigned int IsDestroyable() const;
-    virtual unsigned int UseFade() const;
-    void SetDestroyable(bool);
-    CProcParticleDef *GetDef() const;
-    void Profile(bool);
+    void Stop() { DeActivate(); }
+    void Start() { flags.active = 1; }
+    unsigned int IsEternal() const { return flags.eternal; }
+    unsigned int IsActive() const { return flags.active; }
+    unsigned int IsDying() const { return flags.dying; }
+    unsigned int IsMoving() const { return flags.moving; }
+    unsigned int IsRotating() const { return flags.rotating; }
+    unsigned int IsDestroyable() const { return flags.destroyable; }
+    virtual unsigned int UseFade() const { return flags.fade; }
+    void SetDestroyable(bool enabled) { flags.destroyable = enabled; }
+    CProcParticleDef *GetDef() const { return definition; }
+    void Profile(bool enabled) { flags.profile = enabled; }
     void GetLocalToWorld(CMatrix &) const;
     void SetLocalToWorld(const CMatrix &);
     void GetTMLocalToWorld(CMatrix &) const;
@@ -116,6 +122,8 @@ class CParticleSystem : public IParticleSystem {
     void GetSystemAcceleration(CVector3 &) const;
     void GetParticleAcceleration(CVector3 &) const;
     void SetSystemInitialVelocity(const CVector3 &);
+    void SetSystemAcceleration(const CVector3 &); // This and RemovedFunction are stand-ins; see particlesystem.cpp.
+    CVector3 RemovedFunction() const;
     void GetPosition(CVector3 &) const;
     void GetRightward(CVector3 &) const;
     void GetForward(CVector3 &) const;
@@ -126,8 +134,8 @@ class CParticleSystem : public IParticleSystem {
     unsigned int IsDrawEnabled() const;
     IMovingSceneNode *AsMovingNode();
     const IMovingSceneNode *AsMovingNode() const;
-    CParticleSystem *AsProceduralParticleSystem();
-    const CParticleSystem *AsProceduralParticleSystem() const;
+    CParticleSystem *AsProceduralParticleSystem() { return this; }
+    const CParticleSystem *AsProceduralParticleSystem() const { return this; }
     void Reset();
     void Halt();
 };

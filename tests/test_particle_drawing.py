@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 
 import test_explosion_grenade as ppc
+from test_procedural_particles import particle_symbols
 from test_shortlist_partials import Run
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -76,8 +77,8 @@ def draw(r, rate, active, rotate, fog, throttle, mode):
                            (192, (0, 0, 1)), (200, (0, 1, 0))]:
         r.slot(CAM_VT, offset, lambda v=values: r.wf(r.rr(4), *v))
     r.wr(addr("_7CMatrix.s_ClassInit"), 1)
-    m = json.loads(ppc.unit_manifest("particle_render").read_text())
-    externals = {k: int(v, 16) for k, v in m["externals"].items()}
+    m = json.loads(ppc.unit_manifest("particlesystem").read_text())
+    externals = dict(particle_symbols(), **{k: int(v, 16) for k, v in m["externals"].items()})
     r.wr(externals["g_bThrottleParticles.6061"], int(throttle))
     r.wf(externals["throttleThreshold.6062"], 0)
     r.wf(externals["missedFramesAverage.6063"], 0)
@@ -89,7 +90,7 @@ def draw(r, rate, active, rotate, fog, throttle, mode):
     # Keep the particle recipe accesses and the linear fog calculation in the original.
     # The longer draft overlaps the entries for GetSeed and GetLocalToWorld.
     r.at("GetLocalToWorld__C15CParticleSystemR7CMatrix", lambda: r.wf(r.rr(4), *IDENTITY))
-    for name in externals:
+    for name in m["externals"]:
         if "EAGL" in name or name.startswith("GX"):
             if name.startswith("_"):
                 continue
@@ -144,7 +145,7 @@ class ParticleDrawing(unittest.TestCase):
         for valid in (True, False):
             for moving in (True, False):
                 with self.subTest(valid=valid, moving=moving):
-                    flags, vectors = self.check_pair("particle_bounds", bounds, valid, moving)
+                    flags, vectors = self.check_pair("particlesystem", bounds, valid, moving)
                     self.assertEqual(flags, 0x20000000)
                     self.assertEqual(vectors[3::4], (17.0,) * 5)
                     if not valid:
@@ -155,7 +156,7 @@ class ParticleDrawing(unittest.TestCase):
         for args in [(2, True, False, True, False, 0), (3, False, True, False, True, 1),
                      (0, True, False, False, False, 2)]:
             with self.subTest(args=args):
-                trace, seed, distance, _, _, _ = self.check_pair("particle_render", draw, *args)
+                trace, seed, distance, _, _, _ = self.check_pair("particlesystem", draw, *args)
                 self.assertEqual(distance, (25.0,))
                 count = sum(v[3] for v in trace if v[0] == "begin")
                 self.assertEqual(count, {2: 24, 3: 8, 0: 0}[args[0]])

@@ -59,8 +59,8 @@ marked stand-ins there. That the constructors were inline is inferred, not prove
 region at `0x8027982c`, away from any file's own methods. Every volume file emits weak copies of them with its
 class table, and the literal of `GetRadius`, `-1.0f`, stayed in each file's pool. Whole files declare them as
 `weak_copies` (see [WholeFiles.md](WholeFiles.md)). For files still in parts, `IVolume.h` keeps its
-`#pragma interface`, so that a fragment does not emit them. `volume_defaults.cpp` owns the kept copies with
-`#pragma implementation`: which file they came from is unknown.
+`#pragma interface`, so that a fragment does not emit them. The linker keeps the copy of the first file that has
+one: that is `particlesystem.cpp`, whose pool also ends with the `-1.0f`. It owns the code and the table.
 
 ## World volume
 

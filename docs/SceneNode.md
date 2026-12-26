@@ -117,7 +117,7 @@ objects, and the complete rebuilt analysis image is identical.
 | `Screen` | `0x8027916c`-`0x802791e0` | 15 | 116 |
 | `Screen` | `0x80279220` | 1 | 52 |
 | `Screen` | `0x802792b4`-`0x802793ec` | 42 | 312 |
-| `moving_node_light_defaults` | `0x802797fc`-`0x8027982c` | 8 | 48 |
+| `particlesystem` | `0x802797fc`-`0x8027982c` | 8 | 48 |
 | `meshparticlesystem` | `0x80279950`-`0x80279984` | 13 | 52 |
 | `moving_node_reset` | `0x8027ab08` | 1 | 4 |
 

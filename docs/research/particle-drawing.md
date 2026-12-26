@@ -27,24 +27,14 @@ The compiler now copies zero before the lower clamp and emits the original
 and f13 at +0x54, +0x58, +0x64 and +0x6c. These four differing bytes leave
 the function at 99.354836% similarity with no linked credit.
 
-The bounds routine adapts [Frontline's CC0 particle bounds](https://github.com/kyleckroeger/moh-frontline-decomp/blob/0c72cd69ec2edfdf286e1ebfe90cb466daaca801/src/game/particlesystem.cpp#L458) by kyleckroeger and contributors. Rising Sun uses its own getters, screen tick rate, clock and flag bit 0x20000000. The vectors at +0x40 and +0x50 store the final extents, +0x60 and +0x70 cache local bounds and +0x80 holds the center. Axis extrema follow v⋅t + a⋅t² over the lifetime. The moving pass checks a second set of extrema and adds the local bounds. All 28 constant bytes verify. Register allocation, stack temporaries and floating-point scheduling differ.
+The bounds routine adapts [Frontline's CC0 particle bounds](https://github.com/kyleckroeger/moh-frontline-decomp/blob/0c72cd69ec2edfdf286e1ebfe90cb466daaca801/src/game/particlesystem.cpp#L458) by kyleckroeger and contributors. Rising Sun uses its own getters, screen tick rate, clock and flag bit 0x20000000. The vectors at +0x40 and +0x50 store the final extents, +0x60 and +0x70 cache local bounds and +0x80 holds the center. Axis extrema follow v⋅t + a⋅t² over the lifetime. The moving pass checks a second set of extrema and adds the local bounds.
 
-The renderer reads the same center and stores squared camera distance at +0x148. It uses three emission tick fields at +0x154 through +0x15c. Each emitted quad consumes eleven successive random values, including a rotation value even when rotation is disabled. The draft preserves the scale applied to alpha, the repeated last alpha endpoint, render-type blend selection and the four 32-byte slots in m_PVerts. The routine and the three getters after it are one unit, because their literals form one pool that ends at 0x80299cc0. Private state is bound to the original particlesystem.cpp file record. Member names and inline boundaries remain uncertain.
+The renderer reads the same center and stores squared camera distance at +0x148. It uses three emission tick fields at +0x154 through +0x15c. Each emitted quad consumes eleven successive random values, including a rotation value even when rotation is disabled. The draft preserves the scale applied to alpha, the repeated last alpha endpoint, render-type blend selection and the four 32-byte slots in m_PVerts. All of it is in one unit, `particlesystem`, with the file's private state and constants. Member names and inline boundaries remain uncertain.
 
 ## Pool, timing and visibility
 
-`InitClass` at 0x8005e89c links its 344 bytes in `particle_init_class`.
-It stores the screen and scene, sets the ready flag, halves the screen dimensions,
-builds 128 free links and initializes the textured drawing helper. Its literals
-end at 0x80299c3c, inside an eight-byte alignment boundary. Stopping the pool
-there would add padding over the first bounds literal. The allocation label, alignment and
-conversion constant occupy 40 bytes at 0x80299c10. The half-scale float
-has its own four-byte section at 0x80299c38. All 28 following bytes belong
-to the independent bounds comparison. The two native builds reproduce the
-full 72 bytes without overlap. The pool fixture checks all 128 links.
-`DeActivate` and `Terminate` form linked context at the start of that comparison.
-The verified code counts both once. `Create` and `BeginUpdate` are separate exact
-ranges. The latter shares its literal pool with `Draw`. See [ParticleRecipes.md](../ParticleRecipes.md).
+`InitClass` at 0x8005e89c stores the screen and scene, sets the ready flag, halves the screen dimensions,
+builds 128 free links and initializes the textured drawing helper. The pool fixture checks all 128 links.
 
 The linked visibility routine adapts [Frontline's CC0 visibility routine](https://github.com/kyleckroeger/moh-frontline-decomp/blob/0c72cd69ec2edfdf286e1ebfe90cb466daaca801/src/game/particlesystem_visible.cpp)
 by kyleckroeger and contributors. GR8E69 tests bit 31, transforms the box

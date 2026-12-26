@@ -1,12 +1,24 @@
 """Paired GR8E69 PowerPC tests for procedural particles with engine calls stubbed."""
-import json
 import unittest
 
 import test_explosion_grenade as ppc
-from test_sound_controls import Run, ROOT, addr, memory, native, trace
+from test_sound_controls import Run, addr, memory, native, trace
 
 OBJECT, DEF, VT, DATA, STORAGE = [0x10100000 + i * 0x10000 for i in range(5)]
 SYSTEM = "15CParticleSystem"
+
+
+def particle_symbols():
+    """All global addresses, and those of particlesystem.cpp's own statics: other files have some of the same names."""
+    shared, own, inside = {}, {}, False
+    for s in ppc.original.symbols():
+        if s["type"] == 4:
+            inside = s["name"] == "particlesystem.cpp"
+        elif s["section"] and s["name"] and s["binding"]:
+            shared[s["name"]] = s["address"]
+        elif s["section"] and s["name"] and inside:
+            own[s["name"]] = s["address"]
+    return {**shared, **own}
 
 
 @unittest.skipUnless(ppc.Uc, "Install Unicorn to run PowerPC checks")
@@ -49,12 +61,10 @@ class ProceduralParticles(unittest.TestCase):
             expected = [("AllocSystem__" + SYSTEM + "i", 7)]
             if storage:
                 expected += [("__nw__" + SYSTEM + "UiPv", 384, OBJECT), ("init", OBJECT, DEF)]
-            self.assertEqual(self.compare("particle_create", run), (storage, expected))
+            self.assertEqual(self.compare("particlesystem", run), (storage, expected))
 
     def test_init_class(self):
-        # Several file-local globals share their names with other units.
-        config = ROOT / "config/GR8E69/particle_init_class.json"
-        glob = {k: int(v, 16) for k, v in json.loads(config.read_text())["externals"].items()}
+        glob = particle_symbols()
 
         def run(r):
             r.wr(glob["_7CScreen.m_sWidth"], 641)
@@ -74,7 +84,7 @@ class ProceduralParticles(unittest.TestCase):
             return (r.trace, state, scales, tuple(r.rd(pool + i) for i in range(0, 20, 4)),
                     memory(r, STORAGE, 128 * 400))
 
-        calls, state, scales, pool, block = self.compare("particle_init_class", run)
+        calls, state, scales, pool, block = self.compare("particlesystem", run)
         self.assertEqual(calls, [("source/system/freepool.h:38", 51200, 1024),
                                  ("Init__Q24EAGL12DrawTextured", glob["eagl_draw_tex"])])
         self.assertEqual(state, (1, OBJECT, DATA))
@@ -119,7 +129,7 @@ class ProceduralParticles(unittest.TestCase):
         ]
         for flags, age, tick, times, calls in cases:
             with self.subTest(flags=flags, age=age, tick=tick):
-                self.assertEqual(self.compare("particlesystem_draw", run), (times, calls))
+                self.assertEqual(self.compare("particlesystem", run), (times, calls))
 
     def test_six_plane_visibility(self):
         def run(r):
@@ -142,22 +152,20 @@ class ProceduralParticles(unittest.TestCase):
 
         for which in (0, 5):
             for enabled, distance, visible in [(False, 4, 0), (True, 3, 1), (True, 2.5, 0)]:
-                status, calls = self.compare("particlesystem_visible", run)
+                status, calls = self.compare("particlesystem", run)
                 self.assertEqual(status, visible)
                 self.assertEqual(len(calls), 3 if enabled else 0)
                 if enabled:
                     self.assertEqual(calls[1], ("corners", OBJECT + 64, OBJECT + 80))
 
     def test_vertex_startup(self):
-        config = ROOT / "config/GR8E69/startup_particlesystem.json"
-        unit = json.loads(config.read_text())
-        glob = {k: int(v, 16) for k, v in unit["externals"].items()}
-        entry = unit["functions"][0]
+        glob = particle_symbols()
+        entry = "__static_initialization_and_destruction_0"
         vertices = glob["_15CParticleSystem.m_PVerts"]
 
         def run(r):
             # The initializer's private symbol is repeated in other file records.
-            r.entries[entry["name"]] = {"address": int(entry["address"], 16)}
+            r.entries[entry] = {"address": glob[entry]}
             r.u.mem_write(vertices, b"\xa5" * 128)
             r.wr(glob["_7CMatrix.s_ClassInit"], 1)
             trace(r, "__Q24EAGL12DrawTextured", 1)
@@ -169,11 +177,11 @@ class ProceduralParticles(unittest.TestCase):
                 return r.rr(3)
 
             r.at("memset", clear)
-            r.call(entry["name"], start, priority)
+            r.call(entry, start, priority)
             return r.trace, [r.rf(vertices + i * 32, 8) for i in range(4)]
 
         for start, priority in [(0, 65535), (1, 3), (1, 65535)]:
-            calls, data = self.compare("startup_particlesystem", run)
+            calls, data = self.compare("particlesystem", run)
             if start and priority == 65535:
                 self.assertEqual(calls[:1], [("__Q24EAGL12DrawTextured", glob["eagl_draw_tex"])])
                 self.assertEqual(calls[1:5], [("__Q24EAGL12DynamicModel", glob["g_EAGL_ParticleModel" + k])
