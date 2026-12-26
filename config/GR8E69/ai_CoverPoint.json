@@ -1,0 +1,184 @@
+{
+  "id": "ai_CoverPoint",
+  "source": "src/ai/CoverPoint.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800e1a44",
+      "size": 2948
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a30ac",
+      "size": 440
+    },
+    {
+      "name": ".bss",
+      "address": "0x8031cf20",
+      "size": 28,
+      "type": 8
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295a58",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "InitFlags__11CCoverPoint",
+      "address": "0x800e1a44",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "IsBlocked__11CCoverPointRC8CVector3",
+      "address": "0x800e1a54",
+      "size": 200,
+      "binding": 1
+    },
+    {
+      "name": "IsOccupied__C11CCoverPoint",
+      "address": "0x800e1b1c",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "IsValid__C11CCoverPoint",
+      "address": "0x800e1b28",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "IsAvailable__C11CCoverPoint",
+      "address": "0x800e1b38",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "GetStyle__C11CCoverPoint",
+      "address": "0x800e1b48",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "Team__C11CCoverPoint",
+      "address": "0x800e1bb0",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "GetModifiedPosition__C11CCoverPointR8CVector3",
+      "address": "0x800e1c18",
+      "size": 496,
+      "binding": 1
+    },
+    {
+      "name": "FlagAsOccupied__11CCoverPoint",
+      "address": "0x800e1e08",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "FlagAsUnoccupied__11CCoverPoint",
+      "address": "0x800e1e54",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "SetOutOfArea__11CCoverPointb",
+      "address": "0x800e1e64",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "ProvidesCover__C11CCoverPointRC8CVector3PC8CVector3PC9CAIObject",
+      "address": "0x800e1e8c",
+      "size": 684,
+      "binding": 1
+    },
+    {
+      "name": "Invalidate__11CCoverPoint",
+      "address": "0x800e2138",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "GetDirectionVector__C11CCoverPointR8CVector3",
+      "address": "0x800e2148",
+      "size": 144,
+      "binding": 1
+    },
+    {
+      "name": "GetPeekLocation__11CCoverPoint",
+      "address": "0x800e21d8",
+      "size": 332,
+      "binding": 1
+    },
+    {
+      "name": "FixHeight__11CCoverPoint",
+      "address": "0x800e2324",
+      "size": 552,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x800e254c",
+      "size": 80,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.__11CCoverPoint",
+      "address": "0x800e259c",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "g_scene": "0x803e6d90",
+    "GetPlayer__C6CScenei": "0x8014ac08",
+    "sqrtf": "0x80270538",
+    "GetFieldOffset__C13TriggerObjectPCc": "0x801227e4",
+    "GetData__C13TriggerObjecti": "0x80122820",
+    "GetPosition__C13TriggerObjectR8CVector3": "0x80122c4c",
+    "CheckCollisionLineToEnvironment__15CAIFilterGlobalRC8CVector3T1P10ISceneNodeT3": "0x800d8a84",
+    "DistanceSquaredXY__C8CVector3RC8CVector3": "0x8007be08",
+    "GetGlobalListStart__9CAIObject": "0x800d9e48",
+    "DistanceSquared__C8CVector3RC8CVector3": "0x8007bdac",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "GetMatrix__C13TriggerObjectR7CMatrix": "0x80122d30",
+    "GetCollisionDistLineToEnvironment__15CAIFilterGlobalRC8CVector3T1P15CAIFilterObjectf": "0x800d8c58",
+    "DebugMsg__FPCce": "0x80279094",
+    "SetPositionZ__13TriggerObjectf": "0x80122dd4",
+    "cosf": "0x80270840"
+  },
+  "discarded_functions": [
+    "CheckLineCollision__C11CCoverPointRC8CVector3T1R8CVector3",
+    "__11CCoverPoint"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "CoverPoint.cpp",
+  "original_file_index": 1006
+}

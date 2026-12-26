@@ -140,7 +140,7 @@ pool_\address:
 .irp addr, 8029e308, 8029eaa8, 802a13a8, 802a14d8, 802a29d8
     pool \addr, BadAlloc, Memory, Buffer, MorphOps, Volume
 .endr
-.irp addr, 802a2af0, 802a2da4, 802a30ac, 802a33d8, 802a35b4
+.irp addr, 802a2af0, 802a2da4, 802a33d8, 802a35b4
     pool \addr, BadAlloc, Memory, Buffer, MorphOps, Volume
 .endr
 .irp addr, 802a4200, 802a46d8, 802a4afc

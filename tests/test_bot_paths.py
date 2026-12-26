@@ -328,7 +328,7 @@ class BotPaths(unittest.TestCase):
             ((4, 0), 8, 2, 0), ((0, 8), 8, 2, 0), ((5, 0), 8, 2, 1), ((8, 0), -6, 2, 0),
             ((8, 0), -10, 2, 1), ((8, 0), 1, 1, 1), ((8, 0), 1, 0, 0)
         ]:
-            self.check('CoverPointProtection', run)
+            self.check('CoverPoint', run)
 
     def test_selection_types(self):
         def run(r):
@@ -540,7 +540,7 @@ class BotPaths(unittest.TestCase):
             return memory(r, OUT, 16), r.trace
 
         for ready in (0, 1):
-            self.check('CoverPointDirection', run)
+            self.check('CoverPoint', run)
 
     def test_peek_positions(self):
         def run(r):
@@ -553,4 +553,4 @@ class BotPaths(unittest.TestCase):
             return memory(r, OUT, 16)
 
         for style, expected in enumerate([(0.8, 0, 1), (0, 0.8, 1), (0, -0.8, 1)] + [(0, 0, 1.8)] * 3):
-            self.check('CoverPointPeek', run)
+            self.check('CoverPoint', run)

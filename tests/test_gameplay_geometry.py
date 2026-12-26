@@ -78,7 +78,7 @@ class GameplayGeometry(unittest.TestCase):
                 (True, [5, 1], None), (True, [5, -1, -1], None), (True, [5, -1, 1], None),
                 (True, [5, 0.5], 9.51), (True, [5, -1, 0.25], 10.26)]:
             with self.subTest(enabled=enabled, distances=distances):
-                calls, offset, guard = self.check('ai_CoverPointHeight', adjust, enabled, distances)
+                calls, offset, guard = self.check('ai_CoverPoint', adjust, enabled, distances)
                 self.assertEqual((offset, guard), (32, 1))
                 self.assertEqual(calls.count(('field', OBJ, 'AutoAdjustToGround')), 1)
                 self.assertEqual(calls.count(('GetData__C13TriggerObjecti', OBJ, 32)), 2)
