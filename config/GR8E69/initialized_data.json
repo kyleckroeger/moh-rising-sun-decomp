@@ -360,7 +360,6 @@
     ".data.g_pGeomExtMap": ["0x802c1ce8", 4],
     ".data.bReady.4954": ["0x802c1cec", 4],
     ".data._Q34EALA9Character9Animation.m_pHead": ["0x802c2150", 4],
-    ".data._Q251_GLOBAL_.N.source_Character_Choreographer.cppMLaaaa13ChoreoContext.m_uChoreoStackCount": ["0x802c2160", 4],
     ".data._49_GLOBAL_.N.__Q44EALA9Character8Skeleton9Partition.g_pCurrentPartition": ["0x802c2168", 4],
     ".data._Q34EALA9Character13PoolAllocator.m_pHead": ["0x802c21a8", 4],
     ".data.g_bBotsStartWithOneWeapon": ["0x802c238c", 4],

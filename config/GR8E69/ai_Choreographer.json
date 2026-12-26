@@ -34,6 +34,11 @@
       "size": 220
     },
     {
+      "name": ".data",
+      "address": "0x802c2160",
+      "size": 4
+    },
+    {
       "name": ".gnu.linkonce.d._vt.Q34EALA9Character13Choreographer",
       "address": "0x802e2f88",
       "size": 112,
@@ -163,8 +168,6 @@
     }
   ],
   "externals": {
-    "_Q251_GLOBAL_.N.source_Character_Choreographer.cppMLaaaa13ChoreoContext.m_uChoreoStackCount": "0x802c2160",
-    "_Q251_GLOBAL_.N.source_Character_Choreographer.cppMLaaaa13ChoreoContext.m_pChoreoStack": "0x80449d94",
     "__builtin_new": "0x801a8910",
     "_M_erase__Q24_STLt8_Rb_tree5ZPCQ44EALA9Character8Skeleton9PartitionZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextZQ44EALA9Character13Choreographer16PartitionCompareZQ24_STLt9allocator1ZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7Context": "0x8027c96c",
     "__builtin_delete": "0x801a8990",
@@ -195,5 +198,13 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "Choreographer.cpp",
-  "original_file_index": 577
+  "original_file_index": 577,
+  "source_path": "source/Character/Choreographer.cpp",
+  "compiler_process": 2332,
+  "commons": {
+    "_Q251_GLOBAL_.N.source_Character_Choreographer.cppMLaaaa13ChoreoContext.m_pChoreoStack": {
+      "address": "0x80449d94",
+      "size": 128
+    }
+  }
 }

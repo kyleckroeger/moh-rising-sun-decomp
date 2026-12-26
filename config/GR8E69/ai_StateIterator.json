@@ -1,6 +1,8 @@
 {
   "id": "ai_StateIterator",
   "source": "src/eala/StateIterator.cpp",
+  "source_path": "source/Character/StateIterator.cpp",
+  "compiler_process": 2568,
   "category": "reconstructed_game",
   "compiler_version": "3.9.3",
   "compiler_flags": [

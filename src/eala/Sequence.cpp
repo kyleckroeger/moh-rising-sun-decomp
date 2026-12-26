@@ -5,10 +5,8 @@
 
 namespace {
 static unsigned int size = 112 * sizeof(EALA::Character::Sequence);
-// The compiler makes this symbol's file tag at random, so the original one is spelled out.
-static EALA::Character::PoolAllocator g_allocator
-    __asm__("_46_GLOBAL_.N.source_Character_Sequence.cppoRaaaa.g_allocator") =
-        EALA::Character::PoolAllocator("Task Pool (Sequence)", size);
+static EALA::Character::PoolAllocator g_allocator =
+    EALA::Character::PoolAllocator("Task Pool (Sequence)", size);
 } // namespace
 
 namespace EALA {

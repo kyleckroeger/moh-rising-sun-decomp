@@ -1,6 +1,8 @@
 {
   "id": "ai_Playback",
   "source": "src/eala/Playback.cpp",
+  "source_path": "source/Character/Playback.cpp",
+  "compiler_process": 2092,
   "category": "reconstructed_game",
   "compiler_version": "3.9.3",
   "compiler_flags": [

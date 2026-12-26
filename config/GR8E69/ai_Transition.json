@@ -1,6 +1,8 @@
 {
   "id": "ai_Transition",
   "source": "src/eala/Transition.cpp",
+  "source_path": "source/Character/Transition.cpp",
+  "compiler_process": 2680,
   "category": "reconstructed_game",
   "compiler_version": "3.9.3",
   "compiler_flags": [

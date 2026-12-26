@@ -1,6 +1,8 @@
 {
   "id": "ai_Jump",
   "source": "src/eala/Jump.cpp",
+  "source_path": "source/Character/Jump.cpp",
+  "compiler_process": 2232,
   "category": "reconstructed_game",
   "compiler_version": "3.9.3",
   "compiler_flags": [

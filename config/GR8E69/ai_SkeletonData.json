@@ -185,5 +185,7 @@
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "SkeletonData.cpp",
-  "original_file_index": 585
+  "original_file_index": 585,
+  "source_path": "source/Character/SkeletonData.cpp",
+  "compiler_process": 2680
 }

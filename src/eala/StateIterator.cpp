@@ -5,10 +5,8 @@
 
 namespace {
 static unsigned int size = 64 * sizeof(EALA::Character::StateIterator);
-// The compiler makes this symbol's file tag at random, so the original one is spelled out.
-static EALA::Character::PoolAllocator g_allocator
-    __asm__("_51_GLOBAL_.N.source_Character_StateIterator.cppAPaaaa.g_allocator") =
-        EALA::Character::PoolAllocator("StateIterator Pool", size);
+static EALA::Character::PoolAllocator g_allocator =
+    EALA::Character::PoolAllocator("StateIterator Pool", size);
 } // namespace
 
 namespace EALA {

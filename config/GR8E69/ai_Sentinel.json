@@ -1,6 +1,8 @@
 {
   "id": "ai_Sentinel",
   "source": "src/eala/Sentinel.cpp",
+  "source_path": "source/Character/Sentinel.cpp",
+  "compiler_process": 2144,
   "category": "reconstructed_game",
   "compiler_version": "3.9.3",
   "compiler_flags": [

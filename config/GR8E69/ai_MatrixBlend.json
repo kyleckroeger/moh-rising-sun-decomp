@@ -1,6 +1,8 @@
 {
   "id": "ai_MatrixBlend",
   "source": "src/eala/MatrixBlend.cpp",
+  "source_path": "source/Character/MatrixBlend.cpp",
+  "compiler_process": 2208,
   "category": "reconstructed_game",
   "compiler_version": "3.9.3",
   "compiler_flags": [

@@ -1,6 +1,8 @@
 {
   "id": "ai_Turn",
   "source": "src/eala/Turn.cpp",
+  "source_path": "source/Character/Turn.cpp",
+  "compiler_process": 2600,
   "category": "reconstructed_game",
   "compiler_version": "3.9.3",
   "compiler_flags": [

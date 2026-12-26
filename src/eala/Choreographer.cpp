@@ -4,17 +4,32 @@
 #include "CRC.h"
 #include <string.h>
 #include <math.h>
-#include "ChoreoContext.h"
 #include "CharacterTasks.h"
 #include "ResourceTypes.h"
 #include "EAGLAnim/RawPoseMath.h"
 #include "PlaybackMath.h"
 
+namespace {
+// Keeps this choreographer current until all temporary references have been released.
+class ChoreoContext {
+  public:
+    ChoreoContext(EALA::Character::Choreographer *self) { m_pChoreoStack[m_uChoreoStackCount++] = self; }
+    ~ChoreoContext() { --m_uChoreoStackCount; }
+    static EALA::Character::Choreographer *Current() { return m_pChoreoStack[m_uChoreoStackCount - 1]; }
+
+  private:
+    static EALA::Character::Choreographer *m_pChoreoStack[32];
+    static unsigned int m_uChoreoStackCount;
+};
+EALA::Character::Choreographer *ChoreoContext::m_pChoreoStack[32];
+unsigned int ChoreoContext::m_uChoreoStackCount = 0;
+} // namespace
+
 namespace EALA {
 namespace Character {
 
 Choreographer *Choreographer::Current() {
-    return choreoStack[choreoStackCount - 1];
+    return ChoreoContext::Current();
 }
 
 Choreographer::Choreographer(ChoreographerClient *owner)

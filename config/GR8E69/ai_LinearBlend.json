@@ -1,6 +1,8 @@
 {
   "id": "ai_LinearBlend",
   "source": "src/eala/LinearBlend.cpp",
+  "source_path": "source/Character/LinearBlend.cpp",
+  "compiler_process": 1856,
   "category": "reconstructed_game",
   "compiler_version": "3.9.3",
   "compiler_flags": [

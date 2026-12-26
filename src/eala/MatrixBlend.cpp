@@ -7,10 +7,8 @@
 
 namespace {
 static unsigned int size = 16 * sizeof(EALA::Character::MatrixBlend);
-// The compiler makes this symbol's file tag at random, so the original one is spelled out.
-static EALA::Character::PoolAllocator g_allocator
-    __asm__("_49_GLOBAL_.N.source_Character_MatrixBlend.cppMJaaaa.g_allocator") =
-        EALA::Character::PoolAllocator("Task Pool (MatrixBlend)", size);
+static EALA::Character::PoolAllocator g_allocator =
+    EALA::Character::PoolAllocator("Task Pool (MatrixBlend)", size);
 } // namespace
 
 namespace EALA {
