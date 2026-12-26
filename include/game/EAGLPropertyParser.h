@@ -109,5 +109,26 @@ class PropertyParser {
         EAGLFree(text, textLength + 1);
     }
 };
+
+// Behind the class, because the constructor calls them: the compiler read it before their bodies.
+inline int PropertyParser::MAXINT(int a, int b) { return a >= b ? a : b; }
+
+inline char *PropertyParser::SkipDelims(char *p) {
+    while (p && *p && (*p == ';' || *p == ',' || *p == '='))
+        ++p;
+    return p;
+}
+
+inline int PropertyParser::FindTokenEnd(char *p, char *&end) {
+    while (p && *p && *p != ';' && *p != ',' && *p != '=')
+        ++p;
+    end = p;
+    if (end) {
+        int c = *end;
+        *end = 0;
+        return c;
+    }
+    return 0;
+}
 } // namespace EAGLInternal
 #endif

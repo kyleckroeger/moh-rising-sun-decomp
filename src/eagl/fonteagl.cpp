@@ -122,7 +122,7 @@ void EAGLFont::createfont(FONT *font) {
 void EAGLFont::startdraw(FONT *font) {
     FontDrawData *data = DrawData(font);
     viewport = Device::Get()->GetCurrentContext()->GetCurrentViewPort();
-    savestate.extension = GeoPrimStateExtension::gCurrentState;
+    (GeoPrimStateValues &)savestate.extension = GeoPrimStateExtension::gCurrentState;
     GeoPrimState state;
     state.SetPrimitiveType((PrimitiveType)GX_QUADS);
     state.SetCullEnable(false);

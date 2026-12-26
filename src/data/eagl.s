@@ -17,8 +17,6 @@
     end_object \label
 .endm
 
-clear_object _Q24EAGL21GeoPrimStateExtension.gCurrentState, 60
-
 # Eight generators with four word arrays and one normalization byte each.
 clear_object _Q24EAGL12TARExtension.gTexGens, 8*(4*4+1)
 

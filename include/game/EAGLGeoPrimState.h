@@ -1,6 +1,7 @@
 #ifndef GAME_EAGL_STATE_H
 #define GAME_EAGL_STATE_H
 #include "EAGLMemory.h"
+#include "VerbosityControl.h"
 #include <dolphin/gx/GXGeometry.h>
 #include <dolphin/gx/GXPixel.h>
 #include <dolphin/gx/GXCull.h>
@@ -32,8 +33,9 @@ class Colour {
 #endif
 };
 // The extension occupies 60 bytes. Descriptive fields preserve observed offsets.
-class GeoPrimStateExtension {
-  public:
+// The current state is kept in the same layout, but startup neither constructs nor destroys it, so it has a type of its own.
+// That type's name is inferred.
+struct GeoPrimStateValues {
     PrimitiveType primitive;
     DepthTestMethod depthTest;
     AlphaBlendMode blend;
@@ -45,6 +47,9 @@ class GeoPrimStateExtension {
     GXLogicOp customLogic;
     int cullOverride, zWriteOverride;
     bool alphaTest, cull, alphaWrites;
+};
+class GeoPrimStateExtension : public GeoPrimStateValues {
+  public:
     GeoPrimStateExtension();
     ~GeoPrimStateExtension();
     bool Use() const;
@@ -57,7 +62,10 @@ class GeoPrimStateExtension {
     void SetBlendMode(GXBlendMode, GXBlendFactor, GXBlendFactor, GXLogicOp);
     static unsigned int gVertexFormat, gVertexDataType;
     static bool gStateInitialized, gCullClockwise, gZWritesEnable, gColourWritesEnable;
-    static GeoPrimStateExtension gCurrentState;
+    static int gUnknown1, gUnknown2; // 0 and 4, and never used.
+    static VerbosityControl sVerbosityControl;
+    static GeoPrimStateValues gCurrentState;
+    static void UnknownProfile(); // Stand-in, see state.cpp.
 };
 // Member destruction (ABI flag 2) supports composition at offset zero.
 class GeoPrimState {

@@ -1,0 +1,301 @@
+{
+  "id": "eagl_state",
+  "source": "src/eagl/state.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-DGAME_WHOLE_FILE",
+    "-finline-functions"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801dd9bc",
+      "size": 6616
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bcd20",
+      "size": 1892
+    },
+    {
+      "name": ".data",
+      "address": "0x802ce2c8",
+      "size": 112
+    },
+    {
+      "name": ".gnu.linkonce.t.MAXINT__Q212EAGLInternal14PropertyParserii",
+      "address": "0x80292344",
+      "size": 20,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.SkipDelims__Q212EAGLInternal14PropertyParserPc",
+      "address": "0x80292358",
+      "size": 100,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.FindTokenEnd__Q212EAGLInternal14PropertyParserPcRPc",
+      "address": "0x802923bc",
+      "size": 96,
+      "target_name": ".text"
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295b88",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "RuntimeAllocGeoPrimStateConstructor__12EAGLInternalPCcPQ24EAGL13DynamicLoaderRiRbT1",
+      "address": "0x801dd9bc",
+      "size": 1600,
+      "binding": 1
+    },
+    {
+      "name": "StringToPlatformStateEnum__12EAGLInternalPCc",
+      "address": "0x801ddffc",
+      "size": 2464,
+      "binding": 1
+    },
+    {
+      "name": "SetRenderContextStates__Q24EAGL21GeoPrimStateExtension",
+      "address": "0x801de99c",
+      "size": 212,
+      "binding": 1
+    },
+    {
+      "name": "Use__CQ24EAGL21GeoPrimStateExtension",
+      "address": "0x801dea70",
+      "size": 1056,
+      "binding": 1
+    },
+    {
+      "name": "SetCurrentVertex__Q24EAGL21GeoPrimStateExtensionUiUi",
+      "address": "0x801dee90",
+      "size": 544,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x801df0b0",
+      "size": 56,
+      "binding": 0
+    },
+    {
+      "name": "RuntimeAllocGeoPrimStateDestructor__12EAGLInternalPvi",
+      "address": "0x801df0e8",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "__Q24EAGL12GeoPrimState",
+      "address": "0x801df114",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "_._Q24EAGL12GeoPrimState",
+      "address": "0x801df144",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "SetPrimitiveType__Q24EAGL12GeoPrimStateQ24EAGL13PrimitiveType",
+      "address": "0x801df198",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "GetPrimitiveType__CQ24EAGL12GeoPrimStateRQ24EAGL13PrimitiveType",
+      "address": "0x801df1c8",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "SetShading__Q24EAGL12GeoPrimStateQ24EAGL7Shading",
+      "address": "0x801df1d8",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "SetCullEnable__Q24EAGL12GeoPrimStateb",
+      "address": "0x801df1e0",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "SetDepthTestMethod__Q24EAGL12GeoPrimStateQ24EAGL15DepthTestMethod",
+      "address": "0x801df1ec",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "SetAlphaBlendMode__Q24EAGL12GeoPrimStateQ24EAGL14AlphaBlendMode",
+      "address": "0x801df1f8",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "SetAlphaTestEnable__Q24EAGL12GeoPrimStateb",
+      "address": "0x801df204",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "SetAlphaCompareValue__Q24EAGL12GeoPrimStatei",
+      "address": "0x801df210",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "SetAlphaTestMethod__Q24EAGL12GeoPrimStateQ24EAGL15AlphaTestMethod",
+      "address": "0x801df21c",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "SetTextureEnable__Q24EAGL12GeoPrimStateb",
+      "address": "0x801df228",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "SetTextureCoordType__Q24EAGL12GeoPrimStateQ24EAGL16TextureCoordType",
+      "address": "0x801df230",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "SetTransparencyMethod__Q24EAGL12GeoPrimStateQ24EAGL18TransparencyMethod",
+      "address": "0x801df238",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "GetTransparencyMethod__CQ24EAGL12GeoPrimStateRQ24EAGL18TransparencyMethod",
+      "address": "0x801df244",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "SetChromaColour__Q24EAGL12GeoPrimStateGQ24EAGL6Colour",
+      "address": "0x801df254",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "__Q24EAGL21GeoPrimStateExtension",
+      "address": "0x801df25c",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "_._Q24EAGL21GeoPrimStateExtension",
+      "address": "0x801df2a8",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "SetZWritesEnable__Q24EAGL21GeoPrimStateExtensionb",
+      "address": "0x801df2d0",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "SetCullDirection__Q24EAGL21GeoPrimStateExtensionQ24EAGL13CullDirection",
+      "address": "0x801df2f0",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "SetBlendMode__Q24EAGL21GeoPrimStateExtension12_GXBlendMode14_GXBlendFactorT210_GXLogicOp",
+      "address": "0x801df310",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "GetCurrentVertex__Q24EAGL21GeoPrimStateExtensionRUiT1",
+      "address": "0x801df32c",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "SetAttributeFormat__Q24EAGL21GeoPrimStateExtensioni7_GXAttr10_GXCompCnt11_GXCompTypeUc",
+      "address": "0x801df348",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "_GLOBAL_.I._Q24EAGL21GeoPrimStateExtension.gStateInitialized",
+      "address": "0x801df368",
+      "size": 44,
+      "binding": 0
+    },
+    {
+      "name": "MAXINT__Q212EAGLInternal14PropertyParserii",
+      "address": "0x80292344",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "SkipDelims__Q212EAGLInternal14PropertyParserPc",
+      "address": "0x80292358",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "FindTokenEnd__Q212EAGLInternal14PropertyParserPcRPc",
+      "address": "0x802923bc",
+      "size": 96,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "strlen": "0x80266b70",
+    "_12EAGLInternal.EAGLMalloc": "0x802d2e08",
+    "_12EAGLInternal.EAGLFree": "0x802d2e0c",
+    "strcpy": "0x80266a7c",
+    "strcmp": "0x802669b4",
+    "strncmp": "0x80266cf4",
+    "StringToCommonStateEnum__12EAGLInternalPCc": "0x801e8964",
+    "atoi": "0x80264f14",
+    "HandleDefaultStateProp__12EAGLInternalRQ24EAGL12GeoPrimStateRCQ212EAGLInternal8Property": "0x801e8fc4",
+    "PrintMessage__4EAGLiPCce": "0x801e8890",
+    "GXSetCullMode": "0x8024526c",
+    "GXSetZMode": "0x8024873c",
+    "GXSetColorUpdate": "0x802486e4",
+    "GXSetBlendMode": "0x80248690",
+    "GXSetZCompLoc": "0x80248770",
+    "GXSetAlphaCompare": "0x80247f04",
+    "GetAlphaWritesOverride__Q24EAGL26RenderContextExtensionBaseRQ24EAGL19AlphaWritesOverride": "0x801dd144",
+    "GXSetAlphaUpdate": "0x80248710",
+    "GXClearVtxDesc": "0x80243bf8",
+    "GXSetVtxDesc": "0x80243370",
+    "__builtin_delete": "0x801a8990",
+    "GXSetVtxAttrFmt": "0x80243c30"
+  },
+  "discarded_functions": [
+    "UnknownProfile__Q24EAGL21GeoPrimStateExtension"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "state.cpp",
+  "original_file_index": 2628
+}
