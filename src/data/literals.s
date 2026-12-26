@@ -255,9 +255,6 @@ pool 8029a7a0, BadAlloc, CrcHeader, Memory
 pool 802a78a0, BadAlloc, CrcHeader, Memory, Sphere
 pool 8029b634, BadAlloc, CharacterTypes, CrcHeader
 
-.irp addr, 802bb154
-    pool \addr, Buffer, Camera, LightBlock, Parameters, MVMatrix, ViewMatrix, LightSources, Coordinates, Colours, Normals
-.endr
 .irp addr, 802bb3c4
     pool \addr, Buffer, Camera, LightBlock, Parameters, MVMatrix, ViewMatrix, LightSources, Coordinates, Colours, Normals
 .endr
@@ -427,9 +424,6 @@ pool 802bb878, MVMatrix, ViewMatrix, LightSources, Coordinates, Normals
 .endr
 
 
-.irp addr, 802bb2c0
-    pool \addr, VertexChecks, CheckUV1
-.endr
 
 pool 802bb724, CheckCoord, CheckNormal, CheckUV0
 pool 802bb908, CheckCoord, CheckNormal, CheckUV0
@@ -441,9 +435,6 @@ pool 802bbcac, Texture, State, CheckList, CheckCoord, CheckNormal, CheckUV0
 
 
 
-.irp addr, 802bb218
-    pool \addr, UV1, State, Texture, Texture1, RenderFlags, ComputationIndex, GeomMat0, GeomMat1, CheckList
-.endr
 
 pool 802a6e28, BasicString
 pool 802a9084, BasicString, BadAlloc, Memory, Sphere, Buffer, MorphOps, Frustum, RightHand
