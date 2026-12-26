@@ -129,7 +129,7 @@ class FontAndConversions(unittest.TestCase):
             self.assertEqual(r.call(name, OBJ, frame), TABLE + index * 52)
 
     def wrap(self, wide, value, limit):
-        r = Run(self.path('ea_wordwrap_text'))
+        r = Run(self.path('ea_wordwrap'))
         r.u.mem_write(TEXT, encode(value, wide))
         r.wr(addr('_4RCMP.rcmp_sys'), 0x80001800, 0, 123)
 

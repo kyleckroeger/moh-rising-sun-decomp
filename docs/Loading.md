@@ -290,7 +290,7 @@ targets were checked against GR8E69.
 | [Font drawing and measurement](../src/ea/font_text.cpp) | `0x80293ebc` | 4 | 4,208 |
 | [Install driver extensions](../src/ea/fontdriver.cpp) | `0x802062f4` | 1 | 48 |
 | [Width tests, lengths and wrappers](../src/ea/wordwrap.cpp) | `0x801b4960` | 6 | 280 |
-| [Wrapping templates](../src/ea/wordwrap_text.cpp) | `0x80291ca0` | 6 | 1,656 |
+| [Wrapping templates](../src/ea/wordwrap.cpp) | `0x80291ca0` | 6 | 1,656 |
 | [Frame search](../src/ea/subtitle_find.cpp) | `0x801b1350` | 1 | 148 |
 | [Coordinate helper](../src/ea/subtitle_coord.cpp) | `0x801b341c` | 1 | 68 |
 
