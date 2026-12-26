@@ -25,7 +25,7 @@ int PackageInitStateCB::Callback(FEObject *object) {
 }
 
 // The pending list destructor observes a separately owned string at +0x10.
-struct FEPendingNodeView : FEMinNode { unsigned long unknown_c; char *text; };
+struct FEPendingNode : FEMinNode { unsigned long unknown_c; char *text; };
 FEPackage::FEPackage() {
     controlMask = 255;
     executing = 0;
@@ -51,8 +51,8 @@ FEPackage::~FEPackage() {
     if (resourceRequests) delete[] resourceRequests;
     if (messageTargets) delete[] messageTargets;
     if (resourceNames) delete[] resourceNames;
-    for (FEPendingNodeView *node = (FEPendingNodeView *)pendingList.RemHead(); node;
-         node = (FEPendingNodeView *)pendingList.RemHead()) {
+    for (FEPendingNode *node = (FEPendingNode *)pendingList.RemHead(); node;
+         node = (FEPendingNode *)pendingList.RemHead()) {
         if (node->text) delete[] node->text;
         delete node;
     }

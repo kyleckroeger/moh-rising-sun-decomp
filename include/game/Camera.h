@@ -1,6 +1,6 @@
 #ifndef GAME_CAMERA_H
 #define GAME_CAMERA_H
-// AI-assisted scoped reconstruction from GR8E69; see docs/Camera.md.
+// AI-assisted reconstruction from GR8E69; see docs/Camera.md.
 // Field names are descriptive. The camera slot occupies 0x2c0 bytes.
 // Only the copy constructor is declared. Unnamed storage may belong to base classes.
 #include "CMatrix.h"

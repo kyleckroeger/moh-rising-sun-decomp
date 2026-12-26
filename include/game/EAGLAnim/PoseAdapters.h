@@ -1,4 +1,4 @@
-// Scoped GR8E69 views. See docs/Animation.md.
+// AI-assisted reconstruction from GR8E69. See docs/Animation.md.
 #ifndef GAME_EAGL_ANIM_POSE_ADAPTERS_H
 #define GAME_EAGL_ANIM_POSE_ADAPTERS_H
 #include "Skeleton.h"

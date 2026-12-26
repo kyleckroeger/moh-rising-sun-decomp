@@ -1,4 +1,4 @@
-// Scoped GR8E69 view of FnEventBlender. See docs/Animation.md.
+// AI-assisted reconstruction of FnEventBlender from GR8E69. See docs/Animation.md.
 #ifndef GAME_EAGL_ANIM_EVENT_BLEND_H
 #define GAME_EAGL_ANIM_EVENT_BLEND_H
 #pragma interface

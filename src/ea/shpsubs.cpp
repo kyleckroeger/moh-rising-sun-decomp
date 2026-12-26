@@ -1,7 +1,7 @@
 // AI-assisted GR8E69 shape reconstruction. See docs/research/ea-shape.md.
-#include "EAShape.h"
+#include "ShapeFile.h"
 
-extern "C" char *SHAPE_name(void *base, int index, char *name) {
+extern "C" char *SHAPE_name(const void *base, int index, char *name) {
     int *directory = (int *)base;
     int key = 0;
     if (index < directory[2])

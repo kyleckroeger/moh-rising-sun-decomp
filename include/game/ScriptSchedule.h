@@ -1,4 +1,4 @@
-// AI-assisted scoped reconstruction from GR8E69; see docs/Script.md.
+// AI-assisted reconstruction from GR8E69; see docs/Script.md.
 #ifndef GAME_SCRIPT_SCHEDULE_H
 #define GAME_SCRIPT_SCHEDULE_H
 struct BSObject;

@@ -5,7 +5,7 @@
 #include "ScriptSystem.h"
 #include "ScriptTimers.h"
 
-static BSTimerBucketView *g_pTimerHashTable;
+static BSTimerBucket *g_pTimerHashTable;
 static BSTimerEvent_struct *g_pTimerEventArray;
 static BSTimerEvent_struct *g_pFreeTimerEventHead;
 static int g_LastHashIndex;
@@ -17,8 +17,8 @@ int BSTimerGetMemoryRequirements() { return 7104; }
 
 void BSInitTimer() {
     g_pBSTimerMemory = (unsigned char *)BSUtilGetMemory(BSTimerGetMemoryRequirements(), 0);
-    g_pTimerHashTable = (BSTimerBucketView *)g_pBSTimerMemory;
-    g_pBSTimerMemoryOffset = 120 * sizeof(BSTimerBucketView);
+    g_pTimerHashTable = (BSTimerBucket *)g_pBSTimerMemory;
+    g_pBSTimerMemoryOffset = 120 * sizeof(BSTimerBucket);
     for (int i = 0; i < 120; ++i) {
         g_pTimerHashTable[i].head = 0;
         g_pTimerHashTable[i].tail = 0;
@@ -44,7 +44,7 @@ void BSUpdateTimer(float dt) {
     int current = (int)g_CurrentTime;
     for (int i = previous + 1; i <= current; ++i) {
         if (++g_LastHashIndex == 120) g_LastHashIndex = 0;
-        BSTimerBucketView *list = g_pTimerHashTable + g_LastHashIndex;
+        BSTimerBucket *list = g_pTimerHashTable + g_LastHashIndex;
         BSTimerEvent_struct *event = list->head;
         BSTimerEvent_struct **link = &list->head;
         BSTimerEvent_struct *tail = 0;
@@ -122,7 +122,7 @@ void BSTimerRemoveDuplicateTimerInstances(BSObject *object, unsigned short numbe
     int bucket = g_LastHashIndex;
     for (int i = first; i <= last; ++i) {
         if (++bucket == 120) bucket = 0;
-        BSTimerBucketView *list = g_pTimerHashTable + bucket;
+        BSTimerBucket *list = g_pTimerHashTable + bucket;
         BSTimerEvent_struct *event = list->head;
         BSTimerEvent_struct **link = &list->head;
         BSTimerEvent_struct *tail = 0;
@@ -148,7 +148,7 @@ int BSTimerRemoveLatterTimerInstances(BSObject *object, unsigned short number, i
     int bucket = g_LastHashIndex;
     for (int i = first; i <= last; ++i) {
         if (++bucket == 120) bucket = 0;
-        BSTimerBucketView *list = g_pTimerHashTable + bucket;
+        BSTimerBucket *list = g_pTimerHashTable + bucket;
         BSTimerEvent_struct *event = list->head;
         BSTimerEvent_struct **link = &list->head;
         BSTimerEvent_struct *tail = 0;
@@ -174,7 +174,7 @@ void BSTimerRemoveTimerInstances(BSObject *object) {
     int bucket = g_LastHashIndex;
     for (int i = first; i <= last; ++i) {
         if (++bucket == 120) bucket = 0;
-        BSTimerBucketView *list = g_pTimerHashTable + bucket;
+        BSTimerBucket *list = g_pTimerHashTable + bucket;
         BSTimerEvent_struct *event = list->head;
         BSTimerEvent_struct **link = &list->head;
         BSTimerEvent_struct *tail = 0;

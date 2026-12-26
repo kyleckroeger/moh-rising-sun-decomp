@@ -9,8 +9,8 @@
 class CParticleSystem;
 class MeshParticleSystem;
 // Virtual slots 89-107, in the order of the original IParticleSystem table at
-// 0x802e2048. Return types repeat the accepted overrides' scoped choices or are
-// void placeholders. The zeroed prefix is relative to the scoped scene node.
+// 0x802e2048. Return types repeat the overrides' choices or are
+// void placeholders. The zeroed prefix is relative to the scene node.
 class IParticleSystem : public IMovingSceneNode {
   public:
     IParticleSystem();

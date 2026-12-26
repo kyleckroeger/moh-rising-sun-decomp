@@ -1,5 +1,5 @@
 #pragma interface
-// Scoped reconstructed interface of EAGLAnim::FnDeltaF1 (GR8E69 FnDeltaF1.cpp unit).
+// AI-assisted reconstruction of EAGLAnim::FnDeltaF1 (GR8E69 FnDeltaF1.cpp unit).
 //
 // Class name, method names and signatures: original mangled symbols.
 // Layout (observed by the original constructor, destructor and evaluators):

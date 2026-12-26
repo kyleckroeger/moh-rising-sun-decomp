@@ -1,4 +1,4 @@
-// CFengInterface: an FEng game interface drawing with EAGL. Scoped view; see docs/Frontend.md.
+// CFengInterface: an FEng game interface drawing with EAGL. See docs/Frontend.md.
 #ifndef GAME_FENG_INTERFACE_H
 #define GAME_FENG_INTERFACE_H
 #include "profile.h"

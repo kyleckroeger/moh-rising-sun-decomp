@@ -1,4 +1,4 @@
-// Scoped operation models, not complete historical class declarations.
+// The records that the game sorts and queues.
 // Member/helper names and source factoring are reconstruction choices; see docs/GameAlgorithms.md.
 #ifndef MOH_GAME_ALGORITHM_TYPES_H
 #define MOH_GAME_ALGORITHM_TYPES_H

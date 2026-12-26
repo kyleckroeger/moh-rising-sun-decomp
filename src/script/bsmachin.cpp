@@ -4,7 +4,7 @@
 struct BSObject;
 struct BSCode_StateTableEntry_struct;
 struct BSMachineThread_struct;
-struct BSMessageListView;
+struct BSMessageList;
 int *g_piStackTop;
 static void (*g_bocfOpCodeFuncs[33])();
 int *g_piStackBase;
@@ -17,8 +17,8 @@ static int *g_piGlobals;
 static BSCode_StateTableEntry_struct **g_ppsteStateEntries;
 BSMachineThread_struct *g_pbmtThread;
 static void *g_pObj;
-static BSMessageListView *g_MessageList;
-static BSMessageListView *g_MessageListHead;
+static BSMessageList *g_MessageList;
+static BSMessageList *g_MessageListHead;
 static unsigned char *g_pBSMachineMemory;
 static int g_pBSMachineMemoryOffset;
 static int g_iDefaultStackSize = 64;
@@ -69,7 +69,7 @@ static inline int BSInstructionArgument() {
 }
 
 int BSMachineGetMemoryRequirements() {
-    return g_iDefaultStackSize * 4 + g_iBSMessageRegistrationListSize * sizeof(BSMessageListView);
+    return g_iDefaultStackSize * 4 + g_iBSMessageRegistrationListSize * sizeof(BSMessageList);
 }
 
 int BSInitMachine() {
@@ -146,7 +146,7 @@ int BSCreateThread(BSObject *object, BSCode_struct *level, BSMachineThread_struc
     for (int i = 0; i < count; ++i) {
         BSMessageRegistration_struct *registration;
         BSMessageRegistration_struct *handler = BSRegisterMessage(&message[i], object, thread->stateId, thread, &registration);
-        BSMessageListView *entry = BSMachineGetFreeMessageList();
+        BSMessageList *entry = BSMachineGetFreeMessageList();
         entry->next = thread->messages;
         entry->registration = registration;
         entry->handler = handler;
@@ -159,9 +159,9 @@ int BSCreateThread(BSObject *object, BSCode_struct *level, BSMachineThread_struc
 }
 
 int BSDestroyThread(BSMachineThread_struct *thread) {
-    BSMessageListView *entry = thread->messages;
+    BSMessageList *entry = thread->messages;
     while (entry) {
-        BSMessageListView *next = entry->next;
+        BSMessageList *next = entry->next;
         BSMessageRemoveHandler(entry->handler);
         entry->next = g_MessageListHead;
         g_MessageListHead = entry;
@@ -179,7 +179,7 @@ int BSExecuteThread(BSObject *object, BSMachineThread_struct *thread) {
     int *savedIP;
     int *savedGlobals;
     int savedBIFIndex;
-    BSStateView **savedStates;
+    BSCode_StateTableEntry_struct **savedStates;
     void *savedObj;
 
     g_pBSObject = object;
@@ -648,11 +648,11 @@ void BSOpCodeFunc_NEXTSTATE() {
     int registerMessages = 1;
     int foundExit = 0;
     int leaveStates = depth <= g_ppsteStateEntries[thread->stateId]->depth;
-    BSEventView *event = 0;
-    BSStateView **states = thread->level->states;
+    BSCode_EventHandlerEntry_struct *event = 0;
+    BSCode_StateTableEntry_struct **states = thread->level->states;
     if (!(thread->flags & 1) && leaveStates) {
         int state = thread->stateId;
-        BSStateView *stateEntry;
+        BSCode_StateTableEntry_struct *stateEntry;
         while (state != 0xffff && !foundExit
                 && (stateEntry = states[state])->depth >= depth) {
             int eventCount = stateEntry->eventCount;
@@ -673,10 +673,10 @@ void BSOpCodeFunc_NEXTSTATE() {
         thread->flags &= ~1;
         if (thread->stateId != nextState) {
             if (leaveStates) {
-                BSMessageListView **link = &thread->messages;
-                BSMessageListView *entry = thread->messages;
+                BSMessageList **link = &thread->messages;
+                BSMessageList *entry = thread->messages;
                 while (entry) {
-                    BSMessageListView *next = entry->next;
+                    BSMessageList *next = entry->next;
                     if (entry->depth > depth
                             || (entry->depth == depth && entry->stateId != nextState)) {
                         *link = next;
@@ -704,7 +704,7 @@ void BSOpCodeFunc_NEXTSTATE() {
                     BSMessageRegistration_struct *registration;
                     BSMessageRegistration_struct *handler = BSRegisterMessage(
                         &message[i], g_pBSObject, nextState, thread, &registration);
-                    BSMessageListView *entry = BSMachineGetFreeMessageList();
+                    BSMessageList *entry = BSMachineGetFreeMessageList();
                     entry->next = thread->messages;
                     entry->registration = registration;
                     entry->handler = handler;
@@ -728,8 +728,8 @@ void BSOpCodeFunc_NEXTSTATE() {
 }
 
 int BSInitMessageFreeList() {
-    g_MessageList = reinterpret_cast<BSMessageListView *>(g_pBSMachineMemory + g_pBSMachineMemoryOffset);
-    g_pBSMachineMemoryOffset += g_iBSMessageRegistrationListSize * sizeof(BSMessageListView);
+    g_MessageList = reinterpret_cast<BSMessageList *>(g_pBSMachineMemory + g_pBSMachineMemoryOffset);
+    g_pBSMachineMemoryOffset += g_iBSMessageRegistrationListSize * sizeof(BSMessageList);
     for (int i = 0; i < g_iBSMessageRegistrationListSize - 1; ++i)
         g_MessageList[i].next = &g_MessageList[i + 1];
     g_MessageList[g_iBSMessageRegistrationListSize - 1].next = 0;
@@ -737,8 +737,8 @@ int BSInitMessageFreeList() {
     return 0;
 }
 
-BSMessageListView *BSMachineGetFreeMessageList() {
-    BSMessageListView *entry = g_MessageListHead;
+BSMessageList *BSMachineGetFreeMessageList() {
+    BSMessageList *entry = g_MessageListHead;
     if (entry)
         g_MessageListHead = entry->next;
     return entry;

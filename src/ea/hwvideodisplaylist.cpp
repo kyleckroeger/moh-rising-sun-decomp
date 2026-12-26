@@ -22,7 +22,7 @@ VIDEO_DRIVER *EAGL_VD_create(DECODER *decoder, FRAME *frame, EAGL::Device *, EAG
 }
 
 GCHW_VD::GCHW_VD(RCMP::DECODER *d, RCMP::FRAME *initial, GXRenderModeObj *mode) : VIDEO_DRIVER(d) {
-    FrameImage *image = ((FrameView *)initial)->image;
+    EAShapeChunk *image = initial->shape;
     int w = image->width;
     int h = image->height;
     renderMode = mode;
@@ -87,7 +87,7 @@ static inline void VideoVertex(float x, float y, float z, float u, float v) {
 }
 
 void GCHW_VD::iDraw() {
-    FrameImage *image = ((FrameView *)frame)->image;
+    EAShapeChunk *image = frame->shape;
     unsigned char *luma;
     if (image->flags & 0x10000000)
         luma = (unsigned char *)image + *(unsigned int *)(image + 1);

@@ -1,4 +1,4 @@
-// AI-assisted scoped reconstruction; see docs/SceneNode.md. The scene container. Included by SceneNode.h: a header of
+// AI-assisted reconstruction; see docs/SceneNode.md. The scene container. Included by SceneNode.h: a header of
 // its own so that the code its inlines generate stays apart from ISceneNode's.
 #ifndef GAME_SCENE_H
 #define GAME_SCENE_H

@@ -4,7 +4,7 @@
 #include <string.h>
 #include <dolphin/pad.h>
 
-// Scoped views of the SDK types these functions use; the SDK's os.h does not build with this compiler.
+// The SDK types these functions use; the SDK's os.h does not build with this compiler.
 typedef void *OSMessage;
 struct OSContext;
 struct OSThread { u8 unknown_0[792]; } __attribute__((aligned(8)));

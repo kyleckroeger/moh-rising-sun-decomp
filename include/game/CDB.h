@@ -1,4 +1,4 @@
-// AI-assisted scoped reconstruction from GR8E69; see docs/Collision.md. The data of a collision database, and the surface
+// AI-assisted reconstruction from GR8E69; see docs/Collision.md. The data of a collision database, and the surface
 // types read from it. The header name is a project choice.
 #ifndef GAME_CDB_H
 #define GAME_CDB_H

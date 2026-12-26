@@ -13,7 +13,7 @@ struct BSTimerEvent_struct {
     int ownsEventMemory;
     BSTimerEvent_struct *next;
 };
-struct BSTimerBucketView {
+struct BSTimerBucket {
     BSTimerEvent_struct *head;
     BSTimerEvent_struct *tail;
 };

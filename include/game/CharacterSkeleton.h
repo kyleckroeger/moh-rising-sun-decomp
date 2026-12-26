@@ -1,6 +1,6 @@
 #ifndef GAME_CHARACTER_SKELETON_H
 #define GAME_CHARACTER_SKELETON_H
-// AI-assisted scoped view of EALA::Character::Skeleton; see docs/Animation.md. The first word is the
+// AI-assisted reconstruction of EALA::Character::Skeleton; see docs/Animation.md. The first word is the
 // resource pointer the symbol Bind__...Pointer1Z...SkeletonData takes. Member names are inferred.
 #ifndef CHARACTER_SKELETON_COPY // Skeleton.cpp's copy of Partition's destructor and class table is the one that the linker kept.
 #pragma interface

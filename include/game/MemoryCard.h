@@ -1,6 +1,6 @@
 #ifndef GAME_MEMORYCARD_H
 #define GAME_MEMORYCARD_H
-// A scoped view of the memory card class. Class, method and global names come from the symbol
+// The memory card class. Class, method and global names come from the symbol
 // table. Pure-virtual slot names follow the corresponding CMemoryCardGC overrides.
 #include "EALAResource.h"
 

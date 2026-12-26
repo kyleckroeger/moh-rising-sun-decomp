@@ -3,11 +3,18 @@
 
 // RCMP, the movie player. Class and method names come from the original symbols; member names
 // follow what the code does with them. Codec slot names other than the destructor are inferred.
+struct EAShapeChunk;
+
 namespace RCMP {
 
 class DECODER;
 class STREAMER;
-class FRAME;
+// A decoded movie frame. RCMP's code shares the start of MAD_FRAME, whose string names the shape "m_Shape".
+class FRAME {
+  public:
+    int unknown00;
+    EAShapeChunk *shape;
+};
 
 // The memory hooks; a virtual table pointer follows them at +12.
 class RCMP_SYSTEM {

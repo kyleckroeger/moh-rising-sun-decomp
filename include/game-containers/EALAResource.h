@@ -1,4 +1,4 @@
-// Scoped model of the reference-counted EALA::Resource base; see docs/GameAlgorithms.md.
+// The reference-counted EALA::Resource base; see docs/GameAlgorithms.md.
 // The destructor is inline because derived destructors inline it; pragma interface keeps its weak copy out of
 // units that only use the class.
 #ifndef MOH_EALA_RESOURCE_H

@@ -739,7 +739,7 @@ void RenderContextExtension::SetVideoOrigin(int x, int y) {
 // Inferred: both places below make the picture the same way.
 static inline SHAPE *CreateBlurShape(int width, int height) {
     SHAPE *shape = SHAPE_create(width, height, 16, 0, 0, 0, 0, 0);
-    ((ShapeHeaderView *)shape)->flags |= 0x20000000;
+    ((EAShapeChunk *)shape)->flags |= 0x20000000;
     return shape;
 }
 

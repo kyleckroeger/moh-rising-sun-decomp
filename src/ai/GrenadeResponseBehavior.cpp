@@ -238,7 +238,7 @@ void CGrenadeResponseBehavior::GrenadeDestroyed(CThrownBullet *bullet) {
         CGrenadeResponseBehavior *response = *it;
         if (response->grenade != bullet)
             continue;
-        AIScriptDataView *data = (AIScriptDataView *)
+        AIScriptData *data = (AIScriptData *)
             response->aiObject->scriptObject->gameObject->GetScriptData();
         if (data->grenade == bullet)
             data->grenade = 0;

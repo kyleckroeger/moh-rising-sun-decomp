@@ -5,8 +5,8 @@
 #include "CAILocomotion.h"
 
 class CThrownBullet;
-// Scoped view of an AI object's script instance data: the move point is at +0xa4.
-struct AIScriptDataView {
+// The known part of an AI object's script instance data: the move point is at +0xa4.
+struct AIScriptData {
     unsigned char unknown00[0x5c];
     float visionRange; // +0x5c; used as the line-of-sight distance.
     unsigned char unknown60[0x84 - 0x60];

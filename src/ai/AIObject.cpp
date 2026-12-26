@@ -453,7 +453,7 @@ int CAIObject::ComputeStatusThreatValue(CAITarget *target) {
 }
 
 int CAIObject::ComputeStatusLOSValue(CAITarget *target) {
-    float range = ((AIScriptDataView *)scriptObject->gameObject->GetScriptData())->visionRange;
+    float range = ((AIScriptData *)scriptObject->gameObject->GetScriptData())->visionRange;
     bool crouching = false;
     CAIObject *object = target->aiObject;
     if (object) {

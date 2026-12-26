@@ -1,4 +1,4 @@
-// AI-assisted scoped reconstruction from GR8E69; see docs/LightVolumes.md and
+// AI-assisted reconstruction from GR8E69; see docs/LightVolumes.md and
 // docs/Collision.md.
 #ifndef GAME_VOLUME_H
 #define GAME_VOLUME_H

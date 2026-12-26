@@ -2,10 +2,8 @@
 // Function names come from the symbol table; member names are inferred.
 #ifndef GAME_SHAPE_FILE_H
 #define GAME_SHAPE_FILE_H
-class SHAPE;
-extern "C" char *SHAPE_name(void *shape, int index, char *name);
-extern "C" int SHAPE_depth(void *shape);
-extern "C" int SHAPE_size(void *shape);
+#include "EAShape.h"
+extern "C" char *SHAPE_name(const void *file, int index, char *name);
 
 struct ShapeFile {
     unsigned char unknown00[8];

@@ -15,16 +15,15 @@
 struct MATRIX4;
 class CAnimatedVolume;
 class CScreen;
-namespace EAGL { class Transform; }
+namespace EAGL { class Transform; class Model; }
 namespace EALA { namespace Character { struct CollisionData; } }
 enum EAnimCallback { AnimCallbackUnknown = 0 };
 
 #ifndef GAME_ANIMATION_TYPES
 // The part of EALA::Character::Mesh that those files read; CharacterMesh.h needs the containers. Names descriptive.
-struct StaticMeshPart;
 struct CharacterMeshView {
     unsigned char unknown_0[12];
-    StaticMeshPart *part; // +0xc
+    EAGL::Model *part; // +0xc
     unsigned char unknown_10[0x30 - 0x10];
     int noSortedPass; // +0x30; the second draw command is queued only while this is zero.
 };

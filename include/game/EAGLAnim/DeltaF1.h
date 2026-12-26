@@ -1,4 +1,4 @@
-// Scoped reconstructed interface of the DeltaF1 memory-mapped animation layout.
+// AI-assisted reconstruction of the DeltaF1 memory-mapped animation layout.
 //
 // Every offset below is read directly by the original FnDeltaF1 functions:
 //   +4  unsigned short *mDofIdxs      (lwz 4;  dof indices, divided by 12 for bone)

@@ -4,14 +4,14 @@
 
 #include "RealPrint.h"
 
-struct PrintChannelView {
+struct PrintChannel {
     const char* name;
     unsigned int enabled : 1;
     unsigned int group : 1;
     unsigned int flags : 30;
 };
 
-extern PrintChannelView PRINTchannellist[64];
+extern PrintChannel PRINTchannellist[64];
 extern int PRINTinitialized;
 extern "C" void PRINT_setchannelstate(PRINTCHANNEL, int);
 extern "C" void PRINT_setdevicestate(PRINTDEVICE, int);

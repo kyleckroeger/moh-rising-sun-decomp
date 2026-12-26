@@ -4,7 +4,7 @@
 #include "DebugMsg.h"
 #include "StringCRC.h"
 
-// Scoped storage views reconstructed from GR8E69. Member names are descriptive;
+// AI-assisted reconstruction from GR8E69. Member names are descriptive;
 // the serialized records have variable tails. See docs/FlexProp.md.
 struct FlexPropField {
     int crc;
@@ -20,7 +20,6 @@ class FlexPropClassFormat {
     int count;
     FlexPropField fields[0];
 };
-typedef FlexPropClassFormat FlexPropClassView; // Earlier descriptive view name.
 class FlexPropFormat {
   public:
     char *name;

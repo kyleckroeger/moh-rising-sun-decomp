@@ -222,7 +222,7 @@ void TARConstructor(void *data, DynamicLoader *loader, const char *) {
         const SHAPE *palette;
         FindShape(palette, loader, clutName);
         if (palette) {
-            unsigned char format = ShapeHeader(palette).format;
+            unsigned char format = ShapeHeader(palette).type;
             if (format < '0' || format > '2')
                 palette = SHAPE_clut(palette);
         }
@@ -291,7 +291,7 @@ int TARExtension::InitFromShape(const SHAPE *input) {
                            (ShapeHeader(shape).height & (ShapeHeader(shape).height - 1))))
         numMipmaps = 1;
     usesPalette = false;
-    switch ((unsigned int)ShapeHeader(shape).format) {
+    switch ((unsigned int)ShapeHeader(shape).type) {
     case 16:
         format = GX_TF_I4;
         break;
@@ -422,7 +422,7 @@ void TARExtension::Use(GXTexMapID unit, unsigned int paletteId) {
     }
     GXLoadTexObj(&texture, unit);
     const SHAPE *clut = SHAPE_clut(shape);
-    if (clut && ShapeHeader(clut).format == 51) {
+    if (clut && ShapeHeader(clut).type == 51) {
         GXTlutObj second;
         const void *pixels = ShapePixels(clut);
         unsigned short count = ShapeHeader(clut).width;
@@ -473,7 +473,7 @@ bool TAR::SwapShape(const SHAPE *shape) {
 bool TARExtension::SetClut(const SHAPE *clut) {
     if (usesPalette && clut) {
         GXTlutFmt format;
-        switch ((unsigned int)ShapeHeader(clut).format) {
+        switch ((unsigned int)ShapeHeader(clut).type) {
         case 49:
             format = GX_TL_RGB565;
             break;

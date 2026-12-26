@@ -10,8 +10,6 @@
 #include "GameSettings.h"
 extern "C" float atan2f(float, float);
 int CalculateAzimuth(const CVector3 &, const CPlayerObject *);
-// A player is a scene node; the shared CPlayerObject view declares no base class.
-static inline const ISceneNode *PlayerNode(const CPlayerObject *player) { return (const ISceneNode *)player; }
 
 void SceneNodeSoundEmitter::SetSceneNode(ISceneNode *sceneNode) {
     node.Assign(sceneNode);
@@ -31,9 +29,9 @@ float SceneNodeSoundEmitter::GetDistance() const {
         CVector3 listener;
         node->GetPosition(position);
         if (g_bInMultiplayerMode)
-            PlayerNode(g_scene.FindClosestPlayer(position))->GetPosition(listener);
+            g_scene.FindClosestPlayer(position)->GetPosition(listener);
         else
-            PlayerNode(g_scene.GetPlayer(0))->GetPosition(listener);
+            g_scene.GetPlayer(0)->GetPosition(listener);
         position -= listener;
         distance = sqrtf(position.LengthSquared());
     }
@@ -63,9 +61,9 @@ float PositionSoundEmitter::GetDistance() const {
     CVector3 listener;
     CVector3 position(x, y, z);
     if (g_bInMultiplayerMode)
-        PlayerNode(g_scene.FindClosestPlayer(position))->GetPosition(listener);
+        g_scene.FindClosestPlayer(position)->GetPosition(listener);
     else
-        PlayerNode(g_scene.GetPlayer(0))->GetPosition(listener);
+        g_scene.GetPlayer(0)->GetPosition(listener);
     listener -= position;
     return sqrtf(listener.LengthSquared());
 }

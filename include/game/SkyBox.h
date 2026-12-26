@@ -1,6 +1,6 @@
 #ifndef SKYBOX_H
 #define SKYBOX_H
-// A scoped view of the sky box, a single scene node holding one static mesh.
+// The sky box, a single scene node holding one static mesh.
 // Method names come from the original symbols; member names follow the code.
 #include "CMatrix.h"
 #include "ISceneNode.h"

@@ -11,7 +11,7 @@ static void PRINT_debuggerfunc(PRINTCHANNEL, const char* text) {
     OSReport("%s", text);
 }
 
-PrintDeviceView PRINTdevicelist[8] = {
+PrintDevice PRINTdevicelist[8] = {
     {""},
     {"print console", PRINT_debuggerfunc},
     {"debugger", PRINT_debuggerfunc},

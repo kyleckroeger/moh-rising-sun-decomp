@@ -5,6 +5,7 @@
 #include <string.h>
 
 /* inferred: a stream request (state, type, file size) */
+// Not the REQUESTSTRUCTtag of hlafile.cpp: the symbols give two different types this name.
 struct REQUESTSTRUCTtag {
     int index;
     int state;

@@ -5,13 +5,13 @@
 enum PRINTCHANNEL {};
 enum PRINTDEVICE {};
 
-struct PrintDeviceView {
+struct PrintDevice {
     const char* name;
     void (*print)(PRINTCHANNEL, const char*);
     unsigned int enabled : 1;
     unsigned int flags : 31;
 };
 
-extern PrintDeviceView PRINTdevicelist[8];
+extern PrintDevice PRINTdevicelist[8];
 
 #endif

@@ -9,7 +9,7 @@ struct CardHandle;
 class CStaticScreen;
 class CShippingCheats;
 class CScreenEAGL;
-struct GameFlowView;
+struct GameFlow;
 extern CScreenEAGL g_screen;
 
 #include "profile.h"
@@ -302,7 +302,7 @@ CardHandle g_hMemoryCard;
 CStaticScreen g_StaticScreen;
 CShippingCheats g_cheats;
 CScreenEAGL g_screen((EScreenWidth)640, (EFrameFormat)2, (EDepthFormat)1);
-GameFlowView g_GameFlow;
+GameFlow g_GameFlow;
 
 static unsigned char headerMem[4160];
 void MohLoaderGc::LoadModule(const char *name) {

@@ -1,4 +1,4 @@
-// AI-assisted scoped reconstruction from GR8E69; see docs/Collision.md. The
+// AI-assisted reconstruction from GR8E69; see docs/Collision.md. The
 // header name is a project choice.
 // 32 bytes (CVolSphere::Create allocates 32). The radius at +12 and center at
 // +16 are established by GetRadius/SetRadius and GetExtents; +4 is unknown.

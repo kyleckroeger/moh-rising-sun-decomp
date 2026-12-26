@@ -569,7 +569,7 @@ int GCDriver::FindFirst(const CardID &card, FindInfoStruct *info) {
     return FindNext();
 }
 int GCDriver::FindNext() {
-    static CARDStatView statInfo;
+    static CARDStat statInfo;
     while (findInfo->index <= 126) {
         int result;
         do {

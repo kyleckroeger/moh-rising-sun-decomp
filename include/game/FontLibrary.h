@@ -1,6 +1,6 @@
 #ifndef GAME_FONT_LIBRARY_H
 #define GAME_FONT_LIBRARY_H
-// The FONT library's record, a scoped view, and its text entry points. Member names follow what the code does with them.
+// The FONT library's record and its text entry points. Member names follow what the code does with them.
 
 struct FONT {
     unsigned char unknown00[10];

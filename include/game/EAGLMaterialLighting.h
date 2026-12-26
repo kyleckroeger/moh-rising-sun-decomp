@@ -1,4 +1,4 @@
-// Scoped lighting storage used by the mesh block-4 comparisons.
+// The lighting storage that the mesh drawing code reads.
 // Offsets follow target accesses; this is not a complete historical light class.
 // See docs/Rendering.md. No rendering implementation is imported.
 #ifndef GAME_EAGL_MATERIAL_LIGHTING_H

@@ -1,6 +1,6 @@
 #ifndef CHARACTERSHADOW_H
 #define CHARACTERSHADOW_H
-// A scoped view of a character's projected shadow. Method names come from the original symbols;
+// A character's projected shadow. Method names come from the original symbols;
 // member names follow what the code does with them, and the table pointer is at +36.
 class CDrawContext;
 class CAnimObject;

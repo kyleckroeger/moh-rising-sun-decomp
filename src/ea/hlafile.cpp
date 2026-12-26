@@ -19,6 +19,7 @@
 
 extern FILESYSOPTS gFileSysOpts;
 
+// Not the REQUESTSTRUCTtag of stream.cpp: the symbols give two different types this name.
 struct REQUESTSTRUCTtag {
     int id;
     REQUESTSTRUCTtag* next;

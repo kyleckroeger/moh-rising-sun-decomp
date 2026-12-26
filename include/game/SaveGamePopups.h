@@ -1,4 +1,4 @@
-// The memory card popups: screens run from inside the save and load flow. Scoped view; see docs/Frontend.md.
+// The memory card popups: screens run from inside the save and load flow. See docs/Frontend.md.
 #ifndef GAME_SAVE_GAME_POPUPS_H
 #define GAME_SAVE_GAME_POPUPS_H
 #pragma interface

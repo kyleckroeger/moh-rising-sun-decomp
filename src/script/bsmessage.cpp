@@ -9,7 +9,7 @@
 
 BSMessageEventMap g_message_to_event_map;
 int g_iBSMessageRegistrationListSize;
-static BSMessageQueueEntryView g_MessageQueue[1024];
+static BSMessageQueueEntry g_MessageQueue[1024];
 static int g_MessageQueueHead = 0;
 static int g_MessageQueueTail = 0;
 static BSMessageRegistration_struct **g_MessageRegistrationArray;
@@ -236,7 +236,7 @@ int BSMessageQueueMessage(BSObject *sender, BSObject *target, TriggerObject *nat
     int next = g_MessageQueueTail + 1;
     if (next < 1024 ? g_MessageQueueHead == next : g_MessageQueueHead == 0)
         return 12;
-    BSMessageQueueEntryView *entry = &g_MessageQueue[g_MessageQueueTail];
+    BSMessageQueueEntry *entry = &g_MessageQueue[g_MessageQueueTail];
     BSObject *receiver = BSGetObjectByIndex(registration->objectIndex);
     entry->sender = sender;
     entry->target = target;
@@ -252,10 +252,10 @@ int BSMessageQueueMessage(BSObject *sender, BSObject *target, TriggerObject *nat
 }
 
 void BSMessageProcessSingleMessageInQueue() {
-    BSMessageQueueEntryView *entry = &g_MessageQueue[g_MessageQueueHead];
+    BSMessageQueueEntry *entry = &g_MessageQueue[g_MessageQueueHead];
     g_MessageQueueHead = g_MessageQueueHead + 1 < 1024 ? g_MessageQueueHead + 1 : 0;
     if (entry->receiverIdentity == entry->receiver->queueIdentity) {
-        BSMessageListView *current = FindCurrentMessageListEntry(entry->thread, entry->message);
+        BSMessageList *current = FindCurrentMessageListEntry(entry->thread, entry->message);
         int execute = 0;
         if (current) {
             if (current->stateId != entry->stateId) execute = (current->handler->message->flags >> 1) & 1;
@@ -329,8 +329,8 @@ int BSMessageIsGroupCategoryMember(TriggerObject *first, TriggerObject *second, 
     return 0;
 }
 
-BSMessageListView *FindCurrentMessageListEntry(BSMachineThread_struct *thread, BSCode_MessageHandlerEntry_struct *message) {
-    BSMessageListView *entry = thread->messages;
+BSMessageList *FindCurrentMessageListEntry(BSMachineThread_struct *thread, BSCode_MessageHandlerEntry_struct *message) {
+    BSMessageList *entry = thread->messages;
     while (entry) {
         BSCode_MessageHandlerEntry_struct *current = entry->handler->message;
         if (current->flags & 4) return 0;

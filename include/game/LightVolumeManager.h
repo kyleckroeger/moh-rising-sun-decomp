@@ -1,4 +1,4 @@
-// AI-assisted scoped reconstruction; see docs/LightVolumes.md.
+// AI-assisted reconstruction; see docs/LightVolumes.md.
 #ifndef MOH_LIGHTVOLUMEMANAGER_H
 #define MOH_LIGHTVOLUMEMANAGER_H
 #include "BPD.h"

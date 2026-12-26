@@ -1,4 +1,4 @@
-// AI-assisted reconstruction from GR8E69. Fragments of the original PolemineBehavior.cpp;
+// AI-assisted reconstruction from GR8E69. The original PolemineBehavior.cpp;
 // method names come from the symbol table, member names are inferred.
 #include "profile.h"
 #include <map>

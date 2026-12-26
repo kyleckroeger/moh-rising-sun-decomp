@@ -1,4 +1,4 @@
-// AI-assisted scoped reconstruction from GR8E69.
+// AI-assisted reconstruction from GR8E69.
 #ifndef GAME_MEM_STACK_H
 #define GAME_MEM_STACK_H
 extern "C" void *DWI_alloc(const char *, int, int);

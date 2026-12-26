@@ -3,6 +3,7 @@
 // CreateKorM and the last from CreateE; what each kind of frame means is inferred from those names.
 #include "RcmpMadCodec.h"
 #include "EACore.h"
+#include "EAShape.h"
 
 void MAD_initdecode(const unsigned short *, int, int);
 void MAD_decodemacroblock(const unsigned char *, const unsigned char *, const unsigned char *, unsigned char *,
@@ -16,23 +17,7 @@ static unsigned int GetChunkType(RCMP::CHUNK *chunk) {
     return 0x4d41446b;
 }
 
-struct MAD_SHAPE {
-    unsigned char kind;
-    unsigned char unknown01[3];
-    short width;  // +0x04
-    short height; // +0x06
-    unsigned char unknown08[4];
-    unsigned int flags; // +0x0c
-    int pixelOffset;    // +0x10
-};
-
 static inline int ReadLong(const unsigned char *bytes) { return bytes[3] << 24 | bytes[2] << 16 | bytes[1] << 8 | bytes[0]; }
-
-static inline unsigned char *ShapePixels(MAD_SHAPE *shape) {
-    if (shape->flags & 0x10000000)
-        return (unsigned char *)shape + shape->pixelOffset;
-    return (unsigned char *)shape + 16;
-}
 
 // A new link holds 3, a destroyed one 7 and a removed one 11, as markers.
 struct FrameLink {
@@ -68,10 +53,8 @@ struct FrameList : FrameLink {
     }
 };
 
-class MAD_FRAME {
+class MAD_FRAME : public RCMP::FRAME {
   public:
-    int unknown00;
-    MAD_SHAPE *shape;
     FrameLink link; // +0x08
     int refs;       // +0x10
     MAD_FRAME(unsigned int, unsigned int);
@@ -93,9 +76,9 @@ static inline MAD_FRAME *FrameOf(FrameLink *link) { return link ? (MAD_FRAME *)(
 MAD_FRAME::MAD_FRAME(unsigned int width, unsigned int height) {
     refs = 0;
     unknown00 = 1;
-    shape = (MAD_SHAPE *)RCMP::rcmp_sys.allocate("MAD_FRAME::m_Shape", (width * ((height << 1) + height) >> 1) + 16, 0, 16, (int)RCMP::rcmp_sys.field8);
+    shape = (EAShapeChunk *)RCMP::rcmp_sys.allocate("MAD_FRAME::m_Shape", (width * ((height << 1) + height) >> 1) + 16, 0, 16, (int)RCMP::rcmp_sys.field8);
     MEM_fill(shape, 0, 16);
-    shape->kind = 108;
+    shape->type = 108;
     shape->width = width;
     shape->height = height;
 }
@@ -179,7 +162,7 @@ RCMP::FRAME *MAD_CODEC_INTERNAL::DecodeChunk(RCMP::CHUNK *chunk) {
     unsigned char *lastU = 0;
     unsigned char *lastV = 0;
     if (held) {
-        lastY = ShapePixels(held->shape);
+        lastY = (unsigned char *)ChunkPixels(held->shape);
         int chromaEnd = 5 * height;
         lastU = lastY + width * height;
         lastV = lastY + width * chromaEnd / 4;
@@ -205,7 +188,7 @@ RCMP::FRAME *MAD_CODEC_INTERNAL::DecodeChunk(RCMP::CHUNK *chunk) {
     }
     if (GetChunkType(chunk) == 0x4d41446b) {
         if (held)
-            ReleaseFrame((RCMP::FRAME *)held);
+            ReleaseFrame(held);
         held = 0;
         result = CreateKorM();
         MAD_initdecode((const unsigned short *)(header + 24), 0, (signed char)header[21]);
@@ -216,7 +199,7 @@ RCMP::FRAME *MAD_CODEC_INTERNAL::DecodeChunk(RCMP::CHUNK *chunk) {
         result = CreateE();
         MAD_initdecode((const unsigned short *)(header + 24), 1, (signed char)header[21]);
     }
-    unsigned char *newY = ShapePixels(result->shape);
+    unsigned char *newY = (unsigned char *)ChunkPixels(result->shape);
     int chromaEnd = 5 * height;
     unsigned char *newU = newY + width * height;
     unsigned char *newV = newY + width * chromaEnd / 4;
@@ -230,12 +213,12 @@ RCMP::FRAME *MAD_CODEC_INTERNAL::DecodeChunk(RCMP::CHUNK *chunk) {
     }
     if (GetChunkType(chunk) == 0x4d41446d) {
         if (held)
-            ReleaseFrame((RCMP::FRAME *)held);
+            ReleaseFrame(held);
         held = result;
     } else if (GetChunkType(chunk) == 0x4d41446b) {
         held = result;
     }
-    return (RCMP::FRAME *)result;
+    return result;
 }
 
 RCMP::FRAME *MAD_CODEC_INTERNAL::GetFrame(unsigned int wanted) {
@@ -264,7 +247,7 @@ RCMP::FRAME *MAD_CODEC_INTERNAL::GetFrame(unsigned int wanted) {
         return result;
     }
     if (held) {
-        ReleaseFrame((RCMP::FRAME *)held);
+        ReleaseFrame(held);
         held = (MAD_FRAME *)current;
     }
     return 0;

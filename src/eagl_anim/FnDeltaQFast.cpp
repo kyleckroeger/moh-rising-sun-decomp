@@ -1,4 +1,4 @@
-// Scoped target reconstruction; names adapted from CC0 nfsmw.
+// AI-assisted reconstruction; names adapted from CC0 nfsmw.
 // See docs/Animation.md and src/eagl_anim/NOTICE for evidence and limits.
 #pragma implementation "FnDeltaQFast.h"
 #include "EAGLAnim/FnDeltaQFast.h"

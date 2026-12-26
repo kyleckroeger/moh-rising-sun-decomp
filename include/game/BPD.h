@@ -1,7 +1,7 @@
 #ifndef GAME_BPD_H
 #define GAME_BPD_H
 
-// Scoped GameCube storage views for conversion and pointer setup. Verified array
+// The GameCube storage used by conversion and pointer setup. Verified array
 // strides are documented in docs/BPD.md; other prefixes are not allocation types.
 // Opaque prefixes and gaps must not be assigned an inferred historical type.
 struct BPDPathFindingNode;

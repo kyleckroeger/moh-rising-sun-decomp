@@ -1,4 +1,4 @@
-// AI-assisted scoped views from the two RenderImage methods. See docs/Frontend.md.
+// AI-assisted reconstruction from the two RenderImage methods. See docs/Frontend.md.
 #ifndef GAME_FENG_IMAGE_H
 #define GAME_FENG_IMAGE_H
 #include "FengInterface.h"

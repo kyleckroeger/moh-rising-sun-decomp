@@ -229,7 +229,7 @@ bool CMoviePlayer::Play(char *filename, bool (*poll)(CMoviePlayer *)) {
         player->SetVol((int)(settings->profiles[settings->profileIndex[0]].volumeA * 127.0f));
         player->Pause();
         SetSpeed(0.0f);
-        FrameImage *image = ((FrameView *)frame)->image;
+        EAShapeChunk *image = frame->shape;
         float movieWidth = image->width;
         float movieHeight = image->height;
         float xScale = width / movieWidth;

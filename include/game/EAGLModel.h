@@ -50,7 +50,7 @@ class Model {
     unsigned int unknown08;
     MATRIX4 transform; // +0x0c
     COORD4 scale, translation;
-    unsigned char unknown6c[32];
+    COORD4 boxMin, boxMax; // +0x6c; three components are used.
     COORD3 boundCenter; // +0x8c
     float boundRadius;  // +0x98
     int groupCount;

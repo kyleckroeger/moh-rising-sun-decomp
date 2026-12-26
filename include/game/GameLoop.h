@@ -1,4 +1,4 @@
-// AI-assisted GR8E69 reconstruction. Scoped loading views, see docs/GameLoop.md.
+// AI-assisted GR8E69 reconstruction of level loading; see docs/GameLoop.md.
 #ifndef GAME_GAME_LOOP_H
 #define GAME_GAME_LOOP_H
 #include "GameSettings.h"
@@ -10,14 +10,14 @@ class CWorldObject;
 extern CWorldObject *g_pWorld;
 
 // g_GameLoop is a separate 20-byte object from g_GameFlow and g_LoopState.
-struct GameLoopView {
+struct GameLoop {
     int fixup;
     int unknown04;
     float progress;
     char *label;
     int state;
 };
-extern GameLoopView g_GameLoop;
+extern GameLoop g_GameLoop;
 struct FixupCallback {
     int background;
     void (*run)();

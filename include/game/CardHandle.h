@@ -3,7 +3,7 @@
 #define GAME_CARD_HANDLE_H
 #include "MemoryCard.h"
 
-// Scoped view of the single reference around g_hMemoryCard.
+// The single reference around g_hMemoryCard.
 // EALA::Resource::field_00 is decremented to decide whether to delete.
 struct CardHandle {
     CMemoryCard *card;

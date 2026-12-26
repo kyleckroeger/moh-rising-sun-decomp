@@ -31,7 +31,7 @@ struct ParticleVertex {
 typedef char ParticleVertexStride[sizeof(ParticleVertex) == 32 ? 1 : -1];
 class CScreen;
 class CScene;
-// Offsets +56 through +143 are scoped storage views.
+// Known members are at +56 through +143.
 // UseFade is the only virtual slot (108) this class adds.
 class CParticleSystem : public IParticleSystem {
   public:

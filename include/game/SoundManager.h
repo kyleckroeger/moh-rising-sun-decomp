@@ -1,4 +1,4 @@
-// AI-assisted scoped reconstruction from GR8E69; see docs/Sound.md and docs/Script.md.
+// AI-assisted reconstruction from GR8E69; see docs/Sound.md and docs/Script.md.
 #ifndef GAME_SOUND_MANAGER_H
 #define GAME_SOUND_MANAGER_H
 // Keep out-of-line constructors and virtual tables in their original units.
@@ -37,7 +37,7 @@ class cSoundBussMan {
     void AddActiveBusses(cSoundBuss *);
     void ApplyActiveBusses(SoundEntry *);
 };
-// Scoped view of a sound entry: data through +0xd4, then the table pointer.
+// A sound entry: data through +0xd4, then the table pointer.
 class SoundEntry {
   public:
     unsigned short field_00;
@@ -238,7 +238,7 @@ class BankMan {
     int GetBankHandle(SoundEntryBank &);
 };
 
-// Scoped view of the original 0x8700-byte g_SoundMan object (class cSoundMan).
+// The original 0x8700-byte g_SoundMan object (class cSoundMan).
 // Member names are descriptive and inferred from the loaders and stream code.
 // The two 8-byte row tables are bounded by their neighbors (4096 and 50 entries).
 class cSoundMan {
@@ -325,7 +325,6 @@ class cSoundMan {
     SoundSchedule &GetSchedule() { return schedule; }
 };
 typedef char cSoundManSizeCheck[sizeof(cSoundMan) == 0x8700 ? 1 : -1];
-typedef cSoundMan SoundManagerView;
 extern cSoundMan g_SoundMan;
 
 class TriggerObject;

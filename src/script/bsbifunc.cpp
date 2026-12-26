@@ -735,7 +735,7 @@ static BSSchedule g_PositionSchedule;
 static BSSchedule g_CheckObjectsInsideRangeSchedule_Secondary;
 static BSSchedule g_CheckObjectsOutsideRangeSchedule_Secondary;
 static PopUpMessage g_popUpMessage;
-BSBuiltinView *g_pBuiltInFunctions;
+BuiltInFunctionStruct_ *g_pBuiltInFunctions;
 PopUpMessageHandler *g_pPopUpMessageHandler;
 int g_CurrentHintPrompts[20];
 int g_iCurrentBIFIndex;
@@ -761,7 +761,7 @@ unsigned int AssetCRC(char *name) {
 struct BuiltinData {
     int unknown; // The loader leaves the first word untouched.
     int version, checksum, count;
-    BSBuiltinView *functions;
+    BuiltInFunctionStruct_ *functions;
 };
 
 static inline bool IsMissionOneLevel16() {
@@ -778,7 +778,7 @@ int BSInitBIFuncs() {
     ChangeEndian(data->checksum);
     ChangeEndian(data->count);
     ChangeEndian(data->functions);
-    BSBuiltinView *functions = (BSBuiltinView *)((char *)data + (int)data->functions);
+    BuiltInFunctionStruct_ *functions = (BuiltInFunctionStruct_ *)((char *)data + (int)data->functions);
     for (int i = 0; i < data->count; ++i) {
         ChangeEndian(functions[i].crc);
         ChangeEndian(functions[i].field08);
@@ -796,7 +796,7 @@ int BSInitBIFuncs() {
         DebugMsg("  Scripts need to be rebuilt or the engine needs to be built with a new bsstruct.h\n");
     }
     // Re-read the offset after converting the records and reporting any diagnostics.
-    data->functions = (BSBuiltinView *)((char *)data + (int)data->functions);
+    data->functions = (BuiltInFunctionStruct_ *)((char *)data + (int)data->functions);
     g_pBuiltInFunctions = data->functions;
     g_pNumBuiltInFunctions = data->count;
     for (int i = 0; i < data->count; ++i)
@@ -1506,7 +1506,7 @@ void BIFunc_Soldier_AICollisionTest(int **stack, void *) {
 
 // Copies the point into the script data, then has locomotion track that copy.
 void SetMovePoint(EMovePointType type, ISceneNode *node, CVector3 &point, float arrival) {
-    AIScriptDataView *data = (AIScriptDataView *)((BSObject *)node->GetScriptObject())->gameObject->GetScriptData();
+    AIScriptData *data = (AIScriptData *)((BSObject *)node->GetScriptObject())->gameObject->GetScriptData();
     data->movePoint.x = point.x;
     data->movePoint.y = point.y;
     data->movePoint.z = point.z;
@@ -1689,7 +1689,7 @@ void BIFunc_AISetMovePointOnOther(int **stack, void *) {
 void BIFunc_AIStartMovePointWalk(int **stack, void *object) {
     CAIObject *ai = ((ISceneNode *)object)->GetAIObject();
     CVector3 point;
-    AIScriptDataView *data = (AIScriptDataView *)((BSObject *)((ISceneNode *)object)->GetScriptObject())->gameObject->GetScriptData();
+    AIScriptData *data = (AIScriptData *)((BSObject *)((ISceneNode *)object)->GetScriptObject())->gameObject->GetScriptData();
     point.Set(data->movePoint.x, data->movePoint.y, data->movePoint.z);
     ai->locomotion.StartWalkToArbitraryPoint(point);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].stackAdjustment;
@@ -1735,7 +1735,7 @@ void BIFunc_AIGetDistanceToMovePoint(int **stack, void *object) {
 
 void BIFunc_AIGetPanAngleToMovePoint(int **stack, void *object) {
     ISceneNode *node = (ISceneNode *)object;
-    AIScriptDataView *data = (AIScriptDataView *)((BSObject *)node->GetScriptObject())->gameObject->GetScriptData();
+    AIScriptData *data = (AIScriptData *)((BSObject *)node->GetScriptObject())->gameObject->GetScriptData();
     CVector3 target(data->movePoint.x, data->movePoint.y, data->movePoint.z);
     CVector3 position;
     node->GetPosition(position);
@@ -1822,7 +1822,7 @@ int SetUpGrenadeShot(EGrenadeThrow type, ISceneNode *node) {
     // GR8E69 copies this slot even when no throw was tried.
     float result;
     int selected = ChooseThrow(ai, type, result);
-    AIScriptDataView *data = (AIScriptDataView *)((BSObject *)node->GetScriptObject())->gameObject->GetScriptData();
+    AIScriptData *data = (AIScriptData *)((BSObject *)node->GetScriptObject())->gameObject->GetScriptData();
     data->grenadeShot = result;
     return selected;
 }
@@ -3362,7 +3362,7 @@ void GetObjInfo(int kind, BSObject *target, float input, ISceneNode *self, bool 
     case 20: {
         CVector3 right;
         BSObject *script = (BSObject *)self->GetScriptObject();
-        AIScriptDataView *data = (AIScriptDataView *)script->gameObject->GetScriptData();
+        AIScriptData *data = (AIScriptData *)script->gameObject->GetScriptData();
         self->GetPosition(origin);
         point.x = data->movePoint.x;
         point.y = data->movePoint.y;
@@ -3785,7 +3785,7 @@ void BIFunc_StopCurrentVoice(int **stack, void *object) {
     int result = 1;
     CSoldierObject *soldier = ((ISceneNode *)object)->AsSoldierObject();
     if (soldier && soldier->voiceHandle != -12) {
-        SoundManagerView *manager = &g_SoundMan;
+        cSoundMan *manager = &g_SoundMan;
         manager->schedule.RemoveSound(soldier->voiceHandle);
         soldier->voiceHandle = -12;
     }
@@ -4319,7 +4319,7 @@ void BIFunc_Soldier_RemoveVocal(int **stack, void *) {
 }
 
 void BIFunc_ActivateSoundBuss(int **stack, void *) {
-    SoundManagerView *manager = &g_SoundMan;
+    cSoundMan *manager = &g_SoundMan;
     int *args = *stack - g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     manager->schedule.ActivateBuss(args[1]);
 }
@@ -4328,7 +4328,7 @@ void BIFunc_EndSound(int **stack, void *) {
     int *args = *stack - g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     int sound = args[1];
     if (sound > 0) {
-        SoundManagerView *manager = &g_SoundMan;
+        cSoundMan *manager = &g_SoundMan;
         manager->schedule.RemoveSound(sound);
     }
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].stackAdjustment;
@@ -5290,7 +5290,7 @@ void BIFunc_SetGrenadeSlot(int **stack, void *object) {
             break;
         }
     }
-    AIScriptDataView *data = (AIScriptDataView *)
+    AIScriptData *data = (AIScriptData *)
         ((BSObject *)((ISceneNode *)object)->GetScriptObject())->gameObject->GetScriptData();
     data->grenadeSlot = slot;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].stackAdjustment;

@@ -1,4 +1,4 @@
-// Scoped observer/target operation models; see docs/GameAlgorithms.md.
+// The observer and target types; see docs/GameAlgorithms.md.
 // ObserverLinkBase, ObserverLink and ObserverHead are
 // descriptive reconstruction types, not recovered original class names.
 #ifndef MOH_TARGET_CONTAINER_TYPES_H

@@ -1,6 +1,6 @@
 #ifndef GAME_HEADSUPDISPLAY_H
 #define GAME_HEADSUPDISPLAY_H
-// A scoped view of the heads-up display for state updates and drawing. Names of the class, methods
+// The heads-up display. Names of the class, methods
 // and the InterfaceState enum come from the symbol table; member names are inferred from use.
 #include "Color.h"
 #include "SceneNode.h"

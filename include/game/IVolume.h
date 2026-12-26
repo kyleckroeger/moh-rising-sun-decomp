@@ -1,4 +1,4 @@
-// AI-assisted scoped reconstruction from GR8E69; see docs/Collision.md. The header
+// AI-assisted reconstruction from GR8E69; see docs/Collision.md. The header
 // name is a project choice. Every IVolume virtual is inline: the original emits them
 // together in table order, as one group outside any .cpp's own methods.
 #ifndef GAME_IVOLUME_H

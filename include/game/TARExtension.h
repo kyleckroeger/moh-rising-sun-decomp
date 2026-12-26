@@ -4,17 +4,9 @@
 #include "VerbosityControl.h"
 #include "EAGLDynamicLoader.h"
 #include <dolphin/gx/GXTexture.h>
-class SHAPE;
-// The first 16 bytes are a header view, not the full variable-sized SHAPE.
-struct ShapeHeaderView {
-    unsigned char format;
-    unsigned char unknown_1[3];
-    short width, height;
-    unsigned int unknown_8;
-    unsigned int flags;
-};
-static inline const ShapeHeaderView &ShapeHeader(const SHAPE *shape) {
-    return *(const ShapeHeaderView *)shape;
+#include "EAShape.h"
+static inline const EAShapeChunk &ShapeHeader(const SHAPE *shape) {
+    return *(const EAShapeChunk *)shape;
 }
 static inline const void *ShapePixels(const SHAPE *shape) {
     const char *base = (const char *)shape;
@@ -22,7 +14,6 @@ static inline const void *ShapePixels(const SHAPE *shape) {
         return base + *(const int *)(base + 16);
     return base + 16;
 }
-extern "C" const SHAPE *SHAPE_clut(const SHAPE *);
 namespace EAGL {
 enum ClampMode { CM_CLAMP, CM_WRAP, CM_MIRROR, CLAMP_MODE_0 = CM_CLAMP };
 enum FilterMode { FM_POINT = 1, FM_BILINEAR = 2, FM_ANISOTROPIC = 3, FILTER_MODE_2 = FM_BILINEAR };

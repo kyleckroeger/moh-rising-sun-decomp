@@ -1,7 +1,7 @@
 #ifndef GAME_PARTICLE_CLOCK_H
 #define GAME_PARTICLE_CLOCK_H
 
-// Scoped static interface; no complete CPSManager storage declaration.
+// The static interface of CPSManager; its storage is not declared.
 class IParticleSystem;
 class CScreen;
 class CScene;

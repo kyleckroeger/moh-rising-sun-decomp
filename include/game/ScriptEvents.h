@@ -3,7 +3,7 @@
 #include "ScriptRuntime.h"
 #include "ScriptPool.h"
 
-// Scoped runtime storage. Field names are descriptive; unknown bytes remain opaque.
+// The runtime storage of the event system. Field names are descriptive; unknown bytes remain opaque.
 struct BSEventRecord_struct {
     BSObject *object;
     BSMachineThread_struct *thread;
@@ -18,12 +18,12 @@ struct BSEventRecord_struct {
     unsigned short declaredState;
     unsigned char unknown26[2];
 };
-struct BSEventBucketView {
+struct BSEventBucket {
     BSEventRecord_struct *head;
     BSEventRecord_struct *tail;
 };
-struct BSEventModuleView {
-    BSEventBucketView *buckets;
+struct BSEventModule {
+    BSEventBucket *buckets;
     BSEventRecord_struct *records;
     BSEventRecord_struct *freeHead;
     BSEventRecord_struct *pendingHead;
@@ -35,13 +35,13 @@ struct BSEventModuleView {
     unsigned char *memory;
     int memoryOffset;
 };
-struct BSEventMemoryView {
+struct BSEventMemory {
     unsigned char payload[32];
     int referenceCount;
 };
 typedef char BSEventRecordSizeCheck[sizeof(BSEventRecord_struct) == 40 ? 1 : -1];
-typedef char BSEventModuleSizeCheck[sizeof(BSEventModuleView) == 44 ? 1 : -1];
-typedef char BSEventMemorySizeCheck[sizeof(BSEventMemoryView) == 36 ? 1 : -1];
+typedef char BSEventModuleSizeCheck[sizeof(BSEventModule) == 44 ? 1 : -1];
+typedef char BSEventMemorySizeCheck[sizeof(BSEventMemory) == 36 ? 1 : -1];
 extern BSUtilObjectInstanceMemoryAllocator g_pMemBlockAllocator;
 extern void *BSUtilGetMemory(int, int);
 extern "C" void DWI_charfill(void *, int, int);

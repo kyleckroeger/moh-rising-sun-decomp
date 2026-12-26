@@ -1,4 +1,4 @@
-// AI-assisted scoped view of EALA::Character::SkeletonData; see docs/Animation.md. Member names are inferred.
+// AI-assisted reconstruction of EALA::Character::SkeletonData; see docs/Animation.md. Member names are inferred.
 #ifndef GAME_CHARACTER_SKELETON_DATA_H
 #define GAME_CHARACTER_SKELETON_DATA_H
 #pragma interface

@@ -1,4 +1,4 @@
-// The shell's package handlers; scoped views, see docs/Frontend.md.
+// The shell's package handlers; see docs/Frontend.md.
 #ifndef GAME_PACKAGE_HANDLERS_H
 #define GAME_PACKAGE_HANDLERS_H
 #pragma interface

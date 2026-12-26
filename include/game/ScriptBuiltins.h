@@ -1,7 +1,7 @@
 #ifndef GAME_SCRIPT_BUILTINS_H
 #define GAME_SCRIPT_BUILTINS_H
 
-// Scoped view of the 16-byte GameCube runtime table, not the on-disc format.
+// An entry of the 16-byte GameCube runtime table, not the on-disc format.
 // Names for accessed fields are reconstruction choices; unknown bytes stay opaque.
 struct BuiltInFunctionStruct_ {
     void (*function)(int **, void *);
@@ -12,12 +12,11 @@ struct BuiltInFunctionStruct_ {
     unsigned char unknown0e[2];
 };
 
-typedef BuiltInFunctionStruct_ BSBuiltinView;
 
 class PopUpMessageHandler;
 
 // Defined by bsbifunc.cpp, which stores them in this order.
-extern BSBuiltinView *g_pBuiltInFunctions;
+extern BuiltInFunctionStruct_ *g_pBuiltInFunctions;
 extern PopUpMessageHandler *g_pPopUpMessageHandler;
 extern int g_CurrentHintPrompts[20];
 extern int g_iCurrentBIFIndex;

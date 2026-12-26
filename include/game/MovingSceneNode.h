@@ -1,4 +1,4 @@
-// AI-assisted scoped reconstruction; see docs/SceneNode.md. Included by SceneNode.h: a header of its own so that
+// AI-assisted reconstruction; see docs/SceneNode.md. Included by SceneNode.h: a header of its own so that
 // each class's table has one owner (#pragma implementation works per header).
 #ifndef GAME_MOVING_SCENE_NODE_H
 #define GAME_MOVING_SCENE_NODE_H

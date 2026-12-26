@@ -1,4 +1,4 @@
-// AI-assisted scoped reconstruction from GR8E69; see docs/Bullets.md.
+// AI-assisted reconstruction from GR8E69; see docs/Bullets.md.
 #ifndef GAME_BULLET_H
 #define GAME_BULLET_H
 #include "SceneNode.h"
@@ -80,7 +80,7 @@ inline void CBullet::SetDamage(float) {}
 inline void CBullet::SetBlastRadius(float) {}
 inline void CBullet::SetExplosionParticleSystem(unsigned long, CBullet::EXPLOSION_PARTICLE_TYPE) {}
 
-// Scoped record views: only the fields the accessors read are named.
+// The property records: only the fields the accessors read are named.
 struct ProjectileBulletProperties_struct {
     unsigned int crc;      // +0x00; searched by CBulletFactory::GetBulletByCRC.
     float weight;          // +0x04; returned by CBulletFactory::GetBulletWeight; the speed scale in Init.
@@ -210,7 +210,7 @@ class CThrownBullet : public CBullet {
     unsigned int unknown_low : 24;
     int impactCount; // +0x260; PlayBackgroundImpactSound increments this before checking its limit.
     // Four observed slots at +0x264..+0x270, initialized by CThrownBullet::Init.
-    // This remains a scoped view, not a complete object allocation.
+    // The complete size of the object is not established.
     unsigned long explosionParticleSystems[4];
 
     virtual EClsnId GetCollisionId() const;

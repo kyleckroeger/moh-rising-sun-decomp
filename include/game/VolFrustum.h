@@ -1,6 +1,6 @@
 #ifndef GAME_VOL_FRUSTUM_H
 #define GAME_VOL_FRUSTUM_H
-// AI-assisted scoped view of CVolFrustum; see docs/Rendering.md. Create allocates 304 bytes. The
+// AI-assisted reconstruction of CVolFrustum; see docs/Rendering.md. Create allocates 304 bytes. The
 // bounding sphere's center at +64 and radius at +272 come from the sphere-delegating tests.
 #include "Sphere.h"
 #include "Frustum.h"

@@ -9,7 +9,7 @@
 #include "FreePool.h"
 #include "MeshParticle.h"
 
-// Scoped view: offsets are those the reconstructed methods touch. Bases are inferred from the table.
+// Offsets are those the methods touch. Bases are inferred from the table.
 struct MeshParticleFlags {
     unsigned int destroyable : 1;
     unsigned int eternal : 1;

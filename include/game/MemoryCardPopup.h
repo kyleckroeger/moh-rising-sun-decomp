@@ -1,4 +1,4 @@
-// The memory card message box. Scoped view; see docs/Frontend.md.
+// The memory card message box. See docs/Frontend.md.
 #ifndef GAME_MEMORY_CARD_POPUP_H
 #define GAME_MEMORY_CARD_POPUP_H
 #pragma interface

@@ -127,7 +127,7 @@ void CFont::DrawText(float x, float y, const char *text) {
     FONT_drawtexta(handle, drawX, drawY, (const unsigned char *)text);
 }
 
-// A fragment of the original font.cpp: formatted drawing and the justification adjustment. Names come from the symbol
+// Formatted drawing and the justification adjustment. Names come from the symbol
 // table.
 void CFont::DrawTextF(float x, float y, const char *format, ...) {
     char text[1024];
@@ -182,7 +182,7 @@ void CFont::GetRenderedSize(const char *text, float &width, float &height) {
     height += top;
 }
 
-// A fragment of the original font.cpp: moving a text position by its justification flags. Names come from the symbol
+// Moving a text position by its justification flags. Names come from the symbol
 // table; what the flag bits mean is inferred from the code.
 void CFont::ComputeJustification(float &x, float &y, const char *text) {
     float width, height;

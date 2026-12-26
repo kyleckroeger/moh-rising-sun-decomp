@@ -1,6 +1,6 @@
 #ifndef GAME_PROJECTOR_H
 #define GAME_PROJECTOR_H
-// AI-assisted scoped view of CProjector; see docs/Rendering.md. Method names come from the symbol
+// AI-assisted reconstruction of CProjector; see docs/Rendering.md. Method names come from the symbol
 // table; member names are inferred from use and only the touched offsets are established.
 #include "SceneNode.h"
 #include "CMatrix.h"

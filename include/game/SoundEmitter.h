@@ -1,4 +1,4 @@
-// AI-assisted scoped reconstruction from GR8E69; see docs/Sound.md.
+// AI-assisted reconstruction from GR8E69; see docs/Sound.md.
 #ifndef GAME_SOUND_EMITTER_H
 #define GAME_SOUND_EMITTER_H
 

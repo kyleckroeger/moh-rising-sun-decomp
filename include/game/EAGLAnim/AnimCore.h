@@ -1,4 +1,4 @@
-// Scoped reconstructed interface of the EAGLAnim base declarations used by the animation fragments.
+// AI-assisted reconstruction of the EAGLAnim base declarations.
 //
 // Evidence policy: class names, method names and signatures come from the
 // original GR8E69 mangled symbols (namespace EAGLAnim). Member offsets come from

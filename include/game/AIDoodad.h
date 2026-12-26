@@ -1,4 +1,4 @@
-// AI-assisted scoped reconstruction from GR8E69, with Medal of Honor: Frontline's
+// AI-assisted reconstruction from GR8E69, with Medal of Honor: Frontline's
 // doodads as a semantic reference. Class and method names are original symbols;
 // member names are descriptive. Filter classes declare only what the doodads call.
 #ifndef GAME_AI_DOODAD_H

@@ -1,4 +1,4 @@
-// AI-assisted scoped reconstruction from GR8E69; see docs/Collision.md. The
+// AI-assisted reconstruction from GR8E69; see docs/Collision.md. The
 // header name is a project choice.
 // The table keeps CVolSphere's visibility, extents and radius entries, and
 // TestCollision(const CAnimatedVolume &) on a sphere forwards to the sphere test

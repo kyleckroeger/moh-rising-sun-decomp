@@ -1,4 +1,4 @@
-// AI-assisted scoped views; see docs/Animation.md. What a choreographer needs of the object it drives. The classes
+// AI-assisted reconstruction; see docs/Animation.md. What a choreographer needs of the object it drives. The classes
 // stay apart from ResourceTypes.h so that an animated object can derive from them without the containers.
 #ifndef MOH_CHOREOGRAPHER_CLIENT_H
 #define MOH_CHOREOGRAPHER_CLIENT_H

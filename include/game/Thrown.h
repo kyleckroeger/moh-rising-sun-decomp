@@ -1,4 +1,4 @@
-// AI-assisted scoped reconstruction from GR8E69; see docs/Bullets.md.
+// AI-assisted reconstruction from GR8E69; see docs/Bullets.md.
 #ifndef GAME_THROWN_H
 #define GAME_THROWN_H
 #include "CVector3.h"

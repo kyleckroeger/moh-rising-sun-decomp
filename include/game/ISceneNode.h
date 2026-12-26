@@ -1,4 +1,4 @@
-// AI-assisted scoped reconstruction; see docs/SceneNode.md. The scene node interface alone, for files such as skybox.cpp
+// AI-assisted reconstruction; see docs/SceneNode.md. The scene node interface alone, for files such as skybox.cpp
 // that do not hold the strings of the scene's containers; SceneNode.h adds the moving nodes and the scene.
 #ifndef MOH_ISCENENODE_H
 #define MOH_ISCENENODE_H

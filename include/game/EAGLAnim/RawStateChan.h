@@ -1,4 +1,4 @@
-// Scoped target interface; reference names adapted from CC0 nfsmw.
+// AI-assisted reconstruction; reference names adapted from CC0 nfsmw.
 // See docs/Animation.md and src/eagl_anim/NOTICE for evidence and limits.
 #ifndef MOH_RAWSTATECHAN_H
 #define MOH_RAWSTATECHAN_H

@@ -1,4 +1,4 @@
-// Scoped reconstructed interface of the DeltaF3 memory-mapped animation layout (GR8E69).
+// AI-assisted reconstruction of the DeltaF3 memory-mapped animation layout (GR8E69).
 //
 // Offsets read by the original FnDeltaF3 functions (including 0x801f330c):
 //   DeltaF3 header: +4 dofIdxs*, +8 times*, +12 numFrames(u16), +14 numBones(u16),

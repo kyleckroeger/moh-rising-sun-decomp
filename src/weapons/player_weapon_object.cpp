@@ -261,7 +261,7 @@ void CPlayerWeaponObject::DrawWeapon(CDrawContext &context, void **parameters) {
             context.modelView = &world;
             CStaticMesh *mesh = (CStaticMesh *)flash->model;
             if (mesh) {
-                StaticMeshPart **parts = mesh->mesh->parts;
+                EAGL::Model **parts = mesh->mesh->models;
                 for (int i = 0; i < 2; ++i) {
                     if (parts[i]) {
                         void *data[4] = {mesh, (void *)3, 0, (void *)i};

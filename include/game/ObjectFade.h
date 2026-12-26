@@ -1,4 +1,4 @@
-// AI-assisted scoped reconstruction from GR8E69; see docs/SceneObjects.md. The fade every static object and soldier
+// AI-assisted reconstruction from GR8E69; see docs/SceneObjects.md. The fade every static object and soldier
 // embeds. Method names are original; member names are descriptive.
 #ifndef GAME_OBJECT_FADE_H
 #define GAME_OBJECT_FADE_H

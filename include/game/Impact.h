@@ -1,4 +1,4 @@
-// AI-assisted scoped reconstruction from GR8E69; see docs/Bullets.md. A melee blow, made on the stack by scripts and weapons.
+// AI-assisted reconstruction from GR8E69; see docs/Bullets.md. A melee blow, made on the stack by scripts and weapons.
 #ifndef GAME_IMPACT_H
 #define GAME_IMPACT_H
 #include "HitByBulletInfo.h"

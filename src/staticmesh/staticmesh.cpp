@@ -372,15 +372,15 @@ void CStaticMesh::InitClass(CScreen *screen) {
 void CStaticMesh::GetCenter(CVector3 &center) const {
     const StaticMesh *m = mesh;
     if (m->part0) {
-        const StaticMeshPart *part = m->part0;
-        center.x = part->center[0];
-        center.y = part->center[1];
-        center.z = part->center[2];
+        const EAGL::Model *part = m->part0;
+        center.x = part->boundCenter.x;
+        center.y = part->boundCenter.y;
+        center.z = part->boundCenter.z;
     } else if (m->part1) {
-        const StaticMeshPart *part = m->part1;
-        center.x = part->center[0];
-        center.y = part->center[1];
-        center.z = part->center[2];
+        const EAGL::Model *part = m->part1;
+        center.x = part->boundCenter.x;
+        center.y = part->boundCenter.y;
+        center.z = part->boundCenter.z;
     }
 }
 
@@ -393,7 +393,7 @@ void CStaticMesh::GetBasis(CVector3 &right, CVector3 &up, CVector3 &front) const
     // Missing parts supply neutral extrema for the union of the two boxes.
     Bounds min0, max0, min1, max1;
     if (mesh->part0) {
-        const StaticMeshPart *part = mesh->part0;
+        const EAGL::Model *part = mesh->part0;
         Bounds &firstMinimum = min0;
         firstMinimum.x = part->boxMin.x;
         firstMinimum.y = part->boxMin.y;
@@ -410,7 +410,7 @@ void CStaticMesh::GetBasis(CVector3 &right, CVector3 &up, CVector3 &front) const
         max0.z = -kLimit;
     }
     if (mesh->part1) {
-        const StaticMeshPart *part = mesh->part1;
+        const EAGL::Model *part = mesh->part1;
         min1.x = part->boxMin.x;
         min1.y = part->boxMin.y;
         min1.z = part->boxMin.z;
@@ -470,10 +470,10 @@ void CStaticMesh::RebindAnimatedTextures() {
     }
 }
 
-static inline void GetSphereCenter(COORD3 &center, const StaticMeshPart &part) {
-    center.x = part.center[0];
-    center.y = part.center[1];
-    center.z = part.center[2];
+static inline void GetSphereCenter(COORD3 &center, const EAGL::Model &part) {
+    center.x = part.boundCenter.x;
+    center.y = part.boundCenter.y;
+    center.z = part.boundCenter.z;
 }
 
 // The depth of a point in view space.
@@ -502,7 +502,7 @@ void CStaticMesh::Draw(CDrawContext &context, int, unsigned int, ERenderBins bin
         command.parameters[1] = (void *)mode;
         context.AddCommand(bin0, command);
     }
-    StaticMeshPart *part = mesh->part1;
+    EAGL::Model *part = mesh->part1;
     if (part) {
         COORD3 center;
         GetSphereCenter(center, *part);
@@ -562,11 +562,11 @@ unsigned int CStaticMesh::IsDrawEnabled() const {
 int CStaticMesh::IsVisible(CDrawContext &context) const {
     bool visible = false;
     if (mesh) {
-        StaticMeshPart *part = mesh->part0;
+        EAGL::Model *part = mesh->part0;
         if (part) {
             COORD3 center;
             GetSphereCenter(center, *part);
-            bool hit = context.IsSphereInView(*(const CVector3 *)&center, part->radius) != 0;
+            bool hit = context.IsSphereInView(*(const CVector3 *)&center, part->boundRadius) != 0;
             visible = hit;
         }
         if (mesh) {
@@ -574,7 +574,7 @@ int CStaticMesh::IsVisible(CDrawContext &context) const {
             if (part) {
                 COORD3 center;
                 GetSphereCenter(center, *part);
-                visible = (visible != 0) | (context.IsSphereInView(*(const CVector3 *)&center, part->radius) != 0);
+                visible = (visible != 0) | (context.IsSphereInView(*(const CVector3 *)&center, part->boundRadius) != 0);
             }
         }
     }

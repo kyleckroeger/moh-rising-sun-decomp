@@ -264,17 +264,17 @@ static inline void Scale(MeshParticleColor &out, const MeshParticleColor &v, flo
 
 static inline void MeshBounds(const StaticMesh *mesh, float *center, float &radius) {
     if (mesh->part0) {
-        StaticMeshPart *part = mesh->part0;
-        center[0] = part->center[0];
-        center[1] = part->center[1];
-        center[2] = part->center[2];
-        radius = part->radius;
+        EAGL::Model *part = mesh->part0;
+        center[0] = part->boundCenter.x;
+        center[1] = part->boundCenter.y;
+        center[2] = part->boundCenter.z;
+        radius = part->boundRadius;
     } else if (mesh->part1) {
-        StaticMeshPart *part = mesh->part1;
-        center[0] = part->center[0];
-        center[1] = part->center[1];
-        center[2] = part->center[2];
-        radius = part->radius;
+        EAGL::Model *part = mesh->part1;
+        center[0] = part->boundCenter.x;
+        center[1] = part->boundCenter.y;
+        center[2] = part->boundCenter.z;
+        radius = part->boundRadius;
     }
 }
 

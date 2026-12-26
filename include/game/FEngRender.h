@@ -1,4 +1,4 @@
-// What FEng's two game interfaces keep per object while drawing. Scoped view; see docs/Frontend.md.
+// What FEng's two game interfaces keep per object while drawing. See docs/Frontend.md.
 #ifndef GAME_FENG_RENDER_H
 #define GAME_FENG_RENDER_H
 #include "FEColor.h"

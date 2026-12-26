@@ -1,6 +1,6 @@
 // Adapted from the CC0 NFS Most Wanted reconstruction; see docs/Animation.md.
 // Names of members are descriptive reference names. Only the accessed storage
-// and original method interfaces needed by these fragments are represented.
+// and original method interfaces needed here are represented.
 #ifndef MOH_EAGLANIM_DELTACHAN_H
 #define MOH_EAGLANIM_DELTACHAN_H
 

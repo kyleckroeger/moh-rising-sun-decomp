@@ -1,7 +1,7 @@
 #ifndef GAME_FOG_H
 #define GAME_FOG_H
 
-// AI-assisted scoped storage view from GR8E69; see docs/Script.md.
+// AI-assisted reconstruction from GR8E69; see docs/Script.md.
 // The two planes are inferred from Frontline's CFog and from the two w components that the constructor sets. The other
 // member names are descriptive.
 #include "Color.h"

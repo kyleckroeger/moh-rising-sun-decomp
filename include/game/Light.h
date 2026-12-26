@@ -1,4 +1,4 @@
-// AI-assisted scoped reconstruction from GR8E69; see docs/LightVolumes.md.
+// AI-assisted reconstruction from GR8E69; see docs/LightVolumes.md.
 #ifndef GAME_LIGHT_H
 #define GAME_LIGHT_H
 #pragma interface
@@ -87,7 +87,7 @@ class CPropertyAnimLight : public CLight {
 class CInstancedAnimLight;
 typedef FreePool<CPropertyAnimLight> AnimLightPool;
 
-// Scoped view: registered patterns at +0x38/+0x3c, the scene at +0x40, and pools at +0x44
+// Registered patterns at +0x38/+0x3c, the scene at +0x40, and pools at +0x44
 // (instanced lights) and +0x58 (property lights).
 class CAnimLightManager : public ISceneNode {
   public:

@@ -1,4 +1,4 @@
-// Scoped property-reader views adapted from the CC0 Frontline reconstruction.
+// Property readers adapted from the CC0 Frontline reconstruction.
 // GR8E69 evidence and provenance: docs/research/broad-source-sweep.md.
 #ifndef GAME_PROPERTY_READERS_H
 #define GAME_PROPERTY_READERS_H

@@ -18,15 +18,6 @@ template <class T> class allocator;
 template <class T, class Allocator> class vector;
 }
 
-// A mesh part's bounding data within the loaded file.
-struct StaticMeshPart {
-    unsigned char unknown00[108];
-    CVector3 boxMin;     // +0x6c, three floats used
-    CVector3 boxMax;     // +0x7c, three floats used
-    float center[3];     // +0x8c
-    float radius;        // +0x98
-};
-
 
 // A mesh file's image, read in place.
 struct StaticMesh {
@@ -42,11 +33,10 @@ struct StaticMesh {
     } blocks[2]; // The files of the two models.
     union {
         struct {
-            StaticMeshPart *part0; // +0x20
-            StaticMeshPart *part1; // +0x24
+            EAGL::Model *part0; // +0x20
+            EAGL::Model *part1; // +0x24
         };
-        StaticMeshPart *parts[2]; // Indexed by CPlayerWeaponObject::DrawWeapon.
-        EAGL::Model *models[2];   // StaticMeshPart is a view of a model's bounds.
+        EAGL::Model *models[2]; // Indexed by CPlayerWeaponObject::DrawWeapon.
     };
     EALA::Resource::Pointer<EALA::EAGLLoader> loaders[2]; // +0x28
     int nodeCount;                                        // +0x30

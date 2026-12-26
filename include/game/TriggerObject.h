@@ -1,4 +1,4 @@
-// AI-assisted scoped reconstruction from GR8E69; see docs/TriggerObject.md.
+// AI-assisted reconstruction from GR8E69; see docs/TriggerObject.md.
 #ifndef GAME_TRIGGER_OBJECT_H
 #define GAME_TRIGGER_OBJECT_H
 #include "CVector3.h"
@@ -15,7 +15,7 @@ struct TriggerObjectFlags {
     unsigned int mgUsed : 1;       // Bit 0: MarkMGAsUsed / IsMGUsed.
 };
 
-// Scoped view: the flags word, script object at +4 and the properties at +8. Other storage is unknown.
+// Known members: the flags word, script object at +4 and the properties at +8. Other storage is unknown.
 class CMatrix;
 class TriggerObject {
   public:
@@ -57,7 +57,7 @@ class TriggerObject {
 };
 
 // A pair of a machine gun's waypoint and the gun itself. Names are descriptive.
-struct MGTriggerEntryView {
+struct MGTriggerEntry {
     TriggerObject *sourceTrigger;
     TriggerObject *positionTrigger;
     unsigned int unknown08;
@@ -66,7 +66,7 @@ struct MGTriggerEntryView {
 // Defined in propdat.cpp.
 extern unsigned int g_pNumTriggers;
 extern TriggerObject g_pTriggerObjects[2000];
-extern MGTriggerEntryView g_pMGTriggerObject[32];
+extern MGTriggerEntry g_pMGTriggerObject[32];
 extern int g_playerStartIndices[20];
 extern float g_playerDistances[20];
 extern int g_numPlayerStarts;

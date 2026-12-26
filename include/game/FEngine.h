@@ -1,4 +1,4 @@
-// FEngine: FEng's root object. Scoped view; see docs/Frontend.md.
+// FEngine: FEng's root object. See docs/Frontend.md.
 #ifndef GAME_FENGINE_H
 #define GAME_FENGINE_H
 #include "FEMouse.h"

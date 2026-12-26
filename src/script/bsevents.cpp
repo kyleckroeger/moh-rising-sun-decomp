@@ -8,18 +8,18 @@
 int Gameloop_QueryState();
 
 BSUtilObjectInstanceMemoryAllocator g_pMemBlockAllocator;
-static BSEventModuleView g_BSEventModule;
+static BSEventModule g_BSEventModule;
 
 int BSEventGetMemoryRequirements() {
-    return 16 * sizeof(BSEventBucketView) + 256 * sizeof(BSEventRecord_struct)
-        + g_pMemBlockAllocator.ComputeNeededSize(sizeof(BSEventMemoryView), 128, 0);
+    return 16 * sizeof(BSEventBucket) + 256 * sizeof(BSEventRecord_struct)
+        + g_pMemBlockAllocator.ComputeNeededSize(sizeof(BSEventMemory), 128, 0);
 }
 
 int BSInitEvent() {
     DWI_charfill(&g_BSEventModule, sizeof(g_BSEventModule), 0);
     g_BSEventModule.memory = (unsigned char *)BSUtilGetMemory(BSEventGetMemoryRequirements(), 0);
-    g_BSEventModule.buckets = (BSEventBucketView *)g_BSEventModule.memory;
-    g_BSEventModule.memoryOffset = 16 * sizeof(BSEventBucketView);
+    g_BSEventModule.buckets = (BSEventBucket *)g_BSEventModule.memory;
+    g_BSEventModule.memoryOffset = 16 * sizeof(BSEventBucket);
     for (int i = 0; i < 16; ++i) {
         g_BSEventModule.buckets[i].head = 0;
         g_BSEventModule.buckets[i].tail = 0;
@@ -34,8 +34,8 @@ int BSInitEvent() {
     g_BSEventModule.records[255].next = 0;
     g_BSEventModule.pendingHead = 0;
     g_BSEventModule.pendingTail = 0;
-    g_pMemBlockAllocator.Init(g_BSEventModule.memory + g_BSEventModule.memoryOffset, sizeof(BSEventMemoryView), 128, 0);
-    g_BSEventModule.memoryOffset += g_pMemBlockAllocator.ComputeNeededSize(sizeof(BSEventMemoryView), 128, 0);
+    g_pMemBlockAllocator.Init(g_BSEventModule.memory + g_BSEventModule.memoryOffset, sizeof(BSEventMemory), 128, 0);
+    g_BSEventModule.memoryOffset += g_pMemBlockAllocator.ComputeNeededSize(sizeof(BSEventMemory), 128, 0);
     g_BSEventModule.immediateHead = 0;
     g_BSEventModule.processingState = 0;
     return 0;
@@ -49,11 +49,11 @@ int BSEndEvent() {
 }
 
 void BSEventIncrimentReferenceCount(void *memory) {
-    ++((BSEventMemoryView *)memory)->referenceCount;
+    ++((BSEventMemory *)memory)->referenceCount;
 }
 
 void BSEventDecrimentReferenceCount(void *memory) {
-    BSEventMemoryView *block = (BSEventMemoryView *)memory;
+    BSEventMemory *block = (BSEventMemory *)memory;
     // The original checks the sentinel after decrementing.
     --block->referenceCount;
     if (block->referenceCount <= 0 && block->referenceCount != -65536) {
@@ -196,10 +196,10 @@ int BSEventFindAnyEventHandler(unsigned short event, BSClass_struct *scriptClass
 }
 
 unsigned short BSEventFindDeclaredState(unsigned short event, BSMachineThread_struct *thread, BSCode_EventHandlerEntry_struct **handler) {
-    BSStateView **states = thread->level->states;
+    BSCode_StateTableEntry_struct **states = thread->level->states;
     unsigned short state = thread->stateId;
     while (state != 0xffff) {
-        BSStateView *entry = states[state];
+        BSCode_StateTableEntry_struct *entry = states[state];
         BSCode_EventHandlerEntry_struct *candidate = entry->events;
         for (int i = 0; i < entry->eventCount; ++i, ++candidate) {
             if (candidate->flags & 4) { *handler = 0; return 0xffff; }
@@ -220,13 +220,13 @@ unsigned short BSEventFindDeclaredState(unsigned short event, BSMachineThread_st
 }
 
 void *BSEventGetEventMemoryBlock(unsigned int) {
-    BSEventMemoryView *block = (BSEventMemoryView *)g_pMemBlockAllocator.GetFreeElement(true);
+    BSEventMemory *block = (BSEventMemory *)g_pMemBlockAllocator.GetFreeElement(true);
     block->referenceCount = 0;
     return block;
 }
 
 void BSEventCheckMemBlockReferenceCount(void *memory) {
-    BSEventMemoryView *block = (BSEventMemoryView *)memory;
+    BSEventMemory *block = (BSEventMemory *)memory;
     if (block->referenceCount <= 0 && block->referenceCount != -65536) {
         block->referenceCount = -65536;
         g_pMemBlockAllocator.FreeElement(block);

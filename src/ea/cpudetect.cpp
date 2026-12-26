@@ -1,12 +1,12 @@
 #include <string.h>
 // AI-assisted target-specific CPU description; see docs/research/card-interface-lifecycle.md.
 
-struct CPUInfoView {
+struct CPUInfo {
     unsigned long long clock;
     char name[16];
 };
 
-extern CPUInfoView cpuinfo;
+extern CPUInfo cpuinfo;
 
 unsigned int coreClock __attribute__((address(0x800000fc)));
 

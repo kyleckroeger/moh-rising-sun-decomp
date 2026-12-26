@@ -1,4 +1,4 @@
-// AI-assisted scoped reconstruction from GR8E69; see docs/Objectives.md.
+// AI-assisted reconstruction from GR8E69; see docs/Objectives.md.
 #ifndef GAME_OBJECTIVES_H
 #define GAME_OBJECTIVES_H
 
@@ -75,7 +75,7 @@ struct PlayerObjective {
     int shown;
 };
 
-// Scoped view through +208; the complete size is not established.
+// Known through +208; the complete size is not established.
 class CPlayerObjectives {
   public:
     PlayerObjective objectives[10];

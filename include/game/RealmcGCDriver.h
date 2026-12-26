@@ -53,12 +53,12 @@ enum {
     ((stat)->iconSpeed = (unsigned short)(((stat)->iconSpeed & ~(3 << (2 * (n)))) | ((f) << (2 * (n)))))
 namespace Realmc {
 // Layouts as in the Dolphin SDK's card.h: the open file record and the directory status.
-struct CARDFileInfoView {
+struct CARDFileInfo {
     int chan;
     int fileNo; // +0x04
     unsigned char unknown_08[20 - 8];
 };
-struct CARDStatView {
+struct CARDStat {
     char fileName[32];
     unsigned int length; // +0x20
     unsigned int time;   // +0x24
@@ -98,8 +98,8 @@ class CmnFileDescriptor : public OpenFileDescriptor {
 };
 class GcFileDescriptor : public CmnFileDescriptor {
   public:
-    CARDFileInfoView cardFile; // +0x48
-    CARDStatView stat;         // +0x5c
+    CARDFileInfo cardFile; // +0x48
+    CARDStat stat;         // +0x5c
     int position;   // +0xc8; bytes held in the driver's sector buffer.
     int offset;     // +0xcc
     int headerSize; // +0xd0

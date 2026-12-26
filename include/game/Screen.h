@@ -1,7 +1,7 @@
 #ifndef SCREEN_H
 #define SCREEN_H
 #pragma interface
-// A scoped view of CScreen. Method names come from the original symbols; the compiler
+// CScreen. Method names come from the original symbols; the compiler
 // places the table pointer at +100, after these members.
 #include "CMatrix.h"
 #include "Color.h"

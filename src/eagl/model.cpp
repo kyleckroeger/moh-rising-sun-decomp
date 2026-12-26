@@ -3,10 +3,8 @@
 #include "EAGLDrawObject.h"
 #include "MorphNames.h"
 #include "EAGLModelShapes.h"
-#include "EAShape.h"
+#include "ShapeFile.h"
 #include <string.h>
-
-extern "C" char *SHAPE_name(const char *, int, char *);
 
 using namespace EAGL;
 using namespace EAGLInternal;

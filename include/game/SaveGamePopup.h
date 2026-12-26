@@ -1,4 +1,4 @@
-// CSaveGamePopup: a screen run by its own FEngine from inside the save and load flow. Scoped view; see docs/Frontend.md.
+// CSaveGamePopup: a screen run by its own FEngine from inside the save and load flow. See docs/Frontend.md.
 #ifndef GAME_SAVE_GAME_POPUP_H
 #define GAME_SAVE_GAME_POPUP_H
 #pragma interface

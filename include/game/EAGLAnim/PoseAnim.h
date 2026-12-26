@@ -1,4 +1,4 @@
-// Scoped GR8E69 layout and attributed reference names. See docs/Animation.md and src/eagl_anim/NOTICE.
+// The GR8E69 layout and attributed reference names. See docs/Animation.md and src/eagl_anim/NOTICE.
 #ifndef MOH_EAGLANIM_POSE_ANIM_H
 #define MOH_EAGLANIM_POSE_ANIM_H
 #pragma interface

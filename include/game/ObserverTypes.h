@@ -1,4 +1,4 @@
-// AI-assisted scoped reconstruction; see docs/Observers.md.
+// AI-assisted reconstruction; see docs/Observers.md.
 #ifndef MOH_OBSERVERTYPES_H
 #define MOH_OBSERVERTYPES_H
 enum ESubjectEvent { EventUnused = 0 };

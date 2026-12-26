@@ -1,4 +1,4 @@
-// AI-assisted scoped reconstruction; see docs/Observers.md.
+// AI-assisted reconstruction; see docs/Observers.md.
 #ifndef MOH_IDESTRUCTIBLE_H
 #define MOH_IDESTRUCTIBLE_H
 class IDestructible {

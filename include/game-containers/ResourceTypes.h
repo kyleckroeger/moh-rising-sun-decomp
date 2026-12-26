@@ -1,4 +1,4 @@
-// Scoped resource and container views. See docs/GameAlgorithms.md and docs/Animation.md.
+// Resource and container types. See docs/GameAlgorithms.md and docs/Animation.md.
 // Context carries a StateIterator reference during evaluation and state changes.
 #ifndef MOH_RESOURCE_CONTAINER_TYPES_H
 #define MOH_RESOURCE_CONTAINER_TYPES_H

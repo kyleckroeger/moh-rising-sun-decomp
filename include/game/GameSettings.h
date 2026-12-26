@@ -1,4 +1,4 @@
-// AI-assisted scoped reconstruction from GR8E69; see docs/Script.md.
+// AI-assisted reconstruction from GR8E69; see docs/Script.md.
 #ifndef GAME_GAME_SETTINGS_H
 #define GAME_GAME_SETTINGS_H
 #include "BitBuffer.h"
@@ -453,7 +453,7 @@ class CGameSettings {
 };
 extern CGameSettings g_GameSettings;
 
-// Scoped view of the cheat state; only the replay-item unlock at +0x34 is named.
+// The cheat state; only the replay-item unlock at +0x34 is named.
 // bool is a word on this target; HandlerBonusOptions shows these are bools.
 class CShippingCheats {
   public:
@@ -497,15 +497,15 @@ inline bool CurrentRecordHasReplayItem(int item) {
 }
 
 // Observed field of the 0x14-byte game-flow global.
-struct GameFlowView {
-    GameFlowView() : unknown_0(0), levelIsShell(false), levelEnding(0), startingMP(false), unknown_10(0) {}
+struct GameFlow {
+    GameFlow() : unknown_0(0), levelIsShell(false), levelEnding(0), startingMP(false), unknown_10(0) {}
     int unknown_0;
     bool levelIsShell; // +0x4; Init stores CurrentLevelIsShell.
     int levelEnding; // +0x8; set by BIFunc_EndLevel and CPauseMenu::RestartLevel.
     bool startingMP; // +0xc; set by SetStartMPDataFromShell and by the pause menu when quitting to the shell. Name inferred and doubtful.
     int unknown_10; // +0x10; set by HandlerLoadGame::OnAccept when the level is unchanged.
 };
-extern GameFlowView g_GameFlow;
+extern GameFlow g_GameFlow;
 
 // Screens update the setup through a pointer to it, which their code shows.
 inline SMPSetup *MPSetup() { return &g_GameSettings.profile->mpSetup; }

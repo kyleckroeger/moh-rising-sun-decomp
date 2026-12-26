@@ -1,4 +1,4 @@
-// AI-assisted scoped reconstruction from GR8E69. See docs/Frontend.md.
+// AI-assisted reconstruction from GR8E69. See docs/Frontend.md.
 #ifndef GAME_SHELL_LOADER_MAPS_H
 #define GAME_SHELL_LOADER_MAPS_H
 #include "profile.h"

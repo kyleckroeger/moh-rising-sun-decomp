@@ -1,7 +1,7 @@
 #ifndef GAME_FRUSTUM_H
 #define GAME_FRUSTUM_H
 
-// AI-assisted scoped runtime views from GR8E69; see docs/Camera.md.
+// AI-assisted reconstruction from GR8E69; see docs/Camera.md.
 // Field names are descriptive. These views establish the observed plane stride
 // and frustum prefix, not complete historical classes or allocation contracts.
 #include "CMatrix.h"

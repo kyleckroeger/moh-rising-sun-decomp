@@ -1,4 +1,4 @@
-// AI-assisted reconstruction from GR8E69. Fragments of the original AI.cpp: the level
+// AI-assisted reconstruction from GR8E69. The original AI.cpp: the level
 // lifecycle of the AI subsystem. Names come from the symbol table.
 #include "profile.h"
 #include <map>

@@ -1,4 +1,4 @@
-// A fragment of the original locale.cpp: EA's little-endian locale string files. LOCALE_ names and
+// EA's little-endian locale string files. LOCALE_ names and
 // LOCALE_INDEX come from the symbol table; field names and the macro's spelling are inferred.
 #include <stdlib.h>
 

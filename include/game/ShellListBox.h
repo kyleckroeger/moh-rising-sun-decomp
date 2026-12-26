@@ -1,4 +1,4 @@
-// Scoped dListBox.cpp storage reused from the accepted ListBox fragments.
+// The list box storage of dListBox.cpp.
 #ifndef GAME_SHELL_LIST_BOX_H
 #define GAME_SHELL_LIST_BOX_H
 #include "profile.h"

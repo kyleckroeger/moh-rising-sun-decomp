@@ -1,4 +1,4 @@
-// Scoped target interface and attributed reference names; see docs/Animation.md and src/eagl_anim/NOTICE.
+// AI-assisted reconstruction with attributed reference names; see docs/Animation.md and src/eagl_anim/NOTICE.
 #ifndef MOH_FN_RUN_BLENDER_H
 #define MOH_FN_RUN_BLENDER_H
 #pragma interface

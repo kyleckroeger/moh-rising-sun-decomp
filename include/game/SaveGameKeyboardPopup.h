@@ -1,4 +1,4 @@
-// The profile name keyboard. Scoped view; see docs/Frontend.md.
+// The profile name keyboard. See docs/Frontend.md.
 #ifndef GAME_SAVE_GAME_KEYBOARD_POPUP_H
 #define GAME_SAVE_GAME_KEYBOARD_POPUP_H
 #pragma interface

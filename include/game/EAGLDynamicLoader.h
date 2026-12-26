@@ -1,4 +1,4 @@
-// Scoped loader interface and ELF32 storage; see docs/Loading.md and src/eagl_loading/NOTICE.
+// The loader interface and ELF32 storage; see docs/Loading.md and src/eagl_loading/NOTICE.
 #ifndef GAME_EAGL_DYNAMIC_LOADER_H
 #define GAME_EAGL_DYNAMIC_LOADER_H
 #pragma interface

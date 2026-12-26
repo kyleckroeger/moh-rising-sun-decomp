@@ -93,7 +93,7 @@ void EAGLFont::createfont(FONT *font) {
     if (!palette) {
         unsigned int i;
         for (i = 0; i < 8; ++i)
-            if (TexConvTable[i].shape == ShapeHeader(shape).format)
+            if (TexConvTable[i].shape == ShapeHeader(shape).type)
                 break;
         if (!data->states)
             data->states = (FontStates *)MEM_alloc("FONT::GCHW_FONT_STATES", 80, 0);
@@ -102,10 +102,10 @@ void EAGLFont::createfont(FONT *font) {
     } else {
         unsigned int i, j;
         for (i = 0; i < 2; ++i)
-            if (ITexConvTable[i].shape == ShapeHeader(shape).format)
+            if (ITexConvTable[i].shape == ShapeHeader(shape).type)
                 break;
         for (j = 0; j < 3; ++j)
-            if (CLUTConvTable[j].shape == ShapeHeader(palette).format)
+            if (CLUTConvTable[j].shape == ShapeHeader(palette).type)
                 break;
         if (!data->states)
             data->states = (FontStates *)MEM_alloc("FONT::GCHW_FONT_STATES", 80, 0);

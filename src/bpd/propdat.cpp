@@ -55,7 +55,7 @@ BPDLightVolume *g_pLightVolumes = 0;
 int g_numPlayerStarts = 0;
 unsigned int g_pNumTriggers;
 TriggerObject g_pTriggerObjects[2000];
-MGTriggerEntryView g_pMGTriggerObject[32];
+MGTriggerEntry g_pMGTriggerObject[32];
 int g_playerStartIndices[20];
 float g_playerDistances[20];
 
@@ -1192,12 +1192,12 @@ void FindPlayerStartTriggerAndCreatePlayer(int player, unsigned int savePoint) {
 }
 
 // Descriptive header prefix: the root's offset is the word at +0x24.
-struct PropertyBSPHeaderView {
+struct PropertyBSPHeader {
     unsigned char unknown00[0x24];
     unsigned int rootOffset;
 };
 void LoadPropBSPTree(char *filename, bool relocated) {
-    PropertyBSPHeaderView *header = (PropertyBSPHeaderView *)TLT_LoadFileFromLevelBigFile(filename, 0);
+    PropertyBSPHeader *header = (PropertyBSPHeader *)TLT_LoadFileFromLevelBigFile(filename, 0);
     g_pPBSPHeader = header;
     g_pPBSPHead = (_PropBSPNode *)((char *)header + header->rootOffset);
     if (!relocated)
@@ -1307,7 +1307,7 @@ void FindAllMGPointsInBPDFile() {
 }
 
 void ClearMGTriggerObjects() {
-    MGTriggerEntryView *entry = g_pMGTriggerObject;
+    MGTriggerEntry *entry = g_pMGTriggerObject;
     for (int i = 0; i < 32; ++i, ++entry) {
         entry->sourceTrigger = 0;
         entry->positionTrigger = 0;

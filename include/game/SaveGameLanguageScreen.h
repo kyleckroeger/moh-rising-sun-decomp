@@ -1,4 +1,4 @@
-// The language selection screen. Scoped view; see docs/Frontend.md.
+// The language selection screen. See docs/Frontend.md.
 #ifndef GAME_SAVE_GAME_LANGUAGE_SCREEN_H
 #define GAME_SAVE_GAME_LANGUAGE_SCREEN_H
 #pragma interface

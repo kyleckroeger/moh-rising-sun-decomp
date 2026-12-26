@@ -1,7 +1,7 @@
 #ifndef GAME_PARTICLE_DEF_H
 #define GAME_PARTICLE_DEF_H
-// Scoped views of the particle definition classes; see docs/ParticleRecipes.md. Names of data members
-// and helper types are descriptive. These are prefixes, not complete classes or allocation sizes.
+// The particle definition classes; see docs/ParticleRecipes.md. Names of data members
+// and helper types are descriptive. The complete sizes are not all established.
 #pragma interface
 #include "Toilet.h"
 namespace EAGL {

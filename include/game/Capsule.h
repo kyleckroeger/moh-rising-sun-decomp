@@ -1,4 +1,4 @@
-// AI-assisted scoped reconstruction from GR8E69; see docs/Collision.md. The
+// AI-assisted reconstruction from GR8E69; see docs/Collision.md. The
 // header name is a project choice.
 #ifndef GAME_CAPSULE_H
 #define GAME_CAPSULE_H

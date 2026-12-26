@@ -1,4 +1,4 @@
-// ShellManager: the front end's connection to FEng. Scoped view; see docs/Frontend.md.
+// ShellManager: the front end's connection to FEng. See docs/Frontend.md.
 // Only the members and virtual slots reconstructed code touches are named.
 #ifndef GAME_SHELL_MANAGER_H
 #define GAME_SHELL_MANAGER_H

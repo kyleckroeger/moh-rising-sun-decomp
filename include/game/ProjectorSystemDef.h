@@ -1,6 +1,6 @@
 #ifndef GAME_PROJECTOR_SYSTEM_DEF_H
 #define GAME_PROJECTOR_SYSTEM_DEF_H
-// AI-assisted scoped view of CProjectorSystemDef; see docs/Rendering.md. Member names are inferred.
+// AI-assisted reconstruction of CProjectorSystemDef; see docs/Rendering.md. Member names are inferred.
 // include/game-containers holds a storage-only view of this class for the map's instantiations.
 struct LevelFileContentsStruct_;
 namespace EAGL {

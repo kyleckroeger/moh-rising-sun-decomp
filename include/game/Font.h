@@ -1,6 +1,6 @@
 #ifndef FONT_H
 #define FONT_H
-// A scoped view of CFont. Method names come from the original symbols; member names follow what the code does with them.
+// CFont. Method names come from the original symbols; member names follow what the code does with them.
 #include "Color.h"
 #include "FontLibrary.h"
 #include "profile.h"

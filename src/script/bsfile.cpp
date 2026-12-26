@@ -50,7 +50,7 @@ int AddClassToDatabase(BSClass_struct *scriptClass) {
 int BSFindAnyEventHandler(unsigned short event, BSClass_struct *scriptClass) {
     for (int level = 0; level < scriptClass->levelCount; ++level) {
         for (int state = 0; state < scriptClass->levels[level].stateCount; ++state) {
-            BSStateView *entry = scriptClass->levels[level].states[state];
+            BSCode_StateTableEntry_struct *entry = scriptClass->levels[level].states[state];
             if (entry) {
                 for (int handler = 0; handler < entry->eventCount; ++handler) {
                     if (entry->events[handler].eventNumber == event)
@@ -100,24 +100,24 @@ int BSFileReadClass(const char *name, bool, bool, BSClass_struct **result) {
         (*result)->strings = 0;
     }
 
-    (*result)->levels = (BSLevelView *)(file + offset);
-    offset += (*result)->levelCount * sizeof(BSLevelView);
+    (*result)->levels = (BSCode_struct *)(file + offset);
+    offset += (*result)->levelCount * sizeof(BSCode_struct);
     for (int i = 0; i < (*result)->levelCount; ++i) {
-        BSLevelView *level = &(*result)->levels[i];
+        BSCode_struct *level = &(*result)->levels[i];
         ChangeEndian(level->contextWordCount);
         ChangeEndian(level->field04);
         ChangeEndian(level->initialState);
         ChangeEndian(level->stateCount);
         level->codeBases = (int **)(file + offset);
         offset += (level->inheritedCodeCount + 1) * sizeof(int *);
-        level->states = (BSStateView **)(file + offset);
-        offset += level->stateCount * sizeof(BSStateView *);
+        level->states = (BSCode_StateTableEntry_struct **)(file + offset);
+        offset += level->stateCount * sizeof(BSCode_StateTableEntry_struct *);
         for (j = 0; j < level->stateCount; ++j) {
-            BSStateView **states = level->states;
+            BSCode_StateTableEntry_struct **states = level->states;
             ChangeEndian(states[j]);
             if ((int)states[j] != -2 && (int)states[j] != -1) {
-                states[j] = (BSStateView *)(file + offset);
-                offset += sizeof(BSStateView);
+                states[j] = (BSCode_StateTableEntry_struct *)(file + offset);
+                offset += sizeof(BSCode_StateTableEntry_struct);
                 ChangeEndian(states[j]->code);
                 ChangeEndian(states[j]->events);
                 ChangeEndian(states[j]->messages);
@@ -125,14 +125,14 @@ int BSFileReadClass(const char *name, bool, bool, BSClass_struct **result) {
             }
         }
         for (j = 0; j < level->stateCount; ++j) {
-            BSStateView *state = level->states[j];
+            BSCode_StateTableEntry_struct *state = level->states[j];
             if ((int)state == -2 || (int)state == -1)
                 continue;
             if (state->eventCount) {
-                state->events = (BSEventView *)(file + offset);
-                offset += state->eventCount * sizeof(BSEventView);
+                state->events = (BSCode_EventHandlerEntry_struct *)(file + offset);
+                offset += state->eventCount * sizeof(BSCode_EventHandlerEntry_struct);
                 for (int k = 0; k < state->eventCount; ++k) {
-                    BSEventView *entry = &state->events[k];
+                    BSCode_EventHandlerEntry_struct *entry = &state->events[k];
                     ChangeEndian(entry->code);
                     ChangeEndian(entry->eventNumber);
                 }
@@ -141,7 +141,7 @@ int BSFileReadClass(const char *name, bool, bool, BSClass_struct **result) {
             }
         }
         for (j = 0; j < level->stateCount; ++j) {
-            BSStateView *state = level->states[j];
+            BSCode_StateTableEntry_struct *state = level->states[j];
             if ((int)state == -2 || (int)state == -1)
                 continue;
             if (state->messageCount) {
@@ -168,9 +168,9 @@ int BSFileReadClass(const char *name, bool, bool, BSClass_struct **result) {
         if (status)
             return status;
         for (int i = 0; i < (*result)->levelCount; ++i) {
-            BSLevelView *level = &(*result)->levels[i];
+            BSCode_struct *level = &(*result)->levels[i];
             if (i < parent->levelCount) {
-                BSLevelView *inherited = &parent->levels[i];
+                BSCode_struct *inherited = &parent->levels[i];
                 for (int j = 0; j < level->stateCount; ++j) {
                     if ((int)level->states[j] == -2)
                         level->states[j] = inherited->states[j];
@@ -201,7 +201,7 @@ int BSFileReadClass(const char *name, bool, bool, BSClass_struct **result) {
         if (slot) {
             if (!parent)
                 return 5;
-            BSLevelView *inherited = &parent->levels[i];
+            BSCode_struct *inherited = &parent->levels[i];
             for (j = 0; j < slot; ++j)
                 (*result)->levels[i].codeBases[j] = inherited->codeBases[j];
         }

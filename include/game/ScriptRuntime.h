@@ -5,12 +5,12 @@
 #include "FlexProp.h"
 #include "../game-containers/TargetTypes.h"
 
-// Scoped GR8E69 runtime views. Names for fields and View types are descriptive.
+// The GR8E69 script runtime. Names for fields and some types are descriptive.
 // Only the documented accesses/strides are established; these are not complete
 // native object types or on-disc formats unless explicitly documented below.
 // Use only the established extents.
 
-// TriggerObject's scoped view lives in TriggerObject.h.
+// TriggerObject is in TriggerObject.h.
 #include "TriggerObject.h"
 
 // Twelve-byte runtime message entry; match fields retain descriptive names.
@@ -40,11 +40,10 @@ struct BSCode_EventHandlerEntry_struct {
     unsigned char flags;
 };
 
-typedef BSCode_EventHandlerEntry_struct BSEventView;
 
 struct BSCode_StateTableEntry_struct {
     unsigned int code;
-    BSEventView *events;
+    BSCode_EventHandlerEntry_struct *events;
     BSCode_MessageHandlerEntry_struct *messages;
     unsigned short parent;
     unsigned char depth;
@@ -52,13 +51,12 @@ struct BSCode_StateTableEntry_struct {
     unsigned char eventCount;
 };
 
-typedef BSCode_StateTableEntry_struct BSStateView;
 
 // The 28-byte stride is independently used by BSFindAnyEventHandler.
 struct BSCode_struct {
     int **codeBases;
     unsigned int field04; // Byte-swapped by BSFileReadClass.
-    BSStateView **states;
+    BSCode_StateTableEntry_struct **states;
     unsigned short stateCount;
     unsigned char unknown0e[6];
     unsigned short contextWordCount; // +0x14: instance context words for this level.
@@ -67,10 +65,9 @@ struct BSCode_struct {
     unsigned char unknown19[3];
 };
 
-typedef BSCode_struct BSLevelView;
 
 struct BSClass_struct {
-    BSLevelView *levels;
+    BSCode_struct *levels;
     BSClass_struct *next; // +4: loaded-class list link.
     char name[0]; // +8: inline class-name string prefix; extent is unresolved.
     unsigned char unknown08[64];
@@ -112,10 +109,10 @@ typedef char BSGameWeakStorageCheck[sizeof(WeakPtr<BSGO_Basic, 8>) == 24 ? 1 : -
 typedef char BSObjectStorageCheck[sizeof(BSObject) == 0x30 ? 1 : -1];
 void GetScriptPosition(BSObject *, ISceneNode *, CVector3 &);
 
-struct BSMessageListView {
+struct BSMessageList {
     BSMessageRegistration_struct *handler;
     BSMessageRegistration_struct *registration;
-    BSMessageListView *next;
+    BSMessageList *next;
     unsigned short depth;
     unsigned short stateId;
 };
@@ -125,9 +122,9 @@ struct BSMachineThread_struct {
     int *stackTop;
     void *context;
     int *instruction;
-    BSStateView *state; // +0x10
-    BSLevelView *level;
-    BSMessageListView *messages;
+    BSCode_StateTableEntry_struct *state; // +0x10
+    BSCode_struct *level;
+    BSMessageList *messages;
     unsigned short stateId;
     unsigned short flags;
 };
@@ -137,7 +134,7 @@ extern int *g_piStackBase;
 extern BSObject *g_pBSObject;
 extern BSMachineThread_struct *g_pbmtThread;
 
-extern BSMessageListView *BSMachineGetFreeMessageList();
+extern BSMessageList *BSMachineGetFreeMessageList();
 extern BSMessageRegistration_struct *BSRegisterMessage(
     BSCode_MessageHandlerEntry_struct *, BSObject *, unsigned short,
     BSMachineThread_struct *, BSMessageRegistration_struct **);
@@ -152,7 +149,7 @@ extern BSMachineThread_struct *BSGetThreadByIndex(unsigned char, BSObject *);
 extern BSObject *BSGetObjectByIndex(short);
 extern short BSGetIndexByObject(BSObject *);
 
-struct BSMessageQueueEntryView {
+struct BSMessageQueueEntry {
     BSObject *sender;
     BSObject *target;
     BSObject *receiver;
@@ -165,6 +162,6 @@ struct BSMessageQueueEntryView {
     unsigned char unknown22[2];
 };
 extern int BSExecuteThread(BSObject *, BSMachineThread_struct *);
-extern BSMessageListView *FindCurrentMessageListEntry(BSMachineThread_struct *, BSCode_MessageHandlerEntry_struct *);
+extern BSMessageList *FindCurrentMessageListEntry(BSMachineThread_struct *, BSCode_MessageHandlerEntry_struct *);
 extern void BSMessageExecuteHandler(BSMessageRegistration_struct *, BSObject *, BSObject *, TriggerObject *, void *);
 #endif
