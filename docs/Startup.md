@@ -249,7 +249,7 @@ belongs to `world_object.cpp`. The 36-byte model-view lookup string
 pool at `0x802a7838` belongs to `draw_context`. Both consumers
 recompile and verify their full pools using the respective owner's profile.
 
-[FreePool](../include/game/FreePool.h) captures the common 20-byte
+[dwi::CFactory](../include/game/DwiFactory.h) captures the common 20-byte
 header and reverse link construction. A previous owned allocation is freed
 before the supplied buffer is installed. The first word of each constructed
 slot becomes its free link. The observed compartment stride is 304; the last
