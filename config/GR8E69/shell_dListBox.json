@@ -1,0 +1,178 @@
+{
+  "id": "shell_dListBox",
+  "source": "src/shell/dListBox.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80186078",
+      "size": 4056
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b05d0",
+      "size": 304
+    },
+    {
+      "name": ".data",
+      "address": "0x802c5a18",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__7ListBoxP7FEngine",
+      "address": "0x80186078",
+      "size": 144,
+      "binding": 1
+    },
+    {
+      "name": "_._7ListBox",
+      "address": "0x80186108",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "Update__7ListBox",
+      "address": "0x80186168",
+      "size": 812,
+      "binding": 1
+    },
+    {
+      "name": "Clear__7ListBox",
+      "address": "0x80186494",
+      "size": 172,
+      "binding": 1
+    },
+    {
+      "name": "ScrollUp__7ListBox",
+      "address": "0x80186540",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "ScrollDown__7ListBox",
+      "address": "0x801865a0",
+      "size": 184,
+      "binding": 1
+    },
+    {
+      "name": "GetSelectedRow__7ListBox",
+      "address": "0x80186658",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "SetSelectedRowById__7ListBoxl",
+      "address": "0x801866bc",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "AddRow__7ListBoxPQ27ListBox3Row",
+      "address": "0x80186718",
+      "size": 736,
+      "binding": 1
+    },
+    {
+      "name": "RemoveRow__7ListBoxPQ27ListBox3Row",
+      "address": "0x801869f8",
+      "size": 440,
+      "binding": 1
+    },
+    {
+      "name": "GetRowByIndex__7ListBoxl",
+      "address": "0x80186bb0",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "GetRowIndexById__7ListBoxl",
+      "address": "0x80186c0c",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "GetNumRows__7ListBox",
+      "address": "0x80186c6c",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "GetNumScreenRows__7ListBox",
+      "address": "0x80186c80",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "GetRowFieldWidth__7ListBoxUc",
+      "address": "0x80186cc0",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "SetRowScript__7ListBoxlUl",
+      "address": "0x80186d00",
+      "size": 288,
+      "binding": 1
+    },
+    {
+      "name": "CountRows__7ListBox",
+      "address": "0x80186e20",
+      "size": 400,
+      "binding": 1
+    },
+    {
+      "name": "_._Q27ListBox3Row",
+      "address": "0x80186fb0",
+      "size": 160,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "strncpy": "0x80266dd4",
+    "__builtin_delete": "0x801a8990",
+    "FEHashUpper__FPCc": "0x800499a4",
+    "sprintf": "0x80263a3c",
+    "FindObject__C7FEnginePCcT1": "0x8004d430",
+    "FindScript__C8FEObjectUl": "0x80050428",
+    "SetScript__8FEObjectP8FEScriptb": "0x80050ad8",
+    "strcpy": "0x80266a7c",
+    "strlen": "0x80266b70",
+    "GetRenderedSize__5CFontPCcRfT2": "0x800675b4",
+    "strcat": "0x80266888",
+    "__as__12FEWideStringPCc": "0x80056ab8",
+    "g_Shell": "0x802f4420",
+    "PlayShellSound__12ShellManager15EShellSoundType": "0x80181a44",
+    "strcmp": "0x802669b4",
+    "__builtin_new": "0x801a8910",
+    "memmove": "0x8026668c",
+    "FindObject__C7FEngineUlPCc": "0x8004d3b0",
+    "Convert__C12FEWideStringPc": "0x80056bd8",
+    "__builtin_vec_delete": "0x801a89b0"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "dListBox.cpp",
+  "original_file_index": 1601
+}

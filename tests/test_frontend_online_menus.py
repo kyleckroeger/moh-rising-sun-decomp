@@ -507,7 +507,7 @@ class OnlineMenuTests(unittest.TestCase):
             self.assertEqual(r.trace, [("slot",), ("devices",), ("switch", ENG, "SaveSlotSelect.fng", PKG)])
 
     def test_listbox_width_clipping(self):
-        for r in self.machines("shell_ListBoxUpdate"):
+        for r in self.machines("shell_dListBox"):
             r.cstring(OBJ, "P_")
             r.wr(OBJ + 0x14, 0, 0)
             r.wr(OBJ + 0x9C, ENG)
