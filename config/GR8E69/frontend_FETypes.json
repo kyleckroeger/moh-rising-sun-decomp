@@ -1,25 +1,32 @@
 {
-  "id": "fe_fecolorul",
-  "source": "src/frontend/fe_fecolorul.cpp",
+  "id": "frontend_FETypes",
+  "source": "src/frontend/FETypes.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
       "address": "0x800566b4",
-      "size": 256
+      "size": 376
     }
   ],
   "functions": [
@@ -39,6 +46,12 @@
       "name": "__as__7FEColorRC7FEColor",
       "address": "0x8005678c",
       "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "__mi__C7FEColorRC7FEColor",
+      "address": "0x800567b4",
+      "size": 120,
       "binding": 1
     }
   ],

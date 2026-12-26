@@ -564,7 +564,7 @@ class FEngPackages(unittest.TestCase):
         self.cases("feobject_close", itertools.product([0, 1, -1, float("nan")], [0, 1, -1, float("nan")], [0, 0.5, 1, -1]), close)
 
     def test_color(self):
-        self.cases("fecolor_subtract", itertools.product([(0, 1, 2, 3), (255, 128, 64, 0), (-1, -2, 300, -400)], repeat=2), color)
+        self.cases("frontend_FETypes", itertools.product([(0, 1, 2, 3), (255, 128, 64, 0), (-1, -2, 300, -400)], repeat=2), color)
 
     def test_unload(self):
         self.cases("fengine_unload_library", itertools.product([0, 1], [0, 1], [False, True]), unload)
