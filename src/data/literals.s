@@ -196,7 +196,6 @@ pool 802a1780, Buffer, MorphOps, BadAlloc
 pool 802aa1e0, Buffer, MorphOps, Volume, CrcHeader
 
 pool 802a01a8, Buffer, MorphOps, Volume, CrcHeader
-pool Buffer, MorphOps, Volume, CrcHeader
 pool 802bdaa8, GCBuffer, GCBuffer
 pool 802bdafc, MorphOps
 pool 802ad000, Sphere, Buffer, MorphOps, Frustum, RightHand, CrcHeader, FrontEnd, FESimpleImage, FEImage
