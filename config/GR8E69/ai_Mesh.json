@@ -7,7 +7,6 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates",
     "-fno-static-dtors",
     "-DGAME_WHOLE_FILE"
   ],
@@ -32,6 +31,54 @@
       "name": ".rodata",
       "address": "0x8029b3ac",
       "size": 232
+    },
+    {
+      "name": ".gnu.linkonce.t._M_erase__Q24_STLt8_Rb_tree5ZP5SHAPEZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListZQ24_STLt4less1ZP5SHAPEZQ24_STLt9allocator1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARList",
+      "address": "0x8027d258",
+      "size": 88,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._M_erase__Q24_STLt8_Rb_tree5ZPCcZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryZQ44EALA9Character4Mesh13StringCompareZQ24_STLt9allocator1ZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8Geometry",
+      "address": "0x8027d2b0",
+      "size": 88,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._M_insert__Q24_STLt8_Rb_tree5ZPCcZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryZQ44EALA9Character4Mesh13StringCompareZQ24_STLt9allocator1ZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryPQ24_STL18_Rb_tree_node_baseT1RCQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryT1",
+      "address": "0x8027d308",
+      "size": 344,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.insert_unique__Q24_STLt8_Rb_tree5ZPCcZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryZQ44EALA9Character4Mesh13StringCompareZQ24_STLt9allocator1ZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryRCQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8Geometry",
+      "address": "0x8027d460",
+      "size": 276,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.insert_unique__Q24_STLt8_Rb_tree5ZPCcZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryZQ44EALA9Character4Mesh13StringCompareZQ24_STLt9allocator1ZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryRCQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8Geometry",
+      "address": "0x8027d574",
+      "size": 664,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._M_insert__Q24_STLt8_Rb_tree5ZP5SHAPEZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListZQ24_STLt4less1ZP5SHAPEZQ24_STLt9allocator1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListPQ24_STL18_Rb_tree_node_baseT1RCQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListT1",
+      "address": "0x8027d80c",
+      "size": 372,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.insert_unique__Q24_STLt8_Rb_tree5ZP5SHAPEZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListZQ24_STLt4less1ZP5SHAPEZQ24_STLt9allocator1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListRCQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARList",
+      "address": "0x8027d980",
+      "size": 280,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.insert_unique__Q24_STLt8_Rb_tree5ZP5SHAPEZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListZQ24_STLt4less1ZP5SHAPEZQ24_STLt9allocator1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListRCQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARList",
+      "address": "0x8027da98",
+      "size": 620,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -82,6 +129,54 @@
       "address": "0x80081f4c",
       "size": 188,
       "binding": 1
+    },
+    {
+      "name": "_M_erase__Q24_STLt8_Rb_tree5ZP5SHAPEZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListZQ24_STLt4less1ZP5SHAPEZQ24_STLt9allocator1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARList",
+      "address": "0x8027d258",
+      "size": 88,
+      "binding": 1
+    },
+    {
+      "name": "_M_erase__Q24_STLt8_Rb_tree5ZPCcZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryZQ44EALA9Character4Mesh13StringCompareZQ24_STLt9allocator1ZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8Geometry",
+      "address": "0x8027d2b0",
+      "size": 88,
+      "binding": 1
+    },
+    {
+      "name": "_M_insert__Q24_STLt8_Rb_tree5ZPCcZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryZQ44EALA9Character4Mesh13StringCompareZQ24_STLt9allocator1ZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryPQ24_STL18_Rb_tree_node_baseT1RCQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryT1",
+      "address": "0x8027d308",
+      "size": 344,
+      "binding": 1
+    },
+    {
+      "name": "insert_unique__Q24_STLt8_Rb_tree5ZPCcZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryZQ44EALA9Character4Mesh13StringCompareZQ24_STLt9allocator1ZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryRCQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8Geometry",
+      "address": "0x8027d460",
+      "size": 276,
+      "binding": 1
+    },
+    {
+      "name": "insert_unique__Q24_STLt8_Rb_tree5ZPCcZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryZQ44EALA9Character4Mesh13StringCompareZQ24_STLt9allocator1ZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryRCQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8Geometry",
+      "address": "0x8027d574",
+      "size": 664,
+      "binding": 1
+    },
+    {
+      "name": "_M_insert__Q24_STLt8_Rb_tree5ZP5SHAPEZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListZQ24_STLt4less1ZP5SHAPEZQ24_STLt9allocator1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListPQ24_STL18_Rb_tree_node_baseT1RCQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListT1",
+      "address": "0x8027d80c",
+      "size": 372,
+      "binding": 1
+    },
+    {
+      "name": "insert_unique__Q24_STLt8_Rb_tree5ZP5SHAPEZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListZQ24_STLt4less1ZP5SHAPEZQ24_STLt9allocator1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListRCQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARList",
+      "address": "0x8027d980",
+      "size": 280,
+      "binding": 1
+    },
+    {
+      "name": "insert_unique__Q24_STLt8_Rb_tree5ZP5SHAPEZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListZQ24_STLt4less1ZP5SHAPEZQ24_STLt9allocator1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListRCQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARList",
+      "address": "0x8027da98",
+      "size": 620,
+      "binding": 1
     }
   ],
   "externals": {
@@ -94,17 +189,12 @@
     "_Q24EAGL13DynamicLoader.ModelType": "0x802be26c",
     "GetNextSymbol__CQ24EAGL13DynamicLoaderPCcRiRQ34EAGL13DynamicLoader6Symbol": "0x801eae88",
     "strcasecmp": "0x8026680c",
-    "insert_unique__Q24_STLt8_Rb_tree5ZPCcZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryZQ44EALA9Character4Mesh13StringCompareZQ24_STLt9allocator1ZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryRCQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8Geometry": "0x8027d574",
-    "_M_erase__Q24_STLt8_Rb_tree5ZPCcZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryZQ44EALA9Character4Mesh13StringCompareZQ24_STLt9allocator1ZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8GeometryPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCPCcZQ44EALA9Character4Mesh8Geometry": "0x8027d2b0",
     "__builtin_delete": "0x801a8990",
-    "_M_erase__Q24_STLt8_Rb_tree5ZP5SHAPEZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListZQ24_STLt4less1ZP5SHAPEZQ24_STLt9allocator1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARList": "0x8027d258",
     "_vt.Q24EALA8Resource": "0x802e2ed8",
-    "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base": "0x8027a1dc",
     "GetShape__CQ24EAGL3TAR": "0x801e0b64",
     "SwapShape__Q24EAGL3TARPC5SHAPE": "0x801e0dfc",
     "Draw__Q24EAGL5ModelRC7MATRIX4": "0x801da0ac",
     "SHAPE_name": "0x80206e94",
-    "insert_unique__Q24_STLt8_Rb_tree5ZP5SHAPEZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListZQ24_STLt4less1ZP5SHAPEZQ24_STLt9allocator1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListRCQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARList": "0x8027da98",
     "GetTARList__CQ24EAGL5ModelPCc": "0x801d9e78",
     "GetBit__CQ212EAGLInternal8BitFieldi": "0x801eb78c"
   },
@@ -114,6 +204,11 @@
   "original_file_index": 579,
   "weak_copies": [
     "__Q44EAGL5Model10ModelShape12TAR_iteratorPPciiiPQ212EAGLInternal8BitField",
-    "__ml__CQ44EAGL5Model10ModelShape12TAR_iterator"
+    "__ml__CQ44EAGL5Model10ModelShape12TAR_iterator",
+    "_Rotate_left__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
+    "_Rotate_right__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
+    "_Rebalance__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
+    "_M_decrement__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base",
+    "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base"
   ]
 }
