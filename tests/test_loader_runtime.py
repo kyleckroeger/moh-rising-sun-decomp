@@ -243,7 +243,7 @@ class LoaderRuntime(unittest.TestCase):
         self.paired(ppc.built_unit("toilet"), by_value, [0, 1, 2, 99])
 
     def test_relocation(self):
-        for name in ("rtc_lookup", "toilet"):
+        for name in ("rtc", "toilet"):
             self.paired(EXACT / name, relocation, [-4, 1, 20, 30, 40])
 
     def test_small_pools(self):

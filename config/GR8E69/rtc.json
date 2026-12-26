@@ -1,0 +1,100 @@
+{
+  "id": "rtc",
+  "source": "src/game/rtc.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8005cebc",
+      "size": 596
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80299908",
+      "size": 112
+    },
+    {
+      "name": ".gnu.linkonce.t.__lower_bound__H4ZP15RelocationTableZ15RelocationTableZQ24_STLt4less1Z15RelocationTableZi_4_STLX01X01RCX11X21PX31_X01",
+      "address": "0x80279424",
+      "size": 84,
+      "target_name": ".text"
+    }
+  ],
+  "functions": [
+    {
+      "name": "SetArchiveBuffer__8CRtcFilePcPFPv_v",
+      "address": "0x8005cebc",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "DeallocateArchiveBuffer__8CRtcFile",
+      "address": "0x8005cee0",
+      "size": 188,
+      "binding": 1
+    },
+    {
+      "name": "_._8CRtcFile",
+      "address": "0x8005cf9c",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "GetRelocationTable__C8CRtcFileR15RelocationTable",
+      "address": "0x8005cfdc",
+      "size": 172,
+      "binding": 1
+    },
+    {
+      "name": "Dearchive__8CRtcFile",
+      "address": "0x8005d088",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "GetFileSize__C8CRtcFile",
+      "address": "0x8005d0f4",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "__lower_bound__H4ZP15RelocationTableZ15RelocationTableZQ24_STLt4less1Z15RelocationTableZi_4_STLX01X01RCX11X21PX31_X01",
+      "address": "0x80279424",
+      "size": 84,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "DWI_alloc": "0x801a8670",
+    "__builtin_vec_delete": "0x801a89b0",
+    "__builtin_delete": "0x801a8990"
+  },
+  "discarded_functions": [
+    "RemovedFunction__FPPc"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "rtc.cpp",
+  "original_file_index": 414,
+  "discarded_local_functions": [
+    "RemovedFunction__FPPc"
+  ]
+}

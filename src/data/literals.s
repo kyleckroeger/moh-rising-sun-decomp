@@ -256,7 +256,6 @@ pool 802abfac, CRC250, CRC259, CRC268, FrontEnd, FESimpleImage, FEImage
     pool \addr, CrcHeader
 .endr
 
-pool 802998a8, CrcHeader, BadAlloc
 pool 802b75f4, CrcHeader, BadAlloc, FrontEnd, FESimpleImage, FEImage, Buffer, BadAlloc
 pool 8029a400, CrcHeader
 pool 802a8200, CrcHeader
@@ -275,3 +274,4 @@ pool 80298984, CRC241, CRC250, CRC259, CRC268
 pool 80297f94, FEStandard, FEListBox, FEGroup
 pool 8029745c, FEStandard
 pool 802979f4, FEStandard
+pool 802998a8, CRC241, CRC250, CRC259, CRC268
