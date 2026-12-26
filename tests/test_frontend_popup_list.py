@@ -304,7 +304,7 @@ class PopupListTests(unittest.TestCase):
     def test_bonus_menu(self):
         cases=[('Setup Menu',u,c,s,l,m,100) for u,c,s,l,m in itertools.product([[],[0],[1,5,11],list(range(12))],[0,1],[0,1],[0,1],[0,1])]
         cases += [('toggle',[],0,0,0,0,i) for i in [99,100,105,111,112]]+[('other',[],0,0,0,0,100)]
-        self.cases('bonusoptions_menu',cases,bonus)
+        self.cases('frontend_handlerBonusOptions',cases,bonus)
 
 
 if __name__=='__main__':unittest.main()

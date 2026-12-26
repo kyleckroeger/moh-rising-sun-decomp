@@ -1,30 +1,37 @@
 {
-  "id": "bonusoptions_menu",
-  "source": "src/frontend/bonusoptions_menu.cpp",
+  "id": "frontend_handlerBonusOptions",
+  "source": "src/frontend/handlerBonusOptions.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
       "address": "0x80194f50",
-      "size": 1060
+      "size": 1768
     },
     {
       "name": ".rodata",
-      "address": "0x802b3d1c",
-      "size": 140
+      "address": "0x802b3ca8",
+      "size": 296
     }
   ],
   "functions": [
@@ -39,6 +46,24 @@
       "address": "0x80194fc4",
       "size": 944,
       "binding": 1
+    },
+    {
+      "name": "GetCheatByIndex__19HandlerBonusOptionsi",
+      "address": "0x80195374",
+      "size": 312,
+      "binding": 1
+    },
+    {
+      "name": "SetCheatByIndex__19HandlerBonusOptionsib",
+      "address": "0x801954ac",
+      "size": 324,
+      "binding": 1
+    },
+    {
+      "name": "ToggleCheatByIndex__19HandlerBonusOptionsi",
+      "address": "0x801955f0",
+      "size": 72,
+      "binding": 1
     }
   ],
   "externals": {
@@ -50,17 +75,18 @@
     "g_Shell": "0x802f4420",
     "g_GameFlow": "0x802f9ce0",
     "WasLastGameSinglePlayer__13CGameSettings": "0x801719bc",
-    "SetProfileNameOnScreen__14PackageHandleri": "0x80188c94",
     "GetNameFromSettings__13CGameSettingsi": "0x8016f5ac",
     "SetObjectString__14PackageHandlerP9FEPackagePCcT2": "0x8018769c",
+    "SetProfileNameOnScreen__14PackageHandleri": "0x80188c94",
     "HasCheat__C13CGameSettingsi": "0x80171640",
     "SetScript__14PackageHandlerP9FEPackagePCcT2": "0x80187d54",
     "FindObjectByName__9FEPackagePCc": "0x80051238",
-    "GetCheatByIndex__19HandlerBonusOptionsi": "0x80195374",
     "EnableButton__14PackageHandlerP9FEPackagePCc": "0x8018780c",
     "DisableButton__14PackageHandlerP9FEPackagePCc": "0x8018786c",
     "SetCurrentButton__9FEPackageP7FEngineP8FEObjectb": "0x80051c44",
-    "ToggleCheatByIndex__19HandlerBonusOptionsi": "0x801955f0"
+    "g_cheats": "0x802f98e4",
+    "DebugMsg__FPCce": "0x80279094",
+    "ActivateCheat__13CGameSettingsib": "0x801716f8"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

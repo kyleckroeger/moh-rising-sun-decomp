@@ -51,7 +51,7 @@ the table keeps the original measurements.
 | `fenginterface_notifications` | 2 | 320 | 93.075000% each |
 | `shell_render_contexts` | 5 | 1,172 | 90.333336–99.990000% |
 | `shell_joypad_mask` | 1 | 292 | 76.438354% |
-| `bonusoptions_menu` | 1 | 944 | 69.728810% |
+| `frontend_handlerBonusOptions` | 1 | 944 | 69.728810% |
 | `memorycard_selections` | 2 | 568 | 90.778760%, 99.990000% |
 | `slider_value` | 1 | 180 | 63.200000% |
 
@@ -136,7 +136,7 @@ copy of the same bytes elsewhere in the executable.
 | Memory-card selections | `0x802b68e4`, 112 bytes |
 
 The bonus event handler shares its strings with the preceding constructor, so
-`bonusoptions_menu` builds both and owns the complete pool.
+`frontend_handlerBonusOptions` builds both and owns the complete pool.
 
 The five adjacent shell rendering functions similarly retain their complete
 shared pool. Emitting the dispatcher with the context functions accounts for the
