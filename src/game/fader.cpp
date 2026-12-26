@@ -1,15 +1,46 @@
-// AI-assisted reconstruction from GR8E69, with Medal of Honor: Frontline as a semantic reference.
-// Part of the original fader.cpp. Compiled with -ffast-math: the fade from black drops its
-// additions and subtractions of the known zero red channel.
+// AI-assisted reconstruction from GR8E69 fader.cpp. Compiled with -ffast-math: the fade from black drops its additions
+// and subtractions of the known zero red channel. See docs/Rendering.md.
+#include "profile.h"
+#include <map>
+#include "EAGLGCBuffer.h"
+#include "EAGLDraw.h"
+#include "EAGLDrawObject.h"
 #include "Fader.h"
+#include "DwiNew.h"
 #include "Screen.h"
-extern "C" void *DWI_alloc(const char *, int, int);
-inline void *operator new(unsigned int, void *p) { return p; }
 
-extern CFader *g_pFader;
 
-static COORD3 Coord(float x, float y, float z) {
-    COORD3 c;
+// The fade colour and the primitive that draws it; the types and their member names are inferred from use.
+// Aligned as its place in FaderPrimitive, after the 200-byte base, shows.
+struct FadeColor {
+    float r, g, b, a;
+    FadeColor() {}
+    FadeColor(float ar, float ag, float ab, float aa) : r(ar), g(ag), b(ab), a(aa) {}
+    FadeColor(const FadeColor &o) : r(o.r), g(o.g), b(o.b), a(o.a) {}
+    FadeColor operator=(const FadeColor &o) {
+        r = o.r;
+        g = o.g;
+        b = o.b;
+        a = o.a;
+        return *this;
+    }
+    void Zero() { r = g = b = a = 0.0f; }
+} __attribute__((aligned(16)));
+
+struct FaderPrimitive : public EAGL::DrawGouraud {
+    FadeColor color;  // +0xd0
+    float start;      // +0xe0
+    float duration;   // +0xe4
+    float time;       // +0xe8
+};
+
+CColor CFader::BLACK(0, 0, 0, 255);
+CColor CFader::WHITE(255, 255, 255, 255);
+CColor CFader::GREY(128, 128, 128, 255);
+static CFader *g_pFader = 0;
+
+static COORD4 Coord(float x, float y, float z) {
+    COORD4 c;
     c.x = x;
     c.y = y;
     c.z = z;
@@ -19,10 +50,9 @@ static COORD3 Coord(float x, float y, float z) {
 
 CFader::CFader() {
     primitive = 0;
-    FaderPrimitive *p = (FaderPrimitive *)DWI_alloc("source/gfx/fader.cpp:80", sizeof(FaderPrimitive), 0x400);
-    new (p) EAGL::DrawGouraud;
+    FaderPrimitive *p = ::new ("source/gfx/fader.cpp:80") FaderPrimitive;
     primitive = p;
-    p->DrawGouraud::Init();
+    p->Init();
     EAGL::GeoPrimState *state = p->GetState();
     state->SetTransparencyMethod(EAGL::TM_ALPHA);
     state->SetAlphaBlendMode(EAGL::ABM_BLEND);
@@ -38,7 +68,7 @@ CFader::CFader() {
 
 void CFader::Init() {
     if (!g_pFader)
-        g_pFader = new (DWI_alloc("source/gfx/fader.cpp:110", sizeof(CFader), 0x400)) CFader;
+        g_pFader = new ("source/gfx/fader.cpp:110") CFader;
 }
 
 static inline void Lerp(FadeColor &out, const FadeColor &from, const FadeColor &to, float t) {
@@ -51,7 +81,6 @@ static inline void Lerp(FadeColor &out, const FadeColor &from, const FadeColor &
     out.b = (to.b - fb) * t + fb;
     out.a = (to.a - fa) * t + fa;
 }
-
 // Fades from black to the fade colour over start seconds, holds, then fades back over duration.
 void CFader::Update(float elapsed) {
     if (g_pFader) {
@@ -92,14 +121,14 @@ void CFader::Update(float elapsed) {
             int r = (int)color.r;
             int g = (int)color.g;
             int b = (int)color.b;
-            colour.value = (r << 24) | ((g & 0xff) << 16) | ((b & 0xff) << 8) | (a & 0xff);
+            colour.packed = (r << 24) | ((g & 0xff) << 16) | ((b & 0xff) << 8) | (a & 0xff);
             float width = (float)CScreen::m_sWidth;
             float height = (float)CScreen::m_sHeight;
             p->Begin((EAGL::PrimitiveType)152);
-            p->AddVertex(Coord(0.0f, 0.0f, 1.0f), colour);
-            p->AddVertex(Coord(width, 0.0f, 1.0f), colour);
-            p->AddVertex(Coord(0.0f, height, 1.0f), colour);
-            p->AddVertex(Coord(width, height, 1.0f), colour);
+            p->AddVertex((const COORD3 &)Coord(0.0f, 0.0f, 1.0f), colour);
+            p->AddVertex((const COORD3 &)Coord(width, 0.0f, 1.0f), colour);
+            p->AddVertex((const COORD3 &)Coord(0.0f, height, 1.0f), colour);
+            p->AddVertex((const COORD3 &)Coord(width, height, 1.0f), colour);
             p->End();
             p->InternalFlush();
         }

@@ -70,7 +70,6 @@ storage g_bThrottleParticles.6061
 storage missedFramesAverage.6063
 storage s_bSingletonInitialized
 storage g_numCurrentTicks
-storage g_pFader
 storage g_pSingleton
 storage _12CCompartment.ms_pLights
 storage g_pScreen_802c1cc0

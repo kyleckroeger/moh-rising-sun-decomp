@@ -2805,7 +2805,6 @@
     "startup_particlesystemmanager.json",
     "startup_camera.json",
     "startup_MallocInit.json",
-    "startup_fader.json",
     "meshparticle_create.json",
     "meshparticle_deinit.json",
     "iparticle_dtor.json",
