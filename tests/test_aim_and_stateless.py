@@ -291,7 +291,7 @@ class AimAndStateless(unittest.TestCase):
             return r.trace
 
         for time, mode, count in [(3, 2, 1), (4, 0, 1), (4, 1, 1), (4, 2, 2), (5, 2, 1)]:
-            r = self.linked('eagl_anim_event_blend_eval', 'eagl_anim_pose_adapters')
+            r = self.linked('eagl_anim_FnEventBlender', 'eagl_anim_pose_adapters')
             actual = evaluate(r, time, mode)
             self.assertEqual(actual, evaluate(Run(), time, mode))
             self.assertEqual(len(actual), count + 2)

@@ -1,6 +1,6 @@
 {
-  "id": "eagl_anim_event_blend_delete",
-  "source": "src/eagl_anim/EventBlendDelete.cpp",
+  "id": "eagl_anim_FnEventBlender",
+  "source": "src/eagl_anim/FnEventBlender.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
@@ -18,8 +18,8 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x801fe494",
-      "size": 100
+      "address": "0x801fe374",
+      "size": 388
     },
     {
       "name": ".gnu.linkonce.d._vt.Q28EAGLAnim14FnEventBlender",
@@ -29,6 +29,12 @@
     }
   ],
   "functions": [
+    {
+      "name": "Eval__Q28EAGLAnim14FnEventBlenderffPf",
+      "address": "0x801fe374",
+      "size": 288,
+      "binding": 1
+    },
     {
       "name": "_._Q28EAGLAnim14FnEventBlender",
       "address": "0x801fe494",
@@ -47,7 +53,6 @@
     "_12EAGLInternal.EAGLFree": "0x802d2e0c",
     "GetTargetCheckSum__CQ28EAGLAnim6FnAnim": "0x801ee140",
     "UseFPS__Q28EAGLAnim6FnAnimb": "0x801ee148",
-    "Eval__Q28EAGLAnim14FnEventBlenderffPf": "0x801fe374",
     "GetLength__CQ28EAGLAnim6FnAnimRf": "0x801ee150",
     "FindMatchTime__CQ28EAGLAnim6FnAnimRCQ28EAGLAnim15MatchPhaseInputRf": "0x801ee158",
     "EvalSQT__Q28EAGLAnim6FnAnimfPfPCQ28EAGLAnim8BoneMask": "0x801ee160",
