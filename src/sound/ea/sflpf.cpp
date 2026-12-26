@@ -1,32 +1,39 @@
-// The one-pole (RC) low-pass filter. Field meanings beyond the code are not
-// established.
-struct LPFRCSTATE {
-    int (*process)(void*, int, void*, void*, int);
-    int field04;
-    LPFRCSTATE* input;
-    int field0c;
-    int field10;
-    int field14;
-    unsigned char unknown18[2];
-    unsigned char field1a;
-    unsigned char field1b;
-    float output;
-    float feedback;
-    float gain;
-};
+// The one-pole (RC) low-pass filter (sflpf.c). Field meanings beyond the code are not established.
+// Adapted from the Frontline decompilation's src/ea/sflpf.c (CC0); see docs/research/frontline-batch.md.
+#include "SNDFilter.h"
 
-int SFILTER_lpfRC(void* filter, int count, void* source, void* destination, int);
+int SFILTER_lpfRC(void* filter, int count, void* source, void* destination, int) {
+    LPFRCSTATE* state = static_cast<LPFRCSTATE*>(filter);
+    if (state->in[0]) {
+        int result = state->in[0]->process(state->in[0], count, destination, source, state->port);
+        if (result <= 0)
+            return result;
+    }
+    float* in = static_cast<float*>(source);
+    float* out = static_cast<float*>(destination);
+    float* values = &state->output;
+    for (int i = 0; i < count; i++) {
+        values[0] = values[0] * values[1] + values[2] * in[i];
+        out[i] = values[0];
+    }
+    return count;
+}
 
 int SFILTER_createLPFRC(LPFRCSTATE* state) {
-    state->input = 0;
-    state->field0c = 0;
-    state->field10 = 0;
-    state->field14 = 0;
-    state->field1b = 0;
-    state->field04 = 0;
+    state->in[0] = 0;
+    state->in[1] = 0;
+    state->out[0] = 0;
+    state->out[1] = 0;
+    state->unknown1b = 0;
+    state->restore = 0;
     state->process = SFILTER_lpfRC;
     state->output = 0.0f;
     return 0;
 }
 
-void SFILTER_modifyLPFRC(LPFRCSTATE* state, int* parameters);
+void SFILTER_modifyLPFRC(LPFRCSTATE* state, int* parameters) {
+    state->gain = 2.0f * parameters[0] / parameters[1];
+    state->feedback = 1.0f - state->gain;
+    state->gain = state->gain * (1.0f / 256.0f) * parameters[2];
+    state->feedback = state->feedback * (1.0f / 256.0f) * parameters[2];
+}

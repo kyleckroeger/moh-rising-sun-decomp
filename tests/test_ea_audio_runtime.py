@@ -380,7 +380,7 @@ class AudioRuntime(unittest.TestCase):
             ])
 
     def test_lowpass_coefficients(self):
-        for r in self.runs(EXACT / "sound_sflpf_modify"):
+        for r in self.runs(EXACT / "sound_sflpf"):
             for cutoff, scale in [(0, 256), (1000, 128), (2000, 0)]:
                 r.wr(BUF + 64, cutoff, 8000, scale)
                 r.wf(BUF + 28, 0.75, -1.0, -1.0)
