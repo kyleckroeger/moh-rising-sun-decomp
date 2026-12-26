@@ -27,7 +27,7 @@ Constants that no function owns can come from such a copy, so try this before ad
 | --- | --- |
 | only with the flag | `BoneMask.cpp`, `MemoryPoolManager.cpp`, `DeltaChan.cpp`, `FnTurnBlender.cpp` in its present order |
 | only without it | `FnRunBlender.cpp`: with the flag the ordinary methods give the same code, but its smallest stand-ins move to the end; `CompoundChannel.cpp`: the code is the same, but `Eval` comes before the small methods |
-| either way | `sympool.cpp`, `dlopen.cpp`, `RawStateChan.cpp`, `RawPoseChannel.cpp`, `FnPoseBlender.cpp`, `FnStatelessQ.cpp`, `FnStatelessF3.cpp`, `ScratchBuffer.cpp` |
+| either way | `sympool.cpp`, `dlopen.cpp`, `RawStateChan.cpp`, `RawPoseChannel.cpp`, `FnPoseBlender.cpp`, `FnStatelessQ.cpp`, `FnStatelessF3.cpp`, `ScratchBuffer.cpp`, `FnDeltaQ.cpp`, `FnDeltaQFast.cpp`, `FnPhaseChan.cpp`, `FnPoseAnim.cpp`, `FnRawPoseChannel.cpp`, `FnAnimMemoryMap.cpp` |
 
 ## Shared strings
 
@@ -103,6 +103,7 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `ScratchBuffer::AllocateBuffer` in `ScratchBuffer.cpp` (EAGLAnim) | The allocation label `ScratchBuffer::mBuffer`. The other two functions are in the original. |
 | `FnRunBlender::BlendBeginFacing`, `BlendEndFacing` | A `0.0f` and the integer conversion's double after `BlendFacing`'s constants. `FnTurnBlender` has functions of these names. |
 | `FnRunBlender::ComputeAlignQ`, `UnknownRange`, `UnknownZero` | `1.0, 0.5, 0.0`; `9999999.0, -9999999.0`; and a `0.0f` before `EvalVel2D`'s constants. |
+| `PhaseChan::FindMatchTime` in `FnPhaseChan.cpp` | `0.0`, the integer conversion, `255, 360, 180` and `0.5` before `Eval`'s constants. The reference has the function; the body follows `FnRunBlender::FindMatchTime`. |
 | `FnPoseBlender::UnknownBlend1` to `UnknownBlend6` | Six pairs of `0.0, 1.0`, the constants of `FastQuatBlendF4`: two before `Blend`'s and four before `EvalSQT`'s. |
 | `CParticleSystem::RemovedFunction` in `particlesystem.cpp` | A `1.0f` and a `0.0f` between the constants of `GetParticleAcceleration` and `SetSystemInitialVelocity`. |
 | `CParticleSystem::SetSystemAcceleration` in `particlesystem.cpp` | A second copy of `SetSystemInitialVelocity`'s two constants. Frontline has the function. |

@@ -82,14 +82,14 @@ class AnimationMaterials(unittest.TestCase):
             return tuple(r.call(name + '__Q28EAGLAnim' + channel, DATA)
                          for name in ('GetConstBoneIdx', 'GetConstPhysical'))
 
-        for channel, stride in [('10DeltaQFast', 16), ('6DeltaQ', 12)]:
+        for unit, channel, stride in [('FnDeltaQFast', '10DeltaQFast', 16), ('FnDeltaQ', '6DeltaQ', 12)]:
             for keys, bones, power, count in [(0, 3, 2, 1), (8, 1, 2, 3), (10, 3, 2, 2), (5, 2, 0, 3)]:
                 length = 1 << power
                 full, tail = divmod(keys, length)
                 index = DATA + 18 + stride * bones + full * ((bones * (3 + 3 * length) + 1) & ~1)
                 if tail:
                     index += bones * (3 + 3 * tail)
-                got = self.check('eagl_anim_const_indices', offsets, channel, keys, bones, power, count)
+                got = self.check(unit, offsets, channel, keys, bones, power, count)
                 self.assertEqual(got, (index, (index + count + 1) & ~1))
 
     def test_character_collision_box(self):

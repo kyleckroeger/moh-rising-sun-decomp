@@ -76,6 +76,7 @@ struct DeltaQFast : AnimMemoryMap {
     DeltaQFastPhysical *GetPhysical(unsigned char *binData) {
         return reinterpret_cast<DeltaQFastPhysical *>(binData);
     }
+    // Inline functions, but defined at the end of FnDeltaQFast.cpp: their callers there don't have them inlined.
     unsigned char *GetConstBoneIdx();
     DeltaQFastPhysical *GetConstPhysical();
 };

@@ -113,7 +113,7 @@ class PhaseAndPose(unittest.TestCase):
         self.assertEqual(self.compare('eagl_anim_pose_anim_init', init_map), (table, bytes([0xAA]) * 28))
 
     def test_implicit_destructors(self):
-        for cls, size in [(PHASE, 28), (POSE, 20)]:
+        for unit, cls, size in [('eagl_anim_phase_channel', PHASE, 28), ('eagl_anim_FnPoseAnim', POSE, 20)]:
             for flags in (0, 1, 2):
-                trace, _ = self.compare('eagl_anim_phase_pose_destructors', destroy, cls, flags)
+                trace, _ = self.compare(unit, destroy, cls, flags)
                 self.assertEqual(trace, [('free', OBJ, size)] if flags & 1 else [])

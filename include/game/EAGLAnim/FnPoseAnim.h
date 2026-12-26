@@ -1,7 +1,6 @@
 // GR8E69 layout and attributed reference names. See docs/Animation.md and src/eagl_anim/NOTICE.
 #ifndef MOH_EAGLANIM_FN_POSEANIM_H
 #define MOH_EAGLANIM_FN_POSEANIM_H
-#pragma interface
 #include "PoseAnim.h"
 namespace EAGLAnim {
 class FnPoseAnim : public FnAnimMemoryMap {

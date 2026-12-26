@@ -7,7 +7,8 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-finline-functions"
   ],
   "include_dirs": [
     "include/game",
@@ -24,7 +25,13 @@
     {
       "name": ".rodata",
       "address": "0x802bef68",
-      "size": 72
+      "size": 80
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q28EAGLAnim13FnPoseBlender",
+      "address": "0x802ed298",
+      "size": 160,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -65,10 +72,29 @@
     "PostMult__Q24EAGL9TransformRCQ24EAGL9Transform": "0x801e20fc",
     "ExtractQuatTrans__CQ24EAGL9TransformP6COORD4T1": "0x801e181c",
     "GetStillPose__CQ28EAGLAnim8SkeletonPfPCQ28EAGLAnim8BoneMask": "0x801ec810",
+    "GetTargetCheckSum__CQ28EAGLAnim6FnAnim": "0x801ee140",
+    "UseFPS__Q28EAGLAnim6FnAnimb": "0x801ee148",
+    "GetLength__CQ28EAGLAnim6FnAnimRf": "0x801ee150",
+    "FindMatchTime__CQ28EAGLAnim6FnAnimRCQ28EAGLAnim15MatchPhaseInputRf": "0x801ee158",
+    "EvalPhase__Q28EAGLAnim6FnAnimfRQ28EAGLAnim10PhaseValue": "0x801ee168",
+    "EvalVel2D__Q28EAGLAnim6FnAnimfPf": "0x801ee170",
+    "EvalEvent__Q28EAGLAnim6FnAnimffPPQ28EAGLAnim12EventHandlerPv": "0x801ee178",
+    "EvalWeights__Q28EAGLAnim6FnAnimfPf": "0x801ee180",
+    "EvalState__Q28EAGLAnim6FnAnimfPQ28EAGLAnim5State": "0x801ee188",
+    "EvalPose__Q28EAGLAnim6FnAnimfPCQ28EAGLAnim15PosePaletteBankPf": "0x801ee190",
+    "FindTime__Q28EAGLAnim6FnAnimRCQ28EAGLAnim9StateTestfRf": "0x801ee198",
+    "GetPhaseChan__Q28EAGLAnim6FnAnim": "0x801ee1a0",
+    "GetAttributes__CQ28EAGLAnim6FnAnim": "0x801ee1b8",
+    "GetAnimatedBones__Q28EAGLAnim6FnAnimPQ28EAGLAnim8BoneMaskRiN22": "0x801ee1a8",
+    "GetAnimatedBonesAux__Q28EAGLAnim6FnAnimPQ28EAGLAnim8BoneMaskRiN22": "0x801ee1b0",
     "_vt.Q28EAGLAnim11FnAnimSuper": "0x802ec708",
     "_12EAGLInternal.EAGLFree": "0x802d2e0c"
   },
   "discarded_functions": [
+    "AlignRoot__Q28EAGLAnim13FnPoseBlenderPf",
+    "BlendRoot__Q28EAGLAnim13FnPoseBlenderifPf",
+    "BlendRotation__Q28EAGLAnim13FnPoseBlenderifPf",
+    "LinearBlendF3__Q28EAGLAnim13FnPoseBlenderfPCfT2Pf",
     "UnknownBlend1__Q28EAGLAnim13FnPoseBlenderfPCfT2Pf",
     "UnknownBlend2__Q28EAGLAnim13FnPoseBlenderfPCfT2Pf",
     "UnknownBlend3__Q28EAGLAnim13FnPoseBlenderfPCfT2Pf",

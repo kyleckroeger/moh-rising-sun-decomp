@@ -7,14 +7,16 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-finline-functions",
+    "-finline-functions"
   ],
   "include_dirs": [
     "include/game",
     "include/newlib-compiler",
     "include/newlib"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "sections": [
     {
       "name": ".text",
@@ -23,8 +25,20 @@
     },
     {
       "name": ".rodata",
-      "address": "0x802beff8",
-      "size": 40
+      "address": "0x802befd8",
+      "size": 72
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q28EAGLAnim11FnPhaseChan",
+      "address": "0x802ed338",
+      "size": 184,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._Q28EAGLAnim11FnPhaseChan",
+      "address": "0x80293e14",
+      "size": 84,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -51,10 +65,37 @@
       "address": "0x80200bcc",
       "size": 112,
       "binding": 1
+    },
+    {
+      "name": "_._Q28EAGLAnim11FnPhaseChan",
+      "address": "0x80293e14",
+      "size": 84,
+      "binding": 1
     }
   ],
-  "externals": {},
-  "discarded_functions": [],
+  "externals": {
+    "GetTargetCheckSum__CQ28EAGLAnim15FnAnimMemoryMap": "0x801ee22c",
+    "UseFPS__Q28EAGLAnim6FnAnimb": "0x801ee148",
+    "FindMatchTime__CQ28EAGLAnim6FnAnimRCQ28EAGLAnim15MatchPhaseInputRf": "0x801ee158",
+    "EvalSQT__Q28EAGLAnim6FnAnimfPfPCQ28EAGLAnim8BoneMask": "0x801ee160",
+    "EvalPhase__Q28EAGLAnim6FnAnimfRQ28EAGLAnim10PhaseValue": "0x801ee168",
+    "EvalVel2D__Q28EAGLAnim6FnAnimfPf": "0x801ee170",
+    "EvalEvent__Q28EAGLAnim6FnAnimffPPQ28EAGLAnim12EventHandlerPv": "0x801ee178",
+    "EvalWeights__Q28EAGLAnim6FnAnimfPf": "0x801ee180",
+    "EvalState__Q28EAGLAnim6FnAnimfPQ28EAGLAnim5State": "0x801ee188",
+    "EvalPose__Q28EAGLAnim6FnAnimfPCQ28EAGLAnim15PosePaletteBankPf": "0x801ee190",
+    "FindTime__Q28EAGLAnim6FnAnimRCQ28EAGLAnim9StateTestfRf": "0x801ee198",
+    "GetAttributes__CQ28EAGLAnim6FnAnim": "0x801ee1b8",
+    "GetAnimatedBones__Q28EAGLAnim6FnAnimPQ28EAGLAnim8BoneMaskRiN22": "0x801ee1a8",
+    "GetAnimatedBonesAux__Q28EAGLAnim6FnAnimPQ28EAGLAnim8BoneMaskRiN22": "0x801ee1b0",
+    "GetAnimMemoryMap__Q28EAGLAnim15FnAnimMemoryMap": "0x801ee21c",
+    "GetAnimMemoryMap__CQ28EAGLAnim15FnAnimMemoryMap": "0x801ee224",
+    "_._Q28EAGLAnim15FnAnimMemoryMap": "0x801ee1e0",
+    "_12EAGLInternal.EAGLFree": "0x802d2e0c"
+  },
+  "discarded_functions": [
+    "FindMatchTime__CQ28EAGLAnim9PhaseChanRCQ28EAGLAnim15MatchPhaseInputRf"
+  ],
   "undefined_in_discarded_code": [],
   "original_file": "PhaseChan.cpp",
   "original_file_index": 2756

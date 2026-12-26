@@ -1,7 +1,6 @@
 // Attributed reference names and target-verified storage; see docs/Animation.md and src/eagl_anim/NOTICE.
 #ifndef MOH_RAW_POSE_CHANNEL_H
 #define MOH_RAW_POSE_CHANNEL_H
-#pragma interface
 #include "AnimCore.h"
 namespace EAGLAnim {
 class RawPoseChannel : public AnimMemoryMap {

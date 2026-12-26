@@ -7,7 +7,8 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-finline-functions"
   ],
   "include_dirs": [
     "include/game",
@@ -25,6 +26,12 @@
       "name": ".rodata",
       "address": "0x802bef10",
       "size": 8
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q28EAGLAnim16FnRawPoseChannel",
+      "address": "0x802ed1e0",
+      "size": 184,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -60,7 +67,23 @@
     }
   ],
   "externals": {
-    "_vt.Q28EAGLAnim16FnRawPoseChannel": "0x802ed1e0",
+    "GetTargetCheckSum__CQ28EAGLAnim15FnAnimMemoryMap": "0x801ee22c",
+    "UseFPS__Q28EAGLAnim6FnAnimb": "0x801ee148",
+    "FindMatchTime__CQ28EAGLAnim6FnAnimRCQ28EAGLAnim15MatchPhaseInputRf": "0x801ee158",
+    "EvalPhase__Q28EAGLAnim6FnAnimfRQ28EAGLAnim10PhaseValue": "0x801ee168",
+    "EvalVel2D__Q28EAGLAnim6FnAnimfPf": "0x801ee170",
+    "EvalEvent__Q28EAGLAnim6FnAnimffPPQ28EAGLAnim12EventHandlerPv": "0x801ee178",
+    "EvalWeights__Q28EAGLAnim6FnAnimfPf": "0x801ee180",
+    "EvalState__Q28EAGLAnim6FnAnimfPQ28EAGLAnim5State": "0x801ee188",
+    "EvalPose__Q28EAGLAnim6FnAnimfPCQ28EAGLAnim15PosePaletteBankPf": "0x801ee190",
+    "FindTime__Q28EAGLAnim6FnAnimRCQ28EAGLAnim9StateTestfRf": "0x801ee198",
+    "GetPhaseChan__Q28EAGLAnim6FnAnim": "0x801ee1a0",
+    "GetAttributes__CQ28EAGLAnim6FnAnim": "0x801ee1b8",
+    "GetAnimatedBones__Q28EAGLAnim6FnAnimPQ28EAGLAnim8BoneMaskRiN22": "0x801ee1a8",
+    "GetAnimatedBonesAux__Q28EAGLAnim6FnAnimPQ28EAGLAnim8BoneMaskRiN22": "0x801ee1b0",
+    "SetAnimMemoryMap__Q28EAGLAnim15FnAnimMemoryMapPQ28EAGLAnim13AnimMemoryMap": "0x801ee214",
+    "GetAnimMemoryMap__Q28EAGLAnim15FnAnimMemoryMap": "0x801ee21c",
+    "GetAnimMemoryMap__CQ28EAGLAnim15FnAnimMemoryMap": "0x801ee224",
     "_._Q28EAGLAnim15FnAnimMemoryMap": "0x801ee1e0",
     "_12EAGLInternal.EAGLFree": "0x802d2e0c",
     "Eval__Q28EAGLAnim14RawPoseChannelfPfbPCQ28EAGLAnim8BoneMask": "0x801fe7a0"

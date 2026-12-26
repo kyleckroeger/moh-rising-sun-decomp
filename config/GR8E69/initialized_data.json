@@ -109,11 +109,7 @@
     ".data._vt.22HandlerOnlineFavorites": ["0x802ebc78", 56],
     ".data._vt.16CMemoryCardPopup": ["0x802ebeb0", 80],
     ".data._vt.22CSaveGameKeyboardPopup": ["0x802ebf00", 80],
-    ".data._vt.23CSaveGameLanguageScreen": ["0x802ebf50", 80],
-    ".data._vt.Q28EAGLAnim15FnAnimMemoryMap": ["0x802ec7d8", 184],
-    ".data._vt.Q28EAGLAnim17FnCompoundChannel": ["0x802ec890", 184],
-    ".data._vt.Q28EAGLAnim16FnRawPoseChannel": ["0x802ed1e0", 184],
-    ".data._vt.Q28EAGLAnim13FnPoseBlender": ["0x802ed298", 160]
+    ".data._vt.23CSaveGameLanguageScreen": ["0x802ebf50", 80]
   },
   "eagl": {
     ".data._Q212EAGLInternal20RenderContextPrivate.gMessageQueue": ["0x802cdbe0", 32],

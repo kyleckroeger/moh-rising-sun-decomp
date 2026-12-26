@@ -7,7 +7,8 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-finline-functions"
   ],
   "include_dirs": [
     "include/game",
@@ -31,6 +32,18 @@
       "address": "0x802ecab8",
       "size": 192,
       "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t.GetConstBoneIdx__Q28EAGLAnim6DeltaQ",
+      "address": "0x80293278",
+      "size": 112,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.GetConstPhysical__Q28EAGLAnim6DeltaQ",
+      "address": "0x802932e8",
+      "size": 128,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -81,11 +94,21 @@
       "address": "0x801f6314",
       "size": 208,
       "binding": 1
+    },
+    {
+      "name": "GetConstBoneIdx__Q28EAGLAnim6DeltaQ",
+      "address": "0x80293278",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "GetConstPhysical__Q28EAGLAnim6DeltaQ",
+      "address": "0x802932e8",
+      "size": 128,
+      "binding": 1
     }
   ],
   "externals": {
-    "GetConstBoneIdx__Q28EAGLAnim6DeltaQ": "0x80293278",
-    "GetConstPhysical__Q28EAGLAnim6DeltaQ": "0x802932e8",
     "_Q28EAGLAnim17MemoryPoolManager.gMemoryManager": "0x802d2e5c",
     "_Q28EAGLAnim6FnAnim.gReverseDeltaSumEnabled": "0x802d330c",
     "sqrtf": "0x80270538",

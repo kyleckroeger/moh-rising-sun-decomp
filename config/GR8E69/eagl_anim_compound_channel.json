@@ -14,7 +14,7 @@
     "include/newlib-compiler",
     "include/newlib"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "sections": [
     {
       "name": ".text",
@@ -25,6 +25,12 @@
       "name": ".rodata",
       "address": "0x802beba0",
       "size": 80
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q28EAGLAnim17FnCompoundChannel",
+      "address": "0x802ec890",
+      "size": 184,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -145,13 +151,22 @@
   ],
   "externals": {
     "_Q28EAGLAnim17MemoryPoolManager.gMemoryManager": "0x802d2e5c",
-    "_vt.Q28EAGLAnim17FnCompoundChannel": "0x802ec890",
     "_._Q28EAGLAnim15FnAnimMemoryMap": "0x801ee1e0",
     "_12EAGLInternal.EAGLFree": "0x802d2e0c",
     "GetAttribute__CQ28EAGLAnim14AttributeBlockGQ28EAGLAnim11AttributeIdRPv": "0x80203d04",
-    "SetAll__Q28EAGLAnim8BoneMaskb": "0x801ede24"
+    "SetAll__Q28EAGLAnim8BoneMaskb": "0x801ede24",
+    "FindMatchTime__CQ28EAGLAnim6FnAnimRCQ28EAGLAnim15MatchPhaseInputRf": "0x801ee158",
+    "GetAnimMemoryMap__Q28EAGLAnim15FnAnimMemoryMap": "0x801ee21c",
+    "GetAnimMemoryMap__CQ28EAGLAnim15FnAnimMemoryMap": "0x801ee224",
+    "__Q28EAGLAnim15FnAnimMemoryMap": "0x801ee1c0"
   },
-  "discarded_functions": [],
+  "discarded_functions": [
+    "GetCompoundChannel__CQ28EAGLAnim17FnCompoundChannel",
+    "GetCompoundChannel__Q28EAGLAnim17FnCompoundChannel",
+    "InitSubChannels__Q28EAGLAnim17FnCompoundChannel",
+    "__Q28EAGLAnim17FnCompoundChannel",
+    "__nw__Q28EAGLAnim17FnCompoundChannelUiPv"
+  ],
   "undefined_in_discarded_code": [],
   "original_file": "CompoundChannel.cpp",
   "original_file_index": 2723

@@ -1,7 +1,6 @@
 // GR8E69 layout and attributed reference names. See docs/Animation.md and src/eagl_anim/NOTICE.
 #ifndef MOH_FNPOSEBLENDER_H
 #define MOH_FNPOSEBLENDER_H
-#pragma interface
 #include "AnimCore.h"
 #include "Skeleton.h"
 namespace EAGLAnim {

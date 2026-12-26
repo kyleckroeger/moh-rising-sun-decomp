@@ -1,4 +1,3 @@
-#pragma interface
 #ifndef MOH_COMPOUND_H
 #define MOH_COMPOUND_H
 #include "AnimCore.h"

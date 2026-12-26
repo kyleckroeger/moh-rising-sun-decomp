@@ -7,7 +7,8 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-finline-functions"
   ],
   "include_dirs": [
     "include/game",
@@ -31,6 +32,18 @@
       "address": "0x802ec948",
       "size": 184,
       "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t.GetConstBoneIdx__Q28EAGLAnim10DeltaQFast",
+      "address": "0x80293188",
+      "size": 112,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.GetConstPhysical__Q28EAGLAnim10DeltaQFast",
+      "address": "0x802931f8",
+      "size": 128,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -105,11 +118,21 @@
       "address": "0x801f15d4",
       "size": 208,
       "binding": 1
+    },
+    {
+      "name": "GetConstBoneIdx__Q28EAGLAnim10DeltaQFast",
+      "address": "0x80293188",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "GetConstPhysical__Q28EAGLAnim10DeltaQFast",
+      "address": "0x802931f8",
+      "size": 128,
+      "binding": 1
     }
   ],
   "externals": {
-    "GetConstBoneIdx__Q28EAGLAnim10DeltaQFast": "0x80293188",
-    "GetConstPhysical__Q28EAGLAnim10DeltaQFast": "0x802931f8",
     "_Q28EAGLAnim17MemoryPoolManager.gMemoryManager": "0x802d2e5c",
     "_Q28EAGLAnim6FnAnim.gReverseDeltaSumEnabled": "0x802d330c",
     "GetTargetCheckSum__CQ28EAGLAnim15FnAnimMemoryMap": "0x801ee22c",
@@ -133,8 +156,8 @@
     "SetBone__Q28EAGLAnim8BoneMaskib": "0x801ede64"
   },
   "discarded_functions": [
-    "InitBuffers__Q28EAGLAnim12FnDeltaQFastPQ28EAGLAnim10DeltaQFast",
     "AddDelta__Q28EAGLAnim12FnDeltaQFastPQ28EAGLAnim18DeltaQFastPhysicalPQ28EAGLAnim10DeltaQFastiiP6COORD4",
+    "InitBuffers__Q28EAGLAnim12FnDeltaQFastPQ28EAGLAnim10DeltaQFast",
     "SubDelta__Q28EAGLAnim12FnDeltaQFastPQ28EAGLAnim18DeltaQFastPhysicalPQ28EAGLAnim10DeltaQFastiiP6COORD4"
   ],
   "undefined_in_discarded_code": [],

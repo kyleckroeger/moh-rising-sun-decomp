@@ -823,36 +823,5 @@ end_table _vt.23CSaveGameLanguageScreen
 
 # EAGL and video
 
-begin_table _vt.Q28EAGLAnim15FnAnimMemoryMap
-    channel_header type=15FnAnimMemoryMap, checksum=15FnAnimMemoryMap
-    channel_motion
-    channel_events
-    channel_attributes
-    channel_map
-end_table _vt.Q28EAGLAnim15FnAnimMemoryMap
-
-begin_table _vt.Q28EAGLAnim17FnCompoundChannel
-    channel_header type=17FnCompoundChannel, checksum=17FnCompoundChannel, fps=17FnCompoundChannel
-    channel_motion eval=17FnCompoundChannel, length=17FnCompoundChannel, sqt=17FnCompoundChannel, phase=17FnCompoundChannel, velocity=17FnCompoundChannel
-    channel_events event=17FnCompoundChannel, weights=17FnCompoundChannel, state=17FnCompoundChannel, pose=17FnCompoundChannel, time=17FnCompoundChannel
-    channel_attributes phase=17FnCompoundChannel, attr=17FnCompoundChannel, bones=17FnCompoundChannel, aux=17FnCompoundChannel
-    channel_map set=17FnCompoundChannel
-end_table _vt.Q28EAGLAnim17FnCompoundChannel
-
-begin_table _vt.Q28EAGLAnim16FnRawPoseChannel
-    channel_header type=16FnRawPoseChannel, checksum=15FnAnimMemoryMap
-    channel_motion eval=16FnRawPoseChannel, length=16FnRawPoseChannel, sqt=16FnRawPoseChannel
-    channel_events
-    channel_attributes
-    channel_map
-end_table _vt.Q28EAGLAnim16FnRawPoseChannel
-
-begin_table _vt.Q28EAGLAnim13FnPoseBlender
-    channel_header type=13FnPoseBlender
-    channel_motion eval=13FnPoseBlender, sqt=13FnPoseBlender
-    channel_events
-    channel_attributes
-end_table _vt.Q28EAGLAnim13FnPoseBlender
-
 # Realmc
 

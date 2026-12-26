@@ -356,4 +356,23 @@ bool FnDeltaQ::EvalSQTMasked(float currTime, const BoneMask *boneMask, float *sq
     mPrevKey = -1;
     return true;
 }
+
+// Behind the ranges and the bins, of which only the complete ones are rounded to an even address.
+inline unsigned char *DeltaQ::GetConstBoneIdx() {
+    unsigned char *ranges = reinterpret_cast<unsigned char *>(this) + 18;
+    unsigned char *bins = ranges + mNumBones * (2 * sizeof(unsigned short) * 3);
+    unsigned int length = 1U << mBinLengthPower;
+    unsigned int full = mNumKeys / length;
+    int leftover = mNumKeys - full * length;
+    unsigned char *indices = bins + AlignSize2(mNumBones * (6 + 3 * (length - 1))) * full;
+    if (leftover > 0) {
+        indices += mNumBones * (6 + 3 * (leftover - 1));
+    }
+    return indices;
+}
+
+inline DeltaQPhysical *DeltaQ::GetConstPhysical() {
+    unsigned char *data = GetConstBoneIdx() + mNumConstBones;
+    return reinterpret_cast<DeltaQPhysical *>(AlignSize2(reinterpret_cast<unsigned int>(data)));
+}
 } // namespace EAGLAnim

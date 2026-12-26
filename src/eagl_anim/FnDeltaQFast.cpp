@@ -367,4 +367,23 @@ void FnDeltaQFast::UpdateNextQsMask(DeltaQFast *deltaQ, int ceilKey, int floorBi
         mNextKey = ceilKey;
     }
 }
+
+// Behind the ranges and the bins, of which only the complete ones are rounded to an even address.
+inline unsigned char *DeltaQFast::GetConstBoneIdx() {
+    unsigned char *ranges = reinterpret_cast<unsigned char *>(this) + 18;
+    unsigned char *bins = ranges + mNumBones * (2 * sizeof(unsigned short) * 4);
+    unsigned int length = 1U << mBinLengthPower;
+    unsigned int full = mNumKeys / length;
+    int leftover = mNumKeys - full * length;
+    unsigned char *indices = bins + AlignSize2(mNumBones * (6 + 3 * (length - 1))) * full;
+    if (leftover > 0) {
+        indices += mNumBones * (6 + 3 * (leftover - 1));
+    }
+    return indices;
+}
+
+inline DeltaQFastPhysical *DeltaQFast::GetConstPhysical() {
+    unsigned char *data = GetConstBoneIdx() + mNumConstBones;
+    return reinterpret_cast<DeltaQFastPhysical *>(AlignSize2(reinterpret_cast<unsigned int>(data)));
+}
 } // namespace EAGLAnim

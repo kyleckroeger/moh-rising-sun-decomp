@@ -7,7 +7,8 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-finline-functions"
   ],
   "include_dirs": [
     "include/game",
@@ -25,6 +26,18 @@
       "name": ".rodata",
       "address": "0x802bf278",
       "size": 40
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q28EAGLAnim10FnPoseAnim",
+      "address": "0x802ed6a0",
+      "size": 184,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._Q28EAGLAnim10FnPoseAnim",
+      "address": "0x80293e68",
+      "size": 84,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -57,12 +70,35 @@
       "address": "0x8020607c",
       "size": 60,
       "binding": 1
+    },
+    {
+      "name": "_._Q28EAGLAnim10FnPoseAnim",
+      "address": "0x80293e68",
+      "size": 84,
+      "binding": 1
     }
   ],
   "externals": {
     "sqrtf": "0x80270538",
-    "__Q28EAGLAnim15FnAnimMemoryMap": "0x801ee1c0",
-    "_vt.Q28EAGLAnim10FnPoseAnim": "0x802ed6a0"
+    "UseFPS__Q28EAGLAnim6FnAnimb": "0x801ee148",
+    "Eval__Q28EAGLAnim6FnAnimffPf": "0x801ee14c",
+    "FindMatchTime__CQ28EAGLAnim6FnAnimRCQ28EAGLAnim15MatchPhaseInputRf": "0x801ee158",
+    "EvalSQT__Q28EAGLAnim6FnAnimfPfPCQ28EAGLAnim8BoneMask": "0x801ee160",
+    "EvalPhase__Q28EAGLAnim6FnAnimfRQ28EAGLAnim10PhaseValue": "0x801ee168",
+    "EvalVel2D__Q28EAGLAnim6FnAnimfPf": "0x801ee170",
+    "EvalEvent__Q28EAGLAnim6FnAnimffPPQ28EAGLAnim12EventHandlerPv": "0x801ee178",
+    "EvalWeights__Q28EAGLAnim6FnAnimfPf": "0x801ee180",
+    "EvalState__Q28EAGLAnim6FnAnimfPQ28EAGLAnim5State": "0x801ee188",
+    "FindTime__Q28EAGLAnim6FnAnimRCQ28EAGLAnim9StateTestfRf": "0x801ee198",
+    "GetPhaseChan__Q28EAGLAnim6FnAnim": "0x801ee1a0",
+    "GetAttributes__CQ28EAGLAnim6FnAnim": "0x801ee1b8",
+    "GetAnimatedBones__Q28EAGLAnim6FnAnimPQ28EAGLAnim8BoneMaskRiN22": "0x801ee1a8",
+    "GetAnimatedBonesAux__Q28EAGLAnim6FnAnimPQ28EAGLAnim8BoneMaskRiN22": "0x801ee1b0",
+    "GetAnimMemoryMap__Q28EAGLAnim15FnAnimMemoryMap": "0x801ee21c",
+    "GetAnimMemoryMap__CQ28EAGLAnim15FnAnimMemoryMap": "0x801ee224",
+    "_._Q28EAGLAnim15FnAnimMemoryMap": "0x801ee1e0",
+    "_12EAGLInternal.EAGLFree": "0x802d2e0c",
+    "__Q28EAGLAnim15FnAnimMemoryMap": "0x801ee1c0"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
