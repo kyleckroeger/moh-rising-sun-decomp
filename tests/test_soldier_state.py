@@ -269,13 +269,13 @@ class SoldierState(unittest.TestCase):
     def test_fast_collisions(self):
         rows = [(BULLET, A, -1), (BULLET, B, 2), (BULLET, C, 3), (A, B, 1)]
         statuses = {(BULLET, A): (2, 0.5), (BULLET, B): (2, 0.25), (BULLET, C): (2, 0.75)}
-        result, hits, depth, calls = self.check('SceneDetectCollisions', self.collision_pass, True,
+        result, hits, depth, calls = self.check('scene', self.collision_pass, True,
                                                  (rows, rows), statuses)
         self.assertEqual((result, hits, depth), (1, [(BULLET, B, 0.25)], 0.25))
         self.assertEqual([c[-1] for c in calls if c[0] == 'test'], [0, 1, 2])
         rows = [(A, BULLET, 0)]
         for status in (1, 2):
-            result, hits, depth, _ = self.check('SceneDetectCollisions', self.collision_pass, True,
+            result, hits, depth, _ = self.check('scene', self.collision_pass, True,
                                                  (rows, rows), {(A, BULLET): (status, 1.0)})
             self.assertEqual((result, hits, depth), (0, [], 1.0))
 
@@ -283,14 +283,14 @@ class SoldierState(unittest.TestCase):
         left = [(BULLET, A, 0), (A, BULLET, 1), (A, B, 1), (A, C, 4)]
         right = [left[0], left[2], left[3]]
         statuses = {(A, B): (1, 0.5), (A, C): (2, 0.25)}
-        result, hits, depth, calls = self.check('SceneDetectCollisions', self.collision_pass, False,
+        result, hits, depth, calls = self.check('scene', self.collision_pass, False,
                                                  (left, right), statuses)
         self.assertEqual((result, hits, depth), (1, [(A, C, 0.25)], 1))
         self.assertEqual([c for c in calls if c[0] == 'test'],
                          [('test', A, B, 0.125, 0), ('test', A, C, 0.125, 3)])
         self.assertEqual([c[1] for c in calls if c[0].startswith('DisablePassThru')], [1, 0, 1, 0])
         for pairs in (([], right), (left, [])):
-            result, hits, _, _ = self.check('SceneDetectCollisions', self.collision_pass, False, pairs, {})
+            result, hits, _, _ = self.check('scene', self.collision_pass, False, pairs, {})
             self.assertEqual((result, hits), (0, []))
 
 

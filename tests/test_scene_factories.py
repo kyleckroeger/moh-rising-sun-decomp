@@ -77,8 +77,8 @@ class SceneFactories(unittest.TestCase):
                 order = key - 1 if animated or key != 1 else variant - 4
                 self.assertEqual(result, 0xffffffff if order < 0 else int(order > 0))
 
-        self.check('AnimFactoryCompare', run, True)
-        self.check('StaticFactoryAllocate', run, False)
+        self.check('AnimObjFactory', run, True)
+        self.check('staticobjfactory', run, False)
 
     def test_static_pool_and_retry(self):
         def run(r, flags, name, ctor, full=False, retry=False, missing=False):
@@ -133,7 +133,7 @@ class SceneFactories(unittest.TestCase):
                      (1, 'Attach', '__17CAttachableObject'), (4, 'Thrown', '__13CThrownObject'),
                      (4, 'RecycledThrown', '__13CThrownObject')]:
             with self.subTest(args=args):
-                self.check('StaticFactoryAllocate', run, *args)
+                self.check('staticobjfactory', run, *args)
 
     def test_animated_pool_and_binding(self):
         def run(r, kind, key=123, radius=0, full=False):
@@ -189,7 +189,7 @@ class SceneFactories(unittest.TestCase):
         for args in [(i,) for i in range(5)] + [(0, 123, 3), (1, 0), (1, 123, 0, True),
                                                (0, 0xa55dda2d), (1, 0x9d4e6449), (3, 0x83674487)]:
             with self.subTest(args=args):
-                self.check('AnimFactoryAllocate', run, *args)
+                self.check('AnimObjFactory', run, *args)
 
     def test_factory_setup(self):
         def run(r, populated):
@@ -230,7 +230,7 @@ class SceneFactories(unittest.TestCase):
             return r.trace, memory(r, DEF, 288)
 
         for populated in (True, False):
-            self.check('AnimFactorySetup', run, populated)
+            self.check('AnimObjFactory', run, populated)
 
     def test_factory_shutdown(self):
         def run(r):
@@ -252,7 +252,7 @@ class SceneFactories(unittest.TestCase):
                                             ('_._11CAnimObjDef', DEF, 0), ('__builtin_vec_delete', DEF - 8)])
             return r.trace, memory(r, DEF, 192)
 
-        self.check('AnimFactoryShutdown', run)
+        self.check('AnimObjFactory', run)
 
     def test_light_definition(self):
         def run(r, scale, present):
@@ -282,7 +282,7 @@ class SceneFactories(unittest.TestCase):
             return r.trace, memory(r, DEF, 96), r.rd(DATA), r.rd(EXTRA)
 
         for scale, present in ((2, 1), (-2, 1), (2, 0)):
-            self.check('AnimFactoryLight', run, scale, present)
+            self.check('AnimObjFactory', run, scale, present)
 
     def test_collision_difficulty_and_cache(self):
         from unicorn import UC_HOOK_MEM_READ
@@ -339,7 +339,7 @@ class SceneFactories(unittest.TestCase):
                      (0, 0, 2, 1, 1, 2), (0, 0, 8, None, 0, 2), (1, 1, 2, None, 1, 0),
                      (1, 0, 1, 0, 0, 2), (0, 1, 3, 2, 1, None), (1, 0, 1, 2, 1, None)]:
             with self.subTest(case=case):
-                self.check('AnimFactoryCollision', run, *case)
+                self.check('AnimObjFactory', run, *case)
 
     def test_helmet_selection(self):
         def run(r, helmet, which, cached):
@@ -384,4 +384,4 @@ class SceneFactories(unittest.TestCase):
 
         for case in [(False, 0, 0), (True, 0, 1), (True, 1, 1), (True, 2, 0), (True, 3, 0)]:
             with self.subTest(case=case):
-                self.check('AnimFactoryInit', run, *case)
+                self.check('AnimObjFactory', run, *case)
