@@ -55,8 +55,13 @@ static void CompBlock000Particle(PCodeData& data, StaticData& state) {
     DrawPrimitive(data, state);
 }
 
-// The other static members are uninitialized. The original linker stored them with the common symbols.
 int GeoPrim_Particle::gNumVolatiles = 0;
+// Without an initializer these are common symbols, which the original linker placed.
+unsigned int GeoPrim_Particle::gIdentifier;
+void* GeoPrim_Particle::gLastVolatileSource;
+void* GeoPrim_Particle::gVolatileData;
+int GeoPrim_Particle::gNoUploadsConstantSize;
+int GeoPrim_Particle::gNoUploadsVariableSize;
 unsigned char GeoPrim_Particle::gDefaultPCode[4] = {4, 0, 0, 0};
 
 static void RenderParticle(GeoPrim* primitive) {

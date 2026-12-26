@@ -96,11 +96,6 @@
     "Use__Q24EAGL3TAR": "0x801e0b38",
     "SetHardware__Q24EAGL8TevStage": "0x801e1044",
     "GXCallDisplayList": "0x80248990",
-    "_43GeoPrim_Moh3_PlayerSkin_LitTextureObjectFog.gIdentifier": "0x80452740",
-    "_43GeoPrim_Moh3_PlayerSkin_LitTextureObjectFog.gLastVolatileSource": "0x80452744",
-    "_43GeoPrim_Moh3_PlayerSkin_LitTextureObjectFog.gVolatileData": "0x80452748",
-    "_43GeoPrim_Moh3_PlayerSkin_LitTextureObjectFog.gNoUploadsConstantSize": "0x8045274c",
-    "_43GeoPrim_Moh3_PlayerSkin_LitTextureObjectFog.gNoUploadsVariableSize": "0x80452750",
     "ProcessPCode__12EAGLInternalRQ212EAGLInternal9PCodeDataPQ24EAGL7GeoPrimi": "0x801e5ae8",
     "ResetToDefault__Q24EAGL8TevStage": "0x801e11bc",
     "ResetTexCoordGens__Q24EAGL12TARExtension": "0x801e0f60",
@@ -112,6 +107,28 @@
     "SetArray__Q24EAGL12RenderMethod7_GXAttrPvUc": "0x801dd938",
     "_12EAGLInternal.CurrentVariation": "0x802cdae0",
     "__Q24EAGL12RenderMethodPFPQ24EAGL7GeoPrim_vPPcPiPc": "0x801dd910"
+  },
+  "commons": {
+    "_43GeoPrim_Moh3_PlayerSkin_LitTextureObjectFog.gIdentifier": {
+      "address": "0x80452740",
+      "size": 4
+    },
+    "_43GeoPrim_Moh3_PlayerSkin_LitTextureObjectFog.gLastVolatileSource": {
+      "address": "0x80452744",
+      "size": 4
+    },
+    "_43GeoPrim_Moh3_PlayerSkin_LitTextureObjectFog.gVolatileData": {
+      "address": "0x80452748",
+      "size": 4
+    },
+    "_43GeoPrim_Moh3_PlayerSkin_LitTextureObjectFog.gNoUploadsConstantSize": {
+      "address": "0x8045274c",
+      "size": 4
+    },
+    "_43GeoPrim_Moh3_PlayerSkin_LitTextureObjectFog.gNoUploadsVariableSize": {
+      "address": "0x80452750",
+      "size": 4
+    }
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

@@ -62,8 +62,13 @@ static void CompBlock000SingleDrawGouraud(PCodeData& data, StaticData& state) {
     DrawPrimitive(data, state);
 }
 
-// The other static members are uninitialized. The original linker stored them with the common symbols.
 int GeoPrim_SingleDrawGouraud::gNumVolatiles = 2;
+// Without an initializer these are common symbols, which the original linker placed.
+unsigned int GeoPrim_SingleDrawGouraud::gIdentifier;
+void* GeoPrim_SingleDrawGouraud::gLastVolatileSource[2];
+void* GeoPrim_SingleDrawGouraud::gVolatileData[2];
+int GeoPrim_SingleDrawGouraud::gNoUploadsConstantSize;
+int GeoPrim_SingleDrawGouraud::gNoUploadsVariableSize;
 unsigned char GeoPrim_SingleDrawGouraud::gDefaultPCode[9] = {3, 2, 12, 3, 4, 255, 255, 0, 0};
 
 static void RenderSingleDrawGouraud(GeoPrim* primitive) {

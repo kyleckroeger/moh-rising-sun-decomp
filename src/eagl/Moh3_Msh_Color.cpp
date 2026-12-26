@@ -154,8 +154,13 @@ static void CompBlock004Moh3_Msh_Color(PCodeData &data, StaticData &state) {
     DrawPrimitive(data, state);
 }
 
-// The other static members are uninitialized. The original linker stored them with the common symbols.
 int GeoPrim_Moh3_Msh_Color::gNumVolatiles = 0;
+// Without an initializer these are common symbols, which the original linker placed.
+unsigned int GeoPrim_Moh3_Msh_Color::gIdentifier;
+void* GeoPrim_Moh3_Msh_Color::gLastVolatileSource;
+void* GeoPrim_Moh3_Msh_Color::gVolatileData;
+int GeoPrim_Moh3_Msh_Color::gNoUploadsConstantSize;
+int GeoPrim_Moh3_Msh_Color::gNoUploadsVariableSize;
 unsigned char GeoPrim_Moh3_Msh_Color::gDefaultPCode[2] = {0, 0};
 
 static inline void EmptyBlock(PCodeData&, StaticData&) {}

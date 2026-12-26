@@ -149,8 +149,13 @@ static void CompBlock004Moh3_Cpt_Texture1Lightmap(PCodeData& data, StaticData& s
     DrawPrimitive(data, state);
 }
 
-// The other static members are uninitialized. The original linker stored them with the common symbols.
 int GeoPrim_Moh3_Cpt_Texture1Lightmap::gNumVolatiles = 0;
+// Without an initializer these are common symbols, which the original linker placed.
+unsigned int GeoPrim_Moh3_Cpt_Texture1Lightmap::gIdentifier;
+void* GeoPrim_Moh3_Cpt_Texture1Lightmap::gLastVolatileSource;
+void* GeoPrim_Moh3_Cpt_Texture1Lightmap::gVolatileData;
+int GeoPrim_Moh3_Cpt_Texture1Lightmap::gNoUploadsConstantSize;
+int GeoPrim_Moh3_Cpt_Texture1Lightmap::gNoUploadsVariableSize;
 unsigned char GeoPrim_Moh3_Cpt_Texture1Lightmap::gDefaultPCode[2] = {0, 0};
 
 static inline void EmptyBlock(PCodeData&, StaticData&) {}

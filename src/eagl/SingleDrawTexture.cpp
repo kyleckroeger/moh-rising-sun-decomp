@@ -57,8 +57,13 @@ static void CompBlock000SingleDrawTexture(PCodeData& data, StaticData& state) {
     DrawPrimitive(data, state);
 }
 
-// The other static members are uninitialized. The original linker stored them with the common symbols.
 int GeoPrim_SingleDrawTexture::gNumVolatiles = 3;
+// Without an initializer these are common symbols, which the original linker placed.
+unsigned int GeoPrim_SingleDrawTexture::gIdentifier;
+void* GeoPrim_SingleDrawTexture::gLastVolatileSource[3];
+void* GeoPrim_SingleDrawTexture::gVolatileData[3];
+int GeoPrim_SingleDrawTexture::gNoUploadsConstantSize;
+int GeoPrim_SingleDrawTexture::gNoUploadsVariableSize;
 unsigned char GeoPrim_SingleDrawTexture::gDefaultPCode[13] = {4, 0, 3, 2, 12, 3, 4, 4, 8, 255, 255, 0, 0};
 
 static void RenderSingleDrawTexture(GeoPrim* primitive) {

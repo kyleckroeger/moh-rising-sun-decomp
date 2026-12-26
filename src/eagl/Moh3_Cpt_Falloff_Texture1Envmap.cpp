@@ -110,8 +110,13 @@ static void CompBlock004Moh3_Cpt_Falloff_Texture1Envmap(PCodeData& data, StaticD
     DrawPrimitive(data, state);
 }
 
-// The other static members are uninitialized. The original linker stored them with the common symbols.
 int GeoPrim_Moh3_Cpt_Falloff_Texture1Envmap::gNumVolatiles = 0;
+// Without an initializer these are common symbols, which the original linker placed.
+unsigned int GeoPrim_Moh3_Cpt_Falloff_Texture1Envmap::gIdentifier;
+void* GeoPrim_Moh3_Cpt_Falloff_Texture1Envmap::gLastVolatileSource;
+void* GeoPrim_Moh3_Cpt_Falloff_Texture1Envmap::gVolatileData;
+int GeoPrim_Moh3_Cpt_Falloff_Texture1Envmap::gNoUploadsConstantSize;
+int GeoPrim_Moh3_Cpt_Falloff_Texture1Envmap::gNoUploadsVariableSize;
 unsigned char GeoPrim_Moh3_Cpt_Falloff_Texture1Envmap::gDefaultPCode[2] = {0, 0};
 
 static inline void EmptyBlock(PCodeData&, StaticData&) {}

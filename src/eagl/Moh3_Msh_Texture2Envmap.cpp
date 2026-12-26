@@ -170,8 +170,13 @@ static void CompBlock004Moh3_Msh_Texture2Envmap(PCodeData &data, StaticData &sta
     DrawPrimitive(data, state);
 }
 
-// The other static members are uninitialized. The original linker stored them with the common symbols.
 int GeoPrim_Moh3_Msh_Texture2Envmap::gNumVolatiles = 0;
+// Without an initializer these are common symbols, which the original linker placed.
+unsigned int GeoPrim_Moh3_Msh_Texture2Envmap::gIdentifier;
+void* GeoPrim_Moh3_Msh_Texture2Envmap::gLastVolatileSource;
+void* GeoPrim_Moh3_Msh_Texture2Envmap::gVolatileData;
+int GeoPrim_Moh3_Msh_Texture2Envmap::gNoUploadsConstantSize;
+int GeoPrim_Moh3_Msh_Texture2Envmap::gNoUploadsVariableSize;
 unsigned char GeoPrim_Moh3_Msh_Texture2Envmap::gDefaultPCode[4] = {4, 0, 0, 0};
 
 static inline void EmptyBlock(PCodeData&, StaticData&) {}

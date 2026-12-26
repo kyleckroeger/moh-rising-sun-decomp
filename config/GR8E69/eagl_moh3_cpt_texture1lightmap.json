@@ -129,11 +129,6 @@
     "GXInitLightSpot": "0x80245fc4",
     "GXInitLightDistAttn": "0x80246154",
     "GXLoadLightObjImm": "0x8024625c",
-    "_33GeoPrim_Moh3_Cpt_Texture1Lightmap.gIdentifier": "0x804525c4",
-    "_33GeoPrim_Moh3_Cpt_Texture1Lightmap.gLastVolatileSource": "0x804525c8",
-    "_33GeoPrim_Moh3_Cpt_Texture1Lightmap.gVolatileData": "0x804525cc",
-    "_33GeoPrim_Moh3_Cpt_Texture1Lightmap.gNoUploadsConstantSize": "0x804525d0",
-    "_33GeoPrim_Moh3_Cpt_Texture1Lightmap.gNoUploadsVariableSize": "0x804525d4",
     "ProcessPCode__12EAGLInternalRQ212EAGLInternal9PCodeDataPQ24EAGL7GeoPrimi": "0x801e5ae8",
     "GXSetChanAmbColor": "0x802462d8",
     "ResetToDefault__Q24EAGL8TevStage": "0x801e11bc",
@@ -144,6 +139,28 @@
     "SetArray__Q24EAGL12RenderMethod7_GXAttrPvUc": "0x801dd938",
     "_12EAGLInternal.CurrentVariation": "0x802cdae0",
     "__Q24EAGL12RenderMethodPFPQ24EAGL7GeoPrim_vPPcPiPc": "0x801dd910"
+  },
+  "commons": {
+    "_33GeoPrim_Moh3_Cpt_Texture1Lightmap.gIdentifier": {
+      "address": "0x804525c4",
+      "size": 4
+    },
+    "_33GeoPrim_Moh3_Cpt_Texture1Lightmap.gLastVolatileSource": {
+      "address": "0x804525c8",
+      "size": 4
+    },
+    "_33GeoPrim_Moh3_Cpt_Texture1Lightmap.gVolatileData": {
+      "address": "0x804525cc",
+      "size": 4
+    },
+    "_33GeoPrim_Moh3_Cpt_Texture1Lightmap.gNoUploadsConstantSize": {
+      "address": "0x804525d0",
+      "size": 4
+    },
+    "_33GeoPrim_Moh3_Cpt_Texture1Lightmap.gNoUploadsVariableSize": {
+      "address": "0x804525d4",
+      "size": 4
+    }
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

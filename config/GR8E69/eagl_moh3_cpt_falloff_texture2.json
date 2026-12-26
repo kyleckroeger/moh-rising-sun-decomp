@@ -125,11 +125,6 @@
     "DCStoreRange": "0x80254604",
     "IncrementArrays__Q24EAGL12RenderMethodi": "0x801dd658",
     "GXBegin": "0x8024504c",
-    "_33GeoPrim_Moh3_Cpt_Falloff_Texture2.gIdentifier": "0x8045263c",
-    "_33GeoPrim_Moh3_Cpt_Falloff_Texture2.gLastVolatileSource": "0x80452640",
-    "_33GeoPrim_Moh3_Cpt_Falloff_Texture2.gVolatileData": "0x80452644",
-    "_33GeoPrim_Moh3_Cpt_Falloff_Texture2.gNoUploadsConstantSize": "0x80452648",
-    "_33GeoPrim_Moh3_Cpt_Falloff_Texture2.gNoUploadsVariableSize": "0x8045264c",
     "ProcessPCode__12EAGLInternalRQ212EAGLInternal9PCodeDataPQ24EAGL7GeoPrimi": "0x801e5ae8",
     "ResetToDefault__Q24EAGL8TevStage": "0x801e11bc",
     "ResetTexCoordGens__Q24EAGL12TARExtension": "0x801e0f60",
@@ -139,6 +134,28 @@
     "SetArray__Q24EAGL12RenderMethod7_GXAttrPvUc": "0x801dd938",
     "_12EAGLInternal.CurrentVariation": "0x802cdae0",
     "__Q24EAGL12RenderMethodPFPQ24EAGL7GeoPrim_vPPcPiPc": "0x801dd910"
+  },
+  "commons": {
+    "_33GeoPrim_Moh3_Cpt_Falloff_Texture2.gIdentifier": {
+      "address": "0x8045263c",
+      "size": 4
+    },
+    "_33GeoPrim_Moh3_Cpt_Falloff_Texture2.gLastVolatileSource": {
+      "address": "0x80452640",
+      "size": 4
+    },
+    "_33GeoPrim_Moh3_Cpt_Falloff_Texture2.gVolatileData": {
+      "address": "0x80452644",
+      "size": 4
+    },
+    "_33GeoPrim_Moh3_Cpt_Falloff_Texture2.gNoUploadsConstantSize": {
+      "address": "0x80452648",
+      "size": 4
+    },
+    "_33GeoPrim_Moh3_Cpt_Falloff_Texture2.gNoUploadsVariableSize": {
+      "address": "0x8045264c",
+      "size": 4
+    }
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

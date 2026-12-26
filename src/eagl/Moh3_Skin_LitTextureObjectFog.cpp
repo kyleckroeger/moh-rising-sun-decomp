@@ -136,8 +136,13 @@ static void CompBlock000Moh3_Skin_LitTextureObjectFog(PCodeData &data, StaticDat
     CallList(data.displayList, data.displayListSize, data.fastDisplayList);
 }
 
-// The other static members are uninitialized. The original linker stored them with the common symbols.
 int GeoPrim_Moh3_Skin_LitTextureObjectFog::gNumVolatiles = 0;
+// Without an initializer these are common symbols, which the original linker placed.
+unsigned int GeoPrim_Moh3_Skin_LitTextureObjectFog::gIdentifier;
+void* GeoPrim_Moh3_Skin_LitTextureObjectFog::gLastVolatileSource;
+void* GeoPrim_Moh3_Skin_LitTextureObjectFog::gVolatileData;
+int GeoPrim_Moh3_Skin_LitTextureObjectFog::gNoUploadsConstantSize;
+int GeoPrim_Moh3_Skin_LitTextureObjectFog::gNoUploadsVariableSize;
 unsigned char GeoPrim_Moh3_Skin_LitTextureObjectFog::gDefaultPCode[11] = {4, 0, 5, 0, 1, 0, 0, 0, 0, 0, 0};
 
 static void RenderMoh3_Skin_LitTextureObjectFog(GeoPrim* primitive) {
