@@ -155,7 +155,7 @@ pool_\address:
 .irp addr, 8029aa78, 8029b154, 8029b264, 8029c870
     pool \addr, BadAlloc
 .endr
-.irp addr, 8029d068, 8029e260, 802a0180, 802a207c, 802a4998, 802a7a58, 802a9e30
+.irp addr, 8029d068, 8029e260, 802a0180, 802a207c, 802a7a58, 802a9e30
     pool \addr, BadAlloc
 .endr
 .irp addr, 802aa1b8, 802aa458, 802ab900, 802acf70, 802acfd8, 802ad4e8, 802b5e30
@@ -217,7 +217,7 @@ pool 8029a7a0, BadAlloc, CrcHeader, Memory
 pool 802a78a0, BadAlloc, CrcHeader, Memory, Sphere
 pool 8029b634, BadAlloc, CharacterTypes, CrcHeader
 
-.irp addr, 802a49c0, 802a9e58, 802aa480, 802b78b0
+.irp addr, 802a9e58, 802aa480, 802b78b0
     pool \addr, Buffer, MorphOps, Volume
 .endr
 

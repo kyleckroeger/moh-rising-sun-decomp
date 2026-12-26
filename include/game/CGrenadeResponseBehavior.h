@@ -21,8 +21,8 @@ class CGrenadeResponseBehavior : public CBehavior {
     virtual void StopBehavior(bool);
     virtual void ReleaseResources();
     virtual int GetCapabilities(ECapability);
-    virtual int GetType();
-    virtual BSObject *GetScriptObject();
+    virtual int GetType() { return 10; }
+    virtual BSObject *GetScriptObject() { return responseScript; }
     void FinishedResponse(CThrownBullet *);
     static void Initialize();
     static void Shutdown();

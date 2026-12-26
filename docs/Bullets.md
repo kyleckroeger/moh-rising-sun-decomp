@@ -156,7 +156,7 @@ operations; their spelling and names are reconstruction choices.
 
 ## Grenade response queries
 
-`grenade_response_queries` reconstructs seven adjacent functions from
+`ai_GrenadeResponseBehavior` reconstructs seven adjacent functions from
 `GrenadeResponseBehavior.cpp` (original file record 1079), totaling 924 executable
 bytes and 48 constant bytes at `0x802a4abc`. Together with `Penetrate`, these
 fragments add eight whole functions and 1,320 game-code bytes. Codex assisted the

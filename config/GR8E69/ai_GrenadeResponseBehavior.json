@@ -1,0 +1,255 @@
+{
+  "id": "ai_GrenadeResponseBehavior",
+  "source": "src/ai/GrenadeResponseBehavior.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800ef444",
+      "size": 7408
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a4998",
+      "size": 356
+    },
+    {
+      "name": ".data",
+      "address": "0x802c3498",
+      "size": 8
+    },
+    {
+      "name": ".bss",
+      "address": "0x8031cfd4",
+      "size": 88,
+      "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.24CGrenadeResponseBehavior",
+      "address": "0x802e8108",
+      "size": 120,
+      "target_name": ".data"
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295a74",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "RemoveActiveResponse__FP24CGrenadeResponseBehavior",
+      "address": "0x800ef444",
+      "size": 196,
+      "binding": 1
+    },
+    {
+      "name": "Initialize__24CGrenadeResponseBehavior",
+      "address": "0x800ef508",
+      "size": 1640,
+      "binding": 1
+    },
+    {
+      "name": "Shutdown__24CGrenadeResponseBehavior",
+      "address": "0x800efb70",
+      "size": 416,
+      "binding": 1
+    },
+    {
+      "name": "__24CGrenadeResponseBehavior",
+      "address": "0x800efd10",
+      "size": 184,
+      "binding": 1
+    },
+    {
+      "name": "_._24CGrenadeResponseBehavior",
+      "address": "0x800efdc8",
+      "size": 232,
+      "binding": 1
+    },
+    {
+      "name": "GetCurrentHeuristicScore__24CGrenadeResponseBehavior",
+      "address": "0x800efeb0",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "GetHeuristicUpdateFrequency__24CGrenadeResponseBehavior",
+      "address": "0x800efeb8",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "UpdateHeuristicScore__24CGrenadeResponseBehavior",
+      "address": "0x800efec0",
+      "size": 644,
+      "binding": 1
+    },
+    {
+      "name": "StartBehavior__24CGrenadeResponseBehavior",
+      "address": "0x800f0144",
+      "size": 480,
+      "binding": 1
+    },
+    {
+      "name": "StopBehavior__24CGrenadeResponseBehaviorb",
+      "address": "0x800f0324",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "GetCapabilities__24CGrenadeResponseBehavior11ECapability",
+      "address": "0x800f0390",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "ReleaseResources__24CGrenadeResponseBehavior",
+      "address": "0x800f03a0",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "FinishedResponse__24CGrenadeResponseBehaviorP13CThrownBullet",
+      "address": "0x800f03d8",
+      "size": 244,
+      "binding": 1
+    },
+    {
+      "name": "GrenadeAlive__24CGrenadeResponseBehaviorP13CThrownBullet",
+      "address": "0x800f04cc",
+      "size": 204,
+      "binding": 1
+    },
+    {
+      "name": "GrenadeDestroyed__24CGrenadeResponseBehaviorP13CThrownBullet",
+      "address": "0x800f0598",
+      "size": 456,
+      "binding": 1
+    },
+    {
+      "name": "IsBeingHandled__24CGrenadeResponseBehaviorP13CThrownBullet",
+      "address": "0x800f0760",
+      "size": 124,
+      "binding": 1
+    },
+    {
+      "name": "GetVectorToGrenade__FP14CSoldierObjectPC13CThrownBullet",
+      "address": "0x800f07dc",
+      "size": 204,
+      "binding": 1
+    },
+    {
+      "name": "IsAlive__FP14CSoldierObject",
+      "address": "0x800f08a8",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "IsCatchable__FP14CSoldierObjectP13CThrownBulletRC8CVector3f",
+      "address": "0x800f08f4",
+      "size": 384,
+      "binding": 1
+    },
+    {
+      "name": "IsStoppedOnGround__FP14CSoldierObjectPC13CThrownBullet",
+      "address": "0x800f0a74",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "IsStoppedOnGround__FRC8CVector3f",
+      "address": "0x800f0ad4",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "DistanceSquaredToGrenade__FP14CSoldierObjectP13CThrownBullet",
+      "address": "0x800f0b08",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "InDanger__FP14CSoldierObjectP13CThrownBullet",
+      "address": "0x800f0b44",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "UpdateGrenade__24CGrenadeResponseBehaviorP13CThrownBullet",
+      "address": "0x800f0b78",
+      "size": 1188,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x800f101c",
+      "size": 220,
+      "binding": 0
+    },
+    {
+      "name": "GetType__24CGrenadeResponseBehavior",
+      "address": "0x800f10f8",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "GetScriptObject__24CGrenadeResponseBehavior",
+      "address": "0x800f1100",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "_GLOBAL_.I.RemoveActiveResponse__FP24CGrenadeResponseBehavior",
+      "address": "0x800f1108",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "DWI_allocalign": "0x801a8744",
+    "DWI_free": "0x801a8894",
+    "__9CBehavior": "0x800e27fc",
+    "DestroyBSObject__FP8BSObject": "0x800f6cec",
+    "_._9CBehavior": "0x800e2824",
+    "GetCurrentWeapon__C14CSoldierObject": "0x800c2f6c",
+    "SupportsGrenadeResponseBehavior__7CWeapon": "0x8014b97c",
+    "g_scene": "0x803e6d90",
+    "IsNodeInScene__C6CScenePC10ISceneNode": "0x8014ac34",
+    "CreateBSObject__FPCcPP8BSObjectP10BSGO_BasicP13TriggerObjectPPv": "0x800f6b5c",
+    "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90",
+    "DebugMsg__FPCce": "0x80279094",
+    "GetAIStatusVar__C9CAIObject12aistatus_var": "0x800dcc68",
+    "sqrtf": "0x80270538",
+    "g_pGermanList": "0x8032d008",
+    "IsPointOnNetwork__13AIPathFindingRC8CVector3": "0x800e7654",
+    "IsValidTargetTeam__9CAIObjectUc": "0x800dce8c",
+    "GetCRC__9CBehavior": "0x800e28ec",
+    "Enable__9CBehavior": "0x800e28f4",
+    "Disable__9CBehavior": "0x800e2900"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "GrenadeResponseBehavior.cpp",
+  "original_file_index": 1079
+}
