@@ -1,0 +1,99 @@
+{
+  "id": "LoadImage",
+  "source": "src/game/LoadImage.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8005afa8",
+      "size": 1836
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802993f0",
+      "size": 268
+    },
+    {
+      "name": ".data",
+      "address": "0x802c1b50",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "GetLoadscreenId__FibN21",
+      "address": "0x8005afa8",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "GetSkuType__FPUci",
+      "address": "0x8005afe4",
+      "size": 836,
+      "binding": 1
+    },
+    {
+      "name": "GetLoadImageFileName__FPciiii",
+      "address": "0x8005b328",
+      "size": 636,
+      "binding": 1
+    },
+    {
+      "name": "BuildLoadingScreenFileName__FPcibN22iii",
+      "address": "0x8005b5a4",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "LoadGameConfigFile__FRi",
+      "address": "0x8005b604",
+      "size": 208,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "strchr": "0x80266918",
+    "strcasecmp": "0x8026680c",
+    "strstr": "0x80266f6c",
+    "_ctype_": "0x802bfdac",
+    "__builtin_delete": "0x801a8990",
+    "sprintf": "0x80263a3c",
+    "strlwr": "0x80266bdc",
+    "DVDConvertPathToEntrynum": "0x802395b8",
+    "DVDFastOpen": "0x802398ac",
+    "__builtin_vec_new": "0x801a8950",
+    "DVDSafeRead__FP11DVDFileInfoPvii": "0x80058a04",
+    "DVDClose": "0x80239920"
+  },
+  "discarded_functions": [
+    "RemovedFunction1__FPf",
+    "RemovedFunction2__FPf"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "LoadImage.cpp",
+  "original_file_index": 394,
+  "discarded_local_functions": [
+    "RemovedFunction1__FPf",
+    "RemovedFunction2__FPf"
+  ]
+}

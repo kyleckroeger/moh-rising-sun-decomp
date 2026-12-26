@@ -44,6 +44,11 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `CAILocomotion::GetArbitraryPoint` in `AILocomotion.cpp` | A `1.0f` between the constants of `UpdateArbitraryPoint` and `GetCurrentObjectivePosition`. |
 | Six `RemovedFunction`s in `bullet.cpp` | `1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1` between the constants of `Shutdown` and `GetPosition`; a function never repeats one of its own. |
 | `CImpact::UnknownBeforeConstructor` and `UnknownAfterConstructor` in `Impact.h` | A `-1.0f` before the inline constructor's constants and a `1.0f` after them, at the end of `impact.cpp`'s pool. |
+| `RemovedFunction` in `bsutil.cpp` | A `1.0f` between the constants of `BSUtilUpdate` and the next allocation label. |
+| `RemovedFunction` in `motionblur.cpp` | A `0.0f` between the constants of `Update` and `Pause`. |
+| `CFont::CFont()` in `font.cpp` | The startup function's name, which is taken from the file's first function. |
+| `RemovedFunction` in `font.cpp` | The unsigned conversion constant and a `0.5f` between `DrawText`'s and `GetRenderedSize`'s constants. Frontline has `DrawTextCentered` there. |
+| `RemovedFunction1` and `RemovedFunction2` in `LoadImage.cpp` | `0.5, -0.5, 0, 1, -0.5, 0, 1, 0.5` before `LoadGameConfigFile`'s string. |
 
 ## Storage the manifests can declare
 

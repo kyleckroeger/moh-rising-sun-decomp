@@ -42,7 +42,7 @@ class LoadImage(unittest.TestCase):
         for entry, opened, count in [(-1, 1, 128), (2, 0, 128), (2, 1, 97), (2, 1, 128)]:
             valid = entry >= 0 and opened
             expected = [("__builtin_vec_new", 128), ("DVDClose",)] if valid else []
-            self.assertEqual(self.pair("moh_read_config", run),
+            self.assertEqual(self.pair("LoadImage", run),
                              (BUFFER if valid and count == 128 else 0, 128 if valid else 0, expected))
 
     def test_sku(self):
@@ -62,7 +62,7 @@ class LoadImage(unittest.TestCase):
         for value, expected in [("us", 0), ("muLti", 1), ("fre", 2), ("ger", 3), ("spa", 4),
                                 ("kr", 5), ("tw", 6), ("jp", 7), ("other", 0)]:
             text = "[other]\r\n[Game]\r\nsku=  " + value + "\r\n"
-            sku, data = self.pair("moh_sku", run)
+            sku, data = self.pair("LoadImage", run)
             self.assertEqual((sku, data[-1]), (expected, 10))
 
     def test_filename(self):
@@ -90,4 +90,4 @@ class LoadImage(unittest.TestCase):
             (1, -1, 1, "data/loading/undef.gsh"),
             (0, 3, 0, "data/loading/vict2_4.gsh"),
         ]:
-            self.assertEqual(self.pair("moh_load_image", run), expected)
+            self.assertEqual(self.pair("LoadImage", run), expected)

@@ -305,7 +305,6 @@ storage _dtors, 8
 
 # All bits set in .data
 storage _9FEPackage.uHoldDirtyFlags, 4, -1
-storage g_SkuType, 4, -1
 storage _11CLightCache.ms_iCurrFrame, 4, -1
 storage g_ForceBotRespawn, 4, -1
 storage s_nRepeatLastAStar, 4, -1
