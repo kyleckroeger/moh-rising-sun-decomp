@@ -46,8 +46,8 @@ void CHierObject::SwapOut(CStaticMesh *mesh, MotionData *motion) {
     CVector3 x, y, z, center;
     ((CStaticMesh *)model)->GetBasis(x, y, z);
     ((CStaticMesh *)model)->GetCenter(center);
-    CVolBox *box = (CVolBox *)worldVolume;
-    if (((CStaticObjectInterface *)root)->AsHierTankObject()) {
+    CVolBox *box = (CVolBox *)localVolumeType0;
+    if (root->AsHierTankObject()) {
         // The compiler keeps the call; -ffast-math folds the zero product away.
         center.x += 0.0f * Length(x);
         center.y += 0.1f * Length(z);

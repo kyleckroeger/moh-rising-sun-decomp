@@ -17,10 +17,10 @@ void BIFunc_TranslateRel(int **stack, void *) {
     CVector3 offset(x, y, z);
     CVector3 velocity(vx, vy, vz);
     if (index != -1)
-        ((CStaticObjectInterface *)g_pBSObject->gameObject->GetSceneNode()->AsHierObject()->GetSubObject(index))
+        g_pBSObject->gameObject->GetSceneNode()->AsHierObject()->GetSubObject(index)
             ->TranslateFromScript(offset, velocity, event);
     else
-        ((CStaticObjectInterface *)g_pBSObject->gameObject->GetSceneNode()->AsStaticObject())
+        g_pBSObject->gameObject->GetSceneNode()->AsStaticObject()
             ->TranslateFromScript(offset, velocity, event);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].stackAdjustment;
 }
@@ -38,10 +38,10 @@ void BIFunc_RotateRel(int **stack, void *) {
     CVector3 offset(x, y, z);
     CVector3 velocity(vx, vy, vz);
     if (index != -1)
-        ((CStaticObjectInterface *)g_pBSObject->gameObject->GetSceneNode()->AsHierObject()->GetSubObject(index))
+        g_pBSObject->gameObject->GetSceneNode()->AsHierObject()->GetSubObject(index)
             ->RotateFromScript(offset, velocity, event);
     else
-        ((CStaticObjectInterface *)g_pBSObject->gameObject->GetSceneNode()->AsStaticObject())
+        g_pBSObject->gameObject->GetSceneNode()->AsStaticObject()
             ->RotateFromScript(offset, velocity, event);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].stackAdjustment;
 }

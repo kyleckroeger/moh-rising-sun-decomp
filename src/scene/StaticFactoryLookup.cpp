@@ -7,10 +7,6 @@
 
 void DebugMsg(const char *, ...);
 class PickupInfo;
-class IGameObject {
-  public:
-    void IGO_Destroy();
-};
 class CGameObjectFactory {
   public:
     void Reset();
@@ -62,8 +58,8 @@ void CStaticObjectFactory::DeallocateStaticObject(CStaticObject *object) {
     if (object) {
         if (g_iMsgVerbosityLevel > 0)
             DebugMsg("Deallocating static object %p <<<d %p, t %d>>>\n", object, object,
-                     ((CStaticObjectInterface *)object)->GetObjectType());
-        ((IGameObject *)((char *)object + 0x38))->IGO_Destroy();
+                     object->GetObjectType());
+        object->IGO_Destroy();
     }
 }
 

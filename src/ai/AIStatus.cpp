@@ -1,7 +1,5 @@
 // AI-assisted reconstruction from GR8E69, with Medal of Honor: Frontline as a semantic
 // reference. The variable and comparison meanings are inferred from their uses.
-#include "profile.h"
-#include <map>
 #include "AITargeting.h"
 
 CAIStatus::CAIStatus() {}

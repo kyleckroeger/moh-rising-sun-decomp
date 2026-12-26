@@ -8,7 +8,7 @@ void BIFunc_GetMountedMachineGunByLinkCode(int **stack, void *) {
     ISceneNode *gun = (ISceneNode *)CMountedMachineGunBehavior::GetGunByLinkCode(args[1]);
     int result = 0;
     if (gun)
-        result = gun->GetScriptObject();
+        result = (int)gun->GetScriptObject();
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].stackAdjustment;
     **stack = result;
 }

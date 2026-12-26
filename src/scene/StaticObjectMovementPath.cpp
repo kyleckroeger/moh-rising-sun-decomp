@@ -4,23 +4,20 @@
 #include "AIFilterGlobal.h"
 #include "AISplinePath.h"
 
-#define TRAVERSAL ((CAISplinePathTraversal *)pathTraversal)
-#define LOOK_TRAVERSAL ((CAISplinePathTraversal *)lookTraversal)
-
 extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 
 void CStaticObject::SetMovementPath(int path, bool reverse, bool follow, float maxSpeed, float acceleration, float f3,
                                     float f4, BSObject *, float followDistance, bool keepSpeed) {
     if (path > 0) {
         CAISplinePath *spline = g_aigAIFilterGlobalObject.GetSplinePath(path, reverse);
-        if (spline == TRAVERSAL->path) {
-            if (!TRAVERSAL->state || !pathState)
+        if (spline == pathTraversal.path) {
+            if (!pathTraversal.state || !pathState)
                 return;
         } else {
-            TRAVERSAL->PrepareForTraversalForward(spline, false, 0);
+            pathTraversal.PrepareForTraversalForward(spline, false, 0);
             if (follow) {
-                LOOK_TRAVERSAL->PrepareForTraversalForward(spline, false, 0);
-                LOOK_TRAVERSAL->state = 3;
+                lookTraversal.PrepareForTraversalForward(spline, false, 0);
+                lookTraversal.state = 3;
             }
         }
         if (!keepSpeed)
@@ -39,17 +36,17 @@ void CStaticObject::SetMovementPath(int path, bool reverse, bool follow, float m
         }
     } else if (path == -1) {
         if (!pathState)
-            TRAVERSAL->state = 0;
+            pathTraversal.state = 0;
         else
             pathState = 6;
     } else if (path == -2) {
         pathSpeed = 0.0f;
         pathState = 0;
-        TRAVERSAL->state = 0;
+        pathTraversal.state = 0;
         pathMaxSpeed = 0.0f;
     } else {
         if (!pathState)
-            TRAVERSAL->state = 0;
+            pathTraversal.state = 0;
         else
             pathState = 5;
     }

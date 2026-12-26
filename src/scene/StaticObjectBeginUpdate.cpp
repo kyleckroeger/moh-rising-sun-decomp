@@ -48,7 +48,7 @@ void CStaticObject::BeginUpdate(float dt) {
         } else {
             if (g_bInMultiplayerMode && current.dumpObject)
                 dumpAge += dt * 0.012f;
-            IVolume *world = (IVolume *)field_13c;
+            IVolume *world = worldVolumeType0;
             if (world) {
                 CVector3 min, max;
                 world->GetExtents(min, max);

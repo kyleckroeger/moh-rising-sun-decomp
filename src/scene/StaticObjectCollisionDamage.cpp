@@ -29,7 +29,7 @@ void CStaticObject::AttemptCollisionDamage(const CCollision &collision) {
     hit.location = 9;
     hit.direction = 1;
     hit.bulletType = 5;
-    if (((CStaticObjectInterface *)this)->AsHierTankObject()) {
+    if (AsHierTankObject()) {
         hit.damage = 0.0f;
         if (other->GetScriptObject() && ((BSObject *)other->GetScriptObject())->nativeObject) {
             int team = ((BSObject *)other->GetScriptObject())->nativeObject->GetInt("Team");

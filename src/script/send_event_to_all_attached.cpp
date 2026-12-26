@@ -9,7 +9,7 @@ void BIFunc_SendEventToAllAttached(int **stack, void *) {
     int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     BSObject *object = (BSObject *)*(*stack - (count - 1));
     int event = *(*stack - (count - 2));
-    CStaticObjectInterface *parent = (CStaticObjectInterface *)object->gameObject->GetSceneNode()->AsStaticObject();
+    CStaticObject *parent = object->gameObject->GetSceneNode()->AsStaticObject();
     if (parent->GetObjectType() == 1) {
         CAttachableObject *attachable = (CAttachableObject *)parent;
         for (int handle = attachable->GetFirstChildHandle(); handle != -1; handle = attachable->GetNextChildHandle(handle)) {

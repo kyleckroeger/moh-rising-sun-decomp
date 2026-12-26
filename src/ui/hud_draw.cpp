@@ -17,8 +17,6 @@ extern CInputManager g_inputMgr;
 extern int g_bMPEndLevel;
 extern _spritepolyvert LetterBoxVerts[8];
 
-extern "C" void *DWI_alloc(const char *, int, int);
-inline void *operator new(unsigned int size, const char *label) { return DWI_alloc(label, size, 1024); }
 
 extern CFont *timestampFont;
 extern int bReady;

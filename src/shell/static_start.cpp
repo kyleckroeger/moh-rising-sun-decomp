@@ -3,8 +3,6 @@
 #include "CameraShake.h"
 #include "GameSettings.h"
 extern "C" int sprintf(char *, const char *, ...);
-extern "C" void *DWI_alloc(const char *, int, int);
-inline void *operator new(unsigned int size, const char *label) { return DWI_alloc(label, size, 1024); }
 class CStaticScreen {
   public:
     virtual ~CStaticScreen();

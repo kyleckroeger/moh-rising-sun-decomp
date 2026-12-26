@@ -21,13 +21,12 @@ void *CreateDestructable(TriggerObject *trigger, int value, int type) {
     BSGO_Destructable *go = new BSGO_Destructable;
     AddObjectToList(go, (BSGO_Basic **)&g_pBoxList);
     CStaticObject *object = CStaticObjectFactory::AllocateStaticObject(type, -1, 0);
-    CStaticObjectInterface *self = (CStaticObjectInterface *)object;
     CMatrix matrix;
     CMatrix *transform = &matrix;
     if (!CMatrix::s_ClassInit)
         CMatrix::InitClass();
     trigger->GetMatrix(*transform);
-    self->SetTMLocalToWorld(*transform);
+    object->SetTMLocalToWorld(*transform);
     CVolBox *box = (CVolBox *)AllocateBoxVolume();
     CStaticMesh *mesh = (CStaticMesh *)object->model;
     CVector3 a, b, c;
@@ -48,9 +47,9 @@ void *CreateDestructable(TriggerObject *trigger, int value, int type) {
     *world = *box;
     object->SetWorldBoundingVolume((ISceneNode::EVolumeType)3, world);
     object->SetWorldBoundingVolume((ISceneNode::EVolumeType)0, world);
-    self->Init();
-    g_scene.Add(*self, 0);
-    go->target.Assign(self);
+    object->Init();
+    g_scene.Add(*object, 0);
+    go->target.Assign(object);
     go->proximityData[1] = zero;
     go->proximityData[0] = zero;
     go->proximityData[3] = zero;
@@ -61,7 +60,7 @@ void *CreateDestructable(TriggerObject *trigger, int value, int type) {
         go->scriptData.hitPoints = 1.0f;
     if (trigger->GetChildScript()) {
         CreateBSObject(trigger->GetChildScript(), &go->script, go, trigger, &go->scriptData.scriptState);
-        self->SetScript(go->script);
+        object->SetScript(go->script);
         BSObjectTriggerEvent(go->script, 41, (void *)value, 0, true);
     } else {
         CVector3 position;

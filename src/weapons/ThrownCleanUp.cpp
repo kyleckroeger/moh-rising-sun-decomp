@@ -7,6 +7,6 @@ void CThrownObject::CleanUp() {
     if (local) FreeSphereVolume(local);
     void *world = (void *)node->GetWorldBoundingVolume((ISceneNode::EVolumeType)3);
     if (world && world != local) FreeSphereVolume(world);
-    worldVolume = 0;
-    field_13c = 0;
+    localVolumeType0 = 0;
+    worldVolumeType0 = 0;
 }

@@ -11,6 +11,11 @@ static inline void SetSub(CVector3 &r, const CVector3 &a, const CVector3 &b) {
     r.z = a.z - b.z;
 }
 
+static inline void AddIfRoom(dwi::fast_vec<ISceneNode *> &list, ISceneNode *node) {
+    if (list.size() < list.capacity)
+        list.push_back(node);
+}
+
 static inline void Normalize(CVector3 &v) {
     float length = sqrtf(v.LengthSquared());
     if (length != 0.0f)
@@ -40,7 +45,7 @@ void CHierObject::OnCollision(const CCollision &collision) {
     if (hierFlags.root) {
         for (SClsnContact *contact = collision.contacts; contact; contact = contact->next)
             SetHierCollisionState(contact->feature);
-        ((CStaticObject *)this)->AttemptCollisionDamage(collision);
+        AttemptCollisionDamage(collision);
     }
     if (hierFlags.collided) {
         if (hierFlags.root && other->AsPlayerObject()) {
@@ -58,10 +63,10 @@ void CHierObject::OnCollision(const CCollision &collision) {
                 if (!CMatrix::s_ClassInit)
                     CMatrix::InitClass();
                 inverse.FastInverse(transform);
-                Transform(local, inverse, contactPosition);
+                ::Transform(local, inverse, contactPosition);
                 orientation.GetMatrix(inverse);
                 inverse.SetPos(pathPosition);
-                Transform(local, inverse, local);
+                ::Transform(local, inverse, local);
                 SetSub(normal, contactPosition, local);
                 Normalize(normal);
             }
@@ -76,7 +81,7 @@ void CHierObject::OnCollision(const CCollision &collision) {
             return;
         }
         for (SClsnContact *contact = collision.contacts; contact; contact = contact->next)
-            touching.Add((ISceneNode *)other->AsAnimObject());
+            AddIfRoom(touching, (ISceneNode *)other->AsAnimObject());
     }
     for (CHierObject *child = firstChild; child; child = child->nextSibling)
         ((ISceneNode *)child)->OnCollision(collision);

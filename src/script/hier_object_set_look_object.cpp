@@ -6,6 +6,6 @@
 void BIFunc_HierObjectSetLookObject(int **stack, void *object) {
     int *args = *stack - g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     int look = args[1];
-    ((CStaticObjectInterface *)((ISceneNode *)object)->AsHierObject())->AsHierTankObject()->lookObject = look;
+    ((ISceneNode *)object)->AsHierObject()->AsHierTankObject()->lookObject = look;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].stackAdjustment;
 }

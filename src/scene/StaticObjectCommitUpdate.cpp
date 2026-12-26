@@ -3,25 +3,18 @@
 #include "SceneObjects.h"
 #include "Volume.h"
 
-// The light reference at +0x294: a weak reference whose subject sits at +0x14.
-struct AttachedLightRef {
-    unsigned char unknown_0[0x14];
-    CLight *subject;
-    operator bool() const { return subject != 0; }
-};
-
 void CStaticObject::CommitUpdate() {
     IVolume *world = worldVolumeType3;
-    if (world != (IVolume *)field_13c)
-        world->TransformedCopy(*worldVolume, transform);
+    if (world != worldVolumeType0)
+        world->TransformedCopy(*localVolumeType0, transform);
     if (pathState > 1) {
-        ((CStaticObjectInterface *)this)->CommitPathMotionUpdate();
+        CommitPathMotionUpdate();
     } else if (ScriptMoving() || ScriptRotating() || ScriptScaling()) {
-        ((CStaticObjectInterface *)this)->CommitScriptMotionUpdate();
+        CommitScriptMotionUpdate();
     } else if (flags.motionPlaying) {
-        ((CStaticObjectInterface *)this)->CommitAnimMotionUpdate();
+        CommitAnimMotionUpdate();
     }
-    AttachedLightRef &light = *(AttachedLightRef *)unknown_294;
+    WeakPtr<CLight, 8> &light = attachedLight;
     if (light) {
         CMatrix matrix;
         CMatrix *saved = &matrix;
@@ -29,6 +22,6 @@ void CStaticObject::CommitUpdate() {
             CMatrix::InitClass();
         ((ISceneNode *)this)->GetTMLocalToWorld(*saved);
         saved->PreTranslate(attachedLightOffset);
-        ((IMovingSceneNode *)light.subject)->SetTMLocalToWorld(*saved);
+        ((IMovingSceneNode *)light.GetSubject())->SetTMLocalToWorld(*saved);
     }
 }

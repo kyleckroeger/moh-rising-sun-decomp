@@ -7,7 +7,6 @@
 #include "AITargeting.h"
 #include "CMatrix.h"
 #include "SceneNode.h"
-#include "BotWeapon.h"
 class IVolume;
 class CBullet;
 class CCollision;
@@ -19,6 +18,50 @@ enum eBotState {
     BotStateUseMMG, BotStateCamp, BotStateRecover
 };
 enum eBotMoveState { BotMoveUnknown = 0 };
+// The lookup reads input/output pairs at an eight-byte stride.
+struct SGraphPair {
+    float x, y;
+};
+class CGraph {
+  public:
+    CGraph();
+    float GetValue(float);
+    void Set(SGraphPair *, unsigned int);
+    SGraphPair *points;
+    unsigned int count;
+};
+// Embedded in the bot at +0x1ac0, with its size up to the grenade pointer; the skills are read
+// by the bot's decisions, and their meanings are not established.
+class CBotCharacter {
+  public:
+    CBotCharacter();
+    void Init();
+    float attributes[7];   // +0x00; all set to one value by Init.
+    float aimSkill; // +0x1c
+    float skills[7];       // +0x20
+    float field3c; // Set to 1.0 when the bot is created.
+    float burstSkill;      // +0x40, used to calculate burst duration and pause.
+    float field44; // Used in strafe timing and grenade awareness.
+    float field48;         // +0x48
+    int field4c;           // +0x4c
+    int field50;           // +0x50
+    float field54;         // +0x54
+    float field58;         // +0x58
+};
+// One entry of the bot's weapon table (40 bytes, from +0x1a20); the field names are inferred.
+class CBotWeapon {
+  public:
+    float GetIdealRange(CBotCharacter *);
+    float RateWeapon(CWeapon *, float);
+    void Init(CWeapon *, CBotCharacter *);
+    float rating;      // +0x00; compared by ChooseWeapon and RetreatForAmmo.
+    float ammoRating;  // +0x04
+    CGraph distanceGraph; // +0x08
+    CGraph ammoGraph;     // +0x10
+    CGraph rangeGraph;    // +0x18, supplies minimum, maximum and ideal range
+    float preference;     // +0x20
+    int weapon;        // +0x24, possession flag. AddWeaponSet writes zero or one.
+};
 // Candidate cover positions and the choice among them; the tag comes from FindCover2's symbol, the members are inferred.
 class CAreaEdge;
 struct sCoverData {

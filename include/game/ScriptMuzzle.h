@@ -70,7 +70,7 @@ static inline void ShowGunFlash(const CMatrix &world) {
     CMatrix::CheckClass();
     MultiplyRows(transform.row, local, world);
     ((IMovingSceneNode *)flash)->SetTMLocalToWorld(transform);
-    flash->field_20c = -1;
+    flash->collisionId = (EClsnId)-1;
     g_scene.Add(*(ISceneNode *)flash, 0);
     SetFlashLifetime(flash, 1.0f);
 }

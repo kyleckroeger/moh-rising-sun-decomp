@@ -8,7 +8,7 @@ int CAITankObject::ChooseTarget(float) {
     for (CAIObject *other = CAIObject::GetGlobalListStart(); other; other = other->nextGlobal) {
         if (other != this && other->team != team) {
             targeting.SetTarget(other);
-            return other->GetSceneNode()->GetScriptObject();
+            return (int)other->GetSceneNode()->GetScriptObject();
         }
     }
     targeting.SetTarget(0);

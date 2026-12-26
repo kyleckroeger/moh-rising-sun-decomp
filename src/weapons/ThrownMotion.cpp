@@ -14,8 +14,8 @@ void CThrownObject::AddVelocity(CVector3 &value) {
     lastVelocity = velocity;
 }
 void CThrownObject::LimitSpeed() {
-    if (field_20c != -1) {
-        IVolume *volume = worldVolume;
+    if (collisionId != -1) {
+        IVolume *volume = localVolumeType0;
         float speed = sqrtf(velocity.LengthSquared());
         float limit = volume->GetRadius() * 2.0f;
         if (!(limit >= speed)) velocity *= limit / speed;

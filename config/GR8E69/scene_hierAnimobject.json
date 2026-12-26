@@ -1,0 +1,284 @@
+{
+  "id": "scene_hierAnimobject",
+  "source": "src/scene/hierAnimobject.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800d2f5c",
+      "size": 1580
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a1648",
+      "size": 208
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.15CHierAnimObject.11IGameObject",
+      "address": "0x802e6fc8",
+      "size": 32,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.15CHierAnimObject",
+      "address": "0x802e6fe8",
+      "size": 888,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q215CHierAnimObject9StateDone",
+      "address": "0x802e7360",
+      "size": 24,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "__15CHierAnimObject",
+      "address": "0x800d2f5c",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "_._15CHierAnimObject",
+      "address": "0x800d2fc0",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "Init__15CHierAnimObjectP11CHierObjectiiiR8CVector3P11CAnimObject",
+      "address": "0x800d2ffc",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "CleanUp__15CHierAnimObject",
+      "address": "0x800d305c",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "Draw__15CHierAnimObjectR12CDrawContext",
+      "address": "0x800d30ac",
+      "size": 124,
+      "binding": 1
+    },
+    {
+      "name": "GetWorldBoundingVolume__C15CHierAnimObjectQ210ISceneNode11EVolumeType",
+      "address": "0x800d3128",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "AttemptUpdate__15CHierAnimObjectf",
+      "address": "0x800d3160",
+      "size": 260,
+      "binding": 1
+    },
+    {
+      "name": "CommitUpdate__15CHierAnimObject",
+      "address": "0x800d3264",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "OnCollision__15CHierAnimObjectRC10CCollision",
+      "address": "0x800d32b0",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "GetWorldLinearVelocity__C15CHierAnimObject",
+      "address": "0x800d3304",
+      "size": 164,
+      "binding": 1
+    },
+    {
+      "name": "__Q215CHierAnimObject9StateDone",
+      "address": "0x800d33a8",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "Execute__Q215CHierAnimObject9StateDone",
+      "address": "0x800d33cc",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "SetAnimationState__15CHierAnimObjectPCci",
+      "address": "0x800d3430",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "FindAttachNode__15CHierAnimObjectiP7CMatrix",
+      "address": "0x800d348c",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "AttachAnimatedObject__15CHierAnimObject",
+      "address": "0x800d34f0",
+      "size": 136,
+      "binding": 1
+    },
+    {
+      "name": "AsAnimObject__15CHierAnimObject",
+      "address": "0x800d3578",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AsAnimObject__C15CHierAnimObject",
+      "address": "0x800d3580",
+      "size": 8,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__11CHierObject": "0x800d0440",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "_._11CHierObject": "0x800d04ec",
+    "Init__11CHierObjectP11CHierObjectiiiR8CVector3": "0x800d0578",
+    "CleanUp__11CHierObject": "0x800d08c4",
+    "AttemptUpdateFromMotion__11CHierObjectf": "0x800d0cac",
+    "FindAttachPoint__Q34EALA9Character8SkeletonPCc": "0x80082630",
+    "__as__7CMatrixRC7CMatrix": "0x8007aa38",
+    "SetAttachPointMatrix__11CHierObjectR7CMatrix": "0x800d24e8",
+    "SetInheritedMatrix__11CHierObjectR7CMatrix": "0x800d24c4",
+    "AttemptUpdateOfAttachedObjects__11CHierObject": "0x800d0da0",
+    "CommitUpdate__11CHierObject": "0x800d0e50",
+    "OnCollision__11CHierObjectRC10CCollision": "0x800d1ea4",
+    "GetWorldLinearVelocity__C11CHierObject": "0x800d0b84",
+    "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90",
+    "g_scene": "0x803e6d90",
+    "ReOrder__6CSceneP10ISceneNodeT1": "0x8014ac88",
+    "GetSlot__7CMatrixUi": "0x802790e0",
+    "SetAttached__11CAnimObjectb": "0x800a54cc",
+    "ExcludeCollision__6CSceneRC10ISceneNodeT1i": "0x801476b0",
+    "IGO_Recycle__11IGameObject": "0x8028160c",
+    "MarkForDestruction__13CStaticObjecti": "0x800aa8b8",
+    "Destroy__13CStaticObject": "0x800aa908",
+    "HandleEvent__9IObserverP8ISubject13ESubjectEvent": "0x8014ae84",
+    "BeginUpdate__11CHierObjectf": "0x800d099c",
+    "UpdateAI__17CAttachableObjectf": "0x800bb014",
+    "CommitAI__17CAttachableObject": "0x800bb018",
+    "UpdateCollisionVolumes__10ISceneNode": "0x8027917c",
+    "Constrain__10ISceneNodef": "0x80279184",
+    "PostUpdate__10ISceneNodef": "0x80279190",
+    "Attach__10ISceneNodeR10ISceneNodeP7CMatrixUi": "0x80279198",
+    "Detach__10ISceneNode": "0x802791a0",
+    "GetLocalBoundingVolume__C13CStaticObjectQ210ISceneNode11EVolumeType": "0x800a62c0",
+    "GetTMLocalToWorld__C13CStaticObjectR7CMatrix": "0x800a8d40",
+    "GetPosition__C13CStaticObjectR8CVector3": "0x800a8d6c",
+    "GetCentroid__C10ISceneNodeR8CVector3": "0x80279220",
+    "GetRightward__C13CStaticObjectR8CVector3": "0x800a8dbc",
+    "GetForward__C13CStaticObjectR8CVector3": "0x800a8e0c",
+    "GetUpward__C13CStaticObjectR8CVector3": "0x800a8e5c",
+    "IsVisible__C11CHierObjectR12CDrawContext": "0x800d250c",
+    "IsDrawEnabled__C13CStaticObject": "0x800aac38",
+    "SetDrawEnabled__13CStaticObjectb": "0x800aabe0",
+    "GetCollisionId__C13CStaticObject": "0x800a8d38",
+    "SetCollisionId__13CStaticObject7EClsnId": "0x800aabd8",
+    "GetScriptObject__C13CStaticObject": "0x800aac30",
+    "TriggerScriptEvent__10ISceneNodeiPvb": "0x802792dc",
+    "HandleBulletCollision__13CStaticObjectP7CBulletRC10CCollision": "0x800a9b20",
+    "AsMovingNode__16IMovingSceneNode": "0x8027997c",
+    "AsMovingNode__C16IMovingSceneNode": "0x80279980",
+    "AsStaticObject__13CStaticObject": "0x800aac28",
+    "AsStaticObject__C13CStaticObject": "0x800aac2c",
+    "AsHierObject__11CHierObject": "0x800d2f4c",
+    "AsHierObject__C11CHierObject": "0x800d2f50",
+    "AsWorldObject__10ISceneNode": "0x80279314",
+    "AsWorldObject__C10ISceneNode": "0x8027931c",
+    "AsSoldierObject__10ISceneNode": "0x80279334",
+    "AsSoldierObject__C10ISceneNode": "0x8027933c",
+    "AsPlayerObject__10ISceneNode": "0x80279344",
+    "AsPlayerObject__C10ISceneNode": "0x8027934c",
+    "AsAnimatedPlayerObject__10ISceneNode": "0x80279354",
+    "AsAnimatedPlayerObject__C10ISceneNode": "0x8027935c",
+    "AsPlayerWeaponObject__10ISceneNode": "0x80279364",
+    "AsPlayerWeaponObject__C10ISceneNode": "0x8027936c",
+    "AsLight__10ISceneNode": "0x80279374",
+    "AsLight__C10ISceneNode": "0x8027937c",
+    "AsProjector__10ISceneNode": "0x80279384",
+    "AsProjector__C10ISceneNode": "0x8027938c",
+    "AsBullet__10ISceneNode": "0x80279394",
+    "AsBullet__C10ISceneNode": "0x8027939c",
+    "AsCollisionVolume__10ISceneNode": "0x802793a4",
+    "AsCollisionVolume__C10ISceneNode": "0x802793ac",
+    "AsBotObject__10ISceneNode": "0x802793b4",
+    "AsBotObject__C10ISceneNode": "0x802793bc",
+    "GetAIDoodad__10ISceneNode": "0x802793c4",
+    "GetAIDoodad__C10ISceneNode": "0x802793cc",
+    "GetAIObject__10ISceneNode": "0x802793d4",
+    "SetAttachedLight__13CStaticObjectP6CLightRC8CVector3": "0x800a9ef8",
+    "GetAttachedLight__C13CStaticObject": "0x800aac5c",
+    "SerializeSaveData__11CHierObject": "0x800d2e4c",
+    "Reset__16IMovingSceneNode": "0x8027ab08",
+    "Halt__16IMovingSceneNode": "0x80279950",
+    "ApplyForceTo__16IMovingSceneNodeRC8CVector3f": "0x802797fc",
+    "SetTMLocalToWorld__13CStaticObjectRC7CMatrix": "0x800a8eac",
+    "PreTransform__16IMovingSceneNodeRC7CMatrix": "0x80279954",
+    "Transform__16IMovingSceneNodeRC7CMatrix": "0x80279958",
+    "Move__16IMovingSceneNodeRC8CVector3": "0x8027995c",
+    "Rotate__16IMovingSceneNodeRC8CVector3f": "0x80279960",
+    "Pitch__16IMovingSceneNodef": "0x80279964",
+    "Roll__16IMovingSceneNodef": "0x80279968",
+    "Yaw__16IMovingSceneNodef": "0x8027996c",
+    "SetPosition__13CStaticObjectRC8CVector3": "0x800a8eec",
+    "SetBasis__13CStaticObjectRC8CVector3N21": "0x800a8f10",
+    "Orthonormalize__16IMovingSceneNode": "0x80279978",
+    "EnterLightVolume__13CStaticObjectP14BPDLightVolume": "0x800a8f70",
+    "ExitLightVolume__13CStaticObjectP14BPDLightVolume": "0x800a8fac",
+    "GetLightVolume__11CHierObject": "0x800d2a38",
+    "SetLightVolumeTransitionDuration__13CStaticObjectf": "0x800aac44",
+    "GetName__16IMovingSceneNode": "0x80279814",
+    "GetTeam__16IMovingSceneNode": "0x8027981c",
+    "GetPlayerIndex__16IMovingSceneNode": "0x80279824",
+    "Init__13CStaticObject": "0x800a6348",
+    "SetScript__13CStaticObjectP8BSObject": "0x800aabd0",
+    "GetObjectType__C11CHierObject": "0x800d2f44",
+    "TranslateFromScript__13CStaticObjectRC8CVector3T112EBSEventEnum": "0x800a9574",
+    "RotateFromScript__13CStaticObjectRC8CVector3T112EBSEventEnum": "0x800a968c",
+    "ScaleFromScript__13CStaticObjectff12EBSEventEnum": "0x800a9950",
+    "StartMotionPlayback__11CHierObjectii12EBSEventEnum": "0x800d2a88",
+    "AsThrownObject__13CStaticObject": "0x800aac4c",
+    "AsWeaponObject__13CStaticObject": "0x800aac54",
+    "AsHierTankObject__13CStaticObject": "0x800aac64",
+    "AttemptScriptMotionUpdate__11CHierObjectf": "0x800d10b0",
+    "AttemptAnimMotionUpdate__11CHierObjectf": "0x800d197c",
+    "AttemptPathMotionUpdate__13CStaticObjectf": "0x800a7568",
+    "CommitScriptMotionUpdate__11CHierObject": "0x800d1410",
+    "CommitAnimMotionUpdate__11CHierObject": "0x800d1bf0",
+    "CommitPathMotionUpdate__13CStaticObject": "0x800a80cc",
+    "BeginScriptMotionUpdate__11CHierObjectf": "0x800d0fc8",
+    "BeginAnimMotionUpdate__11CHierObjectf": "0x800d14ec"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "hierAnimobject.cpp",
+  "original_file_index": 937
+}

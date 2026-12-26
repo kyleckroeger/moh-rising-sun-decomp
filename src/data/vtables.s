@@ -949,37 +949,6 @@ begin_table _vt.Q213CPlayerObject12CCameraShake
     method _._Q213CPlayerObject12CCameraShake
 end_table _vt.Q213CPlayerObject12CCameraShake
 
-begin_table _vt.17CAttachableObject.11IGameObject, -56
-    method _._17CAttachableObject, -56
-    method IGO_Recycle__11IGameObject
-end_table _vt.17CAttachableObject.11IGameObject
-
-begin_table _vt.17CAttachableObject
-    scene_lifetime mark=13CStaticObject, type=17CAttachableObject, destroy=13CStaticObject
-    scene_begin begin=17CAttachableObject, ai=17CAttachableObject, commit=17CAttachableObject
-    scene_collision attempt=17CAttachableObject, contact=13CStaticObject
-    scene_commit commit=17CAttachableObject, draw=17CAttachableObject
-    scene_bounds local=13CStaticObject, world=13CStaticObject, transform=13CStaticObject, velocity=13CStaticObject
-    scene_axes position=13CStaticObject, right=13CStaticObject, forward=13CStaticObject, up=13CStaticObject
-    scene_visibility visible=17CAttachableObject, get=13CStaticObject, set=13CStaticObject
-    scene_script id=13CStaticObject, change=13CStaticObject, script=13CStaticObject, bullet=13CStaticObject
-    scene_node_casts moving=16IMovingSceneNode, static=13CStaticObject
-    scene_player_casts
-    scene_other_casts
-    scene_properties setLight=13CStaticObject, getLight=13CStaticObject, save=13CStaticObject
-    moving_forces
-    moving_transform set=13CStaticObject
-    moving_rotate
-    moving_basis position=13CStaticObject, basis=13CStaticObject
-    moving_light enter=13CStaticObject, exit=13CStaticObject, get=13CStaticObject, duration=13CStaticObject
-    moving_player
-    static_init type=17CAttachableObject
-    static_script
-    static_casts
-    static_motion
-    method FindAttachNode__17CAttachableObjectiP7CMatrix
-end_table _vt.17CAttachableObject
-
 begin_table _vt.14CSoldierObject.Q34EALA9Character19ChoreographerClient, -56
     choreographer_motion
     method GetValue__14CSoldierObjectPCc, -56
@@ -1036,42 +1005,6 @@ begin_table _vt.Q214CSoldierObject17AimModifierClient
     method GetTMLocalToWorld__CQ214CSoldierObject17AimModifierClientRQ24EAGL9Transform
     method __pure_virtual
 end_table _vt.Q214CSoldierObject17AimModifierClient
-
-begin_table _vt.11CTankObject.11IGameObject, -56
-    method _._11CTankObject, -56
-    method IGO_Recycle__11IGameObject
-end_table _vt.11CTankObject.11IGameObject
-
-begin_table _vt.11CTankObject
-    scene_lifetime mark=13CStaticObject, type=11CTankObject, destroy=13CStaticObject
-    scene_begin begin=11CTankObject, ai=11CTankObject, commit=17CAttachableObject
-    scene_collision attempt=11CTankObject, contact=11CHierObject
-    scene_commit commit=11CTankObject, draw=11CTankObject
-    scene_bounds local=13CStaticObject, world=11CHierObject, transform=13CStaticObject, velocity=11CHierObject
-    scene_axes position=13CStaticObject, right=13CStaticObject, forward=13CStaticObject, up=13CStaticObject
-    scene_visibility visible=11CHierObject, get=13CStaticObject, set=13CStaticObject
-    scene_script id=13CStaticObject, change=13CStaticObject, script=13CStaticObject, bullet=11CTankObject
-    scene_node_casts moving=16IMovingSceneNode, static=13CStaticObject, hier=11CHierObject
-    scene_player_casts
-    scene_other_casts
-    scene_properties doodad=11CTankObject, ai=11CTankObject, setLight=13CStaticObject, getLight=13CStaticObject, save=11CHierObject
-    moving_forces
-    moving_transform set=13CStaticObject
-    moving_rotate
-    moving_basis position=13CStaticObject, basis=13CStaticObject
-    moving_light enter=13CStaticObject, exit=13CStaticObject, get=11CHierObject, duration=13CStaticObject
-    moving_player
-    static_init type=11CHierObject
-    static_script play=11CHierObject
-    static_casts tank=11CTankObject
-    static_motion script=11CHierObject, anim=11CHierObject
-    method FindAttachNode__17CAttachableObjectiP7CMatrix
-    method CleanUp__11CTankObject
-    method SetAnimationState__11CHierObjectPCci
-    method BeginScriptMotionUpdate__11CHierObjectf
-    method BeginAnimMotionUpdate__11CHierObjectf
-    method InitAI__11CTankObject
-end_table _vt.11CTankObject
 
 begin_table _vt.12CWorldObject
     scene_lifetime type=12CWorldObject
@@ -1215,41 +1148,6 @@ begin_table _vt.11CHierObject
     method BeginAnimMotionUpdate__11CHierObjectf
 end_table _vt.11CHierObject
 
-begin_table _vt.15CHierAnimObject.11IGameObject, -56
-    method _._15CHierAnimObject, -56
-    method IGO_Recycle__11IGameObject
-end_table _vt.15CHierAnimObject.11IGameObject
-
-begin_table _vt.15CHierAnimObject
-    scene_lifetime mark=13CStaticObject, type=15CHierAnimObject, destroy=13CStaticObject
-    scene_begin begin=11CHierObject, ai=17CAttachableObject, commit=17CAttachableObject
-    scene_collision attempt=15CHierAnimObject, contact=15CHierAnimObject
-    scene_commit commit=15CHierAnimObject, draw=15CHierAnimObject
-    scene_bounds local=13CStaticObject, world=15CHierAnimObject, transform=13CStaticObject, velocity=15CHierAnimObject
-    scene_axes position=13CStaticObject, right=13CStaticObject, forward=13CStaticObject, up=13CStaticObject
-    scene_visibility visible=11CHierObject, get=13CStaticObject, set=13CStaticObject
-    scene_script id=13CStaticObject, change=13CStaticObject, script=13CStaticObject, bullet=13CStaticObject
-    scene_node_casts moving=16IMovingSceneNode, static=13CStaticObject, hier=11CHierObject
-    scene_player_casts anim=15CHierAnimObject
-    scene_other_casts
-    scene_properties setLight=13CStaticObject, getLight=13CStaticObject, save=11CHierObject
-    moving_forces
-    moving_transform set=13CStaticObject
-    moving_rotate
-    moving_basis position=13CStaticObject, basis=13CStaticObject
-    moving_light enter=13CStaticObject, exit=13CStaticObject, get=11CHierObject, duration=13CStaticObject
-    moving_player
-    static_init type=11CHierObject
-    static_script play=11CHierObject
-    static_casts
-    static_motion script=11CHierObject, anim=11CHierObject
-    method FindAttachNode__15CHierAnimObjectiP7CMatrix
-    method CleanUp__15CHierAnimObject
-    method SetAnimationState__15CHierAnimObjectPCci
-    method BeginScriptMotionUpdate__11CHierObjectf
-    method BeginAnimMotionUpdate__11CHierObjectf
-end_table _vt.15CHierAnimObject
-
 begin_table _vt.15CAnimatedPlayer.Q34EALA9Character19ChoreographerClient, -56
     choreographer_motion
     method GetValue__15CAnimatedPlayerPCc, -56
@@ -1314,6 +1212,26 @@ begin_table _vt.9CAIObject
     method IsObjectInLineOfSight__9CAIObjectRC8CVector3fbPC9CAITarget
     method __pure_virtual
 end_table _vt.9CAIObject
+
+begin_table _vt.15CAIPlayerObject
+    method _._15CAIPlayerObject
+    method AsAISoldierObject__9CAIObject
+    method AsAIPlayerObject__15CAIPlayerObject
+    method AsAITankObject__9CAIObject
+    method PreUpdate__15CAIPlayerObject
+    method Update__15CAIPlayerObjectf
+    method UpdateFromGameObject__15CAIPlayerObjectP16IMovingSceneNode
+    method OnStateChange__9CAIObject17EAIHighLevelStateT1
+    method OnDeath__9CAIObject
+    method SetupTargetMatchList__9CAIObjectP14aistatus_matchi
+    method ChooseTarget__9CAIObjectf
+    method IsCrouching__C15CAIPlayerObject
+    method IsPlayer__C15CAIPlayerObject
+    method GetLookDirection__15CAIPlayerObjectR8CVector3T1
+    method GetAIValueByName__9CAIObjectPCc
+    method IsObjectInLineOfSight__9CAIObjectRC8CVector3fbPC9CAITarget
+    method GetSceneNode__15CAIPlayerObject
+end_table _vt.15CAIPlayerObject
 
 begin_table _vt.16CAISoldierObject
     method _._16CAISoldierObject

@@ -1,6 +1,9 @@
 // AI-assisted scoped reconstruction from GR8E69; see docs/Script.md.
 #ifndef GAME_WEAPON_H
 #define GAME_WEAPON_H
+#ifndef GAME_WHOLE_FILE
+#pragma interface
+#endif
 #include "CVector3.h"
 #include "SceneObjects.h"
 
@@ -36,8 +39,6 @@ enum EWeaponShootType { WeaponShootTypeUnknown = 0 };
 // Original enum tag; selector names are descriptive.
 enum EWeaponInfo { WeaponInfo0 = 0, WeaponInfo1 = 1, WeaponInfo2 = 2 };
 
-// Direct base call targets establish CStaticObject as the base; further bases and
-// the virtual interface are not declared.
 class CWeapon : public CStaticObject {
   public:
     unsigned char unknown_220[0x300 - sizeof(CStaticObject)];
@@ -83,6 +84,7 @@ class CWeapon : public CStaticObject {
     } trigger; // +0x374
     void *operator new(unsigned int, void *storage) { return storage; }
     CWeapon();
+    virtual ~CWeapon();
     enum { EntryOffset = 0x38 }; // The IGameObject base, which the pool hands out.
     void Init(int, WeaponProperties_struct *, ISceneNode *, short);
     void RegisterWithAI();
@@ -94,8 +96,8 @@ class CWeapon : public CStaticObject {
     void FireBullet();
     void SetAmmo(unsigned int, unsigned int);
     void Empty();
-    void BeginUpdate(float);
-    void Draw(CDrawContext &);
+    virtual void BeginUpdate(float);
+    virtual void Draw(CDrawContext &);
     float GetBulletSpeed() const;
     int GetWeaponSoundType() const;
     int GetClass() const { return weaponClass; }
@@ -104,8 +106,8 @@ class CWeapon : public CStaticObject {
     void ConfigMuzzleFlash();
     unsigned int GetMuzzleFlashStatus();
     void CreateMuzzlePuff(int, const CMatrix &);
-    CWeapon *AsWeaponObject();
-    void GetPosition(CVector3 &) const;
+    virtual CWeapon *AsWeaponObject();
+    virtual void GetPosition(CVector3 &) const;
     void StartReloading();
     void ReloadSingle();
     void DoneReloading();

@@ -4,7 +4,7 @@ unsigned int ISceneNode::IsDrawEnabled() const { return 0; }
 void ISceneNode::SetDrawEnabled(bool) {}
 EClsnId ISceneNode::GetCollisionId() const { return static_cast<EClsnId>(-1); }
 void ISceneNode::SetCollisionId(EClsnId) {}
-int ISceneNode::GetScriptObject() const { return 0; }
+BSObject *ISceneNode::GetScriptObject() const { return 0; }
 void ISceneNode::TriggerScriptEvent(int, void *, bool) {}
 void ISceneNode::HandleBulletCollision(CBullet *, const CCollision &) {}
 IMovingSceneNode *ISceneNode::AsMovingNode() { return 0; }

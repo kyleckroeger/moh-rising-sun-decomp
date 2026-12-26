@@ -12,25 +12,20 @@ extern template class WeakPtr<CHierObject, 8>;
 
 void ForceUpdateProximityTriggerStatus(BSGO_Basic *, bool);
 
-class TankSetup : public CStaticObjectInterface {
-  public:
-    virtual void InitAI();
-};
-
 // The script caller reads the script pointer at word two of this binding.
 int *CreateRootHierObject(TriggerObject *trigger, int value, int, int type) {
     BSGO_Tank *go = new BSGO_Tank;
     AddObjectToList(go, (BSGO_Basic **)&g_pTankList);
     CHierObject *object = ((ISceneNode *)CStaticObjectFactory::AllocateStaticObject(type, 0, 0))->AsHierObject();
-    CTankObject *tank = ((CStaticObjectInterface *)object)->AsHierTankObject();
+    CTankObject *tank = object->AsHierTankObject();
     CMatrix matrix;
     CMatrix *transform = &matrix;
     if (!CMatrix::s_ClassInit)
         CMatrix::InitClass();
     trigger->GetMatrix(*transform);
-    ((CStaticObjectInterface *)object)->SetTMLocalToWorld(*transform);
+    object->SetTMLocalToWorld(*transform);
     CVolBox *box = (CVolBox *)AllocateBoxVolume();
-    CStaticMesh *mesh = (CStaticMesh *)((CStaticObject *)object)->model;
+    CStaticMesh *mesh = (CStaticMesh *)object->model;
     CVector3 a, b, c, center;
     mesh->GetBasis(a, b, c);
     mesh->GetCenter(center);
@@ -52,12 +47,12 @@ int *CreateRootHierObject(TriggerObject *trigger, int value, int, int type) {
     Normalize(c);
     box->SetBasis(a, b, c);
     box->SetCenter(center);
-    ((CStaticObject *)object)->SetLocalBoundingVolume((ISceneNode::EVolumeType)3, box);
-    ((CStaticObject *)object)->SetLocalBoundingVolume((ISceneNode::EVolumeType)0, box);
+    object->SetLocalBoundingVolume((ISceneNode::EVolumeType)3, box);
+    object->SetLocalBoundingVolume((ISceneNode::EVolumeType)0, box);
     CVolBox *world = (CVolBox *)AllocateBoxVolume();
     *world = *box;
-    ((CStaticObject *)object)->SetWorldBoundingVolume((ISceneNode::EVolumeType)3, world);
-    ((CStaticObject *)object)->SetWorldBoundingVolume((ISceneNode::EVolumeType)0, world);
+    object->SetWorldBoundingVolume((ISceneNode::EVolumeType)3, world);
+    object->SetWorldBoundingVolume((ISceneNode::EVolumeType)0, world);
     transform->GetSlot(0);
     CVector3 position;
     trigger->GetPosition(position);
@@ -70,14 +65,14 @@ int *CreateRootHierObject(TriggerObject *trigger, int value, int, int type) {
     go->proximityData[2] = 0;
     go->scriptData.hitPoints = trigger->GetInt((char *)hitPoints);
     CreateBSObject(trigger->GetChildScript(), &go->script, go, trigger, &go->scriptData.scriptState);
-    ((CStaticObjectInterface *)object)->SetScript(go->script);
+    object->SetScript(go->script);
     BSObjectTriggerEvent(go->script, 41, (void *)value, 0, false);
     if (tank) {
-        ((CStaticObjectInterface *)tank)->SetCollisionId((EClsnId)23);
+        tank->SetCollisionId((EClsnId)23);
         tank->AddWeapon(0, trigger->GetCRC((char *)weapon1));
         tank->AddWeapon(1, trigger->GetCRC((char *)weapon2));
         tank->AddWeapon(2, trigger->GetCRC((char *)weapon3));
-        ((TankSetup *)tank)->InitAI();
+        tank->InitAI();
     }
     ForceUpdateProximityTriggerStatus(go, true);
     return (int *)go;

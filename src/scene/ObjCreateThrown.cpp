@@ -5,18 +5,18 @@
 #include "TriggerObject.h"
 #include "ObjCreate.h"
 #include "ObjCreateFields.h"
+#include "Thrown.h"
 
 class CStaticObjectFactory {
   public:
     static CStaticObject *AllocateStaticObject(int, int, PickupInfo *);
 };
 
-class CThrownObject;
 CThrownObject *CreateSpecialThrownObject(TriggerObject *trigger, int type, int value) {
-    CStaticObjectInterface *base = (CStaticObjectInterface *)CStaticObjectFactory::AllocateStaticObject(type, -1, 0);
+    CStaticObject *base = CStaticObjectFactory::AllocateStaticObject(type, -1, 0);
     if (!base)
         return 0;
-    CStaticObjectInterface *object = (CStaticObjectInterface *)base->AsThrownObject();
+    CThrownObject *object = base->AsThrownObject();
     object->Init();
     object->SetCollisionId((EClsnId)18);
     g_scene.Add(*object, 0);
@@ -33,5 +33,5 @@ CThrownObject *CreateSpecialThrownObject(TriggerObject *trigger, int type, int v
         object->SetScript(go->script);
         BSObjectTriggerEvent(go->script, 41, (void *)value, 0, false);
     }
-    return (CThrownObject *)object;
+    return object;
 }

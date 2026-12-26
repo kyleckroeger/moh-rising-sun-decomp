@@ -19,8 +19,8 @@ class CHearingVolume : public IMovingSceneNode {
     virtual void BeginUpdate(float);
     virtual void AttemptUpdate(float);
     virtual void CommitUpdate();
-    virtual int GetLocalBoundingVolume(ISceneNode::EVolumeType) const;
-    virtual int GetWorldBoundingVolume(ISceneNode::EVolumeType) const;
+    virtual IVolume *GetLocalBoundingVolume(ISceneNode::EVolumeType) const;
+    virtual IVolume *GetWorldBoundingVolume(ISceneNode::EVolumeType) const;
     virtual void GetTMLocalToWorld(CMatrix &) const;
     virtual void GetPosition(CVector3 &) const;
     virtual void GetRightward(CVector3 &) const;

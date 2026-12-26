@@ -1,6 +1,10 @@
-// AI-assisted reconstruction from GR8E69, with Medal of Honor: Frontline as a semantic
-// reference. Part of the original hierobject.cpp; member names are descriptive.
+// AI-assisted reconstruction of hierAnimobject.cpp from GR8E69, with Medal of Honor: Frontline as a semantic
+// reference. Member names are descriptive.
+#include "profile.h"
+#include <map>
+#include "GameObjects.h"
 #include "SceneObjects.h"
+#include "ObserverTypes.h"
 #include "ScriptTimers.h"
 
 // Method-only views. The animated object carries a second table pointer at +0x38, and the
@@ -20,16 +24,39 @@ class CSkeletonHolder {
     virtual EALA::Character::Skeleton *GetSkeleton();
 };
 
+CHierAnimObject::CHierAnimObject() {}
+CHierAnimObject::~CHierAnimObject() {}
+
+void CHierAnimObject::Init(CHierObject *parent, int a, int b, int c, CVector3 &position, CAnimObject *object) {
+    animObject = object;
+    AttachAnimatedObject();
+    CHierObject::Init(parent, a, b, c, position);
+}
+
+void CHierAnimObject::CleanUp() {
+    ((ISubject *)animObject)->MarkForDestruction(1);
+    CHierObject::CleanUp();
+}
+
+void CHierAnimObject::Draw(CDrawContext &context) {
+    ((ISceneNode *)animObject)->Draw(context);
+    for (CHierObject *child = firstChild; child; child = child->nextSibling)
+        child->Draw(context);
+}
+
+IVolume *CHierAnimObject::GetWorldBoundingVolume(ISceneNode::EVolumeType type) const {
+    return ((ISceneNode *)animObject)->GetWorldBoundingVolume(type);
+}
+
 void CHierAnimObject::AttemptUpdate(float dt) {
     AttemptUpdateFromMotion(dt);
     ((IMovingSceneNode *)animObject)->SetTMLocalToWorld(transform);
     ((ISceneNode *)animObject)->AttemptUpdate(dt);
-    CMatrix attach;
-    attach = *((CSkeletonHolder *)((char *)animObject + 0x38))->GetSkeleton()->FindAttachPoint("JO_gun");
+    CMatrix attach = *((CSkeletonHolder *)((char *)animObject + 0x38))->GetSkeleton()->FindAttachPoint("JO_gun");
     for (CHierObject *child = firstChild; child; child = child->nextSibling) {
         child->SetAttachPointMatrix(attach);
         child->SetInheritedMatrix(transform);
-        ((ISceneNode *)child)->AttemptUpdate(dt);
+        child->AttemptUpdate(dt);
     }
     AttemptUpdateOfAttachedObjects();
 }
@@ -51,35 +78,19 @@ CVector3 CHierAnimObject::GetWorldLinearVelocity() const {
     return own;
 }
 
-namespace EALA {
-class Task {
-  public:
-    virtual void Execute() = 0;
-};
-}
-
-// The task an animation runs when it ends: event -1 sends nothing. Member names are inferred.
-class CHierAnimObject::StateDone : public EALA::Task {
-  public:
-    StateDone();
-    virtual void Execute();
-    int event;
-    ISceneNode *owner;
-};
-
 CHierAnimObject::StateDone::StateDone() : event(-1), owner(0) {}
 
 void CHierAnimObject::StateDone::Execute() {
     if (event >= 0)
-        BSObjectTriggerEvent((BSObject *)owner->GetScriptObject(), event, 0, 0, true);
+        BSObjectTriggerEvent(owner->GetScriptObject(), event, 0, 0, true);
 }
 
 int CHierAnimObject::SetAnimationState(const char *name, int event) {
     int result;
     if (name) {
-        ((StateDone *)doneState)->event = event;
-        ((StateDone *)doneState)->owner = (ISceneNode *)root;
-        ((CAnimObjectInterface *)animObject)->SetAnimationState(name, (StateDone *)doneState);
+        doneState.event = event;
+        doneState.owner = root;
+        ((CAnimObjectInterface *)animObject)->SetAnimationState(name, &doneState);
         result = 0;
     } else {
         result = 1;
@@ -95,10 +106,10 @@ int CHierAnimObject::FindAttachNode(int, CMatrix *matrix) {
 int CHierAnimObject::AttachAnimatedObject() {
     if (!animObject)
         return 0;
-    g_scene.ReOrder((ISceneNode *)this, (ISceneNode *)animObject);
+    g_scene.ReOrder(this, (ISceneNode *)animObject);
     localTransform.GetSlot(0);
     animObject->SetAttached(this != 0);
-    g_scene.ExcludeCollision(*(ISceneNode *)this, *(ISceneNode *)animObject, -1);
+    g_scene.ExcludeCollision(*this, *(ISceneNode *)animObject, -1);
     return 1;
 }
 

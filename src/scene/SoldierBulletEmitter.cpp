@@ -19,7 +19,7 @@ void CSoldierObject::SetBulletEmitter(CStaticObject *object, char *name) {
     int i = GetAttachPoint(name);
     if (i < 0 || !attachSlots[i].active)
         return;
-    AttachMeshData *mesh = *((CAttachableObject *)object)->mesh;
+    AttachMeshData *mesh = *((CAttachableObject *)object)->Mesh();
     int j = 0;
     int emitterNode = 0xe6e804d5;
     int count = mesh->nodeCount;

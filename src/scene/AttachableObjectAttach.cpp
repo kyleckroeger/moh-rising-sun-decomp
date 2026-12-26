@@ -10,7 +10,7 @@ int CAttachableObject::AttachObject(CStaticObject *object, int node) {
     if (object) {
         g_scene.ReOrder((ISceneNode *)this, (ISceneNode *)object);
         int slot = GetFreeAttachSlot();
-        ((CStaticObjectInterface *)this)->FindAttachNode(node, &childMatrices[slot]);
+        FindAttachNode(node, &childMatrices[slot]);
         children[slot] = (ISceneNode *)object;
         childQueueIdentity[slot] = ((BSObject *)((ISceneNode *)object)->GetScriptObject())->queueIdentity;
         childTypes[slot] = 1;
@@ -27,13 +27,13 @@ int CAttachableObject::AttachObject(CPlayerObject *player, int node, bool hide) 
     if (player) {
         g_scene.ReOrder((ISceneNode *)this, (ISceneNode *)player);
         int slot = GetFreeAttachSlot();
-        ((CStaticObjectInterface *)this)->FindAttachNode(node, &childMatrices[slot]);
+        FindAttachNode(node, &childMatrices[slot]);
         children[slot] = (ISceneNode *)player;
         childQueueIdentity[slot] = ((BSObject *)((ISceneNode *)player)->GetScriptObject())->queueIdentity;
         childTypes[slot] = 3;
         childNodes[slot] = node;
         player->pathBits.mmgBlocked = 1;
-        player->field_d48 = ((ISceneNode *)this)->GetScriptObject();
+        player->field_d48 = (int)GetScriptObject();
         player->flags.pitchWhileMounted = !hide;
         player->SetHideWeapon(hide);
         g_scene.ExcludeCollision(*(ISceneNode *)this, *(ISceneNode *)player, -1);
@@ -49,7 +49,7 @@ int CAttachableObject::AttachObject(CAnimObject *object, int node) {
         return 0;
     g_scene.ReOrder((ISceneNode *)this, (ISceneNode *)object);
     int slot = GetFreeAttachSlot();
-    ((CStaticObjectInterface *)this)->FindAttachNode(node, &childMatrices[slot]);
+    FindAttachNode(node, &childMatrices[slot]);
     children[slot] = (ISceneNode *)object;
     childQueueIdentity[slot] = ((BSObject *)((ISceneNode *)object)->GetScriptObject())->queueIdentity;
     childTypes[slot] = 2;

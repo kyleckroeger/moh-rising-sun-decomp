@@ -2,24 +2,17 @@
   "id": "ai_AISoldierDoodad",
   "source": "src/ai/AISoldierDoodad.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.9.3",
+  "compiler_version": "3.8.1",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates",
-    "-fno-static-dtors",
-    "-DGAME_WHOLE_FILE"
+    "-fno-implicit-templates"
   ],
   "include_dirs": [
     "include/game",
-    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib",
-    "include/dolphin-sdk",
-    "include/stlport-runtime",
-    "include/stlport-containers",
-    "include/game-containers"
+    "include/newlib"
   ],
   "strip_unused": false,
   "sections": [
@@ -27,11 +20,6 @@
       "name": ".text",
       "address": "0x800d7620",
       "size": 708
-    },
-    {
-      "name": ".rodata",
-      "address": "0x802a1eec",
-      "size": 196
     },
     {
       "name": ".gnu.linkonce.d._vt.16CAISoldierDoodad",
@@ -109,19 +97,19 @@
     }
   ],
   "externals": {
-    "__9CAIDoodad": "0x800d73f8",
-    "_._9CAIDoodad": "0x800d7414",
-    "__nw__22CAIFilterSoldierObjectUiPv": "0x800d8f84",
-    "__22CAIFilterSoldierObjectP8BSObject": "0x800d8ea4",
-    "LinkGameObject__15CAIFilterObjectPv": "0x800d8e9c",
-    "Init__9CAIDoodad": "0x800d7448",
-    "SetOneTimeVars__22CAIFilterSoldierObject": "0x800d8f90",
-    "UpdateManualUpdateVars__22CAIFilterSoldierObject": "0x800d91e0",
     "GetAIObject__C22CAIFilterSoldierObject": "0x800d9874",
     "Init__16CAISoldierObject": "0x800dd8f8",
+    "Init__9CAIDoodad": "0x800d7448",
+    "LinkGameObject__15CAIFilterObjectPv": "0x800d8e9c",
+    "SetOneTimeVars__22CAIFilterSoldierObject": "0x800d8f90",
     "SetUpperTranslation__14CSoldierObjectRC8CVector3": "0x800c2ea8",
     "SetUpperXAngleDifference__14CSoldierObjectff": "0x800c2ef4",
-    "SetUpperZAngleDifference__14CSoldierObjectff": "0x800c2f00"
+    "SetUpperZAngleDifference__14CSoldierObjectff": "0x800c2f00",
+    "UpdateManualUpdateVars__22CAIFilterSoldierObject": "0x800d91e0",
+    "_._9CAIDoodad": "0x800d7414",
+    "__22CAIFilterSoldierObjectP8BSObject": "0x800d8ea4",
+    "__9CAIDoodad": "0x800d73f8",
+    "__nw__22CAIFilterSoldierObjectUiPv": "0x800d8f84"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

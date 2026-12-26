@@ -29,7 +29,7 @@ int CSoldierObject::AttachObject(int crc, char *name, int nodeId) {
     attachSlots[i].active = 1;
     attachSlots[i].owned = 1;
     attachSlots[i].addToScene = 0;
-    CAttachableObject::AttachMesh **meshes = ((CAttachableObject *)object)->mesh;
+    CAttachableObject::AttachMesh **meshes = ((CAttachableObject *)object)->Mesh();
     attachSlots[i].matrix = point;
     attachSlots[i].hasInverse = 0;
     if (nodeId) {
@@ -64,7 +64,7 @@ int CSoldierObject::AttachObject(CStaticObject *object, char *name, int nodeId) 
     attachSlots[i].active = 1;
     attachSlots[i].keepObject = 0;
     attachSlots[i].owned = 0;
-    CAttachableObject::AttachMesh **meshes = ((CAttachableObject *)object)->mesh;
+    CAttachableObject::AttachMesh **meshes = ((CAttachableObject *)object)->Mesh();
     const CMatrix *point = ((EALA::Character::Skeleton *)((CAnimObject *)this)->skeleton)->FindAttachPoint(name);
     if (point) {
         attachSlots[i].matrix = point;

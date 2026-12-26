@@ -2,7 +2,8 @@
 #ifndef GAME_WEAPON_CONSTRUCTION_H
 #define GAME_WEAPON_CONSTRUCTION_H
 #pragma interface
-#include "StaticConstruction.h"
+#include "ObjCreateDummy.h"
+#include "StaticObject.h"
 #include "../game-containers/EALAResource.h"
 
 namespace EALA { namespace Character { class State; } }

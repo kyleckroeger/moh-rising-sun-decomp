@@ -218,4 +218,4 @@ class MountedAI(unittest.TestCase):
             self.assertEqual(r.trace[3][:2], (10, 25))
             self.assertAlmostEqual(r.trace[3][2], 30.8, places=5)
 
-        self.check("ai_AITactics", [(1, 0), (4, 1)], run)
+        self.check("ai_AITacticsFind", [(1, 0), (4, 1)], run)

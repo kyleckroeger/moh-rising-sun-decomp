@@ -12,6 +12,6 @@ void ISceneNode::PostUpdate(float) {}
 void ISceneNode::Draw(CDrawContext &) {}
 int ISceneNode::Attach(ISceneNode &, CMatrix *, unsigned int) { return 0; }
 int ISceneNode::Detach() { return 0; }
-int ISceneNode::GetLocalBoundingVolume(ISceneNode::EVolumeType) const { return 0; }
-int ISceneNode::GetWorldBoundingVolume(ISceneNode::EVolumeType) const { return 0; }
+IVolume *ISceneNode::GetLocalBoundingVolume(ISceneNode::EVolumeType) const { return 0; }
+IVolume *ISceneNode::GetWorldBoundingVolume(ISceneNode::EVolumeType) const { return 0; }
 void ISceneNode::GetTMLocalToWorld(CMatrix &matrix) const { matrix.GetSlot(0); }

@@ -5,12 +5,12 @@
 
 void CStaticObject::AttemptUpdate(float dt) {
     if (pathState > 1) {
-        ((CStaticObjectInterface *)this)->AttemptPathMotionUpdate(dt);
+        AttemptPathMotionUpdate(dt);
     } else if (ScriptMoving() || ScriptRotating() || ScriptScaling()) {
         if (!flags.attached)
-            ((CStaticObjectInterface *)this)->AttemptScriptMotionUpdate(dt);
+            AttemptScriptMotionUpdate(dt);
     } else if (flags.motionPlaying) {
-        ((CStaticObjectInterface *)this)->AttemptAnimMotionUpdate(dt);
+        AttemptAnimMotionUpdate(dt);
     }
 }
 void CStaticObject::CommitScriptMotionUpdate() {

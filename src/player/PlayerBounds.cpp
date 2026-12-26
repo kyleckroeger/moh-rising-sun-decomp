@@ -1,27 +1,27 @@
 // AI-assisted reconstruction from GR8E69; see docs/PlayerObject.md.
 #include "CameraShake.h"
-int CPlayerObject::GetLocalBoundingVolume(ISceneNode::EVolumeType type) const {
+IVolume *CPlayerObject::GetLocalBoundingVolume(ISceneNode::EVolumeType type) const {
     switch (type) {
     case 3:
-        return (int)localBox;
+        return (IVolume *)localBox;
     case 0:
     case 1:
     case 2:
-        return (int)localVolume;
+        return (IVolume *)localVolume;
     case 4:
         return 0;
     default:
         return 0;
     }
 }
-int CPlayerObject::GetWorldBoundingVolume(ISceneNode::EVolumeType type) const {
+IVolume *CPlayerObject::GetWorldBoundingVolume(ISceneNode::EVolumeType type) const {
     switch (type) {
     case 3:
-        return (int)worldBox;
+        return (IVolume *)worldBox;
     case 0:
     case 1:
     case 2:
-        return (int)worldVolume;
+        return (IVolume *)worldVolume;
     case 4:
         return 0;
     default:

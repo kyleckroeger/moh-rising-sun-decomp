@@ -2,24 +2,19 @@
   "id": "ai_AI",
   "source": "src/ai/AI.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.9.3",
+  "compiler_version": "3.8.1",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates",
-    "-fno-static-dtors",
-    "-DGAME_WHOLE_FILE"
+    "-fno-implicit-templates"
   ],
   "include_dirs": [
     "include/game",
-    "include/dolphin-sn",
+    "include/stlport-runtime",
     "include/newlib-compiler",
     "include/newlib",
-    "include/dolphin-sdk",
-    "include/stlport-runtime",
-    "include/stlport-containers",
-    "include/game-containers"
+    "include/stlport-containers"
   ],
   "strip_unused": false,
   "sections": [
@@ -27,11 +22,6 @@
       "name": ".text",
       "address": "0x800d98b8",
       "size": 172
-    },
-    {
-      "name": ".rodata",
-      "address": "0x802a23d0",
-      "size": 196
     }
   ],
   "functions": [
@@ -55,18 +45,18 @@
     }
   ],
   "externals": {
-    "Initialize__24CGrenadeResponseBehavior": "0x800ef508",
-    "ResetSearchNodePool__Fv": "0x800e1234",
-    "UnregisterAllNavPoints__Fv": "0x800e6594",
-    "UnregisterAllGagActions__12CScriptedGag": "0x800e683c",
-    "DeregisterAllGuns__26CMountedMachineGunBehavior": "0x800e3d34",
     "DeregisterAllFeeders__26CMountedMachineGunBehavior": "0x800e433c",
+    "DeregisterAllGuns__26CMountedMachineGunBehavior": "0x800e3d34",
     "DeregisterMMGTriggers__26CMountedMachineGunBehavior": "0x800e4110",
-    "ResetCoverpoints__19CCoverpointBehavior": "0x800f26f8",
-    "ResetLocationTargets__12CAITargeting": "0x800ee660",
+    "Initialize__24CGrenadeResponseBehavior": "0x800ef508",
     "ResetAStarVolumes__18CAIAreaPathFinding": "0x800ec2d0",
     "ResetAreaPathNodes__13AIPathFindingv": "0x800e7714",
-    "Shutdown__24CGrenadeResponseBehavior": "0x800efb70"
+    "ResetCoverpoints__19CCoverpointBehavior": "0x800f26f8",
+    "ResetLocationTargets__12CAITargeting": "0x800ee660",
+    "ResetSearchNodePool__Fv": "0x800e1234",
+    "Shutdown__24CGrenadeResponseBehavior": "0x800efb70",
+    "UnregisterAllGagActions__12CScriptedGag": "0x800e683c",
+    "UnregisterAllNavPoints__Fv": "0x800e6594"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

@@ -8,6 +8,6 @@ void BIFunc_ScaleRel(int **stack, void *object) {
     float scale = *(float *)(*stack - (count - 1));
     float time = *(float *)(*stack - (count - 2));
     EBSEventEnum event = (EBSEventEnum)*(*stack - (count - 3));
-    ((CStaticObjectInterface *)((ISceneNode *)object)->AsStaticObject())->ScaleFromScript(scale, time, event);
+    ((ISceneNode *)object)->AsStaticObject()->ScaleFromScript(scale, time, event);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].stackAdjustment;
 }

@@ -25,8 +25,8 @@ void BIFunc_StartMotionPlayback(int **stack, void *) {
     if (!target)
         target = g_pBSObject;
     if (index < 0)
-        ((CStaticObjectInterface *)target->gameObject->GetSceneNode()->AsStaticObject())->StartMotionPlayback(motion, flags, event);
+        target->gameObject->GetSceneNode()->AsStaticObject()->StartMotionPlayback(motion, flags, event);
     else
-        ((CStaticObjectInterface *)target->gameObject->GetSceneNode()->AsHierObject()->GetSubObject(index))->StartMotionPlayback(motion, flags, event);
+        target->gameObject->GetSceneNode()->AsHierObject()->GetSubObject(index)->StartMotionPlayback(motion, flags, event);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].stackAdjustment;
 }

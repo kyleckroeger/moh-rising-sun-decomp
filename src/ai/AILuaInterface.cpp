@@ -1,7 +1,4 @@
 // AI-assisted reconstruction from GR8E69. See docs/research/ai-sight.md.
-#include "profile.h"
-#include <map>
-#include "GameObjects.h"
 #include "AITargeting.h"
 #include "SceneObjects.h"
 

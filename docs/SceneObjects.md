@@ -38,9 +38,14 @@ symbols do not establish that layout.
 
 Offsets are verified by the matching functions: motion fields from `+0x234` to `+0x290`,
 the sort-list nodes at `+0x20`, four bounding-volume slots from `+0x130`, the flags word
-at `+0x218` and the fade manager at `+0x2dc`. The older field names `worldVolume` (`+0x134`)
-and `field_13c` are misleading and retained so that other units keep compiling:
-`+0x134` is the type-0 *local* volume and `+0x13c` the type-0 *world* volume.
+at `+0x218` and the fade manager at `+0x2dc`. The slots hold the
+local volumes for type 3 and for every other type, then the two world volumes in the same order.
+
+[StaticObject.h](../include/game/StaticObject.h) declares `CStaticObject` with its bases, its
+virtual functions in table order and typed members. `CAttachableObject`, `CHierObject`,
+`CHierAnimObject`, `CTankObject` and `CThrownObject` derive from it in headers of their own, and
+[SceneObjects.h](../include/game/SceneObjects.h) includes them. Call the functions through the
+object; name the class (`CStaticObject::Draw(context)`) only where the original calls it directly.
 
 The `.rodata` of `static_obj.cpp` is not continuous across the matched functions. After
 `SerializeSaveData`'s literal, eleven words of 1.0 and 0.0 precede the literal of
@@ -50,10 +55,8 @@ rather than reconstruct a dead function.
 
 ## Animated and hierarchy objects
 
-`CAnimObject` and `CHierObject` follow the same per-offset rule. `CHierObject` derives
-from the `CStaticObject` view: both `CStaticObject::Draw` and
-`CAttachableObject::UpdateAttachedObjects` run on the same pointer, so those views start at
-the first byte. Its members begin near `+0x980`; each entry of its bullet-damage table is
+`CAnimObject` follows the same per-offset rule. `CHierObject` derives from
+`CAttachableObject`. Its members begin at `+0x980`; each entry of its bullet-damage table is
 12 bytes. `CHierAnimObject` holds its animated object at `+0xb40`, and that object has a
 second table pointer at `+0x38` whose `+0x10` slot returns the skeleton; the attach point
 is named `JO_gun` in the data. `CTankObject` stores its AI doodad bytes at `+0xb40`, the AI
@@ -230,7 +233,7 @@ the array's relation to that view's `+0x40` fields are not settled here.
 
 `CHearingVolume` is a moving scene node with two spheres, which `Init` places at a given height
 above an owner it then follows each update. Its table is original; field names are descriptive.
-`CCheckedMatrix` in `HearingVolume.h` is a project name: the original `CMatrix` default constructor
+`CheckedMatrix` in `HearingVolume.h` is a project name: the original `CMatrix` default constructor
 checks that the class is initialized, which the shared header writes out at each local, and a
 member needs the check to run in member order. The [destructor](research/frontline-review.md) and
 [`PlayBulletWhizBys`](research/frontline-mid.md) now verify. The
@@ -721,7 +724,7 @@ The AI-assisted [moving node](../include/game/MovingNodeConstruction.h),
 [actor](../include/game/ActorConstruction.h),
 [soldier](../include/game/SoldierConstruction.h),
 [bot](../include/game/BotConstruction.h) and
-[static object](../include/game/StaticConstruction.h) views describe the
+[static object](../include/game/StaticObject.h) declarations describe the
 offsets and construction order visible in GR8E69. Normal member access
 continues to use the existing scoped views. The constructors install the
 primary table, the choreographer client table at +0x38 on animated actors,
@@ -735,7 +738,7 @@ in the relevant units leaves the observer cleanup visible.
 
 The [Frontline soldier constructor by kyleckroeger and contributors, CC0-1.0](https://github.com/kyleckroeger/moh-frontline-decomp/blob/9ce7833e4dab6dd788bb86b43216159d6b628b35/src/game/Soldier_object_ctor.cpp)
 helped identify subobjects and suggested a default argument for matrix
-construction. The local `ActorTransform` checks the matrix class guard
+construction. `CheckedMatrix` checks the matrix class guard
 and allows an optional initial matrix. The default form reproduces the
 initialization order across soldier attachment arrays, hierarchy fields
 and the player weapon. Only the default is observed. The type and behavior

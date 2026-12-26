@@ -13,12 +13,6 @@ class CStaticMesh {
     void GetCenter(CVector3 &) const;
 };
 
-// The embedded game object has one observer and four proximity words.
-struct ThrownGameObject : BSGO_Basic {
-    IObserver target;
-    int proximity[4];
-};
-
 void CThrownObject::Init() {
     CStaticObject::Init();
     lifetime = definition->data->lifetime->value;
@@ -58,12 +52,12 @@ void CThrownObject::Init() {
     SetWorldBoundingVolume((ISceneNode::EVolumeType)3, world);
     SetWorldBoundingVolume((ISceneNode::EVolumeType)0, world);
 
-    ((ThrownGameObject *)scriptNode)->proximity[1] = 0;
-    ((ThrownGameObject *)scriptNode)->proximity[0] = 0;
-    ((ThrownGameObject *)scriptNode)->proximity[3] = 0;
-    ((ThrownGameObject *)scriptNode)->proximity[2] = 0;
-    ((ThrownGameObject *)scriptNode)->script = 0;
-    ((ThrownGameObject *)scriptNode)->target.Assign((ISceneNode *)this);
+    scriptNode.proximityData[1] = 0;
+    scriptNode.proximityData[0] = 0;
+    scriptNode.proximityData[3] = 0;
+    scriptNode.proximityData[2] = 0;
+    scriptNode.script = 0;
+    scriptNode.sceneNode.Assign((ISceneNode *)this);
     pendingSound = 0;
     drawArgument = 0;
 }

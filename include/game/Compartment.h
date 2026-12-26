@@ -54,8 +54,8 @@ class CCompartment : public ISceneNode {
     EAGL::Model *GetInstanceModel(int, int);
     void EnableOrDisablePrimers(int);
     virtual unsigned int IsDrawEnabled() const;
-    virtual int GetLocalBoundingVolume(ISceneNode::EVolumeType) const;
-    virtual int GetWorldBoundingVolume(ISceneNode::EVolumeType) const;
+    virtual IVolume *GetLocalBoundingVolume(ISceneNode::EVolumeType) const;
+    virtual IVolume *GetWorldBoundingVolume(ISceneNode::EVolumeType) const;
     CompartmentSymbols *symbols; // +0x38
     unsigned char unknown3c[4];
     CCDBObject collisionVolume;

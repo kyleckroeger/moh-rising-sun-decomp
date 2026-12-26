@@ -8,7 +8,7 @@ void BIFunc_MoveFromObjToObj(int **stack, void *) {
     BSObject *object = (BSObject *)*(*stack - (count - 1));
     BSObject *target = (BSObject *)*(*stack - (count - 2));
     EBSEventEnum event = (EBSEventEnum)*(*stack - (count - 3));
-    CStaticObjectInterface *moving = (CStaticObjectInterface *)object->gameObject->GetSceneNode()->AsStaticObject();
+    CStaticObject *moving = object->gameObject->GetSceneNode()->AsStaticObject();
 
     CVector3 origin;
     const float z = 0.0f;

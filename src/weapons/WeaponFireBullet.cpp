@@ -136,7 +136,7 @@ void CWeapon::FireBullet() {
     field_30 = 1;
 
     if (holder && holder->AsHierObject() &&
-        ((CStaticObjectInterface *)holder->AsHierObject())->AsHierTankObject() && (crc == 0x2b31aa85 || crc == (int)0xa2401755)) {
+        holder->AsHierObject()->AsHierTankObject() && (crc == 0x2b31aa85 || crc == (int)0xa2401755)) {
         if (weaponClass == 21) {
             PositionSoundEmitter emitter;
             CVector3 point;

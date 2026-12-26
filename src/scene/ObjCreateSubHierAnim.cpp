@@ -20,7 +20,7 @@ void CreateSubHierAnimObject(CHierObject *parent, int sub, int index, unsigned i
     CAnimObject *anim = g_AnimObjFactory.AllocateObject(animation, EObjectClassUnknown0);
     ISceneNode *node = (ISceneNode *)CStaticObjectFactory::AllocateStaticObject(type, sub, 0);
     CHierAnimObject *object = (CHierAnimObject *)node->AsHierObject();
-    ((CStaticObjectInterface *)object)->SetScript(script);
+    object->SetScript(script);
     g_scene.Add(*(ISceneNode *)anim, (ISceneNode *)parent);
     CVector3 offset(0.0f, 0.0f, 0.0f);
     object->Init(parent, sub, index, attachment, offset, anim);

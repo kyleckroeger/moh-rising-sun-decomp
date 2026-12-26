@@ -3,6 +3,6 @@
 #include "SceneObjects.h"
 #include "AIDoodad.h"
 
-CAIDoodad *CTankObject::GetAIDoodad() { return (CAIDoodad *)aiDoodad; }
-const CAIDoodad *CTankObject::GetAIDoodad() const { return (const CAIDoodad *)aiDoodad; }
+CAIDoodad *CTankObject::GetAIDoodad() { return &aiDoodad; }
+const CAIDoodad *CTankObject::GetAIDoodad() const { return &aiDoodad; }
 CTankObject *CTankObject::AsHierTankObject() { return this; }

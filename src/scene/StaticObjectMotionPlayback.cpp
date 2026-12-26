@@ -26,9 +26,9 @@ void CStaticObject::StartMotionPlayback(int start, int end, EBSEventEnum event) 
             TriggerObject *trigger = script->nativeObject;
             if (!flags.hasMotion && trigger->GetBool("MotionIsPlayerRelative"))
                 relative = 1;
-            flags.unknown_20 = relative;
+            flags.motionRelative = relative;
         } else {
-            flags.unknown_20 = 0;
+            flags.motionRelative = 0;
         }
         motionStartOrientation.SetFromMatrix(transform);
         motionStartPosition = transform.GetPos();

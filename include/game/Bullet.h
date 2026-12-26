@@ -146,8 +146,8 @@ class CProjectileBullet : public CBullet {
     virtual void OnCollision(const CCollision &);
     virtual int IsVisible(CDrawContext &) const;
     virtual void GetVelocity(CVector3 &);
-    virtual int GetLocalBoundingVolume(ISceneNode::EVolumeType) const;
-    virtual int GetWorldBoundingVolume(ISceneNode::EVolumeType) const;
+    virtual IVolume *GetLocalBoundingVolume(ISceneNode::EVolumeType) const;
+    virtual IVolume *GetWorldBoundingVolume(ISceneNode::EVolumeType) const;
     virtual EClsnId GetCollisionId() const;
     virtual float GetDamage() const;
     virtual ISceneNode *GetFiredBy() const;
@@ -219,8 +219,8 @@ class CThrownBullet : public CBullet {
     virtual void EnterLightVolume(BPDLightVolume *);
     virtual void ExitLightVolume(BPDLightVolume *);
     virtual BPDLightVolume *GetLightVolume();
-    virtual int GetLocalBoundingVolume(ISceneNode::EVolumeType) const;
-    virtual int GetWorldBoundingVolume(ISceneNode::EVolumeType) const;
+    virtual IVolume *GetLocalBoundingVolume(ISceneNode::EVolumeType) const;
+    virtual IVolume *GetWorldBoundingVolume(ISceneNode::EVolumeType) const;
     virtual void SetLightVolumeTransitionDuration(float);
     virtual void GetVelocity(CVector3 &);
     virtual int IsVisible(CDrawContext &) const;

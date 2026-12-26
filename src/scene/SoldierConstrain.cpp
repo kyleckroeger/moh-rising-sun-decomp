@@ -2,17 +2,10 @@
 // Frontline counterpart. Constrain follows CPlayerObject::Constrain's limit on a tick's movement.
 #include "SceneObjects.h"
 #include "Box.h"
+#include "CollisionConstraints.h"
+#include "Sphere.h"
 extern "C" float sqrtf(float);
 extern float LARGEST_MOVE_PER_TICK;
-
-class CVolSphere {
-  public:
-    void TransformedCopy(const IVolume &, const CMatrix &);
-};
-class CClsnConstraintsBase {
-  public:
-    int SatisfyConstraints(CMatrix &, float, float, float);
-};
 
 static inline void SetSub(CVector3 &r, const CVector3 &a, const CVector3 &b) {
     r.x = a.x - b.x;
@@ -22,8 +15,8 @@ static inline void SetSub(CVector3 &r, const CVector3 &a, const CVector3 &b) {
 
 void CSoldierObject::UpdateCollisionVolumes() {
     CMatrix &transform = ((CAnimObject *)this)->transform;
-    ((CVolSphere *)worldVolumeType1)->TransformedCopy(*(IVolume *)localVolumeType1, transform);
-    ((CVolSphere *)worldVolumeType2)->TransformedCopy(*(IVolume *)localVolumeType2, transform);
+    ((CVolSphere *)worldVolumeType1)->CVolSphere::TransformedCopy(*(IVolume *)localVolumeType1, transform);
+    ((CVolSphere *)worldVolumeType2)->CVolSphere::TransformedCopy(*(IVolume *)localVolumeType2, transform);
 }
 
 int CSoldierObject::Constrain(float) {

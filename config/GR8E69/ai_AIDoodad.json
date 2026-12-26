@@ -2,24 +2,17 @@
   "id": "ai_AIDoodad",
   "source": "src/ai/AIDoodad.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.9.3",
+  "compiler_version": "3.8.1",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates",
-    "-fno-static-dtors",
-    "-DGAME_WHOLE_FILE"
+    "-fno-implicit-templates"
   ],
   "include_dirs": [
     "include/game",
-    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib",
-    "include/dolphin-sdk",
-    "include/stlport-runtime",
-    "include/stlport-containers",
-    "include/game-containers"
+    "include/newlib"
   ],
   "strip_unused": false,
   "sections": [
@@ -27,11 +20,6 @@
       "name": ".text",
       "address": "0x800d73f8",
       "size": 92
-    },
-    {
-      "name": ".rodata",
-      "address": "0x802a1d28",
-      "size": 196
     },
     {
       "name": ".gnu.linkonce.d._vt.9CAIDoodad",

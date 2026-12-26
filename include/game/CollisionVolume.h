@@ -26,11 +26,11 @@ class CCollisionVolume : public ISceneNode {
     virtual void GetRightward(CVector3 &) const;
     virtual void GetForward(CVector3 &) const;
     virtual void GetUpward(CVector3 &) const;
-    virtual int GetWorldBoundingVolume(ISceneNode::EVolumeType) const;
-    virtual int GetLocalBoundingVolume(ISceneNode::EVolumeType) const;
+    virtual IVolume *GetWorldBoundingVolume(ISceneNode::EVolumeType) const;
+    virtual IVolume *GetLocalBoundingVolume(ISceneNode::EVolumeType) const;
     virtual EClsnId GetCollisionId() const;
     virtual void SetCollisionId(EClsnId);
-    virtual int GetScriptObject() const;
+    virtual BSObject *GetScriptObject() const;
     virtual CCollisionVolume *AsCollisionVolume();
     virtual const CCollisionVolume *AsCollisionVolume() const;
     virtual void SetScript(BSObject *);

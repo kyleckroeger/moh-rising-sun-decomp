@@ -83,7 +83,7 @@ int CAISoldierObject::ChooseTarget(float range) {
     if (best) {
         targeting.SetTarget(best);
         if (best->GetSceneNode())
-            return best->GetSceneNode()->GetScriptObject();
+            return (int)best->GetSceneNode()->GetScriptObject();
     }
     targeting.SetTarget(0);
     return 0;

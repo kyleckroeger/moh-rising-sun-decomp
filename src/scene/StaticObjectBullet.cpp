@@ -73,11 +73,11 @@ void CStaticObject::HandleBulletCollision(CBullet *bullet, const CCollision &col
             thrown->Penetrate(collision);
         } else {
             if (ThrownType(thrown) == 1 || ThrownType(thrown) == 2) {
-                if (!((CStaticObjectInterface *)this)->AsHierTankObject())
+                if (!AsHierTankObject())
                     return;
             }
-            if (((CStaticObjectInterface *)this)->AsHierTankObject()) {
-                BSObject *owner = (BSObject *)((ISceneNode *)((CStaticObjectInterface *)this)->AsHierTankObject())->GetScriptObject();
+            if (AsHierTankObject()) {
+                BSObject *owner = (BSObject *)((ISceneNode *)AsHierTankObject())->GetScriptObject();
                 if (*(float *)owner->gameObject->GetScriptData() <= 0.0f)
                     return;
             }

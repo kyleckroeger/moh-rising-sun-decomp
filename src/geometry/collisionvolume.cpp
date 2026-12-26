@@ -23,9 +23,9 @@ void CCollisionVolume::GetForward(CVector3 &out) const { out = localToWorld.GetF
 
 void CCollisionVolume::GetUpward(CVector3 &out) const { out = localToWorld.GetUp(); }
 
-int CCollisionVolume::GetWorldBoundingVolume(ISceneNode::EVolumeType) const { return (int)volume; }
+IVolume *CCollisionVolume::GetWorldBoundingVolume(ISceneNode::EVolumeType) const { return (IVolume *)volume; }
 
-int CCollisionVolume::GetLocalBoundingVolume(ISceneNode::EVolumeType) const { return (int)volume; }
+IVolume *CCollisionVolume::GetLocalBoundingVolume(ISceneNode::EVolumeType) const { return (IVolume *)volume; }
 
 void CCollisionVolume::BeginUpdate(float) {
     if (volume) {
@@ -63,7 +63,7 @@ void CCollisionVolume::HandleBulletCollision(CBullet *bullet, const CCollision &
     event->damage = bullet->GetDamage();
     ISceneNode *shooter = bullet->GetFiredBy();
     if (shooter)
-        event->shooter = shooter->GetScriptObject();
+        event->shooter = (int)shooter->GetScriptObject();
     else
         event->shooter = 0;
     CVector3 hitDirection;
@@ -104,6 +104,6 @@ const CCollisionVolume *CCollisionVolume::AsCollisionVolume() const { return thi
 
 void CCollisionVolume::SetScript(BSObject *newScript) { script = newScript; }
 
-int CCollisionVolume::GetScriptObject() const { return (int)script; }
+BSObject *CCollisionVolume::GetScriptObject() const { return script; }
 
 void CCollisionVolume::SetCollisionId(EClsnId id) { collisionId = id; }

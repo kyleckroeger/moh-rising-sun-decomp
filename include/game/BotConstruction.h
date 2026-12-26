@@ -5,8 +5,24 @@
 #pragma interface
 #include "SoldierConstruction.h"
 #include "AnimatedVolume.h"
-#include "BotWeapon.h"
-#include "CSplinePath.h"
+
+class CGraph {
+  public:
+    CGraph();
+    unsigned char storage[8];
+};
+
+class CBotCharacter {
+  public:
+    CBotCharacter();
+    unsigned char storage[0x5c];
+};
+
+class CSplinePath {
+  public:
+    CSplinePath();
+    unsigned char storage[0x130];
+};
 
 class CBotObject : public CSoldierObject {
   public:
@@ -18,6 +34,12 @@ class CBotObject : public CSoldierObject {
         CVector3 position, displacement;
         unsigned char unknown_30[0x20];
     };
+    struct Weapon {
+        float rating, ammoRating;
+        CGraph distanceGraph, ammoGraph, rangeGraph;
+        float preference;
+        int weapon;
+    };
     unsigned char unknown_1604[0x16e0 - sizeof(CSoldierObject)];
     CVector3 soundOffset, soundPosition;
     unsigned char unknown_1700[16];
@@ -27,7 +49,7 @@ class CBotObject : public CSoldierObject {
     unsigned char unknown_1784[0x40 - sizeof(CAnimatedVolume)];
     Enemy enemyInfo[8];
     unsigned char unknown_1a10[16];
-    CBotWeapon weapons[4];
+    Weapon weapons[4];
     CBotCharacter character;
     unsigned char unknown_1b1c[0x1b30 - 0x1b1c];
     CVector3 lookDirection, lookTarget, moveTarget, field_1b60;
@@ -40,7 +62,7 @@ class CBotObject : public CSoldierObject {
     CVector3 field_1cc0;
     unsigned char unknown_1cd0[0x1d00 - 0x1cd0];
     CSplinePath spline;
-    unsigned char unknown_1e28[24];
+    unsigned char unknown_1e30[16];
     CVector3 teamCentre;
     unsigned char unknown_1e50[16];
     CVector3 retreatFrom;

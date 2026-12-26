@@ -8,7 +8,7 @@
 #include "WeaponFactory.h"
 
 void CTankObject::InitAI() {
-    CAITankDoodad *doodad = (CAITankDoodad *)aiDoodad;
+    CAITankDoodad *doodad = &aiDoodad;
     doodad->Init(this);
     CAITankObject *ai = (CAITankObject *)doodad->CAITankDoodad::GetAIObject();
     aiObject = ai;
@@ -19,7 +19,7 @@ CAIObject *CTankObject::GetAIObject() { return (CAIObject *)aiObject; }
 
 void CTankObject::CleanUp() {
     g_aigAIFilterGlobalObject.EnableAllAStarPathNodes();
-    ((CAITankDoodad *)aiDoodad)->CleanUp();
+    aiDoodad.CleanUp();
     for (int i = 0; i < 3; i++) {
         if (weapons[i])
             g_WeaponFactory.DestroyWeapon(weapons[i]);

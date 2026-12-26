@@ -49,7 +49,7 @@ void CPlayerObject::SetUsingMountedMachineGun(bool use, CStaticObject *gun) {
             for (int i = 0; i < 20 && !found; ++i) {
                 sub = hier->GetSubObject(i);
                 if (sub) {
-                    GunMesh *mesh = *((CAttachableObject *)sub)->mesh;
+                    GunMesh *mesh = *((CAttachableObject *)sub)->Mesh();
                     int count = mesh->nodeCount;
                     GunMesh::Node *node = mesh->nodes;
                     for (int j = 0; j < count; ++j, ++node) {
@@ -77,7 +77,7 @@ void CPlayerObject::SetUsingMountedMachineGun(bool use, CStaticObject *gun) {
             flags.mmgRotateWithMech = 0;
         }
 
-        GunMesh **mesh = ((CAttachableObject *)mountedGun)->mesh;
+        GunMesh **mesh = ((CAttachableObject *)mountedGun)->Mesh();
         BSObject *object = (BSObject *)((ISceneNode *)mountedGun)->GetScriptObject();
         TriggerObject *trigger = object->nativeObject;
         mmgPitchLimit = trigger->GetFloat("MaxVerticleAngle") * 0.01745329425f;

@@ -54,7 +54,7 @@ void CThrownObject::Draw(CDrawContext &context) {
         CVector3 up(0.0f, 0.0f, 1.0f);
         CVector3 axis;
         SetCross(axis, up, velocity);
-        IVolume *sphere = worldVolume;
+        IVolume *sphere = localVolumeType0;
         float length = sqrtf(axis.LengthSquared());
         if (length != 0.0f) axis *= 1.0f / length;
         float radius;
@@ -76,7 +76,7 @@ void CThrownObject::BeginUpdate(float dt) {
     lightVolumes.Update(dt);
     animPosition = transform.GetPos();
     lastVelocity = velocity;
-    ForceUpdateProximityTriggerStatus((BSGO_Basic *)scriptNode, true);
+    ForceUpdateProximityTriggerStatus(&scriptNode, true);
     if (pendingSound > 0) {
         if (impactSound == 1) PlayImpactSound(*(unsigned short *)((char *)&pendingSound + 2), 4, animPosition, false);
         pendingSound = -1;
@@ -90,8 +90,8 @@ void CThrownObject::AttemptUpdate(float dt) {
     if (bits.deleted) return;
     field_320.Zero();
     if (bits.inContact && state) velocity.z = lastVelocity.z + dt * -0.002727675484f;
-    IVolume *volume = worldVolume;
-    if (field_20c != -1) {
+    IVolume *volume = localVolumeType0;
+    if (collisionId != -1) {
         float speed = sqrtf(velocity.LengthSquared());
         float limit = volume->GetRadius() * 2.0f;
         if (!(limit >= speed)) velocity *= limit / speed;
@@ -105,8 +105,8 @@ void CThrownObject::AttemptUpdate(float dt) {
 void CThrownObject::CommitUpdate() {
     if (bits.deleted) return;
     if (!(lifetime <= 0.0f)) {
-        if (worldVolumeType3 != (IVolume *)field_13c && worldVolumeType3 && worldVolume)
-            worldVolumeType3->TransformedCopy(*worldVolume, transform);
+        if (worldVolumeType3 != worldVolumeType0 && worldVolumeType3 && localVolumeType0)
+            worldVolumeType3->TransformedCopy(*localVolumeType0, transform);
         animPosition = transform.GetPos();
         lastVelocity = velocity;
         if (bits.touched) bits.inContact = 0;

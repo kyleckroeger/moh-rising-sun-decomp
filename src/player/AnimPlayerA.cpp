@@ -24,28 +24,28 @@ void CAnimatedPlayer::GetFlocoParams(float &rate, int &count) {
     rate = flocoRate;
     count = flocoCount;
 }
-int CAnimatedPlayer::GetLocalBoundingVolume(ISceneNode::EVolumeType type) const {
+IVolume *CAnimatedPlayer::GetLocalBoundingVolume(ISceneNode::EVolumeType type) const {
     switch (type) {
     case 3:
-        return (int)localBox;
+        return (IVolume *)localBox;
     case 0:
     case 1:
     case 2:
-        return (int)localVolume;
+        return (IVolume *)localVolume;
     case 4:
         return 0;
     default:
         return 0;
     }
 }
-int CAnimatedPlayer::GetWorldBoundingVolume(ISceneNode::EVolumeType type) const {
+IVolume *CAnimatedPlayer::GetWorldBoundingVolume(ISceneNode::EVolumeType type) const {
     switch (type) {
     case 3:
-        return (int)worldBox;
+        return (IVolume *)worldBox;
     case 0:
     case 1:
     case 2:
-        return (int)worldVolume;
+        return (IVolume *)worldVolume;
     case 4:
         return 0;
     default:

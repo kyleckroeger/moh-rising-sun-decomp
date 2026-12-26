@@ -76,7 +76,7 @@ void BIFunc_GetClosestAlarm(int **stack, void *object) {
         }
     }
     if (best != g_alarms.end()) {
-        int script = (*best).alarm->GetScriptObject();
+        int script = (int)(*best).alarm->GetScriptObject();
         *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].stackAdjustment;
         **stack = script;
     } else {

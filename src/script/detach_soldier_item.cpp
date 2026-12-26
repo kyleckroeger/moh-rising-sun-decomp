@@ -19,34 +19,33 @@ static const char prop[]
 void DelayDestroyObject(BSGO_Basic *);
 
 void DetachFromSoldier(int slot, bool drop, ISceneNode *node) {
-    // The scoped animation interface exposes the detached pointer as a word.
-    CStaticObjectInterface *item = 0;
+    CStaticObject *item = 0;
     switch (slot) {
     case 0:
-        item = (CStaticObjectInterface *)
+        item = (CStaticObject *)
             ((CAnimObjectInterface *)node->AsSoldierObject())->DetachObject((char *)leftHand);
         break;
     case 1:
-        item = (CStaticObjectInterface *)
+        item = (CStaticObject *)
             ((CAnimObjectInterface *)node->AsSoldierObject())->DetachObject((char *)rightHand);
         break;
     case 2:
-        item = (CStaticObjectInterface *)
+        item = (CStaticObject *)
             ((CAnimObjectInterface *)node->AsSoldierObject())->DetachObject((char *)gun);
         break;
     case 3:
-        item = (CStaticObjectInterface *)
+        item = (CStaticObject *)
             ((CAnimObjectInterface *)node->AsSoldierObject())->DetachObject((char *)prop);
         break;
     }
     if (item) {
         if (drop) {
             g_scene.Add(*item, 0);
-            CWeapon *weapon = (CWeapon *)item->AsWeaponObject();
+            CWeapon *weapon = item->AsWeaponObject();
             if (weapon)
                 weapon->forceProximityUpdate = 1;
         } else if (item->GetScriptObject()) {
-            BSGO_Basic *game = ((BSObject *)item->GetScriptObject())->gameObject.Get();
+            BSGO_Basic *game = item->GetScriptObject()->gameObject.Get();
             if (game)
                 DelayDestroyObject(game);
         }

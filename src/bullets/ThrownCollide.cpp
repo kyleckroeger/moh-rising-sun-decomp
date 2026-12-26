@@ -72,10 +72,10 @@ void CThrownObject::OnCollision(const CCollision &collision) {
     }
 }
 void CThrownObject::UpdateCollisionVolumes() {
-    if (field_13c) {
-        ((IVolume *)field_13c)->TransformedCopy(*worldVolume, transform);
+    if (worldVolumeType0) {
+        worldVolumeType0->TransformedCopy(*localVolumeType0, transform);
         CVector3 low, high;
-        ((IVolume *)field_13c)->GetExtents(low, high);
+        worldVolumeType0->GetExtents(low, high);
         extentMinX->value = low.x;
         extentMinY->value = low.y;
         extentMaxX->value = high.x;

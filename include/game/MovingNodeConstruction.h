@@ -5,12 +5,7 @@
 #include "SceneNode.h"
 #include "CMatrix.h"
 
-class CObjectFadeManager {
-  public:
-    CObjectFadeManager();
-    unsigned char storage[16];
-};
-
+#include "ObjectFade.h"
 #include "IGameObject.h"
 
 #endif

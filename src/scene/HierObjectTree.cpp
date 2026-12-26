@@ -7,7 +7,7 @@ void CHierObject::GetRotation(CQuaternion &rotation) { rotation = orientation; }
 CStaticObject *CHierObject::GetSubObject(int index) { return subObjects[index]; }
 
 void CHierObject::GetAttachPointMatrix(int index, CMatrix &matrix) {
-    ((CStaticObjectInterface *)this)->FindAttachNode(index, &matrix);
+    FindAttachNode(index, &matrix);
 }
 
 void CHierObject::AddObjectToTree(CHierObject *object, int index, int parent) {
@@ -45,17 +45,17 @@ void CHierObject::CleanUp() {
     CHierObject *child = firstChild;
     while (child) {
         CHierObject *next = child->nextSibling;
-        ((CStaticObjectInterface *)child)->CleanUp();
+        child->CleanUp();
         child = next;
     }
     if (hierFlags.root)
         subObjects[0] = 0;
     else
         root->RemoveObjectFromTree(this, treeIndex);
-    IVolume *local = (IVolume *)field_13c;
-    if (local && worldVolume && local == worldVolumeType3 && local != worldVolume) {
+    IVolume *local = worldVolumeType0;
+    if (local && localVolumeType0 && local == worldVolumeType3 && local != localVolumeType0) {
         FreeBoxVolume(local);
-        FreeBoxVolume(worldVolume);
+        FreeBoxVolume(localVolumeType0);
     }
     CStaticObjectFactory::DeallocateStaticObject(this);
 }

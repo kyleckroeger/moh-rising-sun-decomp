@@ -3,14 +3,8 @@
 #include "SceneObjects.h"
 #include "ObserverTypes.h"
 
-// The light reference at +0x294 is an observer whose subject at +0x14 is the light.
-struct AttachedLightRef : public IObserver {
-    operator bool() const { return subject != 0; }
-    CLight *Light() const { return (CLight *)subject; }
-};
-
 void CStaticObject::SetAttachedLight(CLight *light, const CVector3 &offset) {
-    AttachedLightRef &ref = *(AttachedLightRef *)unknown_294;
+    WeakPtr<CLight, 8> &ref = attachedLight;
     ref.Assign((ISubject *)light);
     if (ref) {
         attachedLightOffset = offset;
@@ -19,6 +13,6 @@ void CStaticObject::SetAttachedLight(CLight *light, const CVector3 &offset) {
             CMatrix::InitClass();
         ((ISceneNode *)this)->GetTMLocalToWorld(matrix);
         matrix.PreTranslate(attachedLightOffset);
-        ((IMovingSceneNode *)ref.Light())->SetTMLocalToWorld(matrix);
+        ((IMovingSceneNode *)ref.GetSubject())->SetTMLocalToWorld(matrix);
     }
 }

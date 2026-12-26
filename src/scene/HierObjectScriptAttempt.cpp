@@ -47,7 +47,7 @@ void CHierObject::AttemptScriptMotionUpdate(float dt) {
         if (!(moveStep <= scriptMoveTime))
             moveStep = scriptMoveTime;
         SetScaled(attachDelta, velocity, moveStep);
-        Transform(attachDelta, transform, attachDelta);
+        ::Transform(attachDelta, transform, attachDelta);
     } else {
         attachDelta.Zero();
     }
@@ -57,6 +57,6 @@ void CHierObject::AttemptScriptMotionUpdate(float dt) {
     PostMultiply(transform, inheritedMatrix);
     scriptMoveStep = moveStep;
     scriptRotateStep = dt;
-    if (field_13c && worldVolume)
-        ((IVolume *)field_13c)->TransformedCopy(*worldVolume, transform);
+    if (worldVolumeType0 && localVolumeType0)
+        worldVolumeType0->TransformedCopy(*localVolumeType0, transform);
 }

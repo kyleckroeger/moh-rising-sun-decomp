@@ -53,11 +53,11 @@ void CStaticObject::SerializeSaveData() {
     g_GameSettings.SerializeDelta(matrix, transform);
     if (g_GameSettings.SerializingIn()) {
         orientation.SetFromMatrix(transform);
-        IVolume *world = (IVolume *)field_13c;
+        IVolume *world = worldVolumeType0;
         if (world) {
-            world->TransformedCopy(*worldVolume, transform);
+            world->TransformedCopy(*localVolumeType0, transform);
             CVector3 min, max;
-            ((IVolume *)field_13c)->GetExtents(min, max);
+            worldVolumeType0->GetExtents(min, max);
             extentMinX->value = min.x;
             extentMinY->value = min.y;
             extentMaxX->value = max.x;

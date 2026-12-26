@@ -19,9 +19,9 @@ void CHierObject::DoBeginUpdate(float dt, bool checkMounted) {
     if (pathState > 1) {
         BeginPathMotionUpdate(dt);
     } else if (ScriptMoving() || ScriptRotating() || ScriptScaling()) {
-        ((CStaticObjectInterface *)this)->BeginScriptMotionUpdate(dt);
+        BeginScriptMotionUpdate(dt);
     } else if (flags.motionPlaying) {
-        ((CStaticObjectInterface *)this)->BeginAnimMotionUpdate(dt);
+        BeginAnimMotionUpdate(dt);
     } else {
         CMatrix *matrix = &transform;
         orientation.GetMatrix(*matrix);
@@ -32,9 +32,9 @@ void CHierObject::DoBeginUpdate(float dt, bool checkMounted) {
         matrix->Multiply(CMatrix::s_TempMat, *attach);
         CMatrix::s_TempMat = *matrix;
         matrix->Multiply(CMatrix::s_TempMat, *inherited);
-        IVolume *world = (IVolume *)field_13c;
-        if (world && worldVolume)
-            world->TransformedCopy(*worldVolume, *matrix);
+        IVolume *world = worldVolumeType0;
+        if (world && localVolumeType0)
+            world->TransformedCopy(*localVolumeType0, *matrix);
     }
     for (CHierObject *child = firstChild; child; child = child->nextSibling) {
         child->SetInheritedMatrix(transform);

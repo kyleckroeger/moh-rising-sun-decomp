@@ -33,5 +33,5 @@ void CTankObject::HandleBulletCollision(CBullet *bullet, const CCollision &colli
                 spark->SetTMLocalToWorld(matrix);
         }
     }
-    ((CStaticObject *)this)->HandleBulletCollision(bullet, collision);
+    CStaticObject::HandleBulletCollision(bullet, collision);
 }

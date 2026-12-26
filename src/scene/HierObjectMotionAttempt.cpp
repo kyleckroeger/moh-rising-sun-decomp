@@ -6,11 +6,11 @@
 
 void CHierObject::AttemptUpdateFromMotion(float dt) {
     if (pathState > 1) {
-        ((CStaticObjectInterface *)this)->AttemptPathMotionUpdate(dt);
+        AttemptPathMotionUpdate(dt);
     } else if (ScriptMoving() || ScriptRotating() || ScriptScaling()) {
-        ((CStaticObjectInterface *)this)->AttemptScriptMotionUpdate(dt);
+        AttemptScriptMotionUpdate(dt);
     } else if (flags.motionPlaying) {
-        ((CStaticObjectInterface *)this)->AttemptAnimMotionUpdate(dt);
+        AttemptAnimMotionUpdate(dt);
     } else {
         CMatrix *matrix = &transform;
         orientation.GetMatrix(*matrix);

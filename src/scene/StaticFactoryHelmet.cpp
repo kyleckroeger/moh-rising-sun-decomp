@@ -6,10 +6,6 @@
 
 void DebugMsg(const char *, ...);
 class PickupInfo;
-class IGameObject {
-  public:
-    void IGO_Destroy();
-};
 class CGameObjectFactory {
   public:
     void Reset();

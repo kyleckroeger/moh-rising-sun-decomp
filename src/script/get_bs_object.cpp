@@ -7,7 +7,7 @@ void BIFunc_GetBSObject(int **stack, void *) {
     int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     int result = 0;
     if (!*(*stack - (count - 2)))
-        result = ((ISceneNode *)*(*stack - (count - 1)))->GetScriptObject();
+        result = (int)((ISceneNode *)*(*stack - (count - 1)))->GetScriptObject();
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].stackAdjustment;
     **stack = result;
 }

@@ -109,12 +109,12 @@ void CHierObject::AttemptAnimMotionUpdate(float dt) {
         scriptTargetOrientation = rotation;
         rotation.GetMatrix(transform);
         if (flags.hasMotion)
-            Transform(attachDelta, transform, attachDelta);
+            ::Transform(attachDelta, transform, attachDelta);
         transform.SetPos(animPosition);
         transform.Translate(attachDelta);
         PostMultiply(transform, attachPointMatrix);
         PostMultiply(transform, inheritedMatrix);
     }
-    if (field_13c && worldVolume)
-        ((IVolume *)field_13c)->TransformedCopy(*worldVolume, transform);
+    if (worldVolumeType0 && localVolumeType0)
+        worldVolumeType0->TransformedCopy(*localVolumeType0, transform);
 }

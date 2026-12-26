@@ -130,8 +130,8 @@ class CAnimatedPlayer {
     void Draw(CDrawContext &);
     void UpdateAnimation(float);
     void CommitUpdate();
-    int GetLocalBoundingVolume(ISceneNode::EVolumeType) const;
-    int GetWorldBoundingVolume(ISceneNode::EVolumeType) const;
+    IVolume *GetLocalBoundingVolume(ISceneNode::EVolumeType) const;
+    IVolume *GetWorldBoundingVolume(ISceneNode::EVolumeType) const;
     void UpdateLocalBoundingVolume(ISceneNode::EVolumeType, const CVector3 &, const CVector3 &);
     void SetPlayer(CPlayerObject *);
     void SetFlocoParams(float, int);
@@ -548,8 +548,8 @@ class CPlayerObject {
     TargetFind targetFind;   // +0x1ca0; shared observer prefix used here for AimAdjust.
     LookAtTarget lookAt; // +0x1cf0
     void GetTMLocalToWorld(CMatrix &) const;
-    int GetLocalBoundingVolume(ISceneNode::EVolumeType) const;
-    int GetWorldBoundingVolume(ISceneNode::EVolumeType) const;
+    IVolume *GetLocalBoundingVolume(ISceneNode::EVolumeType) const;
+    IVolume *GetWorldBoundingVolume(ISceneNode::EVolumeType) const;
     void CommitUpdate();
     int IsVisible(CDrawContext &) const;
     unsigned int IsDrawEnabled() const;
@@ -603,7 +603,7 @@ class CPlayerObject {
     void PeekUp(float);
     void DuckDown(float);
     float GetHeading();
-    int GetScriptObject() const;
+    BSObject *GetScriptObject() const;
     CAIDoodad *GetAIDoodad();
     const CAIDoodad *GetAIDoodad() const;
     CPlayerObject *AsPlayerObject();

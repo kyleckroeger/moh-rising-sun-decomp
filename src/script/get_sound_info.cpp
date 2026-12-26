@@ -64,8 +64,7 @@ void BIFunc_GetSoundInfo(int **stack, void *) {
             result = (int)(object->pathSpeed * (220.0f / object->pathField104));
             break;
         }
-        // The scale at +0x90 has no established field name.
-        result = (int)(sqrtf(object->velocity.LengthSquared()) * 220.0f * *(float *)object->unknown_90);
+        result = (int)(sqrtf(object->velocity.LengthSquared()) * 220.0f * object->field_90);
         break;
     }
     }

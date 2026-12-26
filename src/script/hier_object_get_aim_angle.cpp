@@ -6,21 +6,13 @@
 
 float MathFunGetTiltAngleDiffNoRoll(CVector3 *, CVector3 *, CVector3 *, CVector3 *);
 
-// Only the two aim vectors read here are described.
-struct TankAimView {
-    char unknown[3024];
-    CVector3 standard;
-    CVector3 alternate;
-};
-
 void BIFunc_HierObjectGetAimAngle(int **stack, void *object) {
     int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     int index = *(*stack - (count - 1));
     bool tilt = *(bool *)(*stack - (count - 2));
     bool alternate = *(bool *)(*stack - (count - 3));
     float height = *(float *)(*stack - (count - 4));
-    CStaticObjectInterface *hier = (CStaticObjectInterface *)((ISceneNode *)object)->AsHierObject();
-    CTankObject *tank = hier->AsHierTankObject();
+    CTankObject *tank = ((ISceneNode *)object)->AsHierObject()->AsHierTankObject();
     CVector3 position;
     CVector3 target;
     CVector3 rightward;
@@ -28,11 +20,10 @@ void BIFunc_HierObjectGetAimAngle(int **stack, void *object) {
     float angle;
     ISceneNode *sub = (ISceneNode *)tank->GetSubObject(index);
     sub->GetPosition(position);
-    TankAimView *aim = (TankAimView *)tank;
     if (alternate)
-        target = aim->alternate;
+        target = tank->field_be0;
     else
-        target = aim->standard;
+        target = tank->field_bd0;
     target.z += height;
     sub->GetRightward(rightward);
     if (tilt) {

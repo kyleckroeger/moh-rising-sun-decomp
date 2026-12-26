@@ -129,7 +129,7 @@ class BotDecisions(unittest.TestCase):
             (True, 50, 10, 2, 2), (True, 24, 6, -4, -2),
         ]:
             with self.subTest(available=available, reserve=reserve, refire=refire):
-                self.check('BotWeapon', run)
+                self.check('BotWeaponRating', run)
 
     def test_weapon_tables(self):
         def run(r):
@@ -153,7 +153,7 @@ class BotDecisions(unittest.TestCase):
             (2, 21, 2, 2, 12), (3, 22, 2, 2, 12), (2, 23, 3, 30, 60), (4, 0, 4, 40, 80),
             (1, 0, 6, 4, 30), (5, 0, 1, 4, 30), (6, 0, 5, 4, 30), (9, 0, 1, 4, 30),
         ]:
-            self.check('BotWeapon', run)
+            self.check('BotWeaponInit', run)
 
     def test_pickup_search(self):
         def run(r):

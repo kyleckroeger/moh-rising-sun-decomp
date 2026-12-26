@@ -43,29 +43,29 @@ void CStaticObject::UpdatePathMotionDestAndSpeed() {
     {
         CVector3 forward;
         ((ISceneNode *)this)->GetForward(forward);
-        ((CAISplinePathTraversal *)pathTraversal)->GetNextPointForward(here, forward, &target, 0, 0, 0);
+        pathTraversal.GetNextPointForward(here, forward, &target, 0, 0, 0);
         CVector3 final;
-        ((CAISplinePathTraversal *)pathTraversal)->GetFinalPointForward(&final);
+        pathTraversal.GetFinalPointForward(&final);
         float distance = here.DistanceSquared(final);
         if (!(distance >= 400.0f)) {
             float stop = pathSpeed / (pathAcceleration + pathAcceleration);
             stop = stop * stop * 0.001f;
-            if (((CAISplinePathTraversal *)pathTraversal)->state == 7 || !(distance >= stop * stop)) {
+            if (pathTraversal.state == 7 || !(distance >= stop * stop)) {
                 pathState = 4;
                 here.DistanceSquared(target);
-                ((CAISplinePathTraversal *)pathTraversal)->GetFinalPointForward(&target);
+                pathTraversal.GetFinalPointForward(&target);
             }
         }
     }
         pathDest = target;
         break;
     case 4: {
-        ((CAISplinePathTraversal *)pathTraversal)->GetFinalPointForward(&target);
+        pathTraversal.GetFinalPointForward(&target);
         if (!(here.DistanceSquared(target) >= 4.0f)) {
             TriggerScriptEvent(53, 0, 0);
             pathSpeed = 0.0f;
             pathMaxSpeed = 0.0f;
-            ((CAISplinePathTraversal *)pathTraversal)->path = 0;
+            pathTraversal.path = 0;
             pathState = 0;
             flags.scriptMoving = 0;
         }

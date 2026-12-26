@@ -1,9 +1,6 @@
-// The navigation point table and scripted gags, each a table of script actions registered under a name's CRC. Class and
-// method names come from the symbol table; member names, the allocation scope and parameter names are inferred.
-#include "profile.h"
-#include <map>
-#include "GameObjects.h"
-#include "CRC.h"
+// A fragment of the original ScriptedGag.cpp: the navigation point table and scripted gags, each a table
+// of script actions registered under a name's CRC. Class and method names come from the symbol table;
+// member names, the allocation scope and parameter names are inferred from this code.
 #include <stdio.h>
 #include "ScriptRuntime.h"
 #include "ScriptTimers.h"
@@ -28,8 +25,9 @@ public:
     const char *previous;
 };
 
-static ScriptActionMap g_NavPoints;
-static ScriptedGagMap g_mapGags;
+// File statics of the original, whose construction is not reconstructed.
+extern ScriptActionMap g_NavPoints;
+extern ScriptedGagMap g_mapGags;
 
 void RegisterNavPoint(int id, BSObject *object) {
     CAllocationScope scope("RegisterNavPoint");

@@ -2,56 +2,32 @@
   "id": "ai_AITactics",
   "source": "src/ai/AITactics.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.9.3",
+  "compiler_version": "3.8.1",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates",
-    "-fno-static-dtors",
-    "-DGAME_WHOLE_FILE"
+    "-fno-implicit-templates"
   ],
   "include_dirs": [
     "include/game",
-    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib",
-    "include/dolphin-sdk",
-    "include/stlport-runtime",
-    "include/stlport-containers",
-    "include/game-containers"
+    "include/newlib"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
-      "address": "0x800f3074",
-      "size": 2028
+      "address": "0x800f3294",
+      "size": 1484
     },
     {
       "name": ".rodata",
-      "address": "0x802a4cd8",
-      "size": 276
-    },
-    {
-      "name": ".data",
-      "address": "0x802c34a8",
+      "address": "0x802a4dac",
       "size": 64
     }
   ],
   "functions": [
-    {
-      "name": "__10CAITacticsP10CAIPhysicsP12CAITargetingP9CAIObject",
-      "address": "0x800f3074",
-      "size": 32,
-      "binding": 1
-    },
-    {
-      "name": "FindTacticalPoint__10CAITacticsP8CVector3f",
-      "address": "0x800f3094",
-      "size": 512,
-      "binding": 1
-    },
     {
       "name": "GetTacticalPositionScore__10CAITacticsRC8CVector3f",
       "address": "0x800f3294",
@@ -78,15 +54,14 @@
     }
   ],
   "externals": {
-    "_vt.10CAITactics": "0x802e81f8",
-    "IsPointOnNetwork__13AIPathFindingRC8CVector3": "0x800e7654",
-    "GetPosition__C9CAITarget": "0x800eea68",
     "DistanceSquared__C8CVector3RC8CVector3": "0x8007bdac",
-    "sqrtf": "0x80270538",
-    "IsObjectInFieldOfView__9CAIObjectRC8CVector3N21ffbP10ISceneNode": "0x800db918",
     "Distance__C8CVector3RC8CVector3": "0x8007bcd4",
+    "GetForward__C9CAITarget": "0x800eeb98",
     "GetGlobalListStart__9CAIObject": "0x800d9e48",
-    "GetForward__C9CAITarget": "0x800eeb98"
+    "GetPosition__C9CAITarget": "0x800eea68",
+    "IsObjectInFieldOfView__9CAIObjectRC8CVector3N21ffbP10ISceneNode": "0x800db918",
+    "IsPointOnNetwork__13AIPathFindingRC8CVector3": "0x800e7654",
+    "sqrtf": "0x80270538"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

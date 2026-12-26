@@ -22,7 +22,7 @@ void CStaticObject::SetLocalBoundingVolume(ISceneNode::EVolumeType type, IVolume
         localVolumeType3 = volume;
         break;
     case 0:
-        worldVolume = volume;
+        localVolumeType0 = volume;
         break;
     case 1:
     case 2:
@@ -34,14 +34,14 @@ void CStaticObject::SetLocalBoundingVolume(ISceneNode::EVolumeType type, IVolume
 void CStaticObject::SetWorldBoundingVolume(ISceneNode::EVolumeType type, IVolume *volume) {
     switch (type) {
     case 3:
-        if (volume != (IVolume *)field_13c)
+        if (volume != worldVolumeType0)
             volume->TransformedCopy(*volume, transform);
         worldVolumeType3 = volume;
         break;
     case 0:
         if (volume != worldVolumeType3)
             volume->TransformedCopy(*volume, transform);
-        field_13c = (int)volume;
+        worldVolumeType0 = volume;
         if (((ISceneNode *)this)->GetCollisionId() == (EClsnId)-1)
             ((ISceneNode *)this)->SetCollisionId((EClsnId)0);
         break;
@@ -59,7 +59,7 @@ IVolume *CStaticObject::GetLocalBoundingVolume(ISceneNode::EVolumeType type) con
     case 0:
     case 1:
     case 2:
-        return worldVolume;
+        return localVolumeType0;
     case 4:
         return 0;
     }
@@ -74,7 +74,7 @@ IVolume *CStaticObject::GetWorldBoundingVolume(ISceneNode::EVolumeType type) con
     case 0:
     case 1:
     case 2:
-        return (IVolume *)field_13c;
+        return worldVolumeType0;
     case 4:
         return 0;
     }

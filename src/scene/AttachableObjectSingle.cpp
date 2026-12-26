@@ -49,7 +49,7 @@ void CAttachableObject::UpdateSingleAttachedObject(int index) {
             float x, y, z;
             delta.ToEulerXYZ(x, y, z);
             CPlayerObject *rider = children[index]->AsPlayerObject();
-            SetPosition(rider, world.GetPos());
+            ::SetPosition(rider, world.GetPos());
             children[index]->AsPlayerObject()->field_10b0 = z;
             CPlayerObject *player = children[index]->AsPlayerObject();
             SetAngles(player, y, x);

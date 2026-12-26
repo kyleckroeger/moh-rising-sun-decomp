@@ -4,14 +4,6 @@
 
 static inline bool IsHierarchyRoot(const CHierObject::HierFlags &flags) { return flags.root; }
 
-static inline void ResetListItems(CHierObject::AttachedList &list, ISceneNode **storage, int capacity) {
-    if (list.ownsItems && list.items)
-        DWI_free(list.items);
-    list.items = storage;
-    list.capacity = capacity;
-    list.ownsItems = 0;
-}
-
 void CHierObject::Init(CHierObject *parent, int index, int parentIndex, int point, CVector3 &offset) {
     CStaticObject::Init();
     root = parent;
@@ -40,9 +32,9 @@ void CHierObject::Init(CHierObject *parent, int index, int parentIndex, int poin
     attachOffset = offset;
     if (IsHierarchyRoot(hierFlags)) {
         subObjects[0] = this;
-        ((CCSGVolume *)csgVolume)->Init(20, this);
+        csgVolume.Init(20, this);
     }
-    ResetListItems(touching, touchingStorage, 32);
+    touching.UseBuffer(touchingStorage, 32);
     for (int i = 1; i >= 0; --i)
         bulletDamage[i].minClass = -1;
 }

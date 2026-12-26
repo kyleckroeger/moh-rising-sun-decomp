@@ -5,16 +5,16 @@
 
 void CHierObject::CommitUpdate() {
     IVolume *world = worldVolumeType3;
-    if (world != (IVolume *)field_13c)
-        world->TransformedCopy(*worldVolume, transform);
+    if (world != worldVolumeType0)
+        world->TransformedCopy(*localVolumeType0, transform);
     if (pathState > 1) {
-        ((CStaticObjectInterface *)this)->CommitPathMotionUpdate();
+        CommitPathMotionUpdate();
         attachOffset = transform.GetPos();
         orientation.SetFromMatrix(transform);
     } else if (ScriptMoving() || ScriptRotating() || ScriptScaling()) {
-        ((CStaticObjectInterface *)this)->CommitScriptMotionUpdate();
+        CommitScriptMotionUpdate();
     } else if (flags.motionPlaying) {
-        ((CStaticObjectInterface *)this)->CommitAnimMotionUpdate();
+        CommitAnimMotionUpdate();
     }
     for (CHierObject *child = firstChild; child; child = child->nextSibling)
         ((ISceneNode *)child)->CommitUpdate();

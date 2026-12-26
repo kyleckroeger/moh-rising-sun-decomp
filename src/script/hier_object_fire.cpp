@@ -6,7 +6,7 @@
 void BIFunc_HierObjectFire(int **stack, void *object) {
     int *args = *stack - g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     int slot = args[1];
-    CTankObject *tank = ((CStaticObjectInterface *)((ISceneNode *)object)->AsHierObject())->AsHierTankObject();
+    CTankObject *tank = ((ISceneNode *)object)->AsHierObject()->AsHierTankObject();
     if (tank)
         tank->FireSubObject(slot);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].stackAdjustment;

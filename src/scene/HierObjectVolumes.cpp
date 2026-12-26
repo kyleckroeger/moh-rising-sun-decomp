@@ -9,21 +9,21 @@ IVolume *CHierObject::GetSubVolume(int index) const {
             return object->GetSubVolume(index);
         return 0;
     }
-    return (IVolume *)field_13c;
+    return worldVolumeType0;
 }
 
 IVolume *CHierObject::GetWorldBoundingVolume(ISceneNode::EVolumeType type) const {
     switch (type) {
     case 3:
         if (hierFlags.root)
-            return (IVolume *)csgVolume;
-        return (IVolume *)field_13c;
+            return (IVolume *)&csgVolume;
+        return worldVolumeType0;
     case 0:
     case 1:
     case 2:
         if (hierFlags.root)
-            return (IVolume *)csgVolume;
-        return (IVolume *)field_13c;
+            return (IVolume *)&csgVolume;
+        return worldVolumeType0;
     case 4:
         return 0;
     }

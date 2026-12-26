@@ -39,7 +39,7 @@ void UpdateProximityTriggerStatus() {
     for (BSGO_Basic *p = (BSGO_Basic *)g_pBoxList; p; p = p->next) {
         CStaticObject *object = p->GetSceneNode()->AsStaticObject();
         if (object && Moving(object))
-            UpdateProximityTriggerState(p, true, object->flags.unknown_20, false);
+            UpdateProximityTriggerState(p, true, object->flags.motionRelative, false);
     }
     for (BSGO_Basic *p = (BSGO_Basic *)g_pTankList; p; p = p->next) {
         CHierObject *object = p->GetSceneNode()->AsHierObject();

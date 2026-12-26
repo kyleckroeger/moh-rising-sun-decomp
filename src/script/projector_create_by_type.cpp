@@ -16,8 +16,8 @@ void BIFunc_ProjectorCreateByType(int **stack, void *object) {
     if (object) {
         ISceneNode *node = (ISceneNode *)object;
         node->GetTMLocalToWorld(matrix);
-        if (node->AsStaticObject() && !((CStaticObjectInterface *)node->AsStaticObject())->AsThrownObject() &&
-            !((CStaticObjectInterface *)node->AsStaticObject())->AsHierTankObject()) {
+        if (node->AsStaticObject() && !node->AsStaticObject()->AsThrownObject() &&
+            !node->AsStaticObject()->AsHierTankObject()) {
             BoundingVolumeView *volume = (BoundingVolumeView *)node->GetWorldBoundingVolume((ISceneNode::EVolumeType)3);
             if (volume) {
                 CVector3 center = volume->center;
@@ -45,8 +45,8 @@ void BIFunc_ProjectorCreateByName(int **stack, void *object) {
     if (object) {
         ISceneNode *node = (ISceneNode *)object;
         node->GetTMLocalToWorld(matrix);
-        if (node->AsStaticObject() && !((CStaticObjectInterface *)node->AsStaticObject())->AsThrownObject() &&
-            !((CStaticObjectInterface *)node->AsStaticObject())->AsHierTankObject()) {
+        if (node->AsStaticObject() && !node->AsStaticObject()->AsThrownObject() &&
+            !node->AsStaticObject()->AsHierTankObject()) {
             BoundingVolumeView *volume = (BoundingVolumeView *)node->GetWorldBoundingVolume((ISceneNode::EVolumeType)3);
             if (volume) {
                 CVector3 center = volume->center;

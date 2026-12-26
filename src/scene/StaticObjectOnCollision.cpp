@@ -49,10 +49,10 @@ void CStaticObject::OnCollision(const CCollision &collision) {
             CVector3 previous, contact;
             contact = collision.contacts->position;
             matrix.FastInverse(transform);
-            Transform(previous, matrix, contact);
+            ::Transform(previous, matrix, contact);
             orientation.GetMatrix(matrix);
             matrix.SetPos(pathPosition);
-            Transform(previous, matrix, previous);
+            ::Transform(previous, matrix, previous);
             CVector3 position, fromPlayer, fromPrevious;
             player->GetPosition(position);
             Direction(fromPlayer, contact, position);

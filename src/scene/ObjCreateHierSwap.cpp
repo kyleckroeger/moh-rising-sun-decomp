@@ -20,5 +20,5 @@ void SwapHierObject(CHierObject *object, int sub, int index) {
 }
 
 void DestroySubHierObject(CHierObject *object, int sub) {
-    ((CStaticObjectInterface *)object->GetSubObject(sub))->CleanUp();
+    ((CHierObject *)object->GetSubObject(sub))->CleanUp();
 }

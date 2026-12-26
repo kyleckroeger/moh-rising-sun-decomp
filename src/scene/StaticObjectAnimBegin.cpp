@@ -88,7 +88,7 @@ void CStaticObject::BeginAnimMotionUpdate(float dt) {
         CQuaternion target = KeyRotation(motionFrames, next);
         CQuaternion rotation;
         rotation.Slerp(target, current, t);
-        if (flags.unknown_20) {
+        if (flags.motionRelative) {
             if (!flags.hasMotion) {
                 CVector3 player;
                 ((ISceneNode *)g_scene.GetPlayer(0))->GetPosition(player);

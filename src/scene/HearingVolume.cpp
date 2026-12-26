@@ -25,9 +25,9 @@ void CHearingVolume::GetForward(CVector3 &out) const { out = transform.GetFront(
 
 void CHearingVolume::GetUpward(CVector3 &out) const { out = transform.GetUp(); }
 
-int CHearingVolume::GetLocalBoundingVolume(ISceneNode::EVolumeType) const { return (int)&localVolume; }
+IVolume *CHearingVolume::GetLocalBoundingVolume(ISceneNode::EVolumeType) const { return (IVolume *)&localVolume; }
 
-int CHearingVolume::GetWorldBoundingVolume(ISceneNode::EVolumeType) const { return (int)&worldVolume; }
+IVolume *CHearingVolume::GetWorldBoundingVolume(ISceneNode::EVolumeType) const { return (IVolume *)&worldVolume; }
 
 void CHearingVolume::BeginUpdate(float) {
     if (owner) {

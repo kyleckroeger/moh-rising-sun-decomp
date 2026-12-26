@@ -3,11 +3,6 @@
 #include "SceneObjects.h"
 
 void DebugMsg(const char *, ...);
-// The factory's game-object interface sits at +0x3c in an animated object.
-class IGameObject {
-  public:
-    void IGO_Destroy();
-};
 class CAnimObjectFactory {
   public:
     void ReleaseObject(CAnimObject *);

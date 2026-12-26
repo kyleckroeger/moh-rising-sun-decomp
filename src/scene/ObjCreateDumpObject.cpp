@@ -30,17 +30,16 @@ int CreateDumpObject(const CMatrix &matrix, int crc, bool keep, BSObject *script
         DebugMsg("The static object pool is all used up\n\n");
         return 0;
     }
-    CStaticObjectInterface *self = (CStaticObjectInterface *)object;
     if (!g_bInMultiplayerMode) {
-        self->SetTMLocalToWorld(matrix);
+        object->SetTMLocalToWorld(matrix);
     } else {
         CMatrix raised;
         CopyMatrix(raised, matrix);
         raised.Translate(CVector3(0.0f, 0.0f, 0.2f));
-        self->SetTMLocalToWorld(raised);
+        object->SetTMLocalToWorld(raised);
     }
     CStaticMesh *mesh = (CStaticMesh *)object->model;
-    self->Init();
+    object->Init();
     CVolSphere *local = (CVolSphere *)AllocateSphereVolume();
     CVector3 center;
     mesh->GetCenter(center);
@@ -60,7 +59,7 @@ int CreateDumpObject(const CMatrix &matrix, int crc, bool keep, BSObject *script
     object->SetWorldBoundingVolume((ISceneNode::EVolumeType)3, world);
     object->SetWorldBoundingVolume((ISceneNode::EVolumeType)0, world);
     g_scene.Add(*(ISceneNode *)object, 0);
-    self->SetCollisionId((EClsnId)14);
+    object->SetCollisionId((EClsnId)14);
     if (team > 0)
         pickup.value00 = team;
     pickup.script = script;

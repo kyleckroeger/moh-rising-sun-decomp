@@ -29,6 +29,8 @@ class CMatrix;
 class CVector3;
 class BPDLightVolume;
 class IMovingSceneNode;
+class IVolume;
+struct BSObject;
 // Parameter enum; its members are unknown.
 enum EClsnId { ClsnIdUnknown = 0 };
 
@@ -67,8 +69,8 @@ class ISceneNode : public IObserver {
     virtual void Draw(CDrawContext &);
     virtual int Attach(ISceneNode &, CMatrix *, unsigned int);
     virtual int Detach();
-    virtual int GetLocalBoundingVolume(ISceneNode::EVolumeType) const;
-    virtual int GetWorldBoundingVolume(ISceneNode::EVolumeType) const;
+    virtual IVolume *GetLocalBoundingVolume(ISceneNode::EVolumeType) const;
+    virtual IVolume *GetWorldBoundingVolume(ISceneNode::EVolumeType) const;
     virtual void GetTMLocalToWorld(CMatrix &) const;
     virtual CVector3 GetWorldLinearVelocity() const;
     virtual void GetPosition(CVector3 &) const;
@@ -81,7 +83,7 @@ class ISceneNode : public IObserver {
     virtual void SetDrawEnabled(bool);
     virtual EClsnId GetCollisionId() const;
     virtual void SetCollisionId(EClsnId);
-    virtual int GetScriptObject() const;
+    virtual BSObject *GetScriptObject() const;
     virtual void TriggerScriptEvent(int, void *, bool);
     virtual void HandleBulletCollision(CBullet *, const CCollision &);
     virtual IMovingSceneNode *AsMovingNode();

@@ -87,7 +87,7 @@ void CStaticObject::AttemptScriptMotionUpdate(float dt) {
     }
     scriptTargetOrientation.GetMatrix(transform);
     transform.SetPos(pathPosition);
-    Transform(delta, transform, delta);
+    ::Transform(delta, transform, delta);
     transform.SetPos(delta);
     CMatrix scaling;
     if (!CMatrix::s_ClassInit)
@@ -98,11 +98,11 @@ void CStaticObject::AttemptScriptMotionUpdate(float dt) {
     scriptMoveStep = moveStep;
     scriptRotateStep = turnStep;
     scriptScaleStep = dt;
-    IVolume *world = (IVolume *)field_13c;
+    IVolume *world = worldVolumeType0;
     if (world) {
-        world->TransformedCopy(*worldVolume, transform);
+        world->TransformedCopy(*localVolumeType0, transform);
         CVector3 min, max;
-        ((IVolume *)field_13c)->GetExtents(min, max);
+        worldVolumeType0->GetExtents(min, max);
         extentMinX->value = min.x;
         extentMinY->value = min.y;
         extentMaxX->value = max.x;
@@ -133,11 +133,11 @@ void CStaticObject::AttemptAnimMotionUpdate(float dt) {
         transform.SetPos(animPosition);
         transform.Translate(delta);
     }
-    IVolume *world = (IVolume *)field_13c;
+    IVolume *world = worldVolumeType0;
     if (world) {
-        world->TransformedCopy(*worldVolume, transform);
+        world->TransformedCopy(*localVolumeType0, transform);
         CVector3 min, max;
-        ((IVolume *)field_13c)->GetExtents(min, max);
+        worldVolumeType0->GetExtents(min, max);
         extentMinX->value = min.x;
         extentMinY->value = min.y;
         extentMaxX->value = max.x;
@@ -269,11 +269,11 @@ void CStaticObject::AttemptPathMotionUpdate(float dt) {
     }
     dir += pathPosition;
     transform.SetPos(dir);
-    IVolume *world = (IVolume *)field_13c;
+    IVolume *world = worldVolumeType0;
     if (world) {
         CVector3 min, max;
-        world->TransformedCopy(*worldVolume, transform);
-        ((IVolume *)field_13c)->GetExtents(min, max);
+        world->TransformedCopy(*localVolumeType0, transform);
+        worldVolumeType0->GetExtents(min, max);
         extentMinX->value = min.x;
         extentMinY->value = min.y;
         extentMaxX->value = max.x;

@@ -2,7 +2,7 @@
 // reference. Part of the original static_obj.cpp; member names are descriptive.
 #include "SceneObjects.h"
 
-EClsnId CStaticObject::GetCollisionId() const { return (EClsnId)field_20c; }
+EClsnId CStaticObject::GetCollisionId() const { return (EClsnId)collisionId; }
 
 void CStaticObject::GetTMLocalToWorld(CMatrix &out) const { out = transform; }
 

@@ -29,7 +29,7 @@ void CWorldObject::HandleBulletCollision(CBullet *bullet, const CCollision &coll
     if (triangle->flags != -1) {
         for (CompartmentIterator it = BeginCompartments(); it != EndCompartments(); ++it) {
             CCompartment *part = *it;
-            if (contact->subVolume == part->GetLocalBoundingVolume((ISceneNode::EVolumeType)5)) {
+            if (contact->subVolume == (int)part->GetLocalBoundingVolume((ISceneNode::EVolumeType)5)) {
                 hit = part->DoTextureSwap(triangle->flags);
                 break;
             }

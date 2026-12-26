@@ -8,8 +8,8 @@ static inline const CCDBObject *LoadedVolume(const CCDBObject *volume) {
     return volume;
 }
 
-int CCompartment::GetLocalBoundingVolume(ISceneNode::EVolumeType type) const {
+IVolume *CCompartment::GetLocalBoundingVolume(ISceneNode::EVolumeType type) const {
     if (type == 5)
-        return (int)LoadedVolume(&detailVolume);
-    return (int)&collisionVolume;
+        return (IVolume *)LoadedVolume(&detailVolume);
+    return (IVolume *)&collisionVolume;
 }

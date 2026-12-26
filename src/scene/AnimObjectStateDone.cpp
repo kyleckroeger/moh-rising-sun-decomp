@@ -4,13 +4,6 @@
 #include "SceneObjects.h"
 #include "ScriptTimers.h"
 
-namespace EALA {
-class Task {
-  public:
-    virtual void Execute() = 0;
-};
-}
-
 class CAnimObject::StateDone : public EALA::Task {
   public:
     StateDone();

@@ -61,7 +61,7 @@ void BSGO_Tank::Destroy() {
     RemoveObjectFromList(this, (BSGO_Basic **)&g_pTankList);
     WeakPtr<CHierObject, 8> *b = &target;
     g_scene.Remove(*((ISceneNode *)b->GetSubject()));
-    ((CStaticObjectInterface *)b->GetSubject())->CleanUp();
+    ((CHierObject *)b->GetSubject())->CleanUp();
     DestroyBSObject(script);
     script = 0;
     target.Assign(0);
@@ -72,12 +72,12 @@ void BSGO_Destructable::Destroy() {
     RemoveObjectFromList(this, (BSGO_Basic **)&g_pBoxList);
     WeakPtr<ISceneNode, 8> *b = &target;
     g_scene.Remove(*b->Get());
-    int local = b->Get()->GetLocalBoundingVolume((ISceneNode::EVolumeType)3);
+    IVolume *local = b->Get()->GetLocalBoundingVolume((ISceneNode::EVolumeType)3);
     if (local)
-        FreeBoxVolume((void *)local);
-    int world = b->Get()->GetWorldBoundingVolume((ISceneNode::EVolumeType)3);
+        FreeBoxVolume(local);
+    IVolume *world = b->Get()->GetWorldBoundingVolume((ISceneNode::EVolumeType)3);
     if (world && world != local)
-        FreeBoxVolume((void *)world);
+        FreeBoxVolume(world);
 
     switch (script->nativeObject->GetNativeBindingType()) {
     case 2:

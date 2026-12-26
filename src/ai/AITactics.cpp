@@ -1,49 +1,9 @@
 // AI-assisted reconstruction of CAITactics, which scores positions around an AI object; see docs/Behaviors.md.
 // Method names come from the symbol table; the score terms' names are inferred.
-#include "profile.h"
-#include <map>
-#include "GameObjects.h"
 #include "AITargeting.h"
 #include "BSGameObject.h"
 #include "ScriptRuntime.h"
-
 extern "C" float sqrtf(float);
-CAITactics::CAITactics(CAIPhysics *physics, CAITargeting *targeting, CAIObject *owner)
-    : physics(physics), targeting(targeting), owner(owner) {}
-
-int CAITactics::FindTacticalPoint(CVector3 *out, float distance) {
-    static float offsets[8][2] = {
-        {1.0f, 0.0f}, {0.707f, 0.707f}, {0.0f, 1.0f}, {-0.707f, 0.707f},
-        {-1.0f, 0.0f}, {-0.707f, -0.707f}, {0.0f, -1.0f}, {0.707f, -0.707f}
-    };
-    CVector3 bestPoint;
-    CVector3 origin = physics->position;
-    float worst = 310.0f;
-    float best = GetTacticalPositionScore(origin, distance);
-    float initial = best;
-    float (*step)[2] = offsets;
-    for (int i = 8; i; --i, ++step) {
-        CVector3 offset;
-        offset.x = (*step)[0] * distance;
-        offset.y = (*step)[1] * distance;
-        offset.z = 0.8f;
-        CVector3 point(origin.x + offset.x, origin.y + offset.y, origin.z + offset.z);
-        float score = GetTacticalPositionScore(point, distance);
-        if (!(score <= best) && !(score <= 0.0f)) {
-            best = score;
-            bestPoint = point;
-        }
-        if (!(score >= worst))
-            worst = score;
-    }
-    int found = 0;
-    if (!(best <= 0.0f))
-        found = best > initial;
-    if (found)
-        *out = bestPoint;
-    return found;
-}
-
 // The script data's two fields these scores read. Names are inferred.
 struct TacticsScriptData {
     unsigned char unknown_00[64];
@@ -51,6 +11,7 @@ struct TacticsScriptData {
     unsigned char unknown_44[96 - 68];
     float engagementRange;  // +0x60
 };
+
 
 float CAITactics::GetTacticalPositionScore(const CVector3 &point, float range) {
     if (!AIPathFinding::IsPointOnNetwork(point))

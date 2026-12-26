@@ -1,7 +1,11 @@
 // AI-assisted scoped reconstruction from GR8E69; see docs/Bullets.md.
 #ifndef GAME_THROWN_H
 #define GAME_THROWN_H
+#ifndef GAME_WHOLE_FILE
+#pragma interface
+#endif
 #include "CVector3.h"
+#include "ObjCreateDummy.h"
 #include "SceneObjects.h"
 #include "Volume.h"
 // The properties chain behind CThrownObject +0x350.
@@ -27,11 +31,33 @@ struct ThrownDefinition {
     unsigned char unknown_0[8];
     ThrownDefinitionData *data;
 };
-// Scoped view: the direct call to CStaticObject::MarkForDestruction establishes the
-// base. Bases of CStaticObject and the virtual interface are not declared.
 class CThrownObject : public CStaticObject {
   public:
-    unsigned char unknown_220[0x300 - sizeof(CStaticObject)];
+    CThrownObject();
+    virtual void MarkForDestruction(int);
+    virtual ~CThrownObject();
+    virtual void Destroy();
+    virtual void BeginUpdate(float);
+    virtual void AttemptUpdate(float);
+    virtual void UpdateCollisionVolumes();
+    virtual void OnCollision(const CCollision &);
+    virtual int Constrain(float);
+    virtual void CommitUpdate();
+    virtual void Draw(CDrawContext &);
+    virtual void HandleBulletCollision(CBullet *, const CCollision &);
+    virtual void Init();
+    virtual int GetObjectType() const;
+    virtual void TranslateFromScript(const CVector3 &, const CVector3 &, EBSEventEnum);
+    virtual void RotateFromScript(const CVector3 &, const CVector3 &, EBSEventEnum);
+    virtual void ScaleFromScript(float, float, EBSEventEnum);
+    virtual CThrownObject *AsThrownObject();
+    virtual void CleanUp(); // Slot 105.
+    virtual void IGO_Recycle();
+    void SetVelocity(CVector3 &);
+    void AddVelocity(CVector3 &);
+    void LimitSpeed();
+
+    unsigned char unknown_2f0[0x300 - sizeof(CStaticObject)];
     float lifetime;        // +0x300; name from Frontline.
     unsigned char unknown_304[0x310 - 0x304];
     CVector3 lastVelocity; // +0x310
@@ -40,7 +66,7 @@ class CThrownObject : public CStaticObject {
     CQuaternion rollOrientation; // +0x340; turned by Draw. Name inferred.
     ThrownDefinition *definition; // +0x350; the definition fields used by Init, Draw and HandleBulletCollision.
     int pendingSound;      // +0x354; the low halfword is the impact sound. Name from Frontline.
-    unsigned char scriptNode[0x394 - 0x358]; // +0x358; a BSGO_Basic.
+    BSGO_Dummy scriptNode; // +0x358
     union {
         unsigned int thrownFlags; // +0x394
         struct {
@@ -56,26 +82,7 @@ class CThrownObject : public CStaticObject {
     int state;             // +0x398; -1 is thrown, 2 is landed (Frontline's reading).
     int impactSound;       // +0x39c
     int drawArgument;      // +0x3a0; copied to the draw context around the mesh draw.
-    int Constrain(float);
-    void OnCollision(const CCollision &);
-    void HandleBulletCollision(CBullet *, const CCollision &);
-    void Draw(CDrawContext &);
-    void BeginUpdate(float);
-    void AttemptUpdate(float);
-    void UpdateCollisionVolumes();
-    void CommitUpdate();
-    void Init();
-    void CleanUp();
-    void SetVelocity(CVector3 &);
-    void AddVelocity(CVector3 &);
-    void LimitSpeed();
-    void MarkForDestruction(int);
-    void Destroy();
-    void IGO_Recycle();
-    int GetObjectType() const;
-    CThrownObject *AsThrownObject();
-    void TranslateFromScript(const CVector3 &, const CVector3 &, EBSEventEnum);
-    void RotateFromScript(const CVector3 &, const CVector3 &, EBSEventEnum);
-    void ScaleFromScript(float, float, EBSEventEnum);
 };
+// The factory allocates 0x3b0 bytes, this size rounded up to 16.
+typedef char ThrownObjectSizeCheck[sizeof(CThrownObject) == 0x3a4 ? 1 : -1];
 #endif

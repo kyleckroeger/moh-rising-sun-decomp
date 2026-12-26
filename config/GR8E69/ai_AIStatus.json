@@ -2,24 +2,17 @@
   "id": "ai_AIStatus",
   "source": "src/ai/AIStatus.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.9.3",
+  "compiler_version": "3.8.1",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates",
-    "-fno-static-dtors",
-    "-DGAME_WHOLE_FILE"
+    "-fno-implicit-templates"
   ],
   "include_dirs": [
     "include/game",
-    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib",
-    "include/dolphin-sdk",
-    "include/stlport-runtime",
-    "include/stlport-containers",
-    "include/game-containers"
+    "include/newlib"
   ],
   "strip_unused": false,
   "sections": [
@@ -27,11 +20,6 @@
       "name": ".text",
       "address": "0x800de9a8",
       "size": 544
-    },
-    {
-      "name": ".rodata",
-      "address": "0x802a2be0",
-      "size": 12
     }
   ],
   "functions": [
@@ -67,14 +55,14 @@
     }
   ],
   "externals": {
-    "__builtin_delete": "0x801a8990",
-    "_9CAIStatus.s_paioAttacker": "0x802c3450",
-    "_9CAIStatus.s_pTarget": "0x802c3454",
     "ComputeStatusDistance__9CAIObjectP9CAITarget": "0x800dac10",
-    "ComputeStatusThreatValue__9CAIObjectP9CAITarget": "0x800dae20",
-    "ComputeStatusLOSValue__9CAIObjectP9CAITarget": "0x800daebc",
     "ComputeStatusExponentialDistance__9CAIObjectP9CAITarget": "0x800dac80",
-    "ComputeStatusIsEnemy__9CAIObjectP9CAITarget": "0x800dafb0"
+    "ComputeStatusIsEnemy__9CAIObjectP9CAITarget": "0x800dafb0",
+    "ComputeStatusLOSValue__9CAIObjectP9CAITarget": "0x800daebc",
+    "ComputeStatusThreatValue__9CAIObjectP9CAITarget": "0x800dae20",
+    "_9CAIStatus.s_pTarget": "0x802c3454",
+    "_9CAIStatus.s_paioAttacker": "0x802c3450",
+    "__builtin_delete": "0x801a8990"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

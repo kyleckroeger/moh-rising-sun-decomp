@@ -10,6 +10,6 @@ void BIFunc_SetAnimationOnHierObject(int **stack, void *) {
     const char *state = (const char *)*(*stack - (count - 2));
     int flags = *(*stack - (count - 3));
     CStaticObject *sub = g_pBSObject->gameObject->GetSceneNode()->AsHierObject()->GetSubObject(index);
-    ((CStaticObjectInterface *)sub)->SetAnimationState(state, flags);
+    ((CHierObject *)sub)->SetAnimationState(state, flags);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].stackAdjustment;
 }

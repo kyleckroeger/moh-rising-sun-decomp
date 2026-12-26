@@ -2,24 +2,17 @@
   "id": "ai_BuddyFollowBehavior",
   "source": "src/ai/BuddyFollowBehavior.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.9.3",
+  "compiler_version": "3.8.1",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates",
-    "-fno-static-dtors",
-    "-DGAME_WHOLE_FILE"
+    "-fno-implicit-templates"
   ],
   "include_dirs": [
     "include/game",
-    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib",
-    "include/dolphin-sdk",
-    "include/stlport-runtime",
-    "include/stlport-containers",
-    "include/game-containers"
+    "include/newlib"
   ],
   "strip_unused": false,
   "sections": [
@@ -30,8 +23,8 @@
     },
     {
       "name": ".rodata",
-      "address": "0x802a36a0",
-      "size": 224
+      "address": "0x802a3764",
+      "size": 28
     },
     {
       "name": ".data",
@@ -180,18 +173,18 @@
     }
   ],
   "externals": {
-    "__9CBehavior": "0x800e27fc",
-    "_._9CBehavior": "0x800e2824",
-    "Disable__15CAIActivityZone": "0x800ecdd0",
-    "g_aigAIFilterGlobalObject": "0x80309bfc",
-    "g_scene": "0x803e6d90",
-    "GetPlayer__C6CScenei": "0x8014ac08",
-    "UseMovingTarget__15CAIActivityZoneP10ISceneNodef": "0x800ecdbc",
     "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90",
-    "GetDistanceXYReal__9CAIObjectP9CAIObject": "0x800dabac",
-    "ReleaseResources__9CBehavior": "0x800e28e0",
+    "Disable__15CAIActivityZone": "0x800ecdd0",
     "GetCRC__9CBehavior": "0x800e28ec",
-    "GetScriptObject__9CBehavior": "0x800e290c"
+    "GetDistanceXYReal__9CAIObjectP9CAIObject": "0x800dabac",
+    "GetPlayer__C6CScenei": "0x8014ac08",
+    "GetScriptObject__9CBehavior": "0x800e290c",
+    "ReleaseResources__9CBehavior": "0x800e28e0",
+    "UseMovingTarget__15CAIActivityZoneP10ISceneNodef": "0x800ecdbc",
+    "_._9CBehavior": "0x800e2824",
+    "__9CBehavior": "0x800e27fc",
+    "g_aigAIFilterGlobalObject": "0x80309bfc",
+    "g_scene": "0x803e6d90"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
