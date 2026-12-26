@@ -185,7 +185,7 @@ class AILifetimes(unittest.TestCase):
 
         state, _ = self.check('AILocomotion', run, False)
         self.assertEqual(state[72:92], bytes(20))
-        _, calls = self.check('SplineModuleCtor', run, True)
+        _, calls = self.check('AISplinePath', run, True)
         self.assertEqual([p[1:] for p in calls], [(OBJ + 32,), (NODE, OBJ)])
 
     def test_status(self):

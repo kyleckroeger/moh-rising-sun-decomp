@@ -66,7 +66,7 @@ class SplineAndCover(unittest.TestCase):
                     self.assertEqual(d, (step * (2 - i if reverse else i), 0, 0))
             return r.trace, memory(r, DATA + 0x400, 48)
 
-        self.check('ai_spline_generate', execute)
+        self.check('ai_AISplinePath', execute)
 
     def test_closest_parameter_newton_scan_and_lower_limit(self):
         def execute(r):
@@ -87,7 +87,7 @@ class SplineAndCover(unittest.TestCase):
                 self.assertEqual(r.fr(1), expected)
             return r.trace
 
-        self.check('ai_spline_closest', execute)
+        self.check('ai_AISplinePath', execute)
 
     def test_geometry_and_cover_probe_heights(self):
         def geometry(r):

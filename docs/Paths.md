@@ -15,7 +15,7 @@ establish these GameCube layouts or bodies.
 | `propdat` (loader) | `LoadPropertyBPD` | 272 | None |
 | `propdat` | `LoadPropBSPTree` | 84 | None |
 | `ai_AIFilter` | `CAIFilterGlobal::CreateSplinePathManager`, `ResetSplinePathManager`, `ShutdownSplinePathManager`, `GetSplinePath` | 468 | 40-byte allocation-label pool at `0x802a227c` |
-| `ai_spline_manager` | `CAISplinePathManager` constructor/destructor, `AllocateGenerateBuffers`, `FreeGenerateBuffers`, `GenerateSplinePath` | 660 | 48-byte allocation-label pool at `0x802a2f28` |
+| `ai_AISplinePath` | `CAISplinePathManager` constructor/destructor, `AllocateGenerateBuffers`, `FreeGenerateBuffers`, `GenerateSplinePath` | 660 | 48-byte allocation-label pool at `0x802a2f28` |
 
 The manifests preserve original function symbols, addresses, sizes, bindings,
 external references and the corresponding `propdat.cpp`, `AIFilter.cpp` and
@@ -104,7 +104,7 @@ stores the supplied ID. It generates the second at `index + pathCount / 2` with
 the flag set and stores `ID + 0x01000000`. The original
 `CAISplinePath::GenerateTestSplinePath` independently shows that the set flag
 copies the input points in reverse order; the clear flag copies them forward.
-Its [coefficient generation](../src/ai/spline_generate.cpp) solves a tridiagonal system for the
+Its [coefficient generation](../src/ai/AISplinePath.cpp) solves a tridiagonal system for the
 knot tangents. It and the segment evaluation methods it calls are accepted source.
 
 `GetSplinePath` applies the same ID increment for a reverse lookup, then searches
@@ -126,16 +126,16 @@ The second batch accepts these fragments, all associated with the original
 
 | Manifest | Functions | Code bytes | Generated data |
 | --- | ---: | ---: | --- |
-| `ai_spline_breakdown_lifecycle` | 2 | 60 | 4 bytes at `0x802a2e68` |
-| `ai_spline_breakdown_crossed` | 1 | 112 | 8 bytes at `0x802a2e74` |
-| `ai_spline_segment_lifecycle` | 2 | 72 | 4 bytes at `0x802a2e7c` |
-| `ai_spline_segment_math` | 4 | 736 | 12 bytes at `0x802a2e80` |
-| `ai_spline_path_lifecycle` | 2 | 144 | None |
-| `ai_spline_last_point` | 1 | 56 | 4 bytes at `0x802a2eec` |
-| `ai_spline_traversal_lifecycle` | 3 | 172 | None |
-| `ai_spline_traversal_next` | 1 | 312 | 16 bytes at `0x802a2ef0` |
-| `ai_spline_traversal_setup` | 3 | 356 | 16 bytes at `0x802a2f00` |
-| `ai_spline_traversal_getters` | 2 | 80 | 4 bytes at `0x802a2f24` |
+| `ai_AISplinePath` | 2 | 60 | 4 bytes at `0x802a2e68` |
+| `ai_AISplinePath` | 1 | 112 | 8 bytes at `0x802a2e74` |
+| `ai_AISplinePath` | 2 | 72 | 4 bytes at `0x802a2e7c` |
+| `ai_AISplinePath` | 4 | 736 | 12 bytes at `0x802a2e80` |
+| `ai_AISplinePath` | 2 | 144 | None |
+| `ai_AISplinePath` | 1 | 56 | 4 bytes at `0x802a2eec` |
+| `ai_AISplinePath` | 3 | 172 | None |
+| `ai_AISplinePath` | 1 | 312 | 16 bytes at `0x802a2ef0` |
+| `ai_AISplinePath` | 3 | 356 | 16 bytes at `0x802a2f00` |
+| `ai_AISplinePath` | 2 | 80 | 4 bytes at `0x802a2f24` |
 
 ### Segment layout and arithmetic
 
@@ -243,9 +243,9 @@ these seven fragments. All allocated output matches, including 44 float-pool byt
 
 | Manifest | Functions | Code bytes | Generated data |
 | --- | ---: | ---: | --- |
-| `ai_spline_traversal_astar` | 1 | 148 | 8 bytes at `0x802a2f10` |
-| `ai_spline_traversal_forward` | 1 | 840 | 12 bytes at `0x802a2f18` |
-| `ai_spline_module_walk` | 7 | 520 | 4 bytes at `0x802a2f58` |
+| `ai_AISplinePath` | 1 | 148 | 8 bytes at `0x802a2f10` |
+| `ai_AISplinePath` | 1 | 840 | 12 bytes at `0x802a2f18` |
+| `ai_AISplinePath` | 7 | 520 | 4 bytes at `0x802a2f58` |
 | `ai_AILocomotion` | 4 | 96 | 4 bytes at `0x802a497c` |
 | `ai_AIPhysics` | 1 | 232 | 4 bytes at `0x802a2cb8` |
 | `ai_AIPhysics` | 1 | 188 | 4 bytes at `0x802a2cbc` |
