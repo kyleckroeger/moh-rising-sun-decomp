@@ -193,14 +193,14 @@ the table keeps the original measurements.
 | `frontend_FEObject` | 1 | 856 | 54.04% | 693 |
 | `frontend_FEObjectPosition` | 1 | 304 | 68.78% | 240 |
 | `frontend_FEObject` | 1 | 340 | 80.29% | 167 |
-| `fepackage_script_messages` | 1 | 516 | 75.39% | 320 |
-| `fepackage_tracks` | 1 | 484 | 36.00% | 342 |
+| `frontend_FEPackage` | 1 | 516 | 75.39% | 320 |
+| `frontend_FEPackage` | 1 | 484 | 36.00% | 342 |
 | `fereader_findchild` | 1 | 216 | 83.52% | 66 |
 | `fereader_list_tags` | 2 | 1,952 | 50.70% | 1,432 |
 | `fereader_message_targets` | 1 | 516 | 78.39% | 382 |
 | `fereader_readtypes` | 1 | 124 | 90.00% | 68 |
 | `fereader_referenced_packages` | 1 | 444 | 81.37% | 316 |
-| `feresource_listbox` | 1 | 316 | 56.11% | 267 |
+| `frontend_FEPackage` | 1 | 316 | 56.11% | 267 |
 | `frontend_FEMessageResponse` | 1 | 144 | 35.47% | 103 |
 | `frontend_FEScript` | 1 | 556 | 59.46% | 339 |
 | `fetypenode_fields` | 4 | 408 | 99.70% | 9 |

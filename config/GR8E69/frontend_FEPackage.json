@@ -1,0 +1,197 @@
+{
+  "id": "frontend_FEPackage",
+  "source": "src/frontend/FEPackage.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80050cd8",
+      "size": 4600
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80297db0",
+      "size": 232
+    },
+    {
+      "name": ".data",
+      "address": "0x802c1808",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "Callback__18PackageInitStateCBP8FEObject",
+      "address": "0x80050cd8",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "__9FEPackage",
+      "address": "0x80050d38",
+      "size": 256,
+      "binding": 1
+    },
+    {
+      "name": "_._9FEPackage",
+      "address": "0x80050e38",
+      "size": 372,
+      "binding": 1
+    },
+    {
+      "name": "SetFilename__9FEPackagePCc",
+      "address": "0x80050fac",
+      "size": 116,
+      "binding": 1
+    },
+    {
+      "name": "Startup__9FEPackageP15FEGameInterface",
+      "address": "0x80051020",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "Shutdown__9FEPackageP15FEGameInterface",
+      "address": "0x8005108c",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "FindResponse__9FEPackageUl",
+      "address": "0x800510d4",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "ForAllChildren__9FEPackageP7FEGroupR16FEObjectCallback",
+      "address": "0x80051108",
+      "size": 152,
+      "binding": 1
+    },
+    {
+      "name": "ForAllObjects__9FEPackageR16FEObjectCallback",
+      "address": "0x800511a0",
+      "size": 152,
+      "binding": 1
+    },
+    {
+      "name": "FindObjectByName__9FEPackagePCc",
+      "address": "0x80051238",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "FindObjectByHash__9FEPackageUl",
+      "address": "0x80051274",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "FindObjectByGUID__9FEPackageUl",
+      "address": "0x800512c8",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "IssueScriptMessages__9FEPackageP7FEngineP8FEObjectP8FEScriptll",
+      "address": "0x8005131c",
+      "size": 516,
+      "binding": 1
+    },
+    {
+      "name": "UpdateGroup__9FEPackageP7FEGroupl",
+      "address": "0x80051520",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "UpdateObject__9FEPackageP8FEObjectl",
+      "address": "0x8005158c",
+      "size": 1144,
+      "binding": 1
+    },
+    {
+      "name": "UpdateObjectTracks__9FEPackageP8FEObjectP8FEScript",
+      "address": "0x80051a04",
+      "size": 484,
+      "binding": 1
+    },
+    {
+      "name": "Update__9FEPackageP7FEnginel",
+      "address": "0x80051be8",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "SetCurrentButton__9FEPackageP7FEngineP8FEObjectb",
+      "address": "0x80051c44",
+      "size": 204,
+      "binding": 1
+    },
+    {
+      "name": "Callback__17ResourceConnectorP8FEObject",
+      "address": "0x80051d10",
+      "size": 132,
+      "binding": 1
+    },
+    {
+      "name": "ConnectListBoxResources__17ResourceConnectorP9FEListBox",
+      "address": "0x80051d94",
+      "size": 316,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "FindScript__C8FEObjectUl": "0x80050428",
+    "SetCurrentScript__8FEObjectP8FEScript": "0x800507b4",
+    "__6FENode": "0x8004966c",
+    "_vt.9FEPackage": "0x802e1310",
+    "_vt.9FEMinList": "0x802e1180",
+    "_vt.6FEList": "0x802e1218",
+    "__builtin_vec_delete": "0x801a89b0",
+    "RemHead__9FEMinList": "0x80049878",
+    "Purge__9FEMinList": "0x802780a4",
+    "_._6FENode": "0x8004969c",
+    "strlen": "0x80266b70",
+    "DWI_alloc": "0x801a8670",
+    "strcpy": "0x80266a7c",
+    "ConnectObjectResources__9FEPackage": "0x80051ed0",
+    "FEHashUpper__FPCc": "0x800499a4",
+    "_vt.12FEFindByHash": "0x802e12f0",
+    "_vt.16FEObjectCallback": "0x802e1120",
+    "_vt.12FEFindByGUID": "0x802e12d0",
+    "SendMessageToGame__7FEngineUlP8FEObjectP9FEPackageUl": "0x8004ee78",
+    "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8",
+    "SetupMoveToTracks__8FEObject": "0x8005045c",
+    "Update__9FEListBoxf": "0x8004a47c",
+    "Update__13FECodeListBoxf": "0x80046894",
+    "FEKeyInterpFast__FP10FEKeyTracklPv": "0x80047e50",
+    "FEKeyInterp__FP10FEKeyTracklPv": "0x80047df8",
+    "GetPCellData__9FEListBoxUlUl": "0x8004a8c8",
+    "IncrementCellByColumn__9FEListBox": "0x80049fb4"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "FEPackage.cpp",
+  "original_file_index": 326
+}

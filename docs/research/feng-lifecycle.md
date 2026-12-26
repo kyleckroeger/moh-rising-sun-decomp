@@ -145,15 +145,15 @@ the table keeps the original measurements.
 | `fengine_pads` | 1 | 3,092 | 29.78% | 2,725 |
 | `fengine_responses` | 1 | 1,172 | 83.14% | 946 |
 | `fengine_update` | 1 | 752 | 84.04% | 618 |
-| `fepackage_lifetime` | 2 | 628 | 97.22% | 175 |
-| `fepackage_update_object` | 1 | 1,144 | 95.02% | 90 |
+| `frontend_FEPackage` | 2 | 628 | 97.22% | 175 |
+| `frontend_FEPackage` | 1 | 1,144 | 95.02% | 90 |
 | `fereader_script_tags` | 1 | 2,132 | 33.18% | 1,855 |
 | `frontend_FETypeLib` | 1 | 452 | 74.21% | 333 |
 | `frontend_FETypeLib` | 1 | 216 | 63.30% | 192 |
 
 ## FEPackage lifetime follow-up
 
-The [constructor and destructor](../../src/frontend/fepackage_lifetime.cpp)
+The [constructor and destructor](../../src/frontend/FEPackage.cpp)
 now link together at `0x80050d38`. Moving the `executing` store ahead of the
 other zeroed fields and setting the group ID last gives the original
 constructor order. This adds 256 matching bytes and links the already

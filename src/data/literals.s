@@ -278,7 +278,6 @@ pool 802ad4f8, FrontEnd, FESimpleImage, BadAlloc, FEImage, FEGroup
 pool 802b6954, FrontEnd, FESimpleImage, BadAlloc, FEImage, FEGroup, CrcHeader
 pool 802b0700, FrontEnd, FEGroup, FESimpleImage, BadAlloc, FEImage
 pool 802b05d0, FrontEnd, FEGroup, FEImage, BadAlloc, FESimpleImage
-pool 80297db0, FEStandard, FEImage, FEGroup, FEString, FEListBox
 pool 80297614, FEStandard, FEListBox
 pool 80297b50, FEStandard, FEListBox, FEGroup
 pool 802b66a0, CRC250, CRC259, CRC268

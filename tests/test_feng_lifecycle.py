@@ -475,7 +475,7 @@ class LifecycleTests(unittest.TestCase):
     def test_object_update(self):
         rng = random.Random(0x8005158c)
         cases = [tuple(rng.choice(xs) for xs in [[0, 1, 2], [-3, 0, 4, 10, 11, 21], [0, 10], [-20, 0, 5, 30], [0, 1, 2, 3], [0, 2], [0, 1], [1, 4, 5, 6, 7], [0, 0x400000, 0x1800000], [0, 0xffffffff]]) for _ in range(240)]
-        self.cases('fepackage_update_object', cases, object_update)
+        self.cases('frontend_FEPackage', cases, object_update)
 
     def test_engine_update(self):
         cases = [(1, 1, m, dt, stop, q, hold) for m, dt, stop, q, hold in itertools.product([0, 1], [-5, 0, 20, 43], [0, 1], [0, 1], [0, 1])]
@@ -490,7 +490,7 @@ class LifecycleTests(unittest.TestCase):
         self.cases('fengine_push_package', itertools.product(['idle', 'basename', 'no_data', 'load_fail', 'localize_fail', 'loaded'], [0, 1], ['menu', 'fe/menu', 'fe\\menu']), push_package)
 
     def test_lifetime(self):
-        self.cases('fepackage_lifetime', itertools.product([0, 1], [0, 1], [2, 3]), lifetime)
+        self.cases('frontend_FEPackage', itertools.product([0, 1], [0, 1], [2, 3]), lifetime)
 
     def test_navigation(self):
         positions = [[(0, 0)], [(0, 0), (20, 0), (-20, 0), (0, 30), (0, -30)], [(0, 0), (0, 0), (1500, 0)], [(0, 0), (float('nan'), 3), (20, 1)]]

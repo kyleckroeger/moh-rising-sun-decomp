@@ -574,10 +574,10 @@ class FEngPackages(unittest.TestCase):
         self.cases("fengine_render_object", itertools.product([0, 1], depths, [0, 2, 1023]), render_object)
 
     def test_track_update(self):
-        self.cases("fepackage_tracks", itertools.product([0, 1], [0, 1], [0, 4], [0, 0x80], [0, 0x1800000], [0, 3]), track_update)
+        self.cases("frontend_FEPackage", itertools.product([0, 1], [0, 1], [0, 4], [0, 0x80], [0, 0x1800000], [0, 3]), track_update)
 
     def test_messages(self):
-        self.cases("fepackage_script_messages", [(*bounds, target, special, sender) for bounds, target, special, sender in itertools.product([(0, 0), (0, 5), (3, 10), (7, 2), (-1, 10)], [-1, -6, -5, -4, 0, 123], [False, True], [False, True])], messages)
+        self.cases("frontend_FEPackage", [(*bounds, target, special, sender) for bounds, target, special, sender in itertools.product([(0, 0), (0, 5), (3, 10), (7, 2), (-1, 10)], [-1, -6, -5, -4, 0, 123], [False, True], [False, True])], messages)
 
     def test_move_to(self):
         self.cases("frontend_FEObject", itertools.product(range(8), [0, 2, 3, 4, 5], [False, True], [False, True]), move_to)
@@ -598,7 +598,7 @@ class FEngPackages(unittest.TestCase):
         self.cases("fereader_list_tags", [(code, tag, first) for code, tags in [(False, [0, 0x644c, 0x634c, 0x724c, 0x6343, 0x5443, 0x7443, 0x774c, 0x734c, 0x764c, 0x7243, 0x7343, 0x6943]), (True, [0, 0x444c, 0x4953, 0x6343, 0x6a4c, 0x744c, 0x764c, 0x7343])] for tag, first in itertools.product(tags, [False, True])], reader_list_tag)
 
     def test_resources(self):
-        self.cases("feresource_listbox", itertools.product([0, 1, 3], [0, 1, 2]), resources)
+        self.cases("frontend_FEPackage", itertools.product([0, 1, 3], [0, 1, 2]), resources)
 
     def test_referenced(self):
         self.cases("fereader_referenced_packages", itertools.product(["missing", "existing", "no_data", "load_fail", "loaded"], [0, 1]), referenced)
