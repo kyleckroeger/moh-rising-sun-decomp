@@ -73,7 +73,7 @@ class HandlerSounds(unittest.TestCase):
                 hashes = []
 
     def test_package(self):
-        self.dispatch("handler_package_sound", "HandleSoundEvent__14PackageHandlerUiP8FEObject", False)
+        self.dispatch("frontend_packageHandler", "HandleSoundEvent__14PackageHandlerUiP8FEObject", False)
 
     def test_keyboard(self):
         self.dispatch(

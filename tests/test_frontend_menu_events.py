@@ -230,7 +230,7 @@ class MenuEventTests(unittest.TestCase):
             self.assertIn(("script", PKG, "FFOn", "Show"), r.trace)
 
     def test_string_overloads(self):
-        for r in self.machines("pkgh_enablebutton"):
+        for r in self.machines("frontend_packageHandler"):
             prefix = "SetObjectString__14PackageHandlerP9FEPackagePCc"
             # The common screen fixture normally stubs the narrow overload.
             del r.hooks[addr(prefix + "T2")]

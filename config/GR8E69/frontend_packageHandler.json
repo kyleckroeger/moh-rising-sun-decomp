@@ -1,33 +1,71 @@
 {
-  "id": "pkgh_enablebutton",
-  "source": "src/frontend/pkgh_enablebutton.cpp",
+  "id": "frontend_packageHandler",
+  "source": "src/frontend/packageHandler.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE",
+    "-fshort-wchar"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
-      "address": "0x8018769c",
-      "size": 560
+      "address": "0x80187050",
+      "size": 2172
     },
     {
       "name": ".rodata",
-      "address": "0x802b08bc",
-      "size": 28
+      "address": "0x802b0700",
+      "size": 472
+    },
+    {
+      "name": ".bss",
+      "address": "0x803e82b4",
+      "size": 168,
+      "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.14PackageHandler",
+      "address": "0x802eb0f0",
+      "size": 56,
+      "target_name": ".data"
     }
   ],
   "functions": [
+    {
+      "name": "_._14PackageHandler",
+      "address": "0x80187050",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Init__14PackageHandlerPCc",
+      "address": "0x80187084",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "HandleSoundEvent__14PackageHandlerUiP8FEObject",
+      "address": "0x801870ac",
+      "size": 1520,
+      "binding": 1
+    },
     {
       "name": "SetObjectString__14PackageHandlerP9FEPackagePCcT2",
       "address": "0x8018769c",
@@ -72,13 +110,21 @@
     }
   ],
   "externals": {
-    "DebugMsg__FPCce": "0x80279094",
+    "__builtin_delete": "0x801a8990",
+    "strcpy": "0x80266a7c",
+    "FEHashUpper__FPCc": "0x800499a4",
+    "g_Shell": "0x802f4420",
+    "PlayShellSound__12ShellManager15EShellSoundType": "0x80181a44",
     "FindObjectByName__9FEPackagePCc": "0x80051238",
+    "DebugMsg__FPCce": "0x80279094",
     "__as__12FEWideStringPCc": "0x80056ab8",
-    "__as__12FEWideStringPCs": "0x80056a60"
+    "__as__12FEWideStringPCs": "0x80056a60",
+    "HandleTick__14PackageHandler": "0x80189078",
+    "__pure_virtual": "0x8026c80c"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "packageHandler.cpp",
-  "original_file_index": 1605
+  "original_file_index": 1605,
+  "evidence": "docs/research/frontend-shell-state.md"
 }

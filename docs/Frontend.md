@@ -67,7 +67,7 @@ inline; these units only call it through the table, so the declaration is enough
 `FEngine` keeps three lists at `+0xf0`, `+0x100` and `+0x110`, a stack of sixteen package-name
 markers and a ring of thirty-two remembered package buttons. `PackageHandler` holds its table at
 `+0x4c`. All three `SetObjectString` overloads are in
-[pkgh_enablebutton.cpp](../src/frontend/pkgh_enablebutton.cpp), with the `EnableButton` methods that share
+[packageHandler.cpp](../src/frontend/packageHandler.cpp), with the `EnableButton` methods that share
 their string. The third takes a pointer to a type mangled `Uw`. Its original spelling is unknown; the
 source declares it as `const unsigned short *`.
 

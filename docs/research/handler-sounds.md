@@ -8,7 +8,7 @@ with numeric sound IDs. A request can still be ignored in that callee.
 
 | Handler | Text address | Bytes | String pool | Cached hashes |
 | --- | --- | ---: | --- | ---: |
-| [PackageHandler](../../src/frontend/handler_package_sound.cpp) | `0x801870ac` | 1,520 | `0x802b07ac` | 21 |
+| [PackageHandler](../../src/frontend/packageHandler.cpp) | `0x801870ac` | 1,520 | `0x802b07ac` | 21 |
 | [HandlerVirtualKeyboard](../../src/frontend/handlerVirtualKeyboard.cpp) | `0x80196b30` | 1,388 | `0x802b4544` | 19 |
 
 The original files have independent cache words and four-byte guards. Each
