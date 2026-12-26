@@ -169,15 +169,18 @@ def code_section(unit):
     return code[0]
 
 
-def target_section(section):
+def target_section(section, unit=None):
     """Permit read-only subsections, named native SN vtables and single weak functions, never BSS.
 
     A class with several bases has further vtables, named _vt.CLASS.BASE.
+    A class in the unit's unnamed namespace has that namespace's recorded name in its own.
     """
     name = section["name"]
+    token = namespace_token(unit) if unit else None
+    plain = name.replace("".join(token), "", 1) if token else name
     target = section.get("target_name", name)
     readonly = target == ".rodata" and name.startswith(".rodata.")
-    vtable = target == ".data" and re.fullmatch(r"\.gnu\.linkonce\.d\._vt\.[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)?", name)
+    vtable = target == ".data" and re.fullmatch(r"\.gnu\.linkonce\.d\._vt\.[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)?", plain)
     weak = target == ".text" and re.fullmatch(r"\.gnu\.linkonce\.t\.[A-Za-z0-9_.]+", name)
     if target != name and (not (readonly or vtable or weak) or section.get("type", 1) != 1):
         raise ValueError("Unsupported source section mapping")
@@ -443,12 +446,12 @@ def validate_units(original, units):
             raise ValueError("Code coverage excludes part of a function")
         for section in unit["sections"]:
             address, size = int(section["address"], 16), section["size"]
-            matches = [s for s in original.sections if s["name"] == target_section(section) and
+            matches = [s for s in original.sections if s["name"] == target_section(section, unit) and
                        s["flags"] & 2 and s["type"] == section.get("type", 1) and size > 0 and
                        s["address"] <= address < address + size <= s["address"] + s["size"]]
             if len(matches) != 1:
                 raise ValueError("Source section is outside the original section")
-            if bool(matches[0]["flags"] & 4) != (section is text or target_section(section) == ".text"):
+            if bool(matches[0]["flags"] & 4) != (section is text or target_section(section, unit) == ".text"):
                 raise ValueError("Source code and data section kinds differ")
             if section["name"].startswith(".gnu.linkonce.d."):
                 obj = check_vtable_storage(original, section, address, (1, 2))
@@ -650,7 +653,7 @@ def inspect_unit(original, linked, unit):
     blobs = []
     for section in actual_sections:
         manifest_section = next(s for s in unit["sections"] if s["name"] == section["name"])
-        target = next(s for s in original.sections if s["name"] == target_section(manifest_section))
+        target = next(s for s in original.sections if s["name"] == target_section(manifest_section, unit))
         if section["type"] != target["type"] or section["flags"] != target["flags"]:
             raise ValueError("Linked source section flags or type differ")
         if section["name"].startswith(".gnu.linkonce.d."):

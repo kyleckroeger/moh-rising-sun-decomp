@@ -180,11 +180,11 @@ def write_target(original, unit, work, tools):
     objdiff cannot read this game's full ELF (_SDA_BASE_ has an out-of-range
     synthetic size). This comparison-only wrapper carries no patched bytes.
     """
-    from project_build import target_section, verify_unit
+    from project_build import target_section, verify_unit, weak_functions
     from formats import Elf32
     assembly, script = [], ["SECTIONS {"]
     for i, section in enumerate(unit["sections"]):
-        original_section = next(s for s in original.sections if s["name"] == target_section(section))
+        original_section = next(s for s in original.sections if s["name"] == target_section(section, unit))
         if original_section["type"] not in (1, 8):
             raise ValueError("Unsupported comparison storage type")
         offset = int(section["address"], 16) - original_section["address"]
@@ -204,18 +204,22 @@ def write_target(original, unit, work, tools):
             assembly += [f'.global {name}', f'.type {name},@object',
                          f'.set {name},{section["name"]}', f'.size {name},{section["size"]}']
     text = next(s for s in unit["sections"] if s["name"] == '.text')
+    # An inline function gathered elsewhere is the whole of its own section.
+    places = {f["name"]: name for name, f in weak_functions(unit).items()}
     for f in unit["functions"]:
         name = f["name"]
+        place = places.get(name) or f'.text+{int(f["address"], 16)-int(text["address"], 16)}'
         assembly += [f'.{"global" if f["binding"] == 1 else "weak" if f["binding"] == 2 else "local"} {name}',
                      f'.type {name},@function',
-                     f'.set {name},.text+{int(f["address"], 16)-int(text["address"], 16)}',
+                     f'.set {name},{place}',
                      f'.size {name},{f["size"]}']
     (work / 'target.s').write_text('\n'.join(assembly)+'\n')
     (work / 'target.ld').write_text('\n'.join(script+['}'])+'\n')
     run([tools/'powerpc-eabi-as', 'target.s', '-o', 'target.o'], work, work/'target-assemble.log')
     run([tools/'powerpc-eabi-ld', '-T', 'target.ld', 'target.o', '-o', 'target.elf'], work, work/'target-link.log')
     # Independently recheck every wrapper byte, range, symbol and data object.
-    verify_unit(original, Elf32((work/'target.elf').read_bytes()), unit)
+    verify_unit(original, Elf32((work/'target.elf').read_bytes()),
+                {k: v for k, v in unit.items() if k != "weak_copies"})  # The wrapper holds only what the unit owns.
 
 
 def write_diff_object(linked, work, tools):
@@ -255,16 +259,18 @@ def write_diff_object(linked, work, tools):
 
 
 def inspect_comparison(original, obj, linked, unit):
-    from project_build import validate_object, inspect_unit, function_records
+    from project_build import validate_object, inspect_unit, function_records, weak_copies, weak_functions
     validate_object(obj, unit)
-    actual = function_records(linked)
+    copies = weak_copies(unit)
+    actual = [f for f in function_records(linked) if f[0] not in copies]  # inspect_unit checks where these lie.
     if sorted((n, b) for n, _, _, b in actual) != sorted((f['name'], f['binding']) for f in unit['functions']):
         raise ValueError("Comparison linked function inventory differs")
     native = copy.deepcopy(unit)
     native['functions'] = [dict(name=n, address=hex(a), size=s, binding=b) for n, a, s, b in actual]
     text = next(s for s in linked.sections if s['name'] == '.text')
     cursor = text['address']
-    for f in sorted(native['functions'], key=lambda f: int(f['address'], 16)):
+    elsewhere = {f['name'] for f in weak_functions(unit).values()}
+    for f in sorted((f for f in native['functions'] if f['name'] not in elsewhere), key=lambda f: int(f['address'], 16)):
         if int(f['address'], 16) != cursor or f['size'] <= 0:
             raise ValueError("Unaccounted linked comparison code")
         cursor += f['size']

@@ -232,6 +232,18 @@ bool Pool::Contains(void *p) const {
             with self.assertRaises(ValueError):
                 self.compile({k: v for k, v in unit.items() if k not in ("source_path", "compiler_process")}, Path(folder))
 
+    def test_table_of_a_class_in_the_unnamed_namespace(self):
+        unit = dict(self.unit, source="AnimationAllocator.cpp", original_file="AnimationAllocator.cpp",
+                    source_path="source/Character/AnimationAllocator.cpp", compiler_process=1964)
+        table = ".gnu.linkonce.d._vt.Q256_GLOBAL_.N.source_Character_AnimationAllocator.cppQFaaaa4Pool"
+        section = dict(name=table, target_name=".data")
+        self.assertEqual(target_section(section, unit), ".data")
+        for name, owner in ((table, None), (table, self.unit), (table, dict(unit, compiler_process=1968)),
+                            (table.replace("Allocator", "Loader"), unit),
+                            (table + "_GLOBAL_.N.source_Character_AnimationAllocator.cppQFaaaa", unit)):
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                target_section(dict(section, name=name), owner)
+
     def test_only_one_namespace_and_never_data(self):
         unit = dict(self.unit, source="AnimationAllocator.cpp", original_file="AnimationAllocator.cpp",
                     source_path="source/Character/AnimationAllocator.cpp", compiler_process=1964)
