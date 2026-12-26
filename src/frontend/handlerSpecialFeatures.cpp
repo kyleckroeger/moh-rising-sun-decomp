@@ -1,5 +1,10 @@
 // AI-assisted GR8E69 reconstruction; see docs/research/frontend-screens.md.
+#include "FEString.h"
+#include "FESimpleImage.h"
+#include "profile.h"
+#include <map>
 #include "PackageHandlers.h"
+
 // Symbol-backed private cache storage, retained externally in the original image.
 extern unsigned long setupHash asm("uSETUPMENU.3279");
 extern int setupGuard asm("_.tmp_0.3280");

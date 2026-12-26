@@ -1,18 +1,25 @@
 {
   "id": "handler_special_features_events",
-  "source": "src/frontend/handler_special_features_events.cpp",
+  "source": "src/frontend/handlerSpecialFeatures.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
@@ -23,8 +30,8 @@
     },
     {
       "name": ".rodata",
-      "address": "0x802b35b4",
-      "size": 32
+      "address": "0x802b3540",
+      "size": 148
     }
   ],
   "functions": [
@@ -53,6 +60,5 @@
     "uSETUPMENU.3279",
     "_.tmp_1.3282",
     "uPLAYCREDITS.3281"
-  ],
-  "evidence": "docs/research/frontend-screens.md"
+  ]
 }
