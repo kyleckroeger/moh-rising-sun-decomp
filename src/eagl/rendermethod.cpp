@@ -1,5 +1,6 @@
 // EAGL's render-method registry, and the vertex arrays that a method's display lists read. See docs/Rendering.md.
 #include "EAGLDraw.h"
+#include "EAGLDeprecated.h"
 
 namespace EAGL {
 int GeoPrim::gLastIdentifier = 0;
@@ -35,6 +36,52 @@ void ModelSetScale(const COORD4& scale, const COORD4& translation) {
 }
 
 namespace EAGL {
+// Stand-ins for functions that the linker dropped. Seven of the eight names moved to RenderContextExtension; all eight and
+// their texts are in the string pool. The empty parameter lists are a guess, and what they did after the notice is lost.
+void RenderMethod::InsertUserDraw() {
+    EAGL_DEPRECATED("RenderMethod::InsertUserDraw", "4.09.00", "nothing (no longer supported)");
+}
+
+void RenderMethod::SetVolatileBufferSize() {
+    EAGL_DEPRECATED("RenderMethod::SetVolatileBufferSize", "4.09.00", "RenderContextExtension::SetVolatileBufferSize");
+}
+
+void RenderMethod::GetVolatileBufferHighWaterMark() {
+    EAGL_DEPRECATED("RenderMethod::GetVolatileBufferHighWaterMark", "4.09.00", "RenderContextExtension::GetVolatileBufferHighWaterMark");
+}
+
+void RenderMethod::ResetVolatileBufferHighWaterMark() {
+    EAGL_DEPRECATED("RenderMethod::ResetVolatileBufferHighWaterMark", "4.09.00", "RenderContextExtension::ResetVolatileBufferHighWaterMark");
+}
+
+void RenderMethod::GetCurrentVolatileBuffer() {
+    EAGL_DEPRECATED("RenderMethod::GetCurrentVolatileBuffer", "4.09.00", "RenderContextExtension::GetCurrentVolatileBuffer");
+}
+
+void RenderMethod::StartDataStuffing() {
+    EAGL_DEPRECATED("RenderMethod::StartDataStuffing", "4.09.00", "RenderContextExtension::StartDataStuffing(void *dest, unsigned int numbytes)");
+}
+
+void RenderMethod::StuffData() {
+    EAGL_DEPRECATED("RenderMethod::StuffData", "4.09.00", "RenderContextExtension::StuffData");
+}
+
+void RenderMethod::StopDataStuffing() {
+    EAGL_DEPRECATED("RenderMethod::StopDataStuffing", "4.09.00", "RenderContextExtension::StopDataStuffing");
+}
+
+// The same for these names, which read like the profiler's regions.
+void RenderMethod::UnknownProfile() {
+    PrintMessage(0, "Poly Submission");
+    PrintMessage(0, "State Changes");
+    PrintMessage(0, "Skinning");
+    PrintMessage(0, "Memory Flushing");
+    PrintMessage(0, "Use Texture");
+    PrintMessage(0, "Draw Setup");
+    PrintMessage(0, "Mem Copies");
+    PrintMessage(0, "Deferred Draws");
+}
+
 RenderMethod::RenderMethod(Draw function, char **names, int *sizes, char *label)
     : draw(function), fieldNames(names), fieldSizes(sizes), name(label), next(0) {
     next = EAGLInternal::gpRenderMethodList;

@@ -173,6 +173,8 @@ supplies them, only where the pool holds a value that no surviving function uses
 | A disabled message in `RenderContext::EndFrame` in `rendercontext.cpp` | `"ASSERT - external frame buffer address is out of bounds\n"`, among the strings of that function. |
 | `EAGLFont::UnknownProfile` in `fonteagl.cpp` | The strings `Start Font Draw`, `Draw Char`, `Draw Char Array` and `End Font Draw`, after the constants of `startdraw`. |
 | `ProfilerRegion::UnknownZero1`, `UnknownUnsigned` and `UnknownZero2` in `profiler_cmn.cpp` | A `0.0f`, an unsigned conversion constant and a `0.0f` at the end of the file's pool. |
+| `RenderMethod::InsertUserDraw`, `SetVolatileBufferSize`, `GetVolatileBufferHighWaterMark`, `ResetVolatileBufferHighWaterMark`, `GetCurrentVolatileBuffer`, `StartDataStuffing`, `StuffData` and `StopDataStuffing` in `rendermethod.cpp` | Their deprecation messages, which name them. |
+| `RenderMethod::UnknownProfile` in `rendermethod.cpp` | Eight names from `Poly Submission` to `Deferred Draws` after those messages. |
 | `ViewPort::UnknownSign` and `UnknownScale` in `viewport.cpp` | `0, -1, 1` and a second `1.0f` between the constants of the functions around them. |
 | `DynamicModel::UnknownIdentity`, `UnknownDisplayList`, `UnknownDrawName`, `UnknownUnsigned` and `UnknownSigned` in `model.cpp` | `1, 0`, the strings `DisplayList` and `Dynamic Model Draw`, and the two conversion constants. |
 | A disabled allocation in `DynamicModel::AddGeoPrim` in `model.cpp` | Its label, `"Dynamic Model DrawArray list"`, among the strings of that function. |

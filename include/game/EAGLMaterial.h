@@ -65,6 +65,16 @@ public:
     static void IncrementArray(GXAttr, int);
     static void IncrementArrays(int);
     static void SetArray(GXAttr,void*,unsigned char);
+    // Stand-ins, see rendermethod.cpp.
+    static void InsertUserDraw();
+    static void SetVolatileBufferSize();
+    static void GetVolatileBufferHighWaterMark();
+    static void ResetVolatileBufferHighWaterMark();
+    static void GetCurrentVolatileBuffer();
+    static void StartDataStuffing();
+    static void StuffData();
+    static void StopDataStuffing();
+    static void UnknownProfile();
 };
 }
 static inline GXColor WhiteColour() {

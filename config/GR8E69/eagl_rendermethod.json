@@ -22,7 +22,7 @@
     "include/stlport-containers",
     "include/game-containers"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "sections": [
     {
       "name": ".text",
@@ -32,7 +32,7 @@
     {
       "name": ".rodata",
       "address": "0x802bc8f0",
-      "size": 8
+      "size": 1072
     },
     {
       "name": ".data",
@@ -98,9 +98,20 @@
   "externals": {
     "GetCurrentVertex__Q24EAGL21GeoPrimStateExtensionRUiT1": "0x801df32c",
     "GXSetArray": "0x80244428",
+    "PrintMessage__4EAGLiPCce": "0x801e8890",
     "_12EAGLInternal.gpRenderMethodList": "0x802cdafc"
   },
-  "discarded_functions": [],
+  "discarded_functions": [
+    "InsertUserDraw__Q24EAGL12RenderMethod",
+    "SetVolatileBufferSize__Q24EAGL12RenderMethod",
+    "GetVolatileBufferHighWaterMark__Q24EAGL12RenderMethod",
+    "ResetVolatileBufferHighWaterMark__Q24EAGL12RenderMethod",
+    "GetCurrentVolatileBuffer__Q24EAGL12RenderMethod",
+    "StartDataStuffing__Q24EAGL12RenderMethod",
+    "StuffData__Q24EAGL12RenderMethod",
+    "StopDataStuffing__Q24EAGL12RenderMethod",
+    "UnknownProfile__Q24EAGL12RenderMethod"
+  ],
   "undefined_in_discarded_code": [],
   "original_file": "rendermethod.cpp",
   "original_file_index": 2624
