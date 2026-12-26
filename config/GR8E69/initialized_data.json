@@ -466,7 +466,6 @@
     ".sdata._Q26Realmc11GCInterface.mpNewTaskMsg": ["0x80451284", 4],
     ".sdata._Q26Realmc8GCDriver.mMounted": ["0x80451294", 4],
     ".sdata._Q26Realmc8GCDriver.mIsCardPresent": ["0x80451298", 4],
-    ".sdata._6Realmc.gTrcMsgBufferIndex": ["0x804512b0", 4],
     ".sdata.giPADStarted": ["0x804512b8", 4],
     ".sdata.OldCallBack": ["0x804512bc", 4],
     ".sdata.vblticks": ["0x804512c0", 4],

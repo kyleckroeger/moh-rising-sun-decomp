@@ -1,6 +1,6 @@
 {
-  "id": "locale_lifecycle",
-  "source": "src/memorycard/locale_lifecycle.cpp",
+  "id": "realmc_locale",
+  "source": "src/memorycard/locale.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
@@ -22,7 +22,18 @@
     {
       "name": ".text",
       "address": "0x80216988",
-      "size": 80
+      "size": 1180
+    },
+    {
+      "name": ".sdata",
+      "address": "0x804512b0",
+      "size": 4
+    },
+    {
+      "name": ".bss",
+      "address": "0x8040a398",
+      "size": 20480,
+      "type": 8
     },
     {
       "name": ".gnu.linkonce.d._vt.Q26Realmc6Locale",
@@ -43,14 +54,35 @@
       "address": "0x802169a4",
       "size": 52,
       "binding": 1
+    },
+    {
+      "name": "SetTrcFile__Q26Realmc6LocalePCv",
+      "address": "0x802169d8",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "GetString__Q26Realmc6LocaleiPce",
+      "address": "0x802169e0",
+      "size": 1044,
+      "binding": 1
+    },
+    {
+      "name": "GetWstrLength__Q26Realmc6LocalePCw",
+      "address": "0x80216df4",
+      "size": 48,
+      "binding": 1
     }
   ],
   "externals": {
-    "__builtin_delete": "0x801a8990"
+    "__builtin_delete": "0x801a8990",
+    "strlen": "0x80266b70",
+    "LOCALE_getstr": "0x80217378",
+    "atoi": "0x80264f14"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "locale.cpp",
   "original_file_index": 2948,
-  "evidence": "docs/research/card-support.md"
+  "sda_externals": []
 }

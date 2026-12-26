@@ -1,5 +1,5 @@
-// AI-assisted reconstruction; see docs/research/card-support.md.
-#include "RealmcLocale.h"
+// AI-assisted reconstruction from GR8E69 locale.cpp of the memory-card library: looking up and filling in message texts; see docs/research/card-support.md.
+#include "RealmcInterfaceImp.h"
 #include <stdarg.h>
 // Inferred: va_start written as a copy of the record __builtin_saveregs builds, so the copy is inline.
 #define VA_START(ap) (*(ap) = *(__va_list_tag *)__builtin_saveregs())
@@ -7,8 +7,14 @@ extern "C" unsigned int strlen(const char *);
 extern "C" int atoi(const char *);
 extern "C" unsigned short *LOCALE_getstr(const void *, int);
 namespace Realmc {
-extern unsigned short gTrcMsgBuffer[5][2048];
-extern int gTrcMsgBufferIndex;
+static unsigned short gTrcMsgBuffer[5][2048];
+static int gTrcMsgBufferIndex = 0;
+
+Locale::Locale() { file = 0; }
+Locale::~Locale() {}
+
+void Locale::SetTrcFile(const void *value) { file = value; }
+
 unsigned short *Locale::GetString(int id, char *signature, ...) {
     int count = signature ? strlen(signature) : 0;
     va_list values;
@@ -76,4 +82,11 @@ unsigned short *Locale::GetString(int id, char *signature, ...) {
     gTrcMsgBufferIndex = (gTrcMsgBufferIndex + 1) % 5;
     return gTrcMsgBuffer[slot];
 }
+
+// wchar_t is 32 bits wide here, though the texts are 16-bit: it scans pairs of letters.
+int Locale::GetWstrLength(const wchar_t *text) {
+    int length = 0;
+    if (text) while (*text++) length++;
+    return length;
 }
+} // namespace Realmc

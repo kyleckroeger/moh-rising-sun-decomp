@@ -9,7 +9,7 @@ No compiler flags changed.
 | Area | Units |
 | --- | --- |
 | Realmc card tasks, TRC state machines and driver | `gc_task_*`, `gc_trc_updates`, `gc_driver_*`, `gc_interface_*`, `mc_*` |
-| Realmc interface, locale and messages | `interfaceimp`, `blockcalculator`, `locale_string`, `message_options`, `device_constructors`, `mcdevice_init` |
+| Realmc interface, locale and messages | `interfaceimp`, `blockcalculator`, `realmc_locale`, `message_options`, `device_constructors`, `mcdevice_init` |
 | Sound scheduler, vehicle, vocal and dialogue events | `schedule_*`, `moh_*`, `soundman_entries`, `audio_azimuth_distance`, `sound_stream_fade` |
 | Mixer busses and EA sound driver | `mix_*`, `sound_snddrv`, `sound_salloc`, `sound_spktplay` |
 | Pathfinder music player, EA runtime, animation pools | `sound_path_*`, `ea_filesys_options_startup`, `real_exit_callbacks`, `eagl_anim_MemoryPoolManager` |
