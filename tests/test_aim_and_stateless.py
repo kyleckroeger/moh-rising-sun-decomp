@@ -209,10 +209,9 @@ class AimAndStateless(unittest.TestCase):
                             self.assertEqual(output[64:80] == b'\x55' * 16, masked)
 
     def test_stateless_vectors(self):
-        for entry, suffix, masks in [('EvalSQTfast', 'fast', (None, 5)),
-                                     ('EvalSQTMask', 'eval', (0, 1, 2, 5, 7))]:
+        for entry, masks in [('EvalSQTfast', (None, 5)), ('EvalSQTMask', (0, 1, 2, 5, 7))]:
             original = Run()
-            code = self.linked('eagl_anim_fn_stateless_f3_' + suffix)
+            code = self.linked('eagl_anim_FnStatelessF3')
             for mask in masks:
                 for lerp in (False, True):
                     with self.subTest(entry=entry, mask=mask, lerp=lerp):

@@ -10,7 +10,7 @@ from test_frontend_screens import addr, memory
 CHILD, PARENT, VT, OBJECT, HANDLE, MESH, OFFSET, LINKS = range(0x10020000, 0x100a0000, 0x10000)
 EFFECTS = [
     ("particlesystem", "15CParticleSystem", 256, 324),
-    ("meshparticle", "18MeshParticleSystem", 128, 220),
+    ("meshparticlesystem", "18MeshParticleSystem", 128, 220),
     ("projector", "10CProjector", 496, 560),
 ]
 
@@ -88,7 +88,7 @@ class EffectAttachments(unittest.TestCase):
     def test_parent_types_and_offsets(self):
         cases = ("static", "missing_node", "empty", "animated", "missing_joint", "no_model", "neither")
         for (unit, symbol, offset, matrix), case, relative in itertools.product(EFFECTS, cases, (False, True)):
-            native = ppc.ROOT / "build/reconstruction/units" / (unit + "_attach")
+            native = ppc.ROOT / "build/reconstruction/units" / unit
             if not (native / "compiled.elf").exists():
                 self.skipTest("Run tools/reconstruct.py first")
             with self.subTest(unit=unit, case=case, relative=relative):
