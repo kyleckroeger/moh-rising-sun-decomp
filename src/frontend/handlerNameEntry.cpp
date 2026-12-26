@@ -1,4 +1,9 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/frontend-online-menus.md.
+// HandlerNameEntry, the name entry screen: its buffer; see docs/Frontend.md.
+#include "FEString.h"
+#include "profile.h"
+#include <map>
+#include "FESimpleImage.h"
 #include "PackageHandlers.h"
 #include "GameSettings.h"
 #include "Shell.h"
@@ -88,3 +93,6 @@ int HandlerNameEntry::HandleEvent(unsigned int event, FEObject *object, unsigned
     HandlerVirtualKeyboard::HandleEvent(event, object, value);
     return 0;
 }
+
+char *HandlerNameEntry::GetMyString() { return text; }
+int HandlerNameEntry::GetStringLength() { return 9; }
