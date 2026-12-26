@@ -451,7 +451,7 @@ class LifecycleTests(unittest.TestCase):
 
     def test_package_commands(self):
         cases = [(codes, mask, priority, parent, ok) for codes, mask, priority, parent, ok in itertools.product([[1], [2], [3], [4], [8], [3, 1, 2, 4, 8], [0]], [0, 1, 2, 4, 8, 15], [-1, 0, 4], [0, 1], [0, 1]) if ok or not any(c & 3 == 3 for c in codes)]
-        self.cases('fengine_package_commands', cases, package_commands)
+        self.cases('frontend_FEngine', cases, package_commands)
 
     def test_pads(self):
         rng = random.Random(0x8004d7dc)
@@ -465,12 +465,12 @@ class LifecycleTests(unittest.TestCase):
         cases += [(before, after, times, 15, 1, obj, pkg, 1, 0, 0, 1, 0)
                   for (before, after), times, obj, pkg in itertools.product(
                       mixed, [(0, 0, 0, 0), (119, 120, 319, 320), (320, 319, 120, 119)], [0, 1], [0, 1])]
-        self.cases('fengine_pads', cases, pads)
+        self.cases('frontend_FEngine', cases, pads)
 
     def test_mouse(self):
         rng = random.Random(0x8004e3f0)
         cases = [tuple(rng.choice(xs) for xs in [[0, 1, 2, 3], [0, 1, 2, 3], [0, 1], [0, 1], [0, 1], [0, 1], [0, 1, 2], [0, 1], [0, 1]]) for _ in range(160)]
-        self.cases('fengine_mouse', cases, mouse_input)
+        self.cases('frontend_FEngine', cases, mouse_input)
 
     def test_object_update(self):
         rng = random.Random(0x8005158c)
@@ -480,14 +480,14 @@ class LifecycleTests(unittest.TestCase):
     def test_engine_update(self):
         cases = [(1, 1, m, dt, stop, q, hold) for m, dt, stop, q, hold in itertools.product([0, 1], [-5, 0, 20, 43], [0, 1], [0, 1], [0, 1])]
         cases += [(run, inp, 1, 43, 0, 0, 1) for run, inp in [(0, 0), (0, 1), (1, 0)]]
-        self.cases('fengine_update', cases, engine_update)
+        self.cases('frontend_FEngine', cases, engine_update)
 
     def test_responses(self):
         ids = [0, 1, 2, 3, *range(0x100, 0x109), *range(0x200, 0x205), *range(0x2c0, 0x2c3), 0x300, 0x301, 0x500, 0x777]
-        self.cases('fengine_responses', itertools.product(ids, [0, 1, 7], [0, 1], [0, 42], [0, 0x85]), responses)
+        self.cases('frontend_FEngine', itertools.product(ids, [0, 1, 7], [0, 1], [0, 42], [0, 0x85]), responses)
 
     def test_push_package(self):
-        self.cases('fengine_push_package', itertools.product(['idle', 'basename', 'no_data', 'load_fail', 'localize_fail', 'loaded'], [0, 1], ['menu', 'fe/menu', 'fe\\menu']), push_package)
+        self.cases('frontend_FEngine', itertools.product(['idle', 'basename', 'no_data', 'load_fail', 'localize_fail', 'loaded'], [0, 1], ['menu', 'fe/menu', 'fe\\menu']), push_package)
 
     def test_lifetime(self):
         self.cases('frontend_FEPackage', itertools.product([0, 1], [0, 1], [2, 3]), lifetime)

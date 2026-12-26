@@ -140,11 +140,11 @@ the table keeps the original measurements.
 | --- | ---: | ---: | ---: | ---: |
 | `frontend_FEButtonMap` | 2 | 820 | 62.69% | 654 |
 | `frontend_FELocalizer` | 1 | 960 | 80.77% | 751 |
-| `fengine_mouse` | 1 | 1,440 | 85.29% | 1,269 |
-| `fengine_package_commands` | 1 | 728 | 78.23% | 549 |
-| `fengine_pads` | 1 | 3,092 | 29.78% | 2,725 |
-| `fengine_responses` | 1 | 1,172 | 83.14% | 946 |
-| `fengine_update` | 1 | 752 | 84.04% | 618 |
+| `frontend_FEngine` | 1 | 1,440 | 85.29% | 1,269 |
+| `frontend_FEngine` | 1 | 728 | 78.23% | 549 |
+| `frontend_FEngine` | 1 | 3,092 | 29.78% | 2,725 |
+| `frontend_FEngine` | 1 | 1,172 | 83.14% | 946 |
+| `frontend_FEngine` | 1 | 752 | 84.04% | 618 |
 | `frontend_FEPackage` | 2 | 628 | 97.22% | 175 |
 | `frontend_FEPackage` | 1 | 1,144 | 95.02% | 90 |
 | `frontend_FEPackageReader` | 1 | 2,132 | 33.18% | 1,855 |

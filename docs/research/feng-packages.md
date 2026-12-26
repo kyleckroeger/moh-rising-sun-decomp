@@ -20,7 +20,7 @@ treated as leads. Bulk exports, original bytes and compiled objects stay ignored
 
 ## Render follow-up
 
-[`FEngine::Render`](../../src/frontend/fengine_render.cpp) now matches and
+[`FEngine::Render`](../../src/frontend/FEngine.cpp) now matches and
 links all 332 bytes at `0x8004e990`. It takes the addresses of the sorter and
 its entry array before the package callback. The count passed to
 `RenderObjectList` comes from the sorter after collection and sorting.
@@ -106,7 +106,7 @@ Several behaviors are deliberately preserved:
   check. Release drains the same lists as the original; it does not drain the
   command queue. Library unload keeps callback and shutdown ordering.
 
-[`FEngine::RenderObject`](../../src/frontend/fengine_render_object.cpp) at
+[`FEngine::RenderObject`](../../src/frontend/FEngine.cpp) at
 `0x8004ecac` now links all 252 bytes. The corner and projected vector start
 at stack offsets 8 and 24. The sort key passes through a float store and
 integer load at offset 40. The preceding `RenderGroup` also uses 16-byte
@@ -184,10 +184,10 @@ the table keeps the original measurements.
 | `frontend_FELocalizer` | 3 | 440 | 41.14% | 222 |
 | `frontend_FELocalizer` | 2 | 200 | 73.90% | 100 |
 | `felocale_readstring` | 1 | 288 | 82.62% | 186 |
-| `fengine_record_marker` | 1 | 80 | 79.50% | 7 |
-| `fengine_release` | 1 | 420 | 67.67% | 351 |
-| `fengine_render` | 1 | 332 | 91.86% | 270 |
-| `fengine_render_object` | 1 | 252 | 74.60% | 174 |
+| `frontend_FEngine` | 1 | 80 | 79.50% | 7 |
+| `frontend_FEngine` | 1 | 420 | 67.67% | 351 |
+| `frontend_FEngine` | 1 | 332 | 91.86% | 270 |
+| `frontend_FEngine` | 1 | 252 | 74.60% | 174 |
 | `frontend_FEObject` | 1 | 40 | 64.00% | 38 |
 | `frontend_FEObject` | 2 | 740 | 80.63% | 530 |
 | `frontend_FEObject` | 1 | 856 | 54.04% | 693 |

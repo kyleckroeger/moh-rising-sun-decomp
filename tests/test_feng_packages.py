@@ -558,7 +558,7 @@ class FEngPackages(unittest.TestCase):
         self.cases("frontend_FEMessageResponse", [(ids, start) for ids in [[0x300], [0x300, 0, 0x500, 0x501], [0x301, 0x300, 0x500, 0x501, 0x501], [0x300, 0, 0]] for start in range(len(ids))], branch)
 
     def test_marker(self):
-        self.cases("fengine_record_marker", [0, 1, 15, 16], marker)
+        self.cases("frontend_FEngine", [0, 1, 15, 16], marker)
 
     def test_close(self):
         self.cases("frontend_FEObject", itertools.product([0, 1, -1, float("nan")], [0, 1, -1, float("nan")], [0, 0.5, 1, -1]), close)
@@ -567,11 +567,11 @@ class FEngPackages(unittest.TestCase):
         self.cases("frontend_FETypes", itertools.product([(0, 1, 2, 3), (255, 128, 64, 0), (-1, -2, 300, -400)], repeat=2), color)
 
     def test_unload(self):
-        self.cases("fengine_unload_library", itertools.product([0, 1], [0, 1], [False, True]), unload)
+        self.cases("frontend_FEngine", itertools.product([0, 1], [0, 1], [False, True]), unload)
 
     def test_render_object(self):
         depths = [-1, -0.0, 0.0, 1, 1.25, float("inf"), float("nan")]
-        self.cases("fengine_render_object", itertools.product([0, 1], depths, [0, 2, 1023]), render_object)
+        self.cases("frontend_FEngine", itertools.product([0, 1], depths, [0, 2, 1023]), render_object)
 
     def test_track_update(self):
         self.cases("frontend_FEPackage", itertools.product([0, 1], [0, 1], [0, 4], [0, 0x80], [0, 0x1800000], [0, 3]), track_update)
@@ -607,10 +607,10 @@ class FEngPackages(unittest.TestCase):
         self.cases("frontend_FEPackageReader", itertools.product(["missing", "empty", "targets"], [0, 1, 3]), message_targets)
 
     def test_render(self):
-        self.cases("fengine_render", itertools.product([0, 1, 2], [0, 1]), render)
+        self.cases("frontend_FEngine", itertools.product([0, 1, 2], [0, 1]), render)
 
     def test_release(self):
-        self.cases("fengine_release", [0, 1, 2], release)
+        self.cases("frontend_FEngine", [0, 1, 2], release)
 
     def test_type_fields(self):
         self.cases("fetypenode_fields", itertools.product(["offsets", "find", "default", "add"], [0, 1, 3]), type_fields)

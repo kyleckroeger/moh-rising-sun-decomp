@@ -1,0 +1,387 @@
+{
+  "id": "frontend_FEngine",
+  "source": "src/frontend/FEngine.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8004c8c0",
+      "size": 14004
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80297b50",
+      "size": 360
+    },
+    {
+      "name": ".data",
+      "address": "0x802c1738",
+      "size": 196
+    }
+  ],
+  "functions": [
+    {
+      "name": "__7FEngine",
+      "address": "0x8004c8c0",
+      "size": 348,
+      "binding": 1
+    },
+    {
+      "name": "_._7FEngine",
+      "address": "0x8004ca1c",
+      "size": 164,
+      "binding": 1
+    },
+    {
+      "name": "ReleaseAll__7FEngine",
+      "address": "0x8004cac0",
+      "size": 420,
+      "binding": 1
+    },
+    {
+      "name": "SetNumJoyPads__7FEngineUc",
+      "address": "0x8004cc64",
+      "size": 228,
+      "binding": 1
+    },
+    {
+      "name": "ResetJoyPad__7FEngine",
+      "address": "0x8004cd48",
+      "size": 68,
+      "binding": 1
+    },
+    {
+      "name": "GetCombinedJoyPadActiveMask__C7FEngine",
+      "address": "0x8004cd8c",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "SetExecution__7FEngineb",
+      "address": "0x8004cdcc",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "LoadPackage__7FEnginePCvb",
+      "address": "0x8004cdf4",
+      "size": 132,
+      "binding": 1
+    },
+    {
+      "name": "UnloadPackage__7FEngineP9FEPackage",
+      "address": "0x8004ce78",
+      "size": 412,
+      "binding": 1
+    },
+    {
+      "name": "UnloadLibraryPackage__7FEngineP9FEPackage",
+      "address": "0x8004d014",
+      "size": 200,
+      "binding": 1
+    },
+    {
+      "name": "PushPackage__7FEnginePCcUcUl",
+      "address": "0x8004d0dc",
+      "size": 460,
+      "binding": 1
+    },
+    {
+      "name": "AddToIdleList__7FEngineP9FEPackage",
+      "address": "0x8004d2a8",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "FindIdlePackage__C7FEnginePCc",
+      "address": "0x8004d2d4",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "GetFirstLibrary__C7FEngine",
+      "address": "0x8004d2f8",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AddToLibraryList__7FEngineP9FEPackage",
+      "address": "0x8004d300",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "RemoveFromLibraryList__7FEngineP9FEPackage",
+      "address": "0x8004d32c",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "FindLibraryPackage__C7FEngineUl",
+      "address": "0x8004d350",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "FindObject__C7FEngineUlPCc",
+      "address": "0x8004d3b0",
+      "size": 128,
+      "binding": 1
+    },
+    {
+      "name": "FindObject__C7FEnginePCcT1",
+      "address": "0x8004d430",
+      "size": 68,
+      "binding": 1
+    },
+    {
+      "name": "StartCheckMovieDemoScreen__7FEngine",
+      "address": "0x8004d474",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "CheckMovieDemoScreen__7FEnginePc",
+      "address": "0x8004d480",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "Update__7FEnginel",
+      "address": "0x8004d4ec",
+      "size": 752,
+      "binding": 1
+    },
+    {
+      "name": "ProcessPadsForPackage__7FEngineP9FEPackage",
+      "address": "0x8004d7dc",
+      "size": 3092,
+      "binding": 1
+    },
+    {
+      "name": "ProcessMouseForPackage__7FEngineP9FEPackage",
+      "address": "0x8004e3f0",
+      "size": 1440,
+      "binding": 1
+    },
+    {
+      "name": "Render__7FEngine",
+      "address": "0x8004e990",
+      "size": 332,
+      "binding": 1
+    },
+    {
+      "name": "RenderGroup__7FEngineP7FEGroupR9FEMatrix4T2Us",
+      "address": "0x8004eadc",
+      "size": 464,
+      "binding": 1
+    },
+    {
+      "name": "RenderObject__7FEngineP8FEObjectR9FEMatrix4Us",
+      "address": "0x8004ecac",
+      "size": 252,
+      "binding": 1
+    },
+    {
+      "name": "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul",
+      "address": "0x8004eda8",
+      "size": 208,
+      "binding": 1
+    },
+    {
+      "name": "SendMessageToGame__7FEngineUlP8FEObjectP9FEPackageUl",
+      "address": "0x8004ee78",
+      "size": 68,
+      "binding": 1
+    },
+    {
+      "name": "QueuePackageSwitch__7FEnginePCcP9FEPackage",
+      "address": "0x8004eebc",
+      "size": 156,
+      "binding": 1
+    },
+    {
+      "name": "QueuePackagePush__7FEnginePCcP9FEPackageUl",
+      "address": "0x8004ef58",
+      "size": 160,
+      "binding": 1
+    },
+    {
+      "name": "QueuePackagePop__7FEngineP9FEPackage",
+      "address": "0x8004eff8",
+      "size": 132,
+      "binding": 1
+    },
+    {
+      "name": "QueuePackageUserTransfer__7FEngineP9FEPackagebUl",
+      "address": "0x8004f07c",
+      "size": 144,
+      "binding": 1
+    },
+    {
+      "name": "ProcessMessageQueue__7FEngine",
+      "address": "0x8004f10c",
+      "size": 868,
+      "binding": 1
+    },
+    {
+      "name": "ProcessListBoxResponses__7FEngineP8FEObjectP9FEPackageUl",
+      "address": "0x8004f470",
+      "size": 172,
+      "binding": 1
+    },
+    {
+      "name": "ProcessCodeListBoxResponses__7FEngineP8FEObjectP9FEPackageUl",
+      "address": "0x8004f51c",
+      "size": 172,
+      "binding": 1
+    },
+    {
+      "name": "ProcessObjectMessage__7FEngineP8FEObjectP9FEPackageUlUl",
+      "address": "0x8004f5c8",
+      "size": 160,
+      "binding": 1
+    },
+    {
+      "name": "ProcessGlobalMessage__7FEngineP9FEPackageUlUl",
+      "address": "0x8004f668",
+      "size": 88,
+      "binding": 1
+    },
+    {
+      "name": "ProcessResponses__7FEngineP17FEMessageResponseP8FEObjectP9FEPackageUl",
+      "address": "0x8004f6c0",
+      "size": 1172,
+      "binding": 1
+    },
+    {
+      "name": "ProcessPackageCommands__7FEngine",
+      "address": "0x8004fb54",
+      "size": 728,
+      "binding": 1
+    },
+    {
+      "name": "RecordLastPackageButton__7FEngineUlUl",
+      "address": "0x8004fe2c",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "RecallLastPackageButton__7FEngineUl",
+      "address": "0x8004fe9c",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "RecordPackageMarker__7FEnginePCc",
+      "address": "0x8004fecc",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "RecallPackageMarker__7FEngine",
+      "address": "0x8004ff1c",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "ClearPackageMarkers__7FEngine",
+      "address": "0x8004ff4c",
+      "size": 40,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__7FEMouse": "0x8004c6e4",
+    "_vt.9FEMinList": "0x802e1180",
+    "_vt.6FEList": "0x802e1218",
+    "memset": "0x80266778",
+    "Startup__9FETypeLib": "0x800561f8",
+    "Purge__9FEMinList": "0x802780a4",
+    "__builtin_delete": "0x801a8990",
+    "Shutdown__9FEPackageP15FEGameInterface": "0x8005108c",
+    "RemovePackage__13FEPackageListP9FEPackage": "0x8005215c",
+    "RemHead__9FEMinList": "0x80049878",
+    "__builtin_vec_delete": "0x801a89b0",
+    "DWI_alloc": "0x801a8670",
+    "__8FEJoyPad": "0x80047ba8",
+    "__15FEPackageReader": "0x800521d8",
+    "Load__15FEPackageReaderPCvP15FEGameInterfaceP7FEnginebN24": "0x80052264",
+    "_._15FEPackageReader": "0x80052208",
+    "RemNode__9FEMinListP9FEMinNode": "0x800497fc",
+    "strlen": "0x80266b70",
+    "_vt.18PackageInitStateCB": "0x802e1328",
+    "_vt.16FEObjectCallback": "0x802e1120",
+    "ForAllObjects__9FEPackageR16FEObjectCallback": "0x800511a0",
+    "AddPackage__13FEPackageListP9FEPackage": "0x80052044",
+    "AddNode__9FEMinListP9FEMinNodeT1": "0x80049790",
+    "FindNode__C6FEListPCc": "0x80049980",
+    "FEHashUpper__FPCc": "0x800499a4",
+    "FindObjectByHash__9FEPackageUl": "0x80051274",
+    "strcmp": "0x802669b4",
+    "Update__7FEMouseR11FEMouseInfoUl": "0x8004c744",
+    "Update__8FEJoyPadUlUl": "0x80047c00",
+    "DecrementHold__8FEJoyPadUlUl": "0x80047d38",
+    "_9FEPackage.uHoldDirtyFlags": "0x802c1808",
+    "Update__9FEPackageP7FEnginel": "0x80051be8",
+    "WasPressed__8FEJoyPadUl": "0x80047c58",
+    "WasReleased__8FEJoyPadUl": "0x80047d08",
+    "WasHeld__8FEJoyPadUl": "0x80047c8c",
+    "HeldFor__8FEJoyPadUl": "0x80047cbc",
+    "FindResponse__C8FEObjectUl": "0x800507e0",
+    "FindResponse__9FEPackageUl": "0x800510d4",
+    "FEDirection_Message": "0x802c16f8",
+    "FindResponse__C17FEMessageResponseUl": "0x8004c444",
+    "GetButtonFrom__11FEButtonMapP8FEObjectlP15FEGameInterface16FEButtonWrapMode": "0x80045870",
+    "SetCurrentButton__9FEPackageP7FEngineP8FEObjectb": "0x80051c44",
+    "WasPressed__7FEMouseUs": "0x8004c7e4",
+    "WasReleased__7FEMouseUs": "0x8004c890",
+    "WasHeld__7FEMouseUs": "0x8004c818",
+    "HeldFor__7FEMouseUs": "0x8004c848",
+    "Identify__9FEMatrix4": "0x8004bb2c",
+    "SortObjects__t14FEObjectSorter1i1024": "0x802783b0",
+    "GetMatrix__12FEQuaternionP9FEMatrix4": "0x8004ba68",
+    "FEMultMatrix__FP9FEVector3PC9FEMatrix4PC9FEVector3": "0x8004be00",
+    "FEMultMatrix__FP9FEMatrix4PC9FEMatrix4T1": "0x8004bb80",
+    "__as__9FEVector3RC9FEVector3": "0x802782c8",
+    "_vt.13FEMessageNode": "0x802e1260",
+    "__6FENode": "0x8004966c",
+    "_vt.16FEPackageCommand": "0x802e1278",
+    "SetName__6FENodePCc": "0x80049700",
+    "GetMessageTargets__9FEPackageUl": "0x8004c69c",
+    "ScrollSelection__9FEListBoxll": "0x80049ff4",
+    "ScrollSelection__13FECodeListBoxll": "0x80046830",
+    "FindScript__C8FEObjectUl": "0x80050428",
+    "SetCurrentScript__8FEObjectP8FEScript": "0x800507b4",
+    "FindObjectByGUID__9FEPackageUl": "0x800512c8",
+    "FindConditionBranchTarget__C17FEMessageResponseUl": "0x8004c488",
+    "g_inputMgr": "0x803077c4",
+    "ReplaceParentLinks__13FEPackageListPC9FEPackageT1": "0x800521ac",
+    "GetPortNum__C14CDeviceManagerUc": "0x800d6840",
+    "strcpy": "0x80266a7c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "FEngine.cpp",
+  "original_file_index": 313
+}
