@@ -11,8 +11,8 @@ from test_sound_controls import Run, memory, native
 from comparisons import function_bytes
 from project_build import validate_object, verify_unit
 
-SLOTS = dict(color=8, texture1=12, texture1_env=13, texture1_lightmap=14,
-             texture2=14, texture2_env=14, texture2_lightmap=16, falloff_texture1_env=12)
+SLOTS = dict(color=8, texture1=12, texture1envmap=13, texture1lightmap=14,
+             texture2=14, texture2envmap=14, texture2lightmap=16, falloff_texture1envmap=12)
 DATA, STATE, PARAMS, LIGHTS, INDICES = [0x10100000 + i * 0x10000 for i in range(5)]
 
 
@@ -78,19 +78,19 @@ class LightingRun(Run):
 class PointLighting(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        if not all((native('eagl_cpt_' + key)/'compiled.elf').exists() for key in SLOTS):
+        if not all((native('eagl_moh3_cpt_' + key)/'compiled.elf').exists() for key in SLOTS):
             raise unittest.SkipTest('Build the CPT material sources first')
         _, ppc.original = ppc.load_target()
         ppc.symbols = {s['name']: s for s in ppc.original.symbols() if s['section']}
         config = ppc.ROOT / 'config/GR8E69'
-        cls.units = {key: json.loads((config / f'eagl_cpt_{key}.json').read_text()) for key in SLOTS}
+        cls.units = {key: json.loads((config / f'eagl_moh3_cpt_{key}.json').read_text()) for key in SLOTS}
 
     def test_material_blocks(self):
         self.assertEqual(sum(u['functions'][1]['size'] for u in self.units.values()), 23636)
         for unit in self.units.values():
             with self.subTest(unit=unit['id']):
                 path = native(unit['id'])
-                unlit, lit = unit['functions']
+                unlit, lit = unit['functions'][:2]
                 self.assertTrue(unlit['name'].startswith('CompBlock003'))
                 self.assertTrue(lit['name'].startswith('CompBlock004'))
                 start = int(lit['address'], 16)

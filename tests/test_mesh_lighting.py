@@ -9,9 +9,15 @@ import test_explosion_grenade as ppc
 from test_sound_controls import Run, memory, native
 from project_build import validate_object, verify_unit
 
-MATERIALS = ('color_slots', 'texture1', 'texture2', 'texture1_lightmap',
-             'texture2_lightmap', 'texture1_env', 'texture2_env', 'falloff_texture1_env')
+MATERIALS = ('color', 'texture1', 'texture2', 'texture1lightmap',
+             'texture2lightmap', 'texture1envmap', 'texture2envmap', 'falloff_texture1envmap')
 DATA, STATE, PARAMS, LIGHTS = [0x10100000 + i * 0x10000 for i in range(4)]
+
+
+def lit_function(unit):
+    """The block that uploads the lights, one of the functions of the material's file."""
+    function, = [f for f in unit['functions'] if f['name'].startswith('CompBlock004')]
+    return function
 
 
 def exercise(r, unit, mask):
@@ -43,14 +49,14 @@ def exercise(r, unit, mask):
     r.at('GXLoadLightObjImm', lambda: r.tracecall('load', r.rr(4)))
     r.at('GXSetChanCtrl', lambda: r.tracecall('mask', r.rr(7)))
     r.at('GXCallDisplayList', lambda: r.tracecall('display'))
-    r.call(unit['functions'][0]['name'], DATA, STATE)
+    r.call(lit_function(unit)['name'], DATA, STATE)
     return r.trace
 
 
 class MeshLighting(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.names = ['eagl_msh_' + material + '_lit' for material in MATERIALS]
+        cls.names = ['eagl_moh3_msh_' + material for material in MATERIALS]
         if not all((native(name) / 'compiled.elf').exists() for name in cls.names):
             raise unittest.SkipTest('Build the mesh-lighting sources first')
         _, ppc.original = ppc.load_target()
@@ -60,17 +66,16 @@ class MeshLighting(unittest.TestCase):
 
     def test_complete_outputs_and_target_extent(self):
         self.assertEqual(len(self.units), 8)
-        self.assertEqual(sum(f['size'] for u in self.units for f in u['functions']), 27264)
+        self.assertEqual(sum(lit_function(u)['size'] for u in self.units), 27264)
         for unit in self.units:
             with self.subTest(unit=unit['id']):
                 work = native(unit['id'])
-                self.assertEqual(len(unit['functions']), 1)
-                self.assertEqual(unit['functions'][0]['binding'], 0)
+                self.assertEqual(lit_function(unit)['binding'], 0)
                 validate_object(ppc.Elf32((work / 'compiled.o').read_bytes()), unit)
                 linked = ppc.Elf32((work / 'compiled.elf').read_bytes())
                 blobs = verify_unit(ppc.original, linked, unit)
-                self.assertEqual([(b['section'], b['size']) for b in blobs],
-                                 [('.text', unit['functions'][0]['size']), ('.rodata', 16)])
+                self.assertEqual([(b['section'], b['size']) for b in blobs if b['section'] in ('.text', '.rodata', '.data')],
+                                 [(s['name'], s['size']) for s in unit['sections'] if s['name'] in ('.text', '.rodata', '.data')])
 
     @unittest.skipUnless(ppc.Uc, 'Install Unicorn to run PowerPC checks')
     def test_all_light_masks(self):
