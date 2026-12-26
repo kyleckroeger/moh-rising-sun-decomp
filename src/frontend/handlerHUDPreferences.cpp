@@ -1,4 +1,12 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/frontend-options-handlers.md.
+#include "FEString.h"
+#include "profile.h"
+#include <map>
+#include "DwiContainers.h"
+#include "Sphere.h"
+#include "GameObjects.h"
+#include "FESimpleImage.h"
+#include "FEImage.h"
 #include "PackageHandlers.h"
 #include "GameSettingsViews.h"
 
