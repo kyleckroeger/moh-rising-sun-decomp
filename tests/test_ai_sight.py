@@ -52,7 +52,7 @@ class AISight(unittest.TestCase):
             self.assertEqual(r.trace, expected)
             self.assertEqual(result, enabled and visible)
 
-        self.check("ai_AISoldierLook", [(0, 1), (1, 0), (1, 1)], run)
+        self.check("ai_AISoldierObject", [(0, 1), (1, 0), (1, 1)], run)
 
     def test_tank_status(self):
         def run(r, health, expected):

@@ -293,7 +293,7 @@ component parallel to the line of sight and adds the minimum offset.
 An alert updates that minimum and clears both flags. The original
 `UpdatePostionOffsetMin` spelling is retained.
 
-[CAISoldierObject::ChooseTarget](../src/ai/AISoldierChooseTarget.cpp) matches
+[CAISoldierObject::ChooseTarget](../src/ai/AISoldierObject.cpp) matches
 all 1,384 bytes. Evaluating the eligibility checks as an argument to an inline
 scoring helper keeps the target copies alive through the call. Scoping the
 registered record to each loop iteration lets the compiler reuse its stack

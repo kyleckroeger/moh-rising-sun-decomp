@@ -108,7 +108,7 @@ class AILifetimes(unittest.TestCase):
 
     def test_soldier(self):
         for active in (True, False):
-            _, owners, counts, first, calls, current = self.check('SoldierLifetime', soldier, active)
+            _, owners, counts, first, calls, current = self.check('AISoldierObject', soldier, active)
             self.assertEqual(owners, [OBJ] * 11)
             self.assertEqual(counts, [4, 5, 7, 10])
             self.assertEqual(first, [3144, 3176, 3248, 3440, 3488])

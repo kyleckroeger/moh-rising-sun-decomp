@@ -228,4 +228,4 @@ class AimAndSelection(unittest.TestCase):
             self.assertEqual(r.trace, [('ai', OTHER), ('ai', OTHER), ('script', SCRIPT)])
             return r.trace
 
-        self.check('ai_AISoldierChooseTarget', execute)
+        self.check('ai_AISoldierObject', execute)
