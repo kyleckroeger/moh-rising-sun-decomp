@@ -41,7 +41,7 @@ class SceneCleanup(unittest.TestCase):
                 self.assertEqual(r.trace, [('_._13CStaticObject', OBJ, 0)])
             return r.trace, memory(r, OBJ, 0xc00)
 
-        for name, unit in (('17CAttachableObject', 'scene_attachobject'), ('11CTankObject', 'scene_TankDestructor')):
+        for name, unit in (('17CAttachableObject', 'scene_attachobject'), ('11CTankObject', 'scene_Tank_object')):
             for flags in (0, 3):
                 with self.subTest(name=name, flags=flags):
                     self.check(unit, run)

@@ -777,7 +777,7 @@ of any non-default argument are hypotheses.
   embeds a dummy script node and starts with an identity roll quaternion.
 
 The two adjacent out-of-line destructors of `CAttachableObject` ([attachobject.cpp](../src/scene/attachobject.cpp))
-and `CTankObject` ([TankDestructor.cpp](../src/scene/TankDestructor.cpp))
+and `CTankObject` ([Tank_object.cpp](../src/scene/Tank_object.cpp))
 at `0x80283674` and `0x802836b0` verify 60 and 104 code bytes respectively.
 They restore both the primary table and the `IGameObject` table at +0x3c.
 The tank also restores the two sphere members' `IVolume` tables at +0xb90

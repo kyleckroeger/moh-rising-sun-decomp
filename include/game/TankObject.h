@@ -2,7 +2,9 @@
 // weapon slots. Slot order from the original table at 0x802e58b0; member names are descriptive.
 #ifndef GAME_TANK_OBJECT_H
 #define GAME_TANK_OBJECT_H
-#pragma interface // AttachableTankDestructors.cpp emits the table and the weak destructor.
+#ifndef GAME_WHOLE_FILE
+#pragma interface
+#endif
 #include "HierObject.h"
 #include "AIDoodad.h"
 #include "Sphere.h"
@@ -10,7 +12,7 @@ class CAITankObject;
 class CTankObject : public CHierObject {
   public:
     CTankObject();
-    virtual ~CTankObject() {} // The original's copy is weak.
+    // No destructor is declared: the original's copy is weak in a file that owns the table, so it is the compiler's own.
     virtual void BeginUpdate(float);
     virtual void UpdateAI(float);
     virtual void AttemptUpdate(float);
@@ -29,6 +31,13 @@ class CTankObject : public CHierObject {
     int AddWeapon(int, int);
     void MapWeaponSlot(int, int);
     void FireSubObject(int);
+    // The names are inferred, the last two words Frontline's. Tank_object.cpp emits every inline member of the class, and
+    // its constants hold four 1.0f there; copying a vector stores one. CAITankObject::Update and
+    // BIFunc_HierObjectGetAimAngle use these.
+    void SetAimTarget(const CVector3 &target) { aimTarget = target; }
+    void SetAltAimTarget(const CVector3 &target) { altAimTarget = target; }
+    void GetAimTarget(CVector3 &target) const { target = aimTarget; }
+    void GetAltAimTarget(CVector3 &target) const { target = altAimTarget; }
 
     CAITankDoodad aiDoodad;  // +0xb40
     CAITankObject *aiObject; // +0xb4c
@@ -38,7 +47,8 @@ class CTankObject : public CHierObject {
     CWeapon *weapons[3];     // +0xb78; loops in CleanUp and BeginUpdate cover three.
     unsigned char unknown_b84[0xb90 - 0xb84];
     CVolSphere localSphere, worldSphere; // +0xb90
-    CVector3 field_bd0, field_be0;
+    CVector3 aimTarget;    // +0xbd0
+    CVector3 altAimTarget; // +0xbe0
 };
 typedef char TankObjectSizeCheck[sizeof(CTankObject) == 0xbf0 ? 1 : -1];
 #endif

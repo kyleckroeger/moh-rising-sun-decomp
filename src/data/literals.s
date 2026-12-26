@@ -174,7 +174,7 @@ pool_\address:
     pool \addr, BadAlloc, CharacterTypes
 .endr
 
-.irp addr, 8029ffe8, 802a99b8, 802ac558
+.irp addr, 802a99b8, 802ac558
     pool \addr, BadAlloc, Memory, Sphere, Buffer, MorphOps, Frustum, RightHand, CrcHeader
 .endr
 

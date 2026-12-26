@@ -31,13 +31,6 @@ void CAITankObject::PreUpdate() {
     CAIObject::PreUpdate();
 }
 
-// HierObjectGetAimAngle reads the same two tank vectors.
-struct TankAimView {
-    char unknown[3024];
-    CVector3 standard;
-    CVector3 alternate;
-};
-
 static inline bool ShouldAim(CAIObject *ai) {
     if (!ai->targeting.GetTarget().aiObject)
         return false;
@@ -65,8 +58,8 @@ void CAITankObject::Update(float dt) {
     }
     UpdateStatus();
     if (ShouldAim(this)) {
-        ((TankAimView *)tankNode)->standard = targeting.targetMotion.value;
-        ((TankAimView *)tankNode)->alternate = targeting.modifiedPosition;
+        ((CTankObject *)tankNode)->SetAimTarget(targeting.targetMotion.value);
+        ((CTankObject *)tankNode)->SetAltAimTarget(targeting.modifiedPosition);
     }
 }
 

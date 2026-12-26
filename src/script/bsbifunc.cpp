@@ -7465,9 +7465,9 @@ void BIFunc_HierObjectGetAimAngle(int **stack, void *object) {
     ISceneNode *sub = (ISceneNode *)tank->GetSubObject(index);
     sub->GetPosition(position);
     if (alternate)
-        target = tank->field_be0;
+        tank->GetAltAimTarget(target);
     else
-        target = tank->field_bd0;
+        tank->GetAimTarget(target);
     target.z += height;
     sub->GetRightward(rightward);
     if (tilt) {

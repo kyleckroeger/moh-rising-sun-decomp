@@ -18,7 +18,7 @@ PROMOTED = {
     "script_bsbifunc": "script_bsbifunc",
     "scene_static_init": "scene_StaticObjectInit",
     "scene_static_anim_attempt": "scene_StaticObjectMotionAttempt",
-    "scene_tank_add_weapon": "scene_TankObjectAddWeapon",
+    "scene_tank_add_weapon": "scene_Tank_object",
 }
 
 
