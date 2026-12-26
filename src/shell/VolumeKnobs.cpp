@@ -1,16 +1,14 @@
-// A fragment of the original VolumeKnobs.cpp: the two volume sliders. Names come from the symbol table;
-// which knob is which follows SoundGetVolumes's parameter names, themselves inferred.
+// VolumeKnobs.cpp: the two volume sliders. Names come from the symbol table; which knob is which follows
+// SoundGetVolumes's parameter names, themselves inferred.
+#include "FEString.h"
+#include "FESimpleImage.h"
+#include "profile.h"
+#include <map>
+#include "VolumeKnobs.h"
+#include "ShellManager.h"
+
 void SoundGetVolumes(float &, float &);
 void SoundSetVolumes(float, float);
-
-#include "VolumeKnobs.h"
-enum EShellSoundType { ShellSoundUnknown6 = 6, ShellSoundUnknown7 = 7 };
-
-class ShellManager {
-  public:
-    void PlayShellSound(EShellSoundType);
-};
-extern ShellManager g_Shell;
 
 void CVolumeKnobs::Setup(EVolumeKnob knob, FEObject *object) {
     float sfx, music;
@@ -34,7 +32,7 @@ void CVolumeKnobs::Increase(EVolumeKnob knob) {
     if (!(*volume <= 1.0f))
         *volume = 1.0f;
     else
-        g_Shell.PlayShellSound(ShellSoundUnknown6);
+        g_Shell.PlayShellSound((EShellSoundType)6);
     SoundSetVolumes(sfx, music);
     if (knob == VolumeKnobMusic)
         musicSlider.SetValue(*volume);
@@ -52,7 +50,7 @@ void CVolumeKnobs::Decrease(EVolumeKnob knob) {
     if (!(*volume >= 0.0f))
         *volume = 0.0f;
     else
-        g_Shell.PlayShellSound(ShellSoundUnknown7);
+        g_Shell.PlayShellSound((EShellSoundType)7);
     SoundSetVolumes(sfx, music);
     if (knob == VolumeKnobMusic)
         musicSlider.SetValue(*volume);

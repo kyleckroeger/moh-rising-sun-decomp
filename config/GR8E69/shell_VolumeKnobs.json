@@ -2,17 +2,24 @@
   "id": "shell_VolumeKnobs",
   "source": "src/shell/VolumeKnobs.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
@@ -23,8 +30,8 @@
     },
     {
       "name": ".rodata",
-      "address": "0x802ad9b0",
-      "size": 16
+      "address": "0x802ad93c",
+      "size": 132
     }
   ],
   "functions": [
@@ -48,12 +55,12 @@
     }
   ],
   "externals": {
-    "Initialize__7CSliderP8FEObject": "0x8017db70",
-    "PlayShellSound__12ShellManager15EShellSoundType": "0x80181a44",
-    "SetValue__7CSliderf": "0x8017dc08",
     "SoundGetVolumes__FRfT0": "0x80156a50",
-    "SoundSetVolumes__Fff": "0x801569ac",
-    "g_Shell": "0x802f4420"
+    "Initialize__7CSliderP8FEObject": "0x8017db70",
+    "SetValue__7CSliderf": "0x8017dc08",
+    "g_Shell": "0x802f4420",
+    "PlayShellSound__12ShellManager15EShellSoundType": "0x80181a44",
+    "SoundSetVolumes__Fff": "0x801569ac"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
