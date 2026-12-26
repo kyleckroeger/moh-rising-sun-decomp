@@ -1,7 +1,7 @@
 // AI-assisted reconstruction from GR8E69; see docs/Script.md.
 #include "ScriptBuiltins.h"
 #include "SceneObjects.h"
-#include "Bullet.h"
+#include "Explosion.h"
 
 // Descriptive storage annotation; the following literal belongs to helmet ejection.
 static const float depletedValue[1]

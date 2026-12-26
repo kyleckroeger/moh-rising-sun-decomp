@@ -3,7 +3,6 @@
 #include "Fiber.h"
 #include "IDestructible.h"
 extern "C" float sqrtf(float);
-#define FIBER(p) ((CVolFiber *)(p))
 static inline void SetScaled(CVector3 &r, const CVector3 &v, float s) { r.x = v.x * s; r.y = v.y * s; r.z = v.z * s; }
 static inline void SetSum(CVector3 &r, const CVector3 &a, const CVector3 &b) { r.x = a.x + b.x; r.y = a.y + b.y; r.z = a.z + b.z; }
 static inline float Dot(const CVector3 &a, const CVector3 &b) {

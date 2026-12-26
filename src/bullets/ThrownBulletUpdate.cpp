@@ -3,7 +3,6 @@
 #include "Fiber.h"
 #include "IDestructible.h"
 extern "C" float sqrtf(float);
-#define FIBER(p) ((CVolFiber *)(p))
 static inline void SetScaled(CVector3 &r, const CVector3 &v, float s) { r.x = v.x * s; r.y = v.y * s; r.z = v.z * s; }
 static inline void SetSum(CVector3 &r, const CVector3 &a, const CVector3 &b) { r.x = a.x + b.x; r.y = a.y + b.y; r.z = a.z + b.z; }
 static inline float Dot(const CVector3 &a, const CVector3 &b) {
@@ -73,7 +72,7 @@ void CThrownBullet::BeginUpdate(float dt) {
     }
     spin = velocity;
     field_180 = field_170;
-    ForceUpdateProximityTriggerStatus((BSGO_Basic *)scriptNode, true);
+    ForceUpdateProximityTriggerStatus(&scriptNode, true);
     if (!(field_b0 <= 0.0f)) {
         field_b0 -= dt;
         if (!(field_b0 >= 0.0f)) field_b0 = 0.0f;
@@ -92,9 +91,9 @@ void CThrownBullet::AttemptUpdate(float dt) {
     field_170 += field_180;
     step += position;
     localToWorld.SetPos(step);
-    FIBER(worldVolume)->Set(position, step);
+    worldVolume.Set(position, step);
     CVector3 low, high;
-    FIBER(worldVolume)->CVolFiber::GetExtents(low, high);
+    worldVolume.CVolFiber::GetExtents(low, high);
     extentMinX->value = low.x;
     extentMinY->value = low.y;
     extentMaxX->value = high.x;

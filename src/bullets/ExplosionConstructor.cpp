@@ -1,5 +1,5 @@
 // AI-assisted reconstruction from GR8E69; Frontline reference credited in docs/Bullets.md.
-#include "Bullet.h"
+#include "Explosion.h"
 #include "WorldObject.h"
 class CAIObject;
 void MakeNoise(void *, CAIObject *, const CVector3 &, int, float, bool, int);

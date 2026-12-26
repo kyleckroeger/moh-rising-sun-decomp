@@ -2,18 +2,22 @@
 #ifndef GAME_BULLET_H
 #define GAME_BULLET_H
 #pragma interface
-#include "CMatrix.h"
 #include "SceneNode.h"
-
+#include "IGameObject.h"
+#include "CMatrix.h"
 #include "ParticleRecipe.h"
 #include "LightVolumeManager.h"
-#include "Volume.h"
-#include "Sphere.h"
+#include "Fiber.h"
+#include "ObjCreateDummy.h"
 #include "../game-containers/TargetTypes.h"
 class CCollision;
 class CProjectileBullet;
 class CScreen;
 class CThrownBullet;
+
+// The weak tables and their handlers are reconstructed in src/observers.
+extern template class WeakPtr<ISceneNode, 12>;
+extern template class WeakPtr<CLight, 8>;
 
 // Original enum tag; script bullet-type numbers are used directly.
 enum EScriptBulletType { ScriptBulletTypeUnknown = 0 };
@@ -21,29 +25,24 @@ int GetClassFromBulletType(EScriptBulletType);
 
 // CBullet's table (0x802e9eb0) follows the IMovingSceneNode slot map and adds slots
 // 89-102 in this order. Field names are descriptive; unlisted storage is unknown.
-class CBullet : public IMovingSceneNode {
+class CBullet : public IMovingSceneNode, public IGameObject {
   public:
     enum { EntryOffset = 0x38 }; // The IGameObject base, which the pools hand out.
     enum EXPLOSION_PARTICLE_TYPE { ExplosionParticleTypeUnknown = 0 };
 
-    unsigned char unknown_38[0x40 - 0x38];
-    EClsnId collisionId;
-    int bulletKind; // +0x44; 1 for projectile bullets, tested by CBulletFactory::DestroyBullet.
-    unsigned char unknown_48[0x50 - 0x48];
-    CVector3 position;     // +0x50
-    CVector3 prevPosition; // +0x60
-    CMatrix localToWorld;
-    float field_b0, field_b4;
-
-    void Draw(CDrawContext &);
-    unsigned int IsDrawEnabled() const;
-    void GetPosition(CVector3 &) const;
-    void GetRightward(CVector3 &) const;
-    void GetForward(CVector3 &) const;
-    void GetTMLocalToWorld(CMatrix &) const;
-    CBullet *AsBullet();
-    const CBullet *AsBullet() const;
-
+    CBullet();
+    virtual ~CBullet();
+    // The factory reclaims the storage.
+    static void operator delete(void *) {}
+    virtual void Draw(CDrawContext &);
+    virtual void GetTMLocalToWorld(CMatrix &) const;
+    virtual void GetPosition(CVector3 &) const;
+    virtual void GetRightward(CVector3 &) const;
+    virtual void GetForward(CVector3 &) const;
+    virtual unsigned int IsDrawEnabled() const;
+    virtual CBullet *AsBullet();
+    virtual const CBullet *AsBullet() const;
+    // Slots 89-102.
     virtual void Init(bool);
     virtual void Shutdown();
     virtual void GetUp(CVector3 &) const;
@@ -58,6 +57,14 @@ class CBullet : public IMovingSceneNode {
     virtual void SetDamage(float);
     virtual void SetBlastRadius(float);
     virtual void SetExplosionParticleSystem(unsigned long, EXPLOSION_PARTICLE_TYPE);
+
+    EClsnId collisionId; // +0x40
+    int bulletKind;      // +0x44; 1 for projectile and 2 for thrown bullets, tested by CBulletFactory::DestroyBullet.
+    unsigned char unknown_48[0x50 - 0x48];
+    CVector3 position;     // +0x50
+    CVector3 prevPosition; // +0x60
+    CheckedMatrix localToWorld; // +0x70
+    float field_b0, field_b4;
 };
 
 // Scoped record views: only the fields the accessors read are named.
@@ -105,78 +112,79 @@ struct ProjectileBulletFlags {
 class CProjectileBullet : public CBullet {
   public:
     CProjectileBullet();
+    virtual ~CProjectileBullet();
     unsigned char unknown_b8[8];
     CProjectileBullet *nextBullet;                  // +0xc0; the factory helper's list. Descriptive.
     int type;                                       // +0xc4
     ProjectileBulletProperties_struct *properties; // Stored by Init.
-    unsigned char ownedStorage[0xe0 - 0xcc];        // +0xcc; a WeakPtr<ISceneNode, 12> whose pointer is firedBy.
-    ISceneNode *firedBy;                            // Returned by GetFiredBy.
+    WeakPtr<ISceneNode, 12> owner;                  // +0xcc; returned by GetFiredBy.
     WeakPtr<ISceneNode, 12> excluded;                // +0xe4
     float speed;                                    // +0xfc; scales the direction in GetVelocity.
     float field_100;                                // +0x100; a random offset from Init.
     float life;                                     // +0x104
     float collisionTime;                            // +0x108; taken from a collision.
     ProjectileBulletFlags flags;
-    unsigned char localVolume[0x160 - 0x110];       // +0x110
-    unsigned char worldVolume[0x1b0 - 0x160];       // +0x160; a CVolFiber (extent inferred).
+    CVolFiber localVolume;                          // +0x110
+    CVolFiber worldVolume;                          // +0x160
     IParticleSystem *trail;                         // +0x1b0; deactivated by MarkForDestruction.
 
     void Init(EProjectileBulletTypes, ProjectileBulletProperties_struct *, const CVector3 &, const CVector3 &, float, EClsnId, float, ISceneNode *, bool);
-    void BeginUpdate(float);
-    void AttemptUpdate(float);
-    void CommitUpdate();
-    void Penetrate(const CCollision &);
-    void Draw(CDrawContext &);
+    virtual void BeginUpdate(float);
+    virtual void AttemptUpdate(float);
+    virtual void CommitUpdate();
+    virtual void Penetrate(const CCollision &);
+    virtual void Draw(CDrawContext &);
     static void InitClass(CScreen *);
     static void ShutdownClass();
     static void ExecuteDraw(CDrawContext &, void **);
-    int GetScriptBulletType() const;
-    void MarkForDestruction(int);
-    void Destroy();
-    void Shutdown();
-    void OnCollision(const CCollision &);
-    int IsVisible(CDrawContext &) const;
-    void GetVelocity(CVector3 &);
-    int GetLocalBoundingVolume(ISceneNode::EVolumeType) const;
-    int GetWorldBoundingVolume(ISceneNode::EVolumeType) const;
-    EClsnId GetCollisionId() const;
-    float GetDamage() const;
-    ISceneNode *GetFiredBy() const;
-    CProjectileBullet *AsProjectile();
-    void SetExclusionPair(ISceneNode *);
-    void SetDamage(float);
+    virtual int GetScriptBulletType() const;
+    virtual void MarkForDestruction(int);
+    virtual void Destroy();
+    virtual void Shutdown();
+    virtual void OnCollision(const CCollision &);
+    virtual int IsVisible(CDrawContext &) const;
+    virtual void GetVelocity(CVector3 &);
+    virtual int GetLocalBoundingVolume(ISceneNode::EVolumeType) const;
+    virtual int GetWorldBoundingVolume(ISceneNode::EVolumeType) const;
+    virtual EClsnId GetCollisionId() const;
+    virtual float GetDamage() const;
+    virtual ISceneNode *GetFiredBy() const;
+    virtual CProjectileBullet *AsProjectile();
+    virtual void SetExclusionPair(ISceneNode *);
+    virtual void SetDamage(float);
     virtual void SetDrawForward(bool);
 };
 
 class CThrownBullet : public CBullet {
   public:
-    void Draw(CDrawContext &);
+    virtual void Draw(CDrawContext &);
     void SomebodyCaughtYou();
-    void MarkForDestruction(int);
-    int GetScriptBulletType() const;
-    void AttemptUpdate(float);
+    virtual void MarkForDestruction(int);
+    virtual int GetScriptBulletType() const;
+    virtual void AttemptUpdate(float);
     void CreateExplosionEffect(const CMatrix &, bool);
-    void CommitUpdate();
-    int Constrain(float);
-    void BeginUpdate(float);
-    void OnCollision(const CCollision &);
-    void Penetrate(const CCollision &);
+    virtual void CommitUpdate();
+    virtual int Constrain(float);
+    virtual void BeginUpdate(float);
+    virtual void OnCollision(const CCollision &);
+    virtual void Penetrate(const CCollision &);
     CThrownBullet();
+    virtual ~CThrownBullet();
     unsigned char unknown_b8[8];
     CThrownBullet *nextBullet;                      // +0xc0; the factory helper's list. Descriptive.
     int type;                                       // +0xc4
     ThrownBulletProperties_struct *properties;     // Stored by Init.
     void Init(EThrownBulletTypes, ThrownBulletProperties_struct *, const CVector3 &, const CVector3 &, float, EClsnId, float, ISceneNode *, bool);
     WeakPtr<ISceneNode, 12> owner;                 // +0xcc; GetFiredBy returns its subject at +0xe0.
-    unsigned char scriptNode[0x120 - 0xe4];         // +0xe4; a BSGO_Dummy.
+    BSGO_Dummy scriptNode;                          // +0xe4
     CLightVolumeManager lightVolumes;               // +0x120
     unsigned char unknown_13c[0x140 - 0x13c];
     CVector3 velocity;                              // +0x140
     CVector3 spin;                                  // +0x150; cleared with the velocity by Halt.
     CVector3 field_160;                             // +0x160; Penetrate's surface normal.
     CVector3 field_170, field_180, field_190;       // +0x170: field_190 times the distance moved, plus field_180.
-    unsigned char localVolume[0x1f0 - 0x1a0];       // +0x1a0
-    unsigned char worldVolume[0x240 - 0x1f0];       // +0x1f0; a CVolFiber.
+    CVolFiber localVolume;                          // +0x1a0
+    CVolFiber worldVolume;                          // +0x1f0
     WeakPtr<CLight, 8> light;                       // +0x240; the pointer is at +0x254.
     IParticleSystem *trail;                         // +0x258
     bool bit31 : 1;
@@ -193,62 +201,31 @@ class CThrownBullet : public CBullet {
     // This remains a scoped view, not a complete object allocation.
     unsigned long explosionParticleSystems[4];
 
-    EClsnId GetCollisionId() const;
-    float GetDamage() const;
-    ISceneNode *GetFiredBy() const;
-    CThrownBullet *AsThrown();
-    void SetDamage(float);
-    void SetBlastRadius(float);
-    void SetExplosionParticleSystem(unsigned long, EXPLOSION_PARTICLE_TYPE);
-    CLight *GetAttachedLight() const;
+    virtual EClsnId GetCollisionId() const;
+    virtual float GetDamage() const;
+    virtual ISceneNode *GetFiredBy() const;
+    virtual CThrownBullet *AsThrown();
+    virtual void SetDamage(float);
+    virtual void SetBlastRadius(float);
+    virtual void SetExplosionParticleSystem(unsigned long, EXPLOSION_PARTICLE_TYPE);
+    virtual CLight *GetAttachedLight() const;
     void SetDetonationTime(float);
     void Explode();
-    void HandleBulletCollision(CBullet *, const CCollision &);
+    virtual void HandleBulletCollision(CBullet *, const CCollision &);
     void Halt();
     void ApplyForceTo(const CVector3 &, float);
-    void EnterLightVolume(BPDLightVolume *);
-    void ExitLightVolume(BPDLightVolume *);
-    BPDLightVolume *GetLightVolume();
-    int GetLocalBoundingVolume(ISceneNode::EVolumeType) const;
-    int GetWorldBoundingVolume(ISceneNode::EVolumeType) const;
-    void SetLightVolumeTransitionDuration(float);
-    void GetVelocity(CVector3 &);
-    int IsVisible(CDrawContext &) const;
-    void Destroy();
-    void Shutdown();
+    virtual void EnterLightVolume(BPDLightVolume *);
+    virtual void ExitLightVolume(BPDLightVolume *);
+    virtual BPDLightVolume *GetLightVolume();
+    virtual int GetLocalBoundingVolume(ISceneNode::EVolumeType) const;
+    virtual int GetWorldBoundingVolume(ISceneNode::EVolumeType) const;
+    virtual void SetLightVolumeTransitionDuration(float);
+    virtual void GetVelocity(CVector3 &);
+    virtual int IsVisible(CDrawContext &) const;
+    virtual void Destroy();
+    virtual void Shutdown();
     virtual unsigned int IsCollisionEnabled() const;
 };
 
-// Scoped view of the hit record passed to the damage built-in.
-struct ScriptHitInfo {
-    int unknown_0;
-    float damage;                  // +0x4
-    int unknown_8;
-    EScriptBulletType bulletType;  // +0xc
-    int location;                  // +0x10
-};
-class CScene;
-class ISceneNode;
-class CVector3;
-// Stack-constructed blast; its constructor writes through +0x44. Slot reuse in
-// CThrownBullet::CommitUpdate establishes the 0x50-byte extent; see docs/Bullets.md.
-class CExplosion;
-class CExplosion : public dwi::IVisitor<ISceneNode> {
-  public:
-    unsigned char unknown_4[0x10 - 4];
-    CVolSphere sphere;           // +0x10
-    float strength;              // +0x30; scales the noise. Name inferred.
-    float damage;                // +0x34
-    EScriptBulletType bulletType; // +0x38
-    ISceneNode *source;          // +0x3c
-    bool heightCheck;            // +0x40; name inferred.
-    bool field_44;               // +0x44
-    unsigned char unknown_48[8];
-    CExplosion(CScene &, const CVector3 &, float, float, float, EScriptBulletType, ISceneNode *, bool, bool);
-    virtual ~CExplosion();
-    virtual bool Visit(ISceneNode &);
-    bool TestRay(const CVector3 &, const CVector3 &, const CVector3 &, const CMatrix &);
-    bool CheckForObstructions(ISceneNode &);
-    bool ShouldHeightCheckBeFlipped(ISceneNode &);
-};
+typedef char BulletSizeCheck[sizeof(CBullet) == 0xb8 ? 1 : -1];
 #endif

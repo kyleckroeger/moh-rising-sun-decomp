@@ -4,6 +4,7 @@
 #include "profile.h"
 #include <map>
 #include "BulletFactory.h"
+#include "Sphere.h"
 #include "GameObjects.h"
 #include "ParameterFile.h"
 #include "Sprite.h"

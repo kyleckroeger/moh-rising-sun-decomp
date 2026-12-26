@@ -2,6 +2,7 @@
 #define GAME_IMPACT_H
 #pragma interface
 #include "Bullet.h"
+#include "Sphere.h"
 
 // AI-assisted scoped reconstruction from GR8E69. See docs/Script.md.
 class CImpact : public dwi::IVisitor<ISceneNode> {

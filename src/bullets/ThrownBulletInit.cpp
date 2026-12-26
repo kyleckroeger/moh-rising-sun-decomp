@@ -126,7 +126,7 @@ void CThrownBullet::Init(EThrownBulletTypes kind, ThrownBulletProperties_struct 
     CVector3 top, bottom;
     top.Set(0.0f, -sqrtf(velocity.LengthSquared()), 0.0f);
     bottom.Set(0.0f, 0.0f, 0.0f);
-    ((CVolFiber *)localVolume)->Set(top, bottom);
+    localVolume.Set(top, bottom);
 
     switch (type) {
     case 4:
@@ -185,12 +185,12 @@ void CThrownBullet::Init(EThrownBulletTypes kind, ThrownBulletProperties_struct 
         DebugMsg("WARNING: Unknown thrown bullet type in Init.  Type %d\n", type);
     }
     field_180 = field_170;
-    ((BSGO_Dummy *)scriptNode)->proximityData[1] = 0;
-    ((BSGO_Dummy *)scriptNode)->proximityData[0] = 0;
-    ((BSGO_Dummy *)scriptNode)->proximityData[3] = 0;
-    ((BSGO_Dummy *)scriptNode)->proximityData[2] = 0;
-    ((BSGO_Dummy *)scriptNode)->script = 0;
-    ((BSGO_Dummy *)scriptNode)->sceneNode.Assign(this);
+    scriptNode.proximityData[1] = 0;
+    scriptNode.proximityData[0] = 0;
+    scriptNode.proximityData[3] = 0;
+    scriptNode.proximityData[2] = 0;
+    scriptNode.script = 0;
+    scriptNode.sceneNode.Assign(this);
 
     CSoldierObject *soldier = owner ? owner->AsSoldierObject() : 0;
     if (soldier) {

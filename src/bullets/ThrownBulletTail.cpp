@@ -80,7 +80,7 @@ void CThrownBullet::Draw(CDrawContext &context) {
     }
 }
 
-int CThrownBullet::IsVisible(CDrawContext &context) const { return ((const CVolFiber *)worldVolume)->CVolFiber::TestVisibility(context); }
+int CThrownBullet::IsVisible(CDrawContext &context) const { return worldVolume.CVolFiber::TestVisibility(context); }
 
 int CThrownBullet::GetScriptBulletType() const {
     switch (type) {

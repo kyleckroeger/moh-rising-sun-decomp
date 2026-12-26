@@ -1,6 +1,6 @@
 // AI-assisted reconstruction from GR8E69.
 // See docs/research/explosion-grenade-updates.md.
-#include "Bullet.h"
+#include "Explosion.h"
 
 // Descriptive raw-component view; preserves the original vector-copy lifetimes.
 static inline float Z(const CVector3 &v) {

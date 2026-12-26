@@ -3,7 +3,7 @@
 #include "TriggerObject.h"
 #include "ScriptRuntime.h"
 #include "SceneNode.h"
-#include "Bullet.h"
+#include "Explosion.h"
 
 void BIFunc_CreateExplosion(int **stack, void *object) {
     int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;

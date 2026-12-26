@@ -4,6 +4,7 @@
 #include <map>
 #include <string>
 #include "Bullet.h"
+#include "Sphere.h"
 #include "GameObjects.h"
 #include "WeaponFactory.h"
 #include "IDestructible.h"

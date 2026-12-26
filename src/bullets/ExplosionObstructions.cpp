@@ -1,6 +1,6 @@
 // AI-assisted partial reconstruction from GR8E69.
 // See docs/research/explosion-grenade-updates.md.
-#include "Bullet.h"
+#include "Explosion.h"
 #include "CameraShake.h"
 #include "SceneObjects.h"
 extern "C" float sqrtf(float);

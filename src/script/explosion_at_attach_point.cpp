@@ -3,7 +3,7 @@
 #include "ScriptRuntime.h"
 #include "SceneNode.h"
 #include "SceneObjects.h"
-#include "Bullet.h"
+#include "Explosion.h"
 #include "ScriptProjectile.h"
 
 static inline AttachMesh::Node *FindExplosionAttachment(AttachMesh *mesh, int attachment) {

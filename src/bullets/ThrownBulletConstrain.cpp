@@ -3,7 +3,6 @@
 #include "Fiber.h"
 #include "GameSettings.h"
 extern "C" float sqrtf(float);
-#define FIBER(p) ((CVolFiber *)(p))
 static inline void SetScaled(CVector3 &r, const CVector3 &v, float s) { r.x = v.x * s; r.y = v.y * s; r.z = v.z * s; }
 static inline void SetDiff(CVector3 &r, const CVector3 &a, const CVector3 &b) { r.x = a.x - b.x; r.y = a.y - b.y; r.z = a.z - b.z; }
 static inline void Negate(CVector3 &v) {
@@ -55,8 +54,8 @@ int CThrownBullet::Constrain(float) {
     }
     if (!(field_b4 < 0.001f) && !(field_b4 > 1.0f)) {
         CVector3 result;
-        CVector3 end = FIBER(worldVolume)->GetEnd();
-        CVector3 start = FIBER(worldVolume)->GetStart();
+        CVector3 end = worldVolume.GetEnd();
+        CVector3 start = worldVolume.GetStart();
         result.x = (end.x - start.x) * field_b4 + start.x;
         result.y = (end.y - start.y) * field_b4 + start.y;
         result.z = (end.z - start.z) * field_b4 + start.z;

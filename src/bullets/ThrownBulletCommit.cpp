@@ -1,7 +1,7 @@
 // AI-assisted partial reconstruction from GR8E69.
 // See docs/research/explosion-grenade-updates.md.
 #include "MatrixInit.h"
-#include "Bullet.h"
+#include "Explosion.h"
 #include "Light.h"
 #include "StringCRC.h"
 #include "SoundEventInit.h"

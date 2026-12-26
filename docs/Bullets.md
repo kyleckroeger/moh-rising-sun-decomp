@@ -369,13 +369,13 @@ by the single smoke or three-effect variants retain their old values.
 [Base](../src/bullets/BulletLifetime.cpp),
 [projectile](../src/bullets/ProjectileLifetime.cpp) and
 [thrown](../src/bullets/ThrownLifetime.cpp) constructors and destructors
-verify together in three units. The [lifetime view](../include/game/BulletConstruction.h)
-models the second `IGameObject` table at +0x3c and the two inline fibers.
+verify together in three units. [Bullet.h](../include/game/Bullet.h) gives the classes
+their second base, whose `IGameObject` table is at +0x3c, and the two inline fibers.
 The stored tables identify the projectile owner and exclusion and the
 thrown owner as `WeakPtr<ISceneNode, 12>`. The dummy script node and light
 use mask 8. The observer code already owns those weak implementations.
 Kind values are 0, 1 and 2 respectively. The factory manages the enclosing
-storage. The modeled prefixes end before the last fields of each allocation.
+storage.
 
 [Launch tests](../tests/test_weapon_launch.py) compare all twelve selectors
 with the original PowerPC code, including a failed procedural cast,

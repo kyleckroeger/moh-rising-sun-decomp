@@ -5,6 +5,7 @@
 #include "ScriptRuntime.h"
 #include "ScriptProjectile.h"
 #include "Bullet.h"
+#include "Sphere.h"
 #include "Camera.h"
 #include "BasisRotation.h"
 #include "MatrixProduct.h"

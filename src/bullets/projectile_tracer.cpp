@@ -43,8 +43,6 @@ float MathFunRandomReal(float, float);
 extern int g_bInMultiplayerMode;
 extern int g_bCoopMultiplayer;
 extern int g_NumPlayers;
-#define OWNED (*(WeakPtr<ISceneNode, 12> *)ownedStorage)
-#define FIBER(p) ((CVolFiber *)(p))
 static inline void Normalize(CVector3 &v) {
     float length = sqrtf(v.LengthSquared());
     if (length != 0.0f) v *= 1.0f / length;
@@ -60,9 +58,9 @@ static inline void SetCross(CVector3 &out, const CVector3 &a, const CVector3 &b)
 }
 void CProjectileBullet::Init(EProjectileBulletTypes type_, ProjectileBulletProperties_struct *properties_,
                              const CVector3 &start, const CVector3 &direction, float speed_, EClsnId id, float,
-                             ISceneNode *owner, bool keep) {
+                             ISceneNode *firedBy, bool keep) {
     CBullet::Init(keep);
-    if (keep && OWNED) g_scene.IncludeCollision(*OWNED.operator->(), *this);
+    if (keep && owner) g_scene.IncludeCollision(*owner.operator->(), *this);
     type = type_;
     properties = properties_;
     field_b0 = properties_->lifeFrames;
@@ -74,7 +72,7 @@ void CProjectileBullet::Init(EProjectileBulletTypes type_, ProjectileBulletPrope
     position = start;
     prevPosition = start;
     collisionId = id;
-    OWNED.Assign(owner);
+    owner.Assign(firedBy);
     excluded.Assign(0);
     flags.hitPending = 0;
     flags.hit = 0;
@@ -102,9 +100,9 @@ void CProjectileBullet::Init(EProjectileBulletTypes type_, ProjectileBulletPrope
     localToWorld.SetRight(right);
     localToWorld.SetUp(up);
     if (!keep) g_scene.Add(*this, 0);
-    FIBER(localVolume)->Set(CVector3(0.0f, 0.0f, 0.0f), CVector3(0.0f, 0.0f, 0.0f));
+    localVolume.Set(CVector3(0.0f, 0.0f, 0.0f), CVector3(0.0f, 0.0f, 0.0f));
     CPlayerObject *player = g_scene.GetPlayer(0);
-    FIBER(worldVolume)->CVolFiber::TransformedCopy(*FIBER(localVolume), localToWorld);
+    worldVolume.CVolFiber::TransformedCopy(localVolume, localToWorld);
     if (g_bInMultiplayerMode || g_bCoopMultiplayer) {
         for (int i = 0; i < g_NumPlayers; i++) {
             player = g_scene.GetPlayer(i);
@@ -112,14 +110,14 @@ void CProjectileBullet::Init(EProjectileBulletTypes type_, ProjectileBulletPrope
             if (keep) g_scene.IncludeCollision(*this, *body);
             IVolume *volume = (IVolume *)body->GetWorldBoundingVolume((ISceneNode::EVolumeType)0);
             CCollision collision;
-            if (volume->TestCollision(*FIBER(worldVolume), collision, false) != 1) g_scene.ExcludeCollision(*this, *body, -1);
+            if (volume->TestCollision(worldVolume, collision, false) != 1) g_scene.ExcludeCollision(*this, *body, -1);
         }
     } else {
         ISceneNode *body = (ISceneNode *)((char *)player + 3168);
         if (keep) g_scene.IncludeCollision(*this, *body);
         IVolume *volume = (IVolume *)body->GetWorldBoundingVolume((ISceneNode::EVolumeType)0);
         CCollision collision;
-        if (volume->TestCollision(*FIBER(worldVolume), collision, false) != 1) g_scene.ExcludeCollision(*this, *body, -1);
+        if (volume->TestCollision(worldVolume, collision, false) != 1) g_scene.ExcludeCollision(*this, *body, -1);
     }
 }
 
@@ -178,10 +176,10 @@ void CProjectileBullet::AttemptUpdate(float dt) {
     SetSum(next, position, offset);
     localToWorld.SetPos(next);
     CVector3 start(0.0f, -step, 0.0f);
-    FIBER(localVolume)->Set(start, CVector3(0.0f, 0.0f, 0.0f));
-    FIBER(worldVolume)->CVolFiber::TransformedCopy(*FIBER(localVolume), localToWorld);
+    localVolume.Set(start, CVector3(0.0f, 0.0f, 0.0f));
+    worldVolume.CVolFiber::TransformedCopy(localVolume, localToWorld);
     CVector3 low, high;
-    FIBER(worldVolume)->CVolFiber::GetExtents(low, high);
+    worldVolume.CVolFiber::GetExtents(low, high);
     extentMinX->value = low.x;
     extentMinY->value = low.y;
     extentMaxX->value = high.x;
@@ -284,7 +282,7 @@ void CProjectileBullet::ExecuteDraw(CDrawContext &context, void **params) {
     if (!bullet || !context.sceneCamera || bullet->properties->width == 0.0f)
         return;
     ((ISceneNode *)context.sceneCamera)->GetForward(forward);
-    CVolFiber *fiber = (CVolFiber *)bullet->worldVolume;
+    CVolFiber *fiber = &bullet->worldVolume;
     start = fiber->GetStart();
     end = fiber->GetEnd();
     SetDiff(dir, end, start);
