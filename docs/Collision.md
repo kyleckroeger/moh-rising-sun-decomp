@@ -77,14 +77,16 @@ name are inferred from the inlined code. `operator!=` takes its operand by value
 the original keeps a copy in the frame each time round the loop.
 
 Two `1.0f` words at `0x802a83c4` and `0x802a83c8` sit between the constructor's literals
-and `UpdateExtents`'s. No retained function reads them, so the world volume's text is
-split at `UpdateExtents` to leave them out; what emitted them is unknown.
+and `UpdateExtents`'s. No retained function reads them, so the linker removed two functions
+there; `world_volume.cpp` has marked stand-ins, and so does `animated_volume.cpp` for the
+same pair.
 
 ### Sub-volume collision dispatch
 
 The six `TestCollisionWithSubVolumes` specializations in
-[`world_subvolumes.cpp`](../src/geometry/world_subvolumes.cpp) occupy 1,896 bytes
-from `0x802896d4` through `0x80289e3b`. Each 316-byte function visits the list
+[`world_volume.cpp`](../src/geometry/world_volume.cpp) occupy 1,896 bytes
+from `0x802896d4` through `0x80289e3b`, in the weak-code region: the compiler instantiates
+them implicitly, so the file is built without `-fno-implicit-templates`. Each 316-byte function visits the list
 at `+0x14`, copies the current collision, clears its contacts and calls the
 matching virtual slot on the child. The template symbols identify the box,
 sphere, capsule, line, fiber and animated volume arguments. Dispatch includes
@@ -180,7 +182,7 @@ along the axes before normalizing.
 
 `cdbobject_head`'s `original_file` and its index 533 were chosen from the file symbol's
 name (`cdbobject.cpp`), not from the code map, which gives that address range no file.
-`csg_volume` and `animated_volume_tests` carry the file symbols 1336 and 1325 in the same
+`csg_volume` and `animated_volume` carry the file symbols 1336 and 1325 in the same
 way.
 
 ## Frontline collision follow-up

@@ -90,7 +90,7 @@ class VolumeBounds(unittest.TestCase):
                     [r.rd(dst + 80 * i + 4) for i in range(count)])
 
         for old, count in [(0, 0), (0, 2), (2, 2), (2, 1)]:
-            calls, flag, dst, size, values = self.check('animated_volume_transform', transform, old, count)
+            calls, flag, dst, size, values = self.check('geometry_animated_volume', transform, old, count)
             self.assertEqual((flag, size), (1, count))
             self.assertEqual(values, [125, 191][:count])
             if old == count:

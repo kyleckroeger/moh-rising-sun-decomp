@@ -54,6 +54,7 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `CVolSphere`'s copy constructor, `operator=` and `SetCenter` in `Sphere.h` | Three `1.0f`s among the literals of the class's own inline members, at the end of `sphere.cpp`'s pool. Frontline has the last two. |
 | `CVolFrustum::UnknownVector` in `VolFrustum.h` | The same, one `1.0f` at the end of `frustum.cpp`'s pool. |
 | `RemovedFunction1` and `RemovedFunction2` in `world_volume.cpp` | Two `1.0f`s between the constructor's constant and `UpdateExtents`'. |
+| `RemovedFunction1` and `RemovedFunction2` in `animated_volume.cpp` | Two `1.0f`s between the constructor's constant and `TransformSubVols`' label. |
 
 ## Storage the manifests can declare
 

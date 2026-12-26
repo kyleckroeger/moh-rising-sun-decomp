@@ -303,7 +303,7 @@ class GameplayComparisons(unittest.TestCase):
 
     def test_animated(self):
         self.check(
-            "animated_volume_line",
+            "geometry_animated_volume",
             animated,
             [
                 (1, False, [], [], True, True),
