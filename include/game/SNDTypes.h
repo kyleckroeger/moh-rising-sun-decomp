@@ -92,6 +92,11 @@ struct SINT64 {
     unsigned int hi;
 };
 
+/* a patch that is tagged "GSTR" */
+namespace Sndgendef {
+struct GENTAGGEDPATCH;
+}
+
 int SNDI_gettag(SNDTAGINFO*);
 void SNDLINKI_init(SNDLINKLIST*);
 void SNDLINKI_push(SNDLINKLIST*, SNDLINKNODE*);
@@ -100,7 +105,7 @@ SNDLINKNODE* SNDLINKI_pop(SNDLINKLIST*);
 void SNDLINKI_remove(SNDLINKLIST*, SNDLINKNODE*);
 
 extern "C" {
-void SND_attrsetdef(SNDSAMPLEATTR*);
+int SND_attrsetdef(SNDSAMPLEATTR*);
 int SNDplaysetdef(SNDPLAYOPTS*);
 void SNDI_memcpy(void*, const void*, int);
 }

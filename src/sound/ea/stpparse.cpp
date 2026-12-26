@@ -1,14 +1,7 @@
 // Adapted from Frontline src/ea/stpparse.c (CC0) with Codex. See docs/research/frontline-audio.md.
-#include "SoundGlobals.h"
-#include "SoundTimbre.h"
-
-struct SNDTAGINFO {
-    unsigned char* p;
-    int tag;
-    int value;
-    unsigned char* data;
-    unsigned int length;
-};
+#include "SNDTypes.h"
+#include "SNDBank.h"
+#include "SNDGlobals.h"
 
 int snddefaultenvelope[2] = {0x7fffffff, 0x7f};
 int SNDI_gettag(SNDTAGINFO*);
@@ -207,9 +200,9 @@ int SNDI_parsetimbre(void** stream, SNDIPATCHHEADER* header) {
         header->loopContext[5] = (unsigned short*)extdata[42];
     }
     for (i = 0; i < header->channels; i++) {
-        if (sndgs.channels == 2 && header->channels == 2)
+        if (sndgs.opts.speakers == 2 && header->channels == 2)
             chan[i] = 0;
-        header->azimuths[i] = sndgs.channelmap[header->channels - 1][i] + chan[i];
+        header->azimuths[i] = sndgs.pan[header->channels - 1][i] + chan[i];
     }
     *stream = info.p;
     return result;

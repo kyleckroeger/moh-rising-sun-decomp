@@ -405,8 +405,8 @@ file. The original symbol table gives `.sbss` statics a size of 0, so the unit d
 them `extern` as original context instead of defining them. Their ownership is
 therefore not verified by the build.
 
-`include/game/SoundGlobals.h` and `SoundMixerView.h` are inferred member views of
-`sndgs` and `sndmix`. Both are single struct objects in the original: their members are
+`include/game/SNDGlobals.h` and `SNDMixer.h` give the inferred members of `sndgs` and
+`sndmix`; the library's other records are in the `SND*.h` headers next to them. Both are single struct objects in the original: their members are
 reached through one base register, which a character-array view does not reproduce.
 
 Small data is not uniform across these libraries, and units follow it. The REAL runtime
@@ -541,14 +541,14 @@ counter at `0x802d5480` is in ordinary data. The patch-key byte at
 `0x802d54bc` skips zero and active keys. The timer at `0x802d54a0`
 records the last observed tick before dispatching the list at `sndgs+0x1b4`.
 
-The [packet-player view](../include/game/SoundPacket.h) uses a 124-byte
+The [packet player](../include/game/SNDPacketPlayer.h) uses a 124-byte
 prefix followed by 32-byte packets. The overhead includes one extra slot.
 The byte at player offset 98 belongs to the copied sample format. The
 selector checks mode groups `0x71c` and `0xe0` and rejects flag `0x80`
 for multichannel audio. Only the channel byte and mode flags of the inferred
 256-byte patch header are needed here. The packet path requests priority
 101 and releases each allocated channel before retrying a failed platform
-start. The voice field names in [SoundGlobals.h](../include/game/SoundGlobals.h)
+start. The voice field names in [SNDGlobals.h](../include/game/SNDGlobals.h)
 are inferred from the stores and the existing 100 Hz service.
 
 The pitch update sign-extends the wheel sample from either the table or the
@@ -669,8 +669,8 @@ See the [original measurements](research/audio-scheduling.md).
 `Snd::System` and `Snd::Memory` (`ssys.cpp`) wrap the `SNDSYS_getopts` and `SNDSYS_setopts` record:
 each setter copies the 212-byte record out, changes one field and writes it back. `SetHeap` keeps the
 main heap in `Snd::pheap` and `Snd::heapsize` and the fast heap in the record. The record's field names
-are inferred from these setters. [`SndOptions.h`](../include/game/SndOptions.h) now shares
-this view across the heap and option setters, `SetVoices` and `System::Init`. The last two
+are inferred from these setters. [`SNDGlobals.h`](../include/game/SNDGlobals.h) shares
+it across the heap and option setters, `SetVoices` and `System::Init`. The last two
 match when the record's address passes through small inline wrappers, whose names are inferred.
 
 `Snd::CMTBLKDecf` (`mtdecf.cpp`) derives from `UTALKSTATE_CODA`, whose layout is verified: bit reader
@@ -924,14 +924,11 @@ request *after* subtracting the decoded samples. This preserves the
 original test even when another decode is needed before refilling.
 The caller must supply valid loop bounds and data.
 
-The [DMA submission](../src/sound/ea/snddrv.cpp) remains a
-comparison at 284 compiled bytes for a 288-byte target. It reuses the
-driver's existing profile and the [slot layout](../include/game/SoundDriverDMA.h)
-shared with the exact allocator, callback and resubmission code. A fresh
-slot stores the parameters and tick. Reposting reuses the old owner ID.
+The [DMA submission](../src/sound/ea/snddrv.cpp) shares the
+[slot layout](../include/game/SNDDriver.h) with the allocator, callback and
+resubmission code. A fresh slot stores the parameters and tick. Reposting reuses the old owner ID.
 Both round the transfer to 32 bytes, submit it and increment the request
-counter after restoring interrupts. ProDG folds the tick displacement
-into the symbol reference instead of loading the global base separately.
+counter after restoring interrupts.
 
 [PowerPC tests](../tests/test_runtime_fragments.py) use the original
 EA-XA decoder, including its writes to the two preceding samples. They

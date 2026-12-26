@@ -1,19 +1,19 @@
-// SNDSTRM_modifyhold: change a queued stream request's hold value. The
-// request's layout is not known; it is accessed through an inferred offset.
+// SNDSTRM_modifyhold: change how long a queued stream request is held.
+#include "SNDStream.h"
+
 extern "C" {
 void SNDSYS_entercritical(void);
 void SNDSYS_leavecritical(void);
 }
-char* SNDSTRMI_getrequestptr(int);
 
 extern "C" int SNDSTRM_modifyhold(int request, int hold) {
     int result = -8;
-    char* entry;
+    SNDSTREAMREQUEST* entry;
 
     SNDSYS_entercritical();
     entry = SNDSTRMI_getrequestptr(request);
     if (entry) {
-        *(int*)(entry + 32) = (short)hold;
+        entry->hold = (short)hold;
         result = 0;
     }
     SNDSYS_leavecritical();

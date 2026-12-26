@@ -1,7 +1,9 @@
 // AI-assisted reconstruction from GR8E69 using the Frontline-derived tag
 // handling in stpparse.cpp (CC0). See docs/research/audio-exact.md.
-#include "SoundGlobals.h"
-#include "SoundSampleHeader.h"
+#include "SNDTypes.h"
+#include "SNDGlobals.h"
+
+extern "C" void* memset(void*, int, unsigned long);
 
 void SNDI_patchtohdrgen(void *, Sndgendef::GENTAGGEDPATCH *patch,
                         SNDSAMPLEFORMAT *format, SNDSAMPLEATTR *attr, SNDSAMPLEDESC *desc) {
@@ -32,8 +34,8 @@ void SNDI_patchtohdrgen(void *, Sndgendef::GENTAGGEDPATCH *patch,
             tagValue[info.tag] = info.value;
             tagData[info.tag] = info.data;
             if (info.tag == 20) {
-                attr->extra[extra] = info.data;
-                attr->extraLength[extra] = info.length;
+                attr->userdata[extra] = info.data;
+                attr->userdatasize[extra] = info.length;
                 ++extra;
             }
         } else if (info.tag < 128 || info.tag >= 174) {
@@ -47,11 +49,11 @@ void SNDI_patchtohdrgen(void *, Sndgendef::GENTAGGEDPATCH *patch,
     }
 
     format->channels = extValue[2];
-    format->bits = extValue[32];
+    format->type = extValue[32];
     format->rate = extValue[4];
-    desc->field00 = extValue[5];
-    attr->flags = 4;
-    attr->field07 = 3;
+    desc->frames = extValue[5];
+    attr->rendermode = 4;
+    attr->codecVersion = 3;
     for (i = 0; i < format->channels; ++i)
-        attr->pan[i] = sndgs.channelmap[format->channels - 1][i];
+        attr->azimuths[i] = sndgs.pan[format->channels - 1][i];
 }

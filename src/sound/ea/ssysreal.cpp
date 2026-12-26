@@ -2,12 +2,7 @@
 // the sound system, an abort-message hook and an exit handler. Only the
 // abort-message hook's offset in sndgs (+0xc8 here) is established; the view's
 // name is a reconstruction.
-struct SNDGSView {
-    unsigned char unknown00[200];
-    void (*abortmsg)(char*);
-};
-
-extern SNDGSView sndgs;
+#include "SNDGlobals.h"
 
 extern "C" {
 void SNDSYS_service(void);
@@ -27,7 +22,7 @@ void SNDREAL_abortmsg(char*) {
 extern "C" int SNDSYS_vectortoreal(void) {
     static int systaskadded = 0;
 
-    sndgs.abortmsg = SNDREAL_abortmsg;
+    sndgs.hooks.abortmsg = SNDREAL_abortmsg;
     if (!systaskadded) {
         SYNCTASK_add(SNDREAL_systemtask, 0, 1);
         systaskadded = 1;

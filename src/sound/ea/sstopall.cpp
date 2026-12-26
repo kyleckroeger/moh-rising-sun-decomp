@@ -1,25 +1,18 @@
-// SNDstopall: stop every voice. sndgs's layout is not known; the voice table
-// (140-byte entries starting with the handle) and voice count are read through
-// inferred offsets.
+// SNDstopall: stop every voice.
+// Adapted from the Frontline decompilation (CC0); see docs/research/frontline-audio.md.
+#include "SNDGlobals.h"
+
 extern "C" {
-extern struct SNDGSVIEW sndgs;
 void SNDSYS_entercritical(void);
 void SNDSYS_leavecritical(void);
 int SNDstop(int);
 }
 
-struct SNDGSVIEW {
-    char field0[382];
-    short voicecount;
-    char field180[112];
-    char* voices;
-};
-
 extern "C" void SNDstopall(void) {
     int i;
 
     SNDSYS_entercritical();
-    for (i = 0; i < sndgs.voicecount; i++)
-        SNDstop(*(int*)(sndgs.voices + i * 140));
+    for (i = 0; i < sndgs.voiceCount; i++)
+        SNDstop(sndgs.voices[i].handle);
     SNDSYS_leavecritical();
 }

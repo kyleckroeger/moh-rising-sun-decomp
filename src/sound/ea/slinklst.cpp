@@ -1,15 +1,6 @@
 // Doubly linked lists with head, tail and count. SNDLINKLIST and SNDLINKNODE
 // are named by the mangled symbols; their members are inferred from offsets.
-struct SNDLINKNODE {
-    SNDLINKNODE* next;
-    SNDLINKNODE* prev;
-};
-
-struct SNDLINKLIST {
-    SNDLINKNODE* head;
-    SNDLINKNODE* tail;
-    int count;
-};
+#include "SNDTypes.h"
 
 void SNDLINKI_init(SNDLINKLIST* list) {
     list->head = 0;

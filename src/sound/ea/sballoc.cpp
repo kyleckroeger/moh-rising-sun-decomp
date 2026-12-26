@@ -1,25 +1,13 @@
 // Bank slots: find a free slot, and look up a patch through a bank's table of
 // self-relative offsets. BANKVER5 is named by the mangled symbol; its members
 // are inferred from offsets.
-#include "SoundGlobals.h"
-
-struct SNDBANKSLOT {
-    int* header;
-    int field4;
-    signed char loading;
-};
-
-struct BANKVER5 {
-    char field0[6];
-    unsigned short patchcount;
-    char field8[12];
-    unsigned int patches[1];
-};
+#include "SNDBank.h"
+#include "SNDGlobals.h"
 
 int SNDBANKI_alloc(void) {
     int i;
 
-    for (i = 0; i < sndgs.bankcount; i++) {
+    for (i = 0; i < sndgs.opts.bankCount; i++) {
         if (!sndgs.banks[i].header)
             return i;
     }

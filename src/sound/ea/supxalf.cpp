@@ -1,36 +1,7 @@
 // AI-assisted reconstruction of the EA-XA loop unpacker in supxalf.cpp.
 // The state record and member names are inferred. See docs/Sound.md.
+#include "SNDUnpack.h"
 #include "SndEAXA.h"
-
-struct UNPACKINITPARAMS {
-    void* data;
-    void* loopData;
-    int field8;
-    int length;
-    int loopstart;
-    int loopend;
-    int field18[3];
-    int field24;
-    int (*getframe)(void*);
-};
-struct UNPACKXALOOPSTATE {
-    int (*unpack)(void*, int, void*, void*, int);
-    void (*restore)(void*);
-    char field8[20];
-    Snd::CEAXABLKDecf* decoder;
-    int position;
-    int loopstart;
-    int loopend;
-    void* loopData;
-    int mode;
-    void* data;
-    int length;
-    int savedState;
-    int started;
-    int restartstart;
-    int restartend;
-    Snd::XAFSTATE saved;
-};
 
 int SFILTER_unpackxalf(void* data, int count, void*, void* out, int) {
     UNPACKXALOOPSTATE* state = (UNPACKXALOOPSTATE*)data;
@@ -38,7 +9,7 @@ int SFILTER_unpackxalf(void* data, int count, void*, void* out, int) {
     int total = 0;
     float* destination = (float*)out;
 
-    if (state->mode <= 2) {
+    if (state->codecVersion <= 2) {
         // decodexac uses the two floats before its output for prediction history.
         float discard[2 + 28];
         int frames;
@@ -90,7 +61,7 @@ int SFILTER_unpackxalf(void* data, int count, void*, void* out, int) {
             if (decoded < count) {
                 state->position = state->loopstart;
                 int length = state->loopend - state->position + 1;
-                state->decoder->Feed(state->loopData, length * 4, length);
+                state->decoder->Feed(state->loopdata, length * 4, length);
             }
         }
     }
@@ -109,17 +80,17 @@ void SFILTER_unpackxalfrestore(void* data) {
 void SFILTER_unpackxalfinit(void* data, UNPACKINITPARAMS* params) {
     UNPACKXALOOPSTATE* state = (UNPACKXALOOPSTATE*)data;
 
-    state->unpack = SFILTER_unpackxalf;
+    state->process = SFILTER_unpackxalf;
     state->restore = SFILTER_unpackxalfrestore;
-    state->loopData = params->loopData;
+    state->loopdata = params->loopdata;
     int zero = 0;
     state->position = zero;
-    state->mode = params->field24;
+    state->codecVersion = params->codecVersion;
     state->loopstart = params->loopstart;
     state->loopend = params->loopend;
     state->decoder = new Snd::CEAXABLKDecf;
     params->getframe = SFILTER_unpackgetframexalf;
-    if (state->mode <= 2) {
+    if (state->codecVersion <= 2) {
         state->data = params->data;
         state->length = params->length;
         state->savedState = zero;

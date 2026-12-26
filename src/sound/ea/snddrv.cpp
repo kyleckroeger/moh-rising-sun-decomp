@@ -1140,7 +1140,6 @@ int SNDPLATFORM_stop(int voice) {
     return 0;
 }
 
-struct SNDFILTERDEF;
 
 void* SNDARAM_alloc(int);
 void SNDARAM_free(unsigned int);

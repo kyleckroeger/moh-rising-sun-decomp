@@ -2,53 +2,7 @@
 // padding with silence after its end. UNPACKINITPARAMS, CMTBLKDecf and MTFSTATE are
 // named by the mangled symbols; the state record (UNPACKMTSTATE, not an original
 // name) has members inferred from offsets.
-namespace Snd {
-/* inferred: the decoder's restartable state */
-struct MTFSTATE {
-    int field0;
-    int field4;
-    int field8;
-};
-
-class CMTBLKDecf {
-public:
-    CMTBLKDecf();
-    void* operator new(unsigned int);
-    void operator delete(void*);
-    int Decode(float**, int);
-    MTFSTATE GetState();
-    void SetState(MTFSTATE*, int);
-    void SetCodecVersion(int);
-    int Feed(void*, int, int);
-
-private:
-    char m_state[3432];
-};
-}
-
-struct UNPACKINITPARAMS {
-    void* data;
-    int field4;
-    int field8;
-    int length;
-    int field10;
-    int field14;
-    int field18;
-    int field1c;
-    int field20;
-    int field24;
-    int (*getframe)(void*);
-};
-
-struct UNPACKMTSTATE {
-    int (*unpack)(void*, int, void*, void*, int);
-    void (*restore)(void*);
-    char field8[20];
-    unsigned int length;
-    unsigned int position;
-    int mode;
-    Snd::CMTBLKDecf* decoder;
-};
+#include "SNDUnpack.h"
 
 extern "C" void* memset(void*, int, unsigned long);
 
@@ -81,19 +35,19 @@ void SFILTER_unpackmtfrestore(void* data) {
 void SFILTER_unpackmtfinit(void* data, UNPACKINITPARAMS* params) {
     UNPACKMTSTATE* state = (UNPACKMTSTATE*)data;
 
-    state->unpack = SFILTER_unpackmtf;
+    state->process = SFILTER_unpackmtf;
     state->length = params->length;
     state->position = 0;
-    state->mode = params->field24;
+    state->codecVersion = params->codecVersion;
     params->getframe = SFILTER_unpackgetframemtf;
     state->restore = SFILTER_unpackmtfrestore;
     state->decoder = new Snd::CMTBLKDecf;
     Snd::MTFSTATE decoderstate;
 
     decoderstate = state->decoder->GetState();
-    decoderstate.field8 = 1;
+    decoderstate.version = 1;
     state->decoder->SetState(&decoderstate, 0);
-    if (state->mode <= 2)
+    if (state->codecVersion <= 2)
         state->decoder->SetCodecVersion(0);
     else
         state->decoder->SetCodecVersion(1);

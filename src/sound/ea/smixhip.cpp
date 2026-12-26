@@ -1,45 +1,34 @@
-// MIX_sethighpass: set a mixer channel's high-pass cutoff, creating its FIR
-// stage on first use, or remove the stage for a cutoff of 0. sndmix and sndgs
-// layouts are not known; their fields are accessed through inferred offsets.
-// HPFSTATE is named by the mangled symbols.
-extern "C" char sndmix[];
-#include "SoundGlobals.h"
-
-struct HPFSTATE {
-    int field0;
-    int field4;
-    char field8[16];
-    short field18;
-    char field1a;
-};
+// MIX_sethighpass: set a mixer channel's high-pass cutoff, creating its FIR stage on first use, or
+// remove the stage for a cutoff of 0.
+// Adapted from the Frontline decompilation (CC0); see docs/research/frontline-audio.md.
+#include "SNDMixer.h"
+#include "SNDGlobals.h"
 
 void* SNDMEMI_allocz(int);
 void SNDMEMI_free(void*);
 void SFILTER_createHPFFIR8(HPFSTATE*);
 void SFILTER_modifyHPFFIR8(HPFSTATE*, int*);
-extern "C" void SFILTER_add(void*, void*);
-extern "C" void SFILTER_remove(void*, void*);
 
 extern "C" void MIX_sethighpass(int channel, int frequency) {
-    char* entry = *(char**)(sndmix + 472) + channel * 96;
+    SNDMIXVOICE* voice = &sndmix.voices[channel];
 
     if (frequency > 0) {
         int params[2];
 
-        if (!*(HPFSTATE**)(entry + 92)) {
-            *(HPFSTATE**)(entry + 92) = (HPFSTATE*)SNDMEMI_allocz(88);
-            (*(HPFSTATE**)(entry + 92))->field4 = 0;
-            (*(HPFSTATE**)(entry + 92))->field18 = 80;
-            (*(HPFSTATE**)(entry + 92))->field1a = 0;
-            SFILTER_createHPFFIR8(*(HPFSTATE**)(entry + 92));
-            SFILTER_add(entry + 64, *(HPFSTATE**)(entry + 92));
+        if (!voice->highpass) {
+            voice->highpass = (HPFSTATE*)SNDMEMI_allocz(sizeof(HPFSTATE));
+            voice->highpass->restore = 0;
+            voice->highpass->priority = 80;
+            voice->highpass->port = 0;
+            SFILTER_createHPFFIR8(voice->highpass);
+            SFILTER_add(&voice->filters, voice->highpass);
         }
         params[0] = frequency << 8;
-        params[1] = sndgs.samplerate << 8;
-        SFILTER_modifyHPFFIR8(*(HPFSTATE**)(entry + 92), params);
-    } else if (*(HPFSTATE**)(entry + 92)) {
-        SFILTER_remove(entry + 64, *(HPFSTATE**)(entry + 92));
-        SNDMEMI_free(*(HPFSTATE**)(entry + 92));
-        *(HPFSTATE**)(entry + 92) = 0;
+        params[1] = sndgs.opts.outputRate << 8;
+        SFILTER_modifyHPFFIR8(voice->highpass, params);
+    } else if (voice->highpass) {
+        SFILTER_remove(&voice->filters, voice->highpass);
+        SNDMEMI_free(voice->highpass);
+        voice->highpass = 0;
     }
 }

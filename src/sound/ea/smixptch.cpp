@@ -1,29 +1,28 @@
-// MIX_setpitch: set a mixer channel's pitch (at most 4.0 in 16.16), creating
-// its resampling stage on first use. sndmix and sndgs layouts are not known;
-// their fields are accessed through inferred offsets. RSFSTATE is named by the
-// mangled symbols.
-#include "SoundMixerView.h"
-#include "SoundGlobals.h"
-#include "SoundResampler.h"
+// MIX_setpitch: set a mixer channel's pitch (at most 4.0 in 16.16), creating its resampling stage
+// on first use.
+// Adapted from the Frontline decompilation (CC0); see docs/research/frontline-audio.md.
+#include "SNDMixer.h"
+#include "SNDGlobals.h"
 
 void* SNDMEMI_allocz(int);
-extern "C" void SFILTER_add(void*, void*);
+void SFILTER_rsfinit(RSFSTATE*, int, int);
+void SFILTER_rsfsetpitch(RSFSTATE*, int);
 
 extern "C" void MIX_setpitch(int channel, int pitch) {
-    char* entry = (char*)sndmix.channels + channel * 96;
+    SNDMIXVOICE* voice = &sndmix.voices[channel];
     int highquality = 0;
 
     if (pitch > 0x40000)
         pitch = 0x40000;
-    if (!*(RSFSTATE**)(entry + 80)) {
-        *(RSFSTATE**)(entry + 80) = (RSFSTATE*)SNDMEMI_allocz(60);
+    if (!voice->resample) {
+        voice->resample = (RSFSTATE*)SNDMEMI_allocz(sizeof(RSFSTATE));
         if (sndmix.quality >= 50)
             highquality = 1;
-        (*(RSFSTATE**)(entry + 80))->restore = 0;
-        (*(RSFSTATE**)(entry + 80))->priority = 160;
-        (*(RSFSTATE**)(entry + 80))->port = 0;
-        SFILTER_rsfinit(*(RSFSTATE**)(entry + 80), sndgs.voicequality, highquality);
-        SFILTER_add(entry + 64, *(RSFSTATE**)(entry + 80));
+        voice->resample->restore = 0;
+        voice->resample->priority = 160;
+        voice->resample->port = 0;
+        SFILTER_rsfinit(voice->resample, sndgs.highQuality, highquality);
+        SFILTER_add(&voice->filters, voice->resample);
     }
-    SFILTER_rsfsetpitch(*(RSFSTATE**)(entry + 80), pitch);
+    SFILTER_rsfsetpitch(voice->resample, pitch);
 }

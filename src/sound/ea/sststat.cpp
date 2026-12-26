@@ -1,38 +1,38 @@
-// SNDSTRM_status: a stream's state, current request and buffered time (ms,
-// from the packet player or, when that is empty, the file stream). Records are
-// accessed through inferred offsets.
-char* SNDSTRMI_getstreamptr(int);
-char* SNDSTRMI_getrequestptr(int);
+// SNDSTRM_status: a stream's state, current request and buffered time (ms, from the packet player
+// or, when that is empty, the file stream).
+// Adapted from the Frontline decompilation (CC0); see docs/research/frontline-audio.md.
+#include "SNDStream.h"
+
 extern "C" {
 unsigned int SNDPKTPLAY_framesoutstanding(int);
 unsigned int STREAM_gettable(int);
 }
 
-extern "C" int SNDSTRM_status(int stream, int* status) {
-    char* record;
-    char* request;
+extern "C" int SNDSTRM_status(int stream, SNDSTREAMSTATUS* status) {
+    SNDSTREAMCHANNEL* record;
+    SNDSTREAMREQUEST* request;
 
-    status[2] = 0;
-    status[1] = 0;
-    status[0] = 0;
+    status->buffered = 0;
+    status->request = 0;
+    status->requests = 0;
     record = SNDSTRMI_getstreamptr(stream);
     if (!record)
         return -8;
-    status[0] = *(int*)(record + 292);
-    if (status[0]) {
-        request = *(char**)(record + 284);
-        status[1] = *(int*)(request + 12);
-        if (*(unsigned short*)(record + 20)) {
-            status[2] = SNDPKTPLAY_framesoutstanding(*(int*)(record + 8)) * 1000 / *(unsigned short*)(record + 20);
-            if (status[2] == 0) {
-                request = SNDSTRMI_getrequestptr(status[1]);
+    status->requests = record->active.count;
+    if (status->requests) {
+        request = (SNDSTREAMREQUEST*)record->active.head;
+        status->request = request->handle;
+        if (record->format.rate) {
+            status->buffered = SNDPKTPLAY_framesoutstanding(record->player) * 1000 / record->format.rate;
+            if (status->buffered == 0) {
+                request = SNDSTRMI_getrequestptr(status->request);
 
-                if (*(unsigned int*)(request + 16)) {
-                    unsigned int available = STREAM_gettable(*(int*)record);
+                if (request->rate) {
+                    unsigned int available = STREAM_gettable(record->handle);
 
                     if (available > 4000000)
                         available = 4000000;
-                    status[2] = available * 1000 / *(unsigned int*)(request + 16);
+                    status->buffered = available * 1000 / request->rate;
                 }
             }
         }

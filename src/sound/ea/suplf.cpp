@@ -1,34 +1,7 @@
-// Looping unpacker for 16-bit PCM held in memory. UNPACKINITPARAMS is named by
-// the mangled symbols; it and the state record (UNPACKLOOPSTATE, not an
-// original name) have members inferred from offsets. sndmix's sample
-// converter is read through an inferred offset.
-extern "C" char sndmix[];
-
-struct UNPACKINITPARAMS {
-    char* data;
-    int field4;
-    int field8;
-    unsigned int length;
-    unsigned int loopstart;
-    unsigned int loopend;
-    int convert;
-    int field1C;
-    int field20;
-    int field24;
-    int (*getframe)(void*);
-};
-
-struct UNPACKLOOPSTATE {
-    int (*unpack)(void*, int, void*, void*, int);
-    char field4[24];
-    char* data;
-    unsigned int position;
-    unsigned int loopstart;
-    unsigned int loopend;
-    int convert;
-};
-
-typedef void (*CONVERTFUNC)(int, void*, void*);
+// Looping unpacker for 16-bit PCM held in memory.
+// Adapted from the Frontline decompilation (CC0); see docs/research/frontline-audio.md.
+#include "SNDMixer.h"
+#include "SNDUnpack.h"
 
 int SFILTER_unpacklfgetframe(void* state) {
     return ((UNPACKLOOPSTATE*)state)->position;
@@ -40,12 +13,12 @@ int SFILTER_unpacklf(void* data, int count, void* unused, void* output, int chan
     float* out = (float*)output;
 
     while (count > 0) {
-        char* mix = sndmix;
+        SNDMIX* mix = &sndmix;
         n = state->loopend - state->position + 1;
         if (count < n)
             n = count;
         if (state->convert)
-            (*(CONVERTFUNC*)(mix + 480))(n, state->data + (state->position << 1), out);
+            mix->decode16(n, (short*)(state->data + (state->position << 1)), out);
         state->position += n;
         out += n;
         count -= n;
@@ -58,8 +31,8 @@ int SFILTER_unpacklf(void* data, int count, void* unused, void* output, int chan
 void SFILTER_unpacklfinit(void* data, UNPACKINITPARAMS* params) {
     UNPACKLOOPSTATE* state = (UNPACKLOOPSTATE*)data;
 
-    state->unpack = SFILTER_unpacklf;
-    state->data = params->data;
+    state->process = SFILTER_unpacklf;
+    state->data = (char*)params->data;
     state->position = 0;
     state->loopstart = params->loopstart;
     state->loopend = params->loopend;

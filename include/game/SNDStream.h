@@ -47,4 +47,23 @@ extern "C" SNDSTREAMCHANNEL* sndss[];
 SNDSTREAMCHANNEL* SNDSTRMI_getstreamptr(int stream);
 SNDSTREAMREQUEST* SNDSTRMI_getrequestptr(int request);
 
+/* what SNDSTRM_status and SNDSTRM_requeststatus report (the struct names are inferred too); times in milliseconds */
+struct SNDSTREAMSTATUS {
+    int requests;                    /* queued */
+    int request;                     /* the current one's handle */
+    int buffered;
+};
+
+struct SNDSTREAMREQUESTSTATUS {
+    unsigned int state;              /* 0 not started, 1 its packets follow another request's, 2 playing, 3 unknown or done */
+    unsigned int played;
+    unsigned int remaining;
+    unsigned int buffered;           /* submitted to the packet player */
+};
+
+extern "C" {
+int SNDSTRM_status(int stream, SNDSTREAMSTATUS* status);
+int SNDSTRM_requeststatus(int request, SNDSTREAMREQUESTSTATUS* status);
+}
+
 #endif

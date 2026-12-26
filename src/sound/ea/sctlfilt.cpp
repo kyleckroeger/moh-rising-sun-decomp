@@ -1,7 +1,8 @@
 // This file group has no name in the original symbols; the file name is Frontline's.
 // SNDCTRL_filteradd: add a filter on every platform voice of a sound; returns the voice index (or
 // the negative error from the lookup).
-struct SNDFILTERDEF;
+#include "SNDFilter.h"
+
 int SNDVOICEI_get(int);
 int iSNDpatchkey(int, int*);
 void SNDPLATFORM_filteradd(int, SNDFILTERDEF*);

@@ -12,8 +12,10 @@
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk"
   ],
   "strip_unused": false,
   "sections": [

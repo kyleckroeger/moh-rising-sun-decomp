@@ -135,7 +135,7 @@ struct SNDSYSTEM {
 /* an effect bus */
 struct SNDFXBUS {
     short type;
-    unsigned char level;
+    signed char level;
     unsigned char unknown03;
     int param1;
     int param2;

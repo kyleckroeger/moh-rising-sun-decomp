@@ -1,21 +1,18 @@
-// MIXI_initunpackxa: register the XA ADPCM unpackers (init function and state
-// size) with the mixer. sndmix's layout is not known; the slots are written
-// through inferred offsets.
-struct UNPACKINITPARAMS;
-typedef void (*UNPACKINIT)(void*, UNPACKINITPARAMS*);
+// MIXI_initunpackxa: register the XA ADPCM unpackers (init function and state size) with the mixer.
+// Adapted from the Frontline decompilation (CC0); see docs/research/frontline-audio.md.
+#include "SNDMixer.h"
+#include "SNDUnpack.h"
 
-extern "C" char sndmix[];
 void SFILTER_unpackxafinit(void*, UNPACKINITPARAMS*);
 void SFILTER_unpackxalfinit(void*, UNPACKINITPARAMS*);
 void SFILTER_unpackxapfinit(void*, UNPACKINITPARAMS*);
 
+// The formats are MIX_playinit's; each has an unpacker for once, looping and from packets.
 extern "C" void MIXI_initunpackxa(void) {
-    char* mix = sndmix;
-
-    *(UNPACKINIT*)(mix + 32) = SFILTER_unpackxafinit;
-    *(int*)(mix + 104) = 44;
-    *(int*)(mix + 108) = 84;
-    *(UNPACKINIT*)(mix + 36) = SFILTER_unpackxalfinit;
-    *(UNPACKINIT*)(mix + 40) = SFILTER_unpackxapfinit;
-    *(int*)(mix + 112) = 60;
+    sndmix.unpackInit[1][0] = SFILTER_unpackxafinit;
+    sndmix.unpackSize[1][0] = sizeof(UNPACKXASTATE);
+    sndmix.unpackSize[1][1] = sizeof(UNPACKXALOOPSTATE);
+    sndmix.unpackInit[1][1] = SFILTER_unpackxalfinit;
+    sndmix.unpackInit[1][2] = SFILTER_unpackxapfinit;
+    sndmix.unpackSize[1][2] = sizeof(UNPACKXAPACKETSTATE);
 }

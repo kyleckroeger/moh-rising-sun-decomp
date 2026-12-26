@@ -1,6 +1,6 @@
 // Adapted from the Frontline reconstruction of sover.c (CC0).
 // See docs/research/frontline-batch.md for attribution and GR8E69 evidence.
-#include "SoundGlobals.h"
+#include "SNDGlobals.h"
 
 int SNDVOICEI_get(int);
 int iSNDpatchkey(int, int*);
@@ -20,15 +20,15 @@ extern "C" int SNDtimeremaining(int handle) {
             SNDVOICEVIEW* record = &sndgs.voices[key];
             int frame;
 
-            if (record->field18 > 0)
+            if (record->loopEnd > 0)
                 frame = -7;
             else
                 frame = SNDPLATFORM_getcurframe(key);
             if (frame >= 0) {
                 int time = ((int)record->length - frame) * 100 / record->rate;
 
-                if (record->scaled > 16) {
-                    time = (time << 12) / record->scaled;
+                if (record->outPitch > 16) {
+                    time = (time << 12) / record->outPitch;
                     time = (time << 12) / record->timeMult;
                 } else
                     time = 0x7fffffff;

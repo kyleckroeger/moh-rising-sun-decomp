@@ -1,6 +1,6 @@
 // Adapted from the Frontline reconstruction of sresopat.c (CC0).
 // See docs/research/frontline-batch.md for attribution and GR8E69 evidence.
-#include "SoundPacket.h"
+#include "SNDBank.h"
 
 struct TAGGEDPATCH;
 
@@ -16,7 +16,7 @@ int SNDBANKI_asyncresolvepatch(int mask, TAGGEDPATCH* patch, char* buffer, int* 
     p = (char*)p + 4;
     do {
         more = SNDI_parsetimbre(&p, &header);
-        if (header.modes & mask) {
+        if (header.rendermode & mask) {
             SNDPLATFORM_asyncresolvetimbre(&header, buffer, status);
             SNDBANKI_userdatacallback(&header, 0);
         }

@@ -1,8 +1,5 @@
 // Eight-tap symmetric FIR filter shared by the sound filters.
-struct SNDFIRSTATE {
-    float history[8];
-    float coeffs[5];
-};
+#include "SNDFilter.h"
 
 void SNDI_fir8init(SNDFIRSTATE* state) {
     state->history[0] = 0.0f;

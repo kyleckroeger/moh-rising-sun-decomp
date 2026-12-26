@@ -12,28 +12,7 @@
    -O2 profile does not inline it automatically. RESONSTATE and
    the functions are named by the mangled symbols; the state layout and the
    plug-in view are inferred. */
-struct SFILTERPLUGINVIEW {
-    int (*process)(SFILTERPLUGINVIEW*, int, void*, void*, int);
-};
-
-struct RESONSTATE {
-    int (*filter)(void*, int, void*, void*, int);
-    void (*restore)(void*);
-    SFILTERPLUGINVIEW* plugin;
-    int unknown0c;
-    int unknown10;
-    int unknown14;
-    unsigned char unknown18[2];
-    unsigned char pluginFlags;
-    unsigned char unknown1b;
-    int rate;
-    float frequency;
-    float bandwidth;
-    float radius;
-    float coefficient1;
-    float coefficient2;
-    float history[3];
-};
+#include "SNDFilter.h"
 
 float SNDI_cos(float);
 float SNDI_rootof1plusx(float);
@@ -62,8 +41,8 @@ void resonx87(RESONSTATE* state, int count, void* source, void* destination) {
 int SFILTER_reson(void* p, int count, void* in, void* out, int) {
     RESONSTATE* state = (RESONSTATE*)p;
     int result;
-    if (state->plugin) {
-        result = state->plugin->process(state->plugin, count, out, in, state->pluginFlags);
+    if (state->in[0]) {
+        result = state->in[0]->process(state->in[0], count, out, in, state->port);
         if (result <= 0)
             return result;
     } else {
@@ -74,13 +53,13 @@ int SFILTER_reson(void* p, int count, void* in, void* out, int) {
 }
 
 int SFILTER_createRESON(RESONSTATE* state) {
-    state->plugin = 0;
-    state->unknown0c = 0;
-    state->unknown10 = 0;
-    state->unknown14 = 0;
+    state->in[0] = 0;
+    state->in[1] = 0;
+    state->out[0] = 0;
+    state->out[1] = 0;
     state->unknown1b = 0;
     state->restore = 0;
-    state->filter = SFILTER_reson;
+    state->process = SFILTER_reson;
     state->history[0] = 0.0f;
     state->history[1] = 0.0f;
     state->history[2] = 0.0f;

@@ -4,9 +4,8 @@
 // SNDCTRLI_fxbustoplayloc turns the bus flags 16 and 8 into those play-location
 // flags, SNDfxinitbus stores a bus's effect type and parameters and
 // SNDfxmasterlevel stores its master level and reapplies every voice's send
-// level. The function names come from the symbols; the record and its members
-// are inferred views in SoundGlobals.h.
-#include "SoundGlobals.h"
+// level.
+#include "SNDGlobals.h"
 
 extern "C" {
 void SNDSYS_entercritical(void);
@@ -19,9 +18,9 @@ void SNDPLATFORM_fxinit(int group, int location);
 SNDFXBUS* SNDCTRLI_getfxbus(int group, int location) {
     switch (location & 0x71c) {
     case 4:
-        return &sndgs.fxreverb[group];
+        return &sndgs.reverb[group];
     case 512:
-        return &sndgs.fxsecond[group];
+        return &sndgs.auxbus[group];
     }
     return 0;
 }
@@ -70,15 +69,14 @@ extern "C" int SNDfxmasterlevel(int bus, int level) {
     if (!(bus & 0x1f8))
         bus |= 0x1f8;
     if (bus & 0x10)
-        sndgs.fxreverb[group].level = level;
+        sndgs.reverb[group].level = level;
     if (bus & 8)
-        sndgs.fxsecond[group].level = level;
+        sndgs.auxbus[group].level = level;
     SNDSYS_entercritical();
-    for (i = 0; i < sndgs.voicecount; i++) {
-        char* entry = (char*)sndgs.voices + i * 140;
-        signed char* levels = (signed char*)(entry + 97);
+    for (i = 0; i < sndgs.voiceCount; i++) {
+        SNDVOICEVIEW* entry = &sndgs.voices[i];
 
-        SNDfxlevel(*(int*)entry, group, levels[group]);
+        SNDfxlevel(entry->handle, group, entry->fxLevel[group]);
     }
     SNDSYS_leavecritical();
     return 0;

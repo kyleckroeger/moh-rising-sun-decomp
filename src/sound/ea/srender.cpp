@@ -1,13 +1,13 @@
 // AI-assisted reconstruction from GR8E69. See docs/Sound.md.
-#include "SoundGlobals.h"
-#include "SoundPacket.h"
+#include "SNDBank.h"
+#include "SNDGlobals.h"
 
 int SNDI_validrendermode(int* index, SNDIPATCHHEADER* header) {
     int result = 0;
-    for (; *index < sndgs.outputcount; ++*index) {
-        int primary = sndgs.outputflags[*index] & 0x71c;
-        if (header->modes & 0x71c) {
-            result = header->modes & primary;
+    for (; *index < sndgs.opts.rendermodeCount; ++*index) {
+        int primary = sndgs.opts.rendermodes[*index] & 0x71c;
+        if (header->rendermode & 0x71c) {
+            result = header->rendermode & primary;
             // The original branches through a separate rejection block here.
             if (!result) {
                 result = 0;
@@ -16,9 +16,9 @@ int SNDI_validrendermode(int* index, SNDIPATCHHEADER* header) {
         } else {
             result = primary;
         }
-        int flags = sndgs.outputflags[*index] & 0xe0;
-        if (header->modes & 0xe0) {
-            flags &= header->modes;
+        int flags = sndgs.opts.rendermodes[*index] & 0xe0;
+        if (header->rendermode & 0xe0) {
+            flags &= header->rendermode;
             result |= flags;
             if (!flags) {
                 result = 0;

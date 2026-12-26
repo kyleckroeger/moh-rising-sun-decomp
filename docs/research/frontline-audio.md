@@ -33,11 +33,8 @@ checks the complete linked image separately.
   26, two stretch blocks at tags 164 and 165, and extra coefficient and
   loop-context pointers. For stereo output with a two-channel patch, the
   per-channel adjustment is cleared before adding the speaker map.
-- `SoundTimbre.h` describes the bank player's view of the 256-byte patch
-  slot. The last observed field is the stream pointer at offset 248.
-  `SoundPacket.h` names only the fields used to choose a render mode.
-  Both translation-unit views retain `SNDIPATCHHEADER` for native symbol
-  names. Keep them in separate translation units until the views are unified.
+- `SNDIPATCHHEADER` (`SNDBank.h`) is the 256-byte patch slot that the timbre
+  parser fills. The last observed field is the stream pointer at offset 248.
 - In the 140-byte shared voice view, `patchIndex` at offset 16 receives the
   second argument to `SNDBANKI_playtimbre`. Offsets 101 and 102 receive
   the lengths of the two modulation tables. These names are inferred.

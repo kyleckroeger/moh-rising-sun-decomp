@@ -1,5 +1,5 @@
 // SNDSTRM_createtap: create a stream (tap mode).
-struct SNDPLAYOPTS;
+#include "SNDTypes.h"
 
 int SNDSTRMI_create(SNDPLAYOPTS*, int, int, void*, int, int, int);
 

@@ -1,7 +1,7 @@
-// SNDfxlevel: set a sound's send level to an effect bus on every platform
-// voice. sndgs's layout is not known; the voice table is accessed through
-// inferred offsets.
-extern "C" char sndgs[];
+// SNDfxlevel: set a sound's send level to an effect bus on every platform voice.
+// Adapted from the Frontline decompilation (CC0); see docs/research/frontline-audio.md.
+#include "SNDGlobals.h"
+
 int SNDVOICEI_get(int);
 int iSNDpatchkey(int, int*);
 void SNDI_calcfxlevel(int, int);
@@ -14,9 +14,7 @@ extern "C" int SNDfxlevel(int handle, int bus, int level) {
         int key = -1;
 
         while (iSNDpatchkey(voice, &key)) {
-            char* levels = (char*)(key * 140 + *(int*)(sndgs + 496)) + 97;
-
-            levels[bus] = level;
+            sndgs.voices[key].fxLevel[bus] = level;
             SNDI_calcfxlevel(bus, key);
             SNDPLATFORM_setfxlevel(key, bus);
         }

@@ -132,8 +132,8 @@ struct SNDFILTERDEF {
     short unknown08;
     unsigned short priority;
     void (*init)(SFILTER*, void* args, int channel);
-    int (*process)(SFILTER*, int, void*, void*, int);
-    void (*restore)(SFILTER*);
+    int (*process)(void* filter, int count, void* source, void* destination, int port);
+    void (*restore)(void* filter);
 };
 
 #endif

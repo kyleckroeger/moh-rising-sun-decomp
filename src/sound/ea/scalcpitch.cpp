@@ -3,7 +3,8 @@
    cents index the sndcents table). The wheel and its optional table supply
    signed samples centered on 64. AI-assisted update, see docs/Sound.md.
    sndcents is named by its symbol. */
-#include "SoundGlobals.h"
+#include "SNDGlobals.h"
+
 extern "C" unsigned char sndcents[];
 
 int iSNDdetunetolinear(int detune) {
@@ -32,17 +33,17 @@ void iSNDcalcpitch(int voice) {
     SNDVOICEVIEW* entry = &sndgs.voices[voice];
     if (!entry->pitch) {
         int detune = entry->detune;
-        if (entry->bend) {
+        if (entry->wheelRange) {
             int wheel;
-            if (entry->wheelTable)
-                wheel = entry->wheelTable[entry->wheel];
+            if (entry->wheelCurve)
+                wheel = entry->wheelCurve[entry->pitchWheel];
             else
-                wheel = entry->wheel;
-            detune += (wheel - 64) * (short)entry->bend >> 6;
+                wheel = entry->pitchWheel;
+            detune += (wheel - 64) * (short)entry->wheelRange >> 6;
         }
-        if (entry->lfoTable)
-            detune += (entry->lfoTable[entry->lfo] - 64) * entry->lfoDepth >> 6;
+        if (entry->pitchLfo)
+            detune += (entry->pitchLfo[entry->pitchLfoPhase] - 64) * entry->pitchLfoDepth >> 6;
         entry->pitch = iSNDdetunetolinear(detune);
     }
-    entry->scaled = entry->pitch * entry->pitchrate >> 12;
+    entry->outPitch = entry->pitch * entry->pitchMult >> 12;
 }

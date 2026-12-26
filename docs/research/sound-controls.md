@@ -148,7 +148,7 @@ similarity. The byte difference column counts unequal positions and length delta
   activation comparison reads the last inactive node directly. The original
   also materializes iterator temporaries. Iterator forms and register allocation
   remain open.
-- The [shared 212-byte options view](../../include/game/SndOptions.h) records
+- The [212-byte options record](../../include/game/SNDGlobals.h), `SNDSYSTEM`, records
   main and fast voice counts at +0x2e and +0x33 and speaker mode at +0x47.
   The two system setters still differ in argument setup and switch code.
 

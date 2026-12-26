@@ -2,13 +2,7 @@
 // 253/254 = markers without data, 255 = end). Small values (up to 4 bytes)
 // are decoded; data points at the tag's payload. SNDTAGINFO is named by the
 // mangled symbol; its members are inferred from offsets.
-struct SNDTAGINFO {
-    unsigned char* p;
-    int tag;
-    int value;
-    unsigned char* data;
-    unsigned int length;
-};
+#include "SNDTypes.h"
 
 int SNDI_getb(void*, int);
 

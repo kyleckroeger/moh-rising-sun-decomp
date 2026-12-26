@@ -11,25 +11,7 @@
 // function and SFILTER_timestretchinit reads the header and the voice's packet
 // handle. The function names come from the symbols; the state layout is inferred
 // and its fields are named by offset or by use.
-struct TIMESTRETCHSTATE {
-    int (*process)(void*, int, void*, void*, int);
-    int field04;
-    TIMESTRETCHSTATE* input;
-    unsigned char unknown0c[14];
-    unsigned char field1a;
-    unsigned char field1b;
-    unsigned char* m_1c;
-    int m_packet;
-    float m_24;
-    float m_28;
-    int m_framesize;
-    int m_available;
-    int m_carried;
-    int m_pending;
-    int m_position;
-    float m_carry[510];
-    float m_output[1];
-};
+#include "SNDFilter.h"
 
 extern "C" void SNDI_memcpy(void*, const void*, int);
 extern "C" double fabs(double);
@@ -121,7 +103,6 @@ static void applyaction(TIMESTRETCHSTATE* state, float** in, int action) {
     state->m_position = 0;
 }
 
-
 extern "C" void SNDI_memcpy(void*, const void*, int);
 static int transferframes(TIMESTRETCHSTATE* state, int* frames, float** out) {
     float* source = &state->m_output[state->m_position];
@@ -158,9 +139,9 @@ int stretchframesneeded(void* handle, int frames) {
     float value;
 
     if (frames > state->m_pending) {
-    pointer = state->m_1c;
+    pointer = state->m_actions;
     needed = 0;
-    value = state->m_28;
+    value = state->m_error;
     action = 0;
     frames -= state->m_pending;
     available = state->m_available;
@@ -170,7 +151,7 @@ int stretchframesneeded(void* handle, int frames) {
         if (available < state->m_framesize * 2)
             action = 0;
         else
-            action = determineaction(state->m_framesize, state->m_24, &pointer, &value);
+            action = determineaction(state->m_framesize, state->m_ratio, &pointer, &value);
         if (action >= 0) {
             consumed = state->m_framesize;
             produced = consumed + action;
@@ -213,7 +194,7 @@ int stretch(void* handle, int frames, float* in, float* out) {
         if (state->m_available < state->m_framesize * 2)
             action = 0;
         else
-            action = determineaction(state->m_framesize, state->m_24, &state->m_1c, &state->m_28);
+            action = determineaction(state->m_framesize, state->m_ratio, &state->m_actions, &state->m_error);
         applyaction(state, &in, action);
         total += transferframes(state, &frames, &out);
     }
@@ -239,11 +220,11 @@ int stretch(void* handle, int frames, float* in, float* out) {
 void SFILTER_timestretchsetratio(TIMESTRETCHSTATE* state, int ratio) {
     float value = (float)ratio * 0.00024414062f;
 
-    state->m_24 = value;
+    state->m_ratio = value;
     if (!(value >= 0.5))
-        state->m_24 = 0.5f;
+        state->m_ratio = 0.5f;
     else if (!(value <= 2.0))
-        state->m_24 = 2.0f;
+        state->m_ratio = 2.0f;
 }
 
 int SFILTER_timestretch(void* filter, int count, void* source, void* destination, int) {
@@ -257,7 +238,7 @@ int SFILTER_timestretch(void* filter, int count, void* source, void* destination
     if (state->m_packet >= 0 && needed > SNDPKTPLAY_framesoutstanding(state->m_packet))
         return 0;
     if (needed > 0) {
-        int result = state->input->process(state->input, needed, out, in, state->field1a);
+        int result = state->in[0]->process(state->in[0], needed, out, in, state->port);
         if (result <= 0)
             return result;
     }
@@ -271,14 +252,14 @@ int SFILTER_timestretch(void* filter, int count, void* source, void* destination
 
 int SFILTER_timestretchinit(TIMESTRETCHSTATE* state, unsigned char* header, int voice) {
     state->process = SFILTER_timestretch;
-    state->field04 = 0;
+    state->restore = 0;
     if (voice >= 0)
         state->m_packet = SNDPKTPLAYI_voicetopackethandle(SNDDRV_getmastervoice(voice));
     else
         state->m_packet = -1;
-    state->m_1c = header + 6;
-    state->m_24 = 1.0f;
-    state->m_28 = 0.0f;
+    state->m_actions = header + 6;
+    state->m_ratio = 1.0f;
+    state->m_error = 0.0f;
     state->m_framesize = header[1] * 2;
     state->m_available = SNDI_getb(header + 2, 4);
     state->m_carried = 0;

@@ -1,10 +1,10 @@
 // SNDMEM_gethighwater: the highest share (percent) of sound memory in use.
-// sndgs's layout is not known; the fields are read through inferred offsets.
-extern "C" char sndgs[];
+// Adapted from the Frontline decompilation (CC0); see docs/research/frontline-audio.md.
+#include "SNDGlobals.h"
 
 extern "C" int SNDMEM_gethighwater(void) {
-    int* pool = *(int**)(sndgs + 544);
-    int size = pool[2];
+    SNDMEMPOOLVIEW* pool = sndgs.pool;
+    int size = pool->size;
 
-    return (size - pool[4]) * 100 / size;
+    return (size - pool->lowest) * 100 / size;
 }

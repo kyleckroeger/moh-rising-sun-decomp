@@ -1,29 +1,19 @@
-// Registered user-data clients. Render-mode selection is in srender.cpp.
-struct SNDGSVIEW {
-    char field0[77];
-    unsigned char rendermodes;
-    char field4E[2];
-    unsigned short rendermode[146];
-    signed char running;
-    char field169[4];
-    signed char userdataclients;
-    char field16F[78];
-    void* userdataclient[1];
-};
+// User-data clients of the sound system: a callback list in sndgs. Render-mode selection is in srender.cpp.
+// Adapted from the Frontline decompilation (CC0); see docs/research/frontline-audio.md.
+#include "SNDGlobals.h"
 
 extern "C" {
-extern SNDGSVIEW sndgs;
 void SNDSYS_entercritical(void);
 void SNDSYS_leavecritical(void);
 
-void SNDSYS_adduserdataclient(void* client) {
+void SNDSYS_adduserdataclient(void (*client)(void*)) {
     if (sndgs.running) {
         sndgs.userdataclient[sndgs.userdataclients] = client;
         sndgs.userdataclients++;
     }
 }
 
-void SNDSYS_removeuserdataclient(void* client) {
+void SNDSYS_removeuserdataclient(void (*client)(void*)) {
     int i;
 
     SNDSYS_entercritical();

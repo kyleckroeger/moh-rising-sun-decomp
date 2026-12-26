@@ -1,5 +1,5 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/ea-audio-service.md.
-#include "SoundGlobals.h"
+#include "SNDGlobals.h"
 #include <string.h>
 
 extern SNDSPEAKERPAN snddownmixdefault[6];

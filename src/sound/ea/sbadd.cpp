@@ -1,54 +1,11 @@
 // SNDbankadd: register a bank whose header is in memory, download its sample
 // data to sound memory in 4 KB pieces and resolve its patches; and the
-// user-data callback run for each timbre of a patch. sndgs's layout is not
-// known; the members used here are inferred views. The struct names come
-// from the mangled symbols.
-struct TAGGEDPATCH;
-
-struct SNDGSVIEW {
-    char field0[377];
-    signed char userdataclients;
-    char field17A[78];
-    void (*userdataclient[7])(void*);
-    int (*removebank)(int);
-    char field1E8[12];
-    struct SNDBANKSLOT* slots;
-};
-
-struct SNDBANKSLOT {
-    struct BANKVER5* header;
-    char* samples;
-    unsigned char loading;
-};
-
-struct BANKVER5 {
-    char field0[6];
-    unsigned short patchcount;
-    int sampleoffset;
-    int samplesize;
-    int headersize;
-    unsigned int patches[1];
-};
-
-struct SNDIPATCHHEADER {
-    char field0[23];
-    signed char userdatacount;
-    char field18[28];
-    int userdata[4];
-    int userdatasize[4];
-};
-
-// Passed to the user-data clients. Only the first three members are set
-// here; its size is not known (20 to 32 bytes give the original frame).
-struct SNDUSERDATAINFO {
-    int event;
-    int data;
-    int size;
-    int field0C[2];
-};
+// user-data callback run for each timbre of a patch.
+#include "SNDGlobals.h"
+#include "SNDTypes.h"
+#include "SNDBank.h"
 
 extern "C" {
-extern SNDGSVIEW sndgs;
 int SNDbankremove(int);
 }
 int SNDBANKI_alloc(void);
@@ -80,7 +37,7 @@ extern "C" int SNDbankadd(int* bank, void* data) {
 
     sndgs.removebank = SNDbankremove;
     *bank = SNDBANKI_alloc();
-    slot = &sndgs.slots[*bank];
+    slot = &sndgs.banks[*bank];
     slot->header = (BANKVER5*)data;
     slot->loading = 1;
     slot->samples = 0;
@@ -97,7 +54,7 @@ extern "C" int SNDbankadd(int* bank, void* data) {
 
             if (size > 4096)
                 size = 4096;
-            request = SNDPLATFORM_download(512, (char*)header + header->sampleoffset + header->headersize + offset, slot->samples + offset, size);
+            request = SNDPLATFORM_download(512, (char*)header + header->headersize + header->sampleoffset + offset, slot->samples + offset, size);
             while (!SNDPLATFORM_downloadcomplete(request))
                 ;
         }
@@ -108,7 +65,7 @@ extern "C" int SNDbankadd(int* bank, void* data) {
         }
     }
     slot->loading = 0;
-    if (header->samplesize || header->headersize)
+    if (header->samplesize || header->sampleoffset)
         return 7;
     return 8;
 }

@@ -1,27 +1,19 @@
-// 100 Hz clients of the sound system: a callback list in sndgs. sndgs's
-// layout is not known; the members used here are an inferred view.
-struct SNDGSVIEW {
-    char field0[372];
-    signed char running;
-    char field169[2];
-    signed char hzclients;
-    char field16D[12];
-    void* hzclient[1];
-};
+// 100 Hz clients of the sound system: a callback list in sndgs.
+// Adapted from the Frontline decompilation (CC0); see docs/research/frontline-audio.md.
+#include "SNDGlobals.h"
 
 extern "C" {
-extern SNDGSVIEW sndgs;
 void SNDSYS_entercritical(void);
 void SNDSYS_leavecritical(void);
 
-void SNDSYS_add100hzclient(void* client) {
+void SNDSYS_add100hzclient(void (*client)(void)) {
     if (sndgs.running) {
         sndgs.hzclient[sndgs.hzclients] = client;
         sndgs.hzclients++;
     }
 }
 
-void SNDSYS_remove100hzclient(void* client) {
+void SNDSYS_remove100hzclient(void (*client)(void)) {
     int i;
 
     if (sndgs.running) {

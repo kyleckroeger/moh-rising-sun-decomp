@@ -1,14 +1,8 @@
-// SNDbankheadersize: a loaded bank's header size. sndgs is the sound
-// system's global state; its layout is not known, so the fields used here are
-// read through inferred offsets.
-extern "C" char sndgs[];
-
-struct SNDBANKSLOT {
-    int* header;
-    int field4;
-    int field8;
-};
+// SNDbankheadersize: a loaded bank's header size.
+// Adapted from the Frontline decompilation (CC0); see docs/research/frontline-audio.md.
+#include "SNDBank.h"
+#include "SNDGlobals.h"
 
 extern "C" int SNDbankheadersize(int bank) {
-    return (*(SNDBANKSLOT**)(sndgs + 500))[bank].header[2];
+    return sndgs.banks[bank].header->headersize;
 }

@@ -3,10 +3,7 @@
 // 16-bit partial products and a 64/32 shift-subtract division (the high word
 // must be below the divisor). SINT64 is named by the mangled symbols; its
 // low/high word order is inferred from the stores.
-struct SINT64 {
-    unsigned int lo;
-    unsigned int hi;
-};
+#include "SNDTypes.h"
 
 SINT64 iSNDmulu64(unsigned int a, unsigned int b) {
     SINT64 result;
